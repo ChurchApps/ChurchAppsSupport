@@ -50,7 +50,7 @@ Usa il menu a tendina **Sala / Risorsa** in alto a sinistra per restringere il c
    - **Inizio** e **Fine** con data e ora *(obbligatori; la Fine deve essere successiva all'Inizio)*
    - **Visibilità** — Pubblico o Privato
    - **Sale** — seleziona una o più sale da riservare
-   - **Risorse** — seleziona una o più risorse da riservare
+   - **Risorse** — seleziona una o più risorse da riservare. Per una risorsa di cui possiedi più di un'unità, sotto l'elenco compare una casella **Quantità** con quante sono disponibili (ad esempio "3 disponibili"). Inserisci quante ne servono per questo evento; parte da 1 e non può superare il numero che possiedi.
 3. Una volta selezionata una sala o una risorsa, puoi impostare **Allestimento (min prima)** e **Smontaggio (min dopo)**. Questi margini estendono la prenotazione in entrambe le direzioni, così lo spazio è riservato per l'allestimento e la pulizia, anche se gli orari di inizio e fine dell'evento restano gli stessi.
 4. Per ripetere la prenotazione, imposta prima l'**Inizio**, poi seleziona **Si ripete** e configura la ricorrenza:
    - **Intervallo** -- ogni quanto si ripete (ad esempio 2 con Settimana per ogni 2 settimane).

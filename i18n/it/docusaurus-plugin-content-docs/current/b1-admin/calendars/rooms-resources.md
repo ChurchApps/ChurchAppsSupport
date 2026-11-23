@@ -31,11 +31,11 @@ Le sale sono spazi fisici che possono essere riservati insieme agli eventi del c
 
 1. Nella scheda **Sale**, fai clic su **Aggiungi sala** in cima alla pagina.
 2. Inserisci un **Nome sala**.
-3. Facoltativamente imposta una **Capienza** (numero massimo di persone) e una **Descrizione**. Entrambe compaiono accanto alla sala quando le persone scelgono le sale per un evento.
+3. Facoltativamente imposta una **Capienza** (numero massimo di persone) e una **Descrizione**. Entrambe compaiono accanto alla sala quando le persone scelgono le sale per un evento. Puoi anche scegliere o digitare una **Categoria** (ad esempio Santuario, Cucina o AV). Le sale con la stessa categoria sono raggruppate sotto un'intestazione quando le persone scelgono le sale per un evento, e la categoria diventa un filtro in questa pagina.
 4. Imposta un **Gruppo di approvazione** se le prenotazioni richiedono un via libera. Le prenotazioni fatte dai membri di quel gruppo vengono approvate automaticamente; quelle di chiunque altro restano **In attesa** finché non vengono approvate nella pagina [Approvazioni](./approvals.md), e i membri del gruppo ricevono un'email sulle nuove richieste. Lascia su **Nessuna approvazione necessaria** per approvare automaticamente ogni prenotazione.
 5. Fai clic su **Salva**.
 
-L'elenco delle sale mostra per ciascuna il **Nome sala**, la **Capienza** e il **Gruppo di approvazione**. Le sale disattivate mostrano un badge **Inattivo** accanto al nome.
+L'elenco delle sale mostra per ciascuna il **Nome sala**, la **Categoria**, la **Capienza** e il **Gruppo di approvazione**. Quando almeno una sala ha una categoria, sotto le schede compare un pulsante filtro per ogni categoria; fai clic su uno per mostrare solo le sale di quella categoria, e di nuovo per mostrarle tutte. Le sale disattivate mostrano un badge **Inattivo** accanto al nome.
 
 ### Modificare o eliminare una sala {#editing-or-deleting-a-room}
 
@@ -50,8 +50,8 @@ Le risorse sono oggetti che possono essere prenotati insieme a un evento -- attr
 ### Aggiungere una risorsa {#adding-a-resource}
 
 1. Fai clic sulla scheda **Risorse**, poi su **Aggiungi risorsa**.
-2. Inserisci un **Nome risorsa** e, facoltativamente, una **Descrizione**.
-3. Imposta la **Quantità** che possiedi (ad esempio 3 proiettori). Ogni evento ne prenota una, e B1 ti avvisa quando più eventi contemporanei la prenotano rispetto a quante ne hai.
+2. Inserisci un **Nome risorsa** e, facoltativamente, una **Descrizione** e una **Categoria**. Una categoria raggruppa la risorsa sotto un'intestazione quando le persone scelgono le risorse per un evento, come avviene per le sale.
+3. Imposta la **Quantità** che possiedi (ad esempio 3 proiettori). Quando la quantità è maggiore di uno, chi prenota la risorsa per un evento sceglie quante ne servono (una per impostazione predefinita), e B1 ti avvisa quando gli eventi contemporanei ne prenotano più di quante ne hai. Lascia la quantità vuota per un singolo articolo; l'elenco **Risorse** mostra una quantità vuota per questo.
 4. Imposta un **Gruppo di approvazione** se qualcuno deve approvare i prestiti delle risorse. Funziona come per le sale.
 5. Fai clic su **Salva**.
 

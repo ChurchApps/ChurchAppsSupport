@@ -50,7 +50,7 @@ Use the **Room / Resource** dropdown at the top left to narrow the calendar to a
    - **Start** and **End** date/time *(required; End must be after Start)*
    - **Visibility** — Public or Private
    - **Rooms** — select one or more rooms to reserve
-   - **Resources** — select one or more resources to reserve
+   - **Resources** — select one or more resources to reserve. For a resource you own more than one of, a **Quantity** box appears below the list with how many are available (for example, "3 available"). Enter how many this event needs; it starts at 1 and can't go above the number you own.
 3. Once a room or resource is selected, you can set **Setup (min before)** and **Teardown (min after)**. These pad the booking on both ends so the space is reserved for setup and cleanup, even though the event start/end times stay the same.
 4. To repeat the booking, set the **Start** first, then check **Repeats** and configure the recurrence:
    - **Interval** -- how often it repeats (for example, 2 with Week for every 2 weeks).

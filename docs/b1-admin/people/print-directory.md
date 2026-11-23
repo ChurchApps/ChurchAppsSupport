@@ -23,12 +23,18 @@ The Print Directory feature generates a formatted, printable member directory fo
 
 1. Navigate to **People** in B1 Admin.
 2. Click **Print Directory** in the People page header.
-3. The Print Directory opens in a new browser tab and begins loading your directory data.
-4. After about 1.5 seconds, your browser's print dialog will appear automatically.
+3. The Print Directory opens in a new browser tab and loads your directory data.
+4. Choose what to include (see below), then click **Print** in the bar at the top of the page to open your browser's print dialog. Click **Close** to go back to the People page without printing.
 
 :::tip
 The directory opens in a separate tab so you can print it without leaving the People page. After the print dialog closes, that tab switches to the People page, so you can close it or keep working there.
 :::
+
+### Choosing What to Include {#choosing-what-to-include}
+
+The bar at the top of the directory has an **Include** checkbox for each kind of information: **Photos**, **Address**, **Phone**, **Email**, **Birthdays**, and **Anniversaries**. All of them are checked the first time. Uncheck any you want to leave out, and the preview below updates right away. The bar itself does not print.
+
+B1 remembers your choices in this browser, so the next directory you print starts with the same fields.
 
 ## What Gets Included
 
@@ -62,13 +68,15 @@ The first page includes:
 
 The remaining pages list households alphabetically by last name. Each household card shows:
 
-- **Photos** -- Circular thumbnails for each household member, with their name below
-- **Household display name** -- For example, "The Smith Family", "John & Jane Doe", or just the person's name for individuals
+- **Household display name** -- For example, "The Smith Family", "John & Jane Doe", or just the person's name for individuals. If the household has a name saved in B1, that name is used as the family's last name. A parent and child in the same household print as a family ("The Smith Family"); "John & Jane Doe" is only used for two adults.
+- **Photos** -- Circular thumbnails for each household member, with their first name below. A member whose last name differs from the household's shows their own last name too (for example, "Emma Jones" in "The Smith Family").
 - **Address** -- Street address, city, state, and zip
-- **Phone** -- The home number, or a mobile number if no one in the household has a home number
-- **Email** -- Primary email address
+- **Phone** -- Every home, mobile, and work number in the household. When more than one person is in the household, each number is labeled with the first name of the member it belongs to (for example, "Jane: 555-0142"). A number that several members share prints once, without a name.
+- **Email** -- Each member's email, labeled the same way
 - **Birthdays** -- Each member's first name and birthday (month and day)
 - **Anniversary** -- If recorded
+
+Members are listed in household order: the **Head**, then the **Spouse**, then **Children** (oldest first), then anyone else in the household. If you turn off **Photos**, the members' names are listed under the household name instead, unless the household name already includes them (as in "John & Jane Doe").
 
 Households are organized into **alphabetical sections** (A, B, C, ...) with a decorative section header before each letter group. Two household cards appear side by side on each row.
 
@@ -81,7 +89,7 @@ The directory is formatted for **letter-size paper** (8.5" × 11") with 0.5-inch
 - Portrait orientation is recommended
 
 :::info
-The directory respects page breaks — household cards and section headers will not be split across pages.
+The directory respects page breaks. Household cards are printed two to a row, and a row is never split across pages, so a family's card always stays on one page. A letter's section header always prints on the same page as the first households under it.
 :::
 
 ## Related Articles

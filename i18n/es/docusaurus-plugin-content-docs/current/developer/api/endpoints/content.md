@@ -233,6 +233,8 @@ Ruta base: `/content/events`
 | GET | `/timeline/group/:groupId?eventIds=` | JWT | — | Cargar los eventos de la línea de tiempo de un grupo (incluye las fechas de excepción, para que se puedan omitir las ocurrencias eliminadas) |
 | GET | `/timeline?eventIds=` | JWT | — | Cargar los eventos de la línea de tiempo de los grupos del usuario actual (incluye las fechas de excepción) |
 | GET | `/subscribe?churchId=&groupId=&curatedCalendarId=` | Pública | — | Suscribirse a los eventos como feed de calendario ICS |
+| GET | `/subscribe?churchId=&personId=&token=` | Token | — | Feed ICS personal con los eventos de todos los grupos a los que pertenece la persona. `token` es un HMAC de los IDs de la iglesia y de la persona firmado con el secreto JWT de la API (rotarlo revoca todos los enlaces personales); un token incorrecto devuelve `401` |
+| GET | `/subscribe/mine` | JWT | — | Devuelve `{ churchId, personId, token }` de la persona que inició sesión para que el cliente construya la URL de su feed personal. Devuelve `400` si el usuario no tiene registro de persona |
 | GET | `/group/:groupId` | JWT | — | Obtener los eventos de un grupo (incluye las fechas de excepción) |
 | GET | `/public/group/:churchId/:groupId` | Pública | — | Obtener los eventos públicos de un grupo |
 | GET | `/public/:churchId/:id` | Pública | — | Obtener un evento para su página pública, con `roomNames` (salas de las reservas que no están rechazadas). Devuelve `null` para eventos pendientes o rechazados y para eventos privados que no admiten inscripciones |
@@ -287,10 +289,13 @@ Ruta base: `/content/files`
 |--------|------|---------------|---------|-------------|
 | GET | `/:contentType/:contentId` | JWT | — | Obtener archivos por tipo de contenido e ID de contenido |
 | GET | `/` | JWT | — | Listar todos los archivos del sitio web de la iglesia |
-| GET | `/:id` | JWT | — | Obtener un archivo por ID |
+| GET | `/:id` | JWT | —* | Obtener un archivo por ID. *Los documentos de personas (`contentType=person`) necesitan People.View |
+| GET | `/download/:id/link` | JWT | People.View* | Devuelve `{ url }` para descargar un archivo. *Solo para documentos de personas: la URL es un enlace firmado de corta duración a `/download/:id?exp=&sig=`; los demás archivos devuelven su `contentPath` público |
 | POST | `/` | JWT | Content.Edit* | Subir archivos (base64). *También permitido si el usuario es miembro del grupo que corresponde a `contentId` |
 | POST | `/postUrl` | JWT | Content.Edit* | Obtener una URL prefirmada de S3 para subir archivos. *También permitido para miembros del grupo. Máximo 100 MB por elemento de contenido |
 | DELETE | `/:id` | JWT | Content.Edit* | Eliminar un archivo y quitarlo del almacenamiento. *También permitido para miembros del grupo |
+
+Los documentos de personas usan `contentType=person` con el ID de la persona como `contentId`. Listarlos (`GET /person/:personId`) necesita People.View, y subir o eliminarlos necesita People.Edit en lugar de Content.Edit. Sus archivos son privados: nunca se sirven desde una ruta pública, cada subida está limitada a 25 MB (en base64) y 100 MB por persona, y se eliminan cuando se anonimizan los datos de la persona. Los enlaces de persona se guardan como enlaces con `category=personLink` y `linkData` con el ID de la persona, bajo las mismas reglas de People.View / People.Edit.
 
 ## Galería
 

@@ -127,7 +127,7 @@ Zeitpunkt und Inhalt der Erinnerungen werden pro **Planart** festgelegt, sodass 
 1. Wählen Sie im Bereich **Dienste** den Dienstbereich, der die Planart enthält.
 2. Klicken Sie in der Liste **Planarten** neben der Planart auf **Bearbeiten**.
 3. Klappen Sie den Abschnitt **Erinnerungen** auf und aktivieren Sie **Erinnerungen für Pläne dieser Art senden**.
-4. Wählen Sie unter **Wann sollen Erinnerungen versendet werden?** bis zu drei Zeitpunkte: **7 Tage vorher**, **3 Tage vorher**, **2 Tage vorher**, **1 Tag vorher** oder **Am Tag selbst**.
+4. Wählen Sie unter **Wann sollen Erinnerungen versendet werden?** bis zu drei Zeitpunkte. Nutzen Sie die Schnellauswahl (**7 Tage vorher**, **3 Tage vorher**, **2 Tage vorher**, **1 Tag vorher** oder **Am Tag selbst**) oder geben Sie im Feld **Andere** eine beliebige Anzahl von Tagen bis 14 ein und klicken Sie auf **Hinzufügen**. Findet der Gottesdienst an einem Sonntag statt, ist 6 Tage vorher der Montag.
 5. Legen Sie die **Uhrzeit**, zu der die Erinnerungen versendet werden, fest.
 6. Fügen Sie optional eine **Nachricht** hinzu. Lassen Sie das Feld leer, um den Standardtext der Erinnerung zu verwenden.
 7. Wählen Sie unter **Senden über** **Push**, **E-Mail** und, falls Ihre Gemeinde einen [SMS-Anbieter](../settings/church-settings.md#texting) verbunden hat, **SMS**.

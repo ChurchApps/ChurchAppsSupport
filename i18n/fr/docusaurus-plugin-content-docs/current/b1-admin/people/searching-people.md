@@ -69,7 +69,7 @@ Toutes les informations n'ont pas besoin d'être visibles en même temps. Vous p
    - **Courriel principal** et **Téléphone principal** (le numéro mobile, ou le numéro de domicile ou de travail en l'absence de mobile)
    - **Date de naissance**, **Anniversaire (sans année)** et **Âge**
    - **Genre**, **Statut d'appartenance**, **Campus**, **Situation matrimoniale** et **Anniversaire de mariage**
-   - **Notes pour badge**
+   - **Notes pour badge** et **Numéro de donateur**
    - **Date d'ajout** -- date de création de la fiche de la personne
    - **Option de suppression** -- ajoute une icône de suppression à chaque ligne (proposée uniquement si vous pouvez modifier les personnes)
 3. Le tableau se met à jour immédiatement pour refléter vos choix. Cliquez sur **Terminé** (ou **Fermer**) pour fermer la boîte de dialogue **Choisir les colonnes**. B1 mémorise vos colonnes sur cet appareil.
@@ -95,9 +95,13 @@ Pour des requêtes plus avancées -- par exemple, retrouver toutes les personnes
 
 ## Recherche avancée {#advanced-search}
 
-La recherche avancée vous permet de construire des filtres précis en combinant plusieurs conditions. Ouvrez-la en cliquant sur **Avancée** sous la zone de recherche de la page Personnes, puis développez une catégorie et cochez les champs sur lesquels filtrer (vous pouvez cliquer sur le nom du champ ou sur sa case), en choisissant un opérateur et une valeur pour chacun. Les catégories comprennent **Noms**, **Démographie**, **Coordonnées**, **Appartenance et groupes** (statut d'appartenance, campus, date d'ajout et appartenance aux groupes), **Activité** (dons et fréquentation) et **Champs personnalisés**.
+La recherche avancée vous permet de construire des filtres précis en combinant plusieurs conditions. Ouvrez-la en cliquant sur **Avancée** sous la zone de recherche de la page Personnes, puis développez une catégorie et cochez les champs sur lesquels filtrer (vous pouvez cliquer sur le nom du champ ou sur sa case), en choisissant un opérateur et une valeur pour chacun. Les catégories comprennent **Noms**, **Démographie**, **Coordonnées**, **Appartenance et groupes** (statut d'appartenance, campus, date d'ajout, appartenance aux groupes et catégorie de groupe), **Activité** (dons et fréquentation) et **Champs personnalisés**.
 
 Il n'y a pas de bouton de recherche : les résultats se mettent à jour automatiquement environ une demi-seconde après que vous modifiez un filtre, et les personnes doivent correspondre à chaque filtre coché. Les filtres activés apparaissent sous forme de pastilles au-dessus des catégories : cliquez sur le **x** d'une pastille pour retirer ce filtre, ou sur **Tout effacer** pour les retirer tous. Cliquez de nouveau sur **Avancée** pour masquer le panneau.
+
+**Statut d'appartenance** vous permet de choisir plusieurs statuts à la fois : ouvrez sa liste et cochez chaque statut voulu. Choisissez **est l'un de** pour trouver les personnes ayant l'un des statuts cochés (par exemple **Membre** et **Participant régulier**), ou **n'est aucun de** pour exclure ces statuts (par exemple toutes les personnes sauf **Inactif** et **Décédé**).
+
+**Catégorie de groupe** permet de trouver les personnes selon le type de groupe auquel elles appartiennent, plutôt qu'un groupe à la fois. Choisissez une catégorie, comme *Petits groupes*, puis **est membre de** pour trouver toutes les personnes présentes dans un groupe de cette catégorie, ou **n'est pas membre de** pour trouver les personnes qui ne figurent dans aucun d'eux. Ce filtre n'apparaît que si au moins un de vos groupes a une catégorie (son **Nom de catégorie**, voir [Créer des groupes](../groups/creating-groups.md)), et il utilise les catégories des groupes réguliers, et non des équipes de service. Si vous enregistrez une recherche par catégorie de groupe comme [liste](./lists.md), la liste conserve les groupes faisant partie de la catégorie au moment de l'enregistrement ; un groupe ajouté plus tard à la catégorie n'y figure pas tant que vous n'enregistrez pas à nouveau la liste.
 
 Pour retrouver les nouvelles personnes, ouvrez **Appartenance et groupes** et cochez **Date d'ajout**. Le filtre est réglé par défaut sur **dans les N derniers jours** avec 30 renseignés : vous pouvez ainsi retrouver en un clic toutes les personnes ajoutées au cours du dernier mois. Modifiez le nombre de jours, ou passez sur *égal à / après / avant* pour choisir une date. **Date de naissance** et **Anniversaire de mariage** proposent aussi **dans les N derniers jours**. La date d'ajout n'est enregistrée que pour les personnes créées depuis fin octobre 2026 ; les personnes ajoutées auparavant n'ont pas de date, et ce filtre ne les trouve donc pas.
 

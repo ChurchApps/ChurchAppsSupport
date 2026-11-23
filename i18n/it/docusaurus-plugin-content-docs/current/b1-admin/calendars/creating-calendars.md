@@ -13,7 +13,7 @@ Creare un calendario in B1 Admin ti permette di costruire una vista curata degli
 
 ## Video di formazione {#training-video}
 
-<YouTube id="Ko3kgsCSLFs" title="Creare calendari, eventi e prenotazioni di sale in B1" next="Iscrizioni agli eventi ed eventi a pagamento in B1" nextUrl="/docs/b1-admin/calendars/paid-registrations" />
+<YouTube id="UM-Wpzfrr-A" title="Creare calendari, eventi e prenotazioni di sale in B1" next="Iscrizioni agli eventi ed eventi a pagamento in B1" nextUrl="/docs/b1-admin/calendars/paid-registrations" />
 
 <div class="prereqs">
 <h4>Prima di iniziare</h4>

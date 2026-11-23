@@ -127,7 +127,7 @@ Tempistica e contenuto dei promemoria si impostano per **tipo di piano**, così 
 1. Dall'area **Servizio**, seleziona il ministero che contiene il tipo di piano.
 2. Nell'elenco **Tipi di piano**, fai clic su **Modifica** accanto al tipo di piano.
 3. Espandi la sezione **Promemoria** e attiva **Invia promemoria per i piani di questo tipo**.
-4. Sotto **Quando devono essere inviati i promemoria?**, scegli fino a tre tempistiche: **7 giorni prima**, **3 giorni prima**, **2 giorni prima**, **1 giorno prima** oppure **Il giorno stesso**.
+4. Sotto **Quando devono essere inviati i promemoria?**, scegli fino a tre tempistiche. Usa le scelte rapide (**7 giorni prima**, **3 giorni prima**, **2 giorni prima**, **1 giorno prima**, **Il giorno stesso**) oppure scrivi un numero qualsiasi di giorni, fino a 14, nella casella **Altro** e clicca su **Aggiungi**. Per un culto della domenica, 6 giorni prima è il lunedì.
 5. Imposta l'**Orario del giorno** in cui vengono inviati i promemoria.
 6. Se vuoi, aggiungi un **Messaggio**. Lascialo vuoto per usare il testo predefinito del promemoria.
 7. Sotto **Invia tramite**, scegli **Notifica push**, **Email** e, se la tua chiesa ha collegato un [fornitore di SMS](../settings/church-settings.md#texting), **SMS**.

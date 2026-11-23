@@ -13,7 +13,7 @@ Mit einem Kalender in B1 Admin erstellen Sie eine kuratierte Ansicht von Ereigni
 
 ## Schulungsvideo {#training-video}
 
-<YouTube id="Ko3kgsCSLFs" title="Kalender, Ereignisse und Raumbuchungen in B1 erstellen" next="Veranstaltungsanmeldung und kostenpflichtige Ereignisse in B1" nextUrl="/docs/b1-admin/calendars/paid-registrations" />
+<YouTube id="UM-Wpzfrr-A" title="Kalender, Ereignisse und Raumbuchungen in B1 erstellen" next="Veranstaltungsanmeldung und kostenpflichtige Ereignisse in B1" nextUrl="/docs/b1-admin/calendars/paid-registrations" />
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>

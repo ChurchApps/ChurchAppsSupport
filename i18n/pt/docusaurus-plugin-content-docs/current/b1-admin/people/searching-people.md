@@ -69,7 +69,7 @@ Nem todas as informações precisam estar visíveis ao mesmo tempo. Você pode e
    - **E-mail principal** e **Telefone principal** (o celular, ou o telefone residencial ou comercial quando não há celular)
    - **Data de nascimento**, **Aniversário (sem ano)** e **Idade**
    - **Gênero**, **Situação de membro**, **Campus**, **Estado civil** e **Aniversário de casamento**
-   - **Observações para crachá**
+   - **Observações para crachá** e **Número de doador**
    - **Data de cadastro** -- quando o registro da pessoa foi criado
    - **Opção de exclusão** -- adiciona um ícone de exclusão a cada linha (oferecido somente se você puder editar pessoas)
 3. A tabela é atualizada imediatamente para refletir as suas escolhas. Clique em **Concluído** (ou **Fechar**) para fechar a caixa de diálogo **Selecionar colunas**. O B1 lembra as suas colunas neste dispositivo.
@@ -95,9 +95,13 @@ Para consultas mais avançadas -- como encontrar todas as pessoas que não frequ
 
 ## Pesquisa avançada {#advanced-search}
 
-A Pesquisa avançada permite criar filtros precisos combinando condições. Abra-a clicando em **Avançada** abaixo da caixa de pesquisa na página Pessoas; depois, expanda uma categoria e marque os campos pelos quais deseja filtrar (você pode clicar no nome do campo ou na caixa dele), escolhendo um operador e um valor para cada um. As categorias incluem **Nomes**, **Demografia**, **Informações de contato**, **Membresia e grupos** (situação de membro, campus, data de cadastro e participação em grupos), **Atividade** (doações e presença) e **Campos personalizados**.
+A Pesquisa avançada permite criar filtros precisos combinando condições. Abra-a clicando em **Avançada** abaixo da caixa de pesquisa na página Pessoas; depois, expanda uma categoria e marque os campos pelos quais deseja filtrar (você pode clicar no nome do campo ou na caixa dele), escolhendo um operador e um valor para cada um. As categorias incluem **Nomes**, **Demografia**, **Informações de contato**, **Membresia e grupos** (situação de membro, campus, data de cadastro e participação em grupos e categoria de grupo), **Atividade** (doações e presença) e **Campos personalizados**.
 
 Não há botão de pesquisar: os resultados são atualizados automaticamente cerca de meio segundo depois que você altera um filtro, e as pessoas precisam atender a todos os filtros marcados. Os filtros ativados aparecem como chips acima das categorias -- clique no **x** de um chip para removê-lo, ou em **Limpar tudo** para removê-los todos. Clique em **Avançada** novamente para ocultar o painel.
+
+**Situação de membro** permite escolher várias situações de uma vez: abra a lista e marque cada situação que quiser. Escolha **é qualquer uma de** para encontrar pessoas com qualquer uma das situações marcadas (por exemplo, **Membro** e **Frequentador regular**), ou **não é nenhuma de** para deixar essas situações de fora (por exemplo, todos, exceto **Inativo** e **Falecido**).
+
+**Categoria de grupo** encontra pessoas pelo tipo de grupo em que estão, e não um grupo de cada vez. Escolha uma categoria, como *Pequenos Grupos*, e escolha **é membro de** para encontrar pessoas em qualquer grupo dessa categoria, ou **não é membro de** para encontrar pessoas que não estão em nenhum deles. Ele só aparece se pelo menos um dos seus grupos tiver uma categoria (o seu **Nome da Categoria**, veja [Criando grupos](../groups/creating-groups.md)), e usa as categorias dos grupos regulares, não as das equipes de escala. Se você salvar uma pesquisa por Categoria de grupo como uma [Lista](./lists.md), a lista mantém os grupos que estavam na categoria no momento em que foi salva; um grupo adicionado à categoria depois não entra até que você salve a lista novamente.
 
 Para encontrar pessoas recém-cadastradas, abra **Membresia e grupos** e marque **Data de cadastro**. O filtro começa em **nos últimos N dias**, com 30 preenchido, para que você encontre todas as pessoas adicionadas no último mês com um clique; altere o número de dias ou mude para *igual a / depois de / antes de* para escolher uma data. **Data de nascimento** e **Aniversário de casamento** também oferecem **nos últimos N dias**. A data de cadastro só é registrada para pessoas criadas desde o final de outubro de 2026; pessoas adicionadas antes não têm data, então este filtro não as encontra.
 

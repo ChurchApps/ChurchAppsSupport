@@ -46,6 +46,8 @@ Klicken Sie unter **Druckbare Bescheinigungen** auf **Alle drucken** (die Schalt
 
 Wenn Sie unter [Website > Erscheinungsbild](../website/appearance.md) ein **Logo für helle Hintergründe** hochgeladen haben, wird es zentriert oben auf jeder Bescheinigung über dem Titel der Bescheinigung gedruckt. Das gilt für **Alle drucken**, für die Bescheinigung einer einzelnen Person, die aus ihrem Datensatz gedruckt wird, und für die Bescheinigungen, die Mitglieder selbst über die Seite **Spenden** von B1.church drucken.
 
+Wenn eine spendende Person in ihrem [Profil](../people/adding-people.md#editing-details) eine **Spendernummer** hat, wird sie auf der Bescheinigung und auf den Zuwendungsbelegen als „Spendernummer:“ zusammen mit den Kontaktdaten gedruckt. Spendende ohne Nummer sehen auf der Bescheinigung keine Zeile mit der Spendernummer.
+
 :::tip
 Erstellen Sie Ihre Bescheinigungen früh im Januar, solange Ihre Unterlagen noch aktuell sind. Prüfen Sie vor dem Erstellen genau, ob Ihre Fonds korrekt als steuerlich absetzbar markiert sind – nur Spenden an steuerlich absetzbare Fonds sind enthalten.
 :::

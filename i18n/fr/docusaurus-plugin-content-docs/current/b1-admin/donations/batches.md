@@ -29,7 +29,7 @@ Lorsque vous accédez à **Dons > Lots**, vous voyez la liste de vos lots. Chaqu
 - **Total** -- le montant total en dollars
 - **Statut** -- **Ouvert** ou **Fermé** (voir [Fermer et rouvrir un lot](#closing-and-reopening-a-batch))
 
-Au-dessus de la liste, des boutons par année vous permettent d'afficher uniquement les lots d'une année, ou **Tous** les lots. Un résumé sur une ligne indique le nombre de lots, le nombre de dons et le montant total des lots affichés.
+Au-dessus de la liste, des boutons par année vous permettent d'afficher uniquement les lots d'une année, ou **Tous** les lots. À côté, les boutons **Tous**, **Ouverts** et **Fermés** filtrent la liste par statut. La page s'ouvre sur **Ouverts**, pour que vous voyiez les lots encore en cours, et les lots terminés sont accessibles en un clic sous **Fermés** ou **Tous**. Si tous les lots sont fermés, la liste l'indique et vous invite à choisir **Tous**. Un résumé sur une ligne indique le nombre de lots, le nombre de dons et le montant total des lots affichés.
 
 ## Créer un nouveau lot {#creating-a-new-batch}
 

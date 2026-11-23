@@ -55,7 +55,7 @@ B1은 사람의 성을 따서 이름을 붙인 새 가구를 그 사람을 위�
 
 가구의 다른 구성원과 주소를 공유하는 사람의 주소를 바꾸면, B1은 새 주소를 가구 전체에 적용할지 묻습니다. 이 양식에는 사람을 삭제하는 **Delete** 버튼과, 사람의 데이터를 내보내거나 익명화하는 **Data Management** 섹션도 있습니다([데이터 보안](../settings/data-security.md#using-the-data-management-tools) 참고).
 
-프로필 왼쪽에는 사람의 사진, 이름, 나이, 성별, 혼인 상태, 캠퍼스, 교인 상태, 연락처, 모든 [사용자 지정 필드](../settings/custom-fields.md) 값, 가구가 표시됩니다. 이름 아래의 태그는 사람이 **Has login**(B1 계정 보유), **Hidden from directory**(디렉터리에서 숨김), 또는 이름표 메모가 있는지 보여 줍니다. 가구 위의 **Added**는 기록이 생성된 날짜를 보여 줍니다(2026년 10월 말 이후에 추가된 사람에게만 표시됩니다). 사진을 클릭하면 변경할 수 있습니다. 가구 아래에는 **Edit**, **Email**, **Text** 버튼(아래 참고)과 몇 가지 추가 작업이 있습니다: **Workflow**(사람을 [워크플로](../serving/workflows.md)에 추가), **Merge**, **Export**, **Export Data**. 사람이 가구에 속해 있다면, **Pickup** 섹션에 [체크인](../attendance/checkin-safety.md#trusted-and-not-authorized-pickup-people)에서 아이를 데려갈 수 있는 사람들이 나열됩니다.
+프로필 왼쪽에는 사람의 사진, 이름, 나이, 성별, 혼인 상태, 캠퍼스, 교인 상태, 연락처, 모든 [사용자 지정 필드](../settings/custom-fields.md) 값, 가구가 표시됩니다. 이름 아래의 태그는 사람이 **Has login**(B1 계정 보유), **Hidden from directory**(디렉터리에서 숨김), 또는 이름표 메모가 있는지 보여 줍니다. 가구 위의 **Added**는 기록이 생성된 날짜를 보여 줍니다(2026년 10월 말 이후에 추가된 사람에게만 표시됩니다). 사진을 클릭하면 변경할 수 있습니다. 가구 아래에는 **Edit**, **Email**, **Text** 버튼(아래 참고)과 몇 가지 추가 작업이 있습니다: **Workflow**(사람을 [워크플로](../serving/workflows.md)에 추가), **Merge**, **Export**, **Export Data**. 사람이 가구에 속해 있다면, **Pickup** 섹션에 [체크인](../attendance/checkin-safety.md#trusted-and-not-authorized-pickup-people)에서 아이를 데려갈 수 있는 사람들이 나열됩니다. 사람 검색에서 추가한 픽업 담당자는 이름 아래에 본인 기록의 전화번호가 표시되며, 이를 클릭하면 전화를 걸 수 있습니다.
 
 프로필의 나머지 부분에는 관련 정보 종류마다 요약 섹션이 있습니다:
 
@@ -63,6 +63,7 @@ B1은 사람의 성을 따서 이름을 붙인 새 가구를 그 사람을 위�
 - **Donations** — 올해의 헌금을 보여 주며, 비공제 기금에 대한 헌금도 포함됩니다. **All years**를 클릭하면 전체 [헌금 내역](../donations/recording-donations.md)을, **Log a gift**를 클릭하면 새 헌금을 기록할 수 있습니다. 교회에서 [헌금 개인정보 보호](../settings/church-settings.md#giving-privacy)를 켰다면, **Show giving**을 클릭하기 전까지 금액은 가려져 있습니다.
 - **Groups** — 사람의 [그룹 구성원 자격](../groups/group-members.md)을 나열하며, 기록이 있는 경우 각 그룹에 **Joined**와 가입 날짜를 표시합니다.
 - **Notes** — 사람에 대한 최근 메모(목회 돌봄, 후속 조치 등)를 보여 줍니다. **All notes**를 클릭하면 메모를 읽고 추가할 수 있습니다. 각 메모에는 작성자와 게시된 날짜 및 시간이 표시됩니다. 메모의 서식을 바꾸려면 메모 상자에서 텍스트를 드래그하여 선택한 다음, 작은 팝업에서 **Bold**, **Italic**, **Bulleted list**, **Numbered list**를 고르세요(또는 **Ctrl+B** / **Ctrl+I**를 누르세요. Mac에서는 **Cmd**). 게시된 메모에는 서식이 표시됩니다. 메모를 삭제하려면 되돌릴 수 없으므로 먼저 확인을 요청합니다. 모든 사람의 최근 메모를 한꺼번에 보려면 [메모](./notes.md) 페이지를 사용하세요.
+- **Documents** — 사람의 기록에 보관된 비공개 파일과 링크(예: 세례 증명서, 신원 조회 양식. 아래 [사람 문서](#person-documents) 참고)
 - **Forms** — 사람의 양식과 각 양식의 제출 여부를 나열합니다(아래 [양식 사용하기](#working-with-forms) 참고).
 - **Requests & registrations** — 사람의 방과 자원 [행사 요청](../calendars/approvals.md)(요청한 방이나 자원과 **Pending**, **Approved**, **Rejected** 상태 포함)과 [행사 등록](../calendars/paid-registrations.md)(등록한 인원 수와 **Registered**, **Pending**, **Waitlisted**, **Cancelled** 상태 포함)을 최신순으로 나열합니다. 최근 다섯 개가 표시되며, 전체 목록은 **All requests**를 클릭하세요. [승인](../calendars/approvals.md) 페이지를 사용할 수 있다면 행사 요청이, 등록을 볼 수 있다면 행사 등록이 보입니다. 둘 다 없으면 이 섹션은 숨겨집니다.
 
@@ -91,6 +92,17 @@ B1에서 보내는 이메일은 그룹 이메일과 같은 승인 및 일일 한
 ### 문자 알림 {#text-reminders}
 
 작업, 행사, 봉사 알림은 문자 메시지를 켜 둔 사람에게만 문자로 발송됩니다. 같은 문자 제공업체, 권한, 휴대폰 번호가 있다면, 사람의 기록에서 휴대폰 번호 아래 줄에 **Text reminders**가 **On** 또는 **Off**로 표시됩니다. 알림 문자를 보내기 시작하려면 **Turn on**을, 중지하려면 **Turn off**를 클릭하세요. 이것은 본인의 [알림 설정](../../b1-church/getting-started/notification-preferences.md)에 있는 **Text messages**와 같은 스위치이므로, 둘 중 누구나 바꿀 수 있습니다. 교회의 문자에 STOP으로 답장한 사람은 **Text reminders**를 켜 두었더라도 알림 문자를 받지 않습니다.
+
+## 사람 문서 {#person-documents}
+
+사람의 프로필에 있는 **Documents** 섹션에는 그 사람에게 속한 파일과 링크가 보관됩니다. 예를 들면 세례 증명서나 교인 증명서, 서명된 봉사 동의서, 신원 조회 링크 등입니다. 사람을 볼 수 있는 직원은 이 섹션을 볼 수 있으며, 사람을 수정할 수 있는 직원은 문서를 추가하고 삭제할 수도 있습니다.
+
+- **Upload** -- **Upload**를 클릭하고 파일을 고른 다음, **Upload**를 다시 클릭하여 저장하세요.
+- **Add link** -- **Add link**를 클릭하고 **Name**과 **Web address**(반드시 `http://` 또는 `https://`로 시작해야 함)를 입력한 다음, **Add link**를 클릭하세요. 이름을 비워 두면 웹 주소가 이름으로 사용됩니다.
+
+각 문서는 **Name**, **Size**(링크의 경우 **Link**), 그리고 **Added** 날짜와 함께 목록에 표시됩니다. 파일을 내려받으려면 **Download**를, 링크를 새 탭에서 열려면 **Open**을 클릭하세요. 하나를 삭제하려면 **Delete**를 클릭하고 확인하세요. 이 작업은 되돌릴 수 없습니다. 목록 아래에는 "2.4 MB of 100 MB used"와 같은 줄이 표시되어, 사람의 문서 보관 용량 100 MB 중 얼마나 사용했는지 보여 줍니다.
+
+사람 문서는 비공개입니다. 웹사이트의 [파일](../website/files.md)에는 나타나지 않으며, 성도나 공유 링크로는 열 수 없습니다. 내려받을 때마다 직원이 **Download**를 클릭할 때 만들어지는 단기 유효 링크를 사용합니다. 사람의 문서는 [사람의 데이터를 내보낼](../settings/data-security.md#using-the-data-management-tools) 때 함께 나열되며, 사람의 데이터를 익명화하면 삭제됩니다.
 
 ## 양식 사용하기 {#working-with-forms}
 
@@ -122,5 +134,7 @@ B1에서 보내는 이메일은 그룹 이메일과 같은 승인 및 일일 한
 4. **Add Household Member** 아래의 검색 상자에 사람의 이름을 입력하고 **Enter**를 누르거나 검색 아이콘을 클릭하세요. 입력하기 전에는 짧은 **Recent people** 목록이 표시됩니다. 이는 어떤 사람 검색에서든 가장 최근에 선택한 사람들이고, 그다음은 B1에서 가장 최근에 추가된 사람들입니다.
 5. 결과에 사람이 나타나면 그 사람의 이름이나 옆의 추가 아이콘을 클릭하세요.
 6. 가구 역할을 고르고 **Save**를 클릭하여 가구 설정을 마치세요.
+
+검색 창은 사람을 추가할 때마다 열린 상태로 남으므로, 나머지 가족을 차례로 계속 추가할 수 있습니다. 이미 가구에 속한 사람은 검색 결과에 나타나지 않습니다.
 
 사람이 아직 B1에 없다면, 검색 아래의 **Add New Person**을 클릭하세요. 이름, 호칭, 이메일, 휴대폰 번호와 함께 대화상자는 **Household Role**(Head, Spouse, Child, Other 중 하나)을 묻습니다. 새 사람이 생성되어 해당 역할로 이 가구에 들어갑니다. **Save**를 클릭하여 마치세요.

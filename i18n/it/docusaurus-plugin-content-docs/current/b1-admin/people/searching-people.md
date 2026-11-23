@@ -69,7 +69,7 @@ Non tutte le informazioni devono essere visibili contemporaneamente. Puoi scegli
    - **Email principale** e **Telefono principale** (il cellulare, oppure il numero di casa o di lavoro quando non c'è un cellulare)
    - **Data di nascita**, **Compleanno (senza anno)** ed **Età**
    - **Genere**, **Stato di membership**, **Sede**, **Stato civile** e **Anniversario**
-   - **Note per il cartellino**
+   - **Note per il cartellino** e **Numero donatore**
    - **Data di inserimento** -- quando è stata creata la scheda della persona
    - **Opzione di eliminazione** -- aggiunge un'icona di eliminazione a ogni riga (disponibile solo se puoi modificare le persone)
 3. La tabella si aggiorna subito in base alle tue selezioni. Clicca su **Fine** (oppure **Chiudi**) per chiudere la finestra **Seleziona colonne**. B1 ricorda le colonne scelte su quel dispositivo.
@@ -95,9 +95,13 @@ Per query più avanzate, come trovare tutti quelli che non sono venuti negli ult
 
 ## Ricerca avanzata {#advanced-search}
 
-La Ricerca avanzata ti permette di creare filtri precisi combinando condizioni. Aprila cliccando su **Avanzata** sotto la casella di ricerca nella pagina Persone, poi espandi una categoria e seleziona i campi su cui vuoi filtrare (puoi cliccare sul nome del campo oppure sulla sua casella), scegliendo per ciascuno un operatore e un valore. Le categorie includono **Nomi**, **Dati demografici**, **Dati di contatto**, **Membership e gruppi** (stato di membership, sede, data di inserimento e appartenenza ai gruppi), **Attività** (donazioni e presenze) e **Campi personalizzati**.
+La Ricerca avanzata ti permette di creare filtri precisi combinando condizioni. Aprila cliccando su **Avanzata** sotto la casella di ricerca nella pagina Persone, poi espandi una categoria e seleziona i campi su cui vuoi filtrare (puoi cliccare sul nome del campo oppure sulla sua casella), scegliendo per ciascuno un operatore e un valore. Le categorie includono **Nomi**, **Dati demografici**, **Dati di contatto**, **Membership e gruppi** (stato di membership, sede, data di inserimento, appartenenza ai gruppi e categoria del gruppo), **Attività** (donazioni e presenze) e **Campi personalizzati**.
 
 Non c'è un pulsante di ricerca: i risultati si aggiornano automaticamente circa mezzo secondo dopo aver cambiato un filtro, e le persone devono corrispondere a ogni filtro selezionato. I filtri attivi compaiono come etichette sopra le categorie: clicca sulla **x** di un'etichetta per rimuovere quel filtro, oppure su **Cancella tutto** per rimuoverli tutti. Clicca di nuovo su **Avanzata** per nascondere il pannello.
+
+**Stato di membership** ti permette di selezionare più stati contemporaneamente: apri il suo elenco e seleziona ciascuno stato che vuoi. Scegli **è uno qualsiasi di** per trovare le persone con uno qualsiasi degli stati selezionati (ad esempio **Membro** e **Frequentatore abituale**), oppure **non è nessuno di** per escludere questi stati (ad esempio tutti tranne **Inattivo** e **Deceduto**).
+
+**Categoria gruppo** trova le persone in base al tipo di gruppo in cui si trovano, anziché un gruppo alla volta. Scegli una categoria, ad esempio *Piccoli gruppi*, e seleziona **è membro di** per trovare tutti quelli che fanno parte di un gruppo di quella categoria, oppure **non è membro di** per trovare le persone che non ne fanno parte. Compare solo se almeno uno dei tuoi gruppi ha una categoria (il suo **Nome categoria**, vedi [Creare gruppi](../groups/creating-groups.md)), e usa le categorie dei gruppi normali, non quelle dei team di servizio. Se salvi una ricerca per **Categoria gruppo** come [Lista](./lists.md), la lista mantiene i gruppi che erano nella categoria al momento del salvataggio; un gruppo aggiunto alla categoria in seguito non è incluso finché non salvi di nuovo la lista.
 
 Per trovare le persone nuove, apri **Membership e gruppi** e seleziona **Data di inserimento**. Parte con **negli ultimi N giorni** e 30 già inserito, così puoi trovare con un clic tutti quelli aggiunti nell'ultimo mese; cambia il numero di giorni oppure passa a *uguale a / dopo / prima di* per scegliere una data. Anche **Data di nascita** e **Anniversario** offrono **negli ultimi N giorni**. La data di inserimento viene registrata solo per le persone create da fine ottobre 2026: le persone aggiunte in precedenza non hanno una data, quindi questo filtro non le trova.
 

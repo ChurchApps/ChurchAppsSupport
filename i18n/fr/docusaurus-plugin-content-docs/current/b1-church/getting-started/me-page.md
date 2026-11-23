@@ -39,6 +39,18 @@ Si un événement ou une inscription comporte une photo, une petite vignette s'a
 
 Si rien n'est prévu, vous verrez « Rien à venir » — vos créneaux de service, événements et inscriptions apparaîtront ici à mesure qu'ils seront programmés.
 
+### Vue mensuelle
+
+Utilisez les boutons **Liste** et **Calendrier** à côté du titre **À venir** pour basculer entre la liste et un calendrier mensuel. Le calendrier affiche le mois en cours avec un point sur chaque jour où il y a quelque chose pour vous, y compris les jours précédents du mois. Touchez les flèches à côté du nom du mois pour passer au mois précédent ou suivant, puis touchez un jour pour voir sous le calendrier ses services, inscriptions et événements (ou « Aucun événement ce jour-là. » s'il n'y en a pas). L'application se souvient de la vue choisie sur cet appareil.
+
+### S'abonner à votre calendrier {#subscribing-to-your-calendar}
+
+Sous **À venir**, touchez **S'abonner** pour ajouter les événements de vos groupes à l'application de calendrier de votre téléphone ou de votre ordinateur (Apple Calendrier, Google Agenda, Outlook, et d'autres). Le lien vous est personnel : il inclut les événements de chaque groupe dont vous êtes membre, et votre application de calendrier le tient à jour au fil des ajouts et modifications d'événements, ainsi que lorsque vous rejoignez ou quittez un groupe. Les affectations de service et les inscriptions n'en font pas partie.
+
+:::warning
+Toute personne qui possède votre lien d'abonnement peut voir les événements de vos groupes ; ne le partagez donc pas. Pour vous abonner au calendrier d'un seul groupe, utilisez plutôt le lien **S'abonner** des événements de ce groupe -- voir [Détails du groupe](../groups/group-details.md).
+:::
+
 ## Mes fiches et Mes tâches {#my-cards-and-my-tasks}
 
 Si le personnel de l'église vous a confié un suivi, deux sections supplémentaires apparaissent sous **À venir** :

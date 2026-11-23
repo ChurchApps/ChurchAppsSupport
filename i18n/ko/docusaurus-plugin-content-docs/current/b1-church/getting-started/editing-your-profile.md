@@ -14,7 +14,7 @@ description: "B1.church 교인 포털에서 연락처 정보, 가구원, 로그�
 
 ## 교육 영상 {#training-video}
 
-<YouTube id="SKqr2A_jdRQ" title="프로필 및 알림 업데이트하기" next="그룹에 가입하고 대화하기" nextUrl="/docs/b1-church/groups/browsing-groups" />
+<YouTube id="coxyPn5d5Mg" title="프로필 및 알림 업데이트하기" next="그룹에 가입하고 대화하기" nextUrl="/docs/b1-church/groups/browsing-groups" />
 
 <div class="prereqs">
 <h4>시작하기 전에</h4>

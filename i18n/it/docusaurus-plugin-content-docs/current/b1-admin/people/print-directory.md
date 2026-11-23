@@ -23,12 +23,18 @@ La funzione Stampa dell'anagrafe genera un'anagrafe dei membri formattata e stam
 
 1. Vai su **Persone** in B1 Admin.
 2. Clicca su **Stampa anagrafe** nell'intestazione della pagina Persone.
-3. La stampa dell'anagrafe si apre in una nuova scheda del browser e inizia a caricare i dati dell'anagrafe.
-4. Dopo circa 1,5 secondi, comparirà automaticamente la finestra di stampa del browser.
+3. La stampa dell'anagrafe si apre in una nuova scheda del browser e carica i dati dell'anagrafe.
+4. Scegli cosa includere (vedi sotto), poi clicca su **Stampa** nella barra in cima alla pagina per aprire la finestra di stampa del browser. Clicca su **Chiudi** per tornare alla pagina Persone senza stampare.
 
 :::tip
 L'anagrafe si apre in una scheda separata, così puoi stamparla senza lasciare la pagina Persone. Quando chiudi la finestra di stampa, quella scheda torna alla pagina Persone: puoi chiuderla oppure continuare a lavorare lì.
 :::
+
+### Scegliere cosa includere {#choosing-what-to-include}
+
+La barra in cima all'anagrafe ha una casella **Includi** per ciascun tipo di informazione: **Foto**, **Indirizzo**, **Telefono**, **Email**, **Compleanni** e **Anniversari**. Sono tutte selezionate la prima volta. Deseleziona quelle che vuoi escludere, e l'anteprima sotto si aggiorna subito. La barra stessa non viene stampata.
+
+B1 ricorda le tue scelte in questo browser, così la prossima anagrafe che stamperai parte con gli stessi campi.
 
 ## Cosa viene incluso {#what-gets-included}
 
@@ -62,13 +68,15 @@ La prima pagina include:
 
 Le pagine successive elencano i nuclei familiari in ordine alfabetico per cognome. Ogni scheda di nucleo mostra:
 
-- **Foto** -- Miniature circolari per ogni membro del nucleo, con il nome sotto
-- **Nome visualizzato del nucleo** -- Ad esempio, "Famiglia Rossi", "Giovanni e Maria Bianchi", oppure solo il nome della persona per i singoli
+- **Nome visualizzato del nucleo** -- Ad esempio, "Famiglia Rossi", "Giovanni e Maria Bianchi", oppure solo il nome della persona per i singoli. Se il nucleo ha un nome salvato in B1, quel nome viene usato come cognome della famiglia. Un genitore e un figlio dello stesso nucleo vengono stampati come famiglia ("Famiglia Rossi"); "Giovanni e Maria Bianchi" si usa solo per due adulti.
+- **Foto** -- Miniature circolari per ogni membro del nucleo, con il nome di battesimo sotto. Un membro il cui cognome è diverso da quello del nucleo mostra anche il proprio cognome (ad esempio "Emma Jones" in "Famiglia Rossi").
 - **Indirizzo** -- Via, città, provincia e CAP
-- **Telefono** -- Il numero di casa, oppure un cellulare se nessuno del nucleo ha un numero di casa
-- **Email** -- Indirizzo email principale
+- **Telefono** -- Ogni numero di casa, cellulare e lavoro del nucleo. Quando nel nucleo ci sono più persone, ogni numero è etichettato con il nome di battesimo del membro a cui appartiene (ad esempio "Jane: 555-0142"). Un numero condiviso da più membri viene stampato una sola volta, senza nome.
+- **Email** -- L'email di ciascun membro, etichettata allo stesso modo
 - **Compleanni** -- Il nome di battesimo e il compleanno (giorno e mese) di ciascun membro
 - **Anniversario** -- Se registrato
+
+I membri sono elencati nell'ordine del nucleo: il Capofamiglia, poi il Coniuge, poi i Figli (dal più grande), quindi chiunque altro del nucleo. Se disattivi **Foto**, i nomi dei membri vengono elencati sotto il nome del nucleo, a meno che il nome del nucleo non li includa già (come in "Giovanni e Maria Bianchi").
 
 I nuclei familiari sono organizzati in **sezioni alfabetiche** (A, B, C, ...) con un'intestazione decorativa prima di ogni gruppo di lettere. Due schede di nucleo compaiono affiancate in ogni riga.
 
@@ -81,7 +89,7 @@ L'anagrafe è formattata per la **carta di formato letter** (8,5" × 11") con ma
 - Si consiglia l'orientamento verticale
 
 :::info
-L'anagrafe rispetta le interruzioni di pagina: le schede dei nuclei familiari e le intestazioni di sezione non vengono mai divise tra due pagine.
+L'anagrafe rispetta le interruzioni di pagina. Le schede dei nuclei familiari sono stampate due per riga, e una riga non viene mai divisa tra due pagine, quindi la scheda di un nucleo resta sempre su una stessa pagina. L'intestazione di una lettera viene sempre stampata nella stessa pagina dei primi nuclei sotto di essa.
 :::
 
 ## Articoli correlati {#related-articles}

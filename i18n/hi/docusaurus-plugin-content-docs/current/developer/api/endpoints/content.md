@@ -233,6 +233,8 @@ GET /content/sermons/lookup?videoType=youtube&videoData=dQw4w9WgXcQ
 | GET | `/timeline/group/:groupId?eventIds=` | JWT | — | किसी समूह के टाइमलाइन इवेंट लोड करें (अपवाद तिथियाँ शामिल, ताकि हटाई गई पुनरावृत्तियाँ छोड़ी जा सकें) |
 | GET | `/timeline?eventIds=` | JWT | — | वर्तमान उपयोगकर्ता के समूहों के टाइमलाइन इवेंट लोड करें (अपवाद तिथियाँ शामिल) |
 | GET | `/subscribe?churchId=&groupId=&curatedCalendarId=` | सार्वजनिक | — | इवेंट के लिए ICS कैलेंडर फ़ीड की सदस्यता लें |
+| GET | `/subscribe?churchId=&personId=&token=` | टोकन | — | व्यक्ति के हर समूह के इवेंट वाला निजी ICS फ़ीड। `token` चर्च और व्यक्ति ID का HMAC है, जो API के JWT secret से साइन किया गया है (इसे बदलने पर हर निजी लिंक रद्द हो जाता है); गलत token पर `401` लौटता है |
+| GET | `/subscribe/mine` | JWT | — | साइन-इन व्यक्ति के लिए `{ churchId, personId, token }` लौटाता है, ताकि क्लाइंट उनका निजी फ़ीड URL बना सके। उपयोगकर्ता के पास person रिकॉर्ड न हो तो `400` |
 | GET | `/group/:groupId` | JWT | — | किसी समूह के इवेंट प्राप्त करें (अपवाद तिथियाँ शामिल) |
 | GET | `/public/group/:churchId/:groupId` | सार्वजनिक | — | किसी समूह के सार्वजनिक इवेंट प्राप्त करें |
 | GET | `/public/:churchId/:id` | सार्वजनिक | — | सार्वजनिक पेज के लिए एक इवेंट प्राप्त करें, `roomNames` के साथ (अस्वीकृत न होने वाली बुकिंग के कमरे)। लंबित या अस्वीकृत इवेंट और पंजीकरण न लेने वाले निजी इवेंट के लिए `null` लौटाता है |
@@ -287,10 +289,13 @@ GET /content/sermons/lookup?videoType=youtube&videoData=dQw4w9WgXcQ
 |--------|------|------|------|------|
 | GET | `/:contentType/:contentId` | JWT | — | कंटेंट प्रकार और कंटेंट ID के अनुसार फ़ाइलें प्राप्त करें |
 | GET | `/` | JWT | — | चर्च वेबसाइट की सभी फ़ाइलें सूचीबद्ध करें |
-| GET | `/:id` | JWT | — | ID द्वारा फ़ाइल प्राप्त करें |
+| GET | `/:id` | JWT | —* | ID द्वारा फ़ाइल प्राप्त करें। *व्यक्ति के दस्तावेज़ (`contentType=person`) के लिए People.View चाहिए |
+| GET | `/download/:id/link` | JWT | People.View* | डाउनलोड के लिए फ़ाइल का `{ url }` लौटाएँ। *केवल व्यक्ति के दस्तावेज़ों के लिए: URL `/download/:id?exp=&sig=` पर एक अल्पकालिक साइन किया गया लिंक है; अन्य फ़ाइलें अपना सार्वजनिक `contentPath` लौटाती हैं |
 | POST | `/` | JWT | Content.Edit* | फ़ाइलें अपलोड करें (base64)। *यदि उपयोगकर्ता `contentId` से मेल खाते समूह का सदस्य है तो भी अनुमति |
 | POST | `/postUrl` | JWT | Content.Edit* | पूर्व-हस्ताक्षरित S3 अपलोड URL प्राप्त करें। *समूह सदस्यों के लिए भी अनुमति। प्रति कंटेंट आइटम अधिकतम 100MB |
 | DELETE | `/:id` | JWT | Content.Edit* | फ़ाइल हटाएँ और स्टोरेज से निकालें। *समूह सदस्यों के लिए भी अनुमति |
+
+व्यक्ति के दस्तावेज़ `contentType=person` और व्यक्ति की ID को `contentId` के रूप में उपयोग करते हैं। उनकी सूची (`GET /person/:personId`) के लिए People.View चाहिए, और अपलोड या हटाने के लिए Content.Edit की बजाय People.Edit चाहिए। उनकी फ़ाइलें निजी होती हैं: वे कभी सार्वजनिक path से नहीं दी जातीं, हर अपलोड 25 MB (base64) तक और हर व्यक्ति के लिए 100 MB तक सीमित है, और व्यक्ति का डेटा anonymize होने पर वे हटा दी जाती हैं। व्यक्ति के लिंक `category=personLink` के साथ और `linkData` में व्यक्ति की ID के साथ सहेजे जाते हैं, उन्हीं People.View / People.Edit नियमों के अंतर्गत।
 
 ## गैलरी
 

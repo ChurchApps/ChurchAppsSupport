@@ -13,7 +13,7 @@ B1 Admin에서 캘린더를 만들면 하나 이상의 그룹을 연결하여 �
 
 ## 교육 영상 {#training-video}
 
-<YouTube id="Ko3kgsCSLFs" title="B1에서 캘린더, 이벤트, 공간 예약 만들기" next="B1에서 이벤트 등록 및 유료 이벤트" nextUrl="/docs/b1-admin/calendars/paid-registrations" />
+<YouTube id="UM-Wpzfrr-A" title="B1에서 캘린더, 이벤트, 공간 예약 만들기" next="B1에서 이벤트 등록 및 유료 이벤트" nextUrl="/docs/b1-admin/calendars/paid-registrations" />
 
 <div class="prereqs">
 <h4>시작하기 전에</h4>

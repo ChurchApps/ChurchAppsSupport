@@ -31,11 +31,11 @@ Salas são espaços físicos que podem ser reservados junto com eventos do calen
 
 1. Na aba **Salas**, clique em **Adicionar Sala** no topo da página.
 2. Informe um **Nome da Sala**.
-3. Opcionalmente, defina uma **Capacidade** (número máximo de pessoas) e uma **Descrição**. Ambas aparecem ao lado da sala quando as pessoas escolhem salas para um evento.
+3. Opcionalmente, defina uma **Capacidade** (número máximo de pessoas) e uma **Descrição**. Ambas aparecem ao lado da sala quando as pessoas escolhem salas para um evento. Você também pode escolher ou digitar uma **Categoria** (por exemplo, Santuário, Cozinha ou Áudio e Vídeo). As salas que compartilham a mesma categoria aparecem agrupadas sob um título quando as pessoas escolhem salas para um evento, e a categoria passa a ser um filtro nesta página.
 4. Defina um **Grupo de Aprovação** se as reservas precisarem de autorização. As reservas feitas por membros desse grupo são aprovadas automaticamente; as de qualquer outra pessoa ficam **Pendentes** até serem aprovadas na página de [Aprovações](./approvals.md), e os membros do grupo recebem um e-mail sobre as novas solicitações. Deixe em **Não precisa de aprovação** para aprovar todas as reservas automaticamente.
 5. Clique em **Salvar**.
 
-A lista de Salas mostra o **Nome da Sala**, a **Capacidade** e o **Grupo de Aprovação** de cada sala. Salas desativadas exibem um selo **Inativa** ao lado do nome.
+A lista de Salas mostra o **Nome da Sala**, a **Categoria**, a **Capacidade** e o **Grupo de Aprovação** de cada sala. Quando alguma sala tem categoria, um botão de filtro para cada categoria aparece abaixo das abas; clique em um deles para mostrar apenas as salas daquela categoria, e clique de novo para mostrar todas. Salas desativadas exibem um selo **Inativa** ao lado do nome.
 
 ### Editando ou Excluindo uma Sala {#editing-or-deleting-a-room}
 
@@ -50,8 +50,8 @@ Recursos são itens que podem ser reservados junto com um evento -- equipamentos
 ### Adicionando um Recurso {#adding-a-resource}
 
 1. Clique na aba **Recursos** e depois em **Adicionar Recurso**.
-2. Informe um **Nome do Recurso** e, opcionalmente, uma **Descrição**.
-3. Defina a **Quantidade** que você possui (por exemplo, 3 projetores). Cada evento reserva uma unidade, e o B1 avisa quando mais eventos no mesmo horário reservam o recurso do que você tem disponível.
+2. Informe um **Nome do Recurso** e, opcionalmente, uma **Descrição** e uma **Categoria**. A categoria agrupa o recurso sob um título quando as pessoas escolhem recursos para um evento, da mesma forma que ocorre com as salas.
+3. Defina a **Quantidade** que você possui (por exemplo, 3 projetores). Quando a quantidade for maior que uma, quem reservar o recurso para um evento escolhe quantas unidades precisa (uma, por padrão), e o B1 avisa quando os eventos no mesmo horário reservam mais do que você tem disponível. Deixe a quantidade em branco para um item único; a lista de **Recursos** mostra a quantidade em branco para ele.
 4. Defina um **Grupo de Aprovação** se alguém precisar autorizar o empréstimo de recursos. Funciona da mesma forma que para as salas.
 5. Clique em **Salvar**.
 

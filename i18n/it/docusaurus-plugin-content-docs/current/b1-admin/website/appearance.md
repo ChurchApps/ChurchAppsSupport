@@ -52,7 +52,7 @@ La pagina Aspetto ti permette di personalizzare l'aspetto complessivo del sito w
 
 1. Fai clic su **Logo** nel pannello Impostazioni di stile.
 2. Carica il **Logo per sfondo chiaro** e il **Logo per sfondo scuro**. Per risultati migliori usa immagini con sfondo trasparente e proporzioni 4:1.
-3. Carica un'**Immagine per i social** per le anteprime dei collegamenti e una **Favicon** per l'icona della scheda del browser.
+3. Carica un'**Immagine per i social** per le anteprime dei collegamenti e una **Favicon** per l'icona della scheda del browser. L'immagine per i social viene ritagliata a 1200 × 630 pixel, la dimensione usata da Facebook e altri siti per le anteprime dei link, e salvata così com'è senza bordi.
 4. Se vuoi, inserisci un **Nome breve PWA** (fino a 12 caratteri) — il nome mostrato sotto l'icona dell'app della chiesa quando qualcuno la aggiunge alla schermata Home del telefono.
 5. Fai clic su **Salva modifiche**. Le immagini caricate non vengono memorizzate finché non salvi, quindi se provi a chiudere o ricaricare la scheda del browser prima, il browser ti avvisa che hai modifiche non salvate.
 

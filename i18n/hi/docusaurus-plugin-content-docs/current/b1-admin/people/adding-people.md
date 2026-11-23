@@ -55,7 +55,7 @@ B1 व्यक्ति के लिए एक नया household बना�
 
 अगर आप किसी ऐसे व्यक्ति का पता बदलते हैं जो दूसरों के साथ household साझा करता है, तो B1 पूछता है कि क्या नया पता पूरे household के लिए उपयोग करना है। फ़ॉर्म में एक **Delete** बटन भी है (व्यक्ति को हटाने के लिए) और एक **Data Management** सेक्शन है जिससे व्यक्ति का डेटा निर्यात या गुमनाम किया जा सकता है (देखें [Data Security](../settings/data-security.md#using-the-data-management-tools))।
 
-profile के बाईं ओर व्यक्ति का फ़ोटो, नाम, आयु, लिंग, वैवाहिक स्थिति, campus, membership status, संपर्क विवरण, कोई भी [custom field](../settings/custom-fields.md) मान, और उनका household दिखता है। नाम के नीचे के टैग दिखाते हैं कि व्यक्ति के पास **Has login** (एक B1 account) है, वह **Hidden from directory** है, या उसके name tag notes हैं। household के ऊपर **Added** दिखाता है कि रिकॉर्ड कब बना (केवल अक्टूबर 2026 के अंत से जोड़े गए लोगों के लिए)। फ़ोटो बदलने के लिए उस पर क्लिक करें। household के नीचे **Edit**, **Email**, और **Text** बटन हैं (नीचे देखें) और कुछ और actions: **Workflow** (व्यक्ति को किसी [workflow](../serving/workflows.md) में जोड़ें), **Merge**, **Export**, और **Export Data**। अगर व्यक्ति किसी household का सदस्य है, तो **Pickup** सेक्शन उन लोगों की सूची देता है जिन्हें [check-in](../attendance/checkin-safety.md#trusted-and-not-authorized-pickup-people) पर बच्चों को लेने की अनुमति है।
+profile के बाईं ओर व्यक्ति का फ़ोटो, नाम, आयु, लिंग, वैवाहिक स्थिति, campus, membership status, संपर्क विवरण, कोई भी [custom field](../settings/custom-fields.md) मान, और उनका household दिखता है। नाम के नीचे के टैग दिखाते हैं कि व्यक्ति के पास **Has login** (एक B1 account) है, वह **Hidden from directory** है, या उसके name tag notes हैं। household के ऊपर **Added** दिखाता है कि रिकॉर्ड कब बना (केवल अक्टूबर 2026 के अंत से जोड़े गए लोगों के लिए)। फ़ोटो बदलने के लिए उस पर क्लिक करें। household के नीचे **Edit**, **Email**, और **Text** बटन हैं (नीचे देखें) और कुछ और actions: **Workflow** (व्यक्ति को किसी [workflow](../serving/workflows.md) में जोड़ें), **Merge**, **Export**, और **Export Data**। अगर व्यक्ति किसी household का सदस्य है, तो **Pickup** सेक्शन उन लोगों की सूची देता है जिन्हें [check-in](../attendance/checkin-safety.md#trusted-and-not-authorized-pickup-people) पर बच्चों को लेने की अनुमति है। जिस pickup व्यक्ति को people search से जोड़ा गया था, उसका फ़ोन नंबर उसके नाम के नीचे उसके अपने रिकॉर्ड से दिखता है; कॉल करने के लिए उस पर क्लिक करें।
 
 profile का बाकी हिस्सा हर प्रकार की संबंधित जानकारी के लिए एक सारांश सेक्शन दिखाता है:
 
@@ -63,6 +63,7 @@ profile का बाकी हिस्सा हर प्रकार की 
 - **Donations** — इस साल के उपहार दिखाता है, जिनमें गैर-कर-कटौती योग्य funds के उपहार भी शामिल हैं। पूरा [donation इतिहास](../donations/recording-donations.md) देखने के लिए **All years** पर क्लिक करें, या नया उपहार दर्ज करने के लिए **Log a gift**। अगर आपके चर्च ने [Giving Privacy](../settings/church-settings.md#giving-privacy) चालू किया है, तो **Show giving** पर क्लिक करने तक राशियाँ छिपी रहती हैं
 - **Groups** — व्यक्ति की [group सदस्यताएँ](../groups/group-members.md) सूचीबद्ध करता है, जिसमें **Joined** और हर group में जुड़ने की तारीख (जब वह दर्ज हो) दिखती है
 - **Notes** — व्यक्ति के बारे में हाल के notes दिखाता है (pastoral care, follow-ups, आदि)। notes पढ़ने और जोड़ने के लिए **All notes** पर क्लिक करें। हर note दिखाता है कि उसे किसने लिखा और कब पोस्ट किया गया। note को फ़ॉर्मेट करने के लिए note box में टेक्स्ट हाइलाइट करें और छोटे popup से **Bold**, **Italic**, **Bulleted list**, या **Numbered list** चुनें (या **Ctrl+B** / **Ctrl+I** दबाएँ, Mac पर **Cmd**); पोस्ट होने के बाद note फ़ॉर्मेटिंग दिखाता है। note हटाने से पहले पुष्टि माँगी जाती है, क्योंकि यह वापस नहीं हो सकता। सभी लोगों के हाल के notes एक साथ देखने के लिए [Notes](./notes.md) पेज का उपयोग करें
+- **Documents** — व्यक्ति के रिकॉर्ड पर रखी निजी फ़ाइलें और links, जैसे baptism certificate या background-check form (नीचे [व्यक्ति के दस्तावेज़](#person-documents) देखें)
 - **Forms** — व्यक्ति के forms और हर एक जमा हुआ है या नहीं, यह सूचीबद्ध करता है (नीचे [Working with Forms](#working-with-forms) देखें)
 - **Requests & registrations** — व्यक्ति की कमरे और संसाधन की [event requests](../calendars/approvals.md) (माँगे गए कमरों या संसाधनों और **Pending**, **Approved**, या **Rejected** के साथ) और उनकी [event registrations](../calendars/paid-registrations.md) (कितने लोगों का पंजीकरण किया और **Registered**, **Pending**, **Waitlisted**, या **Cancelled** के साथ), सबसे नए पहले। सबसे हाल की पाँच दिखाई जाती हैं; पूरी सूची के लिए **All requests** पर क्लिक करें। अगर आप [Approvals](../calendars/approvals.md) पेज इस्तेमाल कर सकते हैं तो आप event requests देखते हैं, और अगर आप registrations देख सकते हैं तो registrations; दोनों में से कोई नहीं, तो सेक्शन छिपा रहता है
 
@@ -91,6 +92,17 @@ B1 से भेजने पर वही स्वीकृति और द�
 ### टेक्स्ट रिमाइंडर {#text-reminders}
 
 Task, event, और serving रिमाइंडर केवल उन लोगों को टेक्स्ट से जाते हैं जिन्होंने text messages चालू किए हैं। उसी texting provider, अनुमति, और मोबाइल नंबर के साथ, व्यक्ति के रिकॉर्ड में उनके मोबाइल नंबर के नीचे **Text reminders** दिखता है, जिसमें **On** या **Off** होता है। रिमाइंडर टेक्स्ट भेजना शुरू करने के लिए **Turn on** पर क्लिक करें, या रोकने के लिए **Turn off**। यह व्यक्ति की अपनी [Notification Preferences](../../b1-church/getting-started/notification-preferences.md) में **Text messages** वाला ही स्विच है, इसलिए आप में से कोई भी इसे बदल सकता है। जिस व्यक्ति ने आपके चर्च के टेक्स्ट पर STOP का उत्तर दिया है, उसे **Text reminders** चालू होने पर भी रिमाइंडर टेक्स्ट नहीं मिलते।
+
+## व्यक्ति के दस्तावेज़ {#person-documents}
+
+व्यक्ति के profile के **Documents** सेक्शन में उस व्यक्ति से जुड़ी फ़ाइलें और links रहते हैं -- उदाहरण के लिए baptism या membership certificate, हस्ताक्षरित volunteer agreement, या background check का link। जो staff लोगों को देख सकते हैं वे यह सेक्शन देखते हैं; जो staff लोगों को संपादित कर सकते हैं, वे documents जोड़ और हटा भी सकते हैं।
+
+- **Upload** -- **Upload** पर क्लिक करें, फ़ाइल चुनें, और सहेजने के लिए फिर **Upload** पर क्लिक करें।
+- **Add link** -- **Add link** पर क्लिक करें, **Name** और **Web address** दर्ज करें (यह `http://` या `https://` से शुरू होना चाहिए), और फिर **Add link** पर क्लिक करें। यदि name खाली छोड़ते हैं, तो web address को name के रूप में उपयोग किया जाता है।
+
+हर document की सूची में उसका **Name**, **Size** (या link के लिए **Link**), और **Added** की तारीख दिखती है। फ़ाइल डाउनलोड करने के लिए **Download** पर क्लिक करें, या link को नए टैब में खोलने के लिए **Open** पर। किसी को हटाने के लिए **Delete** पर क्लिक करें और पुष्टि करें; यह वापस नहीं हो सकता। सूची के नीचे एक पंक्ति, जैसे "2.4 MB of 100 MB used", दिखाती है कि व्यक्ति के 100 MB document storage में से कितना उपयोग हुआ है।
+
+व्यक्ति के documents निजी होते हैं। वे आपकी वेबसाइट की [Files](../website/files.md) में नहीं दिखते, और सदस्य या shared link से उन्हें नहीं खोला जा सकता: हर download के लिए एक अल्पकालिक link बनती है, जो तब बनती है जब staff सदस्य **Download** पर क्लिक करता है। जब आप व्यक्ति का डेटा [export](../settings/data-security.md#using-the-data-management-tools) करते हैं तो उसके documents सूचीबद्ध होते हैं, और जब व्यक्ति का डेटा anonymize किया जाता है तो वे हटा दिए जाते हैं।
 
 ## Forms के साथ काम करना {#working-with-forms}
 
@@ -122,5 +134,7 @@ Households आपको परिवार के सदस्यों को �
 4. **Add Household Member** के अंतर्गत खोज बॉक्स में व्यक्ति का नाम टाइप करें और **Enter** दबाएँ या खोज आइकन पर क्लिक करें। (टाइप करने से पहले **Recent people** की एक छोटी सूची दिखती है — वे लोग जिन्हें आपने हाल में किसी भी व्यक्ति खोज में चुना, फिर B1 में सबसे नए लोग।)
 5. जब परिणामों में व्यक्ति दिखे, तो उनके नाम या उसके बगल के add आइकन पर क्लिक करें।
 6. उनकी household role चुनें और household सेटअप पूरा करने के लिए **Save** पर क्लिक करें।
+
+खोज हर उस व्यक्ति को जोड़ने के बाद खुली रहती है, ताकि आप परिवार के बाकी सदस्यों को एक-एक करके जोड़ सकें। जो लोग पहले से household में हैं, वे खोज परिणामों में नहीं दिखते।
 
 अगर व्यक्ति अभी B1 में नहीं है, तो खोज के नीचे **Add New Person** पर क्लिक करें। नाम, title, email, और मोबाइल फ़ोन के साथ dialog उनकी **Household Role** (Head, Spouse, Child, या Other) भी पूछता है। नया व्यक्ति बनाया जाता है और उस भूमिका के साथ इस household में रखा जाता है; समाप्त करने के लिए **Save** पर क्लिक करें।

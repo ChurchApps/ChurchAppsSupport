@@ -52,7 +52,7 @@ La página de Apariencia le permite personalizar el aspecto general de su sitio 
 
 1. Haga clic en **Logotipo** en el panel Configuración de estilos.
 2. Suba su **Logotipo para fondo claro** y su **Logotipo para fondo oscuro**. Para mejores resultados, use imágenes con fondo transparente y una relación de aspecto de 4:1.
-3. Suba una **Imagen para redes sociales** para las vistas previas de enlaces y un **Favicon** para el icono de la pestaña del navegador.
+3. Suba una **Imagen para redes sociales** para las vistas previas de enlaces y un **Favicon** para el icono de la pestaña del navegador. La imagen para redes sociales se recorta a 1200 × 630 píxeles, el tamaño que Facebook y otros sitios usan para las vistas previas de enlaces, y se guarda tal cual, sin borde.
 4. Opcionalmente, escriba un **Nombre corto de la PWA** (de hasta 12 caracteres): es el nombre que aparece debajo del icono de la aplicación de su iglesia cuando alguien la agrega a la pantalla de inicio de su teléfono.
 5. Haga clic en **Guardar cambios**. Las imágenes subidas no se guardan hasta que usted guarda, así que si intenta cerrar o recargar la pestaña del navegador antes, el navegador le advertirá que tiene cambios sin guardar.
 

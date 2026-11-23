@@ -31,11 +31,11 @@ Ang mga kuwarto ay pisikal na espasyong maaaring i-reserve kasabay ng mga calend
 
 1. Sa **Rooms** tab, i-click ang **Add Room** sa itaas ng pahina.
 2. Ilagay ang **Room Name**.
-3. Opsyonal na itakda ang **Capacity** (pinakamaraming bilang ng tao) at **Description**. Parehong lumalabas sa tabi ng kuwarto kapag pumipili ang mga tao ng kuwarto para sa event.
+3. Opsyonal na itakda ang **Capacity** (pinakamaraming bilang ng tao) at **Description**. Parehong lumalabas sa tabi ng kuwarto kapag pumipili ang mga tao ng kuwarto para sa event. Maaari ka ring pumili o mag-type ng **Category** (halimbawa, Sanctuary, Kitchen, o AV). Ang mga kuwartong may parehong category ay nakapangkat sa ilalim ng isang heading kapag pumipili ang mga tao ng kuwarto para sa event, at ang category ay nagiging filter sa pahinang ito.
 4. Magtakda ng **Approval Group** kung kailangan ng pirma sa mga booking. Awtomatikong naaaprubahan ang mga booking na ginawa ng mga miyembro ng grupong iyon; ang booking ng iba ay maghihintay bilang **Pending** hanggang maaprubahan ito sa [Approvals](./approvals.md) page, at makakatanggap ng email ang mga miyembro ng grupo tungkol sa mga bagong kahilingan. Iwanan sa **No approval needed** para awtomatikong maaprubahan ang bawat booking.
 5. I-click ang **Save**.
 
-Ipinapakita ng listahan ng Rooms ang **Room Name**, **Capacity**, at **Approval Group** ng bawat kuwarto. Ang mga kuwartong naka-off ay may badge na **Inactive** sa tabi ng pangalan nila.
+Ipinapakita ng listahan ng Rooms ang **Room Name**, **Category**, **Capacity**, at **Approval Group** ng bawat kuwarto. Kapag may category ang alinmang kuwarto, may lalabas na filter button para sa bawat category sa ilalim ng mga tab; i-click ang isa para ipakita lamang ang mga kuwarto ng category na iyon, at i-click itong muli para ipakita silang lahat. Ang mga kuwartong naka-off ay may badge na **Inactive** sa tabi ng pangalan nila.
 
 ### Pag-edit o Pagbura ng Kuwarto {#editing-or-deleting-a-room}
 
@@ -50,8 +50,8 @@ Ang mga resource ay mga gamit na maaaring i-book kasama ng isang event -- AV equ
 ### Pagdaragdag ng Resource {#adding-a-resource}
 
 1. I-click ang **Resources** tab, pagkatapos ang **Add Resource**.
-2. Ilagay ang **Resource Name** at opsyonal na **Description**.
-3. Itakda ang **Quantity** na mayroon ka (halimbawa, 3 projector). Bawat event ay nagbu-book ng isa, at nagbababala ang B1 kapag mas maraming event sa parehong oras ang nagbu-book nito kaysa sa dami mo.
+2. Ilagay ang **Resource Name** at opsyonal na **Description** at **Category**. Ipinapangkat ng category ang resource sa ilalim ng isang heading kapag pumipili ang mga tao ng resource para sa event, katulad ng ginagawa nito sa mga kuwarto.
+3. Itakda ang **Quantity** na mayroon ka (halimbawa, 3 projector). Kapag higit sa isa ang quantity, kailangang piliin ng sinumang magbu-book ng resource para sa event kung ilan ang kailangan nila (isa bilang default), at nagbababala ang B1 kapag mas maraming event sa parehong oras ang nagbu-book nito kaysa sa mayroon ka. Iwanang walang laman ang quantity para sa iisang item; ipinapakita ng listahan ng **Resources** ang walang lamang quantity para dito.
 4. Magtakda ng **Approval Group** kung may kailangang pumirma sa paghiram ng resource. Pareho itong gumagana sa mga kuwarto.
 5. I-click ang **Save**.
 

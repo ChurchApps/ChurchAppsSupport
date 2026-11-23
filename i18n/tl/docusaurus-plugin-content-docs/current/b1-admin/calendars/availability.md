@@ -50,7 +50,7 @@ Gamitin ang **Room / Resource** dropdown sa kaliwang itaas para paliitin ang cal
    - **Start** at **End** na petsa/oras *(kinakailangan; dapat mas huli ang End kaysa sa Start)*
    - **Visibility** — Public o Private
    - **Rooms** — pumili ng isa o higit pang kuwarto na ire-reserve
-   - **Resources** — pumili ng isa o higit pang resource na ire-reserve
+   - **Resources** — pumili ng isa o higit pang resource na ire-reserve. Para sa resource na mayroon kang higit sa isa, may lalabas na kahon na **Quantity** sa ibaba ng listahan na nagpapakita kung ilan ang available (halimbawa, "3 available"). Ilagay kung ilan ang kailangan ng event na ito; nagsisimula ito sa 1 at hindi maaaring lumampas sa bilang na mayroon ka.
 3. Kapag napili na ang kuwarto o resource, maaari mong itakda ang **Setup (min before)** at **Teardown (min after)**. Pinapalawak ng mga ito ang booking sa magkabilang dulo para mai-reserve ang espasyo para sa setup at paglilinis, kahit hindi nagbabago ang start/end time ng event.
 4. Para ulitin ang booking, itakda muna ang **Start**, pagkatapos lagyan ng check ang **Repeats** at i-configure ang recurrence:
    - **Interval** -- gaano kadalas ito inuulit (halimbawa, 2 kasama ang Week para tuwing 2 linggo).

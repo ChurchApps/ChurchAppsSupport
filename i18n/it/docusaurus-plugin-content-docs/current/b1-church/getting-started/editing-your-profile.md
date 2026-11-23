@@ -14,7 +14,7 @@ La pagina del profilo nel portale membri ti permette di aggiornare i tuoi dati d
 
 ## Video tutorial {#training-video}
 
-<YouTube id="SKqr2A_jdRQ" title="Aggiornare il profilo e le notifiche" next="Unirsi a un gruppo e chattare con il gruppo" nextUrl="/docs/b1-church/groups/browsing-groups" />
+<YouTube id="coxyPn5d5Mg" title="Aggiornare il profilo e le notifiche" next="Unirsi a un gruppo e chattare con il gruppo" nextUrl="/docs/b1-church/groups/browsing-groups" />
 
 <div class="prereqs">
 <h4>Prima di iniziare</h4>

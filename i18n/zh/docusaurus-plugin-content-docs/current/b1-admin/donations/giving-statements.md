@@ -46,6 +46,8 @@ description: "在 B1 Admin 中为每位捐赠人生成年终奉献收据，然�
 
 如果你已在[网站 > 外观](../website/appearance.md)中上传了 **Light Background Logo**（浅色背景徽标），它会居中打印在每份收据的顶部、收据标题之上。这适用于 **Print All**、从人员记录中打印的单个捐赠人收据，以及成员在 B1.church 的**奉献**页面中自行打印的收据。
 
+如果捐赠人在其[个人资料](../people/adding-people.md#editing-details)中设有 **Donor Number**，它会以"Donor Number:"的形式与其联系信息一同印在收据和奉献收据上。没有捐赠人编号的捐赠人，收据上不会出现此行。
+
 :::tip
 请在一月初、记录仍然新鲜时就生成收据。在生成收据之前，请再次核实你的基金已正确标记为可免税——只有发给可免税基金的奉献才会被计入。
 :::

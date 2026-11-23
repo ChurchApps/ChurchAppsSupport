@@ -39,6 +39,18 @@ Hvis et arrangement eller en påmelding har et bilde, vises et lite miniatyrbild
 
 Hvis ingenting er planlagt, ser du «Ingenting kommer opp». Tjenestetidene, arrangementene og påmeldingene dine vises her etter hvert som de planlegges.
 
+### Månedsvisning
+
+Bruk knappene **Liste** og **Kalender** ved siden av overskriften **Kommende** for å bytte mellom listen og en månedskalender. Kalenderen viser inneværende måned med en prikk på hver dag som har noe for deg, også tidligere dager i måneden. Trykk på pilene ved siden av månedsnavnet for å gå til forrige eller neste måned, og trykk på en dag for å se tjenesten, påmeldingene og arrangementene dine under kalenderen (eller «Ingen arrangementer denne dagen.» når den er tom). Appen husker hvilken visning du valgte på denne enheten.
+
+### Abonnere på kalenderen {#subscribing-to-your-calendar}
+
+Under **Kommende** trykker du på **Subscribe** for å legge til gruppenes arrangementer i kalenderappen på telefonen eller datamaskinen din (Apple Calendar, Google Calendar, Outlook og andre). Lenken er personlig: den inkluderer arrangementene i alle gruppene du er med i, og kalenderappen holder den oppdatert etter hvert som arrangementer legges til eller endres, og etter hvert som du blir med i eller forlater grupper. Tjenestetildelinger og påmeldinger er ikke med.
+
+:::warning
+Alle som har abonnementslenken din, kan se gruppenes arrangementer, så ikke del den. Hvis du vil abonnere på kalenderen til bare én gruppe, bruker du i stedet lenken **Subscribe** på den gruppens arrangementer -- se [Gruppedetaljer](../groups/group-details.md).
+:::
+
 ## Mine kort og mine oppgaver {#my-cards-and-my-tasks}
 
 Hvis ansatte i menigheten har tildelt deg oppfølgingsarbeid, vises to seksjoner til under **Kommende**:

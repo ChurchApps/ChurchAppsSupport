@@ -46,6 +46,8 @@ Under **Printable Statements** klikker du **Print All** (knappen viser antall ov
 
 Hvis du har lastet opp en **Light Background Logo** under [Nettside > Utseende](../website/appearance.md), skrives den ut midtstilt øverst på hver oversikt, over oversiktens tittel. Dette gjelder for **Print All**, for oversikten til én giver som skrives ut fra personposten, og for oversiktene medlemmene selv skriver ut fra siden **Giving** på B1.church.
 
+Hvis en giver har et **Donor Number** på sin [profil](../people/adding-people.md#editing-details), skrives det ut som «Donor Number:» sammen med kontaktopplysningene på oversikten og på gavekvitteringene. Givere uten et slikt nummer får ingen linje for giver-nummer.
+
 :::tip
 Kjør oversiktene tidlig i januar mens registreringene dine er friske. Kontroller at fondene dine er riktig merket som skattefradragsberettiget før du lager oversiktene – bare gaver til skattefradragsberettigede fond er med.
 :::

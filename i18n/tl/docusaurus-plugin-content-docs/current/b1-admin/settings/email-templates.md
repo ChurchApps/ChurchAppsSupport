@@ -39,6 +39,7 @@ I-click ang merge field chip sa itaas ng Subject o Body para ipasok ito sa iyong
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` -- Ang pangalan ng tatanggap
 - `{{email}}` -- Ang email address ng tatanggap
 - `{{churchName}}` -- Ang pangalan ng iyong simbahan
+- `{{donorNumber}}` -- Ang **Donor Number** ng tatanggap mula sa kanyang profile, na pinupunan kapag nagpapadala ng email ang isang [workflow](../serving/workflows.md#sending-email). Walang laman ito para sa mga taong walang donor number.
 
 ### Mga gift merge field {#gift-merge-fields}
 

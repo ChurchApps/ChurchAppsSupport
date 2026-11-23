@@ -23,7 +23,7 @@ Si tu iglesia administra salas y recursos reservables, puedes solicitar un event
 
 1. Abre la página **Yo** del portal de miembros y toca **Solicitar un evento** en la sección **Solicitudes e inscripciones**.
 2. Completa los datos básicos del evento: **Título del evento**, una **Descripción** opcional, y las horas de **Inicio** y **Fin**. Activa **Todo el día** para elegir solo fechas.
-3. Elige las **Salas** y los **Recursos** que necesitas (puedes elegir varios de cada uno). Una vez que eliges uno, puedes agregar los minutos de **Preparación (min antes)** y **Limpieza (min después)**, o activar **Ventana de reserva personalizada** y establecer tú mismo **Reservar desde** y **Reservar hasta**.
+3. Elige las **Salas** y los **Recursos** que necesitas (puedes elegir varios de cada uno). Un recurso del que la iglesia tiene más de una unidad muestra cuántas hay (por ejemplo, "3 disponibles"); al elegirlo, aparece un cuadro de **Cantidad** para que escribas cuántos necesitas. Una vez que eliges uno, puedes agregar los minutos de **Preparación (min antes)** y **Limpieza (min después)**, o activar **Ventana de reserva personalizada** y establecer tú mismo **Reservar desde** y **Reservar hasta**.
 4. Presta atención a las advertencias de conflicto: si tu horario se superpone con una reserva existente de una sala o recurso, verás *"Algunas selecciones podrían estar ya reservadas a esta hora."* Puedes ajustar tu horario o elegir otra opción.
 5. Si el evento se realiza más de una vez, activa **Se repite** y establece el patrón.
 6. Toca **Enviar solicitud**. El botón permanece deshabilitado hasta que ingreses un título para el evento. Toca **Cancelar** para salir sin enviar.

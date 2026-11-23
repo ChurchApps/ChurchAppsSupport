@@ -14,7 +14,7 @@ Hinahayaan ka ng pahina ng iyong profile sa member portal na i-update ang iyong 
 
 ## Training Video {#training-video}
 
-<YouTube id="SKqr2A_jdRQ" title="Pag-update ng Iyong Profile at mga Abiso" next="Pagsali sa Grupo at Pakikipag-chat Dito" nextUrl="/docs/b1-church/groups/browsing-groups" />
+<YouTube id="coxyPn5d5Mg" title="Pag-update ng Iyong Profile at mga Abiso" next="Pagsali sa Grupo at Pakikipag-chat Dito" nextUrl="/docs/b1-church/groups/browsing-groups" />
 
 <div class="prereqs">
 <h4>Bago Ka Magsimula</h4>

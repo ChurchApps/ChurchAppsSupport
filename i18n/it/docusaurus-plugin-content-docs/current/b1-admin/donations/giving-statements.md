@@ -46,6 +46,8 @@ In **Ricevute stampabili**, fai clic su **Stampa tutte** (il pulsante mostra il 
 
 Se hai caricato un **Logo per sfondo chiaro** in [Sito web > Aspetto](../website/appearance.md), viene stampato centrato in cima a ogni ricevuta, sopra il titolo della ricevuta. Questo vale per **Stampa tutte**, per la ricevuta di un singolo donatore stampata dalla sua scheda, e per le ricevute che i membri stampano da sé dalla pagina **Donazioni** di B1.church.
 
+Se un donatore ha un **Numero donatore** nel suo [profilo](../people/adding-people.md#editing-details), viene stampato come "Numero donatore:" insieme ai suoi dati di contatto sul rendiconto e sulle ricevute. I donatori senza un numero non vedono la riga del numero donatore.
+
 :::tip
 Genera le ricevute all'inizio di gennaio, quando i registri sono ancora freschi. Ricontrolla che i tuoi fondi siano contrassegnati correttamente come fiscalmente deducibili prima di generare le ricevute -- sono incluse solo le donazioni a fondi deducibili.
 :::

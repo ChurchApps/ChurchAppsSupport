@@ -39,6 +39,18 @@ Si un evento o inscripción tiene foto, aparece una pequeña miniatura al inicio
 
 Si no hay nada programado, verás "Nada próximo": tus horarios de servicio, eventos e inscripciones aparecerán aquí a medida que se programen.
 
+### Vista de mes
+
+Usa los botones **Lista** y **Calendario** junto al encabezado **Próximos** para cambiar entre la lista y un calendario mensual. El calendario muestra el mes actual con un punto en cada día que tiene algo para ti, incluidos los días anteriores del mes. Toca las flechas junto al nombre del mes para ir al mes anterior o siguiente, y toca un día para ver debajo del calendario sus servicios, inscripciones y eventos (o "No events on this day." cuando está vacío). La aplicación recuerda qué vista elegiste en este dispositivo.
+
+### Suscribirte a tu calendario {#subscribing-to-your-calendar}
+
+En **Próximos**, toca **Suscribirse** para agregar los eventos de tus grupos a la aplicación de calendario de tu teléfono o computadora (Apple Calendar, Google Calendar, Outlook y otras). El enlace es personal para ti: incluye los eventos de todos los grupos a los que perteneces, y tu aplicación de calendario lo mantiene al día a medida que se agregan o cambian eventos, y cuando te unes o sales de un grupo. Las asignaciones de servicio y las inscripciones no forman parte de él.
+
+:::warning
+Cualquiera que tenga tu enlace de suscripción puede ver los eventos de tus grupos, así que no lo compartas. Para suscribirte solo al calendario de un grupo, usa el enlace **Suscribirse** de los eventos de ese grupo en su lugar: consulta [Detalles del grupo](../groups/group-details.md).
+:::
+
 ## Mis tarjetas y mis tareas {#my-cards-and-my-tasks}
 
 Si el personal de la iglesia te ha asignado trabajo de seguimiento, aparecen dos secciones más debajo de **Próximos**:

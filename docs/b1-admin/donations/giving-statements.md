@@ -46,6 +46,8 @@ Under **Printable Statements**, click **Print All** (the button shows the number
 
 If you have uploaded a **Light Background Logo** under [Website > Appearance](../website/appearance.md), it prints centered at the top of each statement, above the statement title. This applies to **Print All**, a single donor's statement printed from their record, and the statements members print themselves from the **Giving** page of B1.church.
 
+If a donor has a **Donor Number** on their [profile](../people/adding-people.md#editing-details), it prints as "Donor Number:" with their contact details on the statement and on gift receipts. Donors without one see no donor number line.
+
 :::tip
 Run your statements early in January while your records are fresh. Double-check that your funds are correctly marked as tax-deductible before generating statements -- only donations to tax-deductible funds are included.
 :::

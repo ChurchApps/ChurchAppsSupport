@@ -25,11 +25,11 @@ People सेक्शन में उपलब्ध मुख्य सुव
 
 5. **लोगों को थोक में संपादित करें** -- कई लोगों को एक साथ अपडेट करें, उनकी membership status, वैवाहिक स्थिति, लिंग, directory opt-out, campus, या group सदस्यता बदलकर, या उन्हें किसी workflow में जोड़कर। कई व्यक्तियों पर एक ही बदलाव करते समय यह समय बचाता है। देखें [Bulk Editing](./bulk-editing.md)।
 
-6. **अपनी directory छापें** -- household के अनुसार समूहित, फ़ोटो और संपर्क जानकारी सहित एक व्यवस्थित, छपने योग्य member directory बनाएँ। देखें [Print Directory](./print-directory.md)।
+6. **अपनी directory छापें** -- household के अनुसार समूहित, फ़ोटो और संपर्क जानकारी सहित एक व्यवस्थित, छपने योग्य member directory बनाएँ। आप चुनते हैं कि कौन-सी जानकारी शामिल हो। देखें [Print Directory](./print-directory.md)।
 
 7. **डेटा इंपोर्ट और निर्यात करें** -- CSV फ़ाइल से सदस्य डेटा लाएँ, या Breeze जैसे किसी दूसरे चर्च प्रबंधन सिस्टम से माइग्रेट करें। आप अपनी directory को किसी भी समय CSV में भी निर्यात कर सकते हैं। देखें [Importing Data](./importing-data.md) और [Exporting Data](./exporting-data.md)।
 
-8. **Profiles प्रबंधित करें** -- हर व्यक्ति का विस्तृत profile देखें और संपादित करें, जिसमें संपर्क जानकारी, household सदस्य, [group सदस्यताएँ](../groups/group-members.md), [attendance इतिहास](../attendance/tracking-attendance.md), [donations](../donations/recording-donations.md), और [custom forms](../forms/creating-forms.md) शामिल हैं। व्यक्ति का नाम, संपर्क विवरण, और household profile के बाईं ओर होते हैं, और उनके बगल में attendance, giving, groups, notes, और forms के सारांश होते हैं। किसी पते या घर/कार्यालय के फ़ोन नंबर पर होवर करें ताकि एक क्लिक में उसे कॉपी कर सकें।
+8. **Profiles प्रबंधित करें** -- हर व्यक्ति का विस्तृत profile देखें और संपादित करें, जिसमें संपर्क जानकारी, household सदस्य, [group सदस्यताएँ](../groups/group-members.md), [attendance इतिहास](../attendance/tracking-attendance.md), [donations](../donations/recording-donations.md), और [custom forms](../forms/creating-forms.md) शामिल हैं। व्यक्ति का नाम, संपर्क विवरण, और household profile के बाईं ओर होते हैं, और उनके बगल में attendance, giving, groups, notes, [documents](./adding-people.md#person-documents), और forms के सारांश होते हैं। किसी पते या घर/कार्यालय के फ़ोन नंबर पर होवर करें ताकि एक क्लिक में उसे कॉपी कर सकें।
 
 9. **Notes पर अपडेट रहें** -- लोगों, groups, events, और workflow cards पर लिखे गए नवीनतम notes एक ही सूची में पढ़ें। देखें [Notes](./notes.md)।
 

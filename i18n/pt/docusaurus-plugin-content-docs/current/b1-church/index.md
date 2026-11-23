@@ -19,7 +19,7 @@ Quando os membros visitam o seu site B1.church, veem o site público da sua igre
 
 ## Principais recursos
 
-- **Início e Eu** -- O portal de membros abre em um [painel Início](./getting-started/navigating.md) com prévias das suas escalas de atendimento, dos seus grupos e das suas doações deste ano, e a [página Eu](./getting-started/me-page.md) lista o que está por vir para você — escalas, inscrições em eventos, eventos de grupos — junto com as suas notificações recentes, os formulários que você enviou e o seu histórico de presença.
+- **Início e Eu** -- O portal de membros abre em um [painel Início](./getting-started/navigating.md) com prévias das suas escalas de atendimento, dos seus grupos e das suas doações deste ano, e a [página Eu](./getting-started/me-page.md) lista o que está por vir para você — escalas, inscrições em eventos, eventos de grupos, em forma de lista ou de calendário mensal, com um link pessoal para [assinar](./getting-started/me-page.md#subscribing-to-your-calendar) no seu próprio aplicativo de calendário — junto com as suas notificações recentes, os formulários que você enviou e o seu histórico de presença.
 - **Grupos** -- Veja os grupos de que você participa, veja os membros dos grupos, participe das conversas, acompanhe a presença e preencha os formulários vinculados ao seu grupo (os líderes podem ler e imprimir as respostas).
 - **Doações** -- Faça doações à sua igreja online e veja o seu histórico de ofertas e extratos, mesmo que a sua igreja não aceite contribuições online.
 - **Eventos** -- Veja os próximos eventos e inscreva-se você e a sua família.

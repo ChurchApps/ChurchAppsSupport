@@ -29,7 +29,7 @@ Kapag pumunta ka sa **Donations > Batches**, makikita mo ang listahan ng iyong m
 - **Total** -- ang pinagsamang halaga sa piso
 - **Status** -- **Open** o **Closed** (tingnan ang [Pagsasara at Muling Pagbubukas ng Batch](#closing-and-reopening-a-batch))
 
-Sa ibabaw ng listahan, may mga year button na nagpapakita lamang ng batch mula sa isang taon, o **All** para sa lahat ng batch. Isang linyang buod ang nagpapakita ng bilang ng batch, bilang ng handog, at kabuuang halaga ng mga batch na ipinapakita.
+Sa ibabaw ng listahan, may mga year button na nagpapakita lamang ng batch mula sa isang taon, o **All** para sa lahat ng batch. Sa tabi nito, ang mga status button na **All**, **Open**, at **Closed** ay nagpapaliit ng listahan ayon sa status. Nagbubukas ang pahina sa **Open**, para makita mo ang mga batch na ginagawa pa, at isang click lang ang layo ng mga tapos nang batch sa ilalim ng **Closed** o **All**. Kung sarado na ang lahat ng batch, sinasabi ito ng listahan at itinuturo ka sa **All**. Isang linyang buod ang nagpapakita ng bilang ng batch, bilang ng handog, at kabuuang halaga ng mga batch na ipinapakita.
 
 ## Paggawa ng Bagong Batch {#creating-a-new-batch}
 

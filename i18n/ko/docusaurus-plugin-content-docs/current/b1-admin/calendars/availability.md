@@ -50,7 +50,7 @@ B1 Admin에서 [점프 메뉴](../introduction.md#getting-around-with-the-jump-m
    - **Start**와 **End** 날짜/시간 *(필수. End는 Start 이후여야 합니다)*
    - **Visibility** — Public 또는 Private
    - **Rooms** — 예약할 공간을 하나 이상 선택합니다.
-   - **Resources** — 예약할 자원을 하나 이상 선택합니다.
+   - **Resources** — 예약할 자원을 하나 이상 선택합니다. 보유 수량이 두 개 이상인 자원은 목록 아래에 **Quantity** 상자가 나타나며, 사용 가능한 수량(예: "3 available")이 표시됩니다. 이벤트에 필요한 수량을 입력하세요. 기본값은 1이며 보유한 수를 넘을 수 없습니다.
 3. 공간이나 자원을 선택하면 **Setup (min before)**(준비 시간, 분 단위 전)와 **Teardown (min after)**(정리 시간, 분 단위 후)를 설정할 수 있습니다. 이벤트의 시작/종료 시각은 그대로이지만, 준비와 정리를 위해 양쪽 끝에 예약 시간이 추가되어 공간이 확보됩니다.
 4. 예약을 반복하려면 먼저 **Start**를 설정한 뒤 **Repeats**를 체크하고 반복 규칙을 설정합니다.
    - **Interval** -- 반복 주기입니다(예: Week와 함께 2를 입력하면 2주마다).

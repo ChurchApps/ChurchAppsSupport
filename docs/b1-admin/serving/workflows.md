@@ -117,7 +117,7 @@ Choose **Notify Person**, click **Pick person**, and optionally type a **Message
 
 ### Sending a text {#sending-a-text}
 
-Choose **Send Text** and type the **Text message** (up to 1,600 characters). If your church has saved [text templates](../settings/email-templates.md), a **Start from a template** list appears above the box. Picking one copies the template's text into the message, and you can still edit it. The step keeps its own copy, so later changes to the template do not change the step. When a card enters the step, the person receives that text on their mobile phone. To personalize the message, click a chip below the message box -- **First Name**, **Last Name**, **Display Name**, or **Church Name** -- to insert `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, or `{{churchName}}` at your cursor. Each one is filled in with the person's details when the text is sent. The **Amount**, **Gift Date**, **Fund**, and **Receipt** chips insert the gift fields, which fill in only when a **Donation · Created** trigger started the workflow. For example, `Thanks {{firstName}} for your gift of {{amount}} to {{fund}}!`
+Choose **Send Text** and type the **Text message** (up to 1,600 characters). If your church has saved [text templates](../settings/email-templates.md), a **Start from a template** list appears above the box. Picking one copies the template's text into the message, and you can still edit it. The step keeps its own copy, so later changes to the template do not change the step. When a card enters the step, the person receives that text on their mobile phone. To personalize the message, click a chip below the message box -- **First Name**, **Last Name**, **Display Name**, **Church Name**, or **Donor Number** -- to insert `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`, or `{{donorNumber}}` at your cursor. Each one is filled in with the person's details when the text is sent. The **Amount**, **Gift Date**, **Fund**, and **Receipt** chips insert the gift fields, which fill in only when a **Donation · Created** trigger started the workflow. For example, `Thanks {{firstName}} for your gift of {{amount}} to {{fund}}!`
 
 - If the person has no mobile phone on file, no text is sent and the card's history records **Text skipped: no mobile phone**.
 - If the person has opted out, no text is sent and the card's history records **Text skipped: opted out**.
@@ -226,6 +226,8 @@ Fire as soon as a record changes in B1. Choose the event, then optionally add **
 ### Schedule triggers {#schedule-triggers}
 
 Run on a recurring basis -- daily, weekly, monthly, or yearly -- against a set of conditions. Use these for time-based outreach such as *everyone whose birthday is today* (Birth Date · Day of Month = **Today**, with the month matched to **Current Month**) or a *monthly* check-in. Even without **Only once per person**, a schedule trigger won't add the same person again within one repeat period (a day, week, month, or year, matching how often it runs).
+
+Schedule triggers run on their own shortly after midnight in your church's time zone, so a *birthday is today* card is waiting at the start of the person's birthday. To run one right away, click its **Run now** button in the triggers list. Running it later the same day doesn't add a second card for someone the nightly run already added.
 
 For any trigger you can also set:
 

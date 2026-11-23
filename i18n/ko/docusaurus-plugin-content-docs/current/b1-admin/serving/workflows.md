@@ -117,7 +117,7 @@ B1 Admin 왼쪽 상단의 검색창인 [점프 메뉴](../introduction.md#gettin
 
 ### 문자 보내기 {#sending-a-text}
 
-**Send Text**를 선택하고 **Text message**(문자 메시지)를 입력하세요(최대 1,600자). 교회에 [문자 템플릿](../settings/email-templates.md)이 저장되어 있으면, 입력 상자 위에 **Start from a template**(템플릿에서 시작) 목록이 나타납니다. 하나를 고르면 템플릿의 텍스트가 메시지로 복사되며, 그 뒤에도 수정할 수 있습니다. 이 단계는 자체 복사본을 가지므로, 나중에 템플릿을 바꿔도 단계는 바뀌지 않습니다. 카드가 단계에 들어오면 그 사람은 휴대폰으로 문자를 받습니다. 메시지를 개인화하려면, 메시지 상자 아래의 칩 중 하나를 클릭하세요. **First Name**(이름), **Last Name**(성), **Display Name**(표시 이름), **Church Name**(교회 이름)을 누르면 커서 위치에 `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`이 삽입됩니다. 문자가 발송될 때 각 항목은 그 사람의 정보로 채워집니다. **Amount**(금액), **Gift Date**(헌금일), **Fund**(헌금 항목), **Receipt**(영수증) 칩은 헌금 필드를 삽입하며, **Donation · Created** 트리거가 워크플로를 시작했을 때만 채워집니다. 예: `Thanks {{firstName}} for your gift of {{amount}} to {{fund}}!`(헌금 `{{fund}}`에 `{{amount}}`를 보내 주셔서 `{{firstName}}`님 감사합니다!)
+**Send Text**를 선택하고 **Text message**(문자 메시지)를 입력하세요(최대 1,600자). 교회에 [문자 템플릿](../settings/email-templates.md)이 저장되어 있으면, 입력 상자 위에 **Start from a template**(템플릿에서 시작) 목록이 나타납니다. 하나를 고르면 템플릿의 텍스트가 메시지로 복사되며, 그 뒤에도 수정할 수 있습니다. 이 단계는 자체 복사본을 가지므로, 나중에 템플릿을 바꿔도 단계는 바뀌지 않습니다. 카드가 단계에 들어오면 그 사람은 휴대폰으로 문자를 받습니다. 메시지를 개인화하려면, 메시지 상자 아래의 칩 중 하나를 클릭하세요. **First Name**(이름), **Last Name**(성), **Display Name**(표시 이름), **Church Name**(교회 이름), **Donor Number**(기부자 번호)를 누르면 커서 위치에 `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`, `{{donorNumber}}`이 삽입됩니다. 문자가 발송될 때 각 항목은 그 사람의 정보로 채워집니다. **Amount**(금액), **Gift Date**(헌금일), **Fund**(헌금 항목), **Receipt**(영수증) 칩은 헌금 필드를 삽입하며, **Donation · Created** 트리거가 워크플로를 시작했을 때만 채워집니다. 예: `Thanks {{firstName}} for your gift of {{amount}} to {{fund}}!`(헌금 `{{fund}}`에 `{{amount}}`를 보내 주셔서 `{{firstName}}`님 감사합니다!)
 
 - 사람의 휴대폰 번호가 등록되어 있지 않으면 문자가 발송되지 않으며, 카드 기록에 **Text skipped: no mobile phone**(문자 건너뜀: 휴대폰 번호 없음)이 남습니다.
 - 사람이 수신을 거부했다면 문자가 발송되지 않으며, 카드 기록에 **Text skipped: opted out**(문자 건너뜀: 수신 거부)이 남습니다.
@@ -226,6 +226,8 @@ B1에서 기록이 바뀌면 즉시 실행됩니다. 이벤트를 고른 다음,
 ### 스케줄 트리거 {#schedule-triggers}
 
 매일, 매주, 매월, 또는 매년 정기적으로, 조건 세트에 따라 실행됩니다. *오늘 생일인 모든 사람*(Birth Date · Day of Month = **Today**, 월은 **Current Month**(이번 달)과 일치)이나 *매월* 점검 같은 시간 기반 연락에 사용하세요. **Only once per person**(사람당 한 번만)이 꺼져 있어도, 스케줄 트리거는 한 반복 주기(트리거가 실행되는 빈도와 맞춘 하루, 일주일, 한 달, 또는 일년) 안에서는 같은 사람을 다시 추가하지 않습니다.
+
+스케줄 트리거는 교회 시간대 기준으로 자정 직후에 자동 실행되므로, *생일이 오늘인* 카드는 그 사람의 생일이 시작될 때 이미 기다리고 있습니다. 바로 실행하려면 트리거 목록에서 해당 **Run now**(지금 실행) 버튼을 클릭하세요. 같은 날 나중에 실행하더라도, 야간 실행이 이미 추가한 사람에 대해 카드가 하나 더 생기지는 않습니다.
 
 모든 트리거에 대해 다음도 설정할 수 있습니다.
 

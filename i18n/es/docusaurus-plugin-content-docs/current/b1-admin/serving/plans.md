@@ -127,7 +127,7 @@ El horario y el contenido de los recordatorios se configuran por **tipo de plan*
 1. Desde el área de **Servicio**, seleccione el ministerio que contiene el tipo de plan.
 2. En la lista **Tipos de plan**, haga clic en **Editar** junto al tipo de plan.
 3. Expanda la sección **Recordatorios** y active **Enviar recordatorios para planes de este tipo**.
-4. En **¿Cuándo deben enviarse los recordatorios?**, elija hasta tres momentos: **7 días antes**, **3 días antes**, **2 días antes**, **1 día antes** o **El mismo día**.
+4. En **¿Cuándo deben enviarse los recordatorios?**, elija hasta tres momentos. Use las opciones rápidas (**7 días antes**, **3 días antes**, **2 días antes**, **1 día antes**, **El mismo día**) o escriba cualquier número de días de hasta 14 en el cuadro **Otro** y haga clic en **Agregar**. Para un servicio del domingo, 6 días antes es el lunes.
 5. Establezca la **Hora del día** en que se envían los recordatorios.
 6. Opcionalmente, agregue un **Mensaje**. Déjelo en blanco para usar el texto predeterminado del recordatorio.
 7. En **Enviar por**, elija **Notificación push**, **Correo electrónico** y, si su iglesia tiene un [proveedor de mensajes de texto](../settings/church-settings.md#texting) conectado, **Mensaje de texto**.

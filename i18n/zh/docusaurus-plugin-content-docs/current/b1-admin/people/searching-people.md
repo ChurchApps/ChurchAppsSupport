@@ -69,7 +69,7 @@ People 页面顶端的 **Find a household or person** 搜索框，可让你即�
    - **Primary Email** 与 **Primary Phone**（手机号码；若没有手机，则显示住家或工作电话）
    - **Birth Date**、**Birthday (No Year)** 与 **Age**
    - **Gender**、**Membership Status**、**Campus**、**Marital Status** 与 **Anniversary**
-   - **Name Tag Notes**
+   - **Name Tag Notes** 与 **Donor Number**
    - **Date Added**——建立该人员记录的日期
    - **Delete Option**——在每一列加入删除图标（仅在你有编辑人员的权限时提供）
 3. 表格会立即依你的选择更新。点击 **Done**（或 **Close**）即可关闭 **Select Columns** 对话框。B1 会在该设备上记住你的栏位设置。
@@ -95,9 +95,13 @@ People 页面顶端的 **Find a household or person** 搜索框，可让你即�
 
 ## 进阶搜索 {#advanced-search}
 
-进阶搜索可让你结合多项条件，建立精确的筛选。在 People 页面的搜索框下方点击 **Advanced** 即可打开。然后展开一个类别，并勾选你想要筛选的栏位（可以点击栏位名称或其方框），再为每个栏位选择运算符与值。类别包括 **Names**、**Demographics**、**Contact Information**、**Membership & Groups**（会员状态、校区、加入日期与小组成员资格）、**Activity**（奉献与出席），以及 **Custom Fields**。
+进阶搜索可让你结合多项条件，建立精确的筛选。在 People 页面的搜索框下方点击 **Advanced** 即可打开。然后展开一个类别，并勾选你想要筛选的栏位（可以点击栏位名称或其方框），再为每个栏位选择运算符与值。类别包括 **Names**、**Demographics**、**Contact Information**、**Membership & Groups**（会员状态、校区、加入日期、小组成员资格与小组类别）、**Activity**（奉献与出席），以及 **Custom Fields**。
 
 此处没有搜索按钮：你更改筛选条件后，结果会在约半秒后自动更新，而人员必须符合你勾选的所有筛选条件。已启用的筛选会以标签的形式显示在类别上方——点击标签上的 **x** 即可移除该筛选，或点击 **Clear All** 移除全部筛选。再次点击 **Advanced** 即可隐藏面板。
+
+**Membership Status**（会员状态）可让你一次选择多个状态：打开其列表，并勾选你想要的每一种状态。选择 **is any of**（属于其中任一）可找出符合任一已勾选状态的人员（例如 **Member** 与 **Regular Attendee**），或选择 **is none of**（不属于其中任一）以排除这些状态（例如除 **Inactive** 与 **Deceased** 以外的所有人员）。
+
+**Group Category**（小组类别）可依人员所属小组的类别来查找，而非逐一指定小组。选择一个类别（例如 *小组*），然后选择 **is member of**（属于）即可找出该类别中任一小组的所有人员，或选择 **is not member of**（不属于）以找出不属于其中任何小组的人员。只有当你至少有一个小组设有类别（即其 **Category Name**，参见[建立小组](../groups/creating-groups.md)）时，此项才会出现，并且它使用的是一般小组的类别，而非服事团队的类别。如果你将 Group Category 搜索保存为[名单](./lists.md)，该名单会保留你保存时位于该类别中的小组；之后加入该类别的小组，要在你重新保存名单后才会被纳入。
 
 若要找出新加入的人员，请展开 **Membership & Groups** 并勾选 **Date Added**。它预设为 **in the last N days**，并已填入 30，因此只需点击一次，即可找出过去一个月内新增的所有人员；你可以更改天数，或切换为 *equals / after / before* 以选择特定日期。**Birth Date** 与 **Anniversary** 也提供 **in the last N days** 选项。Date Added 只会记录 2026 年 10 月下旬之后建立的人员；更早新增的人员没有日期，因此此筛选无法找到他们。
 

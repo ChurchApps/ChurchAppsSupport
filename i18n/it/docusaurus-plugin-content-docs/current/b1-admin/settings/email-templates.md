@@ -39,6 +39,7 @@ Fai clic su un'etichetta di campo unione sopra l'Oggetto o il Corpo per inserirl
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` — Il nome del destinatario
 - `{{email}}` — L'indirizzo email del destinatario
 - `{{churchName}}` — Il nome della tua chiesa
+- `{{donorNumber}}` — Il **Numero donatore** del destinatario dal suo profilo, inserito quando un [flusso di lavoro](../serving/workflows.md#sending-email) invia l'email. Resta vuoto per le persone senza numero donatore.
 
 ### Campi unione per le donazioni {#gift-merge-fields}
 

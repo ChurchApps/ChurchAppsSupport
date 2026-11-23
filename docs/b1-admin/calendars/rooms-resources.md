@@ -51,7 +51,7 @@ Resources are items that can be booked alongside an event — AV equipment, proj
 
 1. Click the **Resources** tab, then **Add Resource**.
 2. Enter a **Resource Name** and optionally a **Description** and **Category**. A category groups the resource under a heading when people pick resources for an event, the same way it does for rooms.
-3. Set the **Quantity** you own (for example, 3 projectors). Each event books one, and B1 warns when more events at the same time book it than you have.
+3. Set the **Quantity** you own (for example, 3 projectors). When the quantity is more than one, anyone booking the resource for an event picks how many they need (one by default), and B1 warns when the events at the same time book more than you have. Leave the quantity empty for a single item; the **Resources** list shows an empty quantity for it.
 4. Set an **Approval Group** if someone needs to sign off on resource loans. It works the same way as for rooms.
 5. Click **Save**.
 

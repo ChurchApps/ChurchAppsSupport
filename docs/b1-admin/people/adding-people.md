@@ -55,7 +55,7 @@ This only checks for duplicates when you're creating a brand-new person — edit
 
 If you change the address of someone who shares a household with others, B1 asks whether to use the new address for the whole household. The form also has a **Delete** button (to delete the person) and a **Data Management** section for exporting or anonymizing the person's data (see [Data Security](../settings/data-security.md#using-the-data-management-tools)).
 
-The left side of the profile shows the person's photo, name, age, gender, marital status, campus, membership status, contact details, any [custom field](../settings/custom-fields.md) values, and their household. Tags under the name show when the person **Has login** (a B1 account), is **Hidden from directory**, or has name tag notes. Above the household, **Added** shows the date the record was created (only for people added since late October 2026). Click the photo to change it. Below the household are the **Edit**, **Email**, and **Text** buttons (see below) and a few more actions: **Workflow** (add the person to a [workflow](../serving/workflows.md)), **Merge**, **Export**, and **Export Data**. If the person belongs to a household, a **Pickup** section lists the people allowed to pick up children at [check-in](../attendance/checkin-safety.md#trusted-and-not-authorized-pickup-people).
+The left side of the profile shows the person's photo, name, age, gender, marital status, campus, membership status, contact details, any [custom field](../settings/custom-fields.md) values, and their household. Tags under the name show when the person **Has login** (a B1 account), is **Hidden from directory**, or has name tag notes. Above the household, **Added** shows the date the record was created (only for people added since late October 2026). Click the photo to change it. Below the household are the **Edit**, **Email**, and **Text** buttons (see below) and a few more actions: **Workflow** (add the person to a [workflow](../serving/workflows.md)), **Merge**, **Export**, and **Export Data**. If the person belongs to a household, a **Pickup** section lists the people allowed to pick up children at [check-in](../attendance/checkin-safety.md#trusted-and-not-authorized-pickup-people). A pickup person who was added from the people search shows their phone number from their own record under their name; click it to call.
 
 The rest of the profile shows a summary section for each kind of related information:
 
@@ -63,6 +63,7 @@ The rest of the profile shows a summary section for each kind of related informa
 - **Donations** — Shows this year's gifts, including gifts to non-deductible funds. Click **All years** for their full [donation history](../donations/recording-donations.md), or **Log a gift** to record a new one. If your church turned on [Giving Privacy](../settings/church-settings.md#giving-privacy), amounts stay hidden until you click **Show giving**
 - **Groups** — Lists the person's [group memberships](../groups/group-members.md), with **Joined** and the date they joined each group when it's on file
 - **Notes** — Shows recent notes about the person (pastoral care, follow-ups, etc.). Click **All notes** to read and add notes. Each note shows who wrote it and the date and time it was posted. To format a note, highlight text in the note box and pick **Bold**, **Italic**, **Bulleted list**, or **Numbered list** from the small popup (or press **Ctrl+B** / **Ctrl+I**, **Cmd** on a Mac); the note shows the formatting once posted. Deleting a note asks you to confirm first, because it can't be undone. To see recent notes across everyone at once, use the [Notes](./notes.md) page
+- **Documents** — Private files and links kept on the person's record, such as a baptism certificate or a background-check form (see [Person Documents](#person-documents) below)
 - **Forms** — Lists the person's forms and whether each one has been submitted (see [Working with Forms](#working-with-forms) below)
 - **Requests & registrations** — Lists the person's room and resource [event requests](../calendars/approvals.md) (with the rooms or resources asked for and **Pending**, **Approved**, or **Rejected**) and their [event registrations](../calendars/paid-registrations.md) (with how many people they registered and **Registered**, **Pending**, **Waitlisted**, or **Cancelled**), newest first. The five latest are shown; click **All requests** for the full list. You see event requests if you can use the [Approvals](../calendars/approvals.md) page, and registrations if you can view registrations; without either, the section is hidden
 
@@ -91,6 +92,17 @@ If your church has a [texting provider](../settings/church-settings.md#texting) 
 ### Text Reminders {#text-reminders}
 
 Task, event, and serving reminders only go out by text to people who have turned text messages on. With the same texting provider, permission, and mobile number, the person's record shows **Text reminders** under their mobile number, with **On** or **Off**. Click **Turn on** to start sending them reminder texts, or **Turn off** to stop. This is the same switch as **Text messages** in the person's own [Notification Preferences](../../b1-church/getting-started/notification-preferences.md), so either of you can change it. Someone who replied STOP to your church's texts still gets no reminder texts, even with **Text reminders** on.
+
+## Person Documents {#person-documents}
+
+The **Documents** section of a profile holds files and links that belong to that person -- for example a baptism or membership certificate, a signed volunteer agreement, or a link to a background check. Staff who can view people see the section; staff who can edit people can also add and delete documents.
+
+- **Upload** -- Click **Upload**, choose the file, and click **Upload** again to save it.
+- **Add link** -- Click **Add link**, enter a **Name** and the **Web address** (it must start with `http://` or `https://`), and click **Add link**. If you leave the name empty, the web address is used as the name.
+
+Each document is listed with its **Name**, **Size** (or **Link** for a link), and the date it was **Added**. Click **Download** to download a file or **Open** to open a link in a new tab. Click **Delete** and confirm to remove one; this can't be undone. Below the list, a line such as "2.4 MB of 100 MB used" shows how much of the person's 100 MB of document storage is used.
+
+Person documents are private. They don't appear in your website's [Files](../website/files.md), and they can't be opened by members or with a shared link: each download uses a short-lived link that is created when a staff member clicks **Download**. A person's documents are listed when you [export their data](../settings/data-security.md#using-the-data-management-tools), and they are deleted when you anonymize the person's data.
 
 ## Working with Forms
 
@@ -122,5 +134,7 @@ Households let you link family members together. This is especially useful for [
 4. Under **Add Household Member**, type the person's name in the search box and press **Enter** or click the search icon. (Before you type, a short list of **Recent people** is shown -- the people you picked most recently in any person search, then the newest people in B1.)
 5. When the person appears in the results, click their name or the add icon next to it.
 6. Choose their household role and click **Save** to complete the household setup.
+
+The search stays open after each person you add, so you can add the rest of the family one after another. People who are already in the household don't show up in the search results.
 
 If the person isn't in B1 yet, click **Add New Person** under the search instead. Along with name, title, email, and mobile phone, the dialog asks for their **Household Role** (Head, Spouse, Child, or Other). The new person is created and placed in this household with that role; click **Save** to finish.

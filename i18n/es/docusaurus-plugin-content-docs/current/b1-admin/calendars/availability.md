@@ -50,7 +50,7 @@ Use el menú desplegable **Sala / Recurso** en la parte superior izquierda para 
    - **Inicio** y **Fin**, fecha y hora *(obligatorios; el Fin debe ser posterior al Inicio)*
    - **Visibilidad**: Pública o Privada
    - **Salas**: seleccione una o más salas para reservar
-   - **Recursos**: seleccione uno o más recursos para reservar
+   - **Recursos**: seleccione uno o más recursos para reservar. Para un recurso del que tiene más de una unidad, aparece un cuadro de **Cantidad** debajo de la lista con cuántas hay disponibles (por ejemplo, "3 disponibles"). Escriba cuántas necesita este evento; empieza en 1 y no puede superar la cantidad que tiene.
 3. Una vez seleccionada una sala o recurso, puede configurar **Preparación (min antes)** y **Limpieza (min después)**. Estos márgenes amplían la reserva en ambos extremos para que el espacio quede reservado para la preparación y la limpieza, aunque las horas de inicio y fin del evento no cambien.
 4. Para repetir la reserva, establezca primero el **Inicio** y luego marque **Se repite** y configure la recurrencia:
    - **Intervalo**: con qué frecuencia se repite (por ejemplo, 2 con Semana para cada 2 semanas).

@@ -13,7 +13,7 @@ description: "在 B1 Admin 中创建日历，关联小组或导入 .ics 文件�
 
 ## 培训视频 {#training-video}
 
-<YouTube id="Ko3kgsCSLFs" title="在 B1 中创建日历、活动和场地预订" next="B1 中的活动报名和付费活动" nextUrl="/docs/b1-admin/calendars/paid-registrations" />
+<YouTube id="UM-Wpzfrr-A" title="在 B1 中创建日历、活动和场地预订" next="B1 中的活动报名和付费活动" nextUrl="/docs/b1-admin/calendars/paid-registrations" />
 
 <div class="prereqs">
 <h4>开始之前</h4>

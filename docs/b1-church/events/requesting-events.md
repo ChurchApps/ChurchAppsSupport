@@ -23,7 +23,7 @@ If your church tracks bookable rooms and resources, you can request an event —
 
 1. Open the **Me** page in the member portal and tap **Request an Event** in the **Requests & registrations** section.
 2. Fill in the event basics: **Event title**, an optional **Description**, and the **Start** and **End** times. Turn on **All day** to pick dates only.
-3. Pick the **Rooms** and **Resources** you need (you can choose several of each). Once you pick one, you can add **Setup (min before)** and **Teardown (min after)** minutes, or turn on **Custom reservation window** and set **Reserve from** and **Reserve until** yourself.
+3. Pick the **Rooms** and **Resources** you need (you can choose several of each). A resource the church has more than one of shows how many there are (for example, "3 available"); when you pick it, a **Quantity** box appears so you can enter how many you need. Once you pick one, you can add **Setup (min before)** and **Teardown (min after)** minutes, or turn on **Custom reservation window** and set **Reserve from** and **Reserve until** yourself.
 4. Watch for conflict warnings — if your time overlaps an existing booking for a room or resource, you'll see *"Some selections may already be booked at this time."* You can adjust your time or choose something else.
 5. If the event happens more than once, turn on **Repeats** and set the pattern.
 6. Tap **Submit Request**. The button stays grayed out until you enter an event title. Tap **Cancel** to leave without submitting.

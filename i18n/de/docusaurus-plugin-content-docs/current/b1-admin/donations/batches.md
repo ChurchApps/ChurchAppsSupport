@@ -29,7 +29,7 @@ Wenn Sie zu **Spenden > Stapel** navigieren, sehen Sie eine Liste Ihrer Stapel. 
 - **Summe** – der kombinierte Geldbetrag
 - **Status** – **Offen** oder **Geschlossen** (siehe [Einen Stapel schließen und wieder öffnen](#closing-and-reopening-a-batch))
 
-Oberhalb der Liste können Sie mit Jahresschaltflächen nur die Stapel eines Jahres oder **Alle** Stapel anzeigen. Eine einzeilige Zusammenfassung zeigt die Anzahl der Stapel, die Anzahl der Gaben und die Gesamtsumme für die angezeigten Stapel.
+Oberhalb der Liste können Sie mit Jahresschaltflächen nur die Stapel eines Jahres oder **Alle** Stapel anzeigen. Daneben filtern die Statusschaltflächen **Alle**, **Offen** und **Geschlossen** die Liste nach Status. Die Seite öffnet sich mit **Offen**, sodass Sie die Stapel sehen, an denen noch gearbeitet wird; abgeschlossene Stapel finden Sie mit einem Klick unter **Geschlossen** oder **Alle**. Sind alle Stapel geschlossen, weist die Liste darauf hin und verweist auf **Alle**. Eine einzeilige Zusammenfassung zeigt die Anzahl der Stapel, die Anzahl der Gaben und die Gesamtsumme für die angezeigten Stapel.
 
 ## Einen neuen Stapel anlegen {#creating-a-new-batch}
 

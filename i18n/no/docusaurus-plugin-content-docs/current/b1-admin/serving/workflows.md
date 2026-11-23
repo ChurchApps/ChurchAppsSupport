@@ -117,7 +117,7 @@ Velg **Varsle person**, klikk på **Velg person**, og skriv eventuelt inn en **m
 
 ### Sende en tekstmelding {#sending-a-text}
 
-Velg **Send tekstmelding** og skriv inn **tekstmeldingen** (opptil 1 600 tegn). Hvis menigheten din har lagret [tekstmaler](../settings/email-templates.md), vises en liste **Start fra en mal** over boksen. Når du velger en, kopieres malens tekst inn i meldingen, og du kan fortsatt redigere den. Steget beholder sin egen kopi, så senere endringer i malen endrer ikke steget. Når et kort kommer inn i steget, mottar personen den tekstmeldingen på mobiltelefonen sin. For å tilpasse meldingen klikker du på en brikke under meldingsboksen — **Fornavn**, **Etternavn**, **Visningsnavn** eller **Menighetsnavn** — for å sette inn `{{firstName}}`, `{{lastName}}`, `{{displayName}}` eller `{{churchName}}` der markøren står. Hver fylles inn med personens opplysninger når meldingen sendes. Brikkene **Beløp**, **Gavedato**, **Fond** og **Kvittering** setter inn gavefeltene, som bare fylles inn når en **Gave · Opprettet**-utløser startet arbeidsflyten. For eksempel: `Thanks {{firstName}} for your gift of {{amount}} to {{fund}}!`
+Velg **Send tekstmelding** og skriv inn **tekstmeldingen** (opptil 1 600 tegn). Hvis menigheten din har lagret [tekstmaler](../settings/email-templates.md), vises en liste **Start fra en mal** over boksen. Når du velger en, kopieres malens tekst inn i meldingen, og du kan fortsatt redigere den. Steget beholder sin egen kopi, så senere endringer i malen endrer ikke steget. Når et kort kommer inn i steget, mottar personen den tekstmeldingen på mobiltelefonen sin. For å tilpasse meldingen klikker du på en brikke under meldingsboksen — **Fornavn**, **Etternavn**, **Visningsnavn**, **Menighetsnavn** eller **Donor Number** — for å sette inn `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}` eller `{{donorNumber}}` der markøren står. Hver fylles inn med personens opplysninger når meldingen sendes. Brikkene **Beløp**, **Gavedato**, **Fond** og **Kvittering** setter inn gavefeltene, som bare fylles inn når en **Gave · Opprettet**-utløser startet arbeidsflyten. For eksempel: `Thanks {{firstName}} for your gift of {{amount}} to {{fund}}!`
 
 - Hvis personen ikke har et mobilnummer registrert, sendes ingen tekstmelding, og kortets historikk registrerer **Tekstmelding hoppet over: ingen mobiltelefon**.
 - Hvis personen har reservert seg, sendes ingen tekstmelding, og kortets historikk registrerer **Tekstmelding hoppet over: reservert**.
@@ -226,6 +226,8 @@ Utløses så snart en registrering endres i B1. Velg hendelsen, og legg eventuel
 ### Tidsplanutløsere {#schedule-triggers}
 
 Kjøres gjentatte ganger — daglig, ukentlig, månedlig eller årlig — mot et sett betingelser. Bruk disse til tidsbaserte tiltak, for eksempel *alle som har bursdag i dag* (Fødselsdato · Dag i måneden = **I dag**, med måneden matchet til **Gjeldende måned**) eller en *månedlig* oppfølging. Selv uten **Bare én gang per person** legger en tidsplanutløser ikke til samme person igjen innenfor én gjentakelsesperiode (en dag, uke, måned eller år, i samsvar med hvor ofte den kjører).
+
+Tidsplanutløsere kjører av seg selv kort etter midnatt i menighetens tidssone, slik at et kort for *bursdag i dag* venter ved starten av personens bursdag. For å kjøre en med en gang, klikk på knappen **Kjør nå** i listen over utløsere. Hvis du kjører den senere samme dag, legges det ikke til et nytt kort for noen som den nattlige kjøringen allerede har lagt til.
 
 For alle utløsere kan du også angi:
 

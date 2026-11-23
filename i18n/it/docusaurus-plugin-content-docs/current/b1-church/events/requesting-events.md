@@ -23,7 +23,7 @@ Se la tua chiesa gestisce sale e risorse prenotabili, puoi richiedere un evento 
 
 1. Apri la pagina **Io** nel portale membri e tocca **Richiedi un evento** nella sezione **Richieste e iscrizioni**.
 2. Compila i dati essenziali dell'evento: **Titolo dell'evento**, una **Descrizione** facoltativa, e gli orari di **Inizio** e **Fine**. Attiva **Tutto il giorno** per scegliere solo le date.
-3. Scegli le **Sale** e le **Risorse** di cui hai bisogno (puoi sceglierne più di una per tipo). Dopo aver scelto un elemento, puoi aggiungere i minuti di **Allestimento (minuti prima)** e **Smontaggio (minuti dopo)**, oppure attivare **Finestra di prenotazione personalizzata** e impostare tu stesso **Prenota dalle** e **Prenota fino alle**.
+3. Scegli le **Sale** e le **Risorse** di cui hai bisogno (puoi sceglierne più di una per tipo). Una risorsa di cui la chiesa ne possiede più di una mostra quante ce ne sono (ad esempio "3 disponibili"); quando la scegli, compare una casella **Quantità** in cui inserire quante ne ti servono. Dopo aver scelto un elemento, puoi aggiungere i minuti di **Allestimento (minuti prima)** e **Smontaggio (minuti dopo)**, oppure attivare **Finestra di prenotazione personalizzata** e impostare tu stesso **Prenota dalle** e **Prenota fino alle**.
 4. Presta attenzione agli avvisi di conflitto -- se il tuo orario si sovrappone a una prenotazione esistente per una sala o una risorsa, vedrai *"Alcune scelte potrebbero essere già prenotate in questo orario."* Puoi modificare l'orario oppure scegliere un'alternativa.
 5. Se l'evento si ripete più volte, attiva **Ripeti** e imposta la ricorrenza.
 6. Tocca **Invia richiesta**. Il pulsante resta disattivato finché non inserisci un titolo per l'evento. Tocca **Annulla** per uscire senza inviare.

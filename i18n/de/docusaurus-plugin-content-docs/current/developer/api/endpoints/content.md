@@ -233,6 +233,8 @@ Basispfad: `/content/events`
 | GET | `/timeline/group/:groupId?eventIds=` | JWT | — | Zeitleistenereignisse für eine Gruppe laden (enthält Ausnahmetermine, damit gelöschte Vorkommen übersprungen werden können) |
 | GET | `/timeline?eventIds=` | JWT | — | Zeitleistenereignisse für die Gruppen des aktuellen Benutzers laden (enthält Ausnahmetermine) |
 | GET | `/subscribe?churchId=&groupId=&curatedCalendarId=` | Öffentlich | — | Veranstaltungen als ICS-Kalender-Feed abonnieren |
+| GET | `/subscribe?churchId=&personId=&token=` | Token | — | Persönlicher ICS-Feed mit den Veranstaltungen jeder Gruppe, zu der die Person gehört. `token` ist ein HMAC aus Kirchen- und Personen-ID, signiert mit dem JWT-Geheimnis der API (wenn es rotiert wird, werden alle persönlichen Links widerrufen); ein ungültiger Token liefert `401` |
+| GET | `/subscribe/mine` | JWT | — | Gibt `{ churchId, personId, token }` für die angemeldete Person zurück, damit der Client ihre persönliche Feed-URL erstellen kann. `400`, wenn der Benutzer keinen Personendatensatz hat |
 | GET | `/group/:groupId` | JWT | — | Veranstaltungen einer Gruppe abrufen (enthält Ausnahmetermine) |
 | GET | `/public/group/:churchId/:groupId` | Öffentlich | — | Öffentliche Veranstaltungen einer Gruppe abrufen |
 | GET | `/public/:churchId/:id` | Öffentlich | — | Eine Veranstaltung für ihre öffentliche Seite abrufen, mit `roomNames` (Räume aus Buchungen, die nicht abgelehnt wurden). Gibt `null` für ausstehende oder abgelehnte Veranstaltungen sowie für private Veranstaltungen zurück, die keine Anmeldungen annehmen |
@@ -287,10 +289,13 @@ Basispfad: `/content/files`
 |--------|------|------|------------|-------------|
 | GET | `/:contentType/:contentId` | JWT | — | Dateien nach Inhaltstyp und Inhalts-ID abrufen |
 | GET | `/` | JWT | — | Alle Dateien der Kirchen-Website auflisten |
-| GET | `/:id` | JWT | — | Eine Datei anhand der ID abrufen |
+| GET | `/:id` | JWT | —* | Eine Datei anhand der ID abrufen. *Personendokumente (`contentType=person`) benötigen People.View |
+| GET | `/download/:id/link` | JWT | People.View* | Gibt `{ url }` zum Herunterladen einer Datei zurück. *Nur für Personendokumente: Die URL ist ein kurzlebiger signierter Link auf `/download/:id?exp=&sig=`; andere Dateien geben ihren öffentlichen `contentPath` zurück |
 | POST | `/` | JWT | Content.Edit* | Dateien hochladen (Base64). *Auch erlaubt, wenn der Benutzer Mitglied der Gruppe ist, die zur `contentId` gehört |
 | POST | `/postUrl` | JWT | Content.Edit* | Eine vorsignierte S3-Upload-URL abrufen. *Auch für Gruppenmitglieder erlaubt. Maximal 100 MB pro Inhaltselement |
 | DELETE | `/:id` | JWT | Content.Edit* | Eine Datei löschen und aus dem Speicher entfernen. *Auch für Gruppenmitglieder erlaubt |
+
+Personendokumente verwenden `contentType=person` mit der ID der Person als `contentId`. Ihr Auflisten (`GET /person/:personId`) benötigt People.View, und das Hochladen oder Löschen benötigt People.Edit statt Content.Edit. Ihre Inhalte sind privat: Sie werden nie über einen öffentlichen Pfad ausgeliefert, Uploads sind auf 25 MB je Datei (Base64) und 100 MB je Person begrenzt, und sie werden entfernt, wenn die Daten der Person anonymisiert werden. Personen-Links werden als Links mit `category=personLink` und `linkData` gleich der ID der Person gespeichert, unter denselben Regeln für People.View / People.Edit.
 
 ## Galerie
 

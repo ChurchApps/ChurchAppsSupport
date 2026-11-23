@@ -19,7 +19,7 @@ Når medlemmer besøker B1.church-nettstedet ditt, ser de kirkens offentlige net
 
 ## Viktige funksjoner
 
-- **Hjem og Meg** -- Medlemsportalen åpner på en [hjemmeoversikt](./getting-started/navigating.md) med forhåndsvisninger av dine kommende tjenesteoppdrag, gruppene dine og gavene dine i år, og [Meg-siden](./getting-started/me-page.md) viser det som kommer for deg -- tjenesteoppdrag, arrangementspåmeldinger, gruppearrangementer -- sammen med de nyeste varslene dine, skjemaene du har sendt inn, og oppmøtehistorikken din.
+- **Hjem og Meg** -- Medlemsportalen åpner på en [hjemmeoversikt](./getting-started/navigating.md) med forhåndsvisninger av dine kommende tjenesteoppdrag, gruppene dine og gavene dine i år, og [Meg-siden](./getting-started/me-page.md) viser det som kommer for deg -- tjenesteoppdrag, arrangementspåmeldinger, gruppearrangementer, som en liste eller en månedskalender, med en personlig lenke for å [abonnere](./getting-started/me-page.md#subscribing-to-your-calendar) fra din egen kalenderapp -- sammen med de nyeste varslene dine, skjemaene du har sendt inn, og oppmøtehistorikken din.
 - **Grupper** -- Se gruppene du er medlem av, se gruppemedlemmer, delta i samtaler, følg oppmøte og fyll ut skjemaer knyttet til gruppen din (ledere kan lese og skrive ut svarene).
 - **Gaver** -- Gi gaver til kirken din på nett, og se gavehistorikken og giveroppgavene dine, selv om kirken din ikke tar imot gaver på nett.
 - **Arrangementer** -- Bla gjennom kommende arrangementer og meld deg selv og familien din på.

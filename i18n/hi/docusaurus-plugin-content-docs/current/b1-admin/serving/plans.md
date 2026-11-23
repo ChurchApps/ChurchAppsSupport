@@ -127,7 +127,7 @@ B1 स्वयंसेवकों को उनकी निर्धार�
 1. **Serving** क्षेत्र से वह मंत्रालय चुनें जिसमें योजना प्रकार है।
 2. **Plan Types** सूची में, योजना प्रकार के आगे **Edit** पर क्लिक करें।
 3. **Reminders** अनुभाग का विस्तार करें और **Send reminders for plans of this type** चालू करें।
-4. **When should reminders go out?** के अंतर्गत अधिकतम तीन समय चुनें: **7 days before**, **3 days before**, **2 days before**, **1 day before**, या **Day of**।
+4. **When should reminders go out?** के अंतर्गत अधिकतम तीन समय चुनें। त्वरित विकल्प (**7 days before**, **3 days before**, **2 days before**, **1 day before**, **Day of**) उपयोग करें, या **Other** बॉक्स में 14 दिनों तक की कोई भी संख्या लिखें और **Add** पर क्लिक करें। किसी रविवार की सेवा के लिए, 6 days before का मतलब सोमवार है।
 5. वह **Time of Day** सेट करें जब अनुस्मारक जाएँ।
 6. वैकल्पिक रूप से एक **Message** जोड़ें। डिफ़ॉल्ट अनुस्मारक शब्दावली उपयोग करने के लिए इसे खाली छोड़ें।
 7. **Send By** के अंतर्गत **Push**, **Email**, और, यदि आपके चर्च का [टेक्स्टिंग प्रदाता](../settings/church-settings.md#texting) जुड़ा है, **Text** चुनें।

@@ -127,7 +127,7 @@ O horário e o conteúdo dos lembretes são definidos por **tipo de plano**, par
 1. Na área **Servindo**, selecione o ministério que contém o tipo de plano.
 2. Na lista **Tipos de plano**, clique em **Editar** ao lado do tipo de plano.
 3. Expanda a seção **Lembretes** e ative **Enviar lembretes para planos deste tipo**.
-4. Em **Quando os lembretes devem ser enviados?**, escolha até três antecedências: **7 dias antes**, **3 dias antes**, **2 dias antes**, **1 dia antes** ou **No dia**.
+4. Em **Quando os lembretes devem ser enviados?**, escolha até três antecedências. Use as opções rápidas (**7 dias antes**, **3 dias antes**, **2 dias antes**, **1 dia antes**, **No dia**) ou digite qualquer número de dias, até 14, na caixa **Outro** e clique em **Adicionar**. Para um culto de domingo, 6 dias antes é uma segunda-feira.
 5. Defina a **Hora do dia** em que os lembretes serão enviados.
 6. Opcionalmente, adicione uma **Mensagem**. Deixe em branco para usar o texto padrão do lembrete.
 7. Em **Enviar por**, escolha **Notificação push**, **E-mail** e, se a sua igreja tiver um [provedor de SMS](../settings/church-settings.md#texting) conectado, **SMS**.

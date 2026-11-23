@@ -233,6 +233,8 @@ Base path: `/content/events`
 | GET | `/timeline/group/:groupId?eventIds=` | JWT | — | Load timeline events for a group (includes exception dates, so deleted occurrences can be skipped) |
 | GET | `/timeline?eventIds=` | JWT | — | Load timeline events for the current user's groups (includes exception dates) |
 | GET | `/subscribe?churchId=&groupId=&curatedCalendarId=` | Public | — | Subscribe to events as ICS calendar feed |
+| GET | `/subscribe?churchId=&personId=&token=` | Token | — | Personal ICS feed with the events of every group the person belongs to. `token` is an HMAC of the church and person IDs signed with the API's JWT secret (rotating it revokes every personal link); a bad token returns `401` |
+| GET | `/subscribe/mine` | JWT | — | Return `{ churchId, personId, token }` for the signed-in person so the client can build their personal feed URL. `400` if the user has no person record |
 | GET | `/group/:groupId` | JWT | — | Get events for a group (includes exception dates) |
 | GET | `/public/group/:churchId/:groupId` | Public | — | Get public events for a group |
 | GET | `/public/:churchId/:id` | Public | — | Get one event for its public page, with `roomNames` (rooms from bookings that are not rejected). Returns `null` for pending or rejected events and for private events that don't take registrations |
@@ -287,10 +289,13 @@ Base path: `/content/files`
 |--------|------|------|------------|-------------|
 | GET | `/:contentType/:contentId` | JWT | — | Get files by content type and content ID |
 | GET | `/` | JWT | — | List all files for the church website |
-| GET | `/:id` | JWT | — | Get a file by ID |
+| GET | `/:id` | JWT | —* | Get a file by ID. *Person documents (`contentType=person`) need People.View |
+| GET | `/download/:id/link` | JWT | People.View* | Return `{ url }` for downloading a file. *For person documents only: the URL is a short-lived signed link to `/download/:id?exp=&sig=`; other files return their public `contentPath` |
 | POST | `/` | JWT | Content.Edit* | Upload files (base64). *Also allowed if user is a member of the group matching `contentId` |
 | POST | `/postUrl` | JWT | Content.Edit* | Get a pre-signed S3 upload URL. *Also allowed for group members. Max 100MB per content item |
 | DELETE | `/:id` | JWT | Content.Edit* | Delete a file and remove from storage. *Also allowed for group members |
+
+Person documents use `contentType=person` with the person's ID as `contentId`. Listing them (`GET /person/:personId`) needs People.View, and uploading or deleting them needs People.Edit instead of Content.Edit. Their bytes are private: they are never served from a public path, uploads are capped at 25 MB each (base64) and 100 MB per person, and they are removed when the person's data is anonymized. Person links are stored as links with `category=personLink` and `linkData` set to the person's ID, under the same People.View / People.Edit rules.
 
 ## Gallery
 

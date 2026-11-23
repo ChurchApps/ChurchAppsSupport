@@ -233,6 +233,8 @@ Basissti: `/content/events`
 | GET | `/timeline/group/:groupId?eventIds=` | JWT | — | Last inn tidslinjehendelser for en gruppe (inkluderer unntaksdatoer, slik at slettede forekomster kan hoppes over) |
 | GET | `/timeline?eventIds=` | JWT | — | Last inn tidslinjehendelser for den innloggede brukerens grupper (inkluderer unntaksdatoer) |
 | GET | `/subscribe?churchId=&groupId=&curatedCalendarId=` | Offentlig | — | Abonner på hendelser som ICS-kalenderfeed |
+| GET | `/subscribe?churchId=&personId=&token=` | Token | — | Personlig ICS-feed med arrangementene for hver gruppe personen er med i. `token` er en HMAC av kirke- og person-ID-ene, signert med API-ets JWT-hemmelighet (å rotere den tilbakekaller alle personlige lenker); en ugyldig token gir `401` |
+| GET | `/subscribe/mine` | JWT | — | Returnerer `{ churchId, personId, token }` for den innloggede personen, slik at klienten kan bygge den personlige feed-URL-en. `400` hvis brukeren ikke har en personpost |
 | GET | `/group/:groupId` | JWT | — | Hent hendelser for en gruppe (inkluderer unntaksdatoer) |
 | GET | `/public/group/:churchId/:groupId` | Offentlig | — | Hent offentlige hendelser for en gruppe |
 | GET | `/public/:churchId/:id` | Offentlig | — | Hent én hendelse for dens offentlige side, med `roomNames` (rom fra bookinger som ikke er avvist). Returnerer `null` for ventende eller avviste hendelser, og for private hendelser som ikke tar imot påmeldinger |
@@ -287,10 +289,13 @@ Basissti: `/content/files`
 |--------|------|------|------------|-------------|
 | GET | `/:contentType/:contentId` | JWT | — | Hent filer etter innholdstype og innholds-ID |
 | GET | `/` | JWT | — | List alle filer for kirkens nettside |
-| GET | `/:id` | JWT | — | Hent en fil etter ID |
+| GET | `/:id` | JWT | —* | Hent en fil etter ID. *Personlige dokumenter (`contentType=person`) krever People.View |
+| GET | `/download/:id/link` | JWT | People.View* | Returnerer `{ url }` for nedlasting av en fil. *Bare for personlige dokumenter: URL-en er en kortvarig signert lenke til `/download/:id?exp=&sig=`; andre filer returnerer sin offentlige `contentPath` |
 | POST | `/` | JWT | Content.Edit* | Last opp filer (base64). *Også tillatt hvis brukeren er medlem av gruppen som samsvarer med `contentId` |
 | POST | `/postUrl` | JWT | Content.Edit* | Hent en forhåndssignert S3-opplastings-URL. *Også tillatt for gruppemedlemmer. Maks 100 MB per innholdselement |
 | DELETE | `/:id` | JWT | Content.Edit* | Slett en fil og fjern den fra lagringen. *Også tillatt for gruppemedlemmer |
+
+Personlige dokumenter bruker `contentType=person` med personens ID som `contentId`. Å hente dem (`GET /person/:personId`) krever People.View, og å laste opp eller slette dem krever People.Edit i stedet for Content.Edit. Filene er private: de serveres aldri fra en offentlig sti, opplastinger er begrenset til 25 MB hver (base64) og 100 MB per person, og de fjernes når personens data anonymiseres. Personlenker lagres som lenker med `category=personLink` og `linkData` satt til personens ID, under de samme reglene for People.View / People.Edit.
 
 ## Galleri
 

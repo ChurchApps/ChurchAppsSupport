@@ -14,7 +14,7 @@ La page de votre profil dans le portail des membres vous permet de mettre à jou
 
 ## Vidéo de formation {#training-video}
 
-<YouTube id="SKqr2A_jdRQ" title="Mettre à jour votre profil et vos notifications" next="Rejoindre un groupe et y discuter" nextUrl="/docs/b1-church/groups/browsing-groups" />
+<YouTube id="coxyPn5d5Mg" title="Mettre à jour votre profil et vos notifications" next="Rejoindre un groupe et y discuter" nextUrl="/docs/b1-church/groups/browsing-groups" />
 
 <div class="prereqs">
 <h4>Avant de commencer</h4>

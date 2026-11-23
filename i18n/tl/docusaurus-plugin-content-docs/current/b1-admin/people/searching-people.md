@@ -69,7 +69,7 @@ Hindi kailangang nakikita nang sabay-sabay ang bawat impormasyon. Puwede mong pi
    - **Primary Email** at **Primary Phone** (ang mobile number, o ang home o work number kapag walang mobile)
    - **Birth Date**, **Birthday (No Year)**, at **Age**
    - **Gender**, **Membership Status**, **Campus**, **Marital Status**, at **Anniversary**
-   - **Name Tag Notes**
+   - **Name Tag Notes** at **Donor Number**
    - **Date Added** -- kailan ginawa ang record ng tao
    - **Delete Option** -- nagdadagdag ng delete icon sa bawat hilera (iniaalok lang kung kaya mong i-edit ang mga tao)
 3. Agad na ina-update ng table ang ipinapakita ayon sa iyong mga pinili. I-click ang **Done** (o **Close**) para isara ang dialog na **Select Columns**. Tinatandaan ng B1 ang iyong mga column sa device na iyon.
@@ -95,9 +95,13 @@ Para sa mas advanced na query -- gaya ng paghahanap sa lahat ng hindi dumalo sa 
 
 ## Advanced Search {#advanced-search}
 
-Hinahayaan ka ng Advanced Search na bumuo ng tumpak na filter sa pamamagitan ng pagsasama-sama ng mga kondisyon. Buksan ito sa pamamagitan ng pag-click sa **Advanced** sa ilalim ng search box sa pahinang People, pagkatapos ay buksan ang isang kategorya at lagyan ng check ang mga field na gusto mong i-filter (puwede mong i-click ang pangalan ng field o ang checkbox nito), pumipili ng operator at halaga para sa bawat isa. Kabilang sa mga kategorya ang **Names**, **Demographics**, **Contact Information**, **Membership & Groups** (membership status, campus, date added, at membership sa grupo), **Activity** (donasyon at attendance), at **Custom Fields**.
+Hinahayaan ka ng Advanced Search na bumuo ng tumpak na filter sa pamamagitan ng pagsasama-sama ng mga kondisyon. Buksan ito sa pamamagitan ng pag-click sa **Advanced** sa ilalim ng search box sa pahinang People, pagkatapos ay buksan ang isang kategorya at lagyan ng check ang mga field na gusto mong i-filter (puwede mong i-click ang pangalan ng field o ang checkbox nito), pumipili ng operator at halaga para sa bawat isa. Kabilang sa mga kategorya ang **Names**, **Demographics**, **Contact Information**, **Membership & Groups** (membership status, campus, date added, membership sa grupo, at group category), **Activity** (donasyon at attendance), at **Custom Fields**.
 
 Walang search button: awtomatikong nag-u-update ang mga resulta mga kalahating segundo pagkatapos mong baguhin ang isang filter, at dapat tumugma ang mga tao sa bawat filter na naka-check. Lumalabas bilang mga chip sa itaas ng mga kategorya ang mga filter na naka-on -- i-click ang **x** sa chip para alisin ang filter na iyon, o ang **Clear All** para alisin silang lahat. I-click muli ang **Advanced** para itago ang panel.
+
+**Membership Status** ay nagpapahintulot na pumili ng ilang status nang sabay: buksan ang listahan nito at lagyan ng check ang bawat status na gusto mo. Piliin ang **is any of** para hanapin ang mga taong may alinman sa mga naka-check na status (halimbawa, **Member** at **Regular Attendee**), o **is none of** para ibukod ang mga status na iyon (halimbawa, lahat maliban sa **Inactive** at **Deceased**).
+
+**Group Category** ay naghahanap ng mga tao ayon sa uri ng grupong kinabibilangan nila, sa halip na isang grupo sa isang pagkakataon. Pumili ng category, gaya ng *Small Groups*, at piliin ang **is member of** para hanapin ang lahat ng nasa anumang grupo sa category na iyon, o **is not member of** para hanapin ang mga taong wala sa alinman sa mga ito. Lumalabas lamang ito kung may category ang kahit isa sa iyong mga grupo (ang **Category Name** nito, tingnan ang [Creating Groups](../groups/creating-groups.md)), at ginagamit nito ang mga category ng regular na grupo, hindi ng serving team. Kung i-save mo ang search ng Group Category bilang [List](./lists.md), itinatago ng list ang mga grupong nasa category noong i-save mo; hindi kasama ang grupong idinagdag sa category pagkatapos hangga't hindi mo muling i-save ang list.
 
 Para makahanap ng mga bagong tao, buksan ang **Membership & Groups** at lagyan ng check ang **Date Added**. Nagsisimula ito sa **in the last N days** na may nakalagay na 30, kaya makikita mo ang lahat ng idinagdag sa nakaraang buwan sa isang click; baguhin ang bilang ng mga araw, o lumipat sa *equals / after / before* para pumili ng petsa. Nag-aalok din ng **in the last N days** ang **Birth Date** at **Anniversary**. Ang Date Added ay naitatala lamang para sa mga taong nagawa mula huling bahagi ng Oktubre 2026; ang mga naidagdag nang mas maaga ay walang petsa, kaya hindi sila mahahanap ng filter na ito.
 

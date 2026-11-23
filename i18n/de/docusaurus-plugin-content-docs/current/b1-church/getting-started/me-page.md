@@ -39,6 +39,18 @@ Hat eine Veranstaltung oder Anmeldung ein Foto, erscheint am Anfang der Zeile ei
 
 Ist nichts geplant, siehst du "Nichts Anstehendes" -- deine Dienstzeiten, Veranstaltungen und Anmeldungen erscheinen hier, sobald sie geplant sind.
 
+### Monatsansicht
+
+Tippe neben der Überschrift **Demnächst** auf **Liste** oder **Kalender**, um zwischen der Liste und einem Monatskalender zu wechseln. Der Kalender zeigt den aktuellen Monat mit einem Punkt an jedem Tag, an dem etwas für dich ansteht, auch an früheren Tagen des Monats. Tippe auf die Pfeile neben dem Monatsnamen, um zum vorherigen oder nächsten Monat zu wechseln, und tippe auf einen Tag, um darunter seine Dienste, Anmeldungen und Veranstaltungen zu sehen (oder "Keine Termine an diesem Tag.", wenn er leer ist). Die App merkt sich auf diesem Gerät, welche Ansicht du gewählt hast.
+
+### Deinen Kalender abonnieren {#subscribing-to-your-calendar}
+
+Tippe unter **Demnächst** auf **Abonnieren**, um die Veranstaltungen deiner Gruppen in die Kalender-App auf deinem Telefon oder Computer zu übernehmen (Apple Kalender, Google Kalender, Outlook und andere). Der Link ist persönlich für dich: Er enthält die Veranstaltungen jeder Gruppe, der du angehörst, und deine Kalender-App hält ihn auf dem neuesten Stand, wenn Veranstaltungen hinzugefügt oder geändert werden und wenn du Gruppen beitrittst oder verlässt. Dienstzuweisungen und Anmeldungen sind nicht enthalten.
+
+:::warning
+Wer deinen Abo-Link hat, kann die Veranstaltungen deiner Gruppen sehen, also teile ihn nicht. Um nur den Kalender einer einzelnen Gruppe zu abonnieren, nutze stattdessen den Link **Abonnieren** bei den Veranstaltungen dieser Gruppe -- siehe [Gruppendetails](../groups/group-details.md).
+:::
+
 ## Meine Karten und meine Aufgaben {#my-cards-and-my-tasks}
 
 Wenn Mitarbeiter der Gemeinde dir Nachbearbeitungen zugewiesen haben, erscheinen unter **Demnächst** zwei weitere Abschnitte:

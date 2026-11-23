@@ -46,6 +46,8 @@ Em **Recibos para impressão**, clique em **Imprimir todos** (o botão mostra a 
 
 Se você tiver enviado um **Logotipo para Fundo Claro** em [Site > Aparência](../website/appearance.md), ele é impresso centralizado no topo de cada recibo, acima do título do recibo. Isso vale para **Imprimir todos**, para o recibo de um único doador impresso a partir do registro dele e para os recibos que os próprios membros imprimem na página **Doações** do B1.church.
 
+Se um doador tiver um **Número de doador** no seu [perfil](../people/adding-people.md#editing-details), ele é impresso como "Número de doador:" junto com os dados de contato dele, no recibo e nos recibos de doação. Doadores sem um número não exibem a linha do número de doador.
+
 :::tip
 Gere os seus recibos logo no início de janeiro, enquanto os registros estão recentes. Confira com atenção se os seus fundos estão corretamente marcados como dedutíveis de impostos antes de gerar os recibos -- somente as doações para fundos dedutíveis são incluídas.
 :::

@@ -233,6 +233,8 @@ GET /content/sermons/lookup?videoType=youtube&videoData=dQw4w9WgXcQ
 | GET | `/timeline/group/:groupId?eventIds=` | JWT | — | 加载某小组的时间线活动（包含例外日期，使已删除的场次可以被跳过） |
 | GET | `/timeline?eventIds=` | JWT | — | 加载当前用户所在小组的时间线活动（包含例外日期） |
 | GET | `/subscribe?churchId=&groupId=&curatedCalendarId=` | Public | — | 以 ICS 日历订阅源的形式订阅活动 |
+| GET | `/subscribe?churchId=&personId=&token=` | Token | — | 个人 ICS 订阅源，包含该人员所属每个小组的活动。`token` 是使用 API 的 JWT 密钥对教会与人员 ID 签署的 HMAC（轮换该密钥会撤销所有个人链接）；令牌无效时返回 `401` |
+| GET | `/subscribe/mine` | JWT | — | 为已登录人员返回 `{ churchId, personId, token }`，以便客户端构建其个人订阅源 URL。若用户没有人员记录，则返回 `400` |
 | GET | `/group/:groupId` | JWT | — | 获取某小组的活动（包含例外日期） |
 | GET | `/public/group/:churchId/:groupId` | Public | — | 获取某小组的公开活动 |
 | GET | `/public/:churchId/:id` | Public | — | 获取用于公开页面的单个活动，包含 `roomNames`（来自未被拒绝预订的房间）。对于待审批或已拒绝的活动，以及不接受报名的私人活动，返回 `null` |
@@ -287,10 +289,13 @@ GET /content/sermons/lookup?videoType=youtube&videoData=dQw4w9WgXcQ
 |--------|------|------|------------|-------------|
 | GET | `/:contentType/:contentId` | JWT | — | 按内容类型和内容 ID 获取文件 |
 | GET | `/` | JWT | — | 列出网站的所有文件 |
-| GET | `/:id` | JWT | — | 按 ID 获取文件 |
+| GET | `/:id` | JWT | —* | 按 ID 获取文件。*人员文件（`contentType=person`）需要 People.View |
+| GET | `/download/:id/link` | JWT | People.View* | 返回用于下载文件的 `{ url }`。*仅适用于人员文件：该 URL 是指向 `/download/:id?exp=&sig=` 的短期签名链接；其他文件则返回其公开的 `contentPath` |
 | POST | `/` | JWT | Content.Edit* | 上传文件（base64）。*若用户是与 `contentId` 对应小组的成员，也允许操作 |
 | POST | `/postUrl` | JWT | Content.Edit* | 获取预签名的 S3 上传 URL。*小组成员也可操作。每个内容项最大 100MB |
 | DELETE | `/:id` | JWT | Content.Edit* | 删除文件并从存储中移除。*小组成员也可操作 |
+
+人员文件使用 `contentType=person`，并以该人员的 ID 作为 `contentId`。列出这些文件（`GET /person/:personId`）需要 People.View，上传或删除它们则需要 People.Edit，而非 Content.Edit。其文件内容是私密的：绝不会通过公开路径提供；每个文件上传上限为 25 MB（base64），每人上限为 100 MB；并且在匿名化该人员的资料时会被删除。人员链接以 `category=personLink` 存储，其 `linkData` 设为该人员的 ID，权限规则与 People.View / People.Edit 相同。
 
 ## 图库
 

@@ -233,6 +233,8 @@ GET /content/sermons/lookup?videoType=youtube&videoData=dQw4w9WgXcQ
 | GET | `/timeline/group/:groupId?eventIds=` | JWT | — | 그룹의 타임라인 이벤트 조회(예외 날짜 포함. 삭제된 발생 건은 건너뛸 수 있음) |
 | GET | `/timeline?eventIds=` | JWT | — | 현재 사용자 그룹의 타임라인 이벤트 조회(예외 날짜 포함) |
 | GET | `/subscribe?churchId=&groupId=&curatedCalendarId=` | Public | — | ICS 캘린더 피드로 이벤트 구독 |
+| GET | `/subscribe?churchId=&personId=&token=` | Token | — | 사람이 속한 모든 그룹의 이벤트를 담은 개인 ICS 피드. `token`은 교회와 사람 ID를 API의 JWT 비밀 키로 서명한 HMAC입니다(비밀 키를 바꾸면 모든 개인 링크가 무효화됨). 잘못된 토큰은 `401`을 반환 |
+| GET | `/subscribe/mine` | JWT | — | 로그인한 사람의 개인 피드 URL을 만들 수 있도록 `{ churchId, personId, token }`을 반환. 사용자에게 사람 기록이 없으면 `400` |
 | GET | `/group/:groupId` | JWT | — | 그룹의 이벤트 조회(예외 날짜 포함) |
 | GET | `/public/group/:churchId/:groupId` | Public | — | 그룹의 공개 이벤트 조회 |
 | GET | `/public/:churchId/:id` | Public | — | 공개 페이지용 이벤트 하나를 `roomNames`(거절되지 않은 예약의 장소)와 함께 조회. 대기 중이거나 거절된 이벤트, 등록을 받지 않는 비공개 이벤트에는 `null` 반환 |
@@ -287,10 +289,13 @@ GET /content/sermons/lookup?videoType=youtube&videoData=dQw4w9WgXcQ
 |--------|------|------|------------|-------------|
 | GET | `/:contentType/:contentId` | JWT | — | 콘텐츠 유형과 콘텐츠 ID로 파일 조회 |
 | GET | `/` | JWT | — | 교회 웹사이트의 모든 파일 목록 조회 |
-| GET | `/:id` | JWT | — | ID로 파일 조회 |
+| GET | `/:id` | JWT | —* | ID로 파일 조회. *사람 문서(`contentType=person`)는 People.View 필요 |
+| GET | `/download/:id/link` | JWT | People.View* | 파일 다운로드용 `{ url }`을 반환. *사람 문서에만 해당: URL은 `/download/:id?exp=&sig=`로 가는 단기 서명 링크이며, 다른 파일은 공개 `contentPath`를 반환 |
 | POST | `/` | JWT | Content.Edit* | 파일 업로드(base64). *`contentId`에 해당하는 그룹의 구성원이면 허용 |
 | POST | `/postUrl` | JWT | Content.Edit* | 사전 서명된 S3 업로드 URL 조회. *그룹 구성원도 허용. 콘텐츠 항목당 최대 100MB |
 | DELETE | `/:id` | JWT | Content.Edit* | 파일을 삭제하고 저장소에서도 제거. *그룹 구성원도 허용 |
+
+사람 문서는 `contentType=person`을 사용하고 사람의 ID를 `contentId`로 씁니다. 목록 조회(`GET /person/:personId`)에는 People.View가 필요하며, 업로드와 삭제에는 Content.Edit 대신 People.Edit이 필요합니다. 사람 문서의 내용은 비공개여서 공개 경로로 제공되지 않으며, 업로드는 파일당 25MB(base64), 사람당 100MB로 제한됩니다. 사람의 데이터를 익명화하면 삭제됩니다. 사람 링크는 `category=personLink`로 저장되고 `linkData`에 사람의 ID가 들어가며, 같은 People.View / People.Edit 규칙을 따릅니다.
 
 ## 갤러리
 

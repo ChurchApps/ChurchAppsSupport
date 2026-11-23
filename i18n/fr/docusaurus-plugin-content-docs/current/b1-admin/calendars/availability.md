@@ -50,7 +50,7 @@ Utilisez la liste déroulante **Salle / Ressource** en haut à gauche pour restr
    - **Début** et **Fin** date/heure *(obligatoires ; la Fin doit être postérieure au Début)*
    - **Visibilité** — Publique ou Privée
    - **Salles** — sélectionnez une ou plusieurs salles à réserver
-   - **Ressources** — sélectionnez une ou plusieurs ressources à réserver
+   - **Ressources** — sélectionnez une ou plusieurs ressources à réserver. Pour une ressource dont vous possédez plusieurs exemplaires, une zone **Quantité** apparaît sous la liste avec le nombre disponible (par exemple « 3 disponibles »). Saisissez le nombre dont cet événement a besoin ; il commence à 1 et ne peut pas dépasser le nombre que vous possédez.
 3. Une fois une salle ou une ressource sélectionnée, vous pouvez définir **Préparation (min avant)** et **Rangement (min après)**. Ces durées prolongent la réservation de part et d'autre afin que l'espace soit réservé pour la préparation et le nettoyage, même si les heures de début et de fin de l'événement restent les mêmes.
 4. Pour répéter la réservation, définissez d'abord le **Début**, puis cochez **Répétition** et configurez la récurrence :
    - **Intervalle** -- la fréquence de répétition (par exemple 2 avec Semaine pour toutes les 2 semaines).

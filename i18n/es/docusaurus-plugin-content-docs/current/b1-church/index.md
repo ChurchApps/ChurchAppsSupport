@@ -19,7 +19,7 @@ Cuando los miembros visitan el sitio de B1.church de su iglesia, ven el sitio we
 
 ## Funciones principales
 
-- **Inicio y Yo**: el portal de miembros se abre en un [panel de inicio](./getting-started/navigating.md) con vistas previas de sus próximas asignaciones de servicio, sus grupos y sus donaciones de este año. La [página Yo](./getting-started/me-page.md) muestra lo que viene para usted (asignaciones de servicio, inscripciones a eventos, eventos de grupo), junto con sus notificaciones recientes, los formularios que ha enviado y su historial de asistencia.
+- **Inicio y Yo**: el portal de miembros se abre en un [panel de inicio](./getting-started/navigating.md) con vistas previas de sus próximas asignaciones de servicio, sus grupos y sus donaciones de este año. La [página Yo](./getting-started/me-page.md) muestra lo que viene para usted (asignaciones de servicio, inscripciones a eventos, eventos de grupo, en forma de lista o de calendario mensual, con un enlace personal para [suscribirse](./getting-started/me-page.md#subscribing-to-your-calendar) desde su propia aplicación de calendario), junto con sus notificaciones recientes, los formularios que ha enviado y su historial de asistencia.
 - **Grupos**: vea los grupos a los que pertenece, consulte a los miembros del grupo, participe en las conversaciones, registre la asistencia y llene los formularios vinculados a su grupo (los líderes pueden leer e imprimir las respuestas).
 - **Donaciones**: haga donativos a su iglesia en línea y vea su historial de donaciones y sus estados de cuenta, incluso si su iglesia no recibe donativos en línea.
 - **Eventos**: explore los próximos eventos e inscríbase usted y su familia.

@@ -25,11 +25,11 @@ Veja abaixo uma visão geral dos principais recursos disponíveis na seção Pes
 
 5. **Edite pessoas em massa** -- Atualize várias pessoas de uma vez, alterando a situação de membro, o estado civil, o gênero, a exclusão do diretório, o campus ou as participações em grupos, ou adicionando-as a um fluxo de trabalho. Isso economiza tempo ao fazer a mesma alteração em muitos registros. Veja [Edição em massa](./bulk-editing.md).
 
-6. **Imprima o seu diretório** -- Gere um diretório de membros formatado e imprimível, agrupado por domicílio, com fotos e informações de contato. Veja [Diretório impresso](./print-directory.md).
+6. **Imprima o seu diretório** -- Gere um diretório de membros formatado e imprimível, agrupado por domicílio, com fotos e informações de contato. Você escolhe quais informações incluir. Veja [Diretório impresso](./print-directory.md).
 
 7. **Importe e exporte dados** -- Traga dados de membros de um arquivo CSV ou migre de outro sistema de gestão de igrejas, como o Breeze. Você também pode exportar o seu diretório para CSV a qualquer momento. Veja [Importando dados](./importing-data.md) e [Exportando dados](./exporting-data.md).
 
-8. **Gerencie perfis** -- Veja e edite perfis detalhados de cada pessoa, incluindo dados de contato, membros do domicílio, [participações em grupos](../groups/group-members.md), [histórico de presença](../attendance/tracking-attendance.md), [doações](../donations/recording-donations.md) e [formulários personalizados](../forms/creating-forms.md). O nome, os dados de contato e o domicílio da pessoa ficam à esquerda do perfil, com resumos de presença, doações, grupos, anotações e formulários ao lado. Passe o mouse sobre um endereço ou um telefone residencial ou comercial para copiá-lo com um clique.
+8. **Gerencie perfis** -- Veja e edite perfis detalhados de cada pessoa, incluindo dados de contato, membros do domicílio, [participações em grupos](../groups/group-members.md), [histórico de presença](../attendance/tracking-attendance.md), [doações](../donations/recording-donations.md) e [formulários personalizados](../forms/creating-forms.md). O nome, os dados de contato e o domicílio da pessoa ficam à esquerda do perfil, com resumos de presença, doações, grupos, anotações, [documentos](./adding-people.md#person-documents) e formulários ao lado. Passe o mouse sobre um endereço ou um telefone residencial ou comercial para copiá-lo com um clique.
 
 9. **Acompanhe as anotações** -- Leia as anotações mais recentes sobre pessoas, grupos, eventos e cartões de fluxo de trabalho em uma única lista. Veja [Anotações](./notes.md).
 

@@ -117,7 +117,7 @@ description: "在 B1 Admin 中建立看板式流程，通过自动电子邮件�
 
 ### 发送短信 {#sending-a-text}
 
-选择 **Send Text**（发送短信），并输入 **Text message**（短信内容）（最多 1,600 个字符）。如果你的教会已保存[短信模板](../settings/email-templates.md)，则输入框上方会出现 **Start from a template**（从模板开始）列表。选择一个模板会将其文字复制到消息中，之后你仍可编辑。该步骤保留其自己的副本，因此之后对模板的更改不会影响该步骤。卡片进入该步骤时，该人员会在其手机上收到此短信。若要个性化消息，请点击消息框下方的标签 -- **First Name**（名字）、**Last Name**（姓氏）、**Display Name**（显示名称）或 **Church Name**（教会名称）-- 即可在光标处插入 `{{firstName}}`、`{{lastName}}`、`{{displayName}}` 或 `{{churchName}}`。发送短信时，每个占位符都会用该人员的信息替换。**Amount**（金额）、**Gift Date**（奉献日期）、**Fund**（基金）和 **Receipt**（收据）标签会插入奉献字段，且仅当由 **Donation · Created** 触发器启动工作流时才会填入。例如：`Thanks {{firstName}} for your gift of {{amount}} to {{fund}}!`
+选择 **Send Text**（发送短信），并输入 **Text message**（短信内容）（最多 1,600 个字符）。如果你的教会已保存[短信模板](../settings/email-templates.md)，则输入框上方会出现 **Start from a template**（从模板开始）列表。选择一个模板会将其文字复制到消息中，之后你仍可编辑。该步骤保留其自己的副本，因此之后对模板的更改不会影响该步骤。卡片进入该步骤时，该人员会在其手机上收到此短信。若要个性化消息，请点击消息框下方的标签 -- **First Name**（名字）、**Last Name**（姓氏）、**Display Name**（显示名称）或 **Church Name**（教会名称）或 **Donor Number**（捐赠人编号）-- 即可在光标处插入 `{{firstName}}`、`{{lastName}}`、`{{displayName}}`、`{{churchName}}` 或 `{{donorNumber}}`。发送短信时，每个占位符都会用该人员的信息替换。**Amount**（金额）、**Gift Date**（奉献日期）、**Fund**（基金）和 **Receipt**（收据）标签会插入奉献字段，且仅当由 **Donation · Created** 触发器启动工作流时才会填入。例如：`Thanks {{firstName}} for your gift of {{amount}} to {{fund}}!`
 
 - 如果该人员档案中没有手机号码，则不会发送短信，卡片的历史记录会注明 **Text skipped: no mobile phone**（已跳过短信：无手机号码）。
 - 如果该人员已退订，则不会发送短信，卡片的历史记录会注明 **Text skipped: opted out**（已跳过短信：已退订）。
@@ -226,6 +226,8 @@ description: "在 B1 Admin 中建立看板式流程，通过自动电子邮件�
 ### 定时触发器 {#schedule-triggers}
 
 按周期运行 -- 每天、每周、每月或每年 -- 并针对一组条件进行判断。可用于基于时间的外展，例如 *生日为今天的每个人*（Birth Date · Day of Month = **Today**，并将月份匹配为 **Current Month**），或*每月*一次的关怀回访。即使未开启 **Only once per person**（每人仅一次），定时触发器也不会在同一重复周期内（一天、一周、一个月或一年，取决于其运行频率）再次添加同一人员。
+
+定时触发器会在你教会时区午夜后不久自行运行，因此 *生日为今天* 的卡片会在该人员生日当天一开始就已等待。若要立即运行，请点击触发器列表中的 **Run now**（立即运行）按钮。若当天稍后再运行，则不会为已被夜间运行加入的人员再添加一张卡片。
 
 对于任何触发器，你还可以设置：
 

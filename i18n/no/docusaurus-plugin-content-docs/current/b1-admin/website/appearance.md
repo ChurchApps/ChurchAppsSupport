@@ -52,7 +52,7 @@ Siden Utseende lar deg tilpasse det generelle utseendet og følelsen på menighe
 
 1. Klikk på **Logo** i panelet Stilinnstillinger.
 2. Last opp **logo for lys bakgrunn** og **logo for mørk bakgrunn**. Bruk bilder med gjennomsiktig bakgrunn og et sideforhold på 4:1 for best resultat.
-3. Last opp et **bilde for sosiale medier** for forhåndsvisning av lenker og et **favikon** for ikonet i nettleserfanen.
+3. Last opp et **bilde for sosiale medier** for forhåndsvisning av lenker og et **favikon** for ikonet i nettleserfanen. Bildet for sosiale medier beskjæres til 1200 × 630 piksler, størrelsen Facebook og andre sider bruker for forhåndsvisning av lenker, og lagres uendret uten ramme.
 4. Du kan eventuelt skrive inn et **kortnavn for PWA** (opptil 12 tegn) -- navnet som vises under menighetens appikon når noen legger det til på startskjermen på telefonen sin.
 5. Klikk på **Lagre endringer**. Opplastede bilder lagres ikke før du lagrer, så hvis du prøver å lukke eller laste nettleserfanen på nytt først, advarer nettleseren deg om at du har ulagrede endringer.
 

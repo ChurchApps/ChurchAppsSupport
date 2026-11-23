@@ -31,11 +31,11 @@ Les salles sont des espaces physiques qui peuvent être réservés en même temp
 
 1. Dans l'onglet **Salles**, cliquez sur **Ajouter une salle** en haut de la page.
 2. Saisissez un **Nom de la salle**.
-3. Vous pouvez éventuellement définir une **Capacité** (nombre maximal de personnes) et une **Description**. Ces deux informations s'affichent à côté de la salle lorsque les personnes choisissent des salles pour un événement.
+3. Vous pouvez éventuellement définir une **Capacité** (nombre maximal de personnes) et une **Description**. Ces deux informations s'affichent à côté de la salle lorsque les personnes choisissent des salles pour un événement. Vous pouvez aussi choisir ou saisir une **Catégorie** (par exemple Sanctuaire, Cuisine ou AV). Les salles d'une même catégorie sont regroupées sous un titre lorsque les personnes choisissent des salles pour un événement, et la catégorie devient un filtre sur cette page.
 4. Définissez un **Groupe d'approbation** si les réservations doivent être validées. Les réservations faites par les membres de ce groupe sont approuvées automatiquement ; toutes les autres attendent avec le statut **En attente** jusqu'à leur approbation sur la page [Approbations](./approvals.md), et les membres du groupe reçoivent un courriel au sujet des nouvelles demandes. Laissez sur **Aucune approbation requise** pour approuver automatiquement chaque réservation.
 5. Cliquez sur **Enregistrer**.
 
-La liste des salles affiche le **Nom de la salle**, la **Capacité** et le **Groupe d'approbation** de chacune. Les salles désactivées affichent un badge **Inactive** à côté de leur nom.
+La liste des salles affiche le **Nom de la salle**, la **Catégorie**, la **Capacité** et le **Groupe d'approbation** de chacune. Lorsqu'une salle a une catégorie, un bouton de filtre pour chaque catégorie apparaît sous les onglets ; cliquez sur l'un d'eux pour n'afficher que les salles de cette catégorie, et recliquez pour toutes les afficher. Les salles désactivées affichent un badge **Inactive** à côté de leur nom.
 
 ### Modifier ou supprimer une salle {#editing-or-deleting-a-room}
 
@@ -50,8 +50,8 @@ Les ressources sont des articles qui peuvent être réservés en même temps qu'
 ### Ajouter une ressource {#adding-a-resource}
 
 1. Cliquez sur l'onglet **Ressources**, puis sur **Ajouter une ressource**.
-2. Saisissez un **Nom de la ressource** et, éventuellement, une **Description**.
-3. Définissez la **Quantité** que vous possédez (par exemple 3 projecteurs). Chaque événement en réserve un, et B1 vous avertit lorsque plus d'événements simultanés la réservent que vous n'en avez.
+2. Saisissez un **Nom de la ressource** et, éventuellement, une **Description** et une **Catégorie**. Une catégorie regroupe la ressource sous un titre lorsque les personnes choisissent des ressources pour un événement, comme pour les salles.
+3. Définissez la **Quantité** que vous possédez (par exemple 3 projecteurs). Lorsque la quantité est supérieure à un, toute personne qui réserve la ressource pour un événement choisit le nombre dont elle a besoin (un par défaut), et B1 vous avertit lorsque les événements simultanés la réservent en plus grand nombre que vous n'en avez. Laissez la quantité vide pour un article unique ; la liste des **Ressources** affiche alors une quantité vide pour cet article.
 4. Définissez un **Groupe d'approbation** si quelqu'un doit valider les prêts de ressources. Cela fonctionne de la même façon que pour les salles.
 5. Cliquez sur **Enregistrer**.
 

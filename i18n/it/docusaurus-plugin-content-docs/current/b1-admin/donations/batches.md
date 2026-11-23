@@ -29,7 +29,7 @@ Quando vai su **Donazioni > Lotti**, vedi un elenco dei tuoi lotti. Ogni riga mo
 - **Totale** -- l'importo complessivo in dollari
 - **Stato** -- **Aperto** o **Chiuso** (vedi [Chiudere e riaprire un lotto](#closing-and-reopening-a-batch))
 
-Sopra l'elenco, i pulsanti degli anni ti permettono di mostrare solo i lotti di un anno, oppure **Tutti** i lotti. Un riepilogo su una riga mostra il numero di lotti, il numero di offerte e l'importo totale dei lotti visualizzati.
+Sopra l'elenco, i pulsanti degli anni ti permettono di mostrare solo i lotti di un anno, oppure **Tutti** i lotti. Accanto a essi, i pulsanti di stato **Tutti**, **Aperti** e **Chiusi** restringono l'elenco per stato. La pagina si apre su **Aperti**, così vedi i lotti ancora in lavorazione, e i lotti conclusi sono a un clic sotto **Chiusi** o **Tutti**. Se tutti i lotti sono chiusi, l'elenco lo indica e ti rimanda a **Tutti**. Un riepilogo su una riga mostra il numero di lotti, il numero di offerte e l'importo totale dei lotti visualizzati.
 
 ## Creare un nuovo lotto {#creating-a-new-batch}
 

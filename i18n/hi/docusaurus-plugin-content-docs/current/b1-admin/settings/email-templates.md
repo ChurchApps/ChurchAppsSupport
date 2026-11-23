@@ -39,6 +39,7 @@ Subject या Body के ऊपर किसी मर्ज फ़ील्�
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` -- प्राप्तकर्ता का नाम
 - `{{email}}` -- प्राप्तकर्ता का ईमेल पता
 - `{{churchName}}` -- आपके चर्च का नाम
+- `{{donorNumber}}` -- प्राप्तकर्ता का **Donor Number** उनकी प्रोफ़ाइल से, जब [workflow](../serving/workflows.md#sending-email) ईमेल भेजता है तब भरा जाता है। जिन लोगों का donor number नहीं है, उनके लिए यह खाली छोड़ा जाता है।
 
 ### दान मर्ज फ़ील्ड {#gift-merge-fields}
 

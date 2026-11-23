@@ -233,6 +233,8 @@ Batayang path: `/content/events`
 | GET | `/timeline/group/:groupId?eventIds=` | JWT | — | I-load ang timeline event ng isang grupo (kasama ang mga exception date, para malaktawan ang mga binurang occurrence) |
 | GET | `/timeline?eventIds=` | JWT | — | I-load ang timeline event para sa mga grupo ng kasalukuyang user (kasama ang mga exception date) |
 | GET | `/subscribe?churchId=&groupId=&curatedCalendarId=` | Public | — | Mag-subscribe sa mga event bilang ICS calendar feed |
+| GET | `/subscribe?churchId=&personId=&token=` | Token | — | Personal na ICS feed na may mga event ng bawat grupong kinabibilangan ng tao. Ang `token` ay HMAC ng church at person ID na nilagdaan gamit ang JWT secret ng API (ang pag-rotate nito ay magbabawi sa bawat personal na link); ang maling token ay nagbabalik ng `401` |
+| GET | `/subscribe/mine` | JWT | — | Ibalik ang `{ churchId, personId, token }` para sa naka-sign in na tao, para mabuo ng client ang kanyang personal na feed URL. `400` kung walang person record ang user |
 | GET | `/group/:groupId` | JWT | — | Kunin ang mga event ng grupo (kasama ang mga exception date) |
 | GET | `/public/group/:churchId/:groupId` | Public | — | Kunin ang mga pampublikong event ng grupo |
 | GET | `/public/:churchId/:id` | Public | — | Kunin ang isang event para sa pampublikong pahina nito, kasama ang `roomNames` (mga kuwarto mula sa mga booking na hindi tinanggihan). Nagbabalik ng `null` para sa mga event na nakabinbin o tinanggihan, at para sa mga pribadong event na hindi tumatanggap ng registration |
@@ -287,10 +289,13 @@ Batayang path: `/content/files`
 |--------|------|------|------------|-------------|
 | GET | `/:contentType/:contentId` | JWT | — | Kunin ang mga file ayon sa uri ng content at ID ng content |
 | GET | `/` | JWT | — | Ilista ang lahat ng file para sa website ng simbahan |
-| GET | `/:id` | JWT | — | Kunin ang file gamit ang ID |
+| GET | `/:id` | JWT | —* | Kunin ang file gamit ang ID. *Ang mga person document (`contentType=person`) ay nangangailangan ng People.View |
+| GET | `/download/:id/link` | JWT | People.View* | Ibalik ang `{ url }` para sa pag-download ng file. *Para lamang sa mga person document: ang URL ay short-lived na signed link papunta sa `/download/:id?exp=&sig=`; ibinabalik ng ibang file ang kanilang public `contentPath` |
 | POST | `/` | JWT | Content.Edit* | Mag-upload ng mga file (base64). *Pinapayagan din kung miyembro ang user ng grupong tumutugma sa `contentId` |
 | POST | `/postUrl` | JWT | Content.Edit* | Kumuha ng pre-signed na S3 upload URL. *Pinapayagan din para sa mga miyembro ng grupo. Pinakamataas na 100MB bawat content item |
 | DELETE | `/:id` | JWT | Content.Edit* | Burahin ang file at alisin sa storage. *Pinapayagan din para sa mga miyembro ng grupo |
+
+Gumagamit ng `contentType=person` ang mga person document, na may ID ng tao bilang `contentId`. Kailangan ng People.View ang pag-lista sa mga ito (`GET /person/:personId`), at People.Edit sa halip na Content.Edit ang pag-upload o pagbura. Pribado ang mga bytes nila: hindi sila kailanman sine-serve mula sa public path, hanggang 25 MB bawat file (base64) at 100 MB bawat tao ang limit sa pag-upload, at inaalis sila kapag na-anonymize ang data ng tao. Ang mga link ng tao ay naka-save bilang link na may `category=personLink` at `linkData` na nakatakda sa ID ng tao, sa ilalim ng parehong tuntunin ng People.View / People.Edit.
 
 ## Galeriya
 

@@ -55,7 +55,7 @@ Dette sjekker bare duplikater når du oppretter en helt ny person. Redigering av
 
 Hvis du endrer adressen til noen som deler husstand med andre, spør B1 om du vil bruke den nye adressen for hele husstanden. Skjemaet har også en **Slett**-knapp (for å slette personen) og en seksjon **Datahåndtering** for å eksportere eller anonymisere personens data (se [Datasikkerhet](../settings/data-security.md#using-the-data-management-tools)).
 
-Venstre side av profilen viser personens bilde, navn, alder, kjønn, sivilstatus, kampus, medlemsstatus, kontaktopplysninger, eventuelle verdier for [egendefinerte felt](../settings/custom-fields.md) og husstanden. Merkelapper under navnet viser når personen **Har innlogging** (en B1-konto), er **Skjult fra katalog**, eller har merknader til navneskilt. Over husstanden viser **Lagt til** datoen posten ble opprettet (bare for personer som er lagt til siden slutten av oktober 2026). Klikk på bildet for å endre det. Under husstanden finner du knappene **Rediger**, **E-post** og **Tekst** (se under), og noen flere handlinger: **Arbeidsflyt** (legg personen til i en [arbeidsflyt](../serving/workflows.md)), **Slå sammen**, **Eksporter** og **Eksporter data**. Hvis personen tilhører en husstand, viser seksjonen **Henting** hvem som har lov til å hente barn ved [innsjekking](../attendance/checkin-safety.md#trusted-and-not-authorized-pickup-people).
+Venstre side av profilen viser personens bilde, navn, alder, kjønn, sivilstatus, kampus, medlemsstatus, kontaktopplysninger, eventuelle verdier for [egendefinerte felt](../settings/custom-fields.md) og husstanden. Merkelapper under navnet viser når personen **Har innlogging** (en B1-konto), er **Skjult fra katalog**, eller har merknader til navneskilt. Over husstanden viser **Lagt til** datoen posten ble opprettet (bare for personer som er lagt til siden slutten av oktober 2026). Klikk på bildet for å endre det. Under husstanden finner du knappene **Rediger**, **E-post** og **Tekst** (se under), og noen flere handlinger: **Arbeidsflyt** (legg personen til i en [arbeidsflyt](../serving/workflows.md)), **Slå sammen**, **Eksporter** og **Eksporter data**. Hvis personen tilhører en husstand, viser seksjonen **Henting** hvem som har lov til å hente barn ved [innsjekking](../attendance/checkin-safety.md#trusted-and-not-authorized-pickup-people). En henteperson som er lagt til fra personsøket, viser telefonnummeret fra sin egen post under navnet; klikk på det for å ringe.
 
 Resten av profilen viser en oppsummeringsseksjon for hver type relatert informasjon:
 
@@ -63,6 +63,7 @@ Resten av profilen viser en oppsummeringsseksjon for hver type relatert informas
 - **Gaver**: Viser årets gaver, inkludert gaver til fond som ikke er fradragsberettigede. Klikk på **Alle år** for hele [gavehistorikken](../donations/recording-donations.md), eller **Før en gave** for å registrere en ny. Hvis kirken din har slått på [personvern for gaver](../settings/church-settings.md#giving-privacy), forblir beløpene skjult til du klikker på **Vis gaver**
 - **Grupper**: Lister personens [gruppemedlemskap](../groups/group-members.md), med **Ble med** og datoen de ble med i hver gruppe når den er registrert
 - **Notater**: Viser nylige notater om personen (pastoral omsorg, oppfølging osv.). Klikk på **Alle notater** for å lese og legge til notater. Hvert notat viser hvem som skrev det, og datoen og klokkeslettet det ble lagt ut. For å formatere et notat markerer du tekst i notatfeltet og velger **Fet**, **Kursiv**, **Punktliste** eller **Nummerert liste** fra den lille popup-menyen (eller trykk **Ctrl+B** / **Ctrl+I**, **Cmd** på Mac). Notatet viser formateringen når det er lagt ut. Når du sletter et notat, må du bekrefte først, fordi det ikke kan angres. For å se nylige notater for alle samtidig, bruk siden [Notater](./notes.md)
+- **Dokumenter**: Private filer og lenker lagret på personens post, for eksempel et dåpssertifikat eller et skjema for bakgrunnssjekk (se [Personlige dokumenter](#person-documents) nedenfor)
 - **Skjemaer**: Lister personens skjemaer og om hvert av dem er sendt inn (se [Arbeide med skjemaer](#working-with-forms) nedenfor)
 - **Forespørsler og påmeldinger**: Lister personens forespørsler om rom og ressurser for [arrangementer](../calendars/approvals.md) (med rommene eller ressursene som er bedt om, og **Venter**, **Godkjent** eller **Avvist**) og personens [påmeldinger til arrangementer](../calendars/paid-registrations.md) (med hvor mange personer de meldte på, og **Påmeldt**, **Venter**, **På venteliste** eller **Kansellert**), nyeste først. De fem siste vises. Klikk på **Alle forespørsler** for hele listen. Du ser forespørsler om arrangementer hvis du kan bruke siden [Godkjenninger](../calendars/approvals.md), og påmeldinger hvis du kan se påmeldinger. Uten noe av dette er seksjonen skjult
 
@@ -91,6 +92,17 @@ Hvis kirken din har en [tekstmeldingsleverandør](../settings/church-settings.md
 ### Tekstpåminnelser {#text-reminders}
 
 Oppgave-, arrangements- og tjenestepåminnelser sendes bare som tekstmelding til personer som har slått på tekstmeldinger. Med samme tekstmeldingsleverandør, tillatelse og mobilnummer viser personens post **Text reminders** under mobilnummeret, med **On** eller **Off**. Klikk på **Turn on** for å begynne å sende dem påminnelser som tekstmeldinger, eller **Turn off** for å stoppe. Dette er den samme bryteren som **Text messages** i personens egne [varslingsinnstillinger](../../b1-church/getting-started/notification-preferences.md), så dere kan begge endre den. Noen som har svart STOP på kirkens tekstmeldinger, får fortsatt ingen påminnelser som tekst, selv om **Text reminders** er på.
+
+## Personlige dokumenter {#person-documents}
+
+Seksjonen **Dokumenter** på en profil inneholder filer og lenker som hører til den personen -- for eksempel et dåp- eller medlemssertifikat, en signert frivillighetsavtale eller en lenke til en bakgrunnssjekk. Ansatte som kan se personer, ser seksjonen; de som kan redigere personer, kan også legge til og slette dokumenter.
+
+- **Last opp** -- Klikk på **Last opp**, velg filen, og klikk på **Last opp** igjen for å lagre.
+- **Legg til lenke** -- Klikk på **Legg til lenke**, skriv inn et **Navn** og **Nettadresse** (den må begynne med `http://` eller `https://`), og klikk på **Legg til lenke**. Hvis du lar navnet stå tomt, brukes nettadressen som navn.
+
+Hvert dokument vises med **Navn**, **Størrelse** (eller **Lenke** for en lenke) og datoen det ble **Lagt til**. Klikk på **Last ned** for å laste ned en fil, eller **Åpne** for å åpne en lenke i en ny fane. Klikk på **Slett** og bekreft for å fjerne et dokument; dette kan ikke angres. Under listen viser en linje som «2.4 MB of 100 MB used» hvor mye av personens 100 MB dokumentlagring som er brukt.
+
+Personlige dokumenter er private. De vises ikke på menighetens [Filer](../website/files.md)-side, og medlemmer eller personer med en delt lenke kan ikke åpne dem: hver nedlasting bruker en kortvarig lenke som opprettes når en medarbeider klikker på **Last ned**. Dokumentene til en person listes når du [eksporterer personens data](../settings/data-security.md#using-the-data-management-tools), og de slettes når du anonymiserer personens data.
 
 ## Arbeide med skjemaer {#working-with-forms}
 
@@ -122,5 +134,7 @@ Husstander lar deg koble familiemedlemmer sammen. Dette er særlig nyttig ved [i
 4. Under **Legg til husstandsmedlem** skriver du personens navn i søkefeltet og trykker **Enter** eller klikker på søkeikonet. (Før du skriver, vises en kort liste over **Nylige personer**: de du valgte sist i et personsøk, og deretter de nyeste personene i B1.)
 5. Når personen vises i resultatene, klikker du på navnet deres eller legg-til-ikonet ved siden av.
 6. Velg husstandsrollen deres og klikk på **Lagre** for å fullføre oppsettet av husstanden.
+
+Søket forblir åpent etter hver person du legger til, slik at du kan legge til resten av familien én etter én. Personer som allerede er i husstanden, vises ikke i søkeresultatene.
 
 Hvis personen ikke finnes i B1 ennå, klikker du på **Legg til ny person** under søket i stedet. I tillegg til navn, tittel, e-post og mobiltelefon ber dialogen om **husstandsrollen** deres (Hode, Ektefelle, Barn eller Annen). Den nye personen opprettes og plasseres i denne husstanden med den rollen. Klikk på **Lagre** for å fullføre.

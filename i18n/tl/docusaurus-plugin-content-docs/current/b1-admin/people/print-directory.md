@@ -23,12 +23,18 @@ Gumagawa ang feature na Print Directory ng naka-format at naka-print na member d
 
 1. Pumunta sa **People** sa B1 Admin.
 2. I-click ang **Print Directory** sa header ng pahinang People.
-3. Magbubukas ang Print Directory sa bagong browser tab at magsisimulang i-load ang datos ng iyong directory.
-4. Pagkaraan ng mga 1.5 segundo, awtomatikong lalabas ang print dialog ng iyong browser.
+3. Magbubukas ang Print Directory sa bagong browser tab at nilo-load ang datos ng iyong directory.
+4. Piliin kung ano ang isasama (tingnan sa ibaba), pagkatapos i-click ang **Print** sa bar sa itaas ng pahina para buksan ang print dialog ng iyong browser. I-click ang **Close** para bumalik sa pahinang People nang hindi nagpi-print.
 
 :::tip
 Nagbubukas ang directory sa hiwalay na tab para mai-print mo ito nang hindi umaalis sa pahinang People. Pagkasara ng print dialog, lilipat ang tab na iyon sa pahinang People, kaya puwede mo itong isara o doon magpatuloy sa trabaho.
 :::
+
+### Pagpili ng Isasama {#choosing-what-to-include}
+
+Ang bar sa itaas ng directory ay may checkbox na **Include** para sa bawat uri ng impormasyon: **Photos**, **Address**, **Phone**, **Email**, **Birthdays**, at **Anniversaries**. Naka-check ang lahat sa unang pagkakataon. Alisin ang check sa alinmang ayaw mong isama, at agad na mag-a-update ang preview sa ibaba. Hindi naka-print ang bar mismo.
+
+Inaalala ng B1 ang mga pinili mo sa browser na ito, kaya ang susunod mong ipi-print na directory ay magsisimula sa parehong mga field.
 
 ## Ano ang Kasama {#what-gets-included}
 
@@ -62,13 +68,15 @@ Kasama sa unang pahina ang:
 
 Ang natitirang mga pahina ay naglilista ng mga household ayon sa alpabeto ng apelyido. Ipinapakita ng bawat household card ang:
 
-- **Mga larawan** -- Mga bilog na thumbnail para sa bawat miyembro ng household, na may pangalan sa ilalim
-- **Display name ng household** -- Halimbawa, "The Smith Family", "John & Jane Doe", o pangalan lang ng tao para sa mga indibidwal
+- **Display name ng household** -- Halimbawa, "The Smith Family", "John & Jane Doe", o pangalan lang ng tao para sa mga indibidwal. Kung may pangalang naka-save sa B1 ang household, ang pangalang iyon ang ginagamit bilang apelyido ng pamilya. Ang magulang at anak sa iisang household ay ili-print bilang pamilya ("The Smith Family"); ang "John & Jane Doe" ay ginagamit lamang para sa dalawang adulto.
+- **Mga larawan** -- Mga bilog na thumbnail para sa bawat miyembro ng household, na may unang pangalan sa ilalim. Ang miyembrong may ibang apelyido sa household ay ipinapakita rin ang sarili niyang apelyido (halimbawa, "Emma Jones" sa "The Smith Family").
 - **Address** -- Street address, lungsod, estado, at zip
-- **Telepono** -- Ang home number, o mobile number kung walang home number ang sinuman sa household
-- **Email** -- Pangunahing email address
+- **Telepono** -- Bawat home, mobile, at work number sa household. Kapag higit sa isang tao ang nasa household, may label ang bawat numero ayon sa unang pangalan ng miyembrong pag-aari nito (halimbawa, "Jane: 555-0142"). Ang numerong pinagsasaluhan ng ilang miyembro ay ili-print nang isang beses, nang walang pangalan.
+- **Email** -- Email ng bawat miyembro, may label sa parehong paraan
 - **Mga kaarawan** -- Unang pangalan at kaarawan ng bawat miyembro (buwan at araw)
 - **Anibersaryo** -- Kung nakatala
+
+Nakaayos ang mga miyembro ayon sa household order: ang **Head**, saka ang **Spouse**, saka ang **Children** (pinakamatanda muna), saka ang iba pang nasa household. Kapag na-off mo ang **Photos**, ang mga pangalan ng miyembro ang nakalista sa ilalim ng display name ng household sa halip, maliban kung nakasama na ang mga pangalan sa display name (gaya ng "John & Jane Doe").
 
 Nakaayos ang mga household sa **alphabetical section** (A, B, C, ...) na may pandekorasyong section header bago ang bawat pangkat ng titik. Dalawang household card ang magkatabi sa bawat hilera.
 
@@ -81,7 +89,7 @@ Nakaayos ang directory para sa **letter-size na papel** (8.5" × 11") na may 0.5
 - Inirerekomenda ang portrait na oryentasyon
 
 :::info
-Sinusunod ng directory ang mga page break -- hindi mahahati sa magkaibang pahina ang mga household card at section header.
+Sinusunod ng directory ang mga page break. Dalawa-dalawa ang mga household card sa bawat hilera, at hindi nahahati ang isang hilera sa magkaibang pahina, kaya laging nasa iisang pahina ang card ng isang pamilya. Laging nasa parehong pahina ng unang household sa ilalim nito ang header ng isang titik.
 :::
 
 ## Mga Kaugnay na Artikulo {#related-articles}

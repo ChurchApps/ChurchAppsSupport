@@ -46,6 +46,8 @@ En **Estados imprimibles**, haga clic en **Imprimir todos** (el botón muestra e
 
 Si ha subido un **Logotipo para fondo claro** en [Sitio web > Apariencia](../website/appearance.md), se imprime centrado en la parte superior de cada estado, encima del título del estado. Esto aplica a **Imprimir todos**, al estado de un solo donante impreso desde su registro, y a los estados que los miembros imprimen por sí mismos desde la página de **Donaciones** de B1.church.
 
+Si un donante tiene un **Donor Number** en su [perfil](../people/adding-people.md#editing-details), se imprime como "Donor Number:" junto con sus datos de contacto en el estado y en los recibos de donativo. Los donantes sin uno no ven la línea de número de donante.
+
 :::tip
 Genere sus estados a principios de enero, mientras sus registros aún están frescos. Verifique dos veces que sus fondos estén correctamente marcados como deducibles de impuestos antes de generar los estados: solo se incluyen las donaciones a fondos deducibles.
 :::

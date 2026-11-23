@@ -14,7 +14,7 @@ Profilsiden din i medlemsportalen lar deg oppdatere kontaktopplysningene dine, a
 
 ## Opplæringsvideo {#training-video}
 
-<YouTube id="SKqr2A_jdRQ" title="Oppdatere profilen og varslene dine" next="Bli med i en gruppe og chatte i den" nextUrl="/docs/b1-church/groups/browsing-groups" />
+<YouTube id="coxyPn5d5Mg" title="Oppdatere profilen og varslene dine" next="Bli med i en gruppe og chatte i den" nextUrl="/docs/b1-church/groups/browsing-groups" />
 
 <div class="prereqs">
 <h4>Før du begynner</h4>

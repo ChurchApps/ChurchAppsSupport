@@ -69,7 +69,7 @@ Nicht jede Information muss gleichzeitig sichtbar sein. Sie können wählen, wel
    - **Haupt-E-Mail** und **Haupt-Telefon** (die Mobilnummer oder, falls keine Mobilnummer vorhanden ist, die Festnetz- oder Geschäftsnummer)
    - **Geburtsdatum**, **Geburtstag (ohne Jahr)** und **Alter**
    - **Geschlecht**, **Mitgliedschaftsstatus**, **Standort**, **Familienstand** und **Hochzeitstag**
-   - **Hinweise für das Namensschild**
+   - **Hinweise für das Namensschild** und **Spendernummer**
    - **Hinzugefügt am** -- wann der Datensatz der Person angelegt wurde
    - **Löschoption** -- fügt jeder Zeile ein Löschsymbol hinzu (nur verfügbar, wenn Sie Personen bearbeiten dürfen)
 3. Die Tabelle aktualisiert sich sofort entsprechend Ihrer Auswahl. Klicken Sie auf **Fertig** (oder **Schließen**), um den Dialog **Spalten auswählen** zu schließen. B1 merkt sich Ihre Spalten auf diesem Gerät.
@@ -95,9 +95,13 @@ Für anspruchsvollere Abfragen -- etwa um alle zu finden, die in den letzten dre
 
 ## Erweiterte Suche {#advanced-search}
 
-Mit der erweiterten Suche erstellen Sie präzise Filter, indem Sie Bedingungen kombinieren. Öffnen Sie sie, indem Sie auf der Seite Personen unter dem Suchfeld auf **Erweitert** klicken. Klappen Sie dann eine Kategorie auf und markieren Sie die Felder, nach denen Sie filtern möchten (Sie können auf den Namen des Feldes oder auf sein Kästchen klicken), und wählen Sie für jedes Feld einen Operator und einen Wert. Zu den Kategorien gehören **Namen**, **Demografie**, **Kontaktdaten**, **Mitgliedschaft & Gruppen** (Mitgliedschaftsstatus, Standort, Hinzugefügt am und Gruppenmitgliedschaft), **Aktivität** (Spenden und Anwesenheit) und **Eigene Felder**.
+Mit der erweiterten Suche erstellen Sie präzise Filter, indem Sie Bedingungen kombinieren. Öffnen Sie sie, indem Sie auf der Seite Personen unter dem Suchfeld auf **Erweitert** klicken. Klappen Sie dann eine Kategorie auf und markieren Sie die Felder, nach denen Sie filtern möchten (Sie können auf den Namen des Feldes oder auf sein Kästchen klicken), und wählen Sie für jedes Feld einen Operator und einen Wert. Zu den Kategorien gehören **Namen**, **Demografie**, **Kontaktdaten**, **Mitgliedschaft & Gruppen** (Mitgliedschaftsstatus, Standort, Hinzugefügt am, Gruppenmitgliedschaft und Gruppenkategorie), **Aktivität** (Spenden und Anwesenheit) und **Eigene Felder**.
 
 Es gibt keine Suchschaltfläche: Die Ergebnisse aktualisieren sich etwa eine halbe Sekunde nach jeder Filteränderung automatisch, und Personen müssen jeden angehakten Filter erfüllen. Die aktivierten Filter erscheinen als Chips über den Kategorien -- klicken Sie auf das **x** eines Chips, um diesen Filter zu entfernen, oder auf **Alle löschen**, um alle zu entfernen. Klicken Sie erneut auf **Erweitert**, um das Panel wieder auszublenden.
+
+**Mitgliedschaftsstatus** lässt Sie mehrere Status gleichzeitig wählen: Öffnen Sie die Liste und markieren Sie jeden gewünschten Status. Wählen Sie **ist eines von**, um Personen mit einem der markierten Status zu finden (zum Beispiel **Mitglied** und **Regelmäßiger Teilnehmer**), oder **ist keines von**, um diese Status auszuschließen (zum Beispiel alle außer **Inaktiv** und **Verstorben**).
+
+**Gruppenkategorie** findet Personen anhand der Art der Gruppe statt einer einzelnen Gruppe. Wählen Sie eine Kategorie, etwa *Hauskreise*, und dann **ist Mitglied von**, um alle zu finden, die in einer Gruppe dieser Kategorie sind, oder **ist kein Mitglied von**, um Personen zu finden, die in keiner davon sind. Der Filter erscheint nur, wenn mindestens eine Ihrer Gruppen eine Kategorie hat (den **Kategoriennamen**, siehe [Gruppen erstellen](../groups/creating-groups.md)), und er verwendet die Kategorien regulärer Gruppen, nicht Dienstteams. Speichern Sie eine Suche nach Gruppenkategorie als [Liste](./lists.md), behält die Liste die Gruppen, die zum Zeitpunkt des Speicherns in der Kategorie waren; eine Gruppe, die später in die Kategorie aufgenommen wird, ist erst enthalten, wenn Sie die Liste erneut speichern.
 
 Um neue Personen zu finden, öffnen Sie **Mitgliedschaft & Gruppen** und markieren Sie **Hinzugefügt am**. Es beginnt mit **in den letzten N Tagen** und dem Wert 30, sodass Sie mit einem Klick alle finden, die im letzten Monat hinzugefügt wurden. Ändern Sie die Anzahl der Tage oder wechseln Sie zu *ist gleich / nach / vor*, um ein Datum auszuwählen. **Geburtsdatum** und **Hochzeitstag** bieten ebenfalls **in den letzten N Tagen** an. Das Datum „Hinzugefügt am“ wird nur für Personen erfasst, die seit Ende Oktober 2026 angelegt wurden. Personen, die früher hinzugefügt wurden, haben kein Datum, daher findet dieser Filter sie nicht.
 

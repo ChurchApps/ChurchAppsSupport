@@ -52,7 +52,7 @@ La page Apparence vous permet de personnaliser l'allure générale de votre site
 
 1. Cliquez sur **Logo** dans le panneau Paramètres de style.
 2. Téléversez votre **logo pour fond clair** et votre **logo pour fond foncé**. Utilisez des images au fond transparent et au rapport d'aspect de 4:1 pour de meilleurs résultats.
-3. Téléversez une **image pour les réseaux sociaux** pour les aperçus de liens et une **icône de site (favicon)** pour l'icône de l'onglet du navigateur.
+3. Téléversez une **image pour les réseaux sociaux** pour les aperçus de liens et une **icône de site (favicon)** pour l'icône de l'onglet du navigateur. L'image pour les réseaux sociaux est recadrée à 1200 × 630 pixels, la taille qu'utilisent Facebook et d'autres sites pour les aperçus de liens, et enregistrée telle quelle, sans bordure.
 4. Vous pouvez facultativement saisir un **nom court PWA** (jusqu'à 12 caractères) -- le nom affiché sous l'icône de votre église lorsqu'une personne l'ajoute à l'écran d'accueil de son téléphone.
 5. Cliquez sur **Enregistrer les modifications**. Les images téléversées ne sont pas conservées tant que vous n'avez pas enregistré ; si vous tentez de fermer ou de recharger l'onglet du navigateur avant, celui-ci vous avertit que des modifications ne sont pas enregistrées.
 

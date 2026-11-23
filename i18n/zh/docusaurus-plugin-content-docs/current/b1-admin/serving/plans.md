@@ -127,7 +127,7 @@ B1 可以在志愿者被安排服事的礼拜之前自动提醒他们，让你�
 1. 在**服事**区中，选择包含该计划类型的事工。
 2. 在 **Plan Types**（计划类型）列表中，点击该计划类型旁边的 **Edit**。
 3. 展开 **Reminders**（提醒）部分，并开启 **Send reminders for plans of this type**（为此类型的计划发送提醒）。
-4. 在 **When should reminders go out?**（何时发送提醒？）下，最多选择三个时间点：**7 days before**（提前 7 天）、**3 days before**（提前 3 天）、**2 days before**（提前 2 天）、**1 day before**（提前 1 天）或 **Day of**（当天）。
+4. 在 **When should reminders go out?**（何时发送提醒？）下，最多选择三个时间点。可使用快捷选项（**7 days before**（提前 7 天）、**3 days before**（提前 3 天）、**2 days before**（提前 2 天）、**1 day before**（提前 1 天）或 **Day of**（当天）），也可在 **Other**（其他）框中输入最多 14 天的任意天数，然后点击 **Add**（添加）。对于周日礼拜，提前 6 天即为周一。
 5. 设置提醒发送的 **Time of Day**（时间）。
 6. 可选择添加 **Message**（消息）。留空则使用默认的提醒文字。
 7. 在 **Send By**（发送方式）下，选择 **Push**（推送）、**Email**（电子邮件），以及在你的教会已连接[短信服务商](../settings/church-settings.md#texting)的情况下选择 **Text**（短信）。

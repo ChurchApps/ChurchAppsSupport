@@ -127,7 +127,7 @@ Le moment et le contenu des rappels sont définis par **type de plan**, afin que
 1. Depuis l'espace **Service**, sélectionnez le ministère qui contient le type de plan.
 2. Dans la liste **Types de plans**, cliquez sur **Modifier** à côté du type de plan.
 3. Développez la section **Rappels** et activez **Envoyer des rappels pour les plans de ce type**.
-4. Sous **Quand envoyer les rappels ?**, choisissez jusqu'à trois moments : **7 jours avant**, **3 jours avant**, **2 jours avant**, **1 jour avant** ou **Le jour même**.
+4. Sous **Quand envoyer les rappels ?**, choisissez jusqu'à trois moments. Utilisez les choix rapides (**7 jours avant**, **3 jours avant**, **2 jours avant**, **1 jour avant**, **Le jour même**) ou saisissez le nombre de jours souhaité, jusqu'à 14, dans la zone **Autre** puis cliquez sur **Ajouter**. Pour un culte du dimanche, 6 jours avant correspond au lundi.
 5. Définissez l'**heure du jour** à laquelle les rappels sont envoyés.
 6. Ajoutez facultativement un **message**. Laissez le champ vide pour utiliser le texte de rappel par défaut.
 7. Sous **Envoyer par**, choisissez **Notification push**, **Courriel** et, si votre église a connecté un [fournisseur de messages texte](../settings/church-settings.md#texting), **Message texte**.

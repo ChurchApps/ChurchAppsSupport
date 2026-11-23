@@ -69,7 +69,7 @@ Ikke all informasjon trenger å være synlig samtidig. Du kan velge hvilke kolon
    - **Primær e-post** og **Primær telefon** (mobilnummeret, eller hjemme- eller arbeidsnummeret når det ikke finnes mobil)
    - **Fødselsdato**, **Bursdag (uten år)** og **Alder**
    - **Kjønn**, **Medlemsstatus**, **Kampus**, **Sivilstatus** og **Bryllupsdag**
-   - **Merknader til navneskilt**
+   - **Merknader til navneskilt** og **Donor Number**
    - **Dato lagt til**: når personens post ble opprettet
    - **Slettealternativ**: legger til et slettikon på hver rad (tilbys bare hvis du kan redigere personer)
 3. Tabellen oppdateres umiddelbart for å vise valgene dine. Klikk på **Ferdig** (eller **Lukk**) for å lukke dialogen **Velg kolonner**. B1 husker kolonnene dine på den enheten.
@@ -95,9 +95,13 @@ For mer avanserte spørringer, som å finne alle som ikke har vært til stede de
 
 ## Avansert søk {#advanced-search}
 
-Avansert søk lar deg lage presise filtre ved å kombinere betingelser. Åpne det ved å klikke på **Avansert** under søkeboksen på siden Personer. Utvid deretter en kategori og kryss av for feltene du vil filtrere på (du kan klikke på feltets navn eller på avkrysningsboksen), og velg en operator og en verdi for hvert felt. Kategoriene inkluderer **Navn**, **Demografi**, **Kontaktinformasjon**, **Medlemskap og grupper** (medlemsstatus, kampus, dato lagt til og gruppemedlemskap), **Aktivitet** (gaver og oppmøte) og **Egendefinerte felt**.
+Avansert søk lar deg lage presise filtre ved å kombinere betingelser. Åpne det ved å klikke på **Avansert** under søkeboksen på siden Personer. Utvid deretter en kategori og kryss av for feltene du vil filtrere på (du kan klikke på feltets navn eller på avkrysningsboksen), og velg en operator og en verdi for hvert felt. Kategoriene inkluderer **Navn**, **Demografi**, **Kontaktinformasjon**, **Medlemskap og grupper** (medlemsstatus, kampus, dato lagt til, gruppemedlemskap og gruppekategori), **Aktivitet** (gaver og oppmøte) og **Egendefinerte felt**.
 
 Det finnes ingen søkeknapp. Resultatene oppdateres automatisk omtrent et halvt sekund etter at du endrer et filter, og personer må treffe alle filtrene du har krysset av for. Filtrene du har slått på, vises som brikker over kategoriene. Klikk på **x** på en brikke for å fjerne det filteret, eller på **Tøm alle** for å fjerne alle. Klikk på **Avansert** igjen for å skjule panelet.
+
+**Medlemsstatus** lar deg velge flere statuser samtidig: åpne listen og kryss av for hver status du vil ha. Velg **er en av** for å finne personer med en av de avkryssede statusene (for eksempel **Member** og **Regular Attendee**), eller **er ingen av** for å utelate dem (for eksempel alle unntatt **Inactive** og **Deceased**).
+
+**Gruppekategori** finner personer etter hva slags gruppe de er i, i stedet for én gruppe om gangen. Velg en kategori, for eksempel *Small Groups*, og velg **er medlem av** for å finne alle i en gruppe i kategorien, eller **er ikke medlem av** for å finne personer som ikke er i noen av dem. Den vises bare hvis minst én av gruppene dine har en kategori (dens **Category Name**, se [Opprette grupper](../groups/creating-groups.md)), og den bruker kategoriene til vanlige grupper, ikke tjenesteteam. Hvis du lagrer et søk på gruppekategori som en [liste](./lists.md), beholder listen gruppene som var i kategorien da du lagret den; en gruppe som legges til kategorien senere, tas ikke med før du lagrer listen på nytt.
 
 For å finne nye personer, åpne **Medlemskap og grupper** og kryss av for **Dato lagt til**. Den starter på **i de siste N dagene** med 30 fylt inn, slik at du kan finne alle som er lagt til den siste måneden med ett klikk. Endre antall dager, eller bytt til *er lik / etter / før* for å velge en dato. **Fødselsdato** og **Bryllupsdag** tilbyr også **i de siste N dagene**. Dato lagt til registreres bare for personer som er opprettet siden slutten av oktober 2026. Personer som ble lagt til tidligere, har ingen dato, så dette filteret finner dem ikke.
 

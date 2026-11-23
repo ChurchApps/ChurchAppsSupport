@@ -14,7 +14,7 @@ A página do seu perfil no portal de membros permite atualizar suas informaçõe
 
 ## Vídeo de treinamento {#training-video}
 
-<YouTube id="SKqr2A_jdRQ" title="Atualizando seu perfil e suas notificações" next="Entrando em um grupo e conversando com ele" nextUrl="/docs/b1-church/groups/browsing-groups" />
+<YouTube id="coxyPn5d5Mg" title="Atualizando seu perfil e suas notificações" next="Entrando em um grupo e conversando com ele" nextUrl="/docs/b1-church/groups/browsing-groups" />
 
 <div class="prereqs">
 <h4>Antes de começar</h4>

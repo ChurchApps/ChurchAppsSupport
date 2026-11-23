@@ -50,7 +50,7 @@ Bruk nedtrekkslisten **Room / Resource** øverst til venstre for å begrense kal
    - **Start** og **End** dato/klokkeslett *(påkrevd; End må være etter Start)*
    - **Visibility** – Public eller Private
    - **Rooms** – velg ett eller flere rom å reservere
-   - **Resources** – velg én eller flere ressurser å reservere
+   - **Resources** – velg én eller flere ressurser å reservere. For en ressurs du eier mer enn én av, vises en boks **Quantity** under listen med hvor mange som er tilgjengelige (for eksempel «3 available»). Skriv inn hvor mange hendelsen trenger; den starter på 1 og kan ikke være høyere enn antallet du eier.
 3. Når et rom eller en ressurs er valgt, kan du angi **Setup (min before)** og **Teardown (min after)**. Disse utvider bookingen i begge ender, slik at lokalet reserveres til oppsett og opprydding, selv om start- og sluttidspunktet for hendelsen forblir det samme.
 4. For å gjenta bookingen angir du **Start** først, og deretter krysser du av for **Repeats** og konfigurerer gjentakelsen:
    - **Interval** – hvor ofte den gjentas (for eksempel 2 med Week for hver 2. uke).

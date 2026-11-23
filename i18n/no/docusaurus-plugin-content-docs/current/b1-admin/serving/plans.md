@@ -127,7 +127,7 @@ Tidspunkt og innhold for påminnelser settes per **plantype**, slik at hver type
 1. Fra området **Tjeneste** velger du tjenesten som inneholder plantypen.
 2. I listen **Plantyper** klikker du på **Rediger** ved siden av plantypen.
 3. Utvid delen **Påminnelser** og slå på **Send påminnelser for planer av denne typen**.
-4. Under **Når skal påminnelsene sendes?** velger du opptil tre tidspunkter: **7 dager før**, **3 dager før**, **2 dager før**, **1 dag før** eller **Samme dag**.
+4. Under **Når skal påminnelsene sendes?** velger du opptil tre tidspunkter. Bruk hurtigvalgene (**7 dager før**, **3 dager før**, **2 dager før**, **1 dag før**, **Samme dag**) eller skriv inn et hvilket som helst antall dager, opptil 14, i boksen **Annet** og klikk **Legg til**. For en søndagsgudstjeneste er 6 dager før mandag.
 5. Sett **klokkeslettet** påminnelsene sendes.
 6. Eventuelt legger du til en **melding**. La den stå tom for å bruke standardteksten for påminnelser.
 7. Under **Send via** velger du **Push**, **E-post** og, hvis menigheten din har en [tekstmeldingsleverandør](../settings/church-settings.md#texting) koblet til, **Tekstmelding**.

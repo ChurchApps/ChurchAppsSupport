@@ -25,11 +25,11 @@ Esta es una descripción general de las funciones principales de la sección Peo
 
 5. **Edite personas de forma masiva**: actualice a varias personas a la vez cambiando su estado de membresía, estado civil, género, exclusión del directorio, campus o membresías de grupo, o agregándolas a un flujo de trabajo. Esto ahorra tiempo cuando hace el mismo cambio a muchas personas. Consulte [Edición masiva](./bulk-editing.md).
 
-6. **Imprima su directorio**: genere un directorio de miembros con formato, listo para imprimir, agrupado por hogar, con fotos e información de contacto. Consulte [Imprimir directorio](./print-directory.md).
+6. **Imprima su directorio**: genere un directorio de miembros con formato, listo para imprimir, agrupado por hogar, con fotos e información de contacto. Usted elige qué datos incluir. Consulte [Imprimir directorio](./print-directory.md).
 
 7. **Importe y exporte datos**: traiga datos de miembros desde un archivo CSV o migre desde otro sistema de administración de iglesias, como Breeze. También puede exportar su directorio a CSV en cualquier momento. Consulte [Importar datos](./importing-data.md) y [Exportación de datos](./exporting-data.md).
 
-8. **Administre perfiles**: consulte y edite los perfiles detallados de cada persona, incluida su información de contacto, los miembros de su hogar, sus [membresías de grupo](../groups/group-members.md), su [historial de asistencia](../attendance/tracking-attendance.md), sus [donaciones](../donations/recording-donations.md) y sus [formularios personalizados](../forms/creating-forms.md). El nombre, los datos de contacto y el hogar de la persona están a la izquierda del perfil, con resúmenes de su asistencia, donaciones, grupos, notas y formularios a su lado. Pase el cursor sobre una dirección o un teléfono de casa o del trabajo para copiarlo con un solo clic.
+8. **Administre perfiles**: consulte y edite los perfiles detallados de cada persona, incluida su información de contacto, los miembros de su hogar, sus [membresías de grupo](../groups/group-members.md), su [historial de asistencia](../attendance/tracking-attendance.md), sus [donaciones](../donations/recording-donations.md) y sus [formularios personalizados](../forms/creating-forms.md). El nombre, los datos de contacto y el hogar de la persona están a la izquierda del perfil, con resúmenes de su asistencia, donaciones, grupos, notas, [documentos](./adding-people.md#person-documents) y formularios a su lado. Pase el cursor sobre una dirección o un teléfono de casa o del trabajo para copiarlo con un solo clic.
 
 9. **Ponga al día sus notas**: lea en una sola lista las notas más recientes escritas sobre personas, grupos, eventos y tarjetas de flujo de trabajo. Consulte [Notas](./notes.md).
 

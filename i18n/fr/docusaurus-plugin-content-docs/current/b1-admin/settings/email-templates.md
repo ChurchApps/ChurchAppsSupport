@@ -39,6 +39,7 @@ Cliquez sur une puce de champ de fusion au-dessus de l'objet ou du corps pour l'
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` -- Le nom du destinataire
 - `{{email}}` -- L'adresse courriel du destinataire
 - `{{churchName}}` -- Le nom de votre église
+- `{{donorNumber}}` -- Le **numéro de donateur** du destinataire, tiré de sa fiche, rempli lorsqu'un [flux de travail](../serving/workflows.md#sending-email) envoie le courriel. Il est laissé vide pour les personnes sans numéro de donateur.
 
 ### Champs de fusion des dons {#gift-merge-fields}
 

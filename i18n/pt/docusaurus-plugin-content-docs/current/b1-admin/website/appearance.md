@@ -52,7 +52,7 @@ A página Aparência permite personalizar o visual geral do site da sua igreja. 
 
 1. Clique em **Logo** no painel Configurações de estilo.
 2. Envie o seu **Logo para fundo claro** e o **Logo para fundo escuro**. Para melhores resultados, use imagens com fundo transparente e proporção de 4:1.
-3. Envie uma **Imagem para redes sociais** para as prévias de links e um **Favicon** para o ícone da aba do navegador.
+3. Envie uma **Imagem para redes sociais** para as prévias de links e um **Favicon** para o ícone da aba do navegador. A imagem para redes sociais é recortada em 1200 × 630 pixels, o tamanho que o Facebook e outros sites usam nas prévias de links, e é salva como está, sem borda.
 4. Opcionalmente, digite um **Nome curto do PWA** (até 12 caracteres) -- o nome exibido embaixo do ícone do aplicativo da sua igreja quando alguém o adiciona à tela inicial do celular.
 5. Clique em **Salvar alterações**. As imagens enviadas só são armazenadas depois que você salva; por isso, se tentar fechar ou recarregar a aba do navegador antes, ele avisará que há alterações não salvas.
 

@@ -39,6 +39,7 @@ description: "在 B1 Admin 中设置电子邮件和短信模板，包括合并�
 - `{{firstName}}`、`{{lastName}}`、`{{displayName}}` -- 收件人的姓名
 - `{{email}}` -- 收件人的电子邮件地址
 - `{{churchName}}` -- 你教会的名称
+- `{{donorNumber}}` -- 收件人个人资料中的 **Donor Number**（捐赠人编号），在[工作流程](../serving/workflows.md#sending-email)发送电子邮件时填入。没有捐赠人编号的人员，此处留空。
 
 ### 奉献合并字段 {#gift-merge-fields}
 

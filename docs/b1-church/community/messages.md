@@ -64,7 +64,7 @@ On the Messages page, tap the trash icon next to a conversation and confirm with
 Tap **See all** at the bottom of the bell panel, or **Open inbox** on your Me page, to open your **Inbox** (`/mobile/notifications`). Under the title it shows how many unread messages and new notifications you have, with a **Notification Preferences** button to choose [what you're notified about](../getting-started/notification-preferences.md).
 
 - **Messages** -- your most recent conversations, with **View all messages** to open the Messages page.
-- **Notifications** -- your most recent notifications, with a **New** badge on unread ones. Tap a notification to go to the group, plan, conversation, or page it came from.
+- **Notifications** -- your most recent notifications, with a **New** badge on unread ones. Tap a notification to go to the group, plan, conversation, or page it came from. A notification about a task or workflow card assigned to you opens that task in [My tasks](../getting-started/me-page.md#my-cards-and-my-tasks).
 - **Push notifications** -- turn push notifications on or off for the device you're using. See [Push Notifications on This Device](../getting-started/notification-preferences.md#push-notifications-on-this-device).
 
 Tap **View all notifications** to see every notification, grouped under **Today**, **This week**, and **Earlier**. Tap **Unread** to show only the ones you haven't read, or **All** to see everything again. Tap the trash icon next to a notification to delete it, or tap **Clear All** and confirm to permanently remove every notification in your list. Tap **Back to Inbox** to return.

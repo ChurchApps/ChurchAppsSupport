@@ -39,6 +39,18 @@ Se um evento ou inscrição tiver foto, uma pequena miniatura dela aparece no in
 
 Se nada estiver agendado, você verá "Nada previsto" -- seus horários de serviço, eventos e inscrições aparecerão aqui conforme forem agendados.
 
+### Visualização por mês
+
+Use os botões **Lista** e **Calendário** ao lado do título **Próximos** para alternar entre a lista e um calendário mensal. O calendário mostra o mês atual, com um ponto em cada dia que tenha algo para você, inclusive nos dias anteriores do mês. Toque nas setas ao lado do nome do mês para ir ao mês anterior ou seguinte, e toque em um dia para ver abaixo do calendário os seus cultos, inscrições e eventos (ou "Nenhum evento neste dia.", quando não houver nada). O aplicativo lembra qual visualização você escolheu neste dispositivo.
+
+### Assinando seu calendário {#subscribing-to-your-calendar}
+
+Em **Próximos**, toque em **Assinar** para adicionar os eventos dos seus grupos ao aplicativo de calendário do seu celular ou computador (Apple Agenda, Google Agenda, Outlook e outros). O link é pessoal: inclui os eventos de todos os grupos de que você participa, e o seu aplicativo de calendário o mantém atualizado conforme eventos são incluídos ou alterados e conforme você entra em grupos ou sai deles. Escalas de serviço e inscrições não fazem parte dele.
+
+:::warning
+Quem tiver o seu link de assinatura pode ver os eventos dos seus grupos, então não o compartilhe. Para assinar apenas o calendário de um grupo, use o link **Assinar** dos eventos desse grupo -- veja [Detalhes do grupo](../groups/group-details.md).
+:::
+
 ## Meus cartões e Minhas tarefas {#my-cards-and-my-tasks}
 
 Se a equipe da igreja tiver atribuído a você um trabalho de acompanhamento, duas seções adicionais aparecem em **Próximos**:

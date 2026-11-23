@@ -13,7 +13,7 @@ Når du oppretter en kalender i B1 Admin, kan du bygge en utvalgt oversikt over 
 
 ## Opplæringsvideo {#training-video}
 
-<YouTube id="Ko3kgsCSLFs" title="Creating Calendars, Events, and Room Bookings in B1" next="Event Registration and Paid Events in B1" nextUrl="/docs/b1-admin/calendars/paid-registrations" />
+<YouTube id="UM-Wpzfrr-A" title="Creating Calendars, Events, and Room Bookings in B1" next="Event Registration and Paid Events in B1" nextUrl="/docs/b1-admin/calendars/paid-registrations" />
 
 <div class="prereqs">
 <h4>Før du begynner</h4>

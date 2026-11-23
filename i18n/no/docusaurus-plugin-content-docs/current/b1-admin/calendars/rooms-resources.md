@@ -31,11 +31,11 @@ Rom er fysiske lokaler som kan reserveres sammen med kalenderhendelser – et ki
 
 1. På fanen **Rooms** klikker du **Add Room** øverst på siden.
 2. Skriv inn et **Room Name**.
-3. Angi eventuelt en **Capacity** (maksimalt antall personer) og en **Description**. Begge vises ved siden av rommet når folk velger rom til en hendelse.
+3. Angi eventuelt en **Capacity** (maksimalt antall personer) og en **Description**. Begge vises ved siden av rommet når folk velger rom til en hendelse. Du kan også velge eller skrive inn en **Category** (for eksempel Sanctuary, Kitchen eller AV). Rom i samme kategori grupperes under en overskrift når folk velger rom til en hendelse, og kategorien blir et filter på denne siden.
 4. Angi en **Approval Group** hvis bookinger må godkjennes. Bookinger som gjøres av medlemmer av den gruppen, godkjennes automatisk. Andres bookinger venter som **Pending** til de godkjennes på siden [Approvals](./approvals.md), og gruppens medlemmer får en e-post om nye forespørsler. La feltet stå på **No approval needed** for å godkjenne alle bookinger automatisk.
 5. Klikk **Save**.
 
-Listen over rom viser hvert rom med **Room Name**, **Capacity** og **Approval Group**. Rom som er slått av, viser et merke **Inactive** ved siden av navnet.
+Listen over rom viser hvert rom med **Room Name**, **Category**, **Capacity** og **Approval Group**. Når noen rom har en kategori, vises en filterknapp for hver kategori under fanene. Klikk på en for å vise bare rommene i den kategorien, og klikk igjen for å vise alle. Rom som er slått av, viser et merke **Inactive** ved siden av navnet.
 
 ### Redigere eller slette et rom {#editing-or-deleting-a-room}
 
@@ -50,8 +50,8 @@ Ressurser er gjenstander som kan bookes sammen med en hendelse – AV-utstyr, pr
 ### Legge til en ressurs {#adding-a-resource}
 
 1. Klikk på fanen **Resources**, og deretter **Add Resource**.
-2. Skriv inn et **Resource Name** og eventuelt en **Description**.
-3. Angi **Quantity** du eier (for eksempel 3 prosjektorer). Hver hendelse booker én, og B1 varsler når flere hendelser samtidig booker den enn det du har.
+2. Skriv inn et **Resource Name** og eventuelt en **Description** og **Category**. En kategori grupperer ressursen under en overskrift når folk velger ressurser til en hendelse, på samme måte som for rom.
+3. Angi **Quantity** du eier (for eksempel 3 prosjektorer). Når antallet er mer enn én, velger alle som booker ressursen til en hendelse hvor mange de trenger (én som standard), og B1 varsler når hendelsene samtidig booker flere enn det du har. La **Quantity** stå tomt for en enkelt gjenstand; listen **Resources** viser da et tomt antall for den.
 4. Angi en **Approval Group** hvis noen må godkjenne utlån av ressurser. Dette fungerer på samme måte som for rom.
 5. Klikk **Save**.
 

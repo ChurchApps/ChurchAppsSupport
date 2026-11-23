@@ -52,7 +52,7 @@ Auf der Seite Erscheinungsbild passen Sie das gesamte Aussehen der Website Ihrer
 
 1. Klicken Sie im Bereich Stileinstellungen auf **Logo**.
 2. Laden Sie Ihr **Logo für helle Hintergründe** und Ihr **Logo für dunkle Hintergründe** hoch. Verwenden Sie für beste Ergebnisse Bilder mit transparentem Hintergrund und einem Seitenverhältnis von 4:1.
-3. Laden Sie ein **Bild für soziale Medien** für Linkvorschauen und ein **Favicon** für das Symbol im Browser-Tab hoch.
+3. Laden Sie ein **Bild für soziale Medien** für Linkvorschauen und ein **Favicon** für das Symbol im Browser-Tab hoch. Das Bild für soziale Medien wird auf 1200 × 630 Pixel zugeschnitten, die Größe, die Facebook und andere Websites für Linkvorschauen verwenden, und ohne Rahmen so gespeichert.
 4. Geben Sie optional einen **Kurznamen für PWA** ein (bis zu 12 Zeichen) – den Namen, der unter dem App-Symbol Ihrer Gemeinde angezeigt wird, wenn jemand es auf dem Startbildschirm seines Telefons ablegt.
 5. Klicken Sie auf **Änderungen speichern**. Hochgeladene Bilder werden erst mit dem Speichern übernommen. Wenn Sie den Browser-Tab vorher schließen oder neu laden, warnt Ihr Browser vor nicht gespeicherten Änderungen.
 

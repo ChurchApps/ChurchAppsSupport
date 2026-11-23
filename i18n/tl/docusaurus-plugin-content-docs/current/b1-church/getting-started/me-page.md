@@ -39,6 +39,18 @@ Kung may larawan ang isang event o pagpaparehistro, lalabas ang maliit na thumbn
 
 Kung walang nakaiskedyul, makikita mo ang "Nothing coming up" -- lalabas dito ang iyong mga oras ng paglilingkod, event, at pagpaparehistro habang naiiskedyul ang mga ito.
 
+### Buwanang view
+
+Gamitin ang mga button na **List** at **Calendar** sa tabi ng heading na **Upcoming** para lumipat sa pagitan ng listahan at buwanang calendar. Ipinapakita ng calendar ang kasalukuyang buwan na may tuldok sa bawat araw na may nakalaan para sa iyo, kasama ang mga naunang araw ng buwan. I-tap ang mga arrow sa tabi ng pangalan ng buwan para lumipat sa nakaraan o susunod na buwan, at i-tap ang isang araw para makita ang serving, registration, at event nito sa ibaba ng calendar (o "No events on this day." kapag walang laman). Inaalala ng app kung aling view ang pinili mo sa device na ito.
+
+### Pag-subscribe sa Iyong Calendar {#subscribing-to-your-calendar}
+
+Sa ilalim ng **Upcoming**, i-tap ang **Subscribe** para idagdag ang mga event ng iyong mga grupo sa calendar app ng iyong telepono o computer (Apple Calendar, Google Calendar, Outlook, at iba pa). Personal sa iyo ang link: kasama rito ang mga event ng bawat grupong kinabibilangan mo, at ina-update ito ng iyong calendar app habang may idinaragdag o binabagong event, at habang sumasali o umaalis ka sa mga grupo. Hindi kasama rito ang mga serving assignment at registration.
+
+:::warning
+Sinumang may subscribe link mo ay makakakita ng mga event ng iyong mga grupo, kaya huwag itong ibahagi. Para mag-subscribe sa calendar ng isang grupo lamang, gamitin ang **Subscribe** link sa mga event ng grupong iyon sa halip -- tingnan ang [Group Details](../groups/group-details.md).
+:::
+
 ## My Cards at My Tasks {#my-cards-and-my-tasks}
 
 Kung nagtalaga sa iyo ang staff ng simbahan ng follow-up na gawain, may dalawa pang seksyong lalabas sa ilalim ng **Upcoming**:

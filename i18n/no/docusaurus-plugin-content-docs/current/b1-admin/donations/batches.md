@@ -29,7 +29,7 @@ Når du går til **Donations > Batches**, ser du en liste over batchene dine. Hv
 - **Total** – samlet beløp i dollar
 - **Status** – **Open** eller **Closed** (se [Lukke og gjenåpne en batch](#closing-and-reopening-a-batch))
 
-Over listen lar årsknapper deg vise bare batcher fra ett år, eller alle batcher med **All**. Et sammendrag på én linje viser antall batcher, antall gaver og totalbeløpet for batchene som vises.
+Over listen lar årsknapper deg vise bare batcher fra ett år, eller alle batcher med **All**. Ved siden av dem filtrerer statusknappene **All**, **Open** og **Closed** listen etter status. Siden åpnes på **Open**, slik at du ser batcher som fortsatt jobbes med, og ferdige batcher er ett klikk unna under **Closed** eller **All**. Hvis alle batcher er lukket, står det i listen, med en henvisning til **All**. Et sammendrag på én linje viser antall batcher, antall gaver og totalbeløpet for batchene som vises.
 
 ## Opprette en ny batch {#creating-a-new-batch}
 

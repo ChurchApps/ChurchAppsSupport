@@ -14,7 +14,7 @@ description: "Обновляйте контактные данные, соста
 
 ## Обучающее видео {#training-video}
 
-<YouTube id="SKqr2A_jdRQ" title="Обновление профиля и уведомлений" next="Вступление в группу и общение в ней" nextUrl="/docs/b1-church/groups/browsing-groups" />
+<YouTube id="coxyPn5d5Mg" title="Обновление профиля и уведомлений" next="Вступление в группу и общение в ней" nextUrl="/docs/b1-church/groups/browsing-groups" />
 
 <div class="prereqs">
 <h4>Прежде чем начать</h4>

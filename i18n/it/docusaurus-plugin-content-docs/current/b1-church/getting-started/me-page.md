@@ -39,6 +39,18 @@ Se un evento o un'iscrizione ha una foto, una piccola miniatura compare all'iniz
 
 Se non c'è nulla in programma, vedrai il messaggio "Nessun impegno in arrivo" — i tuoi orari di servizio, eventi e iscrizioni compariranno qui man mano che vengono programmati.
 
+### Vista mensile
+
+Usa i pulsanti **Elenco** e **Calendario** accanto al titolo **In arrivo** per passare dall'elenco a un calendario mensile. Il calendario mostra il mese corrente con un puntino su ogni giorno che ti riguarda, inclusi i giorni precedenti del mese. Tocca le frecce accanto al nome del mese per passare al mese precedente o successivo, e tocca un giorno per vedere sotto il calendario i suoi servizi, iscrizioni ed eventi (oppure "Nessun evento in questo giorno." se è vuoto). L'app ricorda quale vista hai scelto su questo dispositivo.
+
+### Iscriversi al proprio calendario {#subscribing-to-your-calendar}
+
+In **In arrivo**, tocca **Iscriviti** per aggiungere gli eventi dei tuoi gruppi all'app calendario del telefono o del computer (Apple Calendar, Google Calendar, Outlook e altre). Il link è personale: include gli eventi di ogni gruppo di cui fai parte, e la tua app calendario lo tiene aggiornato man mano che eventi vengono aggiunti o modificati e man mano che entri o esci dai gruppi. Gli incarichi di servizio e le iscrizioni non ne fanno parte.
+
+:::warning
+Chiunque abbia il tuo link di iscrizione può vedere gli eventi dei tuoi gruppi, quindi non condividerlo. Per iscriverti al calendario di un solo gruppo, usa invece il link **Iscriviti** sugli eventi di quel gruppo -- vedi [Dettagli del gruppo](../groups/group-details.md).
+:::
+
 ## Le mie schede e le mie attività {#my-cards-and-my-tasks}
 
 Se il personale della chiesa ti ha assegnato attività di follow-up, sotto **In arrivo** compaiono altre due sezioni:

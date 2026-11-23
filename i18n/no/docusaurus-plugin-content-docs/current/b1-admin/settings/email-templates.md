@@ -39,6 +39,7 @@ Klikk på en flettefeltbrikke over emnet eller innholdet for å sette den inn de
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` -- Mottakerens navn
 - `{{email}}` -- Mottakerens e-postadresse
 - `{{churchName}}` -- Menighetens navn
+- `{{donorNumber}}` -- Mottakerens **Donor Number** fra profilen, fylles inn når en [arbeidsflyt](../serving/workflows.md#sending-email) sender e-posten. Den er tom for personer uten giver-nummer.
 
 ### Flettefelt for gaver {#gift-merge-fields}
 

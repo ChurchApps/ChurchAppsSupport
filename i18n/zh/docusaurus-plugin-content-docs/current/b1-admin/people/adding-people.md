@@ -55,7 +55,7 @@ B1 会为该人员建立一个新的住户，并以其姓氏命名。
 
 如果你更改与他人同住一个住户的人员的地址，B1 会询问是否要将新地址套用到整个住户。表单中还有 **Delete** 按钮（用于删除该人员），以及 **Data Management** 区块，可用于汇出或匿名化该人员的资料（参见[资料安全](../settings/data-security.md#using-the-data-management-tools)）。
 
-个人资料的左侧会显示该人员的照片、姓名、年龄、性别、婚姻状况、校区、会员状态、联络信息、任何[自定义栏位](../settings/custom-fields.md)的值，以及其住户。姓名下方的标签会显示该人员是否**Has login**（拥有 B1 账户）、是否**Hidden from directory**（已从通讯录中隐藏），或是否有名牌备注。住户上方的 **Added** 会显示建立该记录的日期（仅适用于 2026 年 10 月下旬之后新增的人员）。点击照片即可更换。住户下方是 **Edit**、**Email** 与 **Text** 按钮（见下文），以及其他几项操作：**Workflow**（将该人员加入[工作流程](../serving/workflows.md)）、**Merge**、**Export** 和 **Export Data**。如果该人员属于某个住户，则会显示 **Pickup** 区块，列出在[报到](../attendance/checkin-safety.md#trusted-and-not-authorized-pickup-people)时获准接回儿童的人员。
+个人资料的左侧会显示该人员的照片、姓名、年龄、性别、婚姻状况、校区、会员状态、联络信息、任何[自定义栏位](../settings/custom-fields.md)的值，以及其住户。姓名下方的标签会显示该人员是否**Has login**（拥有 B1 账户）、是否**Hidden from directory**（已从通讯录中隐藏），或是否有名牌备注。住户上方的 **Added** 会显示建立该记录的日期（仅适用于 2026 年 10 月下旬之后新增的人员）。点击照片即可更换。住户下方是 **Edit**、**Email** 与 **Text** 按钮（见下文），以及其他几项操作：**Workflow**（将该人员加入[工作流程](../serving/workflows.md)）、**Merge**、**Export** 和 **Export Data**。如果该人员属于某个住户，则会显示 **Pickup** 区块，列出在[报到](../attendance/checkin-safety.md#trusted-and-not-authorized-pickup-people)时获准接回儿童的人员。通过人员搜索添加的接送人，会在其姓名下方显示其本人记录中的电话号码；点击即可拨打。
 
 个人资料的其余部分，会为每一类相关信息显示摘要区块：
 
@@ -63,6 +63,7 @@ B1 会为该人员建立一个新的住户，并以其姓氏命名。
 - **Donations**——显示今年的奉献，包括对不可抵税基金的奉献。点击 **All years** 可查看完整的[奉献历史](../donations/recording-donations.md)，或点击 **Log a gift** 记录新的奉献。如果你的教会开启了[奉献隐私](../settings/church-settings.md#giving-privacy)，金额会保持隐藏，直到你点击 **Show giving**。
 - **Groups**——列出该人员的[小组成员资格](../groups/group-members.md)；如果档案中有记录，还会显示 **Joined** 以及每个小组的加入日期。
 - **Notes**——显示关于该人员的最近备注（牧养关怀、后续跟进等）。点击 **All notes** 即可阅读与新增备注。每则备注都会显示撰写者，以及发布的日期和时间。若要为备注设置格式，请在备注框中选取文字，然后从小型弹出菜单中选择 **Bold**、**Italic**、**Bulleted list** 或 **Numbered list**（或按下 **Ctrl+B** / **Ctrl+I**，Mac 上则为 **Cmd**）；发布后，备注会显示格式。删除备注前会要求你先确认，因为无法复原。若要一次查看所有人的最近备注，请使用[备注](./notes.md)页面。
+- **Documents**——该人员记录中保存的私人文件和链接，例如洗礼证明或背景调查表格（见下方的[人员文件](#person-documents)）
 - **Forms**——列出该人员的表单，以及每份表单是否已提交（见下方的[处理表单](#working-with-forms)）。
 - **Requests & registrations**——列出该人员的房间与资源[活动申请](../calendars/approvals.md)（包括所申请的房间或资源，以及 **Pending**、**Approved** 或 **Rejected** 状态），以及其[活动报名](../calendars/paid-registrations.md)（包括其报名的人数，以及 **Registered**、**Pending**、**Waitlisted** 或 **Cancelled** 状态），依最新排序。会显示最近的五笔；点击 **All requests** 可查看完整列表。如果你可以使用[审批](../calendars/approvals.md)页面，就能看到活动申请；如果你可以查看报名，就能看到报名记录；两者皆无权限时，此区块会被隐藏。
 
@@ -91,6 +92,17 @@ B1 会为该人员建立一个新的住户，并以其姓氏命名。
 ### 短信提醒 {#text-reminders}
 
 只有已开启短信功能的人员才会收到任务、活动和服事提醒短信。若你的教会已连接相同的短信服务商、你拥有相应权限，且该人员有手机号码，则其记录会在手机号码下方显示 **Text reminders**（短信提醒），并标示 **On** 或 **Off**。点击 **Turn on** 即可开始发送提醒短信，或点击 **Turn off** 停止。此开关与该人员自己的[通知偏好设置](../../b1-church/getting-started/notification-preferences.md)中的 **Text messages** 为同一设置，因此你和该人员皆可更改。曾回复 STOP 退订你教会短信的人员，即使开启了 **Text reminders**，仍不会收到提醒短信。
+
+## 人员文件 {#person-documents}
+
+个人资料中的 **Documents** 区块保存属于该人员的文件和链接，例如洗礼或会员证明、签署的志愿者协议，或背景调查的链接。能够查看人员资料的员工可以看到该区块；能够编辑人员资料的员工还可以新增和删除文件。
+
+- **Upload**（上传）——点击 **Upload**，选择文件，然后再次点击 **Upload** 保存。
+- **Add link**（添加链接）——点击 **Add link**，输入 **Name**（名称）和 **Web address**（网址，必须以 `http://` 或 `https://` 开头），然后点击 **Add link**。若名称留空，则以网址作为名称。
+
+每个文件都会列出其 **Name**、**Size**（链接则显示 **Link**）以及 **Added**（添加）日期。点击 **Download** 可下载文件，点击 **Open** 则在新标签页中打开链接。点击 **Delete** 并确认即可删除，此操作无法撤销。列表下方会有一行文字（例如 "2.4 MB of 100 MB used"），显示该人员已用的 100 MB 文件存储空间。
+
+人员文件是私密的。它们不会出现在你网站的[文件](../website/files.md)中，成员或持有共享链接的人也无法打开：每次下载都使用员工点击 **Download** 时生成的短期链接。当你[汇出该人员的资料](../settings/data-security.md#using-the-data-management-tools)时会列出其文件；匿名化该人员的资料时，这些文件会被删除。
 
 ## 处理表单 {#working-with-forms}
 
@@ -122,5 +134,7 @@ B1 会为该人员建立一个新的住户，并以其姓氏命名。
 4. 在 **Add Household Member** 下，于搜索框中输入该人员的姓名，然后按下 **Enter** 或点击搜索图标。（在你输入之前，会显示一份简短的**最近的人员**清单——即你在任何人员搜索中最近选择过的人员，然后是 B1 中最新的人员。）
 5. 当该人员出现在结果中时，点击其姓名或旁边的新增图标。
 6. 选择其住户角色，然后点击 **Save**，完成住户设置。
+
+搜索结果会在你每新增一人后保持开启，方便你依次加入家中其他成员。已在该住户中的人员不会出现在搜索结果中。
 
 如果该人员尚未存在于 B1 中，请改为点击搜索下方的 **Add New Person**。除了姓名、称谓、电子邮件和手机号码之外，对话框还会要求填写其**Household Role**（Head、Spouse、Child 或 Other）。系统会建立该新人员，并以该角色将其放入此住户；点击 **Save** 即可完成。

@@ -23,12 +23,18 @@ O recurso Diretório impresso gera um diretório de membros formatado e imprimí
 
 1. Acesse **Pessoas** no B1 Admin.
 2. Clique em **Diretório impresso** no cabeçalho da página Pessoas.
-3. O diretório impresso abre em uma nova aba do navegador e começa a carregar os dados do diretório.
-4. Após cerca de 1,5 segundo, a caixa de diálogo de impressão do navegador aparecerá automaticamente.
+3. O diretório impresso abre em uma nova aba do navegador e carrega os dados do diretório.
+4. Escolha o que incluir (veja abaixo) e clique em **Imprimir** na barra no topo da página para abrir a caixa de diálogo de impressão do navegador. Clique em **Fechar** para voltar à página Pessoas sem imprimir.
 
 :::tip
 O diretório abre em uma aba separada, para que você possa imprimi-lo sem sair da página Pessoas. Depois que a caixa de diálogo de impressão for fechada, essa aba volta para a página Pessoas, e você pode fechá-la ou continuar trabalhando ali.
 :::
+
+### Escolhendo o que incluir {#choosing-what-to-include}
+
+A barra no topo do diretório tem uma caixa **Incluir** para cada tipo de informação: **Fotos**, **Endereço**, **Telefone**, **E-mail**, **Aniversários** e **Aniversário de casamento**. Todas vêm marcadas na primeira vez. Desmarque as que quiser deixar de fora, e a prévia abaixo é atualizada imediatamente. A própria barra não é impressa.
+
+O B1 lembra as suas escolhas neste navegador, então o próximo diretório que você imprimir começa com os mesmos campos.
 
 ## O que é incluído {#what-gets-included}
 
@@ -62,13 +68,15 @@ A primeira página inclui:
 
 As páginas seguintes listam os domicílios em ordem alfabética pelo sobrenome. Cada cartão de domicílio mostra:
 
-- **Fotos** -- Miniaturas circulares de cada membro do domicílio, com o nome abaixo
-- **Nome de exibição do domicílio** -- Por exemplo, "Família Silva", "João & Maria Souza", ou apenas o nome da pessoa, no caso de indivíduos
+- **Nome de exibição do domicílio** -- Por exemplo, "Família Silva", "João & Maria Souza", ou apenas o nome da pessoa, no caso de indivíduos. Se o domicílio tiver um nome salvo no B1, esse nome é usado como sobrenome da família. Pai e filho no mesmo domicílio são impressos como uma família ("Família Silva"); "João & Maria Souza" só é usado para dois adultos.
+- **Fotos** -- Miniaturas circulares de cada membro do domicílio, com o primeiro nome abaixo. Um membro cujo sobrenome é diferente do sobrenome do domicílio mostra também o próprio sobrenome (por exemplo, "Emma Jones" em "Família Silva").
 - **Endereço** -- Logradouro, cidade, estado e CEP
-- **Telefone** -- O telefone residencial ou, se ninguém no domicílio tiver telefone residencial, um celular
-- **E-mail** -- Endereço de e-mail principal
+- **Telefone** -- Todos os telefones residenciais, celulares e comerciais do domicílio. Quando há mais de uma pessoa no domicílio, cada número é identificado com o primeiro nome do membro a quem pertence (por exemplo, "Jane: 555-0142"). Um número compartilhado por vários membros é impresso uma única vez, sem nome.
+- **E-mail** -- O e-mail de cada membro, identificado da mesma forma
 - **Aniversários** -- O primeiro nome e o aniversário (dia e mês) de cada membro
 - **Aniversário de casamento** -- Se estiver registrado
+
+Os membros são listados na ordem do domicílio: o **Responsável**, depois o **Cônjuge**, depois os **Filhos** (do mais velho para o mais novo) e, por fim, as demais pessoas do domicílio. Se você desmarcar **Fotos**, os nomes dos membros são listados abaixo do nome do domicílio, a menos que o nome do domicílio já os inclua (como em "João & Maria Souza").
 
 Os domicílios são organizados em **seções alfabéticas** (A, B, C, ...), com um cabeçalho decorativo antes de cada grupo de letra. Dois cartões de domicílio aparecem lado a lado em cada linha.
 
@@ -81,7 +89,7 @@ O diretório é formatado para papel **carta** (8,5" × 11") com margens de 0,5 
 - Recomenda-se a orientação retrato
 
 :::info
-O diretório respeita as quebras de página -- os cartões de domicílio e os cabeçalhos de seção não são divididos entre páginas.
+O diretório respeita as quebras de página. Os cartões de domicílio são impressos dois por linha, e uma linha nunca é dividida entre páginas, então o cartão de uma família sempre fica em uma só página. O cabeçalho de uma letra sempre é impresso na mesma página que os primeiros domicílios abaixo dele.
 :::
 
 ## Artigos relacionados {#related-articles}

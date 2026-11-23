@@ -127,7 +127,7 @@ Ang oras at nilalaman ng paalala ay itinatakda kada **plan type**, kaya maaaring
 1. Mula sa seksyong **Serving**, piliin ang ministry na naglalaman ng plan type.
 2. Sa listahan ng **Plan Types**, i-click ang **Edit** sa tabi ng plan type.
 3. Palawakin ang seksyong **Reminders** at i-on ang **Send reminders for plans of this type**.
-4. Sa ilalim ng **When should reminders go out?**, pumili ng hanggang tatlong timing: **7 days before**, **3 days before**, **2 days before**, **1 day before**, o **Day of**.
+4. Sa ilalim ng **When should reminders go out?**, pumili ng hanggang tatlong timing. Gamitin ang mga mabilisang pagpipilian (**7 days before**, **3 days before**, **2 days before**, **1 day before**, **Day of**) o mag-type ng anumang bilang ng araw hanggang 14 sa kahong **Other** at i-click ang **Add**. Para sa Sunday service, 6 days before ang Lunes.
 5. Itakda ang **Time of Day** kung kailan ipapadala ang mga paalala.
 6. Opsyonal na magdagdag ng **Message**. Iwan itong blangko para gamitin ang karaniwang wording ng paalala.
 7. Sa ilalim ng **Send By**, piliin ang **Push**, **Email**, at, kung may nakakabit na [texting provider](../settings/church-settings.md#texting) ang simbahan mo, **Text**.

@@ -19,7 +19,7 @@ Quando i membri visitano il tuo sito B1.church, vedono il sito pubblico della ch
 
 ## Funzionalità principali
 
-- **Home e Io** -- Il portale dei membri si apre su una [Dashboard Home](./getting-started/navigating.md) con anteprime delle tue prossime assegnazioni di servizio, dei tuoi gruppi e delle tue donazioni di quest'anno, mentre la [pagina Io](./getting-started/me-page.md) elenca ciò che ti attende -- assegnazioni di servizio, iscrizioni agli eventi, eventi dei gruppi -- insieme alle notifiche recenti, ai moduli che hai inviato e alla cronologia delle tue presenze.
+- **Home e Io** -- Il portale dei membri si apre su una [Dashboard Home](./getting-started/navigating.md) con anteprime delle tue prossime assegnazioni di servizio, dei tuoi gruppi e delle tue donazioni di quest'anno, mentre la [pagina Io](./getting-started/me-page.md) elenca ciò che ti attende -- assegnazioni di servizio, iscrizioni agli eventi, eventi dei gruppi, in forma di elenco o di calendario mensile, con un link personale per [iscriverti](./getting-started/me-page.md#subscribing-to-your-calendar) dalla tua app calendario -- insieme alle notifiche recenti, ai moduli che hai inviato e alla cronologia delle tue presenze.
 - **Gruppi** -- Visualizza i gruppi a cui appartieni, vedi i membri del gruppo, partecipa alle conversazioni, monitora le presenze e compila i moduli collegati al tuo gruppo (i leader possono leggere e stampare le risposte).
 - **Donazioni** -- Fai donazioni online alla tua chiesa e visualizza lo storico delle tue offerte e le ricevute, anche se la tua chiesa non accetta offerte online.
 - **Eventi** -- Sfoglia gli eventi in programma e iscrivi te stesso e la tua famiglia.

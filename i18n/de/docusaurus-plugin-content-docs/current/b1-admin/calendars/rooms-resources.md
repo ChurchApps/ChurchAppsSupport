@@ -31,11 +31,11 @@ Räume sind physische Flächen, die zusammen mit Kalenderereignissen reserviert 
 
 1. Klicken Sie im Reiter **Räume** oben auf der Seite auf **Raum hinzufügen**.
 2. Geben Sie einen **Raumnamen** ein.
-3. Legen Sie optional eine **Kapazität** (maximale Personenzahl) und eine **Beschreibung** fest. Beides wird neben dem Raum angezeigt, wenn Personen für ein Ereignis Räume auswählen.
+3. Legen Sie optional eine **Kapazität** (maximale Personenzahl) und eine **Beschreibung** fest. Beides wird neben dem Raum angezeigt, wenn Personen für ein Ereignis Räume auswählen. Sie können außerdem eine **Kategorie** auswählen oder eingeben (zum Beispiel Altarraum, Küche oder AV). Räume mit derselben Kategorie werden bei der Auswahl für ein Ereignis unter einer Überschrift zusammengefasst, und die Kategorie wird auf dieser Seite zu einem Filter.
 4. Legen Sie eine **Genehmigungsgruppe** fest, wenn Buchungen einer Freigabe bedürfen. Buchungen von Mitgliedern dieser Gruppe werden automatisch genehmigt; jede andere Buchung wartet als **Ausstehend**, bis sie auf der Seite [Genehmigungen](./approvals.md) bestätigt wird, und die Mitglieder der Gruppe erhalten eine E-Mail zu neuen Anfragen. Lassen Sie es auf **Keine Genehmigung erforderlich**, um jede Buchung automatisch zu genehmigen.
 5. Klicken Sie auf **Speichern**.
 
-Die Liste der Räume zeigt für jeden Raum den **Raumnamen**, die **Kapazität** und die **Genehmigungsgruppe**. Ausgeschaltete Räume zeigen neben ihrem Namen ein Abzeichen **Inaktiv**.
+Die Liste der Räume zeigt für jeden Raum den **Raumnamen**, die **Kategorie**, die **Kapazität** und die **Genehmigungsgruppe**. Sobald ein Raum eine Kategorie hat, erscheint unter den Reitern für jede Kategorie eine Filterschaltfläche; klicken Sie auf eine, um nur die Räume dieser Kategorie anzuzeigen, und erneut darauf, um wieder alle Räume zu sehen. Ausgeschaltete Räume zeigen neben ihrem Namen ein Abzeichen **Inaktiv**.
 
 ### Einen Raum bearbeiten oder löschen {#editing-or-deleting-a-room}
 
@@ -50,8 +50,8 @@ Ressourcen sind Gegenstände, die zusammen mit einem Ereignis gebucht werden kö
 ### Eine Ressource hinzufügen {#adding-a-resource}
 
 1. Klicken Sie auf den Reiter **Ressourcen** und dann auf **Ressource hinzufügen**.
-2. Geben Sie einen **Ressourcennamen** ein und optional eine **Beschreibung**.
-3. Legen Sie die **Menge** fest, die Sie besitzen (zum Beispiel 3 Beamer). Jedes Ereignis bucht eines davon, und B1 warnt, wenn zur selben Zeit mehr Ereignisse sie buchen, als Sie besitzen.
+2. Geben Sie einen **Ressourcennamen** ein und optional eine **Beschreibung** und eine **Kategorie**. Eine Kategorie gruppiert die Ressource unter einer Überschrift, wenn Personen Ressourcen für ein Ereignis auswählen, genau wie bei Räumen.
+3. Legen Sie die **Menge** fest, die Sie besitzen (zum Beispiel 3 Beamer). Ist die Menge größer als eins, wählt jede Person, die die Ressource für ein Ereignis bucht, aus, wie viele sie benötigt (standardmäßig eine), und B1 warnt, wenn die gleichzeitigen Ereignisse mehr buchen, als Sie besitzen. Bei einem einzelnen Gegenstand lassen Sie die **Menge** leer; die Liste der **Ressourcen** zeigt dann für ihn keine Menge an.
 4. Legen Sie eine **Genehmigungsgruppe** fest, wenn jemand die Ausleihe von Ressourcen freigeben muss. Dies funktioniert wie bei Räumen.
 5. Klicken Sie auf **Speichern**.
 

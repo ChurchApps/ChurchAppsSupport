@@ -29,7 +29,7 @@ Cuando vaya a **Donaciones > Lotes**, verá una lista de sus lotes. Cada fila mu
 - **Total**: el monto total en dólares
 - **Estado**: **Abierto** o **Cerrado** (consulte [Cerrar y reabrir un lote](#closing-and-reopening-a-batch))
 
-Encima de la lista, los botones de año le permiten mostrar solo los lotes de un año, o todos los lotes con **Todos**. Un resumen de una línea muestra el número de lotes, el número de donativos y el monto total de los lotes mostrados.
+Encima de la lista, los botones de año le permiten mostrar solo los lotes de un año, o todos los lotes con **Todos**. Junto a ellos, los botones de estado **Todos**, **Abierto** y **Cerrado** filtran la lista por estado. La página se abre en **Abierto**, para que vea los lotes en los que todavía se trabaja, y los lotes terminados están a un clic en **Cerrado** o **Todos**. Si todos los lotes están cerrados, la lista lo indica y le remite a **Todos**. Un resumen de una línea muestra el número de lotes, el número de donativos y el monto total de los lotes mostrados.
 
 ## Crear un lote nuevo {#creating-a-new-batch}
 

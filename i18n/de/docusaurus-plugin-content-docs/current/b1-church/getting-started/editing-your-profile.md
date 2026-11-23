@@ -14,7 +14,7 @@ Deine Profilseite im Mitgliederportal ermöglicht es dir, deine Kontaktdaten zu 
 
 ## Schulungsvideo {#training-video}
 
-<YouTube id="SKqr2A_jdRQ" title="Profil und Benachrichtigungen aktualisieren" next="Einer Gruppe beitreten und mit ihr chatten" nextUrl="/docs/b1-church/groups/browsing-groups" />
+<YouTube id="coxyPn5d5Mg" title="Profil und Benachrichtigungen aktualisieren" next="Einer Gruppe beitreten und mit ihr chatten" nextUrl="/docs/b1-church/groups/browsing-groups" />
 
 <div class="prereqs">
 <h4>Bevor du beginnst</h4>

@@ -69,7 +69,7 @@ People पेज के ऊपर **Find a household or person** बॉक्स
    - **Primary Email** और **Primary Phone** (मोबाइल नंबर, या मोबाइल न होने पर घर या कार्यालय का नंबर)
    - **Birth Date**, **Birthday (No Year)**, और **Age**
    - **Gender**, **Membership Status**, **Campus**, **Marital Status**, और **Anniversary**
-   - **Name Tag Notes**
+   - **Name Tag Notes** और **Donor Number**
    - **Date Added** -- जब व्यक्ति का रिकॉर्ड बनाया गया
    - **Delete Option** -- हर पंक्ति में एक हटाने का आइकन जोड़ता है (केवल तभी दिया जाता है जब आप लोगों को संपादित कर सकते हों)
 3. आपके चयन को दर्शाने के लिए table तुरंत अपडेट होती है। **Select Columns** dialog बंद करने के लिए **Done** (या **Close**) पर क्लिक करें। B1 उस डिवाइस पर आपके कॉलम याद रखता है।
@@ -95,9 +95,13 @@ People पेज के ऊपर **Find a household or person** बॉक्स
 
 ## Advanced Search {#advanced-search}
 
-Advanced Search शर्तों को मिलाकर सटीक फ़िल्टर बनाने देता है। People पेज पर खोज बॉक्स के नीचे **Advanced** पर क्लिक करके इसे खोलें, फिर एक श्रेणी खोलें और जिन फ़ील्ड्स पर फ़िल्टर करना है उन्हें चेक करें (आप फ़ील्ड के नाम या उसके बॉक्स पर क्लिक कर सकते हैं), हर एक के लिए एक ऑपरेटर और मान चुनें। श्रेणियों में **Names**, **Demographics**, **Contact Information**, **Membership & Groups** (membership status, campus, date added, और group सदस्यता), **Activity** (donations और attendance), और **Custom Fields** शामिल हैं।
+Advanced Search शर्तों को मिलाकर सटीक फ़िल्टर बनाने देता है। People पेज पर खोज बॉक्स के नीचे **Advanced** पर क्लिक करके इसे खोलें, फिर एक श्रेणी खोलें और जिन फ़ील्ड्स पर फ़िल्टर करना है उन्हें चेक करें (आप फ़ील्ड के नाम या उसके बॉक्स पर क्लिक कर सकते हैं), हर एक के लिए एक ऑपरेटर और मान चुनें। श्रेणियों में **Names**, **Demographics**, **Contact Information**, **Membership & Groups** (membership status, campus, date added, group सदस्यता, और group category), **Activity** (donations और attendance), और **Custom Fields** शामिल हैं।
 
 कोई खोज बटन नहीं है: फ़िल्टर बदलने के लगभग आधे सेकंड बाद परिणाम अपने-आप अपडेट होते हैं, और लोगों को आपके चेक किए गए हर फ़िल्टर से मेल खाना चाहिए। आपके चालू किए गए फ़िल्टर श्रेणियों के ऊपर चिप्स के रूप में दिखते हैं -- उस फ़िल्टर को हटाने के लिए चिप पर **x** पर क्लिक करें, या सभी हटाने के लिए **Clear All**। पैनल छिपाने के लिए **Advanced** पर फिर से क्लिक करें।
+
+**Membership Status** आपको एक साथ कई statuses चुनने देता है: उसकी सूची खोलें और हर वांछित status चेक करें। **is any of** चुनें ताकि चेक किए गए किसी भी status वाले लोग मिलें (उदाहरण के लिए **Member** और **Regular Attendee**), या **is none of** चुनें ताकि वे statuses बाहर रहें (उदाहरण के लिए **Inactive** और **Deceased** को छोड़कर सभी)।
+
+**Group Category** लोगों को एक-एक group के बजाय उस प्रकार के group के आधार पर खोजता है जिसमें वे हैं। एक category चुनें, जैसे *Small Groups*, और **is member of** चुनें ताकि उस category के किसी भी group के सभी लोग मिलें, या **is not member of** चुनें ताकि वे लोग मिलें जो उनमें से किसी में नहीं हैं। यह तभी दिखता है जब आपके किसी group की category हो (उसका **Category Name**, देखें [Creating Groups](../groups/creating-groups.md)), और यह नियमित groups की categories का उपयोग करता है, serving teams की नहीं। यदि आप Group Category खोज को [List](./lists.md) के रूप में सहेजते हैं, तो सूची उन groups को रखती है जो सहेजते समय category में थे; बाद में category में जोड़ा गया group तब तक शामिल नहीं होता जब तक आप सूची दोबारा नहीं सहेजते।
 
 नए लोगों को खोजने के लिए, **Membership & Groups** खोलें और **Date Added** चेक करें। यह **in the last N days** पर शुरू होता है जिसमें 30 भरा होता है, इसलिए आप एक क्लिक में पिछले महीने जोड़े गए हर व्यक्ति को ढूँढ सकते हैं; दिनों की संख्या बदलें, या तारीख चुनने के लिए *equals / after / before* पर स्विच करें। **Birth Date** और **Anniversary** भी **in the last N days** प्रदान करते हैं। Date Added केवल अक्टूबर 2026 के अंत से बनाए गए लोगों के लिए दर्ज होती है; उससे पहले जोड़े गए लोगों की कोई तारीख नहीं है, इसलिए यह फ़िल्टर उन्हें नहीं ढूँढता।
 

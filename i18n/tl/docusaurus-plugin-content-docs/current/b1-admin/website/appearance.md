@@ -52,7 +52,7 @@ Hinahayaan ka ng pahinang Appearance na i-customize ang kabuuang itsura ng websi
 
 1. I-click ang **Logo** sa panel na Style Settings.
 2. I-upload ang iyong **Light Background Logo** at **Dark Background Logo**. Gumamit ng mga larawang may transparent na background at 4:1 na aspect ratio para sa pinakamagandang resulta.
-3. Mag-upload ng **Social Media Image** para sa link preview at **Favicon** para sa icon ng browser tab.
+3. Mag-upload ng **Social Media Image** para sa link preview at **Favicon** para sa icon ng browser tab. Ang social media image ay pinuputol sa 1200 × 630 pixels, ang sukat na ginagamit ng Facebook at iba pang site para sa link preview, at isine-save nang walang border.
 4. Opsyonal na maglagay ng **PWA Short Name** (hanggang 12 karakter) -- ang pangalang ipinapakita sa ilalim ng app icon ng simbahan mo kapag may nagdagdag nito sa home screen ng kanyang telepono.
 5. I-click ang **Save Changes**. Hindi maiimbak ang mga na-upload na larawan hangga't hindi ka nagse-save, kaya kung susubukan mong isara o i-reload muna ang browser tab, babalaan ka ng browser na may hindi pa naseseguradong pagbabago.
 

@@ -13,7 +13,7 @@ description: "Создайте календарь в B1 Admin, подключи�
 
 ## Обучающее видео {#training-video}
 
-<YouTube id="Ko3kgsCSLFs" title="Создание календарей, событий и бронирований помещений в B1" next="Регистрация на события и платные мероприятия в B1" nextUrl="/docs/b1-admin/calendars/paid-registrations" />
+<YouTube id="UM-Wpzfrr-A" title="Создание календарей, событий и бронирований помещений в B1" next="Регистрация на события и платные мероприятия в B1" nextUrl="/docs/b1-admin/calendars/paid-registrations" />
 
 <div class="prereqs">
 <h4>Перед началом</h4>

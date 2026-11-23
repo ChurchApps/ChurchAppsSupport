@@ -46,6 +46,8 @@ Sa ilalim ng **Printable Statements**, i-click ang **Print All** (ipinapakita ng
 
 Kung nag-upload ka ng **Light Background Logo** sa [Website > Appearance](../website/appearance.md), ito ay ipi-print sa gitna ng itaas ng bawat statement, sa itaas ng pamagat ng statement. Nalalapat ito sa **Print All**, sa statement ng isang donor na naka-print mula sa kanyang record, at sa mga statement na sariling iprint ng mga miyembro mula sa **Giving** page ng B1.church.
 
+Kung may **Donor Number** ang donor sa kanyang [profile](../people/adding-people.md#editing-details), ilalabas ito bilang "Donor Number:" kasama ang kanyang mga detalye ng contact sa statement at sa mga resibo ng regalo. Walang linya ng donor number ang mga donor na walang ganito.
+
 :::tip
 Patakbuhin ang iyong mga statement nang maaga sa Enero habang sariwa pa ang iyong mga talaan. Suriing mabuti na tama ang pagkakamarka ng iyong mga fund bilang tax-deductible bago gumawa ng mga statement -- tanging ang mga donasyon sa tax-deductible na fund ang kasama.
 :::

@@ -46,6 +46,8 @@ Sous **Relevés imprimables**, cliquez sur **Tout imprimer** (le bouton indique 
 
 Si vous avez téléversé un **logo pour fond clair** dans [Site web > Apparence](../website/appearance.md), il s'imprime centré en haut de chaque relevé, au-dessus du titre du relevé. Cela s'applique à **Tout imprimer**, au relevé d'un seul donateur imprimé depuis sa fiche, ainsi qu'aux relevés que les membres impriment eux-mêmes depuis la page **Dons** de B1.church.
 
+Si un donateur a un **numéro de donateur** dans son [profil](../people/adding-people.md#editing-details), il s'imprime sous la forme « Numéro de donateur : » avec ses coordonnées, sur le relevé comme sur les reçus de dons. Les donateurs sans numéro n'ont pas de ligne de numéro de donateur.
+
 :::tip
 Générez vos relevés tôt en janvier, pendant que vos registres sont encore frais. Vérifiez à deux reprises que vos fonds sont correctement marqués comme déductibles d'impôt avant de générer les relevés -- seuls les dons versés à des fonds déductibles sont inclus.
 :::

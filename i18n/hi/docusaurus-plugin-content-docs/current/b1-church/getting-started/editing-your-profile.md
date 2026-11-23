@@ -14,7 +14,7 @@ description: "B1.church मेंबर पोर्टल में अपन�
 
 ## प्रशिक्षण वीडियो {#training-video}
 
-<YouTube id="SKqr2A_jdRQ" title="अपनी प्रोफ़ाइल और सूचनाएँ अपडेट करना" next="समूह में शामिल होना और उसमें चैट करना" nextUrl="/docs/b1-church/groups/browsing-groups" />
+<YouTube id="coxyPn5d5Mg" title="अपनी प्रोफ़ाइल और सूचनाएँ अपडेट करना" next="समूह में शामिल होना और उसमें चैट करना" nextUrl="/docs/b1-church/groups/browsing-groups" />
 
 <div class="prereqs">
 <h4>शुरू करने से पहले</h4>

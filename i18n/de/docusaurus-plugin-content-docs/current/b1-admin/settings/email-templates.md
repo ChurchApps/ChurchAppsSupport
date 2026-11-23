@@ -39,6 +39,7 @@ Klicken Sie oberhalb des Betreffs oder des Textes auf einen Platzhalter-Chip, um
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` -- Der Name des Empfängers
 - `{{email}}` -- Die E-Mail-Adresse des Empfängers
 - `{{churchName}}` -- Der Name Ihrer Gemeinde
+- `{{donorNumber}}` -- Die **Spendernummer** des Empfängers aus seinem Profil; sie wird ausgefüllt, wenn ein [Workflow](../serving/workflows.md#sending-email) die E-Mail versendet. Bei Personen ohne Spendernummer bleibt sie leer.
 
 ### Platzhalter für Spenden {#gift-merge-fields}
 

@@ -50,7 +50,7 @@ Use o menu suspenso **Sala / Recurso** no canto superior esquerdo para restringi
    - **Início** e **Término**, com data e hora *(obrigatórios; o Término deve ser posterior ao Início)*
    - **Visibilidade** — Pública ou Privada
    - **Salas** — selecione uma ou mais salas para reservar
-   - **Recursos** — selecione um ou mais recursos para reservar
+   - **Recursos** — selecione um ou mais recursos para reservar. Para um recurso do qual você possui mais de uma unidade, aparece uma caixa **Quantidade** abaixo da lista, com quantas estão disponíveis (por exemplo, "3 disponíveis"). Informe quantas este evento precisa; ela começa em 1 e não pode passar do número que você possui.
 3. Assim que uma sala ou recurso estiver selecionado, você pode definir **Preparação (min antes)** e **Desmontagem (min depois)**. Eles estendem a reserva nas duas extremidades, para que o espaço fique reservado para a preparação e a limpeza, mesmo que os horários de início e término do evento permaneçam os mesmos.
 4. Para repetir a reserva, defina primeiro o **Início** e, em seguida, marque **Repete** e configure a recorrência:
    - **Intervalo** -- com que frequência ela se repete (por exemplo, 2 com Semana para a cada 2 semanas).

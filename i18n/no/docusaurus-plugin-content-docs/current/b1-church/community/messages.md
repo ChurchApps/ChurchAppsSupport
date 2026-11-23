@@ -64,7 +64,7 @@ Trykk på søppelbøtte-ikonet ved siden av en samtale på siden Meldinger, og b
 Trykk på **Se alle** nederst i klokkepanelet, eller på **Åpne innboks** på Me-siden, for å åpne **innboksen** din (`/mobile/notifications`). Under tittelen vises hvor mange uleste meldinger og nye varsler du har, med en knapp for **Varselinnstillinger** der du kan velge [hva du får varsel om](../getting-started/notification-preferences.md).
 
 - **Meldinger** -- dine siste samtaler, med **Vis alle meldinger** for å åpne siden Meldinger.
-- **Varsler** -- dine siste varsler, med merket **Ny** på uleste varsler. Trykk på et varsel for å gå til gruppen, planen, samtalen eller siden det kom fra.
+- **Varsler** -- dine siste varsler, med merket **Ny** på uleste varsler. Trykk på et varsel for å gå til gruppen, planen, samtalen eller siden det kom fra. Et varsel om en oppgave eller et arbeidsflytkort som er tildelt deg, åpner den oppgaven i [Mine oppgaver](../getting-started/me-page.md#my-cards-and-my-tasks).
 - **Push-varsler** -- slå push-varsler på eller av for enheten du bruker. Se [Push-varsler på denne enheten](../getting-started/notification-preferences.md#push-notifications-on-this-device).
 
 Trykk på **Vis alle varsler** for å se alle varsler, gruppert under **I dag**, **Denne uken** og **Tidligere**. Trykk på **Uleste** for bare å vise dem du ikke har lest, eller på **Alle** for å se alt igjen. Trykk på søppelbøtte-ikonet ved siden av et varsel for å slette det, eller trykk på **Tøm alt** og bekreft for å fjerne alle varslene i listen permanent. Trykk på **Tilbake til innboksen** for å gå tilbake.

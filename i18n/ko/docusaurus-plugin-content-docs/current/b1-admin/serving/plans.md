@@ -127,7 +127,7 @@ B1은 자원봉사자가 배정된 예배 전에 자동으로 알림을 보낼 �
 1. **Serving**(봉사) 영역에서 계획 유형이 속한 사역을 선택하세요.
 2. **Plan Types**(계획 유형) 목록에서 계획 유형 옆의 **Edit**(편집)를 클릭하세요.
 3. **Reminders**(알림) 섹션을 펼치고 **Send reminders for plans of this type**(이 유형의 계획에 대한 알림 보내기)를 켜세요.
-4. **When should reminders go out?**(알림은 언제 보내나요?) 아래에서 최대 세 가지 시점을 선택하세요: **7 days before**(7일 전), **3 days before**(3일 전), **2 days before**(2일 전), **1 day before**(1일 전), **Day of**(당일).
+4. **When should reminders go out?**(알림은 언제 보내나요?) 아래에서 최대 세 가지 시점을 고르세요. 빠른 선택(**7 days before**(7일 전), **3 days before**(3일 전), **2 days before**(2일 전), **1 day before**(1일 전), **Day of**(당일))을 쓰거나, **Other**(기타) 상자에 14일 이내의 원하는 일수를 입력하고 **Add**를 클릭하세요. 일요일 예배라면 6일 전은 월요일입니다.
 5. 알림을 보낼 **Time of Day**(시간대)를 설정하세요.
 6. 선택적으로 **Message**(메시지)를 추가하세요. 비워 두면 기본 알림 문구를 사용합니다.
 7. **Send By**(보내는 방법) 아래에서 **Push**(푸시), **Email**(이메일)을 선택하고, 교회에 [문자 서비스 제공자](../settings/church-settings.md#texting)가 연결되어 있다면 **Text**(문자)도 선택하세요.

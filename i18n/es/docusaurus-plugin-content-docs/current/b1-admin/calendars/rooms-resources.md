@@ -31,11 +31,11 @@ Las salas son espacios físicos que pueden reservarse junto con los eventos del 
 
 1. En la pestaña **Salas**, haga clic en **Añadir sala** en la parte superior de la página.
 2. Introduzca un **Nombre de la sala**.
-3. Opcionalmente, establezca una **Capacidad** (número máximo de personas) y una **Descripción**. Ambos se muestran junto a la sala cuando las personas eligen salas para un evento.
+3. Opcionalmente, establezca una **Capacidad** (número máximo de personas) y una **Descripción**. Ambos se muestran junto a la sala cuando las personas eligen salas para un evento. También puede elegir o escribir una **Categoría** (por ejemplo, Santuario, Cocina o Audiovisual). Las salas de una misma categoría aparecen agrupadas bajo un encabezado cuando las personas eligen salas para un evento, y la categoría se convierte en un filtro en esta página.
 4. Establezca un **Grupo de aprobación** si las reservas necesitan autorización. Las reservas hechas por miembros de ese grupo se aprueban automáticamente; las de cualquier otra persona quedan como **Pendientes** hasta que se aprueben en la página de [Aprobaciones](./approvals.md), y los miembros del grupo reciben un correo electrónico sobre las nuevas solicitudes. Déjelo en **No requiere aprobación** para aprobar automáticamente todas las reservas.
 5. Haga clic en **Guardar**.
 
-La lista de Salas muestra el **Nombre de la sala**, la **Capacidad** y el **Grupo de aprobación** de cada sala. Las salas desactivadas muestran una insignia **Inactiva** junto a su nombre.
+La lista de Salas muestra el **Nombre de la sala**, la **Categoría**, la **Capacidad** y el **Grupo de aprobación** de cada sala. Cuando alguna sala tiene categoría, aparece debajo de las pestañas un botón de filtro para cada categoría; haga clic en uno para mostrar solo las salas de esa categoría, y haga clic de nuevo para verlas todas. Las salas desactivadas muestran una insignia **Inactiva** junto a su nombre.
 
 ### Editar o eliminar una sala {#editing-or-deleting-a-room}
 
@@ -50,8 +50,8 @@ Los recursos son artículos que pueden reservarse junto con un evento: equipos d
 ### Añadir un recurso {#adding-a-resource}
 
 1. Haga clic en la pestaña **Recursos** y luego en **Añadir recurso**.
-2. Introduzca un **Nombre del recurso** y, opcionalmente, una **Descripción**.
-3. Establezca la **Cantidad** que posee (por ejemplo, 3 proyectores). Cada evento reserva uno, y B1 le advierte cuando más eventos al mismo tiempo lo reservan de los que tiene.
+2. Introduzca un **Nombre del recurso** y, opcionalmente, una **Descripción** y una **Categoría**. Una categoría agrupa el recurso bajo un encabezado cuando las personas eligen recursos para un evento, igual que con las salas.
+3. Establezca la **Cantidad** que posee (por ejemplo, 3 proyectores). Cuando la cantidad es mayor que uno, quien reserve el recurso para un evento elige cuántos necesita (uno por defecto), y B1 le advierte cuando los eventos al mismo tiempo reservan más de los que tiene. Deje la cantidad vacía para un artículo único; la lista de **Recursos** muestra una cantidad vacía para él.
 4. Establezca un **Grupo de aprobación** si alguien necesita autorizar los préstamos de recursos. Funciona igual que en el caso de las salas.
 5. Haga clic en **Guardar**.
 

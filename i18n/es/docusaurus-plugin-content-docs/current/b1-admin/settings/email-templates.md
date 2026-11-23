@@ -39,6 +39,7 @@ Haga clic en un chip de campo de combinación encima del Asunto o del Cuerpo par
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` -- El nombre del destinatario
 - `{{email}}` -- La dirección de correo del destinatario
 - `{{churchName}}` -- El nombre de su iglesia
+- `{{donorNumber}}` -- El **Donor Number** del destinatario según su perfil, que se completa cuando un [flujo de trabajo](../serving/workflows.md#sending-email) envía el correo. Queda en blanco para las personas sin número de donante.
 
 ### Campos de combinación de ofrendas {#gift-merge-fields}
 

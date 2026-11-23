@@ -23,7 +23,7 @@ Kung nagta-track ang iyong simbahan ng mga kwarto at resources na maaaring i-boo
 
 1. Buksan ang pahinang **Me** sa member portal at i-tap ang **Request an Event** sa seksyong **Requests & registrations**.
 2. Punan ang pangunahing detalye ng event: **Event title**, opsyonal na **Description**, at ang mga oras ng **Start** at **End**. I-on ang **All day** para mga petsa lamang ang piliin.
-3. Piliin ang mga **Rooms** at **Resources** na kailangan mo (maaari kang pumili ng marami sa bawat isa). Kapag may napili ka na, maaari kang maglagay ng **Setup (min before)** at **Teardown (min after)** na minuto, o i-on ang **Custom reservation window** at ikaw mismo ang magtakda ng **Reserve from** at **Reserve until**.
+3. Piliin ang mga **Rooms** at **Resources** na kailangan mo (maaari kang pumili ng marami sa bawat isa). Ang resource na mayroong higit sa isa ang simbahan ay ipinapakita kung ilan ang mayroon (halimbawa, "3 available"); kapag pinili mo ito, lalabas ang kahon na **Quantity** para mailagay mo kung ilan ang kailangan mo. Kapag may napili ka na, maaari kang maglagay ng **Setup (min before)** at **Teardown (min after)** na minuto, o i-on ang **Custom reservation window** at ikaw mismo ang magtakda ng **Reserve from** at **Reserve until**.
 4. Bantayan ang mga babala ng banggaan -- kung ang iyong oras ay nagko-overlap sa umiiral na booking ng isang kwarto o resource, makikita mo ang *"Some selections may already be booked at this time."* Maaari mong baguhin ang iyong oras o pumili ng iba.
 5. Kung mauulit ang event nang higit sa isang beses, i-on ang **Repeats** at itakda ang pattern.
 6. I-tap ang **Submit Request**. Mananatiling kulay-abo ang button hanggang maglagay ka ng event title. I-tap ang **Cancel** para umalis nang hindi nagsusumite.

@@ -69,7 +69,7 @@ Enter를 누를 필요가 없습니다. 입력을 멈추면 검색이 자동으�
    - **Primary Email**과 **Primary Phone**(휴대폰 번호, 또는 휴대폰이 없을 때는 집 또는 직장 번호)
    - **Birth Date**, **Birthday (No Year)**, **Age**
    - **Gender**, **Membership Status**, **Campus**, **Marital Status**, **Anniversary**
-   - **Name Tag Notes**
+   - **Name Tag Notes**와 **Donor Number**
    - **Date Added** -- 사람의 기록이 생성된 날짜
    - **Delete Option** -- 각 행에 삭제 아이콘을 추가(사람을 편집할 수 있는 경우에만 제공)
 3. 선택에 따라 표가 즉시 업데이트됩니다. **Done**(또는 **Close**)을 클릭하여 **Select Columns** 대화상자를 닫으세요. B1은 해당 기기에서 선택한 열을 기억합니다.
@@ -94,9 +94,13 @@ Enter를 누를 필요가 없습니다. 입력을 멈추면 검색이 자동으�
 
 ## 고급 검색 {#advanced-search}
 
-고급 검색을 사용하면 조건을 조합하여 정밀한 필터를 만들 수 있습니다. People 페이지의 검색 상자 아래에 있는 **Advanced**를 클릭하여 여세요. 그런 다음 범주를 펼치고 필터링할 필드를 체크하세요(필드 이름이나 체크 상자를 클릭할 수 있습니다). 각 필드마다 연산자와 값을 고르세요. 범주에는 **Names**, **Demographics**, **Contact Information**, **Membership & Groups**(교인 상태, 캠퍼스, 추가된 날짜, 그룹 구성원 자격), **Activity**(헌금과 출석), **Custom Fields**가 있습니다.
+고급 검색을 사용하면 조건을 조합하여 정밀한 필터를 만들 수 있습니다. People 페이지의 검색 상자 아래에 있는 **Advanced**를 클릭하여 여세요. 그런 다음 범주를 펼치고 필터링할 필드를 체크하세요(필드 이름이나 체크 상자를 클릭할 수 있습니다). 각 필드마다 연산자와 값을 고르세요. 범주에는 **Names**, **Demographics**, **Contact Information**, **Membership & Groups**(교인 상태, 캠퍼스, 추가된 날짜, 그룹 구성원 자격, 그룹 카테고리), **Activity**(헌금과 출석), **Custom Fields**가 있습니다.
 
 검색 버튼은 없습니다. 필터를 바꾸고 약 0.5초 후에 결과가 자동으로 업데이트되며, 사람은 체크한 모든 필터와 일치해야 합니다. 켜 둔 필터는 범주 위에 칩으로 나타납니다. 칩의 **x**를 클릭하면 해당 필터가 제거되고, **Clear All**을 클릭하면 모두 제거됩니다. **Advanced**를 다시 클릭하면 패널이 숨겨집니다.
+
+**Membership Status**에서는 여러 교인 상태를 한 번에 고를 수 있습니다. 목록을 열고 원하는 상태마다 체크하세요. **is any of**를 고르면 체크한 상태 중 하나라도 해당하는 사람을 찾고(예: **Member**와 **Regular Attendee**), **is none of**를 고르면 그 상태들을 제외합니다(예: **Inactive**와 **Deceased**를 뺀 모든 사람).
+
+**Group Category**는 그룹 한 개가 아니라 그룹의 종류로 사람을 찾습니다. *Small Groups*와 같은 카테고리를 고르고 **is member of**를 선택하면 그 카테고리의 어떤 그룹에든 속한 모든 사람을, **is not member of**를 선택하면 그 카테고리의 어떤 그룹에도 속하지 않은 사람을 찾습니다. 그룹에 카테고리가 하나라도 있을 때만 나타나며(그룹의 **Category Name**, [그룹 만들기](../groups/creating-groups.md) 참고), 일반 그룹의 카테고리를 사용하고 봉사 팀은 포함하지 않습니다. 그룹 카테고리 검색을 [목록](./lists.md)으로 저장하면, 목록은 저장할 때 그 카테고리에 있던 그룹을 유지합니다. 나중에 카테고리에 추가된 그룹은 목록을 다시 저장하기 전까지 포함되지 않습니다.
 
 새로 추가된 사람을 찾으려면 **Membership & Groups**를 열고 **Date Added**를 체크하세요. 처음에는 **in the last N days**와 30이 입력된 상태이므로, 한 번의 클릭으로 지난 한 달 동안 추가된 모든 사람을 찾을 수 있습니다. 일수를 바꾸거나 *equals / after / before*로 바꿔 날짜를 고를 수 있습니다. **Birth Date**와 **Anniversary**에도 **in the last N days**가 있습니다. Date Added는 2026년 10월 말 이후에 생성된 사람에게만 기록되므로, 그 이전에 추가된 사람에게는 날짜가 없어 이 필터로 찾을 수 없습니다.
 

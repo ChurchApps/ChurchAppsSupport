@@ -39,6 +39,7 @@ Clique em um botão de campo de mesclagem acima do Assunto ou do Corpo para inse
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` -- O nome do destinatário
 - `{{email}}` -- O endereço de e-mail do destinatário
 - `{{churchName}}` -- O nome da sua igreja
+- `{{donorNumber}}` -- O **Número de doador** da pessoa no perfil dela, preenchido quando um [fluxo de trabalho](../serving/workflows.md#sending-email) envia o e-mail. Fica em branco para pessoas sem número de doador.
 
 ### Campos de mesclagem de doações {#gift-merge-fields}
 

@@ -69,7 +69,7 @@ No es necesario que toda la información esté visible a la vez. Puede elegir qu
    - **Primary Email** y **Primary Phone** (el número móvil, o el de casa o del trabajo cuando no hay móvil)
    - **Birth Date**, **Birthday (No Year)** y **Age**
    - **Gender**, **Membership Status**, **Campus**, **Marital Status** y **Anniversary**
-   - **Name Tag Notes**
+   - **Name Tag Notes** y **Donor Number**
    - **Date Added**: la fecha en que se creó el registro de la persona
    - **Delete Option**: agrega un icono de eliminar a cada fila (solo se ofrece si puede editar personas)
 3. La tabla se actualiza de inmediato para reflejar sus selecciones. Haga clic en **Done** (o **Close**) para cerrar el cuadro de diálogo **Select Columns**. B1 recuerda sus columnas en ese dispositivo.
@@ -95,9 +95,13 @@ Para consultas más avanzadas, como encontrar a todas las personas que no han as
 
 ## Búsqueda avanzada {#advanced-search}
 
-La búsqueda avanzada le permite crear filtros precisos combinando condiciones. Ábrala haciendo clic en **Advanced** debajo del cuadro de búsqueda en la página People; luego expanda una categoría y marque los campos por los que quiere filtrar (puede hacer clic en el nombre del campo o en su casilla), eligiendo un operador y un valor para cada uno. Las categorías incluyen **Names**, **Demographics**, **Contact Information**, **Membership & Groups** (estado de membresía, campus, fecha de alta y membresía de grupo), **Activity** (donaciones y asistencia) y **Custom Fields**.
+La búsqueda avanzada le permite crear filtros precisos combinando condiciones. Ábrala haciendo clic en **Advanced** debajo del cuadro de búsqueda en la página People; luego expanda una categoría y marque los campos por los que quiere filtrar (puede hacer clic en el nombre del campo o en su casilla), eligiendo un operador y un valor para cada uno. Las categorías incluyen **Names**, **Demographics**, **Contact Information**, **Membership & Groups** (estado de membresía, campus, fecha de alta, membresía de grupo y categoría de grupo), **Activity** (donaciones y asistencia) y **Custom Fields**.
 
 No hay botón de búsqueda: los resultados se actualizan automáticamente medio segundo después de cambiar un filtro, y las personas deben cumplir todos los filtros que marque. Los filtros activados aparecen como etiquetas sobre las categorías: haga clic en la **x** de una etiqueta para quitar ese filtro, o en **Clear All** para quitarlos todos. Haga clic en **Advanced** de nuevo para ocultar el panel.
+
+**Membership Status** le permite elegir varios estados a la vez: abra su lista y marque cada estado que quiera. Elija **is any of** para encontrar personas con cualquiera de los estados marcados (por ejemplo, **Member** y **Regular Attendee**), o **is none of** para excluir esos estados (por ejemplo, todas las personas excepto **Inactive** y **Deceased**).
+
+**Group Category** busca personas según el tipo de grupo en el que están, en lugar de un grupo a la vez. Elija una categoría, como *Small Groups*, y elija **is member of** para encontrar a todas las personas de cualquier grupo de esa categoría, o **is not member of** para encontrar personas que no están en ninguno de ellos. Solo aparece si al menos uno de sus grupos tiene una categoría (su **Category Name**, vea [Creación de grupos](../groups/creating-groups.md)), y usa las categorías de los grupos regulares, no de los equipos de servicio. Si guarda una búsqueda de Group Category como una [Lista](./lists.md), la lista conserva los grupos que estaban en la categoría cuando la guardó; un grupo agregado a la categoría más adelante no se incluye hasta que vuelva a guardar la lista.
 
 Para encontrar personas nuevas, abra **Membership & Groups** y marque **Date Added**. Empieza en **in the last N days** con 30 indicado, así puede encontrar a todas las personas agregadas en el último mes con un solo clic; cambie el número de días, o cambie a *equals / after / before* para elegir una fecha. **Birth Date** y **Anniversary** también ofrecen **in the last N days**. Date Added solo se registra para personas creadas desde finales de octubre de 2026; las personas agregadas antes no tienen fecha, así que este filtro no las encuentra.
 

@@ -39,6 +39,7 @@ description: "B1 Admin에서 병합 필드, 문자 메시지 옵션, 대량 커�
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` -- 수신자의 이름
 - `{{email}}` -- 수신자의 이메일 주소
 - `{{churchName}}` -- 교회 이름
+- `{{donorNumber}}` -- 받는 사람 프로필의 **Donor Number**(기부자 번호)입니다. [워크플로](../serving/workflows.md#sending-email)가 이메일을 보낼 때 채워지며, 기부자 번호가 없는 사람에게는 비어 있습니다.
 
 ### 헌금 병합 필드 {#gift-merge-fields}
 

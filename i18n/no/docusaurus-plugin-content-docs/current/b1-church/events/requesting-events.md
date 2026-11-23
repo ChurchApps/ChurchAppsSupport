@@ -23,7 +23,7 @@ Hvis menigheten din holder oversikt over rom og ressurser som kan bookes, kan du
 
 1. Åpne **Me**-siden i medlemsportalen og trykk på **Be om et arrangement** i seksjonen **Forespørsler og påmeldinger**.
 2. Fyll inn grunnopplysningene om arrangementet: **Tittel på arrangement**, en valgfri **Beskrivelse**, og **Start**- og **Slutt**-tidspunktene. Slå på **Hele dagen** for å velge bare datoer.
-3. Velg **Rom** og **Ressurser** du trenger (du kan velge flere av hver). Når du har valgt én, kan du legge til **Oppsett (min før)** og **Nedrigging (min etter)**, eller slå på **Egendefinert reservasjonsvindu** og angi **Reserver fra** og **Reserver til** selv.
+3. Velg **Rom** og **Ressurser** du trenger (du kan velge flere av hver). En ressurs menigheten har mer enn én av, viser hvor mange det finnes (for eksempel «3 available»); når du velger den, vises en boks **Quantity** der du kan angi hvor mange du trenger. Når du har valgt én, kan du legge til **Oppsett (min før)** og **Nedrigging (min etter)**, eller slå på **Egendefinert reservasjonsvindu** og angi **Reserver fra** og **Reserver til** selv.
 4. Se etter konfliktvarsler. Hvis tidspunktet ditt overlapper med en eksisterende booking av et rom eller en ressurs, ser du *«Noen valg kan allerede være booket på dette tidspunktet.»* Du kan justere tidspunktet ditt eller velge noe annet.
 5. Hvis arrangementet skjer mer enn én gang, slår du på **Gjentas** og angir mønsteret.
 6. Trykk på **Send forespørsel**. Knappen er grå til du skriver inn en tittel på arrangementet. Trykk på **Avbryt** for å gå ut uten å sende.

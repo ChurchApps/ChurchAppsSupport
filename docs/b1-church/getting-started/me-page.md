@@ -39,6 +39,18 @@ If an event or registration has a photo, a small thumbnail of it appears at the 
 
 If nothing is scheduled, you'll see "Nothing coming up" — your serving times, events, and registrations will appear here as they are scheduled.
 
+### Month view
+
+Use the **List** and **Calendar** buttons next to the **Upcoming** heading to switch between the list and a month calendar. The calendar shows the current month with a dot on each day that has something for you, including earlier days of the month. Tap the arrows beside the month name to move to the previous or next month, and tap a day to see its serving, registrations, and events below the calendar (or "No events on this day." when it's empty). The app remembers which view you picked on this device.
+
+### Subscribing to your calendar {#subscribing-to-your-calendar}
+
+Under **Upcoming**, tap **Subscribe** to add your groups' events to the calendar app on your phone or computer (Apple Calendar, Google Calendar, Outlook, and others). The link is personal to you: it includes the events of every group you belong to, and your calendar app keeps it up to date as events are added or changed, and as you join or leave groups. Serving assignments and registrations aren't part of it.
+
+:::warning
+Anyone who has your subscribe link can see your groups' events, so don't share it. To subscribe to just one group's calendar, use the **Subscribe** link on that group's events instead -- see [Group Details](../groups/group-details.md).
+:::
+
 ## My Cards and My Tasks
 
 If church staff have assigned you follow-up work, two more sections appear under **Upcoming**:

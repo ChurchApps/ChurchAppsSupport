@@ -50,7 +50,7 @@ Verwenden Sie das Dropdown-Menü **Raum / Ressource** oben links, um den Kalende
    - **Beginn** und **Ende** als Datum/Uhrzeit *(erforderlich; das Ende muss nach dem Beginn liegen)*
    - **Sichtbarkeit** – Öffentlich oder Privat
    - **Räume** – wählen Sie einen oder mehrere Räume zur Reservierung
-   - **Ressourcen** – wählen Sie eine oder mehrere Ressourcen zur Reservierung
+   - **Ressourcen** – wählen Sie eine oder mehrere Ressourcen zur Reservierung. Bei einer Ressource, von der Sie mehr als ein Exemplar besitzen, erscheint unter der Liste ein Feld **Menge** mit der Anzahl der verfügbaren Exemplare (zum Beispiel „3 verfügbar“). Geben Sie ein, wie viele dieses Ereignis benötigt; das Feld beginnt bei 1 und kann nicht höher eingestellt werden als die Anzahl, die Sie besitzen.
 3. Sobald ein Raum oder eine Ressource ausgewählt ist, können Sie **Aufbau (Min. vorher)** und **Abbau (Min. nachher)** festlegen. Diese Puffer verlängern die Buchung an beiden Enden, sodass der Raum für Aufbau und Aufräumen reserviert ist, auch wenn die Start- und Endzeiten des Ereignisses gleich bleiben.
 4. Um die Buchung zu wiederholen, legen Sie zuerst den **Beginn** fest und aktivieren Sie dann **Wiederholen** und konfigurieren Sie die Wiederholung:
    - **Intervall** – wie oft sie sich wiederholt (zum Beispiel 2 mit Woche für alle 2 Wochen).

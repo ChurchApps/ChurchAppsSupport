@@ -14,7 +14,7 @@ description: "在 B1.church 成员门户中更新您的联系方式、家庭成�
 
 ## 培训视频 {#training-video}
 
-<YouTube id="SKqr2A_jdRQ" title="更新您的个人资料和通知" next="加入小组并与其聊天" nextUrl="/docs/b1-church/groups/browsing-groups" />
+<YouTube id="coxyPn5d5Mg" title="更新您的个人资料和通知" next="加入小组并与其聊天" nextUrl="/docs/b1-church/groups/browsing-groups" />
 
 <div class="prereqs">
 <h4>开始之前</h4>
