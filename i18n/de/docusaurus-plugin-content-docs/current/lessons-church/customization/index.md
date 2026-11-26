@@ -21,7 +21,11 @@ Eine Lektion könnte zum Beispiel eine Bastelaktivität enthalten, die für Vors
 
 - **Abschnitte entfernen** -- Entfernen Sie ganze Abschnitte einer Lektion, die nicht für eine bestimmte Klasse oder Altersgruppe gelten.
 - **Rollen oder Aktionen entfernen** -- Entfernen Sie einzelne Rollen oder Aktionen innerhalb eines Abschnitts, wenn sie nicht benötigt werden.
-- **Inhalte neu anordnen** -- Ordnen Sie Abschnitte und Aktionen so um, dass sie dem Ablauf entsprechen, den Sie für Ihre Klasse bevorzugen.
+- **Inhalte neu anordnen** -- Ordnen Sie Abschnitte, Rollen und Aktionen so um, dass sie dem Ablauf entsprechen, den Sie für Ihre Klasse bevorzugen.
+
+## Wo Sie das Ergebnis sehen
+
+Angepasste Lektionen erscheinen im Reiter **Lektionen** der B1-App und in den Plänen des B1 Admin. Die öffentliche Lektionsseite auf lessons.church behält die ursprünglichen Inhalte des Anbieters, und Lektionen externer Anbieter lassen sich nicht anpassen.
 
 ## Klassenspezifisch oder global
 

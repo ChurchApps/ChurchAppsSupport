@@ -18,7 +18,7 @@ Wenn Sie **Formulare** öffnen, sehen Sie diese Reiter:
 - **Formulare** – zeigt alle aktiven Formulare.
 - **Archivierte Formulare** – zeigt archivierte Formulare. Sie können archivierte Formulare jederzeit wiederherstellen. Dieser Reiter erscheint erst, wenn mindestens ein Formular archiviert wurde.
 
-Oberhalb der Liste wird die Anzahl der Formulare angezeigt. Jedes Formular in der Liste zeigt seinen Namen und bei eigenständigen Formularen die öffentliche URL, die Sie extern teilen können (Personenformulare zeigen stattdessen **Personenprofil-Formular**). Fahren Sie mit der Maus über eine Zeile (auf dem Handy sind die Links immer sichtbar), um deren Aktionen zu sehen: **Bearbeiten**, **Drucken**, **QR-Code** (nur eigenständige Formulare), **Duplizieren** und **Archivieren**. Archivierte Formulare zeigen **Drucken** und **Wiederherstellen**.
+Oberhalb der Liste wird die Anzahl der Formulare angezeigt. Jedes Formular in der Liste zeigt seinen Namen und bei eigenständigen Formularen die öffentliche URL, die Sie extern teilen können (Personenformulare zeigen stattdessen **Personenprofil-Formular**). Fahren Sie mit der Maus über eine Zeile (auf dem Handy sind die Links immer sichtbar), um deren Aktionen zu sehen: **Bearbeiten**, **Drucken**, **QR-Code** (nur eigenständige Formulare), **Duplizieren** und **Archivieren**. Archivierte Formulare zeigen **Drucken** und **Wiederherstellen**. **Bearbeiten**, **Duplizieren**, **Archivieren** und **Wiederherstellen** erscheinen nur bei Formularen, die Sie verwalten dürfen – siehe [Zugriff auf Formulare & Berechtigungen](./form-access.md).
 
 ## Was Sie tun können {#what-you-can-do}
 
@@ -33,21 +33,24 @@ Auf der Seite Formulare können Sie:
 
 ## Mit einem Formular arbeiten {#working-with-a-form}
 
-Klicken Sie auf einen beliebigen Formularnamen, um es zu öffnen. Auf der linken Seite der Seite stehen der Name des Formulars, sein Typ und der öffentliche Link, mit einer Schaltfläche **Formular bearbeiten** für die [Einstellungen](./creating-forms.md#configuring-form-properties) und einem Link **Formulare** zurück zur Liste. Je nach Ihrem Zugriff hat das Formular bis zu drei Reiter:
+Klicken Sie auf einen beliebigen Formularnamen, um es zu öffnen. Auf der linken Seite der Seite stehen der Name des Formulars, Tags für seinen Typ (**Personen** oder **Eigenständig**), sein Zugriff (**Öffentlich** oder **Eingeschränkt**, bei eigenständigen Formularen) und **Archiviert**, wenn es archiviert wurde, sein öffentlicher Link und seine Beschreibung, mit einer Schaltfläche **Formular bearbeiten** für die [Einstellungen](./creating-forms.md#configuring-form-properties) und einem Link **Formulare** zurück zur Liste. Je nach Ihrem Zugriff hat das Formular bis zu drei Reiter (siehe [Zugriff auf Formulare & Berechtigungen](./form-access.md#what-each-person-sees)):
 
-- **Fragen** – Bauen Sie den Aufbau des Formulars, indem Sie Felder verschiedener Typen hinzufügen. Details finden Sie unter [Formulare erstellen](./creating-forms.md).
+- **Fragen** – Bauen Sie den Aufbau des Formulars, indem Sie Felder verschiedener Typen hinzufügen und eine Frage nur dann anzeigen lassen, wenn eine frühere beantwortet wurde. Details finden Sie unter [Formulare erstellen](./creating-forms.md).
 - **Mitglieder des Formulars** – Legen Sie fest, wer auf das Formular zugreifen und es verwalten kann (nur eigenständige Formulare).
 - **Einsendungen** – Sehen Sie die abgesendeten Antworten. Details finden Sie unter [Einsendungen verwalten](./managing-submissions.md).
+
+Steht Ihnen nur ein Reiter zur Verfügung, öffnet er sich direkt, ohne Reiterleiste.
 
 :::tip
 Formulare mit einer öffentlichen URL lassen sich per Link teilen, auf Ihrer Website einbetten oder in E-Mails aufnehmen. So sammeln Sie Informationen auch von Personen, die vielleicht kein Konto in Ihrer Kirche haben.
 :::
 
 :::info
-Über den Reiter **Mitglieder des Formulars** steuern Sie, wer Zugriff auf jedes Formular hat. Weisen Sie die Rollen **Administrator** oder **Nur Anzeigen** zu, um Ihrem Team die passende Zugriffsstufe zu geben.
+Um die Seite Formulare zu öffnen, benötigen Sie die Berechtigung **Formularadministration** oder **Formulare bearbeiten**. Einzelnen Personen können Sie über den Reiter **Mitglieder des Formulars** außerdem Zugriff auf ein eigenständiges Formular geben, als **Administrator** oder **Nur Anzeigen**. Siehe [Zugriff auf Formulare & Berechtigungen](./form-access.md).
 :::
 
 ## Mehr erfahren {#learn-more}
 
 - [Formulare erstellen](./creating-forms.md) – Schritt-für-Schritt-Anleitung zum Erstellen von Formularen und Hinzufügen von Fragen.
 - [Einsendungen verwalten](./managing-submissions.md) – So sehen und verwalten Sie Antworten auf Formulare.
+- [Zugriff auf Formulare & Berechtigungen](./form-access.md) – Wer jedes Formular verwalten, lesen und ausfüllen kann.

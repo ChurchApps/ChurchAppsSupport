@@ -26,9 +26,28 @@ Si es administrador, las pestañas muestran los ministerios a los que pertenece,
 
 La sección de Servicio incluye estas áreas clave:
 
-- **[Planes](./plans.md)** -- Cree planes de servicio para fechas específicas y asigne voluntarios a los equipos. Los planes le ayudan a organizar quién sirve y cuándo, para que todos conozcan su función con anticipación. Configure [recordatorios automáticos para voluntarios](./plans.md#volunteer-reminders) por notificación push, correo electrónico o mensaje de texto para que su equipo reciba aviso antes de cada servicio, y use el **[Resumen de planes](./plans-overview.md)** para ver todas las asignaciones próximas de varias semanas en una sola cuadrícula.
-- **[Canciones](./songs.md)** -- Administre su biblioteca de canciones de adoración con letras, arreglos y enlaces externos. Su equipo de adoración puede usarla para prepararse para los próximos servicios.
-- **[Tareas](./tasks.md)** -- Asigne y dé seguimiento a tareas para los miembros de su equipo desde **Mi trabajo**.
+**Configuración**
+
+- **[Ministerios, equipos y tipos de plan](./ministries-and-teams.md)** -- Cree los ministerios que organizan la página de Servicio, los equipos de servicio de los que se cubren las posiciones y los tipos de plan que contienen los planes de cada servicio recurrente. Incluye a los líderes de ministerio, las fechas de no disponibilidad de los equipos, la configuración de los tipos de plan y qué permiso necesita cada persona.
+
+**Planificación de servicios**
+
+- **[Planes de servicio](./plans.md)** -- Cree planes de servicio para fechas específicas, añada posiciones y asigne voluntarios de sus equipos. Configure [recordatorios automáticos para voluntarios](./plans.md#volunteer-reminders) por notificación push, correo electrónico o mensaje de texto, advierta a los líderes sobre [vacíos en la programación](./plans.md#leader-gap-alerts) e imprima el plan.
+- **[Plantillas de plan](./plan-templates.md)** -- Guarde una vez el orden del servicio y las posiciones de un plan, y aplíquelos a planes futuros con un solo clic.
+- **[Resumen de planes](./plans-overview.md)** -- Vea cada posición de muchas semanas en una sola cuadrícula, llene vacíos desde la cuadrícula, programe automáticamente y envíe correo o mensaje de texto a todas las personas programadas.
+- **[Validación de planes y notificaciones](./plan-validation.md)** -- Detecte posiciones sin cubrir, doble reserva, conflictos con fechas de no disponibilidad y preferencias que no coinciden, y luego publique y notifique a sus voluntarios.
+- **[Orden del servicio](./service-order.md)** -- Organice el flujo del servicio con secciones, canciones, elementos personalizados y contenido de lecciones, mida el tiempo y vincule cada elemento con los voluntarios que lo cubren.
+- **[Canciones](./songs.md)** -- Administre su biblioteca de canciones de adoración con letras, arreglos, tonalidades, audio de ensayo, PDF de acordes, importaciones de PraiseCharts y enlaces externos. Exporte su biblioteca o un informe de uso de canciones con los números de CCLI para sus reportes de CCLI.
+
+**Lecciones y pantallas**
+
+- **[Programar lecciones](./scheduling-lessons.md)** -- Vincule Lessons.church y otros proveedores de currículo a un ministerio, luego programe una lección, una serie completa o un plan anual publicado en un tipo de plan, y recorte cada lección a las partes que usa su aula.
+- **[Conectar FreePlay con B1 Admin](./tv-pairing.md)** -- Muestre la lección programada en un televisor del aula con la aplicación FreePlay.
+- **[Señalización digital](./digital-signage.md)** -- Envíe la lección actual de un tipo de plan a un televisor del vestíbulo con una URL de feed o un calendario de FreePlay.
+
+**Seguimiento**
+
+- **[Tareas](./tasks.md)** -- Asigne y dé seguimiento a las tareas de los miembros de su equipo desde **Mi trabajo**, con fechas límite y recordatorios.
 - **[Flujos de trabajo](./workflows.md)** -- Mueva a las personas por una serie de pasos en un tablero Kanban visual, como el seguimiento de nuevos visitantes o un proceso de membresía. Los pasos pueden ejecutar acciones automáticas (enviar un correo, esperar algunos días, agregar a un grupo), y las tarjetas avanzan mediante botones de resultado, enrutamiento condicional o disparadores de eventos y horarios, además de informes integrados.
 
 ## Primeros pasos {#getting-started}
@@ -38,5 +57,5 @@ La sección de Servicio incluye estas áreas clave:
 3. Haga clic en **Crear tipo de plan** (o **Agregar tipo de plan**) o elija un tipo de plan existente para empezar a [crear planes de servicio](./plans.md), o explore las subsecciones de [Canciones](./songs.md) y [Tareas](./tasks.md).
 
 :::info
-Antes de crear planes, necesita crear sus ministerios en el área de Servicio y los equipos dentro de cada ministerio. Seleccione una pestaña de ministerio y haga clic en **Crear equipo de servicio** (o **Nuevo equipo de servicio**) en la lista **Equipos de servicio** para agregar uno.
+Antes de crear planes, necesita crear sus ministerios en el área de Servicio y los equipos dentro de cada ministerio. Seleccione una pestaña de ministerio y haga clic en **Crear equipo de servicio** (o **Nuevo equipo de servicio**) en la lista **Equipos de servicio** para agregar uno. [Ministerios, equipos y tipos de plan](./ministries-and-teams.md) explica todo este proceso, incluidos los permisos que necesita cada paso.
 :::

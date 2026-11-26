@@ -104,6 +104,16 @@ B1 Admin에서 [점프 메뉴](../introduction.md#getting-around-with-the-jump-m
 
 모든 사람의 값을 한꺼번에 보려면, **People** 페이지에 열로 추가하세요. **View as**(보기 방식)를 **Table**(표)로 바꾸고, 페이지 상단의 **Select columns**(열 선택) 아이콘을 클릭한 다음 **Custom**(사용자 지정) 탭으로 전환하고 필드를 체크하세요. 각 사람의 값이 기본 열 옆에 자체 열로 나타납니다. [사용자 지정 필드를 열로 표시하기](../people/searching-people.md#showing-custom-fields-as-columns)를 참고하세요.
 
+## 사용자 지정 필드 내보내기
+
+사람 페이지의 **Export** 버튼에는 사용자 지정 필드가 포함됩니다. `people.csv` 파일에는 필드마다 열이 하나씩 생기며, 기본 열 뒤에 놓이고 필드 이름이 머리글이 됩니다. 날짜는 짧은 날짜 형식으로 기록되고, 예/아니요 답변은 *Yes* 또는 *No*로, 객관식 답변은 선택지의 레이블로 기록됩니다. [People 페이지에서 내보내기](../people/exporting-data.md#exporting-from-the-people-page)를 참고하세요.
+
+## 워크플로에서 사용자 지정 필드 설정하기
+
+[워크플로](../serving/workflows.md) 단계에서 사용자 지정 필드를 자동으로 채울 수 있습니다. 단계에 **Set Field** 작업을 추가하고 **Custom fields** 아래에서 필드를 고른 다음 값을 선택하세요. 값 상자는 필드 유형에 맞게 바뀌므로, 예/아니요 필드에는 **Yes**와 **No**가, 객관식 필드에는 그 선택지가 나옵니다. [필드 설정하기](../serving/workflows.md#setting-a-field)를 참고하세요.
+
+**Set Field** 작업이 사용하는 사용자 지정 필드를 삭제하면, 그 작업은 더 이상 아무 값도 설정하지 않습니다. 단계 편집기에는 *This custom field no longer exists, so nothing will be set. Pick another field.*(이 사용자 지정 필드는 더 이상 없으므로 아무 값도 설정되지 않습니다. 다른 필드를 선택하세요.)라고 표시됩니다.
+
 ## 병합할 때 일어나는 일 {#what-happens-on-merge}
 
 [두 사람의 기록을 병합](../people/adding-people.md)하면, 사용자 지정 필드 값은 자동으로 옮겨집니다. 남기는 사람은 자신의 값을 그대로 유지하며, 제거되는 사람에게만 값이 있던 필드는 그 값이 복사되어 아무것도 잃지 않습니다.

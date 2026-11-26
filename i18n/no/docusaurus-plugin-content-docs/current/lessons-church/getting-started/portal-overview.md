@@ -1,6 +1,6 @@
 ---
 title: "Portaloversikt"
-description: "Bli kjent med Lessons.church-portalen, finn klasserom, se planlagte leksjoner, sett opp feedlenker og gå til eksterne leverandører og administrasjonsverktøy."
+description: "Bli kjent med Lessons.church-portalen: siden Schedules med Klasserom og Leksjonsplan, siden External Providers, Admin-lenken og brukermenyen."
 ---
 
 # Portaloversikt
@@ -19,41 +19,48 @@ Etter at du har logget inn på Lessons.church, kommer du til **Portalen** -- kir
 
 </div>
 
-## Hva du ser
+## Finne portalen {#finding-the-portal}
+
+Etter innlogging havner du i portalen. Fra hvor som helst på det offentlige nettstedet klikker du på navnet ditt øverst til høyre for å åpne brukermenyen. Den inneholder **Planer** (portalen), **Admin** hvis du har tillatelse til å redigere innhold, og **Logout**.
+
+## Hva du ser {#what-you-see}
 
 Portalen åpnes på siden **Administrasjon av klasserom**, som er delt inn i to hovedområder:
 
-- **Klasserom** (til høyre) -- En liste over kirkens klasserom. Klikk på et klasseromsnavn for å se de planlagte leksjonene. Herfra kan du også legge til nye klasserom eller redigere eksisterende.
-- **Leksjonsplan** (til venstre) -- Når du har valgt et klasserom, viser dette området leksjonene som er planlagt for det. Hvis du ikke har satt opp noen klasserom ennå, vil du se en videoveiledning som hjelper deg i gang.
+- **Klasserom** (til høyre) -- En liste over kirkens klasserom. Klikk på et klasseromsnavn for å se de planlagte leksjonene. Hver rad har et ikon for **Subscribe to feed** (RSS) og et ikon for **Edit classroom** (blyant), og toppteksten i boksen har en knapp **Add**.
+- **Leksjonsplan** (til venstre) -- Når du har valgt et klasserom, lister dette området leksjonene som er planlagt for det, med **Add Schedule** i toppteksten. Før du velger et klasserom, viser det en videoveiledning **Setup Instructions**.
 
-## Hva du kan gjøre fra portalen
+Under begge boksene vises lenker for å laste ned FreePlay-TV-appen og B1-mobilappen.
+
+## Hva du kan gjøre fra portalen {#what-you-can-do-from-the-portal}
 
 Fra portalen kan du:
 
-1. **Administrere klasserom** -- Legge til, redigere eller fjerne klasserom. Hvert klasserom kan kobles til et frivilligteam (slik at de ser kommende leksjoner i B1-appen) og en forelder-/elevgruppe (slik at de kan få tilgang til nylige leksjoner). Kirker som fortsatt bruker denne klasseromsplanen: Foreldre åpner klasseromssiden (uten `?upcoming=1`) for å se innhold til hjemmet. Kirker som bruker B1Admin-plantyper ser i stedet kortet for innhold til hjemmet på siden til den tilknyttede gruppen i B1.
-2. **Vise og administrere planlagte leksjoner** -- Se hvilke leksjoner som kommer for hvert klasserom, og gjør endringer ved behov.
-3. **Abonnere på klasseromsfeeder** -- Klikk på feed-ikonet ved siden av et klasserom for å få en spillelisteadresse du kan bruke i kompatible apper.
-4. **Gå til eksterne leverandører** -- Bruk siden **Eksterne leverandører** til å sette opp tredjepartskilder for innhold som støtter Open Lesson Format. Dette lar deg hente leksjoner fra andre leverandører i tillegg til det innebygde Lessons.church-biblioteket.
-5. **Gå til administrasjonsområdet** -- Hvis du har administratorrettigheter, ser du et **Admin**-valg i navigasjonen. Administrasjonsområdet lar deg administrere programmer, studier og leksjoner på innholdsnivå.
+1. **Administrere klasserom** -- Legge til, redigere eller fjerne klasserom, og koble hvert av dem til et B1-frivilligteam (slik at teammedlemmene ser kommende leksjoner i B1-appen) og en forelder-/elevgruppe (slik at medlemmene ser nylige leksjoner). Se [Sette opp klasserom](../classrooms/setting-up-classrooms.md).
+2. **Vise og administrere planlagte leksjoner** -- Se hvilke leksjoner som kommer for hvert klasserom, legg til nye, og rediger eller slett oppføringer. Se [Planlegge leksjoner](../classrooms/scheduling-lessons.md).
+3. **Tilpasse en leksjon** -- Klikk på **Customize** under en planlagt Lessons.church-leksjon for å fjerne eller endre rekkefølgen på seksjonene for dette klasserommet. Se [Tilpasse leksjoner](../customization/customizing-lessons.md).
+4. **Hente klasseromslenker og feeder** -- Klikk på ikonet **Subscribe to feed** for å få klasseromets offentlige side, siden for kommende leksjoner for lærere, og spillelisteadressen for digital skilting. Se [Klasseromssider, feeder og B1-grupper](../classrooms/sharing-and-feeds.md).
+5. **Administrere eksterne leverandører** -- Bruk siden **Eksterne leverandører** til å legge til tredjepartskilder for innhold som publiserer i Open Lesson Format. Se [Tredjepartsleverandører](../admin/third-party-providers.md).
+6. **Åpne administrasjonsområdet** -- Hvis du har tillatelse til å redigere innhold, vises et valg **Admin**. Administrasjonsområdet er der læreplanleverandørene administrerer programmer, studier, leksjoner og filer.
 
-## Navigasjon
+## Navigasjon {#navigation}
 
-Navigasjonen i portalen inneholder:
+Toppmenyen i portalen har **Home**, **Planer** og (for innholdsredaktører) **Admin**. Under **Planer** bytter en sekundærmeny mellom:
 
-- **Hjem** -- Gå tilbake til den offentlige hjemmesiden til Lessons.church for å bla gjennom innholdet.
-- **Planer** -- Hovedvisningen i portalen for å administrere klasserom og leksjonsplaner.
-- **Eksterne leverandører** -- Sett opp tredjepartsleverandører av leksjoner.
-- **Admin** -- Administrer programmer, studier og leksjonsinnhold (vises bare hvis du har administratorrettigheter).
+- **Planer** -- Siden for klasseromsadministrasjon som er beskrevet over.
+- **Eksterne leverandører** -- Siden **Eksterne leverandører**.
+
+Under **Admin** har sekundærmenyen **Programs**, **Year Plans** og **Add-ons**.
 
 :::info
-Valget **Admin** vises bare hvis kontoen din har fått tillatelse til å redigere innhold. De fleste ansatte i kirken vil bruke sidene **Planer** og **Eksterne leverandører** til daglig administrasjon.
+**Planer** krever tillatelse til å redigere planer for menigheten din, og **Admin** krever tillatelse til å redigere leksjoner. Begge gis i B1 Admin av kirkeadministratoren din. De fleste ansatte i kirken vil bruke sidene **Planer** og **Eksterne leverandører** til daglig administrasjon.
 :::
 
-## Komme i gang
+## Komme i gang {#getting-started}
 
-Hvis du besøker portalen for første gang og ikke har opprettet noen klasserom ennå, klikk først på **Legg til første klasserom** i klasseromspanelet. Gi klasseromet et navn (for eksempel «Barnehage» eller «3.-5. klasse») og lagre. Deretter kan du begynne å [planlegge leksjoner](../classrooms/scheduling-lessons.md).
+Hvis du besøker portalen for første gang og ikke har opprettet noen klasserom ennå, klikk først på **Add First Classroom** i boksen **Classrooms**. Gi klasseromet et navn (for eksempel «Barnehage» eller «3.-5. klasse») og lagre. Deretter kan du begynne å [planlegge leksjoner](../classrooms/scheduling-lessons.md).
 
-## Relaterte artikler
+## Relaterte artikler {#related-articles}
 
 - [Sette opp klasserom](../classrooms/setting-up-classrooms.md) -- Detaljert veiledning for å opprette og administrere klasserom
 - [Bla gjennom innhold](../browsing/index.md) -- Finn programmer og studier å planlegge

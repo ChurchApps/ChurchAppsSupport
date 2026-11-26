@@ -21,9 +21,11 @@ Les tâches vous permettent d'assigner des actions à des personnes ou à des gr
 
 ## Consulter les tâches {#viewing-tasks}
 
-Dans le menu de navigation rapide, choisissez **Service > Mon travail** (ou recherchez « Mon travail »). La liste **Tâches** affiche le titre de chaque tâche, la personne ou le groupe concerné, la personne à qui elle est assignée, la date d'ouverture et son statut. Vos cartes du [flux de travail](./workflows.md) apparaissent à côté, sous **Mes cartes**. Les personnes assignées peuvent aussi voir et traiter leurs cartes et leurs tâches ouvertes depuis l'écran **Moi** de l'application B1.
+Dans le menu de navigation rapide, choisissez **Service > Mon travail** (ou recherchez « Mon travail »). La liste **Tâches** affiche le titre et le numéro de chaque tâche (par exemple « #42 »), la personne ou le groupe concerné, la personne à qui elle est assignée, la date d'ouverture et la personne qui l'a ouverte, ainsi que son statut. Vos cartes du [flux de travail](./workflows.md) apparaissent à côté, sous **Mes cartes**. Un lien **Flux de travail** en haut de la page ouvre la liste des flux de travail. Les personnes assignées peuvent aussi voir et traiter leurs cartes et leurs tâches ouvertes depuis l'écran **Moi** de l'application B1.
 
-Utilisez les onglets au-dessus de la liste pour passer des tâches **Assignées à moi**, **Assignées à mes groupes** et **Demandées par moi**. Chaque onglet indique le nombre de tâches qu'il contient. Les tâches et **Mes cartes** sont listées de la plus récente à la plus ancienne, afin que ce qui vient d'arriver soit en haut.
+Tout membre du personnel connecté peut ouvrir **Mon travail** et voir les tâches qui lui sont assignées, à ses groupes, ou qu'il a demandées. Voir les tableaux de flux de travail des autres, modifier les cartes qui ne vous sont pas assignées et gérer les flux de travail sont des autorisations **Tâches** distinctes (voir [Flux de travail](./workflows.md#who-can-do-what)).
+
+Utilisez les onglets au-dessus de la liste pour passer des tâches **Assignées à moi**, **Assignées à mes groupes** et **Demandées par moi**. Chaque onglet indique le nombre de tâches qu'il contient. Les tâches et **Mes cartes** sont listées de la plus récente à la plus ancienne, afin que ce qui vient d'arriver soit en haut. La liste indique la date d'ouverture de chaque tâche sous une forme courte, comme « il y a 3 j » ; survolez-la pour voir la date et l'heure exactes.
 
 :::tip
 Par défaut, seules les tâches ouvertes sont affichées. Choisissez **Clôturées** au-dessus de la liste pour voir plutôt les tâches terminées.
@@ -33,7 +35,7 @@ Par défaut, seules les tâches ouvertes sont affichées. Choisissez **Clôturé
 
 1. Sur la page **Mon travail**, cliquez sur **Ajouter une tâche**. Un formulaire **Nouvelle tâche** s'ouvre.
 2. Facultativement, cliquez sur la case **Concerne** et choisissez la personne ou le groupe concerné par la tâche. Laissez-la vide pour une simple chose à faire qui ne concerne personne, comme un rappel pour vous-même.
-3. Cliquez sur la case **Assigner à**. Dans la fenêtre **Sélectionner des personnes ou un groupe**, recherchez sous l'onglet **Personne**, ou passez à l'onglet **Groupe** et recherchez un groupe, puis sélectionnez le résultat.
+3. Cliquez sur la case **Assigner à**. Dans la fenêtre **Sélectionner des personnes ou un groupe**, saisissez un nom sous l'onglet **Personne**, ou passez à l'onglet **Groupe** et saisissez le nom d'un groupe, puis sélectionnez le résultat. Les résultats apparaissent au fur et à mesure que vous tapez ; sous l'onglet **Personne**, vous pouvez aussi cliquer sur l'icône de recherche. La case **Concerne** utilise la même fenêtre.
 4. Saisissez un **titre** pour la tâche.
 5. Choisissez facultativement une **date d'échéance**.
 6. Ajoutez des **notes** avec les détails ou les instructions pour la personne assignée.
@@ -47,14 +49,24 @@ Les champs **Concerne** et **Assigner à** acceptent plusieurs personnes. Contin
 
 ## Gérer une tâche {#managing-a-task}
 
-Cliquez sur n'importe quelle tâche pour ouvrir sa page de détails. Vous pouvez alors :
+Cliquez sur n'importe quelle tâche pour ouvrir sa page de détails. Le haut de la page affiche le titre de la tâche, la date et l'heure de sa création ainsi que son auteur (par exemple « Créée le 12 nov. 2026 à 18 h 25 par Jane Smith »), et, pour une tâche clôturée, la date et l'heure de clôture. Lorsque la tâche concerne une personne, son téléphone mobile et son courriel apparaissent à côté de **Concerne** sous forme de liens cliquables pour l'appeler ou lui écrire. Seules les personnes qui peuvent voir la tâche les voient. Si vous pouvez modifier les membres d'un groupe, cliquer sur l'adresse courriel ouvre la fenêtre **Courriel** pour envoyer depuis B1 (voir [Envoyer un courriel à une personne](../people/adding-people.md#emailing-a-person)) ; sinon, elle ouvre votre propre application de courriel.
+
+De là, vous pouvez :
 
 - **Clôturer ou rouvrir la tâche** -- Cliquez sur **Clôturer la tâche** lorsque le travail est terminé, ou sur **Rouvrir la tâche** pour la rouvrir.
-- **Réassigner la tâche** -- Cliquez sur **Assigner** pour choisir une autre personne ou un autre groupe.
+- **Réassigner la tâche** -- Cliquez sur **Assigner** pour choisir une autre personne ou un autre groupe. La nouvelle personne assignée reçoit la même notification « Nouvelle assignation » qu'une nouvelle tâche (pour un groupe, chaque membre est averti). Rien n'est envoyé si vous choisissez de nouveau la personne déjà assignée.
 - **Changer la personne concernée** -- Cliquez sur **Concerne** pour choisir une autre personne ou un autre groupe, ou sélectionnez **Aucune personne ni aucun groupe** pour l'effacer.
 - **Changer la date d'échéance** -- Choisissez une date dans le champ **Échéance** ; elle est enregistrée dès que vous cliquez ailleurs. (Les tâches créées pour une [confirmation d'affectation de service](./workflows.md#serving-assignment-confirmations) affichent leur date d'échéance, mais elle ne peut pas être modifiée ici.)
 - **Ajouter des notes** -- Publiez des mises à jour ou des détails pour la personne assignée dans les notes de la tâche.
 - **Définir des rappels** -- Voir [Rappels de tâche](#task-reminders) ci-dessous.
+- **Renommer la tâche** -- Cliquez sur le crayon (**Modifier le titre**) à côté du titre, saisissez le nouveau titre et cliquez sur **Enregistrer** (ou appuyez sur **Entrée**). Cliquez sur **Annuler** (ou appuyez sur **Échap**) pour conserver l'ancien titre.
+- **Supprimer la tâche** -- Cliquez sur **Supprimer la tâche** et confirmez « Supprimer cette tâche ? Cette action est irréversible. ». Vous revenez à **Mon travail**. Pour conserver un historique à la place, clôturez la tâche.
+
+La modification du titre et la suppression sont offertes aux personnes qui ont l'autorisation de modifier toutes les cartes et tâches (la section **Tâches** des autorisations d'un rôle ; voir [Rôles et autorisations](../settings/roles-permissions.md)). Les [demandes de suppression de compte](../profile/account-deletion.md) ne peuvent pas être supprimées de cette façon.
+
+### Historique de la tâche {#task-history}
+
+Lorsqu'une tâche a été réassignée, une liste **Historique** sous les détails de la tâche consigne chaque changement avec sa date et son heure, par exemple « Réassignée de Jane Smith à Responsables des jeunes. ». Vous voyez ainsi qui a eu la tâche avant, même après plusieurs changements de mains.
 
 ## Rappels de tâche {#task-reminders}
 

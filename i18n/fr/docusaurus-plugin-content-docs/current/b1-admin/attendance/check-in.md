@@ -17,7 +17,7 @@ B1 Admin prend en charge l'enregistrement en libre-service lors des services gr�
 
 - Vos campus, horaires de services et groupes doivent être configurés dans [Configuration des présences](setup.md).
 - Vous devez avoir [des personnes dans votre base de données](../people/adding-people.md) avec des [foyers](../people/adding-people.md#managing-households) configurés afin que les familles puissent s'enregistrer ensemble.
-- Il vous faut une tablette et, en option, une imprimante d'étiquettes Brother (voir les [recommandations matérielles](#recommended-hardware) ci-dessous).
+- Il vous faut une tablette et, en option, une imprimante d'étiquettes Brother ou Zebra (voir les [recommandations matérielles](#recommended-hardware) ci-dessous).
 
 </div>
 
@@ -52,16 +52,16 @@ Si votre église compte plusieurs campus, vous devrez répéter la configuration
 - **Grand écran :** Samsung Galaxy Tab A8 10,5"
 - **Économique :** Amazon Fire HD 10
 
-**Imprimantes** — l'enregistrement fonctionne avec les imprimantes d'étiquettes Brother pour imprimer les badges :
+**Imprimantes** — l'enregistrement imprime les badges sur les imprimantes d'étiquettes Brother QL et Zebra connectées au même réseau Wi-Fi que la tablette. Modèles Brother recommandés :
 
-- **Meilleure :** Brother QL-1110NWB (prend en charge plusieurs tablettes via Bluetooth et Wi-Fi)
+- **Meilleure :** Brother QL-1110NWB (prend en charge plusieurs tablettes via Wi-Fi)
 - **Bonne :** Brother QL-810W (prend en charge plusieurs tablettes via Wi-Fi)
 - **Économique :** Brother QL-1100 (Wi-Fi uniquement)
 
 **Étiquettes :** Brother DK-1201 (1-1/7" x 3-1/2")
 
 :::warning
-Seules les imprimantes d'étiquettes Brother sont compatibles avec l'application B1 Checkin. Les imprimantes d'autres marques ne fonctionneront pas pour imprimer les badges.
+L'application B1 Checkin trouve les imprimantes uniquement par Wi-Fi ; les connexions Bluetooth et USB ne sont pas utilisées, et les marques autres que Brother QL et Zebra n'impriment pas les badges. Voir [Configuration de l'imprimante](../../b1-checkin/getting-started/printer-setup.md) pour la détection, les impressions de test et le journal de diagnostic, et [Affichage de la borne](../../b1-checkin/getting-started/kiosk-display.md) pour le logo, les couleurs, l'écran de veille et la langue affichés sur la borne.
 :::
 
 :::info
@@ -119,7 +119,7 @@ La liste **Champs d'inscription** contrôle ce que demande le formulaire d'inscr
 | Champ | Demandé pour | Inclus par défaut |
 |-------|--------------|-------------------|
 | **Titre** | Chaque membre de la famille, sous forme de liste déroulante devant le nom (M., Mme, Mlle, Mme, Dr, Prof, Rév., Pasteur) | Non |
-| **E-mail** | Contact principal uniquement | Oui (facultatif) |
+| **E-mail** | Chaque membre de la famille. Lorsqu'il est obligatoire, seul le contact principal doit le remplir. | Oui (facultatif) |
 | **Téléphone** | Chaque membre de la famille. Lorsqu'il est obligatoire, seul le contact principal doit le remplir. | Oui (facultatif) |
 | **Rôle dans le foyer** | Chaque membre de la famille après le contact principal — Conjoint, Enfant ou Autre. Le contact principal est le chef d'un nouveau foyer. Toute personne sans rôle est enregistrée comme Autre. | Oui (facultatif) |
 | **Adresse personnelle** | Une seule fois pour la famille — rue, complément d'adresse, ville, province/État et code postal. Lorsqu'elle est obligatoire, tous les champs sauf le complément d'adresse doivent être remplis. L'adresse est enregistrée pour chaque membre de la famille. | Non |
@@ -128,8 +128,11 @@ La liste **Champs d'inscription** contrôle ce que demande le formulaire d'inscr
 | **Situation matrimoniale** | Contact principal uniquement | Non |
 | **Niveau scolaire** | Chaque membre de la famille (de la maternelle à la 12e année, ou Diplômé) | Non |
 | **Commentaires** | Une seule fois, dans une zone sous les membres de la famille (jusqu'à 1 000 caractères) | Non |
+| **Photo** | Chaque membre de la famille, avec les boutons **Ajouter une photo**, **Changer la photo** et **Supprimer la photo**. Les visiteurs recadrent l'image au format 4:3. Lorsqu'elle est obligatoire, seul le contact principal doit en ajouter une. | Non |
 
-Les champs que vous désactivez ne sont jamais enregistrés, même si quelqu'un les envoie au formulaire d'une autre manière. Les commentaires sont enregistrés sous forme de note dans la fiche du contact principal (publiée comme « Inscription visiteur »), afin que vous puissiez les lire dans la section **Notes** de son profil.
+Les champs que vous désactivez ne sont jamais enregistrés, même si quelqu'un les envoie au formulaire d'une autre manière. Une photo devient la photo de profil de la nouvelle personne, afin que les bénévoles puissent reconnaître la famille sur la borne et à l'écran de sortie. Les commentaires sont enregistrés sous forme de note dans la fiche du contact principal (publiée comme « Inscription visiteur »), afin que vous puissiez les lire dans la section **Notes** de son profil.
+
+Lorsque **Commentaires** est activé, une zone **Invitation aux commentaires** apparaît sous la liste des champs. Saisissez jusqu'à 200 caractères de consigne, par exemple « Y a-t-il quelque chose que nous devrions savoir au sujet de vos enfants ? Allergies, besoins ou questions », puis cliquez sur **Enregistrer**. Les visiteurs voient ce texte dans la zone Commentaires jusqu'à ce qu'ils commencent à écrire. Laissez-la vide pour une zone vide.
 
 ### Ajouter les visiteurs à un groupe {#adding-guests-to-a-group}
 
@@ -163,7 +166,7 @@ Ajoutez le lien d'inscription à la page « Préparer votre visite » ou « Je s
 
 ### Ce qui se passe après l'inscription d'un visiteur {#what-happens-after-a-guest-signs-up}
 
-B1 cherche d'abord les personnes déjà présentes dans **Personnes**. Un membre de la famille est associé à une personne existante lorsqu'une seule personne a le même prénom et le même e-mail ou numéro de téléphone. Un enfant saisi sans e-mail ni téléphone est associé par son prénom au sein du foyer qui a été associé. Les personnes associées sont réutilisées telles quelles — l'inscription ne modifie jamais leurs coordonnées ni leur statut de membre — et toute personne nouvelle rejoint le foyer associé.
+B1 cherche d'abord les personnes déjà présentes dans **Personnes**. Un membre de la famille est associé à une personne existante lorsqu'une seule personne a le même prénom et le même e-mail ou numéro de téléphone. Un enfant saisi sans e-mail ni téléphone est associé par son prénom au sein du foyer qui a été associé. Les personnes associées sont réutilisées telles quelles — l'inscription ne modifie jamais leurs coordonnées, leur photo ni leur statut de membre — et toute personne nouvelle rejoint le foyer associé.
 
 Lorsqu'aucune correspondance n'est trouvée, l'inscription crée un nouveau foyer portant le nom de famille du contact principal, avec une fiche personne pour chaque membre de la famille. Toutes les nouvelles personnes sont ajoutées à **Personnes** avec le statut de membre **Visiteur**, le contact principal étant le chef de foyer.
 
@@ -171,6 +174,26 @@ Les personnes associées comme les nouvelles sont ajoutées au groupe choisi (si
 
 Pour assurer un suivi automatique, ajoutez un [déclencheur de flux de travail](../serving/workflows.md#triggers) tel que **Personne · Créée** avec la condition *Statut de membre est Visiteur*, ou **Groupe · Membre ajouté** pour le groupe que vous avez choisi ci-dessus.
 
+## Annonce d'enregistrement {#check-in-announcement}
+
+Vous pouvez afficher aux familles un bref message sur la borne avant qu'elles ne choisissent les personnes à enregistrer, par exemple un changement de salle, un événement spécial de la semaine ou un rappel pour étiqueter les sacs à couches.
+
+1. Dans B1 Admin, ouvrez le [menu Jump](../introduction.md#getting-around-with-the-jump-menu), développez **Mobile** et cliquez sur **B1 CheckIn**. Vous avez besoin de l'autorisation **Modifier les paramètres de l'église**.
+2. Dans la carte **Annonce d'enregistrement**, saisissez votre message dans la zone **Annonce** (jusqu'à 500 caractères).
+3. Cliquez sur **Enregistrer**.
+
+Sur la borne, chaque famille voit le message dans une fenêtre **Annonce** juste après avoir choisi son nom, avant l'écran du foyer. Elle appuie sur **OK** pour continuer. La fenêtre n'apparaît qu'une fois par famille : revenir à l'écran du foyer pour ajouter un visiteur ou changer de salle ne la fait pas réapparaître, mais la famille suivante la verra. L'annonce est un texte brut, et rien n'est enregistré lorsqu'une famille appuie sur **OK**.
+
+Pour désactiver l'annonce, effacez le contenu de la zone **Annonce** et cliquez sur **Enregistrer**. Il n'y a qu'une seule annonce pour toute l'église, et elle s'affiche sur chaque borne et à chaque service.
+
+:::tip
+Les bornes chargent l'annonce lorsqu'un service est sélectionné. Après l'avoir modifiée, choisissez à nouveau le service sur la borne (ou redémarrez l'application) pour afficher le nouveau texte.
+:::
+
+Voir [Vérifier votre foyer](../../b1-checkin/check-in/household-review.md#check-in-announcement) pour ce que voient les familles.
+
 ## Ce qui est enregistré {#what-gets-recorded}
 
 Chaque enregistrement crée une fiche de présence dans B1 Admin. Vous pouvez consulter ces fiches sur la page [Présences](tracking-attendance.md) et dans les [séances](../groups/group-members.md) de chaque groupe, exactement comme pour les présences saisies manuellement. Les données apparaissent de la même façon ; les deux méthodes alimentent les mêmes rapports.
+
+Les enregistrements effectués sur la borne consignent aussi des détails que la présence saisie manuellement n'a pas : l'heure d'enregistrement, le type d'enregistrement (Membre, Visiteur ou Bénévole), **la personne qui a enregistré la famille** et, après la prise en charge, l'heure de départ et la personne qui a récupéré l'enfant. Ces détails apparaissent dans la liste de présence de la séance et dans l'historique de présence de chaque personne. Voir [Détails de l'enregistrement](recording-attendance.md#check-in-details).

@@ -24,7 +24,7 @@ Wenn Ihre Gemeinde Spenden über Donorbox entgegennimmt, Personen und Bescheinig
 
 | Richtung | Auslöser bei Donorbox | Aktion in B1 |
 |---|---|---|
-| Donorbox → B1 | Neue oder aktualisierte Spende (sofort) | Person suchen → Spende hinzufügen |
+| Donorbox → B1 | Neue oder aktualisierte Spende (sofort) | Person suchen oder erstellen → Spende hinzufügen |
 | Donorbox → B1 | Neuer oder aktualisierter Spender | Person erstellen |
 | Donorbox → B1 | Neuer oder aktualisierter Plan (wiederkehrend) | Person suchen → Spende hinzufügen (Plan-ID als Notiz verwenden) |
 
@@ -45,7 +45,7 @@ In B1Admin: **Einstellungen → Entwickler → API-Schlüssel → Neuer API-Schl
 ### 2. Den Zap „Spende erfassen“ erstellen {#2-build-the-record-a-donation-zap}
 
 1. **Auslöser** – Donorbox: Neue Spende. Verbinden Sie ihn mit dem API-Schlüssel von Donorbox (in Donorbox: *Konto → Profil → API-Einstellungen*).
-2. **Aktion** – B1.church: Person suchen. Ordnen Sie die E-Mail-Adresse des Spenders aus dem Auslöser dem Feld *E-Mail* zu.
+2. **Aktion** – B1.church: Person suchen oder erstellen. Ordnen Sie die E-Mail-Adresse des Spenders aus dem Auslöser dem Feld *E-Mail* zu und ordnen Sie Vorname, Nachname und E-Mail des Spenders zu, für den Fall, dass er neu ist.
 3. **Aktion** – B1.church: Spende hinzufügen. Ordnen Sie zu:
    - Person → die ID aus Schritt 2
    - Betrag → der Spendenbetrag aus dem Auslöser
@@ -56,7 +56,7 @@ In B1Admin: **Einstellungen → Entwickler → API-Schlüssel → Neuer API-Schl
 
 Schalten Sie den Zap ein. Die nächste Live-Spende über Donorbox landet automatisch unter **B1Admin → Spenden**.
 
-Die Funktion *Person suchen* von B1 bricht den Zap mit dem Fehler „No person found“ ab, wenn niemand diese E-Mail-Adresse hat. Daher kann ein Filterschritt nicht darauf verzweigen. Um Erstspender zu behandeln, aktivieren Sie die Fehlerbehandlung von Zapier für den Schritt Person suchen und führen Sie im Fehlerpfad B1.church: Person erstellen (Vor-/Nachname/E-Mail zuordnen) und danach Spende hinzufügen mit der ID der neuen Person aus. Alternativ führen Sie den Zap *Neuer Spender* → *Person erstellen* aus der Tabelle oben aus, damit Spender in B1 bereits existieren, bevor ihre Gabe eingeht.
+*Person suchen oder erstellen* gleicht die vollständige E-Mail-Adresse ab und legt die Person in B1 an, wenn niemand diese E-Mail-Adresse hat. Erstspender benötigen daher keinen gesonderten Schritt. Wenn Sie unbekannte Spender lieber von Hand prüfen möchten, verwenden Sie stattdessen die Aktion *Person suchen*: Sie bricht den Zap mit dem Fehler „No person found“ ab, wenn niemand diese E-Mail-Adresse hat.
 
 ## Häufige Rezepte {#common-recipes}
 
@@ -81,7 +81,7 @@ Der Auslöser *Neue oder aktualisierte Spende* von Donorbox feuert auch bei Bear
 
 ## Fehlerbehebung {#troubleshooting}
 
-- **Fehler „No person found“** – der Spender ist noch nicht in B1 (oder hat unter einer anderen E-Mail-Adresse gegeben). Richten Sie den oben beschriebenen Fehlerpfad ein und prüfen Sie, ob der API-Schlüssel `people:write` besitzt, damit *Person erstellen* ausgeführt werden kann.
+- **Fehler „No person found“** – der Zap verwendet die Aktion *Person suchen*, und der Spender ist noch nicht in B1 (oder hat unter einer anderen E-Mail-Adresse gegeben). Stellen Sie den Schritt auf *Person suchen oder erstellen* um und prüfen Sie, ob der API-Schlüssel `people:write` besitzt, damit die Person angelegt werden kann.
 - **Der Spendenbetrag wirkt 100-mal zu groß oder zu klein** – Donorbox sendet je nach Variante der Nutzdaten teils Cent, teils Dollar. Verwenden Sie bei Bedarf einen Schritt *Formatter by Zapier — Numbers*, um durch 100 zu teilen.
 - **Doppelte Spenden aus einer einzigen Gabe** – Donorbox feuert sowohl *Neue Spende* als auch *Aktualisierte Spende*. Filtern Sie entweder auf `event_type = "donation.succeeded"` oder erstellen Sie zwei Zaps mit sich nicht überschneidenden Filtern.
 

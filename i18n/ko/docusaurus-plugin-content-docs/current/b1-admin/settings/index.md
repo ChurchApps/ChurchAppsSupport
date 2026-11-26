@@ -20,7 +20,7 @@ description: "B1 Admin의 설정을 둘러보세요. 교회 정보, 브랜딩, �
 3. **Custom Fields**(사용자 지정 필드) -- 사람에 대해 추적할 자체 필드(날짜, 숫자, 예/아니요 답변, 선택 목록)를 정의한 다음, 프로필에 값을 입력하고 그 필드로 검색합니다. 이 역시 기본 설정 페이지의 한 섹션으로 접근합니다. 자세한 내용은 [사용자 지정 필드](./custom-fields.md)를 참고하세요.
 4. **Roles**(역할) -- 직원과 자원봉사자 각자가 볼 수 있고 바꿀 수 있는 것을 제어합니다. [역할 및 권한](./roles-permissions.md)을 참고하세요.
 5. **Email Templates**(이메일 템플릿) -- 수동으로 보내거나 워크플로에서 보낼 재사용 가능한 이메일 내용을 저장합니다. 자세한 내용은 [이메일 템플릿](./email-templates.md)을 참고하세요.
-6. **Audit Log**(감사 로그)와 **Batches**(일괄 작업) -- 계정 전반에서 이루어진 변경 사항을 검토합니다([감사 로그](../reports/audit-log.md)). 일괄 가져오기와 작업을 검토하거나 되돌릴 수 있습니다(**Batches**).
+6. **Audit Log**(감사 로그)와 **Batches**(일괄 작업) -- 계정 전반에서 이루어진 변경 사항을 검토합니다([감사 로그](../reports/audit-log.md)). 30일 이내의 일괄 가져오기와 사람 일괄 작업을 검토하거나 되돌릴 수 있습니다([일괄 작업](./batches.md)).
 7. **Server Admin**(서버 관리) -- 고급 관리 도구입니다. ChurchApps 서버 관리자에게만 표시됩니다.
 
 :::info
@@ -33,9 +33,9 @@ description: "B1 Admin의 설정을 둘러보세요. 교회 정보, 브랜딩, �
 
 그 아래의 **Configuration**(구성) 목록에는 각 설정 섹션으로 가는 링크가 있습니다. **Church Information**(교회 정보), **General**(일반), **Region**(지역), **Giving**(헌금), **Texting**(문자 서비스), **File Storage**(파일 저장소), **Domains**(도메인), **Grade Promotion**(학년 진급), **Check-In**(체크인), **Volunteer Signup**(자원봉사 신청), **Giving privacy**(헌금 개인정보 보호), **Campuses**(캠퍼스), **Custom Fields**(사용자 지정 필드), **Developer**(개발자)입니다. 각 항목에는 현재 설정의 한 줄 요약이 표시되며, 아직 설정이 필요한 섹션(예: 헌금, 문자 서비스, 도메인)에는 작은 점이 표시됩니다. **Giving**은 헌금 설정을 편집할 수 있는 사람에게만 나타납니다. 휴대폰에서는 목록이 숨겨지므로, 페이지를 스크롤하여 각 섹션으로 가세요. 모든 섹션은 한 페이지에 있습니다. 목록에서 이름을 클릭하면 해당 위치로 스크롤되며, 그냥 아래로 스크롤해도 됩니다. 각 섹션에는 현재 설정이 표시되며, 변경하려면 섹션에서 **Edit**를 클릭하세요.
 
-**Developer** 섹션에는 **API Keys**(API 키), **Webhooks**(웹훅), **Connected Apps**(연결된 앱)의 세 탭이 있습니다. [API 키](../../developer/api/api-keys.md), [웹훅](../../developer/api/webhooks.md), [연결된 앱](../../developer/api/connected-apps.md)을 참고하세요.
+**Developer** 섹션에는 **API Keys**(API 키), **Webhooks**(웹훅), **Connected Apps**(연결된 앱)의 세 탭이 있습니다. 관리자용 안내는 [API 키, 웹훅 및 연결된 앱](../integrations/developer-settings.md)을 참고하고, 개발자 문서의 [API 키](../../developer/api/api-keys.md), [웹훅](../../developer/api/webhooks.md), [연결된 앱](../../developer/api/connected-apps.md)도 참고하세요.
 
-**Email Templates**, **Audit Log**, **Batches**는 별도의 페이지입니다. [점프 메뉴](../introduction.md#getting-around-with-the-jump-menu)의 **Settings** 아래에서 여세요.
+**Email Templates**, **Audit Log**, **Batches**는 별도의 페이지입니다. [점프 메뉴](../introduction.md#getting-around-with-the-jump-menu)의 **Settings** 아래에서 여세요. **View Roles and Users** 권한은 있지만 **Edit Church Settings** 권한이 없는 사람은 점프 메뉴에 여전히 **Settings**가 보이지만, 이 사람에게는 바로 **Roles**가 열리며 다른 설정 페이지는 나열되지 않습니다.
 
 **Church Information**(교회 정보) 섹션에서 시작하여 교회의 이름, 주소, 연락처 정보를 편집하세요. [교회 설정](./church-settings.md)을 참고하세요. 사용자 역할을 관리하려면 [점프 메뉴](../introduction.md#getting-around-with-the-jump-menu)를 열고 **Settings > Roles**(설정 > 역할)를 선택하세요. [역할 및 권한](./roles-permissions.md)을 참고하세요.
 
@@ -52,6 +52,9 @@ description: "B1 Admin의 설정을 둘러보세요. 교회 정보, 브랜딩, �
 - [교회 설정](./church-settings.md) -- 교회 정보와 브랜딩 구성
 - [캠퍼스](./campuses.md) -- 여러 장소를 운영하는 교회를 위한 위치 추가
 - [역할 및 권한](./roles-permissions.md) -- 사용자 역할과 접근 제어 설정
+- [이메일 템플릿](./email-templates.md) -- 재사용 가능한 이메일 및 문자 템플릿
+- [일괄 작업](./batches.md) -- 일괄 가져오기와 사람 일괄 작업을 검토하고 되돌리기
+- [감사 로그](../reports/audit-log.md) -- 누가 무엇을 언제 바꾸었는지
 - [모바일 앱 설정](./mobile-app.md) -- B1.church PWA의 탐색 탭과 앱 테마 색상 맞춤 설정
 - [푸시 알림](./mobile-app.md#push-notifications) -- 앱 사용자에게 푸시 알림 보내기 또는 예약하기
 - [데이터 보안](./data-security.md) -- 데이터가 어떻게 보호되는지 알아보기

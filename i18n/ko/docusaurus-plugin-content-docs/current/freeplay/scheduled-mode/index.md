@@ -12,7 +12,7 @@ description: "FreePlay Admin 캘린더에 따라 재생목록을 재생하도록
 </div>
 
 :::tip
-FreePlay Admin은 B1 Admin에서 쓰는 것과 같은 ChurchApps 로그인을 사용합니다. 따로 만들 계정은 없습니다.
+FreePlay Admin은 B1 Admin에서 쓰는 것과 같은 ChurchApps 로그인을 사용합니다. 따로 만들 계정은 없습니다. 로그인하는 방법과 화면을 찾아가는 방법은 [FreePlay Admin 둘러보기](./getting-around-freeplay-admin.md)를 참조하세요.
 :::
 
 ## 구성 방식
@@ -33,7 +33,7 @@ FreePlay Admin에는 사이트 상단에 나열된 네 개의 주요 페이지�
 
 캘린더 항목으로도 예배 계획을 재생할 수 있습니다. 일정을 추가할 때 **Service plans**에서 계획 유형을 고르면, 화면은 그 주에 B1 Admin에서 현재 활성화된 계획을 재생합니다. 여기에는 계획에서 직접 수정한 GO! Curriculum 수업도 포함됩니다. 화면은 계획 유형의 사역에 연결된 GO! Curriculum 로그인을 사용하며, 사역에 연결된 것이 없으면 교회의 GO! Curriculum 연결을 사용합니다.
 
-## 시작하기
+## 시작하기 {#getting-started}
 
 아래 각 단계를 마치기 전까지 **화면** 페이지에는 각 단계로 가는 링크가 있는 **Get started** 체크리스트가 표시됩니다.
 
@@ -45,11 +45,12 @@ FreePlay Admin에는 사이트 상단에 나열된 네 개의 주요 페이지�
 체크리스트를 숨기려면 **Hide**를 클릭합니다.
 
 :::tip
-**Ctrl+K**(Mac에서는 **⌘K**)를 누르거나 헤더의 검색창을 클릭하면 명령 팔레트가 열립니다. 여기서 원하는 페이지로 이동하거나 **Pair screen**, **Add playlist**, **Add schedule** 같은 작업을 시작할 수 있습니다.
+**Ctrl+K**(Mac에서는 **⌘K**), **/**를 누르거나 헤더의 검색창을 클릭하면 명령 팔레트가 열립니다. 여기서 원하는 페이지로 이동하거나 **Pair screen**, **Add playlist**, **Add schedule** 같은 작업을 시작할 수 있습니다. [FreePlay Admin 둘러보기](./getting-around-freeplay-admin.md#the-command-palette)를 참조하세요.
 :::
 
 ## 이 섹션의 내용
 
+- **[FreePlay Admin 둘러보기](./getting-around-freeplay-admin.md)** - 로그인하고, 네 개의 페이지를 찾고, 명령 팔레트를 사용합니다
 - **[화면 페어링하기](./pairing-a-screen.md)** - TV에 코드를 표시하고 FreePlay Admin에서 페어링합니다
 - **[화면 및 그룹 관리하기](./managing-screens.md)** - 상태와 다운로드를 확인하고, 화면을 그룹으로 정리합니다
 - **[제공자 연결 및 재생 목록 만들기](./building-playlists.md)** - 콘텐츠 출처를 연결하고 이미지와 동영상의 루프를 만듭니다

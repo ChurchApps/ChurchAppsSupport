@@ -22,7 +22,7 @@ Nachdem Sie eine Gruppe angelegt haben, folgt der nächste Schritt: Mitglieder h
 ## Mitglieder zu einer Gruppe hinzufügen {#adding-members-to-a-group}
 
 1. Wählen Sie im [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) **Personen > Gruppen** und klicken Sie auf die Gruppe, die Sie verwalten möchten.
-2. Klicken Sie im Bereich **Mitglieder** der Gruppenseite auf **Alle Mitglieder**. (Teams und Dienstbereiche öffnen direkt ihre Mitgliederliste.)
+2. Klicken Sie im Bereich **Mitglieder** der Gruppenseite auf **Alle Mitglieder**. (Teams und Dienstbereiche öffnen direkt ihre Mitgliederliste; sie sind Gruppen mit dem Schlagwort *team* oder *ministry*, und die Seite eines Teams zeigt außerdem **Sperrtermine**. Siehe [Dienstbereiche, Teams und Planungstypen](../serving/ministries-and-teams.md).)
 3. Geben Sie im Feld **Person hinzufügen** unter der Mitgliederliste den Namen der Person ein, die Sie hinzufügen möchten, und drücken Sie **Enter** oder klicken Sie auf das Lupensymbol. Personen, die bereits in der Gruppe sind, werden aus den Ergebnissen ausgeblendet. Um Personen über andere Angaben als den Namen zu finden, klicken Sie auf **Erweitert**.
 4. Klicken Sie in den Suchergebnissen auf den Namen der Person oder auf das Hinzufügen-Symbol daneben.
 5. Die Person erscheint nun in der Mitgliederliste der Gruppe. Ist eine E-Mail-Adresse hinterlegt, fragt ein Dialog **Einladungs-E-Mail senden?**, ob eine Einladung verschickt werden soll; klicken Sie auf **Einladung senden** oder auf **Nein danke**.
@@ -31,7 +31,9 @@ Nachdem Sie eine Gruppe angelegt haben, folgt der nächste Schritt: Mitglieder h
 Bevor Sie etwas eingeben, zeigt das Feld **Person hinzufügen** eine kurze Liste **Zuletzt verwendete Personen**, die Sie mit einem Klick hinzufügen können: zuerst die Personen, die Sie zuletzt in einer beliebigen Personensuche ausgewählt haben (im Browser gespeichert), dann die Personen, die zuletzt in B1 hinzugefügt wurden.
 :::
 
-Wenn Sie fertig sind, klicken Sie auf den Link **Zurück zu** mit dem Namen der Gruppe, um zur Gruppenseite zurückzukehren. Die Gruppenseite zeigt eine Zusammenfassung mit **Mitglieder** (mit **Alle Mitglieder**), **Sitzungen** (**Alle Sitzungen**), **Kalender** (**Alle Termine**) und **Gesundheit** (**Gesundheit ansehen**). Jeder Link öffnet die vollständige Ansicht. **Gesundheit ansehen** zeigt die Zahlen zu Mitgliedern, Beitritten, Austritten und Fluktuation der Gruppe sowie Diagramme zu Änderungen der Mitgliedschaft, Anwesenheit, Alter und Geschlecht. Sind Sie Leitung der Gruppe, zeigt die Seite außerdem **Leitungsnotizen** (siehe unten [Leitungsnotizen](#leader-notes)). Sind Formulare mit der Gruppe verknüpft, erscheint außerdem ein Bereich **Verknüpfte Formulare** (siehe unten [Verknüpfte Formulare](#linked-forms)).
+Wenn Sie fertig sind, klicken Sie auf den Link **Zurück zu** mit dem Namen der Gruppe, um zur Gruppenseite zurückzukehren. Dort zeigt der Bereich **Mitglieder** die ersten Mitglieder, die Anzahl der Mitglieder und Leitenden sowie wie viele Beitrittsanfragen offen sind. Den Rest der Seite finden Sie unter [Die Gruppenseite](./group-page.md).
+
+Die Mitgliederliste hat eine Spalte **Name** und eine Spalte **Rolle**, die für jede leitende Person ein Abzeichen **Leitung** zeigt. Hinzufügen und Entfernen von Mitgliedern sowie das Ändern der Leitenden erfordern **Gruppenmitglieder bearbeiten**; mit **Gruppenmitglieder anzeigen** (oder **Anwesenheit anzeigen** / **Anwesenheit bearbeiten**) können Sie die Liste sehen, aber nicht ändern. Namen sind nur dann Links zu Personendatensätzen, wenn Sie Personen ansehen dürfen.
 
 ### Eine Person hinzufügen, die noch nicht in B1 ist {#adding-someone-who-isnt-in-b1-yet}
 
@@ -90,8 +92,11 @@ Sie können formatierte E-Mails an alle Mitglieder einer Gruppe senden:
 3. Wählen Sie optional eine gespeicherte E-Mail unter **Vorlage laden (optional)** oder verfassen Sie eine Nachricht von Grund auf. Mit **Vorlagen verwalten** erstellen oder bearbeiten Sie Vorlagen.
 4. Geben Sie einen **Betreff** ein. Sie können Platzhalter einfügen, indem Sie auf die Feldchips klicken: **Vorname** (`{{firstName}}`), **Nachname** (`{{lastName}}`), **Anzeigename** (`{{displayName}}`), **E-Mail** (`{{email}}`), **Name der Kirche** (`{{churchName}}`) und **Gruppenname** (`{{groupName}}`), der mit dem Namen der Gruppe ausgefüllt wird.
 5. Verfassen Sie den **E-Mail-Text** im Formateditor. Dieselben Platzhalter stehen auch hier zur Verfügung. Klicken Sie auf den Reiter **Vorschau**, um die Nachricht vor dem Senden zu prüfen.
-6. Klicken Sie auf **E-Mail senden**.
-7. Eine Zusammenfassung zeigt, wie viele E-Mails erfolgreich versendet wurden und wie viele Mitglieder übersprungen wurden (keine E-Mail-Adresse hinterlegt).
+6. Optional können Sie **Kopie an mich senden** aktivieren, um dieselbe E-Mail an Ihre eigene Adresse zu erhalten. Die Zusammenfassung bestätigt „Eine Kopie wurde an Sie gesendet.“ (oder warnt, wenn sie nicht gesendet werden konnte).
+7. Klicken Sie auf **E-Mail senden**.
+8. Eine Zusammenfassung zeigt, wie viele E-Mails erfolgreich versendet wurden und wie viele Mitglieder übersprungen wurden (keine E-Mail-Adresse hinterlegt).
+
+Um stattdessen eine handverlesene Gruppe von Personen per E-Mail oder Textnachricht zu erreichen, wählen Sie sie auf der Seite Personen aus und verwenden Sie **Aktionen** → **E-Mail** oder **Text**. Siehe [Massenbearbeitung](../people/bulk-editing.md#email-selected-people).
 
 :::tip
 Erstellen Sie wiederverwendbare E-Mail-Vorlagen für regelmäßige Mitteilungen wie Wochenupdates, Veranstaltungsankündigungen oder Gebetsanliegen. Vorlagen sparen Zeit und sorgen für einheitliche Botschaften.
@@ -130,7 +135,9 @@ Weitere Details finden Sie unter [Texte mit Platzhaltern personalisieren](../set
 So laden Sie die Mitgliederliste der Gruppe als Datei herunter:
 
 1. Klicken Sie in der Mitgliederliste der Gruppe oberhalb der Liste auf **Exportieren**.
-2. Eine CSV-Datei mit den Angaben zu den Mitgliedern der Gruppe wird auf Ihren Computer heruntergeladen.
+2. Eine CSV-Datei (`groupmembers.csv`) mit den Angaben zu den Mitgliedern der Gruppe wird auf Ihren Computer heruntergeladen.
+
+Die Datei enthält eine Zeile pro Mitglied. Neben den Mitgliedschaftsangaben (die IDs der Gruppe und der Person, ob die Person **Leitung** ist und wann sie beigetreten ist) enthält jede Zeile die Felder des Personendatensatzes und die Kontaktdaten: **personName**, **personEmail**, **personHomePhone**, **personMobilePhone**, **personWorkPhone** sowie **personAddress1**, **personAddress2**, **personCity**, **personState** und **personZip**, außerdem Felder wie Mitgliedschaftsstatus, Geschlecht und Geburtsdatum.
 
 Ein CSV-Export eignet sich, um Daten in andere Werkzeuge zu importieren oder Offline-Aufzeichnungen zu führen. Weitere Exportoptionen finden Sie unter [Daten exportieren](../people/exporting-data.md).
 

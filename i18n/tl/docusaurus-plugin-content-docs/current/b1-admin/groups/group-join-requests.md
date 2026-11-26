@@ -41,12 +41,14 @@ Kapag gumagamit ng **Request** policy ang grupo, dumadaan lahat ng pagtatangkang
 2. I-click ang pangalan ng grupo
 3. Ipinapakita ng seksyong **Members** kung ilan ang nakabinbing request (halimbawa, "1 pending"). I-click ang **All members** -- lalabas ang mga nakabinbing request para sa grupong ito sa ilalim ng **Pending Requests** sa itaas ng listahan ng miyembro
 
+Maaari ding aprubahan o tanggihan ng mga lider ang mga request sa B1.church, nang hindi binubuksan ang B1 Admin: lalabas ang listahang **Join requests** sa itaas ng seksyong **Members** ng pahina ng grupo. Tingnan ang [Approving Requests as a Leader](../../b1-church/groups/join-requests.md#approving-requests-as-a-leader).
+
 ### Para sa Mga Administrator {#for-administrators}
 
 Makikita ng mga administrator na may permission sa pamamahala ng grupo ang mga nakabinbing request sa lahat ng grupo:
 
 1. Sa Jump menu, piliin ang **People > Groups**
-2. I-click ang button na **pending requests** sa header ng pahina (halimbawa, "3 pending requests"). Lumalabas lamang ito kapag may naghihintay na request.
+2. I-click ang button na **pending requests** sa header ng pahina (halimbawa, "3 pending requests"). Lumalabas lamang ito para sa mga taong may **Edit Group Members**, at kapag may naghihintay na request. Maaari mo ring diretsong puntahan ang **/groups/pending**.
 3. Inililista ng pahinang **Pending Join Requests** ang bawat nakabinbing request sa buong simbahan, kasama ang grupong hiniling sumali ng bawat tao sa tabi ng kanyang pangalan. I-click ang **Groups** sa itaas ng pahina para bumalik. Kapag walang naghihintay, ipinapakita ng pahina ang **No pending requests.**
 
 ## Pagrepaso ng Join Request {#reviewing-a-join-request}

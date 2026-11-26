@@ -67,10 +67,28 @@ A barra lateral lista, de cima para baixo:
 - **Plano de hoje** -- Aparece quando a TV está pareada a um plano. Veja [Modo de plano](../plan-mode/index.md)
 - **Avisos** -- Aparece depois que você escolhe uma pasta de avisos. Veja [Avisos](../content-providers/announcements.md)
 - **Navegar** -- Cada provedor de conteúdo conectado que você pode navegar. Veja [Navegando e baixando conteúdo](../content-providers/browsing-content.md)
-- **Configurações** -- Na parte inferior da barra lateral. Abre **Parear com um calendário** (pareie esta TV a um calendário ou plano — veja [Escolhendo um modo de pareamento](./pairing-modes.md)), **Downloads** (reproduza ou exclua o conteúdo salvo neste dispositivo) e **Provedores** (conecte provedores de conteúdo e escolha a pasta de avisos)
+- **Configurações** -- Na parte inferior da barra lateral. Veja [A tela de Configurações](#the-settings-screen) abaixo
+
+Somente os itens que se aplicam a esta TV são exibidos. Uma TV sem plano, sem pasta de avisos e sem provedores conectados mostra apenas o logotipo e **Configurações**. Um provedor cuja chave **Mostrar na biblioteca** esteja desativada nas suas [Configurações do provedor](../content-providers/connecting-providers.md#provider-settings) fica de fora da lista **Navegar**.
+
+## A tela de Configurações {#the-settings-screen}
+
+Selecione **Configurações** na parte inferior da barra lateral para abri-la. Ela tem três linhas:
+
+- **Parear com um calendário** -- *Reproduz o que está agendado para esta tela em freeplay.church, sem que ninguém aperte Iniciar.* O lado direito da linha mostra **Não pareado** até que a TV seja pareada a um calendário, e depois mostra o nome do grupo de telas que ela segue. Selecione-a para mostrar um código de pareamento ou, depois de pareada, para voltar à programação, desfazer o pareamento ou parear com outro calendário. Veja [Escolhendo um modo de pareamento](./pairing-modes.md)
+- **Downloads** -- *Reproduza ou exclua o conteúdo salvo neste dispositivo.* Veja [Downloads e armazenamento](./downloads-and-storage.md)
+- **Provedores** -- *Conecte provedores de conteúdo e escolha a pasta de avisos.* Abre a tela **Provedores de conteúdo**. Veja [Conectando a provedores](../content-providers/connecting-providers.md)
+
+Pressione **Voltar** na tela de Configurações para abrir a barra lateral.
+
+:::info
+A tela **Provedores de conteúdo** mostra a versão do FreePlay no canto superior direito, por exemplo **v1.5.1**. Tenha-a à mão quando entrar em contato com o suporte. Veja [Solução de problemas no FreePlay](./troubleshooting.md#finding-your-freeplay-version).
+:::
 
 ## O que vem a seguir
 
 - **[Escolhendo um modo de pareamento](./pairing-modes.md)** - Conheça as diferentes formas de conectar a sua TV
 - **[Modo agendado](../scheduled-mode/index.md)** - Coloque as suas TVs em um calendário com o FreePlay Admin
 - **[Provedores de conteúdo](../content-providers/index.md)** - Conecte-se ao Lessons.church, ao Bible Project e a outros
+- **[Downloads e armazenamento](./downloads-and-storage.md)** - Gerencie o que fica salvo na TV e como o FreePlay libera espaço
+- **[Solução de problemas no FreePlay](./troubleshooting.md)** - O que as mensagens na TV significam e como resolvê-las

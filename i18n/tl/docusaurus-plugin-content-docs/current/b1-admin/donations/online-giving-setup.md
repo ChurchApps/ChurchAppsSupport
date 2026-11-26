@@ -69,11 +69,25 @@ Maaaring lagyan ng check ng mga donor sa pampublikong giving page ang **Give ano
 
 Kapag nabigo ang isang recurring gift sa Stripe (halimbawa, dahil expired o tinanggihan ang card), lalabas ang nabigong singil sa ilalim ng **Donations > Failed Gifts** kasama ang donor, halaga, petsa, at dahilan na ibinigay ng gateway. I-click ang **Retry** para subukang singilin muli kapag na-update na ng donor ang kanyang paraan ng pagbabayad.
 
-Nagpapadala rin ang B1 ng email sa donor kapag nabigo ang singil, at muli pagkalipas ng tatlo at pitong araw kung hindi pa ito nakakalusot, kasama ang link para i-update ang kanyang paraan ng pagbabayad sa B1.church.
+Nagpapadala rin ang B1 ng email sa donor kapag nabigo ang singil, at muli pagkalipas ng tatlo at pitong araw kung hindi pa ito nakakalusot, kasama ang link para i-update ang kanyang paraan ng pagbabayad sa B1.church. Tingnan ang [Failed Recurring Gifts](failed-gifts.md) para sa pahina, mga email, at ang panel na **Failed events** sa pahina ng Batches.
 
 :::info
 Kung na-set up ng iyong simbahan ang Stripe bago pa umiral ang feature na ito, buksan ang **Settings** > **Giving**, i-click ang edit, at i-click ang **Save** nang isang beses. Magre-refresh nito ang Stripe webhook para maiulat sa B1 ang mga nabigong singil.
 :::
+
+## Lost Card Disputes (Stripe)
+
+Kung kinuwestiyon ng donor ang handog na card sa kanilang bangko at iniulat ng Stripe na **natalo** ng simbahan ang dispute, mamarkahan ng B1 ang handog bilang **Refunded**, gaya ng refund. Mawawala na ito sa giving statements, kabuuan, at mga ulat. Ang mga dispute na napanalunan ng simbahan, o nagsara sa ibang paraan, ay hindi nagbabago sa handog.
+
+:::info
+Kung na-set up ng iyong simbahan ang Stripe bago ang Nobyembre 2026, buksan ang **Settings** > **Giving**, i-click ang edit, at i-click ang **Save** nang isang beses. Magre-refresh nito ang Stripe webhook para maipaalam sa B1 kapag nagsara ang isang dispute.
+:::
+
+## Mga Payment Method na Ginagamit ng Recurring Gift
+
+Hindi mabubura ang naka-save na card o bank account habang may aktibong recurring gift ng donor na sinisingil dito. Kapag sinubukan, lalabas ang: "This payment method is used by a recurring gift. Move the gift to another payment method, then delete this one." Nalalapat ito sa staff na namamahala ng payment method ng donor pati sa mga miyembro. I-edit muna ang recurring gift para gumamit ng ibang method, o kanselahin ito, bago burahin ang lumang method.
+
+Gumagana ang pagsusuring ito para sa Stripe, Kingdom Funding, at Paystack. Para sa PayPal, hindi matingnan ng B1 kung aling method ang ginagamit ng recurring gift, kaya itutuloy pa rin ang pagbura gaya ng dati.
 
 ## Pagdaragdag ng Donation Page sa Iyong B1.church Site {#adding-a-donation-page-to-your-b1church-site}
 
@@ -92,7 +106,9 @@ Para mahanap ang iyong giving URL, pumunta sa **B1 Admin** at i-click ang **Sett
 
 `https://yoursubdomain.b1.church/donate`
 
-Ibahagi ang link na ito sa iyong website, sa mga email, o sa iyong bulletin para malaman ng mga miyembro kung saan sila maaaring magbigay online.
+Ibahagi ang link na ito sa iyong website, sa mga email, o sa iyong bulletin para malaman ng mga miyembro kung saan sila maaaring magbigay online. Para mailagay ang mismong giving form sa isang website na hindi naka-host sa B1, tingnan ang [Embedding B1 on Your Own Website](../website/embedding.md).
+
+Maaari mo ring i-click ang **Giving Page Link** sa itaas ng **Donations > Funds** para kopyahin ang link na ito o i-download ito bilang QR code (**Download PNG**).
 
 ### Mga Link na May Nakatakdang Fund at Halaga {#links-with-a-preset-fund-and-amount}
 
@@ -102,13 +118,38 @@ Para dalhin ang mga donor nang direkta sa partikular na fund, pumunta sa **Donat
 
 Gumagana rin ang parehong parameter sa **Donate Link** element ng website builder.
 
+### Mga Link na Nagsisimula sa Recurring Gift {#links-that-start-on-a-recurring-gift}
+
+Parehong may checkbox na **Start as a recurring gift** ang dialog ng **Giving Link** at **Giving Page Link**. Kapag nilagyan mo ito ng check, magdaragdag ang link (at ang QR code nito) ng `recurring=1`, halimbawa:
+
+`https://yoursubdomain.b1.church/donate?fundId=FUND_ID&amount=25&recurring=1`
+
+Ang donation form ay magbubukas na nakapili ang **Recurring** sa halip na one-time. Makikita pa rin ng mga donor ang parehong opsyon at maaari silang lumipat sa one-time na handog bago sila magbigay. Gamitin ito para sa button na "Give monthly" o QR code sa pledge card.
+
+:::info
+Ang mga miyembrong naka-sign in na ay ipinapadala mula sa `/donate` papunta sa sarili nilang **Giving** page. Dala-dala pa rin ang fund, halaga, at pagpili ng recurring mula sa link, at bukas na ang donation form para pun-an.
+:::
+
+Kung may **Description** ang isang fund (itinakda sa pahina ng [Funds](funds.md#fund-descriptions-on-the-giving-form)), lalabas ito sa ilalim ng fund kapag binuksan ng donor ang link ng fund na iyon.
+
 ## Mga Notification ng Donasyon {#donation-notifications}
 
 Nagpapadala ang Stripe ng email notification sa tuwing may natatanggap na donasyon. Para palitan ang email address para sa notification, pumunta sa Stripe dashboard, i-click ang iyong profile sa kanang itaas, piliin ang **Profile**, at i-update ang iyong email address.
 
+## Mga Email sa Donor {#donor-emails}
+
+Nagpapadala ang B1 ng sarili nitong mga email sa donor, mula sa pangalan ng simbahan mo at may **Light Background Logo** mo sa itaas, kaya hindi mo kailangan ng hiwalay na proseso ng resibo para sa online na handog:
+
+- **Thank You For Donating** -- ipinapadala sa email address na nasa handog sa sandaling magtagumpay ang isang beses na handog o mai-set up ang recurring gift. Inililista nito ang bawat **Fund** at **Amount**; kapag sinagot ng donor ang processing fee, nagdaragdag ito ng linyang **Transaction Fee** at ang **Total**. Para sa recurring gift, ipinapakita rin nito ang **Interval** at petsa ng simula, at may link na "Modify your subscription here!" papunta sa Giving page ng donor sa B1.church. Kasama ang mga anonymous na donor, dahil naglalagay pa rin sila ng email.
+- **Your Recurring Donation Needs Attention** at **Your Recurring Donation Was Canceled** -- ipinapadala kapag nabigo ang recurring charge at kung tuluyang kanselahin ng Stripe ang schedule. Tingnan ang [Failed Recurring Gifts](failed-gifts.md#what-the-donor-receives).
+
+Ang mga handog na manu-manong itinala mo sa batch ay hindi nagpapadala ng email; mag-print ng [resibo](recording-donations.md#printing-a-receipt-for-one-gift) para sa mga iyon kung gusto ng donor. Para magpasalamat sa mga donor gamit ang sarili mong mga salita, gumamit ng [workflow](../serving/workflows.md#triggers) na **Donation · Created** na may email template.
+
 ## Mga Opsyon sa Processing Fee {#processing-fee-options}
 
-Maaari mong payagan ang mga donor na opsyonal na sagutin ang processing fee para makuha ng iyong simbahan ang buong halaga ng donasyon. Sa **Settings > Giving**, i-click ang edit at i-on ang **Transaction Fee** switch sa tabi ng iyong mga key. Nasa ilalim ng **Fees & statements** ang mga rate na ginagamit sa pagkuwenta ng bayarin: **Flat Rate** at **Transaction Fee** para sa card, at para sa Stripe bank (ACH) na handog, isang porsyento at **Hard limit**. Nagsisimula ang mga ito sa karaniwang rate ng iyong provider; palitan ang mga ito kung iba ang napagkasunduan mong rate, pagkatapos i-click ang **Save**.
+Palaging may checkbox ang mga donor sa giving form na nag-aalok na sagutin ang processing fee para makuha ng iyong simbahan ang buong halaga: "I'll generously add ... to cover the transaction fees so you can keep 100% of my donation." Para gawing *kinakailangan* ang pagsagot sa fee sa halip na opsyonal, pumunta sa **Settings > Giving**, i-click ang edit, at i-on ang **Transaction Fee** switch sa tabi ng iyong mga key (nakasaad sa help text nito ang "Automatically forces users to cover the transaction fees"). Ipapakita ng form ang "Transaction fees of ... are applied." at palaging idadagdag ang fee sa kabuuan.
+
+Nasa ilalim ng **Fees & statements** ang mga rate na ginagamit sa pagkuwenta ng bayarin: **Flat Rate [ Credit Card ]** at **Transaction Fee [ Credit Card ]** para sa card, at para sa Stripe bank (ACH) na handog sa US dollars, **Flat Rate [ ACH ]** (isang porsyento) at **Hard limit [ ACH ]**. Nagsisimula ang mga ito sa karaniwang rate ng iyong provider; palitan ang mga ito kung iba ang napagkasunduan mong rate, pagkatapos i-click ang **Save**. Inilalarawan ang bawat field sa [Giving Settings Reference](giving-settings.md#processing-fee-rates).
 
 :::tip
 Pagkatapos ng setup, gumawa ng maliit na test donation para makumpirmang gumagana ang lahat bago ianunsyo ang online giving sa iyong kongregasyon.
@@ -155,6 +196,7 @@ Kinukumpleto ng mga donor ang bayad sa isang ligtas na Paystack window at maaari
 
 ## Mga Susunod na Hakbang {#next-steps}
 
+- Hanapin ang anumang field sa **Settings > Giving** sa [Giving Settings Reference](giving-settings.md)
 - Gamitin ang [Stripe Import](stripe-import.md) para hilahin ang mga online na transaksyon papunta sa B1 Admin kung hindi awtomatikong nagsi-sync ang mga ito
 - Tingnan ang iyong [Donation Reports](donation-reports.md) para i-verify na lumalabas nang tama ang mga online na donasyon
 - Gumawa ng [Giving Statements](giving-statements.md) na kasama ang parehong online at offline na donasyon

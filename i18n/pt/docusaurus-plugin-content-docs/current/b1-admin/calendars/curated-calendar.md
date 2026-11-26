@@ -31,8 +31,8 @@ Um calendário curado reúne eventos de vários grupos em uma única visão de c
 
 1. Clique no nome do seu novo calendário (ou em **Gerenciar Eventos** na linha dele) para abri-lo.
 2. Clique em **Adicionar Grupo** acima do calendário. Os grupos que você adicionar aparecem na lista **Grupos no Calendário**, do lado esquerdo da página.
-3. Escolha um grupo em **Selecione um Grupo**. Todos os grupos da sua igreja são listados, inclusive os grupos dos quais você não é membro.
-4. Escolha **Adicionar todos os eventos do grupo** ou **Adicionar eventos específicos** e clique nos eventos desejados.
+3. Escolha um grupo em **Selecione um Grupo**. Todos os grupos regulares da sua igreja são listados, inclusive os grupos dos quais você não é membro (as equipes de culto não aparecem).
+4. Escolha **Adicionar todos os eventos do grupo** ou **Adicionar eventos específicos** e clique nos eventos desejados. Somente os eventos públicos do grupo podem ser escolhidos um a um.
 5. Clique em **Salvar**.
 6. Repita o processo para adicionar quantos grupos quiser.
 
@@ -49,9 +49,13 @@ Adicione todos os seus grupos ministeriais ativos para criar um calendário comp
 Depois que o seu calendário curado estiver configurado, você pode compartilhá-lo de várias formas:
 
 - **Incorporar no seu site** -- Adicione um elemento **Calendário** a uma página para mostrar o calendário como uma grade mensal ou como blocos de próximos eventos, opcionalmente limitados a eventos com uma tag. Cada evento leva à sua própria página no seu site. Veja [Usando o elemento Calendário](../website/page-editor.md#using-the-calendar-element).
-- **Assinar via ICS** -- Clique em **Assinar** acima do calendário e escolha **Copiar link ICS**. Sua congregação pode colar esse link no Google Calendar, no Apple Calendar, no Outlook ou em qualquer outro aplicativo de calendário para se manter sincronizada.
-- **Baixar o arquivo ICS** -- Clique em **Assinar** e escolha **Baixar arquivo ICS** para importar o calendário em um aplicativo de calendário.
-- **Imprimir** -- Clique em **Imprimir** na página do calendário para obter uma visão para impressão.
+- **Incorporar em um site fora do B1** -- Clique em **Código de incorporação** na página do calendário para obter um código que você pode colar em um site hospedado em outro lugar (veja [Incorporando o B1 no seu próprio site](../website/embedding.md)).
+- **Assinar via ICS** -- Clique em **Assinar** acima do calendário e escolha **Copiar link ICS** ("Copiado para a área de transferência" confirma a ação). Sua congregação pode colar esse link no Google Calendar, no Apple Calendar, no Outlook ou em qualquer outro aplicativo de calendário para se manter sincronizada. O link não exige login, então você pode publicá-lo no seu site ou em um boletim; o aplicativo de calendário o atualiza na própria programação, geralmente a cada poucas horas. O feed inclui todos os eventos públicos do calendário, com os eventos do grupo adicionados por inteiro e também os que você escolheu individualmente, e os eventos recorrentes mantêm suas regras e datas ignoradas.
+- **Baixar o arquivo ICS** -- Clique em **Assinar** e escolha **Baixar arquivo ICS** para salvar um instantâneo único, `calendar.ics`, que pode ser importado em um aplicativo de calendário. Ao contrário do link, um arquivo baixado não é atualizado.
+- **Imprimir** -- Clique em **Imprimir** na página do calendário para obter um mês pronto para impressão, com o logotipo e o nome da sua igreja no topo. Veja [A Página de Detalhes do Calendário](./creating-calendars.md#the-calendar-detail-page).
+- **Compartilhar um evento** -- Clique em um evento e escolha **Compartilhar** para obter o link e o QR code próprios dele. Veja [Compartilhando o Link de um Evento](./creating-calendars.md#sharing-an-event-link). Cada página pública de evento também oferece um download *Adicionar ao meu calendário* somente daquele evento.
+
+O [calendário próprio de um grupo](../groups/group-calendar.md#subscribing-to-the-calendar) tem um link de assinatura próprio, então um grupo pequeno pode assinar apenas os eventos dele.
 
 :::info
 Quando os líderes de grupo adicionam novos eventos aos seus [grupos](../groups/creating-groups.md), esses eventos aparecem automaticamente no seu calendário curado. Você não precisa atualizar manualmente o calendário curado cada vez que um novo evento for adicionado.

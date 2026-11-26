@@ -104,6 +104,16 @@ Lagre et hvilket som helst egendefinert felt-søk som en [liste](../people/lists
 
 For å se verdiene til et felt for alle samtidig, legg det til som kolonne på siden **Personer**. Sett **Vis som** til **Tabell**, klikk på ikonet **Velg kolonner** i sidehodet, bytt til fanen **Egendefinert** og kryss av for feltet. Hver persons verdi vises i sin egen kolonne ved siden av de innebygde. Se [Vise egendefinerte felt som kolonner](../people/searching-people.md#showing-custom-fields-as-columns).
 
+## Eksportere egendefinerte felt {#exporting-custom-fields}
+
+Knappen **Export** på siden **Personer** inkluderer dine egendefinerte felt. Filen `people.csv` får én kolonne for hvert felt, plassert etter standardkolonnene og med feltets navn som overskrift. Datoer skrives som kort dato, ja/nei-svar som *Yes* eller *No*, og svar på flervalg som alternativets etikett. Se [Eksport fra siden Personer](../people/exporting-data.md#exporting-from-the-people-page).
+
+## Sette et egendefinert felt fra en arbeidsflyt {#setting-a-custom-field-from-a-workflow}
+
+Et [arbeidsflyttrinn](../serving/workflows.md) kan fylle inn et egendefinert felt for deg. Legg til en handling **Set Field** i trinnet, velg feltet under **Custom fields**, og velg verdien. Verdiboksen samsvarer med feltets type, slik at et ja/nei-felt tilbyr **Yes** og **No**, og et flervalgsfelt tilbyr alternativene sine. Se [Sette et felt](../serving/workflows.md#setting-a-field).
+
+Hvis du sletter et egendefinert felt som en handling **Set Field** bruker, slutter handlingen å sette noe. Trinneditoren markerer den med *This custom field no longer exists, so nothing will be set. Pick another field.*
+
 ## Hva som skjer ved sammenslåing {#what-happens-on-merge}
 
 Når du [slår sammen to personregistreringer](../people/adding-people.md), overføres verdier for egendefinerte felt automatisk. Personen du beholder, beholder sine egne verdier; for ethvert felt der bare den fjernede personen hadde en verdi, kopieres den verdien over, slik at ingenting går tapt.

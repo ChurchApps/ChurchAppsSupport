@@ -215,12 +215,12 @@ API-et støtter OAuth 2.0 for tredjepartsintegrasjoner. To granttyper er tilgjen
 2. **Bytt kode mot token:** `POST /membership/oauth/token` (Offentlig)
    - Body: `{ "grant_type": "authorization_code", "code": "...", "client_id": "...", "client_secret": "...", "redirect_uri": "...", "code_verifier": "..." }`
    - Send `code_verifier` når autoriseringssteget brukte en `code_challenge`; offentlige klienter utelater `client_secret`. JSON- og skjemakodede body-formater godtas
-   - Returnerer: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 43200, "refresh_token": "...", "scope": "..." }`
+   - Returnerer: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 604800, "refresh_token": "...", "scope": "..." }`
 
 3. **Forny token:** `POST /membership/oauth/token` (Offentlig)
    - Body: `{ "grant_type": "refresh_token", "refresh_token": "...", "client_id": "...", "client_secret": "..." }`
 
-Tilgangstokener utløper etter **12 timer**.
+Tilgangstokener utløper etter **7 dager** som standard (`expires_in` er `604800` sekunder). Et selvdrevet API kan endre dette med miljøvariabelen `OAUTH_ACCESS_TOKEN_SECONDS`. Oppdateringstokener utløper etter **90 dager**. Se [Tilkoblede apper](../connected-apps.md#refresh-token) for hvordan oppdateringstokener roteres.
 
 ### Enhetskodeflyt (RFC 8628)
 

@@ -36,7 +36,7 @@ Suivez le guide [Configuration initiale du site web](../website/initial-setup.md
 3. Cliquez sur **Modifier le contenu**, ajoutez une **Section**, puis ajoutez votre bannière, votre message de bienvenue, le nom de votre église et votre slogan, ainsi que les autres renseignements clés
 
 :::tip
-Vous partez de zéro ? Un [modèle de site](../website/managing-pages.md#starting-from-a-site-template) crée un ensemble de pages prêtes à l'emploi (accueil, à propos, se connecter, donner et autres) avec les liens de navigation déjà configurés -- remplacez simplement le contenu de remplacement par le vôtre.
+Vous partez de zéro ? Un [modèle de site](../website/site-templates.md) crée un ensemble de pages prêtes à l'emploi (accueil, à propos, se connecter, donner et autres) avec les liens de navigation déjà configurés -- remplacez simplement le contenu de remplacement par le vôtre, ou laissez le générateur de pages IA rédiger une page à partir d'une courte description.
 :::
 
 ## Étape 2 : Configurer l'apparence {#step-2-configure-appearance}

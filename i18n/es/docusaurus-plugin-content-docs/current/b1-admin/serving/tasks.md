@@ -21,9 +21,11 @@ Las tareas le permiten asignar acciones a personas o grupos de su iglesia. Ya se
 
 ## Ver tareas {#viewing-tasks}
 
-En el menú Salto, elija **Servicio > Mi trabajo** (o busque "Mi trabajo"). La lista **Tareas** muestra el título de cada tarea, con quién está asociada, a quién está asignada, cuándo se abrió y su estado. Sus tarjetas de [flujo de trabajo](./workflows.md) aparecen junto a ella, en **Mis tarjetas**. Los responsables también pueden ver y trabajar sus tarjetas y tareas abiertas desde la pantalla **Yo** en la aplicación B1.
+En el menú Salto, elija **Servicio > Mi trabajo** (o busque "Mi trabajo"). La lista **Tareas** muestra el título y el número de cada tarea (por ejemplo, "#42"), con quién está asociada, a quién está asignada, cuándo se abrió y por quién, y su estado. Sus tarjetas de [flujo de trabajo](./workflows.md) aparecen junto a ella, en **Mis tarjetas**. Un enlace **Flujos de trabajo** en la parte superior de la página abre la lista de flujos de trabajo. Los responsables también pueden ver y trabajar sus tarjetas y tareas abiertas desde la pantalla **Yo** en la aplicación B1.
 
-Use las pestañas encima de la lista para cambiar entre las tareas **Asignadas a mí**, **Asignadas a mis grupos** y **Solicitadas por mí**. Cada pestaña muestra cuántas tareas contiene. Las tareas y **Mis tarjetas** aparecen de la más reciente a la más antigua, así que lo que acaba de llegar está arriba.
+Cualquier miembro del personal que haya iniciado sesión puede abrir **Mi trabajo** y ver las tareas asignadas a él, a sus grupos o las que solicitó. Ver los tableros de flujo de trabajo de otras personas, editar tarjetas que no le están asignadas y administrar flujos de trabajo son permisos independientes de **Tareas** (consulte [Flujos de trabajo](./workflows.md#who-can-do-what)).
+
+Use las pestañas encima de la lista para cambiar entre las tareas **Asignadas a mí**, **Asignadas a mis grupos** y **Solicitadas por mí**. Cada pestaña muestra cuántas tareas contiene. Las tareas y **Mis tarjetas** aparecen de la más reciente a la más antigua, así que lo que acaba de llegar está arriba. La lista muestra cuándo se abrió cada tarea en formato corto, como "hace 3 d"; pase el cursor sobre ella para ver la fecha y hora exactas.
 
 :::tip
 De forma predeterminada, solo se muestran las tareas abiertas. Elija **Cerradas** encima de la lista para ver las tareas completadas.
@@ -33,7 +35,7 @@ De forma predeterminada, solo se muestran las tareas abiertas. Elija **Cerradas*
 
 1. En la página **Mi trabajo**, haga clic en **Agregar tarea**. Se abre un formulario **Nueva tarea**.
 2. Opcionalmente, haga clic en el cuadro **Asociar con** y elija la persona o el grupo al que se refiere la tarea. Déjelo en blanco para un pendiente general que no se refiere a nadie, como un recordatorio para usted mismo.
-3. Haga clic en el cuadro **Asignar a**. En la ventana **Seleccione personas o un grupo**, busque en la pestaña **Persona**, o cambie a la pestaña **Grupo** y busque un grupo, y luego seleccione el resultado.
+3. Haga clic en el cuadro **Asignar a**. En la ventana **Seleccione personas o un grupo**, escriba un nombre en la pestaña **Persona**, o cambie a la pestaña **Grupo** y escriba el nombre de un grupo, y luego seleccione el resultado. Los resultados aparecen mientras escribe; en la pestaña **Persona** también puede hacer clic en el botón de búsqueda. El cuadro **Asociar con** usa la misma ventana.
 4. Escriba un **Título** para la tarea.
 5. Opcionalmente, elija una **Fecha límite**.
 6. Agregue **Notas** con cualquier detalle o instrucción para la persona asignada.
@@ -47,14 +49,24 @@ Tanto **Asociar con** como **Asignar a** admiten varias personas. Siga eligiendo
 
 ## Administrar una tarea {#managing-a-task}
 
-Haga clic en cualquier tarea para abrir su página de detalle. Desde aquí puede:
+Haga clic en cualquier tarea para abrir su página de detalle. En la parte superior de la página se muestran el título de la tarea, cuándo se creó y por quién (por ejemplo, "Created Nov 12, 2026 6:25 PM by Jane Smith") y, en una tarea cerrada, la fecha y hora en que se cerró. Cuando la tarea se refiere a una persona, su teléfono móvil y su correo electrónico aparecen junto a **Asociada** como enlaces en los que puede hacer clic para llamarla o escribirle. Solo las personas que pueden ver la tarea los ven. Si puede editar miembros de grupos, al hacer clic en el correo electrónico se abre la ventana **Correo** para enviar desde B1 (consulte [Enviar correo a una persona](../people/adding-people.md#emailing-a-person)); de lo contrario, se abre su propia app de correo.
+
+Desde aquí puede:
 
 - **Cerrar o reabrir la tarea** -- Haga clic en **Cerrar tarea** cuando el trabajo esté terminado, o en **Reabrir tarea** para volver a abrirla.
-- **Reasignar la tarea** -- Haga clic en **Asignar** para elegir otra persona o grupo.
+- **Reasignar la tarea** -- Haga clic en **Asignar** para elegir otra persona o grupo. La nueva persona asignada recibe la misma notificación "New Assignment" que envía una tarea nueva (en el caso de un grupo, se notifica a cada miembro del grupo). No se envía nada si vuelve a elegir a la persona asignada actual.
 - **Cambiar a quién se refiere** -- Haga clic en **Asociar** para elegir otra persona o grupo, o elija **Ninguna persona ni grupo** para quitarla.
 - **Cambiar la fecha límite** -- Elija una fecha en el campo **Vence**; se guarda al hacer clic fuera. (Las tareas creadas para una [confirmación de asignación de servicio](./workflows.md#serving-assignment-confirmations) muestran su fecha límite, pero no pueden cambiarse aquí).
 - **Agregar notas** -- Publique actualizaciones o detalles para la persona asignada en las notas de la tarea.
 - **Configurar recordatorios** -- Consulte [Recordatorios de tareas](#task-reminders) más abajo.
+- **Cambiar el nombre de la tarea** -- Haga clic en el lápiz (**Editar título**) junto al título, escriba el nuevo título y haga clic en **Guardar** (o presione **Enter**). Haga clic en **Cancelar** (o presione **Esc**) para conservar el título anterior.
+- **Eliminar la tarea** -- Haga clic en **Eliminar tarea** y confirme "¿Eliminar esta tarea? Esta acción no se puede deshacer." Volverá a **Mi trabajo**. Para conservar un registro, cierre la tarea en su lugar.
+
+Cambiar el nombre y eliminar están disponibles para las personas con permiso para editar todas las tarjetas y tareas (la sección **Tareas** de los permisos de un rol; consulte [Roles y permisos](../settings/roles-permissions.md)). Las [solicitudes de eliminación de cuenta](../profile/account-deletion.md) no pueden eliminarse de esta forma.
+
+### Historial de la tarea {#task-history}
+
+Cuando una tarea se reasigna, una lista **Historial** debajo de los detalles de la tarea registra cada cambio con su fecha y hora, por ejemplo, "Reassigned from Jane Smith to Youth Leaders." Así puede ver quién tuvo la tarea antes, aunque haya cambiado de manos varias veces.
 
 ## Recordatorios de tareas {#task-reminders}
 

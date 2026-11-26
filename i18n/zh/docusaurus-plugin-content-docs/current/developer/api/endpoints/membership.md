@@ -13,7 +13,7 @@ Membership 模块负责管理人员、教会、小组、家庭、角色、权限
 
 **基础路径：** `/membership`
 
-## 人员
+## 人员 {#people}
 
 基础路径：`/membership/people`
 
@@ -249,6 +249,8 @@ Authorization: Bearer <token>
 | GET | `/sort/:id/down` | JWT | — | 将问题在排序中下移 |
 | POST | `/` | JWT | 表单访问权限 | 创建或更新问题（自动分配排序） |
 | DELETE | `/:id?formId=` | JWT | 表单访问权限 | 删除问题 |
+
+问题的可选 `showIf`（`{ questionId, value }`，或 `null`）使其成为有条件显示的问题：仅当问题 `questionId` 已被回答时，或当设置了 `value` 时，仅当其回答为该值时（对于复选框触发项，即 `value` 包含在所勾选的选项中），表单才会显示该问题。`@churchapps/apphelper` 中的表单渲染器（`QuestionVisibility`）会隐藏未满足条件的问题，在必填回答和付款检查中跳过它们，并从提交内容中删除其回答。指向已删除问题的条件会被忽略。
 
 ## 答案
 

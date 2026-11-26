@@ -267,7 +267,7 @@ Gestisce i metodi di pagamento memorizzati (carte, conti bancari) tramite le API
 | POST | `/addbankaccount` | JWT | Donations.Edit oppure il proprio personId | Aggiunge un conto bancario tramite token (obsoleto; usa `ach-setup-intent`). Corpo: `{ id, personId, customerId, email, name }` |
 | POST | `/updatebank` | JWT | Donations.Edit oppure il proprio personId | Aggiorna i dettagli del conto bancario. Corpo: `{ paymentMethodId, personId, bankData, customerId }` |
 | POST | `/verifybank` | JWT | Donations.Edit oppure il proprio cliente | Verifica un conto bancario con micro-depositi. Corpo: `{ paymentMethodId, customerId, amountData }` |
-| DELETE | `/:id/:customerid` | JWT | Donations.Edit oppure il proprio cliente | Elimina un metodo di pagamento (carta o conto bancario) |
+| DELETE | `/:id/:customerid` | JWT | Donations.Edit oppure il proprio cliente | Elimina un metodo di pagamento (carta o conto bancario). Restituisce `409` con `code: "payment_method_in_use"` quando una donazione ricorrente attiva lo usa ancora; annulla o reindirizza prima l'abbonamento |
 
 ## Registro eventi
 

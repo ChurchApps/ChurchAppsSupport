@@ -69,11 +69,25 @@ Google Pay 无需设置。Apple Pay 要求你的奉献页面域名已在 Stripe 
 
 当 Stripe 上的定期奉献失败时（例如银行卡已过期或被拒绝），失败的扣款会出现在 **Donations > Failed Gifts**（奉献 > 失败的奉献）下，并显示捐赠人、金额、日期以及网关给出的原因。在捐赠人更新付款方式后，点击 **Retry**（重试）即可再次尝试扣款。
 
-扣款失败时，B1 也会向捐赠人发送电子邮件；如果仍未成功，则会在三天和七天后再次发送，邮件中附有在 B1.church 中更新付款方式的链接。
+扣款失败时，B1 也会向捐赠人发送电子邮件；如果仍未成功，则会在三天和七天后再次发送，邮件中附有在 B1.church 中更新付款方式的链接。参见[失败的定期奉献](failed-gifts.md)，了解相关页面、邮件以及批次页面上的 **Failed events** 面板。
 
 :::info
 如果你的教会是在此功能推出之前设置的 Stripe，请打开 **Settings**（设置）> **Giving**（奉献），点击编辑，然后点击一次 **Save**。这会刷新 Stripe 的 webhook，使失败的扣款能够报告给 B1。
 :::
+
+## 银行卡争议败诉（Stripe）
+
+如果捐赠人向其银行对一笔银行卡奉献提出争议，且 Stripe 报告教会**败诉**，B1 会将该奉献标记为 **Refunded**（已退款），与退款的处理方式相同。该奉献随后会从奉献收据、合计和报表中移除。教会胜诉或以其他方式结束的争议，奉献保持原样。
+
+:::info
+如果你的教会是在 2026 年 11 月之前设置的 Stripe，请打开 **Settings**（设置）> **Giving**（奉献），点击编辑，然后点击一次 **Save**。这会刷新 Stripe 的 webhook，使 B1 能在争议结束时收到通知。
+:::
+
+## 定期奉献使用的付款方式
+
+如果捐赠人有进行中的定期奉献正在使用某张已保存的银行卡或银行账户扣款，则无法删除该付款方式。尝试删除时会显示："This payment method is used by a recurring gift. Move the gift to another payment method, then delete this one."（该付款方式正被某笔定期奉献使用。请先将该奉献改为其他付款方式，然后再删除此付款方式。）此限制同时适用于代为管理捐赠人付款方式的工作人员，而非仅限会员。请先将定期奉献编辑为使用其他付款方式，或取消该奉献，然后再删除旧的付款方式。
+
+此检查适用于 Stripe、Kingdom Funding 和 Paystack。对于 PayPal，B1 无法查询定期奉献使用的是哪种付款方式，因此删除操作仍与以前一样继续进行。
 
 ## 在你的 B1.church 网站上添加奉献页面 {#adding-a-donation-page-to-your-b1church-site}
 
@@ -92,7 +106,9 @@ Google Pay 无需设置。Apple Pay 要求你的奉献页面域名已在 Stripe 
 
 `https://yoursubdomain.b1.church/donate`
 
-将此链接分享到你的网站、电子邮件或主日周报中，让成员知道在哪里可以在线奉献。
+将此链接分享到你的网站、电子邮件或主日周报中，让成员知道在哪里可以在线奉献。若要将奉献表单本身放到你在 B1 之外托管的网站上，请参见[在你自己的网站上嵌入 B1](../website/embedding.md)。
+
+你也可以点击 **Donations > Funds**（奉献 > 基金）顶部的 **Giving Page Link**（奉献页面链接），复制此链接，或将其下载为二维码（**Download PNG**）。
 
 ### 带有预设基金和金额的链接 {#links-with-a-preset-fund-and-amount}
 
@@ -102,13 +118,38 @@ Google Pay 无需设置。Apple Pay 要求你的奉献页面域名已在 Stripe 
 
 同样的参数也适用于网站编辑器中的 **Donate Link**（奉献链接）组件。
 
+### 从定期奉献开始的链接 {#links-that-start-on-a-recurring-gift}
+
+**Giving Link** 和 **Giving Page Link** 对话框都有一个 **Start as a recurring gift**（以定期奉献开始）复选框。勾选后，链接（及其二维码）会添加 `recurring=1` 参数，例如：
+
+`https://yoursubdomain.b1.church/donate?fundId=FUND_ID&amount=25&recurring=1`
+
+然后奉献表单会默认选中 **Recurring**（定期），而不是一次性奉献。捐赠人仍能看到两个选项，并可在奉献前切换为一次性奉献。此功能适用于"每月奉献"按钮，或主日奉献卡上的二维码。
+
+:::info
+已登录的成员会从 `/donate` 被引导至其个人的 **Giving**（奉献）页面。链接中的基金、金额和定期选择会一并带入，奉献表单会打开并可直接填写。
+:::
+
+如果某个基金设有**说明**（在[基金](funds.md#fund-descriptions-on-the-giving-form)页面中设置），则当捐赠人打开该基金的链接时，说明会显示在基金下方。
+
 ## 奉献通知 {#donation-notifications}
 
 每次收到奉献时，Stripe 都会发送一封电子邮件通知。若要更改通知邮箱地址，请前往 Stripe 后台，点击右上角的个人资料，选择 **Profile**（个人资料），然后更新你的电子邮件地址。
 
+## 捐赠人邮件 {#donor-emails}
+
+B1 会以你教会的名义向捐赠人发送邮件，邮件顶部显示你的 **Light Background Logo**（浅色背景徽标），因此在线奉献无需单独的收据流程：
+
+- **Thank You For Donating**（感谢你的奉献）——在一次性奉献成功或定期奉献设置完成后，立即发送至奉献所用的邮箱地址。邮件会列出每个 **Fund**（基金）及 **Amount**（金额）；若捐赠人承担了手续费，还会加入 **Transaction Fee**（交易手续费）一行和 **Total**（合计）。对于定期奉献，邮件还会显示 **Interval**（周期）和开始日期，并附有一个"在此修改你的订阅！"链接，指向 B1.church 中捐赠人的奉献页面。匿名捐赠人同样会收到此邮件，因为他们仍需填写电子邮件地址。
+- **Your Recurring Donation Needs Attention**（你的定期奉献需要关注）和 **Your Recurring Donation Was Canceled**（你的定期奉献已取消）——在定期扣款失败时发送，以及 Stripe 最终取消该计划时发送。参见[失败的定期奉献](failed-gifts.md#what-the-donor-receives)。
+
+你在批次中手动录入的奉献不会发送邮件；如果捐赠人需要收据，请为这些奉献打印[收据](recording-donations.md#printing-a-receipt-for-one-gift)。如果你想用自己的措辞向捐赠人致谢，可以使用带有邮件模板的 **Donation · Created**（奉献 · 已创建）[工作流](../serving/workflows.md#triggers)。
+
 ## 手续费选项 {#processing-fee-options}
 
-你可以让捐赠人选择性地承担手续费，使教会收到完整的奉献金额。在 **Settings > Giving**（设置 > 奉献）中，点击编辑，然后开启密钥旁边的 **Transaction Fee**（交易手续费）开关。计算手续费所用的费率位于 **Fees & statements**（手续费与收据）下：银行卡的 **Flat Rate**（固定费率）和 **Transaction Fee**（交易手续费），以及 Stripe 银行账户（ACH）奉献的百分比费率和 **Hard limit**（上限）。费率默认为你的提供商标准费率；如果你协商的费率不同，请进行修改，然后点击 **Save**。
+奉献表单上始终会有一个复选框，供捐赠人选择承担手续费，使教会收到完整金额："I'll generously add ... to cover the transaction fees so you can keep 100% of my donation."（我愿意慷慨地加上……以支付交易手续费，使你能够保留我奉献的 100%。）若要让承担手续费成为**必选**而非可选，请前往 **Settings > Giving**（设置 > 奉献），点击编辑，然后开启密钥旁边的 **Transaction Fee**（交易手续费）开关（其帮助文字为"自动强制用户承担交易手续费"）。此时表单会显示"将收取……的交易手续费。"，且手续费始终会加入合计。
+
+计算手续费所用的费率位于 **Fees & statements**（手续费与收据）下：银行卡的 **Flat Rate [ Credit Card ]**（固定费率 [ 信用卡 ]）和 **Transaction Fee [ Credit Card ]**（交易手续费 [ 信用卡 ]），以及以美元结算的 Stripe 银行账户（ACH）奉献的 **Flat Rate [ ACH ]**（固定费率 [ ACH ]，为百分比）和 **Hard limit [ ACH ]**（[ ACH ] 上限）。费率默认为你的提供商标准费率；如果你协商的费率不同，请进行修改，然后点击 **Save**。每个字段的说明见[奉献设置参考](giving-settings.md#processing-fee-rates)。
 
 :::tip
 完成设置后，请先进行一笔小额测试奉献，确认一切运作正常，然后再向会众宣布在线奉献。
@@ -155,6 +196,7 @@ Stripe 不为加纳、尼日利亚、肯尼亚、南非或科特迪瓦的教会�
 
 ## 后续步骤 {#next-steps}
 
+- 在[奉献设置参考](giving-settings.md)中查找 **Settings > Giving**（设置 > 奉献）中的任一字段
 - 如果在线交易没有自动同步，请使用 [Stripe 导入](stripe-import.md)将其导入 B1 Admin
 - 查看你的[奉献报表](donation-reports.md)，确认在线奉献显示正确
 - 生成同时包含在线和线下奉献的[奉献收据](giving-statements.md)

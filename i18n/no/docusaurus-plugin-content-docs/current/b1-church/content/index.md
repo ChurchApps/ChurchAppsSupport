@@ -34,6 +34,10 @@ Se et vakkert formatert bibelvers-bilde som endrer seg hver dag. Bildet tilpasse
 
 Les nyheter, oppdateringer og andakter som menigheten publiserer. Filtrer dem etter kategori eller emneord, og følg nye innlegg via RSS.
 
+### Nyheter {#news}
+
+Når menigheten din slår det på, vises de siste blogginnleggene som **News**-kort øverst på medlemsportalens hjemmeside, med en liste **All news** og hvert innlegg lesbart inne i appen. Se [Nyheter](./news.md).
+
 ### Leksjoner {#lessons}
 
 Se leksjoner som er planlagt i menighetens planer. Hvis du er lærer eller leder, åpner du planen og bruker knappen **Undervis** for å se leksjonen i fullskjerm i [Lærervisningen](./teacher-view.md), som er lett å navigere og perfekt til undervisning eller presentasjon.
@@ -47,7 +51,7 @@ Den innebygde fanen **Leksjoner** er utgått. Avspilling av læreplanen ligger n
 Innholdssidene er tilgjengelige via navigasjonen på menighetens nettsted. Menighetsadministratoren bestemmer hvilke innholdsfunksjoner som er aktivert, og hvordan de vises i menyen. Hvis du ikke ser en bestemt innholdsfunksjon nevnt over, er den kanskje ikke satt opp for menigheten din.
 
 :::info
-[Preken](./sermons.md), [Direktesending](./live-streaming.md), [Bibelen](./bible.md), [Dagens vers](./verse-of-the-day.md) og [Bloggen](./blog.md) er offentlig tilgjengelige. Leksjoner og Lærervisningen krever at du er [logget inn](../getting-started/logging-in.md).
+[Preken](./sermons.md), [Direktesending](./live-streaming.md), [Bibelen](./bible.md), [Dagens vers](./verse-of-the-day.md), [Bloggen](./blog.md) og [Nyheter](./news.md) er offentlig tilgjengelige. Leksjoner og Lærervisningen krever at du er [logget inn](../getting-started/logging-in.md).
 :::
 
 ## Neste steg {#next-steps}
@@ -57,5 +61,6 @@ Innholdssidene er tilgjengelige via navigasjonen på menighetens nettsted. Menig
 - [Bibelen](./bible.md) -- Les Skriften i den innebygde leseren
 - [Dagens vers](./verse-of-the-day.md) -- Se dagens vers
 - [Bloggen](./blog.md) -- Les og følg menighetens blogginnlegg
+- [Nyheter](./news.md) -- De samme innleggene inne i medlemsportalen
 - [Lærervisning](./teacher-view.md) -- Bruk det utvidede grensesnittet for lærere til leksjonsinnhold
 - [FreePlay](/docs/freeplay/) -- Spill av leksjoner på klasserom-TVer (erstatter den utgåtte Leksjoner-fanen i appen)

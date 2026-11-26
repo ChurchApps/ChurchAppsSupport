@@ -63,7 +63,7 @@ Les billets publiés apparaissent à `{yoursite}/blog`, 10 par page avec des lie
 Les billets publiés peuvent aussi apparaître dans une section **Nouvelles** sur l'écran d'accueil de l'application de votre église, si vous l'activez -- voir [Sections de l'écran d'accueil](../settings/mobile-app.md#home-screen-sections).
 
 :::info
-Les billets de blogue sont un type de contenu distinct des pages ordinaires du site web -- ils ne sont pas créés dans l'[éditeur de pages](./page-editor.md) et n'apparaissent pas dans la liste des pages. Cela permet une rédaction rapide et centrée sur l'écriture.
+Les billets de blogue sont un type de contenu distinct des pages ordinaires du site web -- ils ne sont pas créés dans l'[éditeur de pages](./page-editor.md) et n'apparaissent pas dans la liste des pages. Cela permet une rédaction rapide et centrée sur l'écriture. Il n'y a qu'un seul blogue par église : si vous gérez [plus d'un site web](./managing-pages.md#multiple-websites), les mêmes billets apparaissent à `/blog` sur chacun d'eux.
 :::
 
 ## Ajouter des commentaires sous les billets {#adding-comments-below-posts}

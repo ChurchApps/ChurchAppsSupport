@@ -44,7 +44,7 @@ Il lettore occupa l'area del contenuto della pagina, così hai spazio a sufficie
 Nel portale membri (`/mobile/bible`), il libro, il capitolo e la traduzione selezionati vengono ricordati su quel dispositivo, quindi il lettore si riapre dove l'avevi lasciato. Il lettore del sito parte sempre da Genesi 1.
 :::
 
-Se il lettore non riesce a caricarsi, la pagina lo segnala e offre un pulsante per leggere su Bible.com (il portale membri offre anche Biblia.com).
+Se il lettore non riesce a caricarsi, la pagina lo segnala e offre un pulsante per leggere su Bible.com. Il portale membri mostra "Il lettore integrato non è riuscito a caricarsi. Puoi comunque aprire la Bibbia nel tuo browser." con i pulsanti **Apri Bible.com** e **Apri Biblia.com**, segue il tema chiaro o scuro dell'app e, quando scegli un nuovo libro, parte dal capitolo 1.
 
 :::tip
 Puoi aggiungere ai segnalibri la pagina della Bibbia nel tuo browser per tornarci rapidamente per le letture quotidiane. Abbinala al [Versetto del giorno](./verse-of-the-day.md) per un'ispirazione quotidiana dalle Scritture.

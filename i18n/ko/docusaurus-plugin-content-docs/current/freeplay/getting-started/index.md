@@ -67,10 +67,28 @@ FreePlay는 TV 리모컨에 맞게 만들어졌습니다. 앱 전체에서 사�
 - **Today's Plan** -- TV가 예배 순서에 연결되어 있을 때 표시됩니다. [예배 순서 모드](../plan-mode/index.md)를 참고하세요.
 - **Announcements** -- 공지 폴더를 선택하면 표시됩니다. [공지](../content-providers/announcements.md)를 참고하세요.
 - **Browse** -- 연결된 각 콘텐츠 제공자를 찾아볼 수 있습니다. [콘텐츠 찾아보기 및 다운로드](../content-providers/browsing-content.md)를 참고하세요.
-- **Settings** -- 사이드바 맨 아래에 있습니다. **Pair to a calendar**(이 TV를 캘린더나 예배 순서에 연결하기 -- [연결 방식 선택하기](./pairing-modes.md)를 참고하세요), **Downloads**(이 기기에 저장된 콘텐츠 재생 또는 삭제), **Providers**(콘텐츠 제공자 연결 및 공지 폴더 선택)를 열 수 있습니다.
+- **Settings** -- 사이드바 맨 아래에 있습니다. [설정 화면](#the-settings-screen)을 참고하세요.
+
+이 TV에 해당하는 항목만 표시됩니다. 예배 순서, 공지 폴더, 연결된 제공자가 모두 없는 TV에는 로고와 **Settings**만 나타납니다. [제공자 설정](../content-providers/connecting-providers.md#provider-settings)에서 **Browse Library** 스위치를 끈 제공자는 **Browse** 목록에서 빠집니다.
+
+## 설정 화면 {#the-settings-screen}
+
+사이드바 맨 아래의 **Settings**를 선택하면 설정 화면이 열립니다. 세 개의 항목이 있습니다.
+
+- **Pair to a calendar**(캘린더에 연결) -- *이 화면에 예약된 내용을 아무도 시작 버튼을 누르지 않아도 freeplay.church에서 재생합니다.* 이 TV가 캘린더에 연결되기 전까지 항목의 오른쪽에는 **Not paired**(연결되지 않음)가 표시되며, 연결되면 따라가는 화면 그룹의 이름이 표시됩니다. 항목을 선택하면 연결 코드가 나타나고, 이미 연결되어 있다면 예약 화면으로 돌아가거나 연결을 해제하거나 다른 캘린더에 연결할 수 있습니다. [연결 방식 선택하기](./pairing-modes.md)를 참조하세요.
+- **Downloads**(다운로드) -- *이 기기에 저장된 콘텐츠를 재생하거나 삭제합니다.* [다운로드 및 저장 공간](./downloads-and-storage.md)을 참조하세요.
+- **Providers**(제공자) -- *콘텐츠 제공자를 연결하고 공지 폴더를 고릅니다.* **Content Providers**(콘텐츠 제공자) 화면이 열립니다. [제공자 연결하기](../content-providers/connecting-providers.md)를 참조하세요.
+
+설정 화면에서 **Back**(뒤로)을 누르면 사이드바가 열립니다.
+
+:::info
+**Content Providers** 화면의 오른쪽 위에는 FreePlay 버전(예: **v1.5.1**)이 표시됩니다. 지원팀에 연락할 때 이 버전을 알고 있으면 좋습니다. [FreePlay 문제 해결](./troubleshooting.md#finding-your-freeplay-version)을 참조하세요.
+:::
 
 ## 다음 단계
 
 - **[연결 방식 선택하기](./pairing-modes.md)** -- TV를 연결하는 여러 방법 알아보기
+- **[다운로드 및 저장 공간](./downloads-and-storage.md)** -- TV에 저장된 내용을 관리하고 FreePlay가 공간을 확보하는 방법
+- **[FreePlay 문제 해결](./troubleshooting.md)** -- TV에 나오는 메시지의 의미와 해결 방법
 - **[예약 모드](../scheduled-mode/index.md)** -- FreePlay Admin으로 TV를 캘린더에 맞추기
 - **[콘텐츠 제공자](../content-providers/index.md)** -- Lessons.church, Bible Project 등에 연결하기

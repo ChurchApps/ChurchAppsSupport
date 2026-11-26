@@ -55,7 +55,9 @@ Il versetto di oggi, e qualsiasi giorno precedente che apri, dispone di tre puls
 
 - **Condividi** -- condivide il testo del versetto, il riferimento e un link all'immagine del versetto. Se il tuo dispositivo non ha un menu di condivisione, il testo e il link vengono copiati negli appunti.
 - **Condividi immagine** -- condivide l'immagine del versetto vera e propria, così puoi pubblicarla o inviarla in un messaggio. Sui dispositivi che non possono condividere file (come la maggior parte dei browser desktop), l'immagine viene invece scaricata.
-- **Scarica** -- salva l'immagine del versetto sul tuo dispositivo.
+- **Scarica** -- salva l'immagine del versetto sul tuo dispositivo (con nome `votd-` seguito dal giorno).
+
+Se l'immagine di un giorno non può essere caricata, per quel giorno viene offerto solo **Condividi**.
 
 Sul sito della tua chiesa questi pulsanti usano sempre l'immagine widescreen (16:9). Nel portale dei membri usano il formato più adatto al tuo schermo.
 

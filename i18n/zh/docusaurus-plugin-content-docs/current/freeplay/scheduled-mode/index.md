@@ -12,7 +12,7 @@ description: "设置 FreePlay 电视按 FreePlay Admin 中的日历播放播放�
 </div>
 
 :::tip
-FreePlay Admin 使用你的 ChurchApps 登录账号，也就是你用于 B1 Admin 的同一账号。无需另外创建账号。
+FreePlay Admin 使用你的 ChurchApps 登录账号，也就是你用于 B1 Admin 的同一账号。无需另外创建账号。登录和熟悉各页面的方法，请参阅[FreePlay Admin 导览](./getting-around-freeplay-admin.md)。
 :::
 
 ## 整体结构
@@ -33,7 +33,7 @@ FreePlay Admin 有四个主要页面，列在网站顶部：
 
 日历条目仍然可以播放服务计划。在添加排程时，在 **Service plans** 下选择计划类型，屏幕就会播放 B1 Admin 中该周当前的计划。这包括 GO! Curriculum 课程，即使你已在计划中对其进行了自定义。屏幕会使用与计划类型所属事工在 B1 Admin 中关联的 GO! Curriculum 登录，如果该事工没有关联，则使用教会的 GO! Curriculum 连接。
 
-## 入门
+## 入门 {#getting-started}
 
 在你完成以下每一步之前，**Screens** 页面会显示一个 **Get started** 清单，每一步都附有链接：
 
@@ -45,11 +45,12 @@ FreePlay Admin 有四个主要页面，列在网站顶部：
 点击 **Hide** 可以关闭该清单。
 
 :::tip
-按 **Ctrl+K**（Mac 上为 **⌘K**），或点击页眉中的搜索框，即可打开命令面板。在这里你可以跳转到任意页面，或启动一项操作，例如 **Pair screen**、**Add playlist** 或 **Add schedule**。
+按 **Ctrl+K**（Mac 上为 **⌘K**）、按 **/**，或点击页眉中的搜索框，即可打开命令面板。在这里你可以跳转到任意页面，或启动一项操作，例如 **Pair screen**、**Add playlist** 或 **Add schedule**。另见[FreePlay Admin 导览](./getting-around-freeplay-admin.md#the-command-palette)。
 :::
 
 ## 本节内容
 
+- **[FreePlay Admin 导览](./getting-around-freeplay-admin.md)**——登录、找到四个页面，并使用命令面板
 - **[配对屏幕](./pairing-a-screen.md)**——在电视上显示代码，并在 FreePlay Admin 中进行配对
 - **[管理屏幕和组](./managing-screens.md)**——查看状态和下载情况，并将屏幕整理到各个组中
 - **[连接提供商并制作播放列表](./building-playlists.md)**——链接内容来源，并制作图片和视频的循环

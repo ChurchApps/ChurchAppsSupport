@@ -104,6 +104,16 @@ Puoi salvare qualsiasi ricerca su un campo personalizzato come [Elenco](../peopl
 
 Per vedere i valori di un campo per tutti insieme, aggiungilo come colonna nella pagina **Persone**. Imposta **Visualizza come** su **Tabella**, fai clic sull'icona **Seleziona colonne** nell'intestazione della pagina, passa alla scheda **Personalizzati** e seleziona il campo. Il valore di ogni persona compare nella propria colonna accanto a quelle integrate. Vedi [Mostrare i campi personalizzati come colonne](../people/searching-people.md#showing-custom-fields-as-columns).
 
+## Esportare i campi personalizzati {#exporting-custom-fields}
+
+Il pulsante **Esporta** nella pagina **Persone** include i tuoi campi personalizzati. Il file `people.csv` riceve una colonna per ogni campo, collocata dopo le colonne standard e intestata con il nome del campo. Le date vengono scritte in formato breve, le risposte Sì/No come *Sì* o *No*, e le risposte a scelta multipla con l'etichetta dell'opzione. Vedi [Esportare dalla pagina Persone](../people/exporting-data.md#exporting-from-the-people-page).
+
+## Impostare un campo personalizzato da un flusso di lavoro {#setting-a-custom-field-from-a-workflow}
+
+Un passaggio di un [flusso di lavoro](../serving/workflows.md) può compilare un campo personalizzato al posto tuo. Aggiungi al passaggio un'azione **Imposta campo**, scegli il campo in **Campi personalizzati** e seleziona il valore. La casella del valore corrisponde al tipo di campo: un campo Sì/No offre **Sì** e **No**, e un campo a scelta multipla offre le sue opzioni. Vedi [Impostare un campo](../serving/workflows.md#setting-a-field).
+
+Se elimini un campo personalizzato usato da un'azione **Imposta campo**, quell'azione smette di impostare qualsiasi valore. L'editor del passaggio lo segnala con *Questo campo personalizzato non esiste più, quindi non verrà impostato nulla. Scegli un altro campo.*
+
 ## Cosa succede durante l'unione {#what-happens-on-merge}
 
 Quando [unisci due schede persona](../people/adding-people.md), i valori dei campi personalizzati vengono riportati automaticamente. La persona che conservi mantiene i propri valori; per ogni campo in cui aveva un valore solo la persona eliminata, quel valore viene copiato, così nulla va perso.

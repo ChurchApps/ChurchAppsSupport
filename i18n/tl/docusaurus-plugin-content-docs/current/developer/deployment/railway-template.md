@@ -135,7 +135,7 @@ Multi-tenant ang ChurchApps sa disenyo -- kayang mag-host ng iisang deployment n
 
 #### Pagdaragdag ng karagdagang simbahan
 
-1. Sa **B1 Admin**, pumunta sa **Settings → Manage Church → Switch Church → Create New**.
+1. Mag-sign out sa **B1 Admin** at mag-sign in ulit. Sa screen ng pagpili ng simbahan, i-click ang **Register a New Church** at ilagay ang pangalan at address ng bagong simbahan. (Ang item na **Switch Church** sa profile menu ay naglilista lamang ng mga simbahang kasapi ka na.)
 2. Bawat simbahan ay may natatanging **subdomain slug** (hal. `firstchurch`, `gracecommunity`).
 3. Ang bagong simbahan ay makakakuha ng sarili nitong data, miyembro, website, at giving setup, ganap na hiwalay sa ibang simbahan sa parehong instance.
 
@@ -165,7 +165,7 @@ Nangangailangan ng bayad na plan ng Railway ang mga wildcard custom domain. Guma
 Naka-configure ang giving **kada simbahan sa loob ng admin UI**, hindi sa pamamagitan ng environment variable -- para magamit ng bawat simbahan ang sarili nitong merchant account.
 
 1. Kumuha ng developer credential mula sa [Stripe](https://dashboard.stripe.com/) (Developers → API keys) o [PayPal](https://developer.paypal.com/) (My Apps & Credentials).
-2. Sa B1 Admin, pumunta sa **Settings → Giving Settings**.
+2. Sa B1 Admin, pumunta sa **Settings** at buksan ang seksyong **Giving**.
 3. Piliin ang iyong provider, i-paste ang Public at Secret key, at i-configure ang paghawak ng bayarin.
 4. Opsyonal, idagdag ang `GOOGLE_RECAPTCHA_SECRET_KEY` sa serbisyong **Api** sa Railway para protektahan ang mga pampublikong donation form laban sa bot.
 

@@ -107,7 +107,7 @@ B1 prend en charge trois flux OAuth, tous définis par la RFC 6749 et la RFC 862
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 
@@ -126,7 +126,7 @@ B1 prend en charge trois flux OAuth, tous définis par la RFC 6749 et la RFC 862
 
 Le SDK B1 inclut `B1OAuthClient.awaitDeviceToken(...)`, qui exécute pour vous la boucle d'interrogation avec un recul conforme à la RFC.
 
-### Jeton de rafraîchissement
+### Jeton de rafraîchissement {#refresh-token}
 
 Toujours disponible comme requête autonome dès que vous possédez un `refresh_token` :
 

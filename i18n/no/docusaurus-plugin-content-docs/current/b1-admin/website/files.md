@@ -24,9 +24,9 @@ Siden Filer er det sentrale lageret for all media og alle dokumenter som brukes 
 
 1. I B1 Admin åpner du [Hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu) (søkefeltet øverst til venstre), utvider **Nettside** og klikker på **Filer**.
 2. Klikk på **Last opp filer** øverst på siden, eller på **Velg fil** i panelet **Last opp filer** til høyre, og velg en fil fra datamaskinen din.
-3. Filen lastes opp med en gang du velger den, og vises i filtabellen.
+3. Filen lastes opp med en gang du velger den (en fremdriftslinje viser større opplastinger), og vises i filtabellen. En enkelt fil kan være opptil 25 MB; en større fil avvises med en opplastingsfeil.
 
-Panelet Last opp filer viser også hvor mye lagringsplass du bruker. 100 MB er gratis; når den er full, skjules opplastingsknappene til du sletter filer eller legger til plass. For å få mer kobler du til din egen Google Drive, Dropbox, OneDrive eller S3-bøtte under **Innstillinger**, i delen **Fillagring**. Filer går da til din tilkoblede konto, og panelet viser **Lagret i din tilkoblede konto**.
+Panelet Last opp filer viser også hvor mye lagringsplass du bruker. 100 MB er gratis; når den er full, skjules opplastingsknappene til du sletter filer eller legger til plass. For å få mer kobler du til din egen Google Drive, Dropbox eller S3-kompatibel bøtte under **Innstillinger**, i delen **Fillagring**. Filer går da til din tilkoblede konto, og panelet viser **Lagret i din tilkoblede konto**.
 
 :::tip
 For best resultat bør du optimalisere bilder før du laster dem opp. Mindre filstørrelser gjør at nettstedet ditt laster raskere for besøkende. Verktøy som TinyPNG eller Squoosh kan komprimere bilder uten merkbart kvalitetstap.
@@ -39,7 +39,7 @@ Filtabellen lister hver opplastet fil med **navn** og **størrelse**. Klikk på 
 ## Bruke filer på nettstedet ditt {#using-files-on-your-website}
 
 1. Finn filen i filtabellen.
-2. Klikk på **Kopier lenke** for å kopiere URL-en til filen (knappen endres til **Kopiert**). Du kan lime inn denne URL-en i bildeelementer, nedlastingslenker eller hvor som helst annet som godtar en fil-URL.
+2. Klikk på **Kopier lenke** for å kopiere URL-en til filen (knappen endres til **Lenke kopiert**). Du kan lime inn denne URL-en i bildeelementer, nedlastingslenker eller hvor som helst annet som godtar en fil-URL.
 3. Filer du laster opp her, er tilgjengelige for bruk på alle sidene og innholdsblokkene på nettstedet ditt.
 
 :::info

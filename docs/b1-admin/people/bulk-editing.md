@@ -118,6 +118,31 @@ Add the selected people to a [workflow](../serving/workflows.md) as cards:
 2. Choose the workflow
 3. Click **Apply**
 
+### Email Selected People {#email-selected-people}
+
+Send a formatted email to everyone you selected. **Email** appears in the **Actions** menu for staff who can edit group members.
+
+1. Click **Actions** → **Email**
+2. The **Email N Selected People** dialog shows how many of the selected people will receive the email; people with no email address on file are skipped
+3. Optionally pick a saved email from **Load Template (optional)**, then enter a **Subject** and compose the message. The merge field chips (**First Name**, **Last Name**, **Display Name**, **Email**, **Church Name**) fill in each recipient's own details
+4. Tick **Send me a copy** to have the same email sent to your own address as well
+5. Click **Send Email**. A summary shows how many emails were sent and how many people were skipped
+
+This uses the same email sending, church review, and daily limits as [emailing a group](../groups/group-members.md#emailing-group-members).
+
+### Text Selected People {#text-selected-people}
+
+Once your church has connected a [texting provider](../settings/church-settings.md#texting), staff who can send texts also see **Text** in the **Actions** menu.
+
+1. Click **Actions** → **Text**
+2. The **Text N Selected People** dialog shows how many of the selected people will get the text. People with no mobile phone on file, and people who have opted out of texts, are skipped
+3. Optionally pick a saved message from **Load Template (optional)**, then type your message. Click a placeholder chip (**First Name**, **Last Name**, **Display Name**, **Church Name**) to personalize it
+4. Click **Send**
+
+:::tip
+Combine these with a filter or a [saved list](./searching-people.md) to reach a specific audience, such as everyone who visited this month, without building a group first.
+:::
+
 ### Delete People
 
 Delete the selected people from your church database:

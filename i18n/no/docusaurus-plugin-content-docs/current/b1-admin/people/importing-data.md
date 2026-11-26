@@ -192,3 +192,5 @@ Når overføringen er ferdig, bruk noen minutter på å kontrollere dataene dine
 4. Gå gjennom importerte grupper og gaveregistreringer.
 
 Hvis du oppdager problemer, kan du redigere enkeltprofiler fra People-siden. Du kan også kjøre overføringsverktøyet på nytt for å [eksportere dataene dine](exporting-data.md) som en sikkerhetskopi.
+
+Hvis selve importen gikk galt – feil fil, en kolonne som er koblet feil, eller personer som kom inn to ganger – kan du angre hele importen innen 30 dager. Hver import til **B1-databasen** blir lagret som en batch med navnet *Import from `<source>` `<date>`* under **Settings > Batches** i B1 Admin. Klikk **Undo** på den for å fjerne alt importen opprettet, rett deretter opp filen og kjør importen på nytt. Poster som noen har endret etter importen, blir værende. Se [Batcher](../settings/batches.md).

@@ -22,11 +22,11 @@ Ginagabayan ka ng gabay na ito sa pag-customize ng isang aralin para sa iyong si
 
 ## Pagbubukas ng Customization View
 
-1. Mag-log in at pumunta sa iyong **Portal**.
+1. Mag-log in at buksan ang **Schedules** (ang pahinang **Classroom Management**).
 2. Piliin ang **silid-aralan** na may aralin na nais mong i-customize.
 3. Sa iskedyul ng silid-aralan, hanapin ang aralin at i-click ang **Customize** sa ibaba ng pangalan nito.
 
-Inilalista ng pahinang **Customize Lesson** ang mga seksyon ng aralin, kasama ang tungkulin ng bawat seksyon at ang mga aksyon ng bawat tungkulin sa ilalim nito. May mga button sa kanan ng bawat hanay:
+Ipinapakita ng pahinang **Customize Lesson** ang study, lesson, at venue na ine-edit mo, pagkatapos ay isang table na **Sections** na naglilista ng mga seksyon ng aralin, kasama ang tungkulin ng bawat seksyon at ang mga aksyon ng bawat tungkulin sa ilalim nito. May mga button sa kanan ng bawat hanay:
 
 - **Up arrow** at **Down arrow** -- Ilipat ang item ng isang puwesto pataas o pababa sa mga katabi nito
 - **Delete** (trash can) -- Alisin ang item
@@ -73,6 +73,15 @@ Ulitin hanggang maayos ang mga item ayon sa nais mong pagkakasunod-sunod. Ang ba
 ## Pagbawi ng Pagtanggal
 
 Upang maibalik ang item na inalis mo, i-click muli ang button nitong **Delete**. Idaragdag na rin ng menu ang opsyong **None**. Piliin ang **None** upang alisin ang pagtanggal at ipakitang muli ang item, o pumili ng isa pang opsyon upang baguhin kung saan ilalapat ang pagtanggal.
+
+## Saan Nagkakabisa ang mga Customization
+
+Nakatali ang mga customization sa iyong simbahan at silid-aralan, kaya lumalabas ang mga ito saanman ipinapakita ang aralin para sa silid-aralang iyon:
+
+- Ang lesson view sa tab na **Lessons** ng B1 app (tingnan ang [Teaching from the B1 App](../presenting/b1-teacher-view.md)) ay nagtatago ng mga inalis na item at ginagamit ang ayos mo.
+- Ang mga araling naka-iskedyul sa mga serving plan ng B1 Admin ay gumagamit ng parehong customization.
+
+Lagi namang ipinapakita ng pampublikong lesson page sa lessons.church ang orihinal na nilalaman ng provider, dahil ibinabahagi ito ng bawat simbahan. Buksan ang aralin mula sa B1 app o isang plan para makita ang na-customize na bersyon.
 
 :::tip
 Magsimula sa pag-customize ng isang aralin para sa isang silid-aralan. Kapag sanay ka na sa proseso, maaari mo nang ilapat ang mga customization nang mas malawak sa lahat ng silid-aralan.

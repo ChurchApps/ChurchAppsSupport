@@ -35,6 +35,8 @@ Kung naitalaga ang isang volunteer sa dalawang posisyon na nagkakapatong sa oras
 ### Mga Blockout Date {#blockout-dates}
 Maaaring magtakda ang mga volunteer ng mga petsang hindi sila available sa B1 App. Kung may naitalagang tao sa plan na nasa loob ng isa sa kanyang blockout date, awtomatikong ipapakita ng validation panel ang conflict para makahanap ka ng kapalit.
 
+Ang parehong volunteer ay nagpapakita rin ng pulang badge na **Unavailable** sa tabi ng kanilang pangalan sa listahan ng posisyon, sa dialog na **Assign Position**, at sa [Plans Overview](./plans-overview.md) grid. Maaaring magdagdag ang staff ng block-out dates para sa mga volunteer na hindi gumagamit ng app mula sa card na **Block-out dates** ng team (tingnan ang [Block-Out Dates](./plans.md#block-out-dates)).
+
 ### Mga Conflict sa Pagitan ng Plan {#cross-plan-conflicts}
 Sinusuri rin ng validation ang lahat ng plan mo nang sabay-sabay. Kung ang parehong volunteer ay naitalaga sa dalawang magkaibang plan na nagkakapatong sa oras -- halimbawa, isang 9am na serbisyo at isang 10am na serbisyo na parehong tumatagal hanggang 10:30am -- mamarkahan ng B1 Admin ang taong iyon bilang double-booked sa pagitan ng mga plan.
 
@@ -42,6 +44,8 @@ Sinusuri rin ng validation ang lahat ng plan mo nang sabay-sabay. Kung ang pareh
 Kung may [mga kagustuhan sa pag-iskedyul](./plans.md#scheduling-preferences) ang isang volunteer, binabalaan ka ng panel kapag may assignment na sumasalungat sa mga ito: kapag mas maraming beses siyang naiskedyul ngayong buwan kaysa sa kanyang **Max times per month**, kapag walang tugma ang mga oras ng plan sa kanyang **Preferred service times**, o kapag humiling siyang huwag maglingkod sa parehong araw ng kanyang pamilya at may kasamahan sa pamilya na naiskedyul din.
 
 Kapag tama ang lahat, ang nakasulat sa panel ay **Plan is valid.**
+
+Para pabalaan ng B1 ang iyong mga ministry leader tungkol sa mga hindi napunang posisyon at mga volunteer na hindi pa nakukumpirma ilang araw bago ang bawat serbisyo, i-on ang [leader gap alerts](./plans.md#leader-gap-alerts) para sa plan type.
 
 :::tip
 Hindi mo kailangang gumawa ng anuman para patakbuhin ang validation -- awtomatiko itong nag-a-update tuwing magdaragdag o magbabago ka ng assignment. Bantayan lamang ang panel habang binubuo mo ang plan.

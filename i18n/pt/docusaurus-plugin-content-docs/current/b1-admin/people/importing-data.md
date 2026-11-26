@@ -192,3 +192,5 @@ Quando a transferência terminar, reserve alguns minutos para verificar os seus 
 4. Revise quaisquer grupos e registros de doações importados.
 
 Se você notar problemas, pode editar perfis individuais na página de Pessoas. Você também pode executar a ferramenta de transferência novamente para [exportar os seus dados](exporting-data.md) como backup.
+
+Se a própria importação tiver dado errado -- o arquivo errado, uma coluna mapeada incorretamente, pessoas que entraram duas vezes --, você pode desfazer a importação inteira em até 30 dias. Cada importação para o **Banco de dados do B1** é registrada como um lote chamado *Importação de `<origem>` `<data>`* em **Configurações > Lotes** no B1 Admin; clique em **Desfazer** nele para remover tudo o que a importação criou e, em seguida, corrija o arquivo e execute a importação novamente. Os registros que alguém editou desde a importação são mantidos. Veja [Lotes](../settings/batches.md).

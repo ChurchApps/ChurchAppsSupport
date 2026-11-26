@@ -118,6 +118,31 @@ Agregue las personas seleccionadas a un [flujo de trabajo](../serving/workflows.
 2. Elija el flujo de trabajo
 3. Haga clic en **Apply**
 
+### Enviar correo a las personas seleccionadas {#email-selected-people}
+
+Envíe un correo con formato a todas las personas que seleccionó. **Email** aparece en el menú **Actions** para el personal que puede editar miembros de grupo.
+
+1. Haga clic en **Actions** → **Email**
+2. El cuadro de diálogo **Email N Selected People** muestra cuántas de las personas seleccionadas recibirán el correo; las personas sin dirección de correo electrónico registrada se omiten
+3. Opcionalmente, elija un correo guardado en **Load Template (optional)**, luego escriba un **Subject** y redacte el mensaje. Las etiquetas de campos de combinación (**First Name**, **Last Name**, **Display Name**, **Email**, **Church Name**) completan los datos propios de cada destinatario
+4. Marque **Send me a copy** para que el mismo correo también se envíe a su propia dirección
+5. Haga clic en **Send Email**. Un resumen muestra cuántos correos se enviaron y cuántas personas se omitieron
+
+Esto usa el mismo envío de correo, la misma revisión de la iglesia y los mismos límites diarios que [enviar correo a un grupo](../groups/group-members.md#emailing-group-members).
+
+### Enviar mensaje de texto a las personas seleccionadas {#text-selected-people}
+
+Cuando su iglesia ha conectado un [proveedor de mensajes de texto](../settings/church-settings.md#texting), el personal que puede enviar mensajes de texto también ve **Text** en el menú **Actions**.
+
+1. Haga clic en **Actions** → **Text**
+2. El cuadro de diálogo **Text N Selected People** muestra cuántas de las personas seleccionadas recibirán el mensaje de texto. Se omiten las personas sin teléfono móvil registrado y las que se dieron de baja de los mensajes de texto
+3. Opcionalmente, elija un mensaje guardado en **Load Template (optional)**, luego escriba su mensaje. Haga clic en una etiqueta de marcador (**First Name**, **Last Name**, **Display Name**, **Church Name**) para personalizarlo
+4. Haga clic en **Send**
+
+:::tip
+Combine estas acciones con un filtro o una [lista guardada](./searching-people.md) para llegar a una audiencia específica, como todas las personas que visitaron este mes, sin crear primero un grupo.
+:::
+
 ### Delete People {#delete-people}
 
 Elimine de la base de datos de su iglesia a las personas seleccionadas:
@@ -131,6 +156,10 @@ Las personas eliminadas desaparecen de su directorio, sus grupos y sus búsqueda
 :::
 
 No puede seleccionarse a sí mismo, así que no puede eliminar ni editar masivamente su propio registro.
+
+## Deshacer una acción masiva {#undoing-a-bulk-action}
+
+**Set Membership Status**, **Set Marital Status**, **Set Gender**, **Set Directory Opt-Out**, **Set Campus**, **Add to Group**, **Remove from Group** y **Delete** se registran cada uno como un lote. Si una de ellas afectó a las personas equivocadas, un administrador con **Edit Church Settings** puede abrir **Settings > Batches**, buscar el lote (por ejemplo, *Bulk update 42 people*) y hacer clic en **Undo** dentro de los 30 días para devolver cada registro afectado a como estaba. Los registros que alguien haya editado desde la acción masiva se omiten. **Set Custom Field** y **Add to Workflow** no se registran como lotes. Consulte [Lotes de cambios](../settings/batches.md).
 
 
 ## Buenas prácticas {#best-practices}

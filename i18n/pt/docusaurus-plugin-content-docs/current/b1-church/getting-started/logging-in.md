@@ -1,14 +1,14 @@
 ---
 title: "Entrando no B1.church e no portal de membros"
 sidebar_label: "Entrando"
-description: "Entre no portal de membros do B1.church, use códigos de dois fatores ou login único, redefina uma senha esquecida e saia pelo menu da sua conta."
+description: "Entre no portal de membros do B1.church com senha, login único ou um código enviado por e-mail, use códigos de dois fatores, redefina uma senha esquecida e saia."
 ---
 
 # Entrando
 
 <div class="article-intro">
 
-Entrar no B1.church dá acesso ao portal de membros, onde você pode ver o que está por vir para você, gerenciar grupos, contribuir online e usar todas as ferramentas que sua igreja configurou. Este artigo explica como entrar, navegar pelo menu do usuário e sair.
+Entrar no B1.church dá acesso ao portal de membros, onde você pode ver o que está por vir para você, gerenciar grupos, contribuir online e usar todas as ferramentas que sua igreja configurou. Este artigo explica como entrar (com senha, login único ou um código enviado por e-mail), navegar pelo menu do usuário e sair.
 
 </div>
 
@@ -28,16 +28,33 @@ Entrar no B1.church dá acesso ao portal de membros, onde você pode ver o que e
 
 1. Acesse o endereço do B1.church da sua igreja (por exemplo, `https://yourchurchname.b1.church`).
 2. Clique no botão **Login** no canto superior direito do cabeçalho. Se sua igreja não ativou o botão **Login** no site, acesse `https://yourchurchname.b1.church/login`.
-3. Informe seu **endereço de e-mail** e sua **senha**, ou clique em **Continuar com o Google** ou **Continuar com a Microsoft** se sua igreja tiver o login único ativado.
+3. Informe seu **endereço de e-mail** e sua **senha**, ou clique em **Continuar com o Google** ou **Continuar com a Microsoft** quando o login único for oferecido. Se preferir não usar senha, clique em **Me envie um código por e-mail** (veja [Entrando com um código enviado por e-mail](#signing-in-with-an-emailed-code)).
 4. Clique em **Entrar**.
 
-Se você tiver ativado a [entrada em duas etapas](../../b1-admin/profile/managing-profile.md#two-factor-sign-in), a próxima tela pedirá um código. Digite o código de 6 dígitos do seu aplicativo autenticador, ou um dos seus códigos de backup, e clique em **Verificar código**. O portal de membros pede o código da mesma forma.
+Se você tiver ativado a [entrada em duas etapas](../../b1-admin/profile/managing-profile.md#two-factor-sign-in), a próxima tela pedirá um código. Digite o código de 6 dígitos do seu aplicativo autenticador, ou um dos seus códigos de backup, e clique em **Verificar código**. O portal de membros pede o código da mesma forma, em uma tela de **Entrada em duas etapas** com um botão **Verificar código** (e **Voltar para entrar** se precisar recomeçar).
 
 Depois de entrar, você voltará à página em que estava antes de clicar em login. Se você acessou diretamente uma página do portal de membros estando desconectado, será levado de volta a essa página automaticamente após entrar.
 
 ## Entrando pelo portal de membros {#signing-in-from-the-member-portal}
 
-O portal de membros (`/mobile`) tem sua própria tela de entrada. Toque em **Entrar** no Início, na página **Mais** ou em qualquer tela que exija uma conta, informe seu e-mail e senha e toque em **Entrar**. Dali você também pode tocar em **Esqueceu a senha?** para redefinir sua senha, ou em **Criar uma conta** se ainda não tiver uma. O login com Google e Microsoft só é oferecido na página de login do site.
+O portal de membros (`/mobile`) tem sua própria tela de entrada. Toque em **Entrar** no Início, na página **Mais** ou em qualquer tela que exija uma conta, informe seu e-mail e senha (o ícone de olho mostra ou oculta o que você digitou) e toque em **Entrar**. Dali você também pode tocar em **Me envie um código por e-mail** para entrar sem a senha, em **Esqueceu a senha?** para redefinir sua senha, ou em **Criar uma conta** se ainda não tiver uma. O login com Google e Microsoft só é oferecido na página de login do site. Sempre que uma tela pedir um código de 6 dígitos, ela é enviada automaticamente assim que você digitar ou colar os seis dígitos.
+
+Se você tentar uma senha com um e-mail que não tem conta, o portal diz "Não encontramos uma conta com esse e-mail. Quer criar uma?", com um botão **Cadastrar** que abre o cadastro com o seu e-mail já preenchido. Ao se cadastrar, o portal verifica o seu e-mail assim que você sai do campo: se a sua igreja já tem você cadastrado, seu nome é preenchido e aparece "Encontramos seu registro em" a sua igreja -- "Conclua o cadastro para vincular sua conta." Se já existir uma conta, aparece "Já existe uma conta para este e-mail. Entre em vez disso."
+
+## Entrando com um código enviado por e-mail {#signing-in-with-an-emailed-code}
+
+Se você não lembra da sua senha, ou simplesmente não quer digitá-la, pode entrar com um código de uso único enviado para o seu e-mail. Isso funciona na página de login do site da sua igreja, no portal de membros e na página de login do B1 Admin.
+
+1. Na tela de entrada, clique em **Me envie um código por e-mail**.
+2. Informe o endereço de e-mail da sua conta ChurchApps e clique em **Enviar código** (**Enviar código** no portal de membros).
+3. Verifique seu e-mail para um **código de 6 dígitos** e digite-o.
+4. Clique em **Entrar** (**Verificar código** no portal de membros). Você está conectado.
+
+Se o código não tiver chegado, você pode pedir outro com **Reenviar código** após 30 segundos. Para voltar à senha, clique em **Entrar com senha** (**Voltar para entrar** no portal de membros). Se você tiver a [entrada em duas etapas](../../b1-admin/profile/managing-profile.md#two-factor-sign-in) ativada, ainda precisará digitar depois o código do seu aplicativo autenticador.
+
+:::info
+O código funciona uma única vez e expira após 10 minutos; após cinco tentativas erradas, é preciso pedir um novo. Se o código estiver incorreto ou expirado, você verá uma mensagem informando isso. Códigos enviados por e-mail só entram em uma conta existente; se você ainda não tem uma, [crie uma conta](./index.md) primeiro. Por segurança, a tela nunca informa se um endereço de e-mail tem conta, então, se nenhum código chegar, verifique a pasta de spam e o endereço que você digitou.
+:::
 
 ## Permanecendo conectado {#staying-signed-in}
 

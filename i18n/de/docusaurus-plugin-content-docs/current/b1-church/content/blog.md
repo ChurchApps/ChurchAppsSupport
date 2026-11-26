@@ -33,11 +33,11 @@ Um die Liste auf ein Thema einzugrenzen:
 - **Kategorie** -- Klicke auf einen Kategorie-Chip über der Beitragsliste, auf die Kategoriebezeichnung eines Beitrags in der Liste oder auf die Kategorie über dem Titel eines Beitrags. Klicke erneut auf den markierten Chip, um alle Beiträge anzuzeigen.
 - **Schlagwort** -- Klicke auf einen Schlagwort-Chip am Ende eines Beitrags.
 
-Die gefilterte Liste trägt als Überschrift den Namen der Kategorie oder des Schlagworts. Klicke unter der Überschrift auf **Alle Beiträge**, um den Filter zu entfernen.
+Die gefilterte Liste trägt als Überschrift den Namen der Kategorie oder des Schlagworts (darüber steht eine kleine Bezeichnung **Kategorie** oder **Schlagwort**). Klicke unter der Überschrift auf **Alle Beiträge**, um den Filter zu entfernen. Ein Beitrag ohne Kategorie zeigt stattdessen **Blog** über seinem Titel; ein Klick darauf führt zur vollständigen Liste zurück.
 
 ## Verwandte Beiträge {#related-posts}
 
-Am Ende eines Beitrags mit einer Kategorie schlägt der Abschnitt **Mehr in** *Kategorie* bis zu drei weitere Beiträge aus derselben Kategorie vor.
+Am Ende eines Beitrags mit einer Kategorie schlägt der Abschnitt **Mehr in** *Kategorie* bis zu drei weitere Beiträge aus derselben Kategorie vor, die neuesten zuerst. Deine Gemeinde kann außerdem unter jedem Beitrag eine eigene Fußzeile hinzufügen, etwa eine Anmeldung zum Newsletter. Im Mitgliederbereich erscheinen dieselben Beiträge als [Neuigkeiten](./news.md).
 
 ## Per RSS abonnieren {#subscribing-via-rss}
 

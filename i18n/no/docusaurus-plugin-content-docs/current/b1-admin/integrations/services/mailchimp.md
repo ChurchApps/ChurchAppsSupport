@@ -44,7 +44,7 @@ Synkroniseringen går **én vei** (B1 → Mailchimp) og rører bare Mailchimps s
 4. De relevante hendelsene er forhåndsvalgt. Fjern merket for dem du ikke vil ha (f.eks. la personhendelser være på, men hopp over gruppemerkelapper).
 5. Lagre. B1 verifiserer nøkkelen og målgruppen mot Mailchimp før den godtar dem. En skrivefeil mislykkes umiddelbart med en begrunnelse.
 
-Åpne webhooken på nytt og klikk på **Send testhendelse** når som helst for å bekrefte tilkoblingen på nytt. For Mailchimp sjekker den nøkkelen og målgruppen i stedet for å sende en prøveabonnent. Hvert synkroniseringsforsøk blir logget i webhookens leveranselogg, med Mailchimps faktiske svar. Mislykkede leveranser prøves automatisk på nytt med økende ventetid i omtrent fem dager.
+Åpne webhooken på nytt og klikk på **Send testhendelse** når som helst for å bekrefte tilkoblingen på nytt. For Mailchimp sjekker den nøkkelen og målgruppen i stedet for å sende en prøveabonnent. Hvert synkroniseringsforsøk blir logget i webhookens leveranselogg, med Mailchimps faktiske svar. Mislykkede leveranser prøves automatisk på nytt med økende ventetid i omtrent elleve dager.
 
 ## Første import {#initial-import}
 
@@ -64,9 +64,9 @@ Ved å gjøre den første innlastingen gjennom Mailchimps importverktøy beholde
 - **Merkelappnavn er gruppe- eller listenavnene.** Hvis du endrer navnet på en gruppe eller liste, begynner merkelappingen under det nye navnet. Den gamle merkelappen blir værende på eksisterende abonnenter til den fjernes i Mailchimp.
 - **Mailchimps kontaktgrenser gjelder fortsatt.** En synkronisering som dytter en gratis målgruppe over taket, logger feilen `Member limit reached` i leveranseloggen.
 
-## Andre oppskrifter (Zapier / Make) {#other-recipes-zapier--make}
+## Andre oppskrifter (Zapier) {#other-recipes-zapier}
 
-Alt utover synkronisering av målgruppe (merkelapp til givere ved `donation.created`, motsatt retning fra Mailchimp til B1, eller synkronisering til en helt annen e-postplattform, som Constant Contact, Brevo osv.) er fortsatt tilgjengelig gjennom [Zapier](../zapier.md) eller [Make](../make.md). De utløses av de samme webhook-hendelsene:
+Alt utover synkronisering av målgruppe (merkelapp til givere ved `donation.created`, motsatt retning fra Mailchimp til B1, eller synkronisering til en helt annen e-postplattform, som Constant Contact, Brevo osv.) er fortsatt tilgjengelig gjennom [Zapier](../zapier.md), som utløses av de samme webhook-hendelsene:
 
 - **Merk givere:** B1 *Ny gave* → B1 *Finn person* → Mailchimp *Legg abonnent til merkelapp* (`Gave-2026`)
 - **Toveis:** Mailchimp *Ny abonnent* → B1 *Opprett person*

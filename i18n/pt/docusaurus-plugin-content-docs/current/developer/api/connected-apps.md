@@ -107,7 +107,7 @@ Use quando o dispositivo não tem navegador. Definido pela RFC 8628.
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 
@@ -126,7 +126,7 @@ Use quando o dispositivo não tem navegador. Definido pela RFC 8628.
 
 O SDK do B1 inclui `B1OAuthClient.awaitDeviceToken(...)`, que executa o laço de consultas por você, com um backoff sensato e compatível com a RFC.
 
-### Token de atualização
+### Token de atualização {#refresh-token}
 
 Sempre disponível como uma requisição independente, assim que você tiver um `refresh_token`:
 

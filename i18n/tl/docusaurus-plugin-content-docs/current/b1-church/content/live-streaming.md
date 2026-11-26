@@ -4,7 +4,7 @@ sidebar_label: "Live Streaming"
 description: "Manood ng mga live na serbisyo ng iyong simbahan sa pahinang Stream ng B1.church at sumali sa chat kasabay ng broadcast, nang walang kinakailangang login."
 ---
 
-# Live Streaming
+# Live Streaming {#live-streaming}
 
 <div class="article-intro">
 
@@ -28,7 +28,7 @@ Hinahayaan ka ng pahinang Live Stream na manood ng mga serbisyo ng iyong simbaha
 
 Kapag walang live na serbisyo, ang player ay magpapakita ng isa sa mga ito:
 
-- **Bago ang isang serbisyo** -- ang pamagat ng serbisyo (o **Next Service Time**) kasama ang countdown. Kapag mahigit isang araw pa bago ang serbisyo, ipinapakita sa halip ang petsa at oras nito. Awtomatikong magsisimula ang video kapag natapos ang countdown; hindi mo kailangang i-reload ang pahina.
+- **Bago ang isang serbisyo** -- ang pamagat ng sermon na naka-iskedyul para sa serbisyo (o **Next Service Time**) kasama ang countdown. Kapag mahigit isang araw pa bago ang serbisyo, ipinapakita sa halip ang petsa at oras nito. Awtomatikong magsisimula ang video kapag natapos ang countdown; hindi mo kailangang i-reload ang pahina.
 - **Pagkatapos ng isang serbisyo** -- "The current service has ended."
 - **Walang nakaiskedyul na serbisyo** -- ang logo ng iyong simbahan, o ibang content na pinili ng iyong simbahan na ipakita habang offline.
 
@@ -36,7 +36,7 @@ Kapag walang live na serbisyo, ang player ay magpapakita ng isa sa mga ito:
 
 Maaaring magsama ang pahina ng live stream ng mga interactive na tab kasabay ng video, depende sa kung ano ang naka-configure ng iyong simbahan. Maaaring kabilang dito ang:
 
-- **Chat** -- Magpadala ng mensahe at makipag-ugnayan sa ibang manonood habang nagbo-broadcast. Sa itaas ng chat, makikita kung ilan ang nanonood; i-click ito para makita ang kanilang mga pangalan. I-type sa kahon na **Message** at i-click ang **Send** (ang smiley button ay nagdaragdag ng emoji). Nagbubukas ang chat ng takdang oras bago magsimula ang serbisyo at nananatiling bukas nang ilang sandali pagkatapos nitong matapos; hanggang noon, ang message box ay papalitan ng "Chat opens at" at ang oras.
+- **Chat** -- Magpadala ng mensahe at makipag-ugnayan sa ibang manonood habang nagbo-broadcast. Sa itaas ng chat, makikita kung ilan ang nanonood ("12 attendees"); i-click ito para makita ang kanilang mga pangalan. Kung nasa ibang tab ka, kumukurap ang tab na **Chat** kapag may bagong mensahe. I-type sa kahon na **Message** at i-click ang **Send** (ang smiley button ay nagdaragdag ng emoji). Nagbubukas ang chat ng takdang oras bago magsimula ang serbisyo at nananatiling bukas nang ilang sandali pagkatapos nitong matapos; hanggang noon, ang message box ay papalitan ng "Chat opens at" at ang oras.
 - **Host Chat** -- Kung naka-sign in ka at ginawa kang chat host ng iyong simbahan, may hiwalay na tab na **Host Chat** na nagbibigay-daan sa iyong makipag-usap nang pribado sa iba pang host.
 - **Mga karagdagang tab** -- Maaaring magdagdag ang iyong simbahan ng sariling mga tab na may link sa mga bulletin, tala ng sermon, [mga pahina ng pagbibigay](../giving/making-donations.md), o iba pang mapagkukunan.
 
@@ -44,11 +44,13 @@ I-click ang mga icon o label ng tab para lumipat sa pagitan ng mga available na 
 
 ### Ang Iyong Pangalan sa Chat {#your-name-in-chat}
 
-Maaari kang makipag-chat nang hindi nag-lo-log in. Sumasali ka bilang **Anonymous** kasunod ng isang numero; i-click ang icon ng lapis sa tabi ng pangalang iyon para pumili ng sarili mong display name, pagkatapos ay i-click ang **Update**. Kung naka-sign in ka, ang iyong mga mensahe sa chat ay gumagamit ng pangalan sa iyong account.
+Maaari kang makipag-chat nang hindi nag-lo-log in. Sumasali ka bilang **Anonymous** kasunod ng isang numero; i-click ang **Change Name** para pumili ng sarili mong display name at i-click ang **Update** (pagkatapos nito, may icon ng lapis sa tabi ng pangalan mo para mapalitan itong muli). Kung naka-sign in ka, ang iyong mga mensahe sa chat ay gumagamit ng pangalan sa iyong account.
+
+Kung sumali ka sa YouTube o Vimeo stream nang huli, lalaktaw ang video sa kung nasaan na ang serbisyo ngayon, kaya nanonood ka kasabay ng iba.
 
 ## Panonood sa Member Portal {#watching-in-the-member-portal}
 
-Ipinapakita ng screen na **Stream** sa member portal (`/mobile/stream`) ang badge na **Live** o **Offline** sa tabi ng pamagat nito at, kapag walang live, kung kailan magsisimula ang susunod na stream. Sa ilalim ng player, may seksyon ang bawat chat na may pinakabagong mga mensahe nito; i-tap ang **Open chat** para magbasa at magpadala ng mensahe. Nakalista sa ibaba ang iba pang stream tab ng iyong simbahan -- i-tap ang isa para buksan ito.
+Ipinapakita ng screen na **Stream** sa member portal (`/mobile/stream`) ang badge na **Live** o **Offline** sa tabi ng pamagat nito at, kapag walang live, kung kailan magsisimula ang susunod na stream. Lumalabas ang player sa loob ng isang oras bago ang serbisyo; bago iyon, ipinapakita ng frame ang pamagat ng serbisyo at "Starts in" kasama ang natitirang araw, oras, o minuto, o "We're not live right now" na may "Check back during service times" kapag walang naka-iskedyul. Sa ilalim ng player, may seksyon ang bawat chat na may dalawang pinakabagong mensahe nito ("Chat opens when the stream starts." hanggang magsimula ito); i-tap ang **Open chat** para magbasa at magpadala ng mensahe, at **Back to Stream** para bumalik. Nakalista sa ibaba ang iba pang stream tab ng iyong simbahan -- i-tap ang isa para buksan ito.
 
 ## Bago at Pagkatapos ng Serbisyo {#before-and-after-the-service}
 

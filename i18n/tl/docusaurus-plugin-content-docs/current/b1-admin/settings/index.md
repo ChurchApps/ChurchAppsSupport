@@ -20,7 +20,7 @@ Nakaayos ang lugar ng Settings sa mga sumusunod na sub-section:
 3. **Custom Fields** -- Mag-define ng sarili mong mga field na susubaybayan sa mga tao (petsa, numero, oo/hindi na sagot, o pick-list), pagkatapos punan ang mga ito sa mga profile at maghanap gamit ang mga ito. Mapupuntahan din ito bilang seksyon sa pangunahing Settings page. Tingnan ang [Custom Fields](./custom-fields.md) para sa mga detalye.
 4. **Roles** -- Kontrolin kung ano ang nakikita at mababago ng bawat staff at volunteer. Tingnan ang [Roles & Permissions](./roles-permissions.md).
 5. **Email Templates** -- Mag-save ng reusable na email content para sa manwal na pagpapadala o mula sa workflow. Tingnan ang [Email Templates](./email-templates.md) para sa mga detalye.
-6. **Audit Log** at **Batches** -- Suriin ang mga pagbabagong ginawa sa buong account ([Audit Log](../reports/audit-log.md)), at suriin o i-undo ang mga bulk import at aksyon (**Batches**).
+6. **Audit Log** at **Batches** -- Suriin ang mga pagbabagong ginawa sa buong account ([Audit Log](../reports/audit-log.md)), at suriin o i-undo ang mga bulk import at bulk people action sa loob ng 30 araw ([Batches](./batches.md)).
 7. **Server Admin** -- Mga advanced na tool sa administrasyon, para lamang sa mga server administrator ng ChurchApps.
 
 :::info
@@ -33,9 +33,9 @@ Kapag binuksan mo ang pahinang Settings sa unang pagkakataon, ipinapakita ng pan
 
 Sa ibaba nito, may listahang **Configuration** na nagli-link sa bawat seksyon ng settings: **Church Information**, **General**, **Region**, **Giving**, **Texting**, **File Storage**, **Domains**, **Grade Promotion**, **Check-In**, **Volunteer Signup**, **Giving privacy**, **Campuses**, **Custom Fields**, at **Developer**. Bawat item ay nagpapakita ng isang linyang buod ng kasalukuyang setting nito, at ang mga seksyong kailangan pang i-set up (gaya ng Giving, Texting, o Domains) ay minamarkahan ng maliit na tuldok. Ang **Giving** ay lumalabas lamang para sa mga taong maaaring mag-edit ng giving settings. Sa telepono, nakatago ang listahan; mag-scroll ng pahina para marating ang bawat seksyon. Nasa iisang pahina ang lahat ng seksyon -- i-click ang pangalan sa listahan para mag-scroll dito, o mag-scroll lang pababa. Ipinapakita ng bawat seksyon ang kasalukuyang settings nito; i-click ang **Edit** sa seksyon para baguhin ang mga ito.
 
-May tatlong tab ang seksyong **Developer**: **API Keys**, **Webhooks**, at **Connected Apps**. Tingnan ang [API Keys](../../developer/api/api-keys.md), [Webhooks](../../developer/api/webhooks.md), at [Connected Apps](../../developer/api/connected-apps.md).
+May tatlong tab ang seksyong **Developer**: **API Keys**, **Webhooks**, at **Connected Apps**. Tingnan ang [API Keys, Webhooks & Connected Apps](../integrations/developer-settings.md) para sa walkthrough ng admin, at ang [API Keys](../../developer/api/api-keys.md), [Webhooks](../../developer/api/webhooks.md), at [Connected Apps](../../developer/api/connected-apps.md) sa developer docs.
 
-Ang **Email Templates**, **Audit Log**, at **Batches** ay magkakahiwalay na pahina -- buksan ang mga ito mula sa [Jump menu](../introduction.md#getting-around-with-the-jump-menu) sa ilalim ng **Settings**.
+Ang **Email Templates**, **Audit Log**, at **Batches** ay magkakahiwalay na pahina -- buksan ang mga ito mula sa [Jump menu](../introduction.md#getting-around-with-the-jump-menu) sa ilalim ng **Settings**. Ang sinumang may role na may **View Roles and Users** pero walang **Edit Church Settings** ay makikita pa rin ang **Settings** sa Jump menu, pero para sa kanila ay diretsong bubukas ito sa **Roles**, at hindi nakalista ang iba pang Settings page.
 
 Simulan sa seksyong **Church Information** para i-edit ang pangalan, address, at contact information ng simbahan mo -- tingnan ang [Church Settings](./church-settings.md). Para pamahalaan ang mga user role, buksan ang [Jump menu](../introduction.md#getting-around-with-the-jump-menu) at piliin ang **Settings > Roles** -- tingnan ang [Roles & Permissions](./roles-permissions.md).
 
@@ -52,6 +52,9 @@ Para sa impormasyon kung paano pinoprotektahan ang iyong datos, tingnan ang [Dat
 - [Church Settings](./church-settings.md) -- I-configure ang impormasyon at branding ng simbahan
 - [Campuses](./campuses.md) -- Magdagdag ng mga lokasyon para sa mga simbahang may maraming site
 - [Roles & Permissions](./roles-permissions.md) -- I-set up ang mga user role at access control
+- [Email Templates](./email-templates.md) -- Mga reusable na email at text template
+- [Batches](./batches.md) -- Suriin at i-undo ang mga bulk import at bulk people action
+- [Audit Log](../reports/audit-log.md) -- Sino ang nagbago ng ano, at kailan
 - [Mobile App Settings](./mobile-app.md) -- I-customize ang mga navigation tab at kulay ng tema ng B1.church PWA
 - [Push Notifications](./mobile-app.md#push-notifications) -- Magpadala o mag-iskedyul ng push notification sa mga user ng iyong app
 - [Data Security](./data-security.md) -- Alamin kung paano pinoprotektahan ang iyong datos

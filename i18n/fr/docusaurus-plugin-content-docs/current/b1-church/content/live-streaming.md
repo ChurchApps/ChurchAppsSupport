@@ -28,7 +28,7 @@ La page Diffusion en direct vous permet de suivre les cultes de votre église au
 
 Lorsqu'aucun culte n'est en direct, le lecteur affiche plutôt l'un des éléments suivants :
 
-- **Avant un culte** -- le titre du culte (ou **Prochain horaire de culte**) avec un compte à rebours. Lorsque le culte est à plus d'un jour, sa date et son heure sont affichées à la place. La vidéo démarre seule à la fin du compte à rebours ; vous n'avez pas besoin de recharger la page.
+- **Avant un culte** -- le titre du sermon prévu pour le culte (ou **Prochain horaire de culte**) avec un compte à rebours. Lorsque le culte est à plus d'un jour, sa date et son heure sont affichées à la place. La vidéo démarre seule à la fin du compte à rebours ; vous n'avez pas besoin de recharger la page.
 - **Après un culte** -- « Le culte en cours est terminé. »
 - **Aucun culte programmé** -- le logo de votre église, ou tout autre contenu que votre église a choisi d'afficher hors ligne.
 
@@ -36,7 +36,7 @@ Lorsqu'aucun culte n'est en direct, le lecteur affiche plutôt l'un des élémen
 
 La page de diffusion en direct peut inclure des onglets interactifs à côté de la vidéo, selon la configuration de votre église. Il peut s'agir notamment de :
 
-- **Chat** -- Envoyez des messages et échangez avec les autres spectateurs pendant la diffusion. En haut du chat, le nombre de personnes qui regardent s'affiche ; cliquez dessus pour voir leurs noms. Saisissez votre message dans la zone **Message** et cliquez sur **Envoyer** (le bouton visage souriant ajoute des emojis). Le chat s'ouvre un certain temps avant le début du culte et reste ouvert un moment après sa fin ; jusque-là, la zone de message est remplacée par « Le chat s'ouvre à » suivi de l'heure.
+- **Chat** -- Envoyez des messages et échangez avec les autres spectateurs pendant la diffusion. En haut du chat, le nombre de participants s'affiche (« 12 participants ») ; cliquez dessus pour voir leurs noms. Si vous êtes sur un autre onglet, l'onglet **Chat** clignote à l'arrivée de nouveaux messages. Saisissez votre message dans la zone **Message** et cliquez sur **Envoyer** (le bouton visage souriant ajoute des emojis). Le chat s'ouvre un certain temps avant le début du culte et reste ouvert un moment après sa fin ; jusque-là, la zone de message est remplacée par « Le chat s'ouvre à » suivi de l'heure.
 - **Chat des animateurs** -- Si vous êtes connecté et que votre église vous a désigné comme animateur du chat, un onglet **Chat des animateurs** distinct vous permet d'échanger en privé avec les autres animateurs.
 - **Onglets supplémentaires** -- Votre église peut ajouter des onglets personnalisés avec des liens vers les bulletins, les notes de sermon, les [pages de dons](../giving/making-donations.md) ou d'autres ressources.
 
@@ -44,11 +44,13 @@ Cliquez sur les icônes ou les intitulés des onglets pour passer d'une fonction
 
 ### Votre nom dans le chat {#your-name-in-chat}
 
-Vous pouvez discuter sans vous connecter. Vous rejoignez le chat sous le nom **Anonyme** suivi d'un numéro ; cliquez sur l'icône en forme de crayon à côté de ce nom pour choisir votre propre nom d'affichage, puis cliquez sur **Mettre à jour**. Si vous êtes connecté, vos messages de chat utilisent le nom de votre compte.
+Vous pouvez discuter sans vous connecter. Vous rejoignez le chat sous le nom **Anonyme** suivi d'un numéro ; cliquez sur **Changer le nom** pour choisir votre propre nom d'affichage, puis cliquez sur **Mettre à jour** (ensuite, une icône en forme de crayon à côté de votre nom vous permet de le modifier à nouveau). Si vous êtes connecté, vos messages de chat utilisent le nom de votre compte.
+
+Si vous rejoignez un flux YouTube ou Vimeo en cours de route, la vidéo passe directement au moment où le culte en est, afin que vous suiviez avec tout le monde.
 
 ## Regarder dans le portail des membres {#watching-in-the-member-portal}
 
-L'écran **Diffusion** du portail des membres (`/mobile/stream`) affiche un badge **En direct** ou **Hors ligne** à côté de son titre et, lorsque rien n'est en direct, l'heure du prochain flux. Sous le lecteur, chaque chat possède une section avec ses derniers messages ; appuyez sur **Ouvrir le chat** pour lire et envoyer des messages. Les autres onglets de diffusion de votre église sont listés en dessous — appuyez sur l'un d'eux pour l'ouvrir.
+L'écran **Diffusion** du portail des membres (`/mobile/stream`) affiche un badge **En direct** ou **Hors ligne** à côté de son titre et, lorsque rien n'est en direct, l'heure du prochain flux. Le lecteur apparaît dans l'heure qui précède le culte ; avant cela, le cadre affiche le titre du culte et « Commence dans » suivi du temps restant en jours, heures ou minutes, ou « Nous ne sommes pas en direct pour le moment » avec « Revenez pendant les horaires de culte » lorsqu'aucun culte n'est prévu. Sous le lecteur, chaque chat possède une section avec ses deux derniers messages (« Le chat s'ouvre au début de la diffusion. » tant que ce n'est pas le cas) ; appuyez sur **Ouvrir le chat** pour lire et envoyer des messages, et sur **Retour à la diffusion** pour revenir. Les autres onglets de diffusion de votre église sont listés en dessous — appuyez sur l'un d'eux pour l'ouvrir dans l'application.
 
 ## Avant et après le culte {#before-and-after-the-service}
 

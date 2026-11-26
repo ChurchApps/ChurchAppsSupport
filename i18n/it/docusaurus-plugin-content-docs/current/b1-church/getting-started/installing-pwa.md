@@ -75,14 +75,16 @@ L'installazione della PWA su iOS richiede Safari. Se utilizzi Chrome o un altro 
 ## Installazione su Android (Chrome) {#installing-on-android-chrome}
 
 1. Apri **Chrome** sul tuo dispositivo Android e vai all'indirizzo `https://yourchurchname.b1.church/mobile/install`.
-2. Tocca il pulsante **Installa nella schermata Home**. (Se Chrome non ha ancora proposto l'installazione, la pagina te lo segnala -- in tal caso tocca il menu a tre puntini (⋮) nell'angolo in alto a destra e seleziona **Installa app**.)
-3. Tocca **Installa** quando richiesto.
+2. Tocca il pulsante **Installa nella schermata Home**. (Se Chrome non ha ancora proposto l'installazione, la pagina dice "L'installazione non è ancora disponibile. Se usi Android, apri questa pagina in Chrome e attendi un momento." -- in tal caso tocca il menu a tre puntini (⋮) nell'angolo in alto a destra e seleziona **Installa app**.)
+3. Tocca **Installa** quando richiesto. La pagina conferma "Installata! Cerca l'icona nella schermata Home." (oppure "Installazione annullata. Puoi riprovare in qualsiasi momento." se hai annullato).
+
+Se preferisci continuare a usare il browser per ora, tocca **Continua nel browser** sotto i passaggi.
 
 L'icona dell'app comparirà nella schermata Home. Toccala per aprire il portale membri.
 
 ## Dopo l'installazione {#after-installing}
 
-Una volta installata, la PWA si apre direttamente nel portale membri, in una finestra dedicata a schermo intero. Se apri la pagina di installazione dall'app installata, mostra "Tutto pronto!" invece dei passaggi. Puoi:
+Una volta installata, la PWA si apre direttamente nel portale membri, in una finestra dedicata a schermo intero. Se installi dalla pagina di installazione stessa, la pagina passa a "Tutto pronto!"; aprire la pagina di installazione dall'interno dell'app installata ti porta semplicemente alla Home. Puoi:
 
 - Accedere con il tuo account ChurchApps esistente
 - Usare tutte le funzioni per i membri che la tua chiesa ha attivato: gruppi, donazioni, check-in, piani di servizio e altro

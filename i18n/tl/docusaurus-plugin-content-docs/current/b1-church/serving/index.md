@@ -19,6 +19,8 @@ Hinahayaan ka ng seksyong Serving sa B1.church na mag-browse ng mga oportunidad 
 - **Tingnan ang iyong mga plano** -- Makita ang iyong paparating at nakaraang [mga takdang paglilingkod](../plans/viewing-plans.md).
 - **Tumugon sa mga takda** -- Tumanggap o tumanggi sa mga posisyong naka-iskedyul ka, mula sa pahina ng Plans o sa seksyong **You're serving** sa Home. Kung magbago ang iyong mga plano pagkatapos mong tumanggap, maaari mong [i-decline ang takdang tinanggap na](../plans/viewing-plans.md#declining-an-accepted-assignment) hanggang matapos ang serbisyo.
 - **Mag-alis ng sign-up** -- Kanselahin ang sarili mong sign-up kung magbago ang iyong mga plano (bago ang deadline).
+- **Tingnan ang mga conflict bago ka mag-sign up** -- Sa member portal, namamarkahan ang mga bukas na posisyon kapag naka-serve ka na sa araw na iyon o na-block out mo ang petsa. Tingnan ang [Conflict Flags](./volunteer-signup.md#conflict-flags-in-the-member-portal).
+- **Magtakda ng scheduling preference at mag-subscribe sa iyong calendar** -- Mula sa pahina ng Plans, itakda kung gaano kadalas at kailan mo gustong maglingkod, at idagdag ang mga oras ng paglilingkod na tinanggap mo sa iyong calendar app. Tingnan ang [Viewing Plans](../plans/viewing-plans.md#scheduling-preferences).
 
 ## Paano Ito Gumagana {#how-it-works}
 

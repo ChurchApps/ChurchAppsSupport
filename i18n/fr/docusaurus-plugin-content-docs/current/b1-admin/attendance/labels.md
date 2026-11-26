@@ -50,11 +50,39 @@ En haut de l'éditeur, vous pouvez définir :
 
 Une étiquette est composée de blocs — des éléments de contenu individuels placés sur l'étiquette. Cliquez sur un bouton du panneau **Ajouter un bloc** pour en ajouter un :
 
-- **Champs** — insèrent une valeur au moment de l'impression. Les badges proposent **Nom d'affichage**, **Prénom**, **Nom**, **Surnom**, **Notes du badge** (les notes de la fiche de la personne), **Anniversaire cette semaine** (vrai lorsque l'anniversaire de la personne tombe dans les 3 jours avant ou après la date d'enregistrement), **Séances** (les horaires de service et les salles où elle s'est enregistrée), **Code de sécurité**, **Date** et **Nom de l'église**. Les coupons de récupération proposent **Enfants**, **Enfants et allergies**, **Code de sécurité**, **Date** et **Nom de l'église**.
+- **Champs** — insèrent une valeur au moment de l'impression. Les badges et les coupons de récupération proposent des champs différents (voir [Champs des badges et des coupons de récupération](#nametag-and-pickup-slip-fields) ci-dessous).
 - **Texte** — texte statique que vous saisissez (pour les titres, les libellés ou les instructions)
 - **Code-barres** — un code-barres Code 128 ou Code 39 d'un champ, comme le code de sécurité
 - **Code QR** — un code QR d'un champ
 - **Boîte** — un rectangle avec une couleur de remplissage et une bordure facultatives
+
+### Champs des badges et des coupons de récupération {#nametag-and-pickup-slip-fields}
+
+Les badges proposent ces champs :
+
+| Champ | Ce qui s'imprime |
+|-------|------------------|
+| **Nom d'affichage**, **Prénom**, **Nom**, **Surnom** | Le nom de la personne tel qu'il figure dans sa fiche |
+| **Notes du badge** | Les **Notes du badge** de la fiche de la personne, comme les allergies |
+| **Anniversaire cette semaine** | `true` lorsque l'anniversaire de la personne tombe dans les 3 jours avant ou après la date d'enregistrement (utile dans une condition) |
+| **Âge** | L'âge de la personne en années entières. Les enfants de moins de 2 ans affichent plutôt leur âge en mois, par exemple `18 mo`. Vide lorsqu'aucune date de naissance n'est enregistrée. |
+| **Niveau scolaire** | Le niveau scolaire de la fiche de la personne, comme `PreK` ou `3` |
+| **Date de naissance** | La date de naissance de la personne, dans le format de date de la tablette de la borne |
+| **Type d'enregistrement** | **Membre**, **Visiteur** ou **Bénévole**, selon le choix fait sur l'écran du foyer de la borne |
+| **Enregistré par (nom)** | Le nom de l'adulte qui a enregistré la famille sur la borne |
+| **Enregistré par (téléphone)** | Le numéro de téléphone de cet adulte (mobile, puis domicile, puis travail) |
+| **Séances** | Les horaires de service et les salles où la personne s'est enregistrée |
+| **Code de sécurité**, **Date**, **Nom de l'église** | Le code de sécurité de récupération, la date du jour et le nom de votre église |
+
+Les coupons de récupération proposent **Enfants**, **Enfants et allergies**, **Code de sécurité**, **Date** et **Nom de l'église**.
+
+Le badge intégré qui s'imprime lorsque vous n'avez aucun modèle ne comprend pas l'âge, le niveau scolaire, la date de naissance, le type d'enregistrement ni les champs « Enregistré par ». Pour les imprimer, ajoutez-les à un modèle personnalisé.
+
+**Enregistré par** correspond à la personne dont le nom ou le numéro de téléphone a été recherché par la famille sur la borne, mais seulement lorsqu'il est clair qu'il s'agit d'un adulte : cette personne n'est pas marquée **Enfant** dans le foyer, et elle a 18 ans ou plus d'après sa date de naissance, ou bien elle est **Chef** ou **Conjoint** du foyer lorsqu'aucune date de naissance n'est enregistrée. Si le nom d'un enfant a été recherché, ou si rien ne montre que la personne est un adulte, ces deux champs s'impriment vides. Ajoutez une **Condition** **n'est pas vide** pour qu'une ligne « Enregistré par » vide ne s'imprime pas.
+
+:::tip
+Utilisez **Type d'enregistrement** pour différencier l'apparence des badges des bénévoles. Par exemple, ajoutez une boîte ou un bloc de texte « BÉNÉVOLE » avec la condition **Type d'enregistrement** **est égal à** **Bénévole**, ou affichez un bloc « Bienvenue ! » uniquement pour les visiteurs.
+:::
 
 ### Positionner et styliser les blocs {#positioning-and-styling-blocks}
 
@@ -65,7 +93,7 @@ Faites glisser un bloc sur l'étiquette pour le déplacer, ou cliquez dessus et 
 - **Alignement** — Gauche, Centre ou Droite
 - **Symbologie** et **Valeur** — pour les codes-barres et les codes QR
 - **Remplissage** et **Bordure** — pour les boîtes
-- **Condition** — **Toujours** affiche le bloc. Choisissez un champ pour n'afficher le bloc que lorsque ce champ **n'est pas vide**, **est vide**, **est égal à** ou **n'est pas égal à** une valeur. Par exemple, n'afficher les notes du badge que lorsqu'elles sont remplies, ou afficher un graphique d'anniversaire seulement lorsque **Anniversaire cette semaine** est égal à `true`.
+- **Condition** — **Toujours** affiche le bloc. Choisissez un champ pour n'afficher le bloc que lorsque ce champ **n'est pas vide**, **est vide**, **est égal à** ou **n'est pas égal à** une valeur. Par exemple, n'afficher les notes du badge que lorsqu'elles sont remplies, ou afficher un graphique d'anniversaire seulement lorsque **Anniversaire cette semaine** est égal à `true`. Lorsque le champ de la condition est **Type d'enregistrement**, la **Valeur** est une liste de **Membre**, **Visiteur** et **Bénévole** au lieu d'une zone de texte, et la correspondance fonctionne quelle que soit la langue utilisée sur la borne.
 
 Cliquez sur **Supprimer le bloc** pour effacer le bloc sélectionné.
 

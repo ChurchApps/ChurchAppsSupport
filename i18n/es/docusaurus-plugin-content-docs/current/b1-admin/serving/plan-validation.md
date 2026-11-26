@@ -35,6 +35,8 @@ Si un voluntario está asignado a dos puestos que se solapan en el tiempo dentro
 ### Fechas bloqueadas {#blockout-dates}
 Los voluntarios pueden indicar en la aplicación B1 las fechas en que no están disponibles. Si alguien está asignado a un plan que cae dentro de una de sus fechas bloqueadas, el panel de validación muestra el conflicto automáticamente para que pueda buscar un reemplazo.
 
+Los mismos voluntarios también muestran una insignia roja **Unavailable** junto a su nombre en la lista de puestos, en el cuadro de diálogo **Assign Position** y en la cuadrícula de [Resumen de planes](./plans-overview.md). El personal puede añadir fechas de bloqueo para los voluntarios que no usan la app desde la tarjeta **Block-out dates** del equipo (consulte [Fechas de bloqueo](./plans.md#block-out-dates)).
+
 ### Conflictos entre planes {#cross-plan-conflicts}
 La validación también revisa todos sus planes a la vez. Si el mismo voluntario está asignado a dos planes distintos que se solapan en el tiempo, por ejemplo, un servicio de las 9 a. m. y otro de las 10 a. m. que terminan a las 10:30 a. m., B1 Admin marcará a esa persona como doblemente asignada entre planes.
 
@@ -42,6 +44,8 @@ La validación también revisa todos sus planes a la vez. Si el mismo voluntario
 Si un voluntario tiene [preferencias de programación](./plans.md#scheduling-preferences), el panel le advierte cuando una asignación va en contra de ellas: cuando está programado más veces este mes que su **Máximo de veces al mes**, cuando ninguno de los horarios del plan coincide con sus **Horarios de servicio preferidos**, o cuando pidió no servir el mismo día que su hogar y un miembro del hogar también está programado.
 
 Cuando todo está en orden, el panel dice **El plan es válido.**
+
+Para que B1 advierta a sus líderes de ministerio sobre los puestos sin cubrir y los voluntarios sin confirmar unos días antes de cada servicio, active las [alertas de huecos de liderazgo](./plans.md#leader-gap-alerts) para el tipo de plan.
 
 :::tip
 No necesita hacer nada para ejecutar la validación: se actualiza automáticamente cada vez que agrega o cambia una asignación. Solo tenga un ojo puesto en el panel mientras construye el plan.

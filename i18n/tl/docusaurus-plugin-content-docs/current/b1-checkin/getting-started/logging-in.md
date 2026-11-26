@@ -1,82 +1,88 @@
 ---
 title: "Pag-log In sa B1 Church Checkin"
 sidebar_label: "Pag-log In"
-description: "Mag-sign in sa kiosk app ng B1 Church Checkin, piliin ang iyong simbahan, at unawain ang auto-login, mga admin setting, at logout sa check-in tablet."
+description: "Mag-sign in sa kiosk app ng B1 Church Checkin gamit ang ChurchApps account, maglagay ng two-factor code kung kailangan, piliin ang simbahan, at unawain ang auto-login sa check-in tablet."
 ---
 
 # Pag-log In
 
 <div class="article-intro">
 
-Bago magamit ang kiosk para sa check-in, kailangan mong mag-sign in gamit ang ChurchApps account na may access sa iyong simbahan. Tinatalakay ng pahinang ito ang proseso ng unang pag-login, pagpili ng simbahan, pag-uugali ng auto-login, at kung paano mag-log out.
+Bago magamit ang kiosk para sa check-in, kailangan mong mag-sign in gamit ang ChurchApps account na may access sa iyong simbahan. Tinatalakay ng pahinang ito ang proseso ng unang pag-login, mga two-factor code, pagpili ng simbahan, pag-uugali ng auto-login, at ang link ng privacy policy.
 
 </div>
 
 <div class="prereqs">
 <h4>Bago Ka Magsimula</h4>
 
-- I-install ang B1 Church Checkin sa iyong Android tablet (tingnan ang [Getting Started](./index.md))
+- I-install ang B1 Church Checkin sa iyong iPad o Android tablet (tingnan ang [Getting Started](./index.md))
 - Ihanda ang email at password ng iyong ChurchApps account
-- Kailangan ng account ang **Checkin** permission (o **Edit Attendance**) sa iyong simbahan. Idinadagdag ito ng admin sa B1 Admin sa ilalim ng **Settings > Roles**. Tingnan ang [Check-In Kiosk Accounts](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)
+- Kailangan ng account ang **Checkin** permission (o **Edit Attendance**) sa iyong simbahan. Idinadagdag ito ng admin sa B1 Admin sa ilalim ng **Settings > Roles** -- tingnan ang [Mga Check-In Kiosk Account](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)
 
 </div>
 
-## Unang Pag-login
+## Unang Pag-login {#first-time-login}
 
-1. Buksan ang B1 Church Checkin app. Pagkatapos ng splash screen, makikita mo ang login screen na may logo ng B1 Church Checkin.
-2. Ilagay ang iyong **email address** sa unang field.
-3. Ilagay ang iyong **password** sa ikalawang field.
-4. I-tap ang button na **Login**.
+1. Buksan ang B1 Church Checkin app. Pagkatapos ng splash screen, makikita mo ang card na **Welcome Back** na may logo ng B1 Church Checkin.
+2. Ilagay ang iyong **email address** sa field na **Email**.
+3. Ilagay ang iyong **password** sa field na **Password**. I-tap ang icon ng mata para ipakita o itago ang iyong tinype.
+4. I-tap ang **Login**.
 
-Bine-validate ng app ang iyong mga credential at pinapasok ka. Kung mali ang email o password, makikita mo ang mensahe ng error sa ibaba ng screen.
+Bine-validate ng app ang iyong mga credential at pinapasok ka. Kung walang laman ang field o hindi valid ang email, may mensaheng tulad ng **Please enter your email address** ang field. Kung mali ang email o password, lalabas ang banner na **Login failed.** at mag-shake ang card.
 
-Kung naka-on ang [two-factor sign-in](../../b1-admin/profile/managing-profile.md#two-factor-sign-in) sa account, hihingi ang app ng code. Ilagay ang 6-digit na code mula sa authenticator app ng may-ari ng account, o isa sa kanilang backup codes, at i-tap muli ang **Login**. Kailangan lang ang code sa unang login; pagkatapos nito, mananatiling naka-sign in ang kiosk.
+### Mga Two-Factor Code {#two-factor-codes}
+
+Kung naka-on ang [two-factor sign-in](../../b1-admin/profile/managing-profile.md#two-factor-sign-in) sa account, magbabago ang card at magsasabing **Enter the 6-digit code from your authenticator app, or one of your backup codes.** I-type ang code sa field na **Code or backup code** at i-tap muli ang **Login**. Kapag mali ang code, lalabas ang **That code didn't work. Please try again.**; i-tap ang **Back** para bumalik sa mga field ng email at password.
+
+Kailangan lang ang code sa unang login na ito; pagkatapos nito, mananatiling naka-sign in ang kiosk.
 
 :::info
-Ito ang parehong email at password na ginagamit mo sa B1 Admin o sa anumang ibang ChurchApps product. Hindi mo kailangan ng hiwalay na account para sa check-in kiosk.
+Ito ang parehong email at password na ginagamit mo sa B1 Admin o sa anumang ibang ChurchApps product. Hindi mo kailangan ng hiwalay na account para sa check-in kiosk, bagaman maraming simbahan ang gumagawa ng nakalaang kiosk account na may **Checkin** permission lamang.
 :::
 
-## Pagpili ng Iyong Simbahan
+### Privacy Policy {#privacy-policy}
 
-Pagkatapos ng matagumpay na login, ilo-load ng app ang mga simbahan kung saan may **Checkin** o **Edit Attendance** permission ang iyong account. Hindi isasama ang mga simbahan kung saan iba lang ang permission mo. Kung walang natira, ipapakita ng app ang **No check-in access** at hihilingin sa admin ng iyong simbahan na idagdag ang Checkin permission sa isa sa iyong mga role. Bawat simbahan ay ipinapakita bilang card na may pangalan at logo ng simbahan (kung na-configure ito sa B1 Admin).
+Sa ibaba ng button na **Login**, nakasulat ang **By logging in, I confirm that I have read the privacy policy**. I-tap ang **privacy policy** para buksan ang privacy policy ng ChurchApps sa loob ng app; i-tap ang back arrow para bumalik sa login screen. Nakalagay sa ilalim ng card ang bersyon ng app.
+
+## Pagpili ng Iyong Simbahan {#selecting-your-church}
+
+Pagkatapos ng matagumpay na login, inililista ng screen na **Select a Church** ang mga simbahan kung saan may **Checkin** o **Edit Attendance** permission ang iyong account. Hindi isinasama ang mga simbahan kung saan iba lang ang permission mo. Bawat simbahan ay ipinapakita kasama ang pangalan at logo nito (kung na-configure ito sa B1 Admin).
 
 - Kung ang account mo ay naka-link sa **isang simbahan lang**, makikita mo pa rin ang screen ng pagpili. I-tap ang iyong simbahan para magpatuloy.
-- Kung ang account mo ay naka-link sa **maraming simbahan**, i-tap ang simbahang nais mong pagsilbihan ng kiosk na ito.
+- Kung ang account mo ay naka-link sa **maraming simbahan**, i-tap ang simbahang nais mong pagsilbihan ng kiosk na ito. Kapag mahigit walong simbahan, lumalabas ang kahong **Search** sa itaas ng listahan para i-filter ayon sa pangalan.
+- Kung **walang** simbahang kwalipikado, ipinapakita ng screen ang **No check-in access** -- *Your account needs the Check-in permission to run this kiosk. Ask your church admin to add it to one of your roles.* I-tap ang **Logout**, ipaidagdag ang permission, at mag-sign in muli.
 
-Kapag napili mo na ang simbahan, ilo-load ng app ang branding at mga setting ng hitsura ng simbahang iyon. Lalabas ang logo ng iyong simbahan sa header ng lahat ng susunod na screen.
+Kapag napili mo na ang simbahan, ilo-load ng app ang logo at mga setting ng hitsura ng simbahang iyon at bubuksan ang [services screen](../check-in/selecting-service.md). Lalabas ang logo ng iyong simbahan sa header ng lahat ng susunod na screen; tingnan ang [Kiosk Display, Idle Screen, at Wika](./kiosk-display.md).
 
-## Auto-Login sa mga Susunod na Pagbisita
+Kung hindi ma-load ang simbahan, lalabas ang mensaheng **Couldn't load services.**; suriin ang koneksyon at i-tap muli ang simbahan.
 
-Pagkatapos ng unang matagumpay na login, iniimbak ng app sa tablet ang isang secure na sign-in token at ang napili mong simbahan. Hindi nito iniimbak ang iyong password. Sa mga susunod na pagbukas ng app:
+## Auto-Login sa mga Susunod na Pagbisita {#auto-login-on-return-visits}
+
+Pagkatapos ng unang matagumpay na login, iniimbak ng app sa tablet ang isang secure na sign-in token at ang napili mong simbahan. Hindi nito iniimbak ang iyong password. Sa mga susunod na pagbukas ng app, ipinapakita ng splash screen ang progreso nito -- **Checking for updates...**, **Logging in...**, **Loading church data...** -- at pagkatapos:
 
 - Awtomatikong ka nitong sine-sign in gamit ang naka-save na token.
-- Kung dati kang pumili ng simbahan, ibabalik nito ang pagpiling iyon at didiretso ka sa **services screen**.
-- Kung hindi na valid ang naka-save na sign-in, babalik ang app sa login screen para makapag-sign in ka muli.
+- Ibinabalik ang naka-save na simbahan at didiretso ka sa **services screen**.
+- Babalik sa screen ng **pagpili ng simbahan** kung dati kang nag-sign in pero hindi kailanman nakapili ng simbahan.
+- Babalik sa **login screen** kung hindi na valid ang naka-save na sign-in o walang koneksyon ang tablet. Kapag bumalik na ang koneksyon, kadalasang sapat na ang pagsara at muling pagbukas ng app para mag-sign in muli nang hindi nagta-type ulit.
 
 :::tip
 Dahil awtomatikong nag-lo-login ang kiosk, kailangan mo lang ilagay ang mga credential minsan sa paunang setup. Pagkatapos nito, puwede nang buksan ang tablet at handa na itong gamitin.
 :::
 
-## Mga Admin Setting
+## Admin Settings {#admin-settings}
 
-Sadyang nakatago ang mga admin setting para hindi hindi sinasadyang mabago ng mga miyembro ng simbahang gumagamit ng kiosk ang configuration. Para ma-access ang mga ito:
-
-1. I-tap ang **logo ng simbahan** sa header nang **pitong beses** nang mabilisan (sa loob ng dalawang segundo).
-2. Kung may kiosk PIN na nakatakda, ilagay ang PIN kapag hiningi.
-3. Magbubukas ang screen na **Admin Settings** na may mga sumusunod na opsyon:
-   - **Change Service**: palitan ang napiling oras ng serbisyo
-   - **Change Printer**: buksan ang [printer settings](./printer-setup.md) para maghanap at pumili ng printer
-   - **Set Admin PIN** (o **Change Admin PIN** kapag may nakatakda na): itakda o baguhin ang kiosk PIN na nagpoprotekta sa admin access
-   - **Emergency broadcast**: magpadala ng text sa mga guardian ng bawat household na na-check in (tingnan ang [Emergency Broadcast](../check-in/checking-out.md#emergency-broadcast))
-   - **Manned station mode**: isang switch na nagdaragdag ng check-out, paging, reprint, at profile editing sa station na ito (tingnan ang [Checking Out](../check-in/checking-out.md))
-   - **Logout**: mag-sign out at bumalik sa login screen
-
-   I-tap ang **Back to Kiosk** para bumalik sa check-in.
+Nakatago sa likod ng logo ng header ang Admin Settings: i-tap ang **logo ng simbahan nang pitong beses** nang mabilisan at ilagay ang kiosk PIN kung may nakatakda. Mula roon, maaari mong palitan ang serbisyo o printer, itakda ang PIN, lumipat sa manned station mode, magsimula sa scanner, magpadala ng emergency broadcast, o mag-log out. Tingnan ang [Admin Settings at Kiosk PIN](./admin-settings.md) para sa bawat opsyon.
 
 :::warning
-Kapag nag-log out, mabubura ang lahat ng naka-save na credential at ang napiling simbahan. Kailangan mong ilagay muli ang iyong email at password para magamit ulit ang kiosk. Mag-log out lang kapag kailangan mong magpalit ng account o i-reconfigure ang kiosk.
+Kapag nag-log out, mabubura ang naka-save na sign-in, ang napiling simbahan, at ang kiosk PIN. Kailangan mong ilagay muli ang iyong email at password para magamit ulit ang kiosk. Mag-log out lang kapag kailangan mong magpalit ng account o i-reconfigure ang kiosk.
 :::
 
-## Mga Susunod na Hakbang
+## Mga Susunod na Hakbang {#next-steps}
 
-Kapag naka-log in na, maaari mo nang [i-set up ang printer](./printer-setup.md) o direktang pumunta sa [check-in workflow](../check-in/index.md).
+Kapag naka-log in na, [i-set up ang printer](./printer-setup.md), [magtakda ng kiosk PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin), o direktang pumunta sa [check-in workflow](../check-in/index.md).
+
+## Mga Kaugnay na Artikulo {#related-articles}
+
+- [Admin Settings at Kiosk PIN](./admin-settings.md)
+- [Check-In Kiosk Accounts](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)
+- [Troubleshooting at Offline Behavior](./troubleshooting.md)

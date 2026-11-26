@@ -215,12 +215,12 @@ API तृतीय-पक्ष एकीकरण के लिए OAuth 2.0 �
 2. **कोड को टोकन में बदलें:** `POST /membership/oauth/token` (Public)
    - बॉडी: `{ "grant_type": "authorization_code", "code": "...", "client_id": "...", "client_secret": "...", "redirect_uri": "...", "code_verifier": "..." }`
    - जब authorize चरण में `code_challenge` उपयोग हुआ था, तो `code_verifier` भेजें; public clients `client_secret` छोड़ते हैं। JSON या form-encoded बॉडी स्वीकार होती हैं
-   - लौटाता है: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 43200, "refresh_token": "...", "scope": "..." }`
+   - लौटाता है: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 604800, "refresh_token": "...", "scope": "..." }`
 
 3. **Refresh token:** `POST /membership/oauth/token` (Public)
    - बॉडी: `{ "grant_type": "refresh_token", "refresh_token": "...", "client_id": "...", "client_secret": "..." }`
 
-Access tokens **12 घंटे** बाद समाप्त हो जाते हैं।
+Access tokens डिफ़ॉल्ट रूप से **7 दिन** बाद समाप्त हो जाते हैं (`expires_in` `604800` सेकंड है)। स्व-होस्टेड API `OAUTH_ACCESS_TOKEN_SECONDS` एनवायरनमेंट वेरिएबल से इसे बदल सकता है। Refresh tokens **90 दिन** बाद समाप्त होते हैं। refresh tokens कैसे रोटेट होते हैं, इसके लिए [Connected Apps](../connected-apps.md#refresh-token) देखें।
 
 ### Device Code Flow (RFC 8628)
 

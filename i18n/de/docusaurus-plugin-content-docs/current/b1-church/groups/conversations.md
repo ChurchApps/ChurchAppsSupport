@@ -32,7 +32,9 @@ Der Gruppenchat kann zwei Bereiche haben, je nachdem, welche deine Gemeinde für
 - **Chat** -- Diskussionen, in denen jedes Gruppenmitglied Nachrichten schreiben und auf andere antworten kann.
 - **Ankündigungen** -- Nachrichten von Gruppenleitern, die für alle Mitglieder wichtig sind. Normale Mitglieder können Ankündigungen lesen und darauf reagieren, aber nur Leiter können sie verfassen; anstelle eines Nachrichtenfeldes sehen normale Mitglieder "Nur Gruppenleiter können Ankündigungen verfassen."
 
-Sind beide Bereiche aktiviert, zeigt ein Streifen **Ankündigung** oben im Chat die neueste Ankündigung. Tippe auf **Alle Ankündigungen**, um den Ankündigungsbereich zu öffnen, und auf **Zurück zum Chat**, um zu den Diskussionen zurückzukehren. (Mitglieder sehen den Streifen erst, wenn die Gruppe mindestens eine Ankündigung hat.)
+Sind beide Bereiche aktiviert, zeigt ein Streifen **Ankündigung** oben im Chat die neueste Ankündigung. Tippe auf **Alle Ankündigungen**, um den Ankündigungsbereich zu öffnen, und auf **Zurück zum Chat**, um zu den Diskussionen zurückzukehren. (Mitglieder sehen den Streifen erst, wenn die Gruppe mindestens eine Ankündigung hat; Leitende sehen ihn sofort mit dem Text „Noch keine Ankündigungen“.) Das Nachrichtenfeld wechselt mit dem Bereich: **Nachricht senden…** im Chat, **Ankündigung verfassen…** bei Ankündigungen.
+
+Ein Glockensymbol im Chat-Kopf stummt die Chat-Benachrichtigungen dieser Gruppe ein oder aus („Benachrichtigungen an — zum Stummschalten klicken“ / „Benachrichtigungen stumm — zum Aktivieren klicken“). Es macht dasselbe wie der Schalter **Diese Gruppe stummschalten** auf der Seite der Gruppe.
 
 Hat deine Gemeinde nur einen der beiden Bereiche für diese Gruppe aktiviert, öffnet sich der Chat direkt in diesem Bereich. Sind beide ausgeschaltet, hat die Gruppe keinen Chat und keinen Abschnitt **Nachrichten**.
 
@@ -43,7 +45,9 @@ Hat deine Gemeinde nur einen der beiden Bereiche für diese Gruppe aktiviert, ö
 3. Schreibe deine Nachricht in das Feld **Nachricht senden…**.
 4. Tippe auf die Sendeschaltfläche, um sie mit der Gruppe zu teilen. Auf einem Telefon oder Tablet beginnt die Eingabetaste eine neue Zeile; am Computer sendet **Eingabe** und **Umschalt+Eingabe** beginnt eine neue Zeile.
 
-Deine Nachricht ist für alle Mitglieder der Gruppe sichtbar. Jede Nachricht zeigt, wann sie gesendet wurde: die Uhrzeit bei den heutigen Nachrichten, "gestern" und die Uhrzeit oder bei älteren das Datum und die Uhrzeit.
+Deine Nachricht ist für alle Mitglieder der Gruppe sichtbar. Jede Nachricht zeigt, wann sie gesendet wurde: „jetzt“ für die letzte Minute, die Uhrzeit bei den heutigen Nachrichten, "gestern" und die Uhrzeit oder bei älteren das Datum und die Uhrzeit. Ist noch nichts gepostet, sagt der Chat „Beginne die Unterhaltung“ -- „Sei die Erste, die etwas mit der Gruppe teilt.“. Kann eine Nachricht nicht gesendet werden, siehst du „Nachricht konnte nicht gesendet werden.“.
+
+Nachrichten anderer zeigen das Foto und den Namen des Absenders. Tippe auf eines von beidem, um das Profil dieser Person im [Mitgliederverzeichnis](../community/member-directory.md) zu öffnen, genau wie bei privaten Nachrichten.
 
 ## Deine Nachricht formatieren {#formatting-your-message}
 
@@ -61,13 +65,13 @@ Die Symbolleiste fügt deinem Text einfaches Markdown hinzu: `**bold**`, `_itali
 
 Du kannst jede Nachricht bearbeiten oder löschen, die du verfasst hast:
 
-1. Tippe unter deiner Nachricht auf die Schaltfläche **Weitere Optionen** (⋮), um das Nachrichtenmenü zu öffnen.
+1. Tippe unter deiner Nachricht auf die Schaltfläche **Nachrichtenaktionen** (⋮), um das Nachrichtenmenü zu öffnen.
 2. Wähle **Bearbeiten**, um den Nachrichtentext zu ändern, oder **Löschen**, um sie zu entfernen.
    - Beim Bearbeiten wird der Nachrichtentext zurück in das Eingabefeld geladen, darüber steht der Hinweis **Nachricht wird bearbeitet** (tippe auf **Abbrechen**, um das Bearbeiten zu beenden). Nimm deine Änderungen vor und sende sie, um sie zu speichern.
    - Beim Löschen erscheint eine Bestätigung **Nachricht löschen?**. Tippe auf **Löschen**, um die Nachricht für alle in der Unterhaltung dauerhaft zu entfernen.
 
 :::info
-Du kannst nur deine eigenen Nachrichten bearbeiten. Gruppenleiter können außerdem Nachrichten anderer Mitglieder löschen; normale Mitglieder sehen die Optionen nur bei ihren eigenen Nachrichten.
+Du kannst nur deine eigenen Nachrichten bearbeiten. Gruppenleiter können außerdem Nachrichten anderer Mitglieder löschen (das Menü bei der Nachricht einer anderen Person bietet nur **Löschen**); normale Mitglieder sehen die Optionen nur bei ihren eigenen Nachrichten. Schlägt ein Löschen fehl, siehst du „Die Nachricht konnte nicht gelöscht werden.“.
 :::
 
 ## Auf Nachrichten reagieren {#reacting-to-messages}
@@ -80,7 +84,7 @@ Im Gruppenchat kannst du auf jede Nachricht mit einem Emoji reagieren:
 Reaktionen erscheinen als kleine Chips unter der Nachricht mit der Anzahl der Personen, die das jeweilige Emoji verwendet haben. Deine eigene Reaktion ist hervorgehoben -- tippe auf den Chip (oder wähle dasselbe Emoji erneut), um sie zu entfernen, oder wähle ein anderes Emoji, um eine weitere hinzuzufügen. Reaktionen werden für alle im Chat live angezeigt.
 
 :::tip
-Gruppenunterhaltungen finden im Chat jeder Gruppe statt -- der frühere kombinierte [Timeline](../community/timeline.md)-Feed wurde eingestellt. Aktivitäten, die deine Aufmerksamkeit brauchen, erscheinen als Benachrichtigung unter dem Symbol **Glocke** in der App-Leiste.
+Gruppenunterhaltungen finden im Chat jeder Gruppe statt -- der frühere kombinierte [Timeline](../community/timeline.md)-Feed wurde eingestellt. Aktivitäten, die deine Aufmerksamkeit brauchen, erscheinen als Benachrichtigung unter dem Symbol **Glocke** in der App-Leiste. Sendet dir eine stark genutzte Gruppe mehr Benachrichtigungen, als dir lieb ist, aktiviere unten auf der Seite der Gruppe **Diese Gruppe stummschalten**, um Benachrichtigungen und E-Mails für ihre Nachrichten zu beenden (siehe [Gruppendetails](./group-details.md#member-view-logged-in)).
 :::
 
 ## Funktionen für Leiter {#leader-features}

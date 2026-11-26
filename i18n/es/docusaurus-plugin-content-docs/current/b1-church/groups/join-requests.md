@@ -31,7 +31,7 @@ Los grupos pueden tener diferentes políticas de ingreso definidas por sus admin
 1. Busca el grupo al que quieres unirte. Consulta [Explorar grupos](./browsing-groups.md) si necesitas ayuda para encontrarlo.
 2. Abre la página de detalles del grupo.
 3. Haz clic en **Solicitar unirse**.
-4. Aparece un cuadro de diálogo **Solicitar unirse** donde puedes escribir opcionalmente un **Mensaje (opcional)** para el líder del grupo, explicando por qué te gustaría unirte.
+4. Aparece un cuadro de diálogo **Solicitar unirse:** con el nombre del grupo en el encabezado ("Opcionalmente, incluye una breve nota para el líder del grupo.") donde puedes escribir un **Mensaje (opcional)** de hasta 1,000 caracteres para el líder del grupo, explicando por qué te gustaría unirte.
 5. Haz clic en **Enviar solicitud** para enviar tu solicitud.
 
 La página del grupo ahora muestra un aviso de **Solicitud pendiente** en lugar del botón. Los líderes del grupo recibirán una notificación sobre tu solicitud. Cuando la revisen, recibirás una notificación con el resultado.
@@ -58,7 +58,22 @@ Si cambias de opinión antes de que un líder revise tu solicitud:
 2. Busca tu solicitud en la sección **Solicitudes pendientes**.
 3. Haz clic en **Cancelar solicitud** junto a la solicitud.
 
-La solicitud se retira de inmediato y el líder ya no la verá.
+La solicitud se retira de inmediato y el líder ya no la verá. Si no se puede retirar, verás "No se pudieron guardar los cambios."
+
+## Aprobar solicitudes como líder {#approving-requests-as-a-leader}
+
+Si diriges un grupo, puedes gestionar sus solicitudes de ingreso directamente desde la página del grupo:
+
+1. Abre la página del grupo. Las solicitudes pendientes aparecen bajo **Solicitudes de ingreso** (con un número, por ejemplo "Solicitudes de ingreso · 2") en la parte superior de la sección **Miembros**, y en la parte superior de la lista **Todos los miembros**.
+2. Cada solicitud muestra el nombre y la foto de la persona, y su mensaje si escribió uno.
+3. Toca **Aprobar** para agregar a la persona al grupo. Aparece de inmediato en la lista de miembros.
+4. O toca **Rechazar** para declinar la solicitud.
+
+La solicitud desaparece de la lista en ambos casos, y la persona recibe una notificación con el resultado. Solo los líderes del grupo ven la lista de **Solicitudes de ingreso**, y se oculta cuando no hay nada pendiente. Si una solicitud no se puede actualizar, aparece "Esa solicitud no se pudo actualizar. Inténtalo de nuevo."
+
+:::info
+Rechazar en la app no pide un motivo. Para incluir un motivo al rechazar, usa B1 Admin; consulta [Solicitudes de ingreso a grupos](../../b1-admin/groups/group-join-requests.md#declining-a-request).
+:::
 
 ## Artículos relacionados {#related-articles}
 

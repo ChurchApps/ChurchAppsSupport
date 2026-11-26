@@ -29,7 +29,18 @@ L'éditeur de pages B1 est un créateur visuel glisser-déposer qui vous permet 
 1. Dans B1 Admin, ouvrez le [menu de navigation rapide](../introduction.md#getting-around-with-the-jump-menu) (la barre de recherche en haut à gauche), développez **Site web**, puis cliquez sur **Pages**.
 2. Repérez la page à modifier dans le tableau des pages et cliquez sur **Modifier le contenu**.
 
-L'éditeur s'ouvre en mode plein écran avec un aperçu en direct de votre page. La barre d'outils en haut comporte **Quitter**, l'état de publication de la page, **Annuler** et **Rétablir**, l'état de l'enregistrement, **Publier**, les boutons d'aperçu bureau et mobile, **Ajouter du contenu**, la vérification d'accessibilité, et un menu **Plus** (⋮). Cliquez sur **Ajouter du contenu** pour ouvrir le panneau **Ajouter des éléments** à gauche ; cliquez sur une section ou un élément pour ouvrir ses paramètres à droite.
+L'éditeur s'ouvre en mode plein écran avec un aperçu en direct de votre page. La barre d'outils en haut comporte, de gauche à droite :
+
+- **Quitter** -- quitte l'éditeur et ouvre l'[écran d'aperçu](./managing-pages.md#the-page-preview-screen) de la page (ou la liste des blocs lorsque vous modifiez un bloc).
+- L'étiquette **Page** ou **Bloc** avec son nom et, pour une page, une puce d'état : **En ligne dès l'enregistrement**, **Publiée** ou **Modifications non publiées** (voir [Enregistrer et publier](#saving-and-publishing)).
+- **Annuler** et **Rétablir**, puis l'état de l'enregistrement : **Enregistrement...**, **Toutes les modifications sont enregistrées** avec le délai écoulé, ou **Échec de l'enregistrement**.
+- **Publier** (pages seulement), les boutons d'aperçu **Bureau** et **Mobile**, et **Ajouter du contenu**.
+- L'icône **Vérifier l'accessibilité**, qui affiche un compte lorsque la page comporte des problèmes (voir [Vérificateur d'accessibilité](./accessibility-checker.md)).
+- Le menu **Plus** (⋮) avec **Voir l'historique**, **Abandonner les modifications non publiées** et **Désactiver la publication** (ces deux dernières seulement sur une page publiée), **Modifier le pied de page du site** (ouvre votre [bloc de pied de page](./blocks.md#your-site-footer-is-a-block)) et **Aide**.
+
+Cliquez sur **Ajouter du contenu** pour ouvrir le panneau **Ajouter des éléments** à gauche ; cliquez sur une section ou un élément pour ouvrir ses paramètres à droite.
+
+**Aide** ouvre **Bases de l'éditeur de pages**, une courte fiche avec des conseils pour ajouter, modifier et réorganiser le contenu, pour l'annulation et l'historique, et pour les raccourcis clavier, ainsi qu'un lien **Documentation complète** vers ce site.
 
 L'éditeur nécessite un écran d'au moins environ 880 pixels de large. Sur un téléphone, un message vous invite à ouvrir la page sur une tablette ou un ordinateur.
 
@@ -46,22 +57,29 @@ Chaque page est construite à partir de deux niveaux :
 
 ### Ajouter une section {#adding-a-section}
 
-1. Cliquez sur **Ajouter du contenu** et glissez **Section** sur la page. Vous pouvez aussi survoler l'espace entre deux sections et cliquer sur le bouton **+** (**Ajouter une section**) qui apparaît.
+1. Sur une page vide, cliquez sur **Ajouter votre première section** dans la zone **Cette page est vide**. Sinon, cliquez sur **Ajouter du contenu** et glissez **Section** sur la page, ou survolez l'espace entre deux sections et cliquez sur le bouton **+** (**Ajouter une section**) qui apparaît sur la ligne qui les sépare.
 2. Dans la boîte de dialogue **Choisir une disposition de section**, choisissez comment commencer :
-   - **À partir d'un modèle** — parcourez les modèles de section par catégorie (Accroche, À propos, Services, Personnes, Médias, Dons et Appel à l'action) et cliquez sur l'un d'eux pour l'insérer sous forme de section entièrement stylisée et préremplie. Vous pouvez tout personnaliser après l'ajout.
-   - **Section vierge** — une section vide à construire de zéro. Pour la diviser en colonnes, ajoutez un élément **Rangée** à l'intérieur.
+   - **À partir d'un modèle** -- cliquez sur une carte de modèle pour l'insérer sous forme de section entièrement stylisée et préremplie. Utilisez les pastilles en haut (**Tous**, **Accroche**, **À propos**, **Services**, **Personnes**, **Médias**, **Dons**, **Appel à l'action**) pour filtrer par catégorie. Les modèles sont :
+     - **Accroche** -- **Accroche centrée**, **Accroche divisée**, **Accroche en dégradé**
+     - **À propos** -- **Bienvenue**, **À propos de nous**, **Notre histoire**, **Témoignage**
+     - **Services** -- **Horaires des cultes**, **Nous trouver**
+     - **Personnes** -- **Rencontrez l'équipe**, **Ministères**, **Parcourir les groupes**, **Liste des groupes**, **FAQ**
+     - **Médias** -- **Dernières prédications**, **Regarder en ligne**
+     - **Dons** -- **Bannière de don**, **Modes de don**
+     - **Appel à l'action** -- **Appel à l'action**, **Se connecter**, **Galerie de photos**, **Bannière de verset**
+   - **Section vierge** -- une section vide à construire de zéro. Pour la diviser en colonnes, ajoutez un élément **Rangée** à l'intérieur.
 3. La nouvelle section apparaît dans l'aperçu. Cliquez dessus pour la sélectionner et configurer son arrière-plan, ses couleurs et ses autres options de style.
 
-Survoler une section affiche sa barre d'outils : poignée de déplacement, **Paramètres de la section**, **Monter la section**, **Descendre la section**, **Dupliquer la section**, **Essayer une autre disposition** et **Supprimer la section**.
+Survoler une section affiche sa barre d'outils, dans le coin supérieur droit : une poignée de déplacement (**Glisser pour réordonner**), **Paramètres de la section**, **Monter la section**, **Descendre la section**, **Dupliquer la section**, **Essayer une autre disposition** et **Supprimer la section**. Double-cliquer sur une partie vide d'une section ouvre aussi ses paramètres.
 
 ### Changer la disposition d'une section {#switching-a-sections-layout}
 
-Vous avez déjà construit une section mais vous voulez une autre structure ? Cliquez sur **Essayer une autre disposition** dans la barre d'outils de la section pour remplacer son agencement par une autre disposition de la galerie, tout en conservant votre contenu et vos éléments existants à leur place.
+Vous avez déjà construit une section mais vous voulez une autre structure ? Cliquez sur **Essayer une autre disposition** dans la barre d'outils de la section. La boîte de dialogue **Changer la disposition de la section** affiche la même galerie de modèles ; choisissez-en un, et vos titres, textes, boutons et photos existants sont versés dans la nouvelle disposition. Comme l'indique la boîte de dialogue, *Le contenu excédentaire qui ne tient pas dans la nouvelle disposition est supprimé. Utilisez l'annulation pour le restaurer.* Le bouton n'est proposé que pour les sections qui ont du contenu à reporter, et non pour les sections de [bloc réutilisable](./blocks.md).
 
 ### Ajouter des éléments à une section {#adding-elements-to-a-section}
 
 1. Cliquez sur **Ajouter du contenu** pour ouvrir le panneau **Ajouter des éléments**. Utilisez **Rechercher des éléments** ou les onglets (**Tous**, **Courants**, **Médias**, **Église**, **Avancé**, et **Blocs** dès que vous avez des [blocs réutilisables](./blocks.md)) pour trouver un élément.
-2. Glissez l'élément dans une section de l'aperçu, ou sélectionnez un élément sur la page puis cliquez sur une carte pour ajouter le nouvel élément juste après lui. Les éléments sont :
+2. Glissez l'élément dans une section de l'aperçu (une zone **Déposer ici pour ajouter l'élément** apparaît à l'endroit où il peut aller), ou sélectionnez un élément sur la page puis cliquez sur une carte pour ajouter le nouvel élément juste après lui. Survolez une carte pour lire sa description en une ligne. Les éléments sont (voir la [Référence des éléments](./element-reference.md) pour chacun de leurs réglages) :
    - **Rangée** -- Divise une section en colonnes côte à côte
    - **Boîte** -- Regroupe des éléments dans un conteneur stylisé
    - **Carrousel** -- Fait défiler une série de diapositives pleine largeur
@@ -91,7 +109,7 @@ Vous avez déjà construit une section mais vous voulez une autre structure ? Cl
    - **Texte avec photo** -- Texte et image côte à côte
    - **Logo** -- Le logo de votre église, tiré de [Apparence](./appearance.md)
    - **Diffusion** -- Votre lecteur de diffusion en direct, intégré directement sur la page
-   - **Balado** -- Une liste d'épisodes tirée d'une URL de flux RSS de balado externe que vous fournissez, avec des paramètres pour le nombre d'épisodes à afficher et pour afficher ou non les dates et les descriptions. Chaque épisode sur le site en ligne dispose d'un lecteur audio et d'un lien **Télécharger** qui enregistre le fichier audio de l'épisode sous le titre de l'épisode. Cet élément sert à mettre en avant n'importe quel flux de balado sur votre site ; pour publier vos propres prédications sous forme de balado, voir plutôt [Gérer les prédications](../sermons/managing-sermons.md#your-podcast-feed)
+   - **Balado** -- Une liste d'épisodes tirée d'une URL de flux RSS de balado externe que vous fournissez, avec des paramètres pour le nombre d'épisodes à afficher et pour afficher ou non les dates et les descriptions. Chaque épisode sur le site en ligne dispose d'un lecteur audio, d'un lien **Télécharger** qui enregistre le fichier audio de l'épisode sous le titre de l'épisode, et d'un bouton **Partager** qui envoie la page de l'épisode (ou son fichier audio lorsque le flux ne comporte pas de lien vers une page), en copiant le lien lorsque l'appareil ne permet pas de partager. Cet élément sert à mettre en avant n'importe quel flux de balado sur votre site ; pour publier vos propres prédications sous forme de balado, voir plutôt [Gérer les prédications](../sermons/managing-sermons.md#your-podcast-feed)
    - **Don** -- Un formulaire de don complet intégré à la page
    - **Lien de don** -- Un bouton qui ouvre votre page de dons
    - **HTML** -- Votre propre HTML brut, pour des usages avancés comme l'intégration d'un widget tiers (voir [Utiliser l'élément HTML](#using-the-html-element))
@@ -115,10 +133,10 @@ L'élément **Calendrier** affiche les événements de l'un de vos calendriers :
 2. Sous **Sélectionner le calendrier**, choisissez le groupe ou le calendrier.
 3. Sous **Affichage**, choisissez le mode d'affichage :
    - **Calendrier mensuel** -- Une grille mensuelle que les visiteurs peuvent parcourir. Chaque événement est coloré selon le groupe auquel il appartient, de sorte que les événements d'un groupe ont la même couleur sur chaque calendrier. B1 choisit les couleurs automatiquement ; il n'y a rien à configurer.
-   - **Événements à venir** -- Une grille de tuiles pour les 12 prochains événements, un événement récurrent étant affiché une seule fois à sa prochaine date. Chaque tuile affiche la photo de l'événement (ou son titre sur la couleur foncée de votre thème lorsqu'il n'y a pas de photo), un badge de date, le jour et l'heure, et la première ligne de sa description. Un bouton **S'abonner** au-dessus des tuiles permet aux visiteurs de copier le lien ICS du calendrier ou de le télécharger. Un réglage **Disposition** apparaît pour cet affichage : **Grille** (par défaut) ou **Défilement (automatique)**, qui place les tuiles dans une seule rangée qui défile d'elle-même (voir [Dispositions défilantes](#scrolling-layouts)). Pour un **Calendrier organisé**, activez le réglage **Badge de groupe** pour afficher le nom du groupe de chaque événement dans le coin supérieur droit de sa tuile, dans la couleur du calendrier de ce groupe. Les événements des groupes archivés ou confidentiels ne reçoivent pas de badge.
+   - **Événements à venir** -- Une grille de tuiles pour les prochains événements (12 par défaut ; modifiez-le avec le réglage **Nombre d'événements**), un événement récurrent étant affiché une seule fois à sa prochaine date. Chaque tuile affiche la photo de l'événement (ou son titre sur la couleur foncée de votre thème lorsqu'il n'y a pas de photo), un badge de date, le jour et l'heure, et la première ligne de sa description. Un bouton **S'abonner** au-dessus des tuiles permet aux visiteurs de copier le lien ICS du calendrier ou de le télécharger. Un réglage **Disposition** apparaît pour cet affichage : **Grille** (par défaut) ou **Défilement (automatique)**, qui place les tuiles dans une seule rangée qui défile d'elle-même (voir [Dispositions défilantes](#scrolling-layouts)). Pour un **Calendrier organisé**, activez le réglage **Badge de groupe** pour afficher le nom du groupe de chaque événement dans le coin supérieur droit de sa tuile, dans la couleur du calendrier de ce groupe. Les événements des groupes archivés ou confidentiels ne reçoivent pas de badge.
 4. Pour n'afficher que certains événements, saisissez une étiquette dans **Seulement les événements étiquetés** -- par exemple, `youth`. Seuls les événements dont les **étiquettes** comprennent ce mot apparaissent. Laissez le champ vide pour afficher tous les événements. Les étiquettes se définissent sur chaque événement ; voir [Ajouter et modifier des événements](../calendars/creating-calendars.md#adding-and-editing-events).
 
-Dans les deux affichages, cliquer sur un événement ouvre sa propre page sur votre site web. La page de l'événement affiche la photo, le titre, la date et l'heure, ainsi que la description, ainsi qu'un encadré avec **Quand** (y compris le modèle de répétition pour un événement récurrent) et **Où** (les salles réservées pour l'événement). Elle comporte aussi un bouton **S'inscrire à cet événement** lorsque l'inscription est activée, et un lien **Ajouter à mon calendrier** qui télécharge l'événement sous forme de fichier de calendrier. La page est conçue pour que les moteurs de recherche puissent afficher la date et les détails de l'événement dans leurs résultats. Les pages d'événements provenant de calendriers organisés affichés sur vos pages (pour les événements des six prochains mois) figurent aussi dans le plan de votre site, afin que les moteurs de recherche puissent les trouver.
+Dans les deux affichages, cliquer sur un événement ouvre sa propre page sur votre site web. La page de l'événement affiche la photo, le titre, la date et l'heure, ainsi que la description, plus un encadré avec **Quand** (y compris le modèle de répétition pour un événement récurrent) et **Où** (les salles réservées pour l'événement). Elle comporte aussi un bouton **S'inscrire à cet événement** lorsque l'inscription est activée, et un lien **Ajouter à mon calendrier** qui télécharge l'événement sous forme de fichier de calendrier. La page est conçue pour que les moteurs de recherche puissent afficher la date et les détails de l'événement dans leurs résultats. Les pages d'événements provenant de calendriers organisés affichés sur vos pages (pour les événements des six prochains mois) figurent aussi dans le plan de votre site, afin que les moteurs de recherche puissent les trouver.
 
 ### Dispositions défilantes {#scrolling-layouts}
 
@@ -130,31 +148,48 @@ La disposition **Défilement (automatique)** du **Répertoire des groupes**, de 
 
 Sur les appareils dont la réduction des animations est activée, la rangée reste immobile et les visiteurs la font défiler eux-mêmes en glissant ou en faisant défiler la page. Si toutes les tuiles tiennent à l'écran, la rangée ne bouge pas et aucun point n'apparaît.
 
-### Réordonner le contenu {#reordering-content}
+### Sélectionner et disposer les éléments {#selecting-and-arranging-elements}
 
-Glissez les sections ou les éléments à l'aide de l'icône de poignée (six points) à gauche de chaque élément pour les réordonner. Vous pouvez glisser des éléments à l'intérieur d'une section ou les déplacer d'une section à l'autre.
+Cliquez sur un élément pour le sélectionner. Un mince contour marque la sélection, une petite barre d'outils apparaît au-dessus avec **Dupliquer**, **Monter**, **Descendre** et **Supprimer**, et les paramètres de l'élément s'ouvrent dans le panneau de droite. L'en-tête du panneau affiche un fil d'Ariane de l'emplacement de l'élément -- par exemple **Section > Rangée > Colonne > Image** -- et vous pouvez cliquer sur n'importe quelle partie pour accéder à cette section, cette rangée ou cette colonne (le panneau appelle une colonne sélectionnée un **Conteneur de disposition**). Appuyez sur **Échap** pour désélectionner.
+
+Lorsqu'un élément est sélectionné, vous pouvez aussi faire glisser les petites poignées sur ses bords pour modifier son espacement directement sur la page : les poignées bleues règlent la marge (l'espace à l'extérieur de l'élément), et les poignées orange règlent le rembourrage (l'espace à l'intérieur). Une info-bulle affiche la valeur pendant que vous faites glisser.
+
+Pour réordonner, glissez les sections ou les éléments à l'aide de l'icône de poignée (six points) pour les déplacer. Vous pouvez glisser des éléments à l'intérieur d'une section ou les déplacer d'une section à l'autre ; pendant le glissement, les zones **Défiler vers le haut** et **Défiler vers le bas** apparaissent en haut et en bas d'une longue page pour que vous puissiez atteindre le reste. Supprimer un élément ou une section demande une confirmation (**Supprimer l'élément ?** / **Supprimer la section ?**) ; les deux peuvent être annulés immédiatement avec **Annuler**.
+
+### Raccourcis clavier {#keyboard-shortcuts}
+
+- **Ctrl+Z** / **Cmd+Z** -- Annuler ; **Ctrl+Maj+Z** (ou **Ctrl+Y**) / **Cmd+Maj+Z** -- Rétablir
+- **Suppr** ou **Retour arrière** -- supprimer l'élément sélectionné (après confirmation)
+- **Ctrl+D** / **Cmd+D** -- dupliquer l'élément sélectionné
+- **Alt+Haut** / **Alt+Bas** -- monter ou descendre l'élément sélectionné
+- **Échap** -- désélectionner et fermer le panneau de paramètres
+
+Les raccourcis sont ignorés pendant que vous saisissez du texte dans une zone de texte, afin de ne pas interférer avec la modification du contenu.
 
 ## Mettre en forme votre page {#styling-your-page}
 
 ### Styles de section {#section-styles}
 
-Cliquez sur une section pour ouvrir son panneau de style. Vous pouvez définir :
+Cliquez sur une section (ou sur son bouton **Paramètres de la section**) pour ouvrir le panneau **Modifier la section**. Vous pouvez définir :
 
-- **Couleurs** -- Dans l'onglet **Suggérées**, cliquez sur l'une des combinaisons de couleurs de votre palette. Dans l'onglet **Personnalisé**, définissez le **type d'arrière-plan** (**Couleur**, **Image** ou **Vidéo YouTube**) ainsi que les couleurs des titres, du texte et des liens. Avec un arrière-plan image, cliquez sur l'image pour définir son point focal (la partie conservée visible lorsque l'image est recadrée), et utilisez **Couleur de superposition** et **Opacité de l'arrière-plan** pour teinter l'image afin que le texte reste lisible.
-- **Visibilité** -- **Masquer sur ordinateur** ou **Masquer sur mobile**
-- **Styles** -- Ajoutez des réglages de style individuels, comme le rembourrage supérieur et inférieur, pour tous les appareils, pour l'ordinateur seulement ou pour le mobile seulement
-- **Animations** -- Un effet et une vitesse pour l'apparition de la section lorsqu'elle défile dans la vue
-- **Séparateurs de forme** -- Des formes décoratives (vague, vagues, oblique, courbe, pics et triangle) sur le bord supérieur ou inférieur de la section, avec des options de couleur, de hauteur et de retournement
+- **ID** -- un nom d'ancre facultatif pour la section, comme `staff`. Les visiteurs peuvent alors y accéder directement avec un lien comme `/about#staff`, et un lien de navigation peut pointer vers elle de la même façon.
+- **Couleurs actuelles** -- un échantillon affiche les couleurs actuelles de l'arrière-plan et du texte de la section. Dans l'onglet **Suggérées**, cliquez sur l'une des combinaisons construites à partir de votre [palette](./appearance.md#color-palette) ; seules les paires au contraste suffisant sont proposées, et une couleur de lien assortie est choisie pour vous. Dans l'onglet **Personnalisé**, réglez le **Type d'arrière-plan** -- **Couleur** (un sélecteur de couleur, une rangée de gris, les échantillons de votre palette ou une valeur saisie dans **Arrière-plan**), **Image** (**Sélectionner une photo** dans votre galerie) ou **Vidéo Youtube** (saisissez l'**ID Youtube**) -- et choisissez la **Couleur des titres**, la **Couleur du texte** et la **Couleur des liens** parmi les échantillons de votre palette. Avec un arrière-plan image, cliquez sur l'image pour définir son **Point focal** (la partie conservée visible lorsque l'image est recadrée), et utilisez l'**Opacité de l'arrière-plan** (de 0 à 1) et la **Couleur de superposition** pour teinter l'image afin que le texte reste lisible.
+- **Visibilité** -- **Masquer sur ordinateur** ou **Masquer sur mobile**.
+- **Styles** -- des réglages par section pour la bordure, la couleur, la police, la hauteur, la hauteur de ligne, la marge, le rembourrage et la largeur, pour **Tous**, **Ordinateur seulement** ou **Mobile seulement** (voir [Styles pour une seule section ou un seul élément](#styles-for-one-section-or-element)).
+- **Animations** -- un **Animation à l'apparition** et une **Vitesse d'apparition** pour l'arrivée de la section dans la vue lors du défilement (mêmes choix que pour les éléments ; voir le [groupe Animation](./element-reference.md#animation-group)).
+- **Séparateurs de forme** -- un **Séparateur supérieur** et un **Séparateur inférieur**. Choisissez une **Forme** (**Aucune**, **Vague**, **Vagues**, **Oblique**, **Courbe**, **Triangle** ou **Pics**), puis sa **Couleur**, sa **Hauteur** en pixels (60 par défaut) et **Retourner horizontalement** pour la refléter.
 
-Les paramètres de section comportent aussi **Dupliquer** et **Convertir en bloc**, qui copie la section dans un nouveau [bloc réutilisable](./blocks.md).
+Cliquez sur **Enregistrer** pour appliquer vos modifications, ou sur **Annuler** pour les abandonner. L'en-tête du panneau comporte aussi **Dupliquer**, qui crée une copie de la section sous elle, et **Convertir en**, qui copie la section dans un nouveau [bloc de section réutilisable](./blocks.md) après que vous lui avez donné un nom. **Supprimer** retire la section et tout ce qu'elle contient.
 
-### Styles d'élément {#element-styles}
+Une section qui est un [bloc de section](./blocks.md) placé n'affiche qu'une liste **Bloc** pour choisir le bloc à afficher ; modifiez le contenu du bloc depuis **Site web > Blocs**.
 
-Cliquez sur n'importe quel élément pour ouvrir son panneau de style. Les options courantes comprennent la taille de police, la couleur, l'alignement, la marge et le rembourrage. Pour les images, vous pouvez définir le texte alternatif et les cibles des liens.
+### Paramètres d'élément {#element-settings}
+
+Cliquez sur n'importe quel élément pour ouvrir son panneau **Modifier l'élément**. La plupart des éléments comportent trois groupes -- **Contenu** (les champs propres à l'élément), **Style** (les ajustements d'espacement, de taille, de bordure, de couleur et de police) et **Animation** -- ainsi que les commutateurs **Masquer sur ordinateur** et **Masquer sur mobile** en haut. Cliquez sur **Enregistrer** pour conserver vos modifications. Les champs **Contenu** de chaque élément sont listés dans la [Référence des éléments](./element-reference.md).
 
 ### Styles pour une seule section ou un seul élément {#styles-for-one-section-or-element}
 
-Pour un contrôle plus précis, ouvrez le panneau **Styles** dans les paramètres d'une section ou d'un élément et cliquez sur **Ajouter un style** sous **Tous**, **Ordinateur seulement** ou **Mobile seulement**. Chaque style ne s'applique qu'à cette section ou à cet élément, de sorte qu'il n'affecte pas le reste de la page.
+Pour un contrôle plus précis, ouvrez le panneau **Styles** dans les paramètres d'une section ou le groupe **Style** dans les paramètres d'un élément, puis cliquez sur **Ajouter un style** sous **Tous**, **Ordinateur seulement** ou **Mobile seulement**. Choisissez une **Propriété** (comme **Rembourrage haut**, **Taille de police**, **Couleur d'arrière-plan** ou **Ombre du texte**), saisissez une valeur, puis cliquez sur **Mettre à jour** ; cliquez sur un style existant pour le modifier, ou sur **Supprimer** pour le retirer. Chaque style ne s'applique qu'à cette section ou à cet élément, de sorte qu'il n'affecte pas le reste de la page. La liste complète des propriétés se trouve dans la [Référence des éléments](./element-reference.md#style-group).
 
 :::tip
 Si vous avez besoin d'appliquer des styles à l'ensemble de votre site -- comme une police personnalisée ou une couleur globale -- utilisez plutôt les réglages d'[Apparence](./appearance.md) au lieu de CSS personnalisé sur des pages individuelles.
@@ -173,7 +208,7 @@ Pour voir la page en ligne exactement comme les visiteurs, revenez à la liste d
 
 ## Vérifier l'accessibilité {#checking-accessibility}
 
-Cliquez sur l'icône **Vérifier l'accessibilité** dans la barre d'outils (elle affiche un compte lorsque des problèmes sont détectés) pour lancer une vérification rapide des problèmes courants -- images sans texte alternatif, contraste de couleurs insuffisant ou titres dans le désordre. Chaque problème renvoie directement à l'élément à corriger, afin que vous puissiez le réparer sur place.
+Cliquez sur l'icône **Vérifier l'accessibilité** dans la barre d'outils (elle affiche un compte lorsque des problèmes sont détectés) pour ouvrir le panneau **Accessibilité**, qui liste les textes alternatifs manquants, les contrastes de couleurs insuffisants, les titres dans le désordre et les liens sans texte, regroupés par section avec un bouton **Afficher dans la page** pour chacun. Voir le [Vérificateur d'accessibilité](./accessibility-checker.md) pour chaque règle et la façon de la corriger.
 
 ## Annuler des modifications {#undoing-changes}
 
@@ -190,7 +225,7 @@ Les modifications apportées après le point restauré restent dans l'historique
 
 ## Enregistrer et publier {#saving-and-publishing}
 
-Les modifications sont enregistrées automatiquement au fur et à mesure de votre travail. Un indicateur d'état dans la barre d'outils indique si vos modifications ont été enregistrées.
+Déplacer, dupliquer et supprimer des sections et des éléments, faire glisser les poignées d'espacement et ajouter du contenu sont enregistrés dès que vous les effectuez ; les modifications faites dans un panneau de paramètres sont enregistrées lorsque vous cliquez sur son bouton **Enregistrer**. L'indicateur d'état de la barre d'outils affiche **Enregistrement...** pendant un enregistrement, **Toutes les modifications sont enregistrées** (avec le délai écoulé) lorsque tout est stocké, ou **Échec de l'enregistrement** si un enregistrement a échoué -- dans ce cas, vérifiez votre connexion et refaites la modification.
 
 ### État brouillon et publié {#draft-and-published-state}
 
@@ -212,6 +247,9 @@ Utilisez le flux brouillon/publication lorsque vous voulez préparer une page --
 
 ## Articles connexes {#related-articles}
 
+- [Référence des éléments](./element-reference.md) -- Chaque élément et chacun de ses réglages
+- [Vérificateur d'accessibilité](./accessibility-checker.md) -- Ce que l'éditeur vérifie et comment corriger chaque problème
+- [Blocs réutilisables](./blocks.md) -- Créer un contenu une fois et le placer sur plusieurs pages
 - [Gérer les pages](./managing-pages.md) -- Créer des pages, définir les URL et gérer la navigation du site
 - [Apparence](./appearance.md) -- Définir les couleurs, les polices et l'image de marque à l'échelle du site
 - [Fichiers](./files.md) -- Téléverser des images et des documents à utiliser dans l'éditeur

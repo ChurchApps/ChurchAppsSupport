@@ -41,6 +41,16 @@ Pareho ang mga hakbang -- sa seksyong **Demographics**, lagyan ng check ang **An
 Parehong galing sa mga field ng birth date at anniversary sa profile ng bawat tao ang dalawang listahan -- kung may kulang sa listahan, kailangan lang idagdag ang petsa sa profile niya.
 :::
 
+## Ang Birthdays by Month Report
+
+May nakahanda ring report ang B1 na **Birthdays by Month**. Wala ito sa mga menu, kaya direktang pumunta sa **admin.b1.church/reports/birthdays** (i-bookmark ito) -- kailangan mo ng permiso para makita ang People.
+
+1. Sa panel na **Filter Report**, piliin ang **Month**. Opsyonal, pumili ng **Group** para ilista lamang ang mga miyembro ng isang klase o grupo, gaya ng klase ng mga bata.
+2. I-click ang **Run Report**.
+3. Inililista ng resulta table ang **Birthday** at **Name** ng bawat tao. Gamitin ang print icon para i-print ito.
+
+Pareho ang mga taong ipinapakita ng report sa filter na **Birth Month** sa itaas, pero bilang simpleng printable table na walang column na kailangang i-set up, kaya ito ang mas mabilis na pagpipilian para sa listahan sa bulletin. Mas mainam ang People search kapag gusto mo ring makita ang mga edad, mag-email sa mga tao, o i-save ang search bilang [list](../people/lists.md). Nasa **/reports/anniversaries** ang katumbas na **Anniversaries by Month** report; tingnan ang [Anniversary List](./anniversary-report.md#the-anniversaries-by-month-report).
+
 :::info
-Sa mga naunang bersyon ng B1 Admin, may naka-link na hiwalay na Birthdays report sa menu. Tinanggal na ang link na iyon -- ang mga filter sa People search sa itaas ang kasalukuyang paraan, at sakop na rin nila ang mga anibersaryo.
+Sa mga naunang bersyon ng B1 Admin, may naka-link na Birthdays report mula sa menu. Tinanggal na ang link na iyon, kaya abutin ang report sa pamamagitan ng address nito, o gamitin ang mga filter sa People search sa itaas, na sakop na rin ang mga anibersaryo.
 :::

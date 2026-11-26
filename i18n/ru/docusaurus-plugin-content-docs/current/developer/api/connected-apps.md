@@ -107,7 +107,7 @@ B1 поддерживает три потока OAuth, все определен
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 

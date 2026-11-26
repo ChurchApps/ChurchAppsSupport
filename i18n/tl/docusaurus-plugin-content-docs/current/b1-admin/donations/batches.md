@@ -29,7 +29,7 @@ Kapag pumunta ka sa **Donations > Batches**, makikita mo ang listahan ng iyong m
 - **Total** -- ang pinagsamang halaga sa piso
 - **Status** -- **Open** o **Closed** (tingnan ang [Pagsasara at Muling Pagbubukas ng Batch](#closing-and-reopening-a-batch))
 
-Sa ibabaw ng listahan, may mga year button na nagpapakita lamang ng batch mula sa isang taon, o **All** para sa lahat ng batch. Isang linyang buod ang nagpapakita ng bilang ng batch, bilang ng handog, at kabuuang halaga ng mga batch na ipinapakita.
+Sa ibabaw ng listahan, may mga year button na nagpapakita lamang ng batch mula sa isang taon, o **All** para sa lahat ng batch. Sa tabi nila, sinasala ng mga status button na **All**, **Open**, at **Closed** ang listahan ayon sa status. Nagbubukas ang pahina sa **Open**, kaya nakikita mo ang mga batch na ginagawa pa, at ang mga tapos nang batch ay isang click lamang sa ilalim ng **Closed** o **All**. Kapag sarado na ang lahat ng batch, sinasabi ito ng listahan at itinuturo ka sa **All**. Isang linyang buod ang nagpapakita ng bilang ng batch, bilang ng handog, at kabuuang halaga ng mga batch na ipinapakita.
 
 ## Paggawa ng Bagong Batch {#creating-a-new-batch}
 
@@ -46,7 +46,7 @@ Lumalabas sa listahan ang bago mong batch, handang lagyan ng donasyon.
 - **I-edit ang detalye ng batch** -- i-click ang **Edit** button sa row ng batch (o ang **Edit Batch** sa itaas ng bukas na batch) para baguhin ang pangalan o petsa nito. Tanging ang may **Edit Donations** ang makakakita ng **Delete** doon; ang pagbura ng batch ay nag-aalis ng mga donasyong nasa loob nito, at kung buburahin mo ito mula sa sarili nitong page, babalik ka sa listahan ng Batches.
 - **Pag-uri-uri** -- gamitin ang mga column header para i-sort ang mga batch ayon sa pangalan o petsa.
 - **Export** -- i-click ang **Export** sa itaas ng pahina para i-download ang mga ipinapakitang batch bilang spreadsheet (CSV).
-- **Mga pumalyang event** -- kung nag-ulat ang iyong payment gateway ng mga problema, may lalabas na **Failed events** button (kasama ang bilang ng hindi pa naaayos na event) sa itaas ng pahina. I-click ito para ipakita o itago ang listahan ng mga event sa ibaba ng mga batch.
+- **Mga pumalyang event** -- kung nag-ulat ang iyong payment gateway ng mga problema, may lalabas na **Failed events** button (kasama ang bilang ng hindi pa naaayos na event) sa itaas ng pahina. I-click ito para ipakita o itago ang listahan ng mga event sa ibaba ng mga batch, kung saan maaari mong markahang naayos ang bawat isa. Tingnan ang [Failed Gateway Events on the Batches Page](failed-gifts.md#failed-gateway-events-on-the-batches-page).
 - **Import mula sa Stripe** -- i-click ang **Import missing Stripe transactions** sa itaas ng pahina para buksan ang [Stripe Import](stripe-import.md) tool. Lumalabas lamang ang button na ito kapag Stripe ang giving gateway ng iyong simbahan.
 
 ## Sino ang Nagtala ng Bawat Handog {#who-entered-each-gift}
@@ -88,7 +88,7 @@ Karaniwang setup ang isang "Counting Team" role na may **Enter Donations** at **
 Buksan ang batch at i-click ang **Print** sa itaas ng listahan ng donasyon para mag-print ng papel na kopya para sa iyong counting team o talaan ng deposito. Kasama sa printout ang:
 
 - Ang letterhead ng iyong simbahan -- ang iyong logo (ang **Light Background Logo** mula sa [Website > Appearance](../website/appearance.md), kung nag-upload ka nito) na may pangalan ng simbahan sa ilalim -- pagkatapos ang pangalan ng batch at petsa ng batch
-- Bawat donasyon sa batch, kasama ang pangalan ng donor, sino ang nagtala, paraan, mga tala, petsa, at halaga (ang mga na-refund na handog ay may guhit at minarkahang refunded)
+- Bawat donasyon sa batch, kasama ang pangalan ng donor, sino ang nagtala, paraan, mga tala, petsa, at halaga (ang mga na-refund na handog ay may guhit at minarkahang refunded, at hindi isinasama sa mga subtotal)
 - **Fund Subtotals** -- ang kabuuang ibinigay sa bawat fund sa batch
 - **Batch Total** -- ang pinagsamang halaga ng buong batch
 
@@ -111,3 +111,5 @@ Pangalanan nang pare-pareho ang iyong mga batch para madaling hanapin sa susunod
 ## Mga Susunod na Hakbang {#next-steps}
 
 Kapag mayroon ka nang batch, tingnan ang [Recording Donations](recording-donations.md) para matutunan kung paano magdagdag ng indibidwal na donasyon dito. Maaari mo ring [i-import ang mga transaksyon sa Stripe](stripe-import.md) para awtomatikong gumawa ng batch mula sa online giving.
+
+Naghahanap ka ba ng pahinang **Batches** sa ilalim ng **Settings**? Iyon ay para sa mga bulk na pagbabago sa mga tao at grupo at mga import na maaaring i-undo; tingnan ang [Batches (Settings)](../settings/batches.md).

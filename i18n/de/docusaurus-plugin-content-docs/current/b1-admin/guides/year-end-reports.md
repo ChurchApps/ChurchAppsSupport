@@ -7,7 +7,7 @@ description: "Schließen Sie in B1 Admin die Spendenaufzeichnungen des Jahres ab
 
 <div class="article-intro">
 
-Gehen Sie den Jahresabschluss Schritt für Schritt durch: Spendenaufzeichnungen finalisieren, Fondseinstellungen prüfen und steuerlich absetzbare Spendenbescheinigungen für jeden Spender erstellen. Dies geschieht in der Regel Anfang Januar für das vorangegangene Kalenderjahr.
+Gehen Sie den Jahresabschluss Schritt für Schritt durch: Spendenaufzeichnungen finalisieren, Fondseinstellungen prüfen und steuerlich absetzbare Spendenbescheinigungen für jeden Spender erstellen. Dies geschieht in der Regel Anfang Januar für das vorangegangene Kalenderjahr. Wenn das Steuerjahr Ihrer Gemeinde in einem anderen Monat beginnt, legen Sie **Steuerjahr beginnt im** (Schritt 4) fest und führen Sie diesen Prozess nach Abschluss dieses Jahres aus.
 
 </div>
 
@@ -64,8 +64,9 @@ Erstellen Sie die offiziellen Spendenbescheinigungen für Ihre Spender.
 Folgen Sie der Anleitung [Spendenbescheinigungen](../donations/giving-statements.md), um:
 
 1. im Sprungmenü **Spenden > Spendenbescheinigungen** zu wählen
-2. das **Jahr** auszuwählen und die Übersichtszahlen zu prüfen. Gemeinden in Kanada, Australien oder Neuseeland können auf **Bescheinigungsformat** klicken, um zum offiziellen Quittungsformat ihres Landes zu wechseln
-3. Ihre Download-Methode wählen:
+2. auf **Bescheinigungsformat** klicken und vor dem Drucken die [Einstellungen der Bescheinigung](../donations/giving-statements.md#statement-settings) prüfen: **Steuernummer** und **Organisationsadresse** (auf der Standardbescheinigung gedruckt, wenn ausgefüllt), **Steuerhinweis** (Ihr eigener Wortlaut anstelle des Standardsatzes „keine Waren oder Dienstleistungen“) und **Steuerjahr beginnt im** (Januar, sofern Ihr Steuerjahr nicht in einem anderen Monat beginnt). Gemeinden in Kanada, Australien oder Neuseeland können außerdem das **Bescheinigungsformat** auf das offizielle Quittungsformat ihres Landes umstellen.
+3. zurück auf der Seite Spendenbescheinigungen das **Jahr** auswählen und die Übersichtszahlen prüfen
+4. Ihre Download-Methode wählen:
    - **ZIP herunterladen** – einzelne CSV-Dateien, eine pro Spender
    - **Alle drucken** – druckbare Ansicht, bei der jede Bescheinigung auf einer neuen Seite steht und oben Ihr Gemeindelogo erscheint (sofern Sie eines hochgeladen haben)
 
@@ -89,7 +90,7 @@ Ihre Jahresendberichte zu Spenden sind fertig. Die Spender haben ihre steuerlich
 - [Stripe-Import](../donations/stripe-import.md) — Online-Transaktionen importieren
 - [Spendenberichte](../donations/donation-reports.md) — Spendentrends und Summen ansehen
 - [Fonds](../donations/funds.md) — Fonds und Einstellungen zur Steuerabsetzbarkeit verwalten
-- [Spendenbescheinigungen](../donations/giving-statements.md) — Bescheinigungen zum Jahresende erstellen
+- [Spendenbescheinigungen](../donations/giving-statements.md) — Bescheinigungen zum Jahresende erstellen und sehen, [was auf einer Bescheinigung steht](../donations/giving-statements.md#whats-on-a-statement)
 - [Spenden erfassen](../donations/recording-donations.md) — Bar- und Scheckspenden manuell eintragen
 - [Spendenhistorie (Web)](../../b1-church/giving/donation-history.md) — Ansicht für Mitglieder im Selbstservice
 - [Anleitung: Online-Spenden einrichten](./online-giving.md) — erste Einrichtung von Stripe und Spenden

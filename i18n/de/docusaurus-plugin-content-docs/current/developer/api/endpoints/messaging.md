@@ -287,10 +287,11 @@ Verwaltet SMS-Texting-Anbieter, den Versand von Gruppennachrichten per SMS und d
 | GET | `/inboundUrl` | JWT | `texting.send` oder `settings.edit` | `{ url }` -- die eingehende Webhook-URL (STOP) der Gemeinde, die beim Anbieter eingetragen wird |
 | POST | `/inbound/:churchId/:token` | Öffentlich | — | Webhook für eingehende Nachrichten des Anbieters. `token` ist ein HMAC der Gemeinde-ID. Eine Antwort, die genau einem Stopp-Wort entspricht (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`), markiert jede passende Person als `optedOut` und schaltet deren `allowSms` aus. Gibt `{ optedOut: <count> }` zurück; andere Antworten geben `{ optedOut: 0 }` zurück |
 | GET | `/preview/:groupId` | JWT | — | Zeigt Empfänger einer Gruppen-SMS in der Vorschau (Anzahl berechtigter, abgemeldeter und Personen ohne Telefonnummer) |
+| POST | `/preview` | JWT | `texting.send` | Zeigt Empfänger für eine Liste von Personen in der Vorschau. Body: `{ personIds }`. Liefert `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. Unterstützt die Massenaktion **SMS** auf der Seite Personen |
 | GET | `/sent` | JWT | — | Lädt alle versendeten SMS-Datensätze der Gemeinde |
 | GET | `/sent/:id/details` | JWT | — | Lädt eine versendete SMS mit Zustellprotokollen je Empfänger |
 | POST | `/providers` | JWT | — | Speichert Texting-Anbieter (Stapel). Verschlüsselt API-Zugangsdaten |
-| POST | `/send` | JWT | — | Sendet eine SMS an alle berechtigten Mitglieder einer Gruppe. Body: `{ groupId, message }`. Platzhalterfelder (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) werden pro Empfänger aufgelöst |
+| POST | `/send` | JWT | `texting.send` | Sendet eine SMS an alle berechtigten Mitglieder einer Gruppe oder an eine Liste von Personen. Body: `{ groupId, message }` oder `{ personIds, message }`. Personen ohne Mobiltelefon oder mit Abmeldung werden übersprungen. Platzhalterfelder (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) werden pro Empfänger aufgelöst |
 | POST | `/sendPerson` | JWT | — | Sendet eine SMS an eine einzelne Person. Body: `{ personId, phoneNumber, message }`. Platzhalterfelder werden aufgelöst, und der aufgelöste Text wird protokolliert |
 | DELETE | `/providers/:id` | JWT | — | Löscht einen Texting-Anbieter |
 
@@ -330,8 +331,9 @@ Verwaltet wiederverwendbare E-Mail-Vorlagen und das Versenden vorlagenbasierter 
 | GET | `/sendStatus` | JWT | `groupMembers.edit` oder `tasks.admin` | Der E-Mail-Status der Gruppen der Gemeinde: `{ approved, paused, remaining, requested }`. Der Dialog E-Mail senden im B1Admin und die Workflow-Aktion **E-Mail senden** nutzen ihn, um zu warnen, wenn keine E-Mails versendet werden |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Bittet den Support, die Gemeinde für Gruppen-E-Mails freizuschalten (höchstens einmal pro Gemeinde und Woche) |
 | GET | `/preview/:groupId` | JWT | — | Zeigt die E-Mail-Zustellung für eine Gruppe in der Vorschau (Anzahl berechtigter Empfänger, Mitglieder ohne E-Mail) |
+| POST | `/preview` | JWT | `groupMembers.edit` | Zeigt die E-Mail-Zustellung für eine Liste von Personen in der Vorschau. Body: `{ personIds }`. Liefert `{ totalMembers, eligibleCount, noEmailCount }`. Unterstützt die Massenaktion **E-Mail** auf der Seite Personen |
 | POST | `/` | JWT | — | Erstellt oder aktualisiert E-Mail-Vorlagen (Stapel) |
-| POST | `/send` | JWT | — | Sendet eine vorlagenbasierte E-Mail an alle Mitglieder einer Gruppe. Body: `{ groupId, subject, htmlContent }` |
+| POST | `/send` | JWT | `groupMembers.edit` | Sendet eine vorlagenbasierte E-Mail an alle Mitglieder einer Gruppe oder an eine Liste von Personen. Body: `{ groupId, subject, htmlContent, sendCopy? }` oder `{ personIds, subject, htmlContent, sendCopy? }`. Mit `sendCopy: true` und mindestens einem erfolgreichen Versand erhält auch der Absender eine Kopie (Platzhalter mit den Angaben des Absenders gefüllt, auf das tägliche Limit der Gemeinde angerechnet); die Antwort enthält dann `copySent` |
 | DELETE | `/:id` | JWT | — | Löscht eine E-Mail-Vorlage |
 
 ### Beispiel: E-Mail an eine Gruppe senden {#example-send-email-to-group}

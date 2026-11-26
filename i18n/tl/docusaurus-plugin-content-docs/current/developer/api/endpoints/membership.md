@@ -250,6 +250,8 @@ Batayang path: `/membership/questions`
 | POST | `/` | JWT | Access sa form | Lumikha o mag-update ng mga tanong (awtomatikong nagtatalaga ng sort order) |
 | DELETE | `/:id?formId=` | JWT | Access sa form | Burahin ang isang tanong |
 
+Ang opsyonal na `showIf` ng isang tanong (`{ questionId, value }`, o `null`) ang nagpapagawa rito na kondisyonal: ipinapakita lamang ito ng form kapag nasagutan ang tanong na `questionId`, o, kapag nakatakda ang `value`, kapag nasagutan ito ng value na iyon (para sa Checkbox trigger, kapag kabilang sa mga piniling opsyon ang `value`). Itinatago ng form renderer sa `@churchapps/apphelper` (`QuestionVisibility`) ang mga hindi natugmang tanong, nilalaktawan ang mga ito sa mga pagsusuri ng kinakailangang sagot at bayad, at tinatanggal ang kanilang mga sagot sa submission. Hindi pinapansin ang kondisyong tumuturo sa naburang tanong.
+
 ## Answers
 
 Batayang path: `/membership/answers`

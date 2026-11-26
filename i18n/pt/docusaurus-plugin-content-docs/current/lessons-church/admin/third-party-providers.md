@@ -21,26 +21,26 @@ O Lessons.church oferece suporte a provedores externos de currículo por meio do
 
 ## Adicionando um Provedor
 
-1. Clique em **External Providers** na navegação do Lessons.church. A página **External Lesson Providers** será aberta.
+1. Faça login e abra **Schedules** no menu do seu nome, depois clique em **External Providers** no menu secundário. A página **External Lesson Providers** será aberta.
 2. Clique em **Add Provider**. Se ainda não tiver adicionado nenhum, clique em **Add First Provider**.
 3. Digite um **Provider Name**. Este é o nome que sua equipe verá ao escolher o provedor.
 4. Digite a **API URL**. Este é o endereço onde o provedor publica seu currículo no Open Lesson Format.
 5. Clique em **Save**.
 
-O provedor é adicionado apenas para a sua igreja. Ele passa a aparecer como opção em **Provider** quando você [agenda uma lição](../classrooms/scheduling-lessons.md) para uma classe, e em **Source** quando você cria um [plano anual](./managing-year-plans.md).
+O provedor é adicionado apenas para a sua igreja. Ele passa a aparecer como opção em **Provider** quando você [agenda uma lição](../classrooms/scheduling-lessons.md) para uma classe, e em **Source** quando você cria um [plano anual](./managing-year-plans.md). O Lessons.church lê o catálogo do provedor sempre que você abre esses formulários, então novos conteúdos do provedor aparecem sem nenhuma configuração adicional.
 
 ## Gerenciando Provedores
 
 A página **External Lesson Providers** lista todos os provedores que sua igreja adicionou. Para alterar um deles:
 
-- **Editar** -- Clique no ícone **Edit provider** (lápis), altere o **Provider Name** ou a **API URL** e clique em **Save**.
+- **Editar** -- Clique no ícone **Edit provider** (lápis). O formulário **Edit Provider** será aberto; altere o **Provider Name** ou a **API URL** e clique em **Save**.
 - **Excluir** -- Clique no ícone **Edit provider**, depois clique no ícone de exclusão (lixeira) e confirme.
 
 ## O Que é o Open Lesson Format?
 
 O Open Lesson Format é um esquema padronizado que descreve o conteúdo do currículo -- programas, estudos, lições, locais, seções e ações -- de forma estruturada. Qualquer organização que publique seu conteúdo nesse formato pode ser adicionada como provedor no Lessons.church.
 
-Se você é um provedor de conteúdo interessado em disponibilizar seu currículo pelo Lessons.church, pode encontrar a documentação completa do esquema no guia [Open Lesson Format](./open-lesson-format.md).
+Se você é um provedor de conteúdo interessado em disponibilizar seu currículo pelo Lessons.church, pode encontrar a documentação completa do esquema no guia [Open Lesson Format](./open-lesson-format.md), e monte os arquivos com as [Ferramentas do Open Lesson Format](./open-lesson-tools.md).
 
 ## Por Que Usar Provedores Externos?
 

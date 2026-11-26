@@ -19,11 +19,13 @@ Arrangementer vises på menighetens nettsted, enten i en månedskalender eller s
 - **Bilde av arrangementet** -- Hvis menigheten har lagt til et.
 - **Tittel og beskrivelse** -- Hva arrangementet handler om.
 - **Når** -- Dato og klokkeslett for neste forekomst, eller gjentakelsesmønsteret for et gjentakende arrangement.
-- **Hvor** -- Lokalene arrangementet er booket i, hvis noen.
+- **Hvor** -- Arrangementets sted (for eksempel «City Park, shelter 3») og lokalene det er booket i, hvis noen.
 - **Meld deg på dette arrangementet** -- En knapp som tar deg til påmeldingsskjemaet. Vises bare når påmelding er slått på for arrangementet.
 - **Legg til i kalenderen min** -- Laster ned arrangementet som en kalenderfil du kan åpne i Google Kalender, Apple-kalender, Outlook eller en annen kalenderapp.
 
-Trykk på **Alle arrangementer** øverst på siden for å gå tilbake. Over flisene med kommende arrangementer kan du bruke knappen **Abonner** for å kopiere lenken til hele kalenderen i ICS-format eller laste den ned, slik at nye arrangementer dukker opp i din egen kalenderapp.
+For et gjentakende arrangement viser **Når** mønsteret med ord, for eksempel «Hver søndag kl. 10:00». **Legg til i kalenderen min** laster ned en fil som har navnet til arrangementet. Trykk på **Alle arrangementer** øverst på siden for å gå tilbake. Over flisene med kommende arrangementer kan du bruke knappen **Abonner** til å velge **Kopier ICS-lenke** eller **Last ned ICS-fil**, slik at nye arrangementer dukker opp i din egen kalenderapp.
+
+I medlemsportalen vises kommende arrangementer med påmelding med en lenke **Meld deg på** på skjermbildet **Groups** (og, når du er logget ut, på Hjem), og hvert åpner de samme påmeldingsstegene inne i appen.
 
 ## Påmeldingsstatus {#registration-status}
 
@@ -32,7 +34,8 @@ Når du åpner påmeldingssiden for et arrangement, avhenger det du ser av tidsp
 - **Åpen** -- Påmeldingsskjemaet vises, med en linje som viser hvor mange plasser som er fylt (for eksempel «4 / 50 plasser fylt») når arrangementet har en kapasitetsgrense.
 - **Påmelding ikke åpnet** -- Påmeldingsperioden har ikke startet ennå. Siden viser åpningsdatoen, for eksempel «Påmeldingen åpner 16. nov. 2026.» Kom tilbake da.
 - **Stengt** -- Siden sier «Påmelding ikke åpnet» og «Påmeldingen til dette arrangementet er stengt.» Påmeldingsfristen har gått ut.
-- **Fullt** -- Alle ledige plasser er tatt: «Dette arrangementet har nådd kapasiteten på 50.»
+- **Fullt** -- Alle ledige plasser er tatt: «Dette arrangementet har nådd kapasiteten på 50.» (I medlemsportalen lyder overskriftene «Registration not open» og «Event is full».)
+- **Påmelding utilgjengelig** -- Påmelding er slått av for arrangementet («Registration is not available for this event.»).
 
 :::tip
 Hvis et arrangement er fullt, kan du kanskje fortsatt bli med på **venteliste** når menigheten har slått den på. Du får automatisk en e-post hvis en plass blir ledig. Ellers kan du prøve igjen senere, for plasser kan bli ledige hvis noen melder seg av.

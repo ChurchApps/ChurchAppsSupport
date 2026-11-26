@@ -25,7 +25,7 @@ In B1 Admin, apri il [menu Jump](../introduction.md#getting-around-with-the-jump
 
 ## Richieste di prenotazione {#booking-requests}
 
-Quando qualcuno prenota una sala o una risorsa che ha un **Gruppo di approvazione** e non ne fa parte, la richiesta compare nella sezione **Richieste di sale e risorse**. (Le prenotazioni fatte dai membri del Gruppo di approvazione vengono approvate automaticamente.) I membri del Gruppo di approvazione ricevono anche un'email con l'elenco delle nuove richieste in attesa e un collegamento a questa pagina. Ogni riga mostra:
+Quando qualcuno prenota una sala o una risorsa che ha un **Gruppo di approvazione** e non ne fa parte, la richiesta compare nella sezione **Richieste di sale e risorse**. (Le prenotazioni fatte dai membri del Gruppo di approvazione vengono approvate automaticamente.) I membri del Gruppo di approvazione ricevono anche un'email di riepilogo con le nuove richieste in attesa per il loro gruppo e un collegamento a questa pagina; i riepiloghi partono circa ogni mezz'ora, quindi una sola email può riguardare più richieste. Ogni riga mostra:
 
 - Il nome e la data/ora dell'evento
 - La sala o la risorsa richiesta (con la quantità per le risorse con più unità)
@@ -38,21 +38,42 @@ Se una richiesta si sovrappone a un'altra prenotazione o a un blocco per la stes
 
 ### Approvare o rifiutare {#approving-or-rejecting}
 
-Passa con il mouse su una richiesta di prenotazione e fai clic su **Approva** o **Rifiuta** (il rifiuto ti chiede prima una conferma). Chi ha fatto la richiesta viene informato della decisione. Le prenotazioni approvate bloccano quella sala o risorsa per l'evento; quelle rifiutate liberano lo spazio per altri.
+Passa con il mouse su una richiesta di prenotazione e fai clic su **Approva** o **Rifiuta**. Chi ha fatto la richiesta viene informato della decisione (vedi [Rifiutare con un motivo](#rejecting-with-a-reason)), e un messaggio "Prenotazione approvata." o "Prenotazione rifiutata." lo conferma. Le prenotazioni approvate bloccano quella sala o risorsa per l'evento; quelle rifiutate liberano lo spazio per altri.
 
 Quando fai clic su **Approva**, si apre la finestra **Approva prenotazione**, così puoi pubblicare l'evento nello stesso passaggio:
 
 1. Seleziona **Pubblica nel calendario pubblico** per rendere pubblico l'evento nel calendario del suo gruppo. Lascialo deselezionato per approvare la prenotazione senza modificare la visibilità dell'evento.
-2. Una volta selezionato **Pubblica nel calendario pubblico**, puoi facoltativamente scegliere un calendario curato da **Aggiungi anche al calendario** per aggiungere l'evento anche a uno dei tuoi [calendari curati](./curated-calendar.md). Lascialo su **Nessuno** per saltare questo passaggio. (Questa opzione compare solo se hai il permesso **content.edit**.)
+2. Una volta selezionato **Pubblica nel calendario pubblico**, puoi facoltativamente scegliere un calendario curato da **Aggiungi anche al calendario** per aggiungere l'evento anche a uno dei tuoi [calendari curati](./curated-calendar.md). Lascialo su **Nessuno** per saltare questo passaggio. (Questa casella compare solo se hai il permesso **Modifica contenuti**; **Risolvi conflitti e approvazioni del calendario** da solo può pubblicare ma non aggiungere a un calendario curato.)
 3. Fai clic su **Approva**.
+
+## Rifiutare con un motivo {#rejecting-with-a-reason}
+
+Fare clic su **Rifiuta** su una richiesta di prenotazione o di evento apre la finestra **Rifiuta richiesta**, che chiede "Sei sicuro di voler rifiutare questa richiesta?" e offre una casella **Motivo (facoltativo)** (fino a 500 caratteri).
+
+1. Scrivi il motivo se vuoi che chi ha fatto la richiesta sappia perché, ad esempio "La sala viene ripavimentata quella settimana; prova la cappella." Lascialo vuoto per inviare solo la decisione.
+2. Fai clic su **Rifiuta**.
+
+Chi ha fatto la richiesta riceve una notifica nell'app B1. Senza motivo il testo è, ad esempio, *La tua richiesta per Sala del ritrovo per "Youth Lock-In" è stata rifiutata.*; con un motivo, il testo che hai scritto segue la decisione dopo i due punti. Le approvazioni inviano la stessa notifica con *approvata*. La notifica rimanda alla pagina **Le mie richieste** del membro.
 
 ## Eventi in attesa {#pending-events}
 
-Gli eventi richiesti dai membri (ad esempio da **Le mie richieste** nell'app B1) compaiono nella sezione **Richieste di eventi** con la loro data, la **Descrizione** e **Richiesto da**. Fai clic su **Approva** per pubblicare un evento nel calendario, oppure su **Rifiuta** per avvisare chi l'ha inviato che servono modifiche. Fai clic su **Modifica** per correggere i dettagli della richiesta prima di decidere, oppure su **Elimina** per rimuoverla.
+Gli eventi richiesti dai membri (ad esempio da **Richiedi un evento** nell'app B1) compaiono nella sezione **Richieste di eventi** con la loro data, la **Descrizione** e **Richiesto da**. Fai clic su **Approva** per pubblicare l'evento: la sua **Visibilità** viene impostata su **Pubblico** così compare nel calendario del suo gruppo. Fai clic su **Rifiuta** per respingerlo; l'evento viene conservato ma impostato su **Privato**, e il membro viene avvisato, con il tuo motivo se lo indichi (vedi [Rifiutare con un motivo](#rejecting-with-a-reason)). Fai clic su **Modifica** per correggere i dettagli della richiesta prima di decidere, oppure su **Elimina** per rimuoverla del tutto (dopo conferma).
+
+Le richieste dei membri non appartengono a un gruppo, quindi l'editor mostra **(nessun gruppo)** in **Gruppo**. Puoi salvare le modifiche senza scegliere un gruppo, oppure sceglierne uno se l'evento appartiene a un ministero. I membri possono anche inserire una **Posizione** facoltativa per gli eventi fuori dall'edificio della chiesa, che compare nel campo **Posizione** dell'editor.
 
 :::tip
 Imposta un Gruppo di approvazione su una sala in [Sale e risorse](./rooms-resources.md) per richiedere un'approvazione per quella sala. I gruppi che vi hanno accesso potranno quindi richiedere la sala quando creano eventi, e tali richieste confluiranno in questa pagina.
 :::
+
+## Scrivere le proprie istruzioni per le richieste {#request-instructions}
+
+In cima alla pagina **Richiedi un evento** dell'app B1 compare, per impostazione predefinita, la frase "Lo staff approva ogni sala e ogni elemento." Puoi sostituire quella riga con le tue linee guida per le prenotazioni, i tempi di preavviso o le condizioni.
+
+1. Nel [menu Jump](../introduction.md#getting-around-with-the-jump-menu), espandi **Mobile** e fai clic su **Portale membri** (la pagina **Impostazioni portale**). Ti serve il permesso **Modifica impostazioni della chiesa**.
+2. Sotto **Pagina di richiesta evento**, scrivi il testo nella casella **Istruzioni per la richiesta di evento** (fino a 1.000 caratteri). Gli a capo vengono mantenuti.
+3. Fai clic su **Salva** in fondo alla pagina.
+
+I membri vedono il tuo testo in cima alla pagina la prossima volta che la aprono. Svuota la casella e salva per tornare alla riga predefinita. Consulta [Richiedere eventi e sale](../../b1-church/events/requesting-events.md) per vedere cosa vedono i membri.
 
 ## Cambiare la persona a cui è intestata una richiesta {#changing-who-a-request-is-for}
 
@@ -73,3 +94,4 @@ Fai clic su un nome sotto **Richiesto da** per aprire la scheda di quella person
 
 - [Sale, risorse e programmazione](./rooms-resources.md) — configura sale e risorse prenotabili
 - [Creare calendari](./creating-calendars.md) — gestisci calendari ed eventi
+- [Richiedere eventi e sale](../../b1-church/events/requesting-events.md) — come i membri inviano le richieste

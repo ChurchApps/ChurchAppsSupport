@@ -267,7 +267,7 @@ Base path: `/giving/paymentmethods`
 | POST | `/addbankaccount` | JWT | Donations.Edit या स्वयं का personId | टोकन के माध्यम से बैंक खाता जोड़ें (अप्रचलित; `ach-setup-intent` का उपयोग करें)। बॉडी: `{ id, personId, customerId, email, name }` |
 | POST | `/updatebank` | JWT | Donations.Edit या स्वयं का personId | बैंक खाता विवरण अपडेट करें। बॉडी: `{ paymentMethodId, personId, bankData, customerId }` |
 | POST | `/verifybank` | JWT | Donations.Edit या स्वयं का ग्राहक | माइक्रो-डिपॉज़िट से बैंक खाता सत्यापित करें। बॉडी: `{ paymentMethodId, customerId, amountData }` |
-| DELETE | `/:id/:customerid` | JWT | Donations.Edit या स्वयं का ग्राहक | भुगतान विधि (कार्ड या बैंक खाता) हटाएँ |
+| DELETE | `/:id/:customerid` | JWT | Donations.Edit या स्वयं का ग्राहक | भुगतान विधि (कार्ड या बैंक खाता) हटाएँ। जब कोई सक्रिय आवर्ती उपहार अब भी इसका उपयोग करता हो, तो `code: "payment_method_in_use"` के साथ `409` लौटता है; पहले सदस्यता रद्द करें या उसे किसी दूसरी विधि पर ले जाएँ |
 
 ## इवेंट लॉग (Event Log)
 

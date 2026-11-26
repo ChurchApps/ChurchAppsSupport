@@ -1,6 +1,6 @@
 ---
 title: "Utskriftskatalog"
-description: "Lag en utskrivbar medlemskatalog gruppert etter husstand fra B1 Admin, med bilder, kontaktinformasjon og bursdager, tilpasset papir i letter-størrelse."
+description: "Skriv ut en medlemskatalog gruppert etter husstand fra B1 Admin, velg hvilke felt som skal med, og se hvordan hvert husstandskort ser ut på papir i letter-størrelse."
 ---
 
 # Utskriftskatalog
@@ -23,19 +23,28 @@ Funksjonen Utskriftskatalog lager en formatert, utskrivbar medlemskatalog for ki
 
 1. Gå til **Personer** i B1 Admin.
 2. Klikk på **Utskriftskatalog** i sidetoppen på siden Personer.
-3. Utskriftskatalogen åpnes i en ny nettleserfane og begynner å laste katalogdataene dine.
-4. Etter omtrent 1,5 sekund vises nettleserens utskriftsdialog automatisk.
+3. Utskriftskatalogen åpnes i en ny nettleserfane og laster katalogen din, med en verktøylinje øverst.
+4. Under **Include** krysser du av for feltene du vil ha på hvert husstandskort (se [Velge hva som skal med](#choosing-what-to-include)).
+5. Klikk **Print** for å åpne nettleserens utskriftsdialog.
+
+Verktøylinjen vises bare på skjermen; den skrives ikke ut. Når utskriftsdialogen lukkes, bytter fanen tilbake til siden Personer. Klikk **Close** for å gå tilbake til siden Personer uten å skrive ut.
 
 :::tip
-Katalogen åpnes i en egen fane, slik at du kan skrive den ut uten å forlate siden Personer. Når utskriftsdialogen lukkes, bytter fanen til siden Personer, slik at du kan lukke den eller fortsette å jobbe der.
+Katalogen åpnes i en egen fane, slik at du kan skrive den ut uten å forlate siden Personer.
 :::
+
+## Velge hva som skal med {#choosing-what-to-include}
+
+Verktøylinjen har en avkrysningsboks for hver del av et husstandskort: **Photos**, **Address**, **Phone**, **Email**, **Birthdays** og **Anniversaries**. Alle er avkrysset første gang du åpner den. Fjern krysset for det du vil utelate; forhåndsvisningen oppdateres med en gang, og feltet utelates på hvert husstandskort.
+
+B1 husker valgene dine i den nettleseren, så neste katalog du skriver ut bruker de samme feltene.
 
 ## Hva som tas med {#what-gets-included}
 
 Utskriftskatalogen inkluderer alle **aktive medlemmer** i kirken din. Nærmere bestemt:
 
 - Personer med medlemsstatus **Inaktiv**, **Besøkende** eller **Død** utelates automatisk.
-- Personer som har **valgt bort** katalogen, utelates.
+- Personer som har **valgt bort** katalogen (**Hide me from the member directory** på personposten), utelates. Å melde seg av tekstmeldinger ved å svare STOP fjerner ikke noen fra katalogen.
 - Alle andre grupperes etter **husstand**.
 
 ### Skrive ut bare søkeresultatene dine {#printing-only-your-search-results}
@@ -62,13 +71,16 @@ Den første siden inneholder:
 
 De resterende sidene lister husstandene alfabetisk etter etternavn. Hvert husstandskort viser:
 
-- **Bilder**: Runde miniatyrbilder for hvert husstandsmedlem, med navnet under
-- **Visningsnavn for husstanden**: For eksempel «Familien Hansen», «John og Jane Doe», eller bare navnet til personen for enkeltpersoner
-- **Adresse**: Gateadresse, by, region og postnummer
-- **Telefon**: Hjemmenummeret, eller et mobilnummer hvis ingen i husstanden har et hjemmenummer
-- **E-post**: Primær e-postadresse
+- **Husstandsnavn**: En enkeltperson vises med sitt eget navn. To voksne uten barn vises som et par, for eksempel «John & Jane Doe». Større husstander, og husstander med et barn (også en forelder og ett barn), vises som «The Smith Family». Hvis husstanden har et navn lagret i B1, brukes det navnet som etternavn.
+- **Bilder**: Runde miniatyrbilder for hvert husstandsmedlem, med fornavnet under. Et medlem som har et annet etternavn enn husstanden, vises med hele navnet (for eksempel «Emma Jones» i Smith-husstanden).
+- **Navn**: Når **Photos** ikke er avkrysset, lister en linje under husstandsnavnet medlemmene med fornavn (og etternavn når det er et annet), med mindre husstandsnavnet allerede nevner alle.
+- **Hjem**: Gateadresse, by, region og postnummer
+- **Telefon**: Hvert medlems hjemme-, mobil- og jobbnummer, ett per linje, med medlemmets fornavn foran (for eksempel «Jane: (555) 123-4567»). Et nummer som flere medlemmer deler, som et hjemmenummer, skrives ut én gang uten navn. En husstand med én person skriver ut numrene uten navn.
+- **E-post**: Hvert medlems e-postadresse, listet på samme måte som telefonnumrene
 - **Bursdager**: Hvert medlems fornavn og bursdag (måned og dag)
 - **Bryllupsdag**: Hvis registrert
+
+Medlemmene listes i samme rekkefølge som i husstanden på personposten: Head, Spouse, Children, deretter andre, med de eldste først.
 
 Husstandene er organisert i **alfabetiske seksjoner** (A, B, C, ...), med en dekorativ seksjonsoverskrift foran hver bokstavgruppe. To husstandskort vises side om side på hver rad.
 
@@ -81,7 +93,7 @@ Katalogen er formatert for **papir i letter-størrelse** (8,5" × 11") med 0,5 t
 - Stående retning anbefales
 
 :::info
-Katalogen respekterer sideskift. Husstandskort og seksjonsoverskrifter deles ikke over flere sider.
+Katalogen respekterer sideskift. Hver rad med to husstandskort holdes sammen på én side, og seksjonsoverskrifter skilles ikke fra husstandene som følger etter dem.
 :::
 
 ## Relaterte artikler {#related-articles}

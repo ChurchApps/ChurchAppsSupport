@@ -20,7 +20,7 @@ Der Bereich Einstellungen ist in die folgenden Unterbereiche gegliedert:
 3. **Benutzerdefinierte Felder** -- Definieren Sie eigene Felder zur Erfassung bei Personen (ein Datum, eine Zahl, eine Ja/Nein-Angabe oder eine Auswahlliste), tragen Sie diese dann auf den Profilen ein und durchsuchen Sie sie. Ebenfalls als Abschnitt auf der Hauptseite Einstellungen. Details finden Sie unter [Benutzerdefinierte Felder](./custom-fields.md).
 4. **Rollen** -- Legen Sie fest, was jede Mitarbeiterin, jeder Mitarbeiter und jede ehrenamtlich tätige Person sehen und ändern darf. Siehe [Rollen und Berechtigungen](./roles-permissions.md).
 5. **E-Mail-Vorlagen** -- Speichern Sie wiederverwendbare E-Mail-Inhalte zum manuellen Versand oder für einen Workflow. Details finden Sie unter [E-Mail-Vorlagen](./email-templates.md).
-6. **Änderungsprotokoll** und **Stapel** -- Prüfen Sie die Änderungen in Ihrem Konto ([Änderungsprotokoll](../reports/audit-log.md)) und prüfen oder rückgängig machen Sie Massenimporte und Massenaktionen (**Stapel**).
+6. **Änderungsprotokoll** und **Stapel** -- Prüfen Sie die Änderungen in Ihrem Konto ([Änderungsprotokoll](../reports/audit-log.md)) und prüfen oder machen Sie Massenimporte und Massenaktionen an Personen innerhalb von 30 Tagen rückgängig ([Stapel](./batches.md)).
 7. **Server-Administration** -- Erweiterte Verwaltungswerkzeuge, die nur ChurchApps-Serveradministratoren angezeigt werden.
 
 :::info
@@ -33,9 +33,9 @@ Wenn Sie die Seite Einstellungen zum ersten Mal öffnen, zeigt der Bereich links
 
 Darunter listet eine Liste **Konfiguration** jeden Einstellungsbereich: **Gemeindeinformationen**, **Allgemein**, **Region**, **Spenden**, **SMS-Versand**, **Dateispeicher**, **Domains**, **Klassenstufen-Übergang**, **Check-in**, **Freiwilligenanmeldung**, **Datenschutz bei Spenden**, **Standorte**, **Benutzerdefinierte Felder** und **Entwickler**. Jeder Eintrag zeigt eine einzeilige Zusammenfassung seiner aktuellen Einstellung, und Bereiche, die noch eingerichtet werden müssen (etwa Spenden, SMS-Versand oder Domains), sind mit einem kleinen Punkt markiert. **Spenden** erscheint nur für Personen, die Spendeneinstellungen bearbeiten dürfen. Auf dem Telefon ist die Liste ausgeblendet; scrollen Sie die Seite, um jeden Bereich zu erreichen. Alle Bereiche befinden sich auf einer Seite – klicken Sie in der Liste auf einen Namen, um dorthin zu scrollen, oder scrollen Sie einfach nach unten. Jeder Bereich zeigt seine aktuellen Einstellungen; klicken Sie in einem Bereich auf **Bearbeiten**, um sie zu ändern.
 
-Der Bereich **Entwickler** hat drei Reiter: **API-Schlüssel**, **Webhooks** und **Verbundene Apps**. Siehe [API-Schlüssel](../../developer/api/api-keys.md), [Webhooks](../../developer/api/webhooks.md) und [Verbundene Apps](../../developer/api/connected-apps.md).
+Der Bereich **Entwickler** hat drei Reiter: **API-Schlüssel**, **Webhooks** und **Verbundene Apps**. Eine Anleitung für Administratoren finden Sie unter [API-Schlüssel, Webhooks & Verbundene Apps](../integrations/developer-settings.md), und die Details in der Entwicklerdokumentation unter [API-Schlüssel](../../developer/api/api-keys.md), [Webhooks](../../developer/api/webhooks.md) und [Verbundene Apps](../../developer/api/connected-apps.md). 
 
-**E-Mail-Vorlagen**, **Änderungsprotokoll** und **Stapel** sind eigene Seiten – öffnen Sie sie über das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) unter **Einstellungen**.
+**E-Mail-Vorlagen**, **Änderungsprotokoll** und **Stapel** sind eigene Seiten – öffnen Sie sie über das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) unter **Einstellungen**. Wer die Berechtigung **Rollen und Benutzer anzeigen**, aber nicht **Kircheneinstellungen bearbeiten** hat, sieht im Sprungmenü weiterhin **Einstellungen**, doch dort öffnet sich direkt **Rollen**, und die übrigen Einstellungsseiten werden nicht aufgeführt.
 
 Beginnen Sie mit dem Bereich **Gemeindeinformationen**, um Name, Adresse und Kontaktdaten Ihrer Gemeinde zu bearbeiten – siehe [Kircheneinstellungen](./church-settings.md). Um Benutzerrollen zu verwalten, öffnen Sie das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) und wählen Sie **Einstellungen > Rollen** – siehe [Rollen und Berechtigungen](./roles-permissions.md).
 
@@ -52,6 +52,9 @@ Informationen dazu, wie Ihre Daten geschützt werden, finden Sie unter [Datensic
 - [Kircheneinstellungen](./church-settings.md) -- Gemeindeinformationen und Erscheinungsbild konfigurieren
 - [Standorte](./campuses.md) -- Standorte für Gemeinden mit mehreren Orten anlegen
 - [Rollen und Berechtigungen](./roles-permissions.md) -- Benutzerrollen und Zugriffskontrolle einrichten
+- [E-Mail-Vorlagen](./email-templates.md) -- Wiederverwendbare E-Mail- und Textvorlagen
+- [Stapel](./batches.md) -- Massenimporte und Massenaktionen an Personen prüfen und rückgängig machen
+- [Änderungsprotokoll](../reports/audit-log.md) -- Wer was wann geändert hat
 - [Einstellungen der mobilen App](./mobile-app.md) -- Navigationsreiter und Design-Farben der B1.church-PWA anpassen
 - [Push-Benachrichtigungen](./mobile-app.md#push-notifications) -- Push-Benachrichtigungen an die Nutzer Ihrer App senden oder planen
 - [Datensicherheit](./data-security.md) -- Erfahren Sie, wie Ihre Daten geschützt werden

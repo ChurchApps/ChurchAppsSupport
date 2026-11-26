@@ -50,11 +50,39 @@ B1 Admin에서 [점프 메뉴](../introduction.md#getting-around-with-the-jump-m
 
 라벨은 블록으로 구성되며, 블록은 라벨에 배치되는 개별 내용 조각입니다. **Add Block** 패널에서 버튼을 클릭하면 블록이 추가됩니다.
 
-- **Fields** — 출력할 때 값을 가져옵니다. 이름표에서는 **Display Name**, **First Name**, **Last Name**, **Nickname**, **Nametag Notes**(사람 기록에 있는 메모), **Birthday This Week**(사람의 생일이 체크인 날짜 기준 전후 3일 이내일 때 참), **Sessions**(체크인한 예배 시간과 방), **Security Code**, **Date**, **Church Name**을 사용할 수 있습니다. 픽업 슬립에서는 **Children**, **Children & Allergies**, **Security Code**, **Date**, **Church Name**을 사용할 수 있습니다.
+- **Fields** — 출력할 때 값을 가져옵니다. 이름표와 픽업 슬립은 서로 다른 필드를 제공합니다(아래 [이름표 및 픽업 슬립 필드](#nametag-and-pickup-slip-fields) 참조).
 - **Text** — 직접 입력하는 고정 텍스트(제목, 라벨, 안내 문구 등)
 - **Barcode** — 보안 코드 같은 필드를 담은 Code 128 또는 Code 39 바코드
 - **QR Code** — 필드를 담은 QR 코드
 - **Box** — 선택적으로 채우기 색과 테두리를 설정할 수 있는 사각형
+
+### 이름표 및 픽업 슬립 필드 {#nametag-and-pickup-slip-fields}
+
+이름표에는 다음 필드가 있습니다.
+
+| 필드 | 출력되는 내용 |
+|-------|-------------|
+| **Display Name**, **First Name**, **Last Name**, **Nickname** | 사람 기록의 이름 |
+| **Nametag Notes** | 사람 기록의 **Name Tag Notes**(이름표 메모), 예: 알레르기 |
+| **Birthday This Week** | 사람의 생일이 체크인 날짜 기준 3일 전후 이내이면 `true` (조건에 유용함) |
+| **Age** | 사람의 나이(만 나이). 2세 미만 아이는 대신 개월 수로 출력됩니다(예: `18 mo`). 생년월일이 없으면 비어 있습니다. |
+| **Grade** | 사람 기록의 학년, 예: `PreK` 또는 `3` |
+| **Birth Date** | 사람의 생년월일(키오스크 태블릿의 날짜 형식) |
+| **Check-in Type** | 키오스크의 가구 화면에서 고른 **Member**, **Guest**, **Volunteer** |
+| **Checked In By Name** | 키오스크에서 가족을 체크인한 성인의 이름 |
+| **Checked In By Phone** | 그 성인의 전화번호(휴대폰, 집, 직장 순) |
+| **Sessions** | 사람이 체크인한 예배 시간과 방 |
+| **Security Code**, **Date**, **Church Name** | 픽업 보안 코드, 오늘 날짜, 교회 이름 |
+
+픽업 슬립에는 **Children**, **Children & Allergies**, **Security Code**, **Date**, **Church Name**이 있습니다.
+
+템플릿이 없을 때 출력되는 기본 제공 이름표에는 Age, Grade, Birth Date, Check-in Type, Checked In By가 포함되지 않습니다. 이것들을 출력하려면 직접 만든 템플릿에 추가하세요.
+
+**Checked In By**는 가족이 키오스크에서 검색한 사람이 명확히 성인인 경우에만 표시됩니다. 즉, 가구에서 **Child**(자녀)로 표시되지 않았고, 생년월일로 18세 이상이거나, 생년월일이 없을 때는 가구의 **Head**(세대주) 또는 **Spouse**(배우자)여야 합니다. 자녀의 이름이 검색되었거나 그 사람이 성인임을 보여 주는 것이 없으면 이 두 필드는 빈 칸으로 출력됩니다. 비어 있는 "Checked in by" 줄이 출력되지 않도록 **Condition**을 **Is not blank**(비어 있지 않음)로 추가하세요.
+
+:::tip
+**Check-in Type**을 사용하면 자원봉사자 이름표를 다르게 보이게 할 수 있습니다. 예를 들어 **Check-in Type** **Equals** **Volunteer** 조건으로 상자나 "VOLUNTEER" 텍스트 블록을 추가하거나, 손님에게만 "Welcome!" 블록을 보여 줄 수 있습니다.
+:::
 
 ### 블록 위치와 스타일 지정하기 {#positioning-and-styling-blocks}
 
@@ -65,7 +93,7 @@ B1 Admin에서 [점프 메뉴](../introduction.md#getting-around-with-the-jump-m
 - **Align** — Left, Center, 또는 Right
 - **Symbology**와 **Value** — 바코드와 QR 코드용
 - **Fill**과 **Border** — 상자용
-- **Condition** — **Always**는 블록을 항상 표시합니다. 필드를 고르면 그 필드가 **Is not blank**, **Is blank**, **Equals**, **Does not equal**인 경우에만 블록을 표시할 수 있습니다. 예를 들어 메모가 입력되어 있을 때만 이름표 메모를 표시하거나, **Birthday This Week**가 `true`와 같을 때만 생일 그래픽을 표시할 수 있습니다.
+- **Condition** — **Always**는 블록을 항상 표시합니다. 필드를 고르면 그 필드가 **Is not blank**, **Is blank**, **Equals**, **Does not equal**인 경우에만 블록을 표시할 수 있습니다. 예를 들어 메모가 입력되어 있을 때만 이름표 메모를 표시하거나, **Birthday This Week**가 `true`와 같을 때만 생일 그래픽을 표시할 수 있습니다. **Check-in Type**이 조건의 필드일 때는 **Value**가 텍스트 상자가 아니라 **Member**, **Guest**, **Volunteer** 목록이 되며, 키오스크가 어떤 언어를 쓰든 일치합니다.
 
 선택한 블록을 삭제하려면 **Remove Block**을 클릭합니다.
 

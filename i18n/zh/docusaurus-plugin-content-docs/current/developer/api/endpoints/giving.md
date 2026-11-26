@@ -267,7 +267,7 @@ GET /giving/gateways/configured/church-123
 | POST | `/addbankaccount` | JWT | Donations.Edit 或本人 personId | 通过令牌添加银行账户（已弃用；请使用 `ach-setup-intent`）。请求体：`{ id, personId, customerId, email, name }` |
 | POST | `/updatebank` | JWT | Donations.Edit 或本人 personId | 更新银行账户信息。请求体：`{ paymentMethodId, personId, bankData, customerId }` |
 | POST | `/verifybank` | JWT | Donations.Edit 或本人客户 | 通过小额测试打款验证银行账户。请求体：`{ paymentMethodId, customerId, amountData }` |
-| DELETE | `/:id/:customerid` | JWT | Donations.Edit 或本人客户 | 删除付款方式（银行卡或银行账户） |
+| DELETE | `/:id/:customerid` | JWT | Donations.Edit 或本人客户 | 删除付款方式（银行卡或银行账户）。当仍有有效的定期奉献在使用该付款方式时，返回 `409` 及 `code: "payment_method_in_use"`；请先取消或更改订阅所指向的付款方式 |
 
 ## 事件日志
 

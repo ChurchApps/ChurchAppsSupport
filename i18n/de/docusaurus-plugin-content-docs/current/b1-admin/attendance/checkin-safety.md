@@ -37,7 +37,7 @@ Der gleiche Abschnitt **Anmeldungskapazität** in der Gruppe enthält auch Perso
 
 Freiwillige zählen zu diesen Regeln, wenn sie am Kiosk mit dem Typ **Freiwilliger** angemeldet sind (siehe [Anmeldungstypen](#check-in-types) unten).
 
-### Warnung vs. Blockierung wählen
+### Warnung vs. Blockierung wählen {#choosing-warn-vs-block}
 
 Wie streng die Verhältnisse durchgesetzt werden, ist eine kirchenweite Einstellung:
 
@@ -52,14 +52,14 @@ Kapazität und Für Anmeldung geschlossen sind immer harte Grenzen – die Wahl 
 
 ## Anmeldungstypen {#check-in-types}
 
-Jede Anmeldung erfasst, ob die Person ein **Mitglied**, ein **Gast** oder ein **Freiwilliger** ist. Der Typ wird am Kiosk über Chips auf dem Haushaltsbildschirm ausgewählt (Mitglied ist die Standardeinstellung). Typen werden in den Sicherheitsregeln verwendet – Freiwillige bieten Abdeckung der Verhältnisse, und Gäste zählen gegen die Gastkapazität des Raums.
+Jede Anmeldung erfasst, ob die Person ein **Mitglied**, ein **Gast** oder ein **Freiwilliger** ist. Der Typ wird am Kiosk über Chips auf dem Haushaltsbildschirm ausgewählt (Mitglied ist die Standardeinstellung); an einer [bemannten Station](../../b1-checkin/getting-started/admin-settings.md) wählt ihn der Freiwillige aus, der den Kiosk betreut. Typen werden in den Sicherheitsregeln verwendet – Freiwillige bieten Abdeckung der Verhältnisse, und Gäste zählen gegen die Gastkapazität des Raums.
 
 ## Alter und Klassenstufe Raumanleitung {#age-and-grade-room-guidance}
 
 Sie können für jeden Raum Alters- oder Klassenstufengrenzen festlegen, damit der Kiosk Familien zu passenden Räumen führt:
 
 - Verwenden Sie in den Gruppeneinstellungen den Abschnitt **Alter & Klassenstufe**, um das Mindestalter/Maximalalter (Jahre und Monate) und/oder die Klassenstufe für den Raum festzulegen.
-- Am Kiosk werden Räume, für die ein Kind geeignet ist, hervorgehoben und Räume, für die es nicht geeignet ist, sind abgeblendet. Ein abgeblendeter Raum kann mit einer Bestätigung des Personals weiterhin gewählt werden – die Anleitung blockiert nie hart.
+- Am Kiosk werden Räume, für die ein Kind geeignet ist, hervorgehoben und Räume, für die es nicht geeignet ist, sind abgeblendet. Ein abgeblendeter Raum kann mit einer Bestätigung des Personals weiterhin gewählt werden – die Anleitung blockiert nie hart. Der Kiosk kennzeichnet jeden Raum als **Geeignet**, **Außerhalb der Altersspanne** oder **Geschlossen**; siehe [Alters- und Klassenstufenanleitung](../../b1-checkin/check-in/group-assignment.md#age-and-grade-guidance).
 
 Klassenstufen werden am **Klassenstufenüberlegungs-Datum** Ihrer Kirche überarbeitet:
 
@@ -78,11 +78,13 @@ Jeder Haushalt kann eine Liste von Personen haben, denen es gestattet ist – od
 
 Klicken Sie auf den Status-Chip einer Person auf der Karte, um zwischen Vertrauenswürdig und Nicht autorisiert umzuschalten.
 
+Wurde eine Abholperson über die Personensuche hinzugefügt (ist sie also mit einem Personendatensatz verknüpft), wird ihre Telefonnummer unter dem Namen auf der Karte **Abholung** angezeigt: die Mobilnummer oder, falls keine Mobilnummer vorhanden ist, die Privat- oder Geschäftsnummer. Klicken Sie darauf, um anzurufen. Personen, die nur mit Namen hinzugefügt wurden, zeigen keine Telefonnummer.
+
 :::tip
 Fügen Sie nach Möglichkeit Fotos zu vertrauenswürdigen Abholpersonen hinzu – der Auschecken-Bildschirm zeigt das Foto, damit Freiwillige die Person vor ihnen visuell überprüfen können.
 :::
 
-## Page-a-Parent und Notfall-Broadcast
+## Page-a-Parent und Notfall-Broadcast {#page-a-parent-and-emergency-broadcast}
 
 Beide Funktionen senden Textnachrichten über den verbundenen SMS-Anbieter Ihrer Kirche – es gibt keinen integrierten SMS-Service, daher muss zunächst einer der unterstützten Anbieter konfiguriert werden.
 
@@ -92,6 +94,13 @@ Beide Funktionen senden Textnachrichten über den verbundenen SMS-Anbieter Ihrer
 Personen, die sich von Texten abgemeldet haben, oder die keine Mobilnummer gespeichert haben, werden automatisch übersprungen – der Kiosk meldet, wie viele Nachrichten gesendet wurden und wie viele übersprungen wurden.
 
 Siehe die Kiosk-seitige Anleitung unter [Auschecken & Kindsicherheit](../../b1-checkin/check-in/checking-out.md).
+
+## Abholungen überprüfen {#reviewing-check-outs}
+
+An einem bemannten Kiosk-Stand finden Mitarbeiter die Familie über den Sicherheitscode oder, wenn das Abholetikett fehlt, über Nachnamen oder Telefonnummer, und können einige Kinder auschecken, während andere bleiben. Jede Abmeldung hält den Zeitpunkt und die Person fest, die das Kind abgeholt hat. Mitarbeiter können dies in B1 Admin einsehen:
+
+- **Heute, nach Raum** -- Klicken Sie auf der Seite Anwesenheit neben einem Raum auf **Heute**, um zu sehen, wer noch dort ist und wer abgeholt wurde. Siehe [Wer ist heute in einem Raum?](index.md#seeing-who-is-in-a-room-today).
+- **Nach Sitzung oder Person** -- Die Teilnehmerliste der Sitzung und der Anwesenheitsverlauf jeder Person zeigen **Eingecheckt von**, **Ausgecheckt** und **Abgeholt von**. Siehe [Check-in-Details](recording-attendance.md#check-in-details).
 
 ## Verwandte Artikel
 

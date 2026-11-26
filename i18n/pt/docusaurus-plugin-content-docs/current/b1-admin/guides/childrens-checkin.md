@@ -76,6 +76,10 @@ Agora conecte tudo instalando o aplicativo de check-in em um tablet.
 
 Veja o artigo completo [Check-In](../attendance/check-in.md) para as etapas detalhadas de configuração.
 
+:::tip
+Dois toques opcionais para o domingo de manhã: crie os seus próprios crachás no [Editor de etiquetas](../attendance/labels.md) (ele pode imprimir a idade ou a série da criança, um crachá de voluntário e o nome e o telefone do adulto que fez o check-in), e defina um [anúncio de check-in](../attendance/check-in.md#check-in-announcement) que as famílias veem no quiosque antes de escolher quem fazer o check-in.
+:::
+
 ## Passo 5: Providencie o Seu Hardware {#step-5-get-your-hardware}
 
 Você precisa de um tablet para o quiosque e, opcionalmente, de uma impressora de etiquetas Brother para os crachás.
@@ -99,6 +103,8 @@ Antes do domingo de manhã, faça um teste:
 4. Faça o check-in de uma criança e verifique:
    - Se a presença aparece no B1 Admin, em **Pessoas > Presença**
    - Se estiver usando uma impressora, se o crachá é impresso corretamente
+   - A presença da criança no B1 Admin mostra o horário de **Check-in às** e **Check-in feito por** (veja [Detalhes do check-in](../attendance/recording-attendance.md#check-in-details))
+5. Em uma estação com atendente, faça o check-out da criança e confirme que a presença agora mostra **Check-out às** e **Retirado por**. Veja [Check-Out & Segurança Infantil](../../b1-checkin/check-in/checking-out.md).
 
 :::tip
 Treine os voluntários da equipe de recepção no processo de check-in antes do lançamento. Uma apresentação rápida de 5 minutos costuma ser suficiente.

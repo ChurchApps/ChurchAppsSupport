@@ -45,7 +45,8 @@ Når en leverandør er lagt til, er programmene, studiene og leksjonene deres ti
 
 1. Når du [legger til en leksjon i et klasseroms plan](../classrooms/scheduling-lessons.md), velger du leverandøren under **Leverandør**.
 2. Velg **Program**, **Studie**, **Leksjon** og **Lokale** på samme måte som du ville gjort for en Lessons.church-leksjon.
-3. I klasseromsplanen klikker du på **Vis leksjon** under en planlagt ekstern leksjon for å åpne den. Den bruker samme oppsett som innebygde leksjoner -- seksjoner, roller, handlinger, videoer og nedlastbart materiell.
+3. I klasseromsplanen klikker du på **Vis leksjon** under en planlagt ekstern leksjon for å åpne den. Den bruker samme oppsett som innebygde leksjoner -- **Start Lesson**, sidepanelet for lokalet, seksjoner, roller, handlinger, videoer og nedlastinger -- på en adresse som begynner med `lessons.church/external/`. Derfra kan du klikke på brødsmulene for å bla i leverandørens studie- og programsider.
+4. Frivillige som er koblet til klasserommet, åpner den samme leksjonen fra B1-appen, og klasserommets offentlige side viser den som alle andre leksjoner.
 
 :::note
 Leksjoner fra eksterne leverandører kan ikke [tilpasses](../customization/customizing-lessons.md). Bare Lessons.church-leksjoner viser lenken **Tilpass**.

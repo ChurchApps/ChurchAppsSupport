@@ -25,7 +25,7 @@ L'inscription des invités s'adresse aux visiteurs qui n'ont pas encore de compt
 
 Vous n'avez pas votre téléphone sous la main ? Dans la même fenêtre du code QR sur la borne, touchez **S'inscrire ici** pour remplir le formulaire sur la borne elle-même. Voir [S'inscrire comme invité](../../b1-checkin/check-in/looking-up-members.md#registering-as-a-guest) pour savoir comment cela fonctionne sur la borne.
 
-La page s'ouvre avec le titre **Inscription des invités**. Si l'église a ajouté une photo d'en-tête, elle apparaît en haut de la page ; sinon, vous verrez une petite icône.
+La page s'ouvre avec le titre **Inscription des invités** et le sous-titre « Inscrivez votre famille comme invités ». Si l'église a ajouté une photo d'en-tête, elle apparaît en haut de la page ; sinon, vous verrez une petite icône.
 
 ## Inscrire votre famille {#registering-your-family}
 
@@ -33,13 +33,14 @@ La page s'ouvre avec le titre **Inscription des invités**. Si l'église a ajout
 2. Remplissez la carte du **contact principal**. Le **prénom** et le **nom** sont toujours obligatoires. Selon ce que demande votre église, vous pourriez aussi voir :
    - **Titre** (comme M., Mme, Dr ou Pasteur), devant le nom
    - **Courriel** et **Téléphone**
-   - **État civil**
+   - **Photo** -- touchez **Ajouter une photo**, choisissez une image, recadrez-la et enregistrez-la. Utilisez **Changer la photo** ou **Retirer la photo** pour la remplacer ou l'effacer.
+   - **État civil** -- **Inconnu**, **Célibataire**, **Marié(e)**, **Divorcé(e)** ou **Veuf/Veuve**
    - **Adresse domiciliaire** -- **Adresse**, **Adresse, ligne 2**, **Ville**, **Province** et **Code postal**. Elle est commune à toute la famille.
 3. Le formulaire commence par une deuxième carte pour le **membre de la famille 2**. Saisissez son prénom et son nom, ou touchez le **X** dans le coin de la carte pour la retirer si vous vous inscrivez seul.
 4. Pour ajouter d'autres personnes, touchez **Ajouter un membre de la famille**. La nouvelle carte reprend automatiquement le nom de famille du contact principal. Vous pouvez inscrire jusqu'à 10 personnes à la fois.
-5. Si votre église le demande, la carte de chaque personne peut aussi comporter **Titre**, **Téléphone**, **Date de naissance**, **Genre** et **Niveau scolaire**. Chaque carte après celle du contact principal peut aussi demander un **Rôle dans le foyer** -- **Conjoint**, **Enfant** ou **Autre** -- afin que l'église sache quel est le lien de chaque personne avec le contact principal.
-6. Si votre église comporte une case **Commentaires** sous les membres de la famille, utilisez-la pour partager ce que vous souhaitez que l'église sache (jusqu'à 1 000 caractères).
-7. Touchez **S'inscrire** pour envoyer le formulaire.
+5. Si votre église le demande, la carte de chaque personne peut aussi comporter **Titre**, **Courriel**, **Téléphone**, **Date de naissance**, **Genre** (**Non précisé**, **Homme** ou **Femme**), **Niveau scolaire** (**Prématernelle**, **Maternelle**, **1** à **12** ou **Diplômé**) et une **Photo**. Le courriel, le téléphone et la photo ne sont obligatoires que pour le contact principal ; ils sont facultatifs pour les autres. Le titre, la date de naissance, le genre et le niveau scolaire, lorsque votre église les exige, sont obligatoires pour chaque personne. Chaque carte après celle du contact principal peut aussi demander un **Rôle dans le foyer** -- **Conjoint**, **Enfant** ou **Autre** -- afin que l'église sache quel est le lien de chaque personne avec le contact principal.
+6. Si votre église comporte une case **Commentaires** sous les membres de la famille, utilisez-la pour partager ce que vous souhaitez que l'église sache (jusqu'à 1 000 caractères). Votre église peut afficher dans la case une invite suggérant ce qu'il convient de mentionner.
+7. Touchez **S'inscrire** pour envoyer le formulaire. Le bouton affiche **Inscription en cours...** pendant l'enregistrement ; en cas de problème, vous verrez « L'inscription a échoué. Veuillez réessayer. » Le bouton **Ajouter un membre de la famille** est désactivé dès que 10 personnes figurent sur le formulaire.
 
 Les champs marqués d'un astérisque (`*`) sont obligatoires. Chaque carte doit comporter un prénom et un nom -- si l'un d'eux manque, le formulaire affiche « Le prénom et le nom sont obligatoires pour chaque membre. » Si un autre champ obligatoire est laissé vide, il affiche « Veuillez remplir tous les champs obligatoires. » Rien n'est envoyé tant que vous ne les avez pas remplis.
 

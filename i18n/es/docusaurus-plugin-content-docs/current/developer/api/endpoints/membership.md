@@ -13,7 +13,7 @@ El módulo Membership administra personas, iglesias, grupos, hogares, roles, per
 
 **Ruta base:** `/membership`
 
-## Personas
+## Personas {#people}
 
 Ruta base: `/membership/people`
 
@@ -249,6 +249,8 @@ Ruta base: `/membership/questions`
 | GET | `/sort/:id/down` | JWT | — | Baja una pregunta en el orden |
 | POST | `/` | JWT | Acceso al formulario | Crea o actualiza preguntas (asigna el orden automáticamente) |
 | DELETE | `/:id?formId=` | JWT | Acceso al formulario | Elimina una pregunta |
+
+El campo opcional `showIf` de una pregunta (`{ questionId, value }`, o `null`) la vuelve condicional: el formulario solo la muestra cuando la pregunta `questionId` tiene respuesta o, si se establece `value`, cuando tiene esa respuesta (para un disparador de tipo Casilla de verificación, cuando `value` está entre las opciones marcadas). El renderizador de formularios en `@churchapps/apphelper` (`QuestionVisibility`) oculta las preguntas no cumplidas, las omite en las comprobaciones de respuestas obligatorias y de pago, y descarta sus respuestas del envío. Una condición que apunta a una pregunta eliminada se ignora.
 
 ## Respuestas
 

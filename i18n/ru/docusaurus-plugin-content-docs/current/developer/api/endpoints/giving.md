@@ -267,7 +267,7 @@ GET /giving/gateways/configured/church-123
 | POST | `/addbankaccount` | JWT | Donations.Edit или собственный personId | Добавить банковский счёт по токену (устарело; используйте `ach-setup-intent`). Тело: `{ id, personId, customerId, email, name }` |
 | POST | `/updatebank` | JWT | Donations.Edit или собственный personId | Обновить данные банковского счёта. Тело: `{ paymentMethodId, personId, bankData, customerId }` |
 | POST | `/verifybank` | JWT | Donations.Edit или собственный клиент | Подтвердить банковский счёт микроплатежами. Тело: `{ paymentMethodId, customerId, amountData }` |
-| DELETE | `/:id/:customerid` | JWT | Donations.Edit или собственный клиент | Удалить способ оплаты (карту или банковский счёт) |
+| DELETE | `/:id/:customerid` | JWT | Donations.Edit или собственный клиент | Удалить способ оплаты (карту или банковский счёт). Возвращает `409` с `code: "payment_method_in_use"`, если его еще использует активное регулярное пожертвование; сначала отмените подписку или переназначьте ее |
 
 ## Журнал событий
 

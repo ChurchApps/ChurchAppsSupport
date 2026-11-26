@@ -192,3 +192,5 @@ Una vez completada la transferencia, tómate unos minutos para verificar tus dat
 4. Revisa los grupos y los registros de ofrendas importados.
 
 Si notas problemas, puedes editar perfiles individuales desde la página de Personas. También puedes volver a ejecutar la herramienta de transferencia para [exportar tus datos](exporting-data.md) como respaldo.
+
+Si la importación en sí salió mal (el archivo equivocado, una columna mal asignada, personas que entraron dos veces), puedes deshacer toda la importación dentro de los 30 días. Cada importación a la **Base de datos de B1** queda registrada como un lote llamado *Importación desde `<origen>` `<fecha>`* en **Configuración > Lotes** de B1 Admin; haz clic en **Deshacer** en él para eliminar todo lo que creó la importación, luego corrige tu archivo y vuelve a ejecutar la importación. Los registros que alguien haya editado desde la importación se conservan. Consulta [Lotes](../settings/batches.md).

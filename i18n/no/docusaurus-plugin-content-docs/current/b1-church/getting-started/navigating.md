@@ -26,16 +26,17 @@ Medlemsportalen i B1.church er en nettapp for telefon som ligger under `/mobile`
 
 Når du åpner `https://yourchurchname.b1.church/mobile`, kommer du til **Hjem**-oversikten på `/mobile/dashboard`. Hjem er startsiden i medlemsportalen. Den begynner med en hilsen («God morgen», «God ettermiddag» eller «God kveld» med fornavnet ditt) og dagens dato, etterfulgt av seksjoner som bare vises når de er relevante:
 
+- **Kunngjøringslinjen** -- hvis menigheten din har slått på kunngjøringslinjen for nettstedet sitt (B1 Admin **Nettside → Utseende**), vises samme banner øverst på Hjem, over alt annet. Trykk på lenken for å åpne siden den peker på inne i appen (en lenke til en av menighetens egne sider åpnes som den fanen), eller trykk på **×** for å skjule den i en dag (en endret kunngjøring vises igjen med en gang).
 - **Slå på varsler** -- når du er logget inn og denne enheten ikke er satt opp for push-varsler ennå, viser et kort øverst en knapp for **Aktiver varsler** (på en iPhone må du først trykke på **Installer appen**) -- se [Push-varsler på denne enheten](./notification-preferences.md#push-notifications-on-this-device).
-- **Nyheter** -- hvis menigheten din slår det på, vises de nyeste blogginnleggene som bildekort som glir av seg selv. Trykk på et kort for å lese hele innlegget i appen, eller trykk på **Alle nyheter** for hele listen. Hvert innlegg har en lenke **Vis på nettstedet** til det samme innlegget på menighetens nettsted -- se [Seksjoner på startsiden](../../b1-admin/settings/mobile-app.md#home-screen-sections).
+- **Nyheter** -- hvis menigheten din slår det på, vises de nyeste blogginnleggene som bildekort som glir av seg selv. Trykk på et kort for å lese hele innlegget i appen, eller trykk på **Alle nyheter** for hele listen. Hvert innlegg har en lenke **Vis på nettstedet** til det samme innlegget på menighetens nettsted -- se [Nyheter](../content/news.md).
 - **Bildefliser** -- faner menigheten har gitt et bilde (inkludert Dagens vers) vises som bildefliser under menighetens navn. Avhengig av valget til menigheten vises de som et rutenett med to kolonner, en rad du sveiper sideveis (som også kan bevege seg av seg selv), en liste med et lite miniatyrbilde ved siden av hvert navn, eller en kombinert layout -- tre fremhevede fliser i et rutenett med de neste tre oppført under, eller alle fliser i en selvgående rad med de tre første oppført under -- og en lenke **Alle** til hele listen -- se [Fliser på startsiden](../../b1-admin/settings/mobile-app.md#home-screen-tiles). Når den sideveis raden har flere fliser enn det får plass på skjermen, viser en rad med prikker under den hvor du er; trykk på en prikk for å hoppe til den flisen. Raden fortsetter å bevege seg fremover og starter på nytt fra den første flisen etter den siste. Alle bildefaner vises her, selv om en også har en plass i fanelinjen.
-- **Dine oppfølginger** -- når du er logget inn, de to nyeste åpne oppgavene og arbeidsflytkortene dine (kort først), med en lenke **Alle** til hele listen **Mine oppgaver**. Oppgaver og kort vises nyeste først både der og på [Me-siden](./me-page.md).
-- **Siste preken** -- menighetens nyeste preken, med en lenke til **Alle preken**
+- **Dine oppfølginger** -- når du er logget inn, de to nyeste åpne oppgavene og arbeidsflytkortene dine (kort først), med en lenke **Alle** til hele listen **Mine oppgaver**. Oppgaver og kort vises nyeste først både der og på [Me-siden](./me-page.md) også -- se [Mine oppgaver og kort](./my-tasks.md).
+- **Siste preken** -- menighetens nyeste preken, med en lenke til **Alle preken**. En preken uten eget bilde viser bildet til serien.
 - **Dagens vers** -- dagens vers. Trykk på det for å åpne hele siden [Dagens vers](../content/verse-of-the-day.md).
 - **Du tjenestegjør** -- dine neste tjenesteoppdrag, med en lenke til **Alle planer**. Hvis noen oppdrag fortsatt venter på svaret ditt, vises de først med et merke for **Trenger svar** og knappene **Godta** / **Avslå** slik at du kan svare direkte fra Hjem (**Avslå** ber deg bekrefte først). Ellers viser de neste oppdragene dine et merke for **Akseptert** eller **Bekreftet**. Trykk på et oppdrag for å åpne planen.
 - **Dine grupper** -- opptil tre av gruppene dine med møtetid og sted, og en lenke til **Alle grupper**
 - **Kommende arrangementer** -- når du er logget inn, vises de neste tre kommende gruppearrangementene og arrangementspåmeldingene dine samlet i datorekkefølge, hver med dato og klokkeslett (og et miniatyrbilde hvis arrangementet har et bilde). Hver rad er merket **Arrangement** (et arrangement fra en gruppe du er med i) eller **Påmelding** (et arrangement du har [meldt deg på](../events/registering.md)). Et arrangement du er påmeldt til vises én gang, som en påmelding. Trykk på et arrangement for å åpne gruppens arrangementer, eller på en påmelding for å åpne [påmeldingene](../events/my-registrations.md) dine. Trykk på **Alle kommende arrangementer** for å åpne hele listen over kommende på [Me-siden](./me-page.md#upcoming), som også inneholder tjenesteoppdragene og påmeldingene dine.
-- **Mitt oppmøte** og **Mine skjemaer** -- hvis menigheten din slår dem på, hvor mange ganger du møtte opp de siste 90 dagene med de to siste besøkene dine, og de to siste skjemainnsendingene dine, med lenker til hele listene. Disse vises alltid på [Me-siden](./me-page.md) uansett -- se [Seksjoner på startsiden](../../b1-admin/settings/mobile-app.md#home-screen-sections).
+- **Mitt oppmøte** og **Mine skjemaer** -- hvis menigheten din slår dem på, hvor mange ganger du møtte opp de siste 90 dagene med de to siste besøkene dine, og de to siste skjemainnsendingene dine, med lenker til hele listene ([Mitt oppmøte](./my-attendance.md) og [Mine skjemaer](./my-forms.md)). Disse vises alltid på [Me-siden](./me-page.md) uansett -- se [Seksjoner på startsiden](../../b1-admin/settings/mobile-app.md#home-screen-sections).
 - **Giving** -- hvor mye du har gitt i år («Gitt i» inneværende år), en knapp for **Gi** (vises bare når menigheten tilbyr giving på nett), og en lenke til **Historikk** til [givehistorikken](../giving/donation-history.md) din. Skjult hvis menigheten har begrenset medlemmenes givehistorikk til et tidligere år, eller skjult den. I så fall vises menighetens verktøy for giving som en knapp under **Mer fra** i stedet
 - **Mer fra** *din menighet* -- knapper for resten av verktøyene menigheten har slått på, som ikke allerede finnes i fanelinjen eller vises ovenfor. De du bruker mest, flyttes først.
 
@@ -55,7 +56,11 @@ Innebygde skjermer (som Grupper, Giving eller Planer) får fanepluss først. Eve
 
 ### Mappefaner {#folder-tabs}
 
-Menigheten din kan gruppere flere faner i en **mappe**. En mappe vises som hvilken som helst annen fane -- i fanelinjen, på siden **Mer** eller som en bildeflis på Hjem. Når du trykker på den, åpnes en skjerm med mappens navn som lister fanene inni. Faner som har et bilde, vises først, hver som et bannerbilde i full bredde, og fanene uten bilde listes under dem. Lenker til eksterne nettsteder i en mappe åpnes i en ny fane i nettleseren. Faner inne i en mappe vises bare på mappens skjerm, ikke i fanelinjen eller på siden **Mer**. En mappe uten noe du kan se, er skjult.
+Menigheten din kan gruppere flere faner i en **mappe**. En mappe vises som hvilken som helst annen fane -- i fanelinjen, på siden **Mer** eller som en bildeflis på Hjem. Når du trykker på den, åpnes en skjerm med mappens navn som lister fanene inni. Faner som har et bilde, vises først, hver som et bannerbilde i full bredde, og fanene uten bilde listes under dem. Lenker til eksterne nettsteder i en mappe åpnes i en ny fane i nettleseren. Faner inne i en mappe vises bare på mappens skjerm, ikke i fanelinjen eller på siden **Mer**. En mappe uten noe du kan se, er skjult (å åpne en direkte sier «Ingenting her ennå»).
+
+### Egendefinerte sidefaner {#custom-page-tabs}
+
+En fane menigheten din peker på en av sine egne nettsider (for eksempel en side «Matutdeling» bygget i B1 Admin), åpner siden inne i appen under fanens navn, med en lenke **Åpne i ny fane** over den i tilfelle du heller vil lese den i nettleseren. Lenker på siden til menighetens giving, dagens vers, innsjekking, katalog, grupper, planer eller en gruppes side åpner den tilsvarende skjermen i appen i stedet for nettstedet. Hvis siden ikke har lastet etter en stund, ser du «Unable to load page» med en knapp for **Retry**, og en side på et annet nettsted som nekter å bli vist inne i appen viser «This site can't be shown inside the app.» med en knapp for **Open Website**.
 
 ## På en datamaskin {#on-a-computer}
 
@@ -66,11 +71,11 @@ På en bredere skjerm, for eksempel en datamaskin eller et stort nettbrett, erst
 Når du trykker på **Mer**, åpnes Mer-siden på `/mobile/more`. Den inneholder:
 
 - Navnet og bildet ditt, med en lenke til **Rediger profil** -- se [Rediger profilen din](./editing-your-profile.md)
-- Alle fanene menigheten har satt opp, i rekkefølge, under menighetens navn. Lenker til eksterne nettsteder åpnes i en ny fane i nettleseren.
+- Alle fanene menigheten har satt opp, i rekkefølge, under menighetens navn. Lenker til eksterne nettsteder åpnes i en ny fane i nettleseren. Hvis menigheten har lagt til skillelinjer mellom fanene i B1 Admin, blir hver gruppe av faner en egen seksjon.
 - En seksjon **Konto** med:
   - **Me** -- din personlige side (bare for innloggede)
   - **Utseende** -- bytt mellom **Lys modus** og **Mørk modus**
-  - **Administrasjonsportal** -- vises bare hvis du har administratortillatelser i menigheten din. Den åpner B1 Admin i en ny fane
+  - **Administrasjonsportal** -- vises bare hvis du kan redigere menighetens nettstedinnhold. Den åpner B1 Admin i en ny fane
   - **Installer appen** -- åpner [installasjonsveiledningen](./installing-pwa.md) på `/mobile/install` (skjult når appen er installert)
 - **Logg ut**, eller en knapp for **Logg inn** hvis du er logget ut
 - Menighetens navn og en lenke til personvernerklæringen
@@ -90,9 +95,9 @@ Klokken og profilbildet vises bare når du er logget inn.
 Når du trykker på klokken, åpnes et panel med to seksjoner:
 
 - **Meldinger** -- de nyeste private samtalene dine, med en lenke til **Ny melding** for å starte en
-- **Varsler** -- de nyeste varslene dine, med merket **Ny** på uleste. Trykk på et varsel for å gå til gruppen, planen eller samtalen det kom fra.
+- **Varsler** -- de nyeste varslene dine, med merket **Ny** på uleste. Trykk på et varsel for å gå til gruppen, planen eller samtalen det kom fra. Et varsel om en oppgave eller et arbeidsflytkort som er tildelt deg, åpner den oppgaven i **Mine oppgaver** (se [Mine kort og mine oppgaver](./me-page.md#my-cards-and-my-tasks)).
 
-Hver seksjon viser hvor mange uleste elementer den har. Trykk på **Se alle** nederst for å åpne hele innboksen din på `/mobile/notifications`.
+Hver seksjon viser hvor mange uleste elementer den har (merket på klokken stopper å telle på 99+). Trykk på **Se alle** nederst for å åpne hele innboksen din på `/mobile/notifications`.
 
 ## Sider med seksjoner {#pages-with-sections}
 

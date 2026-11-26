@@ -39,7 +39,7 @@ If the form isn't open, you'll see one of these instead of the questions:
 
 ## Answering the Questions
 
-Each question is labelled with its title and, when the church added one, a hint or placeholder. Depending on how the church built the form you may see short answer boxes, longer text areas, multiple-choice and **Yes**/**No** lists, checkboxes, number, date, phone, and email fields, and section headings that group questions together. Required questions must be answered before you can submit; if you skip one, a message names it -- for example "Email is required".
+Each question is labelled with its title and, when the church added one, a hint or placeholder. Depending on how the church built the form you may see short answer boxes, longer text areas, multiple-choice and **Yes**/**No** lists, checkboxes, number, date, phone, and email fields, and section headings that group questions together. Required questions must be answered before you can submit; if you skip one, a message names it -- for example "Email is required". Some questions only appear after you answer an earlier one -- for example, a question about guests may show up once you answer **Yes** to "Are you bringing guests?". If you change that answer and the question disappears, whatever you entered in it is not sent.
 
 Your church picks one of two layouts:
 

@@ -15,14 +15,16 @@ Ang mga content provider ay mga external na serbisyo na nagbibigay ng mga matery
 
 Kasalukuyang kasama sa FreePlay ang mga sumusunod na provider:
 
-- **[Lessons.church](../../lessons-church/index.md)** - Libre at open-source na curriculum para sa children's ministry
-- **Bible Project** - Mga video at resources na tumatalakay sa Bibliya
-- **SignPresenter** - Presentation at signage content para sa mga simbahan
-- **B1.church** - Content mula sa sarili mong B1 church setup
-- **GO! Curriculum** - Curriculum mula sa gocurriculum.com, nakaayos ayon sa age group (**Elementary** at **Preschool**), pagkatapos ay collection at lesson. Makikita mo lamang ang mga age group at video na kasama sa iyong Go membership
-- **Dropbox** - Mag-browse at mag-play ng mga larawan at video mula sa sarili mong Dropbox
-- **Jesus Film Project** - Mga pelikula at video clip mula sa Jesus Film Project
-- **OneDrive** - Mag-browse at mag-play ng mga larawan, video, at audio mula sa sarili mong Microsoft OneDrive
+- **SignPresenter** - Presentation at signage content para sa mga simbahan. Kumokonekta gamit ang QR code at short code
+- **[Lessons.church](../../lessons-church/index.md)** - Libre at open-source na curriculum para sa children's ministry. Hindi kailangan mag-sign in
+- **B1.Church** - Ang kasalukuyang service plan mula sa sarili mong B1 Admin setup. Kumokonekta gamit ang QR code at short code, at maaaring magbigay ng **Today's Plan** -- tingnan ang [Playing Today's Plan](../plan-mode/playing-todays-plan.md)
+- **Bible Project** - Mga video at resources na tumatalakay sa Bibliya. Hindi kailangan mag-sign in
+- **Dropbox** - Mag-browse at mag-play ng mga larawan at video mula sa sarili mong Dropbox. Mag-sign in mula sa iyong telepono
+- **Jesus Film Project** - Mga pelikula at video clip mula sa Jesus Film Project. Hindi kailangan mag-sign in
+- **GO! Curriculum** - Curriculum mula sa gocurriculum.com, nakaayos ayon sa age group (**Elementary** at **Preschool**), pagkatapos ay collection at lesson. Makikita mo lamang ang mga age group at video na kasama sa iyong Go membership. Mag-sign in mula sa iyong telepono
+- **OneDrive** - Mag-browse at mag-play ng mga larawan, video, at audio mula sa sarili mong Microsoft OneDrive. Mag-sign in gamit ang iyong Microsoft account mula sa iyong telepono
+
+Lalabas ang mga card sa ganitong ayos sa screen na **Content Providers**. Tingnan ang [Connecting to Providers](./connecting-providers.md) para sa bawat paraan ng pag-sign in.
 
 :::note
 Hindi na ipinapakita ang Google Drive at FreeShow sa FreePlay TV app. Para magamit ang content ng Google Drive sa iyong mga TV, ikonekta ito sa [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers), idagdag ang mga file sa isang playlist, at i-schedule ang playlist na iyon.

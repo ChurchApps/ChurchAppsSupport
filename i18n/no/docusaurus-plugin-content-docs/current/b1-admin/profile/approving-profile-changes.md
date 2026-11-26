@@ -15,7 +15,7 @@ Når kirken din krever godkjenning fra administrator for oppdateringer av profil
 <h4>Før du begynner</h4>
 
 - Du må være medlem av gruppen som er utpekt som **godkjenningsgruppe for katalogen** under **Mobil &rarr; Medlemsportal**
-- Hvis ingen godkjenningsgruppe er satt opp, blir profilendringer brukt med en gang uten gjennomgang
+- Hvis ingen godkjenningsgruppe er satt opp, blir profilendringer brukt med en gang uten gjennomgang, og foreldre kan ikke sende endringer for barna sine fra appen
 
 </div>
 
@@ -35,14 +35,32 @@ Når et medlem sender inn en profilendring, vises den som en oppgave tildelt god
 
 ## Gjennomgå og godkjenne en forespørsel {#reviewing-and-approving-a-request}
 
-1. Klikk på oppgaven **Profiloppdatering** for å åpne den.
-2. Under **Forespurte endringer** ser du hvert felt medlemmet vil oppdatere, sammen med den nye verdien de har sendt inn.
+1. Klikk på profilendringsoppgaven for å åpne den. Den har tittelen *Profile changes for* etterfulgt av personens navn.
+2. Under **Forespurte endringer** ser du hvert felt medlemmet vil oppdatere, sammen med den nye verdien de har sendt inn. Hvis noen andre enn personen som endres sendte forespørselen, står det en linje over listen: **Submitted by** *forespørsler* **for** *person* (for eksempel «Submitted by Jane Smith for Emma Smith»).
 3. Gå gjennom endringene.
 4. Klikk på **Bruk** for å godkjenne og lagre endringene på profilen deres.
 
-En forespørsel om å legge til et familiemedlem viser den nye personens tittel, navn, husstandsrolle og mobiltelefon på én linje (for eksempel *Mr John Smith · Barn · 555-0100*). Når du bruker den, opprettes personen i medlemmets husstand med disse detaljene.
+En forespørsel om å legge til et familiemedlem viser den nye personens tittel, navn, husstandsrolle og mobiltelefon på én linje (for eksempel *Mr John Smith · Barn · 555-0100*), sammen med e-postadressen og bildet medlemmet eventuelt oppga. Når du bruker den, opprettes personen i medlemmets husstand med disse detaljene, inkludert e-post og bilde.
+
+En forespørsel kan inneholde personens navn, bilde, fødselsdato, jubileumsdato, e-post, adresse, og hjemme-, mobil- eller jobbtelefon. Noen få typer endringer ser annerledes ut i listen:
+
+- **New photo** viser det opplastede bildet. Når du bruker den, erstatter den personens bilde.
+- **Remove photo** vises når medlemmet trykket på **Remove photo** i appen. Når du bruker den, fjernes bildet, slik at posten deres viser standardbildet.
+- **Anniversary** viser den nye jubileumsdatoen. Når du bruker den, lagres datoen på personens post.
 
 Oppgaven lukkes automatisk når endringene er brukt.
+
+## Forespørsler fra en forelder om et barn {#requests-for-a-child}
+
+En forelder kan be om endringer i barnets profil fra B1-appen (se [Redigere et barns profil](../../b1-church/getting-started/editing-your-profile.md#editing-a-childs-profile)). Disse forespørslene går alltid til godkjenningsgruppen for katalogen din for gjennomgang; de lagres aldri direkte. Oppgavetittelen lyder *Profile changes for* etterfulgt av barnets navn *(submitted by* forelderens navn*)*, og panelet **Requested Changes** viser **Submitted by** *forelder* **for** *barn*. Når du bruker forespørselen, oppdateres barnets post.
+
+B1 godtar bare disse forespørslene når:
+
+- personen som sender den er **Head** eller **Spouse** i husstanden sin (og ikke kjent for å være under 18 år),
+- personen som endres er i samme husstand med rollen **Child** (og ikke kjent for å være 18 år eller eldre), og
+- menigheten din har satt opp en godkjenningsgruppe for katalogen.
+
+Foreldre kan endre et barns bilde, navn og kontaktopplysninger på denne måten, men kan ikke legge til familiemedlemmer via et barns profil. For at en forelder skal kunne redigere et barns profil, må du sørge for at husstandsrollene deres er riktig satt i [husstandspanelet](../people/adding-people.md#managing-households).
 
 ## Sette opp godkjenningsgruppen {#setting-up-the-approval-group}
 

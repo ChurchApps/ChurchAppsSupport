@@ -40,7 +40,7 @@ A visão do professor organiza o conteúdo da lição em seções:
 
 - Cada seção principal da lição aparece como um bloco com título próprio
 - Clique em **Seções** no topo para abrir a lista de seções e escolha uma para ir diretamente a ela
-- O cabeçalho mostra em qual seção você está, como "Seção 2 de 5"
+- O cabeçalho mostra em qual seção você está e o nome dela, como "Seção 2 de 5 · Louvor"
 - A lista de seções facilita pular entre as diferentes partes da lição
 - Quando a lição tem mais de uma seção, os botões anterior e próximo, com os nomes das seções vizinhas, ficam fixados na parte inferior da tela enquanto você rola
 
@@ -65,7 +65,7 @@ Quando as lições incluem vídeos, imagens ou outras mídias:
 
 Se a lição incluir arquivos para download (folhas de atividades, páginas para colorir etc.):
 
-- Botões de download aparecem para cada recurso, após a última seção da lição
+- Um link de download aparece para cada recurso, após a última seção da lição
 - Clique para baixar os arquivos diretamente no seu dispositivo
 - Os arquivos podem incluir PDFs, imagens ou outros materiais fornecidos pelo criador do conteúdo
 

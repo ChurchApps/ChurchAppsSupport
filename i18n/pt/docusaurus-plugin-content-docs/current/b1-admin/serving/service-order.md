@@ -30,6 +30,8 @@ A ordem do culto define a sequência dos elementos do seu culto. Use-a para orga
 2. Clique em um **tipo de plano** e depois abra um **plano** específico.
 3. A página do plano mostra uma prévia da **Ordem do culto**. Clique em **Editar ordem do culto** (ou em **Ver ordem do culto**, se você não puder editar o plano) para abrir a ordem completa em sua própria página. Clique em **Voltar ao plano** para retornar.
 
+Para trabalhar em várias semanas seguidas, use as setas ao lado da data do culto no topo da página. Elas abrem a ordem do culto do plano anterior ou seguinte do mesmo tipo de plano.
+
 ## Montando a sua ordem do culto {#building-your-service-order}
 
 A ordem do culto é uma lista de itens organizados na sequência em que acontecerão durante o culto. Elementos comuns incluem:
@@ -53,6 +55,10 @@ A ordem do culto é uma lista de itens organizados na sequência em que acontece
 Você pode adicionar músicas diretamente da sua biblioteca de [Músicas](./songs.md). Isso vincula os detalhes da música, incluindo letras e arranjos, ao seu plano de culto, para que sua equipe de louvor tenha tudo o que precisa. Ao escolher uma música, cada tom mostra o nome do arranjo ao lado, para que arranjos que compartilham o mesmo tom sejam fáceis de diferenciar.
 :::
 
+### Copiando de um plano anterior {#copying-from-a-previous-plan}
+
+Para reaproveitar uma ordem do culto que você já montou, clique em **Copiar do plano anterior** na página **Ordem do culto**, escolha um dos planos anteriores do mesmo ministério e clique em **Copiar**. Suas seções e itens são adicionados depois do que o plano já tem; o plano anterior não é alterado.
+
 ### Importando vários itens de um provedor externo {#importing-multiple-items-from-an-external-provider}
 
 Escolher **Item externo** (ou **Adicionar a partir de lição**) abre um navegador para os seus provedores de lições vinculados, em vez de um formulário de item único. Navegue (ou pesquise) pelo conteúdo de um provedor e marque a caixa ao lado de cada seção ou ação que deseja. A caixa de diálogo mostra quantos você selecionou (por exemplo, "3 selecionados") — clique em **Importar (3)** para adicionar todos de uma vez à ordem do culto, em vez de repetir o fluxo de adição de item para cada um.
@@ -68,6 +74,37 @@ Esta é a forma mais rápida de trazer para a ordem do culto todas as seções e
 Para vincular uma lição inteira ao plano, clique em **Associar lição** acima da ordem do culto e escolha a lição. O nome da lição então aparece acima da ordem do culto, com um link **Desvincular** para removê-la. (Planos criados com [Agendar lição](./scheduling-lessons.md) já vêm vinculados.)
 
 Quando um plano tem uma lição vinculada, a ordem do culto mostra primeiro uma **Prévia da lição** dessa lição. Clique em **Personalizar** (ou adicione uma seção, um item ou uma música) para copiar as seções da lição para o plano, de modo que você possa editá-las. Para lições que são apenas uma lista de arquivos, como as lições do GO! Curriculum, os arquivos ficam agrupados em uma seção com o nome da lição, de modo que você ainda tenha uma barra de seção onde adicionar os seus próprios itens.
+
+### Editando os detalhes de um item {#editing-an-items-details}
+
+Clique no ícone de lápis de um item para abrir a caixa de edição dele (**Editar item**, **Editar música**, **Editar cabeçalho** para uma seção, ou **Editar complemento** para um arquivo de um provedor). Dependendo do tipo de item, você pode definir:
+
+- **Nome** e **Descrição** -- o que a linha mostra. Para uma música, a descrição começa com o artista e o tom escolhido.
+- **Minutos** e **Segundos** -- quanto tempo o item dura. Veja [Tempo e mídia](#timing-and-media).
+- **Posição** -- a posição de culto responsável por este item, para que o voluntário que o cobre seja mostrado ao lado dele (veja [Vinculando um item a uma posição](#linking-an-item-to-a-position)). Esta lista só aparece depois que o plano tiver posições.
+- **Incluir nos cultos** -- em quais horários de culto o item aparece, quando o plano tem mais de um (veja [Incluindo itens em horários de culto específicos](#including-items-in-specific-service-times)).
+
+Clique em **Salvar**. A caixa também tem **Excluir** e, para tudo exceto um cabeçalho de seção, **Duplicar**, que adiciona uma cópia logo após o original.
+
+### Vinculando um item a uma posição {#linking-an-item-to-a-position}
+
+Definir uma **Posição** em um item ou cabeçalho de seção conecta a ordem do culto à equipe de culto: a ordem mostra o nome do voluntário designado ao lado da linha (ou o nome da posição, se ninguém tiver sido designado ainda), e o plano impresso faz o mesmo quando **Mostrar nomes dos voluntários na página de inscrição** estiver ativada.
+
+1. Adicione as posições primeiro na página de equipe de culto do plano (veja [Atribuindo membros da equipe](./plans.md#assigning-team-members)).
+2. De volta à ordem do culto, clique no ícone de lápis do item ou do cabeçalho de seção.
+3. Escolha a posição em **Posição** (listada como categoria e nome, por exemplo "Louvor - Líder de louvor"), ou **Nenhum** para limpá-la.
+4. Clique em **Salvar**.
+
+Defina-a em um cabeçalho de seção (por exemplo, "Louvor" conduzido pelo líder de louvor, "Mensagem" pelo pregador) quando uma pessoa é responsável por uma parte inteira do culto, e em itens individuais quando eles são conduzidos por pessoas diferentes.
+
+### Vendo a cifra de uma música a partir da ordem do culto {#viewing-a-songs-chart-from-the-service-order}
+
+Clique no título de uma música na ordem do culto para abrir a caixa de diálogo dela sem sair do plano. A caixa mostra os detalhes da música à direita e, à esquerda:
+
+- **Arquivos** -- qualquer coisa anexada ao tom escolhido para este plano: downloads do PraiseCharts para esse tom (veja [Importando do PraiseCharts](./songs.md#importing-from-praisecharts)), links externos e faixas de áudio que você pode tocar ali mesmo.
+- **Letra** -- a cifra do arranjo. Use a lista **Tom** acima dela para transpor na hora; ela começa no tom escrito da música.
+
+Clique em **Fechar** para voltar à ordem do culto. Esta é a mesma visão que sua equipe tem quando abre a música a partir de um plano no aplicativo para membros.
 
 ## Reordenando itens {#reordering-items}
 
@@ -98,8 +135,9 @@ Cada item e seção mostra quanto tempo dura e quando começa:
 
 ## Editando e removendo itens {#editing-and-removing-items}
 
-- Clique no ícone de lápis em qualquer item (ou em um cabeçalho de seção) para **editar** os detalhes.
-- Na caixa de diálogo de edição, clique em **Excluir** para remover o item da ordem, ou em **Duplicar** para adicionar uma cópia dele.
+- Clique no ícone de lápis em qualquer item (ou em um cabeçalho de seção) para **editar** os detalhes (veja [Editando os detalhes de um item](#editing-an-items-details)).
+- Clique no ícone de lixeira em um item, ou em um cabeçalho de seção, para **excluí-lo** após confirmar. Excluir uma seção também remove os itens dentro dela. Você ainda pode excluir pela caixa de edição.
+- Clique no ícone de cópia em um item para **duplicá-lo**.
 
 :::info
 A ordem do culto é específica de cada plano. As alterações feitas aqui afetam somente o plano selecionado e não modificam outros planos nem a sua biblioteca de músicas.

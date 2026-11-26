@@ -12,7 +12,7 @@ description: "在 B1 Admin 中设置活动报名表，收集参与者信息及�
 </div>
 
 :::info
-**处理活动报名的两种方式**：本指南介绍的是**基于表单的报名**——即拥有独立公开链接、自定义问题以及可选付款字段的独立表单。如果是日历上的活动，你也可以改用日历内置的**活动报名**功能——参见[创建日历](../calendars/creating-calendars.md#enabling-event-registration)。该功能允许成员直接通过 [B1.church 或 B1 应用](../../b1-church/events/registering.md)报名，并支持名额、开放与截止日期、候补名单、来自表单的可选报名问题，以及定价的参与者类型（参见[付费报名](../calendars/paid-registrations.md)）。
+**处理活动报名的两种方式**：本指南介绍的是**基于表单的报名**——即拥有独立公开链接、自定义问题以及可选付款字段的独立表单。如果是日历上的活动，你也可以改用日历内置的**活动报名**功能——参见[创建日历](../calendars/creating-calendars.md#enabling-event-registration)。该功能允许成员直接通过 [B1.church 或 B1 应用](../../b1-church/events/registering.md)报名，并支持名额、开放与截止日期、候补名单、来自表单的可选报名问题，以及定价的参与者类型（参见[付费报名](../calendars/paid-registrations.md)）。日历活动报名还支持定金、支付现金或支票的稍后付款选项、自定义确认邮件内容、余额提醒邮件，并可在名单中记录付款和退款；此外，还可以从较早的活动中完整复制其报名设置。工作人员可在[报名页面](../calendars/managing-registrations.md)处理报名。
 :::
 
 <div class="prereqs">

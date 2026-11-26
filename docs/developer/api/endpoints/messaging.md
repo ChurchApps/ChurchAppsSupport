@@ -287,10 +287,11 @@ Manages SMS texting providers, group text messaging, and delivery tracking.
 | GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url }` — the church's inbound (STOP) webhook URL to paste into the provider |
 | POST | `/inbound/:churchId/:token` | Public | — | Provider inbound-message webhook. `token` is an HMAC of the church id. A reply that is exactly a stop word (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) marks every matching person `optedOut` and turns off their `allowSms`. Returns `{ optedOut: <count> }`; other replies return `{ optedOut: 0 }` |
 | GET | `/preview/:groupId` | JWT | — | Preview recipients for a group text (eligible, opted-out, no-phone counts) |
+| POST | `/preview` | JWT | `texting.send` | Preview recipients for a list of people. Body: `{ personIds }`. Returns `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. Backs the People page **Text** bulk action |
 | GET | `/sent` | JWT | — | Load all sent text message records for the church |
 | GET | `/sent/:id/details` | JWT | — | Load a sent text with per-recipient delivery logs |
 | POST | `/providers` | JWT | — | Save texting providers (batch). Encrypts API credentials |
-| POST | `/send` | JWT | — | Send an SMS to all eligible members of a group. Body: `{ groupId, message }`. Merge fields (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) are resolved per recipient |
+| POST | `/send` | JWT | `texting.send` | Send an SMS to all eligible members of a group, or to a list of people. Body: `{ groupId, message }` or `{ personIds, message }`. People with no mobile phone or who opted out are skipped. Merge fields (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) are resolved per recipient |
 | POST | `/sendPerson` | JWT | — | Send an SMS to a single person. Body: `{ personId, phoneNumber, message }`. Merge fields are resolved, and the resolved text is what gets logged |
 | DELETE | `/providers/:id` | JWT | — | Delete a texting provider |
 
@@ -330,8 +331,9 @@ Manages reusable email templates and sending templated emails to groups.
 | GET | `/sendStatus` | JWT | `groupMembers.edit` or `tasks.admin` | The church's group email status: `{ approved, paused, remaining, requested }`. B1Admin's Send Email dialog and the workflow **Send Email** action use it to warn when email won't go out |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Ask support to approve the church for group email (at most once per church per week) |
 | GET | `/preview/:groupId` | JWT | — | Preview email delivery for a group (eligible recipient count, members with no email) |
+| POST | `/preview` | JWT | `groupMembers.edit` | Preview email delivery for a list of people. Body: `{ personIds }`. Returns `{ totalMembers, eligibleCount, noEmailCount }`. Backs the People page **Email** bulk action |
 | POST | `/` | JWT | — | Create or update email templates (batch) |
-| POST | `/send` | JWT | — | Send a templated email to all members of a group. Body: `{ groupId, subject, htmlContent }` |
+| POST | `/send` | JWT | `groupMembers.edit` | Send a templated email to all members of a group or to a list of people. Body: `{ groupId, subject, htmlContent, sendCopy? }` or `{ personIds, subject, htmlContent, sendCopy? }`. With `sendCopy: true` and at least one successful send, the sender also gets a copy (merge fields filled in with the sender's details, counted against the church's daily limit); the response then includes `copySent` |
 | DELETE | `/:id` | JWT | — | Delete an email template |
 
 ### Example: Send Email to Group

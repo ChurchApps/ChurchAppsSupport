@@ -15,7 +15,7 @@ Quando la tua chiesa richiede l'approvazione dell'amministratore per gli aggiorn
 <h4>Prima di iniziare</h4>
 
 - Devi essere membro del gruppo designato come **Gruppo di approvazione dell'anagrafe** in **Mobile &rarr; Portale membri**
-- Se non è stato configurato alcun gruppo di approvazione, le modifiche ai profili vengono applicate subito, senza revisione
+- Se non è stato configurato alcun gruppo di approvazione, le modifiche ai profili vengono applicate subito, senza revisione, e i genitori non possono inviare modifiche per i figli dall'app
 
 </div>
 
@@ -35,14 +35,32 @@ Quando un membro invia una modifica al profilo, questa compare come compito asse
 
 ## Verificare e approvare una richiesta {#reviewing-and-approving-a-request}
 
-1. Clicca sul compito **Aggiornamento profilo** per aprirlo.
-2. Sotto **Modifiche richieste** vedrai ogni campo che il membro vuole aggiornare, insieme al nuovo valore inviato.
+1. Clicca sul compito di modifica del profilo per aprirlo. Il titolo è *Modifiche al profilo di* seguito dal nome della persona.
+2. Sotto **Modifiche richieste** vedrai ogni campo che il membro vuole aggiornare, insieme al nuovo valore inviato. Se la richiesta è stata inviata da una persona diversa da quella a cui si riferisce la modifica, una riga sopra l'elenco riporta **Inviata da** *richiedente* **per** *persona* (ad esempio, "Inviata da Jane Smith per Emma Smith").
 3. Verifica le modifiche.
 4. Clicca su **Applica** per approvare e salvare le modifiche nel suo profilo.
 
-Una richiesta per aggiungere un familiare mostra il titolo, il nome, il ruolo nel nucleo e il cellulare della nuova persona su un'unica riga (ad esempio, *Sig. Mario Rossi · Figlio · 555-0100*). Applicandola, la persona viene creata nel nucleo familiare del membro con questi dati.
+Una richiesta per aggiungere un familiare mostra il titolo, il nome, il ruolo nel nucleo e il cellulare della nuova persona su un'unica riga (ad esempio, *Sig. Mario Rossi · Figlio · 555-0100*), insieme all'email e alla foto fornite dal membro, se presenti. Applicandola, la persona viene creata nel nucleo familiare del membro con questi dati, comprese email e foto.
+
+Una richiesta può includere il nome della persona, la foto, la data di nascita, la data dell'anniversario, l'email, l'indirizzo e il telefono di casa, cellulare o lavoro. Alcuni tipi di modifica appaiono diversi nell'elenco:
+
+- **Nuova foto** mostra l'immagine caricata. Applicandola, la foto della persona viene sostituita.
+- **Rimuovi foto** compare quando il membro ha toccato **Rimuovi foto** nell'app. Applicandola, la foto viene eliminata e la sua scheda mostra l'immagine predefinita.
+- **Anniversario** mostra la nuova data dell'anniversario. Applicandola, la data viene salvata nella scheda della persona.
 
 Il compito si chiude automaticamente una volta applicate le modifiche.
+
+## Richieste di un genitore per un figlio {#requests-for-a-child}
+
+Un genitore può chiedere modifiche al profilo del figlio dall'app B1 (vedi [Modificare il profilo di un figlio](../../b1-church/getting-started/editing-your-profile.md#editing-a-childs-profile)). Queste richieste arrivano sempre al tuo Gruppo di approvazione dell'anagrafe per la revisione; non vengono mai salvate direttamente. Il titolo del compito è *Modifiche al profilo di* il nome del figlio *(inviata da* il nome del genitore*)*, e il riquadro **Modifiche richieste** mostra **Inviata da** *genitore* **per** *figlio*. Applicando la richiesta si aggiorna la scheda del figlio.
+
+B1 accetta queste richieste solo quando:
+
+- chi la invia è il **Capofamiglia** o il **Coniuge** del suo nucleo familiare (e non risulta avere meno di 18 anni),
+- la persona da modificare fa parte dello stesso nucleo familiare con il ruolo **Figlio** (e non risulta avere 18 anni o più), e
+- la tua chiesa ha un Gruppo di approvazione dell'anagrafe configurato.
+
+I genitori possono in questo modo cambiare foto, nome e recapiti di un figlio, ma non possono aggiungere familiari dal profilo di un figlio. Per permettere a un genitore di modificare il profilo di un figlio, assicurati che i ruoli nel nucleo familiare siano impostati correttamente nel [riquadro del nucleo familiare](../people/adding-people.md#managing-households).
 
 ## Configurare il gruppo di approvazione {#setting-up-the-approval-group}
 

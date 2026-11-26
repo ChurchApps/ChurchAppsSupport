@@ -215,12 +215,12 @@ API는 제3자 연동을 위해 OAuth 2.0을 지원합니다. 두 가지 승인 
 2. **코드를 토큰으로 교환:** `POST /membership/oauth/token` (공개)
    - 본문: `{ "grant_type": "authorization_code", "code": "...", "client_id": "...", "client_secret": "...", "redirect_uri": "...", "code_verifier": "..." }`
    - 인가 단계에서 `code_challenge`를 사용했다면 `code_verifier`를 보내세요. 공개 클라이언트는 `client_secret`을 생략합니다. JSON 또는 폼 인코딩 본문을 모두 받습니다.
-   - 반환: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 43200, "refresh_token": "...", "scope": "..." }`
+   - 반환: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 604800, "refresh_token": "...", "scope": "..." }`
 
 3. **토큰 갱신:** `POST /membership/oauth/token` (공개)
    - 본문: `{ "grant_type": "refresh_token", "refresh_token": "...", "client_id": "...", "client_secret": "..." }`
 
-액세스 토큰은 **12시간** 후에 만료됩니다.
+기본적으로 액세스 토큰은 **7일** 후에 만료됩니다(`expires_in`은 `604800`초입니다). 직접 호스팅하는 API에서는 `OAUTH_ACCESS_TOKEN_SECONDS` 환경 변수로 이 값을 바꿀 수 있습니다. 리프레시 토큰은 **90일** 후에 만료됩니다. 리프레시 토큰이 교체되는 방식은 [연결된 앱](../connected-apps.md#refresh-token)을 참고하세요.
 
 ### 기기 코드 흐름 (RFC 8628)
 

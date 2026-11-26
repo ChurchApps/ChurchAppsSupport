@@ -15,6 +15,7 @@ Le tableau de bord Santé des groupes vous offre une vue d'ensemble de l'état d
 <h4>Avant de commencer</h4>
 
 - Vous avez besoin d'au moins quelques groupes comptant des membres pour voir des données significatives. Voir [Créer des groupes](./creating-groups.md).
+- Vous avez besoin de l'autorisation **Voir les membres du groupe** pour ouvrir la Santé des groupes. Les colonnes **Présence moy.** et le graphique **Tendance de présence** d'un groupe nécessitent aussi **Voir le récapitulatif des présences** ; sans elle, ils affichent un tiret. Voir [Rôles et autorisations](../people/roles-permissions.md).
 - Les données de présence proviennent des séances enregistrées. Voir la section [Présences](../attendance/index.md).
 
 </div>
@@ -32,16 +33,16 @@ Dans B1 Admin, ouvrez le [menu Jump](../introduction.md#getting-around-with-the-
 | **Membres** | Nombre actuel de membres actifs |
 | **Arrivées (90 j)** | Membres arrivés au cours des 90 derniers jours |
 | **Départs (90 j)** | Membres partis au cours des 90 derniers jours |
-| **Désabonnement (90 j)** | Taux net de désabonnement en pourcentage sur 90 jours |
-| **Présence moy.** | Nombre moyen de personnes par séance de présence, ou « - » si aucune présence n'a été consignée |
-| **Âge moyen** | Âge moyen des membres dont la date de naissance est au dossier |
+| **Désabonnement (90 j)** | Les membres partis au cours des 90 derniers jours, en pourcentage de la taille du groupe il y a 90 jours (membres actuels, moins ceux arrivés, plus ceux partis), à une décimale près. Un groupe de 20 qui perd 2 membres affiche 10 %. |
+| **Présence moy.** | Nombre moyen de personnes présentes par séance au cours des 13 dernières semaines, à une décimale près, ou « - » si le groupe n'a eu aucune séance pendant cette période (ou si vous n'avez pas **Voir le récapitulatif des présences**) |
+| **Âge moyen** | Âge moyen des membres dont la date de naissance est au dossier, arrondi à l'année entière, ou « - » si aucun n'en a une |
 | **Femmes** / **Hommes** | Nombre de membres de sexe féminin et masculin |
 
-Le tableau est d'abord trié par nom. Cliquez sur n'importe quel en-tête de colonne pour trier le tableau selon cette colonne. Cliquez à nouveau pour inverser le sens du tri. Cliquez sur **Groupes** en haut de la page pour revenir à la liste des groupes.
+Seuls les groupes réguliers sont listés ; les équipes de service et les ministères sont exclus. Le tableau est d'abord trié par nom. Cliquez sur n'importe quel en-tête de colonne pour trier le tableau selon cette colonne. Cliquez à nouveau pour inverser le sens du tri. Cliquez sur **Groupes** en haut de la page pour revenir à la liste des groupes.
 
 ## La santé d'un seul groupe {#one-groups-health}
 
-La page de chaque groupe comporte une section **Santé** avec un résumé d'une ligne (membres, arrivées et départs des 90 derniers jours). Cliquez sur **Voir la santé** pour ouvrir la vue de santé du groupe : ses chiffres **Membres**, **Arrivées (90 j)**, **Départs (90 j)** et **Désabonnement (90 j)**, un graphique **Évolution de l'appartenance (12 mois)**, un graphique **Tendance de présence** pour les groupes qui suivent les présences, ainsi que des graphiques **Âge** et **Sexe** de ses membres.
+La page de chaque groupe comporte une section **Santé** avec un résumé d'une ligne (membres, arrivées et départs des 90 derniers jours). Cliquez sur **Voir la santé** pour ouvrir la vue de santé du groupe : ses chiffres **Membres**, **Arrivées (90 j)**, **Départs (90 j)** et **Désabonnement (90 j)**, un graphique en colonnes **Évolution de l'appartenance (12 mois)** indiquant chaque mois les personnes **Arrivées** et **Départs**, un graphique linéaire **Tendance de présence** de la présence hebdomadaire pour les groupes qui suivent les présences, ainsi que des graphiques **Âge** et **Sexe** de ses membres. Les graphiques sans données affichent « Aucune donnée ». La section et la vue apparaissent pour les personnes qui ont **Voir les membres du groupe** ; voir [La page du groupe](./group-page.md#health).
 
 ## Utiliser les données de santé {#using-health-data}
 

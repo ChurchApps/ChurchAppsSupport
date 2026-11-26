@@ -250,6 +250,8 @@ Base path: `/membership/questions`
 | POST | `/` | JWT | Form access | Create or update questions (auto-assigns sort order) |
 | DELETE | `/:id?formId=` | JWT | Form access | Delete a question |
 
+A question's optional `showIf` (`{ questionId, value }`, or `null`) makes it conditional: the form shows it only when the question `questionId` is answered, or, when `value` is set, answered with that value (for a Checkbox trigger, when `value` is among the ticked choices). The form renderer in `@churchapps/apphelper` (`QuestionVisibility`) hides unmet questions, skips them in required-answer and payment checks, and drops their answers from the submission. A condition pointing at a deleted question is ignored.
+
 ## Answers
 
 Base path: `/membership/answers`

@@ -30,6 +30,8 @@ Gudstjenesterekkefølgen definerer rekkefølgen på elementene i gudstjenesten. 
 2. Klikk på en **plantype**, og åpne deretter en bestemt **plan**.
 3. Planssiden viser en forhåndsvisning av **gudstjenesterekkefølgen**. Klikk på **Rediger gudstjenesterekkefølge** (eller **Vis gudstjenesterekkefølge** hvis du ikke kan redigere planen) for å åpne hele gudstjenesterekkefølgen på sin egen side. Klikk på **Tilbake til plan** for å gå tilbake.
 
+For å gå gjennom flere uker på rad, bruk pilene ved siden av tjenestedatoen øverst på siden. De åpner gudstjenesterekkefølgen til forrige eller neste plan av samme plantype.
+
 ## Bygge gudstjenesterekkefølgen {#building-your-service-order}
 
 Gudstjenesterekkefølgen er en liste over elementer ordnet i den rekkefølgen de skjer under gudstjenesten. Vanlige elementer er:
@@ -53,6 +55,10 @@ Gudstjenesterekkefølgen er en liste over elementer ordnet i den rekkefølgen de
 Du kan legge til sanger direkte fra [Sanger](./songs.md)-biblioteket ditt. Dette kobler sangdetaljene, inkludert tekster og arrangementer, til gudstjenesteplanen din, slik at lovsangsteamet har alt de trenger. Når du velger en sang, viser hver tonalitet arrangementets navn ved siden av, slik at arrangementer som deler samme tonalitet er enkle å skille fra hverandre.
 :::
 
+### Kopiere fra en tidligere plan {#copying-from-a-previous-plan}
+
+For å gjenbruke en gudstjenesterekkefølge du allerede har laget, klikk på **Copy from Previous Plan** på siden **Gudstjenesterekkefølge**, velg en av de tidligere planene i samme tjeneste, og klikk **Copy**. Seksjonene og elementene legges til etter det denne planen allerede har; den tidligere planen endres ikke.
+
 ### Importere flere elementer fra en ekstern leverandør {#importing-multiple-items-from-an-external-provider}
 
 Når du velger **Eksternt element** (eller **Legg til fra leksjon**), åpnes en nettleser for de koblede leksjonsleverandørene dine i stedet for et skjema for ett enkelt element. Bla (eller søk) deg inn i en leverandørs innhold, og kryss av i boksen ved siden av hver seksjon eller handling du vil ha. Dialogen teller hvor mange du har valgt (for eksempel «3 valgt») — klikk på **Importer (3)** for å legge dem alle til i gudstjenesterekkefølgen samtidig, i stedet for å gjenta legg-til-flyten for hvert element.
@@ -68,6 +74,37 @@ Dette er den raskeste måten å hente en hel leksjons seksjoner og signaler inn 
 For å koble en hel leksjon til planen, klikk på **Knytt leksjon** over gudstjenesterekkefølgen og velg leksjonen. Leksjonens navn vises da over gudstjenesterekkefølgen, med en lenke **Koble fra** for å fjerne den. (Planer som er opprettet med [Planlegg leksjon](./scheduling-lessons.md), er allerede koblet.)
 
 Når en plan har en leksjon koblet til seg, viser gudstjenesterekkefølgen først en **forhåndsvisning av leksjonen** for den leksjonen. Klikk på **Tilpass** (eller legg til en seksjon, et element eller en sang) for å kopiere leksjonens seksjoner inn i planen, slik at du kan redigere dem. For leksjoner som bare er en liste over filer, som GO! Curriculum-leksjoner, grupperes filene under en seksjon oppkalt etter leksjonen, slik at du fortsatt har en seksjonslinje å legge egne elementer inn i.
+
+### Redigere detaljene til et element {#editing-an-items-details}
+
+Klikk på blyantikonet på et element for å åpne redigeringsdialogen (**Edit Item**, **Edit Song**, **Edit Header** for en seksjon, eller **Edit Add-On** for en fil fra en leverandør). Avhengig av type element kan du angi:
+
+- **Name** og **Description** -- det som står på raden. For en sang starter beskrivelsen med artisten og tonaliteten du valgte.
+- **Minutes** og **Seconds** -- hvor lenge elementet varer. Se [Tid og media](#timing-and-media).
+- **Position** -- tjenesteposisjonen som er ansvarlig for dette elementet, slik at frivilligen som dekker det vises ved siden av (se [Koble et element til en posisjon](#linking-an-item-to-a-position)). Nedtrekkslisten vises bare når planen har posisjoner.
+- **Include in services** -- hvilke gudstjenestetider elementet vises i, når planen har mer enn én (se [Inkludere elementer i bestemte gudstjenestetider](#including-items-in-specific-service-times)).
+
+Klikk på **Save**. Dialogen har også **Delete** og, for alt unntatt en seksjonsoverskrift, **Duplicate**, som legger til en kopi rett etter originalen.
+
+### Koble et element til en posisjon {#linking-an-item-to-a-position}
+
+Å sette en **Position** på et element eller en seksjonsoverskrift kobler gudstjenesterekkefølgen til tjenesteteamet: gudstjenesterekkefølgen viser navnet på den tildelte frivillige ved siden av raden (eller posisjonens navn hvis ingen er tildelt ennå), og den utskrevne planen gjør det samme når **Vis navn på frivillige på påmeldingssiden** er på.
+
+1. Legg til posisjonene først på planens side for tjenesteteam (se [Tildele teammedlemmer](./plans.md#assigning-team-members)).
+2. Tilbake i gudstjenesterekkefølgen klikker du på blyantikonet på elementet eller seksjonsoverskriften.
+3. Velg posisjonen fra **Position** (listet som kategori og navn, for eksempel «Worship - Worship Leader»), eller **None** for å fjerne den.
+4. Klikk på **Save**.
+
+Sett den på en seksjonsoverskrift (for eksempel «Worship» ledet av worship leader, «Message» av taleren) når én person eier en hel del av gudstjenesten, og på enkeltelementer når de håndteres av ulike personer.
+
+### Vise en sangs akkordark fra gudstjenesterekkefølgen {#viewing-a-songs-chart-from-the-service-order}
+
+Klikk på tittelen til en sang i gudstjenesterekkefølgen for å åpne sangdialogen uten å forlate planen. Dialogen viser sangdetaljene til høyre, og til venstre:
+
+- **Files** -- alt som er knyttet til tonaliteten valgt for denne planen: PraiseCharts-nedlastinger for den tonaliteten (se [Importere fra PraiseCharts](./songs.md#importing-from-praisecharts)), eksterne lenker, og lydspor du kan spille av der.
+- **Lyrics** -- arrangementets akkordark. Bruk nedtrekkslisten **Key** over den for å transponere underveis; den starter i sangens opprinnelige tonalitet.
+
+Klikk på **Close** for å gå tilbake til gudstjenesterekkefølgen. Dette er den samme visningen teamet ditt får når de åpner sangen fra en plan i medlemsappen.
 
 ## Endre rekkefølgen på elementer {#reordering-items}
 
@@ -98,8 +135,9 @@ Hvert element og hver seksjon viser hvor lenge det varer og når det starter:
 
 ## Redigere og fjerne elementer {#editing-and-removing-items}
 
-- Klikk på blyantikonet på et element (eller på en seksjonsoverskrift) for å **redigere** detaljene.
-- I redigeringsdialogen klikker du på **Slett** for å fjerne elementet fra rekkefølgen, eller **Dupliser** for å legge til en kopi av det.
+- Klikk på blyantikonet på et element (eller på en seksjonsoverskrift) for å **redigere** detaljene (se [Redigere detaljene til et element](#editing-an-items-details)).
+- Klikk på søppelbøtteikonet på et element, eller på en seksjonsoverskrift, for å **slette** det etter bekreftelse. Når du sletter en seksjon, fjernes også elementene i den. Du kan fortsatt slette fra redigeringsdialogen også.
+- Klikk på kopi-ikonet på et element for å **duplisere** det.
 
 :::info
 Gudstjenesterekkefølgen er spesifikk for hver plan. Endringer du gjør her, påvirker bare den valgte planen og endrer ikke andre planer eller sangbiblioteket ditt.

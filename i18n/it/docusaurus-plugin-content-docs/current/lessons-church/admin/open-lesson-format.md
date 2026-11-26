@@ -7,7 +7,7 @@ description: "Specifica del formato per i provider terzi su Lessons.church: albe
 
 <div class="article-intro">
 
-Il formato Open Lesson è uno schema JSON standardizzato che consente ai fornitori di contenuti di terze parti di pubblicare curricula per Lessons.church. Qualsiasi organizzazione che ospiti un feed in questo formato può essere aggiunta come fornitore esterno, rendendo i propri contenuti consultabili e riproducibili insieme alla libreria integrata.
+Il formato Open Lesson è uno schema JSON standardizzato che consente ai fornitori di contenuti di terze parti di pubblicare curricula per Lessons.church. Qualsiasi organizzazione che ospiti un feed in questo formato può essere aggiunta come fornitore esterno da una chiesa, rendendo le sue lezioni programmabili e riproducibili insieme alla libreria integrata.
 
 </div>
 
@@ -134,16 +134,16 @@ L'`apiUrl` di ciascun venue deve restituire un oggetto JSON conforme a questo sc
       "actions": [
         {
           "id": "action-1",
-          "actionType": "text",
+          "actionType": "note",
           "content": "**Key Verse:** Mark 1:9-11",
-          "sort": 1
+          "sort": 1,
+          "role": "Leader"
         },
         {
           "id": "action-2",
-          "actionType": "question",
+          "actionType": "say",
           "content": "What do you know about baptism?",
-          "sort": 2,
-          "role": "Leader"
+          "sort": 2
         },
         {
           "id": "action-3",
@@ -179,7 +179,7 @@ L'`apiUrl` di ciascun venue deve restituire un oggetto JSON conforme a questo sc
 | `id` | stringa | Identificatore del venue |
 | `name` | stringa | Nome del venue |
 | `lessonId` | stringa | Identificatore della lezione |
-| `lessonName` | stringa | Nome visualizzato della lezione |
+| `lessonName` | stringa | Nome visualizzato della lezione (Lessons.church invia qui il titolo della lezione) |
 | `lessonImage` | stringa | URL dell'immagine della lezione |
 | `lessonDescription` | stringa | Riepilogo della lezione (testo di catalogo) |
 | `bottomLine` | stringa | Messaggio chiave per i genitori, in una sola frase (facoltativo) |
@@ -191,7 +191,7 @@ L'`apiUrl` di ciascun venue deve restituire un oggetto JSON conforme a questo sc
 | `programName` | stringa | Nome del programma di appartenenza |
 | `programSlug` | stringa | Nome compatibile con gli URL del programma di appartenenza |
 | `programAbout` | stringa | Descrizione del programma |
-| `downloads` | array | Pacchetti di file scaricabili |
+| `downloads` | array | Pacchetti di file scaricabili, mostrati sotto **Download** nella barra laterale della lezione |
 | `sections` | array | Sezioni della lezione, in ordine |
 
 #### Sezione
@@ -209,10 +209,10 @@ L'`apiUrl` di ciascun venue deve restituire un oggetto JSON conforme a questo sc
 | Campo | Tipo | Descrizione |
 |-------|------|-------------|
 | `id` | stringa | Identificatore dell'azione |
-| `actionType` | stringa | Uno tra: `play`, `text`, `question`, `quote`, `subhead` |
+| `actionType` | stringa | Uno tra: `say`, `do`, `note`, `play` (vedi Tipi di azione più sotto) |
 | `content` | stringa | Contenuto testuale o etichetta del file multimediale |
 | `sort` | numero | Ordine di visualizzazione |
-| `role` | stringa | Nome del ruolo, ad es. "Leader", "Kids" (facoltativo) |
+| `role` | stringa | Nome del ruolo, ad es. "Leader", "Host" (facoltativo); impostalo dove il ruolo cambia |
 | `roleId` | stringa | Identificatore del ruolo (facoltativo) |
 | `files` | array | File multimediali per le azioni `play` (facoltativo) |
 
@@ -241,12 +241,25 @@ L'`apiUrl` di ciascun venue deve restituire un oggetto JSON conforme a questo sc
 
 | Tipo | Scopo |
 |------|-------|
-| `play` | Riproduzione multimediale -- video, audio o presentazione. Deve includere `files`. |
-| `text` | Contenuto testuale statico. Supporta il grassetto in stile markdown (`**testo**`). |
-| `question` | Domanda di discussione o riflessione per il pubblico. |
-| `quote` | Una citazione evidenziata o un passo della Scrittura. |
-| `subhead` | Un titolo o un separatore all'interno di una sezione. |
+| `say` | Testo da leggere o parafrasare per il leader. Mostrato come fumetti. Markdown. |
+| `do` | Un'istruzione o un'attività da svolgere. Mostrato come lista di controllo. Markdown. |
+| `note` | Contesto o promemoria per il volontario, non letto ad alta voce. Markdown. |
+| `play` | Riproduzione multimediale -- un video, un'immagine o una presentazione. Deve includere `files`. `content` è il nome visualizzato. |
+
+Questi sono i quattro tipi che la pagina della lezione di Lessons.church, l'app B1 e FreePlay mostrano. Qualsiasi altro valore viene ignorato dal visualizzatore, quindi attieniti a questi. Imposta `role` sulla prima azione di ogni nuovo gruppo di ruolo all'interno di una sezione. La pagina della lezione non stampa i nomi dei ruoli, quindi rendi chiaro nel contenuto stesso chi agisce.
+
+Quando Lessons.church pubblica i propri contenuti come feed, le azioni `Say`, `Do`, `Note` e `Play` diventano questi tipi in minuscolo, le azioni `Add-on` diventano `play`, e le azioni `Download` vengono escluse da `sections` (i loro pacchetti compaiono invece in `downloads`).
+
+## Costruire un feed senza scrivere JSON
+
+Lo [Strumento per il formato Open Lesson](./open-lesson-tools.md) all'indirizzo `lessons.church/tools/olf` produce un feed di venue da un modulo, e lo Strumento per l'elenco Open Lesson all'indirizzo `lessons.church/tools/oll` produce l'albero dei provider. Entrambi scaricano il JSON per te da ospitare.
 
 :::tip
 Per vedere un esempio funzionante del feed in azione, puoi consultare l'albero dei contenuti integrato di Lessons.church all'indirizzo `https://api.lessons.church/lessons/public/tree` e recuperare da lì un qualsiasi URL di feed di venue.
 :::
+
+## Articoli correlati
+
+- [Strumenti per il formato Open Lesson](./open-lesson-tools.md) -- Crea e visualizza in anteprima i feed nel browser
+- [Provider di terze parti](./third-party-providers.md) -- Come una chiesa collega il tuo feed
+- [Fornitori esterni](../browsing/external-providers.md) -- Cosa vedono le chiese una volta collegato

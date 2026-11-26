@@ -12,7 +12,7 @@ O Modo programado permite que uma TV FreePlay funcione sozinha. Você monta play
 </div>
 
 :::tip
-O FreePlay Admin usa o seu login da ChurchApps, o mesmo que você usa no B1 Admin. Não há uma conta separada para criar.
+O FreePlay Admin usa o seu login da ChurchApps, o mesmo que você usa no B1 Admin. Não há uma conta separada para criar. Veja [Conhecendo o FreePlay Admin](./getting-around-freeplay-admin.md) para entrar e se orientar pelo sistema.
 :::
 
 ## Como tudo se encaixa
@@ -33,7 +33,7 @@ Quando nada está agendado, as telas de um grupo reproduzem o seu **loop padrão
 
 Uma entrada do calendário ainda pode reproduzir um plano de culto. Escolha o tipo de plano em **Planos de culto** ao adicionar um agendamento, e a tela reproduz qualquer plano que esteja vigente no B1 Admin naquela semana. Isso inclui as lições do GO! Curriculum, mesmo as que você tiver personalizado no plano. A tela usa o login do GO! Curriculum vinculado ao ministério do tipo de plano no B1 Admin, ou a conexão do GO! Curriculum da igreja se o ministério não tiver uma.
 
-## Primeiros passos
+## Primeiros passos {#getting-started}
 
 Até que você conclua cada um destes passos, a página **Telas** mostra uma lista de verificação **Primeiros passos** com um link para cada etapa:
 
@@ -45,11 +45,12 @@ Até que você conclua cada um destes passos, a página **Telas** mostra uma lis
 Clique em **Ocultar** para fechar a lista de verificação.
 
 :::tip
-Pressione **Ctrl+K** (**⌘K** em um Mac), ou clique na caixa de busca no cabeçalho, para abrir a paleta de comandos. Dali você pode ir para qualquer página ou iniciar uma ação como **Parear tela**, **Adicionar playlist** ou **Adicionar agendamento**.
+Pressione **Ctrl+K** (**⌘K** em um Mac), pressione **/**, ou clique na caixa de busca no cabeçalho, para abrir a paleta de comandos. Dali você pode ir para qualquer página ou iniciar uma ação como **Parear tela**, **Adicionar playlist** ou **Adicionar agendamento**. Veja [Conhecendo o FreePlay Admin](./getting-around-freeplay-admin.md#the-command-palette).
 :::
 
 ## Nesta seção
 
+- **[Conhecendo o FreePlay Admin](./getting-around-freeplay-admin.md)** - Entre, encontre as quatro páginas e use a paleta de comandos
 - **[Pareando uma tela](./pairing-a-screen.md)** - Mostre o código na TV e pareie no FreePlay Admin
 - **[Gerenciando telas e grupos](./managing-screens.md)** - Verifique status e downloads e organize as telas em grupos
 - **[Conectando provedores e criando playlists](./building-playlists.md)** - Vincule fontes de conteúdo e crie loops de imagens e vídeos

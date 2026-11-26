@@ -1,14 +1,14 @@
 ---
 title: "Livestream-Zeiten und Einrichtung in B1 Admin"
 sidebar_label: "Livestreaming"
-description: "Planen Sie wöchentliche oder einmalige Livestream-Gottesdienste, legen Sie Chat- und Video-Startzeiten fest, verbinden Sie einen YouTube-Kanal und beheben Sie Probleme mit Einbettungen in B1 Admin."
+description: "Planen Sie wöchentliche oder einmalige Livestream-Gottesdienste, legen Sie Chat- und Video-Startzeiten fest, wählen Sie, was abgespielt wird, verbinden Sie einen YouTube-Kanal und beheben Sie Probleme mit Einbettungen in B1 Admin."
 ---
 
 # Livestreaming
 
 <div class="article-intro">
 
-Auf der Seite Livestream-Zeiten konfigurieren Sie den Streaming-Zeitplan Ihrer Gemeinde, verwalten die Gottesdienstzeiten und passen das Erlebnis für Zuschauer an. Richten Sie wiederkehrende wöchentliche Gottesdienste oder einmalige Veranstaltungen ein, konfigurieren Sie Chat- und Videoeinstellungen und bestimmen Sie, wann Ihr Stream startet.
+Auf der Seite Livestream-Zeiten konfigurieren Sie den Streaming-Zeitplan Ihrer Gemeinde und das Erlebnis der Zuschauer rund um jeden Gottesdienst. Richten Sie wiederkehrende wöchentliche Gottesdienste oder einmalige Veranstaltungen ein, legen Sie fest, wann der Chat öffnet und schließt, starten Sie das Video früh für einen Countdown und wählen Sie, welche Predigt oder Live-URL abgespielt wird. Die Reiter neben dem Stream werden auf der separaten Seite [Stream-Einstellungen](./stream-settings.md) festgelegt.
 
 </div>
 
@@ -25,58 +25,50 @@ Auf der Seite Livestream-Zeiten konfigurieren Sie den Streaming-Zeitplan Ihrer G
 
 </div>
 
-Das Livestreaming wird über zwei Seiten im Bereich **Predigten** des Sprungmenüs verwaltet: **Livestream-Zeiten** für den Livestream-Zeitplan und **Einstellungen** für die Reiter auf Ihrer Streaming-Seite.
+Das Livestreaming wird über zwei Seiten im Bereich **Predigten** des Sprungmenüs verwaltet: **Livestream-Zeiten** (**/sermons/times**) für Ihren Zeitplan und **Einstellungen** (**/sermons/settings**) für die Reiter auf Ihrer Streaming-Seite.
 
 ## Gottesdienste verwalten {#managing-services}
 
-### Einen Gottesdienst hinzufügen {#adding-a-service}
+### Gottesdienste ansehen {#viewing-your-services}
 
 1. Öffnen Sie in B1 Admin das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) (die Suchleiste oben links), klappen Sie **Predigten** auf und klicken Sie auf **Livestream-Zeiten**.
-2. Klicken Sie oben auf der Seite auf die Schaltfläche **Gottesdienst hinzufügen**, um einen neuen geplanten Gottesdienst anzulegen. Vorhandene Gottesdienste werden in einer Tabelle aufgelistet, die für jeden Gottesdienst Name (bei wiederkehrenden Gottesdiensten mit der Kennzeichnung **Wöchentlich**), Zeit, Anbieter und Dauer zeigt. Fahren Sie mit der Maus über eine Zeile und klicken Sie auf das Bearbeiten-Symbol, um sie zu ändern.
-3. Geben Sie einen **Gottesdienstnamen** ein (zum Beispiel „Sonntagmorgen“). Neue Gottesdienste heißen zunächst „Sonntagmorgen“.
-4. Legen Sie die **Gottesdienstzeit** fest – wählen Sie Datum und Uhrzeit, zu denen Ihr Gottesdienst beginnt. Neue Gottesdienste beginnen standardmäßig um 9:00 Uhr am nächsten Sonntag.
-5. Stellen Sie **Wiederholt sich wöchentlich** auf **Ja** (**Wöchentlich**) für regelmäßige wöchentliche Gottesdienste oder auf **Nein** (**Einmalig**) für eine einmalige Veranstaltung.
+2. Ihre Gottesdienste stehen in einer Tabelle mit den Spalten **Gottesdienst** (der Name, mit dem Abzeichen **Wöchentlich** bei wiederkehrenden Gottesdiensten), **Zeit**, **Anbieter** und **Dauer**. Die Spalten Anbieter und Dauer dienen nur zur Information: Jeder Gottesdienst zeigt **YouTube Live** und **60 Min.**, und keines von beiden lässt sich im Formular ändern. Was tatsächlich abgespielt wird, legt das Auswahlfeld **Predigt** fest, das unten beschrieben ist.
+3. Fahren Sie mit der Maus über eine Zeile und klicken Sie auf das Bearbeiten-Symbol, um einen Gottesdienst zu ändern. Haben Sie noch keinen, zeigt die Seite: „Noch keine Gottesdienste. Fügen Sie einen hinzu, um Ihren Livestream zu planen.“
+
+### Einen Gottesdienst hinzufügen {#adding-a-service}
+
+1. Klicken Sie oben auf der Seite auf die Schaltfläche **Gottesdienst hinzufügen**. Das Formular **Neuen Gottesdienst hinzufügen** ersetzt die Tabelle.
+2. Geben Sie unter **Grundinformationen** einen **Gottesdienstnamen** ein (zum Beispiel „Sonntagmorgen“). Neue Gottesdienste heißen zunächst „Sonntagmorgen“. Der Name ist erforderlich.
+3. Legen Sie die **Gottesdienstzeit** fest – wählen Sie Datum und Uhrzeit, zu denen Ihr Gottesdienst beginnt. Neue Gottesdienste beginnen standardmäßig um 9:00 Uhr am kommenden Sonntag, in der Zeitzone Ihres Computers. Die Zeit ist erforderlich.
+4. Stellen Sie **Wiederholt sich wöchentlich** auf **Ja** (**Wöchentlich**) für regelmäßige wöchentliche Gottesdienste oder auf **Nein** (**Einmalig**) für eine einmalige Veranstaltung.
 
 ### Chat- und Videoeinstellungen konfigurieren {#configuring-chat-and-video-settings}
 
-6. Stellen Sie unter **Chat-Einstellungen** **Chat aktivieren – Minuten vorher** und **Chat aktivieren – Minuten nachher** ein – wie viele Minuten vor und nach dem Gottesdienst der Chat aktiviert sein soll (bei einem neuen Gottesdienst jeweils 10). So können Besucher schon vor Beginn chatten und danach weiter schreiben. Die Uhrzeit neben jedem Feld zeigt, wann der Chat öffnet und schließt.
-7. Stellen Sie unter **Videoeinstellungen** **Video früher starten** ein – wie viele Minuten früher der Videostream für einen Countdown oder Inhalte vor dem Gottesdienst beginnt. Der Chat öffnet diese Minuten *vor* dem frühen Videostart, daher zählt die Uhrzeit neben der Einstellung „Minuten vorher“ des Chats beide Werte mit. Beispiel: Bei einem Gottesdienst um 10:00 Uhr mit 15 Minuten Chat vorher und einem um 5 Minuten früheren Videostart öffnet der Chat um 9:40 Uhr.
-8. Wählen Sie im Auswahlfeld **Predigt** aus, was abgespielt werden soll:
-   - **Neueste Predigt** (**Automatisch**) -- Spielt automatisch das zuletzt hinzugefügte Video ab.
+5. Stellen Sie unter **Chat-Einstellungen** **Chat aktivieren – Minuten vorher** und **Chat aktivieren – Minuten nachher** ein – wie viele Minuten vor und nach dem Gottesdienst der Chat aktiviert sein soll (bei einem neuen Gottesdienst jeweils 10). So können Besucher schon vor Beginn des Gottesdienstes chatten und danach weitermachen. Die Zeit neben jedem Feld zeigt, wann der Chat öffnet und schließt.
+6. Stellen Sie unter **Videoeinstellungen** **Video früher starten** („Optional: Für Countdown-Videos oder Inhalte vor dem Gottesdienst“) ein – wie viele Minuten früher der Videostream beginnt (bei einem neuen Gottesdienst 10). Die Zeit daneben zeigt, wann das Video startet. Der Chat öffnet diese Minuten *vor* dem frühen Videostart, daher zählt die Zeit neben der Chat-Einstellung „Minuten vorher“ beide Werte. Bei einem Gottesdienst um 10:00 Uhr mit 15 Minuten Chat vorher und 5 Minuten frühem Start öffnet der Chat zum Beispiel um 9:40 Uhr.
+7. Wählen Sie im Auswahlfeld **Predigt** aus, was abgespielt werden soll:
+   - **Neueste Predigt** (**Automatisch**) -- Spielt automatisch die Predigt in Ihrer Bibliothek mit dem neuesten **Veröffentlichungsdatum** ab, sodass ein wöchentlicher Gottesdienst immer die neueste Botschaft zeigt, ohne dass Sie den Gottesdienst bearbeiten müssen.
    - Ihre [dauerhaften Live-URLs](#setting-up-your-youtube-live-stream), die als Nächstes aufgelistet werden -- jede spielt den aktuellen Livestream Ihres Kanals von YouTube anhand Ihrer Kanal-ID ab. Eine neue heißt **Aktueller Live-Gottesdienst**, sofern Sie sie nicht umbenennen.
-   - Darunter alle bestimmten Predigten, die Sie bereits gespeichert haben.
-9. Klicken Sie auf **Speichern**, um Ihren Gottesdienst zu planen, oder auf **Abbrechen**, um das Formular zu schließen.
+   - Darunter, durch eine Trennlinie getrennt, alle bestimmten Predigten, die Sie bereits gespeichert haben.
+8. Klicken Sie auf **Speichern**, um Ihren Gottesdienst zu planen, oder auf **Abbrechen**, um das Formular zu schließen. Fehlt der Name oder die Zeit, listet ein Kasten „Bitte korrigieren Sie die folgenden Fehler:“ auf, was zu korrigieren ist.
 
-Um einen Gottesdienst zu entfernen, bearbeiten Sie ihn, klicken Sie auf **Löschen** und bestätigen Sie.
+Um einen Gottesdienst zu entfernen, bearbeiten Sie ihn, klicken Sie auf **Löschen** und bestätigen Sie „Sind Sie sicher, dass Sie diesen Gottesdienst löschen möchten?“.
 
 :::info
-Ein wiederkehrender Gottesdienst wird jede Woche automatisch aktualisiert. Er bleibt zur gleichen Ortszeit, wenn die Sommerzeit beginnt oder endet. Sie können so viele Gottesdienste hinzufügen, wie Sie benötigen. Besucher sehen beim Aufrufen Ihrer Streaming-Seite den nächsten geplanten Gottesdienst.
+Ein wiederkehrender Gottesdienst rückt nach jedem vergangenen Gottesdienst um eine Woche vor und bleibt zur gleichen Ortszeit, wenn die Sommerzeit beginnt oder endet. Ein einmaliger Gottesdienst wird etwa sechs Stunden nach seinem Beginn automatisch aus der Liste entfernt, sodass Sie nach einer Sonderveranstaltung nichts aufräumen müssen. Sie können so viele Gottesdienste hinzufügen, wie Sie benötigen; Besucher sehen beim Aufrufen Ihrer Streaming-Seite die nächste geplante Gottesdienstzeit.
+:::
+
+:::tip
+Wird die bestimmte Predigt, auf die ein Gottesdienst verweist, später gelöscht, spielt der Gottesdienst stattdessen die neueste Predigt ab, statt nichts zu zeigen.
 :::
 
 ## Einstellungen der Streaming-Seite {#streaming-page-settings}
 
-Um die Reiter und Links anzupassen, die neben Ihrem Livestream erscheinen, öffnen Sie das Sprungmenü, klappen **Predigten** auf und klicken Sie auf **Einstellungen**. Die Seite **Stream-Einstellungen** zeigt Ihre Liste der **Inhaltsreiter** in der Reihenfolge, in der Zuschauer sie sehen. Externe Link-Reiter öffnen ihren Link beim Anklicken in einem neuen Browser-Tab.
-
-### Reiter hinzufügen {#adding-tabs}
-
-1. Klicken Sie auf die Schaltfläche **Hinzufügen**, um Ihrer Livestream-Seite einen neuen Reiter hinzuzufügen. Das Dialogfeld **Neuen Reiter erstellen** öffnet sich.
-2. Geben Sie den Namen des Reiters im Feld **Reitertext** ein und wählen Sie ein **Symbol**, indem Sie auf die Symbolschaltfläche klicken.
-3. Wählen Sie einen **Linktyp**: **Externe URL** für einen eigenen Link (Standard) oder einen der integrierten Reiter **Chat** oder **Gebet**.
-4. Bei einem Reiter mit externer URL geben Sie die Adresse im Feld **Externe URL** ein. Reiter für Chat und Gebet benötigen nichts weiter.
-5. Klicken Sie auf **Reiter speichern**. Neue Reiter werden am Ende der Liste hinzugefügt.
-
-Ihre konfigurierten Reiter erscheinen auf der Livestream-Seite, damit Zuschauer auf zusätzliche Ressourcen und interaktive Funktionen zugreifen können.
-
-### Reiter bearbeiten, neu anordnen und löschen {#editing-reordering-and-deleting-tabs}
-
-Fahren Sie mit der Maus über einen Reiter und nutzen Sie dessen Schaltflächen:
-
-- Pfeile **Nach oben verschieben** und **Nach unten verschieben** -- Ändern die Reihenfolge der Reiter.
-- **Bearbeiten** (Stift) -- Ändern Sie Text, Symbol, Typ oder URL des Reiters und klicken Sie dann auf **Reiter speichern**. Um den Reiter zu entfernen, klicken Sie auf **Löschen** und bestätigen Sie im Dialogfeld **Reiter löschen**.
+Die Reiter neben Ihrem Livestream – die integrierten Reiter **Chat** und **Gebet** sowie Ihre eigenen Links mit **Externer URL** – werden auf der Seite **Einstellungen** unter **Predigten** verwaltet. Siehe [Stream-Einstellungen](./stream-settings.md) zum Hinzufügen, Neuordnen und Löschen von Reitern.
 
 ### Vorschau Ihres Streams {#previewing-your-stream}
 
-Klicken Sie auf der Seite **Livestream-Zeiten** oben auf **Ihren Stream ansehen**, um genau zu sehen, wie Ihre Livestream-Seite für Besucher aussieht – einschließlich Logo, Gottesdienstzeiten und konfigurierter Reiter.
+Klicken Sie auf der Seite **Livestream-Zeiten** oben auf **Ihren Stream ansehen**, um Ihre öffentliche Streaming-Seite (`https://yourchurch.b1.church/stream`) in einem neuen Browser-Tab zu öffnen und genau zu sehen, wie sie für Besucher aussieht – einschließlich Logo, Gottesdienstzeiten und konfigurierter Reiter. Die Sicht der Zuschauer beschreibt [Livestreaming (Mitglieder)](../../b1-church/content/live-streaming.md).
 
 ## Ihren YouTube-Livestream einrichten {#setting-up-your-youtube-live-stream}
 
@@ -84,11 +76,11 @@ Um Ihren YouTube-Kanal für automatisches Livestreaming zu verbinden:
 
 1. Gehen Sie zu **Predigten** und klicken Sie auf **Predigt hinzufügen**, dann wählen Sie **Dauerhafte Live-URL hinzufügen**. Das Formular **Dauerhafte Live-URL bearbeiten** öffnet sich.
 2. Der **Videoanbieter** ist standardmäßig auf **Aktueller YouTube-Livestream** eingestellt. Geben Sie Ihre **YouTube-Kanal-ID** ein (nicht die URL Ihres Kanals; für Hilfe klicken Sie auf **Kanal-ID abrufen**).
-3. Der Titel lautet zunächst **Aktueller Live-Gottesdienst**. Ändern Sie ihn bei Bedarf, fügen Sie eine Beschreibung hinzu und klicken Sie dann auf **Speichern**. Dauerhafte Live-URLs haben keine Wiedergabeliste und kein Veröffentlichungsdatum.
+3. Der Titel lautet zunächst **Aktueller Live-Gottesdienst**. Ändern Sie ihn bei Bedarf, fügen Sie eine Beschreibung hinzu und klicken Sie dann auf **Speichern**. Dauerhafte Live-URLs haben keine Wiedergabeliste und kein Veröffentlichungsdatum und fehlen daher in Ihrem Podcast-Feed, da sie auf einen Live-Player statt auf eine Mediendatei verweisen.
 4. Erstellen Sie unter **Livestream-Zeiten** einen Gottesdienst und wählen Sie im Auswahlfeld **Predigt** Ihre dauerhafte Live-URL aus.
 
 :::tip
-Ihre YouTube-Kanal-ID finden Sie in den erweiterten Einstellungen Ihres YouTube-Kanals – kopieren Sie dort den Wert der Kanal-ID.
+Um Ihre YouTube-Kanal-ID zu finden, gehen Sie zu YouTube Studio, öffnen Sie **Einstellungen > Kanal > Erweiterte Einstellungen** und kopieren Sie den Wert **Kanal-ID** (er beginnt mit `UC`).
 :::
 
 ## Farben und Logo anpassen {#customizing-colors-and-logo}
@@ -111,7 +103,7 @@ Um Teammitgliedern neben dem öffentlichen Chat Zugriff auf den Chat nur für Ho
 4. Klicken Sie auf die neue Rolle, suchen Sie dann in deren Mitgliederliste nach Personen und fügen Sie sie hinzu (siehe [Benutzer einer Rolle hinzufügen](../settings/roles-permissions.md#adding-users-to-a-role)).
 5. Scrollen Sie zu **Berechtigungen bearbeiten**, klappen Sie den Abschnitt **Inhalt** auf und aktivieren Sie **Host-Chat**.
 
-Wenn sich Hosts auf der Livestream-Seite anmelden, erscheint neben dem öffentlichen Chat ein privater Reiter **Host-Chat** für Gespräche, die nur Mitarbeitende betreffen, während der Übertragung.
+Wenn sich Hosts auf der Livestream-Seite anmelden, erscheint neben dem öffentlichen Chat ein privater Reiter **Host-Chat** für Gespräche, die nur Mitarbeitende betreffen, während der Übertragung. Die vorgefertigte Rolle **Inhaltsadministration** enthält bereits **Host-Chat** zusammen mit **Gottesdienste bearbeiten** und **Inhalte bearbeiten**.
 
 :::info
 Weitere Details zum Erstellen von Rollen und zur Verwaltung von Berechtigungen finden Sie unter [Rollen und Berechtigungen](../settings/roles-permissions.md).
@@ -136,7 +128,7 @@ Prüfen Sie Ihren YouTube-Kanal auf alte oder geplante Livestreams und löschen 
 5. Testen Sie Ihre Livestream-Seite erneut.
 
 :::warning
-Die automatische Einbettung des Kanal-Livestreams von YouTube kann blockiert werden, wenn in Ihrem Kanal mehrere geplante oder vergangene Livestream-Einträge vorhanden sind. Wenn Sie diese entfernen, kann YouTube Ihren aktuellen Livestream richtig erkennen und ausliefern.
+Die automatische Einbettung des Kanal-Livestreams von YouTube kann blockiert werden, wenn in Ihrem Kanal mehrere geplante oder vergangene Livestream-Einträge vorhanden sind. Wenn Sie diese entfernen, kann YouTube Ihren aktuellen Livestream richtig erkennen.
 :::
 
 **Weitere Voraussetzungen:**
@@ -144,7 +136,9 @@ Die automatische Einbettung des Kanal-Livestreams von YouTube kann blockiert wer
 - Das Einbetten muss in Ihren YouTube-Streameinstellungen erlaubt sein.
 - Achten Sie darauf, den Anbieter **Aktueller YouTube-Livestream** (mit Kanal-ID) zu verwenden, nicht den Anbieter **YouTube** (mit Video-ID).
 
-## Nächste Schritte {#next-steps}
+## Verwandte Artikel {#related-articles}
 
+- [Stream-Einstellungen](./stream-settings.md) -- Wählen Sie die Reiter neben Ihrem Stream
 - [Predigten verwalten](./managing-sermons.md) -- Predigten zu Ihrer Bibliothek hinzufügen
 - [Wiedergabelisten](./playlists.md) -- Predigten zu Reihen ordnen
+- [Livestreaming (Mitglieder)](../../b1-church/content/live-streaming.md) -- Was Zuschauer sehen

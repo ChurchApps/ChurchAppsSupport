@@ -107,7 +107,7 @@ B1 admite tres flujos OAuth, todos definidos por RFC 6749 y RFC 8628.
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 
@@ -126,7 +126,7 @@ B1 admite tres flujos OAuth, todos definidos por RFC 6749 y RFC 8628.
 
 El SDK de B1 incluye `B1OAuthClient.awaitDeviceToken(...)`, que ejecuta el bucle de sondeo por ti con una espera exponencial adecuada y conforme a RFC.
 
-### Token de actualización
+### Token de actualización {#refresh-token}
 
 Siempre está disponible como una solicitud independiente una vez que tienes un `refresh_token`:
 

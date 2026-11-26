@@ -37,7 +37,7 @@ El panel de donaciones es la vista **Panel** de la página **Resumen**, la prime
 Si las donaciones del periodo se hicieron en más de una moneda, los totales de los indicadores se convierten a la moneda de su iglesia y aparece una nota **Convertido a los tipos de cambio actuales** debajo de las tarjetas. Consulte [Compatibilidad con múltiples monedas](./multi-currency.md#converted-totals) para más detalles.
 
 :::info
-El panel muestra datos de donación agregados. No incluye los nombres individuales de los donantes. Para ver detalles a nivel de donante, use la página de [Lotes](batches.md).
+El panel muestra datos de donación agregados. No incluye los nombres individuales de los donantes. Para ver detalles a nivel de donante, use la página de [Lotes](batches.md) o abra el [registro de la persona](person-giving.md) del donante. Solo se cuentan las donaciones completadas: las donaciones reembolsadas, los cargos recurrentes fallidos y las donaciones bancarias aún pendientes se excluyen de los indicadores, del gráfico y de la vista de Donantes inactivos.
 :::
 
 ## Donantes inactivos {#lapsed-givers}
@@ -69,6 +69,8 @@ Puede exportar datos de donaciones desde varios lugares:
 - **Página de Resumen**: descargue un CSV con los totales de donación por semana, mes o trimestre y fondo
 - **Página de detalle del lote**: descargue un CSV con las donaciones individuales y los datos del donante
 - **Página de detalle de fondos**: descargue el historial de donaciones de un fondo específico
+- **Registro de la persona**: descargue las donaciones de un donante de un año, o de todos los años, con **CSV** en su vista de donaciones (consulte [Donaciones en el registro de una persona](person-giving.md#the-giving-view))
+- **Página de detalle de campaña**: descargue la lista de promesas de una campaña
 
 :::tip
 Para los informes de fin de año, combine la exportación de la página de Resumen con la herramienta de [Estados de donación](giving-statements.md) para obtener tanto las tendencias agregadas como los estados individuales de cada donante.

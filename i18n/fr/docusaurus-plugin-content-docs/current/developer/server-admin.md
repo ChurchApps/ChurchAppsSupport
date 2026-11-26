@@ -71,7 +71,7 @@ Commons est la file de modération partagée pour le contenu soumis par les util
 
 ### Accéder à Commons
 
-1. Ouvrez l'onglet **Commons** du panneau d'administration du serveur.
+1. Choisissez **Commons** dans la liste de gauche du panneau d'administration du serveur.
 2. Vous verrez trois sous-onglets : **File**, **Signalements** et **Ressources**.
 
 Un rôle limité de **éditeur musical** peut aussi voir l'onglet File, mais ne peut pas approuver les soumissions qui modifient les droits ou la licence d'un chant.
@@ -102,7 +102,7 @@ Voir la page [Architecture de Commons pour le contenu](/docs/developer/architect
 
 Les églises ne peuvent pas envoyer de courriels rédigés par l'église (courriels de groupe, suivis de formulaires, courriels de flux de travail et invitations de comptes) tant qu'un administrateur du serveur ne les a pas approuvées. Cela empêche les églises inscrites par des robots d'utiliser l'adresse d'envoi partagée de ChurchApps pour le pourriel.
 
-1. Ouvrez l'onglet **Églises** du panneau d'administration du serveur.
+1. Choisissez **Églises** dans la liste de gauche du panneau d'administration du serveur.
 2. Chaque église affiche une pastille **Courriel de groupe** : **Approuvée** (verte) ou **Non approuvée** (contour seulement).
 3. Cliquez sur la pastille et confirmez pour approuver l'église, ou pour révoquer une approbation.
 

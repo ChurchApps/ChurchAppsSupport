@@ -71,7 +71,7 @@ Commons es la cola de moderación compartida para el contenido enviado por usuar
 
 ### Acceder a Commons
 
-1. Vaya a la pestaña **Commons** del panel de Server Admin.
+1. Elija **Commons** en la lista de la izquierda del panel de Server Admin.
 2. Verá tres subpestañas: **Queue**, **Reports** y **Assets**.
 
 Un rol limitado de **editor de música** también puede ver la pestaña Queue, pero no puede aprobar envíos que cambien los derechos o la licencia de una canción.
@@ -102,7 +102,7 @@ Consulte la página de [arquitectura de Content Commons](/docs/developer/archite
 
 Las iglesias no pueden enviar correo redactado por la iglesia (correo de grupo, seguimientos de formularios, correos de flujos de trabajo e invitaciones de cuenta) hasta que un administrador del servidor lo apruebe. Así se evita que iglesias registradas por bots usen la dirección de envío compartida de ChurchApps para enviar spam.
 
-1. Abra la pestaña **Churches** del panel de Server Admin.
+1. Elija **Churches** en la lista de la izquierda del panel de Server Admin.
 2. Cada iglesia muestra una etiqueta de **Group Email**: **Approved** (verde) o **Not approved** (con borde).
 3. Haga clic en la etiqueta y confirme para aprobar la iglesia o para revocar una aprobación.
 

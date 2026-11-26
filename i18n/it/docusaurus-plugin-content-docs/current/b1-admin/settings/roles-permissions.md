@@ -30,6 +30,8 @@ I ruoli ti permettono di controllare a cosa possono accedere i diversi utenti al
 2. Fai clic su **Ruoli**.
 3. La pagina Ruoli mostra tutti i ruoli attualmente definiti per la tua chiesa. La colonna **Membri** indica quanti utenti ci sono in ciascun ruolo, e la riga **(Tutti)** mostra **Tutti gli utenti**.
 
+Le pagine Ruoli richiedono l'autorizzazione **Visualizza ruoli e utenti**; modificare qualsiasi cosa richiede **Modifica ruoli e utenti** (entrambe nella sezione **Persone e gruppi**). Chi ha **Visualizza ruoli e utenti** ma non **Modifica impostazioni della chiesa** vede comunque **Impostazioni** nel menu di salto, ma si apre direttamente su questa pagina Ruoli. Il pulsante **Aggiungi ruolo** e la riga **(Tutti)** compaiono solo a chi può modificare i ruoli; il link **Modifica** sulla riga di un ruolo richiede anche l'autorizzazione a visualizzare le persone.
+
 ## Creare un ruolo {#creating-a-role}
 
 Fai clic su **Aggiungi ruolo** in cima alla pagina Ruoli. Il menu offre:
@@ -78,12 +80,32 @@ Seleziona o deseleziona un'autorizzazione per concederla o toglierla al ruolo. O
 La sezione **Donazioni** contiene queste autorizzazioni:
 
 - **Visualizza riepiloghi donazioni** -- vedere la sezione Donazioni, incluse le pagine Riepilogo, Lotti, Fondi, Campagne ed Estratti conto delle donazioni.
-- **Visualizza donazioni** -- vedere le singole donazioni, come le offerte contenute in un lotto.
-- **Modifica donazioni** -- controllo completo: aggiungere, modificare ed eliminare donazioni e lotti, e [chiudere e riaprire i lotti](../donations/batches.md#closing-and-reopening-a-batch).
+- **Visualizza donazioni** -- vedere le singole donazioni, come le offerte contenute in un lotto, e la pagina [Donazioni fallite](../donations/failed-gifts.md).
+- **Modifica donazioni** -- controllo completo: aggiungere, modificare ed eliminare donazioni e lotti, [chiudere e riaprire i lotti](../donations/batches.md#closing-and-reopening-a-batch), riprovare le donazioni fallite ed eseguire [Importazione Stripe](../donations/stripe-import.md).
 - **Inserisci donazioni** -- aggiungere lotti e inserire, modificare o eliminare donazioni, ma solo nei lotti ancora aperti. Chi ha solo questa autorizzazione non può eliminare lotti, chiuderli o riaprirli, né modificare le offerte arrivate tramite le donazioni online.
 - **Modifica impostazioni** -- gestire le impostazioni delle donazioni.
 
-Chi ha **Inserisci donazioni** ma non **Visualizza riepiloghi donazioni** vede solo la pagina **Lotti** sotto **Donazioni**. Assegna a un team di conteggio sia **Inserisci donazioni** sia **Visualizza donazioni**, così può aprire un lotto e vedere le offerte che ha inserito. Vedi [Chi può modificare un lotto](../donations/batches.md#who-can-change-a-batch) per i dettagli.
+Chi ha **Inserisci donazioni** ma non **Visualizza riepiloghi donazioni** vede solo la pagina **Lotti** sotto **Donazioni**. Assegna a un team di conteggio sia **Inserisci donazioni** sia **Visualizza donazioni**, così può aprire un lotto e vedere le offerte che ha inserito. Vedi [Chi può modificare un lotto](../donations/batches.md#who-can-change-a-batch) per i dettagli, e [Chi può vedere cosa](../donations/index.md#who-can-see-what) per ogni pagina delle Donazioni.
+
+### Autorizzazioni per i contenuti {#content-permissions}
+
+La sezione **Contenuti** riguarda il sito web, le prediche, i calendari e le iscrizioni:
+
+- **Modifica contenuti** -- modificare le pagine del sito web, i blocchi e l'aspetto, i calendari e gli eventi, la navigazione del portale dei membri e le notifiche push. La maggior parte dei calendari e delle pagine del sito richiede questa autorizzazione.
+- **Modifica servizi** -- gestire gli orari delle dirette e le impostazioni di trasmissione nella sezione Prediche. È un'autorizzazione diversa dalla **Modifica servizi** della sezione **Presenze**, che controlla la configurazione delle presenze (campus, culti e orari dei culti); controlla il titolo della sezione quando la concedi.
+- **Visualizza iscrizioni** ed **Modifica iscrizioni** -- leggere l'elenco degli iscritti a un evento, oppure registrare anche pagamenti, rimborsi e annullamenti. Vedi [Gestire le iscrizioni](../calendars/managing-registrations.md).
+- **Risolvi conflitti e approvazioni del calendario** -- approvare o rifiutare le richieste di sale, risorse ed eventi nella pagina [Approvazioni](../calendars/approvals.md).
+- **Modifica impostazioni della chiesa** -- apre la pagina Impostazioni, incluse sedi, campi personalizzati e [Lotti](./batches.md).
+
+### Dove vengono spiegate le autorizzazioni di ogni area {#where-each-areas-permissions-are-explained}
+
+Diverse sezioni di questo sito elencano esattamente quali pulsanti sbloccano ciascuna autorizzazione:
+
+- [La pagina del gruppo -- Chi può fare cosa](../groups/group-page.md#who-can-do-what)
+- [Accesso e autorizzazioni dei moduli](../forms/form-access.md)
+- [Presenze -- Chi vede cosa](../attendance/index.md#who-sees-what)
+- [Donazioni -- Chi può vedere cosa](../donations/index.md#who-can-see-what)
+- [Ministeri, team e tipi di piano](../serving/ministries-and-teams.md) per Serving, e i livelli di visualizzazione, modifica e amministrazione dei [Flussi di lavoro](../serving/workflows.md)
 
 ### Solo nomi delle persone {#people-names-only}
 

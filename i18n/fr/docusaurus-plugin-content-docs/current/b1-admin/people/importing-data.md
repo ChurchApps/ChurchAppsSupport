@@ -192,3 +192,5 @@ Une fois le transfert terminé, prenez quelques minutes pour vérifier vos donn�
 4. Vérifiez les groupes et les enregistrements de dons importés.
 
 Si vous constatez des problèmes, vous pouvez modifier les fiches individuelles depuis la page Personnes. Vous pouvez aussi relancer l'outil de transfert pour [exporter vos données](exporting-data.md) à titre de sauvegarde.
+
+Si l'importation elle-même a mal tourné -- mauvais fichier, colonne mal associée, personnes entrées en double --, vous pouvez annuler l'ensemble de l'importation dans les 30 jours. Chaque importation vers la **base de données B1** est enregistrée comme un lot nommé *Import from `<source>` `<date>`* sous **Settings > Batches** dans B1 Admin ; cliquez sur **Undo** pour supprimer tout ce que l'importation a créé, puis corrigez votre fichier et relancez l'importation. Les enregistrements que quelqu'un a modifiés depuis l'importation sont conservés. Voir [Lots](../settings/batches.md).

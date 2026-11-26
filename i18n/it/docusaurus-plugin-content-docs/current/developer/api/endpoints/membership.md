@@ -13,7 +13,7 @@ Il modulo Membership gestisce persone, chiese, gruppi, nuclei familiari, ruoli, 
 
 **Percorso base:** `/membership`
 
-## Persone
+## Persone {#people}
 
 Percorso base: `/membership/people`
 
@@ -249,6 +249,8 @@ Percorso base: `/membership/questions`
 | GET | `/sort/:id/down` | JWT | — | Sposta una domanda in giù nell'ordinamento |
 | POST | `/` | JWT | Accesso al modulo | Crea o aggiorna le domande (assegna automaticamente l'ordine) |
 | DELETE | `/:id?formId=` | JWT | Accesso al modulo | Elimina una domanda |
+
+La proprietà facoltativa `showIf` di una domanda (`{ questionId, value }`, oppure `null`) la rende condizionale: il modulo la mostra solo quando la domanda `questionId` ha una risposta oppure, quando è impostato `value`, ha quella risposta specifica (per un trigger di tipo Casella di controllo, quando `value` è tra le scelte spuntate). Il renderer dei moduli in `@churchapps/apphelper` (`QuestionVisibility`) nasconde le domande non soddisfatte, le salta nei controlli delle risposte obbligatorie e dei pagamenti, e ne elimina le risposte dall'invio. Una condizione che punta a una domanda eliminata viene ignorata.
 
 ## Risposte alle domande
 

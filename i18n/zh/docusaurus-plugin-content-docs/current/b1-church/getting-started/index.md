@@ -52,6 +52,9 @@ B1.church 可在任何手机浏览器中使用。若想获得更接近应用的�
 
 ## 后续步骤 {#next-steps}
 
-- [登录](./logging-in.md) -- 了解如何登录并管理您的会话。
+- [登录](./logging-in.md) -- 了解如何登录（使用密码或电子邮件验证码）并管理您的会话。
 - [浏览 B1App](./navigating.md) -- 熟悉成员门户的各个部分。
 - [安装为应用（PWA）](./installing-pwa.md) -- 将 B1.church 添加到您手机的主屏幕。
+- [我的页面](./me-page.md) -- 您近期的所有安排，以及[我的任务](./my-tasks.md)、[我的表单](./my-forms.md)和[我的考勤](./my-attendance.md)。
+- [填写表单](./filling-out-forms.md) -- 回答教会通过链接、二维码或在小组中分享的表单。
+- [编辑个人资料](./editing-your-profile.md)和[通知偏好设置](./notification-preferences.md) -- 按您的需要保持个人信息和提醒设置。

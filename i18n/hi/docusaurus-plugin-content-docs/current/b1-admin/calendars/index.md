@@ -14,10 +14,10 @@ B1 Admin का Calendars अनुभाग आपको अपने समू
 ## अपने कैलेंडर देखना {#viewing-your-calendars}
 
 1. B1 Admin में, [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (ऊपर-बाईं ओर खोज बार) खोलें, **Calendars** का विस्तार करें, और **Calendars** पर क्लिक करें।
-2. Calendars पेज आपके सभी कैलेंडर उनके नाम और स्थिति के साथ एक तालिका में सूचीबद्ध करता है। सूची को फ़िल्टर करने के लिए **Find a calendar** बॉक्स का उपयोग करें। यदि बुकिंग या इवेंट अनुरोध प्रतीक्षा में हैं, तो शीर्ष पर एक **pending approvals** लिंक [Approvals](./approvals.md) खोलता है।
+2. Calendars पेज आपके सभी कैलेंडर उनके नाम और स्थिति के साथ एक तालिका में सूचीबद्ध करता है। सूची को फ़िल्टर करने के लिए **Find a calendar** बॉक्स का उपयोग करें; *2 of 5 calendars* जैसी एक पंक्ति बताती है कि कितने मेल खाते हैं, और रीसेट करने के लिए **Clear** है। यदि बुकिंग या इवेंट अनुरोध प्रतीक्षा में हैं, तो शीर्ष पर एक **pending approvals** लिंक [Approvals](./approvals.md) खोलता है।
 3. किसी पंक्ति पर होवर करें ताकि उसका **Manage Events** लिंक दिखे, जो कैलेंडर खोलता है, और उसका **Edit** लिंक, जिससे आप उसका नाम बदल सकते हैं या उसे हटा सकते हैं।
 
-Calendars अनुभाग, और उसके हर पेज, के लिए **Edit Content** अनुमति चाहिए। **Calendars** मेनू में **Calendars**, **Availability**, **Rooms & Resources**, **Approvals**, और **Registrations** होते हैं।
+Calendars अनुभाग, और उसके हर पेज, के लिए **Edit Content** अनुमति चाहिए। **Calendars** मेनू में **Calendars** (**/calendars**), **Availability** (**/calendars/availability**), **Rooms & Resources** (**/calendars/rooms**), **Approvals** (**/calendars/approvals**), और **Registrations** (**/registrations**) होते हैं। [Roles & Permissions](../settings/roles-permissions.md) के **Content** अनुभाग की दो और अनुमतियां यहां लोग क्या कर सकते हैं, इसे बढ़ाती या सीमित करती हैं: **Resolve Calendar Conflicts & Approvals** किसी को बिना **Edit Content** के Approvals पेज पर अनुरोधों का निर्णय लेने देती है, और **View Registrations** / **Edit Registrations** नियंत्रित करती हैं कि कौन पंजीकरण सूचियां पढ़ और बदल सकता है।
 
 ## आप क्या कर सकते हैं {#what-you-can-do}
 
@@ -27,8 +27,10 @@ Calendars अनुभाग, और उसके हर पेज, के ल�
 - **क्यूरेटेड कैलेंडर बनाएं** -- चर्च में होने वाली हर चीज़ का व्यापक दृश्य पाने के लिए कई समूहों के इवेंट एक ही कैलेंडर दृश्य में लाएं। विवरण के लिए [Curated Calendar](./curated-calendar.md) देखें।
 - **कमरे और संसाधन प्रबंधित करें** -- बुक करने योग्य स्थानों और उपकरणों को ट्रैक करें और अनुमोदन अनुरोध संभालें। विवरण के लिए [Rooms & Resources](./rooms-resources.md) देखें।
 - **उपलब्धता देखें** -- सभी कमरों और संसाधनों की बुकिंग एक ही कैलेंडर पर देखें और आगामी इवेंट के लिए स्थान बुक करें। विवरण के लिए [Availability Calendar](./availability.md) देखें।
-- **अनुरोध स्वीकृत करें** -- कमरे, संसाधन और इवेंट अनुरोधों को स्वीकृत या अस्वीकृत करें। देखें [Calendar Approvals](./approvals.md)।
-- **पंजीकरण प्रबंधित करें** -- इवेंट पंजीकरण चालू करें और देखें कि किसने साइन अप किया। देखें [Enabling Event Registration](./creating-calendars.md#enabling-event-registration) और [Paid Registrations](./paid-registrations.md)।
+- **अनुरोध स्वीकृत करें** -- कमरे, संसाधन और इवेंट अनुरोधों को एक वैकल्पिक कारण के साथ स्वीकृत या अस्वीकृत करें। देखें [Calendar Approvals](./approvals.md)।
+- **रिमाइंडर भेजें** -- किसी इवेंट से पहले उसके समूह या पंजीकृत लोगों को पुश, ईमेल और टेक्स्ट रिमाइंडर भेजें। देखें [Event Reminders](./event-reminders.md)।
+- **पंजीकरण लें** -- इवेंट पंजीकरण चालू करें, फिर सूची संभालें: उपस्थित जोड़ें, निर्यात करें, रद्द करें, बहाल करें और आगे बढ़ाएं। देखें [Enabling Event Registration](./creating-calendars.md#enabling-event-registration) और [Managing Registrations](./managing-registrations.md)।
+- **इवेंट के लिए शुल्क लें** -- मूल्य वाले उपस्थित प्रकार, ऐड-ऑन, डिस्काउंट कोड, डिपॉज़िट, बाद में भुगतान, और भुगतान व रिफ़ंड दर्ज करना। देखें [Paid Registrations](./paid-registrations.md)।
 
 :::info
 कैलेंडर [Groups](../groups/creating-groups.md) के साथ निकटता से काम करते हैं। जब समूहों के इवेंट निर्धारित होते हैं, तो उन्हें आपके कैलेंडर में खींचा जा सकता है। समूहों को कैलेंडर से कैसे जोड़ें, यह जानने के लिए [Creating Calendars](./creating-calendars.md) पेज देखें।
@@ -36,7 +38,11 @@ Calendars अनुभाग, और उसके हर पेज, के ल�
 
 ## अगले चरण {#next-steps}
 
-- [Creating Calendars](./creating-calendars.md) -- नया कैलेंडर सेट करें और समूह जोड़ें
-- [Curated Calendar](./curated-calendar.md) -- कई समूहों के इवेंट एक दृश्य में एकत्र करें
-- [Rooms & Resources](./rooms-resources.md) -- बुक करने योग्य स्थान और उपकरण प्रबंधित करें
-- [Availability Calendar](./availability.md) -- कमरे/संसाधन बुकिंग देखें और प्रबंधित करें
+- [Creating Calendars](./creating-calendars.md) -- नया कैलेंडर सेट करें, समूह जोड़ें, .ics फ़ाइलें आयात करें, और इवेंट जोड़ें या संपादित करें
+- [Curated Calendar](./curated-calendar.md) -- कई समूहों के इवेंट एक दृश्य में एकत्र करें और उसे साझा करें
+- [Managing Registrations](./managing-registrations.md) -- साइन-अप लेने वाले इवेंट खोजें और सूची संभालें
+- [Paid Registrations](./paid-registrations.md) -- उपस्थित प्रकार, चयन, डिस्काउंट कोड, भुगतान और वेटलिस्ट
+- [Event Reminders](./event-reminders.md) -- इवेंट से पहले समूह सदस्यों या पंजीकृत लोगों को याद दिलाएं
+- [Rooms & Resources](./rooms-resources.md) -- बुक करने योग्य स्थान, उपकरण, ब्लॉकआउट और इवेंट टेम्पलेट प्रबंधित करें
+- [Calendar Approvals](./approvals.md) -- कमरे, संसाधन और इवेंट अनुरोधों का निर्णय लें
+- [Availability Calendar](./availability.md) -- कमरे/संसाधन बुकिंग देखें और प्रबंधित करें, और उन्हें निर्यात करें

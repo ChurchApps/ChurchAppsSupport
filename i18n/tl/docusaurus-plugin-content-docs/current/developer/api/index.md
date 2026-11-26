@@ -69,4 +69,5 @@ Gumagamit ang API ng ES modules (`"type": "module"` sa `package.json`). Siguradu
 - **[Connected Apps (OAuth)](./connected-apps.md)** -- Multi-tenant na OAuth flow para sa mga third-party app
 - **[Webhooks](./webhooks.md)** -- Magpadala ng push notification ng mga event sa mga external na sistema
 - **[MCP Server](./mcp.md)** -- Model Context Protocol endpoint na naglalantad ng API sa mga AI assistant
+- **[Custom Person Fields](./custom-fields.md)** -- Mga definition ng field, ang value ng bawat tao, at pag-filter ng mga tao at listahan ayon sa mga ito
 - **[Endpoint Reference](./endpoints/index.md)** -- Kumpletong REST API documentation para sa lahat ng module

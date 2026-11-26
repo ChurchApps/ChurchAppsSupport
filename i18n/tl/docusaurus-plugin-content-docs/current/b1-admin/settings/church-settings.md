@@ -74,7 +74,7 @@ Ginagamit ng B1 ang time zone na ito para sa mga oras na sakop ng buong simbahan
 Kinokontrol ng setting na **Region** kung paano isinusulat ang mga petsa at oras sa buong B1. Bilang default, gumagamit ang mga petsa ng format ng United States (halimbawa, "Sep 28, 2026" at "9/28/2026"). Maaaring lumipat sa sarili nilang format ang mga simbahang nasa labas ng US -- halimbawa, kung pipiliin ang English (United Kingdom), "28 Sept 2026" at "28/09/2026" ang lalabas.
 
 1. Sa pahinang Settings, i-click ang **Region** sa listahan sa kaliwa, pagkatapos i-click ang **Edit** sa seksyong **Region**.
-2. Piliin ang iyong rehiyon mula sa dropdown na **Region**. Nagpapakita ang bawat opsyon ng sample na petsa para makita mo kung paano eksaktong lalabas ang mga petsa.
+2. Piliin ang iyong rehiyon mula sa dropdown na **Region**. Nagpapakita ang bawat opsyon ng sample na petsa para makita mo kung paano eksaktong lalabas ang mga petsa. Kabilang sa mga pagpipilian ang English (United States, United Kingdom, Australia, Canada), German (Germany), French (France), Spanish (Spain, Mexico), Portuguese (Brazil), Dutch (Netherlands), at Hungarian (Hungary).
 3. I-click ang **Save**.
 
 Pagkatapos nito, ipinapakita ng seksyong Region ang napili mong rehiyon, sample ng **Date format**, at format ng **Phone numbers** mo.
@@ -109,7 +109,7 @@ Mag-connect ng texting provider para makapagpadala ng SMS sa isang tao o sa buon
    - **Clearstream** -- maglagay ng **API Key**. Gumawa nito sa iyong Clearstream Account Settings sa ilalim ng API Keys.
    - **Text In Church** -- maglagay ng **API Key**. Humingi muna ng developer API access sa Text In Church Support, pagkatapos gumawa ng key sa iyong Account Settings > Developer API section.
    - **Nalo Solutions** (Ghana) -- ilagay ang auth key mula sa iyong Nalo Solutions account bilang **API Key**, at ang **Sender ID** (hanggang 11 karakter) na inaprubahan sa iyo ng Nalo.
-   - **Twilio** -- gamitin ang sarili mong Twilio account ng simbahan; direktang sinisingil ka ng Twilio. Kopyahin ang **Account SID** at **Auth Token** mula sa [Twilio Console](https://console.twilio.com), at ilagay ang **From Number** -- isang Twilio phone number na nakarehistro para sa A2P 10DLC, sa format na tulad ng `+15551234567`. Pagkatapos mag-save, i-paste ang inbound webhook URL (tingnan sa ibaba) sa webhook na **A message comes in** ng numero sa Twilio para maitala rin sa B1 ang mga sagot na STOP.
+   - **Twilio** -- gamitin ang sarili mong Twilio account ng simbahan; direktang sinisingil ka ng Twilio. Kopyahin ang **Account SID** at **Auth Token** mula sa [Twilio Console](https://console.twilio.com), at ilagay ang **From Number** -- isang Twilio phone number na nakarehistro para sa A2P 10DLC, sa format na tulad ng `+15551234567` (gumagana rin dito ang Twilio Messaging Service SID). Pagkatapos mag-save, i-paste ang inbound webhook URL (tingnan sa ibaba) sa webhook na **A message comes in** ng numero sa Twilio para maitala rin sa B1 ang mga sagot na STOP.
 3. I-click ang **Save**.
 
 Para ihinto ang texting, itakda ang **Provider** sa **None** at i-save. Tinatanggal nito ang naka-save na provider.
@@ -159,7 +159,7 @@ Ang pagbabagong ito ay nakakaapekto lamang sa mga bagong upload sa Files ng iyon
 
 ## Giving {#giving}
 
-Ikinokonekta ng seksyong **Giving** ang iyong payment provider at itinatakda ang currency ng simbahan mo para sa online giving at mga bayad na registration. Tingnan ang [Online Giving Setup](../donations/online-giving-setup.md). Lumalabas lamang ito para sa mga taong maaaring mag-edit ng giving settings.
+Ikinokonekta ng seksyong **Giving** ang iyong payment provider at itinatakda ang currency ng simbahan mo para sa online giving at mga bayad na registration. Tingnan ang [Online Giving Setup](../donations/online-giving-setup.md) para sa hakbang-hakbang na gabay at ang [Giving Settings Reference](../donations/giving-settings.md) para sa bawat provider, fee, at field ng statement. Lumalabas lamang ito para sa mga taong maaaring mag-edit ng giving settings.
 
 ## Check-In {#check-in}
 

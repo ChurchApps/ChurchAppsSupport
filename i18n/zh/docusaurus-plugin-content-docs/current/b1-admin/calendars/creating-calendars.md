@@ -13,7 +13,7 @@ description: "在 B1 Admin 中创建日历，关联小组或导入 .ics 文件�
 
 ## 培训视频 {#training-video}
 
-<YouTube id="Ko3kgsCSLFs" title="在 B1 中创建日历、活动和场地预订" next="B1 中的活动报名和付费活动" nextUrl="/docs/b1-admin/calendars/paid-registrations" />
+<YouTube id="UM-Wpzfrr-A" title="在 B1 中创建日历、活动和场地预订" next="B1 中的活动报名和付费活动" nextUrl="/docs/b1-admin/calendars/paid-registrations" />
 
 <div class="prereqs">
 <h4>开始之前</h4>
@@ -36,7 +36,7 @@ description: "在 B1 Admin 中创建日历，关联小组或导入 .ics 文件�
 
 创建日历后，点击其名称（或将鼠标悬停在该行上并点击 **Manage Events**）即可打开详情页面。此页面包含两个主要区域：
 
-- **左侧栏**——日历名称及其操作（**New Event**、**Edit**、**Import .ics** 和 **Print**）、指向任何待审批项目的链接，以及 **Groups in Calendar** 列表，显示本日历包含哪些小组。点击某个小组旁边的 **Remove** 即可将其从日历中移除。
+- **左侧栏**——日历名称及其操作（**New Event**、**Edit**、**Import .ics**、**Print** 和 **Embed code**）、指向任何待审批项目的链接，以及 **Groups in Calendar** 列表，显示本日历包含哪些小组。点击某个小组旁边的 **Remove** 即可将其从日历中移除。
 - **主区域**——**Calendar Events** 视图，显示从已关联小组汇入的活动，其上方有 **Subscribe** 和 **Add Group** 按钮。使用 **Today**、**Back**、**Next** 以及 **Month**、**Week**、**Day** 和 **Agenda** 视图进行浏览。每项活动都以其所属小组的颜色显示。颜色会自动分配，且同一小组在每个日历上颜色都相同。
 
 点击 **Print** 可打印月历。打印件顶部会显示教会的浅色背景徽标（若你已在[外观](../website/appearance.md)中设置），随后是教会名称和日历名称。活动名称会换行显示，而不会被截断，同时保留小组颜色。
@@ -46,15 +46,28 @@ description: "在 B1 Admin 中创建日历，关联小组或导入 .ics 文件�
 在日历中有活动的小组会自动出现在详情页面左侧的 **Groups in Calendar** 列表中。
 
 1. 点击日历上方的 **Add Group**，将一个小组关联到你的日历。
-2. 在 **Select a Group** 中选择小组。列表包括教会中的每个小组，而不仅限于你所属的小组。
-3. 选择 **Add all the events of the group**（添加该小组的所有活动），或选择 **Add specific events**，然后在出现的小型日历上点击你想要的每个活动。
+2. 在 **Select a Group** 中选择小组。列表包括教会中的每个常规小组（即在[小组](../groups/creating-groups.md)页面中创建的小组），而不仅限于你所属的小组。服事团队不会列出。
+3. 选择 **Add all the events of the group**（添加该小组的所有活动），或选择 **Add specific events**，然后在出现的小型日历上点击你想要的每个活动（"Click to add"；被选中的活动会变为绿色，再次点击即可取消选择）。此处只提供该小组的**公开**活动。如果该小组没有公开活动，对话框会显示"No events found"。
 4. 点击 **Save**。
 
 每个活动在日历上只会出现一次。如果你添加了整个小组，那么你之前已逐个添加的该小组活动会合并到小组条目中；而从已在日历上的小组中选择特定活动则不会新增任何内容。只有作为整体添加的小组才会列在 **Groups in Calendar** 下。
 
 ### 导入 .ics 文件 {#importing-an-ics-file}
 
-点击 **Import .ics**，即可从其他日历导入活动。选择活动应归属的 **Group**，然后点击 **Choose .ics file** 或粘贴文件内容，再点击 **Import**。活动会在该小组中创建，并且该小组会被添加到你导入的日历中，因此活动会立即显示在那里。
+使用 **Import .ics**，可以将 Google Calendar、Outlook、Apple Calendar、Planning Center 或其他能够导出 `.ics` 文件的程序中的活动导入进来。
+
+1. 在其他程序中将日历导出为 `.ics` 文件。
+2. 在日历详情页面点击 **Import .ics**，打开 **Import .ics Calendar** 对话框。
+3. 选择导入的活动应归属的 **Group**。此处只列出常规小组。
+4. 点击 **Choose .ics file** 选择文件，或将文件内容粘贴到 **Or paste .ics contents here** 中。
+5. 点击 **Import**。系统会显示类似"Imported 42 events."的消息以确认结果。此后该文件的 **Import** 按钮会被禁用，以免重复导入；如需再次导入，请选择其他文件或小组。
+6. 点击 **Close**。
+
+每个活动会保留文件中的标题、说明、地点、开始和结束时间、全天标志以及重复规则。没有标题的活动会命名为"(untitled)"，且每个文件最多导入 500 个活动。导入的活动会以**公开**形式创建在所选小组中，该小组也会被添加到此日历中（作为整个小组的条目），因此活动会立即显示。如果文件中没有任何活动，你会看到"No events found in the file."；如果无法读取文件，则会显示"Import failed. Check the file contents."。
+
+:::info
+导入会在小组中创建真实的活动，效果与负责人亲自输入的一样。如需导入一个会持续更新的日历，请改为让大家使用[订阅链接](./curated-calendar.md#sharing-your-calendar)，只导入一次即可。
+:::
 
 ### 从日历中移除活动 {#removing-an-event-from-the-calendar}
 
@@ -72,17 +85,45 @@ description: "在 B1 Admin 中创建日历，关联小组或导入 .ics 文件�
 
 在日历详情页面点击 **New Event** 即可添加活动；若要修改某个活动，请点击日历上的该活动，然后点击 **Edit**。**New Event** / **Edit Event** 表单包含以下字段：
 
-- **Group**——活动所属的小组。如果你的教会设有活动模板，还可以选择 **Template** 来填充表单。
+- **Group**——活动所属的小组。可选择常规小组；服事团队不在列表中。如果你的教会设有[活动模板](./rooms-resources.md#event-templates)，则会出现 **Template** 选择框：选择一个模板即可填充 **Title**、**Description**、**Rooms** 和 **Resources**，并根据模板的时长设置 **End**（请先设置 **Start**；全天活动会忽略时长）。选择 **(no template)** 则保持表单不变。
 - **Title**（标题）
-- **Event photo**（活动照片）——点击 **Add Photo**（或空白照片框）选择或上传图片，图片会被裁剪为宽幅 16:9 比例。点击 **Change Photo** 可替换照片。该照片会显示在你网站上活动页面的顶部，并在日历组件显示 **Upcoming events**（即将举行的活动）时作为其卡片图片（参见[在网站上显示活动](#showing-events-on-your-website)）。
+- **Event photo**（活动照片）——点击 **Add Photo**（或空白照片框）选择或上传图片，图片会被裁剪为宽幅 16:9 比例。点击 **Change Photo** 可替换照片，点击 **Remove Photo** 可将其移除。该照片会显示在你网站上活动页面的顶部，并在日历组件显示 **Upcoming events**（即将举行的活动）时作为其卡片图片（参见[在网站上显示活动](#showing-events-on-your-website)）。
 - **Description**（说明）——显示在你网站上的活动页面中。支持粗体文字、列表和链接。
-- **Start** 和 **End**、**Repeats**（重复）以及 **Visibility**（可见性）——**Public**（公开）或 **Private**（私密）。
+- **Location**（地点）——可选。当活动不在你预订的房间中举行时，在此填写其地点，例如"City Park, shelter 3"。它会显示在日历上的活动对话框中、网站活动页面的 **Where** 下，以及日历订阅源和活动的日历文件中。
+- **Start** 和 **End**（开始和结束）、**Repeats**（重复）以及 **Visibility**（可见性）——**Public**（公开）或 **Private**（私密）。
+- **All day**（全天）——对于没有固定时间的活动，请开启此选项。**Start** 和 **End** 会变为日期选择器，活动会从第一天的开始持续到最后一天的结束。
 - **Tags**（标签）——以逗号分隔的标签，例如 `youth, students`。网站上的日历组件可以设置为仅显示带有特定标签的活动。这与活动报名设置中显示的 **Tags** 字段相同。
 - **Who can view notes**（谁可以查看备注）和 **Who can post notes**（谁可以发布备注）——决定谁可以阅读和添加活动备注（参见[活动备注](#event-notes)）。可选择 **Staff only**（仅工作人员，默认值）、**Group leaders**（小组负责人，即该活动所属小组的负责人）或 **Group members**（小组成员，即该活动所属小组的全体成员，包括负责人）。
-- **Rooms**（房间）和 **Resources**（资源）——为活动预留场地和设备。参见[房间、资源与排期](./rooms-resources.md)。选定后，你还可以添加准备和收拾时间，或设置自定义预留时段——参见[预订房间或资源](./availability.md#booking-a-room-or-resource)。
+- **Rooms**（房间）和 **Resources**（资源）——为活动预留场地和设备。每个列表只显示启用状态的房间或资源，并按其类别标题分组；房间会在名称下方显示其座位数和说明（例如*Seats 120 · Projector and piano*）。根据需要勾选即可。对于教会拥有多件的资源，列表下方会出现 **Quantity**（数量）输入框，并附有类似*3 available*的提示；请输入活动所需的数量（不得超过你拥有的数量）。选定房间或资源后，你还可以添加 **Setup (min before)**（准备时间，分钟，活动前）和 **Teardown (min after)**（收拾时间，分钟，活动后），或开启 **Custom reservation window**（自定义预留时段）——参见[预订房间或资源](./availability.md#booking-a-room-or-resource)。保存前，如有与其他预订或封锁时段冲突的情况，会出现警告。若要设置房间和资源，请参见[房间、资源与排期](./rooms-resources.md)。
 - **Reminders**（提醒）——展开此部分，可在活动前发送提醒。参见[活动提醒](./event-reminders.md)。
 
-**Group**、**Title**、**Start** 和 **End** 为必填项，且结束时间必须晚于开始时间。点击 **Save** 保存。若要删除活动，请在编辑器中打开该活动并点击 **Delete**。
+新建活动时，**Group**、**Title**、**Start** 和 **End** 为必填项，且结束时间必须晚于开始时间。点击 **Save** 保存。若要删除活动，请在编辑器中打开该活动并点击 **Delete**（删除重复活动时，系统会要求你确认是否删除整个系列）。
+
+通过 B1 应用中的 **Request an Event**（申请活动）提交的活动没有小组。当你编辑这类活动时（例如从 [Approvals](./approvals.md)进入），**Group** 会显示 **(no group)**，你可以在不选择小组的情况下保存，如果该活动确实属于某个小组，也可以选择一个小组。
+
+### 重复活动 {#repeating-events}
+
+勾选 **Repeats** 即可让活动重复出现。请先设置 **Start**，因为重复选项是基于开始日期的。重复设置字段会出现在 **Tags** 下方：
+
+- **Interval**（间隔）和 **Frequency**（频率）——重复的频率：每 *n* 个 **Day**（天）、**Week**（周）或 **Month**（月）。例如，设为 2 并选择 **Week**，即每两周一次。
+- 每周——星期按钮（**S M T W T F S**）。开始日期所在的星期会自动选中；你可以点击其他星期以添加。
+- 每月——**On** 下拉框提供 **Monthly on day** *N*（每月同一日期）或 **Monthly on the** *second Tuesday*（每月同一星期几，根据开始日期计算）。
+- **Ends**（结束）——**Never**（永不结束）、**On** 某个 **End Date**（结束日期），或 **After** 若干次 **Occurrences**（发生次数）之后结束。
+
+日历会显示系列中的每个日期，并且会在每个日期检查房间和资源预订是否冲突。如需之后更改或移除某一个日期，请参见[更改重复活动的某一天](#changing-one-date-of-a-recurring-event)。
+
+### 复制活动 {#duplicating-an-event}
+
+若要无需重新输入即可创建一个类似的活动，请在日历上点击该活动，然后点击 **Duplicate**。随即会打开一个 **New Event** 表单，内容复制自原活动：
+
+- 标题末尾会加上"(Copy)"。
+- 开始和结束时间会移到你点击的日期。对于重复活动，这指的是你点击的那次发生，而不是系列的第一个日期。
+- 说明、照片、地点、小组、**All day**、可见性、标签以及备注设置都会被复制。
+- 相同的房间和资源会被选中，并保留其数量、准备和收拾时间（如有）以及自定义预留时段。
+
+副本不会重复，也不包含提醒或报名设置。请根据需要修改后点击 **Save**。副本的房间和资源预订均为新申请，因此需要审批的预订会像其他预订一样进入 [Approvals](./approvals.md)。如果你关闭表单而不保存，则不会保存任何内容。
+
+
 
 ### 更改重复活动的某一天 {#changing-one-date-of-a-recurring-event}
 
@@ -96,13 +137,13 @@ description: "在 B1 Admin 中创建日历，关联小组或导入 .ics 文件�
 
 ### 活动备注 {#event-notes}
 
-每个活动都有自己的备注讨论串，用于计划和跟进。在日历详情页面点击某个活动；对话框会显示该活动的详细信息、其提醒，以及下方的 **Notes**，并附有 **Edit**、**Manage Registrations** 和 **Remove from Calendar** 按钮。输入备注并发布，即可将其添加到讨论串中。
+每个活动都有自己的备注讨论串，用于计划和跟进。在日历详情页面点击某个活动；对话框会显示该活动的详细信息（如有地点，也会显示 **Location**）、其提醒，以及下方的 **Notes**，并附有 **Edit**、**Duplicate**、**Share**、**Manage Registrations** 和 **Remove from Calendar** 按钮。输入备注并发布，即可将其添加到讨论串中。
 
 拥有编辑内容或管理日历权限的工作人员始终可以阅读和发布活动备注。活动上的 **Who can view notes** 和 **Who can post notes** 设置则决定该活动所属小组的负责人或成员是否也能阅读和发布。
 
 ### 在网站上显示活动 {#showing-events-on-your-website}
 
-若要在你的网站上展示日历，请在页面中添加一个 **Calendar** 组件，并选择此日历。该组件可以显示月历或即将举行的活动卡片网格，并且可以限定为仅显示带有某个标签的活动。访客点击某个活动即可打开其专属的活动页面。参见[使用日历组件](../website/page-editor.md#using-the-calendar-element)。
+若要在你的网站上展示日历，请在页面中添加一个 **Calendar** 组件，并选择此日历。该组件可以显示月历或即将举行的活动卡片网格，并且可以限定为仅显示带有某个标签的活动。访客点击某个活动即可打开其专属的活动页面。参见[使用 Calendar 组件](../website/page-editor.md#using-the-calendar-element)。
 
 ## 开启活动报名 {#enabling-event-registration}
 
@@ -117,7 +158,14 @@ description: "在 B1 Admin 中创建日历，关联小组或导入 .ics 文件�
    - **Tags**（标签）——以逗号分隔的标签（例如"youth, retreat, vbs"），便于对可报名的活动进行分类。
    - **Registration Questions**（报名问题）——可选择附加一个[表单](../forms/creating-forms.md)，使报名人在报名时回答额外的问题（如饮食限制、T 恤尺码、紧急联系人等）。选择 **None** 则跳过问题。
    - **Enable Waitlist**（开启候补名单）——当活动名额已满时，允许更多报名人加入候补名单，而不是被拒之门外。参见[付费报名](./paid-registrations.md#waitlist)。
+   - **Members can cancel their own registration**（成员可取消自己的报名）——默认开启。如果希望成员需联系教会才能取消，请将其关闭。
+   - **Allow pay later (cash or check)**（允许稍后付款（现金或支票））——允许成员现在报名付费活动，并在现场付款。参见[付款和取消选项](./paid-registrations.md#payment-and-cancellation-options)。
+   - **Confirmation Message**（确认信息）——可选的纯文本，会添加到报名确认邮件中，例如路线说明或需携带的物品。
 4. 点击 **Save Settings**。
+
+:::tip
+需要再次设置相同的活动？点击设置卡片顶部的 **Copy setup from another event**（从其他活动复制设置），即可从较早的活动中复制名额、候补名单、标签、问题、参与者类型、附加选项和折扣码。参见[从其他活动复制设置](./paid-registrations.md#copying-setup-from-another-event)。
+:::
 
 对于付费活动，同一设置页面还允许你定义有价格的 **Attendee Types**（参与者类型）、可选的 **Selections**（附加选项）以及 **Discount Codes**（折扣码），付款通过教会的奉献服务提供商收取。完整操作说明请参阅[付费报名](./paid-registrations.md)。
 
@@ -137,23 +185,7 @@ description: "在 B1 Admin 中创建日历，关联小组或导入 .ics 文件�
 
 ### 管理报名 {#managing-registrations}
 
-若要查看和管理活动的报名情况：
-
-1. 在跳转菜单中，选择 **Calendars > Registrations**。
-2. 你会看到一个表格，列出所有已开启报名的活动，显示活动标题、日期、当前报名人数与名额的对比，以及标签。在 **Search events** 中输入内容即可筛选。
-3. 点击某个活动的名称，即可查看完整的报名列表，其中包括 **Name**、**Members**、**Type**、**Paid / Total**、**Status** 和 **Date** 列。
-4. 在详情页面，你可以：
-   - **Add Attendee**（添加参与者）——手动为通过线下或电话报名的人员登记。
-   - **Cancel Registration**（取消报名）——针对单个报名（需要确认）
-   - **Delete**（删除）报名——永久删除（需要确认）
-   - **Promote**（递补）候补报名——当出现空位时
-   - **Export CSV**（导出 CSV）——下载所有报名信息，包括参与者类型、附加选项、付款金额和问题回答
-
-   这些行操作以图标的形式位于每一行的末尾；将鼠标悬停在图标上可查看其名称。
-
-如果活动附加了报名问题，详情页面还会显示 **Unanswered questions only**（仅显示未回答的问题）筛选器，用于快速找出尚未提交回答的报名人；每条已回答的报名旁还会有 **View Answers**（查看回答）按钮，用于查看其回复内容。设有参与者类型的活动，还会在表格上方显示各类型的人数统计；每一行都有一个 **Registration Details**（报名详情）对话框，其中包含付款信息——参见[付费报名](./paid-registrations.md#the-registration-roster)。
-
-活动详情页面的左侧会显示已报名的人数（报名人加上其报名中的所有人员），并附有名额进度条、候补人数、活动标签以及 **Reminders**（提醒）。**Registrations** 卡片标题则统计报名次数，这也是名额限制所依据的数字——因此一个四口之家算作一次报名，却是四个人。
+在跳转菜单中，选择 **Calendars > Registrations**，即可查看所有已开启报名的活动以及每个活动的报名满额情况。然后点击某个活动，即可管理其报名名单：添加参与者、按状态或类型筛选、查看回答、导出 CSV，以及取消、恢复、递补或删除报名。查看名单需要 **View Registrations** 权限，修改报名则需要 **Edit Registrations** 权限。完整操作说明请参阅[管理报名](./managing-registrations.md)，有关付款和退款请参阅[付费报名](./paid-registrations.md)。
 
 :::tip
 利用报名页面上的名额进度条，可以监控各活动报名的满额速度。当活动达到或超过名额时，进度条会变为红色。
@@ -162,6 +194,8 @@ description: "在 B1 Admin 中创建日历，关联小组或导入 .ics 文件�
 ## 后续步骤 {#next-steps}
 
 - [精选日历](./curated-calendar.md)——创建一个汇集多个小组活动的日历
+- [管理报名](./managing-registrations.md)——管理名单：添加参与者、筛选、导出、取消、恢复和递补
 - [付费报名](./paid-registrations.md)——参与者类型、附加选项、折扣码、付款和候补名单
+- [活动提醒](./event-reminders.md)——在活动前提醒小组成员或报名人
 - [活动报名指南](../guides/event-registration.md)——设置活动报名的分步指南
 - [日历概览](./index.md)——返回日历概览

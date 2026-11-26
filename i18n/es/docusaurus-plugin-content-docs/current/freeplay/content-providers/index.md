@@ -15,14 +15,16 @@ Los proveedores de contenido son servicios externos que ofrecen materiales de le
 
 FreePlay incluye actualmente los siguientes proveedores:
 
-- **[Lessons.church](../../lessons-church/index.md)** - Currículo gratuito y de código abierto para el ministerio infantil
-- **Bible Project** - Videos y recursos que explican la Biblia
-- **SignPresenter** - Contenido de presentaciones y señalización para iglesias
-- **B1.church** - Contenido de su propia configuración de B1 church
-- **GO! Curriculum** - Currículo de gocurriculum.com, organizado por grupo de edad (**Elementary** y **Preschool**), luego por colección y lección. Solo verá los grupos de edad y los videos que incluye su membresía de Go
-- **Dropbox** - Explore y reproduzca imágenes y videos de su propio Dropbox
-- **Jesus Film Project** - Películas y clips de video de Jesus Film Project
-- **OneDrive** - Explore y reproduzca imágenes, videos y audio de su propio Microsoft OneDrive
+- **SignPresenter** - Contenido de presentaciones y señalización para iglesias. Se conecta con un código QR y un código corto
+- **[Lessons.church](../../lessons-church/index.md)** - Currículo gratuito y de código abierto para el ministerio infantil. No necesita iniciar sesión
+- **B1.Church** - El plan de servicio actual de su propia configuración de B1 Admin. Se conecta con un código QR y un código corto, y puede proporcionar **Plan de hoy** -- consulte [Reproducir el plan de hoy](../plan-mode/playing-todays-plan.md)
+- **Bible Project** - Videos y recursos que explican la Biblia. No necesita iniciar sesión
+- **Dropbox** - Explore y reproduzca imágenes y videos de su propio Dropbox. Inicie sesión desde su teléfono
+- **Jesus Film Project** - Películas y clips de video de Jesus Film Project. No necesita iniciar sesión
+- **GO! Curriculum** - Currículo de gocurriculum.com, organizado por grupo de edad (**Elementary** y **Preschool**), luego por colección y lección. Solo verá los grupos de edad y los videos que incluye su membresía de Go. Inicie sesión desde su teléfono
+- **OneDrive** - Explore y reproduzca imágenes, videos y audio de su propio Microsoft OneDrive. Inicie sesión con su cuenta de Microsoft desde su teléfono
+
+Las tarjetas aparecen en este orden en la pantalla **Proveedores de contenido**. Consulte [Conectar proveedores](./connecting-providers.md) para cada método de inicio de sesión.
 
 :::note
 Google Drive y FreeShow ya no se muestran en la aplicación FreePlay TV. Para usar contenido de Google Drive en sus televisores, conéctelo en [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers), agregue los archivos a una lista de reproducción y programe esa lista.

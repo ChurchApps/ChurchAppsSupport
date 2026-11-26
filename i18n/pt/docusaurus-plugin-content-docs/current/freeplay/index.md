@@ -22,7 +22,7 @@ Nosso **<a href="/guides/freeplay-b1admin" target="_blank">guia completo de conf
 ## Principais Recursos
 
 - **Reprodução offline** - Baixe antecipadamente vídeos e slides de imagem para nunca depender do Wi-Fi durante os cultos
-- **Gerenciamento de downloads** - Veja e gerencie todo o conteúdo baixado em **Configurações** > **Downloads**
+- **Gerenciamento de downloads** - Veja e gerencie todo o conteúdo baixado em **Configurações** > **Downloads**, e deixe que o FreePlay apague downloads antigos quando o armazenamento estiver acabando -- veja [Downloads e armazenamento](./getting-started/downloads-and-storage.md)
 - **Modo agendado** - Monte playlists e coloque-as em um calendário em [admin.freeplay.church](https://admin.freeplay.church). As TVs pareadas as reproduzem nos horários certos, sem que ninguém precise apertar Iniciar -- veja [Modo Agendado](./scheduled-mode/index.md)
 - **Pareamento de plano** - Vincule o seu dispositivo a um plano de culto da igreja para um conteúdo coordenado entre as salas
 - **Provedores de conteúdo** - Navegue e baixe conteúdo de fontes externas como [Lessons.church](/docs/lessons-church/), Bible Project, Dropbox e OneDrive
@@ -36,10 +36,10 @@ Quando você abre o FreePlay, ele se conecta aos seus provedores de conteúdo e 
 
 ## Seções
 
-- **[Primeiros Passos](./getting-started/index.md)** - Instale o aplicativo, abra-o e escolha como se conectar
-- **[Modo Agendado](./scheduled-mode/index.md)** - Pareie as TVs a um calendário e gerencie-as no FreePlay Admin
-- **[Modo Plano](./plan-mode/index.md)** - Pareie com um plano de culto da igreja
-- **[Provedores de Conteúdo](./content-providers/index.md)** - Conecte-se a fontes externas de conteúdo
+- **[Primeiros Passos](./getting-started/index.md)** - Instale o aplicativo, abra-o e escolha como se conectar. Inclui [Escolhendo um dispositivo](./getting-started/choosing-a-device.md), [Escolhendo um modo de pareamento](./getting-started/pairing-modes.md), [Downloads e armazenamento](./getting-started/downloads-and-storage.md) e [Solução de problemas no FreePlay](./getting-started/troubleshooting.md)
+- **[Modo Agendado](./scheduled-mode/index.md)** - Pareie as TVs a um calendário e gerencie-as no FreePlay Admin. Começa com [Conhecendo o FreePlay Admin](./scheduled-mode/getting-around-freeplay-admin.md)
+- **[Modo Plano](./plan-mode/index.md)** - Pareie com um plano de culto da igreja e [reproduza o Plano de hoje](./plan-mode/playing-todays-plan.md)
+- **[Provedores de Conteúdo](./content-providers/index.md)** - Conecte-se a fontes externas de conteúdo, navegue e baixe, e repita avisos em loop
 
 :::info
 O FreePlay faz parte do conjunto de ferramentas gratuitas e de código aberto da [ChurchApps](https://churchapps.org) para igrejas.

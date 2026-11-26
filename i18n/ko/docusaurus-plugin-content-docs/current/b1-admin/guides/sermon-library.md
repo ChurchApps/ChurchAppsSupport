@@ -58,6 +58,8 @@ description: "YouTube 또는 Vimeo 설교 영상을 가져오고, 재생목록�
 2. **Playlist**를 고르고 **Video Provider**(YouTube, Vimeo, Facebook 또는 Custom Embed Url)를 선택한 다음 영상 링크나 ID를 붙여넣으세요
 3. YouTube와 Vimeo의 경우 **Fetch**를 클릭하면 영상에서 제목, 설명, 썸네일, 길이, 게시일이 자동으로 채워집니다. 그다음 **Save**를 클릭하세요
 
+가져오기에서 원하지 않는 영상이 들어왔다면, 설교 목록에서 체크한 뒤 **Delete Selected**를 클릭하여 한꺼번에 삭제하세요. [여러 설교 한꺼번에 삭제하기](../sermons/managing-sermons.md#deleting-several-sermons-at-once)를 참조하세요.
+
 ## 4단계: 라이브 스트리밍 설정하기 {#step-4-set-up-live-streaming}
 
 YouTube 채널을 연결하면 B1 웹사이트가 라이브 스트림을 자동으로 가져옵니다.
@@ -81,6 +83,10 @@ YouTube에서 라이브를 시작하면 B1 스트리밍 페이지가 스트림�
 1. B1 웹사이트의 페이지에 **Sermons** 요소를 추가하여 방문자가 라이브러리를 둘러볼 수 있도록 하세요
 2. 라이브 시청 경험을 위해 **Stream** 요소를 추가하세요
 
+:::tip
+사이트 내비게이션에 "Latest Sermon" 링크를 추가하고 `/sermons/latest`를 가리키게 하세요. 이 링크는 항상 가장 최근 설교를 열므로 링크를 업데이트할 필요가 없습니다. [최신 설교로 연결하기](../sermons/managing-sermons.md#linking-to-the-latest-sermon)를 참조하세요.
+:::
+
 ## 6단계: 모바일 접근 {#step-6-mobile-access}
 
 성도들은 어떤 기기에서든 설교와 라이브 예배에 접근할 수 있습니다.
@@ -102,5 +108,7 @@ YouTube에서 라이브를 시작하면 B1 스트리밍 페이지가 스트림�
 - [일괄 가져오기](../sermons/bulk-import.md) — YouTube 또는 Vimeo에서 가져오기
 - [설교 관리](../sermons/managing-sermons.md) — 개별 설교 추가 및 편집
 - [라이브 스트리밍](../sermons/live-streaming.md) — 라이브 예배 설정
+- [스트림 설정](../sermons/stream-settings.md) — 채팅, 콘텐츠 탭, 스트림 페이지
+- [팟캐스트 피드](../sermons/podcast-feed.md) — 팟캐스트 앱용 자동 RSS 피드
 - [설교 (성도용)](../../b1-church/content/sermons.md) — 성도의 설교 시청 경험
 - [라이브 스트리밍 (성도용)](../../b1-church/content/live-streaming.md) — 성도의 라이브 스트림 경험

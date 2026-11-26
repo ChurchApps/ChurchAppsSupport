@@ -55,7 +55,9 @@ Le verset du jour, ainsi que tout verset d'un jour précédent que vous ouvrez, 
 
 - **Partager** -- partage le texte du verset, sa référence et un lien vers l'image du verset. Si votre appareil ne dispose pas de menu de partage, le texte et le lien sont copiés dans le presse-papiers.
 - **Partager l'image** -- partage l'image du verset elle-même, afin que vous puissiez la publier ou l'envoyer dans un message. Sur les appareils qui ne peuvent pas partager de fichiers (comme la plupart des navigateurs de bureau), l'image est téléchargée à la place.
-- **Télécharger** -- enregistre l'image du verset sur votre appareil.
+- **Télécharger** -- enregistre l'image du verset sur votre appareil (nommée `votd-` suivi du jour).
+
+Si l'image d'un jour ne peut pas être chargée, seul **Partager** est proposé pour celle-ci.
 
 Sur le site de votre église, ces boutons utilisent toujours l'image en grand écran (16:9). Dans le portail membre, ils utilisent le format adapté à votre écran.
 

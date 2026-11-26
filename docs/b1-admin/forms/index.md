@@ -35,7 +35,7 @@ From the Forms page, you can:
 
 Click on any form name to open it. The left side of the page shows the form's name, tags for its type (**People** or **Stand Alone**), its access (**Public** or **Restricted**, for Stand Alone forms) and **Archived** when it has been archived, its public link, and its description, with an **Edit Form** button for its [settings](./creating-forms.md#configuring-form-properties) and a **Forms** link back to the list. The form has up to three tabs, depending on your access (see [Form Access & Permissions](./form-access.md#what-each-person-sees)):
 
-- **Questions** -- Build the form structure by adding fields with different types. See [Creating Forms](./creating-forms.md) for details.
+- **Questions** -- Build the form structure by adding fields with different types, and show a question only when an earlier one is answered. See [Creating Forms](./creating-forms.md) for details.
 - **Form Members** -- Control who can access and manage the form (stand-alone forms only).
 - **Form Submissions** -- View responses that have been submitted. See [Managing Submissions](./managing-submissions.md) for details.
 

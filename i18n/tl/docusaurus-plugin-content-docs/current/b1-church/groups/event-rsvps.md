@@ -3,7 +3,7 @@ title: "Mga RSVP sa Event"
 description: "Sumagot ng Going, Maybe, o Can't go sa mga event ng grupo sa B1.church member portal, at tingnan kung ilan pa ang darating. Maaari ring tingnan ng mga lider ang mga sagot."
 ---
 
-# Mga RSVP sa Event
+# Mga RSVP sa Event {#event-rsvps}
 
 <div class="article-intro">
 
@@ -26,7 +26,7 @@ Maaaring mangolekta ng RSVP ang mga event ng grupo para malaman ng mga lider kun
 3. I-tap ang iyong sagot. Naka-highlight ang pinili mo, at ipinapakita ng bawat button ang live na bilang ng mga taong nagbigay ng ganoong sagot.
 4. I-tap muli ang naka-highlight mong sagot para burahin ito, o i-tap ang ibang button para baguhin ang iyong sagot.
 
-Partikular sa pagkakataong iyon ang iyong RSVP -- para sa lingguhang pagpupulong, sumasagot ka sa event ng bawat linggo nang hiwalay. Kapag tapos na ang isang event, mawawala ang mga button nito; mananatiling nakikita ang iyong sagot bilang badge sa tabi ng event.
+Partikular sa pagkakataong iyon ang iyong RSVP -- para sa lingguhang pagpupulong, sumasagot ka sa event ng bawat linggo nang hiwalay. Nakikita rin ang kasalukuyan mong sagot bilang badge sa tabi ng event, at idinadagdag ng card na **Next event** kung ilan ang pupunta ("5 going"). Kapag tapos na ang isang event, mawawala ang mga button nito; mananatili ang badge. Ang button na walang sagot pa ay hindi nagpapakita ng bilang.
 
 ## Para sa mga Lider ng Grupo {#for-group-leaders}
 

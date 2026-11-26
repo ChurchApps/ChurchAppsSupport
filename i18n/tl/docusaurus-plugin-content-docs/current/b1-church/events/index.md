@@ -19,20 +19,23 @@ Lumalabas ang mga event sa website ng iyong simbahan, alinman sa isang buwanang 
 - **Larawan ng event** -- Kung may idinagdag ang simbahan.
 - **Pamagat at paglalarawan ng event** -- Tungkol sa event.
 - **Kailan** -- Ang petsa at oras ng susunod na pagdaraos, o ang pattern ng pag-uulit para sa paulit-ulit na event.
-- **Saan** -- Ang mga kwartong nakareserba para sa event, kung mayroon.
+- **Saan** -- Ang lokasyon ng event (halimbawa, "City Park, shelter 3") at ang mga kwartong nakareserba para dito, kung mayroon.
 - **Register for this Event** -- Isang button na magdadala sa iyo sa form ng pagpaparehistro. Ipinapakita lamang ito kapag naka-on ang pagpaparehistro para sa event.
 - **Add to my calendar** -- Nagda-download ng event bilang calendar file na mabubuksan mo sa Google Calendar, Apple Calendar, Outlook, o ibang calendar app.
 
-I-tap ang **All events** sa itaas ng pahina para bumalik. Sa itaas ng mga tile ng paparating na event, may button na **Subscribe** na nagbibigay-daan sa iyong kopyahin ang ICS link ng buong calendar o i-download ito, para lumabas ang mga bagong event sa sarili mong calendar app.
+Para sa paulit-ulit na event, ipinapakita ng **Kailan** ang pattern sa mga salita, gaya ng "Weekly on Sunday, 10:00 AM". Nagda-download ang **Add to my calendar** ng file na ipinangalan sa event. I-tap ang **All events** sa itaas ng pahina para bumalik. Sa itaas ng mga tile ng paparating na event, may button na **Subscribe** na nag-aalok ng **Copy ICS Link** at **Download ICS File**, para lumabas ang mga bagong event sa sarili mong calendar app.
+
+Sa member portal, ang mga paparating na event na tumatanggap ng pagpaparehistro ay nakalista na may link na **Register** sa screen na **Groups** (at, kapag naka-sign out ka, sa Home), at bawat isa ay magbubukas ng parehong hakbang ng pagpaparehistro sa loob ng app.
 
 ## Status ng Pagpaparehistro {#registration-status}
 
 Kapag binuksan mo ang pahina ng pagpaparehistro ng isang event, depende sa oras at kapasidad ang makikita mo:
 
 - **Open** -- Lumalabas ang form ng pagpaparehistro, kasama ang bar na nagpapakita kung ilan ang napuno nang puwesto (halimbawa, "4 / 50 spots filled") kapag may limitasyon sa kapasidad ang event.
-- **Registration Not Open** -- Hindi pa nagsisimula ang panahon ng pagpaparehistro. Ipinapakita ng pahina ang petsa ng pagbubukas, halimbawa "Registration opens Nov 16, 2026." Bumalik sa petsang iyon.
+- **Registration Not Open** -- Hindi pa nagsisimula ang panahon ng pagpaparehistro. Ipinapakita ng pahina ang petsa ng pagbubukas, halimbawa "Registration opens Nov 16, 2026". Bumalik sa petsang iyon.
 - **Closed** -- Sinasabi ng pahina ang "Registration Not Open" at "Registration for this event has closed." Lumipas na ang deadline ng pagpaparehistro.
-- **Event Full** -- Lahat ng available na puwesto ay napuno na: "This event has reached its capacity of 50."
+- **Event Full** -- Lahat ng available na puwesto ay napuno na: "This event has reached its capacity of 50." (Sa member portal, "Registration not open" at "Event is full" ang mga heading.)
+- **Registration unavailable** -- Naka-off na ang pagpaparehistro para sa event ("Registration is not available for this event.").
 
 :::tip
 Kung puno na ang event, maaari ka pa ring sumali sa **waitlist** kapag naka-enable ito ng iyong simbahan -- awtomatiko kang padadalhan ng email kung magkaroon ng bakanteng puwesto. Kung hindi, bumalik na lang mamaya; maaaring magkaroon ng bakante kung may magkansela.

@@ -35,11 +35,23 @@ B1 Admin에서 [점프 메뉴](../introduction.md#getting-around-with-the-jump-m
 | 주황 | 승인 대기 중 |
 | 회색 | 사용 불가(예약 불가), *Blocked: reason*으로 표시 |
 
-각 예약은 이벤트 제목과 함께 사용하는 공간과 자원이 이어서 표시됩니다. 예약 위에 마우스를 올리면 전체 텍스트를 볼 수 있습니다. 예약을 클릭하면 이벤트가 열리고 수정할 수 있습니다.
+각 예약은 이벤트 제목 뒤에 사용하는 공간과 자원이 이어서 표시됩니다(예: *Youth Night — Fellowship Hall — Projector*). 캘린더에 그려지는 블록에는 준비 및 정리 시간이나 사용자 지정 예약 기간이 포함되므로, 이벤트 자체보다 길게 보일 수 있습니다. 예약 위에 마우스를 올리면 전체 텍스트를 볼 수 있습니다. 예약을 클릭하면 해당 이벤트가 편집기에서 열립니다(사용 불가 설정은 클릭할 수 없으며, [사용 불가 설정](./rooms-resources.md#blockouts)에서 수정해야 합니다). 캘린더는 한 달 전부터 1년 후까지의 예약을 표시합니다.
 
 ## 공간 또는 자원으로 필터링하기 {#filtering-by-room-or-resource}
 
-왼쪽 상단의 **Room / Resource** 드롭다운으로 캘린더를 특정 공간이나 자원 하나로 좁힐 수 있습니다. 전체 보기로 돌아가려면 **All rooms & resources**를 선택합니다.
+왼쪽 상단의 **Room / Resource** 드롭다운으로 캘린더를 특정 공간이나 자원 하나로 좁힐 수 있습니다. 다른 공간이나 자원의 사용 불가 설정도 함께 숨겨지며, **All rooms & resources**에 적용된 사용 불가 설정은 계속 표시됩니다. 전체 보기로 돌아가려면 **All rooms & resources**를 선택합니다.
+
+이 필터는 **Book** 버튼에도 적용됩니다. 공간이나 자원을 선택한 상태에서 **Book**을 누르면 해당 공간이나 자원이 이미 체크된 **New Event** 대화상자가 열립니다.
+
+## 예약을 스프레드시트로 내보내기 {#exporting-bookings}
+
+페이지 상단의 **Export**를 클릭하면 현재 보기에 있는 예약을 CSV 파일로 내려받을 수 있습니다. 시설 관리팀이나 관리 일정표를 만들 때 유용합니다.
+
+1. **Month**, **Week**, **Day**, **Agenda** 중에서 보기 방식을 고르고 **Back** / **Next**로 날짜를 선택합니다.
+2. 필요하면 **Room / Resource**에서 공간이나 자원 하나를 고릅니다.
+3. **Export**를 클릭합니다.
+
+파일에는 보기에 있는 각 날짜의 예약이 한 행씩, 시작 시각순으로 정렬되어 들어갑니다. 열은 다음과 같습니다. **Event**, **Room / Resource**, **Quantity**(자원의 경우), **Start**와 **End**(이벤트 자체의 시간), **Setup (min)**과 **Teardown (min)**, **Status**(**Approved** 또는 **Pending**), **Requested by**. 사용자 지정 예약 기간이 있는 예약은 준비 및 정리 시간 열이 비어 있습니다. 반복 예약은 날짜마다 행이 추가됩니다. 사용 불가 설정은 포함되지 않습니다. **Export** 버튼은 보기에 예약이 하나 이상 있을 때만 나타납니다.
 
 ## 공간 또는 자원 예약하기 {#booking-a-room-or-resource}
 
@@ -49,13 +61,15 @@ B1 Admin에서 [점프 메뉴](../introduction.md#getting-around-with-the-jump-m
    - **Title** *(필수)*
    - **Start**와 **End** 날짜/시간 *(필수. End는 Start 이후여야 합니다)*
    - **Visibility** — Public 또는 Private
-   - **Rooms** — 예약할 공간을 하나 이상 선택합니다.
-   - **Resources** — 예약할 자원을 하나 이상 선택합니다.
+   - **Rooms** — 예약할 공간을 하나 이상 선택합니다. 각 공간의 좌석 수와 설명이 함께 표시됩니다.
+   - **Resources** — 예약할 자원을 하나 이상 선택합니다. 여러 개를 보유한 자원을 선택하면 **Quantity** 입력란이 나타나(예: *3 available*) 하나 이상 예약할 수 있습니다.
 3. 공간이나 자원을 선택하면 **Setup (min before)**(준비 시간, 분 단위 전)와 **Teardown (min after)**(정리 시간, 분 단위 후)를 설정할 수 있습니다. 이벤트의 시작/종료 시각은 그대로이지만, 준비와 정리를 위해 양쪽 끝에 예약 시간이 추가되어 공간이 확보됩니다.
 4. 예약을 반복하려면 먼저 **Start**를 설정한 뒤 **Repeats**를 체크하고 반복 규칙을 설정합니다.
-   - **Interval** -- 반복 주기입니다(예: Week와 함께 2를 입력하면 2주마다).
-   - **Frequency** -- Day, Week, Month 중 하나입니다. Week는 요일을 고를 수 있고, Month는 매월 고정된 날짜 또는 "두 번째 화요일" 같은 상대적 패턴을 고를 수 있습니다.
-   - **Ends** -- **Never**, 특정 **End Date**를 지정하는 **On**, 또는 횟수를 지정하는 **After**입니다.
+   - **Interval** -- 반복 주기입니다(예: **Week**와 함께 2를 입력하면 2주마다).
+   - **Frequency** -- **Day**, **Week**, **Month** 중 하나입니다. Week는 요일을 고를 수 있고, Month는 **Monthly on day** *N*(매월 N일) 또는 **Monthly on the** *second Tuesday*(매월 둘째 화요일)처럼 상대적인 패턴을 고를 수 있습니다.
+   - **Ends** -- **Never**, 특정 **End Date**를 지정하는 **On**, 또는 **Occurrences** 횟수를 지정하는 **After**입니다.
+
+   자세한 내용은 [반복 이벤트](./creating-calendars.md#repeating-events)를 참조하세요. 반복 일정의 모든 날짜는 충돌 여부가 확인됩니다.
 5. 이벤트 시작/종료와 다른 예약 기간을 지정하려면 **Custom reservation window**를 켜고 **Reserve from**과 **Reserve until**을 입력합니다. 이 설정은 준비 및 정리 시간을 대신합니다. 이벤트에 표시된 시간 밖에도 공간을 써야 할 때 사용하세요.
 6. **Save**를 클릭해 예약을 제출합니다.
 

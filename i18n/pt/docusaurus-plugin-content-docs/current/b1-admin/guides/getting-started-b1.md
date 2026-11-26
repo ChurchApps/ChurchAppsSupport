@@ -71,6 +71,8 @@ Siga o guia [Importando Dados](../people/importing-data.md). Em **Configuraçõe
 Migrando do Breeze? Exporte os arquivos de **Pessoas**, **Tags** e **Contribuições**, compacte-os juntos em um arquivo zip e envie o zip como **Arquivo Zip de Importação do Breeze** -- as suas pessoas, grupos e registros de doações são transferidos em uma única etapa.
 :::
 
+Depois da importação, abra **Pessoas** e clique em **Possíveis duplicatas** para encontrar quem entrou duas vezes e mesclar os registros. Veja [Possíveis duplicatas](../people/searching-people.md#possible-duplicates).
+
 ## Passo 5: Configure o Aplicativo Móvel {#step-5-configure-the-mobile-app}
 
 Personalize a experiência do aplicativo B1 para a sua congregação.

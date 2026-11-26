@@ -11,7 +11,7 @@ Ang naka-embed na tab na **Lessons** sa B1.church ay deprecated na. Ang pag-play
 
 Para direktang mag-browse, mag-iskedyul, o mag-edit ng curriculum, mag-sign in sa [Lessons.church](https://lessons.church) sa iyong browser. Para mag-play ng mga lesson sa TV ng silid-aralan, i-install ang [FreePlay](/docs/freeplay/getting-started/) sa iyong TV device.
 
-Ang mga magulang ng mga grupong may nakatalagang uri ng lesson plan sa B1Admin ay makikita ang **lesson ngayong linggo** sa pahina ng [mga detalye ng grupo](../groups/group-details.md) — hindi sa deprecated na tab na ito.
+Ang mga magulang ng mga grupong may nakatalagang uri ng lesson plan sa B1Admin ay makikita ang **lesson ngayong linggo** sa pahina ng [mga detalye ng grupo](/docs/b1-church/groups/group-details) — hindi sa deprecated na tab na ito.
 :::
 
 <div class="article-intro">
@@ -30,11 +30,13 @@ Ang tab na **Lessons** ay nagbibigay sa iyo ng access sa curriculum at mga mater
 
 ## Pag-access sa Lessons
 
-1. Mag-log in sa iyong B1.church member portal.
-2. I-click ang tab na **Lessons** sa [nabigasyon ng miyembro](../getting-started/navigating.md).
-3. Direktang magloload sa pahina ang nilalaman ng Lessons.church.
+Nananatiling gumagana ang tab para sa mga simbahang nagpanatili ng tab na **Lessons** sa nabigasyon ng kanilang member portal:
 
-Awtomatikong dala ang iyong login kapag binuksan mo ang tab na Lessons. Hindi mo na kailangang mag-sign in muli nang hiwalay sa Lessons.church.
+1. Mag-log in sa iyong B1.church member portal. Kapag naka-sign out, sinasabi ng screen na "Sign in to view lessons" na may button na **Sign In**.
+2. I-tap ang tab na **Lessons** (maaaring pinalitan ng pangalan ng iyong simbahan) sa [nabigasyon ng miyembro](../getting-started/navigating.md).
+3. Direktang magloload sa pahina ang nilalaman ng Lessons.church ("Loading lessons…"). Kung hindi pa ito naglo-load pagkaraan ng maikling panahon, sasabihin ng screen na "Unable to load lessons" na may button na **Retry**.
+
+Awtomatikong dala ang iyong login kapag binuksan mo ang tab na Lessons. Hindi mo na kailangang mag-sign in muli nang hiwalay sa Lessons.church. Ang mga link sa loob ng nilalaman ng lesson na tumuturo pabalik sa iyong mga grupo, plan, directory, check-in, giving, o ang daily verse ay nagbubukas ng katumbas na screen sa app.
 
 ## Ano ang Maaari Mong Gawin {#what-you-can-do}
 

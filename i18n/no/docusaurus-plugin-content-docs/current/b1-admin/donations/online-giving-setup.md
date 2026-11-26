@@ -69,11 +69,25 @@ Givere på den offentlige giving-siden kan krysse av for **Give anonymously**. E
 
 Når en gjentakende gave på Stripe mislykkes (for eksempel på grunn av et utløpt eller avslått kort), vises den mislykkede belastningen under **Donations > Failed Gifts** med giveren, beløpet, datoen og årsaken som betalingsløsningen oppga. Klikk **Retry** for å prøve belastningen på nytt når giveren har oppdatert betalingsmetoden sin.
 
-B1 sender også giveren en e-post når belastningen mislykkes, og igjen tre og syv dager senere hvis den fortsatt ikke har gått gjennom, med en lenke for å oppdatere betalingsmetoden i B1.church.
+B1 sender også giveren en e-post når belastningen mislykkes, og igjen tre og syv dager senere hvis den fortsatt ikke har gått gjennom, med en lenke for å oppdatere betalingsmetoden i B1.church. Se [Mislykkede gjentakende gaver](failed-gifts.md) for siden, e-postene og panelet **Failed events** på Batches-siden.
 
 :::info
 Hvis menigheten din satte opp Stripe før denne funksjonen fantes, åpner du **Settings** > **Giving**, klikker edit og klikker **Save** én gang. Dette oppdaterer Stripe-webhooken slik at mislykkede belastninger rapporteres til B1.
 :::
+
+## Tapte kortomtvistelser (Stripe) {#lost-card-disputes-stripe}
+
+Hvis en giver bestrider en kortgave med sin bank, og Stripe melder at menigheten **tapte** tvisten, markerer B1 gaven som **Refunded**, på samme måte som en refusjon. Den faller da ut av giveroppgaver, summer og rapporter. Tvister menigheten vinner, eller som avsluttes på en annen måte, lar gaven være som den var.
+
+:::info
+Hvis menigheten din satte opp Stripe før november 2026, åpner du **Settings** > **Giving**, klikker edit, og klikker **Save** én gang. Det oppdaterer Stripe-webhooken, slik at B1 får beskjed når en tvist lukkes.
+:::
+
+## Betalingsmetoder brukt av en gjentakende gave {#payment-methods-used-by-a-recurring-gift}
+
+Et lagret kort eller en bankkonto kan ikke slettes mens en av giverens aktive gjentakende gaver belastes til den. Hvis du prøver, vises: «This payment method is used by a recurring gift. Move the gift to another payment method, then delete this one.» Dette gjelder ansatte som administrerer en givers betalingsmetoder, like mye som medlemmer. Endre den gjentakende gaven til å bruke en annen metode først, eller avbryt den, og slett deretter den gamle metoden.
+
+Denne kontrollen fungerer for Stripe, Kingdom Funding og Paystack. For PayPal kan ikke B1 slå opp hvilken metode en gjentakende gave bruker, så slettingen fortsetter som før.
 
 ## Legge til en giving-side på B1.church-nettstedet ditt {#adding-a-donation-page-to-your-b1church-site}
 
@@ -92,7 +106,9 @@ For å finne giving-adressen din går du til **B1 Admin** og klikker på ikonet 
 
 `https://yoursubdomain.b1.church/donate`
 
-Del denne lenken på nettstedet ditt, i e-poster eller i menighetsbladet, slik at medlemmene vet hvor de kan gi på nett.
+Del denne lenken på nettstedet ditt, i e-poster eller i menighetsbladet, slik at medlemmene vet hvor de kan gi på nett. For å legge selve giving-skjemaet på et nettsted du er vert for utenfor B1, se [Bygge inn B1 på ditt eget nettsted](../website/embedding.md).
+
+Du kan også klikke **Giving Page Link** øverst i **Donations > Funds** for å kopiere denne lenken eller laste den ned som QR-kode (**Download PNG**).
 
 ### Lenker med forhåndsvalgt fond og beløp {#links-with-a-preset-fund-and-amount}
 
@@ -102,13 +118,38 @@ For å sende givere rett til et bestemt fond, gå til **Donations > Funds** og k
 
 De samme parameterne fungerer i elementet **Donate Link** i nettsidebyggeren.
 
+### Lenker som starter med en gjentakende gave {#links-that-start-on-a-recurring-gift}
+
+Både dialogene **Giving Link** og **Giving Page Link** har et avkrysningsfelt **Start as a recurring gift**. Kryss av for det, så får lenken (og QR-koden) `recurring=1`, for eksempel:
+
+`https://yoursubdomain.b1.church/donate?fundId=FUND_ID&amount=25&recurring=1`
+
+Gaveskjemaet åpnes da med **Recurring** valgt i stedet for engangsgave. Givere ser fortsatt begge valgene og kan bytte til en engangsgave før de gir. Bruk dette for en knapp «Give monthly» eller en QR-kode på et løfteskjema.
+
+:::info
+Medlemmer som allerede er innlogget, sendes fra `/donate` til sin egen side **Giving**. Fondet, beløpet og valget om gjentakende gave fra lenken følger med, og gaveskjemaet åpnes klart til å fylles ut.
+:::
+
+Hvis et fond har en **Description** (satt på siden [Funds](funds.md#fund-descriptions-on-the-giving-form)), vises den under fondet når en giver åpner fondets lenke.
+
+## Gi e-poster til givere {#donor-emails}
+
+B1 sender egne e-poster til giveren, fra menighetens navn og med **logo for lys bakgrunn** øverst, slik at du ikke trenger en egen kvitteringsprosess for nettgaver:
+
+- **Thank You For Donating** -- sendes til e-postadressen på gaven så snart en engangsgave er gjennomført eller en gjentakende gave er opprettet. Den lister hvert **Fund** og **Amount**; når giveren dekket behandlingsgebyret, legges en linje **Transaction Fee** og **Total** til. For en gjentakende gave vises også **Interval** og startdato, og det er en lenke «Modify your subscription here!» til giverens giving-side i B1.church. Anonyme givere får den også, siden de fortsatt oppgir en e-post.
+- **Your Recurring Donation Needs Attention** og **Your Recurring Donation Was Canceled** -- sendes når en gjentakende belastning mislykkes, og hvis Stripe til slutt avslutter planen. Se [Mislykkede gjentakende gaver](failed-gifts.md#what-the-donor-receives).
+
+Gaver du registrerer for hånd i en batch, sender ingen e-post; skriv ut en [kvittering](recording-donations.md#printing-a-receipt-for-one-gift) til dem hvis giveren ønsker det. For å takke givere med egne ord, bruk en **Donation · Created**-[arbeidsflyt](../serving/workflows.md#triggers) med en e-postmal.
+
 ## Gavevarsler {#donation-notifications}
 
 Stripe sender en e-postvarsling hver gang en gave mottas. For å endre e-postadressen for varslene går du til Stripe-dashbordet, klikker på profilen din øverst til høyre, velger **Profile** og oppdaterer e-postadressen din.
 
 ## Alternativer for behandlingsgebyr {#processing-fee-options}
 
-Du kan la givere frivillig dekke behandlingsgebyrene, slik at menigheten får hele gavebeløpet. Under **Settings > Giving** klikker du edit og slår på bryteren **Transaction Fee** ved siden av nøklene dine. Satsene som brukes til å beregne gebyret, finner du under **Fees & statements**: **Flat Rate** og **Transaction Fee** for kort, og for banktrekk (ACH) via Stripe en prosentsats og en **Hard limit**. De starter på betalingsleverandørens standardsatser; endre dem hvis dine forhandlede satser er annerledes, og klikk deretter **Save**.
+Givere ser alltid et avkrysningsfelt på giving-skjemaet som tilbyr å dekke behandlingsgebyret, slik at menigheten får hele beløpet: «I'll generously add ... to cover the transaction fees so you can keep 100% of my donation.» For å gjøre det *påkrevd* å dekke gebyret i stedet for valgfritt, gå til **Settings > Giving**, klikk edit, og slå på bryteren **Transaction Fee** ved siden av nøklene dine (hjelpeteksten sier «Automatically forces users to cover the transaction fees»). Skjemaet viser da «Transaction fees of ... are applied.», og gebyret legges alltid til totalbeløpet.
+
+Satsene som brukes til å beregne gebyret, finner du under **Fees & statements**: **Flat Rate [ Credit Card ]** og **Transaction Fee [ Credit Card ]** for kort, og for banktrekk (ACH) via Stripe i amerikanske dollar **Flat Rate [ ACH ]** (en prosentsats) og **Hard limit [ ACH ]**. De starter på betalingsleverandørens standardsatser; endre dem hvis dine forhandlede satser er annerledes, og klikk deretter **Save**. Hvert felt er beskrevet i [referansen for giving-innstillinger](giving-settings.md#processing-fee-rates).
 
 :::tip
 Etter oppsettet bør du gjøre en liten testgave for å bekrefte at alt fungerer før du kunngjør nettbasert giving for menigheten.
@@ -158,3 +199,4 @@ Givere fullfører betalingen i et sikkert Paystack-vindu og kan velge kort, mobi
 - Bruk [Stripe-import](stripe-import.md) for å hente nettransaksjoner inn i B1 Admin hvis de ikke synkroniseres automatisk
 - Sjekk [Gaverapporter](donation-reports.md) for å bekrefte at nettgaver vises riktig
 - Lag [gaveoversikter](giving-statements.md) som inkluderer både nettgaver og gaver som ikke er gitt på nett
+- Slå opp et hvilket som helst felt i **Settings > Giving** i [referansen for giving-innstillinger](giving-settings.md)

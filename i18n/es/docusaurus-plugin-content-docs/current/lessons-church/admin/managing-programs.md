@@ -1,6 +1,6 @@
 ---
 title: "Gestionar programas"
-description: "Crea y edita programas de currículo en Lessons.church, configura slugs y miniaturas, agrupa estudios en categorías y adjunta recursos a nivel de programa."
+description: "Crea y edita programas de currículo en el administrador de Lessons.church: imagen, estado en vivo, slug, descripciones, sección Acerca de, tráiler, categorías, archivos, estadísticas y caché."
 ---
 
 # Gestionar programas
@@ -15,49 +15,59 @@ Los programas son los contenedores de nivel superior para el currículo en Lesso
 <h4>Antes de comenzar</h4>
 
 - Tenga permisos de administrador para Lessons.church (consulte la [descripción general de Administración](./index.md))
-- Prepare un nombre de programa, descripción e imagen en miniatura
+- Prepare un nombre de programa, descripciones y una imagen en miniatura de 16:9
 
 </div>
 
 ## Crear un programa
 
-1. Navegue al área de **Admin**.
-2. Haga clic en **Agregar programa**.
-3. Complete los siguientes campos:
-   - **Nombre** -- El nombre de visualización del programa (p. ej., "Ark Kids").
-   - **Slug** -- Un identificador compatible con URLs (p. ej., "ark-kids"). Se utiliza en las direcciones web.
-   - **Descripción** -- Un breve resumen de lo que cubre el programa.
-   - **Imagen** -- Suba una imagen en miniatura que represente el programa.
-4. Guarde el programa.
+1. Abra **Admin**. La página **Administración de programas** se abre en **Programas**.
+2. Haga clic en **Agregar programa** en el encabezado de la página (o en el icono **+** en la parte superior de la columna **Programas**).
+3. Complete el formulario **Agregar programa** del panel derecho:
+   - **Imagen del programa** -- Haga clic en el cuadro de imagen, haga clic en **Subir**, elija una imagen, ajuste el recorte 16:9 y haga clic en **Actualizar**. La imagen recortada se guarda a 1280x720 al guardar el programa.
+   - **En vivo** -- **No** mantiene el programa oculto del sitio público mientras lo construye; cambie a **Sí** para publicarlo.
+   - **Nombre del programa** -- Obligatorio. El nombre que se muestra (por ejemplo, "Ark Kids").
+   - **Slug de URL** -- Un identificador compatible con URL (por ejemplo, "ark-kids"). La vista previa **URL del programa** debajo muestra la dirección resultante.
+   - **Descripción en una línea** -- El resumen breve que se muestra en los listados y en la franja de la página de inicio.
+   - **Descripción** -- La descripción completa que se muestra encima de los estudios en la página del programa. Se admite Markdown.
+   - **Sección Acerca de** -- Información sobre el proveedor. Aparece bajo **Acerca de** en la barra lateral de cada lección del programa.
+   - **URL de incrustación de video** -- Una dirección de incrustación como `https://www.youtube.com/embed/...` o `https://player.vimeo.com/video/...`. Cuando está establecida, la página del programa muestra un botón **Ver tráiler**.
+4. Haga clic en **Guardar**.
 
-Su nuevo programa aparecerá ahora en la lista de programas de administración y, una vez que tenga estudios y lecciones, en el sitio público.
+Su nuevo programa aparece en la columna **Programas** y, una vez que esté en vivo y tenga estudios y lecciones en vivo, en el sitio público.
 
 ## Editar un programa
 
-1. Haga clic en el nombre del programa en la lista de administración.
-2. Actualice cualquiera de los campos (**Nombre**, **Slug**, **Descripción** o **Imagen**).
-3. Guarde sus cambios.
+1. Haga clic en el programa en la columna **Programas**. Su formulario **Editar programa** se abre en el panel.
+2. Actualice cualquiera de los campos y haga clic en **Guardar**, o en **Cancelar** para descartar los cambios.
+3. Para eliminar el programa, haga clic en el botón **Eliminar programa** (icono de papelera) y confirme. Un programa que todavía tiene estudios o archivos no se puede eliminar; elimine esos elementos primero.
 
 ## Organizar estudios dentro de un programa
 
-Una vez que existe un programa, puede agregarle estudios. Los estudios aparecen anidados bajo el programa en la vista de administración. Haga clic en la flecha de expansión junto a un programa para ver sus estudios, o agregue uno nuevo desde ahí. Consulte [Gestionar estudios](./managing-studies.md) para más detalles.
+Con un programa seleccionado, la columna central muestra sus estudios como tarjetas con su número de lecciones. Haga clic en **Agregar estudio** para crear uno, o haga clic en una tarjeta para expandir sus lecciones y editarla. Consulte [Gestionar estudios](./managing-studies.md) para más detalles.
 
 ## Categorías de estudios
 
-Si su programa tiene muchos estudios, puede organizarlos en **categorías**. Las categorías agrupan estudios por tema, rango de edad o cualquier otro criterio que elija. Esto facilita a los usuarios explorar un programa extenso.
+Si su programa tiene muchos estudios, agrúpelos en **categorías** que aparecen como pestañas en la página pública del programa. Haga clic en **Editar categorías** en el encabezado de **Editar programa** para abrir la página de categorías. Consulte [Categorías de estudios](./study-categories.md).
 
-## Subir recursos a nivel de programa
+## Archivos a nivel de programa
 
-Puede adjuntar archivos descargables a un programa. Estos son recursos que aplican al programa en su totalidad en lugar de a un estudio o lección específica, por ejemplo, un documento de alcance y secuencia o un manual para voluntarios.
+Haga clic en la pestaña **Archivos** en el panel del programa para adjuntar paquetes, recursos y videos externos que aplican a todo el programa, por ejemplo, un documento de alcance y secuencia, un manual para voluntarios o un video de cuenta regresiva que se reproduce en cada lección. Cualquier sede del programa puede usarlos. Consulte [Gestionar archivos y medios](./managing-files.md).
 
-1. Abra el programa en la vista de administración.
-2. Navegue a la sección de **Recursos**.
-3. Suba sus archivos.
+## Estadísticas
+
+Haga clic en el icono **Ver estadísticas** junto a **Agregar estudio** para abrir las estadísticas de descargas del programa. Consulte [Estadísticas](./statistics.md).
 
 ## Limpiar la caché
 
-Después de hacer cambios en un programa, es posible que necesite limpiar la caché para que las actualizaciones aparezcan en el sitio público. Use la opción **Limpiar caché** en el área de administración para actualizar el contenido.
+Las páginas públicas se guardan en caché durante hasta una hora. Guardar un programa limpia la caché automáticamente; si un cambio todavía no aparece, haga clic en **Limpiar caché** en el encabezado de la página. Un mensaje confirma **Caché limpiada**.
 
 :::tip
-Elija un nombre de programa descriptivo y escriba una descripción clara. Esto es lo primero que las iglesias ven al explorar la biblioteca de currículo, así que un buen resumen les ayuda a decidir si el programa es adecuado para sus necesidades.
+Elija un nombre de programa descriptivo y escriba una descripción en una línea clara. Esto es lo primero que las iglesias ven al explorar la biblioteca de currículo, así que un buen resumen les ayuda a decidir si el programa es adecuado para sus necesidades.
 :::
+
+## Artículos relacionados
+
+- [Categorías de estudios](./study-categories.md) -- Agrupe los estudios en pestañas
+- [Gestionar estudios](./managing-studies.md) -- Agregue estudios al programa
+- [Gestionar archivos y medios](./managing-files.md) -- Archivos a nivel de programa

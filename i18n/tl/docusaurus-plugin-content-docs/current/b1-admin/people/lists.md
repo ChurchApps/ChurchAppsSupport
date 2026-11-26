@@ -28,7 +28,7 @@ Hinahayaan ka ng **Saved Lists** na itago ang isang search query sa ilalim ng pa
 5. Opsyonal na maglagay ng **Category** para pagpangkatin ang mga kaugnay na listahan (halimbawa, "Outreach" o "Membership").
 6. Sa ilalim ng **Who can see this list**, piliin ang **All staff** o **Only me**.
 7. Sa ilalim ng **Match**, piliin ang **All filters** (dapat tumugma ang tao sa bawat filter) o **Any filter** (mga taong tumutugma sa kahit isang filter).
-8. Sa ilalim ng **Include household**, piliin ang **Matches only**, **Children of matches** (idinadagdag din ang mga anak sa household ng bawat tumutugmang tao), o **Entire household** (idinadagdag ang lahat sa household ng bawat tumutugmang tao).
+8. Sa ilalim ng **Include household**, piliin ang **Matches only**, **Children of matches** (idinadagdag din ang mga anak sa household ng bawat tumutugmang tao), o **Entire household** (idinadagdag ang lahat sa household ng bawat tumutugmang tao), o **Adults of matches** (pinapalitan ang bawat tumutugma ng Head at Spouse ng kanilang household, kapaki-pakinabang para maabot ang mga magulang ng listahan ng mga bata).
 9. Opsyonal na lagyan ng check ang **Refresh nightly** (tingnan ang [Nightly Refresh](#nightly-refresh) sa ibaba). Kapag naka-check ito, puwede mo ring lagyan ng check ang **Email me when membership changes**.
 10. I-click ang **Save**.
 
@@ -55,18 +55,31 @@ Ang mga staff na may manage permission ay maaaring magpalit ng pangalan o magbur
 - I-click ang icon na **List Settings** (gear) para palitan ang pangalan nito o baguhin ang category at pagbabahagi. Ang mga listahang na-save gamit ang mga opsyong ito ay puwede ring baguhin ang **Include household**, **Refresh nightly**, at **Email me when membership changes** dito. Hindi na mababago ang setting na **Match** pagkatapos i-save ang listahan.
 - I-click ang icon na **Delete** (trash) para burahin ito (kukumpirmahin ka muna).
 
+### Pagkopya ng Listahan
+
+Para gumawa ng bagong listahan mula sa umiiral na, i-load ang listahan, i-click ang icon na **List Settings** (gear), at i-click ang **Duplicate**. Magse-save ang B1 ng kopyang pinangalanang "*List name* (copy)" na may parehong filter at opsyon, at bubuksan ito. Gamitin ang gear icon sa kopya para palitan ang pangalan nito.
+
 ## Nightly Refresh {#nightly-refresh}
 
-Sariwang tumatakbo ang search tuwing ilo-load ang isang listahan, naka-check man o hindi ang **Refresh nightly**. Ipinapatakbo rin ng **Refresh nightly** muli ng B1 ang listahan tuwing gabi at sinusubaybayan kung sino ang sumali o umalis dito. Kapag na-check mo ang **Email me when membership changes**, magpapadala ang B1 sa iyo (ang nag-save ng listahan) ng email pagkatapos ng nightly refresh na nagdagdag o nag-alis ng sinuman, kasama ang bilang ng mga taong nadagdag at naalis. Ipinapadala rin ng nightly refresh ang mga pagbabago sa membership ng listahan sa iyong [mga integration](../integrations/index.md), gaya ng mga tag ng Mailchimp.
+Sariwang tumatakbo ang search tuwing ilo-load ang isang listahan, naka-check man o hindi ang **Refresh nightly**. Ipinapatakbo rin ng **Refresh nightly** muli ng B1 ang listahan tuwing gabi at sinusubaybayan kung sino ang sumali o umalis dito. Kapag na-check mo ang **Email me when membership changes**, magpapadala ang B1 sa iyo (ang nag-save ng listahan) ng email pagkatapos ng nightly refresh na nagdagdag o nag-alis ng sinuman. Nakalista sa email ang mga pangalan ng mga taong nadagdag at naalis (hanggang 100 sa bawat isa, saka ang bilang ng natitira). Ipinapadala rin ng nightly refresh ang mga pagbabago sa membership ng listahan sa iyong [mga integration](../integrations/index.md), gaya ng mga tag ng Mailchimp.
 
 ## Mga Gamit {#use-cases}
 
 | Sitwasyon | Paano buuin ang listahan |
 |---|---|
-| Lahat ng bisita | Advanced search: Membership Status = Visitor |
+| Lahat ng bisita | Advanced search: Membership Status **is any of** Visitor |
+| Lahat maliban sa mga bisita | Advanced search: Membership Status **is none of** Visitor |
+| Mga may kaarawan ngayong buwan | Advanced search: Birth Month = **This month** (sumusunod ang listahan sa kalendaryo) |
+| Mga magulang ng mga batang nasa isang klase | Advanced search: Group Member = [ang klase], pagkatapos Include household = **Adults of matches** |
+| Lahat sa iyong home group | Advanced search: Group Category = [kategorya ng iyong home group] |
+| Mga attendee na hindi pa nagbigay ngayong taon | Advanced search: Membership Status, at Member Donations **has not donated (in general)** mula Enero 1 hanggang ngayon |
 | Mga miyembrong nasa partikular na campus | Advanced search: Campus = [iyong campus] |
 | Mga volunteer na expired na ang background check | Advanced search: [Custom Field](../settings/custom-fields.md) "Background check expires" ay bago ang araw na ito |
 | Mga resulta mula sa tanong sa AI | Magtanong sa AI Search, pagkatapos i-save |
+
+:::info
+Ang filter na **Group Category** ay sine-save bilang mga grupong nasa kategoryang iyon noong i-save mo ang listahan. Ang mga listahang gumagamit ng **Any filter**, ng opsyon sa **Include household** maliban sa **Matches only**, o ng **Refresh nightly** ay hindi makakasama ng mga grupong idinagdag sa kategorya sa ibang pagkakataon. Para isama ang mga bagong grupo, patakbuhin muli ang search at i-save ito bilang bagong listahan.
+:::
 
 ## Mga Kaugnay na Artikulo {#related-articles}
 

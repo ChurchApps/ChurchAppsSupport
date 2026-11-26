@@ -74,6 +74,7 @@ Folgen Sie der Anleitung [Seiteneditor](../website/page-editor.md), um:
 
 1. ein Element **Kalender** zu einer Seite Ihrer B1-Website hinzuzufügen, um den kuratierten Kalender anzuzeigen
 2. ein Element **Gruppenübersicht** (oder **Gruppenliste**) hinzuzufügen, damit Besucher verfügbare Gruppen durchsuchen und erfahren können, wie man beitritt
+3. auf der Seite **Gruppen** (oder auf der Seite einer einzelnen Gruppe) auf **Teilen** zu klicken, um einen Link und einen QR-Code zu erhalten, die auf Ihre öffentliche Gruppenseite (bzw. auf die Seite dieser Gruppe) führen. So können Sie Ihre Gruppen im Gemeindebrief oder auf einer Folie bewerben. Siehe [Einen Gruppenlink teilen](../groups/creating-groups.md#sharing-a-group-link)
 
 ## Schritt 6: Erlebnis für Mitglieder {#step-6-member-experience}
 
@@ -81,7 +82,8 @@ Mitglieder können Gruppen von ihrem Telefon oder Computer aus entdecken, beitre
 
 1. Mitglieder durchsuchen und treten Gruppen auf [B1.church](../../b1-church/groups/browsing-groups.md) bei
 2. Gruppenmitglieder können Details und Kalender einsehen und in [Unterhaltungen](../../b1-church/groups/conversations.md) Beiträge verfassen
-3. Alle Gruppenfunktionen sind auch in der [B1-App](../../b1-church/groups/index.md) verfügbar
+3. Gruppenleitende können [Beitrittsanfragen](../../b1-church/groups/join-requests.md#approving-requests-as-a-leader) direkt auf der Seite der Gruppe bestätigen oder ablehnen
+4. Alle Gruppenfunktionen sind auch in der [B1-App](../../b1-church/groups/index.md) verfügbar
 
 :::info
 Mitglieder sehen ihre Gruppen, kommende Veranstaltungen und Gruppenunterhaltungen sowohl im Web als auch in der mobilen App – alles bleibt synchron.

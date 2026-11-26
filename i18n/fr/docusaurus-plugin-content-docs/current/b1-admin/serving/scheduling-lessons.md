@@ -28,7 +28,7 @@ B1 Admin s'intègre directement à [Lessons.church](https://lessons.church) afin
 Vous voulez voir toute la configuration du début à la fin ? Notre **<a href="/guides/freeplay-b1admin" target="_blank">guide pas à pas</a>** couvre la liaison des fournisseurs, la planification d'une leçon et la connexion de FreePlay au téléviseur de votre classe, avec de courtes vidéos et des étapes écrites que vous pouvez cocher au fur et à mesure.
 :::
 
-## Étape 1 — Relier votre compte Lessons.church {#step-1--link-your-lessonschurch-account}
+## Étape 1 — Relier votre compte Lessons.church {#link-your-lessonschurch-account}
 
 Cette configuration se fait une seule fois par ministère. Vous devez connecter votre compte Lessons.church avant de pouvoir parcourir et planifier du contenu.
 
@@ -45,7 +45,15 @@ Cette configuration se fait une seule fois par ministère. Vous devez connecter 
 La section Fournisseurs de contenu est propre à chaque ministère. Si vous gérez plusieurs ministères (par exemple, Enfants et Jeunes), vous devrez relier Lessons.church pour chacun d'eux séparément.
 :::
 
-Lessons.church n'est pas la seule option. La même liste **Relier un nouveau fournisseur** propose aussi d'autres sources de programmes et de fichiers, notamment SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive et OneDrive. Reliez-les de la même façon : ils apparaissent comme des fournisseurs auxquels vous pouvez passer lors de la sélection d'une leçon.
+Lessons.church n'est pas la seule option. La même liste **Relier un nouveau fournisseur** propose aussi d'autres sources de programmes et de fichiers, notamment SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive et OneDrive. Reliez-les de la même façon : ils apparaissent comme des fournisseurs auxquels vous pouvez passer lors de la sélection d'une leçon. Les fournisseurs qui exigent un compte utilisent l'une de deux méthodes : un code d'appareil à saisir sur le site du fournisseur (comme pour Lessons.church ci-dessus), ou une fenêtre de connexion pop-up (autorisez les pop-ups pour B1 Admin si la boîte de dialogue affiche *"Failed to open popup. Please allow popups for this site."*). Un fournisseur qui ne demande pas de compte est relié dès que vous le choisissez.
+
+### Gérer les fournisseurs reliés {#managing-linked-providers}
+
+Chaque fournisseur relié figure dans la carte **Fournisseurs de contenu** avec son logo, la mention **Relié** et, pour les comptes qui expirent, une date **Expire le :**. Lorsqu'une connexion a expiré, la ligne affiche plutôt **Jeton expiré - veuillez le relier à nouveau**, et les leçons de ce fournisseur cessent de se charger jusqu'à ce que vous corrigiez la situation.
+
+- Cliquez sur l'icône **Actualiser** pour vous reconnecter au fournisseur sans le délier. Utilisez-la lorsque vous voyez **Jeton expiré** ou lorsque le contenu du fournisseur n'apparaît plus.
+- Cliquez sur **Délier** pour déconnecter le fournisseur de ce ministère. Les plans qui contiennent déjà ses leçons conservent leur ordre de service, mais les nouvelles leçons ne peuvent plus être parcourues tant qu'il n'est pas relié à nouveau.
+- **Relier un nouveau fournisseur** ne propose que les fournisseurs qui ne sont pas encore reliés.
 
 ## Étape 2 — Planifier une leçon {#step-2--schedule-a-lesson}
 
@@ -169,3 +177,5 @@ N'hésitez pas à copier et à envoyer directement le message ci-dessous à votr
 - [Personnaliser les leçons](/docs/lessons-church/customization/customizing-lessons)
 - [FreePlay -- Jouer des leçons sur le téléviseur d'une classe](/docs/freeplay/content-providers/playing-content)
 - [Guide de planification de Lessons.church](/docs/lessons-church/classrooms/scheduling-lessons)
+- [Enseigner depuis l'application B1](/docs/lessons-church/presenting/b1-teacher-view)
+- [Pages de classe, flux et groupes B1](/docs/lessons-church/classrooms/sharing-and-feeds)

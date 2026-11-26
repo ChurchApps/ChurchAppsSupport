@@ -59,7 +59,7 @@ Cada elemento de la lista de reproducción debe incluir:
 |-------|----------|-------------|
 | `title` | Sí | Título para mostrar del elemento multimedia |
 | `mediaType` | Sí | `video` o `image` |
-| `url` | Sí | Enlace de descarga directa al archivo (consulta [Formatos multimedia](#formatos-multimedia) más abajo) |
+| `url` | Sí | Enlace de descarga directa al archivo (consulta [Formatos multimedia](#media-formats) más abajo) |
 | `thumbnail` | Recomendado | Imagen en miniatura del elemento |
 | `duration` | Recomendado | Duración en segundos (para videos) |
 

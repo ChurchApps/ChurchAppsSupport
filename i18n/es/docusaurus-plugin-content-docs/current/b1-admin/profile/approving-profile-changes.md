@@ -15,7 +15,7 @@ Cuando su iglesia requiere la aprobación de un administrador para las actualiza
 <h4>Antes de comenzar</h4>
 
 - Debe ser miembro del grupo designado como **Directory Approval Group** en **Mobile &rarr; Member portal**
-- Si no se ha configurado ningún grupo de aprobación, los cambios de perfil se aplican de inmediato sin revisión
+- Si no se ha configurado ningún grupo de aprobación, los cambios de perfil se aplican de inmediato sin revisión, y los padres no pueden enviar cambios para sus hijos desde la aplicación
 
 </div>
 
@@ -35,14 +35,32 @@ Cuando un miembro envía un cambio de perfil, aparece como una tarea asignada a 
 
 ## Cómo revisar y aprobar una solicitud {#reviewing-and-approving-a-request}
 
-1. Haga clic en la tarea **Profile Update** para abrirla.
-2. En **Requested Changes**, verá cada campo que el miembro quiere actualizar junto con el nuevo valor que envió.
+1. Haga clic en la tarea de cambios de perfil para abrirla. Se titula *Profile changes for* seguido del nombre de la persona.
+2. En **Requested Changes**, verá cada campo que el miembro quiere actualizar junto con el nuevo valor que envió. Si la solicitud la envió alguien distinto de la persona cuyo perfil se cambia, una línea sobre la lista dice **Submitted by** *requester* **for** *person* (por ejemplo, "Submitted by Jane Smith for Emma Smith").
 3. Revise los cambios.
 4. Haga clic en **Apply** para aprobar y guardar los cambios en su perfil.
 
-Una solicitud para agregar a un familiar muestra en una sola línea el título, nombre, rol en el hogar y teléfono móvil de la nueva persona (por ejemplo, *Mr John Smith · Child · 555-0100*). Al aplicarla, se crea a esa persona en el hogar del miembro con esos datos.
+Una solicitud para agregar a un familiar muestra en una sola línea el título, nombre, rol en el hogar y teléfono móvil de la nueva persona (por ejemplo, *Mr John Smith · Child · 555-0100*), junto con el correo electrónico y la foto que aportó el miembro, si los hay. Al aplicarla, se crea a esa persona en el hogar del miembro con esos datos, incluidos el correo electrónico y la foto.
+
+Una solicitud puede incluir el nombre, la foto, la fecha de nacimiento, la fecha de aniversario, el correo electrónico, la dirección y el teléfono particular, móvil o del trabajo de la persona. Algunos cambios se ven diferentes en la lista:
+
+- **New photo** muestra la imagen subida. Al aplicarla, reemplaza la foto de la persona.
+- **Remove photo** aparece cuando el miembro tocó **Remove photo** en la app. Al aplicarla, se quita su foto, así que su registro muestra la imagen predeterminada.
+- **Anniversary** muestra la nueva fecha de aniversario. Al aplicarla, se guarda la fecha en el registro de la persona.
 
 La tarea se cierra automáticamente una vez aplicados los cambios.
+
+## Solicitudes de un padre para un hijo {#requests-for-a-child}
+
+Un padre puede pedir cambios en el perfil de su hijo desde la app de B1 (consulte [Edición del perfil de un hijo](../../b1-church/getting-started/editing-your-profile.md#editing-a-childs-profile)). Estas solicitudes siempre llegan a su grupo de aprobación del directorio para revisión; nunca se guardan directamente. El título de la tarea dice *Profile changes for* seguido del nombre del hijo *(submitted by* el nombre del padre*)*, y el panel **Requested Changes** muestra **Submitted by** *padre* **for** *hijo*. Al aplicar la solicitud, se actualiza el registro del hijo.
+
+B1 solo acepta estas solicitudes cuando:
+
+- quien la envía es el **Jefe de hogar** o **Cónyuge** de su hogar (y no se sabe que sea menor de 18 años),
+- la persona cuyo perfil cambia está en el mismo hogar con el rol **Niño** (y no se sabe que tenga 18 años o más), y
+- su iglesia tiene configurado un Directory Approval Group.
+
+Los padres pueden cambiar de esta forma la foto, el nombre y los datos de contacto de un hijo, pero no pueden añadir familiares desde el perfil de un hijo. Para que un padre pueda editar el perfil de un hijo, asegúrese de que los roles en el hogar estén bien configurados en el [panel del hogar](../people/adding-people.md#managing-households).
 
 ## Configurar el grupo de aprobación {#setting-up-the-approval-group}
 

@@ -1,13 +1,13 @@
 ---
 title: "Mga Gabay para sa Boluntaryo"
-description: "Mag-set up ng role-specific na gabay sa Lessons.church para bawat volunteer ay makita lang ang sarili nilang hakbang, at i-print o ibahagi bago ang klase."
+description: "Hanapin ang instruksiyon ng bawat tungkulin ng boluntaryo sa loob ng aralin sa Lessons.church, at i-print ang aralin sa format na Color Coded, Script, o Lessons.church para sa iyong team."
 ---
 
 # Mga Gabay para sa Boluntaryo
 
 <div class="article-intro">
 
-Ang bawat aralin sa Lessons.church ay may kasamang mga gabay na inangkop sa mga partikular na tungkulin ng boluntaryo. Sa halip na ibigay sa bawat boluntaryo ang buong lesson plan, maaari mo silang ituro sa isang gabay na nagpapakita lamang ng mga instruksiyon na nauugnay sa kanilang tungkulin, na nagpapanatiling simple at nakatuon.
+Ang bawat seksyon ng aralin ay isinulat bilang sunud-sunod na mga aksyong Say, Do, Note, at Play, na nakaayos sa likod ng eksena ayon sa tungkulin ng boluntaryo. Ipinapaliwanag ng gabay na ito kung paano gumagana ang layout na iyon, kung paano mag-print ng aralin para sa mga boluntaryong mas gusto ang papel, at kung paano ipadala ang tamang aralin sa tamang mga tao.
 
 </div>
 
@@ -26,39 +26,38 @@ Ang mga aralin ay nahahati sa mga **seksyon** (halimbawa, "Welcome", "Bible Stor
 - **Say** -- Naka-script na teksto para basahin o i-paraphrase ng boluntaryo.
 - **Do** -- Isang pisikal na aksyon o aktibidad na gagawin.
 - **Note** -- Background na impormasyon o mga paalala para sa boluntaryo (hindi sinasabi nang malakas).
-- **Play** -- Isang video o audio clip na ipe-play para sa klase.
+- **Play** -- Isang video o slide na ipapakita sa klase.
 
-Kapag binuksan ng isang boluntaryo ang kanilang gabay, nakikita nila ang bawat seksyon nang sunud-sunod na may mga aksyon lamang na itinalaga sa kanilang tungkulin. Nagpapanatili ito ng mga bagay na simple at nakatuon.
+Itinatalaga ng curriculum provider ang bawat aksyon sa isang tungkulin (halimbawa, "Leader" o "Small Group Leader"), at pinananatiling magkakasama ang mga aksyon ng isang tungkulin sa loob ng seksyon. Ipinapakita ng lesson page, ng B1 app, at ng mga format ng print ang mga aksyon sa pagkakasunod na iyon pero hindi nila iniimprenta ang mga pangalan ng tungkulin, kaya parang iisang tuloy-tuloy na gabay ang buong venue. Ang listahan ng **Sections** sa sidebar ay tumatalon sa pagitan ng mga seksyon. Makikita ng mga coordinator kung aling tungkulin ang may hawak ng bawat aksyon sa pahinang **Customize Lesson**, na naglilista ng mga seksyon, tungkulin, at aksyon bilang isang tree.
 
-## Pagtingin ng Gabay para sa Boluntaryo
+## Pag-print ng Aralin {#printing-a-lesson}
 
-1. Buksan ang aralin na gusto mong ihanda.
-2. Hanapin ang listahan ng mga **tungkulin** na nauugnay sa venue ng aralin.
-3. Mag-click sa pangalan ng tungkulin upang buksan ang gabay para sa tungkulin na iyon.
+1. Buksan ang aralin at piliin ang **Venue** para sa kuwarto.
+2. I-click ang icon na **Print** sa sidebar. Bubukas ang dialog na **Print Preview**.
+3. Pumili ng tab na **Format**:
+   - **Color Coded** (ang default) -- Ang bawat seksyon ay naglilista ng mga aksyon nito na pinagpangkat ayon sa uri, may label na SAY, DO, NOTE, o PLAY sa tabi ng bawat pangkat. Iniimprenta sa itaas ang larawan ng aralin, mga pangalan ng pag-aaral at aralin, venue, at paglalarawan.
+   - **Script** -- Isang compact na script na may nakasentro na header ng aralin at mga aksyon ng bawat seksyon sa pagkakasunod-sunod, may istilo ayon sa uri.
+   - **Lessons.church** -- Ang mga section card gaya ng lumalabas sa website.
+4. I-click ang **Print** para ipadala sa iyong printer o i-save bilang PDF, pagkatapos **Close**.
 
-Ang gabay ay nagpapakita ng bawat seksyon bilang hakbang-hakbang na walkthrough. Maaaring i-scroll ito ng mga boluntaryo sa isang telepono, tablet, o computer habang nasa klase.
+Maaari ring mag-print ng naka-iskedyul na aralin ang mga coordinator mula sa portal: buksan ang schedule entry at i-click ang **Preview / Print**, na magbubukas sa aralin sa Open Lesson Format Builder na may parehong button na **Print Preview**.
 
-## Pag-print ng mga Gabay
+## Pagbabahagi ng mga Aralin sa mga Boluntaryo
 
-Kung mas gusto ng iyong mga boluntaryo ang papel na kopya, maaari mong i-print ang anumang gabay nang direkta mula sa browser.
-
-1. Buksan ang gabay para sa nais na tungkulin.
-2. Gamitin ang function na **Print** ng iyong browser (**Ctrl+P** o **Cmd+P**).
-3. I-print ang pahina o i-save ito bilang PDF upang ibahagi mamaya.
-
-:::tip
-Ibahagi ang mga link ng gabay sa iyong mga boluntaryo nang maaga upang masuri nila ang kanilang mga instruksiyon bago ang klase. Ang mabilisang pagbasa sa loob ng linggo ay nakakatulong na mas handa ang lahat tuwing umaga ng Linggo.
-:::
+- **I-link ang aralin** -- Kopyahin ang address ng lesson page at ipadala ito. Hindi kailangan ng account ng mga boluntaryo para mabuksan ito.
+- **Ibahagi ang upcoming-lessons page** -- Bawat klase ay may public page na naglilista ng susunod nitong apat na naka-iskedyul na aralin. Tingnan ang [Mga Page, Feed, at B1 Group ng Klase](../classrooms/sharing-and-feeds.md).
+- **Gamitin ang B1 app** -- I-link ang klase sa isang volunteer team, at mabubuksan ng mga miyembro ng team ang kasalukuyang aralin mula sa tab na **Lessons**. Tingnan ang [Pagtuturo mula sa B1 App](./b1-teacher-view.md).
 
 ## Maraming Tungkulin
 
-Ang ilang aralin ay may ilang tungkulin -- halimbawa, isang lead teacher, isang small-group leader, at isang tech volunteer. Ang bawat tungkulin ay may sariling gabay, kaya maaari kang magkaroon ng kasing daming espesyalisadong gabay na kinakailangan ng aralin.
+Ang ilang aralin ay may ilang tungkulin -- halimbawa, isang lead teacher, isang small-group leader, at isang tech volunteer. Dahil pinagsama-sama ang kanilang mga aksyon, maaaring i-highlight nang isang beses sa bawat tao ang nakaprint na kopya. Para makita kung aling mga aksyon ang kabilang sa aling tungkulin, buksan ang pahinang **Customize** ng aralin mula sa iskedyul ng klase.
 
 :::info
-Kung ang isang tungkulin ay hindi naaangkop sa iyong silid-aralan, maaari mo itong itago gamit ang mga feature ng [pag-customize](../customization/customizing-lessons.md) upang ang iyong mga boluntaryo ay nakikita lang ang mga tungkulin na mahalaga.
+Kung ang isang tungkulin ay hindi naaangkop sa iyong silid-aralan, maaari mo itong alisin gamit ang mga feature ng [pag-customize](../customization/customizing-lessons.md) para mawala sa aralin sa B1 app ang mga aksyon nito.
 :::
 
 ## Mga Kaugnay na Artikulo
 
-- [Presenter Mode](./presenter-mode.md) -- Ipakita ang aralin sa isang screen habang sinusundan ng mga boluntaryo ang kanilang mga gabay
+- [Presenter Mode](./presenter-mode.md) -- Ipakita ang media ng aralin sa isang screen habang sinusundan ng mga boluntaryo ang kanilang mga gabay
 - [Mga Download at Materyal](./downloads.md) -- Mag-print ng mga activity sheet at handout para sa iyong klase
+- [Open Lesson Format Tools](../admin/open-lesson-tools.md) -- Ang builder na bumubukas mula sa Preview / Print

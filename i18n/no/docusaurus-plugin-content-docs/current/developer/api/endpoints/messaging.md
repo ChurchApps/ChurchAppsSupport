@@ -287,10 +287,11 @@ Administrerer leverandører for SMS, gruppetekstmeldinger og sporing av levering
 | GET | `/inboundUrl` | JWT | `texting.send` eller `settings.edit` | `{ url }` -- menighetens webhook-URL for innkommende meldinger (STOP), som limes inn hos leverandøren |
 | POST | `/inbound/:churchId/:token` | Offentlig | — | Webhook for innkommende meldinger fra leverandøren. `token` er en HMAC av menighets-id-en. Et svar som er nøyaktig et stoppord (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) markerer alle matchende personer som `optedOut` og slår av deres `allowSms`. Returnerer `{ optedOut: <count> }`. Andre svar returnerer `{ optedOut: 0 }` |
 | GET | `/preview/:groupId` | JWT | — | Forhåndsviser mottakere for en gruppetekst (antall berettigede, avmeldte og uten telefon) |
+| POST | `/preview` | JWT | `texting.send` | Forhåndsviser mottakere for en liste med personer. Body: `{ personIds }`. Returnerer `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. Brukes av masse-handlingen **Tekst** på siden Personer |
 | GET | `/sent` | JWT | — | Laster alle sendte tekstmeldinger for menigheten |
 | GET | `/sent/:id/details` | JWT | — | Laster en sendt tekstmelding med leveringslogg per mottaker |
 | POST | `/providers` | JWT | — | Lagrer leverandører for tekstmeldinger (batch). Krypterer API-påloggingsdetaljer |
-| POST | `/send` | JWT | — | Sender en SMS til alle berettigede medlemmer i en gruppe. Body: `{ groupId, message }`. Flettefelt (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) løses per mottaker |
+| POST | `/send` | JWT | `texting.send` | Sender en SMS til alle berettigede medlemmer i en gruppe, eller til en liste med personer. Body: `{ groupId, message }` eller `{ personIds, message }`. Personer uten mobiltelefon eller som har reservert seg, hoppes over. Flettefelt (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) løses for hver mottaker |
 | POST | `/sendPerson` | JWT | — | Sender en SMS til én person. Body: `{ personId, phoneNumber, message }`. Flettefelt løses, og det løste teksten er det som logges |
 | DELETE | `/providers/:id` | JWT | — | Sletter en leverandør for tekstmeldinger |
 
@@ -330,8 +331,9 @@ Administrerer gjenbrukbare e-postmaler og sending av malbaserte e-poster til gru
 | GET | `/sendStatus` | JWT | `groupMembers.edit` eller `tasks.admin` | Menighetens status for gruppe-e-post: `{ approved, paused, remaining, requested }`. Dialogen Send e-post i B1Admin og handlingen **Send e-post** i arbeidsflyter bruker den for å varsle når e-post ikke kommer til å gå ut |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Ber støtte om å godkjenne menigheten for gruppe-e-post (høyst én gang per menighet per uke) |
 | GET | `/preview/:groupId` | JWT | — | Forhåndsviser e-postlevering for en gruppe (antall berettigede mottakere, medlemmer uten e-post) |
+| POST | `/preview` | JWT | `groupMembers.edit` | Forhåndsviser e-postlevering for en liste med personer. Body: `{ personIds }`. Returnerer `{ totalMembers, eligibleCount, noEmailCount }`. Brukes av masse-handlingen **E-post** på siden Personer |
 | POST | `/` | JWT | — | Oppretter eller oppdaterer e-postmaler (batch) |
-| POST | `/send` | JWT | — | Sender en malbasert e-post til alle medlemmene i en gruppe. Body: `{ groupId, subject, htmlContent }` |
+| POST | `/send` | JWT | `groupMembers.edit` | Sender en malbasert e-post til alle medlemmene i en gruppe, eller til en liste med personer. Body: `{ groupId, subject, htmlContent }` eller `{ personIds, subject, htmlContent }`. Med `sendCopy: true` og minst én vellykket sending får avsenderen også en kopi (flettefelt fylles med avsenderens opplysninger, og telles mot menighetens døgngrense); svaret inneholder da `copySent` |
 | DELETE | `/:id` | JWT | — | Sletter en e-postmal |
 
 ### Eksempel: sende e-post til en gruppe {#example-send-email-to-group}

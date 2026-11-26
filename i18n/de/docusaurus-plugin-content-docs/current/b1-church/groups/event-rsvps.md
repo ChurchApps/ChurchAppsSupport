@@ -26,7 +26,7 @@ Gruppenveranstaltungen können RSVPs sammeln, damit Leiter wissen, wer kommt. Au
 3. Tippe auf deine Antwort. Deine Wahl wird hervorgehoben, und jede Schaltfläche zeigt live, wie viele Personen diese Antwort gegeben haben.
 4. Tippe erneut auf deine hervorgehobene Antwort, um sie zu entfernen, oder tippe auf eine andere Schaltfläche, um deine Antwort zu ändern.
 
-Deine RSVP gilt für diesen konkreten Termin -- bei einem wöchentlichen Treffen antwortest du für jede Woche separat. Sobald eine Veranstaltung vorbei ist, verschwinden ihre Schaltflächen; deine Antwort wird weiterhin als Abzeichen neben der Veranstaltung angezeigt.
+Deine RSVP gilt für diesen konkreten Termin -- bei einem wöchentlichen Treffen antwortest du für jede Woche separat. Deine aktuelle Antwort wird außerdem als Abzeichen neben der Veranstaltung angezeigt, und die Karte **Nächste Veranstaltung** zeigt an, wie viele kommen („5 kommen“). Sobald eine Veranstaltung vorbei ist, verschwinden ihre Schaltflächen; das Abzeichen bleibt. Eine Schaltfläche ohne bisherige Antworten zeigt keine Zahl.
 
 ## Für Gruppenleiter {#for-group-leaders}
 

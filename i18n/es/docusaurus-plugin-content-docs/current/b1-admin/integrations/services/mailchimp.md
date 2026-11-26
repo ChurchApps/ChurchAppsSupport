@@ -44,7 +44,7 @@ La sincronización es **unidireccional** (B1 → Mailchimp) y solo modifica los 
 4. Los eventos relevantes vienen preseleccionados; desmarque los que no quiera (por ejemplo, deje activados los eventos de personas pero omita las etiquetas de grupo).
 5. Guarde. B1 verifica la clave y la audiencia con Mailchimp antes de aceptarlas: un error de escritura falla de inmediato y le indica el motivo.
 
-En cualquier momento puede volver a abrir el webhook y hacer clic en **Send Test Event** para verificar de nuevo la conexión (en Mailchimp, esto comprueba su clave y su audiencia en lugar de enviar un suscriptor de muestra). Cada intento de sincronización queda registrado en el historial de entregas del webhook, con la respuesta real de Mailchimp, y las entregas fallidas se reintentan automáticamente con retroceso durante unos cinco días.
+En cualquier momento puede volver a abrir el webhook y hacer clic en **Send Test Event** para verificar de nuevo la conexión (en Mailchimp, esto comprueba su clave y su audiencia en lugar de enviar un suscriptor de muestra). Cada intento de sincronización queda registrado en el historial de entregas del webhook, con la respuesta real de Mailchimp, y las entregas fallidas se reintentan automáticamente con retroceso durante unos once días.
 
 ## Importación inicial {#initial-import}
 
@@ -64,9 +64,9 @@ Hacer la carga inicial con el importador de Mailchimp le permite mantener el con
 - **Los nombres de las etiquetas son los nombres de grupo o lista.** Si renombra un grupo o una lista, empezarán a etiquetarse con el nombre nuevo; la etiqueta anterior permanece en los suscriptores existentes hasta que la elimine en Mailchimp.
 - **Los límites de contactos de Mailchimp siguen aplicando**: una sincronización que lleve una audiencia del plan gratuito por encima de su límite registrará errores `Member limit reached` en el historial de entregas.
 
-## Otras recetas (Zapier / Make) {#other-recipes-zapier--make}
+## Otras recetas (Zapier) {#other-recipes-zapier}
 
-Cualquier cosa más allá de la sincronización de audiencias (etiquetar a los donantes con `donation.created`, la dirección inversa de Mailchimp → B1, o sincronizar con una plataforma de correo distinta, como Constant Contact o Brevo) sigue disponible a través de [Zapier](../zapier.md) o [Make](../make.md), que se activan con los mismos eventos de webhook:
+Cualquier cosa más allá de la sincronización de audiencias (etiquetar a los donantes con `donation.created`, la dirección inversa de Mailchimp → B1, o sincronizar con una plataforma de correo distinta, como Constant Contact o Brevo) sigue disponible a través de [Zapier](../zapier.md), que se activa con los mismos eventos de webhook:
 
 - **Etiquetar donantes:** B1 *New Donation* → B1 *Find Person* → Mailchimp *Add Subscriber to Tag* (`Gave-2026`)
 - **Bidireccional:** Mailchimp *New Subscriber* → B1 *Create Person*

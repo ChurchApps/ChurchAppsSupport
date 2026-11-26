@@ -1,43 +1,48 @@
 ---
 title: "Presentering"
-description: "Vis leksjoner på en projektor med presentasjonsmodus i Lessons.church, del rollebaserte veiledninger for frivillige og skriv ut materiell før timen."
+description: "Vis en leksjons videoer og lysbilder på en projektor med presentasjonsmodus i Lessons.church, følg med i B1-appen, skriv ut rollefargede manuskripter og last ned materiell."
 ---
 
 # Presentering
 
 <div class="article-intro">
 
-Lessons.church gir verktøy for å hjelpe frivillige dine med å undervise hver leksjon med selvtillit. Enten du projiserer innhold på en skjerm, deler ut trykte guider eller distribuerer aktivitetsark, alt du trenger er innebygd rett inn i plattformen.
+Lessons.church gir verktøy for å hjelpe frivillige dine med å undervise hver leksjon med selvtillit. Enten du projiserer medieinnhold på en skjerm, følger manuskriptet på en telefon, deler ut trykte guider eller distribuerer aktivitetsark, alt du trenger er innebygd rett inn i plattformen.
 
 </div>
 
-## Presentør-modus
+## Presentasjonsmodus
 
-Når det er tid til å undervise, kan du starte **Presentør-modus** direkte fra hvilken som helst leksjon. Dette gir deg en fullskjermsvisning vennlig for projeksjon designet for klasseromssk og projektorer. Det integreres også med FreeShow-presentasjonsprogramvare og [FreePlay](https://freeplay.church) for automatiserte skjermer.
+Når det er tid for undervisning, klikker du på **Start Lesson** på en hvilken som helst leksjon. Presentasjonsmodus spiller leksjonens videoer og lysbilder i fullskjerm, ett om gangen, i leksjonsrekkefølge. Du går gjennom dem med piltastene eller pilene på skjermen. For en TV i klasserommet som kan styres uten hendene, spiller [FreePlay](https://freeplay.church)-appen den planlagte leksjonen automatisk.
 
-## Frivilligguider
+## Undervise fra B1-appen
 
-Hver leksjon inneholder rolle-baserte guider slik at frivillige dine vet nøyaktig hva de skal si og gjøre. En hilser ser instruksjonene sine, en smågruppeleder ser sine, og så videre. Guider kan vises på en telefon eller nettbrett under klassen, eller skrives ut på forhånd.
+Frivillige åpner fanen **Lessons** i B1-mobilappen for å se klasseromsets planlagte leksjon på telefonen, med faner for hver seksjon, lenker til forrige og neste uke, og eventuelle tilpasninger menigheten din har lagret.
 
-## Nedlastbar materiell
+## Frivillige guider og utskrift
 
-Leksjoner kommer med nedlastbare ressurser som aktivitetsark, fargeark, lederveiledninger og supplerende PDF-er. Disse materialene er tilgjengelige på program-, studie- og lesjonsnivåer, slik at du kan få alt du trenger på ett sted.
+Innenfor hver seksjon er handlingene ordnet etter rolle, slik at en leder, en vert eller en smågruppeleder finner sine egne replikker. Verktøyet **Print** tilbyr formatet **Color Coded**, som grupperer handlingene Say, Do, Note og Play med etiketter, et enkelt **Script**-format og standardoppsettet **Lessons.church**.
 
-## Å sette det hele sammen
+## Nedlastbart materiell
 
-En typisk søndags morgen arbeidsflukt kan se slik ut:
+Leksjonene har nedlastbare zip-pakker med aktivitetsark, fargeleggingsark, lederveiledninger og videofiler. De ligger under **Downloads** i leksjonens sidemeny.
 
-1. Last ned og skriv ut eventuelle aktivitetsark eller fargeark tidligere i uken.
-2. Del frivilligveiledningslenker med teamet ditt slik at de kan se gjennom rollene deres.
-3. Åpne leksjonen i **Presentør-modus** på klasseromspcn eller TV-en.
-4. Gå gjennom lesjonsdeler mens frivillige følger med sine individuelle guider.
+## Slik setter du det sammen
+
+En typisk søndagsmorgen kan se slik ut:
+
+1. Last ned pakken og skriv ut eventuelle aktivitetsark eller fargeleggingsark tidligere i uken.
+2. Del leksjonslenken, eller siden med kommende leksjoner for klasserommet, med teamet ditt slik at de kan gjennomgå rollene sine.
+3. Åpne leksjonen på klasseromsmaskinen eller TV-en og klikk på **Start Lesson** når den første videoen skal spilles.
+4. Gå gjennom leksjonen mens de frivillige følger med i B1-appen eller på et trykt manuskript.
 
 :::tip
-Forberedelse av materiell og deling av veiledningslenker noen få dager før klassen gir frivillige tid til å se gjennom og ankomme selvsikker søndags morgen.
+Å forberede materiell og dele lenker noen dager før timen gir de frivillige tid til å gjennomgå og møte opp trygge på søndag morgen.
 :::
 
-## Neste trinn
+## Neste steg
 
-- [Presentør-modus](./presenter-mode.md) -- Vis leksjoner på en skjerm eller projektor
-- [Frivilligguider](./volunteer-guides.md) -- Rolle-spesifikke instruksjoner for teamet ditt
-- [Nedlastinger og materiell](./downloads.md) -- Skriv ut og distribuer leksjonressurser
+- [Presentasjonsmodus](./presenter-mode.md) -- Vis leksjonsmedia på en skjerm eller projektor
+- [Undervisning fra B1-appen](./b1-teacher-view.md) -- Følg leksjonen på telefonen
+- [Frivillige guider](./volunteer-guides.md) -- Rollebaserte instruksjoner og utskriftsformater
+- [Nedlastinger og materiell](./downloads.md) -- Skriv ut og del ressurser til leksjonen

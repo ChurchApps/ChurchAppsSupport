@@ -37,7 +37,7 @@ Ang giving dashboard ay ang **Dashboard** view ng **Summary** page, ang unang pa
 Kung nasa higit sa isang currency ang mga donasyon sa panahon, kino-convert sa currency ng iyong simbahan ang mga KPI total at may lalabas na note na **Converted at current exchange rates** sa ilalim ng mga card. Tingnan ang [Multi-Currency Support](./multi-currency.md#converted-totals) para sa mga detalye.
 
 :::info
-Pinagsamang datos ng giving ang ipinapakita ng dashboard. Hindi kasama rito ang mga pangalan ng indibidwal na donor. Para sa mga detalye sa antas ng donor, gamitin ang pahina ng [Batches](batches.md).
+Pinagsamang datos ng giving ang ipinapakita ng dashboard. Hindi kasama rito ang mga pangalan ng indibidwal na donor. Para sa mga detalye sa antas ng donor, gamitin ang pahina ng [Batches](batches.md) o buksan ang [person record](person-giving.md) ng donor. Tanging mga kumpletong regalo lamang ang binibilang: hindi kasama sa mga KPI, chart, at Lapsed Givers view ang mga na-refund na regalo, mga nabigong recurring charge, at mga bank gift na pending pa.
 :::
 
 ## Lapsed Givers {#lapsed-givers}
@@ -69,6 +69,8 @@ Maaari kang mag-export ng datos ng donasyon mula sa maraming lugar:
 - **Summary page** -- i-download ang CSV ng mga kabuuan ng giving kada linggo, buwan, o quarter at fund
 - **Batch detail page** -- i-download ang CSV ng indibidwal na donasyon kasama ang detalye ng donor
 - **Funds detail page** -- i-download ang kasaysayan ng donasyon para sa partikular na fund
+- **Person record** -- i-download ang mga regalo ng isang donor sa isang taon, o sa lahat ng taon, gamit ang **CSV** sa kanyang giving view (tingnan ang [Giving sa Person Record](person-giving.md#the-giving-view))
+- **Campaign detail page** -- i-download ang listahan ng pledge para sa isang campaign
 
 :::tip
 Para sa year-end na pag-uulat, pagsamahin ang export ng Summary page sa [Giving Statements](giving-statements.md) tool para makuha ang parehong pinagsamang trend at indibidwal na statement ng donor.

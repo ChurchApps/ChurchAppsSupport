@@ -1,13 +1,13 @@
 ---
 title: "Conectar con proveedores"
-description: "Conecta FreePlay a un proveedor con código QR, inicio de sesión por correo o acceso de un clic, y administra o desconecta la conexión en Configuración."
+description: "Conecta FreePlay a un proveedor en el televisor con un código QR, un código de un solo uso o sin inicio de sesión, y luego ajusta su configuración de proveedor o desconéctalo."
 ---
 
 # Conectar con proveedores
 
 <div class="article-intro">
 
-Antes de explorar el contenido de un proveedor, necesita conectarse a él. Algunos proveedores requieren autenticación mediante un código QR o un inicio de sesión por correo electrónico, mientras que otros pueden conectarse con un solo clic.
+Antes de explorar el contenido de un proveedor, necesita conectarse a él en el televisor. Los proveedores públicos se conectan con una sola pulsación. Los proveedores que contienen sus propios archivos o un currículo de pago le piden iniciar sesión desde su teléfono o computadora, así que nunca tiene que escribir una contraseña con el control remoto.
 
 </div>
 
@@ -16,7 +16,7 @@ Antes de explorar el contenido de un proveedor, necesita conectarse a él. Algun
 
 - Instale e inicie FreePlay; consulte [Primeros pasos](../getting-started/index.md)
 - Tenga a mano el control remoto del televisor para navegar
-- En los proveedores que requieren inicio de sesión, tenga a mano sus credenciales de cuenta
+- En los proveedores que necesitan inicio de sesión, tenga a mano su teléfono y conozca el inicio de sesión de la cuenta
 
 </div>
 
@@ -31,59 +31,62 @@ Nuestra **<a href="/guides/freeplay-b1admin" target="_blank">guía paso a paso</
 3. Los proveedores conectados muestran una insignia verde **Conectado** debajo de su nombre
 4. Los proveedores que aún no están disponibles muestran una etiqueta **Próximamente**
 
+Cada proveedor se conecta de una forma distinta:
+
+| Proveedor | Cómo se conecta |
+|---|---|
+| **Lessons.church**, **Bible Project**, **Jesus Film Project** | Sin inicio de sesión. Se conecta en cuanto selecciona la tarjeta |
+| **SignPresenter**, **B1.Church** | Escanee un código QR o visite una dirección web, y luego introduzca un código corto que aparece en el televisor |
+| **Dropbox**, **OneDrive**, **GO! Curriculum** | Escanee un código QR e inicie sesión en su cuenta desde el teléfono. No hay ningún código que escribir |
+
 ## Conectar sin autenticación
 
-Algunos proveedores no requieren inicio de sesión. Al seleccionar uno de estos proveedores, FreePlay se conecta de inmediato y abre el explorador de contenido. No se necesitan credenciales.
+Lessons.church, Bible Project y Jesus Film Project no necesitan inicio de sesión. Seleccione la tarjeta y FreePlay se conecta de inmediato, añade el proveedor a la lista **Explorar** de la barra lateral y abre su explorador de contenido.
 
-## Autenticación por flujo de dispositivo (código QR)
+## Autenticación por flujo de dispositivo (código QR) {#device-flow-authentication-qr-code}
 
-Ciertos proveedores usan un flujo de dispositivo, similar a la forma en que inicia sesión en las aplicaciones de streaming de un televisor:
+SignPresenter y B1.Church usan un flujo de dispositivo, similar a la forma en que inicia sesión en las aplicaciones de streaming de un televisor:
 
 1. Seleccione la tarjeta del proveedor en la pantalla **Proveedores de contenido**
-2. FreePlay muestra una pantalla **Conectar a** con el nombre del proveedor, un código QR y una URL de verificación
-3. Escanee el código QR con su teléfono o visite la URL que aparece en cualquier dispositivo
-4. Introduzca el código que se muestra en la pantalla del televisor
-5. Complete el proceso de inicio de sesión en su teléfono o computadora
-6. FreePlay detecta el inicio de sesión exitoso y muestra **¡Conectado!**
+2. FreePlay muestra una pantalla **Conectar a** con el nombre del proveedor, un código QR y una dirección web, con la instrucción **Escanee el código QR con su teléfono, o visite** la dirección **e introduzca el código de abajo**
+3. Escanee el código QR con su teléfono, o visite la dirección en cualquier dispositivo
+4. Introduzca el código que aparece bajo **Introduzca este código:** en el televisor
+5. Complete el inicio de sesión en su teléfono o computadora
+6. FreePlay detecta la aprobación y muestra **¡Conectado!**, y luego **Cargando su contenido...**
 7. El explorador de contenido se abre automáticamente
 
 :::info
-Un indicador pulsante **Esperando confirmación** muestra que FreePlay está comprobando su inicio de sesión. La pantalla muestra cuántos minutos quedan antes de que venza el código, así que complete el proceso con prontitud. Seleccione **Generar nuevo código** si se agota el tiempo.
+Un indicador pulsante **Esperando confirmación** y la línea **Revise su teléfono para confirmar** muestran que FreePlay está comprobando su aprobación. **El código caduca en N minutos** muestra el tiempo que le queda. Si se agota, verá **El código de autenticación caducó. Inténtelo de nuevo.** Seleccione **Generar nuevo código** para obtener uno nuevo, o **Cancelar** para volver.
 :::
+
+Al conectar **B1.Church**, la aprobación en B1 Admin también puede asignar un tipo de plan a este televisor. En ese caso, FreePlay abre la pantalla de descarga del plan en lugar del explorador, y **Plan de hoy** aparece en la barra lateral. Consulte [Reproducir el plan de hoy](../plan-mode/playing-todays-plan.md).
 
 ## Inicio de sesión con teléfono (solo código QR) {#phone-sign-in-qr-code-only}
 
-**Dropbox**, **OneDrive** y **GO! Curriculum** usan un inicio de sesión con código QR ligeramente distinto, sin código que escribir:
+**Dropbox**, **OneDrive** y **GO! Curriculum** usan un inicio de sesión con código QR sin código que escribir:
 
 1. Seleccione la tarjeta del proveedor en la pantalla **Proveedores de contenido**
-2. FreePlay muestra una pantalla **Conectar a** con el nombre del proveedor y un código QR
-3. Escanee el código QR con su teléfono e inicie sesión en su cuenta de ese proveedor (su cuenta de Microsoft para OneDrive, o su cuenta de gocurriculum.com para GO! Curriculum)
-4. Apruebe el acceso. El televisor se conecta automáticamente y muestra **¡Conectado!**
+2. FreePlay muestra una pantalla **Conectar a** con el nombre del proveedor y un código QR: **Escanee el código QR con su teléfono para autorizar el acceso. Su televisor se conectará automáticamente cuando apruebe.**
+3. Escanee el código QR con su teléfono e inicie sesión en su cuenta de ese proveedor (su cuenta de Dropbox, su cuenta de Microsoft para OneDrive, o su cuenta de gocurriculum.com para GO! Curriculum)
+4. Apruebe el acceso. El televisor muestra **Conectando...** y luego **¡Conectado!**, y abre el explorador de contenido
 
-La pantalla muestra cuántos minutos le quedan para terminar de iniciar sesión.
-
-## Inicio de sesión con formulario
-
-Otros proveedores usan un inicio de sesión tradicional con correo electrónico y contraseña:
-
-1. Seleccione la tarjeta del proveedor
-2. Introduzca su **Correo electrónico** y su **Contraseña** con el teclado en pantalla
-3. Seleccione el botón **Iniciar sesión**
-4. Si sus credenciales son correctas, FreePlay muestra **¡Conectado!** y abre el explorador de contenido
+**El código caduca en N minutos** muestra el tiempo que tiene para terminar de iniciar sesión. Si el inicio de sesión se rechaza o se agota el tiempo, la pantalla explica lo que pasó (por ejemplo, **La sesión de autorización caducó. Inténtelo de nuevo.**) y ofrece **Intentar de nuevo**. Seleccione **Cancelar** para volver a la pantalla **Proveedores de contenido**.
 
 :::tip
-Use el control direccional de su control remoto para moverse entre el campo de correo, el campo de contraseña y el botón de inicio de sesión. Presione **Seleccionar** en un campo de texto para abrir el teclado en pantalla.
+GO! Curriculum solo muestra los grupos de edad y los videos que incluye su membresía de Go. Inicie sesión con la cuenta que tiene la membresía de su iglesia.
 :::
 
-## Configuración del proveedor
+## Configuración del proveedor {#provider-settings}
 
-Al seleccionar una tarjeta de proveedor que muestra la insignia **Conectado**, se abre su pantalla de **Configuración del proveedor**:
+Al seleccionar una tarjeta de proveedor que muestra la insignia **Conectado**, se abre su pantalla de **Configuración del proveedor**, encabezada con el logotipo y el nombre del proveedor. Cada fila es un interruptor que activa con **Seleccionar**:
 
-- **Explorar biblioteca**: mostrar u ocultar la biblioteca de contenido de este proveedor en la barra lateral
-- **Descargar automáticamente la lección de hoy**: usar este proveedor como fuente de la lección de hoy y descargar previamente sus archivos (solo aparece en los proveedores que ofrecen una lección actual)
-- **Usar para anuncios**: elija una carpeta de este proveedor para reproducirla en bucle desde el elemento **Anuncios** de la barra lateral. Véase [Anuncios](./announcements.md)
-- **Buscar actualizaciones de anuncios**: aparece una vez que se ha elegido una carpeta de anuncios; descarga las diapositivas nuevas y elimina las borradas
-- **Desconectar**: elimina la conexión
+- **Explorar biblioteca** -- *Mostrar la biblioteca de contenido de este proveedor en el menú.* Desactívelo para ocultar el proveedor de la lista **Explorar** de la barra lateral sin desconectarlo. Es útil para un proveedor que solo usa para anuncios. Vuelva a activarlo para explorar de nuevo
+- **Descargar automáticamente la lección de hoy** -- *Usar este proveedor como fuente de la lección de hoy y descargar previamente los archivos.* Solo aparece para **B1.Church**. Consulte [Reproducir el plan de hoy](../plan-mode/playing-todays-plan.md#connecting-b1church-as-a-provider)
+- **Usar para anuncios** -- *Elija una carpeta de este proveedor para reproducirla en bucle desde el menú de Anuncios.* Una vez elegida una carpeta, la fila dice **Reproduciendo en bucle "nombre de la carpeta" — N diapositivas descargadas**. Consulte [Anuncios](./announcements.md)
+- **Buscar actualizaciones de anuncios** -- Aparece una vez elegida una carpeta de anuncios. *Descarga las diapositivas nuevas y elimina las borradas. También se ejecuta cada vez que se inicia la app.* Mientras se ejecuta, la fila dice **Comprobando…**, y luego **Al día — N diapositivas** o **No se pudo actualizar**
+- **Desconectar** -- Elimina la conexión. Consulte más abajo
+
+Pulse **Atrás** para volver a la pantalla **Proveedores de contenido**.
 
 ## Desconectar un proveedor
 
@@ -93,10 +96,14 @@ Para desconectarse de un proveedor al que ya se ha conectado:
 2. Seleccione la tarjeta del proveedor que muestra la insignia **Conectado**
 3. En la pantalla **Configuración del proveedor**, seleccione **Desconectar**
 
-Después de desconectarse, el contenido del proveedor ya no aparecerá en su barra lateral. Si estaba usando una de sus carpetas para anuncios, esas diapositivas también se eliminan.
+FreePlay se desconecta de inmediato, sin paso de confirmación, y vuelve a la pantalla **Proveedores de contenido**. El proveedor sale de la lista **Explorar** de la barra lateral. Si estaba usando una de sus carpetas para anuncios, esas diapositivas también se eliminan, y si B1.Church era la fuente de **Plan de hoy**, eso también se detiene.
 
 :::warning
-Al desconectar se elimina la autenticación guardada en su dispositivo. Tendrá que iniciar sesión de nuevo si desea reconectarse más adelante.
+Al desconectar se elimina el inicio de sesión guardado en su dispositivo. Tendrá que iniciar sesión de nuevo si desea reconectarse más adelante. El contenido que descargó del proveedor permanece en **Configuración > Descargas** hasta que lo elimine.
+:::
+
+:::info
+Los proveedores que conecta en el televisor son solo para ese televisor. Si sus pantallas siguen un calendario, conecte los proveedores una vez en FreePlay Admin; así, todas las pantallas pueden reproducir desde ellos. Consulte [Conectar proveedores y crear listas de reproducción](../scheduled-mode/building-playlists.md#connecting-providers).
 :::
 
 ## Artículos relacionados

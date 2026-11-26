@@ -215,12 +215,12 @@ L'API supporta OAuth 2.0 per le integrazioni di terze parti. Sono disponibili du
 2. **Scambio del codice con un token:** `POST /membership/oauth/token` (Pubblico)
    - Corpo: `{ "grant_type": "authorization_code", "code": "...", "client_id": "...", "client_secret": "...", "redirect_uri": "...", "code_verifier": "..." }`
    - Invia `code_verifier` quando il passaggio di autorizzazione ha usato un `code_challenge`; i client pubblici omettono `client_secret`. Sono accettati corpi JSON o codificati come form
-   - Restituisce: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 43200, "refresh_token": "...", "scope": "..." }`
+   - Restituisce: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 604800, "refresh_token": "...", "scope": "..." }`
 
 3. **Rinnovo del token:** `POST /membership/oauth/token` (Pubblico)
    - Corpo: `{ "grant_type": "refresh_token", "refresh_token": "...", "client_id": "...", "client_secret": "..." }`
 
-I token di accesso scadono dopo **12 ore**.
+I token di accesso scadono per impostazione predefinita dopo **7 giorni** (`expires_in` è `604800` secondi). Un'API self-hosted può cambiare questo valore con la variabile d'ambiente `OAUTH_ACCESS_TOKEN_SECONDS`. I refresh token scadono dopo **90 giorni**. Vedi [App collegate](../connected-apps.md#refresh-token) per sapere come ruotano i refresh token.
 
 ### Flusso con codice dispositivo (RFC 8628)
 

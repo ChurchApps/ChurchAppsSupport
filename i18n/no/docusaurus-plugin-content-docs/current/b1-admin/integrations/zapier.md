@@ -24,19 +24,67 @@ B1.church-appen er bygget og fungerer, men den venter fortsatt på Zapiers gjenn
 
 </div>
 
-## Utløsere og handlinger {#triggers-and-actions}
+## Utløsere, handlinger og søk {#triggers-actions-and-searches}
 
-| Type | Hva | B1-hendelse / endepunkt |
+### Utløsere {#triggers}
+
+Det finnes én utløser for hver B1-[webhook-hendelse](../../developer/api/webhooks.md#event-catalog), 25 totalt. Hver utløser krever omfanget **`settings:write`**, fordi det å slå på Zapen registrerer en webhook for den. Den siste kolonnen er det ekstra omfanget som lar Zapier laste inn ekte poster fra kirken din når du tester utløseren. Uten det omfanget, eller der kolonnen står *bare eksempel*, bruker testen et innebygd eksempel, og utløseren fungerer likevel.
+
+| Utløser | B1-hendelse | Starter når | Omfang for ekte testposter |
+|---|---|---|---|
+| Ny person | `person.created` | En person legges til | `people:read` |
+| Oppdatert person | `person.updated` | En personregistrering endres | `people:read` |
+| Slettet person | `person.destroyed` | En person slettes eller anonymiseres | Bare eksempel |
+| Ny gruppe | `group.created` | En gruppe opprettes | Ingen nødvendig |
+| Oppdatert gruppe | `group.updated` | Innstillingene for en gruppe endres | Ingen nødvendig |
+| Slettet gruppe | `group.destroyed` | En gruppe slettes | Bare eksempel |
+| Nytt gruppemedlem | `group.member.added` | En person legges til i en gruppe | `groups:read` |
+| Fjernet gruppemedlem | `group.member.removed` | En person fjernes fra en gruppe | Bare eksempel |
+| Ny forespørsel om å bli med i gruppe | `group.member.requested` | En person ber om å bli med i en gruppe som krever godkjenning | Bare eksempel |
+| Ny husstand | `household.created` | En husstand opprettes | `people:read` |
+| Oppdatert husstand | `household.updated` | En husstand redigeres | `people:read` |
+| Slettet husstand | `household.destroyed` | En husstand slettes | Bare eksempel |
+| Ny gave | `donation.created` | En gave registreres, ved manuell registrering eller nettgiving | `donations:read` |
+| Oppdatert gave | `donation.updated` | En eksisterende gave redigeres | `donations:read` |
+| Nytt oppmøte | `attendance.recorded` | En persons oppmøte registreres, ved innsjekking eller ved at personen merkes som til stede | Bare eksempel |
+| Ny oppmøteutsjekking | `attendance.checkout` | En person sjekkes ut av en gudstjeneste eller klasse | Bare eksempel |
+| Ny oppmøtesesjon | `session.created` | En oppmøtesesjon (et gruppe- eller gudstjenestemøte på en dato) opprettes | Bare eksempel |
+| Ny skjemainnsending | `form.submission.created` | Et skjema sendes inn | `forms:write` |
+| Nytt arrangement | `event.created` | Et kalenderarrangement opprettes | Bare eksempel |
+| Oppdatert arrangement | `event.updated` | Et kalenderarrangement endres | Bare eksempel |
+| Slettet arrangement | `event.destroyed` | Et kalenderarrangement slettes | Bare eksempel |
+| Ny påmelding | `registration.created` | Noen melder seg på et arrangement | Bare eksempel |
+| Kansellert påmelding | `registration.cancelled` | En arrangementspåmelding kanselleres | Bare eksempel |
+| Nytt medlem på liste | `list.member.added` | Den nattlige oppdateringen legger en person til i en lagret liste | Bare eksempel |
+| Fjernet medlem fra liste | `list.member.removed` | Den nattlige oppdateringen fjerner en person fra en lagret liste | Bare eksempel |
+
+To av disse oppfører seg annerledes enn navnene antyder:
+
+- **Ny gave** starter én gang, når gaven først registreres. Den starter ikke på nytt når en ventende gave (for eksempel en banktransaksjon som fortsatt gjøres opp) senere fullføres.
+- **Nytt medlem på liste** og **Fjernet medlem fra liste** starter bare for en [lagret liste](../people/lists.md#nightly-refresh) der **Oppdater hver natt** er avkrysset, og de starter under den nattlige oppdateringen, ikke i det øyeblikket en person begynner eller slutter å samsvare.
+
+### Handlinger {#actions}
+
+| Handling | Hva den gjør | Omfang |
 |---|---|---|
-| **Utløser** | Ny person | `person.created` |
-| **Utløser** | Oppdatert person | `person.updated` |
-| **Utløser** | Ny gave | `donation.created` |
-| **Utløser** | Nytt gruppemedlem | `group.member.added` |
-| **Utløser** | Ny skjemainnsending | `form.submission.created` |
-| **Handling** | Opprett person | legger til en ny person |
-| **Handling** | Legg til gave | registrerer en gave |
-| **Handling** | Legg til gruppemedlem | legger en person til i en gruppe |
-| **Handling** | Finn person | slår opp en person etter ID, e-post eller navn. Feiler oppgaven hvis ingen samsvarer |
+| Opprett person | Legger til en ny person fra fornavn, etternavn og valgfri e-post og mobiltelefon | `people:write` |
+| Oppdater person | Endrer en persons fornavn, etternavn, e-post, mobiltelefon eller medlemsstatus. Felt du lar stå tomme, beholder sin nåværende verdi | `people:write` |
+| Legg til gave | Registrerer en gave, med et valgfritt fond. La **Person** stå tom for en anonym gave | `donations:write` |
+| Legg til gruppemedlem | Legger en person til i en gruppe | `groups:write` |
+| Fjern gruppemedlem | Fjerner en person fra en gruppe. Feiler Zapen hvis personen ikke er i gruppen | `groups:write` |
+| Finn person | Slår opp en person etter ID, e-post eller navn. Feiler Zapen hvis ingen samsvarer | `people:read` |
+
+Appen har ingen handling for å legge en person til i en lagret liste, opprette en husstand eller registrere oppmøte.
+
+### Søk {#searches}
+
+| Søk | Hva den gjør | Omfang |
+|---|---|---|
+| Finn person | Finner en person etter ID, e-post eller navn | `people:read` |
+| Finn gruppe | Finner en gruppe etter nøyaktig navn, uten å skille store og små bokstaver | Ingen nødvendig |
+| Finn eller opprett person | Kjører Finn person og oppretter personen hvis ingen samsvarer | `people:write` |
+
+**Finn person** bruker den første av ID, e-post og navn du fyller inn. En e-post må samsvare med hele adressen (bortsett fra store og små bokstaver), mens et navn kan samsvare med en del av et navn; når flere personer samsvarer med et navn, brukes den første etter etternavn. Den finnes både som søk og som handling. Søket returnerer ingenting når ingen samsvarer, og handlingen stopper Zapen med en feil. Bruk **Finn eller opprett person** når noen som ikke er i B1 ennå, skal legges til.
 
 Du kan kombinere disse fritt med en hvilken som helst av Zapiers over 7 000 støttede apper.
 
@@ -47,7 +95,7 @@ Du kan kombinere disse fritt med en hvilken som helst av Zapiers over 7 000 stø
 1. I B1 Admin går du til **Innstillinger → Utvikler → API-nøkler**.
 2. Klikk på **Ny API-nøkkel**, gi den et navn som «Zapier», og velg omfangene Zapen trenger.
 3. **Viktig:** ta alltid med omfanget **`settings:write`**. Zapier sjekker nøkkelen mot B1s webhook-liste når du kobler den til, og B1-utløsere registrerer en webhook på dine vegne når Zapen slås på. Begge deler krever `settings:write`. En nøkkel uten det mislykkes i tilkoblingstesten, selv om Zapene dine bare bruker B1-handlinger.
-4. Gi også omfangene handlingene trenger. For eksempel trenger handlingen «Legg til gave» `donations:write`, og «Opprett person» trenger `people:write`.
+4. Gi også omfangene utløserne, handlingene og søkene trenger. Tabellene over viser dem. For eksempel trenger Legg til gave `donations:write`, og Opprett person trenger `people:write`.
 5. Lagre. Den fullstendige `cak_…`-nøkkelen vises **én gang**. Kopier den.
 
 ### 2. Koble Zapier til B1 {#2-connect-zapier-to-b1}
@@ -95,7 +143,7 @@ Det betyr at utløseren bare starter for hendelser som skjer **etter** at Zapen 
 ## Begrensninger og merknader {#limits--notes}
 
 - **Flere Zaper med samme utløser** registrerer hver sin B1-webhook. Det gir ingen konflikt, men det er greit å vite hvis du går til **Innstillinger → Utvikler → Webhooks** og lurer på hvorfor det finnes tre identiske rader `Zapier — donation.created`.
-- **Testdata i Zap-oppsettet**: når du bygger en Zap, ber Zapier om eksempeldata for å koble felter. Den henter den nyeste matchende hendelsen fra B1 hvis det finnes en. Ellers bruker den et syntetisk eksempel fra appdefinisjonen.
+- **Testdata i Zap-oppsettet.** Når du bygger en Zap, ber Zapier om eksempeldata for å koble felter. For personer, grupper, gruppemedlemmer, husstander, gaver og skjemainnsendinger henter den nylige poster fra kirken din, så lenge nøkkelen har lesetilgangen som vises i utløsertabellen. For alle andre utløsere, og når nøkkelen mangler det omfanget, bruker den et innebygd eksempel.
 - **Mislykkede handlinger vises som Zap-feil** i Zapiers oppgavelogg. Vanlig årsak: en API-nøkkel uten riktig omfang (f.eks. trenger handlingen «Legg til gave» `donations:write`). Lag nøkkelen på nytt med riktige omfang, og koble til på nytt i Zapier.
 - **Kvoter for utgående API-kall**: hvert B1-API-kall fra en handling teller mot Zapiers oppgavekvote, ikke mot noe på B1s side.
 
@@ -107,6 +155,5 @@ Det betyr at utløseren bare starter for hendelser som skjer **etter** at Zapen 
 
 ## Se også {#see-also}
 
-- [Make](./make.md): samme mønster, en annen plattform
 - [Slack og Discord](./slack-discord.md): enklere chatvarsler uten Zapier
 - [Webhooks (referanse for utviklere)](/docs/developer/api/webhooks)

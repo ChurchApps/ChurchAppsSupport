@@ -42,7 +42,7 @@ Nøkkelen er det som gir ChatGPT tilgang til *kirkens* B1. Tenk på den som et p
 
 1. Logg inn på [B1 Admin](https://admin.b1.church) og gå til [Innstillinger → Utvikler](https://admin.b1.church/settings/developer).
 2. Under fanen **API-nøkler** klikker du på **Ny API-nøkkel** og gir den navnet `ChatGPT`.
-3. **Omfang:** kryss av for hva ChatGPT har lov til å gjøre. Hvert område har en boks for **lesing** (bare se) og en boks for **skriving** (gjøre endringer). Er du usikker? Kryss av bare for **lesing** til å begynne med.
+3. **Omfang:** kryss av for hva ChatGPT har lov til å gjøre. De fleste områder har en boks for **lesing** (bare se) og en boks for **skriving** (gjøre endringer); forms har bare **forms:write**. Er du usikker? Kryss av bare for **lesing** til å begynne med.
 4. Klikk på **Lagre**, og deretter **Kopier** nøkkelen (den starter med `cak_`). Den vises bare én gang.
 
 ---

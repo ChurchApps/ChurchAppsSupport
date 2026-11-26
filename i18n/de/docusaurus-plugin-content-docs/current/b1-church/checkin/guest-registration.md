@@ -25,7 +25,7 @@ Die Gastregistrierung ist für Besucher gedacht, die noch kein Konto haben. Tipp
 
 Haben Sie kein Telefon zur Hand? Tippen Sie im selben QR-Code-Fenster am Terminal auf **Hier registrieren**, um das Formular direkt am Terminal auszufüllen. Wie das am Terminal funktioniert, erfahren Sie unter [Sich als Gast registrieren](../../b1-checkin/check-in/looking-up-members.md#registering-as-a-guest).
 
-Die Seite öffnet sich mit dem Titel **Gastregistrierung**. Hat die Gemeinde ein Kopfbild hinterlegt, erscheint es oben auf der Seite; andernfalls sehen Sie ein kleines Symbol.
+Die Seite öffnet sich mit dem Titel **Gastregistrierung** und dem Untertitel „Registrieren Sie Ihre Familie als Gäste“. Hat die Gemeinde ein Kopfbild hinterlegt, erscheint es oben auf der Seite; andernfalls sehen Sie ein kleines Symbol.
 
 ## Ihre Familie registrieren {#registering-your-family}
 
@@ -33,13 +33,14 @@ Die Seite öffnet sich mit dem Titel **Gastregistrierung**. Hat die Gemeinde ein
 2. Füllen Sie die Karte **Hauptkontakt** aus. **Vorname** und **Nachname** sind immer erforderlich. Je nachdem, was Ihre Gemeinde abfragt, sehen Sie möglicherweise außerdem:
    - **Anrede** (etwa Herr, Frau, Dr. oder Pastor) vor dem Namen
    - **E-Mail** und **Telefon**
-   - **Familienstand**
+   - **Foto** -- tippen Sie auf **Foto hinzufügen**, wählen Sie ein Bild, schneiden Sie es zu und speichern Sie es. Mit **Foto ändern** oder **Foto entfernen** ersetzen oder löschen Sie es.
+   - **Familienstand** -- **Unbekannt**, **Ledig**, **Verheiratet**, **Geschieden** oder **Verwitwet**
    - **Privatanschrift** -- **Straße**, **Adresszusatz**, **Ort**, **Bundesland** und **Postleitzahl**. Sie gilt für die ganze Familie.
 3. Das Formular beginnt mit einer zweiten Karte für **Familienmitglied 2**. Tragen Sie Vor- und Nachname ein oder tippen Sie auf das **X** in der Ecke der Karte, um sie zu entfernen, wenn Sie sich allein registrieren.
 4. Um weitere Personen hinzuzufügen, tippen Sie auf **Familienmitglied hinzufügen**. Die neue Karte übernimmt automatisch den Nachnamen des Hauptkontakts. Sie können bis zu 10 Personen auf einmal registrieren.
-5. Falls Ihre Gemeinde diese Angaben abfragt, kann die Karte jeder Person außerdem **Anrede**, **Telefon**, **Geburtsdatum**, **Geschlecht** und **Klassenstufe** enthalten. Jede Karte nach dem Hauptkontakt kann außerdem nach der **Rolle im Haushalt** fragen – **Ehepartner**, **Kind** oder **Sonstige** –, damit die Gemeinde weiß, wie jede Person mit dem Hauptkontakt verwandt ist.
-6. Gibt es unter den Familienmitgliedern ein Feld **Kommentare**, nutzen Sie es, um alles mitzuteilen, was die Gemeinde wissen sollte (bis zu 1.000 Zeichen).
-7. Tippen Sie auf **Registrieren**, um das Formular abzuschicken.
+5. Falls Ihre Gemeinde diese Angaben abfragt, kann die Karte jeder Person außerdem **Anrede**, **E-Mail**, **Telefon**, **Geburtsdatum**, **Geschlecht** (**Keine Angabe**, **Männlich** oder **Weiblich**), **Klassenstufe** (**PreK**, **K**, **1** bis **12** oder **Abschluss**) und ein **Foto** enthalten. E-Mail, Telefon und Foto sind nur beim Hauptkontakt Pflicht; für alle anderen sind sie optional. Anrede, Geburtsdatum, Geschlecht und Klassenstufe sind für jede Person Pflicht, sofern Ihre Gemeinde sie verlangt. Jede Karte nach dem Hauptkontakt kann außerdem nach der **Rolle im Haushalt** fragen – **Ehepartner**, **Kind** oder **Sonstige** –, damit die Gemeinde weiß, wie jede Person mit dem Hauptkontakt verwandt ist.
+6. Gibt es unter den Familienmitgliedern ein Feld **Kommentare**, nutzen Sie es, um alles mitzuteilen, was die Gemeinde wissen sollte (bis zu 1.000 Zeichen). Ihre Gemeinde zeigt im Feld möglicherweise einen Hinweis, was Sie erwähnen können.
+7. Tippen Sie auf **Registrieren**, um das Formular abzuschicken. Die Schaltfläche zeigt **Wird registriert ...**, während gespeichert wird; bei einem Fehler sehen Sie „Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut.“. **Familienmitglied hinzufügen** ist deaktiviert, sobald 10 Personen im Formular stehen.
 
 Mit einem Sternchen (`*`) gekennzeichnete Felder sind Pflichtfelder. Jede Karte braucht Vor- und Nachnamen – fehlt einer davon, zeigt das Formular „Für jedes Mitglied sind Vor- und Nachname erforderlich.“ Fehlt ein anderes Pflichtfeld, zeigt es „Bitte füllen Sie alle Pflichtfelder aus.“ Erst wenn Sie alles ausgefüllt haben, wird etwas abgeschickt.
 
@@ -50,13 +51,13 @@ Sobald Sie das Formular abschicken, erscheint ein Bestätigungsbildschirm mit de
 Ihre Registrierung legt Datensätze in der Datenbank der Gemeinde an:
 
 - Ein **Haushalt** wird mit dem Nachnamen des Hauptkontakts angelegt; der Hauptkontakt ist der Haushaltsvorstand.
-- Für jedes Familienmitglied wird ein **Personendatensatz** mit dem Mitgliedsstatus „Besucher“ angelegt. Jedes Familienmitglied erhält die Rolle im Haushalt, die Sie gewählt haben, oder **Sonstige**, wenn keine abgefragt wurde.
+- Für jedes Familienmitglied wird ein **Personendatensatz** mit dem Mitgliedsstatus „Besucher“ angelegt. Jedes Familienmitglied erhält die Rolle im Haushalt, die Sie gewählt haben, oder **Sonstige**, wenn keine abgefragt wurde, und die E-Mail-Adresse und das Foto, die Sie für es eingegeben haben. Ein Foto hilft ehrenamtlich Tätigen, Ihre Familie beim Check-in und beim Abholen Ihrer Kinder wiederzuerkennen.
 - Alle Kommentare, die Sie eingegeben haben, werden als Notiz im Datensatz des Hauptkontakts gespeichert, damit das Personal der Gemeinde sie lesen kann.
 - Hat die Gemeinde eine Gruppe für neue Gäste festgelegt, wird Ihre Familie dieser Gruppe hinzugefügt. Die Gemeinde kann Ihre Anwesenheit außerdem automatisch erfassen, wenn Sie sich während eines geplanten Gottesdienstes dieser Gruppe registrieren.
 - Eine ehrenamtlich tätige Person oder ein Administrator kann Ihre Familie dann am [B1-Checkin](../../b1-checkin/check-in/looking-up-members.md)-Terminal einchecken.
 
 :::info
-Wenn Sie sich erneut mit demselben Vornamen und derselben E-Mail-Adresse oder Telefonnummer registrieren, erkennen Sie die Datensätze der Gemeinde und verwenden Ihr vorhandenes Profil, anstatt ein Duplikat anzulegen. Alle anderen werden als neu angelegt. Wenn Sie sich bereits registriert haben, können Sie am Terminal auch einfach nach Ihrem Namen oder Ihrer Telefonnummer suchen.
+Wenn Sie sich erneut mit demselben Vornamen und derselben E-Mail-Adresse oder Telefonnummer registrieren, erkennen Sie die Datensätze der Gemeinde und verwenden Ihr vorhandenes Profil, anstatt ein Duplikat anzulegen. Ihr bestehendes Profil wird dabei nicht verändert, daher wird ein neues Foto oder eine neue E-Mail-Adresse aus dem Formular nicht darin gespeichert. Alle anderen werden als neu angelegt. Wenn Sie sich bereits registriert haben, können Sie am Terminal auch einfach nach Ihrem Namen oder Ihrer Telefonnummer suchen.
 :::
 
 :::tip

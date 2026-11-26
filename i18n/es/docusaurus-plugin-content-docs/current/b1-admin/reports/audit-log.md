@@ -29,7 +29,7 @@ El registro de auditoría registra todas las acciones y cambios importantes de s
    - **Acción** -- Lo que se hizo (por ejemplo, Donación guardada, Inicio de sesión correcto, Nota actualizada).
    - **Entidad** -- El tipo y el ID del registro afectado.
    - **Dirección IP** -- La dirección IP del usuario que realizó la acción.
-4. Haga clic en la flecha al inicio de una fila para ver sus detalles: una tabla con cada campo modificado, con su **Valor anterior** y **Valor nuevo**, o el **Registro eliminado** en caso de una eliminación.
+4. Haga clic en la flecha al inicio de una fila para ver sus detalles: una tabla con cada campo modificado, con su **Valor anterior** y **Valor nuevo** (los campos modificados aparecen resaltados), o el **Registro eliminado** en caso de una eliminación. Si B1 no tiene una entrada anterior de ese registro, muestra **No hay entrada anterior; solo se muestran los valores enviados.** Los cambios muy grandes se guardan abreviados y se marcan con **Los detalles se truncaron y esta entrada no se puede deshacer.**
 
 ## Filtrar el registro {#filtering-the-log}
 
@@ -45,6 +45,7 @@ Use los filtros en la parte superior de la página para reducir los resultados:
   - **Grupos** -- Acciones de gestión de grupos.
   - **Formularios** -- Actividad de envío de formularios.
   - **Configuración** -- Cambios de configuración.
+  - **Seguridad** -- Cambios en la seguridad de las cuentas, como activar, desactivar o restablecer el inicio de sesión de dos factores, cambios de contraseña y de correo electrónico, e iniciar sesión como otro usuario.
 - **Fecha de inicio** -- Muestra las entradas desde esta fecha en adelante.
 - **Fecha de fin** -- Muestra las entradas hasta esta fecha.
 
@@ -57,9 +58,25 @@ La categoría de cada entrada se muestra como una etiqueta con color para facili
 - **login** -- Etiqueta azul. Registra los intentos de inicio de sesión correctos e incorrectos.
 - **person** -- Etiqueta azul. Registra la creación, actualización y eliminación de registros de personas.
 - **permission** -- Etiqueta roja. Registra cuándo se conceden o revocan derechos de acceso.
+- **security** -- Etiqueta roja. Registra los cambios de seguridad de las cuentas (véase más abajo).
 - **donation** -- Etiqueta verde. Registra los cambios en los registros de donaciones.
 - **form** -- Etiqueta naranja. Registra la actividad de envío de formularios.
 - **group**, **settings** y otras categorías (como **userchurch**) -- Etiqueta gris.
+
+## Entradas de seguridad {#security-entries}
+
+Elija **Seguridad** en el filtro **Categoría** para revisar los cambios en la forma en que las personas inician sesión. Estas entradas muestran un nombre legible en la columna **Acción**:
+
+- **Inicio de sesión de dos factores activado**
+- **Inicio de sesión de dos factores desactivado**
+- **Inicio de sesión de dos factores restablecido**
+- **Contraseña cambiada**
+- **Correo electrónico cambiado**
+- **Inicio de sesión como otro usuario**: alguien inició sesión en B1 como un usuario distinto.
+
+:::tip
+Revise la categoría **Seguridad** después de que un miembro del personal se vaya o si sospecha que se usó mal una cuenta. Un cambio de contraseña o de correo electrónico que no reconozca merece un seguimiento con esa persona.
+:::
 
 ## Historial de notas en personas y grupos {#note-history-on-people-and-groups}
 
@@ -71,6 +88,10 @@ Si puede abrir el registro de auditoría, también verá un rastro de las notas 
 4. En la columna **Entidad**, el ID de una nota de persona o de grupo enlaza de vuelta a las notas de esa persona o grupo.
 
 El personal que no puede abrir el registro de auditoría ve la lista de notas sin estos marcadores.
+
+## Acciones masivas e importaciones {#bulk-actions-and-imports}
+
+Los cambios hechos por una acción masiva sobre personas o por una importación de B1 Transfer se escriben en el registro un registro a la vez, etiquetados con el lote al que pertenecen. Para verlos agrupados, o para deshacer todo el lote dentro de los 30 días, use la página [Lotes](../settings/batches.md) en **Configuración**; su cuadro de diálogo **Ver resultados** enumera las mismas entradas, y una deshacer exitosa escribe aquí una entrada *deshecha* correspondiente por cada registro restaurado.
 
 ## Exportar el registro {#exporting-the-log}
 

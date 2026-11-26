@@ -26,7 +26,7 @@ Gruppearrangementer kan samle inn RSVP-svar, slik at lederne vet hvem som kommer
 3. Trykk på svaret ditt. Valget ditt blir uthevet, og hver knapp viser et live antall som viser hvor mange som har gitt det svaret.
 4. Trykk på det uthevede svaret ditt igjen for å fjerne det, eller trykk på en annen knapp for å endre svaret.
 
-RSVP-svaret ditt gjelder den spesifikke forekomsten. For et ukentlig møte svarer du for hvert ukes arrangement for seg. Når et arrangement er over, forsvinner knappene. Svaret ditt vises fortsatt som et merke ved siden av arrangementet.
+RSVP-svaret ditt gjelder den spesifikke forekomsten. For et ukentlig møte svarer du for hvert ukes arrangement for seg. Det gjeldende svaret ditt vises også som et merke ved siden av arrangementet, og kortet **Neste arrangement** legger til hvor mange som kommer («5 going»). Når et arrangement er over, forsvinner knappene; merket blir værende. En knapp uten svar ennå viser ingen telling.
 
 ## For gruppeledere {#for-group-leaders}
 

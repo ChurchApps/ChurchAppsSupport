@@ -28,7 +28,7 @@ Une fois votre formulaire en ligne, les soumissions commencent à arriver. L'ong
 L'onglet comporte deux cartes :
 
 - **Résumé des soumissions du formulaire** -- Pour chaque question à choix multiple, à cases à cocher et Oui/Non, un décompte du nombre de personnes ayant choisi chaque réponse.
-- **Résultats des soumissions du formulaire** -- Un tableau de chaque réponse, avec le nombre de soumissions. Chaque ligne indique pour qui la soumission a été faite (**Soumis pour** sur les formulaires Personnes, **Soumis par** sur les formulaires Autonomes, ou **Anonyme**) et la **Date de soumission**, suivis d'une colonne pour chaque question du formulaire, dans l'ordre du formulaire. Si votre formulaire comporte de nombreuses questions, faites défiler le tableau horizontalement pour voir les autres colonnes. Cliquez sur le nom d'une personne pour ouvrir sa fiche.
+- **Résultats des soumissions du formulaire** -- Un tableau de chaque réponse, avec le nombre de soumissions. Chaque ligne indique pour qui la soumission a été faite (**Soumis pour** sur les formulaires Personnes, **Soumis par** sur les formulaires Autonomes, ou **Anonyme**) et la **Date de soumission**, suivis d'une colonne pour chaque question du formulaire, dans l'ordre du formulaire. Les [titres de section](./creating-forms.md#adding-section-headings) ne recueillent pas de réponses ; ils n'ont donc ni colonne ici ni dans l'export. Si votre formulaire comporte de nombreuses questions, faites défiler le tableau horizontalement pour voir les autres colonnes. Cliquez sur le nom d'une personne pour ouvrir sa fiche.
 
 Cliquez sur **Exporter** sur l'une ou l'autre carte pour télécharger les réponses au format CSV, avec une ligne par soumission. Cliquez sur l'icône **Imprimer** (imprimante) pour imprimer le résumé et le tableau des résultats, avec en tête le nom de votre église.
 
@@ -74,7 +74,7 @@ Les données recueillies par les formulaires peuvent vous aider à :
 - Traiter les paiements pour les événements ou les programmes
 
 :::info
-Les membres du formulaire ayant le rôle **Administrateur** ou **Consultation seulement** peuvent accéder à l'onglet **Soumissions du formulaire**. Assurez-vous que les bonnes personnes de votre équipe ont accès aux formulaires dont elles ont besoin en gérant les rôles dans l'onglet **Membres du formulaire**.
+L'onglet **Soumissions du formulaire** apparaît pour les personnes qui ont l'autorisation **Administrateur de formulaires** et pour les membres du formulaire ayant l'accès **Administrateur** ou **Consultation seulement** à ce formulaire. Les personnes qui n'ont que l'autorisation **Modifier les formulaires** lisent les réponses d'une personne depuis sa fiche. Assurez-vous que les bonnes personnes de votre équipe ont accès aux formulaires dont elles ont besoin en gérant les rôles dans l'onglet **Membres du formulaire** -- voir [Accès et autorisations des formulaires](./form-access.md).
 :::
 
 :::info
@@ -88,5 +88,6 @@ Si un formulaire **Autonome** est configuré pour créer une fiche personne, tou
 ## Étapes suivantes {#next-steps}
 
 - Apprenez à créer et personnaliser des formulaires dans [Créer des formulaires](./creating-forms.md)
+- Décidez qui doit lire les soumissions avec [Accès et autorisations des formulaires](./form-access.md)
 - Ajoutez les personnes issues des soumissions de formulaires à votre [répertoire des personnes](../people/adding-people.md) pour un suivi continu
 - [Liez un formulaire à un groupe](./creating-forms.md#linking-a-form-to-a-group) pour que ses responsables puissent lire les réponses, ou [ajoutez automatiquement les personnes qui soumettent au groupe](./creating-forms.md#automatically-adding-submitters-to-a-group) afin qu'un formulaire d'inscription autonome constitue sa propre liste

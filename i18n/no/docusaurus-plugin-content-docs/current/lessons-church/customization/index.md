@@ -21,7 +21,7 @@ For eksempel kan en leksjon inneholde en håndverksaktivitet som fungerer godt f
 
 - **Fjerne seksjoner** -- Fjern hele seksjoner av en leksjon som ikke gjelder for et bestemt klasserom eller en aldersgruppe.
 - **Fjerne roller eller handlinger** -- Fjern enkeltroller eller handlinger innenfor en seksjon hvis de ikke er nødvendige.
-- **Endre rekkefølgen på innholdet** -- Flytt om på seksjoner og handlinger slik at de følger den flyten du foretrekker for klasserommet ditt.
+- **Endre rekkefølgen på innholdet** -- Flytt om på seksjoner, roller og handlinger slik at de følger den flyten du foretrekker for klasserommet ditt.
 
 ## For én klasse eller globalt
 
@@ -31,6 +31,10 @@ Hver gang du gjør en endring, velger du hvor bredt den skal gjelde:
 - **Alle klassene** -- Endringen gjelder for alle klasserom i menigheten din.
 
 Denne fleksibiliteten gjør at du kan sette opp ulike visninger av den samme leksjonen for ulike aldersgrupper, eller gjøre en endring som gjelder overalt samtidig.
+
+## Hvor du ser resultatet
+
+Tilpassede leksjoner vises i B1-appens fane **Lessons** og i planene i B1 Admin. Den offentlige leksjonssiden på lessons.church beholder leverandørens opprinnelige innhold, og leksjoner fra eksterne leverandører kan ikke tilpasses.
 
 :::tip
 Hvis du er ny på tilpasning, start med ett enkelt klasserom for å se hvordan det fungerer, før du bruker endringer på alle klasserom.

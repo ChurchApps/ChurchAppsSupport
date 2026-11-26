@@ -215,12 +215,12 @@ L'API prend en charge OAuth 2.0 pour les intégrations tierces. Deux types d'oct
 2. **Échanger le code contre un jeton :** `POST /membership/oauth/token` (Publique)
    - Corps : `{ "grant_type": "authorization_code", "code": "...", "client_id": "...", "client_secret": "...", "redirect_uri": "...", "code_verifier": "..." }`
    - Envoyez `code_verifier` lorsque l'étape d'autorisation a utilisé un `code_challenge` ; les clients publics omettent `client_secret`. Les corps en JSON ou encodés en formulaire sont acceptés
-   - Renvoie : `{ "access_token": "...", "token_type": "Bearer", "expires_in": 43200, "refresh_token": "...", "scope": "..." }`
+   - Renvoie : `{ "access_token": "...", "token_type": "Bearer", "expires_in": 604800, "refresh_token": "...", "scope": "..." }`
 
 3. **Renouveler le jeton :** `POST /membership/oauth/token` (Publique)
    - Corps : `{ "grant_type": "refresh_token", "refresh_token": "...", "client_id": "...", "client_secret": "..." }`
 
-Les jetons d'accès expirent après **12 heures**.
+Les jetons d'accès expirent après **7 jours** par défaut (`expires_in` vaut `604800` secondes). Une API auto-hébergée peut modifier cette durée avec la variable d'environnement `OAUTH_ACCESS_TOKEN_SECONDS`. Les jetons de rafraîchissement expirent après **90 jours**. Voir [Applications connectées](../connected-apps.md#refresh-token) pour savoir comment les jetons de rafraîchissement tournent.
 
 ### Flux du code d'appareil (RFC 8628)
 

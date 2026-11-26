@@ -74,6 +74,7 @@ Siga o guia [Editor de páginas](../website/page-editor.md) para:
 
 1. Adicionar um elemento **Calendário** a uma página do seu site B1 para exibir o calendário curado
 2. Adicionar um elemento **Navegador de grupos** (ou **Lista de grupos**) para que os visitantes possam conhecer os grupos disponíveis e saber como participar
+3. Para divulgar seus grupos em um boletim ou em um slide, clique em **Compartilhar** na página **Grupos** (ou na página de um grupo) para obter um link e um QR code que abre a sua página pública de grupos (ou a página daquele grupo). Veja [Compartilhando um link de grupo](../groups/creating-groups.md#sharing-a-group-link)
 
 ## Passo 6: Experiência do membro {#step-6-member-experience}
 
@@ -81,7 +82,8 @@ Os membros podem descobrir, entrar e participar de grupos pelo celular ou pelo c
 
 1. Os membros navegam e entram em grupos no [B1.church](../../b1-church/groups/browsing-groups.md)
 2. Os membros do grupo podem ver detalhes e calendários e publicar em [conversas](../../b1-church/groups/conversations.md)
-3. Todos os recursos de grupo também estão disponíveis no [B1 App](../../b1-church/groups/index.md)
+3. Os líderes de grupo podem aprovar ou recusar [solicitações de entrada](../../b1-church/groups/join-requests.md#approving-requests-as-a-leader) diretamente na página do grupo
+4. Todos os recursos de grupo também estão disponíveis no [B1 App](../../b1-church/groups/index.md)
 
 :::info
 Os membros veem seus grupos, os próximos eventos e as conversas do grupo tanto na web quanto no celular. Tudo permanece sincronizado.

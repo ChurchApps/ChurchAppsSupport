@@ -15,7 +15,7 @@ Hinahayaan ka ng mga headcount na itala ang simpleng kabuuang bilang ng attendan
 <h4>Bago Ka Magsimula</h4>
 
 - Dapat na naka-configure ang iyong mga campus, serbisyo, at oras ng serbisyo. Tingnan ang [Attendance Setup](setup.md).
-- Ang paglalagay ng headcount ay nangangailangan ng **Attendance &gt; Edit** na permission; ang pagtingin sa trend report ay nangangailangan ng **Attendance &gt; View**. Tingnan ang [Roles & Permissions](../settings/roles-permissions.md).
+- Ang paglalagay ng headcount ay nangangailangan ng **Edit Attendance** na permission; ang pagtingin sa trend report ay nangangailangan ng **View Attendance**. Tingnan ang [Roles & Permissions](../settings/roles-permissions.md).
 
 </div>
 
@@ -35,7 +35,7 @@ Ang mga headcount ay alternatibo na kabuuan lamang ng [Recording Attendance](rec
    - **Headcount** -- ang kabuuang bilang ng taong present (buong numero, 0 o higit pa)
 4. I-click ang **Save**.
 
-Nakalista sa **Recent Headcounts** table sa tabi ng form ang iyong huling ilang entry, kasama ang petsa, serbisyo, oras ng serbisyo, grupo, at bilang. I-click ang isang row para ibalik ito sa form kung kailangan mong itama o burahin ito.
+Nakalista sa **Recent Headcounts** table sa tabi ng form ang iyong mga entry kasama ang **Date**, **Service**, **Service Time**, **Group**, at **Headcount**. I-click ang isang row para ibalik ito sa form, na magpapalit ng title nito sa **Edit Headcount**; baguhin ang mga value at i-click ang **Save**, i-click ang **Delete** at kumpirmahin para burahin ang entry, o i-click ang **Cancel** para bumalik sa pagpasok ng bagong entry. Pagkatapos ng bawat save, pinananatili ng form ang serbisyo, oras ng serbisyo, at petsang ginamit mo para mabilis mong maipasok ang susunod na bilang.
 
 ## Headcount Trend Report {#headcount-trend-report}
 

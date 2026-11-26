@@ -38,7 +38,12 @@ Klikk på en flettefeltbrikke over emnet eller innholdet for å sette den inn de
 
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` -- Mottakerens navn
 - `{{email}}` -- Mottakerens e-postadresse
+- `{{donorNumber}}` -- **Donor Number** på mottakerens [personpost](../people/adding-people.md), nyttig i gavebrev og takkebrev. Feltet er tomt for personer som ikke har ett. **Forhåndsvis** viser eksempelnummeret 1042.
 - `{{churchName}}` -- Menighetens navn
+
+:::info
+`{{donorNumber}}` fylles inn når en mal sendes av en handling **Send e-post** eller **Send tekstmelding** i en [arbeidsflyt](../serving/workflows.md#sending-email), eller i en tekstmelding til én enkelt person fra personposten. I andre e-poster og tekstmeldinger, for eksempel meldinger til en hel gruppe, blir feltet tomt.
+:::
 
 ### Flettefelt for gaver {#gift-merge-fields}
 
@@ -54,7 +59,7 @@ Disse feltene fylles bare inn når e-posten sendes av en [arbeidsflyt](../servin
 En mal med kategorien **Tekst** er en ren tekstmelding for tekstmeldinger, ikke e-post:
 
 - Den har ikke emne. Tekstredigeringsverktøyet erstattes av en enkel boks for **tekstmelding** som tar opptil 1 600 tegn.
-- Brikkene for flettefelt over boksen setter inn `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}` eller [flettefeltene for gaver](#gift-merge-fields) der markøren står. I en tekst blir `{{receipt}}` til én linje, for eksempel *$50.00 til Generelt fond 8. nov. 2026*.
+- Brikkene for flettefelt over boksen setter inn `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{donorNumber}}`, `{{churchName}}` eller [flettefeltene for gaver](#gift-merge-fields) der markøren står. I en tekst blir `{{receipt}}` til én linje, for eksempel *$50.00 til Generelt fond 8. nov. 2026*.
 - Tekstmaler vises i velgeren **Last inn mal (valgfritt)** i tekstvinduet for en [gruppe](../groups/group-members.md#texting-group-members) eller en enkelt person. Når du velger en, fylles meldingen inn, og du kan fortsatt redigere den før du sender.
 - De vises også i listen **Start fra en mal** i handlingen [Send tekstmelding](../serving/workflows.md#sending-a-text) i arbeidsflyter.
 - De utelates fra velgerne for e-postmaler, inkludert handlingen **Send e-post** i arbeidsflyter.

@@ -4,7 +4,7 @@ sidebar_label: "Pagsisimula"
 description: "Hanapin ang site ng B1.church ng iyong simbahan, gumawa ng iyong member account, at tingnan ang iniaalok ng portal, mula sa mga grupo at pagbibigay hanggang sa check-in at mga plano."
 ---
 
-# Pagsisimula sa B1.church
+# Pagsisimula sa B1.church {#getting-started-with-b1church}
 
 <div class="article-intro">
 
@@ -52,6 +52,9 @@ Gumagana ang B1.church sa anumang mobile browser. Para sa mas parang app na kara
 
 ## Mga Susunod na Hakbang {#next-steps}
 
-- [Pag-log In](./logging-in.md) -- Alamin kung paano mag-sign in at pamahalaan ang iyong session.
+- [Pag-log In](./logging-in.md) -- Alamin kung paano mag-sign in (gamit ang password o code na ipinadala sa email) at pamahalaan ang iyong session.
 - [Pag-navigate sa B1App](./navigating.md) -- Alamin ang daan sa member portal.
 - [Pag-install bilang App (PWA)](./installing-pwa.md) -- Idagdag ang B1.church sa home screen ng iyong telepono.
+- [The Me Page](./me-page.md) -- Lahat ng paparating para sa iyo, kasama ang [My Tasks](./my-tasks.md), [My Forms](./my-forms.md), at [My Attendance](./my-attendance.md).
+- [Pagsagot sa Mga Form](./filling-out-forms.md) -- Sagutin ang form na ibinahagi ng simbahan sa pamamagitan ng link, QR code, o sa isang grupo.
+- [Pag-edit ng Iyong Profile](./editing-your-profile.md) at [Notification Preferences](./notification-preferences.md) -- Panatilihin ang iyong mga detalye at alerto ayon sa gusto mo.

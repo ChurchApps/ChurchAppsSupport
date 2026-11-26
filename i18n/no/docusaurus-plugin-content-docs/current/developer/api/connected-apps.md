@@ -107,7 +107,7 @@ Bruk denne når enheten ikke har en nettleser. Definert av RFC 8628.
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 
@@ -126,7 +126,7 @@ Bruk denne når enheten ikke har en nettleser. Definert av RFC 8628.
 
 B1 SDK-en inkluderer `B1OAuthClient.awaitDeviceToken(...)`, som kjører polling-løkken for deg med fornuftig RFC-kompatibel backoff.
 
-### Oppdateringstoken
+### Oppdateringstoken {#refresh-token}
 
 Dette er alltid tilgjengelig som en frittstående forespørsel når du har et `refresh_token`:
 

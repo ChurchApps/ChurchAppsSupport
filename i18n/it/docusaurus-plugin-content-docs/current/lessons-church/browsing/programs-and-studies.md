@@ -33,23 +33,24 @@ I contenuti sono organizzati dal più ampio al più specifico:
 Per esplorare i programmi:
 
 1. Visita la home page di Lessons.church.
-2. Scorri l'elenco dei programmi disponibili o guarda i programmi in evidenza in cima.
-3. Clicca sul **nome di un programma** o sulla sua immagine per aprire la pagina del programma.
+2. Scorri le fasce **Programmi disponibili**, oppure usa le immagini per età nel banner per saltare a un programma.
+3. Clicca **Scopri di più** su un programma, oppure su una delle miniature dei suoi studi.
 
 Ogni pagina del programma include:
 
-- **Descrizione** -- Una panoramica di cosa tratta il materiale didattico e a chi è destinato.
-- **Immagine del programma** -- Un'identità visiva per la serie.
-- **Video di anteprima** -- Alcuni programmi includono un breve video di anteprima così puoi vedere lo stile e la qualità del contenuto prima di impegnarti.
-- **Studi** -- Un elenco di tutti gli studi del programma, che possono essere organizzati in categorie.
+- **Nome e descrizione in una riga** in cima, con l'immagine del programma.
+- **Guarda l'anteprima** -- I programmi che includono un video di anteprima mostrano questo pulsante. Clicca per riprodurre l'anteprima in una finestra; clicca **Chiudi** per tornare indietro.
+- **Studi** -- La descrizione completa del programma, seguita dai suoi studi. I programmi che organizzano gli studi in categorie mostrano una fila di schede: **Tutti** più una scheda per categoria, in ordine alfabetico. Clicca una scheda per filtrare; gli studi di una categoria compaiono nell'ordine impostato dal fornitore.
+
+Ogni scheda di studio mostra la sua immagine, la sua durata (**1 settimana**, **4 settimane** e così via, una settimana per lezione), il nome e l'inizio della descrizione. Clicca sulla scheda per aprire lo studio.
 
 ## Sfogliare gli studi
 
 Dalla pagina di un programma:
 
-1. Sfoglia l'elenco degli studi. Se il programma organizza gli studi in categorie, li vedrai raggruppati di conseguenza.
-2. Clicca sul **nome di uno studio** per aprire la pagina dello studio.
-3. La pagina dello studio mostra tutte le lezioni incluse in quello studio, elencate nell'ordine di insegnamento.
+1. Clicca su una scheda di studio. La pagina dello studio mostra il nome del programma come link di navigazione sopra il nome dello studio.
+2. Leggi la descrizione dello studio sotto **Lezioni**, poi scorri le schede delle lezioni. Le lezioni compaiono nell'ordine di insegnamento.
+3. Ogni scheda di lezione mostra l'immagine della lezione, il suo nome breve (ad esempio "Lezione 3"), il titolo e l'inizio della descrizione. Clicca **VEDI DI PIÙ** o un punto qualsiasi della scheda per aprire la lezione.
 
 Da qui, puoi cliccare su qualsiasi lezione per vederne il contenuto completo, incluse sezioni, ruoli e materiali scaricabili. Vedi [Visualizzazione delle lezioni](./viewing-lessons.md) per una guida dettagliata.
 

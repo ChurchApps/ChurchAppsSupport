@@ -18,7 +18,7 @@ Når du åpner **Forms**, ser du disse fanene:
 - **Forms** – viser alle aktive skjemaer.
 - **Archived Forms** – viser skjemaer som er arkivert. Du kan gjenopprette arkiverte skjemaer når som helst. Denne fanen vises først når minst ett skjema er arkivert.
 
-Et antall skjemaer vises over listen. Hvert skjema i listen viser navnet sitt og, for frittstående skjemaer, den offentlige nettadressen som du kan dele eksternt (skjemaer av typen People viser **Person profile form** i stedet). Hold musepekeren over en rad (på telefon vises lenkene alltid) for å se handlingene: **Edit**, **Print**, **QR Code** (bare frittstående skjemaer), **Duplicate** og **Archive**. Arkiverte skjemaer viser **Print** og **Restore**.
+Et antall skjemaer vises over listen. Hvert skjema i listen viser navnet sitt og, for frittstående skjemaer, den offentlige nettadressen som du kan dele eksternt (skjemaer av typen People viser **Person profile form** i stedet). Hold musepekeren over en rad (på telefon vises lenkene alltid) for å se handlingene: **Edit**, **Print**, **QR Code** (bare frittstående skjemaer), **Duplicate** og **Archive**. Arkiverte skjemaer viser **Print** og **Restore**. **Edit**, **Duplicate**, **Archive** og **Restore** vises bare for skjemaer du kan administrere – se [Tilgang til skjemaer og tillatelser](./form-access.md).
 
 ## Hva du kan gjøre {#what-you-can-do}
 
@@ -33,21 +33,24 @@ Fra siden Forms kan du:
 
 ## Arbeide med et skjema {#working-with-a-form}
 
-Klikk på et skjemanavn for å åpne det. Venstre side av siden viser skjemaets navn, type og offentlige lenke, med en knapp **Edit Form** for [innstillingene](./creating-forms.md#configuring-form-properties) og en lenke **Forms** tilbake til listen. Skjemaet har opptil tre faner, avhengig av tilgangen din:
+Klikk på et skjemanavn for å åpne det. Venstre side av siden viser skjemaets navn, type (**People** eller **Stand Alone**), tilgang (**Public** eller **Restricted**, for frittstående skjemaer) og **Archived** når det er arkivert, i tillegg til den offentlige lenken og beskrivelsen. Der finnes også en knapp **Edit Form** for [innstillingene](./creating-forms.md#configuring-form-properties) og en lenke **Forms** tilbake til listen. Skjemaet har opptil tre faner, avhengig av tilgangen din (se [Tilgang til skjemaer og tillatelser](./form-access.md#what-each-person-sees)):
 
-- **Questions** – bygg opp skjemaet ved å legge til felt av ulike typer. Se [Opprette skjemaer](./creating-forms.md) for detaljer.
+- **Questions** – bygg opp skjemaet ved å legge til felt av ulike typer, og vis et spørsmål bare når et tidligere spørsmål er besvart. Se [Opprette skjemaer](./creating-forms.md) for detaljer.
 - **Form Members** – styr hvem som kan åpne og administrere skjemaet (bare frittstående skjemaer).
 - **Form Submissions** – se svar som er sendt inn. Se [Administrere innsendinger](./managing-submissions.md) for detaljer.
+
+Når bare én fane er tilgjengelig for deg, åpnes den direkte uten fanelinje.
 
 :::tip
 Skjemaer med en offentlig nettadresse kan deles via lenke, bygges inn på nettstedet ditt eller tas med i e-poster. Dette gjør det enkelt å samle inn informasjon fra folk som kanskje ikke har en konto i menigheten.
 :::
 
 :::info
-Du kan styre hvem som har tilgang til hvert skjema via fanen **Form Members**. Gi **Admin** eller **View Only**-roller for å gi teamet ditt riktig tilgangsnivå.
+Å åpne siden Forms krever **Form Admin** eller **Edit Forms**. Du kan også gi enkeltpersoner tilgang til ett frittstående skjema via fanen **Form Members**, som **Admin** eller **View Only**. Se [Tilgang til skjemaer og tillatelser](./form-access.md).
 :::
 
 ## Lær mer {#learn-more}
 
 - [Opprette skjemaer](./creating-forms.md) – trinnvis veiledning for å lage skjemaer og legge til spørsmål.
 - [Administrere innsendinger](./managing-submissions.md) – hvordan du ser og administrerer svar på skjemaer.
+- [Tilgang til skjemaer og tillatelser](./form-access.md) – hvem som kan administrere, lese og fylle ut hvert skjema.

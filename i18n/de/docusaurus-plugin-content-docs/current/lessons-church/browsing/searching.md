@@ -20,9 +20,11 @@ Wenn Sie wissen, welches Thema Sie unterrichten möchten, aber nicht sicher sind
 
 ## So suchen Sie
 
-1. Klicken Sie oben auf der Lessons.church-Seite auf das Symbol **Suche**, um das Suchfeld zu öffnen.
-2. Geben Sie ein Stichwort oder eine Phrase ein (zum Beispiel „Vergebung", „David und Goliath" oder „Gebet"). Passende Ergebnisse erscheinen während der Eingabe in einer Liste unter dem Feld -- klicken Sie auf eines, um direkt dorthin zu gelangen.
-3. Drücken Sie **Enter**, um die vollständige Ergebnisseite zu öffnen.
+1. Klicken Sie im Kopfbereich jeder Lessons.church-Seite auf das Feld **Suche...**. Auf dem Telefon tippen Sie auf das Suchsymbol.
+2. Geben Sie mindestens zwei Zeichen eines Stichworts oder einer Phrase ein (zum Beispiel „Vergebung“, „David und Goliath“ oder „Gebet“). Bis zu acht passende Ergebnisse erscheinen während der Eingabe in einer Liste unter dem Feld -- klicken Sie auf eines, um direkt dorthin zu gelangen.
+3. Drücken Sie **Enter** oder klicken Sie auf **Alle Ergebnisse anzeigen**, um die vollständige Ergebnisseite zu öffnen. Sie zeigt, wie viele Ergebnisse gefunden wurden, und ordnet sie als Karten an.
+
+Klicken Sie auf das **X** im Feld, um Ihre Suche zu löschen.
 
 ## Wie die Suche funktioniert
 
@@ -30,7 +32,7 @@ Die Suche durchsucht die Namen, Beschreibungen, Kategorien und Altersgruppen jed
 
 ## Ergebnisse navigieren
 
-Jedes Ergebnis ist als **Programm**, **Studienreihe** oder **Lektion** gekennzeichnet, zusammen mit seiner Altersgruppe, falls eine festgelegt ist. Studienreihen zeigen, zu welchem Programm sie gehören, und Lektionen zeigen ihre Studienreihe und ihr Programm. Klicken Sie auf ein beliebiges Ergebnis, um direkt zu dieser Seite zu gelangen. Eine Lektionsseite zeigt den vollständigen Inhalt, Abschnitte, Rollen und herunterladbare Materialien.
+Jedes Ergebnis ist als **Programm**, **Studienreihe** oder **Lektion** gekennzeichnet, zusammen mit seiner Altersgruppe, falls eine festgelegt ist. Studienreihen zeigen, zu welchem Programm sie gehören, und Lektionen zeigen ihr Programm und ihre Studienreihe. Studienreihen und Programme zeigen außerdem, wie viele Lektionen sie enthalten, und alle Kategorien, zu denen eine Studienreihe gehört, erscheinen als kleine Schlagwörter. Klicken Sie auf ein beliebiges Ergebnis, um direkt zu dieser Seite zu gelangen. Eine Lektionsseite zeigt den vollständigen Inhalt, Abschnitte, Rollen und herunterladbare Materialien.
 
 ## Wann die Suche sinnvoll ist
 

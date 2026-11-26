@@ -44,7 +44,7 @@ Mailchimp 대상자를 B1과 자동으로 동기화 상태로 유지하세요. �
 4. 관련 이벤트는 미리 선택되어 있습니다. 원하지 않는 항목은 선택을 해제하세요(예: 사람 이벤트는 켜 두고 그룹 태그는 건너뛰기).
 5. 저장하세요. B1은 저장을 받아들이기 전에 Mailchimp에서 키와 대상자를 확인합니다. 오타가 있으면 즉시 이유와 함께 실패합니다.
 
-웹훅을 다시 열고 언제든지 **Send Test Event**를 클릭하여 연결을 다시 확인할 수 있습니다(Mailchimp의 경우 샘플 구독자를 보내는 대신 키와 대상자를 확인합니다). 모든 동기화 시도는 Mailchimp의 실제 응답과 함께 웹훅의 전송 기록에 남으며, 실패한 전송은 약 5일 동안 점진적으로 자동 재시도됩니다.
+웹훅을 다시 열고 언제든지 **Send Test Event**를 클릭하여 연결을 다시 확인할 수 있습니다(Mailchimp의 경우 샘플 구독자를 보내는 대신 키와 대상자를 확인합니다). 모든 동기화 시도는 Mailchimp의 실제 응답과 함께 웹훅의 전송 기록에 남으며, 실패한 전송은 약 11일 동안 점진적으로 자동 재시도됩니다.
 
 ## 초기 가져오기 {#initial-import}
 
@@ -64,9 +64,9 @@ Mailchimp 대상자를 B1과 자동으로 동기화 상태로 유지하세요. �
 - **태그 이름은 그룹/목록 이름입니다.** 그룹이나 목록의 이름을 바꾸면 새 이름으로 태그가 붙기 시작합니다. 기존 구독자에게 있던 이전 태그는 Mailchimp에서 직접 제거하기 전까지 남아 있습니다.
 - **Mailchimp의 연락처 한도는 여전히 적용됩니다** — 동기화로 무료 요금제 대상자가 한도를 넘으면 전송 기록에 `Member limit reached` 오류가 기록됩니다.
 
-## 기타 활용 예시 (Zapier / Make) {#other-recipes-zapier--make}
+## 기타 활용 예시 (Zapier) {#other-recipes-zapier}
 
-대상자 동기화 이외의 작업, 예를 들어 `donation.created`에서 헌금자에게 태그 붙이기, Mailchimp → B1 역방향 동기화, 또는 완전히 다른 이메일 플랫폼(Constant Contact, Brevo 등)과의 동기화는 여전히 [Zapier](../zapier.md) 또는 [Make](../make.md)로 할 수 있습니다. 두 도구 모두 같은 웹훅 이벤트에서 트리거됩니다:
+대상자 동기화 이외의 작업, 예를 들어 `donation.created`에서 헌금자에게 태그 붙이기, Mailchimp → B1 역방향 동기화, 또는 완전히 다른 이메일 플랫폼(Constant Contact, Brevo 등)과의 동기화는 여전히 [Zapier](../zapier.md)로 할 수 있으며, Zapier는 같은 웹훅 이벤트에서 트리거됩니다:
 
 - **헌금자에게 태그 붙이기:** B1 *New Donation* → B1 *Find Person* → Mailchimp *Add Subscriber to Tag* (`Gave-2026`)
 - **양방향:** Mailchimp *New Subscriber* → B1 *Create Person*

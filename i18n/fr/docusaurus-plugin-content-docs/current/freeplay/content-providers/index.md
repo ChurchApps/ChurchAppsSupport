@@ -15,14 +15,16 @@ Les fournisseurs de contenu sont des services externes qui fournissent des suppo
 
 FreePlay comprend actuellement les fournisseurs suivants :
 
-- **[Lessons.church](../../lessons-church/index.md)** - Programme d'enseignement pour le ministère des enfants, gratuit et open source
-- **Bible Project** - Vidéos et ressources explorant la Bible
-- **SignPresenter** - Contenus de présentation et d'affichage destinés aux églises
-- **B1.church** - Contenu provenant de votre propre configuration B1 d'église
-- **GO! Curriculum** - Programme de gocurriculum.com, organisé par tranche d'âge (**Elementary** et **Preschool**), puis par collection et par leçon. Vous ne voyez que les tranches d'âge et les vidéos incluses dans votre abonnement Go
-- **Dropbox** - Parcourez et lisez des images et des vidéos de votre propre Dropbox
-- **Jesus Film Project** - Films et extraits vidéo du Jesus Film Project
-- **OneDrive** - Parcourez et lisez des images, des vidéos et des fichiers audio de votre propre Microsoft OneDrive
+- **SignPresenter** - Contenus de présentation et d'affichage destinés aux églises. Se connecte avec un code QR et un code court
+- **[Lessons.church](../../lessons-church/index.md)** - Programme d'enseignement pour le ministère des enfants, gratuit et open source. Aucune connexion nécessaire
+- **B1.Church** - Le plan de service en cours de votre propre configuration B1 Admin. Se connecte avec un code QR et un code court, et peut fournir **Le plan du jour** -- voir [Lecture du plan du jour](../plan-mode/playing-todays-plan.md)
+- **Bible Project** - Vidéos et ressources explorant la Bible. Aucune connexion nécessaire
+- **Dropbox** - Parcourez et lisez des images et des vidéos de votre propre Dropbox. Connectez-vous depuis votre téléphone
+- **Jesus Film Project** - Films et extraits vidéo du Jesus Film Project. Aucune connexion nécessaire
+- **GO! Curriculum** - Programme de gocurriculum.com, organisé par tranche d'âge (**Elementary** et **Preschool**), puis par collection et par leçon. Vous ne voyez que les tranches d'âge et les vidéos incluses dans votre abonnement Go. Connectez-vous depuis votre téléphone
+- **OneDrive** - Parcourez et lisez des images, des vidéos et des fichiers audio de votre propre Microsoft OneDrive. Connectez-vous avec votre compte Microsoft depuis votre téléphone
+
+Les cartes apparaissent dans cet ordre sur l'écran **Fournisseurs de contenu**. Voir [Connexion aux fournisseurs](./connecting-providers.md) pour chaque méthode de connexion.
 
 :::note
 Google Drive et FreeShow ne sont plus affichés dans l'application FreePlay TV. Pour utiliser le contenu de Google Drive sur vos téléviseurs, connectez-le dans [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers), ajoutez les fichiers à une playlist, puis planifiez cette playlist.

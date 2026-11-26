@@ -118,6 +118,31 @@ Adicione as pessoas selecionadas a um [fluxo de trabalho](../serving/workflows.m
 2. Escolha o fluxo de trabalho
 3. Clique em **Aplicar**
 
+### Enviar e-mail às pessoas selecionadas {#email-selected-people}
+
+Envie um e-mail formatado a todas as pessoas selecionadas. **E-mail** aparece no menu **Ações** para a equipe que pode editar membros de grupos.
+
+1. Clique em **Ações** → **E-mail**
+2. A caixa **Enviar e-mail para N pessoas selecionadas** mostra quantas das pessoas selecionadas receberão o e-mail; quem não tem um endereço de e-mail cadastrado é ignorado
+3. Opcionalmente, escolha um e-mail salvo em **Carregar modelo (opcional)** e, em seguida, informe o **Assunto** e escreva a mensagem. Os chips de campos de substituição (**Primeiro nome**, **Sobrenome**, **Nome de exibição**, **E-mail** e **Nome da igreja**) preenchem os dados de cada destinatário
+4. Marque **Enviar uma cópia para mim** para que o mesmo e-mail também seja enviado ao seu endereço
+5. Clique em **Enviar e-mail**. Um resumo mostra quantos e-mails foram enviados e quantas pessoas foram ignoradas
+
+Isso usa o mesmo envio de e-mails, a mesma revisão da igreja e os mesmos limites diários de [enviar um e-mail a um grupo](../groups/group-members.md#emailing-group-members).
+
+### Enviar mensagem de texto às pessoas selecionadas {#text-selected-people}
+
+Depois que a sua igreja conectar um [provedor de mensagens de texto](../settings/church-settings.md#texting), quem pode enviar mensagens de texto também verá **Texto** no menu **Ações**.
+
+1. Clique em **Ações** → **Texto**
+2. A caixa **Enviar texto para N pessoas selecionadas** mostra quantas das pessoas selecionadas receberão a mensagem. Pessoas sem celular cadastrado e pessoas que optaram por não receber mensagens de texto são ignoradas
+3. Opcionalmente, escolha uma mensagem salva em **Carregar modelo (opcional)** e, em seguida, digite a sua mensagem. Clique em um chip de campo (**Primeiro nome**, **Sobrenome**, **Nome de exibição** ou **Nome da igreja**) para personalizá-la
+4. Clique em **Enviar**
+
+:::tip
+Combine essas ações com um filtro ou uma [lista salva](./searching-people.md) para alcançar um público específico, como todos que visitaram neste mês, sem precisar criar um grupo antes.
+:::
+
 ### Excluir pessoas {#delete-people}
 
 Exclua as pessoas selecionadas do banco de dados da sua igreja:
@@ -132,6 +157,10 @@ As pessoas excluídas desaparecem do seu diretório, dos grupos e das pesquisas.
 
 Você não pode selecionar a si mesmo, por isso não é possível excluir ou editar em massa o seu próprio registro.
 
+
+## Desfazendo uma ação em massa {#undoing-a-bulk-action}
+
+**Definir situação de membro**, **Definir estado civil**, **Definir gênero**, **Definir exclusão do diretório**, **Definir campus**, **Adicionar a grupo**, **Remover do grupo** e **Excluir** são, cada uma, registrada como um lote. Se alguma delas tiver sido aplicada às pessoas erradas, um administrador com **Editar configurações da igreja** pode abrir **Configurações > Lotes**, encontrar o lote (por exemplo, *Atualização em massa de 42 pessoas*) e clicar em **Desfazer** em até 30 dias para devolver cada registro afetado ao estado anterior. Registros que alguém editou depois da ação em massa são ignorados. **Definir campo personalizado** e **Adicionar ao fluxo de trabalho** não são registrados como lotes. Veja [Lotes](../settings/batches.md).
 
 ## Boas práticas {#best-practices}
 

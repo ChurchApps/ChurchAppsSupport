@@ -69,11 +69,25 @@ Les donateurs de la page de dons publique peuvent cocher **Donner anonymement**.
 
 Lorsqu'un don récurrent sur Stripe échoue (par exemple, une carte expirée ou refusée), le débit échoué apparaît sous **Dons > Dons échoués** avec le donateur, le montant, la date et la raison donnée par la passerelle. Cliquez sur **Réessayer** pour relancer le débit une fois que le donateur a mis à jour son mode de paiement.
 
-B1 envoie aussi un courriel au donateur lorsque le débit échoue, puis de nouveau trois et sept jours plus tard si le paiement n'a toujours pas abouti, avec un lien pour mettre à jour son mode de paiement dans B1.church.
+B1 envoie aussi un courriel au donateur lorsque le débit échoue, puis de nouveau trois et sept jours plus tard si le paiement n'a toujours pas abouti, avec un lien pour mettre à jour son mode de paiement dans B1.church. Consultez [Dons récurrents échoués](failed-gifts.md) pour la page, les courriels et le panneau **Événements échoués** de la page Lots.
 
 :::info
 Si votre église a configuré Stripe avant l'existence de cette fonctionnalité, ouvrez **Paramètres** > **Dons**, cliquez sur modifier, puis cliquez une fois sur **Enregistrer**. Cela actualise le webhook Stripe afin que les débits échoués soient signalés à B1.
 :::
+
+## Litiges de carte perdus (Stripe)
+
+Si un donateur conteste un don par carte auprès de sa banque et que Stripe signale que l'église a **perdu** le litige, B1 marque le don **Remboursé**, comme pour un remboursement. Il sort alors des relevés de dons, des totaux et des rapports. Les litiges gagnés par l'église, ou qui se terminent autrement, laissent le don inchangé.
+
+:::info
+Si votre église a configuré Stripe avant novembre 2026, ouvrez **Paramètres** > **Dons**, cliquez sur modifier, puis cliquez une fois sur **Enregistrer**. Cela actualise le webhook Stripe afin que B1 soit informé de la clôture d'un litige.
+:::
+
+## Modes de paiement utilisés par un don récurrent
+
+Une carte ou un compte bancaire enregistré ne peut pas être supprimé tant qu'un des dons récurrents actifs du donateur y est débité. Une tentative affiche : « Ce mode de paiement est utilisé par un don récurrent. Déplacez le don vers un autre mode de paiement, puis supprimez celui-ci. » Cela s'applique au personnel qui gère les modes de paiement d'un donateur, et pas seulement aux membres. Modifiez d'abord le don récurrent pour utiliser un autre mode, ou annulez-le, puis supprimez l'ancien mode.
+
+Cette vérification fonctionne pour Stripe, Kingdom Funding et Paystack. Pour PayPal, B1 ne peut pas savoir quel mode de paiement utilise un don récurrent ; la suppression se fait donc comme auparavant.
 
 ## Ajouter une page de dons à votre site B1.church {#adding-a-donation-page-to-your-b1church-site}
 
@@ -92,7 +106,9 @@ Pour trouver l'URL de vos dons, allez dans **B1 Admin** et cliquez sur l'icône 
 
 `https://yoursubdomain.b1.church/donate`
 
-Partagez ce lien sur votre site web, dans vos courriels ou dans votre feuillet dominical afin que les membres sachent où donner en ligne.
+Partagez ce lien sur votre site web, dans vos courriels ou dans votre feuillet dominical afin que les membres sachent où donner en ligne. Pour intégrer le formulaire de don directement sur un site web que vous hébergez hors de B1, consultez [Intégrer B1 sur votre propre site web](../website/embedding.md).
+
+Vous pouvez aussi cliquer sur **Lien de la page de dons** en haut de **Dons > Fonds** pour copier ce lien ou le télécharger sous forme de code QR (**Télécharger le PNG**).
 
 ### Liens avec un fonds et un montant prédéfinis {#links-with-a-preset-fund-and-amount}
 
@@ -102,13 +118,38 @@ Pour diriger directement les donateurs vers un fonds précis, allez dans **Dons 
 
 Les mêmes paramètres fonctionnent dans l'élément **Lien de don** du générateur de site web.
 
+### Liens qui démarrent sur un don récurrent {#links-that-start-on-a-recurring-gift}
+
+Les boîtes de dialogue **Lien de don** et **Lien de la page de dons** comportent une case **Démarrer comme don récurrent**. Si vous la cochez, le lien (et son code QR) reçoit `recurring=1`, par exemple :
+
+`https://yoursubdomain.b1.church/donate?fundId=FUND_ID&amount=25&recurring=1`
+
+Le formulaire de don s'ouvre alors avec **Récurrent** sélectionné au lieu de don unique. Les donateurs voient toujours les deux options et peuvent passer à un don unique avant de donner. Utilisez-le pour un bouton « Donner chaque mois » ou un code QR sur une carte d'engagement.
+
+:::info
+Les membres déjà connectés sont envoyés de `/donate` vers leur propre page **Dons**. Le fonds, le montant et le choix récurrent du lien sont conservés, et le formulaire de don s'ouvre prêt à être complété.
+:::
+
+Si un fonds a une **Description** (définie sur la page [Fonds](funds.md#fund-descriptions-on-the-giving-form)), elle s'affiche sous le fonds lorsqu'un donateur ouvre le lien de ce fonds.
+
 ## Notifications de dons {#donation-notifications}
 
 Stripe envoie un courriel de notification à chaque don reçu. Pour modifier l'adresse courriel de notification, allez dans le tableau de bord Stripe, cliquez sur votre profil en haut à droite, choisissez **Profil**, puis mettez à jour votre adresse courriel.
 
+## Courriels aux donateurs {#donor-emails}
+
+B1 envoie ses propres courriels aux donateurs, au nom de votre église et avec votre **Logo pour fond clair** en haut, de sorte que vous n'avez pas besoin d'un processus de reçu distinct pour les dons en ligne :
+
+- **Merci pour votre don** -- envoyé à l'adresse courriel du don dès qu'un don unique réussit ou qu'un don récurrent est configuré. Il liste chaque **Fonds** et **Montant** ; lorsque le donateur a couvert les frais de traitement, il ajoute une ligne **Frais de transaction** et le **Total**. Pour un don récurrent, il indique aussi l'**Intervalle** et la date de début, et contient un lien « Modifiez votre abonnement ici ! » vers la page Dons du donateur dans B1.church. Les donateurs anonymes le reçoivent aussi, puisqu'ils saisissent tout de même un courriel.
+- **Votre don récurrent nécessite votre attention** et **Votre don récurrent a été annulé** -- envoyés lorsqu'un débit récurrent échoue et si Stripe finit par annuler l'échéancier. Voir [Dons récurrents échoués](failed-gifts.md#what-the-donor-receives).
+
+Les dons que vous enregistrez à la main dans un lot n'envoient aucun courriel ; imprimez un [reçu](recording-donations.md#printing-a-receipt-for-one-gift) pour ceux-ci si le donateur le souhaite. Pour remercier les donateurs dans vos propres mots, utilisez un [flux de travail](../serving/workflows.md#triggers) « Don · Créé » avec un modèle de courriel.
+
 ## Options de frais de traitement {#processing-fee-options}
 
-Vous pouvez permettre aux donateurs de couvrir facultativement les frais de traitement afin que votre église reçoive le montant total du don. Dans **Paramètres > Dons**, cliquez sur modifier et activez l'interrupteur **Frais de transaction** à côté de vos clés. Les taux utilisés pour calculer les frais se trouvent sous **Frais et relevés** : **Taux fixe** et **Frais de transaction** pour les cartes, et, pour les dons par virement bancaire (ACH) Stripe, un pourcentage et une **Limite maximale**. Ils commencent sur les taux standard de votre fournisseur ; modifiez-les si vos taux négociés diffèrent, puis cliquez sur **Enregistrer**.
+Les donateurs voient toujours une case sur le formulaire de don leur proposant de couvrir les frais de traitement afin que votre église reçoive le montant total : « Je veux bien ajouter ... pour couvrir les frais de transaction afin que vous puissiez conserver 100 % de mon don. » Pour rendre la couverture des frais *obligatoire* plutôt que facultative, allez dans **Paramètres > Dons**, cliquez sur modifier et activez l'interrupteur **Frais de transaction** à côté de vos clés (son texte d'aide indique « Oblige automatiquement les utilisateurs à couvrir les frais de transaction »). Le formulaire affiche alors « Des frais de transaction de ... sont appliqués. » et les frais sont toujours ajoutés au total.
+
+Les taux utilisés pour calculer les frais se trouvent sous **Frais et relevés** : **Taux fixe [ Carte de crédit ]** et **Frais de transaction [ Carte de crédit ]** pour les cartes, et, pour les dons par virement bancaire (ACH) Stripe en dollars américains, **Taux fixe [ ACH ]** (un pourcentage) et **Limite maximale [ ACH ]**. Ils commencent sur les taux standard de votre fournisseur ; modifiez-les si vos taux négociés diffèrent, puis cliquez sur **Enregistrer**. Chaque champ est décrit dans la [Référence des paramètres de dons](giving-settings.md#processing-fee-rates).
 
 :::tip
 Après la configuration, effectuez un petit don test pour vérifier que tout fonctionne avant d'annoncer les dons en ligne à votre communauté.
@@ -155,6 +196,7 @@ Les donateurs finalisent leur paiement dans une fenêtre Paystack sécurisée et
 
 ## Étapes suivantes {#next-steps}
 
+- Consultez chaque champ de **Paramètres > Dons** dans la [Référence des paramètres de dons](giving-settings.md)
 - Utilisez [Importation Stripe](stripe-import.md) pour importer les transactions en ligne dans B1 Admin si elles ne se synchronisent pas automatiquement
 - Consultez vos [Rapports sur les dons](donation-reports.md) pour vérifier que les dons en ligne apparaissent correctement
 - Générez des [Relevés de dons](giving-statements.md) qui incluent à la fois les dons en ligne et les dons hors ligne

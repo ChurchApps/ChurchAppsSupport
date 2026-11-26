@@ -26,7 +26,7 @@ VOMO — платформа для вовлечения волонтёров: л
 
 | Направление | Триггер | Действие |
 |---|---|---|
-| VOMO → B1 | VOMO Membership (создан) | B1: Find Person → Create Person (если человек новый) |
+| VOMO → B1 | VOMO Membership (создан) | B1: Find or Create Person |
 | VOMO → B1 | VOMO Kiosk check-in | B1: Add Group Member в группу «Currently Serving» или запись посещаемости |
 | B1 → VOMO | B1 `person.created` | VOMO: Find Organizer (по адресу электронной почты); иначе собственный шаг |
 | Любое | VOMO Participation (записи) | B1: Add Group Member в группу конкретного проекта |
@@ -47,10 +47,10 @@ VOMO — платформа для вовлечения волонтёров: л
 ### 2. Создайте Zap синхронизации членства {#2-build-the-membership-sync-zap}
 
 1. **Триггер** — VOMO: Membership (событие = `created`).
-2. **Действие** — B1.church: Find Person по адресу электронной почты.
+2. **Действие** — B1.church: Find or Create Person по адресу электронной почты (сопоставьте имя, фамилию и адрес электронной почты волонтёра на случай, если он новый).
 3. **Действие** — B1.church: Add Group Member, добавляя человека из шага 2 в подходящую группу волонтёров.
 
-   Find Person в B1 останавливает Zap с ошибкой «No person found», если совпадений нет. Для волонтёров, которых ещё нет в B1, включите в Zapier обработку ошибок для шага Find Person и в её пути ошибки выполните B1.church: Create Person, затем Add Group Member.
+   *Find or Create Person* сопоставляет полный адрес электронной почты и добавляет волонтёра в B1, если его там нет, поэтому отдельный шаг для волонтёров, которые ещё не есть в B1, не нужен.
 4. Включите Zap. Новые волонтёры VOMO теперь появляются в B1 с нужным членством в группе.
 
 ### 3. (необязательно) Создайте Zap регистрации на киоске {#3-optional-build-the-kiosk-check-in-zap}
@@ -58,8 +58,8 @@ VOMO — платформа для вовлечения волонтёров: л
 1. **Триггер** — VOMO: Kiosk
 2. **Действие** — B1.church: Find Person (по адресу электронной почты)
 3. **Действие** — на ваш выбор:
-   - *Если это учитывается как посещаемость* — Webhooks by Zapier POST на конечную точку B1 `/attendance/visits` (в приложении B1 для Zapier пока нет полноценного действия *Record Attendance*). [API-ключ](/docs/developer/api/api-keys) B1 передаётся в заголовке `Authorization: Bearer cak_…`.
-   - *Если это учитывается как членство в группе* — B1.church: Add Group Member в группу «Currently Serving (Today)», а второй Zap позже в тот же день удаляет их через плановую очистку.
+   - *Если это учитывается как посещаемость* — Webhooks by Zapier POST на конечную точку B1 `/attendance/visits` (в приложении B1 для Zapier нет действия *Record Attendance*). [API-ключ](/docs/developer/api/api-keys) B1 передаётся в заголовке `Authorization: Bearer cak_…`.
+   - *Если это учитывается как членство в группе* — B1.church: Add Group Member в группу «Currently Serving (Today)», а второй Zap позже в тот же день удаляет их действием B1.church: Remove Group Member.
 
 ## Типичные рецепты {#common-recipes}
 
@@ -69,7 +69,7 @@ VOMO — платформа для вовлечения волонтёров: л
 - **Действие** — Filter by Zapier по id проекта, затем
 - **Действие** — B1.church: Add Group Member в группу B1, название которой повторяет проект VOMO.
 
-Когда проект VOMO заканчивается, очистите группу B1 вручную (или дополните это триггером *Participation deleted*, который удаляет их).
+Когда проект VOMO заканчивается, очистите группу B1 вручную (или дополните это триггером *Participation deleted* и действием B1.church: Remove Group Member).
 
 ### Отправить SMS «спасибо, что записались» {#send-a-thanks-for-signing-up-text-via-sms}
 

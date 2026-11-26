@@ -24,19 +24,67 @@ L'app B1.church è costruita e funzionante, ma è ancora in attesa della revisio
 
 </div>
 
-## Trigger e azioni {#triggers-and-actions}
+## Trigger, azioni e ricerche {#triggers-and-actions}
 
-| Tipo | Cosa | Evento / endpoint di B1 |
+### Trigger
+
+Esiste un trigger per ogni [evento webhook](../../developer/api/webhooks.md#event-catalog) di B1, 25 in tutto. Ogni trigger richiede l'ambito **`settings:write`**, perché attivare lo Zap registra un webhook per esso. L'ultima colonna è l'ambito extra che permette a Zapier di caricare record reali della tua chiesa quando provi il trigger. Senza quell'ambito, oppure dove la colonna dice *solo esempio*, il test usa un esempio integrato e il trigger funziona comunque.
+
+| Trigger | Evento di B1 | Si attiva quando | Ambito per i dati di test reali |
+|---|---|---|---|
+| Nuova persona | `person.created` | Una persona viene aggiunta | `people:read` |
+| Persona aggiornata | `person.updated` | Un record di persona viene modificato | `people:read` |
+| Persona eliminata | `person.destroyed` | Una persona viene eliminata o anonimizzata | Solo esempio |
+| Nuovo gruppo | `group.created` | Viene creato un gruppo | Non serve |
+| Gruppo aggiornato | `group.updated` | Le impostazioni di un gruppo vengono modificate | Non serve |
+| Gruppo eliminato | `group.destroyed` | Un gruppo viene eliminato | Solo esempio |
+| Nuovo membro del gruppo | `group.member.added` | Una persona viene aggiunta a un gruppo | `groups:read` |
+| Membro del gruppo rimosso | `group.member.removed` | Una persona viene rimossa da un gruppo | Solo esempio |
+| Nuova richiesta di adesione al gruppo | `group.member.requested` | Una persona chiede di entrare in un gruppo che richiede approvazione | Solo esempio |
+| Nuovo nucleo familiare | `household.created` | Viene creato un nucleo familiare | `people:read` |
+| Nucleo familiare aggiornato | `household.updated` | Un nucleo familiare viene modificato | `people:read` |
+| Nucleo familiare eliminato | `household.destroyed` | Un nucleo familiare viene eliminato | Solo esempio |
+| Nuova donazione | `donation.created` | Un'offerta viene registrata, manualmente o con le donazioni online | `donations:read` |
+| Donazione aggiornata | `donation.updated` | Una donazione esistente viene modificata | `donations:read` |
+| Nuova registrazione di presenza | `attendance.recorded` | La presenza di una persona viene registrata, con il check-in oppure segnandola come presente | Solo esempio |
+| Nuovo check-out dalle presenze | `attendance.checkout` | Una persona viene registrata in uscita da un culto o da una classe | Solo esempio |
+| Nuova sessione di presenze | `session.created` | Viene creata una sessione di presenze (un incontro di gruppo o di culto in una data) | Solo esempio |
+| Nuova risposta a un modulo | `form.submission.created` | Un modulo viene inviato | `forms:write` |
+| Nuovo evento | `event.created` | Viene creato un evento del calendario | Solo esempio |
+| Evento aggiornato | `event.updated` | Un evento del calendario viene modificato | Solo esempio |
+| Evento eliminato | `event.destroyed` | Un evento del calendario viene eliminato | Solo esempio |
+| Nuova registrazione | `registration.created` | Qualcuno si iscrive a un evento | Solo esempio |
+| Registrazione annullata | `registration.cancelled` | Un'iscrizione a un evento viene annullata | Solo esempio |
+| Nuovo membro della lista | `list.member.added` | L'aggiornamento notturno aggiunge una persona a una lista salvata | Solo esempio |
+| Membro della lista rimosso | `list.member.removed` | L'aggiornamento notturno rimuove una persona da una lista salvata | Solo esempio |
+
+Due di questi si comportano diversamente da quanto suggerisce il nome:
+
+- **Nuova donazione** si attiva una sola volta, quando l'offerta viene registrata per la prima volta. Non si attiva di nuovo quando un'offerta in sospeso (ad esempio un bonifico ancora in fase di accredito) si completa in seguito.
+- **Nuovo membro della lista** e **Membro della lista rimosso** si attivano solo per una [lista salvata](../people/lists.md#nightly-refresh) con **Aggiorna ogni notte** selezionato, e si attivano durante quell'aggiornamento notturno, non nel momento in cui una persona inizia o smette di corrispondere.
+
+### Azioni
+
+| Azione | Cosa fa | Ambito |
 |---|---|---|
-| **Trigger** | Nuova persona | `person.created` |
-| **Trigger** | Persona aggiornata | `person.updated` |
-| **Trigger** | Nuova donazione | `donation.created` |
-| **Trigger** | Nuovo membro del gruppo | `group.member.added` |
-| **Trigger** | Nuova risposta a un modulo | `form.submission.created` |
-| **Azione** | Crea persona | aggiunge una nuova persona |
-| **Azione** | Aggiungi donazione | registra una donazione |
-| **Azione** | Aggiungi membro al gruppo | aggiunge una persona a un gruppo |
-| **Azione** | Trova persona | cerca una persona per ID, email o nome; fa fallire l'attività se nessuno corrisponde |
+| Crea persona | Aggiunge una nuova persona a partire da nome, cognome e, facoltativamente, email e cellulare | `people:write` |
+| Aggiorna persona | Modifica nome, cognome, email, cellulare o stato di appartenenza di una persona. I campi lasciati vuoti mantengono il valore attuale | `people:write` |
+| Aggiungi donazione | Registra una donazione, con un fondo facoltativo. Lascia vuoto **Persona** per un'offerta anonima | `donations:write` |
+| Aggiungi membro al gruppo | Aggiunge una persona a un gruppo | `groups:write` |
+| Rimuovi membro dal gruppo | Rimuove una persona da un gruppo. Fa fallire lo Zap se la persona non è nel gruppo | `groups:write` |
+| Trova persona | Cerca una persona per ID, email o nome. Fa fallire lo Zap se nessuno corrisponde | `people:read` |
+
+L'app non ha un'azione per aggiungere una persona a una lista salvata, creare un nucleo familiare o registrare una presenza.
+
+### Ricerche
+
+| Ricerca | Cosa fa | Ambito |
+|---|---|---|
+| Trova persona | Trova una persona per ID, email o nome | `people:read` |
+| Trova gruppo | Trova un gruppo per il suo nome esatto, senza distinguere maiuscole e minuscole | Non serve |
+| Trova o crea persona | Esegue Trova persona e, se nessuno corrisponde, crea la persona | `people:write` |
+
+**Trova persona** usa il primo tra ID, email e nome che compili. Un'email deve corrispondere all'intero indirizzo (a parte le maiuscole), mentre un nome può corrispondere a una parte di un nome; quando più persone corrispondono a un nome, si usa la prima per cognome. Esiste sia come ricerca sia come azione. La ricerca non restituisce nulla se nessuno corrisponde, mentre l'azione ferma lo Zap con un errore. Usa **Trova o crea persona** quando una persona che non è ancora in B1 deve essere aggiunta.
 
 Puoi combinarli liberamente con una qualsiasi delle oltre 7.000 app supportate da Zapier.
 
@@ -47,7 +95,7 @@ Puoi combinarli liberamente con una qualsiasi delle oltre 7.000 app supportate d
 1. In B1Admin vai su **Impostazioni → Sviluppatori → Chiavi API**.
 2. Clicca su **Nuova chiave API**, dalle un nome come "Zapier", e seleziona gli ambiti di cui lo Zap ha bisogno.
 3. **Importante:** includi sempre l'ambito **`settings:write`**. Zapier verifica la chiave con l'elenco dei webhook di B1 quando la colleghi, e i trigger di B1 registrano un webhook per tuo conto quando lo Zap viene attivato: entrambe le operazioni richiedono `settings:write`. Una chiave senza di esso fallisce il test di connessione, anche se i tuoi Zap usano solo azioni di B1.
-4. Concedi anche gli ambiti richiesti dalle azioni: ad esempio, l'azione "Aggiungi donazione" richiede `donations:write`, "Crea persona" richiede `people:write`.
+4. Concedi anche gli ambiti che i trigger, le azioni e le ricerche richiedono. Le tabelle sopra li elencano. Ad esempio, l'azione "Aggiungi donazione" richiede `donations:write` e "Crea persona" richiede `people:write`.
 5. Salva. La chiave `cak_…` completa viene mostrata **una sola volta**: copiala.
 
 ### 2. Collega Zapier a B1 {#2-connect-zapier-to-b1}
@@ -95,7 +143,7 @@ Questo significa che il trigger si attiva solo per gli eventi che si verificano 
 ## Limiti e note {#limits--notes}
 
 - **Più Zap con lo stesso trigger** registrano ciascuno il proprio webhook di B1: non ci sono conflitti, ma è utile saperlo se controlli **Impostazioni → Sviluppatori → Webhook** e ti chiedi perché compaiano tre righe identiche `Zapier — donation.created`.
-- **Dati di test nella configurazione dello Zap**: quando costruisci uno Zap, Zapier chiede dei dati di esempio per mappare i campi. Recupera l'evento corrispondente più recente da B1, se esiste; altrimenti usa un esempio sintetico dalla definizione dell'app.
+- **Dati di test nella configurazione dello Zap.** Quando costruisci uno Zap, Zapier chiede dei dati di esempio per mappare i campi. Per persone, gruppi, membri dei gruppi, nuclei familiari, donazioni e risposte ai moduli recupera i record recenti della tua chiesa, purché la chiave abbia l'ambito di lettura indicato nella tabella dei trigger. Per ogni altro trigger, e quando la chiave non ha quell'ambito, usa un esempio integrato.
 - **Gli errori delle azioni compaiono come errori dello Zap** nella cronologia delle attività di Zapier. Causa comune: una chiave API senza l'ambito giusto (ad esempio, l'azione "Aggiungi donazione" richiede `donations:write`). Crea di nuovo la chiave con gli ambiti corretti e ricollegala in Zapier.
 - **Quote delle chiamate API in uscita**: ogni chiamata API di B1 da un'azione conta sulla quota di attività di Zapier, non su nulla lato B1.
 
@@ -107,6 +155,5 @@ Questo significa che il trigger si attiva solo per gli eventi che si verificano 
 
 ## Vedi anche {#see-also}
 
-- [Make](./make.md): stesso schema, su un'altra piattaforma
 - [Slack e Discord](./slack-discord.md): notifiche in chat più semplici, senza Zapier
 - [Webhook (riferimento per sviluppatori)](/docs/developer/api/webhooks)

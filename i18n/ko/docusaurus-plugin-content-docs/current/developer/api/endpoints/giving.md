@@ -267,7 +267,7 @@ GET /giving/gateways/configured/church-123
 | POST | `/addbankaccount` | JWT | Donations.Edit 또는 본인 personId | 토큰으로 은행 계좌 추가(지원 중단됨. `ach-setup-intent` 사용). 본문: `{ id, personId, customerId, email, name }` |
 | POST | `/updatebank` | JWT | Donations.Edit 또는 본인 personId | 은행 계좌 정보 업데이트. 본문: `{ paymentMethodId, personId, bankData, customerId }` |
 | POST | `/verifybank` | JWT | Donations.Edit 또는 본인 고객 | 소액 입금으로 은행 계좌 확인. 본문: `{ paymentMethodId, customerId, amountData }` |
-| DELETE | `/:id/:customerid` | JWT | Donations.Edit 또는 본인 고객 | 결제 수단(카드 또는 은행 계좌) 삭제 |
+| DELETE | `/:id/:customerid` | JWT | Donations.Edit 또는 본인 고객 | 결제 수단(카드 또는 은행 계좌) 삭제. 활성 정기 헌금이 아직 사용 중이면 `code: "payment_method_in_use"`와 함께 `409`를 반환합니다. 먼저 구독을 취소하거나 다른 결제 수단으로 변경하세요 |
 
 ## 이벤트 로그
 

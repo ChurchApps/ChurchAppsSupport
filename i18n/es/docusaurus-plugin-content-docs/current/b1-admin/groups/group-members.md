@@ -22,7 +22,7 @@ Una vez creado un grupo, el siguiente paso es añadir miembros. Desde la página
 ## Añadir miembros a un grupo {#adding-members-to-a-group}
 
 1. En el [menú Jump](../introduction.md#getting-around-with-the-jump-menu), elija **Personas > Grupos** y haga clic en el grupo que desea administrar.
-2. En la sección **Miembros** de la página del grupo, haga clic en **Todos los miembros**. (Los equipos y ministerios se abren directamente en su lista de miembros).
+2. En la sección **Miembros** de la página del grupo, haga clic en **Todos los miembros**. (Los equipos y ministerios se abren directamente en su lista de miembros; son grupos con la etiqueta *team* o *ministry*, y la página de un equipo también muestra las **Fechas de bloqueo**. Consulte [Ministerios, equipos y tipos de plan](../serving/ministries-and-teams.md)).
 3. En el cuadro **Añadir persona** debajo de la lista de miembros, escriba el nombre de la persona que desea añadir y presione **Enter** o haga clic en el icono de búsqueda. Las personas que ya están en el grupo no aparecen en los resultados. Para buscar personas por otros campos en lugar de por su nombre, haga clic en **Avanzada**.
 4. Haga clic en el nombre de la persona, o en el icono de añadir junto a él, en los resultados de búsqueda.
 5. La persona ahora aparece en la lista de miembros del grupo. Si tiene un correo electrónico registrado, un cuadro de diálogo **¿Enviar correo de invitación?** le pregunta si desea enviarle una invitación; haga clic en **Enviar invitación** o en **No, gracias**.
@@ -31,7 +31,9 @@ Una vez creado un grupo, el siguiente paso es añadir miembros. Desde la página
 Antes de escribir algo, el cuadro **Añadir persona** muestra una breve lista de **Personas recientes** que puede añadir con un solo clic: las personas que eligió más recientemente en cualquier búsqueda de personas (recordadas en este navegador), y luego las personas añadidas a B1 más recientemente.
 :::
 
-Cuando termine, haga clic en el enlace **Volver a** con el nombre del grupo para regresar a la página del grupo. La página del grupo muestra un resumen de los **Miembros** del grupo (con **Todos los miembros**), las **Sesiones** (**Todas las sesiones**), el **Calendario** (**Todos los eventos**) y la **Salud** (**Ver salud**). Cada enlace abre la vista completa; **Ver salud** muestra los conteos de miembros, altas, bajas y rotación del grupo, con gráficos de los cambios de membresía, la asistencia, la edad y el género. Si usted es uno de los líderes del grupo, también muestra las **Notas del líder** (consulte [Notas del líder](#leader-notes) más abajo). Cuando hay formularios vinculados al grupo, también aparece una sección de **Formularios vinculados** (consulte [Formularios vinculados](#linked-forms) más abajo).
+Cuando termine, haga clic en el enlace **Volver a** con el nombre del grupo para regresar a la página del grupo, donde la sección **Miembros** muestra los primeros miembros, el número de miembros y de líderes, y cuántas solicitudes de ingreso están pendientes. Consulte [La página del grupo](./group-page.md) para el resto de la página.
+
+La lista de miembros tiene una columna **Nombre** y una columna **Rol** que muestra una insignia **Líder** para cada líder. Añadir y quitar miembros, y cambiar líderes, requiere **Editar miembros del grupo**; con **Ver miembros del grupo** (o **Ver asistencia** / **Editar asistencia**) puede ver la lista pero no cambiarla. Los nombres enlazan a los registros de personas solo si puede ver personas.
 
 ### Añadir a alguien que todavía no está en B1 {#adding-someone-who-isnt-in-b1-yet}
 
@@ -90,8 +92,11 @@ Puede enviar correos electrónicos con formato a todos los miembros de un grupo:
 3. Opcionalmente, elija un correo guardado en **Cargar plantilla (opcional)**, o redacte un mensaje desde cero. Haga clic en **Administrar plantillas** para crear o editar plantillas.
 4. Introduzca un **Asunto**. Puede insertar campos de combinación haciendo clic en las fichas de campo: **Nombre** (`{{firstName}}`), **Apellido** (`{{lastName}}`), **Nombre para mostrar** (`{{displayName}}`), **Correo electrónico** (`{{email}}`), **Nombre de la iglesia** (`{{churchName}}`) y **Nombre del grupo** (`{{groupName}}`), que se completa con el nombre del grupo.
 5. Redacte el **cuerpo del correo** usando el editor de formato. Los mismos campos de combinación están disponibles aquí. Haga clic en la pestaña **Vista previa** para revisar el mensaje antes de enviarlo.
-6. Haga clic en **Enviar correo**.
-7. Un resumen muestra cuántos correos se enviaron correctamente y cuántos miembros se omitieron (sin correo electrónico registrado).
+6. Opcionalmente, marque **Enviarme una copia** para recibir el mismo correo en su propia dirección. El resumen confirma "Se le envió una copia." (o advierte si no se pudo enviar).
+7. Haga clic en **Enviar correo**.
+8. Un resumen muestra cuántos correos se enviaron correctamente y cuántos miembros se omitieron (sin correo electrónico registrado).
+
+Para enviar correo o texto a un conjunto de personas seleccionado en lugar de a todo un grupo, selecciónelas en la página de Personas y use **Acciones** → **Correo** o **Texto**. Consulte [Edición masiva](../people/bulk-editing.md#email-selected-people).
 
 :::tip
 Cree plantillas de correo reutilizables para comunicaciones recurrentes, como actualizaciones semanales, anuncios de eventos o peticiones de oración. Las plantillas ahorran tiempo y garantizan un mensaje coherente.
@@ -130,7 +135,9 @@ Consulte [Personalizar textos con campos de combinación](../settings/church-set
 Para descargar la lista de miembros del grupo como archivo:
 
 1. En la lista de miembros del grupo, haga clic en **Exportar** encima de la lista.
-2. Se descargará a su computadora un archivo CSV con la información de los miembros del grupo.
+2. Se descargará a su computadora un archivo CSV (`groupmembers.csv`) con la información de los miembros del grupo.
+
+El archivo tiene una fila por miembro. Junto con los datos de membresía (los IDs del grupo y de la persona, si la persona es **líder** y cuándo se unió), cada fila incluye los campos del registro de la persona y sus datos de contacto: **personName**, **personEmail**, **personHomePhone**, **personMobilePhone**, **personWorkPhone**, **personAddress1**, **personAddress2**, **personCity**, **personState** y **personZip**, además de campos como el estado de membresía, el género y la fecha de nacimiento.
 
 La exportación CSV es útil para importar datos a otras herramientas o para llevar registros sin conexión. Para más opciones de exportación, consulte [Exportar datos](../people/exporting-data.md).
 

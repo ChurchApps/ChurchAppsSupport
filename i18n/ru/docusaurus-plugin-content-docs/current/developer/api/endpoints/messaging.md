@@ -287,10 +287,11 @@ Authorization: Bearer <token>
 | GET | `/inboundUrl` | JWT | `texting.send` или `settings.edit` | `{ url }` -- входящий (STOP) webhook-адрес церкви, который нужно вставить в провайдера |
 | POST | `/inbound/:churchId/:token` | Публичный | — | Webhook входящих сообщений провайдера. `token` -- HMAC от ID церкви. Ответ, состоящий ровно из стоп-слова (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`), помечает всех совпадающих людей как `optedOut` и выключает их `allowSms`. Возвращает `{ optedOut: <count> }`; другие ответы возвращают `{ optedOut: 0 }` |
 | GET | `/preview/:groupId` | JWT | — | Предпросмотр получателей группового SMS (количество подходящих, отписавшихся и без телефона) |
+| POST | `/preview` | JWT | `texting.send` | Предпросмотр получателей для списка людей. Тело: `{ personIds }`. Возвращает `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. Используется массовым действием **Text** на странице People |
 | GET | `/sent` | JWT | — | Загрузить все записи отправленных SMS церкви |
 | GET | `/sent/:id/details` | JWT | — | Загрузить отправленное SMS с журналами доставки по каждому получателю |
 | POST | `/providers` | JWT | — | Сохранить провайдеров SMS (пакетно). Шифрует учётные данные API |
-| POST | `/send` | JWT | — | Отправить SMS всем подходящим участникам группы. Тело: `{ groupId, message }`. Поля подстановки (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) подставляются для каждого получателя |
+| POST | `/send` | JWT | `texting.send` | Отправить SMS всем подходящим участникам группы или списку людей. Тело: `{ groupId, message }` или `{ personIds, message }`. Люди без мобильного телефона или отказавшиеся от SMS пропускаются. Поля подстановки (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) подставляются для каждого получателя |
 | POST | `/sendPerson` | JWT | — | Отправить SMS одному человеку. Тело: `{ personId, phoneNumber, message }`. Поля подстановки подставляются, и в журнал записывается итоговый текст |
 | DELETE | `/providers/:id` | JWT | — | Удалить провайдера SMS |
 
@@ -331,7 +332,8 @@ Authorization: Bearer <token>
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Попросить поддержку одобрить церковь для email групп (не чаще одного раза в неделю для церкви) |
 | GET | `/preview/:groupId` | JWT | — | Предпросмотр доставки email для группы (количество подходящих получателей, участники без email) |
 | POST | `/` | JWT | — | Создать или обновить шаблоны email (пакетно) |
-| POST | `/send` | JWT | — | Отправить шаблонное письмо всем участникам группы. Тело: `{ groupId, subject, htmlContent }` |
+| POST | `/preview` | JWT | `groupMembers.edit` | Предпросмотр доставки письма для списка людей. Тело: `{ personIds }`. Возвращает `{ totalMembers, eligibleCount, noEmailCount }`. Используется массовым действием **Email** на странице People |
+| POST | `/send` | JWT | `groupMembers.edit` | Отправить шаблонное письмо всем участникам группы или списку людей. Тело: `{ groupId, subject, htmlContent, sendCopy? }` или `{ personIds, subject, htmlContent, sendCopy? }`. При `sendCopy: true` и хотя бы одной успешной отправке копия приходит и отправителю (поля подстановки заполняются данными отправителя и учитываются в дневном лимите церкви); ответ тогда включает `copySent` |
 | DELETE | `/:id` | JWT | — | Удалить шаблон email |
 
 ### Пример: отправить email группе {#example-send-email-to-group}

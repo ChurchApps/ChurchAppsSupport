@@ -55,7 +55,7 @@ Trate a URL de webhook do Slack como um segredo. Qualquer pessoa que a tenha pod
 
 Reabra o webhook na lista e clique em **Enviar evento de teste**. O B1 envia um exemplo do primeiro evento que você marcou, e em um ou dois segundos uma mensagem como
 
-> 💝 Nova doação: $50.00
+> 💝 Nova doação: $50.00 de Sample Person
 
 aparece no seu canal do Slack, e uma nova linha surge na tabela **Entregas recentes**, na mesma tela, com o status `succeeded`. Pronto.
 
@@ -85,15 +85,27 @@ Use o mesmo botão **Enviar evento de teste** -- o Discord mostra a mensagem no 
 |---|---|
 | `person.created` | 👤 Nova pessoa adicionada: Jordan Rivera |
 | `person.updated` | 👤 Pessoa atualizada: Jordan Rivera |
+| `person.destroyed` | 👤 Uma pessoa foi removida |
 | `group.created` | 👥 Novo grupo criado: Estudo bíblico de terça |
-| `group.member.added` | ➕ Alguém foi adicionado a um grupo |
-| `donation.created` | 💝 Nova doação: $50.00 |
-| `donation.updated` | 💝 Doação atualizada: $75.00 |
-| `attendance.recorded` | ✅ Presença registrada |
-| `form.submission.created` | 📝 Novo envio de formulário recebido |
+| `group.updated` | 👥 Grupo atualizado: Estudo bíblico de terça |
+| `group.destroyed` | 👥 Um grupo foi removido |
+| `group.member.added` | ➕ Jordan Rivera foi adicionado a Estudo bíblico de terça |
+| `group.member.removed` | ➖ Jordan Rivera foi removido de Estudo bíblico de terça |
+| `household.created` | 🏠 Novo núcleo familiar: Rivera |
+| `household.updated` | 🏠 Núcleo familiar atualizado: Rivera |
+| `household.destroyed` | 🏠 Um núcleo familiar foi removido |
+| `donation.created` | 💝 Nova doação: $50.00 de Jordan Rivera |
+| `donation.updated` | 💝 Doação atualizada: $75.00 de Jordan Rivera |
+| `attendance.recorded` | ✅ Presença registrada para Jordan Rivera |
+| `session.created` | 📋 Nova sessão de presença criada para Estudo bíblico de terça |
+| `form.submission.created` | 📝 Novo envio de formulário recebido: Cartão de conexão |
 | `event.created` | 📅 Novo evento: Culto de Páscoa |
+| `event.updated` | 📅 Evento atualizado: Culto de Páscoa |
+| `event.destroyed` | 📅 Um evento foi removido |
 
-A lista completa está no [catálogo de eventos de webhook](/docs/developer/api/webhooks#event-catalog) -- qualquer evento ali pode ser direcionado para o Slack/Discord.
+Uma doação sem doador associado omite o nome, e um valor em moeda diferente do dólar americano aparece como *50.00 EUR*.
+
+A lista completa está no [catálogo de eventos de webhook](/docs/developer/api/webhooks#event-catalog) -- qualquer evento ali pode ser direcionado para o Slack/Discord. Os seis eventos sem mensagem própria (`group.member.requested`, `attendance.checkout`, `registration.created`, `registration.cancelled`, `list.member.added` e `list.member.removed`) são publicados como um sino seguido do nome do evento, por exemplo *🔔 registration.created*.
 
 ## Um canal por assunto {#one-channel-per-topic}
 
@@ -107,15 +119,15 @@ Não há limite de webhooks por igreja. Cada um é independente -- excluir ou de
 
 ## Como acompanhar as entregas {#inspecting-deliveries}
 
-A tabela **Entregas recentes** do editor de webhooks mostra as últimas 50 tentativas. Clique em uma linha para ver o payload exato que foi enviado e a resposta recebida. Para um conector do Slack, o payload é `{"text":"💝 New donation: $50.00"}` -- e não o envelope bruto `{event,churchId,...}` -- porque o B1 o reformata antes da entrega.
+A tabela **Entregas recentes** do editor de webhooks mostra as últimas 50 tentativas. Clique em uma linha para ver o payload exato que foi enviado e a resposta recebida. Para um conector do Slack, o payload é `{"text":"💝 New donation: $50.00 from Jordan Rivera"}` -- e não o envelope bruto `{event,churchId,...}` -- porque o B1 o reformata antes da entrega.
 
 Se algo falhar (um selo âmbar `failed` enquanto o B1 ainda está tentando novamente, ou um selo vermelho `exhausted` quando ele desistir), a coluna **Resposta** mostra o status HTTP, e o diálogo da linha exibe o corpo da resposta, para que você veja exatamente o que o Slack ou o Discord rejeitou -- geralmente um erro de copiar e colar na URL. Clique em **Reenviar** para enviar essa entrega novamente.
 
 ## Solução de problemas {#troubleshooting}
 
 - **Nenhuma mensagem aparece e o status da entrega é `400`** -- normalmente o Tipo de conector está como **Padrão**, mas a URL é do Slack ou do Discord. Esses serviços rejeitam o envelope bruto. Troque a lista suspensa para **Slack** ou **Discord** e reenvie o teste.
-- **Webhook desativado automaticamente** -- o B1 tenta novamente cada entrega com falha por cerca de cinco dias. Se três entregas seguidas esgotarem as tentativas, o B1 desliga o webhook (o status fica **Desativado**). Corrija a URL (ou gere uma nova no Slack/Discord), ative novamente **Ativo** e salve.
-- **A mensagem chegou, mas sem detalhes** -- todas as plataformas de chat limitam o tamanho das mensagens. As mensagens do B1 são de uma linha por design; para notificações mais completas, use o [Zapier](./zapier.md) ou o [Make](./make.md) para compor uma mensagem mais completa no Slack, pelas ações do Slack deles.
+- **Webhook desativado automaticamente** -- o B1 tenta novamente cada entrega com falha, com intervalos crescentes, por cerca de onze dias. Se três entregas seguidas esgotarem as tentativas, o B1 desliga o webhook (o status fica **Desativado**). Corrija a URL (ou gere uma nova no Slack/Discord), ative novamente **Ativo** e salve.
+- **A mensagem chegou, mas sem detalhes** -- todas as plataformas de chat limitam o tamanho das mensagens. As mensagens do B1 são de uma linha por design; para notificações mais completas, use o [Zapier](./zapier.md) para compor uma mensagem mais completa no Slack, pelas ações do Slack dele.
 
 ## Trocar o tipo de conector depois {#switching-connector-types-later}
 
@@ -124,5 +136,4 @@ Você pode alterar o Tipo de conector de um webhook existente -- a mudança vale
 ## Veja também {#see-also}
 
 - [Zapier](./zapier.md) -- para fluxos de várias etapas disparados por eventos do B1
-- [Make](./make.md) -- construtor visual de cenários
 - [Webhooks (referência para desenvolvedores)](/docs/developer/api/webhooks) -- o formato completo do payload e da assinatura, caso você aponte um webhook para o seu próprio servidor

@@ -11,7 +11,7 @@ La pestaña **Lecciones** integrada en B1.church ha sido deprecada. La reproducc
 
 Para explorar, programar o editar planes de estudios directamente, inicia sesión en [Lessons.church](https://lessons.church) en tu navegador. Para reproducir lecciones en una TV del aula, instala [FreePlay](/docs/freeplay/getting-started/) en tu dispositivo de TV.
 
-Los padres de grupos asociados a un tipo de plan de lecciones en B1Admin ven **la lección de esta semana** en la página [detalles del grupo](../groups/group-details.md) -- no en esta pestaña deprecada.
+Los padres de grupos asociados a un tipo de plan de lecciones en B1Admin ven **la lección de esta semana** en la página [detalles del grupo](/docs/b1-church/groups/group-details) -- no en esta pestaña deprecada.
 :::
 
 <div class="article-intro">
@@ -30,11 +30,13 @@ La pestaña **Lecciones** te dio acceso a los planes de estudios y materiales de
 
 ## Acceso a Lecciones
 
-1. Inicia sesión en tu portal de miembros de B1.church.
-2. Haz clic en la pestaña **Lecciones** en la [navegación de miembros](../getting-started/navigating.md).
-3. El contenido de Lessons.church se carga directamente dentro de la página.
+La pestaña sigue funcionando para las iglesias que han mantenido una pestaña **Lecciones** en la navegación de su portal de miembros:
 
-Tu inicio de sesión se transfiere automáticamente cuando abres la pestaña Lecciones. No necesitas iniciar sesión nuevamente en Lessons.church por separado.
+1. Inicia sesión en tu portal de miembros de B1.church. Si no has iniciado sesión, la pantalla dice "Inicia sesión para ver las lecciones" con un botón **Iniciar sesión**.
+2. Toca la pestaña **Lecciones** (tu iglesia puede haberle cambiado el nombre) en la [navegación de miembros](../getting-started/navigating.md).
+3. El contenido de Lessons.church se carga directamente dentro de la página ("Cargando lecciones…"). Si no se carga después de un momento, la pantalla dice "No se pueden cargar las lecciones" con un botón **Reintentar**.
+
+Tu inicio de sesión se transfiere automáticamente cuando abres la pestaña Lecciones. No necesitas iniciar sesión nuevamente en Lessons.church por separado. Los enlaces dentro del contenido de la lección que apuntan a tus grupos, planes, directorio, registro de entrada, donaciones o al versículo del día abren la pantalla correspondiente en la aplicación.
 
 ## Lo que Puedes Hacer {#what-you-can-do}
 

@@ -23,17 +23,19 @@ Esta es una descripción general de las funciones principales de la sección Peo
 
 4. **Agregue personas nuevas**: agregue rápidamente personas a su directorio y complete los datos de su perfil, su información de contacto y sus vínculos familiares. Consulte [Cómo agregar personas](./adding-people.md) para las instrucciones paso a paso.
 
-5. **Edite personas de forma masiva**: actualice a varias personas a la vez cambiando su estado de membresía, estado civil, género, exclusión del directorio, campus o membresías de grupo, o agregándolas a un flujo de trabajo. Esto ahorra tiempo cuando hace el mismo cambio a muchas personas. Consulte [Edición masiva](./bulk-editing.md).
+5. **Edite personas de forma masiva**: actualice a varias personas a la vez cambiando su estado de membresía, estado civil, género, exclusión del directorio, campus o membresías de grupo, agregándolas a un flujo de trabajo, o enviando correo electrónico o mensaje de texto a todas las personas seleccionadas. Esto ahorra tiempo cuando hace el mismo cambio a muchas personas. Consulte [Edición masiva](./bulk-editing.md).
 
-6. **Imprima su directorio**: genere un directorio de miembros con formato, listo para imprimir, agrupado por hogar, con fotos e información de contacto. Consulte [Imprimir directorio](./print-directory.md).
+6. **Imprima su directorio**: genere un directorio de miembros con formato, listo para imprimir, agrupado por hogar, con fotos e información de contacto. Elija qué campos incluir antes de imprimir. Consulte [Imprimir directorio](./print-directory.md).
 
 7. **Importe y exporte datos**: traiga datos de miembros desde un archivo CSV o migre desde otro sistema de administración de iglesias, como Breeze. También puede exportar su directorio a CSV en cualquier momento. Consulte [Importar datos](./importing-data.md) y [Exportación de datos](./exporting-data.md).
 
-8. **Administre perfiles**: consulte y edite los perfiles detallados de cada persona, incluida su información de contacto, los miembros de su hogar, sus [membresías de grupo](../groups/group-members.md), su [historial de asistencia](../attendance/tracking-attendance.md), sus [donaciones](../donations/recording-donations.md) y sus [formularios personalizados](../forms/creating-forms.md). El nombre, los datos de contacto y el hogar de la persona están a la izquierda del perfil, con resúmenes de su asistencia, donaciones, grupos, notas y formularios a su lado. Pase el cursor sobre una dirección o un teléfono de casa o del trabajo para copiarlo con un solo clic.
+8. **Administre perfiles**: consulte y edite los perfiles detallados de cada persona, incluida su información de contacto, los miembros de su hogar, sus [membresías de grupo](../groups/group-members.md), su [historial de asistencia](../attendance/tracking-attendance.md), sus [donaciones](../donations/recording-donations.md) y sus [formularios personalizados](../forms/creating-forms.md). El nombre, los datos de contacto y el hogar de la persona están a la izquierda del perfil, con resúmenes de su asistencia, donaciones, grupos, notas, [documentos](./adding-people.md#documents), [problemas de entrega](./adding-people.md#delivery-problems) y formularios a su lado. Pase el cursor sobre una dirección o un teléfono de casa o del trabajo para copiarlo con un solo clic.
 
-9. **Ponga al día sus notas**: lea en una sola lista las notas más recientes escritas sobre personas, grupos, eventos y tarjetas de flujo de trabajo. Consulte [Notas](./notes.md).
+9. **Limpie los registros duplicados**: revise pares de personas que podrían ser la misma persona y combínelas. Consulte [Posibles duplicados](./searching-people.md#possible-duplicates).
 
-10. **Asigne roles y permisos**: controle qué personas de su equipo pueden acceder a cada parte de B1 Admin asignándoles roles. Consulte [Asignación de roles](./roles-permissions.md).
+10. **Ponga al día sus notas**: lea en una sola lista las notas más recientes escritas sobre personas, grupos, eventos y tarjetas de flujo de trabajo. Consulte [Notas](./notes.md).
+
+11. **Asigne roles y permisos**: controle qué personas de su equipo pueden acceder a cada parte de B1 Admin asignándoles roles. Consulte [Asignación de roles](./roles-permissions.md).
 
 ## Primeros pasos {#getting-started}
 

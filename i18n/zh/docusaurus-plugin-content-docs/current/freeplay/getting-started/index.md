@@ -67,10 +67,28 @@ FreePlay 专为电视遥控器设计。以下是你在整个应用中会用到�
 - **今日计划** —— 当电视与某个计划配对时显示。参见[计划模式](../plan-mode/index.md)
 - **公告** —— 在你选择了公告文件夹后显示。参见[公告](../content-providers/announcements.md)
 - **浏览** —— 每个已连接、可供浏览的内容服务商。参见[浏览和下载内容](../content-providers/browsing-content.md)
-- **设置** —— 位于侧边栏底部。可打开**配对到日历**（将此电视与日历或计划配对——参见[选择配对模式](./pairing-modes.md)）、**下载**（播放或删除保存在本设备上的内容），以及**服务商**（连接内容服务商并选择公告文件夹）
+- **设置** —— 位于侧边栏底部。参见下方的[设置界面](#the-settings-screen)
+
+只会显示适用于此电视的项目。如果此电视没有计划、没有公告文件夹，也没有已连接的服务商，则侧边栏只显示标志和**设置**。在某个服务商的[服务商设置](../content-providers/connecting-providers.md#provider-settings)中关闭了 **Browse Library**（浏览课程库）开关，该服务商就不会出现在**浏览**列表中。
+
+## 设置界面 {#the-settings-screen}
+
+选择侧边栏底部的**设置**即可打开。其中有三行：
+
+- **配对到日历** —— *在 freeplay.church 上播放为此屏幕安排的内容，无需任何人按下开始。* 该行右侧在电视与日历配对之前显示 **Not paired**（未配对），配对之后则显示其所跟随的屏幕组名称。选择它可显示配对码；配对之后，还可以返回排期、取消配对或改为与其他日历配对。参见[选择配对模式](./pairing-modes.md)
+- **下载** —— *播放或删除保存在本设备上的内容。* 参见[下载与存储](./downloads-and-storage.md)
+- **服务商** —— *连接内容服务商并选择公告文件夹。* 会打开**内容服务商**界面。参见[连接服务商](../content-providers/connecting-providers.md)
+
+在设置界面中按**返回**即可打开侧边栏。
+
+:::info
+**内容服务商**界面右上角会显示 FreePlay 版本，例如 **v1.5.1**。联系支持时请备好此信息。参见[FreePlay 故障排除](./troubleshooting.md#finding-your-freeplay-version)。
+:::
 
 ## 下一步
 
 - **[选择配对模式](./pairing-modes.md)** —— 了解连接电视的不同方式
+- **[下载与存储](./downloads-and-storage.md)** —— 管理电视上保存的内容，以及 FreePlay 如何释放空间
+- **[FreePlay 故障排除](./troubleshooting.md)** —— 电视上的提示信息含义及解决方法
 - **[定时模式](../scheduled-mode/index.md)** —— 使用 FreePlay Admin 将电视纳入日历排期
 - **[内容服务商](../content-providers/index.md)** —— 连接 Lessons.church、Bible Project 等

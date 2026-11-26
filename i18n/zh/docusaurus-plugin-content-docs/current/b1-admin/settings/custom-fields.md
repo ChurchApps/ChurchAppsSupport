@@ -104,6 +104,16 @@ description: "在 B1 Admin 中定义自定义字段，以记录额外的个人�
 
 若要一次查看所有人的某个字段数值，可以将其添加为 **People** 页面上的一列。将 **View as**（查看方式）切换为 **Table**（表格），点击页面标题中的 **Select columns**（选择列）图标，切换到 **Custom**（自定义）标签页，然后勾选该字段。每个人的数值都会显示在内置列旁边的独立一列中。参见[将自定义字段显示为列](../people/searching-people.md#showing-custom-fields-as-columns)。
 
+## 导出自定义字段 {#exporting-custom-fields}
+
+**People** 页面上的 **Export**（导出）按钮会包含你的自定义字段。`people.csv` 文件会为每个字段添加一列，位于标准列之后，列标题为字段名称。日期以短日期格式写入，是/否回答写为 *Yes* 或 *No*，多项选择的答案写为选项的标签。参见[从人员页面导出](../people/exporting-data.md#exporting-from-the-people-page)。
+
+## 通过工作流设置自定义字段 {#setting-a-custom-field-from-a-workflow}
+
+[工作流](../serving/workflows.md)的步骤可以为你填写自定义字段。在该步骤中添加 **Set Field**（设置字段）操作，在 **Custom fields**（自定义字段）下选择字段，然后选择数值。数值框与字段类型相匹配，因此是/否字段会提供 **Yes** 和 **No**，多项选择字段会提供其选项。参见[设置字段](../serving/workflows.md#setting-a-field)。
+
+如果你删除了某个被 **Set Field** 操作使用的自定义字段，该操作将不再设置任何内容。步骤编辑器会标记提示：*This custom field no longer exists, so nothing will be set. Pick another field.*（此自定义字段已不存在，因此不会设置任何内容。请选择其他字段。）
+
 ## 合并时的处理 {#what-happens-on-merge}
 
 当你[合并两份人员记录](../people/adding-people.md)时，自定义字段的数值会自动转移。保留的那位人员会保留其自身的数值；对于仅被删除的那位人员有数值的字段，该数值会被复制过来，因此不会丢失任何信息。

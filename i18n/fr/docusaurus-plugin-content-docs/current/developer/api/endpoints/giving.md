@@ -267,7 +267,7 @@ Gère les moyens de paiement enregistrés (cartes, comptes bancaires) par l'inte
 | POST | `/addbankaccount` | JWT | Donations.Edit ou son propre personId | Ajouter un compte bancaire par jeton (déprécié ; utilisez `ach-setup-intent`). Corps : `{ id, personId, customerId, email, name }` |
 | POST | `/updatebank` | JWT | Donations.Edit ou son propre personId | Mettre à jour les renseignements d'un compte bancaire. Corps : `{ paymentMethodId, personId, bankData, customerId }` |
 | POST | `/verifybank` | JWT | Donations.Edit ou son propre client | Vérifier un compte bancaire par micro-dépôts. Corps : `{ paymentMethodId, customerId, amountData }` |
-| DELETE | `/:id/:customerid` | JWT | Donations.Edit ou son propre client | Supprimer un moyen de paiement (carte ou compte bancaire) |
+| DELETE | `/:id/:customerid` | JWT | Donations.Edit or own customer | Supprimer un moyen de paiement (carte ou compte bancaire). Renvoie `409` avec `code: "payment_method_in_use"` lorsqu'un don récurrent actif l'utilise encore ; annulez ou réaffectez d'abord l'abonnement |
 
 ## Journal des événements
 

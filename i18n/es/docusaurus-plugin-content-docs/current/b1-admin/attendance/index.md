@@ -19,10 +19,20 @@ La columna izquierda muestra las fechas de la semana y el número total de perso
 
 El área principal de la página muestra:
 
-- **Salas**: cada grupo al que las personas se registraron esta semana, con el número de registros (y una barra de capacidad para los grupos que tienen capacidad de registro). Haga clic en un grupo para abrirlo.
+- **Salas**: cada grupo al que las personas se registraron esta semana, con el número de registros (y una barra de capacidad para los grupos que tienen capacidad de registro). Haga clic en un grupo para abrirlo, o haga clic en **Hoy** junto a él para ver quién está en esa sala hoy.
 - **Invitados**: personas que se registraron como invitados esta semana. Haga clic en un nombre para abrir su registro.
 - **Últimas 13 semanas**: un pequeño gráfico de barras de los registros semanales, con cuántas de esas semanas tuvieron registros. Su enlace **Todos los años** abre los informes.
 - **Conteos totales de esta semana**: conteos totales introducidos para los servicios de esta semana.
+
+### Ver quién está en una sala hoy {#seeing-who-is-in-a-room-today}
+
+Haga clic en **Hoy** junto a una sala de la lista **Salas** para abrir una ventana con el nombre de la sala (por ejemplo, "Kids Room 1 hoy"). Muestra a todas las personas registradas en las sesiones de esa sala con fecha de hoy, la primera registrada primero, con un resumen como "12 registradas, 3 aún no recogidas" en la parte superior.
+
+Cada fila muestra el nombre de la persona y los [detalles del registro](recording-attendance.md#check-in-details): **Registrado**, y, cuando alguien los tenga, **Registrado por**, **Salida registrada** y **Recogido por**. Si la sala se reúne en más de un horario de servicio hoy, se agrega una columna **Horario de servicio**. Haga clic en un nombre para abrir el registro de la persona (si puede ver personas). Si nadie se ha registrado hoy en la sala, la ventana dice "Nadie se ha registrado en esta sala hoy."
+
+:::tip
+Use esto durante un servicio para responder "¿quién sigue en la guardería?" de un vistazo: cualquiera sin una hora de **Salida registrada** aún no ha sido recogido.
+:::
 
 ## Acciones {#actions}
 
@@ -43,6 +53,20 @@ Haga clic en **Introducir conteo total** para registrar un conteo total simple d
 ### Quiosco {#kiosk}
 
 Haga clic en **Quiosco** para abrir la configuración del **Tema del quiosco**, donde establece la imagen de fondo del quiosco de registro y la pantalla de inactividad. Un enlace **Registro de entrada en quiosco, QR y etiquetas** lo lleva a la configuración completa de [B1 CheckIn](check-in.md), que también cubre el registro de invitados por QR y el [diseñador de etiquetas](labels.md). Los colores del quiosco provienen de **Móvil > Tema de la app**.
+
+## Quién ve qué {#who-sees-what}
+
+La página de Asistencia muestra cada parte solo a las personas cuyo rol lo permite:
+
+| Parte de la página | Permiso necesario |
+|------------------|-------------------|
+| El total de esta semana, **Salas**, **Invitados**, **Conteos totales de esta semana** y las listas de salas de **Hoy** | **Ver asistencia** |
+| El gráfico de **Últimas 13 semanas** y los informes de **Todos los años** | **Ver resumen de asistencia** para el gráfico; **Ver asistencia** para **Todos los años** |
+| **Introducir conteo total** | **Editar asistencia** |
+| **Configuración** | **Editar servicios** |
+| **Quiosco** | **Editar asistencia** o **Editar configuración de la iglesia** |
+
+Sin **Ver asistencia**, la página solo muestra su título y las acciones que puede usar. Registrar quién asistió se hace en la página de cada grupo y requiere **Editar asistencia** -- consulte [Registrar asistencia](recording-attendance.md). Los nombres de los permisos son los que aparecen en el panel **Editar permisos**; consulte [Configurar permisos](../settings/roles-permissions.md#configuring-permissions).
 
 ## Próximos pasos {#next-steps}
 

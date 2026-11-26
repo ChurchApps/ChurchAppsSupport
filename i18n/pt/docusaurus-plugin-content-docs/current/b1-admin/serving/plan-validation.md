@@ -35,6 +35,8 @@ Se um voluntário estiver atribuído a duas posições que se sobrepõem no temp
 ### Datas de indisponibilidade {#blockout-dates}
 Os voluntários podem definir datas em que não estão disponíveis no aplicativo B1. Se alguém for atribuído a um plano que cai em uma dessas datas, o painel de validação mostra o conflito automaticamente para que você possa encontrar um substituto.
 
+Os mesmos voluntários também exibem um selo vermelho **Indisponível** ao lado do nome na lista de posições, na caixa **Atribuir posição** e na grade de [Visão geral dos planos](./plans-overview.md). A equipe pode adicionar datas de indisponibilidade para voluntários que não usam o aplicativo pelo cartão **Datas de indisponibilidade** da equipe (veja [Datas de indisponibilidade](./plans.md#block-out-dates)).
+
 ### Conflitos entre planos {#cross-plan-conflicts}
 A validação também verifica todos os seus planos ao mesmo tempo. Se o mesmo voluntário estiver atribuído em dois planos diferentes que se sobrepõem no tempo — por exemplo, um culto às 9h e outro às 10h, ambos com duração até as 10h30 —, o B1 Admin sinalizará essa pessoa como escalada em duplicidade entre planos.
 
@@ -42,6 +44,8 @@ A validação também verifica todos os seus planos ao mesmo tempo. Se o mesmo v
 Se um voluntário tiver [preferências de escala](./plans.md#scheduling-preferences), o painel avisa quando uma atribuição contraria essas preferências: quando ele está escalado mais vezes no mês do que o seu **Máximo de vezes por mês**, quando nenhum horário do plano corresponde aos seus **Horários de culto preferidos**, ou quando ele pediu para não servir no mesmo dia que sua família e um membro da família também está escalado.
 
 Quando tudo estiver correto, o painel exibe **Plano válido.**
+
+Para que o B1 avise seus líderes de ministério sobre posições não preenchidas e voluntários não confirmados alguns dias antes de cada culto, ative os [alertas de lacuna de liderança](./plans.md#leader-gap-alerts) para o tipo de plano.
 
 :::tip
 Você não precisa fazer nada para executar a validação — ela é atualizada automaticamente sempre que você adiciona ou altera uma atribuição. Basta acompanhar o painel enquanto monta o plano.

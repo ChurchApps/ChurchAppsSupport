@@ -35,8 +35,8 @@ Der Import läuft in zwei Schritten ab: Zuerst sehen Sie eine Vorschau, was impo
 Die Vorschau listet jedes Stripe-Ereignis mit seiner **Ereignis-ID**, dem **Typ**, dem **Betrag**, dem **Datum** und einem **Status** auf:
 
 - **Neu** – diese Transaktion wurde noch nicht importiert und wird eingeschlossen, wenn Sie fortfahren.
-- **Bereits importiert** – diese Transaktion existiert bereits in B1 Admin und wird übersprungen.
-- **Übersprungen** – diese Transaktion wurde aus einem anderen Grund ausgeschlossen (z. B. eine Erstattung oder eine fehlgeschlagene Belastung).
+- **Bereits importiert** – diese Transaktion existiert bereits in B1 Admin und wird übersprungen. B1 gleicht auf drei Wegen ab: Das Stripe-Ereignis wurde bereits verarbeitet, die Transaktions-ID der Belastung steht bei einer Gabe (so werden Banküberweisungen erkannt, die erst Tage später eingehen; die Spalte **Notizen** sagt „Vorhandene Spende anhand der Transaktions-ID zugeordnet“), oder eine Gabe mit demselben Betrag, Datum und Geber existiert bereits („Vorhandene Spende anhand von Betrag/Datum/Person zugeordnet“).
+- **Übersprungen** – eine Belastung, die zu einer wiederkehrenden Gabe gehört. Stripe meldet diese zweimal, einmal als Belastung und einmal als bezahlte Rechnung; B1 erfasst die Rechnung, daher wird die Belastung mit dem Hinweis „Abonnement-Ereignis – über invoice.paid verarbeitet“ übersprungen. Erstattungen und fehlgeschlagene Belastungen werden überhaupt nicht aufgeführt.
 
 Eine Zusammenfassung oben zeigt die **Gesamtzahl** der Ereignisse und wie viele davon **Neu**, **Bereits importiert** und **Übersprungen** sind. Konnte ein Ereignis nicht gelesen werden, erscheint eine Anzahl **Fehler**, und die Zeile des Ereignisses zeigt die Meldung in der Spalte **Notizen**.
 
@@ -48,7 +48,9 @@ Der Vorschau-Schritt legt keine Datensätze an. Er ist eine reine Leseprüfung, 
 
 1. Prüfen Sie die Ergebnisse der Vorschau und die Summen in der Zusammenfassung.
 2. Klicken Sie auf **Fehlende importieren**, um alle als **Neu** markierten Transaktionen zu importieren.
-3. Nach Abschluss des Imports wird die Liste zu **Importergebnisse**: Jede hinzugefügte Transaktion zeigt **Importiert**, und die Zusammenfassung ergänzt eine Anzahl **Importiert**.
+3. Nach Abschluss des Imports wird die Liste zu **Importergebnisse**: Jede hinzugefügte Transaktion zeigt **Importiert**, und die Zusammenfassung ergänzt eine Anzahl **Importiert**. Eine Transaktion, die nicht gespeichert werden konnte, zeigt **Fehler** mit dem Grund in **Notizen**; der Rest wird trotzdem importiert.
+
+Importierte Gaben werden der Person zugeordnet, die mit dem Stripe-Kunden verknüpft ist (oder als anonym, wenn es keine gibt), im aktuellen Stapel erfasst und ohne Namen unter **Erfasst von**.
 
 ## Tipps zum Stripe-Import {#tips-for-using-stripe-import}
 

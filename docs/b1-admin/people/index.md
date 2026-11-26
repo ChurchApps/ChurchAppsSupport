@@ -23,7 +23,7 @@ Here is an overview of the key features available in the People section:
 
 4. **Add new people** -- Quickly add individuals to your directory and fill in their profile details, contact information, and household connections. See [Adding People](./adding-people.md) for step-by-step instructions.
 
-5. **Bulk edit people** -- Update multiple people at once by changing their membership status, marital status, gender, directory opt-out, campus, or group memberships, or by adding them to a workflow. This saves time when making the same change to many individuals. See [Bulk Editing](./bulk-editing.md).
+5. **Bulk edit people** -- Update multiple people at once by changing their membership status, marital status, gender, directory opt-out, campus, or group memberships, by adding them to a workflow, or email or text everyone you selected. This saves time when making the same change to many individuals. See [Bulk Editing](./bulk-editing.md).
 
 6. **Print your directory** -- Generate a formatted, printable member directory grouped by household, complete with photos and contact information. Choose which fields to include before you print. See [Print Directory](./print-directory.md).
 

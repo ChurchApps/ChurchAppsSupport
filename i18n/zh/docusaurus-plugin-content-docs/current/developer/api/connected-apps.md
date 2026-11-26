@@ -107,7 +107,7 @@ B1 支持三种 OAuth 流程，均由 RFC 6749 和 RFC 8628 定义。
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 
@@ -126,7 +126,7 @@ B1 支持三种 OAuth 流程，均由 RFC 6749 和 RFC 8628 定义。
 
 B1 SDK 包含 `B1OAuthClient.awaitDeviceToken(...)`，可为您运行符合 RFC 规范的合理退避轮询循环。
 
-### 刷新令牌
+### 刷新令牌 {#refresh-token}
 
 一旦您持有 `refresh_token`，即可随时作为独立请求使用：
 

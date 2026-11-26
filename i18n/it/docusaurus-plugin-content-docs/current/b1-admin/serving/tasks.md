@@ -21,9 +21,11 @@ Le attività ti permettono di assegnare azioni da svolgere a persone o gruppi de
 
 ## Visualizzare le attività {#viewing-tasks}
 
-Nel menu di salto, scegli **Servizio > Il mio lavoro** (oppure cerca "Il mio lavoro"). L'elenco **Attività** mostra il titolo di ogni attività, con chi è associata, a chi è assegnata, quando è stata aperta e il suo stato. Le schede del tuo [flusso di lavoro](./workflows.md) compaiono accanto all'elenco, sotto **Le mie schede**. Anche gli assegnatari possono vedere e lavorare sulle proprie schede e attività aperte dalla schermata **Io** nell'app B1.
+Nel menu di salto, scegli **Servizio > Il mio lavoro** (oppure cerca "Il mio lavoro"). L'elenco **Attività** mostra il titolo e il numero di ogni attività (ad esempio "#42"), con chi è associata, a chi è assegnata, quando è stata aperta e da chi, e il suo stato. Le schede del tuo [flusso di lavoro](./workflows.md) compaiono accanto all'elenco, sotto **Le mie schede**. Un link **Flussi di lavoro** in cima alla pagina apre l'elenco dei flussi di lavoro. Anche gli assegnatari possono vedere e lavorare sulle proprie schede e attività aperte dalla schermata **Io** nell'app B1.
 
-Usa le schede sopra l'elenco per passare tra le attività **Assegnate a me**, **Assegnate ai miei gruppi** e **Richieste da me**. Ogni scheda mostra quante attività contiene. Attività e **Le mie schede** sono elencate dalla più recente alla più vecchia, così ciò che è appena arrivato compare in cima.
+Ogni membro dello staff che ha effettuato l'accesso può aprire **Il mio lavoro** e vedere le attività assegnate a sé, ai propri gruppi o richieste da sé. Vedere le bacheche di flusso di lavoro di altre persone, modificare schede che non ti sono assegnate e gestire i flussi di lavoro sono permessi separati della sezione **Attività** (vedi [Flussi di lavoro](./workflows.md#who-can-do-what)).
+
+Usa le schede sopra l'elenco per passare tra le attività **Assegnate a me**, **Assegnate ai miei gruppi** e **Richieste da me**. Ogni scheda mostra quante attività contiene. Attività e **Le mie schede** sono elencate dalla più recente alla più vecchia, così ciò che è appena arrivato compare in cima. L'elenco mostra da quanto tempo è aperta ogni attività in forma breve, come "3 g fa"; passaci sopra con il mouse per vedere la data e l'ora esatte.
 
 :::tip
 Per impostazione predefinita vengono mostrate solo le attività aperte. Scegli **Chiuse** sopra l'elenco per vedere invece le attività completate.
@@ -33,7 +35,7 @@ Per impostazione predefinita vengono mostrate solo le attività aperte. Scegli *
 
 1. Nella pagina **Il mio lavoro**, fai clic su **Aggiungi attività**. Si apre il modulo **Nuova attività**.
 2. Se vuoi, fai clic sulla casella **Associa a** e scegli la persona o il gruppo a cui si riferisce l'attività. Lasciala vuota per un semplice promemoria che non riguarda nessuno in particolare, ad esempio un promemoria per te stesso.
-3. Fai clic sulla casella **Assegna a**. Nella finestra **Seleziona persone o un gruppo** cerca nella scheda **Persona**, oppure passa alla scheda **Gruppo** e cerca un gruppo, quindi seleziona il risultato.
+3. Fai clic sulla casella **Assegna a**. Nella finestra **Seleziona persone o un gruppo** digita un nome nella scheda **Persona**, oppure passa alla scheda **Gruppo** e digita il nome di un gruppo, quindi seleziona il risultato. I risultati compaiono mentre digiti; nella scheda **Persona** puoi anche fare clic sul pulsante di ricerca. La casella **Associa a** usa la stessa finestra.
 4. Inserisci un **Titolo** per l'attività.
 5. Se vuoi, scegli una **Data di scadenza**.
 6. Aggiungi **Note** con dettagli o istruzioni per l'assegnatario.
@@ -47,14 +49,24 @@ Sia **Associa a** sia **Assegna a** accettano più persone. Continua a scegliere
 
 ## Gestire un'attività {#managing-a-task}
 
-Fai clic su un'attività qualsiasi per aprire la sua pagina di dettaglio. Da qui puoi:
+Fai clic su un'attività qualsiasi per aprire la sua pagina di dettaglio. In cima alla pagina compaiono il titolo dell'attività, quando è stata creata e da chi (ad esempio "Creata il 12 nov 2026 alle 18:25 da Jane Smith") e, per un'attività chiusa, data e ora della chiusura. Quando l'attività riguarda una persona, il suo cellulare e la sua email compaiono accanto a **Associata** come collegamenti su cui puoi fare clic per chiamarla o scriverle. Li vedono solo le persone che possono visualizzare l'attività. Se puoi modificare i membri dei gruppi, fare clic sull'indirizzo email apre la finestra **Email** così puoi inviare da B1 (vedi [Inviare un'email a una persona](../people/adding-people.md#emailing-a-person)); altrimenti si apre la tua app di posta.
+
+Da qui puoi:
 
 - **Chiudere o riaprire l'attività** -- Fai clic su **Chiudi attività** quando il lavoro è completato, oppure su **Riapri attività** per riaprirla.
-- **Riassegnare l'attività** -- Fai clic su **Assegna** per scegliere un'altra persona o un altro gruppo.
+- **Riassegnare l'attività** -- Fai clic su **Assegna** per scegliere un'altra persona o un altro gruppo. Il nuovo assegnatario riceve la stessa notifica "Nuova assegnazione" che riceve una nuova attività (per un gruppo, ogni membro del gruppo viene avvisato). Non viene inviato nulla se scegli di nuovo l'assegnatario attuale.
 - **Cambiare a chi si riferisce** -- Fai clic su **Associa** per scegliere un'altra persona o un altro gruppo, oppure scegli **Nessuna persona o gruppo** per cancellare l'associazione.
 - **Cambiare la data di scadenza** -- Scegli una data nel campo **Scadenza**; viene salvata quando clicchi altrove. (Le attività create per una [conferma di un'assegnazione di servizio](./workflows.md#serving-assignment-confirmations) mostrano la loro data di scadenza ma non possono essere modificate da qui.)
 - **Aggiungere note** -- Pubblica aggiornamenti o dettagli per l'assegnatario nelle note dell'attività.
 - **Impostare promemoria** -- Vedi [Promemoria delle attività](#task-reminders) più sotto.
+- **Rinominare l'attività** -- Fai clic sulla matita (**Modifica titolo**) accanto al titolo, digita il nuovo titolo e fai clic su **Salva** (oppure premi **Invio**). Fai clic su **Annulla** (oppure premi **Esc**) per mantenere il vecchio titolo.
+- **Eliminare l'attività** -- Fai clic su **Elimina attività** e conferma "Eliminare questa attività? Non si può annullare." Torni a **Il mio lavoro**. Per conservarne una traccia, chiudi invece l'attività.
+
+Rinominare ed eliminare sono disponibili per chi ha il permesso di modificare tutte le schede e le attività (la sezione **Attività** dei permessi di un ruolo; vedi [Ruoli e permessi](../settings/roles-permissions.md)). Le [richieste di eliminazione dell'account](../profile/account-deletion.md) non possono essere eliminate in questo modo.
+
+### Cronologia dell'attività {#task-history}
+
+Quando un'attività è stata riassegnata, un elenco **Cronologia** sotto i dettagli dell'attività registra ogni modifica con data e ora, ad esempio "Riassegnata da Jane Smith a Youth Leaders." Così puoi vedere chi ha avuto l'attività prima, anche dopo che è passata di mano più volte.
 
 ## Promemoria delle attività {#task-reminders}
 

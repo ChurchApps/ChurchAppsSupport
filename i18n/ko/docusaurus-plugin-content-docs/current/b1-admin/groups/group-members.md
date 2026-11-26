@@ -22,7 +22,7 @@ description: "B1 Admin에서 그룹 구성원을 추가하고 제거하며 리�
 ## 그룹에 구성원 추가하기 {#adding-members-to-a-group}
 
 1. [점프 메뉴](../introduction.md#getting-around-with-the-jump-menu)에서 **People > Groups**를 선택하고 관리할 그룹을 클릭합니다.
-2. 그룹 페이지의 **Members** 섹션에서 **All members**를 클릭합니다. (팀과 사역은 바로 구성원 목록으로 열립니다.)
+2. 그룹 페이지의 **Members** 섹션에서 **All members**를 클릭합니다. (팀과 사역은 바로 구성원 목록으로 열립니다. 이들은 *team* 또는 *ministry* 태그가 붙은 그룹이며, 팀 페이지에는 **Block-out dates**(차단 날짜)도 나타납니다. [사역, 팀 및 계획 유형](../serving/ministries-and-teams.md)을 참고하세요.)
 3. 구성원 목록 아래의 **Add Person** 상자에 추가할 사람의 이름을 입력하고 **Enter**를 누르거나 검색 아이콘을 클릭합니다. 이미 그룹에 있는 사람은 검색 결과에서 제외됩니다. 이름 대신 다른 항목으로 찾으려면 **Advanced**를 클릭하세요.
 4. 검색 결과에서 사람의 이름이나 그 옆의 추가 아이콘을 클릭합니다.
 5. 그 사람이 그룹 구성원 목록에 나타납니다. 이메일 주소가 등록되어 있다면 **Send Invite Email?** 대화상자가 초대 이메일을 보낼지 묻습니다. **Send Invite** 또는 **No Thanks**를 클릭하세요.
@@ -31,7 +31,9 @@ description: "B1 Admin에서 그룹 구성원을 추가하고 제거하며 리�
 아무것도 입력하기 전에 **Add Person** 상자에는 한 번의 클릭으로 추가할 수 있는 **Recent people**(최근 사람) 짧은 목록이 나타납니다. 이 목록은 사람 검색에서 최근에 고른 사람(이 브라우저에 기억됨)과, B1에 최근에 추가된 사람으로 이루어집니다.
 :::
 
-작업을 마치면 그룹 이름이 적힌 **Back to** 링크를 클릭하여 그룹 페이지로 돌아갑니다. 그룹 페이지에는 **Members**(**All members**), **Sessions**(**All sessions**), **Calendar**(**All events**), **Health**(**See health**)의 요약이 나타납니다. 각 링크는 전체 화면을 엽니다. **See health**는 그룹의 구성원, 가입, 탈퇴, 이탈 수와 함께 구성원 변화, 출석, 나이, 성별 차트를 보여 줍니다. 그룹의 리더라면 **Leader notes**(리더 메모)도 나타납니다(아래 [리더 메모](#leader-notes) 참조). 그룹에 양식이 연결되어 있으면 **Linked forms** 섹션도 나타납니다(아래 [연결된 양식](#linked-forms) 참조).
+작업을 마치면 그룹 이름이 적힌 **Back to** 링크를 클릭하여 그룹 페이지로 돌아갑니다. 그룹 페이지의 **Members** 섹션에는 처음 몇 명의 구성원, 구성원 수와 리더 수, 대기 중인 가입 요청 수가 나타납니다. 페이지의 나머지 부분은 [그룹 페이지](./group-page.md)를 참고하세요.
+
+구성원 목록에는 **Name**(이름) 열과 **Role**(역할) 열이 있으며, 리더마다 **Leader** 배지가 표시됩니다. 구성원을 추가하거나 제거하고 리더를 바꾸려면 **Edit Group Members** 권한이 필요합니다. **View Group Members**(또는 **View Attendance** / **Edit Attendance**) 권한만 있으면 목록은 볼 수 있지만 바꿀 수는 없습니다. 이름은 사람을 볼 수 있는 경우에만 그 사람의 기록으로 연결됩니다.
 
 ### 아직 B1에 없는 사람 추가하기 {#adding-someone-who-isnt-in-b1-yet}
 
@@ -90,8 +92,11 @@ B1 Admin에서 그룹의 모든 구성원에게 직접 메시지를 보낼 수 �
 3. 선택 사항으로 **Load Template (optional)**(템플릿 불러오기, 선택 사항)에서 저장된 이메일을 고르거나, 처음부터 메시지를 작성합니다. 템플릿을 만들거나 수정하려면 **Manage Templates**를 클릭합니다.
 4. **Subject**(제목)를 입력합니다. 필드 칩을 클릭하여 병합 필드를 넣을 수 있습니다. **First Name**(`{{firstName}}`), **Last Name**(`{{lastName}}`), **Display Name**(`{{displayName}}`), **Email**(`{{email}}`), **Church Name**(`{{churchName}}`), **Group Name**(`{{groupName}}`)입니다. **Group Name**은 그룹의 이름으로 채워집니다.
 5. 서식 편집기를 사용하여 **email body**(이메일 본문)를 작성합니다. 같은 병합 필드를 여기에서도 쓸 수 있습니다. 보내기 전에 **Preview** 탭을 클릭하여 메시지를 확인하세요.
-6. **Send Email**을 클릭합니다.
-7. 요약에는 이메일이 성공적으로 보내진 수와, 건너뛴 구성원 수(등록된 이메일 없음)가 표시됩니다.
+6. 선택 사항으로 **Send me a copy**(나에게 사본 보내기)를 체크하면 같은 이메일을 내 주소로도 받습니다. 요약에 "A copy was sent to you."(사본을 보냈습니다.)라고 확인하거나, 보내지 못했으면 경고가 표시됩니다.
+7. **Send Email**을 클릭합니다.
+8. 요약에는 이메일이 성공적으로 보내진 수와, 건너뛴 구성원 수(등록된 이메일 없음)가 표시됩니다.
+
+전체 그룹 대신 직접 고른 사람에게 이메일이나 문자를 보내려면 People 페이지에서 그들을 선택하고 **Actions** → **Email** 또는 **Text**를 사용하세요. [대량 편집](../people/bulk-editing.md#email-selected-people)을 참고하세요.
 
 :::tip
 주간 소식, 행사 공지, 기도 제목처럼 반복되는 소통을 위해 재사용 가능한 이메일 템플릿을 만드세요. 템플릿은 시간을 절약하고 메시지를 일관되게 유지해 줍니다.
@@ -107,7 +112,7 @@ B1의 모든 교회는 같은 주소에서 이메일을 보내며(교회 이름�
 2. 대화상자가 **Review requested**(검토 요청됨)로 바뀝니다. 대화상자를 닫아도 됩니다.
 3. 그룹 이메일은 보통 영업일 하루 안에 켜집니다. 그 뒤에 Send Email 대화상자를 다시 열어 메시지를 보내세요.
 
-교회가 승인되기 전에는 B1이 [양식 후속 이메일](../forms/creating-forms.md#sending-a-follow-up-email)이나 [워크플로](../serving/workflows.md)의 **Send email** 단계도 보내지 않습니다.
+교회가 승인되기 전에는 B1이 [양식 후속 이메일](../forms/creating-forms.md#sending-a-follow-up-email)이나 [워크플로](../serving/workflows.md)의 **Send Email** 단계도 보내지 않습니다.
 
 :::info 발송 한도
 승인 후 교회는 하루에 교회가 직접 작성한 이메일을 최대 150통까지 보낼 수 있습니다. 교회가 깨끗한 발송 기록을 쌓으면 한도가 늘어나며, 하루 최대 2,000통까지 올라갑니다. 최근 메시지가 반송되었거나 스팸으로 표시되면 그룹 이메일이 일시 중지되고, 대화상자에서 지원팀에 문의하라고 요청합니다. 발송이 하루 한도를 넘게 되면 B1은 그 메일을 보내지 않고 오류를 표시합니다.
@@ -130,7 +135,9 @@ B1의 모든 교회는 같은 주소에서 이메일을 보내며(교회 이름�
 그룹 구성원 목록을 파일로 내려받으려면 다음과 같이 합니다.
 
 1. 그룹의 구성원 목록에서 목록 위의 **Export**를 클릭합니다.
-2. 그룹 구성원 정보가 담긴 CSV 파일이 컴퓨터로 내려받아집니다.
+2. 그룹 구성원 정보가 담긴 CSV 파일(`groupmembers.csv`)이 컴퓨터로 내려받아집니다.
+
+파일에는 구성원마다 한 행이 있습니다. 구성원 정보(그룹 및 사람 ID, 그 사람이 **leader**(리더)인지, 가입 날짜)와 함께 각 행에는 사람의 기록 필드와 연락처가 들어 있습니다. **personName**, **personEmail**, **personHomePhone**, **personMobilePhone**, **personWorkPhone**, **personAddress1**, **personAddress2**, **personCity**, **personState**, **personZip**과 구성원 상태, 성별, 생년월일 같은 필드가 포함됩니다.
 
 CSV 내보내기는 다른 도구로 데이터를 가져오거나 오프라인 기록을 보관할 때 유용합니다. 더 많은 내보내기 옵션은 [데이터 내보내기](../people/exporting-data.md)를 참조하세요.
 

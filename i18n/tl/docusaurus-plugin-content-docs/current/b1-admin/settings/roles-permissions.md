@@ -30,6 +30,8 @@ Hinahayaan ka ng mga role na kontrolin kung ano ang maaaring ma-access ng iba't 
 2. I-click ang **Roles**.
 3. Ipinapakita ng pahinang Roles ang lahat ng kasalukuyang nakadefine na role ng iyong simbahan. Ipinapakita ng column na **Members** kung ilang user ang nasa bawat role, at ipinapakita ng row na **(Everyone)** ang **All users**.
 
+Kailangan ng mga pahina ng Roles ang permiso na **View Roles and Users**; ang pagbabago ng alinman ay nangangailangan ng **Edit Roles and Users** (parehong nasa seksyong **People and Groups**). Ang may **View Roles and Users** pero walang **Edit Church Settings** ay makikita pa rin ang **Settings** sa Jump menu, pero direktang bubukas ito sa pahinang Roles na ito. Lumalabas ang button na **Add role** at ang row na **(Everyone)** para lamang sa mga taong maaaring mag-edit ng mga role, at ang link na **Edit** sa row ng isang role ay nangangailangan din ng permisong makita ang mga tao.
+
 ## Paggawa ng Role {#creating-a-role}
 
 I-click ang **Add role** sa itaas ng pahinang Roles. Nag-aalok ang menu ng:
@@ -78,12 +80,32 @@ Lagyan ng check o alisan ng check ang isang permiso para ibigay o alisin ito sa 
 May mga sumusunod na permiso ang seksyong **Donations**:
 
 - **View Donation Summaries** -- makita ang seksyong Donations, kabilang ang mga pahina ng Summary, Batches, Funds, Campaigns, at Giving Statements.
-- **View Donations** -- makita ang mga indibidwal na donasyon, gaya ng mga handog sa loob ng isang batch.
-- **Edit Donations** -- buong kontrol: magdagdag, mag-edit, at magbura ng mga donasyon at batch, at [magsara at magbukas muli ng mga batch](../donations/batches.md#closing-and-reopening-a-batch).
+- **View Donations** -- makita ang mga indibidwal na donasyon, gaya ng mga handog sa loob ng isang batch, at ang pahinang [Failed Gifts](../donations/failed-gifts.md).
+- **Edit Donations** -- buong kontrol: magdagdag, mag-edit, at magbura ng mga donasyon at batch, [magsara at magbukas muli ng mga batch](../donations/batches.md#closing-and-reopening-a-batch), mag-retry ng mga nabigong handog, at magpatakbo ng [Stripe Import](../donations/stripe-import.md).
 - **Enter Donations** -- magdagdag ng mga batch at mag-enter, mag-edit, o magbura ng mga donasyon, pero sa mga batch lamang na bukas pa. Ang mga may ganitong permiso lamang ay hindi makakapagbura ng batch, makakapagsara o makakapagbukas nito, o makakabago ng mga handog na pumasok sa pamamagitan ng online giving.
 - **Edit Settings** -- pamahalaan ang mga setting ng donasyon.
 
-Ang sinumang may **Enter Donations** pero walang **View Donation Summaries** ay makikita lamang ang pahinang **Batches** sa ilalim ng **Donations**. Bigyan ng role na may kapwa **Enter Donations** at **View Donations** ang isang counting team para makabukas nila ang isang batch at makita ang mga handog na inilagay nila. Tingnan ang [Who Can Change a Batch](../donations/batches.md#who-can-change-a-batch) para sa mga detalye.
+Ang sinumang may **Enter Donations** pero walang **View Donation Summaries** ay makikita lamang ang pahinang **Batches** sa ilalim ng **Donations**. Bigyan ng role na may kapwa **Enter Donations** at **View Donations** ang isang counting team para makabukas nila ang isang batch at makita ang mga handog na inilagay nila. Tingnan ang [Who Can Change a Batch](../donations/batches.md#who-can-change-a-batch) para sa mga detalye, at ang [Who Can See What](../donations/index.md#who-can-see-what) para sa bawat pahina ng Donations.
+
+### Mga Permiso sa Content
+
+Sakop ng seksyong **Content** ang website, sermon, calendar, at registration:
+
+- **Edit Content** -- i-edit ang mga pahina ng website, block at appearance, mga calendar at event, ang navigation ng member portal, at mga push notification. Karamihan sa mga Calendar at Website page ay nangangailangan ng permisong ito.
+- **Edit Services** -- pamahalaan ang mga oras ng live stream at stream settings sa ilalim ng Sermons. Iba ito sa **Edit Services** sa seksyong **Attendance**, na kumokontrol sa setup ng attendance (mga campus, serbisyo, at oras ng serbisyo); tingnan ang heading ng seksyon kapag ibinibigay mo ito.
+- **View Registrations** at **Edit Registrations** -- basahin ang roster ng sign-up ng isang event, o magtala rin ng bayad, refund, at kanselasyon. Tingnan ang [Managing Registrations](../calendars/managing-registrations.md).
+- **Resolve Calendar Conflicts & Approvals** -- mag-approve o mag-reject ng mga request para sa room, resource, at event sa pahinang [Approvals](../calendars/approvals.md).
+- **Edit Church Settings** -- nagbubukas ng pahinang Settings, kabilang ang mga campus, custom field, at [Batches](./batches.md).
+
+### Saan Ipinapaliwanag ang Permiso ng Bawat Lugar
+
+Maraming seksyon ng site na ito ang naglilista kung aling mga button ang ina-unlock ng bawat permiso:
+
+- [Ang Group Page -- Sino ang Maaaring Gumawa ng Ano](../groups/group-page.md#who-can-do-what)
+- [Form Access at Mga Permiso](../forms/form-access.md)
+- [Attendance -- Sino ang Nakakakita ng Ano](../attendance/index.md#who-sees-what)
+- [Donations -- Sino ang Makakakita ng Ano](../donations/index.md#who-can-see-what)
+- [Ministries, Teams, and Plan Types](../serving/ministries-and-teams.md) para sa Serving, at ang mga tier ng view/edit/admin sa [Workflows](../serving/workflows.md)
 
 ### People Names Only {#people-names-only}
 

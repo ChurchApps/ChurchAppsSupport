@@ -22,7 +22,7 @@ Når du har opprettet en gruppe, er neste steg å legge til medlemmer. Fra en gr
 ## Legge til medlemmer i en gruppe {#adding-members-to-a-group}
 
 1. I [hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu) velger du **People > Groups** og klikker på gruppen du vil administrere.
-2. I seksjonen **Members** på gruppesiden klikker du **All members**. (Team og tjenester åpnes rett til medlemslisten.)
+2. I seksjonen **Members** på gruppesiden klikker du **All members**. (Team og tjenester åpnes rett til medlemslisten; de er grupper med taggen *team* eller *ministry*, og et teams side viser også **Block-out dates**. Se [Tjenester, team og plantyper](../serving/ministries-and-teams.md).)
 3. I boksen **Add Person** under medlemslisten skriver du inn navnet på personen du vil legge til, og trykker **Enter** eller klikker søkeikonet. Personer som allerede er i gruppen, utelates fra resultatene. For å finne personer etter andre felt enn navn, klikker du **Advanced**.
 4. Klikk på personens navn, eller legg-til-ikonet ved siden av, i søkeresultatene.
 5. Personen vises nå i medlemslisten for gruppen. Hvis det finnes en e-postadresse på personen, spør dialogen **Send Invite Email?** om du vil sende en invitasjon på e-post; klikk **Send Invite** eller **No Thanks**.
@@ -31,7 +31,9 @@ Når du har opprettet en gruppe, er neste steg å legge til medlemmer. Fra en gr
 Før du skriver noe, viser boksen **Add Person** en kort liste over **Recent people** som du kan legge til med ett klikk: personene du sist valgte i et personsøk (husket i denne nettleseren), og deretter personene som sist ble lagt til i B1.
 :::
 
-Når du er ferdig, klikker du lenken **Back to** med gruppens navn for å gå tilbake til gruppesiden. Gruppesiden viser et sammendrag av gruppens **Members** (med **All members**), **Sessions** (**All sessions**), **Calendar** (**All events**) og **Health** (**See health**). Hver lenke åpner den fullstendige visningen; **See health** viser gruppens antall medlemmer, nye medlemmer, avganger og frafall, med diagrammer over endringer i medlemskap, oppmøte, alder og kjønn. Hvis du er en av gruppens ledere, vises også **Leader notes** (se [Lederens notater](#leader-notes) nedenfor). Når skjemaer er knyttet til gruppen, vises også en seksjon **Linked forms** (se [Tilknyttede skjemaer](#linked-forms) nedenfor).
+Når du er ferdig, klikker du lenken **Back to** med gruppens navn for å gå tilbake til gruppesiden, der seksjonen **Members** viser de første medlemmene, antallet medlemmer og ledere, og hvor mange deltakerforespørsler som venter. Se [Gruppesiden](./group-page.md) for resten av siden.
+
+Medlemslisten har en kolonne **Name** og en kolonne **Role** som viser et merke **Leader** for hver leder. Å legge til og fjerne medlemmer og endre ledere krever **Edit Group Members**; med **View Group Members** (eller **View Attendance** / **Edit Attendance**) kan du se listen, men ikke endre den. Navn er bare lenker til personposter hvis du kan se personer.
 
 ### Legge til noen som ikke er i B1 ennå {#adding-someone-who-isnt-in-b1-yet}
 
@@ -90,8 +92,11 @@ Du kan sende formaterte e-poster til alle medlemmene i en gruppe:
 3. Velg eventuelt en lagret e-post fra **Load Template (optional)**, eller skriv en melding fra bunnen av. Klikk **Manage Templates** for å lage eller redigere maler.
 4. Skriv inn et **Subject**. Du kan sette inn flettefelt ved å klikke på feltbrikkene: **First Name** (`{{firstName}}`), **Last Name** (`{{lastName}}`), **Display Name** (`{{displayName}}`), **Email** (`{{email}}`), **Church Name** (`{{churchName}}`) og **Group Name** (`{{groupName}}`), som fylles ut med gruppens navn.
 5. Skriv **email body** i formateringseditoren. De samme flettefeltene er tilgjengelige her. Klikk fanen **Preview** for å kontrollere meldingen før du sender.
-6. Klikk **Send Email**.
-7. Et sammendrag viser hvor mange e-poster som ble sendt, og hvor mange medlemmer som ble hoppet over (ingen e-postadresse registrert).
+6. Valgfritt: kryss av for **Send me a copy** for å motta den samme e-posten på din egen adresse. Sammendraget bekrefter «A copy was sent to you.» (eller advarer hvis den ikke kunne sendes).
+7. Klikk **Send Email**.
+8. Et sammendrag viser hvor mange e-poster som ble sendt, og hvor mange medlemmer som ble hoppet over (ingen e-postadresse registrert).
+
+Vil du sende e-post eller tekst til et utvalg personer i stedet for hele gruppen, velger du dem på siden People og bruker **Actions** → **Email** eller **Text**. Se [Masseredigering](../people/bulk-editing.md#email-selected-people).
 
 :::tip
 Lag gjenbrukbare e-postmaler for faste meldinger, som ukentlige oppdateringer, kunngjøringer av arrangementer eller bønneforespørsler. Maler sparer tid og sikrer en konsekvent kommunikasjon.
@@ -107,7 +112,7 @@ Hvis menigheten din ikke er gjennomgått ennå, viser dialogen Send Email **Grou
 2. Dialogen endres til **Review requested**. Du kan lukke den.
 3. Gruppe-e-post slås vanligvis på innen én virkedag. Åpne dialogen Send Email på nytt etter det for å sende meldingen din.
 
-Før menigheten din er godkjent, sender B1 heller ikke [oppfølgings-e-poster fra skjemaer](../forms/creating-forms.md#sending-a-follow-up-email) eller trinnet **Send email** i [arbeidsflyter](../serving/workflows.md).
+Før menigheten din er godkjent, sender B1 heller ikke [oppfølgings-e-poster fra skjemaer](../forms/creating-forms.md#sending-a-follow-up-email) eller trinnet **Send Email** i [arbeidsflyter](../serving/workflows.md).
 
 :::info Sendegrenser
 Etter godkjenning kan en menighet sende opptil 150 e-poster skrevet av menigheten per dag. Grensen øker etter hvert som menigheten bygger opp en ren sendehistorikk, opp til 2 000 per dag. Hvis nylige meldinger har blitt returnert eller merket som spam, settes gruppe-e-post på pause, og dialogen ber deg kontakte support. Hvis en sending ville gått over den daglige grensen, sender B1 den ikke og viser en feilmelding.
@@ -130,7 +135,9 @@ Se [Personliggjøre tekster med flettefelt](../settings/church-settings.md#perso
 For å laste ned gruppens medlemsliste som en fil:
 
 1. I gruppens medlemsliste klikker du **Export** over listen.
-2. En CSV-fil med medlemsopplysningene for gruppen lastes ned til datamaskinen din.
+2. En CSV-fil (`groupmembers.csv`) med medlemsopplysningene for gruppen lastes ned til datamaskinen din.
+
+Filen har én rad per medlem. Sammen med medlemskapsdetaljene (gruppe- og person-ID-er, om personen er en **leader**, og når de ble med) inneholder hver rad postfeltene og kontaktopplysningene til personen: **personName**, **personEmail**, **personHomePhone**, **personMobilePhone**, **personWorkPhone** og **personAddress1**, **personAddress2**, **personCity**, **personState** og **personZip**, pluss felt som medlemsstatus, kjønn og fødselsdato.
 
 En CSV-eksport er nyttig for å importere data til andre verktøy eller for å beholde offline-kopier. For flere eksportalternativer, se [Eksportere data](../people/exporting-data.md).
 

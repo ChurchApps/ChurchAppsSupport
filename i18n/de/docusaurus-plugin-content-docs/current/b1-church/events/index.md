@@ -19,20 +19,23 @@ Veranstaltungen erscheinen auf der Website deiner Gemeinde, entweder in einem Mo
 - **Veranstaltungsfoto** -- Falls die Gemeinde eines hinzugefügt hat.
 - **Titel und Beschreibung der Veranstaltung** -- Worum es bei der Veranstaltung geht.
 - **Wann** -- Datum und Uhrzeit des nächsten Termins oder das Wiederholungsmuster bei einer wiederkehrenden Veranstaltung.
-- **Wo** -- Die Räume, für die die Veranstaltung gebucht ist, sofern vorhanden.
+- **Wo** -- Der Ort der Veranstaltung (zum Beispiel "Stadtpark, Unterstand 3") und die Räume, für die sie gebucht ist, sofern vorhanden.
 - **Für diese Veranstaltung anmelden** -- Eine Schaltfläche, die dich zum Anmeldeformular führt. Sie wird nur angezeigt, wenn die Anmeldung für die Veranstaltung aktiviert ist.
 - **Zu meinem Kalender hinzufügen** -- Lädt die Veranstaltung als Kalenderdatei herunter, die du in Google Kalender, Apple Kalender, Outlook oder einer anderen Kalender-App öffnen kannst.
 
-Tippe oben auf der Seite auf **Alle Veranstaltungen**, um zurückzugehen. Oberhalb der Kacheln mit kommenden Veranstaltungen kannst du mit der Schaltfläche **Abonnieren** den ICS-Link des gesamten Kalenders kopieren oder herunterladen, damit neue Veranstaltungen in deiner eigenen Kalender-App erscheinen.
+Bei einer wiederkehrenden Veranstaltung zeigt **Wann** das Muster in Worten, etwa "Wöchentlich am Sonntag, 10:00 Uhr". **Zu meinem Kalender hinzufügen** lädt eine Datei herunter, die nach der Veranstaltung benannt ist. Tippe oben auf der Seite auf **Alle Veranstaltungen**, um zurückzugehen. Oberhalb der Kacheln mit kommenden Veranstaltungen bietet die Schaltfläche **Abonnieren** die Optionen **ICS-Link kopieren** und **ICS-Datei herunterladen**, damit neue Veranstaltungen in deiner eigenen Kalender-App erscheinen.
+
+Im Mitgliederportal sind kommende Veranstaltungen mit Anmeldung auf dem Bildschirm **Gruppen** mit einem Link **Anmelden** aufgeführt (und, wenn du abgemeldet bist, auf dem Startbildschirm). Jeder öffnet dieselben Anmeldeschritte innerhalb der App.
 
 ## Anmeldestatus {#registration-status}
 
 Wenn du die Anmeldeseite einer Veranstaltung öffnest, hängt das, was du siehst, von Zeitpunkt und Kapazität ab:
 
 - **Geöffnet** -- Das Anmeldeformular erscheint, mit einer Leiste, die zeigt, wie viele Plätze belegt sind (zum Beispiel "4 / 50 Plätze belegt"), sofern die Veranstaltung eine Teilnehmerbegrenzung hat.
-- **Anmeldung nicht geöffnet** -- Der Anmeldezeitraum hat noch nicht begonnen. Die Seite zeigt das Eröffnungsdatum, zum Beispiel "Anmeldung öffnet am 16. Nov. 2026." Schau dann noch einmal vorbei.
+- **Anmeldung nicht geöffnet** -- Der Anmeldezeitraum hat noch nicht begonnen. Die Seite zeigt das Eröffnungsdatum, zum Beispiel "Anmeldung öffnet am 16. Nov. 2026". Schau dann noch einmal vorbei.
 - **Geschlossen** -- Die Seite zeigt "Anmeldung nicht geöffnet" und "Die Anmeldung für diese Veranstaltung ist geschlossen." Die Anmeldefrist ist abgelaufen.
-- **Veranstaltung ausgebucht** -- Alle verfügbaren Plätze sind vergeben: "Diese Veranstaltung hat ihre Kapazität von 50 erreicht."
+- **Veranstaltung ausgebucht** -- Alle verfügbaren Plätze sind vergeben: "Diese Veranstaltung hat ihre Kapazität von 50 erreicht." (Im Mitgliederportal lauten die Überschriften "Anmeldung nicht geöffnet" und "Veranstaltung ist ausgebucht".)
+- **Anmeldung nicht verfügbar** -- Die Anmeldung wurde für die Veranstaltung deaktiviert ("Für diese Veranstaltung ist keine Anmeldung möglich.").
 
 :::tip
 Ist eine Veranstaltung ausgebucht, kannst du dich unter Umständen trotzdem auf die **Warteliste** setzen lassen, sofern deine Gemeinde dies aktiviert hat -- du erhältst automatisch eine E-Mail, falls ein Platz frei wird. Ansonsten schau später noch einmal vorbei; Plätze werden frei, wenn jemand absagt.

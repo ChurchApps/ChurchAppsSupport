@@ -26,7 +26,7 @@ Les événements de groupe peuvent recueillir des réponses (RSVP) afin que les 
 3. Appuyez sur votre réponse. Votre choix est mis en évidence, et chaque bouton affiche un compteur en temps réel du nombre de personnes ayant donné cette réponse.
 4. Appuyez de nouveau sur votre réponse mise en évidence pour l'effacer, ou appuyez sur un autre bouton pour changer votre réponse.
 
-Votre réponse s'applique à cette occurrence précise -- pour une rencontre hebdomadaire, vous répondez séparément à chaque événement de la semaine. Une fois un événement terminé, ses boutons disparaissent ; votre réponse reste affichée sous forme de badge à côté de l'événement.
+Votre réponse s'applique à cette occurrence précise -- pour une rencontre hebdomadaire, vous répondez séparément à chaque événement de la semaine. Votre réponse actuelle s'affiche aussi sous forme de badge à côté de l'événement, et la carte **Prochain événement** indique combien de personnes participeront (« 5 présents »). Une fois un événement terminé, ses boutons disparaissent ; le badge reste affiché. Un bouton sans aucune réponse n'affiche aucun compteur.
 
 ## Pour les responsables de groupe {#for-group-leaders}
 

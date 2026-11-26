@@ -15,6 +15,7 @@ La dashboard Salute dei gruppi ti offre una visione d'insieme di come vanno tutt
 <h4>Prima di iniziare</h4>
 
 - Ti servono almeno alcuni gruppi con membri per vedere dati significativi. Vedi [Creare gruppi](./creating-groups.md).
+- Ti serve **Visualizza membri del gruppo** per aprire Salute gruppi. La colonna **Presenze medie** e il grafico **Andamento presenze** di un gruppo richiedono anche **Visualizza riepilogo presenze**; senza di esso mostrano un trattino. Vedi [Ruoli e permessi](../people/roles-permissions.md).
 - I dati sulle presenze provengono dalle sessioni registrate. Vedi la sezione [Presenze](../attendance/index.md).
 
 </div>
@@ -32,16 +33,16 @@ In B1 Admin, apri il [menu Jump](../introduction.md#getting-around-with-the-jump
 | **Membri** | Numero attuale di membri attivi |
 | **Iscritti (90 g)** | Membri entrati negli ultimi 90 giorni |
 | **Usciti (90 g)** | Membri usciti negli ultimi 90 giorni |
-| **Turnover (90 g)** | Tasso di turnover netto in percentuale su 90 giorni |
-| **Presenze medie** | Conteggio medio di persone per sessione di presenze, oppure "-" se non sono state registrate presenze |
-| **Età media** | Età media dei membri con una data di nascita registrata |
+| **Turnover (90 g)** | I membri usciti negli ultimi 90 giorni in percentuale sulla dimensione del gruppo 90 giorni fa (membri di oggi, meno chi è entrato, più chi è uscito), con una cifra decimale. Un gruppo di 20 persone che ne ha persa 2 mostra 10%. |
+| **Presenze medie** | Il numero medio di persone registrate come presenti per sessione negli ultimi 13 settimane, con una cifra decimale, oppure "-" se il gruppo non ha avuto sessioni in quel periodo (o non hai **Visualizza riepilogo presenze**) |
+| **Età media** | Età media dei membri con una data di nascita registrata, arrotondata all'anno intero, oppure "-" se nessuno ne ha una |
 | **Donne** / **Uomini** | Quanti membri sono donne e quanti uomini |
 
-La tabella parte ordinata per nome. Fai clic su un'intestazione di colonna per ordinare la tabella in base a quella colonna. Fai di nuovo clic per invertire la direzione dell'ordinamento. Fai clic su **Gruppi** in cima alla pagina per tornare all'elenco dei Gruppi.
+Vengono elencati solo i gruppi regolari; i team di servizio e i ministeri sono esclusi. La tabella parte ordinata per nome. Fai clic su un'intestazione di colonna per ordinare la tabella in base a quella colonna. Fai di nuovo clic per invertire la direzione dell'ordinamento. Fai clic su **Gruppi** in cima alla pagina per tornare all'elenco dei Gruppi.
 
 ## La salute di un singolo gruppo {#one-groups-health}
 
-La pagina di ogni gruppo ha una sezione **Salute** con un riepilogo di una riga (membri, iscritti e usciti negli ultimi 90 giorni). Fai clic su **Vedi salute** per aprire la vista salute del gruppo: i numeri di **Membri**, **Iscritti (90 g)**, **Usciti (90 g)** e **Turnover (90 g)**, un grafico **Variazioni di appartenenza (12 mesi)**, un grafico **Andamento presenze** per i gruppi che tracciano le presenze, e i grafici **Età** e **Genere** dei suoi membri.
+La pagina di ogni gruppo ha una sezione **Salute** con un riepilogo di una riga (membri, iscritti e usciti negli ultimi 90 giorni). Fai clic su **Vedi salute** per aprire la vista salute del gruppo: i numeri di **Membri**, **Iscritti (90 g)**, **Usciti (90 g)** e **Turnover (90 g)**, un grafico a colonne **Variazioni di appartenenza (12 mesi)** con le persone **Iscritte** e **Uscite** di ogni mese, un grafico a linee **Andamento presenze** con le presenze settimanali per i gruppi che tracciano le presenze, e i grafici **Età** e **Genere** dei suoi membri. I grafici senza dati mostrano "Nessun dato". La sezione e la vista compaiono per chi ha **Visualizza membri del gruppo**; vedi [La pagina del gruppo](./group-page.md#health).
 
 ## Usare i dati sulla salute {#using-health-data}
 

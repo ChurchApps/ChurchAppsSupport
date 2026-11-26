@@ -40,7 +40,7 @@ Die Lehreransicht gliedert die Lektionsinhalte in Abschnitte:
 
 - Jeder größere Abschnitt der Lektion erscheint als eigener Block mit Überschrift
 - Klicke oben auf **Abschnitte**, um die Liste der Abschnitte zu öffnen, und wähle dann einen aus, um direkt dorthin zu springen
-- Die Überschrift zeigt an, in welchem Abschnitt du dich befindest, zum Beispiel "Abschnitt 2 von 5"
+- Die Überschrift zeigt an, in welchem Abschnitt du dich befindest und wie er heißt, zum Beispiel "Abschnitt 2 von 5 · Anbetung"
 - Die Abschnittsliste macht es einfach, zwischen verschiedenen Teilen der Lektion zu wechseln
 - Hat die Lektion mehr als einen Abschnitt, bleiben die Schaltflächen für zurück und weiter, die mit den Namen der benachbarten Abschnitte beschriftet sind, während du scrollst am unteren Bildschirmrand fixiert
 
@@ -65,7 +65,7 @@ Wenn Lektionen Videos, Bilder oder andere Medien enthalten:
 
 Wenn die Lektion herunterladbare Dateien enthält (Arbeitsblätter, Malvorlagen usw.):
 
-- Für jedes Material erscheinen Download-Schaltflächen nach dem letzten Abschnitt der Lektion
+- Für jedes Material erscheint ein Download-Link nach dem letzten Abschnitt der Lektion
 - Klicke, um Dateien direkt auf dein Gerät herunterzuladen
 - Dateien können PDFs, Bilder oder andere Materialien sein, die vom Ersteller der Inhalte bereitgestellt wurden
 

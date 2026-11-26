@@ -27,7 +27,8 @@ Dies steht dir im Bereich Spenden zur Verfügung:
 - **Bezahlen mit Karte oder Bankkonto** -- Spenden werden sicher über den Zahlungsanbieter deiner Gemeinde abgewickelt (die meisten Gemeinden nutzen Stripe). Du kannst mit Kredit- oder Debitkarte bezahlen und je nach Anbieter auch mit Bankkonto, Mobile Money oder PayPal und Venmo. Anleitungen für eine Banküberweisung per ACH sind ebenfalls verfügbar.
 - **Wiederkehrende Spenden einrichten** -- Angemeldete Mitglieder können automatische wiederkehrende Spenden planen, damit du nie eine Gabe verpasst.
 - **Spendenverlauf ansehen** -- Sieh dir eine vollständige Liste deiner früheren Spenden an, mit Datum, Methode, Fonds und Betrag.
-- **Zuwendungsbescheinigungen drucken** -- Erstelle druckbare Zuwendungsbescheinigungen für das laufende oder das vergangene Jahr für deine Steuerunterlagen.
+- **Zuwendungsbescheinigungen drucken** -- Erstelle eine druckbare Zuwendungsbescheinigung für jedes Jahr, in dem du gegeben hast, für deine Steuerunterlagen.
+- **Bei einer Kampagne zusagen** -- Wenn deine Gemeinde eine Spendenkampagne durchführt und dies erlaubt, kannst du auf der Karte der Kampagne auf deiner Seite Spenden eine Zusage machen oder ändern.
 - **Zahlungsmethoden verwalten** -- Speichere und verwalte deine Zahlungsmethoden, damit du künftig schneller geben kannst.
 
 Deine Gemeinde kann einschränken, welche Jahre des Spendenverlaufs Mitglieder sehen, oder ihn ausblenden, und sie kann einen Spendenhinweis hinzufügen, der auf deiner Seite Spenden und den Bescheinigungen erscheint. Siehe [Spendenverlauf](./donation-history.md#if-your-church-limits-giving-history).

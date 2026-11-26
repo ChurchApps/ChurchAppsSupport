@@ -1,6 +1,6 @@
 ---
 title: "Panoramica del portale"
-description: "Scopri il portale di Lessons.church per trovare le classi, consultare le lezioni programmate, configurare i link ai feed e accedere ai Fornitori esterni e agli strumenti di amministrazione."
+description: "Scopri il portale di Lessons.church: la pagina Calendari con Classi e Calendario delle lezioni, la pagina Fornitori esterni, il link Amministrazione e il menu utente."
 ---
 
 # Panoramica del portale
@@ -19,39 +19,46 @@ Dopo aver effettuato l'accesso a Lessons.church, verrai indirizzato al **Portale
 
 </div>
 
+## Trovare il portale
+
+Dopo l'accesso arrivi sul portale. Da qualsiasi punto del sito pubblico, fai clic sul tuo nome nell'angolo in alto a destra per aprire il menu utente. Contiene **Calendari** (il portale), **Amministrazione** se hai il permesso di modificare i contenuti, e **Esci**.
+
 ## Cosa vedi
 
 Il portale si apre sulla pagina **Gestione classi**, che è organizzata in due aree principali:
 
-- **Classi** (lato destro): un elenco delle classi della tua chiesa. Fai clic sul nome di una classe per visualizzarne le lezioni programmate. Da qui puoi anche aggiungere nuove classi o modificare quelle esistenti.
-- **Calendario delle lezioni** (lato sinistro): una volta selezionata una classe, quest'area mostra le lezioni programmate per essa. Se non hai ancora configurato alcuna classe, vedrai un video con le istruzioni di configurazione per aiutarti a iniziare.
+- **Classi** (lato destro): un elenco delle classi della tua chiesa. Fai clic sul nome di una classe per visualizzarne le lezioni programmate. Ogni riga ha un'icona **Iscriviti al feed** (RSS) e un'icona **Modifica classe** (matita), e l'intestazione del riquadro ha un pulsante **Aggiungi**.
+- **Calendario delle lezioni** (lato sinistro): una volta selezionata una classe, quest'area elenca le lezioni programmate per essa, con **Aggiungi programmazione** nella sua intestazione. Prima di selezionare una classe mostra un video **Istruzioni di configurazione**.
+
+Sotto entrambi i riquadri compaiono i link per scaricare l'app FreePlay TV e l'app mobile B1.
 
 ## Cosa puoi fare dal portale
 
 Dal portale puoi:
 
-1. **Gestire le classi**: aggiungere, modificare o rimuovere classi. Ogni classe può essere collegata a un team di volontari (in modo che possano vedere le prossime lezioni nell'app B1) e a un gruppo di genitori/studenti (in modo che possano accedere alle lezioni recenti). Le chiese che utilizzano ancora questo percorso di calendario delle classi: i genitori aprono la pagina della classe (senza `?upcoming=1`) per visualizzare i contenuti da portare a casa. Le chiese che utilizzano i tipi di piano B1Admin vedono invece la scheda dei contenuti da portare a casa nella pagina del gruppo associato in B1.
-2. **Visualizzare e gestire le lezioni programmate**: consulta quali lezioni sono in programma per ciascuna classe e apporta le modifiche necessarie.
-3. **Iscriversi ai feed delle classi**: fai clic sull'icona del feed accanto a una classe per ottenere un URL del feed di playlist da utilizzare con le app compatibili.
-4. **Accedere ai Fornitori esterni**: usa la pagina **Fornitori esterni** per configurare fonti di contenuti di terze parti che supportano il formato Open Lesson. Questo ti permette di importare lezioni da altri fornitori, oltre alla libreria integrata di Lessons.church.
-5. **Accedere all'area Amministrazione**: se hai i permessi di amministratore, vedrai l'opzione **Amministrazione** nella navigazione. L'area Amministrazione ti permette di gestire programmi, studi e lezioni a livello di contenuto.
+1. **Gestire le classi** -- Aggiungi, modifica o rimuovi classi, e collega ciascuna a un team di volontari B1 (in modo che i membri del team vedano le prossime lezioni nell'app B1) e a un gruppo di genitori/studenti (in modo che i membri vedano le lezioni recenti). Vedi [Configurare le classi](../classrooms/setting-up-classrooms.md).
+2. **Visualizzare e gestire le lezioni programmate** -- Consulta quali lezioni sono in arrivo per ciascuna classe, aggiungine di nuove, e modifica o elimina le voci. Vedi [Programmare le lezioni](../classrooms/scheduling-lessons.md).
+3. **Personalizzare una lezione** -- Fai clic su **Personalizza** sotto una lezione programmata di Lessons.church per rimuovere o riordinare le sue sezioni per questa classe. Vedi [Personalizzare le lezioni](../customization/customizing-lessons.md).
+4. **Ottenere link e feed della classe** -- Fai clic sull'icona **Iscriviti al feed** per ottenere la pagina pubblica della classe, la sua pagina delle lezioni in arrivo per gli insegnanti e l'URL del feed playlist per la segnaletica digitale. Vedi [Pagine della classe, feed e gruppi B1](../classrooms/sharing-and-feeds.md).
+5. **Gestire i fornitori esterni** -- Usa la pagina **Fornitori esterni** per aggiungere fonti di contenuti di terze parti che pubblicano nell'Open Lesson Format. Vedi [Fornitori di terze parti](../admin/third-party-providers.md).
+6. **Aprire l'area Amministrazione** -- Se hai il permesso di modificare i contenuti, compare l'opzione **Amministrazione**. L'area di amministrazione è dove i fornitori di curriculum gestiscono programmi, studi, lezioni e file.
 
 ## Navigazione
 
-La navigazione del portale include:
+L'intestazione del portale ha un menu principale con **Home**, **Calendari** e (per gli editor di contenuti) **Amministrazione**. Sotto **Calendari**, un menu secondario passa tra:
 
-- **Home**: torna alla pagina iniziale pubblica di Lessons.church per sfogliare i contenuti.
-- **Calendari**: la vista principale del portale per la gestione delle classi e dei calendari delle lezioni.
-- **Fornitori esterni**: configura i fornitori di lezioni di terze parti.
-- **Amministrazione**: gestisci programmi, studi e contenuti delle lezioni (visibile solo se hai i permessi di amministratore).
+- **Calendari** -- La pagina Gestione classi descritta sopra.
+- **Fornitori esterni** -- La pagina **Fornitori di lezioni esterni**.
+
+Sotto **Amministrazione**, il menu secondario offre **Programmi**, **Piani annuali** e **Componenti aggiuntivi**.
 
 :::info
-L'opzione **Amministrazione** compare solo se al tuo account sono stati concessi i permessi di modifica dei contenuti. La maggior parte del personale della chiesa utilizzerà le pagine **Calendari** e **Fornitori esterni** per la gestione quotidiana.
+**Calendari** richiede il permesso di modificare i calendari per la tua chiesa, e **Amministrazione** richiede il permesso di modificare le lezioni. Entrambi vengono concessi in B1 Admin dall'amministratore della tua chiesa. La maggior parte del personale della chiesa utilizzerà le pagine **Calendari** e **Fornitori esterni** per la gestione quotidiana.
 :::
 
 ## Per iniziare
 
-Se stai visitando il portale per la prima volta e non hai ancora creato alcuna classe, inizia facendo clic su **Aggiungi prima classe** nel pannello delle classi. Assegna un nome alla classe (ad esempio "Scuola materna" o "3ª-5ª elementare") e salvala. Da lì puoi iniziare a [programmare le lezioni](../classrooms/scheduling-lessons.md).
+Se stai visitando il portale per la prima volta e non hai ancora creato alcuna classe, inizia facendo clic su **Aggiungi prima classe** nel riquadro **Classi**. Assegna un nome alla classe (ad esempio "Scuola materna" o "3ª-5ª elementare") e salvala. Da lì puoi iniziare a [programmare le lezioni](../classrooms/scheduling-lessons.md).
 
 ## Articoli correlati
 

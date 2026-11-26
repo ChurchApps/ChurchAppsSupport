@@ -20,7 +20,7 @@ El área de Configuración se organiza en las siguientes subsecciones:
 3. **Campos personalizados** -- Defina sus propios campos para registrar datos de personas (una fecha, un número, una respuesta sí/no o una lista de opciones), luego complételos en los perfiles y búsquelos. También se accede como una sección de la página principal de Configuración. Consulte [Campos personalizados](./custom-fields.md) para más detalles.
 4. **Roles** -- Controle lo que cada miembro del personal y cada voluntario puede ver y cambiar. Consulte [Roles y permisos](./roles-permissions.md).
 5. **Plantillas de correo** -- Guarde contenido de correo reutilizable para enviarlo manualmente o desde un flujo de trabajo. Consulte [Plantillas de correo](./email-templates.md) para más detalles.
-6. **Registro de auditoría** y **Lotes** -- Revise los cambios realizados en su cuenta ([Registro de auditoría](../reports/audit-log.md)), y revise o deshaga importaciones y acciones masivas (**Lotes**).
+6. **Registro de auditoría** y **Lotes** -- Revise los cambios realizados en su cuenta ([Registro de auditoría](../reports/audit-log.md)), y revise o deshaga en un plazo de 30 días las importaciones y las acciones masivas sobre personas ([Lotes](./batches.md)).
 7. **Administración del servidor** -- Herramientas avanzadas de administración, visibles solo para los administradores del servidor de ChurchApps.
 
 :::info
@@ -33,9 +33,9 @@ Cuando abre por primera vez la página de Configuración, el panel de la izquier
 
 Debajo, una lista de **Configuración** enlaza a cada sección: **Información de la iglesia**, **General**, **Región**, **Donaciones**, **Mensajes de texto**, **Almacenamiento de archivos**, **Dominios**, **Promoción de grado**, **Registro de entrada**, **Inscripción de voluntarios**, **Privacidad de las donaciones**, **Campus**, **Campos personalizados** y **Desarrollador**. Cada elemento muestra un resumen de una línea de su configuración actual, y las secciones que todavía necesitan configurarse (como Donaciones, Mensajes de texto o Dominios) se marcan con un pequeño punto. **Donaciones** solo aparece para las personas que pueden editar la configuración de donaciones. En un teléfono, la lista está oculta; desplácese por la página para llegar a cada sección. Todas las secciones están en una sola página: haga clic en un nombre de la lista para desplazarse hasta él, o simplemente desplácese hacia abajo. Cada sección muestra su configuración actual; haga clic en **Editar** dentro de una sección para cambiarla.
 
-La sección **Desarrollador** tiene tres pestañas: **Claves de API**, **Webhooks** y **Aplicaciones conectadas**. Consulte [Claves de API](../../developer/api/api-keys.md), [Webhooks](../../developer/api/webhooks.md) y [Aplicaciones conectadas](../../developer/api/connected-apps.md).
+La sección **Desarrollador** tiene tres pestañas: **Claves de API**, **Webhooks** y **Aplicaciones conectadas**. Consulte [Claves de API, webhooks y aplicaciones conectadas](../integrations/developer-settings.md) para el recorrido de administración, y [Claves de API](../../developer/api/api-keys.md), [Webhooks](../../developer/api/webhooks.md) y [Aplicaciones conectadas](../../developer/api/connected-apps.md) en la documentación para desarrolladores.
 
-**Plantillas de correo**, **Registro de auditoría** y **Lotes** son páginas independientes; ábralas desde el [menú Salto](../introduction.md#getting-around-with-the-jump-menu) en **Configuración**.
+**Plantillas de correo**, **Registro de auditoría** y **Lotes** son páginas independientes; ábralas desde el [menú Salto](../introduction.md#getting-around-with-the-jump-menu) en **Configuración**. Quien tenga el permiso **Ver roles y usuarios** pero no **Editar configuración de la iglesia** también ve **Configuración** en el menú Salto, pero para esa persona se abre directamente en **Roles**, y no aparecen las demás páginas de Configuración.
 
 Empiece por la sección **Información de la iglesia** para editar el nombre, la dirección y los datos de contacto de su iglesia; consulte [Configuración de la iglesia](./church-settings.md). Para administrar los roles de usuario, abra el [menú Salto](../introduction.md#getting-around-with-the-jump-menu) y elija **Configuración > Roles**; consulte [Roles y permisos](./roles-permissions.md).
 
@@ -52,6 +52,9 @@ Para saber cómo se protegen sus datos, consulte [Seguridad de datos](./data-sec
 - [Configuración de la iglesia](./church-settings.md) -- Configure la información y la marca de su iglesia
 - [Campus](./campuses.md) -- Agregue ubicaciones para iglesias con varias sedes
 - [Roles y permisos](./roles-permissions.md) -- Configure los roles de usuario y el control de acceso
+- [Plantillas de correo](./email-templates.md) -- Plantillas reutilizables de correo y de mensajes de texto
+- [Lotes](./batches.md) -- Revise y deshaga importaciones masivas y acciones masivas sobre personas
+- [Registro de auditoría](../reports/audit-log.md) -- Quién cambió qué, y cuándo
 - [Configuración de la aplicación móvil](./mobile-app.md) -- Personalice las pestañas de navegación y los colores del tema de la PWA de B1.church
 - [Notificaciones push](./mobile-app.md#push-notifications) -- Envíe o programe notificaciones push a los usuarios de su aplicación
 - [Seguridad de datos](./data-security.md) -- Conozca cómo se protegen sus datos

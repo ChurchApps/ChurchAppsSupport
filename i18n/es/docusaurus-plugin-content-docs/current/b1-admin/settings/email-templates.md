@@ -38,7 +38,12 @@ Haga clic en un chip de campo de combinación encima del Asunto o del Cuerpo par
 
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` -- El nombre del destinatario
 - `{{email}}` -- La dirección de correo del destinatario
+- `{{donorNumber}}` -- El **Número de donante** del [registro de la persona](../people/adding-people.md) del destinatario, útil en cartas de ofrendas y agradecimientos. Queda en blanco para las personas que no tienen uno. **Vista previa** muestra el número de ejemplo 1042.
 - `{{churchName}}` -- El nombre de su iglesia
+
+:::info
+`{{donorNumber}}` se completa cuando una plantilla se envía mediante una acción **Enviar correo** o **Enviar mensaje de texto** de un [flujo de trabajo](../serving/workflows.md#sending-email), o en un mensaje de texto a una sola persona desde su registro. En otros correos y mensajes, como los enviados a todo un grupo, queda en blanco.
+:::
 
 ### Campos de combinación de ofrendas {#gift-merge-fields}
 
@@ -54,7 +59,7 @@ Estos campos solo se completan cuando el correo lo envía un [flujo de trabajo](
 Una plantilla con la categoría **Texto** es un mensaje de texto sin formato, para mensajes de texto en lugar de correo:
 
 - No tiene asunto. El editor de texto enriquecido se reemplaza por un cuadro simple de **Mensaje de texto** que admite hasta 1.600 caracteres.
-- Los chips de campos de combinación encima del cuadro insertan `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}` o los [campos de combinación de ofrendas](#gift-merge-fields) en la posición del cursor. En un mensaje de texto, `{{receipt}}` se convierte en una sola línea, como *$50.00 a Fondo general el 8 nov 2026*.
+- Los chips de campos de combinación encima del cuadro insertan `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{donorNumber}}`, `{{churchName}}` o los [campos de combinación de ofrendas](#gift-merge-fields) en la posición del cursor. En un mensaje de texto, `{{receipt}}` se convierte en una sola línea, como *$50.00 a Fondo general el 8 nov 2026*.
 - Las plantillas de texto aparecen en el selector **Cargar plantilla (opcional)** de la ventana de Texto de un [grupo](../groups/group-members.md#texting-group-members) o de una persona. Al elegir una, se completa el mensaje, y puede seguir editándolo antes de enviarlo.
 - También aparecen en la lista **Empezar desde una plantilla** de la acción [Enviar mensaje de texto](../serving/workflows.md#sending-a-text) de los flujos de trabajo.
 - No aparecen en los selectores de plantillas de correo, incluida la acción **Enviar correo** de los flujos de trabajo.

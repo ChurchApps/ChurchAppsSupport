@@ -287,10 +287,11 @@ Gère les fournisseurs de SMS, l'envoi de messages texte de groupe et le suivi d
 | GET | `/inboundUrl` | JWT | `texting.send` ou `settings.edit` | `{ url }` — l'URL du webhook entrant (STOP) de l'église à coller chez le fournisseur |
 | POST | `/inbound/:churchId/:token` | Public | — | Webhook de messages entrants du fournisseur. `token` est un HMAC de l'identifiant de l'église. Une réponse qui est exactement un mot d'arrêt (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) marque chaque personne correspondante comme `optedOut` et désactive son `allowSms`. Renvoie `{ optedOut: <count> }` ; les autres réponses renvoient `{ optedOut: 0 }` |
 | GET | `/preview/:groupId` | JWT | — | Prévisualise les destinataires d'un texto de groupe (nombre de destinataires éligibles, désabonnés, sans téléphone) |
+| POST | `/preview` | JWT | `texting.send` | Prévisualise les destinataires d'une liste de personnes. Corps : `{ personIds }`. Renvoie `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. Alimente l'action de masse **Texto** de la page Personnes |
 | GET | `/sent` | JWT | — | Charge tous les enregistrements de textos envoyés par l'église |
 | GET | `/sent/:id/details` | JWT | — | Charge un texto envoyé avec les journaux de livraison par destinataire |
 | POST | `/providers` | JWT | — | Enregistre les fournisseurs de messages texte (par lot). Chiffre les identifiants API |
-| POST | `/send` | JWT | — | Envoie un SMS à tous les membres éligibles d'un groupe. Corps : `{ groupId, message }`. Les champs de fusion (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) sont résolus pour chaque destinataire |
+| POST | `/send` | JWT | `texting.send` | Envoie un SMS à tous les membres éligibles d'un groupe, ou à une liste de personnes. Corps : `{ groupId, message }` ou `{ personIds, message }`. Les personnes sans téléphone mobile ou désabonnées sont ignorées. Les champs de fusion (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) sont résolus pour chaque destinataire |
 | POST | `/sendPerson` | JWT | — | Envoie un SMS à une seule personne. Corps : `{ personId, phoneNumber, message }`. Les champs de fusion sont résolus, et c'est le texte résolu qui est journalisé |
 | DELETE | `/providers/:id` | JWT | — | Supprime un fournisseur de messages texte |
 
@@ -330,8 +331,9 @@ Gère les modèles de courriel réutilisables et l'envoi de courriels à partir 
 | GET | `/sendStatus` | JWT | `groupMembers.edit` ou `tasks.admin` | Le statut des courriels de groupe de l'église : `{ approved, paused, remaining, requested }`. La boîte de dialogue Envoyer un courriel de B1Admin et l'action **Envoyer un courriel** des workflows s'en servent pour avertir lorsque les courriels ne partiront pas |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Demande au support d'approuver l'église pour les courriels de groupe (au plus une fois par église et par semaine) |
 | GET | `/preview/:groupId` | JWT | — | Prévisualise la livraison de courriels pour un groupe (nombre de destinataires éligibles, membres sans courriel) |
+| POST | `/preview` | JWT | `groupMembers.edit` | Prévisualise la livraison de courriels pour une liste de personnes. Corps : `{ personIds }`. Renvoie `{ totalMembers, eligibleCount, noEmailCount }`. Alimente l'action de masse **Courriel** de la page Personnes |
 | POST | `/` | JWT | — | Crée ou met à jour des modèles de courriel (par lot) |
-| POST | `/send` | JWT | — | Envoie un courriel à partir d'un modèle à tous les membres d'un groupe. Corps : `{ groupId, subject, htmlContent }` |
+| POST | `/send` | JWT | `groupMembers.edit` | Envoie un courriel à partir d'un modèle à tous les membres d'un groupe ou à une liste de personnes. Corps : `{ groupId, subject, htmlContent, sendCopy? }` ou `{ personIds, subject, htmlContent, sendCopy? }`. Avec `sendCopy: true` et au moins un envoi réussi, l'expéditeur reçoit aussi une copie (champs de fusion remplis avec ses propres renseignements, comptée dans la limite quotidienne de l'église) ; la réponse inclut alors `copySent` |
 | DELETE | `/:id` | JWT | — | Supprime un modèle de courriel |
 
 ### Exemple : envoyer un courriel à un groupe {#example-send-email-to-group}

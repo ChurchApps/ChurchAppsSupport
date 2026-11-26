@@ -28,7 +28,7 @@ Direktang nakakonekta ang B1 Admin sa [Lessons.church](https://lessons.church) p
 Gusto mo bang makita ang buong setup mula simula hanggang dulo? Sakop ng aming **<a href="/guides/freeplay-b1admin" target="_blank">step-by-step na gabay</a>** ang pag-link ng mga provider, pag-iskedyul ng aralin, at pagkonekta ng FreePlay sa TV ng iyong classroom -- may maiikling video at nakasulat na hakbang na maaari mong i-check habang sumusunod.
 :::
 
-## Hakbang 1 -- I-link ang Iyong Lessons.church Account {#step-1--link-your-lessonschurch-account}
+## Hakbang 1 -- I-link ang Iyong Lessons.church Account {#link-your-lessonschurch-account}
 
 Isang beses lamang itong gawin kada ministry. Kailangan mong ikonekta ang iyong Lessons.church account bago ka makapag-browse at makapag-iskedyul ng nilalaman.
 
@@ -45,7 +45,15 @@ Isang beses lamang itong gawin kada ministry. Kailangan mong ikonekta ang iyong 
 Bawat ministry ang may sariling seksyong Content Providers. Kung marami kang ministry (hal., Children's at Youth), kailangan mong i-link ang Lessons.church sa bawat isa nang hiwalay.
 :::
 
-Hindi lang ang Lessons.church ang opsyon. Ang parehong listahan ng **Link New Provider** ay may iba pang pinagmumulan ng curriculum at file, kabilang ang SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive, at OneDrive. I-link ang alinman sa mga ito sa parehong paraan, at lalabas sila bilang mga provider na maaari mong lipatan kapag pumipili ng aralin.
+Hindi lang ang Lessons.church ang opsyon. Ang parehong listahan ng **Link New Provider** ay may iba pang pinagmumulan ng curriculum at file, kabilang ang SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive, at OneDrive. I-link ang alinman sa mga ito sa parehong paraan, at lalabas sila bilang mga provider na maaari mong lipatan kapag pumipili ng aralin. Ang mga provider na nangangailangan ng login ay gumagamit ng isa sa dalawang daloy: isang device code na ilalagay mo sa site ng provider (gaya ng Lessons.church sa itaas), o isang sign-in popup window (payagan ang popups para sa B1 Admin kung sinasabi ng dialog na *"Failed to open popup. Please allow popups for this site."*). Ang provider na hindi nangangailangan ng account ay naka-link agad pagkapili mo rito.
+
+### Pamamahala ng mga Naka-link na Provider {#managing-linked-providers}
+
+Nakalista ang bawat naka-link na provider sa card na **Content Providers** kasama ang logo nito, ang salitang **Linked**, at, para sa mga account na may expiry, petsang **Expires:**. Kapag nag-expire na ang login, ang linya ay nagbabasang **Token expired - please re-link** sa halip, at hihinto ang pag-load ng mga aralin mula sa provider na iyon hanggang maayos mo ito.
+
+- I-click ang icon na **Refresh** para mag-sign in muli sa provider nang hindi ito tinatanggal. Gamitin ito kapag nakita mo ang **Token expired** o kapag huminto sa paglitaw ang nilalaman ng provider.
+- I-click ang **Unlink** para idiskonekta ang provider sa ministry na ito. Nananatili ang order of service ng mga plan na naglalaman na ng mga aralin nito, pero hindi na mabo-browse ang mga bagong aralin hangga't hindi ito muling naka-link.
+- Ang **Link New Provider** ay nag-aalok lamang ng mga provider na hindi pa naka-link.
 
 ## Hakbang 2 -- Mag-iskedyul ng Aralin {#step-2--schedule-a-lesson}
 
@@ -170,3 +178,5 @@ Maaari mong kopyahin at ipadala nang direkta sa iyong curriculum provider ang me
 - [Customizing Lessons](/docs/lessons-church/customization/customizing-lessons)
 - [FreePlay -- Pagpe-play ng mga Aralin sa TV ng Classroom](/docs/freeplay/content-providers/playing-content)
 - [Gabay sa Pag-iskedyul ng Lessons.church](/docs/lessons-church/classrooms/scheduling-lessons)
+- [Pagtuturo mula sa B1 App](/docs/lessons-church/presenting/b1-teacher-view)
+- [Mga Pahina ng Classroom, Feed, at B1 Group](/docs/lessons-church/classrooms/sharing-and-feeds)

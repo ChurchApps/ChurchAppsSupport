@@ -1,13 +1,13 @@
 ---
 title: "Mobile Message"
-description: "通过 Zapier 或 Make 的 webhook，将 B1 Admin 事件连接到澳大利亚短信 API Mobile Message，以发送欢迎、奉献与提醒短信。"
+description: "通过 Webhooks by Zapier，将 B1 Admin 事件连接到澳大利亚短信 API Mobile Message，向你的成员发送欢迎、奉献与提醒短信。"
 ---
 
 # Mobile Message
 
 <div class="article-intro">
 
-[Mobile Message](https://mobilemessage.com.au) 是一个澳大利亚的短信 API——在澳大利亚的教会中很受欢迎，因为它提供本地号码，而且相较于以美国为主的 Clearstream 与 Text In Church，其在澳大利亚的价格更具竞争力。Mobile Message 目前没有一流的 Zapier 应用程序，但它公开了 REST API，因此你只需几分钟，就能透过 **Webhooks by Zapier**（或 Make 的 HTTP 模块）将 B1 事件连接到 Mobile Message 短信。
+[Mobile Message](https://mobilemessage.com.au) 是一个澳大利亚的短信 API——在澳大利亚的教会中很受欢迎，因为它提供本地号码，而且相较于以美国为主的 Clearstream 与 Text In Church，其在澳大利亚的价格更具竞争力。Mobile Message 目前没有一流的 Zapier 应用程序，但它公开了 REST API，因此你只需几分钟，就能透过 **Webhooks by Zapier** 将 B1 事件连接到 Mobile Message 短信。
 
 </div>
 
@@ -15,7 +15,7 @@ description: "通过 Zapier 或 Make 的 webhook，将 B1 Admin 事件连接到�
 <h4>开始之前</h4>
 
 - 一个 [Mobile Message](https://mobilemessage.com.au) 账户，并已注册 Sender ID 及 API 凭证（API 用户名 + 密码，位于 *Account → API Settings* 下）
-- 一个 [Zapier](https://zapier.com) 账户（或 [Make](https://www.make.com)）
+- 一个 [Zapier](https://zapier.com) 账户
 - 一位在 B1Admin 中具有 **Edit Settings** 权限的用户
 
 </div>
@@ -26,10 +26,10 @@ Mobile Message 的 API 属于"发送短信"类型——没有触发器，只有�
 
 | 方向 | B1 触发器 | 结果 |
 |---|---|---|
-| B1 → Mobile Message | `person.created` | 向新人员发送欢迎短信 |
-| B1 → Mobile Message | `donation.created` | 向奉献者发送感谢短信 |
-| B1 → Mobile Message | `form.submission.created` | 呼叫值班团队 |
-| B1 → Mobile Message | `event.created` | 向某个名单广播提醒 |
+| B1 → Mobile Message | New Person（`person.created`） | 向新人员发送欢迎短信 |
+| B1 → Mobile Message | New Donation（`donation.created`） | 向奉献者发送感谢短信 |
+| B1 → Mobile Message | New Form Submission（`form.submission.created`） | 呼叫值班团队 |
+| B1 → Mobile Message | New Event（`event.created`） | 当活动加入日历时，向某个名单发送短信 |
 
 ## 设置 {#setup}
 
@@ -42,8 +42,8 @@ Mobile Message 的 API 属于"发送短信"类型——没有触发器，只有�
 
 ### 2. 使用 Webhooks by Zapier 建立 Zap {#2-build-the-zap-with-webhooks-by-zapier}
 
-1. **触发器**——B1.church：选择你想要的事件（例如 New Donation）。
-2. **操作**——B1.church：Find Person（使用 `data.personId`），以取得电话号码与姓名。
+1. **触发器**——B1.church：选择你想要的触发器（例如 New Donation）。
+2. **操作**——B1.church：Find Person（使用触发器中的 `personId`），以取得电话号码与姓名。对于 New Event 这类与单一人员无关的触发器，请跳过此步骤。
 3. **操作**——Webhooks by Zapier：**POST**。依下方方式设置。
 
 POST 步骤的设置：
@@ -83,10 +83,6 @@ Mobile Message 的 `/v1/messages` 端点每次呼叫最多可接受 10,000 则�
 - **操作**——Webhooks by Zapier：GET `/membership/groupmembers?groupId=…`，列出目标小组的成员（B1 的 Zapier 应用程序没有为此提供列表操作；请以 `Authorization: Bearer cak_…` 标头发送 API 密钥）
 - **操作**——Formatter by Zapier → Utilities → Line-itemize，将回应转换为 `messages` 数组
 - **操作**——Webhooks by Zapier：将完整数组 POST 到 `/v1/messages`
-
-### Make 替代方案 {#make-alternative}
-
-如果你偏好 Make，请在 B1 Watch Events 触发器之后加入 **HTTP — Make a request** 模块，并以相同方式设置（POST、Basic Auth、JSON 内容）。B1 这一端的设置请参阅 [Make 概览](../make.md)——注意 B1.church Make 应用程序尚未推出。
 
 ## 限制与注意事项 {#limits--notes}
 

@@ -30,6 +30,8 @@ El orden del servicio define la secuencia de elementos de su servicio de adoraci
 2. Haga clic en un **tipo de plan** y luego abra un **plan** específico.
 3. La página del plan muestra una vista previa del **Orden del servicio**. Haga clic en **Editar orden del servicio** (o en **Ver orden del servicio** si no puede editar el plan) para abrir el orden completo en su propia página. Haga clic en **Volver al plan** para regresar.
 
+Para trabajar varias semanas seguidas, use las flechas junto a la fecha del servicio en la parte superior de la página. Abren el orden del servicio del plan anterior o siguiente del mismo tipo de plan.
+
 ## Construir su orden del servicio {#building-your-service-order}
 
 El orden del servicio es una lista de elementos organizados en la secuencia en que ocurrirán durante el servicio. Los elementos comunes incluyen:
@@ -53,6 +55,10 @@ El orden del servicio es una lista de elementos organizados en la secuencia en q
 Puede agregar canciones directamente desde su biblioteca de [Canciones](./songs.md). Esto enlaza los detalles de la canción, incluidas las letras y los arreglos, con su plan de servicio, para que su equipo de adoración tenga todo lo que necesita. Al elegir una canción, cada tono clave muestra el nombre del arreglo junto a la tonalidad, para distinguir fácilmente los arreglos que comparten tonalidad.
 :::
 
+### Copiar desde un plan anterior {#copying-from-a-previous-plan}
+
+Para reutilizar un orden del servicio que ya creó, haga clic en **Copiar desde plan anterior** en la página **Orden del servicio**, elija uno de los planes anteriores del mismo ministerio y haga clic en **Copiar**. Sus secciones y elementos se agregan después de lo que el plan ya tenga; el plan anterior no se modifica.
+
 ### Importar varios elementos de un proveedor externo {#importing-multiple-items-from-an-external-provider}
 
 Elegir **Elemento externo** (o **Agregar desde lección**) abre un explorador de sus proveedores de lecciones vinculados en lugar de un formulario de un solo elemento. Explore (o busque) dentro del contenido de un proveedor y marque la casilla de cada sección o acción que desee. El diálogo muestra cuántos ha seleccionado (por ejemplo, "3 seleccionados"); haga clic en **Importar (3)** para agregarlos todos al orden del servicio a la vez, en lugar de repetir el proceso de agregar elemento por elemento.
@@ -68,6 +74,37 @@ Esta es la forma más rápida de incorporar en una sola pasada todas las seccion
 Para enlazar una lección completa al plan, haga clic en **Asociar lección** encima del orden del servicio y elija la lección. El nombre de la lección aparece entonces encima del orden del servicio con un enlace **Desvincular** para quitarla. (Los planes creados con [Programar lección](./scheduling-lessons.md) ya están enlazados).
 
 Cuando un plan tiene una lección enlazada, el orden del servicio muestra primero una **Vista previa de la lección** de esa lección. Haga clic en **Personalizar** (o agregue una sección, un elemento o una canción) para copiar las secciones de la lección al plan y poder editarlas. En el caso de lecciones que son solo una lista de archivos, como las lecciones de GO! Curriculum, los archivos se agrupan bajo una sección con el nombre de la lección, de modo que todavía tiene una barra de sección donde agregar sus propios elementos.
+
+### Editar los detalles de un elemento {#editing-an-items-details}
+
+Haga clic en el icono de lápiz de un elemento para abrir su diálogo de edición (**Editar elemento**, **Editar canción**, **Editar encabezado** para una sección, o **Editar complemento** para un archivo de un proveedor). Según el tipo de elemento, puede configurar:
+
+- **Nombre** y **Descripción**: lo que dice la fila. En una canción, la descripción empieza con el artista y la tonalidad que eligió.
+- **Minutos** y **Segundos**: cuánto dura el elemento. Consulte [Tiempos y medios](#timing-and-media).
+- **Puesto**: el puesto de servicio responsable de este elemento, para que el voluntario que lo cubre se muestre junto a él (consulte [Vincular un elemento a un puesto](#linking-an-item-to-a-position)). Este menú desplegable solo aparece cuando el plan ya tiene puestos.
+- **Incluir en los servicios**: en qué horarios de servicio aparece el elemento, cuando el plan tiene más de uno (consulte [Incluir elementos en horarios de servicio específicos](#including-items-in-specific-service-times)).
+
+Haga clic en **Guardar**. El diálogo también tiene **Eliminar** y, para cualquier cosa que no sea un encabezado de sección, **Duplicar**, que agrega una copia justo después del original.
+
+### Vincular un elemento a un puesto {#linking-an-item-to-a-position}
+
+Establecer un **Puesto** en un elemento o en un encabezado de sección conecta el orden del servicio con el equipo de servicio: el orden del servicio muestra el nombre del voluntario asignado junto a la fila (o el nombre del puesto si todavía nadie está asignado), y el plan impreso hace lo mismo cuando **Mostrar nombres de voluntarios en la página de inscripción** está activado.
+
+1. Agregue primero los puestos en la página de equipo de servicio del plan (consulte [Asignar miembros del equipo](./plans.md#assigning-team-members)).
+2. De vuelta en el orden del servicio, haga clic en el icono de lápiz del elemento o del encabezado de sección.
+3. Elija el puesto en **Puesto** (listado como categoría y nombre, por ejemplo "Adoración - Líder de adoración"), o **Ninguno** para quitarlo.
+4. Haga clic en **Guardar**.
+
+Asígnelo a un encabezado de sección (por ejemplo, "Adoración" dirigida por el líder de adoración, o "Mensaje" por el orador) cuando una persona sea responsable de toda una parte del servicio, y a elementos individuales cuando los manejan personas distintas.
+
+### Ver el acorde de una canción desde el orden del servicio {#viewing-a-songs-chart-from-the-service-order}
+
+Haga clic en el título de una canción en el orden del servicio para abrir su diálogo sin salir del plan. El diálogo muestra los detalles de la canción a la derecha y, a la izquierda:
+
+- **Archivos**: todo lo adjunto a la tonalidad elegida para este plan: descargas de PraiseCharts para esa tonalidad (consulte [Importar desde PraiseCharts](./songs.md#importing-from-praisecharts)), enlaces externos y pistas de audio que puede reproducir ahí mismo.
+- **Letras**: la hoja de acordes del arreglo. Use el menú **Tonalidad** encima para transportar sobre la marcha; empieza en la tonalidad escrita de la canción.
+
+Haga clic en **Cerrar** para volver al orden del servicio. Es la misma vista que tiene su equipo cuando abre la canción desde un plan en la app para miembros.
 
 ## Reordenar elementos {#reordering-items}
 
@@ -98,8 +135,9 @@ Cada elemento y sección muestra cuánto dura y a qué hora empieza:
 
 ## Editar y quitar elementos {#editing-and-removing-items}
 
-- Haga clic en el icono de lápiz de cualquier elemento (o de un encabezado de sección) para **editar** sus detalles.
-- En el diálogo de edición, haga clic en **Eliminar** para quitar el elemento del orden, o en **Duplicar** para agregar una copia.
+- Haga clic en el icono de lápiz de cualquier elemento (o de un encabezado de sección) para **editar** sus detalles (consulte [Editar los detalles de un elemento](#editing-an-items-details)).
+- Haga clic en el icono de papelera de un elemento, o de un encabezado de sección, para **eliminarlo** tras confirmar. Eliminar una sección también elimina los elementos que contiene. También puede eliminar desde el diálogo de edición.
+- Haga clic en el icono de copiar de un elemento para **duplicarlo**.
 
 :::info
 El orden del servicio es específico de cada plan. Los cambios que haga aquí solo afectan al plan seleccionado y no alterarán otros planes ni su biblioteca de canciones.

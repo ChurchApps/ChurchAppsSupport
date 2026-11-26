@@ -26,7 +26,14 @@ Le moyen le plus rapide d'exporter votre annuaire est directement depuis la page
 1. Ouvrez le [menu Accès rapide](../introduction.md#getting-around-with-the-jump-menu) (la barre de recherche en haut à gauche de B1 Admin), développez **Personnes**, puis cliquez sur **Personnes**.
 2. Utilisez la barre de recherche ou les filtres pour réduire les résultats à exporter (ou laissez la liste sans filtre pour exporter tout le monde). Consultez [Rechercher des personnes](searching-people.md) pour des conseils de filtrage.
 3. Cliquez sur le bouton **Exporter** dans l'en-tête de la page Personnes.
-4. Un fichier CSV nommé `people.csv` sera téléchargé sur votre ordinateur, avec les personnes figurant actuellement dans vos résultats, incluant leur nom, leurs coordonnées, leur adresse et les autres champs standard. Si vous n'avez pas effectué de recherche, l'export contient l'ensemble de votre annuaire, même si la page n'en affiche que la première partie.
+4. Un fichier CSV nommé `people.csv` sera téléchargé sur votre ordinateur, avec les personnes figurant actuellement dans vos résultats, incluant leur nom, leurs coordonnées, leur adresse, leur niveau et leur école, et les autres champs standard. Si vous n'avez pas effectué de recherche, l'export contient l'ensemble de votre annuaire, même si la page n'en affiche que la première partie.
+
+Le fichier comporte aussi une colonne pour chacun des [champs personnalisés](../settings/custom-fields.md) de votre église, placée après les colonnes standard et intitulée du nom du champ :
+
+- Les textes et les nombres apparaissent tels qu'ils ont été saisis, les dates au format court, les champs Oui/Non sous la forme *Yes* ou *No*, et les champs à choix multiple sous le libellé de l'option.
+- La cellule est vide pour les personnes qui n'ont aucune valeur, et un champ que personne n'a rempli obtient tout de même sa colonne.
+- Un champ personnalisé portant le même nom qu'une colonne standard reçoit " (custom)" ajouté à son en-tête. Par exemple, un champ personnalisé nommé *Grade* est exporté sous le nom *Grade (custom)*.
+- Si B1 ne peut pas charger les valeurs d'un champ, cette colonne est omise et vous voyez le message *Some custom fields could not be loaded and were left out of the export.*
 
 :::tip
 L'export contient toutes les personnes de vos résultats actuels. Effectuez une recherche, chargez une [liste enregistrée](./lists.md) ou utilisez d'abord la recherche **Avancée** pour n'exporter que les personnes dont vous avez besoin.
@@ -60,6 +67,28 @@ L'archive ZIP d'export B1 est une sauvegarde complète des données de votre ég
 Si la photo d'une personne ne peut pas être téléchargée ou lue pendant l'export, cette photo est ignorée et l'export se poursuit sans elle.
 
 Pour la restaurer, choisissez **Archive ZIP d'import B1** comme source et **Base de données B1** comme destination (voir [Importer des données](./importing-data.md)). Les foyers, les contacts de récupération et les listes enregistrées sont reconstruits avec les personnes. Les filtres des listes enregistrées sont redirigés vers les groupes, fonds, campus et champs personnalisés restaurés.
+:::
+
+## Exporter le dossier d'une personne {#exporting-one-persons-record}
+
+La fiche d'une personne comporte deux actions d'export dans la rangée de liens sous son foyer, à côté de **Flux de travail** et **Fusionner**. Elles n'ont pas le même rôle :
+
+### Exporter (détails et réponses aux formulaires en CSV)
+
+**Exporter** crée une feuille de calcul contenant les détails d'une personne ainsi que les réponses qu'elle a données dans vos [formulaires Personnes](../forms/creating-forms.md). Elle apparaît pour le personnel qui peut modifier ou administrer les formulaires.
+
+1. Ouvrez la fiche de la personne et cliquez sur **Exporter** sous son foyer.
+2. La boîte de dialogue **Exporter** liste chaque formulaire Personnes soumis par la personne. Sous **Formulaires**, décochez les formulaires à exclure, ou utilisez **Tous les formulaires** pour tous les basculer. Le tableau de droite prévisualise chaque **Formulaire**, **Question** et **Réponse** qui seront inclus ; saisissez dans **Rechercher** pour trouver une question ou une réponse, et les pastilles au-dessus du tableau comptent les *réponses correspondantes* et les *formulaires sélectionnés*.
+3. Cliquez sur **Exporter**. Si vous avez décoché tous les formulaires, le bouton indique **Exporter sans formulaires** et le fichier ne contient que les détails personnels.
+
+Le téléchargement porte le nom de la personne (par exemple `Jane_Smith_details.csv`). Il commence par une section **Personne** -- nom d'affichage, prénom, deuxième prénom, nom, surnom, courriel, notes pour l'étiquette, numéro de donateur, statut d'appartenance, genre, état civil, date de naissance, anniversaire de mariage, adresse, téléphones domicile, travail et mobile (avec postes), et indication si la personne est masquée du répertoire des membres -- suivie d'une section par formulaire comportant une ligne pour chaque question et sa réponse. Les questions de titre et de paiement sont omises. Les réponses Oui/Non s'affichent *Yes* ou *No*, et les dates sont écrites au format court.
+
+### Exporter les données (tout ce que B1 détient, en JSON)
+
+**Exporter les données** télécharge un seul fichier JSON contenant toutes les données conservées pour la personne dans B1 : sa fiche, son foyer, ses appartenances à des groupes, ses présences, ses dons, ses notes, ses documents et ses soumissions de formulaires. Il est destiné aux demandes d'accès aux données au titre du RGPD et à la remise d'une copie complète de ses données à un membre. Il apparaît pour le personnel qui peut modifier les personnes ; le même bouton **Exporter les données** figure aussi dans la section **Gestion des données** du formulaire de modification de la personne. Le fichier se nomme `person-data-<id>.json`. Voir [Utiliser les outils de gestion des données](../settings/data-security.md#using-the-data-management-tools).
+
+:::tip
+Utilisez **Exporter** lorsqu'un responsable de ministère a besoin des réponses d'inscription ou d'accueil d'une personne dans un tableur. Utilisez **Exporter les données** lorsque la personne elle-même demande ses données.
 :::
 
 ## Exporter les données d'un groupe {#exporting-group-data}

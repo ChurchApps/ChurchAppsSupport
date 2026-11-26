@@ -15,7 +15,7 @@ Lorsque votre église exige l'approbation d'un administrateur pour les mises à 
 <h4>Avant de commencer</h4>
 
 - Vous devez être membre du groupe désigné comme **Groupe d'approbation de l'annuaire** dans **Mobile &rarr; Portail membre**
-- Si aucun groupe d'approbation n'a été configuré, les modifications de profil sont appliquées immédiatement, sans examen
+- Si aucun groupe d'approbation n'a été configuré, les modifications de profil sont appliquées immédiatement, sans examen, et les parents ne peuvent pas envoyer de modifications pour leurs enfants depuis l'application
 
 </div>
 
@@ -35,14 +35,32 @@ Lorsqu'un membre soumet une modification de profil, celle-ci apparaît sous form
 
 ## Examiner et approuver une demande {#reviewing-and-approving-a-request}
 
-1. Cliquez sur la tâche **Mise à jour du profil** pour l'ouvrir.
-2. Sous **Modifications demandées**, vous verrez chaque champ que le membre souhaite mettre à jour, avec la nouvelle valeur soumise.
+1. Cliquez sur la tâche de modification du profil pour l'ouvrir. Son titre commence par *Modifications du profil de* suivi du nom de la personne.
+2. Sous **Modifications demandées**, vous verrez chaque champ que le membre souhaite mettre à jour, avec la nouvelle valeur soumise. Si une personne autre que celle dont le profil est modifié a envoyé la demande, une ligne au-dessus de la liste indique **Soumise par** *demandeur* **pour** *personne* (par exemple, « Soumise par Jane Smith pour Emma Smith »).
 3. Examinez les modifications.
 4. Cliquez sur **Appliquer** pour approuver et enregistrer les modifications dans son profil.
 
-Une demande d'ajout d'un membre de la famille affiche le titre, le nom, le rôle dans le foyer et le téléphone mobile de la nouvelle personne sur une même ligne (par exemple, *M. John Smith · Enfant · 555-0100*). L'application de la demande crée cette personne dans le foyer du membre avec ces informations.
+Une demande d'ajout d'un membre de la famille affiche le titre, le nom, le rôle dans le foyer et le téléphone mobile de la nouvelle personne sur une même ligne (par exemple, *M. John Smith · Enfant · 555-0100*), ainsi que le courriel et la photo fournis par le membre, le cas échéant. L'application de la demande crée cette personne dans le foyer du membre avec ces informations, y compris le courriel et la photo.
+
+Une demande peut comprendre le nom de la personne, sa photo, sa date de naissance, sa date d'anniversaire de mariage, son courriel, son adresse, et son téléphone personnel, mobile ou professionnel. Certains types de modifications apparaissent différemment dans la liste :
+
+- **Nouvelle photo** affiche l'image téléversée. Son application remplace la photo de la personne.
+- **Retirer la photo** apparaît lorsque le membre a appuyé sur **Retirer la photo** dans l'application. Son application supprime la photo de la personne, de sorte que sa fiche affiche l'image par défaut.
+- **Anniversaire de mariage** affiche la nouvelle date. Son application enregistre cette date dans la fiche de la personne.
 
 La tâche se ferme automatiquement une fois les modifications appliquées.
+
+## Demandes d'un parent pour un enfant {#requests-for-a-child}
+
+Un parent peut demander des modifications au profil de son enfant depuis l'application B1 (voir [Modifier le profil d'un enfant](../../b1-church/getting-started/editing-your-profile.md#editing-a-childs-profile)). Ces demandes sont toujours envoyées à votre groupe d'approbation de l'annuaire pour examen ; elles ne sont jamais enregistrées directement. Le titre de la tâche commence par *Modifications du profil de* suivi du nom de l'enfant *(soumises par* le nom du parent*)*, et le panneau **Modifications demandées** affiche **Soumise par** *parent* **pour** *enfant*. L'application de la demande met à jour la fiche de l'enfant.
+
+B1 n'accepte ces demandes que lorsque :
+
+- la personne qui les envoie est le **Chef** ou le **Conjoint** de son foyer (et n'est pas connue pour avoir moins de 18 ans),
+- la personne dont le profil est modifié fait partie du même foyer avec le rôle **Enfant** (et n'est pas connue pour avoir 18 ans ou plus), et
+- votre église a configuré un groupe d'approbation de l'annuaire.
+
+Les parents peuvent ainsi modifier la photo, le nom et les coordonnées d'un enfant, mais ne peuvent pas ajouter de membres de la famille depuis le profil d'un enfant. Pour permettre à un parent de modifier le profil d'un enfant, assurez-vous que les rôles dans le foyer sont correctement définis dans le [panneau du foyer](../people/adding-people.md#managing-households).
 
 ## Configurer le groupe d'approbation {#setting-up-the-approval-group}
 

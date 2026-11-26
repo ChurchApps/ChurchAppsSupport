@@ -104,6 +104,16 @@ Enregistrez toute recherche sur un champ personnalisé comme une [liste](../peop
 
 Pour voir les valeurs d'un champ pour tout le monde à la fois, ajoutez-le comme colonne sur la page **Personnes**. Passez **Afficher sous forme** à **Tableau**, cliquez sur l'icône **Sélectionner les colonnes** dans l'en-tête de la page, passez à l'onglet **Personnalisé** et cochez le champ. La valeur de chaque personne apparaît dans sa propre colonne, à côté des colonnes intégrées. Voir [Afficher les champs personnalisés en colonnes](../people/searching-people.md#showing-custom-fields-as-columns).
 
+## Exporter les champs personnalisés {#exporting-custom-fields}
+
+Le bouton **Exporter** de la page **Personnes** inclut vos champs personnalisés. Le fichier `people.csv` reçoit une colonne pour chaque champ, placée après les colonnes standard et intitulée du nom du champ. Les dates sont écrites au format court, les réponses Oui/Non sous la forme *Oui* ou *Non*, et les réponses à choix multiple sous la forme du libellé de l'option. Voir [Exporter depuis la page Personnes](../people/exporting-data.md#exporting-from-the-people-page).
+
+## Définir un champ personnalisé depuis un flux de travail {#setting-a-custom-field-from-a-workflow}
+
+Une étape de [flux de travail](../serving/workflows.md) peut remplir un champ personnalisé à votre place. Ajoutez une action **Définir le champ** à l'étape, choisissez le champ sous **Champs personnalisés**, puis choisissez la valeur. La zone de valeur correspond au type du champ : un champ Oui/Non propose **Oui** et **Non**, et un champ à choix multiple propose ses options. Voir [Définir un champ](../serving/workflows.md#setting-a-field).
+
+Si vous supprimez un champ personnalisé utilisé par une action **Définir le champ**, cette action ne définit plus rien. L'éditeur d'étapes signale le problème par le message *Ce champ personnalisé n'existe plus, donc rien ne sera défini. Choisissez un autre champ.*
+
 ## Ce qui se passe lors d'une fusion {#what-happens-on-merge}
 
 Lorsque vous [fusionnez deux fiches de personnes](../people/adding-people.md), les valeurs des champs personnalisés sont reprises automatiquement. La personne que vous conservez garde ses propres valeurs ; pour tout champ où seule la personne retirée avait une valeur, cette valeur est copiée afin de ne rien perdre.

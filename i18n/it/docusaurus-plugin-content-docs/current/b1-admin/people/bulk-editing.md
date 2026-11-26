@@ -118,6 +118,31 @@ Aggiungi le persone selezionate a un [flusso di lavoro](../serving/workflows.md)
 2. Scegli il flusso di lavoro
 3. Clicca su **Applica**
 
+### Invia email alle persone selezionate {#email-selected-people}
+
+Invia un'email formattata a tutte le persone selezionate. **Email** compare nel menu **Azioni** per lo staff che può modificare i membri dei gruppi.
+
+1. Clicca su **Azioni** → **Email**
+2. La finestra **Invia email a N persone selezionate** mostra quante delle persone selezionate riceveranno l'email; le persone senza un indirizzo email registrato vengono saltate
+3. Facoltativamente scegli un'email salvata da **Carica modello (facoltativo)**, poi inserisci un **Oggetto** e scrivi il messaggio. I segnaposto di unione (**Nome**, **Cognome**, **Nome visualizzato**, **Email**, **Nome della chiesa**) riempiono i dati di ciascun destinatario
+4. Seleziona **Inviami una copia** per inviare la stessa email anche al tuo indirizzo
+5. Clicca su **Invia email**. Un riepilogo indica quante email sono state inviate e quante persone sono state saltate
+
+Questo usa lo stesso invio di email, la stessa revisione della chiesa e gli stessi limiti giornalieri dell'[invio di email a un gruppo](../groups/group-members.md#emailing-group-members).
+
+### Invia SMS alle persone selezionate {#text-selected-people}
+
+Quando la tua chiesa ha collegato un [fornitore di SMS](../settings/church-settings.md#texting), anche lo staff che può inviare messaggi vede **SMS** nel menu **Azioni**.
+
+1. Clicca su **Azioni** → **SMS**
+2. La finestra **Invia SMS a N persone selezionate** mostra quante delle persone selezionate riceveranno il messaggio. Vengono saltate le persone senza un cellulare registrato e quelle che si sono disiscritte dagli SMS
+3. Facoltativamente scegli un messaggio salvato da **Carica modello (facoltativo)**, poi scrivi il tuo messaggio. Clicca su un segnaposto (**Nome**, **Cognome**, **Nome visualizzato**, **Nome della chiesa**) per personalizzarlo
+4. Clicca su **Invia**
+
+:::tip
+Combinale con un filtro o con una [lista salvata](./searching-people.md) per raggiungere un pubblico preciso, ad esempio tutti quelli venuti questo mese, senza dover prima creare un gruppo.
+:::
+
 ### Elimina persone {#delete-people}
 
 Elimina le persone selezionate dal database della chiesa:
@@ -131,6 +156,10 @@ Le persone eliminate scompaiono dall'anagrafe, dai gruppi e dalle ricerche. Usa 
 :::
 
 Non puoi selezionare te stesso, quindi non puoi eliminare o modificare in blocco la tua scheda.
+
+## Annullare un'azione in blocco {#undoing-a-bulk-action}
+
+**Imposta stato di membership**, **Imposta stato civile**, **Imposta genere**, **Imposta esclusione dall'anagrafe**, **Imposta sede**, **Aggiungi al gruppo**, **Rimuovi dal gruppo** ed **Elimina** vengono registrate ciascuna come un lotto. Se una di queste azioni ha raggiunto le persone sbagliate, un amministratore con **Modifica impostazioni della chiesa** può aprire **Impostazioni > Lotti**, trovare il lotto (ad esempio *Aggiornamento in blocco di 42 persone*) e cliccare su **Annulla** entro 30 giorni per riportare ogni scheda interessata com'era. I record modificati da qualcuno dopo l'azione in blocco vengono saltati. **Imposta campo personalizzato** e **Aggiungi a flusso di lavoro** non vengono registrate come lotti. Vedi [Lotti](../settings/batches.md).
 
 
 ## Buone pratiche {#best-practices}

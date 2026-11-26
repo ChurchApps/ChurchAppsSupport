@@ -135,7 +135,7 @@ ChurchApps ist von Grund auf mandantenfähig — eine Bereitstellung kann belieb
 
 #### Weitere Gemeinden hinzufügen
 
-1. Navigieren Sie in **B1 Admin** zu **Settings → Manage Church → Switch Church → Create New**.
+1. Melden Sie sich von **B1 Admin** ab und wieder an. Klicken Sie auf dem Bildschirm zur Auswahl der Gemeinde auf **Neue Gemeinde registrieren** und tragen Sie Namen und Adresse der neuen Gemeinde ein. (Der Eintrag **Gemeinde wechseln** im Profilmenü listet nur Gemeinden auf, denen Sie bereits angehören.)
 2. Jede Gemeinde hat einen eindeutigen **Subdomain-Slug** (z. B. `firstchurch`, `gracecommunity`).
 3. Die neue Gemeinde erhält eigene Daten, Mitglieder, eine eigene Website und eine eigene Spendeneinrichtung, die vollständig von den anderen Gemeinden auf derselben Instanz getrennt sind.
 
@@ -165,7 +165,7 @@ Wildcard-Domains erfordern einen kostenpflichtigen Railway-Tarif. Das pfadbasier
 Spenden werden **pro Gemeinde innerhalb der Administrationsoberfläche** konfiguriert, nicht über Umgebungsvariablen — so kann jede Gemeinde ihr eigenes Händlerkonto verwenden.
 
 1. Holen Sie sich Entwickler-Zugangsdaten bei [Stripe](https://dashboard.stripe.com/) (Developers → API keys) oder [PayPal](https://developer.paypal.com/) (My Apps & Credentials).
-2. Gehen Sie in B1 Admin zu **Settings → Giving Settings**.
+2. Gehen Sie in B1 Admin zu **Settings** und öffnen Sie den Abschnitt **Giving**.
 3. Wählen Sie Ihren Anbieter, fügen Sie die öffentlichen und die geheimen Schlüssel ein und konfigurieren Sie die Behandlung der Gebühren.
 4. Optional fügen Sie `GOOGLE_RECAPTCHA_SECRET_KEY` zum Dienst **Api** in Railway hinzu, um öffentliche Spendenformulare vor Bots zu schützen.
 

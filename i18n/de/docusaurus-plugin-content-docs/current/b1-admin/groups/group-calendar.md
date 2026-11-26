@@ -15,13 +15,15 @@ Jede Gruppe in B1 kann einen eigenen Ereigniskalender haben. Gruppenleitende nut
 <h4>Bevor Sie beginnen</h4>
 
 - Sie benötigen eine in B1 Admin angelegte Gruppe mit mindestens einem Mitglied. Siehe [Gruppen erstellen](creating-groups.md) und [Gruppenmitglieder](group-members.md).
-- Um Kalendertermine hinzuzufügen oder zu bearbeiten, müssen Sie als Gruppenleitung bestimmt sein. Anleitung dazu finden Sie unter [Gruppenleitende bestimmen](group-members.md#designating-group-leaders).
+- Um Kalendertermine in B1.church hinzuzufügen oder zu bearbeiten, müssen Sie als Gruppenleitung bestimmt sein. Anleitung dazu finden Sie unter [Gruppenleitende bestimmen](group-members.md#designating-group-leaders).
 
 </div>
 
 ## Auf den Gruppenkalender zugreifen {#accessing-the-group-calendar}
 
-Der Gruppenkalender ist über die Mitglieder-App B1.church verfügbar:
+Mitglieder und Gruppenleitende sehen den Gruppenkalender in der Mitglieder-App B1.church. Mitarbeitende können Termine außerdem über die Seite der Gruppe in B1 Admin planen und verwalten (siehe [Termine in B1 Admin massenhaft anlegen](#bulk-creating-events-in-b1-admin)).
+
+So öffnen Sie den Kalender in B1.church:
 
 1. Klicken Sie in B1 Admin auf das **Dropdown-Menü** oben rechts auf Ihrem Bildschirm.
 2. Wählen Sie **App wechseln**.
@@ -31,7 +33,7 @@ Der Gruppenkalender ist über die Mitglieder-App B1.church verfügbar:
 6. Klicken Sie unter **Nächster Termin** auf **Alle Termine**, um die Ansicht **Termine** der Gruppe zu öffnen. Dort wechseln Sie mit dem Schalter **Kalender** in die Monatsansicht.
 
 :::info
-Der Gruppenkalender wird über B1.church (die Mitglieder-App) verwaltet, nicht über B1 Admin. Gruppenleitende greifen darauf zu, indem sie vom Admin-Dashboard aus die App wechseln.
+Gruppenleitende fügen einzelne Termine in B1.church hinzu und bearbeiten sie dort. Dieselben Termine der Gruppe lassen sich auch in B1 Admin anlegen und verwalten.
 :::
 
 ## Einen Termin hinzufügen {#adding-an-event}
@@ -39,8 +41,9 @@ Der Gruppenkalender wird über B1.church (die Mitglieder-App) verwaltet, nicht �
 1. Klicken Sie im Gruppenkalender auf **Termin hinzufügen**.
 2. Geben Sie einen **Titel** für den Termin ein.
 3. Schreiben Sie eine kurze **Beschreibung**, worum es bei dem Termin geht.
-4. Legen Sie die **Startzeit** und die **Endzeit** fest.
-5. Klicken Sie auf **Speichern**, um den Termin dem Kalender hinzuzufügen.
+4. Geben Sie optional einen **Ort** an, wenn der Termin außerhalb der Gemeinde stattfindet (zum Beispiel *Stadtpark, Unterstand 3*). Er erscheint auf der Seite des Termins in der App.
+5. Legen Sie die **Startzeit** und die **Endzeit** fest.
+6. Klicken Sie auf **Speichern**, um den Termin dem Kalender hinzuzufügen.
 
 ## Wiederkehrende Termine einrichten {#setting-up-recurring-events}
 
@@ -58,7 +61,7 @@ Trifft sich eine Gruppe jeden Samstag, stellen Sie die Häufigkeit auf „Woche�
 
 ## Termine in B1 Admin massenhaft anlegen {#bulk-creating-events-in-b1-admin}
 
-Die Seite der Gruppe in B1 Admin hat außerdem einen Bereich **Kalender**, in dem Mitarbeitende eine ganze Saison an Treffen auf einmal planen können:
+Die Seite der Gruppe in B1 Admin hat außerdem einen Bereich **Kalender**, in dem Mitarbeitende eine ganze Saison an Treffen auf einmal planen können. Zum Speichern der Termine benötigen Sie **Inhalte bearbeiten** oder Sie müssen Leitung der Gruppe sein:
 
 1. Öffnen Sie die Gruppe in B1 Admin und klicken Sie im Bereich **Kalender** auf **Alle Termine**.
 2. Klicken Sie auf **+ Termine hinzufügen**, um den Dialog **Wiederkehrende Termine hinzufügen** zu öffnen.
@@ -69,7 +72,7 @@ Die Seite der Gruppe in B1 Admin hat außerdem einen Bereich **Kalender**, in de
 7. Prüfen Sie die Liste der Termine und entfernen Sie die Markierung bei allen, die Sie überspringen möchten.
 8. Lassen Sie **Zu- und Absagen erlauben** aktiviert, wenn Mitglieder auf diese Termine antworten können sollen (siehe unten), und klicken Sie dann auf **Speichern**.
 
-Über der Terminliste in B1 Admin stehen die Schaltflächen **Anstehend** und **Vergangen**. **Anstehend** zeigt Termine, die noch nicht beendet sind, sowie laufende Serien, die nächsten zuerst. **Vergangen** behält alle früheren Termine der Gruppe, neueste zuerst. Jede Zeile zeigt den Titel, den Beginn, die Wiederholung, die Anzahl übersprungener Termine, die Sichtbarkeit und die Zu- und Absagen des Termins. Klicken Sie in einer Zeile auf **Löschen** und bestätigen Sie, um den Termin und alle seine Vorkommen zu entfernen.
+Über der Terminliste in B1 Admin stehen die Schaltflächen **Anstehend** und **Vergangen**. **Anstehend** zeigt Termine, die noch nicht beendet sind, sowie laufende Serien, die nächsten zuerst. **Vergangen** behält alle früheren Termine der Gruppe, neueste zuerst. Jede Zeile zeigt den **Titel**, den **Beginn**, die **Wiederholung** (**Einmalig**, **Wöchentlich** oder **Alle 2 Wochen**, mit dem Datum, bis zu dem die Serie läuft), die Anzahl der **übersprungenen Termine**, die **Sichtbarkeit** und die **Zu- und Absagen** des Termins. Personen mit **Inhalte bearbeiten** sehen in jeder Zeile einen Link **Löschen**; klicken Sie darauf und bestätigen Sie, um den Termin und alle seine Vorkommen zu entfernen. (Leitende ohne diese Berechtigung bearbeiten und löschen die Termine der Gruppe in B1.church, wie unten beschrieben.)
 
 ## Zu- und Absagen zu Terminen {#event-rsvps}
 

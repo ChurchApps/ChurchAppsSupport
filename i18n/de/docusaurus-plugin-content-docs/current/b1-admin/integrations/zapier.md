@@ -24,19 +24,67 @@ Die B1.church-App ist fertiggestellt und funktioniert, wartet aber noch auf die 
 
 </div>
 
-## Auslöser und Aktionen {#triggers-and-actions}
+## Auslöser, Aktionen und Suchen {#triggers-and-actions}
 
-| Typ | Was | B1-Ereignis / Endpunkt |
+### Auslöser
+
+Es gibt einen Auslöser für jedes B1-[Webhook-Ereignis](../../developer/api/webhooks.md#event-catalog), insgesamt 25. Jeder Auslöser benötigt den Bereich **`settings:write`**, weil das Einschalten des Zaps einen Webhook dafür registriert. Die letzte Spalte nennt den zusätzlichen Bereich, mit dem Zapier beim Testen des Auslösers echte Datensätze aus Ihrer Gemeinde laden kann. Ohne diesen Bereich oder dort, wo die Spalte *nur Beispiel* angibt, verwendet der Test ein eingebautes Beispiel, und der Auslöser funktioniert trotzdem.
+
+| Auslöser | B1-Ereignis | Wird ausgelöst, wenn | Bereich für echte Testdatensätze |
+|---|---|---|---|
+| Neue Person | `person.created` | Eine Person hinzugefügt wird | `people:read` |
+| Aktualisierte Person | `person.updated` | Ein Personendatensatz geändert wird | `people:read` |
+| Gelöschte Person | `person.destroyed` | Eine Person gelöscht oder anonymisiert wird | Nur Beispiel |
+| Neue Gruppe | `group.created` | Eine Gruppe angelegt wird | Nicht nötig |
+| Aktualisierte Gruppe | `group.updated` | Die Einstellungen einer Gruppe geändert werden | Nicht nötig |
+| Gelöschte Gruppe | `group.destroyed` | Eine Gruppe gelöscht wird | Nur Beispiel |
+| Neues Gruppenmitglied | `group.member.added` | Eine Person einer Gruppe hinzugefügt wird | `groups:read` |
+| Entferntes Gruppenmitglied | `group.member.removed` | Eine Person aus einer Gruppe entfernt wird | Nur Beispiel |
+| Neue Beitrittsanfrage für eine Gruppe | `group.member.requested` | Eine Person um Aufnahme in eine Gruppe bittet, die eine Genehmigung erfordert | Nur Beispiel |
+| Neuer Haushalt | `household.created` | Ein Haushalt angelegt wird | `people:read` |
+| Aktualisierter Haushalt | `household.updated` | Ein Haushalt bearbeitet wird | `people:read` |
+| Gelöschter Haushalt | `household.destroyed` | Ein Haushalt gelöscht wird | Nur Beispiel |
+| Neue Spende | `donation.created` | Eine Gabe erfasst wird, durch manuelle Eingabe oder Online-Spende | `donations:read` |
+| Aktualisierte Spende | `donation.updated` | Eine bestehende Spende bearbeitet wird | `donations:read` |
+| Neuer Anwesenheitseintrag | `attendance.recorded` | Die Anwesenheit einer Person erfasst wird, durch Check-in oder durch Markieren als anwesend | Nur Beispiel |
+| Neuer Anwesenheits-Checkout | `attendance.checkout` | Eine Person aus einem Gottesdienst oder einer Klasse ausgecheckt wird | Nur Beispiel |
+| Neue Anwesenheitssitzung | `session.created` | Eine Anwesenheitssitzung (ein Gruppen- oder Gottesdiensttreffen an einem Datum) angelegt wird | Nur Beispiel |
+| Neue Formular-Einsendung | `form.submission.created` | Ein Formular eingereicht wird | `forms:write` |
+| Neue Veranstaltung | `event.created` | Ein Kalendertermin angelegt wird | Nur Beispiel |
+| Aktualisierte Veranstaltung | `event.updated` | Ein Kalendertermin geändert wird | Nur Beispiel |
+| Gelöschte Veranstaltung | `event.destroyed` | Ein Kalendertermin gelöscht wird | Nur Beispiel |
+| Neue Anmeldung | `registration.created` | Sich jemand für eine Veranstaltung anmeldet | Nur Beispiel |
+| Abgebrochene Anmeldung | `registration.cancelled` | Eine Veranstaltungsanmeldung storniert wird | Nur Beispiel |
+| Neues Listenmitglied | `list.member.added` | Die nächtliche Aktualisierung eine Person zu einer gespeicherten Liste hinzufügt | Nur Beispiel |
+| Entferntes Listenmitglied | `list.member.removed` | Die nächtliche Aktualisierung eine Person aus einer gespeicherten Liste entfernt | Nur Beispiel |
+
+Zwei davon verhalten sich anders, als ihre Namen vermuten lassen:
+
+- **Neue Spende** wird einmal ausgelöst, wenn die Gabe erstmals erfasst wird. Er wird nicht erneut ausgelöst, wenn eine ausstehende Gabe (etwa eine Banküberweisung, die noch verbucht wird) später abgeschlossen wird.
+- **Neues Listenmitglied** und **Entferntes Listenmitglied** werden nur für eine [gespeicherte Liste](../people/lists.md#nightly-refresh) ausgelöst, bei der **Nächtlich aktualisieren** aktiviert ist, und zwar während dieser nächtlichen Aktualisierung und nicht in dem Moment, in dem eine Person zutreffend wird oder nicht mehr zutrifft.
+
+### Aktionen
+
+| Aktion | Was sie tut | Bereich |
 |---|---|---|
-| **Auslöser** | Neue Person | `person.created` |
-| **Auslöser** | Aktualisierte Person | `person.updated` |
-| **Auslöser** | Neue Spende | `donation.created` |
-| **Auslöser** | Neues Gruppenmitglied | `group.member.added` |
-| **Auslöser** | Neue Formular-Einsendung | `form.submission.created` |
-| **Aktion** | Person erstellen | fügt eine neue Person hinzu |
-| **Aktion** | Spende hinzufügen | erfasst eine Spende |
-| **Aktion** | Gruppenmitglied hinzufügen | fügt eine Person einer Gruppe hinzu |
-| **Aktion** | Person suchen | sucht eine Person anhand von ID, E-Mail-Adresse oder Name; schlägt die Aufgabe fehl, wenn niemand passt |
+| Person erstellen | Fügt eine neue Person aus Vorname, Nachname sowie optional E-Mail-Adresse und Mobilnummer hinzu | `people:write` |
+| Person aktualisieren | Ändert Vorname, Nachname, E-Mail-Adresse, Mobilnummer oder Mitgliedsstatus einer Person. Felder, die Sie leer lassen, behalten ihren aktuellen Wert | `people:write` |
+| Spende hinzufügen | Erfasst eine Spende, optional mit einem Fonds. Lassen Sie **Person** leer für eine anonyme Gabe | `donations:write` |
+| Gruppenmitglied hinzufügen | Fügt eine Person einer Gruppe hinzu | `groups:write` |
+| Gruppenmitglied entfernen | Entfernt eine Person aus einer Gruppe. Der Zap schlägt fehl, wenn sie nicht in der Gruppe ist | `groups:write` |
+| Person suchen | Sucht eine Person anhand von ID, E-Mail-Adresse oder Name. Der Zap schlägt fehl, wenn niemand passt | `people:read` |
+
+Die App hat keine Aktion, um eine Person zu einer gespeicherten Liste hinzuzufügen, einen Haushalt anzulegen oder Anwesenheit zu erfassen.
+
+### Suchen
+
+| Suche | Was sie tut | Bereich |
+|---|---|---|
+| Person suchen | Findet eine Person anhand von ID, E-Mail-Adresse oder Name | `people:read` |
+| Gruppe suchen | Findet eine Gruppe anhand ihres genauen Namens, ohne Beachtung von Groß- und Kleinschreibung | Nicht nötig |
+| Person suchen oder erstellen | Führt Person suchen aus und legt die Person an, wenn niemand passt | `people:write` |
+
+**Person suchen** verwendet das erste der Felder ID, E-Mail-Adresse und Name, das Sie ausfüllen. Eine E-Mail-Adresse muss vollständig übereinstimmen (Groß- und Kleinschreibung ausgenommen), während ein Name auf einen Teil eines Namens passen kann; wenn mehrere Personen zu einem Namen passen, wird die erste nach Nachname verwendet. Es gibt sie sowohl als Suche als auch als Aktion. Die Suche liefert nichts zurück, wenn niemand passt, und die Aktion stoppt den Zap mit einem Fehler. Verwenden Sie **Person suchen oder erstellen**, wenn eine Person, die noch nicht in B1 ist, hinzugefügt werden soll.
 
 Sie können diese frei mit jeder der über 7.000 unterstützten Apps von Zapier kombinieren.
 
@@ -47,7 +95,7 @@ Sie können diese frei mit jeder der über 7.000 unterstützten Apps von Zapier 
 1. Gehen Sie in B1Admin zu **Einstellungen → Entwickler → API-Schlüssel**.
 2. Klicken Sie auf **Neuer API-Schlüssel**, geben Sie ihm einen Namen wie „Zapier“ und wählen Sie die Berechtigungen, die der Zap benötigt.
 3. **Wichtig:** Nehmen Sie immer die Berechtigung **`settings:write`** auf. Zapier prüft den Schlüssel beim Verbinden gegen die Webhook-Liste von B1, und B1-Auslöser registrieren beim Einschalten des Zaps in Ihrem Namen einen Webhook – beides benötigt `settings:write`. Ein Schlüssel ohne diese Berechtigung besteht den Verbindungstest nicht, selbst wenn Ihre Zaps nur B1-Aktionen verwenden.
-4. Vergeben Sie außerdem die Berechtigungen, die die Aktionen benötigen – zum Beispiel braucht die Aktion „Spende hinzufügen“ `donations:write`, „Person erstellen“ braucht `people:write`.
+4. Vergeben Sie außerdem die Berechtigungen, die Ihre Auslöser, Aktionen und Suchen benötigen. Die Tabellen oben nennen sie. Zum Beispiel benötigt „Spende hinzufügen“ `donations:write` und „Person erstellen“ `people:write`.
 5. Speichern Sie. Der vollständige Schlüssel `cak_…` wird **einmal** angezeigt – kopieren Sie ihn.
 
 ### 2. Zapier mit B1 verbinden {#2-connect-zapier-to-b1}
@@ -95,7 +143,7 @@ Das bedeutet: Der Auslöser startet nur bei Ereignissen, die **nach** dem Einsch
 ## Einschränkungen und Hinweise {#limits--notes}
 
 - **Mehrere Zaps mit demselben Auslöser** registrieren jeweils einen eigenen Webhook in B1. Es gibt keinen Konflikt, aber es lohnt sich zu wissen, dass unter **Einstellungen → Entwickler → Webhooks** drei identische Zeilen `Zapier — donation.created` erscheinen können.
-- **Testdaten bei der Einrichtung des Zaps** – beim Erstellen eines Zaps fragt Zapier nach Beispieldaten für die Zuordnung der Felder. Es holt das jüngste passende Ereignis aus B1, falls vorhanden; andernfalls wird ein synthetisches Beispiel aus der App-Definition verwendet.
+- **Testdaten bei der Einrichtung des Zaps.** Beim Erstellen eines Zaps fragt Zapier nach Beispieldaten für die Zuordnung der Felder. Bei Personen, Gruppen, Gruppenmitgliedern, Haushalten, Spenden und Formular-Einsendungen lädt er die jüngsten Datensätze aus Ihrer Gemeinde, sofern der Schlüssel den in der Auslösertabelle genannten Lesebereich besitzt. Für alle anderen Auslöser und wenn dem Schlüssel dieser Bereich fehlt, wird ein eingebautes Beispiel verwendet.
 - **Fehler bei Aktionen erscheinen als Zap-Fehler** im Aufgabenverlauf von Zapier. Häufige Ursache: ein API-Schlüssel ohne die passende Berechtigung (z. B. benötigt die Aktion „Spende hinzufügen“ `donations:write`). Erstellen Sie den Schlüssel mit den richtigen Berechtigungen neu und verbinden Sie ihn in Zapier erneut.
 - **Kontingente für ausgehende API-Aufrufe** – jeder API-Aufruf von B1 aus einer Aktion zählt auf Ihr Aufgabenkontingent bei Zapier, nicht auf der Seite von B1.
 
@@ -107,6 +155,5 @@ Das bedeutet: Der Auslöser startet nur bei Ereignissen, die **nach** dem Einsch
 
 ## Siehe auch {#see-also}
 
-- [Make](./make.md) – dasselbe Muster auf einer anderen Plattform
 - [Slack & Discord](./slack-discord.md) – einfachere Chat-Benachrichtigungen ohne Zapier
 - [Webhooks (Entwickler-Referenz)](/docs/developer/api/webhooks)

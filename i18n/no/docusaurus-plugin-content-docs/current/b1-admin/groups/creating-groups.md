@@ -34,16 +34,16 @@ Det er enkelt å opprette en gruppe i B1 Admin. Du setter opp en kategori, gir g
 
 Når gruppen er opprettet, kan du fylle inn flere detaljer:
 
-1. Klikk på **gruppenavnet** i listen for å åpne den.
-2. Klikk knappen **Edit** på venstre side av gruppesiden, under gruppens detaljer. Skjemaet **Group Details** åpnes.
+1. Klikk på **gruppenavnet** i listen for å åpne den (se [Gruppesiden](./group-page.md) for en gjennomgang av hva du finner der).
+2. Klikk knappen **Edit** på venstre side av gruppesiden, under gruppens detaljer. Skjemaet **Group Details** åpnes. Knappen vises bare for personer med tillatelsen **Edit Groups**.
 3. Konfigurer disse alternativene:
    - **Category Name** og **Group Name** – endre gruppens kategori eller gi den nytt navn.
    - **Meeting Time** og **Meeting Location** – når og hvor gruppen vanligvis møtes (for eksempel «Onsdager kl. 19.00» i «Rom 204»).
    - **Description** – en kort oppsummering av hva gruppen handler om, skrevet i formateringseditoren. Dette er synlig for medlemmene.
    - **Photo** – klikk på bildeboksen eller **Add Photo** for å velge eller laste opp et bilde til gruppen.
-   - **Slug** – det korte nøkkelnavnet som brukes i gruppens nettadresse på menighetens nettsted.
+   - **Slug (key name used for urls)** – det korte nøkkelnavnet som brukes i gruppens nettadresse på menighetens nettsted (for eksempel `young-adults`). Når det står tomt, brukes gruppens ID i stedet.
    - **Labels** – tilordne én eller flere beskrivende merkelapper til gruppen (for eksempel «In-Person», «Online», «New Members Welcome»). Merkelapper er frie etiketter du definerer; kryss av for alle som passer, eller klikk **Add New Label** for å lage en ny. Merkelapper kan brukes til å filtrere grupper i nettstedselementet Groups Browser, og et nettstedselement for Group List kan vise bare grupper som har én bestemt merkelapp.
-   - **Campus** – menigheten gruppen tilhører, hvis menigheten din har mer enn én.
+   - **Campus** – menigheten gruppen tilhører, hvis menigheten din har mer enn én. Hovedsiden Groups kan da [filtreres etter campus](./index.md#overview).
    - **Enrollment** – velg hvem som kan bli med i denne gruppen:
      - **Open (members can join immediately)** – alle kan bli med uten godkjenning
      - **Request to Join (leader approval required)** – personer må sende inn en påmeldingsforespørsel som krever godkjenning (se [Forespørsler om å bli med i grupper](./group-join-requests.md))
@@ -55,7 +55,7 @@ Når gruppen er opprettet, kan du fylle inn flere detaljer:
 4. For klasser og barnerom har skjemaet også disse seksjonene:
    - **Age & Grade** – **Minimum Age** og **Maximum Age** (i år og måneder) og **Minimum Grade** og **Maximum Grade**, som brukes til å foreslå riktig rom ved innsjekking. La dem stå tomme (eller **No limit**) for ingen grense. Se [Sikkerhet ved innsjekking](../attendance/checkin-safety.md#age-and-grade-room-guidance).
    - **Check-In Capacity** – **Capacity**, **Guest Capacity**, **Children per Volunteer**, **Minimum Volunteers** og **Closed for Check-In**. Se [Sikkerhet ved innsjekking](../attendance/checkin-safety.md#room-capacity-and-closing-a-room).
-   - **Attendance** – **Track Attendance** (sett til **Yes** for å registrere [oppmøte](../attendance/tracking-attendance.md) for denne gruppen), **Attendance Reminder Emails** (minner gruppens ledere når en av gruppens kalenderhendelser fant sted i går, men ingen oppmøte ble registrert), **Parent Pickup** og **Print Nametag** (innsjekkingsalternativer for barnegrupper).
+   - **Attendance** – **Track Attendance** (sett til **Yes** for å registrere [oppmøte](../attendance/tracking-attendance.md) for denne gruppen; du kan også klikke **Enable Attendance** i seksjonen **Sessions** på gruppesiden), **Attendance Reminder Emails** (minner gruppens ledere når en av gruppens kalenderhendelser fant sted i går, men ingen oppmøte ble registrert), **Parent Pickup** og **Print Nametag** (innsjekkingsalternativer for barnegrupper).
    - **Service Times (optional)** – velg et gudstjenestetidspunkt i **Add Service Time** og klikk plusknappen for å knytte gruppen til det; klikk fjern-ikonet ved siden av et gudstjenestetidspunkt for å ta det bort. Se [Oppmøteoppsett](../attendance/setup.md) for detaljer om gudstjenestetidspunkter.
 5. Klikk **Save** for å lagre endringene, eller **Cancel** for å lukke skjemaet uten å lagre.
 
@@ -69,6 +69,23 @@ En tydelig beskrivelse og møtetid hjelper medlemmene å vite hva de kan forvent
 Hvis du slår av både Discussions og Announcements, fjernes fanen Messages fra gruppen helt i medlemsportalen. Hvis du bare slår av den ene, skjules bare den fanen; medlemmene flyttes til den strømmen som fortsatt er på. Eksisterende meldinger beholdes uansett – bryterne styrer bare ny publisering.
 :::
 
+## Dele en gruppelenke {#sharing-a-group-link}
+
+Inviter personer til en gruppe ved å dele en lenke eller en QR-kode som åpner gruppens side på menighetens B1.church-nettsted. Fra den siden logger personer inn og blir med, eller ber om å bli med, etter gruppens innstilling for **Enrollment**.
+
+1. Åpne gruppen.
+2. Klikk **Share** på venstre side av gruppesiden, ved siden av de andre handlingene, for eksempel **Duplicate**.
+3. Et vindu **Share** åpnes med en QR-kode og gruppens lenke. Klikk kopieringsikonet ved siden av lenken for å kopiere den, eller klikk **Download PNG** for å lagre QR-koden som et bilde du kan skrive ut på en flyer eller vise på et lysbilde.
+4. Klikk **Close** når du er ferdig.
+
+Knappen **Share** vises bare for vanlige grupper som har en offentlig side. Den er skjult for [konfidensielle](#configuring-group-settings) grupper, arkiverte grupper og andre typer grupper, for eksempel tjenesteteam.
+
+For å dele alle gruppene dine samtidig klikker du **Share** i sidetoppen på hovedsiden Groups i stedet. Den lenken og QR-koden åpner menighetens offentlige gruppeside, der folk kan bla i gruppene dine og be om å bli med i en av dem.
+
+:::tip
+Medlemmer kan dele den samme lenken og QR-koden fra gruppesiden på B1.church. Se [Gruppedetaljer](../../b1-church/groups/group-details.md#sharing-a-group).
+:::
+
 ## Duplisere en gruppe {#duplicating-a-group}
 
 Starter du en ny sesong av en gjentakende klasse eller tjeneste? I stedet for å skrive inn alle innstillingene på nytt, dupliser en eksisterende gruppe:
@@ -76,7 +93,7 @@ Starter du en ny sesong av en gjentakende klasse eller tjeneste? I stedet for å
 1. Åpne gruppen og klikk **Duplicate** (under knappen **Edit** på venstre side av gruppesiden).
 2. Bekreft dupliseringen.
 
-Kopien tar med seg innstillingene fra originalen – kategori, beskrivelse, bilde, møtetid/-sted, påmelding, merkelapper, campus, chatstrømmer, konfidensialitet, aldersgrenser og klassetrinn, innsjekkingskapasitet og oppmøteinnstillinger – men **ikke** medlemmene eller gudstjenestetidspunktene. Den nye gruppen åpnes med én gang; den får navnet til originalen med « (Copy)» lagt til, så gi den nytt navn i gruppeinnstillingene.
+Kopien tar med seg innstillingene fra originalen – kategori, beskrivelse, bilde, møtetid/-sted, påmelding, merkelapper, campus, chatstrømmer, konfidensialitet, **Show roster on website**, aldersgrenser og klassetrinn, innsjekkingskapasitet og oppmøteinnstillinger – men **ikke** medlemmene, gudstjenestetidspunktene, slug-en, kalenderhendelsene eller øktene. Den nye gruppen åpnes med én gang; den får navnet til originalen med « (Copy)» lagt til, så gi den nytt navn i gruppeinnstillingene.
 
 ## Arkivere en gruppe {#archiving-a-group}
 
@@ -99,6 +116,7 @@ For å fjerne en gruppe permanent åpner du den, klikker **Edit**, klikker **Del
 
 Etter at du har opprettet og konfigurert gruppen, kan du:
 
+- **Bli kjent med gruppesiden** – detaljene, statusmerkene, handlingene og seksjonene Members, Sessions, Calendar og Health. Se [Gruppesiden](./group-page.md).
 - **Legge til medlemmer** – søk etter personer og legg dem til i gruppen. Bruk stjerneikonet (**Make Leader**) for å utpeke gruppeledere. Se [Gruppemedlemmer](./group-members.md).
 - **Sette opp en kalender** – opprett hendelser og faste møter for gruppen. Se [Gruppekalender](./group-calendar.md).
 - **Kommunisere** – send e-post, tekstmelding eller pushvarsel til gruppens medlemmer fra gruppesiden. Se [Gruppemedlemmer](./group-members.md#emailing-group-members).

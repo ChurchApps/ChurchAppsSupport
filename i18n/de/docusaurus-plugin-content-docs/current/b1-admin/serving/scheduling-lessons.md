@@ -28,7 +28,7 @@ B1 Admin ist direkt mit [Lessons.church](https://lessons.church) verbunden, dami
 Möchten Sie die vollständige Einrichtung von Anfang bis Ende sehen? Unser **<a href="/guides/freeplay-b1admin" target="_blank">Schritt-für-Schritt-Leitfaden</a>** behandelt das Verknüpfen von Anbietern, das Planen einer Lektion und das Verbinden von FreePlay mit dem Fernseher Ihres Gruppenraums – mit kurzen Videos und schriftlichen Schritten, die Sie beim Durcharbeiten abhaken können.
 :::
 
-## Schritt 1 — Ihr Lessons.church-Konto verknüpfen {#step-1--link-your-lessonschurch-account}
+## Schritt 1 — Ihr Lessons.church-Konto verknüpfen {#link-your-lessonschurch-account}
 
 Diese Einrichtung ist einmalig pro Dienstbereich. Sie müssen Ihr Lessons.church-Konto verbinden, bevor Sie Inhalte durchsuchen und planen können.
 
@@ -45,7 +45,15 @@ Diese Einrichtung ist einmalig pro Dienstbereich. Sie müssen Ihr Lessons.church
 Der Abschnitt Inhaltsanbieter gilt pro Dienstbereich. Wenn Sie mehrere Dienstbereiche betreiben (z. B. Kinder und Jugend), müssen Sie Lessons.church für jeden einzeln verknüpfen.
 :::
 
-Lessons.church ist nicht die einzige Option. Die gleiche Liste **Neuen Anbieter verknüpfen** bietet auch weitere Lehrplan- und Dateiquellen an, darunter SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive und OneDrive. Verknüpfen Sie diese auf die gleiche Weise; sie erscheinen dann als Anbieter, zu denen Sie beim Auswählen einer Lektion wechseln können.
+Lessons.church ist nicht die einzige Option. Die gleiche Liste **Neuen Anbieter verknüpfen** bietet auch weitere Lehrplan- und Dateiquellen an, darunter SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive und OneDrive. Verknüpfen Sie diese auf die gleiche Weise; sie erscheinen dann als Anbieter, zu denen Sie beim Auswählen einer Lektion wechseln können. Anbieter, die eine Anmeldung benötigen, nutzen einen von zwei Abläufen: einen Gerätecode, den Sie auf der Website des Anbieters eingeben (wie oben bei Lessons.church), oder ein Anmeldefenster (erlauben Sie Pop-ups für B1 Admin, falls der Dialog meldet *„Failed to open popup. Please allow popups for this site.“*). Ein Anbieter, der kein Konto benötigt, wird verknüpft, sobald Sie ihn auswählen.
+
+### Verknüpfte Anbieter verwalten {#managing-linked-providers}
+
+Jeder verknüpfte Anbieter steht in der Karte **Inhaltsanbieter** mit seinem Logo, dem Wort **Verknüpft** und bei Konten, die ablaufen, einem Datum **Läuft ab:**. Ist eine Anmeldung abgelaufen, lautet die Zeile stattdessen **Token abgelaufen – bitte erneut verknüpfen**, und Lektionen dieses Anbieters werden nicht mehr geladen, bis Sie es beheben.
+
+- Klicken Sie auf das Symbol **Aktualisieren**, um sich erneut beim Anbieter anzumelden, ohne die Verknüpfung zu lösen. Nutzen Sie dies, wenn Sie **Token abgelaufen** sehen oder wenn Inhalte des Anbieters nicht mehr erscheinen.
+- Klicken Sie auf **Verknüpfung lösen**, um den Anbieter von diesem Dienstbereich zu trennen. Pläne, die bereits Lektionen davon enthalten, behalten ihre Gottesdienstordnung, doch neue Lektionen lassen sich erst wieder durchsuchen, wenn der Anbieter erneut verknüpft ist.
+- **Neuen Anbieter verknüpfen** bietet nur Anbieter an, die noch nicht verknüpft sind.
 
 ## Schritt 2 — Eine Lektion planen {#step-2--schedule-a-lesson}
 
@@ -169,3 +177,5 @@ Sie können die folgende Nachricht gern kopieren und direkt an Ihren Lehrplananb
 - [Lektionen anpassen](/docs/lessons-church/customization/customizing-lessons)
 - [FreePlay – Lektionen auf dem Fernseher im Gruppenraum abspielen](/docs/freeplay/content-providers/playing-content)
 - [Planungsleitfaden für Lessons.church](/docs/lessons-church/classrooms/scheduling-lessons)
+- [Unterricht über die B1-App](/docs/lessons-church/presenting/b1-teacher-view)
+- [Gruppenraum-Seiten, Feeds und B1-Gruppen](/docs/lessons-church/classrooms/sharing-and-feeds)

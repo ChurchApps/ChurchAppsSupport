@@ -11,7 +11,7 @@ La scheda **Lezioni** incorporata su B1.church è stata deprecata. La riproduzio
 
 Per sfogliare, pianificare o modificare il curriculum direttamente, accedi a [Lessons.church](https://lessons.church) nel tuo browser. Per riprodurre lezioni su una TV in classe, installa [FreePlay](/docs/freeplay/getting-started/) sul tuo dispositivo TV.
 
-I genitori di gruppi associati a un tipo di piano di lezioni in B1Admin vedono **questa settimana lezione** sulla pagina [dettagli del gruppo](../groups/group-details.md) -- non su questa scheda deprecata.
+I genitori di gruppi associati a un tipo di piano di lezioni in B1Admin vedono **questa settimana lezione** sulla pagina [dettagli del gruppo](/docs/b1-church/groups/group-details) -- non su questa scheda deprecata.
 :::
 
 <div class="article-intro">
@@ -30,11 +30,13 @@ La scheda **Lezioni** ti ha dato accesso al curriculum e ai materiali di apprend
 
 ## Accesso alle Lezioni
 
-1. Accedi al tuo portale dei membri B1.church.
-2. Fai clic sulla scheda **Lezioni** nella [navigazione dei membri](../getting-started/navigating.md).
-3. Il contenuto di Lessons.church si carica direttamente nella pagina.
+La scheda continua a funzionare per le chiese che hanno mantenuto una scheda **Lezioni** nella navigazione del portale dei membri:
 
-Il tuo accesso viene trasferito automaticamente quando apri la scheda Lezioni. Non è necessario accedere di nuovo separatamente a Lessons.church.
+1. Accedi al tuo portale dei membri B1.church. Se non hai effettuato l'accesso, la schermata dice "Accedi per vedere le lezioni" con un pulsante **Accedi**.
+2. Tocca la scheda **Lezioni** (la tua chiesa potrebbe averla rinominata) nella [navigazione dei membri](../getting-started/navigating.md).
+3. Il contenuto di Lessons.church si carica direttamente nella pagina ("Caricamento lezioni…"). Se non si carica dopo un po', la schermata dice "Impossibile caricare le lezioni" con un pulsante **Riprova**.
+
+Il tuo accesso viene trasferito automaticamente quando apri la scheda Lezioni. Non è necessario accedere di nuovo separatamente a Lessons.church. I link nel contenuto delle lezioni che puntano ai tuoi gruppi, piani, anagrafe, check-in, donazioni o al versetto del giorno aprono la schermata corrispondente nell'app.
 
 ## Quello Che Puoi Fare {#what-you-can-do}
 

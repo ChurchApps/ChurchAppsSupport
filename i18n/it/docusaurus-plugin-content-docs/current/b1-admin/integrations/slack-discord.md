@@ -55,7 +55,7 @@ Tratta l'URL del webhook di Slack come un segreto. Chiunque lo possieda può pub
 
 Riapri il webhook dall'elenco e clicca su **Invia evento di prova**. B1 invia un esempio del primo evento che hai selezionato: entro un secondo o due compare nel canale Slack un messaggio come
 
-> 💝 Nuova donazione: 50,00 $
+> 💝 Nuova donazione: 50,00 $ da Sample Person
 
 e nella tabella **Consegne recenti** della stessa schermata appare una nuova riga con stato `succeeded` (riuscita). Fatto.
 
@@ -85,15 +85,27 @@ Stesso pulsante **Invia evento di prova**: Discord mostra il messaggio nel canal
 |---|---|
 | `person.created` | 👤 Nuova persona aggiunta: Jordan Rivera |
 | `person.updated` | 👤 Persona aggiornata: Jordan Rivera |
+| `person.destroyed` | 👤 Una persona è stata rimossa |
 | `group.created` | 👥 Nuovo gruppo creato: Studio biblico del martedì |
-| `group.member.added` | ➕ Qualcuno è stato aggiunto a un gruppo |
-| `donation.created` | 💝 Nuova donazione: 50,00 $ |
-| `donation.updated` | 💝 Donazione aggiornata: 75,00 $ |
-| `attendance.recorded` | ✅ Presenza registrata |
-| `form.submission.created` | 📝 Ricevuta una nuova risposta al modulo |
+| `group.updated` | 👥 Gruppo aggiornato: Studio biblico del martedì |
+| `group.destroyed` | 👥 Un gruppo è stato rimosso |
+| `group.member.added` | ➕ Jordan Rivera è stato aggiunto a Studio biblico del martedì |
+| `group.member.removed` | ➖ Jordan Rivera è stato rimosso da Studio biblico del martedì |
+| `household.created` | 🏠 Nuovo nucleo familiare: Rivera |
+| `household.updated` | 🏠 Nucleo familiare aggiornato: Rivera |
+| `household.destroyed` | 🏠 Un nucleo familiare è stato rimosso |
+| `donation.created` | 💝 Nuova donazione: 50,00 $ da Jordan Rivera |
+| `donation.updated` | 💝 Donazione aggiornata: 75,00 $ da Jordan Rivera |
+| `attendance.recorded` | ✅ Presenza registrata per Jordan Rivera |
+| `session.created` | 📋 Nuova sessione di presenze creata per Studio biblico del martedì |
+| `form.submission.created` | 📝 Ricevuta una nuova risposta al modulo: Scheda di contatto |
 | `event.created` | 📅 Nuovo evento: Culto di Pasqua |
+| `event.updated` | 📅 Evento aggiornato: Culto di Pasqua |
+| `event.destroyed` | 📅 Un evento è stato rimosso |
 
-L'elenco completo si trova nel [catalogo degli eventi dei webhook](/docs/developer/api/webhooks#event-catalog): qualsiasi evento presente lì può essere inviato a Slack/Discord.
+Un dono senza donatore non riporta il nome, e un importo in una valuta diversa dai dollari USA appare come *50,00 EUR*.
+
+L'elenco completo si trova nel [catalogo degli eventi dei webhook](/docs/developer/api/webhooks#event-catalog): qualsiasi evento presente lì può essere inviato a Slack/Discord. Gli eventi privi di un messaggio proprio (`group.member.requested`, `attendance.checkout`, `registration.created`, `registration.cancelled`, `list.member.added` e `list.member.removed`) vengono pubblicati come una campanella seguita dal nome dell'evento, ad esempio *🔔 registration.created*.
 
 ## Un canale per argomento {#one-channel-per-topic}
 
@@ -107,15 +119,15 @@ Non c'è un limite al numero di webhook per chiesa. Ognuno è indipendente: elim
 
 ## Controllare le consegne {#inspecting-deliveries}
 
-La tabella **Consegne recenti** dell'editor dei webhook mostra gli ultimi 50 tentativi. Clicca su una riga per vedere il payload esatto inviato e la risposta ricevuta. Per un connettore Slack il payload è `{"text":"💝 New donation: $50.00"}` (non il normale involucro `{event,churchId,...}`), perché B1 lo rimodella prima dell'invio.
+La tabella **Consegne recenti** dell'editor dei webhook mostra gli ultimi 50 tentativi. Clicca su una riga per vedere il payload esatto inviato e la risposta ricevuta. Per un connettore Slack il payload è `{"text":"💝 New donation: $50.00 from Jordan Rivera"}` (non il normale involucro `{event,churchId,...}`), perché B1 lo rimodella prima dell'invio.
 
 Se qualcosa non è andato a buon fine (un badge arancione `failed` mentre B1 sta ancora riprovando, oppure un badge rosso `exhausted` quando ha smesso), la colonna **Risposta** mostra lo stato HTTP e la finestra della riga mostra il corpo della risposta, così puoi vedere esattamente cosa non è piaciuto a Slack o Discord: di solito un errore di copia e incolla nell'URL. Clicca su **Rispedisci** per inviare di nuovo quella consegna.
 
 ## Risoluzione dei problemi {#troubleshooting}
 
 - **Non compare alcun messaggio e lo stato della consegna è `400`**: di solito il Tipo di connettore è impostato su **Standard** ma l'URL è di Slack/Discord. Slack e Discord rifiutano l'involucro grezzo. Cambia il menu a tendina su **Slack** o **Discord** e reinvia il test.
-- **Webhook disattivato automaticamente**: B1 ripete ogni consegna fallita per circa cinque giorni. Se tre consegne di seguito esauriscono i tentativi, B1 disattiva il webhook (lo stato diventa **Disattivato**). Correggi l'URL (oppure rigeneralo su Slack/Discord), riattiva **Attivo** e salva.
-- **Il messaggio arriva ma mancano dettagli**: ogni piattaforma di chat limita la dimensione dei messaggi. I messaggi di B1 sono volutamente essenziali; per notifiche più ricche usa [Zapier](./zapier.md) o [Make](./make.md) per comporre un messaggio Slack più completo con le loro azioni Slack.
+- **Webhook disattivato automaticamente**: B1 ripete ogni consegna fallita con intervalli crescenti per circa undici giorni. Se tre consegne di seguito esauriscono i tentativi, B1 disattiva il webhook (lo stato diventa **Disattivato**). Correggi l'URL (oppure rigeneralo su Slack/Discord), riattiva **Attivo** e salva.
+- **Il messaggio arriva ma mancano dettagli**: ogni piattaforma di chat limita la dimensione dei messaggi. I messaggi di B1 sono volutamente essenziali; per notifiche più ricche usa [Zapier](./zapier.md) per comporre un messaggio Slack più completo con le sue azioni Slack.
 
 ## Cambiare tipo di connettore in seguito {#switching-connector-types-later}
 
@@ -124,5 +136,4 @@ Puoi cambiare il Tipo di connettore di un webhook esistente: ha effetto alla con
 ## Vedi anche {#see-also}
 
 - [Zapier](./zapier.md): per flussi di lavoro in più passaggi attivati dagli eventi di B1
-- [Make](./make.md): generatore visuale di scenari
 - [Webhook (riferimento per sviluppatori)](/docs/developer/api/webhooks): il formato completo di payload e firma, se mai punterai un webhook al tuo server

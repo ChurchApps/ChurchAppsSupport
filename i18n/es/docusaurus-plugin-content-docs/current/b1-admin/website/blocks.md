@@ -37,17 +37,25 @@ Si su iglesia tiene más de un sitio web, use el selector de sitio en la parte s
 
 ## Crear el contenido de un bloque {#building-a-blocks-content}
 
-1. Haga clic en el nombre del bloque, o en **Editar** de su fila. El bloque se abre en el [editor de páginas](./page-editor.md).
-2. Agregue y dé formato al contenido de la misma forma que lo haría en una página, empezando por una sección.
-3. Los cambios se guardan automáticamente. Haga clic en **Salir** en la barra de herramientas para volver a la lista de Bloques.
+1. Haga clic en el nombre del bloque, o en **Editar** de su fila. El bloque se abre en el [editor de páginas](./page-editor.md) con una etiqueta **Bloque** y el nombre del bloque en la barra de herramientas, y el área de contenido se titula **Vista previa del bloque**.
+2. Agregue y dé formato al contenido de la misma forma que lo haría en una página:
+   - Para un bloque de **Sección(es)**, agregue una o más secciones (desde una plantilla o en blanco) y complételas.
+   - Para un bloque de **Elemento(s)**, no hay secciones que agregar. Haga clic en **Agregar contenido** y coloque los elementos directamente en el área **Vista previa del bloque**; el diseño del bloque viene de la sección en la que se coloca en cada página.
+3. Haga clic en **Salir** en la barra de herramientas para volver a la lista de Bloques. Los cambios en un bloque se publican en cada página que lo usa en cuanto se guardan; los bloques no tienen un flujo de borrador y publicación propio.
 
 ## Usar un bloque en una página {#using-a-block-on-a-page}
 
 1. Abra una página en el [editor de páginas](./page-editor.md) y haga clic en **Agregar contenido**.
 2. Seleccione la pestaña **Bloques** en el panel **Agregar elementos**. (La pestaña solo aparece cuando tiene al menos un bloque).
-3. Arrastre el bloque a la página: un bloque de elementos dentro de una sección, o un bloque de sección entre secciones.
+3. Arrastre el bloque a la página: un bloque de elementos (el icono de widgets, descrito como **Bloque de elemento reutilizable**) dentro de una sección, o un bloque de sección (el icono de filas apiladas, **Sección reutilizable**) entre secciones.
 
-La página muestra el contenido actual del bloque. Para cambiarlo, edite el bloque desde la página **Bloques**; todas las páginas que lo usan se actualizan.
+La página muestra el contenido actual del bloque. Para cambiarlo, edite el bloque desde la página **Bloques**; todas las páginas que lo usan se actualizan. Al seleccionar un bloque colocado en una página, su configuración solo muestra un menú desplegable **Bloque**, para cambiarlo por otro bloque.
+
+También puede convertir una sección existente en un bloque: abra la configuración de la sección y haga clic en **Convertir a** (consulte [Estilos de sección](./page-editor.md#section-styles)). Esto copia la sección en un nuevo bloque de sección y deja la original en la página. Los bloques de elementos también pueden mostrarse con el elemento **Transmisión** cuando no está en vivo; configure su **Contenido sin conexión** como **Bloque**.
+
+## Su pie de página es un bloque {#your-site-footer-is-a-block}
+
+El pie de página al final de cada página de **Encabezado y pie de página** es un bloque especial que no aparece en la lista de Bloques. Ábralo desde **Pie de página del sitio** en [Apariencia](./appearance.md#site-footer), o desde el menú **Más** (⋮) del editor con **Editar pie de página del sitio** mientras edita cualquier página. La primera vez que lo abra, B1 crea para usted un bloque vacío llamado **Pie de página del sitio**; hasta que agregue secciones, su sitio muestra un pie de página predeterminado con su logotipo para fondo oscuro, el nombre de la iglesia y la dirección.
 
 ## Renombrar o eliminar un bloque {#renaming-or-deleting-a-block}
 

@@ -67,6 +67,8 @@ description: "B1 Admin에서 새 교회를 설정하는 과정을 안내합니�
 1. **Custom CSV / Excel** — 현재 시스템이나 스프레드시트에서 내보내고, 파일을 업로드한 뒤, 열을 B1 필드에 매핑합니다.
 2. **다른 시스템에서 옮기기** — **Breeze**, **Planning Center**, **Tithe.ly**, **CCB / Pushpay**에서 내보낸 파일을 업로드합니다.
 
+가져오기가 끝나면 **People**을 열고 **Possible duplicates**를 클릭하여 두 번 들어온 사람을 찾아 병합하세요. [중복 가능성이 있는 사람](../people/searching-people.md#possible-duplicates)을 참조하세요.
+
 :::tip
 Breeze에서 옮기는 중이라면, **People**, **Tags**, **Contributions** 파일을 내보낸 뒤 함께 zip으로 묶고, 그 zip을 **Breeze Import Zip**으로 업로드하세요. 사람, 그룹, 헌금 기록이 한 번에 넘어옵니다.
 :::

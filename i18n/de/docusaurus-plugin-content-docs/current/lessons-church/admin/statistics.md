@@ -1,6 +1,6 @@
 ---
 title: "Statistiken"
-description: "Download-Zahlen nach Studie, nutzende Gemeinden und deren Standorte in der Statistik von Lessons.church, filterbar nach Zeitraum."
+description: "Öffnen Sie die Statistiken eines Programms in der Lessons.church-Administration, um eindeutige Downloads nach Studienreihe, die angemeldeten Gemeinden, die herunterladen, und eine Karte der Download-Orte für einen Zeitraum zu sehen."
 ---
 
 # Statistiken
@@ -21,44 +21,38 @@ Die Statistikseite gibt Administratoren Einblick, wie ihre Inhalte genutzt werde
 
 ## Statistiken aufrufen
 
-1. Navigieren Sie zum **Admin**-Bereich.
-2. Wählen Sie die Seite **Stats** oder **Statistics**.
-3. Wählen Sie das **Programm**, für das Sie Statistiken anzeigen möchten.
+1. Öffnen Sie **Admin** und klicken Sie in der Spalte **Programme** auf das Programm.
+2. Klicken Sie in der Kopfzeile der mittleren Spalte neben **Studienreihe hinzufügen** auf das Symbol **Statistiken anzeigen**.
+3. Die Seite **Statistiken für** gefolgt vom Programmnamen öffnet sich und zeigt standardmäßig den aktuellen Monat.
 
 ## Was Sie sehen können
 
-Die Statistikseite bietet mehrere Ansichten Ihrer Download-Daten:
+### Eindeutige Downloads nach Studienreihe
 
-### Downloads nach Studienreihe
-
-Eine Aufschlüsselung der einzigartigen Downloads für jede Studienreihe innerhalb des ausgewählten Programms. Dies zeigt Ihnen, welche Reihen die meiste Resonanz finden, und hilft Ihnen bei der Entscheidung, wo Sie Ihre Inhaltserstellung konzentrieren sollten.
-
-### Gemeindeliste
-
-Eine Liste der Gemeinden, die Ressourcen aus Ihrem Programm heruntergeladen haben. Dies gibt Ihnen einen Überblick über Ihr Publikum und zeigt, wie weit Ihre Inhalte verbreitet sind.
+Eine Tabelle jeder Studienreihe im Programm und ihrer **Eindeutigen Downloads**. Die Zählung ist eindeutig: Eine Person, die mehrere Dateien aus einer Lektion herunterlädt, eine Lektion mehrfach herunterlädt oder mehrere Lektionen einer Reihe herunterlädt, zählt einmal. So sehen Sie, welche Reihen die meiste Resonanz finden.
 
 ### Geografische Verteilung
 
-Eine Kartenansicht, die zeigt, wo sich die herunterladenden Gemeinden befinden. Dies hilft Ihnen, die geografische Reichweite Ihres Lehrplans zu verstehen und Regionen zu identifizieren, in denen Ihre Inhalte beliebt sind.
+Eine **Karte der Downloads** mit einem Punkt für jeden Ort, von dem Downloads kamen. Bewegen Sie den Mauszeiger über einen Punkt, um Stadt, Bundesland, Land und die Gesamtzahl der Downloads von dort zu sehen. Ziehen und scrollen Sie, um die Karte zu verschieben und zu zoomen.
 
-### Zeitraumfilterung
+### Gemeindeliste
 
-Sie können alle Statistiken nach einem Zeitraum filtern, um sich auf einen bestimmten Zeitabschnitt zu konzentrieren. Dies ist nützlich, um Trends im Zeitverlauf zu erkennen oder die Wirkung einer neu veröffentlichten Studienreihe zu messen.
+Eine Tabelle der Gemeinden, die aus diesem Programm heruntergeladen haben, mit Stadt und Bundesland. Zum Herunterladen ist keine Anmeldung erforderlich; daher sind viele Downloads anonym. Diese Liste zeigt nur Gemeinden, deren Nutzer beim Herunterladen angemeldet waren.
 
-1. Setzen Sie das **Startdatum** und das **Enddatum** über die Datumsauswahl.
-2. Die Statistiken werden aktualisiert und zeigen nur die Aktivitäten innerhalb dieses Zeitraums an.
+### Datumsfilter
+
+Alle drei Ansichten beziehen sich auf den Zeitraum im Feld **Datumsfilter**, der am ersten und letzten Tag des aktuellen Monats beginnt.
+
+1. Ändern Sie **Startdatum** und **Enddatum**.
+2. Klicken Sie auf **Ergebnisse aktualisieren**. Tabelle, Karte und Gemeindeliste werden für den neuen Zeitraum aktualisiert.
 
 ## Statistiken effektiv nutzen
 
 Hier sind einige Möglichkeiten, Ihre Download-Daten gewinnbringend einzusetzen:
 
 - **Beliebte Inhalte identifizieren** -- Konzentrieren Sie Ihre Arbeit auf die Erstellung weiterer Materialien im Stil und zu den Themen, die die meisten Downloads erhalten.
-- **Neue Veröffentlichungen verfolgen** -- Filtern Sie nach der Veröffentlichung einer neuen Studienreihe nach Datum, um zu sehen, wie schnell sie angenommen wird.
+- **Neue Veröffentlichungen verfolgen** -- Stellen Sie nach der Veröffentlichung einer neuen Studienreihe den Zeitraum auf deren Veröffentlichungswoche, um zu sehen, wie schnell sie angenommen wird.
 - **Ihr Publikum verstehen** -- Nutzen Sie die Gemeindeliste und die Karte, um zu sehen, wer Ihre Inhalte nutzt, und erwägen Sie, diese Gemeinschaften zu kontaktieren.
-
-:::info
-Statistiken basieren auf einzigartigen Downloads. Wenn dieselbe Gemeinde eine Ressource mehrfach herunterlädt, wird sie nur einmal gezählt.
-:::
 
 ## Verwandte Artikel
 

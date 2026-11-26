@@ -21,12 +21,13 @@ Si votre église gère des salles et des ressources réservables, vous pouvez de
 
 ## Soumettre une demande {#submitting-a-request}
 
-1. Ouvrez la page **Moi** du portail des membres et appuyez sur **Demander un événement** dans la section **Demandes et inscriptions**.
-2. Renseignez les informations de base de l'événement : **Titre de l'événement**, une **Description** facultative, ainsi que les heures de **Début** et de **Fin**. Activez **Toute la journée** pour ne choisir que des dates.
-3. Choisissez les **Salles** et les **Ressources** dont vous avez besoin (vous pouvez en sélectionner plusieurs de chaque). Une fois un élément choisi, vous pouvez ajouter des minutes de **Installation (min avant)** et de **Rangement (min après)**, ou activer **Fenêtre de réservation personnalisée** et définir vous-même **Réserver à partir de** et **Réserver jusqu'à**.
-4. Faites attention aux avertissements de conflit — si votre horaire chevauche une réservation existante pour une salle ou une ressource, vous verrez le message *« Certaines sélections sont peut-être déjà réservées à cette heure. »* Vous pouvez modifier votre horaire ou choisir autre chose.
-5. Si l'événement a lieu plus d'une fois, activez **Répétitions** et définissez la récurrence.
-6. Appuyez sur **Envoyer la demande**. Le bouton reste grisé tant que vous n'avez pas saisi de titre pour l'événement. Appuyez sur **Annuler** pour quitter sans envoyer.
+1. Ouvrez la page **Moi** du portail des membres et appuyez sur **Demander un événement** dans la section **Demandes et inscriptions**. Le haut de la page explique comment votre église traite les demandes. Par défaut, il indique « Le personnel approuvera chaque salle et chaque élément. », mais votre église peut y afficher ses propres directives, délais de préavis ou conditions : lisez-les avant de commencer.
+2. Renseignez les informations de base de l'événement : **Titre de l'événement**, une **Description** facultative, ainsi que les heures de **Début** et de **Fin** (elles commencent demain, pour une heure). Activez **Toute la journée** pour ne choisir que des dates.
+3. Si l'événement a lieu hors du bâtiment de l'église, saisissez-le dans **Lieu (facultatif)**, par exemple « Parc de la ville, abri 3 ». Il apparaît sur la page de l'événement une fois celui-ci approuvé.
+4. Choisissez les **Salles** et les **Ressources** dont vous avez besoin (vous pouvez en sélectionner plusieurs de chaque). Les salles sont réparties par catégorie, avec leur capacité (« Seats 40 ») et une description ; les ressources indiquent combien sont disponibles. Une ressource dont votre église dispose en plusieurs exemplaires affiche une case **Quantité** pour en demander plusieurs. Une fois un élément choisi, vous pouvez ajouter des minutes d'**Installation (min avant)** et de **Rangement (min après)**, ou activer **Fenêtre de réservation personnalisée** et définir vous-même **Réserver à partir de** et **Réserver jusqu'à** (les champs d'installation et de rangement disparaissent alors).
+5. Faites attention aux avertissements de conflit — si votre horaire chevauche une réservation existante pour une salle ou une ressource, vous verrez le message *« Certaines sélections sont peut-être déjà réservées à cette heure. »* Vous pouvez modifier votre horaire ou choisir autre chose.
+6. Si l'événement a lieu plus d'une fois, activez **Répétitions** et définissez la récurrence (elle est hebdomadaire par défaut).
+7. Appuyez sur **Envoyer la demande**. Le bouton reste grisé tant que vous n'avez pas saisi de titre pour l'événement, et affiche **Envoi en cours…** pendant l'enregistrement ; en cas d'échec, vous verrez le message « Impossible d'envoyer votre demande. Veuillez réessayer. » Appuyez sur **Annuler** pour aller à **Mes demandes** sans envoyer.
 
 Après l'envoi, un récapitulatif **Demande envoyée** indique le statut de chaque salle et ressource demandée (appuyez sur **Mes demandes** pour accéder à votre liste) :
 
@@ -35,18 +36,18 @@ Après l'envoi, un récapitulatif **Demande envoyée** indique le statut de chaq
 
 ## Suivre vos demandes {#tracking-your-requests}
 
-Ouvrez **Mes demandes** depuis la page Moi. Les demandes sont réparties entre **À venir** et **Passées** selon la date de l'événement (appuyez sur **Toutes les passées** pour voir les anciennes). Chaque demande affiche le titre de l'événement et son heure de début, le statut de chaque salle et ressource demandée, ainsi qu'un badge de statut :
+Ouvrez **Mes demandes** depuis la page Moi (« Salles et équipement que vous avez demandés. »). Les demandes sont réparties entre **À venir** et **Passées** selon la date de l'événement (appuyez sur **Toutes les passées** pour voir les anciennes, et sur **Retour à Mes demandes** pour revenir). Chaque demande affiche le titre de l'événement et son heure de début, sa description, le statut de chaque salle et ressource demandée (par exemple « Fellowship Hall approuvée · Projecteur en attente »), ainsi qu'un badge de statut :
 
 - **En attente** -- En attente d'une décision
 - **Approuvée** -- Votre réservation est confirmée
-- **Refusée** -- La demande a été refusée
+- **Refusée** -- La demande a été refusée. Lorsque le personnel a donné un motif, il est affiché sur la carte : « Refusée : » suivi du motif pour l'événement, ou « Projecteur refusé : » suivi du motif pour une salle ou une ressource donnée.
 
 Tant qu'une demande est en attente, vous pouvez la retirer avec **Annuler la demande**. Une confirmation demande « Annuler cette demande ? Cette action est irréversible. » — appuyez sur **Annuler la demande** pour confirmer ou sur **Conserver** pour la laisser telle quelle.
 
 Vous pouvez aussi lancer une nouvelle demande avec le bouton **Demander un événement** en haut de Mes demandes.
 
 :::info
-Les demandes sont examinées par le personnel de l'église sur la [page des approbations](../../b1-admin/calendars/approvals.md) de B1 Admin. Il appartient à votre église de déterminer quelles salles et ressources nécessitent une approbation — voir [Salles et ressources](../../b1-admin/calendars/rooms-resources.md).
+Les demandes sont examinées par le personnel de l'église sur la [page des approbations](../../b1-admin/calendars/approvals.md) de B1 Admin. Il appartient à votre église de déterminer quelles salles et ressources nécessitent une approbation — voir [Salles et ressources](../../b1-admin/calendars/rooms-resources.md). Le personnel peut modifier les instructions en haut de la page Demander un événement. Voir [Rédiger vos propres instructions de demande](../../b1-admin/calendars/approvals.md#request-instructions).
 :::
 
 ## Articles connexes {#related-articles}

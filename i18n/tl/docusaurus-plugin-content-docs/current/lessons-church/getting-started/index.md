@@ -4,7 +4,7 @@ sidebar_label: "Pagsisimula"
 description: "Gumawa ng libreng Lessons.church account, ikonekta ang simbahan, mag-set up ng classrooms, at mag-iskedyul ng unang mga aralin. Walang subscription o trial."
 ---
 
-# Pagsisimula
+# Pagsisimula {#getting-started}
 
 <div class="article-intro">
 
@@ -12,7 +12,7 @@ Ang Lessons.church ay ganap na libre. Walang mga subscription, walang mga trial 
 
 </div>
 
-## Ano ang Kailangan Mo
+## Ano ang Kailangan Mo {#what-you-need}
 
 Upang magsimula sa Lessons.church, ikaw ay:
 
@@ -27,8 +27,9 @@ Kapag naka-set up na ang iyong mga silid-aralan at naka-iskedyul na ang mga aral
 Kung mayroon ka nang ChurchApps account mula sa B1.church, maaari kang mag-log in sa Lessons.church gamit ang parehong mga credential -- hindi na kailangang magparehistro muli.
 :::
 
-## Mga Susunod na Hakbang
+## Mga Susunod na Hakbang {#next-steps}
 
 - [Paglikha ng Account](./creating-account.md) -- Hakbang-hakbang na mga instruksiyon sa pagpaparehistro
 - [Pangkalahatang-tanaw ng Portal](./portal-overview.md) -- Alamin ang paraan mo sa dashboard ng simbahan
 - [Pag-set Up ng mga Silid-aralan](../classrooms/setting-up-classrooms.md) -- Gumawa ng iyong unang silid-aralan pagkatapos mag-orient
+- [Pag-browse ng Nilalaman](../browsing/index.md) -- Tuklasin ang library bago ka mag-log in

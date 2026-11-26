@@ -104,6 +104,16 @@ Speichern Sie jede Suche über benutzerdefinierte Felder als [Liste](../people/l
 
 Um die Werte eines Feldes für alle auf einmal zu sehen, fügen Sie es als Spalte auf der Seite **Personen** hinzu. Stellen Sie **Anzeigen als** auf **Tabelle** um, klicken Sie im Seitenkopf auf das Symbol **Spalten auswählen**, wechseln Sie zum Reiter **Benutzerdefiniert** und aktivieren Sie das Feld. Der Wert jeder Person erscheint dann in einer eigenen Spalte neben den eingebauten Spalten. Siehe [Benutzerdefinierte Felder als Spalten anzeigen](../people/searching-people.md#showing-custom-fields-as-columns).
 
+## Benutzerdefinierte Felder exportieren
+
+Die Schaltfläche **Exportieren** auf der Seite **Personen** enthält Ihre benutzerdefinierten Felder. Die Datei `people.csv` erhält für jedes Feld eine Spalte, nach den Standardspalten und mit dem Namen des Feldes als Überschrift. Daten werden als Kurzdatum geschrieben, Ja/Nein-Antworten als *Ja* oder *Nein* und Auswahlantworten als Bezeichnung der Option. Siehe [Exportieren von der Seite Personen](../people/exporting-data.md#exporting-from-the-people-page).
+
+## Ein benutzerdefiniertes Feld über einen Workflow setzen
+
+Ein [Workflow-Schritt](../serving/workflows.md) kann ein benutzerdefiniertes Feld für Sie ausfüllen. Fügen Sie dem Schritt die Aktion **Feld setzen** hinzu, wählen Sie unter **Benutzerdefinierte Felder** das Feld und legen Sie den Wert fest. Das Wertfeld passt sich dem Typ des Feldes an: Ein Ja/Nein-Feld bietet **Ja** und **Nein**, ein Auswahlfeld seine Optionen. Siehe [Ein Feld setzen](../serving/workflows.md#setting-a-field).
+
+Wenn Sie ein benutzerdefiniertes Feld löschen, das eine Aktion **Feld setzen** verwendet, setzt diese Aktion nichts mehr. Der Schritt-Editor markiert sie mit *Dieses benutzerdefinierte Feld existiert nicht mehr, daher wird nichts gesetzt. Wählen Sie ein anderes Feld.*
+
 ## Was beim Zusammenführen geschieht {#what-happens-on-merge}
 
 Wenn Sie [zwei Personendatensätze zusammenführen](../people/adding-people.md), werden die Werte benutzerdefinierter Felder automatisch übernommen. Die Person, die Sie behalten, behält ihre eigenen Werte; bei jedem Feld, für das nur die entfernte Person einen Wert hatte, wird dieser Wert übertragen, damit nichts verloren geht.

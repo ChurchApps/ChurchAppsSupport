@@ -69,4 +69,5 @@ API-et bruker ES-moduler (`"type": "module"` i `package.json`). Sørg for at imp
 - **[Tilkoblede apper (OAuth)](./connected-apps.md)** -- Flerleie OAuth-flyt for tredjepartsapper
 - **[Webhooks](./webhooks.md)** -- Send push-varsler om hendelser til eksterne systemer
 - **[MCP-server](./mcp.md)** -- Model Context Protocol-endepunkt som eksponerer API-et for KI-assistenter
+- **[Egendefinerte personfelt](./custom-fields.md)** -- Feltdefinisjoner, hver persons verdier, og filtrering av personer og lister etter dem
 - **[Endepunktreferanse](./endpoints/index.md)** -- Fullstendig REST API-dokumentasjon for alle moduler

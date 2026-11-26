@@ -31,15 +31,17 @@ Slik kobler du til en leverandør:
 1. Gå til **Leverandører**.
 2. Finn leverandøren under **Tilgjengelig** og klikk på **Koble til**.
 3. Logg inn på kontoen din hos leverandøren:
-   - Noen leverandører, for eksempel Dropbox, Google Drive og OneDrive, åpner et innloggingsvindu. Hvis ingenting vises, tillat popup-vinduer for admin.freeplay.church.
-   - Andre leverandører viser en lenke og en kode. Besøk lenken, skriv inn koden og godkjenn tilgangen. Dialogen oppdaterer seg selv når du er ferdig.
-4. Når du ser **Konto koblet til**, flytter leverandøren seg til **Tilkoblet**.
+   - **Dropbox**, **Google Drive**, **OneDrive** og **GO! Curriculum** åpner et innloggingsvindu. Raden sier det, for eksempel **Sign in with Google · opens a popup**. Hvis ingenting vises, tillat popup-vinduer for admin.freeplay.church. Å lukke popup-vinduet avbryter innloggingen.
+   - **SignPresenter** og **B1.Church** viser en lenke og en kode. Besøk lenken, skriv inn koden (det finnes en kopieringsknapp ved siden av) og godkjenn tilgangen. Dialogen sier **Waiting for you to authorize...** og oppdaterer seg selv når du er ferdig.
+4. Når du ser **Account linked successfully!**, flytter leverandøren seg til **Connected**.
 
-Tilkoblede leverandører har tre handlinger:
+Tilkoblede leverandører har opptil tre handlinger:
 
-- **Bla gjennom**: Se gjennom leverandørens mapper
-- **Forny**: Fornye leverandørens innlogging
-- **Koble fra**: Koble fra kontoen
+- **Browse**: Se gjennom leverandørens mapper i en dialog, samme visning som når du legger til elementer i en spilleliste
+- **Refresh**: Forny leverandørens innlogging. Vises bare for koblede kontoer
+- **Unlink**: Koble fra kontoen med en gang, uten bekreftelse. Spillelister som bruker filene, forblir som de er, men skjermene kan ikke hente disse filene før du kobler til igjen
+
+Offentlige leverandører har bare **Browse**, siden det ikke finnes noe å logge inn på.
 
 :::info
 Leverandørtilkoblinger i FreePlay Admin tilhører hele menigheten, ikke én person eller én TV. Planlagte skjermer henter filene sine via disse tilkoblingene, så du trenger ikke logge inn hos hver leverandør på hver TV.
@@ -49,11 +51,11 @@ Leverandørtilkoblinger i FreePlay Admin tilhører hele menigheten, ikke én per
 
 ## Siden Spillelister
 
-Siden **Spillelister** viser hver spilleliste med antall elementer, total varighet, hvor den brukes (**Standardløkke** for en gruppe, eller antall planer) og når den sist ble oppdatert. Hver rad har disse handlingene:
+Siden **Spillelister** viser hver spilleliste i en tabell med **Name**, antall **Items**, total **Duration**, **Used by** (**Default loop · Lobby** for en gruppe, **2 schedules**, eller **Not scheduled**) og når den sist ble **Updated**. Bruk **Search playlists** for å filtrere listen. Hver rad har disse handlingene:
 
-- **Presenter**: Spill av spillelisten på full skjerm i nettleseren
-- **Rediger**: Åpne spillelisteredigereren
-- **Dupliser**: Lag en kopi med navnet "(kopi)"
+- **Present**: Spill av spillelisten på full skjerm i nettleseren. Vises bare når spillelisten har elementer
+- **Edit**: Åpne spillelisteredigereren. Å klikke på navnet gjør det samme
+- **Duplicate**: Lag en kopi med navnet "(copy)" og åpne den
 
 ## Opprette en spilleliste
 
@@ -65,11 +67,11 @@ Siden **Spillelister** viser hver spilleliste med antall elementer, total varigh
 
 Spillelisteredigereren viser spillelistens **Elementer** til venstre og **Legg til fra leverandør** til høyre.
 
-1. Velg en leverandørfane til høyre. Hvis du vil legge til en annen kilde, klikker du på **Koble til en annen**, som åpner siden **Leverandører**.
-2. Klikk på mapper for å gå inn i dem. Bruk brødsmulesporet for å gå tilbake opp.
-3. Klikk på en fil for å legge den til på slutten av spillelisten. Filer som allerede er i spillelisten, er merket som valgt.
-4. For å legge til alt i den gjeldende mappen på én gang, klikker du på **Legg til alle**. Knappen viser hvor mange filer som ikke er i spillelisten ennå.
-5. Klikk på **Lagre** øverst i redigereren.
+1. Velg en leverandørfane til høyre. Bare tilkoblede leverandører vises. Hvis du vil legge til en annen kilde, klikker du på **Koble til en annen**, som åpner siden **Leverandører**.
+2. Klikk på mapper for å gå inn i dem. Bruk brødsmulesporet for å gå tilbake opp. En mappe uten innhold sier **Nothing in this folder.**
+3. Klikk på en fil for å legge den til på slutten av spillelisten. Hvert filkort sier **Image**, **Video** eller **Audio**, med lengden når leverandøren oppgir den. Filer som allerede er i spillelisten, er merket med en hake.
+4. For å legge til alt i den gjeldende mappen på én gang, klikker du på **Legg til alle**. Knappen viser hvor mange filer som ikke er i spillelisten ennå, for eksempel **Add all (6)**.
+5. Klikk på **Lagre** øverst i redigereren. Sammendraget der lyder **Items · 8 · 2:30**.
 
 :::warning
 Endringer lagres ikke før du klikker på **Lagre**. Klikk på **Avbryt** for å gå ut uten å lagre.
@@ -80,24 +82,24 @@ Endringer lagres ikke før du klikker på **Lagre**. Klikk på **Avbryt** for å
 I listen **Elementer** til venstre:
 
 - **Endre rekkefølge**: Dra et element etter håndtaket til venstre
-- **Bildetid**: Bilder vises i 10 sekunder som standard. Endre antall sekunder ved siden av et bilde
-- **Videoer**: Videoer viser **Spiller til slutt** og kjører hele lengden
+- **Bildetid**: Bilder vises i 10 sekunder som standard. Endre antall sekunder ved siden av et bilde (1 sekund er minimum)
+- **Videoer**: Videoer viser **Plays to end** og kjører hele lengden, med lengden etter det når leverandøren oppgir den
 - **Fjern**: Ta et element ut av spillelisten
 
-Sammendraget øverst viser antall elementer og spillelistens totale lengde.
+Hvert element viser miniatyrbildet, tittelen og hvor det kom fra, for eksempel **Dropbox · Lobby / welcome.jpg**. Sammendraget øverst viser antall elementer og spillelistens totale lengde, der hver videos oppgitte lengde telles med der den finnes.
 
 ## Gi nytt navn, duplisere og slette
 
-Panelet til venstre i redigereren viser hvor spillelisten brukes. Det har også disse handlingene:
+Panelet til venstre i redigereren viser en stabel med de tre første miniatyrbildene, antall elementer og total lengde, og hvor spillelisten brukes: en **Default loop · Lobby**-pille for hver gruppe som går i løkke på den, og **Used by 2 schedules** eller **Not on a schedule yet**, pluss når den sist ble lagret. Det har også disse handlingene:
 
-- **Presenter**: Spill av spillelisten i nettleseren
-- **Gi nytt navn**: Endre navnet på spillelisten
-- **Dupliser**: Lag en kopi som du kan redigere separat
-- **Slett**: Fjern spillelisten. Planer som spiller den, går tilbake til gruppens standardløkke
+- **Present**: Spill av spillelisten i nettleseren. Slått av mens spillelisten er tom
+- **Rename**: Endre navnet på spillelisten. Det nye navnet lagres med en gang
+- **Duplicate**: Lag en kopi som du kan redigere separat
+- **Delete**: Fjern spillelisten etter at du har bekreftet. Planer som spiller den, går tilbake til gruppens standardløkke
 
 ## Presentere en spilleliste i nettleseren
 
-Klikk på **Presenter** for å spille av spillelisten på full skjerm i nettleseren. Dette er nyttig for å forhåndsvise en spilleliste, eller for å kjøre den fra en bærbar datamaskin koblet til en projektor. Flytt musepekeren for å vise kontrollinjen, og bruk deretter disse tastene:
+Klikk på **Present** for å spille av spillelisten på full skjerm i nettleseren. Dette er nyttig for å forhåndsvise en spilleliste, eller for å kjøre den fra en bærbar datamaskin koblet til en projektor. Spillelisten går i løkke. Flytt musepekeren for å vise kontrollinjen, som for eksempel sier **Welcome loop · 2 of 8 — Welcome.jpg** med **Next:** og en fremdriftslinje, og skjuler seg igjen etter noen sekunder. Bruk disse tastene:
 
 | Tast | Handling |
 |---|---|

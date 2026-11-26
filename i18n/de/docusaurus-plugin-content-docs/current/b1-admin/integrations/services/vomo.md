@@ -26,7 +26,7 @@ Die Zapier-App von VOMO bietet vier sofortige Auslöser und vier Aktionen. Die R
 
 | Richtung | Auslöser | Aktion |
 |---|---|---|
-| VOMO → B1 | VOMO-Mitgliedschaft (erstellt) | B1: Person suchen → Person erstellen (falls neu) |
+| VOMO → B1 | VOMO-Mitgliedschaft (erstellt) | B1: Person suchen oder erstellen |
 | VOMO → B1 | VOMO-Kiosk-Check-in | B1: Gruppenmitglied zur Gruppe „Derzeit im Dienst“ hinzufügen oder als Anwesenheit erfassen |
 | B1 → VOMO | B1 `person.created` | VOMO: Organisator suchen (anhand der E-Mail-Adresse); sonst eigener Schritt |
 | Beides | VOMO-Teilnahme (Anmeldungen) | B1: Gruppenmitglied zur projektbezogenen Gruppe hinzufügen |
@@ -47,10 +47,10 @@ Die Aktionen von VOMO beschränken sich auf **Projektentwürfe** und das **Suche
 ### 2. Den Zap zur Synchronisation der Mitgliedschaft erstellen {#2-build-the-membership-sync-zap}
 
 1. **Auslöser** – VOMO: Mitgliedschaft (Ereignis = `created`).
-2. **Aktion** – B1.church: Person suchen, abgeglichen über die E-Mail-Adresse.
+2. **Aktion** – B1.church: Person suchen oder erstellen, abgeglichen über die E-Mail-Adresse (ordnen Sie Vorname, Nachname und E-Mail für neue Ehrenamtliche zu).
 3. **Aktion** – B1.church: Gruppenmitglied hinzufügen und die Person aus Schritt 2 der passenden Ehrenamtsgruppe zuordnen.
 
-   Die Funktion *Person suchen* von B1 bricht den Zap mit dem Fehler „No person found“ ab, wenn niemand passt. Für Ehrenamtliche, die noch nicht in B1 sind, aktivieren Sie die Fehlerbehandlung von Zapier für den Schritt Person suchen und führen Sie im Fehlerpfad B1.church: Person erstellen und danach Gruppenmitglied hinzufügen aus.
+   *Person suchen oder erstellen* gleicht die vollständige E-Mail-Adresse ab und legt die Ehrenamtlichen in B1 an, wenn niemand sie hat. Ehrenamtliche, die noch nicht in B1 sind, benötigen daher keinen gesonderten Schritt.
 4. Einschalten. Neue Ehrenamtliche von VOMO erscheinen nun in B1 mit der richtigen Gruppenzugehörigkeit.
 
 ### 3. (Optional) Den Zap für Kiosk-Check-ins erstellen {#3-optional-build-the-kiosk-check-in-zap}
@@ -58,8 +58,8 @@ Die Aktionen von VOMO beschränken sich auf **Projektentwürfe** und das **Suche
 1. **Auslöser** – VOMO: Kiosk
 2. **Aktion** – B1.church: Person suchen (anhand der E-Mail-Adresse)
 3. **Aktion** – je nach Bedarf:
-   - *Wenn Sie es als Anwesenheit behandeln* – Webhooks by Zapier POST an den Endpunkt `/attendance/visits` der B1-API (die Zapier-App von B1 hat noch keine eigene Aktion *Anwesenheit erfassen*). Der B1-[API-Schlüssel](/docs/developer/api/api-keys) wird im Header `Authorization: Bearer cak_…` übergeben.
-   - *Wenn Sie es als Gruppenmitgliedschaft behandeln* – B1.church: Gruppenmitglied hinzufügen mit der Gruppe „Derzeit im Dienst (heute)“. Ein zweiter Zap später am Tag entfernt sie über eine geplante Bereinigung wieder.
+   - *Wenn Sie es als Anwesenheit behandeln* – Webhooks by Zapier POST an den Endpunkt `/attendance/visits` der B1-API (die Zapier-App von B1 hat keine Aktion *Anwesenheit erfassen*). Der B1-[API-Schlüssel](/docs/developer/api/api-keys) wird im Header `Authorization: Bearer cak_…` übergeben.
+   - *Wenn Sie es als Gruppenmitgliedschaft behandeln* – B1.church: Gruppenmitglied hinzufügen mit der Gruppe „Derzeit im Dienst (heute)“. Ein zweiter Zap später am Tag entfernt sie mit B1.church: Gruppenmitglied entfernen.
 
 ## Häufige Rezepte {#common-recipes}
 
@@ -69,7 +69,7 @@ Die Aktionen von VOMO beschränken sich auf **Projektentwürfe** und das **Suche
 - **Aktion** – Filter von Zapier auf die Projekt-ID, danach
 - **Aktion** – B1.church: Gruppenmitglied zu einer B1-Gruppe hinzufügen, deren Name dem VOMO-Projekt entspricht.
 
-Wenn das VOMO-Projekt endet, leeren Sie die B1-Gruppe manuell (oder kombinieren Sie dies mit einem Auslöser *Teilnahme gelöscht*, der die Personen entfernt).
+Wenn das VOMO-Projekt endet, leeren Sie die B1-Gruppe manuell (oder kombinieren Sie dies mit einem Auslöser *Teilnahme gelöscht* und B1.church: Gruppenmitglied entfernen).
 
 ### Eine Dank-SMS für die Anmeldung senden {#send-a-thanks-for-signing-up-text-via-sms}
 

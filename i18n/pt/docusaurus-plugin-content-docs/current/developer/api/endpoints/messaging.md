@@ -290,7 +290,8 @@ Gerencia os provedores de SMS, o envio de mensagens de texto para grupos e o aco
 | GET | `/sent` | JWT | — | Carrega todos os registros de mensagens de texto enviadas pela igreja |
 | GET | `/sent/:id/details` | JWT | — | Carrega um texto enviado com os registros de entrega por destinatário |
 | POST | `/providers` | JWT | — | Salva os provedores de texto (em lote). Criptografa as credenciais de API |
-| POST | `/send` | JWT | — | Envia um SMS para todos os membros elegíveis de um grupo. Corpo: `{ groupId, message }`. Os campos de mesclagem (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) são resolvidos para cada destinatário |
+| POST | `/preview` | JWT | `texting.send` | Visualiza os destinatários de uma lista de pessoas. Corpo: `{ personIds }`. Retorna `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. Alimenta a ação em massa **Texto** da página Pessoas |
+| POST | `/send` | JWT | `texting.send` | Envia um SMS para todos os membros elegíveis de um grupo, ou para uma lista de pessoas. Corpo: `{ groupId, message }` ou `{ personIds, message }`. Pessoas sem celular cadastrado ou que optaram por não receber são ignoradas. Os campos de mesclagem (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) são resolvidos para cada destinatário |
 | POST | `/sendPerson` | JWT | — | Envia um SMS para uma única pessoa. Corpo: `{ personId, phoneNumber, message }`. Os campos de mesclagem são resolvidos, e o texto resolvido é o que fica registrado |
 | DELETE | `/providers/:id` | JWT | — | Exclui um provedor de texto |
 
@@ -331,7 +332,8 @@ Gerencia modelos de e-mail reutilizáveis e o envio de e-mails com modelo para g
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Pede ao suporte a aprovação da igreja para e-mails de grupo (no máximo uma vez por igreja por semana) |
 | GET | `/preview/:groupId` | JWT | — | Prévia da entrega de e-mail para um grupo (contagem de destinatários elegíveis, membros sem e-mail) |
 | POST | `/` | JWT | — | Cria ou atualiza modelos de e-mail (em lote) |
-| POST | `/send` | JWT | — | Envia um e-mail com modelo para todos os membros de um grupo. Corpo: `{ groupId, subject, htmlContent }` |
+| POST | `/preview` | JWT | `groupMembers.edit` | Visualiza a entrega de e-mails para uma lista de pessoas. Corpo: `{ personIds }`. Retorna `{ totalMembers, eligibleCount, noEmailCount }`. Alimenta a ação em massa **E-mail** da página Pessoas |
+| POST | `/send` | JWT | `groupMembers.edit` | Envia um e-mail com modelo para todos os membros de um grupo ou para uma lista de pessoas. Corpo: `{ groupId, subject, htmlContent, sendCopy? }` ou `{ personIds, subject, htmlContent, sendCopy? }`. Com `sendCopy: true` e pelo menos um envio bem-sucedido, o remetente também recebe uma cópia (campos de mesclagem preenchidos com os dados do remetente, contados no limite diário da igreja); a resposta então inclui `copySent` |
 | DELETE | `/:id` | JWT | — | Exclui um modelo de e-mail |
 
 ### Exemplo: enviar e-mail para um grupo {#example-send-email-to-group}

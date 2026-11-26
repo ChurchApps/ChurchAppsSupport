@@ -28,7 +28,7 @@ Le **Liste salvate** ti permettono di memorizzare una query di ricerca con un no
 5. Facoltativamente, inserisci una **Categoria** per raggruppare liste correlate (ad esempio "Evangelizzazione" o "Membership").
 6. Sotto **Chi può vedere questa lista**, scegli **Tutto lo staff** oppure **Solo io**.
 7. Sotto **Corrispondenza**, scegli **Tutti i filtri** (le persone devono corrispondere a ogni filtro) oppure **Qualsiasi filtro** (le persone che corrispondono ad almeno un filtro).
-8. Sotto **Includi nucleo familiare**, scegli **Solo le corrispondenze**, **Figli delle corrispondenze** (aggiunge anche i figli del nucleo familiare di ogni persona corrispondente) oppure **Intero nucleo familiare** (aggiunge tutti i membri del nucleo familiare di ogni persona corrispondente).
+8. Sotto **Includi nucleo familiare**, scegli **Solo le corrispondenze**, **Figli delle corrispondenze** (aggiunge anche i figli del nucleo familiare di ogni persona corrispondente) oppure **Intero nucleo familiare** (aggiunge tutti i membri del nucleo familiare di ogni persona corrispondente), oppure **Adulti delle corrispondenze** (sostituisce ogni corrispondenza con il Capofamiglia e il coniuge del suo nucleo familiare, utile per raggiungere i genitori di un elenco di bambini).
 9. Facoltativamente, seleziona **Aggiorna ogni notte** (vedi [Aggiornamento notturno](#nightly-refresh) più sotto). Quando è selezionato, puoi anche selezionare **Inviami un'email quando cambia la membership**.
 10. Clicca su **Salva**.
 
@@ -55,18 +55,31 @@ Lo staff con il permesso di gestione può rinominare o eliminare qualsiasi lista
 - Clicca sull'icona **Impostazioni lista** (ingranaggio) per rinominarla o cambiarne la categoria e la condivisione. Le liste salvate con queste opzioni possono modificare qui anche **Includi nucleo familiare**, **Aggiorna ogni notte** e **Inviami un'email quando cambia la membership**. L'impostazione **Corrispondenza** non può essere modificata dopo il salvataggio della lista.
 - Clicca sull'icona **Elimina** (cestino) per eliminarla (ti verrà chiesta una conferma).
 
+### Duplicare una lista
+
+Per creare una nuova lista a partire da una esistente, caricala, fai clic sull'icona **Impostazioni lista** (ingranaggio) e fai clic su **Duplica**. B1 salva una copia chiamata "*Nome lista* (copia)" con gli stessi filtri e le stesse opzioni, e la apre. Usa l'icona ingranaggio sulla copia per rinominarla.
+
 ## Aggiornamento notturno {#nightly-refresh}
 
-Caricare una lista esegue sempre di nuovo la sua ricerca, indipendentemente dal fatto che **Aggiorna ogni notte** sia selezionato. **Aggiorna ogni notte** fa in modo che B1 riesegua la lista ogni notte e tenga traccia di chi vi è entrato o ne è uscito. Se hai selezionato **Inviami un'email quando cambia la membership**, dopo un aggiornamento notturno che ha aggiunto o rimosso qualcuno B1 ti invia un'email (a te, che hai salvato la lista) con il numero di persone aggiunte e rimosse. L'aggiornamento notturno invia anche le variazioni dei membri della lista alle tue [integrazioni](../integrations/index.md), come le etichette di Mailchimp.
+Caricare una lista esegue sempre di nuovo la sua ricerca, indipendentemente dal fatto che **Aggiorna ogni notte** sia selezionato. **Aggiorna ogni notte** fa in modo che B1 riesegua la lista ogni notte e tenga traccia di chi vi è entrato o ne è uscito. Se hai selezionato **Inviami un'email quando cambia la membership**, dopo un aggiornamento notturno che ha aggiunto o rimosso qualcuno B1 ti invia un'email (a te, che hai salvato la lista). L'email riporta i nomi delle persone aggiunte e rimosse (fino a 100 per ciascun tipo, poi un conteggio delle restanti). L'aggiornamento notturno invia anche le variazioni dei membri della lista alle tue [integrazioni](../integrations/index.md), come le etichette di Mailchimp.
 
 ## Casi d'uso {#use-cases}
 
 | Scenario | Come creare la lista |
 |---|---|
-| Tutti i visitatori | Ricerca avanzata: Stato di membership = Visitatore |
+| Tutti i visitatori | Ricerca avanzata: Stato di membership **è uno dei seguenti** Visitatore |
+| Tutti tranne i visitatori | Ricerca avanzata: Stato di membership **non è nessuno dei seguenti** Visitatore |
+| Compleanni di questo mese | Ricerca avanzata: Mese di nascita = **Questo mese** (la lista segue il calendario) |
+| Genitori dei bambini di una classe | Ricerca avanzata: Membro del gruppo = [la classe], poi Includi nucleo familiare = **Adulti delle corrispondenze** |
+| Tutti nei tuoi gruppi di casa | Ricerca avanzata: Categoria gruppo = [la categoria dei tuoi gruppi di casa] |
+| Frequentatori che non hanno donato quest'anno | Ricerca avanzata: Stato di membership, più Donazioni del membro **non ha donato (in generale)** dal 1° gennaio a oggi |
 | Membri di una sede specifica | Ricerca avanzata: Sede = [la tua sede] |
 | Volontari con verifica dei precedenti scaduta | Ricerca avanzata: [Campo personalizzato](../settings/custom-fields.md) "Verifica precedenti scade" è prima di oggi |
 | Risultati di una domanda posta all'AI | Fai una domanda in Ricerca AI, poi salva |
+
+:::info
+Un filtro **Categoria gruppo** viene salvato come i gruppi che erano in quella categoria al momento del salvataggio della lista. Le liste che usano **Qualsiasi filtro**, un'opzione di **Includi nucleo familiare** diversa da **Solo le corrispondenze**, oppure **Aggiorna ogni notte** non includono i gruppi aggiunti alla categoria in seguito. Per includere i nuovi gruppi, esegui di nuovo la ricerca e salvala come nuova lista.
+:::
 
 ## Articoli correlati {#related-articles}
 

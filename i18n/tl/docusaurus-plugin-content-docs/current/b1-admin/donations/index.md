@@ -37,15 +37,38 @@ Gumagawa ang pahinang **[Giving Statements](giving-statements.md)** ng taunang g
 
 ### Failed Gifts {#failed-gifts}
 
-Inililista ng **Failed Gifts** ang mga paulit-ulit na online na handog na hindi nakolekta ng payment gateway, kasama ang donor, halaga, petsa, at mensahe ng gateway, at may button na **Retry**. Tingnan ang [Failed Recurring Gifts](online-giving-setup.md#failed-recurring-gifts).
+Inililista ng **[Failed Gifts](failed-gifts.md)** ang mga paulit-ulit na online na handog na hindi nakolekta ng payment gateway, kasama ang donor, halaga, petsa, at mensahe ng gateway, at may button na **Retry**. Pinapaalalahanan ng B1 sa pamamagitan ng email ang donor habang hindi pa bayad ang handog.
 
 ### Stripe Import {#stripe-import}
 
 Kung tumatanggap ka ng online na donasyon sa pamamagitan ng Stripe, hinahayaan ka ng **[Stripe Import](stripe-import.md)** tool na ilipat ang mga transaksyong iyon sa B1 Admin para nasa iisang sistema ang lahat.
 
+## Giving sa Record ng Tao {#giving-on-a-persons-record}
+
+Sa labas ng seksyong Donations, bawat record ng tao sa **People** ay may card na **Donations** na may giving ngayong taon, at sa likod nito ay buong giving view: bawat handog na nasa talaan, isang printable na **Statement** para sa anumang taon, isang **CSV** export, at mga kasangkapan para magbigay sa ngalan ng donor at mamahala ng kanyang mga paulit-ulit na handog at naka-save na payment method. Tingnan ang [Giving on a Person's Record](person-giving.md).
+
 ## Online Giving {#online-giving}
 
-Nakakonekta ang B1 Admin sa **Stripe**, **Kingdom Funding** at **Paystack** para sa pagtanggap ng online na donasyon. Kapag na-configure na, maaaring magbigay ang mga miyembro sa pamamagitan ng iyong B1.church site at awtomatikong lalabas sa iyong mga talaan ang mga donasyong iyon. Tingnan ang [Online Giving Setup](online-giving-setup.md) para makapagsimula.
+Nakakonekta ang B1 Admin sa **Stripe**, **Kingdom Funding** at **Paystack** para sa pagtanggap ng online na donasyon. Kapag na-configure na, maaaring magbigay ang mga miyembro sa pamamagitan ng iyong B1.church site at awtomatikong lalabas sa iyong mga talaan ang mga donasyong iyon. Tingnan ang [Online Giving Setup](online-giving-setup.md) para makapagsimula, at ang [Giving Settings Reference](giving-settings.md) para sa ginagawa ng bawat field sa ilalim ng **Settings > Giving**.
+
+## Sino ang Maaaring Makakita ng Ano {#who-can-see-what}
+
+Kinokontrol ng mga permission na **Donations** sa [Roles & Permissions](../settings/roles-permissions.md) ang pag-access sa seksyong Donations:
+
+| Pahina o aksyon | Permission na kailangan |
+|----------------|-------------------|
+| Dashboard na **Summary**, listahan ng **Funds**, **Campaigns**, **Giving Statements** | **View Donation Summaries** |
+| Tanawin ng **Lapsed Givers**, ang mga handog sa pahina ng Giving Statements | **View Donations** |
+| Listahan ng **Batches** | **View Donation Summaries** o **Enter Donations** |
+| Buksan ang batch, ang detalye ng fund, ang **Giving Link** ng fund, mag-print ng resibo | **View Donations** |
+| Magdagdag ng batch at maglagay ng handog sa mga bukas na batch | **Enter Donations** (o **Edit Donations**) |
+| Isara o buksan muli ang batch, burahin ang batch, i-edit ang mga fund at campaign, magdagdag ng pledge, mag-refund, **Log a gift**, magbigay sa ngalan ng donor | **Edit Donations** |
+| Pahina ng **Failed Gifts** | **View Donations**; kailangan ng **Edit Donations** ang **Retry** |
+| **Stripe Import** | **Edit Donations**, at dapat Stripe ang provider ng simbahan |
+| Giving sa record ng tao | **View Donations**; kailangan ng **Edit Donations** ang **Log a gift** |
+| **Settings > Giving** at **Giving privacy** | **Edit Settings** |
+
+Ang may **Enter Donations** pero walang **View Donation Summaries** ay makikita lamang ang **Batches** sa ilalim ng **Donations** sa menu.
 
 :::tip
 Kung bago ka pa lang sa donasyon sa B1 Admin, magsimula sa [pag-set up ng iyong mga fund](funds.md), pagkatapos [gumawa ng unang batch](batches.md) at [magtala ng mga donasyon](recording-donations.md) dito.
@@ -54,9 +77,14 @@ Kung bago ka pa lang sa donasyon sa B1 Admin, magsimula sa [pag-set up ng iyong 
 ## Mga Susunod na Hakbang {#next-steps}
 
 - [Recording Donations](recording-donations.md) -- maglagay ng mga donasyon sa batch
+- [Giving on a Person's Record](person-giving.md) -- ang history, statement, paulit-ulit na handog at payment method ng isang donor
 - [Donation Batches](batches.md) -- ayusin ang mga donasyon sa mga grupo
 - [Managing Funds](funds.md) -- mag-set up at mamahala ng mga kategorya ng giving
+- [Campaigns & Pledges](campaigns.md) -- subaybayan ang fundraising goal at mga pledge ng mga miyembro
 - [Giving Statements](giving-statements.md) -- gumawa ng tax statement para sa mga donor
 - [Online Giving Setup](online-giving-setup.md) -- ikonekta ang Stripe, Kingdom Funding o Paystack
+- [Giving Settings Reference](giving-settings.md) -- bawat field sa ilalim ng Settings > Giving
+- [Failed Recurring Gifts](failed-gifts.md) -- subukang muli ang mga declined na paulit-ulit na singil at habulin ang mga donor
+- [Multi-Currency Support](multi-currency.md) -- mga handog at kabuuan sa higit sa isang currency
 - [Stripe Import](stripe-import.md) -- mag-import ng mga online na transaksyon
 - [Donation Reports](donation-reports.md) -- tingnan at i-filter ang mga buod ng donasyon

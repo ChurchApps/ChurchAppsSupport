@@ -68,10 +68,11 @@ Nicht jede Information muss gleichzeitig sichtbar sein. Sie können wählen, wel
    - **Adresse**, **Ort**, **Bundesland** und **PLZ**
    - **Haupt-E-Mail** und **Haupt-Telefon** (die Mobilnummer oder, falls keine Mobilnummer vorhanden ist, die Festnetz- oder Geschäftsnummer)
    - **Geburtsdatum**, **Geburtstag (ohne Jahr)** und **Alter**
-   - **Geschlecht**, **Mitgliedschaftsstatus**, **Standort**, **Familienstand** und **Hochzeitstag**
+   - **Geschlecht**, **Klassenstufe**, **Schule**, **Mitgliedschaftsstatus**, **Spendernummer**, **Standort**, **Familienstand** und **Hochzeitstag**
    - **Hinweise für das Namensschild**
    - **Hinzugefügt am** -- wann der Datensatz der Person angelegt wurde
    - **Löschoption** -- fügt jeder Zeile ein Löschsymbol hinzu (nur verfügbar, wenn Sie Personen bearbeiten dürfen)
+**Spendernummer** ist standardmäßig nicht angehakt. Aktivieren Sie sie, wenn Ihre Gemeinde ihre Gebenden nummeriert, und klicken Sie auf ihre Überschrift, um danach zu sortieren.
 3. Die Tabelle aktualisiert sich sofort entsprechend Ihrer Auswahl. Klicken Sie auf **Fertig** (oder **Schließen**), um den Dialog **Spalten auswählen** zu schließen. B1 merkt sich Ihre Spalten auf diesem Gerät.
 
 ### Eigene Felder als Spalten anzeigen {#showing-custom-fields-as-columns}
@@ -95,13 +96,44 @@ Für anspruchsvollere Abfragen -- etwa um alle zu finden, die in den letzten dre
 
 ## Erweiterte Suche {#advanced-search}
 
-Mit der erweiterten Suche erstellen Sie präzise Filter, indem Sie Bedingungen kombinieren. Öffnen Sie sie, indem Sie auf der Seite Personen unter dem Suchfeld auf **Erweitert** klicken. Klappen Sie dann eine Kategorie auf und markieren Sie die Felder, nach denen Sie filtern möchten (Sie können auf den Namen des Feldes oder auf sein Kästchen klicken), und wählen Sie für jedes Feld einen Operator und einen Wert. Zu den Kategorien gehören **Namen**, **Demografie**, **Kontaktdaten**, **Mitgliedschaft & Gruppen** (Mitgliedschaftsstatus, Standort, Hinzugefügt am und Gruppenmitgliedschaft), **Aktivität** (Spenden und Anwesenheit) und **Eigene Felder**.
+Mit der erweiterten Suche erstellen Sie präzise Filter, indem Sie Bedingungen kombinieren. Öffnen Sie sie, indem Sie auf der Seite Personen unter dem Suchfeld auf **Erweitert** klicken. Klappen Sie dann eine Kategorie auf und markieren Sie die Felder, nach denen Sie filtern möchten (Sie können auf den Namen des Feldes oder auf sein Kästchen klicken), und wählen Sie für jedes Feld einen Operator und einen Wert. Zu den Kategorien gehören **Namen**, **Demografie** (einschließlich **Klassenstufe** und **Schule**), **Kontaktdaten**, **Mitgliedschaft & Gruppen** (Mitgliedschaftsstatus, Standort, Hinzugefügt am, Gruppenmitgliedschaft und Gruppenkategorie), **Aktivität** (Spenden und Anwesenheit) und **Eigene Felder**.
 
 Es gibt keine Suchschaltfläche: Die Ergebnisse aktualisieren sich etwa eine halbe Sekunde nach jeder Filteränderung automatisch, und Personen müssen jeden angehakten Filter erfüllen. Die aktivierten Filter erscheinen als Chips über den Kategorien -- klicken Sie auf das **x** eines Chips, um diesen Filter zu entfernen, oder auf **Alle löschen**, um alle zu entfernen. Klicken Sie erneut auf **Erweitert**, um das Panel wieder auszublenden.
 
+**Mitgliedschaftsstatus** lässt Sie mehrere Status gleichzeitig auswählen. Wählen Sie **ist eines von**, um Personen mit einem der angehakten Status zu finden (zum Beispiel Mitglieder und regelmäßige Besucher zusammen), oder **ist keines von**, um alle außer diesen Status zu finden (zum Beispiel alle, die kein Besucher sind). **Klassenstufe** funktioniert genauso, mit **ist eines von** / **ist keines von** und einer Liste von Klassenstufen; **Schule** ist ein Textfilter.
+
+**Gruppenkategorie** (unter **Mitgliedschaft & Gruppen**, direkt nach **Gruppenmitglied**) findet alle, die in einer Gruppe einer Kategorie sind. Wählen Sie eine Kategorie, etwa Hauskreise, mit **ist Mitglied von**, oder verwenden Sie **ist kein Mitglied von**, um Personen zu finden, die in keiner dieser Gruppen sind. Sie erscheint nur, wenn Sie Gruppenmitglieder sehen dürfen und die Gruppen Ihrer Gemeinde Kategorien haben. Dienstteams werden nicht als Kategorien aufgeführt.
+
+**Geburtsmonat** und **Hochzeitsmonat** enthalten die Option **Dieser Monat**. Eine [gespeicherte Liste](./lists.md), die sie verwendet, folgt immer dem Kalender, sodass eine Liste „Geburtstage diesen Monat“ die Dezember-Geburtstage im Dezember anzeigt, ohne bearbeitet zu werden.
+
 Um neue Personen zu finden, öffnen Sie **Mitgliedschaft & Gruppen** und markieren Sie **Hinzugefügt am**. Es beginnt mit **in den letzten N Tagen** und dem Wert 30, sodass Sie mit einem Klick alle finden, die im letzten Monat hinzugefügt wurden. Ändern Sie die Anzahl der Tage oder wechseln Sie zu *ist gleich / nach / vor*, um ein Datum auszuwählen. **Geburtsdatum** und **Hochzeitstag** bieten ebenfalls **in den letzten N Tagen** an. Das Datum „Hinzugefügt am“ wird nur für Personen erfasst, die seit Ende Oktober 2026 angelegt wurden. Personen, die früher hinzugefügt wurden, haben kein Datum, daher findet dieser Filter sie nicht.
 
+### Personen finden, die nicht gespendet haben {#finding-people-who-have-not-donated}
+
+Unter **Aktivität** markieren Sie **Spenden von Mitgliedern** und klicken auf **Konfigurieren**. Wählen Sie im Feld **Typ**:
+
+- **hat gespendet (allgemein)** oder **hat gespendet an** (wählen Sie einen **Fonds**), um Gebende zu finden, oder
+- **hat nicht gespendet (allgemein)** oder **hat nicht gespendet an** (wählen Sie einen **Fonds**), um Personen ohne Gaben im Zeitraum zu finden.
+
+Legen Sie die Daten **Von** und **Bis** fest und klicken Sie auf **Speichern**. Der Filterchip zeigt bei den Optionen „hat nicht“ *Nicht gespendet: ...* an. Sie können ihn als laufende [Liste](./lists.md) speichern, zum Beispiel „Regelmäßige Besucher, die dieses Jahr nicht gegeben haben“. **Spenden von Mitgliedern** erscheint nur für Mitarbeiter, die Spenden einsehen dürfen.
+
 Die Kategorie **Eigene Felder** listet die [Eigenen Felder](../settings/custom-fields.md) Ihrer Gemeinde auf -- die Felder, die Sie in den Einstellungen definieren, um eigene Informationen zu erfassen (etwa ein Ablaufdatum für eine Hintergrundprüfung). Die angebotenen Operatoren richten sich nach dem Typ jedes Feldes: Textfelder unterstützen *enthält / ist gleich / beginnt mit / endet mit*, Zahlenfelder die Vergleichsoperatoren, Datumsfelder *ist gleich / nach / vor*, und bei Ja/Nein- und Auswahlfeldern wählen Sie einen Wert. Jedes Feld, nach dem Sie hier filtern können, lässt sich als laufende [Liste](./lists.md) speichern.
+
+## Mögliche Dubletten {#possible-duplicates}
+
+Mitarbeiter, die Personen bearbeiten dürfen, sehen in der Zeile der gespeicherten Listen neben **Alle** die Schaltfläche **Mögliche Dubletten**. Klicken Sie darauf, um Paare von Datensätzen zu sehen, die dieselbe Person sein könnten. B1 führt zwei Personen als mögliche Dubletten auf, wenn sie denselben Vornamen und dieselbe E-Mail-Adresse oder Telefonnummer haben oder denselben Vornamen, Nachnamen und dasselbe Geburtsdatum. (Eine gemeinsame Festnetznummer oder E-Mail-Adresse allein genügt nicht, sodass Ehepartner und Kinder nicht aufgeführt werden.)
+
+Jedes Paar zeigt die Namen, E-Mail-Adresse, Telefonnummer und Geburtsdatum beider Personen, das Datum **Hinzugefügt** sowie die Übereinstimmung (zum Beispiel *Gleiche E-Mail, Telefon*). Klicken Sie auf einen Namen, um den Datensatz dieser Person zu öffnen.
+
+1. Klicken Sie neben einem Paar auf **Zusammenführen**.
+2. Der Dialog zum Zusammenführen öffnet sich, wobei der zuerst hinzugefügte Datensatz als der zu behaltende festgelegt ist (ist einer der beiden Ihr eigener Datensatz, wird stattdessen Ihrer behalten).
+3. Klären Sie alle Felder, in denen sich die beiden Datensätze unterscheiden, und klicken Sie auf **Bestätigen**.
+
+Beim Zusammenführen wird alles aus dem anderen Datensatz auf den behaltenen übertragen. Die Liste wird nach Abschluss neu geladen. Werden keine Paare gefunden, zeigt die Seite „Keine möglichen Dubletten gefunden“. Klicken Sie auf **Alle**, um zu Ihrem Verzeichnis zurückzukehren.
+
+:::tip
+Prüfen Sie nach einem größeren [Import](./importing-data.md) die **Möglichen Dubletten**, um Personen aufzuspüren, die doppelt erfasst wurden. Um neue Dubletten beim Hinzufügen zu verhindern, siehe [Dublettenwarnungen](./adding-people.md#duplicate-warnings).
+:::
 
 ## Suchen als Listen speichern {#saving-searches-as-lists}
 

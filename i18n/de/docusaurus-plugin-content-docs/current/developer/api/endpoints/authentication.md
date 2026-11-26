@@ -215,12 +215,12 @@ Die API unterstützt OAuth 2.0 für Integrationen von Drittanbietern. Zwei Grant
 2. **Code gegen Token tauschen:** `POST /membership/oauth/token` (Öffentlich)
    - Body: `{ "grant_type": "authorization_code", "code": "...", "client_id": "...", "client_secret": "...", "redirect_uri": "...", "code_verifier": "..." }`
    - Senden Sie `code_verifier`, wenn der Autorisierungsschritt einen `code_challenge` verwendet hat. Öffentliche Clients lassen `client_secret` weg. JSON- und formularkodierte Body-Formate werden akzeptiert.
-   - Rückgabe: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 43200, "refresh_token": "...", "scope": "..." }`
+   - Rückgabe: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 604800, "refresh_token": "...", "scope": "..." }`
 
 3. **Token erneuern:** `POST /membership/oauth/token` (Öffentlich)
    - Body: `{ "grant_type": "refresh_token", "refresh_token": "...", "client_id": "...", "client_secret": "..." }`
 
-Zugriffstoken laufen nach **12 Stunden** ab.
+Zugriffstoken laufen standardmäßig nach **7 Tagen** ab (`expires_in` beträgt `604800` Sekunden). Eine selbst gehostete API kann dies über die Umgebungsvariable `OAUTH_ACCESS_TOKEN_SECONDS` ändern. Aktualisierungstoken laufen nach **90 Tagen** ab. Wie Aktualisierungstoken rotieren, erfahren Sie unter [Verbundene Apps](../connected-apps.md#refresh-token).
 
 ### Geräte-Code-Ablauf (RFC 8628)
 

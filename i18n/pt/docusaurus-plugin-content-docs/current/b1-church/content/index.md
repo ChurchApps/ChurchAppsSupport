@@ -34,6 +34,10 @@ Veja uma imagem de versículo bíblico com formatação bonita, que muda todos o
 
 Leia notícias, atualizações e devocionais publicados pela sua igreja, filtre-os por categoria ou tag e acompanhe novas publicações por RSS.
 
+### Notícias {#news}
+
+Quando sua igreja ativa o recurso, as publicações mais recentes do blog aparecem como cartões de **Notícias** no topo da tela Início do portal de membros, com uma lista **Todas as notícias** e cada publicação legível dentro do aplicativo. Veja [Notícias](./news.md).
+
 ### Lições {#lessons}
 
 Veja as lições agendadas nos planos da sua igreja. Se você for professor ou líder, abra o plano e use o botão **Ensinar** para ver a lição em tela cheia, com navegação fácil, na [Visão do Professor](./teacher-view.md), ideal para ensinar ou apresentar.
@@ -47,7 +51,7 @@ A aba **Lições** incorporada foi descontinuada. A reprodução do currículo a
 As páginas de conteúdo estão disponíveis pela navegação do site da sua igreja. O administrador da sua igreja decide quais recursos de conteúdo ficam habilitados e como aparecem no menu. Se você não vir um recurso de conteúdo listado acima, ele pode não estar configurado para sua igreja.
 
 :::info
-[Sermões](./sermons.md), [Transmissão ao vivo](./live-streaming.md), a [Bíblia](./bible.md), o [Versículo do Dia](./verse-of-the-day.md) e o [Blog](./blog.md) estão disponíveis publicamente. Lições e a Visão do Professor exigem que você esteja [conectado](../getting-started/logging-in.md).
+[Sermões](./sermons.md), [Transmissão ao vivo](./live-streaming.md), a [Bíblia](./bible.md), o [Versículo do Dia](./verse-of-the-day.md), o [Blog](./blog.md) e as [Notícias](./news.md) estão disponíveis publicamente. Lições e a Visão do Professor exigem que você esteja [conectado](../getting-started/logging-in.md).
 :::
 
 ## Próximos passos {#next-steps}
@@ -57,5 +61,6 @@ As páginas de conteúdo estão disponíveis pela navegação do site da sua igr
 - [Bíblia](./bible.md) -- Leia as Escrituras no leitor integrado
 - [Versículo do Dia](./verse-of-the-day.md) -- Veja o versículo de hoje
 - [Blog](./blog.md) -- Leia e acompanhe as publicações do blog da sua igreja
+- [Notícias](./news.md) -- As mesmas publicações dentro do portal de membros
 - [Visão do Professor](./teacher-view.md) -- Use a interface ampliada para professores com o conteúdo das lições
 - [FreePlay](/docs/freeplay/) -- Reproduza lições em TVs de sala de aula (substitui a aba Lições descontinuada no aplicativo)

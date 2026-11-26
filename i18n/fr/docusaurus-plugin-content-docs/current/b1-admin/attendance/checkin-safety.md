@@ -35,9 +35,9 @@ La même section **Capacité de Pointage** sur le groupe inclut les règles de p
 - **Enfants par Bénévole** -- Le nombre maximal d'enfants que chaque bénévole pointé peut couvrir (par ex. 5 signifie un bénévole pour cinq enfants).
 - **Bénévoles Minimum** -- Le plus petit nombre de bénévoles qui doivent être pointés avant que les enfants puissent être pointés dans la salle.
 
-Les bénévoles comptent pour ces règles lorsqu'ils pointent avec le type **Bénévole** à la borne (voir [Types de Pointage](#types-de-pointage) ci-dessous).
+Les bénévoles comptent pour ces règles lorsqu'ils pointent avec le type **Bénévole** à la borne (voir [Types de Pointage](#check-in-types) ci-dessous).
 
-### Choisir Avertir vs. Bloquer
+### Choisir Avertir vs. Bloquer {#choosing-warn-vs-block}
 
 La façon dont les ratios sont appliqués est un paramètre au niveau de l'église :
 
@@ -52,14 +52,14 @@ La capacité et la fermeture pour le pointage sont toujours des limites strictes
 
 ## Types de Pointage {#check-in-types}
 
-Chaque pointage enregistre si la personne est un **Membre**, un **Invité**, ou un **Bénévole**. Le type est choisi avec des jetons sur l'écran du ménage de la borne (Membre est la valeur par défaut). Les types alimentent les règles de sécurité — les bénévoles fournissent une couverture de ratio, et les invités comptent pour la capacité des invités de la salle.
+Chaque pointage enregistre si la personne est un **Membre**, un **Invité**, ou un **Bénévole**. Le type est choisi avec des jetons sur l'écran du ménage de la borne (Membre est la valeur par défaut) ; à une [borne tenue par du personnel](../../b1-checkin/getting-started/admin-settings.md), c'est le bénévole qui fait fonctionner la borne qui le choisit. Les types alimentent les règles de sécurité — les bénévoles fournissent une couverture de ratio, et les invités comptent pour la capacité des invités de la salle.
 
 ## Conseils d'Âge et de Niveau pour les Salles {#age-and-grade-room-guidance}
 
 Vous pouvez donner à chaque salle des limites d'âge ou de niveau pour que la borne guide les familles vers les salles appropriées :
 
 - Dans les paramètres du groupe, utilisez la section **Âge & Niveau** pour définir l'âge minimum/maximum (années et mois) et/ou le niveau pour la salle.
-- À la borne, les salles pour lesquelles un enfant se qualifie sont mises en évidence et les salles pour lesquelles il ne se qualifie pas sont estompées. Une salle estompée peut toujours être choisie avec une confirmation du personnel — les conseils ne bloquent jamais.
+- À la borne, les salles pour lesquelles un enfant se qualifie sont mises en évidence et les salles pour lesquelles il ne se qualifie pas sont estompées. Une salle estompée peut toujours être choisie avec une confirmation du personnel — les conseils ne bloquent jamais. La borne attribue à chaque salle l'étiquette **Admissible**, **Hors tranche d'âge** ou **Fermée** ; voir [Conseils d'âge et de niveau](../../b1-checkin/check-in/group-assignment.md#age-and-grade-guidance).
 
 Les niveaux se déroulent à la **date de promotion de niveau** de votre église :
 
@@ -78,11 +78,13 @@ Chaque ménage peut avoir une liste de personnes qui sont — ou ne sont pas —
 
 Cliquez sur le jeton de statut d'une personne sur la carte pour basculer entre Autorisée et Non Autorisée.
 
+Lorsqu'une personne de récupération a été ajoutée à partir de la recherche de personnes (elle est donc liée à une fiche personne), son numéro de téléphone s'affiche sous son nom sur la carte **Récupération** : le numéro de mobile, ou le numéro de domicile ou du travail s'il n'y a pas de mobile. Cliquez dessus pour appeler. Les personnes ajoutées uniquement par leur nom n'affichent pas de téléphone.
+
 :::tip
 Ajoutez des photos aux personnes autorisées à récupérer autant que possible — l'écran de sortie affiche la photo pour que les bénévoles puissent vérifier visuellement la personne qui se tient devant eux.
 :::
 
-## Appel aux Parents et Diffusion d'Urgence
+## Appel aux Parents et Diffusion d'Urgence {#page-a-parent-and-emergency-broadcast}
 
 Ces deux fonctions envoient des messages texte via le fournisseur de textos connecté de votre église — il n'y a pas de service SMS intégré, donc l'un des fournisseurs pris en charge doit être configuré en premier.
 
@@ -92,6 +94,13 @@ Ces deux fonctions envoient des messages texte via le fournisseur de textos conn
 Les personnes qui se sont désinscrites des textos, ou qui n'ont pas de numéro mobile en dossier, sont automatiquement ignorées — la borne rapporte combien de messages ont été envoyés et combien ont été ignorés.
 
 Voir la présentation du côté de la borne dans [Sortie et Sécurité des Enfants](../../b1-checkin/check-in/checking-out.md).
+
+## Consultation des Sorties {#reviewing-check-outs}
+
+À une borne tenue par du personnel, le personnel retrouve la famille grâce au code de sécurité, ou par le nom de famille ou le numéro de téléphone lorsque l'étiquette de récupération est manquante, et peut sortir certains enfants pendant que d'autres restent. Chaque sortie enregistre l'heure et la personne qui a récupéré l'enfant. Le personnel peut consulter ces informations dans B1 Admin :
+
+- **Aujourd'hui, par salle** -- Sur la page Participation, cliquez sur **Aujourd'hui** à côté d'une salle pour voir qui est toujours présent et qui a été récupéré. Voir [Voir qui est dans une salle aujourd'hui](index.md#seeing-who-is-in-a-room-today).
+- **Par séance ou personne** -- La liste de participation de la séance et l'historique de participation de chaque personne affichent **Pointé par**, **Sorti** et **Récupéré par**. Voir [Détails du pointage](recording-attendance.md#check-in-details).
 
 ## Articles Connexes
 

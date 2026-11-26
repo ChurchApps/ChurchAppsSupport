@@ -267,7 +267,7 @@ Administra los métodos de pago guardados (tarjetas, cuentas bancarias) mediante
 | POST | `/addbankaccount` | JWT | Donations.Edit o su propio personId | Agrega una cuenta bancaria mediante un token (obsoleto; use `ach-setup-intent`). Cuerpo: `{ id, personId, customerId, email, name }` |
 | POST | `/updatebank` | JWT | Donations.Edit o su propio personId | Actualiza los datos de la cuenta bancaria. Cuerpo: `{ paymentMethodId, personId, bankData, customerId }` |
 | POST | `/verifybank` | JWT | Donations.Edit o su propio cliente | Verifica una cuenta bancaria con micro-depósitos. Cuerpo: `{ paymentMethodId, customerId, amountData }` |
-| DELETE | `/:id/:customerid` | JWT | Donations.Edit o su propio cliente | Elimina un método de pago (tarjeta o cuenta bancaria) |
+| DELETE | `/:id/:customerid` | JWT | Donations.Edit o su propio cliente | Elimina un método de pago (tarjeta o cuenta bancaria). Devuelve `409` con `code: "payment_method_in_use"` cuando una donación recurrente activa todavía lo usa; cancele o reasigne primero la suscripción |
 
 ## Registro de eventos
 

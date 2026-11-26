@@ -192,3 +192,5 @@ Al termine del trasferimento, dedica qualche minuto a verificare i dati:
 4. Controlla gruppi e registri delle offerte importati.
 
 Se noti dei problemi, puoi modificare le singole schede dalla pagina Persone. Puoi anche eseguire di nuovo lo strumento di trasferimento per [esportare i tuoi dati](exporting-data.md) come backup.
+
+Se l'importazione stessa è andata storta -- il file sbagliato, una colonna associata male, persone registrate due volte -- puoi annullare l'intera importazione entro 30 giorni. Ogni importazione nel **Database B1** viene registrata come lotto dal nome *Importazione da `<origine>` `<data>`* in **Impostazioni > Lotti** di B1 Admin; fai clic su **Annulla** per rimuovere tutto ciò che l'importazione ha creato, poi correggi il file ed esegui di nuovo l'importazione. I record modificati da qualcuno dopo l'importazione vengono lasciati al loro posto. Vedi [Lotti](../settings/batches.md).

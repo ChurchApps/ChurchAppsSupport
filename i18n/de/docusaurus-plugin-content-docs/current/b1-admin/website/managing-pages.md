@@ -36,10 +36,12 @@ Sie können jede automatisch erzeugte Seite in eine eigene Seite umwandeln, wenn
 ## Seiten hinzufügen und bearbeiten {#adding-and-editing-pages}
 
 1. Klicken Sie oben rechts in der Ansicht Website-Seiten auf die Schaltfläche **Seite hinzufügen**.
-2. Wählen Sie einen Seitentyp und geben Sie einen **Seitentitel** ein, dann klicken Sie auf **Speichern**. **Leer** startet eine leere Seite; **Predigten**, **Über uns**, **Spenden** und **Standort** füllen einen passenden Vorschlagstitel für diesen Seitentyp ein; **KI** erstellt einen ersten Entwurf der Seite aus einer kurzen Beschreibung, die Sie eingeben. Der Pfad der Seite wird aus ihrem Titel gebildet (zum Beispiel wird „Unser Team“ zu `/our-team`), und Sie können ihn später unter **Seiteneinstellungen** ändern.
+2. Wählen Sie einen **Seitentyp** und geben Sie einen **Seitentitel** ein, dann klicken Sie auf **Speichern**. **Leer** startet eine leere Seite; **Predigten**, **Über uns**, **Spenden** und **Standort** füllen einen passenden Vorschlagstitel für diesen Seitentyp ein (zum Beispiel „Über die Erste Kirche“), den Sie ändern können; **KI** erstellt einen ersten Entwurf der Seite aus einer kurzen Beschreibung, die Sie eingeben (siehe [Eine Seite mit KI erstellen](./site-templates.md#ai)). Der Pfad der Seite wird aus ihrem Titel gebildet (zum Beispiel wird „Unser Team“ zu `/our-team`), und Sie können ihn später unter **Seiteneinstellungen** ändern. Gibt es bereits eine Seite mit diesem Pfad, zeigt das Dialogfeld *Eine Seite mit dieser URL existiert bereits* – wählen Sie dann einen anderen Titel oder benennen Sie zuerst die andere Seite um.
 3. Klicken Sie neben einer beliebigen Seite auf **Inhalt bearbeiten**, um den [Seiteneditor](./page-editor.md) zu öffnen, wo Sie Abschnitte, Texte, Bilder und andere Elemente hinzufügen können.
 4. Klicken Sie neben einer Seite auf **Seiteneinstellungen**, um Seitentitel, URL-Pfad und weitere Metadaten zu ändern.
 5. Klicken Sie in der Spalte **Pfad** auf den Pfad einer Seite, um die Live-Seite in einem neuen Tab zu öffnen und genau zu sehen, wie sie für Besucher aussieht.
+
+Die Seitenzahl über der Tabelle (zum Beispiel *12 Seiten*) zählt die Zeilen, die Sie sehen; eingeklappte generierte Seiten (etwa die einzelnen Predigtseiten unter **Predigten**) werden erst gezählt, wenn Sie sie mit dem Pfeil neben ihrer übergeordneten Seite aufklappen.
 
 :::tip
 Setzen Sie für Ihre Startseite den URL-Pfad auf nur `/`. Verwenden Sie für alle anderen Seiten einen aussagekräftigen Pfad wie `/about` oder `/contact`.
@@ -55,7 +57,11 @@ Setzen Sie für Ihre Startseite den URL-Pfad auf nur `/`. Verwenden Sie für all
 - **Sichtbarkeit** -- Legen Sie fest, wer die Seite sehen kann: **Alle**, **Angemeldete Benutzer**, **Mitglieder und Mitarbeitende**, **Nur Mitarbeitende**, **Teammitglieder** oder **Bestimmte Gruppen** (dann die Gruppen anhaken). So schützen Sie eine nicht öffentliche Seite (etwa eine Arbeitshilfe für Mitarbeitende) ohne separates Passwort. Nicht angemeldete Besucher sehen „Diese Seite ist für Gemeindemitglieder“ mit einer Schaltfläche **Anmelden**; angemeldete Personen, mit denen die Seite nicht geteilt wird, sehen „Sie haben keinen Zugriff auf diese Seite.“ Geschützte Seiten werden aus Ihrer Sitemap ausgelassen.
 - **Meta-Beschreibung** -- Eine kurze Zusammenfassung, die in Suchmaschinenergebnissen und in Linkvorschauen in sozialen Medien erscheint. Zielen Sie auf etwa 155 Zeichen, oder klicken Sie auf **Mit KI erstellen**, um eine aus dem Inhalt der Seite entwerfen zu lassen.
 
-Das Dialogfeld hat außerdem eine Schaltfläche **Duplizieren**, die eine Kopie der Seite samt ihrem gesamten Inhalt erstellt, und eine Schaltfläche **Löschen**, die die Seite dauerhaft entfernt.
+Das Dialogfeld hat außerdem einen Link **Duplizieren** in seiner Kopfzeile, der eine Kopie der Seite samt ihrem gesamten Inhalt erstellt (Sie werden um Bestätigung gebeten), und eine Schaltfläche **Löschen**, die die Seite und ihren Navigationslink dauerhaft entfernt.
+
+### Die Vorschau der Seite {#the-page-preview-screen}
+
+Wenn Sie im Seiteneditor auf **Beenden** klicken oder direkt nachdem eine Seite aus einer [Site-Vorlage oder mit KI](./site-templates.md) erstellt wurde, landen Sie auf der Vorschauseite der Seite unter **/site/pages/preview/...**. Sie zeigt den Seitentitel und den Pfad, ein Statusabzeichen (**Veröffentlicht**, wenn die Seite den Veröffentlichungsablauf nutzt, andernfalls **Beim Speichern live**) und einen Rahmen mit der Live-Seite, so wie Besucher sie gerade sehen. Ist die Seite veröffentlicht, erinnert der Hinweis *Dies ist die veröffentlichte Version der Seite. Nicht veröffentlichte Änderungen im Editor werden nicht angezeigt.* daran, dass Entwurfsänderungen nicht im Rahmen zu sehen sind. Von hier aus klicken Sie auf **Inhalt bearbeiten**, um zurück in den Editor zu gelangen, auf **Seiteneinstellungen**, um das Einstellungsdialogfeld zu öffnen, oder auf **Seiten**, um zur Liste zurückzukehren. Eine Seite auf einer zusätzlichen Website wird auf der eigenen Subdomain dieser Website angezeigt.
 
 :::tip
 Um eine alte Adresse auf eine Seite umzuleiten (zum Beispiel nachdem Sie `/about-us` in `/about` umbenannt haben), fügen Sie unter **Weiterleitungen und Analyse** im Bereich [Erscheinungsbild](./appearance.md#redirects--analytics) eine Weiterleitung hinzu.
@@ -65,9 +71,9 @@ Um eine alte Adresse auf eine Seite umzuleiten (zum Beispiel nachdem Sie `/about
 
 Der Bereich **Hauptnavigation** auf der rechten Seite der Ansicht Website-Seiten zeigt Ihre Navigationslinks. Diese Links bestimmen das Menü, das Besucher auf Ihrer Website sehen.
 
-1. Klicken Sie auf **Hinzufügen**, um einen neuen Navigationslink zu erstellen. Sie können ihn auf eine beliebige Seite Ihrer Website oder auf eine externe URL richten.
-2. Um Links neu anzuordnen, ziehen Sie sie per Drag-and-Drop in die gewünschte Reihenfolge. Sie können Links auch unter einem übergeordneten Eintrag verschachteln, um Dropdown-Menüs zu erstellen.
-3. Klicken Sie auf einen Link, um dessen **Linkeinstellungen** zu öffnen, wo Sie Text, URL oder übergeordnete Seite ändern können.
+1. Klicken Sie auf **Hinzufügen**, um das Dialogfeld **Link hinzufügen** zu öffnen. Geben Sie die **URL** ein – wählen Sie einen Ihrer Seitenpfade aus der Liste oder geben Sie einen beliebigen Pfad oder eine vollständige Webadresse ein – sowie den **Linktext**, den Besucher sehen. Wählen Sie eine **Übergeordnete Seite**, um den Link in das Dropdown-Menü eines anderen Links einzuordnen, oder belassen Sie **(keine)** für einen Link auf oberster Ebene. Klicken Sie auf **Speichern**.
+2. Um Links neu anzuordnen, ziehen Sie sie per Drag-and-Drop in die gewünschte Reihenfolge. Sie können Links auch unter einem übergeordneten Eintrag verschachteln, um Dropdown-Menüs zu erstellen. Ziehen Sie einen Link aus der Liste heraus, wird er aus der Navigation entfernt.
+3. Klicken Sie auf einen Link, um dessen **Linkeinstellungen** zu öffnen, wo Sie **URL**, **Linktext** oder **Übergeordnete Seite** ändern können. Ein Link kann nicht zum Kind seiner selbst oder eines seiner eigenen Kinder gemacht werden; diese erscheinen daher nicht in der Liste **Übergeordnete Seite**.
 4. Um einen Link aus der Navigation zu entfernen, öffnen Sie seine **Linkeinstellungen** und klicken Sie auf **Löschen**.
 
 :::info
@@ -80,6 +86,8 @@ Unterhalb der Links im Bereich **Hauptnavigation** befinden sich zwei Schalter, 
 
 - **Anmeldung anzeigen** -- Zeigt eine Schaltfläche **Anmelden** in der Navigationsleiste Ihrer Website an.
 - **Öffentliche Website deaktivieren** -- Schaltet Ihre öffentliche Website ab. Nutzen Sie dies, wenn Ihre Gemeinde B1 nur für das Mitgliederportal, Spenden und Anmeldungen verwendet und ihre Hauptwebsite anderswo betreibt.
+
+Unterhalb der Schalter können Sie unter **Auf Ihrer Website einbetten** ermöglichen, dass eine Website, die Sie anderswo betreiben, Ihr Gabenformular, Formulare und Kalender anzeigt (siehe [Ihre eigene Website mit B1 einbetten](./embedding.md)).
 
 ### Was das Deaktivieren der öffentlichen Website bewirkt {#what-disabling-the-public-website-does}
 
@@ -94,6 +102,7 @@ Diese Links funktionieren weiterhin, sodass Mitglieder und Gäste sie erreichen 
 - Anmeldung und Abmeldung
 - Das Mitgliederportal (alles unter `/mobile`)
 - Links zur [Veranstaltungsanmeldung](../guides/event-registration.md) und zur Gästeanmeldung
+- Die Einbettungen für Gabenformular, Formular und Kalender auf Ihrer eigenen Website, sobald Sie diese Website eingetragen haben (siehe [Ihre eigene Website mit B1 einbetten](./embedding.md#if-your-public-website-is-disabled))
 
 Solange die öffentliche Website deaktiviert ist, erscheint unter dem Schalter eine Warnung. Schalten Sie den Schalter wieder aus, um Ihre Seiten zurückzubringen. Während die Website deaktiviert ist, wird nichts gelöscht.
 
@@ -114,28 +123,27 @@ Sie können Ihren Seiten [Formulare](../forms/creating-forms.md) hinzufügen, um
 
 ## Mit einer Site-Vorlage beginnen {#starting-from-a-site-template}
 
-Wenn Sie Ihre Website von Grund auf aufbauen, können Sie sie mit einer **Site-Vorlage** starten, statt Seiten einzeln anzulegen. Eine Site-Vorlage erstellt eine Reihe vorgefertigter Seiten – Startseite, Über uns, Kontakt, Spenden und weitere – mit Platzhalterinhalt und bereits verknüpften Navigationslinks.
+Wenn Sie Ihre Website von Grund auf aufbauen, können Sie sie mit einer **Site-Vorlage** starten, statt Seiten einzeln anzulegen. Eine Site-Vorlage erstellt eine Reihe vorgefertigter Seiten – Startseite, Über uns, Besuch, Kontakt – mit Platzhalterinhalt und bereits verknüpften Navigationslinks.
 
 1. Klicken Sie auf der Seite Seiten auf die Schaltfläche **Mit einer Vorlage starten** (neben der Schaltfläche **Seite hinzufügen**).
-2. Durchsuchen Sie die verfügbaren Vorlagen (etwa **Klassisch**, **Modern**, **Gemeinschaft** und **Besucherorientiert**) und klicken Sie auf eine, um ihre Seiten und die Navigationslinks, die sie hinzufügt, in der Vorschau zu sehen.
-3. Wenn Sie eine gefunden haben, die Ihnen gefällt, klicken Sie auf **Website erstellen**.
-4. Seiten, die noch nicht existieren, werden angelegt und Ihrer Navigation hinzugefügt. Seiten, die Sie bereits haben, werden mit **Existiert bereits** markiert und unverändert gelassen. Die erste neue Seite öffnet sich danach, damit Sie sie durchsehen können.
+2. Klicken Sie auf eine Vorlage (**Klassisch**, **Schlicht**, **Modern**, **Besucherorientiert**, **Gemeinschaft**, **Medien zuerst** oder **Erbe**), um ihre Seiten und die Navigationslinks, die sie hinzufügt, in der Vorschau zu sehen.
+3. Klicken Sie auf **Website erstellen**. Seiten, die noch nicht existieren, werden angelegt und Ihrer Navigation hinzugefügt; Seiten, die Sie bereits haben, werden mit **Existiert bereits** markiert und unverändert gelassen. Die erste neue Seite öffnet sich danach, damit Sie sie durchsehen können.
+
+Welche Inhalte jede Vorlage erstellt und wie Vorlagen Ihre Farben und Schriften behandeln, steht unter [Site-Vorlagen und KI-Seiten](./site-templates.md).
 
 Öffnen Sie nach dem Anwenden einer Vorlage jede Seite im [Seiteneditor](./page-editor.md), um den Platzhaltertext und die Bilder durch die echten Inhalte Ihrer Gemeinde zu ersetzen.
-
-:::info
-Eine Vorlage legt Farben und Schriften nur für eine Website fest, für die noch nie eine Farbpalette gespeichert wurde. Sobald Sie Ihre eigene Palette gewählt haben, lässt das Anwenden einer Vorlage Ihre Farben und Schriften unverändert – diese bleiben unter [Erscheinungsbild](./appearance.md).
-:::
 
 ## Mehrere Websites {#multiple-websites}
 
 Eine Gemeinde kann über dasselbe Konto mehr als eine Website betreiben – zum Beispiel eine pro Standort oder eine eigene Website für eine Schule.
 
-1. Öffnen Sie in der Ansicht Seiten den Website-Umschalter (zunächst steht dort **Hauptwebsite**) und wählen Sie **Websites verwalten…**.
+1. Öffnen Sie in der Ansicht Seiten den Website-Umschalter (zunächst steht dort **Hauptwebsite**) und wählen Sie **Websites verwalten…**. Diese Option erscheint nur für Personen mit der Berechtigung **Gemeindeeinstellungen bearbeiten**; alle mit Zugriff auf Inhalte können weiterhin zwischen bestehenden Websites wechseln.
 2. Geben Sie im Dialogfeld **Websites** einen **Namen** und eine **Subdomain** ein (nur Kleinbuchstaben und Ziffern – sie wird zu `{subdomain}.b1.church`) und klicken Sie auf **Website hinzufügen**.
-3. Wählen Sie die neue Website im Website-Umschalter aus, um ihre Seiten, Navigation, Blöcke und ihr Erscheinungsbild zu gestalten.
+3. Wählen Sie die neue Website im Website-Umschalter aus, um ihre Seiten, Navigation, Blöcke und ihr Erscheinungsbild zu gestalten. Derselbe Umschalter erscheint auf den Bildschirmen **Blöcke** und **Erscheinungsbild**, und der Editor merkt sich, welche Website Sie gewählt haben.
 
-Um eine Website zu entfernen, öffnen Sie **Websites verwalten…** und klicken Sie daneben auf **Löschen**. Ihre Seiten, Navigation und ihr Erscheinungsbild werden dauerhaft gelöscht, und eigene Domains, die sie hatte, wandern auf die Hauptwebsite.
+Um eine Website zu entfernen, öffnen Sie **Websites verwalten…** und klicken Sie neben ihr auf das Papierkorb-Symbol und bestätigen Sie. Ihre Seiten, Navigation und ihr Erscheinungsbild werden dauerhaft gelöscht, und eigene Domains, die sie hatte, wandern auf die Hauptwebsite.
+
+Jede Website hat eigene Seiten, Navigationslinks, Blöcke, eine Fußzeile und [Erscheinungsbild](./appearance.md)-Stile. Diese gelten für alle Ihre Websites gemeinsam: der [Blog](./blog.md), hochgeladene [Dateien](./files.md), Logos, die Schalter **Anmeldung anzeigen** und **Öffentliche Website deaktivieren**, Website-Widgets, Weiterleitungen und Analysen. Um eine eigene Domain auf eine zusätzliche Website zu richten, siehe [Eigene Domain](../settings/custom-domain.md).
 
 ## Bildvergrößerung {#image-lightbox}
 
@@ -144,6 +152,7 @@ Klickt ein Besucher auf Ihrer Website auf ein Bild, öffnet es sich in einer Vol
 ## Nächste Schritte {#next-steps}
 
 - [Ersteinrichtung](./initial-setup.md) -- Anleitung für die Ersteinrichtung
+- [Site-Vorlagen und KI-Seiten](./site-templates.md) -- Eine Starter-Website erstellen oder mit KI eine Seite entwerfen lassen
 - [Den Seiteneditor verwenden](./page-editor.md) -- Erfahren Sie, wie Sie Seiteninhalte gestalten
 - [Erscheinungsbild](./appearance.md) -- Das visuelle Design Ihrer Website anpassen
 - [Dateien](./files.md) -- Medien für Ihre Seiten hochladen und verwalten

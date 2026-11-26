@@ -75,14 +75,16 @@ La instalación de la PWA en iOS requiere Safari. Si usas Chrome u otro navegado
 ## Instalar en Android (Chrome) {#installing-on-android-chrome}
 
 1. Abre **Chrome** en tu dispositivo Android y ve a `https://yourchurchname.b1.church/mobile/install`.
-2. Toca el botón **Instalar en la pantalla de inicio**. (Si Chrome todavía no ha mostrado la solicitud de instalación, la página te lo indica; toca el menú de tres puntos (⋮) en la esquina superior derecha y selecciona **Instalar aplicación** en su lugar.)
-3. Toca **Instalar** cuando se te pida.
+2. Toca el botón **Instalar en la pantalla de inicio**. (Si Chrome todavía no ha mostrado la solicitud de instalación, la página dice "La instalación aún no está disponible. Si usas Android, abre esta página en Chrome y espera un momento." -- toca el menú de tres puntos (⋮) en la esquina superior derecha y selecciona **Instalar aplicación** en su lugar.)
+3. Toca **Instalar** cuando se te pida. La página confirma "¡Instalada! Busca el icono en tu pantalla de inicio." (o "Instalación cancelada. Puedes intentarlo de nuevo en cualquier momento." si cancelaste).
+
+Si prefieres seguir usando el navegador por ahora, toca **Continuar en el navegador** debajo de los pasos.
 
 El icono de la aplicación aparecerá en tu pantalla de inicio. Tócalo para abrir el portal de miembros.
 
 ## Después de instalar {#after-installing}
 
-Una vez instalada, la PWA se abre directamente en el portal de miembros, en una ventana dedicada a pantalla completa. Si abres la página de instalación desde la aplicación instalada, muestra "¡Todo listo!" en lugar de los pasos. Puedes:
+Una vez instalada, la PWA se abre directamente en el portal de miembros, en una ventana dedicada a pantalla completa. Si instalas desde la propia página de instalación, cambia a "¡Todo listo!"; abrir la página de instalación desde la aplicación instalada simplemente te lleva a Inicio. Puedes:
 
 - Iniciar sesión con tu cuenta existente de ChurchApps
 - Acceder a todas las funciones de miembro que tu iglesia haya habilitado: grupos, donaciones, registro de llegada, planes de servicio y más

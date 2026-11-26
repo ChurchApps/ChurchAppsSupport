@@ -287,10 +287,11 @@ SMS टेक्स्टिंग प्रदाताओं, समूह ट
 | GET | `/inboundUrl` | JWT | `texting.send` या `settings.edit` | `{ url }` -- चर्च का इनबाउंड (STOP) webhook URL, जिसे प्रदाता में चिपकाना होता है |
 | POST | `/inbound/:churchId/:token` | सार्वजनिक | — | प्रदाता इनबाउंड-संदेश webhook। `token` चर्च ID का HMAC है। ऐसा उत्तर जो बिल्कुल स्टॉप शब्द हो (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) तो मेल खाने वाले हर व्यक्ति को `optedOut` चिह्नित करता है और उनका `allowSms` बंद करता है। `{ optedOut: <count> }` लौटाता है; अन्य उत्तर `{ optedOut: 0 }` लौटाते हैं |
 | GET | `/preview/:groupId` | JWT | — | समूह टेक्स्ट के प्राप्तकर्ताओं का पूर्वावलोकन करें (योग्य, opt-out, बिना फ़ोन की गिनती) |
+| POST | `/preview` | JWT | `texting.send` | लोगों की एक सूची के प्राप्तकर्ताओं का पूर्वावलोकन करें। बॉडी: `{ personIds }`। लौटाता है `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`। People पेज की **Text** थोक क्रिया को सहारा देता है |
 | GET | `/sent` | JWT | — | चर्च के सभी भेजे गए टेक्स्ट संदेश रिकॉर्ड लोड करें |
 | GET | `/sent/:id/details` | JWT | — | प्रति प्राप्तकर्ता डिलीवरी लॉग के साथ भेजा गया टेक्स्ट लोड करें |
 | POST | `/providers` | JWT | — | टेक्स्टिंग प्रदाता सहेजें (बैच)। API क्रेडेंशियल एन्क्रिप्ट करता है |
-| POST | `/send` | JWT | — | किसी समूह के सभी योग्य सदस्यों को SMS भेजें। बॉडी: `{ groupId, message }`। मर्ज फ़ील्ड (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) हर प्राप्तकर्ता के लिए हल किए जाते हैं |
+| POST | `/send` | JWT | `texting.send` | किसी समूह के सभी योग्य सदस्यों, या लोगों की एक सूची को SMS भेजें। बॉडी: `{ groupId, message }` या `{ personIds, message }`। जिन लोगों के पास मोबाइल फ़ोन नहीं है या जिन्होंने opt-out किया है, उन्हें छोड़ दिया जाता है। मर्ज फ़ील्ड (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) हर प्राप्तकर्ता के लिए हल किए जाते हैं |
 | POST | `/sendPerson` | JWT | — | किसी एक व्यक्ति को SMS भेजें। बॉडी: `{ personId, phoneNumber, message }`। मर्ज फ़ील्ड हल किए जाते हैं, और हल किया हुआ टेक्स्ट ही लॉग होता है |
 | DELETE | `/providers/:id` | JWT | — | टेक्स्टिंग प्रदाता हटाएँ |
 
@@ -327,11 +328,12 @@ Authorization: Bearer <token>
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | — | चर्च के सभी ईमेल टेम्पलेट लोड करें |
 | GET | `/:id` | JWT | — | ID से एक ईमेल टेम्पलेट लोड करें |
-| GET | `/sendStatus` | JWT | `groupMembers.edit` या `tasks.admin` | चर्च की समूह ईमेल स्थिति: `{ approved, paused, remaining, requested }`। B1Admin का Send Email डायलॉग और वर्कफ़्लो **Send email** क्रिया इसका उपयोग करते हैं ताकि ईमेल न जाने पर चेतावनी दी जा सके |
+| GET | `/sendStatus` | JWT | `groupMembers.edit` या `tasks.admin` | चर्च की समूह ईमेल स्थिति: `{ approved, paused, remaining, requested }`। B1Admin का Send Email डायलॉग और वर्कफ़्लो **Send Email** क्रिया इसका उपयोग करते हैं ताकि ईमेल न जाने पर चेतावनी दी जा सके |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | समूह ईमेल के लिए चर्च को स्वीकृति देने हेतु सहायता टीम से अनुरोध करें (प्रति चर्च प्रति सप्ताह अधिकतम एक बार) |
 | GET | `/preview/:groupId` | JWT | — | किसी समूह के लिए ईमेल डिलीवरी का पूर्वावलोकन करें (योग्य प्राप्तकर्ताओं की संख्या, बिना ईमेल वाले सदस्य) |
+| POST | `/preview` | JWT | `groupMembers.edit` | लोगों की एक सूची के लिए ईमेल डिलीवरी का पूर्वावलोकन करें। बॉडी: `{ personIds }`। लौटाता है `{ totalMembers, eligibleCount, noEmailCount }`। People पेज की **Email** थोक क्रिया को सहारा देता है |
 | POST | `/` | JWT | — | ईमेल टेम्पलेट बनाएँ या अपडेट करें (बैच) |
-| POST | `/send` | JWT | — | किसी समूह के सभी सदस्यों को टेम्पलेट-आधारित ईमेल भेजें। बॉडी: `{ groupId, subject, htmlContent }` |
+| POST | `/send` | JWT | `groupMembers.edit` | किसी समूह के सभी सदस्यों, या लोगों की एक सूची को टेम्पलेट-आधारित ईमेल भेजें। बॉडी: `{ groupId, subject, htmlContent, sendCopy? }` या `{ personIds, subject, htmlContent, sendCopy? }`। `sendCopy: true` के साथ और कम से कम एक सफल भेजने पर, भेजने वाले को भी एक प्रति मिलती है (मर्ज फ़ील्ड भेजने वाले के विवरण से भरे जाते हैं, और चर्च की दैनिक सीमा में गिने जाते हैं); तब प्रतिक्रिया में `copySent` शामिल होता है |
 | DELETE | `/:id` | JWT | — | ईमेल टेम्पलेट हटाएँ |
 
 ### उदाहरण: समूह को ईमेल भेजना {#example-send-email-to-group}

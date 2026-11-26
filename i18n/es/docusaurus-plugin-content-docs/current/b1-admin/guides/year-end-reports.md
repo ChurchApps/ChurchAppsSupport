@@ -7,7 +7,7 @@ description: "En B1 Admin, complete los registros de donaciones del año, revise
 
 <div class="article-intro">
 
-Recorra el proceso de fin de año para finalizar sus registros de donaciones, verificar la configuración de los fondos y generar los estados de donaciones deducibles de impuestos para cada donante. Por lo general, esto se hace a principios de enero para el año calendario anterior.
+Recorra el proceso de fin de año para finalizar sus registros de donaciones, verificar la configuración de los fondos y generar los estados de donaciones deducibles de impuestos para cada donante. Por lo general, esto se hace a principios de enero para el año calendario anterior. Si el año fiscal de su iglesia comienza en otro mes, configure **El año del estado comienza en** (Paso 4) y ejecute este proceso después de que cierre ese año.
 
 </div>
 
@@ -64,8 +64,9 @@ Cree los estados oficiales de donaciones para sus donantes.
 Siga la guía [Estados de donaciones](../donations/giving-statements.md) para:
 
 1. En el menú Jump, elija **Donations > Giving Statements**
-2. Seleccione el **Year** y revise las estadísticas de resumen. Las iglesias de Canadá, Australia o Nueva Zelanda pueden hacer clic en **Statement format** para cambiar al formato oficial de recibo de su país
-3. Elija su método de descarga:
+2. Haga clic en **Statement format** y revise la [configuración de los estados](../donations/giving-statements.md#statement-settings) antes de imprimir: **ID fiscal** y **Dirección de la organización** (se imprimen en el estado Estándar cuando se completan), **Descargo fiscal** (su propio texto en lugar de la frase estándar "sin bienes ni servicios") y **El año del estado comienza en** (enero, a menos que su año fiscal comience en otro mes). Las iglesias de Canadá, Australia o Nueva Zelanda también pueden cambiar **Formato del estado** al formato oficial de recibo de su país
+3. De vuelta en la página de Estados de donaciones, seleccione el **Year** y revise las estadísticas de resumen
+4. Elija su método de descarga:
    - **Download ZIP**: archivos CSV individuales, uno por donante
    - **Print All**: vista imprimible con cada estado en una página nueva, con el logotipo de su iglesia en la parte superior (si ha subido uno)
 
@@ -89,7 +90,7 @@ Sus informes de donaciones de fin de año están completos. Los donantes tienen 
 - [Importación de Stripe](../donations/stripe-import.md): importe transacciones en línea
 - [Informes de donaciones](../donations/donation-reports.md): consulte las tendencias y totales de donaciones
 - [Fondos](../donations/funds.md): administre los fondos y la configuración de deducibilidad fiscal
-- [Estados de donaciones](../donations/giving-statements.md): genere los estados de fin de año
+- [Estados de donaciones](../donations/giving-statements.md): genere los estados de fin de año, y vea [qué incluye un estado](../donations/giving-statements.md#whats-on-a-statement)
 - [Registro de donaciones](../donations/recording-donations.md): ingrese manualmente donaciones en efectivo o cheque
 - [Historial de donaciones (web)](../../b1-church/giving/donation-history.md): vista de autoservicio para los miembros
 - [Guía para configurar las donaciones en línea](./online-giving.md): configuración inicial de Stripe y donaciones

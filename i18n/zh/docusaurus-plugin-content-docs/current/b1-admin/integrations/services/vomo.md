@@ -26,7 +26,7 @@ VOMO 的 Zapier 应用程序提供四个即时触发器和四个操作。大多�
 
 | 方向 | 触发器 | 操作 |
 |---|---|---|
-| VOMO → B1 | VOMO Membership（已建立） | B1：Find Person → Create Person（若为新人员） |
+| VOMO → B1 | VOMO Membership（已建立） | B1：Find or Create Person |
 | VOMO → B1 | VOMO Kiosk check-in | B1：Add Group Member 加入"Currently Serving"小组，或记录为出席 |
 | B1 → VOMO | B1 `person.created` | VOMO：Find Organizer（依电子邮件）；否则使用自定义步骤 |
 | 两者皆可 | VOMO Participation（报名） | B1：Add Group Member 加入项目专属小组 |
@@ -47,10 +47,10 @@ VOMO 的操作目前仅限于**草拟项目**以及**查找**现有的组织者�
 ### 2. 建立成员同步的 Zap {#2-build-the-membership-sync-zap}
 
 1. **触发器**——VOMO：Membership（event = `created`）。
-2. **操作**——B1.church：Find Person，依电子邮件匹配。
+2. **操作**——B1.church：Find or Create Person，依电子邮件匹配（针对新的志愿者，映射名字、姓氏和电子邮件）。
 3. **操作**——B1.church：Add Group Member，将第 2 步的人员加入适当的志愿者小组。
 
-   当没有人符合条件时，B1 的 *Find Person* 会以"No person found"错误停止 Zap。对于尚未存在于 B1 中的志愿者，请为 Find Person 步骤开启 Zapier 的错误处理，并在其错误路径中执行 B1.church：Create Person，然后执行 Add Group Member。
+   *Find or Create Person* 会匹配完整的电子邮件地址，若 B1 中无人使用该地址，则将志愿者加入 B1，因此尚未存在于 B1 中的志愿者无需额外步骤。
 4. 开启。新的 VOMO 志愿者现在会以正确的小组成员资格出现在 B1 中。
 
 ### 3.（选填）建立报到机签到的 Zap {#3-optional-build-the-kiosk-check-in-zap}
@@ -58,8 +58,8 @@ VOMO 的操作目前仅限于**草拟项目**以及**查找**现有的组织者�
 1. **触发器**——VOMO：Kiosk
 2. **操作**——B1.church：Find Person（依电子邮件）
 3. **操作**——依你的选择：
-   - *若视为出席*——以 Webhooks by Zapier 对 B1 的 `/attendance/visits` 端点发送 POST（B1 的 Zapier 应用程序目前还没有一流的 *Record Attendance* 操作）。B1 [API 密钥](/docs/developer/api/api-keys)放在 `Authorization: Bearer cak_…` 标头中。
-   - *若视为小组成员资格*——B1.church：Add Group Member，加入"Currently Serving (Today)"小组，并在当天稍后以另一个 Zap 透过排定的清理作业将其移除。
+   - *若视为出席*——以 Webhooks by Zapier 对 B1 的 `/attendance/visits` 端点发送 POST（B1 的 Zapier 应用程序没有 *Record Attendance* 操作）。B1 [API 密钥](/docs/developer/api/api-keys)放在 `Authorization: Bearer cak_…` 标头中。
+   - *若视为小组成员资格*——B1.church：Add Group Member，加入"Currently Serving (Today)"小组，并在当天稍后以另一个 Zap 执行 B1.church：Remove Group Member 将其移除。
 
 ## 常见范例 {#common-recipes}
 
@@ -69,7 +69,7 @@ VOMO 的操作目前仅限于**草拟项目**以及**查找**现有的组织者�
 - **操作**——依项目 ID 进行 Filter by Zapier，然后
 - **操作**——B1.church：Add Group Member，加入名称与 VOMO 项目相同的 B1 小组。
 
-当 VOMO 项目结束时，请手动清空该 B1 小组（或搭配 *Participation deleted* 触发器，将其移除）。
+当 VOMO 项目结束时，请手动清空该 B1 小组（或搭配 *Participation deleted* 触发器与 B1.church：Remove Group Member 操作，将他们移除）。
 
 ### 透过短信发送"感谢报名"讯息 {#send-a-thanks-for-signing-up-text-via-sms}
 

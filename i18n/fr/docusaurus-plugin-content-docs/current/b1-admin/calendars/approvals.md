@@ -25,7 +25,7 @@ Dans B1 Admin, ouvrez le [menu Jump](../introduction.md#getting-around-with-the-
 
 ## Demandes de réservation {#booking-requests}
 
-Lorsqu'une personne réserve une salle ou une ressource qui possède un **Groupe d'approbation**, et qu'elle ne fait pas partie de ce groupe, la demande apparaît dans la section **Demandes de salles et ressources**. (Les réservations faites par les membres du Groupe d'approbation sont approuvées automatiquement.) Les membres du Groupe d'approbation reçoivent aussi un courriel listant les nouvelles demandes en attente, avec un lien vers cette page. Chaque ligne affiche :
+Lorsqu'une personne réserve une salle ou une ressource qui possède un **Groupe d'approbation**, et qu'elle ne fait pas partie de ce groupe, la demande apparaît dans la section **Demandes de salles et ressources**. (Les réservations faites par les membres du Groupe d'approbation sont approuvées automatiquement.) Les membres du Groupe d'approbation reçoivent aussi un courriel récapitulatif listant les nouvelles demandes en attente de leur groupe, avec un lien vers cette page ; ces récapitulatifs partent environ toutes les demi-heures, de sorte qu'un seul courriel peut couvrir plusieurs demandes. Chaque ligne affiche :
 
 - Le nom et la date/heure de l'événement
 - La salle ou la ressource demandée (avec la quantité pour les ressources à plusieurs unités)
@@ -38,21 +38,42 @@ Si une demande chevauche une autre réservation ou un blocage pour la même sall
 
 ### Approuver ou refuser {#approving-or-rejecting}
 
-Passez la souris sur une demande de réservation et cliquez sur **Approuver** ou **Refuser** (le refus vous demande d'abord une confirmation). Le demandeur est informé de la décision. Les réservations approuvées bloquent la salle ou la ressource pour l'événement ; les réservations refusées libèrent le créneau pour d'autres.
+Passez la souris sur une demande de réservation et cliquez sur **Approuver** ou **Refuser**. Le demandeur est informé de la décision (voir [Refuser avec un motif](#rejecting-with-a-reason)), et un message « Réservation approuvée. » ou « Réservation refusée. » le confirme. Les réservations approuvées bloquent la salle ou la ressource pour l'événement ; les réservations refusées libèrent le créneau pour d'autres.
 
 Lorsque vous cliquez sur **Approuver**, une boîte de dialogue **Approuver la réservation** s'ouvre afin que vous puissiez aussi publier l'événement à la même étape :
 
 1. Cochez **Publier dans le calendrier public** pour rendre l'événement public sur le calendrier de son groupe. Laissez la case décochée pour approuver la réservation sans modifier la visibilité de l'événement.
-2. Une fois **Publier dans le calendrier public** coché, vous pouvez éventuellement choisir un calendrier organisé dans **Ajouter aussi au calendrier** pour ajouter l'événement à l'un de vos [calendriers organisés](./curated-calendar.md). Laissez sur **Aucun** pour ignorer cette étape. (Cette option n'apparaît que si vous disposez de l'autorisation **content.edit**.)
+2. Une fois **Publier dans le calendrier public** coché, vous pouvez éventuellement choisir un calendrier organisé dans **Ajouter aussi au calendrier** pour ajouter l'événement à l'un de vos [calendriers organisés](./curated-calendar.md). Laissez sur **Aucun** pour ignorer cette étape. (Cette case n'apparaît que si vous avez l'autorisation **Modifier le contenu** ; **Résoudre les conflits et approbations du calendrier** seule permet de publier, mais pas d'ajouter à un calendrier organisé.)
 3. Cliquez sur **Approuver**.
+
+## Refuser avec un motif {#rejecting-with-a-reason}
+
+Cliquer sur **Refuser** pour une réservation ou une demande d'événement ouvre la boîte de dialogue **Refuser la demande**, qui demande « Êtes-vous sûr de vouloir refuser cette demande ? » et propose une case **Motif (facultatif)** (jusqu'à 500 caractères).
+
+1. Saisissez le motif si vous voulez que le demandeur sache pourquoi, par exemple « La salle est en cours de réfection ce semestre-là ; essayez la chapelle. » Laissez vide pour n'envoyer que la décision.
+2. Cliquez sur **Refuser**.
+
+Le demandeur reçoit une notification dans l'application B1. Sans motif, elle indique par exemple *Votre demande pour la salle communautaire pour « Soirée jeunes » a été refusée.* ; avec un motif, le texte que vous avez saisi suit la décision après deux-points. Les approbations envoient la même notification avec le mot *approuvée*. La notification renvoie à la page **Mes demandes** du membre.
 
 ## Événements en attente {#pending-events}
 
-Les événements demandés par les membres (par exemple depuis **Mes demandes** dans l'application B1) apparaissent dans la section **Demandes d'événements** avec leur date, leur **Description** et **Demandé par**. Cliquez sur **Approuver** pour publier un événement dans le calendrier, ou sur **Refuser** pour informer l'auteur que des modifications sont nécessaires. Cliquez sur **Modifier** pour corriger les détails de la demande avant de décider, ou sur **Supprimer** pour la retirer.
+Les événements demandés par les membres (par exemple depuis **Demander un événement** dans l'application B1) apparaissent dans la section **Demandes d'événements** avec leur date, leur **Description** et **Demandé par**. Cliquez sur **Approuver** pour publier l'événement : sa **Visibilité** passe à **Publique** afin qu'il apparaisse sur le calendrier de son groupe. Cliquez sur **Refuser** pour le rejeter ; l'événement est conservé mais passe à **Privé**, et le membre en est informé, avec votre motif si vous en donnez un (voir [Refuser avec un motif](#rejecting-with-a-reason)). Cliquez sur **Modifier** pour corriger les détails de la demande avant de décider, ou sur **Supprimer** pour la retirer complètement (après confirmation).
+
+Les demandes des membres n'appartiennent pas à un groupe ; l'éditeur affiche donc **(aucun groupe)** dans **Groupe**. Vous pouvez enregistrer vos modifications sans choisir de groupe, ou en choisir un si l'événement appartient à un ministère. Les membres peuvent aussi saisir un **Lieu** facultatif pour les événements qui ne se déroulent pas dans le bâtiment de l'église ; il apparaît dans le champ **Lieu** de l'éditeur.
 
 :::tip
 Configurez un Groupe d'approbation sur une salle dans [Salles et ressources](./rooms-resources.md) pour exiger une approbation pour cette salle. Les groupes qui y ont accès peuvent alors demander la salle lors de la création d'événements, et ces demandes arrivent sur cette page.
 :::
+
+## Rédiger vos propres instructions de demande {#request-instructions}
+
+En haut de la page **Demander un événement** de l'application B1, on lit « Le personnel approuve chaque salle et chaque élément. » par défaut. Vous pouvez remplacer cette ligne par vos propres consignes de réservation, délais de préavis ou conditions.
+
+1. Dans le [menu Jump](../introduction.md#getting-around-with-the-jump-menu), développez **Mobile** et cliquez sur **Portail des membres** (la page **Paramètres du portail**). Vous avez besoin de l'autorisation **Modifier les paramètres de l'église**.
+2. Sous **Page de demande d'événement**, saisissez votre texte dans **Instructions de demande d'événement** (jusqu'à 1 000 caractères). Les sauts de ligne sont conservés.
+3. Cliquez sur **Enregistrer** au bas de la page.
+
+Les membres voient votre texte en haut de la page la prochaine fois qu'ils l'ouvrent. Effacez la case et enregistrez pour revenir à la ligne par défaut. Voir [Demander des événements et des salles](../../b1-church/events/requesting-events.md) pour ce que voient les membres.
 
 ## Changer le demandeur d'une demande {#changing-who-a-request-is-for}
 
@@ -73,3 +94,4 @@ Cliquez sur un nom sous **Demandé par** pour ouvrir la fiche de cette personne.
 
 - [Salles, ressources et planification](./rooms-resources.md) — configurer les salles et ressources réservables
 - [Création de calendriers](./creating-calendars.md) — gérer les calendriers et les événements
+- [Demander des événements et des salles](../../b1-church/events/requesting-events.md) — comment les membres soumettent leurs demandes

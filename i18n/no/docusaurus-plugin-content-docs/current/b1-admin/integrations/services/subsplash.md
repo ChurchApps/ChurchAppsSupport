@@ -26,10 +26,10 @@ Alle utløserne under er fra Subsplash. Handlingene er fra B1.
 
 | Subsplash-utløser | B1-handling |
 |---|---|
-| Ny gave | Finn person → Legg til gave (Opprett person hvis den mangler) |
+| Ny gave | Finn eller opprett person → Legg til gave |
 | Nytt løfte | Legg til gave (med `notes` = «Pledge: …») |
 | Ny person opprettet | Opprett person |
-| Person oppdaterte profil | (ingen direkte B1-handling. Logg til et Google-regneark for manuell gjennomgang) |
+| Person oppdaterte profil | Finn person → Oppdater person (navn, e-post, mobiltelefon) |
 | Nytt skjemasvar | Opprett person + (valgfritt) Legg til gruppemedlem basert på skjemaet |
 
 Subsplash → B1 er den eneste retningen Subsplashs app støtter akkurat nå.
@@ -52,10 +52,10 @@ Følg [Subsplashs veiledning for Zapier-integrasjon](https://support.subsplash.c
 ### 3. Bygg Zapen «registrer en gave» {#3-build-the-record-a-donation-zap}
 
 1. **Utløser**: Subsplash: Ny gave
-2. **Handling**: B1.church: Finn person (etter e-post)
+2. **Handling**: B1.church: Finn eller opprett person (etter e-post; map fornavn, etternavn og e-post for givere som er nye)
 3. **Handling**: B1.church: Legg til gave, med personens ID fra steg 2. Map beløp, dato, fond, metode = «Online», notes = Subsplash-transaksjons-ID-en.
 
-B1s *Finn person* stopper Zapen med feilen «No person found» når ingen samsvarer. Et filter- eller Path-steg kan derfor ikke forgrene seg på det. For å håndtere førstegangsgivere slår du på Zapiers feilhåndtering for steget Finn person, og i feilbanen kjører du B1.church: Opprett person → B1.church: Legg til gave (med den nyopprettede personens ID).
+*Finn eller opprett person* matcher hele giverens e-postadresse og legger personen til i B1 når ingen har den, så førstegangsgivere trenger ikke et eget steg. Handlingen *Finn person* er det strengere valget: den stopper Zapen med feilen «No person found» når ingen samsvarer.
 
 Slå på Zapen. Fremtidige Subsplash-gaver havner i **B1 Admin → Gaver** i løpet av sekunder.
 

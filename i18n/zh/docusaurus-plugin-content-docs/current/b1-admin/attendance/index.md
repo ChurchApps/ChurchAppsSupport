@@ -19,10 +19,20 @@ B1 Admin 中的考勤板块让你全面掌握教会的到场情况，以及各�
 
 页面主区域显示以下内容：
 
-- **Rooms**——本周有人签到的每个小组，以及签到人数（对于设有签到容量的小组，还会显示容量进度条）。点击某个小组即可打开。
+- **Rooms**——本周有人签到的每个小组，以及签到人数（对于设有签到容量的小组，还会显示容量进度条）。点击某个小组即可打开，或点击其旁边的 **Today** 查看今天该房间内的人员。
 - **Guests**——本周以访客身份签到的人员。点击姓名即可打开其记录。
 - **Last 13 weeks**——每周签到次数的小型柱状图，以及其中有签到记录的周数。其 **All years** 链接可打开报表。
 - **Headcounts this week**——为本周聚会登记的人数。
+
+### 查看今日某房间内的人员 {#seeing-who-is-in-a-room-today}
+
+点击 **Rooms** 列表中某个房间旁边的 **Today**，会打开一个以该房间命名的窗口（例如"Kids Room 1 today"）。窗口列出今天在该房间场次中签到的所有人员，按签到时间从早到晚排列，顶部显示摘要，例如"12 人已签到，3 人尚未被接走"。
+
+每一行显示该人员的姓名以及[签到详情](recording-attendance.md#check-in-details)：**Checked In**，以及在有记录时显示的 **Checked In By**、**Checked Out** 和 **Picked Up By**。如果该房间今天有多个聚会时间，则会增加一列 **Service Time**。点击姓名即可打开该人员的记录（前提是你有查看人员的权限）。如果今天没有人在该房间签到，窗口会显示"今天没有人在此房间签到"。
+
+:::tip
+在聚会期间，可以用此功能一眼看出"托儿所里还有谁？"：凡是没有 **Checked Out** 时间的人，都尚未被接走。
+:::
 
 ## 操作 {#actions}
 
@@ -43,6 +53,20 @@ B1 Admin 中的考勤板块让你全面掌握教会的到场情况，以及各�
 ### Kiosk {#kiosk}
 
 点击 **Kiosk** 打开 **Kiosk Theme** 设置，在此可设置签到亭的背景图片和待机屏幕。**Check-in kiosk, QR, and labels** 链接会带你进入完整的 [B1 CheckIn 设置](check-in.md)，其中还包括二维码访客登记以及[标签设计器](labels.md)。签到亭的颜色来自 **Mobile > App Theme**。
+
+## 谁能看到什么 {#who-sees-what}
+
+考勤页面仅向角色允许的人员显示各部分内容：
+
+| 页面部分 | 所需权限 |
+|------------------|-------------------|
+| 本周总数、**Rooms**、**Guests**、**Headcounts this week** 以及 **Today** 房间列表 | **View Attendance** |
+| **Last 13 weeks** 图表和 **All years** 报表 | 图表需要 **View Attendance Summary**；**All years** 需要 **View Attendance** |
+| **Enter headcount** | **Edit Attendance** |
+| **Setup** | **Edit Services** |
+| **Kiosk** | **Edit Attendance** 或 **Edit Church Settings** |
+
+如果没有 **View Attendance**，页面只会显示标题以及你被允许使用的操作。记录谁出席需要在每个小组的页面上进行，并且需要 **Edit Attendance**——请参阅[记录考勤](recording-attendance.md)。权限名称与 **Edit Permissions** 面板中显示的一致；请参阅[配置权限](../settings/roles-permissions.md#configuring-permissions)。
 
 ## 后续步骤 {#next-steps}
 

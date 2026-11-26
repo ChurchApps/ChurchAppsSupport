@@ -35,6 +35,8 @@ Hvis en frivillig er tilordnet to posisjoner som overlapper i tid innenfor samme
 ### Blokkerte datoer {#blockout-dates}
 Frivillige kan angi datoer de ikke er tilgjengelige i B1-appen. Hvis noen er tilordnet en plan som faller innenfor en av deres blokkerte datoer, viser valideringspanelet konflikten automatisk, slik at du kan finne en erstatning.
 
+De samme frivillige viser også et rødt merke **Unavailable** ved siden av navnet sitt i posisjonslisten, i dialogen **Assign Position** og i rutenettet på [Planoversikt](./plans-overview.md). Ansatte kan legge inn blokkeringsdatoer for frivillige som ikke bruker appen, fra kortet **Block-out dates** for teamet (se [Blokkeringsdatoer](./plans.md#block-out-dates)).
+
 ### Konflikter på tvers av planer {#cross-plan-conflicts}
 Valideringen sjekker også alle planene dine samtidig. Hvis den samme frivillige er tilordnet to ulike planer som overlapper i tid — for eksempel en gudstjeneste kl. 09 og en gudstjeneste kl. 10 som begge varer til kl. 10:30 — markerer B1 Admin personen som dobbeltbooket på tvers av planer.
 
@@ -42,6 +44,8 @@ Valideringen sjekker også alle planene dine samtidig. Hvis den samme frivillige
 Hvis en frivillig har [planleggingspreferanser](./plans.md#scheduling-preferences), varsler panelet deg når et oppdrag strider mot dem: når de er planlagt flere ganger denne måneden enn deres **Maks antall ganger per måned**, når ingen av planens tider samsvarer med deres **Foretrukne gudstjenestetider**, eller når de har bedt om ikke å tjene samme dag som husstanden sin, og et familiemedlem også er planlagt.
 
 Når alt stemmer, står det **Planen er gyldig.** i panelet.
+
+For at B1 skal varsle lederne dine om ubesatte posisjoner og ubekreftede frivillige noen dager før hver gudstjeneste, slår du på [varsler om manglende ledere](./plans.md#leader-gap-alerts) for planleggingstypen.
 
 :::tip
 Du trenger ikke gjøre noe for å kjøre validering — den oppdateres automatisk hver gang du legger til eller endrer et oppdrag. Følg bare med på panelet mens du bygger planen.

@@ -14,7 +14,7 @@ Hinahayaan ka ng pahina ng iyong profile sa member portal na i-update ang iyong 
 
 ## Training Video {#training-video}
 
-<YouTube id="SKqr2A_jdRQ" title="Pag-update ng Iyong Profile at mga Abiso" next="Pagsali sa Grupo at Pakikipag-chat Dito" nextUrl="/docs/b1-church/groups/browsing-groups" />
+<YouTube id="coxyPn5d5Mg" title="Pag-update ng Iyong Profile at mga Abiso" next="Pagsali sa Grupo at Pakikipag-chat Dito" nextUrl="/docs/b1-church/groups/browsing-groups" />
 
 <div class="prereqs">
 <h4>Bago Ka Magsimula</h4>
@@ -31,10 +31,10 @@ I-tap ang larawan ng iyong profile sa itaas na app bar, o i-tap ang **Edit Profi
 
 Ang mga seksyong ito ay naglalaman ng impormasyong nakikita ng iyong simbahan sa iyong talaan ng tao:
 
-- **Photo & name** -- i-tap ang **Change Photo** para mag-upload ng bagong larawan, at i-edit ang iyong **Title**, First, Middle, at Last name. Para sa **Title**, pumili ng mungkahi (Mr, Mrs, Miss, Ms, Dr, Prof, Rev, o Pastor) o i-type ang sarili mo, hanggang 10 karakter.
-- **Contact** -- Email, Mobile Phone, Home Phone, Work Phone, Birth Date, at ang iyong Address (kalye, lungsod, estado, at zip). Kung i-on mo ang text reminders sa [Notification Preferences](./notification-preferences.md), ipapadala ang mga ito sa iyong mobile number.
+- **Photo & name** -- i-tap ang **Change Photo** para mag-upload ng bagong larawan, o ang **Remove photo** (lumalabas kapag may larawan ka) para alisin ang sa iyo, at i-edit ang iyong **Title**, First, Middle, at Last name. Para sa **Title**, pumili ng mungkahi (Mr, Mrs, Miss, Ms, Dr, Prof, Rev, o Pastor) o i-type ang sarili mo, hanggang 10 karakter.
+- **Contact** -- Email, Mobile Phone, Home Phone, Work Phone, Birth Date, Anniversary, at ang iyong address (**Address Line 1**, **Address Line 2**, **City**, **State**, at **Zip**). Kung i-on mo ang text reminders sa [Notification Preferences](./notification-preferences.md), ipapadala ang mga ito sa iyong mobile number.
 
-Gawin ang iyong mga pagbabago sa panel at i-tap ang **Save Changes**.
+Gawin ang iyong mga pagbabago sa panel at i-tap ang **Save Changes**. Maaaring PNG o JPG ang mga larawan, at awtomatikong ginugupit sa 4:3 at inaayos ang laki. Kapag nagsara ka ng panel na may hindi pa nase-save na pagbabago, magtatanong ang app ng "Discard changes?" -- i-tap ang **Keep** para bumalik sa mga ito o **Discard** para itapon. Kung aalisin mo ang iyong larawan at susuriin ng iyong simbahan ang mga pagbabago sa profile, makikita ng staff ang kahilingang **Remove photo**, at ibaba ang larawan kapag na-apply nila ito.
 
 :::info
 Kung nangangailangan ng pag-apruba ng iyong simbahan ang mga pagbabago sa direktoryo, sasabihin ng pahina ang "Changes to your profile go to church staff for approval." at ang button ay magsasabing **Submit for Approval** -- ang iyong mga pag-edit ay ipinapadala bilang kahilingan sa halip na agad na maipatupad. Tingnan ang [Pag-apruba ng mga Pagbabago sa Profile](/docs/b1-admin/profile/approving-profile-changes) para malaman kung paano ito sinusuri ng iyong simbahan.
@@ -42,24 +42,38 @@ Kung nangangailangan ng pag-apruba ng iyong simbahan ang mga pagbabago sa direkt
 
 ## Household {#household}
 
-Ipinapakita ng seksyong Household ang iba pang taong nakakabit sa iyong sambahayan, bawat isa ay may kanilang tungkulin sa sambahayan (Head, Spouse, Child, at iba pa). I-tap ang isang miyembro ng sambahayan para tingnan ang kanyang mga detalye.
+Ipinapakita ng seksyong Household ang iba pang taong nakakabit sa iyong sambahayan, bawat isa ay may kanilang tungkulin sa sambahayan (Head, Spouse, Child, at iba pa). I-tap ang isang miyembro ng sambahayan para tingnan ang kanyang mga detalye, o i-tap ang **Edit** sa tabi ng bata para i-update ang kanyang profile (tingnan ang [Pag-edit ng Profile ng Bata](#editing-a-childs-profile)).
 
 Para magdagdag ng miyembro ng pamilya na wala pa sa sistema:
 
 1. I-tap ang **Add Family Member**.
 2. Ilagay ang kanyang **First Name**. Ang **Last Name** ay nakapunan na ng apelyido mo; palitan ito kung iba ang sa kanya.
-3. Opsyonal na idagdag ang kanyang **Title** at **Mobile Phone**.
+3. Opsyonal na idagdag ang kanyang **Title**, **Email**, at **Mobile Phone**, at i-tap ang **Add Photo** para bigyan siya ng larawan.
 4. Piliin ang kanyang **Household Role**: **Head**, **Spouse**, **Child**, o **Other** (ang default).
 5. I-tap ang **Add**. Lilitaw sila sa ilalim ng **Pending Family Members** kasama ang kanilang tungkulin; i-tap ang **Remove** para alisin ang sinuman sa listahan. Ulitin para sa iba pa.
 6. I-tap ang **Save Changes** (o **Submit for Approval**).
 
 Kung sinusuri ng iyong simbahan ang mga pagbabago sa direktoryo, ipapadala ang mga bagong miyembro ng pamilya kasama ng iba mo pang pagbabago para aprubahan ng iyong simbahan. Kung hindi, idadagdag sila sa iyong sambahayan agad pagkatapos mong mag-save.
 
+### Pag-edit ng Profile ng Bata {#editing-a-childs-profile}
+
+Kung ikaw ang **Head** o **Spouse** ng iyong sambahayan, maaari kang magpadala ng mga update para sa mga batang kasama rito, gaya ng bagong larawan, naitamang birth date, o phone number.
+
+1. Buksan ang **Your profile** at hanapin ang seksyong **Household**.
+2. I-tap ang **Edit** sa tabi ng bata. Bubukas ang kanyang profile na may tala na "Changes for this family member go to church staff for approval."
+3. I-tap ang **Edit** sa **Photo & name** o **Contact**, gawin ang mga pagbabago, at i-tap ang **Submit for Approval**.
+
+Ipinapadala ang iyong mga pagbabago sa staff ng simbahan bilang kahilingan, at maa-update ang record ng bata kapag inaprubahan ito ng staff. Tingnan ang [Pag-apruba ng mga Pagbabago sa Profile](/docs/b1-admin/profile/approving-profile-changes#requests-for-a-child) para malaman kung paano ito sinusuri ng iyong simbahan.
+
+:::info
+Lumalabas ang **Edit** sa tabi lamang ng mga miyembro ng sambahayan na may role na **Child** (at hindi 18 pataas), at kapag sinusuri ng iyong simbahan ang mga pagbabago sa profile. Kung hindi, o kung bubuksan mo ang profile ng ibang adult, sasabihin ng app na hindi nito maipapadala ang mga pagbabagong iyon; hilingin sa staff ng simbahan na i-update ang sinumang iba.
+:::
+
 ## Account {#account}
 
 Pinamamahalaan ng seksyong Account ang iyong login sa halip na ang iyong church profile. I-tap ang **Edit** para buksan ito:
 
-- **Display Name** -- ang unang pangalan at apelyidong nakikita sa iyong login (hiwalay sa pangalan sa iyong church profile).
+- **Display Name** -- ang unang pangalan at apelyidong nakikita sa iyong login (hiwalay sa pangalan sa iyong church profile). Lumalabas ang **Save** nitong button kapag binago mo ito.
 - **Change Email** -- i-update ang email address na ginagamit mo sa pag-sign in.
 - **Change Password** -- ilagay ang kasalukuyan mong password, pagkatapos ang bago mong password nang dalawang beses. Dapat hindi bababa sa 8 karakter ang bagong password mo.
 
@@ -67,7 +81,7 @@ May sariling button na **Save** ang bawat bahagi.
 
 ## Privacy {#privacy}
 
-Ipinapakita ng seksyong Privacy kung sino ang makakakita ng iyong impormasyon sa contact sa kabuuan ng ChurchApps. I-tap ang **Change** para buksan ang **Visibility Preferences**:
+Ipinapakita ng seksyong Privacy kung **Shown in the directory** ka o **Hidden from the directory**, at kung sino ang makakakita ng iyong impormasyon sa contact sa kabuuan ng ChurchApps. I-tap ang **Change** para buksan ang **Visibility Preferences**:
 
 - **Hide me from the member directory** -- isang switch na tuluyang nag-aalis sa iyo sa [member directory](../community/member-directory.md).
 - **Address Visibility**, **Phone Visibility**, at **Email Visibility** -- bawat isa ay may sariling dropdown, para halimbawa ay maibahagi mo ang iyong email sa buong simbahan habang mas pribado ang iyong address. Ito ang mga opsyon:

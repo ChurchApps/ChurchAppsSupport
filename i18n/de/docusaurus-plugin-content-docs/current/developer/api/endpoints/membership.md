@@ -13,7 +13,7 @@ Das Membership-Modul verwaltet Personen, Gemeinden, Gruppen, Haushalte, Rollen, 
 
 **Basispfad:** `/membership`
 
-## Personen
+## Personen {#people}
 
 Basispfad: `/membership/people`
 
@@ -249,6 +249,8 @@ Basispfad: `/membership/questions`
 | GET | `/sort/:id/down` | JWT | — | Eine Frage in der Sortierreihenfolge nach unten verschieben |
 | POST | `/` | JWT | Formularzugriff | Fragen erstellen oder aktualisieren (vergibt die Sortierreihenfolge automatisch) |
 | DELETE | `/:id?formId=` | JWT | Formularzugriff | Eine Frage löschen |
+
+Die optionale Eigenschaft `showIf` einer Frage (`{ questionId, value }` oder `null`) macht sie bedingt: Das Formular zeigt sie nur, wenn die Frage `questionId` beantwortet ist oder, wenn `value` gesetzt ist, mit diesem Wert beantwortet ist (bei einem Auslöser vom Typ Kontrollkästchen, wenn `value` unter den angekreuzten Auswahlmöglichkeiten ist). Der Formular-Renderer in `@churchapps/apphelper` (`QuestionVisibility`) blendet nicht erfüllte Fragen aus, überspringt sie bei den Prüfungen auf Pflichtantworten und Zahlungen und verwirft ihre Antworten aus der Einsendung. Eine Bedingung, die auf eine gelöschte Frage verweist, wird ignoriert.
 
 ## Antworten
 

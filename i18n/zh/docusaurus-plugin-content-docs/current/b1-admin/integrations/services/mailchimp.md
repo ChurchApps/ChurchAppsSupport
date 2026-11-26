@@ -44,7 +44,7 @@ description: "以标签的形式，将 B1 Admin 的人员及小组或已保存�
 4. 相关事件已预先勾选；取消勾选你不需要的项目（例如保留人员事件，但略过小组标签）。
 5. 保存。B1 会在接受之前先向 Mailchimp 验证密钥与受众名单——若有输入错误，会立即失败并显示原因。
 
-你可以随时重新打开该 webhook，并点击 **Send Test Event** 以重新验证连接（对于 Mailchimp，此操作会检查你的密钥与受众名单，而不会发送示例订阅者）。每次同步尝试都会记录在该 webhook 的传送历史中，并附上 Mailchimp 的实际回应；失败的传送会以递增的间隔自动重试，为期约五天。
+你可以随时重新打开该 webhook，并点击 **Send Test Event** 以重新验证连接（对于 Mailchimp，此操作会检查你的密钥与受众名单，而不会发送示例订阅者）。每次同步尝试都会记录在该 webhook 的传送历史中，并附上 Mailchimp 的实际回应；失败的传送会以递增的间隔自动重试，为期约十一天。
 
 ## 初始导入 {#initial-import}
 
@@ -64,9 +64,9 @@ description: "以标签的形式，将 B1 Admin 的人员及小组或已保存�
 - **标签名称即为小组／名单名称**。重新命名小组或名单后，新的标签会以新名称开始使用；旧标签会保留在既有订阅者身上，直到你在 Mailchimp 中将其移除。
 - **Mailchimp 的联络人上限仍然适用**——如果同步导致免费方案的受众名单超过上限，传送历史中会记录 `Member limit reached` 错误。
 
-## 其他范例（Zapier／Make） {#other-recipes-zapier--make}
+## 其他范例（Zapier） {#other-recipes-zapier}
 
-除了受众名单同步之外的其他用途——例如在 `donation.created` 时为奉献者加上标签、由 Mailchimp 反向同步到 B1，或同步到完全不同的电子邮件平台（Constant Contact、Brevo 等）——仍可通过 [Zapier](../zapier.md) 或 [Make](../make.md) 实现，它们会由相同的 webhook 事件触发：
+除了受众名单同步之外的其他用途——例如在 `donation.created` 时为奉献者加上标签、由 Mailchimp 反向同步到 B1，或同步到完全不同的电子邮件平台（Constant Contact、Brevo 等）——仍可通过 [Zapier](../zapier.md) 实现，它会由相同的 webhook 事件触发：
 
 - **为奉献者加上标签**：B1 *New Donation* → B1 *Find Person* → Mailchimp *Add Subscriber to Tag*（`Gave-2026`）
 - **双向同步**：Mailchimp *New Subscriber* → B1 *Create Person*

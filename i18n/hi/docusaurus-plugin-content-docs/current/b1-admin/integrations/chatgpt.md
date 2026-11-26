@@ -42,7 +42,7 @@ key ही वह चीज़ है जो ChatGPT को *आपके* च�
 
 1. [B1 Admin](https://admin.b1.church) में लॉग इन करें और [Settings → Developer](https://admin.b1.church/settings/developer) पर जाएँ।
 2. **API Keys** tab पर, **New API Key** पर क्लिक करें और उसका नाम `ChatGPT` रखें।
-3. **Scopes:** चुनें कि ChatGPT क्या कर सकता है। हर क्षेत्र में एक **read** box (केवल देखना) और एक **write** box (बदलाव करना) होता है। पक्का नहीं? शुरू करने के लिए केवल **read** boxes चेक करें।
+3. **Scopes:** चुनें कि ChatGPT क्या कर सकता है। अधिकांश क्षेत्रों में एक **read** box (केवल देखना) और एक **write** box (बदलाव करना) होता है; forms में केवल **forms:write** है। पक्का नहीं? शुरू करने के लिए केवल **read** boxes चेक करें।
 4. **Save** पर क्लिक करें, फिर key को **Copy** करें (यह `cak_` से शुरू होती है)। यह केवल एक बार दिखाई जाती है।
 
 ---

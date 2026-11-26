@@ -29,7 +29,7 @@ description: "B1 Admin의 감사 로그에서 누가 로그인했는지, 사람 
    - **Action**(작업) -- 수행된 작업입니다(예: Donation Saved, Login Success, Note Updated).
    - **Entity**(개체) -- 영향을 받은 기록의 유형과 ID입니다.
    - **IP Address**(IP 주소) -- 작업을 수행한 사용자의 IP 주소입니다.
-4. 행 시작 부분의 화살표를 클릭하면 세부 정보를 볼 수 있습니다. 변경된 각 필드의 **Old Value**(이전 값)와 **New Value**(새 값)가 표로 표시되며, 삭제 작업의 경우 **Deleted Record**(삭제된 기록)가 표시됩니다.
+4. 행 시작 부분의 화살표를 클릭하면 세부 정보를 볼 수 있습니다. 변경된 각 필드의 **Old Value**(이전 값)와 **New Value**(새 값)가 표로 표시되며(변경된 필드는 강조 표시됩니다), 삭제 작업의 경우 **Deleted Record**(삭제된 기록)가 표시됩니다. B1에 해당 기록의 이전 항목이 없으면 **No previous entry found; showing submitted values only.**(이전 항목을 찾을 수 없음. 제출된 값만 표시합니다.)라고 표시됩니다. 변경 내용이 매우 큰 경우에는 줄여서 저장되며 **Details were truncated and this entry cannot be undone.**(세부 정보가 잘렸으며, 이 항목은 되돌릴 수 없습니다.)로 표시됩니다.
 
 ## 로그 필터링 {#filtering-the-log}
 
@@ -45,6 +45,7 @@ description: "B1 Admin의 감사 로그에서 누가 로그인했는지, 사람 
   - **Groups**(그룹) -- 그룹 관리 작업입니다.
   - **Forms**(양식) -- 양식 제출 활동입니다.
   - **Settings**(설정) -- 구성 변경입니다.
+  - **Security**(보안) -- 2단계 로그인의 켜기, 끄기, 재설정, 비밀번호 및 이메일 변경, 다른 사용자로 로그인하는 작업 등 계정 보안 변경입니다.
 - **Start Date**(시작일) -- 이 날짜 이후의 항목을 표시합니다.
 - **End Date**(종료일) -- 이 날짜까지의 항목을 표시합니다.
 
@@ -57,9 +58,25 @@ description: "B1 Admin의 감사 로그에서 누가 로그인했는지, 사람 
 - **login**(로그인) -- 파란색 칩. 로그인 성공과 실패 시도를 추적합니다.
 - **person**(사람) -- 파란색 칩. 사람 기록의 생성, 수정, 삭제를 추적합니다.
 - **permission**(권한) -- 빨간색 칩. 접근 권한이 부여되거나 취소되는 시점을 추적합니다.
+- **security**(보안) -- 빨간색 칩. 계정 보안 변경을 추적합니다(아래 참조).
 - **donation**(헌금) -- 초록색 칩. 헌금 기록 변경을 추적합니다.
 - **form**(양식) -- 주황색 칩. 양식 제출 활동을 추적합니다.
 - **group**(그룹), **settings**(설정), 그리고 **userchurch**(사용자 교회) 같은 기타 분류 -- 회색 칩.
+
+## 보안 항목 {#security-entries}
+
+사람들이 로그인하는 방식의 변경 사항을 검토하려면 **Category** 필터에서 **Security**(보안)를 선택하세요. 이 항목들은 **Action**(작업) 열에 읽기 쉬운 이름으로 표시됩니다.
+
+- **Two-factor sign-in turned on**(2단계 로그인 켜짐)
+- **Two-factor sign-in turned off**(2단계 로그인 꺼짐)
+- **Two-factor sign-in reset**(2단계 로그인 재설정됨)
+- **Password changed**(비밀번호 변경됨)
+- **Email changed**(이메일 변경됨)
+- **Logged in as another user**(다른 사용자로 로그인됨) -- 누군가 다른 사용자로 B1에 로그인했습니다.
+
+:::tip
+직원이 떠난 뒤이거나 계정이 잘못 사용되었다고 의심되면 **Security** 분류를 확인하세요. 알아보지 못하는 비밀번호나 이메일 변경은 해당 사람에게 확인해 볼 가치가 있습니다.
+:::
 
 ## 사람과 그룹의 메모 기록 {#note-history-on-people-and-groups}
 
@@ -71,6 +88,10 @@ description: "B1 Admin의 감사 로그에서 누가 로그인했는지, 사람 
 4. **Entity**(개체) 열에서 사람 또는 그룹 메모의 ID를 클릭하면 해당 사람이나 그룹의 메모로 돌아갑니다.
 
 감사 로그를 열 수 없는 직원에게는 이러한 표시 없이 메모 목록만 보입니다.
+
+## 일괄 작업과 가져오기 {#bulk-actions-and-imports}
+
+사람 일괄 작업이나 B1 Transfer 가져오기로 이루어진 변경은 기록 하나마다 로그에 쓰이며, 각 기록에는 소속된 배치가 표시됩니다. 이를 묶어서 보거나 30일 이내에 배치 전체를 되돌리려면 **Settings** 아래의 [배치](../settings/batches.md) 페이지를 사용하세요. 그곳의 **View Results** 대화상자에도 같은 항목이 나열되며, 되돌리기가 성공하면 복원된 기록마다 이 로그에 일치하는 *undone*(되돌려짐) 항목이 기록됩니다.
 
 ## 로그 내보내기 {#exporting-the-log}
 

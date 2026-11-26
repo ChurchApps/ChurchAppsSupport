@@ -71,7 +71,7 @@ Commons ist die gemeinsame Moderationswarteschlange für nutzerseitig eingereich
 
 ### Auf Commons zugreifen
 
-1. Öffnen Sie im Panel der Serververwaltung den Tab **Commons**.
+1. Wählen Sie im Panel der Serververwaltung links in der Liste **Commons**.
 2. Sie sehen drei Unter-Tabs: **Queue** (Warteschlange), **Reports** (Meldungen) und **Assets** (Inhalte).
 
 Eine eingeschränkte Rolle **Musikbearbeitung** kann ebenfalls den Tab Queue sehen, ist aber daran gehindert, Einreichungen zu genehmigen, die die Rechte oder die Lizenzierung eines Liedes ändern.
@@ -102,7 +102,7 @@ Die zugrunde liegende Datenstruktur und den Lebenszyklus von Einreichungen finde
 
 Gemeinden können von Gemeinde verfasste E-Mails (E-Mails an Gruppen, Nachfass-E-Mails aus Formularen, E-Mails aus Workflows und Einladungen zu Konten) erst versenden, nachdem ein Server-Admin sie genehmigt hat. So wird verhindert, dass von Bots registrierte Gemeinden die gemeinsame Absenderadresse von ChurchApps für Spam missbrauchen.
 
-1. Öffnen Sie im Panel der Serververwaltung den Tab **Churches**.
+1. Wählen Sie im Panel der Serververwaltung links in der Liste **Churches**.
 2. Jede Gemeinde zeigt einen Chip **Group Email**: **Approved** (grün) oder **Not approved** (umrandet).
 3. Klicken Sie auf den Chip und bestätigen Sie, um die Gemeinde zu genehmigen oder eine Genehmigung zu widerrufen.
 

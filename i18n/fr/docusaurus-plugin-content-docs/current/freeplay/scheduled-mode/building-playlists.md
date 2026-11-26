@@ -31,15 +31,17 @@ Pour connecter un fournisseur :
 1. Allez dans **Fournisseurs**.
 2. Repérez le fournisseur dans **Disponibles** et cliquez sur **Connecter**.
 3. Connectez-vous à votre compte auprès de ce fournisseur :
-   - Certains fournisseurs, comme Dropbox, Google Drive et OneDrive, ouvrent une fenêtre de connexion. Si rien n'apparaît, autorisez les fenêtres contextuelles pour admin.freeplay.church.
-   - D'autres fournisseurs affichent un lien et un code. Visitez le lien, saisissez le code et approuvez l'accès. La boîte de dialogue se met à jour toute seule une fois l'opération terminée.
+   - **Dropbox**, **Google Drive**, **OneDrive** et **GO! Curriculum** ouvrent une fenêtre de connexion. La ligne l'indique, par exemple **Se connecter avec Google · ouvre une fenêtre**. Si rien n'apparaît, autorisez les fenêtres contextuelles pour admin.freeplay.church. Fermer la fenêtre annule la connexion.
+   - **SignPresenter** et **B1.Church** affichent un lien et un code. Visitez le lien, saisissez le code (un bouton de copie se trouve à côté) et approuvez l'accès. La boîte de dialogue affiche **En attente de votre autorisation...** et se met à jour toute seule une fois l'opération terminée.
 4. Lorsque vous voyez **Compte lié avec succès !**, le fournisseur passe dans **Connectés**.
 
-Les fournisseurs connectés proposent trois actions :
+Les fournisseurs connectés proposent jusqu'à trois actions :
 
-- **Parcourir** -- Naviguer dans les dossiers du fournisseur
-- **Actualiser** -- Renouveler la connexion au fournisseur
-- **Délier** -- Déconnecter le compte
+- **Parcourir** -- Naviguer dans les dossiers du fournisseur, dans une boîte de dialogue identique à celle qui s'ouvre lors de l'ajout d'éléments à une liste de lecture
+- **Actualiser** -- Renouveler la connexion au fournisseur. Affiché uniquement pour les comptes liés
+- **Délier** -- Déconnecter le compte immédiatement, sans confirmation. Les listes de lecture qui utilisent ses fichiers restent telles quelles, mais les écrans ne peuvent plus récupérer ces fichiers tant que vous ne reconnectez pas le compte
+
+Les fournisseurs publics ne proposent que **Parcourir**, car il n'y a rien à connecter.
 
 :::info
 Les connexions aux fournisseurs dans FreePlay Admin appartiennent à toute l'église, et non à une personne ou à une seule télévision. Les écrans planifiés obtiennent leurs fichiers via ces connexions : vous n'avez donc pas à vous connecter à chaque fournisseur sur chaque télévision.
@@ -49,11 +51,11 @@ Les connexions aux fournisseurs dans FreePlay Admin appartiennent à toute l'ég
 
 ## La page Listes de lecture
 
-La page **Listes de lecture** répertorie chaque liste de lecture avec son nombre d'éléments, sa durée totale, son lieu d'utilisation (**Boucle par défaut** pour un groupe, ou le nombre de planifications) et sa date de dernière mise à jour. Chaque ligne propose ces actions :
+La page **Listes de lecture** répertorie chaque liste de lecture dans un tableau avec son **Nom**, son nombre d'**Éléments**, sa **Durée** totale, son **Utilisée par** (**Boucle par défaut · Accueil** pour un groupe, **2 planifications**, ou **Non planifiée**) et sa date de **Mise à jour**. Utilisez **Rechercher des listes de lecture** pour filtrer la liste. Chaque ligne propose ces actions :
 
-- **Présenter** -- Lire la liste de lecture en plein écran dans votre navigateur
-- **Modifier** -- Ouvrir l'éditeur de liste de lecture
-- **Dupliquer** -- Créer une copie nommée « (copie) »
+- **Présenter** -- Lire la liste de lecture en plein écran dans votre navigateur. Uniquement affiché lorsque la liste comporte des éléments
+- **Modifier** -- Ouvrir l'éditeur de liste de lecture. Cliquer sur le nom a le même effet
+- **Dupliquer** -- Créer une copie nommée « (copie) » et l'ouvrir
 
 ## Créer une liste de lecture
 
@@ -65,11 +67,11 @@ La page **Listes de lecture** répertorie chaque liste de lecture avec son nombr
 
 L'éditeur de liste de lecture affiche les **Éléments** de votre liste à gauche et **Ajouter depuis un fournisseur** à droite.
 
-1. À droite, choisissez un onglet de fournisseur. Pour ajouter une autre source, cliquez sur **Connecter un autre**, ce qui ouvre la page **Fournisseurs**.
-2. Cliquez sur les dossiers pour y entrer. Utilisez le fil d'Ariane pour remonter.
-3. Cliquez sur un fichier pour l'ajouter à la fin de la liste de lecture. Les fichiers déjà présents dans la liste sont marqués comme sélectionnés.
-4. Pour ajouter d'un seul coup tout le contenu du dossier actuel, cliquez sur **Tout ajouter**. Le bouton indique le nombre de fichiers qui ne sont pas encore dans la liste.
-5. Cliquez sur **Enregistrer** en haut de l'éditeur.
+1. À droite, choisissez un onglet de fournisseur. Seuls les fournisseurs connectés sont listés. Pour ajouter une autre source, cliquez sur **Connecter un autre**, ce qui ouvre la page **Fournisseurs**.
+2. Cliquez sur les dossiers pour y entrer. Utilisez le fil d'Ariane pour remonter. Un dossier vide affiche **Rien dans ce dossier.**
+3. Cliquez sur un fichier pour l'ajouter à la fin de la liste de lecture. Chaque carte de fichier indique **Image**, **Vidéo** ou **Audio**, avec la durée lorsque le fournisseur la communique. Les fichiers déjà présents dans la liste sont marqués d'une coche.
+4. Pour ajouter d'un seul coup tout le contenu du dossier actuel, cliquez sur **Tout ajouter**. Le bouton indique le nombre de fichiers qui ne sont pas encore dans la liste, par exemple **Tout ajouter (6)**.
+5. Cliquez sur **Enregistrer** en haut de l'éditeur. Le résumé affiche **Éléments · 8 · 2:30**.
 
 :::warning
 Les modifications ne sont enregistrées qu'après un clic sur **Enregistrer**. Cliquez sur **Annuler** pour quitter sans enregistrer.
@@ -80,24 +82,24 @@ Les modifications ne sont enregistrées qu'après un clic sur **Enregistrer**. C
 Dans la liste **Éléments** à gauche :
 
 - **Réordonner** -- Faites glisser un élément par sa poignée à gauche
-- **Durée d'affichage des images** -- Les images restent affichées 10 secondes par défaut. Modifiez le nombre de secondes à côté d'une image
-- **Vidéos** -- Les vidéos affichent **Lecture jusqu'à la fin** et durent leur longueur complète
+- **Durée d'affichage des images** -- Les images restent affichées 10 secondes par défaut. Modifiez le nombre de secondes à côté d'une image (1 seconde est le minimum)
+- **Vidéos** -- Les vidéos affichent **Lecture jusqu'à la fin** et durent leur longueur complète, avec la durée indiquée après lorsque le fournisseur la communique
 - **Retirer** -- Supprimer un élément de la liste de lecture
 
-Le résumé en haut indique le nombre d'éléments et la durée totale de la liste de lecture.
+Chaque élément affiche sa miniature, son titre et sa provenance, par exemple **Dropbox · Accueil / bienvenue.jpg**. Le résumé en haut indique le nombre d'éléments et la durée totale de la liste de lecture, en comptant la durée communiquée de chaque vidéo lorsqu'elle est disponible.
 
 ## Renommer, dupliquer et supprimer
 
-Le panneau à gauche de l'éditeur indique où la liste de lecture est utilisée. Il propose aussi ces actions :
+Le panneau à gauche de l'éditeur affiche une pile des trois premières miniatures, le nombre d'éléments et la durée totale, ainsi que l'endroit où la liste de lecture est utilisée : une pastille **Boucle par défaut · Accueil** pour chaque groupe qui la diffuse en boucle, et **Utilisée par 2 planifications** ou **Pas encore planifiée**, ainsi que la date de dernier enregistrement. Il propose aussi ces actions :
 
-- **Présenter** -- Lire la liste de lecture dans votre navigateur
-- **Renommer** -- Modifier le nom de la liste de lecture
+- **Présenter** -- Lire la liste de lecture dans votre navigateur. Désactivé tant que la liste est vide
+- **Renommer** -- Modifier le nom de la liste de lecture. Le nouveau nom est enregistré immédiatement
 - **Dupliquer** -- Créer une copie à modifier séparément
-- **Supprimer** -- Retirer la liste de lecture. Les planifications qui la diffusent reviennent à la boucle par défaut du groupe
+- **Supprimer** -- Retirer la liste de lecture après confirmation. Les planifications qui la diffusent reviennent à la boucle par défaut du groupe
 
 ## Présenter une liste de lecture dans votre navigateur
 
-Cliquez sur **Présenter** pour lire la liste de lecture en plein écran dans votre navigateur. C'est pratique pour prévisualiser une liste ou pour la diffuser depuis un ordinateur portable connecté à un projecteur. Déplacez la souris pour afficher la barre de commandes, puis utilisez ces touches :
+Cliquez sur **Présenter** pour lire la liste de lecture en plein écran dans votre navigateur. C'est pratique pour prévisualiser une liste ou pour la diffuser depuis un ordinateur portable connecté à un projecteur. La liste boucle. Déplacez la souris pour afficher la barre de commandes, qui indique par exemple **Boucle d'accueil · 2 sur 8 — Bienvenue.jpg** avec **Suivant :** et une barre de progression, puis se masque après quelques secondes. Utilisez ces touches :
 
 | Touche | Action |
 |---|---|

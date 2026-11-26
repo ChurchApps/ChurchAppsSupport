@@ -118,6 +118,31 @@ description: "在 B1 Admin 中一次更新多位人员的会员状态、婚姻�
 2. 选择工作流程
 3. 点击 **Apply**
 
+### 电子邮件所选人员 {#email-selected-people}
+
+向你所选的每个人发送格式化的电子邮件。对于可以编辑小组成员的工作人员，**Actions** 菜单中会出现 **Email**。
+
+1. 点击 **Actions** → **Email**
+2. **Email N Selected People**（电子邮件给 N 位所选人员）对话框会显示其中将收到电子邮件的人数；没有电子邮件地址的人员会被跳过
+3. 也可以选择性地从 **Load Template (optional)** 中选择一个已保存的电子邮件，然后输入 **Subject** 并撰写讯息。合并栏位标记（**First Name**、**Last Name**、**Display Name**、**Email**、**Church Name**）会自动填入每位收件人各自的资料
+4. 勾选 **Send me a copy**（同时寄一份副本给我），即可同时将相同的电子邮件寄到你自己的地址
+5. 点击 **Send Email**。摘要会显示已发送的电子邮件数量以及被跳过的人数
+
+此操作使用的电子邮件发送、教会审查与每日限制，与[发送电子邮件给小组](../groups/group-members.md#emailing-group-members)相同。
+
+### 短信所选人员 {#text-selected-people}
+
+一旦你的教会连接了[短信服务商](../settings/church-settings.md#texting)，可以发送短信的工作人员也会在 **Actions** 菜单中看到 **Text**。
+
+1. 点击 **Actions** → **Text**
+2. **Text N Selected People**（短信给 N 位所选人员）对话框会显示其中将收到短信的人数。没有手机号码的人员，以及已退出短信的人员，会被跳过
+3. 也可以选择性地从 **Load Template (optional)** 中选择一则已保存的讯息，然后输入你的讯息。点击占位符标记（**First Name**、**Last Name**、**Display Name**、**Church Name**）即可将其个人化
+4. 点击 **Send**
+
+:::tip
+将这些操作与筛选条件或[已保存的名单](./searching-people.md)结合使用，即可锁定特定对象，例如本月到访过的所有人，而无需先建立小组。
+:::
+
 ### 删除人员 {#delete-people}
 
 将所选人员从你的教会资料库中删除：
@@ -132,6 +157,9 @@ description: "在 B1 Admin 中一次更新多位人员的会员状态、婚姻�
 
 你无法选取自己，因此也无法批量删除或批量编辑你自己的记录。
 
+## 撤销批量操作
+
+**Set Membership Status**（设置会员状态）、**Set Marital Status**（设置婚姻状况）、**Set Gender**（设置性别）、**Set Directory Opt-Out**（设置通讯录退出）、**Set Campus**（设置校区）、**Add to Group**（加入小组）、**Remove from Group**（从小组移除）和 **Delete**（删除）各自都会被记录为一个批次。如果其中某项操作套用到了错误的人员，拥有 **Edit Church Settings**（编辑教会设置）权限的管理员可以打开**设置 > Batches**，找到该批次（例如 *Bulk update 42 people*），并在 30 天内点击 **Undo**（撤销），将所有受影响的记录恢复原状。若有人在批量操作之后编辑过某笔记录，该记录会被跳过。**Set Custom Field**（设置自定义栏位）与 **Add to Workflow**（加入工作流程）不会被记录为批次。参见[批次](../settings/batches.md)。
 
 ## 最佳实践 {#best-practices}
 

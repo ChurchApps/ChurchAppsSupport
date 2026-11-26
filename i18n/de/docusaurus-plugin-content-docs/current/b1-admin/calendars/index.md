@@ -14,10 +14,10 @@ Der Bereich Kalender in B1 Admin ermöglicht es Ihnen, kuratierte Kalender für 
 ## Ihre Kalender ansehen {#viewing-your-calendars}
 
 1. Öffnen Sie in B1 Admin das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) (die Suchleiste oben links), klappen Sie **Kalender** auf und klicken Sie auf **Kalender**.
-2. Die Seite Kalender listet alle Ihre Kalender in einer Tabelle mit Namen und Status auf. Verwenden Sie das Feld **Kalender suchen**, um die Liste zu filtern. Warten Buchungs- oder Ereignisanfragen, öffnet ein Link **ausstehende Genehmigungen** oben die [Genehmigungen](./approvals.md).
+2. Die Seite Kalender listet alle Ihre Kalender in einer Tabelle mit Namen und Status auf. Verwenden Sie das Feld **Kalender suchen**, um die Liste zu filtern; eine Zeile wie *2 von 5 Kalendern* zeigt, wie viele passen, mit **Zurücksetzen** zum Zurücksetzen. Warten Buchungs- oder Ereignisanfragen, öffnet ein Link **ausstehende Genehmigungen** oben die [Genehmigungen](./approvals.md).
 3. Fahren Sie mit der Maus über eine Zeile, um ihren Link **Ereignisse verwalten** anzuzeigen, der den Kalender öffnet, sowie den Link **Bearbeiten**, mit dem Sie ihn umbenennen oder löschen können.
 
-Der Bereich Kalender und jede Seite darin erfordern die Berechtigung **Inhalte bearbeiten**. Das Menü **Kalender** enthält **Kalender**, **Verfügbarkeit**, **Räume & Ressourcen**, **Genehmigungen** und **Anmeldungen**.
+Der Bereich Kalender und jede Seite darin erfordern die Berechtigung **Inhalte bearbeiten**. Das Menü **Kalender** enthält **Kalender** (**/calendars**), **Verfügbarkeit** (**/calendars/availability**), **Räume & Ressourcen** (**/calendars/rooms**), **Genehmigungen** (**/calendars/approvals**) und **Anmeldungen** (**/registrations**). Zwei weitere Berechtigungen, beide im Bereich **Inhalte** von [Rollen & Berechtigungen](../settings/roles-permissions.md), erweitern oder begrenzen, was Personen hier tun können: **Kalenderkonflikte & Genehmigungen lösen** erlaubt es, Anfragen auf der Seite Genehmigungen ohne **Inhalte bearbeiten** zu entscheiden, und **Anmeldungen anzeigen** / **Anmeldungen bearbeiten** steuern, wer Anmeldelisten lesen und ändern darf.
 
 ## Was Sie tun können {#what-you-can-do}
 
@@ -27,8 +27,10 @@ Der Bereich Kalender und jede Seite darin erfordern die Berechtigung **Inhalte b
 - **Kuratierte Kalender erstellen** – Führen Sie Ereignisse aus mehreren Gruppen in einer einzigen Kalenderansicht zusammen, für einen umfassenden Überblick über alles, was in Ihrer Kirche geschieht. Details finden Sie unter [Kuratierter Kalender](./curated-calendar.md).
 - **Räume und Ressourcen verwalten** – Buchbare Räume und Ausstattung im Blick behalten und Genehmigungsanfragen bearbeiten. Details finden Sie unter [Räume & Ressourcen](./rooms-resources.md).
 - **Verfügbarkeit einsehen** – Alle Raum- und Ressourcenbuchungen in einem Kalender sehen und Räume für kommende Ereignisse buchen. Details finden Sie unter [Verfügbarkeitskalender](./availability.md).
-- **Anfragen genehmigen** – Anfragen für Räume, Ressourcen und Ereignisse genehmigen oder ablehnen. Siehe [Kalender-Genehmigungen](./approvals.md).
-- **Anmeldungen verwalten** – Die Anmeldung zu Ereignissen aktivieren und sehen, wer sich angemeldet hat. Siehe [Anmeldung zu Ereignissen aktivieren](./creating-calendars.md#enabling-event-registration) und [Kostenpflichtige Anmeldungen](./paid-registrations.md).
+- **Anfragen genehmigen** – Anfragen für Räume, Ressourcen und Ereignisse genehmigen oder ablehnen, mit optionaler Begründung. Siehe [Kalender-Genehmigungen](./approvals.md).
+- **Personen erinnern** – Vor einem Ereignis Push-, E-Mail- und Textnachrichten an seine Gruppe oder seine Angemeldeten senden. Siehe [Ereigniserinnerungen](./event-reminders.md).
+- **Anmeldungen entgegennehmen** – Die Anmeldung zu Ereignissen aktivieren und dann die Anmeldeliste bearbeiten: Teilnehmende hinzufügen, exportieren, stornieren, wiederherstellen und nachrücken lassen. Siehe [Anmeldung zu Ereignissen aktivieren](./creating-calendars.md#enabling-event-registration) und [Anmeldungen verwalten](./managing-registrations.md).
+- **Für Ereignisse Gebühren erheben** – Kostenpflichtige Teilnehmendentypen, Zusatzoptionen, Rabattcodes, Anzahlungen, Zahlung später sowie Erfassen von Zahlungen und Rückerstattungen. Siehe [Kostenpflichtige Anmeldungen](./paid-registrations.md).
 
 :::info
 Kalender arbeiten eng mit [Gruppen](../groups/creating-groups.md) zusammen. Wenn Gruppen Ereignisse geplant haben, können diese in Ihre Kalender übernommen werden. Auf der Seite [Kalender erstellen](./creating-calendars.md) erfahren Sie, wie Sie Gruppen mit Kalendern verbinden.
@@ -36,7 +38,11 @@ Kalender arbeiten eng mit [Gruppen](../groups/creating-groups.md) zusammen. Wenn
 
 ## Nächste Schritte {#next-steps}
 
-- [Kalender erstellen](./creating-calendars.md) – Einen neuen Kalender einrichten und Gruppen verbinden
-- [Kuratierter Kalender](./curated-calendar.md) – Ereignisse aus mehreren Gruppen in einer Ansicht zusammenführen
-- [Räume & Ressourcen](./rooms-resources.md) – Buchbare Räume und Ausstattung verwalten
-- [Verfügbarkeitskalender](./availability.md) – Raum- und Ressourcenbuchungen einsehen und verwalten
+- [Kalender erstellen](./creating-calendars.md) – Einen neuen Kalender einrichten, Gruppen verbinden, .ics-Dateien importieren sowie Ereignisse hinzufügen und bearbeiten
+- [Kuratierter Kalender](./curated-calendar.md) – Ereignisse aus mehreren Gruppen in einer Ansicht zusammenführen und teilen
+- [Anmeldungen verwalten](./managing-registrations.md) – Ereignisse mit Anmeldung finden und die Anmeldeliste bearbeiten
+- [Kostenpflichtige Anmeldungen](./paid-registrations.md) – Teilnehmendentypen, Auswahlen, Rabattcodes, Zahlungen und Wartelisten
+- [Ereigniserinnerungen](./event-reminders.md) – Gruppenmitglieder oder Angemeldete vor einem Ereignis erinnern
+- [Räume & Ressourcen](./rooms-resources.md) – Buchbare Räume, Ausstattung, Sperrzeiten und Ereignisvorlagen verwalten
+- [Kalender-Genehmigungen](./approvals.md) – Anfragen für Räume, Ressourcen und Ereignisse entscheiden
+- [Verfügbarkeitskalender](./availability.md) – Raum- und Ressourcenbuchungen einsehen, verwalten und exportieren

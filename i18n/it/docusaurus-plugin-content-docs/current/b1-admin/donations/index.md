@@ -37,15 +37,38 @@ La pagina **[Ricevute di donazione](giving-statements.md)** genera le ricevute d
 
 ### Donazioni fallite {#failed-gifts}
 
-**Donazioni fallite** elenca le donazioni online ricorrenti che il gateway di pagamento non è riuscito a riscuotere, con il donatore, l'importo, la data e il messaggio del gateway, e un pulsante **Riprova**. Vedi [Donazioni ricorrenti non riuscite](online-giving-setup.md#failed-recurring-gifts).
+**[Donazioni fallite](failed-gifts.md)** elenca le donazioni online ricorrenti che il gateway di pagamento non è riuscito a riscuotere, con il donatore, l'importo, la data e il messaggio del gateway, e un pulsante **Riprova**. B1 ricorda al donatore via email finché la donazione non viene pagata.
 
 ### Importazione Stripe {#stripe-import}
 
 Se accetti donazioni online tramite Stripe, lo strumento **[Importazione Stripe](stripe-import.md)** ti permette di importare quelle transazioni in B1 Admin, così tutto resta in un unico sistema.
 
+## Donazioni nella scheda di una persona {#giving-on-a-persons-record}
+
+Fuori dalla sezione Donazioni, ogni scheda persona in **Persone** ha una scheda **Donazioni** con le donazioni di quest'anno e una vista completa delle offerte: ogni donazione registrata, una **Ricevuta** stampabile per qualsiasi anno, un'esportazione **CSV**, e strumenti per donare a nome del donatore e gestire le sue donazioni ricorrenti e i metodi di pagamento salvati. Vedi [Donazioni nella scheda di una persona](person-giving.md).
+
 ## Donazioni online {#online-giving}
 
-B1 Admin si integra con **Stripe**, **Kingdom Funding** e **Paystack** per accettare donazioni online. Una volta configurato, i membri possono donare dal tuo sito B1.church e quelle donazioni compaiono automaticamente nei tuoi registri. Vedi [Configurazione delle donazioni online](online-giving-setup.md) per iniziare.
+B1 Admin si integra con **Stripe**, **Kingdom Funding** e **Paystack** per accettare donazioni online. Una volta configurato, i membri possono donare dal tuo sito B1.church e quelle donazioni compaiono automaticamente nei tuoi registri. Vedi [Configurazione delle donazioni online](online-giving-setup.md) per iniziare, e il [Riferimento delle impostazioni donazioni](giving-settings.md) per sapere cosa fa ogni campo sotto **Impostazioni > Donazioni**.
+
+## Chi può vedere cosa {#who-can-see-what}
+
+L'accesso alla sezione Donazioni è controllato dai permessi **Donazioni** in [Ruoli e permessi](../settings/roles-permissions.md):
+
+| Pagina o azione | Permesso richiesto |
+|----------------|-------------------|
+| Dashboard **Riepilogo**, elenco **Fondi**, **Campagne**, **Ricevute di donazione** | **Visualizza riepilogo donazioni** |
+| Vista **Donatori inattivi**, le donazioni nella pagina Ricevute di donazione | **Visualizza donazioni** |
+| Elenco **Lotti** | **Visualizza riepilogo donazioni** oppure **Inserisci donazioni** |
+| Apertura di un lotto, pagina di dettaglio di un fondo, **Link di donazione** di un fondo, stampa di una ricevuta | **Visualizza donazioni** |
+| Creare lotti e inserire donazioni nei lotti aperti | **Inserisci donazioni** (oppure **Modifica donazioni**) |
+| Chiudere o riaprire un lotto, eliminare un lotto, modificare fondi e campagne, aggiungere impegni, rimborsare, **Registra una donazione**, donare a nome di un donatore | **Modifica donazioni** |
+| Pagina **Donazioni fallite** | **Visualizza donazioni**; **Riprova** richiede **Modifica donazioni** |
+| **Importazione Stripe** | **Modifica donazioni**, e il fornitore della chiesa deve essere Stripe |
+| Donazioni nella scheda di una persona | **Visualizza donazioni**; **Registra una donazione** richiede **Modifica donazioni** |
+| **Impostazioni > Donazioni** e **Privacy donazioni** | **Modifica impostazioni** |
+
+Chi ha **Inserisci donazioni** ma non **Visualizza riepilogo donazioni** vede solo **Lotti** nella sezione **Donazioni** del menu.
 
 :::tip
 Se sei nuovo alle donazioni in B1 Admin, inizia [configurando i tuoi fondi](funds.md), poi [crea il tuo primo lotto](batches.md) e [registra le donazioni](recording-donations.md) al suo interno.
@@ -54,9 +77,14 @@ Se sei nuovo alle donazioni in B1 Admin, inizia [configurando i tuoi fondi](fund
 ## Prossimi passi {#next-steps}
 
 - [Registrare le donazioni](recording-donations.md) -- inserisci le donazioni in un lotto
+- [Donazioni nella scheda di una persona](person-giving.md) -- storico, ricevuta, donazioni ricorrenti e metodi di pagamento di un donatore
 - [Lotti di donazioni](batches.md) -- organizza le donazioni in gruppi
 - [Gestire i fondi](funds.md) -- configura e gestisci le categorie di donazione
+- [Campagne e impegni](campaigns.md) -- monitora un obiettivo di raccolta fondi e gli impegni dei membri
 - [Ricevute di donazione](giving-statements.md) -- genera le ricevute fiscali per i donatori
 - [Configurazione delle donazioni online](online-giving-setup.md) -- collega Stripe, Kingdom Funding o Paystack
+- [Riferimento delle impostazioni donazioni](giving-settings.md) -- ogni campo sotto Impostazioni > Donazioni
+- [Donazioni ricorrenti non riuscite](failed-gifts.md) -- riprova gli addebiti ricorrenti rifiutati e ricontatta i donatori
+- [Multi-valuta](multi-currency.md) -- donazioni e totali in più di una valuta
 - [Importazione Stripe](stripe-import.md) -- importa le transazioni online
 - [Report sulle donazioni](donation-reports.md) -- visualizza e filtra i riepiloghi delle donazioni

@@ -50,11 +50,39 @@ description: "自定义签到时打印的姓名牌和接送单模板，包括字
 
 标签由模块构成——即放置在标签上的各个内容块。点击 **Add Block** 面板中的按钮即可添加一个模块：
 
-- **Fields（字段）**——在打印时填入一个值。姓名牌提供 **Display Name**、**First Name**、**Last Name**、**Nickname**、**Nametag Notes**（人员记录上的备注）、**Birthday This Week**（当人员生日位于签到日期前后 3 天内时为 true）、**Sessions**（其签到的聚会时间和教室）、**Security Code**、**Date** 和 **Church Name**。接送单提供 **Children**、**Children & Allergies**、**Security Code**、**Date** 和 **Church Name**。
+- **Fields（字段）**——在打印时填入一个值。姓名牌和接送单提供的字段不同（见下方的[姓名牌和接送单字段](#nametag-and-pickup-slip-fields)）。
 - **Text（文本）**——你输入的静态文字（用于标题、标签或说明）
 - **Barcode（条形码）**——某个字段的 Code 128 或 Code 39 条形码，例如安全码
 - **QR Code（二维码）**——某个字段的二维码
 - **Box（方框）**——带有可选填充颜色和边框的矩形
+
+### 姓名牌和接送单字段 {#nametag-and-pickup-slip-fields}
+
+姓名牌提供以下字段：
+
+| 字段 | 打印内容 |
+|-------|-------------|
+| **Display Name**、**First Name**、**Last Name**、**Nickname** | 人员记录中的姓名 |
+| **Nametag Notes** | 人员记录上的 **Name Tag Notes**，例如过敏信息 |
+| **Birthday This Week** | 当人员生日位于签到日期前后 3 天内时为 `true`（适用于条件设置） |
+| **Age** | 人员的整数年龄。2 岁以下的儿童改为以月为单位打印，例如 `18 mo`。若档案中没有出生日期，则留空。 |
+| **Grade** | 人员记录中的年级，例如 `PreK` 或 `3` |
+| **Birth Date** | 人员的出生日期，采用签到平板的日期格式 |
+| **Check-in Type** | **Member**、**Guest** 或 **Volunteer**，即在签到亭家庭页面上所选的类型 |
+| **Checked In By Name** | 在签到亭上为该家庭办理签到的成年人姓名 |
+| **Checked In By Phone** | 该成年人的电话号码（依次为手机、住宅电话、工作电话） |
+| **Sessions** | 人员签到的聚会时间和教室 |
+| **Security Code**、**Date**、**Church Name** | 接送安全码、今天的日期以及你的教会名称 |
+
+接送单提供 **Children**、**Children & Allergies**、**Security Code**、**Date** 和 **Church Name**。
+
+在没有模板时打印的内置姓名牌，不包含 Age、Grade、Birth Date、Check-in Type 或 Checked In By。如需打印这些内容，请将它们添加到你自己的模板中。
+
+**Checked In By** 显示的是家庭在签到亭上搜索的姓名或电话所对应的人员，但仅当该人员明确为成年人时才会显示：即未在家庭中被标记为 **Child**，并且按出生日期已满 18 岁，或在没有出生日期时为家庭中的 **Head** 或 **Spouse**。如果搜索的是儿童的姓名，或无法确定该人员为成年人，这两个字段将留空打印。请添加 **Condition** 为 **Is not blank**，以免打印出空白的"Checked in by"行。
+
+:::tip
+使用 **Check-in Type** 可以让志愿者胸牌看起来有所不同。例如，添加一个方框或"VOLUNTEER"文字模块，并设置条件为 **Check-in Type** **Equals** **Volunteer**；或仅为访客显示"Welcome!"模块。
+:::
 
 ### 定位和设置模块样式 {#positioning-and-styling-blocks}
 
@@ -65,7 +93,7 @@ description: "自定义签到时打印的姓名牌和接送单模板，包括字
 - **Align（对齐）**——左对齐、居中或右对齐
 - **Symbology（编码类型）** 和 **Value（值）**——用于条形码和二维码
 - **Fill（填充）** 和 **Border（边框）**——用于方框
-- **Condition（条件）**——**Always** 表示始终显示该模块。选择一个字段后，可设置仅当该字段**不为空**、**为空**、**等于**或**不等于**某个值时才显示该模块。例如，仅在填写了姓名牌备注时才显示备注，或仅当 **Birthday This Week** 等于 `true` 时才显示生日图案。
+- **Condition（条件）**——**Always** 表示始终显示该模块。选择一个字段后，可设置仅当该字段**不为空**、**为空**、**等于**或**不等于**某个值时才显示该模块。例如，仅在填写了姓名牌备注时才显示备注，或仅当 **Birthday This Week** 等于 `true` 时才显示生日图案。当条件字段为 **Check-in Type** 时，**Value** 不是文本框，而是 **Member**、**Guest** 和 **Volunteer** 的列表，并且无论签到亭使用何种语言，都能正确匹配。
 
 点击 **Remove Block** 可删除所选模块。
 

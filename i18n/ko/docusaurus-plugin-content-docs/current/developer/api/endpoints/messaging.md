@@ -287,10 +287,11 @@ SMS 문자 제공업체, 그룹 문자 메시지, 전달 추적을 관리합니�
 | GET | `/inboundUrl` | JWT | `texting.send` 또는 `settings.edit` | `{ url }` — 제공업체에 붙여넣을 교회의 수신(STOP) 웹훅 URL입니다. |
 | POST | `/inbound/:churchId/:token` | 공개 | — | 제공업체의 수신 메시지 웹훅입니다. `token`은 교회 ID의 HMAC입니다. 정확히 중지 단어(`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`)인 답장은 일치하는 모든 사람을 `optedOut`으로 표시하고 `allowSms`를 끕니다. `{ optedOut: <count> }`를 반환하며, 다른 답장은 `{ optedOut: 0 }`을 반환합니다. |
 | GET | `/preview/:groupId` | JWT | — | 그룹 문자의 수신자를 미리 봅니다(대상, 수신 거부, 전화번호 없음 수). |
+| POST | `/preview` | JWT | `texting.send` | 사람 목록의 수신자를 미리 봅니다. 본문: `{ personIds }`. `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`를 반환합니다. 사람 페이지의 **Text** 일괄 작업을 지원합니다. |
 | GET | `/sent` | JWT | — | 교회의 발송된 모든 문자 기록을 조회합니다. |
 | GET | `/sent/:id/details` | JWT | — | 수신자별 전달 로그와 함께 발송된 문자를 조회합니다. |
 | POST | `/providers` | JWT | — | 문자 제공업체를 저장합니다(일괄). API 자격 증명을 암호화합니다. |
-| POST | `/send` | JWT | — | 그룹의 모든 대상 구성원에게 SMS를 보냅니다. 본문: `{ groupId, message }`. 병합 필드(`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`)는 수신자마다 해석됩니다. |
+| POST | `/send` | JWT | `texting.send` | 그룹의 모든 대상 구성원 또는 사람 목록에 SMS를 보냅니다. 본문: `{ groupId, message }` 또는 `{ personIds, message }`. 휴대폰 번호가 없거나 수신 거부한 사람은 건너뜁니다. 병합 필드(`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`)는 수신자마다 해석됩니다. |
 | POST | `/sendPerson` | JWT | — | 한 사람에게 SMS를 보냅니다. 본문: `{ personId, phoneNumber, message }`. 병합 필드가 해석되며, 해석된 텍스트가 기록됩니다. |
 | DELETE | `/providers/:id` | JWT | — | 문자 제공업체를 삭제합니다. |
 
@@ -330,8 +331,9 @@ Authorization: Bearer <token>
 | GET | `/sendStatus` | JWT | `groupMembers.edit` 또는 `tasks.admin` | 교회의 그룹 이메일 상태입니다: `{ approved, paused, remaining, requested }`. B1Admin의 이메일 보내기 대화상자와 워크플로의 **이메일 보내기** 동작이 이메일이 발송되지 않을 때 경고하는 데 사용합니다. |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | 지원팀에 교회의 그룹 이메일 승인을 요청합니다(교회당 주 1회 이하). |
 | GET | `/preview/:groupId` | JWT | — | 그룹의 이메일 전달을 미리 봅니다(대상 수신자 수, 이메일이 없는 구성원). |
+| POST | `/preview` | JWT | `groupMembers.edit` | 사람 목록의 이메일 전달을 미리 봅니다. 본문: `{ personIds }`. `{ totalMembers, eligibleCount, noEmailCount }`를 반환합니다. 사람 페이지의 **Email** 일괄 작업을 지원합니다. |
 | POST | `/` | JWT | — | 이메일 템플릿을 만들거나 업데이트합니다(일괄). |
-| POST | `/send` | JWT | — | 그룹의 모든 구성원에게 템플릿 이메일을 보냅니다. 본문: `{ groupId, subject, htmlContent }` |
+| POST | `/send` | JWT | `groupMembers.edit` | 그룹의 모든 구성원 또는 사람 목록에 템플릿 이메일을 보냅니다. 본문: `{ groupId, subject, htmlContent, sendCopy? }` 또는 `{ personIds, subject, htmlContent, sendCopy? }`. `sendCopy: true`이고 한 건 이상 성공적으로 발송되면 보낸 사람도 사본을 받습니다(병합 필드는 보낸 사람의 정보로 채워지며, 교회의 일일 한도에 포함됩니다). 응답에는 이때 `copySent`가 포함됩니다. |
 | DELETE | `/:id` | JWT | — | 이메일 템플릿을 삭제합니다. |
 
 ### 예시: 그룹에 이메일 보내기 {#example-send-email-to-group}

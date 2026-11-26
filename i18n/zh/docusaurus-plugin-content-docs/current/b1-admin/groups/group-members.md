@@ -22,7 +22,7 @@ description: "在 B1 Admin 中添加、移除小组成员并指定负责人，�
 ## 将成员添加到小组 {#adding-members-to-a-group}
 
 1. 在[跳转菜单](../introduction.md#getting-around-with-the-jump-menu)中，选择 **People > Groups**，然后点击你要管理的小组。
-2. 在小组页面的 **Members**（成员）板块中，点击 **All members**（所有成员）。（团队和事工会直接打开其成员列表。）
+2. 在小组页面的 **Members**（成员）板块中，点击 **All members**（所有成员）。（团队和事工会直接打开其成员列表；它们是带有 *team* 或 *ministry* 标签的小组，团队页面还会显示 **Block-out dates**（停用日期）。参见[事工、团队与计划类型](../serving/ministries-and-teams.md)。）
 3. 在成员列表下方的 **Add Person**（添加人员）框中，输入你想添加的人员姓名，然后按 **Enter** 或点击搜索图标。已在小组中的人员不会出现在搜索结果中。若要通过姓名以外的其他字段查找人员，请点击 **Advanced**（高级）。
 4. 在搜索结果中点击该人员的姓名，或点击其旁边的添加图标。
 5. 该人员现在会出现在小组成员列表中。如果其档案中有电子邮件地址，**Send Invite Email?**（发送邀请邮件？）对话框会询问是否向其发送邀请邮件；点击 **Send Invite**（发送邀请）或 **No Thanks**（不用了）。
@@ -31,7 +31,9 @@ description: "在 B1 Admin 中添加、移除小组成员并指定负责人，�
 在你输入任何内容之前，**Add Person** 框会显示一份简短的 **Recent people**（最近的人员）列表，你只需点击一下即可添加：首先是你在任何人员搜索中最近选择过的人员（会记住在此浏览器中的选择），然后是最近加入 B1 的人员。
 :::
 
-完成后，点击带有小组名称的 **Back to** 链接即可返回小组页面。小组页面会显示小组的摘要：**Members**（成员，附有 **All members**（所有成员））、**Sessions**（聚会，附有 **All sessions**（所有聚会））、**Calendar**（日历，附有 **All events**（所有活动））以及 **Health**（健康状况，附有 **See health**（查看健康状况））。每个链接都会打开完整视图；**See health** 会显示小组的成员、加入、离开和流失人数，以及成员变化、考勤、年龄和性别的图表。如果你是该小组的负责人之一，页面还会显示 **Leader notes**（负责人笔记）（见下文[负责人笔记](#leader-notes)）。如果有表单关联到该小组，还会出现 **Linked forms**（关联表单）板块（见下文[关联表单](#linked-forms)）。
+完成后，点击带有小组名称的 **Back to** 链接即可返回小组页面。在那里，**Members**（成员）板块会显示前几位成员、成员和负责人的人数，以及待处理的加入申请数量。页面其余部分请参见[小组页面](./group-page.md)。
+
+成员列表包含 **Name**（姓名）列和 **Role**（角色）列，负责人会显示 **Leader** 标记。添加和移除成员以及更改负责人，需要 **Edit Group Members**（编辑小组成员）权限；拥有 **View Group Members**（查看小组成员）（或 **View Attendance** / **Edit Attendance**）权限的人员可以查看名单，但无法更改。只有在你有权查看人员时，姓名才会链接到人员记录。
 
 ### 添加尚未在 B1 中的人员 {#adding-someone-who-isnt-in-b1-yet}
 
@@ -90,8 +92,11 @@ description: "在 B1 Admin 中添加、移除小组成员并指定负责人，�
 3. 可选择从 **Load Template (optional)**（加载模板（可选））中选择已保存的电子邮件，或从头撰写消息。点击 **Manage Templates**（管理模板）可创建或编辑模板。
 4. 输入 **Subject**（主题）。你可以点击字段标签插入合并字段：**First Name**（名字）（`{{firstName}}`）、**Last Name**（姓氏）（`{{lastName}}`）、**Display Name**（显示名称）（`{{displayName}}`）、**Email**（电子邮件）（`{{email}}`）、**Church Name**（教会名称）（`{{churchName}}`），以及 **Group Name**（小组名称）（`{{groupName}}`），后者会自动填入小组的名称。
 5. 使用格式编辑器撰写**邮件正文**。这里同样可以使用合并字段。发送前，点击 **Preview**（预览）标签检查消息。
-6. 点击 **Send Email**（发送电子邮件）。
-7. 摘要会显示成功发送的邮件数量，以及被跳过的成员数量（因为没有电子邮件地址）。
+6. 可选择勾选 **Send me a copy**（给我发送一份副本），即可将同一封邮件也发送到你自己的邮箱。摘要会确认"已向您发送一份副本。"（若无法发送，则会发出警告）。
+7. 点击 **Send Email**（发送电子邮件）。
+8. 摘要会显示成功发送的邮件数量，以及被跳过的成员数量（因为没有电子邮件地址）。
+
+若要向精心挑选的一组人员而非整个小组发送电子邮件或短信，请在人员页面上选中他们，然后使用 **Actions** → **Email** 或 **Text**。参见[批量编辑](../people/bulk-editing.md#email-selected-people)。
 
 :::tip
 为每周更新、活动公告或代祷请求等定期沟通创建可重复使用的电子邮件模板。模板既节省时间，又能确保信息表达一致。
@@ -130,7 +135,9 @@ B1 上的所有教会都从同一个地址发送电子邮件（教会名称显�
 若要将小组成员名单下载为文件：
 
 1. 在小组的成员列表中，点击列表上方的 **Export**（导出）。
-2. 包含小组成员信息的 CSV 文件将下载到你的电脑中。
+2. 名为 `groupmembers.csv` 的 CSV 文件（包含小组成员信息）将下载到你的电脑中。
+
+该文件每位成员一行。除成员关系详情（小组和人员 ID、该人员是否为**负责人**、加入时间）外，每行还包含人员记录字段和联系方式：**personName**、**personEmail**、**personHomePhone**、**personMobilePhone**、**personWorkPhone**，以及 **personAddress1**、**personAddress2**、**personCity**、**personState** 和 **personZip**，另外还有会员状态、性别和出生日期等字段。
 
 CSV 导出适用于将数据导入其他工具，或保留离线记录。如需了解更多导出选项，请参见[导出数据](../people/exporting-data.md)。
 

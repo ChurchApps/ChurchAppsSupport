@@ -14,7 +14,7 @@ La pagina del profilo nel portale membri ti permette di aggiornare i tuoi dati d
 
 ## Video tutorial {#training-video}
 
-<YouTube id="SKqr2A_jdRQ" title="Aggiornare il profilo e le notifiche" next="Unirsi a un gruppo e chattare con il gruppo" nextUrl="/docs/b1-church/groups/browsing-groups" />
+<YouTube id="coxyPn5d5Mg" title="Aggiornare il profilo e le notifiche" next="Unirsi a un gruppo e chattare con il gruppo" nextUrl="/docs/b1-church/groups/browsing-groups" />
 
 <div class="prereqs">
 <h4>Prima di iniziare</h4>
@@ -31,10 +31,10 @@ Tocca la foto del profilo nella barra superiore dell'app, oppure tocca **Modific
 
 Queste sezioni contengono le informazioni che la tua chiesa vede nella tua scheda personale:
 
-- **Foto e nome** — tocca **Cambia foto** per caricare una nuova immagine, e modifica il tuo **Titolo**, il **Nome**, il **Secondo nome** e il **Cognome**. Per il **Titolo**, scegli un suggerimento (Sig., Sig.ra, Sig.na, Dott., Prof., Rev. o Pastore) oppure digita il tuo, fino a 10 caratteri.
-- **Contatto** — Email, Cellulare, Telefono di casa, Telefono di lavoro, Data di nascita e il tuo Indirizzo (via, città, provincia e CAP). Se attivi i promemoria via SMS in [Preferenze di notifica](./notification-preferences.md), questi verranno inviati al tuo numero di cellulare.
+- **Foto e nome** — tocca **Cambia foto** per caricare una nuova immagine, oppure **Rimuovi foto** (visibile quando hai una foto) per eliminare la tua, e modifica il tuo **Titolo**, il **Nome**, il **Secondo nome** e il **Cognome**. Per il **Titolo**, scegli un suggerimento (Sig., Sig.ra, Sig.na, Dott., Prof., Rev. o Pastore) oppure digita il tuo, fino a 10 caratteri.
+- **Contatto** — Email, Cellulare, Telefono di casa, Telefono di lavoro, Data di nascita, Anniversario e il tuo indirizzo (**Indirizzo riga 1**, **Indirizzo riga 2**, **Città**, **Provincia** e **CAP**). Se attivi i promemoria via SMS in [Preferenze di notifica](./notification-preferences.md), questi verranno inviati al tuo numero di cellulare.
 
-Apporta le modifiche nel pannello e tocca **Salva modifiche**.
+Apporta le modifiche nel pannello e tocca **Salva modifiche**. Le foto possono essere PNG o JPG e vengono ritagliate a 4:3 e ridimensionate automaticamente. Se chiudi un pannello con modifiche non salvate, l'app chiede "Scartare le modifiche?" -- tocca **Mantieni** per tornarci o **Scarta** per eliminarle. Se rimuovi la tua foto e la tua chiesa esamina le modifiche al profilo, lo staff vede una richiesta **Rimuovi foto** e la tua foto viene eliminata quando la applica.
 
 :::info
 Se la tua chiesa richiede l'approvazione per le modifiche alla rubrica, la pagina mostra il messaggio "Le modifiche al tuo profilo vengono inviate al personale della chiesa per l'approvazione." e il pulsante riporta **Invia per approvazione** -- le tue modifiche vengono inviate come richiesta invece di essere applicate subito. Consulta [Approvazione delle modifiche al profilo](/docs/b1-admin/profile/approving-profile-changes) per sapere come la tua chiesa le esamina.
@@ -42,24 +42,38 @@ Se la tua chiesa richiede l'approvazione per le modifiche alla rubrica, la pagin
 
 ## Nucleo familiare {#household}
 
-La sezione Nucleo familiare mostra le altre persone collegate al tuo nucleo, ognuna con il proprio ruolo familiare (Capofamiglia, Coniuge, Figlio e così via). Tocca un membro del nucleo per visualizzarne i dettagli.
+La sezione Nucleo familiare mostra le altre persone collegate al tuo nucleo, ognuna con il proprio ruolo familiare (Capofamiglia, Coniuge, Figlio e così via). Tocca un membro del nucleo per visualizzarne i dettagli, oppure tocca **Modifica** accanto a un figlio per aggiornarne il profilo (vedi [Modificare il profilo di un figlio](#editing-a-childs-profile)).
 
 Per aggiungere un familiare che non è ancora nel sistema:
 
 1. Tocca **Aggiungi membro della famiglia**.
 2. Inserisci il suo **Nome**. Il **Cognome** è precompilato con il tuo; modificalo se il suo è diverso.
-3. Facoltativamente, aggiungi il suo **Titolo** e il **Cellulare**.
+3. Facoltativamente, aggiungi il suo **Titolo**, **Email** e **Cellulare**, e tocca **Aggiungi foto** per dargli un'immagine.
 4. Scegli il suo **Ruolo familiare**: **Capofamiglia**, **Coniuge**, **Figlio** o **Altro** (l'impostazione predefinita).
 5. Tocca **Aggiungi**. Compariranno sotto **Membri della famiglia in attesa** con il loro ruolo; tocca **Rimuovi** per eliminare qualcuno dall'elenco. Ripeti per chiunque altro.
 6. Tocca **Salva modifiche** (oppure **Invia per approvazione**).
 
 Se la tua chiesa esamina le modifiche alla rubrica, i nuovi membri della famiglia vengono inviati insieme alle altre modifiche affinché la chiesa le approvi. In caso contrario, vengono aggiunti al tuo nucleo non appena salvi.
 
+### Modificare il profilo di un figlio {#editing-a-childs-profile}
+
+Se sei il **Capofamiglia** o il **Coniuge** del tuo nucleo, puoi inviare aggiornamenti per i figli che ne fanno parte, come una nuova foto, una data di nascita corretta o un numero di telefono.
+
+1. Apri **Il tuo profilo** e trova la sezione **Nucleo familiare**.
+2. Tocca **Modifica** accanto al figlio. Il suo profilo si apre con la nota "Le modifiche per questo membro della famiglia vanno al personale della chiesa per l'approvazione."
+3. Tocca **Modifica** su **Foto e nome** oppure su **Contatto**, apporta le modifiche e tocca **Invia per approvazione**.
+
+Le tue modifiche arrivano allo staff della chiesa come richiesta, e la scheda del figlio si aggiorna quando lo staff la approva. Consulta [Approvare le modifiche al profilo](/docs/b1-admin/profile/approving-profile-changes#requests-for-a-child) per sapere come la tua chiesa le esamina.
+
+:::info
+**Modifica** compare solo accanto ai membri del nucleo con ruolo **Figlio** (e che non hanno 18 anni o più), e solo quando la tua chiesa esamina le modifiche al profilo. Se la tua chiesa non lo fa, oppure apri il profilo di un altro adulto, l'app spiega che non può inviare quelle modifiche; chiedi allo staff della chiesa di aggiornare chiunque altro.
+:::
+
 ## Account {#account}
 
 La sezione Account gestisce il tuo accesso anziché il profilo della chiesa. Tocca **Modifica** per aprirla:
 
-- **Nome visualizzato** — il nome e il cognome mostrati nel tuo accesso (separati dal nome presente nel tuo profilo della chiesa).
+- **Nome visualizzato** — il nome e il cognome mostrati nel tuo accesso (separati dal nome presente nel tuo profilo della chiesa). Il suo pulsante **Salva** compare quando lo modifichi.
 - **Cambia email** — aggiorna l'indirizzo email che usi per accedere.
 - **Cambia password** — inserisci la password attuale, poi la nuova password due volte. La nuova password deve contenere almeno 8 caratteri.
 
@@ -67,7 +81,7 @@ Ogni parte ha il proprio pulsante **Salva**.
 
 ## Privacy {#privacy}
 
-La sezione Privacy mostra chi può vedere i tuoi dati di contatto in tutto ChurchApps. Tocca **Cambia** per aprire **Preferenze di visibilità**:
+La sezione Privacy mostra se sei **Visibile nella rubrica** o **Nascosto dalla rubrica**, e chi può vedere i tuoi dati di contatto in tutto ChurchApps. Tocca **Cambia** per aprire **Preferenze di visibilità**:
 
 - **Nascondimi dalla rubrica dei membri** — un interruttore che ti rimuove completamente dalla [rubrica dei membri](../community/member-directory.md).
 - **Visibilità dell'indirizzo**, **Visibilità del telefono** e **Visibilità dell'email** — ognuna ha un menu a tendina dedicato, così puoi, ad esempio, condividere la tua email con tutta la chiesa mantenendo più riservato il tuo indirizzo. Le opzioni sono:

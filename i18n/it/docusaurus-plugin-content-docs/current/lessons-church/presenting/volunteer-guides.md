@@ -1,13 +1,13 @@
 ---
 title: "Guide per i volontari"
-description: "Configurare guide specifiche per ruolo in Lessons.church, così ogni volontario vede solo i propri passaggi, e stamparle o condividerle prima della lezione."
+description: "Trovare le istruzioni di ogni ruolo di volontariato all'interno di una lezione di Lessons.church, e stampare la lezione in formato Colori, Copione o Lessons.church per il team."
 ---
 
 # Guide per i volontari
 
 <div class="article-intro">
 
-Ogni lezione su Lessons.church include guide personalizzate per specifici ruoli di volontariato. Invece di consegnare a ogni volontario l'intero piano della lezione, puoi indirizzarli a una guida che mostra solo le istruzioni rilevanti per il loro ruolo, mantenendo le cose semplici e focalizzate.
+Ogni sezione di una lezione è scritta come una sequenza di azioni Dire, Fare, Nota e Riprodurre, organizzate dietro le quinte per ruolo di volontariato. Questa guida spiega come funziona questa impaginazione, come stampare una lezione per i volontari che preferiscono la carta e come inviare la lezione giusta alle persone giuste.
 
 </div>
 
@@ -26,39 +26,38 @@ Le lezioni sono suddivise in **sezioni** (ad esempio, "Benvenuto", "Storia bibli
 - **Dire** -- Testo scritto che il volontario deve leggere o parafrasare.
 - **Fare** -- Un'azione fisica o un'attività da svolgere.
 - **Nota** -- Informazioni di contesto o promemoria per il volontario (non da leggere ad alta voce).
-- **Riprodurre** -- Un video o una clip audio da riprodurre per la classe.
+- **Riprodurre** -- Un video o una diapositiva da mostrare alla classe.
 
-Quando un volontario apre la sua guida, vede ogni sezione in ordine con solo le azioni assegnate al suo ruolo. Questo mantiene le cose semplici e focalizzate.
+Il fornitore del programma assegna ogni azione a un ruolo (ad esempio, "Conduttore" o "Conduttore di piccolo gruppo"), e le azioni di un ruolo restano raggruppate all'interno della sezione. La pagina della lezione, l'app B1 e i formati di stampa mostrano le azioni in quell'ordine ma non stampano i nomi dei ruoli, così l'intera sede si legge come un'unica guida continua. L'elenco **Sezioni** nella barra laterale permette di saltare da una sezione all'altra. I coordinatori possono vedere quale ruolo è responsabile di ogni azione nella pagina **Personalizza lezione**, che elenca sezioni, ruoli e azioni come un albero.
 
-## Visualizzazione di una guida per i volontari
+## Stampare una lezione {#printing-a-lesson}
 
-1. Apri la lezione per cui vuoi prepararti.
-2. Cerca l'elenco dei **ruoli** associati all'ambiente della lezione.
-3. Clicca sul nome di un ruolo per aprire la guida per quel ruolo.
+1. Apri la lezione e scegli la **Sede** per l'aula.
+2. Clicca sull'icona **Stampa** nella barra laterale. Si apre la finestra **Anteprima di stampa**.
+3. Scegli una scheda **Formato**:
+   - **Colori** (predefinito) -- Ogni sezione elenca le sue azioni raggruppate per tipo, con un'etichetta DIRE, FARE, NOTA o RIPRODURRE accanto a ogni gruppo. L'immagine della lezione, i nomi di studio e lezione, la sede e la descrizione vengono stampati in cima.
+   - **Copione** -- Un copione compatto con l'intestazione della lezione centrata e le azioni di ogni sezione in ordine, con uno stile per tipo.
+   - **Lessons.church** -- Le schede delle sezioni esattamente come appaiono sul sito.
+4. Clicca su **Stampa** per inviarla alla stampante o salvarla come PDF, poi su **Chiudi**.
 
-La guida mostra ogni sezione come una guida passo-passo. I volontari possono scorrerla su un telefono, tablet o computer durante la classe.
+I coordinatori possono anche stampare una lezione pianificata dal portale: apri la voce del calendario e clicca su **Anteprima / Stampa**, che apre la lezione nel Costruttore del formato lezione aperta con lo stesso pulsante **Anteprima di stampa**.
 
-## Stampa delle guide
+## Condividere le lezioni con i volontari
 
-Se i tuoi volontari preferiscono una copia cartacea, puoi stampare qualsiasi guida direttamente dal browser.
-
-1. Apri la guida per il ruolo desiderato.
-2. Usa la funzione **Stampa** del tuo browser (**Ctrl+P** o **Cmd+P**).
-3. Stampa la pagina o salvala come PDF per distribuirla successivamente.
-
-:::tip
-Condividi i link delle guide con i tuoi volontari in anticipo così possono rivedere le istruzioni prima della classe. Una rapida lettura durante la settimana aiuta tutti a sentirsi più preparati la domenica mattina.
-:::
+- **Link alla lezione** -- Copia l'indirizzo della pagina della lezione e invialo. I volontari non hanno bisogno di un account per aprirla.
+- **Condividi la pagina delle prossime lezioni** -- Ogni classe ha una pagina pubblica che elenca le sue prossime quattro lezioni pianificate. Vedi [Pagine della classe, feed e gruppi B1](../classrooms/sharing-and-feeds.md).
+- **Usa l'app B1** -- Collega la classe a un team di volontari, e i membri del team aprono la lezione corrente dalla scheda **Lezioni**. Vedi [Insegnare dall'app B1](./b1-teacher-view.md).
 
 ## Ruoli multipli
 
-Alcune lezioni hanno diversi ruoli -- ad esempio, un insegnante principale, un leader di piccolo gruppo e un volontario tecnico. Ogni ruolo ha la propria guida, quindi puoi avere tante guide specializzate quante ne richiede la lezione.
+Alcune lezioni hanno diversi ruoli -- ad esempio, un insegnante principale, un leader di piccolo gruppo e un volontario tecnico. Poiché le loro azioni sono raggruppate insieme, una copia stampata può essere evidenziata una volta per persona. Per vedere esattamente quali azioni appartengono a quale ruolo, apri la pagina **Personalizza** della lezione dal calendario della classe.
 
 :::info
-Se un ruolo non si applica alla tua classe, puoi nasconderlo utilizzando le funzionalità di [personalizzazione](../customization/customizing-lessons.md) così i tuoi volontari vedono solo i ruoli che contano.
+Se un ruolo non si applica alla tua classe, puoi rimuoverlo utilizzando le funzionalità di [personalizzazione](../customization/customizing-lessons.md) così le sue azioni scompaiono dalla lezione nell'app B1.
 :::
 
 ## Articoli correlati
 
-- [Modalità presentazione](./presenter-mode.md) -- Visualizzare la lezione su uno schermo mentre i volontari seguono le loro guide
+- [Modalità presentazione](./presenter-mode.md) -- Visualizzare i contenuti multimediali della lezione su uno schermo mentre i volontari seguono le loro guide
 - [Download e materiali](./downloads.md) -- Stampare schede attività e dispense per la tua classe
+- [Strumenti del formato lezione aperta](../admin/open-lesson-tools.md) -- Il costruttore che si apre da Anteprima / Stampa

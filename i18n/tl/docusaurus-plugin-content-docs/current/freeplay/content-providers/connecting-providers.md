@@ -1,13 +1,13 @@
 ---
 title: "Pagkonekta sa mga Provider"
-description: "Ikonekta ang FreePlay sa content provider gamit ang QR code, email login, o one-click access, at pamahalaan o putulin ang koneksyon mula sa Settings."
+description: "Ikonekta ang FreePlay sa content provider sa TV gamit ang QR code, isang one-time code, o walang sign-in, pagkatapos i-adjust ang Provider Settings nito o putulin ang koneksyon."
 ---
 
 # Pagkonekta sa mga Provider
 
 <div class="article-intro">
 
-Bago ka makapag-browse ng content mula sa isang provider, kailangan mo munang kumonekta dito. Ang ilang provider ay nangangailangan ng authentication sa pamamagitan ng QR code o email login, habang ang iba ay maaaring ikonekta sa isang click lang.
+Bago ka makapag-browse ng content mula sa isang provider, kailangan mo munang kumonekta dito sa TV. Pumipindot lang nang isang beses ang mga pampublikong provider. Ang mga provider na may sarili mong file o bayad na curriculum ay humihingi ng sign-in mula sa iyong telepono o computer, kaya hindi mo kailangang mag-type ng password gamit ang remote.
 
 </div>
 
@@ -16,7 +16,7 @@ Bago ka makapag-browse ng content mula sa isang provider, kailangan mo munang ku
 
 - I-install at buksan ang FreePlay -- tingnan ang [Getting Started](../getting-started/index.md)
 - Ihanda ang remote ng iyong TV para sa pag-navigate
-- Para sa mga provider na humihingi ng login, ihanda ang iyong account credentials
+- Para sa mga provider na nangangailangan ng sign-in, ihanda ang iyong telepono at alamin ang login ng account
 
 </div>
 
@@ -31,59 +31,62 @@ Ang aming **<a href="/guides/freeplay-b1admin" target="_blank">step-by-step na g
 3. Ang mga nakakonektang provider ay nagpapakita ng berdeng badge na **Connected** sa ilalim ng kanilang pangalan
 4. Ang mga provider na hindi pa available ay nagpapakita ng label na **Coming Soon**
 
+Nakadepende sa provider ang paraan ng pagkonekta:
+
+| Provider | Paano kumokonekta |
+|---|---|
+| **Lessons.church**, **Bible Project**, **Jesus Film Project** | Walang sign-in. Kumokonekta agad pagkapili mo ng card |
+| **SignPresenter**, **B1.Church** | I-scan ang QR code o bisitahin ang web address, pagkatapos ilagay ang maikling code na nakikita sa TV |
+| **Dropbox**, **OneDrive**, **GO! Curriculum** | I-scan ang QR code at mag-sign in sa iyong account sa telepono. Walang code na kailangang i-type |
+
 ## Pagkonekta Nang Walang Authentication
 
-Ang ilang provider ay hindi nangangailangan ng login. Kapag pinili mo ang isa sa mga ito, agad kakonekta ang FreePlay at bubuksan ang content browser. Walang kailangang credentials.
+Hindi nangangailangan ng login ang Lessons.church, Bible Project, at Jesus Film Project. Piliin ang card at kakonekta agad ang FreePlay, idadagdag ang provider sa listahan ng **Browse** sa sidebar, at bubuksan ang content browser nito.
 
 ## Device Flow Authentication (QR Code)
 
-Gumagamit ang ilang provider ng device flow, katulad ng kung paano ka nag-sign in sa mga streaming app sa TV:
+Gumagamit ang SignPresenter at B1.Church ng device flow, katulad ng kung paano ka nag-sign in sa mga streaming app sa TV:
 
 1. Piliin ang provider card sa screen na **Content Providers**
-2. Magpapakita ang FreePlay ng screen na **Connect to** na may pangalan ng provider, QR code, at verification URL
-3. I-scan ang QR code gamit ang iyong telepono, o bisitahin ang ipinapakitang URL sa anumang device
-4. Ilagay ang code na nakikita sa screen ng TV
-5. Kumpletuhin ang proseso ng sign-in sa iyong telepono o computer
-6. Mapapansin ng FreePlay ang matagumpay na login at ipapakita ang **Connected!**
+2. Magpapakita ang FreePlay ng screen na **Connect to** na may pangalan ng provider, QR code, at web address, kasama ang tagubiling **Scan the QR code with your phone, or visit** ang address **and enter the code below**
+3. I-scan ang QR code gamit ang iyong telepono, o bisitahin ang address sa anumang device
+4. Ilagay ang code na nasa ilalim ng **Enter this code:** sa TV
+5. Kumpletuhin ang sign-in sa iyong telepono o computer
+6. Mapapansin ng FreePlay ang pag-apruba at ipapakita ang **Connected!**, pagkatapos ang **Loading your content...**
 7. Awtomatikong magbubukas ang content browser
 
 :::info
-Ang kumikislap na indicator na **Waiting for confirmation** ay nagpapakita na tinitingnan ng FreePlay ang iyong login. Ipinapakita ng screen kung ilang minuto na lang ang natitira bago mag-expire ang code, kaya kumpletuhin agad ang proseso. Piliin ang **Generate New Code** kung maubos ang oras.
+Ang kumikislap na indicator na **Waiting for confirmation** at ang linyang **Check your phone to confirm** ay nagpapakita na tinitingnan ng FreePlay ang iyong pag-apruba. Binibilang ng **Code expires in N minutes** kung gaano katagal ang natitira sa iyo. Kapag naubos ito, makikita mo ang **Authentication code expired. Please try again.** Piliin ang **Generate New Code** para sa bagong code, o **Cancel** para bumalik.
 :::
+
+Kapag ikinokonekta mo ang **B1.Church**, maaaring magtalaga ng uri ng plan sa TV na ito ang pag-apruba sa B1 Admin. Sa kasong iyon, bubuksan ng FreePlay ang screen ng plan download sa halip na browser, at lalabas ang **Today's Plan** sa sidebar. Tingnan ang [Playing Today's Plan](../plan-mode/playing-todays-plan.md).
 
 ## Phone Sign-In (QR Code Lang) {#phone-sign-in-qr-code-only}
 
-Ang **Dropbox**, **OneDrive**, at **GO! Curriculum** ay gumagamit ng bahagyang ibang QR-code sign-in, na walang code na kailangang i-type:
+Ang **Dropbox**, **OneDrive**, at **GO! Curriculum** ay gumagamit ng QR-code sign-in na walang code na kailangang i-type:
 
 1. Piliin ang provider card sa screen na **Content Providers**
-2. Magpapakita ang FreePlay ng screen na **Connect to** na may pangalan ng provider at QR code
-3. I-scan ang QR code gamit ang iyong telepono at mag-sign in sa account mo sa provider na iyon (ang iyong Microsoft account para sa OneDrive, o ang iyong gocurriculum.com account para sa GO! Curriculum)
-4. Aprubahan ang access. Awtomatikong kakonekta ang TV at ipapakita ang **Connected!**
+2. Magpapakita ang FreePlay ng screen na **Connect to** na may pangalan ng provider at QR code: **Scan the QR code with your phone to authorize access. Your TV will connect automatically once you approve.**
+3. I-scan ang QR code gamit ang iyong telepono at mag-sign in sa account mo sa provider na iyon (ang iyong Dropbox account, ang iyong Microsoft account para sa OneDrive, o ang iyong gocurriculum.com account para sa GO! Curriculum)
+4. Aprubahan ang access. Ipinapakita ng TV ang **Connecting...**, pagkatapos ang **Connected!**, at bubuksan ang content browser
 
-Ipinapakita ng screen kung ilang minuto ang natitira para tapusin ang sign-in.
-
-## Form Login
-
-Ang ibang provider ay gumagamit ng tradisyonal na email at password login:
-
-1. Piliin ang provider card
-2. Ilagay ang iyong **Email** at **Password** gamit ang on-screen keyboard
-3. Piliin ang button na **Sign In**
-4. Kung tama ang iyong credentials, ipapakita ng FreePlay ang **Connected!** at bubuksan ang content browser
+Ipinapakita ng **Code expires in N minutes** kung gaano katagal ang mayroon ka para tapusin ang sign-in. Kapag tinanggihan ang sign-in o naubos ang oras, ipinapaliwanag ng screen kung ano ang nangyari (halimbawa **Authorization session expired. Please try again.**) at nag-aalok ng **Try Again**. Piliin ang **Cancel** para bumalik sa screen na **Content Providers**.
 
 :::tip
-Gamitin ang directional pad ng remote para lumipat sa pagitan ng email field, password field, at sign-in button. Pindutin ang **Piliin** sa isang text field para buksan ang on-screen keyboard.
+Ang GO! Curriculum ay nagpapakita lamang ng mga age group at video na kasama sa iyong Go membership. Mag-sign in gamit ang account na may membership ng simbahan mo.
 :::
 
-## Mga Setting ng Provider
+## Mga Setting ng Provider {#provider-settings}
 
-Ang pagpili ng provider card na may badge na **Connected** ay magbubukas ng screen nitong **Provider Settings**:
+Ang pagpili ng provider card na may badge na **Connected** ay magbubukas ng screen nitong **Provider Settings**, na may heading na logo at pangalan ng provider. Bawat row ay isang switch na ina-toggle mo gamit ang **Select**:
 
-- **Browse Library** -- Ipakita o itago ang content library ng provider na ito sa sidebar
-- **Auto-Download Today's Lesson** -- Gamitin ang provider na ito bilang pinagmumulan ng lesson ngayong araw at i-pre-download ang mga file nito (lumalabas lang para sa mga provider na may kasalukuyang lesson)
-- **Use for Announcements** -- Pumili ng folder mula sa provider na ito para mag-loop mula sa item na **Announcements** sa sidebar. Tingnan ang [Announcements](./announcements.md)
-- **Check for Announcement Updates** -- Lumalabas kapag napili na ang announcements folder; nagda-download ng mga bagong slide at nag-aalis ng mga na-delete na
-- **Disconnect** -- Alisin ang koneksyon
+- **Browse Library** -- *Ipakita ang content library ng provider na ito sa menu.* I-off para itago ang provider sa listahan ng **Browse** sa sidebar nang hindi ito dinidiskonekta. Kapaki-pakinabang ito para sa provider na ginagamit mo lamang sa mga anunsiyo. I-on muli para mag-browse ulit
+- **Auto-Download Today's Lesson** -- *Gamitin ang provider na ito bilang pinagmumulan ng lesson ngayong araw at i-pre-download ang mga file.* Lumalabas lamang para sa **B1.Church**. Tingnan ang [Playing Today's Plan](../plan-mode/playing-todays-plan.md#connecting-b1church-as-a-provider)
+- **Use for Announcements** -- *Pumili ng folder mula sa provider na ito para mag-loop mula sa menu ng Announcements.* Kapag napili na ang folder, ang row ay nagsasabing **Looping "folder name" — N slides downloaded**. Tingnan ang [Announcements](./announcements.md)
+- **Check for Announcement Updates** -- Lumalabas kapag napili na ang announcements folder. *Nagda-download ng mga bagong slide at nag-aalis ng mga na-delete na. Tumatakbo rin tuwing nagsisimula ang app.* Habang tumatakbo, ang row ay nagsasabing **Checking…**, pagkatapos **Up to date — N slides** o **Could not update**
+- **Disconnect** -- Alisin ang koneksyon. Tingnan sa ibaba
+
+Pindutin ang **Back** para bumalik sa screen na **Content Providers**.
 
 ## Pag-disconnect sa Provider
 
@@ -93,10 +96,14 @@ Para mag-disconnect sa provider na nakakonekta mo na:
 2. Piliin ang provider card na may badge na **Connected**
 3. Sa screen ng **Provider Settings**, piliin ang **Disconnect**
 
-Pagkatapos mag-disconnect, hindi na lalabas sa iyong sidebar ang content ng provider. Kung ginagamit mo ang isa sa mga folder nito para sa announcements, aalisin din ang mga slide na iyon.
+Agad na dinidiskonekta ng FreePlay, nang walang hakbang ng kumpirmasyon, at bumabalik sa screen na **Content Providers**. Nawawala ang provider sa listahan ng **Browse** sa sidebar. Kung ginagamit mo ang isa sa mga folder nito para sa announcements, aalisin din ang mga slide na iyon, at kung B1.Church ang pinagmumulan ng **Today's Plan**, titigil din iyon.
 
 :::warning
-Inaalis ng pag-disconnect ang naka-save na authentication sa iyong device. Kakailanganin mong mag-sign in muli kung gusto mong kumonekta ulit sa hinaharap.
+Inaalis ng pag-disconnect ang naka-save na sign-in sa iyong device. Kakailanganin mong mag-sign in muli kung gusto mong kumonekta ulit sa hinaharap. Nananatili sa **Settings > Downloads** ang content na na-download mo mula sa provider hanggang burahin mo ito.
+:::
+
+:::info
+Ang mga provider na ikinokonekta mo sa TV ay para lamang sa TV na iyon. Kung sumusunod ang iyong mga screen sa kalendaryo, sa halip ay ikonekta ang mga provider nang isang beses sa FreePlay Admin para makapag-play ang bawat screen mula sa mga ito. Tingnan ang [Connecting Providers and Building Playlists](../scheduled-mode/building-playlists.md#connecting-providers).
 :::
 
 ## Mga Kaugnay na Artikulo

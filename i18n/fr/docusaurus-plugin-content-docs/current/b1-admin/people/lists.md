@@ -28,7 +28,7 @@ Les **listes enregistrées** vous permettent de conserver une requête de recher
 5. Vous pouvez éventuellement saisir une **Catégorie** pour regrouper des listes apparentées (par exemple « Rayonnement » ou « Appartenance »).
 6. Sous **Qui peut voir cette liste**, choisissez **Tout le personnel** ou **Moi seulement**.
 7. Sous **Correspondance**, choisissez **Tous les filtres** (les personnes doivent correspondre à chaque filtre) ou **Au moins un filtre** (les personnes qui correspondent à au moins un filtre).
-8. Sous **Inclure le foyer**, choisissez **Correspondances uniquement**, **Enfants des personnes correspondantes** (ajoute aussi les enfants du foyer de chaque personne correspondante) ou **Foyer entier** (ajoute toutes les personnes du foyer de chaque personne correspondante).
+8. Sous **Inclure le foyer**, choisissez **Correspondances uniquement**, **Enfants des personnes correspondantes** (ajoute aussi les enfants du foyer de chaque personne correspondante) **Foyer entier** (ajoute toutes les personnes du foyer de chaque personne correspondante), ou **Adultes des personnes correspondantes** (remplace chaque personne correspondante par le chef de famille et le conjoint de son foyer, pratique pour joindre les parents d'une liste d'enfants).
 9. Vous pouvez éventuellement cocher **Actualiser chaque nuit** (voir [Actualisation nocturne](#nightly-refresh) ci-dessous). Lorsque cette option est cochée, vous pouvez aussi cocher **M'envoyer un courriel en cas de changement d'appartenance**.
 10. Cliquez sur **Enregistrer**.
 
@@ -55,18 +55,31 @@ Le personnel disposant de l'autorisation de gestion peut renommer ou supprimer n
 - Cliquez sur l'icône **Paramètres de la liste** (roue dentée) pour la renommer ou modifier sa catégorie et son partage. Les listes enregistrées avec ces options peuvent aussi modifier ici **Inclure le foyer**, **Actualiser chaque nuit** et **M'envoyer un courriel en cas de changement d'appartenance**. Le paramètre **Correspondance** ne peut plus être modifié une fois la liste enregistrée.
 - Cliquez sur l'icône **Supprimer** (corbeille) pour supprimer la liste (une confirmation vous sera demandée).
 
+### Dupliquer une liste
+
+Pour créer une nouvelle liste à partir d'une liste existante, chargez la liste, cliquez sur l'icône **Paramètres de la liste** (roue dentée), puis sur **Dupliquer**. B1 enregistre une copie nommée « *Nom de la liste* (copie) » avec les mêmes filtres et options, et l'ouvre. Utilisez l'icône roue dentée sur la copie pour la renommer.
+
 ## Actualisation nocturne {#nightly-refresh}
 
-Charger une liste exécute toujours sa recherche à nouveau, que l'option **Actualiser chaque nuit** soit cochée ou non. Cette option demande en plus à B1 de relancer la liste chaque nuit et de suivre les personnes qui y entrent ou en sortent. Si vous avez coché **M'envoyer un courriel en cas de changement d'appartenance**, B1 vous envoie un courriel (à vous, qui avez enregistré la liste) après une actualisation nocturne ayant ajouté ou retiré des personnes, en indiquant combien de personnes ont été ajoutées et retirées. L'actualisation nocturne transmet aussi les changements d'appartenance à la liste vers vos [intégrations](../integrations/index.md), comme les étiquettes Mailchimp.
+Charger une liste exécute toujours sa recherche à nouveau, que l'option **Actualiser chaque nuit** soit cochée ou non. Cette option demande en plus à B1 de relancer la liste chaque nuit et de suivre les personnes qui y entrent ou en sortent. Si vous avez coché **M'envoyer un courriel en cas de changement d'appartenance**, B1 vous envoie un courriel (à vous, qui avez enregistré la liste) après une actualisation nocturne ayant ajouté ou retiré des personnes. Le courriel indique les noms des personnes ajoutées et retirées (jusqu'à 100 de chaque, puis un nombre pour le reste). L'actualisation nocturne transmet aussi les changements d'appartenance à la liste vers vos [intégrations](../integrations/index.md), comme les étiquettes Mailchimp.
 
 ## Cas d'utilisation {#use-cases}
 
 | Scénario | Comment créer la liste |
 |---|---|
-| Tous les visiteurs | Recherche avancée : Statut d'appartenance = Visiteur |
+| Tous les visiteurs | Recherche avancée : Statut d'appartenance **correspond à l'un de** Visiteur |
+| Tous sauf les visiteurs | Recherche avancée : Statut d'appartenance **ne correspond à aucun de** Visiteur |
+| Anniversaires de ce mois-ci | Recherche avancée : Mois de naissance = **Ce mois-ci** (la liste suit le calendrier) |
+| Parents des enfants d'une classe | Recherche avancée : Membre du groupe = [la classe], puis Inclure le foyer = **Adultes des personnes correspondantes** |
+| Toutes les personnes de vos groupes de maison | Recherche avancée : Catégorie de groupe = [la catégorie de vos groupes de maison] |
+| Personnes présentes qui n'ont pas donné cette année | Recherche avancée : Statut d'appartenance, plus Dons des membres **n'a pas donné (en général)** du 1er janvier à aujourd'hui |
 | Membres d'un campus précis | Recherche avancée : Campus = [votre campus] |
 | Bénévoles dont la vérification d'antécédents a expiré | Recherche avancée : [Champ personnalisé](../settings/custom-fields.md) « Expiration de la vérification d'antécédents » est antérieur à aujourd'hui |
 | Résultats d'une question posée à la recherche IA | Posez une question dans la recherche IA, puis enregistrez |
+
+:::info
+Un filtre **Catégorie de groupe** est enregistré avec les groupes qui se trouvaient dans cette catégorie au moment où vous avez enregistré la liste. Les listes qui utilisent **Au moins un filtre**, une option **Inclure le foyer** autre que **Correspondances uniquement**, ou **Actualiser chaque nuit** ne prennent pas en compte les groupes ajoutés ensuite à la catégorie. Pour inclure de nouveaux groupes, relancez la recherche et enregistrez-la comme une nouvelle liste.
+:::
 
 ## Articles connexes {#related-articles}
 

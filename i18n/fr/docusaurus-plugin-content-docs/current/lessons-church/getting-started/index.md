@@ -32,3 +32,4 @@ Si vous avez déjà un compte ChurchApps via B1.church, vous pouvez vous connect
 - [Créer un compte](./creating-account.md) -- Instructions d'inscription étape par étape
 - [Aperçu du portail](./portal-overview.md) -- Apprenez à vous repérer dans le tableau de bord de l'église
 - [Configurer les salles de classe](../classrooms/setting-up-classrooms.md) -- Créez votre première salle de classe après vous être familiarisé avec le portail
+- [Parcourir le contenu](../browsing/index.md) -- Explorez la bibliothèque avant de vous connecter

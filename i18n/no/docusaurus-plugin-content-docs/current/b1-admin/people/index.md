@@ -23,17 +23,19 @@ Her er en oversikt over de viktigste funksjonene i seksjonen Personer:
 
 4. **Legg til nye personer**: Legg raskt til enkeltpersoner i katalogen din, og fyll ut profildetaljer, kontaktinformasjon og husstandskoblinger. Se [Legge til personer](./adding-people.md) for trinnvise instruksjoner.
 
-5. **Masseredigering av personer**: Oppdater flere personer samtidig ved å endre medlemsstatus, sivilstatus, kjønn, valg om å stå utenfor katalogen, kampus eller gruppemedlemskap, eller ved å legge dem til i en arbeidsflyt. Det sparer tid når du gjør den samme endringen for mange. Se [Masseredigering](./bulk-editing.md).
+5. **Masseredigering av personer**: Oppdater flere personer samtidig ved å endre medlemsstatus, sivilstatus, kjønn, valg om å stå utenfor katalogen, kampus eller gruppemedlemskap, ved å legge dem til i en arbeidsflyt, eller ved å sende e-post eller tekst til alle du har valgt. Det sparer tid når du gjør den samme endringen for mange. Se [Masseredigering](./bulk-editing.md).
 
-6. **Skriv ut katalogen din**: Lag en formatert, utskrivbar medlemskatalog gruppert etter husstand, med bilder og kontaktinformasjon. Se [Utskriftskatalog](./print-directory.md).
+6. **Skriv ut katalogen din**: Lag en formatert, utskrivbar medlemskatalog gruppert etter husstand, med bilder og kontaktinformasjon. Velg hvilke felt som skal tas med før du skriver ut. Se [Utskriftskatalog](./print-directory.md).
 
 7. **Importer og eksporter data**: Hent medlemsdata fra en CSV-fil, eller flytt fra et annet system for kirkeadministrasjon, som Breeze. Du kan også eksportere katalogen din til CSV når som helst. Se [Importere data](./importing-data.md) og [Eksportere data](./exporting-data.md).
 
-8. **Administrer profiler**: Se og rediger detaljerte profiler for hver person, inkludert kontaktinformasjon, husstandsmedlemmer, [gruppemedlemskap](../groups/group-members.md), [oppmøtehistorikk](../attendance/tracking-attendance.md), [gaver](../donations/recording-donations.md) og [egendefinerte skjemaer](../forms/creating-forms.md). Personens navn, kontaktopplysninger og husstand står til venstre på profilen, med oppsummeringer av oppmøte, gaver, grupper, notater og skjemaer ved siden av. Hold musepekeren over en adresse eller et hjemme- eller arbeidstelefonnummer for å kopiere det med ett klikk.
+8. **Administrer profiler**: Se og rediger detaljerte profiler for hver person, inkludert kontaktinformasjon, husstandsmedlemmer, [gruppemedlemskap](../groups/group-members.md), [oppmøtehistorikk](../attendance/tracking-attendance.md), [gaver](../donations/recording-donations.md) og [egendefinerte skjemaer](../forms/creating-forms.md). Personens navn, kontaktopplysninger og husstand står til venstre på profilen, med oppsummeringer av oppmøte, gaver, grupper, notater, [dokumenter](./adding-people.md#documents), [leveringsproblemer](./adding-people.md#delivery-problems) og skjemaer ved siden av. Hold musepekeren over en adresse eller et hjemme- eller arbeidstelefonnummer for å kopiere det med ett klikk.
 
-9. **Hold deg oppdatert på notater**: Les de nyeste notatene som er skrevet om personer, grupper, arrangementer og arbeidsflytkort, i én liste. Se [Notater](./notes.md).
+9. **Rydd opp i dupliserte poster**: Gå gjennom par av personer som kan være samme person, og slå dem sammen. Se [Mulige duplikater](./searching-people.md#possible-duplicates).
 
-10. **Tildel roller og tillatelser**: Styr hvem på teamet ditt som kan få tilgang til ulike deler av B1 Admin ved å tildele roller. Se [Tildele roller](./roles-permissions.md).
+10. **Hold deg oppdatert på notater**: Les de nyeste notatene som er skrevet om personer, grupper, arrangementer og arbeidsflytkort, i én liste. Se [Notater](./notes.md).
+
+11. **Tildel roller og tillatelser**: Styr hvem på teamet ditt som kan få tilgang til ulike deler av B1 Admin ved å tildele roller. Se [Tildele roller](./roles-permissions.md).
 
 ## Komme i gang {#getting-started}
 

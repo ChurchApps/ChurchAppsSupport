@@ -267,7 +267,7 @@ Administrerer lagrede betalingsmetoder (kort, bankkontoer) via betalingsgatewaye
 | POST | `/addbankaccount` | JWT | Donations.Edit eller egen personId | Legg til en bankkonto via token (utdatert; bruk `ach-setup-intent`). Body: `{ id, personId, customerId, email, name }` |
 | POST | `/updatebank` | JWT | Donations.Edit eller egen personId | Oppdater bankkontodetaljer. Body: `{ paymentMethodId, personId, bankData, customerId }` |
 | POST | `/verifybank` | JWT | Donations.Edit eller egen kunde | Verifiser en bankkonto med småbeløp. Body: `{ paymentMethodId, customerId, amountData }` |
-| DELETE | `/:id/:customerid` | JWT | Donations.Edit eller egen kunde | Slett en betalingsmetode (kort eller bankkonto) |
+| DELETE | `/:id/:customerid` | JWT | Donations.Edit eller egen kunde | Slett en betalingsmetode (kort eller bankkonto). Returnerer `409` med `code: "payment_method_in_use"` når en aktiv gjentakende gave fortsatt bruker den; kanseller eller pek abonnementet om først |
 
 ## Hendelseslogg
 

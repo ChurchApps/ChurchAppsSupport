@@ -58,6 +58,8 @@ Siga o guia [Gerenciando sermões](../sermons/managing-sermons.md) para:
 2. Escolher uma **Lista de reprodução** e o **Provedor de vídeo** (YouTube, Vimeo, Facebook ou URL de incorporação personalizada) e, em seguida, colar o link ou o ID do vídeo
 3. Para YouTube e Vimeo, clicar em **Buscar** para preencher o título, a descrição, a miniatura, a duração e a data de publicação a partir do vídeo e, depois, clicar em **Salvar**
 
+Se uma importação trouxer vídeos que você não quer, marque-os na lista de sermões e clique em **Excluir selecionados** para removê-los de uma vez. Veja [Excluindo vários sermões de uma vez](../sermons/managing-sermons.md#deleting-several-sermons-at-once).
+
 ## Passo 4: Configure a transmissão ao vivo {#step-4-set-up-live-streaming}
 
 Conecte seu canal do YouTube para que o seu site do B1 capture automaticamente sua transmissão ao vivo.
@@ -81,6 +83,10 @@ Siga o guia [Editor de páginas](../website/page-editor.md) para:
 1. Adicionar um elemento **Sermões** a uma página do seu site do B1 para que os visitantes possam navegar pela biblioteca
 2. Adicionar um elemento **Transmissão** para a experiência de assistir ao vivo
 
+:::tip
+Adicione um link "Último sermão" à navegação do seu site que aponte para `/sermons/latest`. Ele sempre abre o sermão mais recente, então você nunca precisa atualizá-lo. Veja [Link para o último sermão](../sermons/managing-sermons.md#linking-to-the-latest-sermon).
+:::
+
 ## Passo 6: Acesso pelo celular {#step-6-mobile-access}
 
 Os membros podem acessar sermões e cultos ao vivo a partir de qualquer dispositivo.
@@ -102,5 +108,7 @@ Sua biblioteca de sermões está online e sua transmissão ao vivo está configu
 - [Importação em massa](../sermons/bulk-import.md) — importe do YouTube ou Vimeo
 - [Gerenciando sermões](../sermons/managing-sermons.md) — adicione e edite sermões individuais
 - [Transmissão ao vivo](../sermons/live-streaming.md) — configure cultos ao vivo
+- [Configurações da transmissão](../sermons/stream-settings.md) — chat, abas de conteúdo e a página de transmissão
+- [Feed de podcast](../sermons/podcast-feed.md) — o feed RSS automático para aplicativos de podcast
 - [Sermões (Membros)](../../b1-church/content/sermons.md) — experiência de assistir sermões para membros
 - [Transmissão ao vivo (Membros)](../../b1-church/content/live-streaming.md) — experiência de transmissão ao vivo para membros

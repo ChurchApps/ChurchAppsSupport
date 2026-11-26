@@ -17,7 +17,7 @@ O B1 Admin oferece autoatendimento nos cultos por meio do aplicativo complementa
 
 - Suas unidades, horários de culto e grupos precisam estar configurados em [Configuração de Presença](setup.md).
 - Você precisa de [pessoas cadastradas no banco de dados](../people/adding-people.md) com [famílias](../people/adding-people.md#managing-households) configuradas para que as famílias possam fazer o check-in juntas.
-- Você vai precisar de um tablet e, opcionalmente, de uma impressora de etiquetas Brother (veja [recomendações de hardware](#recommended-hardware) abaixo).
+- Você vai precisar de um tablet e, opcionalmente, de uma impressora de etiquetas Brother ou Zebra (veja [recomendações de hardware](#recommended-hardware) abaixo).
 
 </div>
 
@@ -52,16 +52,16 @@ Se sua igreja tiver várias unidades, você precisará repetir a configuração 
 - **Tela grande:** Samsung Galaxy Tab A8 10.5"
 - **Econômico:** Amazon Fire HD 10
 
-**Impressoras** — o check-in funciona com impressoras de etiquetas Brother para imprimir crachás de identificação:
+**Impressoras** — o check-in imprime crachás em impressoras de etiquetas Brother QL e Zebra conectadas à mesma rede Wi-Fi do tablet. Modelos Brother recomendados:
 
-- **Melhor opção:** Brother QL-1110NWB (oferece suporte a vários tablets via Bluetooth e Wi-Fi)
+- **Melhor opção:** Brother QL-1110NWB (oferece suporte a vários tablets via Wi-Fi)
 - **Boa opção:** Brother QL-810W (oferece suporte a vários tablets via Wi-Fi)
 - **Econômica:** Brother QL-1100 (somente Wi-Fi)
 
 **Etiquetas:** Brother DK-1201 (1-1/7" x 3-1/2")
 
 :::warning
-Somente impressoras de etiquetas Brother são compatíveis com o aplicativo B1 Checkin. Outras marcas de impressora não funcionarão para imprimir crachás.
+O aplicativo B1 Checkin encontra impressoras somente por Wi-Fi; conexões Bluetooth e USB não são usadas, e marcas diferentes de Brother QL e Zebra não imprimem crachás. Veja [Configuração da Impressora](../../b1-checkin/getting-started/printer-setup.md) para descoberta, impressões de teste e o registro de diagnóstico, e [Tela do Quiosque](../../b1-checkin/getting-started/kiosk-display.md) para o logotipo, as cores, a tela ociosa e o idioma exibidos no quiosque.
 :::
 
 :::info
@@ -119,7 +119,7 @@ A lista **Campos do cadastro** controla o que o formulário de cadastro solicita
 | Campo | Solicitado | Incluído por padrão |
 |-------|-----------|---------------------|
 | **Título** | Para cada integrante da família, como uma lista suspensa antes do nome (Sr., Sra., Srta., Dr., Dra., Prof., Rev., Pastor) | Não |
-| **E-mail** | Somente para o contato principal | Sim (opcional) |
+| **E-mail** | Para cada integrante da família. Quando obrigatório, somente o contato principal precisa preenchê-lo. | Sim (opcional) |
 | **Telefone** | Para cada integrante da família. Quando obrigatório, somente o contato principal precisa preenchê-lo. | Sim (opcional) |
 | **Papel na família** | Para cada integrante da família após o contato principal -- Cônjuge, Filho(a) ou Outro. O contato principal é o responsável pelo novo domicílio. Quem não tiver um papel é salvo como Outro. | Sim (opcional) |
 | **Endereço residencial** | Uma vez para a família -- rua, complemento, cidade, estado e CEP. Quando obrigatório, tudo exceto o complemento precisa ser preenchido. O endereço é salvo em cada integrante da família. | Não |
@@ -128,8 +128,11 @@ A lista **Campos do cadastro** controla o que o formulário de cadastro solicita
 | **Estado civil** | Somente para o contato principal | Não |
 | **Série** | Para cada integrante da família (do Pré-escolar ao 12º ano, ou Formado) | Não |
 | **Comentários** | Uma vez, em uma caixa abaixo dos integrantes da família (até 1.000 caracteres) | Não |
+| **Foto** | Para cada integrante da família, com os botões **Adicionar foto**, **Trocar foto** e **Remover foto**. Os visitantes recortam a imagem no formato 4:3. Quando obrigatório, somente o contato principal precisa adicionar uma. | Não |
 
-Os campos desativados nunca são salvos, mesmo que alguém os envie ao cadastro por outro meio. Os comentários são salvos como uma anotação no registro do contato principal (publicada como "Cadastro de visitante"), para que você possa lê-los na seção **Anotações** do perfil dele.
+Os campos desativados nunca são salvos, mesmo que alguém os envie ao cadastro por outro meio. Uma foto se torna a foto de perfil da nova pessoa, para que os voluntários possam reconhecer a família no quiosque e na tela de saída. Os comentários são salvos como uma anotação no registro do contato principal (publicada como "Cadastro de visitante"), para que você possa lê-los na seção **Anotações** do perfil dele.
+
+Enquanto **Comentários** estiver ativado, aparece uma caixa **Orientação dos comentários** abaixo da lista de campos. Digite até 200 caracteres de orientação, como "Algo que devemos saber sobre seus filhos? Alergias, necessidades ou dúvidas?", e clique em **Salvar**. Os visitantes veem o texto dentro da caixa de Comentários até começarem a digitar. Deixe a caixa em branco para exibir uma caixa vazia.
 
 ### Adicionando Visitantes a um Grupo {#adding-guests-to-a-group}
 
@@ -163,7 +166,7 @@ Adicione o link de cadastro às páginas "Planeje sua visita" ou "Sou novo" do s
 
 ### O Que Acontece Depois que um Visitante se Cadastra {#what-happens-after-a-guest-signs-up}
 
-O B1 primeiro procura pessoas que já estão em **Pessoas**. Um integrante da família é associado a uma pessoa existente quando exatamente uma pessoa tem o mesmo primeiro nome e o mesmo e-mail ou telefone. Uma criança informada sem e-mail ou telefone é associada pelo primeiro nome dentro do domicílio que foi associado. As pessoas associadas são reutilizadas como estão -- o cadastro nunca altera os dados nem a situação de membro delas -- e qualquer pessoa nova passa a fazer parte do domicílio associado.
+O B1 primeiro procura pessoas que já estão em **Pessoas**. Um integrante da família é associado a uma pessoa existente quando exatamente uma pessoa tem o mesmo primeiro nome e o mesmo e-mail ou telefone. Uma criança informada sem e-mail ou telefone é associada pelo primeiro nome dentro do domicílio que foi associado. As pessoas associadas são reutilizadas como estão -- o cadastro nunca altera os dados, a foto nem a situação de membro delas -- e qualquer pessoa nova passa a fazer parte do domicílio associado.
 
 Quando ninguém é associado, o cadastro cria um novo domicílio com o nome do sobrenome do contato principal, com um registro de pessoa para cada integrante da família. Todas as pessoas novas são adicionadas em **Pessoas** com a situação de membro **Visitante**, tendo o contato principal como responsável pelo domicílio.
 
@@ -171,6 +174,26 @@ Tanto as pessoas associadas quanto as novas são adicionadas ao grupo que você 
 
 Para fazer um acompanhamento automático, adicione um [gatilho de fluxo de trabalho](../serving/workflows.md#triggers), como **Pessoa · Criada** com a condição *Situação de membro é Visitante*, ou **Grupo · Membro Entrou** para o grupo que você escolheu acima.
 
+## Anúncio do Check-In {#check-in-announcement}
+
+Você pode mostrar às famílias uma breve mensagem no quiosque antes de elas escolherem quem fará o check-in, como uma mudança de sala, um evento especial da semana ou um lembrete para identificar as bolsas de fraldas.
+
+1. No B1 Admin, abra o [menu Jump](../introduction.md#getting-around-with-the-jump-menu), expanda **Mobile** e clique em **B1 CheckIn**. Você precisa da permissão **Editar Configurações da Igreja**.
+2. No cartão **Anúncio do check-in**, digite sua mensagem na caixa **Anúncio** (até 500 caracteres).
+3. Clique em **Salvar**.
+
+No quiosque, cada família vê a mensagem em uma janela **Anúncio** logo depois de escolher o próprio nome, antes da tela do domicílio. Ela toca em **OK** para continuar. A janela aparece uma vez por família: voltar à tela do domicílio para adicionar um visitante ou trocar de sala não a exibe novamente, mas a próxima família a verá. O anúncio é somente texto, e nada é registrado quando a família toca em **OK**.
+
+Para desativar o anúncio, apague o conteúdo da caixa **Anúncio** e clique em **Salvar**. Há um único anúncio para toda a igreja, e ele aparece em todos os quiosques e em todos os cultos.
+
+:::tip
+Os quiosques carregam o anúncio quando um culto é selecionado. Depois de alterá-lo, escolha o culto novamente no quiosque (ou reinicie o aplicativo) para ver o novo texto.
+:::
+
+Veja [Revisando o Seu Domicílio](../../b1-checkin/check-in/household-review.md#check-in-announcement) para saber o que as famílias veem.
+
 ## O Que É Registrado {#what-gets-recorded}
 
 Cada check-in cria um registro de presença no B1 Admin. Você pode ver esses registros na página de [Presença](tracking-attendance.md) e nas sessões de cada [grupo](../groups/group-members.md), exatamente como a presença lançada manualmente. Não há diferença na forma como os dados aparecem -- os dois métodos alimentam os mesmos relatórios.
+
+Os check-ins feitos no quiosque também registram detalhes que a presença lançada manualmente não tem: o horário do check-in, o tipo de check-in (Membro, Visitante ou Voluntário), **quem fez o check-in da família** e, após a retirada, o horário da saída e quem retirou a criança. Esses dados aparecem na lista de presença da sessão e no histórico de presença de cada pessoa. Veja [Detalhes do Check-In](recording-attendance.md#check-in-details).

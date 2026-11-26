@@ -21,7 +21,7 @@ Par exemple, une leçon peut inclure une activité de bricolage parfaitement ada
 
 - **Supprimer des sections** -- Retirez des sections entières d'une leçon qui ne correspondent pas à une classe ou à un groupe d'âge précis.
 - **Supprimer des rôles ou des actions** -- Retirez des rôles ou des actions individuels au sein d'une section s'ils ne sont pas nécessaires.
-- **Réorganiser le contenu** -- Réarrangez les sections et les actions pour les faire correspondre à l'enchaînement que vous souhaitez pour votre classe.
+- **Réorganiser le contenu** -- Réarrangez les sections, les rôles et les actions pour les faire correspondre à l'enchaînement que vous souhaitez pour votre classe.
 
 ## Propre à une classe ou global
 
@@ -31,6 +31,10 @@ Par exemple, une leçon peut inclure une activité de bricolage parfaitement ada
 - **Toutes les classes** -- La modification s'applique à toutes les classes de votre église.
 
 Cette souplesse vous permet de créer différentes versions d'une même leçon pour différents groupes d'âge, ou d'appliquer une modification partout à la fois.
+
+## Où vous voyez le résultat {#where-you-see-the-result}
+
+Les leçons personnalisées apparaissent dans l'onglet **Leçons** de l'application B1 et dans les plans de B1 Admin. La page publique de la leçon sur lessons.church conserve le contenu d'origine du fournisseur, et les leçons des fournisseurs externes ne peuvent pas être personnalisées.
 
 :::tip
 Si vous découvrez la personnalisation, commencez par une seule classe pour voir comment cela fonctionne avant d'appliquer des modifications à toutes les classes.

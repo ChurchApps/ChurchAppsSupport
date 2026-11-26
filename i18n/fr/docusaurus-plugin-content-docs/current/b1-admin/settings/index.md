@@ -20,7 +20,7 @@ La zone Paramètres est organisée en sous-sections suivantes :
 3. **Champs personnalisés** -- Définissez vos propres champs à suivre pour les personnes (une date, un nombre, une réponse oui/non ou une liste de choix), puis remplissez-les sur les profils et effectuez des recherches sur ces champs. On y accède aussi comme section de la page principale des Paramètres. Voir [Champs personnalisés](./custom-fields.md) pour les détails.
 4. **Rôles** -- Contrôlez ce que chaque membre du personnel et chaque bénévole peut voir et modifier. Voir [Rôles et autorisations](./roles-permissions.md).
 5. **Modèles de courriel** -- Enregistrez du contenu de courriel réutilisable, pour l'envoi manuel ou depuis un flux de travail. Voir [Modèles de courriel](./email-templates.md) pour les détails.
-6. **Journal d'audit** et **Lots** -- Consultez les modifications apportées à votre compte ([Journal d'audit](../reports/audit-log.md)), et examinez ou annulez les importations et actions groupées (**Lots**).
+6. **Journal d'audit** et **Lots** -- Consultez les modifications apportées à votre compte ([Journal d'audit](../reports/audit-log.md)), et examinez ou annulez, dans les 30 jours, les importations et les actions groupées sur les personnes ([Lots](./batches.md)).
 7. **Administration du serveur** -- Outils d'administration avancés, visibles uniquement pour les administrateurs de serveurs ChurchApps.
 
 :::info
@@ -33,9 +33,9 @@ Lorsque vous ouvrez pour la première fois la page Paramètres, le panneau de ga
 
 En dessous, une liste **Configuration** renvoie vers chaque section de paramètres : **Informations sur l'église**, **Général**, **Région**, **Dons**, **Messagerie texte**, **Stockage des fichiers**, **Domaines**, **Passage au niveau supérieur**, **Pointage**, **Inscription des bénévoles**, **Confidentialité des dons**, **Campus**, **Champs personnalisés** et **Développeur**. Chaque élément affiche un résumé d'une ligne de son paramètre actuel, et les sections qui doivent encore être configurées (comme Dons, Messagerie texte ou Domaines) sont signalées par un petit point. **Dons** n'apparaît que pour les personnes pouvant modifier les paramètres de dons. Sur téléphone, la liste est masquée ; faites défiler la page pour atteindre chaque section. Toutes les sections se trouvent sur une seule page : cliquez sur un nom dans la liste pour y accéder, ou faites simplement défiler. Chaque section affiche ses paramètres actuels ; cliquez sur **Modifier** dans une section pour les changer.
 
-La section **Développeur** comporte trois onglets : **Clés d'API**, **Webhooks** et **Applications connectées**. Voir [Clés d'API](../../developer/api/api-keys.md), [Webhooks](../../developer/api/webhooks.md) et [Applications connectées](../../developer/api/connected-apps.md).
+La section **Développeur** comporte trois onglets : **Clés d'API**, **Webhooks** et **Applications connectées**. Voir [Clés d'API, Webhooks et Applications connectées](../integrations/developer-settings.md) pour le guide d'administration, et [Clés d'API](../../developer/api/api-keys.md), [Webhooks](../../developer/api/webhooks.md) et [Applications connectées](../../developer/api/connected-apps.md) dans la documentation pour développeurs.
 
-**Modèles de courriel**, **Journal d'audit** et **Lots** sont des pages distinctes -- ouvrez-les depuis le [menu de navigation rapide](../introduction.md#getting-around-with-the-jump-menu), sous **Paramètres**.
+**Modèles de courriel**, **Journal d'audit** et **Lots** sont des pages distinctes -- ouvrez-les depuis le [menu de navigation rapide](../introduction.md#getting-around-with-the-jump-menu), sous **Paramètres**. Un utilisateur dont le rôle comporte **Voir les rôles et les utilisateurs** mais pas **Modifier les paramètres de l'église** voit toujours **Paramètres** dans le menu Jump, mais celui-ci ouvre directement **Rôles**, et les autres pages de paramètres ne sont pas listées.
 
 Commencez par la section **Informations sur l'église** pour modifier le nom, l'adresse et les coordonnées de votre église -- voir [Paramètres de l'église](./church-settings.md). Pour gérer les rôles des utilisateurs, ouvrez le [menu de navigation rapide](../introduction.md#getting-around-with-the-jump-menu) et choisissez **Paramètres > Rôles** -- voir [Rôles et autorisations](./roles-permissions.md).
 
@@ -52,6 +52,9 @@ Pour savoir comment vos données sont protégées, consultez la [sécurité des 
 - [Paramètres de l'église](./church-settings.md) -- Configurer les informations de votre église et son image de marque
 - [Campus](./campuses.md) -- Ajouter des lieux pour les églises multisites
 - [Rôles et autorisations](./roles-permissions.md) -- Configurer les rôles des utilisateurs et le contrôle d'accès
+- [Modèles de courriel](./email-templates.md) -- Modèles de courriel et de texto réutilisables
+- [Lots](./batches.md) -- Examiner et annuler les importations et actions groupées sur les personnes
+- [Journal d'audit](../reports/audit-log.md) -- Qui a modifié quoi, et quand
 - [Paramètres de l'application mobile](./mobile-app.md) -- Personnaliser les onglets de navigation et les couleurs du thème de la PWA B1.church
 - [Notifications push](./mobile-app.md#push-notifications) -- Envoyer ou programmer des notifications push aux utilisateurs de votre application
 - [Sécurité des données](./data-security.md) -- Découvrir comment vos données sont protégées

@@ -118,6 +118,31 @@ description: "B1 Admin에서 여러 사람의 교인 상태, 혼인 상태, 성�
 2. 워크플로를 고르세요.
 3. **Apply**를 클릭하세요.
 
+### 사람에게 이메일 보내기 {#email-selected-people}
+
+선택한 모든 사람에게 서식이 갖춰진 이메일을 보내세요. **Email**은 그룹 구성원을 편집할 수 있는 직원에게 **Actions** 메뉴에 나타납니다.
+
+1. **Actions** → **Email**을 클릭하세요.
+2. **Email N Selected People** 대화상자에 이메일을 받을 선택된 사람의 수가 표시됩니다. 등록된 이메일 주소가 없는 사람은 건너뜁니다.
+3. 필요하다면 **Load Template (optional)**에서 저장된 이메일을 고르고, **Subject**를 입력한 다음 메시지를 작성하세요. 병합 필드 칩(**First Name**, **Last Name**, **Display Name**, **Email**, **Church Name**)을 누르면 각 받는 사람의 정보가 채워집니다.
+4. 같은 이메일을 나에게도 보내려면 **Send me a copy**를 체크하세요.
+5. **Send Email**을 클릭하세요. 요약에 보낸 이메일 수와 건너뛴 사람 수가 표시됩니다.
+
+이 기능은 [그룹에 이메일 보내기](../groups/group-members.md#emailing-group-members)와 같은 이메일 발송, 교회 검토, 일일 한도를 사용합니다.
+
+### 사람에게 문자 보내기 {#text-selected-people}
+
+교회에 [문자 제공업체](../settings/church-settings.md#texting)가 연결되면, 문자를 보낼 수 있는 직원에게는 **Actions** 메뉴에 **Text**도 나타납니다.
+
+1. **Actions** → **Text**를 클릭하세요.
+2. **Text N Selected People** 대화상자에 문자를 받을 선택된 사람의 수가 표시됩니다. 등록된 휴대폰 번호가 없는 사람과 문자 수신을 거부한 사람은 건너뜁니다.
+3. 필요하다면 **Load Template (optional)**에서 저장된 메시지를 고른 다음 메시지를 입력하세요. 자리 표시자 칩(**First Name**, **Last Name**, **Display Name**, **Church Name**)을 누르면 개인에 맞게 바뀝니다.
+4. **Send**를 클릭하세요.
+
+:::tip
+이 기능을 필터나 [저장된 목록](./searching-people.md)과 함께 사용하면, 먼저 그룹을 만들지 않고도 이번 달에 방문한 모든 사람처럼 특정 대상에게 닿을 수 있습니다.
+:::
+
 ### 사람 삭제하기 {#delete-people}
 
 선택한 사람을 교회 데이터베이스에서 삭제하세요.
@@ -131,6 +156,10 @@ description: "B1 Admin에서 여러 사람의 교인 상태, 혼인 상태, 성�
 :::
 
 자기 자신은 선택할 수 없으므로, 본인의 기록을 일괄 삭제하거나 일괄 편집할 수 없습니다.
+
+## 일괄 작업 되돌리기 {#undoing-a-bulk-action}
+
+**Set Membership Status**, **Set Marital Status**, **Set Gender**, **Set Directory Opt-Out**, **Set Campus**, **Add to Group**, **Remove from Group**, **Delete**는 각각 하나의 배치로 기록됩니다. 그중 하나가 잘못된 사람들에게 적용되었다면, **Edit Church Settings** 권한이 있는 관리자가 **Settings > Batches**를 열어 배치(예: *Bulk update 42 people*)를 찾고, 30일 안에 **Undo**를 클릭하면 영향을 받은 모든 기록을 원래대로 되돌릴 수 있습니다. 일괄 작업 이후 누군가 편집한 기록은 건너뜁니다. **Set Custom Field**와 **Add to Workflow**는 배치로 기록되지 않습니다. 자세한 내용은 [배치](../settings/batches.md)를 참조하세요.
 
 
 ## 모범 사례 {#best-practices}

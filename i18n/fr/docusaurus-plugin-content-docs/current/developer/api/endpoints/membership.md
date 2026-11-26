@@ -13,7 +13,7 @@ Le module Membership gère les personnes, les églises, les groupes, les foyers,
 
 **Chemin de base :** `/membership`
 
-## Personnes
+## Personnes {#people}
 
 Chemin de base : `/membership/people`
 
@@ -249,6 +249,8 @@ Chemin de base : `/membership/questions`
 | GET | `/sort/:id/down` | JWT | — | Descendre une question dans l'ordre de tri |
 | POST | `/` | JWT | Accès au formulaire | Créer ou mettre à jour des questions (attribue automatiquement l'ordre de tri) |
 | DELETE | `/:id?formId=` | JWT | Accès au formulaire | Supprimer une question |
+
+Le champ facultatif `showIf` d'une question (`{ questionId, value }`, ou `null`) la rend conditionnelle : le formulaire ne l'affiche que lorsque la question `questionId` a reçu une réponse ou, si `value` est défini, lorsqu'elle a reçu cette valeur (pour un déclencheur de type case à cocher, lorsque `value` figure parmi les choix cochés). Le moteur de rendu des formulaires de `@churchapps/apphelper` (`QuestionVisibility`) masque les questions non satisfaites, les ignore dans les vérifications des réponses obligatoires et des paiements, et retire leurs réponses de la soumission. Une condition qui pointe vers une question supprimée est ignorée.
 
 ## Réponses
 

@@ -26,9 +26,28 @@ Hvis du er administrator, viser fanene tjenestene du tilhører, pluss alle tjene
 
 Tjenesteseksjonen inneholder disse hovedområdene:
 
-- **[Planer](./plans.md)** -- Opprett gudstjenesteplaner for bestemte datoer og tilordne frivillige til team. Planer hjelper deg med å organisere hvem som tjener når, slik at alle kjenner sin rolle på forhånd. Sett opp automatiske [påminnelser til frivillige](./plans.md#volunteer-reminders) via push, e-post eller tekstmelding, slik at teamet ditt blir varslet før hver gudstjeneste, og bruk **[Planoversikt](./plans-overview.md)** for å se alle kommende oppdrag over flere uker i ett rutenett.
-- **[Sanger](./songs.md)** -- Administrer biblioteket ditt med lovsangssanger, med tekster, arrangementer og eksterne lenker. Lovsangsteamet kan bruke dette til å forberede seg til kommende gudstjenester.
-- **[Oppgaver](./tasks.md)** -- Tildel og følg opp oppgaver for teammedlemmene dine fra **Mitt arbeid**.
+**Oppsett**
+
+- **[Ministerier, team og plantyper](./ministries-and-teams.md)** -- Opprett ministeriene som organiserer tjenestesiden, tjenesteteamene som stillinger fylles fra, og plantypene som holder planene for hver gjentakende gudstjeneste. Dekker ministerledere, datoer for blokkering av team, innstillinger for plantyper, og hvem som trenger hvilken tillatelse.
+
+**Planlegge gudstjenester**
+
+- **[Gudstjenesteplaner](./plans.md)** -- Opprett gudstjenesteplaner for bestemte datoer, legg til stillinger, og tilordne frivillige fra teamene dine. Sett opp automatiske [påminnelser til frivillige](./plans.md#volunteer-reminders) via push, e-post eller tekst, varsle ledere om [hull i planleggingen](./plans.md#leader-gap-alerts), og skriv ut planen.
+- **[Plantemplater](./plan-templates.md)** -- Lagre en plans gudstjenesterekkefølge og stillinger én gang, og bruk dem på nye planer med ett klikk.
+- **[Planoversikt](./plans-overview.md)** -- Se alle stillinger over mange uker i ett rutenett, fyll hull fra rutenettet, planlegg automatisk, og send e-post eller tekst til alle som er satt opp.
+- **[Planvalidering og varsler](./plan-validation.md)** -- Fang opp ubesatte stillinger, dobbeltbookinger, konflikter med blokkerte datoer og avvik i preferanser, og publiser deretter planen og varsle frivillige.
+- **[Gudstjenesterekkefølge](./service-order.md)** -- Legg opp gudstjenestens forløp med seksjoner, sanger, egne elementer og leksjonsinnhold, tidsbestem det, og koble elementer til frivillige som dekker dem.
+- **[Sanger](./songs.md)** -- Administrer lovsangsbiblioteket ditt med tekster, arrangementer, tonearter, øveopptak, PDF-akkordark, PraiseCharts-importer og eksterne lenker. Eksporter biblioteket eller en rapport over sangbruk med CCLI-numre til CCLI-rapporteringen din.
+
+**Leksjoner og skjermer**
+
+- **[Planlegge leksjoner](./scheduling-lessons.md)** -- Koble Lessons.church og andre læreplanleverandører til et ministerium, og planlegg deretter en leksjon, en hel serie eller en publisert årsplan inn i en plantype, og klipp hver leksjon til de delene klasserommet ditt bruker.
+- **[Koble FreePlay til B1 Admin](./tv-pairing.md)** -- Vis den planlagte leksjonen på en klasseromsskjerm med FreePlay-appen.
+- **[Digital skilting](./digital-signage.md)** -- Send en plantypes nåværende leksjon til en TV i lobbyen med en feed-URL eller en FreePlay-tidsplan.
+
+**Oppfølging**
+
+- **[Oppgaver](./tasks.md)** -- Tildel og følg opp oppgavene for teammedlemmene dine fra **Mitt arbeid**, med frister og påminnelser.
 - **[Arbeidsflyter](./workflows.md)** -- Før folk gjennom en rekke steg på en visuell Kanban-tavle, for eksempel oppfølging av nye gjester eller en medlemsprosess. Steg kan utføre automatiske handlinger (sende e-post, vente noen dager, legge til i en gruppe), og kort går videre etter resultatknapper, betinget ruting, eller hendelses- og tidsplanutløsere -- med innebygde rapporter.
 
 ## Komme i gang {#getting-started}
@@ -38,5 +57,5 @@ Tjenesteseksjonen inneholder disse hovedområdene:
 3. Klikk på **Opprett plantype** (eller **Legg til plantype**), eller velg en eksisterende plantype for å begynne å [opprette gudstjenesteplaner](./plans.md), eller utforsk underseksjonene [Sanger](./songs.md) og [Oppgaver](./tasks.md).
 
 :::info
-Før du kan opprette planer, må du opprette tjenestene dine i tjenesteområdet og team i hver tjeneste. Velg en fane for tjeneste og klikk på **Opprett tjenesteteam** (eller **Nytt tjenesteteam**) i listen **Tjenesteteam** for å legge til ett.
+Før du kan opprette planer, må du opprette tjenestene dine i tjenesteområdet og team i hver tjeneste. Velg en fane for tjeneste og klikk på **Opprett tjenesteteam** (eller **Nytt tjenesteteam**) i listen **Tjenesteteam** for å legge til ett. [Ministerier, team og plantyper](./ministries-and-teams.md) gjennomgår alt dette, inkludert tillatelsene hvert steg krever.
 :::

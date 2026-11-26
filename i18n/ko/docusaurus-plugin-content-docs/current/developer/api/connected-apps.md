@@ -107,7 +107,7 @@ B1은 세 가지 OAuth 흐름을 지원하며, 모두 RFC 6749와 RFC 8628에 �
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 
@@ -126,7 +126,7 @@ B1은 세 가지 OAuth 흐름을 지원하며, 모두 RFC 6749와 RFC 8628에 �
 
 B1 SDK의 `B1OAuthClient.awaitDeviceToken(...)`은 RFC를 준수하는 적절한 백오프로 폴링 루프를 대신 실행해 줍니다.
 
-### 갱신 토큰
+### 갱신 토큰 {#refresh-token}
 
 `refresh_token`을 가지고 있다면 언제든 독립된 요청으로 사용할 수 있습니다.
 

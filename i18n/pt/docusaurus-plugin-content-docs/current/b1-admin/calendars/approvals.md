@@ -25,7 +25,7 @@ No B1 Admin, abra o [menu Jump](../introduction.md#getting-around-with-the-jump-
 
 ## Solicitações de Reserva {#booking-requests}
 
-Quando alguém reserva uma sala ou recurso que tem um **Grupo de Aprovação**, e essa pessoa não é membro desse grupo, a solicitação aparece na seção **Solicitações de Salas e Recursos**. (Reservas feitas por membros do Grupo de Aprovação são aprovadas automaticamente.) Os membros do Grupo de Aprovação também recebem um e-mail com a lista de novas solicitações pendentes e um link para esta página. Cada linha mostra:
+Quando alguém reserva uma sala ou recurso que tem um **Grupo de Aprovação**, e essa pessoa não é membro desse grupo, a solicitação aparece na seção **Solicitações de Salas e Recursos**. (Reservas feitas por membros do Grupo de Aprovação são aprovadas automaticamente.) Os membros do Grupo de Aprovação também recebem um e-mail de resumo com as novas solicitações pendentes do grupo deles e um link para esta página; os resumos são enviados a cada meia hora aproximadamente, então um único e-mail pode cobrir várias solicitações. Cada linha mostra:
 
 - O nome e a data/hora do evento
 - A sala ou recurso solicitado (com a quantidade, no caso de recursos com várias unidades)
@@ -38,21 +38,42 @@ Se uma solicitação se sobrepõe a outra reserva ou bloqueio da mesma sala ou r
 
 ### Aprovando ou Recusando {#approving-or-rejecting}
 
-Passe o cursor sobre uma solicitação de reserva e clique em **Aprovar** ou **Recusar** (ao recusar, será preciso confirmar antes). O solicitante é notificado da decisão. As reservas aprovadas ficam bloqueadas para aquela sala ou recurso durante o evento; as reservas recusadas liberam o horário para outras pessoas.
+Passe o cursor sobre uma solicitação de reserva e clique em **Aprovar** ou **Recusar**. O solicitante é notificado da decisão (veja [Recusando com um Motivo](#rejecting-with-a-reason)), e uma mensagem "Reserva aprovada." ou "Reserva recusada." confirma a ação. As reservas aprovadas ficam bloqueadas para aquela sala ou recurso durante o evento; as reservas recusadas liberam o horário para outras pessoas.
 
 Ao clicar em **Aprovar**, abre-se a caixa **Aprovar reserva**, na qual você também pode publicar o evento na mesma etapa:
 
 1. Marque **Publicar no calendário público** para tornar o evento público no calendário do grupo. Deixe desmarcado para aprovar a reserva sem alterar a visibilidade do evento.
-2. Quando **Publicar no calendário público** estiver marcado, você pode, opcionalmente, escolher um calendário curado em **Também adicionar ao calendário** para incluir o evento em um dos seus [calendários curados](./curated-calendar.md). Deixe em **Nenhum** para pular essa etapa. (Esta opção só aparece se você tiver a permissão **content.edit**.)
+2. Quando **Publicar no calendário público** estiver marcado, você pode, opcionalmente, escolher um calendário curado em **Também adicionar ao calendário** para incluir o evento em um dos seus [calendários curados](./curated-calendar.md). Deixe em **Nenhum** para pular essa etapa. (Esta caixa só aparece se você tiver a permissão **Editar Conteúdo**; **Resolver Conflitos e Aprovações de Calendário** sozinha pode publicar, mas não adicionar a um calendário curado.)
 3. Clique em **Aprovar**.
+
+## Recusando com um Motivo {#rejecting-with-a-reason}
+
+Clicar em **Recusar** em uma reserva ou em uma solicitação de evento abre a caixa **Recusar solicitação**, que pergunta "Tem certeza de que deseja recusar esta solicitação?" e oferece a caixa **Motivo (opcional)** (até 500 caracteres).
+
+1. Digite o motivo se quiser que o solicitante saiba por que, por exemplo "O salão está sendo reformado nessa semana; tente a capela." Deixe em branco para enviar somente a decisão.
+2. Clique em **Recusar**.
+
+O solicitante recebe uma notificação no aplicativo B1. Sem motivo, ela diz, por exemplo, *Sua solicitação para o Salão de Convivência para "Youth Lock-In" foi recusada.*; com motivo, o texto que você digitou aparece depois da decisão, após dois-pontos. Aprovações enviam a mesma notificação com *aprovada*. A notificação leva à página **Minhas Solicitações** do membro.
 
 ## Eventos Pendentes {#pending-events}
 
-Os eventos que os membros solicitam (por exemplo, em **Minhas Solicitações** no aplicativo B1) aparecem na seção **Solicitações de Eventos**, com a data, a **Descrição** e **Solicitado por**. Clique em **Aprovar** para publicar um evento no calendário ou em **Recusar** para avisar quem enviou que são necessárias alterações. Clique em **Editar** para corrigir os detalhes da solicitação antes de decidir, ou em **Excluir** para removê-la.
+Os eventos que os membros solicitam (por exemplo, em **Solicitar um evento** no aplicativo B1) aparecem na seção **Solicitações de Eventos**, com a data, a **Descrição** e **Solicitado por**. Clique em **Aprovar** para publicar o evento: a **Visibilidade** dele é definida como **Pública**, para que apareça no calendário do grupo. Clique em **Recusar** para não aprová-lo; o evento é mantido, mas definido como **Privado**, e o membro é avisado, com o seu motivo se você informar um (veja [Recusando com um Motivo](#rejecting-with-a-reason)). Clique em **Editar** para corrigir os detalhes da solicitação antes de decidir, ou em **Excluir** para removê-la por completo (depois de confirmar).
+
+Solicitações de membros não pertencem a um grupo, então o editor mostra **(sem grupo)** em **Grupo**. Você pode salvar suas alterações sem escolher um grupo ou escolher um se o evento pertencer a um ministério. Os membros também podem informar um **Local** opcional para eventos fora do prédio da igreja, que aparece no campo **Local** do editor.
 
 :::tip
 Configure um Grupo de Aprovação em uma sala em [Salas, Recursos e Agendamento](./rooms-resources.md) para exigir aprovação para essa sala. Os grupos com acesso podem então solicitar a sala ao criar eventos, e essas solicitações chegam a esta página.
 :::
+
+## Escrevendo Suas Próprias Instruções para Solicitações {#request-instructions}
+
+O topo da página **Solicitar um evento** no aplicativo B1 diz "A equipe aprovará cada sala e item." por padrão. Você pode substituir essa linha pelas suas próprias diretrizes de reserva, prazos de aviso ou condições.
+
+1. No [menu Jump](../introduction.md#getting-around-with-the-jump-menu), expanda **Mobile** e clique em **Portal do membro** (a página **Configurações do portal**). Você precisa da permissão **Editar Configurações da Igreja**.
+2. Em **Página de solicitação de eventos**, digite seu texto na caixa **Instruções para solicitação de eventos** (até 1.000 caracteres). As quebras de linha são mantidas.
+3. Clique em **Salvar** na parte inferior da página.
+
+Os membros veem o seu texto no topo da página na próxima vez que a abrirem. Apague a caixa e salve para voltar à linha padrão. Veja [Solicitando Eventos e Salas](../../b1-church/events/requesting-events.md) para o que os membros veem.
 
 ## Alterando Para Quem é uma Solicitação {#changing-who-a-request-is-for}
 
@@ -73,3 +94,4 @@ Clique em um nome em **Solicitado por** para abrir o registro dessa pessoa.
 
 - [Salas, Recursos e Agendamento](./rooms-resources.md) — configure salas e recursos reserváveis
 - [Criando Calendários](./creating-calendars.md) — gerencie calendários e eventos
+- [Solicitando Eventos e Salas](../../b1-church/events/requesting-events.md) — como os membros enviam solicitações

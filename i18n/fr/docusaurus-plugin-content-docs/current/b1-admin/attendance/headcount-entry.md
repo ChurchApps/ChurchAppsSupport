@@ -15,7 +15,7 @@ Le nombre de participants vous permet d'enregistrer un simple total de présence
 <h4>Avant de commencer</h4>
 
 - Vos campus, services et horaires de service doivent être configurés. Voir [Configuration des présences](setup.md).
-- La saisie d'un nombre de participants nécessite l'autorisation **Présences &gt; Modifier** ; la consultation du rapport de tendance nécessite **Présences &gt; Consulter**. Voir [Rôles et autorisations](../settings/roles-permissions.md).
+- La saisie d'un nombre de participants nécessite l'autorisation **Modifier les présences** ; la consultation du rapport de tendance nécessite **Consulter les présences**. Voir [Rôles et autorisations](../settings/roles-permissions.md).
 
 </div>
 
@@ -35,7 +35,7 @@ Le nombre de participants est une alternative globale à [l'enregistrement des p
    - **Nombre de participants** — le nombre total de personnes présentes (un nombre entier, 0 ou plus)
 4. Cliquez sur **Enregistrer**.
 
-Le tableau **Nombres de participants récents**, à côté du formulaire, liste vos dernières saisies avec leur date, leur service, leur horaire de service, leur groupe et leur total. Cliquez sur une ligne pour la recharger dans le formulaire si vous devez la corriger ou la supprimer.
+Le tableau **Nombres de participants récents**, à côté du formulaire, liste vos saisies avec leur **Date**, leur **Service**, leur **Horaire de service**, leur **Groupe** et leur **Nombre de participants**. Cliquez sur une ligne pour la recharger dans le formulaire, dont le titre devient alors **Modifier le nombre de participants** ; modifiez les valeurs puis cliquez sur **Enregistrer**, cliquez sur **Supprimer** et confirmez pour retirer l'entrée, ou cliquez sur **Annuler** pour revenir à la saisie d'un nouveau nombre. Après chaque enregistrement, le formulaire conserve le service, l'horaire de service et la date utilisés afin de vous permettre de saisir rapidement le suivant.
 
 ## Rapport Tendance du nombre de participants {#headcount-trend-report}
 

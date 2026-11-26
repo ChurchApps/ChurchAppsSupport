@@ -68,10 +68,11 @@ Ikke all informasjon trenger å være synlig samtidig. Du kan velge hvilke kolon
    - **Adresse**, **By**, **Fylke/provins** og **Postnummer**
    - **Primær e-post** og **Primær telefon** (mobilnummeret, eller hjemme- eller arbeidsnummeret når det ikke finnes mobil)
    - **Fødselsdato**, **Bursdag (uten år)** og **Alder**
-   - **Kjønn**, **Medlemsstatus**, **Kampus**, **Sivilstatus** og **Bryllupsdag**
+   - **Kjønn**, **Klassetrinn**, **Skole**, **Medlemsstatus**, **Givernummer**, **Kampus**, **Sivilstatus** og **Bryllupsdag**
    - **Merknader til navneskilt**
    - **Dato lagt til**: når personens post ble opprettet
    - **Slettealternativ**: legger til et slettikon på hver rad (tilbys bare hvis du kan redigere personer)
+   **Givernummer** er ikke avkrysset som standard. Slå det på hvis menigheten nummererer givere sine, og klikk på overskriften for å sortere etter det.
 3. Tabellen oppdateres umiddelbart for å vise valgene dine. Klikk på **Ferdig** (eller **Lukk**) for å lukke dialogen **Velg kolonner**. B1 husker kolonnene dine på den enheten.
 
 ### Vise egendefinerte felt som kolonner {#showing-custom-fields-as-columns}
@@ -95,13 +96,44 @@ For mer avanserte spørringer, som å finne alle som ikke har vært til stede de
 
 ## Avansert søk {#advanced-search}
 
-Avansert søk lar deg lage presise filtre ved å kombinere betingelser. Åpne det ved å klikke på **Avansert** under søkeboksen på siden Personer. Utvid deretter en kategori og kryss av for feltene du vil filtrere på (du kan klikke på feltets navn eller på avkrysningsboksen), og velg en operator og en verdi for hvert felt. Kategoriene inkluderer **Navn**, **Demografi**, **Kontaktinformasjon**, **Medlemskap og grupper** (medlemsstatus, kampus, dato lagt til og gruppemedlemskap), **Aktivitet** (gaver og oppmøte) og **Egendefinerte felt**.
+Avansert søk lar deg lage presise filtre ved å kombinere betingelser. Åpne det ved å klikke på **Avansert** under søkeboksen på siden Personer. Utvid deretter en kategori og kryss av for feltene du vil filtrere på (du kan klikke på feltets navn eller på avkrysningsboksen), og velg en operator og en verdi for hvert felt. Kategoriene inkluderer **Navn**, **Demografi** (med **Klassetrinn** og **Skole**), **Kontaktinformasjon**, **Medlemskap og grupper** (medlemsstatus, kampus, dato lagt til, gruppemedlemskap og gruppekategori), **Aktivitet** (gaver og oppmøte) og **Egendefinerte felt**.
 
 Det finnes ingen søkeknapp. Resultatene oppdateres automatisk omtrent et halvt sekund etter at du endrer et filter, og personer må treffe alle filtrene du har krysset av for. Filtrene du har slått på, vises som brikker over kategoriene. Klikk på **x** på en brikke for å fjerne det filteret, eller på **Tøm alle** for å fjerne alle. Klikk på **Avansert** igjen for å skjule panelet.
 
+**Medlemsstatus** lar deg velge flere statuser samtidig. Velg **is any of** for å finne personer med en av de avkryssede statusene (for eksempel Medlemmer og Regelmessige deltakere sammen), eller **is none of** for å finne alle unntatt disse statusene (for eksempel alle som ikke er Besøkende). **Klassetrinn** fungerer på samme måte, med **is any of** / **is none of** og en liste over klassetrinn; **Skole** er et tekstfilter.
+
+**Gruppekategori** (under **Medlemskap og grupper**, rett etter **Gruppemedlem**) finner alle i en gruppe i en kategori. Velg en kategori, for eksempel Hjemmegrupper, med **is member of**, eller bruk **is not member of** for å finne personer som ikke er i noen av disse gruppene. Den vises bare hvis du kan se gruppemedlemmer og menighetens grupper har kategorier. Tjenesteteam vises ikke som kategorier.
+
+**Fødselsmåned** og **Bryllupsmåned** har et alternativ **This month**. En [lagret liste](./lists.md) som bruker det, følger kalenderen, slik at en liste med «Bursdager denne måneden» viser desembers bursdager i desember uten å bli redigert.
+
 For å finne nye personer, åpne **Medlemskap og grupper** og kryss av for **Dato lagt til**. Den starter på **i de siste N dagene** med 30 fylt inn, slik at du kan finne alle som er lagt til den siste måneden med ett klikk. Endre antall dager, eller bytt til *er lik / etter / før* for å velge en dato. **Fødselsdato** og **Bryllupsdag** tilbyr også **i de siste N dagene**. Dato lagt til registreres bare for personer som er opprettet siden slutten av oktober 2026. Personer som ble lagt til tidligere, har ingen dato, så dette filteret finner dem ikke.
 
+### Finne personer som ikke har gitt
+
+Under **Aktivitet** krysser du av for **Member Donations** og klikker **Configure**. I boksen **Type** velger du:
+
+- **has donated (in general)** eller **has donated to** (velg et **Fund**) for å finne givere, eller
+- **has not donated (in general)** eller **has not donated to** (velg et **Fund**) for å finne personer uten gaver i perioden.
+
+Angi datoene **From** og **To**, og klikk **Save**. Filterbrikken viser *Not donated: ...* for valgene «has not». Du kan lagre det som en levende [liste](./lists.md), for eksempel «Regelmessige deltakere som ikke har gitt i år». **Member Donations** vises bare for ansatte som kan se gaver.
+
 Kategorien **Egendefinerte felt** lister kirkens [egendefinerte felt](../settings/custom-fields.md), feltene du definerer i Innstillinger for å spore din egen informasjon (for eksempel en utløpsdato for bakgrunnssjekk). Operatorene som tilbys, samsvarer med hvert felts type. Tekstfelt støtter *inneholder / er lik / begynner med / slutter med*, tallfelt støtter sammenligningsoperatorene, datofelt støtter *er lik / etter / før*, og ja/nei- og flervalgsfelt lar deg velge en verdi. Ethvert felt du kan filtrere på her, kan lagres som en levende [liste](./lists.md).
+
+## Mulige duplikater {#possible-duplicates}
+
+Ansatte som kan redigere personer, ser en knapp **Possible duplicates** på raden med lagrede lister, ved siden av **Everyone**. Klikk på den for å se par av poster som kan være samme person. B1 lister to personer som mulige duplikater når de har samme fornavn og samme e-post eller telefonnummer, eller samme fornavn, etternavn og fødselsdato. (Et delt hjemmetelefonnummer eller en delt e-post alene er ikke nok, så ektefeller og barn listes ikke.)
+
+Hvert par viser begge personenes navn, e-post, telefon, fødselsdato og datoen de ble **Added**, pluss hva de matchet på (for eksempel *Same email, phone*). Klikk på et navn for å åpne personens post.
+
+1. Klikk på **Merge** ved siden av et par.
+2. Dialogen for sammenslåing åpnes, med posten som ble lagt til først satt som den som beholdes (hvis ett av paret er din egen post, beholdes din i stedet).
+3. Løs eventuelle felt der postene er forskjellige, og klikk deretter **Confirm**.
+
+Sammenslåing flytter alt fra den andre posten over til den du beholder. Listen lastes inn på nytt når sammenslåingen er ferdig. Hvis ingen par finnes, står det «No possible duplicates found». Klikk på **Everyone** for å gå tilbake til katalogen din.
+
+:::tip
+Etter en stor [import](./importing-data.md) bør du sjekke **Possible duplicates** for å fange opp personer som kom inn to ganger. For å stoppe nye duplikater etter hvert som de legges til, se [Advarsler om duplikater](./adding-people.md#duplicate-warnings).
+:::
 
 ## Lagre søk som lister {#saving-searches-as-lists}
 

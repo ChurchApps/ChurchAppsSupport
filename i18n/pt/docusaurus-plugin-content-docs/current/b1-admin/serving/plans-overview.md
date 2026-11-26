@@ -28,6 +28,10 @@ A Visão geral dos planos oferece uma visão panorâmica de todas as suas escala
 
 A visão geral abrange o tipo de plano a partir do qual você a abriu. Clique no nome do tipo de plano no topo da visão geral para voltar à lista de planos dele.
 
+:::info
+Qualquer pessoa que possa abrir o tipo de plano pode ler a grade, mas as ferramentas de edição da visão geral -- clicar em uma célula para atribuir, **Agendamento automático**, **Enviar e-mail aos voluntários** e **Enviar SMS aos voluntários** -- exigem a permissão **Editar Planos** (veja [Funções e permissões](../settings/roles-permissions.md)). Membros de ministério que gerenciam planos sem essa permissão veem a visão geral somente para leitura e fazem as atribuições pela página de equipe de serviço do próprio plano. **Exportar CSV** funciona para todos que podem ver a grade.
+:::
+
 ## Lendo a grade da visão geral {#reading-the-overview-grid}
 
 A visão geral exibe uma grade em que:
@@ -37,6 +41,14 @@ A visão geral exibe uma grade em que:
 - **Células** mostram o nome do voluntário atribuído àquela posição naquela data
 
 As células destacadas em **vermelho** não estão preenchidas — nenhum voluntário foi atribuído ainda. Isso facilita enxergar lacunas na escala de relance, sem abrir cada plano individualmente.
+
+Os nomes também mostram como cada voluntário respondeu, explicado em uma legenda acima da grade:
+
+- Um ícone de ampulheta depois de um nome significa **Pendente**: o voluntário ainda não respondeu.
+- Um ícone vermelho e um nome riscado significam **Recusado**: o voluntário disse que não pode, e a vaga volta a ficar aberta, de modo que a célula é destacada como não preenchida se ninguém mais a cobrir.
+- Um ícone de calendário vermelho depois de um nome significa que o voluntário bloqueou aquela data. Passe o cursor sobre ele para ver as datas bloqueadas.
+
+Nomes aceitos não têm marca. Quando você clica em uma célula, o painel mostra a mesma situação como um selo **Pendente** ou **Recusado** (e um selo **Indisponível** para voluntários com datas bloqueadas) ao lado de cada nome.
 
 :::tip
 Os nomes dos voluntários aparecem em formato abreviado (primeiro nome e inicial do sobrenome, por exemplo, "João S.") para manter a grade compacta quando você tem muitas posições.
@@ -92,7 +104,7 @@ Você pode ajustar o que a visão geral mostra usando os controles acima da grad
 
 ## Exportando para CSV {#exporting-to-csv}
 
-Clique em **Exportar CSV** para baixar a grade atual como planilha. A exportação inclui todas as posições e as atribuições de voluntários do intervalo de datas filtrado, o que facilita compartilhar com líderes de ministério ou imprimir para reuniões de planejamento.
+Clique em **Exportar CSV** para baixar a grade atual como planilha. A exportação inclui todas as posições e as atribuições de voluntários do intervalo de datas filtrado, o que facilita compartilhar com líderes de ministério ou imprimir para reuniões de planejamento. Voluntários pendentes e recusados também aparecem marcados na exportação, com **(Pendente)** ou **(Recusado)** depois do nome.
 
 :::info
 A exportação em CSV reflete os filtros aplicados no momento — somente as datas e o tipo de plano exibidos na grade são incluídos no download.

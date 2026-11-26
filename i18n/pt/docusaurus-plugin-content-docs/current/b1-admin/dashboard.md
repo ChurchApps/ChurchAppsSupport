@@ -1,6 +1,6 @@
 ---
 title: "Painel"
-description: "Veja o que o Painel do B1 Admin mostra: a ordem do culto da semana, quem está servindo e fez check-in, os itens que precisam de atenção e as suas tarefas e grupos."
+description: "Veja o que o Painel do B1 Admin mostra: a ordem do culto da semana, quem está servindo e fez check-in, as aprovações e lotes abertos que precisam de atenção e as suas tarefas e grupos."
 ---
 
 # Painel
@@ -44,7 +44,7 @@ Ao lado da ordem do culto, o Painel acrescenta o que acontece em torno do culto,
 | **no salão** | Quantas pessoas fizeram check-in ou foram marcadas como presentes. No domingo, é a contagem de hoje, com um marcador **Ao vivo**; durante a semana, mostra a contagem do **Último domingo**. Se ninguém foi registrado pelo nome, usa as [contagens totais](./attendance/headcount-entry.md) daquele dia. |
 | **Servindo no domingo** / **Servindo nesta hora** | Todas as pessoas escaladas na escala, com a função de cada uma, vinculadas ao registro da pessoa. As escalas recusadas não aparecem. |
 | **Primeira vez** / **Primeira vez no último domingo** | Visitantes que vêm pela primeira vez (pessoas com situação de membro *Visitante* ou *Convidado*, ou que fizeram check-in como convidado), agrupados por família. |
-| **Salas** | Check-ins por turma ou sala naquela semana, com uma barra de capacidade quando o grupo tem uma **Capacidade** definida. |
+| **Salas** | Check-ins por turma ou sala naquela semana, com uma barra de capacidade quando o grupo tem uma **Capacidade** definida. Para ver os nomes em uma sala hoje e quem já foi retirado, use **Hoje** na [página de Presença](./attendance/index.md#seeing-who-is-in-a-room-today). |
 
 Antes que esses dados existam, o cartão mostra uma breve orientação com links para **Pessoas**, **Presença** e **Escalas** (somente os que você pode abrir).
 
@@ -58,6 +58,7 @@ Quando algo estiver aguardando a sua decisão, um cartão **Precisa de atenção
 
 - **aprovações de calendário pendentes** -- eventos e reservas de salas ou recursos que precisam de aprovação. Abre [Aprovações](./calendars/approvals.md). Exibido para quem pode editar conteúdo.
 - **solicitações de entrada em grupo pendentes** -- pessoas que pedem para entrar em um grupo. Abre a lista de [solicitações pendentes](./groups/group-join-requests.md). Exibido para quem pode editar membros de grupos.
+- **lotes de doações abertos** -- [lotes de doações](./donations/batches.md) com data nos últimos 30 dias que ainda não foram fechados, para que a equipe de contagem veja o que ainda precisa ser concluído. Abre **Doações > Lotes**. O lote sempre aberto em que entram as contribuições online não é contado, e os lotes abertos mais antigos ficam de fora. Exibido para pessoas com **Ver Resumos de Doações** ou **Lançar Doações**.
 
 O cartão fica oculto quando não há nada a fazer.
 

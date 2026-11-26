@@ -132,6 +132,8 @@ The **Sign-up fields** checklist controls what the registration form asks for. *
 
 Fields you turn off are never saved, even if someone sends them to the sign-up some other way. A photo becomes the new person's profile photo, so volunteers can recognize the family at the kiosk and on the check-out screen. Comments are saved as a note on the primary contact's record (posted as "Guest sign-up"), so you can read them in the **Notes** section of their profile.
 
+While **Comments** is turned on, a **Comments prompt** box appears below the field list. Enter up to 200 characters of guidance, such as "Anything we should know about your kids? Allergies, needs, or questions," and click **Save**. Guests see it inside the Comments box until they start typing. Leave it blank for an empty box.
+
 ### Adding Guests to a Group
 
 Use **Add new guests to group** to put everyone who signs up into one of your groups automatically -- for example, a "Newcomers" group or a group for this weekend's event. Choose **None** (the default) to skip this. Guests never see or choose the group; it's set only here. Change it before each event so you can follow up with that event's guests together.

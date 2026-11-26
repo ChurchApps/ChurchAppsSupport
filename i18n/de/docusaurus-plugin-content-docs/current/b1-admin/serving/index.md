@@ -26,9 +26,28 @@ Wenn Sie Administrator sind, zeigen die Reiter die Dienstbereiche, denen Sie ang
 
 Der Bereich Dienste umfasst diese zentralen Themen:
 
-- **[Pläne](./plans.md)** -- Erstellen Sie Dienstpläne für bestimmte Termine und weisen Sie Freiwillige Teams zu. Pläne helfen Ihnen zu organisieren, wer wann dient, damit jede Person ihre Aufgabe rechtzeitig kennt. Richten Sie automatische [Erinnerungen für Freiwillige](./plans.md#volunteer-reminders) per Push, E-Mail oder SMS ein, damit Ihr Team vor jedem Gottesdienst benachrichtigt wird, und nutzen Sie die **[Planübersicht](./plans-overview.md)**, um alle anstehenden Zuweisungen über mehrere Wochen in einem Raster zu sehen.
-- **[Lieder](./songs.md)** -- Verwalten Sie Ihre Bibliothek mit Anbetungsliedern, mit Texten, Arrangements und externen Links. Ihr Anbetungsteam kann sie zur Vorbereitung auf kommende Gottesdienste nutzen.
-- **[Aufgaben](./tasks.md)** -- Weisen Sie Aufgaben Ihren Teammitgliedern zu und verfolgen Sie sie unter **Meine Arbeit**.
+**Einrichtung**
+
+- **[Dienstbereiche, Teams und Planarten](./ministries-and-teams.md)** -- Legen Sie die Dienstbereiche an, die die Seite Dienste gliedern, die Dienst-Teams, aus denen Positionen besetzt werden, und die Planarten, die die Pläne jedes wiederkehrenden Gottesdienstes enthalten. Behandelt Bereichsleitende, Sperrtermine für Teams, Einstellungen der Planarten und welche Berechtigung wofür nötig ist.
+
+**Gottesdienste planen**
+
+- **[Dienstpläne](./plans.md)** -- Erstellen Sie Dienstpläne für bestimmte Termine, fügen Sie Positionen hinzu und weisen Sie Freiwillige aus Ihren Teams zu. Richten Sie automatische [Erinnerungen für Freiwillige](./plans.md#volunteer-reminders) per Push, E-Mail oder Textnachricht ein, warnen Sie Leitende vor [Lücken in der Planung](./plans.md#leader-gap-alerts) und drucken Sie den Plan.
+- **[Planvorlagen](./plan-templates.md)** -- Speichern Sie die Gottesdienstordnung und die Positionen eines Plans einmal und übernehmen Sie sie mit einem Klick auf künftige Pläne.
+- **[Planübersicht](./plans-overview.md)** -- Sehen Sie jede Position über viele Wochen in einem Raster, füllen Sie Lücken direkt aus dem Raster, planen Sie automatisch und schreiben Sie allen Eingeplanten per E-Mail oder Textnachricht.
+- **[Planprüfung & Benachrichtigungen](./plan-validation.md)** -- Erkennen Sie unbesetzte Positionen, Doppelbuchungen, Konflikte mit Sperrterminen und nicht passende Präferenzen; veröffentlichen Sie dann den Plan und benachrichtigen Sie Ihre Freiwilligen.
+- **[Gottesdienstablauf](./service-order.md)** -- Gestalten Sie den Ablauf des Gottesdienstes mit Abschnitten, Liedern, eigenen Elementen und Lektionsinhalten, messen Sie die Zeiten und verknüpfen Sie Elemente mit den Freiwilligen, die sie übernehmen.
+- **[Lieder](./songs.md)** -- Verwalten Sie Ihre Liedbibliothek mit Texten, Arrangements, Tonarten, Probenaufnahmen, Akkord-PDFs, PraiseCharts-Importen und externen Links. Exportieren Sie Ihre Bibliothek oder einen Liedgebrauchsbericht mit CCLI-Nummern für Ihre CCLI-Meldung.
+
+**Lektionen und Bildschirme**
+
+- **[Lektionen planen](./scheduling-lessons.md)** -- Verknüpfen Sie Lessons.church und andere Lehrplananbieter mit einem Dienstbereich und planen Sie dann eine Lektion, eine ganze Reihe oder einen veröffentlichten Jahresplan in eine Planart ein; kürzen Sie jede Lektion auf die Teile, die Ihr Klassenraum nutzt.
+- **[FreePlay mit B1 Admin verbinden](./tv-pairing.md)** -- Zeigen Sie die geplante Lektion mit der FreePlay-App auf einem Klassenraum-Fernseher an.
+- **[Digitale Beschilderung](./digital-signage.md)** -- Senden Sie die aktuelle Lektion einer Planart mit einer Feed-URL oder einem FreePlay-Zeitplan an einen Fernseher im Foyer.
+
+**Nachverfolgung**
+
+- **[Aufgaben](./tasks.md)** -- Weisen Sie Aufgaben Ihren Teammitgliedern zu und verfolgen Sie sie unter **Meine Arbeit**, mit Fälligkeitsdaten und Erinnerungen.
 - **[Workflows](./workflows.md)** -- Führen Sie Personen auf einer visuellen Kanban-Tafel durch eine Reihe von Schritten, etwa bei der Nachbetreuung neuer Gäste oder einem Mitgliedschaftsprozess. Schritte können automatische Aktionen ausführen (eine E-Mail senden, einige Tage warten, einer Gruppe hinzufügen), und Karten rücken über Ergebnisschaltflächen, bedingte Weiterleitung oder Ereignis- und Zeitplan-Auslöser vor – mit integrierten Berichten.
 
 ## Erste Schritte {#getting-started}
@@ -38,5 +57,5 @@ Der Bereich Dienste umfasst diese zentralen Themen:
 3. Klicken Sie auf **Planart erstellen** (oder **Planart hinzufügen**) oder wählen Sie eine vorhandene Planart, um [Dienstpläne zu erstellen](./plans.md), oder sehen Sie sich die Unterbereiche [Lieder](./songs.md) und [Aufgaben](./tasks.md) an.
 
 :::info
-Bevor Sie Pläne erstellen können, müssen Sie im Bereich Dienste Ihre Dienstbereiche und in jedem Dienstbereich Teams anlegen. Wählen Sie einen Dienstbereich-Reiter und klicken Sie in der Liste **Dienst-Teams** auf **Dienst-Team erstellen** (oder **Neues Dienst-Team**), um eines hinzuzufügen.
+Bevor Sie Pläne erstellen können, müssen Sie im Bereich Dienste Ihre Dienstbereiche und in jedem Dienstbereich Teams anlegen. Wählen Sie einen Dienstbereich-Reiter und klicken Sie in der Liste **Dienst-Teams** auf **Dienst-Team erstellen** (oder **Neues Dienst-Team**), um eines hinzuzufügen. [Dienstbereiche, Teams und Planarten](./ministries-and-teams.md) erklärt all diese Schritte einschließlich der Berechtigungen, die jeder Schritt benötigt.
 :::

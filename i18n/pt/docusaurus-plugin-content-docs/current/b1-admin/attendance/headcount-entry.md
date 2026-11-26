@@ -15,7 +15,7 @@ A contagem total permite registrar um número simples de presença -- para um cu
 <h4>Antes de Começar</h4>
 
 - Suas unidades, cultos e horários de culto precisam estar configurados. Veja [Configuração de Presença](setup.md).
-- Lançar uma contagem total exige a permissão **Presença &gt; Editar**; visualizar o relatório de tendência exige **Presença &gt; Visualizar**. Veja [Funções e Permissões](../settings/roles-permissions.md).
+- Lançar uma contagem total exige a permissão **Editar Presença**; visualizar o relatório de tendência exige **Visualizar Presença**. Veja [Funções e Permissões](../settings/roles-permissions.md).
 
 </div>
 
@@ -35,7 +35,7 @@ A contagem total é uma alternativa que registra apenas o total, em vez do [Regi
    - **Contagem total** -- o número total de pessoas presentes (um número inteiro, 0 ou mais)
 4. Clique em **Salvar**.
 
-A tabela **Contagens recentes** ao lado do formulário lista seus últimos lançamentos com data, culto, horário de culto, grupo e quantidade. Clique em uma linha para carregá-la de volta no formulário caso precise corrigir ou excluir o registro.
+A tabela **Contagens recentes** ao lado do formulário lista seus lançamentos com **Data**, **Culto**, **Horário de culto**, **Grupo** e **Contagem total**. Clique em uma linha para carregá-la de volta no formulário, que passa a ter o título **Editar Contagem Total**; altere os valores e clique em **Salvar**, clique em **Excluir** e confirme para remover o lançamento, ou clique em **Cancelar** para voltar a lançar uma nova contagem. Após cada salvamento, o formulário mantém o culto, o horário de culto e a data usados, para que você possa lançar a próxima contagem mais rapidamente.
 
 ## Relatório de Tendência de Contagem Total {#headcount-trend-report}
 

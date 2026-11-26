@@ -215,12 +215,12 @@ API поддерживает OAuth 2.0 для сторонних интегра�
 2. **Обмен кода на токен:** `POST /membership/oauth/token` (Public)
    - Тело: `{ "grant_type": "authorization_code", "code": "...", "client_id": "...", "client_secret": "...", "redirect_uri": "...", "code_verifier": "..." }`
    - Передавайте `code_verifier`, если на шаге авторизации использовался `code_challenge`; публичные клиенты не передают `client_secret`. Принимаются тела в формате JSON или form-encoded
-   - Возвращает: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 43200, "refresh_token": "...", "scope": "..." }`
+   - Возвращает: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 604800, "refresh_token": "...", "scope": "..." }`
 
 3. **Обновление токена:** `POST /membership/oauth/token` (Public)
    - Тело: `{ "grant_type": "refresh_token", "refresh_token": "...", "client_id": "...", "client_secret": "..." }`
 
-Срок действия access-токенов — **12 часов**.
+Срок действия access-токенов по умолчанию — **7 дней** (`expires_in` равен `604800` секундам). Самостоятельно развернутый API может изменить это значение переменной окружения `OAUTH_ACCESS_TOKEN_SECONDS`. Срок действия refresh-токенов — **90 дней**. О том, как обновляются refresh-токены, см. в разделе [Подключенные приложения](../connected-apps.md#refresh-token).
 
 ### Device Code Flow (RFC 8628)
 

@@ -287,10 +287,11 @@ Administra los proveedores de SMS, el envío de mensajes de texto a grupos y el 
 | GET | `/inboundUrl` | JWT | `texting.send` o `settings.edit` | `{ url }` — la URL del webhook entrante (STOP) de la iglesia, para pegarla en el proveedor |
 | POST | `/inbound/:churchId/:token` | Pública | — | Webhook de mensajes entrantes del proveedor. `token` es un HMAC del ID de la iglesia. Una respuesta que sea exactamente una palabra de baja (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) marca como `optedOut` a cada persona coincidente y desactiva su `allowSms`. Devuelve `{ optedOut: <count> }`; otras respuestas devuelven `{ optedOut: 0 }` |
 | GET | `/preview/:groupId` | JWT | — | Vista previa de los destinatarios de un mensaje de texto a un grupo (conteos de elegibles, dados de baja y sin teléfono) |
+| POST | `/preview` | JWT | `texting.send` | Vista previa de los destinatarios de una lista de personas. Cuerpo: `{ personIds }`. Devuelve `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. Respalda la acción masiva **Texto** de la página Personas |
 | GET | `/sent` | JWT | — | Carga todos los registros de mensajes de texto enviados de la iglesia |
 | GET | `/sent/:id/details` | JWT | — | Carga un mensaje de texto enviado con los registros de entrega por destinatario |
 | POST | `/providers` | JWT | — | Guarda los proveedores de mensajes de texto (por lotes). Cifra las credenciales de API |
-| POST | `/send` | JWT | — | Envía un SMS a todos los miembros elegibles de un grupo. Cuerpo: `{ groupId, message }`. Los campos de combinación (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) se resuelven por destinatario |
+| POST | `/send` | JWT | `texting.send` | Envía un SMS a todos los miembros elegibles de un grupo, o a una lista de personas. Cuerpo: `{ groupId, message }` o `{ personIds, message }`. Se omite a las personas sin teléfono móvil o que se dieron de baja. Los campos de combinación (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) se resuelven por destinatario |
 | POST | `/sendPerson` | JWT | — | Envía un SMS a una sola persona. Cuerpo: `{ personId, phoneNumber, message }`. Los campos de combinación se resuelven, y el texto resuelto es el que se registra |
 | DELETE | `/providers/:id` | JWT | — | Elimina un proveedor de mensajes de texto |
 
@@ -330,8 +331,9 @@ Administra plantillas de correo reutilizables y el envío de correos con plantil
 | GET | `/sendStatus` | JWT | `groupMembers.edit` o `tasks.admin` | El estado de correo de grupos de la iglesia: `{ approved, paused, remaining, requested }`. El diálogo Enviar correo de B1Admin y la acción **Enviar correo** del flujo de trabajo lo usan para advertir cuando el correo no se enviará |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Pide a soporte que apruebe a la iglesia para el correo de grupos (como máximo una vez por iglesia por semana) |
 | GET | `/preview/:groupId` | JWT | — | Vista previa de la entrega de correo a un grupo (conteo de destinatarios elegibles, miembros sin correo) |
+| POST | `/preview` | JWT | `groupMembers.edit` | Vista previa de la entrega de correo a una lista de personas. Cuerpo: `{ personIds }`. Devuelve `{ totalMembers, eligibleCount, noEmailCount }`. Respalda la acción masiva **Correo** de la página Personas |
 | POST | `/` | JWT | — | Crea o actualiza plantillas de correo (por lotes) |
-| POST | `/send` | JWT | — | Envía un correo con plantilla a todos los miembros de un grupo. Cuerpo: `{ groupId, subject, htmlContent }` |
+| POST | `/send` | JWT | `groupMembers.edit` | Envía un correo con plantilla a todos los miembros de un grupo o a una lista de personas. Cuerpo: `{ groupId, subject, htmlContent, sendCopy? }` o `{ personIds, subject, htmlContent, sendCopy? }`. Con `sendCopy: true` y al menos un envío exitoso, el remitente también recibe una copia (los campos de combinación se completan con sus datos y cuenta para el límite diario de la iglesia); la respuesta incluye entonces `copySent` |
 | DELETE | `/:id` | JWT | — | Elimina una plantilla de correo |
 
 ### Ejemplo: enviar un correo a un grupo {#example-send-email-to-group}

@@ -41,6 +41,16 @@ Samme trinn — i delen **Demografi** krysser du av for **Jubileumsmåned** i st
 Begge listene henter data fra feltene for fødselsdato og jubileum på hver persons profil. Hvis noen mangler, må dato bare legges til på profilen.
 :::
 
+## Rapporten Birthdays by Month {#the-birthdays-by-month-report}
+
+B1 har også en ferdig rapport, **Birthdays by Month**. Den finnes ikke i menyene, så gå rett til **admin.b1.church/reports/birthdays** (legg den til i bokmerkene) -- du trenger tillatelse til å se personer.
+
+1. I panelet **Filter Report** velger du **Month**. Du kan eventuelt velge en **Group** for å bare liste medlemmene av én klasse eller gruppe, for eksempel en barneklasse.
+2. Klikk på **Run Report**.
+3. Resultattabellen lister **Birthday** og **Name** for hver person. Bruk skriverikonet for å skrive den ut.
+
+Rapporten viser de samme personene som filteret **Birth Month** ovenfor, men som en enkel tabell som er klar for utskrift, uten kolonner som må settes opp. Det gjør den til det raskere valget for en liste i menighetsbladet. Personsøket er bedre hvis du i tillegg vil se alder, sende e-post til personene eller lagre søket som en [liste](../people/lists.md). Den tilsvarende rapporten **Anniversaries by Month** finnes på **/reports/anniversaries**; se [Jubileumsliste](./anniversary-report.md#the-anniversaries-by-month-report).
+
 :::info
-Tidligere versjoner av B1 Admin hadde en egen lenke til en bursdagsrapport i menyen. Den lenken er fjernet — søkefiltrene for personer over er nå måten å gjøre det på, og de dekker også jubileer.
+Tidligere versjoner av B1 Admin hadde en lenke til bursdagsrapporten i menyen. Den lenken er fjernet, så nå når du rapporten via adressen, eller via søkefiltrene for personer ovenfor, som også dekker jubileer.
 :::

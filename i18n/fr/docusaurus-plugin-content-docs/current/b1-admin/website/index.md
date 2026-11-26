@@ -21,6 +21,12 @@ Créez et gérez toutes les pages de votre site web d'église. Le tableau **Page
 
 Vos liens de navigation sont listés dans le panneau **Navigation principale**, à côté du tableau des pages. Vous pouvez réordonner et imbriquer les liens par glisser-déposer pour définir la hiérarchie et l'ordre exacts que les visiteurs verront. Voir [Gérer les pages](./managing-pages.md).
 
+Vous partez de zéro ? **Start From a Template** construit un site de départ complet, et le type de page **AI** rédige une seule page à partir de votre description. Voir [Modèles de site et pages IA](./site-templates.md).
+
+### Éditeur de pages {#page-editor}
+
+Les pages se construisent dans un éditeur glisser-déposer à partir de sections et d'éléments -- texte, images, boutons, galeries, sermons, calendriers, formulaires de dons et plus encore. L'éditeur prévisualise les versions ordinateur et mobile, conserve un historique des modifications, peut garder les changements en brouillon jusqu'à ce que vous cliquiez sur **Publish**, et vérifie votre page pour détecter les problèmes d'accessibilité. Voir [Utiliser l'éditeur de pages](./page-editor.md), la [Référence des éléments](./element-reference.md) pour les réglages de chaque élément, et le [Vérificateur d'accessibilité](./accessibility-checker.md).
+
 ### Blogue {#blog}
 
 Publiez des nouvelles, des mises à jour et des méditations sous forme de billets de blogue à `/blog` sur votre site, avec un flux RSS. Voir le guide [Blogue](./blog.md).
@@ -49,8 +55,13 @@ Commencez par la [configuration initiale](./initial-setup.md) si vous configurez
 
 - [Configuration initiale](./initial-setup.md) -- Mettre votre site web en service pour la première fois
 - [Gérer les pages](./managing-pages.md) -- Apprendre à créer et organiser vos pages
+- [Modèles de site et pages IA](./site-templates.md) -- Créer un site de départ ou laisser l'IA rédiger une page
 - [Utiliser l'éditeur de pages](./page-editor.md) -- Construire et mettre en forme le contenu de vos pages avec l'éditeur visuel
+- [Référence des éléments](./element-reference.md) -- Chaque élément et chacun de ses réglages
+- [Vérificateur d'accessibilité](./accessibility-checker.md) -- Trouver et corriger les problèmes d'accessibilité avant la publication
 - [Blocs réutilisables](./blocks.md) -- Créer un contenu une fois et le réutiliser sur plusieurs pages
 - [Blogue](./blog.md) -- Publier des nouvelles et des méditations
 - [Apparence](./appearance.md) -- Personnaliser l'allure de votre site
+- [Styles de navigation](./navigation-styles.md) -- Colorer la barre de navigation en modes plein et transparent
 - [Fichiers](./files.md) -- Téléverser et gérer les fichiers médias
+- [Intégrer B1 sur votre propre site web](./embedding.md) -- Afficher votre formulaire de dons, un formulaire ou un calendrier sur un site web que vous hébergez ailleurs

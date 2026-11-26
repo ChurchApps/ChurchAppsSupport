@@ -67,6 +67,8 @@ Folgen Sie der Anleitung [Daten importieren](../people/importing-data.md). Klick
 1. **Eigene CSV / Excel** – exportieren Sie aus Ihrem aktuellen System oder einer Tabelle, laden Sie die Datei hoch und ordnen Sie Ihre Spalten den Feldern von B1 zu
 2. **Umzug aus einem anderen System** – laden Sie einen Export aus **Breeze**, **Planning Center**, **Tithe.ly** oder **CCB / Pushpay** hoch
 
+Öffnen Sie nach dem Import **Personen** und klicken Sie auf **Mögliche Dubletten**, um Personen zu finden, die doppelt eingetragen wurden, und sie zusammenzuführen. Siehe [Mögliche Dubletten](../people/searching-people.md#possible-duplicates).
+
 :::tip
 Umzug von Breeze? Exportieren Sie Ihre Dateien **People**, **Tags** und **Contributions**, packen Sie sie zu einer ZIP-Datei zusammen und laden Sie die ZIP-Datei als **Breeze-Importdatei (ZIP)** hoch – Ihre Personen, Gruppen und Spendendatensätze werden in einem Schritt übernommen.
 :::

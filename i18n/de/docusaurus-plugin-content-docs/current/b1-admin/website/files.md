@@ -24,9 +24,9 @@ Die Seite Dateien ist die zentrale Ablage für alle Medien und Dokumente, die au
 
 1. Öffnen Sie in B1 Admin das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) (die Suchleiste oben links), klappen Sie **Website** auf und klicken Sie auf **Dateien**.
 2. Klicken Sie oben auf der Seite auf **Dateien hochladen** oder im Bereich **Dateien hochladen** rechts auf **Datei auswählen** und wählen Sie eine Datei von Ihrem Computer.
-3. Die Datei wird hochgeladen, sobald Sie sie auswählen, und erscheint in der Dateitabelle.
+3. Die Datei wird hochgeladen, sobald Sie sie auswählen (ein Fortschrittsbalken zeigt größere Uploads), und erscheint in der Dateitabelle. Eine einzelne Datei darf bis zu 25 MB groß sein; eine größere wird mit einem Upload-Fehler abgelehnt.
 
-Der Bereich Dateien hochladen zeigt außerdem, wie viel Speicher Sie belegen. 100 MB sind kostenlos enthalten; ist dieser Platz voll, sind die Upload-Schaltflächen ausgeblendet, bis Sie Dateien löschen oder mehr Speicher hinzufügen. Um mehr Platz zu bekommen, verbinden Sie unter **Einstellungen** im Abschnitt **Dateispeicher** Ihr eigenes Google Drive, Dropbox, OneDrive oder einen S3-Bucket. Dateien landen dann in Ihrem verbundenen Konto, und der Bereich zeigt **In Ihrem verbundenen Konto gespeichert**.
+Der Bereich Dateien hochladen zeigt außerdem, wie viel Speicher Sie belegen. 100 MB sind kostenlos enthalten; ist dieser Platz voll, sind die Upload-Schaltflächen ausgeblendet, bis Sie Dateien löschen oder mehr Speicher hinzufügen. Um mehr Platz zu bekommen, verbinden Sie unter **Einstellungen** im Abschnitt **Dateispeicher** Ihr eigenes Google Drive, Dropbox oder einen S3-kompatiblen Bucket. Dateien landen dann in Ihrem verbundenen Konto, und der Bereich zeigt **In Ihrem verbundenen Konto gespeichert**.
 
 :::tip
 Optimieren Sie Bilder für beste Ergebnisse vor dem Hochladen. Kleinere Dateigrößen sorgen dafür, dass Ihre Website für Besucher schneller lädt. Werkzeuge wie TinyPNG oder Squoosh können Bilder ohne deutlichen Qualitätsverlust komprimieren.
@@ -39,7 +39,7 @@ Die Dateitabelle listet jede hochgeladene Datei mit ihrem **Namen** und ihrer **
 ## Dateien auf Ihrer Website verwenden {#using-files-on-your-website}
 
 1. Suchen Sie die Datei in der Dateitabelle.
-2. Klicken Sie auf **Link kopieren**, um die URL der Datei zu kopieren (die Schaltfläche wechselt zu **Kopiert**). Sie können diese URL in Bildelemente, Download-Links oder überall dort einfügen, wo eine Datei-URL akzeptiert wird.
+2. Klicken Sie auf **Link kopieren**, um die URL der Datei zu kopieren (die Schaltfläche wechselt zu **Link kopiert**). Sie können diese URL in Bildelemente, Download-Links oder überall dort einfügen, wo eine Datei-URL akzeptiert wird.
 3. Hier hochgeladene Dateien stehen auf allen Seiten und in allen Inhaltsblöcken Ihrer Website zur Verfügung.
 
 :::info

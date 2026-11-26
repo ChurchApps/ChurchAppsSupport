@@ -13,11 +13,12 @@ Lessons.church offre une bibliothèque gratuite de programmes d'enseignement pou
 
 ## La page d'accueil
 
-Lorsque vous arrivez pour la première fois sur Lessons.church, la page d'accueil vous donne un aperçu rapide de tout ce qui est disponible :
+Lorsque vous arrivez pour la première fois sur [Lessons.church](https://lessons.church), la page d'accueil vous donne un aperçu rapide de tout ce qui est disponible :
 
-- **Programmes en vedette** -- Les séries de programmes d'enseignement mises en avant apparaissent en haut de la page, facilitant la découverte de contenu populaire ou récemment mis à jour.
-- **Tous les programmes** -- Sous la section en vedette, vous trouverez une liste complète de tous les programmes d'enseignement disponibles, accompagnée de statistiques telles que le nombre de leçons et d'études dans chacun.
-- **Contenu des fournisseurs** -- Le contenu de Lessons.church et des fournisseurs de programmes d'enseignement externes est affiché ensemble, vous offrant un seul endroit pour explorer.
+- **Chiffres de la bibliothèque** -- La bannière indique le nombre de fournisseurs, d'études et de leçons de la bibliothèque, avec un bouton **Join for FREE Curriculum** qui ouvre l'inscription.
+- **Raccourcis par âge** -- Quatre images, pour **Préscolaire**, **Élémentaire**, **Adolescents** et **Adultes**, descendent dans la page vers un programme pour cet âge.
+- **Programmes disponibles** -- Chaque programme a sa propre bande indiquant sa tranche d'âge, son nom, une description d'une ligne, un bouton **En savoir plus** et des vignettes de jusqu'à six de ses études. Cliquez sur une vignette pour accéder directement à cette étude, ou sur **En savoir plus** pour la page du programme.
+- **Programmes partenaires** -- Sous la liste principale, une bande **Programmes élémentaires supplémentaires proposés par des organisations partenaires** renvoie vers les programmes fournis par des églises partenaires.
 
 ## Façons de trouver du contenu
 
@@ -25,9 +26,9 @@ Il existe plusieurs façons de naviguer dans la bibliothèque de programmes d'en
 
 1. **Parcourir par programme** -- Cliquez sur n'importe quel programme sur la page d'accueil pour voir ses études et leçons. C'est la meilleure approche lorsque vous souhaitez explorer une série de programmes d'enseignement spécifique. Voir [Programmes et études](./programs-and-studies.md) pour plus de détails.
 
-2. **Rechercher** -- Utilisez la page de recherche pour trouver des leçons par mot-clé dans l'ensemble de la bibliothèque. C'est utile lorsque vous connaissez un thème mais ne savez pas quel programme le couvre. Voir [Recherche](./searching.md) pour plus de détails.
+2. **Rechercher** -- Utilisez la zone de recherche de l'en-tête pour trouver des programmes, des études et des leçons par mot-clé dans l'ensemble de la bibliothèque. C'est utile lorsque vous connaissez un thème mais ne savez pas quel programme le couvre. Voir [Recherche](./searching.md) pour plus de détails.
 
-3. **Explorer les fournisseurs externes** -- Certains contenus proviennent de fournisseurs de programmes d'enseignement tiers qui publient au format Open Lesson Format. Vous pouvez parcourir leurs programmes et études comme le contenu intégré. Voir [Fournisseurs externes](./external-providers.md) pour plus de détails.
+3. **Connecter un fournisseur externe** -- Les églises peuvent ajouter des programmes tiers publiés au format Open Lesson. Leurs programmes n'apparaissent ni sur la page d'accueil ni dans la recherche ; votre église les voit lors de la planification et peut ouvrir leurs leçons depuis le calendrier. Voir [Fournisseurs externes](./external-providers.md) pour plus de détails.
 
 ## Aucune connexion requise
 
@@ -36,3 +37,7 @@ La navigation est entièrement ouverte. Vous pouvez consulter les programmes, le
 :::tip
 Commencez par explorer quelques programmes sur la page d'accueil pour vous familiariser avec l'organisation du programme d'enseignement avant de plonger dans une étude spécifique.
 :::
+
+## Aide et FAQ {#help-and-faq}
+
+Le pied de page de chaque page renvoie vers la **FAQ** à `lessons.church/faq`, qui répond aux questions courantes sur le coût, les sources de programmes, FreePlay, l'application B1 et l'utilisation hors ligne. Il renvoie aussi vers les **Comparaisons** avec les programmes payants, et vers ce **Centre d'aide**.

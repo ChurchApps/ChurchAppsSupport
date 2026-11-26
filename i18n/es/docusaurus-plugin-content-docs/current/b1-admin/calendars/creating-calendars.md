@@ -13,7 +13,7 @@ Crear un calendario en B1 Admin le permite construir una vista seleccionada de e
 
 ## Video de capacitación {#training-video}
 
-<YouTube id="Ko3kgsCSLFs" title="Creación de calendarios, eventos y reservas de salas en B1" next="Registro a eventos y eventos de pago en B1" nextUrl="/docs/b1-admin/calendars/paid-registrations" />
+<YouTube id="UM-Wpzfrr-A" title="Creación de calendarios, eventos y reservas de salas en B1" next="Registro a eventos y eventos de pago en B1" nextUrl="/docs/b1-admin/calendars/paid-registrations" />
 
 <div class="prereqs">
 <h4>Antes de comenzar</h4>
@@ -36,7 +36,7 @@ Para cambiar el nombre o eliminar un calendario más adelante, pase el cursor so
 
 Después de crear un calendario, haga clic en su nombre (o pase el cursor sobre su fila y haga clic en **Administrar eventos**) para abrir la página de detalle. Esta página tiene dos áreas principales:
 
-- **Columna izquierda**: el nombre del calendario con sus acciones (**Nuevo evento**, **Editar**, **Importar .ics** e **Imprimir**), un enlace a las aprobaciones pendientes, y la lista de **Grupos en el calendario** que muestra qué grupos están incluidos en este calendario. Haga clic en **Quitar** junto a un grupo para retirarlo del calendario.
+- **Columna izquierda**: el nombre del calendario con sus acciones (**Nuevo evento**, **Editar**, **Importar .ics**, **Imprimir** y **Código de inserción**), un enlace a las aprobaciones pendientes, y la lista de **Grupos en el calendario** que muestra qué grupos están incluidos en este calendario. Haga clic en **Quitar** junto a un grupo para retirarlo del calendario.
 - **Área principal**: la vista de **Eventos del calendario** con los eventos traídos de los grupos conectados, con los botones **Suscribirse** y **Añadir grupo** encima. Use **Hoy**, **Atrás**, **Siguiente** y las vistas **Mes**, **Semana**, **Día** y **Agenda** para moverse. Cada evento se dibuja con el color de su grupo. Los colores se asignan automáticamente, y un grupo conserva el mismo color en todos los calendarios.
 
 Haga clic en **Imprimir** para obtener un mes imprimible. La impresión comienza con el logotipo de fondo claro de su iglesia (de [Apariencia](../website/appearance.md), si configuró uno), el nombre de la iglesia y el nombre del calendario. Los nombres de los eventos ocupan más líneas en lugar de cortarse, y se mantienen los colores de los grupos.
@@ -46,15 +46,28 @@ Haga clic en **Imprimir** para obtener un mes imprimible. La impresión comienza
 Los grupos que tienen eventos en el calendario aparecen automáticamente en la lista **Grupos en el calendario** de la izquierda de la página de detalle.
 
 1. Haga clic en **Añadir grupo** encima del calendario para asociar un grupo a su calendario.
-2. Elija el grupo en **Seleccione un grupo**. La lista incluye todos los grupos de su iglesia, no solo los grupos a los que usted pertenece.
-3. Elija **Añadir todos los eventos del grupo**, o **Añadir eventos específicos** y haga clic en cada evento que desee en el pequeño calendario que aparece.
+2. Elija el grupo en **Seleccione un grupo**. La lista incluye todos los grupos regulares de su iglesia (los creados en la página de [Grupos](../groups/creating-groups.md)), no solo los grupos a los que usted pertenece. Los equipos de servicio no aparecen en la lista.
+3. Elija **Añadir todos los eventos del grupo**, o **Añadir eventos específicos** y haga clic en cada evento que desee en el pequeño calendario que aparece («Haga clic para añadir»; un evento seleccionado se vuelve verde, y al hacer clic de nuevo se deselecciona). Aquí solo se ofrecen los eventos **públicos** del grupo. Si el grupo no tiene eventos públicos, el cuadro de diálogo dice «No se encontraron eventos».
 4. Haga clic en **Guardar**.
 
 Cada evento aparece en el calendario solo una vez. Si añade un grupo completo, cualquiera de sus eventos que ya hubiera añadido uno por uno se integra en la entrada del grupo, y elegir eventos específicos de un grupo que ya está en el calendario no añade nada nuevo. Solo los grupos añadidos completos aparecen en **Grupos en el calendario**.
 
 ### Importar un archivo .ics {#importing-an-ics-file}
 
-Haga clic en **Importar .ics** para traer eventos de otro calendario. Elija el **Grupo** al que deben pertenecer los eventos, luego haga clic en **Elegir archivo .ics** o pegue el contenido del archivo, y haga clic en **Importar**. Los eventos se crean en ese grupo, y el grupo se añade al calendario desde el que importó, de modo que los eventos aparecen allí de inmediato.
+Use **Importar .ics** para traer eventos desde Google Calendar, Outlook, Apple Calendar, Planning Center o cualquier otro programa que pueda exportar un archivo `.ics`.
+
+1. Exporte el calendario desde el otro programa como un archivo `.ics`.
+2. En la página de detalle del calendario, haga clic en **Importar .ics**. Se abre el cuadro de diálogo **Importar calendario .ics**.
+3. Elija el **Grupo** al que deben pertenecer los eventos importados. Solo se muestran los grupos regulares.
+4. Haga clic en **Elegir archivo .ics** y seleccione el archivo, o pegue el texto del archivo en **O pegue aquí el contenido .ics**.
+5. Haga clic en **Importar**. Un mensaje como «Se importaron 42 eventos.» confirma el resultado. Después, **Importar** queda deshabilitado para ese archivo para que no lo importe dos veces; elija otro archivo o grupo para volver a importar.
+6. Haga clic en **Cerrar**.
+
+Cada evento conserva del archivo su título, descripción, ubicación, inicio y fin, la marca de todo el día y la regla de repetición. Los eventos sin título se llaman «(sin título)», y se pueden importar hasta 500 eventos de un mismo archivo. Los eventos importados se crean como **Públicos** en el grupo elegido, y el grupo se añade a este calendario (como entrada de grupo completo) para que los eventos aparezcan de inmediato. Si el archivo no contiene eventos, verá «No se encontraron eventos en el archivo.»; si no se puede leer, verá «La importación falló. Revise el contenido del archivo.».
+
+:::info
+Importar crea eventos reales en el grupo, exactamente como si un líder los hubiera escrito. Para traer un calendario que sigue cambiando, comparta con las personas un [enlace de suscripción](./curated-calendar.md#sharing-your-calendar) y importe solo una vez.
+:::
 
 ### Quitar un evento del calendario {#removing-an-event-from-the-calendar}
 
@@ -72,17 +85,45 @@ Si desea crear un solo calendario que tome eventos de muchos grupos de su iglesi
 
 Haga clic en **Nuevo evento** en la página de detalle del calendario para añadir un evento, o haga clic en un evento del calendario y luego en **Editar** para cambiarlo. El formulario **Nuevo evento** / **Editar evento** tiene estos campos:
 
-- **Grupo**: el grupo al que pertenece el evento. Si su iglesia tiene plantillas de eventos, también puede elegir una **Plantilla** para completar el formulario.
+- **Grupo**: el grupo al que pertenece el evento. Se muestran los grupos regulares; los equipos de servicio no aparecen. Si su iglesia tiene [plantillas de eventos](./rooms-resources.md#event-templates), también aparece un cuadro **Plantilla**: elija una para completar el **Título**, la **Descripción**, las **Salas** y los **Recursos**, y para definir **Fin** según la duración de la plantilla (primero defina **Inicio**; la duración se ignora en un evento de todo el día). Elija **(sin plantilla)** para dejar el formulario como está.
 - **Título**
-- **Foto del evento**: haga clic en **Añadir foto** (o en el recuadro vacío de foto) para elegir o subir una imagen, recortada a un formato amplio de 16:9. Haga clic en **Cambiar foto** para reemplazarla. La foto se muestra en la parte superior de la página del evento en su sitio web y como su miniatura cuando un elemento de Calendario muestra **Próximos eventos** (consulte [Mostrar eventos en su sitio web](#showing-events-on-your-website)).
+- **Foto del evento**: haga clic en **Añadir foto** (o en el recuadro vacío de foto) para elegir o subir una imagen, recortada a un formato amplio de 16:9. Haga clic en **Cambiar foto** para reemplazarla, o en **Quitar foto** para eliminarla. La foto se muestra en la parte superior de la página del evento en su sitio web y como su miniatura cuando un elemento de Calendario muestra **Próximos eventos** (consulte [Mostrar eventos en su sitio web](#showing-events-on-your-website)).
 - **Descripción**: se muestra en la página del evento en su sitio web. Se admiten texto en negrita, listas y enlaces.
+- **Ubicación**: opcional. Dónde se realiza el evento cuando no es en una de las salas reservadas, por ejemplo «Parque de la ciudad, refugio 3». Se muestra en el cuadro de diálogo del evento en el calendario, bajo **Dónde** en la página del evento en su sitio web, y en las fuentes de calendario y el archivo de calendario del evento.
 - **Inicio** y **Fin**, **Se repite** y **Visibilidad** (**Pública** o **Privada**).
+- **Todo el día**: actívelo para un evento sin hora fija. **Inicio** y **Fin** cambian a selectores de fecha, y el evento va desde el inicio de su primera fecha hasta el final de su última.
 - **Etiquetas**: etiquetas separadas por comas, como `youth, students`. Un elemento de Calendario en su sitio web puede configurarse para mostrar solo eventos con una determinada etiqueta. Es el mismo campo **Etiquetas** que aparece en la configuración de registro del evento.
 - **Quién puede ver las notas** y **Quién puede publicar notas**: quién puede leer y añadir a las notas del evento (consulte [Notas del evento](#event-notes)). Elija **Solo personal** (la opción predeterminada), **Líderes de grupo** (líderes del grupo del evento) o **Miembros del grupo** (todas las personas del grupo del evento, incluidos sus líderes).
-- **Salas** y **Recursos**: reserve espacio y equipos para el evento. Consulte [Salas, recursos y programación](./rooms-resources.md). Una vez elegida una sala o recurso, también puede añadir tiempo de preparación y limpieza o una ventana de reserva personalizada; consulte [Reservar una sala o recurso](./availability.md#booking-a-room-or-resource).
+- **Salas** y **Recursos**: reserve espacio y equipos para el evento. Cada lista muestra solo salas o recursos activos, agrupados bajo sus encabezados de categoría; una sala muestra sus asientos y su descripción debajo de su nombre (por ejemplo, *120 asientos · Proyector y piano*). Marque todos los que necesite. Para un recurso del que su iglesia tiene más de una unidad, aparece un cuadro **Cantidad** debajo de la lista con una nota como *3 disponibles*; escriba cuántos necesita el evento (nunca más de los que tiene). Una vez elegida una sala o recurso, también puede añadir **Preparación (min antes)** y **Limpieza (min después)**, o activar **Ventana de reserva personalizada**; consulte [Reservar una sala o recurso](./availability.md#booking-a-room-or-resource). Antes de guardar, una advertencia enumera cualquier conflicto con otras reservas o bloqueos. Consulte [Salas, recursos y programación](./rooms-resources.md) para configurar salas y recursos.
 - **Recordatorios**: expanda esta sección para enviar recordatorios antes del evento. Consulte [Recordatorios de eventos](./event-reminders.md).
 
-**Grupo**, **Título**, **Inicio** y **Fin** son obligatorios, y el fin debe ser posterior al inicio. Haga clic en **Guardar**. Para eliminar un evento, ábralo en el editor y haga clic en **Eliminar**.
+**Grupo**, **Título**, **Inicio** y **Fin** son obligatorios para un evento nuevo, y el fin debe ser posterior al inicio. Haga clic en **Guardar**. Para eliminar un evento, ábralo en el editor y haga clic en **Eliminar** (al eliminar un evento recurrente se le pedirá que confirme que se elimine toda la serie).
+
+Un evento que un miembro solicitó desde **Solicitar un evento** en la app de B1 no tiene grupo. Al editarlo (por ejemplo, desde [Aprobaciones](./approvals.md)), **Grupo** muestra **(sin grupo)** y puede guardar sin elegir uno, o elegir un grupo si pertenece a uno.
+
+### Eventos recurrentes {#repeating-events}
+
+Marque **Se repite** para que el evento se repita. Defina primero **Inicio**, porque las opciones de repetición se basan en él. Los campos de recurrencia aparecen debajo de **Etiquetas**:
+
+- **Intervalo** y **Frecuencia**: con qué frecuencia se repite, es decir, cada *n* **Días**, **Semanas** o **Meses**. Por ejemplo, 2 y **Semana** significa cada dos semanas.
+- Semanal: botones para los días de la semana (**S M T W T F S**). El día de la semana de la fecha de inicio se elige automáticamente; haga clic en otros para añadirlos.
+- Mensual: el cuadro **El** ofrece **Mensual el día** *N* (la misma fecha cada mes) o **Mensual el** *segundo martes* (el mismo día de la semana cada mes, calculado a partir de la fecha de inicio).
+- **Termina**: **Nunca**, **El** **Fecha de fin**, o **Después de** un número de **Repeticiones**.
+
+El calendario muestra cada fecha de la serie, y las reservas de salas y recursos se revisan por conflictos en cada fecha. Para cambiar o quitar una sola fecha más adelante, consulte [Cambiar una fecha de un evento recurrente](#changing-one-date-of-a-recurring-event).
+
+### Duplicar un evento {#duplicating-an-event}
+
+Para crear un evento parecido sin volver a escribirlo, haga clic en el evento del calendario y luego en **Duplicar**. Se abre un formulario **Nuevo evento** completado con los datos del original:
+
+- Al título se le añade «(Copia)» al final.
+- El inicio y el fin se mueven a la fecha en la que hizo clic. En un evento recurrente, esa es la ocurrencia en la que hizo clic, no la primera fecha de la serie.
+- Se copian la descripción, la foto, la ubicación, el grupo, **Todo el día**, la visibilidad, las etiquetas y la configuración de notas.
+- Se eligen las mismas salas y recursos, con sus cantidades y cualquier minuto de preparación y limpieza o ventana de reserva personalizada.
+
+La copia no se repite y no tiene recordatorios ni configuración de registro. Cambie lo que necesite y haga clic en **Guardar**. Sus reservas de salas y recursos son solicitudes nuevas, así que las que requieran aprobación van a [Aprobaciones](./approvals.md) como cualquier otra reserva. Si cierra el formulario sin guardar, no se guarda nada.
+
+
 
 ### Cambiar una fecha de un evento recurrente {#changing-one-date-of-a-recurring-event}
 
@@ -96,7 +137,7 @@ El formulario muestra la primera fecha de la serie, pero **Solo esta fecha** y *
 
 ### Notas del evento {#event-notes}
 
-Cada evento tiene su propio hilo de notas para la planificación y el seguimiento. Haga clic en un evento en la página de detalle del calendario; el cuadro de diálogo muestra los detalles del evento, sus recordatorios y sus **Notas** debajo, con los botones **Editar**, **Administrar registros** y **Quitar del calendario**. Escriba una nota y publíquela para añadirla al hilo.
+Cada evento tiene su propio hilo de notas para la planificación y el seguimiento. Haga clic en un evento en la página de detalle del calendario; el cuadro de diálogo muestra los detalles del evento (incluida su **Ubicación**, si tiene una), sus recordatorios y sus **Notas** debajo, con los botones **Editar**, **Duplicar**, **Compartir**, **Administrar registros** y **Quitar del calendario**. Escriba una nota y publíquela para añadirla al hilo.
 
 El personal con permiso para editar contenido o administrar calendarios siempre puede leer y publicar notas del evento. Las configuraciones **Quién puede ver las notas** y **Quién puede publicar notas** del evento determinan si los líderes o miembros del grupo del evento también pueden hacerlo.
 
@@ -117,7 +158,14 @@ Puede habilitar el registro para cualquier evento del calendario para que los mi
    - **Etiquetas**: etiquetas separadas por comas (por ejemplo, "jóvenes, retiro, VBS") para ayudar a clasificar los eventos con registro.
    - **Preguntas de registro**: opcionalmente, adjunte un [formulario](../forms/creating-forms.md) para que quienes se registran respondan preguntas adicionales (restricciones alimentarias, talla de camiseta, contacto de emergencia, etc.) como parte de la inscripción. Elija **Ninguno** para omitir las preguntas.
    - **Habilitar lista de espera**: cuando el evento se llena, permita que más personas se unan a una lista de espera en lugar de rechazarlas. Consulte [Registros de pago](./paid-registrations.md#waitlist).
+   - **Los miembros pueden cancelar su propio registro**: activado de forma predeterminada. Desactívelo si los miembros deben comunicarse con la iglesia para cancelar.
+   - **Permitir pagar después (efectivo o cheque)**: permita que los miembros se registren ahora en un evento de pago y paguen en persona. Consulte [Opciones de pago y cancelación](./paid-registrations.md#payment-and-cancellation-options).
+   - **Mensaje de confirmación**: texto sin formato opcional que se añade al correo de confirmación del registro, como indicaciones o qué llevar.
 4. Haga clic en **Guardar configuración**.
+
+:::tip
+¿Va a configurar el mismo evento otra vez? Haga clic en **Copiar configuración de otro evento** en la parte superior de la tarjeta de configuración para copiar la capacidad, la lista de espera, las etiquetas, las preguntas, los tipos de asistente, las selecciones y los códigos de descuento de un evento anterior. Consulte [Copiar la configuración de otro evento](./paid-registrations.md#copying-setup-from-another-event).
+:::
 
 Para los eventos de pago, la misma página de configuración le permite definir **Tipos de asistente** con precio, **Selecciones** opcionales (complementos) y **Códigos de descuento**, con el cobro de pagos a través del proveedor de donaciones de su iglesia. Consulte [Registros de pago](./paid-registrations.md) para la guía completa.
 
@@ -137,23 +185,7 @@ En la app de B1, los eventos del calendario de un grupo tienen un enlace **Compa
 
 ### Administrar registros {#managing-registrations}
 
-Para ver y administrar los registros de sus eventos:
-
-1. En el menú Jump, elija **Calendarios > Registros**.
-2. Verá una tabla de todos los eventos con el registro habilitado, con el título del evento, la fecha, el número actual de registros frente a la capacidad, y las etiquetas. Escriba en **Buscar eventos** para filtrarla.
-3. Haga clic en el nombre de un evento para ver la lista completa de registros, con las columnas **Nombre**, **Miembros**, **Tipo**, **Pagados / Total**, **Estado** y **Fecha**.
-4. Desde la página de detalle, puede:
-   - **Añadir asistente**: registrar manualmente a alguien que se inscribió fuera de línea o por teléfono.
-   - **Cancelar registro** en registros individuales (le pedirá confirmación)
-   - **Eliminar** registros de forma permanente (le pedirá confirmación)
-   - **Promover** registros en lista de espera cuando se libera un lugar
-   - **Exportar CSV**: descargue todos los registros, incluidos los tipos de asistente, las selecciones, los montos de pago y las respuestas a las preguntas
-
-   Estas acciones de fila son iconos al final de cada fila; pase el cursor sobre un icono para ver su nombre.
-
-Si el evento tiene preguntas de registro adjuntas, la página de detalle también muestra un filtro **Solo preguntas sin responder** para encontrar rápidamente a quienes se registraron y aún no han enviado respuestas, y un botón **Ver respuestas** en cada registro respondido para ver sus respuestas. Los eventos con tipos de asistente también muestran los recuentos por tipo encima de la tabla, y cada fila tiene un cuadro de diálogo de **Detalles del registro** con los pagos; consulte [Registros de pago](./paid-registrations.md#the-registration-roster).
-
-El lado izquierdo de la página de detalle muestra cuántas personas están registradas (quien se registró y todas las personas de su registro), con una barra de capacidad, el número de la lista de espera si existe, las etiquetas del evento y sus **Recordatorios**. El título de la tarjeta **Registros** cuenta los registros en lugar de las personas, que es lo que limita la capacidad; así que una familia de cuatro es un registro pero cuatro personas.
+En el menú Jump, elija **Calendarios > Registros** para ver todos los eventos con el registro habilitado y qué tan llenos están; luego haga clic en un evento para trabajar su lista: añada asistentes, filtre por estado o tipo, vea las respuestas, exporte un CSV y cancele, restaure, promueva o elimine registros. La lista requiere el permiso **Ver registros**, y cambiarla requiere el permiso **Editar registros**. Consulte [Administrar registros](./managing-registrations.md) para la guía completa y [Registros de pago](./paid-registrations.md) para pagos y reembolsos.
 
 :::tip
 Use la barra de progreso de capacidad en la página de Registros para monitorear qué tan rápido se llenan los eventos. La barra se vuelve roja cuando un evento está en su capacidad o por encima de ella.
@@ -162,6 +194,8 @@ Use la barra de progreso de capacidad en la página de Registros para monitorear
 ## Próximos pasos {#next-steps}
 
 - [Calendario seleccionado](./curated-calendar.md): cree un calendario que tome eventos de varios grupos
+- [Administrar registros](./managing-registrations.md): trabaje la lista de registros: añada asistentes, filtre, exporte, cancele, restaure y promueva
 - [Registros de pago](./paid-registrations.md): tipos de asistente, selecciones complementarias, códigos de descuento, pagos y listas de espera
+- [Recordatorios de eventos](./event-reminders.md): recuerde a los miembros del grupo o a los inscritos antes del evento
 - [Guía de registro a eventos](../guides/event-registration.md): guía paso a paso para configurar el registro a eventos
 - [Resumen de calendarios](./index.md): regrese al resumen de calendarios

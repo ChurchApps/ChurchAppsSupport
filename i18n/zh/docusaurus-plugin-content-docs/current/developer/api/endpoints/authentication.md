@@ -215,12 +215,12 @@ API 支持 OAuth 2.0，用于第三方集成。提供两种授权类型。
 2. **用授权码换取令牌：** `POST /membership/oauth/token`（Public）
    - 请求体：`{ "grant_type": "authorization_code", "code": "...", "client_id": "...", "client_secret": "...", "redirect_uri": "...", "code_verifier": "..." }`
    - 如果授权步骤使用了 `code_challenge`，则需要发送 `code_verifier`；公开客户端省略 `client_secret`。接受 JSON 或表单编码的请求体
-   - 返回：`{ "access_token": "...", "token_type": "Bearer", "expires_in": 43200, "refresh_token": "...", "scope": "..." }`
+   - 返回：`{ "access_token": "...", "token_type": "Bearer", "expires_in": 604800, "refresh_token": "...", "scope": "..." }`
 
 3. **刷新令牌：** `POST /membership/oauth/token`（Public）
    - 请求体：`{ "grant_type": "refresh_token", "refresh_token": "...", "client_id": "...", "client_secret": "..." }`
 
-访问令牌在 **12 小时**后过期。
+默认情况下，访问令牌在 **7 天**后过期（`expires_in` 为 `604800` 秒）。自托管的 API 可通过 `OAUTH_ACCESS_TOKEN_SECONDS` 环境变量更改该时长。刷新令牌在 **90 天**后过期。关于刷新令牌如何轮换，请参阅[已连接的应用](../connected-apps.md#refresh-token)。
 
 ### 设备码流程（RFC 8628）
 

@@ -1,13 +1,13 @@
 ---
 title: "Statistiche"
-description: "Conteggi dei download per studio, chiese che usano le tue risorse e mappa delle loro posizioni nelle statistiche di Lessons.church, filtrabili per data."
+description: "Apri le statistiche di un programma in Amministrazione di Lessons.church per vedere i download unici per studio, le chiese registrate che scaricano e una mappa delle posizioni dei download in un intervallo di date."
 ---
 
 # Statistiche
 
 <div class="article-intro">
 
-La pagina delle statistiche fornisce agli amministratori informazioni su come vengono utilizzati i loro contenuti. Puoi vedere quali studi sono più popolari, quali chiese stanno scaricando le tue risorse e dove si trovano geograficamente queste chiese.
+La pagina delle statistiche fornisce agli amministratori informazioni su come vengono utilizzati i loro contenuti. Puoi vedere quali studi sono più popolari, quali chiese stanno scaricando le tue risorse e dove si trovano geograficamente questi download.
 
 </div>
 
@@ -21,44 +21,38 @@ La pagina delle statistiche fornisce agli amministratori informazioni su come ve
 
 ## Accesso alle statistiche
 
-1. Vai all'area **Amministrazione**.
-2. Seleziona la pagina **Statistiche**.
-3. Scegli il **programma** di cui vuoi visualizzare le statistiche.
+1. Apri **Amministrazione** e fai clic sul programma nella colonna **Programmi**.
+2. Nell'intestazione della colonna centrale, accanto a **Aggiungi studio**, fai clic sull'icona **Visualizza statistiche**.
+3. Si apre la pagina **Statistiche per** seguita dal nome del programma, che mostra per impostazione predefinita il mese in corso.
 
 ## Cosa puoi vedere
 
-La pagina delle statistiche fornisce diverse viste sui dati di download:
+### Download unici per studio
 
-### Download per studio
-
-Una suddivisione dei download unici per ogni studio all'interno del programma selezionato. Questo ti mostra quali serie stanno ottenendo più interesse e ti aiuta a decidere dove investire i tuoi sforzi nella creazione di contenuti.
-
-### Elenco delle chiese
-
-Un elenco delle chiese che hanno scaricato risorse dal tuo programma. Questo ti dà un'idea del tuo pubblico e di quanto ampiamente il tuo contenuto viene adottato.
+Una tabella di ogni studio del programma e dei suoi **Download unici**. I conteggi sono unici: una persona che scarica più file da una stessa lezione, scarica più volte una lezione, o scarica più lezioni di una serie, viene conteggiata una sola volta. Questo ti mostra quali serie stanno ottenendo più interesse.
 
 ### Distribuzione geografica
 
-Una vista mappa che mostra dove si trovano le chiese che effettuano download. Questo ti aiuta a comprendere la portata geografica del tuo materiale didattico e a identificare le regioni in cui il tuo contenuto è popolare.
+Una **Mappa dei download** con un punto per ogni posizione da cui sono arrivati i download. Passa sopra un punto per vedere la città, lo stato, il paese e il totale dei download da quel luogo. Trascina e scorri per spostarti e ingrandire.
 
-### Filtraggio per intervallo di date
+### Elenco delle chiese
 
-Puoi filtrare tutte le statistiche per un intervallo di date per concentrarti su un periodo specifico. Questo è utile per vedere le tendenze nel tempo o misurare l'impatto di uno studio appena pubblicato.
+Una tabella delle chiese che hanno scaricato dal programma, con la loro città e il loro stato. Per scaricare non è richiesto l'accesso, quindi molti download sono anonimi; questo elenco mostra solo le chiese i cui utenti erano connessi al momento del download.
 
-1. Imposta la **data di inizio** e la **data di fine** utilizzando i selettori di data.
-2. Le statistiche si aggiorneranno per riflettere solo l'attività all'interno di quell'intervallo.
+### Filtro per data
+
+Tutte e tre le viste coprono l'intervallo di date nel riquadro **Filtro data**, che inizia dal primo e dall'ultimo giorno del mese in corso.
+
+1. Cambia la **Data di inizio** e la **Data di fine**.
+2. Fai clic su **Aggiorna risultati**. La tabella, la mappa e l'elenco delle chiese si aggiornano per il nuovo intervallo.
 
 ## Utilizzo efficace delle statistiche
 
 Ecco alcuni modi per mettere a frutto i tuoi dati di download:
 
 - **Identificare i contenuti popolari** -- Concentra il tuo impegno nella creazione di più materiale nello stile e sugli argomenti che ottengono più download.
-- **Monitorare le nuove uscite** -- Dopo aver pubblicato un nuovo studio, filtra per data per vedere quanto rapidamente viene adottato.
+- **Monitorare le nuove uscite** -- Dopo aver pubblicato un nuovo studio, imposta l'intervallo sulla settimana della sua uscita per vedere quanto rapidamente viene adottato.
 - **Comprendere il tuo pubblico** -- Usa l'elenco delle chiese e la mappa per vedere chi sta utilizzando i tuoi contenuti e valuta di contattare quelle comunità.
-
-:::info
-Le statistiche si basano sui download unici. Se la stessa chiesa scarica una risorsa più volte, viene conteggiata una sola volta.
-:::
 
 ## Articoli correlati
 

@@ -113,7 +113,7 @@ Task, event, and serving reminders only go out by text to people who have turned
 
 ## Delivery Problems {#delivery-problems}
 
-When an email, text, or app notification to a person fails, B1 records it. Staff with permission to edit people see a **Delivery problems** section on the person's profile listing the 25 most recent failures, newest first. Use it to spot a mistyped email address, a number that can't receive texts, or an address that bounced, then fix the contact details with **Edit**. App notifications don't show an address, because it is only a device code.
+When an email, text, or app notification to a person fails, B1 records it. Staff with permission to edit people see a **Delivery problems** section on the person's profile showing the three most recent failures, newest first. When there are more, a "showing latest 3" line appears with an **All problems** link that expands the list to the 25 most recent. On a phone, each problem is stacked (date and channel, then the address, then the error) so the full error is easy to read. Use it to spot a mistyped email address, a number that can't receive texts, or an address that bounced, then fix the contact details with **Edit**. App notifications don't show an address, because it is only a device code.
 
 The section is hidden when nothing has failed.
 

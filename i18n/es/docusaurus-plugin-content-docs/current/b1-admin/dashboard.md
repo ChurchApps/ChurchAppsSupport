@@ -1,6 +1,6 @@
 ---
 title: "Panel"
-description: "Vea lo que muestra el Panel de B1 Admin: el orden del servicio de esta semana, quién está sirviendo y registrado, los elementos que requieren atención, y sus tareas y grupos."
+description: "Vea lo que muestra el Panel de B1 Admin: el orden del servicio de esta semana, quién está sirviendo y registrado, las aprobaciones y lotes abiertos que requieren atención, y sus tareas y grupos."
 ---
 
 # Panel
@@ -44,7 +44,7 @@ Junto al orden del servicio, el Panel añade lo que sucede alrededor del servici
 | **en la sala** | Cuántas personas se han registrado o marcado como presentes. El domingo es el conteo de hoy, con un indicador **En vivo**; durante la semana muestra el conteo del **último domingo**. Si nadie fue registrado por nombre, usa los [conteos totales](./attendance/headcount-entry.md) de ese día. |
 | **Sirviendo el domingo** / **Sirviendo en esta hora** | Todas las personas programadas en el plan con su posición, enlazadas a su registro de persona. Las asignaciones rechazadas no aparecen. |
 | **Primera vez** / **Primera vez el último domingo** | Invitados que vienen por primera vez (personas con estado de membresía *Visitante* o *Invitado*, o registradas como invitados), agrupados por hogar. |
-| **Salas** | Registros por clase o sala de esa semana, con una barra de capacidad cuando el grupo tiene una **Capacidad** configurada. |
+| **Salas** | Registros por clase o sala de esa semana, con una barra de capacidad cuando el grupo tiene una **Capacidad** configurada. Para ver los nombres en una sala hoy y quién ha sido recogido, use **Hoy** en la [página de Asistencia](./attendance/index.md#seeing-who-is-in-a-room-today). |
 
 Antes de que existan estos datos, la tarjeta muestra una breve sugerencia con enlaces a **Personas**, **Asistencia** y **Planes** (solo a los que puede abrir).
 
@@ -58,6 +58,7 @@ Cuando algo espera su atención, una tarjeta **Requiere atención** lo enumera c
 
 - **aprobaciones de calendario pendientes**: eventos y reservas de salas o recursos que requieren aprobación. Abre [Aprobaciones](./calendars/approvals.md). Se muestra a las personas que pueden editar contenido.
 - **solicitudes pendientes para unirse a un grupo**: personas que piden unirse a un grupo. Abre la lista de [solicitudes pendientes](./groups/group-join-requests.md). Se muestra a las personas que pueden editar miembros de grupos.
+- **lotes de donaciones abiertos**: [lotes de donaciones](./donations/batches.md) con fecha de los últimos 30 días que aún no se han cerrado, para que un equipo de conteo vea qué falta terminar. Abre **Donaciones > Lotes**. El lote que siempre está abierto, al que van las donaciones en línea, no se cuenta, y los lotes abiertos más antiguos no aparecen. Se muestra a las personas con **Ver resúmenes de donaciones** o **Ingresar donaciones**.
 
 La tarjeta se oculta cuando no hay nada pendiente.
 

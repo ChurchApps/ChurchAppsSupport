@@ -192,3 +192,5 @@ Nach Abschluss der Übertragung sollten Sie sich einige Minuten Zeit nehmen, Ihr
 4. Prüfen Sie importierte Gruppen und Spendendatensätze.
 
 Falls Ihnen Probleme auffallen, können Sie einzelne Profile auf der Seite Personen bearbeiten. Sie können das Transfer-Werkzeug auch erneut ausführen, um Ihre Daten [als Sicherung zu exportieren](exporting-data.md).
+
+Wenn der Import selbst schiefgegangen ist – die falsche Datei, eine falsch zugeordnete Spalte, Personen, die doppelt hinzugekommen sind –, können Sie den gesamten Import innerhalb von 30 Tagen rückgängig machen. Jeder Import in die **B1-Datenbank** wird als Stapel mit dem Namen *Import aus `<Quelle>` `<Datum>`* unter **Einstellungen > Stapel** in B1 Admin erfasst; klicken Sie dort auf **Rückgängig**, um alles zu entfernen, was der Import angelegt hat, korrigieren Sie dann Ihre Datei und führen Sie den Import erneut aus. Datensätze, die seit dem Import jemand bearbeitet hat, bleiben erhalten. Siehe [Stapel](../settings/batches.md).

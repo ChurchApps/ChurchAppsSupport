@@ -27,7 +27,7 @@ description: "Свяжите B1 Admin и Text In Church через Zapier: по�
 | B1 → Text In Church | B1 `person.created` | Create/Update Person + Add to Group |
 | B1 → Text In Church | B1 `form.submission.created` | Отправить SMS через соответствующую команду |
 | B1 → Text In Church | B1 `group.member.added` | Add to Group (зеркальное членство в группе) |
-| Text In Church → B1 | Connect Card Submitted | B1: Create Person + Add Group Member |
+| Text In Church → B1 | Connect Card Submitted | B1: Find or Create Person + Add Group Member |
 | Text In Church → B1 | Person Created | B1: Create Person |
 | Text In Church → B1 | Person Joined Group | B1: Add Group Member |
 
@@ -53,10 +53,10 @@ description: "Свяжите B1 Admin и Text In Church через Zapier: по�
 Это самое частое направление. Карточки контакта, отправленные из TIC, автоматически становятся новыми людьми в B1.
 
 1. **Триггер** — Text In Church: Connect Card Submitted.
-2. **Действие** — B1.church: Find Person (по адресу электронной почты).
+2. **Действие** — B1.church: Find or Create Person (по адресу электронной почты; сопоставьте имя, фамилию и email для новых контактов).
 3. **Действие** — B1.church: Add Group Member в группу «New Contact», с id человека из шага 2.
 
-Find Person в B1 останавливает Zap с ошибкой «No person found», если совпадений нет, поэтому Path не может ветвиться по этому условию. Для новых контактов включите в Zapier обработку ошибок для шага Find Person и в её пути ошибки выполните B1.church: Create Person, затем Add Group Member.
+*Find or Create Person* сопоставляет полный адрес электронной почты и добавляет контакт в B1, если такого человека ещё нет, поэтому отдельный шаг для новых контактов не нужен.
 
 Включите Zap. Следующая карточка контакта, отправленная через TIC, автоматически появится в **B1Admin → People**.
 
@@ -71,7 +71,7 @@ Find Person в B1 останавливает Zap с ошибкой «No person f
 ### Зеркалирование членства в группе {#mirror-group-membership}
 
 - **Триггер** — B1.church: New Group Member, с фильтром по конкретному `groupId`
-- **Действие** — Text In Church: Add to Group (тот же человек, зеркальная группа). Добавьте Zap с `group.member.removed`, если нужна полная синхронизация.
+- **Действие** — Text In Church: Add to Group (тот же человек, зеркальная группа). Добавьте Zap с триггером B1.church: Removed Group Member, если нужна полная синхронизация.
 
 ### Оповестить руководителя, когда кто-то присоединяется {#page-a-leader-when-someone-joins}
 

@@ -24,7 +24,7 @@ description: "Zapier로 Donorbox를 B1 Admin에 연결하세요. 온라인 헌�
 
 | 방향 | Donorbox 트리거 | B1 작업 |
 |---|---|---|
-| Donorbox → B1 | New or Updated Donation (즉시) | Find Person → Add Donation |
+| Donorbox → B1 | New or Updated Donation (즉시) | Find or Create Person → Add Donation |
 | Donorbox → B1 | New or Updated Donor | Create Person |
 | Donorbox → B1 | New or Updated Plan (정기) | Find Person → Add Donation (Plan id를 메모로 사용) |
 
@@ -45,7 +45,7 @@ B1Admin에서: **Settings → Developer → API Keys → New API Key**. 권한 �
 ### 2. "헌금 기록" Zap 만들기 {#2-build-the-record-a-donation-zap}
 
 1. **Trigger** — Donorbox: New Donation. Donorbox의 API 키(Donorbox: *Account → Profile → API Settings*)로 연결하세요.
-2. **Action** — B1.church: Find Person. 트리거의 헌금자 이메일을 *Email* 필드에 매핑하세요.
+2. **Action** — B1.church: Find or Create Person. 트리거의 헌금자 이메일을 *Email* 필드에 매핑하고, 새 헌금자인 경우를 위해 헌금자의 이름, 성, 이메일도 매핑하세요.
 3. **Action** — B1.church: Add Donation. 다음과 같이 매핑하세요:
    - Person → 2단계의 id
    - Amount → 트리거의 헌금 금액
@@ -56,7 +56,7 @@ B1Admin에서: **Settings → Developer → API Keys → New API Key**. 권한 �
 
 Zap을 켜세요. Donorbox를 통한 다음 실제 헌금이 자동으로 **B1Admin → Donations**에 들어옵니다.
 
-B1의 *Find Person*은 해당 이메일을 가진 사람이 없으면 "No person found" 오류와 함께 Zap을 중단하므로, 필터 단계로는 분기할 수 없습니다. 첫 헌금자를 처리하려면 Find Person 단계에 Zapier의 오류 처리를 켜고, 오류 경로에서 B1.church: Create Person(이름/성/이메일 매핑)을 실행한 다음, 새 사람의 id로 Add Donation을 실행하세요. 또는 위 표의 *New Donor* → *Create Person* Zap을 실행하여 헌금이 도착하기 전에 헌금자가 B1에 존재하도록 하세요.
+*Find or Create Person*은 헌금자의 이메일 주소 전체를 맞추며, 아무도 그 이메일을 갖고 있지 않으면 B1에 새 사람으로 추가하므로 처음 헌금하는 사람을 위한 별도 단계가 필요 없습니다. 알 수 없는 헌금자를 직접 검토하고 싶다면 대신 *Find Person* 작업을 사용하세요. 이 경우 해당 이메일을 가진 사람이 없으면 "No person found" 오류와 함께 Zap이 중단됩니다.
 
 ## 자주 쓰는 활용 예시 {#common-recipes}
 
@@ -81,7 +81,7 @@ Donorbox의 *New or Updated Donation*은 수정 시에도 실행됩니다. Zapie
 
 ## 문제 해결 {#troubleshooting}
 
-- **"No person found" 오류** — 헌금자가 아직 B1에 없거나 다른 이메일로 헌금했습니다. 위에서 설명한 오류 경로를 추가하고, *Create Person*이 실행될 수 있도록 API 키에 `people:write`가 있는지 확인하세요.
+- **"No person found" 오류** — Zap이 *Find Person* 작업을 사용하고 있고, 헌금자가 아직 B1에 없거나 다른 이메일로 헌금했습니다. 이 단계를 *Find or Create Person*으로 바꾸고, 사람을 만들 수 있도록 API 키에 `people:write`가 있는지 확인하세요.
 - **헌금 금액이 100배 크거나 작게 보임** — Donorbox는 일부 페이로드 형식에서는 센트 단위로, 다른 형식에서는 달러 단위로 보냅니다. 필요하면 *Formatter by Zapier — Numbers* 단계로 100으로 나누세요.
 - **한 헌금이 중복으로 기록됨** — Donorbox는 *New Donation*과 *Updated Donation*을 모두 실행합니다. `event_type = "donation.succeeded"`로 필터링하거나, 겹치지 않는 필터를 가진 Zap 두 개를 만드세요.
 

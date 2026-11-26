@@ -32,7 +32,9 @@ El chat del grupo puede tener dos fuentes, según cuáles haya activado tu igles
 - **Chat** -- Discusiones, donde cualquier miembro del grupo puede publicar mensajes y responder a otros.
 - **Anuncios** -- Mensajes publicados por los líderes del grupo que son importantes para que todos los miembros los vean. Los miembros comunes pueden leer los anuncios y reaccionar a ellos, pero solo los líderes pueden publicar; en lugar de un cuadro de mensaje, los miembros comunes ven "Solo los líderes del grupo pueden publicar anuncios."
 
-Cuando ambas fuentes están activadas, una franja de **Anuncio** en la parte superior del chat muestra el anuncio más reciente. Toca **Todos los anuncios** para abrir la fuente de anuncios, y **Volver al chat** para regresar a las discusiones. (Los miembros solo ven la franja cuando el grupo tiene al menos un anuncio).
+Cuando ambas fuentes están activadas, una franja de **Anuncio** en la parte superior del chat muestra el anuncio más reciente. Toca **Todos los anuncios** para abrir la fuente de anuncios, y **Volver al chat** para regresar a las discusiones. (Los miembros solo ven la franja cuando el grupo tiene al menos un anuncio; los líderes la ven de inmediato, con el texto "Todavía no hay anuncios".) El cuadro de mensaje cambia con la fuente: **Enviar un mensaje…** en Chat, **Publicar un anuncio…** en Anuncios.
+
+Un icono de campana en el encabezado del chat silencia o reactiva las notificaciones del chat de este grupo ("Notificaciones activadas: haz clic para silenciar" / "Notificaciones silenciadas: haz clic para activarlas"). Hace lo mismo que el interruptor **Silenciar este grupo** de la página del grupo.
 
 Si tu iglesia solo activó una de las dos fuentes para este grupo, el chat se abre directamente en esa fuente. Si ambas están desactivadas, el grupo no tiene chat ni sección **Mensajes**.
 
@@ -43,7 +45,9 @@ Si tu iglesia solo activó una de las dos fuentes para este grupo, el chat se ab
 3. Escribe tu mensaje en el cuadro **Enviar un mensaje…**.
 4. Toca el botón de enviar para compartirlo con el grupo. En un teléfono o tableta, la tecla de retorno inicia una nueva línea; en una computadora, **Enter** envía y **Mayús+Enter** inicia una nueva línea.
 
-Tu mensaje será visible para todos los miembros del grupo. Cada mensaje muestra cuándo se envió: la hora para los mensajes de hoy, "ayer" y la hora, o la fecha y hora para los más antiguos.
+Tu mensaje será visible para todos los miembros del grupo. Cada mensaje muestra cuándo se envió: "ahora" durante el último minuto, la hora para los mensajes de hoy, "ayer" y la hora, o la fecha y hora para los más antiguos. Si aún no hay nada publicado, el chat dice "Inicia la conversación" -- "Sé el primero en compartir algo con el grupo." Si un mensaje no se puede enviar verás "Error al enviar el mensaje."
+
+Los demás mensajes muestran la foto y el nombre de quien los envió. Toca cualquiera de los dos para abrir el perfil de esa persona en el [directorio de miembros](../community/member-directory.md), igual que en los mensajes privados.
 
 ## Dar formato a tu mensaje {#formatting-your-message}
 
@@ -61,13 +65,13 @@ La barra de herramientas agrega markdown sencillo a tu texto: `**bold**`, `_ital
 
 Puedes editar o eliminar cualquier mensaje que hayas publicado:
 
-1. Toca el botón de **más opciones** (⋮) debajo de tu mensaje para abrir el menú del mensaje.
+1. Toca el botón de **Acciones del mensaje** (⋮) debajo de tu mensaje para abrir el menú del mensaje.
 2. Elige **Editar** para modificar el texto del mensaje, o **Eliminar** para quitarlo.
    - Al editar, el texto del mensaje vuelve al campo de entrada con una nota de **Editando mensaje** encima (toca **Cancelar** para dejar de editar). Haz tus cambios y envía para guardarlos.
    - Al eliminar, aparece una confirmación de **¿Eliminar mensaje?**. Toca **Eliminar** para quitar el mensaje de forma permanente para todos en la conversación.
 
 :::info
-Solo puedes editar tus propios mensajes. Los líderes del grupo también pueden eliminar los mensajes de otros miembros; los miembros comunes solo ven las opciones en sus propios mensajes.
+Solo puedes editar tus propios mensajes. Los líderes del grupo también pueden eliminar los mensajes de otros miembros (el menú de un mensaje ajeno solo ofrece **Eliminar**); los miembros comunes solo ven las opciones en sus propios mensajes. Si una eliminación falla, verás "No se pudo eliminar el mensaje."
 :::
 
 ## Reaccionar a los mensajes {#reacting-to-messages}
@@ -80,7 +84,7 @@ En el chat del grupo, puedes reaccionar a cualquier mensaje con un emoji:
 Las reacciones aparecen como pequeñas etiquetas debajo del mensaje, con un conteo de cuántas personas usaron cada una. Tu propia reacción aparece resaltada: toca la etiqueta (o elige el mismo emoji de nuevo) para quitarla, o elige un emoji diferente para agregar otro. Las reacciones se actualizan en vivo para todos en el chat.
 
 :::tip
-Las conversaciones de grupo viven en el chat de cada grupo; el antiguo feed combinado de [Timeline](../community/timeline.md) fue retirado. La actividad que requiere tu atención llega como una notificación bajo el icono de **campana** en la barra superior.
+Las conversaciones de grupo viven en el chat de cada grupo; el antiguo feed combinado de [Timeline](../community/timeline.md) fue retirado. La actividad que requiere tu atención llega como una notificación bajo el icono de **campana** en la barra superior. Si un grupo activo te envía más alertas de las que quieres, activa **Silenciar este grupo** al final de la página del grupo para dejar de recibir notificaciones y correos de sus mensajes (consulta [Detalles del grupo](./group-details.md#member-view-logged-in)).
 :::
 
 ## Funciones para líderes {#leader-features}

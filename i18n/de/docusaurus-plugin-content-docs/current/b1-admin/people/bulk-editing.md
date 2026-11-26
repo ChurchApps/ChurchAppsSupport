@@ -118,6 +118,31 @@ Fügen Sie die ausgewählten Personen als Karten einem [Workflow](../serving/wor
 2. Wählen Sie den Workflow.
 3. Klicken Sie auf **Anwenden**.
 
+### Ausgewählte Personen per E-Mail kontaktieren {#email-selected-people}
+
+Senden Sie allen ausgewählten Personen eine formatierte E-Mail. **E-Mail** erscheint im Menü **Aktionen** für Mitarbeitende, die Gruppenmitglieder bearbeiten dürfen.
+
+1. Klicken Sie auf **Aktionen** → **E-Mail**
+2. Der Dialog **N ausgewählte Personen per E-Mail kontaktieren** zeigt, wie viele der ausgewählten Personen die E-Mail erhalten; Personen ohne hinterlegte E-Mail-Adresse werden übersprungen
+3. Wählen Sie optional eine gespeicherte E-Mail unter **Vorlage laden (optional)**, geben Sie dann einen **Betreff** ein und verfassen Sie die Nachricht. Die Platzhalter-Chips (**Vorname**, **Nachname**, **Anzeigename**, **E-Mail**, **Name der Gemeinde**) füllen sich für jeden Empfänger mit dessen eigenen Angaben
+4. Setzen Sie den Haken bei **Mir eine Kopie senden**, damit dieselbe E-Mail auch an Ihre eigene Adresse geht
+5. Klicken Sie auf **E-Mail senden**. Eine Zusammenfassung zeigt, wie viele E-Mails versendet und wie viele Personen übersprungen wurden
+
+Dies nutzt denselben E-Mail-Versand, dieselbe Prüfung durch die Gemeinde und dieselben Tageslimits wie [eine Gruppe per E-Mail kontaktieren](../groups/group-members.md#emailing-group-members).
+
+### Ausgewählte Personen per Text kontaktieren {#text-selected-people}
+
+Sobald Ihre Gemeinde einen [Anbieter für Textnachrichten](../settings/church-settings.md#texting) verbunden hat, sehen Mitarbeitende, die Textnachrichten senden dürfen, auch **Text** im Menü **Aktionen**.
+
+1. Klicken Sie auf **Aktionen** → **Text**
+2. Der Dialog **N ausgewählte Personen per Text kontaktieren** zeigt, wie viele der ausgewählten Personen die Textnachricht erhalten. Personen ohne hinterlegtes Mobiltelefon und Personen, die sich von Textnachrichten abgemeldet haben, werden übersprungen
+3. Wählen Sie optional eine gespeicherte Nachricht unter **Vorlage laden (optional)** und tippen Sie dann Ihre Nachricht. Klicken Sie auf einen Platzhalter-Chip (**Vorname**, **Nachname**, **Anzeigename**, **Name der Gemeinde**), um sie persönlich zu gestalten
+4. Klicken Sie auf **Senden**
+
+:::tip
+Kombinieren Sie dies mit einem Filter oder einer [gespeicherten Liste](./searching-people.md), um eine bestimmte Zielgruppe zu erreichen, etwa alle, die diesen Monat zu Gast waren, ohne zuerst eine Gruppe anlegen zu müssen.
+:::
+
 ### Personen löschen {#delete-people}
 
 Löschen Sie die ausgewählten Personen aus der Datenbank Ihrer Gemeinde:
@@ -131,6 +156,10 @@ Gelöschte Personen verschwinden aus Ihrem Verzeichnis, aus Gruppen und aus Such
 :::
 
 Sie können sich selbst nicht auswählen, daher können Sie Ihren eigenen Datensatz nicht massenhaft löschen oder bearbeiten.
+
+## Massenaktion rückgängig machen
+
+**Mitgliedschaftsstatus festlegen**, **Familienstand festlegen**, **Geschlecht festlegen**, **Verzeichnis-Abmeldung festlegen**, **Campus festlegen**, **Zur Gruppe hinzufügen**, **Aus Gruppe entfernen** und **Löschen** werden jeweils als Stapel erfasst. Wenn eine dieser Aktionen die falschen Personen betroffen hat, kann ein Administrator mit **Kircheneinstellungen bearbeiten** unter **Einstellungen > Stapel** den Stapel suchen (zum Beispiel *Massenaktualisierung von 42 Personen*) und innerhalb von 30 Tagen auf **Rückgängig machen** klicken, um jeden betroffenen Datensatz wieder in seinen früheren Zustand zu versetzen. Datensätze, die jemand seit der Massenaktion bearbeitet hat, werden übersprungen. **Eigenes Feld festlegen** und **Zum Workflow hinzufügen** werden nicht als Stapel erfasst. Siehe [Stapel](../settings/batches.md).
 
 
 ## Bewährte Vorgehensweisen {#best-practices}

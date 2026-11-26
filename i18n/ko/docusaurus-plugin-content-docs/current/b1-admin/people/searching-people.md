@@ -68,10 +68,11 @@ Enter를 누를 필요가 없습니다. 입력을 멈추면 검색이 자동으�
    - **Address**, **City**, **State/Province**, **Zip/Postal**
    - **Primary Email**과 **Primary Phone**(휴대폰 번호, 또는 휴대폰이 없을 때는 집 또는 직장 번호)
    - **Birth Date**, **Birthday (No Year)**, **Age**
-   - **Gender**, **Membership Status**, **Campus**, **Marital Status**, **Anniversary**
+   - **Gender**, **Grade**, **School**, **Membership Status**, **Donor Number**, **Campus**, **Marital Status**, **Anniversary**
    - **Name Tag Notes**
    - **Date Added** -- 사람의 기록이 생성된 날짜
    - **Delete Option** -- 각 행에 삭제 아이콘을 추가(사람을 편집할 수 있는 경우에만 제공)
+   **Donor Number**는 기본적으로 체크되어 있지 않습니다. 교회가 헌금자에게 번호를 부여한다면 켜고, 머리글을 클릭하여 그 번호로 정렬하세요.
 3. 선택에 따라 표가 즉시 업데이트됩니다. **Done**(또는 **Close**)을 클릭하여 **Select Columns** 대화상자를 닫으세요. B1은 해당 기기에서 선택한 열을 기억합니다.
 
 ### 사용자 지정 필드를 열로 표시하기 {#showing-custom-fields-as-columns}
@@ -94,13 +95,44 @@ Enter를 누를 필요가 없습니다. 입력을 멈추면 검색이 자동으�
 
 ## 고급 검색 {#advanced-search}
 
-고급 검색을 사용하면 조건을 조합하여 정밀한 필터를 만들 수 있습니다. People 페이지의 검색 상자 아래에 있는 **Advanced**를 클릭하여 여세요. 그런 다음 범주를 펼치고 필터링할 필드를 체크하세요(필드 이름이나 체크 상자를 클릭할 수 있습니다). 각 필드마다 연산자와 값을 고르세요. 범주에는 **Names**, **Demographics**, **Contact Information**, **Membership & Groups**(교인 상태, 캠퍼스, 추가된 날짜, 그룹 구성원 자격), **Activity**(헌금과 출석), **Custom Fields**가 있습니다.
+고급 검색을 사용하면 조건을 조합하여 정밀한 필터를 만들 수 있습니다. People 페이지의 검색 상자 아래에 있는 **Advanced**를 클릭하여 여세요. 그런 다음 범주를 펼치고 필터링할 필드를 체크하세요(필드 이름이나 체크 상자를 클릭할 수 있습니다). 각 필드마다 연산자와 값을 고르세요. 범주에는 **Names**, **Demographics**(**Grade**와 **School** 포함), **Contact Information**, **Membership & Groups**(교인 상태, 캠퍼스, 추가된 날짜, 그룹 구성원 자격, 그룹 범주), **Activity**(헌금과 출석), **Custom Fields**가 있습니다.
 
 검색 버튼은 없습니다. 필터를 바꾸고 약 0.5초 후에 결과가 자동으로 업데이트되며, 사람은 체크한 모든 필터와 일치해야 합니다. 켜 둔 필터는 범주 위에 칩으로 나타납니다. 칩의 **x**를 클릭하면 해당 필터가 제거되고, **Clear All**을 클릭하면 모두 제거됩니다. **Advanced**를 다시 클릭하면 패널이 숨겨집니다.
 
+**Membership Status**에서는 여러 상태를 한 번에 고를 수 있습니다. **is any of**를 선택하면 체크한 상태 중 하나라도 해당하는 사람(예: 교인과 정기 출석자를 함께)을, **is none of**를 선택하면 그 상태들을 제외한 모든 사람(예: 방문자가 아닌 모든 사람)을 찾습니다. **Grade**도 같은 방식으로 **is any of** / **is none of**와 학년 목록을 사용하며, **School**은 텍스트 필터입니다.
+
+**Group Category**(**Membership & Groups** 아래, **Group Member** 바로 다음에 있습니다)는 한 범주에 속한 그룹 중 어디에든 있는 모든 사람을 찾습니다. 범주(예: Homegroups)를 고르고 **is member of**를 사용하거나, **is not member of**를 사용하여 그 그룹들 어디에도 없는 사람을 찾습니다. 그룹 구성원을 볼 수 있는 경우에만 나타나며, 교회의 그룹에 범주가 있어야 합니다. 사역팀은 범주 목록에 나타나지 않습니다.
+
+**Birth Month**와 **Anniversary Month**에는 **This month** 옵션이 있습니다. 이 옵션을 사용한 [저장된 목록](./lists.md)은 항상 달력을 따르므로, "이번 달 생일" 목록은 편집하지 않아도 12월에 12월 생일을 보여 줍니다.
+
 새로 추가된 사람을 찾으려면 **Membership & Groups**를 열고 **Date Added**를 체크하세요. 처음에는 **in the last N days**와 30이 입력된 상태이므로, 한 번의 클릭으로 지난 한 달 동안 추가된 모든 사람을 찾을 수 있습니다. 일수를 바꾸거나 *equals / after / before*로 바꿔 날짜를 고를 수 있습니다. **Birth Date**와 **Anniversary**에도 **in the last N days**가 있습니다. Date Added는 2026년 10월 말 이후에 생성된 사람에게만 기록되므로, 그 이전에 추가된 사람에게는 날짜가 없어 이 필터로 찾을 수 없습니다.
 
+### 헌금하지 않은 사람 찾기 {#finding-people-who-have-not-donated}
+
+**Activity** 아래에서 **Member Donations**를 체크하고 **Configure**를 클릭하세요. **Type** 상자에서 다음 중 하나를 고르세요:
+
+- **has donated (in general)** 또는 **has donated to**(**Fund**를 선택) -- 헌금한 사람을 찾습니다.
+- **has not donated (in general)** 또는 **has not donated to**(**Fund**를 선택) -- 해당 기간에 헌금이 없는 사람을 찾습니다.
+
+**From**과 **To** 날짜를 설정하고 **Save**를 클릭하세요. "has not" 항목의 필터 칩에는 *Not donated: ...*가 표시됩니다. 예를 들어 "올해 헌금하지 않은 정기 출석자"처럼 실시간 [목록](./lists.md)으로 저장할 수 있습니다. **Member Donations**는 헌금을 볼 수 있는 직원에게만 나타납니다.
+
 **Custom Fields** 범주에는 교회의 [사용자 지정 필드](../settings/custom-fields.md) 목록이 나타납니다. 이는 설정에서 자신의 정보(예: 신원 조회 만료일)를 추적하기 위해 정의한 필드입니다. 제공되는 연산자는 각 필드의 유형과 맞습니다. 텍스트 필드는 *contains / equals / starts with / ends with*를, 숫자 필드는 비교 연산자를, 날짜 필드는 *equals / after / before*를 지원하며, 예/아니요 및 객관식 필드에서는 값을 고를 수 있습니다. 여기에서 필터링할 수 있는 모든 필드는 실시간 [목록](./lists.md)으로 저장할 수 있습니다.
+
+## 가능한 중복 {#possible-duplicates}
+
+사람을 편집할 수 있는 직원에게는 저장된 목록 줄의 **Everyone** 옆에 **Possible duplicates** 버튼이 보입니다. 클릭하면 같은 사람일 가능성이 있는 기록 쌍을 볼 수 있습니다. B1은 이름이 같고 이메일 또는 전화번호가 같은 경우, 또는 이름, 성, 생년월일이 모두 같은 경우 두 사람을 가능한 중복으로 표시합니다. (가족이 공유하는 집 전화나 이메일만으로는 충분하지 않으므로 배우자나 자녀는 나열되지 않습니다.)
+
+각 쌍에는 두 사람의 이름, 이메일, 전화번호, 생년월일, **Added** 날짜와 일치한 항목(예: *Same email, phone*)이 표시됩니다. 이름을 클릭하면 해당 사람의 기록이 열립니다.
+
+1. 쌍 옆의 **Merge**를 클릭합니다.
+2. 병합 대화상자가 열리며, 추가된 날짜가 먼저인 기록이 남길 기록으로 설정됩니다(쌍 중 하나가 본인의 기록이면 본인의 기록이 대신 남습니다).
+3. 두 기록이 다른 필드를 확인하여 해결한 다음 **Confirm**을 클릭합니다.
+
+병합하면 다른 기록의 모든 내용이 남길 기록으로 옮겨집니다. 병합이 끝나면 목록이 다시 불러와집니다. 쌍이 없으면 페이지에 "No possible duplicates found"라고 표시됩니다. 디렉토리로 돌아가려면 **Everyone**을 클릭하세요.
+
+:::tip
+큰 [가져오기](./importing-data.md) 후에는 **Possible duplicates**를 확인하여 두 번 들어온 사람을 찾으세요. 새 사람이 추가될 때 중복을 막으려면 [중복 경고](./adding-people.md#duplicate-warnings)를 참고하세요.
+:::
 
 ## 검색을 목록으로 저장하기 {#saving-searches-as-lists}
 

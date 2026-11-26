@@ -15,13 +15,16 @@ Hver gruppe i B1 kan ha sin egen hendelseskalender. Gruppeledere bruker den til 
 <h4>Før du begynner</h4>
 
 - Du trenger en gruppe opprettet i B1 Admin med minst ett medlem. Se [Opprette grupper](creating-groups.md) og [Gruppemedlemmer](group-members.md).
-- For å legge til eller redigere kalenderhendelser må du være utpekt som gruppeleder. Se [Utpeke gruppeledere](group-members.md#designating-group-leaders) for instruksjoner.
+- For å legge til eller redigere kalenderhendelser i B1.church må du være utpekt som gruppeleder. Se [Utpeke gruppeledere](group-members.md#designating-group-leaders) for instruksjoner.
 
 </div>
 
 ## Åpne gruppekalenderen {#accessing-the-group-calendar}
 
-Gruppekalenderen finnes i medlemsappen B1.church:
+Medlemmer og gruppeledere ser gruppekalenderen i medlemsappen B1.church. Ansatte kan også planlegge og administrere hendelser fra gruppens side i B1 Admin (se [Masseopprette hendelser i B1 Admin](#bulk-creating-events-in-b1-admin)).
+
+For å åpne kalenderen i B1.church:
+
 
 1. Fra B1 Admin klikker du på **rullegardinmenyen** øverst til høyre på skjermen.
 2. Velg **Switch App**.
@@ -31,7 +34,7 @@ Gruppekalenderen finnes i medlemsappen B1.church:
 6. Under **Next event** klikker du **All events** for å åpne gruppens visning **Events**. Bruk bryteren **Calendar** der for en månedsvisning.
 
 :::info
-Gruppekalenderen administreres gjennom B1.church (medlemsappen) og ikke i B1 Admin. Gruppeledere åpner den ved å bytte app fra administrasjonsoversikten.
+Gruppeledere legger til og redigerer enkelthendelser i B1.church. Hendelsene til den samme gruppen kan også opprettes og administreres i B1 Admin.
 :::
 
 ## Legge til en hendelse {#adding-an-event}
@@ -39,8 +42,9 @@ Gruppekalenderen administreres gjennom B1.church (medlemsappen) og ikke i B1 Adm
 1. Fra gruppekalenderen klikker du **Add Event**.
 2. Skriv inn en **title** for hendelsen.
 3. Skriv en kort **description** av hva hendelsen handler om.
-4. Angi **start time** og **end time**.
-5. Klikk **Save** for å legge hendelsen til i kalenderen.
+4. Du kan eventuelt skrive inn en **Location** for hendelser som holdes utenfor kirken (for eksempel *City Park, shelter 3*). Den vises på hendelsens side i appen.
+5. Angi **start time** og **end time**.
+6. Klikk **Save** for å legge hendelsen til i kalenderen.
 
 ## Sette opp gjentakende hendelser {#setting-up-recurring-events}
 
@@ -58,7 +62,7 @@ For en gruppe som møtes hver lørdag, sett frekvensen til «week» og velg lør
 
 ## Masseopprette hendelser i B1 Admin {#bulk-creating-events-in-b1-admin}
 
-Gruppens side i B1 Admin har også en seksjon **Calendar** der ansatte kan planlegge en hel sesong med møter på én gang:
+Gruppens side i B1 Admin har også en seksjon **Calendar** der ansatte kan planlegge en hel sesong med møter på én gang. Å lagre hendelser her krever **Rediger innhold**, eller at du er leder for gruppen:
 
 1. Åpne gruppen i B1 Admin, og klikk **All events** i seksjonen **Calendar**.
 2. Klikk **+ Add Events** for å åpne dialogen **Add Recurring Events**.
@@ -69,7 +73,7 @@ Gruppens side i B1 Admin har også en seksjon **Calendar** der ansatte kan planl
 7. Gå gjennom listen over møtedatoer og fjern krysset for alle du vil hoppe over.
 8. La **Allow RSVPs** være avkrysset hvis du vil at medlemmene skal kunne svare på disse hendelsene (se nedenfor), og klikk deretter **Save**.
 
-Hendelseslisten i B1 Admin har knappene **Upcoming** og **Past** over seg. **Upcoming** viser hendelser som ikke er avsluttet ennå, pluss gjentakende serier som fortsatt går, med den nærmeste først. **Past** viser alle tidligere hendelser gruppen har hatt, med den nyeste først. Hver rad viser tittelen på hendelsen, starttidspunkt, hvordan den gjentas, hvor mange datoer som ble hoppet over, synlighet og svar på invitasjonen. Klikk **Delete** på en rad og bekreft for å fjerne hendelsen og alle forekomstene av den.
+Hendelseslisten i B1 Admin har knappene **Upcoming** og **Past** over seg. **Upcoming** viser hendelser som ikke er avsluttet ennå, pluss gjentakende serier som fortsatt går, med den nærmeste først. **Past** viser alle tidligere hendelser gruppen har hatt, med den nyeste først. Hver rad viser hendelsens **Title**, **Start**, hvordan den **Repeats** (**One time**, **Weekly** eller **Every 2 Weeks**, med datoen serien går **until**), antallet **Skipped Dates**, **Visibility** og **RSVPs**. Personer med **Rediger innhold** ser en lenke **Delete** på hver rad; klikk på den og bekreft for å fjerne hendelsen og alle forekomstene av den. (Ledere uten den tillatelsen redigerer og sletter gruppens hendelser i B1.church, som beskrevet under.)
 
 ## Svar på hendelser (RSVP) {#event-rsvps}
 

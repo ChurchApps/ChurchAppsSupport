@@ -34,6 +34,10 @@ Affichez une image de verset biblique à la mise en forme soignée, qui change c
 
 Lisez les nouvelles, les mises à jour et les méditations publiées par votre église, filtrez-les par catégorie ou par étiquette, et suivez les nouveaux articles par RSS.
 
+### Actualités {#news}
+
+Lorsque votre église l'active, les derniers articles de blog apparaissent sous forme de cartes **Actualités** en haut de l'écran d'accueil du portail des membres, avec une liste **Toutes les actualités** et chaque article lisible dans l'application. Voir [Actualités](./news.md).
+
 ### Leçons {#lessons}
 
 Consultez les leçons planifiées dans les plans de votre église. Si vous êtes enseignant ou responsable, ouvrez le plan et utilisez le bouton **Enseigner** pour voir la leçon dans une [Vue enseignant](./teacher-view.md) plein écran, facile à parcourir, idéale pour enseigner ou présenter.
@@ -47,7 +51,7 @@ L'onglet **Leçons** intégré a été rendu obsolète. La lecture des programme
 Les pages de contenu sont accessibles via la navigation du site de votre église. L'administrateur de votre église décide quelles fonctionnalités de contenu sont activées et comment elles apparaissent dans le menu. Si vous ne voyez pas une fonctionnalité de contenu particulière listée ci-dessus, elle n'est peut-être pas configurée pour votre église.
 
 :::info
-Les [sermons](./sermons.md), la [diffusion en direct](./live-streaming.md), la [Bible](./bible.md), le [verset du jour](./verse-of-the-day.md) et le [blog](./blog.md) sont accessibles à tous. Les leçons et la Vue enseignant nécessitent que vous soyez [connecté](../getting-started/logging-in.md).
+Les [sermons](./sermons.md), la [diffusion en direct](./live-streaming.md), la [Bible](./bible.md), le [verset du jour](./verse-of-the-day.md), le [blog](./blog.md) et les [actualités](./news.md) sont accessibles à tous. Les leçons et la Vue enseignant nécessitent que vous soyez [connecté](../getting-started/logging-in.md).
 :::
 
 ## Étapes suivantes {#next-steps}
@@ -57,5 +61,6 @@ Les [sermons](./sermons.md), la [diffusion en direct](./live-streaming.md), la [
 - [Bible](./bible.md) -- Lire les Écritures dans le lecteur intégré
 - [Verset du jour](./verse-of-the-day.md) -- Voir le verset du jour
 - [Blog](./blog.md) -- Lire et suivre les articles du blog de votre église
+- [Actualités](./news.md) -- Les mêmes articles dans le portail des membres
 - [Vue enseignant](./teacher-view.md) -- Utiliser l'interface enseignant élargie pour le contenu des leçons
 - [FreePlay](/docs/freeplay/) -- Diffuser les leçons sur les téléviseurs de classe (remplace l'onglet Leçons intégré obsolète)

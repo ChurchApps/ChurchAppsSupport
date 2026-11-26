@@ -13,7 +13,7 @@ Medlemskapsmodulen administrerer personer, kirker, grupper, husstander, roller, 
 
 **Basisti:** `/membership`
 
-## Personer
+## Personer {#people}
 
 Basisti: `/membership/people`
 
@@ -249,6 +249,8 @@ Basisti: `/membership/questions`
 | GET | `/sort/:id/down` | JWT | — | Flytt et spørsmål ned i sorteringsrekkefølgen |
 | POST | `/` | JWT | Skjematilgang | Opprett eller oppdater spørsmål (tildeler sorteringsrekkefølge automatisk) |
 | DELETE | `/:id?formId=` | JWT | Skjematilgang | Slett et spørsmål |
+
+Et spørsmåls valgfrie `showIf` (`{ questionId, value }`, eller `null`) gjør det betinget: skjemaet viser det bare når spørsmålet `questionId` er besvart, eller, når `value` er satt, besvart med den verdien (for en utløser av typen Checkbox, når `value` er blant de avkryssede valgene). Skjemavisningen i `@churchapps/apphelper` (`QuestionVisibility`) skjuler spørsmål som ikke oppfyller betingelsen, hopper over dem i kontrollene for påkrevde svar og betaling, og fjerner svarene deres fra innsendingen. En betingelse som peker på et slettet spørsmål ignoreres.
 
 ## Svar
 

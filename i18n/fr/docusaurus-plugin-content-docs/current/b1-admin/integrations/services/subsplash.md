@@ -26,10 +26,10 @@ Tous les déclencheurs ci-dessous proviennent de Subsplash. Les actions sont cel
 
 | Déclencheur Subsplash | Action B1 |
 |---|---|
-| Nouveau don | Rechercher une personne → Ajouter un don (Créer une personne si elle n'existe pas) |
+| Nouveau don | Trouver ou créer une personne → Ajouter un don |
 | Nouvel engagement de don | Ajouter un don (avec `notes` = « Engagement : … ») |
 | Nouvelle personne créée | Créer une personne |
-| Profil de personne mis à jour | (pas d'action directe dans B1 — consigner dans un Google Sheet pour un examen manuel) |
+| Profil de personne mis à jour | Rechercher une personne → Modifier la personne (nom, courriel, téléphone mobile) |
 | Nouvelle réponse à un formulaire | Créer une personne + (facultatif) Ajouter un membre de groupe selon le formulaire |
 
 Subsplash → B1 est pour l'instant le seul sens pris en charge par l'application Subsplash.
@@ -52,10 +52,10 @@ Suivez le [guide d'intégration Zapier de Subsplash](https://support.subsplash.c
 ### 3. Créer le Zap « enregistrer un don » {#3-build-the-record-a-donation-zap}
 
 1. **Déclencheur** — Subsplash : Nouveau don
-2. **Action** — B1.church : Rechercher une personne (par courriel)
+2. **Action** — B1.church : Trouver ou créer une personne (par courriel ; associez le prénom, le nom et le courriel pour les donateurs qui sont nouveaux)
 3. **Action** — B1.church : Ajouter un don, en utilisant l'identifiant de la personne issu de l'étape 2. Associez le montant, la date, le fonds, le mode = « Online », et les notes = l'identifiant de transaction Subsplash.
 
-L'étape *Rechercher une personne* de B1 arrête le Zap avec une erreur « No person found » lorsque personne ne correspond ; une étape Filtre ou Chemin ne peut donc pas en faire une branche. Pour gérer les premiers dons, activez la gestion des erreurs de Zapier pour l'étape Rechercher une personne et, dans son chemin d'erreur, exécutez B1.church : Créer une personne → B1.church : Ajouter un don (en utilisant l'identifiant de la personne nouvellement créée).
+*Trouver ou créer une personne* compare l'adresse courriel complète du donateur et l'ajoute à B1 lorsque personne ne l'a ; les premiers donateurs n'exigent donc aucune étape distincte. L'action *Rechercher une personne* est le choix plus strict : elle arrête le Zap avec une erreur « No person found » lorsque personne ne correspond.
 
 Activez le Zap. Les futurs dons Subsplash arriveront dans **B1Admin → Dons** en quelques secondes.
 

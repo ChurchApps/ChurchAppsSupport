@@ -31,8 +31,8 @@ Ein kuratierter Kalender fasst Ereignisse aus mehreren Gruppen in einer einheitl
 
 1. Klicken Sie auf den Namen Ihres neuen Kalenders (oder auf **Ereignisse verwalten** in seiner Zeile), um ihn zu öffnen.
 2. Klicken Sie über dem Kalender auf **Gruppe hinzufügen**. Hinzugefügte Gruppen erscheinen in der Liste **Gruppen im Kalender** auf der linken Seite.
-3. Wählen Sie eine Gruppe unter **Gruppe auswählen**. Jede Gruppe Ihrer Kirche ist aufgelistet, auch Gruppen, denen Sie nicht angehören.
-4. Wählen Sie **Alle Ereignisse der Gruppe hinzufügen** oder **Bestimmte Ereignisse hinzufügen** und klicken Sie auf die gewünschten Ereignisse.
+3. Wählen Sie eine Gruppe unter **Gruppe auswählen**. Jede reguläre Gruppe Ihrer Kirche ist aufgelistet, auch Gruppen, denen Sie nicht angehören (Dienstteams nicht).
+4. Wählen Sie **Alle Ereignisse der Gruppe hinzufügen** oder **Bestimmte Ereignisse hinzufügen** und klicken Sie auf die gewünschten Ereignisse. Nur die öffentlichen Ereignisse der Gruppe können einzeln ausgewählt werden.
 5. Klicken Sie auf **Speichern**.
 6. Wiederholen Sie diesen Vorgang, bis Sie alle gewünschten Gruppen hinzugefügt haben.
 
@@ -49,9 +49,13 @@ Fügen Sie alle aktiven Dienstgruppen hinzu, um einen umfassenden Kalender zu er
 Sobald Ihr kuratierter Kalender eingerichtet ist, können Sie ihn auf verschiedene Weise teilen:
 
 - **Auf Ihrer Website einbetten** – Fügen Sie einer Seite ein Element **Kalender** hinzu, um den Kalender als Monatsraster oder als Kacheln kommender Ereignisse anzuzeigen, optional beschränkt auf Ereignisse mit einem bestimmten Schlagwort. Jedes Ereignis verlinkt auf seine eigene Seite auf Ihrer Website. Siehe [Das Element Kalender verwenden](../website/page-editor.md#using-the-calendar-element).
-- **Per ICS abonnieren** – Klicken Sie über dem Kalender auf **Abonnieren** und wählen Sie **ICS-Link kopieren**. Ihre Gemeinde kann diesen Link in Google Kalender, Apple Kalender, Outlook oder eine andere Kalender-App einfügen, um synchron zu bleiben.
-- **ICS-Datei herunterladen** – Klicken Sie auf **Abonnieren** und wählen Sie **ICS-Datei herunterladen**, um den Kalender in eine Kalenderanwendung zu importieren.
-- **Drucken** – Klicken Sie auf der Seite des Kalenders auf **Drucken** für eine druckbare Ansicht.
+- **Auf einer Website außerhalb von B1 einbetten** – Klicken Sie auf der Seite des Kalenders auf **Einbettungscode** für einen Code, den Sie auf einer anderswo gehosteten Website einfügen können (siehe [B1 auf Ihrer eigenen Website einbetten](../website/embedding.md)).
+- **Per ICS abonnieren** – Klicken Sie über dem Kalender auf **Abonnieren** und wählen Sie **ICS-Link kopieren** („In die Zwischenablage kopiert“ bestätigt es). Ihre Gemeinde kann diesen Link in Google Kalender, Apple Kalender, Outlook oder eine andere Kalender-App einfügen, um synchron zu bleiben. Der Link braucht keine Anmeldung, daher können Sie ihn auf Ihrer Website oder in einem Gemeindebrief veröffentlichen; die Kalender-App aktualisiert ihn nach eigenem Zeitplan, meist alle paar Stunden. Der Feed enthält jedes öffentliche Ereignis des Kalenders, die Ereignisse der Gruppe als Ganzes sowie die einzeln ausgewählten, und wiederkehrende Ereignisse behalten ihre Regeln und übersprungenen Termine.
+- **ICS-Datei herunterladen** – Klicken Sie auf **Abonnieren** und wählen Sie **ICS-Datei herunterladen**, um eine einmalige Momentaufnahme `calendar.ics` zu speichern, die in eine Kalenderanwendung importiert werden kann. Anders als der Link aktualisiert sich eine heruntergeladene Datei nicht.
+- **Drucken** – Klicken Sie auf der Seite des Kalenders auf **Drucken** für einen druckbaren Monat mit Logo und Namen Ihrer Kirche oben. Siehe [Die Detailseite des Kalenders](./creating-calendars.md#the-calendar-detail-page).
+- **Ein Ereignis teilen** – Klicken Sie auf ein Ereignis und wählen Sie **Teilen** für dessen eigenen Link und QR-Code. Siehe [Den Link eines Ereignisses teilen](./creating-calendars.md#sharing-an-event-link). Jede öffentliche Ereignisseite bietet außerdem einen Download *Zu meinem Kalender hinzufügen* für genau dieses eine Ereignis.
+
+Der [eigene Kalender einer Gruppe](../groups/group-calendar.md#subscribing-to-the-calendar) hat einen eigenen Abonnementlink, sodass eine kleine Gruppe nur ihre Ereignisse abonnieren kann.
 
 :::info
 Wenn Gruppenleitende neue Ereignisse zu ihren [Gruppen](../groups/creating-groups.md) hinzufügen, erscheinen diese Ereignisse automatisch in Ihrem kuratierten Kalender. Sie müssen den kuratierten Kalender nicht jedes Mal manuell aktualisieren, wenn ein neues Ereignis hinzukommt.

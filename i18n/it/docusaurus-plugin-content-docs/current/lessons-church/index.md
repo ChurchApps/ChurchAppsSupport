@@ -15,11 +15,12 @@ Lessons.church è una piattaforma di curriculum completamente gratuita per le ch
 
 Con Lessons.church, la tua chiesa può:
 
-- **Sfoglia il contenuto** -- Esplora una libreria in crescita di programmi e studi da più provider, organizzati per gruppo di età e argomento.
-- **Imposta le aule** -- Crea aule che corrispondono alla tua struttura di ministero (ad esempio, scuola materna, elementare, giovani o adulti).
-- **Pianifica lezioni** -- Assegna lezioni specifiche alle tue aule nelle date di cui hai bisogno.
-- **Personalizza per le tue esigenze** -- Regola il contenuto della lezione per adattarsi allo stile di insegnamento e alle preferenze della tua chiesa.
-- **Presenta alle classi** -- Usa la modalità presentatore incorporata per camminare attraverso le lezioni passo dopo passo durante il tempo di classe.
+- **Sfoglia il contenuto** -- Esplora una libreria in crescita di programmi e studi da più provider, organizzati per gruppo di età e argomento, e cercali per parola chiave.
+- **Imposta le aule** -- Crea aule che corrispondono alla tua struttura di ministero (ad esempio, scuola materna, elementare, giovani o adulti) e collegale a team e gruppi di B1.
+- **Pianifica lezioni** -- Assegna lezioni specifiche alle tue aule nelle date di cui hai bisogno, dalla libreria o da un provider esterno.
+- **Personalizza per le tue esigenze** -- Rimuovi o riordina sezioni, ruoli e azioni per un'aula o per tutte.
+- **Presenta alle classi** -- Riproduci a schermo intero i video e le diapositive di una lezione con **Avvia lezione**, segui lo script nell'app B1 oppure stampalo.
+- **Pubblica il curriculum** -- I fornitori di contenuti gestiscono programmi, studi, lezioni, sedi, file, componenti aggiuntivi e piani annuali nell'area di amministrazione, oppure pubblicano tramite il Formato Open Lesson.
 
 ## Come è organizzato il contenuto
 
@@ -34,18 +35,19 @@ Lessons.church organizza il curriculum in una chiara gerarchia:
 
 Lessons.church funziona con altri strumenti ChurchApps per aiutarti a consegnare il contenuto:
 
-- **B1.church** -- I volontari e i genitori possono accedere alle lezioni imminenti e recenti tramite l'app B1.
+- **B1.church** -- I volontari aprono la lezione della loro aula dalla scheda **Lezioni** dell'app B1, e i genitori vedono i contenuti da portare a casa per i gruppi collegati. Le chiese che usano i piani di servizio programmano le lezioni in B1 Admin.
 - **FreeShow** -- Usa il software di presentazione FreeShow per visualizzare il contenuto della lezione sullo schermo.
 - **[FreePlay](https://freeplay.church)** -- Visualizza le lezioni direttamente su un TV usando l'app FreePlay per Android TV, Fire TV e Apple TV.
+- **Segnaletica digitale** -- Ogni aula ha un URL di feed di playlist per software di segnaletica come SignPresenter.
 
 ## Sezioni di documentazione
 
 - [Per iniziare](./getting-started/index.md) -- Crea il tuo account e impara le basi
 - [Sfoglia contenuto](./browsing/index.md) -- Trova programmi, studi e lezioni
-- [Aule](./classrooms/index.md) -- Imposta aule e pianifica lezioni
+- [Aule](./classrooms/index.md) -- Imposta aule, pianifica lezioni e condividile
 - [Personalizzazione](./customization/index.md) -- Adatta le lezioni alla tua chiesa
-- [Presentazione](./presenting/index.md) -- Consegna le lezioni in classe usando la modalità presentatore
-- [Amministrazione](./admin/index.md) -- Gestisci programmi, studi e lezioni come amministratore
+- [Presentazione](./presenting/index.md) -- Consegna le lezioni in classe con la Modalità presentatore, l'app B1 e la stampa
+- [Amministrazione](./admin/index.md) -- Gestisci programmi, studi, lezioni, file, componenti aggiuntivi e piani annuali come fornitore di contenuti
 - [Dichiarazione di fede](./statement-of-faith.md) -- Credenze fondamentali e linee guida del curriculum
 
-Per supporto, invia un'email a [support@churchapps.org](mailto:support@churchapps.org).
+Per supporto, invia un'email a [support@churchapps.org](mailto:support@churchapps.org), oppure consulta le FAQ su [lessons.church/faq](https://lessons.church/faq).

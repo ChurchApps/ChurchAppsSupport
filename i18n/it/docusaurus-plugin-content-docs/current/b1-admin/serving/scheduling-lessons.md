@@ -28,7 +28,7 @@ B1 Admin si integra direttamente con [Lessons.church](https://lessons.church), c
 Vuoi vedere l'intera configurazione dall'inizio alla fine? La nostra **<a href="/guides/freeplay-b1admin" target="_blank">guida passo passo</a>** spiega come collegare i fornitori, pianificare una lezione e collegare FreePlay alla TV della tua classe, con brevi video e istruzioni scritte che puoi spuntare man mano che procedi.
 :::
 
-## Passaggio 1 -- Collega il tuo account Lessons.church {#step-1--link-your-lessonschurch-account}
+## Passaggio 1 -- Collega il tuo account Lessons.church {#link-your-lessonschurch-account}
 
 Questa è una configurazione una tantum per ogni ministero. Devi collegare il tuo account Lessons.church prima di poter sfogliare e pianificare i contenuti.
 
@@ -45,7 +45,15 @@ Questa è una configurazione una tantum per ogni ministero. Devi collegare il tu
 La sezione Fornitori di contenuti è specifica per ogni ministero. Se gestisci più ministeri (ad esempio, Bambini e Giovani), dovrai collegare Lessons.church separatamente per ciascuno.
 :::
 
-Lessons.church non è l'unica opzione. Lo stesso elenco **Collega nuovo fornitore** offre anche altre fonti di curriculum e di file, tra cui SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive e OneDrive. Collegali allo stesso modo: compariranno come fornitori a cui puoi passare quando selezioni una lezione.
+Lessons.church non è l'unica opzione. Lo stesso elenco **Collega nuovo fornitore** offre anche altre fonti di curriculum e di file, tra cui SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive e OneDrive. Collegali allo stesso modo: compariranno come fornitori a cui puoi passare quando selezioni una lezione. I fornitori che richiedono un accesso usano uno di due flussi: un codice dispositivo da inserire sul sito del fornitore (come per Lessons.church sopra), oppure una finestra popup di accesso (consenti i popup per B1 Admin se la finestra segnala *"Impossibile aprire il popup. Consenti i popup per questo sito."*). Un fornitore che non richiede un account viene collegato non appena lo selezioni.
+
+### Gestire i fornitori collegati {#managing-linked-providers}
+
+Ogni fornitore collegato è elencato nella scheda **Fornitori di contenuti** con il suo logo, la parola **Collegato** e, per gli account che scadono, una data **Scade:**. Quando un accesso è scaduto, la riga riporta invece **Token scaduto - ricollega il fornitore**, e le lezioni di quel fornitore smettono di caricarsi finché non lo sistemi.
+
+- Fai clic sull'icona **Aggiorna** per accedere di nuovo al fornitore senza scollegarlo. Usala quando vedi **Token scaduto** o quando i contenuti del fornitore smettono di comparire.
+- Fai clic su **Scollega** per disconnettere il fornitore da questo ministero. I piani che contengono già le sue lezioni mantengono l'ordine del servizio, ma le nuove lezioni non possono essere sfogliate finché non viene ricollegato.
+- **Collega nuovo fornitore** offre solo i fornitori che non sono ancora collegati.
 
 ## Passaggio 2 -- Pianifica una lezione {#step-2--schedule-a-lesson}
 
@@ -169,3 +177,5 @@ Puoi copiare e inviare direttamente al tuo fornitore di curriculum il messaggio 
 - [Personalizzare le lezioni](/docs/lessons-church/customization/customizing-lessons)
 - [FreePlay -- Riprodurre le lezioni sulla TV di una classe](/docs/freeplay/content-providers/playing-content)
 - [Guida alla pianificazione di Lessons.church](/docs/lessons-church/classrooms/scheduling-lessons)
+- [Insegnare dall'app B1](/docs/lessons-church/presenting/b1-teacher-view)
+- [Pagine delle classi, feed e gruppi B1](/docs/lessons-church/classrooms/sharing-and-feeds)

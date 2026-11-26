@@ -23,17 +23,19 @@ Veja abaixo uma visão geral dos principais recursos disponíveis na seção Pes
 
 4. **Adicione novas pessoas** -- Adicione rapidamente indivíduos ao seu diretório e preencha os dados do perfil, as informações de contato e as ligações com os domicílios. Veja [Como adicionar pessoas](./adding-people.md) para instruções passo a passo.
 
-5. **Edite pessoas em massa** -- Atualize várias pessoas de uma vez, alterando a situação de membro, o estado civil, o gênero, a exclusão do diretório, o campus ou as participações em grupos, ou adicionando-as a um fluxo de trabalho. Isso economiza tempo ao fazer a mesma alteração em muitos registros. Veja [Edição em massa](./bulk-editing.md).
+5. **Edite pessoas em massa** -- Atualize várias pessoas de uma vez, alterando a situação de membro, o estado civil, o gênero, a exclusão do diretório, o campus ou as participações em grupos, adicionando-as a um fluxo de trabalho, ou enviando e-mail ou texto a todas as selecionadas. Isso economiza tempo ao fazer a mesma alteração em muitos registros. Veja [Edição em massa](./bulk-editing.md).
 
-6. **Imprima o seu diretório** -- Gere um diretório de membros formatado e imprimível, agrupado por domicílio, com fotos e informações de contato. Veja [Diretório impresso](./print-directory.md).
+6. **Imprima o seu diretório** -- Gere um diretório de membros formatado e imprimível, agrupado por domicílio, com fotos e informações de contato. Escolha quais campos incluir antes de imprimir. Veja [Diretório impresso](./print-directory.md).
 
 7. **Importe e exporte dados** -- Traga dados de membros de um arquivo CSV ou migre de outro sistema de gestão de igrejas, como o Breeze. Você também pode exportar o seu diretório para CSV a qualquer momento. Veja [Importando dados](./importing-data.md) e [Exportando dados](./exporting-data.md).
 
-8. **Gerencie perfis** -- Veja e edite perfis detalhados de cada pessoa, incluindo dados de contato, membros do domicílio, [participações em grupos](../groups/group-members.md), [histórico de presença](../attendance/tracking-attendance.md), [doações](../donations/recording-donations.md) e [formulários personalizados](../forms/creating-forms.md). O nome, os dados de contato e o domicílio da pessoa ficam à esquerda do perfil, com resumos de presença, doações, grupos, anotações e formulários ao lado. Passe o mouse sobre um endereço ou um telefone residencial ou comercial para copiá-lo com um clique.
+8. **Gerencie perfis** -- Veja e edite perfis detalhados de cada pessoa, incluindo dados de contato, membros do domicílio, [participações em grupos](../groups/group-members.md), [histórico de presença](../attendance/tracking-attendance.md), [doações](../donations/recording-donations.md) e [formulários personalizados](../forms/creating-forms.md). O nome, os dados de contato e o domicílio da pessoa ficam à esquerda do perfil, com resumos de presença, doações, grupos, anotações, [documentos](./adding-people.md#documents), [problemas de entrega](./adding-people.md#delivery-problems) e formulários ao lado. Passe o mouse sobre um endereço ou um telefone residencial ou comercial para copiá-lo com um clique.
 
-9. **Acompanhe as anotações** -- Leia as anotações mais recentes sobre pessoas, grupos, eventos e cartões de fluxo de trabalho em uma única lista. Veja [Anotações](./notes.md).
+9. **Limpe registros duplicados** -- Revise pares de pessoas que podem ser a mesma pessoa e mescle-as. Veja [Possíveis duplicatas](./searching-people.md#possible-duplicates).
 
-10. **Atribua funções e permissões** -- Controle quem na sua equipe pode acessar as diferentes partes do B1 Admin, atribuindo funções. Veja [Atribuindo funções](./roles-permissions.md).
+10. **Acompanhe as anotações** -- Leia as anotações mais recentes sobre pessoas, grupos, eventos e cartões de fluxo de trabalho em uma única lista. Veja [Anotações](./notes.md).
+
+11. **Atribua funções e permissões** -- Controle quem na sua equipe pode acessar as diferentes partes do B1 Admin, atribuindo funções. Veja [Atribuindo funções](./roles-permissions.md).
 
 ## Primeiros passos {#getting-started}
 

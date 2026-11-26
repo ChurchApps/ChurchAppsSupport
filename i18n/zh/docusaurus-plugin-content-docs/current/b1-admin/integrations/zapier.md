@@ -24,21 +24,69 @@ B1.church 应用程序已建置完成并可正常运作，但仍在等待 Zapier
 
 </div>
 
-## 触发器与操作 {#triggers-and-actions}
+## 触发器、操作与搜索 {#triggers-and-actions}
 
-| 类型 | 内容 | B1 事件／端点 |
+### 触发器 {#triggers}
+
+每个 B1 [webhook 事件](../../developer/api/webhooks.md#event-catalog) 对应一个触发器，共 25 个。每个触发器都需要 **`settings:write`** 权限范围，因为开启 Zap 时会为其注册 webhook。最后一列是额外的权限范围，用于在你测试触发器时，让 Zapier 从你的教会加载真实记录。若没有该权限范围，或该列写着 *sample only*（仅示例），则测试会使用内置示例，触发器仍可正常运作。
+
+| 触发器 | B1 事件 | 触发时机 | 用于真实测试记录的权限范围 |
+|---|---|---|---|
+| 新增人员 | `person.created` | 新增一位人员 | `people:read` |
+| 更新人员 | `person.updated` | 人员记录被更改 | `people:read` |
+| 删除人员 | `person.destroyed` | 人员被删除或匿名化 | 仅示例 |
+| 新增小组 | `group.created` | 建立小组 | 无需 |
+| 更新小组 | `group.updated` | 小组设置被更改 | 无需 |
+| 删除小组 | `group.destroyed` | 小组被删除 | 仅示例 |
+| 新增小组成员 | `group.member.added` | 人员被加入小组 | `groups:read` |
+| 移除小组成员 | `group.member.removed` | 人员被移出小组 | 仅示例 |
+| 新增小组加入申请 | `group.member.requested` | 有人申请加入需要审批的小组 | 仅示例 |
+| 新增家庭 | `household.created` | 建立家庭 | `people:read` |
+| 更新家庭 | `household.updated` | 家庭被编辑 | `people:read` |
+| 删除家庭 | `household.destroyed` | 家庭被删除 | 仅示例 |
+| 新增奉献 | `donation.created` | 奉献被记录（手动录入或线上奉献） | `donations:read` |
+| 更新奉献 | `donation.updated` | 已有的奉献被编辑 | `donations:read` |
+| 新增出席记录 | `attendance.recorded` | 人员的出席被记录（通过签到，或将其标记为到场） | 仅示例 |
+| 新增出席签退 | `attendance.checkout` | 人员从某场聚会或课程签退 | 仅示例 |
+| 新增出席场次 | `session.created` | 建立出席场次（某日期的小组或聚会） | 仅示例 |
+| 新增表单提交 | `form.submission.created` | 表单被提交 | `forms:write` |
+| 新增活动 | `event.created` | 建立日历活动 | 仅示例 |
+| 更新活动 | `event.updated` | 日历活动被更改 | 仅示例 |
+| 删除活动 | `event.destroyed` | 日历活动被删除 | 仅示例 |
+| 新增报名 | `registration.created` | 有人报名某活动 | 仅示例 |
+| 取消报名 | `registration.cancelled` | 活动报名被取消 | 仅示例 |
+| 新增名单成员 | `list.member.added` | 每晚刷新时将人员加入已保存的名单 | 仅示例 |
+| 移除名单成员 | `list.member.removed` | 每晚刷新时将人员从已保存的名单中移除 | 仅示例 |
+
+其中两个触发器的行为与名称所示不同：
+
+- **新增奉献**只在奉献首次被记录时触发一次。当待处理的奉献（例如仍在结算的银行转账）之后完成时，它不会再次触发。
+- **新增名单成员**和**移除名单成员**只会针对勾选了 **Refresh nightly**（每晚刷新）的[已保存名单](../people/lists.md#nightly-refresh)触发，且是在该晚的刷新期间触发，而非人员开始或停止符合条件的那一刻。
+
+### 操作 {#actions}
+
+| 操作 | 作用 | 权限范围 |
 |---|---|---|
-| **Trigger** | New Person | `person.created` |
-| **Trigger** | Updated Person | `person.updated` |
-| **Trigger** | New Donation | `donation.created` |
-| **Trigger** | New Group Member | `group.member.added` |
-| **Trigger** | New Form Submission | `form.submission.created` |
-| **Action** | Create Person | 新增一位人员 |
-| **Action** | Add Donation | 记录一笔奉献 |
-| **Action** | Add Group Member | 将人员加入小组 |
-| **Action** | Find Person | 依 ID、电子邮件或姓名查找人员；若无人符合则任务失败 |
+| 创建人员 | 根据名字、姓氏，以及可选的电子邮件和手机号码新增一位人员 | `people:write` |
+| 更新人员 | 更改人员的名字、姓氏、电子邮件、手机号码或会员状态。留空的字段会保留其当前值 | `people:write` |
+| 添加奉献 | 记录一笔奉献，可选择基金。若为匿名奉献，请将 **Person** 留空 | `donations:write` |
+| 添加小组成员 | 将人员加入小组 | `groups:write` |
+| 移除小组成员 | 将人员移出小组。若其不在该小组中，则 Zap 失败 | `groups:write` |
+| 查找人员 | 依 ID、电子邮件或姓名查找人员。若无人符合，则 Zap 失败 | `people:read` |
 
-这些触发器与操作可以自由搭配 Zapier 支持的 7,000 多个应用程序使用。
+应用程序没有将人员加入已保存名单、建立家庭或记录出席的操作。
+
+### 搜索 {#searches}
+
+| 搜索 | 作用 | 权限范围 |
+|---|---|---|
+| 查找人员 | 依 ID、电子邮件或姓名查找人员 | `people:read` |
+| 查找小组 | 依小组的精确名称查找（忽略大小写） | 无需 |
+| 查找或创建人员 | 执行"查找人员"；若无人符合，则创建该人员 | `people:write` |
+
+**查找人员**会使用你所填写的第一个字段（依序为 ID、电子邮件、姓名）。电子邮件必须与完整地址相符（忽略大小写），而姓名则可以匹配部分姓名；当多人符合姓名时，会使用按姓氏排序的第一位。它同时以搜索和操作的形式存在：搜索在无人符合时返回空结果，操作则会以错误停止 Zap。若尚未在 B1 中的人员应当被加入，请使用**查找或创建人员**。
+
+这些触发器、操作与搜索可以自由搭配 Zapier 支持的 7,000 多个应用程序使用。
 
 ## 设置 {#setup}
 
@@ -47,7 +95,7 @@ B1.church 应用程序已建置完成并可正常运作，但仍在等待 Zapier
 1. 在 B1Admin 中前往 **Settings → Developer → API Keys**。
 2. 点击 **New API Key**，为其命名（例如"Zapier"），并选择 Zap 所需的权限范围。
 3. **重要**：务必包含 **`settings:write`** 权限范围。连接时，Zapier 会将密钥与 B1 的 webhook 清单进行核对；开启 Zap 时，B1 触发器也会代你注册 webhook——两者都需要 `settings:write`。没有此权限的密钥即使你的 Zap 只使用 B1 操作，连接测试也会失败。
-4. 同时授予操作所需的权限范围——例如"Add Donation"操作需要 `donations:write`，"Create Person"需要 `people:write`。
+4. 同时授予你的触发器、操作和搜索所需的权限范围，上表列出了这些范围。例如，Add Donation 需要 `donations:write`，Create Person 需要 `people:write`。
 5. 保存。完整的 `cak_…` 密钥**只会显示一次**——请务必复制。
 
 ### 2. 将 Zapier 连接到 B1 {#2-connect-zapier-to-b1}
@@ -95,7 +143,7 @@ B1.church 应用程序已建置完成并可正常运作，但仍在等待 Zapier
 ## 限制与注意事项 {#limits--notes}
 
 - **同一个触发器的多个 Zap**各自会注册自己的 B1 webhook——不会产生冲突，但若你在检视 **Settings → Developer → Webhooks** 时看到三个相同的 `Zapier — donation.created` 项目，请不必惊讶。
-- **Zap 设置中的测试资料**——建立 Zap 时，Zapier 会要求示例资料以对应栏位。如果 B1 中有最近符合条件的事件，它会拉取最新的一笔；否则会使用应用程序定义中的模拟示例。
+- **Zap 设置中的测试资料。**建立 Zap 时，Zapier 会要求示例资料以对应栏位。对于人员、小组、小组成员、家庭、奉献和表单提交，只要密钥具有触发器表格中所列的读取权限范围，它就会从你的教会拉取最近的记录。对于其他所有触发器，或密钥缺少该权限范围时，则使用内置示例。
 - **操作失败会以 Zap 错误的形式显示**在 Zapier 的任务记录中。常见原因是 API 密钥缺少正确的权限范围（例如 "Add Donation" 操作需要 `donations:write`）。请以正确的权限范围重新建立密钥，并在 Zapier 中重新连接。
 - **外发 API 调用配额**——操作所进行的每一次 B1 API 调用，都会计入你的 Zapier 任务配额，而不会计入 B1 这一端的任何用量。
 
@@ -107,6 +155,5 @@ B1.church 应用程序已建置完成并可正常运作，但仍在等待 Zapier
 
 ## 另见 {#see-also}
 
-- [Make](./make.md)：相同的模式，不同的平台
 - [Slack 与 Discord](./slack-discord.md)：无需 Zapier 的较简单聊天通知
 - [Webhook（开发者参考）](/docs/developer/api/webhooks)

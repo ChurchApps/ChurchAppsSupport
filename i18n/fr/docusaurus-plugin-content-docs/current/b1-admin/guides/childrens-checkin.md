@@ -76,6 +76,10 @@ Connectez maintenant le tout en installant l'application d'enregistrement sur un
 
 Consultez l'article complet [Enregistrement](../attendance/check-in.md) pour les étapes de configuration détaillées.
 
+:::tip
+Deux ajouts facultatifs pour le dimanche matin : concevez vos propres badges dans le [Concepteur d'étiquettes](../attendance/labels.md) (il peut imprimer l'âge ou le niveau d'un enfant, un badge de bénévole, et le nom et le téléphone de l'adulte qui l'a enregistré), et définissez une [annonce d'enregistrement](../attendance/check-in.md#check-in-announcement) que les familles voient à la borne avant de choisir qui enregistrer.
+:::
+
 ## Étape 5 : Se procurer le matériel {#step-5-get-your-hardware}
 
 Vous avez besoin d'une tablette pour la borne et, facultativement, d'une imprimante d'étiquettes Brother pour les badges.
@@ -99,6 +103,8 @@ Avant le dimanche matin, faites un essai :
 4. Enregistrez un enfant et vérifiez :
    - que la présence apparaît dans B1 Admin sous **Personnes > Présences**
    - si vous utilisez une imprimante, qu'un badge s'imprime correctement
+   - la séance de l'enfant dans B1 Admin affiche l'heure de **Pointé** et **Pointé par** (voir [Détails du pointage](../attendance/recording-attendance.md#check-in-details))
+5. Sur une borne tenue par du personnel, sortez l'enfant et vérifiez que la séance affiche maintenant **Sorti** et **Récupéré par**. Voir [Sortie](../../b1-checkin/check-in/checking-out.md).
 
 :::tip
 Formez vos bénévoles de l'accueil au processus d'enregistrement avant le lancement. Une présentation rapide de 5 minutes suffit généralement.

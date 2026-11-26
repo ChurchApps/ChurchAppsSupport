@@ -42,7 +42,7 @@ Ang key ang nagpapapasok sa ChatGPT sa B1 ng *iyong* simbahan — isipin itong p
 
 1. Mag-log in sa [B1 Admin](https://admin.b1.church) at pumunta sa [Settings → Developer](https://admin.b1.church/settings/developer).
 2. Sa tab na **API Keys**, i-click ang **New API Key** at pangalanan itong `ChatGPT`.
-3. **Scopes:** lagyan ng check kung ano ang puwedeng gawin ng ChatGPT. May kahon na **read** (tingin lang) at kahon na **write** (gumawa ng pagbabago) ang bawat lugar. Hindi ka sigurado? Lagyan muna ng check ang mga kahon na **read** lang para magsimula.
+3. **Scopes:** lagyan ng check kung ano ang puwedeng gawin ng ChatGPT. May kahon na **read** (tingin lang) at kahon na **write** (gumawa ng pagbabago) ang karamihan ng lugar; **forms:write** lamang ang nasa forms. Hindi ka sigurado? Lagyan muna ng check ang mga kahon na **read** lang para magsimula.
 4. I-click ang **Save**, pagkatapos ay i-**Copy** ang key (nagsisimula ito sa `cak_`). Isang beses lang ito ipinapakita.
 
 ---

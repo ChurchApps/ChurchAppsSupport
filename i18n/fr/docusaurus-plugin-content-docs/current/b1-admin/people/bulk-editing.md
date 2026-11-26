@@ -118,6 +118,31 @@ Ajoutez les personnes sélectionnées à un [flux de travail](../serving/workflo
 2. Choisissez le flux de travail
 3. Cliquez sur **Appliquer**
 
+### Envoyer un courriel aux personnes sélectionnées {#email-selected-people}
+
+Envoyez un courriel mis en forme à toutes les personnes sélectionnées. **Courriel** apparaît dans le menu **Actions** pour le personnel autorisé à modifier les membres des groupes.
+
+1. Cliquez sur **Actions** → **Courriel**
+2. La boîte de dialogue **Envoyer un courriel à N personnes sélectionnées** indique combien de personnes sélectionnées recevront le courriel ; les personnes sans adresse courriel au dossier sont ignorées
+3. Vous pouvez éventuellement choisir un courriel enregistré dans **Charger un modèle (facultatif)**, puis saisir un **Objet** et rédiger le message. Les pastilles de champs de fusion (**Prénom**, **Nom**, **Nom d'affichage**, **Courriel**, **Nom de l'église**) remplissent les renseignements propres à chaque destinataire
+4. Cochez **M'envoyer une copie** pour que le même courriel soit aussi envoyé à votre propre adresse
+5. Cliquez sur **Envoyer le courriel**. Un résumé indique combien de courriels ont été envoyés et combien de personnes ont été ignorées
+
+Cette fonction utilise les mêmes règles d'envoi de courriels, de révision par l'église et de limites quotidiennes que [l'envoi d'un courriel à un groupe](../groups/group-members.md#emailing-group-members).
+
+### Envoyer un texto aux personnes sélectionnées {#text-selected-people}
+
+Lorsque votre église a connecté un [fournisseur de messagerie texte](../settings/church-settings.md#texting), le personnel autorisé à envoyer des textos voit aussi **Texto** dans le menu **Actions**.
+
+1. Cliquez sur **Actions** → **Texto**
+2. La boîte de dialogue **Envoyer un texto à N personnes sélectionnées** indique combien de personnes sélectionnées recevront le texto. Les personnes sans numéro de téléphone mobile au dossier, et celles qui ont refusé les textos, sont ignorées
+3. Vous pouvez éventuellement choisir un message enregistré dans **Charger un modèle (facultatif)**, puis saisir votre message. Cliquez sur une pastille de champ (**Prénom**, **Nom**, **Nom d'affichage**, **Nom de l'église**) pour la personnaliser
+4. Cliquez sur **Envoyer**
+
+:::tip
+Combinez ces actions avec un filtre ou une [liste enregistrée](./searching-people.md) pour rejoindre un public précis, par exemple toutes les personnes venues ce mois-ci, sans créer d'abord un groupe.
+:::
+
 ### Supprimer des personnes {#delete-people}
 
 Supprimez les personnes sélectionnées de la base de données de votre église :
@@ -131,6 +156,10 @@ Les personnes supprimées disparaissent de votre annuaire, de vos groupes et de 
 :::
 
 Vous ne pouvez pas vous sélectionner vous-même : vous ne pouvez donc pas supprimer ou modifier en masse votre propre fiche.
+
+## Annuler une action de masse {#undoing-a-bulk-action}
+
+**Définir le statut d'appartenance**, **Définir la situation matrimoniale**, **Définir le genre**, **Définir le retrait de l'annuaire**, **Définir le campus**, **Ajouter à un groupe**, **Retirer d'un groupe** et **Supprimer** sont chacune enregistrées comme un lot. Si l'une d'elles a touché les mauvaises personnes, un administrateur disposant de l'autorisation **Modifier les paramètres de l'église** peut ouvrir **Paramètres > Lots**, trouver le lot (par exemple *Mise à jour en masse de 42 personnes*) et cliquer sur **Annuler** dans les 30 jours pour remettre chaque fiche touchée dans son état d'origine. Les fiches modifiées par quelqu'un depuis l'action de masse sont ignorées. **Définir un champ personnalisé** et **Ajouter à un flux de travail** ne sont pas enregistrées comme lots. Voir [Lots](../settings/batches.md).
 
 
 ## Bonnes pratiques {#best-practices}

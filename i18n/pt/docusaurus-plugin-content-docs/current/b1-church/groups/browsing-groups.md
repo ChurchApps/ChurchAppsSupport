@@ -36,7 +36,7 @@ Todos os grupos públicos da igreja são exibidos juntos. Use os controles acima
 
 Se nada corresponder, a página diz "Nenhum grupo corresponde aos seus filtros."
 
-Sua igreja também pode criar um link para a página de um único marcador de grupo, como `/groups/youth`, que lista apenas os grupos com esse marcador.
+Sua igreja também pode criar um link para a página de um único marcador de grupo, como `/groups/youth`, que lista apenas os grupos com esse marcador, sob um título como "Grupos de Jovens" ("Nenhum grupo encontrado" se o marcador não corresponder a nenhum grupo).
 
 ## Lendo os cartões de grupo {#reading-group-cards}
 
@@ -66,7 +66,7 @@ A tela **Grupos** no portal de membros lista os grupos de que você participa. O
 - **Solicitações pendentes** -- Grupos em que você pediu para entrar e que aguardam um líder. Veja [Solicitando participação em um grupo](./join-requests.md).
 - **Próximos eventos** -- Eventos da igreja que aceitam inscrições, cada um com um link **Inscrever-se**. Veja [Inscrevendo-se em eventos](../events/registering.md).
 
-Toque em **Encontre um grupo** para navegar por todos os grupos da igreja. Se você ainda não participa de nenhum grupo, a tela diz "Nenhum grupo ainda" com um botão **Navegar por grupos**; se você não estiver conectado, ela pede que você entre para ver seus grupos, mas ainda lista os **Próximos eventos** da igreja que aceitam inscrições para que você possa se inscrever.
+Toque em **Encontre um grupo** no topo para navegar por todos os grupos da igreja. Se você ainda não participa de nenhum grupo, a tela diz "Nenhum grupo ainda" com um botão **Navegar por grupos**; se você não estiver conectado, ela pede que você entre para ver seus grupos (com os botões **Entrar** e **Navegar por grupos**), mas ainda lista os **Próximos eventos** da igreja que aceitam inscrições para que você possa se inscrever. No computador, **Solicitações pendentes** e **Próximos eventos** ficam em uma coluna à direita dos seus grupos.
 
 ## Próximos passos {#next-steps}
 

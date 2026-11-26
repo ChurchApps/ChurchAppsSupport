@@ -118,6 +118,31 @@ Idagdag ang mga napiling tao sa isang [workflow](../serving/workflows.md) bilang
 2. Piliin ang workflow
 3. I-click ang **Apply**
 
+### Email Selected People {#email-selected-people}
+
+Magpadala ng naka-format na email sa lahat ng napili mo. Lumalabas ang **Email** sa menu na **Actions** para sa staff na makakapag-edit ng mga miyembro ng grupo.
+
+1. I-click ang **Actions** → **Email**
+2. Ipinapakita ng dialog na **Email N Selected People** kung ilan sa mga napiling tao ang makakatanggap ng email; nilalaktawan ang mga walang email address sa talaan
+3. Opsyonal na pumili ng nai-save na email mula sa **Load Template (optional)**, pagkatapos ay ilagay ang **Subject** at isulat ang mensahe. Pinupunan ng mga merge field chip (**First Name**, **Last Name**, **Display Name**, **Email**, **Church Name**) ang sariling detalye ng bawat tatanggap
+4. Lagyan ng check ang **Send me a copy** para maipadala rin ang parehong email sa sarili mong address
+5. I-click ang **Send Email**. Ipinapakita ng buod kung ilang email ang naipadala at ilang tao ang nilaktawan
+
+Gumagamit ito ng parehong pagpapadala ng email, pagsusuri ng simbahan, at araw-araw na limitasyon gaya ng [pag-email sa isang grupo](../groups/group-members.md#emailing-group-members).
+
+### Text Selected People {#text-selected-people}
+
+Kapag nakakonekta na ang iyong simbahan sa isang [texting provider](../settings/church-settings.md#texting), makikita rin ng staff na makakapagpadala ng text ang **Text** sa menu na **Actions**.
+
+1. I-click ang **Actions** → **Text**
+2. Ipinapakita ng dialog na **Text N Selected People** kung ilan sa mga napiling tao ang makakakuha ng text. Nilalaktawan ang mga walang mobile phone sa talaan, at ang mga nag-opt out sa mga text
+3. Opsyonal na pumili ng nai-save na mensahe mula sa **Load Template (optional)**, pagkatapos ay i-type ang iyong mensahe. I-click ang placeholder chip (**First Name**, **Last Name**, **Display Name**, **Church Name**) para gawing personal ito
+4. I-click ang **Send**
+
+:::tip
+Pagsamahin ang mga ito sa filter o [nai-save na listahan](./searching-people.md) para maabot ang partikular na audience, gaya ng lahat ng dumalaw ngayong buwan, nang hindi muna gumagawa ng grupo.
+:::
+
 ### Delete People {#delete-people}
 
 Burahin ang mga napiling tao sa database ng iyong simbahan:
@@ -132,6 +157,9 @@ Nawawala sa iyong directory, mga grupo, at mga search ang mga binurang tao. Gami
 
 Hindi mo maaaring piliin ang sarili mo, kaya hindi mo mabubura nang maramihan o mababago nang maramihan ang sarili mong record.
 
+## Pag-undo ng Bulk Action {#undoing-a-bulk-action}
+
+Ang **Set Membership Status**, **Set Marital Status**, **Set Gender**, **Set Directory Opt-Out**, **Set Campus**, **Add to Group**, **Remove from Group**, at **Delete** ay bawat itinatala bilang isang batch. Kung may napunta sa maling tao, maaaring buksan ng administrator na may **Edit Church Settings** ang **Settings > Batches**, hanapin ang batch (halimbawa, *Bulk update 42 people*), at i-click ang **Undo** sa loob ng 30 araw para ibalik ang bawat apektadong record sa dating kalagayan nito. Nilalaktawan ang mga record na na-edit na ng sinuman mula nang maisagawa ang bulk action. Hindi itinatala bilang batch ang **Set Custom Field** at **Add to Workflow**. Tingnan ang [Batches](../settings/batches.md).
 
 ## Mga Pinakamahusay na Gawi {#best-practices}
 

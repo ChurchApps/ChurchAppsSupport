@@ -25,24 +25,35 @@ Parcourez les postes de bénévolat disponibles et inscrivez-vous vous-même aux
 1. Accédez à la page **Occasions de bénévolat** (`/volunteer`) sur le site B1.church de votre église. Dans le portail des membres, appuyez sur **S'inscrire pour servir** dans l'écran **Plans** pour ouvrir plutôt l'écran **Bénévolat**.
 2. Vous verrez la liste des plans de service à venir qui comportent des postes de bénévolat ouverts. Si votre église n'affiche que la semaine suivante pour chaque type de plan, les semaines ultérieures apparaissent une fois la semaine en cours passée.
 3. Chaque plan affiche le **nom du plan**, la **date du service** et les **horaires de service**, le nombre de places ouvertes (ou **Complet**), ainsi qu'une barre indiquant le nombre de postes pourvus. La date du service est la date civile réelle du plan, quel que soit le fuseau horaire depuis lequel vous consultez. Sur le site web, chaque poste ouvert est listé avec le nombre de places disponibles ; dans le portail des membres, appuyez sur **Places ouvertes** pour masquer les plans déjà complets.
-4. Cliquez sur **Voir et s'inscrire** sur le site web (ou appuyez sur le plan dans le portail des membres) pour voir ses postes.
+4. Cliquez sur **Voir et s'inscrire** sur le site web (ce bouton n'apparaît que tant que le plan a des places ouvertes) ou appuyez sur le plan dans le portail des membres pour voir ses postes.
 
-Au sein d'un plan, les postes sont regroupés par catégorie (par exemple, « Musiciens », « Accueil », « Ministère des enfants ») puis listés par nom. Chaque poste affiche :
+Dans le portail des membres, l'écran **Bénévolat** porte le titre « Occasions ponctuelles de servir à » suivi du nom de votre église, et chaque plan liste les noms de ses postes ouverts. Utilisez les pastilles **Toutes** / **Places ouvertes** pour afficher ou masquer les plans déjà complets. S'il n'y a rien pour quoi s'inscrire, l'écran indique « Il n'y a aucune occasion de bénévolat disponible pour le moment. Revenez bientôt ! » (ou « Toutes les occasions sont complètes pour le moment. » lorsque le filtre masque tout).
+
+Au sein d'un plan, les notes rédigées par le créateur du plan apparaissent d'abord. Les postes sont regroupés par catégorie (par exemple, « Musiciens », « Accueil », « Ministère des enfants » ; les postes sans catégorie sont listés sous **Général**) puis listés par nom. Chaque poste affiche :
 
 - **Nom du poste** -- Le rôle que vous pourriez tenir (par exemple, « Batteur », « Accueillant », « Préposé au café »).
 - **Description** -- Les détails du rôle, si l'administrateur en a fourni.
 - **Places disponibles** -- Le nombre de places déjà pourvues et le nombre restant (par exemple, « 2 places restantes sur 2 » sur le site web, ou « 0 sur 2 pourvues » dans le portail des membres).
 - **Personnes inscrites** -- Si votre église a activé l'option **Afficher les noms des bénévoles sur la page d'inscription** pour le plan, une ligne « Inscrits : » liste les noms des personnes déjà en service à ce poste. Les noms ne sont affichés que lorsque vous êtes connecté.
 
+### Alertes de conflit dans le portail des membres {#conflict-flags-in-the-member-portal}
+
+Lorsque vous ouvrez un plan depuis **S'inscrire pour servir** dans le portail des membres, B1 le compare à votre propre horaire :
+
+- Si vous êtes déjà en service ce jour-là, les postes ouverts affichent une étiquette **En service ce jour-là**, et une note en haut indique « Vous êtes déjà en service ce jour-là » avec le poste que vous occupez.
+- Si la date tombe dans l'une de vos [dates d'indisponibilité](../plans/viewing-plans.md#the-plans-page), les postes ouverts affichent une étiquette **Indisponible**, et une note indique « Cette date fait partie de vos dates d'indisponibilité. »
+
+Ces alertes sont uniquement informatives. Vous pouvez tout de même vous inscrire si vous le souhaitez. Elles ne sont pas affichées sur les postes que vous avez déjà pris ou qui sont complets, et une affectation que vous avez refusée ne compte pas comme un service ce jour-là.
+
 ## S'inscrire {#signing-up}
 
 1. Repérez un poste pour lequel vous souhaitez vous porter volontaire.
 2. Cliquez sur le bouton **S'inscrire** à côté du poste.
-3. Un message de confirmation apparaît : « Vous êtes inscrit ! Merci de votre engagement. » (dans le portail des membres : « Vous êtes inscrit ! »).
+3. Le bouton affiche **Inscription en cours...** pendant l'enregistrement, puis un message de confirmation apparaît : « Vous êtes inscrit ! Merci de votre engagement. » (dans le portail des membres : « Vous êtes inscrit ! »). Si quelqu'un a pris la dernière place avant vous, vous verrez plutôt « Ce poste est complet. » (« Ce poste est maintenant complet. » sur le site web).
 4. Le poste affiche désormais une étiquette verte **Vous êtes inscrit** (**Inscrit** dans le portail des membres) ainsi qu'un bouton **Retirer**.
 
 :::info
-Vous devez être connecté pour vous inscrire. Si vous n'êtes pas connecté, la page affiche « Connectez-vous pour vous inscrire à un poste. » avec un lien de connexion, et les boutons **S'inscrire** sont désactivés.
+Vous devez être connecté pour vous inscrire. Si vous n'êtes pas connecté, le site web affiche « Connectez-vous pour vous inscrire à un poste. » avec un lien de connexion (le portail des membres affiche le même message), et les boutons **S'inscrire** sont désactivés.
 :::
 
 ## Retirer une inscription {#removing-a-signup}

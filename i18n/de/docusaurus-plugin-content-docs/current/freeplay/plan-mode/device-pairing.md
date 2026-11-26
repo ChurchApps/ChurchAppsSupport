@@ -48,8 +48,10 @@ Nach der Kopplung lädt FreePlay den aktuellen Plan für diesen Planungstyp. Es 
 Wenn alle Mediendateien heruntergeladen sind, erscheint die Schaltfläche **Plan starten**. Drücken Sie auf der Fernbedienung auf **Auswählen**, um die Wiedergabe zu starten.
 
 :::tip
-Der Plan aktualisiert sich automatisch jede Stunde. Wenn jemand den Plan im Laufe des Tages ändert, übernimmt FreePlay die Änderungen selbstständig.
+Der Plan aktualisiert sich automatisch jede Stunde, solange dieser Bildschirm geöffnet ist, und erneut jedes Mal, wenn FreePlay startet. Wenn jemand den Plan im Laufe des Tages ändert, übernimmt FreePlay die Änderungen selbstständig. Siehe [Heutigen Plan abspielen](./playing-todays-plan.md) für den Rest dieses Bildschirms.
 :::
+
+Wenn der Fernseher das Internet nicht erreichen kann, zeigt FreePlay stattdessen **Offline: Internetzugang ist derzeit nicht verfügbar**. Wurde der Plan früher heruntergeladen, können Sie mit der Schaltfläche **Start** trotzdem abspielen.
 
 ## Wenn die Kopplung fehlschlägt
 
@@ -62,5 +64,6 @@ Kopplungscodes laufen nach 15 Minuten ab. FreePlay zeigt automatisch einen neuen
 ## Verwandte Artikel
 
 - **[Überblick über den Planmodus](./index.md)** - Wie sich der Planmodus vom Geplanten Modus unterscheidet
+- **[Heutigen Plan abspielen](./playing-todays-plan.md)** - Den Plan starten, aktuell halten und den Planmodus ausschalten
 - **[Einen Bildschirm koppeln](../scheduled-mode/pairing-a-screen.md)** - Denselben Fernseher stattdessen in FreePlay Admin mit einem Kalender koppeln
 - **[Inhalte abspielen](../content-providers/playing-content.md)** - Player-Steuerung für die Plan-Wiedergabe

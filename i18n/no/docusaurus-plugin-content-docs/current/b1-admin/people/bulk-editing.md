@@ -118,6 +118,31 @@ Legg de valgte personene til i en [arbeidsflyt](../serving/workflows.md) som kor
 2. Velg arbeidsflyten
 3. Klikk på **Bruk**
 
+### E-post til valgte personer {#email-selected-people}
+
+Send en formatert e-post til alle du valgte. **E-post** vises i menyen **Handlinger** for ansatte som kan redigere gruppemedlemmer.
+
+1. Klikk på **Handlinger** → **E-post**
+2. Dialogen **Email N Selected People** viser hvor mange av de valgte personene som får e-posten; personer uten registrert e-postadresse hoppes over
+3. Velg eventuelt en lagret e-post fra **Last inn mal (valgfritt)**, og skriv deretter inn et **Emne** og skriv meldingen. Brikkene for flettefelt (**Fornavn**, **Etternavn**, **Visningsnavn**, **E-post**, **Menighetens navn**) fyller inn hver mottakers egne opplysninger
+4. Kryss av for **Send meg en kopi** for å få den samme e-posten sendt til din egen adresse også
+5. Klikk på **Send e-post**. En oppsummering viser hvor mange e-poster som ble sendt, og hvor mange personer som ble hoppet over
+
+Dette bruker den samme e-postsendingen, kirkegjennomgangen og døgngrensene som [e-post til en gruppe](../groups/group-members.md#emailing-group-members).
+
+### Tekst til valgte personer {#text-selected-people}
+
+Når kirken din har koblet til en [tekstmeldingsleverandør](../settings/church-settings.md#texting), ser ansatte som kan sende tekstmeldinger også **Text** i menyen **Handlinger**.
+
+1. Klikk på **Handlinger** → **Text**
+2. Dialogen **Text N Selected People** viser hvor mange av de valgte personene som får meldingen. Personer uten mobilnummer på fil, og personer som har reservert seg mot tekstmeldinger, hoppes over
+3. Velg eventuelt en lagret melding fra **Last inn mal (valgfritt)**, og skriv deretter meldingen din. Klikk på en plassholderbrikke (**Fornavn**, **Etternavn**, **Visningsnavn**, **Menighetens navn**) for å tilpasse den
+4. Klikk på **Send**
+
+:::tip
+Kombiner dette med et filter eller en [lagret liste](./searching-people.md) for å nå en bestemt målgruppe, for eksempel alle som var innom denne måneden, uten å lage en gruppe først.
+:::
+
 ### Slett personer {#delete-people}
 
 Slett de valgte personene fra kirkens database:
@@ -132,6 +157,9 @@ Slettede personer forsvinner fra katalogen, gruppene og søkene dine. Bruk bare 
 
 Du kan ikke velge deg selv, så du kan ikke slette eller masseredigere din egen post i bulk.
 
+## Angre en masseoperasjon {#undoing-a-bulk-action}
+
+**Sett medlemsstatus**, **Sett sivilstatus**, **Sett kjønn**, **Sett valg om å stå utenfor katalogen**, **Sett kampus**, **Legg til i gruppe**, **Fjern fra gruppe** og **Slett** registreres hver som en batch. Hvis en av dem gikk til feil personer, kan en administrator med **Edit Church Settings** åpne **Settings > Batches**, finne batchen (for eksempel *Bulk update 42 people*), og klikke **Angre** innen 30 dager for å sette alle berørte poster tilbake slik de var. Poster som noen har redigert etter masseoperasjonen, hoppes over. **Sett egendefinert felt** og **Legg til i arbeidsflyt** registreres ikke som batcher. Se [Batcher](../settings/batches.md).
 
 ## Beste praksis {#best-practices}
 

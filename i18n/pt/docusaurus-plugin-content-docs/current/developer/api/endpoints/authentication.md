@@ -215,12 +215,12 @@ A API oferece suporte a OAuth 2.0 para integrações de terceiros. Há dois tipo
 2. **Trocar o código por um token:** `POST /membership/oauth/token` (Pública)
    - Corpo: `{ "grant_type": "authorization_code", "code": "...", "client_id": "...", "client_secret": "...", "redirect_uri": "...", "code_verifier": "..." }`
    - Envie `code_verifier` quando a etapa de autorização usou um `code_challenge`; clientes públicos omitem `client_secret`. Corpos em JSON ou codificados em formulário são aceitos
-   - Retorna: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 43200, "refresh_token": "...", "scope": "..." }`
+   - Retorna: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 604800, "refresh_token": "...", "scope": "..." }`
 
 3. **Renovar o token:** `POST /membership/oauth/token` (Pública)
    - Corpo: `{ "grant_type": "refresh_token", "refresh_token": "...", "client_id": "...", "client_secret": "..." }`
 
-Os tokens de acesso expiram após **12 horas**.
+Os tokens de acesso expiram após **7 dias** por padrão (`expires_in` é `604800` segundos). Uma API self-hosted pode alterar isso pela variável de ambiente `OAUTH_ACCESS_TOKEN_SECONDS`. Os tokens de atualização expiram após **90 dias**. Veja [Aplicativos conectados](../connected-apps.md#refresh-token) para saber como os tokens de atualização são rotacionados.
 
 ### Fluxo de código de dispositivo (RFC 8628)
 

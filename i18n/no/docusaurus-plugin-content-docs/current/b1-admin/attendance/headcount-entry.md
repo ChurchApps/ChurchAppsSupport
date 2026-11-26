@@ -15,7 +15,7 @@ Med antallsregistrering kan du føre opp et enkelt samlet oppmøtetall – for e
 <h4>Før du begynner</h4>
 
 - Menighetene, gudstjenestene og gudstjenestetidspunktene dine må være satt opp. Se [oppmøteoppsett](setup.md).
-- For å registrere et antall kreves tillatelsen **Attendance &gt; Edit**; for å se trendrapporten kreves **Attendance &gt; View**. Se [Roller og tillatelser](../settings/roles-permissions.md).
+- For å registrere et antall kreves tillatelsen **Rediger oppmøte**; for å se trendrapporten kreves **Vis oppmøte**. Se [Roller og tillatelser](../settings/roles-permissions.md).
 
 </div>
 
@@ -35,7 +35,7 @@ Antallsregistrering er et rent totalalternativ til [Registrering av oppmøte](re
    - **Headcount** – det totale antallet personer til stede (et heltall, 0 eller mer)
 4. Klikk **Save**.
 
-Tabellen **Recent Headcounts** ved siden av skjemaet viser de siste registreringene dine med dato, gudstjeneste, gudstjenestetidspunkt, gruppe og antall. Klikk på en rad for å laste den tilbake inn i skjemaet hvis du må rette eller slette den.
+Tabellen **Recent Headcounts** ved siden av skjemaet viser registreringene dine med **Date**, **Service**, **Service Time**, **Group** og **Headcount**. Klikk på en rad for å laste den tilbake inn i skjemaet, der tittelen endres til **Edit Headcount**; endre verdiene og klikk på **Save**, klikk på **Delete** og bekreft for å fjerne registreringen, eller klikk på **Cancel** for å gå tilbake til å registrere et nytt antall. Etter hver lagring beholder skjemaet gudstjenesten, gudstjenestetidspunktet og datoen du brukte, slik at du raskt kan registrere neste antall.
 
 ## Rapporten Headcount Trend {#headcount-trend-report}
 

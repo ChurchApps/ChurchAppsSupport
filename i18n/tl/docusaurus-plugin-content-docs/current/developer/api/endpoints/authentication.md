@@ -215,12 +215,12 @@ Sinusuportahan ng API ang OAuth 2.0 para sa mga third-party integration. May dal
 2. **Palitan ang code para sa token:** `POST /membership/oauth/token` (Public)
    - Body: `{ "grant_type": "authorization_code", "code": "...", "client_id": "...", "client_secret": "...", "redirect_uri": "...", "code_verifier": "..." }`
    - Ipadala ang `code_verifier` kapag gumamit ng `code_challenge` ang authorize step; hindi isinasama ng public client ang `client_secret`. Tinatanggap ang JSON o form-encoded na body
-   - Nagbabalik: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 43200, "refresh_token": "...", "scope": "..." }`
+   - Nagbabalik: `{ "access_token": "...", "token_type": "Bearer", "expires_in": 604800, "refresh_token": "...", "scope": "..." }`
 
 3. **Refresh token:** `POST /membership/oauth/token` (Public)
    - Body: `{ "grant_type": "refresh_token", "refresh_token": "...", "client_id": "...", "client_secret": "..." }`
 
-Nag-e-expire ang access token pagkalipas ng **12 oras**.
+Nag-e-expire ang access token pagkalipas ng **7 araw** bilang default (`expires_in` ay `604800` segundo). Maaaring baguhin ito ng self-hosted na API gamit ang environment variable na `OAUTH_ACCESS_TOKEN_SECONDS`. Nag-e-expire ang refresh token pagkalipas ng **90 araw**. Tingnan ang [Connected Apps](../connected-apps.md#refresh-token) para malaman kung paano nagro-rotate ang mga refresh token.
 
 ### Device Code Flow (RFC 8628)
 

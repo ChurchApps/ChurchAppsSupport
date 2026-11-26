@@ -15,14 +15,16 @@ I fornitori di contenuti sono servizi esterni che forniscono materiali didattici
 
 FreePlay include attualmente i seguenti fornitori:
 
-- **[Lessons.church](../../lessons-church/index.md)** - Programma di catechesi per bambini gratuito e open source
-- **Bible Project** - Video e risorse che esplorano la Bibbia
-- **SignPresenter** - Contenuti di presentazione e cartellonistica per le chiese
-- **B1.church** - Contenuti dalla tua configurazione B1 della chiesa
-- **GO! Curriculum** - Programma di gocurriculum.com, organizzato per fascia d'età (**Elementary** e **Preschool**), poi per raccolta e lezione. Vedi solo le fasce d'età e i video inclusi nel tuo abbonamento Go
-- **Dropbox** - Sfoglia e riproduci immagini e video dal tuo Dropbox
-- **Jesus Film Project** - Film e clip video dal Jesus Film Project
-- **OneDrive** - Sfoglia e riproduci immagini, video e audio dal tuo Microsoft OneDrive
+- **SignPresenter** - Contenuti di presentazione e cartellonistica per le chiese. Si collega con un codice QR e un codice breve
+- **[Lessons.church](../../lessons-church/index.md)** - Programma di catechesi per bambini gratuito e open source. Non serve accedere
+- **B1.Church** - Il piano di servizio attuale dalla tua configurazione B1 Admin. Si collega con un codice QR e un codice breve, e può fornire **Piano di oggi** -- vedi [Riprodurre il piano di oggi](../plan-mode/playing-todays-plan.md)
+- **Bible Project** - Video e risorse che esplorano la Bibbia. Non serve accedere
+- **Dropbox** - Sfoglia e riproduci immagini e video dal tuo Dropbox. Accedi dal telefono
+- **Jesus Film Project** - Film e clip video dal Jesus Film Project. Non serve accedere
+- **GO! Curriculum** - Programma di gocurriculum.com, organizzato per fascia d'età (**Elementary** e **Preschool**), poi per raccolta e lezione. Vedi solo le fasce d'età e i video inclusi nel tuo abbonamento Go. Accedi dal telefono
+- **OneDrive** - Sfoglia e riproduci immagini, video e audio dal tuo Microsoft OneDrive. Accedi con il tuo account Microsoft dal telefono
+
+Le schede compaiono in questo ordine nella schermata **Fornitori di contenuti**. Vedi [Collegarsi ai fornitori](./connecting-providers.md) per il metodo di accesso di ciascuno.
 
 :::note
 Google Drive e FreeShow non vengono più mostrati nell'app FreePlay TV. Per usare i contenuti di Google Drive sulle tue TV, collegalo in [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers), aggiungi i file a una playlist e pianifica quella playlist.

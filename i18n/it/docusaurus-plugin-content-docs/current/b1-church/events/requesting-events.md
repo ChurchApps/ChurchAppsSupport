@@ -21,12 +21,13 @@ Se la tua chiesa gestisce sale e risorse prenotabili, puoi richiedere un evento 
 
 ## Inviare una richiesta {#submitting-a-request}
 
-1. Apri la pagina **Io** nel portale membri e tocca **Richiedi un evento** nella sezione **Richieste e iscrizioni**.
-2. Compila i dati essenziali dell'evento: **Titolo dell'evento**, una **Descrizione** facoltativa, e gli orari di **Inizio** e **Fine**. Attiva **Tutto il giorno** per scegliere solo le date.
-3. Scegli le **Sale** e le **Risorse** di cui hai bisogno (puoi sceglierne più di una per tipo). Dopo aver scelto un elemento, puoi aggiungere i minuti di **Allestimento (minuti prima)** e **Smontaggio (minuti dopo)**, oppure attivare **Finestra di prenotazione personalizzata** e impostare tu stesso **Prenota dalle** e **Prenota fino alle**.
-4. Presta attenzione agli avvisi di conflitto -- se il tuo orario si sovrappone a una prenotazione esistente per una sala o una risorsa, vedrai *"Alcune scelte potrebbero essere già prenotate in questo orario."* Puoi modificare l'orario oppure scegliere un'alternativa.
-5. Se l'evento si ripete più volte, attiva **Ripeti** e imposta la ricorrenza.
-6. Tocca **Invia richiesta**. Il pulsante resta disattivato finché non inserisci un titolo per l'evento. Tocca **Annulla** per uscire senza inviare.
+1. Apri la pagina **Io** nel portale membri e tocca **Richiedi un evento** nella sezione **Richieste e iscrizioni**. In cima alla pagina compare come la tua chiesa gestisce le richieste. Per impostazione predefinita dice "Lo staff approva ogni sala e ogni elemento.", ma la tua chiesa può mostrarvi linee guida, tempi di preavviso o condizioni proprie, quindi leggile prima di iniziare.
+2. Compila i dati essenziali dell'evento: **Titolo dell'evento**, una **Descrizione** facoltativa, e gli orari di **Inizio** e **Fine** (partono da domani e durano un'ora). Attiva **Tutto il giorno** per scegliere solo le date.
+3. Se l'evento si svolge fuori dall'edificio della chiesa, indicalo in **Luogo (facoltativo)**, ad esempio "Parco cittadino, gazebo 3". Compare nella pagina dell'evento una volta approvato.
+4. Scegli le **Sale** e le **Risorse** di cui hai bisogno (puoi sceglierne più di una per tipo). Le sale sono elencate sotto le loro categorie con la capienza ("Posti 40") e una descrizione; le risorse mostrano quante ne sono disponibili. Una risorsa di cui la chiesa ne ha più d'una ha una casella **Quantità**, così puoi chiederne più di una. Dopo aver scelto un elemento, puoi aggiungere i minuti di **Allestimento (minuti prima)** e **Smontaggio (minuti dopo)**, oppure attivare **Finestra di prenotazione personalizzata** e impostare tu stesso **Prenota dalle** e **Prenota fino alle** (i campi di allestimento e smontaggio scompaiono).
+5. Presta attenzione agli avvisi di conflitto -- se il tuo orario si sovrappone a una prenotazione esistente per una sala o una risorsa, vedrai *"Alcune scelte potrebbero essere già prenotate in questo orario."* Puoi modificare l'orario oppure scegliere un'alternativa.
+6. Se l'evento si ripete più volte, attiva **Ripeti** e imposta la ricorrenza (inizia come settimanale).
+7. Tocca **Invia richiesta**. Il pulsante resta disattivato finché non inserisci un titolo per l'evento e mentre salva mostra **Invio in corso…**; se l'operazione fallisce compare "Impossibile inviare la richiesta. Riprova." Tocca **Annulla** per andare a **Le mie richieste** senza inviare.
 
 Dopo l'invio, un riepilogo **Richiesta inviata** mostra lo stato di ciascuna sala e risorsa richiesta (tocca **Le mie richieste** per andare al tuo elenco):
 
@@ -35,18 +36,18 @@ Dopo l'invio, un riepilogo **Richiesta inviata** mostra lo stato di ciascuna sal
 
 ## Seguire le tue richieste {#tracking-your-requests}
 
-Apri **Le mie richieste** dalla pagina Io. Le richieste sono divise in **Prossime** e **Passate** in base alla data dell'evento (tocca **Tutte le passate** per vedere quelle più vecchie). Ogni richiesta mostra il titolo dell'evento e la data di inizio, lo stato di ciascuna sala e risorsa richiesta, e un'etichetta di stato:
+Apri **Le mie richieste** dalla pagina Io ("Sale e attrezzature che hai richiesto."). Le richieste sono divise in **Prossime** e **Passate** in base alla data dell'evento (tocca **Tutte le passate** per vedere quelle più vecchie, e **Torna a Le mie richieste** per tornare indietro). Ogni richiesta mostra il titolo dell'evento e la data di inizio, la sua descrizione, lo stato di ciascuna sala e risorsa richiesta ("Sala ritrovi approvata · Proiettore in attesa"), e un'etichetta di stato:
 
 - **In attesa** -- In attesa di una decisione
 - **Approvata** -- La tua prenotazione è confermata
-- **Rifiutata** -- La richiesta è stata respinta
+- **Rifiutata** -- La richiesta è stata respinta. Quando lo staff ha indicato un motivo, compare sulla scheda -- "Rifiutata:" seguito dal motivo per l'evento, oppure "Proiettore rifiutato:" seguito dal motivo per una singola sala o risorsa.
 
 Finché una richiesta è ancora in attesa, puoi ritirarla con **Annulla richiesta**. Compare una conferma "Annullare questa richiesta? Non può essere annullata." -- tocca **Annulla richiesta** per confermare oppure **Mantieni** per lasciarla com'è.
 
 Puoi anche avviare una nuova richiesta con il pulsante **Richiedi un evento** in cima a Le mie richieste.
 
 :::info
-Le richieste vengono esaminate dallo staff della chiesa nella [pagina Approvazioni](../../b1-admin/calendars/approvals.md) di B1 Admin. Quali sale e risorse richiedono un'approvazione dipende dalla tua chiesa -- consulta [Sale e risorse](../../b1-admin/calendars/rooms-resources.md).
+Le richieste vengono esaminate dallo staff della chiesa nella [pagina Approvazioni](../../b1-admin/calendars/approvals.md) di B1 Admin. Quali sale e risorse richiedono un'approvazione dipende dalla tua chiesa -- consulta [Sale e risorse](../../b1-admin/calendars/rooms-resources.md). Lo staff può modificare le istruzioni in cima alla pagina Richiedi un evento. Vedi [Scrivere le proprie istruzioni per le richieste](../../b1-admin/calendars/approvals.md#request-instructions).
 :::
 
 ## Articoli correlati {#related-articles}

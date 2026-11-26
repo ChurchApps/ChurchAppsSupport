@@ -1,43 +1,48 @@
 ---
 title: "Apresentando"
-description: "Exiba lições no projetor com o Presenter Mode do Lessons.church, compartilhe guias por função com voluntários e imprima materiais antes da aula."
+description: "Exiba os vídeos e slides de uma lição no projetor com o Modo Apresentador do Lessons.church, acompanhe pelo app B1, imprima roteiros coloridos por função e baixe os materiais."
 ---
 
 # Apresentando
 
 <div class="article-intro">
 
-Lessons.church fornece ferramentas para ajudar seus voluntários a ensinar cada lição com confiança. Se você está projetando conteúdo em uma tela, distribuindo guias impressos ou distribuindo folhas de atividade, tudo que você precisa é integrado direto na plataforma.
+O Lessons.church fornece ferramentas para ajudar seus voluntários a ensinar cada lição com confiança. Se você está projetando a mídia em uma tela, seguindo o roteiro em um celular, distribuindo guias impressos ou entregando folhas de atividade, tudo que você precisa já está integrado à plataforma.
 
 </div>
 
 ## Modo Apresentador
 
-Quando chega a hora de ensinar, você pode lançar **Modo Apresentador** direto de qualquer lição. Isso lhe dá uma visão de tela inteira, amigável à projeção, projetada para telas de sala de aula e projetores. Também se integra com software de apresentação FreeShow e [FreePlay](https://freeplay.church) para exibições automatizadas.
+Na hora de ensinar, clique em **Iniciar Lição** em qualquer lição. O Modo Apresentador reproduz os vídeos e slides da lição em tela cheia, um de cada vez, na ordem da lição. Você avança com as setas do teclado ou as setas na tela. Para uma TV de sala sem mãos, o aplicativo [FreePlay](https://freeplay.church) reproduz a lição agendada automaticamente.
 
-## Guias de Voluntário
+## Ensinando pelo app B1
 
-Cada lição inclui guias baseados em funções para que seus voluntários saibam exatamente o que dizer e fazer. Um recepcionista vê suas instruções, um líder de pequeno grupo vê as dele e assim por diante. Os guias podem ser visualizados em um telefone ou tablet durante a aula ou impressos com antecedência.
+Os voluntários abrem a aba **Lições** no app móvel B1 para ver a lição agendada da sala deles em um celular, com abas para cada seção, links para a semana anterior e a seguinte e as personalizações que a sua igreja tiver salvo.
 
-## Materiais Baixáveis
+## Guias do voluntário e impressão
 
-As lições vêm com recursos baixáveis como folhas de atividade, páginas para colorir, guias de líder e PDFs complementares. Esses materiais estão disponíveis nos níveis de programa, estudo e lição, para que você possa obter tudo que você precisa em um só lugar.
+Dentro de cada seção, as ações ficam na ordem das funções, para que um líder, um anfitrião ou um líder de grupo pequeno encontre as próprias falas. A ferramenta **Imprimir** oferece o formato **Colorido por função**, que agrupa as ações Falar, Fazer, Nota e Reproduzir com rótulos, um formato **Roteiro** simples e o layout padrão do **Lessons.church**.
 
-## Juntando Tudo
+## Materiais para download
 
-Um fluxo de trabalho típico de domingo de manhã pode parecer assim:
+As lições vêm com pacotes em zip para download, com folhas de atividade, páginas para colorir, guias do líder e arquivos de vídeo, listados em **Downloads** na barra lateral da lição.
 
-1. Baixe e imprima qualquer folha de atividade ou página para colorir no início da semana.
-2. Compartilhe os links de guia de voluntário com sua equipe para que possam revisar suas funções.
-3. Abra a lição em **Modo Apresentador** no computador ou TV da sala de aula.
-4. Percorra as seções da lição enquanto os voluntários acompanham com seus guias individuais.
+## Juntando tudo
+
+Uma manhã de domingo típica pode seguir este fluxo:
+
+1. Baixe o pacote e imprima as folhas de atividade ou as páginas para colorir no início da semana.
+2. Compartilhe o link da lição, ou a página de próximas lições da sala, com a equipe para que ela revise as funções.
+3. Abra a lição no computador ou na TV da sala e clique em **Iniciar Lição** quando o primeiro vídeo estiver na hora.
+4. Conduza a lição enquanto os voluntários acompanham pelo app B1 ou em um roteiro impresso.
 
 :::tip
-Preparar materiais e compartilhar links de guia alguns dias antes da aula dá ao seus voluntários tempo para revisar e chegar confiantes no domingo de manhã.
+Preparar os materiais e compartilhar os links alguns dias antes da aula dá aos seus voluntários tempo para revisar e chegar confiantes na manhã de domingo.
 :::
 
-## Próximos Passos
+## Próximos passos
 
-- [Modo Apresentador](./presenter-mode.md) -- Exiba lições em uma tela ou projetor
-- [Guias de Voluntário](./volunteer-guides.md) -- Instruções baseadas em função para sua equipe
-- [Downloads e Materiais](./downloads.md) -- Imprima e distribua recursos de lição
+- [Modo Apresentador](./presenter-mode.md) -- Exiba a mídia da lição em uma tela ou projetor
+- [Ensinando pelo app B1](./b1-teacher-view.md) -- Acompanhe a lição em um celular
+- [Guias do voluntário](./volunteer-guides.md) -- Instruções por função e formatos de impressão
+- [Downloads e materiais](./downloads.md) -- Imprima e distribua os recursos da lição

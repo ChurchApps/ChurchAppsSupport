@@ -68,8 +68,9 @@ To show a Stand Alone form inside a website you host outside B1, open the form, 
    - For **Multiple Choice** and **Checkbox**, add each option under **Choices**: enter a **Value** (what is saved) and **Text** (what people see), then click the add button. Click the remove icon to take an option off.
    - For **Payment**, choose the **Fund** the money goes to and the **Amount**. Tick **Let the respondent choose the amount** to make that amount a suggestion the person filling in the form can change; if they enter 0 the form is submitted without a payment.
 6. Check **Require an answer for this question** if the field is mandatory. (Payment questions don't have this option.)
-7. Click **Save**.
-8. Repeat to add more questions.
+7. Optionally set a **Condition** to show the question only after an earlier answer (see [Showing a Question Only When Needed](#conditional-questions)).
+8. Click **Save**.
+9. Repeat to add more questions.
 
 The **Questions** tab lists each question with its type and whether it is required. Click a question's title to edit it, or click **Delete** in the question's form and confirm to remove it. Use the **Move up** and **Move down** arrows on a row to change the order the questions appear in.
 
@@ -78,6 +79,22 @@ To add a question that is similar to one you already have, click the copy icon (
 :::warning
 The **Payment** field type requires Stripe to be configured. If you haven't set up online giving yet, see [Online Giving Setup](../donations/online-giving-setup.md) before adding payment fields. People who pay on a form without signing in must tick the **I'm not a robot** check before the card is accepted.
 :::
+
+### Showing a Question Only When Needed {#conditional-questions}
+
+A question can stay hidden until someone answers an earlier question, for example asking "How many guests?" only when "Are you bringing guests?" is answered **Yes**.
+
+1. Click the question's title to edit it. (The **Condition** box appears once the form has an earlier question it can depend on.)
+2. Under **Condition**, pick the earlier question it depends on. **Always show** removes the condition.
+3. Under **Answer**, choose which answer shows it:
+   - For **Yes/No**, pick **Yes** or **No**.
+   - For **Multiple Choice** and **Checkbox**, pick one of the choices. For a checkbox question, the question appears when that box is ticked, whatever else is ticked.
+   - **Any answer** shows the question as soon as the earlier question has any answer. This is the only option for text, number, date, email, and phone questions.
+4. Click **Save**. On the **Questions** tab the question shows a line such as "Shown if Are you bringing guests? is Yes".
+
+When someone fills in the form, a hidden question doesn't appear, isn't required, and isn't charged if it is a **Payment** question. If they change the earlier answer so a question hides again, its answer is left out of the submission.
+
+Conditions go one level deep. **Heading** and **Payment** questions, and questions that already have a condition, can't be picked as the question to depend on. A question that other questions depend on can't have a condition of its own ("Other questions depend on this one, so it can't have a condition of its own."). If you delete a question that others depend on, those questions go back to always showing.
 
 ### Adding Section Headings {#adding-section-headings}
 

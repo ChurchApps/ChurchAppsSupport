@@ -13,7 +13,7 @@ Membership 모듈은 교인, 교회, 그룹, 가구, 역할, 권한, 양식, 설
 
 **기본 경로:** `/membership`
 
-## 교인
+## 교인 {#people}
 
 기본 경로: `/membership/people`
 
@@ -249,6 +249,8 @@ Authorization: Bearer <token>
 | GET | `/sort/:id/down` | JWT | — | 질문을 정렬 순서에서 아래로 이동 |
 | POST | `/` | JWT | 양식 접근 | 질문 생성 또는 업데이트(정렬 순서 자동 배정) |
 | DELETE | `/:id?formId=` | JWT | 양식 접근 | 질문 삭제 |
+
+질문의 선택 사항인 `showIf`(`{ questionId, value }` 또는 `null`)는 질문을 조건부로 만듭니다. 양식은 `questionId` 질문에 답했을 때만 해당 질문을 표시하며, `value`가 설정되어 있으면 그 값으로 답했을 때만 표시합니다(Checkbox 트리거의 경우에는 `value`가 체크된 선택지 중 하나일 때). `@churchapps/apphelper`의 양식 렌더러(`QuestionVisibility`)는 조건이 충족되지 않은 질문을 숨기고, 필수 답변 및 결제 검사에서 제외하며, 제출 내용에서 해당 답변을 제거합니다. 삭제된 질문을 가리키는 조건은 무시됩니다.
 
 ## 답변
 

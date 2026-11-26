@@ -23,17 +23,19 @@ Hier ist ein Überblick über die wichtigsten Funktionen im Bereich Personen:
 
 4. **Neue Personen hinzufügen** -- Fügen Sie einzelne Personen schnell Ihrem Verzeichnis hinzu und tragen Sie Profilangaben, Kontaktdaten und Haushaltsverbindungen ein. Schritt-für-Schritt-Anleitung unter [Personen hinzufügen](./adding-people.md).
 
-5. **Personen gesammelt bearbeiten** -- Aktualisieren Sie mehrere Personen gleichzeitig, indem Sie Mitgliedschaftsstatus, Familienstand, Geschlecht, Verzeichnis-Abmeldung, Standort oder Gruppenmitgliedschaften ändern oder sie einem Workflow hinzufügen. Das spart Zeit, wenn Sie dieselbe Änderung bei vielen Personen vornehmen. Siehe [Personen gesammelt bearbeiten](./bulk-editing.md).
+5. **Personen gesammelt bearbeiten** -- Aktualisieren Sie mehrere Personen gleichzeitig, indem Sie Mitgliedschaftsstatus, Familienstand, Geschlecht, Verzeichnis-Abmeldung, Standort oder Gruppenmitgliedschaften ändern, sie einem Workflow hinzufügen oder alle Ausgewählten per E-Mail oder Textnachricht kontaktieren. Das spart Zeit, wenn Sie dieselbe Änderung bei vielen Personen vornehmen. Siehe [Personen gesammelt bearbeiten](./bulk-editing.md).
 
-6. **Ihr Verzeichnis drucken** -- Erstellen Sie ein formatiertes, druckbares Mitgliederverzeichnis, nach Haushalt gruppiert, mit Fotos und Kontaktdaten. Siehe [Verzeichnis drucken](./print-directory.md).
+6. **Ihr Verzeichnis drucken** -- Erstellen Sie ein formatiertes, druckbares Mitgliederverzeichnis, nach Haushalt gruppiert, mit Fotos und Kontaktdaten. Wählen Sie vor dem Drucken, welche Felder enthalten sein sollen. Siehe [Verzeichnis drucken](./print-directory.md).
 
 7. **Daten importieren und exportieren** -- Übernehmen Sie Mitgliederdaten aus einer CSV-Datei oder wechseln Sie von einem anderen System zur Gemeindeverwaltung wie Breeze. Außerdem können Sie Ihr Verzeichnis jederzeit als CSV exportieren. Siehe [Daten importieren](./importing-data.md) und [Daten exportieren](./exporting-data.md).
 
-8. **Profile verwalten** -- Sehen Sie sich detaillierte Profile jeder Person an und bearbeiten Sie sie, einschließlich Kontaktdaten, Haushaltsmitgliedern, [Gruppenmitgliedschaften](../groups/group-members.md), [Anwesenheitsverlauf](../attendance/tracking-attendance.md), [Spenden](../donations/recording-donations.md) und [eigenen Formularen](../forms/creating-forms.md). Name, Kontaktdaten und Haushalt der Person stehen links im Profil; daneben finden Sie Zusammenfassungen zu Anwesenheit, Spenden, Gruppen, Notizen und Formularen. Fahren Sie mit der Maus über eine Adresse oder eine Privat- oder Geschäftstelefonnummer, um sie mit einem Klick zu kopieren.
+8. **Profile verwalten** -- Sehen Sie sich detaillierte Profile jeder Person an und bearbeiten Sie sie, einschließlich Kontaktdaten, Haushaltsmitgliedern, [Gruppenmitgliedschaften](../groups/group-members.md), [Anwesenheitsverlauf](../attendance/tracking-attendance.md), [Spenden](../donations/recording-donations.md) und [eigenen Formularen](../forms/creating-forms.md). Name, Kontaktdaten und Haushalt der Person stehen links im Profil; daneben finden Sie Zusammenfassungen zu Anwesenheit, Spenden, Gruppen, Notizen, [Dokumenten](./adding-people.md#documents), [Zustellproblemen](./adding-people.md#delivery-problems) und Formularen. Fahren Sie mit der Maus über eine Adresse oder eine Privat- oder Geschäftstelefonnummer, um sie mit einem Klick zu kopieren.
 
-9. **Notizen nachholen** -- Lesen Sie die neuesten Notizen zu Personen, Gruppen, Veranstaltungen und Workflow-Karten in einer einzigen Liste. Siehe [Notizen](./notes.md).
+9. **Doppelte Datensätze bereinigen** -- Prüfen Sie Paare von Personen, die dieselbe Person sein könnten, und führen Sie sie zusammen. Siehe [Mögliche Dubletten](./searching-people.md#possible-duplicates).
 
-10. **Rollen und Berechtigungen vergeben** -- Steuern Sie, wer in Ihrem Team auf welche Bereiche von B1 Admin zugreifen darf, indem Sie Rollen zuweisen. Siehe [Rollen zuweisen](./roles-permissions.md).
+10. **Notizen nachholen** -- Lesen Sie die neuesten Notizen zu Personen, Gruppen, Veranstaltungen und Workflow-Karten in einer einzigen Liste. Siehe [Notizen](./notes.md).
+
+11. **Rollen und Berechtigungen vergeben** -- Steuern Sie, wer in Ihrem Team auf welche Bereiche von B1 Admin zugreifen darf, indem Sie Rollen zuweisen. Siehe [Rollen zuweisen](./roles-permissions.md).
 
 ## Erste Schritte {#getting-started}
 

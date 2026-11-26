@@ -287,10 +287,11 @@ Gestisce i provider di SMS, l'invio di messaggi di testo ai gruppi e il monitora
 | GET | `/inboundUrl` | JWT | `texting.send` o `settings.edit` | `{ url }` -- l'URL webhook di risposta (STOP) della chiesa da incollare nel provider |
 | POST | `/inbound/:churchId/:token` | Pubblico | — | Webhook dei messaggi in entrata del provider. `token` è un HMAC dell'ID della chiesa. Una risposta che è esattamente una parola di interruzione (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) imposta `optedOut` per ogni persona corrispondente e disattiva il suo `allowSms`. Restituisce `{ optedOut: <count> }`; le altre risposte restituiscono `{ optedOut: 0 }` |
 | GET | `/preview/:groupId` | JWT | — | Anteprima dei destinatari di un SMS per un gruppo (conteggi di idonei, disiscritti, senza telefono) |
+| POST | `/preview` | JWT | `texting.send` | Anteprima dei destinatari per un elenco di persone. Corpo: `{ personIds }`. Restituisce `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. Alimenta l'azione in blocco **SMS** della pagina Persone |
 | GET | `/sent` | JWT | — | Carica tutti i record degli SMS inviati dalla chiesa |
 | GET | `/sent/:id/details` | JWT | — | Carica un SMS inviato con i log di consegna per destinatario |
 | POST | `/providers` | JWT | — | Salva i provider di SMS (batch). Cifra le credenziali API |
-| POST | `/send` | JWT | — | Invia un SMS a tutti i membri idonei di un gruppo. Corpo: `{ groupId, message }`. I campi di unione (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) vengono risolti per ciascun destinatario |
+| POST | `/send` | JWT | `texting.send` | Invia un SMS a tutti i membri idonei di un gruppo, oppure a un elenco di persone. Corpo: `{ groupId, message }` oppure `{ personIds, message }`. Le persone senza cellulare o che si sono disiscritte vengono saltate. I campi di unione (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) vengono risolti per ciascun destinatario |
 | POST | `/sendPerson` | JWT | — | Invia un SMS a una singola persona. Corpo: `{ personId, phoneNumber, message }`. I campi di unione vengono risolti e viene registrato il testo risolto |
 | DELETE | `/providers/:id` | JWT | — | Elimina un provider di SMS |
 
@@ -327,11 +328,12 @@ Gestisce i modelli email riutilizzabili e l'invio di email basate su modelli ai 
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | — | Carica tutti i modelli email della chiesa |
 | GET | `/:id` | JWT | — | Carica un singolo modello email tramite ID |
-| GET | `/sendStatus` | JWT | `groupMembers.edit` o `tasks.admin` | Lo stato delle email di gruppo della chiesa: `{ approved, paused, remaining, requested }`. La finestra Invia email di B1Admin e l'azione **Invia email** del flusso di lavoro lo usano per avvisare quando le email non partiranno |
+| GET | `/sendStatus` | JWT | `groupMembers.edit` o `tasks.admin` | Lo stato delle email di gruppo della chiesa: `{ approved, paused, remaining, requested }`. La finestra Invia email di B1Admin e l'azione **Invia Email** del flusso di lavoro lo usano per avvisare quando le email non partiranno |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Chiede al supporto di approvare la chiesa per le email di gruppo (al massimo una volta a settimana per chiesa) |
 | GET | `/preview/:groupId` | JWT | — | Anteprima della consegna email per un gruppo (conteggio dei destinatari idonei, membri senza email) |
+| POST | `/preview` | JWT | `groupMembers.edit` | Anteprima della consegna email per un elenco di persone. Corpo: `{ personIds }`. Restituisce `{ totalMembers, eligibleCount, noEmailCount }`. Alimenta l'azione in blocco **Email** della pagina Persone |
 | POST | `/` | JWT | — | Crea o aggiorna modelli email (batch) |
-| POST | `/send` | JWT | — | Invia un'email basata su modello a tutti i membri di un gruppo. Corpo: `{ groupId, subject, htmlContent }` |
+| POST | `/send` | JWT | `groupMembers.edit` | Invia un'email basata su modello a tutti i membri di un gruppo oppure a un elenco di persone. Corpo: `{ groupId, subject, htmlContent, sendCopy? }` oppure `{ personIds, subject, htmlContent, sendCopy? }`. Con `sendCopy: true` e almeno un invio riuscito, anche il mittente riceve una copia (i campi di unione sono compilati con i dati del mittente e conteggiati nel limite giornaliero della chiesa); la risposta include poi `copySent` |
 | DELETE | `/:id` | JWT | — | Elimina un modello email |
 
 ### Esempio: inviare un'email a un gruppo {#example-send-email-to-group}

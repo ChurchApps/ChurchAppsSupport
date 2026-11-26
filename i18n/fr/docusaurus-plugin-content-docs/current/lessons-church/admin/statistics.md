@@ -1,6 +1,6 @@
 ---
 title: "Statistiques"
-description: "Consulter les nombres de téléchargements par étude, voir quelles églises utilisent vos ressources et les situer sur une carte, avec filtre par période."
+description: "Consulter les téléchargements uniques par étude, les églises connectées qui téléchargent et une carte des téléchargements pour une période donnée dans l'administration de Lessons.church."
 ---
 
 # Statistiques
@@ -21,44 +21,38 @@ La page de statistiques donne aux administrateurs un aperçu de la manière dont
 
 ## Accéder aux statistiques
 
-1. Naviguez vers l'espace **Admin**.
-2. Sélectionnez la page **Stats** ou **Statistics**.
-3. Choisissez le **programme** pour lequel vous souhaitez consulter les statistiques.
+1. Ouvrez **Admin** et cliquez sur le programme dans la colonne **Programmes**.
+2. Dans l'en-tête de la colonne du milieu, à côté de **Ajouter une étude**, cliquez sur l'icône **Voir les statistiques**.
+3. La page **Statistiques pour**, suivie du nom du programme, s'ouvre en affichant par défaut le mois en cours.
 
 ## Ce que vous pouvez voir
 
-La page de statistiques offre plusieurs vues de vos données de téléchargement :
+### Téléchargements uniques par étude
 
-### Téléchargements par étude
-
-Une répartition des téléchargements uniques pour chaque étude au sein du programme sélectionné. Cela vous montre quelles séries rencontrent le plus de succès et vous aide à décider où investir vos efforts de création de contenu.
-
-### Liste des églises
-
-Une liste des églises qui ont téléchargé des ressources de votre programme. Cela vous donne une idée de votre audience et de l'adoption de votre contenu.
+Un tableau de chaque étude du programme et de ses **Téléchargements uniques**. Les nombres sont uniques : une personne qui télécharge plusieurs fichiers d'une même leçon, qui télécharge plusieurs fois une leçon ou qui télécharge plusieurs leçons d'une série n'est comptée qu'une fois. Cela vous montre quelles séries rencontrent le plus de succès.
 
 ### Répartition géographique
 
-Une vue cartographique montrant où se trouvent les églises qui téléchargent votre contenu. Cela vous aide à comprendre la portée géographique de votre programme d'enseignement et à identifier les régions où votre contenu est populaire.
+Une **Carte des téléchargements** comporte un point pour chaque lieu d'où proviennent des téléchargements. Survolez un point pour voir la ville, l'État, le pays et le total des téléchargements en provenance de ce lieu. Faites glisser la carte et utilisez la molette pour vous déplacer et zoomer.
 
-### Filtrage par période
+### Liste des églises
 
-Vous pouvez filtrer toutes les statistiques par période pour vous concentrer sur un intervalle de temps spécifique. C'est utile pour observer les tendances au fil du temps ou mesurer l'impact d'une étude nouvellement publiée.
+Un tableau des églises qui ont téléchargé des ressources de ce programme, avec leur ville et leur État. La connexion n'est pas requise pour télécharger ; de nombreux téléchargements sont donc anonymes, et cette liste n'affiche que les églises dont les utilisateurs étaient connectés au moment du téléchargement.
 
-1. Définissez la **date de début** et la **date de fin** à l'aide des sélecteurs de dates.
-2. Les statistiques se mettront à jour pour refléter uniquement l'activité au sein de cette période.
+### Filtre de dates
+
+Les trois vues couvrent la période indiquée dans la zone **Filtre de dates**, qui commence au premier jour et se termine au dernier jour du mois en cours.
+
+1. Modifiez la **Date de début** et la **Date de fin**.
+2. Cliquez sur **Mettre à jour les résultats**. Le tableau, la carte et la liste des églises sont actualisés pour la nouvelle période.
 
 ## Utiliser efficacement les statistiques
 
 Voici quelques façons d'exploiter vos données de téléchargement :
 
 - **Identifier le contenu populaire** -- Concentrez vos efforts sur la création de davantage de matériel dans le style et sur les thèmes qui obtiennent le plus de téléchargements.
-- **Suivre les nouvelles publications** -- Après avoir publié une nouvelle étude, filtrez par date pour voir à quelle vitesse elle est adoptée.
+- **Suivre les nouvelles publications** -- Après la publication d'une nouvelle étude, définissez la période sur sa semaine de sortie pour voir à quelle vitesse elle est adoptée.
 - **Comprendre votre audience** -- Utilisez la liste des églises et la carte pour voir qui utilise votre contenu et envisagez de prendre contact avec ces communautés.
-
-:::info
-Les statistiques sont basées sur les téléchargements uniques. Si la même église télécharge une ressource plusieurs fois, elle n'est comptée qu'une seule fois.
-:::
 
 ## Articles connexes
 

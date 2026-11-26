@@ -7,7 +7,7 @@ description: "Sett opp B1 Church Checkin-kioskappen på iPad eller Android-nettb
 
 <div class="article-intro">
 
-B1 Church Checkin er en selvbetjent kioskapp for iPad og Android-nettbrett. Den lar kirkemedlemmer slå opp familien sin, tilordne barn til grupper eller klasser, og skrive ut navnelapper og utleveringsslipper for foreldre -- alt uten at en frivillig må sitte ved disken.
+B1 Church Checkin er en selvbetjent kioskapp for iPad og Android-nettbrett. Den lar kirkemedlemmer slå opp familien sin, tilordne barn til grupper eller klasser, og skrive ut navnelapper og utleveringsslipper for foreldre -- alt uten at en frivillig må sitte ved disken. Bytter du et nettbrett til bemannet stasjonsmodus, håndterer det også utsjekking, verifisering av henting, opprop, og utskrift av etiketter på nytt.
 
 </div>
 
@@ -17,28 +17,48 @@ B1 Church Checkin er en selvbetjent kioskapp for iPad og Android-nettbrett. Den 
 
 ## Slik fungerer det
 
-Plasser et iPad- eller Android-nettbrett i lobbyen eller velkomstområdet. Medlemmer går bort, søker etter husstanden sin med telefonnummer eller etternavn, går gjennom familien, velger hvilke grupper hver person skal delta i, og trykker **Sjekk inn**. Appen skriver automatisk ut navnelapper og utleveringsslipper, og tilbakestiller seg deretter for neste familie.
+Plasser et iPad- eller Android-nettbrett i lobbyen eller velkomstområdet. Medlemmer går bort, søker etter husstanden sin med telefonnummer eller etternavn, går gjennom familien, velger hvilke grupper hver person skal delta i, og trykker **Check In**. Appen skriver automatisk ut navnelapper og utleveringsslipper, og tilbakestiller seg deretter for neste familie.
 
 ## Viktige funksjoner
 
-- **Selvbetjent oppslag av medlemmer** -- Søk med telefonnummer eller etternavn for raskt å finne husstanden din.
-- **Gjennomgang av husstand** -- Se alle familiemedlemmer med bilder og nåværende gruppetilordninger med et blikk.
-- **Gruppetilordning** -- Tilordne hvert familiemedlem til riktig klasse eller gruppe for den valgte gudstjenestetiden.
-- **Innsjekking av gjester** -- Legg til en gjest i husstanden din på stedet med fornavn og etternavn.
+- **Selvbetjent oppslag av medlemmer** -- Søk med telefonnummer eller etternavn for raskt å finne husstanden din; resultatene vises mens du skriver.
+- **Skanning av innsjekking fra telefon** -- Familier som har sjekket inn på telefonen sin, holder opp QR-koden sin, og kiosken skriver ut etikettene deres. En stasjon kan settes til å starte på skanneren.
+- **Innsjekkingskunngjøring** -- Vis familier en melding fra menigheten før de velger hvem de sjekker inn.
+- **Gjennomgang av husstand** -- Se alle familiemedlemmer med bilder, allergimerknader og nåværende gruppetilordninger med et blikk.
+- **Gruppetilordning** -- Tilordne hvert familiemedlem til riktig klasse eller gruppe for den valgte gudstjenestetiden, med veiledning for alder og klassetrinn og advarsler om stengte rom.
+- **Innsjekking av gjester** -- Legg til en gjest i husstanden din på stedet med fornavn og etternavn og en valgfri e-postadresse.
 - **QR-gjesteregistrering** -- Vis en QR-kode som besøkende kan skanne for å [registrere seg selv](../b1-church/checkin/guest-registration.md) på egen telefon før innsjekking, eller la dem trykke **Registrer her** for å fylle ut det samme skjemaet på kiosken.
-- **Utskrift av etiketter** -- Skriv ut navnelapper for barn og utleveringsslipper for foreldre med unike sikkerhetskoder.
-- **Støtte for nettverksskrivere** -- Finn og konfigurer nettverksskrivere direkte fra appen.
-- **Automatisk innlogging** -- Etter første innlogging husker appen påloggingsopplysningene dine og går rett til gudstjenesteskjermen ved senere oppstarter.
+- **Utskrift av etiketter** -- Skriv ut navnelapper for barn og utleveringsslipper for foreldre med unike sikkerhetskoder, med standardoppsettet eller etiketter laget i B1 Admin.
+- **Sikkerhetsgrenser for rom** -- Kapasitet, forholdstall for frivillige og innsjekkingsvinduer satt i B1 Admin håndheves når innsjekkingen skjer.
+- **Oppmøtemilepæler** -- Konfetti feirer en persons 5., 10., 15. ... uke på rad.
+- **Utsjekking og barnesikkerhet** -- Bemannede stasjoner verifiserer sikkerhetskoden eller finner en familie etter navn, viser betrodde og ikke-autoriserte hentepersoner, pager foreldre med tekstmelding, skriver ut etiketter på nytt, og kan sende en nødkringkasting.
+- **Støtte for nettverksskrivere** -- Finn Brother QL- og Zebra-etikettskrivere på Wi-Fi-et ditt direkte fra appen, eller legg inn en IP-adresse, og kjør deretter en testutskrift.
+- **Kiosk-PIN** -- Beskytt de skjulte Admin-innstillingene med en PIN på 4-6 siffer.
+- **Automatisk innlogging** -- Etter første innlogging husker appen påloggingen din og går rett til gudstjenesteskjermen ved senere oppstarter.
 - **Støtte for flere kirker** -- Hvis kontoen din er koblet til mer enn én kirke, kan du velge hvilken du vil sjekke inn til.
-- **Kirkens profil** -- Appen viser kirkens logo i toppteksten når en kirke er valgt.
+- **Kirkens profil og skjermsparer** -- Appen viser kirkens logo og appfarger, et valgfritt bakgrunnsbilde, og en lysbildeserie som skjermsparer når kiosken er inaktiv.
+- **Tolv språk** -- Kiosken følger språkinnstillingen på nettbrettet.
 
 ## Dokumentasjonsseksjoner
 
-- **[Komme i gang](./getting-started/index.md)** -- Installere appen, logge inn og sette opp skriveren.
-- **[Innsjekkingsflyt](./check-in/index.md)** -- Hele innsjekkingsflyten fra valg av gudstjeneste til utskrift av etiketter.
+- **[Komme i gang](./getting-started/index.md)** -- Installere appen, logge inn, sette opp skriveren, administratorinnstillinger, skjerminnstillinger og feilsøking.
+  - [Logge inn](./getting-started/logging-in.md)
+  - [Oppsett av skriver](./getting-started/printer-setup.md)
+  - [Administratorinnstillinger og kiosk-PIN](./getting-started/admin-settings.md)
+  - [Kioskskjerm, skjermsparer og språk](./getting-started/kiosk-display.md)
+  - [Feilsøking og frakoblet atferd](./getting-started/troubleshooting.md)
+- **[Innsjekkingsflyt](./check-in/index.md)** -- Hele innsjekkingsflyten fra valg av gudstjeneste til utskrift av etiketter og utsjekking.
+  - [Velge en gudstjeneste](./check-in/selecting-service.md)
+  - [Slå opp medlemmer](./check-in/looking-up-members.md)
+  - [Skanne en innsjekkingskode fra telefon](./check-in/scanning-codes.md)
+  - [Gå gjennom husstanden din](./check-in/household-review.md)
+  - [Tilordne grupper](./check-in/group-assignment.md)
+  - [Legge til gjester](./check-in/adding-guests.md)
+  - [Fullføre innsjekking](./check-in/completing-checkin.md)
+  - [Sjekke ut og barnesikkerhet](./check-in/checking-out.md)
 
 :::tip
-B1 Church Checkin fungerer best på et 10-tommers nettbrett (iPad eller Android) montert i liggende retning der familier lett kan nå det. Last ned appen fra [Apple App Store](https://apps.apple.com/us/app/b1-church-check-in/id6775081998), [Google Play Store](https://play.google.com/store/apps/details?id=church.b1.checkin) eller [Amazon App Store](https://www.amazon.com/Live-Church-Solutions-B1-Check-In/dp/B0FW5HKRB5/).
+B1 Church Checkin fungerer best på et 10-tommers nettbrett (iPad eller Android) montert oppreist der familier lett kan nå det; appen kjører i portrettretning. Last ned appen fra [Apple App Store](https://apps.apple.com/us/app/b1-church-check-in/id6775081998), [Google Play Store](https://play.google.com/store/apps/details?id=church.b1.checkin) eller [Amazon App Store](https://www.amazon.com/Live-Church-Solutions-B1-Check-In/dp/B0FW5HKRB5/).
 :::
 
 :::info

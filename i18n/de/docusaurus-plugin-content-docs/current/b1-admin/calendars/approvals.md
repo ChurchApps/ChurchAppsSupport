@@ -25,7 +25,7 @@ Auf der Seite Genehmigungen prüfen Administratoren ausstehende Buchungsanfragen
 
 ## Buchungsanfragen {#booking-requests}
 
-Wenn jemand einen Raum oder eine Ressource bucht, die eine **Genehmigungsgruppe** hat, und die Person nicht Mitglied dieser Gruppe ist, erscheint die Anfrage im Bereich **Raum- & Ressourcenanfragen**. (Buchungen durch Mitglieder der Genehmigungsgruppe werden automatisch genehmigt.) Mitglieder der Genehmigungsgruppe erhalten außerdem eine E-Mail mit neuen ausstehenden Anfragen und einem Link zu dieser Seite. Jede Zeile zeigt:
+Wenn jemand einen Raum oder eine Ressource bucht, die eine **Genehmigungsgruppe** hat, und die Person nicht Mitglied dieser Gruppe ist, erscheint die Anfrage im Bereich **Raum- & Ressourcenanfragen**. (Buchungen durch Mitglieder der Genehmigungsgruppe werden automatisch genehmigt.) Mitglieder der Genehmigungsgruppe erhalten außerdem eine Übersichts-E-Mail mit den neuen ausstehenden Anfragen ihrer Gruppe und einem Link zu dieser Seite. Übersichten werden etwa alle halbe Stunde verschickt, sodass eine E-Mail mehrere Anfragen umfassen kann. Jede Zeile zeigt:
 
 - Den Namen und das Datum/die Uhrzeit des Ereignisses
 - Den angefragten Raum oder die Ressource (mit der Menge bei Ressourcen mit mehreren Einheiten)
@@ -38,21 +38,42 @@ Wenn sich eine Anfrage mit einer anderen Buchung oder Sperrung für denselben Ra
 
 ### Genehmigen oder ablehnen {#approving-or-rejecting}
 
-Fahren Sie mit der Maus über eine Buchungsanfrage und klicken Sie auf **Genehmigen** oder **Ablehnen** (beim Ablehnen werden Sie zuerst um eine Bestätigung gebeten). Die anfragende Person wird über die Entscheidung informiert. Genehmigte Buchungen sind für dieses Ereignis für den Raum oder die Ressource gesperrt; abgelehnte Buchungen geben den Zeitraum für andere frei.
+Fahren Sie mit der Maus über eine Buchungsanfrage und klicken Sie auf **Genehmigen** oder **Ablehnen**. Die anfragende Person wird über die Entscheidung informiert (siehe [Ablehnung mit Begründung](#rejecting-with-a-reason)), und eine Meldung „Buchung genehmigt.“ bzw. „Buchung abgelehnt.“ bestätigt sie. Genehmigte Buchungen sind für dieses Ereignis für den Raum oder die Ressource gesperrt; abgelehnte Buchungen geben den Zeitraum für andere frei.
 
 Wenn Sie auf **Genehmigen** klicken, öffnet sich ein Dialog **Buchung genehmigen**, mit dem Sie das Ereignis im selben Schritt auch veröffentlichen können:
 
 1. Aktivieren Sie **Im öffentlichen Kalender veröffentlichen**, um das Ereignis im Kalender seiner Gruppe öffentlich zu machen. Lassen Sie das Kästchen leer, um die Buchung zu genehmigen, ohne die Sichtbarkeit des Ereignisses zu ändern.
-2. Sobald **Im öffentlichen Kalender veröffentlichen** aktiviert ist, können Sie optional unter **Auch zum Kalender hinzufügen** einen kuratierten Kalender wählen, um das Ereignis zusätzlich zu einem Ihrer [kuratierten Kalender](./curated-calendar.md) hinzuzufügen. Belassen Sie die Auswahl auf **Keine**, um dies zu überspringen. (Diese Option erscheint nur, wenn Sie die Berechtigung **content.edit** haben.)
+2. Sobald **Im öffentlichen Kalender veröffentlichen** aktiviert ist, können Sie optional unter **Auch zum Kalender hinzufügen** einen kuratierten Kalender wählen, um das Ereignis zusätzlich zu einem Ihrer [kuratierten Kalender](./curated-calendar.md) hinzuzufügen. Belassen Sie die Auswahl auf **Keine**, um dies zu überspringen. (Dieses Kästchen erscheint nur, wenn Sie die Berechtigung **Inhalte bearbeiten** haben; **Kalenderkonflikte & Genehmigungen klären** allein kann veröffentlichen, aber nicht zu einem kuratierten Kalender hinzufügen.)
 3. Klicken Sie auf **Genehmigen**.
+
+## Ablehnung mit Begründung {#rejecting-with-a-reason}
+
+Ein Klick auf **Ablehnen** bei einer Buchungs- oder Ereignisanfrage öffnet den Dialog **Anfrage ablehnen**. Er fragt „Möchten Sie diese Anfrage wirklich ablehnen?“ und bietet ein Feld **Begründung (optional)** (bis zu 500 Zeichen).
+
+1. Geben Sie eine Begründung ein, wenn die anfragende Person wissen soll, warum, zum Beispiel „Der Saal wird in dieser Woche neu verlegt; versuchen Sie es mit der Kapelle.“ Lassen Sie das Feld leer, um nur die Entscheidung zu senden.
+2. Klicken Sie auf **Ablehnen**.
+
+Die anfragende Person erhält eine Benachrichtigung in der B1-App. Ohne Begründung lautet sie zum Beispiel *Ihre Anfrage für Gemeindesaal für „Jugendübernachtung“ wurde abgelehnt.*; mit Begründung folgt der von Ihnen eingegebene Text nach der Entscheidung, getrennt durch einen Doppelpunkt. Genehmigungen senden dieselbe Benachrichtigung mit *genehmigt*. Die Benachrichtigung verlinkt auf die Seite **Meine Anfragen** der Person.
 
 ## Ausstehende Ereignisse {#pending-events}
 
-Ereignisse, die Mitglieder beantragen (etwa über **Meine Anfragen** in der B1-App), erscheinen im Bereich **Ereignisanfragen** mit Datum, **Beschreibung** und **Angefragt von**. Klicken Sie auf **Genehmigen**, um ein Ereignis im Kalender zu veröffentlichen, oder auf **Ablehnen**, um die einreichende Person darüber zu informieren, dass Änderungen nötig sind. Klicken Sie auf **Bearbeiten**, um die Angaben der Anfrage vor Ihrer Entscheidung zu korrigieren, oder auf **Löschen**, um sie zu entfernen.
+Ereignisse, die Mitglieder beantragen (etwa über **Veranstaltung anfragen** in der B1-App), erscheinen im Bereich **Ereignisanfragen** mit Datum, **Beschreibung** und **Angefragt von**. Klicken Sie auf **Genehmigen**, um das Ereignis zu veröffentlichen: Seine **Sichtbarkeit** wird auf **Öffentlich** gesetzt, damit es im Kalender seiner Gruppe erscheint. Klicken Sie auf **Ablehnen**, um es abzulehnen; das Ereignis bleibt erhalten, wird aber auf **Privat** gesetzt, und die Person wird informiert, mit Ihrer Begründung, falls Sie eine angeben (siehe [Ablehnung mit Begründung](#rejecting-with-a-reason)). Klicken Sie auf **Bearbeiten**, um die Angaben der Anfrage vor Ihrer Entscheidung zu korrigieren, oder auf **Löschen**, um sie vollständig zu entfernen (nach Bestätigung).
+
+Anfragen von Mitgliedern gehören zu keiner Gruppe, daher zeigt der Editor **(keine Gruppe)** unter **Gruppe**. Sie können Ihre Änderungen ohne Auswahl einer Gruppe speichern oder eine wählen, falls das Ereignis zu einem Dienst gehört. Mitglieder können für Ereignisse außerhalb des Kirchengebäudes außerdem einen optionalen **Ort** angeben, der im Feld **Ort** des Editors erscheint.
 
 :::tip
 Richten Sie unter [Räume & Ressourcen](./rooms-resources.md) für einen Raum eine Genehmigungsgruppe ein, damit dieser Raum eine Genehmigung erfordert. Gruppen mit Zugriff können den Raum dann beim Erstellen von Ereignissen anfragen, und diese Anfragen landen auf dieser Seite.
 :::
+
+## Anfragetext selbst schreiben {#request-instructions}
+
+Oben auf der Seite **Veranstaltung anfragen** in der B1-App steht standardmäßig „Mitarbeitende genehmigen jeden Raum und jeden Gegenstand.“ Sie können diese Zeile durch Ihre eigenen Buchungsrichtlinien, Vorlaufzeiten oder Bedingungen ersetzen.
+
+1. Öffnen Sie im [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) den Bereich **Mobil** und klicken Sie auf **Mitgliederportal** (die Seite **Portaleinstellungen**). Sie benötigen die Berechtigung **Kircheneinstellungen bearbeiten**.
+2. Geben Sie unter **Seite für Veranstaltungsanfragen** Ihren Text in **Hinweise zur Veranstaltungsanfrage** ein (bis zu 1.000 Zeichen). Zeilenumbrüche bleiben erhalten.
+3. Klicken Sie unten auf der Seite auf **Speichern**.
+
+Mitglieder sehen Ihren Text beim nächsten Öffnen oben auf der Seite. Leeren Sie das Feld und speichern Sie, um zur Standardzeile zurückzukehren. Siehe [Veranstaltungen & Räume anfragen](../../b1-church/events/requesting-events.md), was Mitglieder sehen.
 
 ## Die Person einer Anfrage ändern {#changing-who-a-request-is-for}
 
@@ -73,3 +94,4 @@ Klicken Sie auf einen Namen unter **Angefragt von**, um den Datensatz dieser Per
 
 - [Räume, Ressourcen & Terminplanung](./rooms-resources.md) — buchbare Räume und Ressourcen konfigurieren
 - [Kalender erstellen](./creating-calendars.md) — Kalender und Ereignisse verwalten
+- [Veranstaltungen & Räume anfragen](../../b1-church/events/requesting-events.md) — wie Mitglieder Anfragen einreichen

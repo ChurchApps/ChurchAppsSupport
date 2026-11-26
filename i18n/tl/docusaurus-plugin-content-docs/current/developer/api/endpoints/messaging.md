@@ -287,10 +287,11 @@ Pinamamahalaan ang mga SMS texting provider, group text messaging, at pagsubayba
 | GET | `/inboundUrl` | JWT | `texting.send` o `settings.edit` | `{ url }` -- ang inbound (STOP) webhook URL ng simbahan na ipe-paste sa provider |
 | POST | `/inbound/:churchId/:token` | Public | — | Inbound-message webhook ng provider. Ang `token` ay HMAC ng church id. Ang reply na eksaktong stop word (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) ay minamarkahang `optedOut` ang bawat tugmang tao at pinapatay ang kanilang `allowSms`. Nagbabalik ng `{ optedOut: <count> }`; ibang reply ay nagbabalik ng `{ optedOut: 0 }` |
 | GET | `/preview/:groupId` | JWT | — | I-preview ang mga tatanggap ng group text (bilang ng eligible, opted-out, at walang phone) |
+| POST | `/preview` | JWT | `texting.send` | I-preview ang mga tatanggap para sa listahan ng tao. Body: `{ personIds }`. Nagbabalik ng `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. Sinusuportahan ang bulk na aksyong **Text** sa pahinang People |
 | GET | `/sent` | JWT | — | I-load ang lahat ng naipadalang text message record ng simbahan |
 | GET | `/sent/:id/details` | JWT | — | I-load ang naipadalang text kasama ang delivery log bawat tatanggap |
 | POST | `/providers` | JWT | — | I-save ang mga texting provider (batch). Nag-e-encrypt ng API credential |
-| POST | `/send` | JWT | — | Magpadala ng SMS sa lahat ng eligible na miyembro ng grupo. Body: `{ groupId, message }`. Ang mga merge field (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) ay nireresolba bawat tatanggap |
+| POST | `/send` | JWT | `texting.send` | Magpadala ng SMS sa lahat ng eligible na miyembro ng grupo, o sa isang listahan ng tao. Body: `{ groupId, message }` o `{ personIds, message }`. Nilalaktawan ang mga walang mobile phone o nag-opt out. Ang mga merge field (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) ay nireresolba bawat tatanggap |
 | POST | `/sendPerson` | JWT | — | Magpadala ng SMS sa iisang tao. Body: `{ personId, phoneNumber, message }`. Nireresolba ang mga merge field, at ang nireresolbang teksto ang naitatala |
 | DELETE | `/providers/:id` | JWT | — | Burahin ang isang texting provider |
 
@@ -327,11 +328,12 @@ Pinamamahalaan ang mga magagamit-muling email template at pagpapadala ng templat
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | — | I-load ang lahat ng email template ng simbahan |
 | GET | `/:id` | JWT | — | I-load ang isang email template ayon sa ID |
-| GET | `/sendStatus` | JWT | `groupMembers.edit` o `tasks.admin` | Ang status ng group email ng simbahan: `{ approved, paused, remaining, requested }`. Ginagamit ng dialog na Send Email ng B1Admin at ng aksyong workflow na **Send email** para magbabala kapag hindi makakalabas ang email |
+| GET | `/sendStatus` | JWT | `groupMembers.edit` o `tasks.admin` | Ang status ng group email ng simbahan: `{ approved, paused, remaining, requested }`. Ginagamit ng dialog na Send Email ng B1Admin at ng aksyong workflow na **Send Email** para magbabala kapag hindi makakalabas ang email |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Humiling sa support na aprubahan ang simbahan para sa group email (hanggang isang beses lamang bawat simbahan kada linggo) |
 | GET | `/preview/:groupId` | JWT | — | I-preview ang paghahatid ng email sa isang grupo (bilang ng eligible na tatanggap, mga miyembrong walang email) |
+| POST | `/preview` | JWT | `groupMembers.edit` | I-preview ang paghahatid ng email sa isang listahan ng tao. Body: `{ personIds }`. Nagbabalik ng `{ totalMembers, eligibleCount, noEmailCount }`. Sinusuportahan ang bulk na aksyong **Email** sa pahinang People |
 | POST | `/` | JWT | — | Gumawa o mag-update ng mga email template (batch) |
-| POST | `/send` | JWT | — | Magpadala ng templated na email sa lahat ng miyembro ng grupo. Body: `{ groupId, subject, htmlContent }` |
+| POST | `/send` | JWT | `groupMembers.edit` | Magpadala ng templated na email sa lahat ng miyembro ng grupo o sa isang listahan ng tao. Body: `{ groupId, subject, htmlContent }` o `{ personIds, subject, htmlContent }`, kasama ang opsyonal na `sendCopy?`. Kapag `sendCopy: true` at may hindi bababa sa isang matagumpay na pagpapadala, makakatanggap din ang nagpadala ng kopya (pinupunan ang mga merge field ng detalye ng nagpadala, at binibilang sa pang-araw-araw na limitasyon ng simbahan); kasama na sa response ang `copySent` |
 | DELETE | `/:id` | JWT | — | Burahin ang isang email template |
 
 ### Halimbawa: Pagpapadala ng Email sa Grupo {#example-send-email-to-group}

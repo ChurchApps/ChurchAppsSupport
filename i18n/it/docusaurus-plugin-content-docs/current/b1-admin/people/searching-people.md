@@ -68,10 +68,11 @@ Non tutte le informazioni devono essere visibili contemporaneamente. Puoi scegli
    - **Indirizzo**, **Città**, **Provincia/Stato** e **CAP**
    - **Email principale** e **Telefono principale** (il cellulare, oppure il numero di casa o di lavoro quando non c'è un cellulare)
    - **Data di nascita**, **Compleanno (senza anno)** ed **Età**
-   - **Genere**, **Stato di membership**, **Sede**, **Stato civile** e **Anniversario**
+   - **Genere**, **Classe**, **Scuola**, **Stato di membership**, **Numero donatore**, **Sede**, **Stato civile** e **Anniversario**
    - **Note per il cartellino**
    - **Data di inserimento** -- quando è stata creata la scheda della persona
    - **Opzione di eliminazione** -- aggiunge un'icona di eliminazione a ogni riga (disponibile solo se puoi modificare le persone)
+   **Numero donatore** è disattivato per impostazione predefinita. Attivalo se la tua chiesa numera i suoi donatori, e clicca sulla sua intestazione per ordinare per quella colonna.
 3. La tabella si aggiorna subito in base alle tue selezioni. Clicca su **Fine** (oppure **Chiudi**) per chiudere la finestra **Seleziona colonne**. B1 ricorda le colonne scelte su quel dispositivo.
 
 ### Mostrare i campi personalizzati come colonne {#showing-custom-fields-as-columns}
@@ -95,13 +96,44 @@ Per query più avanzate, come trovare tutti quelli che non sono venuti negli ult
 
 ## Ricerca avanzata {#advanced-search}
 
-La Ricerca avanzata ti permette di creare filtri precisi combinando condizioni. Aprila cliccando su **Avanzata** sotto la casella di ricerca nella pagina Persone, poi espandi una categoria e seleziona i campi su cui vuoi filtrare (puoi cliccare sul nome del campo oppure sulla sua casella), scegliendo per ciascuno un operatore e un valore. Le categorie includono **Nomi**, **Dati demografici**, **Dati di contatto**, **Membership e gruppi** (stato di membership, sede, data di inserimento e appartenenza ai gruppi), **Attività** (donazioni e presenze) e **Campi personalizzati**.
+La Ricerca avanzata ti permette di creare filtri precisi combinando condizioni. Aprila cliccando su **Avanzata** sotto la casella di ricerca nella pagina Persone, poi espandi una categoria e seleziona i campi su cui vuoi filtrare (puoi cliccare sul nome del campo oppure sulla sua casella), scegliendo per ciascuno un operatore e un valore. Le categorie includono **Nomi**, **Dati demografici** (inclusi **Classe** e **Scuola**), **Dati di contatto**, **Membership e gruppi** (stato di membership, sede, data di inserimento, appartenenza ai gruppi e categoria del gruppo), **Attività** (donazioni e presenze) e **Campi personalizzati**.
 
 Non c'è un pulsante di ricerca: i risultati si aggiornano automaticamente circa mezzo secondo dopo aver cambiato un filtro, e le persone devono corrispondere a ogni filtro selezionato. I filtri attivi compaiono come etichette sopra le categorie: clicca sulla **x** di un'etichetta per rimuovere quel filtro, oppure su **Cancella tutto** per rimuoverli tutti. Clicca di nuovo su **Avanzata** per nascondere il pannello.
 
+**Stato di membership** ti permette di sceglierne più d'uno contemporaneamente. Scegli **è uno qualsiasi di** per trovare le persone con uno qualsiasi degli stati selezionati (ad esempio, Membri e Frequentanti regolari insieme), oppure **non è nessuno di** per trovare tutti tranne quegli stati (ad esempio, tutti quelli che non sono Visitatori). **Classe** funziona allo stesso modo, con **è uno qualsiasi di** / **non è nessuno di** e un elenco di classi; **Scuola** è un filtro di testo.
+
+**Categoria del gruppo** (sotto **Membership e gruppi**, subito dopo **Membro del gruppo**) trova tutti quelli che fanno parte di un gruppo di una categoria. Scegli una categoria, ad esempio Homegroups, con **è membro di**, oppure usa **non è membro di** per trovare le persone che non sono in nessuno di quei gruppi. Compare solo se puoi vedere i membri dei gruppi e i gruppi della tua chiesa hanno delle categorie. I team di ministero non compaiono come categorie.
+
+**Mese di nascita** e **Mese dell'anniversario** includono un'opzione **Questo mese**. Una [lista salvata](./lists.md) che la usa segue sempre il calendario, quindi una lista "Compleanni di questo mese" mostra i compleanni di dicembre a dicembre senza bisogno di modifiche.
+
 Per trovare le persone nuove, apri **Membership e gruppi** e seleziona **Data di inserimento**. Parte con **negli ultimi N giorni** e 30 già inserito, così puoi trovare con un clic tutti quelli aggiunti nell'ultimo mese; cambia il numero di giorni oppure passa a *uguale a / dopo / prima di* per scegliere una data. Anche **Data di nascita** e **Anniversario** offrono **negli ultimi N giorni**. La data di inserimento viene registrata solo per le persone create da fine ottobre 2026: le persone aggiunte in precedenza non hanno una data, quindi questo filtro non le trova.
 
+### Trovare le persone che non hanno donato {#finding-people-who-have-not-donated}
+
+Sotto **Attività**, seleziona **Donazioni dei membri** e fai clic su **Configura**. Nella casella **Tipo**, scegli:
+
+- **ha donato (in generale)** oppure **ha donato a** (scegli un **Fondo**) per trovare i donatori, oppure
+- **non ha donato (in generale)** oppure **non ha donato a** (scegli un **Fondo**) per trovare le persone senza donazioni nell'intervallo.
+
+Imposta le date **Da** e **A** e fai clic su **Salva**. L'etichetta del filtro riporta *Non donato: ...* per le scelte "non ha". Puoi salvarlo come [Lista](./lists.md) dinamica, ad esempio "Frequentanti regolari che non hanno donato quest'anno". **Donazioni dei membri** compare solo per lo staff che può vedere le donazioni.
+
 La categoria **Campi personalizzati** elenca i [Campi personalizzati](../settings/custom-fields.md) della tua chiesa, cioè i campi che definisci nelle Impostazioni per tenere traccia di informazioni tue (come la data di scadenza di una verifica dei precedenti). Gli operatori proposti corrispondono al tipo di ciascun campo: i campi di testo supportano *contiene / uguale a / inizia con / finisce con*, i campi numerici supportano gli operatori di confronto, i campi data supportano *uguale a / dopo / prima di*, e i campi Sì/No e a scelta multipla ti permettono di scegliere un valore. Ogni campo su cui puoi filtrare qui può essere salvato come [Lista](./lists.md) dinamica.
+
+## Possibili duplicati {#possible-duplicates}
+
+Lo staff che può modificare le persone vede un pulsante **Possibili duplicati** nella riga delle liste salvate, accanto a **Tutti**. Fai clic per vedere le coppie di schede che potrebbero riferirsi alla stessa persona. B1 segnala due persone come possibili duplicati quando hanno lo stesso nome e la stessa email o lo stesso telefono, oppure stesso nome, cognome e data di nascita. (Un telefono di casa o un'email condivisi non bastano da soli, quindi coniugi e figli non vengono segnalati.)
+
+Ogni coppia mostra nome, email, telefono, data di nascita e la data di **Inserimento** di entrambe le persone, oltre a ciò in cui corrispondono (ad esempio, *Stessa email, telefono*). Fai clic su un nome per aprire la scheda di quella persona.
+
+1. Fai clic su **Unisci** accanto a una coppia.
+2. La finestra di unione si apre con come record da conservare quello inserito per primo (se una delle due schede è la tua, viene conservata la tua).
+3. Risolvi eventuali campi in cui le due schede differiscono, poi fai clic su **Conferma**.
+
+L'unione sposta tutto ciò che c'è nell'altra scheda su quella che conservi. L'elenco si ricarica al termine dell'unione. Se non vengono trovate coppie, la pagina indica "Nessun possibile duplicato trovato". Fai clic su **Tutti** per tornare all'anagrafe.
+
+:::tip
+Dopo una grande [importazione](./importing-data.md), controlla i **Possibili duplicati** per individuare le persone entrate due volte. Per impedire nuovi duplicati mentre vengono aggiunti, vedi [Avvisi di duplicato](./adding-people.md#duplicate-warnings).
+:::
 
 ## Salvare le ricerche come liste {#saving-searches-as-lists}
 

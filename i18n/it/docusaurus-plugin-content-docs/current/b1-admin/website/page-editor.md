@@ -29,7 +29,18 @@ L'editor di pagina di B1 è un costruttore visuale con trascinamento che ti perm
 1. In B1 Admin, apri il [menu di salto](../introduction.md#getting-around-with-the-jump-menu) (la barra di ricerca in alto a sinistra), espandi **Sito web** e fai clic su **Pagine**.
 2. Trova la pagina che vuoi modificare nella tabella Pagine e fai clic su **Modifica contenuto**.
 
-L'editor si apre a schermo intero con un'anteprima in tempo reale della pagina. La barra degli strumenti in alto contiene **Esci**, lo stato di pubblicazione della pagina, **Annulla** e **Ripeti**, lo stato di salvataggio, **Pubblica**, i pulsanti di anteprima desktop e mobile, **Aggiungi contenuto**, il controllo di accessibilità e un menu **Altro** (⋮). Fai clic su **Aggiungi contenuto** per aprire il pannello **Aggiungi elementi** a sinistra; fai clic su una sezione o un elemento per aprirne le impostazioni a destra.
+L'editor si apre a schermo intero con un'anteprima in tempo reale della pagina. La barra degli strumenti in alto contiene, da sinistra a destra:
+
+- **Esci** -- Chiude l'editor e apre la [schermata di anteprima](./managing-pages.md#the-page-preview-screen) della pagina (oppure l'elenco dei Blocchi quando stai modificando un blocco).
+- L'etichetta **Pagina** o **Blocco** con il suo nome e, per le pagine, un'etichetta di stato: **Online al salvataggio**, **Pubblicata** oppure **Modifiche non pubblicate** (vedi [Salvare e pubblicare](#saving-and-publishing)).
+- **Annulla** e **Ripeti**, poi lo stato di salvataggio: **Salvataggio in corso…**, **Tutte le modifiche salvate** con da quanto tempo, oppure **Impossibile salvare**.
+- **Pubblica** (solo per le pagine), i pulsanti di anteprima **Desktop** e **Mobile**, e **Aggiungi contenuto**.
+- L'icona **Verifica accessibilità**, che mostra un numero quando la pagina ha dei problemi (vedi [Controllo di accessibilità](./accessibility-checker.md)).
+- Il menu **Altro** (⋮) con **Visualizza cronologia**, **Scarta modifiche non pubblicate** e **Disattiva la pubblicazione** (entrambe solo su una pagina pubblicata), **Modifica piè di pagina del sito** (apre il tuo [blocco del piè di pagina](./blocks.md#your-site-footer-is-a-block)) e **Aiuto**.
+
+Fai clic su **Aggiungi contenuto** per aprire il pannello **Aggiungi elementi** a sinistra; fai clic su una sezione o un elemento per aprirne le impostazioni a destra.
+
+**Aiuto** apre **Nozioni base dell'editor di pagina**, una breve scheda con suggerimenti per aggiungere, modificare e riordinare i contenuti, per annullare e consultare la cronologia e per le scorciatoie da tastiera, oltre a un collegamento **Documentazione completa** a questo sito.
 
 L'editor richiede uno schermo largo almeno circa 880 pixel. Da telefono vedrai un messaggio che ti invita ad aprire la pagina su un tablet o un computer.
 
@@ -46,22 +57,29 @@ Ogni pagina è costruita su due livelli:
 
 ### Aggiungere una sezione {#adding-a-section}
 
-1. Fai clic su **Aggiungi contenuto** e trascina **Sezione** nella pagina. Puoi anche passare il mouse tra due sezioni e fare clic sul pulsante **+** (**Aggiungi sezione**) che compare.
+1. Su una pagina vuota, fai clic su **Aggiungi la tua prima sezione** nel riquadro **Questa pagina è vuota**. Altrimenti fai clic su **Aggiungi contenuto** e trascina **Sezione** nella pagina, oppure passa il mouse tra due sezioni e fai clic sul pulsante **+** (**Aggiungi sezione**) che compare sulla linea tra di esse.
 2. Nella finestra **Scegli un layout di sezione**, scegli come iniziare:
-   - **Da un modello** — sfoglia i modelli di sezione per categoria (Hero, Chi siamo, Servizi, Persone, Multimedia, Donazioni e Invito all'azione) e fai clic su uno per inserirlo come sezione già stilizzata e precompilata. Puoi personalizzare tutto dopo averla aggiunta.
-   - **Sezione vuota** — una sezione vuota da costruire da zero. Per dividerla in colonne, aggiungi al suo interno un elemento **Riga**.
+   - **Da un modello** -- Fai clic su una scheda modello per inserirla come sezione già stilizzata e precompilata. Usa i chip in alto (**Tutti**, **Hero**, **Chi siamo**, **Servizi**, **Persone**, **Multimedia**, **Donazioni**, **Invito all'azione**) per filtrare per categoria. I modelli sono:
+     - **Hero** -- **Hero centrato**, **Hero diviso**, **Hero sfumato**
+     - **Chi siamo** -- **Benvenuto**, **Chi siamo**, **La nostra storia**, **Testimonianza**
+     - **Servizi** -- **Orari dei culti**, **Dove trovarci**
+     - **Persone** -- **Conosci il team**, **Ministeri**, **Sfoglia i gruppi**, **Elenco gruppi**, **Domande frequenti**
+     - **Multimedia** -- **Ultime prediche**, **Guarda online**
+     - **Donazioni** -- **Banner delle donazioni**, **Modi per donare**
+     - **Invito all'azione** -- **Invito all'azione**, **Connettiti**, **Galleria fotografica**, **Banner con versetto**
+   - **Sezione vuota** -- Una sezione vuota da costruire da zero. Per dividerla in colonne, aggiungi al suo interno un elemento **Riga**.
 3. La nuova sezione compare nell'anteprima. Fai clic su di essa per selezionarla e configurarne lo sfondo, i colori e le altre opzioni di stile.
 
-Passando il mouse su una sezione compare la sua barra degli strumenti: maniglia di trascinamento, **Impostazioni sezione**, **Sposta sezione su**, **Sposta sezione giù**, **Duplica sezione**, **Prova un altro layout** ed **Elimina sezione**.
+Passando il mouse su una sezione compare la sua barra degli strumenti nell'angolo in alto a destra: una maniglia di trascinamento (**Trascina per riordinare**), **Impostazioni sezione**, **Sposta sezione su**, **Sposta sezione giù**, **Duplica sezione**, **Prova un altro layout** ed **Elimina sezione**. Fare doppio clic su una parte vuota di una sezione apre anche le sue impostazioni.
 
 ### Cambiare il layout di una sezione {#switching-a-sections-layout}
 
-Hai già costruito una sezione ma vuoi una struttura diversa? Fai clic su **Prova un altro layout** nella barra degli strumenti della sezione per sostituirne la disposizione con un'altra dalla galleria, mantenendo al loro posto i contenuti e gli elementi esistenti.
+Hai già costruito una sezione ma vuoi una struttura diversa? Fai clic su **Prova un altro layout** nella barra degli strumenti della sezione. La finestra **Cambia layout della sezione** mostra la stessa galleria di modelli; scegline uno e i titoli, i testi, i pulsanti e le foto esistenti vengono riversati nella nuova disposizione. Come avvisa la finestra, *il contenuto in eccedenza che non entra nel nuovo layout viene eliminato. Usa annulla per ripristinarlo.* Il pulsante viene proposto solo per le sezioni che hanno contenuti da trasferire, e non per le sezioni di un [blocco riutilizzabile](./blocks.md).
 
 ### Aggiungere elementi a una sezione {#adding-elements-to-a-section}
 
 1. Fai clic su **Aggiungi contenuto** per aprire il pannello **Aggiungi elementi**. Usa **Cerca elementi** oppure le schede (**Tutti**, **Comuni**, **Multimedia**, **Chiesa**, **Avanzati** e **Blocchi** dopo che hai creato dei [blocchi riutilizzabili](./blocks.md)) per trovare un elemento.
-2. Trascina l'elemento in una sezione nell'anteprima, oppure seleziona un elemento della pagina e poi fai clic su una scheda per aggiungere il nuovo elemento subito dopo di esso. Gli elementi disponibili sono:
+2. Trascina l'elemento in una sezione nell'anteprima (compare un bersaglio **Rilascia qui per aggiungere l'elemento** dove può andare), oppure seleziona un elemento della pagina e poi fai clic su una scheda per aggiungere il nuovo elemento subito dopo di esso. Passa il mouse su una scheda per leggerne la descrizione in una riga. Gli elementi disponibili sono (vedi il [Riferimento degli elementi](./element-reference.md) per ogni impostazione di ciascuno):
    - **Riga** -- Divide una sezione in colonne affiancate
    - **Riquadro** -- Raggruppa gli elementi in un contenitore con stile
    - **Carosello** -- Scorre una serie di diapositive a larghezza piena
@@ -91,7 +109,7 @@ Hai già costruito una sezione ma vuoi una struttura diversa? Fai clic su **Prov
    - **Testo con foto** -- Testo e immagine affiancati
    - **Logo** -- Il logo della chiesa, ripreso da [Aspetto](./appearance.md)
    - **Diretta** -- Il lettore della tua trasmissione in diretta, incorporato direttamente nella pagina
-   - **Podcast** -- Un elenco di episodi ricavato da un URL di feed RSS di un podcast esterno che fornisci, con impostazioni per decidere quanti episodi mostrare e se visualizzare date e descrizioni. Ogni episodio sul sito online ha un lettore audio e un collegamento **Scarica** che salva il file audio dell'episodio con il titolo dell'episodio. Serve a presentare sul tuo sito un feed podcast qualsiasi; per pubblicare le tue prediche come podcast, vedi invece [Gestire le prediche](../sermons/managing-sermons.md#your-podcast-feed)
+   - **Podcast** -- Un elenco di episodi ricavato da un URL di feed RSS di un podcast esterno che fornisci, con impostazioni per decidere quanti episodi mostrare e se visualizzare date e descrizioni. Ogni episodio sul sito online ha un lettore audio, un collegamento **Scarica** che salva il file audio dell'episodio con il titolo dell'episodio, e un pulsante **Condividi** che invia la pagina dell'episodio (oppure il suo file audio quando il feed non ha un link alla pagina), copiando il collegamento dove il dispositivo non può condividere. Serve a presentare sul tuo sito un feed podcast qualsiasi; per pubblicare le tue prediche come podcast, vedi invece [Gestire le prediche](../sermons/managing-sermons.md#your-podcast-feed)
    - **Donazione** -- Un modulo completo per le donazioni incorporato nella pagina
    - **Collegamento donazioni** -- Un pulsante che apre la tua pagina delle donazioni
    - **HTML** -- Il tuo HTML grezzo, per usi avanzati come l'incorporamento di un widget di terze parti (vedi [Usare l'elemento HTML](#using-the-html-element))
@@ -115,7 +133,7 @@ L'elemento **Calendario** mostra gli eventi di uno dei tuoi calendari:
 2. In **Seleziona calendario**, scegli il gruppo o il calendario.
 3. In **Visualizzazione**, scegli come mostrarlo:
    - **Calendario mensile** -- Una griglia mensile che i visitatori possono sfogliare. Ogni evento è colorato in base al gruppo a cui appartiene, quindi gli eventi di un gruppo hanno lo stesso colore in ogni calendario. B1 sceglie i colori automaticamente; non c'è nulla da configurare.
-   - **Prossimi eventi** -- Una griglia di riquadri per i prossimi 12 eventi, con un evento ricorrente mostrato una sola volta alla sua data successiva. Ogni riquadro mostra la foto dell'evento (oppure il suo titolo sullo sfondo scuro del tema quando non c'è una foto), un distintivo con la data, il giorno e l'orario, e la prima riga della descrizione. Un pulsante **Iscriviti** sopra i riquadri permette ai visitatori di copiare il collegamento ICS del calendario oppure di scaricarlo. Per questa visualizzazione compare l'impostazione **Layout**: **Griglia** (predefinito) oppure **A scorrimento (automatico)**, che dispone i riquadri su un'unica riga che scorre da sola (vedi [Layout a scorrimento](#scrolling-layouts)). Per un **Calendario curato**, attiva l'impostazione **Distintivo gruppo** per mostrare il nome del gruppo di ciascun evento nell'angolo in alto a destra del suo riquadro, con il colore del calendario di quel gruppo. Gli eventi di gruppi archiviati o riservati non ricevono un distintivo.
+   - **Prossimi eventi** -- Una griglia di riquadri per i prossimi eventi (12 per impostazione predefinita; cambiali con l'impostazione **Numero di eventi**), con un evento ricorrente mostrato una sola volta alla sua data successiva. Ogni riquadro mostra la foto dell'evento (oppure il suo titolo sullo sfondo scuro del tema quando non c'è una foto), un distintivo con la data, il giorno e l'orario, e la prima riga della descrizione. Un pulsante **Iscriviti** sopra i riquadri permette ai visitatori di copiare il collegamento ICS del calendario oppure di scaricarlo. Per questa visualizzazione compare l'impostazione **Layout**: **Griglia** (predefinito) oppure **A scorrimento (automatico)**, che dispone i riquadri su un'unica riga che scorre da sola (vedi [Layout a scorrimento](#scrolling-layouts)). Per un **Calendario curato**, attiva l'impostazione **Distintivo gruppo** per mostrare il nome del gruppo di ciascun evento nell'angolo in alto a destra del suo riquadro, con il colore del calendario di quel gruppo. Gli eventi di gruppi archiviati o riservati non ricevono un distintivo.
 4. Per mostrare solo alcuni eventi, digita un tag in **Solo eventi con tag** -- ad esempio, `youth`. Compaiono solo gli eventi i cui **Tag** includono quella parola. Lascia vuoto per mostrare tutti gli eventi. I tag si impostano su ogni evento; vedi [Aggiungere e modificare eventi](../calendars/creating-calendars.md#adding-and-editing-events).
 
 In entrambe le visualizzazioni, facendo clic su un evento si apre la sua pagina dedicata sul tuo sito. La pagina dell'evento mostra la foto, il titolo, la data e l'orario e la descrizione dell'evento, oltre a un riquadro con **Quando** (incluso lo schema di ripetizione per un evento ricorrente) e **Dove** (le sale prenotate per l'evento). Ha anche il pulsante **Iscriviti a questo evento** quando le iscrizioni sono attive, e un collegamento **Aggiungi al mio calendario** che scarica l'evento come file di calendario. La pagina è predisposta perché i motori di ricerca possano mostrare data e dettagli dell'evento nei loro risultati. Anche le pagine degli eventi dei calendari curati mostrati nelle tue pagine (per gli eventi dei prossimi sei mesi) vengono elencate nella mappa del sito, così i motori di ricerca possono trovarle.
@@ -130,31 +148,48 @@ Il layout **A scorrimento (automatico)** di **Sfoglia gruppi**, **Elenco gruppi*
 
 Sui dispositivi impostati per ridurre le animazioni, la riga resta ferma e i visitatori la scorrono da soli con uno swipe o con la rotella. Se tutti i riquadri stanno nella riga, questa non si muove e non compaiono puntini.
 
-### Riordinare i contenuti {#reordering-content}
+### Selezionare e disporre gli elementi {#selecting-and-arranging-elements}
 
-Trascina sezioni o elementi usando l'icona a maniglia (sei puntini) sul lato sinistro di ogni elemento per riordinarli. Puoi trascinare gli elementi all'interno di una sezione oppure spostarli tra sezioni diverse.
+Fai clic su un elemento per selezionarlo. Un sottile contorno ne segna la selezione, compare una piccola barra degli strumenti sopra di esso con **Duplica**, **Sposta su**, **Sposta giù** ed **Elimina**, e le impostazioni dell'elemento si aprono nel pannello a destra. L'intestazione del pannello mostra un percorso di navigazione di dove si trova l'elemento -- ad esempio **Sezione > Riga > Colonna > Immagine** -- e puoi fare clic su una qualsiasi sua parte per saltare a quella sezione, riga o colonna (il pannello chiama una colonna selezionata **Contenitore di layout**). Premi **Esc** per deselezionare.
+
+Mentre un elemento è selezionato, puoi anche trascinare le piccole maniglie sui suoi bordi per cambiarne direttamente la spaziatura nella pagina: le maniglie blu impostano il margine (lo spazio esterno all'elemento) e quelle arancioni il padding (lo spazio interno). Un suggerimento mostra il valore mentre trascini.
+
+Per riordinare, trascina sezioni o elementi usando l'icona a maniglia (sei puntini) per spostarli. Puoi trascinare gli elementi all'interno di una sezione oppure spostarli tra sezioni diverse; mentre trascini, in cima e in fondo a una pagina lunga compaiono i bersagli **Scorri su** e **Scorri giù**, così puoi raggiungere il resto della pagina. Eliminare un elemento o una sezione chiede conferma (**Eliminare l'elemento?** / **Eliminare la sezione?**); in entrambi i casi puoi annullare subito dopo con **Annulla**.
+
+### Scorciatoie da tastiera {#keyboard-shortcuts}
+
+- **Ctrl+Z** / **Cmd+Z** -- Annulla; **Ctrl+Maiusc+Z** (oppure **Ctrl+Y**) / **Cmd+Maiusc+Z** -- Ripeti
+- **Canc** o **Backspace** -- elimina l'elemento selezionato (previa conferma)
+- **Ctrl+D** / **Cmd+D** -- duplica l'elemento selezionato
+- **Alt+Su** / **Alt+Giù** -- sposta l'elemento selezionato su o giù
+- **Esc** -- deseleziona e chiude il pannello delle impostazioni
+
+Le scorciatoie vengono ignorate mentre scrivi in una casella di testo, quindi non interferiscono con la modifica dei contenuti.
 
 ## Formattare la pagina {#styling-your-page}
 
 ### Stili delle sezioni {#section-styles}
 
-Fai clic su una sezione qualsiasi per aprire il suo pannello di stile. Puoi impostare:
+Fai clic su una sezione (oppure sul suo pulsante **Impostazioni sezione**) per aprire il pannello **Modifica sezione**. Puoi impostare:
 
-- **Colori** -- Nella scheda **Suggeriti**, fai clic su una delle combinazioni di colori della tua tavolozza. Nella scheda **Personalizzati**, imposta il **Tipo di sfondo** (**Colore**, **Immagine** oppure **Video YouTube**) e i colori di titolo, testo e collegamenti. Con uno sfondo immagine, fai clic sull'immagine per impostare il suo punto focale (la parte che resta visibile quando l'immagine viene ritagliata), e usa **Colore di sovrapposizione** e **Opacità dello sfondo** per tingere l'immagine così il testo resta leggibile.
+- **ID** -- Un nome di ancora facoltativo per la sezione, come `staff`. I visitatori possono così saltarvi direttamente con un collegamento come `/about#staff`, e un collegamento di navigazione può puntarvi allo stesso modo.
+- **Colori attuali** -- Un campione mostra i colori attuali di sfondo e testo della sezione. Nella scheda **Suggeriti** fai clic su una delle combinazioni create dalla tua [tavolozza](./appearance.md#color-palette); vengono proposti solo gli abbinamenti con un contrasto sufficiente, e per il collegamento viene scelto automaticamente un colore coordinato. Nella scheda **Personalizzati** imposta il **Tipo di sfondo** -- **Colore** (un selettore di colore, una riga di grigi, i campioni della tua tavolozza o un valore digitato in **Sfondo**), **Immagine** (**Seleziona foto** dalla tua galleria) oppure **Video Youtube** (inserisci l'**ID Youtube**) -- e scegli **Colore titolo**, **Colore testo** e **Colore collegamento** dai campioni della tua tavolozza. Con uno sfondo immagine, fai clic sull'immagine per impostarne il **Punto focale** (la parte che resta visibile quando l'immagine viene ritagliata), e usa **Opacità sfondo** (da 0 a 1) e **Colore di sovrapposizione** per tingere l'immagine così il testo resta leggibile.
 - **Visibilità** -- **Nascondi su desktop** oppure **Nascondi su mobile**
-- **Stili** -- Aggiungi singole impostazioni di stile, come il padding superiore e inferiore, per tutti i dispositivi, solo desktop o solo mobile
-- **Animazioni** -- Un effetto e una velocità per quando la sezione scorre nella vista
-- **Separatori di forma** -- Forme decorative (onda, onde, obliquo, curva, picchi e triangolo) sul bordo superiore o inferiore della sezione, con opzioni di colore, altezza e rotazione
+- **Stili** -- Sostituzioni per la sezione di bordo, colore, carattere, altezza, altezza di riga, margine, padding e larghezza, per **Tutti**, **Solo desktop** oppure **Solo mobile** (vedi [Stili per una singola sezione o elemento](#styles-for-one-section-or-element))
+- **Animazioni** -- Un **Animazione alla comparsa** e una **Velocità alla comparsa** per quando la sezione scorre nella vista (le stesse scelte degli elementi; vedi il [gruppo Animazione](./element-reference.md#animation-group))
+- **Separatori di forma** -- Un **Separatore superiore** e un **Separatore inferiore**. Scegli una **Forma** (**Nessuna**, **Onda**, **Onde**, **Obliquo**, **Curva**, **Triangolo** oppure **Picchi**), poi il suo **Colore**, l'**Altezza** in pixel (predefinita 60) e **Capovolgi orizzontalmente** per specchiarlo.
 
-Le impostazioni della sezione hanno anche **Duplica** e **Converti in blocco**, che copia la sezione in un nuovo [blocco riutilizzabile](./blocks.md).
+Fai clic su **Salva** per applicare le modifiche, oppure su **Annulla** per scartarle. L'intestazione del pannello ha anche **Duplica** (crea una copia della sezione sotto di essa) e **Converti in**, che copia la sezione in un nuovo [blocco di sezione riutilizzabile](./blocks.md) dopo che gli hai dato un nome. **Elimina** rimuove la sezione e tutto ciò che contiene.
 
-### Stili degli elementi {#element-styles}
+Una sezione che è un [blocco di sezione](./blocks.md) inserito mostra solo un elenco **Blocco** per scegliere quale blocco visualizzare; modifica il contenuto del blocco da **Sito web > Blocchi**.
 
-Fai clic su un elemento qualsiasi per aprire il suo pannello di stile. Le opzioni comuni includono dimensione del carattere, colore, allineamento, margine e padding. Per le immagini, puoi impostare il testo alternativo e le destinazioni dei collegamenti.
+### Impostazioni degli elementi {#element-settings}
+
+Fai clic su un elemento qualsiasi per aprire il suo pannello **Modifica elemento**. La maggior parte degli elementi ha tre gruppi -- **Contenuto** (i campi propri dell'elemento), **Stile** (sostituzioni di spaziatura, dimensione, bordo, colore e carattere) e **Animazione** -- oltre agli interruttori **Nascondi su desktop** e **Nascondi su mobile** in alto. Fai clic su **Salva** per mantenere le modifiche. I campi **Contenuto** di ogni elemento sono elencati nel [Riferimento degli elementi](./element-reference.md).
 
 ### Stili per una singola sezione o elemento {#styles-for-one-section-or-element}
 
-Per un controllo più fine, apri il pannello **Stili** nelle impostazioni di una sezione o di un elemento e fai clic su **Aggiungi uno stile** sotto **Tutti**, **Solo desktop** oppure **Solo mobile**. Ogni stile si applica solo a quella sezione o a quell'elemento, quindi non influisce sul resto della pagina.
+Per un controllo più fine, apri il pannello **Stili** nelle impostazioni di una sezione oppure il gruppo **Stile** nelle impostazioni di un elemento e fai clic su **Aggiungi uno stile** sotto **Tutti**, **Solo desktop** oppure **Solo mobile**. Scegli una **Proprietà** (come **Padding superiore**, **Dimensione carattere**, **Colore di sfondo** o **Ombra del testo**), inserisci un valore e fai clic su **Aggiorna**; fai clic su uno stile esistente per modificarlo oppure su **Elimina** per rimuoverlo. Ogni stile si applica solo a quella sezione o a quell'elemento, quindi non influisce sul resto della pagina. L'elenco completo delle proprietà è nel [Riferimento degli elementi](./element-reference.md#style-group).
 
 :::tip
 Se hai bisogno di applicare stili a tutto il sito — come un carattere personalizzato o un colore globale — usa le impostazioni di [Aspetto](./appearance.md) invece del CSS personalizzato sulle singole pagine.
@@ -173,7 +208,7 @@ Per vedere la pagina online esattamente come la vedranno i visitatori, torna all
 
 ## Verificare l'accessibilità {#checking-accessibility}
 
-Fai clic sull'icona **Verifica accessibilità** nella barra degli strumenti (mostra un numero quando vengono trovati problemi) per eseguire un controllo rapido dei problemi più comuni — immagini senza testo alternativo, contrasto dei colori insufficiente o titoli in ordine errato. Ogni problema rimanda direttamente all'elemento che richiede attenzione, così puoi correggerlo sul posto.
+Fai clic sull'icona **Verifica accessibilità** nella barra degli strumenti (mostra un numero quando vengono trovati problemi) per aprire il pannello **Accessibilità**, che elenca il testo alternativo mancante, il contrasto dei colori insufficiente, i titoli fuori ordine e i collegamenti senza testo, raggruppati per sezione, con un pulsante **Mostra nella pagina** per ciascuno. Vedi il [Controllo di accessibilità](./accessibility-checker.md) per ogni regola e come correggerla.
 
 ## Annullare le modifiche {#undoing-changes}
 
@@ -190,7 +225,7 @@ Le modifiche fatte dopo il punto ripristinato restano nella cronologia, così pu
 
 ## Salvare e pubblicare {#saving-and-publishing}
 
-Le modifiche vengono salvate automaticamente mentre lavori. Un indicatore di stato nella barra degli strumenti mostra se le tue modifiche sono state salvate.
+Spostare, duplicare ed eliminare sezioni ed elementi, trascinare le maniglie di spaziatura e aggiungere contenuti vengono salvati non appena li esegui; le modifiche fatte in un pannello delle impostazioni vengono salvate quando fai clic sul suo pulsante **Salva**. L'indicatore di stato nella barra degli strumenti mostra **Salvataggio in corso…** mentre un salvataggio è in corso, **Tutte le modifiche salvate** (con da quanto tempo) quando tutto è stato memorizzato, oppure **Impossibile salvare** se un salvataggio non è riuscito -- in quel caso controlla la connessione e ripeti la modifica.
 
 ### Stato di bozza e di pubblicazione {#draft-and-published-state}
 
@@ -212,6 +247,9 @@ Usa il flusso bozza/pubblicazione quando vuoi preparare una pagina — ad esempi
 
 ## Articoli correlati {#related-articles}
 
+- [Riferimento degli elementi](./element-reference.md) -- Ogni elemento e ciascuna delle sue impostazioni
+- [Controllo di accessibilità](./accessibility-checker.md) -- Cosa controlla l'editor e come correggere ogni problema
+- [Blocchi riutilizzabili](./blocks.md) -- Crea il contenuto una volta e inseriscilo in molte pagine
 - [Gestire le pagine](./managing-pages.md) -- Crea pagine, imposta gli URL e gestisci la navigazione del sito
 - [Aspetto](./appearance.md) -- Imposta colori, caratteri e identità visiva dell'intero sito
 - [File](./files.md) -- Carica immagini e documenti da usare nell'editor

@@ -48,8 +48,10 @@ Depois do pareamento, o FreePlay carrega o plano atual desse tipo de plano. Ele 
 Quando todos os arquivos de mídia tiverem sido baixados, o botão **Iniciar Plano** aparece. Pressione **Selecionar** no controle remoto para iniciar a reprodução.
 
 :::tip
-O plano é atualizado automaticamente a cada hora. Se alguém atualizar o plano durante o dia, o FreePlay recebe as alterações por conta própria.
+O plano é atualizado automaticamente a cada hora enquanto esta tela estiver aberta, e novamente cada vez que o FreePlay for iniciado. Se alguém atualizar o plano durante o dia, o FreePlay recebe as alterações por conta própria. Veja [Reproduzindo o plano de hoje](./playing-todays-plan.md) para o restante desta tela.
 :::
+
+Se a TV não conseguir acessar a internet, o FreePlay mostra **Offline: o acesso à internet está indisponível no momento** em vez disso. Quando o plano foi baixado antes, um botão **Iniciar** permite reproduzi-lo mesmo assim.
 
 ## Se o pareamento falhar
 
@@ -62,5 +64,6 @@ Os códigos de pareamento expiram após 15 minutos. O FreePlay mostra um novo c�
 ## Artigos relacionados
 
 - **[Visão geral do Modo de plano](./index.md)** - Como o Modo de plano difere do Modo programado
+- **[Reproduzindo o plano de hoje](./playing-todays-plan.md)** - Inicie o plano, mantenha-o atualizado e desligue o Modo de plano
 - **[Parear uma tela](../scheduled-mode/pairing-a-screen.md)** - Pareie a mesma TV com um calendário no FreePlay Admin
 - **[Reproduzindo conteúdo](../content-providers/playing-content.md)** - Controles do player para a reprodução de planos

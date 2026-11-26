@@ -28,7 +28,7 @@ Sie konfigurieren Erinnerungen im Bereich **Erinnerungen** des Ereignisses. Klap
 - Bei einem **bestehenden Ereignis** verwenden Sie den Bereich **Erinnerungen** an einem dieser Orte und klicken Sie auf die Schaltfläche **Speichern** im Bereich: im Dialog, der sich öffnet, wenn Sie im Kalender auf das Ereignis klicken, im Editor **Ereignis bearbeiten** oder auf der Anmeldeseite des Ereignisses (**Kalender > Anmeldungen**, dann das Ereignis).
 
 1. Aktivieren Sie **Erinnerungen aktivieren**.
-2. Wählen Sie unter **Wann (bis zu 3)**, wann gesendet werden soll: **7 Tage vorher**, **3 Tage vorher**, **1 Tag vorher** und **Am Tag**. Sobald drei ausgewählt sind, sind die übrigen deaktiviert, bis Sie eine abwählen.
+2. Wählen Sie unter **Wann (bis zu 3)**, wann gesendet werden soll: **7 Tage vorher**, **3 Tage vorher**, **1 Tag vorher** und **Am Tag**. **1 Tag vorher** ist bereits ausgewählt. Sobald drei ausgewählt sind, sind die übrigen deaktiviert, und der Bereich zeigt „Maximal 3 Zeitpunkte ausgewählt“, bis Sie eine abwählen. **Speichern** ist deaktiviert, solange kein Zeitpunkt ausgewählt ist.
 3. Legen Sie die **Uhrzeit** fest, zu der die Erinnerung versendet werden soll (Standard ist **9:00 Uhr**, in der [Zeitzone](../settings/church-settings.md#time-zone) Ihrer Kirche).
 4. Wählen Sie unter **Wer** aus, wer erinnert werden soll (siehe unten [Wer erhält eine Erinnerung](#who-gets-reminded)).
 5. Fügen Sie optional eine **Nachricht (optional)** hinzu. Lassen Sie das Feld leer, um den Standardtext zu verwenden, oder schreiben Sie Ihren eigenen – Sie können `{{eventTitle}}` verwenden; dieser Platzhalter wird durch den Namen des Ereignisses ersetzt.
@@ -37,7 +37,11 @@ Sie konfigurieren Erinnerungen im Bereich **Erinnerungen** des Ereignisses. Klap
 
 Um Erinnerungen für ein Ereignis zu beenden, deaktivieren Sie **Erinnerungen aktivieren** und speichern Sie.
 
-Bei einem bereits gespeicherten Ereignis zeigt eine **Live-Vorschau** beim Ändern ungefähr an, wie viele Personen erinnert werden, wie viele Teilnehmende nicht erreicht werden können und wann die nächsten Versandtermine liegen – so können Sie prüfen, ob die Erinnerung richtig aussieht, bevor Sie speichern. Ein brandneues Ereignis hat keine Vorschau, bis es gespeichert wurde.
+Bei einem bereits gespeicherten Ereignis zeigt eine **Live-Vorschau** beim Ändern ungefähr an, wie viele Personen erinnert werden (*~24 Personen werden erinnert*), wie viele Teilnehmende nicht erreicht werden können (*2 nicht verknüpfte Teilnehmende*) und wann die nächsten Versandtermine liegen (*Nächste: 3. März, 9:00 Uhr, 9. März, 9:00 Uhr*) – so können Sie prüfen, ob die Erinnerung richtig aussieht, bevor Sie speichern. Ein brandneues Ereignis hat keine Vorschau, bis es gespeichert wurde.
+
+### Erinnerung sofort senden {#send-now}
+
+Neben **Speichern** bei einem gespeicherten Ereignis befindet sich die Schaltfläche **Jetzt senden**. Sie versendet die Erinnerung sofort an alle, die die Einstellung **Wer** umfasst, über die von Ihnen gewählten Kanäle – praktisch bei einer kurzfristigen Änderung oder einer Erinnerung, die Sie vergessen haben einzuplanen. **Jetzt senden** ist nur verfügbar, wenn die Erinnerung mit aktivierten **Erinnerungen aktivieren** gespeichert wurde; speichern Sie Ihre Änderungen zuerst, damit Nachricht und Empfänger aktuell sind. Danach zeigt eine Zeile das Ergebnis, zum Beispiel *An 24 Personen gesendet*, oder bei aktiviertem Kanal **Text** *An 24 Personen gesendet · 20 per Text, 4 übersprungen*, gefolgt von dem Grund, warum Textnachrichten übersprungen wurden. Das sofortige Senden ändert die geplanten Erinnerungen nicht, die weiterhin zu den festgelegten Zeiten versendet werden.
 
 ## Wer erhält eine Erinnerung {#who-gets-reminded}
 
@@ -60,7 +64,7 @@ Gäste, die nur mit Namen eingetragen wurden (ohne verknüpften Personendatensat
 - Wiederkehrende Ereignisse werden automatisch behandelt: Jeder kommende Termin erhält eine eigene Erinnerung.
 
 :::tip
-Erinnerungen werden **zuerst per Push, mit E-Mail als Rückfall** versendet. Hat ein Mitglied Push-Benachrichtigungen aktiviert, erhält es eine Push-Benachrichtigung; andernfalls erhält es stattdessen eine E-Mail. Mitglieder wählen in ihren [Benachrichtigungseinstellungen](../../b1-church/getting-started/notification-preferences.md) für jede Benachrichtigungsart, welche Kanäle sie möchten.
+Sind **Push** und **E-Mail** aktiviert, wird jede Erinnerung gleichzeitig als Push-Benachrichtigung an die angemeldeten Geräte des Mitglieds und als E-Mail gesendet – die E-Mail wird nicht zurückgehalten, falls der Push fehlschlägt. Mitglieder wählen in ihren [Benachrichtigungseinstellungen](../../b1-church/getting-started/notification-preferences.md) für jede Benachrichtigungsart, welche Kanäle sie tatsächlich erreichen, sodass jemand, der E-Mails für Ereigniserinnerungen deaktiviert hat, nur den Push erhält.
 :::
 
 ## Textnachrichten als Erinnerung {#text-reminders}
@@ -91,5 +95,6 @@ Ehrenamtliche, die in einem Plan eingeplant sind, erhalten eine separate **Diens
 ## Nächste Schritte {#next-steps}
 
 - [Benachrichtigungseinstellungen](../../b1-church/getting-started/notification-preferences.md) – Was Mitglieder steuern können
+- [Anmeldungen verwalten](./managing-registrations.md) – Die Anmeldeseite, auf der Erinnerungen ebenfalls eingerichtet werden können
 - [Anleitung zur Veranstaltungsanmeldung](../guides/event-registration.md) – Anmeldung einrichten, damit Erinnerungen Teilnehmende erreichen
 - [Kalender erstellen](./creating-calendars.md) – Zurück zur Kalendereinrichtung

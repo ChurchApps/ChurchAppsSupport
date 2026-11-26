@@ -287,10 +287,11 @@ Authorization: Bearer <token>
 | GET | `/inboundUrl` | JWT | `texting.send` 或 `settings.edit` | `{ url }` -- 教会的入站（STOP）webhook URL，需粘贴到服务商处 |
 | POST | `/inbound/:churchId/:token` | 公开 | — | 服务商的入站消息 webhook。`token` 为教会 ID 的 HMAC。若回复内容恰好为停止词（`STOP`、`STOPALL`、`UNSUBSCRIBE`、`CANCEL`、`END`、`QUIT`、`OPTOUT`、`REVOKE`），则将所有匹配的人员标记为 `optedOut`，并关闭其 `allowSms`。返回 `{ optedOut: <count> }`；其他回复返回 `{ optedOut: 0 }` |
 | GET | `/preview/:groupId` | JWT | — | 预览小组短信的接收对象（可接收、已退订、无电话号码的人数） |
+| POST | `/preview` | JWT | `texting.send` | 预览一组人员的接收对象。请求体：`{ personIds }`。返回 `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`。供人员页面的**短信**批量操作使用 |
 | GET | `/sent` | JWT | — | 加载教会所有已发送的短信记录 |
 | GET | `/sent/:id/details` | JWT | — | 加载已发送短信及每位接收者的投递日志 |
 | POST | `/providers` | JWT | — | 保存短信服务商（批量）。加密 API 凭据 |
-| POST | `/send` | JWT | — | 向某小组所有符合条件的成员发送短信。请求体：`{ groupId, message }`。合并字段（`{{firstName}}`、`{{lastName}}`、`{{displayName}}`、`{{churchName}}`）会针对每位接收者进行解析 |
+| POST | `/send` | JWT | `texting.send` | 向某小组所有符合条件的成员，或向一组人员发送短信。请求体：`{ groupId, message }` 或 `{ personIds, message }`。没有手机号码或已退订的人员会被跳过。合并字段（`{{firstName}}`、`{{lastName}}`、`{{displayName}}`、`{{churchName}}`）会针对每位接收者进行解析 |
 | POST | `/sendPerson` | JWT | — | 向单个人员发送短信。请求体：`{ personId, phoneNumber, message }`。合并字段会被解析，记录的是解析后的文本 |
 | DELETE | `/providers/:id` | JWT | — | 删除短信服务商 |
 
@@ -330,8 +331,9 @@ Authorization: Bearer <token>
 | GET | `/sendStatus` | JWT | `groupMembers.edit` 或 `tasks.admin` | 教会的小组电子邮件状态：`{ approved, paused, remaining, requested }`。B1Admin 的发送邮件对话框和工作流**发送邮件**操作会使用它，在邮件无法发出时发出警告 |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | 请求支持团队批准教会使用小组电子邮件（每个教会每周最多一次） |
 | GET | `/preview/:groupId` | JWT | — | 预览小组的电子邮件投递情况（符合条件的接收者人数、没有邮箱的成员） |
+| POST | `/preview` | JWT | `groupMembers.edit` | 预览一组人员的电子邮件投递情况。请求体：`{ personIds }`。返回 `{ totalMembers, eligibleCount, noEmailCount }`。供人员页面的**电子邮件**批量操作使用 |
 | POST | `/` | JWT | — | 创建或更新电子邮件模板（批量） |
-| POST | `/send` | JWT | — | 向某小组所有成员发送模板化邮件。请求体：`{ groupId, subject, htmlContent }` |
+| POST | `/send` | JWT | `groupMembers.edit` | 向某小组所有成员，或向一组人员发送模板化邮件。请求体：`{ groupId, subject, htmlContent, sendCopy? }` 或 `{ personIds, subject, htmlContent, sendCopy? }`。若 `sendCopy: true` 且至少成功发送一封，发件人也会收到一份副本（合并字段会以发件人的资料填入，并计入教会的每日上限）；响应中随后会包含 `copySent`
 | DELETE | `/:id` | JWT | — | 删除电子邮件模板 |
 
 ### 示例：向小组发送电子邮件 {#example-send-email-to-group}

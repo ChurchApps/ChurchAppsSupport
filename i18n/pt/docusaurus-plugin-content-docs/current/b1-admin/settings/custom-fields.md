@@ -104,6 +104,16 @@ Salve qualquer pesquisa por campo personalizado como uma [Lista](../people/lists
 
 Para ver os valores de um campo para todos de uma vez, adicione-o como coluna na página **Pessoas**. Altere **Visualizar como** para **Tabela**, clique no ícone **Selecionar colunas** no cabeçalho da página, mude para a aba **Personalizados** e marque o campo. O valor de cada pessoa aparece em sua própria coluna, ao lado das colunas integradas. Veja [Exibindo campos personalizados como colunas](../people/searching-people.md#showing-custom-fields-as-columns).
 
+## Exportando campos personalizados {#exporting-custom-fields}
+
+O botão **Exportar** na página **Pessoas** inclui os seus campos personalizados. O arquivo `people.csv` ganha uma coluna para cada campo, posicionada depois das colunas padrão e com o nome do campo no cabeçalho. Datas são escritas em formato curto, respostas Sim/Não como *Sim* ou *Não*, e respostas de múltipla escolha pelo rótulo da opção. Veja [Exportando pela página Pessoas](../people/exporting-data.md#exporting-from-the-people-page).
+
+## Definindo um campo personalizado por um fluxo de trabalho {#setting-a-custom-field-from-a-workflow}
+
+Uma etapa de [fluxo de trabalho](../serving/workflows.md) pode preencher um campo personalizado para você. Adicione a ação **Definir campo** à etapa, escolha o campo em **Campos personalizados** e informe o valor. A caixa de valor corresponde ao tipo do campo: um campo Sim/Não oferece **Sim** e **Não**, e um campo de múltipla escolha oferece as suas opções. Veja [Definindo um campo](../serving/workflows.md#setting-a-field).
+
+Se você excluir um campo personalizado usado por uma ação **Definir campo**, essa ação deixa de definir qualquer valor. O editor da etapa sinaliza isso com a mensagem *Este campo personalizado não existe mais, então nada será definido. Escolha outro campo.*
+
 ## O que acontece na mesclagem {#what-happens-on-merge}
 
 Ao [mesclar dois cadastros de pessoas](../people/adding-people.md), os valores dos campos personalizados são transferidos automaticamente. A pessoa que você mantém conserva os próprios valores; para qualquer campo em que apenas a pessoa removida tinha um valor, esse valor é copiado, para que nada se perca.

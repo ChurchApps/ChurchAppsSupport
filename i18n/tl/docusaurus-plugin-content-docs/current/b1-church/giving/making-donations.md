@@ -25,21 +25,27 @@ May dalawang paraan para magbigay ng donasyon sa pamamagitan ng site ng B1.churc
 Sinuman ay maaaring magbigay ng donasyon nang hindi gumagawa ng account:
 
 1. Pumunta sa pahinang **Donate** ng iyong simbahan.
-2. Ipinapakita ang donation form sa kaliwang bahagi ng pahina. Piliin ang **Make a Donation** para sa isahang regalo, o **Make a Recurring Donation** para magbigay ayon sa iskedyul (piliin ang dalas at petsa ng pagsisimula).
-3. Ilagay ang iyong **First Name**, **Last Name**, at **Email**, pagkatapos ang detalye ng iyong card.
-4. Sa ilalim ng **Funds**, maglagay ng **Amount** at piliin ang **Fund**. I-click ang **Add More** para hatiin ang iyong regalo sa ilang pondo.
-5. Opsyonal na magdagdag ng **Memo**. Kung pinapayagan ito ng iyong simbahan, maaari mong lagyan ng check ang kahon para sagutin ang bayad sa transaksyon.
-6. I-click ang **Donate** para makumpleto ang iyong donasyon.
+2. Ipinapakita ang donation form sa kaliwang bahagi ng pahina. Kung nasa Stripe ang simbahan mo, piliin muna kung paano ka magbabayad: **Credit/Debit Card** o **Bank Account (ACH)** (**Bank Account (PAD)** para sa mga simbahan sa Canada). Pagkatapos, piliin ang **Make a Donation** para sa isahang regalo, o **Make a Recurring Donation** para magbigay ayon sa iskedyul, at piliin ang **Frequency** (**Weekly**, **Bi-Weekly**, **Monthly**, **Quarterly**, o **Annually**) at **Start Date**. Isahan lamang ang mga regalo sa bank account, kaya nawawala ang mga button na iyon kapag pumili ka ng bank account.
+3. Ilagay ang iyong **First Name**, **Last Name**, at **Email**, at kumpletuhin ang check na **I'm not a robot**. Para sa regalong card, ilagay ang detalye ng iyong card; para sa bank account, mag-sign in ka sa iyong bangko sa pamamagitan ng Stripe para ikonekta ito ("You'll log in to your bank to authorize the connection. Your credentials are never shared.").
+4. Sa ilalim ng **Funds**, maglagay ng **Amount** at piliin ang **Fund**. Kung nagdagdag ang simbahan mo ng description para sa pondo, lalabas ito sa ilalim nito. I-click ang **Add More** para hatiin ang iyong regalo sa ilang pondo, at ang pulang remove icon para alisin ang isang pondo.
+5. Opsyonal na magdagdag ng **Memo (optional)**. Kung hinahayaan ng simbahan mo ang mga donor na sagutin ang gastos sa pagproseso, lagyan ng check ang "I'll generously add" ang bayad "to cover the transaction fees so you can keep 100% of my donation." Nag-a-update ang **Total Donation Amount** sa ibaba. Ang ilang simbahan ay awtomatikong nagdadagdag ng bayad sa halip at nagpapakita ng "Transaction fees of" ang halaga "are applied."
+6. I-click ang **Donate** para makumpleto ang iyong donasyon. Papalitan ng berdeng mensaheng "Thank you for your donation!" ang form.
+
+Para sa isahang regalong card na hindi bababa sa $0.50, maaaring lumitaw ang button na **Apple Pay** o **Google Pay** sa itaas ng mga field ng card kapag sinusuportahan ito ng device mo, kasunod ang **Or pay with** at ang karaniwang mga field.
 
 Para magbigay nang hindi ipinapakita ang iyong pangalan sa regalo, lagyan ng check ang **Give anonymously (one-time gifts only)**. Mawawala ang mga field ng pangalan at ang opsyon ng paulit-ulit na regalo.
 
 Sa kanang bahagi ng pahina, sa ilalim ng **Manage Donations**, makikita mo ang link na **Instructions for ACH Payment** kung mas gusto mong magbigay sa pamamagitan ng bank transfer. May button ding **Login** (at link na **Login to manage existing donations** sa ilalim ng form) kung gusto mong mag-sign in para ma-access ang karagdagang feature gaya ng kasaysayan ng donasyon.
 
-Ipinapakita ng screen na **Giving** sa member portal (`/mobile/donate`) ang parehong form kapag naka-sign out ka, na may link na **Sign in to manage recurring gifts and view history** sa ilalim.
+Ipinapakita ng screen na **Giving** sa member portal (`/mobile/donate`) ang parehong form kapag naka-sign out ka, may heading na "Support" your church, at sa ilalim nito ang "Already have an account? **Sign in to manage recurring gifts and view history.**" Kung hindi pa nakakonekta ng simbahan mo ang anumang payment provider, ang mensaheng "Giving is not yet set up for this church" ang makikita ng mga bisitang naka-sign out.
 
 :::tip
-Kung naka-log in ka na kapag binisita mo ang pampublikong donate page, awtomatiko kang ire-redirect sa donate page ng miyembro kung saan may access ka sa buo mong kasaysayan ng pagbibigay at mga naka-save na paraan ng pagbabayad.
+Kung naka-log in ka na kapag binisita mo ang pampublikong donate page, awtomatiko kang ire-redirect sa donate page ng miyembro kung saan may access ka sa buo mong kasaysayan ng pagbibigay at mga naka-save na paraan ng pagbabayad. Kung sumunod ka sa isang giving link, agad bubukas ang donation form, na may **Recurring** na nakapili na kapag hiningi ito ng link.
 :::
+
+## Mga Giving Link at QR Code
+
+Maaaring magbahagi ang simbahan mo ng link o QR code na magbubukas sa giving page na may napiling pondo at halaga na, o may nakapiling **Recurring** para sa appeal na "give monthly." Kapag itinatakda ng link ang pondo, nakakandado ang ibang pondo at nakatago ang **Add More**; kapag itinatakda nito ang halaga, nakakandado rin ang field na **Amount** -- kaya eksakto ang ibibigay mo sa hinihingi ng appeal. Maaari ka pa ring lumipat sa pagitan ng isahan at paulit-ulit na regalo. Ang mga naka-sign in na miyembro ay didiretso sa Give form na dala ang pagpipiliang recurring; ang pondo at halagang galing sa link ay para lamang sa guest form.
 
 ## Donate Page ng Miyembro (Naka-log In) {#member-donation-page-logged-in}
 
@@ -48,18 +54,22 @@ Kapag naka-log in ka, ang pahinang **Giving** sa member portal ay nagpapakita ng
 - **This year** (may pamagat na kasalukuyang taon) -- Ang kabuuan ng iyong pagbibigay ngayong taon at bilang ng mga regalo, kasama ang link na **All history**. Tingnan ang [Kasaysayan ng Donasyon](./donation-history.md) para sa mga detalye.
 - **Recurring** -- Ang iyong mga nakaiskedyul na regalo, kasama ang link na **Manage**.
 - **Recent Activity** -- Ang iyong huling tatlong regalo, kasama ang link na **Repeat last gift** na nagbubukas ng donation form.
-- **Payment methods** -- Ang iyong mga naka-save na card at bank account, kasama ang link na **Manage** para magdagdag ng card o bank account at mag-edit o mag-alis ng mga naka-save.
-- Isang campaign progress card, kung may aktibong campaign ang iyong simbahan.
+- **Payment methods** -- Ang iyong mga naka-save na card at bank account (kasama ang expiry nito, o ang email para sa PayPal account), kasama ang link na **Manage** para magdagdag ng card o bank account at mag-edit o mag-alis ng mga naka-save. "No saved payment methods." hanggang may maidagdag ka.
+- Isang campaign progress card, kung may aktibong campaign ang iyong simbahan -- tingnan ang [Campaign Pledges](#campaign-pledges) sa ibaba.
+
+Lalabas lamang ang **Repeat last gift** kapag nakapagbigay ka na kahit isang beses, at ang button na **Give** kapag tumatanggap ng online na regalo ang iyong simbahan.
 
 Para magbigay:
 
 1. Buksan ang pahinang giving mula sa tab na **Donate** ng iyong simbahan, mula sa button na **Give** sa seksyong **Giving** ng iyong [Home dashboard](../getting-started/navigating.md#home), o mula sa **History** sa seksyong **Giving** ng iyong [Me page](../getting-started/me-page.md). Sa pahinang Giving, i-tap ang **Give** para buksan ang donation form.
-2. Piliin ang **Make a Donation** o **Make a Recurring Donation**.
-3. Pumili ng umiiral na naka-save na paraan ng pagbabayad o maglagay ng bagong detalye ng card. Kapag naglalagay ng bagong card, lagyan ng check ang **Save this card for future donations** para itabi ito sa susunod (kung sinusuportahan ng provider ng iyong simbahan ang mga naka-save na card).
-4. Piliin ang **Fund** na nais mong pagbigyan at ilagay ang **Amount**; i-click ang **Add More** para magbigay sa higit sa isang pondo. Ipinapakita ng listahan ang mga pondong inaalok ng iyong simbahan sa mga donor lamang, kahit staff ka na nakakakita ng ibang pondo sa B1 Admin.
-5. I-click ang **Preview Donation** para suriin ang iyong regalo, pagkatapos ay **Donate** para makumpleto ito. Ibinabalik ka ng **Cancel** sa pahinang Giving.
+2. Nakapili na ang **Make a Donation** (isahan) kapag nagbukas ang form; i-tap ang **Make a Recurring Donation** para magbigay ayon sa iskedyul, pagkatapos piliin ang **Start Date** at **Frequency**. Kapag in-tap mo muli ang napiling pagpipilian, titiklop ang form.
+3. Pumili ng paraan ng pagbabayad. Inililista ng dropdown na **Method** ang iyong mga naka-save na card at bank account (halimbawa "Visa ****4242"). Kung wala ka pang anuman, lalabas sa halip ang mga field ng card sa ilalim ng **Enter card details** -- sa Stripe, awtomatikong nase-save ang card sa iyong account, kaya nasa dropdown na ito sa susunod; para magbayad mula sa bank account sa Stripe, idagdag muna ito sa ilalim ng **Payment methods** (tingnan ang [Pamamahala ng Mga Paraan ng Pagbabayad](./donation-history.md#managing-payment-methods)). Ang mga simbahang nasa Paystack o Kingdom Funding ay may **Enter new card** din sa dropdown, checkbox na **Save this card for future donations**, at button na **Use a saved payment method instead**.
+4. Sa ilalim ng **Fund**, piliin ang pondong gusto mong pagbigyan at ilagay ang **Amount** (hindi bababa sa $0.50); i-click ang **Add More** para magbigay sa higit sa isang pondo. Lumalabas sa ilalim nito ang maikling paglalarawan ng pondo kapag nagdagdag ang simbahan ng isa. Ipinapakita ng listahan ang mga pondong inaalok ng iyong simbahan sa mga donor lamang, kahit staff ka na nakakakita ng ibang pondo sa B1 Admin. Magdagdag ng **Memo (optional)** kung gusto mo, at lagyan ng check ang kahon para sagutin ang transaction fee kapag inaalok ito ng simbahan.
+5. I-click ang **Preview Donation**. Nakalista sa **Donation Preview** ang iyong pangalan, paraan ng pagbabayad, uri ng donasyon, petsa (o petsa ng pagsisimula at dalas para sa paulit-ulit na regalo), iyong memo, bawat pondo at halaga, ang transaction fee kung sinasagot mo ito, at ang kabuuan. I-click ang **Donate** para makumpleto ito, o ang **Cancel** para bumalik at baguhin ang isang bagay. Para tuluyang umalis sa form, i-tap ang **Back to Giving**.
 
-Pagkatapos maproseso ang iyong donasyon, lalabas ang mensahe ng tagumpay at lilitaw ang iyong donasyon sa iyong [kasaysayan ng donasyon](./donation-history.md).
+Pagkatapos maproseso ang iyong donasyon, lalabas ang "Thank you for your donation." (o "Recurring donation created. Thank you for your donation.") sa loob ng ilang segundo, at lilitaw ang iyong donasyon sa iyong [kasaysayan ng donasyon](./donation-history.md). Ang mga simbahang nasa PayPal ay nagpapakita rin ng mga button na **PayPal** para sa isahang regalo dito; pagkatapos mag-approve sa PayPal, piliin ang **Donate** para tapusin.
+
+Kung wala pang nagawang pondo ang simbahan mo, sinasabi ng form na "No donation funds have been configured for this church. Please contact your administrator."
 
 :::info
 Kung ang mga donasyong ibinigay mo ay naitala sa higit sa isang currency, iko-convert sa currency ng iyong simbahan ang iyong kabuuan para sa taon at ang kabuuan sa History, na may tala sa ilalim na **Converted at current exchange rates**. Ipinapakita pa rin ng mga indibidwal na donasyon sa iyong kasaysayan ang orihinal nilang currency.
@@ -69,9 +79,9 @@ Kung ang mga donasyong ibinigay mo ay naitala sa higit sa isang currency, iko-co
 
 Ligtas na pinoproseso ang mga donasyon ng payment provider na ikinonekta ng iyong simbahan. Ang maaari mong bayaran ay nakadepende sa provider na iyon:
 
-- **Stripe** -- credit o debit card, o bank account (ACH).
-- **Kingdom Funding** -- credit o debit card, o bank account (ACH).
-- **Paystack** (mga simbahan sa Africa) -- lokal na card at mobile money, sa lokal mong currency.
+- **Stripe** -- credit o debit card (kasama ang Apple Pay at Google Pay para sa isahang regalo), o bank account (ACH sa US, pre-authorized debit sa Canada).
+- **Kingdom Funding** -- credit o debit card, o bank account (ACH), pinipili gamit ang toggle na **Card** / **Bank (ACH)**.
+- **Paystack** (mga simbahan sa Africa) -- lokal na card, mobile money, at bank transfer, sa lokal mong currency; natatapos ang bayad sa isang ligtas na window ng Paystack.
 - **PayPal at Venmo** -- ipinapakita ng mga simbahang dati nang may PayPal setup ang mga button na **PayPal** at **Venmo** sa itaas ng mga field ng card para sa isahang regalo. Gumagamit ng mga field ng card ang paulit-ulit na regalo.
 
 Kapag naka-log in ka, maaaring i-save ang iyong mga paraan ng pagbabayad para sa susunod na paggamit, para mas mabilis magbigay sa susunod.
@@ -83,6 +93,17 @@ Kung magbibigay ka bilang bisita (nang walang login) sa pamamagitan ng bank acco
 :::warning
 Kung hindi matuloy ang iyong donasyon, i-double-check ang iyong detalye sa pagbabayad at subukan muli. Kung magpapatuloy ang problema, makipag-ugnayan sa opisina ng iyong simbahan para sa tulong.
 :::
+
+## Campaign Pledges {#campaign-pledges}
+
+Kapag nagpapatakbo ang simbahan mo ng giving campaign, may lalabas na campaign card sa pahinang Giving (at sa pampublikong donate page). Ipinapakita nito ang pangalan, petsa, at paglalarawan ng campaign, progress bar na may porsyentong naabot, at "*amount* given of *goal* goal • *amount* pledged".
+
+Kung pinapayagan ng simbahan mo ang mga pledge, makikita rin ng mga naka-sign in na miyembro ang button na **Make a Pledge**:
+
+1. I-tap ang **Make a Pledge**. Ipinapaliwanag ng dialog na "Pledge an amount you intend to give toward this campaign."
+2. Ilagay ang iyong **Pledge Amount** at i-tap ang **Save** (o **Cancel**).
+
+Pagkatapos, ipinapakita ng card ang "You pledged" at ang halagang iyon, kung magkano na ang naibigay mo mula rito, at isang status -- **Not started**, **In progress**, **Fulfilled**, o **Beyond pledged**. I-tap ang **Update Pledge** para baguhin ang halaga. Pahayag ng intensyon ang mga pledge; nabibilang ang mga regalong ibibigay mo sa pondo ng campaign tungo sa mga ito habang nagbibigay ka.
 
 ## Mga Susunod na Hakbang {#next-steps}
 

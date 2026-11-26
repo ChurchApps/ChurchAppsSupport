@@ -1,13 +1,13 @@
 ---
 title: "Gestire le lezioni"
-description: "Costruire una lezione in Lessons.church: sedi, sezioni e azioni Say, Do, Note o Play per ruolo, più testo per i genitori e risorse."
+description: "Crea una lezione in Lessons.church con nome, titolo, slug, descrizione, riepilogo per i genitori e trailer, poi aggiungi le sedi che contengono il suo contenuto."
 ---
 
 # Gestire le lezioni
 
 <div class="article-intro">
 
-Le lezioni sono le singole sessioni di insegnamento di uno studio. Ogni lezione rappresenta ciò che accade durante un singolo incontro di classe. Qui si costruisce il contenuto dettagliato -- sedi, sezioni, ruoli e azioni -- che i volontari useranno quando insegnano.
+Le lezioni sono le singole sessioni di insegnamento di uno studio. Ogni lezione rappresenta ciò che accade durante un singolo incontro di classe. Questa guida riguarda i dettagli della lezione e le sue sedi; le sezioni, i ruoli e le azioni all'interno di una sede sono trattati in [Costruire il contenuto della sede](./sections-roles-actions.md).
 
 </div>
 
@@ -21,14 +21,23 @@ Le lezioni sono le singole sessioni di insegnamento di uno studio. Ogni lezione 
 
 ## Creare una lezione
 
-1. Vai all'area **Admin**, espandi il programma e lo studio, e trova lo studio a cui vuoi aggiungere una lezione.
-2. Fai clic su **Aggiungi lezione**.
-3. Inserisci un **Nome** e gli altri dettagli della lezione.
-4. Salva la lezione.
+1. Apri **Admin**, clicca sul programma e poi sulla scheda dello studio per espandere le sue lezioni.
+2. Clicca su **Aggiungi lezione a questo studio**.
+3. Compila il modulo **Aggiungi lezione**:
+   - **Immagine della lezione** -- Clicca sul riquadro per caricare e ritagliare una miniatura 16:9.
+   - **Pubblicata** -- **No** nasconde la lezione dal sito pubblico; **Sì** la pubblica.
+   - **Ordine** -- Posizione all'interno dello studio.
+   - **Nome della lezione** -- Obbligatorio. L'etichetta breve, di solito "Lezione 1", "Lezione 2" e così via.
+   - **Titolo** -- Il titolo descrittivo, come "Gesù sazia 5.000". Le schede delle lezioni mostrano entrambi.
+   - **Slug URL** -- Digita uno slug e clicca su **Verifica** prima di salvare. L'indirizzo completo della lezione viene mostrato dopo la verifica.
+   - **Descrizione** -- Testo di catalogo per gli insegnanti che sfogliano lessons.church. Compare sulla scheda della lezione e sotto il titolo nella pagina della lezione.
+   - **Riepilogo per i genitori** -- Vedi sotto.
+   - **URL di incorporamento del video** -- Indirizzo facoltativo di incorporamento del trailer.
+4. Clicca su **Salva**. La lezione compare nell'elenco dello studio; cliccala di nuovo per aggiungere le sedi.
 
 ## Riepilogo per i genitori
 
-Ogni lezione ha una sezione facoltativa **Riepilogo per i genitori** nella parte Descrizione. Questi campi sono ciò che i genitori vedono nel loro gruppo B1 dopo la lezione (e nella pagina dei genitori della classe). Non sono una seconda descrizione della lezione.
+Ogni lezione ha un gruppo facoltativo di campi **Riepilogo per i genitori** nella parte Descrizione. Questi campi sono ciò che i genitori vedono nel loro gruppo B1 dopo la lezione e nella pagina pubblica della classe. Non sono una seconda descrizione della lezione.
 
 | Campo | Scopo |
 |---|---|
@@ -37,51 +46,32 @@ Ogni lezione ha una sezione facoltativa **Riepilogo per i genitori** nella parte
 | **Domanda** | Una domanda da fare in macchina, senza bisogno di un PDF. |
 | **Nota facoltativa** | Informazioni extra (spunto di preghiera, attività in famiglia). Markdown. Nascosta se vuota. |
 
-Il messaggio principale e la domanda sono più importanti di una panoramica. Lascia vuoti tutti e quattro i campi se per quella settimana non hai nulla da dire ai genitori: in tal caso non viene mostrato nulla.
+Il messaggio principale e la domanda sono più importanti di una panoramica. Lascia vuoti tutti e quattro i campi se per quella settimana non hai nulla da dire ai genitori; in tal caso non viene mostrato nulla.
 
-Non inserire testo destinato ai genitori nella **Descrizione**. La descrizione è il testo di catalogo per gli insegnanti che sfogliano le lezioni su Lessons.church.
+Non inserire testo destinato ai genitori nella **Descrizione**. La descrizione è testo di catalogo per gli insegnanti.
+
+## Modificare o eliminare una lezione
+
+Clicca sulla riga della lezione per aprire **Modifica lezione**, cambia il campo che ti serve e clicca su **Salva**. Per rimuovere una lezione, clicca sul pulsante **Elimina lezione** (il cestino) e conferma.
 
 ## Capire la struttura della lezione
 
 Ogni lezione è organizzata in diversi livelli:
 
-- **Sedi** -- Versioni diverse della lezione per fasce d'età o contesti differenti. Ad esempio, potresti avere una sede "Prescolare" e una sede "Elementari" per la stessa lezione.
+- **Sedi** -- Versioni diverse della lezione per fasce d'età o contesti differenti. Ad esempio, potresti avere una sede "Prescolare" e una sede "Elementari" per la stessa lezione. Le chiese scelgono una sede quando programmano.
 - **Sezioni** -- I segmenti all'interno di una sede, come "Accoglienza", "Video", "Storia biblica" e "Attività". Le sezioni controllano il flusso del tempo di classe.
-- **Ruoli e azioni** -- All'interno di ogni sezione, assegni dei ruoli (ad esempio "Insegnante principale" o "Responsabile del piccolo gruppo") e assegni a ciascun ruolo azioni specifiche.
-
-## Tipi di azione
-
-Ci sono quattro tipi di azione che puoi assegnare a un ruolo all'interno di una sezione:
-
-- **Di'** -- Testo che il volontario deve pronunciare o parafrasare davanti alla classe.
-- **Fai** -- Un'attività fisica o un'istruzione da eseguire.
-- **Nota** -- Informazioni di contesto o un promemoria per il volontario (non letto ad alta voce).
-- **Riproduci** -- Un video o un clip audio da riprodurre durante la sezione.
+- **Ruoli e azioni** -- All'interno di ogni sezione, assegni dei ruoli (ad esempio "Conduttore" o "Responsabile del piccolo gruppo") e assegni a ciascun ruolo azioni specifiche.
 
 ## Aggiungere una sede
 
-1. Apri la lezione nella vista di amministrazione.
-2. Fai clic su **Aggiungi sede**.
-3. Inserisci un nome per la sede (ad esempio «Prescolare» o «Elementari»).
-4. Salva. Ora puoi aggiungere sezioni a questa sede.
+1. Apri la lezione e clicca sulla scheda **Sedi** nel suo pannello. (La scheda è disponibile una volta salvata la lezione.)
+2. Clicca su **Aggiungi sede**.
+3. Inserisci l'**Ordine** e un **Nome della sede** (ad esempio «Prescolare» o «Elementari»), poi clicca su **Salva**.
+4. La sede compare nell'elenco **Sedi**. Clicca sull'icona **Modifica sede** (matita) per rinominarla, riordinarla o eliminarla, oppure clicca sul nome della sede per aprire la sua pagina di struttura e iniziare ad aggiungere sezioni. Vedi [Costruire il contenuto della sede](./sections-roles-actions.md).
 
-## Aggiungere sezioni e azioni
+## File a livello di lezione
 
-1. Espandi una sede per vedere le sue sezioni.
-2. Fai clic su **Aggiungi sezione** e assegnale un nome (ad esempio «Accoglienza»).
-3. All'interno della sezione, fai clic su **Aggiungi azione**.
-4. Scegli il **ruolo**, il **tipo di azione** (Di', Fai, Nota o Riproduci) e inserisci il contenuto.
-5. Salva.
-
-Ripeti questo processo per costruire l'intero flusso della lezione.
-
-## Caricare risorse a livello di lezione
-
-Puoi allegare direttamente alla lezione materiali scaricabili -- ad esempio una scheda di attività o una pagina da colorare specifica per quella settimana.
-
-1. Apri la lezione nella vista di amministrazione.
-2. Vai alla sezione **Risorse**.
-3. Carica i tuoi file.
+Clicca sulla scheda **File** per allegare i materiali multimediali e stampabili della settimana -- il video di insegnamento, le diapositive, una scheda di attività o una pagina da colorare. I file allegati qui vengono proposti alle azioni Riproduci e Scarica di questa lezione nel gruppo **Lezione**. Vedi [Gestire file e contenuti multimediali](./managing-files.md).
 
 :::tip
 Costruisci la lezione dal punto di vista del volontario. Percorri le sezioni e le azioni in ordine e chiediti se un volontario alle prime armi riuscirebbe a seguire senza alcuna altra preparazione.
@@ -89,6 +79,7 @@ Costruisci la lezione dal punto di vista del volontario. Percorri le sezioni e l
 
 ## Articoli correlati
 
-- [Gestire i programmi](./managing-programs.md) -- Configura il contenitore curricolare di primo livello
+- [Costruire il contenuto della sede](./sections-roles-actions.md) -- Riempi una sede con sezioni, ruoli e azioni
+- [Gestire file e contenuti multimediali](./managing-files.md) -- Carica i video e i materiali stampabili della lezione
 - [Gestire gli studi](./managing-studies.md) -- Organizza le lezioni in gruppi di studio
 - [Statistiche](./statistics.md) -- Monitora come vengono utilizzate le tue lezioni

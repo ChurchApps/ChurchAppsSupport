@@ -114,7 +114,7 @@ giving 架构（`Api/src/modules/giving/db/DatabaseTypes.ts`，模型位于 `mod
 | 数据表 | 作用 |
 |-------|------|
 | `gateways` | 每个教会的服务商配置：`provider`、`publicKey`、加密的 `privateKey`/`webhookKey`、`productId`、`payFees`、`currency`、`settings`、`environment` |
-| `funds` | 奉献指定用途（`name`、`taxDeductible`、`productId`） |
+| `funds` | 奉献指定用途（`name`、`description`、`taxDeductible`、`productId`）。`description` 为可选的纯文本（可为空的 `VARCHAR(500)`，保存时去除首尾空白，空白则存为 NULL），所有基金端点（包括匿名的 `/giving/funds/churchId/:churchId` 列表）都会返回它，并由 apphelper 的 `FundDonation` 在访客和会员表单中所选基金下方渲染 |
 | `donationBatches` | 用于录入和报表的分组（`name`、`batchDate`、`status` 为 `open`/`closed`、`closedDate`、`closedBy`） |
 | `donations` | 一笔奉献：`batchId`、`personId`、`donationDate`、`amount`、`currency`、`method`、`status`（`pending`/`complete`/`failed`/`refunded`；捐款证明、合计、仪表板和奉献报表只统计 `complete` 或 null 的记录）、`transactionId` |
 | `fundDonations` | 将一笔奉献分配到一个或多个基金（`donationId`、`fundId`、`amount`） |
@@ -133,17 +133,33 @@ giving 架构（`Api/src/modules/giving/db/DatabaseTypes.ts`，模型位于 `mod
 
 已登录的奉献页面（`B1App/src/app/[sdSlug]/mobile/components/screens/DonatePage.tsx`）组合了 apphelper 的三个组件：`MultiGatewayDonationForm`、`PaymentMethods` 和 `RecurringDonations`。B1App 负责周边的数据加载——`GET /donations/my`、`/gateways`、`/paymentmethods/personid/:id`、`/customers/:id/subscriptions`——并将网关列表传入；解析出的 provider 会根据网关的公钥加载自己的 SDK。扣款本身在 apphelper 内部完成：解析出的 provider 对（新的或已保存的）支付方式进行令牌化，然后对单次奉献 POST `/giving/donate/charge`，对定期奉献 POST `/giving/donate/subscribe`。这两个端点都会将已登录的捐献者归属到其自己的 `personId`（只有持有 `donations.edit` 的人员才能归属到他人名下），并拒绝基金拆分合计超过扣款金额的请求。定期奉献会创建一行 `subscriptions` 记录及 `subscriptionFunds`，并将排程交给网关（Stripe Subscriptions、PayPal Billing Plans，或 KF 的定期排程）。
 
+已登录的会员打开公开奉献链接时，会从 `/donate` 重定向至 `/mobile/donate`。`B1App/src/app/[sdSlug]/mobile/helpers/memberDonateUrl.ts` 会在该重定向中保留链接的 `fundId`、`amount` 和 `recurring` 参数，并添加 `view=give`，使 `MultiGatewayDonationForm` 以链接的选择打开。
+
+删除已保存的支付方式（`DELETE /giving/paymentmethods/:id/:customerid`）时，若该客户有一笔进行中的定期奉献正在使用它，则会被拒绝，返回 **409** `{ error, code: "payment_method_in_use" }`；此规则对管理员同样适用。`GatewayService.activeSubscriptionIdsUsingMethod` 若服务商提供了自身的 `activeSubscriptionIdsUsingMethod` 钩子则会使用它（Stripe 会匹配订阅的 `default_payment_method` / `default_source`，若无则回退到客户的发票默认值，涵盖 active、trialing、past_due、unpaid 和 paused 的订阅），否则会过滤 `listNormalizedSubscriptions`（Kingdom Funding、Paystack）。无法按客户列出奉献的服务商（PayPal、Square），或查询抛出异常时，会返回 `null`，删除操作照常进行。在客户端，apphelper 的 `PaymentMethods` 会通过 `DonationHelper.parseApiError` 读取该错误，并显示 `donation.paymentMethods.inUse` 标签。
+
 ### 访客 / 匿名奉献
 
 公开的奉献页面（`B1App/src/app/[sdSlug]/(public)/[pageSlug]/components/DonatePage.tsx`）以及"立即奉献"面板会渲染来自 `@churchapps/apphelper/website` 的 `NonAuthDonationWrapper`，它会在服务商的 `GuestForm` 外层注入 reCAPTCHA 以及网关的 Elements 上下文。访客无需登录，没有已保存的支付方式，也没有奉献历史。该流程会获取 `GET /giving/funds/churchId/:id` 和 `GET /giving/donate/gateways/:churchId`（仅公钥），通过 `POST /giving/donate/captcha-verify` 验证访客身份，在浏览器中完成令牌化，然后提交到 `/giving/donate/charge`（或 `/subscribe`）。验证调用会返回一个有效期 10 分钟、经 HMAC 签名的 `captchaPass`（`Api/src/modules/giving/helpers/CaptchaPass.ts`），表单在每次访客资金相关调用中都会携带它；当 `CAPTCHA_ENFORCE=true` 时，若没有该教会的有效通行证，API 会拒绝访客的 `create-order`、`charge`、`subscribe`、`addcard` 和 `ach-setup-intent-anon` 调用。访客的付费活动报名（`POST /content/registrations/register`）会在扣款前检查同一通行证；参见[活动报名](./registrations.md#payment-flow)。访客 ACH 使用匿名的 `POST /giving/paymentmethods/ach-setup-intent-anon`，该接口仅允许即时（Financial Connections）验证：小额测试打款的核实需要数天才能完成，而那时访客已离开奉献页面，因此无法完成奉献。表单会拒绝向未经验证的 SetupIntent 扣款，并引导捐献者使用银行卡或已登录后的银行账户绑定。
 
-访客表单有三个选项会用于同一个扣款调用。奉献 URL 上的 `?fundId=` 和 `?amount=` 会预先选定基金拆分（各服务商的访客表单在挂载时读取它们，并通过常规的基金变更处理器进行处理，以便合计金额和手续费能够同步更新）。`anonymous: true` 会使 `DonateController.charge` 丢弃客户端发送的任何人员，并以 `personId = null` 记录奉献；访客表单会跳过 `/people/loadOrCreate` 以及客户/保险库步骤，三个立即记录的服务商也会停止根据网关客户解析人员。Apple Pay 需要在 Stripe 中注册页面的域名，因此 Stripe 访客表单会在每个会话中向公开的、有速率限制的 `POST /giving/donate/register-domain` 发送一次请求，该接口仅接受属于该教会的域名（`<subDomain>.b1.church`、内容模块域名表中的记录，或本地主机），然后才调用 Stripe 的 payment-method-domains API。
+访客表单有几个选项会用于同一个扣款调用。奉献 URL 上的 `?fundId=` 和 `?amount=` 会预先选定基金拆分（各服务商的访客表单在挂载时读取它们，并通过常规的基金变更处理器进行处理，以便合计金额和手续费能够同步更新）。`?recurring=1`（由 `DonationHelper.isRecurringLink` / `isRecurringLinkValue` 解析）会使 Stripe、PayPal、Paystack 和 Kingdom Funding 的访客表单，以及会员的 `MultiGatewayDonationForm`，默认选中定期奉献；它仅在提供单次/定期选择的地方生效，且捐献者仍可切换。B1Admin 的 `GivingLinkDialog`（`buildGivingLink`）会为某个基金（**Giving Link**）或仅为页面本身（**Giving Page Link**）构建这些网址。`anonymous: true` 会使 `DonateController.charge` 丢弃客户端发送的任何人员，并以 `personId = null` 记录奉献；访客表单会跳过 `/people/loadOrCreate` 以及客户/保险库步骤，三个立即记录的服务商也会停止根据网关客户解析人员。Apple Pay 需要在 Stripe 中注册页面的域名，因此 Stripe 访客表单会在每个会话中向公开的、有速率限制的 `POST /giving/donate/register-domain` 发送一次请求，该接口仅接受属于该教会的域名（`<subDomain>.b1.church`、内容模块域名表中的记录，或本地主机），然后才调用 Stripe 的 payment-method-domains API。
 
 ### 管理员录入与 Stripe 导入（B1Admin）
 
 B1Admin 的奉献板块（`B1Admin/src/donations/`）是财务团队的工作区。批次录入（`components/BulkDonationEntry.tsx`）通过 POST `/giving/donations` 再 POST `/giving/funddonations` 来记录现金/支票/实物奉献——不涉及网关。人员记录上的 **Log a gift**（记录一笔奉献）对话框（`components/LogGiftDialog.tsx`）对单笔奉献执行相同的操作：先查找 `batchDate` 与奉献日期一致的批次，或创建一个以该日期命名的批次（`POST /giving/donationbatches`），并在后续步骤失败时删除刚创建的奉献/新批次。基金、批次、活动和捐款证明各自映射到其 `/giving/*` CRUD 路由；捐款证明页面（`BatchGivingStatementsPage`、`PrintAllStatementsPage`）通过 `GET /donations?startDate=&endDate=` 和 `GET /fundDonations?startDate=&endDate=` 请求一个自然年，而非教会的完整历史记录，因为完整历史可能超过 Lambda 的响应大小限制。成员式奉献面板（`B1Admin/src/donationComponents/`）复用了与 B1App 相同的 apphelper 组件。
 
-报表和会计对接属于客户端或报表运行器的工作，而非网关工作：批次页面的 QuickBooks 导出会根据批次的 `donations` + `fundDonations` 构建日记账分录 CSV（借记 Undeposited Funds（未存入资金），每个基金贷记一笔）；汇总页面的"已停止奉献者"视图通过通用报表运行器运行 `Api/reports/lapsedGivers.json`，并由 `ReportOutput` 解析人员姓名；各国的收据格式（加拿大 / 澳大利亚 / 新西兰）则是会员键值存储中的教会设置，由 `GivingStatementDocument` 渲染，并在 B1App 的打印页面中复制一份。B1Admin 的捐款证明打印页面（`PrintDonationPage`、`PrintAllStatementsPage`）会传入教会的 `logoLight` 设置（通过 `B1Admin/src/components/PrintChurchHeader.tsx` 中的 `usePrintLogo`），使标志打印在每份捐款证明的顶部，并在自动打印前等待图片加载完成。
+报表和会计对接属于客户端或报表运行器的工作，而非网关工作：批次页面的 QuickBooks 导出会根据批次的 `donations` + `fundDonations` 构建日记账分录 CSV（借记 Undeposited Funds（未存入资金），每个基金贷记一笔）；汇总页面的"已停止奉献者"视图通过通用报表运行器运行 `Api/reports/lapsedGivers.json`，并由 `ReportOutput` 解析人员姓名；各国的收据格式（加拿大 / 澳大利亚 / 新西兰）则是会员键值存储中的教会设置，由 `GivingStatementDocument` 渲染，并在 B1App 的打印页面（`B1App/src/app/[sdSlug]/mobile/donate/print/page.tsx`）中复制一份。
+
+签单设置由 `StatementFormatSettingsEdit`（设置 > 奉献）保存，作为公开记录通过 `/settings/public/:churchId` 读取，不涉及奉献数据库架构：
+
+| 设置键 | 作用 |
+|-------------|--------|
+| `statementFormat` | 留空 = 标准，或 `canada` / `australia` / `newZealand`，用于法定收据区块 |
+| `statementRegistrationNumber`、`statementOrgAddress` | 各国格式会在法定区块中打印它们。在标准格式下，非空值会打印在机构卡片中（"Tax ID: …"，机构地址会取代教会资料中的地址） |
+| `statementDisclaimer` | 非空时取代默认的"无商品或服务"句子；`{churchName}` 会被替换，文本以纯文本渲染（`white-space: pre-line`）。当 `receiptShowsDisclaimer` 为 false 时，收据仍会省略它 |
+| `statementYearStartMonth` | 1–12，留空 = 一月。捐款证明年度以其开始的自然年命名 |
+| `memberGivingYears`、`givingNote` | 会员可见年限上限，以及打印在捐款证明上的备注 |
+
+捐款证明年度的计算位于 `B1Admin/src/donations/statementPeriod.ts`，并在 `B1App/src/app/[sdSlug]/mobile/helpers/statementPeriod.ts` 中同步（`statementYearOf`、`statementRange`、`statementYearLabel`、`statementPeriodLabel`）。管理端的捐款证明页面、全部打印、单个捐献者的捐款证明、人员奉献视图的年份标签，以及 B1App 的奉献历史和打印页面，都会按 `statementYearOf` 对奉献分组，并以 `statementRange(year, startMonth)` 作为 `startDate`/`endDate` 窗口进行请求；API 本身已接受任何范围。设置了 `person.donorNumber` 的捐献者，其编号会在两个应用的捐款证明和收据上随捐献者信息一同打印。B1Admin 的捐款证明打印页面（`PrintDonationPage`、`PrintAllStatementsPage`）会传入教会的 `logoLight` 设置（通过 `B1Admin/src/components/PrintChurchHeader.tsx` 中的 `usePrintLogo`），使标志打印在每份捐款证明的顶部，并在自动打印前等待图片加载完成。
 
 ### 批次状态与录入奉献权限
 
@@ -162,7 +178,7 @@ Stripe 导入（`B1Admin/src/donations/StripeImportPage.tsx`）用于回补在 B
 1. **验证** —— `GatewayService.verifyWebhook` 委托给服务商的签名检查；签名失败则返回 401。无需处理的事件会直接以 200 返回。
 2. **事件去重** —— `EventLogRepo.loadByProviderId` 会跳过已记录在 `eventLogs` 中的 webhook。
 3. **奉献去重** —— 在创建任何记录之前，会针对 payload 可能携带的每个候选 ID 检查 `DonationRepo.loadByTransactionId`。这可以吸收重复投递、多阶段 ACH 事件（待处理 → 已结算），以及 `/donate/charge` 已乐观记录该笔奉献的情况。
-4. **应用** —— 服务商的 `classifyWebhookEvent(eventType)` 会说明该事件的含义（`donation` 待处理/已完成、`cancel-subscription`，或 `ignore`）；已完成的付款会创建一笔 `complete` 的奉献（或将已存在的 `pending` 或 `failed` 记录升级）；ACH 类事件在结算前以 `pending` 形式记录；失败的订阅发票（Stripe 的 `invoice.payment_failed`）会以发票 ID 为键创建一笔 `failed` 奉献；取消事件则会删除本地的 `subscriptions` 记录。控制器从不检查服务商特定的事件名称。
+4. **应用** —— 服务商的 `classifyWebhookEvent(eventType)` 会说明该事件的含义（`donation` 待处理/已完成/已退款、`cancel-subscription`，或 `ignore`）；已完成的付款会创建一笔 `complete` 的奉献（或将已存在的 `pending` 或 `failed` 记录升级）；ACH 类事件在结算前以 `pending` 形式记录；失败的订阅发票（Stripe 的 `invoice.payment_failed`）会以发票 ID 为键创建一笔 `failed` 奉献；取消事件则会删除本地的 `subscriptions` 记录，退款事件会将对应的奉献标记为 `refunded`。对于 Stripe，`charge.refunded` 与 `charge.dispute.closed` 都会被归类为 refunded；`verifyWebhookSignature` 会丢弃争议结案中状态不是 `lost` 的事件，并且奉献会在该 webhook 所属的教会范围内，通过 payment intent 或争议的 `charge` ID 进行匹配（未知的 charge 不做任何操作，绝不会新增记录）。`charge.dispute.closed` 已包含在 `StripeHelper.webhookEvents` 中，因此在此之前创建的端点需要重新保存网关，或运行 `tools/manual/stripe-webhook-events.ts --apply`。控制器从不检查服务商特定的事件名称。
 
 ### 定期奉献失败与催款
 

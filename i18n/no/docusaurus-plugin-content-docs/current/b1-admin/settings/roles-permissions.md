@@ -30,6 +30,8 @@ Roller lar deg styre hva ulike brukere har tilgang til i ChurchApps-kontoen din.
 2. Klikk på **Roller**.
 3. Siden Roller viser alle rollene som er definert for menigheten din. Kolonnen **Medlemmer** viser hvor mange brukere som er i hver rolle, og raden **(Alle)** viser **Alle brukere**.
 
+Siden Roller krever tillatelsen **Se roller og brukere**; for å endre noe kreves **Rediger roller og brukere** (begge i seksjonen **Personer og grupper**). Noen med **Se roller og brukere**, men ikke **Rediger kirkeinnstillinger**, ser fortsatt **Innstillinger** i Hurtigmenyen, men den åpner rett på denne siden for roller. Knappen **Legg til rolle** og raden **(Alle)** vises bare for personer som kan redigere roller, og lenken **Rediger** på en rolles rad krever også tilgang til å se personer.
+
 ## Opprette en rolle {#creating-a-role}
 
 Klikk på **Legg til rolle** øverst på siden Roller. Menyen tilbyr:
@@ -78,12 +80,32 @@ Kryss av eller fjern av en tillatelse for å gi den til rollen eller fjerne den.
 Seksjonen **Gaver** har disse tillatelsene:
 
 - **Se gavesammendrag** -- se delen Gaver, inkludert sidene Sammendrag, Batcher, Fond, Kampanjer og Givingsoppgaver.
-- **Se gaver** -- se enkeltgaver, for eksempel gavene i en batch.
-- **Rediger gaver** -- full kontroll: legg til, rediger og slett gaver og batcher, og [lukk og gjenåpne batcher](../donations/batches.md#closing-and-reopening-a-batch).
+- **Se gaver** -- se enkeltgaver, for eksempel gavene i en batch, og siden [Mislykkede gaver](../donations/failed-gifts.md).
+- **Rediger gaver** -- full kontroll: legg til, rediger og slett gaver og batcher, [lukk og gjenåpne batcher](../donations/batches.md#closing-and-reopening-a-batch), prøve mislykkede gaver på nytt, og kjøre [Stripe-import](../donations/stripe-import.md).
 - **Registrer gaver** -- legg til batcher og registrer, rediger eller slett gaver, men bare i batcher som fortsatt er åpne. Personer med bare denne tillatelsen kan ikke slette batcher, lukke eller gjenåpne dem, eller endre gaver som kom inn via nettgiving.
 - **Rediger innstillinger** -- administrer innstillinger for gaver.
 
-Noen med **Registrer gaver**, men ikke **Se gavesammendrag**, ser bare siden **Batcher** under **Gaver**. Gi et telleteam både **Registrer gaver** og **Se gaver**, slik at de kan åpne en batch og se gavene de registrerte. Se [Hvem kan endre en batch](../donations/batches.md#who-can-change-a-batch) for detaljer.
+Noen med **Registrer gaver**, men ikke **Se gavesammendrag**, ser bare siden **Batcher** under **Gaver**. Gi et telleteam både **Registrer gaver** og **Se gaver**, slik at de kan åpne en batch og se gavene de registrerte. Se [Hvem kan endre en batch](../donations/batches.md#who-can-change-a-batch) for detaljer. Se også [Hvem kan se hva](../donations/index.md#who-can-see-what) for alle sidene under gaver.
+
+### Innholdstillatelser {#content-permissions}
+
+Seksjonen **Innhold** dekker nettstedet, prekener, kalendere og påmeldinger:
+
+- **Rediger innhold** -- rediger nettsider, blokker og utseende, kalendere og arrangementer, navigasjonen i medlemsportalen og push-varsler. De fleste kalendere og nettsider krever denne tillatelsen.
+- **Rediger gudstjenester** -- administrer tidspunkt for direktesending og innstillinger for strømmen under Preken. Dette er en annen tillatelse enn **Rediger gudstjenester** i seksjonen **Oppmøte**, som styrer oppsettet for oppmøte (menigheter, gudstjenester og gudstjenestetidspunkter); sjekk overskriften på seksjonen når du gir den.
+- **Se registreringer** og **Rediger registreringer** -- les listen over påmeldte til et arrangement, eller registrer også betalinger, refusjoner og avbestillinger. Se [Administrere registreringer](../calendars/managing-registrations.md).
+- **Løs kalenderkonflikter og godkjenninger** -- godkjenn eller avslå forespørsler om rom, ressurser og arrangementer på siden [Godkjenninger](../calendars/approvals.md).
+- **Rediger kirkeinnstillinger** -- åpner siden Innstillinger, inkludert menigheter, egendefinerte felt og [Batcher](./batches.md).
+
+### Hvor tillatelsene for hvert område er forklart
+
+Flere deler av dette nettstedet viser nøyaktig hvilke knapper hver tillatelse låser opp:
+
+- [Gruppesiden -- hvem kan gjøre hva](../groups/group-page.md#who-can-do-what)
+- [Skjematilgang og tillatelser](../forms/form-access.md)
+- [Oppmøte -- hvem ser hva](../attendance/index.md#who-sees-what)
+- [Gaver -- hvem kan se hva](../donations/index.md#who-can-see-what)
+- [Tjenesteområder, team og plantyper](../serving/ministries-and-teams.md) for tjeneste, og nivåene for visning, redigering og administrasjon på [Arbeidsflyter](../serving/workflows.md)
 
 ### Bare navn på personer {#people-names-only}
 

@@ -55,7 +55,9 @@ El versículo de hoy, y cualquier día anterior que abras, tiene tres botones:
 
 - **Compartir**: comparte el texto del versículo, su referencia y un enlace a la imagen del versículo. Si tu dispositivo no tiene un menú para compartir, el texto y el enlace se copian al portapapeles.
 - **Compartir imagen**: comparte la imagen del versículo en sí, para que puedas publicarla o enviarla en un mensaje. En dispositivos que no pueden compartir archivos (como la mayoría de los navegadores de escritorio), la imagen se descarga en su lugar.
-- **Descargar**: guarda la imagen del versículo en tu dispositivo.
+- **Descargar**: guarda la imagen del versículo en tu dispositivo (con el nombre `votd-` y el día).
+
+Si la imagen de un día no se puede cargar, solo se ofrece **Compartir** para ese día.
 
 En el sitio web de tu iglesia, estos botones siempre usan la imagen panorámica (16:9). En el portal de miembros, usan el formato que se adapte a tu pantalla.
 

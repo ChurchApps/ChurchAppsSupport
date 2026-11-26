@@ -267,7 +267,7 @@ Pinamamahalaan ang mga naka-imbak na paraan ng pagbabayad (card, bank account) s
 | POST | `/addbankaccount` | JWT | Donations.Edit o sariling personId | Magdagdag ng bank account sa pamamagitan ng token (deprecated; gamitin ang `ach-setup-intent`). Body: `{ id, personId, customerId, email, name }` |
 | POST | `/updatebank` | JWT | Donations.Edit o sariling personId | I-update ang detalye ng bank account. Body: `{ paymentMethodId, personId, bankData, customerId }` |
 | POST | `/verifybank` | JWT | Donations.Edit o sariling customer | I-verify ang bank account gamit ang micro-deposit. Body: `{ paymentMethodId, customerId, amountData }` |
-| DELETE | `/:id/:customerid` | JWT | Donations.Edit o sariling customer | Burahin ang paraan ng pagbabayad (card o bank account) |
+| DELETE | `/:id/:customerid` | JWT | Donations.Edit o sariling customer | Burahin ang paraan ng pagbabayad (card o bank account). Nagbabalik ng `409` na may `code: "payment_method_in_use"` kapag ginagamit pa ito ng aktibong recurring gift; kanselahin muna o ilipat sa ibang paraan ang subscription |
 
 ## Event Log
 

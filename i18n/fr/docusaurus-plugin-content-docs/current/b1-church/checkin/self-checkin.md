@@ -30,7 +30,7 @@ Le pointage suit un processus simple en trois étapes. Ouvrez **Pointage** depui
 
 ### Étape 1 : Choisir un service {#step-1-select-a-service}
 
-Lorsque vous ouvrez la page de pointage, vous voyez la liste des services disponibles (par exemple, « Dimanche matin » ou « Mercredi soir »). Chaque carte de service affiche son nom et le campus, si votre église compte plusieurs lieux.
+Lorsque vous ouvrez la page de pointage, vous voyez la liste des services disponibles (par exemple, « Dimanche matin » ou « Mercredi soir »). Chaque carte de service affiche son nom et son campus, lorsque l'église lui en a attribué un.
 
 Touchez un service pour le sélectionner et passer à l'étape suivante.
 
@@ -53,9 +53,9 @@ Une fois les groupes choisis pour toutes les personnes présentes, touchez le bo
 
 Si une personne sélectionnée a déjà été pointée pour ce service aujourd'hui, une fenêtre **Déjà pointé** la nomme d'abord. Touchez **Pointer à nouveau** pour mettre à jour ses groupes, ou **Annuler** pour revenir en arrière.
 
-Vous voyez alors **Pointage terminé** avec une liste **Où se trouve chacun** qui indique le groupe (et l'horaire de service) dans lequel chaque personne a été pointée. Après un instant, la page revient à la liste des services, prête pour le pointage suivant.
+Vous voyez alors **Pointage terminé** (« Votre présence a été enregistrée. Merci ! ») avec une liste **Où se trouve chacun** qui indique le groupe (et l'horaire de service) dans lequel chaque personne a été pointée. Après un instant, la page revient à la liste des services, prête pour le pointage suivant.
 
-Si votre église imprime des étiquettes de nom à un poste de pointage, vous voyez plutôt **Vous êtes pointé !** avec un code QR, un code de sécurité et la liste **Où se trouve chacun**. Présentez le code à un poste de pointage pour imprimer vos étiquettes de nom, puis touchez **Terminé**. À une borne B1 Checkin, touchez **Numériser le code** et présentez le code QR devant la caméra -- voir [Imprimer les étiquettes pour un pointage par téléphone](../../b1-checkin/check-in/looking-up-members.md#printing-labels-for-a-phone-check-in).
+Si votre église imprime des étiquettes de nom à un poste de pointage, vous voyez plutôt **Vous êtes pointé !** avec un code QR, un **Code de sécurité** et la liste **Où se trouve chacun** (« Présentez ce code à un poste de pointage pour imprimer vos étiquettes de nom. »). Présentez le code à un poste de pointage pour imprimer vos étiquettes de nom, puis touchez **Terminé**. À une borne B1 Checkin, touchez **Numériser le code** et présentez le code QR devant la caméra -- voir [Scanner un code de pointage par téléphone](../../b1-checkin/check-in/scanning-codes.md).
 
 Si votre foyer est déjà pointé pour le service que vous avez choisi, un lien **Afficher le code de pointage** apparaît à côté du titre **Présents**. Touchez-le pour faire réapparaître le code QR et le code de sécurité -- par exemple, si vous avez fermé la page avant d'arriver à un poste de pointage.
 
@@ -66,6 +66,7 @@ Si vous devez modifier un choix de groupe avant de terminer le pointage, touchez
 ## Points à savoir {#things-to-know}
 
 - Vous ne pouvez pointer que les membres de votre foyer liés à votre compte. Si un membre de la famille manque, demandez à l'administrateur de votre église de l'ajouter à votre foyer.
+- Les personnes de l'église peuvent voir que c'est vous qui avez pointé votre famille. Votre nom apparaît comme **Pointé par** dans les fiches de présence de B1 Admin.
 - Si aucun service n'apparaît sur la page de pointage, votre église n'a peut-être aucun service configuré pour le pointage à ce moment-là.
 - Si vous sélectionnez un service et voyez un message tel que « Le pointage ouvre dim. 9 h 30. » (ou « Le pointage n'est pas ouvert pour ce service pour le moment. »), aucun des horaires de ce service n'est actuellement dans sa plage de pointage. Réessayez lorsque le pointage ouvrira.
 - Si votre foyer a été pointé pour un horaire de service antérieur, vous pouvez revenir pointer pour un horaire ultérieur une fois celui-ci ouvert, même si le précédent est déjà fermé.

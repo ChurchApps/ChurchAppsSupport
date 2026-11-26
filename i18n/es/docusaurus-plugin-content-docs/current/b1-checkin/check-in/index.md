@@ -14,7 +14,7 @@ El proceso de registro en B1 Church Checkin sigue un flujo simple, paso a paso. 
 ## El Flujo de Registro de un Vistazo
 
 1. **[Seleccionar un servicio](./selecting-service.md)** -- Elige a qué servicio estás asistiendo (por ejemplo, domingo AM, domingo PM, entre semana).
-2. **[Buscar a tu familia](./looking-up-members.md)** -- Busca por número de teléfono o apellido para encontrarte en el sistema.
+2. **[Buscar a tu familia](./looking-up-members.md)** -- Busca por número de teléfono o apellido para encontrarte en el sistema. Las familias que ya [se registraron en su teléfono](./scanning-codes.md) escanean aquí su código QR para imprimir etiquetas.
 3. **[Revisar tu hogar](./household-review.md)** -- Ve a todos los miembros de la familia y sus asignaciones de grupo actuales.
 4. **[Asignar grupos](./group-assignment.md)** -- Elige qué clase o grupo debe asistir cada miembro de la familia para cada horario de servicio.
 5. **[Agregar invitados](./adding-guests.md)** (opcional) -- Agrega a un visitante a tu hogar si te está acompañando.
@@ -22,6 +22,17 @@ El proceso de registro en B1 Church Checkin sigue un flujo simple, paso a paso. 
 7. **[Registrar salida](./checking-out.md)** (estaciones atendidas) -- Al momento de la recogida, verifica el código de seguridad y la persona que recoge, con listas de recogida de confianza, aviso a los padres y reimpresión de etiquetas.
 
 Una vez completado el registro, la aplicación muestra una pantalla de éxito y regresa automáticamente a la pantalla de búsqueda, lista para la siguiente familia.
+
+## Páginas de esta sección {#pages-in-this-section}
+
+- [Seleccionar un servicio](./selecting-service.md)
+- [Buscar miembros](./looking-up-members.md)
+- [Escanear un código de registro en el teléfono](./scanning-codes.md)
+- [Revisar tu hogar](./household-review.md)
+- [Asignar grupos](./group-assignment.md)
+- [Agregar invitados](./adding-guests.md)
+- [Completar el registro](./completing-checkin.md)
+- [Registrar salida y seguridad infantil](./checking-out.md)
 
 :::tip
 Todo el flujo está diseñado para que los miembros de la iglesia lo usen de manera independiente. Los voluntarios no necesitan operar el kiosco, aunque siempre es buena idea tener a alguien cerca para ayudar a los visitantes primerizos.
@@ -37,5 +48,5 @@ Asegúrate de que lo siguiente esté configurado en B1 Admin antes de usar el ki
 - Las **personas** están agregadas al sistema con asociaciones de hogar. Consulta [agregar personas](../../b1-admin/people/adding-people.md).
 
 :::info
-Si aún no has configurado el kiosco en sí, consulta [Primeros Pasos](../getting-started/index.md) para obtener instrucciones de instalación, inicio de sesión y configuración de impresora.
+Si aún no has configurado el kiosco en sí, consulta [Primeros Pasos](../getting-started/index.md) para obtener instrucciones de instalación, inicio de sesión, configuración de impresora y [Configuración de administrador](../getting-started/admin-settings.md), como el modo de estación atendida y el PIN del kiosco.
 :::

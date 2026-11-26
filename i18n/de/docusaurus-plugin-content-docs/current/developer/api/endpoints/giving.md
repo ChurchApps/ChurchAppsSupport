@@ -267,7 +267,7 @@ Verwaltet gespeicherte Zahlungsmethoden (Karten, Bankkonten) über die APIs der 
 | POST | `/addbankaccount` | JWT | Donations.Edit oder eigene personId | Ein Bankkonto über ein Token hinzufügen (veraltet; verwenden Sie `ach-setup-intent`). Body: `{ id, personId, customerId, email, name }` |
 | POST | `/updatebank` | JWT | Donations.Edit oder eigene personId | Bankkontodaten aktualisieren. Body: `{ paymentMethodId, personId, bankData, customerId }` |
 | POST | `/verifybank` | JWT | Donations.Edit oder eigener Kunde | Ein Bankkonto mit Kleinstbeträgen (Micro-Deposits) verifizieren. Body: `{ paymentMethodId, customerId, amountData }` |
-| DELETE | `/:id/:customerid` | JWT | Donations.Edit oder eigener Kunde | Eine Zahlungsmethode (Karte oder Bankkonto) löschen |
+| DELETE | `/:id/:customerid` | JWT | Donations.Edit oder eigener Kunde | Eine Zahlungsmethode (Karte oder Bankkonto) löschen. Gibt `409` mit `code: "payment_method_in_use"` zurück, wenn noch ein aktives wiederkehrendes Geschenk sie verwendet; kündigen oder verweisen Sie das Abonnement zuerst auf eine andere Methode |
 
 ## Ereignisprotokoll
 

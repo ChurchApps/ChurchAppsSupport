@@ -104,6 +104,16 @@ I-save ang anumang paghahanap sa custom field bilang [List](../people/lists.md).
 
 Para makita ang mga value ng isang field para sa lahat nang sabay-sabay, idagdag ito bilang column sa pahinang **People**. Palitan ang **View as** sa **Table**, i-click ang icon na **Select columns** sa header ng pahina, lumipat sa tab na **Custom**, at lagyan ng check ang field. Lalabas ang value ng bawat tao sa sarili nitong column sa tabi ng mga built-in. Tingnan ang [Showing Custom Fields as Columns](../people/searching-people.md#showing-custom-fields-as-columns).
 
+## Pag-export ng Custom Fields {#exporting-custom-fields}
+
+Kasama sa button na **Export** sa pahinang **People** ang iyong mga custom field. Ang file na `people.csv` ay may isang column bawat field, nakalagay pagkatapos ng mga karaniwang column at may heading ayon sa pangalan ng field. Isinusulat ang mga petsa bilang maikling petsa, ang mga sagot na Yes/No bilang *Yes* o *No*, at ang mga sagot na Multiple Choice bilang label ng opsyon. Tingnan ang [Exporting from the People Page](../people/exporting-data.md#exporting-from-the-people-page).
+
+## Pagtatakda ng Custom Field mula sa Workflow {#setting-a-custom-field-from-a-workflow}
+
+Maaaring punan ng isang hakbang ng [workflow](../serving/workflows.md) ang custom field para sa iyo. Magdagdag ng aksyong **Set Field** sa hakbang, piliin ang field sa ilalim ng **Custom fields**, at piliin ang value. Tumutugma ang value box sa uri ng field, kaya ang field na Yes/No ay nag-aalok ng **Yes** at **No**, at ang field na Multiple Choice ay nag-aalok ng mga opsyon nito. Tingnan ang [Setting a field](../serving/workflows.md#setting-a-field).
+
+Kung buburahin mo ang custom field na ginagamit ng aksyong **Set Field**, titigil sa pagtatakda ng anuman ang aksyong iyon. Minamarkahan ito ng step editor ng *This custom field no longer exists, so nothing will be set. Pick another field.*
+
 ## Ano ang Mangyayari sa Merge {#what-happens-on-merge}
 
 Kapag [nag-merge ka ng dalawang talaan ng tao](../people/adding-people.md), awtomatikong dinadala ang mga value ng custom field. Pinananatili ng taong itinatago mo ang sarili niyang mga value; para sa anumang field kung saan tanging ang tinanggal na tao ang may value, kinokopya ang value na iyon para walang mawala.

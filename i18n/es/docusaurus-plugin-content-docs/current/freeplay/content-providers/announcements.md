@@ -38,7 +38,7 @@ Una vez descargadas las diapositivas, aparece un elemento **Anuncios** cerca de 
 - Después de la última diapositiva, el bucle vuelve a empezar desde la primera
 - Si la carpeta tiene un único video, se repite en el mismo lugar
 
-El bucle se reproduce desde los archivos guardados en el dispositivo, así que sigue funcionando sin conexión a internet. Puede usar los mismos controles remotos que con cualquier otro contenido; consulte [Reproducir contenido](./playing-content.md).
+El bucle se reproduce desde los archivos guardados en el dispositivo, así que sigue funcionando sin conexión a internet. Puede usar los mismos controles remotos que con cualquier otro contenido; consulte [Reproducir contenido](./playing-content.md). Presione **Atrás** para detener el bucle; FreePlay abre la pantalla de **Descargas**, y la barra lateral está a un **Atrás** más.
 
 ## Actualizar las diapositivas
 

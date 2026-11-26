@@ -26,10 +26,10 @@ Todos los disparadores de abajo son de Subsplash. Las acciones son de B1.
 
 | Disparador de Subsplash | Acción de B1 |
 |---|---|
-| New Donation | Find Person → Add Donation (Create Person si no existe) |
+| New Donation | Find or Create Person → Add Donation |
 | New Pledge | Add Donation (con `notes` = "Pledge: …") |
 | New Person Created | Create Person |
-| Person Updated Profile | (no hay una acción directa en B1; regístrelo en una hoja de Google para revisión manual) |
+| Person Updated Profile | Find Person → Update Person (nombre, correo electrónico, teléfono celular) |
 | New Form Response | Create Person + (opcionalmente) Add Group Member según el formulario |
 
 Por ahora, Subsplash → B1 es la única dirección que admite la aplicación de Subsplash.
@@ -52,10 +52,10 @@ Siga la [guía de integración de Subsplash con Zapier](https://support.subsplas
 ### 3. Cree el Zap "registrar una donación" {#3-build-the-record-a-donation-zap}
 
 1. **Disparador**: Subsplash: New Donation
-2. **Acción**: B1.church: Find Person (por correo electrónico)
+2. **Acción**: B1.church: Find or Create Person (por correo electrónico; asigne el nombre, el apellido y el correo electrónico para los donantes nuevos)
 3. **Acción**: B1.church: Add Donation, usando el id de la persona del paso 2. Asigne el monto, la fecha, el fondo, method = "Online" y notes = el id de la transacción de Subsplash.
 
-*Find Person* de B1 detiene el Zap con un error "No person found" cuando nadie coincide, así que un paso de Filter o Path no puede bifurcarse según ese resultado. Para manejar a los donantes que dan por primera vez, active el manejo de errores de Zapier para el paso Find Person y, en su ruta de error, ejecute B1.church: Create Person → B1.church: Add Donation (usando el id de la persona recién creada).
+*Find or Create Person* compara la dirección de correo electrónico completa del donante y lo añade a B1 cuando nadie la tiene, así que los donantes que dan por primera vez no necesitan un paso aparte. La acción *Find Person* es la opción más estricta: detiene el Zap con un error "No person found" cuando nadie coincide.
 
 Active el Zap. Las futuras donaciones de Subsplash aparecerán en **B1Admin → Donations** en cuestión de segundos.
 

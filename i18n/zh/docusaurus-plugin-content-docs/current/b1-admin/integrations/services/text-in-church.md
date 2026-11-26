@@ -27,7 +27,7 @@ description: "通过 Zapier 将 B1 Admin 与 Text In Church 连接：建立 API 
 | B1 → Text In Church | B1 `person.created` | Create/Update Person + Add to Group |
 | B1 → Text In Church | B1 `form.submission.created` | 透过相关团队发送短信 |
 | B1 → Text In Church | B1 `group.member.added` | Add to Group（同步小组成员资格） |
-| Text In Church → B1 | Connect Card Submitted | B1：Create Person + Add Group Member |
+| Text In Church → B1 | Connect Card Submitted | B1：Find or Create Person + Add Group Member |
 | Text In Church → B1 | Person Created | B1：Create Person |
 | Text In Church → B1 | Person Joined Group | B1：Add Group Member |
 
@@ -53,10 +53,10 @@ Text In Church 的操作还包括 *Send Text Message*、*Send Voice Broadcast*�
 这是最常见的方向。从 TIC 提交的连接卡会自动成为 B1 的新人员。
 
 1. **触发器**——Text In Church：Connect Card Submitted。
-2. **操作**——B1.church：Find Person（依电子邮件）。
+2. **操作**——B1.church：Find or Create Person（依电子邮件；为新联络人映射名字、姓氏和电子邮件）。
 3. **操作**——B1.church：Add Group Member，加入"New Contact"小组，使用第 2 步中该人员的 ID。
 
-当没有人符合条件时，B1 的 *Find Person* 会以"No person found"错误停止 Zap，因此 Path 无法据此分支。对于新联络人，请为 Find Person 步骤开启 Zapier 的错误处理，并在其错误路径中执行 B1.church：Create Person，然后执行 Add Group Member。
+*Find or Create Person* 会比对完整的电子邮件地址；若 B1 中没有此人，则会将该联络人新增到 B1，因此新联络人无需额外步骤。
 
 开启 Zap。之后通过 TIC 提交的连接卡会自动进入 **B1Admin → People**。
 
@@ -71,7 +71,7 @@ Text In Church 的操作还包括 *Send Text Message*、*Send Voice Broadcast*�
 ### 同步小组成员资格 {#mirror-group-membership}
 
 - **触发器**——B1.church：New Group Member，依特定的 `groupId` 筛选
-- **操作**——Text In Church：Add to Group（同一人员，镜像小组）。如果你要完整同步，请搭配 `group.member.removed` 的 Zap。
+- **操作**——Text In Church：Add to Group（同一人员，镜像小组）。如果你要完整同步，请搭配一个以 B1.church 的 Removed Group Member 为触发器的 Zap。
 
 ### 有人加入时通知负责人 {#page-a-leader-when-someone-joins}
 

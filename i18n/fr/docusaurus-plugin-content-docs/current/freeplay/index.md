@@ -22,7 +22,7 @@ Notre **<a href="/guides/freeplay-b1admin" target="_blank">guide de configuratio
 ## Fonctionnalités principales
 
 - **Lecture hors ligne** - Téléchargez à l'avance les vidéos et les diapositives d'images afin de ne jamais dépendre du Wi-Fi pendant les services
-- **Gestion des téléchargements** - Consultez et gérez tout le contenu téléchargé depuis **Paramètres** > **Téléchargements**
+- **Gestion des téléchargements** - Consultez et gérez tout le contenu téléchargé depuis **Paramètres** > **Téléchargements**, et laissez FreePlay supprimer les anciens téléchargements lorsque l'espace de stockage manque -- voir [Téléchargements et stockage](./getting-started/downloads-and-storage.md)
 - **Mode programmé** - Créez des playlists et placez-les dans un calendrier sur [admin.freeplay.church](https://admin.freeplay.church) : les téléviseurs jumelés les lisent aux bons moments, sans que personne n'appuie sur Démarrer -- voir [Mode programmé](./scheduled-mode/index.md)
 - **Jumelage de plan** - Reliez votre appareil à un plan de service de l'église pour un contenu coordonné entre les salles
 - **Fournisseurs de contenu** - Parcourez et téléchargez du contenu provenant de sources externes comme [Lessons.church](/docs/lessons-church/), Bible Project, Dropbox et OneDrive
@@ -36,10 +36,10 @@ Lorsque vous lancez FreePlay, l'application se connecte à vos fournisseurs de c
 
 ## Sections
 
-- **[Premiers pas](./getting-started/index.md)** - Installer l'application, la lancer et choisir le mode de connexion
-- **[Mode programmé](./scheduled-mode/index.md)** - Jumeler des téléviseurs à un calendrier et les gérer dans FreePlay Admin
-- **[Mode plan](./plan-mode/index.md)** - Jumeler à un plan de service de l'église
-- **[Fournisseurs de contenu](./content-providers/index.md)** - Se connecter à des sources de contenu externes
+- **[Premiers pas](./getting-started/index.md)** - Installer l'application, la lancer et choisir le mode de connexion. Comprend [Choisir un appareil](./getting-started/choosing-a-device.md), [Choisir un mode d'association](./getting-started/pairing-modes.md), [Téléchargements et stockage](./getting-started/downloads-and-storage.md) et [Dépannage de FreePlay](./getting-started/troubleshooting.md)
+- **[Mode programmé](./scheduled-mode/index.md)** - Jumeler des téléviseurs à un calendrier et les gérer dans FreePlay Admin. Commence par [Se repérer dans FreePlay Admin](./scheduled-mode/getting-around-freeplay-admin.md)
+- **[Mode plan](./plan-mode/index.md)** - Jumeler à un plan de service de l'église et [lire le plan du jour](./plan-mode/playing-todays-plan.md)
+- **[Fournisseurs de contenu](./content-providers/index.md)** - Se connecter à des sources de contenu externes, parcourir et télécharger, et diffuser les annonces en boucle
 
 :::info
 FreePlay fait partie de la suite [ChurchApps](https://churchapps.org) d'outils gratuits et open source destinés aux églises.

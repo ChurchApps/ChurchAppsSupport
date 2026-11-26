@@ -21,16 +21,17 @@ Si quelqu'un accompagne votre famille en visite et doit s'enregistrer avec votre
 
 ## Comment ajouter un visiteur
 
-1. Depuis l'**écran de vérification du foyer**, appuyez sur le bouton **Add Guest** situé sous la liste des membres du foyer.
-2. Le formulaire d'ajout de visiteur apparaît avec deux champs :
+1. Depuis l'**écran de vérification du foyer**, appuyez sur **Add a Guest** situé sous la liste des membres du foyer.
+2. Le formulaire **Add Guest** apparaît avec ces champs :
    - **First Name** -- Saisissez le prénom du visiteur.
    - **Last Name** -- Saisissez le nom de famille du visiteur.
-3. Appuyez sur le bouton **Add Guest** pour enregistrer.
+   - **Email** (facultatif) -- Saisissez l'adresse courriel du visiteur afin que l'église puisse faire le suivi. Laissez vide pour l'ignorer.
+3. Appuyez sur **Add Guest** pour enregistrer.
 
-Le visiteur est ajouté à votre foyer et vous êtes ramené à l'écran de vérification du foyer. Le nouveau visiteur apparaîtra dans votre liste de membres aux côtés de vos autres membres de famille.
+Le visiteur est ajouté à votre foyer et vous êtes ramené à l'écran de vérification du foyer. Le nouveau visiteur apparaît dans votre liste de membres aux côtés de vos autres membres de famille, avec son type d'enregistrement déjà réglé sur **Guest** : il compte ainsi dans la capacité des visiteurs de la salle et s'imprime comme visiteur sur les étiquettes conçues pour afficher le type d'enregistrement. Si l'enregistrement échoue, le formulaire affiche **Couldn't add the guest. Please try again.**
 
 :::info
-Si le nom du visiteur correspond à une personne déjà dans le système qui n'est pas membre, l'application se liera à cet enregistrement existant au lieu de créer un doublon. Cela permet de maintenir la base de données de votre église propre.
+Si le nom du visiteur correspond à une personne déjà dans le système qui n'est pas membre, l'application se liera à cet enregistrement existant au lieu de créer un doublon. Cela permet de maintenir la base de données de votre église propre. L'adresse courriel n'est enregistrée que pour une nouvelle fiche ; une fiche existante n'est pas modifiée.
 :::
 
 ## Après l'ajout d'un visiteur

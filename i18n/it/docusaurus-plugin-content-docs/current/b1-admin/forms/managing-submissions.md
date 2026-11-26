@@ -28,7 +28,7 @@ Una volta che il tuo modulo è attivo, le risposte inizieranno ad arrivare. La s
 La scheda contiene due riquadri:
 
 - **Riepilogo delle risposte** -- Per ogni domanda a scelta multipla, a casella di controllo e sì/no, un conteggio di quante persone hanno scelto ciascuna risposta.
-- **Risultati delle risposte** -- Una tabella di ogni risposta, con il conteggio delle risposte. Ogni riga mostra per chi è la risposta (**Inviata per** nei moduli Persone, **Inviata da** nei moduli Autonomi, oppure **Anonimo**) e la **Data di invio**, seguite da una colonna per ogni domanda del modulo, nell'ordine del modulo. Se il tuo modulo ha molte domande, scorri la tabella lateralmente per vedere il resto delle colonne. Fai clic sul nome di una persona per aprire la sua scheda.
+- **Risultati delle risposte** -- Una tabella di ogni risposta, con il conteggio delle risposte. Ogni riga mostra per chi è la risposta (**Inviata per** nei moduli Persone, **Inviata da** nei moduli Autonomi, oppure **Anonimo**) e la **Data di invio**, seguite da una colonna per ogni domanda del modulo, nell'ordine del modulo. [Le intestazioni di sezione](./creating-forms.md#adding-section-headings) non raccolgono risposte, quindi non hanno una colonna né qui né nell'esportazione. Se il tuo modulo ha molte domande, scorri la tabella lateralmente per vedere il resto delle colonne. Fai clic sul nome di una persona per aprire la sua scheda.
 
 Fai clic su **Esporta** in uno dei due riquadri per scaricare le risposte come file CSV, una riga per ogni risposta. Fai clic sull'icona **Stampa** (stampante) per stampare il riepilogo e la tabella dei risultati, con l'intestazione del nome della tua chiesa.
 
@@ -74,7 +74,7 @@ I dati raccolti tramite i moduli possono aiutarti a:
 - Riscuotere pagamenti per eventi o programmi
 
 :::info
-I membri del modulo con ruolo **Amministratore** o **Solo visualizzazione** possono accedere alla scheda **Risposte al modulo**. Assicurati che le persone giuste del tuo team abbiano accesso ai moduli di cui hanno bisogno, gestendo i ruoli nella scheda **Membri del modulo**.
+La scheda **Risposte al modulo** compare per chi ha il permesso **Amministrazione moduli** e per i membri del modulo con accesso **Amministratore** o **Solo visualizzazione** a quel modulo. Chi ha solo **Modifica moduli** legge le risposte di una persona dalla sua scheda persona. Assicurati che le persone giuste del tuo team abbiano accesso ai moduli di cui hanno bisogno, gestendo i ruoli nella scheda **Membri del modulo** -- vedi [Accesso e permessi dei moduli](./form-access.md).
 :::
 
 :::info
@@ -88,5 +88,6 @@ Se un modulo **Autonomo** è impostato per creare una scheda persona, le rispost
 ## Prossimi passi {#next-steps}
 
 - Scopri come costruire e personalizzare i moduli in [Creare moduli](./creating-forms.md)
+- Decidi chi deve leggere le risposte con [Accesso e permessi dei moduli](./form-access.md)
 - Aggiungi alla tua [rubrica persone](../people/adding-people.md) le persone che hanno inviato risposte, per un follow-up continuo
 - [Collega un modulo a un gruppo](./creating-forms.md#linking-a-form-to-a-group) così i suoi leader possono leggere le risposte, oppure [aggiungi automaticamente chi invia il modulo al gruppo](./creating-forms.md#automatically-adding-submitters-to-a-group) così un modulo di iscrizione autonomo crea il proprio elenco

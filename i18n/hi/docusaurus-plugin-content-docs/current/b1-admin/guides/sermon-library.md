@@ -58,6 +58,8 @@ sermons जोड़ने से पहले playlists बनाएँ। इ�
 2. एक **Playlist** और **Video Provider** (YouTube, Vimeo, Facebook, या Custom Embed Url) चुनें, फिर video का link या ID चिपकाएँ
 3. YouTube और Vimeo के लिए, video से title, description, thumbnail, duration, और publish date भरने के लिए **Fetch** पर क्लिक करें, फिर **Save** पर क्लिक करें
 
+अगर किसी import में ऐसे videos आ जाएँ जो आप नहीं चाहते, तो sermon सूची में उन्हें चुनें और उन्हें एक साथ हटाने के लिए **Delete Selected** पर क्लिक करें। देखें [एक साथ कई sermons हटाना](../sermons/managing-sermons.md#deleting-several-sermons-at-once)।
+
 ## चरण 4: Live Streaming सेट करें {#step-4-set-up-live-streaming}
 
 अपना YouTube channel जोड़ें ताकि आपकी B1 साइट आपका live stream अपने-आप पहचान ले।
@@ -81,6 +83,10 @@ sermons जोड़ने से पहले playlists बनाएँ। इ�
 1. आगंतुक library ब्राउज़ कर सकें इसके लिए अपनी B1 वेबसाइट के किसी पेज पर **Sermons** element जोड़ें
 2. live viewing अनुभव के लिए **Stream** element जोड़ें
 
+:::tip
+अपनी साइट के navigation में एक "Latest Sermon" लिंक जोड़ें जो `/sermons/latest` की ओर इंगित करे। यह हमेशा आपका सबसे नया sermon खोलता है, इसलिए आपको उसे कभी अपडेट नहीं करना पड़ता। देखें [सबसे नए sermon का लिंक](../sermons/managing-sermons.md#linking-to-the-latest-sermon)।
+:::
+
 ## चरण 6: Mobile पर पहुँच {#step-6-mobile-access}
 
 सदस्य किसी भी device से sermons और live services देख सकते हैं।
@@ -102,5 +108,7 @@ live chat सुविधा आपकी ऑनलाइन मंडली क
 - [Bulk Import](../sermons/bulk-import.md) — YouTube या Vimeo से इंपोर्ट करें
 - [Managing Sermons](../sermons/managing-sermons.md) — व्यक्तिगत sermons जोड़ें और संपादित करें
 - [Live Streaming](../sermons/live-streaming.md) — live services कॉन्फ़िगर करें
+- [Stream Settings](../sermons/stream-settings.md) — chat, content tabs, और stream पेज
+- [Podcast Feed](../sermons/podcast-feed.md) — podcast apps के लिए स्वचालित RSS feed
 - [Sermons (Members)](../../b1-church/content/sermons.md) — सदस्यों के लिए sermon देखने का अनुभव
 - [Live Streaming (Members)](../../b1-church/content/live-streaming.md) — सदस्यों के लिए live stream अनुभव

@@ -104,6 +104,16 @@ Guarde cualquier búsqueda con campos personalizados como una [Lista](../people/
 
 Para ver los valores de un campo para todos a la vez, agréguelo como columna en la página **Personas**. Cambie **Ver como** a **Tabla**, haga clic en el icono **Seleccionar columnas** en el encabezado de la página, cambie a la pestaña **Personalizado** y marque el campo. El valor de cada persona aparece en su propia columna junto a las integradas. Consulte [Mostrar campos personalizados como columnas](../people/searching-people.md#showing-custom-fields-as-columns).
 
+## Exportar campos personalizados
+
+El botón **Exportar** de la página **Personas** incluye sus campos personalizados. El archivo `people.csv` tiene una columna para cada campo, colocada después de las columnas estándar y con el nombre del campo como encabezado. Las fechas se escriben en formato corto, las respuestas Sí/No como *Sí* o *No*, y las respuestas de Opción múltiple con la etiqueta de la opción. Consulte [Exportar desde la página de Personas](../people/exporting-data.md#exporting-from-the-people-page).
+
+## Asignar un campo personalizado desde un flujo de trabajo
+
+Un paso de un [flujo de trabajo](../serving/workflows.md) puede completar un campo personalizado por usted. Añada una acción **Asignar campo** al paso, elija el campo en **Campos personalizados** y seleccione el valor. El cuadro de valor coincide con el tipo del campo: un campo Sí/No ofrece **Sí** y **No**, y un campo de Opción múltiple ofrece sus opciones. Consulte [Asignar un campo](../serving/workflows.md#setting-a-field).
+
+Si elimina un campo personalizado que usa una acción **Asignar campo**, esa acción deja de asignar valores. El editor del paso la marca con el aviso *Este campo personalizado ya no existe, así que no se asignará nada. Elija otro campo.*
+
 ## Qué pasa al combinar {#what-happens-on-merge}
 
 Cuando [combina dos registros de personas](../people/adding-people.md), los valores de los campos personalizados se trasladan automáticamente. La persona que conserva mantiene sus propios valores; para cualquier campo en el que solo la persona eliminada tenía un valor, ese valor se copia para que no se pierda nada.

@@ -55,7 +55,7 @@ Slack webhook URL को गुप्त मानें। जिसके प�
 
 सूची से webhook दोबारा खोलें और **Send Test Event** पर क्लिक करें। B1 आपके टिक किए गए पहले event का नमूना भेजता है, इसलिए एक-दो सेकंड में आपके Slack channel में ऐसा संदेश दिखेगा
 
-> 💝 New donation: $50.00
+> 💝 New donation: $50.00 from Sample Person
 
 और उसी स्क्रीन की **Recent Deliveries** तालिका में `succeeded` स्थिति वाली नई पंक्ति दिखेगी। बस हो गया।
 
@@ -85,15 +85,27 @@ Slack webhook URL को गुप्त मानें। जिसके प�
 |---|---|
 | `person.created` | 👤 New person added: Jordan Rivera |
 | `person.updated` | 👤 Person updated: Jordan Rivera |
+| `person.destroyed` | 👤 A person was removed |
 | `group.created` | 👥 New group created: Tuesday Bible Study |
-| `group.member.added` | ➕ Someone was added to a group |
-| `donation.created` | 💝 New donation: $50.00 |
-| `donation.updated` | 💝 Donation updated: $75.00 |
-| `attendance.recorded` | ✅ Attendance recorded |
-| `form.submission.created` | 📝 New form submission received |
+| `group.updated` | 👥 Group updated: Tuesday Bible Study |
+| `group.destroyed` | 👥 A group was removed |
+| `group.member.added` | ➕ Jordan Rivera was added to Tuesday Bible Study |
+| `group.member.removed` | ➖ Jordan Rivera was removed from Tuesday Bible Study |
+| `household.created` | 🏠 New household: Rivera |
+| `household.updated` | 🏠 Household updated: Rivera |
+| `household.destroyed` | 🏠 A household was removed |
+| `donation.created` | 💝 New donation: $50.00 from Jordan Rivera |
+| `donation.updated` | 💝 Donation updated: $75.00 from Jordan Rivera |
+| `attendance.recorded` | ✅ Attendance recorded for Jordan Rivera |
+| `session.created` | 📋 New attendance session created for Tuesday Bible Study |
+| `form.submission.created` | 📝 New form submission received: Connect Card |
 | `event.created` | 📅 New event: Easter Service |
+| `event.updated` | 📅 Event updated: Easter Service |
+| `event.destroyed` | 📅 An event was removed |
 
-पूरी सूची [webhook event catalog](/docs/developer/api/webhooks#event-catalog) में है — उसमें का कोई भी event Slack/Discord पर भेजा जा सकता है।
+कोई donor जुड़ा न हो तो उपहार के नाम वाला भाग छूट जाता है, और US dollars के अलावा किसी मुद्रा की राशि *50.00 EUR* जैसी दिखती है।
+
+पूरी सूची [webhook event catalog](/docs/developer/api/webhooks#event-catalog) में है — उसमें का कोई भी event Slack/Discord पर भेजा जा सकता है। वे छह events जिनका अपना कोई संदेश नहीं है (`group.member.requested`, `attendance.checkout`, `registration.created`, `registration.cancelled`, `list.member.added`, और `list.member.removed`) एक घंटी और उसके बाद event का नाम पोस्ट होते हैं, जैसे *🔔 registration.created*।
 
 ## हर विषय के लिए एक Channel {#one-channel-per-topic}
 
@@ -107,15 +119,15 @@ Slack webhook URL को गुप्त मानें। जिसके प�
 
 ## Deliveries की जाँच {#inspecting-deliveries}
 
-webhook editor की **Recent Deliveries** तालिका अंतिम 50 प्रयास दिखाती है। किसी पंक्ति पर क्लिक करें और ठीक वह payload देखें जो भेजा गया, और जो response वापस आया। Slack connector के लिए payload `{"text":"💝 New donation: $50.00"}` होता है — कच्चा `{event,churchId,...}` envelope नहीं — क्योंकि B1 भेजने से पहले उसका रूप बदल देता है।
+webhook editor की **Recent Deliveries** तालिका अंतिम 50 प्रयास दिखाती है। किसी पंक्ति पर क्लिक करें और ठीक वह payload देखें जो भेजा गया, और जो response वापस आया। Slack connector के लिए payload `{"text":"💝 New donation: $50.00 from Jordan Rivera"}` होता है — कच्चा `{event,churchId,...}` envelope नहीं — क्योंकि B1 भेजने से पहले उसका रूप बदल देता है।
 
 अगर कुछ विफल हुआ (जब B1 अभी भी पुनः प्रयास कर रहा हो तो एक पीला `failed` badge, या हार मानने के बाद लाल `exhausted` badge), तो **Response** कॉलम HTTP status दिखाता है और पंक्ति का dialog response body दिखाता है, ताकि आप देख सकें कि Slack या Discord को क्या पसंद नहीं आया — आमतौर पर URL में कॉपी/पेस्ट की गलती। वह delivery फिर से भेजने के लिए **Redeliver** पर क्लिक करें।
 
 ## समस्या निवारण {#troubleshooting}
 
 - **कोई संदेश नहीं आता + delivery स्थिति `400`** — आमतौर पर Connector Type **Standard** पर है, पर URL Slack/Discord का है। Slack/Discord कच्चा envelope अस्वीकार करते हैं। dropdown को **Slack** या **Discord** पर बदलें और परीक्षण फिर से भेजें।
-- **Webhook अपने-आप बंद हो गया** — B1 हर विफल delivery को लगभग पाँच दिनों तक फिर से प्रयास करता है। अगर लगातार तीन deliveries के पुनः प्रयास समाप्त हो जाएँ, तो B1 webhook बंद कर देता है (उसकी स्थिति **Disabled** दिखती है)। URL ठीक करें (या Slack/Discord पर उसे बदलें), **Active** फिर से चालू करें, और सेव करें।
-- **संदेश आया पर विवरण गायब है** — हर चैट प्लेटफ़ॉर्म संदेश के आकार पर सीमा लगाता है। B1 के संदेश डिज़ाइन से एक-पंक्ति वाले हैं; समृद्ध सूचनाओं के लिए [Zapier](./zapier.md) या [Make](./make.md) का उपयोग करें ताकि उनके Slack actions से पूरा Slack संदेश बने।
+- **Webhook अपने-आप बंद हो गया** — B1 हर विफल delivery को बढ़ते अंतराल के साथ लगभग ग्यारह दिनों तक फिर से प्रयास करता है। अगर लगातार तीन deliveries के पुनः प्रयास समाप्त हो जाएँ, तो B1 webhook बंद कर देता है (उसकी स्थिति **Disabled** दिखती है)। URL ठीक करें (या Slack/Discord पर उसे बदलें), **Active** फिर से चालू करें, और सेव करें।
+- **संदेश आया पर विवरण गायब है** — हर चैट प्लेटफ़ॉर्म संदेश के आकार पर सीमा लगाता है। B1 के संदेश डिज़ाइन से एक-पंक्ति वाले हैं; समृद्ध सूचनाओं के लिए [Zapier](./zapier.md) का उपयोग करें ताकि उसके Slack actions से पूरा Slack संदेश बने।
 
 ## बाद में Connector Types बदलना {#switching-connector-types-later}
 
@@ -124,5 +136,4 @@ webhook editor की **Recent Deliveries** तालिका अंतिम 5
 ## यह भी देखें {#see-also}
 
 - [Zapier](./zapier.md) — B1 events से शुरू होने वाले बहु-चरण workflows के लिए
-- [Make](./make.md) — visual scenario builder
 - [Webhooks (developer reference)](/docs/developer/api/webhooks) — अगर आप कभी webhook को अपने सर्वर पर इंगित करें तो पूरा payload और signature प्रारूप

@@ -71,7 +71,7 @@ O Commons é a fila de moderação compartilhada para conteúdo enviado por usu�
 
 ### Acessando o Commons
 
-1. Acesse a aba **Commons** no painel de Administração do servidor.
+1. Escolha **Commons** na lista à esquerda do painel de Administração do servidor.
 2. Você verá três subabas: **Fila**, **Denúncias** e **Recursos**.
 
 Uma função limitada de **editor de músicas** também pode ver a aba Fila, mas fica impedida de aprovar envios que alterem os direitos ou o licenciamento de uma música.
@@ -102,7 +102,7 @@ Veja a página [Arquitetura de conteúdo do Commons](/docs/developer/architectur
 
 As igrejas não podem enviar e-mails escritos por elas (e-mail de grupo, acompanhamentos de formulários, e-mails de fluxos de trabalho e convites de contas) até que um administrador do servidor as aprove. Isso impede que igrejas cadastradas por robôs usem o endereço de envio compartilhado do ChurchApps para spam.
 
-1. Abra a aba **Igrejas** no painel de Administração do servidor.
+1. Escolha **Igrejas** na lista à esquerda do painel de Administração do servidor.
 2. Cada igreja mostra um selo **E-mail de grupo**: **Aprovado** (verde) ou **Não aprovado** (contorno).
 3. Clique no selo e confirme para aprovar a igreja ou para revogar uma aprovação.
 

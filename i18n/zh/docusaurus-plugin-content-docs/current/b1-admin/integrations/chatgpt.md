@@ -42,7 +42,7 @@ description: "使用 API 密钥将 ChatGPT 连接到你教会的 B1 资料，即
 
 1. 登录 [B1 Admin](https://admin.b1.church)，然后前往 [Settings → Developer](https://admin.b1.church/settings/developer)。
 2. 在 **API Keys** 标签页中，点击 **New API Key**，并将其命名为 `ChatGPT`。
-3. **权限范围（Scopes）**：勾选 ChatGPT 可以执行的操作。每个区域都有 **read**（只读）和 **write**（可更改）两个方框。如果不确定，可先只勾选 **read** 方框。
+3. **权限范围（Scopes）**：勾选 ChatGPT 可以执行的操作。大多数区域都有 **read**（只读）和 **write**（可更改）两个方框；表单只有 **forms:write** 方框。如果不确定，可先只勾选 **read** 方框。
 4. 点击 **Save**，然后点击 **Copy** 复制密钥（它以 `cak_` 开头）。该密钥只会显示一次。
 
 ---

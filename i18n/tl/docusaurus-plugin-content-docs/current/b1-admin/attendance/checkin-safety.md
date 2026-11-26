@@ -37,7 +37,7 @@ Ang parehong seksyong **Check-In Capacity** sa grupo ay may kasamang mga patakar
 
 Nabibilang ang mga volunteer sa mga patakarang ito kapag nag-check in sila gamit ang uri na **Volunteer** sa kiosk (tingnan ang [Mga Uri ng Check-In](#check-in-types) sa ibaba).
 
-### Pagpili sa Warn o Block
+### Pagpili sa Warn o Block {#choosing-warn-vs-block}
 
 Ang higpit ng pagpapatupad ng mga ratio ay isang setting para sa buong simbahan:
 
@@ -52,14 +52,14 @@ Ang Capacity at Closed for Check-In ay palaging mahigpit na limitasyon — ang p
 
 ## Mga Uri ng Check-In {#check-in-types}
 
-Itinatala ng bawat check-in kung ang tao ay **Member**, **Guest**, o **Volunteer**. Pinipili ang uri gamit ang mga chip sa household screen ng kiosk (ang Member ang default). Nakakaapekto ang mga uri sa mga patakarang pangkaligtasan — ang mga volunteer ang nagbibigay ng saklaw sa ratio, at ang mga bisita ay nabibilang sa Guest Capacity ng silid.
+Itinatala ng bawat check-in kung ang tao ay **Member**, **Guest**, o **Volunteer**. Pinipili ang uri gamit ang mga chip sa household screen ng kiosk (ang Member ang default); sa isang [manned station](../../b1-checkin/getting-started/admin-settings.md), ang volunteer na nagpapatakbo ng kiosk ang pumipili nito. Nakakaapekto ang mga uri sa mga patakarang pangkaligtasan — ang mga volunteer ang nagbibigay ng saklaw sa ratio, at ang mga bisita ay nabibilang sa Guest Capacity ng silid.
 
 ## Gabay sa Edad at Grade ng Silid {#age-and-grade-room-guidance}
 
 Maaari kayong magtakda ng saklaw ng edad o grade sa bawat silid para magabayan ng kiosk ang mga pamilya sa angkop na silid:
 
 - Sa mga setting ng grupo, gamitin ang seksyong **Age & Grade** para itakda ang minimum/maximum na edad (taon at buwan) at/o grade para sa silid.
-- Sa kiosk, naka-highlight ang mga silid na akma sa bata at malabo ang mga hindi. Maaari pa ring piliin ang malabong silid kung may kumpirmasyon ng staff — hindi kailanman ganap na humaharang ang gabay na ito.
+- Sa kiosk, naka-highlight ang mga silid na akma sa bata at malabo ang mga hindi. Maaari pa ring piliin ang malabong silid kung may kumpirmasyon ng staff — hindi kailanman ganap na humaharang ang gabay na ito. Minamarkahan ng kiosk ang bawat silid bilang **Eligible**, **Outside age range**, o **Closed**; tingnan ang [Age and Grade Guidance](../../b1-checkin/check-in/group-assignment.md#age-and-grade-guidance).
 
 Nagpapalit ang mga grade sa **grade promotion date** ng inyong simbahan:
 
@@ -78,11 +78,13 @@ Maaaring magkaroon ang bawat sambahayan ng listahan ng mga taong pinapayagan —
 
 I-click ang status chip ng isang tao sa card para magpalit sa pagitan ng Trusted at Not Authorized.
 
+Kapag ang isang pickup person ay idinagdag mula sa people search (kaya naka-link sa record ng tao), lalabas ang phone number niya sa ilalim ng pangalan niya sa card na **Pickup**: ang mobile number, o ang home o work number kung walang mobile. I-click ito para tumawag. Ang mga idinagdag sa pangalan lamang ay walang lalabas na phone.
+
 :::tip
 Magdagdag ng mga larawan sa mga mapagkakatiwalaang sumusundo hangga't maaari — ipinapakita ng check-out screen ang larawan para makumpirma ng mga volunteer sa pamamagitan ng paningin ang taong nasa harap nila.
 :::
 
-## Page-a-Parent at Emergency Broadcast
+## Page-a-Parent at Emergency Broadcast {#page-a-parent-and-emergency-broadcast}
 
 Parehong nagpapadala ng text message ang dalawang tampok sa pamamagitan ng nakakonektang texting provider ng inyong simbahan — walang built-in na SMS service, kaya dapat munang i-configure ang isa sa mga sinusuportahang provider.
 
@@ -92,6 +94,13 @@ Parehong nagpapadala ng text message ang dalawang tampok sa pamamagitan ng nakak
 Awtomatikong nilalaktawan ang mga taong nag-opt out sa mga text, o walang mobile number na nakatala — iuulat ng kiosk kung ilang mensahe ang naipadala at ilan ang nalaktawan.
 
 Tingnan ang gabay sa panig ng kiosk sa [Check-Out at Kaligtasan ng Bata](../../b1-checkin/check-in/checking-out.md).
+
+## Pagrepaso ng mga Check-Out {#reviewing-check-outs}
+
+Sa istasyong may bantay na kiosk, hinahanap ng staff ang pamilya sa pamamagitan ng security code, o sa apelyido o phone number kapag nawawala ang pickup label, at maaaring i-check out ang ilan sa mga bata habang nananatili ang iba. Itinatala ng bawat check-out ang oras at kung sino ang sumundo sa bata. Maaaring suriin ito ng staff sa B1 Admin:
+
+- **Today, by room** -- Sa pahina ng Attendance, i-click ang **Today** sa tabi ng kuwarto para makita kung sino ang naroon pa at sino na ang nasundo. Tingnan ang [Seeing Who Is in a Room Today](index.md#seeing-who-is-in-a-room-today).
+- **By session or person** -- Ipinapakita ng attendance list ng session at ng attendance history ng bawat tao ang **Checked In By**, **Checked Out**, at **Picked Up By**. Tingnan ang [Check-In Details](recording-attendance.md#check-in-details).
 
 ## Mga Kaugnay na Artikulo
 

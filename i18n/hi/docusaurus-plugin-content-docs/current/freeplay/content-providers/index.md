@@ -15,14 +15,16 @@ description: "FreePlay TV ऐप में Lessons.church, Dropbox, OneDrive औ
 
 FreePlay में वर्तमान में निम्नलिखित प्रदाता शामिल हैं:
 
-- **[Lessons.church](../../lessons-church/index.md)** - निःशुल्क, ओपन-सोर्स बाल सेवकाई पाठ्यक्रम
-- **Bible Project** - बाइबल की खोज करने वाले वीडियो और संसाधन
-- **SignPresenter** - चर्चों के लिए प्रस्तुति और साइनेज सामग्री
-- **B1.church** - आपके अपने B1 चर्च सेटअप की सामग्री
-- **GO! Curriculum** - gocurriculum.com का पाठ्यक्रम, आयु वर्ग के अनुसार व्यवस्थित: पहले **Elementary** और **Preschool**, फिर संग्रह और पाठ। आपको केवल वही आयु वर्ग और वीडियो दिखते हैं जो आपकी Go सदस्यता में शामिल हैं
-- **Dropbox** - अपने Dropbox से चित्र और वीडियो ब्राउज़ करें और चलाएँ
-- **Jesus Film Project** - Jesus Film Project की फ़िल्में और वीडियो क्लिप
-- **OneDrive** - अपने Microsoft OneDrive से चित्र, वीडियो और ऑडियो ब्राउज़ करें और चलाएँ
+- **SignPresenter** - चर्चों के लिए प्रस्तुति और साइनेज सामग्री। QR कोड और एक छोटे कोड से कनेक्ट होता है
+- **[Lessons.church](../../lessons-church/index.md)** - निःशुल्क, ओपन-सोर्स बाल सेवकाई पाठ्यक्रम। साइन इन की आवश्यकता नहीं
+- **B1.Church** - आपके अपने B1 Admin सेटअप की वर्तमान सेवा योजना। QR कोड और एक छोटे कोड से कनेक्ट होता है, और **Today's Plan** दे सकता है -- देखें [आज की योजना चलाना](../plan-mode/playing-todays-plan.md)
+- **Bible Project** - बाइबल की खोज करने वाले वीडियो और संसाधन। साइन इन की आवश्यकता नहीं
+- **Dropbox** - अपने Dropbox से चित्र और वीडियो ब्राउज़ करें और चलाएँ। अपने फ़ोन से साइन इन करें
+- **Jesus Film Project** - Jesus Film Project की फ़िल्में और वीडियो क्लिप। साइन इन की आवश्यकता नहीं
+- **GO! Curriculum** - gocurriculum.com का पाठ्यक्रम, आयु वर्ग के अनुसार व्यवस्थित: पहले **Elementary** और **Preschool**, फिर संग्रह और पाठ। आपको केवल वही आयु वर्ग और वीडियो दिखते हैं जो आपकी Go सदस्यता में शामिल हैं। अपने फ़ोन से साइन इन करें
+- **OneDrive** - अपने Microsoft OneDrive से चित्र, वीडियो और ऑडियो ब्राउज़ करें और चलाएँ। अपने Microsoft खाते से अपने फ़ोन से साइन इन करें
+
+कार्ड **Content Providers** स्क्रीन पर इसी क्रम में दिखते हैं। हर साइन-इन विधि के लिए [प्रदाताओं से कनेक्ट करना](./connecting-providers.md) देखें।
 
 :::note
 Google Drive और FreeShow अब FreePlay TV ऐप में नहीं दिखाए जाते। अपने टीवी पर Google Drive की सामग्री उपयोग करने के लिए, उसे [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers) में कनेक्ट करें, फ़ाइलों को एक प्लेलिस्ट में जोड़ें, और उस प्लेलिस्ट को शेड्यूल करें।
