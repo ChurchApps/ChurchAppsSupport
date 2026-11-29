@@ -205,7 +205,7 @@ Jokainen palvelu on yhdistetty vastaavaan GitHub-repositorioon. Muutokset `main`
 
 Jos haluat lukita tietyn version, vaihda kunkin palvelun **Branch**-asetukseksi tagi tai julkaisuhaara. Tämä on suositeltu asetus tuotantoon, koska automaattinen julkaisu `main`-haarasta ottaa mukaan keskeneräisen työn.
 
-## Kustannukset
+## Kustannukset {#costs}
 
 Todelliset arviot pienelle seurakunnalle (alle 200 jäsentä, vähäinen liikenne):
 

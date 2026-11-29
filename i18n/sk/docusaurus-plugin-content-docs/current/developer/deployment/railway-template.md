@@ -205,7 +205,7 @@ Každá služba je prepojená so zodpovedajúcim repozitárom na GitHub. Nahrani
 
 Ak chcete pripnúť konkrétnu verziu, zmeňte nastavenie **Branch** každej služby na tag alebo vetvu vydania. Pre produkciu sa to odporúča. Automatické nasadzovanie z `main` by vám priniesť aj prácu, ktorá ešte nie je hotová.
 
-## Náklady
+## Náklady {#costs}
 
 Reálne rozsahy pre malý kostol (do 200 členov, malá návštevnosť):
 

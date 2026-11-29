@@ -205,7 +205,7 @@ Kiekviena paslauga susieta su atitinkama GitHub saugykla. Įkėlimai į `main` �
 
 Norėdami fiksuoti konkrečią versiją, kiekvienos paslaugos **Branch** nustatyme pakeiskite šaką į žymę arba leidimo šaką. Tai rekomenduojama gamybos aplinkai, nes automatinis diegimas iš `main` perima visus nebaigtus pakeitimus.
 
-## Kainos
+## Kainos {#costs}
 
 Realios mažos bažnyčios (iki 200 narių, nedidelis srautas) kainų intervalai:
 

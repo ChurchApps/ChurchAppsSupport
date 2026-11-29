@@ -205,7 +205,7 @@ Her servis ilgili GitHub deposuna bağlıdır. `ChurchApps/Api`, `ChurchApps/B1A
 
 Belirli bir sürüme sabitlemek için her serviste **Branch** ayarını bir etikete veya sürüm dalına değiştirin. Üretim ortamı için bu önerilen yapılandırmadır. `main` dalından otomatik dağıtım, yarım kalmış işleri de devralmanız anlamına gelir.
 
-## Maliyetler
+## Maliyetler {#costs}
 
 Küçük bir kilise için (200 üyeden az, düşük trafik) gerçek dünya aralıkları:
 

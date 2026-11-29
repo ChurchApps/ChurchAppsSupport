@@ -205,7 +205,7 @@ Fiecare serviciu este conectat la depozitul GitHub corespunzător. Push-urile pe
 
 Pentru a fixa o versiune specifică, schimbă setarea **Branch** de pe fiecare serviciu la o etichetă (tag) sau o ramură de lansare. Aceasta este configurația recomandată pentru producție — implementarea automată de pe `main` îți aduce și lucrările în curs de dezvoltare.
 
-## Costuri
+## Costuri {#costs}
 
 Intervale reale pentru o biserică mică (sub 200 de membri, trafic redus):
 

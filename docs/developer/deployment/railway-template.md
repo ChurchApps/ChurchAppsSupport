@@ -208,7 +208,7 @@ Each service is linked to its respective GitHub repo. Pushes to `main` on `Churc
 
 To pin a specific version, change the **Branch** setting on each service to a tag or release branch. This is the recommended setup for production — auto-deploying from `main` means you inherit any in-progress work.
 
-## Costs
+## Costs {#costs}
 
 Real-world ranges for a small church (under 200 members, light traffic):
 

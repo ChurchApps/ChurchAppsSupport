@@ -205,7 +205,7 @@ Mỗi dịch vụ được liên kết với kho GitHub tương ứng. Các lầ
 
 Để cố định một phiên bản cụ thể, hãy đổi cài đặt **Branch** của mỗi dịch vụ sang một tag hoặc nhánh phát hành. Đây là thiết lập được khuyến nghị cho môi trường production — tự động triển khai từ `main` sẽ kéo theo cả những thay đổi đang dở dang.
 
-## Chi phí
+## Chi phí {#costs}
 
 Mức chi phí thực tế cho một nhà thờ nhỏ (dưới 200 thành viên, lưu lượng truy cập thấp):
 

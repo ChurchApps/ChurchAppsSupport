@@ -205,7 +205,7 @@ Vsaka storitev je povezana z ustreznim repozitorijem na GitHubu. Potisi v `main`
 
 Če želite zapeti določeno različico, na vsaki storitvi spremenite nastavitev **Branch** na oznako ali vejo izdaje. To je priporočena nastavitev za produkcijo – samodejna namestitev iz `main` prevzame tudi delo v teku.
 
-## Stroški
+## Stroški {#costs}
 
 Realne ocene za majhno cerkev (manj kot 200 članov, majhen promet):
 

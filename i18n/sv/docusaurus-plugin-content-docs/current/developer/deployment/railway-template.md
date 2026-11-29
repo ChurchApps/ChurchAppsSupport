@@ -205,7 +205,7 @@ Varje tjänst är kopplad till sitt respektive GitHub-repo. Push till `main` på
 
 För att låsa en specifik version ändrar du inställningen **Branch** på varje tjänst till en tagg eller releasegren. Detta är den rekommenderade konfigurationen för produktion, eftersom automatisk driftsättning från `main` innebär att du får med pågående arbete.
 
-## Kostnader
+## Kostnader {#costs}
 
 Verkliga intervall för en liten kyrka (under 200 medlemmar, låg trafik):
 
