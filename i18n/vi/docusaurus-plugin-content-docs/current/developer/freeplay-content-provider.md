@@ -63,7 +63,7 @@ Mỗi mục trong danh sách phát nên bao gồm:
 | `thumbnail` | Khuyến nghị | Ảnh thu nhỏ cho mục |
 | `duration` | Khuyến nghị | Thời lượng tính bằng giây (đối với video) |
 
-## Định dạng media
+## Định dạng media {#media-formats}
 
 FreePlay tải tệp trực tiếp, vì vậy mỗi mục media phải có **liên kết trực tiếp** (không có trình phát nhúng hoặc chuyển hướng trang).
 

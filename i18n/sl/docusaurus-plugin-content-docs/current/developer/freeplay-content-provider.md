@@ -63,7 +63,7 @@ Vsak element v predvajalnem seznamu mora vključevati:
 | `thumbnail` | Priporočeno | Sličica za element |
 | `duration` | Priporočeno | Trajanje v sekundah (za videoposnetke) |
 
-## Oblike medijev
+## Oblike medijev {#media-formats}
 
 FreePlay datoteke prenaša neposredno, zato mora imeti vsak medijski element **neposredno povezavo** (brez vgrajenih predvajalnikov ali preusmeritev strani).
 

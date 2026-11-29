@@ -63,7 +63,7 @@ A lejátszási lista minden elemének tartalmaznia kell:
 | `thumbnail` | Ajánlott | Az elemhez tartozó bélyegkép |
 | `duration` | Ajánlott | Hossz másodpercben (videóknál) |
 
-## Médiaformátumok
+## Médiaformátumok {#media-formats}
 
 A FreePlay közvetlenül tölti le a fájlokat, ezért minden médiaelemnek **közvetlen hivatkozással** kell rendelkeznie (beágyazott lejátszók vagy oldalátirányítások nélkül).
 

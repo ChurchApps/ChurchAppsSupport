@@ -63,7 +63,7 @@ Každá položka v zozname by mala obsahovať:
 | `thumbnail` | Odporúčané | Náhľadový obrázok položky |
 | `duration` | Odporúčané | Trvanie v sekundách (pre videá) |
 
-## Mediálne formáty
+## Mediálne formáty {#media-formats}
 
 FreePlay sťahuje súbory priamo, preto musí mať každá mediálna položka **priamy odkaz** (bez vložených prehrávačov alebo presmerovaní na stránky).
 

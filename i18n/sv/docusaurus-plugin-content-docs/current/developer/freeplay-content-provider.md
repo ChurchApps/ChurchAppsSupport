@@ -63,7 +63,7 @@ Varje objekt i spellistan bör innehålla:
 | `thumbnail` | Rekommenderas | En miniatyrbild för objektet |
 | `duration` | Rekommenderas | Längd i sekunder (för videor) |
 
-## Mediaformat
+## Mediaformat {#media-formats}
 
 FreePlay laddar ner filer direkt, så varje mediaobjekt måste ha en **direktlänk** (inga inbäddade spelare eller omdirigeringar på sidor).
 

@@ -63,7 +63,7 @@ Setiap item dalam daftar putar sebaiknya menyertakan:
 | `thumbnail` | Direkomendasikan | Gambar thumbnail untuk item tersebut |
 | `duration` | Direkomendasikan | Durasi dalam detik (untuk video) |
 
-## Format Media
+## Format Media {#media-formats}
 
 FreePlay mengunduh file secara langsung, sehingga setiap item media harus memiliki **tautan langsung** (tanpa pemutar tersemat atau pengalihan halaman).
 

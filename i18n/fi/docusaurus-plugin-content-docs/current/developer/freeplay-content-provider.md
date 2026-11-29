@@ -63,7 +63,7 @@ Jokaisen soittolistan kohteen tulisi sisältää:
 | `thumbnail` | Suositeltava | Kohteen pikkukuva |
 | `duration` | Suositeltava | Kesto sekunneissa (videoille) |
 
-## Mediamuodot
+## Mediamuodot {#media-formats}
 
 FreePlay lataa tiedostot suoraan, joten jokaisella media-kohteella on oltava **suora linkki** (ei upotettuja soittimia tai sivuohjauksia).
 

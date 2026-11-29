@@ -63,7 +63,7 @@ Každá položka v playlistu by měla obsahovat:
 | `thumbnail` | Doporučeno | Náhledový obrázek položky |
 | `duration` | Doporučeno | Délka v sekundách (u videí) |
 
-## Formáty médií
+## Formáty médií {#media-formats}
 
 FreePlay stahuje soubory přímo, proto každá mediální položka musí mít **přímý odkaz** (bez vložených přehrávačů nebo přesměrování stránek).
 

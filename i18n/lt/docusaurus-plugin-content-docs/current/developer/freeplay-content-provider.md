@@ -63,7 +63,7 @@ Kiekvienas grojaraščio elementas turėtų apimti:
 | `thumbnail` | Rekomenduojama | Elemento miniatiūros paveikslėlis |
 | `duration` | Rekomenduojama | Trukmė sekundėmis (vaizdo įrašams) |
 
-## Medijos formatai
+## Medijos formatai {#media-formats}
 
 FreePlay atsisiunčia failus tiesiogiai, todėl kiekvienas medijos elementas turi turėti **tiesioginę nuorodą** (be įterptųjų grotuvų ar puslapių peradresavimų).
 

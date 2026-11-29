@@ -63,7 +63,7 @@ Each item in the playlist should include:
 | `thumbnail` | Recommended | A thumbnail image for the item |
 | `duration` | Recommended | Duration in seconds (for videos) |
 
-## Media Formats
+## Media Formats {#media-formats}
 
 FreePlay downloads files directly, so every media item must have a **direct link** (no embedded players or page redirects).
 

@@ -63,7 +63,7 @@ Każdy element listy odtwarzania powinien zawierać:
 | `thumbnail` | Zalecane | Miniatura elementu |
 | `duration` | Zalecane | Czas trwania w sekundach (dla wideo) |
 
-## Formaty multimediów
+## Formaty multimediów {#media-formats}
 
 FreePlay pobiera pliki bezpośrednio, dlatego każdy element multimedialny musi mieć **bezpośredni link** (bez osadzonych odtwarzaczy ani przekierowań stron).
 
