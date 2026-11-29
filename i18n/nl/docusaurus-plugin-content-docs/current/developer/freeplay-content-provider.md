@@ -63,7 +63,7 @@ Elk item in de playlist moet de volgende velden bevatten:
 | `thumbnail` | Aanbevolen | Een miniatuurafbeelding voor het item |
 | `duration` | Aanbevolen | Duur in seconden (voor video's) |
 
-## Mediaformaten
+## Mediaformaten {#media-formats}
 
 FreePlay downloadt bestanden rechtstreeks, dus elk mediabestand moet een **directe link** hebben (geen ingesloten spelers of paginaredirects).
 

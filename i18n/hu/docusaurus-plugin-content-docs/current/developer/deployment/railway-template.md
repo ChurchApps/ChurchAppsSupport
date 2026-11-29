@@ -205,7 +205,7 @@ Minden szolgáltatás a megfelelő GitHub-tárolóhoz kapcsolódik. A `ChurchApp
 
 Egy adott verzió rögzítéséhez módosítsa minden szolgáltatáson a **Branch** beállítást egy címkére vagy kiadási ágra. Éles környezethez ez az ajánlott beállítás, mert a `main`-ről történő automatikus telepítés az éppen folyamatban lévő munkát is átveszi.
 
-## Költségek
+## Költségek {#costs}
 
 Valós tartományok egy kisebb gyülekezet esetén (200 tag alatt, kis forgalommal):
 

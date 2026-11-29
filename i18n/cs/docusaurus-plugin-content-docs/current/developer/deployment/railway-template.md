@@ -205,7 +205,7 @@ Každá služba je propojena s příslušným repozitářem na GitHubu. Pushe do
 
 Chcete-li zafixovat konkrétní verzi, změňte nastavení **Branch** u každé služby na tag nebo větev vydání. Toto je doporučené nastavení pro produkci, protože automatické nasazení z `main` znamená, že převezmete i veškerou rozpracovanou práci.
 
-## Náklady
+## Náklady {#costs}
 
 Reálné rozsahy pro malou církev (do 200 členů, nízký provoz):
 

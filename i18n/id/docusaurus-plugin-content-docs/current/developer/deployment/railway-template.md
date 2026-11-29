@@ -205,7 +205,7 @@ Setiap layanan terhubung ke repositori GitHub masing-masing. Dorongan (push) ke 
 
 Untuk mengunci versi tertentu, ubah pengaturan **Branch** pada setiap layanan ke tag atau cabang rilis. Ini adalah pengaturan yang direkomendasikan untuk produksi — deploy otomatis dari `main` berarti Anda ikut menerima pekerjaan yang sedang berlangsung.
 
-## Biaya
+## Biaya {#costs}
 
 Kisaran biaya nyata untuk gereja kecil (di bawah 200 anggota, lalu lintas ringan):
 

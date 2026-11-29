@@ -63,7 +63,7 @@ Intfo ngayinye kuluhlu lwekudlala kufanele ifake:
 | `thumbnail` | Kunconyiwe | Sitfombe lesincane sentfo |
 | `duration` | Kunconyiwe | Sikhatsi ngemasekhondi (ematividiyo) |
 
-## Tifomethi Temidiya
+## Tifomethi Temidiya {#media-formats}
 
 FreePlay ilanda emafayela ngalokucondzile, ngako intfo yonkhe yemidiya kufanele ibe nesixibelo lesicondzile (akukho tidlali letifakiwe nobe kucondziswa kwelikhasi).
 

@@ -63,7 +63,7 @@ Fiecare element din playlist ar trebui să includă:
 | `thumbnail` | Recomandat | O imagine miniatură pentru element |
 | `duration` | Recomandat | Durata în secunde (pentru videoclipuri) |
 
-## Formate media
+## Formate media {#media-formats}
 
 FreePlay descarcă fișierele direct, deci fiecare element media trebuie să aibă un **link direct** (fără playere încorporate sau redirecționări de pagini).
 

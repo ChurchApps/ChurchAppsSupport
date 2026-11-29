@@ -63,7 +63,7 @@ Hvert element i afspilningslisten bør indeholde:
 | `thumbnail` | Anbefales | Et miniaturebillede for elementet |
 | `duration` | Anbefales | Varighed i sekunder (for videoer) |
 
-## Medieformater
+## Medieformater {#media-formats}
 
 FreePlay downloader filer direkte, så hvert medieelement skal have et **direkte link** (ingen indlejrede afspillere eller sidehenvisninger).
 

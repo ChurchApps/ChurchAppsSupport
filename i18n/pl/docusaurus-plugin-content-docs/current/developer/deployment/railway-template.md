@@ -205,7 +205,7 @@ Każda usługa jest połączona z odpowiednim repozytorium GitHub. Wysłanie zmi
 
 Aby przypiąć konkretną wersję, zmień ustawienie **Branch** każdej usługi na tag lub gałąź wydania. To zalecana konfiguracja dla środowiska produkcyjnego — automatyczne wdrażanie z `main` oznacza, że trafią do Ciebie także prace w toku.
 
-## Koszty
+## Koszty {#costs}
 
 Typowe widełki dla małego kościoła (poniżej 200 członków, niewielki ruch):
 

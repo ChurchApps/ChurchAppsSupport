@@ -63,7 +63,7 @@ Oynatma listesindeki her öğe şunları içermelidir:
 | `thumbnail` | Önerilir | Öğe için küçük resim görseli |
 | `duration` | Önerilir | Süre (saniye cinsinden, videolar için) |
 
-## Medya Formatları
+## Medya Formatları {#media-formats}
 
 FreePlay dosyaları doğrudan indirir; bu nedenle her medya öğesinin **doğrudan bağlantısı** olmalıdır (gömülü oynatıcı veya sayfa yönlendirmesi olmamalıdır).
 

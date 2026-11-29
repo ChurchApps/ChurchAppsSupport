@@ -205,7 +205,7 @@ Sisita ngasinye sixhume ku-repository yaso ye-GitHub. Kucindzetela ku-`main` ku-
 
 Kubopha vasyini lekhetsekile, shintja kuhlelwa kwe-**Branch** kusisita ngasinye kube liphawu (tag) kumbe luhlaka lokukhishwa. Loku yikuhlelwa lokuncocedwako ku-production -- kufaka kabusha ngco kusuka ku-`main` kusho kutsi udla lifa lemsebenti losaqhubeka.
 
-## Tindleko
+## Tindleko {#costs}
 
 Emazinga engempela ebandla lelincane (ngaphansi kwemalungu langu-200, traffic lencane):
 

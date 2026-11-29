@@ -205,7 +205,7 @@ Hver tjeneste er forbundet med sit respektive GitHub-repo. Push til `main` på `
 
 For at fastlåse en bestemt version skal du ændre indstillingen **Branch** på hver tjeneste til et tag eller en release-gren. Dette er den anbefalede opsætning til produktion — automatisk udrulning fra `main` betyder, at du arver alt igangværende arbejde.
 
-## Omkostninger
+## Omkostninger {#costs}
 
 Realistiske intervaller for en lille kirke (under 200 medlemmer, lav trafik):
 

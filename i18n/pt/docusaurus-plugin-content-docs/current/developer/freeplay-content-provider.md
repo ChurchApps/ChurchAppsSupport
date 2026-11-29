@@ -59,7 +59,7 @@ Cada item na playlist deve incluir:
 |-------|----------|-------------|
 | `title` | Sim | Título de exibição do item de mídia |
 | `mediaType` | Sim | `video` ou `image` |
-| `url` | Sim | Link de download direto para o arquivo (veja [Media Formats](#formatos-de-midia) abaixo) |
+| `url` | Sim | Link de download direto para o arquivo (veja [Media Formats](#media-formats) abaixo) |
 | `thumbnail` | Recomendado | Uma imagem miniatura para o item |
 | `duration` | Recomendado | Duração em segundos (para vídeos) |
 

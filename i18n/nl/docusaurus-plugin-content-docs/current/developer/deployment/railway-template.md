@@ -205,7 +205,7 @@ Elke service is gekoppeld aan de bijbehorende GitHub-repository. Pushes naar `ma
 
 Om een specifieke versie vast te zetten, wijzig je de instelling **Branch** van elke service naar een tag of releasebranch. Dit is de aanbevolen opzet voor productie. Automatisch deployen vanaf `main` betekent dat je ook werk in uitvoering meeneemt.
 
-## Kosten
+## Kosten {#costs}
 
 Praktijkbedragen voor een kleine kerk (minder dan 200 leden, weinig verkeer):
 
