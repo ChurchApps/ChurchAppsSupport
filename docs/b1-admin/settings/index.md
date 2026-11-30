@@ -17,7 +17,7 @@ The Settings area is organized into the following sub-sections:
 
 1. **Settings** -- Configure your church's basic information, subdomain, region (date and phone format), giving, texting provider, file storage, and more. See [Church Settings](./church-settings.md) for details. To use your own domain name (e.g. yourchurch.org), see [Custom Domain](./custom-domain.md).
 2. **Campuses** -- Add and manage multiple physical locations for your church. Once created, campuses appear on person profiles, in attendance setup, and in the Demographics dashboard. Reached as a section on the main Settings page rather than a separate navigation item. See [Campuses](./campuses.md) for details.
-3. **Custom Fields** -- Define your own fields to track on people (a date, number, yes/no answer, or pick-list), then fill them in on profiles and search on them. Also reached as a section on the main Settings page. See [Custom Fields](./custom-fields.md) for details.
+3. **Custom Fields** -- Define your own fields to track on people (a date, number, yes/no answer, or pick-list), then fill them in on profiles and search on them. Also reached as a section on the main Settings page. See [Custom Fields](./custom-fields.md) for details. For fields on other records (groups, funds, donations and more) placed on specific screens, see [Customizations](./customizations.md).
 4. **Roles** -- Control what each staff member and volunteer can see and change. See [Roles & Permissions](./roles-permissions.md).
 5. **Email Templates** -- Save reusable email content for sending manually or from a workflow. See [Email Templates](./email-templates.md) for details.
 6. **Audit Log** and **Batches** -- Review changes made across your account ([Audit Log](../reports/audit-log.md)), and review or undo bulk imports and bulk people actions within 30 days ([Batches](./batches.md)).
@@ -51,6 +51,7 @@ For information about how your data is protected, see [Data Security](./data-sec
 
 - [Church Settings](./church-settings.md) -- Configure your church information and branding
 - [Campuses](./campuses.md) -- Add locations for multi-site churches
+- [Customizations](./customizations.md) -- Add fields, cards, buttons and columns to B1 Admin screens with a JSON pack
 - [Roles & Permissions](./roles-permissions.md) -- Set up user roles and access control
 - [Email Templates](./email-templates.md) -- Reusable email and text templates
 - [Batches](./batches.md) -- Review and undo bulk imports and bulk people actions
