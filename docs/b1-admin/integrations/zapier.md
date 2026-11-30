@@ -7,13 +7,9 @@ description: "Connect B1 Admin to Zapier to start automations on new people, don
 
 <div class="article-intro">
 
-The official B1.church app on Zapier lets a Zap react to events in your church (new person, new donation, new group member, …) and write records back to B1. No coding, no infrastructure — you wire it up in Zapier's drag-and-drop editor, paste an API key, and turn the Zap on.
+The official [B1.church app on Zapier](https://zapier.com/apps/b1church/integrations) lets a Zap react to events in your church (new person, new donation, new group member, …) and write records back to B1. No coding, no infrastructure — you wire it up in Zapier's drag-and-drop editor, paste an API key, and turn the Zap on.
 
 </div>
-
-:::caution Waiting on Zapier's approval
-The B1.church app is built and working, but it is still waiting on Zapier's review before it appears publicly in the Zap editor's app directory. Until it's approved, only invited accounts can use it. Everything below describes how it will work once approved.
-:::
 
 <div class="prereqs">
 <h4>Before You Begin</h4>
