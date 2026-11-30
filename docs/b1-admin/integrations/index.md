@@ -17,7 +17,7 @@ B1 plugs into the tools your team already uses. Connect Slack or Discord for sta
 |---|---|---|---|
 | **[Slack](./slack-discord.md)** | Post readable notifications (new people, donations, sign-ups, …) to a Slack channel | B1 → Slack | 2 minutes |
 | **[Discord](./slack-discord.md)** | Same, in a Discord channel | B1 → Discord | 2 minutes |
-| **[Zapier](./zapier.md)** | Use B1 events as triggers and B1 actions in any of Zapier's 7,000+ apps (waiting on Zapier's approval) | Both | 5–10 min per Zap |
+| **[Zapier](./zapier.md)** | Use B1 events as triggers and B1 actions in any of Zapier's 7,000+ apps | Both | 5–10 min per Zap |
 | **[Claude](./claude.md)** | Ask Anthropic's Claude questions about your church data, scoped to your permissions — free to try, recommended | Both | Under 3 minutes |
 | **[ChatGPT](./chatgpt.md)** | Same idea with OpenAI's ChatGPT (needs a paid ChatGPT plan) | Both | 10 minutes |
 | **[Mailchimp](./services/mailchimp.md)** | Keep a Mailchimp audience in sync with your people, groups, and saved lists — built into B1 | B1 → Mailchimp | 5 minutes |
