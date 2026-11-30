@@ -183,6 +183,7 @@ const sidebars: SidebarsConfig = {
             'b1-admin/settings/custom-domain',
             'b1-admin/settings/campuses',
             'b1-admin/settings/custom-fields',
+            'b1-admin/settings/customizations',
             'b1-admin/settings/roles-permissions',
             'b1-admin/settings/mobile-app',
             'b1-admin/settings/email-templates',
