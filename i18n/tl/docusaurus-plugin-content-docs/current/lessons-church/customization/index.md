@@ -21,7 +21,7 @@ Halimbawa, maaaring may kasamang gawaing sining ang isang aralin na mainam para 
 
 - **Mag-alis ng mga seksyon** -- Alisin ang buong seksyon ng aralin na hindi naaangkop sa isang partikular na silid-aralan o pangkat-edad.
 - **Mag-alis ng mga tungkulin o aksyon** -- Alisin ang mga indibidwal na tungkulin o aksyon sa loob ng isang seksyon kung hindi kailangan ang mga ito.
-- **Muling ayusin ang nilalaman** -- Ilipat ang mga seksyon at aksyon upang tumugma sa daloy na gusto mo para sa iyong silid-aralan.
+- **Muling ayusin ang nilalaman** -- Ilipat ang mga seksyon, tungkulin, at aksyon upang tumugma sa daloy na gusto mo para sa iyong silid-aralan.
 
 ## Para sa Isang Silid-Aralan o Para sa Lahat
 
@@ -31,6 +31,10 @@ Sa bawat pagbabagong gagawin mo, pipiliin mo kung gaano kalawak ang saklaw nito:
 - **Lahat ng Silid-Aralan** -- Ang pagbabago ay ilalapat sa bawat silid-aralan sa iyong simbahan.
 
 Nangangahulugan ang kakayahang ito na maaari kang mag-set up ng iba't ibang bersyon ng parehong aralin para sa iba't ibang pangkat-edad, o gumawa ng pagbabagong ilalapat nang sabay-sabay sa lahat ng dako.
+
+## Kung Saan Mo Makikita ang Resulta
+
+Lumalabas ang mga inayos na aralin sa tab na **Lessons** ng B1 app at sa mga plan ng B1 Admin. Pinananatili ng public lesson page sa lessons.church ang orihinal na nilalaman ng provider, at hindi maaaring ayusin ang mga aralin mula sa external provider.
 
 :::tip
 Kung bago ka pa lamang sa pag-aayos, magsimula sa isang silid-aralan upang makita kung paano ito gumagana bago ilapat ang mga pagbabago sa lahat ng silid-aralan.

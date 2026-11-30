@@ -69,4 +69,5 @@ L'API utilise les modules ES (`"type": "module"` dans `package.json`). Assurez-v
 - **[Applications connectées (OAuth)](./connected-apps.md)** -- Flux OAuth multilocataire pour les applications tierces
 - **[Webhooks](./webhooks.md)** -- Envoyer des notifications d'événements à des systèmes externes
 - **[Serveur MCP](./mcp.md)** -- Point de terminaison Model Context Protocol qui expose l'API aux assistants d'IA
+- **[Champs personnalisés des personnes](./custom-fields.md)** -- Définitions des champs, valeurs de chaque personne, et filtrage des personnes et des listes selon ces valeurs
 - **[Référence des points de terminaison](./endpoints/index.md)** -- Documentation REST complète pour tous les modules

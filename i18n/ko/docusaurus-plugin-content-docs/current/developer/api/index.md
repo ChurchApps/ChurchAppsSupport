@@ -69,4 +69,5 @@ API는 ES 모듈을 사용합니다(`package.json`에 `"type": "module"`). 가�
 - **[연결된 앱(OAuth)](./connected-apps.md)** -- 제3자 앱을 위한 다중 테넌트 OAuth 흐름
 - **[웹훅](./webhooks.md)** -- 외부 시스템에 이벤트 알림 보내기
 - **[MCP 서버](./mcp.md)** -- API를 AI 어시스턴트에 노출하는 Model Context Protocol 엔드포인트
+- **[사용자 지정 사람 필드](./custom-fields.md)** -- 필드 정의, 사람별 값, 그리고 필드로 사람과 목록을 필터링하기
 - **[엔드포인트 참조](./endpoints/index.md)** -- 모든 모듈의 전체 REST API 문서

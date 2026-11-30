@@ -1,13 +1,13 @@
 ---
 title: "Mitglieder suchen"
-description: "Finden Sie Ihre Familie am B1-Checkin-Terminal über die Ziffern der Telefonnummer oder den Namen, und registrieren Sie sich als Gast, wenn Sie zum ersten Mal zu Besuch sind."
+description: "Finden Sie Ihre Familie am B1-Checkin-Terminal über die Ziffern einer Telefonnummer oder den Nachnamen, sehen Sie die Ergebnisse während der Eingabe, scannen Sie einen Check-in-Code vom Telefon und registrieren Sie sich als Gast, wenn Sie zum ersten Mal zu Besuch sind."
 ---
 
 # Mitglieder suchen
 
 <div class="article-intro">
 
-Nach der Auswahl eines Gottesdienstes gelangen Sie zum Suchbildschirm für Mitglieder. Hier suchen Sie Ihre Familie, um sich einzuchecken. Die App unterstützt die Suche nach Telefonnummer oder nach Name.
+Nach der Auswahl eines Gottesdienstes gelangen Sie zum Suchbildschirm für Mitglieder – dem Bildschirm, auf dem das Terminal zwischen den Familien steht. Er begrüßt Sie mit **Willkommen! Lassen Sie uns Sie einchecken.** und einem Telefontastenfeld. Suchen Sie nach Telefonnummer oder Nachname, tippen Sie auf Ihren Namen, und das Terminal lädt Ihren Haushalt.
 
 </div>
 
@@ -19,48 +19,58 @@ Nach der Auswahl eines Gottesdienstes gelangen Sie zum Suchbildschirm für Mitgl
 
 </div>
 
-## Suchmodi {#search-modes}
-
-Der Suchbildschirm bietet zwei Suchmodi. Sie wechseln zwischen ihnen, indem Sie oben auf dem Bildschirm auf den Umschalter tippen:
-
-- **Telefon** -- Suche nach Telefonnummer. Dies ist der Standardmodus.
-- **Name** -- Suche nach Name.
-
 ## Suche nach Telefonnummer {#searching-by-phone-number}
 
-1. Vergewissern Sie sich, dass **Telefon** als Suchmodus aktiv ist (es ist oben hervorgehoben).
-2. Tippen Sie in das Suchfeld und geben Sie mindestens **4 Ziffern** Ihrer Telefonnummer über die Bildschirmtastatur ein.
-3. Tippen Sie auf die Schaltfläche **Suchen** oder drücken Sie die Suchtaste auf der Tastatur.
+Der Suchbildschirm öffnet sich im Telefonmodus mit einem großen Tastenfeld auf dem Bildschirm.
 
-Die App sucht nach Mitgliedern, deren Telefonnummer mit den eingegebenen Ziffern übereinstimmt. Geben Sie mehr als 4 Ziffern ein, verwendet die App die vollständige Nummer. Geben Sie genau 4 Ziffern ein, wird mit den letzten 4 Ziffern der hinterlegten Telefonnummern abgeglichen.
+1. Geben Sie mindestens die **letzten 4 Ziffern** einer hinterlegten Telefonnummer eines Haushaltsmitglieds ein. Die Ziffern erscheinen über dem Tastenfeld und werden während der Eingabe als Telefonnummer formatiert; das Terminal nimmt bis zu 10 Ziffern an. Der Hinweis **Ihre vollständige Nummer funktioniert auch** erinnert daran, dass mehr Ziffern ebenfalls möglich sind.
+2. Passende Personen erscheinen kurz nachdem Sie aufgehört haben zu tippen, oberhalb des Tastenfelds (siehe [Ergebnisse während der Eingabe](#results-as-you-type)). Tippen Sie auf Ihren Namen, um fortzufahren, oder auf **Suchen** für die vollständige Ergebnisseite.
+
+Geben Sie genau 4 Ziffern ein, gleicht das Terminal sie mit den **letzten 4 Ziffern** der hinterlegten Telefonnummern ab. Geben Sie mehr als 4 Ziffern ein, wird die vollständige eingegebene Nummer abgeglichen. Verwenden Sie die Rücktaste, um eine Ziffer zu korrigieren, oder die Löschtaste, um neu zu beginnen.
 
 ## Suche nach Name {#searching-by-name}
 
-1. Tippen Sie oben auf dem Bildschirm auf den Umschalter **Name**, um in den Namenssuchmodus zu wechseln.
-2. Geben Sie mindestens **2 Zeichen** des Namens der Person in das Suchfeld ein.
-3. Tippen Sie auf die Schaltfläche **Suchen**.
+1. Tippen Sie auf **Nach Namen suchen** (die Tastatur-Taste unten links am Tastenfeld).
+2. Geben Sie im Feld **Nachnamen eingeben** mindestens **2 Buchstaben** des Nachnamens ein. Der Bildschirm erinnert Sie: **Bitte geben Sie mindestens zwei Buchstaben des Nachnamens ein.**
+3. Passende Personen erscheinen während der Eingabe unter dem Feld. Tippen Sie auf Ihren Namen oder auf **Suchen** (bzw. die Suchtaste der Tastatur) für die vollständige Ergebnisseite.
 
-Die App sucht nach Mitgliedern, deren Name mit Ihrer Eingabe übereinstimmt.
+Um zum Tastenfeld zurückzukehren, tippen Sie auf **Telefonnummer verwenden**.
+
+## Ergebnisse während der Eingabe {#results-as-you-type}
+
+Sie müssen nicht auf **Suchen** tippen. Sobald Sie mindestens 4 Ziffern oder 2 Buchstaben eingegeben haben, erscheinen passende Personen unter dem Tastenfeld bzw. dem Namensfeld, kurz nachdem Sie aufgehört haben zu tippen, und die Liste aktualisiert sich, während Sie weiter tippen. Tippen Sie auf eine Person in der Liste, um fortzufahren. Passt noch nichts, zeigt die Liste **Keine Treffer gefunden**; tippen Sie weiter oder prüfen Sie die Nummer.
+
+Ein Tipp auf **Suchen** zeigt stattdessen die vollständige Ergebnisseite mit der Anzahl der Ergebnisse (zum Beispiel **3 Ergebnisse**) und einer Schaltfläche **Zurück zum Tastenfeld**. Jedes Ergebnis zeigt den **Namen** und das **Foto** der Person (sofern eines hinterlegt ist).
 
 ## Eine Person auswählen {#selecting-a-person}
 
-Die Suchergebnisse erscheinen als Karten unter dem Suchfeld. Jede Karte zeigt den **Namen** der Person und ihr **Foto** (sofern eines hinterlegt ist).
+Tippen Sie auf die Zeile einer Person. Das Terminal lädt alle Mitglieder des Haushalts dieser Person und öffnet den [Prüfbildschirm des Haushalts](./household-review.md). Während die Zeile lädt, erscheint ein Ladesymbol.
 
-Tippen Sie auf die Karte einer Person, um sie auszuwählen. Die App lädt alle Mitglieder des Haushalts dieser Person und bringt Sie zum [Prüfbildschirm des Haushalts](./household-review.md).
+Werden keine Ergebnisse gefunden, zeigt der Bildschirm **Keine Treffer gefunden** mit dem Hinweis, eine andere Telefonnummer oder einen anderen Nachnamen zu versuchen. Tippen Sie auf **Erneut versuchen**, um die Suche zu leeren, oder auf **Nach Namen suchen** / **Telefonnummer verwenden**, um den Modus zu wechseln. Schlägt die Suche selbst fehl – meist, weil das Tablet die Verbindung verloren hat –, zeigt das Terminal **Suche kann nicht abgeschlossen werden. Bitte versuchen Sie es erneut.**
 
 :::tip
 Die Suche mit den letzten 4 Ziffern einer Telefonnummer ist der schnellste Weg, Ihre Familie zu finden. Ermutigen Sie Mitglieder, diese Methode zu verwenden, damit das Einchecken schneller geht.
 :::
 
 :::warning
-Werden keine Ergebnisse gefunden, zeigt die App eine entsprechende Meldung. Prüfen Sie die eingegebenen Ziffern oder den Namen noch einmal oder wechseln Sie in den anderen Suchmodus. Sind Sie zum ersten Mal zu Besuch, bitten Sie eine ehrenamtlich tätige Person um Hilfe, damit Sie [im System erfasst](../../b1-admin/people/adding-people.md) werden.
+Die Mobilnummer jedes Erwachsenen muss im Personendatensatz hinterlegt sein, damit die Telefonsuche ihn findet. Lässt sich eine Familie nicht per Telefon finden, suchen Sie nach dem Nachnamen oder bitten Sie eine ehrenamtlich tätige Person um Hilfe, damit die [Telefonnummer hinzugefügt](../../b1-admin/people/adding-people.md) wird. Erstbesucher können [Als Gast registrieren](#registering-as-a-guest) verwenden, sofern diese Option aktiviert ist.
 :::
+
+## Weitere Schaltflächen auf dem Suchbildschirm {#other-buttons-on-the-lookup-screen}
+
+Unterhalb des Tastenfelds sehen Sie je nach Einrichtung der Gemeinde und dieses Tablets bis zu drei weitere Aktionen:
+
+- **Code scannen** -- für Familien, die sich bereits [auf ihrem Telefon eingecheckt](./scanning-codes.md) haben und Etiketten benötigen.
+- **Als Gast registrieren** -- erscheint, wenn die Gemeinde die QR-Gastregistrierung aktiviert hat (siehe unten).
+- **Auschecken** -- nur an [besetzten Stationen](../getting-started/admin-settings.md#self-service-and-manned-stations) sichtbar; öffnet den [Ablauf zum Auschecken](./checking-out.md).
+
+Bleibt das Terminal auf diesem Bildschirm lange genug unberührt, startet die Diashow des [Leerlaufbildschirms](../getting-started/kiosk-display.md#idle-screen) der Gemeinde (sofern eine eingerichtet ist). Tippen Sie irgendwo, um zum Tastenfeld zurückzukehren.
 
 ## Sich als Gast registrieren {#registering-as-a-guest}
 
-Hat Ihre Gemeinde die QR-Gastregistrierung aktiviert, erscheint unter der Suche auf dem Suchbildschirm ein Link **Als Gast registrieren**. Erstbesucher können ihn nutzen, um ihre Familie vor dem Einchecken im System der Gemeinde zu erfassen.
+Hat Ihre Gemeinde die QR-Gastregistrierung aktiviert, erscheint unter dem Tastenfeld ein Link **Als Gast registrieren**. Erstbesucher können ihn nutzen, um ihre Familie vor dem Einchecken im System der Gemeinde zu erfassen.
 
-1. Tippen Sie auf **Als Gast registrieren**. Ein Fenster öffnet sich mit einem QR-Code und dem Hinweis „Scannen, um sich als Gast zu registrieren.“
+1. Tippen Sie auf **Als Gast registrieren**. Ein Fenster öffnet sich mit einem QR-Code und dem Hinweis **Scannen, um sich als Gast zu registrieren**.
 2. Wählen Sie, wie Sie das [Gastregistrierungsformular](../../b1-church/checkin/guest-registration.md) ausfüllen möchten:
    - **Auf Ihrem Telefon** -- Scannen Sie den QR-Code, füllen Sie das Formular auf Ihrem Telefon aus und tippen Sie auf **OK**, um das Fenster zu schließen.
    - **Am Terminal** -- Tippen Sie auf **Hier registrieren**, um dasselbe Formular direkt auf dem Tablet zu öffnen. Füllen Sie es aus und tippen Sie auf **Registrieren**, dann auf **Fertig** (oder den Zurück-Pfeil), um zum Suchbildschirm zurückzukehren.
@@ -70,16 +80,19 @@ Hat Ihre Gemeinde die QR-Gastregistrierung aktiviert, erscheint unter der Suche 
 Das mit **Hier registrieren** geöffnete Formular bleibt auf der Seite zur Gastregistrierung – Besucher können vom Terminal aus nicht auf andere Teile der Gemeinde-Website wechseln. Wird zwei Minuten lang nichts im Formular berührt oder eingegeben, schließt das Terminal es und kehrt zum Suchbildschirm zurück. Jedes Mal, wenn das Formular geschlossen wird, werden alle darin eingegebenen Angaben gelöscht, damit die nächste Familie mit einem leeren Formular beginnt.
 :::
 
+Mitarbeitende der Gemeinde schalten dies in B1 Admin ein und wählen die Felder des Formulars aus; siehe [QR-Code-Gastregistrierung](../../b1-admin/attendance/check-in.md#guest-registration-via-qr-code).
+
 ## Etiketten für den Check-in per Telefon drucken {#printing-labels-for-a-phone-check-in}
 
-Familien, die sich bereits per Telefon über den [Selbst-Check-in in B1 Church](../../b1-church/checkin/self-checkin.md) eingecheckt haben, können ihre Namensschilder am Terminal drucken, ohne sich selbst suchen zu müssen.
-
-1. Tippen Sie auf dem Suchbildschirm auf die Schaltfläche **Code scannen** (das QR-Code-Symbol).
-2. Halten Sie den QR-Code von Ihrem Telefon vor die Kamera. Fragt die App nach dem Kamerazugriff, tippen Sie auf **Kamera erlauben**. Standardmäßig wird die Frontkamera verwendet; tippen Sie auf die Schaltfläche zum Wechseln, um die Kamera umzuschalten.
-3. Das Terminal findet den Check-in und druckt die Etiketten, dann kehrt es zum Suchbildschirm zurück.
-
-Das Scannen druckt nur Etiketten – die Anwesenheit wurde bereits erfasst, als die Familie sich auf ihrem Telefon eingecheckt hat. Passt der Code zu keinem aktiven Check-in, zeigt das Terminal eine Meldung an und kehrt zum Suchbildschirm zurück.
+Familien, die sich bereits per Telefon über den [Selbst-Check-in in B1 Church](../../b1-church/checkin/self-checkin.md) eingecheckt haben, können ihre Namensschilder am Terminal drucken, ohne sich selbst suchen zu müssen: Tippen Sie auf **Code scannen** und halten Sie den QR-Code des Telefons vor die Kamera. Ein Terminal kann auch so eingestellt werden, dass es direkt mit dem Scanner öffnet. Beides wird unter [Einen Check-in-Code per Telefon scannen](./scanning-codes.md) behandelt.
 
 ## Nächster Schritt {#next-step}
 
 Nach der Auswahl einer Person [prüfen Sie Ihren Haushalt](./household-review.md) und verwalten die Gruppenzuweisungen.
+
+## Verwandte Artikel {#related-articles}
+
+- [Einen Check-in-Code per Telefon scannen](./scanning-codes.md)
+- [Ihren Haushalt prüfen](./household-review.md)
+- [Auschecken & Kindersicherheit](./checking-out.md)
+- [Kioskanzeige, Leerlaufbildschirm und Sprache](../getting-started/kiosk-display.md)

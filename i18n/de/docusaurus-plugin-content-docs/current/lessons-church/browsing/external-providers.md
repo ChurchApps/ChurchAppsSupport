@@ -45,7 +45,8 @@ Sobald ein Anbieter hinzugefügt ist, stehen seine Programme, Studien und Lektio
 
 1. Wenn Sie [eine Lektion zum Plan eines Klassenraums hinzufügen](../classrooms/scheduling-lessons.md), wählen Sie unter **Anbieter** den Anbieter aus.
 2. Wählen Sie **Programm**, **Studie**, **Lektion** und **Veranstaltungsort** genauso aus, wie Sie es bei einer Lessons.church-Lektion tun würden.
-3. Klicken Sie im Plan des Klassenraums unter einer geplanten externen Lektion auf **Lektion anzeigen**, um sie zu öffnen. Sie verwendet dasselbe Layout wie die integrierten Lektionen – mit Abschnitten, Rollen, Aktionen, Videos und herunterladbaren Materialien.
+3. Klicken Sie im Plan des Klassenraums unter einer geplanten externen Lektion auf **Lektion anzeigen**, um sie zu öffnen. Sie verwendet dasselbe Layout wie die integrierten Lektionen – **Lektion starten**, die Seitenleiste des Veranstaltungsortes, Abschnitte, Rollen, Aktionen, Videos und Downloads – unter einer Adresse, die mit `lessons.church/external/` beginnt. Von dort aus können Sie über die Brotkrumen-Navigation die Studien- und Programmseiten des Anbieters durchsuchen.
+4. Freiwillige, die mit dem Klassenraum verknüpft sind, öffnen dieselbe Lektion über die B1-App, und die öffentliche Seite des Klassenraums listet sie wie jede andere Lektion auf.
 
 :::note
 Lektionen externer Anbieter können nicht [angepasst](../customization/customizing-lessons.md) werden. Nur Lessons.church-Lektionen zeigen den Link **Anpassen** an.

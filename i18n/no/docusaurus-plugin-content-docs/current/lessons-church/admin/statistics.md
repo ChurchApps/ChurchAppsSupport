@@ -1,6 +1,6 @@
 ---
 title: "Statistikk"
-description: "Finn nedlastingstall per studie, se hvilke kirker som henter ressursene dine, og kart over deres plassering i statistikken for Lessons.church-administrasjon, med filtrering på datoperiode."
+description: "Åpne statistikken for et program i Lessons.church-administrasjonen for å se unike nedlastinger per studie, hvilke innloggede menigheter som laster ned, og et kart over nedlastingssteder for en datoperiode."
 ---
 
 # Statistikk
@@ -19,48 +19,42 @@ Statistikksiden gir administratorer innsikt i hvordan innholdet deres brukes. Du
 
 </div>
 
-## Få tilgang til statistikk
+## Få tilgang til statistikk {#accessing-statistics}
 
-1. Naviger til **Admin**-området.
-2. Velg **Statistikk**-siden.
-3. Velg **programmet** du vil se statistikk for.
+1. Åpne **Admin** og klikk på programmet i kolonnen **Programs**.
+2. I kolonneoverskriften i midten, ved siden av **Add Study**, klikker du på ikonet **View Stats**.
+3. Siden **Stats for** etterfulgt av programnavnet åpnes, og viser som standard inneværende måned.
 
-## Hva du kan se
+## Hva du kan se {#what-you-can-see}
 
-Statistikksiden gir flere visninger av nedlastingsdataene dine:
+### Unike nedlastinger per studie {#unique-downloads-by-study}
 
-### Nedlastinger per studie
+En tabell over hvert studie i programmet og dets **Unique Downloads**. Tallene er unike: en person som laster ned flere filer fra én leksjon, laster ned en leksjon flere ganger, eller laster ned flere leksjoner i en serie, telles én gang. Dette viser deg hvilke serier som får mest gjennomslag.
 
-En oversikt over unike nedlastinger for hver studie innenfor det valgte programmet. Dette viser deg hvilke serier som får mest gjennomslag og hjelper deg å bestemme hvor du skal investere i innholdsproduksjonen.
+### Geografisk fordeling {#geographic-distribution}
 
-### Menighetsliste
+Et **Map of Downloads** med en prikk for hvert sted nedlastingene kom fra. Hold musepekeren over en prikk for å se byen, delstaten, landet og det totale antallet nedlastinger derfra. Dra og bla for å panorere og zoome.
 
-En liste over menigheter som har lastet ned ressurser fra programmet ditt. Dette gir deg en følelse av publikumet ditt og hvor bredt innholdet ditt er tatt i bruk.
+### Menighetsliste {#church-list}
 
-### Geografisk fordeling
+En tabell over menighetene som lastet ned fra dette programmet, med by og delstat. Det kreves ikke innlogging for å laste ned, så mange nedlastinger er anonyme; denne listen viser bare menigheter der brukerne var innlogget da de lastet ned.
 
-En kartvisning som viser hvor menighetene som laster ned befinner seg. Dette hjelper deg å forstå den geografiske rekkevidden til læreplanen din og identifisere regioner der innholdet ditt er populært.
+### Datofilter {#date-filter}
 
-### Filtrering etter datoperiode
+Alle tre visningene dekker datoperioden i boksen **Date Filter**, som starter på første og siste dag i inneværende måned.
 
-Du kan filtrere all statistikk etter en datoperiode for å fokusere på en bestemt tidsperiode. Dette er nyttig for å se trender over tid eller måle effekten av en nylig utgitt studie.
+1. Endre **Start Date** og **End Date**.
+2. Klikk på **Update Results**. Tabellen, kartet og menighetslisten oppdateres for den nye perioden.
 
-1. Angi **startdato** og **sluttdato** ved hjelp av datovelgerne.
-2. Statistikken oppdateres til å gjenspeile bare aktiviteten innenfor det tidsrommet.
-
-## Bruke statistikk effektivt
+## Bruke statistikk effektivt {#using-statistics-effectively}
 
 Her er noen måter å utnytte nedlastingsdataene dine på:
 
 - **Identifiser populært innhold** -- Fokuser innsatsen din på å lage mer materiell i stilen og emnene som får flest nedlastinger.
-- **Spor nye utgivelser** -- Etter at du har publisert en ny studie, filtrer etter dato for å se hvor raskt den blir tatt i bruk.
-- **Forstå publikumet ditt** -- Bruk menighetslisten og kartet for å se hvem som bruker innholdet ditt og vurder å ta kontakt med disse fellesskapene.
+- **Spor nye utgivelser** -- Etter at du har publisert en ny studie, sett perioden til utgivelsesuken for å se hvor raskt den blir tatt i bruk.
+- **Forstå publikumet ditt** -- Bruk menighetslisten og kartet for å se hvem som bruker innholdet ditt, og vurder å ta kontakt med disse fellesskapene.
 
-:::info
-Statistikken er basert på unike nedlastinger. Hvis samme menighet laster ned en ressurs flere ganger, telles den bare én gang.
-:::
-
-## Relaterte artikler
+## Relaterte artikler {#related-articles}
 
 - [Administrere programmer](./managing-programs.md) -- Opprett og rediger programmene du ser statistikk for
 - [Administrere studier](./managing-studies.md) -- Administrer studiene som vises i nedlastingsrapportene dine

@@ -31,7 +31,7 @@ I gruppi possono avere politiche di adesione diverse, impostate dai loro amminis
 1. Vai al gruppo a cui vuoi unirti. Vedi [Sfogliare i gruppi](./browsing-groups.md) se ti serve aiuto per trovarlo.
 2. Apri la pagina di dettaglio del gruppo.
 3. Clicca su **Richiedi di unirti**.
-4. Compare una finestra **Richiesta di adesione** in cui puoi scrivere facoltativamente un **Messaggio (facoltativo)** per il leader del gruppo, spiegando perché vorresti unirti.
+4. Compare una finestra **Richiesta di adesione:** intestata con il nome del gruppo ("Includi facoltativamente una breve nota per il leader del gruppo.") in cui puoi scrivere facoltativamente un **Messaggio (facoltativo)**, fino a 1.000 caratteri, per il leader del gruppo, spiegando perché vorresti unirti.
 5. Clicca su **Invia richiesta** per inviare la tua richiesta.
 
 La pagina del gruppo ora mostra un avviso **Richiesta in sospeso** al posto del pulsante. I leader del gruppo riceveranno una notifica della tua richiesta. Quando la esamineranno, riceverai una notifica con l'esito.
@@ -58,7 +58,22 @@ Se cambi idea prima che un leader esamini la tua richiesta:
 2. Trova la tua richiesta nella sezione **Richieste in sospeso**.
 3. Clicca su **Annulla richiesta** accanto alla richiesta.
 
-La richiesta viene ritirata immediatamente e il leader non la vedrà più.
+La richiesta viene ritirata immediatamente e il leader non la vedrà più. Se non può essere ritirata, compare "Impossibile salvare le modifiche."
+
+## Approvare le richieste come leader {#approving-requests-as-a-leader}
+
+Se guidi un gruppo, puoi gestire le sue richieste di adesione direttamente dalla pagina del gruppo:
+
+1. Apri la pagina del gruppo. Le richieste in sospeso compaiono sotto **Richieste di adesione** (con un conteggio, ad esempio "Richieste di adesione · 2") in cima alla sezione **Membri**, e in cima all'elenco **Tutti i membri**.
+2. Ogni richiesta mostra il nome e la foto della persona, e il suo messaggio se l'ha scritto.
+3. Tocca **Approva** per aggiungere la persona al gruppo. Compare subito nell'elenco dei membri.
+4. Oppure tocca **Rifiuta** per respingere la richiesta.
+
+La richiesta scompare dall'elenco in entrambi i casi, e la persona viene avvisata dell'esito. Solo i leader del gruppo vedono l'elenco **Richieste di adesione**, che è nascosto quando non c'è nulla in attesa. Se una richiesta non può essere aggiornata, compare "Impossibile aggiornare questa richiesta. Riprova."
+
+:::info
+Rifiutando nell'app non viene chiesto un motivo. Per includere un motivo nel rifiuto, usa B1 Admin -- vedi [Richieste di adesione ai gruppi](../../b1-admin/groups/group-join-requests.md#declining-a-request).
+:::
 
 ## Articoli correlati {#related-articles}
 

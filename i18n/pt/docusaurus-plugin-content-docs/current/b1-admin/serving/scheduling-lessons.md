@@ -28,7 +28,7 @@ O B1 Admin se integra diretamente ao [Lessons.church](https://lessons.church), p
 Quer ver a configuração completa do início ao fim? Nosso **<a href="/guides/freeplay-b1admin" target="_blank">guia passo a passo</a>** aborda a vinculação de provedores, o agendamento de uma lição e a conexão do FreePlay à TV da sua sala, com vídeos curtos e etapas escritas que você pode marcar conforme avança.
 :::
 
-## Etapa 1 — Vincule sua conta do Lessons.church {#step-1--link-your-lessonschurch-account}
+## Etapa 1 — Vincule sua conta do Lessons.church {#link-your-lessonschurch-account}
 
 Esta é uma configuração única por ministério. Você precisa conectar sua conta do Lessons.church antes de navegar pelo conteúdo e agendá-lo.
 
@@ -45,7 +45,31 @@ Esta é uma configuração única por ministério. Você precisa conectar sua co
 A seção Provedores de conteúdo é por ministério. Se você administra vários ministérios (por exemplo, Infantil e Juvenil), precisará vincular o Lessons.church separadamente para cada um.
 :::
 
-O Lessons.church não é a única opção. A mesma lista **Vincular novo provedor** também oferece outras fontes de material didático e de arquivos, incluindo SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive e OneDrive. Vincule qualquer uma delas da mesma forma, e elas aparecerão como provedores para os quais você pode alternar ao selecionar uma lição.
+O Lessons.church não é a única opção. A mesma lista **Vincular novo provedor** também oferece outras fontes de material didático e de arquivos, incluindo SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive e OneDrive. Vincule qualquer uma delas da mesma forma, e elas aparecerão como provedores para os quais você pode alternar ao selecionar uma lição. Provedores que precisam de login usam um de dois fluxos: um código de dispositivo que você digita no site do provedor (como o do Lessons.church acima), ou uma janela pop-up de login (permita pop-ups para o B1 Admin se a caixa informar *"Failed to open popup. Please allow popups for this site."*). Um provedor que não precisa de conta é vinculado assim que você o escolhe.
+
+### Gerenciando provedores vinculados {#managing-linked-providers}
+
+Cada provedor vinculado aparece no cartão **Provedores de conteúdo** com o seu logotipo, a palavra **Vinculado** e, para contas que expiram, uma data **Expires:**. Quando um login expirou, a linha mostra **Token expired - please re-link** no lugar, e as lições desse provedor deixam de carregar até você corrigir isso.
+
+- Clique no ícone **Refresh** para entrar no provedor novamente sem desvinculá-lo. Use isso quando vir **Token expired** ou quando o conteúdo do provedor parar de aparecer.
+- Clique em **Unlink** para desconectar o provedor deste ministério. Os planos que já contêm as suas lições mantêm a ordem do culto, mas novas lições não podem ser navegadas até que ele seja vinculado de novo.
+- **Vincular novo provedor** só oferece provedores que ainda não estão vinculados.
+
+### Adicionando um Provedor Personalizado {#adding-a-custom-provider}
+
+Se a sua igreja publica a própria biblioteca de mídia como um arquivo de configuração de provedor (um arquivo `.json` hospedado em um endereço `https://`), você pode adicioná-la à lista **Vincular novo provedor** de todos os ministérios da sua igreja. Você precisa da permissão **Editar configurações da igreja**.
+
+1. Abra a seção Provedores de conteúdo das Configurações. Clique em **Provedores personalizados** na parte inferior da janela **Vincular novo provedor**, ou escolha **Configurações > Configurações** no [menu Jump](../introduction.md#getting-around-with-the-jump-menu) e clique em **Provedores de conteúdo** na lista à esquerda.
+2. Clique em **Adicionar provedor**.
+3. Informe o endereço do arquivo em **URL da configuração** e clique em **Adicionar provedor**. O B1 Admin carrega e verifica o arquivo primeiro. Um endereço que não começa com `https://` ou um arquivo que não é uma configuração de provedor válida é recusado, com uma mensagem explicando o motivo.
+
+O provedor passa a aparecer na lista **Vincular novo provedor** de cada ministério e, depois de vinculado, no card **Provedores de conteúdo**, com uma etiqueta **Personalizado**. Vincule-o como qualquer outro provedor.
+
+De volta à seção Provedores de conteúdo das Configurações, cada provedor personalizado aparece com o nome e o endereço. Uma etiqueta **Não foi possível acessar a URL** significa que o B1 Admin não conseguiu carregar o arquivo na última tentativa. Clique em **Atualizar configuração** depois de alterar o arquivo para que o B1 Admin use a nova versão, ou em **Excluir** para remover o provedor da sua igreja.
+
+:::info
+O formato do arquivo de provedor é descrito no [guia de provedores personalizados](https://github.com/ChurchApps/Packages/blob/main/content-providers/CUSTOM_PROVIDERS.md) (o link **Saiba como criar um** no formulário de adição). O mesmo arquivo também pode ser adicionado a uma TV com FreePlay; veja [Adicionando um Provedor Personalizado](../../freeplay/content-providers/connecting-providers.md#adding-a-custom-provider) na documentação do FreePlay.
+:::
 
 ## Etapa 2 — Agende uma lição {#step-2--schedule-a-lesson}
 
@@ -169,3 +193,5 @@ Sinta-se à vontade para copiar e enviar a mensagem abaixo diretamente ao seu pr
 - [Personalizando lições](/docs/lessons-church/customization/customizing-lessons)
 - [FreePlay — Reproduzindo lições na TV da sala](/docs/freeplay/content-providers/playing-content)
 - [Guia de agendamento do Lessons.church](/docs/lessons-church/classrooms/scheduling-lessons)
+- [Ensinando pelo app B1](/docs/lessons-church/presenting/b1-teacher-view)
+- [Páginas da sala, feeds e grupos do B1](/docs/lessons-church/classrooms/sharing-and-feeds)

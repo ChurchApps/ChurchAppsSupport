@@ -1,14 +1,14 @@
 ---
 title: "Live Stream Times at Setup sa B1 Admin"
 sidebar_label: "Live Streaming"
-description: "Mag-iskedyul ng lingguhan o one-time na live stream service, itakda ang timing ng chat at maagang video, ikonekta ang YouTube channel, at i-troubleshoot ang mga embed sa B1 Admin."
+description: "Mag-iskedyul ng lingguhan o one-time na live stream service, itakda ang timing ng chat at maagang video, piliin kung ano ang ipe-play, ikonekta ang YouTube channel, at i-troubleshoot ang mga embed sa B1 Admin."
 ---
 
 # Live Streaming
 
 <div class="article-intro">
 
-Hinahayaan ka ng pahinang Live Stream Times na i-configure ang iskedyul ng streaming ng iyong simbahan, pamahalaan ang mga oras ng serbisyo, at i-customize ang karanasan ng manonood. Mag-set up ng paulit-ulit na lingguhang serbisyo o one-time na event, i-configure ang chat at video settings, at kontrolin kung kailan magla-live ang iyong stream.
+Hinahayaan ka ng pahinang Live Stream Times na i-configure ang iskedyul ng streaming ng iyong simbahan at ang karanasan ng manonood sa bawat serbisyo. Mag-set up ng paulit-ulit na lingguhang serbisyo o one-time na event, piliin kung kailan magbubukas at magsasara ang chat, simulan nang maaga ang video para sa countdown, at piliin kung aling sermon o live URL ang ipe-play. Ang mga tab na lumalabas sa tabi ng stream ay itinatakda sa hiwalay na pahinang [Stream Settings](./stream-settings.md).
 
 </div>
 
@@ -25,58 +25,50 @@ Hinahayaan ka ng pahinang Live Stream Times na i-configure ang iskedyul ng strea
 
 </div>
 
-Pinamamahalaan ang live streaming mula sa dalawang pahina sa seksyong **Sermons** ng Jump menu: ang **Live Stream Times** para sa pamamahala ng iskedyul ng live stream at ang **Settings** para sa pag-configure ng mga tab sa iyong streaming page.
+Pinamamahalaan ang live streaming mula sa dalawang pahina sa seksyong **Sermons** ng Jump menu: ang **Live Stream Times** (**/sermons/times**) para sa iskedyul mo, at ang **Settings** (**/sermons/settings**) para sa mga tab sa iyong streaming page.
 
 ## Pamamahala ng mga Serbisyo {#managing-services}
 
-### Pagdaragdag ng Serbisyo {#adding-a-service}
+### Pagtingin sa Iyong mga Serbisyo
 
 1. Sa B1 Admin, buksan ang [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (ang search bar sa itaas-kaliwa), palawakin ang **Sermons**, at i-click ang **Live Stream Times**.
-2. I-click ang button na **Add Service** sa itaas ng pahina para gumawa ng bagong nakatakdang serbisyo. Nakalista sa table ang mga umiiral na serbisyo na nagpapakita ng pangalan ng bawat serbisyo (may badge na **Weekly** ang mga paulit-ulit), oras, provider, at tagal; i-hover ang isang row at i-click ang edit icon para baguhin ito.
-3. Ilagay ang **Service Name** (halimbawa, "Sunday Morning"). Ang bagong serbisyo ay nagsisimula bilang "Sunday Morning".
-4. Itakda ang **Service Time** -- piliin ang petsa at oras ng pagsisimula ng serbisyo. Ang bagong serbisyo ay nagsisimula sa 9:00 AM sa susunod na Linggo.
-5. Itakda ang **Recurs Weekly** sa **Yes** (**Weekly**) para sa regular na lingguhang serbisyo, o **No** (**One-time**) para sa isang one-time na event.
+2. Nakalista ang iyong mga serbisyo sa isang table na may mga column na **Service** (ang pangalan, may badge na **Weekly** ang mga paulit-ulit), **Time**, **Provider**, at **Duration**. Impormasyon lamang ang provider at duration: ang bawat serbisyo ay nagpapakita ng **YouTube Live** at **60 min**, at hindi ito mababago sa form; ang aktuwal na ipe-play ay itinatakda ng dropdown na **Sermon** na inilarawan sa ibaba.
+3. I-hover ang isang row at i-click ang edit icon para baguhin ang serbisyo. Kung wala ka pang serbisyo, sasabihin ng pahina na "No services yet. Add one to schedule your live stream."
+
+### Pagdaragdag ng Serbisyo {#adding-a-service}
+
+1. I-click ang button na **Add Service** sa itaas ng pahina. Papalitan ng form na **Add New Service** ang table.
+2. Sa ilalim ng **Basic Information**, ilagay ang **Service Name** (halimbawa, "Sunday Morning"). Ang bagong serbisyo ay nagsisimula bilang "Sunday Morning". Kinakailangan ang pangalan.
+3. Itakda ang **Service Time** -- piliin ang petsa at oras ng pagsisimula ng serbisyo. Ang bagong serbisyo ay nagsisimula sa 9:00 AM sa darating na Linggo, sa time zone ng iyong computer. Kinakailangan ang oras.
+4. Itakda ang **Recurs Weekly** sa **Yes** (**Weekly**) para sa regular na lingguhang serbisyo, o **No** (**One-time**) para sa isang one-time na event.
 
 ### Pag-configure ng Chat at Video Settings {#configuring-chat-and-video-settings}
 
-6. Sa ilalim ng **Chat Settings**, itakda ang **Enable Chat - Minutes Before** at **Enable Chat - Minutes After** -- ilang minuto bago at pagkatapos ng serbisyo dapat paganahin ang chat (tig-10 para sa bagong serbisyo). Pinapayagan nito ang mga bisita na makapag-chat bago magsimula ang serbisyo at magpatuloy pagkatapos. Ipinapakita ng oras sa tabi ng bawat kahon kung kailan magbubukas at magsasara ang chat.
-7. Sa ilalim ng **Video Settings**, itakda ang **Start Video Early** -- ilang minuto nang mas maaga sisimulan ang video stream para sa countdown o content bago ang serbisyo. Magbubukas ang chat nang ganoon karaming minuto *bago* magsimula ang maagang video, kaya kasama sa oras na ipinapakita sa tabi ng setting ng chat na minutes-before ang dalawang numerong ito. Halimbawa, ang serbisyong 10:00 na may 15 minuto ng chat bago at 5 minutong maagang simula ay magbubukas ng chat sa 9:40.
-8. Piliin kung ano ang ipe-play mula sa dropdown na **Sermon**:
-   - **Latest Sermon** (**Auto**) -- Awtomatikong ipe-play ang pinakabagong idinagdag mong video.
+5. Sa ilalim ng **Chat Settings**, itakda ang **Enable Chat - Minutes Before** at **Enable Chat - Minutes After** -- ilang minuto bago at pagkatapos ng serbisyo dapat paganahin ang chat (tig-10 para sa bagong serbisyo). Pinapayagan nito ang mga bisita na makapag-chat bago magsimula ang serbisyo at magpatuloy pagkatapos. Ipinapakita ng oras sa tabi ng bawat kahon kung kailan magbubukas at magsasara ang chat.
+6. Sa ilalim ng **Video Settings**, itakda ang **Start Video Early** ("Optional: For countdown videos or pre-service content") -- ilang minuto nang mas maaga sisimulan ang video stream (10 para sa bagong serbisyo). Ipinapakita ng oras sa tabi nito kung kailan magsisimula ang video. Magbubukas ang chat nang ganoon karaming minuto *bago* magsimula ang maagang video, kaya kasama sa oras na ipinapakita sa tabi ng setting ng chat na minutes-before ang dalawang numerong ito. Halimbawa, ang serbisyong 10:00 na may 15 minuto ng chat bago at 5 minutong maagang simula ay magbubukas ng chat sa 9:40.
+7. Piliin kung ano ang ipe-play mula sa dropdown na **Sermon**:
+   - **Latest Sermon** (**Auto**) -- Awtomatikong ipe-play ang sermon sa iyong library na may pinakabagong **Publish Date**, kaya laging ipinapakita ng lingguhang serbisyo ang pinakabagong mensahe nang hindi ine-edit ang serbisyo.
    - Ang iyong [mga permanenteng live URL](#setting-up-your-youtube-live-stream), nakalista sa sumunod -- bawat isa ay nagpe-play ng kasalukuyang live stream ng iyong channel mula sa YouTube gamit ang iyong Channel ID. Ang bago ay pinangalanang **Current Live Service** maliban kung palitan mo ang pangalan.
-   - Sa ibaba nila, anumang partikular na sermon na nai-save mo na.
-9. I-click ang **Save** para iiskedyul ang iyong serbisyo, o **Cancel** para isara ang form.
+   - Sa ibaba ng isang divider, anumang partikular na sermon na nai-save mo na.
+8. I-click ang **Save** para iiskedyul ang iyong serbisyo, o **Cancel** para isara ang form. Kapag may kulang na pangalan o oras, may kahong "Please correct the following errors:" na naglilista ng dapat ayusin.
 
-Para tanggalin ang serbisyo, i-edit ito, i-click ang **Delete**, at kumpirmahin.
+Para tanggalin ang serbisyo, i-edit ito, i-click ang **Delete**, at kumpirmahin ang "Are you sure you wish to delete this service?".
 
 :::info
-Awtomatikong mag-a-update ang iyong serbisyo tuwing linggo kung nakatakdang paulit-ulit. Nananatili ito sa parehong lokal na oras kapag nagsimula o natapos ang daylight saving time. Maaari kang magdagdag ng kasing-dami ng serbisyo na kailangan mo. Makikita ng mga bisita ang susunod na nakatakdang oras ng serbisyo kapag binisita nila ang iyong streaming page.
+Ang paulit-ulit na serbisyo ay umuusad ng isang linggo kapag lumipas na ang isang serbisyo, at nananatili sa parehong lokal na oras kapag nagsimula o natapos ang daylight saving time. Awtomatikong inaalis sa listahan ang one-time na serbisyo mga anim na oras pagkatapos ng simula nito, kaya walang kailangang linisin pagkatapos ng isang espesyal na event. Maaari kang magdagdag ng kasing-dami ng serbisyo na kailangan mo; makikita ng mga bisita ang susunod na nakatakdang oras ng serbisyo kapag binisita nila ang iyong streaming page.
 :::
 
-## Streaming Page Settings {#streaming-page-settings}
+:::tip
+Kapag binura ang partikular na sermon na tinuturo ng isang serbisyo, babalik ang serbisyo sa pag-play ng pinakabagong sermon sa halip na walang ipinapakita.
+:::
 
-Para i-customize ang mga tab at link na lumalabas sa tabi ng iyong live stream, buksan ang Jump menu, palawakin ang **Sermons**, at i-click ang **Settings**. Ipinapakita ng pahinang **Stream Settings** ang listahan ng iyong **Content Tabs**, ayon sa pagkakasunod-sunod na nakikita ng mga manonood. Ang mga external link tab ay nagbubukas ng kanilang link sa bagong browser tab kapag na-click.
+## Mga Setting ng Streaming Page {#streaming-page-settings}
 
-### Pagdaragdag ng mga Tab {#adding-tabs}
+Ang mga tab na lumalabas sa tabi ng iyong live stream -- ang built-in na tab na **Chat** at **Prayer**, at ang sarili mong mga link na **External URL** -- ay pinamamahalaan sa pahinang **Settings** sa ilalim ng **Sermons**. Tingnan ang [Stream Settings](./stream-settings.md) para sa pagdaragdag, pagsasaayos ng pagkakasunod-sunod, at pagbura ng mga tab.
 
-1. I-click ang button na **Add** para magdagdag ng bagong tab sa iyong live stream page. Magbubukas ang dialog na **Create New Tab**.
-2. Ilagay ang pangalan ng tab sa kahon na **Tab Text**, at pumili ng **Icon** sa pamamagitan ng pag-click sa icon button.
-3. Pumili ng **Link Type**: **External URL** para sa custom na link (ang default), o isa sa mga built-in na tab na **Chat** o **Prayer**.
-4. Para sa External URL tab, ilagay ang address sa kahon na **External URL**. Ang mga Chat at Prayer tab ay hindi na nangangailangan ng iba pa.
-5. I-click ang **Save Tab**. Idinaragdag ang mga bagong tab sa dulo ng listahan.
+### Pag-preview ng Iyong Stream
 
-Lalabas ang mga naka-configure mong tab sa live streaming page para ma-access ng mga manonood ang karagdagang resources at mga interactive na feature.
-
-### Pag-edit, Pagsasaayos ng Pagkakasunod-sunod, at Pagtanggal ng mga Tab {#editing-reordering-and-deleting-tabs}
-
-I-hover ang isang tab at gamitin ang mga button nito:
-
-- **Move up** at **Move down** na arrow -- Baguhin ang pagkakasunod-sunod ng mga tab.
-- **Edit** (lapis) -- Baguhin ang text, icon, uri, o URL ng tab, pagkatapos i-click ang **Save Tab**. Para alisin ang tab, i-click ang **Delete** at kumpirmahin sa dialog na **Delete Tab**.
-
-### Pag-preview ng Iyong Stream {#previewing-your-stream}
-
-Sa pahinang **Live Stream Times**, i-click ang **View Your Stream** sa itaas ng pahina para makita kung paano eksaktong magmumukha ang iyong live streaming page sa mga bisita, kabilang ang iyong logo, mga oras ng serbisyo, at mga naka-configure na tab.
+Sa pahinang **Live Stream Times**, i-click ang **View Your Stream** sa itaas ng pahina para buksan ang iyong pampublikong streaming page (`https://yourchurch.b1.church/stream`) sa bagong browser tab at makita kung paano ito eksaktong magmumukha sa mga bisita, kabilang ang iyong logo, mga oras ng serbisyo, at mga naka-configure na tab. Tingnan ang [Live Streaming (Members)](../../b1-church/content/live-streaming.md) para sa panig ng manonood.
 
 ## Pag-set Up ng Iyong YouTube Live Stream {#setting-up-your-youtube-live-stream}
 
@@ -84,11 +76,11 @@ Para ikonekta ang iyong YouTube channel para sa automatic live streaming:
 
 1. Pumunta sa **Sermons** at i-click ang **Add Sermon**, pagkatapos piliin ang **Add Permanent Live URL**. Magbubukas ang form na **Edit Permanent Live Url**.
 2. Ang **Video Provider** ay naka-default sa **Current YouTube Live Stream**. Ilagay ang iyong **YouTube Channel ID** (hindi ang URL ng channel mo; i-click ang **Get Your Channel Id** para sa tulong).
-3. Ang pamagat ay nagsisimula bilang **Current Live Service**. Palitan ito kung gusto mo, magdagdag ng paglalarawan, pagkatapos i-click ang **Save**. Ang mga permanenteng live URL ay walang playlist o petsa ng publish.
+3. Ang pamagat ay nagsisimula bilang **Current Live Service**. Palitan ito kung gusto mo, magdagdag ng paglalarawan, pagkatapos i-click ang **Save**. Ang mga permanenteng live URL ay walang playlist o petsa ng publish, at hindi kasama sa podcast feed mo dahil tumuturo sila sa live player at hindi sa media file.
 4. Sa **Live Stream Times**, gumawa ng serbisyo at piliin ang iyong permanenteng live URL mula sa dropdown na **Sermon**.
 
 :::tip
-Para mahanap ang iyong YouTube Channel ID, pumunta sa advanced settings ng iyong YouTube channel at kopyahin ang value ng Channel ID.
+Para mahanap ang iyong YouTube Channel ID, pumunta sa YouTube Studio, buksan ang **Settings > Channel > Advanced settings**, at kopyahin ang value ng **Channel ID** (nagsisimula ito sa `UC`).
 :::
 
 ## Pag-customize ng Kulay at Logo {#customizing-colors-and-logo}
@@ -111,7 +103,7 @@ Para bigyan ng access ang mga miyembro ng team sa host-only chat kasabay ng publ
 4. I-click ang bagong role, pagkatapos maghanap ng mga tao sa member list nito at idagdag sila (tingnan ang [Adding Users to a Role](../settings/roles-permissions.md#adding-users-to-a-role)).
 5. Mag-scroll pababa sa **Edit Permissions**, palawakin ang seksyong **Content**, at lagyan ng check ang **Host Chat**.
 
-Kapag nag-log in ang mga host sa live stream page, lalabas ang pribadong tab na **Host Chat** sa tabi ng public chat para sa usapan ng staff lamang habang nagbo-broadcast.
+Kapag nag-log in ang mga host sa live stream page, lalabas ang pribadong tab na **Host Chat** sa tabi ng public chat para sa usapan ng staff lamang habang nagbo-broadcast. Ang handa nang role na **Content Admin** ay mayroon nang **Host Chat** kasama ang **Edit Services** at **Edit Content**.
 
 :::info
 Para sa higit pang detalye tungkol sa paggawa ng mga role at pamamahala ng permiso, tingnan ang [Roles & Permissions](../settings/roles-permissions.md).
@@ -144,7 +136,9 @@ Maaaring ma-block ang automated na channel live stream embed ng YouTube kapag ma
 - Dapat pinapayagan ang embedding sa iyong YouTube stream settings.
 - Siguraduhing ginagamit mo ang provider na **Current YouTube Live Stream** (kasama ang Channel ID), hindi ang provider na **YouTube** (kasama ang Video ID).
 
-## Mga Susunod na Hakbang {#next-steps}
+## Mga Kaugnay na Artikulo {#related-articles}
 
+- [Stream Settings](./stream-settings.md) -- Piliin ang mga tab na lumalabas sa tabi ng iyong stream
 - [Managing Sermons](./managing-sermons.md) -- Magdagdag ng mga sermon sa iyong library
 - [Playlists](./playlists.md) -- Ayusin ang mga sermon sa mga series
+- [Live Streaming (Members)](../../b1-church/content/live-streaming.md) -- Ang nakikita ng mga manonood

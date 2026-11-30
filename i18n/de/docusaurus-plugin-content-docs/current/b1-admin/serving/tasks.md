@@ -21,9 +21,11 @@ Mit Aufgaben weisen Sie Personen oder Gruppen in Ihrer Gemeinde Handlungspunkte 
 
 ## Aufgaben anzeigen {#viewing-tasks}
 
-Wählen Sie im Sprungmenü **Dienste > Meine Arbeit** (oder suchen Sie nach „Meine Arbeit“). Die Liste **Aufgaben** zeigt für jede Aufgabe den Titel, die zugehörige Person, die zuständige Person, das Öffnungsdatum und den Status. Ihre [Workflow](./workflows.md)-Karten erscheinen darunter unter **Meine Karten**. Zuständige Personen können ihre Karten und offenen Aufgaben außerdem im Bereich **Ich** der B1-App sehen und bearbeiten.
+Wählen Sie im Sprungmenü **Dienste > Meine Arbeit** (oder suchen Sie nach „Meine Arbeit“). Die Liste **Aufgaben** zeigt für jede Aufgabe den Titel und die Nummer (zum Beispiel „#42“), die zugehörige Person, die zuständige Person, wann und von wem sie geöffnet wurde, und den Status. Ihre [Workflow](./workflows.md)-Karten erscheinen darunter unter **Meine Karten**. Ein Link **Workflows** oben auf der Seite öffnet die Liste der Workflows. Zuständige Personen können ihre Karten und offenen Aufgaben außerdem im Bereich **Ich** der B1-App sehen und bearbeiten.
 
-Verwenden Sie die Reiter oberhalb der Liste, um zwischen **Mir zugewiesen**, **Meinen Gruppen zugewiesen** und **Von mir angefordert** zu wechseln. Jeder Reiter zeigt an, wie viele Aufgaben er enthält. Aufgaben und **Meine Karten** werden neueste zuerst aufgelistet, sodass das gerade Eingegangene oben steht.
+Jede angemeldete mitarbeitende Person kann **Meine Arbeit** öffnen und die Aufgaben sehen, die ihr, ihren Gruppen zugewiesen sind oder die sie angefordert hat. Die Workflow-Tafeln anderer Personen sehen, Karten bearbeiten, die Ihnen nicht zugewiesen sind, und Workflows verwalten, sind getrennte Berechtigungen für **Aufgaben** (siehe [Workflows](./workflows.md#who-can-do-what)).
+
+Verwenden Sie die Reiter oberhalb der Liste, um zwischen **Mir zugewiesen**, **Meinen Gruppen zugewiesen** und **Von mir angefordert** zu wechseln. Jeder Reiter zeigt an, wie viele Aufgaben er enthält. Aufgaben und **Meine Karten** werden neueste zuerst aufgelistet, sodass das gerade Eingegangene oben steht. Die Liste zeigt, wann jede Aufgabe geöffnet wurde, in Kurzform wie „vor 3 Tagen“; fahren Sie mit der Maus darüber, um das genaue Datum und die Uhrzeit zu sehen.
 
 :::tip
 Standardmäßig werden nur offene Aufgaben angezeigt. Wählen Sie oberhalb der Liste **Abgeschlossen**, um stattdessen erledigte Aufgaben zu sehen.
@@ -33,7 +35,7 @@ Standardmäßig werden nur offene Aufgaben angezeigt. Wählen Sie oberhalb der L
 
 1. Klicken Sie auf der Seite **Meine Arbeit** auf **Aufgabe hinzufügen**. Das Formular **Neue Aufgabe** öffnet sich.
 2. Klicken Sie optional in das Feld **Zugehörig zu** und wählen Sie die Person oder Gruppe, um die es in der Aufgabe geht. Lassen Sie das Feld leer für eine einfache Aufgabe, die niemanden betrifft, etwa eine Erinnerung für sich selbst.
-3. Klicken Sie in das Feld **Zuweisen an**. Suchen Sie im Fenster **Personen oder eine Gruppe auswählen** auf dem Reiter **Person** oder wechseln Sie zum Reiter **Gruppe** und suchen Sie dort nach einer Gruppe. Wählen Sie dann das Ergebnis aus.
+3. Klicken Sie in das Feld **Zuweisen an**. Geben Sie im Fenster **Personen oder eine Gruppe auswählen** auf dem Reiter **Person** einen Namen ein oder wechseln Sie zum Reiter **Gruppe** und geben Sie dort den Namen einer Gruppe ein. Wählen Sie dann das Ergebnis aus. Die Ergebnisse erscheinen beim Tippen; auf dem Reiter **Person** können Sie auch auf die Suchschaltfläche klicken. Das Feld **Zugehörig zu** verwendet dasselbe Fenster.
 4. Geben Sie einen **Titel** für die Aufgabe ein.
 5. Wählen Sie optional ein **Fälligkeitsdatum**.
 6. Fügen Sie unter **Notizen** Details oder Anweisungen für die zuständige Person hinzu.
@@ -47,14 +49,24 @@ Sowohl **Zugehörig zu** als auch **Zuweisen an** nehmen mehrere Personen auf. W
 
 ## Eine Aufgabe verwalten {#managing-a-task}
 
-Klicken Sie auf eine beliebige Aufgabe, um ihre Detailseite zu öffnen. Von hier aus können Sie:
+Klicken Sie auf eine beliebige Aufgabe, um ihre Detailseite zu öffnen. Der obere Bereich der Seite zeigt den Titel der Aufgabe, wann und von wem sie erstellt wurde (zum Beispiel „Erstellt am 12. Nov. 2026, 18:25 Uhr von Jane Smith“) und bei einer abgeschlossenen Aufgabe das Datum und die Uhrzeit des Abschlusses. Die Namen bei **Zugehörig** und **Zuweisen an** sind Links: Eine Gruppe öffnet [die Seite der Gruppe](../groups/group-page.md), und eine Person öffnet ihren Datensatz, wenn Sie Personen einsehen dürfen. Dieselben Links erscheinen in den Spalten **Zugehörig** und **Zugewiesen** der Aufgabenliste. Betrifft die Aufgabe eine Person, erscheinen deren Mobilnummer und E-Mail-Adresse neben **Zugehörig** als Links, über die Sie anrufen oder eine E-Mail schreiben können. Diese sehen nur Personen, die die Aufgabe einsehen dürfen. Wenn Sie Gruppenmitglieder bearbeiten dürfen, öffnet ein Klick auf die E-Mail-Adresse das Fenster **E-Mail**, um über B1 zu senden (siehe [Eine Person per E-Mail kontaktieren](../people/adding-people.md#emailing-a-person)); andernfalls öffnet sich Ihr eigenes E-Mail-Programm.
+
+Von hier aus können Sie:
 
 - **Aufgabe abschließen oder wieder öffnen** -- Klicken Sie auf **Aufgabe abschließen**, wenn die Arbeit erledigt ist, oder auf **Aufgabe wieder öffnen**, um sie erneut zu öffnen.
-- **Aufgabe neu zuweisen** -- Klicken Sie auf **Zuweisen**, um eine andere Person oder Gruppe zu wählen.
+- **Aufgabe neu zuweisen** -- Klicken Sie auf **Zuweisen**, um eine andere Person oder Gruppe zu wählen. Die neue zuständige Person erhält dieselbe Benachrichtigung „Neue Zuweisung“ wie bei einer neuen Aufgabe (bei einer Gruppe werden alle Mitglieder der Gruppe benachrichtigt). Es wird nichts gesendet, wenn Sie wieder dieselbe zuständige Person wählen.
 - **Zugehörigkeit ändern** -- Klicken Sie auf **Zuordnen**, um eine andere Person oder Gruppe auszuwählen, oder wählen Sie **Keine Person oder Gruppe**, um die Zuordnung zu entfernen.
 - **Fälligkeitsdatum ändern** -- Wählen Sie im Feld **Fällig** ein Datum; es wird gespeichert, sobald Sie das Feld verlassen. (Aufgaben, die für eine [Bestätigung einer Dienstzuweisung](./workflows.md#serving-assignment-confirmations) erstellt wurden, zeigen ihr Fälligkeitsdatum, können hier aber nicht geändert werden.)
 - **Notizen hinzufügen** -- Veröffentlichen Sie Aktualisierungen oder Details für die zuständige Person in den Notizen der Aufgabe.
 - **Erinnerungen festlegen** -- Siehe unten [Erinnerungen für Aufgaben](#task-reminders).
+- **Aufgabe umbenennen** -- Klicken Sie auf den Stift (**Titel bearbeiten**) neben dem Titel, geben Sie den neuen Titel ein und klicken Sie auf **Speichern** (oder drücken Sie **Enter**). Mit **Abbrechen** (oder **Esc**) behalten Sie den alten Titel.
+- **Aufgabe löschen** -- Klicken Sie auf **Aufgabe löschen** und bestätigen Sie „Diese Aufgabe löschen? Dies kann nicht rückgängig gemacht werden.“. Sie kehren zu **Meine Arbeit** zurück. Um stattdessen einen Nachweis zu behalten, schließen Sie die Aufgabe.
+
+Umbenennen und Löschen sind für Personen verfügbar, die die Berechtigung haben, alle Karten und Aufgaben zu bearbeiten (der Bereich **Aufgaben** in den Berechtigungen einer Rolle; siehe [Rollen & Berechtigungen](../settings/roles-permissions.md)). [Anfragen zur Kontolöschung](../profile/account-deletion.md) können auf diesem Weg nicht gelöscht werden.
+
+### Aufgabenverlauf
+
+Wurde eine Aufgabe neu zugewiesen, zeichnet eine Liste **Verlauf** unter den Details der Aufgabe jede Änderung mit Datum und Uhrzeit auf, zum Beispiel „Neu zugewiesen von Jane Smith an Jugendleitung.“ So sehen Sie, wer die Aufgabe vorher hatte, auch wenn sie mehrfach den Besitzer gewechselt hat.
 
 ## Erinnerungen für Aufgaben {#task-reminders}
 

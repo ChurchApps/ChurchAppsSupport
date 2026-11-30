@@ -28,7 +28,7 @@ Your open cards and tasks show in three places, always newest first:
 - **Me** -- a **My cards** section and a **My tasks** section, each with its three newest items and an **All cards** / **All tasks** link.
 - **My tasks** (`/mobile/myTasks`) -- the full list, with a **Cards** section and a **Tasks** section. Tap **Back to Me** to return.
 
-Each row shows the item's title (or, for a task without a title, the person it is about). A card's row shows its due date ("Due" and the date) and a badge when it is **Overdue** or **Snoozed**; a task's row shows who it is about.
+Each row shows the item's title (or, for a task without a title, the person it is about, or the group for a task assigned to a group). A card's row shows its due date ("Due" and the date) and a badge when it is **Overdue** or **Snoozed**; a task's row shows who it is about.
 
 When a notification arrives about a task or card -- a new assignment, or a new note on one -- tapping it opens **My tasks** with that item already open, whether you tap it in your inbox or as a push notification.
 
@@ -53,10 +53,10 @@ If an action fails you'll see "That didn't work. Try again." under the buttons.
 
 ## Viewing a Task
 
-Plain tasks (ones staff created outside a workflow) open read-only. The sheet shows **From** (who created it), **About** (the person it concerns, with the same **Call** and **Email** rows), **Created**, and the task's existing **Notes**, if any. You can read notes and add to a thread that already exists, but completing or closing a plain task still happens in B1 Admin -- ask the person who assigned it if you need it closed.
+Plain tasks (ones staff created outside a workflow) open read-only. The sheet shows **From** (who created it), **Assigned to**, **About** (the person it concerns, with the same **Call** and **Email** rows), **Created**, and the task's existing **Notes**, if any. You can read notes and add to a thread that already exists, but completing or closing a plain task still happens in B1 Admin -- ask the person who assigned it if you need it closed.
 
 :::info
-Only items assigned to you personally are listed. Tasks assigned to a group you belong to, or ones you created yourself for someone else, don't appear here.
+Open tasks assigned to you or to a group you belong to are listed. Workflow cards are listed only when they are assigned to you personally, and tasks you created yourself for someone else don't appear here. When a task is assigned to a group, or is about a group, the group's name under **Assigned to** or **About** is a link to the group's member list, where each member's own contact sharing applies.
 :::
 
 ## Related Articles

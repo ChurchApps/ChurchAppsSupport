@@ -19,10 +19,20 @@ La colonna di sinistra mostra le date della settimana e il numero totale di pers
 
 L'area principale della pagina mostra:
 
-- **Sale** -- ogni gruppo a cui le persone si sono registrate questa settimana, con il numero di registrati (e una barra di capienza per i gruppi con una capienza di check-in). Fai clic su un gruppo per aprirlo.
+- **Sale** -- ogni gruppo a cui le persone si sono registrate questa settimana, con il numero di registrati (e una barra di capienza per i gruppi con una capienza di check-in). Fai clic su un gruppo per aprirlo, oppure fai clic su **Oggi** accanto ad esso per vedere chi si trova in quella sala oggi.
 - **Ospiti** -- persone registrate come ospiti questa settimana. Fai clic su un nome per aprire la sua scheda.
 - **Ultime 13 settimane** -- un piccolo grafico a barre dei check-in settimanali, con quante di quelle settimane hanno avuto check-in. Il suo collegamento **Tutti gli anni** apre i report.
 - **Conteggi di questa settimana** -- conteggi inseriti per i culti di questa settimana.
+
+### Chi si trova in una sala oggi {#seeing-who-is-in-a-room-today}
+
+Fai clic su **Oggi** accanto a una sala nell'elenco **Sale** per aprire una finestra con il nome della sala (ad esempio, "Sala bambini 1 oggi"). Elenca tutte le persone registrate alle sessioni di quella sala con data di oggi, dalla prima registrazione in poi, con un riepilogo come "12 registrati, 3 non ancora ritirati" in alto.
+
+Ogni riga mostra il nome della persona e i [dettagli del check-in](recording-attendance.md#check-in-details): **Registrato**, e, quando disponibili, **Registrato da**, **Check-out** e **Ritirato da**. Se la sala si riunisce a più orari di culto oggi, viene aggiunta una colonna **Orario culto**. Fai clic su un nome per aprire la scheda della persona (se puoi visualizzare le persone). Se oggi nessuno si è registrato in quella sala, la finestra indica "Oggi nessuno si è registrato in questa sala."
+
+:::tip
+Usalo durante un culto per rispondere a colpo d'occhio alla domanda "chi è ancora in sala nursery?": chiunque non abbia un orario di **Check-out** non è ancora stato ritirato.
+:::
 
 ## Azioni {#actions}
 
@@ -43,6 +53,20 @@ Fai clic su **Inserisci conteggio** per registrare un semplice totale per un cul
 ### Kiosk {#kiosk}
 
 Fai clic su **Kiosk** per aprire le impostazioni del **Tema kiosk**, dove imposti l'immagine di sfondo e lo schermo di inattività del kiosk di check-in. Un collegamento **Check-in kiosk, QR ed etichette** ti porta alle [impostazioni complete di B1 CheckIn](check-in.md), che riguardano anche la registrazione ospiti tramite QR e l'[editor delle etichette](labels.md). I colori del kiosk provengono da **Mobile > Tema app**.
+
+## Chi vede cosa {#who-sees-what}
+
+La pagina Presenze mostra ogni parte solo alle persone il cui ruolo lo consente:
+
+| Parte della pagina | Permesso richiesto |
+|------------------|-------------------|
+| Totale di questa settimana, **Sale**, **Ospiti**, **Conteggi di questa settimana** e gli elenchi delle sale **Oggi** | **Visualizza presenze** |
+| Il grafico **Ultime 13 settimane** e i report **Tutti gli anni** | **Visualizza riepilogo presenze** per il grafico; **Visualizza presenze** per **Tutti gli anni** |
+| **Inserisci conteggio** | **Modifica presenze** |
+| **Configurazione** | **Modifica culti** |
+| **Kiosk** | **Modifica presenze** o **Modifica impostazioni chiesa** |
+
+Senza **Visualizza presenze**, la pagina mostra solo il titolo e le azioni che ti sono consentite. La registrazione delle presenze avviene nella pagina di ciascun gruppo e richiede **Modifica presenze** -- vedi [Registrare le presenze](recording-attendance.md). I nomi dei permessi sono quelli che compaiono nel pannello **Modifica permessi**; vedi [Configurare i permessi](../settings/roles-permissions.md#configuring-permissions).
 
 ## Prossimi passi {#next-steps}
 

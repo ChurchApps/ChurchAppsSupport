@@ -28,7 +28,7 @@ Depois que o seu formulário estiver no ar, as respostas começarão a chegar. A
 A aba tem dois cartões:
 
 - **Resumo das respostas** -- Para cada pergunta de múltipla escolha, caixa de seleção e sim/não, uma contagem de quantas pessoas escolheram cada resposta.
-- **Resultados das respostas** -- Uma tabela com cada resposta e a contagem de envios. Cada linha mostra para quem é a resposta (**Enviado para** em formulários de Pessoas, **Enviado por** em formulários Independentes, ou **Anônimo**) e a **Data do envio**, seguidas de uma coluna para cada pergunta do formulário, na ordem do formulário. Se o seu formulário tiver muitas perguntas, role a tabela para o lado para ver o restante das colunas. Clique no nome de uma pessoa para abrir o registro dela.
+- **Resultados das respostas** -- Uma tabela com cada resposta e a contagem de envios. Cada linha mostra para quem é a resposta (**Enviado para** em formulários de Pessoas, **Enviado por** em formulários Independentes, ou **Anônimo**) e a **Data do envio**, seguidas de uma coluna para cada pergunta do formulário, na ordem do formulário. [Títulos de seção](./creating-forms.md#adding-section-headings) não coletam respostas, então não recebem coluna nem aqui nem na exportação. Se o seu formulário tiver muitas perguntas, role a tabela para o lado para ver o restante das colunas. Clique no nome de uma pessoa para abrir o registro dela.
 
 Clique em **Exportar** em qualquer um dos cartões para baixar as respostas como um arquivo CSV, com uma linha por envio. Clique no ícone de **Imprimir** (impressora) para imprimir o resumo e a tabela de resultados, com o nome da sua igreja no cabeçalho.
 
@@ -74,7 +74,7 @@ Os dados coletados pelos formulários podem ajudar você a:
 - Processar pagamentos de eventos ou programas
 
 :::info
-Os membros do formulário com as funções **Administrador** ou **Somente visualização** podem acessar a aba **Respostas do formulário**. Certifique-se de que as pessoas certas da sua equipe tenham acesso aos formulários de que precisam, gerenciando as funções na aba **Membros do formulário**.
+A aba **Respostas do formulário** aparece para pessoas com a permissão **Administrar Formulários** e para membros do formulário com acesso **Administrador** ou **Somente visualização**. Quem tem somente a permissão **Editar Formulários** lê as respostas de uma pessoa a partir do registro dela. Certifique-se de que as pessoas certas da sua equipe tenham acesso aos formulários de que precisam, gerenciando as funções na aba **Membros do formulário** -- veja [Acesso e Permissões de Formulários](./form-access.md).
 :::
 
 :::info
@@ -88,5 +88,6 @@ Se um formulário **Independente** estiver configurado para criar um registro de
 ## Próximos Passos {#next-steps}
 
 - Aprenda a criar e personalizar formulários em [Criando Formulários](./creating-forms.md)
+- Decida quem deve ler as respostas com [Acesso e Permissões de Formulários](./form-access.md)
 - Adicione as pessoas que enviaram respostas ao seu [cadastro de pessoas](../people/adding-people.md) para o acompanhamento contínuo
 - [Vincule um formulário a um grupo](./creating-forms.md#linking-a-form-to-a-group) para que os líderes possam ler as respostas, ou [adicione automaticamente os respondentes ao grupo](./creating-forms.md#automatically-adding-submitters-to-a-group) para que um formulário de inscrição independente monte a própria lista de participantes

@@ -38,7 +38,12 @@ I-click ang merge field chip sa itaas ng Subject o Body para ipasok ito sa iyong
 
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` -- Ang pangalan ng tatanggap
 - `{{email}}` -- Ang email address ng tatanggap
+- `{{donorNumber}}` -- Ang **Donor Number** ng tatanggap sa kanyang [person record](../people/adding-people.md), kapaki-pakinabang sa mga sulat ng handog at pasasalamat. Blangko ito para sa mga walang numero. Ipinapakita ng **Preview** ang halimbawang numero na 1042.
 - `{{churchName}}` -- Ang pangalan ng iyong simbahan
+
+:::info
+`{{donorNumber}}` ay pinupunan kapag ipinadala ang template ng aksyong [workflow](../serving/workflows.md#sending-email) na **Send Email** o **Send Text**, o sa text sa isang indibidwal mula sa kanyang record. Sa ibang email at text, gaya ng mensaheng para sa buong grupo, iniiwang blangko ito.
+:::
 
 ### Mga gift merge field {#gift-merge-fields}
 
@@ -54,10 +59,10 @@ Pinupunan lamang ang mga field na ito kapag ipinadala ang email ng isang [workfl
 Ang template na may kategoryang **Text** ay isang plain-text na mensahe para sa texting sa halip na email:
 
 - Walang subject ito. Pinapalitan ang rich text editor ng plain na kahong **Text Message** na may hanggang 1,600 karakter.
-- Ang mga merge field chip sa itaas ng kahon ay nagpapasok ng `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`, o ang [mga gift merge field](#gift-merge-fields) sa iyong cursor. Sa text, nagiging isang linya ang `{{receipt}}`, gaya ng *$50.00 to General Fund on Nov 8, 2026*.
+- Ang mga merge field chip sa itaas ng kahon ay nagpapasok ng `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{donorNumber}}`, `{{churchName}}`, o ang [mga gift merge field](#gift-merge-fields) sa iyong cursor. Sa text, nagiging isang linya ang `{{receipt}}`, gaya ng *$50.00 to General Fund on Nov 8, 2026*.
 - Lumalabas ang mga text template sa picker na **Load Template (optional)** ng Text window para sa isang [grupo](../groups/group-members.md#texting-group-members) o isang indibidwal na tao. Ang pagpili ng isa ay pupunuin ang mensahe, at maaari mo pa rin itong i-edit bago ipadala.
 - Lumalabas din sila sa listahang **Start from a template** ng aksyong workflow na [Send Text](../serving/workflows.md#sending-a-text).
-- Hindi kasama ang mga ito sa mga email template picker, kasama na ang aksyong workflow na **Send email**.
+- Hindi kasama ang mga ito sa mga email template picker, kasama na ang aksyong workflow na **Send Email**.
 
 Kailangan ng texting ng nakakabit na [texting provider](./church-settings.md#texting).
 

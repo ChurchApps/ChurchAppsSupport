@@ -67,6 +67,8 @@ Segui la guida [Importare dati](../people/importing-data.md). In **Impostazioni*
 1. **CSV / Excel personalizzato** -- esporta dal tuo sistema attuale o dal foglio di calcolo, caricalo e associa le colonne ai campi di B1
 2. **Migrazione da un altro sistema** -- carica un'esportazione da **Breeze**, **Planning Center**, **Tithe.ly** oppure **CCB / Pushpay**
 
+Dopo l'importazione, apri **Persone** e fai clic su **Possibili duplicati** per trovare chi è entrato due volte e unirli. Vedi [Possibili duplicati](../people/searching-people.md#possible-duplicates).
+
 :::tip
 Stai migrando da Breeze? Esporta i file **Persone**, **Tag** e **Contributi**, comprimili insieme e carica lo zip come **Zip di importazione Breeze** -- persone, gruppi e registri delle donazioni vengono importati in un solo passaggio.
 :::

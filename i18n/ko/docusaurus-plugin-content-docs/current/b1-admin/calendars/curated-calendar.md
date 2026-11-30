@@ -31,8 +31,8 @@ description: "B1 Admin에서 여러 그룹의 이벤트를 모으는 교회 전�
 
 1. 새 캘린더의 이름을 클릭하거나(행의 **Manage Events**를 클릭해) 캘린더를 엽니다.
 2. 캘린더 위의 **Add Group**을 클릭합니다. 추가한 그룹은 페이지 왼쪽의 **Groups in Calendar** 목록에 나타납니다.
-3. **Select a Group**에서 그룹을 고릅니다. 자신이 속하지 않은 그룹을 포함하여 교회의 모든 그룹이 나열됩니다.
-4. **Add all the events of the group**을 고르거나, **Add specific events**를 고른 뒤 원하는 이벤트를 클릭합니다.
+3. **Select a Group**에서 그룹을 고릅니다. 자신이 속하지 않은 그룹도 포함하여 교회의 모든 일반 그룹이 나열되며, 사역팀(serving teams)은 제외됩니다.
+4. **Add all the events of the group**을 고르거나, **Add specific events**를 고른 뒤 원하는 이벤트를 클릭합니다. 그룹의 공개 이벤트만 하나씩 고를 수 있습니다.
 5. **Save**를 클릭합니다.
 6. 포함할 그룹을 모두 추가할 때까지 이 과정을 반복합니다.
 
@@ -49,9 +49,13 @@ description: "B1 Admin에서 여러 그룹의 이벤트를 모으는 교회 전�
 큐레이션 캘린더를 설정하면 여러 방법으로 공유할 수 있습니다.
 
 - **웹사이트에 넣기** -- 페이지에 **Calendar** 요소를 추가하면 캘린더를 월간 격자나 다가오는 이벤트 타일로 보여 줄 수 있으며, 선택 사항으로 태그 하나가 있는 이벤트로만 제한할 수 있습니다. 각 이벤트는 사이트의 자기 페이지로 연결됩니다. [Calendar 요소 사용하기](../website/page-editor.md#using-the-calendar-element)를 참조하세요.
-- **ICS로 구독하기** -- 캘린더 위의 **Subscribe**를 클릭하고 **Copy ICS Link**를 고릅니다. 회중은 이 링크를 Google 캘린더, Apple 캘린더, Outlook 또는 다른 캘린더 앱에 붙여 넣어 동기화 상태를 유지할 수 있습니다.
-- **ICS 파일 내려받기** -- **Subscribe**를 클릭하고 **Download ICS File**을 골라 캘린더 앱으로 가져옵니다.
-- **인쇄** -- 캘린더 페이지의 **Print**를 클릭하면 인쇄용 화면을 볼 수 있습니다.
+- **B1 밖의 웹사이트에 넣기** -- 캘린더 페이지의 **Embed code**를 클릭하면, 직접 호스팅하는 다른 웹사이트에 붙여 넣을 코드를 얻을 수 있습니다([자체 웹사이트에 B1 넣기](../website/embedding.md) 참조).
+- **ICS로 구독하기** -- 캘린더 위의 **Subscribe**를 클릭하고 **Copy ICS Link**("Copied to clipboard"라고 표시되면 복사 완료)를 고릅니다. 회중은 이 링크를 Google 캘린더, Apple 캘린더, Outlook 또는 다른 캘린더 앱에 붙여 넣어 동기화 상태를 유지할 수 있습니다. 이 링크는 로그인이 필요 없으므로 웹사이트나 소식지에 올려도 됩니다. 캘린더 앱은 보통 몇 시간 간격으로 자체 일정에 따라 새로 고칩니다. 피드에는 캘린더의 모든 공개 이벤트가 포함되며, 그룹의 이벤트는 개별로 고른 것뿐 아니라 그룹 전체도 포함됩니다. 반복 이벤트는 반복 규칙과 건너뛴 날짜를 그대로 유지합니다.
+- **ICS 파일 내려받기** -- **Subscribe**를 클릭하고 **Download ICS File**을 골라 캘린더 앱으로 가져올 수 있는 `calendar.ics` 스냅샷을 한 번 저장합니다. 링크와 달리 내려받은 파일은 업데이트되지 않습니다.
+- **인쇄** -- 캘린더 페이지의 **Print**를 클릭하면 상단에 교회 로고와 이름이 있는 인쇄용 월간 화면이 나옵니다. [캘린더 상세 페이지](./creating-calendars.md#the-calendar-detail-page)를 참고하세요.
+- **이벤트 하나 공유하기** -- 이벤트를 클릭하고 **Share**를 고르면 그 이벤트만의 링크와 QR 코드가 나옵니다. [이벤트 링크 공유하기](./creating-calendars.md#sharing-an-event-link)를 참고하세요. 각 공개 이벤트 페이지에는 그 이벤트만 내려받는 *Add to my calendar*(내 캘린더에 추가) 기능도 있습니다.
+
+[그룹의 캘린더](../groups/group-calendar.md#subscribing-to-the-calendar)에는 자체 구독 링크가 있으므로, 작은 그룹도 자기 이벤트만 구독할 수 있습니다.
 
 :::info
 그룹 리더가 자기 [그룹](../groups/creating-groups.md)에 새 이벤트를 추가하면, 그 이벤트는 큐레이션 캘린더에 자동으로 나타납니다. 새 이벤트가 추가될 때마다 큐레이션 캘린더를 직접 업데이트할 필요는 없습니다.

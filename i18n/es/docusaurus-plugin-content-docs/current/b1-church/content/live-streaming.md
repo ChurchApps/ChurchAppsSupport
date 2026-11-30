@@ -28,7 +28,7 @@ La página de Transmisión en vivo te permite ver los servicios de tu iglesia en
 
 Cuando no hay ningún servicio en vivo, el reproductor muestra en su lugar una de estas opciones:
 
-- **Antes de un servicio** -- el título del servicio (o **Próximo horario de servicio**) con una cuenta regresiva. Cuando el servicio está a más de un día, se muestran en su lugar la fecha y la hora. El video comienza solo cuando termina la cuenta regresiva; no necesitas recargar la página.
+- **Antes de un servicio** -- el título del sermón programado para el servicio (o **Próximo horario de servicio**) con una cuenta regresiva. Cuando el servicio está a más de un día, se muestran en su lugar la fecha y la hora. El video comienza solo cuando termina la cuenta regresiva; no necesitas recargar la página.
 - **Después de un servicio** -- "El servicio actual ha terminado."
 - **Sin servicio programado** -- el logotipo de tu iglesia, u otro contenido que tu iglesia haya elegido mostrar mientras está fuera de línea.
 
@@ -36,7 +36,7 @@ Cuando no hay ningún servicio en vivo, el reproductor muestra en su lugar una d
 
 La página de transmisión en vivo puede incluir pestañas interactivas junto al video, según lo que tu iglesia haya configurado. Estas pueden incluir:
 
-- **Chat** -- Envía mensajes e interactúa con otros espectadores durante la transmisión. La parte superior del chat muestra cuántas personas están viendo; haz clic para ver sus nombres. Escribe en el cuadro **Mensaje** y haz clic en **Enviar** (el botón de carita agrega emojis). El chat se abre un tiempo determinado antes de que comience el servicio y permanece abierto un rato después de que termina; hasta entonces, el cuadro de mensaje se reemplaza por "El chat se abre a las" y la hora.
+- **Chat** -- Envía mensajes e interactúa con otros espectadores durante la transmisión. La parte superior del chat muestra cuántas personas están viendo («12 asistentes»); haz clic para ver sus nombres. Si estás en otra pestaña, la pestaña **Chat** parpadea cuando llegan mensajes nuevos. Escribe en el cuadro **Mensaje** y haz clic en **Enviar** (el botón de carita agrega emojis). El chat se abre un tiempo determinado antes de que comience el servicio y permanece abierto un rato después de que termina; hasta entonces, el cuadro de mensaje se reemplaza por "El chat se abre a las" y la hora.
 - **Chat de anfitriones** -- Si has iniciado sesión y tu iglesia te ha designado como anfitrión del chat, una pestaña separada **Chat de anfitriones** te permite hablar en privado con los demás anfitriones.
 - **Pestañas adicionales** -- Tu iglesia puede agregar pestañas personalizadas con enlaces a boletines, notas de sermón, [páginas de donaciones](../giving/making-donations.md) u otros recursos.
 
@@ -44,11 +44,13 @@ Haz clic en los iconos o las etiquetas de las pestañas para cambiar entre las f
 
 ### Tu nombre en el chat {#your-name-in-chat}
 
-Puedes chatear sin iniciar sesión. Te unes como **Anónimo** seguido de un número; haz clic en el icono de lápiz junto a ese nombre para elegir tu propio nombre para mostrar y luego haz clic en **Actualizar**. Si has iniciado sesión, tus mensajes del chat usan el nombre de tu cuenta.
+Puedes chatear sin iniciar sesión. Te unes como **Anónimo** seguido de un número; haz clic en **Cambiar nombre** para elegir tu propio nombre para mostrar y luego haz clic en **Actualizar** (después, un icono de lápiz junto a tu nombre te permite cambiarlo de nuevo). Si has iniciado sesión, tus mensajes del chat usan el nombre de tu cuenta.
+
+Si te unes tarde a una transmisión de YouTube o Vimeo, el video avanza hasta donde va el servicio en ese momento, así que miras junto con los demás.
 
 ## Ver en el portal de miembros {#watching-in-the-member-portal}
 
-La pantalla **Transmisión** del portal de miembros (`/mobile/stream`) muestra una insignia **En vivo** o **Sin conexión** junto a su título y, cuando nada está en vivo, cuándo comienza la siguiente transmisión. Debajo del reproductor, cada chat tiene una sección con sus mensajes más recientes; toca **Abrir chat** para leer y enviar mensajes. Las otras pestañas de transmisión de tu iglesia aparecen debajo; toca una para abrirla.
+La pantalla **Transmisión** del portal de miembros (`/mobile/stream`) muestra una insignia **En vivo** o **Sin conexión** junto a su título y, cuando nada está en vivo, cuándo comienza la siguiente transmisión. El reproductor aparece dentro de la hora previa al servicio; antes de eso, el marco muestra el título del servicio y «Comienza en» con los días, horas o minutos restantes, o «No estamos en vivo ahora» con «Vuelve en los horarios de servicio» cuando no hay nada programado. Debajo del reproductor, cada chat tiene una sección con sus dos mensajes más recientes («El chat se abre cuando empieza la transmisión.» hasta que eso ocurra); toca **Abrir chat** para leer y enviar mensajes, y **Volver a Transmisión** para regresar. Las otras pestañas de transmisión de tu iglesia aparecen debajo; toca una para abrirla dentro de la aplicación.
 
 ## Antes y después del servicio {#before-and-after-the-service}
 

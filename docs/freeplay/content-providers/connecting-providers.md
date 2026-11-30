@@ -84,9 +84,26 @@ Selecting a provider card that shows the **Connected** badge opens its **Provide
 - **Auto-Download Today's Lesson** -- *Use this provider as the source of today's lesson and pre-download files.* Only shown for **B1.Church**. See [Playing Today's Plan](../plan-mode/playing-todays-plan.md#connecting-b1church-as-a-provider)
 - **Use for Announcements** -- *Pick a folder from this provider to loop from the Announcements menu.* Once a folder is chosen, the row reads **Looping "folder name" — N slides downloaded**. See [Announcements](./announcements.md)
 - **Check for Announcement Updates** -- Shown once an announcements folder is chosen. *Download new slides and remove deleted ones. Also runs each time the app starts.* While it runs the row reads **Checking…**, then **Up to date — N slides** or **Could not update**
+- **Update Provider Config** -- Only for a [custom provider](#adding-a-custom-provider). Shows the file's address; select it to download the latest version of the file. The row reads **Checking for config updates…**, then **Provider config updated** or **Could not refresh provider config. Check your connection and URL.**
 - **Disconnect** -- Remove the connection. See below
+- **Remove Custom Provider** -- Only for a custom provider. Removes it from this TV right away and returns to the **Content Providers** screen
 
 Press **Back** to return to the **Content Providers** screen.
+
+## Adding a Custom Provider {#adding-a-custom-provider}
+
+A church or ministry can publish its own media library as a provider config file: a `.json` file hosted at an `https://` address. The [custom provider guide](https://github.com/ChurchApps/Packages/blob/main/content-providers/CUSTOM_PROVIDERS.md) describes the format.
+
+1. On the **Content Providers** screen, select the **Add Provider** card (*From .json URL*) at the end of the list
+2. Enter the file's address in **Provider Config JSON URL** and select **Add Provider**
+3. FreePlay loads and checks the file. If it can't, it shows why (for example *Could not load the provider config from that URL.*) so you can fix the address and try again
+4. A provider that needs no sign-in connects right away and opens its content. Otherwise FreePlay goes to the provider's sign-in screen, the same as for a built-in provider
+
+FreePlay saves the file on the TV, so the provider keeps working offline. Custom providers show a **Custom** tag on their card. The **Add Provider** screen also lists them under **Added Custom Providers**, each with a **Remove** button that asks you to confirm before it removes the provider from this TV.
+
+:::tip
+Custom providers added in FreePlay are only for that TV. To make one available to every ministry's service plans in B1 Admin, add the same file in B1 Admin's settings. See [Adding a Custom Provider](../../b1-admin/serving/scheduling-lessons.md#adding-a-custom-provider).
+:::
 
 ## Disconnecting a Provider
 

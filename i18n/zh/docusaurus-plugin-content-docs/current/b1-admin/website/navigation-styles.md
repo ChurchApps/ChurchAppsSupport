@@ -35,7 +35,7 @@ description: "在 B1 Admin 中自定义实心和透明网站导航栏的颜色�
 2. 点击 **Appearance**（外观）。
 3. 在 **Style Settings**（样式设置）列表中，点击 **Navigation**（导航）。
 
-**Navigation Styling**（导航样式）编辑器包含两张卡片：**Header (solid)**（页眉（实心））和 **Header over hero (transparent)**（横幅上方的页眉（透明））。
+**Navigation Styling**（导航样式）编辑器包含两张卡片：**Header (solid)**（页眉（实心））和 **Header over hero (transparent)**（横幅上方的页眉（透明））。如果你的教会有多个网站，这些颜色属于外观页面顶部网站切换器中所选的网站。
 
 ## 配置实心导航 {#configuring-solid-navigation}
 

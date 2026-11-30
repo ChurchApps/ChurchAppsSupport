@@ -21,16 +21,17 @@ Se qualcuno sta visitando la tua famiglia e ha bisogno di fare il check-in con i
 
 ## Come Aggiungere un Ospite
 
-1. Dalla **schermata di revisione del nucleo familiare**, tocca il pulsante **Add Guest** situato sotto l'elenco dei membri del nucleo familiare.
-2. Appare il modulo di aggiunta ospite con due campi:
+1. Dalla **schermata di revisione del nucleo familiare**, tocca **Add a Guest** sotto l'elenco dei membri del nucleo familiare.
+2. Appare il modulo **Add Guest** con questi campi:
    - **First Name** -- Inserisci il nome dell'ospite.
    - **Last Name** -- Inserisci il cognome dell'ospite.
-3. Tocca il pulsante **Add Guest** per salvare.
+   - **Email** (facoltativo) -- Inserisci l'indirizzo email dell'ospite così la chiesa può fare un follow-up. Lascia vuoto per saltarlo.
+3. Tocca **Add Guest** per salvare.
 
-L'ospite viene aggiunto al tuo nucleo familiare e torni alla schermata di revisione del nucleo familiare. Il nuovo ospite apparirà nell'elenco dei membri insieme agli altri familiari.
+L'ospite viene aggiunto al tuo nucleo familiare e torni alla schermata di revisione del nucleo familiare. Il nuovo ospite compare nell'elenco dei membri insieme agli altri familiari, con il tipo di check-in già impostato su **Ospite**, così conta verso l'eventuale capienza ospiti della stanza e viene stampato come ospite sulle etichette progettate per mostrare il tipo di check-in. Se il salvataggio non riesce, il modulo mostra *Impossibile aggiungere l'ospite. Riprova.*
 
 :::info
-Se il nome dell'ospite corrisponde a qualcuno già presente nel sistema che non è un membro, l'app si collegherà a quel record esistente invece di creare un duplicato. Questo aiuta a mantenere pulito il database della tua chiesa.
+Se il nome dell'ospite corrisponde a qualcuno già presente nel sistema che non è un membro, l'app si collegherà a quel record esistente invece di creare un duplicato. Questo aiuta a mantenere pulito il database della tua chiesa. L'email viene salvata solo su un record nuovo; un record esistente non viene modificato.
 :::
 
 ## Dopo l'Aggiunta di un Ospite

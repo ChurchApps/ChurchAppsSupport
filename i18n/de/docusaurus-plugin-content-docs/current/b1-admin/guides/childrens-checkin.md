@@ -76,6 +76,10 @@ Verbinden Sie nun alles, indem Sie die Check-in-App auf einem Tablet installiere
 
 Ausführliche Einrichtungsschritte finden Sie im vollständigen Artikel [Check-In](../attendance/check-in.md).
 
+:::tip
+Zwei optionale Feinheiten für den Sonntagmorgen: Gestalten Sie Ihre eigenen Namensschilder im [Etikettengestalter](../attendance/labels.md) (er kann das Alter oder die Klassenstufe eines Kindes, einen Freiwilligenausweis sowie Name und Telefonnummer des Erwachsenen drucken, der das Kind eingecheckt hat), und legen Sie einen [Check-in-Hinweis](../attendance/check-in.md#check-in-announcement) fest, den Familien am Kiosk sehen, bevor sie auswählen, wen sie einchecken.
+:::
+
 ## Schritt 5: Ihre Hardware beschaffen {#step-5-get-your-hardware}
 
 Sie benötigen ein Tablet für den Kiosk und optional einen Brother-Etikettendrucker für die Namensschilder.
@@ -99,6 +103,8 @@ Führen Sie vor dem Sonntagmorgen einen Testdurchlauf durch:
 4. Checken Sie ein Kind ein und prüfen Sie:
    - Die Anwesenheit erscheint in B1 Admin unter **Personen > Anwesenheit**
    - Falls Sie einen Drucker verwenden, wird ein Namensschild korrekt gedruckt
+   - Der Eintrag des Kindes in B1 Admin zeigt die Zeit **Eingecheckt** und **Eingecheckt von** (siehe [Check-in-Details](../attendance/recording-attendance.md#check-in-details))
+5. Checken Sie an einer bemannten Station das Kind aus und bestätigen Sie, dass der Eintrag nun **Ausgecheckt** und **Abgeholt von** zeigt. Siehe [Auschecken](../../b1-checkin/check-in/checking-out.md).
 
 :::tip
 Schulen Sie Ihre ehrenamtlichen Teams am Empfang im Check-in-Ablauf, bevor Sie starten. Meist genügt eine kurze Einweisung von fünf Minuten.

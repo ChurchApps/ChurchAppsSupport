@@ -67,6 +67,7 @@ Følg veiledningen [Innsjekking](../attendance/check-in.md) for å:
 1. Installere B1 Checkin-appen på et nettbrett for selvbetjent innsjekking
 2. La medlemmer søke etter navnet sitt og sjekke seg inn selv og familien sin
 3. Innsjekkingsregistreringer vises sammen med manuelt registrerte oppmøter, uten forskjell i dataene
+4. Innsjekkinger på kiosk og fra telefon registrerer også tidspunktet for innsjekking og hvem som sjekket inn familien, pluss utsjekkingstidspunktet og hvem som hentet hvert barn. Se [Innsjekkingsdetaljer](../attendance/recording-attendance.md#check-in-details)
 
 :::info
 For et komplett oppsett av barnearbeidet, inkludert maskinvare og skriverkonfigurasjon, se [veiledningen for barneinnsjekking](./childrens-checkin.md).

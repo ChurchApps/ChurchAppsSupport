@@ -69,11 +69,25 @@ I donatori sulla pagina pubblica delle donazioni possono selezionare **Dona in f
 
 Quando una donazione ricorrente su Stripe non va a buon fine (ad esempio per una carta scaduta o rifiutata), l'addebito fallito compare in **Donazioni > Donazioni fallite** con il donatore, l'importo, la data e il motivo fornito dal gateway. Fai clic su **Riprova** per tentare di nuovo l'addebito una volta che il donatore ha aggiornato il proprio metodo di pagamento.
 
-B1 invia anche al donatore un'email quando l'addebito fallisce, e di nuovo tre e sette giorni dopo se il pagamento non è ancora andato a buon fine, con un link per aggiornare il metodo di pagamento in B1.church.
+B1 invia anche al donatore un'email quando l'addebito fallisce, e di nuovo tre e sette giorni dopo se il pagamento non è ancora andato a buon fine, con un link per aggiornare il metodo di pagamento in B1.church. Vedi [Donazioni ricorrenti fallite](failed-gifts.md) per la pagina, le email e il pannello **Eventi falliti** nella pagina dei lotti.
 
 :::info
 Se la tua chiesa ha configurato Stripe prima che esistesse questa funzione, apri **Impostazioni** > **Donazioni**, fai clic su modifica e fai clic una volta su **Salva**. Questo aggiorna il webhook di Stripe così gli addebiti falliti vengono segnalati a B1.
 :::
+
+## Dispute su carta persa (Stripe)
+
+Se un donatore contesta con la propria banca un'offerta fatta con carta e Stripe comunica che la chiesa ha **perso** la contestazione, B1 contrassegna l'offerta come **Rimborsata**, come per un rimborso. Da quel momento l'offerta non compare più nelle ricevute di donazione, nei totali e nei report. Le contestazioni vinte dalla chiesa, o che si chiudono in altro modo, lasciano l'offerta com'era.
+
+:::info
+Se la tua chiesa ha configurato Stripe prima di novembre 2026, apri **Impostazioni** > **Donazioni**, fai clic su modifica e fai clic una volta su **Salva**. Questo aggiorna il webhook di Stripe così B1 viene informato quando una contestazione si chiude.
+:::
+
+## Metodi di pagamento usati da una donazione ricorrente
+
+Una carta o un conto bancario salvato non può essere eliminato finché una delle donazioni ricorrenti attive del donatore è addebitata su di esso. Il tentativo mostra: "Questo metodo di pagamento è usato da una donazione ricorrente. Sposta la donazione su un altro metodo di pagamento, poi elimina questo." Questo vale sia per il personale che gestisce i metodi di pagamento di un donatore sia per i membri. Modifica prima la donazione ricorrente per usare un altro metodo, oppure annullala, poi elimina il vecchio metodo.
+
+Questo controllo funziona per Stripe, Kingdom Funding e Paystack. Per PayPal, B1 non può sapere quale metodo usa una donazione ricorrente, quindi l'eliminazione procede come prima.
 
 ## Aggiungere una pagina delle donazioni al tuo sito B1.church {#adding-a-donation-page-to-your-b1church-site}
 
@@ -92,7 +106,9 @@ Per trovare l'URL delle donazioni, vai su **B1 Admin** e fai clic sull'icona **I
 
 `https://yoursubdomain.b1.church/donate`
 
-Condividi questo link sul tuo sito web, nelle email o nel bollettino così i membri sanno dove donare online.
+Condividi questo link sul tuo sito web, nelle email o nel bollettino così i membri sanno dove donare online. Per inserire il modulo di donazione direttamente su un sito web che ospiti fuori da B1, vedi [Incorporare B1 nel proprio sito web](../website/embedding.md).
+
+Puoi anche fare clic su **Link alla pagina delle donazioni** in cima a **Donazioni > Fondi** per copiare questo link o scaricarlo come codice QR (**Scarica PNG**).
 
 ### Link con fondo e importo preimpostati {#links-with-a-preset-fund-and-amount}
 
@@ -102,13 +118,38 @@ Per indirizzare direttamente i donatori a un fondo specifico, vai su **Donazioni
 
 Gli stessi parametri funzionano nell'elemento **Link per donare** del costruttore di siti web.
 
+### Link che partono da una donazione ricorrente {#links-that-start-on-a-recurring-gift}
+
+Sia la finestra **Link per donare** sia quella **Link alla pagina delle donazioni** hanno una casella **Inizia come donazione ricorrente**. Selezionandola, il link (e il suo codice QR) riceve `recurring=1`, ad esempio:
+
+`https://yoursubdomain.b1.church/donate?fundId=FUND_ID&amount=25&recurring=1`
+
+Il modulo di donazione si apre allora con **Ricorrente** selezionato invece di **Una tantum**. I donatori vedono comunque entrambe le opzioni e possono passare a un'offerta una tantum prima di donare. Usalo per un pulsante "Dona mensilmente" o per un codice QR su una scheda di impegno.
+
+:::info
+I membri già autenticati vengono inviati da `/donate` alla loro pagina personale **Donazioni**. Fondo, importo e scelta ricorrente del link vengono mantenuti, e il modulo di donazione si apre pronto per essere compilato.
+:::
+
+Se un fondo ha una **Descrizione** (impostata nella pagina [Fondi](funds.md#fund-descriptions-on-the-giving-form)), viene mostrata sotto il fondo quando un donatore apre il link di quel fondo.
+
 ## Notifiche di donazione {#donation-notifications}
 
 Stripe invia un'email di notifica ogni volta che arriva una donazione. Per cambiare l'indirizzo email delle notifiche, vai nella dashboard Stripe, fai clic sul tuo profilo in alto a destra, scegli **Profilo** e aggiorna il tuo indirizzo email.
 
+## Email per i donatori {#donor-emails}
+
+B1 invia ai donatori le proprie email, a nome della tua chiesa e con il tuo **Logo per sfondo chiaro** in alto, quindi non ti serve un processo separato per le ricevute delle offerte online:
+
+- **Grazie per la tua donazione** -- inviata all'indirizzo email associato all'offerta non appena un'offerta una tantum va a buon fine o una donazione ricorrente viene attivata. Elenca ogni **Fondo** e **Importo**; quando il donatore ha coperto la commissione di elaborazione, aggiunge una riga **Commissione di transazione** e il **Totale**. Per una donazione ricorrente mostra anche l'**Intervallo** e la data di inizio, e contiene un link "Modifica il tuo abbonamento qui!" alla pagina Donazioni del donatore su B1.church. Ricevono l'email anche i donatori anonimi, poiché inseriscono comunque un'email.
+- **La tua donazione ricorrente richiede attenzione** e **La tua donazione ricorrente è stata annullata** -- inviate quando un addebito ricorrente fallisce e se Stripe alla fine annulla la pianificazione. Vedi [Donazioni ricorrenti fallite](failed-gifts.md#what-the-donor-receives).
+
+Le offerte che registri a mano in un lotto non inviano alcuna email; per quelle, stampa una [ricevuta](recording-donations.md#printing-a-receipt-for-one-gift) se il donatore la desidera. Per ringraziare i donatori con parole tue, usa un [flusso di lavoro](../serving/workflows.md#triggers) **Donazione · Creata** con un modello email.
+
 ## Opzioni per le commissioni di elaborazione {#processing-fee-options}
 
-Puoi permettere ai donatori di coprire facoltativamente le commissioni di elaborazione, così la tua chiesa riceve l'intero importo della donazione. In **Impostazioni > Donazioni**, fai clic su modifica e attiva l'interruttore **Commissione di transazione** accanto alle tue chiavi. Le tariffe usate per calcolare la commissione si trovano in **Commissioni e ricevute**: **Tariffa fissa** e **Commissione di transazione** per le carte e, per le donazioni via bonifico bancario (ACH) di Stripe, una percentuale e un **Limite massimo**. Partono dalle tariffe standard del tuo fornitore; cambiale se le tue tariffe negoziate sono diverse, poi fai clic su **Salva**.
+I donatori vedono sempre una casella nel modulo di donazione che offre di coprire la commissione di elaborazione, così la tua chiesa riceve l'importo intero: "Aggiungo generosamente ... per coprire le commissioni di transazione, così potete trattenere il 100% della mia donazione." Per rendere la copertura della commissione *obbligatoria* invece che facoltativa, vai su **Impostazioni > Donazioni**, fai clic su modifica e attiva l'interruttore **Commissione di transazione** accanto alle tue chiavi (il suo testo di aiuto dice "Obbliga automaticamente gli utenti a coprire le commissioni di transazione"). Il modulo mostra allora "Le commissioni di transazione di ... vengono applicate." e la commissione viene sempre aggiunta al totale.
+
+Le tariffe usate per calcolare la commissione si trovano in **Commissioni e ricevute**: **Tariffa fissa [ Carta di credito ]** e **Commissione di transazione [ Carta di credito ]** per le carte, e per le donazioni via bonifico bancario (ACH) di Stripe in dollari USA **Tariffa fissa [ ACH ]** (una percentuale) e **Limite massimo [ ACH ]**. Partono dalle tariffe standard del tuo fornitore; cambiale se le tue tariffe negoziate sono diverse, poi fai clic su **Salva**. Ogni campo è descritto nel [Riferimento delle impostazioni delle donazioni](giving-settings.md#processing-fee-rates).
 
 :::tip
 Dopo la configurazione, fai una piccola donazione di prova per verificare che tutto funzioni prima di annunciare le donazioni online alla tua comunità.
@@ -155,6 +196,7 @@ I donatori completano il pagamento in una finestra Paystack sicura e possono sce
 
 ## Prossimi passi {#next-steps}
 
+- Consulta qualsiasi campo in **Impostazioni > Donazioni** nel [Riferimento delle impostazioni delle donazioni](giving-settings.md)
 - Usa [Importazione Stripe](stripe-import.md) per importare in B1 Admin le transazioni online se non si sincronizzano automaticamente
 - Controlla i tuoi [Report sulle donazioni](donation-reports.md) per verificare che le donazioni online compaiano correttamente
 - Genera le [Ricevute di donazione](giving-statements.md) che includono sia le donazioni online sia quelle offline

@@ -32,8 +32,8 @@ No B1 Admin, abra o [menu Jump](../introduction.md#getting-around-with-the-jump-
    - **Valor da meta** *(opcional)* — o valor-alvo da campanha. Sem uma meta, a campanha não mostra barra de progresso.
    - **Data de início** *(obrigatória, começa hoje)* e **Data de término** *(opcional)* — o período da arrecadação. Sem data de término, a campanha aparece como **Em andamento**.
    - **Descrição** — uma breve descrição da campanha.
-   - **Mostrar progresso na página de doações** — exibe o progresso da campanha para os doadores na sua página de doações.
-   - **Permitir que doadores façam promessas** — permite que os doadores façam as próprias promessas para a campanha.
+   - **Mostrar progresso na página de doações** — mostra a campanha na sua página de doações do B1.church, com o valor já doado (e a meta, se houver) e o valor já prometido.
+   - **Permitir que doadores façam promessas** — adiciona um botão **Fazer uma Promessa** a essa campanha na página de doações, para membros conectados. Um membro informa um **Valor da promessa** e pode voltar depois para **Atualizar Promessa**; a promessa dele então aparece aqui, como as que você lançou, e a página de doações mostra a ele "Você prometeu ... · ... doados" com a situação dela.
 3. Clique em **Salvar**. Se o nome, o fundo ou a data de início estiver faltando, o formulário informa qual campo preencher.
 
 ## Acompanhando o Progresso {#tracking-progress}
@@ -42,10 +42,18 @@ Cada linha de campanha mostra:
 
 - **Meta** — o valor-alvo
 - **Prometido** — o total que os membros prometeram doar
-- **Doado** — o total efetivamente doado ao fundo desta campanha durante o período da campanha
-- **Progresso** — uma barra e um percentual mostrando quanto você avançou em direção à meta
+- **Doado** — o total efetivamente doado ao fundo desta campanha durante o período da campanha: doações concluídas (não reembolsadas, com falha ou pendentes) com data a partir da **Data de início** até a **Data de término**, inclusive, ou a partir da data de início, no caso de uma campanha em andamento. Doações ao fundo feitas antes do início da campanha não são contadas, por isso você pode realizar uma nova campanha em um fundo que já existe
+- **Progresso** — uma barra e um percentual (limitado a 100%) mostrando quanto você avançou em direção à meta
 
-Clique no nome de uma campanha para abrir a visão de detalhes. Ela mostra o percentual da meta alcançado e lista as promessas individuais, com os valores prometidos e doados de cada doador e uma situação (**Não iniciada**, **Em andamento**, **Cumprida**, **Acima do prometido** ou **Sem promessa** para doadores que contribuíram sem fazer promessa). Os doadores são listados pelo sobrenome e depois pelo nome; clique em um cabeçalho de coluna para ordenar por essa coluna. Clique em **Exportar** no topo da visão de detalhes para baixar a lista de promessas em CSV.
+Clique no nome de uma campanha para abrir a visão de detalhes. Ela mostra o percentual da meta alcançado e lista as promessas individuais, com os valores prometidos e doados de cada doador e uma situação:
+
+- **Não iniciada** — prometida, nada doado ainda
+- **Em andamento** — algo doado, menos do que a promessa
+- **Cumprida** — doado exatamente o valor prometido
+- **Acima do prometido** — doado mais do que a promessa
+- **Sem promessa** — doou ao fundo durante a campanha sem ter feito promessa (uma doação anônima aparece como **Anônimo**)
+
+Se alguém tiver mais de uma promessa para a mesma campanha, essa pessoa aparece uma única vez, com as promessas somadas. Os doadores são listados pelo sobrenome e depois pelo nome; clique em um cabeçalho de coluna para ordenar por essa coluna. Clique em **Exportar** no topo da visão de detalhes para baixar a lista de promessas em CSV, com as colunas doador, prometido, doado e situação.
 
 ## Adicionando Promessas {#adding-pledges}
 
@@ -63,6 +71,10 @@ As promessas aparecem nos detalhes da campanha e contribuem para o total **Prome
 As promessas são separadas das doações efetivamente recebidas. Uma promessa acompanha um compromisso; uma doação registra a contribuição real. Ambas aparecem na campanha, para que você veja o quanto as promessas estão sendo cumpridas.
 :::
 
+## Promessas nos Recibos de Doação {#pledges-on-giving-statements}
+
+A atividade de campanha de um doador é impressa no [recibo de doação](giving-statements.md#whats-on-a-statement) dele. Quando um doador tem uma promessa, ou doou ao fundo de uma campanha durante a campanha, o recibo ganha uma tabela **Progresso das Promessas**, listando cada **Campanha** com o valor **Prometido**, o valor **Doado** e a **Situação** da lista acima. Isso aparece em **Imprimir Todos**, no recibo individual a partir do registro de uma pessoa e nos recibos que os próprios membros imprimem. Doadores sem atividade em campanhas não veem essa tabela.
+
 ## Editando ou Excluindo uma Campanha {#editing-or-deleting-a-campaign}
 
 Clique em **Editar** em qualquer linha de campanha (ou em **Editar Campanha** no topo da visão de detalhes da campanha) para atualizar qualquer um dos seus dados. No formulário de edição, clique em **Excluir** para remover a campanha e as suas promessas permanentemente; você volta à lista de campanhas. Excluir uma campanha não exclui as doações que foram registradas no fundo dela.
@@ -72,3 +84,4 @@ Clique em **Editar** em qualquer linha de campanha (ou em **Editar Campanha** no
 - [Registrando Doações](./recording-donations.md) — registre as contribuições efetivas que cumprem as promessas
 - [Fundos](./funds.md) — configure o fundo a ser associado a uma campanha
 - [Relatórios de Doações](./donation-reports.md) — relatórios de doações por fundo
+- [Recibos de Doação](./giving-statements.md) — onde o progresso das promessas é impresso para cada doador

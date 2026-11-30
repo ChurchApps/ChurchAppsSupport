@@ -74,6 +74,7 @@ description: "B1 Admin에서 소그룹, 성경공부, 사역팀을 설정하고,
 
 1. B1 웹사이트의 페이지에 **Calendar** 요소를 추가하여 큐레이션 캘린더를 표시하세요
 2. 방문자가 참여 가능한 그룹을 둘러보고 참여 방법을 알 수 있도록 **Groups Browser**(또는 **Group List**) 요소를 추가하세요
+3. 주보나 슬라이드에서 그룹을 홍보하려면 **Groups** 페이지(또는 개별 그룹 페이지)에서 **Share**를 클릭하세요. 공개 그룹 페이지(또는 해당 그룹 페이지)를 여는 링크와 QR 코드를 얻을 수 있습니다. [그룹 링크 공유하기](../groups/creating-groups.md#sharing-a-group-link)를 참조하세요
 
 ## 6단계: 성도 경험 {#step-6-member-experience}
 
@@ -81,7 +82,8 @@ description: "B1 Admin에서 소그룹, 성경공부, 사역팀을 설정하고,
 
 1. 성도들은 [B1.church](../../b1-church/groups/browsing-groups.md)에서 그룹을 둘러보고 참여할 수 있습니다
 2. 그룹 구성원은 세부 정보와 캘린더를 확인하고 [대화](../../b1-church/groups/conversations.md)에 글을 올릴 수 있습니다
-3. 모든 그룹 기능은 [B1 App](../../b1-church/groups/index.md)에서도 사용할 수 있습니다
+3. 그룹 리더는 그룹 페이지에서 바로 [가입 요청](../../b1-church/groups/join-requests.md#approving-requests-as-a-leader)을 승인하거나 거절할 수 있습니다
+4. 모든 그룹 기능은 [B1 App](../../b1-church/groups/index.md)에서도 사용할 수 있습니다
 
 :::info
 성도들은 웹과 모바일에서 자신의 그룹, 다가오는 행사, 그룹 대화를 확인할 수 있습니다. 모든 내용이 항상 동기화됩니다.

@@ -1,6 +1,6 @@
 ---
 title: "Mga Kanta"
-description: "Pamahalaan ang iyong library ng worship song sa B1 Admin: maghanap at magdagdag ng mga kanta, mag-edit ng detalye, maglakip ng ChordPro lyrics at arrangement, at mag-upload ng rehearsal audio."
+description: "Pamahalaan ang iyong library ng worship song sa B1 Admin: maghanap at magdagdag ng mga kanta, maglakip ng ChordPro lyrics at arrangement, mag-upload ng rehearsal audio at PDF ng chord chart, at mag-export ng song usage para sa CCLI."
 ---
 
 # Mga Kanta
@@ -16,12 +16,13 @@ Pinamamahalaan ng pahinang Songs ang iyong library ng worship song. Panatilihin 
 
 - Sa [Jump menu](../introduction.md#getting-around-with-the-jump-menu) ng B1 Admin, piliin ang **Serving > Songs** para mapuntahan ang pahinang Songs
 - Opsyonal, i-set up muna ang iyong [service plans](./plans.md) para direktang maiugnay ang mga kanta sa [service order](./service-order.md)
+- Ang pagdaragdag, pag-edit, pag-export, at pagbura ng mga kanta ay nangangailangan ng permiso na **Edit Content** sa seksyong **Content** ng isang role (tingnan ang [Roles & Permissions](../settings/roles-permissions.md)); ang iba ay maaaring mag-browse ng library at magbukas ng mga kanta nang read-only
 
 </div>
 
 ## Pag-browse sa Iyong Song Library {#browsing-your-song-library}
 
-Kapag binuksan mo ang pahinang **Songs**, nakalista ang iyong mga kanta sa isang table. Ipinapakita ng bawat row ang thumbnail image, pamagat, artist, at tagal ng kanta. Gamitin ang mga kontrol ng pahina sa ilalim ng listahan para mag-navigate sa malaking library, o maghanap para mahanap ang kailangan mo.
+Kapag binuksan mo ang pahinang **Songs**, nakalista ang iyong mga kanta sa isang table. Ipinapakita ng bawat row ang thumbnail image, pamagat, artist, at tagal ng kanta. Gamitin ang mga kontrol ng pahina sa ilalim ng listahan para mag-navigate sa malaking library (10, 25, o 50 kanta kada pahina), o maghanap para mahanap ang kailangan mo.
 
 ## Paghahanap ng Kanta {#searching-for-songs}
 
@@ -32,9 +33,13 @@ Kapag binuksan mo ang pahinang **Songs**, nakalista ang iyong mga kanta sa isang
 ## Pagdaragdag ng Kanta {#adding-a-song}
 
 1. I-click ang **Add Song** sa itaas ng pahinang Songs.
-2. Sa **Search for a Song**, hanapin ang external na song database ayon sa **Title or Artist**.
-3. Piliin ang kantang gusto mong idagdag, o i-click ang **Create Manually** kung hindi mo ito makita.
-4. Idadagdag ang kanta sa iyong library na may mga pangunahing detalye na nakapuno na.
+2. Sa **Search for a Song**, i-type ang **Title or Artist** at pindutin ang **Enter** (o i-click ang search icon). Galing sa PraiseCharts catalog ang mga resulta (ipinapakita ng dialog ang **Powered by: PraiseCharts**) at maaaring may kasamang seksyong **WorshipCommons — free** (tingnan sa ibaba).
+3. I-click ang kantang gusto mo. Idadagdag ito ng B1 sa iyong library na may pamagat, artist, susi, at haba na nakapuno na, gagawa ng unang arrangement na pinangalanang **(Default)** na may **Default** key sa susi ng kanta, at bubuksan ang pahina ng kanta.
+4. Kung wala sa listahan ang kanta, i-click ang **Create Manually**, ilagay ang **Song Title** at **Artist** sa form na **Create Song**, at i-click ang **Save**. Maaari mong punan ang iba pang detalye sa pahina ng kanta.
+
+:::info
+Ang pagdaragdag ng kantang nasa library mo na ay magbubukas sa umiiral na kanta sa halip na gumawa ng duplicate.
+:::
 
 :::tip
 Pagkatapos magdagdag ng kanta, i-click ito para suriin at i-update ang mga detalye nito, magdagdag ng arrangement, o maglakip ng mga external link gaya ng mga video sa YouTube o chord chart.
@@ -42,9 +47,9 @@ Pagkatapos magdagdag ng kanta, i-click ito para suriin at i-update ang mga detal
 
 ### Mga Libreng Kanta mula sa WorshipCommons {#free-songs-from-worshipcommons}
 
-Maaaring may kasama ring seksyong **WorshipCommons — free** ang iyong mga resulta ng paghahanap, sa tabi ng karaniwang resulta. Ito ay mga kantang handa na para sa Linggo mula sa [WorshipCommons](https://worshipcommons.org) na nasuri at nalisensyahan na para sa paggamit sa pagsamba. Ang bawat resulta ay nagpapakita ng license badge -- **Free for worship** o **Public domain** -- para malaman mo ang mga tuntunin bago mo ito idagdag.
+Maaaring may kasama ring seksyong **WorshipCommons — free** ang iyong mga resulta ng paghahanap, sa tabi ng karaniwang resulta. Ito ay mga kantang handa na para sa Linggo mula sa [WorshipCommons](https://worshipcommons.org) na nasuri at nalisensyahan na para sa paggamit sa pagsamba. Ang bawat resulta ay nagpapakita ng review badge gaya ng **Sunday-ready** at license badge -- **Free for worship** o **Public domain** -- para malaman mo ang mga tuntunin bago mo ito idagdag.
 
-- I-click ang isang resulta ng WorshipCommons para idagdag ito sa iyong library, gaya ng karaniwang resulta ng paghahanap.
+- I-click ang isang resulta ng WorshipCommons para idagdag ito sa iyong library, gaya ng karaniwang resulta ng paghahanap. Makakakuha ang kanta ng external link na **WorshipCommons** pabalik sa listing nito.
 - I-click ang **View on WorshipCommons** para buksan ang orihinal na listing sa bagong tab.
 
 Tanging ang mga kantang pumasa sa proseso ng pagsusuri ng WorshipCommons ang lumalabas dito, kaya maaaring mas kaunti ang pagpipilian kaysa sa pangunahing song database.
@@ -53,18 +58,57 @@ Para mag-browse sa buong library ng WorshipCommons, mag-print ng chart, o mag-ex
 
 ## Pagbura ng Kanta {#deleting-songs}
 
-Lagyan ng check ang kahon sa tabi ng isa o higit pang kanta (o ang kahon sa header para piliin ang lahat ng kantang nakikita), pagkatapos i-click ang **Delete Selected** sa bar na lalabas at kumpirmahin. I-click ang **Clear** para alisin ang pagkakapili.
+Lagyan ng check ang kahon sa tabi ng isa o higit pang kanta (o ang kahon sa header para piliin ang lahat ng kantang nasa kasalukuyang pahina), pagkatapos i-click ang **Delete Selected** sa bar na lalabas at kumpirmahin. I-click ang **Clear** para alisin ang pagkakapili. Kapag binura ang kanta, nabubura rin ang mga arrangement, susi, at na-upload nitong file; ang mga plan na gumamit nito ay nananatili ang pangalan ng kanta sa kanilang order of service pero nawawala ang link sa chart nito.
+
+## Pag-export ng Iyong mga Kanta {#exporting-your-songs}
+
+Dalawang export sa itaas ng pahinang Songs ang nagda-download ng spreadsheet (CSV file). Kailangan mo ng permiso para mag-edit ng kanta para makita ang mga ito.
+
+- **Export** ang nagda-download ng buong song library mo, kasama ang **Title**, **Artist**, **CCLI number**, **CCLI link**, at **Keys** ng bawat kanta.
+- **Export song usage** ay naglilista ng mga kantang ginamit sa iyong mga plan sa isang saklaw ng petsa, para sa iyong CCLI report:
+  1. I-click ang **Export song usage**.
+  2. Itakda ang **Start date** at **End date**. Nagsisimula ang saklaw sa nakaraang anim na buwan.
+  3. I-click ang **Export CSV**.
+
+  Inililista ng file ang **Title**, **Artist**, **CCLI number**, **Times used**, at **Plan dates** ng bawat kanta. Kung walang kantang nagamit sa mga plan sa saklaw na iyon, sasabihin ito ng dialog sa halip na mag-download ng walang lamang file.
+
+:::tip
+Galing sa **CCLI** external link ng kanta ang CCLI number. Magdagdag ng CCLI link sa bawat kanta (tingnan ang [External Links](#external-links) sa ibaba) para handa nang kopyahin sa CCLI ang iyong usage report. Binibilang nang isang beses ang kanta sa bawat plan na kinabibilangan nito, kahit inawit ito sa ilang service time, at lumalabas pa rin sa ilalim ng pangalang taglay nito sa plan ang mga kantang nabura na ang susi.
+:::
 
 ## Pagtingin at Pag-edit ng Kanta {#viewing-and-editing-a-song}
 
-I-click ang pamagat ng kanta para buksan ang detail page nito. Lalabas sa kaliwa ang pamagat, artist, at mga detalye ng kanta gaya ng album, susi, haba, BPM, at meter, kasama ang mga arrangement at external link nito. Pupunuin ng napiling arrangement, kasama ang lyrics at mga susi nito, ang natitirang bahagi ng pahina. Mula rito, maaari kang:
+I-click ang pamagat ng kanta para buksan ang detail page nito. Lalabas sa kaliwa ang pamagat, artist, at mga detalye ng kanta gaya ng album, susi, haba, BPM, meter, at language, kasama ang mga arrangement at external link nito. Pupunuin ng napiling arrangement, kasama ang lyrics at mga susi nito, ang natitirang bahagi ng pahina. Mula rito, maaari kang:
 
-- **I-edit ang detalye ng kanta** -- I-click ang **Edit** para i-update ang pamagat, artist, tagal, at iba pang metadata. I-click ang **Done** kapag tapos ka na. Para alisin ang kanta sa iyong library, i-click ang **Edit** at pagkatapos ang **Delete song**.
-- **Pamahalaan ang mga arrangement** -- Maaaring magkaroon ng maraming arrangement ang bawat kanta (halimbawa, iba't ibang susi o bersyon). I-click ang **Add Arrangement** para gumawa ng isa, at i-click ang pangalan ng isang arrangement sa ilalim ng **Arrangements** para buksan ito.
-- **Magdagdag ng lyrics** -- I-click ang **Edit** sa tabi ng pangalan ng arrangement para baguhin ang pangalan, BPM, meter, haba, sequence, at lyrics nito. Ilagay ang lyrics gamit ang ChordPro notation (halimbawa, `[G]Amazing grace`). Ang live preview sa tabi ng editor ay nagre-render ng naka-format na chord chart habang nagta-type ka, kaya makikita mo nang eksakto ang makikita ng iyong team.
-- **Itakda ang susi** -- Tukuyin ang musical key ng bawat arrangement gamit ang **Key** picker sa itaas ng lyrics. Inililista ng picker ang mga susi ayon sa karaniwang pagkakasulat ng mga musikero (C, Db, D, Eb, E, F, F#, G, Ab, A, Bb, B). Ang pagbago ng susi ay agad na nagta-transpose ng ipinapakitang chord, kapwa sa arrangement page at kapag binuksan ang kanta mula sa service plan, kaya laging nakikita ng iyong team ang mga chord sa susing talagang tinutugtog nila. Binabaybay ang mga chord ayon sa susi: ang mga flat na susi gaya ng Bb o Eb ay nagpapakita ng flat na pangalan ng chord (Bb, Eb, Ab) sa halip na sharp.
-- **Magdagdag ng external link** -- I-click ang **Edit** sa tabi ng **External Links** sa kaliwa para i-link ang kanta sa mga serbisyo gaya ng YouTube, Spotify, Apple, CCLI, o Hymnary. Ang mga link sa chord chart o sheet music na naka-host sa ibang lugar ay inilalagay sa isang susi (tingnan ang **Manage keys**).
-- **Pamahalaan ang mga susi** -- Sa ilalim ng **Keys**, i-click ang **Add key** para magdagdag ng susi kung saan tinutugtog ang arrangement (isang **Key Signature** at opsyonal na label, gaya ng "John's Key"). Pumili ng susi at i-click ang **Add Files** para sa **Import from PraiseCharts**, **Add External Link** para sa susing iyon (gaya ng chord chart sa susing iyon), o **Upload Audio**.
+- **I-edit ang detalye ng kanta** -- I-click ang **Edit** para baguhin ang **Album**, **Language**, **Release Date**, **BPM**, **Key**, at haba sa **Seconds**, pagkatapos i-click ang **Save**. Ang pamagat at artist ay galing sa catalog entry na pinagmulan ng kanta at hindi mababago rito; para ayusin ang maling pamagat, idagdag muli ang kanta mula sa tamang catalog entry (o gamit ang **Create Manually**) at burahin ang isang ito. I-click ang **Done** para lumabas sa edit view. Para alisin ang kanta sa iyong library, i-click ang **Edit** at pagkatapos ang **Delete song**.
+- **Pamahalaan ang mga arrangement** -- Maaaring magkaroon ng maraming arrangement ang bawat kanta (halimbawa, iba't ibang susi o bersyon). I-click ang **Add Arrangement** para gumawa ng isang pinangalanang "New Arrangement" na may **Default** key sa susi ng kanta, at i-click ang pangalan ng isang arrangement sa ilalim ng **Arrangements** para buksan ito. Para magsimula ng bagong arrangement mula sa umiiral na, i-click ang **Duplicate** sa tabi ng pangalan ng arrangement (tingnan ang [Duplicating an Arrangement](#duplicating-an-arrangement)).
+- **Magdagdag ng lyrics** -- I-click ang **Edit** sa tabi ng pangalan ng arrangement para baguhin ang **Arrangement Name**, **BPM**, **Meter**, **Length** (sa segundo), **Sequence**, at **Lyrics** nito. Ilagay ang lyrics gamit ang ChordPro notation (halimbawa, `[G]Amazing grace`, na may mga section header gaya ng `[Verse 1]`). Ang live preview sa tabi ng editor ay nagre-render ng naka-format na chord chart habang nagta-type ka, kaya makikita mo nang eksakto ang makikita ng iyong team. May button na **Delete** din ang parehong form na nagbubura ng arrangement.
+- **Itakda ang susi** -- Tukuyin ang musical key ng bawat arrangement gamit ang **Key** picker sa itaas ng lyrics. Inililista ng picker ang mga susi ayon sa karaniwang pagkakasulat ng mga musikero (C, Db, D, Eb, E, F, F#, G, Ab, A, Bb, B). Ang pagbago ng susi ay agad na nagta-transpose ng ipinapakitang chord, kapwa sa arrangement page at kapag binuksan ang kanta mula sa service plan, kaya laging nakikita ng iyong team ang mga chord sa susing talagang tinutugtog nila. Binabaybay ang mga chord ayon sa susi: ang mga flat na susi gaya ng Bb o Eb ay nagpapakita ng flat na pangalan ng chord (Bb, Eb, Ab) sa halip na sharp. Lumilitaw lamang ang picker kapag may susing naka-save sa detalye ng kanta.
+- **Magdagdag ng external link** -- Tingnan ang [External Links](#external-links) sa ibaba. Ang mga link sa chord chart o sheet music na naka-host sa ibang lugar ay inilalagay sa isang susi (tingnan ang **Manage keys**).
+- **Pamahalaan ang mga susi** -- Sa ilalim ng **Keys**, i-click ang **Add key** para magdagdag ng susi kung saan tinutugtog ang arrangement: ilagay ang **Key Signature** at opsyonal na **Label (optional)**, gaya ng "John's Key", at i-click ang **Save**. Lumalabas ang mga susi bilang tab na may label at susi (halimbawa, "Default · G"). Pumili ng susi at i-click ang **Edit** sa tabi ng heading na **Keys** para baguhin o burahin ito, o i-click ang **Add Files** para sa **Import files from PraiseCharts**, **Add external link** para sa susing iyon (gaya ng chord chart sa susing iyon), o **Upload Audio or Chart PDF**.
+
+### External Links {#external-links}
+
+Itinuturo ng mga external link ang iyong team sa kanta sa mga streaming at licensing service. Pag-aari ng kanta ang mga ito (hindi ng isang arrangement) at lumilitaw bilang logo tile sa ilalim ng **External Links** sa pahina ng kanta.
+
+1. I-click ang **Edit** sa tabi ng **External Links** (o **Add First Link** kapag wala pa ang kanta).
+2. I-click ang **+** icon, piliin ang **Service** -- **Apple**, **CCLI**, **Genius**, **Hymnary**, **MusicBrainz**, **Spotify**, o **YouTube** -- at i-paste ang **Id** ng serbisyong iyon para sa kanta. Ipinapakita ng placeholder kung ano ang itsura ng Id: isang CCLI song number gaya ng `6016351`, isang YouTube video id gaya ng `XtwIT8JjddM`, isang Spotify track id, ang dulo ng Apple Music album URL, at iba pa. Binubuo ng B1 ang buong link mula sa serbisyo at Id.
+3. I-click ang **Save**. I-click ang pangalan ng serbisyo ng umiiral na link para baguhin ito o **Delete** ito.
+4. I-click ang check mark (**Done**) para bumalik sa kanta.
+
+Ang kantang idinagdag mula sa PraiseCharts ay awtomatikong nakakakuha rin ng tile na **PraiseCharts**. Espesyal ang link na **CCLI**: ang Id nito ay ang CCLI number ng kanta, na ginagamit ng mga [export](#exporting-your-songs) para sa iyong CCLI report.
+
+### Pag-import mula sa PraiseCharts {#importing-from-praisecharts}
+
+Ang mga kantang idinagdag mula sa PraiseCharts catalog ay maaaring kumuha ng sariling chart, lyrics, at audio ng PraiseCharts:
+
+- **Lyrics** -- kapag walang lyrics pa ang arrangement at galing sa PraiseCharts ang kanta, may banner sa itaas ng lyrics na nagtatanong ng *"Would you like to import the text lyrics from PraiseCharts?"* I-click ang **Import** para punuin ang lyrics ng arrangement ng mga seksyon ng kanta (maaari mo pang idagdag ang chord gamit ang ChordPro notation).
+- **Chart at audio** -- pumili ng susi at piliin ang **Add Files > Import files from PraiseCharts**. Inililista ng dialog na **Add Products from PraiseCharts** ang mga produktong available para sa susing iyon -- chord chart, lead sheet, vocal sheet, rehearsal track, at iba pa -- kasama ang uri ng file at presyo sa tabi ng bawat isa. Buksan ang bundle para makita ang laman nito. I-click ang **Download** sa mga produktong pag-aari mo na, ang **Free** sa mga libre, o ang price button para bumili ng isa; magbubukas ang PraiseCharts sa popup at ire-refresh ang listahan pagbalik mo. I-click ang **Close** kapag tapos ka na.
+- Anumang na-download mo para sa isang susi ay lilitaw sa ilalim ng **Available Downloads** sa tab ng susing iyon, sa song dialog sa mga plan, at sa ilalim ng **Files** kapag binuksan ng iyong team ang kanta mula sa plan sa member app.
+
+:::info
+Nakatali ang mga produkto ng PraiseCharts sa sarili mong PraiseCharts account. Kung sinasabi ng dialog na *"You do not have a linked PraiseCharts account"*, sundin ang link nitong **profile** at ikonekta muna ang iyong PraiseCharts login sa ilalim ng iyong [profile](../profile/managing-profile.md).
+:::
 
 ## Mga Arrangement {#arrangements}
 
@@ -80,16 +124,30 @@ Ang arrangement ay kumakatawan sa isang natatanging bersyon ng kanta -- halimbaw
 
 Kapag nagdagdag ka ng kanta sa isang [Service Order](./service-order.md), maaari mong piliin kung aling arrangement ang gagamitin para sa partikular na serbisyong iyon, para palagi nang nagpa-practice at tumutugtog ang iyong team ng tamang bersyon.
 
-### Rehearsal Audio {#rehearsal-audio}
+### Pag-duplicate ng Arrangement {#duplicating-an-arrangement}
 
-Maaaring maglakip ang mga worship admin ng rehearsal audio track sa isang arrangement para makapakinig nang maaga ang team bago mag-practice:
+Para gumawa ng bagong bersyon ng isang arrangement nang hindi muling tina-type, buksan ang arrangement at i-click ang **Duplicate** sa tabi ng pangalan nito. Gagawa ang B1 ng bagong arrangement ng parehong kanta na pinangalanan ayon sa orihinal na may dagdag na "(copy)" (o "(copy 2)" at iba pa kung kinuha na ang pangalang iyon) at bubuksan ito. Nakukuha ng kopya ang BPM, meter, haba, sequence, lyrics, susi, at external link ng bawat susi ng orihinal. Nananatili sa orihinal na arrangement ang mga na-upload na audio track at chart PDF. I-click ang **Edit** sa kopya para palitan ang pangalan nito at gawin ang mga pagbabago mo.
+
+### Rehearsal Audio at Chart PDF {#rehearsal-audio-and-chart-pdfs}
+
+Maaaring maglakip ang mga worship admin ng rehearsal audio track o PDF ng chord chart sa isang arrangement para makapakinig at makabasa nang maaga ang team bago mag-practice:
 
 1. Buksan ang kanta at piliin ang arrangement.
-2. Sa ilalim ng **Keys**, pumili ng susi (i-click muna ang **Add key** kung walang susi ang arrangement), i-click ang **Add Files**, at piliin ang **Upload Audio**.
-3. Pumili ng MP3, M4A, o AAC file (hanggang 25 MB -- hindi tinatanggap ang WAV, para manatiling madali ang paggamit ng storage).
-4. I-click ang **Save**. Tumutugtog ang track nang inline saanman lumitaw ang arrangement na iyon -- sa arrangement page sa B1 Admin at sa service plan kapag binuksan ito ng isang miyembro ng team sa B1.church member portal. Ang mga plan item na may audio ay nagpapakita ng music-note icon sa halip na thumbnail.
+2. Sa ilalim ng **Keys**, pumili ng susi (i-click muna ang **Add key** kung walang susi ang arrangement), i-click ang **Add Files**, at piliin ang **Upload Audio or Chart PDF**.
+3. Pumili ng MP3, M4A, o AAC audio file (hanggang 25 MB -- hindi tinatanggap ang WAV, para manatiling madali ang paggamit ng storage), o PDF chart (hanggang 4 MB).
+4. I-click ang **Save**.
 
-Kapag binura ang arrangement, nabubura rin ang na-upload nitong audio file.
+Tumutugtog nang inline ang mga audio track saanman lumitaw ang arrangement na iyon -- sa arrangement page sa B1 Admin at sa service plan kapag binuksan ng miyembro ng team ang kanta sa B1.church member portal. Ang mga plan item na may audio ay nagpapakita ng music-note icon sa halip na thumbnail.
+
+Nakalista ang mga Chart PDF sa ilalim ng **Chart PDFs** sa panel na **Keys**. I-click ang isa para buksan ito sa bagong tab, o i-click ang trash icon nito para burahin. Nakikita ng mga miyembro ng team ang chart sa ilalim ng **Files** kapag binuksan nila ang kanta mula sa plan sa member portal (tingnan ang [Viewing Song Lyrics and Chords](../../b1-church/plans/service-order.md#viewing-song-lyrics-and-chords)).
+
+Kabilang sa arrangement ang mga na-upload na file, hindi sa isang susi lamang, kaya lumilitaw ang mga ito sa bawat tab ng susi. Kapag binura ang arrangement, nabubura rin ang mga na-upload nitong file.
+
+:::info
+Kapag hindi tinanggap ang upload, sasabihin ng mensahe kung bakit: hindi suportadong uri ang file, **This file is not a valid PDF.**, o **PDF is too large. Maximum size is 4 MB.**
+:::
+
+Para i-print ang chord chart ng bawat kanta kasama ng plan, lagyan ng check ang **Include chord charts** kapag nagpi-print ka (tingnan ang [Printing Plans](./plans.md#printing-plans)).
 
 :::info
 Maaaring idagdag nang diretso sa [Service Order](./service-order.md) sa loob ng isang plan ang mga kanta mula sa iyong library, at iniuugnay ang mga detalye ng kanta at ang napiling arrangement sa partikular na serbisyong iyon.
@@ -98,4 +156,5 @@ Maaaring idagdag nang diretso sa [Service Order](./service-order.md) sa loob ng 
 ## Mga Susunod na Hakbang {#next-steps}
 
 - Idagdag ang mga kanta sa iyong [Service Order](./service-order.md) kapag bumubuo ng [service plan](./plans.md)
+- I-print ang mga chord chart para sa bawat kanta sa isang plan gamit ang [Printing Plans](./plans.md#printing-plans)
 - Makipag-coordinate sa iyong worship team gamit ang [Tasks](./tasks.md) para sa paghahanda at pag-practice ng kanta

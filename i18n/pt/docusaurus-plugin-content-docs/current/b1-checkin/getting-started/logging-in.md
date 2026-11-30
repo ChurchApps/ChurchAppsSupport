@@ -1,82 +1,88 @@
 ---
 title: "Como Fazer Login no B1 Church Checkin"
 sidebar_label: "Login"
-description: "Entre no aplicativo de quiosque B1 Church Checkin, escolha sua igreja e entenda o login automático, as configurações de administrador e o logout no tablet de check-in."
+description: "Entre no aplicativo de quiosque B1 Church Checkin com sua conta ChurchApps, insira um código de dois fatores se necessário, escolha sua igreja e entenda o login automático no tablet de check-in."
 ---
 
 # Login
 
 <div class="article-intro">
 
-Antes que o quiosque possa ser usado para check-in, você precisa entrar com uma conta ChurchApps que tenha acesso à sua igreja. Esta página aborda o processo de login na primeira vez, a seleção da igreja, o comportamento do login automático e como sair da conta.
+Antes que o quiosque possa ser usado para o check-in, você precisa entrar com uma conta ChurchApps que tenha acesso à sua igreja. Esta página aborda o processo de primeiro login, os códigos de dois fatores, a seleção de igreja, o comportamento do login automático e o link da política de privacidade.
 
 </div>
 
 <div class="prereqs">
 <h4>Antes de Começar</h4>
 
-- Instale o B1 Church Checkin no seu tablet Android (veja [Primeiros Passos](./index.md))
+- Instale o B1 Church Checkin no seu tablet iPad ou Android (veja [Primeiros Passos](./index.md))
 - Tenha em mãos o e-mail e a senha da sua conta ChurchApps
-- A conta precisa da permissão **Checkin** (ou **Editar Presença**) na sua igreja. Um administrador a adiciona no B1 Admin em **Configurações > Funções** — veja [Contas do Quiosque de Check-In](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)
+- A conta precisa da permissão **Checkin** (ou **Editar Presença**) na sua igreja. Um administrador a adiciona no B1 Admin em **Configurações > Funções** -- veja [Contas de quiosque de check-in](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)
 
 </div>
 
 ## Primeiro Login
 
-1. Abra o aplicativo B1 Church Checkin. Após a tela de abertura, você verá a tela de login com o logotipo do B1 Church Checkin.
-2. Digite seu **endereço de e-mail** no primeiro campo.
-3. Digite sua **senha** no segundo campo.
-4. Toque no botão **Entrar**.
+1. Abra o aplicativo B1 Church Checkin. Após a tela de apresentação, você verá o cartão de login **Bem-vindo de volta** com o logotipo do B1 Church Checkin.
+2. Digite o seu **endereço de e-mail** no campo **E-mail**.
+3. Digite a sua **senha** no campo **Senha**. Toque no ícone de olho para mostrar ou ocultar o que você digitou.
+4. Toque em **Entrar**.
 
-O aplicativo valida suas credenciais e faz seu login. Se o e-mail ou a senha estiverem incorretos, você verá uma mensagem de erro na parte inferior da tela.
+O aplicativo valida as suas credenciais e faz o seu login. Se um campo estiver vazio ou o e-mail não for válido, o campo mostra uma mensagem como **Por favor, informe seu endereço de e-mail**. Se o e-mail ou a senha estiverem incorretos, um aviso **Falha no login.** aparece e o cartão treme.
 
-Se a conta tiver a [verificação em duas etapas](../../b1-admin/profile/managing-profile.md#two-factor-sign-in) ativada, o aplicativo pedirá um código. Digite o código de 6 dígitos do aplicativo autenticador do proprietário da conta, ou um de seus códigos de backup, e toque em **Entrar** novamente. Você só precisa do código neste primeiro login; depois disso, o quiosque permanece conectado.
+### Códigos de dois fatores
+
+Se a conta tiver a [verificação em duas etapas](../../b1-admin/profile/managing-profile.md#two-factor-sign-in) ativada, o cartão muda para **Digite o código de 6 dígitos do seu aplicativo autenticador, ou um dos seus códigos de backup.** Digite o código no campo **Código ou código de backup** e toque em **Entrar** novamente. Um código errado mostra **Esse código não funcionou. Tente novamente.**; toque em **Voltar** para retornar aos campos de e-mail e senha.
+
+Você só precisa do código neste primeiro login; depois disso, o quiosque permanece conectado.
 
 :::info
-Este é o mesmo e-mail e senha que você usa no B1 Admin ou em qualquer outro produto ChurchApps. Você não precisa de uma conta separada para o quiosque de check-in.
+É o mesmo e-mail e senha que você usa no B1 Admin ou em qualquer outro produto ChurchApps. Você não precisa de uma conta separada para o quiosque de check-in, embora muitas igrejas criem uma conta dedicada ao quiosque com apenas a permissão **Checkin**.
 :::
 
-## Selecionando Sua Igreja
+### Política de privacidade
 
-Após um login bem-sucedido, o aplicativo carrega as igrejas nas quais sua conta tem a permissão **Checkin** ou **Editar Presença**. Igrejas em que você tem apenas outras permissões são deixadas de fora. Se nenhuma restar, o aplicativo mostra **Sem acesso ao check-in** e pede que o administrador da igreja adicione a permissão Checkin a uma de suas funções. Cada igreja é exibida como um cartão com o nome e o logotipo da igreja (se um tiver sido configurado no B1 Admin).
+Abaixo do botão **Entrar**, o cartão diz **Ao fazer login, confirmo que li a política de privacidade**. Toque em **política de privacidade** para abrir a política de privacidade da ChurchApps dentro do aplicativo; toque na seta de voltar para retornar à tela de login. O número da versão do aplicativo aparece abaixo do cartão.
 
-- Se sua conta estiver vinculada a **apenas uma igreja**, você ainda verá a tela de seleção. Toque na sua igreja para continuar.
-- Se sua conta estiver vinculada a **várias igrejas**, toque na igreja que você deseja que este quiosque atenda.
+## Selecionando Sua Igreja {#selecting-your-church}
 
-Depois que você selecionar uma igreja, o aplicativo carrega as configurações de identidade visual e aparência dessa igreja. O logotipo da sua igreja aparecerá no cabeçalho em todas as telas seguintes.
+Após um login bem-sucedido, a tela **Selecione uma igreja** lista as igrejas em que a sua conta tem a permissão **Checkin** ou **Editar Presença**. As igrejas em que você tem apenas outras permissões ficam de fora. Cada igreja é exibida com o seu nome e logotipo (se um tiver sido configurado no B1 Admin).
 
-## Login Automático em Acessos Posteriores
+- Se a sua conta estiver vinculada a **apenas uma igreja**, você ainda verá a tela de seleção. Toque na sua igreja para continuar.
+- Se a sua conta estiver vinculada a **várias igrejas**, toque na igreja que este quiosque deve atender. Com mais de oito igrejas, uma caixa **Pesquisar** aparece acima da lista para filtrar pelo nome.
+- Se **nenhuma igreja** se qualificar, a tela mostra **Sem acesso ao check-in** -- *Sua conta precisa da permissão de Check-in para executar este quiosque. Peça ao administrador da sua igreja para adicioná-la a uma das suas funções.* Toque em **Sair**, peça que a permissão seja adicionada e entre novamente.
 
-Após o primeiro login bem-sucedido, o aplicativo mantém no tablet um token de acesso seguro e a igreja selecionada. Ele não armazena sua senha. Nas próximas aberturas:
+Depois que você seleciona uma igreja, o aplicativo carrega o logotipo e as configurações de aparência dessa igreja e abre a [tela de cultos](../check-in/selecting-service.md). O logotipo da sua igreja aparece no cabeçalho de todas as telas seguintes; veja [Tela do Quiosque, Tela de Espera e Idioma](./kiosk-display.md).
 
-- O aplicativo conecta você novamente usando o token salvo.
-- Se você tiver selecionado uma igreja anteriormente, ele restaura essa seleção e leva você diretamente à **tela de cultos**.
-- Se o acesso salvo não for mais válido, o aplicativo volta à tela de login para que você possa entrar novamente.
+Se o carregamento da igreja falhar, aparece a mensagem **Não foi possível carregar os cultos.**; verifique a conexão e toque na igreja novamente.
+
+## Login automático em acessos posteriores
+
+Após o primeiro login bem-sucedido, o aplicativo mantém um token de acesso seguro e a sua igreja selecionada no tablet. Ele não armazena a sua senha. Nos próximos acessos, a tela de apresentação mostra o andamento -- **Verificando atualizações...**, **Entrando...**, **Carregando dados da igreja...** -- e depois:
+
+- Faz o login novamente com o token salvo.
+- Restaura a igreja salva e leva você diretamente à **tela de cultos**.
+- Volta para a tela de **seleção de igreja** se você já tiver entrado antes, mas nunca tiver escolhido uma igreja.
+- Volta para a **tela de login** se o acesso salvo não for mais válido ou se o tablet não tiver conexão. Quando a conexão voltar, fechar e reabrir o aplicativo normalmente faz o login sem que você precise digitar nada novamente.
 
 :::tip
-Como o quiosque faz login automaticamente, você só precisa inserir as credenciais uma vez durante a configuração inicial. Depois disso, basta ligar o tablet e ele estará pronto para uso.
+Como o quiosque entra automaticamente, você só precisa digitar as credenciais uma vez durante a configuração inicial. Depois disso, o tablet pode ser ligado e já estará pronto para uso.
 :::
 
 ## Configurações de Administrador
 
-As configurações de administrador ficam propositalmente ocultas para que os membros da igreja que usam o quiosque não alterem a configuração por acidente. Para acessá-las:
-
-1. Toque no **logotipo da igreja** no cabeçalho **sete vezes** em sequência rápida (em até dois segundos).
-2. Se um PIN do quiosque estiver definido, digite o PIN quando solicitado.
-3. A tela **Configurações de Administrador** será aberta com as seguintes opções:
-   - **Alterar Culto** — trocar o horário do culto selecionado
-   - **Alterar Impressora** — abrir as [configurações de impressora](./printer-setup.md) para buscar e selecionar uma impressora
-   - **Definir PIN de Administrador** (ou **Alterar PIN de Administrador**, quando já houver um) — definir ou atualizar o PIN do quiosque que protege o acesso de administrador
-   - **Transmissão de emergência** — enviar mensagem de texto aos responsáveis de todas as famílias com check-in feito (veja [Transmissão de Emergência](../check-in/checking-out.md#emergency-broadcast))
-   - **Modo de estação com equipe** — uma chave que adiciona check-out, chamada, reimpressão e edição de perfil a esta estação (veja [Check-Out](../check-in/checking-out.md))
-   - **Sair** — encerrar a sessão e voltar à tela de login
-
-   Toque em **Voltar ao Quiosque** para retornar ao check-in.
+As Configurações de Administrador ficam ocultas atrás do logotipo do cabeçalho: toque no **logotipo da igreja sete vezes** em sequência rápida e digite o PIN do quiosque, se houver um. A partir dali você pode alterar o culto ou a impressora, definir o PIN, ativar o modo de estação com voluntários, iniciar pelo leitor, enviar um aviso de emergência ou sair. Veja [Configurações de Administrador e PIN do Quiosque](./admin-settings.md) para todas as opções.
 
 :::warning
-Sair da conta apaga todas as credenciais salvas e a seleção de igreja. Você precisará digitar novamente seu e-mail e senha para usar o quiosque outra vez. Saia apenas quando precisar trocar de conta ou reconfigurar o quiosque.
+Sair apaga o acesso salvo, a igreja selecionada e o PIN do quiosque. Você precisará digitar novamente o seu e-mail e senha para usar o quiosque. Saia somente quando precisar trocar de conta ou reconfigurar o quiosque.
 :::
 
 ## Próximos Passos
 
-Depois de fazer login, você pode [configurar uma impressora](./printer-setup.md) ou ir diretamente ao [fluxo de check-in](../check-in/index.md).
+Depois de fazer login, [configure uma impressora](./printer-setup.md), [defina um PIN do quiosque](./admin-settings.md#protecting-the-kiosk-with-a-pin) ou vá direto para o [fluxo de check-in](../check-in/index.md).
+
+## Artigos Relacionados
+
+- [Configurações de Administrador e PIN do Quiosque](./admin-settings.md)
+- [Contas de quiosque de check-in](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)
+- [Solução de problemas e comportamento offline](./troubleshooting.md)

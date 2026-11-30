@@ -15,11 +15,12 @@ Lessons.church er en helt gratis læreplanplattform for kirker. Det er ingen abo
 
 Med Lessons.church kan kirken din:
 
-- **Bla gjennom innhold** -- Utforsk et voksende bibliotek av programmer og studier fra flere leverandører, organisert etter aldersgruppe og emne.
-- **Sett opp klasserom** -- Opprett klasserom som samsvarer med ministreringsstrukturen din (for eksempel førskolealder, barneskole, ungdom eller voksne).
-- **Planlegg leksjoner** -- Tilordne spesifikke leksjoner til klassene dine på datoene du trenger dem.
-- **Tilpass for dine behov** -- Juster leksjoninnholdet for å passe kirken din undervisningsstil og preferanser.
-- **Presentér til klasser** -- Bruk den innebygde presentørmodus for å gå gjennom leksjoner steg for steg i klassetiden.
+- **Bla gjennom innhold** -- Utforsk et voksende bibliotek av programmer og studier fra flere leverandører, organisert etter aldersgruppe og emne, og søk i det etter nøkkelord.
+- **Sett opp klasserom** -- Opprett klasserom som samsvarer med ministreringsstrukturen din (for eksempel førskolealder, barneskole, ungdom eller voksne), og koble dem til B1-team og -grupper.
+- **Planlegg leksjoner** -- Tilordne spesifikke leksjoner til klassene dine på datoene du trenger dem, fra biblioteket eller fra en ekstern leverandør.
+- **Tilpass for dine behov** -- Fjern eller endre rekkefølgen på seksjoner, roller og handlinger, for ett klasserom eller alle.
+- **Presentér til klasser** -- Spill av leksjonens videoer og lysbilder i fullskjerm med **Start Lesson**, følg manuset i B1-appen, eller skriv det ut.
+- **Publiser læreplan** -- Innholdsleverandører administrerer programmer, studier, leksjoner, steder, filer, tilleggsvalg og årsplaner i administrasjonsområdet, eller publiserer via det åpne leksjonsformatet.
 
 ## Hvordan innhold er organisert
 
@@ -34,18 +35,19 @@ Lessons.church organiserer læreplan i et klart hierarki:
 
 Lessons.church fungerer med andre ChurchApps-verktøy for å hjelpe deg med å levere innhold:
 
-- **B1.church** -- Frivillige og foreldre kan få tilgang til kommende og nylige leksjoner gjennom B1-appen.
+- **B1.church** -- Frivillige åpner klasserommets leksjon fra fanen **Lessons** i B1-appen, og foreldre ser innhold til hjemmet for tilknyttede grupper. Menigheter som bruker tjenesteplaner, planlegger leksjoner i B1 Admin.
 - **FreeShow** -- Bruk FreeShow-presentasjonsprogramvare for å vise lesjoninnhold på skjermen.
 - **[FreePlay](https://freeplay.church)** -- Vis leksjoner direkte på en TV ved hjelp av FreePlay-appen for Android TV, Fire TV og Apple TV.
+- **Digital skilting** -- Hvert klasserom har en feed-URL for spilleliste som kan brukes i skiltprogramvare, for eksempel SignPresenter.
 
 ## Dokumentasjonsdeler
 
 - [Komme i gang](./getting-started/index.md) -- Opprett kontoen din og lær det grunnleggende
 - [Bla gjennom innhold](./browsing/index.md) -- Finn programmer, studier og leksjoner
-- [Klasserom](./classrooms/index.md) -- Sett opp klasserom og planlegg leksjoner
+- [Klasserom](./classrooms/index.md) -- Sett opp klasserom, planlegg leksjoner og del dem
 - [Tilpasning](./customization/index.md) -- Tilpass leksjoner til kirken din
-- [Presenting](./presenting/index.md) -- Lever leksjoner i klasse ved hjelp av presentørmodus
-- [Administrasjon](./admin/index.md) -- Administrer programmer, studier og leksjoner som administrator
+- [Presenting](./presenting/index.md) -- Lever leksjoner i klasse med presentørmodus, B1-appen og utskrift
+- [Administrasjon](./admin/index.md) -- Administrer programmer, studier, leksjoner, filer, tilleggsvalg og årsplaner som innholdsleverandør
 - [Trosbekjennelse](./statement-of-faith.md) -- Kjernekredenser og læreplanveiledninger
 
-For støtte, e-post [support@churchapps.org](mailto:support@churchapps.org).
+For støtte, e-post [support@churchapps.org](mailto:support@churchapps.org), eller se FAQ på [lessons.church/faq](https://lessons.church/faq).

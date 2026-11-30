@@ -28,7 +28,7 @@ description: "B1 Admin에서 푸시, 이메일, 문자 이벤트 알림을 설�
 - **기존 이벤트**는 다음 위치 중 한 곳의 **Reminders** 섹션을 사용하고, 섹션 안의 **Save** 버튼을 클릭합니다. 캘린더에서 이벤트를 클릭할 때 열리는 대화상자, **Edit Event** 편집기, 또는 이벤트의 등록 페이지(**Calendars > Registrations**에서 이벤트 선택)입니다.
 
 1. **Enable reminders**를 켭니다.
-2. 보낼 시점인 **When (up to 3**)을 고릅니다. **7 days before**(7일 전), **3 days before**(3일 전), **1 day before**(1일 전), **Day of**(당일) 중에서 고를 수 있습니다. 세 개를 고르면 나머지는 하나를 해제하기 전까지 비활성화됩니다.
+2. 보낼 시점인 **When (up to 3)**을 고릅니다. **7 days before**(7일 전), **3 days before**(3일 전), **1 day before**(1일 전), **Day of**(당일) 중에서 고를 수 있습니다. **1 day before**는 처음부터 선택되어 있습니다. 세 개를 고르면 나머지는 비활성화되고 섹션에 "Maximum of 3 times selected"가 표시되며, 하나를 해제하기 전까지 유지됩니다. 시점을 하나도 고르지 않으면 **Save**는 비활성화됩니다.
 3. 알림을 보낼 **Time of day**(시각)를 설정합니다(기본값은 **9:00 AM**이며, 교회의 [시간대](../settings/church-settings.md#time-zone) 기준입니다).
 4. **Who**에서 알림을 받을 사람을 고릅니다(아래 [누가 알림을 받나요](#who-gets-reminded) 참조).
 5. 선택 사항으로 **Message (optional**)를 추가합니다. 비워 두면 기본 문구를 사용하고, 직접 작성할 수도 있습니다. `{{eventTitle}}`을 넣으면 이벤트 이름으로 바뀝니다.
@@ -37,7 +37,11 @@ description: "B1 Admin에서 푸시, 이메일, 문자 이벤트 알림을 설�
 
 이벤트의 알림을 멈추려면 **Enable reminders**를 끄고 저장하세요.
 
-이미 저장된 이벤트에서는 설정을 바꿀 때마다 **live preview**가 대략 몇 명에게 알림이 가는지, 연락할 수 없는 참석자가 몇 명인지, 다음 발송 예정 시각이 언제인지 보여 줍니다. 저장하기 전에 알림이 올바른지 확인할 수 있습니다. 새로 만든 이벤트는 저장하기 전까지 미리 보기가 없습니다.
+이미 저장된 이벤트에서는 설정을 바꿀 때마다 **live preview**가 대략 몇 명에게 알림이 가는지(*~24 people will be reminded*), 연락할 수 없는 참석자가 몇 명인지(*2 unlinked attendees*), 다음 발송 예정 시각이 언제인지(*Next: Mar 3, 9:00 AM, Mar 9, 9:00 AM*) 보여 줍니다. 저장하기 전에 알림이 올바른지 확인할 수 있습니다. 새로 만든 이벤트는 저장하기 전까지 미리 보기가 없습니다.
+
+### 알림 바로 보내기 {#send-now}
+
+저장된 이벤트에서는 **Save** 옆에 **Send now** 버튼이 있습니다. 이 버튼을 누르면 **Who** 설정에 해당하는 모든 사람에게 선택한 채널로 알림이 즉시 발송됩니다. 막판에 바뀐 일정이나 예약을 깜빡한 알림을 보낼 때 편리합니다. **Send now**는 **Enable reminders**를 켠 상태로 알림을 저장한 뒤에만 사용할 수 있습니다. 메시지와 수신자가 최신인지 확인할 수 있도록 먼저 변경 사항을 저장하세요. 발송 후에는 결과가 한 줄로 표시됩니다. 예를 들면 *Sent to 24 people*, 또는 **Text** 채널을 켠 경우 *Sent to 24 people · 20 texted, 4 skipped*처럼 표시되고, 문자가 제외된 이유가 뒤따릅니다. 바로 보내기는 예약된 알림을 바꾸지 않으므로, 예약된 알림은 설정한 시각에 그대로 발송됩니다.
 
 ## 누가 알림을 받나요 {#who-gets-reminded}
 
@@ -60,7 +64,7 @@ description: "B1 Admin에서 푸시, 이메일, 문자 이벤트 알림을 설�
 - 반복 이벤트는 자동으로 처리됩니다. 다가오는 회차마다 각자 알림을 받습니다.
 
 :::tip
-알림은 **푸시를 먼저 보내고, 이메일은 대체 수단으로** 사용합니다. 구성원이 푸시 알림을 켜 두었다면 푸시를 받고, 그렇지 않으면 이메일을 받습니다. 구성원은 [알림 설정](../../b1-church/getting-started/notification-preferences.md)에서 알림 유형별로 원하는 채널을 고를 수 있습니다.
+**Push**와 **Email**을 모두 선택하면, 각 알림은 구성원의 로그인된 기기에 푸시 알림으로, 동시에 이메일로 전달됩니다. 푸시가 실패했다고 이메일을 보류하지 않습니다. 실제로 어떤 채널로 알림을 받을지는 구성원이 [알림 설정](../../b1-church/getting-started/notification-preferences.md)에서 알림 유형별로 정합니다. 따라서 이벤트 알림의 이메일을 꺼 둔 구성원은 푸시만 받습니다.
 :::
 
 ## 문자 알림 {#text-reminders}
@@ -91,5 +95,6 @@ description: "B1 Admin에서 푸시, 이메일, 문자 이벤트 알림을 설�
 ## 다음 단계 {#next-steps}
 
 - [알림 설정](../../b1-church/getting-started/notification-preferences.md) -- 구성원이 직접 정할 수 있는 항목
+- [등록 관리](./managing-registrations.md) -- 알림을 설정할 수 있는 등록 페이지
 - [이벤트 등록 안내](../guides/event-registration.md) -- 알림이 참석자에게 도달하도록 등록 설정하기
 - [캘린더 만들기](./creating-calendars.md) -- 캘린더 설정으로 돌아가기

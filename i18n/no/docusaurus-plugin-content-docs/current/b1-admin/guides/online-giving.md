@@ -28,6 +28,7 @@ Følg veiledningen [Fond](../donations/funds.md) for å sette opp gavekategorien
 1. I [hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu) velger du **Donations > Funds** og klikker **Add Fund**
 2. Opprett de vanligste fondene dine (f.eks. «General Fund», «Building Fund», «Missions»)
 3. Kryss av for **Tax Deductible** på fond der gavene skal med på årlige gaveoversikter, og la **Visible to Donors** være avkrysset for fond givere skal kunne velge på nettet
+4. Legg eventuelt til en **Description** for hvert fond. Givere ser den under fondet på giveskjemaet
 
 :::tip
 Du kan legge til flere fond når som helst. Start med de vanligste gavekategoriene dine.
@@ -58,7 +59,8 @@ Følg veiledningene [Oppsett av nettbasert giving](../donations/online-giving-se
 1. Legge til en fane **Donation** på B1.church-nettstedet ditt (eller et element **Donation** på en side i nettsidebyggeren)
 2. Giving-adressen din blir: `https://yoursubdomain.b1.church/donate`
 3. Medlemmer kan gi uten å logge inn (offentlig side), eller logge inn for å lagre betalingsmetoder og se givehistorikken sin
-4. For å sende givere rett til ett fond klikker du **Giving Link** på fondet under **Donations > Funds** for å kopiere en lenke (eller laste ned en QR-kode) med fondet og beløpet forhåndsvalgt
+4. For å sende givere rett til ett fond klikker du **Giving Link** på fondet under **Donations > Funds** for å kopiere en lenke (eller laste ned en QR-kode) med fondet og beløpet forhåndsvalgt. For en lenke til selve giving-siden klikker du **Giving Page Link** øverst på siden Funds
+5. Kryss av for **Start as a recurring gift** i en av dialogene for at skjemaet åpnes på **Recurring**, for eksempel til en oppfordring om å «give monthly» (se [Lenker som starter med en gjentakende gave](../donations/online-giving-setup.md#links-that-start-on-a-recurring-gift))
 
 ## Steg 4: Gjør en testgave {#step-4-make-a-test-donation}
 
@@ -102,6 +104,8 @@ Menigheten din tar nå imot nettgaver. Medlemmene kan gi via nettstedet ditt, B1
 ## Relaterte artikler {#related-articles}
 
 - [Fond](../donations/funds.md) — opprett og administrer gavekategorier
+- [Innstillinger for giving](../donations/giving-settings.md) — alle leverandører, avgifter og oversiktsfelt, inkludert bryteren **Transaction Fee** som krever at givere dekker avgifter
+- [Mislykkede gjentakende gaver](../donations/failed-gifts.md) — hva som skjer når et gjentakende kort avslås
 - [Batcher](../donations/batches.md) — organiser gaver i grupper
 - [Registrere gaver](../donations/recording-donations.md) — før inn kontant- og sjekkgaver manuelt
 - [Stripe-import](../donations/stripe-import.md) — hent nettransaksjoner inn i B1 Admin

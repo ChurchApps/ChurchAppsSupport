@@ -21,7 +21,7 @@ Por exemplo, uma lição pode incluir uma atividade de artesanato ideal para cri
 
 - **Remover seções** -- Remova seções inteiras de uma lição que não se aplicam a uma sala ou faixa etária específica.
 - **Remover funções ou ações** -- Remova funções ou ações individuais dentro de uma seção, caso não sejam necessárias.
-- **Reordenar o conteúdo** -- Reorganize seções e ações para que sigam a sequência que você prefere para a sua sala.
+- **Reordenar o conteúdo** -- Reorganize seções, funções e ações para que sigam a sequência que você prefere para a sua sala.
 
 ## Específico da sala ou global
 
@@ -31,6 +31,10 @@ Cada vez que você faz uma alteração, escolhe o alcance dela:
 - **Todas as salas** -- A alteração se aplica a todas as salas da sua igreja.
 
 Essa flexibilidade permite criar visões diferentes da mesma lição para faixas etárias distintas, ou fazer uma alteração que valha para todas as salas de uma só vez.
+
+## Onde você vê o resultado
+
+Lições personalizadas aparecem na aba **Lições** do app B1 e nos planos do B1 Admin. A página pública da lição no lessons.church mantém o conteúdo original do provedor, e lições de provedores externos não podem ser personalizadas.
 
 :::tip
 Se você é novo na personalização, comece com uma única sala para entender como o recurso funciona antes de aplicar alterações em todas as salas.

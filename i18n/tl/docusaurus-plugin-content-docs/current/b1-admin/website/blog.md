@@ -63,7 +63,7 @@ Lumilitaw ang mga naka-publish na post sa `{yoursite}/blog`, 10 kada pahina na m
 Maaari ring lumabas ang mga naka-publish na post sa seksyong **News** sa Home screen ng app ng simbahan mo, kung i-on mo ito -- tingnan ang [Home Screen Sections](../settings/mobile-app.md#home-screen-sections).
 
 :::info
-Hiwalay na uri ng nilalaman ang mga blog post mula sa regular na pahina ng website -- hindi sila ginagawa sa [page editor](./page-editor.md) at hindi lumalabas sa listahan ng Pages. Pinananatiling mabilis at nakatuon sa pagsulat ang paggawa ng blog.
+Hiwalay na uri ng nilalaman ang mga blog post mula sa regular na pahina ng website -- hindi sila ginagawa sa [page editor](./page-editor.md) at hindi lumalabas sa listahan ng Pages. Pinananatiling mabilis at nakatuon sa pagsulat ang paggawa ng blog. Iisa lamang ang blog bawat simbahan: kung may [higit sa isang website](./managing-pages.md#multiple-websites) ka, pareho ang mga post na lalabas sa `/blog` sa bawat isa sa mga ito.
 :::
 
 ## Pagdaragdag ng Comment sa Ibaba ng Post {#adding-comments-below-posts}

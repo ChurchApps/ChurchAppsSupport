@@ -68,10 +68,11 @@ People 页面顶端的 **Find a household or person** 搜索框，可让你即�
    - **Address**、**City**、**State/Province** 与 **Zip/Postal**
    - **Primary Email** 与 **Primary Phone**（手机号码；若没有手机，则显示住家或工作电话）
    - **Birth Date**、**Birthday (No Year)** 与 **Age**
-   - **Gender**、**Membership Status**、**Campus**、**Marital Status** 与 **Anniversary**
+   - **Gender**、**Grade**、**School**、**Membership Status**、**Donor Number**、**Campus**、**Marital Status** 与 **Anniversary**
    - **Name Tag Notes**
    - **Date Added**——建立该人员记录的日期
    - **Delete Option**——在每一列加入删除图标（仅在你有编辑人员的权限时提供）
+   **Donor Number** 默认不勾选。如果你的教会为奉献者编号，请将其开启，并点击其标题以依此排序。
 3. 表格会立即依你的选择更新。点击 **Done**（或 **Close**）即可关闭 **Select Columns** 对话框。B1 会在该设备上记住你的栏位设置。
 
 ### 将自定义栏位显示为栏位 {#showing-custom-fields-as-columns}
@@ -95,13 +96,44 @@ People 页面顶端的 **Find a household or person** 搜索框，可让你即�
 
 ## 进阶搜索 {#advanced-search}
 
-进阶搜索可让你结合多项条件，建立精确的筛选。在 People 页面的搜索框下方点击 **Advanced** 即可打开。然后展开一个类别，并勾选你想要筛选的栏位（可以点击栏位名称或其方框），再为每个栏位选择运算符与值。类别包括 **Names**、**Demographics**、**Contact Information**、**Membership & Groups**（会员状态、校区、加入日期与小组成员资格）、**Activity**（奉献与出席），以及 **Custom Fields**。
+进阶搜索可让你结合多项条件，建立精确的筛选。在 People 页面的搜索框下方点击 **Advanced** 即可打开。然后展开一个类别，并勾选你想要筛选的栏位（可以点击栏位名称或其方框），再为每个栏位选择运算符与值。类别包括 **Names**、**Demographics**（包括 **Grade** 与 **School**）、**Contact Information**、**Membership & Groups**（会员状态、校区、加入日期、小组成员资格与小组类别）、**Activity**（奉献与出席），以及 **Custom Fields**。
 
 此处没有搜索按钮：你更改筛选条件后，结果会在约半秒后自动更新，而人员必须符合你勾选的所有筛选条件。已启用的筛选会以标签的形式显示在类别上方——点击标签上的 **x** 即可移除该筛选，或点击 **Clear All** 移除全部筛选。再次点击 **Advanced** 即可隐藏面板。
 
+**Membership Status** 可让你一次选择多个状态。选择 **is any of** 可找出符合任一所勾选状态的人员（例如同时找出 Members 与 Regular Attendees），或选择 **is none of** 找出除这些状态之外的所有人员（例如除 Visitor 以外的所有人）。**Grade** 的运作方式相同，同样提供 **is any of** / **is none of** 以及年级列表；**School** 则是文字筛选。
+
+**Group Category**（位于 **Membership & Groups** 之下，紧接在 **Group Member** 之后）可找出任何类别小组中的所有人员。选择一个类别（例如 Homegroups）并使用 **is member of**，或使用 **is not member of** 找出不在这些小组中的人员。只有在你能查看小组成员，且教会的小组设有类别时才会显示。事工团队不会列为类别。
+
+**Birth Month** 与 **Anniversary Month** 包含 **This month** 选项。使用此选项的[已保存名单](./lists.md)会始终依日历运作，因此"Birthdays this month"名单会在十二月显示十二月的生日，而无需编辑。
+
 若要找出新加入的人员，请展开 **Membership & Groups** 并勾选 **Date Added**。它预设为 **in the last N days**，并已填入 30，因此只需点击一次，即可找出过去一个月内新增的所有人员；你可以更改天数，或切换为 *equals / after / before* 以选择特定日期。**Birth Date** 与 **Anniversary** 也提供 **in the last N days** 选项。Date Added 只会记录 2026 年 10 月下旬之后建立的人员；更早新增的人员没有日期，因此此筛选无法找到他们。
 
-**Custom Fields** 类别会列出你教会的[自定义栏位](../settings/custom-fields.md)——即你在设置中定义，用以追踪你自己资料的字段（例如背景调查到期日）。提供的运算符会依各栏位的类型而有所不同：文字栏位支持 *contains / equals / starts with / ends with*，数字栏位支持比较运算符，日期栏位支持 *equals / after / before*，而是／否与多选栏位则让你选择一个值。你可以在此筛选的任何栏位，都能保存为动态的[名单](./lists.md)。
+### 查找尚未奉献的人员
+
+在 **Activity** 之下，勾选 **Member Donations** 并点击 **Configure**。在 **Type** 方框中，选择：
+
+- **has donated (in general)** 或 **has donated to**（选择 **Fund**）以找出奉献者，或
+- **has not donated (in general)** 或 **has not donated to**（选择 **Fund**）以找出在该范围内没有奉献记录的人员。
+
+设置 **From** 与 **To** 日期，然后点击 **Save**。对于"has not"选项，筛选标签会显示 *Not donated: ...*。你可以将其保存为动态的[名单](./lists.md)，例如"今年尚未奉献的常规出席者"。**Member Donations** 仅对有权查看奉献的工作人员显示。
+
+**Custom Fields** 类别会列出你教会的[自定义栏位](../settings/custom-fields.md)——即你的教会在[自定义配置](../settings/customizations.md)中定义，用以追踪自身资料的栏位（例如背景调查到期日）。提供的运算符会依各栏位的类型而有所不同：文字栏位支持 *contains / equals / starts with / ends with*，数字栏位支持比较运算符，日期栏位支持 *equals / after / before*，而是／否与多选栏位则让你选择一个值。你可以在此筛选的任何栏位，都能保存为动态的[名单](./lists.md)。
+
+## 可能的重复人员 {#possible-duplicates}
+
+有权编辑人员的工作人员，会在已保存名单的列中（紧邻 **Everyone** 之处）看到 **Possible duplicates** 按钮。点击即可查看可能是同一个人的记录配对。当两位人员具有相同的名字及相同的电子邮件或电话号码，或相同的名字、姓氏及出生日期时，B1 会将其列为可能的重复人员。（仅共享住家电话或电子邮件并不足以认定，因此配偶与子女不会被列出。）
+
+每一对会显示两人的姓名、电子邮件、电话、出生日期，以及其**新增**（**Added**）日期，并列出其相符的项目（例如 *Same email, phone*）。点击姓名即可打开该人员的记录。
+
+1. 点击配对旁的 **Merge**。
+2. 合并对话框会打开，并将较早新增的记录设为要保留的记录（若配对中有一位是你自己的记录，则保留你的记录）。
+3. 解决两笔记录有差异的任何栏位，然后点击 **Confirm**。
+
+合并会将另一笔记录的所有内容移至你保留的记录上。合并完成后，名单会重新载入。若找不到任何配对，页面会显示"No possible duplicates found"。点击 **Everyone** 即可返回通讯录。
+
+:::tip
+在大量[导入](./importing-data.md)之后，请检查 **Possible duplicates**，以找出重复录入的人员。若要在新增人员时阻止新的重复记录，请参阅[重复警告](./adding-people.md#duplicate-warnings)。
+:::
 
 ## 将搜索保存为名单 {#saving-searches-as-lists}
 

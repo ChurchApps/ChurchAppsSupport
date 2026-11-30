@@ -63,7 +63,7 @@ As postagens publicadas aparecem em `{yoursite}/blog`, 10 por página, com links
 As postagens publicadas também podem aparecer em uma seção **Notícias** na tela inicial do aplicativo da sua igreja, se você ativar essa opção -- veja [Seções da tela inicial](../settings/mobile-app.md#home-screen-sections).
 
 :::info
-As postagens de blog são um tipo de conteúdo separado das páginas comuns do site -- elas não são criadas no [editor de páginas](./page-editor.md) e não aparecem na lista de Páginas. Isso mantém a criação de postagens rápida e focada na escrita.
+As postagens de blog são um tipo de conteúdo separado das páginas comuns do site -- elas não são criadas no [editor de páginas](./page-editor.md) e não aparecem na lista de Páginas. Isso mantém a criação de postagens rápida e focada na escrita. Há um único blog por igreja: se você tiver [mais de um site](./managing-pages.md#multiple-websites), as mesmas postagens aparecem em `/blog` em cada um deles.
 :::
 
 ## Adicionando comentários abaixo das postagens {#adding-comments-below-posts}

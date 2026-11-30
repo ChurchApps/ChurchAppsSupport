@@ -28,6 +28,10 @@ La Panoramica dei piani ti offre una visione d'insieme di tutte le assegnazioni 
 
 La panoramica riguarda il tipo di piano da cui l'hai aperta. Fai clic sul nome del tipo di piano in cima alla panoramica per tornare al suo elenco di piani.
 
+:::info
+Chiunque possa aprire il tipo di piano vede la griglia, ma gli strumenti di modifica della panoramica -- fare clic su una cella per assegnare, **Pianificazione automatica**, **Invia email ai volontari** e **Invia SMS ai volontari** -- richiedono l'autorizzazione **Modifica piani** (vedi [Ruoli e autorizzazioni](../settings/roles-permissions.md)). I membri del ministero che gestiscono i piani senza quell'autorizzazione vedono la panoramica in sola lettura e assegnano dalla pagina del team di servizio del piano. **Esporta CSV** funziona per chiunque possa vedere la griglia.
+:::
+
 ## Leggere la griglia della panoramica {#reading-the-overview-grid}
 
 La panoramica mostra una griglia in cui:
@@ -37,6 +41,14 @@ La panoramica mostra una griglia in cui:
 - Le **celle** mostrano il nome del volontario assegnato a quella posizione in quella data
 
 Le celle evidenziate in **rosso** non sono coperte: nessun volontario è ancora stato assegnato. Così puoi vedere a colpo d'occhio le lacune nel personale senza aprire ogni piano singolarmente.
+
+Accanto ai nomi compare anche la risposta di ciascun volontario, spiegata in una legenda sopra la griglia:
+
+- Un'icona a clessidra dopo un nome significa **In attesa**: il volontario non ha ancora risposto.
+- Un'icona rossa e un nome barrato significano **Rifiutato**: il volontario ha detto di no, e la posizione torna libera, quindi la cella è evidenziata come non coperta se nessun altro la copre.
+- Un'icona rossa di calendario dopo un nome significa che il volontario ha bloccato quella data. Passa sopra per vedere le date di indisponibilità.
+
+I nomi accettati non hanno alcun segno. Quando fai clic su una cella, il pannello mostra lo stesso stato come badge **In attesa** o **Rifiutato** (e un badge **Non disponibile** per i volontari con date bloccate) accanto a ciascun nome.
 
 :::tip
 I nomi dei volontari sono mostrati in forma abbreviata (nome e iniziale del cognome, ad esempio "Giovanni R.") per mantenere la griglia compatta quando hai molte posizioni.
@@ -92,7 +104,7 @@ Puoi modificare ciò che la panoramica mostra usando i controlli sopra la grigli
 
 ## Esportare in CSV {#exporting-to-csv}
 
-Fai clic su **Esporta CSV** per scaricare la griglia corrente come foglio di calcolo. L'esportazione include tutte le posizioni e le assegnazioni dei volontari per l'intervallo di date filtrato, rendendo facile condividerla con i responsabili dei ministeri o stamparla per le riunioni di pianificazione.
+Fai clic su **Esporta CSV** per scaricare la griglia corrente come foglio di calcolo. L'esportazione include tutte le posizioni e le assegnazioni dei volontari per l'intervallo di date filtrato, rendendo facile condividerla con i responsabili dei ministeri o stamparla per le riunioni di pianificazione. Anche i volontari in attesa e quelli che hanno rifiutato sono contrassegnati nell'esportazione, con **(In attesa)** o **(Rifiutato)** dopo il nome.
 
 :::info
 L'esportazione CSV riflette i filtri attualmente applicati: nel download sono incluse solo le date e il tipo di piano mostrati nella griglia.

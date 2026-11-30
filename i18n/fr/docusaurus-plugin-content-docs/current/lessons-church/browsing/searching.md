@@ -20,9 +20,11 @@ Lorsque vous savez quel sujet vous souhaitez enseigner mais que vous n'êtes pas
 
 ## Comment effectuer une recherche
 
-1. Cliquez sur l'icône de **recherche** en haut du site Lessons.church pour ouvrir la zone de recherche.
-2. Saisissez un mot-clé ou une expression (par exemple, « pardon », « David et Goliath » ou « prière »). Les résultats correspondants apparaissent dans une liste sous la zone pendant que vous tapez -- cliquez sur l'un d'eux pour y accéder directement.
-3. Appuyez sur **Entrée** pour ouvrir la page complète des résultats de recherche.
+1. Cliquez sur la zone **Rechercher...** dans l'en-tête de n'importe quelle page de Lessons.church. Sur téléphone, touchez l'icône de recherche.
+2. Saisissez au moins deux caractères d'un mot-clé ou d'une expression (par exemple, « pardon », « David et Goliath » ou « prière »). Jusqu'à huit résultats correspondants apparaissent dans une liste sous la zone pendant que vous tapez -- cliquez sur l'un d'eux pour y accéder directement.
+3. Appuyez sur **Entrée**, ou cliquez sur **Voir tous les résultats**, pour ouvrir la page complète des résultats de recherche. Elle indique le nombre de résultats trouvés et les présente sous forme de cartes.
+
+Cliquez sur le **X** dans la zone pour effacer votre recherche.
 
 ## Fonctionnement de la recherche
 
@@ -30,7 +32,7 @@ La recherche examine les noms, les descriptions, les catégories et les tranches
 
 ## Naviguer dans les résultats
 
-Chaque résultat est étiqueté comme **programme**, **étude** ou **leçon**, accompagné de sa tranche d'âge lorsqu'elle est définie. Les études indiquent le programme auquel elles appartiennent, et les leçons indiquent leur étude et leur programme. Cliquez sur n'importe quel résultat pour accéder directement à cette page. La page d'une leçon affiche le contenu complet, les sections, les rôles et les documents téléchargeables.
+Chaque résultat est étiqueté comme **programme**, **étude** ou **leçon**, accompagné de sa tranche d'âge lorsqu'elle est définie. Les études indiquent le programme auquel elles appartiennent, et les leçons indiquent leur programme et leur étude. Les études et les programmes indiquent aussi le nombre de leçons qu'ils contiennent, et les catégories auxquelles appartient une étude apparaissent sous forme de petites étiquettes. Cliquez sur n'importe quel résultat pour accéder directement à cette page. La page d'une leçon affiche le contenu complet, les sections, les rôles et les documents téléchargeables.
 
 ## Quand utiliser la recherche
 

@@ -21,16 +21,17 @@ Kung may bumibisita sa iyong pamilya at kailangang mag-check in kasama ng iyong 
 
 ## Paano Magdagdag ng Bisita
 
-1. Mula sa **household review screen**, i-tap ang **Add Guest** button na nasa ibaba ng listahan ng mga miyembro ng household.
-2. Lalabas ang add guest form na may dalawang field:
+1. Mula sa **household review screen**, i-tap ang **Add a Guest** sa ibaba ng listahan ng mga miyembro ng household.
+2. Lalabas ang **Add Guest** form na may mga field na ito:
    - **First Name** -- Ilagay ang pangalan ng bisita.
    - **Last Name** -- Ilagay ang apelyido ng bisita.
-3. I-tap ang **Add Guest** button para i-save.
+   - **Email** (opsyonal) -- Ilagay ang email address ng bisita para masundan siya ng simbahan. Iwanang blangko para laktawan ito.
+3. I-tap ang **Add Guest** para i-save.
 
-Ang bisita ay idadagdag sa iyong household at ibabalik ka sa household review screen. Ang bagong bisita ay lalabas sa iyong member list kasama ng iba pang miyembro ng iyong pamilya.
+Ang bisita ay idadagdag sa iyong household at ibabalik ka sa household review screen. Ang bagong bisita ay lalabas sa iyong member list kasama ng iba pang miyembro ng iyong pamilya, at ang check-in type niya ay naka-set na sa **Guest** para mabilang siya sa anumang guest capacity ng kuwarto at lumabas bilang bisita sa mga label na dinisenyo para ipakita ang check-in type. Kung pumalya ang pag-save, ipinapakita ng form ang **Couldn't add the guest. Please try again.**
 
 :::info
-Kung ang pangalan ng bisita ay tumutugma sa isang tao na nasa sistema na at hindi miyembro, ili-link ng app ang existing record sa halip na gumawa ng duplicate. Nakakatulong ito na panatilihing malinis ang database ng iyong simbahan.
+Kung ang pangalan ng bisita ay tumutugma sa isang tao na nasa sistema na at hindi miyembro, ili-link ng app ang existing record sa halip na gumawa ng duplicate. Nakakatulong ito na panatilihing malinis ang database ng iyong simbahan. Ang email ay sine-save lamang sa bagong record; hindi nababago ang umiiral na record.
 :::
 
 ## Pagkatapos Magdagdag ng Bisita

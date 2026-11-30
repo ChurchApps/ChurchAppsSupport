@@ -75,14 +75,16 @@ iOS에서 PWA를 설치하려면 Safari가 필요합니다. iPhone에서 Chrome�
 ## Android에 설치하기 (Chrome) {#installing-on-android-chrome}
 
 1. Android 기기에서 **Chrome**을 열고 `https://yourchurchname.b1.church/mobile/install`로 이동합니다.
-2. **홈 화면에 설치** 버튼을 탭합니다. (Chrome이 아직 설치 안내를 표시하지 않았다면 페이지에 그렇게 나타납니다. 이때는 오른쪽 상단의 점 세 개 메뉴(⋮)를 탭하고 **앱 설치**를 선택하세요.)
-3. 표시되면 **설치**를 탭합니다.
+2. **홈 화면에 설치** 버튼을 탭합니다. (Chrome이 아직 설치 안내를 표시하지 않았다면 페이지에 "Install is not available yet. If you're on Android, open this page in Chrome and wait a moment."(설치는 아직 사용할 수 없습니다. Android라면 이 페이지를 Chrome에서 열고 잠시 기다리세요.)라고 나타납니다. 이때는 오른쪽 상단의 점 세 개 메뉴(⋮)를 탭하고 **앱 설치**를 선택하세요.)
+3. 표시되면 **설치**를 탭합니다. 페이지에 "Installed! Look for the icon on your home screen."(설치되었습니다! 홈 화면의 아이콘을 찾으세요.)라고 확인 메시지가 나타납니다(뒤로 갔다면 "Install canceled. You can try again any time."(설치가 취소되었습니다. 언제든 다시 시도할 수 있습니다.)가 표시됩니다).
+
+브라우저를 당분간 계속 쓰고 싶다면, 단계 아래의 **Continue in browser**(브라우저에서 계속)를 탭하세요.
 
 홈 화면에 앱 아이콘이 나타납니다. 이를 탭하면 교인 포털이 열립니다.
 
 ## 설치 후 {#after-installing}
 
-설치하면 PWA는 전용 전체 화면 창에서 바로 교인 포털을 엽니다. 설치된 앱에서 설치 페이지를 열면 단계 대신 "모두 완료되었습니다!"가 표시됩니다. 다음을 할 수 있습니다.
+설치하면 PWA는 전용 전체 화면 창에서 바로 교인 포털을 엽니다. 설치 페이지에서 직접 설치하면 "모두 완료되었습니다!"(You're all set!)로 바뀌며, 설치된 앱 안에서 설치 페이지를 열면 홈으로 이동합니다. 다음을 할 수 있습니다.
 
 - 기존 ChurchApps 계정으로 로그인하기
 - 교회가 켜 둔 모든 교인 기능 이용하기(그룹, 헌금, 체크인, 섬김 계획 등)

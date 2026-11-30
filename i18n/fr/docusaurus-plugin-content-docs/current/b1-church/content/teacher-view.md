@@ -40,7 +40,7 @@ La vue enseignant organise le contenu de la leçon en sections :
 
 - Chaque grande section de la leçon apparaît dans son propre bloc titré
 - Cliquez sur **Sections** en haut pour ouvrir la liste des sections, puis choisissez-en une pour y accéder directement
-- L'en-tête indique la section dans laquelle vous vous trouvez, par exemple « Section 2 sur 5 »
+- L'en-tête indique la section dans laquelle vous vous trouvez et son nom, par exemple « Section 2 sur 5 · Louange »
 - La liste des sections permet de passer facilement d'une partie de la leçon à une autre
 - Lorsque la leçon comporte plusieurs sections, des boutons précédent et suivant, libellés avec les noms des sections voisines, restent fixés en bas de l'écran pendant que vous faites défiler la page
 
@@ -65,7 +65,7 @@ Lorsque les leçons comportent des vidéos, des images ou d'autres médias :
 
 Si la leçon comprend des fichiers téléchargeables (fiches d'activité, pages à colorier, etc.) :
 
-- Des boutons de téléchargement apparaissent pour chaque ressource, après la dernière section de la leçon
+- Un lien de téléchargement apparaît pour chaque ressource, après la dernière section de la leçon
 - Cliquez pour télécharger directement les fichiers sur votre appareil
 - Les fichiers peuvent être des PDF, des images ou d'autres supports fournis par le créateur du contenu
 

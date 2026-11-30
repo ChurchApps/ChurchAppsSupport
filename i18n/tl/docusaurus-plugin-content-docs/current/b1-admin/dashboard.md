@@ -1,6 +1,6 @@
 ---
 title: "Dashboard"
-description: "Tingnan ang ipinapakita ng B1 Admin Dashboard: ang order of service ngayong linggo, sino ang naglilingkod at nag-check in, mga bagay na nangangailangan ng atensyon, at ang iyong mga gawain at grupo."
+description: "Tingnan ang ipinapakita ng B1 Admin Dashboard: ang order of service ngayong linggo, sino ang naglilingkod at nag-check in, mga approval at bukas na batch na nangangailangan ng atensyon, at ang iyong mga gawain at grupo."
 ---
 
 # Dashboard
@@ -44,7 +44,7 @@ Sa tabi ng order of service, idinadagdag ng Dashboard ang nangyayari sa paligid 
 | **in the room** | Ilan ang nag-check in o minarkahang present. Tuwing Linggo, ito ang bilang ngayong araw, na may markang **Live**; sa buong linggo, ipinapakita nito ang bilang ng **Last Sunday**. Kung walang naitalang pangalan, ginagamit nito ang [headcount](./attendance/headcount-entry.md) ng araw na iyon. |
 | **Serving Sunday** / **Serving this hour** | Lahat ng nakaiskedyul sa plan kasama ang kanilang posisyon, naka-link sa kanilang person record. Hindi kasama ang mga assignment na tinanggihan. |
 | **First time** / **First time last Sunday** | Mga first-time na bisita (mga taong may *Visitor* o *Guest* na membership status, o nag-check in bilang bisita), nakapangkat ayon sa household. |
-| **Rooms** | Mga check-in kada klase o kuwarto para sa linggong iyon, may capacity bar kapag may nakatakdang **Capacity** ang grupo. |
+| **Rooms** | Mga check-in kada klase o kuwarto para sa linggong iyon, may capacity bar kapag may nakatakdang **Capacity** ang grupo. Para makita ang mga pangalan sa isang kuwarto ngayon at kung sino na ang nasundo, gamitin ang **Today** sa [Attendance page](./attendance/index.md#seeing-who-is-in-a-room-today). |
 
 Bago pa umiral ang alinman dito, nagpapakita ang card ng maikling hint na may mga link sa **People**, **Attendance** at **Plans** (ang mga kaya mong buksan lamang).
 
@@ -58,6 +58,7 @@ Kapag may naghihintay sa iyo, nakalista ito sa card na **Needs attention** kasam
 
 - **pending calendar approvals** -- mga event at booking ng kuwarto o resource na kailangan ng approval. Bumubukas ang [Approvals](./calendars/approvals.md). Ipinapakita sa mga maaaring mag-edit ng content.
 - **pending group join requests** -- mga taong humihiling na sumali sa isang grupo. Bumubukas ang listahan ng [pending requests](./groups/group-join-requests.md). Ipinapakita sa mga maaaring mag-edit ng miyembro ng grupo.
+- **open giving batches** -- [donation batches](./donations/batches.md) na petsa sa nakalipas na 30 araw at hindi pa nasasara, para makita ng counting team kung ano pa ang kailangang tapusin. Bumubukas ang **Donations > Batches**. Hindi kasama ang laging bukas na batch kung saan napupunta ang mga online gift, at hindi kasama ang mas lumang bukas na batch. Ipinapakita sa mga may **View Donation Summaries** o **Enter Donations**.
 
 Nakatago ang card kapag walang dapat gawin.
 

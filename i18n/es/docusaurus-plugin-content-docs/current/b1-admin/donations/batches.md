@@ -29,7 +29,7 @@ Cuando vaya a **Donaciones > Lotes**, verá una lista de sus lotes. Cada fila mu
 - **Total**: el monto total en dólares
 - **Estado**: **Abierto** o **Cerrado** (consulte [Cerrar y reabrir un lote](#closing-and-reopening-a-batch))
 
-Encima de la lista, los botones de año le permiten mostrar solo los lotes de un año, o todos los lotes con **Todos**. Un resumen de una línea muestra el número de lotes, el número de donativos y el monto total de los lotes mostrados.
+Encima de la lista, los botones de año le permiten mostrar solo los lotes de un año, o todos los lotes con **Todos**. A su lado, los botones de estado **Todos**, **Abiertos** y **Cerrados** filtran la lista por estado. La página se abre en **Abiertos**, para que vea los lotes en los que aún se trabaja, y los lotes terminados están a un clic bajo **Cerrados** o **Todos**. Si todos los lotes están cerrados, la lista lo indica y le sugiere **Todos**. Un resumen de una línea muestra el número de lotes, el número de donativos y el monto total de los lotes mostrados.
 
 ## Crear un lote nuevo {#creating-a-new-batch}
 
@@ -46,7 +46,7 @@ Su nuevo lote aparece en la lista, listo para que añada donaciones.
 - **Editar los detalles del lote**: haga clic en el botón **Editar** de una fila de lote (o en **Editar lote** en la parte superior de un lote abierto) para cambiar su nombre o fecha. Solo las personas con **Editar donaciones** ven **Eliminar** allí; eliminar un lote quita las donaciones que contiene, y si lo elimina desde la página propia del lote, regresa a la lista de Lotes.
 - **Ordenar**: use los encabezados de columna para ordenar los lotes por nombre o fecha.
 - **Exportar**: haga clic en **Exportar** en la parte superior de la página para descargar los lotes mostrados como hoja de cálculo (CSV).
-- **Eventos fallidos**: si su pasarela de pagos ha reportado problemas, aparece un botón **Eventos fallidos** (con el número de eventos sin resolver) en la parte superior de la página. Haga clic en él para mostrar u ocultar la lista de eventos debajo de los lotes.
+- **Eventos fallidos**: si su pasarela de pagos ha reportado problemas, aparece un botón **Eventos fallidos** (con el número de eventos sin resolver) en la parte superior de la página. Haga clic en él para mostrar u ocultar la lista de eventos debajo de los lotes, donde puede marcar cada uno como resuelto. Consulte [Eventos fallidos de la pasarela en la página de Lotes](failed-gifts.md#failed-gateway-events-on-the-batches-page).
 - **Importar desde Stripe**: haga clic en **Importar transacciones de Stripe faltantes** en la parte superior de la página para abrir la herramienta de [Importación de Stripe](stripe-import.md). El botón solo aparece cuando la pasarela de donaciones de su iglesia es Stripe.
 
 ## Quién ingresó cada donativo {#who-entered-each-gift}
@@ -88,7 +88,7 @@ Una configuración común es un rol de "Equipo de conteo" con **Ingresar donacio
 Abra un lote y haga clic en **Imprimir** encima de la lista de donaciones para imprimir una copia en papel para su equipo de conteo o para sus registros de depósito. La impresión incluye:
 
 - El membrete de su iglesia: su logotipo (el **Logotipo para fondo claro** de [Sitio web > Apariencia](../website/appearance.md), si ha subido uno) con el nombre de su iglesia debajo; luego el nombre del lote y la fecha del lote
-- Cada donación del lote, con el nombre del donante, quién la ingresó, el método, las notas, la fecha y el monto (los donativos reembolsados aparecen tachados y marcados como reembolsados)
+- Cada donación del lote, con el nombre del donante, quién la ingresó, el método, las notas, la fecha y el monto (los donativos reembolsados aparecen tachados y marcados como reembolsados, y no se incluyen en los subtotales)
 - **Subtotales por fondo**: el total donado a cada fondo del lote
 - **Total del lote**: el monto combinado de todo el lote
 
@@ -111,3 +111,5 @@ Nombre sus lotes de forma coherente para que sean fáciles de encontrar más ade
 ## Próximos pasos {#next-steps}
 
 Una vez que tenga un lote, consulte [Registrar donaciones](recording-donations.md) para aprender a añadir donaciones individuales. También puede [importar transacciones de Stripe](stripe-import.md) para crear lotes automáticamente a partir de las donaciones en línea.
+
+¿Busca la página **Lotes** en **Configuración**? Esa página registra los cambios masivos de personas y grupos y las importaciones para que puedan deshacerse; consulte [Lotes (Configuración)](../settings/batches.md).

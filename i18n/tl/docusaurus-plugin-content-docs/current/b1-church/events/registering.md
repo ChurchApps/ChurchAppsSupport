@@ -27,15 +27,15 @@ Kapag pinayagan ng iyong simbahan ang pagpaparehistro para sa isang event, maaar
 ## Hakbang 1: Ilagay ang Iyong Impormasyon {#step-1-enter-your-information}
 
 1. Mula sa kalendaryo ng simbahan, buksan ang event na nais mong pagpatalaan at i-click ang **Register for this Event**.
-2. Lilitaw ang pahina ng pagpaparehistro na nagpapakita ng pamagat, paglalarawan, at petsa ng event. Ang event na tumatagal ng ilang araw ay nagpapakita ng petsa ng simula at pagtatapos nito.
+2. Lilitaw ang pahina ng pagpaparehistro na nagpapakita ng pamagat, paglalarawan, at petsa ng event. Ang event na tumatagal ng ilang araw ay nagpapakita ng petsa ng simula at pagtatapos nito. Sa member portal, may heading ang bawat hakbang na gaya ng "Step 1 of 4 · Your Information", at nananatili sa itaas ang seksyong **Event** na may paglalarawan at "4 / 50 spots filled".
 3. Kung naka-**log in** ka, ang form ay magpapakita ng **Registering as** kasama ang pangalan mo, para ikaw ay nagpapatala sa ilalim ng iyong account.
 4. Kung ikaw ay **bisita** (hindi naka-log in), punan ang:
    - **First Name** (kinakailangan)
    - **Last Name** (kinakailangan)
    - **Email** (kinakailangan)
-   - **Phone** (opsyonal)
+   - **Phone** (opsyonal; may label na **Phone (optional)** sa member portal)
 5. Kung ang event ay may mga uri ng dadalo (halimbawa, Adult at Child na may magkaibang presyo), piliin ang **Your registration type**. Ipinapakita ng bawat uri ang presyo nito, at ang mga uring naubos na ay ipinapakitang **Sold out**.
-6. I-click ang **Continue**.
+6. I-click ang **Continue**. Kung naka-log in ka at nakapagpatala ka na para sa event na ito, sasabihin ng "You're already registered for this event." sa halip; tingnan ang [Aking mga Pagpaparehistro](./my-registrations.md) para makita o mabago ang iyong pagpaparehistro.
 
 :::info
 Kung may limitasyon sa kapasidad ang event, ipinapakita ng progress bar kung ilan pang puwesto ang natitira. Kung puno na ang event at naka-enable ng iyong simbahan ang waitlist, maaari ka pa ring kumpletuhin ang pagpapatala para sumali sa waitlist -- tingnan ang [Pagsali sa Waitlist](#joining-a-waitlist) sa ibaba.
@@ -43,8 +43,9 @@ Kung may limitasyon sa kapasidad ang event, ipinapakita ng progress bar kung ila
 
 ## Hakbang 2: Magdagdag ng Mga Miyembro ng Pamilya {#step-2-add-family-members}
 
-1. Kung naka-log in ka, nakalista sa hakbang na **Additional Members** ang iyong sambahayan sa ilalim ng **Your Household**, na may check na ang iyong pangalan. Lagyan ng check ang bawat miyembro ng pamilya na darating. Kung may mga uri ng dadalo ang event, pumili ng uri para sa bawat isa.
-2. Para magdagdag ng taong wala sa iyong sambahayan, i-click ang **Add Member** at ilagay ang kanyang **First Name** at **Last Name** (hanggang 10 tao sa kabuuan).
+1. Kung naka-log in ka, nakalista sa hakbang na **Additional Members** ang iyong sambahayan (sa ilalim ng **Your Household** sa website), na may check na ang iyong pangalan. Lagyan ng check ang bawat miyembro ng pamilya na darating. Kung may mga uri ng dadalo ang event, pumili ng uri para sa bawat isa. Kapag may saklaw ng edad ang isang uri (halimbawa, Child para sa edad 0 hanggang 12) at akma rito ang petsa ng kapanganakan ng miyembro ng pamilya na nasa talaan, awtomatikong pipiliin ang uring iyon kapag inilagay mo ang kanyang pangalan; maaari mo pa rin itong baguhin.
+   - Ang miyembro ng pamilya na nasa ibang pagpaparehistro na para sa event na ito ay mamarkahang **Already registered** at hindi maaaring lagyan ng check, para walang taong ma-sign up nang dalawang beses.
+2. Para magdagdag ng taong wala sa iyong sambahayan, i-click ang **Add Member** at ilagay ang kanyang **First Name** at **Last Name** (hanggang 10 tao bukod sa iyong sarili).
 3. Kung may mga uri ng dadalo ang event, pumili ng uri para sa bawat taong idinagdag mo.
 4. I-click ang remove button sa tabi ng sinumang miyembro para alisin siya sa pagpaparehistro.
 5. I-click ang **Continue** (ang button ay magsasabing **Complete Registration** kapag walang opsyon o bayad ang event). Kung ikaw lang ang magpapatala, iwanang hindi naka-check ang iba at magpatuloy.
@@ -64,17 +65,20 @@ Ang ilang event ay nagtatanong sa mga nagpapatala ng ilang dagdag na tanong -- m
 1. Kung may nakakabit na mga tanong ang event, susunod na lilitaw ang hakbang na **Questions**.
 2. Sagutan ang mga tanong at magpatuloy.
 
-Kung walang nakakabit na tanong ang event, awtomatikong nilalaktawan ang hakbang na ito.
+Kung walang nakakabit na tanong ang event, awtomatikong nilalaktawan ang hakbang na ito. Kung inilagay ka ng staff ng simbahan, o nagpatala ka bago idinagdag ang mga tanong, maaari mong sagutin ang mga ito sa ibang pagkakataon mula sa [Aking mga Pagpaparehistro](./my-registrations.md#answering-questions-later).
 
 ## Hakbang 5: Magbayad (Mga Bayad na Event) {#step-5-pay-paid-events}
 
 Kung may gastos ang iyong pagpaparehistro, ipinapakita ng hakbang na **Payment** ang **Order Summary** na naglilista ng bawat dadalo, bawat selection, anumang discount, at ang **Total**.
 
-- **Discount code** -- Kung binigyan ka ng iyong simbahan ng code, ilagay ito at i-click ang **Apply**. Agad na makikita ang discount, at makakakita ka ng malinaw na mensahe kung nag-expire na ang code, hindi pa nagsisimula, o nangangailangan ng mas maraming dadalo.
-- **Mga naka-log in na miyembro** ay maaaring magbayad gamit ang naka-save na card o pumili ng **Use a new card**.
+- **Discount code** -- Kung binigyan ka ng iyong simbahan ng code, ilagay ito at i-click ang **Apply**. Agad na makikita ang discount ("Code SAVE10 applied", kasama ang **Remove** para alisin ito), at makakakita ka ng malinaw na mensahe kung hindi valid ang code, hindi na aktibo, o nagamit na sa pinakamataas na bilang ng beses. Sa ilalim ng kabuuan, may footnote na nagpapakita ng subtotal bago ang mga discount.
+- **Mga naka-log in na miyembro** ay maaaring magbayad gamit ang naka-save na card (ipinapakita bilang pangalan ng card at huling apat na digit nito) o pumili ng **Use a new card**.
 - **Mga bisita** ay direktang naglalagay ng detalye ng kanilang card at nilalagyan ng check ang **I'm not a robot** bago magbayad.
 
-I-click ang button na **Pay & Register**, na nagpapakita ng iyong kabuuan (halimbawa, **Pay $25.00 & Register**), para makumpleto ang pagbabayad at pagpapatala sa isang hakbang. Direktang napupunta ang detalye ng iyong card sa payment provider ng simbahan at hindi kailanman iniimbak ng B1.
+I-click ang button na **Pay & Register**, na nagpapakita ng halagang sisingilin (halimbawa, **Pay $25.00 & Register**), para makumpleto ang pagbabayad at pagpapatala sa isang hakbang. Direktang napupunta ang detalye ng iyong card sa payment provider ng simbahan at hindi kailanman iniimbak ng B1.
+
+- **Deposito** -- Ang ilang uri ng dadalo ay deposito lamang ang kailangan para i-reserve ang iyong puwesto. Kapag ganoon, ipinapakita ng order summary ang **Due today** (ang babayaran mo ngayon) at **Balance due later** (ang natitira pang babayaran mo). Ang mga opsyon at selection ay binabayaran nang buo ngayon. Bayaran ang natitira sa ibang pagkakataon mula sa [Aking mga Pagpaparehistro](./my-registrations.md#completing-a-payment), o magbayad sa simbahan nang personal.
+- **Bayad sa ibang pagkakataon** -- Kung pinapayagan ito ng simbahan, sinasabi rin ng hakbang ng bayad na "Or register now and pay by cash or check at the event." kasama ang button na **Register and Pay Later**. Ise-save ang iyong pagpaparehistro na may buong halaga bilang balanseng dapat bayaran, at walang sisingilin.
 
 Nilalaktawan ng mga libreng pagpaparehistro ang hakbang na ito at dumidiretso sa kumpirmasyon.
 
@@ -82,9 +86,9 @@ Kung hindi tumatanggap ng online na bayad ang iyong simbahan, sasabihin ng hakba
 
 ## Hakbang 6: Kumpirmahin {#step-6-confirm}
 
-Lilitaw ang mensahe ng kumpirmasyon kasama ang mga detalye ng event at listahan ng lahat ng ipinatala mo. Kung pinili mo ang **Register and Pay Later**, ang mensahe ay pamagat na **Registration Pending** sa halip, na may badge na **Pending**, "Your spot is held for" ang event, at ang balanseng dapat bayaran. Makakatanggap ka rin ng **confirmation email** sa email address na nakakabit sa iyong account (o sa email na ibinigay mo bilang bisita).
+Sa website, lumalabas ang **Registration Confirmed!** kasama ang event, petsa nito, ang iyong status, at ang listahan ng **Registered Members**. Makakatanggap ka rin ng **confirmation email** sa email address na nakakabit sa iyong account (o sa email na ibinigay mo bilang bisita). Maaaring magdagdag ang simbahan ng sarili nitong tala sa email na iyon, gaya ng direksyon o ang mga dapat dalhin.
 
-Kung pinili mo ang **Register and Pay Later**, ipinapakita ng member portal ang **Registration Pending** sa halip, na may badge na **Pending**, "Your spot is held for" ang event, at ang balanseng dapat bayaran (halimbawa, "Balance due $25.00 of $25.00").
+Sa member portal, inililista ng kumpirmasyon ang **Registered Members** at ang nabayaran mo ("Total: $25.00 / $25.00"), kasama ang button na **Done** na bumabalik sa Home. Kung pinili mo ang **Register and Pay Later**, ipinapakita ng member portal ang **Registration Pending** sa halip, na may badge na **Pending**, "Your spot is held for" ang event, at ang balanseng dapat bayaran (halimbawa, "Balance due $25.00 of $25.00"); sa website, ang linya ng status ay nagsasabi lamang na "pending" kasama ang "Total: $0.00 / $25.00".
 
 Kapag nakapagpatala ka na, ang link na **Register** ng event sa pahina ng iyong grupo ay papalitan ng iyong status (**Registered**, **Pending**, o **Waitlisted**), at lalabas ang event sa ilalim ng **Upcoming events** sa iyong Home screen na may tag na **Registration**.
 
@@ -94,10 +98,11 @@ Kung puno na ang event at naka-enable ng iyong simbahan ang waitlist, ipinapakit
 
 ## Pagbabago o Pagkansela ng Pagpaparehistro {#changing-or-canceling-a-registration}
 
-Kung naka-log in ka, maaari mong i-edit o kanselahin ang iyong pagpaparehistro mismo mula sa pahinang **Registrations** sa member portal -- tingnan ang [Aking mga Pagpaparehistro](./my-registrations.md). Ang mga bisita ay dapat makipag-ugnayan sa opisina ng simbahan, at maaaring gawin ng staff ang pagbabago mula sa pahina ng mga pagpaparehistro sa B1 Admin.
+Kung naka-log in ka, maaari mong i-edit o kanselahin ang iyong pagpaparehistro mismo mula sa pahinang **Registrations** sa member portal -- tingnan ang [Aking mga Pagpaparehistro](./my-registrations.md). Hindi pinapayagan ng ilang event ang pagkansela online; para sa mga ito, makipag-ugnayan sa opisina ng simbahan. Ang mga bisita ay dapat makipag-ugnayan sa opisina ng simbahan, at maaaring gawin ng staff ang pagbabago mula sa pahina ng mga pagpaparehistro sa B1 Admin.
 
 ## Mga Kaugnay na Artikulo {#related-articles}
 
 - [Pangkalahatang-tanaw ng Mga Event](./index.md) -- Mag-browse ng mga paparating na event na may pagpaparehistro
-- [Aking mga Pagpaparehistro](./my-registrations.md) -- Tingnan, i-edit, bayaran ang mga balanse, at kanselahin ang iyong mga pagpaparehistro
+- [Aking mga Pagpaparehistro](./my-registrations.md) -- Tingnan, i-edit, bayaran ang mga balanse, sagutan ang mga tanong, at kanselahin ang iyong mga pagpaparehistro
+- [Mga Bayad na Registration (B1 Admin)](../../b1-admin/calendars/paid-registrations.md) -- Paano nagtatakda ng presyo, deposito, at pay later ang mga simbahan
 - [Pagbibigay ng Donasyon](../giving/making-donations.md) -- Magbigay ng donasyon kasabay ng pakikilahok sa event

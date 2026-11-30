@@ -22,7 +22,7 @@ Mula sa seksyong Profile, puwede mong:
 - **Magpalit ng theme** -- Lumipat sa pagitan ng light at dark mode mula sa user menu (i-click ang iyong profile picture sa kanang itaas).
 - **Pamahalaan ang mga nakakonektang device** -- Tingnan, ipares, palitan ang pangalan, at alisin ang mga ChurchAppsPlayer at FreePlay screen na nakakabit sa iyong account.
 - **Tingnan ang mga naka-link na account** -- Makita at pamahalaan ang anumang external na serbisyong nakakonekta sa iyong ChurchApps account.
-- **Aprubahan ang mga kahilingan sa pagbabago ng profile** -- Suriin at i-apply ang mga update na isinumite ng mga miyembro.
+- **Aprubahan ang mga kahilingan sa pagbabago ng profile** -- Suriin at i-apply ang mga update na isinumite ng mga miyembro, kasama ang mga pagbabagong ipinadala ng mga magulang para sa kanilang mga anak.
 - **Suriin ang mga kahilingan sa pagbura ng account** -- Aprubahan o tanggihan ang mga kahilingan ng miyembro na burahin ang kanilang account.
 
 ## Mga Sub-Seksyon ng Profile {#profile-sub-sections}

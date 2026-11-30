@@ -1,6 +1,6 @@
 ---
 title: "Tableau de bord"
-description: "Découvrez ce qu'affiche le tableau de bord de B1 Admin : l'ordre du service de la semaine, les personnes qui servent et qui sont enregistrées, les éléments qui demandent votre attention, ainsi que vos tâches et groupes."
+description: "Découvrez ce qu'affiche le tableau de bord de B1 Admin : l'ordre du service de la semaine, les personnes qui servent et qui sont enregistrées, les approbations et lots de dons ouverts qui demandent votre attention, ainsi que vos tâches et groupes."
 ---
 
 # Tableau de bord
@@ -44,7 +44,7 @@ S'il n'y a aucun plan cette semaine, la carte indique **Aucun service prévu cet
 | **dans la salle** | Le nombre de personnes enregistrées ou marquées présentes. Le dimanche, il s'agit du nombre du jour, avec un repère **En direct** ; en semaine, il affiche le nombre du **dimanche dernier**. Si personne n'a été enregistré par son nom, il utilise les [nombres de participants](./attendance/headcount-entry.md) de ce jour. |
 | **Service du dimanche** / **Service de cette heure** | Toutes les personnes prévues au plan avec leur poste, reliées à leur fiche personne. Les affectations refusées sont exclues. |
 | **Première visite** / **Première visite dimanche dernier** | Les visiteurs qui viennent pour la première fois (personnes ayant le statut de membre *Visiteur* ou *Invité*, ou enregistrées comme invitées), regroupées par foyer. |
-| **Salles** | Les enregistrements par classe ou par salle pour cette semaine, avec une barre de capacité lorsque le groupe a une **Capacité** définie. |
+| **Salles** | Les enregistrements par classe ou par salle pour cette semaine, avec une barre de capacité lorsque le groupe a une **Capacité** définie. Pour voir aujourd'hui les noms dans une salle et qui a été récupéré, utilisez **Aujourd'hui** sur la [page Présences](./attendance/index.md#seeing-who-is-in-a-room-today). |
 
 Avant que ces données n'existent, la carte affiche une courte indication avec des liens vers **Personnes**, **Présences** et **Plans** (uniquement ceux que vous pouvez ouvrir).
 
@@ -58,6 +58,7 @@ Lorsque quelque chose attend votre intervention, une carte **Demande votre atten
 
 - **approbations de calendrier en attente** -- événements et réservations de salles ou de ressources qui nécessitent une approbation. Ouvre [Approbations](./calendars/approvals.md). Affiché aux personnes qui peuvent modifier le contenu.
 - **demandes d'adhésion à un groupe en attente** -- personnes qui demandent à rejoindre un groupe. Ouvre la liste des [demandes en attente](./groups/group-join-requests.md). Affiché aux personnes qui peuvent modifier les membres des groupes.
+- **lots de dons ouverts** -- [lots de dons](./donations/batches.md) datés des 30 derniers jours qui n'ont pas encore été clôturés, afin qu'une équipe de comptage voie ce qui reste à terminer. Ouvre **Dons > Lots**. Le lot toujours ouvert dans lequel arrivent les dons en ligne n'est pas compté, et les lots ouverts plus anciens sont exclus. Affiché aux personnes qui ont **Voir les récapitulatifs de dons** ou **Saisir des dons**.
 
 La carte est masquée lorsqu'il n'y a rien à faire.
 

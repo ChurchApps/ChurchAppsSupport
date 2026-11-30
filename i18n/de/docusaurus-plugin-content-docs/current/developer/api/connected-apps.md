@@ -107,7 +107,7 @@ Verwenden Sie diesen Ablauf, wenn das Gerät keinen Browser hat. Definiert in RF
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 
@@ -143,7 +143,7 @@ Refresh-Token werden rotiert, das alte wird jedoch nicht sofort verworfen. Erhä
 
 Ein Zugriffstoken ist ein von B1 ausgestelltes JWT, das identisch ist mit dem, das ein Benutzer bei `POST /membership/users/login` erhält – dieselbe modulare Berechtigungsangabe, dasselbe `checkAccess`-Verhalten in jedem Controller –, **mit einer Ausnahme**: Das Berechtigungsfeld wurde bei der Ausstellung durch die gewährten Bereiche gefiltert. Ein eingeschränktes Zugriffstoken kann nichts tun, was ein ähnlich eingeschränkter API-Schlüssel nicht könnte, und es gibt keinen separaten „OAuth-Pfad“ in einem Controller; `actionWrapper` weiß nicht, ob der Inhaber eine Person, ein API-Schlüssel oder ein OAuth-Client ist.
 
-## Verbundene Apps (für Benutzer)
+## Verbundene Apps (für Benutzer) {#connected-apps-user-facing}
 
 Aus Sicht eines Gemeindeadministrators ist „Verbundene Apps“ die Liste der Apps, denen Zugriff auf seine Gemeinde gewährt wurde. Jede Zeile ist ein aktives Paar `(OAuthClient, OAuthToken)`.
 

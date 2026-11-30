@@ -28,7 +28,7 @@ B1 Admin सीधे [Lessons.church](https://lessons.church) से जुड�
 पूरा सेटअप शुरू से अंत तक देखना चाहते हैं? हमारी **<a href="/guides/freeplay-b1admin" target="_blank">चरण-दर-चरण मार्गदर्शिका</a>** प्रदाताओं को जोड़ने, पाठ शेड्यूल करने, और FreePlay को अपने कक्षा TV से जोड़ने को कवर करती है -- छोटे वीडियो और लिखित चरणों के साथ, जिन्हें आप आगे बढ़ते हुए चिह्नित कर सकते हैं।
 :::
 
-## चरण 1 — अपना Lessons.church खाता जोड़ें {#step-1--link-your-lessonschurch-account}
+## चरण 1 — अपना Lessons.church खाता जोड़ें {#link-your-lessonschurch-account}
 
 यह हर मंत्रालय के लिए एक बार का सेटअप है। पाठ ब्राउज़ और शेड्यूल करने से पहले आपको अपना Lessons.church खाता जोड़ना होगा।
 
@@ -45,7 +45,31 @@ B1 Admin सीधे [Lessons.church](https://lessons.church) से जुड�
 Content Providers अनुभाग हर मंत्रालय के लिए अलग है। यदि आप कई मंत्रालय चलाते हैं (जैसे, Children's और Youth), तो आपको हर एक के लिए अलग से Lessons.church जोड़ना होगा।
 :::
 
-Lessons.church ही एकमात्र विकल्प नहीं है। वही **Link New Provider** सूची अन्य पाठ्यक्रम और फ़ाइल स्रोत भी देती है, जिनमें SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive, और OneDrive शामिल हैं। इनमें से किसी को भी उसी तरह जोड़ें, और वे पाठ चुनते समय स्विच करने योग्य प्रदाताओं के रूप में दिखेंगे।
+Lessons.church ही एकमात्र विकल्प नहीं है। वही **Link New Provider** सूची अन्य पाठ्यक्रम और फ़ाइल स्रोत भी देती है, जिनमें SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive, और OneDrive शामिल हैं। इनमें से किसी को भी उसी तरह जोड़ें, और वे पाठ चुनते समय स्विच करने योग्य प्रदाताओं के रूप में दिखेंगे। जिन प्रदाताओं को लॉगिन चाहिए, वे दो प्रवाहों में से एक का उपयोग करते हैं: एक डिवाइस कोड जिसे आप प्रदाता की साइट पर दर्ज करते हैं (जैसे ऊपर Lessons.church), या एक साइन-इन popup विंडो (यदि संवाद कहे *"Failed to open popup. Please allow popups for this site."* तो B1 Admin के लिए popups की अनुमति दें)। जिस प्रदाता को खाते की आवश्यकता नहीं, वह चुनते ही जुड़ जाता है।
+
+### जुड़े हुए प्रदाताओं को प्रबंधित करना
+
+हर जुड़ा हुआ प्रदाता **Content Providers** कार्ड में उसके लोगो, शब्द **Linked**, और जिन खातों की समय-सीमा है उनके लिए **Expires:** तिथि के साथ सूचीबद्ध होता है। जब किसी लॉगिन की अवधि समाप्त हो जाती है, तो वह पंक्ति इसके बजाय **Token expired - please re-link** पढ़ती है, और उस प्रदाता के पाठ तब तक लोड होना बंद हो जाते हैं जब तक आप उसे ठीक नहीं करते।
+
+- बिना अनलिंक किए प्रदाता में फिर से साइन इन करने के लिए **Refresh** आइकन पर क्लिक करें। जब आप **Token expired** देखें, या जब प्रदाता की सामग्री दिखना बंद हो जाए, तब इसका उपयोग करें।
+- इस मंत्रालय से प्रदाता को हटाने के लिए **Unlink** पर क्लिक करें। जिन योजनाओं में उसके पाठ पहले से हैं, उनका सेवा क्रम बना रहता है, लेकिन नए पाठ तब तक ब्राउज़ नहीं हो सकते जब तक उसे फिर से न जोड़ा जाए।
+- **Link New Provider** केवल उन प्रदाताओं को दिखाता है जो अभी तक जुड़े नहीं हैं।
+
+### कस्टम प्रदाता जोड़ना {#adding-a-custom-provider}
+
+यदि आपका चर्च अपनी मीडिया लाइब्रेरी एक प्रदाता config फ़ाइल (`https://` पते पर होस्ट की गई `.json` फ़ाइल) के रूप में प्रकाशित करता है, तो आप उसे आपके चर्च की हर मंत्रालय की **Link New Provider** सूची में जोड़ सकते हैं। इसके लिए आपको **Edit Church Settings** अनुमति चाहिए।
+
+1. Settings के Content Providers अनुभाग को खोलें। या तो **Link New Provider** विंडो के नीचे **Custom Providers** पर क्लिक करें, या [Jump menu](../introduction.md#getting-around-with-the-jump-menu) से **Settings > Settings** चुनें और बाईं सूची में **Content Providers** पर क्लिक करें।
+2. **Add Provider** पर क्लिक करें।
+3. फ़ाइल का पता **Config URL** में दर्ज करें और **Add Provider** पर क्लिक करें। B1 Admin पहले फ़ाइल लोड करके उसकी जाँच करता है। ऐसा पता जो `https://` से शुरू नहीं होता, या ऐसी फ़ाइल जो वैध प्रदाता config नहीं है, कारण बताने वाले संदेश के साथ अस्वीकार की जाती है।
+
+प्रदाता तब हर मंत्रालय की **Link New Provider** सूची में दिखता है, और जुड़ने के बाद उसके **Content Providers** कार्ड में **Custom** टैग के साथ। उसे किसी भी अन्य प्रदाता की तरह जोड़ें।
+
+Settings के Content Providers अनुभाग में, हर कस्टम प्रदाता उसके नाम और पते के साथ सूचीबद्ध होता है। **Could not reach URL** टैग का अर्थ है कि B1 Admin ने पिछली बार कोशिश करने पर फ़ाइल लोड नहीं की। फ़ाइल बदलने के बाद B1 Admin नया संस्करण लेने के लिए **Refresh config** पर क्लिक करें, या अपने चर्च से प्रदाता हटाने के लिए **Delete** पर क्लिक करें।
+
+:::info
+प्रदाता फ़ाइल का फ़ॉर्मेट [कस्टम प्रदाता गाइड](https://github.com/ChurchApps/Packages/blob/main/content-providers/CUSTOM_PROVIDERS.md) में वर्णित है (जोड़ने के फ़ॉर्म में **Learn how to create one** लिंक)। वही फ़ाइल FreePlay TV में भी जोड़ी जा सकती है; देखें FreePlay डॉक्स में [Adding a Custom Provider](../../freeplay/content-providers/connecting-providers.md#adding-a-custom-provider)।
+:::
 
 ## चरण 2 — एक पाठ शेड्यूल करें {#step-2--schedule-a-lesson}
 
@@ -170,3 +194,5 @@ B1 Admin में पाठ शेड्यूल करना **[FreePlay](/do
 - [Customizing Lessons](/docs/lessons-church/customization/customizing-lessons)
 - [FreePlay — कक्षा TV पर पाठ चलाना](/docs/freeplay/content-providers/playing-content)
 - [Lessons.church शेड्यूलिंग मार्गदर्शिका](/docs/lessons-church/classrooms/scheduling-lessons)
+- [B1 App से पढ़ाना](/docs/lessons-church/presenting/b1-teacher-view)
+- [कक्षा के पेज, फ़ीड, और B1 समूह](/docs/lessons-church/classrooms/sharing-and-feeds)

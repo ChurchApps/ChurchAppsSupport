@@ -24,7 +24,7 @@ description: "Zapier के साथ Donorbox को B1 Admin से जोड�
 
 | दिशा | Donorbox trigger | B1 action |
 |---|---|---|
-| Donorbox → B1 | नई या अपडेट की गई Donation (तत्काल) | Find Person → Add Donation |
+| Donorbox → B1 | नई या अपडेट की गई Donation (तत्काल) | Find or Create Person → Add Donation |
 | Donorbox → B1 | नया या अपडेट किया गया Donor | Create Person |
 | Donorbox → B1 | नया या अपडेट किया गया Plan (आवर्ती) | Find Person → Add Donation (note के रूप में Plan id का उपयोग करें) |
 
@@ -45,7 +45,7 @@ B1Admin में: **Settings → Developer → API Keys → New API Key**। Sc
 ### 2. "donation रिकॉर्ड करें" Zap बनाएँ {#2-build-the-record-a-donation-zap}
 
 1. **Trigger** — Donorbox: New Donation। Donorbox की API key से जोड़ें (Donorbox में: *Account → Profile → API Settings*)।
-2. **Action** — B1.church: Find Person। trigger से donor का email *Email* फ़ील्ड में map करें।
+2. **Action** — B1.church: Find or Create Person। trigger से donor का email *Email* फ़ील्ड में map करें, और नए donor के लिए उसका first name, last name और email भी map करें।
 3. **Action** — B1.church: Add Donation। map करें:
    - Person → चरण 2 की id
    - Amount → trigger की donation राशि
@@ -56,7 +56,7 @@ B1Admin में: **Settings → Developer → API Keys → New API Key**। Sc
 
 Zap चालू करें। Donorbox के ज़रिए अगला लाइव donation अपने-आप **B1Admin → Donations** में आ जाएगा।
 
-जब किसी का वह email नहीं होता तो B1 का *Find Person* "No person found" त्रुटि के साथ Zap रोक देता है, इसलिए Filter चरण उस पर शाखा नहीं बना सकता। पहली बार देने वालों को सँभालने के लिए, Find Person चरण के लिए Zapier की error handling चालू करें और उसके error path में B1.church: Create Person (first/last/email map करके) और फिर नए व्यक्ति की id के साथ Add Donation चलाएँ। या ऊपर की तालिका से *New Donor* → *Create Person* Zap चलाएँ ताकि उपहार आने से पहले donors B1 में मौजूद हों।
+*Find or Create Person* पूरे email पते से मिलान करता है और जब किसी के पास वह नहीं होता तो उसे B1 में जोड़ देता है, इसलिए पहली बार देने वालों के लिए अलग चरण की ज़रूरत नहीं है। यदि आप अनजान donors की हाथ से समीक्षा करना चाहते हैं, तो इसके बजाय *Find Person* action उपयोग करें: जब उस email वाला कोई नहीं मिलता तो वह "No person found" त्रुटि के साथ Zap रोक देता है।
 
 ## सामान्य रेसिपी {#common-recipes}
 
@@ -81,7 +81,7 @@ Donorbox का *New or Updated Donation* संपादन पर भी फ�
 
 ## समस्या निवारण {#troubleshooting}
 
-- **"No person found" त्रुटियाँ** — donor अभी B1 में नहीं है (या किसी अलग email से दिया)। ऊपर बताया गया error path जोड़ें, और जाँचें कि API key में `people:write` है ताकि *Create Person* चल सके।
+- **"No person found" त्रुटियाँ** — Zap *Find Person* action उपयोग करता है और donor अभी B1 में नहीं है (या किसी अलग email से दिया)। चरण को *Find or Create Person* पर बदलें, और जाँचें कि API key में `people:write` है ताकि व्यक्ति बनाया जा सके।
 - **Donation राशि 100× बड़ी या छोटी दिखती है** — Donorbox कुछ payload रूपों में cents और कुछ में dollars भेजता है। ज़रूरत हो तो *Formatter by Zapier — Numbers* चरण से 100 से भाग दें।
 - **एक ही उपहार से डुप्लिकेट donations** — Donorbox *New Donation* और *Updated Donation* दोनों फ़ायर करता है। या तो `event_type = "donation.succeeded"` पर filter करें या गैर-overlapping filters वाले दो Zaps बनाएँ।
 

@@ -44,7 +44,7 @@ Leseren fyller innholdsområdet på siden, slik at du har god plass til å lese 
 I medlemsportalen (`/mobile/bible`) husker leseren hvilken bok, hvilket kapittel og hvilken oversettelse du valgte på den enheten, slik at leseren åpnes der du slapp. Leseren på nettstedet starter alltid på 1. Mosebok 1.
 :::
 
-Hvis leseren ikke kan laste, sier siden fra om det og tilbyr en knapp for å lese på Bible.com i stedet (medlemsportalen tilbyr også Biblia.com).
+Hvis leseren ikke kan laste, sier siden fra om det og tilbyr en knapp for å lese på Bible.com i stedet. Medlemsportalen sier «The in-app reader failed to load. You can still open the Bible in your browser.» med knappene **Open Bible.com** og **Open Biblia.com**, følger appens lyse eller mørke tema, og starter en nylig valgt bok på kapittel 1.
 
 :::tip
 Du kan lagre Bibel-siden som bokmerke i nettleseren for raskt å komme tilbake til den for den daglige lesningen din. Kombiner den gjerne med [Dagens vers](./verse-of-the-day.md) for daglig inspirasjon fra Skriften.

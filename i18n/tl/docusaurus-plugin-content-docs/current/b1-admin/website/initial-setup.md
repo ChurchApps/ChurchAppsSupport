@@ -4,7 +4,7 @@ sidebar_label: "Initial Setup"
 description: "I-set up ang website ng iyong simbahan sa B1 Admin: ituro ang subdomain o custom domain, gumawa ng home page, pumili ng brand color at logo, at bumuo ng navigation."
 ---
 
-# Initial Setup
+# Initial Setup {#initial-setup}
 
 <div class="article-intro">
 
@@ -48,6 +48,10 @@ Kung hindi mo makita ang opsyong Settings, hilingin sa taong nag-set up ng accou
 
 :::info
 Para sa detalyadong tagubilin sa paggawa ng mga pahina at navigation, tingnan ang [Managing Pages](./managing-pages.md). Para sa buong gabay sa visual editor, tingnan ang [Using the Page Editor](./page-editor.md).
+:::
+
+:::tip
+Ayaw mong magsimula sa blangkong pahina? I-click ang **Start From a Template** sa Pages screen para gumawa ng home page, about page, at visit page na may navigation nang sabay-sabay, o piliin ang uri ng pahinang **AI** sa **Add Page** para ipa-draft ang pahina mula sa maikling paglalarawan. Tingnan ang [Site Templates and AI Pages](./site-templates.md).
 :::
 
 ## Pag-configure ng Itsura ng Site {#configuring-site-appearance}

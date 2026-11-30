@@ -74,7 +74,7 @@ B1 utilise ce fuseau horaire pour les heures à l'échelle de l'église, comme l
 Le paramètre **Région** détermine la façon dont les dates et les heures sont écrites dans B1. Par défaut, les dates utilisent le format américain (par exemple, « Sep 28, 2026 » et « 9/28/2026 »). Les églises situées hors des États-Unis peuvent passer à leur propre format -- par exemple, en choisissant English (United Kingdom), les dates s'affichent sous la forme « 28 Sept 2026 » et « 28/09/2026 ».
 
 1. Sur la page Paramètres, cliquez sur **Région** dans la liste de gauche, puis cliquez sur **Modifier** dans la section **Région**.
-2. Choisissez votre région dans la liste déroulante **Région**. Chaque option affiche un exemple de date afin que vous voyiez exactement comment les dates apparaîtront.
+2. Choisissez votre région dans la liste déroulante **Région**. Chaque option affiche un exemple de date afin que vous voyiez exactement comment les dates apparaîtront. Les choix sont anglais (États-Unis, Royaume-Uni, Australie, Canada), allemand (Allemagne), français (France), espagnol (Espagne, Mexique), portugais (Brésil), néerlandais (Pays-Bas) et hongrois (Hongrie).
 3. Cliquez sur **Enregistrer**.
 
 La section Région affiche alors la région choisie, un exemple du **format de date** et votre format de **numéros de téléphone**.
@@ -109,7 +109,7 @@ Connectez un fournisseur de messages texte pour envoyer des SMS à une personne 
    - **Clearstream** -- saisissez une **clé d'API**. Créez-la dans les paramètres de votre compte Clearstream, sous Clés d'API.
    - **Text In Church** -- saisissez une **clé d'API**. Demandez d'abord l'accès développeur à l'API auprès du support de Text In Church, puis créez une clé dans la section Paramètres du compte > API développeur.
    - **Nalo Solutions** (Ghana) -- saisissez la clé d'authentification de votre compte Nalo Solutions comme **clé d'API**, ainsi qu'un **identifiant d'expéditeur** (jusqu'à 11 caractères) que Nalo a approuvé pour vous.
-   - **Twilio** -- utilisez le propre compte Twilio de votre église ; Twilio vous facture directement. Copiez le **SID du compte** et le **jeton d'authentification** depuis la [console Twilio](https://console.twilio.com), puis saisissez un **numéro d'expédition** -- un numéro de téléphone Twilio enregistré pour A2P 10DLC, au format `+15551234567`. Après l'enregistrement, collez l'URL du webhook entrant (voir ci-dessous) dans le webhook **Un message arrive** du numéro dans Twilio afin que les réponses STOP soient aussi consignées dans B1.
+   - **Twilio** -- utilisez le propre compte Twilio de votre église ; Twilio vous facture directement. Copiez le **SID du compte** et le **jeton d'authentification** depuis la [console Twilio](https://console.twilio.com), puis saisissez un **numéro d'expédition** -- un numéro de téléphone Twilio enregistré pour A2P 10DLC, au format `+15551234567` (un identifiant de service de messagerie Twilio fonctionne aussi ici). Après l'enregistrement, collez l'URL du webhook entrant (voir ci-dessous) dans le webhook **Un message arrive** du numéro dans Twilio afin que les réponses STOP soient aussi consignées dans B1.
 3. Cliquez sur **Enregistrer**.
 
 Pour cesser d'envoyer des messages texte, réglez **Fournisseur** sur **Aucun** et enregistrez. Cela supprime le fournisseur enregistré.
@@ -159,7 +159,7 @@ Cela ne concerne que les nouveaux téléversements dans les Fichiers de votre si
 
 ## Dons {#giving}
 
-La section **Dons** connecte votre fournisseur de paiement et définit la devise de votre église pour les dons en ligne et les inscriptions payantes. Voir [Configuration des dons en ligne](../donations/online-giving-setup.md). Elle n'apparaît que pour les personnes pouvant modifier les paramètres des dons.
+La section **Dons** connecte votre fournisseur de paiement et définit la devise de votre église pour les dons en ligne et les inscriptions payantes. Voir [Configuration des dons en ligne](../donations/online-giving-setup.md) pour la démarche, et la [Référence des paramètres de dons](../donations/giving-settings.md) pour chaque fournisseur, chaque frais et chaque champ de relevé. Elle n'apparaît que pour les personnes pouvant modifier les paramètres des dons.
 
 ## Pointage {#check-in}
 

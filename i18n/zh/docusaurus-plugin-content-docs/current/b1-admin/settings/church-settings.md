@@ -74,7 +74,7 @@ B1 将此时区用于全教会范围的时间，例如活动提醒以及你的 [
 **Region**（地区）设置用于控制 B1 中日期和时间的书写方式。默认情况下，日期采用美国格式（例如 "Sep 28, 2026" 和 "9/28/2026"）。美国以外的教会可以切换为本国格式 -- 例如，选择 English (United Kingdom)（英语（英国））后，日期将显示为 "28 Sept 2026" 和 "28/09/2026"。
 
 1. 在设置页面上，点击左侧列表中的 **Region**，然后点击 **Region** 部分中的 **Edit**。
-2. 从 **Region** 下拉菜单中选择你所在的地区。每个选项都会显示一个示例日期，方便你准确了解日期的显示效果。
+2. 从 **Region** 下拉菜单中选择你所在的地区。每个选项都会显示一个示例日期，方便你准确了解日期的显示效果。可选项包括 English（美国、英国、澳大利亚、加拿大）、German（德国）、French（法国）、Spanish（西班牙、墨西哥）、Portuguese（巴西）、Dutch（荷兰）以及 Hungarian（匈牙利）。
 3. 点击 **Save**。
 
 此后，Region 部分会显示你所选的地区、**Date format**（日期格式）示例，以及你的 **Phone numbers**（电话号码）格式。
@@ -109,7 +109,7 @@ B1 将此时区用于全教会范围的时间，例如活动提醒以及你的 [
    - **Clearstream** -- 输入 **API Key**（API 密钥）。请在你的 Clearstream 账户设置中的 API Keys 下创建密钥。
    - **Text In Church** -- 输入 **API Key**。请先向 Text In Church 支持团队申请开发者 API 访问权限，然后在你的账户设置 > Developer API 部分创建密钥。
    - **Nalo Solutions**（加纳）-- 将你的 Nalo Solutions 账户中的授权密钥作为 **API Key** 输入，并输入 Nalo 为你批准的 **Sender ID**（发送者 ID）（最多 11 个字符）。
-   - **Twilio** -- 使用你教会自己的 Twilio 账户；Twilio 会直接向你收费。从 [Twilio Console](https://console.twilio.com) 复制 **Account SID** 和 **Auth Token**，并输入 **From Number**（发送号码）-- 一个已注册 A2P 10DLC 的 Twilio 电话号码，格式如 `+15551234567`。保存后，请将下方的入站 Webhook 网址粘贴到 Twilio 中该号码的 **A message comes in**（收到消息时）Webhook 中，以便 B1 也能记录 STOP 回复。
+   - **Twilio** -- 使用你教会自己的 Twilio 账户；Twilio 会直接向你收费。从 [Twilio Console](https://console.twilio.com) 复制 **Account SID** 和 **Auth Token**，并输入 **From Number**（发送号码）-- 一个已注册 A2P 10DLC 的 Twilio 电话号码，格式如 `+15551234567`（也可以在此填写 Twilio Messaging Service SID）。保存后，请将下方的入站 Webhook 网址粘贴到 Twilio 中该号码的 **A message comes in**（收到消息时）Webhook 中，以便 B1 也能记录 STOP 回复。
 3. 点击 **Save**。
 
 若要停止发送短信，请将 **Provider** 设为 **None**（无）并保存。这会移除已保存的服务商。
@@ -159,7 +159,7 @@ B1 将此时区用于全教会范围的时间，例如活动提醒以及你的 [
 
 ## 奉献 {#giving}
 
-**Giving**（奉献）部分用于连接你的支付服务商，并设置教会在线奉献和付费报名所使用的货币。参见[在线奉献设置](../donations/online-giving-setup.md)。此部分仅对有权编辑奉献设置的人员显示。
+**Giving**（奉献）部分用于连接你的支付服务商，并设置教会在线奉献和付费报名所使用的货币。参见[在线奉献设置](../donations/online-giving-setup.md)了解操作步骤，并参见[奉献设置参考](../donations/giving-settings.md)了解每个服务商、手续费和收据字段。此部分仅对有权编辑奉献设置的人员显示。
 
 ## 签到 {#check-in}
 

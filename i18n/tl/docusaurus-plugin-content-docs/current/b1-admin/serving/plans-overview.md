@@ -28,6 +28,10 @@ Binibigyan ka ng Plans Overview ng buong tanaw sa lahat ng assignment ng iyong v
 
 Ang overview ay sumasaklaw sa plan type kung saan mo ito binuksan. I-click ang pangalan ng plan type sa itaas ng overview para bumalik sa listahan ng mga plan nito.
 
+:::info
+Sinumang makapagbubukas ng plan type ay makakabasa ng grid, pero ang mga tool sa pag-edit ng overview -- pag-click sa cell para mag-assign, **Auto-schedule**, **Email Volunteers**, at **Text Volunteers** -- ay nangangailangan ng permiso na **Plans Edit** (tingnan ang [Roles & Permissions](../settings/roles-permissions.md)). Ang mga miyembro ng ministry na namamahala ng mga plan nang walang permisong iyon ay makakakita ng overview bilang read-only at mag-a-assign mula sa sariling serving team page ng plan. Gumagana ang **Export CSV** para sa lahat ng makakakita ng grid.
+:::
+
 ## Pagbasa sa Overview Grid {#reading-the-overview-grid}
 
 Ipinapakita ng overview ang isang grid kung saan:
@@ -37,6 +41,14 @@ Ipinapakita ng overview ang isang grid kung saan:
 - **Mga cell** ang nagpapakita ng pangalan ng volunteer na naitalaga sa posisyong iyon sa petsang iyon
 
 Ang mga cell na may **pulang** highlight ay hindi pa napupunan -- wala pang naitatalagang volunteer. Dahil dito, madaling makita ang mga puwang sa staffing sa isang tingin nang hindi binubuksan ang bawat plan.
+
+Ipinapakita rin ng mga pangalan kung paano sumagot ang bawat volunteer, na ipinaliwanag sa legend sa itaas ng grid:
+
+- Ang icon na hourglass sa tabi ng pangalan ay nangangahulugang **Pending**: hindi pa sumasagot ang volunteer.
+- Ang pulang icon at naka-strikethrough na pangalan ay nangangahulugang **Declined**: tumanggi ang volunteer, at muling ituturing na bakante ang puwesto, kaya mamarkahang hindi napunan ang cell kung walang ibang sasaklaw dito.
+- Ang pulang icon ng calendar sa tabi ng pangalan ay nangangahulugang na-block out ng volunteer ang petsang iyon. I-hover ito para makita ang mga petsang na-block out.
+
+Walang marka ang mga pangalan ng tumanggap. Kapag na-click mo ang isang cell, ipinapakita ng panel ang parehong status bilang badge na **Pending** o **Declined** (at badge na **Unavailable** para sa mga volunteer na na-block out) sa tabi ng bawat pangalan.
 
 :::tip
 Ipinapakita ang mga pangalan ng volunteer sa pinaikling format (unang pangalan at inisyal ng apelyido, hal., "John D.") para manatiling compact ang grid kapag maraming posisyon.
@@ -92,7 +104,7 @@ Maaari mong baguhin ang ipinapakita ng overview gamit ang mga kontrol sa itaas n
 
 ## Pag-export sa CSV {#exporting-to-csv}
 
-I-click ang **Export CSV** para i-download ang kasalukuyang grid bilang spreadsheet. Kasama sa export ang lahat ng posisyon at assignment ng volunteer para sa na-filter na saklaw ng petsa, kaya madali itong maibabahagi sa mga ministry leader o mai-print para sa mga planning meeting.
+I-click ang **Export CSV** para i-download ang kasalukuyang grid bilang spreadsheet. Kasama sa export ang lahat ng posisyon at assignment ng volunteer para sa na-filter na saklaw ng petsa, kaya madali itong maibabahagi sa mga ministry leader o mai-print para sa mga planning meeting. Kasama rin sa export na minamarkahan ang mga volunteer na pending at declined, na may **(Pending)** o **(Declined)** pagkatapos ng kanilang pangalan.
 
 :::info
 Sinasalamin ng CSV export ang anumang filter na kasalukuyang nakalapat -- tanging ang mga petsa at plan type na nakikita sa grid ang kasama sa download.

@@ -32,7 +32,9 @@ La chat di gruppo può avere due flussi, a seconda di quali la tua chiesa ha att
 - **Chat** -- Discussioni, in cui ogni membro del gruppo può pubblicare messaggi e rispondere agli altri.
 - **Annunci** -- Messaggi pubblicati dai leader del gruppo che è importante che tutti i membri vedano. I membri normali possono leggere gli annunci e reagire, ma solo i leader possono pubblicarli; al posto della casella di testo, i membri normali vedono la scritta "Solo i leader del gruppo possono pubblicare annunci."
 
-Quando entrambi i flussi sono attivi, una barra **Annuncio** in cima alla chat mostra l'ultimo annuncio. Tocca **Tutti gli annunci** per aprire il flusso degli annunci e **Torna alla chat** per tornare alle discussioni. (I membri vedono la barra solo quando il gruppo ha almeno un annuncio.)
+Quando entrambi i flussi sono attivi, una barra **Annuncio** in cima alla chat mostra l'ultimo annuncio. Tocca **Tutti gli annunci** per aprire il flusso degli annunci e **Torna alla chat** per tornare alle discussioni. (I membri vedono la barra solo quando il gruppo ha almeno un annuncio; i leader la vedono subito, con la scritta "Nessun annuncio ancora".) La casella del messaggio cambia con il flusso -- **Invia un messaggio…** nella Chat, **Pubblica un annuncio…** negli Annunci.
+
+Un'icona a campanella nell'intestazione della chat silenzia o riattiva le notifiche della chat di questo gruppo ("Notifiche attive — clicca per silenziare" / "Notifiche silenziate — clicca per attivarle"). Fa la stessa cosa dell'interruttore **Silenzia questo gruppo** nella pagina del gruppo.
 
 Se la tua chiesa ha attivato solo uno dei due flussi per questo gruppo, la chat si apre direttamente su quel flusso. Se entrambi sono disattivati, il gruppo non ha una chat e non compare la sezione **Messaggi**.
 
@@ -43,7 +45,9 @@ Se la tua chiesa ha attivato solo uno dei due flussi per questo gruppo, la chat 
 3. Scrivi il tuo messaggio nella casella **Scrivi un messaggio…**.
 4. Tocca il pulsante di invio per condividerlo con il gruppo. Su telefono o tablet, il tasto Invio va a capo; su computer, **Invio** invia il messaggio e **Maiusc+Invio** va a capo.
 
-Il tuo messaggio sarà visibile a tutti i membri del gruppo. Ogni messaggio mostra quando è stato inviato: l'ora per i messaggi di oggi, "ieri" e l'ora per quelli di ieri, oppure la data e l'ora per quelli più vecchi.
+Il tuo messaggio sarà visibile a tutti i membri del gruppo. Ogni messaggio mostra quando è stato inviato: "ora" per l'ultimo minuto, l'ora per i messaggi di oggi, "ieri" e l'ora per quelli di ieri, oppure la data e l'ora per quelli più vecchi. Se non è ancora stato pubblicato nulla, la chat dice "Inizia la conversazione" -- "Sii il primo a condividere qualcosa con il gruppo." Se un messaggio non può essere inviato, compare "Invio del messaggio non riuscito."
+
+I messaggi degli altri mostrano la foto e il nome del mittente. Tocca l'uno o l'altro per aprire il profilo di quella persona nella [directory dei membri](../community/member-directory.md), come nei messaggi privati.
 
 ## Formattare il messaggio {#formatting-your-message}
 
@@ -61,13 +65,13 @@ La barra degli strumenti aggiunge al tuo testo una semplice sintassi markdown: `
 
 Puoi modificare o eliminare qualsiasi messaggio che hai pubblicato:
 
-1. Tocca il pulsante **altre opzioni** (⋮) sotto il tuo messaggio per aprire il menu del messaggio.
+1. Tocca il pulsante **Azioni messaggio** (⋮) sotto il tuo messaggio per aprire il menu del messaggio.
 2. Scegli **Modifica** per cambiare il testo del messaggio, oppure **Elimina** per rimuoverlo.
    - Durante la modifica, il testo del messaggio torna nel campo di input con una nota **Modifica messaggio** sopra (tocca **Annulla** per interrompere la modifica). Apporta le modifiche e inviale per salvarle.
    - Durante l'eliminazione compare una richiesta di conferma **Eliminare il messaggio?**. Tocca **Elimina** per rimuovere definitivamente il messaggio per tutti i partecipanti alla conversazione.
 
 :::info
-Puoi modificare solo i tuoi messaggi. I leader del gruppo possono anche eliminare i messaggi degli altri membri; i membri normali vedono le opzioni solo sui propri messaggi.
+Puoi modificare solo i tuoi messaggi. I leader del gruppo possono anche eliminare i messaggi degli altri membri (il menu di un messaggio altrui offre solo **Elimina**); i membri normali vedono le opzioni solo sui propri messaggi. Se un'eliminazione non riesce, compare "Impossibile eliminare il messaggio."
 :::
 
 ## Reagire ai messaggi {#reacting-to-messages}
@@ -80,7 +84,7 @@ Nella chat di gruppo puoi reagire a qualsiasi messaggio con un'emoji:
 Le reazioni appaiono come piccole etichette sotto il messaggio, con il conteggio di quante persone hanno usato ciascuna emoji. La tua reazione è evidenziata: tocca l'etichetta (o scegli di nuovo la stessa emoji) per rimuoverla, oppure scegli un'altra emoji per aggiungerne un'altra. Le reazioni si aggiornano in tempo reale per tutti nella chat.
 
 :::tip
-Le conversazioni di gruppo si svolgono nella chat di ciascun gruppo: la vecchia sezione [Timeline](../community/timeline.md), che riuniva tutte le attività, è stata ritirata. Le attività che richiedono la tua attenzione arrivano come notifica sotto l'icona **campanella** nella barra superiore dell'app.
+Le conversazioni di gruppo si svolgono nella chat di ciascun gruppo: la vecchia sezione [Timeline](../community/timeline.md), che riuniva tutte le attività, è stata ritirata. Le attività che richiedono la tua attenzione arrivano come notifica sotto l'icona **campanella** nella barra superiore dell'app. Se un gruppo molto attivo ti invia più avvisi di quanti ne vorresti, attiva **Silenzia questo gruppo** in fondo alla pagina del gruppo per fermare le notifiche e le email per i suoi messaggi (vedi [Dettagli del gruppo](./group-details.md#member-view-logged-in)).
 :::
 
 ## Funzioni per i leader {#leader-features}

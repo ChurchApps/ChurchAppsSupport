@@ -18,7 +18,7 @@ Dienstpläne organisieren, wer wann dient. Jeder Plan ist an ein bestimmtes Datu
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>
 
-- Richten Sie Ihre Dienstbereiche und Teams im Bereich Dienste ein
+- Richten Sie Ihre [Dienstbereiche, Teams und Planarten](./ministries-and-teams.md) im Bereich Dienste ein
 - Stellen Sie sicher, dass Freiwillige im [Personenverzeichnis](../people/adding-people.md) erfasst und Teams zugeordnet sind
 
 </div>
@@ -31,6 +31,8 @@ Dienstpläne organisieren, wer wann dient. Jeder Plan ist an ein bestimmtes Datu
 4. Klicken Sie auf einen bestimmten Plan, um ihn zu öffnen.
 
 Jede Planseite enthält Links zurück zu ihrer Planart und zu **Pläne**, sodass Sie ohne die Zurück-Schaltfläche des Browsers wieder nach oben gelangen.
+
+Um zum Plan davor oder danach zu gelangen, verwenden Sie die Pfeile links und rechts vom Gottesdienstdatum oben auf der Seite. Sie blättern durch die Pläne derselben Planart in der Reihenfolge des Gottesdienstdatums und bleiben dabei auf derselben Seite. Befinden Sie sich also auf der Gottesdienstordnung oder der Seite des Dienst-Teams, öffnet der Pfeil dieselbe Seite für den benachbarten Plan. Fahren Sie mit der Maus über einen Pfeil, um zu sehen, zu welchem Plan er führt.
 
 :::info
 Für die Verwaltung von Plänen ist kein voller Administratorzugang nötig. Jedes Mitglied eines Dienstbereichs kann zu Dienste wechseln und Pläne für seinen Dienstbereich erstellen, bearbeiten und planen – ohne die Berechtigung Pläne bearbeiten. Bearbeitende mit der Rolle Pläne bearbeiten können Pläne in allen Dienstbereichen verwalten.
@@ -80,8 +82,8 @@ Klicken Sie auf den Namen einer Zeit, um sie zu bearbeiten oder zu löschen.
 1. Öffnen Sie einen Plan und klicken Sie auf **Dienst-Team verwalten**.
 2. Klicken Sie auf **Position hinzufügen**. Wählen oder tippen Sie im Dialog **Position hinzufügen** einen **Kategorienamen** ein (zum Beispiel Anbetung oder Gastfreundschaft), geben Sie den **Namen** der Position und die **Anzahl der Freiwilligen** ein und wählen Sie eine **Freiwilligengruppe**. Damit jede Person in Ihrer Gemeinde die Position besetzen kann (nicht nur Mitglieder eines Teams), belassen Sie die **Freiwilligengruppe** auf **Keine**. Aktivieren Sie **Selbstanmeldung erlauben**, damit sich Freiwillige selbst für freie Plätze anmelden können, und fügen Sie optional eine **Beschreibung** hinzu, die Freiwillige sehen, wenn sie Dienstmöglichkeiten durchsehen. Klicken Sie auf **Speichern**.
 3. Klicken Sie neben der Position auf den Link **Benötigte Personen** (zum Beispiel „2 benötigte Personen“).
-4. Klicken Sie im Dialog **Position zuweisen** auf den Namen eines Teammitglieds, um es zuzuweisen. Ist die Freiwilligengruppe der Position auf **Keine** gesetzt, suchen Sie stattdessen nach einer beliebigen Person in Ihrer Gemeinde und klicken Sie neben der Person auf das Symbol zum Hinzufügen. Klicken Sie auf **Fertig**, wenn Sie fertig sind.
-5. Zugewiesene Freiwillige erscheinen neben der Position. Ein grüner Punkt auf ihrem Bild bedeutet, dass sie zugesagt haben, ein roter Punkt, dass sie abgesagt haben.
+4. Klicken Sie im Dialog **Position zuweisen** auf den Namen eines Teammitglieds, um es zuzuweisen. Bei einem großen Team tippen Sie im Feld **Team durchsuchen**, um die Liste nach Namen zu filtern; die Liste scrollt innerhalb des Dialogs, sodass **Fertig** sichtbar bleibt. Ist die Freiwilligengruppe der Position auf **Keine** gesetzt, suchen Sie stattdessen nach einer beliebigen Person in Ihrer Gemeinde und klicken Sie neben dieser Person auf das Symbol zum Hinzufügen. Klicken Sie auf **Fertig**, wenn Sie fertig sind.
+5. Zugewiesene Freiwillige erscheinen neben der Position. Ein grüner Punkt auf ihrem Bild bedeutet, dass sie zugesagt haben, ein roter Punkt, dass sie abgesagt haben. Ein Freiwilliger, der den Termin des Plans gesperrt hat, zeigt ein rotes Abzeichen **Nicht verfügbar** (siehe [Sperrtermine](#block-out-dates)). Sagt ein Freiwilliger zu oder ab, erhalten die Leitenden des Dienstbereichs des Plans eine Benachrichtigung. Hat der Freiwillige eine Begründung für die Absage angegeben, steht sie am Ende dieser Benachrichtigung (zum Beispiel „... Grund: Auswärts“).
 6. Benachrichtigen Sie die Freiwilligen über die Ansicht **Prüfung** (siehe [Freiwillige benachrichtigen](./plan-validation.md#notifying-volunteers)). Verwendet der Plan einen [Bestätigungs-Workflow](#plan-settings), startet das Benachrichtigen außerdem eine Workflow-Karte, die jede Anfrage verfolgt, bis der Freiwillige antwortet.
 
 Um eine Zuweisung zu ändern oder zu entfernen, klicken Sie auf den Namen des Freiwilligen und im Dialog **Zuweisung bearbeiten** auf **Löschen**. Um eine Position zu ändern, klicken Sie auf ihren Namen; mit **Löschen** im Dialog **Position bearbeiten** entfernen Sie die Position und nehmen allen zugewiesenen Personen die Einplanung.
@@ -89,8 +91,18 @@ Um eine Zuweisung zu ändern oder zu entfernen, klicken Sie auf den Namen des Fr
 Jede Position zeigt einen Zähler (zum Beispiel „2/3“ oder „1/2 Anmeldung“ bei Positionen mit Selbstanmeldung), damit Sie auf einen Blick sehen, wie viele Plätze besetzt sind. Oben auf der Seite des Dienst-Teams zeigt eine Zusammenfassung („X von Y Positionen besetzt“) Ihre gesamte Besetzung für den Plan, zusammen mit der Zahl der noch benötigten Personen; sobald jede Position besetzt ist, wechselt die Anzeige zu **Vollständig besetzt**.
 
 :::tip
-Richten Sie Ihre Teams in den Einstellungen des Dienstbereichs ein, bevor Sie Pläne erstellen. So haben Sie einen fertigen Pool an Freiwilligen, aus dem Sie zuweisen können.
+Richten Sie vor dem Erstellen von Plänen Ihre [Dienst-Teams](./ministries-and-teams.md#creating-serving-teams) ein. So haben Sie einen fertigen Pool an Freiwilligen, aus dem Sie zuweisen können. In der Positionsliste steht das Team, aus dem eine Position schöpft, in Klammern hinter dem Namen der Position.
 :::
+
+### Die richtige Person auswählen {#choosing-who-to-assign}
+
+Der Dialog **Position zuweisen** hilft Ihnen, die Last in Ihrem Team zu verteilen:
+
+- Unter jedem Namen zeigt **Zuletzt eingesetzt** das Datum, an dem diese Person zuletzt bei einem anderen Plan gedient hat (abgesagte Zuweisungen zählen nicht). Personen, die noch nie gedient haben, zeigen **Noch nicht eingesetzt**.
+- Ein Abzeichen **Dient an diesem Tag** bedeutet, dass die Person an demselben Tag bereits woanders eingeplant ist. Fahren Sie mit der Maus darüber, um die andere Position und den anderen Plan zu sehen.
+- Ein Abzeichen **Nicht verfügbar** bedeutet, dass die Person das Datum gesperrt hat. Fahren Sie mit der Maus darüber, um die Termine zu sehen.
+
+Die Liste stellt zuerst Personen, die frei sind, dann Personen, die an diesem Tag bereits dienen, und dann Personen, die nicht verfügbar sind. Innerhalb jeder Gruppe steht zuerst, wer am längsten nicht gedient hat, dieselbe Reihenfolge, die die automatische Zuweisung verwendet. Sie können weiterhin jede Person in der Liste auswählen, auch Personen mit der Markierung **Dient an diesem Tag** oder **Nicht verfügbar**.
 
 ### Automatisch zuweisen {#auto-assign}
 
@@ -99,6 +111,20 @@ Klicken Sie auf der Seite des Dienst-Teams auf **Automatisch zuweisen**, um jede
 ### Planungspräferenzen {#scheduling-preferences}
 
 Klicken Sie im Dialog **Position zuweisen** neben einem Teammitglied auf das Symbol der Schieberegler, um dessen **Planungspräferenzen** festzulegen: **Maximale Anzahl pro Monat**, **Bevorzugte Gottesdienstzeiten** und **Haushaltsplanung** (den Haushalt gemeinsam einplanen oder nicht am selben Tag). Die [Planprüfung](./plan-validation.md) warnt Sie, wenn eine Zuweisung diesen Präferenzen widerspricht.
+Freiwillige können ihre Präferenzen auch selbst auf der Seite **Pläne** der Mitglieder-App festlegen (siehe [Planungspräferenzen](../../b1-church/plans/viewing-plans.md#scheduling-preferences)). Beide Orte bearbeiten dieselben Präferenzen.
+
+### Sperrtermine {#block-out-dates}
+
+Freiwillige geben ihre Nichtverfügbarkeit meist selbst auf der Seite **Pläne** der Mitglieder-App an. Für Freiwillige, die das nicht tun, können Mitarbeitende Sperrtermine auf der Seite des Teams erfassen:
+
+1. Wählen Sie unter **Dienste** den Reiter des Dienstbereichs und klicken Sie in der Liste **Dienst-Teams** auf den Namen des Teams.
+2. Unter den Mitgliedern des Teams listet die Karte **Sperrtermine** die kommenden Sperrtermine jedes Mitglieds mit den Daten **Von** und **Bis** auf.
+3. Klicken Sie auf **Sperrtermin hinzufügen**, wählen Sie das **Teammitglied**, legen Sie die Daten **Von** und **Bis** fest und klicken Sie auf **Speichern**.
+4. Um einen Sperrtermin zu entfernen, klicken Sie in seiner Zeile auf das Papierkorbsymbol und bestätigen Sie.
+
+Das Hinzufügen und Entfernen von Sperrterminen auf der Teamseite erfordert die Berechtigung Pläne bearbeiten.
+
+Hat ein Freiwilliger das Datum eines Plans gesperrt, erscheint ein rotes Abzeichen **Nicht verfügbar** neben seinem Namen in der Positionsliste des Dienst-Teams, im Dialog **Position zuweisen** und in der Ansicht der [Planübersicht](./plans-overview.md). Fahren Sie mit der Maus über das Abzeichen, um die gesperrten Termine zu sehen. Auch das Feld [Prüfung](./plan-validation.md#blockout-dates) listet den Konflikt auf.
 
 ### Positionen in einen leeren Plan kopieren {#copying-positions-into-an-empty-plan}
 
@@ -127,7 +153,7 @@ Zeitpunkt und Inhalt der Erinnerungen werden pro **Planart** festgelegt, sodass 
 1. Wählen Sie im Bereich **Dienste** den Dienstbereich, der die Planart enthält.
 2. Klicken Sie in der Liste **Planarten** neben der Planart auf **Bearbeiten**.
 3. Klappen Sie den Abschnitt **Erinnerungen** auf und aktivieren Sie **Erinnerungen für Pläne dieser Art senden**.
-4. Wählen Sie unter **Wann sollen Erinnerungen versendet werden?** bis zu drei Zeitpunkte: **7 Tage vorher**, **3 Tage vorher**, **2 Tage vorher**, **1 Tag vorher** oder **Am Tag selbst**.
+4. Wählen Sie unter **Wann sollen Erinnerungen versendet werden?** bis zu drei Zeitpunkte. Nutzen Sie die Schnellauswahl (**7 Tage vorher**, **3 Tage vorher**, **2 Tage vorher**, **1 Tag vorher**, **Am Tag selbst**) oder geben Sie im Feld **Andere** eine beliebige Anzahl Tage bis 14 ein und klicken Sie auf **Hinzufügen**. Bei einem Sonntagsgottesdienst ist 6 Tage vorher ein Montag.
 5. Legen Sie die **Uhrzeit**, zu der die Erinnerungen versendet werden, fest.
 6. Fügen Sie optional eine **Nachricht** hinzu. Lassen Sie das Feld leer, um den Standardtext der Erinnerung zu verwenden.
 7. Wählen Sie unter **Senden über** **Push**, **E-Mail** und, falls Ihre Gemeinde einen [SMS-Anbieter](../settings/church-settings.md#texting) verbunden hat, **SMS**.
@@ -148,6 +174,17 @@ Um allen Eingeplanten in einem Datumsbereich sofort eine SMS zu senden, verwende
 :::info
 Jede Erinnerung wird einmal gesendet. SMS-Erinnerungen werden zusätzlich zu Push und E-Mail versendet, nicht stattdessen.
 :::
+
+### Warnung an Leitende bei Besetzungslücken {#leader-gap-alerts}
+
+Derselbe Abschnitt **Erinnerungen** kann außerdem die Leitenden Ihres Dienstbereichs warnen, wenn ein Plan noch nicht vollständig besetzt ist.
+
+1. Öffnen Sie den Abschnitt **Erinnerungen** der Planart wie oben beschrieben.
+2. Aktivieren Sie **Leitende des Dienstbereichs über Planungslücken informieren**.
+3. Geben Sie ein, wie viele Tage vor dem Gottesdienst die Warnung versendet werden soll (0 bis 14; Standard ist 3).
+4. Klicken Sie auf **Erinnerungen speichern**.
+
+Die Leitenden des Dienstbereichs des Plans (die als Leitende des Dienstbereichs markierten Mitglieder) erhalten jeweils eine Push-Benachrichtigung und eine E-Mail mit den unbesetzten Positionen und den Personen, die noch nicht bestätigt haben, sowie einem Link zum Plan. Ist der Plan vollständig eingeplant, wird nichts gesendet, und jeder Plan erhält die Warnung nur einmal. Die Warnung wird zur **Uhrzeit** für Erinnerungen versendet (standardmäßig 9:00 Uhr, sofern Sie sie nicht ändern). Sie wird getrennt von den Erinnerungen für Freiwillige gespeichert, sodass Sie das eine ohne das andere nutzen können.
 
 ## Planarten Gruppen zuordnen {#associating-groups-with-a-plan-type}
 
@@ -170,7 +207,23 @@ Sie können einen Plan zur Verteilung an Ihr Team drucken. Öffnen Sie den Plan 
 
 Hat der Plan mehr als eine Gottesdienstzeit, enthält der Ausdruck für jeden Gottesdienst eine Zeitspalte mit dessen Startzeit als Überschrift. Ein Punkt, der aus einem Gottesdienst ausgeschlossen wurde (siehe [Punkte für bestimmte Gottesdienstzeiten einschließen](./service-order.md#including-items-in-specific-service-times)), zeigt in der Spalte dieses Gottesdienstes einen Strich.
 
+Um Ihren Musikern die Akkordblätter im selben Ausdruck mitzugeben, aktivieren Sie oben auf der Druckseite **Akkordblätter einbeziehen**. Jedes Lied der Gottesdienstordnung wird nach dem Plan auf einer eigenen Seite hinzugefügt, mit Titel, Interpret, Tonart und Ablauf sowie Text und Akkorden, transponiert in die Tonart, die für das Lied im Plan gewählt wurde. Nur Lieder, deren Arrangement in B1 einen Text hat, erhalten ein Blatt. Das Kontrollkästchen erscheint nur, wenn der Plan Lieder enthält. B1 Admin merkt sich Ihre Auswahl in diesem Browser.
+
 Der Ausdruck lässt alles weg, was leer wäre. Sind keine Freiwilligen zugewiesen, entfällt der Teamkasten, und die Gottesdienstordnung nutzt die volle Seitenbreite. Haben keine Punkte eine Länge, entfällt die Spalte **Länge**, und fehlen dem Plan Gottesdienstzeiten und Längen, entfällt außerdem die Spalte **Zeit**. Um die schwarze Kopfleiste **Gottesdienstordnung** mit dem Gottesdienstdatum auszublenden, deaktivieren Sie oben auf der Druckseite **Kopfzeile Gottesdienstordnung anzeigen**; B1 Admin merkt sich Ihre Wahl für diesen Browser.
+
+Die Druckseite öffnet sich in einem neuen Browser-Tab mit den Schaltflächen **Drucken** und **Schließen** oben. **Drucken** öffnet den Druckdialog Ihres Browsers; wenn Sie das Drucken abschließen (oder abbrechen), kehrt der Tab zum Plan zurück.
+
+### Einen Lektionsplan drucken {#printing-a-lesson-plan}
+
+Ist der Plan mit einer Lektion eines Inhaltsanbieters verknüpft (siehe [Lektionen planen](./scheduling-lessons.md)), öffnet **Drucken** stattdessen eine Vollbild-**Druckvorschau**, da sich eine Lektion am besten als Skript statt als Ablaufplan drucken lässt. Wählen Sie mit den Reitern **Format:** oben das Layout:
+
+- **Lessons.church** -- eine Karte pro Abschnitt der Lektion, mit dem Namen des Abschnitts und seiner Liste **Materialien:** als Überschrift, gefolgt von jeder Zeile und ihren Medien.
+- **Farbcodiert** -- ein kompakter Leitfaden. Name, Venue und Bild der Lektion stehen am Kopf der Seite; innerhalb jedes Abschnitts werden aufeinanderfolgende Zeilen derselben Art unter einer fetten Beschriftung wie **SAGEN**, **TUN** oder **ABSPIELEN** zusammengefasst, sodass eine Lehrkraft den nächsten gesprochenen Teil auf einen Blick findet.
+- **Skript** -- derselbe Kopf, gefolgt von jeder Zeile jedes Abschnitts in der Reihenfolge, je nach Art gestaltet, zum Durchlesen.
+- **Gottesdienstordnung** -- der oben beschriebene reguläre Ablaufplan mit dem Team-Kasten und den Optionen **Überschrift Gottesdienstordnung anzeigen** und **Akkordblätter einbeziehen**.
+
+Die Lektionsformate enthalten nur die Abschnitte und Zeilen, die Sie im Plan behalten haben: Alles, was Sie beim [Bearbeiten eines Lektionsabschnitts](./service-order.md#editing-a-lesson-section) entfernt haben, fehlt auch im Ausdruck. Klicken Sie in der Symbolleiste der Vorschau auf **Drucken**, um das gewählte Format an Ihren Drucker zu senden, oder auf **Schließen**, um zum Plan zurückzukehren.
+
 
 :::info
 Pläne sind nach Dienstbereichen geordnet. Achten Sie darauf, dass Sie den richtigen Dienstbereich-Reiter gewählt haben, bevor Sie Pläne erstellen oder ansehen.
@@ -178,6 +231,7 @@ Pläne sind nach Dienstbereichen geordnet. Achten Sie darauf, dass Sie den richt
 
 ## Nächste Schritte {#next-steps}
 
+- Legen Sie Ministerien, Dienst-Teams und Planarten unter [Ministerien, Teams und Planarten](./ministries-and-teams.md) an
 - Nutzen Sie die [Planübersicht](./plans-overview.md), um alle kommenden Zuweisungen über mehrere Wochen in einem Raster zu sehen, unbesetzte Positionen zu erkennen und Freiwillige direkt aus dem Raster zuzuweisen
 - Speichern Sie die Struktur eines Plans als [Planvorlage](./plan-templates.md), um sie mit einem Klick auf künftige Pläne anzuwenden
 - Bauen Sie Ihre [Gottesdienstordnung](./service-order.md) mit Liedern, Lesungen und anderen Elementen auf

@@ -33,11 +33,11 @@ Slik begrenser du listen til ett tema:
 - **Kategori** -- klikk på en kategoribrikke over innleggslisten, kategorinavnet på et innlegg i listen, eller kategorien over tittelen til et innlegg. Klikk på den uthevede brikken igjen for å vise alle innleggene.
 - **Emneord** -- klikk på en emneordbrikke nederst i et innlegg.
 
-Den filtrerte listen har kategoriens eller emneordets navn som overskrift. Klikk på **Alle innlegg** under overskriften for å fjerne filteret.
+Den filtrerte listen har kategoriens eller emneordets navn som overskrift (med en liten etikett **Category** eller **Tag** over den). Klikk på **Alle innlegg** under overskriften for å fjerne filteret. Et innlegg uten kategori viser **Blogg** over tittelen i stedet, som tar deg tilbake til hele listen.
 
 ## Relaterte innlegg {#related-posts}
 
-Nederst i et innlegg som har en kategori, foreslår en seksjon med tittelen **Mer i** *kategori* opptil tre andre innlegg fra samme kategori.
+Nederst i et innlegg som har en kategori, foreslår en seksjon med tittelen **Mer i** *kategori* opptil tre andre innlegg fra samme kategori, nyeste først. Menigheten din kan også legge til en egen bunntekst under hvert innlegg, for eksempel en påmelding til nyhetsbrev. I medlemsportalen vises de samme innleggene som [Nyheter](./news.md).
 
 ## Abonnere via RSS {#subscribing-via-rss}
 

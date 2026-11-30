@@ -42,7 +42,7 @@ La clé est ce qui permet à ChatGPT d'accéder aux données B1 de *votre* égli
 
 1. Connectez-vous à [B1 Admin](https://admin.b1.church) et accédez à [Paramètres → Développeur](https://admin.b1.church/settings/developer).
 2. Dans l'onglet **Clés API**, cliquez sur **Nouvelle clé API** et nommez-la `ChatGPT`.
-3. **Autorisations :** cochez ce que ChatGPT peut faire. Chaque domaine comporte une case **lecture** (consultation uniquement) et une case **écriture** (modification). Pas sûr ? Cochez seulement les cases **lecture** pour commencer.
+3. **Autorisations :** cochez ce que ChatGPT peut faire. La plupart des domaines comportent une case **lecture** (consultation uniquement) et une case **écriture** (modification) ; les formulaires n'ont que **forms:write**. Pas sûr ? Cochez seulement les cases **lecture** pour commencer.
 4. Cliquez sur **Enregistrer**, puis sur **Copier** la clé (elle commence par `cak_`). Elle n'est affichée qu'une seule fois.
 
 ---

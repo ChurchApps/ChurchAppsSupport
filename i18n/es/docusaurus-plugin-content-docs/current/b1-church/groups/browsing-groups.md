@@ -36,7 +36,7 @@ Todos los grupos públicos de la iglesia se muestran juntos. Usa los controles e
 
 Si nada coincide, la página dice "Ningún grupo coincide con tus filtros."
 
-Tu iglesia también puede enlazar a una página para una sola etiqueta de grupo, como `/groups/youth`, que muestra solo los grupos con esa etiqueta.
+Tu iglesia también puede enlazar a una página para una sola etiqueta de grupo, como `/groups/youth`, que muestra solo los grupos con esa etiqueta bajo un encabezado como «Grupos de jóvenes» («No se encontraron grupos» si la etiqueta no coincide con ninguno).
 
 ## Leer las tarjetas de grupo {#reading-group-cards}
 
@@ -60,13 +60,13 @@ Si buscas un tipo específico de grupo, elígelo primero en el filtro de **Categ
 
 La pantalla **Grupos** del portal de miembros muestra los grupos a los que perteneces. El encabezado indica cuántos grupos tienes (y cuántas solicitudes de ingreso están pendientes).
 
-- **Buscar tus grupos** -- Filtra tus grupos por nombre.
+- **Buscar tus grupos** -- Filtra tus grupos por nombre. Mientras buscas, cada coincidencia aparece bajo **Tus grupos** («No se encontraron resultados.» cuando nada coincide).
 - **Tus grupos** -- Los grupos que abres con más frecuencia, hasta cinco, cada uno con su horario de reunión y ubicación. Toca uno para abrirlo.
 - **Otros grupos** -- El resto de tus grupos.
 - **Solicitudes pendientes** -- Grupos a los que pediste unirte y que esperan la aprobación de un líder. Consulta [Solicitar unirse a un grupo](./join-requests.md).
-- **Próximos eventos** -- Eventos de la iglesia que aceptan inscripciones, cada uno con un enlace **Inscribirse**. Consulta [Inscribirse en eventos](../events/registering.md).
+- **Próximos eventos** -- Eventos de la iglesia que aceptan inscripciones, cada uno con su fecha y hora («(Todo el día)» para los eventos de todo el día) y un enlace **Inscribirse**. Consulta [Inscribirse en eventos](../events/registering.md).
 
-Toca **Buscar un grupo** para explorar todos los grupos de la iglesia. Si todavía no perteneces a ningún grupo, la pantalla dice "Todavía no hay grupos" con un botón **Explorar grupos**; si no has iniciado sesión, te pide que inicies sesión para ver tus grupos, pero aun así muestra los **Próximos eventos** de la iglesia que aceptan inscripciones para que puedas registrarte.
+Toca **Buscar un grupo** en la parte superior para explorar todos los grupos de la iglesia. Si todavía no perteneces a ningún grupo, la pantalla dice "Todavía no hay grupos" con un botón **Explorar grupos**; si no has iniciado sesión, te pide que inicies sesión (con los botones **Iniciar sesión** y **Explorar grupos**) para ver tus grupos, pero aun así muestra los **Próximos eventos** de la iglesia que aceptan inscripciones para que puedas registrarte. En una computadora, **Solicitudes pendientes** y **Próximos eventos** aparecen en una columna a la derecha de tus grupos.
 
 ## Próximos pasos {#next-steps}
 

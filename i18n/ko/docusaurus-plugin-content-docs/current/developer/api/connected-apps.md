@@ -107,7 +107,7 @@ B1은 세 가지 OAuth 흐름을 지원하며, 모두 RFC 6749와 RFC 8628에 �
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 
@@ -126,7 +126,7 @@ B1은 세 가지 OAuth 흐름을 지원하며, 모두 RFC 6749와 RFC 8628에 �
 
 B1 SDK의 `B1OAuthClient.awaitDeviceToken(...)`은 RFC를 준수하는 적절한 백오프로 폴링 루프를 대신 실행해 줍니다.
 
-### 갱신 토큰
+### 갱신 토큰 {#refresh-token}
 
 `refresh_token`을 가지고 있다면 언제든 독립된 요청으로 사용할 수 있습니다.
 
@@ -143,7 +143,7 @@ POST /membership/oauth/token
 
 액세스 토큰은 사용자가 `POST /membership/users/login`에서 받는 것과 동일한 B1 발급 JWT입니다. 같은 모듈형 권한 클레임을 가지며, 모든 컨트롤러에서 `checkAccess` 동작도 같습니다. **다만** 권한 배열은 발급 시점에 부여된 범위로 필터링되어 있습니다. 범위가 제한된 액세스 토큰은 비슷한 범위의 API 키가 할 수 없는 일을 할 수 없으며, 컨트롤러에 별도의 "OAuth 경로"는 없습니다. `actionWrapper`는 Bearer 토큰 소유자가 사람인지, API 키인지, OAuth 클라이언트인지 알지 못합니다.
 
-## 연결된 앱 (사용자 관점)
+## 연결된 앱 (사용자 관점) {#connected-apps-user-facing}
 
 교회 관리자 입장에서 "연결된 앱"은 교회에 접근 권한이 부여된 앱의 목록입니다. 각 행은 살아 있는 `(OAuthClient, OAuthToken)` 쌍입니다.
 

@@ -28,7 +28,7 @@ description: "B1 Admin में People खोज को नाम वाली 
 5. वैकल्पिक रूप से संबंधित lists को एक साथ समूहित करने के लिए **Category** दर्ज करें (जैसे "Outreach" या "Membership")।
 6. **Who can see this list** के अंतर्गत **All staff** या **Only me** चुनें।
 7. **Match** के अंतर्गत **All filters** (लोगों को हर फ़िल्टर से मेल खाना चाहिए) या **Any filter** (जो लोग कम से कम एक फ़िल्टर से मेल खाते हैं) चुनें।
-8. **Include household** के अंतर्गत **Matches only**, **Children of matches** (हर मेल खाने वाले व्यक्ति के household के बच्चों को भी जोड़ता है), या **Entire household** (हर मेल खाने वाले व्यक्ति के household के सभी लोगों को जोड़ता है) चुनें।
+8. **Include household** के अंतर्गत **Matches only**, **Children of matches** (हर मेल खाने वाले व्यक्ति के household के बच्चों को भी जोड़ता है), **Entire household** (हर मेल खाने वाले व्यक्ति के household के सभी लोगों को जोड़ता है), या **Adults of matches** (हर मेल खाने वाले व्यक्ति को उसके household के Head और Spouse से बदलता है, बच्चों की सूची के माता-पिता तक पहुंचने के लिए उपयोगी) चुनें।
 9. वैकल्पिक रूप से **Refresh nightly** चेक करें (नीचे [Nightly Refresh](#nightly-refresh) देखें)। जब यह चेक हो, तो आप **Email me when membership changes** भी चेक कर सकते हैं।
 10. **Save** पर क्लिक करें।
 
@@ -55,18 +55,31 @@ Lists **जीवंत क्वेरी** हैं, स्नैपशॉट
 - नाम बदलने या उसकी श्रेणी और साझाकरण बदलने के लिए **List Settings** (गियर) आइकन पर क्लिक करें। इन विकल्पों के साथ सहेजी गई lists यहाँ **Include household**, **Refresh nightly**, और **Email me when membership changes** भी बदल सकती हैं। list सहेजने के बाद **Match** सेटिंग नहीं बदली जा सकती।
 - उसे हटाने के लिए **Delete** (ट्रैश) आइकन पर क्लिक करें (आपसे पुष्टि माँगी जाएगी)।
 
+### सूची की प्रति बनाना {#duplicating-a-list}
+
+मौजूदा सूची से नई सूची शुरू करने के लिए, सूची लोड करें, **List Settings** (गियर) आइकन पर क्लिक करें, और **Duplicate** पर क्लिक करें। B1 उसी फ़िल्टर और विकल्पों के साथ "*List name* (copy)" नाम की एक प्रति सहेजता है और उसे खोलता है। नाम बदलने के लिए प्रति पर गियर आइकन उपयोग करें।
+
 ## Nightly Refresh {#nightly-refresh}
 
-list लोड करने पर उसकी खोज हमेशा नए सिरे से चलती है, चाहे **Refresh nightly** चेक हो या नहीं। **Refresh nightly** B1 को हर रात list फिर से चलाने और यह ट्रैक करने के लिए भी कहता है कि कौन उसमें जुड़ा या निकला। अगर आपने **Email me when membership changes** चेक किया है, तो nightly refresh के बाद, जिसमें किसी को जोड़ा या हटाया गया, B1 आपको (list सहेजने वाले व्यक्ति को) ईमेल भेजता है, जिसमें बताया जाता है कि कितने लोग जुड़े और कितने हटे। nightly refresh list सदस्यता बदलावों को आपके [integrations](../integrations/index.md) को भी भेजता है, जैसे Mailchimp tags।
+list लोड करने पर उसकी खोज हमेशा नए सिरे से चलती है, चाहे **Refresh nightly** चेक हो या नहीं। **Refresh nightly** B1 को हर रात list फिर से चलाने और यह ट्रैक करने के लिए भी कहता है कि कौन उसमें जुड़ा या निकला। अगर आपने **Email me when membership changes** चेक किया है, तो nightly refresh के बाद, जिसमें किसी को जोड़ा या हटाया गया, B1 आपको (list सहेजने वाले व्यक्ति को) ईमेल भेजता है। ईमेल में जोड़े और हटाए गए लोगों के नाम होते हैं (हर श्रेणी में अधिकतम 100, फिर बाकी की गिनती)। nightly refresh list सदस्यता बदलावों को आपके [integrations](../integrations/index.md) को भी भेजता है, जैसे Mailchimp tags।
 
 ## उपयोग के मामले {#use-cases}
 
 | स्थिति | list कैसे बनाएँ |
 |---|---|
-| सभी visitors | उन्नत खोज: Membership Status = Visitor |
+| सभी visitors | उन्नत खोज: Membership Status **is any of** Visitor |
+| visitors को छोड़कर सभी | उन्नत खोज: Membership Status **is none of** Visitor |
+| इस महीने के जन्मदिन | उन्नत खोज: Birth Month = **This month** (सूची कैलेंडर के साथ चलती है) |
+| किसी कक्षा के बच्चों के माता-पिता | उन्नत खोज: Group Member = [वह कक्षा], फिर Include household = **Adults of matches** |
+| आपके home groups के सभी लोग | उन्नत खोज: Group Category = [आपकी home group श्रेणी] |
+| इस वर्ष अब तक न देने वाले उपस्थित लोग | उन्नत खोज: Membership Status, साथ में Member Donations **has not donated (in general)** 1 जनवरी से आज तक |
 | किसी विशिष्ट campus के सदस्य | उन्नत खोज: Campus = [आपका campus] |
 | जिन volunteers की background check की अवधि समाप्त हो गई | उन्नत खोज: [Custom Field](../settings/custom-fields.md) "Background check expires" आज से पहले है |
 | AI प्रश्न के परिणाम | AI Search में एक प्रश्न पूछें, फिर सहेजें |
+
+:::info
+**Group Category** फ़िल्टर उन groups के रूप में सहेजा जाता है जो सूची सहेजते समय उस श्रेणी में थे। **Any filter** उपयोग करने वाली, **Matches only** के अलावा कोई **Include household** विकल्प उपयोग करने वाली, या **Refresh nightly** वाली सूचियां बाद में श्रेणी में जुड़े groups नहीं उठातीं। नए groups शामिल करने के लिए खोज फिर से चलाएं और उसे नई सूची के रूप में सहेजें।
+:::
 
 ## संबंधित लेख {#related-articles}
 

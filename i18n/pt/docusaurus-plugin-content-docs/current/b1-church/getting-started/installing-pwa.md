@@ -75,14 +75,16 @@ A instalação do PWA no iOS exige o Safari. Se você estiver usando o Chrome ou
 ## Instalando no Android (Chrome) {#installing-on-android-chrome}
 
 1. Abra o **Chrome** no seu dispositivo Android e acesse `https://yourchurchname.b1.church/mobile/install`.
-2. Toque no botão **Instalar na tela inicial**. (Se o Chrome ainda não tiver oferecido o aviso de instalação, a página informa isso -- toque no menu de três pontos (⋮) no canto superior direito e selecione **Instalar aplicativo**.)
-3. Toque em **Instalar** quando solicitado.
+2. Toque no botão **Instalar na tela inicial**. (Se o Chrome ainda não tiver oferecido o aviso de instalação, a página diz "A instalação ainda não está disponível. Se você estiver no Android, abra esta página no Chrome e aguarde um momento." -- toque no menu de três pontos (⋮) no canto superior direito e selecione **Instalar aplicativo**.)
+3. Toque em **Instalar** quando solicitado. A página confirma "Instalado! Procure o ícone na sua tela inicial." (ou "Instalação cancelada. Você pode tentar novamente a qualquer momento." se você desistir).
+
+Se preferir continuar usando o navegador por enquanto, toque em **Continuar no navegador**, abaixo dos passos.
 
 O ícone do aplicativo aparecerá na sua tela inicial. Toque nele para abrir o portal de membros.
 
 ## Depois de instalar {#after-installing}
 
-Depois de instalado, o PWA abre diretamente no portal de membros, em uma janela dedicada e em tela cheia. Se você abrir a página de instalação a partir do aplicativo instalado, ela mostra "Tudo pronto!" no lugar dos passos. Você pode:
+Depois de instalado, o PWA abre diretamente no portal de membros, em uma janela dedicada e em tela cheia. Se você instalar pela própria página de instalação, ela muda para "Tudo pronto!"; abrir a página de instalação de dentro do aplicativo instalado apenas leva você ao Início. Você pode:
 
 - Entrar com sua conta ChurchApps existente
 - Acessar todos os recursos de membro que sua igreja habilitou -- grupos, ofertas, check-in, planos de serviço e muito mais

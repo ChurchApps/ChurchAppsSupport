@@ -26,10 +26,10 @@ description: "Zapier के साथ Subsplash donations, नए लोगो�
 
 | Subsplash trigger | B1 action |
 |---|---|
-| New Donation | Find Person → Add Donation (अगर न हो तो Create Person) |
+| New Donation | Find or Create Person → Add Donation |
 | New Pledge | Add Donation (`notes` = "Pledge: …" के साथ) |
 | New Person Created | Create Person |
-| Person Updated Profile | (कोई सीधा B1 action नहीं — मैन्युअल समीक्षा के लिए Google Sheet में लॉग करें) |
+| Person Updated Profile | Find Person → Update Person (name, email, mobile phone) |
 | New Form Response | Create Person + (वैकल्पिक) form के आधार पर Add Group Member |
 
 Subsplash → B1 ही वह एकमात्र दिशा है जिसे Subsplash का ऐप अभी समर्थन करता है।
@@ -52,10 +52,10 @@ B1Admin में: **Settings → Developer → API Keys → New API Key**। Sc
 ### 3. "donation रिकॉर्ड करें" Zap बनाएँ {#3-build-the-record-a-donation-zap}
 
 1. **Trigger** — Subsplash: New Donation
-2. **Action** — B1.church: Find Person (email से)
+2. **Action** — B1.church: Find or Create Person (email से; नए donors के लिए first name, last name, और email map करें)
 3. **Action** — B1.church: Add Donation, चरण 2 के व्यक्ति की id का उपयोग करके। राशि, तारीख, fund, method = "Online", notes = Subsplash transaction id map करें।
 
-जब कोई मेल नहीं खाता तो B1 का *Find Person* "No person found" त्रुटि के साथ Zap रोक देता है, इसलिए Filter या Path चरण उस पर शाखा नहीं बना सकता। पहली बार देने वाले donors को सँभालने के लिए, Find Person चरण के लिए Zapier की error handling चालू करें और उसके error path में B1.church: Create Person → B1.church: Add Donation (नए बने व्यक्ति की id का उपयोग करके) चलाएँ।
+*Find or Create Person* पूरे email पते का मिलान करता है और जब किसी के पास वह न हो तो उसे B1 में जोड़ता है, इसलिए पहली बार देने वालों के लिए अलग चरण की ज़रूरत नहीं। *Find Person* कार्रवाई अधिक सख़्त विकल्प है: जब कोई मेल न खाए तो यह "No person found" त्रुटि के साथ Zap रोक देती है।
 
 Zap चालू करें। आगे के Subsplash donations सेकंडों में **B1Admin → Donations** में आएँगे।
 

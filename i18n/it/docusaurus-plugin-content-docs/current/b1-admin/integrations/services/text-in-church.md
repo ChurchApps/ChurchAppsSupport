@@ -27,7 +27,7 @@ description: "Collega B1 Admin e Text In Church con Zapier: crea una chiave API,
 | B1 → Text In Church | B1 `person.created` | Crea/Aggiorna persona + Aggiungi al gruppo |
 | B1 → Text In Church | B1 `form.submission.created` | Invia SMS tramite il team competente |
 | B1 → Text In Church | B1 `group.member.added` | Aggiungi al gruppo (rispecchia l'appartenenza al gruppo) |
-| Text In Church → B1 | Connect Card inviata | B1: Crea persona + Aggiungi membro al gruppo |
+| Text In Church → B1 | Connect Card inviata | B1: Trova o crea persona + Aggiungi membro al gruppo |
 | Text In Church → B1 | Persona creata | B1: Crea persona |
 | Text In Church → B1 | Persona entrata nel gruppo | B1: Aggiungi membro al gruppo |
 
@@ -53,10 +53,10 @@ Segui la [guida all'integrazione Zapier di Text In Church](https://help.textinch
 È la direzione più comune. Le connect card inviate tramite TIC diventano automaticamente nuove persone in B1.
 
 1. **Trigger**: Text In Church: Connect Card inviata.
-2. **Azione**: B1.church: Trova persona (per email).
+2. **Azione**: B1.church: Trova o crea persona (per email; mappa nome, cognome ed email per i contatti nuovi).
 3. **Azione**: B1.church: Aggiungi membro al gruppo a un gruppo "Nuovo contatto", usando l'ID della persona dal passaggio 2.
 
-Il passaggio *Trova persona* di B1 interrompe lo Zap con un errore "Nessuna persona trovata" quando nessuno corrisponde, quindi un Percorso non può ramificarsi su questo. Per i nuovi contatti, attiva la gestione degli errori di Zapier per il passaggio Trova persona ed esegui nel suo percorso di errore B1.church: Crea persona, poi Aggiungi membro al gruppo.
+*Trova o crea persona* confronta l'intero indirizzo email e aggiunge il contatto a B1 quando nessuno lo ha, quindi i nuovi contatti non richiedono un passaggio separato.
 
 Attiva lo Zap. La prossima connect card inviata tramite TIC compare automaticamente in **B1Admin → Persone**.
 
@@ -71,7 +71,7 @@ Attiva lo Zap. La prossima connect card inviata tramite TIC compare automaticame
 ### Rispecchia l'appartenenza ai gruppi {#mirror-group-membership}
 
 - **Trigger**: B1.church: Nuovo membro del gruppo, filtrato su un `groupId` specifico
-- **Azione**: Text In Church: Aggiungi al gruppo (stessa persona, gruppo speculare). Abbinalo a uno Zap `group.member.removed` se vuoi una sincronizzazione completa.
+- **Azione**: Text In Church: Aggiungi al gruppo (stessa persona, gruppo speculare). Abbinalo a uno Zap su B1.church: Membro del gruppo rimosso se vuoi una sincronizzazione completa.
 
 ### Avvisa un leader quando qualcuno entra {#page-a-leader-when-someone-joins}
 

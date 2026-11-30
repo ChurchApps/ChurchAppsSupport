@@ -29,7 +29,18 @@ El editor de páginas de B1 es un constructor visual de arrastrar y soltar que l
 1. En B1 Admin, abra el [menú Salto](../introduction.md#getting-around-with-the-jump-menu) (la barra de búsqueda en la parte superior izquierda), expanda **Sitio web** y haga clic en **Páginas**.
 2. Busque la página que desea editar en la tabla de Páginas y haga clic en **Editar contenido**.
 
-El editor se abre en modo de pantalla completa con una vista previa en vivo de su página. La barra de herramientas superior tiene **Salir**, el estado de publicación de la página, **Deshacer** y **Rehacer**, el estado de guardado, **Publicar**, los botones de vista previa de escritorio y móvil, **Agregar contenido**, la verificación de accesibilidad y un menú **Más** (⋮). Haga clic en **Agregar contenido** para abrir el panel **Agregar elementos** a la izquierda; haga clic en una sección o elemento para abrir su configuración a la derecha.
+El editor se abre en modo de pantalla completa con una vista previa en vivo de su página. La barra de herramientas superior tiene, de izquierda a derecha:
+
+- **Salir**: sale del editor y abre la [pantalla de vista previa](./managing-pages.md#the-page-preview-screen) de la página (o la lista de Bloques si está editando un bloque).
+- La etiqueta **Página** o **Bloque** con su nombre y, en las páginas, una etiqueta de estado: **En vivo al guardar**, **Publicada** o **Cambios sin publicar** (consulte [Guardar y publicar](#saving-and-publishing)).
+- **Deshacer** y **Rehacer**, y luego el estado de guardado: **Guardando…**, **Todos los cambios guardados** con cuánto tiempo hace, o **No se pudo guardar**.
+- **Publicar** (solo en páginas), los botones de vista previa de **Escritorio** y **Móvil**, y **Agregar contenido**.
+- El icono **Verificar accesibilidad**, que muestra un número cuando la página tiene problemas (consulte [Verificador de accesibilidad](./accessibility-checker.md)).
+- El menú **Más** (⋮) con **Ver historial**, **Descartar cambios sin publicar** y **Desactivar la publicación** (ambas solo en una página publicada), **Editar pie de página del sitio** (abre su [bloque de pie de página](./blocks.md#your-site-footer-is-a-block)) y **Ayuda**.
+
+Haga clic en **Agregar contenido** para abrir el panel **Agregar elementos** a la izquierda; haga clic en una sección o elemento para abrir su configuración a la derecha.
+
+**Ayuda** abre **Conceptos básicos del editor de páginas**, una tarjeta breve con consejos para agregar, editar y reorganizar contenido, deshacer y el historial, y los atajos de teclado, además de un enlace **Documentación completa** a este sitio.
 
 El editor necesita una pantalla de al menos unos 880 píxeles de ancho. En un teléfono verá un mensaje que le pide abrir la página en una tableta o computadora.
 
@@ -46,22 +57,29 @@ Cada página se construye con dos niveles:
 
 ### Agregar una sección {#adding-a-section}
 
-1. Haga clic en **Agregar contenido** y arrastre **Sección** a la página. También puede pasar el cursor entre dos secciones y hacer clic en el botón **+** (**Agregar sección**) que aparece.
+1. En una página vacía, haga clic en **Agregue su primera sección** en el recuadro **Esta página está vacía**. De lo contrario, haga clic en **Agregar contenido** y arrastre **Sección** a la página, o pase el cursor entre dos secciones y haga clic en el botón **+** (**Agregar sección**) que aparece en la línea entre ellas.
 2. En el diálogo **Elija un diseño de sección**, elija cómo empezar:
-   - **Desde una plantilla** — explore las plantillas de sección por categoría (Hero, Acerca de, Servicios, Personas, Multimedia, Donaciones y Llamado a la acción) y haga clic en una para insertarla como una sección con estilo completo y contenido de ejemplo. Puede personalizar todo después de agregarla.
-   - **Sección en blanco** — una sección vacía para construir desde cero. Para dividirla en columnas, agregue un elemento **Fila** dentro de ella.
+   - **Desde una plantilla**: haga clic en una tarjeta de plantilla para insertarla como una sección con estilo completo y contenido de ejemplo. Use las etiquetas de arriba (**Todas**, **Hero**, **Acerca de**, **Servicios**, **Personas**, **Multimedia**, **Donaciones**, **Llamado a la acción**) para filtrar por categoría. Las plantillas son:
+     - **Hero**: **Hero centrado**, **Hero dividido**, **Hero con degradado**
+     - **Acerca de**: **Bienvenida**, **Acerca de nosotros**, **Nuestra historia**, **Testimonio**
+     - **Servicios**: **Horarios de servicio**, **Encuéntrenos**
+     - **Personas**: **Conozca al equipo**, **Ministerios**, **Explorar grupos**, **Lista de grupos**, **Preguntas frecuentes**
+     - **Multimedia**: **Últimos sermones**, **Vea en línea**
+     - **Donaciones**: **Banner de donaciones**, **Formas de dar**
+     - **Llamado a la acción**: **Llamado a la acción**, **Conéctese**, **Galería de fotos**, **Banner de versículo**
+   - **Sección en blanco**: una sección vacía para construir desde cero. Para dividirla en columnas, agregue un elemento **Fila** dentro de ella.
 3. La nueva sección aparece en la vista previa. Haga clic en ella para seleccionarla y configurar su fondo, sus colores y otras opciones de estilo.
 
-Al pasar el cursor sobre una sección aparece su barra de herramientas: el controlador de arrastre, **Configuración de la sección**, **Mover sección arriba**, **Mover sección abajo**, **Duplicar sección**, **Probar otro diseño** y **Eliminar sección**.
+Al pasar el cursor sobre una sección aparece su barra de herramientas en la esquina superior derecha: un controlador de arrastre (**Arrastrar para reordenar**), **Configuración de la sección**, **Mover sección arriba**, **Mover sección abajo**, **Duplicar sección**, **Probar otro diseño** y **Eliminar sección**. Al hacer doble clic en una parte vacía de una sección también se abre su configuración.
 
 ### Cambiar el diseño de una sección {#switching-a-sections-layout}
 
-Si ya construyó una sección pero quiere otra estructura, haga clic en **Probar otro diseño** en la barra de herramientas de la sección para cambiar su disposición por otra de la galería, manteniendo en su lugar el contenido y los elementos existentes.
+Si ya construyó una sección pero quiere otra estructura, haga clic en **Probar otro diseño** en la barra de herramientas de la sección. El diálogo **Cambiar diseño de sección** muestra la misma galería de plantillas; elija una y su encabezado, texto, botones y fotos existentes pasarán al nuevo diseño. Como advierte el diálogo, *el contenido extra que no quepa en el nuevo diseño se elimina. Use deshacer para restaurarlo.* El botón solo se ofrece en las secciones que tienen contenido que conservar, y no en las secciones de [bloques reutilizables](./blocks.md).
 
 ### Agregar elementos a una sección {#adding-elements-to-a-section}
 
 1. Haga clic en **Agregar contenido** para abrir el panel **Agregar elementos**. Use **Buscar elementos** o las pestañas (**Todos**, **Comunes**, **Multimedia**, **Iglesia**, **Avanzados** y **Bloques**, una vez que tenga [bloques reutilizables](./blocks.md)) para encontrar un elemento.
-2. Arrastre el elemento a una sección en la vista previa, o seleccione un elemento de la página y luego haga clic en una tarjeta para agregar el nuevo elemento justo después de él. Los elementos son:
+2. Arrastre el elemento a una sección en la vista previa (aparece un destino **Suelte aquí para agregar el elemento** donde puede ir), o seleccione un elemento de la página y luego haga clic en una tarjeta para agregar el nuevo elemento justo después de él. Pase el cursor sobre una tarjeta para leer su descripción de una línea. Los elementos son (consulte la [Referencia de elementos](./element-reference.md) para cada configuración de cada uno):
    - **Fila** -- Divide una sección en columnas lado a lado
    - **Caja** -- Agrupa elementos en un contenedor con estilo
    - **Carrusel** -- Rota entre un conjunto de diapositivas a todo el ancho
@@ -91,7 +109,7 @@ Si ya construyó una sección pero quiere otra estructura, haga clic en **Probar
    - **Texto con foto** -- Texto e imagen lado a lado
    - **Logotipo** -- El logotipo de su iglesia, tomado de [Apariencia](./appearance.md)
    - **Transmisión** -- El reproductor de su transmisión en vivo, incrustado directamente en la página
-   - **Podcast** -- Una lista de episodios obtenida de una URL de feed RSS de podcast externo que usted proporcione, con opciones para decidir cuántos episodios mostrar y si mostrar fechas y descripciones. Cada episodio en el sitio en vivo tiene un reproductor de audio y un enlace **Descargar** que guarda el archivo de audio del episodio con el título del episodio. Sirve para destacar cualquier feed de podcast en su sitio; para publicar sus propios sermones como podcast, consulte [Administrar sermones](../sermons/managing-sermons.md#your-podcast-feed)
+   - **Podcast** -- Una lista de episodios obtenida de una URL de feed RSS de podcast externo que usted proporcione, con opciones para decidir cuántos episodios mostrar y si mostrar fechas y descripciones. Cada episodio en el sitio en vivo tiene un reproductor de audio, un enlace **Descargar** que guarda el archivo de audio del episodio con el título del episodio, y un botón **Compartir** que envía la página del episodio (o su archivo de audio cuando el feed no tiene un enlace a la página), copiando el enlace cuando el dispositivo no puede compartir. Sirve para destacar cualquier feed de podcast en su sitio; para publicar sus propios sermones como podcast, consulte [Administrar sermones](../sermons/managing-sermons.md#your-podcast-feed)
    - **Donación** -- Un formulario de donaciones completo incrustado en la página
    - **Enlace de donación** -- Un botón que abre su página de donaciones
    - **HTML** -- Su propio HTML sin procesar, para casos de uso avanzados como incrustar un widget de terceros (consulte [Uso del elemento HTML](#using-the-html-element))
@@ -115,7 +133,7 @@ El elemento **Calendario** muestra eventos de uno de sus calendarios:
 2. En **Seleccionar calendario**, elija el grupo o el calendario.
 3. En **Mostrar**, elija cómo presentarlo:
    - **Calendario mensual** -- Una cuadrícula mensual por la que los visitantes pueden desplazarse. Cada evento tiene el color del grupo al que pertenece, de modo que los eventos de un grupo tienen el mismo color en todos los calendarios. B1 elige los colores automáticamente; no hay nada que configurar.
-   - **Próximos eventos** -- Una cuadrícula de fichas con los próximos 12 eventos, en la que un evento que se repite se muestra una sola vez en su siguiente fecha. Cada ficha muestra la foto del evento (o su título sobre el color oscuro de su tema cuando no tiene foto), una insignia de fecha, el día y la hora, y la primera línea de su descripción. Un botón **Suscribirse** encima de las fichas permite a los visitantes copiar el enlace ICS del calendario o descargarlo. Para esta presentación aparece una configuración de **Diseño**: **Cuadrícula** (el predeterminado) o **Deslizable (automático)**, que coloca las fichas en una sola fila que se desplaza sola (consulte [Diseños deslizables](#scrolling-layouts)). En un **Calendario seleccionado**, active la opción **Insignia de grupo** para mostrar el nombre del grupo de cada evento en la esquina superior derecha de su ficha, con el color de calendario de ese grupo. Los eventos de grupos archivados o confidenciales no reciben insignia.
+   - **Próximos eventos** -- Una cuadrícula de fichas con los próximos eventos (12 de forma predeterminada; cámbielo con la configuración **Número de eventos**), en la que un evento que se repite se muestra una sola vez en su siguiente fecha. Cada ficha muestra la foto del evento (o su título sobre el color oscuro de su tema cuando no tiene foto), una insignia de fecha, el día y la hora, y la primera línea de su descripción. Un botón **Suscribirse** encima de las fichas permite a los visitantes copiar el enlace ICS del calendario o descargarlo. Para esta presentación aparece una configuración de **Diseño**: **Cuadrícula** (el predeterminado) o **Deslizable (automático)**, que coloca las fichas en una sola fila que se desplaza sola (consulte [Diseños deslizables](#scrolling-layouts)). En un **Calendario seleccionado**, active la opción **Insignia de grupo** para mostrar el nombre del grupo de cada evento en la esquina superior derecha de su ficha, con el color de calendario de ese grupo. Los eventos de grupos archivados o confidenciales no reciben insignia.
 4. Para mostrar solo algunos eventos, escriba una etiqueta en **Solo eventos con la etiqueta** -- por ejemplo, `youth`. Solo aparecen los eventos cuyas **Etiquetas** incluyen esa palabra. Déjelo vacío para mostrar todos los eventos. Las etiquetas se configuran en cada evento; consulte [Agregar y editar eventos](../calendars/creating-calendars.md#adding-and-editing-events).
 
 En cualquiera de las dos presentaciones, al hacer clic en un evento se abre su propia página en su sitio web. La página del evento muestra la foto, el título, la fecha, la hora y la descripción del evento, además de un recuadro con **Cuándo** (incluido el patrón de repetición en un evento recurrente) y **Dónde** (las salas reservadas para él). También tiene un botón **Registrarse en este evento** cuando el registro está activado, y un enlace **Agregar a mi calendario** que descarga el evento como archivo de calendario. La página está preparada para que los motores de búsqueda puedan mostrar la fecha y los detalles del evento en sus resultados. Las páginas de eventos de calendarios seleccionados que se muestran en sus páginas (para eventos de los próximos seis meses) también aparecen en el mapa del sitio, para que los motores de búsqueda puedan encontrarlas.
@@ -130,31 +148,48 @@ El diseño **Deslizable (automático)** de **Explorador de grupos**, **Lista de 
 
 En los dispositivos con la opción de reducir movimiento activada, la fila permanece fija y los visitantes la deslizan o desplazan por su cuenta. Si todas las fichas caben, la fila no se mueve y no aparecen puntos.
 
-### Reordenar contenido {#reordering-content}
+### Seleccionar y organizar elementos {#selecting-and-arranging-elements}
 
-Arrastre secciones o elementos usando el icono de controlador (seis puntos) del lado izquierdo de cada elemento para reordenarlos. Puede arrastrar elementos dentro de una sección o moverlos entre secciones.
+Haga clic en un elemento para seleccionarlo. Un contorno fino marca la selección, aparece una barra de herramientas pequeña encima con **Duplicar**, **Mover arriba**, **Mover abajo** y **Eliminar**, y la configuración del elemento se abre en el panel de la derecha. El encabezado del panel muestra una ruta de navegación de dónde está el elemento (por ejemplo, **Sección > Fila > Columna > Imagen**), y puede hacer clic en cualquier parte de ella para ir a esa sección, fila o columna (el panel llama **Contenedor de diseño** a una columna seleccionada). Pulse **Esc** para deseleccionar.
+
+Mientras un elemento está seleccionado, también puede arrastrar los pequeños controladores de sus bordes para cambiar su espaciado directamente en la página: los controladores azules definen el margen (espacio fuera del elemento) y los naranjas definen el relleno (espacio dentro del elemento). Una sugerencia muestra el valor mientras arrastra.
+
+Para reordenar, arrastre secciones o elementos usando el icono de controlador (seis puntos) para moverlos. Puede arrastrar elementos dentro de una sección o moverlos entre secciones; mientras arrastra, aparecen destinos **Desplazar hacia arriba** y **Desplazar hacia abajo** en la parte superior e inferior de una página larga para llegar al resto. Al eliminar un elemento o una sección se le pedirá confirmación (**¿Eliminar elemento?** / **¿Eliminar sección?**); cualquiera de los dos puede deshacerse con **Deshacer** justo después.
+
+### Atajos de teclado {#keyboard-shortcuts}
+
+- **Ctrl+Z** / **Cmd+Z**: deshacer; **Ctrl+Shift+Z** (o **Ctrl+Y**) / **Cmd+Shift+Z**: rehacer
+- **Delete** o **Backspace**: elimina el elemento seleccionado (después de confirmar)
+- **Ctrl+D** / **Cmd+D**: duplica el elemento seleccionado
+- **Alt+Arriba** / **Alt+Abajo**: mueve el elemento seleccionado hacia arriba o hacia abajo
+- **Esc**: deselecciona y cierra el panel de configuración
+
+Los atajos se ignoran mientras escribe en un cuadro de texto, así que no interfieren con la edición del contenido.
 
 ## Dar estilo a su página {#styling-your-page}
 
 ### Estilos de sección {#section-styles}
 
-Haga clic en cualquier sección para abrir su panel de estilo. Puede configurar:
+Haga clic en una sección (o en su botón **Configuración de la sección**) para abrir el panel **Editar sección**. Puede configurar:
 
-- **Colores** -- En la pestaña **Sugeridos**, haga clic en una de las combinaciones de color de su paleta. En la pestaña **Personalizado**, configure el **Tipo de fondo** (**Color**, **Imagen** o **Video de YouTube**) y los colores del encabezado, el texto y los enlaces. Con un fondo de imagen, haga clic en la imagen para establecer su punto focal (la parte que se mantiene visible cuando la imagen se recorta), y use **Color de superposición** y **Opacidad del fondo** para teñir la imagen de modo que el texto siga siendo legible.
-- **Visibilidad** -- **Ocultar en escritorio** u **Ocultar en móvil**
-- **Estilos** -- Agregue configuraciones de estilo individuales, como el relleno superior e inferior, para todos los dispositivos, solo para escritorio o solo para móvil
-- **Animaciones** -- Un efecto y una velocidad para cuando la sección aparece al desplazarse
-- **Separadores de forma** -- Formas decorativas (onda, ondas, diagonal, curva, picos y triángulo) en el borde superior o inferior de la sección, con opciones de color, altura e inversión
+- **ID**: un nombre de ancla opcional para la sección, como `staff`. Los visitantes pueden ir directamente a ella con un enlace como `/about#staff`, y un enlace de navegación puede apuntar a ella de la misma forma.
+- **Colores actuales**: una muestra indica los colores actuales de fondo y texto de la sección. En la pestaña **Sugeridos**, haga clic en una de las combinaciones creadas a partir de su [paleta](./appearance.md#color-palette); solo se ofrecen las combinaciones con contraste suficiente, y se elige automáticamente un color de enlace que coincida. En la pestaña **Personalizado**, configure el **Tipo de fondo**: **Color** (un selector de color, una fila de grises, las muestras de su paleta o un valor escrito en **Fondo**), **Imagen** (**Seleccionar foto** de su galería) o **Video de YouTube** (escriba el **ID de YouTube**); y elija el **Color del encabezado**, el **Color del texto** y el **Color del enlace** entre las muestras de su paleta. Con un fondo de imagen, haga clic en la imagen para establecer su **Punto focal** (la parte que se mantiene visible cuando la imagen se recorta), y use **Opacidad del fondo** (de 0 a 1) y **Color de superposición** para teñir la imagen de modo que el texto siga siendo legible.
+- **Visibilidad**: **Ocultar en escritorio** u **Ocultar en móvil**.
+- **Estilos**: anulaciones por sección de borde, color, fuente, altura, altura de línea, margen, relleno y ancho para **Todos**, **Solo escritorio** o **Solo móvil** (consulte [Estilos para una sola sección o elemento](#styles-for-one-section-or-element)).
+- **Animaciones**: un **Animación al mostrar** y una **Velocidad al mostrar** para cuando la sección aparece al desplazarse (las mismas opciones que para los elementos; consulte el [grupo Animación](./element-reference.md#animation-group)).
+- **Separadores de forma**: un **Separador superior** y un **Separador inferior**. Elija una **Forma** (**Ninguna**, **Onda**, **Ondas**, **Diagonal**, **Curva**, **Triángulo** o **Picos**), luego su **Color**, **Altura** en píxeles (60 de forma predeterminada) y **Voltear horizontalmente** para reflejarla.
 
-La configuración de la sección también tiene **Duplicar** y **Convertir en bloque**, que copia la sección en un nuevo [bloque reutilizable](./blocks.md).
+Haga clic en **Guardar** para aplicar los cambios, o en **Cancelar** para descartarlos. El encabezado del panel también tiene **Duplicar** (crea una copia de la sección debajo de ella) y **Convertir a**, que copia la sección en un nuevo [bloque de sección reutilizable](./blocks.md) después de que le dé un nombre al bloque. **Eliminar** quita la sección y todo lo que contiene.
 
-### Estilos de elemento {#element-styles}
+Una sección que es un [bloque de sección](./blocks.md) colocado muestra solo una lista de **Bloque** para elegir qué bloque mostrar; edite el contenido del bloque desde **Sitio web > Bloques**.
 
-Haga clic en cualquier elemento para abrir su panel de estilo. Las opciones comunes incluyen el tamaño de fuente, el color, la alineación, el margen y el relleno. En las imágenes, puede configurar el texto alternativo y los destinos de los enlaces.
+### Configuración de elementos {#element-settings}
+
+Haga clic en cualquier elemento para abrir su panel **Editar elemento**. La mayoría de los elementos tienen tres grupos (**Contenido** con sus propios campos, **Estilo** con anulaciones de espaciado, tamaño, borde, color y fuente, y **Animación**), además de los interruptores **Ocultar en escritorio** y **Ocultar en móvil** en la parte superior. Haga clic en **Guardar** para conservar los cambios. Los campos de **Contenido** de cada elemento aparecen en la [Referencia de elementos](./element-reference.md).
 
 ### Estilos para una sola sección o elemento {#styles-for-one-section-or-element}
 
-Para un control más fino, abra el panel **Estilos** en la configuración de una sección o de un elemento y haga clic en **Agregar un estilo** en **Todos**, **Solo escritorio** o **Solo móvil**. Cada estilo se aplica solo a esa sección o elemento, de modo que no afecta al resto de la página.
+Para un control más fino, abra el panel **Estilos** en la configuración de una sección, o el grupo **Estilo** en la configuración de un elemento, y haga clic en **Agregar un estilo** en **Todos**, **Solo escritorio** o **Solo móvil**. Elija una **Propiedad** (como **Padding Top**, **Font Size**, **Background Color** o **Text Shadow**), introduzca un valor y haga clic en **Actualizar**; haga clic en un estilo existente para cambiarlo o en **Eliminar** para quitarlo. Cada estilo se aplica solo a esa sección o elemento, de modo que no afecta al resto de la página. La lista completa de propiedades está en la [Referencia de elementos](./element-reference.md#style-group).
 
 :::tip
 Si necesita aplicar estilos en todo su sitio, como una fuente personalizada o un color global, use la configuración de [Apariencia](./appearance.md) en lugar de CSS personalizado en páginas individuales.
@@ -173,7 +208,7 @@ Para ver la página en vivo tal como la verán los visitantes, vuelva a la lista
 
 ## Verificar la accesibilidad {#checking-accessibility}
 
-Haga clic en el icono **Verificar accesibilidad** de la barra de herramientas (muestra un número cuando se encuentran problemas) para ejecutar una verificación rápida de problemas comunes: imágenes sin texto alternativo, contraste de color bajo o encabezados desordenados. Cada problema enlaza directamente con el elemento que necesita atención, para que pueda corregirlo en el lugar.
+Haga clic en el icono **Verificar accesibilidad** de la barra de herramientas (muestra un número cuando se encuentran problemas) para abrir el panel **Accesibilidad**, que enumera el texto alternativo que falta, el contraste de color bajo, los encabezados desordenados y los enlaces sin texto, agrupados por sección con un botón **Mostrar en la página** para cada uno. Consulte [Verificador de accesibilidad](./accessibility-checker.md) para cada regla y cómo corregirla.
 
 ## Deshacer cambios {#undoing-changes}
 
@@ -190,7 +225,7 @@ Los cambios hechos después del punto restaurado permanecen en el historial, de 
 
 ## Guardar y publicar {#saving-and-publishing}
 
-Los cambios se guardan automáticamente mientras trabaja. Un indicador de estado en la barra de herramientas muestra si sus cambios se han guardado.
+Mover, duplicar y eliminar secciones y elementos, arrastrar los controladores de espaciado y agregar contenido se guardan en cuanto los realiza; los cambios que hace dentro de un panel de configuración se guardan al hacer clic en su botón **Guardar**. El indicador de estado de la barra de herramientas muestra **Guardando…** mientras hay un guardado en curso, **Todos los cambios guardados** (con cuánto tiempo hace) cuando todo está almacenado, o **No se pudo guardar** si un guardado falló; en ese caso, revise su conexión e intente el cambio de nuevo.
 
 ### Estado de borrador y publicado {#draft-and-published-state}
 
@@ -212,6 +247,9 @@ Use el flujo de borrador y publicación cuando quiera preparar una página -por 
 
 ## Artículos relacionados {#related-articles}
 
+- [Referencia de elementos](./element-reference.md) -- Cada elemento y cada una de sus configuraciones
+- [Verificador de accesibilidad](./accessibility-checker.md) -- Qué revisa el editor y cómo corregir cada problema
+- [Bloques reutilizables](./blocks.md) -- Cree el contenido una vez y colóquelo en muchas páginas
 - [Gestionar páginas](./managing-pages.md) -- Cree páginas, establezca URL y administre la navegación del sitio
 - [Apariencia](./appearance.md) -- Configure colores, fuentes y marca de todo el sitio
 - [Archivos](./files.md) -- Suba imágenes y documentos para usarlos en el editor

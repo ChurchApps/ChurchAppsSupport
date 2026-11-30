@@ -74,7 +74,7 @@ B1 bruker denne tidssonen for tidspunkter som gjelder hele menigheten, for eksem
 Innstillingen **Region** styrer hvordan datoer og klokkeslett skrives gjennom hele B1. Som standard bruker datoer det amerikanske formatet (for eksempel «Sep 28, 2026» og «9/28/2026»). Menigheter utenfor USA kan bytte til sitt eget format -- for eksempel viser valget av norsk (Norge) «28. sep. 2026» og «28.09.2026».
 
 1. På siden Innstillinger klikker du på **Region** i listen til venstre, og deretter på **Rediger** i delen **Region**.
-2. Velg regionen din i nedtrekkslisten **Region**. Hvert alternativ viser en eksempeldato, slik at du kan se nøyaktig hvordan datoene vil se ut.
+2. Velg regionen din i nedtrekkslisten **Region**. Hvert alternativ viser en eksempeldato, slik at du kan se nøyaktig hvordan datoene vil se ut. Valgene er engelsk (USA, Storbritannia, Australia, Canada), tysk (Tyskland), fransk (Frankrike), spansk (Spania, Mexico), portugisisk (Brasil), nederlandsk (Nederland) og ungarsk (Ungarn).
 3. Klikk på **Lagre**.
 
 Delen Region viser deretter valgt region, et eksempel på **datoformatet** og ditt format for **telefonnumre**.
@@ -109,7 +109,7 @@ Koble til en tekstmeldingsleverandør for å sende SMS til en person eller en he
    - **Clearstream** -- skriv inn en **API-nøkkel**. Opprett en i Clearstream-kontoinnstillingene dine under API-nøkler.
    - **Text In Church** -- skriv inn en **API-nøkkel**. Be først Text In Church Support om tilgang til utvikler-API, og opprett deretter en nøkkel under Kontoinnstillinger > Utvikler-API.
    - **Nalo Solutions** (Ghana) -- skriv inn autorisasjonsnøkkelen fra Nalo Solutions-kontoen din som **API-nøkkel**, og en **avsender-ID** (opptil 11 tegn) som Nalo har godkjent for deg.
-   - **Twilio** -- bruk menighetens egen Twilio-konto; Twilio fakturerer deg direkte. Kopier **Account SID** og **Auth Token** fra [Twilio Console](https://console.twilio.com), og skriv inn et **avsendernummer** -- et Twilio-telefonnummer registrert for A2P 10DLC, i et format som `+15551234567`. Etter lagring limer du inn webhook-adressen for innkommende meldinger (se nedenfor) i nummerets webhook **En melding kommer inn** i Twilio, slik at STOP-svar også registreres i B1.
+   - **Twilio** -- bruk menighetens egen Twilio-konto; Twilio fakturerer deg direkte. Kopier **Account SID** og **Auth Token** fra [Twilio Console](https://console.twilio.com), og skriv inn et **avsendernummer** -- et Twilio-telefonnummer registrert for A2P 10DLC, i et format som `+15551234567` (en Twilio Messaging Service SID fungerer også her). Etter lagring limer du inn webhook-adressen for innkommende meldinger (se nedenfor) i nummerets webhook **En melding kommer inn** i Twilio, slik at STOP-svar også registreres i B1.
 3. Klikk på **Lagre**.
 
 For å slutte med tekstmeldinger setter du **Leverandør** til **Ingen** og lagrer. Dette fjerner den lagrede leverandøren.
@@ -159,7 +159,7 @@ Dette gjelder bare nye opplastinger til filene på nettstedet ditt og lignende i
 
 ## Giving {#giving}
 
-Delen **Giving** kobler til betalingsleverandøren din og setter menighetens valuta for nettgiving og betalte påmeldinger. Se [Oppsett for nettgiving](../donations/online-giving-setup.md). Den vises bare for personer som kan redigere innstillinger for giving.
+Delen **Giving** kobler til betalingsleverandøren din og setter menighetens valuta for nettgiving og betalte påmeldinger. Se [Oppsett for nettgiving](../donations/online-giving-setup.md) for gjennomgangen. Den vises bare for personer som kan redigere innstillinger for giving. Se [Innstillinger for giving – referanse](../donations/giving-settings.md) for hver leverandør, avgift og felt på utskriften.
 
 ## Innsjekking {#check-in}
 

@@ -40,7 +40,7 @@ La vista insegnante organizza il contenuto della lezione in sezioni:
 
 - Ogni sezione principale della lezione compare come un blocco con il proprio titolo
 - Clicca su **Sezioni** in alto per aprire l'elenco delle sezioni, poi sceglierne una per saltarci direttamente
-- L'intestazione indica in quale sezione ti trovi, ad esempio "Sezione 2 di 5"
+- L'intestazione indica in quale sezione ti trovi e il suo nome, ad esempio "Sezione 2 di 5 · Lode"
 - L'elenco delle sezioni rende facile saltare da una parte all'altra della lezione
 - Quando la lezione ha più di una sezione, i pulsanti precedente e successivo, con il nome delle sezioni vicine, restano fissati in fondo allo schermo mentre scorri
 
@@ -65,7 +65,7 @@ Quando le lezioni includono video, immagini o altri contenuti multimediali:
 
 Se la lezione include file scaricabili (schede di attività, pagine da colorare, ecc.):
 
-- Compaiono pulsanti di download per ogni risorsa, dopo l'ultima sezione della lezione
+- Compare un link di download per ogni risorsa, dopo l'ultima sezione della lezione
 - Clicca per scaricare i file direttamente sul tuo dispositivo
 - I file possono includere PDF, immagini o altro materiale fornito dall'autore del contenuto
 

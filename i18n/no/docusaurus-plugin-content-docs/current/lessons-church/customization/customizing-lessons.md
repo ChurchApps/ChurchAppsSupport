@@ -1,6 +1,6 @@
 ---
 title: "Tilpasse leksjoner"
-description: "Fjern eller endre rekkefølgen på seksjoner, roller og handlinger i en Lessons.church-leksjon, og velg om hver endring skal gjelde for ett klasserom eller alle."
+description: "Fjern eller endre rekkefølgen på seksjoner, roller og handlinger i en Lessons.church-leksjon, og velg om hver endring skal gjelde for ett klasserom eller alle, og se hvor den får effekt."
 ---
 
 # Tilpasse leksjoner
@@ -22,11 +22,11 @@ Denne veiledningen viser deg hvordan du tilpasser en leksjon til klasserommet di
 
 ## Åpne tilpasningsvisningen
 
-1. Logg inn og gå til **Portal**.
+1. Logg inn og åpne **Schedules** (siden **Classroom Management**).
 2. Velg **klasserommet** som har leksjonen du vil tilpasse.
 3. Finn leksjonen i klasserommets plan, og klikk på **Tilpass** under navnet.
 
-Siden **Tilpass leksjon** viser seksjonene i leksjonen, med rollene i hver seksjon og handlingene for hver rolle under seg. Hver rad har knapper til høyre:
+Siden **Tilpass leksjon** viser studiet, leksjonen og lokalet du redigerer, og deretter en tabell **Sections** med seksjonene i leksjonen, med rollene i hver seksjon og handlingene for hver rolle under seg. Hver rad har knapper til høyre:
 
 - **Pil opp** og **Pil ned** -- Flytt elementet ett hakk opp eller ned blant naboene
 - **Slett** (søppelbøtte) -- Fjern elementet
@@ -73,6 +73,15 @@ Gjenta til elementene står i den rekkefølgen du vil ha. Den nye rekkefølgen e
 ## Angre en fjerning
 
 For å få tilbake et element du har fjernet, klikk på **Slett**-knappen igjen. Menyen tilbyr nå også **Ingen**. Velg **Ingen** for å oppheve fjerningen og vise elementet igjen, eller velg et av de andre alternativene for å endre hvor fjerningen gjelder.
+
+## Hvor tilpasninger får effekt
+
+Tilpasninger er knyttet til menigheten og klasserommet ditt, så de vises der en leksjon vises for det klasserommet:
+
+- Leksjonsvisningen i fanen **Lessons** i B1-appen (se [Undervise fra B1-appen](../presenting/b1-teacher-view.md)) skjuler fjernede elementer og bruker rekkefølgen din.
+- Leksjoner som er planlagt gjennom tjenesteplaner i B1 Admin, bruker de samme tilpasningene.
+
+Den offentlige leksjonssiden på lessons.church viser alltid leverandørens originalinnhold, fordi den deles av alle menigheter. Åpne leksjonen fra B1-appen eller en plan for å se den tilpassede versjonen.
 
 :::tip
 Start med å tilpasse én enkelt leksjon for ett klasserom. Når du er trygg på prosessen, kan du bruke tilpasningene bredere på tvers av alle klasserommene.

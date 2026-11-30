@@ -28,7 +28,7 @@ Siden Direktesending lar deg se menighetens gudstjenester etter hvert som de skj
 
 Når ingen gudstjeneste pågår, viser spilleren i stedet ett av følgende:
 
-- **Før en gudstjeneste** -- gudstjenestens tittel (eller **Neste gudstjenestetid**) med en nedtelling. Når gudstjenesten er mer enn ett døgn unna, vises dato og klokkeslett i stedet. Videoen starter av seg selv når nedtellingen er ferdig, så du trenger ikke å laste siden på nytt.
+- **Før en gudstjeneste** -- tittelen på preken som er planlagt for gudstjenesten (eller **Neste gudstjenestetid**) med en nedtelling. Når gudstjenesten er mer enn ett døgn unna, vises dato og klokkeslett i stedet. Videoen starter av seg selv når nedtellingen er ferdig, så du trenger ikke å laste siden på nytt.
 - **Etter en gudstjeneste** -- «Den nåværende gudstjenesten er avsluttet.»
 - **Ingen gudstjeneste planlagt** -- menighetens logo, eller annet innhold menigheten har valgt å vise når sendingen er offline.
 
@@ -36,7 +36,7 @@ Når ingen gudstjeneste pågår, viser spilleren i stedet ett av følgende:
 
 Siden for direktesending kan inneholde interaktive faner ved siden av videoen, avhengig av hva menigheten har satt opp. Dette kan omfatte:
 
-- **Chat** -- Send meldinger og samhandle med andre seere under sendingen. Øverst i chatten vises hvor mange som ser på; klikk på den for å se navnene deres. Skriv i feltet **Melding** og klikk på **Send** (smilefjes-knappen legger til emojier). Chatten åpnes en fast tid før gudstjenesten starter og forblir åpen en stund etter at den er over. Inntil da er meldingsfeltet erstattet med «Chatten åpnes kl.» og klokkeslettet.
+- **Chat** -- Send meldinger og samhandle med andre seere under sendingen. Øverst i chatten vises hvor mange som ser på («12 attendees»); klikk på den for å se navnene deres. Hvis du er på en annen fane, blinker fanen **Chat** når nye meldinger kommer. Skriv i feltet **Melding** og klikk på **Send** (smilefjes-knappen legger til emojier). Chatten åpnes en fast tid før gudstjenesten starter og forblir åpen en stund etter at den er over. Inntil da er meldingsfeltet erstattet med «Chatten åpnes kl.» og klokkeslettet.
 - **Vertschat** -- Hvis du er logget inn og menigheten har gjort deg til chatvert, lar en egen fane **Vertschat** deg snakke privat med de andre vertene.
 - **Ekstra faner** -- Menigheten kan legge til egne faner med lenker til kirkeblader, preken-notater, [givesider](../giving/making-donations.md) eller andre ressurser.
 
@@ -44,11 +44,13 @@ Klikk på fanenes ikoner eller navn for å bytte mellom de tilgjengelige funksjo
 
 ### Navnet ditt i chatten {#your-name-in-chat}
 
-Du kan chatte uten å logge inn. Du blir med som **Anonym** etterfulgt av et tall. Klikk på blyant-ikonet ved siden av navnet for å velge ditt eget visningsnavn, og klikk deretter på **Oppdater**. Hvis du er logget inn, bruker chattemeldingene dine navnet på kontoen din.
+Du kan chatte uten å logge inn. Du blir med som **Anonym** etterfulgt av et tall. Klikk på **Change Name** for å velge ditt eget visningsnavn, og klikk deretter på **Update** (etterpå kan en blyant ved siden av navnet ditt brukes til å endre det igjen). Hvis du er logget inn, bruker chattemeldingene dine navnet på kontoen din.
+
+Hvis du blir med i en YouTube- eller Vimeo-sending etter at den har startet, hopper videoen fram til der gudstjenesten er nå, slik at du ser med resten.
 
 ## Se i medlemsportalen {#watching-in-the-member-portal}
 
-Skjermen **Direktesending** i medlemsportalen (`/mobile/stream`) viser et merke for **Direkte** eller **Frakoblet** ved siden av tittelen, og når ingen sender, tidspunktet for neste sending. Under spilleren har hver chat en seksjon med de nyeste meldingene; trykk på **Åpne chat** for å lese og sende meldinger. Menighetens andre faner for direktesending vises under, og du åpner en ved å trykke på den.
+Skjermen **Direktesending** i medlemsportalen (`/mobile/stream`) viser et merke for **Direkte** eller **Frakoblet** ved siden av tittelen, og når ingen sender, tidspunktet for neste sending. Spilleren vises innen én time før gudstjenesten; før det viser rammen tittelen på gudstjenesten og «Starts in» med gjenstående dager, timer eller minutter, eller «We're not live right now» med «Check back during service times» når ingenting er planlagt. Under spilleren har hver chat en seksjon med de to nyeste meldingene («Chat opens when the stream starts.» helt til den åpner); trykk på **Åpne chat** for å lese og sende meldinger, og **Back to Stream** for å gå tilbake. Menighetens andre faner for direktesending vises under, og du åpner en ved å trykke på den i appen.
 
 ## Før og etter gudstjenesten {#before-and-after-the-service}
 

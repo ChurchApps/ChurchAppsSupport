@@ -1,6 +1,6 @@
 ---
 title: "Téléchargements et documents"
-description: "Trouver et télécharger fiches d'activités imprimables, guides de l'animateur et PDF joints aux leçons, études ou programmes Lessons.church pour votre classe."
+description: "Trouvez et téléchargez les ensembles zip de fiches d'activités imprimables, de guides de l'animateur et de fichiers vidéo listés dans la barre latérale Téléchargements d'une leçon Lessons.church."
 ---
 
 # Téléchargements et documents
@@ -18,7 +18,7 @@ Les leçons sur Lessons.church sont accompagnées de ressources téléchargeable
 
 </div>
 
-## Types de documents
+## Types de documents {#types-of-materials}
 
 Selon la leçon et le fournisseur, vous pouvez trouver des ressources telles que :
 
@@ -26,26 +26,19 @@ Selon la leçon et le fournisseur, vous pouvez trouver des ressources telles que
 - **Pages de coloriage** -- Pages imprimables pour les groupes d'âge les plus jeunes.
 - **Guides de l'animateur** -- Instructions détaillées et informations contextuelles pour les enseignants.
 - **PDF supplémentaires** -- Lectures complémentaires, fiches à emporter ou documents pour les parents.
+- **Fichiers vidéo** -- Les vidéos de la leçon en téléchargements MP4 pour une lecture hors ligne.
 
 Toutes les leçons n'incluent pas l'ensemble de ces documents. Les documents disponibles dépendent de ce que le fournisseur de contenu a fourni.
 
-## Où trouver les téléchargements
+## Où trouver les téléchargements {#where-to-find-downloads}
 
-Les ressources sont disponibles à trois niveaux :
+1. Ouvrez la leçon et choisissez le **Lieu** de votre salle.
+2. Dans la barre latérale, repérez le titre **Téléchargements**. Chaque entrée est un ensemble (un fichier zip, par exemple « Médias de la leçon 1 » ou « Imprimables ») ou une vidéo, avec une icône de téléchargement.
+3. Cliquez sur une entrée pour la télécharger. Décompressez les ensembles pour accéder aux fichiers individuels.
 
-- **Niveau programme** -- Ressources générales qui s'appliquent à l'ensemble de la série de programmes.
-- **Niveau étude** -- Documents liés à une étude spécifique au sein d'un programme.
-- **Niveau leçon** -- Ressources pour une leçon individuelle.
+La liste couvre les fichiers qu'utilise réellement cette leçon. Les fournisseurs rattachent certains ensembles à une étude ou à un programme entier ; ceux-ci apparaissent sous chaque leçon qui s'en sert. Vous ne trouverez donc pas d'espace distinct de téléchargements sur les pages de programme ou d'étude.
 
-Pour télécharger des documents :
-
-1. Accédez à la page de la leçon, de l'étude ou du programme.
-2. Recherchez la section **Téléchargements** ou **Ressources** sur la page.
-3. Cliquez sur le nom d'un fichier pour le télécharger sur votre appareil.
-
-Les fichiers sont généralement au format PDF et prêts à imprimer.
-
-## Préparer le cours
+## Préparer le cours {#preparing-for-class}
 
 Une bonne habitude consiste à vérifier les documents téléchargeables quelques jours avant le cours :
 
@@ -55,15 +48,15 @@ Une bonne habitude consiste à vérifier les documents téléchargeables quelque
 4. Mettez de côté les documents à emporter pour les distribuer à la fin du cours.
 
 :::info
-Certains fournisseurs incluent tous leurs documents au niveau de l'étude plutôt que de les joindre aux leçons individuelles. Si vous ne voyez pas de téléchargements sur une page de leçon spécifique, vérifiez la page de l'étude ou du programme parent.
+Les téléchargements sont comptabilisés afin que les fournisseurs puissent voir comment leur programme est utilisé. Vous n'avez pas besoin d'être connecté pour télécharger, mais si vous l'êtes, votre église figure dans les statistiques du fournisseur.
 :::
 
 :::tip
 Créez une liste de vérification hebdomadaire pour vos bénévoles qui inclut le téléchargement et l'impression des documents. Cela garantit que rien n'est oublié avant le dimanche matin.
 :::
 
-## Articles connexes
+## Articles connexes {#related-articles}
 
-- [Guides des bénévoles](./volunteer-guides.md) -- Partager des instructions spécifiques au rôle avec votre équipe
-- [Mode présentation](./presenter-mode.md) -- Afficher la leçon sur un écran pendant le cours
+- [Guides des bénévoles](./volunteer-guides.md) -- Imprimer le script de la leçon pour votre équipe
+- [Mode présentateur](./presenter-mode.md) -- Afficher les médias de la leçon sur un écran pendant le cours
 - [Consulter les leçons](../browsing/viewing-lessons.md) -- Naviguer vers les leçons et explorer leur contenu

@@ -50,11 +50,39 @@ Begge startmalene er tilpasset standard termoetiketter på 3,5 × 1,1 tommer (Br
 
 En etikett er bygget opp av blokker – enkeltstående innholdselementer plassert på etiketten. Klikk på en knapp i panelet **Add Block** for å legge til en:
 
-- **Fields** – henter inn en verdi når etiketten skrives ut. Navnelapper tilbyr **Display Name**, **First Name**, **Last Name**, **Nickname**, **Nametag Notes** (merknadene på personens post), **Birthday This Week** (sann når personens bursdag faller innenfor 3 dager før eller etter innsjekkingsdatoen), **Sessions** (gudstjenestetidspunktene og rommene de har sjekket inn til), **Security Code**, **Date** og **Church Name**. Hentelapper tilbyr **Children**, **Children & Allergies**, **Security Code**, **Date** og **Church Name**.
+- **Fields** – henter inn en verdi når etiketten skrives ut. Navnelapper og hentelapper tilbyr ulike felt (se [Felt for navnelapper og hentelapper](#nametag-and-pickup-slip-fields) nedenfor).
 - **Text** – fast tekst du skriver inn (til overskrifter, etiketter eller instruksjoner)
 - **Barcode** – en strekkode av typen Code 128 eller Code 39 for et felt, for eksempel sikkerhetskoden
 - **QR Code** – en QR-kode for et felt
 - **Box** – et rektangel med valgfri fyllfarge og kantlinje
+
+### Felt for navnelapper og hentelapper {#nametag-and-pickup-slip-fields}
+
+Navnelapper tilbyr disse feltene:
+
+| Felt | Det som skrives ut |
+|-------|-------------|
+| **Display Name**, **First Name**, **Last Name**, **Nickname** | Personens navn fra posten deres |
+| **Nametag Notes** | **Name Tag Notes** på personens post, for eksempel allergier |
+| **Birthday This Week** | `true` når personens bursdag faller innenfor 3 dager før eller etter innsjekkingsdatoen (nyttig i en betingelse) |
+| **Age** | Personens alder i hele år. Barn under 2 år skrives ut i måneder i stedet, for eksempel `18 mo`. Tomt når det ikke finnes en fødselsdato. |
+| **Grade** | Klassetrinnet på personens post, for eksempel `PreK` eller `3` |
+| **Birth Date** | Personens fødselsdato, i datoformatet til kioskens nettbrett |
+| **Check-in Type** | **Member**, **Guest** eller **Volunteer**, slik det ble valgt på husstandskjermen på kiosken |
+| **Checked In By Name** | Navnet på voksenpersonen som sjekket familien inn ved kiosken |
+| **Checked In By Phone** | Telefonnummeret til den voksne (mobil, deretter hjemme, deretter jobb) |
+| **Sessions** | Gudstjenestetidspunktene og rommene personen sjekket inn til |
+| **Security Code**, **Date**, **Church Name** | Sikkerhetskoden for henting, dagens dato og menighetens navn |
+
+Hentelapper tilbyr **Children**, **Children & Allergies**, **Security Code**, **Date** og **Church Name**.
+
+Den innebygde navnelappen som skrives ut når du ikke har noen maler, inneholder ikke Age, Grade, Birth Date, Check-in Type eller Checked In By. Hvis du vil skrive ut dem, legger du dem til i en egen mal.
+
+**Checked In By** er personen hvis navn eller telefonnummer familien søkte etter på kiosken, men bare når personen tydelig er voksen: ikke merket **Child** i husstanden, og enten 18 år eller eldre etter fødselsdato, eller **Head** eller **Spouse** i husstanden når det ikke finnes en fødselsdato. Hvis det ble søkt etter et barns navn, eller hvis ingenting viser at personen er voksen, skrives disse to feltene ut tomme. Legg til en **Condition** med **Is not blank**, slik at en tom linje «Checked in by» ikke skrives ut.
+
+:::tip
+Bruk **Check-in Type** for at frivilligbrikker skal se annerledes ut. For eksempel kan du legge til en boks eller et tekstfelt med «VOLUNTEER» med betingelsen **Check-in Type** **Equals** **Volunteer**, eller vise en blokk med «Welcome!» bare for gjester.
+:::
 
 ### Plassere og style blokker {#positioning-and-styling-blocks}
 
@@ -65,7 +93,7 @@ Dra en blokk på etiketten for å flytte den, eller klikk på den og bruk panele
 - **Align** – Left, Center eller Right
 - **Symbology** og **Value** – for strekkoder og QR-koder
 - **Fill** og **Border** – for bokser
-- **Condition** – **Always** viser blokken. Velg et felt for å vise blokken bare når feltet **Is not blank**, **Is blank**, **Equals** eller **Does not equal** en verdi. For eksempel: vis merknader for navnelappen bare når de er fylt ut, eller vis en bursdagsgrafikk bare når **Birthday This Week** er lik `true`.
+- **Condition** – **Always** viser blokken. Velg et felt for å vise blokken bare når feltet **Is not blank**, **Is blank**, **Equals** eller **Does not equal** en verdi. For eksempel: vis merknader for navnelappen bare når de er fylt ut, eller vis en bursdagsgrafikk bare når **Birthday This Week** er lik `true`. Når betingelsens felt er **Check-in Type**, er **Value** en liste med **Member**, **Guest** og **Volunteer** i stedet for en tekstboks, og den passer uansett hvilket språk kiosken bruker.
 
 Klikk **Remove Block** for å slette den valgte blokken.
 

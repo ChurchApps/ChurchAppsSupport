@@ -1,13 +1,13 @@
 ---
 title: "Clés API"
-description: "Créez, limitez par périmètre et révoquez des clés API B1 dans B1 Admin pour les scripts serveur et les connecteurs Zapier, Make ou Google Sheets, sans flux OAuth complet."
+description: "Créez, limitez par périmètre et révoquez des clés API B1 dans B1 Admin pour les scripts côté serveur et les connecteurs tels que Zapier, sans configurer de flux OAuth complet."
 ---
 
 # Clés API
 
 <div class="article-intro">
 
-Les clés API (jetons d'accès personnels) sont le moyen le plus simple de vous authentifier auprès de l'API B1 depuis un script côté serveur, un connecteur tiers (Zapier, Make, Google Sheets), ou partout où un flux OAuth complet serait excessif. Une clé est liée à une personne précise dans une église précise et hérite des autorisations de cette personne, restreintes par un ensemble facultatif de périmètres (scopes).
+Les clés API (jetons d'accès personnels) sont le moyen le plus simple de vous authentifier auprès de l'API B1 depuis un script côté serveur, un connecteur tiers tel que Zapier, ou partout où un flux OAuth complet serait excessif. Une clé est liée à une personne précise dans une église précise et hérite des autorisations de cette personne, restreintes par un ensemble facultatif de périmètres (scopes).
 
 </div>
 
@@ -68,7 +68,7 @@ Un périmètre **restreint** ce que peut faire une clé — il ne peut jamais ac
 Les périmètres `write` incluent implicitement le `read` correspondant. Les autorisations d'administrateur de serveur et de domaine ne sont volontairement pas exposées comme périmètres — une identité limitée ne peut jamais s'élever à l'administration du site.
 
 :::tip
-Si vous utiliserez la clé pour enregistrer des webhooks (par exemple pour une intégration Zapier ou Make), la clé a besoin de `settings:write`. Une clé avec uniquement `people:read` échoue silencieusement avec une erreur 403 sur `POST /membership/webhooks`.
+Si vous utiliserez la clé pour enregistrer des webhooks (par exemple pour une intégration Zapier), la clé a besoin de `settings:write`. Une clé avec uniquement `people:read` échoue silencieusement avec une erreur 403 sur `POST /membership/webhooks`.
 :::
 
 ## Utiliser une clé {#using-a-key}
@@ -98,7 +98,7 @@ Une clé révoquée cesse de fonctionner immédiatement — il n'y a aucune pér
 ## Bonnes pratiques {#best-practices}
 
 - **Une clé par intégration.** En cas de compromission, vous révoquez une seule clé sans casser les autres.
-- **Créez les périmètres les plus restreints possibles.** Un export vers Google Sheets n'a besoin que de `people:read`, pas de `settings:write`.
+- **Créez les périmètres les plus restreints possibles.** Un script qui ne fait que lire les personnes n'a besoin que de `people:read`, pas de `settings:write`.
 - **Liez la clé à un compte de service, pas à un membre du personnel réel.** Si un membre du personnel part, son accès à B1 prend fin — et avec lui toutes les clés créées sous son identité.
 - **Conservez les clés dans un gestionnaire de secrets** (variables d'environnement de votre hébergeur, AWS Secrets Manager, etc.) — jamais dans un dépôt de code source.
 - **Renouvelez les clés** si vous soupçonnez une exposition : créez une nouvelle clé, mettez à jour l'intégration, puis supprimez l'ancienne.
@@ -112,4 +112,4 @@ Les clés API conviennent lorsque **votre église est la seule à utiliser l'int
 | Qui l'installe | Un seul administrateur d'église | Chaque administrateur d'église autorise l'application |
 | En-tête d'authentification | `Authorization: Bearer cak_…` | `Authorization: Bearer <jwt>` |
 | Durée de vie du jeton | Jusqu'à révocation | Accès ≈ 7 jours, actualisation ≈ 90 jours |
-| Idéal pour | Scripts internes, connecteurs Zapier/Make/Sheets | Applications tierces multi-locataires |
+| Idéal pour | Scripts internes, connecteurs tels que Zapier | Applications tierces multi-locataires |

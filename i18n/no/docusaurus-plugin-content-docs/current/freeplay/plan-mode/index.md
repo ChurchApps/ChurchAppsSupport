@@ -29,8 +29,9 @@ Vil du at gjeldende plan skal spilles av av seg selv til et fastsatt tidspunkt? 
 3. Når den er paret, laster FreePlay gjeldende plan og laster ned all tilhørende media
 4. Trykk **Start plan** for å begynne avspillingen
 
-TV-en forblir knyttet til plantypen. Hver uke henter den automatisk den nyeste planen og innholdet i den.
+TV-en forblir knyttet til plantypen. Hver uke henter den automatisk den nyeste planen og innholdet i den. Et element **Today's Plan** øverst i sidepanelet tar deg tilbake til skjermen for plannedlasting når som helst. Se [Spille av dagens plan](./playing-todays-plan.md).
 
 ## I denne delen
 
 - **[Pare enheten din](./device-pairing.md)** — hvordan du genererer paringskoden og skriver den inn
+- **[Spille av dagens plan](./playing-todays-plan.md)** — skjermen Today's Plan, Start Plan, oppdatering hver time, og slå av Planmodus

@@ -16,14 +16,21 @@ La section **Groupes** vous permet d'organiser les membres de votre église en m
 
 Les groupes sont organisés par **catégorie**. Une catégorie est une étiquette de premier niveau, comme « Petits groupes », « Ministères » ou « Comités ». Chaque catégorie peut contenir plusieurs groupes, ce qui permet de garder facilement les groupes apparentés ensemble.
 
-Lorsque vous ouvrez la page Groupes, vous voyez une zone **Rechercher des groupes...**, une rangée de boutons de catégories et un tableau de vos groupes. Chaque groupe affiche sa catégorie et ses étiquettes sous son nom, ainsi que le nombre de membres. Saisissez dans la zone de recherche pour trouver un groupe par nom ou par catégorie, cliquez sur **Tous** ou sur le nom d'une catégorie pour filtrer la liste (les catégories supplémentaires se trouvent sous **Autres catégories**), et cliquez sur l'en-tête de colonne **Nom** ou **Personnes** pour trier. Cliquez sur **Effacer les filtres** pour afficher à nouveau tous les groupes.
+Lorsque vous ouvrez la page Groupes, vous voyez une zone **Rechercher des groupes...**, une rangée de boutons de catégories et un tableau de vos groupes. Chaque groupe affiche sa catégorie et ses étiquettes sous son nom, ainsi que le nombre de membres. Saisissez dans la zone de recherche pour trouver un groupe par nom ou par catégorie, cliquez sur **Tous** ou sur le nom d'une catégorie pour filtrer la liste (les cinq plus grandes catégories sont affichées sous forme de boutons ; les autres se trouvent sous **Autres catégories**), et cliquez sur l'en-tête de colonne **Nom** ou **Personnes** pour trier. Si votre église compte plusieurs [campus](../settings/campuses.md), une seconde rangée de boutons vous permet de n'afficher que les groupes d'un campus : cliquez sur le nom d'un campus, ou sur **Tous les campus** pour tous les afficher. Une ligne au-dessus du tableau compte les résultats (par exemple « 8 groupes sur 24 ») ; cliquez sur **Effacer les filtres** à côté pour afficher à nouveau tous les groupes. Cliquez sur le nom d'un groupe pour ouvrir sa page -- voir [La page du groupe](./group-page.md) pour un tour d'horizon.
+
+Les personnes disposant de l'autorisation **Modifier les groupes** voient aussi un bouton **Afficher les archivés** après les catégories, qui remplace la liste par vos groupes archivés, avec un lien **Restaurer** sur chacun. Voir [Archiver un groupe](./creating-groups.md#archiving-a-group).
 
 L'en-tête de la page comporte des boutons pour le reste de la section :
 
-- **Santé des groupes** -- Comparer l'appartenance et la présence de tous les groupes. Voir [Santé des groupes](./groups-health.md).
-- **demandes en attente** (par exemple « 2 demandes en attente ») -- Apparaît lorsque des personnes attendent pour rejoindre un groupe. Voir [Demandes d'adhésion aux groupes](./group-join-requests.md#for-administrators).
-- **Exporter** -- Télécharger la liste des groupes au format CSV.
-- **Ajouter un groupe** -- Créer un groupe. Voir [Créer des groupes](./creating-groups.md).
+- **Santé des groupes** -- Comparer l'appartenance et la présence de tous les groupes. Voir [Santé des groupes](./groups-health.md). Nécessite **Voir les membres du groupe**.
+- **demandes en attente** (par exemple « 2 demandes en attente ») -- Apparaît, pour les personnes disposant de **Modifier les membres du groupe**, lorsque des personnes attendent pour rejoindre un groupe. Voir [Demandes d'adhésion aux groupes](./group-join-requests.md#for-administrators).
+- **Partager** -- Obtenir un lien et un code QR vers la page publique des groupes de votre église. Voir [Partager le lien d'un groupe](./creating-groups.md#sharing-a-group-link).
+- **Exporter** -- Télécharger la liste des groupes au format CSV (`groups.csv`). Elle comporte une ligne par groupe, avec des colonnes telles que **Nom**, **Catégorie**, **Identifiant du campus**, **Politique d'adhésion**, **Heure de réunion**, **Lieu de réunion**, **Étiquettes**, **Nombre d'étiquettes**, **Nombre de membres** et **Balises**, ainsi que les autres paramètres du groupe. Nécessite **Modifier les groupes**.
+- **Ajouter un groupe** -- Créer un groupe. Voir [Créer des groupes](./creating-groups.md). Nécessite **Modifier les groupes**.
+
+:::info
+La liste n'affiche que les groupes réguliers. Les équipes de service et les ministères se gèrent depuis [Service](../serving/index.md), et les [groupes confidentiels](./creating-groups.md#configuring-group-settings) sont masqués aux personnes qui n'en sont pas membres, sauf si elles disposent de **Voir les membres du groupe**, **Modifier les groupes** ou **Voir les personnes**.
+:::
 
 ## Ce que vous pouvez faire {#what-you-can-do}
 
@@ -31,15 +38,23 @@ Voici ce que vous pouvez accomplir dans la section Groupes :
 
 1. **Créer et organiser les groupes** -- Ajoutez de nouveaux groupes dans des catégories pour refléter la structure de votre église. Voir [Créer des groupes](./creating-groups.md).
 
-2. **Gérer les membres des groupes** -- Ajoutez et retirez des membres, désignez des responsables et communiquez avec vos groupes. Voir [Membres du groupe](./group-members.md).
+2. **Trouver votre chemin dans un groupe** -- La page de chaque groupe affiche ses détails et ses indicateurs d'état, ses actions, ainsi que des résumés de ses membres, de ses séances, de son calendrier, de ses formulaires, de ses notes et de sa santé. Voir [La page du groupe](./group-page.md).
 
-3. **Planifier des événements** -- Chaque groupe peut avoir son propre calendrier pour les réunions, les événements et les activités récurrentes. Voir [Calendrier du groupe](./group-calendar.md).
+3. **Gérer les membres des groupes** -- Ajoutez et retirez des membres, désignez des responsables et communiquez avec vos groupes. Voir [Membres du groupe](./group-members.md).
 
-4. **Gérer les demandes d'adhésion** -- Lorsqu'un groupe utilise la politique d'adhésion **Demande**, examinez et approuvez ou refusez les demandes d'adhésion reçues de personnes qui veulent rejoindre le groupe. Voir [Demandes d'adhésion aux groupes](./group-join-requests.md).
+4. **Planifier des événements** -- Chaque groupe peut avoir son propre calendrier pour les réunions, les événements et les activités récurrentes. Voir [Calendrier du groupe](./group-calendar.md).
 
-5. **Exporter les données des groupes** -- Téléchargez les listes de membres de n'importe quel groupe au format CSV pour les utiliser dans des tableurs ou des envois postaux. Voir [Membres du groupe](./group-members.md#exporting-group-data) pour les instructions d'exportation.
+5. **Gérer les demandes d'adhésion** -- Lorsqu'un groupe utilise la politique d'adhésion **Demande**, examinez et approuvez ou refusez les demandes d'adhésion reçues de personnes qui veulent rejoindre le groupe. Voir [Demandes d'adhésion aux groupes](./group-join-requests.md).
 
-6. **Vérifier la santé des groupes** -- Consultez la croissance de l'appartenance, le désabonnement et la présence de chaque groupe dans un seul tableau. Voir [Santé des groupes](./groups-health.md).
+6. **Enregistrer la présence** -- Les groupes qui suivent la présence ont des séances où vous marquez qui est venu, imprimez les feuilles d'appel et exportez les résultats. Voir [Enregistrer la présence](../attendance/recording-attendance.md).
+
+7. **Exporter les données des groupes** -- Téléchargez les listes de membres de n'importe quel groupe au format CSV pour les utiliser dans des tableurs ou des envois postaux. Voir [Membres du groupe](./group-members.md#exporting-group-data) pour les instructions d'exportation.
+
+8. **Vérifier la santé des groupes** -- Consultez la croissance de l'appartenance, le désabonnement et la présence de chaque groupe dans un seul tableau. Voir [Santé des groupes](./groups-health.md).
+
+## Qui peut faire quoi
+
+B1 Admin n'affiche chaque bouton qu'aux personnes dont le rôle le permet. En bref : **Modifier les groupes** gère les groupes eux-mêmes (ajouter, modifier, dupliquer, archiver, supprimer, exporter) ; **Voir les membres du groupe** et **Modifier les membres du groupe** couvrent la consultation et la modification de l'appartenance, l'approbation des demandes d'adhésion et l'envoi de courriels ou de notifications aux membres ; **Modifier la présence** et **Voir la présence** couvrent les séances ; et les responsables de groupe disposent des notes du responsable, des formulaires liés et de l'impression des listes pour leurs propres groupes. Le tableau complet se trouve dans [La page du groupe](./group-page.md#who-can-do-what).
 
 ## Premiers pas {#getting-started}
 

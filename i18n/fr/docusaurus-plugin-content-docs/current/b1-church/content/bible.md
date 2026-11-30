@@ -44,7 +44,7 @@ Le lecteur occupe toute la zone de contenu de la page, vous offrant un espace co
 Dans le portail des membres (`/mobile/bible`), le livre, le chapitre et la traduction que vous avez sélectionnés sont mémorisés sur cet appareil, de sorte que le lecteur se rouvre là où vous vous étiez arrêté. Le lecteur du site web commence toujours à la Genèse 1.
 :::
 
-Si le lecteur ne parvient pas à se charger, la page le signale et propose un bouton pour lire sur Bible.com à la place (le portail des membres propose aussi Biblia.com).
+Si le lecteur ne parvient pas à se charger, la page le signale et propose un bouton pour lire sur Bible.com à la place. Le portail des membres affiche le message « Le lecteur intégré n'a pas pu se charger. Vous pouvez toujours ouvrir la Bible dans votre navigateur. » avec les boutons **Ouvrir Bible.com** et **Ouvrir Biblia.com**, suit le thème clair ou sombre de l'application, et commence au chapitre 1 lorsqu'on choisit un nouveau livre.
 
 :::tip
 Vous pouvez ajouter la page Bible à vos favoris dans votre navigateur pour y revenir rapidement lors de votre lecture quotidienne. Associez-la au [Verset du jour](./verse-of-the-day.md) pour une inspiration quotidienne tirée des Écritures.

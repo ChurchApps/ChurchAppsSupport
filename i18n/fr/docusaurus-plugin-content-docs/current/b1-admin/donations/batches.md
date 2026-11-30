@@ -29,7 +29,7 @@ Lorsque vous accédez à **Dons > Lots**, vous voyez la liste de vos lots. Chaqu
 - **Total** -- le montant total en dollars
 - **Statut** -- **Ouvert** ou **Fermé** (voir [Fermer et rouvrir un lot](#closing-and-reopening-a-batch))
 
-Au-dessus de la liste, des boutons par année vous permettent d'afficher uniquement les lots d'une année, ou **Tous** les lots. Un résumé sur une ligne indique le nombre de lots, le nombre de dons et le montant total des lots affichés.
+Au-dessus de la liste, des boutons par année vous permettent d'afficher uniquement les lots d'une année, ou **Tous** les lots. À côté, les boutons de statut **Tous**, **Ouverts** et **Fermés** filtrent la liste selon le statut. La page s'ouvre sur **Ouverts**, afin que vous voyiez les lots encore en cours de traitement, et les lots terminés sont accessibles en un clic sous **Fermés** ou **Tous**. Si tous les lots sont fermés, la liste l'indique et vous renvoie vers **Tous**. Un résumé sur une ligne indique le nombre de lots, le nombre de dons et le montant total des lots affichés.
 
 ## Créer un nouveau lot {#creating-a-new-batch}
 
@@ -46,7 +46,7 @@ Votre nouveau lot apparaît dans la liste, prêt à recevoir des dons.
 - **Modifier les détails du lot** -- cliquez sur le bouton **Modifier** sur la ligne d'un lot (ou sur **Modifier le lot** en haut d'un lot ouvert) pour changer son nom ou sa date. Seules les personnes disposant de l'autorisation **Modifier les dons** voient le bouton **Supprimer** à cet endroit ; supprimer un lot retire les dons qu'il contient, et si vous le supprimez depuis sa propre page, vous revenez à la liste des lots.
 - **Trier** -- utilisez les en-têtes de colonnes pour trier les lots par nom ou par date.
 - **Exporter** -- cliquez sur **Exporter** en haut de la page pour télécharger les lots affichés sous forme de tableur (CSV).
-- **Événements en échec** -- si votre passerelle de paiement a signalé des problèmes, un bouton **Événements en échec** (avec le nombre d'événements non résolus) apparaît en haut de la page. Cliquez dessus pour afficher ou masquer la liste des événements sous les lots.
+- **Événements en échec** -- si votre passerelle de paiement a signalé des problèmes, un bouton **Événements en échec** (avec le nombre d'événements non résolus) apparaît en haut de la page. Cliquez dessus pour afficher ou masquer la liste des événements sous les lots, où vous pouvez marquer chacun comme résolu. Voir [Événements de passerelle en échec sur la page des lots](failed-gifts.md#failed-gateway-events-on-the-batches-page).
 - **Importer depuis Stripe** -- cliquez sur **Importer les transactions Stripe manquantes** en haut de la page pour ouvrir l'outil [Importation Stripe](stripe-import.md). Ce bouton n'apparaît que lorsque la passerelle de dons de votre église est Stripe.
 
 ## Qui a saisi chaque don {#who-entered-each-gift}
@@ -88,7 +88,7 @@ Une configuration courante consiste à créer un rôle « Équipe de comptage »
 Ouvrez un lot et cliquez sur **Imprimer** au-dessus de la liste des dons pour imprimer une copie papier destinée à votre équipe de comptage ou à vos registres de dépôt. L'impression comprend :
 
 - L'en-tête de votre église -- votre logo (le **logo pour fond clair** de [Site web > Apparence](../website/appearance.md), si vous en avez téléversé un), avec le nom de votre église en dessous -- puis le nom du lot et la date du lot
-- Chaque don du lot, avec le nom du donateur, la personne qui l'a saisi, le mode de paiement, les notes, la date et le montant (les dons remboursés sont barrés et marqués comme remboursés)
+- Chaque don du lot, avec le nom du donateur, la personne qui l'a saisi, le mode de paiement, les notes, la date et le montant (les dons remboursés sont barrés et marqués comme remboursés, et ne sont pas inclus dans les sous-totaux)
 - **Sous-totaux par fonds** -- le total donné à chaque fonds dans le lot
 - **Total du lot** -- le montant total de l'ensemble du lot
 
@@ -111,3 +111,5 @@ Nommez vos lots de façon cohérente pour les retrouver facilement plus tard. In
 ## Étapes suivantes {#next-steps}
 
 Une fois que vous avez un lot, consultez [Enregistrer des dons](recording-donations.md) pour apprendre à y ajouter des dons individuels. Vous pouvez aussi [importer les transactions Stripe](stripe-import.md) pour créer automatiquement des lots à partir des dons en ligne.
+
+Vous cherchez la page **Lots** sous **Paramètres** ? Elle suit les modifications et importations groupées de personnes et de groupes afin de pouvoir les annuler ; voir [Lots (Paramètres)](../settings/batches.md).

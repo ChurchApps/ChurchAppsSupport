@@ -26,7 +26,7 @@ La aplicación de Zapier de VOMO expone cuatro disparadores instantáneos y cuat
 
 | Dirección | Disparador | Acción |
 |---|---|---|
-| VOMO → B1 | VOMO Membership (creada) | B1: Find Person → Create Person (si es nueva) |
+| VOMO → B1 | VOMO Membership (creada) | B1: Find or Create Person |
 | VOMO → B1 | Registro de entrada en el quiosco de VOMO | B1: Add Group Member a un grupo "Sirviendo actualmente", o registrar como asistencia |
 | B1 → VOMO | B1 `person.created` | VOMO: Find Organizer (por correo electrónico); si no existe, un paso personalizado |
 | Ambas | VOMO Participation (inscripciones) | B1: Add Group Member a un grupo específico del proyecto |
@@ -47,10 +47,10 @@ Las acciones de VOMO se limitan a **redactar proyectos** y **buscar** organizado
 ### 2. Cree el Zap de sincronización de membresía {#2-build-the-membership-sync-zap}
 
 1. **Disparador**: VOMO: Membership (evento = `created`).
-2. **Acción**: B1.church: Find Person, por correo electrónico.
+2. **Acción**: B1.church: Find or Create Person, por correo electrónico (asigne nombre, apellido y correo electrónico de los voluntarios que son nuevos).
 3. **Acción**: B1.church: Add Group Member, agregando a la persona del paso 2 al grupo de voluntarios correspondiente.
 
-   *Find Person* de B1 detiene el Zap con un error "No person found" cuando nadie coincide. Para los voluntarios que todavía no están en B1, active el manejo de errores de Zapier para el paso Find Person y, en su ruta de error, ejecute B1.church: Create Person y luego Add Group Member.
+   *Find or Create Person* compara la dirección de correo electrónico completa y agrega al voluntario a B1 cuando nadie la tiene, así que los voluntarios que todavía no están en B1 no necesitan un paso aparte.
 4. Active el Zap. Los nuevos voluntarios de VOMO ahora aparecerán en B1 con la membresía de grupo correcta.
 
 ### 3. (Opcional) Cree el Zap de registro de entrada en el quiosco {#3-optional-build-the-kiosk-check-in-zap}
@@ -58,8 +58,8 @@ Las acciones de VOMO se limitan a **redactar proyectos** y **buscar** organizado
 1. **Disparador**: VOMO: Kiosk
 2. **Acción**: B1.church: Find Person (por correo electrónico)
 3. **Acción**: elija una opción:
-   - *Si lo trata como asistencia*: Webhooks by Zapier POST al endpoint `/attendance/visits` de B1 (la aplicación de Zapier de B1 todavía no tiene una acción *Record Attendance* propia). La [clave de API](/docs/developer/api/api-keys) de B1 va en el encabezado `Authorization: Bearer cak_…`.
-   - *Si lo trata como membresía de grupo*: B1.church: Add Group Member a un grupo "Sirviendo actualmente (hoy)", y un segundo Zap más tarde ese día los quita mediante una limpieza programada.
+   - *Si lo trata como asistencia*: Webhooks by Zapier POST al endpoint `/attendance/visits` de B1 (la aplicación de Zapier de B1 no tiene una acción *Record Attendance*). La [clave de API](/docs/developer/api/api-keys) de B1 va en el encabezado `Authorization: Bearer cak_…`.
+   - *Si lo trata como membresía de grupo*: B1.church: Add Group Member a un grupo "Sirviendo actualmente (hoy)", y un segundo Zap más tarde ese día los quita con B1.church: Remove Group Member.
 
 ## Recetas comunes {#common-recipes}
 
@@ -69,7 +69,7 @@ Las acciones de VOMO se limitan a **redactar proyectos** y **buscar** organizado
 - **Acción**: Filter by Zapier por el id del proyecto, y luego
 - **Acción**: B1.church: Add Group Member a un grupo de B1 cuyo nombre refleje el proyecto de VOMO.
 
-Cuando termine el proyecto de VOMO, borre manualmente el grupo de B1 (o combine esto con un disparador de *Participation deleted* que los quite).
+Cuando termine el proyecto de VOMO, borre manualmente el grupo de B1 (o combine esto con un disparador de *Participation deleted* y B1.church: Remove Group Member).
 
 ### Enviar un mensaje de texto de "gracias por inscribirse" {#send-a-thanks-for-signing-up-text-via-sms}
 

@@ -26,10 +26,10 @@ description: "Zapier로 Subsplash 헌금, 새 사람, 양식 응답을 B1에 연
 
 | Subsplash 트리거 | B1 작업 |
 |---|---|
-| New Donation | Find Person → Add Donation (없으면 Create Person) |
+| New Donation | Find or Create Person → Add Donation |
 | New Pledge | Add Donation(`notes` = "Pledge: …") |
 | New Person Created | Create Person |
-| Person Updated Profile | (직접 대응하는 B1 작업 없음 — 수동 검토를 위해 Google 시트에 기록) |
+| Person Updated Profile | Find Person → Update Person (이름, 이메일, 휴대폰 번호) |
 | New Form Response | Create Person + (선택 사항) 양식을 기준으로 Add Group Member |
 
 현재 Subsplash 앱이 지원하는 방향은 Subsplash → B1뿐입니다.
@@ -52,10 +52,10 @@ B1Admin에서: **Settings → Developer → API Keys → New API Key**. 권한 �
 ### 3. "헌금 기록" Zap 만들기 {#3-build-the-record-a-donation-zap}
 
 1. **Trigger** — Subsplash: New Donation
-2. **Action** — B1.church: Find Person(이메일 기준)
+2. **Action** — B1.church: Find or Create Person(이메일 기준. 처음 헌금하는 사람을 위해 이름, 성, 이메일을 매핑하세요)
 3. **Action** — B1.church: Add Donation. 2단계에서 가져온 사람의 id를 사용하고, 금액, 날짜, 기금, 방법 = "Online", 메모 = Subsplash 거래 id를 매핑하세요.
 
-B1의 *Find Person*은 일치하는 사람이 없으면 "No person found" 오류와 함께 Zap을 중단하므로, Filter나 Path 단계로는 분기할 수 없습니다. 첫 헌금자를 처리하려면 Find Person 단계에 Zapier의 오류 처리를 켜고, 오류 경로에서 B1.church: Create Person → B1.church: Add Donation(새로 만든 사람의 id 사용)을 실행하세요.
+*Find or Create Person*은 헌금자의 이메일 주소 전체를 기준으로 일치하는 사람을 찾고, 일치하는 사람이 없으면 B1에 추가합니다. 따라서 처음 헌금하는 사람을 위해 별도의 단계가 필요하지 않습니다. *Find Person* 작업은 더 엄격한 선택입니다. 일치하는 사람이 없으면 "No person found" 오류와 함께 Zap을 중단합니다.
 
 Zap을 켜세요. 이후의 Subsplash 헌금은 몇 초 안에 **B1Admin → Donations**에 들어옵니다.
 

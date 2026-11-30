@@ -48,8 +48,10 @@ Dopo l'associazione, FreePlay carica il piano attuale per quel tipo di piano. Mo
 Quando tutti i file multimediali sono stati scaricati, compare il pulsante **Avvia piano**. Premi **Seleziona** sul telecomando per avviare la riproduzione.
 
 :::tip
-Il piano si aggiorna automaticamente ogni ora. Se qualcuno aggiorna il piano durante la giornata, FreePlay recepisce le modifiche da solo.
+Il piano si aggiorna automaticamente ogni ora mentre questa schermata è aperta, e di nuovo ogni volta che FreePlay si avvia. Se qualcuno aggiorna il piano durante la giornata, FreePlay recepisce le modifiche da solo. Vedi [Riprodurre il piano di oggi](./playing-todays-plan.md) per il resto di questa schermata.
 :::
+
+Se la TV non riesce a raggiungere internet, FreePlay mostra invece **Offline: l'accesso a internet non è al momento disponibile**. Quando il piano era stato scaricato in precedenza, un pulsante **Avvia** ti permette comunque di riprodurlo.
 
 ## Se l'associazione non riesce
 
@@ -62,5 +64,6 @@ I codici di associazione scadono dopo 15 minuti. FreePlay mostra automaticamente
 ## Articoli correlati
 
 - **[Panoramica della modalità piano](./index.md)** - In cosa la modalità piano differisce dalla modalità programmata
+- **[Riprodurre il piano di oggi](./playing-todays-plan.md)** - Avvia il piano, mantienilo aggiornato e disattiva la modalità piano
 - **[Associare uno schermo](../scheduled-mode/pairing-a-screen.md)** - Associa la stessa TV a un calendario in FreePlay Admin
 - **[Riproduzione dei contenuti](../content-providers/playing-content.md)** - Controlli del lettore per la riproduzione del piano

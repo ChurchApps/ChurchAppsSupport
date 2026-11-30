@@ -13,7 +13,7 @@ description: "ChurchApps B1 的所有连接方式概览：REST API、API 密钥�
 
 ## 接口概览
 
-进出系统的方式共有六种，它们都共享同一个认证层：
+进出系统的方式共有六种，它们共享同一个认证层，另外还有[嵌入](#embeds)，它不使用任何凭证：
 
 - **[REST API](../api/api-keys.md)** —— 整个产品接口，可从任何语言使用 bearer token 调用。
 - **[API 密钥](../api/api-keys.md)** —— 最简单的凭证：一个绑定到某教会中某个人员的 `cak_…` 令牌。
@@ -22,7 +22,7 @@ description: "ChurchApps B1 的所有连接方式概览：REST API、API 密钥�
 - **[MCP 服务器](../api/mcp.md)** —— 位于 `/mcp` 的、面向 AI 的 REST API 封装。
 - **[内容提供方](../freeplay-content-provider.md)** —— 外部媒体库进入 FreePlay 和 B1 应用的入站路径。
 
-除内容提供方外，其他所有功能都由单一的单体 API（[Api](https://github.com/ChurchApps/Api) 代码仓库）提供服务，其各模块挂载在稳定的基础路径下——`/membership`、`/giving`、`/attendance`、`/content`、`/messaging`、`/doing`、`/reporting` 和 `/mcp`。
+除内容提供方和嵌入外，其他所有功能都由单一的单体 API（[Api](https://github.com/ChurchApps/Api) 代码仓库）提供服务，其各模块挂载在稳定的基础路径下——`/membership`、`/giving`、`/attendance`、`/content`、`/messaging`、`/doing`、`/reporting` 和 `/mcp`。
 
 ## 整体协作方式
 
@@ -30,9 +30,9 @@ description: "ChurchApps B1 的所有连接方式概览：REST API、API 密钥�
    ┌─────────────────────┐                          ┌───────────────────────────────────────┐
    │  Third-party app     │   Bearer  cak_… / JWT    │              B1 API (Api)              │
    │  · server / SaaS     │ ───────────────────────▶ │  ┌─────────────────────────────────┐  │
-   │  · Zapier / Make     │                          │  │ CustomAuthProvider.getUser()    │  │
-   │  · Google Sheets     │                          │  │   cak_ key ─┐                    │  │
-   │  · CLI / scripts     │                          │  │   OAuth JWT ┴▶ Principal          │  │
+   │  · Zapier            │                          │  │ CustomAuthProvider.getUser()    │  │
+   │  · CLI / scripts     │                          │  │   cak_ key ─┐                    │  │
+   │                      │                          │  │   OAuth JWT ┴▶ Principal          │  │
    │  · AI client (MCP)   │ ─── POST /mcp ──────────▶ │  │   scopes filter → permissions[] │  │
    └─────────────────────┘                          │  └────────────────┬────────────────┘  │
              ▲                                        │                   ▼                    │
@@ -91,7 +91,7 @@ OAuth 访问令牌的结构与登录 JWT 完全相同——唯一的区别在于
 
 ### API 密钥
 
-一个 `cak_<prefix>.<secret>` 形式的个人访问令牌，在 **B1Admin → Settings → Developer → API Keys** 中创建。系统仅存储其 SHA-256 哈希值，原始密钥只显示一次。通过 `/membership/apiKeys` 管理（`Api/src/modules/membership/controllers/ApiKeyController.ts`）。最适用于单个教会自己的脚本，以及 Zapier、Make 和 Google Sheets 等连接器。→ **[API 密钥](../api/api-keys.md)**
+一个 `cak_<prefix>.<secret>` 形式的个人访问令牌，在 **B1Admin → Settings → Developer → API Keys** 中创建。系统仅存储其 SHA-256 哈希值，原始密钥只显示一次。通过 `/membership/apiKeys` 管理（`Api/src/modules/membership/controllers/ApiKeyController.ts`）。最适用于单个教会自己的脚本，以及 Zapier 等连接器。→ **[API 密钥](../api/api-keys.md)**
 
 ### OAuth 2.0 与连接应用
 
@@ -119,6 +119,10 @@ OAuth 访问令牌的结构与登录 JWT 完全相同——唯一的区别在于
 
 **年度计划**也依托于这一路径。课程发布者（需具备 `lessons.edit` 权限）在 Lessons.church 管理后台中维护有序的第 1/2/3 周序列（LessonsApi 数据表 `yearPlans` / `yearPlanWeeks`，可选 `startMonth`，每周可设置 `anchor` 为 `easter` / `christmas`）；LessonsApi 上的 `GET /yearPlans/public` 匿名提供已上线的计划，并从课程树中为每周补全程序/研读/场地信息。B1Admin 的**服务 → 计划 → 排定课程 → 应用年度计划**会调用该端点，并为每个包含的周写入一个 DoingApi 计划（`providerId=lessonschurch`，`providerPlanId=/lessons/{programId}/{studyId}/{lessonId}/{venueId}`）。带有 `startMonth` 的计划会根据所选年份解析锚定周（复活节使用公历 computus 算法，圣诞节为不晚于 12 月 25 日的那个周日），并填充其间的周；不带 `startMonth` 的计划仍会将第 N 周映射为 `startDate + (N−1)×7` 天。来自外部 OLF 提供方的周或路径不完整的周，会在应用时跳过；教会可像编辑其他计划一样编辑生成的计划，而 FreePlay 会播放计划中的任何内容。
 
+### 嵌入 {#embeds}
+
+教会可以在自己的网站上框入 B1App 的三个页面：`/embed/donate`、`/embed/forms/{id}` 和 `/embed/calendar/{id}`（`B1App/src/app/[sdSlug]/embed/`）。公共内容设置 `embedDomains` 列出该网站的主机名（最多 10 个，由 `B1App/src/helpers/embed.ts` 中的 `parseEmbedDomains` 解析，B1Admin 在 `src/helpers/embedDomains.ts` 中做同样的处理）。对于每个主机名，B1App 中间件都会向内容安全策略的 `frame-ancestors` 指令添加 `https://{host}` 和 `https://*.{host}`，且仅限于这三条路由（精确匹配）；其他路径保持默认策略。这些页面以匿名方式渲染（不恢复会话，也不包含分析代码或自定义 JavaScript），并附带 `X-Robots-Tag: noindex, nofollow`；每当内容尺寸变化时，它们都会向父窗口发送 `{ type: "b1-embed-height", height }`，B1Admin 的 `src/helpers/embedCode.ts` 中的代码片段即利用此消息来调整 iframe 的大小。→ **[在您自己的网站上嵌入 B1](../../b1-admin/website/embedding.md)**
+
 ## 摘要
 
 | 接口 | 认证机制 | 方向 | 实现位置 | 参考 |
@@ -129,6 +133,7 @@ OAuth 访问令牌的结构与登录 JWT 完全相同——唯一的区别在于
 | Webhooks | 每个 hook 的密钥，HMAC-SHA256 签名 | 出站 | `Api/src/shared/webhooks/` + `WebhookController.ts` | [Webhooks](../api/webhooks.md) |
 | MCP 服务器 | `Bearer` JWT、OAuth JWT（通过 `/.well-known` 发现）或 `cak_…` 密钥 | 入站（AI） | `Api/src/modules/mcp/` | [MCP 服务器](../api/mcp.md) |
 | 内容提供方 | 按提供方：无 / OAuth PKCE / 设备 / 表单 | 入站内容 | `Packages/content-providers/` | [内容提供方](../freeplay-content-provider.md) |
+| 嵌入 | 无（匿名页面；框入范围受 `embedDomains` 限制） | 出站（被框入的页面） | `B1App/src/app/[sdSlug]/embed/` + `src/middleware.ts` | [嵌入](../../b1-admin/website/embedding.md) |
 
 ## 预构建连接器
 
@@ -136,8 +141,7 @@ ChurchApps 并不要求每个人都从零开始构建，而是在上述接口之
 
 - **[Slack 与 Discord](/docs/b1-admin/integrations/slack-discord)** —— webhook 的 `connectorType` 会将标准信封重塑为聊天消息；完全在 B1Admin 中配置，无需第三方账户。
 - **[Mailchimp](/docs/b1-admin/integrations/services/mailchimp)** —— `mailchimp` connectorType 会将人员同步到 Mailchimp 受众，并将群组/列表成员身份映射为标签（`Api/src/shared/webhooks/MailchimpConnector.ts`）。与聊天类连接器不同，它会针对每个事件发出自己的已认证请求（新增或更新/归档/打标签），而不是向教会提供的 URL 发送 POST；API 密钥和受众 ID 加密保存在 `webhooks.connectorConfig` 中。该同步为单向，仅包含标准合并字段。
-- **[Zapier](/docs/b1-admin/integrations/zapier)** 和 **[Make](/docs/b1-admin/integrations/make)** —— 基于 webhook 事件触发，并通过 REST API 执行操作；当 Zap/场景启用时，它们会注册自己的 webhook（需要具备 `settings:write` 权限的密钥）。Zapier 应用的源代码位于 `Integrations` 代码仓库的 `zapier/` 目录下（使用 Zapier CLI 通过 `zapier push` 部署）。
-- **[Google Sheets](/docs/b1-admin/integrations/google-sheets)** —— 一个使用 API 密钥认证的附加组件，可按需导出人员 / 捐款 / 群组 / 出勤数据。
+- **[Zapier](/docs/b1-admin/integrations/zapier)** —— 每个 webhook 事件对应一个 REST hook 触发器（共 25 个，由按 `WebhookEvents.ts` 顺序排列的 `TRIGGERS` 表生成），另有通过 REST API 执行的操作（创建和更新人员、添加捐款、添加和移除小组成员、查找人员）以及搜索（查找人员、查找小组、查找或创建人员）；当 Zap 启用时，它会注册自己的 webhook（需要具备 `settings:write` 权限的密钥）。Zapier 应用的源代码位于 `Integrations` 代码仓库的 `zapier/` 目录下（使用 Zapier CLI 通过 `zapier-platform push` 部署）。
 - **[Claude](/docs/b1-admin/integrations/claude)** 和 **[ChatGPT](/docs/b1-admin/integrations/chatgpt)** —— 指向 `/mcp` 的 MCP 客户端。
 
 对于你自己的代码，**[`@churchapps/integration-sdk`](https://www.npmjs.com/package/@churchapps/integration-sdk)**（`Packages/integration-sdk`）封装了以上所有内容：一个有类型的 REST 客户端、一个 OAuth 客户端（授权码 / 刷新 / 设备流程），以及一个带 Express 中间件的 HMAC webhook 验证器。

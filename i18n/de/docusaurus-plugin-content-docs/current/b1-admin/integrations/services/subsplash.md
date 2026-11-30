@@ -26,10 +26,10 @@ Alle unten genannten Auslöser stammen von Subsplash. Die Aktionen stammen aus B
 
 | Auslöser bei Subsplash | Aktion in B1 |
 |---|---|
-| Neue Spende | Person suchen → Spende hinzufügen (Person erstellen, falls sie fehlt) |
+| Neue Spende | Person suchen oder erstellen → Spende hinzufügen |
 | Neues Versprechen (Pledge) | Spende hinzufügen (mit `notes` = „Pledge: …“) |
 | Neue Person angelegt | Person erstellen |
-| Profil einer Person aktualisiert | (keine direkte Aktion in B1 – zur manuellen Prüfung in einer Google Tabelle protokollieren) |
+| Profil einer Person aktualisiert | Person suchen → Person aktualisieren (Name, E-Mail, Mobiltelefon) |
 | Neue Formularantwort | Person erstellen + (optional) Gruppenmitglied hinzufügen, abhängig vom Formular |
 
 Subsplash → B1 ist derzeit die einzige Richtung, die die App von Subsplash unterstützt.
@@ -52,10 +52,10 @@ Folgen Sie dem [Leitfaden zur Zapier-Integration von Subsplash](https://support.
 ### 3. Den Zap „Spende erfassen“ erstellen {#3-build-the-record-a-donation-zap}
 
 1. **Auslöser** – Subsplash: Neue Spende
-2. **Aktion** – B1.church: Person suchen (anhand der E-Mail-Adresse)
+2. **Aktion** – B1.church: Person suchen oder erstellen (anhand der E-Mail-Adresse; Vorname, Nachname und E-Mail-Adresse für neue Spendende zuordnen)
 3. **Aktion** – B1.church: Spende hinzufügen, mit der Personen-ID aus Schritt 2. Ordnen Sie Betrag, Datum, Fonds zu, setzen Sie Methode = „Online“ und Notizen = Transaktions-ID von Subsplash.
 
-Die Funktion *Person suchen* von B1 bricht den Zap mit dem Fehler „No person found“ ab, wenn niemand passt. Daher kann ein Filter- oder Pfadschritt nicht darauf verzweigen. Um Erstspender zu behandeln, aktivieren Sie die Fehlerbehandlung von Zapier für den Schritt Person suchen und führen Sie im Fehlerpfad B1.church: Person erstellen → B1.church: Spende hinzufügen aus (mit der ID der neu angelegten Person).
+*Person suchen oder erstellen* gleicht die vollständige E-Mail-Adresse der Spendenden ab und legt sie in B1 an, wenn niemand sie hat; Erstspendende brauchen daher keinen eigenen Schritt. Die Aktion *Person suchen* ist die strengere Wahl: Sie bricht den Zap mit dem Fehler „No person found“ ab, wenn niemand passt.
 
 Schalten Sie den Zap ein. Künftige Spenden über Subsplash landen innerhalb von Sekunden unter **B1Admin → Spenden**.
 

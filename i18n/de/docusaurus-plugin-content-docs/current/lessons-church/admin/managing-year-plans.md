@@ -21,15 +21,19 @@ Ein Jahresplan ist eine geordnete Liste von Lektionen – Woche 1, Woche 2, Woch
 
 ## Erstellen eines Plans
 
-1. Öffnen Sie **Admin → Jahrespläne**.
-2. Klicken Sie auf **Hinzufügen**.
-3. Geben Sie einen Namen (zum Beispiel, "Elementary 2026–27" oder "High Voltage Jahr 1") und optional Slug ein.
-4. Legen Sie optional eine **Standardvenue-Präferenz** fest – komma-getrennte Venuenamen, die verwendet werden, wenn eine Woche keine Venue angibt.
-5. Markieren Sie **Veröffentlichen**, wenn Kirchen den Plan in B1 Admin sehen sollen. Lassen Sie es ausgeschaltet für einen Entwurf.
-6. Fügen Sie Wochen von jedem Lehrplan hinzu: Wählen Sie eine **Quelle**, dann Programm, Studie, Lektion und Venue. Klicken Sie auf **Hinzufügen**. Ein einzelner Plan kann Programme mischen, wenn Sie möchten. Verwenden Sie die Pfeile, um neu zu ordnen.
-7. Speichern.
+1. Öffnen Sie **Admin** und klicken Sie im sekundären Menü auf **Jahrespläne**. Die Liste **Pläne** zeigt jeden Plan als **Veröffentlicht** oder **Entwurf**.
+2. Klicken Sie auf **Hinzufügen**. Das Formular **Neuer Plan** öffnet sich neben der Liste.
+3. Geben Sie einen **Namen** (zum Beispiel "Elementary 2026–27" oder "High Voltage Jahr 1") und optional einen **Slug** ein.
+4. Legen Sie optional eine **Standardvenue-Präferenz** fest – komma-getrennte Venuenamen. Der erste, der zu den Venues einer Lektion passt, wird beim Hinzufügen von Wochen vorausgewählt.
+5. Legen Sie optional **Jahr beginnt im** fest (zum Beispiel Januar), damit Kirchen den Plan auf ein echtes Kalenderjahr anwenden. Lassen Sie **Nicht kalendergebunden** eingestellt für einen Plan, der an einem beliebigen Datum beginnt.
+6. Markieren Sie **Veröffentlichen (für Kirchen in B1 Admin sichtbar)**, wenn Kirchen den Plan sehen sollen. Lassen Sie es ausgeschaltet für einen Entwurf.
+7. Wählen Sie unter **Eine Woche aus einem beliebigen Lehrplan hinzufügen** eine **Quelle** (Lessons.church oder einer Ihrer externen Anbieter), dann das **Programm**, die **Studienreihe**, die **Lektion** und den **Venue**, und klicken Sie auf **Hinzufügen**. Ein einzelner Plan kann Programme und Anbieter mischen. Jede Woche erscheint mit ihrer Nummer, Lektion und Venue in der Tabelle; verwenden Sie die Pfeile zum Umordnen und den Papierkorb zum Entfernen.
+8. Stellen Sie bei saisonalen Studienreihen die **Verankerung** einer Woche auf **Ostern** oder **Weihnachten**. Verankern Sie die letzte Woche der Studienreihe, damit die Reihe auf die Sonntage vor diesem Feiertag fällt.
+9. Klicken Sie auf **Speichern**.
 
-Kirchen wenden einen veröffentlichten Plan von **B1 Admin → Dienst → Pläne → Lektion planen → Jahresplan anwenden** an. Das füllt die nächsten 12–52 Wochen auf ihrem Dienst-Zeitplan. Sie bearbeiten einzelne Wochen später dort; FreePlay spielt, was immer auf dem Plan ist.
+Um einen Plan später zu bearbeiten, klicken Sie auf seinen Namen in der Liste **Pläne**; um einen zu entfernen, klicken Sie auf sein Symbol **Löschen** und bestätigen Sie.
+
+Kirchen wenden einen veröffentlichten Plan von **B1 Admin → Dienst → Pläne → Lektion planen → Jahresplan anwenden** an. Kalendergebundene Pläne fragen nach einem Zieljahr und einem Datumsbereich; andere Pläne verwenden weiterhin ein Datum für die erste Unterrichtsstunde und eine Anzahl von Wochen. Anschließend bearbeiten sie dort einzelne Wochen; FreePlay spielt, was immer auf dem Plan ist.
 
 ## Verwandte Artikel
 

@@ -18,7 +18,7 @@ Gudstjenesteplaner organiserer hvem som tjener og når. Hver plan er knyttet til
 <div class="prereqs">
 <h4>Før du begynner</h4>
 
-- Sett opp tjenestene og teamene dine i tjenesteområdet
+- Sett opp [tjenestene, teamene og plantypene](./ministries-and-teams.md) i tjenesteområdet
 - Kontroller at frivillige er lagt til i [personkatalogen](../people/adding-people.md) din og tilordnet team
 
 </div>
@@ -31,6 +31,8 @@ Gudstjenesteplaner organiserer hvem som tjener og når. Hver plan er knyttet til
 4. Klikk på en bestemt plan for å åpne den.
 
 Hver planside viser lenker tilbake til plantypen og til **Planer**, slik at du kan gå tilbake uten å bruke nettleserens tilbakeknapp.
+
+For å gå til planen før eller etter denne, bruk pilene på hver side av tjenestedatoen øverst på siden. De går gjennom planer av samme plantype i rekkefølge etter tjenestedato, og holder deg på samme side, så hvis du er på gudstjenesterekkefølgen eller teamsiden, åpner pilen den samme siden for den nabolige planen. Hold musepekeren over en pil for å se hvilken plan den går til.
 
 :::info
 Full administratortilgang er ikke nødvendig for å administrere planer. Alle som er medlem av en tjeneste, kan gå til Tjeneste og opprette, redigere og planlegge planer for sin egen tjeneste uten å trenge tillatelsen Rediger planer. Redaktører med rollen Rediger planer kan administrere planer i alle tjenester.
@@ -80,8 +82,8 @@ Klikk på navnet til en tid for å redigere eller slette den.
 1. Åpne en plan og klikk på **Administrer tjenesteteam**.
 2. Klikk på **Legg til posisjon**. I dialogen **Legg til en posisjon** velger eller skriver du inn et **kategorinavn** (for eksempel Lovsang eller Gjestfrihet), skriver inn posisjonens **navn** og **antall frivillige**, og velger en **frivilliggruppe**. For å la hvem som helst i menigheten din fylle posisjonen (ikke bare medlemmer av ett team), lar du **Frivilliggruppe** stå på **Ingen**. Kryss av for **Tillat selvpåmelding** for å la frivillige melde seg på ledige plasser selv, og legg til en valgfri **beskrivelse** som de frivillige ser når de blar i påmeldingsmulighetene. Klikk på **Lagre**.
 3. Klikk på lenken **Personer som trengs** ved siden av posisjonen (for eksempel «2 personer som trengs»).
-4. I dialogen **Tilordne posisjon** klikker du på et teammedlems navn for å tilordne dem. Hvis posisjonens frivilliggruppe er satt til **Ingen**, søker du i stedet etter hvem som helst i menigheten din og klikker på ikonet for å legge til person ved siden av personen. Klikk på **Ferdig** når du er ferdig.
-5. Tilordnede frivillige vises ved siden av posisjonen. En grønn prikk på bildet deres betyr at de har takket ja, og en rød prikk betyr at de har takket nei.
+4. I dialogen **Tilordne posisjon** klikker du på et teammedlems navn for å tilordne dem. På et stort team skriver du inn i boksen **Søk i team** for å filtrere listen etter navn; listen ruller inne i dialogen, slik at **Ferdig** alltid er synlig. Hvis posisjonens frivilliggruppe er satt til **Ingen**, søker du i stedet etter hvem som helst i menigheten din og klikker på ikonet for å legge til person ved siden av personen. Klikk på **Ferdig** når du er ferdig
+5. Tilordnede frivillige vises ved siden av posisjonen. En grønn prikk på bildet deres betyr at de har takket ja, og en rød prikk betyr at de har takket nei. En frivillig som har blokkert plandatoen, får et rødt merke **Unavailable** (se [Utilgjengelighetsdatoer](#block-out-dates)). Når en frivillig takker ja eller nei, får lederne for planens tjeneste et varsel. Hvis den frivillige oppga en grunn for å takke nei, tas den med på slutten av varselet (for eksempel «...Reason: Out of town»).
 6. Varsle de frivillige fra panelet **Validering** (se [Varsle frivillige](./plan-validation.md#notifying-volunteers)). Hvis planen bruker en [bekreftelsesarbeidsflyt](#plan-settings), starter varsling også et arbeidsflytkort som følger opp hver forespørsel til den frivillige svarer.
 
 For å endre eller fjerne et oppdrag klikker du på den frivilliges navn og klikker på **Slett** i dialogen **Rediger oppdrag**. For å endre en posisjon klikker du på navnet; **Slett** i dialogen **Rediger posisjon** fjerner posisjonen og avplanlegger alle som er tilordnet den.
@@ -89,8 +91,18 @@ For å endre eller fjerne et oppdrag klikker du på den frivilliges navn og klik
 Hver posisjon viser en tellebrikke (for eksempel «2/3», eller «1/2 påmelding» for posisjoner med selvpåmelding), slik at du ser hvor mange plasser som er fylt med et blikk. Øverst på siden for tjenesteteam viser en oppsummering («X av Y posisjoner fylt») den totale bemanningen for planen, sammen med hvor mange som fortsatt trengs. Den bytter til **Fullt bemannet** når alle posisjoner er dekket.
 
 :::tip
-Sett opp teamene dine i innstillingene for tjenesten før du oppretter planer. Da har du en klar pool av frivillige å tilordne fra.
+Sett opp [tjenesteteamene](./ministries-and-teams.md#creating-serving-teams) før du oppretter planer. Da har du en klar pool av frivillige å tilordne fra. I posisjonslisten vises teamet en posisjon henter fra, i parentes etter posisjonens navn.
 :::
+
+### Velge hvem som skal tilordnes {#choosing-who-to-assign}
+
+Dialogen **Tilordne posisjon** hjelper deg å fordele belastningen på teamet ditt:
+
+- Under hvert navn viser **Last served** datoen den personen sist tjenestegjorde på en plan før denne (avslåtte oppdrag teller ikke). Personer som aldri har tjenestegjort, viser **Hasn't served yet**.
+- Et merke **Serving that day** betyr at personen allerede er tilordnet et annet sted samme dag. Hold musepekeren over det for å se den andre posisjonen og planen.
+- Et merke **Unavailable** betyr at personen har blokkert datoen. Hold musepekeren over det for å se datoene.
+
+Listen setter folk som er ledige først, deretter folk som allerede tjenestegjør den dagen, og deretter folk som er utilgjengelige. Innenfor hver gruppe kommer den som har tjenestegjort minst nylig, først, samme rekkefølge som Automatisk tilordning bruker. Du kan fortsatt velge hvem som helst i listen, også folk merket **Serving that day** eller **Unavailable**.
 
 ### Automatisk tilordning {#auto-assign}
 
@@ -99,6 +111,21 @@ Klikk på **Automatisk tilordning** på siden for tjenesteteam for å fylle alle
 ### Planleggingspreferanser {#scheduling-preferences}
 
 I dialogen **Tilordne posisjon** klikker du på skyveikonet ved siden av et teammedlem for å angi deres **planleggingspreferanser**: **Maks antall ganger per måned**, **foretrukne gudstjenestetider** og **planlegging for husstand** (planlegg husstanden sammen, eller ikke samme dag). [Planvalidering](./plan-validation.md) varsler deg når et oppdrag strider mot disse preferansene.
+
+Frivillige kan også angi sine egne preferanser fra siden **Planer** i medlemsappen (se [Planleggingspreferanser](../../b1-church/plans/viewing-plans.md#scheduling-preferences)). Begge steder redigerer de samme preferansene.
+
+### Utilgjengelighetsdatoer {#block-out-dates}
+
+Frivillige angir vanligvis selv datoene de ikke kan tjenestegjøre, på siden **Planer** i medlemsappen. For frivillige som ikke gjør det, kan ansatte registrere utilgjengelighetsdatoer for dem på teamets side:
+
+1. Under **Tjeneste** velger du fanen for tjenesten og klikker på teamets navn i listen **Serving Teams**.
+2. Under teammedlemmene lister kortet **Block-out dates** hver medlems kommende utilgjengelighetsdatoer, med datoene **From** og **To**.
+3. Klikk på **Add block-out**, velg **Team member**, angi datoene **From** og **To**, og klikk på **Save**.
+4. For å fjerne en, klikker du på søppelbøtteikonet på raden og bekrefter.
+
+Å legge til og fjerne utilgjengelighetsdatoer på teamsiden krever tillatelsen Rediger planer.
+
+Når en frivillig har blokkert en plans dato, vises et rødt merke **Unavailable** ved siden av navnet deres i teamets posisjonsliste, i dialogen **Tilordne posisjon**, og i rutenettet i [Planoversikten](./plans-overview.md). Hold musepekeren over merket for å se de blokkerte datoene. Panelet [Validering](./plan-validation.md#blockout-dates) lister også konflikten.
 
 ### Kopiere posisjoner inn i en tom plan {#copying-positions-into-an-empty-plan}
 
@@ -127,7 +154,7 @@ Tidspunkt og innhold for påminnelser settes per **plantype**, slik at hver type
 1. Fra området **Tjeneste** velger du tjenesten som inneholder plantypen.
 2. I listen **Plantyper** klikker du på **Rediger** ved siden av plantypen.
 3. Utvid delen **Påminnelser** og slå på **Send påminnelser for planer av denne typen**.
-4. Under **Når skal påminnelsene sendes?** velger du opptil tre tidspunkter: **7 dager før**, **3 dager før**, **2 dager før**, **1 dag før** eller **Samme dag**.
+4. Under **Når skal påminnelsene sendes?** velger du opptil tre tidspunkter. Bruk hurtigvalgene (**7 dager før**, **3 dager før**, **2 dager før**, **1 dag før**, **Samme dag**) eller skriv inn et hvilket som helst antall dager opptil 14 i boksen **Other** og klikk **Add**. For en søndagsgudstjeneste er 6 dager før en mandag.
 5. Sett **klokkeslettet** påminnelsene sendes.
 6. Eventuelt legger du til en **melding**. La den stå tom for å bruke standardteksten for påminnelser.
 7. Under **Send via** velger du **Push**, **E-post** og, hvis menigheten din har en [tekstmeldingsleverandør](../settings/church-settings.md#texting) koblet til, **Tekstmelding**.
@@ -148,6 +175,17 @@ For å sende tekstmelding til alle som er planlagt over et datointervall med én
 :::info
 Hver påminnelse sendes én gang. Tekstpåminnelser sendes i tillegg til push og e-post, ikke i stedet for dem.
 :::
+
+### Varsler til ledere om bemanningshull {#leader-gap-alerts}
+
+Den samme delen **Påminnelser** kan også advare lederne i tjenesten din når en plan ikke er fullt bemannet ennå.
+
+1. Åpne plantypens del **Påminnelser** som over.
+2. Slå på **Alert ministry leaders about scheduling gaps**.
+3. Angi hvor mange dager før gudstjenesten varselet skal sendes (0 til 14; det starter på 3).
+4. Klikk på **Lagre påminnelser**.
+
+Lederne i planens tjeneste (medlemmene som er merket som ledere for tjenesten) får hver ett push-varsel og en e-post som lister opp de ubesatte posisjonene og personene som ikke har bekreftet, med en lenke til planen. Ingenting sendes når planen er fullt planlagt, og hver plan får bare varselet én gang. Varselet sendes på **Time of Day** som er satt for påminnelser (kl. 9:00 AM med mindre du endrer det), og det lagres separat fra påminnelsene til frivillige, slik at du kan bruke den ene uten den andre.
 
 ## Koble grupper til en plantype {#associating-groups-with-a-plan-type}
 
@@ -170,7 +208,22 @@ Du kan skrive ut en plan til teamet ditt. Åpne planen og klikk på **Skriv ut**
 
 Når planen har mer enn én gudstjenestetid, har utskriften en tidskolonne for hver gudstjeneste, med overskrift etter starttidspunktet. Et element som er utelatt fra en gudstjeneste (se [Inkludere elementer i bestemte gudstjenestetider](./service-order.md#including-items-in-specific-service-times)) vises med en strek i den gudstjenestens kolonne.
 
+For å gi musikerne dine notene i samme utskrift, kryss av for **Include chord charts** øverst på utskriftssiden. Hver sang i gudstjenesterekkefølgen legges til på en egen side etter planen, med tittel, artist, tonart og rekkefølge, og tekst og akkorder transponert til tonarten som er valgt for sangen i planen. Bare sanger der arrangementet har tekst i B1, får en note. Avkrysningsboksen vises bare når planen har sanger, og B1 Admin husker valget ditt i nettleseren.
+
 Utskriften utelater alt som ville vært tomt. Hvis ingen frivillige er tilordnet, finnes det ingen teamboks, og gudstjenesterekkefølgen bruker hele sidebredden. Hvis ingen elementer har en lengde, utelates kolonnen **Lengde**, og hvis planen ikke har gudstjenestetider eller lengder, utelates også kolonnen **Tid**. For å fjerne den svarte overskriftslinjen **Gudstjenesterekkefølge** med tjenestedatoen, fjern merket for **Vis overskrift for gudstjenesterekkefølge** øverst på utskriftssiden; B1 Admin husker valget ditt i den nettleseren.
+
+Utskriftssiden åpnes i en ny nettleserfane med knappene **Print** og **Close** øverst. **Print** åpner nettleserens utskriftsdialog; når du er ferdig med å skrive ut (eller avbryter), går fanen tilbake til planen.
+
+### Skrive ut en leksjonsplan
+
+Når planen er knyttet til en leksjon fra en innholdsleverandør (se [Planlegge leksjoner](./scheduling-lessons.md)), åpner **Print** i stedet en skjermfylt **Print Preview**, fordi en leksjon skrives best ut som manus og ikke som kjøreliste. Bruk fanene **Format:** øverst for å velge et oppsett:
+
+- **Lessons.church** -- ett kort per leksjonsseksjon, med seksjonens navn og listen **Materials:**, etterfulgt av hver linje og mediet.
+- **Color Coded** -- en kompakt lederveiledning. Leksjonens navn, arena og bilde står øverst på siden, og innenfor hver seksjon grupperes påfølgende linjer av samme type under en fet etikett, for eksempel **SAY**, **DO** eller **PLAY**, slik at en lærer finner neste talte del med et blikk.
+- **Script** -- den samme toppteksten etterfulgt av hver linje i hver seksjon i rekkefølge, stilt etter type, for å lese rett igjennom.
+- **Service Order** -- den vanlige kjørelisten beskrevet over, med teamboksen, tidspunktene og alternativene **Show Service Order heading** og **Include chord charts**.
+
+Leksjonsformatene tar bare med seksjonene og linjene du beholdt i planen: alt du tok ut under [redigering av en leksjonsseksjon](./service-order.md#editing-a-lesson-section), er også utelatt fra utskriften. Klikk på **Print** i forhåndsvisningens verktøylinje for å sende det valgte formatet til skriveren, eller **Close** for å gå tilbake til planen.
 
 :::info
 Planer er organisert etter tjeneste. Pass på at du er på riktig fane for tjeneste før du oppretter eller ser på planer.
@@ -178,6 +231,7 @@ Planer er organisert etter tjeneste. Pass på at du er på riktig fane for tjene
 
 ## Neste steg {#next-steps}
 
+- Legg til tjenester, tjenesteteam og plantyper i [Tjenester, team og plantyper](./ministries-and-teams.md)
 - Bruk [Planoversikten](./plans-overview.md) for å se alle kommende oppdrag over flere uker i ett rutenett, finne ubesatte posisjoner, og tilordne frivillige direkte fra rutenettet
 - Lagre en plans struktur som en [plan-mal](./plan-templates.md), slik at du kan bruke den på fremtidige planer med ett klikk
 - Bygg ut [gudstjenesterekkefølgen](./service-order.md) med sanger, lesninger og andre elementer

@@ -22,8 +22,8 @@ Il primo passo di ogni check-in è scegliere a quale servizio partecipi. La sche
 ## Come funziona
 
 1. Dopo aver effettuato l'accesso (o dopo l'accesso automatico nelle visite successive), l'app mostra la **schermata dei servizi**.
-2. Vedrai un elenco di tutti i servizi configurati per la tua chiesa. Ogni servizio compare come una scheda con il nome del servizio (ad esempio "Culto della domenica mattina" o "Mercoledì sera").
-3. Tocca il servizio a cui partecipi.
+2. Vedrai un elenco di tutti i servizi configurati per la tua chiesa. Ogni servizio compare come una riga con il nome del servizio (ad esempio "Culto della domenica mattina" o "Mercoledì sera") e, sotto, la **sede** a cui appartiene il servizio.
+3. Tocca il servizio a cui partecipi. La riga mostra un indicatore di caricamento mentre il servizio si carica.
 
 L'app carica gli orari di culto e i gruppi associati a quel servizio, poi ti porta alla [schermata di ricerca dei membri](./looking-up-members.md).
 
@@ -41,15 +41,26 @@ Le finestre di check-in seguono il fuso orario della sede del servizio. Se quell
 I servizi sono configurati dall'amministratore della chiesa in B1 Admin, nella sezione Presenze. Se non vedi il servizio che ti aspetti, chiedi all'amministratore di verificare che sia stato creato nella [configurazione delle presenze](../../b1-admin/attendance/setup.md).
 :::
 
+## Se l'elenco è vuoto o non si carica
+
+- **Nessun servizio configurato** -- non esistono servizi in B1 Admin. Creali seguendo la [guida alla configurazione delle presenze](../../b1-admin/attendance/setup.md), poi tocca **Riprova**.
+- **Impossibile caricare i servizi.** -- il tablet non riesce a raggiungere il server. Controlla la connessione Wi-Fi e tocca **Riprova**. Vedi [Risoluzione dei problemi e funzionamento offline](../getting-started/troubleshooting.md).
+
+## Cambiare servizio in seguito
+
+Il chiosco resta sul servizio scelto finché qualcuno non lo cambia. Per passare -- ad esempio, dal culto del mattino a un evento serale -- apri le [Impostazioni amministratore](../getting-started/admin-settings.md) (sette tocchi sul logo nell'intestazione, più il PIN se ne è stato impostato uno) e tocca **Cambia servizio**.
+
 ## Cosa succede dietro le quinte
 
-Quando selezioni un servizio, l'app recupera tre elementi dal server:
+Quando selezioni un servizio, l'app recupera tutto ciò che serve al resto del flusso:
 
-- Gli **orari di culto** di quel servizio (ad esempio, un unico servizio potrebbe avere un orario alle 9:00 e uno alle 11:00).
-- I **gruppi** disponibili in ogni orario di culto (ad esempio, Nido, Prescolare, Elementari).
+- Gli **orari di culto** di quel servizio (ad esempio, un unico servizio potrebbe avere un orario alle 9:00 e uno alle 11:00), inclusa la loro finestra di check-in.
+- I **gruppi** disponibili in ogni orario di culto (ad esempio, Nido, Prescolare, Elementari) con le rispettive fasce d'età e di classe, la capienza e lo stato di chiusura.
 - I **collegamenti tra gruppi e orari di culto** che determinano quali gruppi sono disponibili in quali orari.
+- Il **messaggio di check-in** della chiesa e la **data di passaggio di classe**.
+- I **modelli di etichette** dal [Progettatore di etichette](../../b1-admin/attendance/labels.md). L'ultima copia viene salvata anche sul tablet, così le etichette continuano a stampare con il tuo design anche se questo download dovesse fallire in seguito.
 
-Questi dati vengono memorizzati localmente nella cache, così il resto del processo di check-in è rapido e reattivo.
+Questi dati vengono tenuti in memoria, così il resto del processo di check-in è rapido e reattivo. Vengono aggiornati ogni volta che si seleziona un servizio, quindi dopo aver modificato gruppi o etichette in B1 Admin, usa **Cambia servizio** sul chiosco per recepire le modifiche.
 
 :::tip
 Se la tua chiesa ha un solo servizio configurato, devi comunque toccarlo per proseguire. L'app non seleziona automaticamente un servizio singolo.
@@ -58,3 +69,9 @@ Se la tua chiesa ha un solo servizio configurato, devi comunque toccarlo per pro
 ## Passaggio successivo
 
 Dopo aver selezionato un servizio, cercherai la tua famiglia [tramite numero di telefono o nome](./looking-up-members.md).
+
+## Articoli correlati
+
+- [Configurazione delle presenze](../../b1-admin/attendance/setup.md) -- creare servizi, orari di culto e pianificazioni del check-in
+- [Impostazioni amministratore e PIN del chiosco](../getting-started/admin-settings.md) -- cambiare il servizio su un chiosco in funzione
+- [Cercare i membri](./looking-up-members.md)

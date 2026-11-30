@@ -48,8 +48,10 @@ FreePlay 每隔几秒钟检查一次配对是否完成。B1 Admin 确认配对�
 当所有媒体文件下载完成后，会出现 **开始计划** 按钮。在遥控器上按下 **确认** 键即可开始播放。
 
 :::tip
-计划每小时自动刷新一次。如果有人在白天更新了计划，FreePlay 会自动获取这些更改。
+计划在此屏幕打开期间每小时自动刷新一次，并且每次 FreePlay 启动时也会再次刷新。如果有人在白天更新了计划，FreePlay 会自动获取这些更改。有关此屏幕的其余内容，请参阅[播放今日计划](./playing-todays-plan.md)。
 :::
+
+如果电视无法连接互联网，FreePlay 会改为显示 **Offline: Internet access is currently unavailable**（离线：目前无法访问互联网）。如果计划之前已下载，则会出现 **Start**（开始）按钮，让您仍可播放。
 
 ## 如果配对失败
 
@@ -62,5 +64,6 @@ FreePlay 每隔几秒钟检查一次配对是否完成。B1 Admin 确认配对�
 ## 相关文章
 
 - **[礼拜计划模式概览](./index.md)** - 礼拜计划模式与定时模式的区别
+- **[播放今日计划](./playing-todays-plan.md)** - 开始播放计划、保持计划最新，以及关闭礼拜计划模式
 - **[配对屏幕](../scheduled-mode/pairing-a-screen.md)** - 改为在 FreePlay Admin 中将同一台电视配对到日历
 - **[播放内容](../content-providers/playing-content.md)** - 礼拜计划播放的播放器控制

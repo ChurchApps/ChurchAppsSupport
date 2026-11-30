@@ -22,7 +22,7 @@ FreePlay चर्चों के लिए बनाया गया एक TV
 ## मुख्य विशेषताएँ
 
 - **ऑफ़लाइन प्लेबैक** - सेवाओं के दौरान कभी भी Wi-Fi पर निर्भर न रहें, इसके लिए वीडियो और इमेज स्लाइड पहले से डाउनलोड करें
-- **डाउनलोड प्रबंधन** - **सेटिंग्स** > **डाउनलोड** से सभी डाउनलोड की गई सामग्री देखें और प्रबंधित करें
+- **डाउनलोड प्रबंधन** - **सेटिंग्स** > **डाउनलोड** से सभी डाउनलोड की गई सामग्री देखें और प्रबंधित करें, और स्टोरेज कम होने पर FreePlay पुराने डाउनलोड हटाने दें -- देखें [डाउनलोड और स्टोरेज](./getting-started/downloads-and-storage.md)
 - **शेड्यूल्ड मोड** - [admin.freeplay.church](https://admin.freeplay.church) पर प्लेलिस्ट बनाएं और उन्हें कैलेंडर पर रखें; पेयर किए गए TVs उन्हें सही समय पर बिना किसी के Start दबाए चलाते हैं -- देखें [शेड्यूल्ड मोड](./scheduled-mode/index.md)
 - **प्लान पेयरिंग** - कई कक्षाओं में समन्वित सामग्री के लिए अपने डिवाइस को चर्च की सेवा प्लान से लिंक करें
 - **कंटेंट प्रदाता** - [Lessons.church](/docs/lessons-church/), Bible Project, Dropbox और OneDrive जैसे बाहरी स्रोतों से सामग्री ब्राउज़ और डाउनलोड करें
@@ -36,10 +36,10 @@ FreePlay चर्चों के लिए बनाया गया एक TV
 
 ## अनुभाग
 
-- **[शुरुआत करना](./getting-started/index.md)** - ऐप इंस्टॉल करें, लॉन्च करें, और कनेक्ट करने का तरीका चुनें
-- **[शेड्यूल्ड मोड](./scheduled-mode/index.md)** - TVs को कैलेंडर से पेयर करें और FreePlay Admin में प्रबंधित करें
-- **[प्लान मोड](./plan-mode/index.md)** - चर्च की सेवा प्लान से पेयर करें
-- **[कंटेंट प्रदाता](./content-providers/index.md)** - बाहरी सामग्री स्रोतों से कनेक्ट करें
+- **[शुरुआत करना](./getting-started/index.md)** - ऐप इंस्टॉल करें, लॉन्च करें, और कनेक्ट करने का तरीका चुनें। इसमें [डिवाइस चुनना](./getting-started/choosing-a-device.md), [पेयरिंग मोड चुनना](./getting-started/pairing-modes.md), [डाउनलोड और स्टोरेज](./getting-started/downloads-and-storage.md), और [FreePlay का समस्या निवारण](./getting-started/troubleshooting.md) शामिल हैं
+- **[शेड्यूल्ड मोड](./scheduled-mode/index.md)** - TVs को कैलेंडर से पेयर करें और FreePlay Admin में प्रबंधित करें। [Getting Around FreePlay Admin](./scheduled-mode/getting-around-freeplay-admin.md) से शुरू करें
+- **[प्लान मोड](./plan-mode/index.md)** - चर्च की सेवा प्लान से पेयर करें और [Today's Plan चलाएँ](./plan-mode/playing-todays-plan.md)
+- **[कंटेंट प्रदाता](./content-providers/index.md)** - बाहरी सामग्री स्रोतों से कनेक्ट करें, ब्राउज़ और डाउनलोड करें, और announcements लूप करें
 
 :::info
 FreePlay [ChurchApps](https://churchapps.org) का हिस्सा है, जो चर्चों के लिए निःशुल्क और ओपन-सोर्स टूल्स का एक सूट है।

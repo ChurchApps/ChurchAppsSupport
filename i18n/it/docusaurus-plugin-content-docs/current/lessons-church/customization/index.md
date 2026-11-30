@@ -21,7 +21,11 @@ Ad esempio, una lezione potrebbe includere un'attività di lavoretti perfetta pe
 
 - **Rimuovere sezioni** -- Rimuovi intere sezioni di una lezione che non si applicano a una specifica classe o fascia d'età.
 - **Rimuovere ruoli o azioni** -- Rimuovi singoli ruoli o azioni all'interno di una sezione, se non sono necessari.
-- **Riordinare i contenuti** -- Riorganizza sezioni e azioni in base al flusso che preferisci per la tua classe.
+- **Riordinare i contenuti** -- Riorganizza sezioni, ruoli e azioni in base al flusso che preferisci per la tua classe.
+
+## Dove vedi il risultato {#where-you-see-the-result}
+
+Le lezioni personalizzate compaiono nella scheda **Lezioni** dell'app B1 e nei piani di B1 Admin. La pagina pubblica della lezione su lessons.church mantiene il contenuto originale del provider, e le lezioni dei provider esterni non possono essere personalizzate.
 
 ## Specifico per la classe o globale
 

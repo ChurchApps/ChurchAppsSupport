@@ -58,6 +58,8 @@ Suivez le guide [Gérer les sermons](../sermons/managing-sermons.md) pour :
 2. Choisir une **Liste de lecture** et le **Fournisseur vidéo** (YouTube, Vimeo, Facebook ou URL d'intégration personnalisée), puis coller le lien ou l'identifiant de la vidéo
 3. Pour YouTube et Vimeo, cliquer sur **Récupérer** pour remplir automatiquement le titre, la description, la miniature, la durée et la date de publication à partir de la vidéo, puis cliquer sur **Enregistrer**
 
+Si une importation apporte des vidéos que vous ne voulez pas, cochez-les dans la liste des sermons et cliquez sur **Delete Selected** pour les supprimer ensemble. Voir [Supprimer plusieurs sermons à la fois](../sermons/managing-sermons.md#deleting-several-sermons-at-once).
+
 ## Étape 4 : Configurer la diffusion en direct {#step-4-set-up-live-streaming}
 
 Reliez votre chaîne YouTube afin que votre site B1 détecte automatiquement votre diffusion en direct.
@@ -81,6 +83,10 @@ Suivez le guide [Éditeur de pages](../website/page-editor.md) pour :
 1. Ajouter un élément **Sermons** à une page de votre site B1 afin que les visiteurs puissent parcourir votre bibliothèque
 2. Ajouter un élément **Diffusion** pour l'expérience de visionnage en direct
 
+:::tip
+Ajoutez un lien « Latest Sermon » à la navigation de votre site qui pointe vers `/sermons/latest`. Il ouvre toujours votre sermon le plus récent, si bien que vous n'avez jamais à le mettre à jour. Voir [Lier au dernier sermon](../sermons/managing-sermons.md#linking-to-the-latest-sermon).
+:::
+
 ## Étape 6 : Accès mobile {#step-6-mobile-access}
 
 Les membres peuvent accéder aux sermons et aux cultes en direct depuis n'importe quel appareil.
@@ -102,5 +108,7 @@ Votre bibliothèque de sermons est en ligne et votre diffusion en direct est con
 - [Importation en masse](../sermons/bulk-import.md) — importer depuis YouTube ou Vimeo
 - [Gérer les sermons](../sermons/managing-sermons.md) — ajouter et modifier des sermons individuels
 - [Diffusion en direct](../sermons/live-streaming.md) — configurer les cultes en direct
+- [Paramètres de diffusion](../sermons/stream-settings.md) — clavardage, onglets de contenu et page de diffusion
+- [Flux de balado](../sermons/podcast-feed.md) — le flux RSS automatique pour les applications de balados
 - [Sermons (membres)](../../b1-church/content/sermons.md) — expérience de visionnage des sermons pour les membres
 - [Diffusion en direct (membres)](../../b1-church/content/live-streaming.md) — expérience de diffusion en direct pour les membres

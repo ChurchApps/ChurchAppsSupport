@@ -34,6 +34,10 @@ Sieh dir ein schön gestaltetes Bibelvers-Bild an, das sich jeden Tag ändert. D
 
 Lies Neuigkeiten, Updates und Andachten, die deine Gemeinde veröffentlicht, filtere sie nach Kategorie oder Schlagwort und folge neuen Beiträgen per RSS.
 
+### Neuigkeiten
+
+Wenn deine Gemeinde es aktiviert, erscheinen die neuesten Blogbeiträge als Karten **Neuigkeiten** oben auf dem Startbildschirm des Mitgliederbereichs, mit einer Liste **Alle Neuigkeiten** und jedem Beitrag, der direkt in der App gelesen werden kann. Siehe [Neuigkeiten](./news.md).
+
 ### Lektionen {#lessons}
 
 Sieh dir Lektionen an, die in den Plänen deiner Gemeinde geplant sind. Wenn du Lehrer oder Leiter bist, öffne den Plan und nutze die Schaltfläche **Lehren**, um die Lektion in der Vollbildansicht [Lehreransicht](./teacher-view.md) zu sehen, die sich gut zum Unterrichten oder Präsentieren eignet.
@@ -47,7 +51,7 @@ Der eingebettete Reiter **Lektionen** ist veraltet. Die Wiedergabe von Lehrplän
 Inhaltsseiten sind über die Navigation der Website deiner Gemeinde erreichbar. Dein Gemeindeadministrator entscheidet, welche Inhaltsfunktionen aktiviert sind und wie sie im Menü erscheinen. Wenn du eine bestimmte Inhaltsfunktion oben nicht aufgelistet siehst, ist sie für deine Gemeinde möglicherweise nicht eingerichtet.
 
 :::info
-[Predigten](./sermons.md), [Live-Streaming](./live-streaming.md), die [Bibel](./bible.md), der [Vers des Tages](./verse-of-the-day.md) und der [Blog](./blog.md) sind öffentlich verfügbar. Lektionen und die Lehreransicht erfordern, dass du [angemeldet](../getting-started/logging-in.md) bist.
+[Predigten](./sermons.md), [Live-Streaming](./live-streaming.md), die [Bibel](./bible.md), der [Vers des Tages](./verse-of-the-day.md), der [Blog](./blog.md) und [Neuigkeiten](./news.md) sind öffentlich verfügbar. Lektionen und die Lehreransicht erfordern, dass du [angemeldet](../getting-started/logging-in.md) bist.
 :::
 
 ## Nächste Schritte {#next-steps}
@@ -57,5 +61,6 @@ Inhaltsseiten sind über die Navigation der Website deiner Gemeinde erreichbar. 
 - [Bibel](./bible.md) -- Lies die Schrift im eingebauten Leser
 - [Vers des Tages](./verse-of-the-day.md) -- Sieh den heutigen Tagesvers
 - [Blog](./blog.md) -- Lies und folge den Blogbeiträgen deiner Gemeinde
+- [Neuigkeiten](./news.md) -- Dieselben Beiträge im Mitgliederbereich
 - [Lehreransicht](./teacher-view.md) -- Nutze die erweiterte Lehreroberfläche für Lektionsinhalte
 - [FreePlay](/docs/freeplay/) -- Spiele Lektionen auf Klassenraum-TVs ab (ersetzt den veralteten Lektionen-Reiter in der App)

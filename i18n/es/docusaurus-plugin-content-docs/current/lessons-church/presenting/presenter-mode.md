@@ -1,13 +1,13 @@
 ---
 title: "Modo de Presentador"
-description: "Ejecuta una lección a pantalla completa en un proyector o TV del aula con el Modo Presentador de Lessons.church y avanza por cada sección durante la clase."
+description: "Reproduce los videos y las diapositivas de una lección a pantalla completa en un proyector o TV del aula con Iniciar lección, y avanza entre ellos con las flechas del teclado."
 ---
 
 # Modo de Presentador
 
 <div class="article-intro">
 
-Modo de Presentador convierte una lección en una pantalla completa amigable para la proyección. Está diseñado para mostrar contenido de lecciones en pantallas de aula, proyectores o TVs para que todos en la sala puedan seguir durante la clase.
+El Modo de Presentador convierte los medios de una lección en una presentación de diapositivas a pantalla completa. Cada video y cada diapositiva que la lección reproduce, en el orden de la lección, se muestra de uno en uno sobre un fondo negro para que todos en la sala puedan verlo. Está diseñado para la computadora del aula conectada a un proyector o TV.
 
 </div>
 
@@ -15,39 +15,44 @@ Modo de Presentador convierte una lección en una pantalla completa amigable par
 <h4>Antes de Comenzar</h4>
 
 - [Programa una lección](../classrooms/scheduling-lessons.md) a un aula, o navega a una lección a través de la [biblioteca de contenido](../browsing/index.md)
-- Asegúrate de que tu pantalla (proyector, TV o monitor) esté conectada y configurada
+- Asegúrate de que tu pantalla (proyector, TV o monitor) esté conectada y configurada para duplicar o extender tu pantalla
 
 </div>
 
-## Entrando en Modo de Presentador
+## Iniciar la presentación
 
-1. Abre la lección que deseas presentar.
-2. Haz clic en el botón **Presentar** en la página de la lección.
-3. La lección cambiará a una vista de pantalla completa con un fondo negro y texto grande y fácil de leer.
+1. Abre la lección que deseas presentar y elige el **Venue** correcto en la barra lateral.
+2. Haz clic en **Iniciar lección** en la parte superior de la página.
+3. El navegador cambia a pantalla completa y se reproduce el primer elemento. Los videos empiezan solos; las diapositivas permanecen hasta que avances.
 
-Una vez que estés en Modo de Presentador, puedes avanzar a través de la lección sección por sección usando los controles de navegación en pantalla.
+## Moverse entre elementos
 
-## Cómo Se Ve
+- Presiona la **flecha derecha**, o haz clic en el botón de flecha del borde derecho de la pantalla, para ir al siguiente video o diapositiva.
+- Presiona la **flecha izquierda**, o haz clic en el botón de flecha del borde izquierdo, para volver.
+- El orden sigue la lección: cada acción **Play** desde la primera sección hasta la última, incluida cada diapositiva de una presentación de diapositivas y cualquier video de adoración adicional. No se muestra nada más de la lección (guiones, notas, instrucciones), así que mantén tu guion abierto en otro dispositivo o en papel.
 
-Modo de Presentador usa un fondo limpio y oscuro para que el contenido destaque en una pantalla proyectada. Cada sección de la lección se muestra de una vez, manteniendo el enfoque en la actividad actual. Texto, imágenes e inserciones de video están todos formateados para ser legibles desde el otro lado de una sala.
+## Terminar la presentación
 
-## Usando con FreeShow
+Haz clic en el botón **X** de la esquina superior derecha, o presiona **Escape** para salir de la pantalla completa. Cualquiera de las dos opciones te devuelve a la página de la lección.
 
-Lessons.church se integra con [FreeShow](https://freeshow.app), una aplicación de presentación gratuita. FreeShow puede extraer contenido de lecciones directamente de Lessons.church, permitiéndote incorporar diapositivas de lecciones en tu flujo de trabajo de presentación existente. Esto es especialmente útil si ya usas FreeShow para letras de adoración o anuncios.
-
-## Usando con FreePlay
-
-**[FreePlay](https://freeplay.church)** te permite mostrar lecciones en un TV sin una computadora separada. Instala la aplicación en un dispositivo Android TV, Fire TV o Apple TV, conéctalo a tu aula de Lessons.church, y la lección programada aparecerá automáticamente. Esta es una excelente opción sin manos para aulas que tienen una pantalla dedicada. Ver la [documentación de FreePlay](/docs/freeplay/) para configuración.
-
-:::tip
-Si estás usando un proyector, asegúrate de que tu pantalla esté configurada para espejar o extender al proyector antes de entrar en Modo de Presentador. Esto asegura que la vista de pantalla completa aparezca en la pantalla correcta.
+:::info
+Los videos de Vimeo que el proveedor marcó como de repetición (por ejemplo, una cuenta regresiva o un fondo en bucle) se repiten hasta que presiones la flecha. Todo lo demás se reproduce una vez y luego espera.
 :::
 
-## Saliendo del Modo de Presentador
+## Usar con FreePlay
 
-Para dejar Modo de Presentador, presiona la tecla **Escape** o haz clic en el botón de salida en la esquina de la pantalla. Volverás a la vista de lección normal.
+**[FreePlay](https://freeplay.church)** te permite mostrar lecciones en un TV sin una computadora separada. Instala la aplicación en un dispositivo Android TV, Fire TV o Apple TV, conéctala a tu iglesia, y la lección programada de cada aula se reproduce automáticamente con los mismos medios que muestra el Modo de Presentador. Esta es una excelente opción sin manos para aulas que tienen una pantalla dedicada. Consulta la [documentación de FreePlay](/docs/freeplay/) para la configuración.
+
+## Usar con FreeShow
+
+Lessons.church se integra con [FreeShow](https://freeshow.app), una aplicación de presentación gratuita. FreeShow puede extraer contenido de lecciones directamente de Lessons.church, permitiéndote incorporar los medios de las lecciones en tu flujo de trabajo de presentación existente. Esto es especialmente útil si ya usas FreeShow para letras de adoración o anuncios.
+
+:::tip
+Antes de la clase, recorre toda la presentación una vez. Así confirmas que cada video se carga y ves en qué lugar cae cada diapositiva de la lección.
+:::
 
 ## Artículos Relacionados
 
-- [Guías de Voluntarios](./volunteer-guides.md) -- Comparte instrucciones específicas por rol con tu equipo mientras presentas
+- [Ver lecciones](../browsing/viewing-lessons.md) -- Previsualiza videos y diapositivas individuales desde la página de la lección
+- [Enseñar desde la app B1](./b1-teacher-view.md) -- Los voluntarios siguen el guion mientras tú controlas los medios
 - [Descargas y Materiales](./downloads.md) -- Imprime folletos y hojas de actividad para complementar la presentación

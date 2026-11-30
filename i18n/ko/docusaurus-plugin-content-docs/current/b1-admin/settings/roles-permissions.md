@@ -30,6 +30,8 @@ description: "B1 Admin에서 역할을 설정하여 직원과 자원봉사자가
 2. **Roles**(역할)를 클릭하세요.
 3. 역할 페이지에는 교회에 정의된 모든 역할이 표시됩니다. **Members**(구성원) 열에는 각 역할에 속한 사용자 수가, **(Everyone)**(모든 사용자) 행에는 **All users**(모든 사용자)가 표시됩니다.
 
+역할 페이지는 **View Roles and Users**(역할과 사용자 보기) 권한이 필요하며, 무엇이든 바꾸려면 **Edit Roles and Users**(역할과 사용자 편집) 권한이 필요합니다(둘 다 **People and Groups**(사람과 그룹) 섹션에 있습니다). **View Roles and Users**만 있고 **Edit Church Settings**(교회 설정 편집)가 없는 사람도 점프 메뉴에 **Settings**가 보이지만, 이 역할 페이지로 바로 열립니다. **Add role** 버튼과 **(Everyone)** 행은 역할을 편집할 수 있는 사람에게만 나타나며, 역할 행의 **Edit** 링크는 사람을 볼 수 있는 권한도 필요합니다.
+
 ## 역할 만들기 {#creating-a-role}
 
 역할 페이지 상단의 **Add role**(역할 추가)을 클릭하세요. 메뉴에는 다음 항목이 있습니다.
@@ -78,12 +80,32 @@ description: "B1 Admin에서 역할을 설정하여 직원과 자원봉사자가
 **Donations**(헌금) 섹션에는 다음 권한이 있습니다.
 
 - **View Donation Summaries**(헌금 요약 보기) -- Summary(요약), Batches(일괄 작업), Funds(헌금 항목), Campaigns(캠페인), Giving Statements(헌금 명세서) 페이지를 포함한 헌금 섹션을 봅니다.
-- **View Donations**(헌금 보기) -- 일괄 작업 안의 헌금처럼 개별 헌금을 봅니다.
-- **Edit Donations**(헌금 편집) -- 전체 권한입니다. 헌금과 일괄 작업을 추가, 편집, 삭제하고, [일괄 작업을 마감하고 다시 열 수](../donations/batches.md#closing-and-reopening-a-batch) 있습니다.
+- **View Donations**(헌금 보기) -- 일괄 작업 안의 헌금처럼 개별 헌금을 보고, [실패한 헌금](../donations/failed-gifts.md) 페이지도 봅니다.
+- **Edit Donations**(헌금 편집) -- 전체 권한입니다. 헌금과 일괄 작업을 추가, 편집, 삭제하고, [일괄 작업을 마감하고 다시 열며](../donations/batches.md#closing-and-reopening-a-batch), 실패한 헌금을 다시 시도하고, [Stripe 가져오기](../donations/stripe-import.md)를 실행할 수 있습니다.
 - **Enter Donations**(헌금 입력) -- 일괄 작업을 추가하고 헌금을 입력, 편집, 삭제할 수 있지만, 아직 열려 있는 일괄 작업에서만 가능합니다. 이 권한만 있는 사람은 일괄 작업을 삭제하거나, 마감하거나 다시 열 수 없으며, 온라인 헌금으로 들어온 헌금도 바꿀 수 없습니다.
 - **Edit Settings**(설정 편집) -- 헌금 설정을 관리합니다.
 
-**View Donation Summaries**가 없이 **Enter Donations**만 있는 사람은 **Donations** 아래의 **Batches** 페이지만 봅니다. 집계 팀 역할에는 **Enter Donations**와 **View Donations**를 함께 주세요. 그래야 일괄 작업을 열고 자신이 입력한 헌금을 볼 수 있습니다. 자세한 내용은 [일괄 작업을 바꿀 수 있는 사람](../donations/batches.md#who-can-change-a-batch)을 참고하세요.
+**View Donation Summaries**가 없이 **Enter Donations**만 있는 사람은 **Donations** 아래의 **Batches** 페이지만 봅니다. 집계 팀 역할에는 **Enter Donations**와 **View Donations**를 함께 주세요. 그래야 일괄 작업을 열고 자신이 입력한 헌금을 볼 수 있습니다. 자세한 내용은 [일괄 작업을 바꿀 수 있는 사람](../donations/batches.md#who-can-change-a-batch)을 참고하고, 모든 헌금 페이지는 [누가 무엇을 볼 수 있나요](../donations/index.md#who-can-see-what)를 참고하세요.
+
+### 콘텐츠 권한 {#content-permissions}
+
+**Content**(콘텐츠) 섹션은 웹사이트, 설교, 달력, 등록을 다룹니다.
+
+- **Edit Content**(콘텐츠 편집) -- 웹사이트 페이지, 블록과 모양, 달력과 행사, 구성원 포털 탐색, 푸시 알림을 편집합니다. 대부분의 달력과 웹사이트 페이지에 이 권한이 필요합니다.
+- **Edit Services**(예배 편집) -- 설교 아래의 실시간 스트림 시간과 스트림 설정을 관리합니다. 이는 **Attendance**(출석) 섹션의 **Edit Services**와 다른 권한으로, 출석 설정(캠퍼스, 예배, 예배 시간)을 관리합니다. 권한을 줄 때 섹션 제목을 확인하세요.
+- **View Registrations**(등록 보기)와 **Edit Registrations**(등록 편집) -- 행사 신청자 명단을 읽거나, 결제, 환불, 취소까지 기록합니다. [등록 관리](../calendars/managing-registrations.md)를 참조하세요.
+- **Resolve Calendar Conflicts & Approvals**(달력 충돌 및 승인 해결) -- [승인](../calendars/approvals.md) 페이지에서 공간, 자원, 행사 요청을 승인하거나 거절합니다.
+- **Edit Church Settings**(교회 설정 편집) -- 캠퍼스, [사용자 지정 팩](./customizations.md)(사용자 지정 필드), [일괄 작업](./batches.md)을 포함한 설정 페이지를 엽니다.
+
+### 권한 설명이 있는 곳 {#where-each-areas-permissions-are-explained}
+
+이 사이트의 여러 섹션에서 각 권한이 어떤 버튼을 여는지 정확히 설명합니다.
+
+- [그룹 페이지 -- 누가 무엇을 할 수 있나요](../groups/group-page.md#who-can-do-what)
+- [양식 접근 및 권한](../forms/form-access.md)
+- [출석 -- 누가 무엇을 보나요](../attendance/index.md#who-sees-what)
+- [헌금 -- 누가 무엇을 볼 수 있나요](../donations/index.md#who-can-see-what)
+- 봉사는 [사역, 팀, 계획 유형](../serving/ministries-and-teams.md)을, 워크플로의 보기, 편집, 관리 단계는 [워크플로](../serving/workflows.md)를 참조하세요.
 
 ### 이름만 보기 권한 {#people-names-only}
 

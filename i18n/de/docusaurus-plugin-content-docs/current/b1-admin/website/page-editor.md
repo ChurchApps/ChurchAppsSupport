@@ -29,7 +29,18 @@ Der Seiteneditor von B1 ist ein visueller Baukasten zum Ziehen und Ablegen, mit 
 1. Öffnen Sie in B1 Admin das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) (die Suchleiste oben links), klappen Sie **Website** auf und klicken Sie auf **Seiten**.
 2. Suchen Sie in der Tabelle Seiten die Seite, die Sie bearbeiten möchten, und klicken Sie auf **Inhalt bearbeiten**.
 
-Der Editor öffnet sich im Vollbildmodus mit einer Live-Vorschau Ihrer Seite. Die Werkzeugleiste oben enthält **Beenden**, den Veröffentlichungsstatus der Seite, **Rückgängig** und **Wiederholen**, den Speicherstatus, **Veröffentlichen**, die Schaltflächen für die Vorschau am Desktop und auf dem Telefon, **Inhalt hinzufügen**, die Barrierefreiheitsprüfung sowie ein Menü **Mehr** (⋮). Klicken Sie auf **Inhalt hinzufügen**, um den Bereich **Elemente hinzufügen** links zu öffnen; klicken Sie auf einen Abschnitt oder ein Element, um rechts dessen Einstellungen zu öffnen.
+Der Editor öffnet sich im Vollbildmodus mit einer Live-Vorschau Ihrer Seite. Die Werkzeugleiste oben enthält von links nach rechts:
+
+- **Beenden** – verlässt den Editor und öffnet die [Vorschauseite](./managing-pages.md#the-page-preview-screen) der Seite (oder die Liste der Blöcke, wenn Sie einen Block bearbeiten).
+- Die Bezeichnung **Seite** oder **Block** mit ihrem Namen und bei Seiten ein Statusabzeichen: **Mit dem Speichern live**, **Veröffentlicht** oder **Nicht veröffentlichte Änderungen** (siehe [Speichern und Veröffentlichen](#saving-and-publishing)).
+- **Rückgängig** und **Wiederholen**, dann der Speicherstatus: **Wird gespeichert …**, **Alle Änderungen gespeichert** mit der Angabe, wie lange her, oder **Speichern fehlgeschlagen**.
+- **Veröffentlichen** (nur bei Seiten), die Vorschau-Schaltflächen **Desktop** und **Mobil** sowie **Inhalt hinzufügen**.
+- Das Symbol **Barrierefreiheit prüfen**, das eine Anzahl zeigt, wenn die Seite Probleme hat (siehe [Barrierefreiheitsprüfung](./accessibility-checker.md)).
+- Das Menü **Mehr** (⋮) mit **Verlauf anzeigen**, **Nicht veröffentlichte Änderungen verwerfen** und **Veröffentlichung deaktivieren** (beide nur bei einer veröffentlichten Seite), **Website-Fußzeile bearbeiten** (öffnet Ihren [Fußzeilen-Block](./blocks.md#your-site-footer-is-a-block)) und **Hilfe**.
+
+Klicken Sie auf **Inhalt hinzufügen**, um den Bereich **Elemente hinzufügen** links zu öffnen; klicken Sie auf einen Abschnitt oder ein Element, um rechts dessen Einstellungen zu öffnen.
+
+**Hilfe** öffnet **Grundlagen des Seiteneditors**, eine kurze Karte mit Tipps zum Hinzufügen, Bearbeiten und Anordnen von Inhalten, zum Rückgängigmachen und Verlauf sowie zu den Tastenkombinationen, außerdem einen Link **Vollständige Dokumentation** zu dieser Website.
 
 Der Editor benötigt einen Bildschirm, der mindestens etwa 880 Pixel breit ist. Auf einem Telefon sehen Sie eine Meldung, die Sie bittet, die Seite auf einem Tablet oder Computer zu öffnen.
 
@@ -46,22 +57,29 @@ Jede Seite besteht aus zwei Ebenen:
 
 ### Einen Abschnitt hinzufügen {#adding-a-section}
 
-1. Klicken Sie auf **Inhalt hinzufügen** und ziehen Sie **Abschnitt** auf die Seite. Sie können auch zwischen zwei Abschnitte fahren und auf die erscheinende Schaltfläche **+** (**Abschnitt hinzufügen**) klicken.
+1. Auf einer leeren Seite klicken Sie im Kasten **Diese Seite ist leer** auf **Ersten Abschnitt hinzufügen**. Andernfalls klicken Sie auf **Inhalt hinzufügen** und ziehen **Abschnitt** auf die Seite, oder Sie fahren zwischen zwei Abschnitte und klicken auf die Schaltfläche **+** (**Abschnitt hinzufügen**), die auf der Linie zwischen ihnen erscheint.
 2. Wählen Sie im Dialogfeld **Abschnittslayout auswählen**, wie Sie beginnen möchten:
-   - **Aus einer Vorlage** — Durchsuchen Sie die Abschnittsvorlagen nach Kategorie (Titelbereich, Über uns, Angebote, Personen, Medien, Spenden und Aufruf zum Handeln) und klicken Sie auf eine, um sie als vollständig gestalteten, vorausgefüllten Abschnitt einzufügen. Danach können Sie alles anpassen.
-   - **Leerer Abschnitt** — Ein leerer Abschnitt, den Sie von Grund auf aufbauen. Um ihn in Spalten zu teilen, fügen Sie darin ein Element **Zeile** hinzu.
+   - **Aus einer Vorlage** -- Klicken Sie auf eine Vorlagenkarte, um sie als vollständig gestalteten, vorausgefüllten Abschnitt einzufügen. Mit den Chips oben (**Alle**, **Titelbereich**, **Über uns**, **Angebote**, **Personen**, **Medien**, **Spenden**, **Aufruf zum Handeln**) filtern Sie nach Kategorie. Die Vorlagen sind:
+     - **Titelbereich** -- **Zentrierter Titelbereich**, **Geteilter Titelbereich**, **Verlaufs-Titelbereich**
+     - **Über uns** -- **Willkommen**, **Über uns**, **Unsere Geschichte**, **Zeugnis**
+     - **Angebote** -- **Gottesdienstzeiten**, **So finden Sie uns**
+     - **Personen** -- **Das Team kennenlernen**, **Dienstbereiche**, **Gruppen durchsuchen**, **Gruppenliste**, **FAQ**
+     - **Medien** -- **Neueste Predigten**, **Online ansehen**
+     - **Spenden** -- **Spendenbanner**, **Möglichkeiten zu geben**
+     - **Aufruf zum Handeln** -- **Aufruf zum Handeln**, **Verbinden**, **Fotogalerie**, **Bibelvers-Banner**
+   - **Leerer Abschnitt** -- Ein leerer Abschnitt, den Sie von Grund auf aufbauen. Um ihn in Spalten zu teilen, fügen Sie darin ein Element **Zeile** hinzu.
 3. Der neue Abschnitt erscheint in der Vorschau. Klicken Sie darauf, um ihn auszuwählen und Hintergrund, Farben und weitere Stileinstellungen zu konfigurieren.
 
-Fahren Sie mit der Maus über einen Abschnitt, erscheint seine Werkzeugleiste: Griff zum Ziehen, **Abschnittseinstellungen**, **Abschnitt nach oben verschieben**, **Abschnitt nach unten verschieben**, **Abschnitt duplizieren**, **Anderes Layout ausprobieren** und **Abschnitt löschen**.
+Fahren Sie mit der Maus über einen Abschnitt, erscheint seine Werkzeugleiste oben rechts: Griff zum Ziehen (**Zum Neuordnen ziehen**), **Abschnittseinstellungen**, **Abschnitt nach oben verschieben**, **Abschnitt nach unten verschieben**, **Abschnitt duplizieren**, **Anderes Layout ausprobieren** und **Abschnitt löschen**. Ein Doppelklick auf einen leeren Bereich eines Abschnitts öffnet ebenfalls seine Einstellungen.
 
 ### Das Layout eines Abschnitts wechseln {#switching-a-sections-layout}
 
-Haben Sie einen Abschnitt bereits ausgearbeitet, möchten aber eine andere Struktur? Klicken Sie in der Werkzeugleiste des Abschnitts auf **Anderes Layout ausprobieren**, um seine Anordnung gegen eine andere aus der Galerie zu tauschen. Ihre vorhandenen Inhalte und Elemente bleiben dabei an ihrem Platz.
+Haben Sie einen Abschnitt bereits ausgearbeitet, möchten aber eine andere Struktur? Klicken Sie in der Werkzeugleiste des Abschnitts auf **Anderes Layout ausprobieren**. Das Dialogfeld **Abschnittslayout wechseln** zeigt dieselbe Vorlagengalerie; wählen Sie eine aus, und Ihre vorhandenen Überschriften, Texte, Schaltflächen und Fotos werden in die neue Anordnung übernommen. Wie das Dialogfeld warnt, *geht zusätzlicher Inhalt, der nicht in das neue Layout passt, verloren. Mit Rückgängig stellen Sie ihn wieder her.* Die Schaltfläche wird nur für Abschnitte angeboten, die Inhalt zu übertragen haben, und nicht für Abschnitte eines [wiederverwendbaren Blocks](./blocks.md).
 
 ### Elemente zu einem Abschnitt hinzufügen {#adding-elements-to-a-section}
 
 1. Klicken Sie auf **Inhalt hinzufügen**, um den Bereich **Elemente hinzufügen** zu öffnen. Nutzen Sie **Elemente suchen** oder die Reiter (**Alle**, **Häufig**, **Medien**, **Gemeinde**, **Erweitert** und **Blöcke**, sobald Sie [wiederverwendbare Blöcke](./blocks.md) haben), um ein Element zu finden.
-2. Ziehen Sie das Element in einen Abschnitt in der Vorschau, oder wählen Sie auf der Seite ein Element aus und klicken Sie dann auf eine Karte, um das neue Element direkt danach einzufügen. Die Elemente sind:
+2. Ziehen Sie das Element in einen Abschnitt in der Vorschau (dort erscheint ein Ziel **Hier ablegen, um Element hinzuzufügen**), oder wählen Sie auf der Seite ein Element aus und klicken Sie dann auf eine Karte, um das neue Element direkt danach einzufügen. Wenn Sie mit dem Mauszeiger über eine Karte fahren, lesen Sie deren einzeilige Beschreibung. Die Elemente sind (alle Einstellungen jedes Elements finden Sie in der [Elementreferenz](./element-reference.md)):
    - **Zeile** -- Teilt einen Abschnitt in nebeneinanderliegende Spalten
    - **Box** -- Gruppiert Elemente in einem gestalteten Container
    - **Karussell** -- Wechselt durch eine Reihe von Folien in voller Breite
@@ -91,7 +109,7 @@ Haben Sie einen Abschnitt bereits ausgearbeitet, möchten aber eine andere Struk
    - **Text mit Foto** -- Text und ein Bild nebeneinander
    - **Logo** -- Das Logo Ihrer Gemeinde, übernommen aus [Erscheinungsbild](./appearance.md)
    - **Stream** -- Der Player Ihres Livestreams, direkt auf der Seite eingebettet
-   - **Podcast** -- Eine Liste von Folgen aus einer externen Podcast-RSS-Feed-URL, die Sie angeben, mit Einstellungen, wie viele Folgen angezeigt werden und ob Datum und Beschreibungen erscheinen. Jede Folge auf der Live-Website hat einen Audioplayer und einen Link **Herunterladen**, der die Audiodatei der Folge unter dem Titel der Folge speichert. Dies dient dazu, einen beliebigen Podcast-Feed auf Ihrer Website hervorzuheben; um Ihre eigenen Predigten als Podcast zu veröffentlichen, siehe stattdessen [Predigten verwalten](../sermons/managing-sermons.md#your-podcast-feed)
+   - **Podcast** -- Eine Liste von Folgen aus einer externen Podcast-RSS-Feed-URL, die Sie angeben, mit Einstellungen, wie viele Folgen angezeigt werden und ob Datum und Beschreibungen erscheinen. Jede Folge auf der Live-Website hat einen Audioplayer, einen Link **Herunterladen**, der die Audiodatei der Folge unter dem Titel der Folge speichert, und eine Schaltfläche **Teilen**, die die Seite der Folge sendet (oder ihre Audiodatei, wenn der Feed keinen Seitenlink hat) und den Link kopiert, wenn das Gerät nicht teilen kann. Dies dient dazu, einen beliebigen Podcast-Feed auf Ihrer Website hervorzuheben; um Ihre eigenen Predigten als Podcast zu veröffentlichen, siehe stattdessen [Predigten verwalten](../sermons/managing-sermons.md#your-podcast-feed)
    - **Spenden** -- Ein vollständiges Spendenformular, auf der Seite eingebettet
    - **Spenden-Link** -- Eine Schaltfläche, die Ihre Spendenseite öffnet
    - **HTML** -- Ihr eigenes rohes HTML für fortgeschrittene Anwendungsfälle, etwa die Einbettung eines Widgets eines Drittanbieters (siehe [Das HTML-Element verwenden](#using-the-html-element))
@@ -115,7 +133,7 @@ Das Element **Kalender** zeigt Veranstaltungen aus einem Ihrer Kalender:
 2. Wählen Sie unter **Kalender auswählen** die Gruppe oder den Kalender.
 3. Wählen Sie unter **Anzeige**, wie er dargestellt werden soll:
    - **Monatskalender** -- Ein Monatsraster, durch das Besucher blättern können. Jede Veranstaltung ist in der Farbe der Gruppe eingefärbt, zu der sie gehört, sodass die Veranstaltungen einer Gruppe in jedem Kalender dieselbe Farbe haben. B1 wählt die Farben automatisch; Sie müssen nichts einrichten.
-   - **Anstehende Veranstaltungen** -- Ein Raster aus Kacheln für die nächsten 12 anstehenden Veranstaltungen; eine wiederkehrende Veranstaltung wird einmal an ihrem nächsten Termin gezeigt. Jede Kachel zeigt das Foto der Veranstaltung (oder ihren Titel auf der dunklen Farbe Ihres Designs, wenn kein Foto vorhanden ist), ein Datumsabzeichen, Tag und Uhrzeit sowie die erste Zeile der Beschreibung. Eine Schaltfläche **Abonnieren** über den Kacheln ermöglicht es Besuchern, den ICS-Link des Kalenders zu kopieren oder ihn herunterzuladen. Für diese Anzeige erscheint eine Einstellung **Layout**: **Raster** (Standard) oder **Scrollend (automatisch)**, bei der die Kacheln in einer einzigen Reihe liegen, die sich von selbst weiterbewegt (siehe [Scrollende Layouts](#scrolling-layouts)). Bei einem **Kuratierten Kalender** aktivieren Sie die Einstellung **Gruppen-Kennzeichen**, um den Namen der Gruppe jeder Veranstaltung oben rechts auf ihrer Kachel in der Kalenderfarbe dieser Gruppe anzuzeigen. Veranstaltungen archivierter oder vertraulicher Gruppen erhalten kein Kennzeichen.
+   - **Anstehende Veranstaltungen** -- Ein Raster aus Kacheln für die nächsten anstehenden Veranstaltungen (standardmäßig 12; Sie ändern die Anzahl mit der Einstellung **Anzahl der Veranstaltungen**); eine wiederkehrende Veranstaltung wird einmal an ihrem nächsten Termin gezeigt. Jede Kachel zeigt das Foto der Veranstaltung (oder ihren Titel auf der dunklen Farbe Ihres Designs, wenn kein Foto vorhanden ist), ein Datumsabzeichen, Tag und Uhrzeit sowie die erste Zeile der Beschreibung. Eine Schaltfläche **Abonnieren** über den Kacheln ermöglicht es Besuchern, den ICS-Link des Kalenders zu kopieren oder ihn herunterzuladen. Für diese Anzeige erscheint eine Einstellung **Layout**: **Raster** (Standard) oder **Scrollend (automatisch)**, bei der die Kacheln in einer einzigen Reihe liegen, die sich von selbst weiterbewegt (siehe [Scrollende Layouts](#scrolling-layouts)). Bei einem **Kuratierten Kalender** aktivieren Sie die Einstellung **Gruppen-Kennzeichen**, um den Namen der Gruppe jeder Veranstaltung oben rechts auf ihrer Kachel in der Kalenderfarbe dieser Gruppe anzuzeigen. Veranstaltungen archivierter oder vertraulicher Gruppen erhalten kein Kennzeichen.
 4. Um nur bestimmte Veranstaltungen anzuzeigen, geben Sie unter **Nur Veranstaltungen mit Schlagwort** ein Schlagwort ein – zum Beispiel `youth`. Erscheinen werden nur Veranstaltungen, deren **Schlagwörter** dieses Wort enthalten. Lassen Sie das Feld leer, um alle Veranstaltungen anzuzeigen. Schlagwörter legen Sie bei jeder Veranstaltung fest; siehe [Veranstaltungen hinzufügen und bearbeiten](../calendars/creating-calendars.md#adding-and-editing-events).
 
 Bei beiden Anzeigen öffnet ein Klick auf eine Veranstaltung ihre eigene Seite auf Ihrer Website. Die Veranstaltungsseite zeigt das Foto der Veranstaltung, Titel, Datum und Uhrzeit sowie die Beschreibung, außerdem einen Kasten mit **Wann** (einschließlich des Wiederholungsmusters bei wiederkehrenden Veranstaltungen) und **Wo** (die für sie gebuchten Räume). Ist die Anmeldung aktiviert, erscheint außerdem die Schaltfläche **Für diese Veranstaltung anmelden**, und ein Link **Zu meinem Kalender hinzufügen** lädt die Veranstaltung als Kalenderdatei herunter. Die Seite ist so eingerichtet, dass Suchmaschinen Datum und Einzelheiten der Veranstaltung in ihren Ergebnissen anzeigen können. Veranstaltungsseiten aus kuratierten Kalendern, die auf Ihren Seiten angezeigt werden (für Veranstaltungen der nächsten sechs Monate), werden außerdem in der Sitemap Ihrer Website aufgeführt, damit Suchmaschinen sie finden.
@@ -130,31 +148,48 @@ Das Layout **Scrollend (automatisch)** bei der **Gruppenübersicht**, der **Grup
 
 Auf Geräten mit reduzierter Bewegung bleibt die Reihe stehen, und Besucher wischen oder scrollen sie selbst. Passen alle Kacheln hinein, bewegt sich die Reihe nicht, und es erscheinen keine Punkte.
 
-### Inhalte neu anordnen {#reordering-content}
+### Elemente auswählen und anordnen {#selecting-and-arranging-elements}
 
-Ziehen Sie Abschnitte oder Elemente am Griffsymbol (sechs Punkte) auf der linken Seite jedes Eintrags, um sie neu anzuordnen. Sie können Elemente innerhalb eines Abschnitts verschieben oder zwischen Abschnitten bewegen.
+Klicken Sie auf ein Element, um es auszuwählen. Ein dünner Rahmen markiert die Auswahl, eine kleine Werkzeugleiste darüber zeigt **Duplizieren**, **Nach oben**, **Nach unten** und **Löschen**, und die Einstellungen des Elements öffnen sich im Bereich rechts. Die Kopfzeile des Bereichs zeigt einen Pfad, wo das Element liegt – etwa **Abschnitt > Zeile > Spalte > Bild** –, und Sie können auf jeden Teil klicken, um zu diesem Abschnitt, dieser Zeile oder Spalte zu springen (der Bereich nennt eine ausgewählte Spalte einen **Layoutcontainer**). Drücken Sie **Esc**, um die Auswahl aufzuheben.
+
+Solange ein Element ausgewählt ist, können Sie außerdem die kleinen Griffe an seinen Kanten ziehen, um seinen Abstand direkt auf der Seite zu ändern: Die blauen Griffe legen den Außenabstand fest (Raum außerhalb des Elements), die orangefarbenen den Innenabstand (Raum innerhalb des Elements). Ein Hinweis zeigt den Wert, während Sie ziehen.
+
+Zum Neuordnen ziehen Sie Abschnitte oder Elemente am Griffsymbol (sechs Punkte). Sie können Elemente innerhalb eines Abschnitts verschieben oder zwischen Abschnitten bewegen; während Sie ziehen, erscheinen oben und unten auf einer langen Seite die Ziele **Nach oben scrollen** und **Nach unten scrollen**, damit Sie den Rest der Seite erreichen. Das Löschen eines Elements oder Abschnitts fragt zur Bestätigung nach (**Element löschen?** / **Abschnitt löschen?**); beides lässt sich direkt danach mit **Rückgängig** zurücknehmen.
+
+### Tastenkürzel {#keyboard-shortcuts}
+
+- **Strg+Z** / **Cmd+Z** -- Rückgängig; **Strg+Umschalt+Z** (oder **Strg+Y**) / **Cmd+Umschalt+Z** -- Wiederholen
+- **Entf** oder **Rücktaste** -- das ausgewählte Element löschen (nach Bestätigung)
+- **Strg+D** / **Cmd+D** -- das ausgewählte Element duplizieren
+- **Alt+Pfeil nach oben** / **Alt+Pfeil nach unten** -- das ausgewählte Element nach oben oder unten verschieben
+- **Esc** -- Auswahl aufheben und den Einstellungsbereich schließen
+
+Die Tastenkürzel werden ignoriert, solange Sie in einem Textfeld schreiben, sodass sie das Bearbeiten von Inhalten nicht stören.
 
 ## Ihre Seite gestalten {#styling-your-page}
 
 ### Abschnittsstile {#section-styles}
 
-Klicken Sie auf einen beliebigen Abschnitt, um dessen Stilbereich zu öffnen. Sie können Folgendes festlegen:
+Klicken Sie auf einen Abschnitt (oder seine Schaltfläche **Abschnittseinstellungen**), um den Bereich **Abschnitt bearbeiten** zu öffnen. Sie können Folgendes festlegen:
 
-- **Farben** -- Auf dem Reiter **Vorgeschlagen** klicken Sie auf eine der Farbkombinationen aus Ihrer Palette. Auf dem Reiter **Benutzerdefiniert** legen Sie den **Hintergrundtyp** (**Farbe**, **Bild** oder **YouTube-Video**) sowie die Farben für Überschrift, Text und Links fest. Bei einem Bildhintergrund klicken Sie auf das Bild, um dessen Fokuspunkt festzulegen (den Teil, der beim Zuschneiden des Bildes sichtbar bleibt), und verwenden Sie **Überlagerungsfarbe** und **Hintergrunddeckkraft**, um das Bild zu tönen, damit der Text gut lesbar bleibt.
-- **Sichtbarkeit** -- **Auf dem Computer ausblenden** oder **Auf dem Telefon ausblenden**
-- **Stile** -- Fügen Sie einzelne Stileinstellungen hinzu, etwa oberes und unteres Innenabstand, für alle Geräte, nur den Computer oder nur das Telefon
-- **Animationen** -- Ein Effekt und eine Geschwindigkeit, wenn der Abschnitt beim Scrollen ins Bild kommt
-- **Formtrenner** -- Dekorative Formen (Welle, Wellen, Schräge, Bogen, Spitzen und Dreieck) am oberen oder unteren Rand des Abschnitts, mit Farb-, Höhen- und Spiegelungsoptionen
+- **ID** -- ein optionaler Ankername für den Abschnitt, etwa `team`. Besucher können dann direkt über einen Link wie `/about#team` dorthin springen, und ein Navigationslink kann ebenso darauf verweisen.
+- **Aktuelle Farben** -- Eine Probe zeigt die aktuellen Hintergrund- und Textfarben des Abschnitts. Auf dem Reiter **Vorgeschlagen** klicken Sie auf eine der Kombinationen aus Ihrer [Palette](./appearance.md#color-palette); es werden nur Paarungen mit ausreichendem Kontrast angeboten, und eine passende Linkfarbe wird für Sie gewählt. Auf dem Reiter **Benutzerdefiniert** legen Sie den **Hintergrundtyp** fest – **Farbe** (ein Farbwähler, eine Reihe Grautöne, Ihre Palettenfarben oder ein eingegebener Wert in **Hintergrund**), **Bild** (**Foto auswählen** aus Ihrer Galerie) oder **Youtube-Video** (geben Sie die **Youtube-ID** ein) – und wählen **Überschriftenfarbe**, **Textfarbe** und **Linkfarbe** aus Ihren Palettenfarben. Bei einem Bildhintergrund klicken Sie auf das Bild, um dessen **Fokuspunkt** festzulegen (den Teil, der beim Zuschneiden sichtbar bleibt), und verwenden **Hintergrunddeckkraft** (0 bis 1) und **Überlagerungsfarbe**, um das Bild zu tönen, damit der Text lesbar bleibt.
+- **Sichtbarkeit** -- **Auf dem Computer ausblenden** oder **Auf dem Telefon ausblenden**.
+- **Stile** -- abschnittsspezifische Überschreibungen für Rahmen, Farbe, Schrift, Höhe, Zeilenhöhe, Außenabstand, Innenabstand und Breite für **Alle**, **Nur Computer** oder **Nur Telefon** (siehe [Stile für einen einzelnen Abschnitt oder ein einzelnes Element](#styles-for-one-section-or-element)).
+- **Animationen** -- eine **Animation beim Erscheinen** und eine **Geschwindigkeit beim Erscheinen** für den Moment, in dem der Abschnitt beim Scrollen ins Bild kommt (dieselben Auswahlmöglichkeiten wie bei Elementen; siehe die [Gruppe Animation](./element-reference.md#animation-group)).
+- **Formtrenner** -- ein **oberer Trenner** und ein **unterer Trenner**. Wählen Sie eine **Form** (**Keine**, **Welle**, **Wellen**, **Schräge**, **Bogen**, **Dreieck** oder **Spitzen**), dann deren **Farbe**, **Höhe** in Pixeln (Standard 60) und **Horizontal spiegeln**, um sie zu spiegeln.
 
-Die Abschnittseinstellungen haben außerdem **Duplizieren** und **In Block umwandeln**, wodurch der Abschnitt in einen neuen [wiederverwendbaren Block](./blocks.md) kopiert wird.
+Klicken Sie auf **Speichern**, um Ihre Änderungen zu übernehmen, oder auf **Abbrechen**, um sie zu verwerfen. Im Kopf des Bereichs finden Sie außerdem **Duplizieren** (erstellt eine Kopie des Abschnitts unter ihm) und **Umwandeln in**, das den Abschnitt nach einem Namen als neuen [wiederverwendbaren Block](./blocks.md) kopiert. **Löschen** entfernt den Abschnitt und alles, was darin ist.
 
-### Elementstile {#element-styles}
+Ein Abschnitt, der ein eingefügter [Abschnittsblock](./blocks.md) ist, zeigt nur eine Liste **Block**, mit der Sie wählen, welcher Block angezeigt wird; den Inhalt des Blocks bearbeiten Sie unter **Website > Blöcke**.
 
-Klicken Sie auf ein beliebiges Element, um dessen Stilbereich zu öffnen. Übliche Optionen sind Schriftgröße, Farbe, Ausrichtung, Außen- und Innenabstand. Bei Bildern können Sie Alternativtext und Linkziele festlegen.
+### Elementeinstellungen {#element-settings}
+
+Klicken Sie auf ein beliebiges Element, um dessen Bereich **Element bearbeiten** zu öffnen. Die meisten Elemente haben drei Gruppen – **Inhalt** (die eigenen Felder des Elements), **Stil** (Abstände, Größe, Rahmen, Farbe und Schrift überschreiben) und **Animation** – sowie oben die Schalter **Auf dem Computer ausblenden** und **Auf dem Telefon ausblenden**. Klicken Sie auf **Speichern**, um Ihre Änderungen zu behalten. Die Felder **Inhalt** jedes Elements sind in der [Elementreferenz](./element-reference.md) aufgeführt.
 
 ### Stile für einen einzelnen Abschnitt oder ein einzelnes Element {#styles-for-one-section-or-element}
 
-Für eine feinere Steuerung öffnen Sie den Bereich **Stile** in den Einstellungen eines Abschnitts oder Elements und klicken Sie unter **Alle**, **Nur Computer** oder **Nur Telefon** auf **Stil hinzufügen**. Jeder Stil wirkt nur auf diesen Abschnitt oder dieses Element und beeinflusst daher nicht den Rest der Seite.
+Für eine feinere Steuerung öffnen Sie den Bereich **Stile** in den Einstellungen eines Abschnitts oder die Gruppe **Stil** in den Einstellungen eines Elements und klicken Sie unter **Alle**, **Nur Computer** oder **Nur Telefon** auf **Stil hinzufügen**. Wählen Sie eine **Eigenschaft** (etwa **Innenabstand oben**, **Schriftgröße**, **Hintergrundfarbe** oder **Textschatten**), geben Sie einen Wert ein und klicken Sie auf **Aktualisieren**; klicken Sie auf einen vorhandenen Stil, um ihn zu ändern, oder auf **Löschen**. Jeder Stil wirkt nur auf diesen Abschnitt oder dieses Element und beeinflusst daher nicht den Rest der Seite. Die vollständige Liste der Eigenschaften finden Sie in der [Elementreferenz](./element-reference.md#style-group).
 
 :::tip
 Wenn Sie Stile für Ihre gesamte Website festlegen müssen – etwa eine eigene Schrift oder eine globale Farbe –, verwenden Sie die Einstellungen unter [Erscheinungsbild](./appearance.md) statt eigenem CSS auf einzelnen Seiten.
@@ -173,7 +208,7 @@ Um die Live-Seite genau so zu sehen, wie Besucher sie sehen, gehen Sie zurück z
 
 ## Barrierefreiheit prüfen {#checking-accessibility}
 
-Klicken Sie in der Werkzeugleiste auf das Symbol **Barrierefreiheit prüfen** (es zeigt eine Anzahl, wenn Probleme gefunden werden), um eine schnelle Prüfung auf häufige Probleme durchzuführen – fehlender Alternativtext bei Bildern, geringer Farbkontrast oder Überschriften in falscher Reihenfolge. Jedes Problem verlinkt direkt auf das betroffene Element, sodass Sie es an Ort und Stelle beheben können.
+Klicken Sie in der Werkzeugleiste auf das Symbol **Barrierefreiheit prüfen** (es zeigt eine Anzahl, wenn Probleme gefunden werden), um den Bereich **Barrierefreiheit** zu öffnen. Er listet fehlenden Alternativtext, geringen Farbkontrast, Überschriften in falscher Reihenfolge und Links ohne Text auf, nach Abschnitt gruppiert, mit einer Schaltfläche **Auf der Seite anzeigen** für jeden Eintrag. Siehe [Barrierefreiheitsprüfung](./accessibility-checker.md) für jede Regel und wie Sie sie beheben.
 
 ## Änderungen rückgängig machen {#undoing-changes}
 
@@ -190,7 +225,7 @@ Sie können auch zu einem früheren Zeitpunkt springen. Öffnen Sie in der Werkz
 
 ## Speichern und Veröffentlichen {#saving-and-publishing}
 
-Änderungen werden während der Arbeit automatisch gespeichert. Eine Statusanzeige in der Werkzeugleiste zeigt, ob Ihre Änderungen gespeichert wurden.
+Beim Verschieben, Duplizieren und Löschen von Abschnitten und Elementen, beim Ziehen der Abstandsgriffe und beim Hinzufügen von Inhalten wird sofort gespeichert; Änderungen in einem Einstellungsbereich werden gespeichert, wenn Sie auf dessen Schaltfläche **Speichern** klicken. Die Statusanzeige in der Werkzeugleiste zeigt **Wird gespeichert …**, während gespeichert wird, **Alle Änderungen gespeichert** (mit der Angabe, wie lange her), wenn alles abgelegt ist, oder **Speichern fehlgeschlagen**, wenn ein Speichern fehlschlug – prüfen Sie in diesem Fall Ihre Verbindung und versuchen Sie die Änderung erneut.
 
 ### Entwurfs- und Veröffentlichungsstatus {#draft-and-published-state}
 
@@ -212,6 +247,9 @@ Nutzen Sie den Entwurfs- und Veröffentlichungsprozess, wenn Sie eine Seite vorb
 
 ## Verwandte Artikel {#related-articles}
 
+- [Elementreferenz](./element-reference.md) -- Jedes Element und seine Einstellungen
+- [Barrierefreiheitsprüfung](./accessibility-checker.md) -- Was der Editor prüft und wie Sie jedes Problem beheben
+- [Wiederverwendbare Blöcke](./blocks.md) -- Inhalte einmal erstellen und auf vielen Seiten platzieren
 - [Seiten verwalten](./managing-pages.md) -- Seiten erstellen, URLs festlegen und die Navigation der Website verwalten
 - [Erscheinungsbild](./appearance.md) -- Websiteweite Farben, Schriften und Markenauftritt festlegen
 - [Dateien](./files.md) -- Bilder und Dokumente für den Editor hochladen

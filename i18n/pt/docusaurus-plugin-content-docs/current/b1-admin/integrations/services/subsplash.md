@@ -26,10 +26,10 @@ Todos os gatilhos abaixo são do Subsplash. As ações são do B1.
 
 | Gatilho do Subsplash | Ação no B1 |
 |---|---|
-| Nova doação | Encontrar pessoa → Adicionar doação (Criar pessoa, se não existir) |
+| Nova doação | Encontrar ou criar pessoa → Adicionar doação |
 | Nova promessa de doação | Adicionar doação (com `notes` = "Pledge: …") |
 | Nova pessoa criada | Criar pessoa |
-| Perfil de pessoa atualizado | (sem ação direta no B1 -- registre em uma planilha do Google para revisão manual) |
+| Perfil de pessoa atualizado | Encontrar pessoa → Atualizar pessoa (nome, e-mail, telefone celular) |
 | Nova resposta de formulário | Criar pessoa + (opcionalmente) Adicionar membro ao grupo, conforme o formulário |
 
 Subsplash → B1 é a única direção que o app do Subsplash suporta atualmente.
@@ -52,10 +52,10 @@ Siga o [guia de integração do Subsplash com o Zapier](https://support.subsplas
 ### 3. Monte o Zap "registrar uma doação" {#3-build-the-record-a-donation-zap}
 
 1. **Gatilho** -- Subsplash: Nova doação
-2. **Ação** -- B1.church: Encontrar pessoa (por e-mail)
+2. **Ação** -- B1.church: Encontrar ou criar pessoa (por e-mail; mapeie o primeiro nome, o sobrenome e o e-mail para doadores novos)
 3. **Ação** -- B1.church: Adicionar doação, usando o ID da pessoa obtido na etapa 2. Mapeie o valor, a data, o fundo, o método = "Online" e as observações = ID da transação do Subsplash.
 
-O *Encontrar pessoa* do B1 interrompe o Zap com o erro "No person found" quando ninguém corresponde, então uma etapa de Filtro ou de Path não consegue ramificar por isso. Para tratar doadores de primeira vez, ative o tratamento de erros do Zapier na etapa Encontrar pessoa e, no caminho de erro, execute B1.church: Criar pessoa → B1.church: Adicionar doação (usando o ID da pessoa recém-criada).
+O *Encontrar ou criar pessoa* compara o endereço de e-mail completo do doador e o adiciona ao B1 quando ninguém o possui, então doadores de primeira vez não precisam de uma etapa separada. A ação *Encontrar pessoa* é a escolha mais restrita: ela interrompe o Zap com o erro "No person found" quando ninguém corresponde.
 
 Ative o Zap. As próximas doações do Subsplash aparecerão em **B1Admin → Doações** em poucos segundos.
 

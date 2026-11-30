@@ -15,7 +15,7 @@ Mit Personenzahlen können Sie eine einfache Gesamtzahl der Anwesenheit erfassen
 <h4>Bevor Sie beginnen</h4>
 
 - Ihre Standorte, Gottesdienste und Gottesdienstzeiten müssen konfiguriert sein. Siehe [Anwesenheitseinrichtung](setup.md).
-- Zum Erfassen einer Personenzahl benötigen Sie die Berechtigung **Anwesenheit &gt; Bearbeiten**; zum Anzeigen des Verlaufsberichts benötigen Sie **Anwesenheit &gt; Anzeigen**. Siehe [Rollen & Berechtigungen](../settings/roles-permissions.md).
+- Zum Erfassen einer Personenzahl benötigen Sie die Berechtigung **Anwesenheit bearbeiten**; zum Anzeigen des Verlaufsberichts benötigen Sie **Anwesenheit anzeigen**. Siehe [Rollen & Berechtigungen](../settings/roles-permissions.md).
 
 </div>
 
@@ -35,7 +35,7 @@ Personenzahlen sind eine reine Gesamtzahl als Alternative zur [Anwesenheit erfas
    - **Personenzahl** – die Gesamtzahl der anwesenden Personen (eine ganze Zahl, 0 oder mehr)
 4. Klicken Sie auf **Speichern**.
 
-Die Tabelle **Letzte Personenzahlen** neben dem Formular listet Ihre letzten Einträge mit Datum, Gottesdienst, Gottesdienstzeit, Gruppe und Anzahl auf. Klicken Sie auf eine Zeile, um sie zur Korrektur oder zum Löschen wieder in das Formular zu laden.
+Die Tabelle **Letzte Personenzahlen** neben dem Formular listet Ihre Einträge mit **Datum**, **Gottesdienst**, **Gottesdienstzeit**, **Gruppe** und **Personenzahl** auf. Klicken Sie auf eine Zeile, um sie wieder in das Formular zu laden; der Titel wechselt dann zu **Personenzahl bearbeiten**. Ändern Sie die Werte und klicken Sie auf **Speichern**, klicken Sie auf **Löschen** und bestätigen Sie, um den Eintrag zu entfernen, oder klicken Sie auf **Abbrechen**, um wieder einen neuen Eintrag zu erfassen. Nach jedem Speichern behält das Formular Gottesdienst, Gottesdienstzeit und Datum bei, damit Sie die nächste Zahl schnell erfassen können.
 
 ## Bericht Verlauf der Personenzahl {#headcount-trend-report}
 

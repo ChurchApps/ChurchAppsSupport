@@ -1,6 +1,6 @@
 ---
 title: "Estadísticas"
-description: "Consulta descargas por estudio, mira qué iglesias usan tus recursos y ubícalas en el mapa de estadísticas de Lessons.church, con filtro por rango de fechas."
+description: "Abra las estadísticas de un programa en la administración de Lessons.church para ver las descargas únicas por estudio, las iglesias registradas que descargan y un mapa de ubicaciones de descarga en un rango de fechas."
 ---
 
 # Estadísticas
@@ -21,44 +21,38 @@ La página de estadísticas brinda a los administradores información sobre cóm
 
 ## Acceder a las estadísticas
 
-1. Navegue al área de **Admin**.
-2. Seleccione la página de **Stats** o **Estadísticas**.
-3. Elija el **programa** del que desea ver estadísticas.
+1. Abra **Admin** y haga clic en el programa en la columna **Programs**.
+2. En el encabezado de la columna central, junto a **Add Study**, haga clic en el icono **View Stats**.
+3. Se abre la página **Stats for** seguida del nombre del programa, que muestra el mes actual de forma predeterminada.
 
 ## Lo que puede ver
 
-La página de estadísticas proporciona varias vistas de sus datos de descarga:
+### Descargas únicas por estudio
 
-### Descargas por estudio
-
-Un desglose de las descargas únicas para cada estudio dentro del programa seleccionado. Esto le muestra qué series están teniendo más tracción y le ayuda a decidir dónde invertir sus esfuerzos de creación de contenido.
-
-### Lista de iglesias
-
-Una lista de iglesias que han descargado recursos de su programa. Esto le da una idea de su audiencia y de qué tan ampliamente se está adoptando su contenido.
+Una tabla de cada estudio del programa y sus **Unique Downloads**. Los conteos son únicos: una persona que descarga varios archivos de una misma lección, descarga una lección varias veces, o descarga varias lecciones de una serie cuenta una sola vez. Esto le muestra qué series están teniendo más tracción.
 
 ### Distribución geográfica
 
-Una vista de mapa que muestra dónde se encuentran las iglesias que realizan descargas. Esto le ayuda a comprender el alcance geográfico de su currículo e identificar regiones donde su contenido es popular.
+Un **Map of Downloads** con un punto por cada ubicación de donde llegaron descargas. Pase el cursor sobre un punto para ver la ciudad, el estado, el país y el total de descargas desde allí. Arrastre y desplácese para moverse y acercar o alejar el mapa.
 
-### Filtrado por rango de fechas
+### Lista de iglesias
 
-Puede filtrar todas las estadísticas por un rango de fechas para enfocarse en un período de tiempo específico. Esto es útil para ver tendencias a lo largo del tiempo o medir el impacto de un estudio recién publicado.
+Una tabla de las iglesias que descargaron de este programa, con su ciudad y estado. No se requiere iniciar sesión para descargar, así que muchas descargas son anónimas; esta lista muestra solo las iglesias cuyos usuarios habían iniciado sesión al descargar.
 
-1. Establezca la **fecha de inicio** y la **fecha de fin** usando los selectores de fecha.
-2. Las estadísticas se actualizarán para reflejar solo la actividad dentro de ese rango.
+### Filtro de fechas
+
+Las tres vistas cubren el rango de fechas del cuadro **Date Filter**, que empieza con el primer y el último día del mes actual.
+
+1. Cambie la **Start Date** y la **End Date**.
+2. Haga clic en **Update Results**. La tabla, el mapa y la lista de iglesias se actualizan para el nuevo rango.
 
 ## Usar las estadísticas de manera efectiva
 
 Aquí hay algunas formas de aprovechar sus datos de descarga:
 
 - **Identificar contenido popular** -- Enfoque su esfuerzo en crear más material en el estilo y los temas que obtienen más descargas.
-- **Hacer seguimiento de nuevos lanzamientos** -- Después de publicar un nuevo estudio, filtre por fecha para ver qué tan rápido está siendo adoptado.
+- **Hacer seguimiento de nuevos lanzamientos** -- Después de publicar un nuevo estudio, establezca el rango en su semana de lanzamiento para ver qué tan rápido está siendo adoptado.
 - **Comprender su audiencia** -- Use la lista de iglesias y el mapa para ver quién está usando su contenido y considere comunicarse con esas comunidades.
-
-:::info
-Las estadísticas se basan en descargas únicas. Si la misma iglesia descarga un recurso varias veces, se cuenta una sola vez.
-:::
 
 ## Artículos relacionados
 

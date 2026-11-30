@@ -36,7 +36,7 @@ Alle öffentlichen Gruppen der Gemeinde werden gemeinsam angezeigt. Nutze die St
 
 Passt nichts, zeigt die Seite "Keine Gruppen entsprechen deinen Filtern."
 
-Deine Gemeinde kann außerdem auf eine Seite für eine einzelne Gruppenbezeichnung verlinken, etwa `/groups/youth`, die nur die Gruppen mit dieser Bezeichnung auflistet.
+Deine Gemeinde kann außerdem auf eine Seite für eine einzelne Gruppenbezeichnung verlinken, etwa `/groups/youth`, die nur die Gruppen mit dieser Bezeichnung auflistet – unter einer Überschrift wie „Jugendgruppen“ („Keine Gruppen gefunden“, wenn die Bezeichnung auf nichts zutrifft).
 
 ## Gruppenkarten lesen {#reading-group-cards}
 
@@ -60,13 +60,13 @@ Suchst du eine bestimmte Art von Gruppe, wähle sie zuerst im Filter **Kategorie
 
 Der Bildschirm **Gruppen** im Mitgliederportal listet die Gruppen auf, denen du angehörst. Die Überschrift zeigt, in wie vielen Gruppen du bist (und wie viele Beitrittsanfragen ausstehen).
 
-- **Deine Gruppen durchsuchen** -- Filtere deine Gruppen nach Namen.
+- **Deine Gruppen durchsuchen** -- Filtere deine Gruppen nach Namen. Während du suchst, werden alle Treffer unter **Deine Gruppen** aufgelistet („Keine Ergebnisse gefunden.“, wenn nichts passt).
 - **Deine Gruppen** -- Die Gruppen, die du am häufigsten öffnest, bis zu fünf, jeweils mit Treffzeit und Ort. Tippe auf eine, um sie zu öffnen.
 - **Weitere Gruppen** -- Die übrigen Gruppen, denen du angehörst.
 - **Ausstehende Anfragen** -- Gruppen, denen du beitreten möchtest und deren Anfrage bei einem Leiter noch aussteht. Siehe [Beitritt zu einer Gruppe anfragen](./join-requests.md).
-- **Kommende Veranstaltungen** -- Gemeindeveranstaltungen mit Anmeldung, jeweils mit einem Link **Anmelden**. Siehe [Für Veranstaltungen anmelden](../events/registering.md).
+- **Kommende Veranstaltungen** -- Gemeindeveranstaltungen mit Anmeldung, jeweils mit ihrem Datum und ihrer Uhrzeit („(Ganztägig)“ bei ganztägigen Veranstaltungen) und einem Link **Anmelden**. Siehe [Für Veranstaltungen anmelden](../events/registering.md).
 
-Tippe auf **Gruppe finden**, um alle Gruppen der Gemeinde zu durchsuchen. Wenn du noch in keiner Gruppe bist, zeigt der Bildschirm "Noch keine Gruppen" mit einer Schaltfläche **Gruppen durchsuchen**; bist du nicht angemeldet, wirst du gebeten, dich anzumelden, um deine Gruppen zu sehen, und siehst trotzdem die kommenden Veranstaltungen der Gemeinde, die Anmeldungen annehmen, damit du dich anmelden kannst.
+Tippe oben auf **Gruppe finden**, um alle Gruppen der Gemeinde zu durchsuchen. Wenn du noch in keiner Gruppe bist, zeigt der Bildschirm stattdessen "Noch keine Gruppen" mit einer Schaltfläche **Gruppen durchsuchen**; bist du nicht angemeldet, wirst du gebeten, dich anzumelden (mit den Schaltflächen **Anmelden** und **Gruppen durchsuchen**), um deine Gruppen zu sehen, und siehst trotzdem die kommenden Veranstaltungen der Gemeinde, die Anmeldungen annehmen, damit du dich anmelden kannst.
 
 ## Nächste Schritte {#next-steps}
 

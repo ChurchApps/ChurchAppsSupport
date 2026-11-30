@@ -107,7 +107,7 @@ B1 admite tres flujos OAuth, todos definidos por RFC 6749 y RFC 8628.
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 
@@ -126,7 +126,7 @@ B1 admite tres flujos OAuth, todos definidos por RFC 6749 y RFC 8628.
 
 El SDK de B1 incluye `B1OAuthClient.awaitDeviceToken(...)`, que ejecuta el bucle de sondeo por ti con una espera exponencial adecuada y conforme a RFC.
 
-### Token de actualización
+### Token de actualización {#refresh-token}
 
 Siempre está disponible como una solicitud independiente una vez que tienes un `refresh_token`:
 
@@ -143,7 +143,7 @@ Los tokens de actualización rotan, pero el anterior no se descarta de inmediato
 
 Un token de acceso es un JWT emitido por B1 idéntico al que obtendría un usuario de `POST /membership/users/login`: la misma notificación de permisos modular y el mismo comportamiento de `checkAccess` en todos los controladores, **excepto** que el arreglo de permisos se ha filtrado por los permisos otorgados en el momento de la emisión. Un token de acceso con permisos restringidos no puede hacer nada que una clave de API con permisos similares no pueda hacer, y no existe una "ruta OAuth" separada en ningún controlador: `actionWrapper` no sabe si quien presenta el token es una persona, una clave de API o un cliente OAuth.
 
-## Aplicaciones conectadas (para el usuario)
+## Aplicaciones conectadas (para el usuario) {#connected-apps-user-facing}
 
 Desde el punto de vista de un administrador de iglesia, "Aplicaciones conectadas" es la lista de aplicaciones a las que se les ha concedido acceso a su iglesia. Cada fila es un par `(OAuthClient, OAuthToken)` activo.
 

@@ -1,6 +1,6 @@
 ---
 title: "Dashboard"
-description: "Sehen Sie, was das Dashboard von B1 Admin anzeigt: die Gottesdienstreihenfolge der Woche, wer dient und eingecheckt ist, Punkte, die Ihre Aufmerksamkeit brauchen, sowie Ihre Aufgaben und Gruppen."
+description: "Sehen Sie, was das Dashboard von B1 Admin anzeigt: die Gottesdienstreihenfolge der Woche, wer dient und eingecheckt ist, Genehmigungen und offene Stapel, die Ihre Aufmerksamkeit brauchen, sowie Ihre Aufgaben und Gruppen."
 ---
 
 # Dashboard
@@ -44,7 +44,7 @@ Neben der Gottesdienstreihenfolge zeigt das Dashboard, was rund um den Gottesdie
 | **Im Raum** | Wie viele Personen eingecheckt sind oder als anwesend markiert wurden. Am Sonntag ist es die heutige Anzahl, mit einer Markierung **Live**; unter der Woche zeigt es die Anzahl vom **letzten Sonntag**. Wenn niemand namentlich erfasst wurde, werden die [Personenzahlen](./attendance/headcount-entry.md) dieses Tages verwendet. |
 | **Dienst am Sonntag** / **Dienst in dieser Stunde** | Alle, die für den Plan eingeteilt sind, mit ihrer Position, verknüpft mit ihrem Personendatensatz. Abgelehnte Einteilungen werden weggelassen. |
 | **Erstbesuch** / **Erstbesuch letzten Sonntag** | Erstbesucher (Personen mit dem Mitgliedsstatus *Besucher* oder *Gast* oder Personen, die als Gast eingecheckt wurden), nach Haushalt gruppiert. |
-| **Räume** | Check-ins pro Klasse oder Raum für diese Woche, mit einem Auslastungsbalken, wenn für die Gruppe eine **Kapazität** festgelegt ist. |
+| **Räume** | Check-ins pro Klasse oder Raum für diese Woche, mit einem Auslastungsbalken, wenn für die Gruppe eine **Kapazität** festgelegt ist. Die Namen in einem Raum heute und wer abgeholt wurde, sehen Sie über **Heute** auf der [Anwesenheitsseite](./attendance/index.md#seeing-who-is-in-a-room-today). |
 
 Bevor etwas davon vorhanden ist, zeigt die Karte einen kurzen Hinweis mit Links zu **Personen**, **Anwesenheit** und **Pläne** (nur zu denen, die Sie öffnen dürfen).
 
@@ -58,6 +58,7 @@ Wenn etwas auf Sie wartet, listet eine Karte **Benötigt Aufmerksamkeit** es mit
 
 - **ausstehende Kalendergenehmigungen** – Ereignisse sowie Raum- oder Ressourcenbuchungen, die eine Genehmigung brauchen. Öffnet [Genehmigungen](./calendars/approvals.md). Wird Personen angezeigt, die Inhalte bearbeiten dürfen.
 - **ausstehende Gruppenbeitrittsanfragen** – Personen, die einer Gruppe beitreten möchten. Öffnet die Liste der [ausstehenden Anfragen](./groups/group-join-requests.md). Wird Personen angezeigt, die Gruppenmitglieder bearbeiten dürfen.
+- **offene Spendenstapel** – [Spendenstapel](./donations/batches.md) mit einem Datum in den letzten 30 Tagen, die noch nicht abgeschlossen sind, damit ein Zählteam sieht, was noch zu erledigen ist. Öffnet **Spenden > Stapel**. Der immer offene Stapel, in den Online-Spenden fließen, wird nicht mitgezählt, ältere offene Stapel bleiben ebenfalls außen vor. Wird Personen mit der Berechtigung **Spendenübersichten anzeigen** oder **Spenden erfassen** angezeigt.
 
 Die Karte ist ausgeblendet, wenn nichts zu tun ist.
 

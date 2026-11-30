@@ -31,15 +31,17 @@ So verbinden Sie einen Anbieter:
 1. Gehen Sie zu **Anbieter**.
 2. Suchen Sie den Anbieter unter **Verfügbar** und klicken Sie auf **Verbinden**.
 3. Melden Sie sich mit Ihrem Konto bei diesem Anbieter an:
-   - Manche Anbieter, etwa Dropbox, Google Drive und OneDrive, öffnen ein Anmeldefenster. Erscheint nichts, erlauben Sie Pop-ups für admin.freeplay.church.
-   - Andere Anbieter zeigen einen Link und einen Code. Rufen Sie den Link auf, geben Sie den Code ein und bestätigen Sie den Zugriff. Der Dialog aktualisiert sich danach automatisch.
+   - **Dropbox**, **Google Drive**, **OneDrive** und **GO! Curriculum** öffnen ein Anmeldefenster. Die Zeile sagt das, zum Beispiel **Mit Google anmelden · öffnet ein Pop-up**. Erscheint nichts, erlauben Sie Pop-ups für admin.freeplay.church. Wenn Sie das Pop-up schließen, wird die Anmeldung abgebrochen.
+   - **SignPresenter** und **B1.Church** zeigen einen Link und einen Code. Rufen Sie den Link auf, geben Sie den Code ein (daneben gibt es eine Kopierschaltfläche) und bestätigen Sie den Zugriff. Der Dialog zeigt **Warten auf Ihre Autorisierung ...** und aktualisiert sich danach automatisch.
 4. Sobald Sie **Konto erfolgreich verknüpft!** sehen, wechselt der Anbieter nach **Verbunden**.
 
-Verbundene Anbieter bieten drei Aktionen:
+Verbundene Anbieter bieten bis zu drei Aktionen:
 
-- **Durchsuchen** – Die Ordner des Anbieters durchsehen
-- **Aktualisieren** – Die Anmeldung beim Anbieter erneuern
-- **Trennen** – Das Konto trennen
+- **Durchsuchen** – Die Ordner des Anbieters in einem Dialog durchsehen, dieselbe Ansicht, die Sie beim Hinzufügen von Playlist-Elementen erhalten
+- **Aktualisieren** – Die Anmeldung beim Anbieter erneuern. Nur bei verknüpften Konten sichtbar
+- **Trennen** – Das Konto sofort trennen, ohne Bestätigung. Playlists, die seine Dateien verwenden, bleiben unverändert, aber Bildschirme können diese Dateien erst wieder abrufen, wenn Sie das Konto erneut verbinden
+
+Öffentliche Anbieter haben nur **Durchsuchen**, da es nichts gibt, bei dem man sich anmelden müsste.
 
 :::info
 Anbieterverbindungen in FreePlay Admin gehören zur gesamten Kirche, nicht zu einer einzelnen Person oder einem einzelnen Fernseher. Die geplanten Bildschirme beziehen ihre Dateien über diese Verbindungen, sodass Sie sich nicht an jedem Fernseher einzeln bei jedem Anbieter anmelden müssen.
@@ -49,11 +51,11 @@ Anbieterverbindungen in FreePlay Admin gehören zur gesamten Kirche, nicht zu ei
 
 ## Die Seite „Playlists“
 
-Die Seite **Playlists** listet jede Playlist mit ihrer Anzahl an Elementen, ihrer Gesamtdauer, ihrer Verwendung (**Standardschleife** für eine Gruppe oder die Anzahl der Zeitpläne) und dem Zeitpunkt der letzten Aktualisierung auf. Jede Zeile enthält diese Aktionen:
+Die Seite **Playlists** listet jede Playlist in einer Tabelle mit ihrem **Namen**, der Anzahl der **Elemente**, der Gesamt**dauer**, **Verwendet von** (**Standardschleife · Lobby** für eine Gruppe, **2 Zeitpläne** oder **Nicht eingeplant**) und dem Zeitpunkt der letzten **Aktualisierung** auf. Mit **Playlists durchsuchen** filtern Sie die Liste. Jede Zeile enthält diese Aktionen:
 
-- **Präsentieren** – Die Playlist im Browser im Vollbild abspielen
-- **Bearbeiten** – Den Playlist-Editor öffnen
-- **Duplizieren** – Eine Kopie mit dem Namen „(Kopie)“ erstellen
+- **Präsentieren** – Die Playlist im Browser im Vollbild abspielen. Nur sichtbar, wenn die Playlist Elemente hat
+- **Bearbeiten** – Den Playlist-Editor öffnen. Ein Klick auf den Namen hat dieselbe Wirkung
+- **Duplizieren** – Eine Kopie mit dem Namen „(Kopie)“ erstellen und öffnen
 
 ## Eine Playlist erstellen
 
@@ -65,11 +67,11 @@ Die Seite **Playlists** listet jede Playlist mit ihrer Anzahl an Elementen, ihre
 
 Der Playlist-Editor zeigt die **Elemente** Ihrer Playlist links und **Vom Anbieter hinzufügen** rechts.
 
-1. Wählen Sie rechts einen Anbieter-Reiter. Um eine weitere Quelle hinzuzufügen, klicken Sie auf **Weiteren verbinden**, wodurch die Seite **Anbieter** geöffnet wird.
-2. Klicken Sie auf Ordner, um sie zu öffnen. Mit dem Pfad oben (Brotkrümelnavigation) gelangen Sie wieder nach oben.
-3. Klicken Sie auf eine Datei, um sie am Ende der Playlist anzuhängen. Dateien, die bereits in der Playlist sind, sind als ausgewählt markiert.
-4. Um alles im aktuellen Ordner auf einmal hinzuzufügen, klicken Sie auf **Alle hinzufügen**. Die Schaltfläche zeigt an, wie viele Dateien noch nicht in der Playlist sind.
-5. Klicken Sie oben im Editor auf **Speichern**.
+1. Wählen Sie rechts einen Anbieter-Reiter. Es werden nur verbundene Anbieter aufgeführt. Um eine weitere Quelle hinzuzufügen, klicken Sie auf **Weiteren verbinden**, wodurch die Seite **Anbieter** geöffnet wird.
+2. Klicken Sie auf Ordner, um sie zu öffnen. Mit dem Pfad oben (Brotkrümelnavigation) gelangen Sie wieder nach oben. Ein Ordner ohne Inhalt zeigt **Nichts in diesem Ordner.**
+3. Klicken Sie auf eine Datei, um sie am Ende der Playlist anzuhängen. Jede Dateikarte zeigt **Bild**, **Video** oder **Audio**, mit der Länge, sofern der Anbieter sie angibt. Dateien, die bereits in der Playlist sind, sind mit einem Häkchen markiert.
+4. Um alles im aktuellen Ordner auf einmal hinzuzufügen, klicken Sie auf **Alle hinzufügen**. Die Schaltfläche zeigt an, wie viele Dateien noch nicht in der Playlist sind, zum Beispiel **Alle hinzufügen (6)**.
+5. Klicken Sie oben im Editor auf **Speichern**. Die Zusammenfassung dort lautet **Elemente · 8 · 2:30**.
 
 :::warning
 Änderungen werden erst gespeichert, wenn Sie auf **Speichern** klicken. Klicken Sie auf **Abbrechen**, um ohne Speichern zu verlassen.
@@ -80,24 +82,24 @@ Der Playlist-Editor zeigt die **Elemente** Ihrer Playlist links und **Vom Anbiet
 In der Liste **Elemente** auf der linken Seite:
 
 - **Neu anordnen** – Ziehen Sie ein Element am Griff auf der linken Seite
-- **Bilddauer** – Bilder werden standardmäßig 10 Sekunden angezeigt. Ändern Sie die Anzahl der Sekunden neben einem Bild.
-- **Videos** – Videos zeigen **Bis zum Ende abspielen** und laufen in voller Länge
+- **Bilddauer** – Bilder werden standardmäßig 10 Sekunden angezeigt. Ändern Sie die Anzahl der Sekunden neben einem Bild (1 Sekunde ist das Minimum)
+- **Videos** – Videos zeigen **Bis zum Ende abspielen** und laufen in voller Länge, mit der Länge danach, sofern der Anbieter sie angibt
 - **Entfernen** – Ein Element aus der Playlist nehmen
 
-Die Zusammenfassung oben zeigt die Anzahl der Elemente und die Gesamtlänge der Playlist.
+Jedes Element zeigt sein Vorschaubild, seinen Titel und seine Herkunft, zum Beispiel **Dropbox · Lobby / welcome.jpg**. Die Zusammenfassung oben zeigt die Anzahl der Elemente und die Gesamtlänge der Playlist, wobei die angegebene Länge jedes Videos mitgezählt wird, sofern vorhanden.
 
 ## Umbenennen, Duplizieren und Löschen
 
-Das Feld auf der linken Seite des Editors zeigt, wo die Playlist verwendet wird. Außerdem stehen dort diese Aktionen zur Verfügung:
+Der Bereich auf der linken Seite des Editors zeigt einen Stapel der ersten drei Vorschaubilder, die Anzahl der Elemente und die Gesamtlänge sowie, wo die Playlist verwendet wird: eine Markierung **Standardschleife · Lobby** für jede Gruppe, die sie wiederholt, und **Verwendet von 2 Zeitplänen** oder **Noch nicht eingeplant**, außerdem wann sie zuletzt gespeichert wurde. Dort stehen außerdem diese Aktionen zur Verfügung:
 
-- **Präsentieren** – Die Playlist im Browser abspielen
-- **Umbenennen** – Den Namen der Playlist ändern
+- **Präsentieren** – Die Playlist im Browser abspielen. Ausgeschaltet, solange die Playlist leer ist
+- **Umbenennen** – Den Namen der Playlist ändern. Der neue Name wird sofort gespeichert
 - **Duplizieren** – Eine Kopie erstellen, die separat bearbeitet werden kann
-- **Löschen** – Die Playlist entfernen. Zeitpläne, die sie abspielen, greifen dann auf die Standardschleife der Gruppe zurück
+- **Löschen** – Die Playlist nach Bestätigung entfernen. Zeitpläne, die sie abspielen, greifen dann auf die Standardschleife der Gruppe zurück
 
 ## Eine Playlist im Browser präsentieren
 
-Klicken Sie auf **Präsentieren**, um die Playlist im Browser im Vollbild abzuspielen. Das ist praktisch, um eine Playlist zu prüfen oder sie von einem Laptop aus abzuspielen, der mit einem Projektor verbunden ist. Bewegen Sie die Maus, um die Steuerleiste einzublenden, und verwenden Sie dann diese Tasten:
+Klicken Sie auf **Präsentieren**, um die Playlist im Browser im Vollbild abzuspielen. Das ist praktisch, um eine Playlist zu prüfen oder sie von einem Laptop aus abzuspielen, der mit einem Projektor verbunden ist. Die Playlist wird wiederholt. Bewegen Sie die Maus, um die Steuerleiste einzublenden, die zum Beispiel **Welcome-Schleife · 2 von 8 — Welcome.jpg** mit **Weiter:** und einem Fortschrittsbalken anzeigt; sie blendet sich nach einigen Sekunden wieder aus. Verwenden Sie diese Tasten:
 
 | Taste | Aktion |
 |---|---|

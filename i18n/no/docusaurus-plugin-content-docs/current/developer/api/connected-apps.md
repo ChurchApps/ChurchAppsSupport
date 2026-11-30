@@ -107,7 +107,7 @@ Bruk denne når enheten ikke har en nettleser. Definert av RFC 8628.
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 
@@ -126,7 +126,7 @@ Bruk denne når enheten ikke har en nettleser. Definert av RFC 8628.
 
 B1 SDK-en inkluderer `B1OAuthClient.awaitDeviceToken(...)`, som kjører polling-løkken for deg med fornuftig RFC-kompatibel backoff.
 
-### Oppdateringstoken
+### Oppdateringstoken {#refresh-token}
 
 Dette er alltid tilgjengelig som en frittstående forespørsel når du har et `refresh_token`:
 
@@ -143,7 +143,7 @@ Oppdateringstokener roteres, men det gamle kastes ikke med en gang. Hvis en klie
 
 Et tilgangstoken er en B1-utstedt JWT som er identisk med den en bruker ville fått fra `POST /membership/users/login`. Den har samme modulære tillatelsesclaim og samme `checkAccess`-oppførsel i hver kontroller. **Unntaket** er at tillatelsesarrayen er filtrert gjennom de innvilgede omfangene når tokenet lages. Et omfangsbegrenset tilgangstoken kan ikke gjøre noe som en tilsvarende omfangsbegrenset API-nøkkel ikke kan gjøre. Det finnes heller ingen egen «OAuth-vei» i noen kontroller: `actionWrapper` vet ikke om bæreren er en person, en API-nøkkel eller en OAuth-klient.
 
-## Tilkoblede apper (for brukere)
+## Tilkoblede apper (for brukere) {#connected-apps-user-facing}
 
 Fra en menighetsadministrators synspunkt er «Tilkoblede apper» listen over apper som har fått tilgang til menigheten deres. Hver rad er et levende `(OAuthClient, OAuthToken)`-par.
 

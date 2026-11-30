@@ -67,6 +67,8 @@ Sundin ang gabay na [Importing Data](../people/importing-data.md). Sa **Settings
 1. **Custom CSV / Excel** -- i-export mula sa kasalukuyan mong sistema o spreadsheet, i-upload ito, at i-map ang iyong mga column sa mga field ng B1
 2. **Lumilipat mula sa ibang sistema** -- mag-upload ng export mula sa **Breeze**, **Planning Center**, **Tithe.ly**, o **CCB / Pushpay**
 
+Pagkatapos ng import, buksan ang **People** at i-click ang **Possible duplicates** para hanapin ang sinumang dalawang beses na napasok at pagsamahin sila. Tingnan ang [Mga Posibleng Duplicate](../people/searching-people.md#possible-duplicates).
+
 :::tip
 Lumilipat mula sa Breeze? I-export ang iyong mga file na **People**, **Tags**, at **Contributions**, i-zip ang mga ito nang magkakasama, at i-upload ang zip bilang **Breeze Import Zip** -- ang iyong mga tao, grupo, at talaan ng donasyon ay maililipat sa isang hakbang lamang.
 :::

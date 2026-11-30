@@ -35,8 +35,8 @@ description: "将 Stripe 奉献导入 B1 Admin，采用先预览的导入方式�
 预览会列出每个 Stripe 事件，显示其 **Event ID**（事件 ID）、**Type**（类型）、**Amount**（金额）、**Date**（日期）和 **Status**（状态）：
 
 - **New**（新增）——该交易尚未导入，如果你继续操作，它将被包含在内。
-- **Already Imported**（已导入）——该交易已存在于 B1 Admin 中，将被跳过。
-- **Skipped**（已跳过）——该交易因其他原因被排除（例如退款或失败的收费）。
+- **Already Imported**（已导入）——该交易已存在于 B1 Admin 中，将被跳过。B1 通过三种方式进行匹配：该 Stripe 事件已被处理；收费的交易 ID 已关联到某笔奉献（这是识别数日后才结算的银行奉献的方式；**Notes** 列显示 "Matched existing donation by transaction id"）；或已存在金额、日期和捐赠人均相同的奉献（"Matched existing donation by amount/date/person"）。
+- **Skipped**（已跳过）——属于定期奉献的收费。Stripe 会对此类收费报告两次：一次作为收费，一次作为已支付的发票；B1 记录发票，因此收费会被跳过，备注为 "Subscription event - handled by invoice.paid"。退款和失败的收费根本不会列出。
 
 页面顶部的摘要会显示事件的 **Total**（总数）以及 **New**、**Already Imported** 和 **Skipped** 各自的数量。如果有任何事件无法读取，则会出现 **Errors**（错误）计数，并且该事件所在行的 **Notes**（备注）列会显示相应信息。
 
@@ -48,7 +48,9 @@ description: "将 Stripe 奉献导入 B1 Admin，采用先预览的导入方式�
 
 1. 查看预览结果和摘要总计。
 2. 点击 **Import Missing**，导入所有标记为 **New** 的交易。
-3. 导入完成后，列表会变为 **Import Results**（导入结果）：每笔已添加的交易会显示 **Imported**（已导入），摘要中也会增加 **Imported** 计数。
+3. 导入完成后，列表会变为 **Import Results**（导入结果）：每笔已添加的交易会显示 **Imported**（已导入），摘要中也会增加 **Imported** 计数。无法保存的交易会显示 **Error**（错误），原因列在 **Notes** 中；其余交易仍会导入。
+
+导入的奉献会记录在与 Stripe 客户关联的人员名下（若无关联，则记为匿名），记入当前批次，并且不显示 **Entered by** 姓名。
 
 ## 使用 Stripe 导入的建议 {#tips-for-using-stripe-import}
 

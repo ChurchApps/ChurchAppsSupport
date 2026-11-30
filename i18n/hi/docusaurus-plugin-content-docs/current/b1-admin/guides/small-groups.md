@@ -74,6 +74,7 @@ Group leaders बिना पूरी admin पहुँच के अपन�
 
 1. curated calendar दिखाने के लिए अपनी B1 वेबसाइट के किसी पेज पर **Calendar** element जोड़ें
 2. **Groups Browser** (या **Group List**) element जोड़ें ताकि आगंतुक उपलब्ध groups ब्राउज़ कर सकें और जुड़ने का तरीका जान सकें
+3. अपने groups को bulletin में या स्लाइड पर प्रचारित करने के लिए, **Groups** पेज पर (या किसी एक group के पेज पर) **Share** पर क्लिक करें ताकि एक लिंक और QR कोड मिले जो आपका सार्वजनिक groups पेज (या उस group का पेज) खोलता है। देखें [Sharing a Group Link](../groups/creating-groups.md#sharing-a-group-link)
 
 ## चरण 6: सदस्यों का अनुभव {#step-6-member-experience}
 
@@ -81,7 +82,8 @@ Group leaders बिना पूरी admin पहुँच के अपन�
 
 1. सदस्य [B1.church](../../b1-church/groups/browsing-groups.md) पर groups ब्राउज़ करते हैं और उनमें जुड़ते हैं
 2. group members details और calendars देख सकते हैं, और [conversations](../../b1-church/groups/conversations.md) में पोस्ट कर सकते हैं
-3. सभी group सुविधाएँ [B1 App](../../b1-church/groups/index.md) में भी उपलब्ध हैं
+3. Group leaders पेज से सीधे group के [join अनुरोधों](../../b1-church/groups/join-requests.md#approving-requests-as-a-leader) को स्वीकृत या अस्वीकृत कर सकते हैं
+4. सभी group सुविधाएँ [B1 App](../../b1-church/groups/index.md) में भी उपलब्ध हैं
 
 :::info
 सदस्य अपने groups, आने वाले events, और group conversations वेब और mobile दोनों पर देखते हैं — सब कुछ सिंक में रहता है।

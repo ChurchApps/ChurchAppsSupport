@@ -15,7 +15,7 @@ I conteggi ti permettono di registrare un semplice totale di presenze -- per un 
 <h4>Prima di iniziare</h4>
 
 - I tuoi campus, i culti e gli orari dei culti devono essere configurati. Consulta [Configurazione Presenze](setup.md).
-- Inserire un conteggio richiede il permesso **Presenze &gt; Modifica**; visualizzare il report dell'andamento richiede **Presenze &gt; Visualizza**. Consulta [Ruoli e permessi](../settings/roles-permissions.md).
+- Inserire un conteggio richiede il permesso **Modifica presenze**; visualizzare il report dell'andamento richiede **Visualizza presenze**. Consulta [Ruoli e permessi](../settings/roles-permissions.md).
 
 </div>
 
@@ -35,7 +35,7 @@ I conteggi sono un'alternativa solo totale a [Registrare le presenze](recording-
    - **Conteggio** -- il numero totale di persone presenti (un numero intero, 0 o più)
 4. Fai clic su **Salva**.
 
-La tabella **Conteggi recenti** accanto al modulo elenca le ultime voci inserite con data, culto, orario del culto, gruppo e conteggio. Fai clic su una riga per ricaricarla nel modulo se devi correggerla o eliminarla.
+La tabella **Conteggi recenti** accanto al modulo elenca le tue voci inserite con **Data**, **Culto**, **Orario del culto**, **Gruppo** e **Conteggio**. Fai clic su una riga per ricaricarla nel modulo: il suo titolo cambia in **Modifica conteggio**; modifica i valori e fai clic su **Salva**, oppure fai clic su **Elimina** e conferma per rimuovere la voce, o su **Annulla** per tornare all'inserimento di un nuovo conteggio. Dopo ogni salvataggio il modulo mantiene il culto, l'orario del culto e la data che hai usato, così puoi inserire più rapidamente il conteggio successivo.
 
 ## Report Andamento conteggi {#headcount-trend-report}
 

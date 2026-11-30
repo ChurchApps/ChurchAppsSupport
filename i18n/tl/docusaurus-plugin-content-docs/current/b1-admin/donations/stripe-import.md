@@ -35,8 +35,8 @@ Dalawang hakbang ang proseso ng import: una, makikita mo muna ang preview ng ii-
 Inililista ng preview ang bawat Stripe event kasama ang **Event ID**, **Type**, **Amount**, **Date**, at isang **Status**:
 
 - **New** -- hindi pa na-import ang transaksyong ito at isasama kapag nagpatuloy ka.
-- **Already Imported** -- umiiral na ang transaksyong ito sa B1 Admin at lalaktawan.
-- **Skipped** -- hindi isinama ang transaksyong ito dahil sa ibang dahilan (hal., refund o pumalyang singil).
+- **Already Imported** -- umiiral na ang transaksyong ito sa B1 Admin at lalaktawan. Tatlong paraan ang pagtutugma ng B1: naproseso na ang Stripe event, nasa isang handog ang transaction ID ng singil (ganito nakikilala ang mga bank gift na nagse-settle makalipas ang ilang araw; ang column na **Notes** ay nagsasabing "Matched existing donation by transaction id"), o may umiiral nang handog na may parehong halaga, petsa, at donor ("Matched existing donation by amount/date/person").
+- **Skipped** -- singil na kabilang sa isang recurring gift. Dalawang beses itong iniuulat ng Stripe, isang beses bilang singil at isang beses bilang bayad na invoice; itinatala ng B1 ang invoice, kaya nilalaktawan ang singil na may tala na "Subscription event - handled by invoice.paid". Hindi nakalista kahit kailan ang mga refund at pumalyang singil.
 
 Ipinapakita ng buod sa itaas ang kabuuang **Total** ng mga event at kung ilan ang **New**, **Already Imported**, at **Skipped**. Kung may event na hindi mabasa, lalabas ang bilang ng **Errors** at ipapakita ng row ng event ang mensahe sa column na **Notes**.
 
@@ -48,7 +48,9 @@ Hindi gumagawa ng anumang talaan ang hakbang ng preview. Ito ay read-only na che
 
 1. Suriin ang resulta ng preview at ang mga kabuuan ng buod.
 2. I-click ang **Import Missing** para i-import ang lahat ng transaksyong minarkahang **New**.
-3. Pagkatapos makumpleto ang import, magiging **Import Results** ang listahan: bawat transaksyong naidagdag ay magpapakitang **Imported**, at dadagdag ang bilang ng **Imported** sa buod.
+3. Pagkatapos makumpleto ang import, magiging **Import Results** ang listahan: bawat transaksyong naidagdag ay magpapakitang **Imported**, at dadagdag ang bilang ng **Imported** sa buod. Ang transaksyong hindi nai-save ay magpapakitang **Error** na may dahilan sa **Notes**; tuloy pa rin ang pag-import ng iba.
+
+Ang mga na-import na handog ay itinatala sa taong naka-link sa Stripe customer (o bilang anonymous kapag wala), sa kasalukuyang batch, at walang pangalang **Entered by**.
 
 ## Mga Tip sa Paggamit ng Stripe Import {#tips-for-using-stripe-import}
 

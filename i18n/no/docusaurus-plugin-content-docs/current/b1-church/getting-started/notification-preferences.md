@@ -22,7 +22,8 @@ Du kan også trykke på klokkeikonet, trykke på **Se alle** for å åpne innbok
 Øverst på skjermen finner du innstillinger som gjelder alt:
 
 - **Levering**
-  - **Push-varsler** -- Slår push-varsler på eller av for kontoen din. For å sette opp push på enheten du bruker, slår du den på fra innboksen din -- se [Push-varsler på denne enheten](#push-notifications-on-this-device).
+  - **Push-varsler** -- Slår push-varsler på eller av for kontoen din («Allow push alerts on this account»). For å sette opp push på enheten du bruker, slår du den på fra innboksen din -- se [Push-varsler på denne enheten](#push-notifications-on-this-device).
+  - **Push-varsler per dag** -- Begrenser hvor mange push-varsler kontoen din får på en dag: **No limit**, **3**, **5**, **10** eller **20**.
   - **Tekstmeldinger** -- Vises bare hvis menigheten din har satt opp tekstmeldinger. Slå dette på for å få tjeneste- og arrangementspåminnelser som tekstmelding til mobilnummeret på profilen din. Det er av inntil du slår det på. Ansatte i menigheten kan også slå den på eller av for deg fra posten din i B1 Admin.
   - **Demp alle varsler** -- Demper alle kanaler midlertidig til du slår det av igjen.
 - **E-post** -- Velg en **E-postfrekvens**:
@@ -33,7 +34,7 @@ Du kan også trykke på klokkeikonet, trykke på **Se alle** for å åpne innbok
 
 ## Velge varsler etter type {#choosing-notifications-by-type}
 
-Under de globale innstillingene finner du et rutenett med varseltyper. For hver kan du slå av eller på kanalene du vil ha:
+Under de globale innstillingene lister **Notification Categories** («Choose which channels to use per category.») hver varseltype. For hver kan du slå av eller på kanalene du vil ha:
 
 - **Push** -- Et varsel på enheten din.
 - **E-post** -- En melding til innboksen din.
@@ -42,15 +43,17 @@ Under de globale innstillingene finner du et rutenett med varseltyper. For hver 
 
 Typene er **Direktemeldinger**, **Arrangementspåminnelser**, **Tjeneste og plan**, **Oppgaver og oppfølginger**, **Gruppechat**, **Kunngjøringer fra menigheten** og **Gruppeaktivitet** (for eksempel forespørsler om å bli med i en gruppe du leder). Hver kanal vises som en brikke du trykker på for å slå den av eller på. Du kan for eksempel ha push-varsler på for Direktemeldinger, men av for Kunngjøringer fra menigheten.
 
-Alle typer starter med push, e-post og varsler i appen slått på. Tekstmeldinger starter på for påminnelser, tjeneste og oppgaver, og av for kunngjøringer.
+Alle typer starter med push, e-post og varsler i appen slått på. Tekstmeldinger starter på for påminnelser, tjeneste og oppgaver, og av for kunngjøringer. En kategori menigheten din har låst, viser et hengelås («Required for safety/legal reasons.»), og brikkene kan ikke endres.
 
 ## Slutte å få tekstmeldinger {#stopping-text-messages}
 
-For å slutte å få tekstmeldinger slår du av **Tekstmeldinger** og lagrer. Du kan også svare **STOP** på en hvilken som helst tekstmelding fra menigheten din for å melde nummeret ditt av tekstmeldingene.
+For å slutte å få tekstmeldinger slår du av **Tekstmeldinger** og lagrer. Du kan også svare **STOP** på en hvilken som helst tekstmelding fra menigheten din for å melde nummeret ditt av tekstmeldingene. Å svare STOP stopper bare tekstmeldingene; det skjuler deg ikke fra medlemskatalogen.
+
+For å få tekstmeldinger igjen etter at du har svart STOP, svarer du **START** til menighetens nummer. Påminnelsestekstene forblir av til du slår på **Tekstmeldinger** igjen her (ansatte i menigheten kan også slå den på for deg).
 
 ## Lagre endringene dine {#saving-your-changes}
 
-Når du har justert innstillingene, trykker du på **Lagre innstillinger**. Endringene trer i kraft med en gang og gjelder overalt der du bruker B1. For å angre endringer du ikke har lagret ennå, trykker du på **Forkast**.
+Når du har justert innstillingene, trykker du på **Lagre innstillinger** (den er deaktivert til du endrer noe). «Preferences saved.» bekrefter at det er lagret. Endringene trer i kraft med en gang og gjelder overalt der du bruker B1. For å angre endringer du ikke har lagret ennå, trykker du på **Forkast**.
 
 :::tip
 Tidskritiske varsler -- direktemeldinger, arrangements- og tjenestepåminnelser og oppgaver -- når deg fortsatt i stille timer. Gruppechat, kunngjøringer og gruppeaktivitet venter til de stille timene er over.
@@ -60,7 +63,7 @@ Tidskritiske varsler -- direktemeldinger, arrangements- og tjenestepåminnelser 
 
 Push-varsler når hver telefon eller datamaskin for seg. Når du er logget inn og denne enheten ikke er satt opp ennå, viser Hjem et kort med **Slå på varsler** -- trykk på **Aktiver varsler** og velg **Tillat** når nettleseren spør. Du kan også trykke på klokkeikonet, trykke på **Se alle** for å åpne innboksen din, og trykke på **Slå på** i seksjonen **Push-varsler** nederst (trykk på **Slå av** der for å stoppe push på denne enheten).
 
-På en iPhone fungerer varsler bare når appen er [installert på startskjermen](./installing-pwa.md), så knappen heter **Installer appen** til da. Hvis du har blokkert varsler tidligere, forklarer appen hvordan du tillater dem igjen i nettleserens eller telefonens innstillinger.
+På en iPhone fungerer varsler bare når appen er [installert på startskjermen](./installing-pwa.md), så kortet sier «Install app to enable notifications» med en knapp **Installer appen** til da. Hvis du har blokkert varsler tidligere, sier kortet «Enable notifications in your browser», og innboksen viser **Blocked** med en forklaring på hvordan du tillater dem igjen i nettleserens eller telefonens innstillinger. Hvis nettleseren har gitt tillatelse, men enheten fortsatt ikke er registrert, ser du «Finish notification setup» med **Retry Registration** (eller **Retry** i innboksen). Hvis menigheten din ikke har satt opp push i det hele tatt, sier innboksen «Push notifications aren't turned on for this site. An administrator needs to add the push keys.»
 
 ## Relatert {#related}
 

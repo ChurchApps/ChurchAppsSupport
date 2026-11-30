@@ -132,6 +132,9 @@ Nawawala sa iyong directory, mga grupo, at mga search ang mga binurang tao. Gami
 
 Hindi mo maaaring piliin ang sarili mo, kaya hindi mo mabubura nang maramihan o mababago nang maramihan ang sarili mong record.
 
+## Pag-undo ng Bulk Action {#undoing-a-bulk-action}
+
+Ang **Set Membership Status**, **Set Marital Status**, **Set Gender**, **Set Directory Opt-Out**, **Set Campus**, **Add to Group**, **Remove from Group**, at **Delete** ay bawat itinatala bilang isang batch. Kung may napunta sa maling tao, maaaring buksan ng administrator na may **Edit Church Settings** ang **Settings > Batches**, hanapin ang batch (halimbawa, *Bulk update 42 people*), at i-click ang **Undo** sa loob ng 30 araw para ibalik ang bawat apektadong record sa dating kalagayan nito. Nilalaktawan ang mga record na na-edit na ng sinuman mula nang maisagawa ang bulk action. Hindi itinatala bilang batch ang **Set Custom Field** at **Add to Workflow**. Tingnan ang [Batches](../settings/batches.md).
 
 ## Mga Pinakamahusay na Gawi {#best-practices}
 

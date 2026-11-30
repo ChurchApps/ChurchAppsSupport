@@ -41,12 +41,14 @@ Lorsqu'un groupe utilise la politique **Demande**, toutes les tentatives d'adhé
 2. Cliquez sur le nom du groupe
 3. La section **Membres** indique combien de demandes sont en attente (par exemple « 1 en attente »). Cliquez sur **Tous les membres** -- les demandes en attente pour ce groupe apparaissent sous **Demandes en attente**, en haut de la liste des membres
 
+Les responsables peuvent aussi approuver ou refuser des demandes sur B1.church, sans ouvrir B1 Admin : une liste **Demandes d'adhésion** apparaît en haut de la section **Membres** de la page du groupe. Voir [Approuver les demandes en tant que responsable](../../b1-church/groups/join-requests.md#approving-requests-as-a-leader).
+
 ### Pour les administrateurs {#for-administrators}
 
 Les administrateurs qui disposent des autorisations de gestion des groupes peuvent consulter les demandes en attente de tous les groupes :
 
 1. Dans le menu Jump, choisissez **Personnes > Groupes**
-2. Cliquez sur le bouton **demandes en attente** dans l'en-tête de la page (par exemple « 3 demandes en attente »). Il n'apparaît que lorsque des demandes attendent une réponse.
+2. Cliquez sur le bouton **demandes en attente** dans l'en-tête de la page (par exemple « 3 demandes en attente »). Il n'apparaît que pour les personnes disposant de l'autorisation **Membres du groupe > Modifier**, et seulement lorsque des demandes attendent une réponse. Vous pouvez aussi aller directement à **/groups/pending**.
 3. La page **Demandes d'adhésion en attente** liste toutes les demandes en attente de l'ensemble de l'église, avec le groupe que chaque personne souhaite rejoindre à côté de son nom. Cliquez sur **Groupes** en haut de la page pour revenir en arrière. Lorsque rien n'attend de réponse, la page affiche **Aucune demande en attente.**
 
 ## Examiner une demande d'adhésion {#reviewing-a-join-request}

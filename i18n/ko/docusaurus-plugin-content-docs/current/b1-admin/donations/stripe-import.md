@@ -35,8 +35,8 @@ Stripe로 온라인 헌금을 받는다면, Stripe 가져오기 도구로 그 �
 미리 보기에는 각 Stripe 이벤트가 **Event ID**, **Type**, **Amount**, **Date**, **Status**와 함께 나열됩니다.
 
 - **New** -- 아직 가져오지 않은 거래이며, 계속 진행하면 포함됩니다.
-- **Already Imported** -- 이 거래는 이미 B1 Admin에 있으므로 건너뜁니다.
-- **Skipped** -- 다른 이유(예: 환불 또는 실패한 청구)로 제외된 거래입니다.
+- **Already Imported** -- 이 거래는 이미 B1 Admin에 있으므로 건너뜁니다. B1은 세 가지 방식으로 일치를 확인합니다. Stripe 이벤트가 이미 처리되었거나, 청구의 거래 ID가 헌금 기록에 있거나(며칠 뒤에 정산되는 은행 헌금을 이렇게 인식하며, **Notes** 열에 "Matched existing donation by transaction id"라고 표시됩니다), 같은 금액, 날짜, 헌금자의 헌금이 이미 있는 경우("Matched existing donation by amount/date/person")입니다.
+- **Skipped** -- 정기 헌금에 속한 청구입니다. Stripe는 이것을 청구 한 번과 결제된 인보이스 한 번, 두 번 보고합니다. B1은 인보이스를 기록하므로, 청구는 "Subscription event - handled by invoice.paid" 메모와 함께 건너뜁니다. 환불과 실패한 청구는 전혀 나열되지 않습니다.
 
 맨 위의 요약에는 이벤트의 **Total** 건수와 **New**, **Already Imported**, **Skipped** 건수가 표시됩니다. 읽을 수 없는 이벤트가 있으면 **Errors** 건수가 나타나고, 그 이벤트의 행 **Notes** 열에 메시지가 표시됩니다.
 
@@ -48,7 +48,9 @@ Stripe로 온라인 헌금을 받는다면, Stripe 가져오기 도구로 그 �
 
 1. 미리 보기 결과와 요약 합계를 검토합니다.
 2. **Import Missing**을 클릭하여 **New**로 표시된 모든 거래를 가져옵니다.
-3. 가져오기가 끝나면 목록은 **Import Results**가 됩니다. 추가된 각 거래에는 **Imported**가 표시되며, 요약에 **Imported** 건수가 추가됩니다.
+3. 가져오기가 끝나면 목록은 **Import Results**가 됩니다. 추가된 각 거래에는 **Imported**가 표시되며, 요약에 **Imported** 건수가 추가됩니다. 저장하지 못한 거래에는 **Error**가 표시되고 이유가 **Notes**에 나타나며, 나머지는 그대로 가져옵니다.
+
+가져온 헌금은 Stripe 고객과 연결된 사람에게 기록되며(연결된 사람이 없으면 익명으로), 현재 배치에 들어가고 **Entered by**(입력자) 이름은 표시되지 않습니다.
 
 ## Stripe 가져오기 팁 {#tips-for-using-stripe-import}
 

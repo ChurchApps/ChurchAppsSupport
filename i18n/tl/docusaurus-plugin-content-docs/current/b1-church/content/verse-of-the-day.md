@@ -55,7 +55,9 @@ Ang talata ngayong araw, at alinmang nakaraang araw na bubuksan mo, ay may tatlo
 
 - **Ibahagi** -- ibinabahagi ang teksto ng talata, sanggunian, at link sa larawan ng talata. Kung walang menu ng pagbabahagi ang iyong device, kokopyahin ang teksto at link sa iyong clipboard.
 - **Ibahagi ang larawan** -- ibinabahagi ang mismong larawan ng talata, upang maipost mo ito o maipadala sa mensahe. Sa mga device na hindi kayang magbahagi ng file (gaya ng karamihan sa desktop browser), dina-download na lang ang larawan.
-- **I-download** -- sine-save ang larawan ng talata sa iyong device.
+- **I-download** -- sine-save ang larawan ng talata sa iyong device (pinangalanang `votd-` at ang araw).
+
+Kung hindi ma-load ang larawan para sa isang araw, **Share** lamang ang iniaalok para dito.
 
 Sa website ng iyong simbahan, palaging malapad (16:9) na larawan ang ginagamit ng mga ito. Sa member portal, ginagamit nila ang hugis na angkop sa iyong screen.
 

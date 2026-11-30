@@ -41,6 +41,14 @@ description: "B1 Admin에서 선택한 달에 결혼기념일이 있는 모든 �
 결혼기념일 데이터는 각 사람의 프로필에 있는 기념일 필드에서 가져옵니다. 누군가 빠져 있다면, 그 사람의 프로필에 날짜를 추가하기만 하면 됩니다. [사람 추가하기](../people/adding-people.md)를 참고하세요.
 :::
 
+## 월별 결혼기념일 보고서 {#the-anniversaries-by-month-report}
+
+필터 설정 없이 바로 인쇄할 수 있는 목록이 필요하다면, 내장 보고서 **Anniversaries by Month**를 실행하세요. 메뉴 항목이 없으므로 **admin.b1.church/reports/anniversaries** 주소로 바로 이동하세요(즐겨찾기에 추가해 두세요). People을 볼 수 있는 권한이 필요합니다.
+
+1. **Filter Report** 패널에서 **Month**를 고르고, 필요하면 **Group**을 골라 한 그룹의 구성원만 목록에 나오게 하세요.
+2. **Run Report**를 클릭하세요.
+3. 표에는 각 사람의 **Anniversary**와 **Name**이 나열됩니다. 인쇄 아이콘을 사용해 인쇄하세요.
+
 ## 함께 보기 {#also-see}
 
 같은 시간에 생일도 보고 싶으신가요? 한 번의 검색으로 둘 다 가져오려면 [생일 및 결혼기념일 목록](./birthday-report.md)을 참고하세요.

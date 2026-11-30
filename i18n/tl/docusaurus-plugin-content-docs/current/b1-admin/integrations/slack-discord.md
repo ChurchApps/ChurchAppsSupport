@@ -55,7 +55,7 @@ Ituring na sikreto ang Slack webhook URL. Ang sinumang may hawak nito ay puweden
 
 Buksan muli ang webhook mula sa listahan at i-click ang **Send Test Event**. Magpapadala ang B1 ng sample ng unang event na na-tick mo, kaya sa loob ng isa o dalawang segundo ay lalabas sa iyong Slack channel ang isang mensaheng gaya ng
 
-> 💝 New donation: $50.00
+> 💝 New donation: $50.00 from Sample Person
 
 at may lalabas na bagong hilera sa talahanayang **Recent Deliveries** sa parehong screen na may status na `succeeded`. Tapos ka na.
 
@@ -85,15 +85,27 @@ Ang parehong button na **Send Test Event** — ipinapakita ng Discord ang mensah
 |---|---|
 | `person.created` | 👤 New person added: Jordan Rivera |
 | `person.updated` | 👤 Person updated: Jordan Rivera |
+| `person.destroyed` | 👤 A person was removed |
 | `group.created` | 👥 New group created: Tuesday Bible Study |
-| `group.member.added` | ➕ Someone was added to a group |
-| `donation.created` | 💝 New donation: $50.00 |
-| `donation.updated` | 💝 Donation updated: $75.00 |
-| `attendance.recorded` | ✅ Attendance recorded |
-| `form.submission.created` | 📝 New form submission received |
+| `group.updated` | 👥 Group updated: Tuesday Bible Study |
+| `group.destroyed` | 👥 A group was removed |
+| `group.member.added` | ➕ Jordan Rivera was added to Tuesday Bible Study |
+| `group.member.removed` | ➖ Jordan Rivera was removed from Tuesday Bible Study |
+| `household.created` | 🏠 New household: Rivera |
+| `household.updated` | 🏠 Household updated: Rivera |
+| `household.destroyed` | 🏠 A household was removed |
+| `donation.created` | 💝 New donation: $50.00 from Jordan Rivera |
+| `donation.updated` | 💝 Donation updated: $75.00 from Jordan Rivera |
+| `attendance.recorded` | ✅ Attendance recorded for Jordan Rivera |
+| `session.created` | 📋 New attendance session created for Tuesday Bible Study |
+| `form.submission.created` | 📝 New form submission received: Connect Card |
 | `event.created` | 📅 New event: Easter Service |
+| `event.updated` | 📅 Event updated: Easter Service |
+| `event.destroyed` | 📅 An event was removed |
 
-Kumpleto ang listahan sa [webhook event catalog](/docs/developer/api/webhooks#event-catalog) — puwedeng ipadala sa Slack/Discord ang alinmang event doon.
+Ang gift na walang nakakabit na donor ay walang pangalan sa mensahe, at ang halagang nasa currency maliban sa US dollars ay lumalabas gaya ng *50.00 EUR*.
+
+Kumpleto ang listahan sa [webhook event catalog](/docs/developer/api/webhooks#event-catalog) — puwedeng ipadala sa Slack/Discord ang alinmang event doon. Ang anim na event na walang sariling mensahe (`group.member.requested`, `attendance.checkout`, `registration.created`, `registration.cancelled`, `list.member.added`, at `list.member.removed`) ay nagpo-post bilang kampana na sinusundan ng pangalan ng event, halimbawa *🔔 registration.created*.
 
 ## Isang Channel Bawat Paksa {#one-channel-per-topic}
 
@@ -107,15 +119,15 @@ Walang limitasyon sa bilang ng webhook bawat simbahan. Malaya ang bawat isa — 
 
 ## Pagsusuri ng mga Delivery {#inspecting-deliveries}
 
-Ipinapakita ng talahanayang **Recent Deliveries** ng webhook editor ang huling 50 pagtatangka. I-click ang isang hilera para makita ang eksaktong payload na ipinadala at ang response na bumalik. Para sa Slack connector, ang payload ay `{"text":"💝 New donation: $50.00"}` — hindi ang raw na envelope na `{event,churchId,...}` — dahil inaayos ito ng B1 bago i-deliver.
+Ipinapakita ng talahanayang **Recent Deliveries** ng webhook editor ang huling 50 pagtatangka. I-click ang isang hilera para makita ang eksaktong payload na ipinadala at ang response na bumalik. Para sa Slack connector, ang payload ay `{"text":"💝 New donation: $50.00 from Jordan Rivera"}` — hindi ang raw na envelope na `{event,churchId,...}` — dahil inaayos ito ng B1 bago i-deliver.
 
 Kung may pumalya (isang amber na badge na `failed` habang patuloy pang sinusubukan ng B1, o pulang badge na `exhausted` kapag sumuko na ito), ipinapakita ng column na **Response** ang HTTP status, at ipinapakita ng dialog ng hilera ang response body, para makita mo kung ano ang hindi nagustuhan ng Slack o Discord — kadalasan ay pagkakamali sa pagkopya/pag-paste ng URL. I-click ang **Redeliver** para ipadala muli ang delivery na iyon.
 
 ## Troubleshooting {#troubleshooting}
 
 - **Walang lumalabas na mensahe + delivery status na `400`** — kadalasan ay nakatakda ang Connector Type sa **Standard** pero Slack/Discord URL ang gamit. Tinatanggihan ng Slack/Discord ang raw na envelope. Palitan ang dropdown sa **Slack** o **Discord** at ipadala muli ang test.
-- **Awtomatikong na-disable ang webhook** — sinusubukan muli ng B1 ang bawat pumalyang delivery nang mga limang araw. Kapag tatlong delivery nang sunud-sunod ang naubusan ng retry, ino-off ito ng B1 (ang status nito ay **Disabled**). Ayusin ang URL (o palitan ito sa Slack/Discord), i-on muli ang **Active**, at i-save.
-- **Dumating ang mensahe pero kulang sa detalye** — may limitasyon sa laki ng mensahe ang bawat chat platform. Sadyang maikli ang mga mensahe ng B1; para sa mas mayayamang notification, gamitin ang [Zapier](./zapier.md) o [Make](./make.md) para buuin ang mas kumpletong mensahe sa Slack sa pamamagitan ng kanilang mga Slack action.
+- **Awtomatikong na-disable ang webhook** — sinusubukan muli ng B1 ang bawat pumalyang delivery na may lumalaking agwat nang mga labing-isang araw. Kapag tatlong delivery nang sunud-sunod ang naubusan ng retry, ino-off ito ng B1 (ang status nito ay **Disabled**). Ayusin ang URL (o palitan ito sa Slack/Discord), i-on muli ang **Active**, at i-save.
+- **Dumating ang mensahe pero kulang sa detalye** — may limitasyon sa laki ng mensahe ang bawat chat platform. Sadyang maikli ang mga mensahe ng B1; para sa mas mayayamang notification, gamitin ang [Zapier](./zapier.md) para buuin ang mas kumpletong mensahe sa Slack sa pamamagitan ng mga Slack action nito.
 
 ## Pagpapalit ng Connector Type sa Hinaharap {#switching-connector-types-later}
 
@@ -124,5 +136,4 @@ Puwede mong palitan ang Connector Type ng umiiral nang webhook — magkakabisa i
 ## Tingnan Din {#see-also}
 
 - [Zapier](./zapier.md) — para sa mga multi-step na workflow na tinatrigger ng mga event ng B1
-- [Make](./make.md) — visual na scenario builder
 - [Webhooks (developer reference)](/docs/developer/api/webhooks) — ang buong format ng payload at signature kung sakaling ituro mo ang isang webhook sa sarili mong server

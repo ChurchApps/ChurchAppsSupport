@@ -21,12 +21,13 @@ Kung nagta-track ang iyong simbahan ng mga kwarto at resources na maaaring i-boo
 
 ## Pagsusumite ng Kahilingan {#submitting-a-request}
 
-1. Buksan ang pahinang **Me** sa member portal at i-tap ang **Request an Event** sa seksyong **Requests & registrations**.
-2. Punan ang pangunahing detalye ng event: **Event title**, opsyonal na **Description**, at ang mga oras ng **Start** at **End**. I-on ang **All day** para mga petsa lamang ang piliin.
-3. Piliin ang mga **Rooms** at **Resources** na kailangan mo (maaari kang pumili ng marami sa bawat isa). Kapag may napili ka na, maaari kang maglagay ng **Setup (min before)** at **Teardown (min after)** na minuto, o i-on ang **Custom reservation window** at ikaw mismo ang magtakda ng **Reserve from** at **Reserve until**.
-4. Bantayan ang mga babala ng banggaan -- kung ang iyong oras ay nagko-overlap sa umiiral na booking ng isang kwarto o resource, makikita mo ang *"Some selections may already be booked at this time."* Maaari mong baguhin ang iyong oras o pumili ng iba.
-5. Kung mauulit ang event nang higit sa isang beses, i-on ang **Repeats** at itakda ang pattern.
-6. I-tap ang **Submit Request**. Mananatiling kulay-abo ang button hanggang maglagay ka ng event title. I-tap ang **Cancel** para umalis nang hindi nagsusumite.
+1. Buksan ang pahinang **Me** sa member portal at i-tap ang **Request an Event** sa seksyong **Requests & registrations**. Nasa itaas ng pahina ang paliwanag kung paano hinahawakan ng iyong simbahan ang mga kahilingan. Bilang default ay nagsasabing "Staff will approve each room and item.", pero maaaring magpakita ang iyong simbahan ng sarili nitong gabay, panahon ng abiso, o mga tuntunin dito, kaya basahin ang mga ito bago ka magsimula.
+2. Punan ang pangunahing detalye ng event: **Event title**, opsyonal na **Description**, at ang mga oras ng **Start** at **End** (nagsisimula sila bukas, isang oras ang haba). I-on ang **All day** para mga petsa lamang ang piliin.
+3. Kung ang event ay nasa labas ng gusali ng simbahan, ilagay ito sa **Location (optional)**, halimbawa "City Park, shelter 3." Lumalabas ito sa pahina ng event kapag naaprubahan na ang event.
+4. Piliin ang mga **Rooms** at **Resources** na kailangan mo (maaari kang pumili ng marami sa bawat isa). Nakalista ang mga kwarto ayon sa kategorya kasama ang bilang ng upuan nila ("Seats 40") at paglalarawan; ipinapakita ng mga resource kung ilan ang available. Ang resource na marami ang simbahan ay may kahong **Quantity** para makahiling ka ng higit sa isa. Kapag may napili ka na, maaari kang maglagay ng **Setup (min before)** at **Teardown (min after)** na minuto, o i-on ang **Custom reservation window** at ikaw mismo ang magtakda ng **Reserve from** at **Reserve until** (mawawala ang mga field ng setup at teardown).
+5. Bantayan ang mga babala ng banggaan -- kung ang iyong oras ay nagko-overlap sa umiiral na booking ng isang kwarto o resource, makikita mo ang *"Some selections may already be booked at this time."* Maaari mong baguhin ang iyong oras o pumili ng iba.
+6. Kung mauulit ang event nang higit sa isang beses, i-on ang **Repeats** at itakda ang pattern (lingguhan ang default).
+7. I-tap ang **Submit Request**. Mananatiling kulay-abo ang button hanggang maglagay ka ng event title, at magiging **Submitting…** habang sine-save ito; kapag pumalya, makikita mo ang "Could not submit your request. Please try again." I-tap ang **Cancel** para pumunta sa **My Requests** nang hindi nagsusumite.
 
 Pagkatapos magsumite, lalabas ang buod na **Request submitted** na nagpapakita ng status ng bawat kwarto at resource na hiniling mo (i-tap ang **My Requests** para pumunta sa iyong listahan):
 
@@ -35,18 +36,18 @@ Pagkatapos magsumite, lalabas ang buod na **Request submitted** na nagpapakita n
 
 ## Pagsubaybay sa Iyong Mga Kahilingan {#tracking-your-requests}
 
-Buksan ang **My Requests** mula sa pahinang Me. Hinahati ang mga kahilingan sa **Upcoming** at **Past** ayon sa petsa ng event (i-tap ang **All past** para makita ang mas luma). Ipinapakita ng bawat kahilingan ang pamagat ng event at kung kailan ito magsisimula, ang status ng bawat kwarto at resource na hiniling mo, at isang status pill:
+Buksan ang **My Requests** mula sa pahinang Me ("Rooms and equipment you've asked for."). Hinahati ang mga kahilingan sa **Upcoming** at **Past** ayon sa petsa ng event (i-tap ang **All past** para makita ang mas luma, at ang **Back to My Requests** para bumalik). Ipinapakita ng bawat kahilingan ang pamagat ng event at kung kailan ito magsisimula, ang paglalarawan nito, ang status ng bawat kwarto at resource na hiniling mo ("Fellowship Hall approved · Projector pending"), at isang status pill:
 
 - **Pending** -- Naghihintay ng desisyon
 - **Approved** -- Kumpirmado ang iyong booking
-- **Rejected** -- Tinanggihan ang kahilingan
+- **Rejected** -- Tinanggihan ang kahilingan. Kapag nagbigay ng dahilan ang staff, ipinapakita ito sa card -- "Rejected:" at ang dahilan para sa event, o "Projector rejected:" at ang dahilan para sa isang kwarto o resource.
 
 Habang pending pa ang kahilingan, maaari mo itong bawiin gamit ang **Cancel request**. Magtatanong ang kumpirmasyon ng "Cancel this request? This cannot be undone." -- i-tap ang **Cancel request** para kumpirmahin o **Keep** para iwan ito.
 
 Maaari ka ring magsimula ng bagong kahilingan gamit ang button na **Request an Event** sa itaas ng My Requests.
 
 :::info
-Sinusuri ng staff ng simbahan ang mga kahilingan sa [pahina ng Approvals](../../b1-admin/calendars/approvals.md) ng B1 Admin. Nasa pasya ng iyong simbahan kung aling mga kwarto at resource ang nangangailangan ng pag-apruba -- tingnan ang [Rooms & Resources](../../b1-admin/calendars/rooms-resources.md).
+Sinusuri ng staff ng simbahan ang mga kahilingan sa [pahina ng Approvals](../../b1-admin/calendars/approvals.md) ng B1 Admin. Nasa pasya ng iyong simbahan kung aling mga kwarto at resource ang nangangailangan ng pag-apruba -- tingnan ang [Rooms & Resources](../../b1-admin/calendars/rooms-resources.md). Maaaring baguhin ng staff ang mga tagubilin sa itaas ng pahinang Request an Event. Tingnan ang [Writing Your Own Request Instructions](../../b1-admin/calendars/approvals.md#request-instructions).
 :::
 
 ## Mga Kaugnay na Artikulo {#related-articles}

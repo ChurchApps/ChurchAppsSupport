@@ -32,8 +32,8 @@ I B1 Admin åpner du [hurtigmenyen](../introduction.md#getting-around-with-the-j
    - **Goal Amount** *(valgfritt)* – målbeløpet for kampanjen. Uten mål vises ingen fremdriftslinje for kampanjen.
    - **Start Date** *(påkrevd, starter på dagens dato)* og **End Date** *(valgfritt)* – innsamlingsperioden. Uten sluttdato vises kampanjen som **Ongoing**.
    - **Description** – en kort beskrivelse av kampanjen.
-   - **Show progress on giving page** – vis kampanjens fremdrift for givere på giving-siden din.
-   - **Allow donors to pledge** – la givere gi egne løfter til kampanjen.
+   - **Show progress on giving page** – vis kampanjen på B1.church-giving-siden din med hvor mye som er gitt (og målet, hvis det finnes) og hvor mye som er lovet.
+   - **Allow donors to pledge** – legger til knappen **Make a Pledge** på kampanjen på giving-siden for innloggede medlemmer. Et medlem skriver inn et **Pledge Amount** og kan komme tilbake senere for å **Update Pledge**; løftet vises deretter her, likt et løfte du har registrert selv, og giving-siden viser dem «You pledged ... · ... given» med statusen sin.
 3. Klikk **Save**. Hvis navn, fond eller startdato mangler, sier skjemaet hvilket felt som må fylles ut.
 
 ## Følge fremdriften {#tracking-progress}
@@ -42,10 +42,18 @@ Hver kampanjerad viser:
 
 - **Goal** – målbeløpet ditt
 - **Pledged** – det samlede beløpet medlemmer har lovet å gi
-- **Given** – det samlede beløpet som faktisk er gitt til kampanjens fond i kampanjeperioden
-- **Progress** – en linje og en prosentandel som viser hvor langt du har kommet mot målet
+- **Given** – det samlede beløpet som faktisk er gitt til kampanjens fond i kampanjeperioden: fullførte gaver (ikke refunderte, mislykkede eller ventende) datert fra **Start Date** til og med **End Date**, eller fra startdatoen og fremover for en kampanje uten slutt. Gaver til fondet før kampanjen startet, telles ikke, slik at du kan kjøre en ny kampanje på et eksisterende fond
+- **Progress** – en linje og en prosentandel (maks 100 %) som viser hvor langt du har kommet mot målet
 
-Klikk på navnet til en kampanje for å åpne detaljvisningen. Den viser prosentandelen av målet som er nådd, og lister opp hvert enkelt løfte med giverens lovede og gitte beløp og en status (**Not Started**, **In Progress**, **Fulfilled**, **Beyond Pledged** eller **Non-Pledged** for givere som ga uten å gi et løfte). Givere listes etter etternavn, deretter fornavn; klikk på en kolonneoverskrift for å sortere etter den kolonnen i stedet. Klikk **Export** øverst i detaljvisningen for å laste ned listen over løfter som CSV.
+Klikk på navnet til en kampanje for å åpne detaljvisningen. Den viser prosentandelen av målet som er nådd, og lister opp hvert enkelt løfte med giverens lovede og gitte beløp og en status:
+
+- **Not Started** — lovet, men ingenting er gitt ennå
+- **In Progress** — noe er gitt, men mindre enn løftet
+- **Fulfilled** — gitt nøyaktig det lovede beløpet
+- **Beyond Pledged** — gitt mer enn løftet
+- **Non-Pledged** — ga til fondet i kampanjeperioden uten å love noe (en anonym gave vises som **Anonymous**)
+
+Hvis noen har flere løfter til samme kampanje, vises de én gang med løftene lagt sammen. Givere listes etter etternavn, deretter fornavn; klikk på en kolonneoverskrift for å sortere etter den kolonnen i stedet. Klikk **Export** øverst i detaljvisningen for å laste ned listen over løfter som CSV, med kolonnene giver, lovet, gitt og status.
 
 ## Legge til løfter {#adding-pledges}
 
@@ -62,6 +70,12 @@ Løfter vises i kampanjens detaljer og bidrar til totalbeløpet **Pledged** i ka
 :::tip
 Løfter er atskilt fra faktiske gaver. Et løfte registrerer en forpliktelse; en gave registrerer den faktiske givingen. Begge vises på kampanjen, slik at du ser hvor godt løftene blir innfridd.
 :::
+
+## Løfter på giveroppgaver
+
+Kampanjeaktiviteten til en giver skrives ut på [giveroppgaven](giving-statements.md#whats-on-a-statement) deres. Når en giver har et løfte, eller ga til fondet til en kampanje i kampanjeperioden, får oppgaven en tabell **Pledge Progress** som lister hver **Campaign** med beløpet **Pledged**, beløpet **Given** og **Status** fra listen ovenfor. Dette vises på **Print All**, på den enkelte oppgaven fra en personregistrering, og på oppgavene medlemmene skriver ut selv. Givere uten kampanjeaktivitet får ingen slik tabell.
+
+- [Giveroppgaver](./giving-statements.md) — der fremdrift for løfter skrives ut for hver giver
 
 ## Redigere eller slette en kampanje {#editing-or-deleting-a-campaign}
 

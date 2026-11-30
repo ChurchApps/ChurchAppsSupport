@@ -21,6 +21,12 @@ Erstellen und verwalten Sie alle Seiten Ihrer Gemeindewebsite. In der Tabelle **
 
 Ihre Navigationslinks werden im Bereich **Hauptnavigation** neben der Seitentabelle aufgelistet. Sie können Links per Ziehen und Ablegen neu anordnen und verschachteln, um genau die Hierarchie und Reihenfolge festzulegen, die Besucher sehen sollen. Siehe [Seiten verwalten](./managing-pages.md).
 
+Sie fangen bei null an? **Mit einer Vorlage starten** erstellt eine komplette Starter-Website, und der Seitentyp **KI** entwirft eine einzelne Seite anhand Ihrer Beschreibung. Siehe [Website-Vorlagen und KI-Seiten](./site-templates.md).
+
+### Seiteneditor {#page-editor}
+
+Seiten werden in einem Editor per Ziehen und Ablegen aus Abschnitten und Elementen gebaut – Texte, Bilder, Schaltflächen, Galerien, Predigten, Kalender, Spendenformulare und mehr. Der Editor zeigt eine Vorschau für Computer und Telefon, führt einen Bearbeitungsverlauf, kann Änderungen als Entwurf halten, bis Sie auf **Veröffentlichen** klicken, und prüft Ihre Seite auf Probleme bei der Barrierefreiheit. Siehe [Den Seiteneditor verwenden](./page-editor.md), die [Elementreferenz](./element-reference.md) mit allen Einstellungen jedes Elements und die [Barrierefreiheitsprüfung](./accessibility-checker.md).
+
 ### Blog {#blog}
 
 Veröffentlichen Sie Neuigkeiten, Updates und Andachten als Blogbeiträge unter `/blog` auf Ihrer Website, mit RSS-Feed. Siehe die Anleitung [Blog](./blog.md).
@@ -49,8 +55,13 @@ Beginnen Sie mit der [Ersteinrichtung](./initial-setup.md), wenn Sie Ihre Websit
 
 - [Ersteinrichtung](./initial-setup.md) -- Ihre Website zum ersten Mal in Betrieb nehmen
 - [Seiten verwalten](./managing-pages.md) -- Erfahren Sie, wie Sie Ihre Seiten erstellen und ordnen
+- [Website-Vorlagen und KI-Seiten](./site-templates.md) -- Eine Starter-Website erstellen oder die KI eine Seite entwerfen lassen
 - [Den Seiteneditor verwenden](./page-editor.md) -- Gestalten Sie Ihre Seiteninhalte mit dem visuellen Editor
+- [Elementreferenz](./element-reference.md) -- Jedes Element und seine Einstellungen
+- [Barrierefreiheitsprüfung](./accessibility-checker.md) -- Probleme finden und beheben, bevor Sie veröffentlichen
 - [Wiederverwendbare Blöcke](./blocks.md) -- Inhalte einmal erstellen und auf vielen Seiten wiederverwenden
 - [Blog](./blog.md) -- Neuigkeiten und Andachten veröffentlichen
 - [Erscheinungsbild](./appearance.md) -- Das Aussehen Ihrer Website anpassen
+- [Navigationsstile](./navigation-styles.md) -- Die Navigationsleiste in deckenden und transparenten Modi einfärben
 - [Dateien](./files.md) -- Mediendateien hochladen und verwalten
+- [Ihre eigene Website mit B1 einbetten](./embedding.md) -- Ihr Gabenformular, ein Formular oder einen Kalender auf einer anderswo gehosteten Website anzeigen

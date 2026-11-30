@@ -44,7 +44,7 @@ La synchronisation est **à sens unique** (B1 → Mailchimp) et ne touche qu'aux
 4. Les événements pertinents sont présélectionnés ; décochez ceux dont vous ne voulez pas (par exemple, gardez les événements de personnes mais ignorez les étiquettes de groupe).
 5. Enregistrez. B1 vérifie la clé et l'audience auprès de Mailchimp avant de les accepter — une faute de frappe échoue immédiatement, avec la raison indiquée.
 
-Rouvrez le webhook et cliquez sur **Envoyer un événement test** à tout moment pour revérifier la connexion (pour Mailchimp, cela contrôle votre clé et votre audience au lieu d'envoyer un abonné d'exemple). Chaque tentative de synchronisation est consignée dans l'historique des livraisons du webhook avec la réponse réelle de Mailchimp, et les livraisons en échec sont relancées automatiquement avec un espacement croissant pendant environ cinq jours.
+Rouvrez le webhook et cliquez sur **Envoyer un événement test** à tout moment pour revérifier la connexion (pour Mailchimp, cela contrôle votre clé et votre audience au lieu d'envoyer un abonné d'exemple). Chaque tentative de synchronisation est consignée dans l'historique des livraisons du webhook avec la réponse réelle de Mailchimp, et les livraisons en échec sont relancées automatiquement avec un espacement croissant pendant environ onze jours.
 
 ## Importation initiale {#initial-import}
 
@@ -64,9 +64,9 @@ Effectuer le chargement initial avec l'outil d'importation de Mailchimp vous per
 - **Les noms des étiquettes sont les noms des groupes ou des listes.** Renommer un groupe ou une liste fait commencer l'étiquetage sous le nouveau nom ; l'ancienne étiquette reste sur les abonnés existants jusqu'à ce que vous la retiriez dans Mailchimp.
 - **Les limites de contacts de Mailchimp s'appliquent toujours** — une synchronisation qui fait dépasser à une audience gratuite son plafond consignera des erreurs `Member limit reached` dans l'historique des livraisons.
 
-## Autres recettes (Zapier / Make) {#other-recipes-zapier--make}
+## Autres recettes (Zapier) {#other-recipes-zapier}
 
-Tout ce qui dépasse la synchronisation d'audience — étiqueter les donateurs sur `donation.created`, un sens inverse Mailchimp → B1, ou une synchronisation vers une autre plateforme de courriel (Constant Contact, Brevo, etc.) — reste possible avec [Zapier](../zapier.md) ou [Make](../make.md), qui se déclenchent sur les mêmes événements de webhook :
+Tout ce qui dépasse la synchronisation d'audience — étiqueter les donateurs sur `donation.created`, un sens inverse Mailchimp → B1, ou une synchronisation vers une autre plateforme de courriel (Constant Contact, Brevo, etc.) — reste possible avec [Zapier](../zapier.md), qui se déclenche sur les mêmes événements de webhook :
 
 - **Étiqueter les donateurs :** B1 *Nouveau don* → B1 *Rechercher une personne* → Mailchimp *Ajouter un abonné à une étiquette* (`Gave-2026`)
 - **Dans les deux sens :** Mailchimp *Nouvel abonné* → B1 *Créer une personne*

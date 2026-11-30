@@ -1,7 +1,7 @@
 ---
 title: "Plans de service WorshipCommons"
 sidebar_label: "Plans de service"
-description: "Créez un plan de service WorshipCommons : ordonnez les chants, choisissez les tonalités et les sections, partagez un seul lien avec votre groupe, imprimez un livret et exportez le set."
+description: "Créez un plan de service WorshipCommons : ordonnez les chants, choisissez les tonalités, le capodastre et les sections, partagez un lien avec votre groupe, imprimez un livret et exportez le set."
 ---
 
 # Plans de service WorshipCommons
@@ -13,7 +13,7 @@ Un plan de service sur WorshipCommons est une liste de chants pour le dimanche. 
 </div>
 
 :::info
-Les plans de service sont enregistrés dans votre navigateur web, et non dans votre compte. Vous n'avez pas besoin de vous connecter pour les utiliser. Un lien de partage contient l'ensemble du set : enregistrez-le si vous changez d'appareil. Si votre église planifie ses services dans B1 Admin, consultez plutôt [Plans](../b1-admin/serving/plans.md).
+Les plans de service sont enregistrés dans votre navigateur web, et non dans votre compte, et vous n'avez pas besoin de vous connecter pour les utiliser. Un lien de partage contient l'ensemble du set : gardez le lien si vous changez d'appareil ou si vous effacez les données de votre navigateur. Si votre église planifie ses services dans B1 Admin, voir plutôt [Plans](../b1-admin/serving/plans.md).
 :::
 
 ## Créer un plan de service
@@ -25,19 +25,19 @@ Vous pouvez aussi créer un plan à partir de n'importe quel chant. Sur la page 
 
 ## Ajouter des chants
 
-1. Ouvrez la page d'un chant. Choisissez d'abord la tonalité souhaitée, car le chant est ajouté au plan dans la tonalité affichée à l'écran.
-2. Cliquez sur **+ Ajouter à un plan de service**.
+1. Ouvrez la page d'un chant et cliquez sur **+ Ajouter à un plan de service**.
+2. L'en-tête de la fenêtre contextuelle indique la tonalité dans laquelle le chant rejoindra le plan, par exemple **Tonalité de Sol**. Il s'agit de la tonalité recommandée du chant lorsqu'il en a une, sinon de sa tonalité d'origine. Vous pourrez la modifier ensuite dans le plan.
 3. Cliquez sur le nom du plan. Une coche indique que le chant figure dans ce plan. Cliquez à nouveau pour le retirer.
 
-Le bouton affiche alors **✓ Dans** suivi du nom du plan. Cliquez sur le lien **Ouvrir** portant le nom du plan dans la fenêtre contextuelle pour accéder au plan.
+Le bouton affiche alors **✓ Dans** suivi du nom du plan (ou **✓ Dans 2 plans de service**). Cliquez sur le lien **Ouvrir … →** de la fenêtre contextuelle pour accéder au plan, ou sur **+ Ajouter d'autres chants** au bas d'un plan pour revenir à la bibliothèque.
 
 ## Organiser le set
 
-Ouvrez un plan depuis la page **Plans de service**. Pour chaque chant, vous pouvez :
+Ouvrez un plan depuis la page **Plans de service**. Cliquez sur le nom du plan en haut pour le renommer. Pour chaque chant, vous pouvez :
 
 - **Réordonner** -- Utilisez les boutons **↑** et **↓**, ou faites glisser le chant à un nouvel emplacement. Cliquez sur **Retirer** pour le supprimer.
 - **Tonalité** -- Choisissez parmi les tonalités **Publiées** du chant ou toute autre tonalité (listée sous **Aperçu (toute tonalité)**).
-- **Capodastre** -- Choisissez une case de capodastre. Le plan indique alors les accords à jouer.
+- **Capodastre** -- Choisissez **Aucun** ou une case de 1 à 7. L'option indique les formes d'accords que vous jouerez, par exemple **2 — formes de Do**. Le plan indique alors les accords à jouer.
 - **Sections** -- Définissez l'ordre des couplets et des refrains. Utilisez les flèches pour déplacer une section, **×** pour la supprimer et **+ Ajouter une section** pour en ajouter une (par exemple, un refrain répété). Cliquez sur **Rétablir par défaut** pour revenir à l'ordre habituel du chant.
 - **Arrangement** -- Saisissez une courte note pour le groupe, par exemple « Refrain ×2 à la fin, dernier couplet a cappella ».
 
@@ -52,7 +52,7 @@ Toute personne qui ouvre le lien voit le plan avec toutes les tonalités, les ca
 
 Sur la page **Plans de service**, vous pouvez également **Partager**, **Renommer**, **Dupliquer** ou **Supprimer** un plan.
 
-## Utiliser le plan le dimanche
+## Utiliser le plan le dimanche {#using-the-plan-on-sunday}
 
 - **Mode scène** -- Affiche une partition par écran, pour une tablette sur un pupitre. Utilisez les flèches (ou les touches **←** et **→**) pour passer d'un chant à l'autre, et les boutons de taille de texte pour agrandir la partition. Le mode scène essaie d'empêcher la mise en veille de l'écran ; la barre indique si l'option **Maintien de l'écran allumé** est active.
 - **Imprimer le livret** -- Imprime chaque partition dans l'ordre, une par page, avec une couverture listant les chants et les tonalités. Choisissez **Texte en grand** ou **Afficher les accords**, puis cliquez sur **Imprimer**.
@@ -60,12 +60,12 @@ Sur la page **Plans de service**, vous pouvez également **Partager**, **Renomme
 
 ## Exporter le set
 
-Cliquez sur **FreeShow**, **OpenLP**, **ProPresenter** ou **PowerPoint** pour télécharger l'ensemble du set pour cet outil, dans les tonalités et sections que vous avez choisies.
+Cliquez sur **FreeShow**, **OpenLP**, **ProPresenter** ou **PowerPoint** pour télécharger l'ensemble du set pour cet outil, dans les tonalités et sections que vous avez choisies. Voir [Présenter et exporter des chants](./presenting-and-exporting.md#exporting-slides) pour la façon dont chaque outil importe les fichiers.
 
 Cliquez sur **Pack église de maison** pour télécharger une archive ZIP contenant la partition de chaque chant dans votre tonalité, les paroles, les diapositives, les attributions, une liste du set et un fichier LICENSE.txt.
 
 :::warning
-Les chants sous licence CC BY-SA sont exclus du pack église de maison, sauf si vous cochez **Pack partage à l'identique (inclure les chants CC BY-SA)**. Si vous les incluez, tout ce que vous créez à partir du pack doit être partagé sous la même licence. Les partitions, le mode scène et le livret incluent toujours ces chants.
+Les chants sous licence CC BY-SA sont exclus du pack église de maison, sauf si vous cochez **Pack partage à l'identique (inclure les chants CC BY-SA)**. Si vous les incluez, tout ce que vous créez à partir du pack doit être partagé sous la même licence. Les partitions, le mode scène et le livret incluent toujours ces chants. Voir [Licences et droits](./licenses-and-rights.md).
 :::
 
 ## Articles connexes
@@ -73,3 +73,4 @@ Les chants sous licence CC BY-SA sont exclus du pack église de maison, sauf si 
 - [La page d'un chant](./song-page.md) -- Choisir une tonalité et un capodastre avant d'ajouter un chant
 - [Présenter et exporter des chants](./presenting-and-exporting.md) -- Diriger ou projeter un seul chant
 - [Trouver des chants](./finding-songs.md) -- Trouver des chants pour votre set
+- [Licences et droits](./licenses-and-rights.md) -- Ce que permet chaque chant du set

@@ -31,8 +31,8 @@ En utvalgt kalender samler hendelser fra flere grupper i én felles kalendervisn
 
 1. Klikk på navnet til den nye kalenderen (eller **Manage Events** på raden) for å åpne den.
 2. Klikk **Add Group** over kalenderen. Grupper du legger til, vises i listen **Groups in Calendar** på venstre side av siden.
-3. Velg en gruppe i **Select a Group**. Alle grupper i menigheten vises i listen, også grupper du ikke er medlem av.
-4. Velg **Add all the events of the group**, eller **Add specific events** og klikk på hendelsene du vil ha med.
+3. Velg en gruppe i **Select a Group**. Alle vanlige grupper i menigheten vises i listen, også grupper du ikke er medlem av (tjenesteteam er ikke med).
+4. Velg **Add all the events of the group**, eller **Add specific events** og klikk på hendelsene du vil ha med. Bare gruppens offentlige hendelser kan velges én og én.
 5. Klikk **Save**.
 6. Gjenta prosessen for å legge til så mange grupper du vil ha med.
 
@@ -49,9 +49,13 @@ Legg til alle de aktive tjenestegruppene dine for å lage en helhetlig kalender 
 Når den utvalgte kalenderen er satt opp, kan du dele den på flere måter:
 
 - **Legg den inn på nettstedet ditt** – legg til et **Calendar**-element på en side for å vise kalenderen som et månedsrutenett eller som flis med kommende hendelser, eventuelt begrenset til hendelser med én etikett. Hver hendelse lenker til sin egen side på nettstedet ditt. Se [Bruke Calendar-elementet](../website/page-editor.md#using-the-calendar-element).
-- **Abonner via ICS** – klikk **Subscribe** over kalenderen og velg **Copy ICS Link**. Menigheten din kan lime inn denne lenken i Google Kalender, Apple Kalender, Outlook eller en annen kalenderapp for å holde seg oppdatert.
-- **Last ned ICS-filen** – klikk **Subscribe** og velg **Download ICS File** for å importere kalenderen til en kalenderapp.
-- **Skriv ut** – klikk **Print** på kalenderens side for en utskriftsvennlig visning.
+- **Bygg inn på et nettsted utenfor B1** – klikk **Embed code** på kalenderens side for kode du kan lime inn på et nettsted du er vert for andre steder (se [Bygge inn B1 på ditt eget nettsted](../website/embedding.md)).
+- **Abonner via ICS** – klikk **Subscribe** over kalenderen og velg **Copy ICS Link** («Copied to clipboard» bekrefter det). Menigheten din kan lime inn denne lenken i Google Kalender, Apple Kalender, Outlook eller en annen kalenderapp for å holde seg oppdatert. Lenken krever ingen innlogging, så du kan legge den ut på nettstedet ditt eller i et nyhetsbrev; kalenderappen oppdaterer den etter egen plan, vanligvis noen timer. Strømmen inneholder alle offentlige hendelser i kalenderen, både hele gruppens hendelser og de du valgte enkeltvis, og gjentakende hendelser beholder reglene og hoppede datoer sine.
+- **Last ned ICS-filen** – klikk **Subscribe** og velg **Download ICS File** for å lagre et engangs-øyeblikksbilde `calendar.ics` som kan importeres til en kalenderapp. I motsetning til lenken oppdateres ikke en nedlastet fil.
+- **Skriv ut** – klikk **Print** på kalenderens side for en utskriftsvennlig månedsvisning med menighetens logo og navn øverst. Se [Kalendersiden for detaljer](./creating-calendars.md#the-calendar-detail-page).
+- **Del én hendelse** – klikk en hendelse og velg **Share** for dens egen lenke og QR-kode. Se [Dele lenken til en hendelse](./creating-calendars.md#sharing-an-event-link). Hver offentlige hendelsesside tilbyr også en nedlasting *Add to my calendar* av bare den hendelsen.
+
+En [gruppes egen kalender](../groups/group-calendar.md#subscribing-to-the-calendar) har sin egen abonnementslenke, slik at en liten gruppe kan abonnere på bare sine hendelser.
 
 :::info
 Når gruppeledere legger til nye hendelser i sine [grupper](../groups/creating-groups.md), dukker disse hendelsene automatisk opp i den utvalgte kalenderen din. Du trenger ikke oppdatere den utvalgte kalenderen manuelt hver gang en ny hendelse legges til.

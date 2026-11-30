@@ -33,23 +33,24 @@ Innhold er organisert fra bredest til mest spesifikt:
 For å utforske programmer:
 
 1. Besøk Lessons.church-hjemmesiden.
-2. Bla gjennom listen over tilgjengelige programmer eller se på de fremhevede programmene øverst.
-3. Klikk på et **programnavn** eller dets bilde for å åpne programsiden.
+2. Bla gjennom radene **Available Programs**, eller bruk aldersbildene i banneret for å hoppe til ett av dem.
+3. Klikk på **Learn More** for et program, eller på en av studieminiatyrene i det.
 
 Hver programside inkluderer:
 
-- **Beskrivelse** -- En oversikt over hva læreplanen dekker og hvem den er designet for.
-- **Programbilde** -- En visuell identitet for serien.
-- **Videotrailer** -- Noen programmer inkluderer en kort videoforhåndsvisning slik at du kan se stilen og kvaliteten på innholdet før du bestemmer deg.
-- **Studier** -- En liste over alle studier i programmet, som kan være organisert i kategorier.
+- **Navn og en beskrivelse på én linje** øverst, med programmets bilde.
+- **Watch Trailer** -- Programmer som har en forhåndsvisningsvideo, viser denne knappen. Klikk på den for å spille av traileren i et popup-vindu; klikk på **Close** for å gå tilbake.
+- **Studier** -- Den fullstendige beskrivelsen av programmet, etterfulgt av studiene. Programmer som organiserer studiene i kategorier, viser en rad med faner: **All** pluss én fane per kategori, i alfabetisk rekkefølge. Klikk på en fane for å filtrere; studiene i en kategori vises i den rekkefølgen leverandøren har satt.
+
+Hvert studiekort viser bildet, hvor lang tid det går (**1 Week**, **4 Weeks** og så videre, én uke per leksjon), navnet og starten på beskrivelsen. Klikk på kortet for å åpne studiet.
 
 ## Bla gjennom studier
 
 Fra en programside:
 
-1. Bla gjennom listen over studier. Hvis programmet organiserer studier i kategorier, vil du se dem gruppert deretter.
-2. Klikk på et **studienavn** for å åpne studiesiden.
-3. Studiesiden viser alle leksjonene som er inkludert i den studien, listet i undervisningsrekkefølge.
+1. Klikk på et studiekort. Studiesiden viser programnavnet som en brødsmulelenke over studienavnet.
+2. Les studiebeskrivelsen under **Lessons**, og bla gjennom leksjonskortene. Leksjonene vises i undervisningsrekkefølge.
+3. Hvert leksjonskort viser leksjonens bilde, det korte navnet (for eksempel «Lesson 3»), tittelen og starten på beskrivelsen. Klikk på **SEE MORE** eller hvor som helst på kortet for å åpne leksjonen.
 
 Herfra kan du klikke inn i en hvilken som helst leksjon for å se det fullstendige innholdet, inkludert seksjoner, roller og nedlastbart materiell. Se [Se leksjoner](./viewing-lessons.md) for en detaljert gjennomgang.
 

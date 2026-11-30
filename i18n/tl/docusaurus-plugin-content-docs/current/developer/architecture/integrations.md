@@ -13,7 +13,7 @@ Lahat ng maaaring ikabit ng third party ay dumadaan sa iisang API at iisang mode
 
 ## Ang mga Surface sa Isang Sulyap
 
-May anim na paraan papasok o palabas, at lahat sila ay nagbabahagi ng iisang auth layer:
+May anim na paraan papasok o palabas na nagbabahagi ng iisang auth layer, at ang [embeds](#embeds), na walang anumang credential:
 
 - **[REST API](../api/api-keys.md)**: ang buong product surface, na maaaring tawagin gamit ang bearer token mula sa anumang wika.
 - **[API keys](../api/api-keys.md)**: ang pinakasimpleng credential, isang token na `cak_…` na nakatali sa isang tao sa isang simbahan.
@@ -22,7 +22,7 @@ May anim na paraan papasok o palabas, at lahat sila ay nagbabahagi ng iisang aut
 - **[MCP server](../api/mcp.md)**: isang wrapper para sa AI sa ibabaw ng REST API, sa `/mcp`.
 - **[Content providers](../freeplay-content-provider.md)**: ang inbound na daan para sa mga external na media library papunta sa FreePlay at sa mga B1 app.
 
-Lahat maliban sa content providers ay inihahain ng iisang monolithic na API (ang repository na [Api](https://github.com/ChurchApps/Api)), at ang mga module nito ay nakakabit sa matatag na base path: `/membership`, `/giving`, `/attendance`, `/content`, `/messaging`, `/doing`, `/reporting`, at `/mcp`.
+Lahat maliban sa content providers at embeds ay inihahain ng iisang monolithic na API (ang repository na [Api](https://github.com/ChurchApps/Api)), at ang mga module nito ay nakakabit sa matatag na base path: `/membership`, `/giving`, `/attendance`, `/content`, `/messaging`, `/doing`, `/reporting`, at `/mcp`.
 
 ## Paano Ito Nagkakasama
 
@@ -30,9 +30,9 @@ Lahat maliban sa content providers ay inihahain ng iisang monolithic na API (ang
    ┌─────────────────────┐                          ┌───────────────────────────────────────┐
    │  Third-party app     │   Bearer  cak_… / JWT    │              B1 API (Api)              │
    │  · server / SaaS     │ ───────────────────────▶ │  ┌─────────────────────────────────┐  │
-   │  · Zapier / Make     │                          │  │ CustomAuthProvider.getUser()    │  │
-   │  · Google Sheets     │                          │  │   cak_ key ─┐                    │  │
-   │  · CLI / scripts     │                          │  │   OAuth JWT ┴▶ Principal          │  │
+   │  · Zapier            │                          │  │ CustomAuthProvider.getUser()    │  │
+   │  · CLI / scripts     │                          │  │   cak_ key ─┐                    │  │
+   │                      │                          │  │   OAuth JWT ┴▶ Principal          │  │
    │  · AI client (MCP)   │ ─── POST /mcp ──────────▶ │  │   scopes filter → permissions[] │  │
    └─────────────────────┘                          │  └────────────────┬────────────────┘  │
              ▲                                        │                   ▼                    │
@@ -91,7 +91,7 @@ Ang buong product surface. Tumatanggap ang anumang naka-authenticate na endpoint
 
 ### API keys
 
-Isang personal access token na `cak_<prefix>.<secret>`, na nililikha sa **B1Admin → Settings → Developer → API Keys**. Ang SHA-256 hash lamang ang iniimbak. Ipinapakita nang minsan lang ang raw na key. Pinamamahalaan sa `/membership/apiKeys` (`Api/src/modules/membership/controllers/ApiKeyController.ts`). Pinakamainam para sa mga script ng iisang simbahan at para sa mga connector gaya ng Zapier, Make, at Google Sheets. → **[API Keys](../api/api-keys.md)**
+Isang personal access token na `cak_<prefix>.<secret>`, na nililikha sa **B1Admin → Settings → Developer → API Keys**. Ang SHA-256 hash lamang ang iniimbak. Ipinapakita nang minsan lang ang raw na key. Pinamamahalaan sa `/membership/apiKeys` (`Api/src/modules/membership/controllers/ApiKeyController.ts`). Pinakamainam para sa mga script ng iisang simbahan at para sa mga connector gaya ng Zapier. → **[API Keys](../api/api-keys.md)**
 
 ### OAuth 2.0 & Connected Apps
 
@@ -119,6 +119,10 @@ Ang inbound na daan ng content, sa hiwalay na package na `Packages/content-provi
 
 **Ang mga year plan** ay dumadaan din sa daang ito. Ang isang publisher ng kurikulum (na may `lessons.edit`) ay nagpapanatili ng mga nakaayos na sunod-sunod na week-1/2/3 sa admin ng Lessons.church (mga table ng `LessonsApi` na `yearPlans` / `yearPlanWeeks`, na may opsyonal na `startMonth` at `anchor` kada linggo na `easter` o `christmas`). Inihahain ng `GET /yearPlans/public` sa LessonsApi ang mga live na plano nang anonymous. Hinihydrate nito ang program/study/venue ng bawat linggo mula sa lesson tree. Ginagamit ng **Serving → Plans → Schedule Lesson → Apply Year Plan** ng B1Admin ang endpoint na ito at sumusulat ng isang DoingApi plan kada kasamang linggo (`providerId=lessonschurch`, `providerPlanId=/lessons/{programId}/{studyId}/{lessonId}/{venueId}`). Para sa mga plano na may `startMonth`, nireresolba ang mga naka-anchor na linggo laban sa napiling taon (Easter sa pamamagitan ng Gregorian computus, Christmas bilang ang Linggo sa o bago ng Dis. 25), at pinupunan ang mga agwat sa pagitan nila. Ang mga plano na walang `startMonth` ay nagmamapa pa rin ng linggo N sa `startDate + (N−1)×7` na araw. Nilalaktawan sa oras ng pag-apply ang mga linggong galing sa external na OLF provider o may hindi kumpletong path. Ini-e-edit ng mga simbahan ang nagresultang mga plano na parang iba pang plano, at ang FreePlay ay tumutugtog ng kung ano man ang nasa plano.
 
+### Embeds {#embeds}
+
+Maaaring i-frame ng isang simbahan ang tatlong pahina ng B1App sa sarili nitong website: `/embed/donate`, `/embed/forms/{id}`, at `/embed/calendar/{id}` (`B1App/src/app/[sdSlug]/embed/`). Inililista ng public content setting na `embedDomains` ang mga hostname ng website na iyon (hanggang 10, sinusuri ng `parseEmbedDomains` sa `B1App/src/helpers/embed.ts`, na ginagaya ng B1Admin sa `src/helpers/embedDomains.ts`). Para sa bawat hostname, idinadagdag ng middleware ng B1App ang `https://{host}` at `https://*.{host}` sa directive na `frame-ancestors` ng Content-Security-Policy, at sa tatlong route lamang na iyon, na tinutugma nang eksakto; pinapanatili ng bawat ibang path ang default na policy. Anonymous na nire-render ang mga pahina (walang session restore, analytics, o custom na JavaScript), ipinapadala na may `X-Robots-Tag: noindex, nofollow`, at nagpo-post ng `{ type: "b1-embed-height", height }` sa parent window tuwing nagbabago ang laki ng content nila, na ginagamit ng snippet mula sa `src/helpers/embedCode.ts` ng B1Admin para i-size ang iframe. → **[Pag-embed ng B1 sa Sarili Mong Website](../../b1-admin/website/embedding.md)**
+
 ## Buod
 
 | Surface | Mekanismo ng auth | Direksyon | Saan ipinatutupad | Reference |
@@ -129,6 +133,7 @@ Ang inbound na daan ng content, sa hiwalay na package na `Packages/content-provi
 | Webhooks | Secret kada hook, HMAC-SHA256 signature | Palabas | `Api/src/shared/webhooks/` + `WebhookController.ts` | [Webhooks](../api/webhooks.md) |
 | MCP server | `Bearer` JWT, OAuth JWT (natutuklasan sa pamamagitan ng `/.well-known`), o `cak_…` key | Papasok (AI) | `Api/src/modules/mcp/` | [MCP Server](../api/mcp.md) |
 | Content providers | Depende sa provider: wala / OAuth PKCE / device / form | Papasok na content | `Packages/content-providers/` | [Content Provider](../freeplay-content-provider.md) |
+| Embeds | Wala (anonymous na mga pahina; nililimitahan ng `embedDomains` ang framing) | Papalabas (mga naka-frame na pahina) | `B1App/src/app/[sdSlug]/embed/` + `src/middleware.ts` | [Embedding](../../b1-admin/website/embedding.md) |
 
 ## Mga Prebuilt na Connector
 
@@ -136,8 +141,7 @@ Sa halip na gumawa ng lahat mula sa simula, nagbibigay ang ChurchApps ng mga con
 
 - **[Slack & Discord](/docs/b1-admin/integrations/slack-discord)**: ang webhook na `connectorType` ay humuhubog sa karaniwang envelope bilang chat message. Ganap na naka-configure sa B1Admin, walang third-party na account na kailangan.
 - **[Mailchimp](/docs/b1-admin/integrations/services/mailchimp)**: isang connectorType na `mailchimp` na nagsi-sync ng mga tao sa isang Mailchimp audience at minamapa ang membership ng group/list sa mga tag (`Api/src/shared/webhooks/MailchimpConnector.ts`). Hindi tulad ng mga chat connector, sarili nitong nagpapadala ng mga authenticated na request kada event (upsert/archive/tag) sa halip na mag-POST sa URL na ibinigay ng simbahan. Naka-encrypt na nakaimbak sa `webhooks.connectorConfig` ang API key at audience id. Isang direksyon lamang, at karaniwang merge field lamang.
-- **[Zapier](/docs/b1-admin/integrations/zapier)** at **[Make](/docs/b1-admin/integrations/make)**: nagti-trigger sa mga webhook event at kumikilos sa pamamagitan ng REST API. Nagrerehistro sila ng sarili nilang webhook kapag na-on ang isang Zap o scenario (kailangan ng key na may `settings:write`). Ang source ng Zapier app ay nasa repository na `Integrations` sa ilalim ng `zapier/` (Zapier CLI, dine-deploy gamit ang `zapier push`).
-- **[Google Sheets](/docs/b1-admin/integrations/google-sheets)**: isang add-on na naka-authenticate gamit ang API key na nag-e-export ng People / Donations / Groups / Attendance kapag hiniling.
+- **[Zapier](/docs/b1-admin/integrations/zapier)**: isang REST-hook trigger kada webhook event (lahat ng 25, mula sa `TRIGGERS` table na nakaayon sa `WebhookEvents.ts`), kasama ang mga aksyon (lumikha at mag-update ng tao, magdagdag ng donasyon, magdagdag at mag-alis ng miyembro ng grupo, maghanap ng tao) at mga search (maghanap ng tao, maghanap ng grupo, maghanap o lumikha ng tao) na tumatawag sa REST API; nagrerehistro ito ng sarili nitong webhook kapag na-on ang isang Zap (kailangan ng key na may `settings:write`). Nasa repository na `Integrations` sa ilalim ng `zapier/` ang source ng Zapier app (Zapier CLI, dine-deploy gamit ang `zapier-platform push`).
 - **[Claude](/docs/b1-admin/integrations/claude)** at **[ChatGPT](/docs/b1-admin/integrations/chatgpt)**: mga MCP client na nakaturo sa `/mcp`.
 
 Para sa sarili mong code, binabalot ng **[`@churchapps/integration-sdk`](https://www.npmjs.com/package/@churchapps/integration-sdk)** (`Packages/integration-sdk`) ang lahat ng ito: isang typed na REST client, isang OAuth client (auth-code / refresh / device flow), at isang HMAC webhook verifier na may Express middleware.

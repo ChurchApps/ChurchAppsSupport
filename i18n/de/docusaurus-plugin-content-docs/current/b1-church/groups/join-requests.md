@@ -31,7 +31,7 @@ Gruppen können von ihren Administratoren unterschiedliche Beitrittsregeln erhal
 1. Suche die Gruppe, der du beitreten möchtest. Siehe [Gruppen durchsuchen](./browsing-groups.md), falls du Hilfe beim Finden brauchst.
 2. Öffne die Detailseite der Gruppe.
 3. Klicke auf **Beitritt anfragen**.
-4. Es erscheint der Dialog **Beitritt anfragen**, in dem du optional unter **Nachricht (optional)** an die Gruppenleitung schreiben kannst, warum du beitreten möchtest.
+4. Es erscheint der Dialog **Beitritt anfragen:** mit dem Namen der Gruppe als Überschrift („Füge optional eine kurze Notiz für die Gruppenleitung hinzu.“), in dem du unter **Nachricht (optional)** (bis zu 1.000 Zeichen) an die Gruppenleitung schreiben kannst, warum du beitreten möchtest.
 5. Klicke auf **Anfrage senden**, um deine Anfrage abzuschicken.
 
 Die Seite der Gruppe zeigt nun anstelle der Schaltfläche einen Hinweis **Anfrage ausstehend**. Die Gruppenleitung erhält eine Benachrichtigung über deine Anfrage. Sobald sie sie geprüft hat, erhältst du eine Benachrichtigung mit dem Ergebnis.
@@ -58,7 +58,22 @@ Wenn du deine Meinung änderst, bevor eine Leitung deine Anfrage prüft:
 2. Finde deine Anfrage im Abschnitt **Ausstehende Anfragen**.
 3. Klicke neben der Anfrage auf **Anfrage zurückziehen**.
 
-Die Anfrage wird sofort zurückgezogen, und die Leitung sieht sie nicht mehr.
+Die Anfrage wird sofort zurückgezogen, und die Leitung sieht sie nicht mehr. Kann sie nicht zurückgezogen werden, siehst du „Änderungen konnten nicht gespeichert werden.“.
+
+## Anfragen als Leitung genehmigen {#approving-requests-as-a-leader}
+
+Wenn du eine Gruppe leitest, kannst du ihre Beitrittsanfragen direkt von der Seite der Gruppe aus bearbeiten:
+
+1. Öffne die Seite der Gruppe. Ausstehende Anfragen erscheinen unter **Beitrittsanfragen** (mit einer Anzahl, zum Beispiel „Beitrittsanfragen · 2“) oben im Bereich **Mitglieder** und oben in der Liste **Alle Mitglieder**.
+2. Jede Anfrage zeigt den Namen und das Foto der Person sowie ihre Nachricht, falls sie eine geschrieben hat.
+3. Tippe auf **Genehmigen**, um die Person zur Gruppe hinzuzufügen. Sie erscheint sofort in der Mitgliederliste.
+4. Oder tippe auf **Ablehnen**, um die Anfrage abzulehnen.
+
+Die Anfrage verschwindet in beiden Fällen aus der Liste, und die Person wird über das Ergebnis benachrichtigt. Nur die Leitenden der Gruppe sehen die Liste **Beitrittsanfragen**; sie ist ausgeblendet, wenn nichts wartet. Kann eine Anfrage nicht aktualisiert werden, erscheint „Diese Anfrage konnte nicht aktualisiert werden. Versuche es erneut.“.
+
+:::info
+Beim Ablehnen in der App wird kein Grund abgefragt. Um einer Ablehnung einen Grund beizufügen, nutze B1 Admin -- siehe [Beitrittsanfragen zur Gruppe](../../b1-admin/groups/group-join-requests.md#declining-a-request).
+:::
 
 ## Verwandte Artikel {#related-articles}
 

@@ -28,7 +28,7 @@ A página Transmissão ao vivo permite que você assista aos cultos da sua igrej
 
 Quando nenhum culto está ao vivo, o player mostra uma das opções abaixo:
 
-- **Antes de um culto** -- o título do culto (ou **Próximo Horário de Culto**) com uma contagem regressiva. Quando o culto estiver a mais de um dia de distância, a data e o horário são mostrados no lugar. O vídeo começa sozinho quando a contagem chega ao fim; você não precisa recarregar a página.
+- **Antes de um culto** -- o título da mensagem agendada para o culto (ou **Próximo Horário de Culto**) com uma contagem regressiva. Quando o culto estiver a mais de um dia de distância, a data e o horário são mostrados no lugar. O vídeo começa sozinho quando a contagem chega ao fim; você não precisa recarregar a página.
 - **Depois de um culto** -- "O culto atual foi encerrado."
 - **Nenhum culto agendado** -- o logotipo da sua igreja ou outro conteúdo que ela escolheu exibir enquanto está fora do ar.
 
@@ -36,7 +36,7 @@ Quando nenhum culto está ao vivo, o player mostra uma das opções abaixo:
 
 A página de transmissão pode incluir abas interativas ao lado do vídeo, dependendo do que sua igreja tiver configurado. Elas podem incluir:
 
-- **Chat** -- Envie mensagens e interaja com outros espectadores durante a transmissão. No topo do chat aparece quantas pessoas estão assistindo; clique nele para ver os nomes. Digite na caixa **Mensagem** e clique em **Enviar** (o botão de carinha sorridente adiciona emojis). O chat abre um tempo determinado antes do início do culto e permanece aberto por um tempo depois do término; até lá, a caixa de mensagem é substituída por "O chat abre às" e o horário.
+- **Chat** -- Envie mensagens e interaja com outros espectadores durante a transmissão. No topo do chat aparece quantas pessoas estão assistindo ("12 participantes"); clique nele para ver os nomes. Se você estiver em outra aba, a aba **Chat** pisca quando chegam novas mensagens. Digite na caixa **Mensagem** e clique em **Enviar** (o botão de carinha sorridente adiciona emojis). O chat abre um tempo determinado antes do início do culto e permanece aberto por um tempo depois do término; até lá, a caixa de mensagem é substituída por "O chat abre às" e o horário.
 - **Chat dos Anfitriões** -- Se você estiver conectado e sua igreja tiver te designado como anfitrião do chat, uma aba separada **Chat dos Anfitriões** permite conversar em particular com os outros anfitriões.
 - **Abas adicionais** -- Sua igreja pode adicionar abas personalizadas com links para boletins, anotações de sermões, [páginas de ofertas](../giving/making-donations.md) ou outros recursos.
 
@@ -44,11 +44,13 @@ Clique nos ícones ou nos rótulos das abas para alternar entre os recursos disp
 
 ### Seu nome no chat {#your-name-in-chat}
 
-Você pode participar do chat sem fazer login. Você entra como **Anônimo** seguido de um número; clique no ícone de lápis ao lado desse nome para escolher seu próprio nome de exibição e depois clique em **Atualizar**. Se estiver conectado, suas mensagens no chat usam o nome da sua conta.
+Você pode participar do chat sem fazer login. Você entra como **Anônimo** seguido de um número; clique em **Alterar nome** para escolher seu próprio nome de exibição e clique em **Atualizar** (depois disso, um ícone de lápis ao lado do seu nome permite alterá-lo novamente). Se estiver conectado, suas mensagens no chat usam o nome da sua conta.
+
+Se você entrar em uma transmissão do YouTube ou do Vimeo com atraso, o vídeo pula para o ponto em que o culto está agora, para que você acompanhe junto com todos os outros.
 
 ## Assistindo no portal de membros {#watching-in-the-member-portal}
 
-A tela **Transmissão** no portal de membros (`/mobile/stream`) mostra um selo **Ao vivo** ou **Offline** ao lado do título e, quando nada está ao vivo, quando começa a próxima transmissão. Abaixo do player, cada chat tem uma seção com as mensagens mais recentes; toque em **Abrir chat** para ler e enviar mensagens. As outras abas de transmissão da sua igreja aparecem listadas embaixo -- toque em uma para abri-la.
+A tela **Transmissão** no portal de membros (`/mobile/stream`) mostra um selo **Ao vivo** ou **Offline** ao lado do título e, quando nada está ao vivo, quando começa a próxima transmissão. O player aparece até uma hora antes do culto; antes disso, o quadro mostra o título do culto e "Começa em" com os dias, horas ou minutos restantes, ou "Não estamos ao vivo agora" com "Volte nos horários de culto" quando nada está agendado. Abaixo do player, cada chat tem uma seção com as duas mensagens mais recentes ("O chat abre quando a transmissão começar." até lá); toque em **Abrir chat** para ler e enviar mensagens, e em **Voltar para a transmissão** para retornar. As outras abas de transmissão da sua igreja aparecem listadas embaixo -- toque em uma para abri-la.
 
 ## Antes e depois do culto {#before-and-after-the-service}
 

@@ -33,11 +33,11 @@ Pour limiter la liste à un seul sujet :
 - **Catégorie** -- cliquez sur une pastille de catégorie au-dessus de la liste des articles, sur le nom de la catégorie d'un article dans la liste, ou sur la catégorie au-dessus du titre d'un article. Cliquez de nouveau sur la pastille en surbrillance pour afficher tous les articles.
 - **Étiquette** -- cliquez sur une pastille d'étiquette en bas d'un article.
 
-La liste filtrée est titrée du nom de la catégorie ou de l'étiquette. Cliquez sur **Tous les articles** sous le titre pour effacer le filtre.
+La liste filtrée est titrée du nom de la catégorie ou de l'étiquette (avec une petite étiquette **Catégorie** ou **Étiquette** au-dessus). Cliquez sur **Tous les articles** sous le titre pour effacer le filtre. Un article sans catégorie affiche plutôt **Blogue** au-dessus de son titre, ce qui vous ramène à la liste complète.
 
 ## Articles associés {#related-posts}
 
-À la fin d'un article ayant une catégorie, une section **Plus dans** *catégorie* suggère jusqu'à trois autres articles de la même catégorie.
+À la fin d'un article ayant une catégorie, une section **Plus dans** *catégorie* suggère jusqu'à trois autres articles de la même catégorie, du plus récent au plus ancien. Votre église peut aussi ajouter son propre pied de page sous chaque article, comme une inscription à l'infolettre. Dans le portail membre, les mêmes articles apparaissent sous [Nouvelles](./news.md).
 
 ## S'abonner par RSS {#subscribing-via-rss}
 

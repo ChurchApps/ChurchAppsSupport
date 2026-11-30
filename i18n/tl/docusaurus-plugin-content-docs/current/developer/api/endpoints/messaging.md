@@ -1,13 +1,13 @@
 ---
 title: "Mga Endpoint ng Messaging"
-description: "Sanggunian para sa mga endpoint ng ChurchApps messaging API: mga usapan, patakaran sa pag-access ng notes, texting, mga email template, notification, at device."
+description: "Sanggunian para sa mga endpoint ng ChurchApps messaging API: mga usapan, patakaran sa pag-access ng notes, notification, paalala, web push, texting, mga email template, at device."
 ---
 
 # Mga Endpoint ng Messaging
 
 <div class="article-intro">
 
-Pinamamahalaan ng Messaging module ang mga real-time na usapan, chat message, push notification, paghahatid ng SMS/email, koneksyon ng WebSocket, pribadong mensahe, pagpaparehistro ng device, at mga texting provider. Ito ang communication layer na ginagamit sa lahat ng ChurchApps application, para sa live stream chat at sa mga asynchronous na notification.
+Pinamamahalaan ng Messaging module ang mga real-time na usapan, chat message, push notification (mobile at browser web push), mga naka-iskedyul na paalala, paghahatid ng SMS/email, koneksyon ng WebSocket, pribadong mensahe, pagpaparehistro ng device, at mga texting provider. Ito ang communication layer na ginagamit sa lahat ng ChurchApps application, para sa live stream chat at sa mga asynchronous na notification.
 
 </div>
 
@@ -29,7 +29,8 @@ Base path: `/messaging/conversations`
 | GET | `/:churchId/:id` | Public | — | I-load ang isang usapan ayon sa ID |
 | POST | `/` | JWT | — | Gumawa o mag-update ng mga usapan (batch) |
 | POST | `/start` | JWT | — | Magsimula ng bagong usapan na may paunang comment na mensahe |
-| DELETE | `/:churchId/:id` | JWT | — | Burahin ang isang usapan |
+| POST | `/ensure` | JWT | — | Kunin o gumawa ng public live stream chat room para sa simbahan ng tumatawag. Body: `{ contentType, contentId }`, kung saan dapat `streamingLive` ang `contentType`. Nagbabalik ng kasalukuyang usapan para sa `contentId` na iyon, at gagawa nito (public, pinapayagan ang anonymous na post) kung wala pa. `401` kapag walang naka-sign in na user, para sa ibang `contentType`, o kapag kulang ang `contentId` |
+| DELETE | `/:churchId/:id` | JWT | `content.edit` | Burahin ang isang usapan |
 
 ### Kontrol sa pag-access ng notes ng tao {#person-notes-access-control}
 
@@ -87,7 +88,8 @@ Base path: `/messaging/messages`
 | POST | `/` | JWT | — | I-save ang mga mensahe (batch). Nagpapadala ng real-time na update at nagti-trigger ng mga notification. Ang pag-update ng umiiral na mensahe ay nangangailangan na ikaw ang may-akda nito o may hawak ng `content.edit`; hindi kailanman maililipat sa iba ang nakatalang may-akda |
 | POST | `/send` | Public | — | Magpadala ng mga mensahe (batch, pampubliko). Nagpapadala ng real-time na update sa pamamagitan ng WebSocket at nagti-trigger ng mga notification |
 | POST | `/setCallout` | JWT | — | (legacy) Mag-broadcast ng callout message nang real time. Walang aktibong client; hindi na nire-render ng live stream chat ang mga callout |
-| DELETE | `/:churchId/:id` | JWT | — | Burahin ang isang mensahe at i-broadcast ang pagbura nang real time. Tingnan ang [Moderation ng mensahe](#message-moderation) |
+| POST | `/:messageId/reactions` | JWT | Conversation participant | I-toggle ang emoji reaction para sa kasalukuyang user. Body: `{ emoji }`. Idinadagdag ang reaction, o inaalis kapag nag-react na ang tumatawag gamit ang emoji na iyon, at nagbo-broadcast ng `reaction` event sa usapan. Nagbabalik ng `{ messageId, emoji, added }`. Pinapayagan para sa mga miyembro ng grupo sa feed ng kanilang grupo (kasama ang mga feed na hindi nila makapag-post), ang dalawang tao sa pribadong mensahe, mga host na may `chat.host` sa host chat, sinumang makakapag-post sa note na iyon o makakabukas ng workflow card o task, sinumang naka-sign in na user ng simbahan sa public live stream room, at staff na may `content.edit` saanman; kung hindi, `401`. `400` kapag walang `emoji`; `404` kapag hindi nahanap ang mensahe o ang usapan nito |
+| DELETE | `/:id` | JWT | Author or moderator | Burahin ang isang mensahe at i-broadcast ang pagbura nang real time. `404` kapag hindi nahanap ang mensahe; `401` kapag hindi siya ang may-akda nito at hindi rin pinapayagang mag-moderate nito. Tingnan ang [Moderation ng mensahe](#message-moderation) |
 
 ### Moderation ng mensahe {#message-moderation}
 
@@ -143,6 +145,7 @@ Base path: `/messaging/privatemessages`
 | GET | `/existing/:personId` | JWT | — | Hanapin ang umiiral na pribadong usapan sa isang partikular na tao |
 | GET | `/:id` | JWT | — | I-load ang pribadong mensahe ayon sa ID (binubura ang notification kung para sa kasalukuyang user) |
 | POST | `/` | JWT | — | Magpadala ng mga pribadong mensahe (batch). Nagti-trigger ng push notification sa tatanggap |
+| DELETE | `/:id` | JWT | Sender or recipient | Burahin ang rekord ng pribadong mensahe (ang row na nag-uugnay sa dalawang tao sa kanilang usapan). Dalawang kalahok lamang ang maaaring tumawag nito. Nagbabalik ng `{ success: true }`. `404` kapag hindi ito nahanap; `401` para sa sinumang iba |
 
 ## Mga Notification {#notifications}
 
@@ -152,15 +155,15 @@ Base path: `/messaging/notifications`
 |--------|------|------|------------|-------------|
 | GET | `/unreadCount` | JWT | — | Kunin ang bilang ng hindi pa nababasang notification ng kasalukuyang user |
 | GET | `/my` | JWT | — | I-load ang lahat ng notification ng kasalukuyang user (minamarkahang nabasa ang lahat) |
-| GET | `/tmpEmail` | Public | — | I-trigger ang araw-araw na email digest ng notification (debug/cron endpoint) |
 | GET | `/:churchId/person/:personId` | JWT | — | I-load ang mga notification ng isang partikular na tao |
 | GET | `/:churchId/:id` | JWT | — | I-load ang notification ayon sa ID |
 | POST | `/` | JWT | — | Gumawa o mag-update ng mga notification (batch) |
-| POST | `/create` | JWT | — | Gumawa ng mga notification para sa maraming tao. Body: `{ peopleIds, contentType, contentId, message, link }` |
+| POST | `/create` | JWT | `messaging.admin` | Gumawa ng mga notification para sa maraming tao. Body: `{ peopleIds, contentType, contentId, message, link }` |
 | POST | `/markRead/:churchId/:personId` | JWT | — | Markahang nabasa ang lahat ng notification ng isang tao |
 | POST | `/sendTest` | JWT | — | Magpadala ng test push notification. Body: `{ personId, title }` |
-| POST | `/ping` | Public | — | Gumawa ng notification mula sa external na trigger. Body: `{ personId, churchId, contentType, contentId, message, triggeredByPersonId }` |
-| DELETE | `/:churchId/:id` | JWT | — | Burahin ang isang notification |
+| POST | `/ping` | JWT | `messaging.admin` | Gumawa ng notification para sa isang tao sa simbahan ng tumatawag. Body: `{ personId, contentType, contentId, message, triggeredByPersonId? }`. Hindi binabasa ang `churchId` sa body |
+| DELETE | `/my` | JWT | — | Burahin ang lahat ng notification ng kasalukuyang user. Nananatili ang mga nakatagong entry na sumusubaybay sa mga hindi pa nababasang pribadong mensahe |
+| DELETE | `/:churchId/:id` | JWT | Own notification or `messaging.admin` | Burahin ang isang notification |
 | GET | `/groupPreview/:groupId` | JWT | `groupMembers.edit` | Bilangin kung ilan sa mga miyembro ng grupo ang maaabot ng isang push |
 | GET | `/churchPreview` | JWT | `content.edit` | Bilangin kung ilang tao ang maaabot ng push sa lahat ng may app |
 | POST | `/group/send` | JWT | `groupMembers.edit` | Magpadala ng push sa mga miyembro ng grupo ngayon din |
@@ -188,11 +191,32 @@ Mga push na naka-iskedyul nang maaga. Ang `audience` ay `church` (lahat ng may a
 
 | Method | Path | Auth | Permission | Paglalarawan |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | `groupMembers.edit` o `content.edit` | Ilista ang mga naka-iskedyul at kamakailang notification ng simbahan |
-| POST | `/` | JWT | ayon sa audience | Gumawa ng naka-iskedyul na notification, o mag-update kapag may `id`. Body: `{ id?, audience, groupId?, title, message, link?, imageUrl?, sendAt }`. Ang pag-update ng hindi na pending ay nagbabalik ng 409 |
-| POST | `/:id/sendNow` | JWT | ayon sa audience | Ipadala agad ang pending na notification. Nagbabalik ng 409 kung naipadala na, nakansela, o kasalukuyang ipinapadala |
-| DELETE | `/:id` | JWT | ayon sa audience | Kanselahin ang pending na notification, o alisin sa listahan ang naipadala, pumalya, o nakanselang notification. Nagbabalik ng 409 habang ipinapadala ito |
-| DELETE | `/` | JWT | `groupMembers.edit` o `content.edit` | Alisin ang lahat ng naipadala, pumalya, at nakanselang notification para sa mga audience na maaaring padalhan ng user. Nagbabalik ng `{ deleted }` |
+| GET | `/` | JWT | `groupMembers.edit` or `content.edit` | Ilista ang mga naka-iskedyul at kamakailang notification ng simbahan |
+| POST | `/` | JWT | per audience | Gumawa ng naka-iskedyul na notification, o mag-update kapag may `id`. Body: `{ id?, audience, groupId?, title, message, link?, imageUrl?, sendAt }`. Ang pag-update ng hindi na pending ay nagbabalik ng 409 |
+| POST | `/:id/sendNow` | JWT | per audience | Ipadala agad ang pending na notification. Nagbabalik ng 409 kung naipadala na, nakansela, o kasalukuyang ipinapadala |
+| DELETE | `/:id` | JWT | per audience | Kanselahin ang pending na notification, o alisin sa listahan ang naipadala, pumalya, o nakanselang notification. Nagbabalik ng 409 habang ipinapadala ito |
+| DELETE | `/` | JWT | `groupMembers.edit` or `content.edit` | Alisin ang lahat ng naipadala, pumalya, at nakanselang notification para sa mga audience na maaaring padalhan ng user. Nagbabalik ng `{ deleted }` |
+
+## Mga Paalala {#reminders}
+
+Base path: `/messaging/reminders`
+
+Mga definition ng paalala na nagsasabi sa reminder engine kung kailan magno-notify ng mga taong nakakabit sa isang entity. Ang `entityType` ay `event`, `plan`, o `task`; ang ibang halaga ay nagbabalik ng `400`. Ang isang definition ay kabilang alinman sa isang entity (`/:entityType/:entityId`) o sa isang scope na minamana ng lahat ng entity nito (`/scope/:entityType/:scopeId`, ginagamit para sa mga serving reminder bawat uri ng plan). Ang pag-save ng definition ay kinakansela ang mga nakabinbing pagpapadala nito na nasa hinaharap pa, at agad itong nag-iiskedyul ng mga bago. Tingnan ang [Notifications & Reminders Architecture](../../architecture/notifications.md) para sa engine, mga delivery channel, at mga patakaran sa preference.
+
+Body ng definition: `{ offsets, sendLocalTime, timeZone, message, channels, recipientMode, enabled }`. Ang `offsets` ay mga minutong bago (array o comma-separated na string gaya ng `1440,60`; default `1440`), at ang bawat oras ng pagpapadala ay ang petsa ng occurrence sa `sendLocalTime` (`HH:MM` o `HH:MM:SS`, default 9:00) na binawasan ng offset. Ang `timeZone` ay IANA zone at bumabalik sa time zone ng simbahan. Ang `channels` ay array o comma-separated na listahan ng `push`, `email`, `in_app`, at `sms`. Ang `enabled` ay default na `true`.
+
+| Method | Path | Auth | Permission | Paglalarawan |
+|--------|------|------|------------|-------------|
+| GET | `/:entityType/:entityId` | JWT | `content.edit` | Ilista ang mga definition ng paalala na naka-save para sa isang entity |
+| GET | `/scope/:entityType/:scopeId` | JWT | `content.edit` | Ilista ang mga definition na naka-save para sa isang scope |
+| GET | `/event/:eventId/preview?recipientMode=&offsets=&sendLocalTime=&timeZone=` | JWT | `content.edit` | I-preview ang paalala ng event bago i-save: `{ recipientMode, recipientCount, scope, unlinkedAttendeeCount, nextFires }`. Ang `scope` ay `registrants` o `group`, ang `unlinkedAttendeeCount` ay bilang ng mga nakarehistrong dumalo na walang person record (sa registrant scope lamang), at ang `nextFires` ay naglilista ng hanggang limang oras ng pagpapadala (ISO) para sa mga occurrence sa susunod na 14 na araw. Mga default: `recipientMode=auto`, `offsets=1440`, `sendLocalTime=09:00:00`, ang time zone ng simbahan. Ang hindi kilalang event ay nagbabalik ng zero na bilang na may `scope: "none"` |
+| GET | `/log` | JWT | `messaging.admin` or `content.edit` | Ang 50 pinakabagong occurrence ng paalala ng simbahan (pending, sent, cancelled, o failed), pinakabagong oras ng pagpapadala muna |
+| GET | `/mute?entityType=` | JWT | — | Ang sariling per-entity mute ng kasalukuyang user, opsyonal na nakitid sa isang `entityType` (halimbawa `group`). `[]` kapag hindi naka-link ang user sa isang tao |
+| POST | `/:entityType/:entityId` | JWT | `content.edit` | Gumawa o mag-update ng definition ng paalala ng entity (ang umiiral na definition ng entity ay napapalitan). Ang pagdaragdag ng channel na `sms` sa definition na hindi pa nagte-text ay nangangailangan din ng `texting.send`, kung hindi, `401`. Ibinabalik ang na-save na definition |
+| POST | `/scope/:entityType/:scopeId` | JWT | `content.edit` | Gumawa o mag-update ng scope-level na definition. Ang isang scope ay may isang paalala at, kasama nito, hanggang isang leader gap alert (`recipientMode: "leaderGaps"`); ang `recipientMode` ng body ang nagpapasya kung alin sa dalawa ang sine-save. Parehong `texting.send` na patakaran para sa pagdaragdag ng `sms` |
+| POST | `/:entityType/:entityId/sendNow` | JWT | `content.edit` | Ipadala agad ang naka-save na paalala ng entity sa mga tatanggap nito, sa pamamagitan ng mga channel ng definition. Dapat naka-save at naka-enable ang definition (`400` kung hindi), at kapag kasama sa mga channel ang `sms`, kailangan din ng tumatawag ang `texting.send` (`401`). Mananatili ang mga naka-iskedyul na pagpapadala at ipapadala pa rin. Ang mga email na ipinadala sa ganitong paraan ay binibilang laban sa limitasyon ng pagpapadala ng email ng simbahan. Nagbabalik ng `{ sent, textsSent, textsSkipped }`: ang `sent` ay bilang ng mga tatanggap na na-notify, at ang `textsSkipped` ay bilang ng mga tatanggap na hindi na-text, halimbawa dahil hindi nila binuksan ang mga paalala sa text, nag-opt out sila, walang mobile phone, o walang texting provider ang simbahan. Hindi maaaring ipadala nang ganito ang scope-level na definition |
+| POST | `/mute` | JWT | — | Itakda ang notification level ng kasalukuyang user para sa isang entity. Body: `{ entityType, entityId, level? }`, kung saan ang `level` ay `all` (default), `mentions`, o `muted`. Ang pag-save muli para sa parehong entity ay nag-a-update ng level. `400` kapag kulang ang `entityType` o `entityId` |
+| DELETE | `/:defId` | JWT | `content.edit` | Burahin ang isang definition at kanselahin ang mga nakabinbing occurrence nito. `404` kapag hindi ito nahanap |
 
 ## Mga Kagustuhan sa Notification {#notification-preferences}
 
@@ -203,6 +227,8 @@ Base path: `/messaging/notificationpreferences`
 | GET | `/categories` | JWT | — | Ilista ang mga kategorya ng notification kasama ang default at pinapayagang channel nito |
 | GET | `/my` | JWT | — | I-load ang mga kagustuhan sa notification ng kasalukuyang user (awtomatikong gumagawa ng default kung wala pa) |
 | POST | `/` | JWT | — | I-save ang mga kagustuhan ng kasalukuyang user. Body: anuman sa `allowPush`, `allowSms`, `emailFrequency`, `masterMute`, `quietHoursStart`, `quietHoursEnd`, `timeZone`, `maxPushPerDay`, kasama ang opsyonal na `overrides: [{ categoryKey, channel, optedIn }]` (ang channel ay maaaring `push`, `email`, `in_app`, o `sms`; hindi pinapansin ang mga naka-lock na kategorya). Ang `allowSms` ay opt-in ng miyembro para sa mga paalala sa text. Tinatanggap pa rin ang legacy na body na array ng mga row |
+| GET | `/person/:personId/sms` | JWT | `texting.send` | Basahin ang text reminder opt-in ng isang tao: `{ allowSms }` (`false` kapag walang naka-save na preference ang tao) |
+| POST | `/person/:personId/sms` | JWT | `texting.send` | Itakda ang text reminder opt-in ng isang tao sa ngalan niya. Body: `{ allowSms }`. Ang `allowSms` lamang ang nagbabago; gagawa ng preference row kung wala pa ang tao. Nagbabalik ng `{ allowSms }` |
 
 ## Mga Koneksyon {#connections}
 
@@ -216,7 +242,6 @@ Pinamamahalaan ang mga koneksyon ng WebSocket/real-time para sa chat, mga usapan
 | POST | `/` | Public | — | Magrehistro ng mga koneksyon (batch). Nagti-trigger ng attendance broadcast sa usapan. Mga item ng body: `{ churchId, conversationId, socketId, displayName?, personId? }` |
 | POST | `/setName` | Public | — | I-update ang display name ng koneksyon ayon sa socket ID. Body: `{ socketId, name }` |
 | DELETE | `/:churchId/:conversationId/:socketId` | Public | — | Alisin ang koneksyon sa isang usapan. Nagti-trigger ng attendance broadcast |
-| POST | `/tmpSendAlert` | Public | — | Magpadala ng notification alert sa mga koneksyon ng isang tao. Body: `{ churchId, personId }` |
 
 ## Mga Device {#devices}
 
@@ -274,6 +299,19 @@ Pinamamahalaan ang mga assignment ng content para sa mga naka-pair na device (ha
 | POST | `/` | JWT | — | I-save ang mga assignment ng content ng device (batch) |
 | DELETE | `/:id` | JWT | — | Burahin ang isang assignment ng content ng device |
 
+## Web Push {#web-push}
+
+Base path: `/messaging/webpush`
+
+Mga subscription ng browser push (W3C Web Push na may VAPID key). Ang subscription ay nakaimbak bilang device record, kasama ng mga mobile push registration. Tingnan ang [Web Push Notifications](../../web-push.md) para sa mga key, client helper, at paghawak ng service worker.
+
+| Method | Path | Auth | Permission | Paglalarawan |
+|--------|------|------|------------|-------------|
+| GET | `/publicKey` | Public | — | `{ publicKey, enabled }`: ang VAPID public key ng server (`""` kapag walang nakatakda) at kung naka-configure ang web push, ibig sabihin parehong naroon ang dalawang VAPID key |
+| POST | `/subscribe` | JWT | — | I-save ang browser subscription ng kasalukuyang user. Body: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`; ang `endpoint` ay dapat `https` URL at ang `appName` ay default na `B1AppPwa`. In-update ang device ng simbahan na mayroon na ng subscription o endpoint na iyon (kung wala, gagawa ng bago), iniuugnay ito sa tumatawag, at inaalis ang iba pang device row ng simbahan para sa parehong endpoint. Nagbabalik ng `{ success: true, id }`; ang maling body ay nagbabalik ng `200` na may `{ success: false, error: "invalid subscription" }` |
+| POST | `/unsubscribe` | Public | — | Burahin ang bawat device row na may hawak na subscription endpoint, sa anumang simbahan. Body: `{ endpoint }`, isang `https` URL na hindi bababa sa 40 karakter (kung hindi, `{ success: false }`). Hindi kailangan ng sign-in; ang pagkakaalam sa endpoint URL ang tanging pagsusuri. Nagbabalik ng `{ success: true }` |
+| DELETE | `/subscription/:id` | JWT | Own device or `content.edit` | Burahin ang subscription ayon sa device ID nito. Nagbabalik ng `{ success: true }`. `401` kapag hindi sa tumatawag ang device o hindi ito umiiral |
+
 ## Texting {#texting}
 
 Base path: `/messaging/texting`
@@ -282,17 +320,19 @@ Pinamamahalaan ang mga SMS texting provider, group text messaging, at pagsubayba
 
 | Method | Path | Auth | Permission | Paglalarawan |
 |--------|------|------|------------|-------------|
-| GET | `/providers` | JWT | — | I-load ang mga texting provider ng simbahan (minamaskara ang mga credential) |
+| GET | `/providers` | JWT | `texting.send` or `settings.edit` | I-load ang mga texting provider ng simbahan (minamaskara ang mga credential) |
 | GET | `/status` | JWT | — | `{ enabled }` -- kung may naka-enable na texting provider ang simbahan. Sinumang naka-sign in na user ng simbahan; ginagamit para ipakita ang mga opsyong **Text** lamang kapag maaari nang magpadala ng text |
-| GET | `/inboundUrl` | JWT | `texting.send` o `settings.edit` | `{ url }` -- ang inbound (STOP) webhook URL ng simbahan na ipe-paste sa provider |
-| POST | `/inbound/:churchId/:token` | Public | — | Inbound-message webhook ng provider. Ang `token` ay HMAC ng church id. Ang reply na eksaktong stop word (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) ay minamarkahang `optedOut` ang bawat tugmang tao at pinapatay ang kanilang `allowSms`. Nagbabalik ng `{ optedOut: <count> }`; ibang reply ay nagbabalik ng `{ optedOut: 0 }` |
-| GET | `/preview/:groupId` | JWT | — | I-preview ang mga tatanggap ng group text (bilang ng eligible, opted-out, at walang phone) |
-| GET | `/sent` | JWT | — | I-load ang lahat ng naipadalang text message record ng simbahan |
-| GET | `/sent/:id/details` | JWT | — | I-load ang naipadalang text kasama ang delivery log bawat tatanggap |
-| POST | `/providers` | JWT | — | I-save ang mga texting provider (batch). Nag-e-encrypt ng API credential |
-| POST | `/send` | JWT | — | Magpadala ng SMS sa lahat ng eligible na miyembro ng grupo. Body: `{ groupId, message }`. Ang mga merge field (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) ay nireresolba bawat tatanggap |
-| POST | `/sendPerson` | JWT | — | Magpadala ng SMS sa iisang tao. Body: `{ personId, phoneNumber, message }`. Nireresolba ang mga merge field, at ang nireresolbang teksto ang naitatala |
-| DELETE | `/providers/:id` | JWT | — | Burahin ang isang texting provider |
+| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url }` -- ang inbound (STOP) webhook URL ng simbahan na ipe-paste sa provider |
+| POST | `/inbound/:churchId/:token` | Public | — | Inbound-message webhook ng provider. Ang `token` ay HMAC ng church id (`401` kapag hindi ito tugma). Ang reply na eksaktong stop word (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) ay minamarkahang `smsOptedOut` ang bawat taong may mobile number na iyon at pinapatay ang kanilang `allowSms`, at nagbabalik ng `{ optedOut: <count> }`. Ang reply na `START` o `UNSTOP` ay nag-aalis ng `smsOptedOut` para sa mga taong iyon at nagbabalik ng `{ optedIn: <count> }`; hindi nito ibinabalik ang `allowSms`. Anumang ibang reply ay nagbabalik ng `{ optedOut: 0 }` |
+| GET | `/credits` | JWT | — | Katayuan ng texting credit ng simbahan. Walang naka-enable na texting provider: `{ configured: false, supported: false }`. Provider na iba sa MinistryStuff: `{ configured: true, supported: false }`. MinistryStuff: `{ configured: true, supported: true }` kasama ang mga credit field na iniuulat ng serbisyong iyon, o `hasCredits: false, error: "unavailable"` kapag hindi makuha ang balanse. Read-only; walang credit na nagagamit |
+| GET | `/preview/:groupId` | JWT | `texting.send` | I-preview ang mga tatanggap ng group text (bilang ng eligible, opted-out, at walang phone) |
+| POST | `/preview` | JWT | `texting.send` | I-preview ang mga tatanggap ng text para sa mga partikular na tao. Body: `{ personIds }`. Bilang lamang ang ibinabalik: `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. Ang mga taong nagbabahagi ng mobile number ay binibilang nang isang beses sa `eligibleCount`. Walang ipinapadala |
+| GET | `/sent` | JWT | `texting.send` | I-load ang lahat ng naipadalang text message record ng simbahan |
+| GET | `/sent/:id/details` | JWT | `texting.send` | I-load ang naipadalang text kasama ang delivery log bawat tatanggap |
+| POST | `/providers` | JWT | `texting.send` | I-save ang mga texting provider (batch). Nag-e-encrypt ng API credential |
+| POST | `/send` | JWT | `texting.send` | Magpadala ng SMS sa mga eligible na miyembro ng grupo, o sa mga partikular na tao. Body: `{ groupId, message }` o `{ personIds, message }` (ginagamit ang `groupId` kapag pareho ang ipinadala). Ang mga merge field (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) ay nireresolba bawat tatanggap. `400` kapag hindi kumpleto ang body, walang naka-enable na texting provider ang simbahan, walang eligible na tatanggap, o pumalya ang lahat ng pagpapadala dahil sa kakulangan ng credit (`{ error: "insufficient_credits" }`) |
+| POST | `/sendPerson` | JWT | `texting.send` | Magpadala ng SMS sa iisang tao. Body: `{ personId, message, personName? }`. Ang text ay napupunta sa mobile phone sa record ng tao; hindi pinapansin ang `phoneNumber` sa body. Nireresolba ang mga merge field, at ang nireresolbang teksto ang naitatala. Nagbabalik ng `{ recipientCount, successCount, failCount }`, kasama ang `error` (nananatiling `200`) kapag pumalya ang provider sa pagpapadala. `404` kapag hindi nahanap ang tao; `400` kapag kulang ang `personId` o `message`, walang mobile phone ang tao o nag-opt out sa mga text, walang naka-enable na texting provider ang simbahan, o kulang ito sa credit (`{ error: "insufficient_credits" }`) |
+| DELETE | `/providers/:id` | JWT | `texting.send` | Burahin ang isang texting provider |
 
 ### Halimbawa: Pagpapadala ng Group Text {#example-send-group-text}
 
@@ -327,12 +367,14 @@ Pinamamahalaan ang mga magagamit-muling email template at pagpapadala ng templat
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | — | I-load ang lahat ng email template ng simbahan |
 | GET | `/:id` | JWT | — | I-load ang isang email template ayon sa ID |
-| GET | `/sendStatus` | JWT | `groupMembers.edit` o `tasks.admin` | Ang status ng group email ng simbahan: `{ approved, paused, remaining, requested }`. Ginagamit ng dialog na Send Email ng B1Admin at ng aksyong workflow na **Send email** para magbabala kapag hindi makakalabas ang email |
+| GET | `/mergeFields` | JWT | — | Ilista ang mga merge field na magagamit ng template: `[{ key, label }]`, halimbawa `{ key: "{{firstName}}", label: "First Name" }` |
+| GET | `/sendStatus` | JWT | `groupMembers.edit` or `tasks.admin` | Ang status ng group email ng simbahan: `{ approved, paused, remaining, requested }`. Ginagamit ng dialog na Send Email ng B1Admin at ng aksyong workflow na **Send Email** para magbabala kapag hindi makakalabas ang email |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Humiling sa support na aprubahan ang simbahan para sa group email (hanggang isang beses lamang bawat simbahan kada linggo) |
-| GET | `/preview/:groupId` | JWT | — | I-preview ang paghahatid ng email sa isang grupo (bilang ng eligible na tatanggap, mga miyembrong walang email) |
-| POST | `/` | JWT | — | Gumawa o mag-update ng mga email template (batch) |
-| POST | `/send` | JWT | — | Magpadala ng templated na email sa lahat ng miyembro ng grupo. Body: `{ groupId, subject, htmlContent }` |
-| DELETE | `/:id` | JWT | — | Burahin ang isang email template |
+| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | I-preview ang paghahatid ng email sa isang grupo (bilang ng eligible na tatanggap, mga miyembrong walang email) |
+| POST | `/preview` | JWT | `groupMembers.edit` | I-preview ang paghahatid ng email sa mga partikular na tao. Body: `{ personIds }`. Nagbabalik ng `{ totalMembers, eligibleCount, noEmailCount }`. Walang ipinapadala |
+| POST | `/` | JWT | `groupMembers.edit` | Gumawa o mag-update ng mga email template (batch) |
+| POST | `/send` | JWT | `groupMembers.edit` | Magpadala ng templated na email sa mga miyembro ng grupo, o sa mga partikular na tao. Body: `{ subject, htmlContent, groupId }` o `{ subject, htmlContent, personIds }` (ginagamit ang `groupId` kapag pareho ang ipinadala), kasama ang opsyonal na `sendCopy` para padalhan ng kopya ang nagpadala; kasama na sa response ang `copySent` (true o false) kapag hindi bababa sa isang email ang naipadala. `400` kapag kulang ang `subject` o `htmlContent`, walang ipinadalang `groupId` o `personIds`, o walang tatanggap na may email address. `403` na may `code: "emailNotApproved"` kapag hindi pa naaprubahan ang simbahan para sa group email. `429` na may `code: "emailPaused"` kapag naka-pause ang group email para sa simbahan, at `429` kapag lalampas ang pagpapadala sa kasalukuyang limitasyon ng pagpapadala ng simbahan |
+| DELETE | `/:churchId/:id` | JWT | `groupMembers.edit` | Burahin ang isang email template. Kailangan ang segment na `churchId` sa path pero hindi ito ginagamit: ang template ay binubura sa sarili mong simbahan ng tumatawag |
 
 ### Halimbawa: Pagpapadala ng Email sa Grupo {#example-send-email-to-group}
 
@@ -378,15 +420,18 @@ Sinusubaybayan ang status ng paghahatid ng mga naipadalang mensahe (SMS, push no
 
 | Method | Path | Auth | Permission | Paglalarawan |
 |--------|------|------|------------|-------------|
-| GET | `/content/:contentType/:contentId` | JWT | — | I-load ang mga delivery log ayon sa uri at ID ng content |
-| GET | `/person/:personId` | JWT | — | I-load ang mga delivery log ng isang tao. Opsyonal na `?startDate=&endDate=` na filter |
-| GET | `/recent` | JWT | — | I-load ang kamakailang delivery log ng simbahan. Opsyonal na `?limit=` (default 100) |
-| GET | `/:id` | JWT | — | I-load ang delivery log ayon sa ID |
+| GET | `/content/:contentType/:contentId` | JWT | `messaging.admin` | I-load ang mga delivery log ayon sa uri at ID ng content |
+| GET | `/person/:personId` | JWT | Own record or `messaging.admin` | I-load ang mga delivery log ng isang tao. Opsyonal na `?startDate=&endDate=` na filter |
+| GET | `/person/:personId/emailStatus` | JWT | Own record, `people.view`, `people.edit`, or `messaging.admin` | Kung ang pinakabagong email event ng tao ay bounce: `{ bounced: false }`, o `{ bounced: true, address, date }`. Ito ang nagbibigay ng bounce warning sa profile nang hindi inilalantad ang buong delivery log |
+| GET | `/person/:personId/failures` | JWT | `people.edit` | Ang 25 pinakabagong nabigong paghahatid ng tao, pinakabago muna: `[{ attemptTime, deliveryMethod, deliveryAddress, errorMessage }]`. Hindi kailanman ibinabalik ang nilalaman ng mensahe |
+| GET | `/recent` | JWT | `messaging.admin` | I-load ang kamakailang delivery log ng simbahan. Opsyonal na `?limit=` (default 100, maximum 500) |
+| GET | `/:id` | JWT | Own record or `messaging.admin` | I-load ang delivery log ayon sa ID |
 
 ## Mga Kaugnay na Pahina {#related-pages}
 
 - [Real-time Architecture](../../realtime.md) -- Protocol ng WebSocket, room subscription, at unified delivery framework
 - [Web Push Notifications](../../web-push.md) -- Pag-enroll at paghahatid ng browser push
+- [Notifications & Reminders Architecture](../../architecture/notifications.md) -- Ang delivery funnel, ang reminder engine, at mga kagustuhan sa notification
 - [Membership Endpoints](./membership.md) -- Mga tao, grupo, role, at core identity
 - [Attendance Endpoints](./attendance.md) -- Pagsubaybay sa serbisyo at pagbisita
 - [Authentication & Permissions](./authentication.md) -- Login flow, JWT, OAuth, modelo ng permission

@@ -1,13 +1,13 @@
 ---
 title: "Custom Fields"
-description: "Define custom fields in B1 Admin to track extra person details, like background-check expiration dates or shirt sizes, then search and filter on them."
+description: "Track extra person details in B1 Admin, like background-check expiration dates or shirt sizes, with custom fields defined in a customization pack, then search and filter on them."
 ---
 
 # Custom Fields
 
 <div class="article-intro">
 
-**Custom Fields** let you track your own information on every person record — things B1 doesn't have a built-in field for, like a background-check expiration date, a T-shirt size, or a baptism class status. You define a field once in Settings, then fill in a value on each person's profile and search or build lists on it. This replaces the older workaround of creating a People form just to store a single piece of custom data.
+**Custom Fields** let you track your own information on every person record — things B1 doesn't have a built-in field for, like a background-check expiration date, a T-shirt size, or a baptism class status. You define person fields in a [customization pack](./customizations.md), fill in a value on each person's profile, and search or build lists on them. This replaces the older workaround of creating a People form just to store a single piece of custom data.
 
 </div>
 
@@ -15,21 +15,25 @@ description: "Define custom fields in B1 Admin to track extra person details, li
 
 <YouTube id="yUfDEbp2HQ4" title="Custom Fields, Bulk Editing, and Exporting in B1" next="Creating Groups and Adding Members in B1" nextUrl="/docs/b1-admin/groups/creating-groups" />
 
+:::info Custom Fields moved into Customizations
+B1 Admin no longer has a separate **Custom Fields** section in Settings, so the video shows an older screen. Person fields are now defined in the **Customizations** section, the same way as fields on groups, funds, donations and other records. Fields your church created on the old screen were moved over for you, with their values, into a pack named **Custom Person Fields**. Old links to **/settings/custom-fields** open the Customizations section.
+:::
+
 <div class="prereqs">
 <h4>Before You Begin</h4>
 
-- You need the **Edit Church Settings** permission to open the Settings page (and to save the Titles list), plus **People** edit permission to define fields and fill in values. Anyone with People view permission can see the values. See [Roles & Permissions](./roles-permissions.md).
+- You need the **Edit Church Settings** permission to open the Settings page, publish customization packs, and save the Titles list. Filling in values on a person takes **People** edit permission, and anyone with People view permission can see the values. See [Roles & Permissions](./roles-permissions.md).
 - Decide what you want to track and which type fits best (text, a number, a date, a yes/no answer, or a pick-list) before you start.
 
 </div>
 
-## Opening Custom Fields
+## Opening Customizations
 
-In B1 Admin, open the [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (the search bar at the top-left), choose **Settings > Settings**, and click **Custom Fields** in the left-hand list to scroll to the **Custom Fields** section. You can also go straight there at **/settings/custom-fields**. You'll see a list of every field you've defined, showing its **Name** and **Field Type**. If you haven't created any yet, the panel reads *"No custom fields have been added yet."*
+In B1 Admin, open the [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (the search bar at the top-left), choose **Settings > Settings**, and click **Customizations** in the left-hand list to scroll to that section. It lists your church's customization packs, with each pack's version, an **Enabled** switch, and buttons to edit, view history, download, or delete it. Below the list are the **Titles** card and the **Safe Mode** switch.
 
 ## Titles
 
-The **Titles** card at the top of the Custom Fields section lists the titles offered in the **Title** box when someone adds or edits a person, in B1 Admin and in the B1 app (the profile editor and the guest registration form). The list starts as Mr, Mrs, Miss, Ms, Dr, Prof, Rev and Pastor.
+The **Titles** card in the Customizations section lists the titles offered in the **Title** box when someone adds or edits a person, in B1 Admin and in the B1 app (the profile editor and the guest registration form). The list starts as Mr, Mrs, Miss, Ms, Dr, Prof, Rev and Pastor.
 
 1. Type a title in **New title** (up to 10 characters), such as *Deacon* or *Elder*, and click **Add Title**.
 2. To take a title off the list, click the **×** on its chip.
@@ -39,50 +43,50 @@ The **Titles** card at the top of the Custom Fields section lists the titles off
 The Title box still accepts typing, so staff and members can enter a title that is not listed. Removing a title from the list does not change people who already have it.
 :::
 
-## Adding a Field
+## Adding or Changing a Field
 
-1. Click **Add Field**.
-2. In the editor that opens on the right, enter a **Name** — this is the label staff will see on person profiles and in search (for example, *Background check expires*).
-3. Choose a **Field Type**:
-   - **Textbox** — free-form short text.
-   - **Whole Number** — numbers without decimals (for example, a count).
-   - **Decimal** — numbers that can include decimals.
-   - **Date** — a calendar date.
-   - **Yes/No** — a simple yes-or-no answer.
-   - **Multiple Choice** — a pick-list. When you choose this type, a **choices editor** appears so you can add each option people can select from.
-4. Click **Save**.
+Person fields live in a pack's JSON under `objects.person.fields`. Each field has a permanent `key`, a `label` (the name staff see) and a `type`:
 
-The field is now available on every person's profile.
+| Type | What it holds | Old Custom Fields type |
+|---|---|---|
+| `text` | Free-form short text | Textbox |
+| `number` | A whole number | Whole Number |
+| `decimal` | A number that can include decimals | Decimal |
+| `date` | A calendar date | Date |
+| `boolean` | A yes-or-no answer | Yes/No |
+| `select` | A pick-list (give its options in `choices`) | Multiple Choice |
 
-:::info
-The field types are the same set used for [form questions](../forms/creating-forms.md), so values behave consistently across B1.
+Declaring a field only creates it. The pack also has to place the field where it is shown (for example the details beside the person's contact information) and where it is edited (the person's **Edit** form). [Customizations](./customizations.md) explains how, with complete examples you can copy.
+
+To add a field to the ones moved over from the old screen:
+
+1. In the Customizations section, click the **Edit JSON** (pencil) button on the **Custom Person Fields** pack. If your church never had custom fields, click **Add Pack** instead and start from a starter pack or one of the examples.
+2. Add the field to `objects.person.fields`, then add it to the `identity.details` slot of `person.overview` and the `custom.sections` slot of `person.edit`, the same way the existing fields are listed there.
+3. Fix any errors the editor shows (each names the exact place in the JSON), then click **Publish**. A message confirms the new version.
+
+To rename a field, change its `label`, not its `key`: values are stored by key, so a new key starts empty.
+
+:::tip
+You don't have to write the JSON yourself. **Download .json** on the pack, give the file and the [Customizations](./customizations.md) page to an AI assistant, and describe the field you want. Paste its reply into the editor, which checks it before anything is published.
 :::
 
-## Editing a Field
+## Removing a Field
 
-Click any field row in the list to reopen it in the editor. Change the name, type, or choices and click **Save**.
-
-:::warning
-Changing the **Field Type** of a field that already has values (for example, from Textbox to Date) can leave previously entered values in a format that no longer matches the new type. Change types with care once staff have started filling the field in.
-:::
-
-## Deleting a Field
-
-Open a field for editing and click **Delete**. You'll be asked to confirm: *"Are you sure you wish to delete this custom field? Its stored values will also be removed."* Deleting a field permanently removes it **and every value stored for it** on all people — this cannot be undone.
+Delete the field from the pack (along with the places it is shown) and publish. The field is archived: it disappears from profiles, forms and search, but its stored values are kept. Deleting a whole pack works the same way: fields only that pack defined are archived, and their values are kept. Each pack keeps its version history, so **History / Rollback** brings back an earlier version.
 
 ## Filling In Values on a Person
 
-Once at least one custom field exists, its values live right alongside the built-in details on each person's record — you view them with the person's contact details on the left of their profile and edit them on the same form you use for the rest of the person's information. Nothing extra appears until you've defined your first field.
+Each field shows wherever its pack places it. The fields moved over from the old Custom Fields screen sit with the built-in details on each person's record.
 
 1. Open a person's record in **People**.
 2. Click the **Edit** button on the left of the profile, below the person's contact details.
-3. Scroll to the **Custom Fields** area at the bottom of the edit form and fill in a value for each field. Each field shows the input that matches its type — a date picker for Date fields, a yes/no dropdown for Yes/No fields, a pick-list for Multiple Choice, and so on.
+3. Scroll to the bottom of the edit form and fill in a value for each field. Each field shows the input that matches its type — a date picker for date fields, a yes/no choice for yes/no fields, a pick-list for pick-list fields, and so on.
 4. Click **Save**. Your custom-field values are saved together with the rest of the person's details.
 
-Back on the profile, any field that has a value now shows below the person's contact details as *Field name: value* (Yes/No answers read as *Yes* or *No*, and Multiple Choice shows the option's label). Fields left blank are simply hidden. To remove a value, edit the person, clear the field, and save — an empty value is deleted from the record rather than stored as blank.
+Back on the profile, any field that has a value shows below the person's contact details. Fields left blank are hidden.
 
 :::tip
-The classic use case is volunteer safety: create a **Date** field called *Background check expires*, record each volunteer's date, then build a [Saved List](../people/lists.md) that flags anyone whose date has passed.
+The classic use case is volunteer safety: create a **date** field called *Background check expires*, record each volunteer's date, then build a [Saved List](../people/lists.md) that flags anyone whose date has passed.
 :::
 
 ## Searching and Building Lists on Custom Fields
@@ -122,5 +126,6 @@ When you [merge two person records](../people/adding-people.md), custom-field va
 
 - [Searching People](../people/searching-people.md) — advanced search, including the Custom Fields category, and showing custom fields as columns
 - [Saved Lists](../people/lists.md) — save a custom-field search and re-run it live
+- [Customizations](./customizations.md) — write the pack that defines and places your fields
 - [Roles & Permissions](./roles-permissions.md) — who can define fields and edit values
 - [Creating Forms](../forms/creating-forms.md) — for multi-question data collection where a full form fits better than single fields

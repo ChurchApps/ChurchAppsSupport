@@ -67,10 +67,28 @@ Sidepanelet lister, fra topp til bunn:
 - **Dagens plan** -- Vises når TV-en er koblet til en plan. Se [Planmodus](../plan-mode/index.md)
 - **Kunngjøringer** -- Vises når du har valgt en kunngjøringsmappe. Se [Kunngjøringer](../content-providers/announcements.md)
 - **Bla** -- Hver tilkoblet innholdsleverandør du kan bla i. Se [Bla gjennom og last ned innhold](../content-providers/browsing-content.md)
-- **Innstillinger** -- Nederst i sidepanelet. Åpner **Koble til en kalender** (koble denne TV-en til en kalender eller plan — se [Velge en paringsmodus](./pairing-modes.md)), **Nedlastinger** (spill av eller slett innhold lagret på denne enheten), og **Leverandører** (koble til innholdsleverandører og velg kunngjøringsmappen)
+- **Innstillinger** -- Nederst i sidepanelet. Se [Innstillingsskjermen](#the-settings-screen) nedenfor
+
+Bare elementene som gjelder for denne TV-en vises. En TV uten plan, uten kunngjøringsmappe og uten tilkoblede leverandører viser bare logoen og **Innstillinger**. En leverandør der bryteren **Browse Library** er slått av i [leverandørinnstillingene](../content-providers/connecting-providers.md#provider-settings), utelates fra listen **Bla**.
+
+## Innstillingsskjermen {#the-settings-screen}
+
+Velg **Innstillinger** nederst i sidepanelet for å åpne den. Den har tre rader:
+
+- **Koble til en kalender** -- *Spill det som er planlagt for denne skjermen på freeplay.church, uten at noen trykker Start.* Til høyre på raden står **Not paired** til TV-en er koblet til en kalender, og deretter navnet på skjermgruppen den følger. Velg den for å vise en paringskode, eller, når den er koblet, for å gå tilbake til planen, koble fra eller koble til en annen kalender. Se [Velge en paringsmodus](./pairing-modes.md)
+- **Nedlastinger** -- *Spill eller slett innhold lagret på denne enheten.* Se [Nedlastinger og lagring](./downloads-and-storage.md)
+- **Leverandører** -- *Koble til innholdsleverandører og velg kunngjøringsmappen.* Åpner skjermen **Content Providers**. Se [Koble til leverandører](../content-providers/connecting-providers.md)
+
+Trykk **Tilbake** på innstillingsskjermen for å åpne sidepanelet.
+
+:::info
+Skjermen **Content Providers** viser FreePlay-versjonen øverst til høyre, for eksempel **v1.5.1**. Ha den for hånden når du kontakter støtte. Se [Feilsøking i FreePlay](./troubleshooting.md#finding-your-freeplay-version).
+:::
 
 ## Hva er neste
 
 - **[Velge en paringsmodus](./pairing-modes.md)** - Lær om de ulike måtene å koble TV-en til
+- **[Nedlastinger og lagring](./downloads-and-storage.md)** - Administrer hva som er lagret på TV-en, og hvordan FreePlay frigjør plass
+- **[Feilsøking i FreePlay](./troubleshooting.md)** - Hva meldingene på TV-en betyr, og hvordan du retter dem
 - **[Planlagt modus](../scheduled-mode/index.md)** - Sett TV-ene dine på en kalender med FreePlay Admin
 - **[Innholdsleverandører](../content-providers/index.md)** - Koble til Lessons.church, Bible Project og mer

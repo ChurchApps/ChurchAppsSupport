@@ -67,10 +67,28 @@ FreePlay TV रिमोट के लिए बना है। पूरे �
 - **Today's Plan** -- जब TV किसी योजना से पेयर हो तब दिखता है। [Plan Mode](../plan-mode/index.md) देखें
 - **Announcements** -- एक announcements फ़ोल्डर चुनने के बाद दिखता है। [Announcements](../content-providers/announcements.md) देखें
 - **Browse** -- जुड़ा हर कंटेंट प्रदाता जिसे आप ब्राउज़ कर सकते हैं। [कंटेंट ब्राउज़ और डाउनलोड करना](../content-providers/browsing-content.md) देखें
-- **Settings** -- साइडबार के नीचे। **Pair to a calendar** खोलता है (इस TV को किसी कैलेंडर या योजना से पेयर करें -- देखें [पेयरिंग मोड चुनना](./pairing-modes.md)), **Downloads** (इस डिवाइस पर सहेजी गई सामग्री चलाएँ या हटाएँ), और **Providers** (कंटेंट प्रदाता जोड़ें और announcements फ़ोल्डर चुनें)
+- **Settings** -- साइडबार के नीचे। इसके लिए [Settings स्क्रीन](#the-settings-screen) देखें
+
+साइडबार में केवल वे आइटम दिखते हैं जो इस TV पर लागू होते हैं। जिस TV पर कोई योजना, announcements फ़ोल्डर, या जुड़ा प्रदाता नहीं है, वहाँ केवल लोगो और **Settings** दिखता है। जिस प्रदाता का **Browse Library** स्विच उसकी [Provider Settings](../content-providers/connecting-providers.md#provider-settings) में बंद है, वह **Browse** सूची से छूट जाता है।
+
+## Settings स्क्रीन {#the-settings-screen}
+
+साइडबार के नीचे **Settings** चुनकर उसे खोलें। इसमें तीन पंक्तियाँ हैं:
+
+- **Pair to a calendar** -- *इस स्क्रीन के लिए निर्धारित सामग्री freeplay.church पर बिना किसी के Start दबाए चलाएँ।* पंक्ति के दाईं ओर **Not paired** तब तक दिखता है जब तक TV किसी कैलेंडर से पेयर नहीं है, उसके बाद उस screen group का नाम दिखता है जिसे वह फ़ॉलो करता है। पेयरिंग कोड दिखाने के लिए चुनें, या पेयर होने पर, शेड्यूल पर वापस जाने, अनपेयर करने, या किसी दूसरे कैलेंडर से पेयर करने के लिए चुनें। देखें [पेयरिंग मोड चुनना](./pairing-modes.md)
+- **Downloads** -- *इस डिवाइस पर सहेजी गई सामग्री चलाएँ या हटाएँ।* देखें [डाउनलोड और स्टोरेज](./downloads-and-storage.md)
+- **Providers** -- *कंटेंट प्रदाता जोड़ें और announcements फ़ोल्डर चुनें।* **Content Providers** स्क्रीन खोलता है। देखें [प्रदाताओं से कनेक्ट करना](../content-providers/connecting-providers.md)
+
+साइडबार खोलने के लिए Settings स्क्रीन पर **Back** दबाएँ।
+
+:::info
+**Content Providers** स्क्रीन के शीर्ष-दाएँ कोने में FreePlay का संस्करण दिखता है, जैसे **v1.5.1**। सहायता से संपर्क करते समय इसे हाथ में रखें। देखें [FreePlay का समस्या निवारण](./troubleshooting.md#finding-your-freeplay-version)।
+:::
 
 ## आगे क्या है
 
 - **[पेयरिंग मोड चुनना](./pairing-modes.md)** - अपने TV को जोड़ने के विभिन्न तरीकों के बारे में जानें
+- **[डाउनलोड और स्टोरेज](./downloads-and-storage.md)** - TV पर क्या सहेजा है उसे प्रबंधित करें, और FreePlay जगह कैसे खाली करता है
+- **[FreePlay का समस्या निवारण](./troubleshooting.md)** - TV पर दिखने वाले संदेशों का अर्थ और उन्हें ठीक करने के तरीके
 - **[Scheduled Mode](../scheduled-mode/index.md)** - FreePlay Admin के साथ अपने TVs को कैलेंडर पर रखें
 - **[Content Providers](../content-providers/index.md)** - Lessons.church, Bible Project, और अधिक से जुड़ें

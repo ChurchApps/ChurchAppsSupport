@@ -67,6 +67,8 @@ description: "了解如何在 B1 Admin 中设置新教会：创建账户、配�
 1. **自定义 CSV / Excel**——从你现有的系统或电子表格中导出，上传文件，并将列与 B1 字段进行映射
 2. **从其他系统迁移**——上传来自 **Breeze**、**Planning Center**、**Tithe.ly** 或 **CCB / Pushpay** 的导出文件
 
+导入完成后，请打开**人员**，点击 **Possible duplicates**（可能的重复项），找出曾被重复导入的人员并将其合并。参见[可能的重复项](../people/searching-people.md#possible-duplicates)。
+
 :::tip
 从 Breeze 迁移？请导出你的 **People**（人员）、**Tags**（标签）和 **Contributions**（奉献）文件，将它们打包成一个 zip 文件，然后将该 zip 文件作为 **Breeze Import Zip**（Breeze 导入压缩包）上传——你的人员、小组和奉献记录将一次性全部导入。
 :::

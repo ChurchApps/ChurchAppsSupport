@@ -28,6 +28,7 @@ Segui la guida [Fondi](../donations/funds.md) per configurare le categorie di do
 1. Nel [menu Jump](../introduction.md#getting-around-with-the-jump-menu), scegliere **Donazioni > Fondi** e fare clic su **Aggiungi fondo**
 2. Crea i fondi più comuni (ad esempio "Fondo generale", "Fondo edificio", "Missioni")
 3. Seleziona **Fiscalmente deducibile** sui fondi le cui offerte devono comparire nelle ricevute di fine anno, e lascia selezionato **Visibile ai donatori** sui fondi che i donatori devono poter scegliere online
+4. Facoltativamente aggiungi una **Descrizione** a ogni fondo. I donatori la vedono sotto il fondo nel modulo di donazione
 
 :::tip
 Puoi aggiungere altri fondi in qualsiasi momento. Inizia dalle categorie di donazione più comuni.
@@ -58,7 +59,8 @@ Segui le guide [Configurazione delle donazioni online](../donations/online-givin
 1. Aggiungere una scheda **Donazione** al tuo sito B1.church (oppure un elemento **Donazione** a una pagina nel costruttore del sito)
 2. Il tuo URL per le donazioni sarà: `https://yoursubdomain.b1.church/donate`
 3. I membri possono donare senza effettuare l'accesso (pagina pubblica) oppure accedere per usare i metodi di pagamento salvati e vedere lo storico delle donazioni
-4. Per indirizzare i donatori direttamente a un fondo, fai clic su **Link per donare** accanto a quel fondo in **Donazioni > Fondi** per copiare un link (oppure scaricare un codice QR) con fondo e importo già preimpostati
+4. Per indirizzare i donatori direttamente a un fondo, fai clic su **Link per donare** accanto a quel fondo in **Donazioni > Fondi** per copiare un link (oppure scaricare un codice QR) con fondo e importo già preimpostati. Per un link alla pagina delle donazioni vera e propria, fai clic su **Link alla pagina delle donazioni** in cima alla pagina Fondi
+5. Seleziona **Inizia come offerta ricorrente** in una delle due finestre per fare in modo che il modulo si apra su **Ricorrente**, ad esempio per un appello "dona ogni mese" (vedi [Link che iniziano con un'offerta ricorrente](../donations/online-giving-setup.md#links-that-start-on-a-recurring-gift))
 
 ## Passo 4: fai una donazione di prova {#step-4-make-a-test-donation}
 
@@ -102,6 +104,8 @@ La tua chiesa ora accetta donazioni online. I membri possono donare tramite il t
 ## Articoli correlati {#related-articles}
 
 - [Fondi](../donations/funds.md) -- crea e gestisci le categorie di donazione
+- [Impostazioni delle donazioni](../donations/giving-settings.md) -- ogni fornitore, commissione e campo delle ricevute, incluso l'interruttore **Commissione di transazione** che richiede ai donatori di coprire le commissioni
+- [Offerte ricorrenti non riuscite](../donations/failed-gifts.md) -- cosa succede quando una carta ricorrente viene rifiutata
 - [Lotti](../donations/batches.md) -- organizza le donazioni in gruppi
 - [Registrare le donazioni](../donations/recording-donations.md) -- inserisci manualmente le donazioni in contanti e con assegno
 - [Importazione Stripe](../donations/stripe-import.md) -- importa le transazioni online in B1 Admin

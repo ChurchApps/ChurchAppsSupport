@@ -28,6 +28,7 @@ description: "B1 Admin में दान फ़ंड बनाकर, Stripe 
 1. [Jump menu](../introduction.md#getting-around-with-the-jump-menu) में **Donations > Funds** चुनें और **Add Fund** पर क्लिक करें
 2. अपने सबसे सामान्य फ़ंड बनाएं (जैसे, "General Fund", "Building Fund", "Missions")
 3. उन फ़ंड पर **Tax Deductible** चेक करें जिनके उपहार वर्ष-अंत giving विवरण में होने चाहिए, और उन फ़ंड पर **Visible to Donors** चेक रहने दें जिन्हें दाता ऑनलाइन चुन सकें
+4. वैकल्पिक रूप से हर फ़ंड में **Description** जोड़ें। दाता इसे giving फ़ॉर्म पर फ़ंड के नीचे देखते हैं
 
 :::tip
 आप किसी भी समय और फ़ंड जोड़ सकते हैं। अपनी सबसे सामान्य giving श्रेणियों से शुरू करें।
@@ -58,7 +59,8 @@ Stripe आपकी Secret Key केवल एक बार दिखाता 
 1. अपनी B1.church साइट में एक **Donation** टैब जोड़ें (या वेबसाइट बिल्डर में किसी पेज पर एक **Donation** element)
 2. आपका giving URL होगा: `https://yoursubdomain.b1.church/donate`
 3. सदस्य बिना लॉग इन किए दे सकते हैं (सार्वजनिक पेज), या सहेजे गए भुगतान तरीकों और दान इतिहास के लिए लॉग इन कर सकते हैं
-4. दाताओं को सीधे एक फ़ंड पर भेजने के लिए, **Donations > Funds** के अंतर्गत उस फ़ंड पर **Giving Link** पर क्लिक करें ताकि फ़ंड और राशि पहले से चुने हुए लिंक को कॉपी किया जा सके (या QR कोड डाउनलोड किया जा सके)
+4. दाताओं को सीधे एक फ़ंड पर भेजने के लिए, **Donations > Funds** के अंतर्गत उस फ़ंड पर **Giving Link** पर क्लिक करें ताकि फ़ंड और राशि पहले से चुने हुए लिंक को कॉपी किया जा सके (या QR कोड डाउनलोड किया जा सके)। giving पेज के अपने लिंक के लिए, Funds पेज के शीर्ष पर **Giving Page Link** पर क्लिक करें
+5. किसी भी डायलॉग में **Start as a recurring gift** चेक करें ताकि फ़ॉर्म **Recurring** पर खुले, उदाहरण के लिए "हर महीने दें" अपील के लिए (देखें [Links That Start on a Recurring Gift](../donations/online-giving-setup.md#links-that-start-on-a-recurring-gift))
 
 ## चरण 4: एक परीक्षण दान करें {#step-4-make-a-test-donation}
 
@@ -102,6 +104,8 @@ Stripe आपकी Secret Key केवल एक बार दिखाता 
 ## संबंधित लेख {#related-articles}
 
 - [Funds](../donations/funds.md) — दान श्रेणियां बनाएं और प्रबंधित करें
+- [Giving Settings Reference](../donations/giving-settings.md) — हर प्रदाता, शुल्क, और विवरण फ़ील्ड, जिसमें **Transaction Fee** स्विच भी है जिसके लिए दाताओं को शुल्क वहन करना आवश्यक होता है
+- [Failed Recurring Gifts](../donations/failed-gifts.md) — आवर्ती कार्ड अस्वीकृत होने पर क्या होता है
 - [Batches](../donations/batches.md) — दानों को समूहों में व्यवस्थित करें
 - [Recording Donations](../donations/recording-donations.md) — नकद और चेक दान मैन्युअल रूप से दर्ज करें
 - [Stripe Import](../donations/stripe-import.md) — ऑनलाइन लेनदेन B1 Admin में लाएं

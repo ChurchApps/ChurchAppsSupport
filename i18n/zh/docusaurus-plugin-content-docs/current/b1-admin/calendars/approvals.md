@@ -25,7 +25,7 @@ description: "在 B1 Admin 中审阅待处理的房间和资源预订申请，�
 
 ## 预订申请 {#booking-requests}
 
-当有人预订设有**审批小组**的房间或资源，而其本人又不属于该小组时，该申请会出现在 **Room & Resource Requests** 部分。（审批小组成员的预订将自动获得批准。）审批小组成员还会收到一封电子邮件，列出新的待处理申请，并附有通往本页面的链接。每一行显示以下内容：
+当有人预订设有**审批小组**的房间或资源，而其本人又不属于该小组时，该申请会出现在 **Room & Resource Requests** 部分。（审批小组成员的预订将自动获得批准。）审批小组成员还会收到一封汇总电子邮件，列出其小组的新待处理申请，并附有通往本页面的链接；汇总大约每半小时发送一次，因此一封邮件可能涵盖多项申请。每一行显示以下内容：
 
 - 活动名称和日期/时间
 - 所申请的房间或资源（对于多单位资源，还会显示数量）
@@ -38,21 +38,42 @@ description: "在 B1 Admin 中审阅待处理的房间和资源预订申请，�
 
 ### 批准或拒绝 {#approving-or-rejecting}
 
-将鼠标悬停在某个预订申请上，然后点击 **Approve** 或 **Reject**（拒绝时会先要求你确认）。申请人会收到该决定的通知。已批准的预订会锁定该房间或资源在该活动时段的使用；被拒绝的预订则会释放该时段供他人使用。
+将鼠标悬停在某个预订申请上，然后点击 **Approve** 或 **Reject**。申请人会收到该决定的通知（参见[附理由拒绝](#rejecting-with-a-reason)），并会出现 "Booking approved." 或 "Booking rejected." 消息进行确认。已批准的预订会锁定该房间或资源在该活动时段的使用；被拒绝的预订则会释放该时段供他人使用。
 
 当你点击 **Approve** 时，会打开 **Approve booking** 对话框，以便你在同一步骤中同时发布该活动：
 
 1. 勾选 **Publish to public calendar**，即可将该活动发布到其小组的公开日历上。若不勾选，则仅批准预订，不更改活动的可见性。
-2. 勾选 **Publish to public calendar** 后，你可以选择从 **Also add to calendar** 中选择一个精选日历，同时将该活动添加到你的[精选日历](./curated-calendar.md)之一。保持为 **None** 则跳过此步骤。（仅当你拥有 **content.edit** 权限时才会显示此选项。）
+2. 勾选 **Publish to public calendar** 后，你可以选择从 **Also add to calendar** 中选择一个精选日历，同时将该活动添加到你的[精选日历](./curated-calendar.md)之一。保持为 **None** 则跳过此步骤。（仅当你拥有 **Edit Content** 权限时才会显示此框；仅有 **Resolve Calendar Conflicts & Approvals** 权限可以发布，但无法添加到精选日历。）
 3. 点击 **Approve**。
+
+## 附理由拒绝 {#rejecting-with-a-reason}
+
+在预订或活动申请上点击 **Reject**，会打开 **Reject Request** 对话框，询问"您确定要拒绝此申请吗？"，并提供 **Reason (optional)** 框（最多 500 个字符）。
+
+1. 如果希望申请人知道原因，请输入理由，例如"该周礼堂正在重新铺设地板；请改用礼拜堂。"如留空，则只发送决定。
+2. 点击 **Reject**。
+
+申请人会在 B1 应用中收到通知。若无理由，通知内容例如 *Your request for Fellowship Hall for "Youth Lock-In" was rejected.*；若有理由，则在决定之后以冒号加上你输入的文字。批准也会发送同样的通知，内容为 *approved*。通知会链接到该成员的 **My Requests** 页面。
 
 ## 待处理活动 {#pending-events}
 
-成员提交的活动申请（例如来自 B1 应用中的 **My Requests**）会出现在 **Event Requests** 部分，并显示日期、**Description** 和 **Requested by**。点击 **Approve** 可将活动发布到日历上，或点击 **Reject** 通知提交人需要进行修改。在做决定之前，可点击 **Edit** 修正申请的详细信息，或点击 **Delete** 将其删除。
+成员提交的活动申请（例如来自 B1 应用中的 **Request an Event**）会出现在 **Event Requests** 部分，并显示日期、**Description** 和 **Requested by**。点击 **Approve** 可发布活动：其 **Visibility** 会设为 **Public**，以便出现在其小组的日历上。点击 **Reject** 可拒绝该申请：活动会保留但设为 **Private**，并通知成员，若你填写了理由，也会一并告知（参见[附理由拒绝](#rejecting-with-a-reason)）。在做决定之前，可点击 **Edit** 修正申请的详细信息，或点击 **Delete** 将其彻底删除（需确认）。
+
+由于成员申请不属于某个小组，编辑器的 **Group** 中会显示 **(no group)**。你可以不选择小组直接保存更改，也可以在活动属于某个事工时选择一个小组。对于不在教会建筑内举行的活动，成员还可以填写可选的 **Location**，它会显示在编辑器的 **Location** 字段中。
 
 :::tip
 在[房间与资源](./rooms-resources.md)中为某个房间设置审批小组，即可要求该房间的预订需经审批。之后，有权限的小组在创建活动时即可申请使用该房间，这些申请会进入本页面。
 :::
+
+## 编写你自己的申请说明 {#request-instructions}
+
+B1 应用中 **Request an Event** 页面顶部默认显示"Staff will approve each room and item."。你可以用自己的预订指南、提前通知期限或条款替换该行。
+
+1. 在[跳转菜单](../introduction.md#getting-around-with-the-jump-menu)中，展开 **Mobile**，点击 **Member portal**（即 **Portal settings** 页面）。你需要 **Edit Church Settings** 权限。
+2. 在 **Event request page** 下，于 **Event request instructions** 中输入文字（最多 1,000 个字符）。换行会被保留。
+3. 点击页面底部的 **Save**。
+
+成员下次打开该页面时，会在页面顶部看到你的文字。清空文本框并保存即可恢复默认文字。成员所见内容请参阅[申请活动与房间](../../b1-church/events/requesting-events.md)。
 
 ## 更改申请所属人员 {#changing-who-a-request-is-for}
 
@@ -73,3 +94,4 @@ description: "在 B1 Admin 中审阅待处理的房间和资源预订申请，�
 
 - [房间、资源与排期](./rooms-resources.md)——配置可预订的房间和资源
 - [创建日历](./creating-calendars.md)——管理日历和活动
+- [申请活动与房间](../../b1-church/events/requesting-events.md)——成员如何提交申请

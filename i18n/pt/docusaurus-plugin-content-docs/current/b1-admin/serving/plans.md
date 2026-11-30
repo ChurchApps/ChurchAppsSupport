@@ -18,7 +18,7 @@ Os planos de culto organizam quem serve e quando. Cada plano está vinculado a u
 <div class="prereqs">
 <h4>Antes de começar</h4>
 
-- Configure seus ministérios e equipes na área Servindo
+- Configure seus [ministérios, equipes e tipos de plano](./ministries-and-teams.md) na área Servindo
 - Certifique-se de que os voluntários foram adicionados ao seu [diretório de pessoas](../people/adding-people.md) e atribuídos às equipes
 
 </div>
@@ -31,6 +31,8 @@ Os planos de culto organizam quem serve e quando. Cada plano está vinculado a u
 4. Clique em um plano específico para abri-lo.
 
 Cada página de plano mostra links de volta ao seu tipo de plano e a **Planos**, para que você possa voltar sem usar o botão de voltar do navegador.
+
+Para ir ao plano anterior ou seguinte, use as setas dos dois lados da data do culto no topo da página. Elas percorrem os planos do mesmo tipo em ordem de data do culto e mantêm você na mesma página: se você estiver na ordem do culto ou na página da equipe de serviço, a seta abre essa mesma página no plano vizinho. Passe o cursor sobre uma seta para ver para qual plano ela leva.
 
 :::info
 Não é necessário ter acesso completo de administrador para gerenciar planos. Qualquer pessoa que seja membro de um ministério pode acessar Servindo e criar, editar e agendar planos para o próprio ministério, sem precisar da permissão de Editar planos. Editores com a função de Editar planos podem gerenciar planos de todos os ministérios.
@@ -80,8 +82,8 @@ Clique no nome de um horário para editá-lo ou excluí-lo.
 1. Abra um plano e clique em **Gerenciar equipe de serviço**.
 2. Clique em **Adicionar posição**. Na caixa de diálogo **Adicionar uma posição**, escolha ou digite um **Nome da categoria** (por exemplo, Louvor ou Recepção), informe o **Nome** da posição e a **Quantidade de voluntários**, e escolha um **Grupo de voluntários**. Para que qualquer pessoa da sua igreja possa preencher a posição (e não apenas os membros de uma equipe), deixe o **Grupo de voluntários** em **Nenhum**. Marque **Permitir inscrição própria** para que os voluntários possam se inscrever nas vagas abertas, e adicione uma **Descrição** opcional, que os voluntários veem ao navegar pelas oportunidades de inscrição. Clique em **Salvar**.
 3. Clique no link **Pessoas necessárias** ao lado da posição (por exemplo, "2 pessoas necessárias").
-4. Na caixa de diálogo **Atribuir posição**, clique no nome de um membro da equipe para atribuí-lo. Se o Grupo de voluntários da posição estiver em **Nenhum**, pesquise qualquer pessoa da sua igreja e clique no ícone de adicionar pessoa ao lado dela. Clique em **Concluído** quando terminar.
-5. Os voluntários atribuídos aparecem ao lado da posição. Um ponto verde na foto significa que aceitaram, e um ponto vermelho significa que recusaram.
+4. Na caixa de diálogo **Atribuir posição**, clique no nome de um membro da equipe para atribuí-lo. Em uma equipe grande, digite na caixa **Pesquisar equipe** para filtrar a lista por nome; a lista rola dentro da caixa de diálogo, então **Concluído** continua visível. Se o Grupo de voluntários da posição estiver em **Nenhum**, pesquise qualquer pessoa da sua igreja e clique no ícone de adicionar pessoa ao lado dela. Clique em **Concluído** quando terminar.
+5. Os voluntários atribuídos aparecem ao lado da posição. Um ponto verde na foto significa que aceitaram, e um ponto vermelho significa que recusaram. Um voluntário que bloqueou a data do plano mostra um selo vermelho **Indisponível** (veja [Datas de bloqueio](#block-out-dates)). Quando um voluntário aceita ou recusa, os líderes do ministério do plano recebem uma notificação. Se o voluntário deu um motivo para a recusa, ele aparece no fim dessa notificação (por exemplo, "...Motivo: Viajando").
 6. Notifique os voluntários pelo painel **Validação** (veja [Notificando voluntários](./plan-validation.md#notifying-volunteers)). Se o plano usar um [fluxo de confirmação](#plan-settings), notificar também inicia um card de fluxo de trabalho que acompanha cada solicitação até que o voluntário responda.
 
 Para alterar ou remover uma atribuição, clique no nome do voluntário e clique em **Excluir** na caixa de diálogo **Editar atribuição**. Para alterar uma posição, clique no nome dela; o botão **Excluir** na caixa de diálogo **Editar posição** remove a posição e desagenda quem estiver atribuído a ela.
@@ -89,8 +91,18 @@ Para alterar ou remover uma atribuição, clique no nome do voluntário e clique
 Cada posição mostra um contador (por exemplo, "2/3", ou "1/2 inscrição" para posições de inscrição própria), para que você veja de relance quantas vagas estão preenchidas. No topo da página da equipe de serviço, um resumo ("X de Y posições preenchidas") mostra a escala geral do plano, com quantas ainda faltam, mudando para **Equipe completa** quando todas as posições estiverem cobertas.
 
 :::tip
-Configure suas equipes nas configurações do ministério antes de criar os planos. Assim, você terá um grupo de voluntários pronto para atribuir.
+Configure suas [equipes de serviço](./ministries-and-teams.md#creating-serving-teams) nas configurações do ministério antes de criar os planos. Assim, você terá um grupo de voluntários pronto para atribuir. Na lista de posições, a equipe de onde uma posição tira voluntários aparece entre parênteses após o nome da posição.
 :::
+
+### Escolhendo quem escalar {#choosing-who-to-assign}
+
+A caixa de diálogo **Atribuir posição** ajuda a distribuir a carga pela sua equipe:
+
+- Abaixo de cada nome, **Último culto** mostra a data em que a pessoa serviu pela última vez em um plano antes deste (escalas recusadas não contam). Quem nunca serviu mostra **Ainda não serviu**.
+- O selo **Servindo nesse dia** significa que a pessoa já está escalada em outro lugar no mesmo dia. Passe o cursor sobre ele para ver a outra posição e o outro plano.
+- O selo **Indisponível** significa que a pessoa bloqueou a data. Passe o cursor sobre ele para ver as datas.
+
+A lista coloca primeiro as pessoas livres, depois as que já estão servindo naquele dia e, por último, as indisponíveis. Dentro de cada grupo, quem serviu há mais tempo aparece primeiro, a mesma ordem que o Preenchimento automático usa. Você ainda pode escolher qualquer pessoa da lista, inclusive quem está marcado como **Servindo nesse dia** ou **Indisponível**.
 
 ### Preenchimento automático {#auto-assign}
 
@@ -99,6 +111,21 @@ Clique em **Preenchimento automático** na página da equipe de serviço para pr
 ### Preferências de escala {#scheduling-preferences}
 
 Na caixa de diálogo **Atribuir posição**, clique no ícone de controles ao lado de um membro da equipe para definir as **Preferências de escala** dele: **Máximo de vezes por mês**, **Horários de culto preferidos** e **Escala por família** (escalar a família junta, ou não no mesmo dia). A [validação do plano](./plan-validation.md) avisa quando uma atribuição contraria essas preferências.
+
+Os próprios voluntários também podem definir suas preferências na página **Planos** do aplicativo de membros (veja [Preferências de escala](../../b1-church/plans/viewing-plans.md#scheduling-preferences)). Os dois lugares editam as mesmas preferências.
+
+### Datas de bloqueio {#block-out-dates}
+
+Os voluntários normalmente informam as datas em que não podem servir, na página **Planos** do aplicativo de membros. Para voluntários que não fazem isso, a equipe pode registrar datas de bloqueio para eles na página da equipe:
+
+1. Em **Servindo**, selecione a aba do ministério e clique no nome da equipe na lista **Equipes de serviço**.
+2. Abaixo dos membros da equipe, o card **Datas de bloqueio** lista as datas de bloqueio futuras de cada membro, com as datas **De** e **Até**.
+3. Clique em **Adicionar bloqueio**, escolha o **Membro da equipe**, defina as datas **De** e **Até** e clique em **Salvar**.
+4. Para remover uma, clique no ícone de lixeira na linha dela e confirme.
+
+Adicionar e remover datas de bloqueio na página da equipe exige a permissão de Editar planos.
+
+Quando um voluntário bloqueou a data de um plano, um selo vermelho **Indisponível** aparece ao lado do nome dele na lista de posições da equipe de serviço, na caixa **Atribuir posição** e na grade da [Visão geral dos planos](./plans-overview.md). Passe o cursor sobre o selo para ver as datas bloqueadas. O painel [Validação](./plan-validation.md#blockout-dates) também mostra o conflito.
 
 ### Copiando posições para um plano vazio {#copying-positions-into-an-empty-plan}
 
@@ -127,7 +154,7 @@ O horário e o conteúdo dos lembretes são definidos por **tipo de plano**, par
 1. Na área **Servindo**, selecione o ministério que contém o tipo de plano.
 2. Na lista **Tipos de plano**, clique em **Editar** ao lado do tipo de plano.
 3. Expanda a seção **Lembretes** e ative **Enviar lembretes para planos deste tipo**.
-4. Em **Quando os lembretes devem ser enviados?**, escolha até três antecedências: **7 dias antes**, **3 dias antes**, **2 dias antes**, **1 dia antes** ou **No dia**.
+4. Em **Quando os lembretes devem ser enviados?**, escolha até três antecedências. Use as opções rápidas (**7 dias antes**, **3 dias antes**, **2 dias antes**, **1 dia antes** ou **No dia**) ou digite qualquer número de dias, até 14, na caixa **Outro** e clique em **Adicionar**. Para um culto de domingo, 6 dias antes é segunda-feira.
 5. Defina a **Hora do dia** em que os lembretes serão enviados.
 6. Opcionalmente, adicione uma **Mensagem**. Deixe em branco para usar o texto padrão do lembrete.
 7. Em **Enviar por**, escolha **Notificação push**, **E-mail** e, se a sua igreja tiver um [provedor de SMS](../settings/church-settings.md#texting) conectado, **SMS**.
@@ -148,6 +175,17 @@ Para enviar SMS imediatamente a todos os escalados em um intervalo de datas, use
 :::info
 Cada lembrete é enviado uma única vez. Os lembretes por SMS são enviados além das notificações push e por e-mail, e não no lugar delas.
 :::
+
+### Alertas de lacunas para líderes {#leader-gap-alerts}
+
+A mesma seção **Lembretes** também pode avisar os líderes do seu ministério quando um plano ainda não está com a equipe completa.
+
+1. Abra a seção **Lembretes** do tipo de plano, como acima.
+2. Ative **Alertar líderes do ministério sobre lacunas na escala**.
+3. Informe com quantos dias de antecedência do culto o alerta deve ser enviado (de 0 a 14; começa em 3).
+4. Clique em **Salvar lembretes**.
+
+Os líderes do ministério do plano (os membros marcados como líderes do ministério) recebem, cada um, uma notificação push e um e-mail listando as posições não preenchidas e as pessoas que ainda não confirmaram, com um link para o plano. Nada é enviado quando o plano está totalmente escalado, e cada plano recebe o alerta apenas uma vez. O alerta é enviado na **Hora do dia** definida para os lembretes (9:00 AM, a menos que você altere), e é salvo separadamente dos lembretes aos voluntários, então você pode usar um sem o outro.
 
 ## Associando grupos a um tipo de plano {#associating-groups-with-a-plan-type}
 
@@ -170,7 +208,22 @@ Você pode imprimir um plano para distribuir à sua equipe. Abra o plano e cliqu
 
 Quando o plano tem mais de um horário de culto, a impressão tem uma coluna de horário para cada culto, com o horário de início no cabeçalho. Um item excluído de um culto (veja [Incluindo itens em horários de culto específicos](./service-order.md#including-items-in-specific-service-times)) mostra um traço na coluna daquele culto.
 
+Para entregar as cifras aos seus músicos na mesma impressão, marque **Incluir cifras** no topo da página de impressão. Cada música da ordem do culto é acrescentada em uma página própria, depois do plano, com título, artista, tom e sequência, e com a letra e os acordes transpostos para o tom escolhido para a música no plano. Só músicas cujo arranjo tem letra no B1 recebem uma cifra. A caixa só aparece quando o plano tem músicas, e o B1 Admin lembra sua escolha naquele navegador.
+
 A impressão omite o que estaria vazio. Se nenhum voluntário estiver atribuído, não há caixa de equipe e a ordem do culto usa a largura total da página. Se nenhum item tiver duração, a coluna **Duração** é omitida; e se o plano não tiver horários de culto nem durações, a coluna **Horário** também é omitida. Para remover a barra preta de título **Ordem do culto** com a data do culto, desmarque **Mostrar título da ordem do culto** no topo da página de impressão; o B1 Admin lembra sua escolha naquele navegador.
+
+A página de impressão abre em uma nova aba do navegador, com os botões **Imprimir** e **Fechar** no topo. **Imprimir** abre a caixa de impressão do seu navegador; quando você termina de imprimir (ou cancela), a aba volta para o plano.
+
+### Imprimindo um plano de lição {#printing-a-lesson-plan}
+
+Quando o plano está vinculado a uma lição de um provedor de conteúdo (veja [Agendando lições](./scheduling-lessons.md)), **Imprimir** abre uma **Pré-visualização de impressão** em tela cheia, porque uma lição é impressa melhor como roteiro do que como ficha de culto. Use as abas **Formato:** no topo para escolher um layout:
+
+- **Lessons.church** -- um cartão por seção da lição, com o nome da seção e a lista **Materiais:**, seguido de cada linha e da sua mídia.
+- **Colorido por função** -- um guia compacto para o líder. O nome da lição, o ambiente e a imagem aparecem no topo da página, e dentro de cada seção as linhas consecutivas do mesmo tipo são agrupadas sob um rótulo em negrito, como **FALAR**, **FAZER** ou **REPRODUZIR**, para que o professor encontre a próxima parte falada de relance.
+- **Roteiro** -- o mesmo cabeçalho seguido de todas as linhas de todas as seções, na ordem, estilizadas pelo tipo, para leitura contínua.
+- **Ordem do culto** -- a ficha de culto habitual descrita acima, com a caixa da equipe, os horários e as opções **Mostrar título da ordem do culto** e **Incluir cifras**.
+
+Os formatos de lição incluem somente as seções e linhas que você manteve no plano: o que você retirou ao [editar uma seção da lição](./service-order.md#editing-a-lesson-section) também fica de fora da impressão. Clique em **Imprimir** na barra de ferramentas da pré-visualização para enviar o formato escolhido à impressora, ou em **Fechar** para voltar ao plano.
 
 :::info
 Os planos são organizados por ministério. Certifique-se de estar na aba do ministério correta antes de criar ou visualizar planos.
@@ -178,6 +231,7 @@ Os planos são organizados por ministério. Certifique-se de estar na aba do min
 
 ## Próximos passos {#next-steps}
 
+- Adicione ministérios, equipes de serviço e tipos de plano em [Ministérios, equipes e tipos de plano](./ministries-and-teams.md)
 - Use a [Visão geral dos planos](./plans-overview.md) para ver todas as escalas futuras de várias semanas em uma única grade, identificar posições sem preenchimento e atribuir voluntários diretamente pela grade
 - Salve a estrutura de um plano como [Modelo de plano](./plan-templates.md) para aplicá-la a planos futuros com um único clique
 - Monte sua [Ordem do culto](./service-order.md) com músicas, leituras e outros elementos

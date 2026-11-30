@@ -107,7 +107,7 @@ Use quando o dispositivo não tem navegador. Definido pela RFC 8628.
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 
@@ -126,7 +126,7 @@ Use quando o dispositivo não tem navegador. Definido pela RFC 8628.
 
 O SDK do B1 inclui `B1OAuthClient.awaitDeviceToken(...)`, que executa o laço de consultas por você, com um backoff sensato e compatível com a RFC.
 
-### Token de atualização
+### Token de atualização {#refresh-token}
 
 Sempre disponível como uma requisição independente, assim que você tiver um `refresh_token`:
 
@@ -143,7 +143,7 @@ Os tokens de atualização são rotacionados, mas o antigo não é descartado im
 
 Um token de acesso é um JWT emitido pelo B1, idêntico ao que um usuário obtém em `POST /membership/users/login` -- a mesma claim de permissões modular, o mesmo comportamento de `checkAccess` em todos os controladores --, **exceto** que o array de permissões foi filtrado pelos escopos concedidos no momento da emissão. Um token de acesso com escopo não pode fazer nada que uma chave de API com escopo semelhante também não possa, e não existe um "caminho OAuth" separado em nenhum controlador: o `actionWrapper` não sabe se o portador é uma pessoa, uma chave de API ou um cliente OAuth.
 
-## Aplicativos conectados (para o usuário)
+## Aplicativos conectados (para o usuário) {#connected-apps-user-facing}
 
 Do ponto de vista de um administrador da igreja, "Aplicativos conectados" é a lista de aplicativos que receberam acesso à sua igreja. Cada linha é um par `(OAuthClient, OAuthToken)` ativo.
 

@@ -23,7 +23,7 @@ Configura i tuoi team di volontari, crea i piani di servizio settimanali, assegn
 
 Organizza i volontari in team, così puoi gestire le assegnazioni per area di ministero. I team si trovano all'interno di un ministero nell'area Servizio.
 
-Segui le guide [Servizio](../serving/index.md) e [Membri del gruppo](../groups/group-members.md) per:
+Segui le guide [Ministeri, team e tipi di piano](../serving/ministries-and-teams.md) e [Membri del gruppo](../groups/group-members.md) per:
 
 1. Nel [menu Jump](../introduction.md#getting-around-with-the-jump-menu), scegli **Servizio > Piani** e clicca su **Aggiungi ministero** per creare un ministero (ad esempio, "Domenica mattina")
 2. Seleziona la scheda del ministero e clicca su **Crea team di servizio** (oppure **Nuovo team di servizio**) per aggiungere team come "Team di lode", "Audio e media", "Accoglienza", "Volontari del ministero bambini"
@@ -41,7 +41,7 @@ Segui la guida [Canti](../serving/songs.md) per:
 
 1. Nel menu Jump, scegli **Servizio > Canti**, clicca su **Aggiungi canto** e cerca nel database dei canti per titolo o autore (oppure clicca su **Crea manualmente**)
 2. Per ogni canto, aggiungi gli arrangiamenti con testo e tonalità
-3. Aggiungi link esterni a esecuzioni su YouTube, schemi di accordi o spartiti, e carica l'audio delle prove se ce l'hai
+3. Aggiungi link esterni a esecuzioni su YouTube, schemi di accordi o spartiti, e carica l'audio delle prove o i PDF degli schemi di accordi se ce li hai
 
 :::info
 I canti aggiunti qui possono essere inseriti in qualsiasi piano di servizio in seguito. Costruisci la libreria una volta sola e riutilizzala ogni settimana.
@@ -55,9 +55,9 @@ Segui la guida [Piani](../serving/plans.md) per:
 
 1. Nel menu Jump, scegli **Servizio > Piani**, seleziona la scheda del tuo ministero e apri il tipo di piano (clicca su **Crea tipo di piano** se non ne hai ancora uno)
 2. Clicca su **Nuovo piano** e scegli la **Data del servizio**. Per configurare più domeniche in una volta, copia da un piano precedente, scegli **Ripeti ogni** e **Frequenza**, e inserisci quanti piani creare in **Numero di piani**
-3. Nella pagina del piano, clicca su **Gestisci team di servizio**, clicca su **Aggiungi posizione** per aggiungere ciascuna posizione, poi clicca sul link **Persone necessarie** per assegnare i volontari
+3. Nella pagina del piano, clicca su **Gestisci team di servizio**, clicca su **Aggiungi posizione** per aggiungere ciascuna posizione, poi clicca sul link **Persone necessarie** per assegnare i volontari. Il selettore mostra quando ogni persona **ha servito l'ultima volta** e segnala chi è **In servizio quel giorno** o **Non disponibile**, così puoi [distribuire il carico](../serving/plans.md#choosing-who-to-assign)
 4. Nel pannello **Convalida**, clicca sul link **Notifica _N_ volontario/i** così i volontari ricevono le richieste (vedi [Notificare i volontari](../serving/plan-validation.md#notifying-volunteers)). Un punto verde sulla foto di un volontario indica che ha accettato, un punto rosso che ha rifiutato; il riquadro **Risposte** nella pagina del piano conta gli accettati, i in attesa e i rifiutati
-5. Attiva i [promemoria per i volontari](../serving/plans.md#volunteer-reminders) per il tipo di piano, così i volontari ricevono un promemoria tramite notifica push, email o SMS prima di ogni servizio
+5. Attiva i [promemoria per i volontari](../serving/plans.md#volunteer-reminders) per il tipo di piano, così i volontari ricevono un promemoria tramite notifica push, email o SMS prima di ogni servizio. Nella stessa sezione, attiva gli [avvisi per i leader sulle posizioni scoperte](../serving/plans.md#leader-gap-alerts), così i leader del ministero vengono avvisati delle posizioni aperte alcuni giorni prima
 
 ## Passaggio 4: Costruisci l'ordine del culto {#step-4-build-the-service-order}
 
@@ -108,8 +108,8 @@ I volontari assegnati vedono automaticamente i propri piani e possono rispondere
 
 1. I volontari vedono i propri piani su [B1.church e nell'app B1](../../b1-church/plans/viewing-plans.md)
 2. Possono accettare o rifiutare le assegnazioni direttamente dal telefono o dal computer
-3. Possono indicare le date di indisponibilità per le settimane in cui non sono disponibili
-4. I piani possono essere stampati per le prove o affissi dietro le quinte
+3. Possono indicare le date di indisponibilità per le settimane in cui non sono disponibili e le [preferenze di pianificazione](../../b1-church/plans/viewing-plans.md#scheduling-preferences), e iscriversi ai propri orari di servizio accettati nella propria app calendario. Per i volontari che non usano l'app, puoi inserire le date di indisponibilità nella pagina del team (vedi [Date di indisponibilità](../serving/plans.md#block-out-dates))
+4. I piani possono essere stampati per le prove o affissi dietro le quinte, con una pagina dello schema di accordi per ogni canto se selezioni **Includi schemi di accordi**
 5. I volontari possono sfogliare e iscriversi alle posizioni aperte tramite la [pagina di iscrizione dei volontari](../../b1-church/serving/volunteer-signup.md)
 
 :::tip
@@ -122,7 +122,7 @@ Il tuo sistema di gestione dei volontari è configurato. Ogni settimana, crea un
 
 ## Articoli correlati {#related-articles}
 
-- [Servizio](../serving/index.md) — configura ministeri e team di servizio
+- [Ministeri, team e tipi di piano](../serving/ministries-and-teams.md) — configura ministeri, team di servizio e tipi di piano
 - [Membri del gruppo](../groups/group-members.md) — aggiungi e gestisci i membri del team
 - [Piani](../serving/plans.md) — crea e gestisci i piani di servizio
 - [Ordine del culto](../serving/service-order.md) — costruisci la sequenza del servizio

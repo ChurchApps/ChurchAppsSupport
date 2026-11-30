@@ -36,7 +36,7 @@ Siga la guía de [Configuración inicial del sitio web](../website/initial-setup
 3. Haga clic en **Editar contenido**, añada una **Sección** y luego añada su encabezado principal, mensaje de bienvenida, nombre y lema de la iglesia, y otra información clave
 
 :::tip
-¿Empieza desde cero? Una [Plantilla de sitio](../website/managing-pages.md#starting-from-a-site-template) crea un conjunto de páginas listas (inicio, nosotros, conecta, da y otras) con los enlaces de navegación ya configurados; reemplace el contenido de ejemplo por el suyo.
+¿Empieza desde cero? Una [Plantilla de sitio](../website/site-templates.md) crea un conjunto de páginas listas (inicio, nosotros, conecta, da y otras) con los enlaces de navegación ya configurados; reemplace el contenido de ejemplo por el suyo, o deje que el creador de páginas con IA redacte una página a partir de una breve descripción.
 :::
 
 ## Paso 2: configurar la apariencia {#step-2-configure-appearance}

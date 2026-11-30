@@ -35,11 +35,23 @@ Cada reserva é colorida de acordo com a situação:
 | Laranja | Aguardando aprovação |
 | Cinza | Bloqueada (indisponível), exibida como *Bloqueado: motivo* |
 
-Cada reserva mostra o título do evento seguido das salas e recursos que utiliza. Passe o cursor sobre uma reserva para ver o texto completo. Clique em uma reserva para abrir o evento e editá-lo.
+Cada reserva mostra o título do evento seguido das salas e recursos que utiliza, por exemplo *Noite de Jovens — Salão de Festas — Projetor*. O bloco desenhado no calendário inclui quaisquer minutos de preparação e desmontagem ou a janela de reserva personalizada, por isso pode ser mais longo que o próprio evento. Passe o cursor sobre uma reserva para ver o texto completo. Clique em uma reserva para abrir o evento no editor (bloqueios não podem ser clicados; edite-os em [Bloqueios](./rooms-resources.md#blockouts)). O calendário mostra reservas de um mês atrás até um ano à frente.
 
 ## Filtrando por Sala ou Recurso {#filtering-by-room-or-resource}
 
-Use o menu suspenso **Sala / Recurso** no canto superior esquerdo para restringir o calendário a uma única sala ou recurso. Selecione **Todas as salas e recursos** para voltar à visão completa.
+Use o menu suspenso **Sala / Recurso** no canto superior esquerdo para restringir o calendário a uma única sala ou recurso. Bloqueios de outras salas e recursos também são ocultados, enquanto os bloqueios que se aplicam a **Todas as salas e recursos** permanecem. Selecione **Todas as salas e recursos** para voltar à visão completa.
+
+O filtro também afeta o botão **Reservar**: com uma sala ou recurso selecionado, **Reservar** abre a caixa **Novo Evento** com essa sala ou recurso já marcado.
+
+## Exportando Reservas para uma Planilha {#exporting-bookings}
+
+Clique em **Exportar** no topo da página para baixar um arquivo CSV com as reservas da visão atual, para uma equipe de instalações ou uma escala de zeladoria.
+
+1. Escolha a visão e as datas desejadas com **Mês**, **Semana**, **Dia** ou **Agenda** e **Voltar** / **Avançar**.
+2. Opcionalmente, escolha uma sala ou recurso em **Sala / Recurso**.
+3. Clique em **Exportar**.
+
+O arquivo tem uma linha por reserva em cada data da visão, ordenada por horário de início, com as colunas: **Evento**, **Sala / Recurso**, **Quantidade** (para recursos), **Início** e **Término** (os horários do próprio evento), **Preparação (min)** e **Desmontagem (min)**, **Situação** (**Aprovada** ou **Pendente**) e **Solicitado por**. Uma reserva com janela de reserva personalizada deixa as colunas de preparação e desmontagem em branco. Reservas repetidas recebem uma linha para cada data. Bloqueios não são incluídos. O botão **Exportar** só aparece quando há pelo menos uma reserva na visão.
 
 ## Reservando uma Sala ou Recurso {#booking-a-room-or-resource}
 
@@ -49,13 +61,15 @@ Use o menu suspenso **Sala / Recurso** no canto superior esquerdo para restringi
    - **Título** *(obrigatório)*
    - **Início** e **Término**, com data e hora *(obrigatórios; o Término deve ser posterior ao Início)*
    - **Visibilidade** — Pública ou Privada
-   - **Salas** — selecione uma ou mais salas para reservar
-   - **Recursos** — selecione um ou mais recursos para reservar
+   - **Salas** — selecione uma ou mais salas para reservar; cada uma mostra seus assentos e descrição
+   - **Recursos** — selecione um ou mais recursos para reservar. Para um recurso do qual você possui várias unidades, aparece uma caixa **Quantidade** (por exemplo, *3 disponíveis*) para que você possa reservar mais de uma.
 3. Assim que uma sala ou recurso estiver selecionado, você pode definir **Preparação (min antes)** e **Desmontagem (min depois)**. Eles estendem a reserva nas duas extremidades, para que o espaço fique reservado para a preparação e a limpeza, mesmo que os horários de início e término do evento permaneçam os mesmos.
 4. Para repetir a reserva, defina primeiro o **Início** e, em seguida, marque **Repete** e configure a recorrência:
-   - **Intervalo** -- com que frequência ela se repete (por exemplo, 2 com Semana para a cada 2 semanas).
-   - **Frequência** -- Dia, Semana ou Mês. A opção semanal permite escolher dia(s) específico(s) da semana; a mensal permite escolher um dia fixo do mês ou um padrão relativo, como "a segunda terça-feira".
-   - **Termina** -- **Nunca**, **Em** uma **Data final** específica ou **Após** um número definido de ocorrências.
+   - **Intervalo** -- com que frequência ela se repete (por exemplo, 2 com **Semana** para a cada 2 semanas).
+   - **Frequência** -- **Dia**, **Semana** ou **Mês**. A opção semanal permite escolher dia(s) específico(s) da semana; a mensal permite escolher **Mensal no dia** *N* ou um padrão relativo como **Mensal na** *segunda terça-feira*.
+   - **Termina** -- **Nunca**, **Em** uma **Data final** específica ou **Após** um número definido de **Ocorrências**.
+
+   Veja [Eventos Recorrentes](./creating-calendars.md#repeating-events) para os detalhes. Cada data da série é verificada quanto a conflitos.
 5. Para especificar uma janela de reserva personalizada (diferente do início e término do evento), ative **Janela de reserva personalizada** e informe **Reservar a partir de** e **Reservar até**. Isso substitui os minutos de preparação e desmontagem. Use essa opção quando uma sala precisar estar acessível fora do horário listado do evento.
 6. Clique em **Salvar** para enviar a reserva.
 

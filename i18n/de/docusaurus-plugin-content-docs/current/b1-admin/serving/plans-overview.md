@@ -28,6 +28,10 @@ Die Planübersicht gibt Ihnen einen Gesamtblick auf alle Freiwilligenzuweisungen
 
 Die Übersicht bezieht sich auf die Planart, aus der Sie sie geöffnet haben. Klicken Sie oben in der Übersicht auf den Namen der Planart, um zurück zu deren Planliste zu gelangen.
 
+:::info
+Wer die Planart öffnen kann, kann das Raster lesen. Die Bearbeitungswerkzeuge der Übersicht – auf eine Zelle klicken zum Zuweisen, **Automatisch planen**, **Freiwillige per E-Mail kontaktieren** und **Freiwillige per SMS kontaktieren** – benötigen jedoch die Berechtigung **Pläne bearbeiten** (siehe [Rollen & Berechtigungen](../settings/roles-permissions.md)). Mitarbeitende aus Dienstteams, die Pläne ohne diese Berechtigung verwalten, sehen die Übersicht nur lesend und weisen stattdessen auf der Teamseite des Plans selbst zu. **CSV exportieren** funktioniert für alle, die das Raster sehen können.
+:::
+
 ## Das Übersichtsraster lesen {#reading-the-overview-grid}
 
 Die Übersicht zeigt ein Raster, in dem:
@@ -37,6 +41,14 @@ Die Übersicht zeigt ein Raster, in dem:
 - **Zellen** den Namen des Freiwilligen zeigen, der für diese Position an diesem Termin eingeplant ist
 
 Zellen, die **rot** markiert sind, sind unbesetzt – noch niemand wurde zugewiesen. So erkennen Sie Personallücken auf einen Blick, ohne jeden Plan einzeln zu öffnen.
+
+Auch die Namen zeigen, wie jeder Freiwillige geantwortet hat; eine Legende über dem Raster erklärt das:
+
+- Ein Sanduhr-Symbol hinter einem Namen bedeutet **Ausstehend**: Der Freiwillige hat noch nicht geantwortet.
+- Ein rotes Symbol und ein durchgestrichener Name bedeuten **Abgelehnt**: Der Freiwillige hat abgesagt, und der Platz gilt wieder als offen. Die Zelle ist als unbesetzt markiert, wenn niemand anderes sie übernimmt.
+- Ein rotes Kalendersymbol hinter einem Namen bedeutet, dass der Freiwillige diesen Termin gesperrt hat. Bewegen Sie den Mauszeiger darauf, um die gesperrten Termine zu sehen.
+
+Angenommene Namen haben keine Markierung. Wenn Sie eine Zelle anklicken, zeigt das Fenster bei jedem Namen denselben Status als Abzeichen **Ausstehend** oder **Abgelehnt** (und ein Abzeichen **Nicht verfügbar** für gesperrte Freiwillige).
 
 :::tip
 Die Namen der Freiwilligen werden verkürzt angezeigt (Vorname und Initial des Nachnamens, z. B. „John D.“), damit das Raster bei vielen Positionen übersichtlich bleibt.
@@ -92,7 +104,7 @@ Verwenden Sie das Dropdown-Menü **Hervorheben**, um eine Person aus Ihrem Team 
 
 ## Als CSV exportieren {#exporting-to-csv}
 
-Klicken Sie auf **CSV exportieren**, um das aktuelle Raster als Tabelle herunterzuladen. Der Export enthält alle Positionen und Freiwilligenzuweisungen des gefilterten Datumsbereichs und lässt sich so leicht mit Dienstleitenden teilen oder für Planungstreffen ausdrucken.
+Klicken Sie auf **CSV exportieren**, um das aktuelle Raster als Tabelle herunterzuladen. Der Export enthält alle Positionen und Freiwilligenzuweisungen des gefilterten Datumsbereichs und lässt sich so leicht mit Dienstleitenden teilen oder für Planungstreffen ausdrucken. Ausstehende und abgelehnte Freiwillige sind im Export ebenfalls markiert, mit **(Ausstehend)** oder **(Abgelehnt)** hinter ihrem Namen.
 
 :::info
 Der CSV-Export berücksichtigt die aktuell angewendeten Filter – im Download sind nur die Termine und die Planart enthalten, die im Raster angezeigt werden.

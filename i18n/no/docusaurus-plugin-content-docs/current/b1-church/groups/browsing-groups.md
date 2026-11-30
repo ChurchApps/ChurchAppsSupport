@@ -36,7 +36,7 @@ Alle menighetens offentlige grupper vises samlet. Bruk kontrollene over listen f
 
 Hvis ingenting samsvarer, står det «Ingen grupper samsvarer med filtrene dine.»
 
-Menigheten din kan også lenke til en side for en enkelt gruppemerkelapp, for eksempel `/groups/youth`, som bare lister gruppene med den merkelappen.
+Menigheten din kan også lenke til en side for en enkelt gruppemerkelapp, for eksempel `/groups/youth`, som bare lister gruppene med den merkelappen under en overskrift som «Youth Groups» («No groups found» hvis merkelappen ikke samsvarer med noe).
 
 ## Lese gruppekortene {#reading-group-cards}
 
@@ -60,13 +60,13 @@ Hvis du leter etter en bestemt type gruppe, velg den fra filteret **Kategori** f
 
 Skjermen **Grupper** i medlemsportalen lister gruppene du er med i. Overskriften viser hvor mange grupper du er med i (og hvor mange forespørsler om å bli med som venter).
 
-- **Søk i gruppene dine** -- Filtrer gruppene dine etter navn.
+- **Søk i gruppene dine** -- Filtrer gruppene dine etter navn. Mens du søker, vises alle treffene under **Dine grupper** («No results found.» når ingenting samsvarer).
 - **Dine grupper** -- Gruppene du åpner oftest, opptil fem, hver med møtetid og sted. Trykk på en for å åpne den.
 - **Andre grupper** -- Resten av gruppene dine.
 - **Ventende forespørsler** -- Grupper du har bedt om å bli med i, som venter på en leder. Se [Be om å bli med i en gruppe](./join-requests.md).
-- **Kommende arrangementer** -- Menighetsarrangementer som tar påmeldinger, hver med en lenke til **Meld deg på**. Se [Påmelding til arrangementer](../events/registering.md).
+- **Kommende arrangementer** -- Menighetsarrangementer som tar påmeldinger, hver med dato og klokkeslett («(All day)» for heldagsarrangementer) og en lenke til **Meld deg på**. Se [Påmelding til arrangementer](../events/registering.md).
 
-Trykk på **Finn en gruppe** for å bla i alle menighetens grupper. Hvis du ikke er med i noen grupper ennå, står det «Ingen grupper ennå» med en knapp for **Bla i grupper**. Hvis du ikke er innlogget, ber skjermen deg logge inn for å se gruppene dine, men den viser fortsatt menighetens **Upcoming Events** som tar imot påmeldinger, slik at du kan melde deg på.
+Trykk på **Finn en gruppe** øverst for å bla i alle menighetens grupper. Hvis du ikke er med i noen grupper ennå, står det i stedet «Ingen grupper ennå» med en knapp for **Bla i grupper**. Hvis du ikke er innlogget, ber skjermen deg logge inn for å se gruppene dine (med knappene **Sign In** og **Bla i grupper**), men den viser fortsatt menighetens **Upcoming Events** som tar imot påmeldinger, slik at du kan melde deg på. På datamaskin vises **Ventende forespørsler** og **Kommende arrangementer** i en kolonne til høyre for gruppene dine.
 
 ## Neste steg {#next-steps}
 

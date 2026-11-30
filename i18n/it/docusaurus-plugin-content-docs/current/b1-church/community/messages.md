@@ -27,8 +27,8 @@ La pagina **Messaggi** elenca le tue conversazioni, dalla più recente. Ogni rig
 
 ## Iniziare una conversazione {#starting-a-conversation}
 
-1. Tocca **Nuovo messaggio** nella pagina Messaggi (oppure **Nuovo messaggio** nel pannello della campanella).
-2. I contatti **Recenti** sono elencati per primi. Per trovare un'altra persona, digita il suo nome in **Cerca una persona a cui inviare un messaggio** e selezionala tra i **Risultati**.
+1. Tocca **Nuovo messaggio** nella pagina Messaggi (oppure **Nuovo messaggio** nel pannello della campanella, o l'icona di aggiunta persona in cima a una conversazione aperta). La schermata **Nuovo messaggio** dice "Scegli qualcuno dalla directory".
+2. I contatti **Recenti** sono elencati per primi. Per trovare un'altra persona, digita il suo nome in **Cerca una persona a cui inviare un messaggio** e selezionala tra i **Risultati** ("Nessun risultato trovato." se nessuno corrisponde).
 3. Scrivi il tuo messaggio e tocca il pulsante di invio.
 
 Puoi anche iniziare una conversazione dal profilo di una persona nella [directory dei membri](./member-directory.md#viewing-a-member-profile), toccando **Messaggio**.
@@ -39,7 +39,7 @@ Scrivi nella casella **Scrivi un messaggio…** in fondo alla conversazione. Toc
 
 Per mettere il testo in grassetto o in corsivo, oppure per aggiungere un elenco, selezionalo e usa la fila di pulsanti sotto la casella del messaggio: il procedimento è lo stesso della [chat di gruppo](../groups/conversations.md#formatting-your-message).
 
-Mentre la conversazione è aperta, i nuovi messaggi compaiono subito per entrambe le persone, e ogni messaggio mostra la data di invio. Tocca il nome della persona in cima alla conversazione per aprire il suo profilo nella directory.
+Mentre la conversazione è aperta, i nuovi messaggi compaiono subito per entrambe le persone, e ogni messaggio mostra la data di invio ("ora" per l'ultimo minuto). Un link a un'immagine mostra l'immagine stessa. Una conversazione appena creata inizia con "Inizia la conversazione con" il nome della persona. Tocca il nome della persona in cima alla conversazione per aprire il suo profilo nella directory.
 
 ## Modificare o eliminare i tuoi messaggi {#editing-or-deleting-your-messages}
 
@@ -56,7 +56,8 @@ Nella pagina Messaggi, tocca l'icona del cestino accanto a una conversazione e c
 
 ## Quando non puoi inviare un messaggio {#when-you-cant-message-someone}
 
-- Se una persona è al di sotto dell'[età minima per i messaggi privati](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) della tua chiesa, il suo profilo non ha il pulsante **Messaggio**, e una conversazione con lei mostra "La messaggistica non è disponibile per questo profilo." al posto della casella di scrittura.
+- Se una persona è al di sotto dell'[età minima per i messaggi privati](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) della tua chiesa, il suo profilo non ha il pulsante **Messaggio**, non compare nei **Risultati** della schermata Nuovo messaggio, e avviare una nuova conversazione con lei mostra "La messaggistica non è disponibile per questo profilo." al posto della casella di scrittura. Una conversazione già esistente prima che la regola si applicasse resta aperta.
+- Se una persona si è nascosta dalla directory, il suo profilo non mostra i pulsanti **Messaggio**, **Chiama** o **SMS**.
 - Se un messaggio non può essere inviato, vedrai "Invio del messaggio non riuscito." Controlla la connessione e riprova.
 
 ## La tua posta in arrivo {#your-inbox}
@@ -64,10 +65,10 @@ Nella pagina Messaggi, tocca l'icona del cestino accanto a una conversazione e c
 Tocca **Vedi tutto** in fondo al pannello della campanella, oppure **Apri posta in arrivo** nella tua pagina Me, per aprire la tua **Posta in arrivo** (`/mobile/notifications`). Sotto il titolo viene mostrato quanti messaggi non letti e nuove notifiche hai, con il pulsante **Preferenze di notifica** per scegliere [di cosa ricevere notifica](../getting-started/notification-preferences.md).
 
 - **Messaggi** -- le tue conversazioni più recenti, con **Visualizza tutti i messaggi** per aprire la pagina Messaggi.
-- **Notifiche** -- le tue notifiche più recenti, con un distintivo **Nuovo** su quelle non lette. Tocca una notifica per andare al gruppo, al piano, alla conversazione o alla pagina da cui proviene.
+- **Notifiche** -- le tue notifiche più recenti, con un distintivo **Nuovo** su quelle non lette e un link **Cancella tutto** nell'intestazione. Tocca una notifica per andare al gruppo, al piano, alla conversazione o alla pagina da cui proviene -- un annuncio o una nota del leader apre la chat di quel gruppo nel feed giusto, una decisione su una richiesta di evento apre **Le mie richieste**, un'attività o una scheda apre **Le mie attività**, e un link a una nota in B1 Admin si apre in una nuova scheda.
 - **Notifiche push** -- attiva o disattiva le notifiche push per il dispositivo che stai usando. Vedi [Notifiche push su questo dispositivo](../getting-started/notification-preferences.md#push-notifications-on-this-device).
 
-Tocca **Visualizza tutte le notifiche** per vederle tutte, raggruppate in **Oggi**, **Questa settimana** e **Precedenti**. Tocca **Non lette** per mostrare solo quelle che non hai ancora letto, oppure **Tutte** per rivedere tutto. Tocca l'icona del cestino accanto a una notifica per eliminarla, oppure tocca **Cancella tutto** e conferma per rimuovere definitivamente ogni notifica dal tuo elenco. Tocca **Torna alla posta in arrivo** per tornare indietro.
+Tocca **Visualizza tutte le notifiche** (compare quando ne hai almeno una) per vederle tutte, raggruppate in **Oggi**, **Questa settimana** e **Precedenti**. Tocca **Non lette** (mostra il conteggio, ad esempio "Non lette · 3") per mostrare solo quelle che non hai ancora letto ("Nessuna notifica non letta." quando non ce ne sono), oppure **Tutte** per rivedere tutto. Tocca l'icona del cestino accanto a una notifica per eliminarla, oppure tocca **Cancella tutto** e conferma per rimuovere definitivamente ogni notifica dal tuo elenco. Tocca **Torna alla posta in arrivo** per tornare indietro.
 
 ## Articoli correlati {#related-articles}
 

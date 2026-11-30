@@ -22,28 +22,30 @@ Når du har gjennomgått husstanden din og gjort nødvendige gruppetildelinger, 
 
 ## Slik sjekker du inn
 
-1. Fra **skjermbildet for gjennomgang av husstanden** trykker du på knappen **Innsjekking** nederst på skjermen.
-2. Appen sender oppmøtedataene til serveren og viser et **suksessskjermbilde** med en grønn hake og en velkomsthilsen.
+1. Fra **skjermbildet for gjennomgang av husstanden** trykker du på knappen **Check In** nederst på skjermen. Knappen viser hvor mange som er valgt, for eksempel **Check In -- 3**.
+2. Appen sender oppmøtedataene til serveren og viser trinnet **Done**: en grønn hake, **You're all set!**, **Have a great service.**, og bildene og fornavnene til alle som er sjekket inn.
 
 Det er alt som skal til. Familiens oppmøte er nå registrert.
 
 Hvis noen du har valgt, allerede har sjekket inn for denne gudstjenesten i dag, vises først et vindu med **Allerede innsjekket**, som nevner dem. Trykk på **Sjekk inn igjen** for å lagre de nye gruppevalgene deres, eller på **Avbryt** for å gå tilbake til husstandsskjermbildet.
 
-## Fulle rom og bemanningsforhold
+## Fulle rom og bemanningsforhold {#full-rooms-and-volunteer-ratios}
 
 Hvis menigheten din har konfigurert [sikkerhetsgrenser](../../b1-admin/attendance/checkin-safety.md) for rommene sine, kontrollerer serveren dem før lagring:
 
 - Hvis et valgt rom er **fullt eller stengt**, gjennomføres ikke innsjekkingen, og appen nevner rommet slik at du kan velge et annet.
 - Hvis gudstjenestetidspunktet har en [innsjekkingsplan](../../b1-admin/attendance/setup.md#setting-a-check-in-schedule) og innsjekkingsvinduet ikke er åpent akkurat nå, avvises også innsjekking til rommene for dette gudstjenestetidspunktet. Skjermbildet **Kan ikke sjekke inn ennå** viser rommet med årsaken «innsjekking er ikke åpen akkurat nå». Trykk på **Endre rom** for å velge et annet gudstjenestetidspunkt eller en annen gruppe. (Gudstjenestetidspunkter som allerede er stengt, vises som **Stengt** på [husstandsskjermbildet](./household-review.md) og kan ikke velges, så du vil vanligvis bare se dette hvis et vindu stenger midt under en innsjekking.)
 - En husstand som har sjekket inn for et tidligere gudstjenestetidspunkt, kan komme tilbake senere og legge til et åpent gudstjenestetidspunkt, selv etter at det tidligere vinduet er stengt. Eksisterende innsjekkinger beholdes, og de fører ikke til at den nye innsjekkingen avvises.
-- Hvis et barnerom mangler frivillige i forhold til bemanningskravet, viser appen enten en advarsel som en ansatt kan bekrefte for å fortsette, eller blokkerer innsjekkingen helt -- avhengig av hvordan menigheten din har konfigurert håndhevingen av bemanningsforholdet.
+- Hvis et barnerom mangler frivillige i forhold til [bemanningskravet](../../b1-admin/attendance/checkin-safety.md#choosing-warn-vs-block), avhenger det av hvordan menigheten din har konfigurert håndhevingen. Med **Warn** viser et vindu **Volunteer ratio warning** hvilket rom som er under bemanningskravet; trykk på **Check In Anyway** for å fortsette, eller **Endre rom** for å gå tilbake. Med **Block** vises rommet på skjermbildet **Kan ikke sjekke inn ennå** som «needs another volunteer».
 
-## Utskrift av etiketter
+Ingenting registreres mens en innsjekking avvises, så du kan bytte rom og prøve igjen uten å lage duplikater.
 
-Hvis en nettverksskriver er konfigurert, skriver appen automatisk ut etiketter etter innsjekking:
+## Utskrift av etiketter {#label-printing}
 
-- **Navneetiketter** skrives ut for hver person som er tildelt en gruppe der innstillingen **Skriv ut navneskilt** er aktivert. Navneetiketter inneholder personens navn, gruppetildelingen og eventuell allergi- eller merknadsinformasjon som er registrert.
-- **Hentelapper for foreldre** skrives ut når en innsjekket person er i en gruppe der innstillingen **Henting av foreldre** er aktivert. Personer som er innsjekket som **frivillig**, hoppes over, så en barnepasser som tjenestegjør i et rom med henting av foreldre, får ikke en hentelapp. Hentelappen viser barna, gruppetildelingene deres og en unik **sikkerhetskode på 4 tegn**.
+Hvis en nettverksskriver er konfigurert, skriver appen automatisk ut etiketter etter innsjekking. Suksessskjermbildet viser **Printing your name tags...** mens det jobbes, og **Name tags printed** når etikettene er sendt til skriveren.
+
+- **Navneetiketter** skrives ut for hver person som er tildelt en gruppe der innstillingen **Print Nametag** er aktivert. Navneetiketter inneholder personens navn, gruppetildelingen og eventuell allergi- eller merknadsinformasjon som er registrert.
+- **Hentelapper for foreldre** skrives ut når en innsjekket person er i en gruppe der innstillingen **Parent Pickup** er aktivert. Personer som er innsjekket som **Volunteer**, hoppes over, så en barnepasser som tjenestegjør i et rom med henting av foreldre, får ikke en hentelapp. Hentelappen viser barna, gruppetildelingene deres og en unik **sikkerhetskode på 4 tegn**.
 
 :::info
 Den samme sikkerhetskoden vises både på barnets navneetikett og på forelderens hentelapp. Ved henting bruker frivillige kodene til å kontrollere at riktig voksen henter hvert barn.
@@ -51,9 +53,19 @@ Den samme sikkerhetskoden vises både på barnets navneetikett og på forelderen
 
 Sikkerhetskoden genereres på nytt for hver innsjekking og består kun av konsonanter og siffer (vokaler er utelatt for å unngå at det dannes upassende ord).
 
+Hvis menigheten din lager egne navneskilt i [etikettdesigneren](../../b1-admin/attendance/labels.md), kan de også skrive ut barnets **Age**, **Grade** og **Birth Date**, deres **Check-in Type** (Member, Guest eller Volunteer), og navnet og telefonnummeret til voksen som sjekket dem inn.
+
 :::warning
-Hvis etikettene ikke skrives ut, åpner du administratorinnstillingene ved å trykke på **menighetslogoen** sju ganger, og trykker deretter på **Bytt skriver** for å kontrollere tilkoblingen til skriveren. Se [Oppsett av skriver](../getting-started/printer-setup.md) for feilsøkingstrinn.
+Hvis etikettene ikke skrives ut, åpner du administratorinnstillingene ved å trykke på **menighetslogoen** sju ganger, og trykker deretter på **Change Printer** for å kontrollere tilkoblingen til skriveren. Se [Oppsett av skriver](../getting-started/printer-setup.md) for feilsøkingstrinn.
 :::
+
+## Oppmøtemilepæler
+
+Serveren teller hvor mange uker på rad hver person har deltatt i gudstjenesten. Når noen når et multiplum av fem -- 5, 10, 15 uker og så videre -- feirer suksessskjermbildet med konfetti og et banner **Weeks in a Row!**, og det står oppe litt lenger slik at familien ser det. Det trenger ingen oppsett; det skjer automatisk.
+
+## Hvis noe går galt
+
+Hvis innsjekkingen eller utskriften av etiketter mislykkes – vanligvis fordi nettbrettet mistet tilkoblingen – viser suksessskjermbildet **Something didn't go through -- please see a volunteer.** og går tilbake til oppslagsskjermbildet. Ingenting er registrert for noen som ikke ble lagret, så slå opp familien igjen og sjekk dem inn en gang til; de som ble lagret, viser **Already checked in** på husstandsskjermbildet. Se [Feilsøking og oppførsel uten nett](../getting-started/troubleshooting.md).
 
 ## Hva skjer etter innsjekking
 
@@ -62,7 +74,7 @@ Hvis etikettene ikke skrives ut, åpner du administratorinnstillingene ved å tr
 
 Uansett vises suksessskjermbildet i minst 6 sekunder fra det vises (8 sekunder når det markerer at noen har nådd en milepæl for oppmøte), slik at familiene kan se at innsjekkingen fungerte. Hvis utskriften tar lengre tid enn dette, går appen tilbake omtrent halvannet sekund etter at utskriften er ferdig.
 
-Du trenger ikke å trykke på noe for å komme tilbake til oppslagsskjermbildet -- appen håndterer overgangen automatisk. Når skjermbildet har vært oppe en liten stund, kan du trykke på det for å gå tilbake med en gang. Et trykk i løpet av de første halvannet sekundene ignoreres, slik at et raskt dobbelttrykk på **Innsjekking** ikke hopper over det.
+En fremdriftslinje **Returning to start...** nederst viser når kiosken tilbakestilles. Du trenger ikke å trykke på noe for å komme tilbake til oppslagsskjermbildet -- appen håndterer overgangen automatisk. Når skjermbildet har vært oppe en liten stund, kan du trykke på det for å gå tilbake med en gang. Et trykk i løpet av de første halvannet sekundene ignoreres, slik at et raskt dobbelttrykk på **Check-in** ikke hopper over det.
 
 :::tip
 Appen tilbakestilles fullstendig etter hver innsjekking, så det er ingen risiko for at én familie ser en annen families informasjon.
@@ -70,10 +82,22 @@ Appen tilbakestilles fullstendig etter hver innsjekking, så det er ingen risiko
 
 ## Hva som registreres
 
-Når du trykker på **Innsjekking**, sender appen følgende til serveren for hvert husstandsmedlem som har en gruppetildeling:
+Når du trykker på **Check In**, sender appen følgende til serveren for hvert husstandsmedlem som har en gruppetildeling:
 
 - **personen** som sjekkes inn
 - **tjenesten** vedkommende deltar i
 - **gudstjenestetidspunktet** og **gruppen** de er tildelt
+- Deres **innsjekkingstype** (Member, Guest eller Volunteer) fra husstandsskjermbildet
+- **Hvem som sjekket familien inn** -- personen hvis navn eller telefonnummer ble slått opp, når vedkommende klart er en voksen (ikke merket som barn i husstanden, og 18 år eller eldre etter fødselsdato, eller husstandens hode eller ektefelle når ingen fødselsdato er registrert). Hvis et barns navn ble søkt opp, registreres ingen.
+
+Innsjekkingstidspunktet registreres også. Ansatte ser disse detaljene, sammen med utsjekkingstidspunktet og hvem som hentet barnet, på oppmøtelisten for økten i B1 Admin. Se [Innsjekkingsdetaljer](../../b1-admin/attendance/recording-attendance.md#check-in-details).
 
 Disse dataene vises i B1 Admin under oppmøteseksjonen, der menighetsadministratorene kan se og administrere oppmøteregistreringene. Se [veiledningen for innsjekkingsadministrasjon](../../b1-admin/attendance/check-in.md) for detaljer.
+
+## Relaterte artikler
+
+- [Gjennomgå husstanden din](./household-review.md)
+- [Utsjekking og barnesikkerhet](./checking-out.md) -- bruke sikkerhetskoden ved henting
+- [Skanne en innsjekkingskode på telefonen](./scanning-codes.md) -- skrive ut etiketter for innsjekking fra telefon
+- [Innsjekkingssikkerhet](../../b1-admin/attendance/checkin-safety.md) -- kapasitet, bemanningsforhold og innsjekkingstyper i B1 Admin
+- [Etikettdesigner](../../b1-admin/attendance/labels.md)

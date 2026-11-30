@@ -35,6 +35,8 @@ Si un bénévole est affecté à deux postes qui se chevauchent dans le temps au
 ### Dates de blocage {#blockout-dates}
 Les bénévoles peuvent indiquer les dates où ils ne sont pas disponibles dans l'application B1. Si une personne est affectée à un plan tombant pendant une de ces dates de blocage, le panneau de validation signale automatiquement le conflit afin que vous puissiez trouver un remplaçant.
 
+Les mêmes bénévoles affichent aussi une étiquette rouge **Indisponible** à côté de leur nom dans la liste des postes, dans la boîte de dialogue **Affecter un poste** et dans la grille de la [Vue d'ensemble des plans](./plans-overview.md). Le personnel peut ajouter des dates de blocage pour les bénévoles qui n'utilisent pas l'application depuis la carte **Dates de blocage** de l'équipe (voir [Dates de blocage](./plans.md#block-out-dates)).
+
 ### Conflits entre plans {#cross-plan-conflicts}
 La validation vérifie aussi l'ensemble de vos plans à la fois. Si le même bénévole est affecté à deux plans différents qui se chevauchent dans le temps (par exemple, un service à 9 h et un service à 10 h qui se terminent tous deux à 10 h 30), B1 Admin signale cette personne comme ayant une double réservation entre plans.
 
@@ -42,6 +44,8 @@ La validation vérifie aussi l'ensemble de vos plans à la fois. Si le même bé
 Si un bénévole a des [préférences de planification](./plans.md#scheduling-preferences), le panneau vous avertit lorsqu'une affectation va à l'encontre de celles-ci : lorsqu'il est planifié plus de fois ce mois-ci que son **Nombre maximal de fois par mois**, lorsqu'aucun des horaires du plan ne correspond à ses **Horaires de service préférés**, ou lorsqu'il a demandé à ne pas servir le même jour que son foyer et qu'un membre de son foyer est aussi planifié.
 
 Lorsque tout est conforme, le panneau affiche **Le plan est valide.**
+
+Pour que B1 avertisse vos responsables de ministère des postes non pourvus et des bénévoles non confirmés quelques jours avant chaque service, activez les [alertes d'écart pour les responsables](./plans.md#leader-gap-alerts) pour le type de plan.
 
 :::tip
 Vous n'avez rien à faire pour lancer la validation : elle se met à jour automatiquement chaque fois que vous ajoutez ou modifiez une affectation. Gardez simplement un œil sur le panneau pendant que vous construisez le plan.

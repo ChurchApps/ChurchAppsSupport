@@ -35,7 +35,7 @@ Sie können die Farben für beide Modi unabhängig voneinander anpassen.
 2. Klicken Sie auf **Erscheinungsbild**
 3. Klicken Sie in der Liste **Stileinstellungen** auf **Navigation**
 
-Der Editor **Navigationsgestaltung** hat zwei Karten: **Kopfzeile (fest)** und **Kopfzeile über dem Hauptbereich (transparent)**.
+Der Editor **Navigationsgestaltung** hat zwei Karten: **Kopfzeile (fest)** und **Kopfzeile über dem Hauptbereich (transparent)**. Hat Ihre Gemeinde mehr als eine Website, gehören diese Farben zu der Website, die im Website-Umschalter oben auf der Seite Erscheinungsbild ausgewählt ist.
 
 ## Die feste Navigation konfigurieren {#configuring-solid-navigation}
 

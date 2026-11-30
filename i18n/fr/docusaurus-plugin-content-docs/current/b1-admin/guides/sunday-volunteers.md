@@ -23,7 +23,7 @@ Configurez vos équipes de bénévoles, créez les plans de service hebdomadaire
 
 Organisez vos bénévoles en équipes afin de gérer les affectations par domaine de ministère. Les équipes se trouvent à l'intérieur d'un ministère, dans la section Service.
 
-Suivez les guides [Service](../serving/index.md) et [Membres du groupe](../groups/group-members.md) pour :
+Suivez les guides [Ministères, équipes et types de plans](../serving/ministries-and-teams.md) et [Membres du groupe](../groups/group-members.md) pour :
 
 1. Dans le [menu Accès rapide](../introduction.md#getting-around-with-the-jump-menu), choisir **Service > Plans** et cliquer sur **Ajouter un ministère** pour créer un ministère (par exemple « Dimanche matin »)
 2. Sélectionner l'onglet du ministère et cliquer sur **Créer une équipe de service** (ou **Nouvelle équipe de service**) pour ajouter des équipes telles que « Équipe de louange », « Son et médias », « Accueil », « Bénévoles du ministère des enfants »
@@ -41,7 +41,7 @@ Suivez le guide [Chants](../serving/songs.md) pour :
 
 1. Dans le menu Accès rapide, choisir **Service > Chants**, cliquer sur **Ajouter un chant**, puis rechercher le chant dans la base de données par titre ou par artiste (ou cliquer sur **Créer manuellement**)
 2. Pour chaque chant, ajouter des arrangements avec les paroles et les tonalités
-3. Ajouter des liens externes vers des interprétations sur YouTube, des grilles d'accords ou des partitions, et téléverser l'enregistrement de répétition si vous en avez un
+3. Ajouter des liens externes vers des interprétations sur YouTube, des grilles d'accords ou des partitions, et téléverser l'enregistrement de répétition ou les PDF des grilles d'accords si vous en avez
 
 :::info
 Les chants ajoutés ici peuvent être intégrés à n'importe quel plan de service par la suite. Constituez votre bibliothèque une seule fois, puis réutilisez-la chaque semaine.
@@ -55,9 +55,9 @@ Suivez le guide [Plans](../serving/plans.md) pour :
 
 1. Dans le menu Accès rapide, choisir **Service > Plans**, sélectionner l'onglet de votre ministère et ouvrir votre type de plan (cliquez sur **Créer un type de plan** si vous n'en avez pas encore)
 2. Cliquer sur **Nouveau plan** et choisir la **Date du service**. Pour configurer plusieurs dimanches d'un coup, copiez un plan précédent, choisissez **Répéter tous les** et la **Fréquence**, puis indiquez le nombre de plans dans **Nombre de plans**
-3. Sur la page du plan, cliquer sur **Gérer l'équipe de service**, cliquer sur **Ajouter un poste** pour chaque poste, puis cliquer sur le lien **Personnes nécessaires** pour y affecter des bénévoles
+3. Sur la page du plan, cliquer sur **Gérer l'équipe de service**, cliquer sur **Ajouter un poste** pour chaque poste, puis cliquer sur le lien **Personnes nécessaires** pour y affecter des bénévoles. Le sélecteur affiche la date du **Dernier service** de chaque personne et signale celles qui sont **En service ce jour-là** ou **Indisponible**, afin que vous puissiez [répartir la charge](../serving/plans.md#choosing-who-to-assign)
 4. Dans le panneau **Validation**, cliquer sur le lien **Notifier _N_ bénévole(s)** pour que les bénévoles reçoivent leurs demandes (voir [Notifier les bénévoles](../serving/plan-validation.md#notifying-volunteers)). Un point vert sur la photo d'un bénévole indique qu'il a accepté, un point rouge qu'il a refusé ; la case **Réponses** de la page du plan compte les acceptations, les réponses en attente et les refus
-5. Activez les [rappels aux bénévoles](../serving/plans.md#volunteer-reminders) pour le type de plan afin que les bénévoles soient rappelés par notification push, par courriel ou par SMS avant chaque culte
+5. Activez les [rappels aux bénévoles](../serving/plans.md#volunteer-reminders) pour le type de plan afin que les bénévoles soient rappelés par notification push, par courriel ou par SMS avant chaque culte. Dans la même section, activez les [alertes d'écart pour les responsables](../serving/plans.md#leader-gap-alerts) afin que vos responsables de ministère soient avertis des postes vacants quelques jours à l'avance
 
 ## Étape 4 : Composer l'ordre du culte {#step-4-build-the-service-order}
 
@@ -108,8 +108,8 @@ Les bénévoles affectés voient automatiquement leurs plans et peuvent y répon
 
 1. Les bénévoles consultent leurs plans sur [B1.church et dans l'application B1](../../b1-church/plans/viewing-plans.md)
 2. Ils peuvent accepter ou refuser les affectations directement depuis leur téléphone ou leur ordinateur
-3. Ils peuvent indiquer des dates d'indisponibilité pour les semaines où ils ne sont pas disponibles
-4. Les plans peuvent être imprimés pour les répétitions ou affichés en coulisses
+3. Ils peuvent indiquer des dates d'indisponibilité pour les semaines où ils ne sont pas disponibles et leurs [préférences de planification](../../b1-church/plans/viewing-plans.md#scheduling-preferences), et s'abonner à leurs créneaux de service acceptés dans leur propre application de calendrier. Pour les bénévoles qui n'utilisent pas l'application, vous pouvez saisir les dates d'indisponibilité sur la page de l'équipe (voir [Dates d'indisponibilité](../serving/plans.md#block-out-dates))
+4. Les plans peuvent être imprimés pour les répétitions ou affichés en coulisses, avec une page de grille d'accords pour chaque chant si vous cochez **Inclure les grilles d'accords**
 5. Les bénévoles peuvent parcourir les postes ouverts et s'y inscrire via la [page d'inscription des bénévoles](../../b1-church/serving/volunteer-signup.md)
 
 :::tip
@@ -122,7 +122,7 @@ Votre système de gestion des bénévoles est configuré. Chaque semaine, créez
 
 ## Articles connexes {#related-articles}
 
-- [Service](../serving/index.md) — configurer les ministères et les équipes de service
+- [Ministères, équipes et types de plans](../serving/ministries-and-teams.md) — configurer les ministères, les équipes de service et les types de plans
 - [Membres du groupe](../groups/group-members.md) — ajouter et gérer les membres d'équipe
 - [Plans](../serving/plans.md) — créer et gérer les plans de service
 - [Ordre du culte](../serving/service-order.md) — composer le déroulement d'un culte

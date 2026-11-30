@@ -22,26 +22,32 @@ Una volta che una TV è abbinata a un calendario, FreePlay la gestisce per te. S
 ## Cosa fa la TV da sola
 
 - **Si apre direttamente sul programma** - Quando una TV abbinata avvia FreePlay, va direttamente al lettore programmato
-- **Scarica in anticipo** - FreePlay scarica ogni file programmato per i prossimi 7 giorni, più il ciclo predefinito, e riproduce da quei download
+- **Scarica in anticipo** - FreePlay scarica ogni file programmato per i prossimi 7 giorni, più il ciclo predefinito, e riproduce da quei download. Il ciclo predefinito e i tre giorni successivi vengono prima
 - **Riproduce in base all'orologio** - All'orario di inizio di ogni programma, lo schermo passa a quel contenuto. Quando non c'è nulla in programma, riproduce il ciclo predefinito del gruppo
-- **Controlla le modifiche** - FreePlay controlla regolarmente FreePlay Admin per verificare le modifiche al calendario e scarica ciò che è nuovo
-- **Ripara i file difettosi** - Se un file scaricato non si riproduce, FreePlay lo salta e lo scarica di nuovo
+- **Controlla le modifiche** - FreePlay controlla FreePlay Admin per verificare le modifiche al calendario circa ogni 10 minuti mentre riproduce, e di nuovo ogni volta che l'app si avvia. Scarica ciò che è nuovo ed elimina i file che non sono più nel calendario
+- **Salta ciò che non c'è ancora** - Un elemento il cui file non ha finito di scaricarsi viene saltato finché non arriva
+- **Ripara i file difettosi** - Se un file scaricato non si riproduce, FreePlay lo toglie dalla rotazione e lo scarica di nuovo
+- **Riferisce indietro** - Dopo ogni controllo la TV comunica a FreePlay Admin cosa sta riproducendo, quanto è stato scaricato e quanto spazio è libero, ciò che mostra la pagina **Schermi**
+
+Una TV smette di scaricare quando resta meno di circa 300 MB di spazio libero. Vedi [Download e spazio di archiviazione](../getting-started/downloads-and-storage.md).
 
 Prima che arrivino i primi file, lo schermo mostra **Caricamento del programma...** oppure **Download di X file su Y**. Se non c'è nulla in programma e il gruppo non ha un ciclo predefinito, mostra **Nulla è in programma in questo momento**.
 
 ## Il pannello informativo
 
-Premi **Seleziona** sul telecomando per aprire il pannello informativo. Si chiude da solo dopo qualche secondo. Il pannello mostra:
+Premi **Seleziona** sul telecomando per aprire il pannello informativo. Si chiude da solo dopo circa 8 secondi, oppure premi **Indietro** per chiuderlo prima. Il pannello mostra:
 
-- **In alto a destra** - **Pronto fino a** seguito da una data quando tutto fino a quella data è scaricato, oppure **Download in corso** mentre i file stanno ancora arrivando. Sotto, quanti file sono stati scaricati e una barra di avanzamento
-- **In basso a sinistra** - Il nome di ciò che sta riproducendo (oppure **Ciclo predefinito**), quale elemento è sullo schermo, e cosa viene dopo e quando
-- **Ultimo controllo** - Quando FreePlay ha controllato l'ultima volta le modifiche al programma
+- **In alto a destra** - **Pronto fino a** seguito da una data quando tutto fino a quella data è scaricato, oppure **Download in corso** mentre i file stanno ancora arrivando. Sotto, **N di M file scaricati** e una barra di avanzamento
+- **In basso a sinistra** - Il nome di ciò che sta riproducendo (oppure **Ciclo predefinito**), **elemento X di Y**, e **prossimo:** il titolo e l'orario di ciò che viene dopo
+- **Ultimo controllo** - Una riga come **Manifesto #12 · ultimo controllo 3 min fa**, che indica quando FreePlay ha controllato l'ultima volta le modifiche al programma
 
 Il pannello ha anche tre pulsanti:
 
-- **Fissa questa playlist** - Mantiene in loop il contenuto attuale ignorando il calendario. Seleziona **Rimuovi fissaggio playlist** per tornare al programma
-- **Sfoglia contenuti** - Esce dal lettore programmato per sfogliare i tuoi fornitori collegati
+- **Fissa questa playlist** - Mantiene in loop il contenuto attuale ignorando il calendario. Seleziona **Rimuovi fissaggio playlist** per tornare al programma. Una TV fissata smette anche di controllare l'orologio, quindi rimuovi il fissaggio quando hai finito
+- **Sfoglia contenuti** - Esce dal lettore programmato per aprire la libreria del primo dei tuoi fornitori collegati, oppure la schermata **Fornitori di contenuti** se non ne è collegato nessuno
 - **Impostazioni** - Apre le impostazioni di FreePlay, dove puoi [rimuovere l'abbinamento o abbinare a un altro calendario](./pairing-a-screen.md#changing-or-unpairing-from-the-tv)
+
+La riproduzione continua dietro il pannello.
 
 :::tip
 Per tornare al programma dopo aver sfogliato, premi **Indietro** sul telecomando dalla schermata **Fornitori di contenuti**, oppure apri **Impostazioni**, seleziona **Abbina a un calendario** e scegli **Torna al programma**. Una TV abbinata torna anche al lettore programmato ogni volta che FreePlay torna in primo piano, e si apre sempre sul lettore programmato.
@@ -64,7 +70,7 @@ Avanti e indietro restano all'interno del contenuto in riproduzione in quel mome
 
 ### Saltare a una diapositiva
 
-Premi **Su** per aprire la panoramica delle diapositive. Mostra ogni elemento della playlist o della lezione attuale. Spostati su quello che ti interessa e premi **Seleziona** per saltarci direttamente.
+Premi **Su** per aprire la panoramica delle diapositive. Mostra ogni elemento della playlist o della lezione attuale, con quello sullo schermo contrassegnato **IN RIPRODUZIONE**. Spostati su quello che ti interessa e premi **Seleziona** per saltarci direttamente, oppure premi **Indietro** per chiuderla. Gli elementi i cui file non sono ancora stati scaricati non possono essere raggiunti. L'elemento sullo schermo ricomincia dall'inizio quando la panoramica si chiude.
 
 ## Lezioni a ritmo dell'insegnante
 
@@ -74,10 +80,13 @@ Una lezione a ritmo dell'insegnante resta sullo schermo oltre l'orario di fine p
 
 ## Presentare da un browser {#presenting-from-a-browser}
 
-Puoi anche riprodurre il calendario di uno schermo in un browser web. In FreePlay Admin, apri lo schermo dalla pagina **Schermi** e clicca su **Presenta nel browser**. Il browser segue il calendario di quello schermo nello stesso modo in cui lo fa la TV, e la barra dei comandi mostra cosa viene dopo. Usa **Spazio** per mettere in pausa, **←** / **→** per saltare, **F** per schermo intero ed **Esc** per uscire.
+Puoi anche riprodurre il calendario di uno schermo in un browser web. In FreePlay Admin, apri lo schermo dalla pagina **Schermi** e clicca su **Presenta nel browser**, oppure clicca su **Presenta** nella riga dello schermo. Il browser segue il calendario di quello schermo nello stesso modo in cui lo fa la TV: cambia contenuto agli orari programmati, ripete in loop o riproduce una sola volta come indicato dal programma, e ripiega sul ciclo predefinito del gruppo. Le lezioni a ritmo dell'insegnante attendono il tasto **→**, e la barra mostra **Ultima diapositiva tenuta** quando si arriva all'ultima.
+
+Muovi il mouse per far comparire la barra dei comandi. Mostra **Segue il calendario di Lobby left · prossimo:** con il nome e l'orario del programma successivo, e indica l'elemento sullo schermo come **2 di 8 — titolo**. Si nasconde di nuovo dopo qualche secondo. Usa **Spazio** per mettere in pausa, **←** / **→** per saltare, **F** per schermo intero ed **Esc** per uscire. Con lo streaming via internet, il browser non scarica in anticipo come fa la TV, quindi ha bisogno di una connessione per tutto il tempo.
 
 ## Articoli correlati
 
 - **[Programmare il calendario](./scheduling-the-calendar.md)** - Decidi cosa viene riprodotto e cosa succede quando finisce in anticipo
 - **[Gestire schermi e gruppi](./managing-screens.md)** - Controlla i download di ogni schermo da FreePlay Admin
+- **[Download e spazio di archiviazione](../getting-started/downloads-and-storage.md)** - Come FreePlay libera spazio quando una TV si riempie
 - **[Riprodurre i contenuti](../content-providers/playing-content.md)** - Controlli del lettore quando riproduci i contenuti tu stesso

@@ -18,7 +18,7 @@ I piani di servizio organizzano chi serve e quando. Ogni piano è legato a una d
 <div class="prereqs">
 <h4>Prima di iniziare</h4>
 
-- Configura i tuoi ministeri e i team nell'area Servizio
+- Configura i tuoi [ministeri, team e tipi di piano](./ministries-and-teams.md) nell'area Servizio
 - Assicurati che i volontari siano stati aggiunti alla tua [rubrica delle persone](../people/adding-people.md) e assegnati ai team
 
 </div>
@@ -31,6 +31,8 @@ I piani di servizio organizzano chi serve e quando. Ogni piano è legato a una d
 4. Fai clic su un piano specifico per aprirlo.
 
 Ogni pagina di piano mostra dei collegamenti per tornare al suo tipo di piano e a **Piani**, così puoi risalire senza usare il pulsante Indietro del browser.
+
+Per passare al piano precedente o successivo, usa le frecce ai lati della data del servizio in cima alla pagina. Scorrono i piani dello stesso tipo in ordine di data del servizio e ti tengono nella stessa pagina: se sei sull'ordine del servizio o sulla pagina del team di servizio, la freccia apre la stessa pagina del piano vicino. Passa il mouse su una freccia per vedere a quale piano porta.
 
 :::info
 Per gestire i piani non serve l'accesso amministrativo completo. Chiunque sia membro di un ministero può accedere a Servizio e creare, modificare e pianificare i piani del proprio ministero senza bisogno dell'autorizzazione Modifica piani. Gli editor con il ruolo Modifica piani possono gestire i piani di tutti i ministeri.
@@ -80,8 +82,8 @@ Fai clic sul nome di un orario per modificarlo o eliminarlo.
 1. Apri un piano e fai clic su **Gestisci il team di servizio**.
 2. Fai clic su **Aggiungi posizione**. Nella finestra **Aggiungi una posizione**, scegli o digita un **Nome categoria** (ad esempio, Lode o Accoglienza), inserisci il **Nome** della posizione e il **Numero di volontari**, poi scegli un **Gruppo di volontari**. Per permettere a chiunque della chiesa di coprire la posizione (non solo ai membri di un team), lascia il **Gruppo di volontari** impostato su **Nessuno**. Seleziona **Consenti l'autoiscrizione** per permettere ai volontari di iscriversi autonomamente ai posti liberi, e aggiungi una **Descrizione** facoltativa che i volontari vedono quando sfogliano le opportunità di iscrizione. Fai clic su **Salva**.
 3. Fai clic sul collegamento **Persone necessarie** accanto alla posizione (ad esempio, "2 persone necessarie").
-4. Nella finestra **Assegna posizione**, fai clic sul nome di un membro del team per assegnarlo. Se il Gruppo di volontari della posizione è impostato su **Nessuno**, cerca chiunque nella tua chiesa e fai clic sull'icona di aggiunta persona accanto al nome. Fai clic su **Fatto** quando hai finito.
-5. I volontari assegnati compaiono accanto alla posizione. Un puntino verde sulla loro foto indica che hanno accettato, mentre un puntino rosso indica che hanno rifiutato.
+4. Nella finestra **Assegna posizione**, fai clic sul nome di un membro del team per assegnarlo. In un team numeroso, digita nella casella **Cerca nel team** per filtrare l'elenco per nome; l'elenco scorre all'interno della finestra, così **Fatto** resta visibile. Se il Gruppo di volontari della posizione è impostato su **Nessuno**, cerca chiunque nella tua chiesa e fai clic sull'icona di aggiunta persona accanto al nome. Fai clic su **Fatto** quando hai finito.
+5. I volontari assegnati compaiono accanto alla posizione. Un puntino verde sulla loro foto indica che hanno accettato, mentre un puntino rosso indica che hanno rifiutato. Un volontario che ha bloccato la data del piano mostra un badge rosso **Non disponibile** (vedi [Date di indisponibilità](#block-out-dates)). Quando un volontario accetta o rifiuta, i responsabili del ministero del piano ricevono una notifica. Se il volontario ha indicato un motivo del rifiuto, è incluso alla fine di quella notifica (ad esempio, "...Motivo: Fuori città").
 6. Notifica i volontari dal pannello **Verifica** (vedi [Notificare i volontari](./plan-validation.md#notifying-volunteers)). Se il piano usa un [flusso di conferma](#plan-settings), la notifica avvia anche una scheda del flusso di lavoro che segue ogni richiesta fino a quando il volontario risponde.
 
 Per modificare o rimuovere un'assegnazione, fai clic sul nome del volontario e poi su **Elimina** nella finestra **Modifica assegnazione**. Per modificare una posizione, fai clic sul suo nome; **Elimina** nella finestra **Modifica posizione** rimuove la posizione e annulla la pianificazione di chiunque vi fosse assegnato.
@@ -89,8 +91,18 @@ Per modificare o rimuovere un'assegnazione, fai clic sul nome del volontario e p
 Ogni posizione mostra un'etichetta con il conteggio (ad esempio, "2/3", oppure "1/2 iscrizione" per le posizioni ad autoiscrizione), così puoi vedere a colpo d'occhio quanti posti sono coperti. In cima alla pagina del team di servizio, un riepilogo ("X posizioni su Y coperte") mostra la copertura complessiva del piano, insieme a quante ne servono ancora; diventa **Completamente coperto** quando ogni posizione è assegnata.
 
 :::tip
-Configura i tuoi team nelle impostazioni del ministero prima di creare i piani. In questo modo avrai già un gruppo di volontari da cui attingere per le assegnazioni.
+Configura i tuoi [team di servizio](./ministries-and-teams.md#creating-serving-teams) prima di creare i piani. In questo modo avrai già un gruppo di volontari da cui attingere per le assegnazioni. Nell'elenco delle posizioni, il team da cui attinge una posizione è indicato tra parentesi dopo il nome della posizione.
 :::
+
+### Scegliere chi assegnare {#choosing-who-to-assign}
+
+La finestra **Assegna posizione** ti aiuta a distribuire il carico tra il team:
+
+- Sotto ogni nome, **Ultimo servizio** mostra la data in cui quella persona ha prestato servizio l'ultima volta in un piano precedente a questo (le assegnazioni rifiutate non contano). Chi non ha mai prestato servizio mostra **Non ha ancora servito**.
+- Un badge **In servizio quel giorno** indica che la persona è già assegnata altrove nello stesso giorno. Passa il mouse sopra per vedere l'altra posizione e il piano.
+- Un badge **Non disponibile** indica che la persona ha bloccato la data. Passa il mouse sopra per vedere le date.
+
+L'elenco mette prima le persone libere, poi quelle già in servizio quel giorno, poi quelle non disponibili. All'interno di ogni gruppo, chi ha prestato servizio meno di recente compare per primo, lo stesso ordine usato dall'Assegnazione automatica. Puoi comunque scegliere chiunque nell'elenco, comprese le persone contrassegnate **In servizio quel giorno** o **Non disponibile**.
 
 ### Assegnazione automatica {#auto-assign}
 
@@ -99,6 +111,21 @@ Fai clic su **Assegna automaticamente** nella pagina del team di servizio per ri
 ### Preferenze di pianificazione {#scheduling-preferences}
 
 Nella finestra **Assegna posizione**, fai clic sull'icona dei cursori accanto a un membro del team per impostare le sue **Preferenze di pianificazione**: **Massimo di volte al mese**, **Orari di servizio preferiti** e **Pianificazione per nucleo familiare** (pianifica il nucleo familiare insieme, oppure non nello stesso giorno). La [verifica del piano](./plan-validation.md) ti avvisa quando un'assegnazione va contro queste preferenze.
+
+I volontari possono anche impostare le proprie preferenze dalla pagina **Piani** dell'app per i membri (vedi [Preferenze di pianificazione](../../b1-church/plans/viewing-plans.md#scheduling-preferences)). Entrambi i punti modificano le stesse preferenze.
+
+### Date di indisponibilità {#block-out-dates}
+
+I volontari di solito inseriscono le date in cui non possono prestare servizio nella pagina **Piani** dell'app per i membri. Per i volontari che non lo fanno, il personale può registrare le date di indisponibilità per loro nella pagina del team:
+
+1. In **Servizio**, seleziona la scheda del ministero e fai clic sul nome del team nell'elenco **Team di servizio**.
+2. Sotto i membri del team, la scheda **Date di indisponibilità** elenca le prossime date di indisponibilità di ciascun membro, con le date **Da** e **A**.
+3. Fai clic su **Aggiungi indisponibilità**, scegli il **Membro del team**, imposta le date **Da** e **A** e fai clic su **Salva**.
+4. Per rimuoverne una, fai clic sull'icona del cestino nella sua riga e conferma.
+
+Aggiungere e rimuovere date di indisponibilità nella pagina del team richiede l'autorizzazione Modifica piani.
+
+Quando un volontario ha bloccato la data di un piano, accanto al suo nome compare un badge rosso **Non disponibile** nell'elenco delle posizioni del team di servizio, nella finestra **Assegna posizione** e nella griglia della [Panoramica dei piani](./plans-overview.md). Passa il mouse sul badge per vedere le date bloccate. Anche il pannello [Verifica](./plan-validation.md#blockout-dates) segnala il conflitto.
 
 ### Copiare le posizioni in un piano vuoto {#copying-positions-into-an-empty-plan}
 
@@ -127,7 +154,7 @@ Tempistica e contenuto dei promemoria si impostano per **tipo di piano**, così 
 1. Dall'area **Servizio**, seleziona il ministero che contiene il tipo di piano.
 2. Nell'elenco **Tipi di piano**, fai clic su **Modifica** accanto al tipo di piano.
 3. Espandi la sezione **Promemoria** e attiva **Invia promemoria per i piani di questo tipo**.
-4. Sotto **Quando devono essere inviati i promemoria?**, scegli fino a tre tempistiche: **7 giorni prima**, **3 giorni prima**, **2 giorni prima**, **1 giorno prima** oppure **Il giorno stesso**.
+4. Sotto **Quando devono essere inviati i promemoria?**, scegli fino a tre tempistiche. Usa le scelte rapide (**7 giorni prima**, **3 giorni prima**, **2 giorni prima**, **1 giorno prima**, **Il giorno stesso**) oppure digita un qualsiasi numero di giorni fino a 14 nella casella **Altro** e fai clic su **Aggiungi**. Per un servizio domenicale, 6 giorni prima è il lunedì.
 5. Imposta l'**Orario del giorno** in cui vengono inviati i promemoria.
 6. Se vuoi, aggiungi un **Messaggio**. Lascialo vuoto per usare il testo predefinito del promemoria.
 7. Sotto **Invia tramite**, scegli **Notifica push**, **Email** e, se la tua chiesa ha collegato un [fornitore di SMS](../settings/church-settings.md#texting), **SMS**.
@@ -148,6 +175,17 @@ Per inviare subito un SMS a tutti i programmati in un intervallo di date, usa **
 :::info
 Ogni promemoria viene inviato una sola volta. I promemoria via SMS si aggiungono a quelli via notifica push ed email, non li sostituiscono.
 :::
+
+### Avvisi per i responsabili sulle lacune {#leader-gap-alerts}
+
+La stessa sezione **Promemoria** può anche avvisare i responsabili del ministero quando un piano non è ancora completamente coperto.
+
+1. Apri la sezione **Promemoria** del tipo di piano come sopra.
+2. Attiva **Avvisa i responsabili del ministero sulle lacune di pianificazione**.
+3. Inserisci quanti giorni prima del servizio deve partire l'avviso (da 0 a 14; il valore iniziale è 3).
+4. Fai clic su **Salva promemoria**.
+
+I responsabili del ministero del piano (i membri contrassegnati come responsabili del ministero) ricevono ciascuno una notifica push e un'email con l'elenco delle posizioni non coperte e delle persone che non hanno confermato, con un collegamento al piano. Non viene inviato nulla quando il piano è completamente pianificato, e ogni piano riceve l'avviso una sola volta. L'avviso parte all'**Orario del giorno** impostato per i promemoria (alle 9:00 se non lo cambi), e viene salvato separatamente dai promemoria per i volontari, così puoi usare l'uno senza l'altro.
 
 ## Associare gruppi a un tipo di piano {#associating-groups-with-a-plan-type}
 
@@ -170,7 +208,22 @@ Puoi stampare un piano da distribuire al team. Apri il piano e fai clic su **Sta
 
 Quando il piano ha più di un orario del servizio, la stampa contiene una colonna degli orari per ogni servizio, intestata con il suo orario di inizio. Un elemento escluso da un servizio (vedi [Includere gli elementi in orari di servizio specifici](./service-order.md#including-items-in-specific-service-times)) mostra un trattino nella colonna di quel servizio.
 
+Per dare ai tuoi musicisti gli spartiti nella stessa stampa, seleziona **Includi spartiti** in cima alla pagina di stampa. Ogni canto nell'ordine del servizio viene aggiunto in una pagina a sé dopo il piano, con titolo, artista, tonalità e sequenza, e con testo e accordi trasposti nella tonalità scelta per il canto nel piano. Solo i canti il cui arrangiamento ha un testo in B1 ricevono uno spartito. La casella compare solo quando il piano ha canti, e B1 Admin ricorda la tua scelta su quel browser.
+
 La stampa omette tutto ciò che sarebbe vuoto. Se non ci sono volontari assegnati, non c'è un riquadro del team e l'ordine del servizio usa tutta la larghezza della pagina. Se nessun elemento ha una durata, la colonna **Durata** viene omessa, e se il piano non ha orari del servizio né durate, viene omessa anche la colonna **Orario**. Per eliminare la barra nera di intestazione **Ordine del servizio** con la data del servizio, deseleziona **Mostra intestazione Ordine del servizio** in cima alla pagina di stampa; B1 Admin ricorda la tua scelta in quel browser.
+
+La pagina di stampa si apre in una nuova scheda del browser con i pulsanti **Stampa** e **Chiudi** in cima. **Stampa** apre la finestra di stampa del browser; quando finisci di stampare (o annulli), la scheda torna al piano.
+
+### Stampare un piano di lezione {#printing-a-lesson-plan}
+
+Quando il piano è collegato a una lezione di un fornitore di contenuti (vedi [Pianificare le lezioni](./scheduling-lessons.md)), **Stampa** apre invece un'**Anteprima di stampa** a schermo intero, perché una lezione si stampa meglio come copione che come scaletta. Usa le schede **Formato:** in cima per scegliere un layout:
+
+- **Lessons.church** -- una scheda per ogni sezione della lezione, con il nome della sezione e l'elenco **Materiali:**, seguito da ogni riga e dai suoi contenuti multimediali.
+- **Codice colore** -- una guida compatta per il responsabile. Il nome della lezione, il luogo e l'immagine aprono la pagina; dentro ogni sezione, le righe consecutive dello stesso tipo sono raggruppate sotto un'etichetta in grassetto come **DICI**, **FAI** o **RIPRODUCI**, così un insegnante trova a colpo d'occhio la prossima parte parlata.
+- **Copione** -- la stessa intestazione seguita da ogni riga di ogni sezione in ordine, con lo stile del tipo di riga, per una lettura continua.
+- **Ordine del servizio** -- la scaletta normale descritta sopra, con il riquadro del team, gli orari e le opzioni **Mostra l'intestazione Ordine del servizio** e **Includi spartiti**.
+
+I formati per lezione includono solo le sezioni e le righe che hai mantenuto nel piano: tutto ciò che hai tolto modificando una [sezione di lezione](./service-order.md#editing-a-lesson-section) viene omesso anche dalla stampa. Fai clic su **Stampa** nella barra degli strumenti dell'anteprima per inviare il formato scelto alla stampante, oppure su **Chiudi** per tornare al piano.
 
 :::info
 I piani sono organizzati per ministero. Assicurati di essere sulla scheda del ministero corretta prima di creare o visualizzare i piani.
@@ -178,6 +231,7 @@ I piani sono organizzati per ministero. Assicurati di essere sulla scheda del mi
 
 ## Passaggi successivi {#next-steps}
 
+- Aggiungi ministeri, team di servizio e tipi di piano in [Ministeri, team e tipi di piano](./ministries-and-teams.md)
 - Usa la [Panoramica dei piani](./plans-overview.md) per vedere tutte le assegnazioni future su più settimane in un'unica griglia, individuare le posizioni non coperte e assegnare i volontari direttamente dalla griglia
 - Salva la struttura di un piano come [Modello di piano](./plan-templates.md) per applicarla ai piani futuri con un solo clic
 - Completa il tuo [Ordine del servizio](./service-order.md) con canti, letture e altri elementi

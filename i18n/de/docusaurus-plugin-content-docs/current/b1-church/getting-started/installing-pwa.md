@@ -75,14 +75,16 @@ Die Installation der PWA unter iOS erfordert Safari. Wenn du auf deinem iPhone C
 ## Auf Android installieren (Chrome) {#installing-on-android-chrome}
 
 1. Öffne **Chrome** auf deinem Android-Gerät und rufe `https://yourchurchname.b1.church/mobile/install` auf.
-2. Tippe auf die Schaltfläche **Auf dem Startbildschirm installieren**. (Falls Chrome noch keine Installationsaufforderung angeboten hat, weist die Seite darauf hin -- tippe in diesem Fall oben rechts auf das Dreipunkt-Menü (⋮) und wähle stattdessen **App installieren**.)
-3. Tippe auf **Installieren**, wenn du dazu aufgefordert wirst.
+2. Tippe auf die Schaltfläche **Auf dem Startbildschirm installieren**. (Falls Chrome noch keine Installationsaufforderung angeboten hat, zeigt die Seite „Installation noch nicht verfügbar. Wenn du Android nutzt, öffne diese Seite in Chrome und warte einen Moment.“ -- tippe in diesem Fall oben rechts auf das Dreipunkt-Menü (⋮) und wähle stattdessen **App installieren**.)
+3. Tippe auf **Installieren**, wenn du dazu aufgefordert wirst. Die Seite bestätigt mit „Installiert! Suche das Symbol auf deinem Startbildschirm.“ (oder „Installation abgebrochen. Du kannst es jederzeit erneut versuchen.“, wenn du abgebrochen hast).
+
+Wenn du den Browser vorerst weiter nutzen möchtest, tippe unter den Schritten auf **Im Browser fortfahren**.
 
 Das App-Symbol erscheint nun auf deinem Startbildschirm. Tippe darauf, um das Mitgliederportal zu öffnen.
 
 ## Nach der Installation {#after-installing}
 
-Nach der Installation öffnet sich die PWA direkt im Mitgliederportal in einem eigenen Vollbildfenster. Wenn du die Installationsseite aus der installierten App öffnest, zeigt sie "Alles bereit!" anstelle der Schritte. Du kannst:
+Nach der Installation öffnet sich die PWA direkt im Mitgliederportal in einem eigenen Vollbildfenster. Wenn du die Installationsseite selbst installierst, wechselt sie zu „Alles bereit!“; öffnest du die Installationsseite aus der installierten App, gelangst du einfach zur Startseite. Du kannst:
 
 - Dich mit deinem bestehenden ChurchApps-Konto anmelden
 - Auf alle Mitgliederfunktionen zugreifen, die deine Gemeinde aktiviert hat -- Gruppen, Spenden, Check-in, Dienstpläne und mehr

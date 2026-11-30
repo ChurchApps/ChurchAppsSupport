@@ -55,7 +55,7 @@ B1 内置了适用于聊天平台的 **Connector Type**。当你以 **Slack** �
 
 从列表中重新打开该 webhook，然后点击 **Send Test Event**。B1 会发送你所勾选的第一个事件的示例，因此在一两秒内，你的 Slack 频道中就会出现类似以下的讯息：
 
-> 💝 New donation: $50.00
+> 💝 新奉献：$50.00，来自 Sample Person
 
 同时，同一画面的 **Recent Deliveries** 表格中会出现一列，状态为 `succeeded`。完成！
 
@@ -85,15 +85,27 @@ B1 内置了适用于聊天平台的 **Connector Type**。当你以 **Slack** �
 |---|---|
 | `person.created` | 👤 已新增人员：Jordan Rivera |
 | `person.updated` | 👤 人员已更新：Jordan Rivera |
+| `person.destroyed` | 👤 有人员被删除 |
 | `group.created` | 👥 已建立新小组：Tuesday Bible Study |
-| `group.member.added` | ➕ 有人加入了小组 |
-| `donation.created` | 💝 新奉献：$50.00 |
-| `donation.updated` | 💝 奉献已更新：$75.00 |
-| `attendance.recorded` | ✅ 已记录出席 |
-| `form.submission.created` | 📝 已收到新的表单提交 |
+| `group.updated` | 👥 小组已更新：Tuesday Bible Study |
+| `group.destroyed` | 👥 有小组被删除 |
+| `group.member.added` | ➕ Jordan Rivera 已加入 Tuesday Bible Study |
+| `group.member.removed` | ➖ Jordan Rivera 已从 Tuesday Bible Study 移除 |
+| `household.created` | 🏠 新家庭：Rivera |
+| `household.updated` | 🏠 家庭已更新：Rivera |
+| `household.destroyed` | 🏠 有家庭被删除 |
+| `donation.created` | 💝 新奉献：$50.00，来自 Jordan Rivera |
+| `donation.updated` | 💝 奉献已更新：$75.00，来自 Jordan Rivera |
+| `attendance.recorded` | ✅ 已为 Jordan Rivera 记录出席 |
+| `session.created` | 📋 已为 Tuesday Bible Study 建立新的出席场次 |
+| `form.submission.created` | 📝 已收到新的表单提交：Connect Card |
 | `event.created` | 📅 新活动：Easter Service |
+| `event.updated` | 📅 活动已更新：Easter Service |
+| `event.destroyed` | 📅 有活动被删除 |
 
-完整清单请参阅 [webhook 事件目录](/docs/developer/api/webhooks#event-catalog)——其中任何事件都可以路由到 Slack／Discord。
+没有关联捐款人的奉献会略去姓名；非美元的金额会显示为类似 *50.00 EUR* 的格式。
+
+完整清单请参阅 [webhook 事件目录](/docs/developer/api/webhooks#event-catalog)——其中任何事件都可以路由到 Slack／Discord。没有专属讯息的六个事件（`group.member.requested`、`attendance.checkout`、`registration.created`、`registration.cancelled`、`list.member.added` 和 `list.member.removed`）会以铃铛加上事件名称的形式发布，例如 *🔔 registration.created*。
 
 ## 每个主题使用一个频道 {#one-channel-per-topic}
 
@@ -107,15 +119,15 @@ B1 内置了适用于聊天平台的 **Connector Type**。当你以 **Slack** �
 
 ## 检视传送记录 {#inspecting-deliveries}
 
-webhook 编辑器中的 **Recent Deliveries** 表格会显示最近 50 次的传送尝试。点击某一列，即可查看实际送出的内容，以及所返回的回应。对于 Slack 连接器，传送的内容是 `{"text":"💝 New donation: $50.00"}`——而不是原始的 `{event,churchId,...}` 数据包——因为 B1 会在传送前进行重新格式化。
+webhook 编辑器中的 **Recent Deliveries** 表格会显示最近 50 次的传送尝试。点击某一列，即可查看实际送出的内容，以及所返回的回应。对于 Slack 连接器，传送的内容是 `{"text":"💝 New donation: $50.00 from Jordan Rivera"}`——而不是原始的 `{event,churchId,...}` 数据包——因为 B1 会在传送前进行重新格式化。
 
 如果传送失败（B1 仍在重试时会显示黄色的 `failed` 标记，放弃后则显示红色的 `exhausted` 标记），**Response** 栏会显示 HTTP 状态码，该列的对话框则会显示回应内容，让你确切看到 Slack 或 Discord 不接受的原因——通常是网址复制粘贴时出错。点击 **Redeliver** 即可重新传送该次内容。
 
 ## 故障排除 {#troubleshooting}
 
 - **没有出现任何讯息，且传送状态为 `400`**——通常是 Connector Type 设为 **Standard**，但网址却是 Slack／Discord 的网址。Slack／Discord 会拒绝原始数据包。请将下拉菜单切换为 **Slack** 或 **Discord**，然后重新发送测试。
-- **Webhook 自动停用**——B1 会针对每次失败的传送重试约五天。如果连续三次传送都耗尽了重试次数，B1 会关闭该 webhook（其状态会显示为 **Disabled**）。请修正网址（或在 Slack／Discord 中轮替网址），重新开启 **Active**，然后保存。
-- **讯息已送达但缺少详细内容**——所有聊天平台都会限制讯息大小。B1 的讯息在设计上为单行文字；如需更丰富的通知，请使用 [Zapier](./zapier.md) 或 [Make](./make.md)，透过其 Slack 操作组合更完整的 Slack 讯息。
+- **Webhook 自动停用**——B1 会针对每次失败的传送以逐渐拉长的间隔重试约十一天。如果连续三次传送都耗尽了重试次数，B1 会关闭该 webhook（其状态会显示为 **Disabled**）。请修正网址（或在 Slack／Discord 中轮替网址），重新开启 **Active**，然后保存。
+- **讯息已送达但缺少详细内容**——所有聊天平台都会限制讯息大小。B1 的讯息在设计上为单行文字；如需更丰富的通知，请使用 [Zapier](./zapier.md)，透过其 Slack 操作组合更完整的 Slack 讯息。
 
 ## 日后切换 Connector Type {#switching-connector-types-later}
 
@@ -124,5 +136,4 @@ webhook 编辑器中的 **Recent Deliveries** 表格会显示最近 50 次的传
 ## 另见 {#see-also}
 
 - [Zapier](./zapier.md)：用于由 B1 事件触发的多步骤工作流程
-- [Make](./make.md)：可视化的场景构建器
 - [Webhook（开发者参考）](/docs/developer/api/webhooks)：若你要将 webhook 指向自己的服务器，可参阅完整的数据包与签名格式

@@ -24,7 +24,7 @@ description: "通过 Zapier 将 Donorbox 连接到 B1 Admin，使线上奉献自
 
 | 方向 | Donorbox 触发器 | B1 操作 |
 |---|---|---|
-| Donorbox → B1 | New or Updated Donation（即时） | Find Person → Add Donation |
+| Donorbox → B1 | New or Updated Donation（即时） | Find or Create Person → Add Donation |
 | Donorbox → B1 | New or Updated Donor | Create Person |
 | Donorbox → B1 | New or Updated Plan（定期） | Find Person → Add Donation（以 Plan ID 作为备注） |
 
@@ -45,7 +45,7 @@ Donorbox 的触发器为**即时**触发——真实奉献发生后数秒内即�
 ### 2. 建立"记录奉献"的 Zap {#2-build-the-record-a-donation-zap}
 
 1. **触发器**——Donorbox：New Donation。使用 Donorbox 的 API 密钥连接（在 Donorbox 中：*Account → Profile → API Settings*）。
-2. **操作**——B1.church：Find Person。将触发器中的捐献者电子邮件映射到 *Email* 字段。
+2. **操作**——B1.church：Find or Create Person。将触发器中的捐献者电子邮件映射到 *Email* 字段，并针对新捐献者映射其名字、姓氏和电子邮件。
 3. **操作**——B1.church：Add Donation。映射：
    - Person → 第 2 步的 ID
    - Amount → 触发器中的奉献金额
@@ -56,7 +56,7 @@ Donorbox 的触发器为**即时**触发——真实奉献发生后数秒内即�
 
 开启 Zap。之后每一笔通过 Donorbox 完成的真实奉献都会自动出现在 **B1Admin → Donations** 中。
 
-当没有人使用该电子邮件时，B1 的 *Find Person* 会以"No person found"错误停止 Zap，因此筛选步骤无法据此分支。若要处理首次奉献的捐献者，请为 Find Person 步骤开启 Zapier 的错误处理，并在其错误路径中执行 B1.church：Create Person（映射名字、姓氏与电子邮件），然后以新人员的 ID 执行 Add Donation。或者，你也可以执行上方表格中的 *New Donor* → *Create Person* Zap，使捐献者在奉献送达前就已存在于 B1 中。
+*Find or Create Person* 会按完整的电子邮件地址匹配捐献者，若无人使用该电子邮件，则将其加入 B1，因此首次奉献的捐献者无需额外步骤。若你希望人工审阅未知的捐献者，请改用 *Find Person* 操作：当没有人使用该电子邮件时，它会以"No person found"错误停止 Zap。
 
 ## 常见范例 {#common-recipes}
 
@@ -81,7 +81,7 @@ Donorbox 的 *New or Updated Donation* 在编辑时也会触发。使用 Zapier 
 
 ## 故障排除 {#troubleshooting}
 
-- **"No person found" 错误**——该捐献者尚未存在于 B1 中（或是使用了不同的电子邮件奉献）。请加入上述的错误路径，并确认 API 密钥具有 `people:write`，以便 *Create Person* 能够执行。
+- **"No person found" 错误**——该 Zap 使用的是 *Find Person* 操作，而该捐献者尚未存在于 B1 中（或是使用了不同的电子邮件奉献）。请将该步骤改为 *Find or Create Person*，并确认 API 密钥具有 `people:write`，以便能够建立该人员。
 - **奉献金额看起来大了 100 倍或小了 100 倍**——Donorbox 在某些资料格式中以分为单位、在另一些格式中以元为单位。如有需要，请使用 *Formatter by Zapier — Numbers* 步骤除以 100。
 - **单笔奉献产生重复记录**——Donorbox 会同时触发 *New Donation* 和 *Updated Donation*。请筛选 `event_type = "donation.succeeded"`，或建立两个筛选条件互不重叠的 Zap。
 

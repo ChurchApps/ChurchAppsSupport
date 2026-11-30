@@ -1,7 +1,7 @@
 ---
 title: "Seus planos de culto no portal de membros do B1.church"
 sidebar_label: "Visualizando planos"
-description: "Confira suas atribuições de planos de culto no B1.church, aceite ou recuse solicitações, defina datas de indisponibilidade e revise seu histórico de serviço."
+description: "Confira suas atribuições de planos de culto no B1.church, aceite ou recuse solicitações, defina datas de indisponibilidade e preferências de escala, assine seu calendário de serviço e revise seu histórico de serviço."
 ---
 
 # Visualizando planos
@@ -28,33 +28,65 @@ A página Planos oferece uma visão clara de todos os planos de culto para os qu
 
 ## Acessando seus planos {#accessing-your-plans}
 
-1. Toque em **Planos** na barra de abas, na [página Mais](../getting-started/navigating.md#the-more-page), ou toque em **Todos os planos** na seção **Você está servindo** no Início.
+1. Toque em **Planos** na barra de abas (quando sua igreja tiver reservado um espaço para ele), na [página Mais](../getting-started/navigating.md#the-more-page), ou toque em **Todos os planos** na seção **Você está servindo** no Início.
 2. Você verá os planos em que está escalado.
 
 ## A página Planos {#the-plans-page}
 
-No topo da página, aparece quantas das suas próximas atribuições estão confirmadas e quantas ainda precisam de resposta, além de um botão **Inscrever-se para servir** que abre a página de [inscrição de voluntários](../serving/volunteer-signup.md). Abaixo disso, a página é organizada em seções:
+No topo da página, aparece quantas das suas próximas atribuições estão confirmadas ("3 confirmadas", contando as aceitas e as confirmadas) e, quando há alguma aguardando, quantas ainda precisam de resposta ("· 1 precisa de resposta"), além de um botão **Inscrever-se para servir** que abre a página de [inscrição de voluntários](../serving/volunteer-signup.md). Abaixo disso, a página é organizada em seções:
 
-- **Precisa da sua resposta** -- Atribuições que você ainda não respondeu, cada uma com os botões **Aceitar** e **Recusar**, para que você possa responder sem abrir o plano. Ao tocar em **Recusar**, a confirmação é solicitada primeiro. Só aparece quando algo está aguardando você.
-- **Próximos** -- Suas próximas três atribuições. Toque em **Todos os próximos** para ver as demais.
-- **Datas de indisponibilidade** -- Datas em que você não pode servir. Toque em **Adicionar datas**, escolha uma **Data de início** e uma **Data de término** e toque em **Salvar**. Toque em **Remover** ao lado de uma indisponibilidade para excluí-la. Os líderes de equipe veem essas datas para poder escalar você de acordo.
-- **Anteriores** -- Quantas vezes você serviu neste ano e quando serviu pela última vez (ou "Nenhuma atribuição anterior." se você ainda não serviu). Toque em **Atribuições anteriores** para ver a lista completa, que você pode filtrar por ano.
+- **Precisa da sua resposta** -- Atribuições que você ainda não respondeu, cada uma com os botões **Aceitar** e **Recusar**, para que você possa responder sem abrir o plano. Ao tocar em **Recusar**, a confirmação é solicitada primeiro, e você pode informar um motivo. Quando mais de uma solicitação está aguardando, toque em **Aceitar todas** para aceitá-las de uma vez. Só aparece quando algo está aguardando você.
+- **Próximos** -- Suas próximas três atribuições que você já respondeu. Toque em **Todos os próximos** (exibido quando você tem mais de três atribuições futuras no total) para ver a lista completa, que inclui as que ainda aguardam resposta, com o selo **Precisa de resposta**; toque em **Voltar para Planos** para retornar. Se nada estiver agendado, aparece "Nenhum horário de serviço próximo."
+- **Datas de indisponibilidade** -- Datas em que você não pode servir. Toque em **Adicionar datas**, escolha uma **Data de início** e uma **Data de término** (ambas começam hoje) e toque em **Salvar**. Cada indisponibilidade mostra seu intervalo (ou a data única), e só são listadas as que ainda não terminaram ("Nenhuma data de indisponibilidade." quando não há nenhuma). Toque em **Remover** ao lado de uma indisponibilidade e confirme **Excluir** na janela **Excluir data de indisponibilidade?** para apagá-la. Os líderes de equipe veem essas datas para poder escalar você de acordo, e a tela de [inscrição de voluntários](../serving/volunteer-signup.md#conflict-flags-in-the-member-portal) sinaliza as posições que caem nelas.
+- **Preferências de escala** -- Com que frequência e em que horários você prefere servir. Veja [Preferências de escala](#scheduling-preferences).
+- **Calendário de serviço** -- Uma assinatura de calendário dos horários que você aceitou. Veja [Adicionando seus horários de serviço ao seu calendário](#serving-calendar).
+- **Anteriores** -- Quantas vezes você foi escalado neste ano e sua atribuição passada mais recente ("5 vezes em 2026 · Último serviço 16 nov 2026, Recepção"), ou "Nenhuma atribuição anterior." se você ainda não serviu. A contagem inclui todas as atribuições passadas, qualquer que seja o status. Toque em **Atribuições anteriores** para ver a lista completa; use as pílulas de **Ano** (ou **Todos**) para filtrá-la. As atribuições passadas não mostram selo de status, a menos que você as tenha recusado.
 
-Cada atribuição mostra a **data do serviço**, o **nome do plano**, a sua **posição** e um selo de status -- **Aceito**, **Confirmado**, **Recusado**, **Aguardando resposta** ou **Precisa de resposta**, se você ainda não respondeu.
+Cada atribuição mostra a **data do serviço**, depois o **nome do plano** e a sua **posição** ("Culto de domingo de manhã · Recepção"), e um selo de status -- **Aceito**, **Confirmado**, **Recusado**, **Aguardando resposta** ou **Precisa de resposta**, se você ainda não respondeu.
 
 :::info
 Sua igreja pode enviar **lembretes** antes dos cultos para os quais você foi escalado, por e-mail e como notificação do aplicativo. Se sua igreja enviar mensagens de texto, você também pode recebê-las por SMS ativando **Mensagens de texto** nas suas [Preferências de notificação](../getting-started/notification-preferences.md). Se você ainda não respondeu, pode **Aceitar** ou **Recusar** diretamente pelo e-mail de lembrete -- sem precisar entrar.
+:::
+
+## Aceitando várias solicitações de uma vez {#accepting-several-requests-at-once}
+
+Quando mais de uma atribuição está aguardando em **Precisa da sua resposta**, um link **Aceitar todas** aparece no topo dessa seção. Toque nele para aceitar todas as solicitações pendentes de uma vez. Se alguma delas não puder ser aceita, ela continua na lista com uma nota como "Aceitas 2 de 3. As demais ainda precisam da sua resposta; tente de novo."
+
+## Preferências de escala {#scheduling-preferences}
+
+Diga aos seus escaladores como você prefere servir. Eles e a escala automática da igreja usam essas preferências ao preencher as posições.
+
+1. Na página Planos, encontre **Preferências de escala** e toque em **Editar**.
+2. Preencha qualquer um destes campos:
+   - **Máximo de vezes por mês** -- o número máximo de vezes que você quer servir em um mês. Deixe em branco para não ter limite. Precisa ser um número inteiro igual ou maior que 1; caso contrário, a janela diz "Informe um número inteiro igual ou maior que 1, ou deixe em branco." e você não consegue salvar.
+   - **Horários de culto preferidos** -- os cultos em que você prefere servir, por exemplo "9:00 am" ou "Primeiro culto". Separe vários com vírgulas.
+   - **Família** -- **Escalem-nos juntos**, **Não no mesmo dia** ou **Sem preferência**.
+3. Toque em **Salvar**.
+
+A seção mostra então suas preferências -- **Sem limite** quando você deixou o máximo em branco, e **Qualquer horário** quando não informou horários preferidos -- ou **Nenhuma preferência definida.** se você ainda não definiu nenhuma. Se salvar falhar, você verá "Não foi possível salvar suas preferências. Tente de novo." A equipe pode ver e alterar as mesmas preferências no B1 Admin (veja [Preferências de escala](../../b1-admin/serving/plans.md#scheduling-preferences)).
+
+## Adicionando seus horários de serviço ao seu calendário {#serving-calendar}
+
+A seção **Calendário de serviço** na página Planos permite ver sua escala no seu próprio aplicativo de calendário, como o Apple Calendar, o Google Agenda ou o Outlook.
+
+1. Na página Planos, encontre **Calendário de serviço** e toque em **Assinar**. A seção explica: "Adiciona os horários que você aceitou ao seu aplicativo de calendário. Qualquer pessoa com este link pode vê-los."
+2. Seu dispositivo abre a assinatura no aplicativo de calendário. Confirme lá para adicioná-la.
+
+O calendário mostra as atribuições que você **aceitou**, com o plano, sua posição e os horários de culto em que você é necessário (ou um evento de dia inteiro se o plano não tiver horários). Solicitações que você não respondeu e atribuições que recusou não são incluídas. Seu aplicativo de calendário verifica as mudanças na própria frequência, então as atualizações podem demorar a aparecer.
+
+:::warning
+Qualquer pessoa com o seu link de calendário pode ver seus horários de serviço. Se você o compartilhou por engano, toque em **Redefinir link**. O link antigo deixa de funcionar imediatamente ("Link redefinido. O link antigo não funciona mais; assine novamente para manter seu calendário atualizado."); toque em **Assinar** novamente para adicionar o novo ao seu calendário.
 :::
 
 ## Vendo os detalhes do plano {#viewing-plan-details}
 
 Toque em qualquer plano para abri-lo. A página do plano mostra o nome do plano e a data do serviço no topo, seguidos destas seções:
 
-- **Sua atribuição** -- Cada posição para a qual você está escalado neste plano, com a equipe, seu status e os **Horários de culto** em que você é necessário. Se ainda não respondeu, toque em **Aceitar** ou **Recusar** aqui mesmo. **Recusar** pede confirmação primeiro.
-- **Ordem de culto** -- Os primeiros itens do culto, com a contagem de quantos são. Toque em **Ordem de culto completa** para ver tudo. Veja [Ordem de culto](./service-order.md) para mais detalhes.
-- **Equipes de serviço** -- Quem está servindo junto com você e em quais posições, com a contagem de pessoas e equipes (por exemplo, "10 servindo · 3 equipes"). Pessoas que recusaram a posição não são incluídas. Toque em **Todas as equipes** para ver todas as equipes e seus membros.
-- **Observações do plano** -- Quaisquer observações que o criador do plano tenha adicionado para a equipe.
-- **Downloads** -- Arquivos anexados ao conteúdo de lição do plano, se houver.
+- **Sua atribuição** -- Cada posição para a qual você está escalado neste plano, com a equipe, seu status e os **Horários de culto** em que você é necessário (cada um com seu nome, data, início e término). Se ainda não respondeu, toque em **Aceitar** ou **Recusar** aqui mesmo. **Recusar** pede confirmação primeiro.
+- **Ordem de culto** -- Os cinco primeiros itens do culto, com a contagem de quantos são ("12 itens"). Se a ordem do culto do plano vier diretamente de uma lição agendada, os três primeiros itens da lição são mostrados no lugar, precedidos do nome da lição. Toque em **Ordem de culto completa** para ver tudo. Veja [Ordem de culto](./service-order.md) para mais detalhes.
+- **Equipes de serviço** -- Quem está servindo junto com você e em quais posições, como pílulas ("Ana Lima · Recepção"), com a contagem de pessoas e equipes (por exemplo, "10 servindo · 3 equipes"). Pessoas que recusaram a posição não são incluídas. Toque em **Todas as equipes** para ver todas as equipes e seus membros.
+- **Observações do plano** -- Quaisquer observações que o criador do plano tenha adicionado para a equipe. Só é exibida quando há observações.
+- **Downloads** -- Arquivos anexados ao conteúdo de lição do plano, se houver. Eles abrem em uma nova aba.
 
 Toque em **Voltar para** *nome do plano* no topo da ordem de culto completa ou da lista de equipes para retornar ao plano.
 
@@ -65,15 +97,22 @@ Se surgir algo depois que você aceitou, ainda é possível desistir pela págin
 1. Abra o plano e encontre sua posição em **Sua atribuição**. Ela mostra um selo **Aceito**.
 2. Toque no link vermelho **Recusar** abaixo da posição.
 3. Uma confirmação pergunta **Recusar esta atribuição?** -- "Seus líderes de equipe serão avisados de que você não pode mais servir nesta posição."
-4. Toque em **Recusar** para confirmar, ou em **Cancelar** para manter a atribuição.
+4. Opcionalmente, digite uma breve nota em **Motivo (opcional)**, como "Viajando".
+5. Toque em **Recusar** para confirmar, ou em **Cancelar** para manter a atribuição.
 
-Seu status muda para **Recusado**. A mesma confirmação aparece sempre que você toca em **Recusar** -- na página do plano, em **Precisa da sua resposta** na página Planos, ou em **Você está servindo** no Início --, para que um toque errado nunca recuse uma atribuição por engano.
+Seu status muda para **Recusado**. A mesma confirmação, com a mesma caixa **Motivo (opcional)**, aparece sempre que você toca em **Recusar** -- na página do plano, em **Precisa da sua resposta** na página Planos, ou em **Você está servindo** no Início --, para que um toque errado nunca recuse uma atribuição por engano. Recusar pelo botão **Recusar** de um e-mail de lembrete também oferece a caixa **Motivo (opcional)**.
+
+:::info
+Se você informar um motivo, ele é acrescentado à notificação que os líderes do seu ministério recebem quando você recusa. Só eles e a equipe que pode editar planos o veem. O motivo é limitado a uma linha de até 255 caracteres.
+:::
 
 ## Aceitando uma atribuição recusada {#accepting-a-declined-assignment}
 
 Mudou de ideia depois de recusar? Abra o plano; na sua posição, que mostra um selo **Recusado**, toque em **Aceitar**. Seu status volta para **Aceito**.
 
 Os links **Recusar** e **Aceitar** só ficam disponíveis até o fim do seu horário de culto -- depois disso, sua atribuição não pode mais ser alterada pela página do plano.
+
+Se um plano não puder ser aberto -- foi removido ou não é compartilhado com você --, a página diz "Plano indisponível" com um link **Voltar para Planos**.
 
 Se você nunca respondeu a uma atribuição e o horário de culto já passou, a página do plano mostra um selo **Resposta encerrada** no lugar de **Aceitar** e **Recusar**, com a observação *"Este horário de serviço já passou, então você não pode mais responder."*
 
@@ -90,7 +129,7 @@ Toque em **Ensinar** para abrir uma apresentação de lição imersiva, em tela 
 A visão Ensinar organiza o conteúdo da lição em seções. Você pode:
 
 - Tocar em **Seções** no topo para ver a lista de seções e ir diretamente a qualquer parte da lição
-- Rolar pelo conteúdo da lição -- o cabeçalho mostra em qual seção você está (por exemplo, "Seção 2 de 5")
+- Rolar pelo conteúdo da lição -- o cabeçalho mostra em qual seção você está e o nome dela (por exemplo, "Seção 2 de 5 · Louvor")
 - Clicar em itens de mídia (vídeos, imagens, atividades) para vê-los em uma janela modal; links de áudio (gravações de músicas, trechos de sermões) tocam na própria página, com um player de áudio integrado
 - Ver os tipos de ação formatados de maneira distinta: **Diga** aparece em balões de conversa, **Faça** em negrito, e **Observação** em destaques de realce
 

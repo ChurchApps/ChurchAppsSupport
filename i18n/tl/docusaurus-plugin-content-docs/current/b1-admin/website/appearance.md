@@ -24,35 +24,37 @@ Hinahayaan ka ng pahinang Appearance na i-customize ang kabuuang itsura ng websi
 
 1. Sa B1 Admin, buksan ang [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (ang search bar sa itaas-kaliwa) at palawakin ang **Website**.
 2. I-click ang **Appearance**.
-3. Bubukas ang pahinang **Site Styles**. Ipinapakita ng card na **Theme, fonts & footer** ang listahan ng **Style Settings** sa kaliwa at preview ng sample na site sa kanan. Sa ibaba nito ang mga card na **Announcement & widgets** at **Redirects & analytics**.
+3. Bubukas ang pahinang **Site Styles**. Ipinapakita ng card na **Theme, fonts & footer** ang listahan ng **Style Settings** sa kaliwa at preview ng sample na site sa kanan. Gaya ng nakasaad sa pahina, sample na site ito na may iyong mga kulay, font, at logo, hindi ang aktuwal mong nilalaman; ina-apply din nito ang iyong custom CSS para makita mo ang epekto nito. Sa ibaba nito ang mga card na **Announcement & widgets** at **Redirects & analytics**.
+
+Kung may higit sa isang website ang iyong simbahan, gamitin ang site switcher sa header para piliin kung aling site ang ie-edit mo ang mga style. Tingnan ang [Appearance and Multiple Websites](#appearance-and-multiple-websites).
 
 ## Color Palette {#color-palette}
 
 1. I-click ang **Color Palette** sa panel na Style Settings.
-2. Makikita mo ang **Base Colors** (light, accent, at dark na shade) at **Semantic Colors** (Primary, Secondary, Success, Warning, at Error).
+2. Sa ilalim ng **Color Values**, makikita mo ang limang **Base Colors** -- **Light** (pinakamaputing shade, para sa background ng seksyon), **Light Accent** (malambot na accent para sa banayad na background), **Accent** (pangunahing accent para sa mga button at highlight), **Dark Accent** (malalim na accent para sa heading at link), at **Dark** (pinakamadilim na shade, para sa body text) -- at ang **Semantic Colors**: **Primary** (mga pangunahing button at link), **Secondary**, **Success**, **Warning**, at **Error**. Ang base colors ang mga swatch na inaalok saanman sa page editor; ang semantic colors ang nagpapaandar sa mga pagpipilian ng **Color** ng elementong **Button Link** at sa mga mensahe ng status.
 3. I-click ang alinmang color swatch para buksan ang color picker. I-drag ang selector o maglagay ng hex value para piliin ang kulay mo.
-4. Ipinapakita ng **Color Combinations Preview** kung paano nagtutugma ang mga napili mong kulay.
-5. Gamitin ang **Suggested Palettes** para magsimula sa paunang-dinisenyong color scheme. Ang pag-click sa isang palette ay naglo-load lamang ng mga kulay nito sa editor.
+4. Ipinapakita ng **Color Combinations Preview** ang bawat pares ng iyong base colors bilang background at teksto, para makita mo kung alin ang maganda sa mata kapag magkasama.
+5. Gamitin ang **Suggested Palettes** (labing-anim na handang scheme, **Palette 1** hanggang **Palette 16**) para magsimula sa paunang-dinisenyong color scheme. Ang pag-click sa isang palette ay naglo-load lamang ng limang base colors nito sa editor; nananatili ang iyong semantic colors.
 6. I-click ang **Save Palette** para ilapat ang mga kulay sa site, o **Cancel** para itapon ang mga ito.
 
 ## Typography {#typography}
 
 1. I-click ang **Fonts** sa panel na Style Settings.
-2. I-click ang button na **Heading Font** o **Body Font** para buksan ang **Select a Font** browser, na naglilista ng Google Fonts ayon sa kasikatan, sampu kada pahina. I-type sa **Search** para hanapin ang font ayon sa pangalan, o gamitin ang **Category Filter** (Serif, Sans Serif, Display, Handwriting, o Monospace). I-click ang font para piliin ito. Maaari mo ring i-click ang isa sa **Popular Font Combinations** para sabay na itakda ang parehong font.
+2. I-click ang button na **Heading Font** o **Body Font** para buksan ang **Select a Font** browser, na naglilista ng Google Fonts ayon sa kasikatan, sampu kada pahina, at may linyang **Sample** na nakasulat sa font na iyon. I-type sa **Search** para hanapin ang font ayon sa pangalan, o gamitin ang **Category Filter** (**Serif**, **Sans Serif**, **Display**, **Handwriting**, o **Monospace**). I-click ang font para piliin ito. Maaari mo ring i-click ang isa sa **Popular Font Combinations** -- mga pares ng Open Sans, Montserrat, Oswald, Roboto, Poppins, Playfair Display, Lato, Raleway, at Inter -- para sabay na itakda ang parehong font. Ipinapakita ng **Typography Preview** ang heading at body text sa kasalukuyan mong mga pagpili.
 3. I-click ang **Save Fonts** para ilapat ang iyong mga pagpili ng font.
-4. Para ayusin ang hierarchy ng laki para sa Heading 1 hanggang Heading 4, i-click ang **Typography Scale** sa panel na Style Settings. Gamitin ang mga field na **Type Scale** multiplier, **Base Size**, at **Line Height** para pinuhin, pagkatapos i-click ang **Save Typography**.
+4. Para ayusin ang hierarchy ng laki para sa Heading 1 hanggang Heading 4, i-click ang **Typography Scale** sa panel na Style Settings. Itakda ang **Base Size (px)** para sa body text (12 hanggang 24, default 16), ang multiplier na **Type Scale** na ina-apply sa bawat antas ng heading (1.1 hanggang 2, default 1.25), at ang **Line Height** para sa body text (1 hanggang 2.5, default 1.6). Ipinapakita ng **Preview** ang resultang laki sa pixel ng bawat heading at ng maliit na teksto. I-click ang **Save Typography**.
 
 ## Spacing {#spacing}
 
 1. I-click ang **Spacing Scale** sa panel na Style Settings.
-2. Ayusin ang mga spacing value mula Extra Small hanggang Extra Large. May mga praktikal na halimbawang nagpapakita kung paano nakakaapekto ang bawat value sa layout.
-3. I-click ang **Save Spacing** para ilapat ang mga value sa buong site mo.
+2. Ayusin ang anim na **Spacing Values** sa pixel: **Extra Small** (default 4), **Small** (8), **Medium** (16), **Large** (24), **Extra Large** (32), at **2X Large** (48). Ang **Practical Examples** sa ibaba -- isang hanay ng icon, isang card, isang hero section, at isang full-width na banner -- ay nagre-redraw habang nagta-type ka para makita mo kung paano nakakaapekto ang bawat value sa layout.
+3. I-click ang **Save Spacing** para ilapat ang mga value sa buong site mo. Ito rin ang mga hakbang na sinusundan ng mga spacing handle ng page editor.
 
 ## Logo at Branding {#logo-and-branding}
 
 1. I-click ang **Logo** sa panel na Style Settings.
-2. I-upload ang iyong **Light Background Logo** at **Dark Background Logo**. Gumamit ng mga larawang may transparent na background at 4:1 na aspect ratio para sa pinakamagandang resulta.
-3. Mag-upload ng **Social Media Image** para sa link preview at **Favicon** para sa icon ng browser tab.
+2. Sa ilalim ng **Main Logos**, i-click ang **Upload Light Background Logo** at **Upload Dark Background Logo** (o ang **Edit ...** para palitan ang isa). Bawat isa ay nagbubukas ng crop tool na naka-lock sa 4:1 na hugis at sine-save sa 1280 x 320 pixel, kaya gumamit ng pahalang na logo na may transparent na background.
+3. Sa ilalim ng **SEO & Browser Assets**, mag-upload ng **Social Media Image** para sa link preview (cina-crop sa 1200 x 630) at **Favicon** para sa icon ng browser tab (parisukat, sine-save sa 400 x 400; awtomatikong gumagawa ng maliit na 16 x 16 na kopya). Ang social media image ang larawang lumalabas kapag may nagbahagi ng link sa iyong site sa Facebook, sa text, o sa ibang app. Ina-crop mo ito sa malapad na hugis na 1200 x 630 pixel, at sine-save ito nang eksakto gaya ng pagkakacrop, pinupuno ang buong preview nang walang border.
 4. Opsyonal na maglagay ng **PWA Short Name** (hanggang 12 karakter) -- ang pangalang ipinapakita sa ilalim ng app icon ng simbahan mo kapag may nagdagdag nito sa home screen ng kanyang telepono.
 5. I-click ang **Save Changes**. Hindi maiimbak ang mga na-upload na larawan hangga't hindi ka nagse-save, kaya kung susubukan mong isara o i-reload muna ang browser tab, babalaan ka ng browser na may hindi pa naseseguradong pagbabago.
 
@@ -74,7 +76,7 @@ Para sa detalyadong tagubilin, tingnan ang [Navigation Styles](./navigation-styl
 
 ## Site Footer {#site-footer}
 
-I-click ang **Site Footer** sa panel na Style Settings para buksan ang footer mo sa block editor. Buuin ito tulad ng alinmang seksyon ng pahina -- halimbawa, ang address mo, mga oras ng serbisyo, at social link -- at i-click ang **Exit** kapag tapos ka na. Lumalabas ang footer sa ibaba ng bawat pahinang gumagamit ng layout na **Header & Footer**. May sariling footer ang bawat isa sa iyong mga website.
+I-click ang **Site Footer** sa panel na Style Settings para buksan ang footer mo sa block editor (sa unang pagkakataon, gagawa ang B1 ng blangkong block na pinangalanang **Site Footer** para sa iyo). Buuin ito tulad ng alinmang seksyon ng pahina -- halimbawa, ang address mo, mga oras ng serbisyo, at social link -- at i-click ang **Exit** kapag tapos ka na. Lumalabas ang footer sa ibaba ng bawat pahinang gumagamit ng layout na **Header & Footer**; hangga't wala kang nilalaman dito, makikita ng mga bisita ang default na footer na may logo mong dark-background, pangalan ng simbahan, at address. May sariling footer ang bawat isa sa iyong mga website. Maaari mo ring buksan ang footer mula sa kahit anong pahina sa editor sa pamamagitan ng **More** (⋮) > **Edit site footer**. Tingnan ang [Your Site Footer Is a Block](./blocks.md#your-site-footer-is-a-block).
 
 ## Announcement at Mga Widget {#announcement--widgets}
 
@@ -95,7 +97,7 @@ Alisin ang check sa **Enabled** at i-click ang **Save** para i-off ang isang wid
 Ang card na **Redirects & analytics** (sa ibaba ng Style Settings) ay naglalaman ng dalawang magkaibang setting na karaniwang kailangan:
 
 - **Analytics** -- Ilagay ang iyong **GA4 Measurement ID** (format na `G-XXXXXXXXXX`) at i-click ang **Save** para subaybayan ang trapiko ng bisita sa iyong website. Sinusubaybayan din ng parehong ID ang mga page view sa B1 app ng simbahan mo (ang member portal sa `/mobile`, kasama ang naka-install na app), na minarkahan ng `display_mode` na `installed` o `browser` para malaman mo sa Google Analytics kung alin ang bisita mula sa naka-install na app at alin ang mula sa browser.
-- **Redirects** -- Imapa ang lumang URL path sa bago, para patuloy na gumana ang mga link sa pahinang inilipat o pinalitan ng pangalan sa halip na mag-404. Ilagay ang lumang **From Path** at ang bagong **To Path**, pagkatapos i-click ang **Add**. Agad na naiimbak ang redirect at nakalista sa itaas ng mga field; i-click ang delete icon nito para alisin. Naka-save sa lowercase ang mga path, may nangungunang slash at walang trailing slash. May prayoridad din ang redirect kaysa sa mga built-in na pahina ng B1 (`/sermons`, `/stream`, `/donate`, `/bible`, at `/votd`), kaya maaari mong ipadala ang address na iyon sa ibang lugar (halimbawa, sa sarili mong sermon page o sa YouTube channel). Hindi nito pinapalitan ang pahinang ginawa mo sa mismong address na iyon. Burahin muna ang pahinang iyon kung gusto mong magkabisa ang redirect.
+- **Redirects** -- Imapa ang lumang URL path sa bago, para patuloy na gumana ang mga link sa pahinang inilipat o pinalitan ng pangalan sa halip na mag-404. Ilagay ang lumang **From Path** at ang bagong **To Path**, pagkatapos i-click ang **Add**. Agad na naiimbak ang redirect at nakalista sa itaas ng mga field; i-click ang delete icon nito para alisin. Naka-save sa lowercase ang mga path, may nangungunang slash at walang trailing slash. Kinakailangan ang parehong path, hindi maaaring magkapareho ang mga ito, at hanggang 200 redirect ang maaaring magkaroon ang isang simbahan. May prayoridad din ang redirect kaysa sa mga built-in na pahina ng B1 (`/sermons`, `/stream`, `/donate`, `/bible`, at `/votd`), kaya maaari mong ipadala ang address na iyon sa ibang lugar (halimbawa, sa sarili mong sermon page o sa YouTube channel). Hindi nito pinapalitan ang pahinang ginawa mo sa mismong address na iyon. Burahin muna ang pahinang iyon kung gusto mong magkabisa ang redirect.
 
 ## Custom CSS at JavaScript {#custom-css-and-javascript}
 
@@ -114,7 +116,13 @@ Nagpapatupad ang iyong site ng Content Security Policy na humaharang sa mga inli
 
 ## Style Themes {#style-themes}
 
-Kung gusto mo ng mabilisang panimulang punto, ang **Suggested Palettes** sa seksyong Color Palette ay nag-aalok ng mga paunang-gawang tema na may magkakatugmang kulay. I-click ang isa para i-load ito, ayusin ang anumang kulay na gusto mo, pagkatapos i-click ang **Save Palette**.
+Kung gusto mo ng mabilisang panimulang punto, ang **Suggested Palettes** sa seksyong Color Palette ay nag-aalok ng mga paunang-gawang tema na may magkakatugmang kulay. I-click ang isa para i-load ito, ayusin ang anumang kulay na gusto mo, pagkatapos i-click ang **Save Palette**. Nagtatakda rin ng pares ng palette at font ang isang [site template](./site-templates.md), pero sa site lamang na hindi pa nakapag-save ng palette kailanman.
+
+## Appearance at Maraming Website {#appearance-and-multiple-websites}
+
+Kung may [higit sa isang website](./managing-pages.md#multiple-websites) ang iyong simbahan, ang mga setting ng **Color Palette**, **Fonts**, **Typography Scale**, **Spacing Scale**, **Navigation**, **CSS & Javascript**, at **Site Footer** ay pag-aari ng site na napili sa site switcher. Ang bagong site ay nagsisimulang ipakita ang mga style ng pangunahing website; sa unang pag-save mo ng alinman sa mga setting na ito para dito, magkakaroon ito ng sariling kopya, at maaaring magkaiba na ang dalawang site mula noon.
+
+Ang mga setting ng **Logo**, **Announcement & widgets**, at **Redirects & analytics** ay pinagsasaluhan ng bawat website ng iyong simbahan.
 
 ## Mga Susunod na Hakbang {#next-steps}
 

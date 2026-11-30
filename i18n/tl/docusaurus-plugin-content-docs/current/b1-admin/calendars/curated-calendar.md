@@ -31,8 +31,8 @@ Pinagsasama-sama ng curated calendar ang mga event mula sa maraming grupo sa iis
 
 1. I-click ang pangalan ng bago mong calendar (o ang **Manage Events** sa row nito) para buksan ito.
 2. I-click ang **Add Group** sa itaas ng calendar. Lumalabas sa listahan ng **Groups in Calendar** sa kaliwang bahagi ng pahina ang mga grupong idinagdag mo.
-3. Pumili ng grupo sa **Select a Group**. Nakalista ang bawat grupo sa iyong simbahan, kasama ang mga grupong hindi ka miyembro.
-4. Piliin ang **Add all the events of the group**, o ang **Add specific events** at i-click ang mga event na gusto mo.
+3. Pumili ng grupo sa **Select a Group**. Nakalista ang bawat regular na grupo sa iyong simbahan, kasama ang mga grupong hindi ka miyembro (hindi kasama ang mga serving team).
+4. Piliin ang **Add all the events of the group**, o ang **Add specific events** at i-click ang mga event na gusto mo. Isa-isa lamang mapipili ang mga pampublikong event ng grupo.
 5. I-click ang **Save**.
 6. Ulitin ang prosesong ito para magdagdag ng kasing dami ng grupong gusto mong isama.
 
@@ -49,9 +49,13 @@ Idagdag ang lahat ng iyong aktibong ministry group para makagawa ng komprehensib
 Kapag na-set up na ang iyong curated calendar, maaari mo itong ibahagi sa ilang paraan:
 
 - **Ilagay sa iyong website** -- Magdagdag ng **Calendar** element sa isang page para ipakita ang calendar bilang month grid o bilang mga tile ng paparating na event, opsyonal na limitado sa mga event na may isang tag. Bawat event ay nagli-link sa sarili nitong page sa iyong site. Tingnan ang [Using the Calendar element](../website/page-editor.md#using-the-calendar-element).
-- **Mag-subscribe sa pamamagitan ng ICS** -- I-click ang **Subscribe** sa itaas ng calendar at piliin ang **Copy ICS Link**. Maaaring i-paste ng kongregasyon ang link na ito sa Google Calendar, Apple Calendar, Outlook, o anumang ibang calendar app para manatiling naka-sync.
-- **I-download ang ICS file** -- I-click ang **Subscribe** at piliin ang **Download ICS File** para i-import ang calendar sa isang calendar application.
-- **Print** -- I-click ang **Print** sa page ng calendar para sa printable na view.
+- **Ilagay sa website na nasa labas ng B1** -- I-click ang **Embed code** sa page ng calendar para sa code na maaari mong i-paste sa website na naka-host sa ibang lugar (tingnan ang [Embedding B1 on Your Own Website](../website/embedding.md)).
+- **Mag-subscribe sa pamamagitan ng ICS** -- I-click ang **Subscribe** sa itaas ng calendar at piliin ang **Copy ICS Link** (kinukumpirma ito ng "Copied to clipboard"). Maaaring i-paste ng kongregasyon ang link na ito sa Google Calendar, Apple Calendar, Outlook, o anumang ibang calendar app para manatiling naka-sync. Hindi kailangan ng login ang link, kaya maaari mo itong i-post sa iyong website o newsletter; ang calendar app ang nagre-refresh nito sa sarili nitong iskedyul, karaniwang bawat ilang oras. Kasama sa feed ang bawat pampublikong event ng calendar, kasama ang mga event ng grupo na idinagdag nang buo pati ang mga pinili mo nang isa-isa, at pinananatili ng mga paulit-ulit na event ang kanilang mga patakaran at mga nilaktawang petsa.
+- **I-download ang ICS file** -- I-click ang **Subscribe** at piliin ang **Download ICS File** para i-save ang isang beses na `calendar.ics` snapshot na maaaring i-import sa isang calendar application. Hindi tulad ng link, hindi nag-a-update ang na-download na file.
+- **Print** -- I-click ang **Print** sa page ng calendar para sa printable na buwan na may logo at pangalan ng iyong simbahan sa itaas. Tingnan ang [The Calendar Detail Page](./creating-calendars.md#the-calendar-detail-page).
+- **Ibahagi ang isang event** -- I-click ang isang event at piliin ang **Share** para sa sarili nitong link at QR code. Tingnan ang [Sharing an Event's Link](./creating-calendars.md#sharing-an-event-link). Nag-aalok din ang bawat pampublikong event page ng *Add to my calendar* na download ng event na iyon lamang.
+
+Ang [calendar ng bawat grupo](../groups/group-calendar.md#subscribing-to-the-calendar) ay may sarili nitong subscription link, kaya maaaring mag-subscribe ang maliit na grupo sa mga event nito lamang.
 
 :::info
 Kapag nagdagdag ng bagong event ang mga group leader sa kanilang [mga grupo](../groups/creating-groups.md), awtomatikong lumilitaw ang mga event na iyon sa iyong curated calendar. Hindi mo kailangang manu-manong i-update ang curated calendar sa tuwing may idinadagdag na bagong event.

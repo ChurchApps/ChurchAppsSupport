@@ -28,6 +28,7 @@ Sundin ang gabay na [Funds](../donations/funds.md) para i-set up ang iyong mga k
 1. Sa [Jump menu](../introduction.md#getting-around-with-the-jump-menu), piliin ang **Donations > Funds** at i-click ang **Add Fund**
 2. Gumawa ng pinakakaraniwan mong mga fund (hal., "General Fund", "Building Fund", "Missions")
 3. Lagyan ng check ang **Tax Deductible** sa mga fund na ang handog ay dapat lumabas sa taunang giving statement, at iwanang naka-check ang **Visible to Donors** sa mga fund na dapat mapili ng mga donor online
+4. Opsyonal, magdagdag ng **Description** sa bawat fund. Nakikita ito ng mga donor sa ilalim ng fund sa giving form
 
 :::tip
 Maaari kang magdagdag ng mas maraming fund anumang oras. Magsimula sa pinakakaraniwan mong kategorya ng giving.
@@ -58,7 +59,8 @@ Sundin ang mga gabay na [Online Giving Setup](../donations/online-giving-setup.m
 1. Magdagdag ng **Donation** tab sa iyong B1.church site (o ng **Donation** element sa isang page sa website builder)
 2. Ang iyong giving URL ay magiging: `https://yoursubdomain.b1.church/donate`
 3. Makakapagbigay ang mga miyembro nang hindi nagla-log in (public page) o mag-log in para sa naka-save na paraan ng bayad at kasaysayan ng donasyon
-4. Para dalhin ang mga donor nang diretso sa iisang fund, i-click ang **Giving Link** sa fund na iyon sa ilalim ng **Donations > Funds** para kopyahin ang link (o mag-download ng QR code) na may nakatakdang fund at halaga
+4. Para dalhin ang mga donor nang diretso sa iisang fund, i-click ang **Giving Link** sa fund na iyon sa ilalim ng **Donations > Funds** para kopyahin ang link (o mag-download ng QR code) na may nakatakdang fund at halaga. Para sa link sa mismong giving page, i-click ang **Giving Page Link** sa itaas ng Funds page
+5. Lagyan ng check ang **Start as a recurring gift** sa alinmang dialog para magbukas ang form sa **Recurring**, halimbawa para sa apela na "give monthly" (tingnan ang [Links That Start on a Recurring Gift](../donations/online-giving-setup.md#links-that-start-on-a-recurring-gift))
 
 ## Hakbang 4: Gumawa ng Test Donation {#step-4-make-a-test-donation}
 
@@ -102,6 +104,8 @@ Tumatanggap na ng online na donasyon ang iyong simbahan. Makakapagbigay ang mga 
 ## Mga Kaugnay na Artikulo {#related-articles}
 
 - [Funds](../donations/funds.md) — gumawa at mamahala ng mga kategorya ng donasyon
+- [Giving Settings Reference](../donations/giving-settings.md) — bawat provider, fee, at field ng statement, kasama ang **Transaction Fee** switch na nangangailangang sagutin ng mga donor ang bayarin
+- [Failed Recurring Gifts](../donations/failed-gifts.md) — ano ang nangyayari kapag tinanggihan ang recurring na card
 - [Batches](../donations/batches.md) — ayusin ang mga donasyon sa mga grupo
 - [Recording Donations](../donations/recording-donations.md) — manu-manong ilagay ang cash at check na donasyon
 - [Stripe Import](../donations/stripe-import.md) — ilipat ang mga online na transaksyon sa B1 Admin

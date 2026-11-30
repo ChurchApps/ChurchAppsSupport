@@ -28,7 +28,7 @@ description: "在 B1 Admin 中查看、打印和重新分配表单提交内容�
 该标签包含两张卡片：
 
 - **Form Submission Summary**（表单提交摘要）——对于每个多选、复选框和是/否问题，显示选择每个答案的人数统计。
-- **Form Submission Results**（表单提交结果）——所有回复的表格，并显示提交数量。每一行显示提交对象（人员表单上为 **Submitted For**（提交对象），独立表单上为 **Submitted By**（提交人），或 **Anonymous**（匿名））以及 **Submission Date**（提交日期），随后是表单中每个问题的一列，顺序与表单一致。如果你的表单问题很多，请左右滚动表格以查看其余列。点击某人的姓名即可打开其记录。
+- **Form Submission Results**（表单提交结果）——所有回复的表格，并显示提交数量。每一行显示提交对象（人员表单上为 **Submitted For**（提交对象），独立表单上为 **Submitted By**（提交人），或 **Anonymous**（匿名））以及 **Submission Date**（提交日期），随后是表单中每个问题的一列，顺序与表单一致。[分节标题](./creating-forms.md#adding-section-headings)不收集回答，因此在此处和导出文件中都不会有对应的列。如果你的表单问题很多，请左右滚动表格以查看其余列。点击某人的姓名即可打开其记录。
 
 点击任一卡片上的 **Export**（导出），即可将回复下载为 CSV 文件，每份提交占一行。点击 **Print**（打印）图标（打印机）可打印摘要和结果表格，页眉为你的教会名称。
 
@@ -74,7 +74,7 @@ description: "在 B1 Admin 中查看、打印和重新分配表单提交内容�
 - 处理活动或项目的付款
 
 :::info
-拥有 **Admin** 或 **View Only** 角色的表单成员可以访问 **Form Submissions** 标签。请通过 **Form Members** 标签管理角色，确保团队中合适的人员拥有其所需表单的访问权限。
+拥有 **Form Admin** 权限的人员，以及对该表单拥有 **Admin** 或 **View Only** 访问权限的表单成员，可以看到 **Form Submissions** 标签。仅拥有 **Edit Forms** 权限的人员则需从对应人员的记录中阅读其回答。请通过 **Form Members** 标签管理角色，确保团队中合适的人员拥有其所需表单的访问权限——参见[表单访问与权限](./form-access.md)。
 :::
 
 :::info
@@ -88,5 +88,6 @@ description: "在 B1 Admin 中查看、打印和重新分配表单提交内容�
 ## 后续步骤 {#next-steps}
 
 - 在[创建表单](./creating-forms.md)中学习如何构建和自定义表单
+- 使用[表单访问与权限](./form-access.md)决定谁可以阅读提交内容
 - 将表单提交中的人员添加到你的[人员名录](../people/adding-people.md)，以便持续跟进
 - [将表单关联到小组](./creating-forms.md#linking-a-form-to-a-group)，使其负责人可以阅读回答；或[自动将提交人加入小组](./creating-forms.md#automatically-adding-submitters-to-a-group)，使独立的报名表自动建立其自己的名单

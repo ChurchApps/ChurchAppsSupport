@@ -41,12 +41,14 @@ Quando um grupo usa a política **Solicitar**, todas as tentativas de entrada pa
 2. Clique no nome do grupo
 3. A seção **Membros** mostra quantas solicitações estão pendentes (por exemplo, "1 pendente"). Clique em **Todos os membros** -- as solicitações pendentes deste grupo aparecem em **Solicitações pendentes**, no topo da lista de membros
 
+Os líderes também podem aprovar ou recusar solicitações no B1.church, sem abrir o B1 Admin: uma lista de **Solicitações de entrada** aparece no topo da seção **Membros** da página do grupo. Veja [Aprovando solicitações como líder](../../b1-church/groups/join-requests.md#approving-requests-as-a-leader).
+
 ### Para Administradores {#for-administrators}
 
 Administradores com permissão de gerenciamento de grupos podem ver as solicitações pendentes de todos os grupos:
 
 1. No menu Jump, escolha **Pessoas > Grupos**
-2. Clique no botão **solicitações pendentes** no cabeçalho da página (por exemplo, "3 solicitações pendentes"). Ele só aparece quando há solicitações aguardando.
+2. Clique no botão **solicitações pendentes** no cabeçalho da página (por exemplo, "3 solicitações pendentes"). Ele só aparece para pessoas com a permissão **Editar Membros do Grupo** e somente quando há solicitações aguardando. Você também pode ir direto para **/groups/pending**.
 3. A página **Solicitações de entrada pendentes** lista todas as solicitações pendentes da igreja, com o grupo ao qual cada pessoa pediu para entrar ao lado do nome dela. Clique em **Grupos** no topo da página para voltar. Quando não há nada aguardando, a página mostra **Nenhuma solicitação pendente.**
 
 ## Analisando uma Solicitação de Entrada {#reviewing-a-join-request}

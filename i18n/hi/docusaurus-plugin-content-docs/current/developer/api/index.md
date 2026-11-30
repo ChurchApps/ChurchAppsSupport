@@ -69,4 +69,5 @@ API ES modules (`package.json` में `"type": "module"`) का उपयो
 - **[Connected Apps (OAuth)](./connected-apps.md)** -- तृतीय-पक्ष ऐप्स के लिए मल्टी-टेनेंट OAuth प्रवाह
 - **[Webhooks](./webhooks.md)** -- बाहरी सिस्टमों को push इवेंट सूचनाएँ
 - **[MCP Server](./mcp.md)** -- Model Context Protocol endpoint जो API को AI सहायकों के लिए उपलब्ध कराता है
+- **[Custom Person Fields](./custom-fields.md)** -- फ़ील्ड परिभाषाएँ, हर व्यक्ति के मान, और लोगों और सूचियों को उनके आधार पर फ़िल्टर करना
 - **[Endpoint Reference](./endpoints/index.md)** -- सभी मॉड्यूलों के लिए पूर्ण REST API दस्तावेज़ीकरण

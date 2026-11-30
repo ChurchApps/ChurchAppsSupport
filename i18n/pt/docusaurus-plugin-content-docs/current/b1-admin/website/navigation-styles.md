@@ -35,7 +35,7 @@ Você pode personalizar as cores dos dois modos de forma independente.
 2. Clique em **Aparência**
 3. Na lista **Configurações de estilo**, clique em **Navegação**
 
-O editor **Estilos da navegação** tem dois cartões: **Cabeçalho (sólido)** e **Cabeçalho sobre o destaque (transparente)**.
+O editor **Estilos da navegação** tem dois cartões: **Cabeçalho (sólido)** e **Cabeçalho sobre o destaque (transparente)**. Se a sua igreja tiver mais de um site, essas cores pertencem ao site selecionado no seletor de sites no topo da página Aparência.
 
 ## Configurando a navegação sólida {#configuring-solid-navigation}
 

@@ -99,7 +99,7 @@ description: "B1.church가 서브도메인과 커스텀 도메인을 올바른 �
 
 교회는 B1Admin에서 **Disable Public Website**(교회 수준 콘텐츠 설정 `hidePublicSite = "true"`)를 켤 수 있습니다. 그러면 사이트는 교인 대상 경로만 제공합니다.
 
-- **B1App 미들웨어**는 서브도메인을 조회하고(`/membership/churches/lookup`, 그다음 `/content/settings/public/:churchId`), 허용 목록 밖의 경로에 대한 익명 요청을 `/login?returnUrl={path}{query}`로 리디렉션합니다. 허용 목록(`helpers/publicSite.ts`)은 `/login`, `/logout`, `/mobile/*`, `/register/*`, `/guest-register`, 그리고 manifest/robots/sitemap 파일입니다. 확인된 응답만 캐시되며, 운영 환경에서는 60초 동안 캐시됩니다(관리자의 재검증 호출이 인스턴스별 이 맵을 지울 수 없기 때문입니다. 개발/테스트 환경에서는 캐시하지 않음). API 오류가 발생하면 모두를 잠그는 대신 사이트를 제공합니다.
+- **B1App 미들웨어**는 서브도메인을 조회하고(`/membership/churches/lookup`, 그다음 `/content/settings/public/:churchId`), 허용 목록 밖의 경로에 대한 익명 요청을 `/login?returnUrl={path}{query}`로 리디렉션합니다. 허용 목록(`helpers/publicSite.ts`)은 `/login`, `/logout`, `/mobile/*`, `/register/*`, `/guest-register`, 그리고 manifest/robots/sitemap 파일입니다. 세 개의 임베드 경로(`/embed/donate`, `/embed/forms/{id}`, `/embed/calendar/{id}`)도 교회의 `embedDomains` 설정에 웹사이트가 하나 이상 등록되면 제공됩니다(`helpers/embed.ts`의 `isEmbedServedOnHiddenSite`). [임베드](./integrations.md#embeds)를 참고하세요. 확인된 응답만 캐시되며, 운영 환경에서는 60초 동안 캐시됩니다(관리자의 재검증 호출이 인스턴스별 이 맵을 지울 수 없기 때문입니다. 개발/테스트 환경에서는 캐시하지 않음). API 오류가 발생하면 모두를 잠그는 대신 사이트를 제공합니다.
 - **로그인한 교인은 전체 사이트를 봅니다.** 만료되지 않은 `jwt` 쿠키가 있는 요청은(미들웨어의 `hasSession()`은 서명을 검증하지 않고 페이로드의 `exp`만 디코딩합니다. 이것은 접근 제어가 아니라 느슨한 게이트입니다) 리디렉션을 건너뜁니다. 그래서 로그인 후 교인은 요청했던 페이지로 돌아가 일반 페이지, 기본 제공 페이지(그룹, 설교 등), 헤더 탐색을 볼 수 있습니다. 페이지 컴포넌트와 `Header`는 더 이상 `hidePublicSite`를 직접 확인하지 않습니다.
 - **`robots.txt`**는 noindex 호스트와 마찬가지로 모든 것을 차단합니다.
 - **API.** `GET /content/pages/public/:churchId`(사이트맵의 페이지 목록)는 `[]`를 반환하므로, 익명 호출자는 페이지 목록을 볼 수 없습니다.

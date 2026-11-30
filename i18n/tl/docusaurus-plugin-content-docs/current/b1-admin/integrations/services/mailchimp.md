@@ -3,7 +3,7 @@ title: "Mailchimp"
 description: "I-sync ang mga tao sa B1 Admin at ang membership sa grupo o naka-save na listahan sa isang Mailchimp audience bilang mga tag, kasama ang setup, paunang import, at mga hakbang sa troubleshooting."
 ---
 
-# Mailchimp
+# Mailchimp {#mailchimp}
 
 <div class="article-intro">
 
@@ -44,7 +44,7 @@ Ang sync ay **isang direksyon** (B1 → Mailchimp) at tanging mga karaniwang fie
 4. Naka-piling na ang mga kaugnay na event; alisan ng check ang anumang ayaw mo (hal. panatilihing naka-on ang mga event ng tao pero laktawan ang mga tag ng grupo).
 5. I-save. Bine-verify ng B1 ang key at audience laban sa Mailchimp bago tanggapin — agad na papalya ang typo na may kasamang dahilan.
 
-Buksan muli ang webhook at i-click ang **Send Test Event** anumang oras para muling i-verify ang koneksyon (para sa Mailchimp, tinitingnan nito ang key at audience mo sa halip na magpadala ng sample na subscriber). Bawat pagtatangkang mag-sync ay naitatala sa delivery history ng webhook kasama ang aktwal na tugon ng Mailchimp, at awtomatikong sumusubok muli ang mga pumalyang delivery nang may backoff nang humigit-kumulang limang araw.
+Buksan muli ang webhook at i-click ang **Send Test Event** anumang oras para muling i-verify ang koneksyon (para sa Mailchimp, tinitingnan nito ang key at audience mo sa halip na magpadala ng sample na subscriber). Bawat pagtatangkang mag-sync ay naitatala sa delivery history ng webhook kasama ang aktwal na tugon ng Mailchimp, at awtomatikong sumusubok muli ang mga pumalyang delivery nang may backoff nang humigit-kumulang labing-isang araw.
 
 ## Paunang Import {#initial-import}
 
@@ -55,7 +55,7 @@ Nagsi-sync ang connector ng *mga pagbabago* mula sa sandaling i-on ito; hindi ni
 
 Ang paunang load sa pamamagitan ng importer ng Mailchimp ay nagpapanatili sa iyo ng kontrol sa tanong ng pahintulot — mag-import lang ng mga taong talagang sumang-ayong tumanggap ng iyong email. Ang maramihang pag-import ng buong directory bilang mga subscribed na contact ay maaaring lumabag sa mga tuntunin ng Mailchimp at batas laban sa spam (CAN-SPAM/GDPR).
 
-## Mga Limitasyon at Paalala {#limits--notes}
+## Mga Limitasyon at Paalala {#limits-notes}
 
 - **Isang direksyong sync.** Ang mga unsubscribe, bounce, at pag-edit na ginawa sa Mailchimp ay hindi bumabalik sa B1. Ang taong nag-unsubscribe sa Mailchimp ay maaari pa ring makatanggap ng email na direktang ipinadala mula sa B1 — ituring ang Mailchimp bilang pinagmumulan ng katotohanan para sa pahintulot sa bulk mail.
 - **Nilalaktawan ang mga taong walang email address** (naitatala ito bilang ganoon sa delivery history) — ang mga subscriber ng Mailchimp ay naka-key ayon sa email.
@@ -64,9 +64,9 @@ Ang paunang load sa pamamagitan ng importer ng Mailchimp ay nagpapanatili sa iyo
 - **Ang mga pangalan ng tag ay ang mga pangalan ng grupo/listahan.** Ang pagpapalit ng pangalan ng grupo o listahan ay magsisimulang mag-tag sa ilalim ng bagong pangalan; mananatili ang lumang tag sa mga umiiral na subscriber hanggang alisin ito sa Mailchimp.
 - **Nalalapat pa rin ang mga limitasyon ng contact ng Mailchimp** — ang sync na nagtutulak sa isang free-tier audience na lampas sa limitasyon nito ay magtatala ng mga error na `Member limit reached` sa delivery history.
 
-## Iba Pang Recipe (Zapier / Make) {#other-recipes-zapier--make}
+## Iba Pang Recipe (Zapier) {#other-recipes-zapier}
 
-Anumang lampas sa audience sync — pag-tag sa mga nagbibigay sa `donation.created`, ang reverse direction na Mailchimp → B1, o pag-sync sa ibang email platform nang buo (Constant Contact, Brevo, atbp.) — available pa rin sa pamamagitan ng [Zapier](../zapier.md) o [Make](../make.md), na nagti-trigger sa parehong webhook event:
+Anumang lampas sa audience sync — pag-tag sa mga nagbibigay sa `donation.created`, ang reverse direction na Mailchimp → B1, o pag-sync sa ibang email platform nang buo (Constant Contact, Brevo, atbp.) — available pa rin sa pamamagitan ng [Zapier](../zapier.md), na nagti-trigger sa parehong webhook event:
 
 - **Mag-tag ng mga nagbibigay:** B1 *New Donation* → B1 *Find Person* → Mailchimp *Add Subscriber to Tag* (`Gave-2026`)
 - **Dalawang direksyon:** Mailchimp *New Subscriber* → B1 *Create Person*

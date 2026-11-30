@@ -75,14 +75,16 @@ L'installation de la PWA sur iOS nécessite Safari. Si vous utilisez Chrome ou u
 ## Installer sur Android (Chrome) {#installing-on-android-chrome}
 
 1. Ouvrez **Chrome** sur votre appareil Android et accédez à `https://yourchurchname.b1.church/mobile/install`.
-2. Appuyez sur le bouton **Installer sur l'écran d'accueil**. (Si Chrome n'a pas encore proposé d'invite d'installation, la page vous le signale — appuyez sur le menu à trois points (⋮) dans le coin supérieur droit et sélectionnez plutôt **Installer l'application**.)
-3. Appuyez sur **Installer** lorsque cela vous est demandé.
+2. Appuyez sur le bouton **Installer sur l'écran d'accueil**. (Si Chrome n'a pas encore proposé d'invite d'installation, la page affiche « L'installation n'est pas encore disponible. Si vous utilisez Android, ouvrez cette page dans Chrome et patientez un instant. » — appuyez sur le menu à trois points (⋮) dans le coin supérieur droit et sélectionnez plutôt **Installer l'application**.)
+3. Appuyez sur **Installer** lorsque cela vous est demandé. La page confirme « Installée ! Cherchez l'icône sur votre écran d'accueil. » (ou « Installation annulée. Vous pouvez réessayer à tout moment. » si vous avez annulé).
+
+Si vous préférez continuer à utiliser le navigateur pour le moment, appuyez sur **Continuer dans le navigateur** sous les étapes.
 
 L'icône de l'application apparaîtra sur votre écran d'accueil. Appuyez dessus pour ouvrir le portail des membres.
 
 ## Après l'installation {#after-installing}
 
-Une fois installée, la PWA s'ouvre directement sur le portail des membres, dans une fenêtre plein écran dédiée. Si vous ouvrez la page d'installation depuis l'application installée, elle affiche « Tout est prêt ! » au lieu des étapes. Vous pouvez :
+Une fois installée, la PWA s'ouvre directement sur le portail des membres, dans une fenêtre plein écran dédiée. Si vous installez depuis la page d'installation elle-même, elle passe à « Tout est prêt ! » ; ouvrir la page d'installation depuis l'application installée vous amène simplement à l'accueil. Vous pouvez :
 
 - Vous connecter avec votre compte ChurchApps existant
 - Accéder à toutes les fonctionnalités de membre activées par votre église — groupes, dons, enregistrement, plans de service, et plus encore

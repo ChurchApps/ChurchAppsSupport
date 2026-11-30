@@ -28,7 +28,7 @@ B1 Admin integreres direkte med [Lessons.church](https://lessons.church), slik a
 Vil du se hele oppsettet fra start til slutt? Vår **<a href="/guides/freeplay-b1admin" target="_blank">steg-for-steg-veiledning</a>** dekker å koble til leverandører, planlegge en leksjon og koble FreePlay til TV-en i klasserommet — med korte videoer og skriftlige trinn du kan krysse av etter hvert som du går gjennom dem.
 :::
 
-## Steg 1 — Koble til Lessons.church-kontoen din {#step-1--link-your-lessonschurch-account}
+## Steg 1 — Koble til Lessons.church-kontoen din {#link-your-lessonschurch-account}
 
 Dette er et engangsoppsett per tjeneste. Du må koble til Lessons.church-kontoen din før du kan bla i og planlegge innhold.
 
@@ -45,7 +45,31 @@ Dette er et engangsoppsett per tjeneste. Du må koble til Lessons.church-kontoen
 Delen Innholdsleverandører gjelder per tjeneste. Hvis du driver flere tjenester (f.eks. barn og ungdom), må du koble til Lessons.church for hver enkelt av dem.
 :::
 
-Lessons.church er ikke det eneste alternativet. Den samme listen **Koble til ny leverandør** tilbyr også andre kilder for undervisningsmateriell og filer, blant annet SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive og OneDrive. Koble til hvilken som helst av dem på samme måte, og de vises som leverandører du kan bytte til når du velger en leksjon.
+Lessons.church er ikke det eneste alternativet. Den samme listen **Koble til ny leverandør** tilbyr også andre kilder for undervisningsmateriell og filer, blant annet SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive og OneDrive. Koble til hvilken som helst av dem på samme måte, og de vises som leverandører du kan bytte til når du velger en leksjon. Leverandører som krever innlogging, bruker en av to flyter: en enhetskode du skriver inn på leverandørens nettsted (som for Lessons.church over), eller et innloggingsvindu (tillat popup-vinduer for B1 Admin hvis dialogen melder *«Failed to open popup. Please allow popups for this site.»*). En leverandør som ikke krever konto, kobles til så snart du velger den.
+
+### Administrere koblede leverandører
+
+Hver koblet leverandør vises på kortet **Content Providers** med logoen, ordet **Linked** og, for kontoer som utløper, en dato **Expires:**. Når en innlogging har utløpt, står det i stedet **Token expired - please re-link**, og leksjoner fra den leverandøren slutter å lastes til du fikser det.
+
+- Klikk på **Refresh**-ikonet for å logge inn hos leverandøren på nytt uten å koble den fra. Bruk dette når du ser **Token expired**, eller når leverandørens innhold slutter å dukke opp.
+- Klikk på **Unlink** for å koble leverandøren fra denne tjenesten. Planer som allerede inneholder leksjoner fra den, beholder gudstjenesterekkefølgen sin, men nye leksjoner kan ikke hentes frem før den er koblet til igjen.
+- **Link New Provider** tilbyr bare leverandører som ikke er koblet til ennå.
+
+### Legge til en egendefinert leverandør {#adding-a-custom-provider}
+
+Hvis menigheten din publiserer sitt eget mediebibliotek som en leverandørkonfigurasjonsfil (en `.json`-fil på en `https://`-adresse), kan du legge den til i listen **Link New Provider** for alle tjenestene i menigheten din. Du trenger tillatelsen **Edit Church Settings**.
+
+1. Åpne seksjonen Content Providers i Innstillinger. Klikk enten på **Custom Providers** nederst i vinduet **Link New Provider**, eller velg **Settings > Settings** fra [Jump-menyen](../introduction.md#getting-around-with-the-jump-menu) og klikk på **Content Providers** i listen til venstre.
+2. Klikk på **Add Provider**.
+3. Skriv inn filens adresse i **Config URL** og klikk på **Add Provider**. B1 Admin laster inn og sjekker filen først. En adresse som ikke begynner med `https://`, eller en fil som ikke er en gyldig leverandørkonfigurasjon, avvises med en melding som forklarer hvorfor.
+
+Leverandøren vises deretter i hver tjenestes liste **Link New Provider**, og på kortet **Content Providers** når den er koblet til, med etiketten **Custom**. Koble den til på samme måte som alle andre leverandører.
+
+Tilbake i delen Content Providers i Innstillinger vises hver egendefinerte leverandør med navn og adresse. Etiketten **Could not reach URL** betyr at B1 Admin ikke klarte å laste inn filen forrige gang den prøvde. Klikk på **Refresh config** etter at du har endret filen, slik at B1 Admin henter den nye versjonen, eller på **Delete** for å fjerne leverandøren fra menigheten din.
+
+:::info
+Formatet for leverandørfilen er beskrevet i [veiledningen for egendefinerte leverandører](https://github.com/ChurchApps/Packages/blob/main/content-providers/CUSTOM_PROVIDERS.md) (lenken **Learn how to create one** i skjemaet for å legge til). Den samme filen kan også legges til på en FreePlay-TV; se [Legge til en egendefinert leverandør](../../freeplay/content-providers/connecting-providers.md#adding-a-custom-provider) i FreePlay-dokumentasjonen.
+:::
 
 ## Steg 2 — Planlegg en leksjon {#step-2--schedule-a-lesson}
 
@@ -169,3 +193,5 @@ Du kan kopiere og sende meldingen nedenfor direkte til leverandøren av undervis
 - [Tilpasse leksjoner](/docs/lessons-church/customization/customizing-lessons)
 - [FreePlay — Spille leksjoner på TV i klasserommet](/docs/freeplay/content-providers/playing-content)
 - [Veiledning for planlegging i Lessons.church](/docs/lessons-church/classrooms/scheduling-lessons)
+- [Undervisning fra B1-appen](/docs/lessons-church/presenting/b1-teacher-view)
+- [Klassesider, feeder og B1-grupper](/docs/lessons-church/classrooms/sharing-and-feeds)

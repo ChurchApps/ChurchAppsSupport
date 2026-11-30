@@ -38,7 +38,12 @@ Fai clic su un'etichetta di campo unione sopra l'Oggetto o il Corpo per inserirl
 
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` — Il nome del destinatario
 - `{{email}}` — L'indirizzo email del destinatario
+- `{{donorNumber}}` — Il **Numero donatore** nella [scheda della persona](../people/adding-people.md) del destinatario, utile nelle lettere di donazione e nei ringraziamenti. Resta vuoto per le persone che non ne hanno uno. **Anteprima** mostra il numero di esempio 1042.
 - `{{churchName}}` — Il nome della tua chiesa
+
+:::info
+`{{donorNumber}}` viene compilato quando un modello viene inviato tramite un'azione **Invia email** o **Invia SMS** di un [flusso di lavoro](../serving/workflows.md#sending-email), oppure in un SMS a una singola persona dalla sua scheda. Nelle altre email e negli SMS, come i messaggi a un intero gruppo, resta vuoto.
+:::
 
 ### Campi unione per le donazioni {#gift-merge-fields}
 
@@ -54,10 +59,10 @@ Questi campi vengono compilati solo quando l'email è inviata da un [flusso di l
 Un modello con la categoria **Testo** è un messaggio di solo testo per gli SMS, non per le email:
 
 - Non ha un oggetto. L'editor di testo formattato viene sostituito da una casella **Messaggio di testo** semplice che contiene fino a 1.600 caratteri.
-- Le etichette dei campi unione sopra la casella inseriscono nel punto del cursore `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}` oppure i [campi unione per le donazioni](#gift-merge-fields). In un SMS, `{{receipt}}` diventa una sola riga, come *$50.00 al Fondo generale l'8 nov 2026*.
+- Le etichette dei campi unione sopra la casella inseriscono nel punto del cursore `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{donorNumber}}`, `{{churchName}}` oppure i [campi unione per le donazioni](#gift-merge-fields). In un SMS, `{{receipt}}` diventa una sola riga, come *$50.00 al Fondo generale l'8 nov 2026*.
 - I modelli di testo compaiono nel selettore **Carica modello (facoltativo)** della finestra SMS per un [gruppo](../groups/group-members.md#texting-group-members) o per una singola persona. Sceglierne uno compila il messaggio, che puoi comunque modificare prima dell'invio.
 - Compaiono anche nell'elenco **Inizia da un modello** dell'azione del flusso di lavoro [Invia SMS](../serving/workflows.md#sending-a-text).
-- Sono esclusi dai selettori dei modelli di email, compresa l'azione del flusso di lavoro **Invia email**.
+- Sono esclusi dai selettori dei modelli di email, compresa l'azione del flusso di lavoro **Invia Email**.
 
 Per inviare SMS è necessario un [fornitore di SMS](./church-settings.md#texting) collegato.
 

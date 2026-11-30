@@ -49,7 +49,7 @@ Both **Associate with** and **Assign to** take several people. Keep picking peop
 
 ## Managing a Task
 
-Click on any task to open its detail page. The top of the page shows the task's title, when it was created and by whom (for example, "Created Nov 12, 2026 6:25 PM by Jane Smith"), and, for a closed task, the date and time it was closed. When the task is about a person, their mobile phone and email appear next to **Associated** as links you can click to call or email them. Only people who can view the task see them. If you can edit group members, clicking the email address opens the **Email** window so you can send from B1 (see [Emailing a Person](../people/adding-people.md#emailing-a-person)); otherwise it opens your own email app.
+Click on any task to open its detail page. The top of the page shows the task's title, when it was created and by whom (for example, "Created Nov 12, 2026 6:25 PM by Jane Smith"), and, for a closed task, the date and time it was closed. The **Associated** and **Assigned** names are links: a group opens [the group's page](../groups/group-page.md), and a person opens their record if you can view people. The same links appear in the **Associated** and **Assigned** columns of the task list. When the task is about a person, their mobile phone and email appear next to **Associated** as links you can click to call or email them. Only people who can view the task see them. If you can edit group members, clicking the email address opens the **Email** window so you can send from B1 (see [Emailing a Person](../people/adding-people.md#emailing-a-person)); otherwise it opens your own email app.
 
 From here you can:
 

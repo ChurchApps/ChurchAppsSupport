@@ -21,16 +21,17 @@ Se alguém está visitando sua família e precisa fazer check-in com seu domicí
 
 ## Como Adicionar um Visitante
 
-1. Na **tela de revisão do domicílio**, toque no botão **Adicionar Visitante** localizado abaixo da lista de membros do domicílio.
-2. O formulário de adição de visitante aparece com dois campos:
+1. Na **tela de revisão do domicílio**, toque em **Adicionar um Visitante** abaixo da lista de membros do domicílio.
+2. O formulário **Adicionar Visitante** aparece com estes campos:
    - **Nome** -- Insira o primeiro nome do visitante.
    - **Sobrenome** -- Insira o sobrenome do visitante.
-3. Toque no botão **Adicionar Visitante** para salvar.
+   - **E-mail** (opcional) -- Insira o e-mail do visitante para que a igreja possa fazer o acompanhamento. Deixe em branco para pular este campo.
+3. Toque em **Adicionar Visitante** para salvar.
 
-O visitante é adicionado ao seu domicílio e você retorna à tela de revisão do domicílio. O novo visitante aparecerá na sua lista de membros junto com os outros membros da família.
+O visitante é adicionado ao seu domicílio e você retorna à tela de revisão do domicílio. O novo visitante aparece na sua lista de membros junto com os outros membros da família, com o tipo de check-in já definido como **Visitante**, para que conte para a capacidade de visitantes da sala e seja impresso como visitante em etiquetas feitas para mostrar o tipo de check-in. Se o salvamento falhar, o formulário mostra **Não foi possível adicionar o visitante. Tente novamente.**
 
 :::info
-Se o nome do visitante corresponder a alguém que já está no sistema e não é membro, o aplicativo vinculará ao registro existente em vez de criar um duplicado. Isso ajuda a manter o banco de dados da sua igreja limpo.
+Se o nome do visitante corresponder a alguém que já está no sistema e não é membro, o aplicativo vinculará ao registro existente em vez de criar um duplicado. Isso ajuda a manter o banco de dados da sua igreja limpo. O e-mail só é salvo em um novo registro; um registro existente não é alterado.
 :::
 
 ## Após Adicionar um Visitante

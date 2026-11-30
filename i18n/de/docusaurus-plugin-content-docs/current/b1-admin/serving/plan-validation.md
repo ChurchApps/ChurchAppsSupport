@@ -35,6 +35,8 @@ Ist ein Freiwilliger zwei Positionen im selben Plan zugewiesen, die sich zeitlic
 ### Sperrtermine {#blockout-dates}
 Freiwillige können in der B1-App Termine festlegen, an denen sie nicht verfügbar sind. Ist jemand einem Plan zugewiesen, der in einen seiner Sperrtermine fällt, zeigt der Prüfbereich den Konflikt automatisch an, damit Sie einen Ersatz finden können.
 
+Dieselben Freiwilligen zeigen außerdem ein rotes Abzeichen **Nicht verfügbar** neben ihrem Namen in der Positionsliste, im Dialog **Position zuweisen** und im Raster der [Planübersicht](./plans-overview.md). Mitarbeitende können für Freiwillige, die die App nicht nutzen, Sperrtermine auf der Karte **Sperrtermine** des Teams hinzufügen (siehe [Sperrtermine](./plans.md#block-out-dates)).
+
 ### Konflikte über mehrere Pläne hinweg {#cross-plan-conflicts}
 Die Prüfung betrachtet außerdem alle Ihre Pläne gleichzeitig. Ist derselbe Freiwillige in zwei verschiedenen Plänen eingeplant, die sich zeitlich überschneiden – etwa ein Gottesdienst um 9 Uhr und einer um 10 Uhr, die beide bis 10:30 Uhr laufen –, markiert B1 Admin diese Person als doppelt gebucht über mehrere Pläne hinweg.
 
@@ -42,6 +44,8 @@ Die Prüfung betrachtet außerdem alle Ihre Pläne gleichzeitig. Ist derselbe Fr
 Hat ein Freiwilliger [Planungspräferenzen](./plans.md#scheduling-preferences), warnt Sie der Bereich, wenn eine Zuweisung dagegen verstößt: wenn er in diesem Monat häufiger eingeplant ist als seine **Maximale Anzahl pro Monat**, wenn keine der Zeiten des Plans zu seinen **Bevorzugten Gottesdienstzeiten** passt oder wenn er gebeten hat, nicht am selben Tag wie sein Haushalt zu dienen, und ein Haushaltsmitglied ebenfalls eingeplant ist.
 
 Stimmt alles, lautet die Anzeige im Bereich **Plan ist gültig.**
+
+Damit B1 Ihre Dienstleitenden ein paar Tage vor jedem Gottesdienst vor unbesetzten Positionen und unbestätigten Freiwilligen warnt, aktivieren Sie für den Planungstyp die [Warnungen bei Lücken für Leitende](./plans.md#leader-gap-alerts).
 
 :::tip
 Sie müssen nichts tun, um die Prüfung auszuführen – sie aktualisiert sich automatisch, sobald Sie eine Zuweisung hinzufügen oder ändern. Behalten Sie den Bereich einfach im Blick, während Sie den Plan erstellen.

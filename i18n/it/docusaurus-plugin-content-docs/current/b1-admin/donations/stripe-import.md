@@ -35,8 +35,8 @@ Il processo di importazione segue un flusso in due passaggi: prima visualizzi in
 L'anteprima elenca ogni evento Stripe con il suo **ID evento**, il **Tipo**, l'**Importo**, la **Data** e uno **Stato**:
 
 - **Nuova** -- questa transazione non è ancora stata importata e verrà inclusa se procedi.
-- **Già importata** -- questa transazione esiste già in B1 Admin e verrà saltata.
-- **Saltata** -- questa transazione è stata esclusa per un altro motivo (ad esempio un rimborso o un addebito non riuscito).
+- **Già importata** -- questa transazione esiste già in B1 Admin e verrà saltata. B1 la riconosce in tre modi: l'evento Stripe è già stato elaborato, l'ID di transazione dell'addebito è già su un'offerta (è così che vengono riconosciute le offerte bancarie che si accreditano dopo alcuni giorni; la colonna **Note** riporta "Donazione esistente abbinata tramite ID transazione"), oppure esiste già un'offerta con lo stesso importo, la stessa data e lo stesso donatore ("Donazione esistente abbinata per importo/data/persona").
+- **Saltata** -- un addebito che appartiene a un'offerta ricorrente. Stripe li segnala due volte, una come addebito e una come fattura pagata; B1 registra la fattura, quindi l'addebito viene saltato con la nota "Evento di abbonamento - gestito da invoice.paid". Rimborsi e addebiti non riusciti non compaiono affatto nell'elenco.
 
 Un riepilogo in alto mostra il numero **Totale** di eventi e quanti sono **Nuovi**, **Già importati** e **Saltati**. Se un evento non può essere letto, compare un conteggio **Errori** e la riga dell'evento mostra il messaggio nella colonna **Note**.
 
@@ -48,7 +48,9 @@ Il passaggio di anteprima non crea alcun record. È un controllo di sola lettura
 
 1. Esamina i risultati dell'anteprima e i totali del riepilogo.
 2. Fai clic su **Importa mancanti** per importare tutte le transazioni contrassegnate come **Nuova**.
-3. Al termine dell'importazione, l'elenco diventa **Risultati importazione**: ogni transazione aggiunta mostra **Importata**, e il riepilogo aggiunge un conteggio **Importate**.
+3. Al termine dell'importazione, l'elenco diventa **Risultati importazione**: ogni transazione aggiunta mostra **Importata**, e il riepilogo aggiunge un conteggio **Importate**. Una transazione che non è stato possibile salvare mostra **Errore** con il motivo nelle **Note**; le altre vengono comunque importate.
+
+Le offerte importate vengono registrate a nome della persona collegata al cliente Stripe (oppure come anonime se non ce n'è una), nel lotto corrente, e senza un nome in **Inserito da**.
 
 ## Suggerimenti per usare l'importazione Stripe {#tips-for-using-stripe-import}
 

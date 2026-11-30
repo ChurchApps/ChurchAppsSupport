@@ -19,6 +19,8 @@ A seção de Voluntariado no B1.church permite navegar pelas oportunidades de vo
 - **Ver seus planos** -- Veja suas próximas e anteriores [atribuições de serviço](../plans/viewing-plans.md).
 - **Responder às atribuições** -- Aceite ou recuse posições para as quais você foi escalado, pela página Planos ou pela seção **Você está servindo** no Início. Se seus planos mudarem depois que você aceitar, você pode [recusar uma atribuição aceita](../plans/viewing-plans.md#declining-an-accepted-assignment) até o fim do culto.
 - **Remover inscrições** -- Cancele uma inscrição feita por você mesmo se seus planos mudarem (antes do prazo).
+- **Ver conflitos antes de se inscrever** -- No portal de membros, posições abertas são sinalizadas quando você já está servindo naquele dia ou bloqueou a data. Veja [Sinalizações de conflito](./volunteer-signup.md#conflict-flags-in-the-member-portal).
+- **Definir preferências de escala e assinar seu calendário** -- Na página Planos, defina com que frequência e em que horários você prefere servir, e adicione os horários de serviço aceitos ao seu aplicativo de calendário. Veja [Visualizando planos](../plans/viewing-plans.md#scheduling-preferences).
 
 ## Como funciona {#how-it-works}
 

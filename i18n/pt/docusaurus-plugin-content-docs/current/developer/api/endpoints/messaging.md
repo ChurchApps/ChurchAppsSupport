@@ -1,13 +1,13 @@
 ---
 title: "Endpoints de mensagens"
-description: "Referência dos endpoints da API de mensagens do ChurchApps: conversas, regras de acesso a anotações, envio de SMS, modelos de e-mail, notificações e dispositivos."
+description: "Referência dos endpoints da API de mensagens do ChurchApps: conversas, regras de acesso a anotações, notificações, lembretes, push na web, envio de SMS, modelos de e-mail e dispositivos."
 ---
 
 # Endpoints de mensagens
 
 <div class="article-intro">
 
-O módulo de Mensagens gerencia conversas em tempo real, mensagens de chat, notificações push, entrega de SMS/e-mail, conexões WebSocket, mensagens privadas, registro de dispositivos e provedores de envio de texto. Ele oferece a camada de comunicação usada por todos os aplicativos do ChurchApps, tanto para o chat de transmissões ao vivo quanto para notificações assíncronas.
+O módulo de Mensagens gerencia conversas em tempo real, mensagens de chat, notificações push (para aplicativos móveis e push na web do navegador), lembretes agendados, entrega de SMS/e-mail, conexões WebSocket, mensagens privadas, registro de dispositivos e provedores de envio de texto. Ele oferece a camada de comunicação usada por todos os aplicativos do ChurchApps, tanto para o chat de transmissões ao vivo quanto para notificações assíncronas.
 
 </div>
 
@@ -24,12 +24,13 @@ Caminho base: `/messaging/conversations`
 | GET | `/posts` | JWT | — | Obtém conversas do tipo post dos grupos do usuário atual |
 | GET | `/posts/group/:groupId` | JWT | — | Obtém conversas do tipo post de um grupo específico |
 | GET | `/notes/feed?section=&limit=&before=` | JWT | — | Anotações mais recentes de todos os registros, para a página de Anotações do B1 Admin. `section` é `people`, `groups`, `events` ou `workflows` (400 caso contrário); `limit` tem padrão 25 (máximo 100); `before` é o cursor da página anterior. Cada anotação ainda passa pela regra do próprio tipo (permissão de Editar Pessoas / anotações confidenciais, líderes do grupo, visualizadores do evento, visualizadores do cartão de fluxo de trabalho), então quem chama só vê anotações que poderia abrir. O texto da anotação é cortado em 300 caracteres |
-| GET | `/current/:churchId/:contentType/:contentId` | Público | — | Obtém ou cria a conversa atual de um conteúdo (descriptografa o contentId automaticamente) |
-| GET | `/:churchId/:contentType/:contentId` | Público | — | Carrega conversas por tipo de conteúdo e ID |
-| GET | `/:churchId/:id` | Público | — | Carrega uma única conversa pelo ID |
+| GET | `/current/:churchId/:contentType/:contentId` | Public | — | Obtém ou cria a conversa atual de um conteúdo (descriptografa o contentId automaticamente) |
+| GET | `/:churchId/:contentType/:contentId` | Public | — | Carrega conversas por tipo de conteúdo e ID |
+| GET | `/:churchId/:id` | Public | — | Carrega uma única conversa pelo ID |
 | POST | `/` | JWT | — | Cria ou atualiza conversas (em lote) |
 | POST | `/start` | JWT | — | Inicia uma nova conversa com uma mensagem de comentário inicial |
-| DELETE | `/:churchId/:id` | JWT | — | Exclui uma conversa |
+| POST | `/ensure` | JWT | — | Obtém ou cria a sala pública de chat de transmissão ao vivo da igreja de quem chama. Corpo: `{ contentType, contentId }`, em que `contentType` precisa ser `streamingLive`. Retorna a conversa atual desse `contentId`, criando-a (pública, com publicações anônimas permitidas) se não existir. `401` sem um usuário conectado, para qualquer outro `contentType` ou quando `contentId` está ausente |
+| DELETE | `/:churchId/:id` | JWT | `content.edit` | Exclui uma conversa |
 
 ### Controle de acesso às anotações de pessoas {#person-notes-access-control}
 
@@ -82,12 +83,13 @@ Caminho base: `/messaging/messages`
 | Método | Caminho | Auth | Permissão | Descrição |
 |--------|---------|------|-----------|-----------|
 | GET | `/conversation/:conversationId` | JWT | — | Carrega todas as mensagens de uma conversa |
-| GET | `/catchup/:churchId/:conversationId` | Público | — | Carrega todas as mensagens de uma conversa (recuperação pública para o chat ao vivo) |
-| GET | `/:churchId/:id` | Público | — | Carrega uma única mensagem pelo ID |
+| GET | `/catchup/:churchId/:conversationId` | Public | — | Carrega todas as mensagens de uma conversa (recuperação pública para o chat ao vivo) |
+| GET | `/:churchId/:id` | Public | — | Carrega uma única mensagem pelo ID |
 | POST | `/` | JWT | — | Salva mensagens (em lote). Envia atualizações em tempo real e dispara notificações. Atualizar uma mensagem existente exige ser o autor ou ter `content.edit`; o autor armazenado nunca pode ser reatribuído |
-| POST | `/send` | Público | — | Envia mensagens (em lote, público). Envia atualizações em tempo real via WebSocket e dispara notificações |
+| POST | `/send` | Public | — | Envia mensagens (em lote, público). Envia atualizações em tempo real via WebSocket e dispara notificações |
 | POST | `/setCallout` | JWT | — | (legado) Transmite em tempo real uma mensagem de destaque. Sem cliente ativo; o chat de transmissões ao vivo não exibe mais destaques |
-| DELETE | `/:churchId/:id` | JWT | — | Exclui uma mensagem e transmite a exclusão em tempo real. Veja [Moderação de mensagens](#message-moderation) |
+| POST | `/:messageId/reactions` | JWT | Conversation participant | Alterna uma reação com emoji para o usuário atual. Corpo: `{ emoji }`. Adiciona a reação ou a remove quando quem chama já reagiu com esse emoji, e transmite um evento `reaction` para a conversa. Retorna `{ messageId, emoji, added }`. Permitido para os membros de um grupo nos feeds do grupo (inclusive feeds em que não podem publicar), as duas pessoas de uma mensagem privada, anfitriões com `chat.host` no chat de anfitriões, quem pode publicar naquela anotação ou abrir aquele cartão de fluxo de trabalho ou tarefa, qualquer usuário conectado da igreja em uma sala pública de transmissão ao vivo, e a equipe com `content.edit` em qualquer lugar; caso contrário, `401`. `400` sem `emoji`; `404` quando a mensagem ou a sua conversa não é encontrada |
+| DELETE | `/:id` | JWT | Author or moderator | Exclui uma mensagem e transmite a exclusão em tempo real. `404` quando a mensagem não é encontrada; `401` quando quem chama não é o autor nem pode moderá-la. Veja [Moderação de mensagens](#message-moderation) |
 
 ### Moderação de mensagens {#message-moderation}
 
@@ -143,6 +145,7 @@ Caminho base: `/messaging/privatemessages`
 | GET | `/existing/:personId` | JWT | — | Encontra uma conversa privada existente com uma pessoa específica |
 | GET | `/:id` | JWT | — | Carrega uma mensagem privada pelo ID (limpa a notificação se for endereçada ao usuário atual) |
 | POST | `/` | JWT | — | Envia mensagens privadas (em lote). Dispara notificação push para o destinatário |
+| DELETE | `/:id` | JWT | Sender or recipient | Exclui o registro de uma mensagem privada (a linha que liga as duas pessoas à sua conversa). Somente os dois participantes podem chamar isso. Retorna `{ success: true }`. `404` quando não é encontrada; `401` para qualquer outra pessoa |
 
 ## Notificações {#notifications}
 
@@ -152,15 +155,15 @@ Caminho base: `/messaging/notifications`
 |--------|---------|------|-----------|-----------|
 | GET | `/unreadCount` | JWT | — | Obtém a contagem de notificações não lidas do usuário atual |
 | GET | `/my` | JWT | — | Carrega todas as notificações do usuário atual (marca todas como lidas) |
-| GET | `/tmpEmail` | Público | — | Dispara o resumo diário de notificações por e-mail (endpoint de depuração/cron) |
 | GET | `/:churchId/person/:personId` | JWT | — | Carrega as notificações de uma pessoa específica |
 | GET | `/:churchId/:id` | JWT | — | Carrega uma notificação pelo ID |
 | POST | `/` | JWT | — | Cria ou atualiza notificações (em lote) |
-| POST | `/create` | JWT | — | Cria notificações para várias pessoas. Corpo: `{ peopleIds, contentType, contentId, message, link }` |
+| POST | `/create` | JWT | `messaging.admin` | Cria notificações para várias pessoas. Corpo: `{ peopleIds, contentType, contentId, message, link }` |
 | POST | `/markRead/:churchId/:personId` | JWT | — | Marca todas as notificações de uma pessoa como lidas |
 | POST | `/sendTest` | JWT | — | Envia uma notificação push de teste. Corpo: `{ personId, title }` |
-| POST | `/ping` | Público | — | Cria uma notificação a partir de um gatilho externo. Corpo: `{ personId, churchId, contentType, contentId, message, triggeredByPersonId }` |
-| DELETE | `/:churchId/:id` | JWT | — | Exclui uma notificação |
+| POST | `/ping` | JWT | `messaging.admin` | Cria uma notificação para uma pessoa na igreja de quem chama. Corpo: `{ personId, contentType, contentId, message, triggeredByPersonId? }`. Um `churchId` no corpo não é lido |
+| DELETE | `/my` | JWT | — | Exclui todas as notificações do usuário atual. As entradas ocultas que acompanham mensagens privadas não lidas são mantidas |
+| DELETE | `/:churchId/:id` | JWT | Own notification or `messaging.admin` | Exclui uma notificação |
 | GET | `/groupPreview/:groupId` | JWT | `groupMembers.edit` | Conta quantos membros de um grupo um push alcançaria |
 | GET | `/churchPreview` | JWT | `content.edit` | Conta quantas pessoas um push para todos com o aplicativo alcançaria |
 | POST | `/group/send` | JWT | `groupMembers.edit` | Envia um push para os membros de um grupo agora |
@@ -188,11 +191,32 @@ Pushes agendados com antecedência. `audience` é `church` (todos com o aplicati
 
 | Método | Caminho | Auth | Permissão | Descrição |
 |--------|---------|------|-----------|-----------|
-| GET | `/` | JWT | `groupMembers.edit` ou `content.edit` | Lista as notificações agendadas e as recentes da igreja |
-| POST | `/` | JWT | por público | Cria uma notificação agendada, ou atualiza uma quando `id` é informado. Corpo: `{ id?, audience, groupId?, title, message, link?, imageUrl?, sendAt }`. Atualizar uma que não esteja mais pendente retorna 409 |
-| POST | `/:id/sendNow` | JWT | por público | Envia agora uma notificação pendente. Retorna 409 se já foi enviada, cancelada ou está sendo enviada |
-| DELETE | `/:id` | JWT | por público | Cancela uma notificação pendente, ou remove da lista uma já enviada, com falha ou cancelada. Retorna 409 enquanto estiver sendo enviada |
-| DELETE | `/` | JWT | `groupMembers.edit` ou `content.edit` | Remove todas as notificações enviadas, com falha e canceladas dos públicos para os quais o usuário pode enviar. Retorna `{ deleted }` |
+| GET | `/` | JWT | `groupMembers.edit` or `content.edit` | Lista as notificações agendadas e as recentes da igreja |
+| POST | `/` | JWT | per audience | Cria uma notificação agendada, ou atualiza uma quando `id` é informado. Corpo: `{ id?, audience, groupId?, title, message, link?, imageUrl?, sendAt }`. Atualizar uma que não esteja mais pendente retorna 409 |
+| POST | `/:id/sendNow` | JWT | per audience | Envia agora uma notificação pendente. Retorna 409 se já foi enviada, cancelada ou está sendo enviada |
+| DELETE | `/:id` | JWT | per audience | Cancela uma notificação pendente, ou remove da lista uma já enviada, com falha ou cancelada. Retorna 409 enquanto estiver sendo enviada |
+| DELETE | `/` | JWT | `groupMembers.edit` or `content.edit` | Remove todas as notificações enviadas, com falha e canceladas dos públicos para os quais o usuário pode enviar. Retorna `{ deleted }` |
+
+## Lembretes {#reminders}
+
+Caminho base: `/messaging/reminders`
+
+As definições de lembrete informam ao motor de lembretes quando notificar as pessoas ligadas a uma entidade. `entityType` é `event`, `plan` ou `task`; qualquer outro valor retorna `400`. Uma definição pertence a uma única entidade (`/:entityType/:entityId`) ou a um escopo cujas entidades herdam todas a mesma definição (`/scope/:entityType/:scopeId`, usado para lembretes de escalas por tipo de plano). Salvar uma definição cancela os envios pendentes que ainda estão no futuro e agenda novos imediatamente. Veja [Arquitetura de notificações e lembretes](../../architecture/notifications.md) para o motor, os canais de entrega e as regras de preferência.
+
+Corpo da definição: `{ offsets, sendLocalTime, timeZone, message, channels, recipientMode, enabled }`. `offsets` são minutos de antecedência (um array ou uma string separada por vírgulas, como `1440,60`; padrão `1440`), e cada horário de envio é a data da ocorrência em `sendLocalTime` (`HH:MM` ou `HH:MM:SS`, padrão 9:00) menos o deslocamento. `timeZone` é um fuso IANA e usa o da igreja quando omitido. `channels` é um array ou uma lista separada por vírgulas de `push`, `email`, `in_app` e `sms`. `enabled` tem padrão `true`.
+
+| Método | Caminho | Auth | Permissão | Descrição |
+|--------|---------|------|-----------|-----------|
+| GET | `/:entityType/:entityId` | JWT | `content.edit` | Lista as definições de lembrete salvas para uma entidade |
+| GET | `/scope/:entityType/:scopeId` | JWT | `content.edit` | Lista as definições salvas para um escopo |
+| GET | `/event/:eventId/preview?recipientMode=&offsets=&sendLocalTime=&timeZone=` | JWT | `content.edit` | Visualiza um lembrete de evento antes de salvá-lo: `{ recipientMode, recipientCount, scope, unlinkedAttendeeCount, nextFires }`. `scope` é `registrants` ou `group`; `unlinkedAttendeeCount` conta os participantes inscritos sem registro de pessoa (somente no escopo de inscritos), e `nextFires` lista até cinco horários de envio (ISO) de ocorrências nos próximos 14 dias. Padrões: `recipientMode=auto`, `offsets=1440`, `sendLocalTime=09:00:00`, o fuso horário da igreja. Um evento desconhecido retorna contagens zeradas com `scope: "none"` |
+| GET | `/log` | JWT | `messaging.admin` or `content.edit` | As 50 ocorrências de lembrete mais recentes da igreja (pendentes, enviadas, canceladas ou com falha), com o horário de envio mais recente primeiro |
+| GET | `/mute?entityType=` | JWT | — | Os silenciamentos por entidade do próprio usuário atual, opcionalmente filtrados por um `entityType` (por exemplo, `group`). `[]` quando o usuário não está vinculado a uma pessoa |
+| POST | `/:entityType/:entityId` | JWT | `content.edit` | Cria ou atualiza a definição de lembrete da entidade (a definição existente da entidade é sobrescrita). Adicionar o canal `sms` a uma definição que ainda não envia textos também exige `texting.send`; caso contrário, `401`. Retorna a definição salva |
+| POST | `/scope/:entityType/:scopeId` | JWT | `content.edit` | Cria ou atualiza uma definição no nível do escopo. Um escopo tem um lembrete e, ao lado dele, no máximo um alerta de lacuna de líderes (`recipientMode: "leaderGaps"`); o `recipientMode` do corpo decide qual dos dois é salvo. A mesma regra de `texting.send` para adicionar `sms` |
+| POST | `/:entityType/:entityId/sendNow` | JWT | `content.edit` | Envia agora o lembrete salvo da entidade para os destinatários, pelos canais da definição. A definição precisa estar salva e habilitada (caso contrário, `400`), e, quando os canais incluem `sms`, quem chama também precisa de `texting.send` (`401`). Os envios agendados continuam no lugar e ainda serão enviados. Os e-mails enviados dessa forma contam no limite de envio de e-mails da igreja. Retorna `{ sent, textsSent, textsSkipped }`: `sent` é o número de destinatários notificados, e `textsSkipped` conta os destinatários que não receberam texto, por exemplo porque não ativaram lembretes por texto, cancelaram a inscrição, não têm celular cadastrado ou a igreja não tem provedor de texto. Definições no nível do escopo não podem ser enviadas dessa forma |
+| POST | `/mute` | JWT | — | Define o nível de notificação do usuário atual para uma entidade. Corpo: `{ entityType, entityId, level? }`, em que `level` é `all` (padrão), `mentions` ou `muted`. Salvar de novo para a mesma entidade atualiza o nível. `400` quando `entityType` ou `entityId` está ausente |
+| DELETE | `/:defId` | JWT | `content.edit` | Exclui uma definição e cancela as suas ocorrências pendentes. `404` quando não é encontrada |
 
 ## Preferências de notificação {#notification-preferences}
 
@@ -203,6 +227,8 @@ Caminho base: `/messaging/notificationpreferences`
 | GET | `/categories` | JWT | — | Lista as categorias de notificação com seus canais padrão e permitidos |
 | GET | `/my` | JWT | — | Carrega as preferências de notificação do usuário atual (cria os padrões automaticamente se não existirem) |
 | POST | `/` | JWT | — | Salva as preferências do usuário atual. Corpo: qualquer um de `allowPush`, `allowSms`, `emailFrequency`, `masterMute`, `quietHoursStart`, `quietHoursEnd`, `timeZone`, `maxPushPerDay`, mais `overrides: [{ categoryKey, channel, optedIn }]` opcional (o canal pode ser `push`, `email`, `in_app` ou `sms`; categorias bloqueadas são ignoradas). `allowSms` é a adesão do membro aos lembretes por texto. Um corpo legado no formato de array de linhas ainda é aceito |
+| GET | `/person/:personId/sms` | JWT | `texting.send` | Lê a adesão de uma pessoa aos lembretes por texto: `{ allowSms }` (`false` quando a pessoa não tem preferências salvas) |
+| POST | `/person/:personId/sms` | JWT | `texting.send` | Define a adesão de uma pessoa aos lembretes por texto em nome dela. Corpo: `{ allowSms }`. Somente `allowSms` muda; uma linha de preferências é criada se a pessoa não tiver nenhuma. Retorna `{ allowSms }` |
 
 ## Conexões {#connections}
 
@@ -212,11 +238,10 @@ Gerencia as conexões WebSocket/em tempo real do chat, das conversas de grupo, d
 
 | Método | Caminho | Auth | Permissão | Descrição |
 |--------|---------|------|-----------|-----------|
-| GET | `/:churchId/:conversationId` | Público | — | Carrega todas as conexões de uma conversa |
-| POST | `/` | Público | — | Registra conexões (em lote). Dispara uma transmissão de presença na conversa. Itens do corpo: `{ churchId, conversationId, socketId, displayName?, personId? }` |
-| POST | `/setName` | Público | — | Atualiza o nome de exibição de uma conexão pelo ID do socket. Corpo: `{ socketId, name }` |
-| DELETE | `/:churchId/:conversationId/:socketId` | Público | — | Remove uma conexão de uma conversa. Dispara uma transmissão de presença |
-| POST | `/tmpSendAlert` | Público | — | Envia um alerta de notificação para as conexões de uma pessoa. Corpo: `{ churchId, personId }` |
+| GET | `/:churchId/:conversationId` | Public | — | Carrega todas as conexões de uma conversa |
+| POST | `/` | Public | — | Registra conexões (em lote). Dispara uma transmissão de presença na conversa. Itens do corpo: `{ churchId, conversationId, socketId, displayName?, personId? }` |
+| POST | `/setName` | Public | — | Atualiza o nome de exibição de uma conexão pelo ID do socket. Corpo: `{ socketId, name }` |
+| DELETE | `/:churchId/:conversationId/:socketId` | Public | — | Remove uma conexão de uma conversa. Dispara uma transmissão de presença |
 
 ## Dispositivos {#devices}
 
@@ -227,10 +252,10 @@ Gerencia o registro de dispositivos para notificações push e para o pareamento
 | Método | Caminho | Auth | Permissão | Descrição |
 |--------|---------|------|-----------|-----------|
 | POST | `/enroll` | JWT | — | Registra ou atualiza um dispositivo (registro de push do celular). Faz a correspondência pelo token FCM ou pelo ID do dispositivo |
-| POST | `/enrollAnon` | Público | — | Registra um dispositivo anônimo e gera um código de pareamento de 4 caracteres |
-| POST | `/` | Público | — | Salva dispositivos (em lote) |
+| POST | `/enrollAnon` | Public | — | Registra um dispositivo anônimo e gera um código de pareamento de 4 caracteres |
+| POST | `/` | Public | — | Salva dispositivos (em lote) |
 | GET | `/pair/:pairingCode` | JWT | — | Pareia um dispositivo usando seu código de pareamento. `?contentType=&contentId=` opcionais para atribuir conteúdo |
-| GET | `/status/:deviceId` | Público | — | Verifica o status de pareamento de um dispositivo |
+| GET | `/status/:deviceId` | Public | — | Verifica o status de pareamento de um dispositivo |
 | GET | `/:churchId` | JWT | — | Carrega todos os dispositivos de uma igreja |
 | GET | `/:churchId/person/:personId` | JWT | — | Carrega todos os dispositivos de uma pessoa |
 | GET | `/:churchId/:id` | JWT | — | Carrega um dispositivo pelo ID |
@@ -274,6 +299,19 @@ Gerencia as atribuições de conteúdo de dispositivos pareados (por exemplo, qu
 | POST | `/` | JWT | — | Salva as atribuições de conteúdo de dispositivos (em lote) |
 | DELETE | `/:id` | JWT | — | Exclui uma atribuição de conteúdo de dispositivo |
 
+## Push na web
+
+Caminho base: `/messaging/webpush`
+
+Assinaturas de push do navegador (W3C Web Push com chaves VAPID). Uma assinatura é guardada como um registro de dispositivo, junto com os registros de push dos aplicativos móveis. Veja [Notificações push na web](../../web-push.md) para as chaves, o auxiliar do cliente e o tratamento do service worker.
+
+| Método | Caminho | Auth | Permissão | Descrição |
+|--------|---------|------|-----------|-----------|
+| GET | `/publicKey` | Public | — | `{ publicKey, enabled }`: a chave pública VAPID do servidor (`""` quando nenhuma está definida) e se o push na web está configurado, ou seja, se as duas chaves VAPID estão presentes |
+| POST | `/subscribe` | JWT | — | Salva a assinatura do navegador do usuário atual. Corpo: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`; `endpoint` precisa ser uma URL `https` e `appName` tem padrão `B1AppPwa`. Atualiza o dispositivo da igreja que já guarda essa assinatura ou esse endpoint (ou cria um), vincula-o a quem chama e remove as outras linhas de dispositivo da igreja para o mesmo endpoint. Retorna `{ success: true, id }`; um corpo inválido retorna `200` com `{ success: false, error: "invalid subscription" }` |
+| POST | `/unsubscribe` | Public | — | Exclui todas as linhas de dispositivo que guardam um endpoint de assinatura, em qualquer igreja. Corpo: `{ endpoint }`, uma URL `https` com pelo menos 40 caracteres (caso contrário, `{ success: false }`). Não é preciso login; conhecer a URL do endpoint é a única verificação. Retorna `{ success: true }` |
+| DELETE | `/subscription/:id` | JWT | Own device or `content.edit` | Exclui uma assinatura pelo ID do dispositivo. Retorna `{ success: true }`. `401` quando o dispositivo não é de quem chama ou não existe |
+
 ## Envio de texto (SMS) {#texting}
 
 Caminho base: `/messaging/texting`
@@ -282,17 +320,19 @@ Gerencia os provedores de SMS, o envio de mensagens de texto para grupos e o aco
 
 | Método | Caminho | Auth | Permissão | Descrição |
 |--------|---------|------|-----------|-----------|
-| GET | `/providers` | JWT | — | Carrega os provedores de texto da igreja (as credenciais são mascaradas) |
+| GET | `/providers` | JWT | `texting.send` or `settings.edit` | Carrega os provedores de texto da igreja (as credenciais são mascaradas) |
 | GET | `/status` | JWT | — | `{ enabled }` — indica se a igreja tem um provedor de texto habilitado. Qualquer usuário conectado da igreja; usado para mostrar as opções **Texto** somente quando textos podem ser enviados |
-| GET | `/inboundUrl` | JWT | `texting.send` ou `settings.edit` | `{ url }` — a URL de webhook de entrada (STOP) da igreja, para colar no provedor |
-| POST | `/inbound/:churchId/:token` | Público | — | Webhook de mensagens de entrada do provedor. `token` é um HMAC do ID da igreja. Uma resposta que seja exatamente uma palavra de parada (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) marca todas as pessoas correspondentes como `optedOut` e desliga o `allowSms` delas. Retorna `{ optedOut: <count> }`; outras respostas retornam `{ optedOut: 0 }` |
-| GET | `/preview/:groupId` | JWT | — | Prévia dos destinatários de um texto para um grupo (contagens de elegíveis, descadastrados e sem telefone) |
-| GET | `/sent` | JWT | — | Carrega todos os registros de mensagens de texto enviadas pela igreja |
-| GET | `/sent/:id/details` | JWT | — | Carrega um texto enviado com os registros de entrega por destinatário |
-| POST | `/providers` | JWT | — | Salva os provedores de texto (em lote). Criptografa as credenciais de API |
-| POST | `/send` | JWT | — | Envia um SMS para todos os membros elegíveis de um grupo. Corpo: `{ groupId, message }`. Os campos de mesclagem (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) são resolvidos para cada destinatário |
-| POST | `/sendPerson` | JWT | — | Envia um SMS para uma única pessoa. Corpo: `{ personId, phoneNumber, message }`. Os campos de mesclagem são resolvidos, e o texto resolvido é o que fica registrado |
-| DELETE | `/providers/:id` | JWT | — | Exclui um provedor de texto |
+| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url }` — a URL de webhook de entrada (STOP) da igreja, para colar no provedor |
+| POST | `/inbound/:churchId/:token` | Public | — | Webhook de mensagens de entrada do provedor. `token` é um HMAC do ID da igreja (`401` quando não corresponde). Uma resposta que seja exatamente uma palavra de parada (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) marca todas as pessoas com esse número de celular como `smsOptedOut` e desliga o `allowSms` delas, retornando `{ optedOut: <count> }`. Uma resposta `START` ou `UNSTOP` limpa `smsOptedOut` dessas pessoas e retorna `{ optedIn: <count> }`; não reativa o `allowSms`. Qualquer outra resposta retorna `{ optedOut: 0 }` |
+| GET | `/credits` | JWT | — | Situação dos créditos de texto da igreja. Sem provedor de texto habilitado: `{ configured: false, supported: false }`. Um provedor diferente do MinistryStuff: `{ configured: true, supported: false }`. MinistryStuff: `{ configured: true, supported: true }` mais os campos de crédito que esse serviço informa, ou `hasCredits: false, error: "unavailable"` quando o saldo não pode ser obtido. Somente leitura; nenhum crédito é usado |
+| GET | `/preview/:groupId` | JWT | `texting.send` | Prévia dos destinatários de um texto para um grupo (contagens de elegíveis, descadastrados e sem telefone) |
+| POST | `/preview` | JWT | `texting.send` | Prévia dos destinatários de um texto para pessoas específicas. Corpo: `{ personIds }`. Retorna somente contagens: `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. Pessoas que compartilham um número de celular contam uma vez em `eligibleCount`. Nada é enviado |
+| GET | `/sent` | JWT | `texting.send` | Carrega todos os registros de mensagens de texto enviadas pela igreja |
+| GET | `/sent/:id/details` | JWT | `texting.send` | Carrega um texto enviado com os registros de entrega por destinatário |
+| POST | `/providers` | JWT | `texting.send` | Salva os provedores de texto (em lote). Criptografa as credenciais de API |
+| POST | `/send` | JWT | `texting.send` | Envia um SMS para os membros elegíveis de um grupo, ou para pessoas específicas. Corpo: `{ groupId, message }` ou `{ personIds, message }` (`groupId` é usado quando as duas são enviadas). Os campos de mesclagem (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) são resolvidos para cada destinatário. `400` quando o corpo está incompleto, a igreja não tem provedor de texto habilitado, não há destinatários elegíveis ou todos os envios falham por falta de créditos (`{ error: "insufficient_credits" }`) |
+| POST | `/sendPerson` | JWT | `texting.send` | Envia um SMS para uma única pessoa. Corpo: `{ personId, message, personName? }`. O texto vai para o celular do registro da pessoa; um `phoneNumber` no corpo é ignorado. Os campos de mesclagem são resolvidos, e o texto resolvido é o que fica registrado. Retorna `{ recipientCount, successCount, failCount }`, além de `error` (ainda com `200`) quando o provedor não consegue enviar. `404` quando a pessoa não é encontrada; `400` quando `personId` ou `message` está ausente, a pessoa não tem celular cadastrado ou cancelou a inscrição em textos, a igreja não tem provedor de texto habilitado, ou não há créditos (`{ error: "insufficient_credits" }`) |
+| DELETE | `/providers/:id` | JWT | `texting.send` | Exclui um provedor de texto |
 
 ### Exemplo: enviar texto para um grupo {#example-send-group-text}
 
@@ -327,12 +367,14 @@ Gerencia modelos de e-mail reutilizáveis e o envio de e-mails com modelo para g
 |--------|---------|------|-----------|-----------|
 | GET | `/` | JWT | — | Carrega todos os modelos de e-mail da igreja |
 | GET | `/:id` | JWT | — | Carrega um único modelo de e-mail pelo ID |
-| GET | `/sendStatus` | JWT | `groupMembers.edit` ou `tasks.admin` | Status de e-mail de grupo da igreja: `{ approved, paused, remaining, requested }`. O diálogo Enviar e-mail do B1Admin e a ação **Enviar e-mail** do fluxo de trabalho usam-no para avisar quando o e-mail não será enviado |
+| GET | `/mergeFields` | JWT | — | Lista os campos de mesclagem que um modelo pode usar: `[{ key, label }]`, por exemplo `{ key: "{{firstName}}", label: "First Name" }` |
+| GET | `/sendStatus` | JWT | `groupMembers.edit` or `tasks.admin` | Status de e-mail de grupo da igreja: `{ approved, paused, remaining, requested }`. O diálogo Enviar e-mail do B1Admin e a ação **Enviar e-mail** do fluxo de trabalho usam-no para avisar quando o e-mail não será enviado |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Pede ao suporte a aprovação da igreja para e-mails de grupo (no máximo uma vez por igreja por semana) |
-| GET | `/preview/:groupId` | JWT | — | Prévia da entrega de e-mail para um grupo (contagem de destinatários elegíveis, membros sem e-mail) |
-| POST | `/` | JWT | — | Cria ou atualiza modelos de e-mail (em lote) |
-| POST | `/send` | JWT | — | Envia um e-mail com modelo para todos os membros de um grupo. Corpo: `{ groupId, subject, htmlContent }` |
-| DELETE | `/:id` | JWT | — | Exclui um modelo de e-mail |
+| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | Prévia da entrega de e-mail para um grupo (contagem de destinatários elegíveis, membros sem e-mail) |
+| POST | `/preview` | JWT | `groupMembers.edit` | Visualiza a entrega de e-mails para pessoas específicas. Corpo: `{ personIds }`. Retorna `{ totalMembers, eligibleCount, noEmailCount }`. Nada é enviado |
+| POST | `/` | JWT | `groupMembers.edit` | Cria ou atualiza modelos de e-mail (em lote) |
+| POST | `/send` | JWT | `groupMembers.edit` | Envia um e-mail com modelo para os membros de um grupo, ou para pessoas específicas. Corpo: `{ subject, htmlContent, groupId }` ou `{ subject, htmlContent, personIds }` (`groupId` é usado quando as duas são enviadas), mais `sendCopy` opcional para enviar uma cópia ao remetente; a resposta então inclui `copySent` (true ou false) assim que ao menos um e-mail é enviado. `400` quando `subject` ou `htmlContent` está ausente, não se envia nem `groupId` nem `personIds`, ou nenhum destinatário tem endereço de e-mail. `403` com `code: "emailNotApproved"` quando a igreja não foi aprovada para e-mails de grupo. `429` com `code: "emailPaused"` quando o e-mail de grupo está pausado para a igreja, e `429` quando o envio excederia o limite de envio atual da igreja |
+| DELETE | `/:churchId/:id` | JWT | `groupMembers.edit` | Exclui um modelo de e-mail. O segmento `churchId` é obrigatório no caminho, mas não é usado: o modelo é excluído da igreja de quem chama |
 
 ### Exemplo: enviar e-mail para um grupo {#example-send-email-to-group}
 
@@ -378,15 +420,18 @@ Acompanha o status de entrega das mensagens enviadas (SMS, notificações push, 
 
 | Método | Caminho | Auth | Permissão | Descrição |
 |--------|---------|------|-----------|-----------|
-| GET | `/content/:contentType/:contentId` | JWT | — | Carrega os registros de entrega por tipo e ID de conteúdo |
-| GET | `/person/:personId` | JWT | — | Carrega os registros de entrega de uma pessoa. `?startDate=&endDate=` opcionais para filtrar |
-| GET | `/recent` | JWT | — | Carrega os registros de entrega recentes da igreja. `?limit=` opcional (padrão 100) |
-| GET | `/:id` | JWT | — | Carrega um registro de entrega pelo ID |
+| GET | `/content/:contentType/:contentId` | JWT | `messaging.admin` | Carrega os registros de entrega por tipo e ID de conteúdo |
+| GET | `/person/:personId` | JWT | Own record or `messaging.admin` | Carrega os registros de entrega de uma pessoa. `?startDate=&endDate=` opcionais para filtrar |
+| GET | `/person/:personId/emailStatus` | JWT | Own record, `people.view`, `people.edit`, or `messaging.admin` | Indica se o evento de e-mail mais recente da pessoa foi uma devolução: `{ bounced: false }`, ou `{ bounced: true, address, date }`. Dá o aviso de devolução em um perfil sem expor o registro completo de entregas |
+| GET | `/person/:personId/failures` | JWT | `people.edit` | As 25 entregas com falha mais recentes da pessoa, da mais nova para a mais antiga: `[{ attemptTime, deliveryMethod, deliveryAddress, errorMessage }]`. O conteúdo das mensagens nunca é retornado |
+| GET | `/recent` | JWT | `messaging.admin` | Carrega os registros de entrega recentes da igreja. `?limit=` opcional (padrão 100, máximo 500) |
+| GET | `/:id` | JWT | Own record or `messaging.admin` | Carrega um registro de entrega pelo ID |
 
 ## Páginas relacionadas {#related-pages}
 
 - [Arquitetura em tempo real](../../realtime.md) -- Protocolo WebSocket, assinaturas de salas e a estrutura de entrega unificada
 - [Notificações push na web](../../web-push.md) -- Registro e entrega de push no navegador
+- [Arquitetura de notificações e lembretes](../../architecture/notifications.md) -- O funil de entrega, o motor de lembretes e as preferências de notificação
 - [Endpoints de membros](./membership.md) -- Pessoas, grupos, funções e identidade principal
 - [Endpoints de presença](./attendance.md) -- Rastreamento de cultos e visitas
 - [Autenticação e permissões](./authentication.md) -- Fluxo de login, JWT, OAuth, modelo de permissões

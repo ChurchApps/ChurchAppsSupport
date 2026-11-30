@@ -21,7 +21,9 @@ description: "B1 Admin에서 공간, 장비, 사용 불가 시간, 이벤트 템
 
 ## 공간 및 자원 열기 {#opening-rooms--resources}
 
-B1 Admin에서 [점프 메뉴](../introduction.md#getting-around-with-the-jump-menu)(왼쪽 상단의 검색창)를 열고 **Calendars**를 펼친 뒤 **Rooms & Resources**를 클릭합니다. 이 페이지에는 네 개의 탭이 있습니다. **Rooms**, **Resources**, **Blockouts**, **Templates**입니다. 페이지 상단의 추가 버튼은 선택한 탭에 맞게 바뀌며, **Find** 상자로 현재 목록을 거를 수 있습니다.
+B1 Admin에서 [점프 메뉴](../introduction.md#getting-around-with-the-jump-menu)(왼쪽 상단의 검색창)를 열고 **Calendars**를 펼친 뒤 **Rooms & Resources**를 클릭합니다(또는 **/calendars/rooms**로 이동합니다). 이 페이지에는 네 개의 탭이 있습니다. **Rooms**, **Resources**, **Blockouts**, **Templates**입니다. 페이지 상단의 추가 버튼은 선택한 탭에 맞게 바뀌며(**Add Room**, **Add Resource**, **Add Blockout**, 또는 **Add Template**), **Find** 상자는 현재 목록을 거릅니다. 공간과 자원은 이름이나 분류로, 사용 불가 시간은 적용 대상이나 사유로, 템플릿은 템플릿 이름이나 이벤트 제목으로 찾습니다. *3 of 12 rooms*(12개 중 3개 공간)처럼 일치하는 개수가 표시되며, **Clear**(지우기) 버튼으로 검색어와 분류 필터를 초기화할 수 있습니다.
+
+**Add**를 클릭하면 양식이 목록 아래에 열리고, 행의 **Edit**를 클릭하면 목록 위에 열립니다. 모든 양식에는 **Save**와 **Cancel** 버튼이 있으며, 저장된 항목에는 확인을 요청하는 **Delete** 버튼도 있습니다.
 
 ## 공간 {#rooms}
 
@@ -31,11 +33,11 @@ B1 Admin에서 [점프 메뉴](../introduction.md#getting-around-with-the-jump-m
 
 1. **Rooms** 탭에서 페이지 상단의 **Add Room**을 클릭합니다.
 2. **Room Name**을 입력합니다.
-3. 선택 사항으로 **Capacity**(최대 인원)와 **Description**을 설정합니다. 두 항목은 사람들이 이벤트의 공간을 고를 때 공간 옆에 표시됩니다.
+3. 선택 사항으로 **Capacity**(최대 인원)와 **Description**을 설정합니다. 두 항목은 사람들이 이벤트의 공간을 고를 때 공간 옆에 표시됩니다. 또한 **Category**(분류)를 고르거나 입력할 수 있습니다(예: Sanctuary, Kitchen, AV). 같은 분류의 공간은 사람들이 이벤트의 공간을 고를 때 제목 아래에 묶여 나타나며, 분류는 이 페이지의 필터가 됩니다.
 4. 예약에 승인이 필요하면 **Approval Group**을 설정합니다. 그 그룹 구성원의 예약은 자동으로 승인됩니다. 그 외 사람의 예약은 [승인](./approvals.md) 페이지에서 승인될 때까지 **Pending** 상태로 기다리며, 그룹 구성원에게 새 요청에 관한 이메일이 발송됩니다. 모든 예약을 자동으로 승인하려면 **No approval needed**로 둡니다.
 5. **Save**를 클릭합니다.
 
-공간 목록에는 각 공간의 **Room Name**, **Capacity**, **Approval Group**이 표시됩니다. 사용을 중지한 공간은 이름 옆에 **Inactive** 배지가 표시됩니다.
+공간 목록에는 각 공간의 **Room Name**, **Category**(분류), **Capacity**, **Approval Group**이 표시됩니다. 공간에 분류가 하나라도 있으면 탭 아래에 분류별 필터 칩이 개수와 함께 나타납니다(예: *Classroom (6)*). 사용 빈도가 높은 순서입니다. 칩을 누르면 그 분류의 공간만 표시되고, 다시 누르면 모두 표시됩니다. 탭을 바꾸면 분류 필터는 지워집니다. 사용을 중지한 공간은 이름 옆에 **Inactive** 배지가 표시됩니다.
 
 ### 공간 수정 또는 삭제하기 {#editing-or-deleting-a-room}
 
@@ -50,12 +52,12 @@ B1 Admin에서 [점프 메뉴](../introduction.md#getting-around-with-the-jump-m
 ### 자원 추가하기 {#adding-a-resource}
 
 1. **Resources** 탭을 클릭한 뒤 **Add Resource**를 클릭합니다.
-2. **Resource Name**을 입력하고, 선택 사항으로 **Description**을 입력합니다.
-3. 보유한 **Quantity**를 설정합니다(예: 프로젝터 3대). 이벤트 하나가 한 대를 예약하며, 같은 시간에 보유 수보다 많은 이벤트가 예약하면 B1이 경고합니다.
+2. **Resource Name**을 입력하고, 선택 사항으로 **Description**과 **Category**(분류)를 입력합니다. 분류는 공간과 마찬가지로 사람들이 이벤트의 자원을 고를 때 자원을 묶어 보여 줍니다.
+3. 보유한 **Quantity**를 설정합니다(예: 프로젝터 3대). 이벤트는 기본적으로 한 대를 예약합니다. 자원이 한 개 이상이면 이벤트 편집기에 **Quantity** 상자가 나타나 한 이벤트가 여러 대를 예약할 수 있으며, 같은 시간에 보유 수보다 많이 예약하면 B1이 경고합니다.
 4. 자원 대여에 누군가의 승인이 필요하면 **Approval Group**을 설정합니다. 공간과 같은 방식으로 작동합니다.
 5. **Save**를 클릭합니다.
 
-자원의 수정이나 삭제는 공간과 같은 방식으로 합니다. 자원에도 **Active** 스위치가 있습니다. 세부 정보와 지난 예약을 잃지 않고 자원 목록에서 빼려면 이 스위치를 끄세요.
+자원 목록에는 **Resource Name**, **Category**(분류), **Quantity**, **Approval Group**이 표시되며, 공간과 같은 분류 칩이 나타납니다. 자원의 수정이나 삭제는 공간과 같은 방식으로 합니다. 자원에도 **Active** 스위치가 있습니다. 세부 정보와 지난 예약을 잃지 않고 자원 목록에서 빼려면 이 스위치를 끄세요.
 
 ## 사용 불가 시간 {#blockouts}
 
@@ -65,11 +67,11 @@ B1 Admin에서 [점프 메뉴](../introduction.md#getting-around-with-the-jump-m
 
 1. **Blockouts** 탭을 클릭한 뒤 **Add Blockout**을 클릭합니다.
 2. **Applies To**에서 공간, 자원, 또는 **All rooms & resources**를 고릅니다.
-3. 사용 불가 시간의 **Start**와 **End** 날짜/시간을 설정합니다.
-4. 선택 사항으로 **Reason**을 입력합니다. 이 내용은 [사용 가능 일정 캘린더](./availability.md)에 *Blocked: reason*으로 표시됩니다.
+3. 사용 불가 시간의 **Start**와 **End** 날짜/시간을 설정합니다. **End**가 **Start** 이후여야 **Save**가 활성화됩니다.
+4. 선택 사항으로 **Reason**을 입력합니다. 이 내용은 [사용 가능 일정 캘린더](./availability.md)에 *Blocked: reason*으로 표시됩니다(사유가 없으면 대신 공간이나 자원 이름이 표시됩니다).
 5. **Save**를 클릭합니다.
 
-사용 불가 상태인 공간이나 자원을 예약하는 이벤트는 이벤트 편집기에 충돌 경고가 표시됩니다.
+사용 불가 시간 목록에는 **Applies To**, **Start**, **End**, **Reason**이 표시됩니다. 사용 불가 상태인 공간이나 자원을 예약하는 이벤트는 이벤트 편집기에 충돌 경고가 표시되고, 그 시간의 대기 중인 요청에는 [승인](./approvals.md) 페이지에 **Conflicts** 배지가 나타납니다. 사용 불가 시간은 경고만 할 뿐 저장을 막지는 않습니다.
 
 ## 이벤트 템플릿 {#event-templates}
 
@@ -80,10 +82,12 @@ B1 Admin에서 [점프 메뉴](../introduction.md#getting-around-with-the-jump-m
 1. **Templates** 탭을 클릭한 뒤 **Add Template**를 클릭합니다.
 2. **Template Name**을 입력합니다(템플릿을 고를 때 표시됩니다).
 3. 새 이벤트에 사용할 **Event Title**, **Event Description**, **Duration (minutes**)를 입력합니다.
-4. 선택 사항으로 예약할 **Rooms**와 **Resources**를 고릅니다.
+4. 선택 사항으로 예약할 **Rooms**와 **Resources**에 체크합니다. 두 목록은 분류별로 묶이며 사용 중인 공간과 자원만 보여 줍니다. 자원은 한 번에 한 단위씩 예약됩니다.
 5. **Save**를 클릭합니다.
 
-새 이벤트를 만들 때 이벤트 편집기의 **Template** 상자에서 템플릿을 고르면 제목, 설명, 공간, 자원이 채워지고, 템플릿의 길이에 따라 종료 시간이 설정됩니다(먼저 **Start**를 설정하세요). 이벤트의 **Group**은 직접 고릅니다. **Template** 상자는 템플릿이 하나 이상 있을 때만 나타납니다.
+템플릿 목록에는 **Template Name**, **Event Title**, **Duration (minutes)**가 표시됩니다.
+
+새 이벤트를 만들 때 이벤트 편집기의 **Template** 상자에서 템플릿을 고르면 제목, 설명, 공간, 자원이 채워지고, 템플릿의 길이에 따라 종료 시간이 설정됩니다(먼저 **Start**를 설정하세요. 종일 이벤트에는 길이가 적용되지 않습니다). 이벤트의 **Group**은 직접 고르며, 저장하기 전에 템플릿이 채운 내용은 무엇이든 바꿀 수 있습니다. **Template** 상자는 템플릿이 하나 이상 있을 때만 나타납니다.
 
 ## 관련 문서 {#related-articles}
 

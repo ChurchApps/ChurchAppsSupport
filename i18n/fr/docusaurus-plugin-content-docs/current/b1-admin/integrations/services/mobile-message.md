@@ -1,13 +1,13 @@
 ---
 title: "Mobile Message"
-description: "Reliez les événements de B1 Admin à Mobile Message, une API SMS australienne, à l'aide des webhooks Zapier ou Make pour envoyer des messages de bienvenue, de remerciement pour un don et des rappels."
+description: "Reliez les événements de B1 Admin à Mobile Message, une API SMS australienne, à l'aide de Webhooks by Zapier pour envoyer des messages de bienvenue, de remerciement pour un don et des rappels à vos personnes."
 ---
 
 # Mobile Message
 
 <div class="article-intro">
 
-[Mobile Message](https://mobilemessage.com.au) est une API SMS australienne, appréciée des églises australiennes car elle propose des numéros locaux et une tarification australienne compétitive, là où Clearstream et Text In Church sont davantage centrés sur les États-Unis. Mobile Message ne dispose pas aujourd'hui d'une application Zapier de premier plan, mais il publie une API REST publique : vous pouvez donc relier les événements B1 aux SMS Mobile Message via **Webhooks by Zapier** (ou le module HTTP de Make) en quelques minutes.
+[Mobile Message](https://mobilemessage.com.au) est une API SMS australienne, appréciée des églises australiennes car elle propose des numéros locaux et une tarification australienne compétitive, là où Clearstream et Text In Church sont davantage centrés sur les États-Unis. Mobile Message ne dispose pas aujourd'hui d'une application Zapier de premier plan, mais il publie une API REST publique : vous pouvez donc relier les événements B1 aux SMS Mobile Message via **Webhooks by Zapier** en quelques minutes.
 
 </div>
 
@@ -15,7 +15,7 @@ description: "Reliez les événements de B1 Admin à Mobile Message, une API SMS
 <h4>Avant de commencer</h4>
 
 - Un compte [Mobile Message](https://mobilemessage.com.au) avec un identifiant d'expéditeur enregistré et des identifiants d'API (nom d'utilisateur et mot de passe d'API sous *Compte → Paramètres de l'API*)
-- Un compte [Zapier](https://zapier.com) (ou [Make](https://www.make.com))
+- Un compte [Zapier](https://zapier.com)
 - Un utilisateur B1Admin disposant de l'autorisation **Modifier les paramètres**
 
 </div>
@@ -26,10 +26,10 @@ L'API de Mobile Message est conçue pour « envoyer des SMS » : aucun déclench
 
 | Sens | Déclencheur B1 | Résultat |
 |---|---|---|
-| B1 → Mobile Message | `person.created` | Message de bienvenue à la nouvelle personne |
-| B1 → Mobile Message | `donation.created` | Message de remerciement au donateur |
-| B1 → Mobile Message | `form.submission.created` | Alerter l'équipe de garde |
-| B1 → Mobile Message | `event.created` | Diffusion d'un rappel à une liste |
+| B1 → Mobile Message | Nouvelle personne (`person.created`) | Message de bienvenue à la nouvelle personne |
+| B1 → Mobile Message | Nouveau don (`donation.created`) | Message de remerciement au donateur |
+| B1 → Mobile Message | Nouvelle soumission de formulaire (`form.submission.created`) | Alerter l'équipe de garde |
+| B1 → Mobile Message | Nouvel événement (`event.created`) | Envoyer un message à une liste lorsqu'un événement est ajouté au calendrier |
 
 ## Configuration {#setup}
 
@@ -42,8 +42,8 @@ L'API de Mobile Message est conçue pour « envoyer des SMS » : aucun déclench
 
 ### 2. Créer le Zap avec Webhooks by Zapier {#2-build-the-zap-with-webhooks-by-zapier}
 
-1. **Déclencheur** — B1.church : choisissez l'événement souhaité (par exemple Nouveau don).
-2. **Action** — B1.church : Rechercher une personne (à l'aide de `data.personId`) pour obtenir le numéro de téléphone et le nom.
+1. **Déclencheur** — B1.church : choisissez le déclencheur souhaité (par exemple Nouveau don).
+2. **Action** — B1.church : Rechercher une personne (à l'aide du `personId` du déclencheur) pour obtenir le numéro de téléphone et le nom. Ignorez cette étape pour Nouvel événement, qui ne concerne pas une personne en particulier.
 3. **Action** — Webhooks by Zapier : **POST**. Configurez comme indiqué ci-dessous.
 
 Les paramètres de l'étape POST :
@@ -83,10 +83,6 @@ Le point de terminaison `/v1/messages` de Mobile Message accepte jusqu'à 10 000
 - **Action** — Webhooks by Zapier : GET `/membership/groupmembers?groupId=…` pour lister les membres du groupe cible (l'application Zapier de B1 n'a pas d'action de liste pour cela ; envoyez la clé API sous forme d'en-tête `Authorization: Bearer cak_…`)
 - **Action** — Formatter by Zapier → Utilitaires → Transformer la réponse en lignes distinctes dans un tableau `messages`
 - **Action** — Webhooks by Zapier : POST du tableau complet vers `/v1/messages`
-
-### Solution de rechange avec Make {#make-alternative}
-
-Si vous préférez Make, ajoutez le module **HTTP — Effectuer une requête** après le déclencheur Surveiller les événements de B1, et configurez-le de la même façon (POST, authentification de base, corps JSON). Consultez la [présentation de Make](../make.md) pour le volet B1 — notez que l'application B1.church pour Make n'est pas encore publiée.
 
 ## Limites et remarques {#limits--notes}
 

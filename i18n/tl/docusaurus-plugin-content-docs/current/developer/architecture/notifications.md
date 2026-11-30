@@ -3,7 +3,7 @@ title: "Arkitektura ng Notification at Paalala"
 description: "Paano dinidirekta ng B1 Admin API ang mga notification, naka-iskedyul na paalala, limitasyon sa email ng simbahan, at mga opt-out sa text sa pamamagitan ng iisang delivery funnel at preference gate."
 ---
 
-# Arkitektura ng Notification at Paalala
+# Arkitektura ng Notification at Paalala {#notifications-reminders-architecture}
 
 <div class="article-intro">
 
@@ -11,7 +11,7 @@ Bawat mensaheng nakikita ng miyembro sa labas ng pahinang kasalukuyan nilang tin
 
 </div>
 
-## Pangkalahatang-tanaw -- dalawang pinto {#overview--two-doors}
+## Pangkalahatang-tanaw -- dalawang pinto {#overview-two-doors}
 
 ```
 anumang naka-iskedyul ──▶ ReminderEngine (definitions → occurrences → scan) ─┐
@@ -132,7 +132,7 @@ Ang direct message ay dumaraan sa parehong funnel tulad ng lahat ng iba pa, sa h
 
 Hindi nakikita ng notification bell ang shadow row: hindi sila kasama sa unread count query, sa notification list query, at sa mark-read/delete query, na lahat ay nagfi-filter ng `contentType <> 'privateMessage'`. Bawat DM ping ay napupunta sa socket anuman ang estado ng pagbasa (live chat semantics -- walang dedup), at hindi kailanman humihinto sa socket delivery ang mga DM gaya ng karaniwang notification, dahil maaaring panatilihing bukas ng PWA sa background ang socket ngunit kailangan pa rin nito ng OS-level push. Kung i-mute ng isang tao ang DM notification, ang shadow row ay ipinaparada (`isNew=false`, nililinis ang `notifyPersonId`) -- nakikita pa rin sa loob mismo ng usapan, ngunit walang badge o alerto.
 
-## Mga kagustuhan at gating {#preferences--gating}
+## Mga kagustuhan at gating {#preferences-gating}
 
 Bawat pagpapadala ay dumaraan sa `PreferenceGateHelper.evaluate()`, isang purong function (lahat ng state ay ipinapasa, walang DB call sa hot path) na nagbabalik ng `allow`, `suppress`, o `defer`. Tumatakbo ang mga layer ayon sa pagkakasunod-sunod, at ang unang makapagpasya ay siyang nananaig:
 
@@ -152,9 +152,9 @@ Maaaring mag-opt in ang isang plano sa `workflowType = "assignmentConfirmation"`
 
 ## Mga limitasyon sa email na isinulat ng simbahan {#church-authored-email-limits}
 
-Ang email na nilalaman ay isinulat ng simbahan ay ipinapadala mula sa shared na ChurchApps SES identity, kaya minimeter ito bawat simbahan ng `Api/src/shared/helpers/ChurchEmailLimiter.ts`. Apat na landas ang tumatawag dito: group/template send (`EmailTemplateController`, content type na `email`), form follow-up email (`FormSubmissionController`, `formFollowUp`), workflow na aksyong **Send email** (`NotificationHelper` na may `churchAuthored`, `workflowEmail`), at serving confirmation request email (`NotificationHelper.sendWorkflowEmail`, `workflowEmail`). Hindi minimeter ang system mail (auth code, resibo, paalala) at ang imbitasyon sa role at grupo (`UserController.sendInviteEmail`, isang nakapirming template).
+Ang email na nilalaman ay isinulat ng simbahan ay ipinapadala mula sa shared na ChurchApps SES identity, kaya minimeter ito bawat simbahan ng `Api/src/shared/helpers/ChurchEmailLimiter.ts`. Apat na landas ang tumatawag dito: group/template send (`EmailTemplateController`, content type na `email`), form follow-up email (`FormSubmissionController`, `formFollowUp`), workflow na aksyong **Send Email** (`NotificationHelper` na may `churchAuthored`, `workflowEmail`), at serving confirmation request email (`NotificationHelper.sendWorkflowEmail`, `workflowEmail`). Hindi minimeter ang system mail (auth code, resibo, paalala) at ang imbitasyon sa role at grupo (`UserController.sendInviteEmail`, isang nakapirming template).
 
-- **Approval gate.** Walang ipinapadala ang simbahan hangga't hindi nagtatakda ang server admin ng `churches.emailApprovedDate` (`POST /membership/churches/:id/emailApproval`, Server Admin → Churches → chip na **Group Email**). Palaging hinaharangan ang mga archived na simbahan. Binabasa ng dialog na Send Email ng B1Admin ang `GET /messaging/emailTemplates/sendStatus` (`approved`, `paused`, `remaining`, `requested`) at, kapag hindi pa aprubado, nagpapakita ng card na **Request review** sa halip na editor. Binabasa ng step editor ng workflow ang parehong endpoint (bukas sa `tasks.admin` at sa `groupMembers.edit`) para magbabala sa mga aksyong **Send email** kapag hindi pa aprubado o naka-pause ang simbahan. Sa oras ng pagpapadala, nagbabalik ang `MessagingModuleGateway.sendTemplatedEmail` ng `false` nang hindi gumagawa ng notification kapag mas mababa sa 1 ang `ChurchEmailLimiter.remaining()`, para hindi kailanman magpakitang **Email sent** ang kasaysayan ng card para sa mail na naalis. Ang `POST /messaging/emailTemplates/requestApproval` ay nagpapadala ng email sa support, isang beses lamang bawat simbahan kada linggo.
+- **Approval gate.** Walang ipinapadala ang simbahan hangga't hindi nagtatakda ang server admin ng `churches.emailApprovedDate` (`POST /membership/churches/:id/emailApproval`, Server Admin → Churches → chip na **Group Email**). Palaging hinaharangan ang mga archived na simbahan. Binabasa ng dialog na Send Email ng B1Admin ang `GET /messaging/emailTemplates/sendStatus` (`approved`, `paused`, `remaining`, `requested`) at, kapag hindi pa aprubado, nagpapakita ng card na **Request review** sa halip na editor. Binabasa ng step editor ng workflow ang parehong endpoint (bukas sa `tasks.admin` at sa `groupMembers.edit`) para magbabala sa mga aksyong **Send Email** kapag hindi pa aprubado o naka-pause ang simbahan. Sa oras ng pagpapadala, nagbabalik ang `MessagingModuleGateway.sendTemplatedEmail` ng `false` nang hindi gumagawa ng notification kapag mas mababa sa 1 ang `ChurchEmailLimiter.remaining()`, para hindi kailanman magpakitang **Email sent** ang kasaysayan ng card para sa mail na naalis. Ang `POST /messaging/emailTemplates/requestApproval` ay nagpapadala ng email sa support, isang beses lamang bawat simbahan kada linggo.
 - **Kinita na allowance.** Ang aprubadong simbahan ay nakakakuha ng `max(150, 2 × its best church-authored day in the prior 30 days)`, may tuktok na 2,000 bawat gumugulong na 24 na oras. Hindi isinasama sa "best day" ang kasalukuyang 24 na oras para hindi maitaas ng isang burst ang sarili nitong limitasyon.
 - **Reserve, pagkatapos settle.** Nagsusulat ang `reserve()` ng isang row sa `deliveryLogs` bawat tatanggap bago magpadala, muling sinusuri ang allowance kasama ang mga row na iyon, at umuurong kung dalawang request ang nakalampas sa limitasyon nang sabay (nagbabalik ng 429 ang pagpapadala). Minamarkahan ng `settle()` ang bawat row bilang sent o failed.
 - **Pause dahil sa reklamo.** Pinapaandar ng `sesFeedback` Lambda (`Api/src/lambda/ses-feedback-handler.ts`, pinapakain ng SES → SNS) ang bawat permanenteng bounce o reklamo sa simbahang ang church-authored email ay umabot sa address na iyon sa paligid ng oras na iyon, at itinatala bilang `deliveryMethod` na `sesBounce` / `sesComplaint`. Napapausan ang isang simbahan sa 2+ reklamo (≥ 0.3% ng mga pagpapadala) o 10+ hard bounce (≥ 5%) sa loob ng 7 araw.

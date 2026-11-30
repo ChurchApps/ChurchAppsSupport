@@ -18,7 +18,7 @@ Cuando abre **Formularios**, verá estas pestañas:
 - **Formularios**: muestra todos sus formularios activos.
 - **Formularios archivados**: muestra los formularios que han sido archivados. Puede restaurar formularios archivados en cualquier momento. Esta pestaña solo aparece cuando al menos un formulario ha sido archivado.
 
-Encima de la lista se muestra un conteo de formularios. Cada formulario de la lista muestra su nombre y, en el caso de los formularios Independientes, su URL pública que puede compartir externamente (los formularios de Personas muestran **Formulario de perfil de persona** en su lugar). Pase el cursor sobre una fila (en un teléfono, los enlaces siempre se muestran) para ver sus acciones: **Editar**, **Imprimir**, **Código QR** (solo formularios Independientes), **Duplicar** y **Archivar**. Los formularios archivados muestran **Imprimir** y **Restaurar**.
+Encima de la lista se muestra un conteo de formularios. Cada formulario de la lista muestra su nombre y, en el caso de los formularios Independientes, su URL pública que puede compartir externamente (los formularios de Personas muestran **Formulario de perfil de persona** en su lugar). Pase el cursor sobre una fila (en un teléfono, los enlaces siempre se muestran) para ver sus acciones: **Editar**, **Imprimir**, **Código QR** (solo formularios Independientes), **Duplicar** y **Archivar**. Los formularios archivados muestran **Imprimir** y **Restaurar**. **Editar**, **Duplicar**, **Archivar** y **Restaurar** solo aparecen en los formularios que puede administrar; consulte [Acceso y permisos de formularios](./form-access.md).
 
 ## Qué puede hacer {#what-you-can-do}
 
@@ -33,21 +33,24 @@ Desde la página de Formularios, puede:
 
 ## Trabajar con un formulario {#working-with-a-form}
 
-Haga clic en el nombre de cualquier formulario para abrirlo. En el lado izquierdo de la página aparecen el nombre del formulario, su tipo y su enlace público, con un botón **Editar formulario** para sus [configuraciones](./creating-forms.md#configuring-form-properties) y un enlace **Formularios** para volver a la lista. El formulario tiene hasta tres pestañas, según su acceso:
+Haga clic en el nombre de cualquier formulario para abrirlo. En el lado izquierdo de la página aparecen el nombre del formulario, etiquetas con su tipo (**Personas** o **Independiente**), su acceso (**Público** o **Restringido**, para formularios Independientes) y **Archivado** cuando ha sido archivado, su enlace público y su descripción, con un botón **Editar formulario** para sus [configuraciones](./creating-forms.md#configuring-form-properties) y un enlace **Formularios** para volver a la lista. El formulario tiene hasta tres pestañas, según su acceso (consulte [Acceso y permisos de formularios](./form-access.md#what-each-person-sees)):
 
 - **Preguntas**: construya la estructura del formulario añadiendo campos de distintos tipos. Consulte [Crear formularios](./creating-forms.md) para más detalles.
 - **Miembros del formulario**: controla quién puede acceder y administrar el formulario (solo para formularios independientes).
 - **Envíos del formulario**: vea las respuestas enviadas. Consulte [Administrar envíos](./managing-submissions.md) para más detalles.
+
+Cuando solo una pestaña está disponible para usted, se abre por sí sola, sin barra de pestañas.
 
 :::tip
 Los formularios con una URL pública se pueden compartir por enlace, insertar en su sitio web o incluir en correos electrónicos. Esto facilita recopilar información de personas que quizás no tengan una cuenta en la iglesia.
 :::
 
 :::info
-Puede controlar quién tiene acceso a cada formulario mediante la pestaña **Miembros del formulario**. Asigne los roles **Administrador** o **Solo ver** para dar a su equipo el nivel de acceso adecuado.
+Abrir la página de Formularios requiere **Administrador de formularios** o **Editar formularios**. También puede dar a personas concretas acceso a un formulario Independiente mediante la pestaña **Miembros del formulario**, como **Administrador** o **Solo ver**. Consulte [Acceso y permisos de formularios](./form-access.md).
 :::
 
 ## Más información {#learn-more}
 
 - [Crear formularios](./creating-forms.md): guía paso a paso para crear formularios y añadir preguntas.
 - [Administrar envíos](./managing-submissions.md): cómo ver y administrar las respuestas de los formularios.
+- [Acceso y permisos de formularios](./form-access.md): quién puede administrar, leer y completar cada formulario.

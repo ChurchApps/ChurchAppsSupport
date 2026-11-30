@@ -135,7 +135,7 @@ ChurchApps는 설계상 다중 테넌트입니다. 배포 하나로 각자 교�
 
 #### 교회 추가하기
 
-1. **B1 Admin**에서 **설정 → Manage Church → Switch Church → Create New**로 이동하세요.
+1. **B1 Admin**에서 로그아웃한 뒤 다시 로그인하세요. 교회 선택 화면에서 **Register a New Church**(새 교회 등록)를 클릭하고 새 교회의 이름과 주소를 입력하세요. (프로필 메뉴의 **Switch Church**(교회 전환)에는 이미 속한 교회만 나열됩니다.)
 2. 각 교회에는 고유한 **서브도메인 슬러그**(예: `firstchurch`, `gracecommunity`)가 있습니다.
 3. 새 교회는 자체 데이터, 교인, 웹사이트, 헌금 설정을 갖게 되며, 같은 인스턴스의 다른 교회와 완전히 분리됩니다.
 
@@ -165,7 +165,7 @@ Railway에서 **서브도메인 기반** 라우팅을 하려면 다음과 같이
 헌금은 환경 변수가 아니라 **교회별로 관리자 화면에서** 설정합니다. 그래야 각 교회가 자체 가맹점 계정을 사용할 수 있습니다.
 
 1. [Stripe](https://dashboard.stripe.com/)(Developers → API keys) 또는 [PayPal](https://developer.paypal.com/)(My Apps & Credentials)에서 개발자 자격 증명을 받으세요.
-2. B1 Admin에서 **설정 → Giving Settings**로 이동하세요.
+2. B1 Admin에서 **설정**으로 이동하고 **Giving**(헌금) 섹션을 여세요.
 3. 제공자를 선택하고 공개 키와 비밀 키를 붙여 넣은 뒤, 수수료 처리 방식을 설정하세요.
 4. 선택 사항으로, Railway의 **Api** 서비스에 `GOOGLE_RECAPTCHA_SECRET_KEY`를 추가하면 공개 헌금 양식을 봇으로부터 보호할 수 있습니다.
 

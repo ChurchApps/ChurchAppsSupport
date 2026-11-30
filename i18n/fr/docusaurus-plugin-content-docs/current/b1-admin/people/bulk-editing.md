@@ -132,6 +132,10 @@ Les personnes supprimées disparaissent de votre annuaire, de vos groupes et de 
 
 Vous ne pouvez pas vous sélectionner vous-même : vous ne pouvez donc pas supprimer ou modifier en masse votre propre fiche.
 
+## Annuler une action de masse {#undoing-a-bulk-action}
+
+**Définir le statut d'appartenance**, **Définir la situation matrimoniale**, **Définir le genre**, **Définir le retrait de l'annuaire**, **Définir le campus**, **Ajouter à un groupe**, **Retirer d'un groupe** et **Supprimer** sont chacune enregistrées comme un lot. Si l'une d'elles a touché les mauvaises personnes, un administrateur disposant de l'autorisation **Modifier les paramètres de l'église** peut ouvrir **Paramètres > Lots**, trouver le lot (par exemple *Mise à jour en masse de 42 personnes*) et cliquer sur **Annuler** dans les 30 jours pour remettre chaque fiche touchée dans son état d'origine. Les fiches modifiées par quelqu'un depuis l'action de masse sont ignorées. **Définir un champ personnalisé** et **Ajouter à un flux de travail** ne sont pas enregistrées comme lots. Voir [Lots](../settings/batches.md).
+
 
 ## Bonnes pratiques {#best-practices}
 

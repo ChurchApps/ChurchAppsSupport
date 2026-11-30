@@ -19,10 +19,20 @@ Die linke Spalte zeigt die Daten der Woche und die Gesamtzahl der Personen **im 
 
 Der Hauptbereich der Seite zeigt:
 
-- **Räume** – jede Gruppe, in die sich Personen in dieser Woche eingecheckt haben, mit der Anzahl der Eingecheckten (und einem Auslastungsbalken für Gruppen mit einer Check-in-Kapazität). Klicken Sie auf eine Gruppe, um sie zu öffnen.
+- **Räume** – jede Gruppe, in die sich Personen in dieser Woche eingecheckt haben, mit der Anzahl der Eingecheckten (und einem Auslastungsbalken für Gruppen mit einer Check-in-Kapazität). Klicken Sie auf eine Gruppe, um sie zu öffnen, oder klicken Sie daneben auf **Heute**, um zu sehen, wer heute in diesem Raum ist.
 - **Gäste** – Personen, die sich in dieser Woche als Gäste eingecheckt haben. Klicken Sie auf einen Namen, um seinen Datensatz zu öffnen.
 - **Letzte 13 Wochen** – ein kleines Balkendiagramm der wöchentlichen Check-ins mit der Anzahl der Wochen, in denen Check-ins stattfanden. Der Link **Alle Jahre** öffnet die Berichte.
 - **Personenzahlen diese Woche** – Personenzahlen, die für die Gottesdienste dieser Woche erfasst wurden.
+
+### Wer ist heute in einem Raum? {#seeing-who-is-in-a-room-today}
+
+Klicken Sie neben einem Raum in der Liste **Räume** auf **Heute**, um ein Fenster zu öffnen, das nach dem Raum benannt ist (zum Beispiel „Kinderraum 1 heute“). Es listet alle Personen auf, die sich heute für Sitzungen dieses Raums eingecheckt haben, mit der frühesten Anmeldung zuerst, und oben steht eine Zusammenfassung wie „12 eingecheckt, 3 noch nicht abgeholt“.
+
+Jede Zeile zeigt den Namen der Person und die [Check-in-Details](recording-attendance.md#check-in-details): **Eingecheckt**, und sobald vorhanden, **Eingecheckt von**, **Ausgecheckt** und **Abgeholt von**. Findet die Raumsitzung heute zu mehr als einer Gottesdienstzeit statt, wird eine Spalte **Gottesdienstzeit** hinzugefügt. Ein Klick auf einen Namen öffnet den Datensatz der Person (sofern Sie Personen einsehen dürfen). Hat heute noch niemand in den Raum eingecheckt, steht im Fenster „Heute hat sich niemand in diesen Raum eingecheckt.“
+
+:::tip
+Nutzen Sie dies während eines Gottesdienstes, um auf einen Blick zu beantworten: „Wer ist noch in der Krabbelstube?“ Jeder ohne eine Uhrzeit bei **Ausgecheckt** wurde noch nicht abgeholt.
+:::
 
 ## Aktionen {#actions}
 
@@ -43,6 +53,20 @@ Klicken Sie auf **Personenzahl erfassen**, um eine einfache Gesamtzahl für eine
 ### Kiosk {#kiosk}
 
 Klicken Sie auf **Kiosk**, um die Einstellungen für das **Kiosk-Design** zu öffnen, in denen Sie das Hintergrundbild und den Ruhebildschirm des Check-in-Kiosks festlegen. Ein Link **Check-in-Kiosk, QR-Code und Etiketten** führt zu den vollständigen [B1-CheckIn-Einstellungen](check-in.md), die auch die QR-Gästeanmeldung und den [Etikettengestalter](labels.md) abdecken. Die Farben des Kiosks stammen aus **Mobil > App-Design**.
+
+## Wer sieht was {#who-sees-what}
+
+Die Seite Anwesenheit zeigt jeden Teil nur Personen, deren Rolle dies erlaubt:
+
+| Teil der Seite | Benötigte Berechtigung |
+|------------------|-------------------|
+| Gesamtzahl dieser Woche, **Räume**, **Gäste**, **Personenzahlen diese Woche** und die Raumlisten **Heute** | **Anwesenheit anzeigen** |
+| Das Diagramm **Letzte 13 Wochen** und die Berichte **Alle Jahre** | **Anwesenheitsübersicht anzeigen** für das Diagramm; **Anwesenheit anzeigen** für **Alle Jahre** |
+| **Personenzahl erfassen** | **Anwesenheit bearbeiten** |
+| **Einrichtung** | **Gottesdienste bearbeiten** |
+| **Kiosk** | **Anwesenheit bearbeiten** oder **Kirchen-Einstellungen bearbeiten** |
+
+Ohne **Anwesenheit anzeigen** zeigt die Seite nur ihren Titel und die Aktionen, die Sie nutzen dürfen. Wer anwesend war, wird auf der Seite der jeweiligen Gruppe erfasst und erfordert **Anwesenheit bearbeiten** -- siehe [Anwesenheit erfassen](recording-attendance.md). Die Berechtigungsnamen entsprechen denen im Bereich **Berechtigungen bearbeiten**; siehe [Berechtigungen konfigurieren](../settings/roles-permissions.md#configuring-permissions).
 
 ## Nächste Schritte {#next-steps}
 

@@ -15,7 +15,7 @@ Kapag kailangan ng iyong simbahan ng pag-apruba ng administrator para sa mga upd
 <h4>Bago Ka Magsimula</h4>
 
 - Dapat ay miyembro ka ng grupong itinalagang **Directory Approval Group** sa **Mobile &rarr; Member portal**
-- Kung walang naka-configure na approval group, ang mga pagbabago sa profile ay agad na ina-apply nang walang pagsusuri
+- Kung walang naka-configure na approval group, ang mga pagbabago sa profile ay agad na ina-apply nang walang pagsusuri, at hindi maipapadala ng mga magulang ang mga pagbabago para sa kanilang mga anak mula sa app
 
 </div>
 
@@ -35,14 +35,32 @@ Kapag nagsumite ang isang miyembro ng pagbabago sa profile, lalabas ito bilang t
 
 ## Pagsusuri at Pag-aprubah ng Kahilingan {#reviewing-and-approving-a-request}
 
-1. I-click ang task na **Profile Update** para buksan ito.
-2. Sa ilalim ng **Requested Changes**, makikita mo ang bawat field na gustong i-update ng miyembro kasama ang bagong halagang isinumite nila.
+1. I-click ang task ng pagbabago sa profile para buksan ito. Ang pamagat nito ay *Profile changes for* na sinusundan ng pangalan ng tao.
+2. Sa ilalim ng **Requested Changes**, makikita mo ang bawat field na gustong i-update ng miyembro kasama ang bagong halagang isinumite nila. Kung ibang tao sa taong binabago ang nagpadala ng kahilingan, may linyang nasa itaas ng listahan na nagsasabing **Submitted by** *requester* **for** *person* (halimbawa, "Submitted by Jane Smith for Emma Smith").
 3. Suriin ang mga pagbabago.
 4. I-click ang **Apply** para aprubahan at i-save ang mga pagbabago sa kanilang profile.
 
-Ang kahilingang magdagdag ng miyembro ng pamilya ay nagpapakita ng title, pangalan, household role, at mobile phone ng bagong tao sa iisang linya (halimbawa, *Mr John Smith · Child · 555-0100*). Kapag in-apply ito, gagawin ang taong iyon sa household ng miyembro na may mga detalyeng iyon.
+Ang kahilingang magdagdag ng miyembro ng pamilya ay nagpapakita ng title, pangalan, household role, at mobile phone ng bagong tao sa iisang linya (halimbawa, *Mr John Smith · Child · 555-0100*), kasama ang email address at larawang ibinigay ng miyembro, kung mayroon. Kapag in-apply ito, gagawin ang taong iyon sa household ng miyembro na may mga detalyeng iyon, kasama ang email at larawan.
+
+Maaaring kasama sa kahilingan ang pangalan ng tao, larawan, birth date, anniversary, email, address, at home, mobile, o work phone. Iba ang itsura ng ilang uri ng pagbabago sa listahan:
+
+- **New photo** ang nagpapakita ng na-upload na larawan. Kapag in-apply ito, papalitan nito ang larawan ng tao.
+- **Remove photo** ay lumalabas kapag tinapik ng miyembro ang **Remove photo** sa app. Kapag in-apply ito, tatanggalin ang kanyang larawan, kaya ang default na larawan ang makikita sa kanyang record.
+- **Anniversary** ang nagpapakita ng bagong anniversary date. Kapag in-apply ito, sine-save ang petsa sa record ng tao.
 
 Awtomatikong magsasara ang task kapag na-apply na ang mga pagbabago.
+
+## Mga Kahilingan Mula sa Magulang para sa Anak {#requests-for-a-child}
+
+Maaaring humiling ang magulang ng pagbabago sa profile ng kanyang anak mula sa B1 App (tingnan ang [Editing a Child's Profile](../../b1-church/getting-started/editing-your-profile.md#editing-a-childs-profile)). Laging napupunta ang mga kahilingang ito sa iyong Directory Approval Group para suriin; hindi kailanman direktang sine-save ang mga ito. Ang pamagat ng task ay *Profile changes for* ang pangalan ng bata *(submitted by* ang pangalan ng magulang*)*, at ang panel na **Requested Changes** ay nagpapakita ng **Submitted by** *magulang* **for** *bata*. Kapag in-apply ang kahilingan, ina-update ang record ng bata.
+
+Tumatanggap lamang ang B1 ng mga kahilingang ito kapag:
+
+- ang nagpapadala ay **Head** o **Spouse** ng kanyang household (at hindi kilalang wala pang 18),
+- ang taong binabago ay nasa parehong household na may role na **Child** (at hindi kilalang 18 pataas), at
+- may naka-set up na Directory Approval Group ang iyong simbahan.
+
+Maaaring baguhin ng mga magulang ang larawan, pangalan, at contact details ng bata sa ganitong paraan, pero hindi sila makakadagdag ng miyembro ng pamilya sa pamamagitan ng profile ng bata. Para payagan ang magulang na i-edit ang profile ng bata, siguraduhing tama ang household roles nila sa [household panel](../people/adding-people.md#managing-households).
 
 ## Pag-set up ng Approval Group {#setting-up-the-approval-group}
 

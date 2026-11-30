@@ -33,11 +33,11 @@ Para restringir a listagem a um tema:
 - **Categoria** -- clique em um chip de categoria acima da lista de publicações, no rótulo da categoria em uma publicação da lista ou na categoria acima do título de uma publicação. Clique novamente no chip destacado para mostrar todas as publicações.
 - **Tag** -- clique em um chip de tag na parte inferior de uma publicação.
 
-A listagem filtrada tem como cabeçalho o nome da categoria ou tag. Clique em **Todas as publicações** abaixo do cabeçalho para limpar o filtro.
+A listagem filtrada tem como cabeçalho o nome da categoria ou tag (com um pequeno rótulo **Categoria** ou **Tag** acima dele). Clique em **Todas as publicações** abaixo do cabeçalho para limpar o filtro. Uma publicação sem categoria mostra **Blog** acima do título, o que leva de volta à lista completa.
 
 ## Publicações relacionadas {#related-posts}
 
-No final de uma publicação que tem categoria, a seção **Mais em** *categoria* sugere até três outras publicações da mesma categoria.
+No final de uma publicação que tem categoria, a seção **Mais em** *categoria* sugere até três outras publicações da mesma categoria, das mais recentes para as mais antigas. A sua igreja também pode adicionar um rodapé próprio abaixo de cada publicação, como um formulário de inscrição em newsletter. No portal do membro, as mesmas publicações aparecem como [Notícias](./news.md).
 
 ## Assinando por RSS {#subscribing-via-rss}
 

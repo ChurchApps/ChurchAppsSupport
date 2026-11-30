@@ -67,6 +67,8 @@ Følg veiledningen [Importere data](../people/importing-data.md). Under **Settin
 1. **Egendefinert CSV / Excel** – eksporter fra ditt nåværende system eller regneark, last opp filen, og koble kolonnene dine til B1-feltene
 2. **Flytting fra et annet system** – last opp en eksport fra **Breeze**, **Planning Center**, **Tithe.ly** eller **CCB / Pushpay**
 
+Etter importen åpner du **People** og klikker **Possible duplicates** for å finne personer som kom inn to ganger, og slår dem sammen. Se [Mulige duplikater](../people/searching-people.md#possible-duplicates).
+
 :::tip
 Flytter du fra Breeze? Eksporter filene **People**, **Tags** og **Contributions**, pakk dem sammen i en zip-fil, og last opp zip-filen som **Breeze Import Zip** – personene, gruppene og gaveregistreringene dine kommer over i ett steg.
 :::

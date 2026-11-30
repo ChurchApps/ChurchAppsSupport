@@ -38,7 +38,12 @@ Cliquez sur une puce de champ de fusion au-dessus de l'objet ou du corps pour l'
 
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` -- Le nom du destinataire
 - `{{email}}` -- L'adresse courriel du destinataire
+- `{{donorNumber}}` -- Le **numéro de donateur** de la [fiche](../people/adding-people.md) de la personne destinataire, utile pour les lettres de dons et les remerciements. Il reste vide pour les personnes qui n'en ont pas. **Aperçu** affiche le numéro fictif 1042.
 - `{{churchName}}` -- Le nom de votre église
+
+:::info
+`{{donorNumber}}` est rempli lorsqu'un modèle est envoyé par une action **Envoyer un courriel** ou **Envoyer un texto** d'un [flux de travail](../serving/workflows.md#sending-email), ou dans un texto adressé à une seule personne depuis sa fiche. Dans les autres courriels et messages, comme ceux envoyés à un groupe entier, il reste vide.
+:::
 
 ### Champs de fusion des dons {#gift-merge-fields}
 
@@ -54,7 +59,7 @@ Ces champs ne se remplissent que lorsque le courriel est envoyé par un [flux de
 Un modèle de la catégorie **Texte** est un message en texte brut destiné aux messages texte plutôt qu'aux courriels :
 
 - Il n'a pas d'objet. L'éditeur de texte enrichi est remplacé par une simple zone **Message texte** qui accepte jusqu'à 1 600 caractères.
-- Les puces de champs de fusion au-dessus de la zone insèrent `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}` ou les [champs de fusion des dons](#gift-merge-fields) à l'emplacement de votre curseur. Dans un texte, `{{receipt}}` devient une seule ligne, par exemple *50,00 $ au Fonds général le 8 nov. 2026*.
+- Les puces de champs de fusion au-dessus de la zone insèrent `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{donorNumber}}`, `{{churchName}}` ou les [champs de fusion des dons](#gift-merge-fields) à l'emplacement de votre curseur. Dans un texte, `{{receipt}}` devient une seule ligne, par exemple *50,00 $ au Fonds général le 8 nov. 2026*.
 - Les modèles de texte apparaissent dans le sélecteur **Charger un modèle (facultatif)** de la fenêtre d'envoi de texto à un [groupe](../groups/group-members.md#texting-group-members) ou à une seule personne. En en choisissant un, le message est rempli, et vous pouvez encore le modifier avant l'envoi.
 - Ils apparaissent aussi dans la liste **Démarrer à partir d'un modèle** de l'action [Envoyer un texto](../serving/workflows.md#sending-a-text) des flux de travail.
 - Ils sont exclus des sélecteurs de modèles de courriel, y compris de l'action **Envoyer un courriel** des flux de travail.

@@ -25,15 +25,17 @@ description: "在 B1 Admin 的人员区域中搜索、新增与编辑教会会�
 
 5. **批量编辑人员**——一次更改多位人员的会员状态、婚姻状况、性别、通讯录退出设置、校区或小组成员资格，或将他们加入工作流程。当你要对许多人做相同更改时，这样可以节省大量时间。请参阅[批量编辑](./bulk-editing.md)。
 
-6. **打印通讯录**——按住户分组，生成格式完整、可打印的会员通讯录，并附有照片与联络信息。请参阅[打印通讯录](./print-directory.md)。
+6. **打印通讯录**——按住户分组，生成格式完整、可打印的会员通讯录，并附有照片与联络信息。打印前可选择要包含的字段。请参阅[打印通讯录](./print-directory.md)。
 
 7. **导入与汇出资料**——从 CSV 文件导入会员资料，或从 Breeze 等其他教会管理系统迁移。你也可以随时将通讯录汇出为 CSV。请参阅[导入资料](./importing-data.md)与[汇出资料](./exporting-data.md)。
 
-8. **管理个人资料**——查看并编辑每位人员的详细资料，包括联络信息、住户成员、[小组成员资格](../groups/group-members.md)、[出席历史](../attendance/tracking-attendance.md)、[奉献](../donations/recording-donations.md)以及[自定义表单](../forms/creating-forms.md)。人员的姓名、联络详细信息与住户位于资料页面左侧，其出席、奉献、小组、备注与表单的摘要则位于其旁边。将鼠标悬停在地址或住家／工作电话上，即可一键复制。
+8. **管理个人资料**——查看并编辑每位人员的详细资料，包括联络信息、住户成员、[小组成员资格](../groups/group-members.md)、[出席历史](../attendance/tracking-attendance.md)、[奉献](../donations/recording-donations.md)以及[自定义表单](../forms/creating-forms.md)。人员的姓名、联络详细信息与住户位于资料页面左侧，其出席、奉献、小组、备注、[文件](./adding-people.md#documents)、[投递问题](./adding-people.md#delivery-problems)与表单的摘要则位于其旁边。将鼠标悬停在地址或住家／工作电话上，即可一键复制。
 
-9. **查阅备注**——在一个列表中阅读人员、小组、活动与工作流程卡片上的最新备注。请参阅[备注](./notes.md)。
+9. **清理重复记录**——检视可能是同一人的成对人员，并将其合并。请参阅[可能的重复项](./searching-people.md#possible-duplicates)。
 
-10. **指派角色与权限**——通过指派角色，控制团队中哪些人可以访问 B1 Admin 的不同部分。请参阅[指派角色](./roles-permissions.md)。
+10. **查阅备注**——在一个列表中阅读人员、小组、活动与工作流程卡片上的最新备注。请参阅[备注](./notes.md)。
+
+11. **指派角色与权限**——通过指派角色，控制团队中哪些人可以访问 B1 Admin 的不同部分。请参阅[指派角色](./roles-permissions.md)。
 
 ## 入门 {#getting-started}
 

@@ -1,13 +1,13 @@
 ---
 title: "Chiavi API"
-description: "Crea, limita e revoca le chiavi API di B1 in B1 Admin per script server e connettori Zapier, Make o Google Sheets, senza un flusso OAuth completo."
+description: "Crea, limita e revoca le chiavi API di B1 in B1 Admin per script lato server e connettori come Zapier, senza configurare un flusso OAuth completo."
 ---
 
 # Chiavi API
 
 <div class="article-intro">
 
-Le chiavi API (token di accesso personali) sono il modo più semplice per autenticarsi con l'API di B1 da uno script lato server, da un connettore di terze parti (Zapier, Make, Google Sheets) o in qualsiasi situazione in cui un flusso OAuth completo sarebbe eccessivo. Una chiave è legata a una persona specifica in una chiesa specifica ed eredita i permessi di quella persona, ristretti da un insieme facoltativo di ambiti (scope).
+Le chiavi API (token di accesso personali) sono il modo più semplice per autenticarsi con l'API di B1 da uno script lato server, da un connettore di terze parti come Zapier o in qualsiasi situazione in cui un flusso OAuth completo sarebbe eccessivo. Una chiave è legata a una persona specifica in una chiesa specifica ed eredita i permessi di quella persona, ristretti da un insieme facoltativo di ambiti (scope).
 
 </div>
 
@@ -68,7 +68,7 @@ Un ambito **restringe** ciò che una chiave può fare: non può mai concedere un
 Gli ambiti `write` includono implicitamente il corrispondente `read`. I permessi di amministratore del server e del dominio non sono volutamente esposti come ambiti: una credenziale con ambiti limitati non potrà mai ottenere privilegi di amministrazione del sito.
 
 :::tip
-Se userai la chiave per registrare webhook (ad esempio per un'integrazione Zapier o Make), la chiave deve avere `settings:write`. Una chiave con solo `people:read` riceve silenziosamente un errore 403 su `POST /membership/webhooks`.
+Se userai la chiave per registrare webhook (ad esempio per un'integrazione Zapier), la chiave deve avere `settings:write`. Una chiave con solo `people:read` riceve silenziosamente un errore 403 su `POST /membership/webhooks`.
 :::
 
 ## Usare una chiave {#using-a-key}
@@ -98,7 +98,7 @@ Una chiave revocata smette di funzionare immediatamente: non c'è alcun periodo 
 ## Buone pratiche {#best-practices}
 
 - **Una chiave per integrazione.** Se una chiave viene compromessa, la revochi senza interrompere le altre.
-- **Crea gli ambiti più ristretti possibili.** Un export su Google Sheets ha bisogno solo di `people:read`, non di `settings:write`.
+- **Crea gli ambiti più ristretti possibili.** Uno script che legge soltanto le persone ha bisogno solo di `people:read`, non di `settings:write`.
 - **Associa la chiave a un account di servizio, non a un membro dello staff reale.** Se un membro dello staff lascia la chiesa, il suo accesso a B1 termina -- e con esso anche le chiavi create con la sua identità.
 - **Conserva le chiavi in un gestore di segreti** (le variabili d'ambiente del tuo provider di hosting, AWS Secrets Manager e simili) -- mai nel controllo di versione.
 - **Ruota le chiavi** se sospetti una esposizione: crea una nuova chiave, aggiorna l'integrazione, poi elimina quella vecchia.
@@ -112,4 +112,4 @@ Le chiavi API sono adatte quando **la tua chiesa è l'unica a usare l'integrazio
 | Chi la installa | Un amministratore di una sola chiesa | Ogni amministratore della chiesa autorizza l'app |
 | Intestazione di autenticazione | `Authorization: Bearer cak_…` | `Authorization: Bearer <jwt>` |
 | Durata del token | Fino alla revoca | Accesso ≈ 7 giorni, aggiornamento ≈ 90 giorni |
-| Ideale per | Script interni, connettori Zapier/Make/Sheets | App di terze parti multi-tenant |
+| Ideale per | Script interni, connettori come Zapier | App di terze parti multi-tenant |

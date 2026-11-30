@@ -67,6 +67,8 @@ description: "B1 Admin में एक नया चर्च सेट कर�
 1. **Custom CSV / Excel** — अपने वर्तमान सिस्टम या स्प्रेडशीट से निर्यात करें, अपलोड करें, और अपने कॉलम को B1 फ़ील्ड से मैप करें
 2. **किसी अन्य सिस्टम से माइग्रेट करना** — **Breeze**, **Planning Center**, **Tithe.ly**, या **CCB / Pushpay** से निर्यात अपलोड करें
 
+आयात के बाद, **People** खोलें और **Possible duplicates** पर क्लिक करें ताकि जो लोग दो बार आ गए हैं उन्हें खोजकर मिला सकें। देखें [Possible Duplicates](../people/searching-people.md#possible-duplicates)।
+
 :::tip
 Breeze से माइग्रेट कर रहे हैं? अपनी **People**, **Tags**, और **Contributions** फ़ाइलें निर्यात करें, उन्हें एक zip में मिलाएं, और zip को **Breeze Import Zip** के रूप में अपलोड करें -- आपके लोग, समूह और दान रिकॉर्ड एक ही चरण में आ जाते हैं।
 :::

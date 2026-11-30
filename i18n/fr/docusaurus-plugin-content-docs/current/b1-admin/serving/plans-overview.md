@@ -28,6 +28,10 @@ La vue d'ensemble des plans vous offre une vue d'ensemble de toutes vos affectat
 
 La vue d'ensemble porte sur le type de plan à partir duquel vous l'avez ouverte. Cliquez sur le nom du type de plan en haut de la vue d'ensemble pour revenir à sa liste de plans.
 
+:::info
+Toute personne qui peut ouvrir le type de plan peut lire la grille, mais les outils de modification de la vue d'ensemble -- cliquer sur une cellule pour affecter, **Planification automatique**, **Écrire aux bénévoles** et **Envoyer un texto aux bénévoles** -- exigent l'autorisation **Modifier les plans** (voir [Rôles et autorisations](../settings/roles-permissions.md)). Les membres d'un ministère qui gèrent les plans sans cette autorisation voient la vue d'ensemble en lecture seule et font leurs affectations depuis la page d'équipe de service du plan. **Exporter en CSV** est accessible à toute personne qui peut voir la grille.
+:::
+
 ## Lire la grille de la vue d'ensemble {#reading-the-overview-grid}
 
 La vue d'ensemble affiche une grille où :
@@ -37,6 +41,14 @@ La vue d'ensemble affiche une grille où :
 - Les **cellules** indiquent le nom du bénévole affecté à ce poste à cette date
 
 Les cellules surlignées en **rouge** ne sont pas pourvues : aucun bénévole n'y a encore été affecté. Vous repérez ainsi les lacunes de personnel d'un coup d'œil, sans ouvrir chaque plan individuellement.
+
+Les noms indiquent aussi la réponse de chaque bénévole, expliquée dans une légende au-dessus de la grille :
+
+- Une icône de sablier après un nom signifie **En attente** : le bénévole n'a pas encore répondu.
+- Une icône rouge et un nom barré signifient **Refusé** : le bénévole a dit non, et le créneau redevient libre ; la cellule est donc surlignée comme non pourvue si personne d'autre ne la couvre.
+- Une icône de calendrier rouge après un nom signifie que le bénévole a bloqué cette date. Survolez-la pour voir les dates bloquées.
+
+Les noms acceptés n'ont aucun repère. Lorsque vous cliquez sur une cellule, le panneau affiche le même statut sous forme de badge **En attente** ou **Refusé** (et un badge **Indisponible** pour les bénévoles ayant bloqué la date) à côté de chaque nom.
 
 :::tip
 Les noms des bénévoles sont affichés sous forme abrégée (prénom et initiale du nom, par exemple « Jean D. ») pour garder la grille compacte lorsque vous avez de nombreux postes.
@@ -92,7 +104,7 @@ Vous pouvez ajuster ce que la vue d'ensemble affiche à l'aide des commandes sit
 
 ## Exporter en CSV {#exporting-to-csv}
 
-Cliquez sur **Exporter en CSV** pour télécharger la grille actuelle sous forme de feuille de calcul. L'exportation comprend tous les postes et toutes les affectations de bénévoles pour la plage de dates filtrée, ce qui facilite le partage avec les responsables de ministères ou l'impression pour les réunions de planification.
+Cliquez sur **Exporter en CSV** pour télécharger la grille actuelle sous forme de feuille de calcul. L'exportation comprend tous les postes et toutes les affectations de bénévoles pour la plage de dates filtrée, ce qui facilite le partage avec les responsables de ministères ou l'impression pour les réunions de planification. Les bénévoles en attente ou refusés sont aussi signalés dans l'exportation, avec **(En attente)** ou **(Refusé)** après leur nom.
 
 :::info
 L'exportation CSV reflète les filtres actuellement appliqués : seules les dates et le type de plan affichés dans la grille sont inclus dans le téléchargement.

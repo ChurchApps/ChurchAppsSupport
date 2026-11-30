@@ -20,9 +20,11 @@ Quando sai quale argomento vuoi insegnare ma non sei sicuro di quale programma o
 
 ## Come cercare
 
-1. Clicca l'icona **ricerca** in alto nel sito Lessons.church per aprire la casella di ricerca.
-2. Digita una parola chiave o una frase (ad esempio, "perdono", "Davide e Golia" o "preghiera"). I risultati corrispondenti compaiono in un elenco sotto la casella mentre digiti -- clicca su uno per andare direttamente ad esso.
-3. Premi **Invio** per aprire la pagina completa dei risultati di ricerca.
+1. Clicca sulla casella **Cerca...** nell'intestazione in cima a qualsiasi pagina di Lessons.church. Da telefono, tocca l'icona di ricerca.
+2. Digita almeno due caratteri di una parola chiave o una frase (ad esempio, "perdono", "Davide e Golia" o "preghiera"). Fino a otto risultati corrispondenti compaiono in un elenco sotto la casella mentre digiti -- clicca su uno per andare direttamente ad esso.
+3. Premi **Invio**, oppure clicca su **Vedi tutti i risultati**, per aprire la pagina completa dei risultati di ricerca. Mostra quanti risultati sono stati trovati e li dispone in schede.
+
+Clicca sulla **X** nella casella per cancellare la ricerca.
 
 ## Come funziona la ricerca
 
@@ -30,7 +32,7 @@ La ricerca esamina i nomi, le descrizioni, le categorie e le fasce d'età di ogn
 
 ## Navigazione dei risultati
 
-Ogni risultato è etichettato come **programma**, **studio** o **lezione**, insieme alla sua fascia d'età quando è impostata. Gli studi indicano a quale programma appartengono e le lezioni mostrano il loro studio e programma. Clicca su qualsiasi risultato per andare direttamente a quella pagina. La pagina di una lezione mostra il contenuto completo, le sezioni, i ruoli e i materiali scaricabili.
+Ogni risultato è etichettato come **programma**, **studio** o **lezione**, insieme alla sua fascia d'età quando è impostata. Gli studi indicano a quale programma appartengono e le lezioni mostrano il loro programma e studio. Studi e programmi mostrano anche quante lezioni contengono, e le eventuali categorie a cui lo studio appartiene compaiono come piccole etichette. Clicca su qualsiasi risultato per andare direttamente a quella pagina. La pagina di una lezione mostra il contenuto completo, le sezioni, i ruoli e i materiali scaricabili.
 
 ## Quando usare la ricerca
 

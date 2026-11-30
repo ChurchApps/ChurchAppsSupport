@@ -36,6 +36,19 @@ Ang pagtatala ng donasyon sa B1 Admin ay ginagawa sa pamamagitan ng sistema ng B
 3. Punan ang mga detalye at i-click ang **Add Donation** (o pindutin ang Enter). Kung walang laman o zero ang halaga, hihilingin ng form na maglagay ng halagang mas malaki sa zero bago mag-save.
 4. Idinadagdag ang donasyon sa listahan ng donasyon, at nire-reset ang form para makapaglagay ka ng susunod. Nananatili ang petsa, method, fund, memo, at notes gaya ng itinakda mo, kaya ang sunud-sunod na magkakatulad na tseke ay kailangan lamang ng donor, halaga, at numero ng tseke.
 
+Ang unang handog na ilalagay mo ay magsisimula sa petsa ng batch. Kung babaguhin mo ang petsa, ang susunod na handog ay magsisimula sa petsang ginamit mo, kahit ilagay mo ito sa quick entry panel o sa buong donation editor, hanggang sa umalis ka sa batch.
+
+### Pagdaragdag ng Donor na Wala pa sa Database
+
+Kung walang makitang tao ang paghahanap ng donor, ipapakita ng panel ang **No records found** na may link na **Add New Person**.
+
+1. I-click ang **Add New Person**.
+2. Ilagay ang **First Name** at **Last Name** ng donor, at opsyonal ang kanilang **Email**, pagkatapos i-click ang **Add**. Kung may makitang mga taong maaaring siya na ngang donor, ililista ito ng B1 para mapili mo ang **Use Existing** o **Create Anyway**.
+3. Agad na mapipili ang bagong tao bilang donor, para matapos mo ang paglalagay ng handog nang hindi umaalis sa batch.
+
+Makikita rin ang parehong link sa donor search ng buong donation editor. Ito ay iniaalok lamang sa mga taong maaaring mag-edit ng people records; maaari pa ring maghanap ng umiiral nang donor ang iba.
+
+
 :::tip Memo or Notes?
 Ipinaprint ang **Memo** sa giving statement at resibo ng donor, katabi ng regalo. Gamitin ito para sa dapat makita ng donor, gaya ng layunin ng nakalaang regalo ("Youth trip"). Para lamang sa iyong staff ang **Notes** at hindi kailanman iniimprenta. Kapag may nagbigay online, anumang isinulat nila sa memo box ng giving form ay sine-save bilang memo ng regalo.
 :::
@@ -85,7 +98,7 @@ Naka-save ang handog sa batch para sa petsang iyon. Kung wala pang batch para sa
 
 Minsan, sa iisang transaksyon, nagbibigay ang isang donor sa higit sa isang fund. Para ito hawakan:
 
-1. Sa ibaba ng entry panel, i-click ang link na **full donation editor** (o i-click ang **Edit** sa umiiral na row ng donasyon). Nagsisimula ang bagong handog sa petsa ng batch.
+1. Sa ibaba ng entry panel, i-click ang link na **full donation editor** (o i-click ang **Edit** sa umiiral na row ng donasyon). Nagsisimula ang bagong handog sa petsa ng batch, o sa petsa ng huling handog na inilagay mo kung binago mo ito.
 2. Sa buong editor, maglagay ng halaga at fund, pagkatapos i-click ang **Add More** para magdagdag ng isa pang fund at halaga. Kinukuwenta ang kabuuan mula sa mga halaga ng bawat fund.
 3. I-click ang **Save**. Hindi nase-save ang handog na walang halaga sa alinmang fund; hihilingin ng editor ang halagang mas malaki sa zero.
 
@@ -101,22 +114,37 @@ Para i-edit ang donasyon, i-click ang button na **Edit** sa row nito sa batch. M
 Awtomatikong nag-a-update ang linya sa ilalim ng pangalan ng batch sa itaas ng pahina para ipakita ang petsa ng batch, bilang ng handog, at pinagsamang halaga habang nagdadagdag o nag-e-edit ka ng entry. Gamitin ito para mag-reconcile sa iyong deposit slip.
 :::
 
+### Paglipat ng Handog sa Ibang Batch
+
+Kung nailagay ang handog sa maling batch, hindi mo na kailangang burahin at ilagay muli ito. I-click ang **Edit** sa handog at gamitin ang **Batch** dropdown sa editor. Nakalista rito ang bawat bukas na batch, pinakabago muna, bilang "Nov 1, 2025 – Sunday Offering" (o petsa lamang para sa batch na walang pangalan), kasama ang kasalukuyang batch ng handog kahit sarado na ito. Piliin ang tamang batch at i-click ang **Save**. Parehong nag-a-update ang kabuuan ng dalawang batch, at dahil pag-edit ito at hindi bagong handog, hindi nito muling sisimulan ang anumang **Donation · Created** [workflow](../serving/workflows.md#triggers).
+
+Ang mga may **Enter Donations** ay maaari lamang maglipat ng handog sa pagitan ng dalawang bukas na batch; ang **Edit Donations** ay maaaring maglipat kahit saan.
+
+## Mga Status ng Handog {#gift-statuses}
+
+Karamihan sa mga handog ay walang badge: kumpleto ang mga ito at binibilang kahit saan. Ang mga online na handog ay maaaring magkaroon ng isa sa mga badge na ito sa listahan ng batch at sa printout ng batch:
+
+- **Pending** -- isang bank (ACH) na handog na pino-proseso pa ng Stripe. Lumalabas ang halaga sa kulay kahel at kasama na ito sa kabuuan ng batch. Nagiging kumpleto ito nang kusa kapag naclear na ang bayad.
+- **Refunded** -- na-refund ang handog sa pamamagitan ng gateway (tingnan sa ibaba) o nanalo ang donor sa card dispute. Naka-strikethrough ang halaga at hindi kasama sa kabuuan ng batch, kabuuan ng fund, mga ulat, at statement.
+
+Ang recurring charge na hindi nakolekta ng gateway ay hindi lumalabas sa batch; mapupunta ito sa [Failed Gifts](failed-gifts.md).
+
 ## Pag-refund ng Donasyon {#refunding-a-donation}
 
-Kung nasingil ang donor nang mali o humiling ng pagbabalik ng kanyang pera, maaari mong i-refund ang natapos na donasyon nang direkta mula sa edit screen nito -- hindi na kailangang pumunta sa dashboard ng iyong payment gateway.
+Kung nasingil ang donor nang mali o humiling ng pagbabalik ng kanyang pera, maaari mong i-refund ang natapos na donasyon nang direkta mula sa edit screen nito -- hindi na kailangang pumunta sa dashboard ng iyong payment gateway. Available ang refund sa pamamagitan ng B1 Admin para sa **Stripe**; para sa ibang provider, i-refund ang bayad sa sarili nilang dashboard ng provider.
 
 1. Buksan ang donasyon at i-click ang **Edit**.
 2. I-click ang **Refund** button sa tabi ng Delete sa ibaba ng form.
 3. Kumpirmahin ang dialog: "Refund this donation in full through the payment gateway? This cannot be undone."
 
-Ire-refund nang buo ang donasyon sa orihinal na payment gateway at mamarkahang **Refunded** sa iyong mga listahan ng donasyon.
+Ire-refund nang buo ang donasyon sa orihinal na payment gateway at mamarkahang **Refunded** sa iyong mga listahan ng donasyon. Kung tanggihan ng Stripe ang refund (halimbawa, na-refund na ang charge sa Stripe dashboard), lalabas ang mensahe ng gateway sa pula sa itaas ng form at mananatiling gaya ng dati ang handog.
 
 :::warning
 Buong refund lamang ang pinapayagan -- walang paraan para mag-refund ng bahagi ng halaga mula sa B1 Admin. Hindi rin ito mababawi kapag nakumpirma na.
 :::
 
 :::info
-Lumalabas lamang ang **Refund** button para sa mga donasyong binayaran online (may gateway transaction) at nasa **Complete** status pa rin. Ang mga manu-manong inilagay na donasyon (cash, check) ay walang gateway transaction na ire-refund -- i-edit o burahin na lamang ang mga iyon.
+Lumalabas lamang ang **Refund** button sa mga may **Edit Donations**, at para lamang sa mga donasyong binayaran online (may gateway transaction) at nasa **Complete** status pa rin. Ang mga manu-manong inilagay na donasyon (cash, check) ay walang gateway transaction na ire-refund -- i-edit o burahin na lamang ang mga iyon.
 :::
 
 ## Pag-print ng Resibo para sa Isang Handog {#printing-a-receipt-for-one-gift}
@@ -124,13 +152,13 @@ Lumalabas lamang ang **Refund** button para sa mga donasyong binayaran online (m
 Kapag may nag-abot ng tseke, nagbayad para sa event o t-shirt, o may bisitang organisasyong nagdala ng donasyon, maaari kang mag-print ng resibo para lamang sa handog na iyon, sa halip na para sa buong batch o taunang statement.
 
 1. Buksan ang batch na naglalaman ng donasyon.
-2. I-click ang **Receipt** sa tabi ng **Edit** sa row ng donasyon. Maaari ka ring mag-click ng **Receipt** sa ibaba ng Edit Donation form.
+2. I-click ang **Receipt** sa tabi ng **Edit** sa row ng donasyon. Makikita ng sinumang makapagbukas ng batch ang **Receipt**, kahit hindi sila makapag-edit ng handog. Maaari ka ring mag-click ng **Receipt** sa ibaba ng Edit Donation form.
 3. I-click ang **Print**, o ang **Close** para bumalik.
 
-Gumagamit ang resibo ng parehong layout ng giving statement: ang iyong simbahan at ang donor (o "Anonymous"), petsa at paraan ng handog, bawat fund at halaga, ang memo ng regalo (kung mayroon), ang iyong Giving Note, at ang official receipt block kung nagtakda ka ng **Statement format** (tingnan ang [Giving Statements](giving-statements.md)). Ang numero ng resibo sa block na iyon ay ang ID ng donasyon.
+Gumagamit ang resibo ng parehong layout ng giving statement: ang iyong simbahan at ang donor (o "Anonymous"), petsa at paraan ng handog, bawat fund at halaga, ang memo ng regalo (kung mayroon), ang **Donor Number** ng donor (kung mayroon sila nito), ang iyong Giving Note, at ang official receipt block kung nagtakda ka ng **Statement format** (tingnan ang [Giving Statements](giving-statements.md)). Ang numero ng resibo sa block na iyon ay ang ID ng donasyon. Sa **Standard** format, lumalabas ang iyong **Tax ID** at **Organization Address** sa Organization box kapag napunan mo na ang mga ito (tingnan ang [Statement Settings](giving-statements.md#statement-settings)).
 
 :::info
-Ang wording na "no goods or services" ay iniimprenta lamang kapag bawat fund sa handog ay markado bilang tax-deductible. Kung may bahaging napunta sa fund na hindi tax-deductible, gaya ng bayad sa event o pagbili, inaalis ng resibo ang wording na iyon para mabasa itong bayad at hindi kawanggawang handog.
+Ang wording na "no goods or services" (o ang sarili mong **Tax Disclaimer**, kung nagtakda ka nito) ay iniimprenta lamang kapag bawat fund sa handog ay markado bilang tax-deductible. Kung may bahaging napunta sa fund na hindi tax-deductible, gaya ng bayad sa event o pagbili, inaalis ng resibo ang wording na iyon para mabasa itong bayad at hindi kawanggawang handog.
 :::
 
 :::tip
@@ -140,4 +168,5 @@ Ang mga online na handog ay may awtomatikong thank-you email na, kaya pangunahin
 ## Mga Susunod na Hakbang {#next-steps}
 
 - Suriin ang iyong mga entry gamit ang [Donation Reports](donation-reports.md) para i-verify ang katumpakan
+- Buksan ang record ng donor para makita ang lahat ng ibinigay niya at mag-print ng iisang statement -- tingnan ang [Giving on a Person's Record](person-giving.md)
 - Sa katapusan ng taon, gumawa ng [Giving Statements](giving-statements.md) para sa iyong mga donor

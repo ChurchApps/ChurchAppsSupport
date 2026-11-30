@@ -31,15 +31,17 @@ Para ikonekta ang isang provider:
 1. Pumunta sa **Providers**.
 2. Hanapin ang provider sa ilalim ng **Available** at i-click ang **Connect**.
 3. Mag-sign in sa iyong account sa provider na iyon:
-   - May ilang provider, gaya ng Dropbox, Google Drive, at OneDrive, na nagbubukas ng sign-in popup. Kung walang lumabas, payagan ang mga popup para sa admin.freeplay.church.
-   - May ibang provider na nagpapakita ng link at code. Bisitahin ang link, ilagay ang code, at aprubahan ang access. Kusang nag-a-update ang dialog kapag tapos ka na.
+   - Ang **Dropbox**, **Google Drive**, **OneDrive**, at **GO! Curriculum** ay nagbubukas ng sign-in popup. Sinasabi ito ng row, halimbawa **Sign in with Google · opens a popup**. Kung walang lumabas, payagan ang mga popup para sa admin.freeplay.church. Ang pagsasara ng popup ay nagkakansela ng sign-in.
+   - Ang **SignPresenter** at **B1.Church** ay nagpapakita ng link at code. Bisitahin ang link, ilagay ang code (may copy button sa tabi nito), at aprubahan ang access. Sinasabi ng dialog na **Waiting for you to authorize...** at kusang nag-a-update kapag tapos ka na.
 4. Kapag nakita mo ang **Account linked successfully!**, lilipat ang provider sa **Connected**.
 
-Tatlong aksyon ang available para sa mga naka-connect na provider:
+Hanggang tatlong aksyon ang available para sa mga naka-connect na provider:
 
-- **Browse** - Tingnan ang mga folder ng provider
-- **Refresh** - I-renew ang sign-in ng provider
-- **Unlink** - Idiskonekta ang account
+- **Browse** - Tingnan ang mga folder ng provider sa isang dialog, ang parehong view na makikita mo kapag nagdaragdag ng mga item sa playlist
+- **Refresh** - I-renew ang sign-in ng provider. Lumalabas lamang para sa mga naka-link na account
+- **Unlink** - Idiskonekta agad ang account, nang walang kumpirmasyon. Nananatili ang mga playlist na gumagamit ng mga file nito, pero hindi na makakakuha ng mga file ang mga screen hanggang muli mo itong ikonekta
+
+Ang mga pampublikong provider ay may **Browse** lamang, dahil walang sign-in na kailangan.
 
 :::info
 Ang mga koneksyon ng provider sa FreePlay Admin ay pag-aari ng buong simbahan, hindi ng isang tao o isang TV lamang. Nakukuha ng mga naka-iskedyul na screen ang kanilang mga file sa pamamagitan ng mga koneksyong ito, kaya hindi mo kailangang mag-sign in sa bawat provider sa bawat TV.
@@ -49,11 +51,11 @@ Ang **FreeShow** ay nakalista bilang **On your church network · each TV finds i
 
 ## Ang Pahina ng Mga Playlist
 
-Ipinapakita ng pahinang **Playlists** ang bawat playlist kasama ang bilang ng item nito, kabuuang tagal, saan ito ginagamit (**Default loop** para sa isang grupo, o ang bilang ng mga schedule), at kung kailan ito huling na-update. Ang bawat hilera ay may mga aksyon na ito:
+Ipinapakita ng pahinang **Playlists** ang bawat playlist sa isang table na may **Name** nito, bilang ng **Items**, kabuuang **Duration**, **Used by** (**Default loop · Lobby** para sa isang grupo, **2 schedules**, o **Not scheduled**), at kung kailan ito huling **Updated**. Gamitin ang **Search playlists** para i-filter ang listahan. Ang bawat hilera ay may mga aksyong ito:
 
-- **Present** - I-play ang playlist nang full screen sa iyong browser
-- **Edit** - Buksan ang editor ng playlist
-- **Duplicate** - Gumawa ng kopya na may pangalang "(copy)"
+- **Present** - I-play ang playlist nang full screen sa iyong browser. Lumalabas lamang kapag may item ang playlist
+- **Edit** - Buksan ang editor ng playlist. Ganoon din ang ginagawa ng pag-click sa pangalan
+- **Duplicate** - Gumawa ng kopya na may pangalang "(copy)" at buksan ito
 
 ## Paggawa ng Playlist
 
@@ -65,11 +67,11 @@ Ipinapakita ng pahinang **Playlists** ang bawat playlist kasama ang bilang ng it
 
 Ipinapakita ng editor ng playlist ang **Items** ng iyong playlist sa kaliwa at ang **Add from provider** sa kanan.
 
-1. Sa kanan, pumili ng tab ng provider. Para magdagdag ng isa pang pinagmulan, i-click ang **Connect another**, na magbubukas sa pahinang **Providers**.
-2. I-click ang mga folder para pumasok sa loob. Gamitin ang breadcrumb trail para bumalik paitaas.
-3. I-click ang isang file para idagdag ito sa dulo ng playlist. Ang mga file na nasa playlist na ay minamarkahang napili.
-4. Para idagdag ang lahat ng nasa kasalukuyang folder nang sabay-sabay, i-click ang **Add all**. Ipinapakita ng button kung ilang file ang wala pa sa playlist.
-5. I-click ang **Save** sa itaas ng editor.
+1. Sa kanan, pumili ng tab ng provider. Nakalista lamang ang mga naka-connect na provider. Para magdagdag ng isa pang pinagmulan, i-click ang **Connect another**, na magbubukas sa pahinang **Providers**.
+2. I-click ang mga folder para pumasok sa loob. Gamitin ang breadcrumb trail para bumalik paitaas. Ang folder na walang laman ay nagsasabing **Nothing in this folder.**
+3. I-click ang isang file para idagdag ito sa dulo ng playlist. Ang bawat file card ay nagsasabing **Image**, **Video**, o **Audio**, kasama ang haba kapag iniulat ito ng provider. Ang mga file na nasa playlist na ay minamarkahan ng tsek.
+4. Para idagdag ang lahat ng nasa kasalukuyang folder nang sabay-sabay, i-click ang **Add all**. Ipinapakita ng button kung ilang file ang wala pa sa playlist, halimbawa **Add all (6)**.
+5. I-click ang **Save** sa itaas ng editor. Ang buod doon ay nagsasabing **Items · 8 · 2:30**.
 
 :::warning
 Hindi nase-save ang mga pagbabago hangga't hindi mo i-click ang **Save**. I-click ang **Cancel** para umalis nang hindi nagse-save.
@@ -80,24 +82,24 @@ Hindi nase-save ang mga pagbabago hangga't hindi mo i-click ang **Save**. I-clic
 Sa listahan ng **Items** sa kaliwa:
 
 - **Reorder** - I-drag ang item sa pamamagitan ng handle nito sa kaliwa
-- **Image timing** - Ipinapakita ang mga larawan nang 10 segundo bilang default. Palitan ang bilang ng segundo sa tabi ng larawan
-- **Videos** - Ipinapakita ng mga video ang **Plays to end** at tumatakbo sa buong haba nila
+- **Image timing** - Ipinapakita ang mga larawan nang 10 segundo bilang default. Palitan ang bilang ng segundo sa tabi ng larawan (1 segundo ang pinakamababa)
+- **Videos** - Ipinapakita ng mga video ang **Plays to end** at tumatakbo sa buong haba nila, kasunod ang haba nila kapag iniulat ito ng provider
 - **Remove** - Alisin ang isang item sa playlist
 
-Ipinapakita ng buod sa itaas ang bilang ng mga item at ang kabuuang haba ng playlist.
+Ipinapakita ng bawat item ang thumbnail, pamagat, at pinanggalingan nito, halimbawa **Dropbox · Lobby / welcome.jpg**. Ipinapakita ng buod sa itaas ang bilang ng mga item at ang kabuuang haba ng playlist, kasama ang iniulat na haba ng bawat video kung mayroon.
 
 ## Pagpapalit ng Pangalan, Pagkopya, at Pagbura
 
-Ipinapakita ng panel sa kaliwang bahagi ng editor kung saan ginagamit ang playlist. Mayroon din itong mga aksyong ito:
+Ipinapakita ng panel sa kaliwang bahagi ng editor ang isang stack ng unang tatlong thumbnail, ang bilang ng item at kabuuang haba, at kung saan ginagamit ang playlist: isang pill na **Default loop · Lobby** para sa bawat grupong umuulit dito, at **Used by 2 schedules** o **Not on a schedule yet**, kasama kung kailan ito huling na-save. Mayroon din itong mga aksyong ito:
 
-- **Present** - I-play ang playlist sa iyong browser
-- **Rename** - Palitan ang pangalan ng playlist
+- **Present** - I-play ang playlist sa iyong browser. Naka-off habang walang laman ang playlist
+- **Rename** - Palitan ang pangalan ng playlist. Agad na nase-save ang bagong pangalan
 - **Duplicate** - Gumawa ng kopya para i-edit nang hiwalay
-- **Delete** - Alisin ang playlist. Ang mga schedule na nagpe-play nito ay babalik sa default loop ng grupo
+- **Delete** - Alisin ang playlist pagkatapos mong kumpirmahin. Ang mga schedule na nagpe-play nito ay babalik sa default loop ng grupo
 
 ## Pag-present ng Playlist sa Iyong Browser
 
-I-click ang **Present** para i-play ang playlist nang full screen sa iyong browser. Kapaki-pakinabang ito para sa pag-preview ng playlist, o para patakbuhin ito mula sa laptop na nakakonekta sa projector. Igalaw ang mouse para ipakita ang control bar, pagkatapos ay gamitin ang mga key na ito:
+I-click ang **Present** para i-play ang playlist nang full screen sa iyong browser. Kapaki-pakinabang ito para sa pag-preview ng playlist, o para patakbuhin ito mula sa laptop na nakakonekta sa projector. Umuulit ang playlist. Igalaw ang mouse para ipakita ang control bar, na nagsasabi halimbawa ng **Welcome loop · 2 of 8 — Welcome.jpg** na may **Next:** at progress bar, at kusang nagtatago pagkalipas ng ilang segundo. Gamitin ang mga key na ito:
 
 | Key | Aksyon |
 |---|---|

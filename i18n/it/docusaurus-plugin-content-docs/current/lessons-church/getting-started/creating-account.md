@@ -22,8 +22,8 @@ Lessons.church utilizza lo stesso sistema di account ChurchApps di B1.church. Se
 ## Registrazione di un nuovo account
 
 1. Vai su [Lessons.church](https://lessons.church) nel tuo browser web.
-2. Clicca su **Accedi** nella barra di navigazione superiore.
-3. Nella pagina di accesso, clicca su **Registrati** per creare un nuovo account.
+2. Clicca su **Registrati** nella barra di navigazione superiore (accanto ad **Accedi**), oppure su **Iscriviti gratis al curriculum** nella home page.
+3. Si apre il modulo di registrazione.
 4. Inserisci il tuo **nome**, **cognome** e **indirizzo email**.
 5. Crea una **password** per il tuo account.
 6. Invia il modulo di registrazione.
@@ -54,7 +54,9 @@ Se hai già un account ChurchApps da B1.church o da un altro strumento ChurchApp
 
 1. Vai su [Lessons.church](https://lessons.church) e clicca su **Accedi**.
 2. Inserisci il tuo **email** e la tua **password** esistenti.
-3. Verrai portato al portale dove potrai gestire le tue classi e programmazioni.
+3. Verrai portato al portale dove potrai gestire le tue classi e programmazioni. Se fai parte di più di una chiesa, scegli la chiesa in cui lavorare quando ti viene chiesto.
+
+Una volta effettuato l'accesso, il tuo nome sostituisce i pulsanti **Accedi** e **Registrati** nell'intestazione. Cliccalo per i collegamenti **Programmazioni**, **Admin** (solo per gli editor dei contenuti) e **Esci**.
 
 :::info
 Il tuo account ChurchApps funziona su tutti i prodotti ChurchApps. Un unico account ti dà accesso a B1 Admin, B1.church, Lessons.church e altro ancora.

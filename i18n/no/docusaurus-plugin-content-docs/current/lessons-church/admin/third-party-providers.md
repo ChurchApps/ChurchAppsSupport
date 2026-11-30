@@ -21,26 +21,26 @@ Lessons.church støtter eksterne kurrikulumleverandører gjennom Open Lesson For
 
 ## Legge til en leverandør
 
-1. Klikk på **External Providers** i navigasjonen i Lessons.church. Siden **External Lesson Providers** åpnes.
+1. Logg inn og åpne **Schedules** fra navnemenyen din, og klikk deretter på **External Providers** i sekundærmenyen. Siden **External Lesson Providers** åpnes.
 2. Klikk på **Add Provider**. Hvis du ikke har lagt til noen ennå, klikk på **Add First Provider** i stedet.
 3. Skriv inn et **Provider Name**. Dette er navnet teamet ditt ser når de velger leverandør.
 4. Skriv inn **API URL**. Dette er adressen der leverandøren publiserer kurrikulumet sitt i Open Lesson Format.
 5. Klikk på **Save**.
 
-Leverandøren legges kun til for menigheten din. Den vises deretter som et valg under **Provider** når du [planlegger en leksjon](../classrooms/scheduling-lessons.md) for et klasserom, og under **Source** når du lager en [årsplan](./managing-year-plans.md).
+Leverandøren legges kun til for menigheten din. Den vises deretter som et valg under **Provider** når du [planlegger en leksjon](../classrooms/scheduling-lessons.md) for et klasserom, og under **Source** når du lager en [årsplan](./managing-year-plans.md). Lessons.church leser leverandørens katalog hver gang du åpner disse skjemaene, så nytt innhold fra leverandøren dukker opp uten noe mer oppsett.
 
 ## Administrere leverandører
 
 Siden **External Lesson Providers** viser alle leverandørene menigheten din har lagt til. Slik endrer du en leverandør:
 
-- **Rediger** -- Klikk på ikonet **Edit provider** (blyant), endre **Provider Name** eller **API URL**, og klikk på **Save**.
+- **Rediger** -- Klikk på ikonet **Edit provider** (blyant). Skjemaet **Edit Provider** åpnes; endre **Provider Name** eller **API URL** og klikk på **Save**.
 - **Slett** -- Klikk på ikonet **Edit provider**, klikk deretter på søppelbøtteikonet for sletting, og bekreft.
 
 ## Hva er Open Lesson Format?
 
 Open Lesson Format er en standardisert skjemadefinisjon som beskriver kurrikuluminnhold -- programmer, studier, leksjoner, steder, seksjoner og handlinger -- på en strukturert måte. Enhver organisasjon som publiserer innholdet sitt i dette formatet, kan legges til som leverandør i Lessons.church.
 
-Hvis du er en innholdsleverandør og ønsker å gjøre kurrikulumet ditt tilgjengelig via Lessons.church, finner du den fullstendige skjemadokumentasjonen i veiledningen [Open Lesson Format](./open-lesson-format.md).
+Hvis du er en innholdsleverandør og ønsker å gjøre kurrikulumet ditt tilgjengelig via Lessons.church, finner du den fullstendige skjemadokumentasjonen i veiledningen [Open Lesson Format](./open-lesson-format.md), og du kan bygge filene med [Open Lesson Format-verktøyene](./open-lesson-tools.md).
 
 ## Hvorfor bruke tredjepartsleverandører?
 

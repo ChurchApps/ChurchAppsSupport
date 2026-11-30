@@ -99,7 +99,7 @@ description: "B1.church 如何将子域名和自定义域名映射到对应的�
 
 教会可以在 B1Admin 中开启 **Disable Public Website**（禁用公开网站）（教会级别的内容设置 `hidePublicSite = "true"`）。此后，该站点将只提供面向成员的路由：
 
-- **B1App 中间件** 会查询子域名（先 `/membership/churches/lookup`，然后 `/content/settings/public/:churchId`），并将匿名用户对任何不在白名单内的路径的请求重定向到 `/login?returnUrl={path}{query}`。白名单（`helpers/publicSite.ts`）包括 `/login`、`/logout`、`/mobile/*`、`/register/*`、`/guest-register`，以及 manifest/robots/sitemap 文件。只有已确认的结果才会被缓存（生产环境为 60 秒，因为管理员的 revalidate 调用无法清除这个按实例划分的映射；开发/测试环境则不缓存）。API 出错时仍会提供站点服务，而不是把所有人都锁在外面。
+- **B1App 中间件** 会查询子域名（先 `/membership/churches/lookup`，然后 `/content/settings/public/:churchId`），并将匿名用户对任何不在白名单内的路径的请求重定向到 `/login?returnUrl={path}{query}`。白名单（`helpers/publicSite.ts`）包括 `/login`、`/logout`、`/mobile/*`、`/register/*`、`/guest-register`，以及 manifest/robots/sitemap 文件。三个嵌入路由（`/embed/donate`、`/embed/forms/{id}`、`/embed/calendar/{id}`）也会在该教会的 `embedDomains` 设置列出至少一个网站后提供服务（`helpers/embed.ts` 中的 `isEmbedServedOnHiddenSite`）；参见[嵌入](./integrations.md#embeds)。只有已确认的结果才会被缓存（生产环境为 60 秒，因为管理员的 revalidate 调用无法清除这个按实例划分的映射；开发/测试环境则不缓存）。API 出错时仍会提供站点服务，而不是把所有人都锁在外面。
 - **已登录成员可以看到完整站点。** 携带未过期 `jwt` Cookie 的请求（中间件的 `hasSession()` 会解码载荷中的 `exp`，但不验证签名——这是软性闸门，而非访问控制）会跳过重定向，因此成员登录后会返回其请求的页面，并看到正常的页面、内置页面（小组、讲道等）和页眉导航。页面组件和 `Header` 不再自行检查 `hidePublicSite`。
 - **`robots.txt`** 会禁止所有内容，与 noindex 主机的做法相同。
 - **API。** `GET /content/pages/public/:churchId`（站点地图的页面列表）返回 `[]`，因此匿名调用者无法列出页面。

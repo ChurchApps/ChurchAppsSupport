@@ -50,11 +50,39 @@ Sa itaas ng editor, maaari mong itakda ang:
 
 Binubuo ang label ng mga block — mga indibidwal na piraso ng nilalaman na inilalagay sa label. I-click ang isang button sa **Add Block** panel para magdagdag ng isa:
 
-- **Fields** — kumukuha ng value sa oras ng pag-print. Ang nametag ay may **Display Name**, **First Name**, **Last Name**, **Nickname**, **Nametag Notes** (ang notes sa record ng tao), **Birthday This Week** (true kapag ang kaarawan ng tao ay nasa loob ng 3 araw bago o pagkatapos ng petsa ng check-in), **Sessions** (ang mga oras ng serbisyo at kuwartong pinagcheck-in-an niya), **Security Code**, **Date**, at **Church Name**. Ang pickup slip ay may **Children**, **Children & Allergies**, **Security Code**, **Date**, at **Church Name**.
+- **Fields** — kumukuha ng value sa oras ng pag-print. Magkaiba ang mga field ng nametag at pickup slip (tingnan ang [Mga Field ng Nametag at Pickup Slip](#nametag-and-pickup-slip-fields) sa ibaba).
 - **Text** — static na teksto na tina-type mo (para sa mga heading, label, o tagubilin)
 - **Barcode** — Code 128 o Code 39 barcode ng isang field, gaya ng security code
 - **QR Code** — QR code ng isang field
 - **Box** — parihaba na may opsyonal na fill color at border
+
+### Mga Field ng Nametag at Pickup Slip {#nametag-and-pickup-slip-fields}
+
+Ang nametag ay may mga sumusunod na field:
+
+| Field | Ano ang iniimprenta |
+|-------|-------------|
+| **Display Name**, **First Name**, **Last Name**, **Nickname** | Ang pangalan ng tao mula sa kanyang record |
+| **Nametag Notes** | Ang **Name Tag Notes** sa record ng tao, gaya ng allergies |
+| **Birthday This Week** | `true` kapag ang kaarawan ng tao ay nasa loob ng 3 araw bago o pagkatapos ng petsa ng check-in (kapaki-pakinabang sa isang kondisyon) |
+| **Age** | Edad ng tao sa buong taon. Ang mga batang wala pang 2 taong gulang ay iniimprenta ang edad sa buwan, halimbawa `18 mo`. Blangko kapag walang nakatalang birth date. |
+| **Grade** | Ang grade sa record ng tao, gaya ng `PreK` o `3` |
+| **Birth Date** | Ang birth date ng tao, sa format ng petsa ng kiosk tablet |
+| **Check-in Type** | **Member**, **Guest**, o **Volunteer**, ayon sa pinili sa household screen ng kiosk |
+| **Checked In By Name** | Ang pangalan ng adult na nag-check in sa pamilya sa kiosk |
+| **Checked In By Phone** | Ang phone number ng adult na iyon (mobile, pagkatapos home, pagkatapos work) |
+| **Sessions** | Ang mga oras ng serbisyo at kuwartong pinagcheck-in-an ng tao |
+| **Security Code**, **Date**, **Church Name** | Ang pickup security code, ang petsa ngayon, at ang pangalan ng iyong simbahan |
+
+Ang pickup slip ay may **Children**, **Children & Allergies**, **Security Code**, **Date**, at **Church Name**.
+
+Ang built-in na nametag na iniimprenta kapag wala kang template ay walang Age, Grade, Birth Date, Check-in Type, o Checked In By. Para maiimprenta ang mga ito, idagdag ang mga ito sa sarili mong template.
+
+Ang **Checked In By** ay ang taong ang pangalan o phone number ang hinanap ng pamilya sa kiosk, pero kapag malinaw na adult ang taong iyon: hindi nakamarka bilang **Child** sa household, at alinman sa 18 taong gulang pataas batay sa birth date, o ang **Head** o **Spouse** ng household kapag walang birth date na nakatala. Kapag pangalan ng bata ang hinanap, o kapag walang nagpapakitang adult ang tao, blangko na iimprenta ang dalawang field na ito. Magdagdag ng **Condition** na **Is not blank** para hindi lumabas ang walang lamang linyang "Checked in by".
+
+:::tip
+Gamitin ang **Check-in Type** para magmukhang iba ang volunteer badge. Halimbawa, magdagdag ng box o text block na "VOLUNTEER" na may kondisyong **Check-in Type** **Equals** **Volunteer**, o ipakita ang "Welcome!" na block para sa mga bisita lamang.
+:::
 
 ### Pagpoposisyon at Pag-istilo ng Blocks {#positioning-and-styling-blocks}
 
@@ -65,7 +93,7 @@ I-drag ang isang block sa label para ilipat ito, o i-click ito at gamitin ang **
 - **Align** — Left, Center, o Right
 - **Symbology** at **Value** — para sa mga barcode at QR code
 - **Fill** at **Border** — para sa mga box
-- **Condition** — ang **Always** ay palaging ipinapakita ang block. Pumili ng field para ipakita lamang ang block kapag ang field na iyon ay **Is not blank**, **Is blank**, **Equals**, o **Does not equal** ng isang value. Halimbawa, ipakita lamang ang nametag notes kapag may laman ang mga ito, o ipakita lamang ang birthday graphic kapag ang **Birthday This Week** ay katumbas ng `true`.
+- **Condition** — ang **Always** ay palaging ipinapakita ang block. Pumili ng field para ipakita lamang ang block kapag ang field na iyon ay **Is not blank**, **Is blank**, **Equals**, o **Does not equal** ng isang value. Halimbawa, ipakita lamang ang nametag notes kapag may laman ang mga ito, o ipakita lamang ang birthday graphic kapag ang **Birthday This Week** ay katumbas ng `true`. Kapag ang field ng kondisyon ay **Check-in Type**, ang **Value** ay listahan ng **Member**, **Guest**, at **Volunteer** sa halip na text box, at tumutugma ito anuman ang wikang ginagamit ng kiosk.
 
 I-click ang **Remove Block** para burahin ang napiling block.
 

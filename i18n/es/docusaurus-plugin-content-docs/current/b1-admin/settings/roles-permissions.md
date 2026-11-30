@@ -30,6 +30,8 @@ Los roles le permiten controlar a qué puede acceder cada usuario dentro de su c
 2. Haga clic en **Roles**.
 3. La página de Roles muestra todos los roles definidos actualmente para su iglesia. La columna **Miembros** indica cuántos usuarios hay en cada rol, y la fila **(Todos)** muestra **Todos los usuarios**.
 
+Las páginas de Roles requieren el permiso **Ver roles y usuarios**; cambiar cualquier cosa requiere **Editar roles y usuarios** (ambos en la sección **Personas y grupos**). Quien tiene **Ver roles y usuarios** pero no **Editar configuración de la iglesia** sigue viendo **Configuración** en el menú Salto, pero se abre directamente en esta página de Roles. El botón **Agregar rol** y la fila **(Todos)** solo aparecen para quienes pueden editar roles, y el enlace **Editar** de la fila de un rol también requiere permiso para ver personas.
+
 ## Crear un rol {#creating-a-role}
 
 Haga clic en **Agregar rol** en la parte superior de la página de Roles. El menú ofrece:
@@ -78,12 +80,32 @@ Marque o desmarque un permiso para concederlo o quitarlo del rol. Cada cambio se
 La sección **Donaciones** tiene estos permisos:
 
 - **Ver resúmenes de donaciones** -- ver la sección de Donaciones, incluidas las páginas de Resumen, Lotes, Fondos, Campañas y Estados de cuenta de donaciones.
-- **Ver donaciones** -- ver donaciones individuales, como las ofrendas dentro de un lote.
-- **Editar donaciones** -- control total: agregar, editar y eliminar donaciones y lotes, y [cerrar y reabrir lotes](../donations/batches.md#closing-and-reopening-a-batch).
+- **Ver donaciones** -- ver donaciones individuales, como las ofrendas dentro de un lote, y la página de [Donativos fallidos](../donations/failed-gifts.md).
+- **Editar donaciones** -- control total: agregar, editar y eliminar donaciones y lotes, [cerrar y reabrir lotes](../donations/batches.md#closing-and-reopening-a-batch), reintentar donativos fallidos y ejecutar la [Importación de Stripe](../donations/stripe-import.md).
 - **Ingresar donaciones** -- agregar lotes e ingresar, editar o eliminar donaciones, pero solo en lotes que todavía estén abiertos. Las personas con solo este permiso no pueden eliminar lotes, cerrarlos ni reabrirlos, ni modificar ofrendas recibidas a través de las donaciones en línea.
 - **Editar configuración** -- administrar la configuración de donaciones.
 
-Quien tiene **Ingresar donaciones** pero no **Ver resúmenes de donaciones** solo ve la página **Lotes** dentro de **Donaciones**. Asigne a un equipo de conteo ambos permisos, **Ingresar donaciones** y **Ver donaciones**, para que puedan abrir un lote y ver las ofrendas que ingresaron. Consulte [Quién puede modificar un lote](../donations/batches.md#who-can-change-a-batch) para más detalles.
+Quien tiene **Ingresar donaciones** pero no **Ver resúmenes de donaciones** solo ve la página **Lotes** dentro de **Donaciones**. Asigne a un equipo de conteo ambos permisos, **Ingresar donaciones** y **Ver donaciones**, para que puedan abrir un lote y ver las ofrendas que ingresaron. Consulte [Quién puede modificar un lote](../donations/batches.md#who-can-change-a-batch) para más detalles, y [Quién puede ver qué](../donations/index.md#who-can-see-what) para cada página de Donaciones.
+
+### Permisos de contenido
+
+La sección **Contenido** abarca el sitio web, los sermones, los calendarios y los registros:
+
+- **Editar contenido** -- editar páginas del sitio web, bloques y apariencia, calendarios y eventos, la navegación del portal de miembros y las notificaciones push. La mayoría de los calendarios y las páginas del sitio web necesitan este permiso.
+- **Editar servicios** -- administrar los horarios de transmisión en vivo y la configuración de transmisión en Sermones. Es un permiso distinto del **Editar servicios** de la sección **Asistencia**, que controla la configuración de asistencia (campus, servicios y horarios de servicio); revise el encabezado de la sección al otorgarlo.
+- **Ver registros** y **Editar registros** -- leer la lista de inscritos de un evento, o también registrar pagos, reembolsos y cancelaciones. Consulte [Administrar registros](../calendars/managing-registrations.md).
+- **Resolver conflictos de calendario y aprobaciones** -- aprobar o rechazar solicitudes de salas, recursos y eventos en la página de [Aprobaciones](../calendars/approvals.md).
+- **Editar configuración de la iglesia** -- abre la página de Configuración, incluidos los campus, los [paquetes de personalización](./customizations.md) (campos personalizados) y los [Lotes](./batches.md).
+
+### Dónde se explican los permisos de cada área
+
+Varias secciones de este sitio enumeran exactamente qué botones desbloquea cada permiso:
+
+- [La página del grupo -- Quién puede hacer qué](../groups/group-page.md#who-can-do-what)
+- [Acceso y permisos de formularios](../forms/form-access.md)
+- [Asistencia -- Quién ve qué](../attendance/index.md#who-sees-what)
+- [Donaciones -- Quién puede ver qué](../donations/index.md#who-can-see-what)
+- [Ministerios, equipos y tipos de plan](../serving/ministries-and-teams.md) para Servicio, y los niveles de ver/editar/administrar en [Flujos de trabajo](../serving/workflows.md)
 
 ### Solo nombres de personas {#people-names-only}
 

@@ -3,7 +3,7 @@ title: "Pag-import ng Datos"
 description: "Ilipat ang umiiral na tao, grupo, attendance, at talaan ng handog sa B1 Admin gamit ang B1 Transfer tool, o mag-export ng backup ng datos anumang oras."
 ---
 
-# Pag-import ng Datos
+# Pag-import ng Datos {#importing-data}
 
 <div class="article-intro">
 
@@ -11,7 +11,7 @@ Pinapadali ng B1 Transfer tool ang pagdadala ng iyong umiiral na datos sa B1, ka
 
 </div>
 
-## Training Video
+## Training Video {#training-video}
 
 <YouTube id="G-VnhzACYIU" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
 
@@ -24,7 +24,7 @@ Pinapadali ng B1 Transfer tool ang pagdadala ng iyong umiiral na datos sa B1, ka
 
 </div>
 
-## Pag-access sa Transfer Tool
+## Pag-access sa Transfer Tool {#accessing-the-transfer-tool}
 
 1. Mag-log in sa **B1 Admin**.
 2. Buksan ang [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (ang search bar sa kaliwang itaas), buksan ang **Settings**, at i-click ang **Settings**.
@@ -35,7 +35,7 @@ Ginagabayan ka ng transfer tool sa apat na hakbang: Source, Preview, Destination
 
 ---
 
-## Hakbang 1 - Piliin ang Iyong Source
+## Hakbang 1 - Piliin ang Iyong Source {#step-1---choose-your-source}
 
 Piliin kung saan galing ang iyong datos. May pitong opsyon:
 
@@ -51,7 +51,7 @@ Maaari mong i-drag at i-drop ang iyong file sa upload area, o i-click para hanap
 
 ---
 
-## Hakbang 1b - I-map ang Iyong mga Field (Custom CSV / Excel lamang)
+## Hakbang 1b - I-map ang Iyong mga Field (Custom CSV / Excel lamang) {#step-1b---map-your-fields-custom-csv-excel-only}
 
 Kung pinili mo ang **Custom CSV / Excel**, pagkatapos i-upload ang iyong file, magpapakita ang tool ng screen ng pagmamapa ng field bago lumipat sa preview.
 
@@ -71,7 +71,7 @@ Kabilang sa mga available na field ng B1:
 Maaaring nasa mga karaniwang format tulad ng `9/17/1994` ang mga petsa at awtomatikong ikino-convert. Para sa mga custom field, tumatanggap ang mga Yes/No field ng mga halagang tulad ng Yes, No, Y, N, True, False, 1, at 0, at tumatanggap ang mga multiple-choice field ng alinman sa teksto ng pagpipilian o sa halaga nito.
 
 :::info
-Gawin ang iyong mga custom person field sa B1 Admin bago mag-import. Kapag natapos ang import, inililista ng hakbang na **Custom Fields** ang anumang pangalan ng column na hindi tumutugma sa field ng B1 at binibilang ang mga halagang hindi akma sa uri ng field. Nilalaktawan ang mga halagang iyon, at tuloy pa rin ang natitirang import.
+Gawin ang iyong mga custom person field sa B1 Admin (sa loob ng [customization pack](../settings/customizations.md)) bago mag-import. Kapag natapos ang import, inililista ng hakbang na **Custom Fields** ang anumang pangalan ng column na hindi tumutugma sa field ng B1 at binibilang ang mga halagang hindi akma sa uri ng field. Nilalaktawan ang mga halagang iyon, at tuloy pa rin ang natitirang import.
 :::
 
 Maaaring itakda sa **(Skip)** ang mga column na ayaw mong i-import. Kailangang may naka-map na kahit isang name field (First Name o Last Name) bago ka makapagpatuloy.
@@ -80,7 +80,7 @@ I-click ang **Confirm Mapping & Import** para magpatuloy sa preview.
 
 ---
 
-## Hakbang 2 - I-preview ang Iyong Datos
+## Hakbang 2 - I-preview ang Iyong Datos {#step-2---preview-your-data}
 
 Pagkatapos mag-upload, ipinapakita ng tool ang preview ng lahat ng ii-import. Gamitin ang mga tab para suriin ang bawat uri ng datos:
 
@@ -94,7 +94,7 @@ Suriin ito nang mabuti bago magpatuloy. Kung may mali, i-click ang **Start Over*
 
 ---
 
-## Hakbang 3 - Piliin ang Iyong Destination
+## Hakbang 3 - Piliin ang Iyong Destination {#step-3---choose-your-destination}
 
 Piliin kung saan mo gustong mapunta ang datos:
 
@@ -109,7 +109,7 @@ Hindi maaaring pareho ang source at destination na format. Kapag pareho sila, ba
 
 ---
 
-## Hakbang 4 - Run
+## Hakbang 4 - Run {#step-4---run}
 
 Pinoproseso ng tool ang transfer at ipinapakita ang progreso ng bawat hakbang:
 
@@ -135,7 +135,7 @@ Huwag isara ang iyong browser habang tumatakbo ang transfer. Hintayin hanggang i
 
 ---
 
-## Paghahanda ng Breeze Import Zip
+## Paghahanda ng Breeze Import Zip {#preparing-a-breeze-import-zip}
 
 1. Sa Breeze, pumunta sa **Settings** at i-click ang **Export** sa kaliwang sidebar.
 2. I-export ang tatlong magkakahiwalay na file: **People**, **Tags**, at **Contributions**.
@@ -148,7 +148,7 @@ Awtomatikong inililipat ng Breeze import ang mga tao, group (tags), at mga tala 
 
 ---
 
-## Paghahanda ng Planning Center Export
+## Paghahanda ng Planning Center Export {#preparing-a-planning-center-export}
 
 1. Mag-log in sa Planning Center at buksan ang produktong **People**.
 2. Sa kaliwang sidebar, i-click ang **Lists** at gumawa ng listahan na kasama ang lahat ng gusto mong dalhin. (Kung mayroon ka nang listahan ng buong kongregasyon mo, gamitin iyon.)
@@ -162,7 +162,7 @@ Pagkatapos mag-upload, magpatuloy sa preview at kumpirmahing tama ang iyong mga 
 
 ---
 
-## Paghahanda ng Tithe.ly Export
+## Paghahanda ng Tithe.ly Export {#preparing-a-tithely-export}
 
 1. Sa Tithe.ly, i-export ang iyong datos na **People** bilang CSV o Excel file. Maaari ka ring mag-export ng hiwalay na **Giving** file kung gusto mong dalhin ang mga tala ng donasyon.
 2. Awtomatikong tutukuyin ng tool kung ang file ay naglalaman ng datos ng tao o giving batay sa mga pangalan ng column.
@@ -174,7 +174,7 @@ Ang mga export ng Tithe.ly ay maaaring i-import nang isang file sa isang pagkaka
 
 ---
 
-## Paghahanda ng CCB o Pushpay Export
+## Paghahanda ng CCB o Pushpay Export {#preparing-a-ccb-or-pushpay-export}
 
 1. Sa Church Community Builder o Pushpay, i-export ang iyong datos na **People** bilang CSV file. Maaari ka ring mag-export ng hiwalay na giving/contributions file.
 2. Awtomatikong tutukuyin ng tool kung ang file ay naglalaman ng datos ng tao o giving batay sa mga pangalan ng column.
@@ -182,7 +182,7 @@ Ang mga export ng Tithe.ly ay maaaring i-import nang isang file sa isang pagkaka
 
 ---
 
-## Pagkatapos ng Import
+## Pagkatapos ng Import {#after-importing}
 
 Kapag tapos na ang transfer, maglaan ng ilang minuto para i-verify ang iyong datos:
 
@@ -192,3 +192,5 @@ Kapag tapos na ang transfer, maglaan ng ilang minuto para i-verify ang iyong dat
 4. Suriin ang anumang na-import na group at mga tala ng giving.
 
 Kung makakita ka ng problema, maaari mong i-edit ang mga indibidwal na profile mula sa pahinang People. Maaari mo ring patakbuhin muli ang transfer tool para [i-export ang iyong datos](exporting-data.md) bilang backup.
+
+Kung pumalya mismo ang import -- maling file, maling na-map na column, o mga taong dalawang beses pumasok -- maaari mong i-undo ang buong import sa loob ng 30 araw. Bawat import sa **B1 Database** ay naitatala bilang batch na pinangalanang *Import from `<source>` `<date>`* sa ilalim ng **Settings > Batches** sa B1 Admin; i-click ang **Undo** dito para alisin ang lahat ng ginawa ng import, pagkatapos ayusin ang iyong file at patakbuhin muli ang import. Nananatili ang mga talaang na-edit ng sinuman mula nang mag-import. Tingnan ang [Batches](../settings/batches.md).

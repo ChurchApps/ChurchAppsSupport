@@ -21,26 +21,26 @@ Lessons.church 通过开放课程格式（Open Lesson Format）支持外部课�
 
 ## 添加提供商
 
-1. 点击 Lessons.church 导航栏中的 **External Providers**。随即打开 **External Lesson Providers** 页面。
+1. 登录后，从您的姓名菜单中打开 **Schedules**，然后点击次级菜单中的 **External Providers**。随即打开 **External Lesson Providers** 页面。
 2. 点击 **Add Provider**。如果您还没有添加过任何提供商，请改为点击 **Add First Provider**。
 3. 输入 **Provider Name**。这是您的团队在选择提供商时看到的名称。
 4. 输入 **API URL**。这是提供商发布其开放课程格式课程的地址。
 5. 点击 **Save**。
 
-该提供商仅对您的教会可见。之后，当您为某个教室[安排课程](../classrooms/scheduling-lessons.md)时，它会作为一个选项出现在 **Provider** 下拉菜单中；当您制定[年度计划](./managing-year-plans.md)时，它会出现在 **Source** 选项中。
+该提供商仅对您的教会可见。之后，当您为某个教室[安排课程](../classrooms/scheduling-lessons.md)时，它会作为一个选项出现在 **Provider** 下拉菜单中；当您制定[年度计划](./managing-year-plans.md)时，它会出现在 **Source** 选项中。Lessons.church 每次打开这些表单时都会读取提供商的目录，因此提供商的新内容无需任何额外设置即可显示。
 
 ## 管理提供商
 
 **External Lesson Providers** 页面列出了您的教会添加的所有提供商。如需修改某个提供商：
 
-- **编辑** -- 点击 **Edit provider**（铅笔）图标，修改 **Provider Name** 或 **API URL**，然后点击 **Save**。
+- **编辑** -- 点击 **Edit provider**（铅笔）图标。随即打开 **Edit Provider** 表单；修改 **Provider Name** 或 **API URL**，然后点击 **Save**。
 - **删除** -- 点击 **Edit provider** 图标，然后点击删除（垃圾桶）图标并确认。
 
 ## 什么是开放课程格式？
 
 开放课程格式是一种标准化的架构，以结构化的方式描述课程内容——包括项目（programs）、研究（studies）、课程（lessons）、场地（venues）、章节（sections）和活动（actions）。任何使用该格式发布内容的组织，都可以在 Lessons.church 中被添加为提供商。
 
-如果您是一名内容提供商，希望通过 Lessons.church 提供您的课程，可以在[开放课程格式](./open-lesson-format.md)指南中找到完整的架构文档。
+如果您是一名内容提供商，希望通过 Lessons.church 提供您的课程，可以在[开放课程格式](./open-lesson-format.md)指南中找到完整的架构文档，并可使用[开放课程格式工具](./open-lesson-tools.md)构建文件。
 
 ## 为什么使用第三方提供商？
 

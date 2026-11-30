@@ -1,13 +1,13 @@
 ---
 title: "उपस्थिति एंडपॉइंट्स"
-description: "B1 Admin और B1 Checkin के लिए उपस्थिति API संदर्भ: परिसर, सेवाएँ, सेवा समय, सत्र, विज़िट, चेक-इन नियम और निर्यात एंडपॉइंट।"
+description: "B1 Admin और B1 Checkin के लिए उपस्थिति API संदर्भ: सेवाएँ, सेवा समय, सत्र, विज़िट, चेक-इन और चेक-आउट, headcounts, और label templates।"
 ---
 
 # उपस्थिति एंडपॉइंट्स
 
 <div class="article-intro">
 
-उपस्थिति (Attendance) मॉड्यूल कैंपस स्थान, सेवाएँ, सेवा समय, उपस्थिति सत्र, विज़िट और विज़िट सत्रों का प्रबंधन करता है। यह ट्रैक करने का आधार देता है कि किस व्यक्ति ने किस सेवा या समूह की बैठक में भाग लिया, चेक-इन कार्यप्रवाह का समर्थन करता है, और उपस्थिति के रुझान और सारांश रिपोर्ट प्रदान करता है।
+उपस्थिति (Attendance) मॉड्यूल सेवाओं, सेवा समय, उपस्थिति सत्रों, विज़िटों और विज़िट सत्रों का प्रबंधन करता है, साथ ही headcounts और चेक-इन label templates का भी। यह ट्रैक करने का आधार देता है कि किस व्यक्ति ने किस सेवा या समूह की बैठक में भाग लिया, चेक-इन और चेक-आउट कार्यप्रवाह का समर्थन करता है (चेक-इन किए गए व्यक्ति के परिवार के वयस्कों को टेक्स्ट करना सहित), और उपस्थिति के रुझान और सारांश रिपोर्ट प्रदान करता है। कैंपस अब Membership मॉड्यूल में प्रबंधित होते हैं; यहाँ के कैंपस रूट केवल-पढ़ने योग्य हैं।
 
 </div>
 
@@ -17,20 +17,16 @@ description: "B1 Admin और B1 Checkin के लिए उपस्थित�
 
 Base path: `/attendance/campuses`
 
-मानक CRUD कंट्रोलर (GenericCrudController का विस्तार)। CRUD बेस क्लास के माध्यम से `getById`, `getAll`, `post` और `delete` रूट प्रदान करता है।
+अप्रचलित और केवल-पढ़ने योग्य। कैंपस अब Membership मॉड्यूल में प्रबंधित होते हैं: उन्हें `/membership/campuses` (Settings.Edit) के माध्यम से बनाएँ, अपडेट करें और हटाएँ, जिसका विवरण [Membership Endpoints](./membership.md) पेज पर है। नीचे के दो रूट मॉड्यूल की अपनी जमी हुई (frozen) कैंपस सूची पढ़ते हैं, जिसे हटाया जाने वाला है, इसलिए नए integrations को कैंपस `/membership/campuses` से भी पढ़ने चाहिए। `POST /attendance/campuses` और `DELETE /attendance/campuses/:id` अब मौजूद नहीं हैं।
 
 | विधि | पथ | प्रमाणीकरण | अनुमति | विवरण |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | — | चर्च के सभी कैंपस सूचीबद्ध करें |
 | GET | `/:id` | JWT | — | ID के आधार पर कैंपस प्राप्त करें |
-| POST | `/` | JWT | Services.Edit | कैंपस बनाएँ या अपडेट करें |
-| DELETE | `/:id` | JWT | Services.Edit | कैंपस हटाएँ |
 
 ## Services
 
 Base path: `/attendance/services`
-
-GenericCrudController का विस्तार करता है, जिसमें CRUD रूट `getById`, `getAll`, `post` और `delete` हैं। `getAll` (`GET /`) और `search` एंडपॉइंट कस्टम कार्यान्वयन से ओवरराइड किए गए हैं।
 
 | विधि | पथ | प्रमाणीकरण | अनुमति | विवरण |
 |--------|------|------|------------|-------------|
@@ -61,8 +57,6 @@ Authorization: Bearer <token>
 ## Service Times {#service-times}
 
 Base path: `/attendance/servicetimes`
-
-GenericCrudController का विस्तार करता है, जिसमें CRUD रूट `getById`, `post` और `delete` हैं। `getAll` और `search` एंडपॉइंट कस्टम कार्यान्वयन हैं।
 
 | विधि | पथ | प्रमाणीकरण | अनुमति | विवरण |
 |--------|------|------|------------|-------------|
@@ -99,6 +93,7 @@ Base path: `/attendance/attendancerecords`
 | GET | `/tree` | JWT | — | पूरा उपस्थिति ट्री लोड करें (कैंपस, सेवाएँ, सेवा समय, समूह) |
 | GET | `/trend?campusId=&serviceId=&serviceTimeId=&groupId=` | JWT | Attendance.View Summary | वैकल्पिक फ़िल्टर के साथ उपस्थिति रुझान डेटा लोड करें |
 | GET | `/groups?serviceId=&week=` | JWT | Attendance.View | किसी दिए गए सप्ताह में किसी सेवा के लिए समूह उपस्थिति लोड करें |
+| GET | `/groupsummary?weeks=` | JWT | Attendance.View Summary | पिछले `weeks` हफ़्तों में तारीख वाले सत्रों पर हर समूह का उपस्थिति सारांश (डिफ़ॉल्ट 13, न्यूनतम 1): `[{ groupId, sessionCount, totalVisits, averageAttendance, lastSessionDate }]`। `averageAttendance` प्रति सत्र विज़िट है, जो एक दशमलव तक गोल किया जाता है। जिन समूहों का इस अवधि में कोई सत्र नहीं है, वे छोड़ दिए जाते हैं |
 | GET | `/sessionStatus?serviceTimeId=&date=` | JWT | Attendance.View | सेवा समय पर असाइन हर समूह के लिए, उस तारीख का `{ groupId, sessionId, attendanceCount }` लौटाएँ (`date` का प्रारूप `YYYY-MM-DD` है; यदि समूह का कोई सत्र नहीं है तो `sessionId` null होता है)। B1Admin के **Who Still Needs Attendance** डायलॉग को डेटा देता है |
 | GET | `/search?campusId=&serviceId=&serviceTimeId=&groupId=&startDate=&endDate=` | JWT | Attendance.View | फ़िल्टर (कैंपस, सेवा, सेवा समय, समूह, तारीख सीमा) के साथ उपस्थिति रिकॉर्ड खोजें |
 
@@ -121,13 +116,13 @@ Authorization: Bearer <token>
 
 Base path: `/attendance/sessions`
 
-GenericCrudController का विस्तार करता है, जिसमें CRUD रूट `getById` और `delete` हैं। `getAll` और `save` एंडपॉइंट कस्टम कार्यान्वयन हैं जो समूह लीडर्स को अपने समूहों के सत्र प्रबंधित करने की भी अनुमति देते हैं।
+समूह लीडर बिना किसी उपस्थिति अनुमति के अपने समूहों के सत्र बना और अपडेट कर सकते हैं, और किसी समूह के सदस्य और लीडर उस समूह के सत्र सूचीबद्ध कर सकते हैं।
 
 | विधि | पथ | प्रमाणीकरण | अनुमति | विवरण |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Attendance.View या Group Leader | सभी सत्र सूचीबद्ध करें। `?groupId=` से फ़िल्टर करें (नाम सहित)। समूह लीडर अपने समूहों के सत्र देख सकते हैं |
+| GET | `/` | JWT | Attendance.View or group member | सभी सत्र सूचीबद्ध करें। `?groupId=` से फ़िल्टर करें (नाम सहित)। Attendance.View के बिना, कॉलर को उस समूह का `groupId` देना होगा जिसका वह सदस्य या लीडर है |
 | GET | `/:id` | JWT | Attendance.View | ID के आधार पर सत्र प्राप्त करें |
-| POST | `/` | JWT | Attendance.Edit या Group Leader | सत्र बनाएँ या अपडेट करें। समूह लीडर अपने समूहों के सत्र सहेज सकते हैं |
+| POST | `/` | JWT | Attendance.Edit or Group Leader | सत्र बनाएँ या अपडेट करें। समूह लीडर अपने समूहों के सत्र सहेज सकते हैं |
 | DELETE | `/:id` | JWT | Attendance.Edit | सत्र हटाएँ |
 
 ## Visits
@@ -140,9 +135,13 @@ Base path: `/attendance/visits`
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Attendance.View | सभी विज़िट सूचीबद्ध करें। `?personId=` से फ़िल्टर करें |
 | GET | `/:id` | JWT | Attendance.View | ID के आधार पर विज़िट प्राप्त करें |
-| GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View या Attendance.Checkin | किसी सेवा में लोगों के लिए चेक-इन डेटा लोड करें। अंतिम दर्ज की गई तारीख के विज़िट सत्रों सहित विज़िट लौटाता है |
+| GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | किसी सेवा में लोगों के लिए चेक-इन डेटा लोड करें। अंतिम दर्ज की गई तारीख के विज़िट सत्रों सहित विज़िट लौटाता है |
+| GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | आज की वे विज़िट जो चेक-आउट नहीं हुईं, कॉमा-separated व्यक्ति ID की सूची के लिए। हर विज़िट में उसके `visitSessions` शामिल होते हैं, और हर एक के साथ उसका `session`। `peopleIds` खाली होने पर `400` |
+| GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | आज की वे विज़िट जो चेक-आउट नहीं हुईं और सुरक्षा कोड `code` रखती हैं (केस-इनसेंसिटिव), `visitSessions` और उनके `session` के साथ। चेक-आउट पर एक ही कोड के तहत चेक-इन किए सभी लोगों को खोजने के लिए उपयोग होता है |
+| GET | `/:id/guardians` | JWT | Attendance.Checkin or Attendance.Edit | विज़िट के व्यक्ति के परिवार के वयस्क (वे परिवार के सदस्य जिनकी भूमिका `Child` नहीं है): `[{ personId, name, mobilePhone }]`। विज़िट न मिलने पर `[]` लौटता है |
 | POST | `/` | JWT | Attendance.Edit | विज़िट बनाएँ या अपडेट करें |
-| POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit या Attendance.Checkin | चेक-इन डेटा सबमिट करें। विज़िट और विज़िट सत्र बनाता/अपडेट करता है, और पुराने रिकॉर्ड हटाता है |
+| POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit or Attendance.Checkin | चेक-इन डेटा सबमिट करें। विज़िट और विज़िट सत्र बनाता/अपडेट करता है, और पुराने रिकॉर्ड हटाता है। `{ streaks, securityCode }` लौटाता है: `streaks` `peopleIds` में हर व्यक्ति ID को उनके लगातार उपस्थित हफ़्तों की संख्या से मैप करता है, इस हफ़्ते तक और इसमें शामिल; `securityCode` इस बैच का 4-अक्षर का कोड है (जो लोग आज पहले से कोड रखते हैं और अनुरोध उसे वापस भेजता है तो दोबारा चेक-इन उसी कोड को रखता है) |
+| POST | `/checkout` | JWT | Attendance.Edit or Attendance.Checkin | विज़िट चेक-आउट करें। बॉडी: `{ visitIds, checkedOutBy?, checkedOutById? }`। हर विज़िट पर `checkoutTime` अभी का समय सेट करता है और यह दर्ज करता है कि उन्हें किसने लिया, हर विज़िट के लिए `attendance.checkout` webhook भेजता है, और अपडेट की गई विज़िट लौटाता है। खाली `visitIds` पर `[]` लौटता है |
 | DELETE | `/:id` | JWT | Attendance.Edit | विज़िट हटाएँ |
 
 ### उदाहरण: चेक-इन प्रवाह
@@ -205,13 +204,13 @@ Base path: `/attendance/visitsessions`
 
 | विधि | पथ | प्रमाणीकरण | अनुमति | विवरण |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Attendance.View या Group Leader | विज़िट सत्र सूचीबद्ध करें। `?sessionId=` से फ़िल्टर करें। समूह लीडर अपने समूहों के विज़िट सत्र देख सकते हैं |
+| GET | `/` | JWT | Attendance.View or Group Leader | विज़िट सत्र सूचीबद्ध करें। `?sessionId=` से फ़िल्टर करें। समूह लीडर अपने समूहों के विज़िट सत्र देख सकते हैं |
 | GET | `/:id` | JWT | Attendance.View | ID के आधार पर विज़िट सत्र प्राप्त करें |
 | GET | `/download/:sessionId` | JWT | Attendance.View | किसी सत्र की उपस्थिति डाउनलोड करें (उपस्थित/अनुपस्थित स्थिति के साथ व्यक्तियों के नाम लौटाता है) |
 | POST | `/` | JWT | Attendance.Edit | विज़िट सत्र बनाएँ या अपडेट करें |
-| POST | `/log` | JWT | Attendance.Edit या Group Leader | किसी व्यक्ति की उपस्थिति एक सत्र में त्वरित रूप से लॉग करें। आवश्यकता होने पर स्वचालित रूप से विज़िट बनाता है। समूह लीडर अपने समूहों के लिए उपस्थिति लॉग कर सकते हैं |
+| POST | `/log` | JWT | Attendance.Edit or Group Leader | किसी व्यक्ति की उपस्थिति एक सत्र में त्वरित रूप से लॉग करें। आवश्यकता होने पर स्वचालित रूप से विज़िट बनाता है। समूह लीडर अपने समूहों के लिए उपस्थिति लॉग कर सकते हैं |
 | DELETE | `/:id` | JWT | Attendance.Edit | ID के आधार पर विज़िट सत्र हटाएँ |
-| DELETE | `/?personId=&sessionId=` | JWT | Attendance.Edit या Group Leader | किसी व्यक्ति को सत्र से हटाएँ। विज़िट सत्र हटाता है, और यदि कोई सत्र शेष न रहे तो मूल विज़िट भी हटाता है। समूह लीडर अपने समूहों की उपस्थिति हटा सकते हैं |
+| DELETE | `/?personId=&sessionId=` | JWT | Attendance.Edit or Group Leader | किसी व्यक्ति को सत्र से हटाएँ। विज़िट सत्र हटाता है, और यदि कोई सत्र शेष न रहे तो मूल विज़िट भी हटाता है। समूह लीडर अपने समूहों की उपस्थिति हटा सकते हैं |
 
 ### उदाहरण: उपस्थिति त्वरित लॉग करें
 
@@ -259,18 +258,47 @@ Authorization: Bearer <token>
 ]
 ```
 
-## Streaks
+## Check-in
 
-Base path: `/attendance/streaks`
+Base path: `/attendance/checkin`
 
-व्यक्तियों के लिए उपस्थिति स्ट्रीक (लगातार वे सप्ताह जिनमें कोई व्यक्ति उपस्थित हुआ) ट्रैक करता है। यह जुड़ाव (engagement) मेट्रिक्स और गेमिफ़िकेशन के लिए उपयोगी है।
+चेक-इन स्टेशनों के लिए सहायक रूट: वे चर्च सेटिंग्स जिनकी किओस्क को ज़रूरत है, और चेक-इन किए गए लोगों के वयस्कों को टेक्स्ट संदेश। टेक्स्ट चर्च के टेक्स्टिंग प्रदाता के माध्यम से, व्यक्ति के परिवार के हर वयस्क (जिनकी भूमिका `Child` नहीं है) के मोबाइल फ़ोन पर भेजे जाते हैं। जिन वयस्कों के पास मोबाइल फ़ोन नहीं है या जिन्होंने टेक्स्ट से opt-out किया है उन्हें छोड़ दिया जाता है, कई वयस्कों द्वारा साझा किया गया नंबर एक बार ही टेक्स्ट होता है, और एक अनुरोध अधिकतम 500 नंबरों तक पहुँचता है। हर भेजा गया संदेश प्रति प्राप्तकर्ता डिलीवरी लॉग के साथ भेजे गए टेक्स्ट के रूप में सहेजा जाता है। देखें कि चेक-इन एक साथ कैसे फ़िट होते हैं: [Check-Ins](../../architecture/check-ins.md)।
 
 | विधि | पथ | प्रमाणीकरण | अनुमति | विवरण |
 |--------|------|------|------------|-------------|
-| GET | `/person/:personId` | JWT | — | किसी व्यक्ति के लिए उपस्थिति स्ट्रीक लोड करें |
+| GET | `/settings` | JWT | Attendance.Checkin or Attendance.View | किओस्क के लिए आवश्यक चर्च सेटिंग्स: `{ gradePromotionDate, checkinAnnouncement }`। सेट न होने पर `gradePromotionDate` `null` और `checkinAnnouncement` `""` होता है |
+| POST | `/page` | JWT | Attendance.Checkin or Attendance.Edit | चेक-इन किए गए एक व्यक्ति के परिवार के वयस्कों को टेक्स्ट करें। बॉडी: `{ visitId, message }` (`message` 480 अक्षर तक)। `{ sent, failed, skippedOptedOut, skippedNoPhone }` लौटाता है। किसी फ़ील्ड के न होने, संदेश के बहुत लंबे होने, या चर्च के पास टेक्स्टिंग प्रदाता न होने पर `400`; विज़िट न मिलने पर `404` |
+| POST | `/broadcast` | JWT | Attendance.Checkin or Attendance.Edit | किसी सेवा में अभी भी चेक-इन किए सभी लोगों के परिवार के वयस्कों को टेक्स्ट करें (`serviceId` की आज की विज़िट जिनका checkout time नहीं है)। बॉडी: `{ serviceId, message }` (`message` 480 अक्षर तक)। `{ sent, failed, skippedOptedOut, skippedNoPhone }` लौटाता है, और कोई चेक-इन न होने पर `sent: 0`। प्रति चर्च प्रति घंटे 10 broadcasts तक सीमित (`429`); बाकी कारणों के लिए `/page` जैसे `400` |
+
+## Headcounts
+
+Base path: `/attendance/headcounts`
+
+किसी सेवा, सेवा समय, या समूह के लिए किसी तारीख पर मैन्युअल रूप से दर्ज की गई लोगों की संख्या।
+
+| विधि | पथ | प्रमाणीकरण | अनुमति | विवरण |
+|--------|------|------|------------|-------------|
+| GET | `/` | JWT | Attendance.View | headcounts सूचीबद्ध करें, सबसे नई तारीख पहले। `?serviceTimeId=` या `?groupId=` से फ़िल्टर करें। बिना फ़िल्टर वाली सूची में `serviceName` और `serviceTimeName` भी शामिल होते हैं |
+| GET | `/:id` | JWT | Attendance.View | ID के आधार पर headcount प्राप्त करें |
+| POST | `/` | JWT | Attendance.Edit | headcounts बनाएँ या अपडेट करें (batch)। हर आइटम में `headcountDate`, शून्य या अधिक पूर्ण संख्या वाला `value`, और `serviceId`, `serviceTimeId`, या `groupId` में से कम से कम एक होना चाहिए (`campusId` वैकल्पिक है); अन्यथा `400`। नई पंक्तियाँ कॉलर को `enteredBy` के रूप में दर्ज करती हैं |
+| DELETE | `/:id` | JWT | Attendance.Edit | headcount हटाएँ |
+
+## Label Templates
+
+Base path: `/attendance/labeltemplates`
+
+डिज़ाइन किए जा सकने वाले चेक-इन label लेआउट। हर template में `name`, `labelType`, `width`, `height`, `content`, और एक `isDefault` फ़्लैग होता है; एक चर्च के पास हर `labelType` के लिए अधिकतम एक default होता है।
+
+| विधि | पथ | प्रमाणीकरण | अनुमति | विवरण |
+|--------|------|------|------------|-------------|
+| GET | `/` | JWT | Attendance.View or Attendance.Checkin | चर्च के label templates सूचीबद्ध करें, नाम के अनुसार क्रमबद्ध |
+| GET | `/:id` | JWT | Attendance.View or Attendance.Checkin | ID के आधार पर label template प्राप्त करें |
+| POST | `/` | JWT | Attendance.Edit | label templates बनाएँ या अपडेट करें (batch)। `isDefault` सेट के साथ template सहेजने पर उसी `labelType` के चर्च के अन्य templates पर से `isDefault` हट जाता है |
+| DELETE | `/:id` | JWT | Attendance.Edit | label template हटाएँ |
 
 ## Related Pages
 
+- [Check-Ins](../../architecture/check-ins.md) — चेक-इन कियोस्क, सदस्य और एडमिन ऐप में कैसे काम करता है
 - [Membership Endpoints](./membership.md) — व्यक्ति, समूह, भूमिकाएँ और चर्च प्रबंधन
 - [Authentication & Permissions](./authentication.md) — लॉगिन प्रवाह, JWT, अनुमति मॉडल
 - [Module Structure](../module-structure.md) — कोड संगठन के पैटर्न

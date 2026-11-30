@@ -15,11 +15,12 @@ Lessons.church est une plateforme de curriculum complètement gratuite pour les 
 
 Avec Lessons.church, votre église peut :
 
-- **Parcourir le contenu** -- Explorez une bibliothèque croissante de programmes et d'études de plusieurs fournisseurs, organisés par groupe d'âge et sujet.
-- **Configurer des salles de classe** -- Créez des salles de classe qui correspondent à votre structure ministérielle (par exemple, maternelle, primaire, jeunesse ou adultes).
-- **Planifier les leçons** -- Attribuez des leçons spécifiques à vos salles de classe aux dates dont vous avez besoin.
-- **Personnaliser pour vos besoins** -- Ajustez le contenu des leçons pour l'adapter au style d'enseignement et aux préférences de votre église.
-- **Présenter aux classes** -- Utilisez le mode présentateur intégré pour passer en revue les leçons étape par étape pendant la classe.
+- **Parcourir le contenu** -- Explorez une bibliothèque croissante de programmes et d'études de plusieurs fournisseurs, organisés par groupe d'âge et sujet, et recherchez-y par mot-clé.
+- **Configurer des salles de classe** -- Créez des salles de classe qui correspondent à votre structure ministérielle (par exemple, maternelle, primaire, jeunesse ou adultes) et reliez-les aux équipes et groupes de B1.
+- **Planifier les leçons** -- Attribuez des leçons spécifiques à vos salles de classe aux dates dont vous avez besoin, depuis la bibliothèque ou depuis un fournisseur externe.
+- **Personnaliser pour vos besoins** -- Retirez ou réordonnez les sections, les rôles et les actions pour une salle de classe ou pour toutes.
+- **Présenter aux classes** -- Lisez les vidéos et les diapositives d'une leçon en plein écran avec **Démarrer la leçon**, suivez le script dans l'application B1, ou imprimez-le.
+- **Publier le curriculum** -- Les fournisseurs de contenu gèrent les programmes, les études, les leçons, les lieux, les fichiers, les modules complémentaires et les plans annuels dans la zone d'administration, ou publient via le Format de leçon ouvert.
 
 ## Comment le contenu est organisé
 
@@ -34,18 +35,19 @@ Lessons.church organise le curriculum dans une hiérarchie claire :
 
 Lessons.church fonctionne avec d'autres outils ChurchApps pour vous aider à livrer du contenu :
 
-- **B1.church** -- Les bénévoles et les parents peuvent accéder aux leçons à venir et récentes via l'application B1.
+- **B1.church** -- Les bénévoles ouvrent la leçon de leur salle de classe depuis l'onglet **Leçons** de l'application B1, et les parents voient le contenu à emporter des groupes reliés. Les églises qui utilisent des plans de service planifient les leçons dans B1 Admin.
 - **FreeShow** -- Utilisez le logiciel de présentation FreeShow pour afficher le contenu de la leçon sur l'écran.
 - **[FreePlay](https://freeplay.church)** -- Afficher les leçons directement sur une TV en utilisant l'application FreePlay pour Android TV, Fire TV et Apple TV.
+- **Affichage numérique** -- Chaque salle de classe dispose d'une URL de flux de liste de lecture pour un logiciel d'affichage comme SignPresenter.
 
 ## Sections de documentation
 
 - [Démarrage](./getting-started/index.md) -- Créez votre compte et apprenez les bases
 - [Parcourir le contenu](./browsing/index.md) -- Trouver des programmes, des études et des leçons
-- [Salles de classe](./classrooms/index.md) -- Configurer les salles de classe et planifier les leçons
+- [Salles de classe](./classrooms/index.md) -- Configurer les salles de classe, planifier les leçons et les partager
 - [Personnalisation](./customization/index.md) -- Adapter les leçons à votre église
-- [Présentation](./presenting/index.md) -- Livrer les leçons en classe en utilisant le mode présentateur
-- [Administration](./admin/index.md) -- Gérer les programmes, les études et les leçons en tant qu'admin
+- [Présentation](./presenting/index.md) -- Livrer les leçons en classe avec le mode présentateur, l'application B1 et l'impression
+- [Administration](./admin/index.md) -- Gérer les programmes, les études, les leçons, les fichiers, les modules complémentaires et les plans annuels en tant que fournisseur de contenu
 - [Déclaration de foi](./statement-of-faith.md) -- Croyances fondamentales et directives du curriculum
 
-Pour obtenir de l'aide, envoyez un e-mail à [support@churchapps.org](mailto:support@churchapps.org).
+Pour obtenir de l'aide, envoyez un e-mail à [support@churchapps.org](mailto:support@churchapps.org), ou consultez la FAQ à [lessons.church/faq](https://lessons.church/faq).

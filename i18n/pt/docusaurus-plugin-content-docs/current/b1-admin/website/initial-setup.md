@@ -50,6 +50,10 @@ Se você não vir a opção Configurações, peça à pessoa que configurou a co
 Para instruções detalhadas sobre como trabalhar com páginas e navegação, veja [Gerenciando páginas](./managing-pages.md). Para um guia completo do editor visual, veja [Usando o editor de páginas](./page-editor.md).
 :::
 
+:::tip
+Prefere não começar com uma página em branco? Clique em **Iniciar a partir de um modelo** na tela de Páginas para criar, em um só passo, uma página inicial, uma página sobre e uma página de visita, com navegação, ou escolha o tipo de página **IA** em **Adicionar página** para que uma página seja rascunhada a partir de uma breve descrição. Veja [Modelos de site e páginas com IA](./site-templates.md).
+:::
+
 ## Configurando a aparência do site {#configuring-site-appearance}
 
 1. No Menu de atalhos, escolha **Site > Aparência**.

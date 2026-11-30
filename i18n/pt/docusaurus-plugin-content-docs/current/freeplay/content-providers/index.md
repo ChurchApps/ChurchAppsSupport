@@ -15,14 +15,18 @@ Provedores de conteúdo são serviços externos que fornecem materiais de aulas,
 
 O FreePlay atualmente inclui os seguintes provedores:
 
-- **[Lessons.church](../../lessons-church/index.md)** - Currículo gratuito e de código aberto para o ministério infantil
-- **Bible Project** - Vídeos e recursos que exploram a Bíblia
-- **SignPresenter** - Conteúdo de apresentações e sinalização para igrejas
-- **B1.church** - Conteúdo da sua própria configuração do B1 church
-- **GO! Curriculum** - Currículo do gocurriculum.com, organizado por faixa etária (**Elementary** e **Preschool**), depois por coleção e lição. Você verá apenas as faixas etárias e os vídeos incluídos na sua assinatura Go
-- **Dropbox** - Navegue e reproduza imagens e vídeos do seu próprio Dropbox
-- **Jesus Film Project** - Filmes e trechos de vídeo do Jesus Film Project
-- **OneDrive** - Navegue e reproduza imagens, vídeos e áudios do seu próprio Microsoft OneDrive
+- **SignPresenter** - Conteúdo de apresentações e sinalização para igrejas. Conecta-se com um QR code e um código curto
+- **[Lessons.church](../../lessons-church/index.md)** - Currículo gratuito e de código aberto para o ministério infantil. Não é preciso entrar na conta
+- **B1.Church** - A escala de culto atual da sua própria configuração do B1 Admin. Conecta-se com um QR code e um código curto, e pode fornecer o **Plano de Hoje** -- veja [Reproduzindo o Plano de Hoje](../plan-mode/playing-todays-plan.md)
+- **Bible Project** - Vídeos e recursos que exploram a Bíblia. Não é preciso entrar na conta
+- **Dropbox** - Navegue e reproduza imagens e vídeos do seu próprio Dropbox. Entre pelo seu celular
+- **Jesus Film Project** - Filmes e trechos de vídeo do Jesus Film Project. Não é preciso entrar na conta
+- **GO! Curriculum** - Currículo do gocurriculum.com, organizado por faixa etária (**Elementary** e **Preschool**), depois por coleção e lição. Você verá apenas as faixas etárias e os vídeos incluídos na sua assinatura Go. Entre pelo seu celular
+- **OneDrive** - Navegue e reproduza imagens, vídeos e áudios do seu próprio Microsoft OneDrive. Entre com sua conta Microsoft pelo seu celular
+
+Os cartões aparecem nesta ordem na tela **Provedores de Conteúdo**. Veja [Conectando-se aos Provedores](./connecting-providers.md) para cada método de entrada.
+
+Você também pode adicionar o seu próprio provedor a partir de um arquivo de configuração `.json` com o cartão **Adicionar provedor** no final da lista. Veja [Adicionando um Provedor Personalizado](./connecting-providers.md#adding-a-custom-provider).
 
 :::note
 O Google Drive e o FreeShow não são mais exibidos no aplicativo FreePlay para TV. Para usar conteúdo do Google Drive nas suas TVs, conecte-o no [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers), adicione os arquivos a uma playlist e agende essa playlist.

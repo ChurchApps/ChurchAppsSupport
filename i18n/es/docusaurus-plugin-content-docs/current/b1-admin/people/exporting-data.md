@@ -26,7 +26,14 @@ La forma más rápida de exportar su directorio es directamente desde la página
 1. Abra el [menú Jump](../introduction.md#getting-around-with-the-jump-menu) (la barra de búsqueda en la parte superior izquierda de B1 Admin), expanda **People** y haga clic en **People**.
 2. Use la barra de búsqueda o los filtros para reducir los resultados que desea exportar (o déjela sin filtrar para exportar a todas las personas). Consulte [Búsqueda de personas](searching-people.md) para consejos sobre cómo filtrar.
 3. Haga clic en el botón **Export** en el encabezado de la página People.
-4. Se descargará a su computadora un archivo CSV llamado `people.csv` con las personas que estén en sus resultados actuales, incluidos su nombre, datos de contacto, dirección y otros campos estándar. Si no ha hecho ninguna búsqueda, la exportación incluye todo su directorio, aunque la página solo muestre la primera parte.
+4. Se descargará a su computadora un archivo CSV llamado `people.csv` con las personas que estén en sus resultados actuales, incluidos su nombre, datos de contacto, dirección, grado y escuela, y otros campos estándar. Si no ha hecho ninguna búsqueda, la exportación incluye todo su directorio, aunque la página solo muestre la primera parte.
+
+El archivo también tiene una columna por cada [campo personalizado](../settings/custom-fields.md) de su iglesia, colocada después de las columnas estándar y con el nombre del campo como encabezado:
+
+- Los textos y números aparecen tal como se introdujeron, las fechas como fecha corta, los campos Sí/No como *Yes* o *No*, y los campos de opción múltiple como la etiqueta de la opción.
+- La celda queda en blanco para quien no tenga valor, y un campo que nadie ha llenado también tiene su columna.
+- Un campo personalizado con el mismo nombre que una columna estándar recibe " (custom)" al final de su encabezado. Por ejemplo, un campo personalizado llamado *Grade* se exporta como *Grade (custom)*.
+- Si B1 no puede cargar los valores de un campo, esa columna se omite y verá *Some custom fields could not be loaded and were left out of the export.*
 
 :::tip
 La exportación incluye a todas las personas de sus resultados actuales. Haga una búsqueda, cargue una [Lista guardada](./lists.md) o use primero la búsqueda **Advanced** para exportar solo las personas que necesita.
@@ -60,6 +67,28 @@ El archivo B1 Export Zip es una copia de seguridad completa de los datos de su i
 Si la foto de una persona no se puede descargar o leer durante la exportación, esa foto se omite y la exportación continúa sin ella.
 
 Para restaurarla, elija **B1 Import Zip** como origen y **B1 Database** como destino (consulte [Importar datos](./importing-data.md)). Los hogares, los contactos de recogida y las listas guardadas se reconstruyen junto con las personas. Los filtros de las listas guardadas se apuntan a los grupos, fondos, campus y campos personalizados restaurados.
+:::
+
+## Exportar el registro de una persona {#exporting-one-persons-record}
+
+El perfil de una persona tiene dos acciones de exportación en la fila de enlaces debajo de su hogar, junto a **Workflow** y **Merge**. Cumplen funciones distintas.
+
+### Exportar (detalles y respuestas de formularios en CSV)
+
+**Export** crea una hoja de cálculo con los detalles de una persona y las respuestas que ha dado en sus [formularios de Personas](../forms/creating-forms.md). Aparece para el personal que puede editar o administrar formularios.
+
+1. Abra el registro de la persona y haga clic en **Export** debajo de su hogar.
+2. El cuadro de diálogo **Export** enumera cada formulario de Personas que la persona ha enviado. En **Forms**, desmarque los formularios que quiera omitir, o use **All Forms** para alternarlos todos. La tabla de la derecha muestra una vista previa de cada **Form**, **Question** y **Answer** que se incluirá; escriba en **Search** para buscar una pregunta o respuesta, y las etiquetas sobre la tabla cuentan las *respuestas coincidentes* y los *formularios seleccionados*.
+3. Haga clic en **Export**. Si desmarcó todos los formularios, el botón dice **Export without forms** y el archivo solo contiene los datos personales.
+
+El archivo se descarga con el nombre de la persona (por ejemplo, `Jane_Smith_details.csv`). Empieza con una sección **Person** (nombre para mostrar, nombre, segundo nombre, apellido y apodo, correo electrónico, notas para la etiqueta de nombre, número de donante, estado de membresía, género, estado civil, fecha de nacimiento, aniversario, dirección, teléfono de casa, del trabajo y móvil (con extensiones), y si la persona está oculta del directorio de miembros), seguida de una sección por cada formulario con una fila por cada pregunta y su respuesta. Las preguntas de encabezado y de pago se omiten. Las respuestas Sí/No aparecen como *Yes* o *No*, y las fechas se escriben como fechas cortas.
+
+### Exportar datos (todo lo que B1 guarda, en JSON)
+
+**Export Data** descarga un único archivo JSON con todos los datos que B1 guarda sobre la persona: su registro, hogar, membresías de grupos, asistencia, donativos, notas, documentos y envíos de formularios. Está pensado para solicitudes de acceso a datos personales conforme al RGPD y para entregar a un miembro una copia completa de sus datos. Aparece para el personal que puede editar personas, y el mismo botón **Export Data** también está en la sección **Data Management** del formulario de edición de la persona. El archivo se llama `person-data-<id>.json`. Consulte [Uso de las herramientas de gestión de datos](../settings/data-security.md#using-the-data-management-tools).
+
+:::tip
+Use **Export** cuando un líder de ministerio necesite las respuestas de registro o de admisión de una persona en una hoja de cálculo. Use **Export Data** cuando la propia persona pida sus datos.
 :::
 
 ## Exportar datos de grupos {#exporting-group-data}

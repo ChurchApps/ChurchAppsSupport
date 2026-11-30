@@ -41,12 +41,14 @@ Når en gruppe bruker policyen **Request**, går alle påmeldingsforsøk gjennom
 2. Klikk på gruppenavnet
 3. Seksjonen **Members** viser hvor mange forespørsler som venter (for eksempel «1 pending»). Klikk **All members** – ventende forespørsler for denne gruppen vises under **Pending Requests** øverst i medlemslisten
 
+Ledere kan også godkjenne eller avslå forespørsler på B1.church, uten å åpne B1 Admin: en liste **Join requests** vises øverst i seksjonen **Members** på gruppens side. Se [Godkjenne forespørsler som leder](../../b1-church/groups/join-requests.md#approving-requests-as-a-leader).
+
 ### For administratorer {#for-administrators}
 
 Administratorer med tillatelser til å administrere grupper kan se ventende forespørsler på tvers av alle grupper:
 
 1. I hurtigmenyen velger du **People > Groups**
-2. Klikk knappen **pending requests** i sidetoppen (for eksempel «3 pending requests»). Den vises bare når det finnes forespørsler som venter.
+2. Klikk knappen **pending requests** i sidetoppen (for eksempel «3 pending requests»). Den vises bare for personer med tillatelsen **Edit Group Members**, og bare når det finnes forespørsler som venter. Du kan også gå direkte til **/groups/pending**.
 3. Siden **Pending Join Requests** lister alle ventende forespørsler i hele menigheten, med gruppen personen ønsker å bli med i ved siden av navnet. Klikk **Groups** øverst på siden for å gå tilbake. Når ingenting venter, viser siden **No pending requests.**
 
 ## Gjennomgå en forespørsel om å bli med {#reviewing-a-join-request}

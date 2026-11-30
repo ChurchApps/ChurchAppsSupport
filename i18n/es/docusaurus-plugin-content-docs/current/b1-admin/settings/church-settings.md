@@ -74,7 +74,7 @@ B1 usa esta zona horaria para los horarios de toda la iglesia, como los recordat
 La configuración de **Región** controla cómo se escriben las fechas y las horas en todo B1. De forma predeterminada, las fechas usan el formato de Estados Unidos (por ejemplo, "28 sep 2026" y "9/28/2026"). Las iglesias fuera de EE. UU. pueden cambiar a su propio formato; por ejemplo, al elegir Inglés (Reino Unido) se muestra "28 Sept 2026" y "28/09/2026".
 
 1. En la página de Configuración, haga clic en **Región** en la lista de la izquierda y luego en **Editar** en la sección **Región**.
-2. Elija su región en el menú desplegable **Región**. Cada opción muestra una fecha de ejemplo para que vea exactamente cómo se verán las fechas.
+2. Elija su región en el menú desplegable **Región**. Cada opción muestra una fecha de ejemplo para que vea exactamente cómo se verán las fechas. Las opciones son Inglés (Estados Unidos, Reino Unido, Australia, Canadá), Alemán (Alemania), Francés (Francia), Español (España, México), Portugués (Brasil), Neerlandés (Países Bajos) y Húngaro (Hungría).
 3. Haga clic en **Guardar**.
 
 La sección Región muestra entonces la región seleccionada, un ejemplo del **Formato de fecha** y su formato de **Números de teléfono**.
@@ -109,7 +109,7 @@ Conecte un proveedor de mensajes de texto para enviar SMS a una persona o a un g
    - **Clearstream** -- escriba una **Clave de API**. Créela en la configuración de su cuenta de Clearstream, en Claves de API.
    - **Text In Church** -- escriba una **Clave de API**. Primero pida acceso a la API para desarrolladores al soporte de Text In Church y luego cree una clave en la sección Configuración de la cuenta > API para desarrolladores.
    - **Nalo Solutions** (Ghana) -- escriba la clave de autenticación de su cuenta de Nalo Solutions como **Clave de API**, y un **ID de remitente** (de hasta 11 caracteres) que Nalo haya aprobado para usted.
-   - **Twilio** -- use la cuenta de Twilio de su iglesia; Twilio le factura directamente. Copie el **Account SID** y el **Auth Token** de la [consola de Twilio](https://console.twilio.com) y escriba un **Número de origen**: un número de teléfono de Twilio registrado para A2P 10DLC, con un formato como `+15551234567`. Después de guardar, pegue la URL del webhook de entrada (vea más abajo) en el webhook **Llega un mensaje** del número en Twilio, para que las respuestas STOP también se registren en B1.
+   - **Twilio** -- use la cuenta de Twilio de su iglesia; Twilio le factura directamente. Copie el **Account SID** y el **Auth Token** de la [consola de Twilio](https://console.twilio.com) y escriba un **Número de origen**: un número de teléfono de Twilio registrado para A2P 10DLC, con un formato como `+15551234567` (también sirve aquí un SID de Messaging Service de Twilio). Después de guardar, pegue la URL del webhook de entrada (vea más abajo) en el webhook **Llega un mensaje** del número en Twilio, para que las respuestas STOP también se registren en B1.
 3. Haga clic en **Guardar**.
 
 Para dejar de enviar mensajes de texto, establezca **Proveedor** en **Ninguno** y guarde. Esto elimina el proveedor guardado.
@@ -159,7 +159,7 @@ Esto solo afecta a las nuevas cargas en los Archivos de su sitio web y en áreas
 
 ## Donaciones {#giving}
 
-La sección **Donaciones** conecta su proveedor de pagos y establece la moneda de su iglesia para las donaciones en línea y los registros pagados. Consulte [Configuración de donaciones en línea](../donations/online-giving-setup.md). Solo aparece para las personas que pueden editar la configuración de donaciones.
+La sección **Donaciones** conecta su proveedor de pagos y establece la moneda de su iglesia para las donaciones en línea y los registros pagados. Consulte [Configuración de donaciones en línea](../donations/online-giving-setup.md) para el paso a paso y la [Referencia de configuración de donaciones](../donations/giving-settings.md) para cada campo de proveedor, comisión y estado de cuenta. Solo aparece para las personas que pueden editar la configuración de donaciones.
 
 ## Registro de entrada {#check-in}
 

@@ -1,13 +1,13 @@
 ---
 title: "Messaging-Endpunkte"
-description: "Referenz der API-Endpunkte für Nachrichten bei ChurchApps: Unterhaltungen, Regeln für den Zugriff auf Notizen, Texting, E-Mail-Vorlagen, Benachrichtigungen und Geräte."
+description: "Referenz der API-Endpunkte für Nachrichten bei ChurchApps: Unterhaltungen, Regeln für den Zugriff auf Notizen, Benachrichtigungen, Erinnerungen, Web Push, Texting, E-Mail-Vorlagen und Geräte."
 ---
 
 # Messaging-Endpunkte
 
 <div class="article-intro">
 
-Das Messaging-Modul verwaltet Echtzeit-Unterhaltungen, Chat-Nachrichten, Push-Benachrichtigungen, SMS- und E-Mail-Zustellung, WebSocket-Verbindungen, private Nachrichten, Geräteregistrierung und Texting-Anbieter. Es stellt die Kommunikationsschicht bereit, die in allen ChurchApps-Anwendungen sowohl für den Live-Chat im Stream als auch für asynchrone Benachrichtigungen genutzt wird.
+Das Messaging-Modul verwaltet Echtzeit-Unterhaltungen, Chat-Nachrichten, Push-Benachrichtigungen (mobil und Web Push im Browser), geplante Erinnerungen, SMS- und E-Mail-Zustellung, WebSocket-Verbindungen, private Nachrichten, Geräteregistrierung und Texting-Anbieter. Es stellt die Kommunikationsschicht bereit, die in allen ChurchApps-Anwendungen sowohl für den Live-Chat im Stream als auch für asynchrone Benachrichtigungen genutzt wird.
 
 </div>
 
@@ -24,12 +24,13 @@ Basispfad: `/messaging/conversations`
 | GET | `/posts` | JWT | — | Ruft Beitrags-Unterhaltungen für die Gruppen des aktuellen Benutzers ab |
 | GET | `/posts/group/:groupId` | JWT | — | Ruft Beitrags-Unterhaltungen für eine bestimmte Gruppe ab |
 | GET | `/notes/feed?section=&limit=&before=` | JWT | — | Neueste Notizen aller Datensätze für die Seite Notizen im B1 Admin. `section` ist `people`, `groups`, `events` oder `workflows` (sonst 400); `limit` ist standardmäßig 25 (maximal 100); `before` ist der Cursor der vorherigen Seite. Jede Notiz besteht weiterhin die Regel ihres eigenen Typs (Berechtigung Personen bearbeiten / vertrauliche Notizen, Leiter der Gruppe, Veranstaltungsbetrachter, Betrachter von Workflow-Karten), sodass Aufrufer nur Notizen sehen, die sie öffnen dürften. Der Notiztext wird auf 300 Zeichen gekürzt |
-| GET | `/current/:churchId/:contentType/:contentId` | Öffentlich | — | Ruft die aktuelle Unterhaltung für einen Inhalt ab oder erstellt sie (entschlüsselt contentId automatisch) |
-| GET | `/:churchId/:contentType/:contentId` | Öffentlich | — | Lädt Unterhaltungen nach Inhaltstyp und ID |
-| GET | `/:churchId/:id` | Öffentlich | — | Lädt eine einzelne Unterhaltung nach ID |
+| GET | `/current/:churchId/:contentType/:contentId` | Public | — | Ruft die aktuelle Unterhaltung für einen Inhalt ab oder erstellt sie (entschlüsselt contentId automatisch) |
+| GET | `/:churchId/:contentType/:contentId` | Public | — | Lädt Unterhaltungen nach Inhaltstyp und ID |
+| GET | `/:churchId/:id` | Public | — | Lädt eine einzelne Unterhaltung nach ID |
 | POST | `/` | JWT | — | Erstellt oder aktualisiert Unterhaltungen (Stapel) |
 | POST | `/start` | JWT | — | Startet eine neue Unterhaltung mit einer ersten Kommentarnachricht |
-| DELETE | `/:churchId/:id` | JWT | — | Löscht eine Unterhaltung |
+| POST | `/ensure` | JWT | — | Holt oder erstellt den öffentlichen Live-Stream-Chatraum für die Gemeinde des Aufrufers. Body: `{ contentType, contentId }`, wobei `contentType` `streamingLive` sein muss. Gibt die aktuelle Unterhaltung für diese `contentId` zurück und erstellt sie (öffentlich, anonyme Beiträge erlaubt), falls keine existiert. `401` ohne angemeldeten Benutzer, bei einem anderen `contentType` oder wenn `contentId` fehlt |
+| DELETE | `/:churchId/:id` | JWT | `content.edit` | Löscht eine Unterhaltung |
 
 ### Zugriffskontrolle für Personennotizen {#person-notes-access-control}
 
@@ -82,12 +83,13 @@ Basispfad: `/messaging/messages`
 | Methode | Pfad | Auth | Berechtigung | Beschreibung |
 |--------|------|------|------------|-------------|
 | GET | `/conversation/:conversationId` | JWT | — | Lädt alle Nachrichten einer Unterhaltung |
-| GET | `/catchup/:churchId/:conversationId` | Öffentlich | — | Lädt alle Nachrichten einer Unterhaltung (öffentlicher Nachholmechanismus für Live-Chat) |
-| GET | `/:churchId/:id` | Öffentlich | — | Lädt eine einzelne Nachricht nach ID |
+| GET | `/catchup/:churchId/:conversationId` | Public | — | Lädt alle Nachrichten einer Unterhaltung (öffentlicher Nachholmechanismus für Live-Chat) |
+| GET | `/:churchId/:id` | Public | — | Lädt eine einzelne Nachricht nach ID |
 | POST | `/` | JWT | — | Speichert Nachrichten (Stapel). Sendet Echtzeit-Updates und löst Benachrichtigungen aus. Das Aktualisieren einer bestehenden Nachricht erfordert, dass man ihr Autor ist oder `content.edit` besitzt; der gespeicherte Autor kann nie neu zugewiesen werden |
-| POST | `/send` | Öffentlich | — | Sendet Nachrichten (Stapel, öffentlich). Sendet Echtzeit-Updates über WebSocket und löst Benachrichtigungen aus |
+| POST | `/send` | Public | — | Sendet Nachrichten (Stapel, öffentlich). Sendet Echtzeit-Updates über WebSocket und löst Benachrichtigungen aus |
 | POST | `/setCallout` | JWT | — | (veraltet) Sendet eine Hinweisnachricht in Echtzeit. Kein aktiver Client; der Live-Stream-Chat zeigt Hinweise nicht mehr an |
-| DELETE | `/:churchId/:id` | JWT | — | Löscht eine Nachricht und sendet die Löschung in Echtzeit. Siehe [Moderation von Nachrichten](#message-moderation) |
+| POST | `/:messageId/reactions` | JWT | Conversation participant | Schaltet eine Emoji-Reaktion des aktuellen Benutzers um. Body: `{ emoji }`. Fügt die Reaktion hinzu oder entfernt sie, wenn der Aufrufer mit diesem Emoji bereits reagiert hat, und sendet ein Ereignis `reaction` an die Unterhaltung. Gibt `{ messageId, emoji, added }` zurück. Erlaubt für Gruppenmitglieder in den Feeds ihrer Gruppe (auch in Feeds, in die sie nicht schreiben können), die beiden Personen einer privaten Nachricht, Gastgeber mit `chat.host` im Gastgeber-Chat, alle, die zu dieser Notiz schreiben oder die Workflow-Karte bzw. Aufgabe öffnen können, jeden angemeldeten Gemeindebenutzer in einem öffentlichen Live-Stream-Raum und Mitarbeiter mit `content.edit` überall; sonst `401`. `400` ohne `emoji`; `404`, wenn die Nachricht oder ihre Unterhaltung nicht gefunden wird |
+| DELETE | `/:id` | JWT | Author or moderator | Löscht eine Nachricht und sendet die Löschung in Echtzeit. `404`, wenn die Nachricht nicht gefunden wird; `401`, wenn der Aufrufer weder Autor ist noch sie moderieren darf. Siehe [Moderation von Nachrichten](#message-moderation) |
 
 ### Moderation von Nachrichten {#message-moderation}
 
@@ -143,6 +145,7 @@ Basispfad: `/messaging/privatemessages`
 | GET | `/existing/:personId` | JWT | — | Findet eine bestehende private Unterhaltung mit einer bestimmten Person |
 | GET | `/:id` | JWT | — | Lädt eine private Nachricht nach ID (löscht die Benachrichtigung, wenn sie an den aktuellen Benutzer adressiert ist) |
 | POST | `/` | JWT | — | Sendet private Nachrichten (Stapel). Löst eine Push-Benachrichtigung an den Empfänger aus |
+| DELETE | `/:id` | JWT | Sender or recipient | Löscht den Datensatz einer privaten Nachricht (die Zeile, die die beiden Personen mit ihrer Unterhaltung verbindet). Nur die beiden Teilnehmer dürfen dies aufrufen. Gibt `{ success: true }` zurück. `404`, wenn er nicht gefunden wird; `401` für alle anderen |
 
 ## Benachrichtigungen {#notifications}
 
@@ -152,15 +155,15 @@ Basispfad: `/messaging/notifications`
 |--------|------|------|------------|-------------|
 | GET | `/unreadCount` | JWT | — | Ruft die Anzahl ungelesener Benachrichtigungen des aktuellen Benutzers ab |
 | GET | `/my` | JWT | — | Lädt alle Benachrichtigungen des aktuellen Benutzers (markiert alle als gelesen) |
-| GET | `/tmpEmail` | Öffentlich | — | Löst die tägliche E-Mail-Zusammenfassung der Benachrichtigungen aus (Debug-/Cron-Endpunkt) |
 | GET | `/:churchId/person/:personId` | JWT | — | Lädt Benachrichtigungen für eine bestimmte Person |
 | GET | `/:churchId/:id` | JWT | — | Lädt eine Benachrichtigung nach ID |
 | POST | `/` | JWT | — | Erstellt oder aktualisiert Benachrichtigungen (Stapel) |
-| POST | `/create` | JWT | — | Erstellt Benachrichtigungen für mehrere Personen. Body: `{ peopleIds, contentType, contentId, message, link }` |
+| POST | `/create` | JWT | `messaging.admin` | Erstellt Benachrichtigungen für mehrere Personen. Body: `{ peopleIds, contentType, contentId, message, link }` |
 | POST | `/markRead/:churchId/:personId` | JWT | — | Markiert alle Benachrichtigungen einer Person als gelesen |
 | POST | `/sendTest` | JWT | — | Sendet eine Test-Push-Benachrichtigung. Body: `{ personId, title }` |
-| POST | `/ping` | Öffentlich | — | Erstellt eine Benachrichtigung aus einem externen Auslöser. Body: `{ personId, churchId, contentType, contentId, message, triggeredByPersonId }` |
-| DELETE | `/:churchId/:id` | JWT | — | Löscht eine Benachrichtigung |
+| POST | `/ping` | JWT | `messaging.admin` | Erstellt eine Benachrichtigung für eine Person in der Gemeinde des Aufrufers. Body: `{ personId, contentType, contentId, message, triggeredByPersonId? }`. Eine `churchId` im Body wird nicht gelesen |
+| DELETE | `/my` | JWT | — | Löscht alle Benachrichtigungen des aktuellen Benutzers. Die verborgenen Einträge, die ungelesene private Nachrichten verfolgen, bleiben erhalten |
+| DELETE | `/:churchId/:id` | JWT | Own notification or `messaging.admin` | Löscht eine Benachrichtigung |
 | GET | `/groupPreview/:groupId` | JWT | `groupMembers.edit` | Zählt, wie viele Mitglieder einer Gruppe ein Push erreichen würde |
 | GET | `/churchPreview` | JWT | `content.edit` | Zählt, wie viele Personen ein Push an alle mit der App erreichen würde |
 | POST | `/group/send` | JWT | `groupMembers.edit` | Sendet sofort ein Push an die Mitglieder einer Gruppe |
@@ -188,11 +191,32 @@ Im Voraus geplante Pushes. `audience` ist `church` (alle mit der App; erfordert 
 
 | Methode | Pfad | Auth | Berechtigung | Beschreibung |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | `groupMembers.edit` oder `content.edit` | Listet geplante und kürzlich versendete Benachrichtigungen der Gemeinde auf |
-| POST | `/` | JWT | je nach Zielgruppe | Erstellt eine geplante Benachrichtigung oder aktualisiert eine, wenn `id` gesetzt ist. Body: `{ id?, audience, groupId?, title, message, link?, imageUrl?, sendAt }`. Die Aktualisierung einer nicht mehr ausstehenden gibt 409 zurück |
-| POST | `/:id/sendNow` | JWT | je nach Zielgruppe | Sendet eine ausstehende Benachrichtigung sofort. Gibt 409 zurück, wenn sie bereits gesendet, storniert wurde oder gerade gesendet wird |
-| DELETE | `/:id` | JWT | je nach Zielgruppe | Storniert eine ausstehende Benachrichtigung oder entfernt eine gesendete, fehlgeschlagene oder stornierte aus der Liste. Gibt 409 zurück, während sie gesendet wird |
-| DELETE | `/` | JWT | `groupMembers.edit` oder `content.edit` | Entfernt alle gesendeten, fehlgeschlagenen und stornierten Benachrichtigungen für die Zielgruppen, an die der Benutzer senden darf. Gibt `{ deleted }` zurück |
+| GET | `/` | JWT | `groupMembers.edit` or `content.edit` | Listet geplante und kürzlich versendete Benachrichtigungen der Gemeinde auf |
+| POST | `/` | JWT | per audience | Erstellt eine geplante Benachrichtigung oder aktualisiert eine, wenn `id` gesetzt ist. Body: `{ id?, audience, groupId?, title, message, link?, imageUrl?, sendAt }`. Die Aktualisierung einer nicht mehr ausstehenden gibt 409 zurück |
+| POST | `/:id/sendNow` | JWT | per audience | Sendet eine ausstehende Benachrichtigung sofort. Gibt 409 zurück, wenn sie bereits gesendet, storniert wurde oder gerade gesendet wird |
+| DELETE | `/:id` | JWT | per audience | Storniert eine ausstehende Benachrichtigung oder entfernt eine gesendete, fehlgeschlagene oder stornierte aus der Liste. Gibt 409 zurück, während sie gesendet wird |
+| DELETE | `/` | JWT | `groupMembers.edit` or `content.edit` | Entfernt alle gesendeten, fehlgeschlagenen und stornierten Benachrichtigungen für die Zielgruppen, an die der Benutzer senden darf. Gibt `{ deleted }` zurück |
+
+## Erinnerungen
+
+Basispfad: `/messaging/reminders`
+
+Erinnerungsdefinitionen legen fest, wann die Erinnerungs-Engine die Personen benachrichtigt, die einer Entität zugeordnet sind. `entityType` ist `event`, `plan` oder `task`; jeder andere Wert ergibt `400`. Eine Definition gehört entweder zu einer Entität (`/:entityType/:entityId`) oder zu einem Bereich, dessen Entitäten sie alle erben (`/scope/:entityType/:scopeId`, verwendet für Dienst-Erinnerungen je Planungstyp). Beim Speichern einer Definition werden ihre ausstehenden Versände, die noch in der Zukunft liegen, storniert und neue sofort geplant. Siehe [Architektur der Benachrichtigungen und Erinnerungen](../../architecture/notifications.md) für die Engine, die Zustellkanäle und die Einstellungsregeln.
+
+Body der Definition: `{ offsets, sendLocalTime, timeZone, message, channels, recipientMode, enabled }`. `offsets` sind Minuten vorher (ein Array oder eine kommagetrennte Zeichenkette wie `1440,60`; Standard `1440`), und jede Sendezeit ist das Datum des Vorkommens um `sendLocalTime` (`HH:MM` oder `HH:MM:SS`, Standard 9:00) minus den Versatz. `timeZone` ist eine IANA-Zeitzone und fällt auf die der Gemeinde zurück. `channels` ist ein Array oder eine kommagetrennte Liste aus `push`, `email`, `in_app` und `sms`. `enabled` ist standardmäßig `true`.
+
+| Methode | Pfad | Auth | Berechtigung | Beschreibung |
+|--------|------|------|------------|-------------|
+| GET | `/:entityType/:entityId` | JWT | `content.edit` | Listet die für eine Entität gespeicherten Erinnerungsdefinitionen auf |
+| GET | `/scope/:entityType/:scopeId` | JWT | `content.edit` | Listet die für einen Bereich gespeicherten Definitionen auf |
+| GET | `/event/:eventId/preview?recipientMode=&offsets=&sendLocalTime=&timeZone=` | JWT | `content.edit` | Zeigt eine Vorschau einer Veranstaltungserinnerung vor dem Speichern: `{ recipientMode, recipientCount, scope, unlinkedAttendeeCount, nextFires }`. `scope` ist `registrants` oder `group`, `unlinkedAttendeeCount` zählt angemeldete Teilnehmende ohne Personendatensatz (nur im Bereich Anmeldungen), und `nextFires` listet bis zu fünf Sendezeitpunkte (ISO) für Vorkommen in den nächsten 14 Tagen. Standardwerte: `recipientMode=auto`, `offsets=1440`, `sendLocalTime=09:00:00`, die Zeitzone der Gemeinde. Eine unbekannte Veranstaltung gibt null Zählungen mit `scope: "none"` zurück |
+| GET | `/log` | JWT | `messaging.admin` or `content.edit` | Die 50 neuesten Erinnerungsvorkommen der Gemeinde (ausstehend, gesendet, storniert oder fehlgeschlagen), neueste Sendezeit zuerst |
+| GET | `/mute?entityType=` | JWT | — | Die eigenen Stummschaltungen des aktuellen Benutzers je Entität, optional auf einen `entityType` eingeengt (zum Beispiel `group`). `[]`, wenn der Benutzer keiner Person zugeordnet ist |
+| POST | `/:entityType/:entityId` | JWT | `content.edit` | Erstellt oder aktualisiert die Erinnerungsdefinition der Entität (eine vorhandene Definition wird überschrieben). Das Hinzufügen des Kanals `sms` zu einer Definition, die noch keine Textnachrichten sendet, erfordert außerdem `texting.send`, sonst `401`. Gibt die gespeicherte Definition zurück |
+| POST | `/scope/:entityType/:scopeId` | JWT | `content.edit` | Erstellt oder aktualisiert eine Definition auf Bereichsebene. Ein Bereich enthält eine Erinnerung und daneben höchstens eine Warnung zu Leiterlücken (`recipientMode: "leaderGaps"`); der `recipientMode` im Body entscheidet, welche der beiden gespeichert wird. Dieselbe `texting.send`-Regel gilt für das Hinzufügen von `sms` |
+| POST | `/:entityType/:entityId/sendNow` | JWT | `content.edit` | Sendet die gespeicherte Erinnerung der Entität sofort an ihre Empfänger über die Kanäle der Definition. Die Definition muss gespeichert und aktiviert sein (sonst `400`), und wenn ihre Kanäle `sms` enthalten, braucht der Aufrufer außerdem `texting.send` (`401`). Die geplanten Versände bleiben bestehen und werden trotzdem gesendet. Auf diese Weise gesendete E-Mails zählen auf das E-Mail-Versandlimit der Gemeinde. Gibt `{ sent, textsSent, textsSkipped }` zurück: `sent` ist die Zahl der benachrichtigten Empfänger, und `textsSkipped` zählt Empfänger, die keine Nachricht erhielten, etwa weil sie Texterinnerungen nicht aktiviert haben, sich abgemeldet haben, kein Mobiltelefon haben oder die Gemeinde keinen SMS-Anbieter hat. Definitionen auf Bereichsebene können so nicht gesendet werden |
+| POST | `/mute` | JWT | — | Legt die Benachrichtigungsstufe des aktuellen Benutzers für eine Entität fest. Body: `{ entityType, entityId, level? }`, wobei `level` `all` (Standard), `mentions` oder `muted` ist. Erneutes Speichern für dieselbe Entität aktualisiert die Stufe. `400`, wenn `entityType` oder `entityId` fehlt |
+| DELETE | `/:defId` | JWT | `content.edit` | Löscht eine Definition und storniert ihre ausstehenden Vorkommen. `404`, wenn sie nicht gefunden wird |
 
 ## Benachrichtigungseinstellungen {#notification-preferences}
 
@@ -203,6 +227,8 @@ Basispfad: `/messaging/notificationpreferences`
 | GET | `/categories` | JWT | — | Listet Benachrichtigungskategorien mit ihren Standard- und erlaubten Kanälen auf |
 | GET | `/my` | JWT | — | Lädt die Benachrichtigungseinstellungen des aktuellen Benutzers (legt Standardwerte automatisch an, falls keine existieren) |
 | POST | `/` | JWT | — | Speichert die Einstellungen des aktuellen Benutzers. Body: beliebige der Felder `allowPush`, `allowSms`, `emailFrequency`, `masterMute`, `quietHoursStart`, `quietHoursEnd`, `timeZone`, `maxPushPerDay` sowie optional `overrides: [{ categoryKey, channel, optedIn }]` (channel kann `push`, `email`, `in_app` oder `sms` sein; gesperrte Kategorien werden ignoriert). `allowSms` ist die Zustimmung des Mitglieds zu Texterinnerungen. Ein veralteter Body als Zeilenliste wird weiterhin akzeptiert |
+| GET | `/person/:personId/sms` | JWT | `texting.send` | Liest die Texterinnerungs-Zustimmung einer Person: `{ allowSms }` (`false`, wenn die Person keine gespeicherten Einstellungen hat) |
+| POST | `/person/:personId/sms` | JWT | `texting.send` | Setzt die Texterinnerungs-Zustimmung einer Person in deren Namen. Body: `{ allowSms }`. Nur `allowSms` ändert sich; eine Einstellungszeile wird angelegt, falls die Person keine hat. Gibt `{ allowSms }` zurück |
 
 ## Verbindungen {#connections}
 
@@ -212,11 +238,10 @@ Verwaltet WebSocket-/Echtzeitverbindungen für Chat, Gruppenunterhaltungen, priv
 
 | Methode | Pfad | Auth | Berechtigung | Beschreibung |
 |--------|------|------|------------|-------------|
-| GET | `/:churchId/:conversationId` | Öffentlich | — | Lädt alle Verbindungen einer Unterhaltung |
-| POST | `/` | Öffentlich | — | Registriert Verbindungen (Stapel). Löst eine Anwesenheitsmeldung für die Unterhaltung aus. Body-Einträge: `{ churchId, conversationId, socketId, displayName?, personId? }` |
-| POST | `/setName` | Öffentlich | — | Aktualisiert den Anzeigenamen einer Verbindung anhand der Socket-ID. Body: `{ socketId, name }` |
-| DELETE | `/:churchId/:conversationId/:socketId` | Öffentlich | — | Entfernt eine Verbindung aus einer Unterhaltung. Löst eine Anwesenheitsmeldung aus |
-| POST | `/tmpSendAlert` | Öffentlich | — | Sendet eine Benachrichtigung an die Verbindungen einer Person. Body: `{ churchId, personId }` |
+| GET | `/:churchId/:conversationId` | Public | — | Lädt alle Verbindungen einer Unterhaltung |
+| POST | `/` | Public | — | Registriert Verbindungen (Stapel). Löst eine Anwesenheitsmeldung für die Unterhaltung aus. Body-Einträge: `{ churchId, conversationId, socketId, displayName?, personId? }` |
+| POST | `/setName` | Public | — | Aktualisiert den Anzeigenamen einer Verbindung anhand der Socket-ID. Body: `{ socketId, name }` |
+| DELETE | `/:churchId/:conversationId/:socketId` | Public | — | Entfernt eine Verbindung aus einer Unterhaltung. Löst eine Anwesenheitsmeldung aus |
 
 ## Geräte {#devices}
 
@@ -227,10 +252,10 @@ Verwaltet die Geräteregistrierung für Push-Benachrichtigungen und die Kopplung
 | Methode | Pfad | Auth | Berechtigung | Beschreibung |
 |--------|------|------|------------|-------------|
 | POST | `/enroll` | JWT | — | Registriert oder aktualisiert ein Gerät (Push-Registrierung auf dem Mobilgerät). Gleicht anhand des FCM-Tokens oder der Geräte-ID ab |
-| POST | `/enrollAnon` | Öffentlich | — | Registriert ein anonymes Gerät und erzeugt einen 4-stelligen Kopplungscode |
-| POST | `/` | Öffentlich | — | Speichert Geräte (Stapel) |
+| POST | `/enrollAnon` | Public | — | Registriert ein anonymes Gerät und erzeugt einen 4-stelligen Kopplungscode |
+| POST | `/` | Public | — | Speichert Geräte (Stapel) |
 | GET | `/pair/:pairingCode` | JWT | — | Koppelt ein Gerät mit seinem Kopplungscode. Optional `?contentType=&contentId=`, um Inhalte zuzuweisen |
-| GET | `/status/:deviceId` | Öffentlich | — | Prüft den Kopplungsstatus eines Geräts |
+| GET | `/status/:deviceId` | Public | — | Prüft den Kopplungsstatus eines Geräts |
 | GET | `/:churchId` | JWT | — | Lädt alle Geräte einer Gemeinde |
 | GET | `/:churchId/person/:personId` | JWT | — | Lädt alle Geräte einer Person |
 | GET | `/:churchId/:id` | JWT | — | Lädt ein Gerät nach ID |
@@ -274,6 +299,19 @@ Verwaltet Inhaltszuweisungen für gekoppelte Geräte (z. B. welche Lektion auf e
 | POST | `/` | JWT | — | Speichert Inhaltszuweisungen von Geräten (Stapel) |
 | DELETE | `/:id` | JWT | — | Löscht eine Inhaltszuweisung eines Geräts |
 
+## Web Push
+
+Basispfad: `/messaging/webpush`
+
+Browser-Push-Abonnements (W3C Web Push mit VAPID-Schlüsseln). Ein Abonnement wird als Gerätedatensatz neben den mobilen Push-Registrierungen gespeichert. Siehe [Web-Push-Benachrichtigungen](../../web-push.md) für die Schlüssel, den Client-Helfer und die Behandlung durch den Service Worker.
+
+| Methode | Pfad | Auth | Berechtigung | Beschreibung |
+|--------|------|------|------------|-------------|
+| GET | `/publicKey` | Public | — | `{ publicKey, enabled }`: der öffentliche VAPID-Schlüssel des Servers (`""`, wenn keiner gesetzt ist) und ob Web Push eingerichtet ist, das heißt, beide VAPID-Schlüssel sind vorhanden |
+| POST | `/subscribe` | JWT | — | Speichert das Browser-Abonnement des aktuellen Benutzers. Body: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`; `endpoint` muss eine `https`-URL sein, und `appName` ist standardmäßig `B1AppPwa`. Aktualisiert das Gerät der Gemeinde, das dieses Abonnement oder diesen Endpunkt bereits hält (sonst wird eines angelegt), verknüpft es mit dem Aufrufer und entfernt die übrigen Gerätezeilen der Gemeinde für denselben Endpunkt. Gibt `{ success: true, id }` zurück; ein ungültiger Body ergibt `200` mit `{ success: false, error: "invalid subscription" }` |
+| POST | `/unsubscribe` | Public | — | Löscht jede Gerätezeile mit einem Abonnement-Endpunkt, in jeder Gemeinde. Body: `{ endpoint }`, eine `https`-URL mit mindestens 40 Zeichen (sonst `{ success: false }`). Keine Anmeldung nötig; die Kenntnis der Endpunkt-URL ist die einzige Prüfung. Gibt `{ success: true }` zurück |
+| DELETE | `/subscription/:id` | JWT | Own device or `content.edit` | Löscht ein Abonnement anhand seiner Geräte-ID. Gibt `{ success: true }` zurück. `401`, wenn das Gerät nicht dem Aufrufer gehört oder nicht existiert |
+
 ## Texting {#texting}
 
 Basispfad: `/messaging/texting`
@@ -282,17 +320,19 @@ Verwaltet SMS-Texting-Anbieter, den Versand von Gruppennachrichten per SMS und d
 
 | Methode | Pfad | Auth | Berechtigung | Beschreibung |
 |--------|------|------|------------|-------------|
-| GET | `/providers` | JWT | — | Lädt die Texting-Anbieter der Gemeinde (Zugangsdaten sind maskiert) |
+| GET | `/providers` | JWT | `texting.send` or `settings.edit` | Lädt die Texting-Anbieter der Gemeinde (Zugangsdaten sind maskiert) |
 | GET | `/status` | JWT | — | `{ enabled }` -- ob die Gemeinde einen aktivierten Texting-Anbieter hat. Jeder angemeldete Benutzer der Gemeinde; dient dazu, **Text**-Optionen nur anzuzeigen, wenn SMS versendet werden können |
-| GET | `/inboundUrl` | JWT | `texting.send` oder `settings.edit` | `{ url }` -- die eingehende Webhook-URL (STOP) der Gemeinde, die beim Anbieter eingetragen wird |
-| POST | `/inbound/:churchId/:token` | Öffentlich | — | Webhook für eingehende Nachrichten des Anbieters. `token` ist ein HMAC der Gemeinde-ID. Eine Antwort, die genau einem Stopp-Wort entspricht (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`), markiert jede passende Person als `optedOut` und schaltet deren `allowSms` aus. Gibt `{ optedOut: <count> }` zurück; andere Antworten geben `{ optedOut: 0 }` zurück |
-| GET | `/preview/:groupId` | JWT | — | Zeigt Empfänger einer Gruppen-SMS in der Vorschau (Anzahl berechtigter, abgemeldeter und Personen ohne Telefonnummer) |
-| GET | `/sent` | JWT | — | Lädt alle versendeten SMS-Datensätze der Gemeinde |
-| GET | `/sent/:id/details` | JWT | — | Lädt eine versendete SMS mit Zustellprotokollen je Empfänger |
-| POST | `/providers` | JWT | — | Speichert Texting-Anbieter (Stapel). Verschlüsselt API-Zugangsdaten |
-| POST | `/send` | JWT | — | Sendet eine SMS an alle berechtigten Mitglieder einer Gruppe. Body: `{ groupId, message }`. Platzhalterfelder (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) werden pro Empfänger aufgelöst |
-| POST | `/sendPerson` | JWT | — | Sendet eine SMS an eine einzelne Person. Body: `{ personId, phoneNumber, message }`. Platzhalterfelder werden aufgelöst, und der aufgelöste Text wird protokolliert |
-| DELETE | `/providers/:id` | JWT | — | Löscht einen Texting-Anbieter |
+| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url }` -- die eingehende Webhook-URL (STOP) der Gemeinde, die beim Anbieter eingetragen wird |
+| POST | `/inbound/:churchId/:token` | Public | — | Webhook für eingehende Nachrichten des Anbieters. `token` ist ein HMAC der Gemeinde-ID (`401`, wenn er nicht übereinstimmt). Eine Antwort, die genau einem Stopp-Wort entspricht (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`), markiert jede Person mit dieser Mobilnummer als `smsOptedOut` und schaltet ihr `allowSms` aus; gibt `{ optedOut: <count> }` zurück. Eine Antwort `START` oder `UNSTOP` hebt `smsOptedOut` für diese Personen auf und gibt `{ optedIn: <count> }` zurück; `allowSms` wird dabei nicht wieder eingeschaltet. Jede andere Antwort gibt `{ optedOut: 0 }` zurück |
+| GET | `/credits` | JWT | — | Status des Textnachrichten-Guthabens der Gemeinde. Ohne aktivierten Texting-Anbieter: `{ configured: false, supported: false }`. Ein anderer Anbieter als MinistryStuff: `{ configured: true, supported: false }`. MinistryStuff: `{ configured: true, supported: true }` plus die Guthabenfelder, die dieser Dienst meldet, oder `hasCredits: false, error: "unavailable"`, wenn der Stand nicht abgerufen werden kann. Nur lesend; es werden keine Guthaben verbraucht |
+| GET | `/preview/:groupId` | JWT | `texting.send` | Zeigt Empfänger für eine Gruppen-SMS in der Vorschau (Anzahl berechtigter, abgemeldeter und Personen ohne Telefonnummer) |
+| POST | `/preview` | JWT | `texting.send` | Zeigt Empfänger für eine Nachricht an bestimmte Personen in der Vorschau. Body: `{ personIds }`. Liefert nur Zählungen: `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. Personen mit derselben Mobilnummer zählen einmal zu `eligibleCount`. Es wird nichts gesendet |
+| GET | `/sent` | JWT | `texting.send` | Lädt alle versendeten SMS-Datensätze der Gemeinde |
+| GET | `/sent/:id/details` | JWT | `texting.send` | Lädt eine versendete SMS mit Zustellprotokollen je Empfänger |
+| POST | `/providers` | JWT | `texting.send` | Speichert Texting-Anbieter (Stapel). Verschlüsselt API-Zugangsdaten |
+| POST | `/send` | JWT | `texting.send` | Sendet eine SMS an die berechtigten Mitglieder einer Gruppe oder an bestimmte Personen. Body: `{ groupId, message }` oder `{ personIds, message }` (`groupId` wird verwendet, wenn beides gesendet wird). Platzhalterfelder (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) werden pro Empfänger aufgelöst. `400`, wenn der Body unvollständig ist, die Gemeinde keinen aktivierten Texting-Anbieter hat, keine berechtigten Empfänger vorhanden sind oder jeder Versand wegen fehlender Guthaben scheitert (`{ error: "insufficient_credits" }`) |
+| POST | `/sendPerson` | JWT | `texting.send` | Sendet eine SMS an eine einzelne Person. Body: `{ personId, message, personName? }`. Die Nachricht geht an die Mobilnummer im Datensatz der Person; eine `phoneNumber` im Body wird ignoriert. Platzhalterfelder werden aufgelöst, und der aufgelöste Text wird protokolliert. Gibt `{ recipientCount, successCount, failCount }` zurück, dazu `error` (weiterhin `200`), wenn der Anbieter den Versand nicht ausführt. `404`, wenn die Person nicht gefunden wird; `400`, wenn `personId` oder `message` fehlt, die Person keine Mobilnummer hat oder sich von Textnachrichten abgemeldet hat, die Gemeinde keinen aktivierten Texting-Anbieter hat oder kein Guthaben mehr vorhanden ist (`{ error: "insufficient_credits" }`) |
+| DELETE | `/providers/:id` | JWT | `texting.send` | Löscht einen Texting-Anbieter |
 
 ### Beispiel: Gruppen-SMS senden {#example-send-group-text}
 
@@ -327,12 +367,14 @@ Verwaltet wiederverwendbare E-Mail-Vorlagen und das Versenden vorlagenbasierter 
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | — | Lädt alle E-Mail-Vorlagen der Gemeinde |
 | GET | `/:id` | JWT | — | Lädt eine E-Mail-Vorlage nach ID |
-| GET | `/sendStatus` | JWT | `groupMembers.edit` oder `tasks.admin` | Der E-Mail-Status der Gruppen der Gemeinde: `{ approved, paused, remaining, requested }`. Der Dialog E-Mail senden im B1Admin und die Workflow-Aktion **E-Mail senden** nutzen ihn, um zu warnen, wenn keine E-Mails versendet werden |
+| GET | `/mergeFields` | JWT | — | Listet die Platzhalterfelder auf, die eine Vorlage verwenden kann: `[{ key, label }]`, zum Beispiel `{ key: "{{firstName}}", label: "Vorname" }` |
+| GET | `/sendStatus` | JWT | `groupMembers.edit` or `tasks.admin` | Der E-Mail-Status der Gruppen der Gemeinde: `{ approved, paused, remaining, requested }`. Der Dialog E-Mail senden im B1Admin und die Workflow-Aktion **E-Mail senden** nutzen ihn, um zu warnen, wenn keine E-Mails versendet werden |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Bittet den Support, die Gemeinde für Gruppen-E-Mails freizuschalten (höchstens einmal pro Gemeinde und Woche) |
-| GET | `/preview/:groupId` | JWT | — | Zeigt die E-Mail-Zustellung für eine Gruppe in der Vorschau (Anzahl berechtigter Empfänger, Mitglieder ohne E-Mail) |
-| POST | `/` | JWT | — | Erstellt oder aktualisiert E-Mail-Vorlagen (Stapel) |
-| POST | `/send` | JWT | — | Sendet eine vorlagenbasierte E-Mail an alle Mitglieder einer Gruppe. Body: `{ groupId, subject, htmlContent }` |
-| DELETE | `/:id` | JWT | — | Löscht eine E-Mail-Vorlage |
+| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | Zeigt die E-Mail-Zustellung für eine Gruppe in der Vorschau (Anzahl berechtigter Empfänger, Mitglieder ohne E-Mail) |
+| POST | `/preview` | JWT | `groupMembers.edit` | Zeigt die E-Mail-Zustellung an bestimmte Personen in der Vorschau. Body: `{ personIds }`. Liefert `{ totalMembers, eligibleCount, noEmailCount }`. Es wird nichts gesendet |
+| POST | `/` | JWT | `groupMembers.edit` | Erstellt oder aktualisiert E-Mail-Vorlagen (Stapel) |
+| POST | `/send` | JWT | `groupMembers.edit` | Sendet eine vorlagenbasierte E-Mail an die Mitglieder einer Gruppe oder an bestimmte Personen. Body: `{ subject, htmlContent, groupId }` oder `{ subject, htmlContent, personIds }` (`groupId` wird verwendet, wenn beides gesendet wird), dazu optional `sendCopy`, um dem Absender eine Kopie zu senden; die Antwort enthält dann `copySent` (true oder false), sobald mindestens eine E-Mail versendet wurde. `400`, wenn `subject` oder `htmlContent` fehlt, weder `groupId` noch `personIds` gesendet wird oder kein Empfänger eine E-Mail-Adresse hat. `403` mit `code: "emailNotApproved"`, wenn die Gemeinde für Gruppen-E-Mails nicht freigeschaltet ist. `429` mit `code: "emailPaused"`, wenn Gruppen-E-Mails für die Gemeinde pausiert sind, und `429`, wenn der Versand das aktuelle Sendelimit der Gemeinde überschreiten würde |
+| DELETE | `/:churchId/:id` | JWT | `groupMembers.edit` | Löscht eine E-Mail-Vorlage. Das Segment `churchId` ist im Pfad erforderlich, wird aber nicht verwendet: Die Vorlage wird aus der eigenen Gemeinde des Aufrufers gelöscht |
 
 ### Beispiel: E-Mail an eine Gruppe senden {#example-send-email-to-group}
 
@@ -378,15 +420,18 @@ Verfolgt den Zustellstatus gesendeter Nachrichten (SMS, Push-Benachrichtigungen,
 
 | Methode | Pfad | Auth | Berechtigung | Beschreibung |
 |--------|------|------|------------|-------------|
-| GET | `/content/:contentType/:contentId` | JWT | — | Lädt Zustellprotokolle nach Inhaltstyp und ID |
-| GET | `/person/:personId` | JWT | — | Lädt Zustellprotokolle einer Person. Optional `?startDate=&endDate=` als Filter |
-| GET | `/recent` | JWT | — | Lädt die neuesten Zustellprotokolle der Gemeinde. Optional `?limit=` (Standard 100) |
-| GET | `/:id` | JWT | — | Lädt ein Zustellprotokoll nach ID |
+| GET | `/content/:contentType/:contentId` | JWT | `messaging.admin` | Lädt Zustellprotokolle nach Inhaltstyp und ID |
+| GET | `/person/:personId` | JWT | Own record or `messaging.admin` | Lädt Zustellprotokolle einer Person. Optional `?startDate=&endDate=` als Filter |
+| GET | `/person/:personId/emailStatus` | JWT | Own record, `people.view`, `people.edit`, or `messaging.admin` | Ob das letzte E-Mail-Ereignis der Person eine Zurückweisung war: `{ bounced: false }` oder `{ bounced: true, address, date }`. Zeigt die Warnung bei einer Zurückweisung im Profil, ohne das vollständige Zustellprotokoll offenzulegen |
+| GET | `/person/:personId/failures` | JWT | `people.edit` | Die 25 neuesten fehlgeschlagenen Zustellungen der Person, neueste zuerst: `[{ attemptTime, deliveryMethod, deliveryAddress, errorMessage }]`. Der Nachrichteninhalt wird nie zurückgegeben |
+| GET | `/recent` | JWT | `messaging.admin` | Lädt die neuesten Zustellprotokolle der Gemeinde. Optional `?limit=` (Standard 100, höchstens 500) |
+| GET | `/:id` | JWT | Own record or `messaging.admin` | Lädt ein Zustellprotokoll nach ID |
 
 ## Verwandte Seiten {#related-pages}
 
 - [Echtzeit-Architektur](../../realtime.md) -- WebSocket-Protokoll, Raumabonnements und das einheitliche Zustellsystem
 - [Web-Push-Benachrichtigungen](../../web-push.md) -- Browser-Push-Registrierung und Zustellung
+- [Architektur der Benachrichtigungen und Erinnerungen](../../architecture/notifications.md) -- Der Zustellweg, die Erinnerungs-Engine und die Einstellungen für Benachrichtigungen
 - [Membership-Endpunkte](./membership.md) -- Personen, Gruppen, Rollen und Kernidentität
 - [Anwesenheits-Endpunkte](./attendance.md) -- Erfassung von Gottesdiensten und Besuchen
 - [Authentifizierung & Berechtigungen](./authentication.md) -- Anmeldeablauf, JWT, OAuth, Berechtigungsmodell

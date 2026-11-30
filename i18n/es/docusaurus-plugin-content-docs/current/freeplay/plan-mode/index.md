@@ -29,8 +29,9 @@ El Modo plan es especialmente útil cuando tu plan de servicio incluye una mezcl
 3. Una vez vinculado, FreePlay carga el plan actual y descarga todos los medios asociados
 4. Pulsa **Iniciar plan** para comenzar la reproducción
 
-El televisor permanece vinculado al tipo de plan. Cada semana recoge automáticamente el plan más reciente y su contenido.
+El televisor permanece vinculado al tipo de plan. Cada semana recoge automáticamente el plan más reciente y su contenido. Un elemento **Plan de hoy** en la parte superior de la barra lateral te lleva en cualquier momento a la pantalla de descarga del plan. Consulta [Reproducir el plan de hoy](./playing-todays-plan.md).
 
 ## En esta sección
 
 - **[Vincular tu dispositivo](./device-pairing.md)** - Cómo generar e introducir el código de vinculación
+- **[Reproducir el plan de hoy](./playing-todays-plan.md)** - La pantalla Plan de hoy, Iniciar plan, la actualización por hora y cómo desactivar el Modo plan

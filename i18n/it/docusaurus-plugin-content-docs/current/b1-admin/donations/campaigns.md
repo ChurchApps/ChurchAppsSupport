@@ -32,8 +32,8 @@ In B1 Admin, apri il [menu Jump](../introduction.md#getting-around-with-the-jump
    - **Importo obiettivo** *(facoltativo)* — l'importo da raggiungere per la campagna. Senza un obiettivo, la campagna non mostra alcuna barra di avanzamento.
    - **Data di inizio** *(obbligatoria, parte da oggi)* e **Data di fine** *(facoltativa)* — il periodo della raccolta. Senza data di fine, la campagna compare come **In corso**.
    - **Descrizione** — una breve descrizione della campagna.
-   - **Mostra l'avanzamento sulla pagina delle donazioni** — mostra ai donatori l'avanzamento della campagna nella tua pagina delle donazioni.
-   - **Consenti ai donatori di impegnarsi** — permetti ai donatori di fare i propri impegni verso la campagna.
+   - **Mostra l'avanzamento sulla pagina delle donazioni** — mostra la campagna sulla tua pagina delle donazioni di B1.church, con quanto è stato donato (e l'obiettivo, se previsto) e quanto è stato impegnato.
+   - **Consenti ai donatori di impegnarsi** — aggiunge un pulsante **Fai un impegno** a quella campagna sulla pagina delle donazioni, per i membri che hanno effettuato l'accesso. Il membro inserisce un **Importo dell'impegno** e può tornare in seguito per **Aggiorna impegno**; il suo impegno compare poi qui come quelli che hai inserito tu, e la pagina delle donazioni gli mostra "Hai impegnato ... · ... donati" con il suo stato.
 3. Fai clic su **Salva**. Se mancano il nome, il fondo o la data di inizio, il modulo indica quale campo compilare.
 
 ## Monitorare i progressi {#tracking-progress}
@@ -42,10 +42,18 @@ Ogni riga della campagna mostra:
 
 - **Obiettivo** — l'importo da raggiungere
 - **Impegnato** — il totale che i membri si sono impegnati a donare
-- **Donato** — il totale effettivamente donato al fondo di questa campagna durante il periodo della campagna
-- **Avanzamento** — una barra e una percentuale che indicano quanto ti sei avvicinato all'obiettivo
+- **Donato** — il totale effettivamente donato al fondo di questa campagna durante il periodo della campagna: le offerte completate (non rimborsate, non riuscite o in sospeso) con data compresa tra la **Data di inizio** e la **Data di fine** inclusa, oppure dalla data di inizio in poi per una campagna in corso. Le offerte al fondo ricevute prima dell'inizio della campagna non vengono conteggiate, quindi puoi avviare una nuova campagna su un fondo già esistente
+- **Avanzamento** — una barra e una percentuale (fino al massimo del 100%) che indicano quanto ti sei avvicinato all'obiettivo
 
-Fai clic sul nome di una campagna per aprire la vista di dettaglio. Mostra la percentuale dell'obiettivo raggiunta ed elenca i singoli impegni, con l'importo impegnato e donato da ciascun donatore e uno stato (**Non iniziato**, **In corso**, **Adempiuto**, **Oltre l'impegno** oppure **Senza impegno** per i donatori che hanno donato senza impegnarsi). I donatori sono elencati per cognome, poi per nome; fai clic su un'intestazione di colonna per ordinare invece per quella colonna. Fai clic su **Esporta** in cima alla vista di dettaglio per scaricare l'elenco degli impegni come CSV.
+Fai clic sul nome di una campagna per aprire la vista di dettaglio. Mostra la percentuale dell'obiettivo raggiunta ed elenca i singoli impegni, con l'importo impegnato e donato da ciascun donatore e uno stato:
+
+- **Non iniziato** — impegnato, nulla ancora donato
+- **In corso** — donato qualcosa, ma meno dell'impegno
+- **Adempiuto** — donato esattamente l'importo impegnato
+- **Oltre l'impegno** — donato più dell'impegno
+- **Senza impegno** — ha donato al fondo durante la campagna senza fare un impegno (un'offerta anonima compare come **Anonimo**)
+
+Se una persona ha più impegni verso la stessa campagna, compare una sola volta con gli impegni sommati. I donatori sono elencati per cognome, poi per nome; fai clic su un'intestazione di colonna per ordinare invece per quella colonna. Fai clic su **Esporta** in cima alla vista di dettaglio per scaricare l'elenco degli impegni come CSV con le colonne donatore, impegnato, donato e stato.
 
 ## Aggiungere impegni {#adding-pledges}
 
@@ -63,6 +71,10 @@ Gli impegni compaiono nel dettaglio della campagna e contribuiscono al totale **
 Gli impegni sono separati dalle donazioni effettive. Un impegno registra una promessa; una donazione registra l'offerta effettiva. Entrambi vengono mostrati nella campagna, così puoi vedere quanto bene vengono rispettati gli impegni.
 :::
 
+## Impegni sulle ricevute di donazione
+
+L'attività di un donatore legata alle campagne viene stampata sulla sua [ricevuta di donazione](giving-statements.md#whats-on-a-statement). Quando un donatore ha un impegno, oppure ha donato al fondo di una campagna durante la campagna, la ricevuta include una tabella **Avanzamento impegni** che elenca ogni **Campagna** con l'importo **Impegnato**, l'importo **Donato** e lo **Stato** indicato nell'elenco sopra. Questa tabella compare in **Stampa tutte**, sulla singola ricevuta dalla scheda di una persona e sulle ricevute che i membri stampano da soli. I donatori senza attività legata alle campagne non vedono alcuna tabella.
+
 ## Modificare o eliminare una campagna {#editing-or-deleting-a-campaign}
 
 Fai clic su **Modifica** su una riga della campagna (oppure su **Modifica campagna** in cima alla vista di dettaglio della campagna) per aggiornarne i dettagli. Nel modulo di modifica, fai clic su **Elimina** per rimuovere definitivamente la campagna e i suoi impegni; torni all'elenco delle campagne. Eliminare una campagna non elimina le donazioni registrate sul suo fondo.
@@ -72,3 +84,4 @@ Fai clic su **Modifica** su una riga della campagna (oppure su **Modifica campag
 - [Registrare le donazioni](./recording-donations.md) — registra le offerte effettive che rispettano gli impegni
 - [Fondi](./funds.md) — configura il fondo da associare a una campagna
 - [Report sulle donazioni](./donation-reports.md) — report sulle donazioni per fondo
+- [Ricevute di donazione](./giving-statements.md) — dove viene stampato l'avanzamento degli impegni per ciascun donatore

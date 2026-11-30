@@ -1,43 +1,48 @@
 ---
 title: "Presentación"
-description: "Muestra lecciones en un proyector con el Modo Presentador de Lessons.church, comparte guías por rol para voluntarios e imprime materiales antes de clase."
+description: "Muestra los videos y las diapositivas de una lección en un proyector con el Modo Presentador de Lessons.church, sigue el guion en la app B1, imprime guiones por color de rol y descarga materiales."
 ---
 
 # Presentación
 
 <div class="article-intro">
 
-Lessons.church proporciona herramientas para ayudar a tus voluntarios a enseñar cada lección con confianza. Ya sea que estés proyectando contenido en una pantalla, distribuyendo guías impresas o distribuyendo hojas de actividad, todo lo que necesitas está incorporado en la plataforma.
+Lessons.church proporciona herramientas para ayudar a tus voluntarios a enseñar cada lección con confianza. Ya sea que estés proyectando medios en una pantalla, siguiendo el guion en un teléfono, distribuyendo guías impresas o repartiendo hojas de actividad, todo lo que necesitas está incorporado en la plataforma.
 
 </div>
 
 ## Modo de Presentador
 
-Cuando es hora de enseñar, puedes lanzar **Modo de Presentador** directamente desde cualquier lección. Esto te da una vista de pantalla completa amigable para la proyección diseñada para pantallas de aula y proyectores. También se integra con el software de presentación FreeShow e [FreePlay](https://freeplay.church) para despliegues automatizados.
+Cuando llegue el momento de enseñar, haz clic en **Iniciar lección** en cualquier lección. El Modo de Presentador reproduce los videos y las diapositivas de la lección a pantalla completa, uno a la vez, en el orden de la lección. Te desplazas por ellos con las flechas del teclado o con las flechas en pantalla. Para un TV del aula sin manos, la app [FreePlay](https://freeplay.church) reproduce automáticamente la lección programada.
 
-## Guías de Voluntarios
+## Enseñar desde la app B1
 
-Cada lección incluye guías basadas en roles para que tus voluntarios sepan exactamente qué decir y hacer. Un anfitrión ve sus instrucciones, un líder de grupo pequeño ve las suyas, y así sucesivamente. Las guías pueden verse en un teléfono o tableta durante la clase, o imprimirse con anticipación.
+Los voluntarios abren la pestaña **Lecciones** de la app móvil B1 para ver la lección programada de su aula en el teléfono, con pestañas para cada sección, enlaces a la semana anterior y siguiente, y las personalizaciones que haya guardado tu iglesia.
+
+## Guías de voluntarios e impresión
+
+Dentro de cada sección, las acciones se mantienen en orden por rol para que un líder, un anfitrión o un líder de grupo pequeño encuentre sus propias líneas. La herramienta **Imprimir** ofrece un formato **Color Coded** que agrupa las acciones Say, Do, Note y Play con etiquetas, un formato **Script** sencillo, y el diseño estándar de **Lessons.church**.
 
 ## Materiales Descargables
 
-Las lecciones vienen con recursos descargables como hojas de actividad, páginas para colorear, guías de líder y PDFs complementarios. Estos materiales están disponibles en los niveles de programa, estudio y lección, para que puedas obtener todo lo que necesitas en un solo lugar.
+Las lecciones incluyen paquetes zip descargables con hojas de actividad, páginas para colorear, guías para líderes y archivos de video, listados bajo **Descargas** en la barra lateral de la lección.
 
 ## Poniéndolo Todo Junto
 
-Un típico flujo de trabajo de domingo por la mañana podría verse así:
+Un flujo de trabajo típico de un domingo por la mañana podría verse así:
 
-1. Descarga e imprime cualquier hoja de actividad o página para colorear al principio de la semana.
-2. Comparte los enlaces de guía de voluntarios con tu equipo para que puedan revisar sus roles.
-3. Abre la lección en **Modo de Presentador** en la computadora o TV del aula.
-4. Recorre las secciones de la lección mientras los voluntarios siguen con sus guías individuales.
+1. Descarga el paquete e imprime cualquier hoja de actividad o página para colorear con anticipación durante la semana.
+2. Comparte el enlace de la lección, o la página de próximas lecciones del aula, con tu equipo para que revise sus roles.
+3. Abre la lección en la computadora o TV del aula y haz clic en **Iniciar lección** cuando toque el primer video.
+4. Recorre la lección mientras los voluntarios siguen en la app B1 o en un guion impreso.
 
 :::tip
-Preparar materiales y compartir enlaces de guía unos días antes de la clase da a tus voluntarios tiempo para revisar y llegar confiados el domingo por la mañana.
+Preparar los materiales y compartir los enlaces unos días antes de la clase da tiempo a tus voluntarios para revisar y llegar con confianza el domingo por la mañana.
 :::
 
 ## Próximos Pasos
 
-- [Modo de Presentador](./presenter-mode.md) -- Muestra lecciones en una pantalla o proyector
-- [Guías de Voluntarios](./volunteer-guides.md) -- Instrucciones basadas en roles para tu equipo
-- [Descargas y Materiales](./downloads.md) -- Imprime y distribuye recursos de lecciones
+- [Modo de Presentador](./presenter-mode.md) -- Muestra los medios de la lección en una pantalla o proyector
+- [Enseñar desde la app B1](./b1-teacher-view.md) -- Sigue la lección en un teléfono
+- [Guías de Voluntarios](./volunteer-guides.md) -- Instrucciones por rol y formatos de impresión
+- [Descargas y Materiales](./downloads.md) -- Imprime y distribuye los recursos de la lección

@@ -45,7 +45,8 @@ Une fois un fournisseur ajouté, ses programmes, études et leçons sont disponi
 
 1. Lorsque vous [ajoutez une leçon à l'horaire d'une classe](../classrooms/scheduling-lessons.md), choisissez le fournisseur sous **Fournisseur**.
 2. Sélectionnez le **Programme**, l'**Étude**, la **Leçon** et le **Lieu** de la même manière que pour une leçon de Lessons.church.
-3. Dans l'horaire de la classe, cliquez sur **Voir la leçon** sous une leçon externe planifiée pour l'ouvrir. Elle utilise la même mise en page que les leçons intégrées : sections, rôles, actions, vidéos et documents téléchargeables.
+3. Dans l'horaire de la classe, cliquez sur **Voir la leçon** sous une leçon externe planifiée pour l'ouvrir. Elle utilise la même mise en page que les leçons intégrées -- **Commencer la leçon**, la barre latérale du lieu, les sections, rôles, actions, vidéos et téléchargements -- à une adresse commençant par `lessons.church/external/`. Depuis là, vous pouvez cliquer sur le fil d'Ariane pour parcourir les pages d'études et de programmes du fournisseur.
+4. Les bénévoles liés à la classe ouvrent la même leçon depuis l'application B1, et la page publique de la classe la liste comme toute autre leçon.
 
 :::note
 Les leçons des fournisseurs externes ne peuvent pas être [personnalisées](../customization/customizing-lessons.md). Seules les leçons de Lessons.church affichent le lien **Personnaliser**.

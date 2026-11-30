@@ -1,13 +1,13 @@
 ---
 title: "Mobile Message"
-description: "Подключите события B1 Admin к Mobile Message, австралийскому SMS API, через веб-хуки Zapier или Make, чтобы отправлять приветственные SMS, благодарности за пожертвования и напоминания."
+description: "Подключите события B1 Admin к Mobile Message, австралийскому SMS API, через Webhooks by Zapier, чтобы отправлять приветственные SMS, благодарности за пожертвования и напоминания вашим людям."
 ---
 
 # Mobile Message
 
 <div class="article-intro">
 
-[Mobile Message](https://mobilemessage.com.au) — австралийский SMS API, популярный среди церквей в Австралии: он предлагает местные номера и выгодные австралийские тарифы, тогда как Clearstream и Text In Church ориентированы на США. Приложения Mobile Message для Zapier пока нет, но у сервиса есть публичный REST API, поэтому связать события B1 с SMS Mobile Message можно за несколько минут через **Webhooks by Zapier** (или модуль HTTP в Make).
+[Mobile Message](https://mobilemessage.com.au) — австралийский SMS API, популярный среди церквей в Австралии: он предлагает местные номера и выгодные австралийские тарифы, тогда как Clearstream и Text In Church ориентированы на США. Приложения Mobile Message для Zapier пока нет, но у сервиса есть публичный REST API, поэтому связать события B1 с SMS Mobile Message можно за несколько минут через **Webhooks by Zapier**.
 
 </div>
 
@@ -15,7 +15,7 @@ description: "Подключите события B1 Admin к Mobile Message, а
 <h4>Прежде чем начать</h4>
 
 - Учётная запись [Mobile Message](https://mobilemessage.com.au) с зарегистрированным Sender ID и учётными данными API (имя пользователя и пароль API в разделе *Account → API Settings*)
-- Учётная запись [Zapier](https://zapier.com) (или [Make](https://www.make.com))
+- Учётная запись [Zapier](https://zapier.com)
 - Пользователь B1Admin с правом **Edit Settings**
 
 </div>
@@ -26,10 +26,10 @@ API Mobile Message устроен как «отправка SMS» — тригг
 
 | Направление | Триггер B1 | Результат |
 |---|---|---|
-| B1 → Mobile Message | `person.created` | Приветственное SMS новому человеку |
-| B1 → Mobile Message | `donation.created` | Благодарственное SMS жертвователю |
-| B1 → Mobile Message | `form.submission.created` | Вызов дежурной команды |
-| B1 → Mobile Message | `event.created` | Напоминание, разосланное списку |
+| B1 → Mobile Message | New Person (`person.created`) | Приветственное SMS новому человеку |
+| B1 → Mobile Message | New Donation (`donation.created`) | Благодарственное SMS жертвователю |
+| B1 → Mobile Message | New Form Submission (`form.submission.created`) | Вызов дежурной команды |
+| B1 → Mobile Message | New Event (`event.created`) | SMS списку, когда событие добавляется в календарь |
 
 ## Настройка {#setup}
 
@@ -42,8 +42,8 @@ API Mobile Message устроен как «отправка SMS» — тригг
 
 ### 2. Создайте Zap с Webhooks by Zapier {#2-build-the-zap-with-webhooks-by-zapier}
 
-1. **Триггер** — B1.church: выберите нужное событие (например, New Donation).
-2. **Действие** — B1.church: Find Person (по `data.personId`), чтобы получить номер телефона и имя.
+1. **Триггер** — B1.church: выберите нужный триггер (например, New Donation).
+2. **Действие** — B1.church: Find Person (по `personId` из триггера), чтобы получить номер телефона и имя. Этот шаг пропустите для New Event, так как событие не относится к одному человеку.
 3. **Действие** — Webhooks by Zapier: **POST**. Настройте, как показано ниже.
 
 Настройки шага POST:
@@ -83,10 +83,6 @@ API Mobile Message устроен как «отправка SMS» — тригг
 - **Действие** — Webhooks by Zapier: GET `/membership/groupmembers?groupId=…`, чтобы получить участников целевой группы (в приложении B1 для Zapier для этого нет действия списка; передайте API-ключ в заголовке `Authorization: Bearer cak_…`)
 - **Действие** — Formatter by Zapier → Utilities → Line-itemize: превратите ответ в массив `messages`
 - **Действие** — Webhooks by Zapier: POST всего массива в `/v1/messages`
-
-### Вариант с Make {#make-alternative}
-
-Если вы предпочитаете Make, добавьте модуль **HTTP — Make a request** после триггера B1 Watch Events и настройте его так же (POST, Basic Auth, тело JSON). Сторону B1 см. в [обзоре Make](../make.md) — учтите, что приложение B1.church для Make пока не выпущено.
 
 ## Ограничения и примечания {#limits--notes}
 

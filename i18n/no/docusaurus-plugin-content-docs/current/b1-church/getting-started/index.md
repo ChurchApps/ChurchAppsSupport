@@ -52,6 +52,9 @@ B1.church fungerer i alle mobilnettlesere. For en mer appaktig opplevelse kan du
 
 ## Neste steg {#next-steps}
 
-- [Logge inn](./logging-in.md) -- Lær hvordan du logger inn og administrerer økten din.
+- [Logge inn](./logging-in.md) -- Lær hvordan du logger inn (med passord eller en kode på e-post) og administrerer økten din.
 - [Navigere i B1App](./navigating.md) -- Finn frem i medlemsportalen.
 - [Installere som app (PWA)](./installing-pwa.md) -- Legg B1.church på startskjermen på telefonen.
+- [Me-siden](./me-page.md) -- Alt som kommer opp for deg, pluss [Mine oppgaver](./my-tasks.md), [Mine skjemaer](./my-forms.md) og [Mitt oppmøte](./my-attendance.md).
+- [Fylle ut skjemaer](./filling-out-forms.md) -- Svar på et skjema menigheten har delt med lenke, QR-kode eller i en gruppe.
+- [Rediger profilen din](./editing-your-profile.md) og [Varselinnstillinger](./notification-preferences.md) -- Hold opplysningene dine og varslene slik du vil ha dem.

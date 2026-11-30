@@ -26,6 +26,8 @@ FreePlay currently includes the following providers:
 
 The cards appear in this order on the **Content Providers** screen. See [Connecting to Providers](./connecting-providers.md) for each sign-in method.
 
+You can also add your own provider from a `.json` config file with the **Add Provider** card at the end of the list. See [Adding a Custom Provider](./connecting-providers.md#adding-a-custom-provider).
+
 :::note
 Google Drive and FreeShow are no longer shown in the FreePlay TV app. To use Google Drive content on your TVs, connect it in [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers), add the files to a playlist, and schedule that playlist.
 :::

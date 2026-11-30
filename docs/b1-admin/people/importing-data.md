@@ -71,7 +71,7 @@ Available B1 fields include:
 Dates can be in common formats such as `9/17/1994` and are converted automatically. For custom fields, Yes/No fields accept values like Yes, No, Y, N, True, False, 1, and 0, and multiple-choice fields accept either the choice text or its value.
 
 :::info
-Create your custom person fields in B1 Admin before you import. When the import finishes, the **Custom Fields** step lists any column names that don't match a B1 field and counts any values that don't fit the field's type. Those values are skipped, and the rest of the import still completes.
+Create your custom person fields in B1 Admin (in a [customization pack](../settings/customizations.md)) before you import. When the import finishes, the **Custom Fields** step lists any column names that don't match a B1 field and counts any values that don't fit the field's type. Those values are skipped, and the rest of the import still completes.
 :::
 
 Columns you do not want to import can be set to **(Skip)**. At least one name field (First Name or Last Name) must be mapped before you can continue.

@@ -7,7 +7,7 @@ description: "面向 Lessons.church 第三方课程提供方的格式规范：�
 
 <div class="article-intro">
 
-开放课程格式是一个标准化的JSON架构，允许第三方内容提供商为Lessons.church发布课程。任何托管此格式提要的组织都可以作为外部提供商添加，使其内容可与内置库一起浏览和播放。
+开放课程格式是一个标准化的JSON架构，允许第三方内容提供商为Lessons.church发布课程。任何托管此格式提要的组织都可以由教会添加为外部提供商，使其课程可与内置库一起排程和播放。
 
 </div>
 
@@ -47,6 +47,10 @@ description: "面向 Lessons.church 第三方课程提供方的格式规范：�
               "title": "The Baptism of Jesus",
               "image": "https://example.com/images/lesson1.jpg",
               "description": "An introduction to Jesus' ministry.",
+              "bottomLine": "God keeps His promises.",
+              "verse": "Genesis 9:13 — I have set my rainbow in the clouds…",
+              "parentQuestion": "What is one promise God has kept in our family?",
+              "parentNote": "Pray together thanking God for keeping His promises.",
               "venues": [
                 {
                   "id": "venue-1",
@@ -86,10 +90,16 @@ description: "面向 Lessons.church 第三方课程提供方的格式规范：�
 | `lessons[].slug` | string | URL友好名称 |
 | `lessons[].title` | string | 完整标题 |
 | `lessons[].image` | string | 课程图像URL（可选） |
-| `lessons[].description` | string | 课程摘要（可选） |
+| `lessons[].description` | string | 课程摘要（可选）。供教师浏览课程库时参考的目录文字——并非给家长带回家的内容。 |
+| `lessons[].bottomLine` | string | 一句话的家长带回家重点（可选） |
+| `lessons[].verse` | string | 记忆经文引用与简短文字（可选） |
+| `lessons[].parentQuestion` | string | 供家长在家中提出的一个问题（可选） |
+| `lessons[].parentNote` | string | 给家长的可选额外备注（Markdown）|
 | `venues[].id` | string | 唯一的场地标识符 |
 | `venues[].name` | string | 场地名称（例如"儿童"、"成人"、"青年"） |
 | `venues[].apiUrl` | string | 返回场地提要的URL（见下文） |
+
+四个家长带回家字段（`bottomLine`、`verse`、`parentQuestion`、`parentNote`）在提供商树与场地提要上均为可选。若省略，则视为空白。请勿将`description`复制到这些字段中。
 
 **场地**代表针对不同受众（年龄组、场景等）定制的相同课程的不同版本。
 
@@ -105,6 +115,10 @@ description: "面向 Lessons.church 第三方课程提供方的格式规范：�
   "lessonName": "The Baptism of Jesus",
   "lessonImage": "https://example.com/images/lesson1.jpg",
   "lessonDescription": "An introduction to Jesus' ministry.",
+  "bottomLine": "God keeps His promises.",
+  "verse": "Genesis 9:13 — I have set my rainbow in the clouds…",
+  "parentQuestion": "What is one promise God has kept in our family?",
+  "parentNote": "Pray together thanking God for keeping His promises.",
   "studyName": "The Beginning",
   "studySlug": "the-beginning",
   "programName": "Gospel of Mark",
@@ -120,16 +134,16 @@ description: "面向 Lessons.church 第三方课程提供方的格式规范：�
       "actions": [
         {
           "id": "action-1",
-          "actionType": "text",
+          "actionType": "note",
           "content": "**Key Verse:** Mark 1:9-11",
-          "sort": 1
+          "sort": 1,
+          "role": "Leader"
         },
         {
           "id": "action-2",
-          "actionType": "question",
+          "actionType": "say",
           "content": "What do you know about baptism?",
-          "sort": 2,
-          "role": "Leader"
+          "sort": 2
         },
         {
           "id": "action-3",
@@ -165,15 +179,19 @@ description: "面向 Lessons.church 第三方课程提供方的格式规范：�
 | `id` | string | 场地标识符 |
 | `name` | string | 场地名称 |
 | `lessonId` | string | 课程标识符 |
-| `lessonName` | string | 课程显示名称 |
+| `lessonName` | string | 课程显示名称（Lessons.church 会在此发送课程标题） |
 | `lessonImage` | string | 课程图像URL |
 | `lessonDescription` | string | 课程摘要 |
+| `bottomLine` | string | 一句话的家长带回家重点（可选） |
+| `verse` | string | 记忆经文引用与简短文字（可选） |
+| `parentQuestion` | string | 供家长在家中提出的一个问题（可选） |
+| `parentNote` | string | 给家长的可选额外备注，支持 Markdown（可选） |
 | `studyName` | string | 父学习名称 |
 | `studySlug` | string | 父学习slug |
 | `programName` | string | 父程序名称 |
 | `programSlug` | string | 父程序slug |
 | `programAbout` | string | 程序描述 |
-| `downloads` | array | 可下载的文件包 |
+| `downloads` | array | 可下载的文件包，会显示在课程侧边栏的**下载**下方 |
 | `sections` | array | 有序的课程部分 |
 
 #### 部分
@@ -191,10 +209,10 @@ description: "面向 Lessons.church 第三方课程提供方的格式规范：�
 | 字段 | 类型 | 描述 |
 |-------|------|-------------|
 | `id` | string | 操作标识符 |
-| `actionType` | string | 以下之一：`play`、`text`、`question`、`quote`、`subhead` |
+| `actionType` | string | 以下之一：`say`、`do`、`note`、`play`（见下方操作类型） |
 | `content` | string | 文本内容或媒体标签 |
 | `sort` | number | 显示顺序 |
-| `role` | string | 角色名称，例如"Leader"、"Kids"（可选） |
+| `role` | string | 角色名称，例如"Leader"、"Host"（可选）；在角色变更处设置 |
 | `roleId` | string | 角色标识符（可选） |
 | `files` | array | `play`操作的媒体文件（可选） |
 
@@ -223,12 +241,26 @@ description: "面向 Lessons.church 第三方课程提供方的格式规范：�
 
 | 类型 | 用途 |
 |------|---------|
-| `play` | 媒体播放 -- 视频、音频或幻灯片。必须包含`files`。 |
-| `text` | 静态文本内容。支持markdown样式粗体（`**text**`）。 |
-| `question` | 讨论或反思问题。 |
-| `quote` | 突出的引用或经文。 |
-| `subhead` | 部分内的标题或分隔符。 |
+| `say` | 供带领者朗读或转述的讲稿。以对话气泡形式呈现。支持 Markdown。 |
+| `do` | 要执行的指示或活动。以核对清单形式呈现。支持 Markdown。 |
+| `note` | 给志愿者的背景资料或提醒，不会朗读出来。支持 Markdown。 |
+| `play` | 媒体播放 -- 视频、图片或幻灯片。必须包含`files`。`content`为显示名称。 |
+
+这四种类型是 Lessons.church 课程页面、B1 应用与 FreePlay 所呈现的类型。其他值会被观看器忽略，因此请只使用这些类型。在每个部分中每个新角色群组的第一个操作上设置`role`。课程页面不会印出角色名称，因此请在内容本身中清楚说明由谁执行。
+
+当 Lessons.church 将自己的内容发布为提要时，`Say`、`Do`、`Note` 与 `Play` 操作会转为这些小写类型，`Add-on` 操作会转为`play`，而`Download`操作则会从`sections`中略去（其压缩包改为出现在`downloads`中）。
+
+## 不写 JSON 也能建立提要
+
+位于 `lessons.church/tools/olf` 的[开放课程格式建立器](./open-lesson-tools.md)可以从表单产生场地提要，位于 `lessons.church/tools/oll` 的开放课程列表建立器则会产生提供商树状结构。两者都会下载 JSON，供您托管。
+
 
 :::tip
 要查看提要实际运行的工作示例，您可以在`https://api.lessons.church/lessons/public/tree`查看内置的Lessons.church内容树，并从中获取任何场地提要URL。
 :::
+
+## 相关文章
+
+- [开放课程格式工具](./open-lesson-tools.md) -- 在浏览器中建立并预览提要
+- [第三方提供商](./third-party-providers.md) -- 教会如何连接您的提要
+- [外部提供商](../browsing/external-providers.md) -- 教会连接后所看到的内容

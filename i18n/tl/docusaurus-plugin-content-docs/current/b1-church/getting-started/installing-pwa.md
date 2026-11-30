@@ -75,14 +75,16 @@ Nangangailangan ng Safari ang pag-install ng PWA sa iOS. Kung gumagamit ka ng Ch
 ## Pag-install sa Android (Chrome) {#installing-on-android-chrome}
 
 1. Buksan ang **Chrome** sa iyong Android device at pumunta sa `https://yourchurchname.b1.church/mobile/install`.
-2. I-tap ang button na **Install on Home Screen**. (Kung hindi pa nag-aalok ng install prompt ang Chrome, sasabihin ito ng pahina -- i-tap ang three-dot menu (⋮) sa kanang itaas na sulok at piliin ang **Install app** sa halip.)
-3. I-tap ang **Install** kapag tinanong.
+2. I-tap ang button na **Install on Home Screen**. (Kung hindi pa nag-aalok ng install prompt ang Chrome, sasabihin ito ng pahina: "Install is not available yet. If you're on Android, open this page in Chrome and wait a moment." -- i-tap ang three-dot menu (⋮) sa kanang itaas na sulok at piliin ang **Install app** sa halip.)
+3. I-tap ang **Install** kapag tinanong. Kinukumpirma ng pahina ang "Installed! Look for the icon on your home screen." (o "Install canceled. You can try again any time." kung umatras ka).
+
+Kung mas gusto mong manatili muna sa browser, i-tap ang **Continue in browser** sa ilalim ng mga hakbang.
 
 Lalabas ang icon ng app sa home screen mo. I-tap ito para buksan ang member portal.
 
 ## Pagkatapos ng Pag-install {#after-installing}
 
-Kapag na-install na, direktang bubukas ang PWA sa member portal sa isang nakalaang full-screen window. Kung bubuksan mo ang install page mula sa naka-install na app, ipapakita nito ang "You're all set!" sa halip na ang mga hakbang. Maaari mong:
+Kapag na-install na, direktang bubukas ang PWA sa member portal sa isang nakalaang full-screen window. Kung ini-install mo mismo mula sa install page, magiging "You're all set!" ang pahina; ang pagbukas ng install page mula sa loob ng naka-install na app ay dadalhin ka lang sa Home. Maaari mong:
 
 - Mag-log in gamit ang umiiral mong ChurchApps account
 - I-access ang lahat ng feature ng miyembro na na-enable ng iyong simbahan -- mga grupo, pagbibigay, check-in, serving plans, at iba pa

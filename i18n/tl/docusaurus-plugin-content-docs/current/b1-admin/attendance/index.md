@@ -19,10 +19,20 @@ Ipinapakita ng kaliwang column ang mga petsa ng linggo at ang kabuuang bilang ng
 
 Ang pangunahing bahagi ng pahina ay nagpapakita ng:
 
-- **Rooms** -- bawat grupong pinagcheck-in-an ng mga tao ngayong linggo, kasama ang bilang ng nag-check in (at capacity bar para sa mga grupong may check-in capacity). I-click ang isang grupo para buksan ito.
+- **Rooms** -- bawat grupong pinagcheck-in-an ng mga tao ngayong linggo, kasama ang bilang ng nag-check in (at capacity bar para sa mga grupong may check-in capacity). I-click ang isang grupo para buksan ito, o i-click ang **Today** sa tabi nito para makita kung sino ang nasa kuwartong iyon ngayon.
 - **Guests** -- mga taong nag-check in bilang bisita ngayong linggo. I-click ang pangalan para buksan ang kanilang record.
 - **Last 13 weeks** -- maliit na bar chart ng lingguhang check-in, kasama kung ilan sa mga linggong iyon ang may check-in. Binubuksan ng link nitong **All years** ang mga report.
 - **Headcounts this week** -- mga headcount na nailagay para sa mga serbisyo ngayong linggo.
+
+### Pagtingin kung Sino ang Nasa Kuwarto Ngayon {#seeing-who-is-in-a-room-today}
+
+I-click ang **Today** sa tabi ng kuwarto sa listahan ng **Rooms** para buksan ang bintanang pinangalanan ayon sa kuwarto (halimbawa, "Kids Room 1 today"). Inililista nito ang lahat ng nag-check in sa mga session ng kuwartong iyon na may petsang ngayong araw, simula sa pinakamaagang check-in, na may buod sa itaas gaya ng "12 checked in, 3 not picked up yet."
+
+Ipinapakita ng bawat row ang pangalan ng tao at ang [mga detalye ng check-in](recording-attendance.md#check-in-details): **Checked In**, at kapag mayroon na, **Checked In By**, **Checked Out**, at **Picked Up By**. Kung may higit sa isang oras ng serbisyo ang kuwarto ngayong araw, may idinadagdag na column na **Service Time**. I-click ang pangalan para buksan ang record ng tao (kung may permiso kang tingnan ang people). Kung walang nag-check in sa kuwarto ngayong araw, sinasabi ng bintana ang "No one has checked in to this room today."
+
+:::tip
+Gamitin ito habang may serbisyo para sagutin ang "sino pa ang nasa nursery?" sa isang tingin: sinumang walang oras na **Checked Out** ay hindi pa nasusundo.
+:::
 
 ## Mga Aksyon {#actions}
 
@@ -43,6 +53,20 @@ I-click ang **Enter headcount** para magtala ng simpleng kabuuang bilang para sa
 ### Kiosk {#kiosk}
 
 I-click ang **Kiosk** para buksan ang mga setting ng **Kiosk Theme**, kung saan mo itinatakda ang background image at idle screen ng check-in kiosk. Dinadala ka ng link na **Check-in kiosk, QR, and labels** sa kumpletong [B1 CheckIn settings](check-in.md), na sumasaklaw din sa QR guest sign-up at sa [label designer](labels.md). Ang mga kulay ng kiosk ay galing sa **Mobile > App Theme**.
+
+## Sino ang Nakakakita ng Ano {#who-sees-what}
+
+Ipinapakita ng pahina ng Attendance ang bawat bahagi lamang sa mga taong pinapayagan ng kanilang role:
+
+| Bahagi ng pahina | Permission na kailangan |
+|------------------|-------------------|
+| Kabuuan ngayong linggo, **Rooms**, **Guests**, **Headcounts this week**, at ang listahan ng kuwarto sa **Today** | **View Attendance** |
+| Ang chart na **Last 13 weeks** at ang mga report ng **All years** | **View Attendance Summary** para sa chart; **View Attendance** para sa **All years** |
+| **Enter headcount** | **Edit Attendance** |
+| **Setup** | **Edit Services** |
+| **Kiosk** | **Edit Attendance** o **Edit Church Settings** |
+
+Kung walang **View Attendance**, ang pahina ay nagpapakita lamang ng title nito at ng mga aksyong pinapayagan mong gamitin. Ang pagtatala kung sino ang dumalo ay nangyayari sa pahina ng bawat grupo at nangangailangan ng **Edit Attendance** -- tingnan ang [Recording Attendance](recording-attendance.md). Ang mga pangalan ng permission ay gaya ng lumalabas sa panel na **Edit Permissions**; tingnan ang [Configuring Permissions](../settings/roles-permissions.md#configuring-permissions).
 
 ## Mga Susunod na Hakbang {#next-steps}
 

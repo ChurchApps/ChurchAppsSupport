@@ -71,7 +71,7 @@ Verfügbare B1-Felder sind unter anderem:
 Datumsangaben können in gängigen Formaten wie `17.9.1994` vorliegen und werden automatisch umgewandelt. Bei benutzerdefinierten Feldern akzeptieren Ja/Nein-Felder Werte wie Ja, Nein, J, N, Wahr, Falsch, 1 und 0, und Auswahlfelder mit mehreren Optionen akzeptieren entweder den Text der Auswahl oder deren Wert.
 
 :::info
-Legen Sie Ihre benutzerdefinierten Personenfelder in B1 Admin an, bevor Sie importieren. Wenn der Import abgeschlossen ist, listet der Schritt **Benutzerdefinierte Felder** alle Spaltennamen auf, die zu keinem B1-Feld passen, und zählt Werte, die nicht zum Typ des Feldes passen. Diese Werte werden übersprungen, der übrige Import wird trotzdem vollständig abgeschlossen.
+Legen Sie Ihre benutzerdefinierten Personenfelder in B1 Admin (in einem [Anpassungspaket](../settings/customizations.md)) an, bevor Sie importieren. Wenn der Import abgeschlossen ist, listet der Schritt **Benutzerdefinierte Felder** alle Spaltennamen auf, die zu keinem B1-Feld passen, und zählt Werte, die nicht zum Typ des Feldes passen. Diese Werte werden übersprungen, der übrige Import wird trotzdem vollständig abgeschlossen.
 :::
 
 Spalten, die Sie nicht importieren möchten, können Sie auf **(Überspringen)** setzen. Mindestens ein Namensfeld (Vorname oder Nachname) muss zugeordnet sein, bevor Sie fortfahren können.
@@ -192,3 +192,5 @@ Nach Abschluss der Übertragung sollten Sie sich einige Minuten Zeit nehmen, Ihr
 4. Prüfen Sie importierte Gruppen und Spendendatensätze.
 
 Falls Ihnen Probleme auffallen, können Sie einzelne Profile auf der Seite Personen bearbeiten. Sie können das Transfer-Werkzeug auch erneut ausführen, um Ihre Daten [als Sicherung zu exportieren](exporting-data.md).
+
+Wenn der Import selbst schiefgegangen ist – die falsche Datei, eine falsch zugeordnete Spalte, Personen, die doppelt hinzugekommen sind –, können Sie den gesamten Import innerhalb von 30 Tagen rückgängig machen. Jeder Import in die **B1-Datenbank** wird als Stapel mit dem Namen *Import aus `<Quelle>` `<Datum>`* unter **Einstellungen > Stapel** in B1 Admin erfasst; klicken Sie dort auf **Rückgängig**, um alles zu entfernen, was der Import angelegt hat, korrigieren Sie dann Ihre Datei und führen Sie den Import erneut aus. Datensätze, die seit dem Import jemand bearbeitet hat, bleiben erhalten. Siehe [Stapel](../settings/batches.md).

@@ -1,50 +1,59 @@
 ---
 title: "Pagsisimula sa B1 Checkin"
 sidebar_label: "Pagsisimula"
-description: "I-set up ang B1 Checkin kiosk app sa Android tablet: i-install, mag-log in, piliin ang simbahan, at opsyonal na ikonekta ang label printer."
+description: "I-set up ang B1 Checkin kiosk app sa iPad o Android tablet: i-install, mag-log in, piliin ang simbahan, ikonekta ang label printer, at i-lock ang admin settings."
 ---
 
 # Pagsisimula sa B1 Church Checkin
 
 <div class="article-intro">
 
-Ang pag-setup ng B1 Church Checkin ay ilang minuto lang. Inaakay ka ng seksyong ito sa pag-install ng app sa isang Android tablet, pag-log in gamit ang iyong ChurchApps account, at opsyonal na pag-configure ng network label printer.
+Ang pag-setup ng B1 Church Checkin ay ilang minuto lang. Inaakay ka ng seksyong ito sa pag-install ng app sa iPad o Android tablet, pag-log in gamit ang iyong ChurchApps account, opsyonal na pag-configure ng network label printer, at pag-protekta sa admin settings ng kiosk gamit ang PIN.
 
 </div>
 
 ## Ano ang Kailangan Mo
 
-- **Isang Android tablet** -- Pinakamahusay ang 10-inch na tablet para sa kiosk experience.
-- **Isang ChurchApps account** -- Ang email at password na ginagamit mo para sa B1 Admin o iba pang mga produkto ng ChurchApps.
-- **Isang network label printer** (opsyonal) -- Para sa pag-print ng mga name label at parent pickup slip. Maaaring mag-scan ang app ng iyong local network para mahanap ang mga compatible na printer.
+- **Isang iPad o Android tablet** -- Pinakamahusay ang 10-inch na tablet para sa kiosk experience. Naka-portrait ang app.
+- **Isang ChurchApps account na may access sa check-in** -- Ang email at password na ginagamit mo para sa B1 Admin o iba pang mga produkto ng ChurchApps, na may **Checkin** permission sa iyong simbahan (tingnan ang [Check-In Kiosk Accounts](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)).
+- **Wi-Fi** -- Kailangan ng kiosk ng internet connection para sa bawat check-in; tingnan ang [Troubleshooting and Offline Behavior](./troubleshooting.md).
+- **Isang network label printer** (opsyonal) -- Brother QL o Zebra label printer sa parehong Wi-Fi network, para sa pag-print ng mga name label at parent pickup slip. Maaaring mag-scan ang app ng iyong local network para mahanap ito.
 
 ## Pag-install
 
-1. Buksan ang **Google Play Store** sa iyong Android tablet.
-2. Hanapin ang **B1 Church Checkin**.
-3. I-tap ang **Install** at hintayin na matapos ang download.
-4. Buksan ang app. Makikita mo ang splash screen habang nag-i-initialize ito.
+1. Buksan ang app store sa iyong tablet: ang [Apple App Store](https://apps.apple.com/us/app/b1-church-check-in/id6775081998) sa iPad, ang [Google Play Store](https://play.google.com/store/apps/details?id=church.b1.checkin) sa Android, o ang [Amazon App Store](https://www.amazon.com/Live-Church-Solutions-B1-Check-In/dp/B0FW5HKRB5/) sa Fire tablet.
+2. Hanapin ang **B1 Church Check-In**.
+3. I-tap ang **Install** (o **Get**) at hintayin na matapos ang download.
+4. Buksan ang app. Makikita mo ang splash screen habang nag-i-initialize ito at tumitingin ng mga update.
 
 ## Unang Beses na Pag-setup
 
-Kapag binuksan mo ang app sa unang pagkakataon, dadaan ka sa tatlong hakbang:
+Kapag binuksan mo ang app sa unang pagkakataon, dadaan ka sa mga hakbang na ito:
 
-1. **[Mag-log in](./logging-in.md)** -- Ilagay ang iyong email at password para mag-authenticate.
-2. **[Pumili ng simbahan](./logging-in.md)** -- Kung ang iyong account ay naka-link sa maraming simbahan, piliin kung alin ang dapat pagsilbihan ng kiosk na ito.
-3. **[Mag-setup ng printer](./printer-setup.md)** -- Mag-configure ng network printer para sa label printing, o laktawan ang hakbang na ito kung hindi mo kailangan ng mga label.
+1. **[Mag-log in](./logging-in.md)** -- Ilagay ang iyong email at password (at two-factor code kung gumagamit nito ang account).
+2. **[Pumili ng simbahan](./logging-in.md#selecting-your-church)** -- Piliin kung aling simbahan ang dapat pagsilbihan ng kiosk na ito.
+3. **[Mag-setup ng printer](./printer-setup.md)** -- Buksan ang nakatagong Admin Settings, pumili ng network printer, at magpatakbo ng test print. Laktawan ito kung hindi mo kailangan ng mga label.
+4. **[Magtakda ng kiosk PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- I-lock ang Admin Settings para hindi mabago ng mga pamilya ang configuration ng kiosk.
+5. **Piliin ang uri ng station** -- Iwanan ang kiosk sa self-service mode, o i-on ang [Manned station mode](./admin-settings.md#self-service-and-manned-stations) para sa desk na pinapatakbo ng boluntaryo na may mga kasangkapan sa check-out.
 
-Pagkatapos ng unang login, sine-save ng app ang iyong mga credential at pagpili ng simbahan. Sa mga susunod na pagbukas, dumiretso na ito sa services screen nang awtomatiko.
+Pagkatapos ng unang login, sine-save ng app ang iyong sign-in at pagpili ng simbahan. Sa mga susunod na pagbukas, dumiretso na ito sa services screen nang awtomatiko.
 
 :::info
-Sinusuri ng app ang mga over-the-air update sa bawat pagsisimula. Kung may available na update, awtomatiko itong magda-download at mag-a-apply bago ka makarating sa login screen.
+Sinusuri ng app ang mga over-the-air update sa bawat pagsisimula. Kung may available na update, awtomatiko itong magda-download at mag-a-apply bago ka makarating sa login o services screen.
 :::
 
 :::tip
 Siguraduhing na-configure na ng administrator ng iyong simbahan ang mga serbisyo, oras ng serbisyo, at mga grupo sa B1 Admin bago i-setup ang kiosk. Tingnan ang [gabay sa pag-setup ng attendance](../../b1-admin/attendance/setup.md) para sa mga detalye.
 :::
 
+## Sa Seksyong Ito
+
+- [Pag-log In](./logging-in.md) -- Login, two-factor code, pagpili ng simbahan, auto-login, at privacy policy.
+- [Pag-setup ng Printer](./printer-setup.md) -- Paano tumuklas, pumili, at mag-test ng iyong label printer, at basahin ang printer diagnostics log.
+- [Admin Settings at Kiosk PIN](./admin-settings.md) -- Ang nakatagong admin menu, ang kiosk PIN, self-service vs. manned na station, at pag-log out.
+- [Kiosk Display, Idle Screen, at Wika](./kiosk-display.md) -- Ang mga setting ng branding, screensaver, at wika na sinusunod ng kiosk.
+- [Troubleshooting at Offline Behavior](./troubleshooting.md) -- Ano ang ibig sabihin ng bawat mensahe at ang ginagawa ng kiosk kapag walang koneksyon.
+
 ## Mga Susunod na Hakbang
 
-- [Pag-log In](./logging-in.md) -- Detalyadong mga tagubilin sa pag-log in at pagpili ng simbahan.
-- [Pag-setup ng Printer](./printer-setup.md) -- Paano tumuklas, pumili, at mag-test ng iyong label printer.
-- [Workflow ng Check-In](../check-in/index.md) -- Alamin ang buong proseso ng check-in kapag naka-setup na ang iyong kiosk.
+Kapag naka-setup na ang kiosk, alamin ang buong daloy sa [Workflow ng Check-In](../check-in/index.md).

@@ -41,12 +41,14 @@ description: "在 B1 Admin 中审阅、批准或拒绝小组加入申请，以�
 2. 点击小组名称
 3. **Members**（成员）板块会显示待处理的申请数量（例如"1 pending"）。点击 **All members**（所有成员）——该小组待处理的申请会显示在成员列表顶部的 **Pending Requests**（待处理申请）下方
 
+负责人也可以在 B1.church 上批准或拒绝申请，无需打开 B1 Admin：小组页面的 **Members** 板块顶部会出现 **Join requests**（加入申请）列表。请参阅[以负责人身份批准申请](../../b1-church/groups/join-requests.md#approving-requests-as-a-leader)。
+
 ### 对于管理员 {#for-administrators}
 
 拥有小组管理权限的管理员可以查看所有小组的待处理申请：
 
 1. 在跳转菜单中，选择 **People > Groups**
-2. 点击页眉中的 **pending requests**（待处理申请）按钮（例如"3 pending requests"）。只有存在等待处理的申请时，该按钮才会出现。
+2. 点击页眉中的 **pending requests**（待处理申请）按钮（例如"3 pending requests"）。该按钮仅对拥有 **Edit Group Members** 权限的人员显示，且只有存在等待处理的申请时才会出现。你也可以直接前往 **/groups/pending**。
 3. **Pending Join Requests**（待处理的加入申请）页面会列出全教会所有待处理的申请，每个人的姓名旁边显示其申请加入的小组。点击页面顶部的 **Groups** 即可返回。当没有待处理的申请时，页面会显示 **No pending requests.**（没有待处理的申请。）
 
 ## 审阅加入申请 {#reviewing-a-join-request}

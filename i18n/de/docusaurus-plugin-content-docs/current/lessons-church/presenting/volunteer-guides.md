@@ -1,13 +1,13 @@
 ---
 title: "Leitfäden für Freiwillige"
-description: "Rollenspezifische Leitfäden für Ehrenamtliche in Lessons.church einrichten: Jeder sieht nur seine Schritte und kann sie vorab drucken oder teilen."
+description: "Die Anleitung jeder Freiwilligenrolle innerhalb einer Lessons.church-Lektion finden und die Lektion im Format Color Coded, Script oder Lessons.church für Ihr Team drucken."
 ---
 
 # Leitfäden für Freiwillige
 
 <div class="article-intro">
 
-Jede Lektion in Lessons.church enthält Leitfäden, die auf bestimmte Rollen von Freiwilligen zugeschnitten sind. Anstatt jedem Freiwilligen den gesamten Unterrichtsplan zu geben, können Sie sie auf einen Leitfaden verweisen, der nur die für ihre Rolle relevanten Anweisungen zeigt -- einfach und fokussiert.
+Jeder Abschnitt einer Lektion ist als Folge von Aktionen **Say**, **Do**, **Note** und **Play** geschrieben, im Hintergrund nach Freiwilligenrollen geordnet. Diese Anleitung erklärt, wie dieser Aufbau funktioniert, wie Sie eine Lektion für Freiwillige drucken, die Papier bevorzugen, und wie Sie die richtige Lektion an die richtigen Personen senden.
 
 </div>
 
@@ -26,39 +26,38 @@ Lektionen sind in **Abschnitte** unterteilt (zum Beispiel „Begrüßung", „Bi
 - **Say** -- Vorformulierter Text, den der Freiwillige vorlesen oder in eigenen Worten wiedergeben soll.
 - **Do** -- Eine praktische Handlung oder Aktivität, die durchgeführt werden soll.
 - **Note** -- Hintergrundinformationen oder Erinnerungen für den Freiwilligen (wird nicht laut gesprochen).
-- **Play** -- Ein Video- oder Audioclip, der für die Klasse abgespielt werden soll.
+- **Play** -- Ein Video oder eine Folie, die der Klasse gezeigt wird.
 
-Wenn ein Freiwilliger seinen Leitfaden öffnet, sieht er jeden Abschnitt der Reihe nach mit nur den Aktionen, die seiner Rolle zugewiesen sind. Das hält die Sache einfach und fokussiert.
+Der Anbieter des Lehrplans weist jede Aktion einer Rolle zu (zum Beispiel „Leitung“ oder „Kleingruppenleitung“), und die Aktionen einer Rolle bleiben innerhalb des Abschnitts zusammen. Die Lektionsseite, die B1-App und die Druckformate zeigen die Aktionen in dieser Reihenfolge, drucken aber keine Rollennamen, sodass der gesamte Venue wie ein durchgehender Leitfaden liest. Die Liste **Sections** in der Seitenleiste springt zwischen den Abschnitten. Koordinierende sehen auf der Seite **Customize Lesson**, welche Rolle welche Aktion besitzt; dort werden Abschnitte, Rollen und Aktionen als Baum aufgelistet.
 
-## Einen Freiwilligen-Leitfaden ansehen
+## Eine Lektion drucken {#printing-a-lesson}
 
-1. Öffnen Sie die Lektion, die Sie vorbereiten möchten.
-2. Suchen Sie die Liste der **Rollen**, die dem Veranstaltungsort der Lektion zugeordnet sind.
-3. Klicken Sie auf einen Rollennamen, um den Leitfaden für diese Rolle zu öffnen.
+1. Öffnen Sie die Lektion und wählen Sie den **Venue** für den Raum.
+2. Klicken Sie in der Seitenleiste auf das Symbol **Print**. Der Dialog **Print Preview** öffnet sich.
+3. Wählen Sie einen Reiter **Format**:
+   - **Color Coded** (Standard) -- Jeder Abschnitt listet seine Aktionen nach Typ gruppiert auf, mit einer Kennzeichnung SAY, DO, NOTE oder PLAY neben jeder Gruppe. Das Lektionsbild, die Namen von Studie und Lektion, der Venue und die Beschreibung werden oben gedruckt.
+   - **Script** -- Ein kompaktes Skript mit zentrierter Lektionskopfzeile und den Aktionen jedes Abschnitts in Reihenfolge, nach Typ gestaltet.
+   - **Lessons.church** -- Die Abschnittskarten genau so, wie sie auf der Website erscheinen.
+4. Klicken Sie auf **Print**, um sie an Ihren Drucker zu senden oder als PDF zu speichern, und dann auf **Close**.
 
-Der Leitfaden zeigt jeden Abschnitt als schrittweise Anleitung an. Freiwillige können während des Unterrichts auf einem Smartphone, Tablet oder Computer durchscrollen.
+Koordinierende können eine geplante Lektion auch aus dem Portal drucken: Öffnen Sie den Planeintrag und klicken Sie auf **Preview / Print**. Dies öffnet die Lektion im Open Lesson Format Builder mit derselben Schaltfläche **Print Preview**.
 
-## Leitfäden drucken
+## Lektionen mit Freiwilligen teilen
 
-Wenn Ihre Freiwilligen eine gedruckte Version bevorzugen, können Sie jeden Leitfaden direkt aus dem Browser drucken.
-
-1. Öffnen Sie den Leitfaden für die gewünschte Rolle.
-2. Nutzen Sie die **Drucken**-Funktion Ihres Browsers (**Strg+P** oder **Cmd+P**).
-3. Drucken Sie die Seite oder speichern Sie sie als PDF, um sie später zu verteilen.
-
-:::tip
-Teilen Sie Leitfaden-Links im Voraus mit Ihren Freiwilligen, damit sie ihre Anweisungen vor dem Unterricht durchsehen können. Ein kurzes Durchlesen unter der Woche hilft allen, am Sonntagmorgen besser vorbereitet zu sein.
-:::
+- **Link zur Lektion** -- Kopieren Sie die Adresse der Lektionsseite und senden Sie sie. Freiwillige brauchen kein Konto, um sie zu öffnen.
+- **Die Seite der bevorstehenden Lektionen teilen** -- Jeder Klassenraum hat eine öffentliche Seite mit seinen nächsten vier geplanten Lektionen. Siehe [Klassenraumseiten, Feeds und B1-Gruppen](../classrooms/sharing-and-feeds.md).
+- **Die B1-App nutzen** -- Verknüpfen Sie den Klassenraum mit einem Freiwilligenteam, und die Teammitglieder öffnen die aktuelle Lektion über den Reiter **Lessons**. Siehe [Unterrichten mit der B1-App](./b1-teacher-view.md).
 
 ## Mehrere Rollen
 
-Einige Lektionen haben mehrere Rollen -- zum Beispiel einen Hauptlehrer, einen Kleingruppenleiter und einen Technik-Freiwilligen. Jede Rolle hat ihren eigenen Leitfaden, sodass Sie so viele spezialisierte Leitfäden haben können, wie die Lektion vorsieht.
+Einige Lektionen haben mehrere Rollen -- zum Beispiel einen Hauptlehrer, einen Kleingruppenleiter und einen Technik-Freiwilligen. Da ihre Aktionen zusammengefasst sind, kann ein gedrucktes Exemplar pro Person markiert werden. Um genau zu sehen, welche Aktionen zu welcher Rolle gehören, öffnen Sie die Seite **Customize** der Lektion aus dem Klassenplan.
 
 :::info
-Wenn eine Rolle für Ihr Klassenzimmer nicht zutrifft, können Sie sie mit den [Anpassungsfunktionen](../customization/customizing-lessons.md) ausblenden, damit Ihre Freiwilligen nur die Rollen sehen, die relevant sind.
+Wenn eine Rolle für Ihren Klassenraum nicht zutrifft, können Sie sie mit den [Anpassungsfunktionen](../customization/customizing-lessons.md) entfernen, sodass ihre Aktionen in der B1-App aus der Lektion verschwinden.
 :::
 
 ## Verwandte Artikel
 
-- [Präsentationsmodus](./presenter-mode.md) -- Die Lektion auf einem Bildschirm anzeigen, während Freiwillige ihren Leitfäden folgen
+- [Präsentationsmodus](./presenter-mode.md) -- Die Medien der Lektion auf einem Bildschirm anzeigen, während Freiwillige ihren Leitfäden folgen
 - [Downloads und Materialien](./downloads.md) -- Arbeitsblätter und Handouts für Ihren Unterricht drucken
+- [Open-Lesson-Format-Werkzeuge](../admin/open-lesson-tools.md) -- Der Builder, der sich über Preview / Print öffnet

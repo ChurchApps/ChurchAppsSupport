@@ -37,17 +37,25 @@ Kung may higit sa isang website ang simbahan mo, gamitin ang site switcher sa it
 
 ## Pagbuo ng Nilalaman ng Block {#building-a-blocks-content}
 
-1. I-click ang pangalan ng block, o ang **Edit** sa row nito. Magbubukas ang block sa [page editor](./page-editor.md).
-2. Magdagdag at mag-istilo ng nilalaman gaya ng gagawin mo sa pahina, simula sa isang seksyon.
-3. Awtomatikong nase-save ang mga pagbabago. I-click ang **Exit** sa toolbar para bumalik sa listahan ng Blocks.
+1. I-click ang pangalan ng block, o ang **Edit** sa row nito. Magbubukas ang block sa [page editor](./page-editor.md) na may label na **Block** at pangalan ng block sa toolbar, at ang content area ay may label na **Block Preview**.
+2. Magdagdag at mag-istilo ng nilalaman gaya ng gagawin mo sa pahina:
+   - Para sa block na **Section(s)**, magdagdag ng isa o higit pang seksyon (mula sa template o blangko) at punan ang mga ito.
+   - Para sa block na **Element(s)**, walang seksyong idadagdag. I-click ang **Add Content** at ilagay ang mga elemento nang diretso sa lugar na **Block Preview**; ang sariling layout ng block ay nagmumula sa seksyong kinalalagyan nito sa bawat pahina.
+3. I-click ang **Exit** sa toolbar para bumalik sa listahan ng Blocks. Lumalabas kaagad sa bawat pahinang gumagamit ng block ang mga pagbabago sa block sa sandaling i-save ang mga ito; walang sariling draft at publish workflow ang mga block.
 
 ## Paggamit ng Block sa Pahina {#using-a-block-on-a-page}
 
 1. Magbukas ng pahina sa [page editor](./page-editor.md) at i-click ang **Add Content**.
 2. Piliin ang tab na **Blocks** sa panel na **Add Elements**. (Lumilitaw lamang ang tab kapag mayroon ka nang kahit isang block.)
-3. I-drag ang block papunta sa pahina: ang element block ay sa loob ng isang seksyon, at ang section block ay sa pagitan ng mga seksyon.
+3. I-drag ang block papunta sa pahina: ang element block (ang icon ng widgets, nakalarawan bilang **Reusable element block**) ay sa loob ng isang seksyon, at ang section block (ang icon ng stacked-rows, **Reusable section**) ay sa pagitan ng mga seksyon.
 
-Ipinapakita ng pahina ang kasalukuyang nilalaman ng block. Para baguhin ito, i-edit ang mismong block mula sa pahinang **Blocks**; magna-update ang bawat pahinang gumagamit nito.
+Ipinapakita ng pahina ang kasalukuyang nilalaman ng block. Para baguhin ito, i-edit ang mismong block mula sa pahinang **Blocks**; magna-update ang bawat pahinang gumagamit nito. Kapag pinili mo ang nakalagay na block sa isang pahina, dropdown na **Block** lamang ang makikita sa mga setting nito, para makapagpalit ng ibang block.
+
+Maaari mo ring gawing block ang umiiral na seksyon: buksan ang mga setting ng seksyon at i-click ang **Convert To** (tingnan ang [Section Styles](./page-editor.md#section-styles)). Kokopyahin nito ang seksyon sa bagong section block at mananatili ang orihinal sa pahina. Maaari ding ipakita ang mga element block ng **Stream** element habang hindi ka live -- itakda ang **Offline Content** nito sa **Block**.
+
+## Ang Footer ng Iyong Site ay Isang Block {#your-site-footer-is-a-block}
+
+Ang footer sa ibaba ng bawat pahina ng **Header & Footer** ay isang espesyal na block na hindi lumalabas sa listahan ng Blocks. Buksan ito mula sa **Site Footer** sa ilalim ng [Appearance](./appearance.md#site-footer), o mula sa menu na **More** (⋮) ng editor gamit ang **Edit site footer** habang nag-e-edit ng alinmang pahina. Sa unang pagbukas mo rito, gagawa ang B1 ng walang lamang block na pinangalanang **Site Footer** para sa iyo; hangga't wala kang idinadagdag na seksyon dito, ang site mo ay magpapakita ng default na footer na may logo para sa madilim na background, pangalan ng simbahan, at address.
 
 ## Pagpapalit ng Pangalan o Pagbura ng Block {#renaming-or-deleting-a-block}
 

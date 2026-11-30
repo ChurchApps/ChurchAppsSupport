@@ -27,7 +27,7 @@ description: "Zapier로 B1 Admin과 Text In Church를 연결하세요. API 키�
 | B1 → Text In Church | B1 `person.created` | Create/Update Person + Add to Group |
 | B1 → Text In Church | B1 `form.submission.created` | 관련 팀을 통해 문자 메시지 보내기 |
 | B1 → Text In Church | B1 `group.member.added` | Add to Group(그룹 구성원 자격 미러링) |
-| Text In Church → B1 | Connect Card Submitted | B1: Create Person + Add Group Member |
+| Text In Church → B1 | Connect Card Submitted | B1: Find or Create Person + Add Group Member |
 | Text In Church → B1 | Person Created | B1: Create Person |
 | Text In Church → B1 | Person Joined Group | B1: Add Group Member |
 
@@ -53,10 +53,10 @@ Text In Church의 작업에는 *Send Text Message*, *Send Voice Broadcast*, *Cre
 가장 흔한 방향입니다. TIC에서 발생한 커넥트 카드는 자동으로 새 B1 사람이 됩니다.
 
 1. **Trigger** — Text In Church: Connect Card Submitted.
-2. **Action** — B1.church: Find Person(이메일 기준).
+2. **Action** — B1.church: Find or Create Person(이메일 기준. 새 연락처에는 이름, 성, 이메일을 매핑하세요).
 3. **Action** — B1.church: Add Group Member. 2단계에서 가져온 사람의 id를 사용해 "New Contact" 그룹에 추가하세요.
 
-B1의 *Find Person*은 일치하는 사람이 없으면 "No person found" 오류와 함께 Zap을 중단하므로, Path로는 분기할 수 없습니다. 새 연락처를 처리하려면 Find Person 단계에 Zapier의 오류 처리를 켜고, 오류 경로에서 B1.church: Create Person을 실행한 다음 Add Group Member를 실행하세요.
+*Find or Create Person*은 이메일 주소 전체를 기준으로 일치 여부를 확인하고, 아무도 그 이메일을 가지고 있지 않으면 B1에 사람을 추가하므로 새 연락처를 위한 별도의 단계가 필요 없습니다.
 
 Zap을 켜세요. 이후 TIC를 통해 제출된 커넥트 카드는 자동으로 **B1Admin → People**에 들어옵니다.
 
@@ -71,7 +71,7 @@ Zap을 켜세요. 이후 TIC를 통해 제출된 커넥트 카드는 자동으�
 ### 그룹 구성원 자격 미러링하기 {#mirror-group-membership}
 
 - **Trigger** — B1.church: New Group Member, 특정 `groupId`로 필터링
-- **Action** — Text In Church: Add to Group(같은 사람, 미러 그룹). 완전한 동기화를 원한다면 `group.member.removed` Zap과 짝을 이루게 하세요.
+- **Action** — Text In Church: Add to Group(같은 사람, 미러 그룹). 완전한 동기화를 원한다면 B1.church: Removed Group Member를 트리거로 하는 Zap과 짝을 이루게 하세요.
 
 ### 누군가 합류하면 리더에게 호출 알림 보내기 {#page-a-leader-when-someone-joins}
 

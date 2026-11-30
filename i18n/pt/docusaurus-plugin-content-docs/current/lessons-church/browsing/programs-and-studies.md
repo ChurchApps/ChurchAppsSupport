@@ -33,23 +33,24 @@ O conteúdo é organizado do mais amplo ao mais específico:
 Para explorar os programas:
 
 1. Visite a página inicial do Lessons.church.
-2. Percorra a lista de programas disponíveis ou veja os programas em destaque no topo.
-3. Clique no **nome de um programa** ou na sua imagem para abrir a página do programa.
+2. Percorra as faixas **Programas disponíveis**, ou use as imagens por faixa etária no banner para ir até um deles.
+3. Clique em **Saiba mais** em um programa, ou em uma das miniaturas de estudo dele.
 
 Cada página de programa inclui:
 
-- **Descrição** -- Uma visão geral do que o currículo abrange e para quem é projetado.
-- **Imagem do programa** -- Uma identidade visual para a série.
-- **Trailer em vídeo** -- Alguns programas incluem uma prévia em vídeo curta para que você possa ver o estilo e qualidade do conteúdo antes de se comprometer.
-- **Estudos** -- Uma listagem de todos os estudos no programa, que podem estar organizados em categorias.
+- **Nome e descrição em uma linha** no topo, com a imagem do programa.
+- **Assistir ao trailer** -- Programas que incluem um vídeo de prévia mostram este botão. Clique nele para tocar o trailer em uma janela; clique em **Fechar** para voltar.
+- **Estudos** -- A descrição completa do programa, seguida de seus estudos. Programas que organizam estudos em categorias mostram uma fileira de abas: **Todos** mais uma aba por categoria, em ordem alfabética. Clique em uma aba para filtrar; os estudos dentro de uma categoria aparecem na ordem definida pelo provedor.
+
+Cada cartão de estudo mostra a sua imagem, por quanto tempo ele dura (**1 semana**, **4 semanas** e assim por diante, uma semana por lição), o seu nome e o início da sua descrição. Clique no cartão para abrir o estudo.
 
 ## Navegando pelos Estudos
 
 A partir de uma página de programa:
 
-1. Percorra a lista de estudos. Se o programa organiza estudos em categorias, você os verá agrupados de acordo.
-2. Clique no **nome de um estudo** para abrir a página do estudo.
-3. A página do estudo exibe todas as lições incluídas naquele estudo, listadas na ordem de ensino.
+1. Clique em um cartão de estudo. A página do estudo mostra o nome do programa como um link de trilha acima do nome do estudo.
+2. Leia a descrição do estudo em **Lições** e depois percorra os cartões de lição. As lições aparecem na ordem de ensino.
+3. Cada cartão de lição mostra a imagem da lição, o seu nome curto (por exemplo, "Lição 3"), o seu título e o início da sua descrição. Clique em **VER MAIS** ou em qualquer parte do cartão para abrir a lição.
 
 A partir daqui, você pode clicar em qualquer lição para ver seu conteúdo completo, incluindo seções, funções e materiais para download. Veja [Visualizando Lições](./viewing-lessons.md) para um passo a passo detalhado.
 

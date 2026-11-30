@@ -95,7 +95,7 @@ The **Content** section covers the website, sermons, calendars, and registration
 - **Edit Services** -- manage live stream times and stream settings under Sermons. This is a different permission from the **Edit Services** in the **Attendance** section, which controls attendance setup (campuses, services and service times); check the section heading when you grant it.
 - **View Registrations** and **Edit Registrations** -- read the roster of an event's sign-ups, or also record payments, refunds and cancellations. See [Managing Registrations](../calendars/managing-registrations.md).
 - **Resolve Calendar Conflicts & Approvals** -- approve or reject room, resource and event requests on the [Approvals](../calendars/approvals.md) page.
-- **Edit Church Settings** -- opens the Settings page, including campuses, custom fields, and [Batches](./batches.md).
+- **Edit Church Settings** -- opens the Settings page, including campuses, [customization packs](./customizations.md) (custom fields), and [Batches](./batches.md).
 
 ### Where Each Area's Permissions Are Explained
 

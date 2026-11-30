@@ -132,6 +132,9 @@ description: "Обновляйте статус членства, семейно
 
 Себя выбрать нельзя, поэтому массово удалить или отредактировать собственную карточку не получится.
 
+## Отмена массового действия {#undoing-a-bulk-action}
+
+**Set Membership Status**, **Set Marital Status**, **Set Gender**, **Set Directory Opt-Out**, **Set Campus**, **Add to Group**, **Remove from Group** и **Delete** записываются как пакет. Если одно из них применилось не к тем людям, администратор с правом **Edit Church Settings** может открыть **Settings > Batches**, найти пакет (например, *Bulk update 42 people*) и нажать **Undo** в течение 30 дней, чтобы вернуть каждую затронутую запись в прежнее состояние. Записи, которые кто-то изменил после массового действия, пропускаются. **Set Custom Field** и **Add to Workflow** в виде пакетов не записываются. См. [Пакеты](../settings/batches.md).
 
 ## Рекомендации {#best-practices}
 

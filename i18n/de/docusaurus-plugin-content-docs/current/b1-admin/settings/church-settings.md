@@ -74,7 +74,7 @@ B1 verwendet diese Zeitzone für gemeindeweite Zeitangaben, etwa Veranstaltungse
 Die Einstellung **Region** legt fest, wie Datums- und Zeitangaben in ganz B1 geschrieben werden. Standardmäßig verwenden Daten das US-amerikanische Format (zum Beispiel „Sep 28, 2026“ und „9/28/2026“). Gemeinden außerhalb der USA können auf ihr eigenes Format umstellen – wählen Sie zum Beispiel Englisch (Vereinigtes Königreich), erscheinen stattdessen „28 Sept 2026“ und „28/09/2026“.
 
 1. Klicken Sie auf der Seite Einstellungen in der linken Liste auf **Region** und dann im Abschnitt **Region** auf **Bearbeiten**.
-2. Wählen Sie Ihre Region im Auswahlfeld **Region**. Jede Option zeigt ein Beispieldatum, damit Sie genau sehen, wie Daten aussehen werden.
+2. Wählen Sie Ihre Region im Auswahlfeld **Region**. Jede Option zeigt ein Beispieldatum, damit Sie genau sehen, wie Daten aussehen werden. Zur Auswahl stehen Englisch (USA, Vereinigtes Königreich, Australien, Kanada), Deutsch (Deutschland), Französisch (Frankreich), Spanisch (Spanien, Mexiko), Portugiesisch (Brasilien), Niederländisch (Niederlande) und Ungarisch (Ungarn).
 3. Klicken Sie auf **Speichern**.
 
 Der Abschnitt Region zeigt danach Ihre gewählte Region, ein Beispiel für das **Datumsformat** und Ihr Format für **Telefonnummern**.
@@ -109,7 +109,7 @@ Verbinden Sie einen SMS-Anbieter, um aus B1 Admin SMS an eine Person oder eine g
    - **Clearstream** -- geben Sie einen **API-Schlüssel** ein. Erstellen Sie einen solchen in Ihren Clearstream-Kontoeinstellungen unter API-Schlüssel.
    - **Text In Church** -- geben Sie einen **API-Schlüssel** ein. Bitten Sie zuerst den Support von Text In Church um den Entwicklerzugang zur API und erstellen Sie dann einen Schlüssel im Bereich Kontoeinstellungen > Entwickler-API.
    - **Nalo Solutions** (Ghana) -- geben Sie den Authentifizierungsschlüssel aus Ihrem Nalo-Solutions-Konto als **API-Schlüssel** ein sowie eine **Absender-ID** (bis zu 11 Zeichen), die Nalo für Sie freigegeben hat.
-   - **Twilio** -- verwenden Sie das eigene Twilio-Konto Ihrer Gemeinde; Twilio rechnet direkt mit Ihnen ab. Kopieren Sie **Account SID** und **Auth Token** aus der [Twilio Console](https://console.twilio.com) und tragen Sie eine **Absendernummer** ein – eine Twilio-Telefonnummer, die für A2P 10DLC registriert ist, im Format wie `+15551234567`. Fügen Sie nach dem Speichern die eingehende Webhook-URL (siehe unten) in das Feld „A message comes in“ der Nummer in Twilio ein, damit STOP-Antworten auch in B1 erfasst werden.
+   - **Twilio** -- verwenden Sie das eigene Twilio-Konto Ihrer Gemeinde; Twilio rechnet direkt mit Ihnen ab. Kopieren Sie **Account SID** und **Auth Token** aus der [Twilio Console](https://console.twilio.com) und tragen Sie eine **Absendernummer** ein – eine Twilio-Telefonnummer, die für A2P 10DLC registriert ist, im Format wie `+15551234567` (auch eine Messaging-Service-SID von Twilio funktioniert hier). Fügen Sie nach dem Speichern die eingehende Webhook-URL (siehe unten) in das Feld „A message comes in“ der Nummer in Twilio ein, damit STOP-Antworten auch in B1 erfasst werden.
 3. Klicken Sie auf **Speichern**.
 
 Um den SMS-Versand zu beenden, setzen Sie **Anbieter** auf **Keine** und speichern Sie. Dadurch wird der gespeicherte Anbieter entfernt.
@@ -159,7 +159,7 @@ Dies betrifft nur neue Uploads in den Dateien Ihrer Website und ähnlichen Inhal
 
 ## Spenden {#giving}
 
-Der Bereich **Spenden** verbindet Ihren Zahlungsanbieter und legt die Währung Ihrer Gemeinde für Online-Spenden und kostenpflichtige Anmeldungen fest. Siehe [Einrichtung der Online-Spenden](../donations/online-giving-setup.md). Er erscheint nur für Personen, die Spendeneinstellungen bearbeiten dürfen.
+Der Bereich **Spenden** verbindet Ihren Zahlungsanbieter und legt die Währung Ihrer Gemeinde für Online-Spenden und kostenpflichtige Anmeldungen fest. Siehe [Einrichtung der Online-Spenden](../donations/online-giving-setup.md) für die Schritt-für-Schritt-Anleitung und die [Referenz der Spendeneinstellungen](../donations/giving-settings.md) für jeden Anbieter, jede Gebühr und jedes Feld der Bescheinigung. Er erscheint nur für Personen, die Spendeneinstellungen bearbeiten dürfen.
 
 ## Check-in {#check-in}
 

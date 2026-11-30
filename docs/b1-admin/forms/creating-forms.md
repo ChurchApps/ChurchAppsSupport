@@ -65,7 +65,7 @@ To show a Stand Alone form inside a website you host outside B1, open the form, 
 4. Enter a **Title** and optional **Description** for the question. The description appears under the question when people fill out the form, so use it for hints like "Include any allergies we should know about." Descriptions can be up to 255 characters and support Markdown: `**bold**`, `*italic*`, lists, and links such as `[our policy](https://example.com)`.
 5. Fill in the extra fields for the type you chose:
    - For text, number, date, email, and phone questions, an optional **Placeholder** shows sample text inside the empty box.
-   - For **Multiple Choice** and **Checkbox**, add each option under **Choices**: enter a **Value** (what is saved) and **Text** (what people see), then click the add button. Click the remove icon to take an option off.
+   - For **Multiple Choice** and **Checkbox**, add each option under **Choices**: enter a **Value** (what is saved) and **Text** (what people see), then click the add button. Click the remove icon to take an option off. Options are shown in the order listed: use the up and down arrows on a row to move it, or, once there are two or more, click **Sort A–Z** at the top of the list to put them in alphabetical order by their text (numbers sort in numeric order, so 2 comes before 10). The new order is saved with the question.
    - For **Payment**, choose the **Fund** the money goes to and the **Amount**. Tick **Let the respondent choose the amount** to make that amount a suggestion the person filling in the form can change; if they enter 0 the form is submitted without a payment.
 6. Check **Require an answer for this question** if the field is mandatory. (Payment questions don't have this option.)
 7. Click **Save**.

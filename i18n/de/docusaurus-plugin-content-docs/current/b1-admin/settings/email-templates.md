@@ -38,7 +38,12 @@ Klicken Sie oberhalb des Betreffs oder des Textes auf einen Platzhalter-Chip, um
 
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` -- Der Name des Empfängers
 - `{{email}}` -- Die E-Mail-Adresse des Empfängers
+- `{{donorNumber}}` -- Die **Spendernummer** im [Personendatensatz](../people/adding-people.md) des Empfängers, nützlich für Spendenbriefe und Dankesschreiben. Bei Personen ohne Nummer bleibt das Feld leer. **Vorschau** zeigt die Beispielnummer 1042.
 - `{{churchName}}` -- Der Name Ihrer Gemeinde
+
+:::info
+`{{donorNumber}}` wird ausgefüllt, wenn eine Vorlage durch die Workflow-Aktion [E-Mail senden](../serving/workflows.md#sending-email) oder **SMS senden** versendet wird oder in einer SMS an eine einzelne Person aus ihrem Datensatz. In anderen E-Mails und SMS, etwa Nachrichten an eine ganze Gruppe, bleibt es leer.
+:::
 
 ### Platzhalter für Spenden {#gift-merge-fields}
 
@@ -54,7 +59,7 @@ Diese Felder werden nur gefüllt, wenn die E-Mail von einem [Workflow](../servin
 Eine Vorlage in der Kategorie **SMS** ist eine reine Textnachricht für SMS statt für E-Mail:
 
 - Sie hat keinen Betreff. Der Rich-Text-Editor wird durch ein einfaches Feld **Textnachricht** ersetzt, das bis zu 1.600 Zeichen aufnimmt.
-- Die Platzhalter-Chips über dem Feld fügen `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}` oder die [Platzhalter für Spenden](#gift-merge-fields) an der Cursorposition ein. In einer SMS wird `{{receipt}}` zu einer einzigen Zeile, etwa *50,00 € für Allgemeiner Fonds am 8. Nov. 2026*.
+- Die Platzhalter-Chips über dem Feld fügen `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{donorNumber}}`, `{{churchName}}` oder die [Platzhalter für Spenden](#gift-merge-fields) an der Cursorposition ein. In einer SMS wird `{{receipt}}` zu einer einzigen Zeile, etwa *50,00 € für Allgemeiner Fonds am 8. Nov. 2026*.
 - SMS-Vorlagen erscheinen in der Auswahl **Vorlage laden (optional)** des SMS-Fensters für eine [Gruppe](../groups/group-members.md#texting-group-members) oder eine einzelne Person. Wählen Sie eine aus, wird die Nachricht ausgefüllt, und Sie können sie vor dem Senden trotzdem bearbeiten.
 - Sie erscheinen außerdem in der Liste **Aus einer Vorlage starten** der Workflow-Aktion [SMS senden](../serving/workflows.md#sending-a-text).
 - Sie werden aus den Auswahllisten für E-Mail-Vorlagen ausgeschlossen, auch aus der Workflow-Aktion **E-Mail senden**.

@@ -1,13 +1,13 @@
 ---
 title: "Oppmøte-endepunkter"
-description: "Referanse for oppmøte-API-et i B1 Admin og B1 Checkin: campus, gudstjenester, tider, økter, besøk, innsjekkingsregler og eksportendepunkter."
+description: "Referanse for oppmøte-API-et i B1 Admin og B1 Checkin: tjenester, tjenestetider, økter, besøk, innsjekking og utsjekking, oppmøtetall og etikettmaler."
 ---
 
 # Oppmøte-endepunkter
 
 <div class="article-intro">
 
-Oppmøte-modulen administrerer campuser, tjenester, tjenestetider, oppmøteøkter, besøk og besøksøkter. Den gir infrastrukturen for å spore hvem som deltok på hvilken tjeneste eller gruppemøte, støtter innsjekkingsarbeidsflyter og tilbyr rapportering av oppmøtetrender og oppsummeringer.
+Oppmøte-modulen administrerer tjenester, tjenestetider, oppmøteøkter, besøk og besøksøkter, sammen med oppmøtetall og etikettmaler for innsjekking. Den gir infrastrukturen for å spore hvem som deltok på hvilken tjeneste eller gruppemøte, støtter innsjekkings- og utsjekkingsarbeidsflyter (inkludert å sende tekstmelding til de voksne i husstanden til en innsjekket person), og tilbyr rapportering av oppmøtetrender og oppsummeringer. Campuser administreres nå i Medlemskap-modulen; campusrutene her er skrivebeskyttet.
 
 </div>
 
@@ -17,20 +17,16 @@ Oppmøte-modulen administrerer campuser, tjenester, tjenestetider, oppmøteøkte
 
 Basissti: `/attendance/campuses`
 
-Standard CRUD-kontroller (utvider GenericCrudController). Tilbyr `getById`, `getAll`, `post` og `delete`-ruter via CRUD-basisklassen.
+Utgått og skrivebeskyttet. Campuser administreres nå i Medlemskap-modulen: opprett, oppdater og slett dem via `/membership/campuses` (Settings.Edit), dokumentert på [Medlemskap-endepunkter](./membership.md)-siden. De to rutene nedenfor leser oppmøtemodulens egen frosne kopi av campuslisten, som skal fjernes, så nye integrasjoner bør lese campuser fra `/membership/campuses` også. `POST /attendance/campuses` og `DELETE /attendance/campuses/:id` finnes ikke lenger.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | — | List alle campuser for kirken |
 | GET | `/:id` | JWT | — | Hent en campus etter ID |
-| POST | `/` | JWT | Services.Edit | Opprett eller oppdater campuser |
-| DELETE | `/:id` | JWT | Services.Edit | Slett en campus |
 
 ## Tjenester
 
 Basissti: `/attendance/services`
-
-Utvider GenericCrudController med CRUD-ruter `getById`, `getAll`, `post` og `delete`. Endepunktene `getAll` (`GET /`) og `search` er overstyrt med egne implementasjoner.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
@@ -62,14 +58,12 @@ Authorization: Bearer <token>
 
 Basissti: `/attendance/servicetimes`
 
-Utvider GenericCrudController med CRUD-ruter `getById`, `post` og `delete`. Endepunktene `getAll` og `search` er egne implementasjoner.
-
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | — | List alle tjenestetider. Filtrer med `?serviceId=`. Legg til `?include=groups` for å legge til gruppedata. Hver rad inkluderer en beregnet `checkinOpen`-boolsk verdi (false bare når tjenestetiden har en innsjekkingsplan der tidsvinduet er stengt akkurat nå). Vinduet måles i tidssonen til tjenestens campus, deretter kirkens tidssone, deretter første campus som har en, deretter `America/New_York` |
 | GET | `/:id` | JWT | — | Hent en tjenestetid etter ID |
 | GET | `/search?campusId=&serviceId=` | JWT | — | Søk etter tjenestetider etter campus og tjeneste |
-| GET | `/public/:churchId` | Offentlig | — | Hent campus → tjeneste → tid-treet for en kirke. Driver `serviceTimes`-elementet i nettsidebyggeren |
+| GET | `/public/:churchId` | Public | — | Hent campus → tjeneste → tid-treet for en kirke. Driver `serviceTimes`-elementet i nettsidebyggeren |
 | POST | `/` | JWT | Services.Edit | Opprett eller oppdater tjenestetider. Valgfrie planleggingsfelt: `dayOfWeek` (0 = søndag … 6), `startTime` / `endTime` (`HH:mm`), `checkinOpenMinutes` (før start), `checkinCloseMinutes` (etter slutt). Innsjekking er bare tidsstyrt når både `dayOfWeek` og `startTime` er satt |
 | DELETE | `/:id` | JWT | Services.Edit | Slett en tjenestetid |
 
@@ -99,6 +93,7 @@ Tilbyr skrivebeskyttede aggregerte visninger av oppmøtedata for rapportering og
 | GET | `/tree` | JWT | — | Last inn hele oppmøtetreet (campuser, tjenester, tjenestetider, grupper) |
 | GET | `/trend?campusId=&serviceId=&serviceTimeId=&groupId=` | JWT | Attendance.View Summary | Last inn oppmøtetrenddata med valgfrie filtre |
 | GET | `/groups?serviceId=&week=` | JWT | Attendance.View | Last inn gruppeoppmøte for en tjeneste i en gitt uke |
+| GET | `/groupsummary?weeks=` | JWT | Attendance.View Summary | Oppsummering av oppmøte per gruppe for økter datert i de siste `weeks` ukene (standard 13, minimum 1): `[{ groupId, sessionCount, totalVisits, averageAttendance, lastSessionDate }]`. `averageAttendance` er besøk per økt, avrundet til én desimal. Grupper uten økt i perioden utelates |
 | GET | `/sessionStatus?serviceTimeId=&date=` | JWT | Attendance.View | For hver gruppe tildelt tjenestetiden, returner `{ groupId, sessionId, attendanceCount }` for den datoen (`date` er `YYYY-MM-DD`; `sessionId` er null når gruppen ikke har en økt). Driver B1Admin sin **Hvem mangler fortsatt oppmøte**-dialog |
 | GET | `/search?campusId=&serviceId=&serviceTimeId=&groupId=&startDate=&endDate=` | JWT | Attendance.View | Søk i oppmøteposter med filtre (campus, tjeneste, tjenestetid, gruppe, datoområde) |
 
@@ -121,13 +116,13 @@ Authorization: Bearer <token>
 
 Basissti: `/attendance/sessions`
 
-Utvider GenericCrudController med CRUD-ruter `getById` og `delete`. Endepunktene `getAll` og `save` er egne implementasjoner som også lar gruppeledere administrere økter for sine grupper.
+Gruppeledere kan opprette og oppdatere økter for gruppene de leder, og en gruppes medlemmer og ledere kan liste opp gruppens økter, uten å ha en oppmøtetillatelse.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Attendance.View eller gruppeleder | List alle økter. Filtrer med `?groupId=` (inkluderer navn). Gruppeledere kan se økter for sine egne grupper |
+| GET | `/` | JWT | Attendance.View or group member | List alle økter. Filtrer med `?groupId=` (inkluderer navn). Uten Attendance.View må den som kaller oppgi `groupId` for en gruppe de er medlem av eller leder |
 | GET | `/:id` | JWT | Attendance.View | Hent en økt etter ID |
-| POST | `/` | JWT | Attendance.Edit eller gruppeleder | Opprett eller oppdater økter. Gruppeledere kan lagre økter for sine egne grupper |
+| POST | `/` | JWT | Attendance.Edit or Group Leader | Opprett eller oppdater økter. Gruppeledere kan lagre økter for sine egne grupper |
 | DELETE | `/:id` | JWT | Attendance.Edit | Slett en økt |
 
 ## Besøk
@@ -140,9 +135,13 @@ Administrerer individuelle besøksposter (en person som deltar på en bestemt da
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Attendance.View | List alle besøk. Filtrer med `?personId=` |
 | GET | `/:id` | JWT | Attendance.View | Hent et besøk etter ID |
-| GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View eller Attendance.Checkin | Last inn innsjekkingsdata for personer på en tjeneste. Returnerer besøk med besøksøkter fra siste loggførte dato |
+| GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Last inn innsjekkingsdata for personer på en tjeneste. Returnerer besøk med besøksøkter fra siste loggførte dato |
+| GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Dagens besøk som ikke er sjekket ut, for en kommaseparert liste med person-ID-er. Hvert besøk inkluderer `visitSessions`, hver med sin `session`. `400` når `peopleIds` er tom |
+| GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | Dagens besøk som ikke er sjekket ut og har sikkerhetskoden `code` (uavhengig av store og små bokstaver), med `visitSessions` og deres `session`. Brukes ved utsjekking for å finne alle som er sjekket inn under én kode |
+| GET | `/:id/guardians` | JWT | Attendance.Checkin or Attendance.Edit | De voksne i husstanden til besøkets person (husstandsmedlemmer hvis rolle ikke er `Child`): `[{ personId, name, mobilePhone }]`. Returnerer `[]` når besøket ikke finnes |
 | POST | `/` | JWT | Attendance.Edit | Opprett eller oppdater besøk |
-| POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit eller Attendance.Checkin | Send inn innsjekkingsdata. Oppretter/oppdaterer besøk og besøksøkter, og fjerner utdaterte poster |
+| POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit or Attendance.Checkin | Send inn innsjekkingsdata. Oppretter/oppdaterer besøk og besøksøkter, og fjerner utdaterte poster. Returnerer `{ streaks, securityCode }`: `streaks` kobler hver person-ID i `peopleIds` til antall sammenhengende uker vedkommende har deltatt, t.o.m. denne uken, og `securityCode` er den 4-tegns koden for denne batchen (en ny innsjekking beholder koden disse personene allerede har i dag, når forespørselen sender den tilbake) |
+| POST | `/checkout` | JWT | Attendance.Edit or Attendance.Checkin | Sjekk ut besøk. Body: `{ visitIds, checkedOutBy?, checkedOutById? }`. Setter `checkoutTime` til nå på hvert besøk og lagrer hvem som hentet dem, sender et `attendance.checkout`-webhook per besøk, og returnerer de oppdaterte besøkene. En tom `visitIds` returnerer `[]` |
 | DELETE | `/:id` | JWT | Attendance.Edit | Slett et besøk |
 
 ### Eksempel: Innsjekkingsflyt
@@ -205,13 +204,13 @@ Administrerer forbindelsen mellom besøk og økter (hvilken spesifikk økt en pe
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Attendance.View eller gruppeleder | List besøksøkter. Filtrer med `?sessionId=`. Gruppeledere kan se besøksøkter for sine egne grupper |
+| GET | `/` | JWT | Attendance.View or Group Leader | List besøksøkter. Filtrer med `?sessionId=`. Gruppeledere kan se besøksøkter for sine egne grupper |
 | GET | `/:id` | JWT | Attendance.View | Hent en besøksøkt etter ID |
 | GET | `/download/:sessionId` | JWT | Attendance.View | Last ned oppmøte for en økt (returnerer personnavn med status tilstede/fraværende) |
 | POST | `/` | JWT | Attendance.Edit | Opprett eller oppdater besøksøkter |
-| POST | `/log` | JWT | Attendance.Edit eller gruppeleder | Hurtiglogg en persons oppmøte til en økt. Oppretter besøk automatisk ved behov. Gruppeledere kan logge oppmøte for sine egne grupper |
+| POST | `/log` | JWT | Attendance.Edit or Group Leader | Hurtiglogg en persons oppmøte til en økt. Oppretter besøk automatisk ved behov. Gruppeledere kan logge oppmøte for sine egne grupper |
 | DELETE | `/:id` | JWT | Attendance.Edit | Slett en besøksøkt etter ID |
-| DELETE | `/?personId=&sessionId=` | JWT | Attendance.Edit eller gruppeleder | Fjern en person fra en økt. Sletter besøksøkten og det overordnede besøket hvis ingen økter gjenstår. Gruppeledere kan fjerne oppmøte for sine egne grupper |
+| DELETE | `/?personId=&sessionId=` | JWT | Attendance.Edit or Group Leader | Fjern en person fra en økt. Sletter besøksøkten og det overordnede besøket hvis ingen økter gjenstår. Gruppeledere kan fjerne oppmøte for sine egne grupper |
 
 ### Eksempel: Hurtiglogg oppmøte
 
@@ -259,18 +258,47 @@ Authorization: Bearer <token>
 ]
 ```
 
-## Rekker
+## Innsjekking
 
-Basissti: `/attendance/streaks`
+Basissti: `/attendance/checkin`
 
-Sporer oppmøterekker for enkeltpersoner -- sammenhengende uker en person har deltatt. Nyttig for engasjementsmålinger og gamification.
+Støtterutiner for innsjekkingsstasjoner: kirkeinnstillingene en kiosk trenger, og tekstmeldinger til de voksne i innsjekkede personers husstander. Tekstmeldinger sendes via menighetens leverandør for tekstmeldinger til mobilnummeret til hver voksen i personens husstand (husstandsmedlemmer hvis rolle ikke er `Child`). Voksne uten mobilnummer, eller som har meldt seg av tekstmeldinger, hoppes over; et nummer som deles av flere voksne, får én melding, og én forespørsel når høyst 500 numre. Hver utsending lagres som en sendt tekstmelding med leveringslogg per mottaker. Se [Innsjekkinger](../../architecture/check-ins.md) for hvordan innsjekking henger sammen.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
-| GET | `/person/:personId` | JWT | — | Last inn oppmøterekker for en person |
+| GET | `/settings` | JWT | Attendance.Checkin or Attendance.View | Kirkeinnstillingene en kiosk trenger: `{ gradePromotionDate, checkinAnnouncement }`. `gradePromotionDate` er `null` og `checkinAnnouncement` er `""` når de ikke er satt |
+| POST | `/page` | JWT | Attendance.Checkin or Attendance.Edit | Send tekstmelding til husstandens voksne for én innsjekket person. Body: `{ visitId, message }` (`message` opptil 480 tegn). Returnerer `{ sent, failed, skippedOptedOut, skippedNoPhone }`. `400` når et felt mangler, meldingen er for lang, eller menigheten ikke har en leverandør for tekstmeldinger; `404` når besøket ikke finnes |
+| POST | `/broadcast` | JWT | Attendance.Checkin or Attendance.Edit | Send tekstmelding til husstandens voksne for alle som fortsatt er innsjekket til en tjeneste (dagens besøk for `serviceId` uten utsjekkingstidspunkt). Body: `{ serviceId, message }` (`message` opptil 480 tegn). Returnerer `{ sent, failed, skippedOptedOut, skippedNoPhone }`, med `sent: 0` når ingen er innsjekket. Begrenset til 10 kringkastinger per menighet per time (`429`); `400` av samme grunner som `/page` |
+
+## Oppmøtetall
+
+Basissti: `/attendance/headcounts`
+
+Manuelt registrerte oppmøtetall: et antall personer for en tjeneste, tjenestetid eller gruppe på en dato.
+
+| Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
+|--------|------|------|------------|-------------|
+| GET | `/` | JWT | Attendance.View | Liste oppmøtetall, nyeste dato først. Filtrer med `?serviceTimeId=` eller `?groupId=`. Den ufiltrerte listen inkluderer også `serviceName` og `serviceTimeName` |
+| GET | `/:id` | JWT | Attendance.View | Hent et oppmøtetall etter ID |
+| POST | `/` | JWT | Attendance.Edit | Opprett eller oppdater oppmøtetall (batch). Hvert element trenger `headcountDate`, en `value` som er et heltall på null eller mer, og minst én av `serviceId`, `serviceTimeId` eller `groupId` (`campusId` er valgfri); ellers `400`. Nye rader registrerer den som kaller som `enteredBy` |
+| DELETE | `/:id` | JWT | Attendance.Edit | Slett et oppmøtetall |
+
+## Etikettmaler
+
+Basissti: `/attendance/labeltemplates`
+
+Designbare etikettoppsett for innsjekking. Hver mal har et `name`, `labelType`, `width`, `height`, `content` og et flagg `isDefault`; en menighet har høyst én standard per `labelType`.
+
+| Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
+|--------|------|------|------------|-------------|
+| GET | `/` | JWT | Attendance.View or Attendance.Checkin | Liste menighetens etikettmaler, sortert etter navn |
+| GET | `/:id` | JWT | Attendance.View or Attendance.Checkin | Hent en etikettmal etter ID |
+| POST | `/` | JWT | Attendance.Edit | Opprett eller oppdater etikettmaler (batch). Når en mal lagres med `isDefault` satt, fjernes `isDefault` fra menighetens andre maler med samme `labelType` |
+| DELETE | `/:id` | JWT | Attendance.Edit | Slett en etikettmal |
 
 ## Relaterte sider
 
+- [Innsjekkinger](../../architecture/check-ins.md) — Hvordan innsjekking fungerer på tvers av kiosk-, medlems- og admin-appene
 - [Medlemskap-endepunkter](./membership.md) — Personer, grupper, roller og kirkeadministrasjon
 - [Autentisering og tillatelser](./authentication.md) — Innloggingsflyt, JWT, tillatelsesmodell
 - [Modulstruktur](../module-structure.md) — Kodeorganiseringsmønstre

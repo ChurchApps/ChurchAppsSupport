@@ -30,6 +30,8 @@ description: "在 B1 Admin 中设置角色，控制员工和志愿者可以查�
 2. 点击 **Roles**（角色）。
 3. 角色页面会显示你教会当前已定义的所有角色。**Members**（成员）列会显示每个角色中的用户数量，**(Everyone)**（所有人）一行显示为 **All users**（所有用户）。
 
+访问角色页面需要 **People and Groups**（人员与小组）版块中的 **View Roles and Users**（查看角色和用户）权限；进行任何更改则需要 **Edit Roles and Users**（编辑角色和用户）权限。仅拥有 **View Roles and Users**、但没有 **Edit Church Settings**（编辑教会设置）的人员，在跳转菜单中仍会看到 **Settings**，但它会直接打开此角色页面。**Add role** 按钮和 **(Everyone)** 一行仅对有权编辑角色的人员显示，而角色行上的 **Edit** 链接还需要查看人员的权限。
+
 ## 创建角色 {#creating-a-role}
 
 点击角色页面顶部的 **Add role**（添加角色）。菜单中提供以下选项：
@@ -78,12 +80,32 @@ description: "在 B1 Admin 中设置角色，控制员工和志愿者可以查�
 **Donations**（奉献）版块包含以下权限：
 
 - **View Donation Summaries**（查看奉献汇总）-- 查看奉献版块，包括汇总、批次、基金、活动和奉献报告页面。
-- **View Donations**（查看奉献）-- 查看单笔奉献记录，例如某个批次中的各笔奉献。
-- **Edit Donations**（编辑奉献）-- 完全控制：添加、编辑和删除奉献及批次，并[关闭和重新打开批次](../donations/batches.md#closing-and-reopening-a-batch)。
+- **View Donations**（查看奉献）-- 查看单笔奉献记录，例如某个批次中的各笔奉献，以及[失败的奉献](../donations/failed-gifts.md)页面。
+- **Edit Donations**（编辑奉献）-- 完全控制：添加、编辑和删除奉献及批次，[关闭和重新打开批次](../donations/batches.md#closing-and-reopening-a-batch)，重试失败的奉献，并运行 [Stripe 导入](../donations/stripe-import.md)。
 - **Enter Donations**（录入奉献）-- 添加批次，并录入、编辑或删除奉献，但仅限于仍处于开放状态的批次。只拥有此权限的人员无法删除批次、关闭或重新打开批次，也无法更改通过在线奉献进入的奉献记录。
 - **Edit Settings**（编辑设置）-- 管理奉献设置。
 
-拥有 **Enter Donations** 但没有 **View Donation Summaries** 的人员，在 **Donations** 下只能看到 **Batches**（批次）页面。请为点票团队同时授予 **Enter Donations** 和 **View Donations**，以便他们能够打开批次并查看自己录入的奉献。详情请参阅[谁可以更改批次](../donations/batches.md#who-can-change-a-batch)。
+拥有 **Enter Donations** 但没有 **View Donation Summaries** 的人员，在 **Donations** 下只能看到 **Batches**（批次）页面。请为点票团队同时授予 **Enter Donations** 和 **View Donations**，以便他们能够打开批次并查看自己录入的奉献。详情请参阅[谁可以更改批次](../donations/batches.md#who-can-change-a-batch)，每个奉献页面的可见范围请参阅[奉献——谁可以看到什么](../donations/index.md#who-can-see-what)。
+
+### 内容权限 {#content-permissions}
+
+**Content**（内容）版块涵盖网站、讲道、日历和报名：
+
+- **Edit Content**（编辑内容）——编辑网站页面、区块和外观、日历和活动、会员门户导航以及推送通知。大多数日历和网站页面都需要此权限。
+- **Edit Services**（编辑礼拜）——在讲道下管理直播时间和直播设置。这与 **Attendance**（出勤）版块中的 **Edit Services** 是不同的权限，后者控制出勤设置（校区、礼拜和礼拜时间）；授予时请检查版块标题。
+- **View Registrations**（查看报名）和 **Edit Registrations**（编辑报名）——查看某个活动的报名名单，或另外记录付款、退款和取消。参见[管理报名](../calendars/managing-registrations.md)。
+- **Resolve Calendar Conflicts & Approvals**（解决日历冲突与审批）——在[审批](../calendars/approvals.md)页面批准或拒绝场地、资源和活动申请。
+- **Edit Church Settings**（编辑教会设置）——打开设置页面，包括校区、[自定义配置包](./customizations.md)（自定义字段）和[批次](./batches.md)。
+
+### 各区域权限说明位置 {#where-each-areas-permissions-are-explained}
+
+本站的多个章节列出了每项权限可解锁的具体按钮：
+
+- [小组页面——谁可以做什么](../groups/group-page.md#who-can-do-what)
+- [表单访问与权限](../forms/form-access.md)
+- [出勤——谁能看到什么](../attendance/index.md#who-sees-what)
+- [奉献——谁可以看到什么](../donations/index.md#who-can-see-what)
+- [事工、团队与计划类型](../serving/ministries-and-teams.md)（服事方面），以及[工作流](../serving/workflows.md)中的查看、编辑和管理层级
 
 ### 仅限人员姓名 {#people-names-only}
 

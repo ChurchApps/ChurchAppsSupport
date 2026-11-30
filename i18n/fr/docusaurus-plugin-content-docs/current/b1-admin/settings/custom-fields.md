@@ -1,35 +1,39 @@
 ---
 title: "Champs personnalisés"
-description: "Définissez des champs personnalisés dans B1 Admin pour suivre des informations supplémentaires sur les personnes, comme les dates d'expiration des vérifications d'antécédents ou les tailles de chandails, puis effectuez des recherches et des filtres sur ces champs."
+description: "Suivez des informations supplémentaires sur les personnes dans B1 Admin, comme les dates d'expiration des vérifications d'antécédents ou les tailles de chandails, avec des champs personnalisés définis dans un pack de personnalisation, puis effectuez des recherches et des filtres sur ces champs."
 ---
 
 # Champs personnalisés
 
 <div class="article-intro">
 
-Les **champs personnalisés** vous permettent de suivre vos propres informations sur chaque fiche de personne — des éléments pour lesquels B1 ne dispose pas de champ intégré, comme une date d'expiration de vérification d'antécédents, une taille de chandail ou l'état d'un cours de baptême. Vous définissez un champ une seule fois dans les Paramètres, puis vous saisissez une valeur sur le profil de chaque personne et vous effectuez des recherches ou créez des listes à partir de ce champ. Cela remplace l'ancienne solution de contournement qui consistait à créer un formulaire de personne uniquement pour stocker une seule donnée personnalisée.
+Les **champs personnalisés** vous permettent de suivre vos propres informations sur chaque fiche de personne — des éléments pour lesquels B1 ne dispose pas de champ intégré, comme une date d'expiration de vérification d'antécédents, une taille de chandail ou l'état d'un cours de baptême. Vous définissez les champs de personne dans un [pack de personnalisation](./customizations.md), vous saisissez une valeur sur le profil de chaque personne, puis vous effectuez des recherches ou créez des listes à partir de ces champs. Cela remplace l'ancienne solution de contournement qui consistait à créer un formulaire de personne uniquement pour stocker une seule donnée personnalisée.
 
 </div>
 
-## Vidéo de formation {#training-video}
+## Vidéo de formation
 
 <YouTube id="yUfDEbp2HQ4" title="Champs personnalisés, modification en lot et exportation dans B1" next="Créer des groupes et ajouter des membres dans B1" nextUrl="/docs/b1-admin/groups/creating-groups" />
+
+:::info Les champs personnalisés ont été intégrés aux Personnalisations
+B1 Admin ne dispose plus d'une section **Champs personnalisés** distincte dans les Paramètres ; la vidéo montre donc un ancien écran. Les champs de personne sont désormais définis dans la section **Personnalisations**, de la même manière que les champs des groupes, des fonds, des dons et des autres fiches. Les champs créés par votre église dans l'ancien écran ont été transférés pour vous, avec leurs valeurs, dans un pack nommé **Champs personnalisés des personnes**. Les anciens liens vers **/settings/custom-fields** ouvrent la section Personnalisations.
+:::
 
 <div class="prereqs">
 <h4>Avant de commencer</h4>
 
-- Vous avez besoin de l'autorisation **Modifier les paramètres de l'église** pour ouvrir la page Paramètres (et pour enregistrer la liste des titres), ainsi que de l'autorisation de modification des **Personnes** pour définir des champs et saisir des valeurs. Toute personne disposant de l'autorisation de consultation des Personnes peut voir les valeurs. Voir [Rôles et autorisations](./roles-permissions.md).
+- Vous avez besoin de l'autorisation **Modifier les paramètres de l'église** pour ouvrir la page Paramètres, publier des packs de personnalisation et enregistrer la liste des titres. La saisie des valeurs sur une personne exige l'autorisation de modification des **Personnes**, et toute personne disposant de l'autorisation de consultation des Personnes peut voir les valeurs. Voir [Rôles et autorisations](./roles-permissions.md).
 - Décidez ce que vous voulez suivre et quel type convient le mieux (texte, nombre, date, oui/non ou liste de choix) avant de commencer.
 
 </div>
 
-## Ouvrir les champs personnalisés {#opening-custom-fields}
+## Ouvrir les Personnalisations
 
-Dans B1 Admin, ouvrez le [menu de navigation rapide](../introduction.md#getting-around-with-the-jump-menu) (la barre de recherche en haut à gauche), choisissez **Paramètres > Paramètres**, puis cliquez sur **Champs personnalisés** dans la liste de gauche pour atteindre la section **Champs personnalisés**. Vous pouvez aussi y accéder directement à l'adresse **/settings/custom-fields**. Vous verrez la liste de tous les champs que vous avez définis, avec leur **nom** et leur **type de champ**. Si vous n'en avez encore créé aucun, le panneau indique *« Aucun champ personnalisé n'a encore été ajouté. »*
+Dans B1 Admin, ouvrez le [menu de navigation rapide](../introduction.md#getting-around-with-the-jump-menu) (la barre de recherche en haut à gauche), choisissez **Paramètres > Paramètres**, puis cliquez sur **Personnalisations** dans la liste de gauche pour atteindre cette section. Elle énumère les packs de personnalisation de votre église, avec la version de chaque pack, un interrupteur **Activé** et des boutons pour le modifier, consulter son historique, le télécharger ou le supprimer. Sous la liste se trouvent la carte **Titres** et l'interrupteur **Mode sécurisé**.
 
-## Titres {#titles}
+## Titres
 
-La carte **Titres**, en haut de la section Champs personnalisés, énumère les titres proposés dans la case **Titre** lorsqu'une personne est ajoutée ou modifiée, dans B1 Admin et dans l'application B1 (l'éditeur de profil et le formulaire d'inscription des visiteurs). La liste contient au départ : M., Mme, Mlle, Mme, Dr, Prof., Rév. et Pasteur.
+La carte **Titres** de la section Personnalisations énumère les titres proposés dans la case **Titre** lorsqu'une personne est ajoutée ou modifiée, dans B1 Admin et dans l'application B1 (l'éditeur de profil et le formulaire d'inscription des visiteurs). La liste contient au départ : M., Mme, Mlle, Mme, Dr, Prof., Rév. et Pasteur.
 
 1. Saisissez un titre dans **Nouveau titre** (jusqu'à 10 caractères), par exemple *Diacre* ou *Ancien*, puis cliquez sur **Ajouter le titre**.
 2. Pour retirer un titre de la liste, cliquez sur le **×** de sa puce.
@@ -39,53 +43,53 @@ La carte **Titres**, en haut de la section Champs personnalisés, énumère les 
 La case Titre accepte toujours la saisie libre, de sorte que le personnel et les membres peuvent saisir un titre qui ne figure pas dans la liste. Retirer un titre de la liste ne modifie pas les personnes qui le possèdent déjà.
 :::
 
-## Ajouter un champ {#adding-a-field}
+## Ajouter ou modifier un champ
 
-1. Cliquez sur **Ajouter un champ**.
-2. Dans l'éditeur qui s'ouvre à droite, saisissez un **nom** — c'est l'étiquette que le personnel verra sur les profils de personnes et dans la recherche (par exemple, *Vérification d'antécédents expire le*).
-3. Choisissez un **type de champ** :
-   - **Zone de texte** — texte court libre.
-   - **Nombre entier** — nombres sans décimales (par exemple, un compte).
-   - **Décimal** — nombres pouvant comporter des décimales.
-   - **Date** — une date du calendrier.
-   - **Oui/Non** — une simple réponse par oui ou par non.
-   - **Choix multiple** — une liste de choix. Lorsque vous choisissez ce type, un **éditeur de choix** apparaît afin que vous ajoutiez chaque option que les personnes peuvent sélectionner.
-4. Cliquez sur **Enregistrer**.
+Les champs de personne se trouvent dans le JSON d'un pack, sous `objects.person.fields`. Chaque champ possède une `key` permanente, un `label` (le nom que voit le personnel) et un `type` :
 
-Le champ est désormais disponible sur le profil de chaque personne.
+| Type | Ce qu'il contient | Ancien type de champ personnalisé |
+|---|---|---|
+| `text` | Texte court libre | Zone de texte |
+| `number` | Un nombre entier | Nombre entier |
+| `decimal` | Un nombre pouvant comporter des décimales | Décimal |
+| `date` | Une date du calendrier | Date |
+| `boolean` | Une réponse oui ou non | Oui/Non |
+| `select` | Une liste de choix (indiquez ses options dans `choices`) | Choix multiple |
 
-:::info
-Les types de champs sont les mêmes que ceux des [questions de formulaire](../forms/creating-forms.md), de sorte que les valeurs se comportent de façon cohérente dans toute l'application B1.
+Déclarer un champ ne fait que le créer. Le pack doit aussi placer le champ à l'endroit où il s'affiche (par exemple les détails à côté des coordonnées de la personne) et à l'endroit où il se modifie (le formulaire **Modifier** de la personne). [Personnalisations](./customizations.md) explique comment faire, avec des exemples complets que vous pouvez copier.
+
+Pour ajouter un champ à ceux qui ont été transférés depuis l'ancien écran :
+
+1. Dans la section Personnalisations, cliquez sur le bouton **Modifier le JSON** (crayon) du pack **Champs personnalisés des personnes**. Si votre église n'a jamais eu de champs personnalisés, cliquez plutôt sur **Ajouter un pack** et partez d'un pack de démarrage ou de l'un des exemples.
+2. Ajoutez le champ dans `objects.person.fields`, puis ajoutez-le à l'emplacement `identity.details` de `person.overview` et à l'emplacement `custom.sections` de `person.edit`, de la même manière que les champs existants y sont listés.
+3. Corrigez les erreurs affichées par l'éditeur (chacune indique l'endroit exact dans le JSON), puis cliquez sur **Publier**. Un message confirme la nouvelle version.
+
+Pour renommer un champ, modifiez son `label`, et non sa `key` : les valeurs sont enregistrées par clé, donc une nouvelle clé commence vide.
+
+:::tip
+Vous n'avez pas besoin d'écrire le JSON vous-même. Cliquez sur **Télécharger .json** sur le pack, donnez le fichier et la page [Personnalisations](./customizations.md) à un assistant IA, puis décrivez le champ souhaité. Collez sa réponse dans l'éditeur, qui la vérifie avant toute publication.
 :::
 
-## Modifier un champ {#editing-a-field}
+## Supprimer un champ
 
-Cliquez sur n'importe quelle ligne de champ dans la liste pour la rouvrir dans l'éditeur. Modifiez le nom, le type ou les choix, puis cliquez sur **Enregistrer**.
+Supprimez le champ du pack (ainsi que les emplacements où il est affiché), puis publiez. Le champ est archivé : il disparaît des profils, des formulaires et de la recherche, mais ses valeurs enregistrées sont conservées. La suppression d'un pack entier fonctionne de la même manière : les champs définis uniquement par ce pack sont archivés, et leurs valeurs sont conservées. Chaque pack conserve son historique de versions, de sorte que **Historique / Restaurer** permet de revenir à une version antérieure.
 
-:::warning
-Modifier le **type de champ** d'un champ qui contient déjà des valeurs (par exemple, de Zone de texte à Date) peut laisser les valeurs saisies dans un format qui ne correspond plus au nouveau type. Changez les types avec précaution une fois que le personnel a commencé à remplir le champ.
-:::
+## Saisir des valeurs pour une personne
 
-## Supprimer un champ {#deleting-a-field}
-
-Ouvrez un champ pour le modifier et cliquez sur **Supprimer**. Une confirmation vous sera demandée : *« Êtes-vous sûr de vouloir supprimer ce champ personnalisé ? Ses valeurs enregistrées seront aussi supprimées. »* Supprimer un champ retire définitivement celui-ci **et toutes les valeurs qui y sont enregistrées** pour toutes les personnes — cette action est irréversible.
-
-## Saisir des valeurs pour une personne {#filling-in-values-on-a-person}
-
-Dès qu'au moins un champ personnalisé existe, ses valeurs se trouvent directement à côté des informations intégrées de la fiche de chaque personne : vous les consultez avec les coordonnées de la personne, à gauche de son profil, et vous les modifiez dans le même formulaire que pour le reste des informations de la personne. Rien de supplémentaire n'apparaît tant que vous n'avez pas défini votre premier champ.
+Chaque champ s'affiche à l'endroit où son pack le place. Les champs transférés depuis l'ancien écran Champs personnalisés se trouvent avec les informations intégrées de la fiche de chaque personne.
 
 1. Ouvrez la fiche d'une personne dans **Personnes**.
 2. Cliquez sur le bouton **Modifier** à gauche du profil, sous les coordonnées de la personne.
-3. Faites défiler jusqu'à la zone **Champs personnalisés**, au bas du formulaire de modification, et saisissez une valeur pour chaque champ. Chaque champ affiche le contrôle correspondant à son type — un sélecteur de date pour les champs Date, une liste oui/non pour les champs Oui/Non, une liste de choix pour Choix multiple, etc.
+3. Faites défiler jusqu'au bas du formulaire de modification et saisissez une valeur pour chaque champ. Chaque champ affiche le contrôle correspondant à son type : un sélecteur de date pour les champs date, un choix oui/non pour les champs oui/non, une liste de choix pour les champs à liste, etc.
 4. Cliquez sur **Enregistrer**. Les valeurs de vos champs personnalisés sont enregistrées avec le reste des informations de la personne.
 
-De retour sur le profil, tout champ ayant une valeur apparaît maintenant sous les coordonnées de la personne sous la forme *Nom du champ : valeur* (les réponses Oui/Non s'affichent comme *Oui* ou *Non*, et Choix multiple affiche l'étiquette de l'option). Les champs laissés vides sont simplement masqués. Pour retirer une valeur, modifiez la personne, effacez le champ et enregistrez — une valeur vide est supprimée de la fiche plutôt que stockée comme vide.
+De retour sur le profil, tout champ ayant une valeur s'affiche sous les coordonnées de la personne. Les champs laissés vides sont masqués.
 
 :::tip
-Le cas d'usage classique concerne la sécurité des bénévoles : créez un champ **Date** nommé *Vérification d'antécédents expire le*, saisissez la date de chaque bénévole, puis créez une [liste enregistrée](../people/lists.md) qui signale toute personne dont la date est dépassée.
+Le cas d'usage classique concerne la sécurité des bénévoles : créez un champ **date** nommé *Vérification d'antécédents expire le*, saisissez la date de chaque bénévole, puis créez une [liste enregistrée](../people/lists.md) qui signale toute personne dont la date est dépassée.
 :::
 
-## Rechercher et créer des listes à partir des champs personnalisés {#searching-and-building-lists-on-custom-fields}
+## Rechercher et créer des listes à partir des champs personnalisés
 
 Les champs personnalisés sont entièrement consultables :
 
@@ -100,17 +104,28 @@ Les champs personnalisés sont entièrement consultables :
 
 Enregistrez toute recherche sur un champ personnalisé comme une [liste](../people/lists.md). Les listes sont des requêtes dynamiques : une liste construite sur *Vérification d'antécédents expire le est antérieur à aujourd'hui* revérifie chaque personne à chaque ouverture — aucun entretien manuel n'est nécessaire.
 
-## Afficher un champ personnalisé comme colonne {#showing-a-custom-field-as-a-column}
+## Afficher un champ personnalisé comme colonne
 
 Pour voir les valeurs d'un champ pour tout le monde à la fois, ajoutez-le comme colonne sur la page **Personnes**. Passez **Afficher sous forme** à **Tableau**, cliquez sur l'icône **Sélectionner les colonnes** dans l'en-tête de la page, passez à l'onglet **Personnalisé** et cochez le champ. La valeur de chaque personne apparaît dans sa propre colonne, à côté des colonnes intégrées. Voir [Afficher les champs personnalisés en colonnes](../people/searching-people.md#showing-custom-fields-as-columns).
 
-## Ce qui se passe lors d'une fusion {#what-happens-on-merge}
+## Exporter les champs personnalisés
+
+Le bouton **Exporter** de la page **Personnes** inclut vos champs personnalisés. Le fichier `people.csv` reçoit une colonne pour chaque champ, placée après les colonnes standard et intitulée du nom du champ. Les dates sont écrites au format court, les réponses Oui/Non sous la forme *Oui* ou *Non*, et les réponses à choix multiple sous la forme du libellé de l'option. Voir [Exporter depuis la page Personnes](../people/exporting-data.md#exporting-from-the-people-page).
+
+## Définir un champ personnalisé depuis un flux de travail
+
+Une étape de [flux de travail](../serving/workflows.md) peut remplir un champ personnalisé à votre place. Ajoutez une action **Définir le champ** à l'étape, choisissez le champ sous **Champs personnalisés**, puis choisissez la valeur. La zone de valeur correspond au type du champ : un champ Oui/Non propose **Oui** et **Non**, et un champ à choix multiple propose ses options. Voir [Définir un champ](../serving/workflows.md#setting-a-field).
+
+Si vous supprimez un champ personnalisé utilisé par une action **Définir le champ**, cette action ne définit plus rien. L'éditeur d'étapes signale le problème par le message *Ce champ personnalisé n'existe plus, donc rien ne sera défini. Choisissez un autre champ.*
+
+## Ce qui se passe lors d'une fusion
 
 Lorsque vous [fusionnez deux fiches de personnes](../people/adding-people.md), les valeurs des champs personnalisés sont reprises automatiquement. La personne que vous conservez garde ses propres valeurs ; pour tout champ où seule la personne retirée avait une valeur, cette valeur est copiée afin de ne rien perdre.
 
-## Articles connexes {#related-articles}
+## Articles connexes
 
 - [Rechercher des personnes](../people/searching-people.md) — recherche avancée, y compris la catégorie Champs personnalisés, et affichage des champs personnalisés en colonnes
 - [Listes enregistrées](../people/lists.md) — enregistrer une recherche sur un champ personnalisé et la relancer en direct
+- [Personnalisations](./customizations.md) — rédiger le pack qui définit et place vos champs
 - [Rôles et autorisations](./roles-permissions.md) — qui peut définir des champs et modifier les valeurs
 - [Créer des formulaires](../forms/creating-forms.md) — pour la collecte de données en plusieurs questions, lorsqu'un formulaire complet convient mieux que des champs isolés

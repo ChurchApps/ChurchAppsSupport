@@ -37,7 +37,7 @@ La dashboard delle donazioni è la vista **Dashboard** della pagina **Riepilogo*
 Se le donazioni del periodo sono state fatte in più di una valuta, i totali dei KPI vengono convertiti nella valuta della tua chiesa e sotto le schede compare una nota **Convertito ai tassi di cambio correnti**. Vedi [Supporto multi-valuta](./multi-currency.md#converted-totals) per i dettagli.
 
 :::info
-La dashboard mostra dati aggregati sulle donazioni. Non include i nomi dei singoli donatori. Per i dettagli a livello di donatore, usa la pagina [Lotti](batches.md).
+La dashboard mostra dati aggregati sulle donazioni. Non include i nomi dei singoli donatori. Per i dettagli a livello di donatore, usa la pagina [Lotti](batches.md) oppure apri la [scheda persona](person-giving.md) del donatore. Vengono conteggiate solo le donazioni completate: le donazioni rimborsate, gli addebiti ricorrenti falliti e le donazioni bancarie ancora in sospeso restano esclusi dai KPI, dal grafico e dalla vista Donatori inattivi.
 :::
 
 ## Donatori inattivi {#lapsed-givers}
@@ -69,6 +69,8 @@ Puoi esportare i dati delle donazioni da più punti:
 - **Pagina Riepilogo** -- scarica un CSV dei totali delle donazioni per settimana, mese o trimestre e fondo
 - **Pagina di dettaglio del lotto** -- scarica un CSV delle singole donazioni con i dettagli dei donatori
 - **Pagina di dettaglio del fondo** -- scarica lo storico delle donazioni di un fondo specifico
+- **Scheda persona** -- scarica le donazioni di un donatore per un anno, o per tutti gli anni, con **CSV** nella sua vista delle donazioni (vedi [Donazioni nella scheda persona](person-giving.md#the-giving-view))
+- **Pagina di dettaglio della campagna** -- scarica l'elenco delle promesse per una campagna
 
 :::tip
 Per il reporting di fine anno, combina l'esportazione della pagina Riepilogo con lo strumento [Ricevute di donazione](giving-statements.md) per ottenere sia gli andamenti aggregati sia le ricevute dei singoli donatori.

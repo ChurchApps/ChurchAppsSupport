@@ -32,3 +32,4 @@ Se hai già un account ChurchApps da B1.church, puoi accedere a Lessons.church c
 - [Creazione di un account](./creating-account.md) -- Istruzioni passo-passo per la registrazione
 - [Panoramica del portale](./portal-overview.md) -- Impara a orientarti nella dashboard della chiesa
 - [Configurazione delle classi](../classrooms/setting-up-classrooms.md) -- Crea la tua prima classe dopo esserti orientato
+- [Sfogliare i contenuti](../browsing/index.md) -- Esplora la libreria prima di accedere

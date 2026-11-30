@@ -29,8 +29,9 @@ Volete che il piano corrente si riproduca da solo a un orario stabilito? In Free
 3. Una volta abbinata, FreePlay carica il piano corrente e scarica tutti i contenuti multimediali associati
 4. Premete **Avvia piano** per iniziare la riproduzione
 
-La TV resta abbinata al tipo di piano. Ogni settimana, riprende automaticamente l'ultimo piano e i suoi contenuti.
+La TV resta abbinata al tipo di piano. Ogni settimana, riprende automaticamente l'ultimo piano e i suoi contenuti. Una voce **Piano di oggi** in cima alla barra laterale vi riporta in qualsiasi momento alla schermata di download del piano. Vedere [Riprodurre il piano di oggi](./playing-todays-plan.md).
 
 ## In questa sezione
 
 - **[Abbinare il vostro dispositivo](./device-pairing.md)** -- Come generare e inserire il codice di abbinamento
+- **[Riprodurre il piano di oggi](./playing-todays-plan.md)** -- La schermata Piano di oggi, Avvia piano, l'aggiornamento orario e come disattivare la Modalità Piano

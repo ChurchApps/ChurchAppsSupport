@@ -22,26 +22,32 @@ Når en TV er koblet til en kalender, kjører FreePlay den for deg. Den laster n
 ## Hva TV-en gjør av seg selv
 
 - **Åpner rett til planen** - Når en koblet TV starter FreePlay, går den rett til den planlagte spilleren
-- **Laster ned på forhånd** - FreePlay laster ned alle filer som er planlagt for de neste 7 dagene, pluss standard loop, og spiller fra disse nedlastingene
+- **Laster ned på forhånd** - FreePlay laster ned alle filer som er planlagt for de neste 7 dagene, pluss standard loop, og spiller fra disse nedlastingene. Standard loop og de neste tre dagene kommer først
 - **Spiller etter klokken** - Ved hver planlagte starttid bytter skjermen til det innholdet. Når ingenting er planlagt, spiller den gruppens standard loop
-- **Sjekker etter endringer** - FreePlay sjekker FreePlay Admin for endringer i kalenderen regelmessig og laster ned alt nytt
-- **Retter dårlige filer** - Hvis en nedlastet fil ikke vil spille, hopper FreePlay over den og laster den ned igjen
+- **Sjekker etter endringer** - FreePlay sjekker FreePlay Admin for endringer i kalenderen omtrent hvert 10. minutt mens den spiller, og igjen hver gang appen starter. Den laster ned alt nytt og sletter filer som ikke lenger står i kalenderen
+- **Hopper over det som ikke er der ennå** - Et element der filen ikke er ferdig nedlastet, hoppes over til den kommer
+- **Retter dårlige filer** - Hvis en nedlastet fil ikke vil spille, tas den ut av rotasjonen og lastes ned igjen
+- **Rapporterer tilbake** - Etter hver sjekk forteller TV-en FreePlay Admin hva den spiller, hvor mye som er lastet ned, og hvor mye lagringsplass som er ledig, og det er dette **Screens**-siden viser
+
+En TV slutter å laste ned når mindre enn omtrent 300 MB lagringsplass er ledig. Se [Nedlastinger og lagring](../getting-started/downloads-and-storage.md).
 
 Før de første filene kommer, viser skjermen **Loading schedule...** eller **Downloading X of Y files**. Hvis ingenting er planlagt og gruppen ikke har en standard loop, viser den **Nothing is scheduled right now**.
 
 ## Info-panelet
 
-Trykk **Velg** på fjernkontrollen for å åpne info-panelet. Det lukkes av seg selv etter noen sekunder. Panelet viser:
+Trykk **Velg** på fjernkontrollen for å åpne info-panelet. Det lukkes av seg selv etter omtrent 8 sekunder, eller du kan trykke **Tilbake** for å lukke det tidligere. Panelet viser:
 
-- **Øverst til høyre** - **Ready through** etterfulgt av en dato når alt til og med den datoen er lastet ned, eller **Downloading** mens filer fortsatt kommer inn. Under det, hvor mange filer som er lastet ned og en fremdriftslinje
-- **Nederst til venstre** - Navnet på det som spilles (eller **Default loop**), hvilket element som er på skjermen, og hva som kommer neste og når
-- **Last checked** - Når FreePlay sist sjekket etter endringer i planen
+- **Øverst til høyre** - **Ready through** etterfulgt av en dato når alt til og med den datoen er lastet ned, eller **Downloading** mens filer fortsatt kommer inn. Under det, **N av M filer lastet ned** og en fremdriftslinje
+- **Nederst til venstre** - Navnet på det som spilles (eller **Default loop**), **item X of Y** (element X av Y), og **next:** tittelen og tidspunktet for det som kommer
+- **Last checked** - En linje som **Manifest #12 · last checked 3 min ago**, som forteller deg når FreePlay sist sjekket etter endringer i planen
 
 Panelet har også tre knapper:
 
-- **Pin This Playlist** - Behold det gjeldende innholdet som spiller i en loop og ignorer kalenderen. Velg **Unpin Playlist** for å gå tilbake til planen
-- **Browse Content** - Forlat den planlagte spilleren for å bla i de tilkoblede leverandørene dine
+- **Pin This Playlist** - Behold det gjeldende innholdet som spiller i en loop og ignorer kalenderen. Velg **Unpin Playlist** for å gå tilbake til planen. En festet TV slutter også å sjekke klokken, så løsne den når du er ferdig
+- **Browse Content** - Forlat den planlagte spilleren og åpne biblioteket til din første tilkoblede leverandør, eller skjermen **Content Providers** hvis ingen er tilkoblet
 - **Settings** - Åpne FreePlay-innstillinger, der du kan [koble fra eller koble til en annen kalender](./pairing-a-screen.md#changing-or-unpairing-from-the-tv)
+
+Avspillingen fortsetter bak panelet.
 
 :::tip
 For å gå tilbake til planen etter å ha bladd, trykk **Tilbake** på fjernkontrollen fra skjermen **Innholdsleverandører**, eller åpne **Innstillinger**, velg **Koble til en kalender**, og velg **Back to schedule**. En koblet TV går også tilbake til den planlagte spilleren hver gang FreePlay kommer tilbake i forgrunnen, og den åpner alltid den planlagte spilleren.
@@ -64,7 +70,7 @@ Neste og forrige holder seg innenfor innholdet som spiller nå. De går bare run
 
 ### Hoppe til et lysbilde
 
-Trykk **Opp** for å åpne lysbilde-oversikten. Den viser hvert element i gjeldende spilleliste eller leksjon. Gå til det du vil ha og trykk **Velg** for å hoppe rett dit.
+Trykk **Opp** for å åpne lysbilde-oversikten. Den viser hvert element i gjeldende spilleliste eller leksjon, med elementet på skjermen merket **NOW PLAYING**. Gå til det du vil ha og trykk **Velg** for å hoppe rett dit, eller trykk **Tilbake** for å lukke den. Elementer der filene ikke er lastet ned ennå, kan ikke hoppes til. Elementet på skjermen starter på nytt fra begynnelsen når oversikten lukkes.
 
 ## Lærerstyrte leksjoner
 
@@ -74,10 +80,11 @@ En lærerstyrt leksjon blir på skjermen forbi sitt planlagte sluttidspunkt til 
 
 ## Presentere fra en nettleser {#presenting-from-a-browser}
 
-Du kan også spille en skjermgruppes kalender i en nettleser. I FreePlay Admin åpner du skjermen fra siden **Screens** og klikker **Present in browser**. Nettleseren følger den skjermens kalender på samme måte som TV-en, og kontrollfeltet viser hva som kommer neste. Bruk **Mellomrom** for å pause, **←** / **→** for å hoppe, **F** for fullskjerm, og **Esc** for å avslutte.
+Du kan også spille en skjermgruppes kalender i en nettleser. I FreePlay Admin åpner du skjermen fra siden **Screens** og klikker **Present in browser**, eller klikker **Present** på skjermens rad. Nettleseren følger den skjermens kalender på samme måte som TV-en: den bytter innhold til planlagte tidspunkter, går i loop eller spiller én gang etter planen, og faller tilbake til gruppens standard loop. Lærerstyrte leksjoner venter på **→**-tasten, og linjen viser **Holding last slide** når den siste er nådd. Bruk **Mellomrom** for å pause, **←** / **→** for å hoppe, **F** for fullskjerm, og **Esc** for å avslutte. Flytt musen for å vise kontrollfeltet. Det leser **Following Lobby left's calendar · next:** med navnet og tidspunktet for neste plan, og angir elementet på skjermen som **2 of 8 — title**. Det skjules igjen etter noen sekunder. Når du strømmer over internett, laster ikke nettleseren ned på forhånd slik TV-en gjør, så den trenger en tilkobling hele tiden.
 
 ## Relaterte artikler
 
 - **[Planlegge kalenderen](./scheduling-the-calendar.md)** - Bestem hva som spilles og hva som skjer når den er ferdig tidlig
 - **[Administrere skjermer og grupper](./managing-screens.md)** - Sjekk hver skjerms nedlastinger fra FreePlay Admin
+- **[Nedlastinger og lagring](../getting-started/downloads-and-storage.md)** - Hvordan FreePlay frigjør plass når en TV blir full
 - **[Spille av innhold](../content-providers/playing-content.md)** - Kontroller for avspilling når du spiller av innhold selv

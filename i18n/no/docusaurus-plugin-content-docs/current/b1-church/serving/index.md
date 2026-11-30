@@ -19,6 +19,8 @@ Tjenestedelen på B1.church lar deg bla gjennom frivillige muligheter og melde d
 - **Se planene dine** -- Se kommende og tidligere [tjenesteoppdrag](../plans/viewing-plans.md).
 - **Svar på oppdrag** -- Aksepter eller avslå verv du er satt opp på, fra Planer-siden eller seksjonen **Du tjenestegjør** på Hjem. Hvis planene dine endrer seg etter at du har akseptert, kan du [trekke deg fra et akseptert oppdrag](../plans/viewing-plans.md#declining-an-accepted-assignment) til gudstjenesten er over.
 - **Fjern påmeldinger** -- Avbestill en selvpåmelding hvis planene dine endrer seg (før fristen).
+- **Se konflikter før du melder deg på** -- I medlemsportalen merkes ledige verv når du allerede tjenestegjør den dagen eller har satt datoen som fravær. Se [Konfliktflagg](./volunteer-signup.md#conflict-flags-in-the-member-portal).
+- **Angi planleggingspreferanser og abonner på kalenderen din** -- Fra Planer-siden angir du hvor ofte og når du helst vil tjenestegjøre, og legger de godkjente tjenestetidene dine til i kalenderappen din. Se [Vise planer](../plans/viewing-plans.md#scheduling-preferences).
 
 ## Slik fungerer det {#how-it-works}
 

@@ -44,7 +44,7 @@ Mailchimp audience को अपने-आप B1 के साथ सिंक �
 4. संबंधित events पहले से चुने हुए होते हैं; जो नहीं चाहिए उन्हें अनचेक करें (जैसे person events चालू रखें पर group tags छोड़ दें)।
 5. सेव करें। B1 स्वीकार करने से पहले Mailchimp के विरुद्ध key और audience सत्यापित करता है — टाइपो तुरंत कारण के साथ विफल होता है।
 
-webhook फिर से खोलें और कभी भी connection फिर से सत्यापित करने के लिए **Send Test Event** पर क्लिक करें (Mailchimp के लिए यह नमूना subscriber भेजने के बजाय आपकी key और audience जाँचता है)। हर सिंक प्रयास webhook की delivery history में Mailchimp के वास्तविक जवाब के साथ दर्ज होता है, और विफल deliveries लगभग पाँच दिनों तक backoff के साथ अपने-आप फिर से प्रयास होते हैं।
+webhook फिर से खोलें और कभी भी connection फिर से सत्यापित करने के लिए **Send Test Event** पर क्लिक करें (Mailchimp के लिए यह नमूना subscriber भेजने के बजाय आपकी key और audience जाँचता है)। हर सिंक प्रयास webhook की delivery history में Mailchimp के वास्तविक जवाब के साथ दर्ज होता है, और विफल deliveries लगभग ग्यारह दिनों तक backoff के साथ अपने-आप फिर से प्रयास होते हैं।
 
 ## प्रारंभिक इंपोर्ट {#initial-import}
 
@@ -64,9 +64,9 @@ connector चालू होने के क्षण से *बदलाव�
 - **Tag के नाम group/list के नाम हैं।** group या list का नाम बदलने पर नए नाम से tagging शुरू होती है; पुराना tag मौजूदा subscribers पर तब तक रहता है जब तक Mailchimp में हटाया न जाए।
 - **Mailchimp की contact सीमाएँ अब भी लागू होती हैं** — जो सिंक free-tier audience को उसकी सीमा से ऊपर धकेलता है, वह delivery history में `Member limit reached` त्रुटियाँ दर्ज करेगा।
 
-## अन्य रेसिपी (Zapier / Make) {#other-recipes-zapier--make}
+## अन्य रेसिपी (Zapier) {#other-recipes-zapier}
 
-audience सिंक से आगे की कोई भी चीज़ — `donation.created` पर giving देने वालों को tag करना, Mailchimp → B1 की उल्टी दिशा, या पूरी तरह अलग email platform (Constant Contact, Brevo, आदि) पर सिंक — अब भी [Zapier](../zapier.md) या [Make](../make.md) के माध्यम से उपलब्ध है, जो उन्हीं webhook events पर trigger होते हैं:
+audience सिंक से आगे की कोई भी चीज़ — `donation.created` पर giving देने वालों को tag करना, Mailchimp → B1 की उल्टी दिशा, या पूरी तरह अलग email platform (Constant Contact, Brevo, आदि) पर सिंक — अब भी [Zapier](../zapier.md) के माध्यम से उपलब्ध है, जो उन्हीं webhook events पर trigger होता है:
 
 - **Giving देने वालों को tag करें:** B1 *New Donation* → B1 *Find Person* → Mailchimp *Add Subscriber to Tag* (`Gave-2026`)
 - **दो-तरफ़ा:** Mailchimp *New Subscriber* → B1 *Create Person*

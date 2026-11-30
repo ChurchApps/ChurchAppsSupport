@@ -27,7 +27,8 @@ Narito ang available sa seksyon ng pagbibigay:
 - **Magbayad gamit ang card o bank account** -- Ligtas na pinoproseso ang mga donasyon ng payment provider ng iyong simbahan (karamihan ng simbahan ay gumagamit ng Stripe). Maaari kang magbayad gamit ang credit o debit card, at depende sa provider, bank account, mobile money, o PayPal at Venmo. Available din ang mga tagubilin sa ACH bank payment.
 - **Mag-set up ng paulit-ulit na donasyon** -- Maaaring mag-iskedyul ng awtomatikong paulit-ulit na donasyon ang mga naka-log in na miyembro para hindi ka makaligtaan ng regalo.
 - **Tingnan ang kasaysayan ng donasyon** -- Makita ang kumpletong listahan ng iyong mga nakaraang donasyon, kasama ang petsa, paraan, pondo, at halaga.
-- **Mag-print ng giving statement** -- Gumawa ng printable na giving statement para sa kasalukuyan o nakaraang taon para sa iyong mga talaan sa buwis.
+- **Mag-print ng giving statement** -- Gumawa ng printable na giving statement para sa anumang taong nagbigay ka, para sa iyong mga talaan sa buwis.
+- **Pledge to a campaign** -- Kapag nagpapatakbo ng giving campaign ang iyong simbahan at pinapayagan ito, gumawa o i-update ang pledge mula sa campaign card sa pahinang Giving.
 - **Pamahalaan ang mga paraan ng pagbabayad** -- Mag-save at mamahala ng iyong mga paraan ng pagbabayad para mas mabilis magbigay sa hinaharap.
 
 Maaaring limitahan ng iyong simbahan kung aling mga taon ng kasaysayan ng pagbibigay ang nakikita ng mga miyembro, o itago ito, at maaari itong magdagdag ng giving note na makikita sa iyong pahinang Giving at mga statement. Tingnan ang [Kasaysayan ng Donasyon](./donation-history.md#if-your-church-limits-giving-history).

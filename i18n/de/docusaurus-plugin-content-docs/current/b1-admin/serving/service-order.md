@@ -30,6 +30,8 @@ Die Gottesdienstordnung legt den Ablauf der Elemente in Ihrem Gottesdienst fest.
 2. Klicken Sie auf eine **Planart** und öffnen Sie dann einen bestimmten **Plan**.
 3. Die Planseite zeigt eine Vorschau der **Gottesdienstordnung**. Klicken Sie auf **Gottesdienstordnung bearbeiten** (oder auf **Gottesdienstordnung ansehen**, wenn Sie den Plan nicht bearbeiten können), um die vollständige Gottesdienstordnung auf einer eigenen Seite zu öffnen. Mit **Zurück zum Plan** kehren Sie zurück.
 
+Um mehrere Wochen nacheinander durchzuarbeiten, verwenden Sie die Pfeile neben dem Dienstdatum oben auf der Seite. Sie öffnen die Gottesdienstordnung des vorherigen oder nächsten Plans derselben Planart.
+
 ## Ihre Gottesdienstordnung aufbauen {#building-your-service-order}
 
 Die Gottesdienstordnung ist eine Liste von Punkten, die in der Reihenfolge angeordnet sind, in der sie im Gottesdienst vorkommen. Übliche Elemente sind:
@@ -53,6 +55,10 @@ Die Gottesdienstordnung ist eine Liste von Punkten, die in der Reihenfolge angeo
 Sie können Lieder direkt aus Ihrer Bibliothek [Lieder](./songs.md) hinzufügen. Dadurch werden die Liedangaben, einschließlich Texten und Arrangements, mit Ihrem Dienstplan verknüpft, sodass Ihr Anbetungsteam alles hat, was es braucht. Wenn Sie ein Lied auswählen, zeigt jede Tonart den Namen des Arrangements neben der Tonart an, damit Arrangements mit derselben Tonart leicht zu unterscheiden sind.
 :::
 
+### Aus einem früheren Plan kopieren
+
+Um eine bereits erstellte Gottesdienstordnung wiederzuverwenden, klicken Sie auf der Seite **Gottesdienstordnung** auf **Aus vorherigem Plan kopieren**, wählen Sie einen früheren Plan im selben Dienstbereich und klicken Sie auf **Kopieren**. Dessen Abschnitte und Punkte werden nach den bereits vorhandenen Punkten dieses Plans eingefügt; der frühere Plan bleibt unverändert.
+
 ### Mehrere Punkte von einem externen Anbieter importieren {#importing-multiple-items-from-an-external-provider}
 
 Wenn Sie **Externer Punkt** (oder **Aus Lektion hinzufügen**) wählen, öffnet sich statt eines Einzelpunkt-Formulars ein Durchsuchen-Fenster für Ihre verknüpften Lektionsanbieter. Durchsuchen (oder suchen) Sie die Inhalte eines Anbieters und aktivieren Sie das Kontrollkästchen neben jedem Abschnitt oder jeder Aktion, die Sie möchten. Das Dialogfeld zeigt an, wie viele Sie ausgewählt haben (zum Beispiel „3 ausgewählt“) – klicken Sie auf **Importieren (3)**, um alle gleichzeitig in die Gottesdienstordnung aufzunehmen, statt den Vorgang für jeden Punkt einzeln zu wiederholen.
@@ -68,6 +74,38 @@ So bringen Sie die Abschnitte und Hinweise einer ganzen Lektion in einem Durchga
 Um eine ganze Lektion mit dem Plan zu verknüpfen, klicken Sie oberhalb der Gottesdienstordnung auf **Lektion zuordnen** und wählen Sie die Lektion aus. Der Name der Lektion erscheint dann oberhalb der Gottesdienstordnung mit einem Link **Verknüpfung aufheben**, um sie zu entfernen. (Pläne, die mit [Lektion planen](./scheduling-lessons.md) angelegt wurden, sind bereits verknüpft.)
 
 Ist einem Plan eine Lektion zugeordnet, zeigt die Gottesdienstordnung zuerst eine **Lektionsvorschau** dieser Lektion. Klicken Sie auf **Anpassen** (oder fügen Sie einen Abschnitt, einen Punkt oder ein Lied hinzu), um die Abschnitte der Lektion in den Plan zu kopieren, damit Sie sie bearbeiten können. Bei Lektionen, die nur aus einer Dateiliste bestehen, etwa GO! Curriculum-Lektionen, werden die Dateien unter einem Abschnitt mit dem Namen der Lektion zusammengefasst, sodass Sie trotzdem eine Abschnittsleiste haben, in die Sie eigene Punkte einfügen können.
+
+### Die Angaben eines Punkts bearbeiten {#editing-an-items-details}
+
+Klicken Sie auf das Stiftsymbol eines Punkts, um dessen Bearbeitungsdialog zu öffnen (**Punkt bearbeiten**, **Lied bearbeiten**, **Kopfzeile bearbeiten** für einen Abschnitt oder **Zusatz bearbeiten** für eine Datei von einem Anbieter). Je nach Art des Punkts können Sie festlegen:
+
+- **Name** und **Beschreibung** -- was in der Zeile steht. Bei einem Lied beginnt die Beschreibung mit dem Künstler und der gewählten Tonart.
+- **Minuten** und **Sekunden** -- wie lange der Punkt dauert. Siehe [Zeitplanung und Medien](#timing-and-media).
+- **Position** -- die Dienstposition, die für diesen Punkt verantwortlich ist, sodass die Freiwillige, die ihn übernimmt, daneben angezeigt wird (siehe [Einen Punkt einer Position zuordnen](#linking-an-item-to-a-position)). Dieses Dropdown erscheint erst, wenn der Plan Positionen hat.
+- **In Gottesdienste aufnehmen** -- in welchen Gottesdienstzeiten der Punkt erscheint, wenn der Plan mehr als eine hat (siehe [Punkte für bestimmte Gottesdienstzeiten einschließen](#including-items-in-specific-service-times)).
+
+Klicken Sie auf **Speichern**. Der Dialog enthält außerdem **Löschen** und, für alles außer einer Abschnittsüberschrift, **Duplizieren**, das eine Kopie direkt nach dem Original hinzufügt.
+
+### Einen Punkt einer Position zuordnen {#linking-an-item-to-a-position}
+
+Wenn Sie bei einem Punkt oder einer Abschnittsüberschrift eine **Position** festlegen, verbinden Sie die Gottesdienstordnung mit dem Dienst-Team: Die Gottesdienstordnung zeigt den Namen der zugewiesenen Freiwilligen neben der Zeile an (oder den Namen der Position, falls noch niemand zugewiesen ist), und der Ausdruck des Plans tut dasselbe, wenn **Namen der Freiwilligen auf der Anmeldeseite anzeigen** aktiviert ist.
+
+1. Legen Sie die Positionen zuerst auf der Dienst-Team-Seite des Plans an (siehe [Zuweisung des Dienst-Teams](./plans.md#assigning-team-members)).
+2. Klicken Sie in der Gottesdienstordnung auf das Stiftsymbol des Punkts oder der Abschnittsüberschrift.
+3. Wählen Sie unter **Position** die Position aus (aufgeführt als Kategorie und Name, zum Beispiel „Anbetung - Anbetungsleitung“) oder **Keine**, um sie zu entfernen.
+4. Klicken Sie auf **Speichern**.
+
+Legen Sie sie bei einer Abschnittsüberschrift fest (zum Beispiel „Anbetung“ durch die Anbetungsleitung, „Predigt“ durch die Rednerin bzw. den Redner), wenn eine Person einen ganzen Teil des Gottesdienstes verantwortet, und bei einzelnen Punkten, wenn sie von unterschiedlichen Personen übernommen werden.
+
+### Das Akkordblatt eines Liedes aus der Gottesdienstordnung ansehen
+
+Klicken Sie auf den Titel eines Liedes in der Gottesdienstordnung, um dessen Liedfenster zu öffnen, ohne den Plan zu verlassen. Das Fenster zeigt die Angaben des Liedes rechts und links:
+
+- **Dateien** -- alles, was an die für diesen Plan gewählte Tonart angehängt ist: PraiseCharts-Downloads für diese Tonart (siehe [Import von PraiseCharts](./songs.md#importing-from-praisecharts)), externe Links und Audiospuren, die Sie direkt dort abspielen können.
+- **Liedtext** -- das Akkordblatt des Arrangements. Mit dem Dropdown **Tonart** darüber transponieren Sie spontan; es beginnt in der notierten Tonart des Liedes.
+
+Klicken Sie auf **Schließen**, um zur Gottesdienstordnung zurückzukehren. Dies ist dieselbe Ansicht, die Ihr Team erhält, wenn es das Lied aus einem Plan in der Mitglieder-App öffnet.
+
 
 ## Punkte neu anordnen {#reordering-items}
 
@@ -98,8 +136,9 @@ Jeder Punkt und jeder Abschnitt zeigt an, wie lange er dauert und wann er beginn
 
 ## Punkte bearbeiten und entfernen {#editing-and-removing-items}
 
-- Klicken Sie bei einem beliebigen Punkt (oder einer Abschnittsüberschrift) auf das Stiftsymbol, um dessen Angaben zu **bearbeiten**.
-- Klicken Sie im Bearbeitungsdialog auf **Löschen**, um den Punkt aus der Ordnung zu entfernen, oder auf **Duplizieren**, um eine Kopie davon hinzuzufügen.
+- Klicken Sie bei einem beliebigen Punkt (oder einer Abschnittsüberschrift) auf das Stiftsymbol, um dessen Angaben zu **bearbeiten** (siehe [Die Angaben eines Punkts bearbeiten](#editing-an-items-details)).
+- Klicken Sie bei einem Punkt oder einer Abschnittsüberschrift auf das Papierkorb-Symbol, um ihn nach einer Bestätigung zu **löschen**. Wird ein Abschnitt gelöscht, werden auch die Punkte darin entfernt. Löschen können Sie weiterhin auch im Bearbeitungsdialog.
+- Klicken Sie bei einem Punkt auf das Kopiersymbol, um ihn zu **duplizieren**.
 
 :::info
 Die Gottesdienstordnung gehört jeweils zu einem bestimmten Plan. Änderungen, die Sie hier vornehmen, betreffen nur den ausgewählten Plan und verändern weder andere Pläne noch Ihre Liedbibliothek.

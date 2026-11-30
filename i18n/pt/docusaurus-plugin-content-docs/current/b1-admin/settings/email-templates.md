@@ -38,7 +38,12 @@ Clique em um botão de campo de mesclagem acima do Assunto ou do Corpo para inse
 
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` -- O nome do destinatário
 - `{{email}}` -- O endereço de e-mail do destinatário
+- `{{donorNumber}}` -- O **Número do doador** do destinatário no seu [registro de pessoa](../people/adding-people.md), útil em cartas de doação e agradecimentos. Fica em branco para pessoas que não têm um. **Visualizar** mostra o número de exemplo 1042.
 - `{{churchName}}` -- O nome da sua igreja
+
+:::info
+`{{donorNumber}}` é preenchido quando um modelo é enviado por uma ação **Enviar e-mail** ou **Enviar SMS** de um [fluxo de trabalho](../serving/workflows.md#sending-email), ou em um SMS para uma única pessoa a partir do registro dela. Em outros e-mails e SMS, como mensagens para um grupo inteiro, ele fica em branco.
+:::
 
 ### Campos de mesclagem de doações {#gift-merge-fields}
 
@@ -54,7 +59,7 @@ Estes campos só são preenchidos quando o e-mail é enviado por um [fluxo de tr
 Um modelo da categoria **SMS** é uma mensagem de texto simples, para envio por SMS em vez de e-mail:
 
 - Ele não tem assunto. O editor de texto formatado é substituído por uma caixa simples de **Mensagem de texto**, que comporta até 1.600 caracteres.
-- Os botões de campos de mesclagem acima da caixa inserem `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}` ou os [campos de mesclagem de doações](#gift-merge-fields) na posição do cursor. Em um SMS, `{{receipt}}` vira uma única linha, como *$50.00 to General Fund on Nov 8, 2026*.
+- Os botões de campos de mesclagem acima da caixa inserem `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{donorNumber}}`, `{{churchName}}` ou os [campos de mesclagem de doações](#gift-merge-fields) na posição do cursor. Em um SMS, `{{receipt}}` vira uma única linha, como *$50.00 to General Fund on Nov 8, 2026*.
 - Os modelos de SMS aparecem no seletor **Carregar modelo (opcional)** da janela de SMS de um [grupo](../groups/group-members.md#texting-group-members) ou de uma pessoa. Ao escolher um, a mensagem é preenchida, e você ainda pode editá-la antes de enviar.
 - Eles também aparecem na lista **Começar a partir de um modelo** da ação [Enviar SMS](../serving/workflows.md#sending-a-text) dos fluxos de trabalho.
 - Eles ficam fora dos seletores de modelos de e-mail, inclusive da ação **Enviar e-mail** dos fluxos de trabalho.

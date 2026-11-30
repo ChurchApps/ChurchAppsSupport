@@ -1,13 +1,13 @@
 ---
 title: "Mode présentateur"
-description: "Lancer une leçon en plein écran sur le projecteur ou la TV de classe avec le mode Presenter de Lessons.church, et parcourir chaque section pendant le cours."
+description: "Lire les vidéos et diapositives d'une leçon Lessons.church en plein écran sur le projecteur ou la TV de classe avec Démarrer la leçon, puis passer de l'une à l'autre avec les touches fléchées."
 ---
 
 # Mode présentateur
 
 <div class="article-intro">
 
-Le mode présentateur transforme une leçon en un affichage plein écran convivial pour la projection. Il est conçu pour afficher le contenu de la leçon sur les écrans, projecteurs ou TV de la salle de classe afin que tout le monde dans la salle puisse suivre pendant la classe.
+Le mode présentateur transforme les médias d'une leçon en diaporama plein écran. Chaque vidéo et diapositive de la leçon, dans l'ordre de la leçon, est affichée une à la fois sur fond noir afin que tout le monde dans la salle puisse la voir. Il est conçu pour l'ordinateur de la classe relié à un projecteur ou une TV.
 
 </div>
 
@@ -15,39 +15,44 @@ Le mode présentateur transforme une leçon en un affichage plein écran convivi
 <h4>Avant de commencer</h4>
 
 - [Planifiez une leçon](../classrooms/scheduling-lessons.md) à une salle de classe, ou naviguez vers une leçon via la [bibliothèque de contenu](../browsing/index.md)
-- Assurez-vous que votre affichage (projecteur, TV ou moniteur) est connecté et configuré
+- Assurez-vous que votre affichage (projecteur, TV ou moniteur) est connecté et réglé en miroir ou en extension de votre écran
 
 </div>
 
-## Passage au mode présentateur
+## Lancer la présentation
 
-1. Ouvrez la leçon que vous souhaitez présenter.
-2. Cliquez sur le bouton **Présenter** sur la page de la leçon.
-3. La leçon basculera vers une vue plein écran avec un fond noir et un texte large et facile à lire.
+1. Ouvrez la leçon que vous souhaitez présenter et choisissez le bon **Lieu** dans la barre latérale.
+2. Cliquez sur **Démarrer la leçon** en haut de la page.
+3. Le navigateur passe en plein écran et le premier élément se lance. Les vidéos démarrent automatiquement ; les diapositives restent affichées jusqu'à ce que vous passiez à la suite.
 
-Une fois en mode présentateur, vous pouvez vous déplacer dans la leçon section par section en utilisant les contrôles de navigation à l'écran.
+## Passer d'un élément à l'autre
 
-## À quoi ça ressemble
+- Appuyez sur la touche **flèche droite**, ou cliquez sur le bouton fléché sur le bord droit de l'écran, pour passer à la vidéo ou à la diapositive suivante.
+- Appuyez sur la touche **flèche gauche**, ou cliquez sur le bouton fléché sur le bord gauche, pour revenir en arrière.
+- L'ordre suit la leçon : chaque action **Jouer**, de la première section à la dernière, y compris chaque diapositive d'un diaporama et les vidéos de louange complémentaires. Rien d'autre de la leçon (scripts, notes, instructions) n'est affiché ; gardez donc votre script ouvert sur un autre appareil ou sur papier.
 
-Le mode présentateur utilise un fond propre et sombre afin que le contenu se détache sur un écran projeté. Chaque section de la leçon est affichée une à la fois, gardant l'accent sur l'activité actuelle. Le texte, les images et les intégrations vidéo sont tous formatés pour être lisibles de partout dans une salle.
+## Terminer la présentation
 
-## Utilisation avec FreeShow
+Cliquez sur le bouton **X** dans le coin supérieur droit, ou appuyez sur **Échap** pour quitter le plein écran. Dans les deux cas, vous revenez à la page de la leçon.
 
-Lessons.church s'intègre avec [FreeShow](https://freeshow.app), une application de présentation gratuite. FreeShow peut extraire le contenu de la leçon directement de Lessons.church, vous permettant d'intégrer les diapositives de la leçon dans votre flux de travail de présentation existant. Ceci est particulièrement utile si vous utilisez déjà FreeShow pour les paroles de culte ou les annonces.
+:::info
+Les vidéos Vimeo marquées en boucle par le fournisseur (par exemple un compte à rebours ou une boucle de fond) se répètent jusqu'à ce que vous appuyiez sur la touche fléchée. Tout le reste se joue une fois, puis attend.
+:::
 
 ## Utilisation avec FreePlay
 
-**[FreePlay](https://freeplay.church)** vous permet d'afficher les leçons sur une TV sans ordinateur séparé. Installez l'application sur un appareil Android TV, Fire TV ou Apple TV, connectez-la à votre salle de classe Lessons.church, et la leçon planifiée apparaîtra automatiquement. C'est une excellente option pratique pour les salles de classe qui ont un écran dédié. Consultez la [documentation FreePlay](/docs/freeplay/) pour la configuration.
+**[FreePlay](https://freeplay.church)** vous permet d'afficher les leçons sur une TV sans ordinateur séparé. Installez l'application sur un appareil Android TV, Fire TV ou Apple TV, connectez-la à votre église, et la leçon planifiée de chaque salle de classe se joue automatiquement avec les mêmes médias que ceux affichés par le mode présentateur. C'est une excellente option pratique pour les salles de classe qui ont un écran dédié. Consultez la [documentation FreePlay](/docs/freeplay/) pour la configuration.
+
+## Utilisation avec FreeShow
+
+Lessons.church s'intègre avec [FreeShow](https://freeshow.app), une application de présentation gratuite. FreeShow peut extraire le contenu de la leçon directement de Lessons.church, vous permettant d'intégrer les médias de la leçon dans votre flux de travail de présentation existant. Ceci est particulièrement utile si vous utilisez déjà FreeShow pour les paroles de culte ou les annonces.
 
 :::tip
-Si vous utilisez un projecteur, assurez-vous que votre affichage est défini pour se refléter ou s'étendre au projecteur avant d'entrer en mode présentateur. Cela garantit que la vue plein écran apparaît sur le bon écran.
+Avant le cours, parcourez une fois toute la présentation. Vous vérifiez ainsi que chaque vidéo se charge et voyez où tombe chaque diapositive dans la leçon.
 :::
-
-## Sortie du mode présentateur
-
-Pour quitter le mode présentateur, appuyez sur la touche **Échap** ou cliquez sur le bouton de sortie dans le coin de l'écran. Vous reviendrez à la vue de leçon normale.
 
 ## Articles connexes
 
-- [Guides des bénévoles](./volunteer-guides.md) -- Partagez les instructions spécifiques aux rôles avec votre équipe pendant que vous présentez
-- [Téléchargements et matériels](./downloads.md) -- Imprimer des documents et des feuilles d'activités pour compléter la présentation
+- [Consulter les leçons](../browsing/viewing-lessons.md) -- Prévisualiser des vidéos et diapositives individuelles depuis la page de la leçon
+- [Enseigner depuis l'application B1](./b1-teacher-view.md) -- Les bénévoles suivent le script pendant que vous lancez les médias
+- [Téléchargements et matériels](./downloads.md) -- Imprimer les documents et feuilles d'activités pour compléter la présentation

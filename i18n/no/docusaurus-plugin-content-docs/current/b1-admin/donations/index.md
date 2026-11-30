@@ -37,15 +37,38 @@ Siden **[Giving Statements](giving-statements.md)** lager årlige gaveoversikter
 
 ### Mislykkede gaver {#failed-gifts}
 
-**Failed Gifts** lister opp gjentakende nettgaver som betalingsløsningen ikke kunne trekke, med giver, beløp, dato og meldingen fra løsningen, og en knapp **Retry**. Se [Mislykkede gjentakende gaver](online-giving-setup.md#failed-recurring-gifts).
+**[Failed Gifts](failed-gifts.md)** lister gjentakende nettgaver som betalingsløsningen ikke kunne trekke, med giver, beløp, dato og meldingen fra løsningen, og en knapp **Retry**. B1 minner giveren på e-post så lenge gaven er ubetalt.
 
 ### Stripe-import {#stripe-import}
 
 Hvis du tar imot nettgaver via Stripe, lar verktøyet **[Stripe-import](stripe-import.md)** deg hente disse transaksjonene inn i B1 Admin, slik at alt ligger i ett system.
 
+## Giving på en persons post
+
+Utenfor Gaver-seksjonen har hver personpost under **People** et kort **Donations** med årets giving og en fullstendig gaveoversikt bak det: alle registrerte gaver, en utskrivbar **Statement** for ethvert år, en **CSV**-eksport, og verktøy for å gi på givers vegne og administrere gjentakende gaver og lagrede betalingsmetoder. Se [Giving på en persons post](person-giving.md).
+
 ## Nettbasert giving {#online-giving}
 
-B1 Admin samarbeider med **Stripe**, **Kingdom Funding** og **Paystack** for å ta imot gaver på nett. Når dette er satt opp, kan medlemmer gi via B1.church-nettstedet ditt, og gavene dukker automatisk opp i registreringene dine. Se [Oppsett av nettbasert giving](online-giving-setup.md) for å komme i gang.
+B1 Admin samarbeider med **Stripe**, **Kingdom Funding** og **Paystack** for å ta imot gaver på nett. Når dette er satt opp, kan medlemmer gi via B1.church-nettstedet ditt, og gavene dukker automatisk opp i registreringene dine. Se [Oppsett av nettbasert giving](online-giving-setup.md) for å komme i gang, og [Referanse for givingsinnstillinger](giving-settings.md) for hva hvert felt under **Settings > Giving** gjør.
+
+## Hvem som kan se hva {#who-can-see-what}
+
+Tilgang til Gaver-seksjonen styres av tillatelsene for **Donations** i [Roller og tillatelser](../settings/roles-permissions.md):
+
+| Side eller handling | Nødvendig tillatelse |
+|----------------|-------------------|
+| Oversiktspanelet **Summary**, listen **Funds**, **Campaigns**, **Giving Statements** | **View Donation Summaries** |
+| Visningen **Lapsed Givers**, gavene på siden Giving Statements | **View Donations** |
+| Listen **Batches** | **View Donation Summaries** eller **Enter Donations** |
+| Åpne en batch, detaljsiden til et fond, et fonds **Giving Link**, skrive ut en kvittering | **View Donations** |
+| Legge til batcher og registrere gaver i åpne batcher | **Enter Donations** (eller **Edit Donations**) |
+| Lukke eller gjenåpne en batch, slette en batch, redigere fond og kampanjer, legge til løfter, refundere, **Log a gift**, gi på en givers vegne | **Edit Donations** |
+| Siden **Failed Gifts** | **View Donations**; **Retry** krever **Edit Donations** |
+| **Stripe Import** | **Edit Donations**, og menighetens leverandør må være Stripe |
+| Giving på en personpost | **View Donations**; **Log a gift** krever **Edit Donations** |
+| **Settings > Giving** og **Giving privacy** | **Edit Settings** |
+
+Den som har **Enter Donations**, men ikke **View Donation Summaries**, ser bare **Batches** under **Donations** i menyen.
 
 :::tip
 Hvis du er ny med gaver i B1 Admin, start med å [sette opp fondene dine](funds.md), deretter [opprette din første batch](batches.md) og [registrere gaver](recording-donations.md) i den.
@@ -54,9 +77,14 @@ Hvis du er ny med gaver i B1 Admin, start med å [sette opp fondene dine](funds.
 ## Neste steg {#next-steps}
 
 - [Registrere gaver](recording-donations.md) – før inn gaver i en batch
+- [Giving på en persons post](person-giving.md) – én givers historikk, oversikt, gjentakende gaver og betalingsmetoder
 - [Gavebatcher](batches.md) – organiser gaver i grupper
 - [Administrere fond](funds.md) – sett opp og administrer giving-kategorier
+- [Kampanjer og løfter](campaigns.md) – følg et innsamlingsmål og medlemmers løfter
 - [Gaveoversikter](giving-statements.md) – lag skatteoversikter for givere
 - [Oppsett av nettbasert giving](online-giving-setup.md) – koble til Stripe, Kingdom Funding eller Paystack
+- [Referanse for givingsinnstillinger](giving-settings.md) – hvert felt under Settings > Giving
+- [Mislykkede gjentakende gaver](failed-gifts.md) – prøv på nytt med avviste gjentakende trekk og følg opp givere
+- [Støtte for flere valutaer](multi-currency.md) – gaver og summer i mer enn én valuta
 - [Stripe-import](stripe-import.md) – importer nettransaksjoner
 - [Gaverapporter](donation-reports.md) – se og filtrer gavesammendrag

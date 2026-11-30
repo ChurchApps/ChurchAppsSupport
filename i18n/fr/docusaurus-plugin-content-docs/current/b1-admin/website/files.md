@@ -24,9 +24,9 @@ La page Fichiers est le dépôt central de tous les médias et documents utilis�
 
 1. Dans B1 Admin, ouvrez le [menu de navigation rapide](../introduction.md#getting-around-with-the-jump-menu) (la barre de recherche en haut à gauche), développez **Site web**, puis cliquez sur **Fichiers**.
 2. Cliquez sur **Téléverser des fichiers** en haut de la page, ou sur **Choisir un fichier** dans le panneau **Téléverser des fichiers** à droite, puis sélectionnez un fichier sur votre ordinateur.
-3. Le fichier est téléversé dès que vous le sélectionnez et apparaît dans le tableau des fichiers.
+3. Le fichier est téléversé dès que vous le sélectionnez (une barre de progression s'affiche pour les envois plus volumineux) et apparaît dans le tableau des fichiers. Un fichier peut atteindre 25 Mo ; un fichier plus volumineux est refusé avec une erreur de téléversement.
 
-Le panneau Téléverser des fichiers indique aussi l'espace de stockage utilisé. 100 Mo sont fournis gratuitement ; une fois ce quota atteint, les boutons de téléversement sont masqués jusqu'à ce que vous supprimiez des fichiers ou ajoutiez de l'espace. Pour en obtenir davantage, reliez votre propre Google Drive, Dropbox, OneDrive ou compartiment S3 dans **Paramètres**, à la section **Stockage des fichiers**. Les fichiers sont alors stockés dans votre compte relié, et le panneau affiche **Stocké dans votre compte relié**.
+Le panneau Téléverser des fichiers indique aussi l'espace de stockage utilisé. 100 Mo sont fournis gratuitement ; une fois ce quota atteint, les boutons de téléversement sont masqués jusqu'à ce que vous supprimiez des fichiers ou ajoutiez de l'espace. Pour en obtenir davantage, reliez votre propre Google Drive, Dropbox ou compartiment compatible S3 dans **Paramètres**, à la section **Stockage des fichiers**. Les fichiers sont alors stockés dans votre compte relié, et le panneau affiche **Stocké dans votre compte relié**.
 
 :::tip
 Pour de meilleurs résultats, optimisez les images avant de les téléverser. Des fichiers plus légers aident votre site à se charger plus vite pour les visiteurs. Des outils comme TinyPNG ou Squoosh peuvent compresser les images sans perte de qualité visible.
@@ -39,7 +39,7 @@ Le tableau des fichiers liste chaque fichier téléversé avec son **nom** et sa
 ## Utiliser les fichiers sur votre site web {#using-files-on-your-website}
 
 1. Repérez le fichier dans le tableau des fichiers.
-2. Cliquez sur **Copier le lien** pour copier l'URL du fichier (le bouton devient **Copié**). Vous pouvez coller cette URL dans les éléments d'image, les liens de téléchargement, ou partout ailleurs où une URL de fichier est acceptée.
+2. Cliquez sur **Copier le lien** pour copier l'URL du fichier (le bouton devient **Lien copié**). Vous pouvez coller cette URL dans les éléments d'image, les liens de téléchargement, ou partout ailleurs où une URL de fichier est acceptée.
 3. Les fichiers que vous téléversez ici sont disponibles pour toutes les pages de votre site web et tous les blocs de contenu.
 
 :::info

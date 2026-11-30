@@ -27,7 +27,7 @@ description: "Zapier के साथ B1 Admin और Text In Church को ज�
 | B1 → Text In Church | B1 `person.created` | Create/Update Person + Group में जोड़ें |
 | B1 → Text In Church | B1 `form.submission.created` | संबंधित टीम के माध्यम से Text Message भेजें |
 | B1 → Text In Church | B1 `group.member.added` | Group में जोड़ें (group सदस्यता मिरर करें) |
-| Text In Church → B1 | Connect Card Submitted | B1: Create Person + Add Group Member |
+| Text In Church → B1 | Connect Card Submitted | B1: Find या Create Person + Add Group Member |
 | Text In Church → B1 | Person Created | B1: Create Person |
 | Text In Church → B1 | Person Joined Group | B1: Add Group Member |
 
@@ -53,10 +53,10 @@ Text In Church के actions में *Send Text Message*, *Send Voice Broadca
 यह सबसे आम दिशा है। TIC से भेजे गए connect cards अपने-आप नए B1 लोग बन जाते हैं।
 
 1. **Trigger** — Text In Church: Connect Card Submitted।
-2. **Action** — B1.church: Find Person (email से)।
+2. **Action** — B1.church: Find or Create Person (email से; नए contacts के लिए पहला नाम, अंतिम नाम और email map करें)।
 3. **Action** — B1.church: Add Group Member, "New Contact" group में, चरण 2 के व्यक्ति की id का उपयोग करके।
 
-जब कोई मेल नहीं खाता तो B1 का *Find Person* "No person found" त्रुटि के साथ Zap रोक देता है, इसलिए Path उस पर शाखा नहीं बना सकता। नए contacts के लिए, Find Person चरण के लिए Zapier की error handling चालू करें और उसके error path में B1.church: Create Person, फिर Add Group Member चलाएँ।
+*Find or Create Person* पूरे email address से मिलान करता है और जब किसी के पास वह न हो तो उसे B1 में जोड़ देता है, इसलिए नए contacts के लिए अलग चरण की आवश्यकता नहीं है।
 
 Zap चालू करें। TIC के ज़रिए भेजा गया अगला connect card अपने-आप **B1Admin → People** में आ जाएगा।
 
@@ -71,7 +71,7 @@ Zap चालू करें। TIC के ज़रिए भेजा गय�
 ### group सदस्यता मिरर करें {#mirror-group-membership}
 
 - **Trigger** — B1.church: New Group Member, किसी विशिष्ट `groupId` पर filter
-- **Action** — Text In Church: Add to Group (वही व्यक्ति, मिरर group में)। पूर्ण सिंक चाहिए तो इसके साथ `group.member.removed` Zap जोड़ें।
+- **Action** — Text In Church: Add to Group (वही व्यक्ति, मिरर group में)। पूर्ण सिंक चाहिए तो B1.church: Removed Group Member पर एक Zap जोड़ें।
 
 ### कोई जुड़ने पर leader को पेज करें {#page-a-leader-when-someone-joins}
 

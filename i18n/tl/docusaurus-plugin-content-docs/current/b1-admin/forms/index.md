@@ -18,7 +18,7 @@ Kapag binuksan mo ang **Forms**, makikita mo ang mga tab na ito:
 - **Forms** -- Ipinapakita ang lahat ng aktibo mong form.
 - **Archived Forms** -- Ipinapakita ang mga form na na-archive. Maibabalik mo ang mga na-archive na form anumang oras. Lumalabas lamang ang tab na ito kapag kahit isang form ay na-archive na.
 
-Nakalagay sa itaas ng listahan ang bilang ng mga form. Ipinapakita ng bawat form sa listahan ang pangalan nito at, para sa Stand Alone na form, ang public URL nito na maaari mong ibahagi sa labas (ang People forms ay nagpapakitang **Person profile form** sa halip). I-hover ang isang row (sa telepono, laging nakikita ang mga link) para makita ang mga aksyon nito: **Edit**, **Print**, **QR Code** (para sa Stand Alone na form lamang), **Duplicate**, at **Archive**. Ang mga na-archive na form ay nagpapakita ng **Print** at **Restore**.
+Nakalagay sa itaas ng listahan ang bilang ng mga form. Ipinapakita ng bawat form sa listahan ang pangalan nito at, para sa Stand Alone na form, ang public URL nito na maaari mong ibahagi sa labas (ang People forms ay nagpapakitang **Person profile form** sa halip). I-hover ang isang row (sa telepono, laging nakikita ang mga link) para makita ang mga aksyon nito: **Edit**, **Print**, **QR Code** (para sa Stand Alone na form lamang), **Duplicate**, at **Archive**. Ang mga na-archive na form ay nagpapakita ng **Print** at **Restore**. Lumalabas ang **Edit**, **Duplicate**, **Archive**, at **Restore** lamang para sa mga form na maaari mong pamahalaan -- tingnan ang [Form Access & Permissions](./form-access.md).
 
 ## Ano ang Maaari Mong Gawin {#what-you-can-do}
 
@@ -33,21 +33,24 @@ Mula sa Forms page, maaari mong:
 
 ## Pagtatrabaho sa Isang Form {#working-with-a-form}
 
-I-click ang alinmang pangalan ng form para buksan ito. Nasa kaliwang bahagi ng pahina ang pangalan ng form, uri nito, at public link nito, kasama ang button na **Edit Form** para sa [settings](./creating-forms.md#configuring-form-properties) nito at link na **Forms** pabalik sa listahan. May hanggang tatlong tab ang form, depende sa iyong access:
+I-click ang alinmang pangalan ng form para buksan ito. Nasa kaliwang bahagi ng pahina ang pangalan ng form, mga tag para sa uri nito (**People** o **Stand Alone**), access nito (**Public** o **Restricted**, para sa Stand Alone na form) at **Archived** kapag na-archive na ito, ang public link nito, at ang paglalarawan nito, kasama ang button na **Edit Form** para sa [settings](./creating-forms.md#configuring-form-properties) nito at link na **Forms** pabalik sa listahan. May hanggang tatlong tab ang form, depende sa iyong access (tingnan ang [Form Access & Permissions](./form-access.md#what-each-person-sees)):
 
 - **Questions** -- Buuin ang istruktura ng form sa pamamagitan ng pagdaragdag ng mga field na may iba't ibang uri. Tingnan ang [Creating Forms](./creating-forms.md) para sa mga detalye.
 - **Form Members** -- Kontrolin kung sino ang maaaring mag-access at mamahala sa form (para sa stand-alone na form lamang).
 - **Form Submissions** -- Tingnan ang mga sagot na naisumite. Tingnan ang [Managing Submissions](./managing-submissions.md) para sa mga detalye.
+
+Kapag isa lamang ang tab na available sa iyo, direkta itong bumubukas nang walang tab bar.
 
 :::tip
 Ang mga form na may public URL ay maaaring ibahagi sa pamamagitan ng link, ilagay sa iyong website, o isama sa mga email. Pinapadali nitong mangolekta ng impormasyon mula sa mga taong maaaring walang account sa simbahan.
 :::
 
 :::info
-Makokontrol mo kung sino ang may access sa bawat form gamit ang tab na **Form Members**. Magtalaga ng **Admin** o **View Only** na role para mabigyan ang iyong team ng tamang antas ng access.
+Para mabuksan ang pahina ng Forms, kailangan mo ng **Form Admin** o **Edit Forms**. Maaari ka ring magbigay ng indibidwal na access sa isang Stand Alone na form gamit ang tab na **Form Members**, bilang **Admin** o **View Only**. Tingnan ang [Form Access & Permissions](./form-access.md).
 :::
 
 ## Alamin Pa {#learn-more}
 
 - [Creating Forms](./creating-forms.md) -- Hakbang-hakbang na gabay sa paggawa ng form at pagdaragdag ng mga tanong.
 - [Managing Submissions](./managing-submissions.md) -- Paano tingnan at pamahalaan ang mga sagot sa form.
+- [Form Access & Permissions](./form-access.md) -- Sino ang maaaring mamahala, magbasa, at magpuno ng bawat form.

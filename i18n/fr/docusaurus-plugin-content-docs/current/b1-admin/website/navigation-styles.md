@@ -35,7 +35,7 @@ Vous pouvez personnaliser les couleurs des deux modes indépendamment.
 2. Cliquez sur **Apparence**
 3. Dans la liste **Paramètres de style**, cliquez sur **Navigation**
 
-L'éditeur **Style de navigation** comporte deux cartes : **En-tête (plein)** et **En-tête au-dessus de la bannière (transparent)**.
+L'éditeur **Style de navigation** comporte deux cartes : **En-tête (plein)** et **En-tête au-dessus de la bannière (transparent)**. Si votre église possède plusieurs sites web, ces couleurs s'appliquent au site sélectionné dans le sélecteur de site en haut de la page Apparence.
 
 ## Configurer la navigation pleine {#configuring-solid-navigation}
 

@@ -7,7 +7,7 @@ description: "Especificação do Open Lesson Format para provedores terceiros no
 
 <div class="article-intro">
 
-O Formato de Lição Aberta é um esquema JSON padronizado que permite que provedores de conteúdo terceiros publiquem currículos para o Lessons.church. Qualquer organização que hospede um feed nesse formato pode ser adicionada como provedor externo, tornando seu conteúdo navegável e reproduzível junto com a biblioteca integrada.
+O Formato de Lição Aberta é um esquema JSON padronizado que permite que provedores de conteúdo terceiros publiquem currículos para o Lessons.church. Qualquer organização que hospede um feed nesse formato pode ser adicionada como provedor externo por uma igreja, tornando as suas lições agendáveis e reproduzíveis junto com a biblioteca integrada.
 
 </div>
 
@@ -134,16 +134,16 @@ O `apiUrl` de cada versão deve retornar um objeto JSON que corresponda a este e
       "actions": [
         {
           "id": "action-1",
-          "actionType": "text",
+          "actionType": "note",
           "content": "**Key Verse:** Mark 1:9-11",
-          "sort": 1
+          "sort": 1,
+          "role": "Leader"
         },
         {
           "id": "action-2",
-          "actionType": "question",
+          "actionType": "say",
           "content": "What do you know about baptism?",
-          "sort": 2,
-          "role": "Leader"
+          "sort": 2
         },
         {
           "id": "action-3",
@@ -179,7 +179,7 @@ O `apiUrl` de cada versão deve retornar um objeto JSON que corresponda a este e
 | `id` | string | Identificador da versão |
 | `name` | string | Nome da versão |
 | `lessonId` | string | Identificador da lição |
-| `lessonName` | string | Nome de exibição da lição |
+| `lessonName` | string | Nome de exibição da lição (o Lessons.church envia o título da lição aqui) |
 | `lessonImage` | string | URL da imagem da lição |
 | `lessonDescription` | string | Resumo da lição (texto de catálogo) |
 | `bottomLine` | string | Frase única com a mensagem para os pais levarem para casa (opcional) |
@@ -191,7 +191,7 @@ O `apiUrl` de cada versão deve retornar um objeto JSON que corresponda a este e
 | `programName` | string | Nome do programa pai |
 | `programSlug` | string | Nome amigável para URL do programa pai |
 | `programAbout` | string | Descrição do programa |
-| `downloads` | array | Pacotes de arquivos para download |
+| `downloads` | array | Pacotes de arquivos para download, exibidos em **Downloads** na barra lateral da lição |
 | `sections` | array | Seções ordenadas da lição |
 
 #### Seção
@@ -209,10 +209,10 @@ O `apiUrl` de cada versão deve retornar um objeto JSON que corresponda a este e
 | Campo | Tipo | Descrição |
 |-------|------|-----------|
 | `id` | string | Identificador da ação |
-| `actionType` | string | Um de: `play`, `text`, `question`, `quote`, `subhead` |
+| `actionType` | string | Um de: `say`, `do`, `note`, `play` (veja Tipos de ação abaixo) |
 | `content` | string | Conteúdo de texto ou rótulo da mídia |
 | `sort` | número | Ordem de exibição |
-| `role` | string | Nome do papel, por exemplo, "Líder", "Crianças" (opcional) |
+| `role` | string | Nome do papel, por exemplo, "Líder", "Anfitrião" (opcional); defina-o onde o papel muda |
 | `roleId` | string | Identificador do papel (opcional) |
 | `files` | array | Arquivos de mídia para ações `play` (opcional) |
 
@@ -241,12 +241,25 @@ O `apiUrl` de cada versão deve retornar um objeto JSON que corresponda a este e
 
 | Tipo | Finalidade |
 |------|------------|
-| `play` | Reprodução de mídia -- vídeo, áudio ou apresentação de slides. Deve incluir `files`. |
-| `text` | Conteúdo de texto estático. Aceita negrito no estilo markdown (`**texto**`). |
-| `question` | Pergunta para discussão ou reflexão do público. |
-| `quote` | Uma citação destacada ou passagem das Escrituras. |
-| `subhead` | Um título ou divisor dentro de uma seção. |
+| `say` | Roteiro para o líder ler ou parafrasear. Exibido como balões de fala. Markdown. |
+| `do` | Uma instrução ou atividade a ser realizada. Exibido como lista de verificação. Markdown. |
+| `note` | Contexto ou um lembrete para o voluntário, não lido em voz alta. Markdown. |
+| `play` | Reprodução de mídia -- um vídeo, imagem ou apresentação de slides. Deve incluir `files`. `content` é o nome de exibição. |
 
-:::tip
-Para ver um exemplo funcional do feed em ação, você pode consultar a árvore de conteúdo integrada do Lessons.church em `https://api.lessons.church/lessons/public/tree` e buscar qualquer URL de feed de versão a partir dela.
-:::
+Estes são os quatro tipos que a página de lição do Lessons.church, o aplicativo B1 e o FreePlay exibem. Qualquer outro valor é ignorado pelo visualizador, então use apenas estes. Defina `role` na primeira ação de cada novo grupo de papel dentro de uma seção. A página da lição não imprime os nomes dos papéis, então deixe o próprio conteúdo claro sobre quem está agindo.
+
+Quando o Lessons.church publica o próprio conteúdo como um feed, as ações `Say`, `Do`, `Note` e `Play` viram estes tipos em minúsculas, as ações `Add-on` viram `play`, e as ações `Download` ficam de fora de `sections` (os pacotes delas aparecem em `downloads`).
+
+## Construindo um feed sem escrever JSON
+
+O [Construtor de Formato de Lição Aberta](./open-lesson-tools.md) em `lessons.church/tools/olf` gera um feed de local a partir de um formulário, e o Construtor de Lista de Lições Abertas em `lessons.church/tools/oll` gera a árvore do provedor. Ambos baixam o JSON para você hospedar.
+
+::::tip
+Para ver um exemplo funcional do feed em ação, consulte a árvore de conteúdo integrada do Lessons.church em `https://api.lessons.church/lessons/public/tree` e busque qualquer URL de feed de local a partir dela.
+::::
+
+## Artigos relacionados
+
+- [Ferramentas do Formato de Lição Aberta](./open-lesson-tools.md) -- Crie e visualize feeds no navegador
+- [Provedores de terceiros](./third-party-providers.md) -- Como uma igreja conecta o seu feed
+- [Provedores externos](../browsing/external-providers.md) -- O que as igrejas veem depois de conectadas

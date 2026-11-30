@@ -36,6 +36,8 @@ Gaver registreres i B1 Admin gjennom batchsystemet. Du oppretter en batch som re
 3. Fyll inn detaljene og klikk **Add Donation** (eller trykk Enter). Hvis beløpet er tomt eller null, ber skjemaet deg om å skrive inn et beløp større enn null i stedet for å lagre.
 4. Gaven legges til i gavelisten, og skjemaet nullstilles slik at du kan legge inn neste. Datoen, metoden, fondet, memoet og notatene beholder verdiene du har satt, så en stabel med lignende sjekker krever bare giver, beløp og sjekknummer.
 
+Den første gaven du legger inn, starter på batchdatoen. Hvis du endrer datoen, starter neste gave på datoen du brukte, enten du legger den inn i hurtiginnleggingspanelet eller i den fullstendige donasjonseditoren, helt til du forlater batchen.
+
 :::tip Memo eller Notes?
 **Memo** skrives ut på giverens gaveoversikt og kvittering, ved siden av gaven. Bruk det til det giveren bør se, for eksempel formålet med en øremerket gave («Ungdomstur»). **Notes** er bare for de ansatte og skrives aldri ut. Når noen gir på nett, lagres det de skriver i memo-feltet på giveskjemaet som gavens memo.
 :::
@@ -47,6 +49,16 @@ Hvis batchen er [lukket](batches.md#closing-and-reopening-a-batch), er innleggin
 :::tip
 Du kan raskt legge inn flere gaver på rad uten å forlate batchsiden. Skjemaet nullstilles etter hver registrering, slik at du kan gå effektivt gjennom en stabel med sjekker eller konvolutter.
 :::
+
+### Legge til en giver som ikke finnes i databasen ennå {#adding-a-donor-who-isnt-in-the-database-yet}
+
+Hvis søket etter giver ikke finner noen, viser panelet **No records found** med en lenke **Add New Person**.
+
+1. Klikk på **Add New Person**.
+2. Skriv inn giverens **First Name** og **Last Name**, og eventuelt **Email**, og klikk deretter på **Add**. Hvis B1 finner personer som kan være den samme giveren, lister den dem slik at du kan velge **Use Existing** eller **Create Anyway**.
+3. Den nye personen velges som giver med én gang, slik at du kan fullføre innleggingen av gaven uten å forlate batchen.
+
+Den samme lenken vises i giversøket i den fullstendige donasjonseditoren. Den tilbys bare personer som kan redigere personregistreringer; andre kan fortsatt søke etter eksisterende givere.
 
 ## Importere gaver fra en CSV-fil {#importing-donations-from-a-csv-file}
 
@@ -85,7 +97,7 @@ Gaven lagres i batchen for den datoen. Hvis det ikke finnes noen batch for datoe
 
 Noen ganger gir en giver til flere fond i én transaksjon. Slik håndterer du det:
 
-1. Under innleggingspanelet klikker du lenken til **full donation editor** (eller klikker **Edit** på en eksisterende gaverad). En ny gave starter på batchdatoen.
+1. Under innleggingspanelet klikker du lenken til **full donation editor** (eller klikker **Edit** på en eksisterende gaverad). En ny gave starter på batchdatoen, eller på datoen for den siste gaven du la inn, hvis du endret den.
 2. I den fullstendige editoren legger du inn et beløp og et fond, og klikker deretter **Add More** for å legge til et nytt fond og beløp. Totalen beregnes ut fra beløpene per fond.
 3. Klikk **Save**. En gave uten beløp i noe fond lagres ikke; editoren ber deg om et beløp større enn null.
 
@@ -101,22 +113,37 @@ For å redigere en gave klikker du på knappen **Edit** på raden i batchen. Du 
 Linjen under batchnavnet øverst på siden oppdateres automatisk og viser batchdatoen, antall gaver og det samlede beløpet i dollar når du legger til eller endrer registreringer. Bruk den til å avstemme mot innskuddsseddelen din.
 :::
 
+### Flytte en gave til en annen batch {#moving-a-gift-to-another-batch}
+
+Hvis en gave ble lagt inn i feil batch, trenger du ikke å slette og legge den inn på nytt. Klikk på **Edit** på gaven og bruk nedtrekkslisten **Batch** i editoren. Den lister hver åpne batch, nyeste først, som «Nov 1, 2025 – Sunday Offering» (eller bare datoen for en batch uten navn), pluss gavens nåværende batch selv om den er lukket. Velg riktig batch og klikk på **Save**. Begge batchsummene oppdateres, og siden dette er en redigering og ikke en ny gave, starter den ikke en ny **Donation · Created**-[arbeidsflyt](../serving/workflows.md#triggers).
+
+Personer med **Enter Donations** kan bare flytte en gave mellom to åpne batcher; **Edit Donations** kan flytte den hvor som helst.
+
+## Gavestatuser {#gift-statuses}
+
+De fleste gaver har ingen merkelapp: de er fullført og telles overalt. Nettgaver kan ha en av disse merkelappene i batchlisten og på batchutskriften:
+
+- **Pending** -- en banktransaksjon (ACH) som Stripe fortsatt gjør opp. Beløpet vises i oransje og er allerede inkludert i batchsummen. Den blir fullført av seg selv når betalingen er gjennomført.
+- **Refunded** -- gaven ble refundert gjennom betalingsløsningen (se nedenfor), eller giveren vant en kortomtvistelse. Beløpet er gjennomstreket og utelates fra batchsummen, fondsummene, rapporter og oppgaver.
+
+En gjentakende belastning som betalingsløsningen ikke kunne innkreve, vises ikke i en batch i det hele tatt; den havner i [Mislykkede gaver](failed-gifts.md).
+
 ## Refundere en gave {#refunding-a-donation}
 
-Hvis en giver ble belastet ved en feil, eller ber om pengene tilbake, kan du refundere en fullført gave direkte fra redigeringsskjermen – uten å gå til betalingsløsningens dashbord.
+Hvis en giver ble belastet ved en feil, eller ber om pengene tilbake, kan du refundere en fullført gave direkte fra redigeringsskjermen – uten å gå til betalingsløsningens dashbord. Refusjoner gjennom B1 Admin er tilgjengelige for **Stripe**; for andre leverandører refunderer du betalingen i leverandørens eget dashbord.
 
 1. Åpne gaven og klikk **Edit**.
 2. Klikk knappen **Refund** ved siden av Delete nederst i skjemaet.
 3. Bekreft dialogen: «Refund this donation in full through the payment gateway? This cannot be undone.»
 
-Gaven refunderes i sin helhet gjennom den opprinnelige betalingsløsningen og merkes **Refunded** i gavelistene dine.
+Gaven refunderes i sin helhet gjennom den opprinnelige betalingsløsningen og merkes **Refunded** i gavelistene dine. Hvis Stripe avslår refusjonen (for eksempel fordi belastningen allerede er refundert i Stripe-dashbordet), vises meldingen fra betalingsløsningen i rødt øverst i skjemaet, og gaven blir som den var.
 
 :::warning
 Refusjoner gjelder bare hele beløp – det finnes ingen måte å refundere et delbeløp fra B1 Admin. Refusjonen kan heller ikke angres når den er bekreftet.
 :::
 
 :::info
-Knappen **Refund** vises bare for gaver som er betalt på nett (de har en transaksjon i betalingsløsningen) og fortsatt har status **Complete**. Manuelt registrerte gaver (kontanter, sjekk) har ingen betalingstransaksjon å refundere – rediger eller slett dem i stedet.
+Knappen **Refund** vises bare for personer med **Edit Donations**, og bare for gaver som er betalt på nett (de har en transaksjon i betalingsløsningen) og fortsatt har status **Complete**. Manuelt registrerte gaver (kontanter, sjekk) har ingen betalingstransaksjon å refundere – rediger eller slett dem i stedet.
 :::
 
 ## Skrive ut en kvittering for én gave {#printing-a-receipt-for-one-gift}
@@ -124,13 +151,13 @@ Knappen **Refund** vises bare for gaver som er betalt på nett (de har en transa
 Når noen leverer inn en sjekk, betaler for et arrangement eller en T-skjorte, eller en besøkende organisasjon kommer med en gave, kan du skrive ut en kvittering for akkurat den gaven i stedet for for en hel batch eller en årsoversikt.
 
 1. Åpne batchen som inneholder gaven.
-2. Klikk **Receipt** ved siden av **Edit** på gavens rad. Du kan også klikke **Receipt** nederst i skjemaet Edit Donation.
+2. Klikk **Receipt** ved siden av **Edit** på gavens rad. Alle som kan åpne batchen, ser **Receipt**, selv om de ikke kan redigere gaver. Du kan også klikke **Receipt** nederst i skjemaet Edit Donation.
 3. Klikk **Print**, eller **Close** for å gå tilbake.
 
-Kvitteringen bruker samme oppsett som gaveoversikten: menigheten din og giveren (eller «Anonymous»), gavens dato og metode, hvert fond og beløp, gavens memo (hvis den har ett), notatet, Giving Note og kvitteringsblokken fra skatteetaten hvis du har angitt et **Statement format** (se [Gaveoversikter](giving-statements.md)). Kvitteringsnummeret i den blokken er gavens ID.
+Kvitteringen bruker samme oppsett som gaveoversikten: menigheten din og giveren (eller «Anonymous»), gavens dato og metode, hvert fond og beløp, gavens memo (hvis den har ett), giverens **Donor Number** (hvis de har ett), notatet, Giving Note og kvitteringsblokken fra skatteetaten hvis du har angitt et **Statement format** (se [Gaveoversikter](giving-statements.md)). Kvitteringsnummeret i den blokken er gavens ID. Med formatet **Standard** skrives **Tax ID** og **Organization Address** ut i organisasjonsboksen når du har fylt dem inn (se [Innstillinger for oppgaver](giving-statements.md#statement-settings)).
 
 :::info
-Teksten «no goods or services» skrives bare ut når alle fond på gaven er merket som skattefradragsberettiget. Hvis noen del av gaven gikk til et fond som ikke er skattefradragsberettiget, for eksempel et arrangementsgebyr eller et kjøp, utelates den teksten, slik at kvitteringen leses som en betaling og ikke som en gave til et veldedig formål.
+Teksten «no goods or services» (eller din egen **Tax Disclaimer**, hvis du har satt en) skrives bare ut når alle fond på gaven er merket som skattefradragsberettiget. Hvis noen del av gaven gikk til et fond som ikke er skattefradragsberettiget, for eksempel et arrangementsgebyr eller et kjøp, utelates den teksten, slik at kvitteringen leses som en betaling og ikke som en gave til et veldedig formål.
 :::
 
 :::tip
@@ -141,3 +168,4 @@ Nettgaver får allerede en automatisk takke-e-post, så kvitteringen er mest nyt
 
 - Gå gjennom registreringene dine med [Gaverapporter](donation-reports.md) for å kontrollere at de er riktige
 - Ved årsslutt lager du [gaveoversikter](giving-statements.md) for givere
+- Åpne en givers post for å se alt de har gitt og skrive ut én oppgave -- se [Giving på en persons registrering](person-giving.md)

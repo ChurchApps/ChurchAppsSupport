@@ -22,8 +22,8 @@ Lessons.church utilise le même système de comptes ChurchApps que B1.church. Si
 ## Créer un nouveau compte
 
 1. Rendez-vous sur [Lessons.church](https://lessons.church) dans votre navigateur web.
-2. Cliquez sur **Login** dans la barre de navigation supérieure.
-3. Sur la page de connexion, cliquez sur **Register** pour créer un nouveau compte.
+2. Cliquez sur **Register** dans la barre de navigation supérieure (à côté de **Login**), ou sur **Join for FREE Curriculum** sur la page d'accueil.
+3. Le formulaire d'inscription s'ouvre.
 4. Entrez votre **prénom**, **nom** et **adresse e-mail**.
 5. Créez un **mot de passe** pour votre compte.
 6. Soumettez le formulaire d'inscription.
@@ -54,7 +54,9 @@ Si vous avez déjà un compte ChurchApps provenant de B1.church ou d'un autre ou
 
 1. Rendez-vous sur [Lessons.church](https://lessons.church) et cliquez sur **Login**.
 2. Entrez votre **e-mail** et votre **mot de passe** existants.
-3. Vous serez dirigé(e) vers le portail où vous pourrez gérer vos salles de classe et vos calendriers.
+3. Vous serez dirigé(e) vers le portail où vous pourrez gérer vos salles de classe et vos calendriers. Si vous faites partie de plus d'une église, choisissez l'église avec laquelle travailler lorsque cela vous est demandé.
+
+Une fois connecté(e), votre nom remplace les boutons **Login** et **Register** dans l'en-tête. Cliquez dessus pour accéder aux liens **Schedules**, **Admin** (réservé aux éditeurs de contenu) et **Logout**.
 
 :::info
 Votre compte ChurchApps fonctionne avec tous les produits ChurchApps. Un seul compte vous donne accès à B1 Admin, B1.church, Lessons.church et plus encore.

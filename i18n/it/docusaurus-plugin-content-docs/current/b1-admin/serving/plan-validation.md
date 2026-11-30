@@ -35,6 +35,8 @@ Se un volontario è assegnato a due posizioni che si sovrappongono nel tempo all
 ### Date di indisponibilità {#blockout-dates}
 I volontari possono impostare nell'app B1 le date in cui non sono disponibili. Se qualcuno è assegnato a un piano che cade in una delle sue date di indisponibilità, il pannello di verifica segnala automaticamente il conflitto, così puoi trovare un sostituto.
 
+Gli stessi volontari mostrano anche un badge rosso **Non disponibile** accanto al nome nell'elenco delle posizioni, nella finestra **Assegna posizione** e nella griglia della [Panoramica dei piani](./plans-overview.md). Lo staff può aggiungere date di indisponibilità per i volontari che non usano l'app dalla scheda **Date di indisponibilità** del team (vedi [Date di indisponibilità](./plans.md#block-out-dates)).
+
 ### Conflitti tra piani diversi {#cross-plan-conflicts}
 La verifica controlla anche tutti i tuoi piani contemporaneamente. Se lo stesso volontario è assegnato a due piani diversi che si sovrappongono nel tempo (ad esempio, un servizio alle 9 e uno alle 10 che durano entrambi fino alle 10:30), B1 Admin segnala quella persona come prenotata due volte tra piani diversi.
 
@@ -42,6 +44,8 @@ La verifica controlla anche tutti i tuoi piani contemporaneamente. Se lo stesso 
 Se un volontario ha delle [preferenze di pianificazione](./plans.md#scheduling-preferences), il pannello ti avvisa quando un'assegnazione va contro di esse: quando è programmato più volte in questo mese rispetto al suo **Massimo di volte al mese**, quando nessuno degli orari del piano corrisponde ai suoi **Orari di servizio preferiti**, oppure quando ha chiesto di non servire nello stesso giorno della sua famiglia e un familiare è anch'esso programmato.
 
 Quando tutti i controlli sono superati, il pannello riporta **Il piano è valido.**
+
+Per fare in modo che B1 avvisi i leader dei ministeri delle posizioni scoperte e dei volontari non confermati alcuni giorni prima di ogni culto, attiva gli [avvisi di lacune per i leader](./plans.md#leader-gap-alerts) per il tipo di piano.
 
 :::tip
 Non devi fare nulla per avviare la verifica: si aggiorna automaticamente ogni volta che aggiungi o modifichi un'assegnazione. Tieni d'occhio il pannello mentre componi il piano.

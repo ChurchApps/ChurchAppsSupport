@@ -29,7 +29,7 @@ Wenn Sie zu **Spenden > Stapel** navigieren, sehen Sie eine Liste Ihrer Stapel. 
 - **Summe** – der kombinierte Geldbetrag
 - **Status** – **Offen** oder **Geschlossen** (siehe [Einen Stapel schließen und wieder öffnen](#closing-and-reopening-a-batch))
 
-Oberhalb der Liste können Sie mit Jahresschaltflächen nur die Stapel eines Jahres oder **Alle** Stapel anzeigen. Eine einzeilige Zusammenfassung zeigt die Anzahl der Stapel, die Anzahl der Gaben und die Gesamtsumme für die angezeigten Stapel.
+Oberhalb der Liste können Sie mit Jahresschaltflächen nur die Stapel eines Jahres oder **Alle** Stapel anzeigen. Daneben filtern die Statusschaltflächen **Alle**, **Offen** und **Geschlossen** die Liste nach Status. Die Seite öffnet sich auf **Offen**, sodass Sie die Stapel sehen, an denen noch gearbeitet wird; abgeschlossene Stapel sind unter **Geschlossen** oder **Alle** mit einem Klick erreichbar. Sind alle Stapel geschlossen, sagt die Liste das und verweist auf **Alle**. Eine einzeilige Zusammenfassung zeigt die Anzahl der Stapel, die Anzahl der Gaben und die Gesamtsumme für die angezeigten Stapel.
 
 ## Einen neuen Stapel anlegen {#creating-a-new-batch}
 
@@ -46,7 +46,7 @@ Ihr neuer Stapel erscheint in der Liste und ist bereit, Spenden aufzunehmen.
 - **Stapeldetails bearbeiten** – Klicken Sie in der Zeile eines Stapels auf die Schaltfläche **Bearbeiten** (oder oben auf einem geöffneten Stapel auf **Stapel bearbeiten**), um Namen oder Datum zu ändern. Nur Personen mit **Spenden bearbeiten** sehen dort **Löschen**; das Löschen eines Stapels entfernt die darin enthaltenen Spenden. Wenn Sie ihn von der Seite des Stapels selbst aus löschen, kehren Sie zur Liste der Stapel zurück.
 - **Sortieren** – Nutzen Sie die Spaltenüberschriften, um Stapel nach Name oder Datum zu sortieren.
 - **Exportieren** – Klicken Sie oben auf der Seite auf **Exportieren**, um die angezeigten Stapel als Tabelle (CSV) herunterzuladen.
-- **Fehlgeschlagene Ereignisse** – Hat Ihr Zahlungsgateway Probleme gemeldet, erscheint oben auf der Seite eine Schaltfläche **Fehlgeschlagene Ereignisse** (mit der Anzahl ungelöster Ereignisse). Klicken Sie darauf, um die Liste der Ereignisse unter den Stapeln ein- oder auszublenden.
+- **Fehlgeschlagene Ereignisse** – Hat Ihr Zahlungsgateway Probleme gemeldet, erscheint oben auf der Seite eine Schaltfläche **Fehlgeschlagene Ereignisse** (mit der Anzahl ungelöster Ereignisse). Klicken Sie darauf, um die Liste der Ereignisse unter den Stapeln ein- oder auszublenden; dort können Sie jedes Ereignis als gelöst markieren. Siehe [Fehlgeschlagene Gateway-Ereignisse auf der Stapelseite](failed-gifts.md#failed-gateway-events-on-the-batches-page).
 - **Aus Stripe importieren** – Klicken Sie oben auf der Seite auf **Fehlende Stripe-Transaktionen importieren**, um das Werkzeug [Stripe-Import](stripe-import.md) zu öffnen. Die Schaltfläche erscheint nur, wenn das Zahlungsgateway Ihrer Kirche Stripe ist.
 
 ## Wer jede Gabe erfasst hat {#who-entered-each-gift}
@@ -88,7 +88,7 @@ Ein üblicher Aufbau ist eine Rolle „Zählteam“ mit **Spenden erfassen** und
 Öffnen Sie einen Stapel und klicken Sie oberhalb der Spendenliste auf **Drucken**, um eine Papierkopie für Ihr Zählteam oder Ihre Einzahlungsbelege auszudrucken. Der Ausdruck enthält:
 
 - Den Briefkopf Ihrer Kirche – Ihr Logo (das **Logo für helle Hintergründe** aus [Website > Erscheinungsbild](../website/appearance.md), falls Sie eines hochgeladen haben) mit dem Namen Ihrer Kirche darunter – dann den Namen des Stapels und das Datum des Stapels
-- Jede Spende im Stapel mit dem Namen des Gebers, der Person, die sie erfasst hat, der Art, den Notizen, dem Datum und dem Betrag (erstattete Gaben sind durchgestrichen und als erstattet gekennzeichnet)
+- Jede Spende im Stapel mit dem Namen des Gebers, der Person, die sie erfasst hat, der Art, den Notizen, dem Datum und dem Betrag (erstattete Gaben sind durchgestrichen und als erstattet gekennzeichnet und aus den Zwischensummen ausgenommen)
 - **Zwischensummen der Fonds** – die Summe, die jedem Fonds im Stapel zugeflossen ist
 - **Stapelsumme** – der Gesamtbetrag des ganzen Stapels
 
@@ -111,3 +111,5 @@ Benennen Sie Ihre Stapel einheitlich, damit Sie sie später leicht finden. Wenn 
 ## Nächste Schritte {#next-steps}
 
 Sobald Sie einen Stapel haben, lesen Sie [Spenden erfassen](recording-donations.md), um zu erfahren, wie Sie einzelne Spenden hinzufügen. Sie können außerdem [Stripe-Transaktionen importieren](stripe-import.md), um Stapel automatisch aus Online-Spenden zu erstellen.
+
+Suchen Sie die Seite **Stapel** unter **Einstellungen**? Diese verfolgt Massenänderungen und Importe von Personen und Gruppen, die rückgängig gemacht werden können; siehe [Stapel (Einstellungen)](../settings/batches.md).

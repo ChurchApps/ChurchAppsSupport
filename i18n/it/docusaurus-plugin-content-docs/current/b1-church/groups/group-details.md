@@ -24,10 +24,10 @@ Quando clicchi su un gruppo dalla pagina dei gruppi, si apre la pagina di dettag
 
 Se non hai effettuato l'accesso, vedrai quanto segue:
 
-- **Intestazione** -- Il nome del gruppo con orario e luogo di incontro. Su computer, sopra compare la foto del gruppo.
+- **Intestazione** -- Il nome del gruppo con orario e luogo di incontro. Su computer, sopra compare la foto del gruppo. I visitatori non hanno il pulsante **Condividi**; accedi per condividere un gruppo.
 - **Accedi per unirti** -- Un pulsante sotto il nome del gruppo. Accedi (oppure crea un account) per unirti al gruppo o richiedere di entrare. Dopo l'accesso torni al gruppo e vai direttamente al passaggio per l'adesione.
 - **Info** -- La descrizione completa del gruppo, che ne spiega lo scopo e cosa aspettarsi, oppure "Nessun dettaglio ancora." se il gruppo non ha una descrizione.
-- **Leader** -- I nomi dei leader del gruppo. Puoi toccare il nome di un leader per visualizzarne il profilo.
+- **Leader** -- I nomi dei leader del gruppo (nascosto se il gruppo non ne ha). Puoi toccare il nome di un leader per visualizzarne il profilo.
 - **Eventi in arrivo** -- Fino a tre eventi imminenti del gruppo, ciascuno con titolo, data, orario e descrizione, con un link **Iscriviti** quando l'evento accetta iscrizioni. Se il gruppo non ha eventi imminenti, questa sezione è nascosta.
 
 ## Vista membro (connesso) {#member-view-logged-in}
@@ -38,37 +38,101 @@ Quando sei membro, l'intestazione del gruppo mostra il nome, il giorno, l'orario
 
 La pagina è un unico foglio di sezioni. Ciascuna mostra un'anteprima breve, e un link nell'intestazione della sezione apre la vista completa; tocca **Torna a** *nome del gruppo* per tornare indietro. Le sezioni disponibili sono:
 
-- **Prossimo evento** -- Il prossimo evento in programma del gruppo, con i pulsanti **Ci sarò** / **Forse** / **Non posso** (vedi [Conferme di partecipazione agli eventi](./event-rsvps.md)). Un evento che accetta iscrizioni ha un link **Iscriviti**; una volta iscritto, al suo posto compare il tuo stato -- **Iscritto**, **In sospeso** o **In lista d'attesa** (sia su questa scheda sia nell'elenco completo degli eventi) -- e toccandolo si apre [le tue iscrizioni](../events/my-registrations.md). Un evento pubblico, o uno che accetta iscrizioni, ha anche un link **Condividi**, qui e nell'elenco completo degli eventi. Apre il menu di condivisione del tuo dispositivo con un link alla pagina pubblica dell'evento, oppure copia il link se il tuo browser non può condividere. Tocca **Tutti gli eventi** per aprire il calendario del gruppo: usa le frecce per spostarti tra i mesi e passa tra **Calendario** (una griglia mensile in cui tocchi un giorno per vederne gli eventi) ed **Elenco** (gli eventi del mese in ordine di data, raggruppati per giorno). Quando guardi il mese in corso, l'elenco parte da oggi e mostra solo ciò che deve ancora accadere. Se gli eventi del gruppo hanno tag, puoi filtrare per tag. Tocca **Iscriviti** in fondo per aggiungere il calendario del gruppo alla tua app di calendario, così i nuovi eventi compaiono lì automaticamente.
-- **Lezione di questa settimana** -- Se il tuo gruppo è associato a un tipo di piano di Lessons.church e la lezione della settimana ha contenuti da portare a casa per i genitori, compare sotto **Prossimo evento** (solo per i membri).
+- **Prossimo evento** -- Il prossimo evento in programma del gruppo, con i pulsanti **Ci sarò** / **Forse** / **Non posso** (vedi [Conferme di partecipazione agli eventi](./event-rsvps.md)). Un evento che accetta iscrizioni ha un link **Iscriviti**; una volta iscritto, al suo posto compare il tuo stato -- **Iscritto**, **In sospeso** o **In lista d'attesa** (sia su questa scheda sia nell'elenco completo degli eventi) -- e toccandolo si apre [le tue iscrizioni](../events/my-registrations.md). Un evento pubblico, o uno che accetta iscrizioni, ha anche un link **Condividi**, qui e nell'elenco completo degli eventi. Apre il menu di condivisione del tuo dispositivo con un link alla pagina pubblica dell'evento, oppure copia il link se il tuo browser non può condividere. Tocca **Tutti gli eventi** per aprire il calendario del gruppo: usa le frecce per spostarti tra i mesi e passa tra **Calendario** (una griglia mensile in cui tocchi un giorno per vederne gli eventi -- "Nessun evento in questo giorno." quando non ce ne sono) ed **Elenco** (gli eventi del mese in ordine di data, raggruppati per giorno -- "Nessun evento in arrivo questo mese." quando non ce ne sono). L'app ricorda la vista che hai usato. Quando guardi il mese in corso, l'elenco parte da oggi e mostra solo ciò che deve ancora accadere. Un evento ricorrente mostra la sua cadenza ("Settimanale", "Ogni 2 settimane", "Mensile"), e un evento visibile solo ai membri è contrassegnato **Privato**. Se gli eventi del gruppo hanno tag, una riga **Tag** ti permette di filtrare per uno di essi (o **Tutti**). Tocca **Iscriviti** in fondo per aggiungere il calendario del gruppo alla tua app di calendario, così i nuovi eventi compaiono lì automaticamente.
+- **Lezione di questa settimana** -- Se il tuo gruppo è associato a un tipo di piano di Lessons.church, la lezione più recente (quella di oggi oppure l'ultima passata) che ha contenuti da portare a casa per i genitori compare sotto **Prossimo evento** (solo per i membri).
 - **Incontri** -- Gli incontri recenti del gruppo, dal più recente. Ognuno mostra la data, quante persone erano presenti (ad esempio "8 presenti su 12") oppure **In programma** per oggi o per una data futura senza presenze ancora registrate, e la nota del leader per quell'incontro, con grassetto, elenchi e link conservati. Tocca **Tutti gli incontri** per vederli tutti. Un incontro compare solo quando ha una nota o delle presenze. Vedi [Note degli incontri e presenze](#meeting-notes-and-attendance) più sotto.
 - **Note dei leader** -- Visibile solo ai leader del gruppo. Mostra le due note più recenti; tocca **Apri note** per leggerle tutte e pubblicarne una nuova. Vedi [Note dei leader](#leader-notes) più sotto.
 - **Moduli** -- I moduli che la tua chiesa ha collegato al gruppo, fino a tre alla volta. I membri vedono i moduli aperti, ciascuno con un pulsante **Compila**. I leader vedono anche i moduli chiusi (contrassegnati **Chiuso**), quante risposte ha ciascuno e i moduli di iscrizione degli eventi del gruppo (contrassegnati **Iscrizione a evento**). Tocca **Tutti i moduli** per vederli tutti. Compare solo quando il gruppo ha moduli collegati. Vedi [Moduli collegati](#linked-forms) più sotto.
 - **Messaggi** -- Gli ultimi messaggi della chat di gruppo. Tocca **Apri chat** per leggere e pubblicare. Visibile solo ai membri, e solo se la tua chiesa ha attivato la chat di gruppo per questo gruppo. Vedi [Conversazioni di gruppo](./conversations.md) per maggiori dettagli.
-- **Membri** -- Un'anteprima dei membri del gruppo (prima i leader) e il conteggio di membri e leader. Tocca **Tutti i membri** per l'elenco completo, che puoi cercare con **Cerca membri**. Tocca il nome di un membro per visitarne il profilo nella [directory dei membri](../community/member-directory.md).
-- **Risorse** -- I primi file e link condivisi pubblicati per il gruppo. Tocca **Tutte le risorse** per vederli tutti; puoi scaricare i file caricati oppure aprire le risorse collegate.
-- **Piani** -- Il prossimo piano di servizio del gruppo. Tocca **Tutti i piani** per vederli tutti. Compare solo se il gruppo ha dei piani.
+- **Membri** -- Un'anteprima di fino a sei membri del gruppo (prima i leader) e il conteggio di membri e leader ("Nessun membro ancora." per un gruppo vuoto). Tocca **Tutti i membri** per l'elenco completo, che puoi cercare con **Cerca membri**. Tocca il nome di un membro per visitarne il profilo nella [directory dei membri](../community/member-directory.md). I leader vedono anche le eventuali **Richieste di adesione** in attesa in cima a questa sezione (vedi [Approvare le richieste come leader](./join-requests.md#approving-requests-as-a-leader)).
+- **Risorse** -- I primi file e link condivisi pubblicati per il gruppo. Tocca **Tutte le risorse** per vederli tutti, suddivisi in **Link** (ciascuno con il suo indirizzo web) e **File** (ciascuno con la sua dimensione); puoi scaricare i file caricati oppure aprire le risorse collegate.
+- **Piani** -- Il prossimo piano di servizio del gruppo, oppure quello più recente quando non c'è nulla in programma ("Nessun piano in arrivo." quando il gruppo non ha piani con data). Tocca **Tutti i piani** per vederli tutti: passa tra **In arrivo** (il più vicino per primo) e **Passati** (il più recente per primo) e, quando il gruppo ha più di un tipo di piano, filtra per **Tipo di piano**. Tocca un piano per aprirlo. Compare solo se il gruppo ha dei piani.
 - **Info** -- La descrizione completa del gruppo, con la formattazione del testo ricco. Compare solo se il gruppo ha una descrizione.
 
-I membri vedono anche un link **Lascia il gruppo** in fondo alla pagina. Ti chiede prima "Lasciare questo gruppo?", perché perdi l'accesso ai messaggi, agli eventi e alle risorse del gruppo; tocca di nuovo **Lascia il gruppo** per confermare.
+I membri vedono anche un interruttore **Silenzia questo gruppo** e un link **Lascia il gruppo** in fondo alla pagina:
+
+- **Silenzia questo gruppo** ("Nessuna notifica o email per i messaggi di questo gruppo.") -- Attivalo per smettere di ricevere notifiche ed email per i messaggi di questo gruppo, restando nel gruppo. Disattivalo per riceverle di nuovo. Ogni gruppo ha il proprio interruttore, quindi silenziarne uno non influisce sugli altri. Se la modifica non può essere salvata, l'interruttore torna indietro e compare "Impossibile salvare. Riprova."
+- **Lascia il gruppo** -- Ti chiede prima "Lasciare questo gruppo?", perché perdi l'accesso ai messaggi, agli eventi e alle risorse del gruppo; tocca di nuovo **Lascia il gruppo** per confermare.
+
+## Condividere un gruppo {#sharing-a-group}
+
+Sotto il nome del gruppo compare un pulsante **Condividi**, così puoi invitare un amico nel gruppo:
+
+1. Tocca **Condividi**. Si apre una scheda intitolata **Condividi** con il nome del gruppo, un codice QR, il link del gruppo e la nota "Chiunque scansioni questo codice o apra il link può vedere il gruppo e unirsi o chiedere di entrare."
+2. Fai scansionare il codice QR con la fotocamera di un telefono, oppure tocca **Copia link** e incolla il link in un messaggio o in un'email.
+3. Tocca **Chiudi** quando hai finito.
+
+Chiunque scansioni il codice o apra il link vede la pagina del gruppo e può unirsi o chiedere di entrare, secondo la politica di adesione del gruppo (vedi [Unirsi a un gruppo](#joining-a-group)). I gruppi riservati e archiviati non hanno il pulsante **Condividi**, perché non hanno una pagina pubblica. Il personale della chiesa può condividere lo stesso link da B1 Admin -- vedi [Condividere il link di un gruppo](../../b1-admin/groups/creating-groups.md#sharing-a-group-link).
 
 ## Funzioni per i leader {#leader-capabilities}
 
 Se guidi il gruppo, hai funzioni di modifica aggiuntive:
 
-- **Creare e modificare eventi** -- Tocca **Tutti gli eventi**, poi **Aggiungi evento** per aggiungere un evento al calendario del gruppo. Quando crei un evento, puoi prenotare sale e risorse insieme ad esso: seleziona tra le sale e le risorse disponibili, imposta eventualmente i tempi di allestimento e smontaggio, e la richiesta di prenotazione viene inviata automaticamente per l'approvazione.
+- **Creare e modificare eventi** -- Tocca **Tutti gli eventi**, poi **Aggiungi evento** (oppure la matita accanto a un evento esistente) per aggiungere un evento al calendario del gruppo. Vedi [Creare e modificare eventi](#creating-and-editing-events) più sotto.
 - **Modificare eventi ricorrenti** -- Quando apri un evento ricorrente per modificarlo, B1 chiede prima quali date cambiare: **Solo questa data**, **Questa e tutte le date successive** oppure **Tutte le date**. Scegline una e clicca su **Salva** per aprire l'evento. Se hai scelto **Solo questa data**, l'interruttore **Ricorrente** è nascosto e le tue modifiche (o l'eliminazione) si applicano solo a quella data.
 - **Eliminare eventi** -- Tocca l'icona della matita accanto a un evento, poi tocca **Elimina evento** e conferma. Per un evento ricorrente, l'eliminazione segue le date che hai scelto all'apertura -- solo questa data, questa e tutte le date successive, oppure l'intera serie. Una data eliminata non compare più nel calendario del gruppo né negli eventi imminenti dei membri.
-- **Impostare promemoria per gli eventi** -- Quando modifichi un evento esistente, attiva **Invia promemoria** per ricordare alle persone l'evento prima che inizi. Scegli quando inviarli, l'**Orario del giorno**, **Chi deve ricevere il promemoria?** e un **Messaggio** facoltativo, poi scegli **Push**, **Email** oppure, se la tua chiesa ha attivato gli SMS, **Testo** in **Invia tramite**. I messaggi di testo arrivano solo a chi ha attivato i promemoria via SMS nelle proprie [Preferenze di notifica](../getting-started/notification-preferences.md).
-- **Gestire le risorse** -- Carica file (fino a 100 MB di spazio), aggiungi link o elimina risorse esistenti.
+- **Impostare promemoria per gli eventi** -- Quando modifichi un evento esistente, attiva **Invia promemoria**. Vedi [Promemoria per gli eventi](#event-reminders) più sotto.
+- **Gestire le risorse** -- Carica file, aggiungi link o elimina risorse esistenti. Vedi [Gestire le risorse](#managing-resources) più sotto.
 - **Scrivere note degli incontri e registrare le presenze** -- Usa **Aggiungi nota** e **Registra presenze** nella sezione **Incontri**. Vedi [Note degli incontri e presenze](#meeting-notes-and-attendance).
 - **Tenere note private dei leader** -- Usa la sezione **Note dei leader**. Vedi [Note dei leader](#leader-notes).
 - **Leggere e stampare le risposte ai moduli** -- Usa la sezione **Moduli**. Vedi [Moduli collegati](#linked-forms).
+- **Approvare o rifiutare le richieste di adesione** -- Usa l'elenco **Richieste di adesione** in cima alla sezione **Membri**. Vedi [Approvare le richieste come leader](./join-requests.md#approving-requests-as-a-leader).
+
+Il personale della chiesa con i permessi giusti ottiene gli stessi strumenti sui gruppi che non guida: chi può modificare i gruppi vede **Aggiungi evento**, la modifica delle risorse e **Visualizza risposte**, e chi può modificare le presenze vede **Aggiungi nota** e **Registra presenze**.
 
 Per cambiare il nome, la descrizione o l'elenco dei membri del gruppo, usa B1 Admin. Vedi [Membri del gruppo](../../b1-admin/groups/group-members.md).
 
+### Creare e modificare eventi {#creating-and-editing-events}
+
+**Aggiungi evento** apre la scheda **Nuovo evento** (modificando si apre **Modifica evento**). Se aggiungi dal calendario, l'evento parte dal giorno che avevi selezionato alle 14:00 per un'ora.
+
+1. Inserisci un **Titolo** (obbligatorio -- altrimenti compare "Inserisci un titolo.") e una **Descrizione**. La descrizione ha una barra degli strumenti di formattazione per grassetto, elenchi e link.
+2. Imposta gli orari di **Inizio** e **Fine**, oppure attiva **Tutto il giorno** per scegliere solo le date.
+3. Aggiungi un **Luogo (facoltativo)** per gli eventi che si svolgono fuori dalla chiesa.
+4. Scegli la **Visibilità**: **Pubblico** (chiunque può vederlo nel calendario della chiesa) oppure **Solo membri**.
+5. Lascia attivo **Consenti conferme di partecipazione** per raccogliere le risposte Ci sarò / Forse / Non posso (vedi [Conferme di partecipazione agli eventi](./event-rsvps.md)), oppure disattivalo.
+6. Attiva **Ricorrente** per ripetere l'evento e imposta la cadenza (inizia come settimanale).
+7. Attiva **Iscrizioni** per raccogliere le iscrizioni all'evento. Puoi poi impostare una **Capienza**, dei **Tag** (che alimentano anche il filtro per tag del calendario) e quando **Le iscrizioni si aprono** e **Le iscrizioni si chiudono**. Vedi [Iscriversi agli eventi](../events/registering.md) per ciò che vedono i membri.
+8. Se la tua chiesa ha sale o risorse configurate, scegli le **Sale** e le **Risorse** di cui l'evento ha bisogno. Sono raggruppate per categoria e mostrano quanti posti ha una sala o quante unità di una risorsa sono disponibili; una risorsa con più unità ha una casella **Quantità**. Aggiungi i minuti di **Allestimento (minuti prima)** e **Smontaggio (minuti dopo)**, oppure attiva **Finestra di prenotazione personalizzata** per impostare tu **Prenota dalle** e **Prenota fino alle**. Se un orario si sovrappone a una prenotazione esistente, vedrai "Alcune scelte potrebbero essere già prenotate in questo orario."
+9. Tocca **Salva** (**Salva modifiche** in modifica). Se una sala o una risorsa richiede un'approvazione, la scheda resta aperta e dice "La tua richiesta per sala/risorsa è stata inviata e risulta in attesa di approvazione."; le sale senza un gruppo di approvazione vengono prenotate subito.
+
+Le prenotazioni di sale e risorse vengono salvate quando crei un evento o modifichi **Tutte le date** di uno ricorrente; non vengono cambiate quando modifichi **Solo questa data** o **Questa e tutte le date successive**. Cambiare la quantità di una risorsa rinvia la prenotazione per approvazione.
+
+### Promemoria per gli eventi {#event-reminders}
+
+Apri un evento esistente con la matita e attiva **Invia promemoria** per ricordare alle persone l'evento prima che inizi:
+
+1. Sotto "Quando devono essere inviati i promemoria?" scegli fino a tre tra **7 giorni prima**, **3 giorni prima**, **1 giorno prima** e **Il giorno stesso**, e imposta l'**Orario del giorno** (parte da 1 giorno prima alle 9:00).
+2. Sotto **Chi deve ricevere il promemoria?** scegli **Tutti gli iscritti**, **Uno per nucleo familiare**, **Tutti nel gruppo** o **Automatico**. Gli eventi che accettano iscrizioni partono da **Tutti gli iscritti**; gli altri partono da **Tutti nel gruppo**.
+3. Se vuoi, scrivi un **Messaggio** ("Facoltativo. Lascia vuoto per usare il testo predefinito del promemoria.").
+4. Sotto **Invia tramite**, scegli **Notifica push**, **Email** oppure, se la tua chiesa ha attivato gli SMS, **SMS** ("I messaggi di testo vengono inviati tramite il fornitore di SMS della chiesa, solo a chi ha attivato i promemoria via SMS." -- vedi [Preferenze di notifica](../getting-started/notification-preferences.md)).
+5. Tocca **Salva promemoria** -- ha un pulsante proprio, separato da **Salva modifiche** dell'evento, e resta disattivato finché non scegli almeno un orario e un canale. "Salvato" lo conferma. Una volta salvato, **Invia ora** invia subito il promemoria ("Inviato a 12 persone").
+
+Per interrompere i promemoria, disattiva **Invia promemoria** e tocca **Salva promemoria**.
+
+### Gestire le risorse {#managing-resources}
+
+Nella vista **Risorse**, i leader vedono **Aggiungi link** e **Carica** nelle intestazioni delle sezioni:
+
+- **Aggiungi link** -- inserisci il **Testo del link** e l'**URL** (se non scrivi https:// viene aggiunto) e salva.
+- **Carica** -- scegli un file; "Caricamento" e una percentuale mostrano l'avanzamento. Un indicatore mostra quanto spazio del gruppo è usato ("Usati 12 MB / 100 MB"); quando è pieno, il link **Carica** scompare finché non si elimina qualcosa. Le chiese che hanno collegato il proprio spazio di archiviazione nel cloud non hanno un limite.
+- **Elimina** -- l'icona del cestino accanto a un link o a un file chiede "Eliminare questo elemento?" e lo indica per nome; conferma per rimuoverlo.
+
+I membri vedono gli stessi elenchi **Link** e **File** ("Nessun link ancora." / "Nessun file ancora.") e possono aprire o scaricare tutto.
+
 ### Note degli incontri e presenze {#meeting-notes-and-attendance}
 
-I leader del gruppo e il personale autorizzato a registrare le presenze vedono **Aggiungi nota** e **Registra presenze** nell'intestazione della sezione **Incontri**. I membri vedono lo stesso elenco di incontri e note, così chi ha saltato una settimana può recuperare.
+I leader del gruppo e il personale autorizzato a registrare le presenze vedono **Aggiungi nota** e **Registra presenze** nell'intestazione della sezione **Incontri** (e **Tutti gli incontri** quando ce ne sono più di tre). I membri vedono lo stesso elenco di incontri e note ("Nessun incontro ancora." finché non ce n'è uno), così chi ha saltato una settimana può recuperare.
+
+Per registrare le presenze:
+
+1. Tocca **Registra presenze**. Scegli la **Data** dell'incontro (oggi o una data precedente) -- parte dal tuo incontro più recente dell'ultima settimana, oppure da oggi.
+2. Scrivi un riepilogo nella casella **Note**, se vuoi (vedi sotto).
+3. Il contatore mostra "3 presenti su 12". Tocca ogni membro per passarlo da **Presente** ad **Assente**, oppure usa **Tutti** / **Nessuno** per segnarli tutti in una volta.
+4. Per registrare un visitatore, tocca **Aggiungi**, digita il suo nome in **Cerca una persona**, tocca **Cerca** e toccalo tra i risultati; entra nell'elenco contrassegnato **(Ospite)** (le persone già presenti nell'elenco mostrano **Aggiunto**). Gli ospiti vengono ricordati per quella data, quindi ricompaiono se riapri l'incontro.
+5. Tocca **Salva presenze**. "Presenze salvate." lo conferma.
+
+Toccare un incontro passato o di oggi nell'elenco riapre le sue presenze; toccare un incontro futuro apre invece la sua nota.
 
 Per scrivere un riepilogo di un incontro:
 
@@ -90,7 +154,7 @@ Finché qualcuno non pubblica, il flusso mostra "Nessuna nota ancora" con il pro
 
 ### Moduli collegati {#linked-forms}
 
-Il personale della chiesa può collegare un modulo al tuo gruppo in B1 Admin -- ad esempio una scheda di richiesta di preghiera o un modulo di autorizzazione per una gita (vedi [Collegare un modulo a un gruppo](../../b1-admin/forms/creating-forms.md#linking-a-form-to-a-group)). I moduli collegati compaiono nella sezione **Moduli** del gruppo. I membri toccano **Compila** per aprire un modulo e inviarlo.
+Il personale della chiesa può collegare un modulo al tuo gruppo in B1 Admin -- ad esempio una scheda di richiesta di preghiera o un modulo di autorizzazione per una gita (vedi [Collegare un modulo a un gruppo](../../b1-admin/forms/creating-forms.md#linking-a-form-to-a-group)). I moduli collegati compaiono nella sezione **Moduli** del gruppo. I membri toccano **Compila** per aprire il modulo sul sito della chiesa e inviarlo -- vedi [Compilare i moduli](../getting-started/filling-out-forms.md).
 
 I leader possono anche leggere e stampare le risposte:
 

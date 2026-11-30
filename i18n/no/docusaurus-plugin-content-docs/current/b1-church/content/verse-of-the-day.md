@@ -55,7 +55,9 @@ Dagens vers, og alle tidligere dager du åpner, har tre knapper:
 
 - **Del** -- deler versteksten, referansen og en lenke til versbildet. Hvis enheten din ikke har en delemeny, kopieres teksten og lenken til utklippstavlen.
 - **Del bilde** -- deler selve versbildet, slik at du kan publisere det eller sende det i en melding. På enheter som ikke kan dele filer (for eksempel de fleste nettlesere på datamaskin), lastes bildet ned i stedet.
-- **Last ned** -- lagrer versbildet på enheten din.
+- **Last ned** -- lagrer versbildet på enheten din (filnavnet er `votd-` og dagen).
+
+Hvis bildet for en dag ikke kan lastes, tilbys bare **Del** for den.
 
 På menighetens nettsted bruker disse alltid bredskjermbildet (16:9). I medlemsportalen bruker de formatet som passer til skjermen din.
 
