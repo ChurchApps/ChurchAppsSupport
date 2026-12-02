@@ -26,7 +26,7 @@ A role is a set of permissions that you assign to one or more users. For example
 Each role controls access to specific areas of B1 Admin, including:
 
 - **People** -- viewing and editing member profiles. The Notes section on a person record requires **Edit People**, and a separate **View Confidential Notes** permission controls access to the Confidential Notes section (for pastoral care, personal history, and similar sensitive notes). **View People Names Only** lets someone look people up by name (seeing only name, photo, and membership status) without access to the full directory. Combined with **View Attendance** or **Edit Attendance**, it lets a volunteer open **Groups** and see class rosters by name; with **Edit Attendance** they can also [record attendance](../attendance/recording-attendance.md). See [People Names Only](../settings/roles-permissions.md#people-names-only).
-- **Donations** -- managing contributions and financial reports. **Enter Donations** is a narrower option for counting teams: it lets someone enter gifts, but only in [batches](../donations/batches.md#who-can-change-a-batch) that are still open.
+- **Donations** -- managing contributions and financial reports. **Enter Donations** is a narrower option for counting teams: it lets someone open and enter gifts, but only in [batches](../donations/batches.md#who-can-change-a-batch) that are still open, and closed batches are hidden from them.
 - **Attendance** -- recording and viewing attendance data
 - **Forms** -- creating and managing [custom forms](../forms/creating-forms.md)
 - **Groups** -- managing [group memberships](../groups/group-members.md) and calendars
@@ -69,6 +69,6 @@ Follow the principle of least privilege -- give each role only the permissions i
 - **Group Leaders** -- access to [Groups](../groups/creating-groups.md) only
 - **Check-In Volunteers** -- the **Checkin** attendance permission, which the account signed in to a [check-in kiosk](../attendance/check-in.md) needs
 - **Finance Team** -- access to [Donations](../donations/recording-donations.md) and reporting
-- **Counting Team** -- **Enter Donations** and **View Donations**, so volunteers can enter the offering into open batches without seeing giving summaries
+- **Counting Team** -- **Enter Donations** only, so volunteers can enter the offering into open batches without seeing closed batches, giving summaries, or donor history
 
 See [Roles & Permissions](../settings/roles-permissions.md) for a closer look at the donation and people permissions.

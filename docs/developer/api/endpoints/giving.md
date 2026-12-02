@@ -19,8 +19,8 @@ Base path: `/giving/donations`
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Donations.View or own personId | List all donations. Filter by `?batchId=` or `?personId=`. With `?personId=`, gifts to non-deductible funds are left out (as on giving statements) unless a Donations.View caller adds `&includeNonDeductible=1`, which B1Admin's person record does. With `?startDate=&endDate=` instead (Donations.View only), returns the donations dated within the range (inclusive); both dates are required as `YYYY-MM-DD`, otherwise `400`. B1Admin's giving statements pages request one calendar year this way instead of the church's full history |
-| GET | `/:id` | JWT | Donations.View | Get a donation by ID |
+| GET | `/` | JWT | Donations.View or own personId | List all donations. Filter by `?batchId=` or `?personId=`. Donations.Enter without Donations.View may use `?batchId=` for an open batch only (`401` for a closed one or any other filter). With `?personId=`, gifts to non-deductible funds are left out (as on giving statements) unless a Donations.View caller adds `&includeNonDeductible=1`, which B1Admin's person record does. With `?startDate=&endDate=` instead (Donations.View only), returns the donations dated within the range (inclusive); both dates are required as `YYYY-MM-DD`, otherwise `400`. B1Admin's giving statements pages request one calendar year this way instead of the church's full history |
+| GET | `/:id` | JWT | Donations.View or Donations.Enter | Get a donation by ID. Donations.Enter without Donations.View gets `401` unless the donation's batch is open |
 | GET | `/my` | JWT | — | Get current user's donations |
 | GET | `/my/summary?year=` | JWT | — | Current user's giving total for a year (default this year): `{ year, total, count, currency, isConverted }`, with totals converted to the church currency. Backs the giving preview on the member home page |
 | GET | `/summary` | JWT | Donations.ViewSummary | Get donation summary. Filter by `?startDate=&endDate=&type=`. Use `type=person` for per-person breakdown |
@@ -76,14 +76,14 @@ Deleting a batch also deletes all donations within the batch.
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Donations.ViewSummary or Donations.Enter | List all donation batches |
-| GET | `/:id` | JWT | Donations.ViewSummary or Donations.Enter | Get a donation batch by ID |
+| GET | `/` | JWT | Donations.ViewSummary or Donations.Enter | List all donation batches. Donations.Enter without Donations.ViewSummary, Donations.View, or Donations.Edit gets open batches only |
+| GET | `/:id` | JWT | Donations.ViewSummary or Donations.Enter | Get a donation batch by ID. Same rule: a closed batch is `404` for Donations.Enter alone |
 | POST | `/` | JWT | Donations.Edit or Donations.Enter | Create or update donation batches. Donations.Enter only: updating an existing batch requires it to be open, otherwise `403 { "error": "This batch is closed." }`. `status` is ignored here, so saving a batch can't reopen it |
 | POST | `/:id/close` | JWT | Donations.Edit | Close a batch: sets `status` to `closed`, `closedDate` to now, and `closedBy` to the caller's user id. Returns the batch |
 | POST | `/:id/reopen` | JWT | Donations.Edit | Reopen a batch: sets `status` to `open` and clears `closedDate` and `closedBy`. Returns the batch |
 | DELETE | `/:id` | JWT | Donations.Edit | Delete a batch and all its donations |
 
-Each batch includes `status` (`open` or `closed`; new and pre-existing batches are `open`), `closedDate`, and `closedBy`. Donations.Edit can change donations in any batch; Donations.Enter (shown as **Enter Donations** in the role editor) can only add, change, or delete donations and fund splits while their batch is open.
+Each batch includes `status` (`open` or `closed`; new and pre-existing batches are `open`), `closedDate`, and `closedBy`. Donations.Edit can change donations in any batch; Donations.Enter (shown as **Enter Donations** in the role editor) can only read, add, change, or delete donations and fund splits while their batch is open, and on its own does not see closed batches.
 
 ## Donate
 
@@ -182,7 +182,7 @@ Tracks how individual donations are allocated across funds.
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Donations.View | List fund donations. Filter by `?donationId=`, `?personId=`, `?fundId=`, or `?fundName=`. Optionally add `?startDate=&endDate=` for date filtering |
+| GET | `/` | JWT | Donations.View | List fund donations. Filter by `?batchId=`, `?donationId=`, `?personId=`, `?fundId=`, or `?fundName=`. Optionally add `?startDate=&endDate=` for date filtering. Donations.Enter without Donations.View may use `?batchId=` or `?donationId=` for a gift in an open batch only |
 | GET | `/:id` | JWT | Donations.View | Get a fund donation by ID |
 | GET | `/my` | JWT | — | Get current user's fund donations |
 | GET | `/totals?fundId=&startDate=&endDate=` | JWT | Donations.View | Total given to one fund, in the church currency: `{ totalAmount, currency, isConverted, amountsByCurrency }`. `fundId` is required (`400` otherwise); the date range applies only when both dates are sent. Counts only donations whose status is `complete` or unset |

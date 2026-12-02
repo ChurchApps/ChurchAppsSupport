@@ -21,7 +21,7 @@ The **Summary** page gives you a visual overview of all giving activity. It disp
 
 ### Batches
 
-**[Batches](batches.md)** let you group donations together -- for example, all the checks and cash collected during a Sunday offering. Each batch tracks its donation count and total amount for easy reconciliation. Once a batch is counted, someone with **Edit Donations** can close it so counting volunteers can no longer change it. Volunteers with the **Enter Donations** permission can add gifts to open batches without seeing the rest of the Donations section.
+**[Batches](batches.md)** let you group donations together -- for example, all the checks and cash collected during a Sunday offering. Each batch tracks its donation count and total amount for easy reconciliation. Once a batch is counted, someone with **Edit Donations** can close it so counting volunteers can no longer change it. Volunteers with only the **Enter Donations** permission see the open batches, open them, and enter gifts into them, without seeing closed batches or the rest of the Donations section.
 
 ### Funds
 
@@ -59,8 +59,9 @@ Access to the Donations section is controlled by the **Donations** permissions i
 |----------------|-------------------|
 | **Summary** dashboard, **Funds** list, **Campaigns**, **Giving Statements** | **View Donation Summaries** |
 | **Lapsed Givers** view, the gifts on the Giving Statements page | **View Donations** |
-| **Batches** list | **View Donation Summaries** or **Enter Donations** |
-| Open a batch, a fund's detail page, a fund's **Giving Link**, print a receipt | **View Donations** |
+| **Batches** list | **View Donation Summaries**; **Enter Donations** alone sees open batches only, without **Print** or **Export** |
+| Open a batch and see its gifts | **View Donations**, or **Enter Donations** while the batch is open |
+| A fund's detail page, a fund's **Giving Link**, print a receipt, **Print** all batches | **View Donations** |
 | Add batches and enter gifts into open batches | **Enter Donations** (or **Edit Donations**) |
 | Close or reopen a batch, delete a batch, edit funds and campaigns, add pledges, refund, **Log a gift**, give on a donor's behalf | **Edit Donations** |
 | **Failed Gifts** page | **View Donations**; **Retry** needs **Edit Donations** |
@@ -68,7 +69,7 @@ Access to the Donations section is controlled by the **Donations** permissions i
 | Giving on a person record | **View Donations**; **Log a gift** needs **Edit Donations** |
 | **Settings > Giving** and **Giving privacy** | **Edit Settings** |
 
-Someone with **Enter Donations** but no **View Donation Summaries** sees only **Batches** under **Donations** in the menu.
+Someone with **Enter Donations** but no **View Donation Summaries** sees only **Batches** under **Donations** in the menu, and only the batches that are still open.
 
 :::tip
 If you are new to donations in B1 Admin, start by [setting up your funds](funds.md), then [create your first batch](batches.md) and [record donations](recording-donations.md) into it.

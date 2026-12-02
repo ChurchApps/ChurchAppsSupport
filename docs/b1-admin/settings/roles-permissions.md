@@ -82,10 +82,10 @@ The **Donations** section has these permissions:
 - **View Donation Summaries** -- see the Donations section, including the Summary, Batches, Funds, Campaigns, and Giving Statements pages.
 - **View Donations** -- see individual donations, such as the gifts inside a batch, and the [Failed Gifts](../donations/failed-gifts.md) page.
 - **Edit Donations** -- full control: add, edit, and delete donations and batches, [close and reopen batches](../donations/batches.md#closing-and-reopening-a-batch), retry failed gifts, and run [Stripe Import](../donations/stripe-import.md).
-- **Enter Donations** -- add batches and enter, edit, or delete donations, but only in batches that are still open. People with only this permission cannot delete batches, close or reopen them, or change gifts that came in through online giving.
+- **Enter Donations** -- add batches, open them, and enter, edit, or delete donations, but only in batches that are still open. People with only this permission do not see closed batches, cannot delete batches, close or reopen them, print or export the batch list, or change gifts that came in through online giving.
 - **Edit Settings** -- manage donation settings.
 
-Someone with **Enter Donations** but not **View Donation Summaries** sees only the **Batches** page under **Donations**. Give a counting team role both **Enter Donations** and **View Donations** so they can open a batch and see the gifts they entered. See [Who Can Change a Batch](../donations/batches.md#who-can-change-a-batch) for details, and [Who Can See What](../donations/index.md#who-can-see-what) for every Donations page.
+Someone with **Enter Donations** but not **View Donation Summaries** sees only the **Batches** page under **Donations**, with the open batches. **Enter Donations** on its own is enough for a counting team to open a batch and see the gifts they entered; leave **View Donations** off so they do not see closed batches or anyone's giving history. See [Who Can Change a Batch](../donations/batches.md#who-can-change-a-batch) for details, and [Who Can See What](../donations/index.md#who-can-see-what) for every Donations page.
 
 ### Content Permissions
 
@@ -129,5 +129,5 @@ Checkin is no longer granted through the **(Everyone)** row. Being in a role wit
 :::
 
 :::tip
-Create specific roles like "Treasurer" with only **Donations** access, "Counting Team" with **Enter Donations** and **View Donations**, or "Check-In Volunteer" with only **Attendance** access. This follows the principle of least privilege and keeps your data secure. See [Data Security](./data-security.md) for more on how ChurchApps protects your information.
+Create specific roles like "Treasurer" with only **Donations** access, "Counting Team" with only **Enter Donations**, or "Check-In Volunteer" with only **Attendance** access. This follows the principle of least privilege and keeps your data secure. See [Data Security](./data-security.md) for more on how ChurchApps protects your information.
 :::
