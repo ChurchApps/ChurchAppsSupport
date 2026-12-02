@@ -17,7 +17,7 @@ Recording donations in B1 Admin is done through the Batches system. You create a
 - Set up your [funds](funds.md) so you can assign donations to the correct categories
 - Create a [batch](batches.md) to hold the donations you are about to enter
 - Make sure the donors are in your [people directory](../people/adding-people.md) so you can look them up when entering gifts
-- You need **Edit Donations**, or **Enter Donations** together with **View Donations**, to enter gifts into a batch (see [Who Can Change a Batch](batches.md#who-can-change-a-batch))
+- You need **Edit Donations**, or **Enter Donations** for a batch that is still open, to enter gifts into a batch (see [Who Can Change a Batch](batches.md#who-can-change-a-batch))
 
 </div>
 

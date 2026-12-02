@@ -62,7 +62,7 @@ Once a batch has been counted and deposited, close it so its donations stay exac
 1. Open the batch.
 2. Click **Close Batch** at the top of the page.
 
-The status chip next to the batch name changes from **Open** to **Closed**, the batch shows **Closed** in the **Status** column on the Batches page, and a notice at the top of the batch explains that it is closed. While a batch is closed, people with **Enter Donations** can still view it, but they cannot add, edit, or delete its donations or change the batch's name or date.
+The status chip next to the batch name changes from **Open** to **Closed**, the batch shows **Closed** in the **Status** column on the Batches page, and a notice at the top of the batch explains that it is closed. While a batch is closed, people who only have **Enter Donations** no longer see it at all: it drops off their Batches page, and they cannot open it, add, edit, or delete its donations, or change the batch's name or date. Closing each counted batch is how you keep a counting team to the offering in front of them.
 
 To make changes again, open the batch and click **Reopen Batch**. New batches always start out open.
 
@@ -77,10 +77,10 @@ Two [role permissions](../settings/roles-permissions.md) let someone work with b
 - **Edit Donations** -- full access: add and delete batches, close and reopen them, and add, edit, or delete any donation, whether the batch is open or closed.
 - **Enter Donations** -- for counting teams and volunteers who enter offerings. They can add batches and add, edit, or delete donations, but only while the batch is open. They cannot delete batches, close or reopen them, or change gifts that came in through online giving.
 
-Someone with **Enter Donations** but not **View Donation Summaries** sees **Donations** in the B1 Admin menu, which goes straight to the Batches page. **Summary**, **Funds**, **Campaigns**, and **Giving Statements** stay hidden from them. To open a batch and see the donations in it, the role also needs **View Donations**.
+**Enter Donations** works on its own. Someone with only that permission sees **Donations** in the B1 Admin menu, which goes straight to the Batches page. There they see the open batches only -- no **Open** / **Closed** status buttons, no **Print** or **Export** -- and can click a batch name to open it, see the gifts in it, and enter, edit, or delete them. Closed batches, **Summary**, **Funds**, **Campaigns**, **Giving Statements**, printing all batches, and each donor's giving history stay hidden from them. Add **View Donations** only for staff who need that history, closed batches, and the Batches page **Print** and **Export**.
 
 :::tip
-A common setup is a "Counting Team" role with **Enter Donations** and **View Donations**, and a treasurer with **Edit Donations** who closes each batch after the deposit is reconciled.
+A common setup is a "Counting Team" role with **Enter Donations** only, and a treasurer with **Edit Donations** who closes each batch after the deposit is reconciled. Once the batch is closed, the counting team no longer sees it.
 :::
 
 ## Printing a Batch
