@@ -1,13 +1,13 @@
 ---
 title: "API-nøkler"
-description: "Opprett, avgrens og tilbakekall B1 API-nøkler i B1 Admin for serverskript og Zapier-, Make- eller Google Sheets-koblinger, uten en full OAuth-flyt."
+description: "Opprett, avgrens og tilbakekall B1 API-nøkler i B1 Admin for serverskript og koblinger som Zapier, uten å sette opp en full OAuth-flyt."
 ---
 
 # API-nøkler
 
 <div class="article-intro">
 
-API-nøkler (personlige tilgangstokener) er den enkleste måten å autentisere mot B1 API-et fra et serverskript, en koblingstjeneste fra tredjepart (Zapier, Make, Google Sheets), eller ethvert sted der en full OAuth-flyt er unødvendig tung. En nøkkel er knyttet til en bestemt person i en bestemt menighet og arver personens tillatelser, avgrenset av et valgfritt sett med omfang.
+API-nøkler (personlige tilgangstokener) er den enkleste måten å autentisere mot B1 API-et fra et serverskript, en koblingstjeneste fra tredjepart som Zapier, eller ethvert sted der en full OAuth-flyt er unødvendig tung. En nøkkel er knyttet til en bestemt person i en bestemt menighet og arver personens tillatelser, avgrenset av et valgfritt sett med omfang.
 
 </div>
 
@@ -68,7 +68,7 @@ Et omfang **avgrenser** hva en nøkkel kan gjøre. Den kan aldri gi en tillatels
 `write`-omfang inkluderer implisitt det tilsvarende `read`-omfanget. Tillatelser for server- og domeneadministrasjon er bevisst ikke eksponert som omfang. En avgrenset legitimasjon kan aldri heves til administrasjon av nettstedet.
 
 :::tip
-Hvis du skal bruke nøkkelen til å registrere webhooks (f.eks. for en Zapier- eller Make-integrasjon), trenger nøkkelen `settings:write`. En nøkkel med bare `people:read` får stille 403 på `POST /membership/webhooks`.
+Hvis du skal bruke nøkkelen til å registrere webhooks (f.eks. for en Zapier-integrasjon), trenger nøkkelen `settings:write`. En nøkkel med bare `people:read` får stille 403 på `POST /membership/webhooks`.
 :::
 
 ## Bruke en nøkkel {#using-a-key}
@@ -98,7 +98,7 @@ En tilbakekalt nøkkel er borte med en gang -- det finnes ingen karenstid.
 ## Beste praksis {#best-practices}
 
 - **Én nøkkel per integrasjon.** Hvis noe blir kompromittert, tilbakekaller du bare den ene nøkkelen uten å ødelegge de andre.
-- **Bruk de smalest mulige omfangene som fungerer.** En eksport til Google Sheets trenger bare `people:read`, ikke `settings:write`.
+- **Bruk de smalest mulige omfangene som fungerer.** Et skript som bare leser personer trenger bare `people:read`, ikke `settings:write`.
 - **Knytt nøkkelen til en tjenestekonto, ikke en faktisk ansatt.** Hvis en ansatt slutter, avsluttes vedkommendes B1-tilgang -- og dermed også eventuelle nøkler opprettet under vedkommendes identitet.
 - **Lagre nøkler i en hemmelighetsbehandler** (miljøvariablene til hosting-leverandøren din, AWS Secrets Manager osv.) -- aldri i kildekontroll.
 - **Roter nøkler** hvis du mistenker eksponering: opprett en ny nøkkel, oppdater integrasjonen, og slett deretter den gamle.
@@ -112,4 +112,4 @@ API-nøkler passer når **din menighet er den eneste som bruker integrasjonen**.
 | Hvem installerer den | Én menighetsadministrator | Hver menighetsadministrator autoriserer appen |
 | Autentiseringsheader | `Authorization: Bearer cak_…` | `Authorization: Bearer <jwt>` |
 | Tokenlevetid | Til den tilbakekalles | Tilgang ≈ 7 dager, oppdatering ≈ 90 dager |
-| Best egnet til | Interne skript, Zapier/Make/Sheets-koblinger | Flerleietakerapper fra tredjepart |
+| Best egnet til | Interne skript, koblinger som Zapier | Flerleietakerapper fra tredjepart |

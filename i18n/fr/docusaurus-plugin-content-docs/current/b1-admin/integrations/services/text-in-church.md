@@ -27,7 +27,7 @@ description: "Reliez B1 Admin et Text In Church avec Zapier : créez une clé AP
 | B1 → Text In Church | B1 `person.created` | Créer / mettre à jour une personne + Ajouter à un groupe |
 | B1 → Text In Church | B1 `form.submission.created` | Envoyer un SMS via l'équipe concernée |
 | B1 → Text In Church | B1 `group.member.added` | Ajouter à un groupe (refléter l'appartenance au groupe) |
-| Text In Church → B1 | Fiche de contact soumise | B1 : Créer une personne + Ajouter un membre de groupe |
+| Text In Church → B1 | Fiche de contact soumise | B1 : Rechercher ou créer une personne + Ajouter un membre de groupe |
 | Text In Church → B1 | Personne créée | B1 : Créer une personne |
 | Text In Church → B1 | Personne ayant rejoint un groupe | B1 : Ajouter un membre de groupe |
 
@@ -53,10 +53,10 @@ Suivez le [guide d'intégration Zapier de Text In Church](https://help.textinchu
 C'est le sens le plus courant. Les fiches de contact envoyées depuis TIC deviennent automatiquement de nouvelles personnes dans B1.
 
 1. **Déclencheur** — Text In Church : Fiche de contact soumise.
-2. **Action** — B1.church : Rechercher une personne (par courriel).
+2. **Action** — B1.church : Rechercher ou créer une personne (par courriel ; associez le prénom, le nom et le courriel pour les nouveaux contacts).
 3. **Action** — B1.church : Ajouter un membre de groupe à un groupe « Nouveau contact », en utilisant l'identifiant de la personne issu de l'étape 2.
 
-L'étape *Rechercher une personne* de B1 arrête le Zap avec une erreur « No person found » lorsque personne ne correspond ; un Chemin ne peut donc pas en faire une branche. Pour les nouveaux contacts, activez la gestion des erreurs de Zapier pour l'étape Rechercher une personne et exécutez, dans son chemin d'erreur, B1.church : Créer une personne, puis Ajouter un membre de groupe.
+*Rechercher ou créer une personne* compare l'adresse courriel complète et ajoute le contact à B1 lorsque personne ne l'a ; les nouveaux contacts n'ont donc pas besoin d'étape séparée.
 
 Activez le Zap. La prochaine fiche de contact soumise via TIC arrive automatiquement dans **B1Admin → Personnes**.
 
@@ -71,7 +71,7 @@ Activez le Zap. La prochaine fiche de contact soumise via TIC arrive automatique
 ### Refléter l'appartenance aux groupes {#mirror-group-membership}
 
 - **Déclencheur** — B1.church : Nouveau membre de groupe, filtré sur un `groupId` précis
-- **Action** — Text In Church : Ajouter à un groupe (même personne, groupe miroir). Associez-le à un Zap `group.member.removed` si vous voulez une synchronisation complète.
+- **Action** — Text In Church : Ajouter à un groupe (même personne, groupe miroir). Associez-le à un Zap sur B1.church : Membre de groupe retiré si vous voulez une synchronisation complète.
 
 ### Alerter un responsable lorsqu'une personne rejoint le groupe {#page-a-leader-when-someone-joins}
 

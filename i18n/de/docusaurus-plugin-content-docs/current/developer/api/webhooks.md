@@ -7,7 +7,7 @@ description: "Echtzeit-Webhooks in B1 Admin einrichten: Endpunkte und Ereignisse
 
 <div class="article-intro">
 
-Mit Webhooks kann eine Kirche Echtzeit-Benachrichtigungen an Drittanbieter-Tools pushen – Automatisierungsplattformen (Zapier, Make, n8n), CRMs, Buchhaltungssysteme oder alles, das einen HTTP POST akzeptiert. Wenn sich eine Person, Gruppe oder ein Haushalt in B1 ändert, sendet B1 eine signierte JSON-Nutzlast an jede URL, die sich für dieses Ereignis abonniert hat.
+Mit Webhooks kann eine Kirche Echtzeit-Benachrichtigungen an Drittanbieter-Tools pushen – Automatisierungsplattformen (Zapier, n8n), CRMs, Buchhaltungssysteme oder alles, das einen HTTP POST akzeptiert. Wenn sich eine Person, Gruppe oder ein Haushalt in B1 ändert, sendet B1 eine signierte JSON-Nutzlast an jede URL, die sich für dieses Ereignis abonniert hat.
 
 </div>
 
@@ -26,6 +26,8 @@ Webhooks sind **nur ausgehend**: B1 ruft Ihren Endpunkt auf, Sie rufen nicht B1 
 
 Die Zustellung verwendet eine **dauerhafte Postausgangsbox**: Wenn ein abonniertes Ereignis auftritt, zeichnet B1 eine Zustellungsreihe auf und ein Hintergrundprozess POSTet sie innerhalb von etwa einer Minute. Fehlgeschlagene Zustellungen werden mit exponentiellem Backoff erneut versucht. Nichts geht verloren, wenn eine Zustellung langsam ist oder Ihr Endpunkt kurzzeitig ausfällt.
 
+Ein Schritt **Webhook aufrufen** einer Workflow-Aktion ist ein eigenständigerer, einfacherer Mechanismus: ein einzelner, nicht signierter POST ohne Wiederholungen und ohne Zustellungsprotokoll. Siehe [Einen Webhook aufrufen](../../b1-admin/serving/workflows.md#calling-a-webhook).
+
 ## Webhook registrieren
 
 ### In B1Admin
@@ -34,7 +36,7 @@ Gehen Sie zu **Einstellungen → Entwickler → Webhooks → Neuer Webhook**. Ge
 
 ### Über die API
 
-Alle Endpunkte liegen unter dem Basisweg des Mitgliedschaftsmoduls `/membership/webhooks` und erfordern entweder ein JWT von einem Kirchenadministrator mit der Berechtigung `Settings / Edit`, **oder einen [API-Schlüssel](./api-keys.md) mit dem Umfang `settings:write`**. Die gleichen Routen akzeptieren beide. Dies ist, was Zapier und Make Webhooks im Namen der Kirche registrieren können, wenn ein Zap oder Szenario aktiviert wird.
+Alle Endpunkte liegen unter dem Basisweg des Mitgliedschaftsmoduls `/membership/webhooks` und erfordern entweder ein JWT von einem Kirchenadministrator mit der Berechtigung `Settings / Edit`, **oder einen [API-Schlüssel](./api-keys.md) mit dem Umfang `settings:write`**. Die gleichen Routen akzeptieren beide. Dies ist, was Zapier Webhooks im Namen der Kirche registrieren kann, wenn ein Zap aktiviert wird.
 
 ```http
 POST /membership/webhooks
@@ -64,7 +66,7 @@ Die Erstellungsantwort – **und nur** die Erstellungsantwort – enthält das `
 | Methode & Pfad | Zweck |
 |---|---|
 | `GET /membership/webhooks` | Die Webhooks der Kirche auflisten (geheim weggelassen) |
-| `GET /membership/webhooks/events` | Der Katalog gültiger Ereignisnamen |
+| `GET /membership/webhooks/events` | Der Katalog gültiger Ereignisnamen als `{ groups, all }` |
 | `GET /membership/webhooks/:id` | Einen Webhook laden |
 | `POST /membership/webhooks` | Erstellen (keine `id`) oder aktualisieren (mit `id`) |
 | `POST /membership/webhooks/:id/regenerate-secret` | Das Signierungsgeheimnis rotieren; gibt den neuen Wert einmal zurück |
@@ -81,7 +83,7 @@ Ereignisnamen folgen dem Muster `{entity}.{action}`. Rufen Sie die Live-Liste au
 |---|---|
 | `person.created` | Eine Person hinzugefügt wird |
 | `person.updated` | Ein Personendatensatz geändert wird |
-| `person.destroyed` | Eine Person gelöscht wird |
+| `person.destroyed` | Eine Person gelöscht wird (die Nutzlast enthält außerdem die `email` der Person, sofern eine hinterlegt war) |
 | `household.created` | Ein Haushalt hinzugefügt wird |
 | `household.updated` | Ein Haushalt geändert wird |
 | `household.destroyed` | Ein Haushalt gelöscht wird |
@@ -90,14 +92,20 @@ Ereignisnamen folgen dem Muster `{entity}.{action}`. Rufen Sie die Live-Liste au
 | `group.destroyed` | Eine Gruppe gelöscht wird |
 | `group.member.added` | Eine Person zu einer Gruppe hinzugefügt wird |
 | `group.member.removed` | Eine Person aus einer Gruppe entfernt wird |
-| `donation.created` | Ein Geschenk aufgezeichnet wird – manuelle Eingabe, online oder der Übergang von ausstehend zu abgeschlossen |
-| `donation.updated` | Ein Spendendatensatz bearbeitet wird |
+| `group.member.requested` | Ein Mitglied bittet, einer Gruppe beizutreten, die eine Genehmigung erfordert (die Nutzlast enthält `groupName` und `personName`) |
+| `donation.created` | Ein Geschenk aufgezeichnet wird, durch manuelle Eingabe oder online. Ein Geschenk, das als ausstehend beginnt, löst einmal aus, wenn es erstmals mit dem Status `pending` erfasst wird |
+| `donation.updated` | Ein Spendendatensatz bearbeitet und gespeichert wird. Eine reine Statusänderung (ausstehend zu abgeschlossen, fehlgeschlagen, erstattet) löst kein Ereignis aus |
 | `attendance.recorded` | Ein Besuch protokolliert wird (manuelle Eingabe oder Check-in) |
+| `attendance.checkout` | Eine eingecheckte Person an einem Kiosk ausgecheckt wird (die Nutzlast enthält `checkoutTime` und `checkedOutBy`) |
 | `session.created` | Eine neue Anwesenheitssitzung erstellt wird (manuell oder auto beim ersten Check-in) |
 | `form.submission.created` | Ein Formular wird eingereicht |
 | `event.created` | Ein Kalenderereignis hinzugefügt wird |
 | `event.updated` | Ein Kalenderereignis bearbeitet wird |
 | `event.destroyed` | Ein Kalenderereignis gelöscht wird |
+| `registration.created` | Jemand sich für eine Veranstaltung anmeldet (die Nutzlast enthält die `members` der Anmeldung) |
+| `registration.cancelled` | Eine Anmeldung vom Mitglied oder vom Personal storniert wird; das Ereignis wird einmal pro Anmeldung ausgelöst, nicht erneut, wenn eine stornierte Anmeldung wiederhergestellt wird |
+| `list.member.added` | Eine Person einer gespeicherten Personenliste beitritt (die Nutzlast enthält `listName` und `personName`) |
+| `list.member.removed` | Eine Person eine gespeicherte Personenliste verlässt |
 
 ## Nutzlastformat
 
@@ -128,9 +136,9 @@ Der Text umgibt die geänderte Ressource in einem kleinen Umschlag:
 }
 ```
 
-Bei `*.destroyed` Ereignissen enthält `data` nur die `id` und `churchId` des gelöschten Datensatzes.
+Bei `*.destroyed` Ereignissen enthält `data` nur die `id` und `churchId` des gelöschten Datensatzes. `person.destroyed` enthält außerdem die `email` der gelöschten Person, sofern sie eine hatte.
 
-Ereignisse, deren Nutzlasten andere Datensätze nach ID referenzieren, enthalten auch menschenlesbare Namen, die zum Zeitpunkt der Zustellung aufgelöst werden: `personName` und `groupName` bei den Gruppenmitgliedschaftsereignissen, `personName` bei Anwesenheit, Spende und Listenmitgliedschaftsereignissen, `groupName` bei `session.created` und `formName` (plus `personName`, wenn die Einreichung an eine Person gebunden ist) bei `form.submission.created`.
+Ereignisse, deren Nutzlasten andere Datensätze nach ID referenzieren, enthalten auch menschenlesbare Namen, die beim Auslösen des Ereignisses nachgeschlagen werden: `personName` und `groupName` bei den Gruppenmitgliedschaftsereignissen, `personName` bei Anwesenheit, Spende und Listenmitgliedschaftsereignissen, `groupName` bei `session.created` und `formName` (plus `personName`, wenn die Einreichung an eine Person gebunden ist) bei `form.submission.created`. Überall, wo `personName` hinzukommt, kommt auch `personEmail` hinzu, sofern die Person eine E-Mail-Adresse hinterlegt hat. `form.submission.created` enthält außerdem `submitterName`, den Namen (oder ersatzweise die E-Mail-Adresse), der im Formular eingetragen wurde.
 
 ## Connector-Typen
 
@@ -138,9 +146,9 @@ Das standardmäßige Zustellungsformat ist der oben genannte JSON-Umschlag – `
 
 | `connectorType` | Gesendeter Text | Verwenden Sie, wenn |
 |---|---|---|
-| `"standard"` (Standard) | `{event, churchId, occurredAt, data}` Umschlag, signiert | Sie schreiben Ihre eigene Integration, oder zeigen Sie auf Zapier / Make / einen benutzerdefinierten Server |
-| `"slack"` | `{ "text": "💝 Neue Spende: $50.00" }` | Sie senden direkt an eine Slack Incoming Webhook URL |
-| `"discord"` | `{ "content": "💝 Neue Spende: $50.00" }` | Sie senden direkt an einen Discord-Kanal-Webhook |
+| `"standard"` (Standard) | `{event, churchId, occurredAt, data}` Umschlag, signiert | Sie schreiben Ihre eigene Integration, oder zeigen Sie auf Zapier oder einen benutzerdefinierten Server |
+| `"slack"` | `{ "text": "💝 Neue Spende: $50.00 von Jordan Rivera" }` | Sie senden direkt an eine Slack Incoming Webhook URL |
+| `"discord"` | `{ "content": "💝 Neue Spende: $50.00 von Jordan Rivera" }` | Sie senden direkt an einen Discord-Kanal-Webhook |
 | `"mailchimp"` | N/A – der Connector ruft Mailchimp's API selbst auf | Sie möchten [Audience-Synchronisierung](/docs/b1-admin/integrations/services/mailchimp) ohne URL zum Hosten |
 
 Der Connector-Typ wird in der Dropdown **Connector-Typ** im Webhook-Editor festgelegt oder über `connectorType` im `POST /membership/webhooks` Text. Die signierte `X-B1-Signature` Kopfzeile wird weiterhin bei Slack/Discord-Zustellungen gesendet (sie ignorieren sie harmlos), also erfordert das Zurückschalten eines Webhooks auf `standard` später kein Neusignieren.
@@ -149,9 +157,9 @@ Slack und Discord sind reine Text-Umformungen – die Engine postet weiterhin au
 
 ## Test-Zustellungen
 
-Jeder Webhook-Editor hat einen Knopf **Test-Ereignis senden** – der entsprechende API-Aufruf ist `POST /membership/webhooks/:id/test`. Die Test-Route erstellt eine synthetische Nutzlast für das erste abonnierte Ereignis, leitet sie synchron durch den realen signierten Zustellungspfad (und durch `formatForConnector` für Slack/Discord) und gibt die resultierende Zustellungsreihe einschließlich `responseStatus` und `responseBody` zurück. Verwenden Sie es, um die Konnektivität und Signaturbehandlung zu bestätigen, bevor Sie die Integration für real einschalten. Bei `mailchimp` Webhooks überprüft der Test stattdessen die gespeicherten Anmeldedaten gegen die Mailchimp API (ein synthetisches Ereignis würde einen gefälschten Abonnenten in die echte Audience der Kirche schreiben) und gibt ein zustellungsförmiges Ergebnis ohne Zeilenerstellung zurück.
+Jeder Webhook-Editor hat einen Knopf **Test-Ereignis senden** – der entsprechende API-Aufruf ist `POST /membership/webhooks/:id/test`. Die Test-Route erstellt eine synthetische Nutzlast für das erste abonnierte Ereignis (oder für das abonnierte Ereignis, das im optionalen Feld `event` des Anfrage-Textes genannt ist), leitet sie synchron durch den realen signierten Zustellungspfad (und durch `formatForConnector` für Slack/Discord) und gibt die resultierende Zustellungsreihe einschließlich `responseStatus` und `responseBody` zurück. Verwenden Sie es, um die Konnektivität und Signaturbehandlung zu bestätigen, bevor Sie die Integration für real einschalten. Bei `mailchimp` Webhooks überprüft der Test stattdessen die gespeicherten Anmeldedaten gegen die Mailchimp API (ein synthetisches Ereignis würde einen gefälschten Abonnenten in die echte Audience der Kirche schreiben) und gibt ein zustellungsförmiges Ergebnis ohne Zeilenerstellung zurück.
 
-## Signaturen überprüfen
+## Signaturen überprüfen {#verifying-signatures}
 
 Überprüfen Sie immer `X-B1-Signature`, bevor Sie einer Nutzlast vertrauen. Die Signatur ist `sha256=` gefolgt vom Hex-HMAC-SHA256 des **rohen Anfragetexts**, der mit Ihrem Signierungsgeheimnis versichert ist. Berechnen Sie es über den Bytes, die Sie erhalten haben – serialisieren Sie den geparsten JSON nicht neu.
 
@@ -216,7 +224,7 @@ Das SDK stellt auch `WebhookVerifier.verify(secret, rawBody, signatureHeader)` f
 
 Ihr Endpunkt sollte so schnell wie möglich mit einem `2xx` Status antworten – idealerweise nach nur dem Einreihen der Arbeit, nicht nach dem Verarbeiten. Jede Nicht-`2xx` Antwort, ein Verbindungsfehler oder eine Antwort langsamer als **10 Sekunden** zählt als fehlgeschlagene Zustellung.
 
-Fehlgeschlagene Zustellungen werden mit exponentiellem Backoff erneut versucht – **16 Versuche über ungefähr 5 Tage**. Das Intervall wächst von 1 Minute, durch Stunden, bis zu 3-Tage-Lücken für die endgültigen Versuche. Nach dem 16. fehlgeschlagenen Versuch wird die Zustellung als `exhausted` markiert und aufgegeben.
+Fehlgeschlagene Zustellungen werden mit exponentiellem Backoff erneut versucht – **16 Versuche über ungefähr 11 Tage**. Das Intervall wächst von 1 Minute, durch Stunden, auf täglich, dann 2-Tage-Abstände und schließlich eine 3-Tage-Lücke vor dem letzten Versuch (der Zeitplan in `WebhookRetryPolicy.ts` ergibt insgesamt etwa 11 Tage). Nach dem 16. fehlgeschlagenen Versuch wird die Zustellung als `exhausted` markiert und aufgegeben.
 
 Die Zustellung ist **mindestens einmal**: eine Zustellung kann mehr als einmal ankommen (z.B. wenn Ihr Endpunkt erfolgreich ist, aber die Antwort verloren geht). Verwenden Sie die Kopfzeile `X-B1-Delivery-Id` zum Deduplizieren – verarbeiten Sie jede ID nur einmal und behandeln Sie Wiederholungen als keine Ops.
 

@@ -44,7 +44,7 @@ El lector ocupa el área de contenido de la página, para que tengas mucho espac
 En el portal de miembros (`/mobile/bible`), el libro, capítulo y traducción que seleccionaste se recuerdan en ese dispositivo, así que el lector se vuelve a abrir donde lo dejaste. El lector del sitio web siempre comienza en Génesis 1.
 :::
 
-Si el lector no puede cargarse, la página lo indica y ofrece un botón para leer en Bible.com (el portal de miembros también ofrece Biblia.com).
+Si el lector no puede cargarse, la página lo indica y ofrece un botón para leer en Bible.com. El portal de miembros dice "El lector de la app no se pudo cargar. Aún puedes abrir la Biblia en tu navegador." con los botones **Abrir Bible.com** y **Abrir Biblia.com**, sigue el tema claro u oscuro de la app y empieza en el capítulo 1 cuando eliges un libro nuevo.
 
 :::tip
 Puedes guardar la página de la Biblia en tu navegador como marcador para volver a ella rápidamente en tu lectura diaria. Combínala con el [Versículo del día](./verse-of-the-day.md) para inspirarte cada día con las Escrituras.

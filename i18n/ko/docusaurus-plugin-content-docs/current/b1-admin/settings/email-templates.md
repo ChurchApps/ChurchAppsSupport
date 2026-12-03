@@ -38,7 +38,12 @@ description: "B1 Admin에서 병합 필드, 문자 메시지 옵션, 대량 커�
 
 - `{{firstName}}`, `{{lastName}}`, `{{displayName}}` -- 수신자의 이름
 - `{{email}}` -- 수신자의 이메일 주소
+- `{{donorNumber}}` -- 수신자의 [사람 기록](../people/adding-people.md)에 있는 **Donor Number**(헌금자 번호)로, 헌금 편지와 감사 인사에 유용합니다. 번호가 없는 사람에게는 빈칸으로 남습니다. **Preview**(미리 보기)는 샘플 번호 1042를 보여 줍니다.
 - `{{churchName}}` -- 교회 이름
+
+:::info
+`{{donorNumber}}`는 템플릿이 [워크플로](../serving/workflows.md#sending-email)의 **Send Email**(이메일 보내기) 또는 **Send Text**(문자 보내기) 작업으로 발송되거나, 사람의 기록에서 한 사람에게 보내는 문자에 사용될 때 채워집니다. 그룹 전체에게 보내는 메시지처럼 다른 이메일과 문자에서는 빈칸으로 남습니다.
+:::
 
 ### 헌금 병합 필드 {#gift-merge-fields}
 
@@ -54,10 +59,10 @@ description: "B1 Admin에서 병합 필드, 문자 메시지 옵션, 대량 커�
 **Text**(문자) 분류의 템플릿은 이메일이 아니라 문자 발송용 일반 텍스트 메시지입니다.
 
 - 제목이 없습니다. 리치 텍스트 편집기는 최대 1,600자를 담을 수 있는 일반 **Text Message**(문자 메시지) 상자로 바뀝니다.
-- 상자 위의 병합 필드 칩은 커서 위치에 `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}` 또는 [헌금 병합 필드](#gift-merge-fields)를 삽입합니다. 문자에서 `{{receipt}}`는 *Nov 8, 2026에 General Fund에 $50.00*과 같은 한 줄이 됩니다.
+- 상자 위의 병합 필드 칩은 커서 위치에 `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{donorNumber}}`, `{{churchName}}` 또는 [헌금 병합 필드](#gift-merge-fields)를 삽입합니다. 문자에서 `{{receipt}}`는 *Nov 8, 2026에 General Fund에 $50.00*과 같은 한 줄이 됩니다.
 - 문자 템플릿은 [그룹](../groups/group-members.md#texting-group-members) 또는 개인의 문자 창에 있는 **Load Template (optional)**(템플릿 불러오기(선택 사항)) 선택기에 나타납니다. 하나를 고르면 메시지가 채워지며, 보내기 전에 여전히 수정할 수 있습니다.
 - 워크플로 [Send Text](../serving/workflows.md#sending-a-text) 작업의 **Start from a template**(템플릿에서 시작) 목록에도 나타납니다.
-- 워크플로 **Send email**(이메일 보내기) 작업을 포함하여 이메일 템플릿 선택기에서는 빠집니다.
+- 워크플로 **Send Email**(이메일 보내기) 작업을 포함하여 이메일 템플릿 선택기에서는 빠집니다.
 
 문자를 보내려면 연결된 [문자 서비스 제공자](./church-settings.md#texting)가 필요합니다.
 

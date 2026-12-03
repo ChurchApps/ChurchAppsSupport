@@ -15,7 +15,7 @@ description: "在 B1 Admin 中无需记名名单，直接登记某个聚会或�
 <h4>开始之前</h4>
 
 - 你的堂区、聚会和聚会时间必须已配置完成。参见[考勤设置](setup.md)。
-- 登记人数需要 **Attendance &gt; Edit** 权限；查看趋势报表需要 **Attendance &gt; View** 权限。参见[角色与权限](../settings/roles-permissions.md)。
+- 登记人数需要 **Edit Attendance** 权限；查看趋势报表需要 **View Attendance** 权限。参见[角色与权限](../settings/roles-permissions.md)。
 
 </div>
 
@@ -35,7 +35,7 @@ description: "在 B1 Admin 中无需记名名单，直接登记某个聚会或�
    - **Headcount**——到场人数的总计（整数，0 或更大）
 4. 点击 **Save**。
 
-表单旁边的 **Recent Headcounts** 表格会列出你最近几次的登记，包括日期、聚会、聚会时间、小组和人数。如需更正或删除，点击某一行即可将其载入表单。
+表单旁边的 **Recent Headcounts** 表格会列出你的登记记录，包括 **Date**（日期）、**Service**（聚会）、**Service Time**（聚会时间）、**Group**（小组）和 **Headcount**（人数）。点击某一行即可将其载入表单，此时表单标题会变为 **Edit Headcount**；修改数值后点击 **Save** 即可保存，点击 **Delete** 并确认即可删除该条记录，或点击 **Cancel** 返回以登记新的人数。每次保存后，表单会保留你刚才使用的聚会、聚会时间和日期，方便你快速录入下一个人数。
 
 ## 人数趋势报表 {#headcount-trend-report}
 

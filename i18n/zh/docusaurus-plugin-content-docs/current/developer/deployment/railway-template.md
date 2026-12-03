@@ -135,7 +135,7 @@ ChurchApps 从设计上就是多租户的——一个部署可以托管任意数
 
 #### 添加更多教会
 
-1. 在 **B1 Admin** 中，进入 **Settings → Manage Church → Switch Church → Create New**（设置 → 管理教会 → 切换教会 → 新建）。
+1. 退出 **B1 Admin** 并重新登录。在教会选择界面，点击 **Register a New Church**（注册新教会），并填写新教会的名称和地址。（个人资料菜单中的 **Switch Church**（切换教会）只会列出你已属于的教会。）
 2. 每个教会都有唯一的**子域名 slug**（例如 `firstchurch`、`gracecommunity`）。
 3. 新教会将拥有自己的数据、成员、网站和奉献设置，与同一实例上的其他教会完全隔离。
 
@@ -165,7 +165,7 @@ ChurchApps 从设计上就是多租户的——一个部署可以托管任意数
 奉献是**在管理界面中按教会单独配置**的，而非通过环境变量——这样每个教会都可以使用自己的商户账户。
 
 1. 从 [Stripe](https://dashboard.stripe.com/)（Developers → API keys）或 [PayPal](https://developer.paypal.com/)（My Apps & Credentials）获取开发者凭据。
-2. 在 B1 Admin 中，进入 **Settings → Giving Settings**（设置 → 奉献设置）。
+2. 在 B1 Admin 中，进入 **Settings**（设置）并打开 **Giving**（奉献）版块。
 3. 选择你的服务商，粘贴公钥和私钥，并配置手续费处理方式。
 4. 可选：在 Railway 中为 **Api** 服务添加 `GOOGLE_RECAPTCHA_SECRET_KEY`，以保护公开的奉献表单免受机器人攻击。
 

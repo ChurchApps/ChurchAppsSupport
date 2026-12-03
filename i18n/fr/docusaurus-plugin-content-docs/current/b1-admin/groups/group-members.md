@@ -22,7 +22,7 @@ Une fois le groupe créé, l'étape suivante consiste à ajouter des membres. De
 ## Ajouter des membres à un groupe {#adding-members-to-a-group}
 
 1. Dans le [menu Jump](../introduction.md#getting-around-with-the-jump-menu), choisissez **Personnes > Groupes** et cliquez sur le groupe que vous souhaitez gérer.
-2. Dans la section **Membres** de la page du groupe, cliquez sur **Tous les membres**. (Les équipes et les ministères ouvrent directement leur liste de membres.)
+2. Dans la section **Membres** de la page du groupe, cliquez sur **Tous les membres**. (Les équipes et les ministères ouvrent directement leur liste de membres ; il s'agit de groupes portant l'étiquette *équipe* ou *ministère*, et la page d'une équipe affiche aussi les **Dates de blocage**. Voir [Ministères, équipes et types de planification](../serving/ministries-and-teams.md).)
 3. Dans la zone **Ajouter une personne** sous la liste des membres, saisissez le nom de la personne que vous souhaitez ajouter, puis appuyez sur **Entrée** ou cliquez sur l'icône de recherche. Les personnes déjà membres du groupe sont exclues des résultats. Pour rechercher des personnes par d'autres champs que leur nom, cliquez sur **Avancé**.
 4. Cliquez sur le nom de la personne, ou sur l'icône d'ajout à côté, dans les résultats de recherche.
 5. La personne apparaît maintenant dans la liste des membres du groupe. Si une adresse courriel figure à son dossier, une boîte de dialogue **Envoyer l'invitation par courriel ?** vous demande si vous voulez lui envoyer une invitation ; cliquez sur **Envoyer l'invitation** ou sur **Non merci**.
@@ -31,7 +31,9 @@ Une fois le groupe créé, l'étape suivante consiste à ajouter des membres. De
 Avant même que vous ne saisissiez quoi que ce soit, la zone **Ajouter une personne** affiche une courte liste de **Personnes récentes** que vous pouvez ajouter en un clic : les personnes que vous avez choisies le plus récemment dans une recherche (mémorisées dans ce navigateur), puis les personnes ajoutées le plus récemment à B1.
 :::
 
-Lorsque vous avez terminé, cliquez sur le lien **Retour à** avec le nom du groupe pour revenir à la page du groupe. La page du groupe présente un résumé des **Membres** (avec **Tous les membres**), des **Séances** (**Toutes les séances**), du **Calendrier** (**Tous les événements**) et de la **Santé** (**Voir la santé**). Chaque lien ouvre la vue complète ; **Voir la santé** affiche le nombre de membres, d'arrivées, de départs et de désabonnements du groupe, avec des graphiques sur l'évolution de l'appartenance, la présence, l'âge et le sexe. Si vous êtes l'un des responsables du groupe, elle affiche aussi les **Notes des responsables** (voir [Notes des responsables](#leader-notes) ci-dessous). Lorsque des formulaires sont liés au groupe, une section **Formulaires liés** apparaît également (voir [Formulaires liés](#linked-forms) ci-dessous).
+Lorsque vous avez terminé, cliquez sur le lien **Retour à** avec le nom du groupe pour revenir à la page du groupe, où la section **Membres** affiche les premiers membres, le nombre de membres et de responsables, ainsi que le nombre de demandes d'adhésion en attente. Voir [La page du groupe](./group-page.md) pour le reste de la page.
+
+La liste des membres comporte une colonne **Nom** et une colonne **Rôle** qui affiche une étiquette **Responsable** pour chaque responsable. Ajouter ou retirer des membres et changer les responsables exigent l'autorisation **Modifier les membres du groupe** ; avec **Voir les membres du groupe** (ou **Voir les présences** / **Modifier les présences**), vous pouvez voir la liste sans la modifier. Les noms ne renvoient vers les fiches des personnes que si vous pouvez voir les personnes.
 
 ### Ajouter une personne qui n'est pas encore dans B1 {#adding-someone-who-isnt-in-b1-yet}
 
@@ -130,7 +132,9 @@ Voir [Personnaliser les textos avec des champs de fusion](../settings/church-set
 Pour télécharger la liste des membres du groupe sous forme de fichier :
 
 1. Dans la liste des membres du groupe, cliquez sur **Exporter** au-dessus de la liste.
-2. Un fichier CSV contenant les renseignements sur les membres du groupe sera téléchargé sur votre ordinateur.
+2. Un fichier CSV (`groupmembers.csv`) contenant les renseignements sur les membres du groupe sera téléchargé sur votre ordinateur.
+
+Le fichier contient une ligne par membre. En plus des renseignements d'adhésion (les identifiants du groupe et de la personne, si la personne est un **responsable**, et la date de son adhésion), chaque ligne contient les champs de la fiche de la personne et ses coordonnées : **personName**, **personEmail**, **personHomePhone**, **personMobilePhone**, **personWorkPhone**, ainsi que **personAddress1**, **personAddress2**, **personCity**, **personState** et **personZip**, et des champs comme le statut de membre, le sexe et la date de naissance.
 
 Un export CSV est utile pour importer les données dans d'autres outils ou pour conserver des registres hors ligne. Pour d'autres options d'exportation, consultez [Exporter les données](../people/exporting-data.md).
 

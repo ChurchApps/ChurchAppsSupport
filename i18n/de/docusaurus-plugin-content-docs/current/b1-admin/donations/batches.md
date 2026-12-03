@@ -29,7 +29,7 @@ Wenn Sie zu **Spenden > Stapel** navigieren, sehen Sie eine Liste Ihrer Stapel. 
 - **Summe** – der kombinierte Geldbetrag
 - **Status** – **Offen** oder **Geschlossen** (siehe [Einen Stapel schließen und wieder öffnen](#closing-and-reopening-a-batch))
 
-Oberhalb der Liste können Sie mit Jahresschaltflächen nur die Stapel eines Jahres oder **Alle** Stapel anzeigen. Eine einzeilige Zusammenfassung zeigt die Anzahl der Stapel, die Anzahl der Gaben und die Gesamtsumme für die angezeigten Stapel.
+Oberhalb der Liste können Sie mit Jahresschaltflächen nur die Stapel eines Jahres oder **Alle** Stapel anzeigen. Daneben filtern die Statusschaltflächen **Alle**, **Offen** und **Geschlossen** die Liste nach Status. Die Seite öffnet sich auf **Offen**, sodass Sie die Stapel sehen, an denen noch gearbeitet wird; abgeschlossene Stapel sind unter **Geschlossen** oder **Alle** mit einem Klick erreichbar. Sind alle Stapel geschlossen, sagt die Liste das und verweist auf **Alle**. Eine einzeilige Zusammenfassung zeigt die Anzahl der Stapel, die Anzahl der Gaben und die Gesamtsumme für die angezeigten Stapel.
 
 ## Einen neuen Stapel anlegen {#creating-a-new-batch}
 
@@ -46,7 +46,7 @@ Ihr neuer Stapel erscheint in der Liste und ist bereit, Spenden aufzunehmen.
 - **Stapeldetails bearbeiten** – Klicken Sie in der Zeile eines Stapels auf die Schaltfläche **Bearbeiten** (oder oben auf einem geöffneten Stapel auf **Stapel bearbeiten**), um Namen oder Datum zu ändern. Nur Personen mit **Spenden bearbeiten** sehen dort **Löschen**; das Löschen eines Stapels entfernt die darin enthaltenen Spenden. Wenn Sie ihn von der Seite des Stapels selbst aus löschen, kehren Sie zur Liste der Stapel zurück.
 - **Sortieren** – Nutzen Sie die Spaltenüberschriften, um Stapel nach Name oder Datum zu sortieren.
 - **Exportieren** – Klicken Sie oben auf der Seite auf **Exportieren**, um die angezeigten Stapel als Tabelle (CSV) herunterzuladen.
-- **Fehlgeschlagene Ereignisse** – Hat Ihr Zahlungsgateway Probleme gemeldet, erscheint oben auf der Seite eine Schaltfläche **Fehlgeschlagene Ereignisse** (mit der Anzahl ungelöster Ereignisse). Klicken Sie darauf, um die Liste der Ereignisse unter den Stapeln ein- oder auszublenden.
+- **Fehlgeschlagene Ereignisse** – Hat Ihr Zahlungsgateway Probleme gemeldet, erscheint oben auf der Seite eine Schaltfläche **Fehlgeschlagene Ereignisse** (mit der Anzahl ungelöster Ereignisse). Klicken Sie darauf, um die Liste der Ereignisse unter den Stapeln ein- oder auszublenden; dort können Sie jedes Ereignis als gelöst markieren. Siehe [Fehlgeschlagene Gateway-Ereignisse auf der Stapelseite](failed-gifts.md#failed-gateway-events-on-the-batches-page).
 - **Aus Stripe importieren** – Klicken Sie oben auf der Seite auf **Fehlende Stripe-Transaktionen importieren**, um das Werkzeug [Stripe-Import](stripe-import.md) zu öffnen. Die Schaltfläche erscheint nur, wenn das Zahlungsgateway Ihrer Kirche Stripe ist.
 
 ## Wer jede Gabe erfasst hat {#who-entered-each-gift}
@@ -55,6 +55,8 @@ Jede in einen Stapel eingetragene Gabe zeigt unter dem Namen des Gebers **Erfass
 
 Online-Gaben, Gaben, die über das Werkzeug [Stripe-Import](stripe-import.md) hinzugefügt wurden, und Gaben, die vor der Ergänzung im November 2026 erfasst wurden, zeigen keinen Namen.
 
+Unter dem Datum jeder Gabe zeigt **Erfasst** das Datum und die Uhrzeit, zu der die Gabe in B1 gespeichert wurde, zum Beispiel wenn eine am Sonntag datierte Gabe am Montagmorgen eingetragen wurde. Der gedruckte Stapel zeigt dieselbe Zeile.
+
 ## Einen Stapel schließen und wieder öffnen {#closing-and-reopening-a-batch}
 
 Sobald ein Stapel gezählt und eingezahlt ist, schließen Sie ihn, damit seine Spenden genau so bleiben, wie sie beim Schließen waren.
@@ -62,7 +64,7 @@ Sobald ein Stapel gezählt und eingezahlt ist, schließen Sie ihn, damit seine S
 1. Öffnen Sie den Stapel.
 2. Klicken Sie oben auf der Seite auf **Stapel schließen**.
 
-Die Statusmarkierung neben dem Stapelnamen wechselt von **Offen** zu **Geschlossen**, der Stapel zeigt in der Spalte **Status** auf der Seite Stapel **Geschlossen**, und ein Hinweis oben im Stapel erklärt, dass er geschlossen ist. Solange ein Stapel geschlossen ist, können Personen mit **Spenden erfassen** ihn weiterhin ansehen, aber sie können keine Spenden darin hinzufügen, bearbeiten oder löschen und auch Name oder Datum des Stapels nicht ändern.
+Die Statusmarkierung neben dem Stapelnamen wechselt von **Offen** zu **Geschlossen**, der Stapel zeigt in der Spalte **Status** auf der Seite Stapel **Geschlossen**, und ein Hinweis oben im Stapel erklärt, dass er geschlossen ist. Solange ein Stapel geschlossen ist, sehen Personen, die nur **Spenden erfassen** haben, ihn gar nicht mehr: Er verschwindet von ihrer Seite Stapel, und sie können ihn nicht öffnen, keine Spenden darin hinzufügen, bearbeiten oder löschen und auch Name oder Datum des Stapels nicht ändern. Einen Stapel nach dem Zählen zu schließen ist die Art, wie Sie ein Zählteam bei der Kollekte halten, die vor ihm liegt.
 
 Um wieder Änderungen vorzunehmen, öffnen Sie den Stapel und klicken Sie auf **Stapel wieder öffnen**. Neue Stapel beginnen immer als offen.
 
@@ -77,10 +79,10 @@ Zwei [Rollenberechtigungen](../settings/roles-permissions.md) erlauben es, mit S
 - **Spenden bearbeiten** – voller Zugriff: Stapel hinzufügen und löschen, schließen und wieder öffnen sowie jede Spende hinzufügen, bearbeiten oder löschen, unabhängig davon, ob der Stapel offen oder geschlossen ist.
 - **Spenden erfassen** – für Zählteams und Ehrenamtliche, die Kollekten eintragen. Sie können Stapel hinzufügen sowie Spenden hinzufügen, bearbeiten oder löschen, aber nur, solange der Stapel offen ist. Sie können Stapel nicht löschen, nicht schließen oder wieder öffnen und keine Gaben ändern, die über Online-Spenden eingegangen sind.
 
-Wer **Spenden erfassen**, aber nicht **Spendenübersichten anzeigen** hat, sieht im Menü von B1 Admin **Spenden**, was direkt zur Seite Stapel führt. **Übersicht**, **Fonds**, **Kampagnen** und **Spendenbescheinigungen** bleiben für diese Personen ausgeblendet. Um einen Stapel zu öffnen und die darin enthaltenen Spenden zu sehen, braucht die Rolle außerdem **Spenden anzeigen**.
+**Spenden erfassen** funktioniert allein. Wer nur diese Berechtigung hat, sieht im Menü von B1 Admin **Spenden**, was direkt zur Seite Stapel führt. Dort sieht er nur die offenen Stapel – ohne die Statusschaltflächen **Offen** / **Geschlossen** und ohne **Drucken** oder **Exportieren** – und kann auf einen Stapelnamen klicken, um die darin enthaltenen Gaben zu sehen und sie zu erfassen, zu bearbeiten oder zu löschen. Geschlossene Stapel, **Übersicht**, **Fonds**, **Kampagnen**, **Spendenbescheinigungen**, das Drucken aller Stapel und die Spendenhistorie jedes Gebers bleiben für ihn ausgeblendet. Fügen Sie **Spenden anzeigen** nur bei Personen hinzu, die diese Historie, geschlossene Stapel sowie **Drucken** und **Exportieren** auf der Seite Stapel benötigen.
 
 :::tip
-Ein üblicher Aufbau ist eine Rolle „Zählteam“ mit **Spenden erfassen** und **Spenden anzeigen** sowie ein Schatzmeister mit **Spenden bearbeiten**, der jeden Stapel schließt, nachdem die Einzahlung abgeglichen wurde.
+Ein üblicher Aufbau ist eine Rolle „Zählteam“ mit nur **Spenden erfassen** sowie ein Schatzmeister mit **Spenden bearbeiten**, der jeden Stapel schließt, nachdem die Einzahlung abgeglichen wurde. Sobald der Stapel geschlossen ist, sieht das Zählteam ihn nicht mehr.
 :::
 
 ## Einen Stapel drucken {#printing-a-batch}
@@ -88,7 +90,7 @@ Ein üblicher Aufbau ist eine Rolle „Zählteam“ mit **Spenden erfassen** und
 Öffnen Sie einen Stapel und klicken Sie oberhalb der Spendenliste auf **Drucken**, um eine Papierkopie für Ihr Zählteam oder Ihre Einzahlungsbelege auszudrucken. Der Ausdruck enthält:
 
 - Den Briefkopf Ihrer Kirche – Ihr Logo (das **Logo für helle Hintergründe** aus [Website > Erscheinungsbild](../website/appearance.md), falls Sie eines hochgeladen haben) mit dem Namen Ihrer Kirche darunter – dann den Namen des Stapels und das Datum des Stapels
-- Jede Spende im Stapel mit dem Namen des Gebers, der Person, die sie erfasst hat, der Art, den Notizen, dem Datum und dem Betrag (erstattete Gaben sind durchgestrichen und als erstattet gekennzeichnet)
+- Jede Spende im Stapel mit dem Namen des Gebers, der Person, die sie erfasst hat, der Art, den Notizen, dem Datum (mit dem Zeitpunkt der Erfassung) und dem Betrag (erstattete Gaben sind durchgestrichen und als erstattet gekennzeichnet und aus den Zwischensummen ausgenommen)
 - **Zwischensummen der Fonds** – die Summe, die jedem Fonds im Stapel zugeflossen ist
 - **Stapelsumme** – der Gesamtbetrag des ganzen Stapels
 
@@ -111,3 +113,5 @@ Benennen Sie Ihre Stapel einheitlich, damit Sie sie später leicht finden. Wenn 
 ## Nächste Schritte {#next-steps}
 
 Sobald Sie einen Stapel haben, lesen Sie [Spenden erfassen](recording-donations.md), um zu erfahren, wie Sie einzelne Spenden hinzufügen. Sie können außerdem [Stripe-Transaktionen importieren](stripe-import.md), um Stapel automatisch aus Online-Spenden zu erstellen.
+
+Suchen Sie die Seite **Stapel** unter **Einstellungen**? Diese verfolgt Massenänderungen und Importe von Personen und Gruppen, die rückgängig gemacht werden können; siehe [Stapel (Einstellungen)](../settings/batches.md).

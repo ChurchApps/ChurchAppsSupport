@@ -27,8 +27,8 @@ La page **Messages** affiche vos conversations, les plus récentes en premier. C
 
 ## Démarrer une conversation {#starting-a-conversation}
 
-1. Appuyez sur **Nouveau message** sur la page Messages (ou sur **Nouveau message** dans le panneau de la cloche).
-2. Vos contacts **Récents** sont affichés en premier. Pour trouver une autre personne, saisissez son nom dans **Rechercher une personne à qui écrire** et sélectionnez-la dans **Correspondances**.
+1. Appuyez sur **Nouveau message** sur la page Messages (ou sur **Nouveau message** dans le panneau de la cloche, ou sur l'icône d'ajout de personne en haut d'une conversation ouverte). L'écran **Nouveau message** affiche « Choisissez une personne dans l'annuaire ».
+2. Vos contacts **Récents** sont affichés en premier. Pour trouver une autre personne, saisissez son nom dans **Rechercher une personne à qui écrire** et sélectionnez-la dans **Correspondances** (« Aucune correspondance trouvée. » si personne ne correspond).
 3. Rédigez votre message et appuyez sur le bouton d'envoi.
 
 Vous pouvez également démarrer une conversation depuis le profil d'une personne dans l'[annuaire des membres](./member-directory.md#viewing-a-member-profile) en appuyant sur **Message**.
@@ -39,7 +39,7 @@ Vous pouvez également démarrer une conversation depuis le profil d'une personn
 
 Pour mettre du texte en gras ou en italique, ou ajouter une liste, sélectionnez-le et utilisez la rangée de boutons située sous la zone de message — de la même manière que dans la [discussion de groupe](../groups/conversations.md#formatting-your-message).
 
-Les nouveaux messages apparaissent immédiatement pour les deux personnes tant que la conversation est ouverte, et chaque message indique sa date d'envoi. Appuyez sur le nom de la personne en haut de la conversation pour ouvrir son profil dans l'annuaire.
+Les nouveaux messages apparaissent immédiatement pour les deux personnes tant que la conversation est ouverte, et chaque message indique sa date d'envoi (« maintenant » pour la dernière minute). Un lien vers une image affiche l'image elle-même. Une nouvelle conversation commence par « Commencez la conversation avec » suivi du nom de la personne. Appuyez sur le nom de la personne en haut de la conversation pour ouvrir son profil dans l'annuaire.
 
 ## Modifier ou supprimer vos messages {#editing-or-deleting-your-messages}
 
@@ -56,7 +56,8 @@ Sur la page Messages, appuyez sur l'icône de corbeille à côté d'une conversa
 
 ## Lorsque vous ne pouvez pas écrire à une personne {#when-you-cant-message-someone}
 
-- Si une personne a un âge inférieur à l'[âge minimum pour les messages privés](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) fixé par votre église, son profil n'a pas de bouton **Message**, et une conversation avec elle affiche « La messagerie n'est pas disponible pour ce profil. » à la place de la zone de saisie.
+- Si une personne a un âge inférieur à l'[âge minimum pour les messages privés](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) fixé par votre église, son profil n'a pas de bouton **Message**, elle n'apparaît pas dans **Correspondances** sur l'écran Nouveau message, et démarrer une nouvelle conversation avec elle affiche « La messagerie n'est pas disponible pour ce profil. » à la place de la zone de saisie. Une conversation qui existait avant l'application de cette règle reste ouverte.
+- Si une personne s'est masquée de l'annuaire, son profil n'affiche aucun bouton **Message**, **Appeler** ou **Texto**.
 - Si un message ne peut pas être envoyé, le message « Échec de l'envoi du message. » s'affiche. Vérifiez votre connexion et réessayez.
 
 ## Votre boîte de réception {#your-inbox}
@@ -64,10 +65,10 @@ Sur la page Messages, appuyez sur l'icône de corbeille à côté d'une conversa
 Appuyez sur **Voir tout** en bas du panneau de la cloche, ou sur **Ouvrir la boîte de réception** sur votre page Moi, pour ouvrir votre **Boîte de réception** (`/mobile/notifications`). Sous le titre, elle indique le nombre de messages non lus et de nouvelles notifications, avec un bouton **Préférences de notification** pour choisir [les sujets dont vous êtes notifié](../getting-started/notification-preferences.md).
 
 - **Messages** -- vos conversations les plus récentes, avec **Voir tous les messages** pour ouvrir la page Messages.
-- **Notifications** -- vos notifications les plus récentes, avec un badge **Nouveau** sur celles que vous n'avez pas lues. Appuyez sur une notification pour accéder au groupe, au plan, à la conversation ou à la page d'où elle provient.
+- **Notifications** -- vos notifications les plus récentes, avec un badge **Nouveau** sur celles que vous n'avez pas lues, et un lien **Tout effacer** dans l'en-tête. Appuyez sur une notification pour accéder au groupe, au plan, à la conversation ou à la page d'où elle provient -- une annonce ou une note de responsable ouvre le fil de discussion de ce groupe dans le bon flux, une décision sur une demande d'événement ouvre **Mes demandes**, une tâche ou une carte ouvre **Mes tâches**, et un lien vers une note de B1 Admin s'ouvre dans un nouvel onglet.
 - **Notifications push** -- activez ou désactivez les notifications push pour l'appareil que vous utilisez. Voir [Notifications push sur cet appareil](../getting-started/notification-preferences.md#push-notifications-on-this-device).
 
-Appuyez sur **Voir toutes les notifications** pour afficher toutes vos notifications, regroupées sous **Aujourd'hui**, **Cette semaine** et **Plus ancien**. Appuyez sur **Non lues** pour n'afficher que celles que vous n'avez pas lues, ou sur **Toutes** pour tout voir à nouveau. Appuyez sur l'icône de corbeille à côté d'une notification pour la supprimer, ou sur **Tout effacer** puis confirmez pour supprimer définitivement toutes les notifications de votre liste. Appuyez sur **Retour à la boîte de réception** pour revenir.
+Appuyez sur **Voir toutes les notifications** (affiché dès que vous avez au moins une notification) pour afficher toutes vos notifications, regroupées sous **Aujourd'hui**, **Cette semaine** et **Plus ancien**. Appuyez sur **Non lues** (le nombre s'affiche, par exemple « Non lues · 3 ») pour n'afficher que celles que vous n'avez pas lues (« Aucune notification non lue. » lorsqu'il n'y en a aucune), ou sur **Toutes** pour tout voir à nouveau. Appuyez sur l'icône de corbeille à côté d'une notification pour la supprimer, ou sur **Tout effacer** puis confirmez pour supprimer définitivement toutes les notifications de votre liste. Appuyez sur **Retour à la boîte de réception** pour revenir.
 
 ## Articles connexes {#related-articles}
 

@@ -109,6 +109,7 @@ Base path: `/membership/churches`
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | — | Load all churches for the current user |
+| GET | `/current` | JWT | — | The caller's own church as `{ id, name, subDomain }`, for clients that hold only a token. 404 if the church no longer exists |
 | GET | `/:id` | JWT | — | Get church by ID |
 | GET | `/:id/getDomainAdmin` | JWT | — | Get the domain admin user for a church |
 | GET | `/:id/impersonate` | JWT | Server.Admin | Impersonate a church (server admin only) |
@@ -252,9 +253,11 @@ The definitions of a church's custom person fields. See [Custom Person Fields](.
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | People.View | List the church's custom fields, ordered by `sort` then `name` |
-| POST | `/` | JWT | People.Edit | Create or update fields (batch). Each item: `{ name, fieldType, choices, sort }`. Nothing is validated, and an update replaces every property, so leaving `choices` out clears it |
-| DELETE | `/:id` | JWT | People.Edit | Delete a field and every value stored for it |
+| GET | `/` | JWT | People.View | List the church's custom person fields, ordered by `sort` then `name`. Fields whose own `permissions.view` the caller doesn't meet are left out |
+| POST | `/` | JWT | People.Edit | Create or update fields (batch). Each item: `{ name, fieldType, choices, sort }`. An update replaces every property, so leaving `choices` out clears it. Changing a field that a customization pack owns, or one with its own permissions, needs Settings.Edit (403 otherwise) |
+| DELETE | `/:id` | JWT | People.Edit | Delete a field and every value stored for it. A field a customization pack owns is archived instead (values kept), and needs Settings.Edit |
+
+Since November 2026 these person fields are stored as [custom fields](#custom-fields) with `entityType` `person`, so this resource and `/personfieldvalues` keep working alongside the new ones.
 
 ## Person Field Values
 
@@ -267,6 +270,47 @@ What each person has stored for each custom field, always as a string. See [Cust
 | GET | `/person/:personId` | JWT | People.View | Every custom field value stored for one person |
 | GET | `/field/:fieldId` | JWT | People.View | One field's value for every person who has one |
 | POST | `/` | JWT | People.Edit | Set or clear values (batch). Each item: `{ personId, fieldId, value }`. Values are matched on person and field, so a value that already exists is replaced, and an empty `value` deletes it. Returns every value now stored for each person named in the request |
+
+## Customizations
+
+Base path: `/membership/customizations`
+
+A church's customization packs: JSON manifests that declare custom fields and place them on B1 Admin screens. See [Customizations](../../../b1-admin/settings/customizations.md) for the manifest format.
+
+| Method | Path | Auth | Permission | Description |
+|--------|------|------|------------|-------------|
+| GET | `/active` | JWT | — | The church's enabled packs in order, for rendering. Sends a weak ETag, so an unchanged set comes back as a 304 |
+| GET | `/` | JWT | Settings.Edit | Every pack with its latest version, enabled state and order |
+| GET | `/:packId/history` | JWT | Settings.Edit | Every saved version of one pack |
+| POST | `/validate` | JWT | Settings.Edit | Check a manifest without saving it. Body: `{ manifest }` (an object) or `{ manifestJson }` (a string), plus an optional `packId`. Returns `{ valid, errors, warnings, impact }`, where `impact` summarizes what publishing would change against the pack's latest version |
+| POST | `/publish` | JWT | Settings.Edit | Validate and save a new version. Body as for `/validate`, plus optional `name` and `sort`. 400 with the errors when invalid. Publishing creates or updates the pack's fields and archives fields it no longer declares (values are kept). Returns `{ customization, impact, warnings, fieldSync }` |
+| POST | `/reorder` | JWT | Settings.Edit | Set the pack order. Body: `{ packIds }`. Later packs win when two packs define the same thing |
+| POST | `/:packId/toggle` | JWT | Settings.Edit | Enable or disable a pack. Body: `{ enabled }` |
+| POST | `/:packId/rollback/:version` | JWT | Settings.Edit | Save an earlier version as the pack's newest version |
+| POST | `/trigger-webhook` | JWT | Object view, plus the action's `permissions` | Fire a pack's webhook action for one record. Body: `{ webhookKey, entityType, entityId, packId? }`. Delivers a `customization.action` event to the church's active [webhook](#webhooks) with that key. 403 when no enabled pack has the action on that object's screens, 404 when no matching webhook is set up |
+| DELETE | `/:packId` | JWT | Settings.Edit | Delete a pack and its history. Fields only that pack defined are archived; their values are kept |
+
+## Custom Fields
+
+Base path: `/membership/customfields`
+
+Custom field definitions on any object type (`person`, `group`, `fund`, `donation`, `campaign` and the others listed in [Customizations](../../../b1-admin/settings/customizations.md#objects-and-native-fields)). Access follows the object's own view and edit permissions, and a field's `config.permissions` can narrow it further.
+
+| Method | Path | Auth | Permission | Description |
+|--------|------|------|------------|-------------|
+| GET | `/?entityType=&includeArchived=` | JWT | Object view | The church's fields, for one object type or for every type the caller can view. Archived fields are left out unless `includeArchived=true`. 400 for an unknown `entityType` |
+| POST | `/` | JWT | Object edit | Create or update one field or an array of them. An item without an `id` matches an existing field by `entityType` and key. Fields a pack owns, and a field's `config.permissions`, need Settings.Edit |
+| DELETE | `/:id?purge=` | JWT | Object edit | Archive a field (values kept). `purge=true` (Settings.Edit) deletes the field and every value |
+
+## Custom Field Values
+
+Base path: `/membership/customfieldvalues`
+
+| Method | Path | Auth | Permission | Description |
+|--------|------|------|------------|-------------|
+| GET | `/:entityType/:entityId` | JWT | Object view | Every value the caller may see for one record |
+| POST | `/query` | JWT | Object view | Values for many records at once. Body: `{ entityType, entityIds, fieldKeys? }` |
+| POST | `/` | JWT | Object edit | Set or clear values (one item or an array). Every item is checked against the object's and the field's edit permission before anything is written |
 
 ## Roles
 

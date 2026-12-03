@@ -45,7 +45,8 @@ Depois que um provedor é adicionado, os programas, estudos e lições dele fica
 
 1. Ao [adicionar uma lição ao cronograma de uma sala de aula](../classrooms/scheduling-lessons.md), escolha o provedor em **Provedor**.
 2. Selecione o **Programa**, o **Estudo**, a **Lição** e o **Local** da mesma forma que faria para uma lição do Lessons.church.
-3. No cronograma da sala de aula, clique em **Ver lição** abaixo de uma lição externa agendada para abri-la. Ela usa o mesmo layout das lições integradas: seções, funções, ações, vídeos e materiais para download.
+3. No cronograma da sala de aula, clique em **Ver lição** abaixo de uma lição externa agendada para abri-la. Ela usa o mesmo layout das lições integradas -- **Iniciar lição**, a barra lateral do local, seções, funções, ações, vídeos e downloads -- em um endereço que começa com `lessons.church/external/`. A partir daí, você pode clicar nas migalhas de pão para navegar pelas páginas de estudo e de programa do provedor.
+4. Voluntários vinculados à sala de aula abrem a mesma lição pelo aplicativo B1, e a página pública da sala lista a lição como qualquer outra.
 
 :::note
 As lições de provedores externos não podem ser [personalizadas](../customization/customizing-lessons.md). Apenas as lições do Lessons.church exibem o link **Personalizar**.

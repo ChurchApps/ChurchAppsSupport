@@ -22,7 +22,7 @@ Dalla sezione Profilo puoi:
 - **Cambiare tema** -- Passa dalla modalità chiara a quella scura dal menu utente (clicca sulla tua foto profilo in alto a destra).
 - **Gestire i dispositivi collegati** -- Visualizza, abbina, rinomina e rimuovi gli schermi ChurchAppsPlayer e FreePlay collegati al tuo account.
 - **Visualizzare gli account collegati** -- Vedi e gestisci eventuali servizi esterni collegati al tuo account ChurchApps.
-- **Approvare le richieste di modifica del profilo** -- Verifica e applica gli aggiornamenti inviati dai membri.
+- **Approvare le richieste di modifica del profilo** -- Verifica e applica gli aggiornamenti inviati dai membri, comprese le modifiche inviate dai genitori per i figli.
 - **Verificare le richieste di eliminazione dell'account** -- Approva o rifiuta le richieste dei membri di eliminare i propri account.
 
 ## Sottosezioni del profilo {#profile-sub-sections}

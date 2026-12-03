@@ -34,16 +34,16 @@ Eine Gruppe in B1 Admin anzulegen ist unkompliziert. Sie legen eine Kategorie fe
 
 Sobald Ihre Gruppe angelegt ist, können Sie weitere Angaben ergänzen:
 
-1. Klicken Sie in der Liste auf den **Gruppennamen**, um die Gruppe zu öffnen.
-2. Klicken Sie auf der linken Seite der Gruppenseite unterhalb der Angaben zur Gruppe auf die Schaltfläche **Bearbeiten**. Das Formular **Gruppendetails** öffnet sich.
+1. Klicken Sie in der Liste auf den **Gruppennamen**, um die Gruppe zu öffnen (eine Übersicht, was Sie dort finden, bietet [Die Gruppenseite](./group-page.md)).
+2. Klicken Sie auf der linken Seite der Gruppenseite unterhalb der Angaben zur Gruppe auf die Schaltfläche **Bearbeiten**. Das Formular **Gruppendetails** öffnet sich. Die Schaltfläche erscheint nur für Personen mit der Berechtigung **Gruppen bearbeiten**.
 3. Konfigurieren Sie folgende Optionen:
    - **Kategoriename** und **Gruppenname** – Ändern Sie die Kategorie der Gruppe oder benennen Sie sie um.
    - **Treffzeit** und **Treffpunkt** – Wann und wo sich die Gruppe in der Regel trifft (zum Beispiel „Mittwochs um 19 Uhr“ in „Raum 204“).
    - **Beschreibung** – Eine kurze Zusammenfassung, worum es in der Gruppe geht, im Formateditor verfasst. Sie ist für Mitglieder sichtbar.
    - **Foto** – Klicken Sie auf das Fotofeld oder auf **Foto hinzufügen**, um ein Bild für die Gruppe auszuwählen oder hochzuladen.
-   - **Kurzname** – Der kurze Schlüsselname, der in der Webadresse der Gruppe auf Ihrer Kirchenwebsite verwendet wird.
+   - **Kurzname (Schlüsselname für URLs)** – Der kurze Schlüsselname, der in der Webadresse der Gruppe auf Ihrer Kirchenwebsite verwendet wird (zum Beispiel `junge-erwachsene`). Ist er leer, wird stattdessen die ID der Gruppe verwendet.
    - **Bezeichnungen** – Weisen Sie der Gruppe eine oder mehrere beschreibende Bezeichnungen zu (zum Beispiel „Vor Ort“, „Online“, „Neue Mitglieder willkommen“). Bezeichnungen sind frei definierbare Schlagwörter; markieren Sie alle zutreffenden oder klicken Sie auf **Neue Bezeichnung hinzufügen**, um eine anzulegen. Bezeichnungen können verwendet werden, um Gruppen im Website-Element Gruppenübersicht zu filtern, und ein Website-Element Gruppenliste kann nur die Gruppen mit einer bestimmten Bezeichnung anzeigen.
-   - **Standort** – Der Standort, zu dem die Gruppe gehört, falls Ihre Kirche mehr als einen hat.
+   - **Standort** – Der Standort, zu dem die Gruppe gehört, falls Ihre Kirche mehr als einen hat. Die Hauptseite Gruppen kann dann [nach Standort gefiltert](./index.md#overview) werden.
    - **Anmeldung** – Wählen Sie, wer dieser Gruppe beitreten kann:
      - **Offen (Mitglieder können sofort beitreten)** – Jede Person kann ohne Genehmigung beitreten
      - **Beitritt anfragen (Genehmigung durch die Leitung erforderlich)** – Personen müssen eine Beitrittsanfrage stellen, die genehmigt werden muss (siehe [Beitrittsanfragen](./group-join-requests.md))
@@ -55,7 +55,7 @@ Sobald Ihre Gruppe angelegt ist, können Sie weitere Angaben ergänzen:
 4. Für Kurse und Kinderräume enthält das Formular außerdem diese Abschnitte:
    - **Alter & Klassenstufe** – **Mindestalter** und **Höchstalter** (in Jahren und Monaten) sowie **Mindestklassenstufe** und **Höchstklassenstufe**. Sie dienen dazu, beim Check-in den passenden Raum vorzuschlagen. Lassen Sie sie leer (oder **Keine Begrenzung**) für keine Begrenzung. Siehe [Check-In-Sicherheit](../attendance/checkin-safety.md#age-and-grade-room-guidance).
    - **Check-in-Kapazität** – **Kapazität**, **Gastkapazität**, **Kinder pro Betreuer**, **Mindestanzahl Betreuer** und **Für Check-in geschlossen**. Siehe [Check-In-Sicherheit](../attendance/checkin-safety.md#room-capacity-and-closing-a-room).
-   - **Anwesenheit** – **Anwesenheit erfassen** (auf **Ja** setzen, um [Anwesenheit](../attendance/tracking-attendance.md) für diese Gruppe zu erfassen), **E-Mail-Erinnerungen zur Anwesenheit** (erinnert die Leitung der Gruppe, wenn einer der Kalendertermine der Gruppe gestern stattgefunden hat, aber keine Anwesenheit erfasst wurde), **Abholung durch Eltern** und **Namensschild drucken** (Check-in-Optionen für Kindergruppen).
+   - **Anwesenheit** – **Anwesenheit erfassen** (auf **Ja** setzen, um [Anwesenheit](../attendance/tracking-attendance.md) für diese Gruppe zu erfassen; alternativ können Sie im Abschnitt **Sitzungen** der Gruppenseite auf **Anwesenheit aktivieren** klicken), **E-Mail-Erinnerungen zur Anwesenheit** (erinnert die Leitung der Gruppe, wenn einer der Kalendertermine der Gruppe gestern stattgefunden hat, aber keine Anwesenheit erfasst wurde), **Abholung durch Eltern** und **Namensschild drucken** (Check-in-Optionen für Kindergruppen).
    - **Gottesdienstzeiten (optional)** – Wählen Sie unter **Gottesdienstzeit hinzufügen** eine Gottesdienstzeit und klicken Sie auf das Pluszeichen, um die Gruppe damit zu verknüpfen. Klicken Sie neben einer Gottesdienstzeit auf das Entfernen-Symbol, um sie zu lösen. Details zu Gottesdienstzeiten finden Sie unter [Anwesenheitseinrichtung](../attendance/setup.md).
 5. Klicken Sie auf **Speichern**, um Ihre Änderungen zu übernehmen, oder auf **Abbrechen**, um das Formular ohne Speichern zu schließen.
 
@@ -69,6 +69,23 @@ Eine klare Beschreibung und eine Treffzeit helfen Mitgliedern zu wissen, was sie
 Schalten Sie sowohl Diskussionen als auch Ankündigungen aus, verschwindet der Reiter Nachrichten für die Gruppe im Mitgliederbereich vollständig. Schalten Sie nur eine aus, wird ihr Reiter ausgeblendet, und Mitglieder werden zum verbliebenen Verlauf geleitet. Bestehende Nachrichten bleiben in beiden Fällen erhalten – die Schalter steuern nur das Verfassen neuer Beiträge.
 :::
 
+## Einen Gruppenlink teilen {#sharing-a-group-link}
+
+Laden Sie Personen in eine Gruppe ein, indem Sie einen Link oder QR-Code teilen, der die Gruppenseite auf der B1.church-Website Ihrer Kirche öffnet. Von dort melden sich Personen an und treten bei oder bitten um Aufnahme, je nach der Einstellung **Anmeldung** der Gruppe.
+
+1. Öffnen Sie die Gruppe.
+2. Klicken Sie auf der linken Seite der Gruppenseite neben den anderen Aktionen wie **Duplizieren** auf **Teilen**.
+3. Ein Fenster **Teilen** öffnet sich mit einem QR-Code und dem Link der Gruppe. Klicken Sie neben dem Link auf das Kopiersymbol, um ihn zu kopieren, oder auf **PNG herunterladen**, um den QR-Code als Bild zu speichern, das Sie auf einen Flyer drucken oder auf einer Folie zeigen können.
+4. Klicken Sie auf **Schließen**, wenn Sie fertig sind.
+
+Die Schaltfläche **Teilen** erscheint nur bei regulären Gruppen, die eine öffentliche Seite haben. Sie ist bei [vertraulichen](#configuring-group-settings) Gruppen, archivierten Gruppen und anderen Gruppenarten wie Dienstteams ausgeblendet.
+
+Um alle Ihre Gruppen auf einmal zu teilen, klicken Sie stattdessen im Kopf der Hauptseite Gruppen auf **Teilen**. Dieser Link und QR-Code öffnen die öffentliche Gruppenseite Ihrer Kirche, auf der Personen die Gruppen durchsuchen und um Aufnahme in eine Gruppe bitten können.
+
+:::tip
+Mitglieder können denselben Link und QR-Code von der Gruppenseite auf B1.church teilen. Siehe [Gruppendetails](../../b1-church/groups/group-details.md#sharing-a-group).
+:::
+
 ## Eine Gruppe duplizieren {#duplicating-a-group}
 
 Beginnen Sie eine neue Runde eines wiederkehrenden Kurses oder Dienstes? Statt alle Einstellungen erneut einzugeben, duplizieren Sie eine bestehende Gruppe:
@@ -76,7 +93,7 @@ Beginnen Sie eine neue Runde eines wiederkehrenden Kurses oder Dienstes? Statt a
 1. Öffnen Sie die Gruppe und klicken Sie auf **Duplizieren** (unterhalb der Schaltfläche **Bearbeiten** auf der linken Seite der Gruppenseite).
 2. Bestätigen Sie das Duplizieren.
 
-Die Kopie übernimmt die Einstellungen des Originals – Kategorie, Beschreibung, Foto, Treffzeit und Treffpunkt, Anmeldung, Bezeichnungen, Standort, Chat-Verläufe, Vertraulichkeit, Alters- und Klassenstufenbegrenzungen, Check-in-Kapazität und Anwesenheitsoptionen –, aber **nicht** deren Mitglieder oder Gottesdienstzeiten. Die neue Gruppe öffnet sich sofort; sie trägt den Namen des Originals mit angehängtem „ (Kopie)“. Benennen Sie sie daher in den Gruppeneinstellungen um.
+Die Kopie übernimmt die Einstellungen des Originals – Kategorie, Beschreibung, Foto, Treffzeit und Treffpunkt, Anmeldung, Bezeichnungen, Standort, Chat-Verläufe, Vertraulichkeit, **Mitgliederliste auf der Website anzeigen**, Alters- und Klassenstufenbegrenzungen, Check-in-Kapazität und Anwesenheitsoptionen –, aber **nicht** deren Mitglieder, Gottesdienstzeiten, Kurznamen, Kalendertermine oder Sitzungen. Die neue Gruppe öffnet sich sofort; sie trägt den Namen des Originals mit angehängtem „ (Kopie)“. Benennen Sie sie daher in den Gruppeneinstellungen um.
 
 ## Eine Gruppe archivieren {#archiving-a-group}
 
@@ -99,6 +116,7 @@ Um eine Gruppe dauerhaft zu entfernen, öffnen Sie sie, klicken Sie auf **Bearbe
 
 Nachdem Sie Ihre Gruppe angelegt und konfiguriert haben, können Sie:
 
+- **Die Gruppenseite kennenlernen** – Ihre Angaben, Statusabzeichen, Aktionen sowie die Abschnitte Mitglieder, Sitzungen, Kalender und Zustand. Siehe [Die Gruppenseite](./group-page.md).
 - **Mitglieder hinzufügen** – Suchen Sie nach Personen und fügen Sie sie der Gruppe hinzu. Nutzen Sie das Sternsymbol (**Zur Leitung machen**), um Gruppenleitende zu bestimmen. Siehe [Gruppenmitglieder](./group-members.md).
 - **Einen Kalender einrichten** – Legen Sie Termine und wiederkehrende Treffen für die Gruppe an. Siehe [Gruppenkalender](./group-calendar.md).
 - **Kommunizieren** – Senden Sie E-Mails, Textnachrichten oder Push-Benachrichtigungen an die Mitglieder der Gruppe von der Gruppenseite aus. Siehe [Gruppenmitglieder](./group-members.md#emailing-group-members).

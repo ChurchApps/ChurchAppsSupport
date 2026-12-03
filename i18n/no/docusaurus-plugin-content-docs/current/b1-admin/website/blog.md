@@ -63,7 +63,7 @@ Publiserte innlegg vises på `{yoursite}/blog`, 10 per side med lenkene **Eldre 
 Publiserte innlegg kan også vises i en seksjon **Nyheter** på startskjermen i menighetens app, hvis du slår det på -- se [Seksjoner på startskjermen](../settings/mobile-app.md#home-screen-sections).
 
 :::info
-Blogginnlegg er en egen innholdstype fra vanlige nettstedsider -- de lages ikke i [sideeditoren](./page-editor.md) og vises ikke i listen over sider. Dette holder bloggskrivingen rask og fokusert på selve skrivingen.
+Blogginnlegg er en egen innholdstype fra vanlige nettstedsider -- de lages ikke i [sideeditoren](./page-editor.md) og vises ikke i listen over sider. Dette holder bloggskrivingen rask og fokusert på selve skrivingen. Det er én blogg per menighet: hvis du driver [mer enn ett nettsted](./managing-pages.md#multiple-websites), vises de samme innleggene på `/blog` på hvert av dem.
 :::
 
 ## Legge til kommentarer under innlegg {#adding-comments-below-posts}

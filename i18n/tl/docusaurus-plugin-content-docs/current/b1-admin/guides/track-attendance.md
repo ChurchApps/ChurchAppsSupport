@@ -67,6 +67,7 @@ Sundin ang gabay na [Check-In](../attendance/check-in.md) para:
 1. I-install ang B1 Checkin app sa isang tablet para sa self-service check-in
 2. Hahanapin ng mga miyembro ang kanilang pangalan at sila mismo ang mag-check in, kasama ang kanilang pamilya
 3. Lalabas ang mga check-in record kasama ng mga manu-manong itinalang record — walang pagkakaiba sa data
+4. Itinatala rin ng kiosk at phone check-in ang oras ng check-in at kung sino ang nag-check in ng pamilya, pati ang oras ng check-out at kung sino ang sumundo sa bawat bata. Tingnan ang [Check-In Details](../attendance/recording-attendance.md#check-in-details)
 
 :::info
 Para sa kumpletong setup ng children's ministry kasama ang hardware at pag-configure ng printer, tingnan ang [Children's Check-In Guide](./childrens-checkin.md).

@@ -13,7 +13,7 @@ L'outil B1 Transfer facilite l'intégration de vos données existantes dans B1, 
 
 ## Vidéo de formation
 
-<YouTube id="G-VnhzACYIU" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
+<YouTube id="SpPE8bkLFM8" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
 
 <div class="prereqs">
 <h4>Avant de commencer</h4>
@@ -71,7 +71,7 @@ Les champs B1 disponibles comprennent :
 Les dates peuvent être saisies dans des formats courants tels que `17/09/1994` et sont converties automatiquement. Pour les champs personnalisés, les champs Oui/Non acceptent des valeurs telles que Oui, Non, O, N, Vrai, Faux, 1 et 0, et les champs à choix multiple acceptent soit le texte du choix, soit sa valeur.
 
 :::info
-Créez vos champs personnalisés de personne dans B1 Admin avant l'importation. Une fois l'importation terminée, l'étape **Champs personnalisés** répertorie les noms de colonnes qui ne correspondent à aucun champ B1 et compte les valeurs qui ne correspondent pas au type du champ. Ces valeurs sont ignorées, et le reste de l'importation se termine normalement.
+Créez vos champs personnalisés de personne dans B1 Admin (dans un [pack de personnalisation](../settings/customizations.md)) avant l'importation. Une fois l'importation terminée, l'étape **Champs personnalisés** répertorie les noms de colonnes qui ne correspondent à aucun champ B1 et compte les valeurs qui ne correspondent pas au type du champ. Ces valeurs sont ignorées, et le reste de l'importation se termine normalement.
 :::
 
 Les colonnes que vous ne souhaitez pas importer peuvent être réglées sur **(Ignorer)**. Au moins un champ de nom (Prénom ou Nom) doit être associé avant de pouvoir continuer.
@@ -192,3 +192,5 @@ Une fois le transfert terminé, prenez quelques minutes pour vérifier vos donn�
 4. Vérifiez les groupes et les enregistrements de dons importés.
 
 Si vous constatez des problèmes, vous pouvez modifier les fiches individuelles depuis la page Personnes. Vous pouvez aussi relancer l'outil de transfert pour [exporter vos données](exporting-data.md) à titre de sauvegarde.
+
+Si l'importation elle-même a mal tourné -- mauvais fichier, colonne mal associée, personnes entrées en double --, vous pouvez annuler l'ensemble de l'importation dans les 30 jours. Chaque importation vers la **base de données B1** est enregistrée comme un lot nommé *Import from `<source>` `<date>`* sous **Settings > Batches** dans B1 Admin ; cliquez sur **Undo** pour supprimer tout ce que l'importation a créé, puis corrigez votre fichier et relancez l'importation. Les enregistrements que quelqu'un a modifiés depuis l'importation sont conservés. Voir [Lots](../settings/batches.md).

@@ -50,6 +50,10 @@ Si vous ne voyez pas l'option Paramètres, demandez à la personne qui a configu
 Pour des instructions détaillées sur les pages et la navigation, voir [Gérer les pages](./managing-pages.md). Pour un guide complet de l'éditeur visuel, voir [Utiliser l'éditeur de pages](./page-editor.md).
 :::
 
+:::tip
+Vous préférez ne pas partir d'une page vierge ? Cliquez sur **Start From a Template** sur l'écran Pages pour créer en une seule étape une page d'accueil, une page À propos et une page Visite avec la navigation, ou choisissez le type de page **AI** dans **Add Page** pour faire rédiger une page à partir d'une courte description. Voir [Modèles de site et pages IA](./site-templates.md).
+:::
+
 ## Configurer l'apparence du site {#configuring-site-appearance}
 
 1. Dans le menu de navigation rapide, choisissez **Site web > Apparence**.

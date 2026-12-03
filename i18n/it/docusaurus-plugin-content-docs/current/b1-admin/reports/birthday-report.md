@@ -41,6 +41,16 @@ Stessi passaggi: nella sezione **Dati demografici**, seleziona invece (o anche) 
 Entrambi gli elenchi derivano dai campi data di nascita e anniversario presenti nella scheda di ogni persona: se manca qualcuno, basta aggiungere la data nella sua scheda.
 :::
 
+## Il report Compleanni per mese
+
+B1 offre anche un report già pronto, **Compleanni per mese**. Non è nei menu, quindi vai direttamente su **admin.b1.church/reports/birthdays** (salvalo nei segnalibri): ti serve il permesso di visualizzare le Persone.
+
+1. Nel riquadro **Filtra report**, scegli il **Mese**. Facoltativamente scegli un **Gruppo** per elencare solo i membri di una classe o di un gruppo, ad esempio una classe per bambini.
+2. Fai clic su **Esegui report**.
+3. La tabella dei risultati elenca il **Compleanno** e il **Nome** di ogni persona. Usa l'icona di stampa per stamparla.
+
+Il report mostra le stesse persone del filtro **Mese di nascita** qui sopra, ma come semplice tabella stampabile senza colonne da configurare, il che lo rende la scelta più rapida per un elenco da inserire nel bollettino. La ricerca Persone è la scelta migliore quando vuoi vedere anche le età, inviare un'email alle persone o salvare la ricerca come [lista](../people/lists.md). Il report corrispondente **Anniversari per mese** si trova su **/reports/anniversaries**; vedi [Elenco degli anniversari](./anniversary-report.md#the-anniversaries-by-month-report).
+
 :::info
-Le versioni precedenti di B1 Admin collegavano dal menu un report separato dei compleanni. Quel collegamento è stato rimosso: i filtri di ricerca Persone descritti sopra sono ora il modo attuale, e includono anche gli anniversari.
+Le versioni precedenti di B1 Admin collegavano dal menu il report dei compleanni. Quel collegamento è stato rimosso, quindi raggiungi il report tramite il suo indirizzo oppure usa i filtri di ricerca Persone descritti sopra, che includono anche gli anniversari.
 :::

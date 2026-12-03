@@ -36,7 +36,7 @@ Sundin ang gabay na [Website Initial Setup](../website/initial-setup.md) para:
 3. I-click ang **Edit Content**, magdagdag ng **Section**, pagkatapos idagdag ang iyong hero, welcome message, pangalan at tagline ng simbahan, at iba pang mahalagang impormasyon
 
 :::tip
-Magsisimula mula sa simula? Ang [Site Template](../website/managing-pages.md#starting-from-a-site-template) ay gagawa ng hanay ng mga handang page (home, about, connect, give, at iba pa) na may naka-ayos nang navigation link -- palitan lamang ang placeholder na nilalaman ng sarili mo.
+Magsisimula mula sa simula? Ang [Site Template](../website/site-templates.md) ay gagawa ng hanay ng mga handang page (home, about, connect, give, at iba pa) na may naka-ayos nang navigation link -- palitan lamang ang placeholder na nilalaman ng sarili mo, o hayaang gumawa ang AI page builder ng draft ng page mula sa maikling paglalarawan.
 :::
 
 ## Hakbang 2: I-configure ang Itsura {#step-2-configure-appearance}

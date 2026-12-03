@@ -28,7 +28,7 @@ Você configura os lembretes na seção **Lembretes** do evento. Expanda-a para 
 - Para um **evento já existente**, use a seção **Lembretes** em qualquer um destes lugares e clique no botão **Salvar** dentro da seção: a caixa que se abre ao clicar no evento em um calendário, o editor **Editar Evento** ou a página de inscrições do evento (**Calendários > Inscrições** e, em seguida, o evento).
 
 1. Ative **Habilitar lembretes**.
-2. Escolha **Quando (até 3)** para enviar: **7 dias antes**, **3 dias antes**, **1 dia antes** e **No dia**. Depois que três forem escolhidos, os demais ficam desabilitados até que você desmarque um deles.
+2. Escolha **Quando (até 3)** para enviar: **7 dias antes**, **3 dias antes**, **1 dia antes** e **No dia**. **1 dia antes** já vem marcado. Depois que três forem escolhidos, os demais ficam desabilitados e a seção mostra "Máximo de 3 horários selecionados" até que você desmarque um deles. **Salvar** fica desabilitado enquanto nenhum horário estiver escolhido.
 3. Defina o **Horário** em que o lembrete deve ser enviado (o padrão é **9:00**, no [fuso horário](../settings/church-settings.md#time-zone) da sua igreja).
 4. Escolha **Quem** deve ser lembrado (veja [Quem Recebe o Lembrete](#who-gets-reminded) abaixo).
 5. Opcionalmente, adicione uma **Mensagem (opcional)**. Deixe em branco para usar o texto padrão ou escreva a sua própria -- você pode incluir `{{eventTitle}}`, que será substituído pelo nome do evento.
@@ -37,7 +37,11 @@ Você configura os lembretes na seção **Lembretes** do evento. Expanda-a para 
 
 Para interromper os lembretes de um evento, desative **Habilitar lembretes** e salve.
 
-Em um evento já salvo, uma **prévia ao vivo** mostra aproximadamente quantas pessoas serão lembradas, quantos participantes não podem ser alcançados e os próximos horários de envio programados, conforme você faz alterações -- assim você pode confirmar que o lembrete está correto antes de salvar. Um evento recém-criado não tem prévia até ser salvo.
+Em um evento já salvo, uma **prévia ao vivo** mostra aproximadamente quantas pessoas serão lembradas (*~24 pessoas serão lembradas*), quantos participantes não podem ser alcançados (*2 participantes sem vínculo*) e os próximos horários de envio (*Próximos: 3 de mar., 9:00 e 9 de mar., 9:00*), conforme você faz alterações -- assim você pode confirmar que o lembrete está correto antes de salvar. Um evento recém-criado não tem prévia até ser salvo.
+
+### Enviando um Lembrete Agora {#send-now}
+
+Ao lado de **Salvar**, em um evento já salvo, há um botão **Enviar agora**. Ele envia o lembrete imediatamente para todas as pessoas abrangidas pela configuração **Quem**, usando os canais escolhidos -- útil para uma mudança de última hora ou para um lembrete que você esqueceu de programar. **Enviar agora** só fica disponível depois que o lembrete foi salvo com **Habilitar lembretes** ativado; salve as suas alterações primeiro para que a mensagem e os destinatários estejam atualizados. Depois, uma linha informa o resultado, por exemplo *Enviado para 24 pessoas*, ou, com o canal **SMS** ativado, *Enviado para 24 pessoas · 20 receberam SMS, 4 ignoradas*, seguido do motivo pelo qual os SMS foram ignorados. Enviar agora não altera os lembretes programados, que continuam sendo enviados nos horários definidos.
 
 ## Quem Recebe o Lembrete {#who-gets-reminded}
 
@@ -60,7 +64,7 @@ Convidados informados apenas pelo nome (sem um registro de pessoa vinculado) nã
 - Eventos recorrentes são tratados automaticamente: cada próxima ocorrência recebe o seu próprio lembrete.
 
 :::tip
-Os lembretes são enviados **primeiro por push, com o e-mail como alternativa**. Se um membro tiver as notificações push ativadas, receberá um push; caso contrário, receberá um e-mail. Os membros escolhem quais canais querem para cada tipo de notificação nas suas [Preferências de Notificação](../../b1-church/getting-started/notification-preferences.md).
+Com **Push** e **E-mail** marcados, cada lembrete é entregue como uma notificação push nos dispositivos conectados do membro e, ao mesmo tempo, como um e-mail -- o e-mail não é retido para quem não recebe o push. Os membros escolhem quais canais realmente chegam até eles, por tipo de notificação, nas suas [Preferências de Notificação](../../b1-church/getting-started/notification-preferences.md), então quem desativou o e-mail para lembretes de eventos recebe apenas o push.
 :::
 
 ## Lembretes por SMS {#text-reminders}
@@ -91,5 +95,6 @@ Voluntários escalados em uma escala recebem um **lembrete de atuação** separa
 ## Próximos Passos {#next-steps}
 
 - [Preferências de Notificação](../../b1-church/getting-started/notification-preferences.md) -- o que os membros podem controlar
+- [Gerenciando Inscrições](./managing-registrations.md) -- a página de inscrições, onde os lembretes também podem ser configurados
 - [Guia de Inscrição em Eventos](../guides/event-registration.md) -- configure as inscrições para que os lembretes cheguem aos participantes
 - [Criando Calendários](./creating-calendars.md) -- volte à configuração de calendários

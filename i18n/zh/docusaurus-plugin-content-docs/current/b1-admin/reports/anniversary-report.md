@@ -41,6 +41,14 @@ description: "在 B1 Admin 中提取指定月份内所有有结婚纪念日的�
 结婚纪念日的资料来自每位人员个人资料中的纪念日栏位。如果有人遗漏，只需在其个人资料中补上日期即可。请参阅[新增人员](../people/adding-people.md)。
 :::
 
+## 结婚纪念日按月报表 {#the-anniversaries-by-month-report}
+
+如果只需要一份不需设置栏位的可打印名单，请改用内置的 **Anniversaries by Month**（结婚纪念日按月）报表。它没有菜单入口，因此请直接前往 **admin.b1.church/reports/anniversaries**（建议加入书签）；你需要具有查看人员的权限。
+
+1. 在 **Filter Report**（筛选报表）面板中选择 **Month**（月份），还可以选择 **Group**（小组），将名单限制为某个小组的成员。
+2. 点击 **Run Report**（运行报表）。
+3. 表格会列出每位人员的 **Anniversary**（纪念日）和 **Name**（姓名）。点击打印图标即可打印。
+
 ## 另请参阅 {#also-see}
 
 如果你同时也需要生日名单，请参阅[生日与结婚纪念日名单](./birthday-report.md)，即可在同一次搜索中提取两者。

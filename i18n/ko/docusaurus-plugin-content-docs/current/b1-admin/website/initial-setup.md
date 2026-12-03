@@ -50,6 +50,10 @@ description: "B1 Admin 교회 웹사이트를 설정하세요. 하위 도메인�
 페이지와 탐색 작업에 대한 자세한 방법은 [페이지 관리](./managing-pages.md)를 참고하세요. 시각적 편집기 전체 가이드는 [페이지 편집기 사용하기](./page-editor.md)를 참고하세요.
 :::
 
+:::tip
+빈 페이지에서 시작하고 싶지 않다면, 페이지 화면에서 **Start From a Template**(템플릿으로 시작)을 클릭하여 홈 페이지, 소개 페이지, 방문 페이지와 탐색을 한 번에 만들 수 있습니다. 또는 **Add Page**에서 **AI** 페이지 유형을 골라 짧은 설명으로 페이지 초안을 맡길 수 있습니다. [사이트 템플릿과 AI 페이지](./site-templates.md)를 참고하세요.
+:::
+
 ## 사이트 모양 구성하기 {#configuring-site-appearance}
 
 1. 점프 메뉴에서 **Website > Appearance**(웹사이트 > 모양)를 선택하세요.

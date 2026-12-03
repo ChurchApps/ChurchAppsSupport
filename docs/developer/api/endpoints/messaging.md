@@ -24,6 +24,7 @@ Base path: `/messaging/conversations`
 | GET | `/posts` | JWT | — | Get post-type conversations for the current user's groups |
 | GET | `/posts/group/:groupId` | JWT | — | Get post-type conversations for a specific group |
 | GET | `/notes/feed?section=&limit=&before=` | JWT | — | Newest notes across every record for the B1 Admin Notes page. `section` is `people`, `groups`, `events` or `workflows` (400 otherwise); `limit` defaults to 25 (max 100); `before` is the cursor from the previous page. Each note still passes its own type's rule (People Edit / confidential notes permission, leaders of the group, event viewers, workflow card viewers), so callers only see notes they could open. Note text is cut to 300 characters |
+| GET | `/eventRequests/counts?eventIds=` | JWT | — | Message counts for event request discussions: one `{ eventId, postCount }` row per request that has a thread. Up to 200 comma-separated event ids. Calendar staff (Content Edit or Calendars Admin) get every id; anyone else only the requests they made |
 | GET | `/current/:churchId/:contentType/:contentId` | Public | — | Get or create the current conversation for content (auto-decrypts contentId) |
 | GET | `/:churchId/:contentType/:contentId` | Public | — | Load conversations by content type and ID |
 | GET | `/:churchId/:id` | Public | — | Load a single conversation by ID |
@@ -98,6 +99,8 @@ Deleting a message is allowed for:
 - the message's author;
 - staff with `content.edit` (anywhere in the church);
 - **group leaders**, for conversations with a `contentType` of `group` or `groupAnnouncement` whose `contentId` is a group they lead (`leaderGroupIds` on the JWT).
+
+Event request discussions (`contentType` `eventRequest`, `contentId` the event id) are read and written only by calendar staff (Content Edit or Calendars Admin) and the person who requested the event. They are kept apart from the event's `eventNote` staff notes. The requester can delete only their own messages; calendar staff can delete any in the thread.
 
 Person-note conversations (`person` / `personConfidential`) are never leader-moderated — they use the notes permissions (`people.edit`, `people.viewConfidentialNotes`) instead.
 

@@ -7,7 +7,7 @@ description: "Sa B1 Admin, tapusin ang mga talaan ng donasyon ng taon, suriin an
 
 <div class="article-intro">
 
-Dumaan sa proseso ng year-end para tapusin ang iyong mga talaan ng donasyon, i-verify ang mga setting ng pondo, at gumawa ng mga tax-deductible na giving statement para sa bawat donor. Karaniwang ginagawa ito sa unang bahagi ng Enero para sa nakaraang taong kalendaryo.
+Dumaan sa proseso ng year-end para tapusin ang iyong mga talaan ng donasyon, i-verify ang mga setting ng pondo, at gumawa ng mga tax-deductible na giving statement para sa bawat donor. Karaniwang ginagawa ito sa unang bahagi ng Enero para sa nakaraang taong kalendaryo. Kung nagsisimula ang tax year ng iyong simbahan sa ibang buwan, itakda ang **Statement Year Starts In** (Hakbang 4) at patakbuhin ang prosesong ito pagkatapos magsara ng taong iyon.
 
 </div>
 
@@ -64,8 +64,9 @@ Gumawa ng opisyal na mga giving statement para sa iyong mga donor.
 Sundin ang gabay na [Giving Statements](../donations/giving-statements.md) para:
 
 1. Sa Jump menu, piliin ang **Donations > Giving Statements**
-2. Piliin ang **Year** at suriin ang mga summary statistic. Ang mga simbahan sa Canada, Australia, o New Zealand ay puwedeng i-click ang **Statement format** para lumipat sa opisyal na resibo layout ng kanilang bansa
-3. Piliin ang paraan ng pag-download:
+2. I-click ang **Statement format** at suriin ang [mga setting ng statement](../donations/giving-statements.md#statement-settings) bago mag-print: **Tax ID** at **Organization Address** (ipinapa-print sa Standard statement kapag napuno), **Tax Disclaimer** (sarili mong pananalita kapalit ng karaniwang pangungusap na "no goods or services"), at **Statement Year Starts In** (Enero maliban kung nagsisimula ang tax year mo sa ibang buwan). Ang mga simbahan sa Canada, Australia, o New Zealand ay puwede ring lumipat sa **Statement Format** ng opisyal na resibo layout ng kanilang bansa
+3. Bumalik sa Giving Statements page, piliin ang **Year**, at suriin ang mga summary statistic
+4. Piliin ang paraan ng pag-download:
    - **Download ZIP** — mga indibidwal na CSV file, isa kada donor
    - **Print All** — printable na view na may bawat statement sa bagong pahina, at logo ng iyong simbahan sa itaas (kung nag-upload ka na nito)
 
@@ -89,7 +90,7 @@ Kumpleto na ang iyong year-end giving report. Nakuha na ng mga donor ang kanilan
 - [Stripe Import](../donations/stripe-import.md) — i-import ang mga online na transaksyon
 - [Donation Reports](../donations/donation-reports.md) — tingnan ang mga trend at kabuuan ng pagbibigay
 - [Funds](../donations/funds.md) — pamahalaan ang mga pondo at tax-deductible setting
-- [Giving Statements](../donations/giving-statements.md) — gumawa ng year-end statement
+- [Giving Statements](../donations/giving-statements.md) — gumawa ng year-end statement, at tingnan [kung ano ang nasa statement](../donations/giving-statements.md#whats-on-a-statement)
 - [Recording Donations](../donations/recording-donations.md) — manu-manong ilagay ang cash/check na donasyon
 - [Donation History (Web)](../../b1-church/giving/donation-history.md) — self-service na view para sa mga miyembro
 - [Set Up Online Giving Guide](./online-giving.md) — paunang setup ng Stripe at giving

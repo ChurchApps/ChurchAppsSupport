@@ -30,6 +30,8 @@ description: "B1 Admin में भूमिकाएँ सेट करें
 2. **Roles** पर क्लिक करें।
 3. Roles पेज आपके चर्च की सभी वर्तमान में परिभाषित भूमिकाएँ दिखाता है। **Members** कॉलम दिखाता है कि हर भूमिका में कितने उपयोगकर्ता हैं, और **(Everyone)** पंक्ति **All users** दिखाती है।
 
+Roles पेज को **View Roles and Users** अनुमति चाहिए; कुछ भी बदलने के लिए **Edit Roles and Users** चाहिए (दोनों **People and Groups** अनुभाग में)। जिस व्यक्ति के पास **View Roles and Users** है पर **Edit Church Settings** नहीं, उसे Jump menu में अब भी **Settings** दिखता है, पर वह सीधे इसी Roles पेज पर खुलता है। **Add role** बटन और **(Everyone)** पंक्ति केवल उन लोगों को दिखते हैं जो भूमिकाएं संपादित कर सकते हैं, और किसी भूमिका की पंक्ति पर **Edit** लिंक के लिए लोगों को देखने की अनुमति भी चाहिए।
+
 ## भूमिका बनाना {#creating-a-role}
 
 Roles पेज के ऊपर **Add role** पर क्लिक करें। मेनू में ये विकल्प हैं:
@@ -78,12 +80,32 @@ Roles पेज के ऊपर **Add role** पर क्लिक करे�
 **Donations** अनुभाग में ये अनुमतियाँ हैं:
 
 - **View Donation Summaries** -- Donations अनुभाग देखें, जिसमें Summary, Batches, Funds, Campaigns, और Giving Statements पेज शामिल हैं।
-- **View Donations** -- व्यक्तिगत दान देखें, जैसे बैच के अंदर के उपहार।
-- **Edit Donations** -- पूर्ण नियंत्रण: दान और बैच जोड़ें, संपादित करें, और हटाएँ, और [बैच बंद और फिर से खोलें](../donations/batches.md#closing-and-reopening-a-batch)।
-- **Enter Donations** -- बैच जोड़ें और दान दर्ज करें, संपादित करें, या हटाएँ, लेकिन केवल उन बैचों में जो अभी भी खुले हैं। केवल यह अनुमति रखने वाले लोग बैच हटा नहीं सकते, उन्हें बंद या फिर से खोल नहीं सकते, या ऑनलाइन दान से आए उपहारों में बदलाव नहीं कर सकते।
+- **View Donations** -- व्यक्तिगत दान देखें, जैसे बैच के अंदर के उपहार, और [Failed Gifts](../donations/failed-gifts.md) पेज।
+- **Edit Donations** -- पूर्ण नियंत्रण: दान और बैच जोड़ें, संपादित करें, और हटाएँ, [बैच बंद और फिर से खोलें](../donations/batches.md#closing-and-reopening-a-batch), विफल उपहारों को फिर से प्रयास करें, और [Stripe Import](../donations/stripe-import.md) चलाएँ।
+- **Enter Donations** -- बैच जोड़ें, उन्हें खोलें, और दान दर्ज करें, संपादित करें, या हटाएँ, लेकिन केवल उन बैचों में जो अभी भी खुले हैं। केवल यह अनुमति रखने वाले लोग बंद बैच नहीं देखते, बैच हटा नहीं सकते, उन्हें बंद या फिर से खोल नहीं सकते, बैच सूची प्रिंट या निर्यात नहीं कर सकते, या ऑनलाइन दान से आए उपहारों में बदलाव नहीं कर सकते।
 - **Edit Settings** -- दान सेटिंग्स प्रबंधित करें।
 
-जिस व्यक्ति के पास **Enter Donations** है पर **View Donation Summaries** नहीं, उसे **Donations** के अंतर्गत केवल **Batches** पेज दिखता है। गिनती करने वाली टीम को **Enter Donations** और **View Donations** दोनों वाली भूमिका दें, ताकि वे बैच खोलकर अपने दर्ज किए उपहार देख सकें। विवरण के लिए [Who Can Change a Batch](../donations/batches.md#who-can-change-a-batch) देखें।
+जिस व्यक्ति के पास **Enter Donations** है पर **View Donation Summaries** नहीं, उसे **Donations** के अंतर्गत केवल **Batches** पेज दिखता है, जिसमें केवल खुले बैच होते हैं। गिनती करने वाली टीम के लिए केवल **Enter Donations** काफ़ी है ताकि वे बैच खोलकर अपने दर्ज किए उपहार देख सकें; **View Donations** न दें, ताकि वे बंद बैच या किसी की giving का इतिहास न देखें। विवरण के लिए [Who Can Change a Batch](../donations/batches.md#who-can-change-a-batch) देखें, और हर Donations पेज के लिए [Who Can See What](../donations/index.md#who-can-see-what)।
+
+### सामग्री की अनुमतियाँ {#content-permissions}
+
+**Content** अनुभाग वेबसाइट, sermons, calendars, और registrations को कवर करता है:
+
+- **Edit Content** -- वेबसाइट पेज, blocks और appearance, calendars और इवेंट, member portal navigation, और push notifications संपादित करें। अधिकांश Calendars और Website पेजों को यह अनुमति चाहिए।
+- **Edit Services** -- Sermons के अंतर्गत live stream समय और stream settings प्रबंधित करें। यह **Attendance** अनुभाग के **Edit Services** से अलग अनुमति है, जो attendance सेटअप (campuses, services और service times) नियंत्रित करती है; इसे देते समय अनुभाग का शीर्षक जांच लें।
+- **View Registrations** और **Edit Registrations** -- किसी इवेंट के sign-ups की सूची पढ़ें, या भुगतान, रिफ़ंड और रद्दीकरण भी दर्ज करें। देखें [Managing Registrations](../calendars/managing-registrations.md)।
+- **Resolve Calendar Conflicts & Approvals** -- [Approvals](../calendars/approvals.md) पेज पर room, resource और इवेंट अनुरोधों को स्वीकृत या अस्वीकृत करें।
+- **Edit Church Settings** -- Settings पेज खोलता है, जिसमें campuses, [customization packs](./customizations.md) (custom fields), और [Batches](./batches.md) शामिल हैं।
+
+### हर क्षेत्र की अनुमतियां कहां समझाई गई हैं {#where-each-areas-permissions-are-explained}
+
+इस साइट के कई अनुभाग सटीक रूप से बताते हैं कि हर अनुमति कौन-से बटन खोलती है:
+
+- [समूह पेज -- कौन क्या कर सकता है](../groups/group-page.md#who-can-do-what)
+- [फ़ॉर्म पहुँच और अनुमतियाँ](../forms/form-access.md)
+- [Attendance -- कौन क्या देखता है](../attendance/index.md#who-sees-what)
+- [Donations -- कौन क्या देख सकता है](../donations/index.md#who-can-see-what)
+- Serving के लिए [Ministries, Teams, and Plan Types](../serving/ministries-and-teams.md), और [Workflows](../serving/workflows.md) पर view/edit/admin स्तर
 
 ### केवल नाम देखने की अनुमति {#people-names-only}
 
@@ -107,5 +129,5 @@ Checkin अब **(Everyone)** पंक्ति के माध्यम स�
 :::
 
 :::tip
-विशिष्ट भूमिकाएँ बनाएँ, जैसे केवल **Donations** पहुँच वाला "Treasurer", **Enter Donations** और **View Donations** वाला "Counting Team", या केवल **Attendance** पहुँच वाला "Check-In Volunteer"। यह न्यूनतम विशेषाधिकार के सिद्धांत का पालन करता है और आपके डेटा को सुरक्षित रखता है। ChurchApps आपकी जानकारी की सुरक्षा कैसे करता है, इसके बारे में और जानने के लिए [Data Security](./data-security.md) देखें।
+विशिष्ट भूमिकाएँ बनाएँ, जैसे केवल **Donations** पहुँच वाला "Treasurer", केवल **Enter Donations** वाला "Counting Team", या केवल **Attendance** पहुँच वाला "Check-In Volunteer"। यह न्यूनतम विशेषाधिकार के सिद्धांत का पालन करता है और आपके डेटा को सुरक्षित रखता है। ChurchApps आपकी जानकारी की सुरक्षा कैसे करता है, इसके बारे में और जानने के लिए [Data Security](./data-security.md) देखें।
 :::

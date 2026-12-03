@@ -24,24 +24,35 @@ Navegue pelas posições de voluntariado disponíveis e inscreva-se diretamente 
 1. Acesse a página **Oportunidades de voluntariado** (`/volunteer`) no site do B1.church da sua igreja. No portal de membros, toque em **Inscrever-se para servir** na tela **Planos** para abrir a tela **Voluntariado**.
 2. Você verá uma lista dos próximos planos de culto que têm posições de voluntariado abertas. Se sua igreja mostrar apenas a próxima semana de cada tipo de plano, as semanas seguintes aparecem quando a atual já tiver passado.
 3. Cada plano mostra o **nome do plano**, a **data do culto** e os **horários de culto**, quantas vagas estão abertas (ou **Lotado**), e uma barra com quantas posições estão preenchidas. A data do culto é a data real do calendário do plano, independentemente do fuso horário em que você estiver. No site, cada posição aberta é listada com quantas vagas ela tem abertas; no portal de membros, toque em **Vagas abertas** para ocultar os planos que já estão lotados.
-4. Clique em **Ver e inscrever-se** no site (ou toque no plano no portal de membros) para ver as posições.
+4. Clique em **Ver e inscrever-se** no site (o botão só aparece enquanto o plano ainda tiver vagas abertas) ou toque no plano no portal de membros para ver as posições.
 
-Dentro de um plano, as posições são agrupadas por categoria (por exemplo, "Banda", "Hospitalidade", "Ministério Infantil") e depois listadas pelo nome. Cada posição mostra:
+No portal de membros, a tela **Voluntariado** tem o título "Formas pontuais de ajudar em" o nome da sua igreja, e cada plano lista os nomes das suas posições abertas. Use os filtros **Todos** / **Vagas abertas** para mostrar ou ocultar os planos que já estão lotados. Se não houver nada para se inscrever, a tela diz "Não há oportunidades de voluntariado disponíveis no momento. Volte em breve!" (ou "Todas as oportunidades estão lotadas no momento." quando o filtro oculta tudo).
+
+Dentro de um plano, as observações escritas pelo criador do plano aparecem primeiro. As posições são agrupadas por categoria (por exemplo, "Banda", "Hospitalidade", "Ministério Infantil"; posições sem categoria ficam em **Geral**) e depois listadas pelo nome. Cada posição mostra:
 
 - **Nome da posição** -- A função que você exerceria (por exemplo, "Baterista", "Recepcionista", "Servidor de café").
 - **Descrição** -- Detalhes sobre a função, se o administrador tiver informado.
 - **Vagas disponíveis** -- Quantas vagas estão preenchidas e quantas restam (por exemplo, "2 de 2 vagas restantes" no site, ou "0 de 2 preenchidas" no portal de membros).
 - **Quem se inscreveu** -- Se sua igreja tiver ativado **Mostrar nomes dos voluntários na página de inscrição** para o plano, uma linha "Inscritos:" lista os nomes das pessoas que já servem naquela posição. Os nomes só aparecem quando você está conectado.
 
+### Alertas de conflito no portal de membros {#conflict-flags-in-the-member-portal}
+
+Quando você abre um plano a partir de **Inscreva-se para servir** no portal de membros, o B1 o compara com a sua própria escala:
+
+- Se você já estiver servindo naquele dia, as posições abertas mostram um selo **Servindo naquele dia**, e uma nota no topo diz "Você já está servindo naquele dia" junto com a posição que você ocupa.
+- Se a data cair em uma das suas [datas de indisponibilidade](../plans/viewing-plans.md#the-plans-page), as posições abertas mostram um selo **Indisponível**, e uma nota diz "Esta data está nas suas datas de indisponibilidade."
+
+Esses alertas são apenas um aviso. Você ainda pode se inscrever, se quiser. Eles não aparecem nas posições que você já ocupa ou que estão lotadas, e uma atribuição que você recusou não conta como servir naquele dia.
+
 ## Inscrevendo-se {#signing-up}
 
 1. Encontre uma posição em que você queira voluntariar-se.
 2. Clique no botão **Inscrever-se** ao lado da posição.
-3. Aparece uma mensagem de confirmação: "Você está inscrito! Obrigado por voluntariar-se." (no portal de membros: "Você foi inscrito!").
+3. O botão mostra **Inscrevendo...** enquanto salva, depois aparece uma mensagem de confirmação: "Você está inscrito! Obrigado por voluntariar-se." (no portal de membros: "Você foi inscrito!"). Se alguém pegar a última vaga antes de você, verá "Esta posição está lotada." ("Esta posição agora está lotada." no site).
 4. A posição passa a mostrar uma etiqueta verde **Você está inscrito** (**Inscrito** no portal de membros) e um botão **Remover**.
 
 :::info
-Você precisa estar conectado para se inscrever. Se não estiver conectado, a página mostra "Entre para se inscrever em uma posição." com um link para entrar, e os botões **Inscrever-se** ficam desabilitados.
+Você precisa estar conectado para se inscrever. Se não estiver conectado, no site a página mostra "Entre para se inscrever em uma posição." com um link para entrar; no portal de membros, mostra "Entre na sua conta para se inscrever em uma posição." Em ambos os casos, os botões **Inscrever-se** ficam desabilitados.
 :::
 
 ## Removendo uma inscrição {#removing-a-signup}

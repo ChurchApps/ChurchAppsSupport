@@ -37,7 +37,7 @@ A mesma seção **Capacidade de Check-In** no grupo inclui regras de pessoal:
 
 Voluntários contam para estas regras quando fazem check-in com o tipo **Voluntário** no quiosque (veja [Tipos de Check-In](#check-in-types) abaixo).
 
-### Escolhendo Avisar vs. Bloquear
+### Escolhendo Avisar vs. Bloquear {#choosing-warn-vs-block}
 
 Como as proporções são aplicadas rigorosamente é uma configuração de toda a igreja:
 
@@ -52,14 +52,14 @@ Capacidade e Fechado para Check-In são sempre limites rígidos — a escolha de
 
 ## Tipos de Check-In {#check-in-types}
 
-Cada check-in registra se a pessoa é um **Membro**, **Hóspede** ou **Voluntário**. O tipo é escolhido com fichas na tela do quiosque da família (Membro é o padrão). Os tipos alimentam as regras de segurança — voluntários fornecem cobertura de proporção, e hóspedes contam contra a Capacidade de Hóspedes da sala.
+Cada check-in registra se a pessoa é um **Membro**, **Hóspede** ou **Voluntário**. O tipo é escolhido com fichas na tela do quiosque da família (Membro é o padrão); em uma [estação com atendente](../../b1-checkin/getting-started/admin-settings.md), o voluntário que opera o quiosque escolhe o tipo. Os tipos alimentam as regras de segurança — voluntários fornecem cobertura de proporção, e hóspedes contam contra a Capacidade de Hóspedes da sala.
 
 ## Orientação de Sala de Idade e Série {#age-and-grade-room-guidance}
 
 Você pode dar a cada sala limites de idade ou série para que o quiosque oriente famílias para salas apropriadas:
 
 - Nas configurações do grupo, use a seção **Idade e Série** para definir a idade mínima/máxima (anos e meses) e/ou série para a sala.
-- No quiosque, salas para as quais uma criança se qualifica são destacadas e salas que ela não se qualifica são escurecidas. Uma sala escurecida ainda pode ser escolhida com uma confirmação da equipe — a orientação nunca bloqueia com dureza.
+- No quiosque, salas para as quais uma criança se qualifica são destacadas e salas que ela não se qualifica são escurecidas. Uma sala escurecida ainda pode ser escolhida com uma confirmação da equipe — a orientação nunca bloqueia com dureza. O quiosque marca cada sala como **Elegível**, **Fora da faixa etária** ou **Fechada**; veja [Orientação por Idade e Série](../../b1-checkin/check-in/group-assignment.md#age-and-grade-guidance).
 
 As séries mudam na **data de promoção de série** da sua igreja:
 
@@ -78,11 +78,13 @@ Cada núcleo familiar pode ter uma lista de pessoas que são — ou não — aut
 
 Clique no chip de status de uma pessoa no card para alternar entre Autorizada e Não Autorizada.
 
+Quando uma pessoa de busca foi adicionada pela pesquisa de pessoas (assim ela está vinculada a um registro de pessoa), seu número de telefone aparece abaixo do nome no card **Buscar**: o celular ou, se não houver celular, o telefone residencial ou comercial. Clique nele para ligar. Pessoas adicionadas apenas pelo nome não mostram telefone.
+
 :::tip
 Adicione fotos a pessoas autorizadas para buscar sempre que possível — a tela de checkout mostra a foto para que voluntários possam verificar visualmente a pessoa em frente a eles.
 :::
 
-## Page-a-Parent e Difusão de Emergência
+## Page-a-Parent e Difusão de Emergência {#page-a-parent-and-emergency-broadcast}
 
 Ambos os recursos enviam mensagens de texto através do provedor de mensagens de texto conectado da sua igreja — não há serviço SMS incorporado, portanto um dos provedores suportados deve ser configurado primeiro.
 
@@ -92,6 +94,13 @@ Ambos os recursos enviam mensagens de texto através do provedor de mensagens de
 Pessoas que optaram por não receber mensagens de texto, ou que não têm número móvel no arquivo, são ignoradas automaticamente — o quiosque relata quantas mensagens foram enviadas e quantas foram ignoradas.
 
 Veja o guia passo a passo do lado do quiosque em [Check-Out & Segurança Infantil](../../b1-checkin/check-in/checking-out.md).
+
+## Revisando Check-Outs {#reviewing-check-outs}
+
+Em uma estação com atendente, a equipe encontra a família pelo código de segurança ou, quando a etiqueta de busca está faltando, pelo sobrenome ou número de telefone, e pode fazer check-out de algumas crianças enquanto outras permanecem. Cada check-out registra o horário e quem buscou a criança. A equipe pode revisar isso no B1 Admin:
+
+- **Hoje, por sala** -- Na página de Presença, clique em **Hoje** ao lado de uma sala para ver quem ainda está lá e quem já foi buscado. Veja [Vendo Quem Está em uma Sala Hoje](index.md#seeing-who-is-in-a-room-today).
+- **Por sessão ou pessoa** -- A lista de presença da sessão e o histórico de presença de cada pessoa mostram **Check-in feito por**, **Check-out às** e **Retirado por**. Veja [Detalhes do check-in](recording-attendance.md#check-in-details).
 
 ## Artigos Relacionados
 

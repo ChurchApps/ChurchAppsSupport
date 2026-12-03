@@ -48,8 +48,10 @@ Pagkatapos ng pairing, nilo-load ng FreePlay ang kasalukuyang plan para sa plan 
 Kapag na-download na ang lahat ng media file, lalabas ang button na **Start Plan**. Pindutin ang **Select** sa iyong remote para simulan ang playback.
 
 :::tip
-Awtomatikong nire-refresh ang plan kada oras. Kung may nag-update ng plan sa buong araw, kusang kinukuha ng FreePlay ang mga pagbabago.
+Awtomatikong nire-refresh ang plan kada oras habang bukas ang screen na ito, at muli sa tuwing magsisimula ang FreePlay. Kung may nag-update ng plan sa buong araw, kusang kinukuha ng FreePlay ang mga pagbabago. Tingnan ang [Playing Today's Plan](./playing-todays-plan.md) para sa iba pang bahagi ng screen na ito.
 :::
+
+Kung hindi maabot ng TV ang internet, ipapakita ng FreePlay ang **Offline: Internet access is currently unavailable**. Kapag na-download na ang plan dati, may button na **Start** na magpapahintulot sa iyong i-play pa rin ito.
 
 ## Kung Pumalpak ang Pairing
 
@@ -62,5 +64,6 @@ Nag-e-expire ang mga pairing code pagkalipas ng 15 minuto. Awtomatikong magpapak
 ## Kaugnay na Artikulo
 
 - **[Plan Mode Overview](./index.md)** - Paano naiiba ang Plan Mode sa Scheduled Mode
+- **[Playing Today's Plan](./playing-todays-plan.md)** - Simulan ang plan, panatilihin itong updated, at i-off ang Plan Mode
 - **[Pairing a Screen](../scheduled-mode/pairing-a-screen.md)** - I-pair ang parehong TV sa isang kalendaryo sa FreePlay Admin sa halip
 - **[Playing Content](../content-providers/playing-content.md)** - Mga kontrol ng player para sa plan playback

@@ -38,7 +38,12 @@ description: "在 B1 Admin 中设置电子邮件和短信模板，包括合并�
 
 - `{{firstName}}`、`{{lastName}}`、`{{displayName}}` -- 收件人的姓名
 - `{{email}}` -- 收件人的电子邮件地址
+- `{{donorNumber}}` -- 收件人[人员记录](../people/adding-people.md)上的**奉献者编号**（Donor Number），适用于奉献信和感谢信。没有编号的人员此处留空。**预览**会显示示例编号 1042。
 - `{{churchName}}` -- 你教会的名称
+
+:::info
+当模板由[工作流](../serving/workflows.md#sending-email)的 **Send Email**（发送电子邮件）或 **Send Text**（发送短信）操作发送时，或在从人员记录向单个人员发送的短信中，`{{donorNumber}}` 会被填入。在其他电子邮件和短信中（例如发给整个小组的消息），它将保持为空白。
+:::
 
 ### 奉献合并字段 {#gift-merge-fields}
 
@@ -54,10 +59,10 @@ description: "在 B1 Admin 中设置电子邮件和短信模板，包括合并�
 类别为 **Text** 的模板是用于短信而非电子邮件的纯文本消息：
 
 - 它没有主题。富文本编辑器会被替换为一个普通的 **Text Message**（短信内容）输入框，最多可容纳 1,600 个字符。
-- 输入框上方的合并字段标签会在光标处插入 `{{firstName}}`、`{{lastName}}`、`{{displayName}}`、`{{churchName}}` 或[奉献合并字段](#gift-merge-fields)。在短信中，`{{receipt}}` 会变成一行内容，例如 *$50.00 to General Fund on Nov 8, 2026*（2026 年 11 月 8 日，General Fund $50.00）。
+- 输入框上方的合并字段标签会在光标处插入 `{{firstName}}`、`{{lastName}}`、`{{displayName}}`、`{{donorNumber}}`、`{{churchName}}` 或[奉献合并字段](#gift-merge-fields)。在短信中，`{{receipt}}` 会变成一行内容，例如 *$50.00 to General Fund on Nov 8, 2026*（2026 年 11 月 8 日，General Fund $50.00）。
 - 短信模板会显示在[小组](../groups/group-members.md#texting-group-members)或单个人员的短信窗口的 **Load Template (optional)**（加载模板（可选））选择器中。选择模板后会填入消息内容，你在发送前仍可编辑。
 - 它们也会显示在工作流 [Send Text](../serving/workflows.md#sending-a-text) 操作的 **Start from a template**（从模板开始）列表中。
-- 它们不会出现在电子邮件模板选择器中，包括工作流的 **Send email**（发送电子邮件）操作。
+- 它们不会出现在电子邮件模板选择器中，包括工作流的 **Send Email**（发送电子邮件）操作。
 
 发送短信需要已连接[短信服务商](./church-settings.md#texting)。
 

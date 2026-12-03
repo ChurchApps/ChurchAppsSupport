@@ -30,6 +30,8 @@ As funções permitem controlar o que cada usuário pode acessar dentro da sua c
 2. Clique em **Funções**.
 3. A página Funções exibe todas as funções definidas atualmente para a sua igreja. A coluna **Membros** mostra quantos usuários há em cada função, e a linha **(Todos)** mostra **Todos os usuários**.
 
+As páginas de Funções precisam da permissão **Visualizar funções e usuários**; alterar qualquer coisa exige **Editar funções e usuários** (ambas na seção **Pessoas e grupos**). Quem tem **Visualizar funções e usuários**, mas não **Editar configurações da igreja**, ainda vê **Configurações** no Menu de atalhos, mas ela abre direto nesta página de Funções. O botão **Adicionar função** e a linha **(Todos)** aparecem somente para quem pode editar funções, e o link **Editar** na linha de uma função também exige permissão para visualizar pessoas.
+
 ## Criando uma função {#creating-a-role}
 
 Clique em **Adicionar função** no topo da página Funções. O menu oferece:
@@ -78,12 +80,22 @@ Marque ou desmarque uma permissão para conceder ou remover o acesso da função
 A seção **Doações** tem estas permissões:
 
 - **Visualizar resumos de doações** -- ver a seção Doações, incluindo as páginas Resumo, Lotes, Fundos, Campanhas e Extratos de contribuição.
-- **Visualizar doações** -- ver doações individuais, como as contribuições dentro de um lote.
-- **Editar doações** -- controle total: adicionar, editar e excluir doações e lotes, e [fechar e reabrir lotes](../donations/batches.md#closing-and-reopening-a-batch).
-- **Lançar doações** -- adicionar lotes e lançar, editar ou excluir doações, mas somente em lotes que ainda estejam abertos. Quem tem somente esta permissão não pode excluir lotes, fechá-los ou reabri-los, nem alterar contribuições recebidas pelas doações online.
+- **Visualizar doações** -- ver doações individuais, como as contribuições dentro de um lote, e a página [Doações não concluídas](../donations/failed-gifts.md).
+- **Editar doações** -- controle total: adicionar, editar e excluir doações e lotes, [fechar e reabrir lotes](../donations/batches.md#closing-and-reopening-a-batch), tentar novamente doações não concluídas e executar a [Importação do Stripe](../donations/stripe-import.md).
+- **Lançar doações** -- adicionar lotes, abri-los e lançar, editar ou excluir doações, mas somente em lotes que ainda estejam abertos. Quem tem somente esta permissão não vê lotes fechados, não pode excluir lotes, fechá-los ou reabri-los, imprimir ou exportar a lista de lotes, nem alterar contribuições recebidas pelas doações online.
 - **Editar configurações** -- gerenciar as configurações de doações.
 
-Quem tem **Lançar doações**, mas não **Visualizar resumos de doações**, vê apenas a página **Lotes** em **Doações**. Dê a uma equipe de contagem as permissões **Lançar doações** e **Visualizar doações**, para que possam abrir um lote e ver as contribuições que lançaram. Veja [Quem pode alterar um lote](../donations/batches.md#who-can-change-a-batch) para mais detalhes.
+Quem tem **Lançar doações**, mas não **Visualizar resumos de doações**, vê apenas a página **Lotes** em **Doações**, com os lotes abertos. **Lançar doações** sozinha basta para que uma equipe de contagem abra um lote e veja as contribuições que lançou; deixe **Visualizar doações** desativada para que ela não veja lotes fechados nem o histórico de doações de ninguém. Veja [Quem pode alterar um lote](../donations/batches.md#who-can-change-a-batch) para mais detalhes, e [Quem pode ver o quê](../donations/index.md#who-can-see-what) para cada página de Doações.
+
+### Permissões de conteúdo {#content-permissions}
+
+A seção **Conteúdo** abrange o site, os sermões, os calendários e as inscrições:
+
+- **Editar conteúdo** -- editar páginas, blocos e aparência do site, calendários e eventos, a navegação do portal de membros e notificações push. A maioria dos Calendários e das páginas do Site exige essa permissão.
+- **Editar cultos** -- gerenciar os horários de transmissão ao vivo e as configurações de transmissão em Sermões. Esta é uma permissão diferente da **Editar cultos** da seção **Presença**, que controla a configuração de presença (unidades, cultos e horários de culto); confira o título da seção ao concedê-la.
+- **Visualizar inscrições** e **Editar inscrições** -- ler a lista de participantes das inscrições de um evento, ou também registrar pagamentos, estornos e cancelamentos. Veja [Gerenciando inscrições](../calendars/managing-registrations.md).
+- **Resolver conflitos e aprovações de calendário** -- aprovar ou recusar solicitações de salas, recursos e eventos na página [Aprovações](../calendars/approvals.md).
+- **Editar configurações da igreja** -- abre a página Configurações, incluindo unidades, [pacotes de personalização](./customizations.md) (campos personalizados) e [Lotes](./batches.md).
 
 ### Somente nomes de pessoas {#people-names-only}
 
@@ -96,6 +108,16 @@ Combine **Visualizar somente nomes de pessoas** com **Visualizar presença** ou 
 
 O B1 Admin oculta links e botões que exigem permissões que a função não tem. Por exemplo, a lista **Todos os grupos** só está disponível para quem pode editar grupos, visualizar membros de grupos ou visualizar pessoas, ou para quem tem **Visualizar somente nomes de pessoas** junto com **Visualizar presença** ou **Editar presença** (os demais são enviados de volta ao Painel); a configuração de presença só aparece com **Editar cultos**; o botão **E-mail** de um grupo só aparece para quem tem **Editar membros do grupo** (a permissão necessária para enviar e-mails de grupo); imprimir a lista de um grupo exige **Visualizar membros do grupo** ou liderar esse grupo; e excluir um evento do calendário exige **Editar conteúdo** (ou retirar a sua própria solicitação pendente).
 
+### Onde as permissões de cada área são explicadas {#where-each-areas-permissions-are-explained}
+
+Várias seções deste site listam exatamente quais botões cada permissão libera:
+
+- [A página do grupo -- quem pode fazer o quê](../groups/group-page.md#who-can-do-what)
+- [Acesso e permissões de formulários](../forms/form-access.md)
+- [Presença -- quem vê o quê](../attendance/index.md#who-sees-what)
+- [Doações -- quem pode ver o quê](../donations/index.md#who-can-see-what)
+- [Ministérios, equipes e tipos de plano](../serving/ministries-and-teams.md) para Servindo, e os níveis de visualização, edição e administração em [Fluxos de trabalho](../serving/workflows.md)
+
 ### Contas do quiosque de check-in {#check-in-kiosk-accounts}
 
 A conta que faz login em um quiosque do [B1 Checkin](../../b1-checkin/getting-started/logging-in.md) precisa da permissão **Check-in** na seção **Presença** (ou **Editar presença**). Somente com **Check-in**, o quiosque pode buscar famílias pelo nome ou telefone, fazer check-in e check-out e mostrar quem pode retirar uma criança, sem acesso ao diretório de Pessoas.
@@ -107,5 +129,5 @@ Os **Administradores do domínio** têm acesso total a todas as áreas da sua co
 :::
 
 :::tip
-Crie funções específicas, como "Tesoureiro", apenas com acesso a **Doações**; "Equipe de contagem", com **Lançar doações** e **Visualizar doações**; ou "Voluntário de check-in", apenas com acesso a **Presença**. Isso segue o princípio do menor privilégio e mantém os seus dados seguros. Veja [Segurança de dados](./data-security.md) para saber mais sobre como a ChurchApps protege as suas informações.
+Crie funções específicas, como "Tesoureiro", apenas com acesso a **Doações**; "Equipe de contagem", apenas com **Lançar doações**; ou "Voluntário de check-in", apenas com acesso a **Presença**. Isso segue o princípio do menor privilégio e mantém os seus dados seguros. Veja [Segurança de dados](./data-security.md) para saber mais sobre como a ChurchApps protege as suas informações.
 :::

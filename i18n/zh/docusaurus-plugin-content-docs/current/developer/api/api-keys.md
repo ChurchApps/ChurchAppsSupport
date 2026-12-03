@@ -1,13 +1,13 @@
 ---
 title: "API 密钥"
-description: "在 B1 管理后台中创建、限定范围和撤销 B1 API 密钥，用于服务器脚本以及 Zapier、Make 或 Google 表格连接器，无需完整的 OAuth 流程。"
+description: "在 B1 管理后台中创建、限定范围和撤销 B1 API 密钥，用于服务器端脚本以及 Zapier 等第三方连接器，无需设置完整的 OAuth 流程。"
 ---
 
 # API 密钥
 
 <div class="article-intro">
 
-API 密钥（个人访问令牌）是从服务器端脚本、第三方连接器（Zapier、Make、Google 表格），或任何不需要完整 OAuth 流程的场景中对 B1 API 进行身份验证的最简单方式。密钥与某个教会中的特定人员绑定，并继承该人员的权限，同时可以通过可选的范围集合进一步限定。
+API 密钥（个人访问令牌）是从服务器端脚本、Zapier 等第三方连接器，或任何不需要完整 OAuth 流程的场景中对 B1 API 进行身份验证的最简单方式。密钥与某个教会中的特定人员绑定，并继承该人员的权限，同时可以通过可选的范围集合进一步限定。
 
 </div>
 
@@ -68,7 +68,7 @@ API 身份验证层会将任何以 `cak_` 开头的令牌路由到 API 密钥处
 `write` 范围隐含包含对应的 `read` 范围。服务器和域管理员权限被有意不作为范围对外开放 -- 限定范围的凭据永远无法提升为站点管理员权限。
 
 :::tip
-如果您将使用该密钥注册 webhook（例如用于 Zapier 或 Make 集成），该密钥需要 `settings:write` 范围。仅有 `people:read` 范围的密钥调用 `POST /membership/webhooks` 时会静默返回 403。
+如果您将使用该密钥注册 webhook（例如用于 Zapier 集成），该密钥需要 `settings:write` 范围。仅有 `people:read` 范围的密钥调用 `POST /membership/webhooks` 时会静默返回 403。
 :::
 
 ## 使用密钥 {#using-a-key}
@@ -98,7 +98,7 @@ curl https://api.churchapps.org/membership/people \
 ## 最佳实践 {#best-practices}
 
 - **每个集成使用一个密钥。** 如果某个密钥泄露，您只需撤销该密钥，而不会影响其他集成。
-- **创建能满足需求的最小范围。** Google 表格导出只需要 `people:read`，而不需要 `settings:write`。
+- **创建能满足需求的最小范围。** 仅读取人员的脚本只需要 `people:read`，而不需要 `settings:write`。
 - **将密钥绑定到服务账户，而非真实的员工。** 如果员工离职，其 B1 访问权限即告终止 -- 以其身份创建的密钥也会随之失效。
 - **将密钥存储在密钥管理器中**（托管服务商的环境变量、AWS Secrets Manager 等）-- 切勿存入源代码控制系统。
 - **如果怀疑密钥泄露，请轮换密钥：** 创建新密钥，更新集成配置，然后删除旧密钥。
@@ -112,4 +112,4 @@ curl https://api.churchapps.org/membership/people \
 | 由谁安装 | 一位教会管理员 | 每位教会管理员分别授权该应用 |
 | 身份验证请求头 | `Authorization: Bearer cak_…` | `Authorization: Bearer <jwt>` |
 | 令牌有效期 | 直至被撤销 | 访问令牌约 7 天，刷新令牌约 90 天 |
-| 最适合 | 内部脚本、Zapier/Make/表格连接器 | 多租户第三方应用 |
+| 最适合 | 内部脚本、Zapier 等连接器 | 多租户第三方应用 |

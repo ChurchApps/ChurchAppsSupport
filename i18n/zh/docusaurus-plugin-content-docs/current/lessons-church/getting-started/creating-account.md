@@ -22,8 +22,8 @@ Lessons.church 使用与 B1.church 相同的 ChurchApps 账号系统。如果您
 ## 注册新账号
 
 1. 在浏览器中访问 [Lessons.church](https://lessons.church)。
-2. 点击顶部导航栏中的**登录**。
-3. 在登录页面，点击**注册**创建新账号。
+2. 点击顶部导航栏中**登录**旁边的**注册**，或点击首页上的 **Join for FREE Curriculum**（免费加入课程）。
+3. 注册表单会打开。
 4. 输入您的**名字**、**姓氏**和**电子邮件地址**。
 5. 为您的账号创建**密码**。
 6. 提交注册表单。
@@ -54,7 +54,9 @@ Lessons.church 使用与 B1.church 相同的 ChurchApps 账号系统。如果您
 
 1. 访问 [Lessons.church](https://lessons.church) 并点击**登录**。
 2. 输入您现有的**电子邮件**和**密码**。
-3. 您将被带到门户，在那里可以管理教室和日程。
+3. 您将被带到门户，在那里可以管理教室和日程。如果您属于多个教会，请在出现提示时选择要管理的教会。
+
+登录后，您的姓名会取代页眉中的**登录**和**注册**按钮。点击您的姓名即可看到 **Schedules**（日程）、**Admin**（管理，仅限内容编辑者）和 **Logout**（退出登录）链接。
 
 :::info
 您的 ChurchApps 账号适用于所有 ChurchApps 产品。一个账号即可访问 B1 Admin、B1.church、Lessons.church 等。

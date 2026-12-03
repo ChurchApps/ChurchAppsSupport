@@ -41,6 +41,14 @@ Genere esta lista al inicio de cada mes para tener tiempo de preparar las tarjet
 Los datos de aniversario provienen del campo de aniversario del perfil de cada persona. Si falta alguien, solo hay que agregar la fecha en su perfil. Consulte [Cómo agregar personas](../people/adding-people.md).
 :::
 
+## Informe de aniversarios por mes {#the-anniversaries-by-month-report}
+
+Para una lista sencilla e imprimible sin configurar columnas, ejecute en su lugar el informe integrado **Anniversaries by Month**. No tiene entrada en el menú, así que vaya directamente a **admin.b1.church/reports/anniversaries** (guárdelo en sus marcadores); necesita permiso para ver People.
+
+1. En el panel **Filter Report**, elija el **Month** y, opcionalmente, un **Group** para limitar la lista a los miembros de un grupo.
+2. Haga clic en **Run Report**.
+3. La tabla enumera el **Anniversary** y el **Name** de cada persona. Use el icono de impresión para imprimirla.
+
 ## Vea también {#also-see}
 
 ¿También busca cumpleaños al mismo tiempo? Consulte [Listas de cumpleaños y aniversarios](./birthday-report.md) para obtener ambas en una sola búsqueda.

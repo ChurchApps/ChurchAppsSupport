@@ -67,6 +67,7 @@ Segui la guida [Check-in](../attendance/check-in.md) per:
 1. Installa l'app B1 Checkin su un tablet per il check-in self-service
 2. I membri cercano il proprio nome e registrano da soli sé stessi e la propria famiglia
 3. Le presenze registrate con il check-in compaiono insieme a quelle inserite manualmente, senza differenze nei dati
+4. I check-in da chiosco e da telefono registrano anche l'orario di check-in e chi ha registrato la famiglia, oltre all'orario di check-out e chi ha ritirato ciascun bambino. Vedi [Dettagli del check-in](../attendance/recording-attendance.md#check-in-details)
 
 :::info
 Per una configurazione completa del ministero dei bambini, comprensiva di hardware e stampante, vedi la [Guida al check-in dei bambini](./childrens-checkin.md).

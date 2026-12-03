@@ -1,21 +1,21 @@
 ---
 title: "Logge inn i B1 Church Checkin"
 sidebar_label: "Innlogging"
-description: "Logg inn i B1 Church Checkin-kioskappen, velg menigheten din, og forstå automatisk innlogging, administratorinnstillinger og utlogging på innsjekkingsnettbrettet."
+description: "Logg inn i B1 Church Checkin-kioskappen med ChurchApps-kontoen din, skriv inn en tofaktorkode ved behov, velg menigheten din, og forstå automatisk innlogging på innsjekkingsnettbrettet."
 ---
 
 # Innlogging
 
 <div class="article-intro">
 
-Før kiosken kan brukes til innsjekking, må du logge inn med en ChurchApps-konto som har tilgang til menigheten din. Denne siden dekker den første innloggingen, valg av menighet, automatisk innlogging og hvordan du logger ut.
+Før kiosken kan brukes til innsjekking, må du logge inn med en ChurchApps-konto som har tilgang til menigheten din. Denne siden dekker den første innloggingen, tofaktorkoder, valg av menighet, automatisk innlogging og lenken til personvernerklæringen.
 
 </div>
 
 <div class="prereqs">
 <h4>Før du begynner</h4>
 
-- Installer B1 Church Checkin på Android-nettbrettet ditt (se [Komme i gang](./index.md))
+- Installer B1 Church Checkin på iPad- eller Android-nettbrettet ditt (se [Komme i gang](./index.md))
 - Ha e-postadressen og passordet til ChurchApps-kontoen din klare
 - Kontoen må ha tillatelsen **Checkin** (eller **Rediger oppmøte**) i menigheten din. En administrator legger den til i B1 Admin under **Innstillinger > Roller** — se [Kontoer for innsjekkingskiosk](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)
 
@@ -23,35 +23,47 @@ Før kiosken kan brukes til innsjekking, må du logge inn med en ChurchApps-kont
 
 ## Første innlogging
 
-1. Åpne B1 Church Checkin-appen. Etter startskjermen ser du innloggingsskjermen med B1 Church Checkin-logoen.
-2. Skriv inn **e-postadressen din** i det første feltet.
-3. Skriv inn **passordet ditt** i det andre feltet.
-4. Trykk på knappen **Logg inn**.
+1. Åpne B1 Church Checkin-appen. Etter startskjermen ser du kortet **Welcome Back** med B1 Church Checkin-logoen.
+2. Skriv inn **e-postadressen din** i feltet **Email**.
+3. Skriv inn **passordet ditt** i feltet **Password**. Trykk på øyeikonet for å vise eller skjule det du skrev.
+4. Trykk på **Login**.
 
-Appen validerer påloggingsopplysningene dine og logger deg inn. Hvis e-postadressen eller passordet er feil, vises en feilmelding nederst på skjermen.
+Appen validerer påloggingsopplysningene dine og logger deg inn. Hvis et felt er tomt eller e-postadressen ikke er gyldig, vises en melding under feltet, for eksempel **Please enter your email address**. Hvis e-postadressen eller passordet er feil, vises et banner **Login failed.**, og kortet rister.
 
-Hvis kontoen har [tofaktorpålogging](../../b1-admin/profile/managing-profile.md#two-factor-sign-in) aktivert, ber appen deretter om en kode. Skriv inn den 6-sifrede koden fra autentiseringsappen til kontoeieren, eller en av reservekodene deres, og trykk på **Logg inn** igjen. Du trenger kun koden ved denne første innloggingen; etter det forblir kiosken innlogget.
+### Tofaktorkoder
+
+Hvis kontoen har [tofaktorpålogging](../../b1-admin/profile/managing-profile.md#two-factor-sign-in) aktivert, endrer kortet seg til **Enter the 6-digit code from your authenticator app, or one of your backup codes.** Skriv inn koden i feltet **Code or backup code** og trykk på **Login** igjen. En feil kode gir **That code didn't work. Please try again.**; trykk på **Back** for å gå tilbake til e-post- og passordfeltene.
+
+Du trenger koden bare ved denne første innloggingen; etter det forblir kiosken innlogget.
 
 :::info
-Dette er samme e-postadresse og passord som du bruker for B1 Admin eller andre ChurchApps-produkter. Du trenger ikke en egen konto for innsjekkingskiosken.
+Dette er samme e-postadresse og passord som du bruker for B1 Admin eller andre ChurchApps-produkter. Du trenger ikke en egen konto for innsjekkingskiosken, selv om mange menigheter oppretter en dedikert kioskkonto med bare tillatelsen **Checkin**.
 :::
 
-## Velge menigheten din
+### Personvernerklæring
 
-Etter vellykket innlogging laster appen inn menighetene der kontoen din har tillatelsen **Checkin** eller **Rediger oppmøte**. Menigheter der du kun har andre tillatelser, utelates. Hvis ingen er igjen, viser appen **Ingen tilgang til innsjekking** og ber deg be menighetsadministratoren om å legge til Checkin-tillatelsen til en av rollene dine. Hver menighet vises som et kort med menighetens navn og logo (hvis en logo er konfigurert i B1 Admin).
+Under knappen **Login** står det **By logging in, I confirm that I have read the privacy policy**. Trykk på **privacy policy** for å åpne ChurchApps personvernerklæring i appen; trykk på tilbakepilen for å gå tilbake til innloggingsskjermen. Versjonsnummeret for appen vises under kortet.
+
+## Velge menigheten din {#selecting-your-church}
+
+Etter vellykket innlogging viser skjermen **Select a Church** menighetene der kontoen din har tillatelsen **Checkin** eller **Rediger oppmøte**. Menigheter der du kun har andre tillatelser, utelates. Hver menighet vises med navn og logo (hvis en logo er konfigurert i B1 Admin).
 
 - Hvis kontoen din bare er knyttet til **én menighet**, vises likevel valgskjermen. Trykk på menigheten din for å fortsette.
-- Hvis kontoen din er knyttet til **flere menigheter**, trykk på menigheten du vil at denne kiosken skal betjene.
+- Hvis kontoen din er knyttet til **flere menigheter**, trykk på menigheten du vil at denne kiosken skal betjene. Med mer enn åtte menigheter vises et felt **Search** over listen for å filtrere etter navn.
+- Hvis **ingen menighet** kvalifiserer, viser skjermen **No check-in access** -- *Your account needs the Check-in permission to run this kiosk. Ask your church admin to add it to one of your roles.* Trykk på **Logout**, få tillatelsen lagt til, og logg inn igjen.
 
-Når du har valgt en menighet, laster appen menighetens merkevare- og utseendeinnstillinger. Menighetslogoen din vises i toppteksten på alle påfølgende skjermer.
+Når du har valgt en menighet, laster appen menighetens logo og utseendeinnstillinger, og åpner [gudstjenesteskjermen](../check-in/selecting-service.md). Menighetslogoen din vises i toppteksten på alle påfølgende skjermer; se [Kioskvisning, hvileskjerm og språk](./kiosk-display.md).
+
+Hvis det mislykkes å laste menigheten, vises meldingen **Couldn't load services.**; sjekk tilkoblingen og trykk på menigheten igjen.
 
 ## Automatisk innlogging ved senere besøk
 
-Etter den første vellykkede innloggingen lagrer appen et sikkert innloggingstoken og den valgte menigheten din på nettbrettet. Den lagrer ikke passordet ditt. Ved fremtidige oppstarter:
+Etter den første vellykkede innloggingen lagrer appen et sikkert innloggingstoken og den valgte menigheten din på nettbrettet. Den lagrer ikke passordet ditt. Ved fremtidige oppstarter viser startskjermen fremdriften — **Checking for updates...**, **Logging in...**, **Loading church data...** — og deretter:
 
-- Appen logger deg automatisk inn igjen med det lagrede tokenet.
-- Hvis du tidligere valgte en menighet, gjenopprettes valget, og du føres direkte til **tjenestevalgskjermen**.
-- Hvis den lagrede innloggingen ikke lenger er gyldig, går appen tilbake til innloggingsskjermen, slik at du kan logge inn på nytt.
+- Logger deg automatisk inn igjen med det lagrede tokenet.
+- Gjenoppretter den lagrede menigheten og fører deg direkte til **gudstjenesteskjermen**.
+- Går tilbake til skjermen for **valg av menighet** hvis du logget inn tidligere, men aldri valgte en menighet.
+- Går tilbake til **innloggingsskjermen** hvis den lagrede innloggingen ikke lenger er gyldig, eller nettbrettet ikke har tilkobling. Når tilkoblingen er tilbake, er det vanligvis nok å lukke og åpne appen på nytt for å bli innlogget igjen uten å skrive inn noe.
 
 :::tip
 Fordi kiosken logger inn automatisk, trenger du bare å skrive inn påloggingsopplysningene én gang under førstegangsoppsettet. Deretter kan nettbrettet slås på, og det er klart til bruk.
@@ -59,24 +71,18 @@ Fordi kiosken logger inn automatisk, trenger du bare å skrive inn påloggingsop
 
 ## Administratorinnstillinger
 
-Administratorinnstillinger er bevisst skjult, slik at medlemmer av menigheten som bruker kiosken, ikke ved et uhell endrer konfigurasjonen. Slik får du tilgang til dem:
-
-1. Trykk **syv ganger** raskt etter hverandre (innen to sekunder) på **menighetslogoen** i toppteksten.
-2. Hvis en kiosk-PIN er angitt, skriv inn PIN-koden når du blir bedt om det.
-3. Skjermen **Administratorinnstillinger** åpnes med følgende alternativer:
-   - **Endre tjeneste** — bytt valgt tjenestetidspunkt
-   - **Endre skriver** — åpne [skriverinnstillinger](./printer-setup.md) for å søke etter og velge en skriver
-   - **Angi administrator-PIN** (eller **Endre administrator-PIN** når en er angitt) — angi eller oppdater kiosk-PIN-koden som beskytter administratortilgang
-   - **Nødkringkasting** — send tekstmelding til foresatte i alle innsjekkede husstander (se [Nødkringkasting](../check-in/checking-out.md#emergency-broadcast))
-   - **Bemannet stasjonsmodus** — en bryter som legger til utsjekking, personsøking, utskrift på nytt og redigering av profiler for denne stasjonen (se [Utsjekking](../check-in/checking-out.md))
-   - **Logg ut** — logg ut og gå tilbake til innloggingsskjermen
-
-   Trykk på **Tilbake til kiosk** for å gå tilbake til innsjekking.
+Administratorinnstillingene er skjult bak logoen i toppteksten: trykk på **menighetslogoen sju ganger** raskt etter hverandre og skriv inn kiosk-PIN-koden hvis en er satt. Derfra kan du endre tjeneste eller skriver, sette PIN-koden, slå på bemannet stasjonsmodus, starte skanneren, sende en nødkringkasting eller logge ut. Se [Administratorinnstillinger og kiosk-PIN](./admin-settings.md) for alle alternativene.
 
 :::warning
-Utlogging fjerner alle lagrede påloggingsopplysninger og valget av menighet. Du må skrive inn e-postadressen og passordet ditt på nytt for å bruke kiosken igjen. Logg bare ut når du må bytte konto eller konfigurere kiosken på nytt.
+Utlogging fjerner den lagrede innloggingen, valget av menighet og kiosk-PIN-koden. Du må skrive inn e-postadressen og passordet ditt på nytt for å bruke kiosken igjen. Logg bare ut når du må bytte konto eller konfigurere kiosken på nytt.
 :::
 
 ## Neste steg
 
-Når du er innlogget, kan du [sette opp en skriver](./printer-setup.md) eller gå direkte til [innsjekkingsarbeidsflyten](../check-in/index.md).
+Når du er innlogget, [sett opp en skriver](./printer-setup.md), [sett en kiosk-PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin), eller gå direkte til [innsjekkingsarbeidsflyten](../check-in/index.md).
+
+## Relaterte artikler
+
+- [Administratorinnstillinger og kiosk-PIN](./admin-settings.md)
+- [Kontoer for innsjekkingskiosk](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)
+- [Feilsøking og oppførsel uten nett](./troubleshooting.md)

@@ -76,6 +76,10 @@ Ngayon, pagdugtungin ang lahat sa pamamagitan ng pag-install ng check-in app sa 
 
 Tingnan ang buong artikulong [Check-In](../attendance/check-in.md) para sa detalyadong hakbang sa pag-set up.
 
+:::tip
+Dalawang opsyonal na detalye para sa Linggo ng umaga: idisenyo ang sarili mong name tag sa [Label Designer](../attendance/labels.md) (maaari nitong i-print ang edad o grade ng bata, badge ng volunteer, at ang pangalan at telepono ng adultong nag-check in sa kanya), at magtakda ng [check-in announcement](../attendance/check-in.md#check-in-announcement) na nakikita ng mga pamilya sa kiosk bago pumili kung sino ang ica-check in.
+:::
+
 ## Hakbang 5: Kumuha ng Iyong Hardware {#step-5-get-your-hardware}
 
 Kailangan mo ng tablet para sa kiosk at, opsyonal, isang Brother label printer para sa mga name tag.
@@ -99,6 +103,8 @@ Bago ang Linggo ng umaga, gumawa ng test run:
 4. Mag-check in ng isang bata at tiyakin ang:
    - Lumalabas ang attendance sa B1 Admin sa ilalim ng **People > Attendance**
    - Kung gumagamit ng printer, tama ang pag-print ng name tag
+   - Ipinapakita ng session ng bata sa B1 Admin ang oras na **Checked In** at **Checked In By** (tingnan ang [Check-In Details](../attendance/recording-attendance.md#check-in-details))
+5. Sa isang manned station, i-check out ang bata at tiyakin na ipinapakita na ng session ang **Checked Out** at **Picked Up By**. Tingnan ang [Checking Out](../../b1-checkin/check-in/checking-out.md).
 
 :::tip
 Sanayin ang mga boluntaryo ng iyong welcome team sa proseso ng check-in bago ilunsad. Kadalasan, sapat na ang mabilis na 5 minutong walkthrough.

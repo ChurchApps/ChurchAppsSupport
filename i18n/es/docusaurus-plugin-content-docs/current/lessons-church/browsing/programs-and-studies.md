@@ -33,23 +33,24 @@ El contenido está organizado de lo más amplio a lo más específico:
 Para explorar programas:
 
 1. Visite la página de inicio de Lessons.church.
-2. Desplácese por la lista de programas disponibles o mire los programas destacados en la parte superior.
-3. Haga clic en el **nombre de un programa** o en su imagen para abrir la página del programa.
+2. Desplácese por las bandas **Available Programs**, o use las imágenes de edades del banner para ir directamente a una.
+3. Haga clic en **Learn More** en un programa, o en una de las miniaturas de sus estudios.
 
 Cada página de programa incluye:
 
-- **Descripción** -- Una vista general de lo que cubre el currículo y para quién está diseñado.
-- **Imagen del programa** -- Una identidad visual para la serie.
-- **Video de presentación** -- Algunos programas incluyen un breve video de vista previa para que pueda ver el estilo y la calidad del contenido antes de comprometerse con él.
-- **Estudios** -- Un listado de todos los estudios del programa, que pueden estar organizados en categorías.
+- **Nombre y descripción de una línea** en la parte superior, con la imagen del programa.
+- **Watch Trailer** -- Los programas que incluyen un video de vista previa muestran este botón. Haga clic en él para reproducir el tráiler en una ventana emergente; haga clic en **Close** para volver.
+- **Estudios** -- La descripción completa del programa, seguida de sus estudios. Los programas que organizan los estudios en categorías muestran una fila de pestañas: **All** más una pestaña por categoría, en orden alfabético. Haga clic en una pestaña para filtrar; los estudios dentro de una categoría aparecen en el orden que definió el proveedor.
+
+Cada tarjeta de estudio muestra su imagen, cuánto dura (**1 Week**, **4 Weeks**, etc., una semana por lección), su nombre y el inicio de su descripción. Haga clic en la tarjeta para abrir el estudio.
 
 ## Explorar estudios
 
 Desde la página de un programa:
 
-1. Explore la lista de estudios. Si el programa organiza los estudios en categorías, los verá agrupados correspondientemente.
-2. Haga clic en el **nombre de un estudio** para abrir la página del estudio.
-3. La página del estudio muestra todas las lecciones incluidas en ese estudio, listadas en orden de enseñanza.
+1. Haga clic en una tarjeta de estudio. La página del estudio muestra el nombre del programa como enlace de migas de pan sobre el nombre del estudio.
+2. Lea la descripción del estudio bajo **Lessons**, y luego recorra las tarjetas de lecciones. Las lecciones aparecen en orden de enseñanza.
+3. Cada tarjeta de lección muestra la imagen de la lección, su nombre corto (por ejemplo, "Lesson 3"), su título y el inicio de su descripción. Haga clic en **SEE MORE** o en cualquier parte de la tarjeta para abrir la lección.
 
 Desde aquí, puede hacer clic en cualquier lección para ver su contenido completo, incluyendo secciones, roles y materiales descargables. Consulte [Ver lecciones](./viewing-lessons.md) para una guía detallada.
 

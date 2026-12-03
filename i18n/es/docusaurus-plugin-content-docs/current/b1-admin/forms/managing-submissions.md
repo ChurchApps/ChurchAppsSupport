@@ -28,7 +28,7 @@ Una vez que su formulario esté activo, empezarán a llegar envíos. La pestaña
 La pestaña tiene dos tarjetas:
 
 - **Resumen de envíos del formulario**: para cada pregunta de opción múltiple, casilla de verificación y Sí/No, un recuento de cuántas personas eligieron cada respuesta.
-- **Resultados de envíos del formulario**: una tabla con cada respuesta, con un conteo de envíos. Cada fila muestra para quién es el envío (**Enviado para** en los formularios de Personas, **Enviado por** en los formularios Independientes, o **Anónimo**) y la **Fecha de envío**, seguida de una columna por cada pregunta del formulario, en el orden del formulario. Si su formulario tiene muchas preguntas, desplace la tabla horizontalmente para ver el resto de las columnas. Haga clic en el nombre de una persona para abrir su registro.
+- **Resultados de envíos del formulario**: una tabla con cada respuesta, con un conteo de envíos. Cada fila muestra para quién es el envío (**Enviado para** en los formularios de Personas, **Enviado por** en los formularios Independientes, o **Anónimo**) y la **Fecha de envío**, seguida de una columna por cada pregunta del formulario, en el orden del formulario. [Los encabezados de sección](./creating-forms.md#adding-section-headings) no recopilan respuestas, así que no tienen columna aquí ni en la exportación. Si su formulario tiene muchas preguntas, desplace la tabla horizontalmente para ver el resto de las columnas. Haga clic en el nombre de una persona para abrir su registro.
 
 Haga clic en **Exportar** en cualquiera de las tarjetas para descargar las respuestas como archivo CSV, con una fila por envío. Haga clic en el icono de **Imprimir** (impresora) para imprimir el resumen y la tabla de resultados, encabezados con el nombre de su iglesia.
 
@@ -74,7 +74,7 @@ Los datos recopilados mediante formularios pueden ayudarle a:
 - Procesar pagos de eventos o programas
 
 :::info
-Los miembros del formulario con los roles **Administrador** o **Solo ver** pueden acceder a la pestaña **Envíos del formulario**. Asegúrese de que las personas adecuadas de su equipo tengan acceso a los formularios que necesitan, administrando los roles en la pestaña **Miembros del formulario**.
+La pestaña **Envíos del formulario** aparece para las personas con **Administrar formularios** y para los miembros del formulario con acceso **Administrador** o **Solo ver** al formulario. Las personas que solo tienen **Editar formularios** leen las respuestas de una persona desde su registro. Asegúrese de que las personas adecuadas de su equipo tengan acceso a los formularios que necesitan, administrando los roles en la pestaña **Miembros del formulario**; consulte [Acceso y permisos de formularios](./form-access.md).
 :::
 
 :::info
@@ -88,5 +88,6 @@ Si un formulario **Independiente** está configurado para crear un registro de p
 ## Próximos pasos {#next-steps}
 
 - Aprenda a crear y personalizar formularios en [Crear formularios](./creating-forms.md)
+- Decida quién debe leer los envíos con [Acceso y permisos de formularios](./form-access.md)
 - Añada personas a partir de los envíos de formularios a su [directorio de personas](../people/adding-people.md) para dar seguimiento continuo
 - [Vincule un formulario a un grupo](./creating-forms.md#linking-a-form-to-a-group) para que sus líderes puedan leer las respuestas, o [añada automáticamente a quienes envían al grupo](./creating-forms.md#automatically-adding-submitters-to-a-group) para que un formulario de inscripción independiente cree su propia lista

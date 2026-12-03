@@ -34,6 +34,10 @@ Tingnan ang magandang format na larawan ng talata ng Bibliya na nagbabago araw-a
 
 Magbasa ng mga balita, update, at devotional na inilalathala ng iyong simbahan, i-filter ang mga ito ayon sa kategorya o tag, at sundan ang mga bagong post sa pamamagitan ng RSS.
 
+### News {#news}
+
+Kapag binuksan ito ng iyong simbahan, lumalabas ang pinakabagong blog post bilang mga card na **News** sa tuktok ng Home screen ng member portal, may listahang **All news**, at nababasa ang bawat post sa loob ng app. Tingnan ang [News](./news.md).
+
 ### Mga Aralin {#lessons}
 
 Tingnan ang mga araling nakaiskedyul sa mga plano ng iyong simbahan. Kung ikaw ay guro o lider, buksan ang plano at gamitin ang button na **Teach** para makita ang aralin sa full-screen na [Teacher View](./teacher-view.md) na madaling i-navigate at perpekto para sa pagtuturo o pagpresenta.
@@ -47,7 +51,7 @@ Hindi na ginagamit ang naka-embed na tab na **Lessons**. Ang pag-playback ng cur
 Makukuha ang mga content page sa pamamagitan ng navigation ng site ng iyong simbahan. Ang administrator ng iyong simbahan ang nagpapasya kung aling mga feature ng content ang naka-enable at kung paano sila lumalabas sa menu. Kung wala kang makitang partikular na feature ng content na nakalista sa itaas, maaaring hindi ito naka-configure para sa iyong simbahan.
 
 :::info
-Ang [Mga Sermon](./sermons.md), [Live Streaming](./live-streaming.md), ang [Bibliya](./bible.md), [Verse of the Day](./verse-of-the-day.md), at ang [Blog](./blog.md) ay available sa publiko. Ang Mga Aralin at Teacher View ay nangangailangan na ikaw ay [naka-log in](../getting-started/logging-in.md).
+Ang [Mga Sermon](./sermons.md), [Live Streaming](./live-streaming.md), ang [Bibliya](./bible.md), [Verse of the Day](./verse-of-the-day.md), ang [Blog](./blog.md), at ang [News](./news.md) ay available sa publiko. Ang Mga Aralin at Teacher View ay nangangailangan na ikaw ay [naka-log in](../getting-started/logging-in.md).
 :::
 
 ## Mga Susunod na Hakbang {#next-steps}
@@ -57,5 +61,6 @@ Ang [Mga Sermon](./sermons.md), [Live Streaming](./live-streaming.md), ang [Bibl
 - [Bibliya](./bible.md) -- Magbasa ng Kasulatan sa built-in na reader
 - [Verse of the Day](./verse-of-the-day.md) -- Tingnan ang talata ng araw
 - [Blog](./blog.md) -- Magbasa at sundan ang mga post sa blog ng iyong simbahan
+- [News](./news.md) -- Ang parehong post sa loob ng member portal
 - [Teacher View](./teacher-view.md) -- Gamitin ang pinalawak na interface ng guro para sa content ng aralin
 - [FreePlay](/docs/freeplay/) -- Magpatugtog ng mga aralin sa mga TV sa silid-aralan (pumapalit sa deprecated na Lessons tab sa app)

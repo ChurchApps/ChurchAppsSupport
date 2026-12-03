@@ -23,8 +23,12 @@ La página **Calendario** de FreePlay Admin controla qué reproduce cada grupo d
 
 1. Ve a **Calendario**.
 2. Elige un grupo de pantallas en las pestañas de la parte superior. Cada pestaña muestra cuántos horarios tiene el grupo.
-3. La vista semanal va de lunes a domingo, de 6 AM a 10 PM. Una línea roja marca la hora actual.
+3. La vista semanal va de lunes a domingo, de 6 AM a 10 PM, en filas de media hora. Una línea roja marca la hora actual, y la columna de hoy aparece resaltada.
 4. Usa las flechas para ir a la semana anterior o siguiente, o haz clic en **Hoy** para volver a esta semana.
+
+:::info
+La cuadrícula solo dibuja las horas entre las 6 AM y las 10 PM. Un horario que transcurre totalmente fuera de esas horas sigue reproduciéndose en las pantallas, pero no lo verás en la cuadrícula. Ábrelo desde las horas del formulario **Agregar horario**, o mantén los horarios dentro de las horas visibles.
+:::
 
 El subtítulo de la página muestra la zona horaria usada para el calendario. Los horarios siguen la zona horaria de tu iglesia, que configuras en B1 Admin en [Información de la iglesia](../../b1-admin/settings/church-settings.md#time-zone). Si tu iglesia no tiene una zona horaria configurada, FreePlay usa la zona horaria de tu campus. El calendario y tus TV usan la misma zona horaria, así que un bloque colocado a las 9:00 AM en el calendario se reproduce a las 9:00 AM en la pantalla, aunque tu computadora esté configurada en otra zona horaria.
 
@@ -49,9 +53,11 @@ El bucle predeterminado se reproduce en las pantallas del grupo siempre que no h
 
 Hay tres formas de comenzar un nuevo horario:
 
-- Haz clic en un espacio vacío del calendario. El formulario se abre con ese día y media hora ya completados.
-- Haz clic en **Agregar horario** en el encabezado.
+- Haz clic en un espacio vacío del calendario. El formulario se abre con ese día y media hora como **Inicio**, y un **Fin** una hora más tarde.
+- Haz clic en **Agregar horario** en el encabezado. El formulario se abre para hoy, de 9:00 AM a 10:00 AM.
 - Elige **Agregar horario** desde la paleta de comandos (**Ctrl+K** o **⌘K**).
+
+El formulario comienza con la primera lista de reproducción seleccionada, el día de la semana del día en que hiciste clic activado en **Se repite**, y **Repetir hasta la hora de fin** activado.
 
 Luego completa el formulario:
 
@@ -60,7 +66,7 @@ Luego completa el formulario:
    - **Planes de servicio** - Un tipo de plan de B1 Admin, marcado **(plan actual)**. La pantalla reproduce el plan actual de ese tipo cada semana, incluidas las lecciones de GO! Curriculum (también las personalizadas), que usan el inicio de sesión de Go vinculado al ministerio del tipo de plan
    - **Carpeta de proveedor…** - Abre **Elige una carpeta de proveedor**. Explora hasta una carpeta y haz clic en **Usar esta carpeta**. Para elegir otra carpeta más adelante, haz clic en **Cambiar**
 2. **Se repite** - Selecciona los días de la semana en que se reproduce este horario. Para una fecha única, activa **Una vez** y elige la **Fecha**.
-3. **Inicio** y **Fin** - Las horas en que el horario comienza y termina.
+3. **Inicio** y **Fin** - Las horas en que el horario comienza y termina, en intervalos de 5 minutos. Si la hora de fin es anterior a la de inicio, el horario continúa después de medianoche hasta el día siguiente.
 4. **Si termina antes** - Qué hacer cuando el contenido se acaba antes de la hora de fin:
    - **Repetir hasta la hora de fin** - Vuelve a empezar desde el principio. Ideal para bucles de señalización, anuncios y cuentas regresivas
    - **Ritmo del maestro** - Las diapositivas esperan el control remoto del maestro. La lección permanece en pantalla después de la hora de fin hasta la última diapositiva
@@ -68,14 +74,16 @@ Luego completa el formulario:
 5. En los horarios que se repiten, establece **Comienza** en la primera fecha. En **Termina**, elige **Nunca**, o elige **En fecha** e ingresa una **Fecha de fin**.
 6. Haz clic en **Guardar**.
 
+Si falta algo, el formulario te dice qué corregir, por ejemplo **Elige al menos un día, o cambia a Una vez.** o **La hora de fin debe ser posterior a la hora de inicio.**
+
 :::info
 **Ritmo del maestro** reemplazó la opción anterior de "mantener la última diapositiva". Los horarios guardados con esa opción ahora se reproducen como ritmo del maestro.
 :::
 
 ## Editar o eliminar un horario {#editing-or-deleting-a-schedule}
 
-1. Haz clic en el bloque del horario en el calendario.
-2. Cambia cualquier campo y haz clic en **Guardar**, o haz clic en **Eliminar** para quitar el horario.
+1. Haz clic en el bloque del horario en el calendario. Se abre el formulario **Editar horario**.
+2. Cambia cualquier campo y haz clic en **Guardar**, o haz clic en **Eliminar** para quitar el horario. Al eliminar un horario semanal se quitan todas sus semanas.
 
 ## Horarios superpuestos {#overlapping-schedules}
 
@@ -83,7 +91,7 @@ Si dos horarios se superponen, el formulario muestra una advertencia: **Se super
 
 ## Cómo las pantallas recogen los cambios {#how-screens-pick-up-changes}
 
-Las pantallas emparejadas descargan todo lo programado para los próximos 7 días, y revisan los cambios por su cuenta. No necesitas tocar el TV después de editar el calendario. Para ver cuándo una pantalla tiene todo lo que necesita, revisa **Listo hasta** en la [página de Pantallas](./managing-screens.md).
+Las pantallas emparejadas descargan todo lo programado para los próximos 7 días, y revisan los cambios por su cuenta cada 10 minutos aproximadamente mientras se reproducen, y cada vez que FreePlay se inicia. No necesitas tocar el TV después de editar el calendario. Para ver cuándo una pantalla tiene todo lo que necesita, revisa **Listo hasta** en la [página de Pantallas](./managing-screens.md).
 
 ## Artículos relacionados {#related-articles}
 

@@ -32,3 +32,4 @@ Se você já tem uma conta ChurchApps do B1.church, pode fazer login no Lessons.
 - [Criando uma Conta](./creating-account.md) -- Instruções de registro passo a passo
 - [Visão Geral do Portal](./portal-overview.md) -- Aprenda a navegar pelo painel da igreja
 - [Configurando Salas de Aula](../classrooms/setting-up-classrooms.md) -- Crie sua primeira sala de aula após se orientar
+- [Navegando pelo conteúdo](../browsing/index.md) -- Explore a biblioteca antes de entrar

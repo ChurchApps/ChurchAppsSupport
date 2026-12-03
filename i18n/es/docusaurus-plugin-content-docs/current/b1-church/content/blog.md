@@ -33,11 +33,11 @@ Para reducir la lista a un solo tema:
 - **Categoría** -- haz clic en una categoría sobre la lista de publicaciones, en la etiqueta de categoría de una publicación en la lista, o en la categoría sobre el título de una publicación. Haz clic de nuevo en la categoría resaltada para mostrar todas las publicaciones.
 - **Etiqueta** -- haz clic en una etiqueta al final de una publicación.
 
-La lista filtrada lleva como encabezado el nombre de la categoría o etiqueta. Haz clic en **Todas las publicaciones** debajo del encabezado para quitar el filtro.
+La lista filtrada lleva como encabezado el nombre de la categoría o etiqueta (con una pequeña etiqueta **Categoría** o **Etiqueta** encima). Haz clic en **Todas las publicaciones** debajo del encabezado para quitar el filtro. Una publicación sin categoría muestra **Blog** encima de su título en su lugar, lo que te devuelve a la lista completa.
 
 ## Publicaciones relacionadas {#related-posts}
 
-Al final de una publicación que tiene categoría, la sección **Más en** *categoría* sugiere hasta tres otras publicaciones de la misma categoría.
+Al final de una publicación que tiene categoría, la sección **Más en** *categoría* sugiere hasta tres otras publicaciones de la misma categoría, de la más reciente a la más antigua. Tu iglesia también puede añadir su propio pie debajo de cada publicación, como un formulario de suscripción al boletín. En el portal de miembros, las mismas publicaciones aparecen como [Noticias](./news.md).
 
 ## Suscribirse por RSS {#subscribing-via-rss}
 

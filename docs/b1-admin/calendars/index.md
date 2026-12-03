@@ -27,7 +27,7 @@ The Calendars section, and each page in it, needs the **Edit Content** permissio
 - **Create curated calendars** -- Pull events from multiple groups into a single calendar view for a comprehensive look at everything happening at your church. See [Curated Calendar](./curated-calendar.md) for details.
 - **Manage rooms and resources** -- Track bookable spaces and equipment and handle approval requests. See [Rooms & Resources](./rooms-resources.md) for details.
 - **View availability** -- See all room and resource bookings on a single calendar and book spaces for upcoming events. See [Availability Calendar](./availability.md) for details.
-- **Approve requests** -- Approve or reject room, resource, and event requests, with an optional reason. See [Calendar Approvals](./approvals.md).
+- **Approve requests** -- Approve or reject room, resource, and event requests, with an optional reason, and message the member about an event request before you decide. See [Calendar Approvals](./approvals.md).
 - **Remind people** -- Send push, email, and text reminders before an event to its group or its registrants. See [Event Reminders](./event-reminders.md).
 - **Take registrations** -- Turn on event registration, then work the roster: add attendees, export, cancel, restore, and promote. See [Enabling Event Registration](./creating-calendars.md#enabling-event-registration) and [Managing Registrations](./managing-registrations.md).
 - **Charge for events** -- Priced attendee types, add-ons, discount codes, deposits, pay later, and recording payments and refunds. See [Paid Registrations](./paid-registrations.md).

@@ -1,6 +1,6 @@
 ---
 title: "Mga Download at Materyal"
-description: "Hanapin at i-download ang printable na activity sheets, leader guides, at PDF na nakakabit sa aralin, studies, o programs ng Lessons.church para sa klase mo."
+description: "Hanapin at i-download ang mga zip bundle ng printable na activity sheets, leader guide, at video file na nakalista sa Downloads sidebar ng aralin sa Lessons.church."
 ---
 
 # Mga Download at Materyal
@@ -26,24 +26,17 @@ Depende sa aralin at provider, maaari kang makahanap ng mga mapagkukunan tulad n
 - **Mga coloring page** -- Mga napi-print na pahina para sa mas batang grupo ng edad.
 - **Mga gabay para sa lider** -- Detalyadong mga instruksiyon at background na impormasyon para sa mga guro.
 - **Mga supplementary PDF** -- Karagdagang pagbasa, take-home sheet, o mga handout para sa mga magulang.
+- **Mga video file** -- Ang mga video ng aralin bilang MP4 download para sa offline na pag-playback.
 
 Hindi lahat ng aralin ay may kasamang lahat ng ito. Ang mga available na materyal ay depende sa kung ano ang ibinigay ng provider ng nilalaman.
 
 ## Saan Makikita ang mga Download
 
-Ang mga mapagkukunan ay available sa tatlong antas:
+1. Buksan ang aralin at piliin ang **Venue** para sa iyong silid.
+2. Sa sidebar, hanapin ang heading na **Downloads**. Ang bawat entry ay isang bundle (isang zip file gaya ng "Lesson 1 Media" o "Printables") o isang video, may download icon.
+3. I-click ang isang entry para i-download ito. I-unzip ang mga bundle para makuha ang mga indibidwal na file.
 
-- **Antas ng programa** -- Mga pangkalahatang mapagkukunan na naaangkop sa buong serye ng kurikulum.
-- **Antas ng pag-aaral** -- Mga materyal na nakatali sa isang partikular na pag-aaral sa loob ng isang programa.
-- **Antas ng aralin** -- Mga mapagkukunan para sa isang indibidwal na aralin.
-
-Upang mag-download ng mga materyal:
-
-1. Mag-navigate sa pahina ng aralin, pag-aaral, o programa.
-2. Hanapin ang seksyon ng **Downloads** o **Resources** sa pahina.
-3. Mag-click sa pangalan ng file upang i-download ito sa iyong device.
-
-Ang mga file ay karaniwang nasa PDF format at handa nang i-print.
+Sakop ng listahan ang mga file na aktuwal na ginagamit ng araling iyon. Ang ilang bundle ay nakakabit ng provider sa buong study o programa, at lumalabas ang mga ito sa bawat araling gumagamit nito, kaya hindi ka makakakita ng hiwalay na downloads area sa mga pahina ng programa o study.
 
 ## Paghahanda para sa Klase
 
@@ -55,7 +48,7 @@ Ang magandang gawain ay suriin ang mga nada-download na materyal ilang araw bago
 4. Maglaan ng anumang take-home na materyal na ipamimigay sa dulo ng klase.
 
 :::info
-Ang ilang provider ay nagsasama ng lahat ng kanilang mga materyal sa antas ng pag-aaral sa halip na i-attach ang mga ito sa mga indibidwal na aralin. Kung hindi ka nakakakita ng mga download sa isang partikular na pahina ng aralin, suriin ang parent na pag-aaral o pahina ng programa.
+Binibilang ang mga download para makita ng mga provider kung paano ginagamit ang kanilang curriculum. Hindi mo kailangang naka-log in para mag-download, pero kung naka-log in ka, nakalista ang iyong simbahan sa estadistika ng provider.
 :::
 
 :::tip
@@ -64,6 +57,6 @@ Gumawa ng lingguhang checklist para sa iyong mga boluntaryo na kasama ang pag-do
 
 ## Mga Kaugnay na Artikulo
 
-- [Mga Gabay para sa Boluntaryo](./volunteer-guides.md) -- Ibahagi ang mga instruksiyon na partikular sa tungkulin sa iyong team
-- [Presenter Mode](./presenter-mode.md) -- Ipakita ang aralin sa isang screen habang nasa klase
+- [Mga Gabay para sa Boluntaryo](./volunteer-guides.md) -- I-print ang script ng aralin para sa iyong team
+- [Presenter Mode](./presenter-mode.md) -- Ipakita ang media ng aralin sa isang screen habang nasa klase
 - [Pagtingin ng mga Aralin](../browsing/viewing-lessons.md) -- Mag-navigate sa mga aralin at galugarin ang nilalaman ng mga ito

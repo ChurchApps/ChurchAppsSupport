@@ -58,6 +58,8 @@ Siga la guía [Administración de sermones](../sermons/managing-sermons.md) para
 2. Seleccione una **Playlist** y el **Video Provider** (YouTube, Vimeo, Facebook o Custom Embed Url), luego pegue el enlace o el ID del video
 3. En el caso de YouTube y Vimeo, haga clic en **Fetch** para completar el título, la descripción, la miniatura, la duración y la fecha de publicación a partir del video, y luego haga clic en **Save**
 
+Si una importación trae videos que no desea, márquelos en la lista de sermones y haga clic en **Delete Selected** para eliminarlos juntos. Consulte [Eliminar varios sermones a la vez](../sermons/managing-sermons.md#deleting-several-sermons-at-once).
+
 ## Paso 4: Configure la transmisión en vivo {#step-4-set-up-live-streaming}
 
 Conecte su canal de YouTube para que su sitio de B1 detecte automáticamente su transmisión en vivo.
@@ -81,6 +83,10 @@ Siga la guía [Editor de páginas](../website/page-editor.md) para:
 1. Agregue un elemento **Sermons** a una página de su sitio web de B1 para que los visitantes puedan explorar su biblioteca
 2. Agregue un elemento **Stream** para la experiencia de visualización en vivo
 
+:::tip
+Agregue un enlace «Latest Sermon» a la navegación de su sitio que apunte a `/sermons/latest`. Siempre abre su sermón más reciente, así que nunca tendrá que actualizarlo. Consulte [Enlazar al sermón más reciente](../sermons/managing-sermons.md#linking-to-the-latest-sermon).
+:::
+
 ## Paso 6: Acceso desde dispositivos móviles {#step-6-mobile-access}
 
 Los miembros pueden acceder a los sermones y a los servicios en vivo desde cualquier dispositivo.
@@ -102,5 +108,7 @@ Su biblioteca de sermones está en línea y su transmisión en vivo está config
 - [Importación masiva](../sermons/bulk-import.md): importe desde YouTube o Vimeo
 - [Administración de sermones](../sermons/managing-sermons.md): agregue y edite sermones individuales
 - [Transmisión en vivo](../sermons/live-streaming.md): configure los servicios en vivo
+- [Configuración de la transmisión](../sermons/stream-settings.md): chat, pestañas de contenido y la página de transmisión
+- [Feed de podcast](../sermons/podcast-feed.md): el feed RSS automático para aplicaciones de podcast
 - [Sermones (miembros)](../../b1-church/content/sermons.md): experiencia de los miembros para ver sermones
 - [Transmisión en vivo (miembros)](../../b1-church/content/live-streaming.md): experiencia de los miembros con la transmisión en vivo

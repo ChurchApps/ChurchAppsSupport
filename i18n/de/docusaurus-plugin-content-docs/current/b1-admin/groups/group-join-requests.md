@@ -41,12 +41,14 @@ Verwendet eine Gruppe die Regel **Anfrage**, laufen alle Beitrittsversuche über
 2. Klicken Sie auf den Namen der Gruppe.
 3. Der Bereich **Mitglieder** zeigt, wie viele Anfragen ausstehen (zum Beispiel „1 ausstehend“). Klicken Sie auf **Alle Mitglieder** – ausstehende Anfragen für diese Gruppe erscheinen oben in der Mitgliederliste unter **Ausstehende Anfragen**.
 
+Leitende können Anfragen auch auf B1.church genehmigen oder ablehnen, ohne B1 Admin zu öffnen: Oben im Bereich **Mitglieder** auf der Seite der Gruppe erscheint eine Liste **Beitrittsanfragen**. Siehe [Als Leitende Anfragen genehmigen](../../b1-church/groups/join-requests.md#approving-requests-as-a-leader).
+
 ### Für Administratoren {#for-administrators}
 
 Administratoren mit Berechtigungen zur Gruppenverwaltung können ausstehende Anfragen über alle Gruppen hinweg ansehen:
 
 1. Wählen Sie im Sprungmenü **Personen > Gruppen**.
-2. Klicken Sie im Seitenkopf auf die Schaltfläche **ausstehende Anfragen** (zum Beispiel „3 ausstehende Anfragen“). Sie erscheint nur, wenn Anfragen warten.
+2. Klicken Sie im Seitenkopf auf die Schaltfläche **ausstehende Anfragen** (zum Beispiel „3 ausstehende Anfragen“). Sie erscheint nur für Personen mit der Berechtigung **Gruppenmitglieder bearbeiten** und nur, wenn Anfragen warten. Sie können auch direkt zu **/groups/pending** gehen.
 3. Die Seite **Ausstehende Beitrittsanfragen** listet jede offene Anfrage der ganzen Kirche auf, mit der Gruppe, der die Person beitreten möchte, neben ihrem Namen. Klicken Sie oben auf der Seite auf **Gruppen**, um zurückzukehren. Wenn nichts wartet, zeigt die Seite **Keine ausstehenden Anfragen.**
 
 ## Eine Beitrittsanfrage prüfen {#reviewing-a-join-request}

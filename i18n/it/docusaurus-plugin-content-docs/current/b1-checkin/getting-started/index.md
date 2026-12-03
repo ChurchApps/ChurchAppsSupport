@@ -1,50 +1,59 @@
 ---
 title: "Iniziare con B1 Checkin"
 sidebar_label: "Per Iniziare"
-description: "Configura l'app chiosco B1 Checkin su un tablet Android: installala, accedi, scegli la tua chiesa e, se vuoi, collega una stampante per etichette."
+description: "Configura l'app chiosco B1 Checkin su un tablet iPad o Android: installala, accedi, scegli la tua chiesa, collega una stampante per etichette e proteggi le impostazioni di amministrazione."
 ---
 
 # Per Iniziare con B1 Church Checkin
 
 <div class="article-intro">
 
-Configurare B1 Church Checkin richiede solo pochi minuti. Questa sezione ti guida nell'installazione dell'app su un tablet Android, nell'accesso con il tuo account ChurchApps e nella configurazione opzionale di una stampante di etichette di rete.
+Configurare B1 Church Checkin richiede solo pochi minuti. Questa sezione ti guida nell'installazione dell'app su un tablet iPad o Android, nell'accesso con il tuo account ChurchApps, nella configurazione opzionale di una stampante di etichette di rete e nella protezione delle impostazioni di amministrazione del kiosk con un PIN.
 
 </div>
 
 ## Cosa Ti Serve
 
-- **Un tablet Android** -- Un tablet da 10 pollici funziona al meglio per l'esperienza kiosk.
-- **Un account ChurchApps** -- L'email e la password che usi per B1 Admin o altri prodotti ChurchApps.
-- **Una stampante di etichette di rete** (opzionale) -- Per stampare etichette con il nome e ricevute di ritiro per i genitori. L'app può scansionare la tua rete locale per trovare stampanti compatibili.
+- **Un tablet iPad o Android** -- Un tablet da 10 pollici funziona al meglio per l'esperienza kiosk. L'app si usa in orientamento verticale.
+- **Un account ChurchApps con accesso al check-in** -- L'email e la password che usi per B1 Admin o altri prodotti ChurchApps, con l'autorizzazione **Checkin** nella tua chiesa (vedi [Account per il kiosk di check-in](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)).
+- **Wi-Fi** -- Il kiosk ha bisogno di una connessione internet per ogni check-in; vedi [Risoluzione dei problemi e funzionamento offline](./troubleshooting.md).
+- **Una stampante di etichette di rete** (opzionale) -- Una stampante di etichette Brother QL o Zebra sulla stessa rete Wi-Fi, per stampare etichette con il nome e tagliandi di ritiro per i genitori. L'app può scansionare la tua rete locale per trovarla.
 
 ## Installazione
 
-1. Apri il **Google Play Store** sul tuo tablet Android.
-2. Cerca **B1 Church Checkin**.
-3. Tocca **Install** e attendi il completamento del download.
-4. Apri l'app. Vedrai una schermata di avvio durante l'inizializzazione.
+1. Apri lo store delle app sul tuo tablet: l'[Apple App Store](https://apps.apple.com/us/app/b1-church-check-in/id6775081998) su iPad, il [Google Play Store](https://play.google.com/store/apps/details?id=church.b1.checkin) su Android oppure l'[Amazon App Store](https://www.amazon.com/Live-Church-Solutions-B1-Check-In/dp/B0FW5HKRB5/) su un tablet Fire.
+2. Cerca **B1 Church Check-In**.
+3. Tocca **Installa** (oppure **Ottieni**) e attendi il completamento del download.
+4. Apri l'app. Vedrai una schermata di avvio mentre si inizializza e controlla la presenza di aggiornamenti.
 
 ## Configurazione Iniziale
 
-Quando avvii l'app per la prima volta, passerai attraverso tre passaggi:
+Quando avvii l'app per la prima volta, passerai da questi passaggi:
 
-1. **[Accedi](./logging-in.md)** -- Inserisci la tua email e password per autenticarti.
-2. **[Seleziona la tua chiesa](./logging-in.md)** -- Se il tuo account è collegato a più chiese, scegli quale deve servire questo kiosk.
-3. **[Configura una stampante](./printer-setup.md)** -- Configura una stampante di rete per la stampa delle etichette, oppure salta questo passaggio se non hai bisogno di etichette.
+1. **[Accedi](./logging-in.md)** -- Inserisci la tua email e password (e un codice di verifica in due passaggi, se l'account ne usa uno).
+2. **[Seleziona la tua chiesa](./logging-in.md#selecting-your-church)** -- Scegli quale chiesa deve servire questo kiosk.
+3. **[Configura una stampante](./printer-setup.md)** -- Apri le Impostazioni di amministrazione nascoste, scegli una stampante di rete ed esegui una stampa di prova. Salta questo passaggio se non ti servono etichette.
+4. **[Imposta un PIN del kiosk](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- Blocca le Impostazioni di amministrazione così le famiglie non possono cambiare la configurazione del kiosk.
+5. **Scegli il tipo di postazione** -- Lascia il kiosk in modalità self-service, oppure attiva la [modalità postazione presidiata](./admin-settings.md#self-service-and-manned-stations) per una postazione gestita da volontari, con gli strumenti per il check-out.
 
-Dopo il primo accesso, l'app salva le tue credenziali e la selezione della chiesa. Nei lanci successivi, passerà direttamente alla schermata dei servizi automaticamente.
+Dopo il primo accesso, l'app salva il tuo accesso e la selezione della chiesa. Nei lanci successivi passerà direttamente alla schermata dei servizi.
 
 :::info
-L'app controlla gli aggiornamenti over-the-air ogni volta che si avvia. Se è disponibile un aggiornamento, viene scaricato e applicato automaticamente prima di raggiungere la schermata di accesso.
+L'app controlla gli aggiornamenti over-the-air ogni volta che si avvia. Se è disponibile un aggiornamento, viene scaricato e applicato automaticamente prima di raggiungere la schermata di accesso o quella dei servizi.
 :::
 
 :::tip
 Assicurati che l'amministratore della tua chiesa abbia configurato i servizi, gli orari dei servizi e i gruppi in B1 Admin prima di configurare il kiosk. Consulta la [guida alla configurazione delle presenze](../../b1-admin/attendance/setup.md) per i dettagli.
 :::
 
+## In Questa Sezione
+
+- [Accesso](./logging-in.md) -- Accesso, codici di verifica, selezione della chiesa, accesso automatico e informativa sulla privacy.
+- [Configurazione della stampante](./printer-setup.md) -- Come trovare, selezionare e testare la stampante di etichette, e leggere il registro diagnostico della stampante.
+- [Impostazioni di amministrazione e PIN del kiosk](./admin-settings.md) -- Il menu amministrativo nascosto, il PIN del kiosk, postazioni self-service e presidiate, e la disconnessione.
+- [Schermo del kiosk, schermata di inattività e lingua](./kiosk-display.md) -- Il branding, lo screensaver e le impostazioni della lingua rispettate dal kiosk.
+- [Risoluzione dei problemi e funzionamento offline](./troubleshooting.md) -- Il significato di ogni messaggio e cosa fa il kiosk senza connessione.
+
 ## Passaggi Successivi
 
-- [Accesso](./logging-in.md) -- Istruzioni dettagliate per l'accesso e la selezione della chiesa.
-- [Configurazione Stampante](./printer-setup.md) -- Come scoprire, selezionare e testare la tua stampante di etichette.
-- [Flusso di Check-In](../check-in/index.md) -- Scopri il flusso completo del check-in una volta configurato il kiosk.
+Una volta configurato il kiosk, scopri il flusso completo nel [Flusso di Check-In](../check-in/index.md).

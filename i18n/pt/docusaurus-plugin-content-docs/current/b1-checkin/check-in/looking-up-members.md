@@ -1,13 +1,13 @@
 ---
 title: "Buscando membros"
-description: "Encontre a sua família no quiosque do B1 Checkin pesquisando os dígitos do telefone ou o nome, e cadastre-se como visitante se for a sua primeira vez."
+description: "Encontre a sua família no quiosque do B1 Checkin digitando os dígitos do telefone ou o sobrenome, veja os resultados enquanto digita, escaneie um código de check-in pelo celular e cadastre-se como visitante se for a sua primeira vez."
 ---
 
 # Buscando membros
 
 <div class="article-intro">
 
-Depois de selecionar um culto, você chega à tela de busca de membros. É aqui que você procura a sua família para fazer o check-in. O aplicativo permite pesquisar por número de telefone ou por nome.
+Depois de selecionar um culto, você chega à tela de busca de membros -- a tela em que o quiosque fica entre as famílias. Ela cumprimenta você com **Bem-vindo! Vamos fazer o seu check-in.** e um teclado numérico na tela. Pesquise pelo número de telefone ou pelo sobrenome, toque no seu nome, e o quiosque carrega a sua família.
 
 </div>
 
@@ -19,48 +19,58 @@ Depois de selecionar um culto, você chega à tela de busca de membros. É aqui 
 
 </div>
 
-## Modos de busca {#search-modes}
-
-A tela de busca oferece dois modos. Você pode alternar entre eles tocando no seletor no topo da tela:
-
-- **Telefone** -- Pesquisa por número de telefone. Este é o modo padrão.
-- **Nome** -- Pesquisa por nome.
-
 ## Pesquisando por número de telefone {#searching-by-phone-number}
 
-1. Certifique-se de que **Telefone** é o modo de busca ativo (ele fica destacado no topo).
-2. Toque no campo de busca e digite pelo menos **4 dígitos** do seu telefone usando o teclado na tela.
-3. Toque no botão **Pesquisar** ou pressione a tecla de pesquisa do teclado.
+A tela de busca abre no modo telefone, com um grande teclado numérico na tela.
 
-O aplicativo procura membros cujo número de telefone corresponda aos dígitos que você digitou. Se você digitar mais de 4 dígitos, ele usa o número completo. Se digitar exatamente 4, a busca compara com os últimos 4 dígitos dos telefones cadastrados.
+1. Digite pelo menos os **últimos 4 dígitos** de um número de telefone cadastrado de qualquer pessoa da sua família. Os dígitos aparecem acima do teclado, formatados como número de telefone conforme você digita; o quiosque aceita até 10 dígitos. A dica **O seu número completo também funciona** lembra que digitar mais é aceitável.
+2. Pessoas correspondentes começam a aparecer acima do teclado um instante depois que você para de digitar (veja [Resultados enquanto você digita](#results-as-you-type)). Toque no seu nome para continuar, ou toque em **Pesquisar** para ver a tela completa de resultados.
+
+Se você digitar exatamente 4 dígitos, o quiosque os compara com os **últimos 4 dígitos** dos números de telefone cadastrados. Se digitar mais de 4, ele compara com o número completo que você informou. Use a tecla de apagar para corrigir um dígito, ou a tecla de limpar para recomeçar.
 
 ## Pesquisando por nome {#searching-by-name}
 
-1. Toque no seletor **Nome** no topo da tela para mudar para o modo de busca por nome.
-2. Digite pelo menos **2 caracteres** do nome da pessoa no campo de busca.
-3. Toque no botão **Pesquisar**.
+1. Toque em **Pesquisar por nome** (a tecla do teclado no canto inferior esquerdo do teclado numérico).
+2. Na caixa **Digite o sobrenome**, digite pelo menos **2 letras** do sobrenome. A tela lembra: **Digite pelo menos duas letras do sobrenome.**
+3. Pessoas correspondentes aparecem abaixo da caixa enquanto você digita. Toque no seu nome, ou toque em **Pesquisar** (ou na tecla de pesquisa do teclado) para ver a tela completa de resultados.
 
-O aplicativo procura membros cujo nome corresponda ao que você digitou.
+Para voltar ao teclado numérico, toque em **Usar número de telefone**.
+
+## Resultados enquanto você digita {#results-as-you-type}
+
+Você não precisa tocar em **Pesquisar**. Assim que tiver digitado pelo menos 4 dígitos ou 2 letras, as pessoas correspondentes aparecem sob o teclado ou a caixa de nome um instante depois que você para de digitar, e a lista é atualizada conforme você continua digitando. Toque em uma pessoa da lista para continuar. Se ainda não houver correspondência, a lista diz **Nenhuma correspondência encontrada**; continue digitando ou confira o número.
+
+Tocar em **Pesquisar** mostra, em vez disso, a tela completa de resultados, com o número de resultados (por exemplo, **3 resultados**) e um botão **Voltar ao teclado**. Cada resultado mostra o **nome** da pessoa e a **foto** (se houver uma cadastrada).
 
 ## Selecionando uma pessoa {#selecting-a-person}
 
-Os resultados da busca aparecem como cards abaixo do campo de pesquisa. Cada card mostra o **nome** e a **foto** da pessoa (se houver uma cadastrada).
+Toque na linha de uma pessoa. O quiosque carrega todos os membros da família dessa pessoa e abre a [tela de revisão do domicílio](./household-review.md). A linha mostra um indicador de carregamento enquanto isso acontece.
 
-Toque no card de uma pessoa para selecioná-la. O aplicativo carrega todos os membros da família dessa pessoa e leva você à [tela de revisão da família](./household-review.md).
+Se nenhum resultado for encontrado, a tela mostra **Nenhuma correspondência encontrada**, com uma dica para tentar outro número de telefone ou sobrenome. Toque em **Tentar novamente** para limpar a busca, ou em **Pesquisar por nome** / **Usar número de telefone** para trocar de modo. Se a busca em si falhar -- geralmente porque o tablet perdeu a conexão --, o quiosque mostra **Não foi possível concluir a busca. Tente novamente.**
 
 :::tip
 Pesquisar pelos últimos 4 dígitos do telefone é a forma mais rápida de encontrar a sua família. Incentive os membros a usar esse método para um check-in mais rápido.
 :::
 
 :::warning
-Se nenhum resultado for encontrado, o aplicativo exibe uma mensagem informando isso. Confira os dígitos ou o nome que você digitou, ou tente o outro modo de busca. Se for a sua primeira visita, peça ajuda a um voluntário para ser [adicionado ao sistema](../../b1-admin/people/adding-people.md).
+O celular de cada adulto precisa estar no cadastro da pessoa para que a busca por telefone a encontre. Se uma família não for encontrada pelo telefone, pesquise pelo sobrenome, ou peça ajuda a um voluntário para [cadastrar o número de telefone](../../b1-admin/people/adding-people.md). Visitantes de primeira vez podem usar [Cadastrar-se como visitante](#registering-as-a-guest), quando estiver habilitado.
 :::
+
+## Outros botões na tela de busca {#other-buttons-on-the-lookup-screen}
+
+Abaixo do teclado, você pode ver até três outras ações, dependendo de como a igreja e este tablet estão configurados:
+
+- **Escanear código** -- para famílias que já [fizeram check-in pelo celular](./scanning-codes.md) e precisam que as etiquetas sejam impressas.
+- **Cadastrar-se como visitante** -- aparece quando a igreja ativou o cadastro de visitantes por QR code (veja abaixo).
+- **Fazer check-out** -- aparece somente em [estações com voluntário](../getting-started/admin-settings.md#self-service-and-manned-stations); abre o [fluxo de check-out](./checking-out.md).
+
+Se o quiosque ficar parado nesta tela por tempo suficiente, a apresentação de [tela de espera](../getting-started/kiosk-display.md#idle-screen) da igreja começa (quando houver uma configurada). Toque em qualquer lugar para voltar ao teclado numérico.
 
 ## Cadastrando-se como visitante {#registering-as-a-guest}
 
-Se a sua igreja tiver o cadastro de visitantes por QR code ativado, um link **Cadastrar-se como visitante** aparece abaixo da busca na tela de pesquisa. Visitantes de primeira vez podem usá-lo para adicionar a sua família ao sistema da igreja antes de fazer o check-in.
+Se a sua igreja tiver o cadastro de visitantes por QR code ativado, um link **Cadastrar-se como visitante** aparece abaixo do teclado numérico. Visitantes de primeira vez podem usá-lo para adicionar a sua família ao sistema da igreja antes de fazer o check-in.
 
-1. Toque em **Cadastrar-se como visitante**. Abre-se uma janela com um QR code e a mensagem "Escaneie para se cadastrar como visitante."
+1. Toque em **Cadastrar-se como visitante**. Abre-se uma janela com um QR code e a mensagem **Escaneie para se cadastrar como visitante**.
 2. Escolha como preencher o [formulário de cadastro de visitantes](../../b1-church/checkin/guest-registration.md):
    - **No seu celular** -- Escaneie o QR code, preencha o formulário no seu celular e toque em **OK** para fechar a janela.
    - **No quiosque** -- Toque em **Cadastrar aqui** para abrir o mesmo formulário diretamente no tablet. Preencha-o e toque em **Cadastrar**, depois toque em **Concluído** (ou na seta de voltar) para retornar à tela de busca.
@@ -70,16 +80,19 @@ Se a sua igreja tiver o cadastro de visitantes por QR code ativado, um link **Ca
 O formulário aberto com **Cadastrar aqui** permanece na página de cadastro de visitantes -- os visitantes não conseguem navegar para outras partes do site da igreja a partir do quiosque. Se ninguém tocar ou digitar no formulário por 2 minutos, o quiosque o fecha e retorna à tela de busca. Sempre que o formulário é fechado, tudo o que foi digitado nele é apagado, para que a próxima família comece com um formulário em branco.
 :::
 
+A equipe da igreja ativa isso e escolhe os campos do formulário no B1 Admin; veja [Cadastro de visitantes por QR code](../../b1-admin/attendance/check-in.md#guest-registration-via-qr-code).
+
 ## Imprimindo etiquetas para um check-in pelo celular {#printing-labels-for-a-phone-check-in}
 
-As famílias que já fizeram o check-in pelo celular, por meio do [autoatendimento de check-in do B1 Church](../../b1-church/checkin/self-checkin.md), podem imprimir as suas etiquetas de identificação no quiosque sem precisar se buscar.
-
-1. Na tela de busca, toque no botão **Escanear código** (o ícone de QR code).
-2. Aproxime o QR code do seu celular da câmera. Se o aplicativo pedir acesso à câmera, toque em **Permitir câmera**. A câmera frontal é usada por padrão; toque no botão de inverter para trocar.
-3. O quiosque localiza o check-in e imprime as etiquetas, depois retorna à tela de busca.
-
-Escanear apenas imprime as etiquetas -- a presença já foi registrada quando a família fez o check-in pelo celular. Se o código não corresponder a um check-in ativo, o quiosque exibe uma mensagem e retorna à tela de busca.
+As famílias que já fizeram o check-in pelo celular, por meio do [autoatendimento de check-in do B1 Church](../../b1-church/checkin/self-checkin.md), podem imprimir as suas etiquetas de identificação no quiosque sem precisar se buscar: toque em **Escanear código** e aproxime o QR code do celular da câmera. Uma estação também pode ser configurada para abrir direto no escâner. Os dois casos são tratados em [Escaneando um código de check-in pelo celular](./scanning-codes.md).
 
 ## Próximo passo {#next-step}
 
 Depois de selecionar uma pessoa, você vai [revisar a sua família](./household-review.md) e gerenciar as atribuições de grupo.
+
+## Artigos relacionados {#related-articles}
+
+- [Escaneando um código de check-in pelo celular](./scanning-codes.md)
+- [Revisando a sua família](./household-review.md)
+- [Check-out e segurança das crianças](./checking-out.md)
+- [Tela do quiosque, tela de espera e idioma](../getting-started/kiosk-display.md)

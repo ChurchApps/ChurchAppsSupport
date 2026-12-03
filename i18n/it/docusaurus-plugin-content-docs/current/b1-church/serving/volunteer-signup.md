@@ -25,24 +25,35 @@ Sfoglia le posizioni di volontariato disponibili e iscriviti ai servizi in progr
 1. Vai alla pagina **Opportunità di volontariato** (`/volunteer`) sul sito B1.church della tua chiesa. Nel portale membri, tocca **Iscriviti a servire** nella schermata **Piani** per aprire invece la schermata **Volontari**.
 2. Vedrai un elenco dei prossimi piani di servizio con posizioni di volontariato aperte. Se la tua chiesa mostra solo la settimana successiva per ogni tipo di piano, le settimane future compaiono quando quella in corso è passata.
 3. Ogni piano mostra il **nome del piano**, la **data del servizio**, gli **orari del servizio**, quanti posti sono liberi (oppure **Completo**) e una barra con quante posizioni sono occupate. La data del servizio è la data di calendario effettiva del piano, indipendentemente dal fuso orario da cui lo stai visualizzando. Sul sito, ogni posizione aperta è elencata con quanti posti liberi ha; nel portale membri, tocca **Posti liberi** per nascondere i piani già completi.
-4. Clicca su **Visualizza e iscriviti** sul sito (oppure tocca il piano nel portale membri) per vederne le posizioni.
+4. Clicca su **Visualizza e iscriviti** sul sito (il pulsante compare solo finché il piano ha ancora posti liberi) oppure tocca il piano nel portale membri per vederne le posizioni.
 
-All'interno di un piano, le posizioni sono raggruppate per categoria (ad esempio, "Band", "Accoglienza", "Ministero dei bambini") e poi elencate per nome. Ogni posizione mostra:
+Nel portale membri, la schermata **Volontari** ha come intestazione "Modi unici per aiutare a" con il nome della tua chiesa, e ogni piano elenca i nomi delle sue posizioni aperte. Usa i pulsanti **Tutti** / **Posti liberi** per mostrare o nascondere i piani già completi. Se non c'è nulla a cui iscriversi, compare la scritta "Al momento non ci sono opportunità di volontariato disponibili. Torna a trovarci presto!" (oppure "Al momento ogni opportunità è completa." quando il filtro nasconde tutto).
+
+All'interno di un piano compaiono per primi gli eventuali appunti scritti da chi ha creato il piano. Le posizioni sono raggruppate per categoria (ad esempio, "Band", "Accoglienza", "Ministero dei bambini"; quelle senza categoria sono elencate sotto **Generale**) e poi elencate per nome. Ogni posizione mostra:
 
 - **Nome della posizione** -- Il ruolo che andresti a ricoprire (ad esempio, "Batterista", "Accoglienza", "Addetto al caffè").
 - **Descrizione** -- Dettagli sul ruolo, se forniti dall'amministratore.
 - **Posti disponibili** -- Quanti posti sono occupati e quanti ne restano (ad esempio, "2 posti su 2 ancora disponibili" sul sito, oppure "0 di 2 occupati" nel portale membri).
 - **Chi si è iscritto** -- Se la tua chiesa ha attivato **Mostra i nomi dei volontari nella pagina di iscrizione** per il piano, compare una riga "Iscritti:" con i nomi delle persone che già prestano servizio in quella posizione. I nomi vengono mostrati solo quando hai effettuato l'accesso.
 
+### Avvisi di conflitto nel portale membri {#conflict-flags-in-the-member-portal}
+
+Quando apri un piano da **Iscriviti a servire** nel portale membri, B1 lo confronta con il tuo calendario:
+
+- Se stai già prestando servizio quel giorno, le posizioni aperte mostrano un distintivo **In servizio quel giorno** e in alto compare una nota "Stai già prestando servizio quel giorno" insieme alla posizione che hai già.
+- Se la data cade in una delle tue [date di indisponibilità](../plans/viewing-plans.md#the-plans-page), le posizioni aperte mostrano un distintivo **Indisponibile**, e una nota dice "Questa data è tra le tue date di indisponibilità."
+
+Questi avvisi servono solo a segnalarti qualcosa: puoi comunque iscriverti se vuoi. Non compaiono sulle posizioni che hai già preso o che sono complete, e un incarico che hai rifiutato non conta come servizio di quel giorno.
+
 ## Iscriversi {#signing-up}
 
 1. Trova una posizione per cui vuoi offrirti come volontario.
 2. Clicca sul pulsante **Iscriviti** accanto alla posizione.
-3. Compare un messaggio di conferma: "Sei iscritto! Grazie per esserti offerto come volontario." (nel portale membri: "Sei stato iscritto!").
+3. Il pulsante mostra **Iscrizione in corso...** mentre salva, poi compare un messaggio di conferma: "Sei iscritto! Grazie per esserti offerto come volontario." (nel portale membri: "Sei stato iscritto!"). Se qualcun altro ha preso per primo l'ultimo posto, vedrai "Questa posizione è completa." (sul sito: "Questa posizione è ora completa.").
 4. La posizione ora mostra un'etichetta verde **Sei iscritto** (**Iscritto** nel portale membri) e un pulsante **Rimuovi**.
 
 :::info
-Devi aver effettuato l'accesso per iscriverti. Se non hai effettuato l'accesso, la pagina mostra "Accedi per iscriverti a una posizione." con un link per accedere, e i pulsanti **Iscriviti** sono disattivati.
+Devi aver effettuato l'accesso per iscriverti. Se non hai effettuato l'accesso, il sito mostra "Accedi per iscriverti a una posizione." con un link per accedere, nel portale membri compare "Accedi per iscriverti a una posizione.", e i pulsanti **Iscriviti** sono disattivati.
 :::
 
 ## Rimuovere un'iscrizione {#removing-a-signup}

@@ -135,7 +135,7 @@ ChurchApps डिज़ाइन से मल्टी-टेनेंट ह�
 
 #### अतिरिक्त चर्च जोड़ना
 
-1. **B1 Admin** में, **Settings → Manage Church → Switch Church → Create New** पर जाएँ।
+1. **B1 Admin** से साइन आउट करें और फिर से साइन इन करें। चर्च चुनने की स्क्रीन पर **Register a New Church** पर क्लिक करें और नए चर्च का नाम और पता भरें। (प्रोफ़ाइल मेनू का **Switch Church** आइटम केवल उन चर्चों की सूची देता है जिनके आप पहले से सदस्य हैं।)
 2. हर चर्च का एक अनूठा **subdomain slug** होता है (जैसे `firstchurch`, `gracecommunity`)।
 3. नए चर्च को अपना डेटा, सदस्य, वेबसाइट, और giving सेटअप मिलता है, जो उसी इंस्टेंस के अन्य चर्चों से पूरी तरह अलग है।
 
@@ -165,7 +165,7 @@ Railway पर **सबडोमेन-आधारित** रूटिंग �
 Giving **हर चर्च के लिए एडमिन UI के भीतर** कॉन्फ़िगर होती है, पर्यावरण चरों के माध्यम से नहीं -- इस तरह हर चर्च अपना स्वयं का merchant खाता उपयोग कर सकता है।
 
 1. [Stripe](https://dashboard.stripe.com/) (Developers → API keys) या [PayPal](https://developer.paypal.com/) (My Apps & Credentials) से डेवलपर credentials प्राप्त करें।
-2. B1 Admin में, **Settings → Giving Settings** पर जाएँ।
+2. B1 Admin में **Settings** पर जाएँ और **Giving** अनुभाग खोलें।
 3. अपना प्रदाता चुनें, Public और Secret keys चिपकाएँ, और शुल्क प्रबंधन कॉन्फ़िगर करें।
 4. वैकल्पिक रूप से सार्वजनिक दान फ़ॉर्म को बॉट्स से बचाने के लिए Railway में **Api** सेवा में `GOOGLE_RECAPTCHA_SECRET_KEY` जोड़ें।
 

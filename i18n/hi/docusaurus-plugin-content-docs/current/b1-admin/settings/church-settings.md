@@ -74,7 +74,7 @@ B1 इस समय क्षेत्र का उपयोग पूरे �
 **Region** सेटिंग नियंत्रित करती है कि B1 में दिनांक और समय कैसे लिखे जाते हैं। डिफ़ॉल्ट रूप से दिनांक अमेरिकी प्रारूप में होते हैं (उदाहरण के लिए, "Sep 28, 2026" और "9/28/2026")। अमेरिका के बाहर के चर्च अपना प्रारूप चुन सकते हैं -- उदाहरण के लिए, English (United Kingdom) चुनने पर "28 Sept 2026" और "28/09/2026" दिखते हैं।
 
 1. Settings पेज पर बाईं सूची में **Region** पर क्लिक करें, फिर **Region** अनुभाग में **Edit** पर क्लिक करें।
-2. **Region** ड्रॉपडाउन से अपना क्षेत्र चुनें। हर विकल्प एक नमूना दिनांक दिखाता है ताकि आप देख सकें कि दिनांक ठीक कैसे दिखेंगे।
+2. **Region** ड्रॉपडाउन से अपना क्षेत्र चुनें। हर विकल्प एक नमूना दिनांक दिखाता है ताकि आप देख सकें कि दिनांक ठीक कैसे दिखेंगे। विकल्प ये हैं: English (United States, United Kingdom, Australia, Canada), German (Germany), French (France), Spanish (Spain, Mexico), Portuguese (Brazil), Dutch (Netherlands), और Hungarian (Hungary)।
 3. **Save** पर क्लिक करें।
 
 Region अनुभाग फिर आपका चुना हुआ क्षेत्र, **Date format** का एक नमूना, और आपका **Phone numbers** प्रारूप दिखाता है।
@@ -109,7 +109,7 @@ B1 Admin से किसी व्यक्ति या पूरे समू
    - **Clearstream** -- एक **API Key** दर्ज करें। इसे अपने Clearstream Account Settings में API Keys के अंतर्गत बनाएँ।
    - **Text In Church** -- एक **API Key** दर्ज करें। पहले Text In Church Support से developer API पहुँच माँगें, फिर अपने Account Settings > Developer API अनुभाग में एक कुंजी बनाएँ।
    - **Nalo Solutions** (घाना) -- अपने Nalo Solutions खाते की auth key को **API Key** के रूप में, और Nalo द्वारा आपके लिए स्वीकृत **Sender ID** (अधिकतम 11 अक्षर) दर्ज करें।
-   - **Twilio** -- अपने चर्च का अपना Twilio खाता उपयोग करें; Twilio आपसे सीधे बिल लेता है। [Twilio Console](https://console.twilio.com) से **Account SID** और **Auth Token** कॉपी करें, और एक **From Number** दर्ज करें -- एक Twilio फ़ोन नंबर जो A2P 10DLC के लिए पंजीकृत हो, `+15551234567` जैसे प्रारूप में। सहेजने के बाद, नीचे दिया inbound webhook URL Twilio में नंबर के **A message comes in** webhook में पेस्ट करें, ताकि STOP के जवाब B1 में भी दर्ज हों।
+   - **Twilio** -- अपने चर्च का अपना Twilio खाता उपयोग करें; Twilio आपसे सीधे बिल लेता है। [Twilio Console](https://console.twilio.com) से **Account SID** और **Auth Token** कॉपी करें, और एक **From Number** दर्ज करें -- एक Twilio फ़ोन नंबर जो A2P 10DLC के लिए पंजीकृत हो, `+15551234567` जैसे प्रारूप में (यहां Twilio Messaging Service SID भी काम करता है)। सहेजने के बाद, नीचे दिया inbound webhook URL Twilio में नंबर के **A message comes in** webhook में पेस्ट करें, ताकि STOP के जवाब B1 में भी दर्ज हों।
 3. **Save** पर क्लिक करें।
 
 टेक्स्टिंग बंद करने के लिए, **Provider** को **None** पर सेट करें और सहेजें। इससे सहेजा गया प्रदाता हट जाता है।
@@ -159,7 +159,7 @@ B1 Admin से किसी व्यक्ति या पूरे समू
 
 ## दान {#giving}
 
-**Giving** अनुभाग आपका भुगतान प्रदाता जोड़ता है और ऑनलाइन दान और भुगतान वाले पंजीकरण के लिए आपके चर्च की मुद्रा सेट करता है। देखें [Online Giving Setup](../donations/online-giving-setup.md)। यह केवल उन लोगों को दिखता है जो दान सेटिंग्स संपादित कर सकते हैं।
+**Giving** अनुभाग आपका भुगतान प्रदाता जोड़ता है और ऑनलाइन दान और भुगतान वाले पंजीकरण के लिए आपके चर्च की मुद्रा सेट करता है। देखें [Online Giving Setup](../donations/online-giving-setup.md), और हर प्रदाता, शुल्क और statement फ़ील्ड के लिए [Giving Settings Reference](../donations/giving-settings.md)। यह केवल उन लोगों को दिखता है जो दान सेटिंग्स संपादित कर सकते हैं।
 
 ## चेक-इन {#check-in}
 

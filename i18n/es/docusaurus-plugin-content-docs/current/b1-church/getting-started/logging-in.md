@@ -1,14 +1,14 @@
 ---
 title: "Iniciar sesión en B1.church y el portal de miembros"
 sidebar_label: "Iniciar sesión"
-description: "Inicia sesión en el portal de miembros de B1.church, usa códigos de dos factores o inicio de sesión único, restablece una contraseña olvidada y cierra sesión desde el menú de tu cuenta."
+description: "Inicia sesión en tu portal de miembros de B1.church con contraseña, inicio de sesión único o un código enviado por correo electrónico, usa códigos de dos factores, restablece una contraseña olvidada y cierra sesión."
 ---
 
 # Iniciar sesión
 
 <div class="article-intro">
 
-Iniciar sesión en B1.church te da acceso al portal de miembros, donde puedes ver lo que tienes próximo, administrar grupos, dar en línea y usar todas las herramientas que tu iglesia ha configurado. Este artículo explica cómo iniciar sesión, navegar por tu menú de usuario y cerrar sesión.
+Iniciar sesión en B1.church te da acceso al portal de miembros, donde puedes ver lo que tienes próximo, administrar grupos, dar en línea y usar todas las herramientas que tu iglesia ha configurado. Este artículo explica cómo iniciar sesión (con contraseña, inicio de sesión único o un código por correo electrónico), navegar por tu menú de usuario y cerrar sesión.
 
 </div>
 
@@ -28,16 +28,33 @@ Iniciar sesión en B1.church te da acceso al portal de miembros, donde puedes ve
 
 1. Ve a la dirección de B1.church de tu iglesia (por ejemplo, `https://yourchurchname.b1.church`).
 2. Haz clic en el botón **Iniciar sesión** en la esquina superior derecha del encabezado. Si tu iglesia no activó el botón **Iniciar sesión** en su sitio web, ve a `https://yourchurchname.b1.church/login` en su lugar.
-3. Ingresa tu **correo electrónico** y **contraseña**, o haz clic en **Continuar con Google** o **Continuar con Microsoft** si tu iglesia tiene habilitado el inicio de sesión único.
+3. Ingresa tu **correo electrónico** y **contraseña**, o haz clic en **Continuar con Google** o **Continuar con Microsoft** cuando se ofrezca el inicio de sesión único. Si prefieres no usar contraseña, haz clic en **Envíame un código** (consulta [Iniciar sesión con un código por correo electrónico](#signing-in-with-an-emailed-code)).
 4. Haz clic en **Iniciar sesión**.
 
-Si activaste la [verificación en dos pasos](../../b1-admin/profile/managing-profile.md#two-factor-sign-in), la siguiente pantalla pedirá un código. Ingresa el código de 6 dígitos de tu aplicación de autenticación, o uno de tus códigos de respaldo, y haz clic en **Verificar código**. El portal de miembros pide el código de la misma manera.
+Si activaste la [verificación en dos pasos](../../b1-admin/profile/managing-profile.md#two-factor-sign-in), la siguiente pantalla pedirá un código. Ingresa el código de 6 dígitos de tu aplicación de autenticación, o uno de tus códigos de respaldo, y haz clic en **Verificar código**. El portal de miembros pide el código de la misma manera, en una pantalla **Verificación en dos pasos** con un botón **Verificar código** (y **Volver a iniciar sesión** si necesitas empezar de nuevo).
 
 Después de iniciar sesión, volverás a la página en la que estabas antes de hacer clic en iniciar sesión. Si llegaste directamente a una página del portal de miembros sin haber iniciado sesión, se te devolverá automáticamente a esa página después de iniciar sesión.
 
 ## Iniciar sesión desde el portal de miembros {#signing-in-from-the-member-portal}
 
-El portal de miembros (`/mobile`) tiene su propia pantalla de inicio de sesión. Toca **Iniciar sesión** en Inicio, en la página **Más** o en cualquier pantalla que requiera una cuenta, ingresa tu correo electrónico y contraseña, y toca **Iniciar sesión**. Desde ahí también puedes tocar **¿Olvidaste tu contraseña?** para restablecerla, o **Crear una cuenta** si todavía no tienes una. El inicio de sesión con Google y Microsoft solo se ofrece en la página de inicio de sesión del sitio web.
+El portal de miembros (`/mobile`) tiene su propia pantalla de inicio de sesión. Toca **Iniciar sesión** en Inicio, en la página **Más** o en cualquier pantalla que requiera una cuenta, ingresa tu correo electrónico y contraseña (el icono del ojo muestra u oculta lo que escribiste), y toca **Iniciar sesión**. Desde ahí también puedes tocar **Envíame un código** para iniciar sesión sin tu contraseña, **¿Olvidaste tu contraseña?** para restablecerla, o **Crear una cuenta** si todavía no tienes una. El inicio de sesión con Google y Microsoft solo se ofrece en la página de inicio de sesión del sitio web. Cada vez que una pantalla pida un código de 6 dígitos, se envía sola en cuanto escribes o pegas los seis dígitos.
+
+Si intentas una contraseña con un correo que no tiene cuenta, el portal dice "No encontramos una cuenta con ese correo electrónico. ¿Quieres crear una?" con un botón **Registrarse** que abre el registro con tu correo ya escrito. Al registrarte, el portal verifica tu correo en cuanto sales del campo: si tu iglesia ya te tiene registrado, tu nombre se completa y dice "Encontramos tu registro en" tu iglesia -- "Completa el registro para vincular tu cuenta." Si ya existe una cuenta, dice "Ya existe una cuenta con este correo electrónico. Inicia sesión en su lugar."
+
+## Iniciar sesión con un código por correo electrónico {#signing-in-with-an-emailed-code}
+
+Si no recuerdas tu contraseña, o simplemente no quieres escribirla, puedes iniciar sesión con un código de un solo uso enviado a tu correo electrónico. Esto funciona en la página de inicio de sesión del sitio web de tu iglesia, en el portal de miembros y en la página de inicio de sesión de B1 Admin.
+
+1. En la pantalla de inicio de sesión, haz clic en **Envíame un código**.
+2. Ingresa el correo electrónico de tu cuenta de ChurchApps y haz clic en **Enviar código** (**Enviar código** en el portal de miembros).
+3. Revisa tu correo para encontrar un **código de 6 dígitos** e ingrésalo.
+4. Haz clic en **Iniciar sesión** (**Verificar código** en el portal de miembros). Ya habrás iniciado sesión.
+
+Si el código no llega, puedes solicitar otro con **Reenviar código** después de 30 segundos. Para volver a tu contraseña, haz clic en **Iniciar sesión con contraseña** (**Volver a iniciar sesión** en el portal de miembros). Si tienes activada la [verificación en dos pasos](../../b1-admin/profile/managing-profile.md#two-factor-sign-in), después igual debes ingresar el código de tu aplicación de autenticación.
+
+:::info
+El código funciona una sola vez y vence a los 10 minutos; después de cinco intentos incorrectos necesitas solicitar uno nuevo. Si el código es incorrecto o venció, verás un mensaje que lo indica. Los códigos enviados por correo solo inician sesión en una cuenta existente; si todavía no tienes una, [crea una cuenta](./index.md) primero. Por tu seguridad, la pantalla nunca indica si un correo electrónico tiene una cuenta, así que si no llega ningún código, revisa tu carpeta de spam y la dirección que escribiste.
+:::
 
 ## Mantener la sesión iniciada {#staying-signed-in}
 

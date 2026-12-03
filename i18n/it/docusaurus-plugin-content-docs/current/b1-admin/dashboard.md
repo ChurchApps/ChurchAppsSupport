@@ -1,6 +1,6 @@
 ---
 title: "Dashboard"
-description: "Scopri cosa mostra la Dashboard di B1 Admin: l'ordine di culto della settimana, chi serve e chi è registrato, le cose che richiedono attenzione e i tuoi compiti e gruppi."
+description: "Scopri cosa mostra la Dashboard di B1 Admin: l'ordine di culto della settimana, chi serve e chi è registrato, approvazioni e lotti aperti che richiedono attenzione, e i tuoi compiti e gruppi."
 ---
 
 # Dashboard
@@ -44,7 +44,7 @@ Accanto all'ordine di culto, la Dashboard aggiunge ciò che accade intorno al cu
 | **in sala** | Quante persone si sono registrate o sono state segnate come presenti. La domenica è il conteggio di oggi, con un indicatore **Live**; durante la settimana mostra il conteggio di **la scorsa domenica**. Se nessuno è stato registrato per nome, usa i [conteggi](./attendance/headcount-entry.md) di quel giorno. |
 | **Servono la domenica** / **Servono in questo orario** | Tutti i programmati sul piano con la rispettiva posizione, collegati alla loro scheda persona. Le assegnazioni rifiutate vengono escluse. |
 | **Prima volta** / **Prima volta la scorsa domenica** | Gli ospiti alla prima visita (persone con stato di membership *Visitatore* o *Ospite*, oppure registrate come ospiti), raggruppati per nucleo familiare. |
-| **Sale** | Check-in per classe o sala di quella settimana, con una barra di capienza quando per il gruppo è impostata una **Capienza**. |
+| **Sale** | Check-in per classe o sala di quella settimana, con una barra di capienza quando per il gruppo è impostata una **Capienza**. Per vedere i nomi presenti in una sala oggi e chi è stato ritirato, usa **Oggi** nella [pagina Presenze](./attendance/index.md#seeing-who-is-in-a-room-today). |
 
 Finché non esistono dati, la scheda mostra un breve suggerimento con collegamenti a **Persone**, **Presenze** e **Piani** (solo quelli che puoi aprire).
 
@@ -58,6 +58,7 @@ Quando qualcosa attende la tua azione, una scheda **Richiede attenzione** lo ele
 
 - **approvazioni di calendario in attesa** -- eventi e prenotazioni di sale o risorse che richiedono approvazione. Apre [Approvazioni](./calendars/approvals.md). Mostrato a chi può modificare i contenuti.
 - **richieste di adesione ai gruppi in attesa** -- persone che chiedono di entrare in un gruppo. Apre l'elenco delle [richieste in attesa](./groups/group-join-requests.md). Mostrato a chi può modificare i membri dei gruppi.
+- **registri di donazioni aperti** -- [lotti di donazioni](./donations/batches.md) datati negli ultimi 30 giorni che non sono ancora stati chiusi, così un team di conteggio può vedere cosa resta da completare. Apre **Donazioni > Lotti**. Il lotto sempre aperto in cui confluiscono le donazioni online non viene conteggiato, e i lotti aperti più vecchi sono esclusi. Mostrato a chi ha **Visualizza riepiloghi donazioni** o **Inserisci donazioni**.
 
 La scheda è nascosta quando non c'è nulla da fare.
 

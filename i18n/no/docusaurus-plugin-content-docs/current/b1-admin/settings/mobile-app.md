@@ -1,6 +1,6 @@
 ---
 title: "Innstillinger for mobilappen"
-description: "Konfigurer navigasjonsfanene, flisene på startskjermen, påloggingsmeldingen og personverninnstillingene for medlemskatalogen for B1.church-medlemsappen i B1 Admin."
+description: "Konfigurer navigasjonsfanene, flisene på startskjermen, påloggingsmeldingen, arrangementsforespørsler, appfarger, push-varsler og personverninnstillingene for medlemskatalogen for B1.church-medlemsappen i B1 Admin."
 ---
 
 # Innstillinger for mobilappen
@@ -16,13 +16,13 @@ Siden Innstillinger for mobilappen lar deg konfigurere navigasjonsfanene som vis
 <YouTube id="7x2CQG_pH6o" title="Tilpasse menighetens medlemsapp i B1" />
 
 :::info
-Faner som settes opp her, vises i B1-appen, som medlemmene kan [installere som en progressiv webapp (PWA)](../../b1-church/getting-started/installing-pwa.md). Del menighetens installasjonsside — `https://yourchurchname.b1.church/mobile/install` — med medlemmene; den veileder dem gjennom installasjonen av appen på enheten sin, uten at det kreves nedlasting fra App Store eller Google Play.
+Faner som settes opp her, vises i B1-appen, som medlemmene kan [installere som en progressiv webapp (PWA)](../../b1-church/getting-started/installing-pwa.md). Del menighetens installasjonsside — `https://yourchurchname.b1.church/mobile/install` — med medlemmene; den veileder dem gjennom installasjonen av appen på enheten sin, uten at det kreves nedlasting fra App Store eller Google Play. Boksen **Install link** øverst på siden Medlemsportal gir deg denne lenken og en QR-kode (se [Dele installasjonslenken](#sharing-the-install-link)).
 :::
 
 <div class="prereqs">
 <h4>Før du begynner</h4>
 
-- Du trenger tillatelsen «Rediger kirkeinnstillinger». Se [Roller og tillatelser](./roles-permissions.md) hvis du ikke har tilgang.
+- **Navigasjon** og **Push-varsler** krever tillatelsen **Rediger innhold**; **App-tema**, **Medlemsportal** og **B1-innsjekking** krever **Rediger kirkeinnstillinger**; **Etiketter** krever **Rediger oppmøte**. Se [Roller og tillatelser](./roles-permissions.md) hvis du ikke har tilgang.
 - Konfigurer [kirkeinnstillingene](./church-settings.md) først, inkludert menighetens navn og merkevare
 
 </div>
@@ -30,30 +30,30 @@ Faner som settes opp her, vises i B1-appen, som medlemmene kan [installere som e
 ## Åpne navigasjonsinnstillinger {#accessing-navigation-settings}
 
 1. I B1 Admin åpner du [Hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu) (søkefeltet øverst til venstre) og utvider **Mobil**.
-2. Klikk på **Navigasjon** (`/mobile/navigation`). Du trenger tillatelsen **Rediger innhold** for å se den.
-3. Listen **App-faner** viser de gjeldende fanene i rekkefølge, hver med synlighet. Faner inne i en mappe er innrykket under den.
+2. Klikk på **Navigasjon** (`/mobile/navigation`). Du trenger tillatelsen **Rediger innhold** for å se den. Å åpne `/mobile` alene havner her når du har den tillatelsen, og ellers på **App-tema**.
+3. Listen **App-faner** viser de gjeldende fanene i rekkefølge. Hver rad viser fanens ikon eller bilde, navnet, et merke med synligheten, og hva den åpner: adressen for en fane av typen **Ekstern URL**, typen for andre faner, eller **Mappe · 3 faner** (antall faner den inneholder) for en mappe. Faner inne i en mappe er innrykket under den. Merknaden over listen minner deg på at de tre første fanene vises i telefonens fanelinje, og resten under **Mer**.
 
-Menyen Mobil inneholder også **App-tema**, **Medlemsportal**, **B1-innsjekking**, **Etiketter** og **Push-varsler**. App-tema og Medlemsportal er beskrevet nedenfor; se [Push-varsler](#push-notifications) for planlegging av varsler.
+Menyen Mobil inneholder også **App-tema**, **Medlemsportal**, **B1-innsjekking**, **Etiketter** og **Push-varsler**. App-tema og Medlemsportal er beskrevet nedenfor; se [Push-varsler](#push-notifications) for planlegging av varsler. **B1-innsjekking** inneholder innstillingene for kiosken: QR-gjesteregistrering, [innsjekkingskunngjøringen](../attendance/check-in.md#check-in-announcement) familier ser før de velger hvem de sjekker inn, og kioskens tema. Se [Innsjekking](../attendance/check-in.md).
 
 ## Legge til en ny fane {#adding-a-new-tab}
 
 1. Klikk på knappen **Legg til fane** øverst på siden.
 2. Fyll inn detaljene for fanen:
    - **Fanenavn** -- Etiketten som vises på fanen (for eksempel «Preken» eller «Gi»).
-   - **Ikon** -- Klikk på ikonvelgeren for å velge et ikon for fanen.
+   - **Ikon** -- Klikk på ikonknappen til slutt i boksen **Fanenavn** (merket **Endre**) for å åpne ikonvelgeren og velge et ikon. En ny fane starter med et lenkeikon; velg et annet hvis du vil.
    - **Bilde** -- Klikk på **Velg bilde** (eller **Endre bilde**) for å gi fanen et foto. Faner med foto vises som fliser med bilde på appens startskjerm -- se [Fliser på startskjermen](#home-screen-tiles). For å fjerne et foto klikker du på **Fjern bilde** og lagrer; fanen vises da som en vanlig fane, ikke som en flis på startskjermen.
-   - **Fanetype** -- **Bibel**, **Direktesending**, **Dagens vers**, **Preken**, **Innsjekking**, **Gave**, **Medlemskatalog**, **Mine grupper**, **Frivilligmuligheter**, **Tjenesteplaner**, **Påmeldinger**, **Forespørsler**, **Ekstern URL**, **Intern side** eller **Mappe**. **Påmeldinger** åpner medlemmets arrangementspåmeldinger; **Forespørsler** åpner Mine forespørsler, der et medlem kan be om et arrangement og se status på tidligere forespørsler. Sett synlighet til Innloggede brukere eller Medlemmer og ansatte for disse, siden de krever et innlogget medlem.
+   - **Fanetype** -- **Bibel**, **Direktesending**, **Dagens vers**, **Preken**, **Innsjekking**, **Gave**, **Medlemskatalog**, **Mine grupper**, **Frivilligmuligheter**, **Tjenesteplaner**, **Sanger**, **Påmeldinger**, **Forespørsler**, **Ekstern URL**, **Intern side** eller **Mappe**. **Sanger** åpner en søkbar liste over alle sangene i biblioteket ditt (fra **Tjeneste > Sanger**); når man trykker på en tonart, vises sangtekst og akkorder, filer og lyd, den samme visningen en plan åpner (se [Sangbibliotek](/docs/b1-church/plans/songs) for hva medlemmene ser). **Påmeldinger** åpner medlemmets arrangementspåmeldinger; **Forespørsler** åpner Mine forespørsler, der et medlem kan be om et arrangement og se status på tidligere forespørsler. Sett synlighet til Innloggede brukere eller Medlemmer og ansatte for disse, siden de krever et innlogget medlem. For **Sanger** velger du Medlemmer av tjenesteteam eller Bestemte grupper (for eksempel lovsangsteamet ditt) for å begrense hvem som ser sangbiblioteket.
    - **URL** -- Vises for faner av typen **Ekstern URL**: webadressen fanen åpner.
    - **Side** -- Vises for faner av typen **Intern side**: velg en av nettstedets sider.
    - **Overordnet fane** -- Legg fanen inne i en fane av typen **Mappe**, eller la den stå på **Ingen (øverste nivå)**. Se [Hvor fanene vises](#where-these-tabs-appear).
-   - **Synlighet** -- Hvem som kan se fanen: **Alle (inkludert anonyme)**, **Innloggede brukere**, **Medlemmer og ansatte**, **Kun ansatte**, **Medlemmer av tjenesteteam** eller **Bestemte grupper...** (huk deretter av gruppene). For en fane av typen **Medlemskatalog** styrer dette bare hvem som ser selve fanen; hvem som kan åpne katalogen settes med **Vis i katalog** på siden Medlemsportal (se [Innstillinger for medlemskatalog og meldinger](#member-directory--messaging-settings)).
-3. Klikk på **Lagre fane** for å legge den til i appen.
+   - **Synlighet** -- Hvem som kan se fanen: **Alle (inkludert anonyme)**, **Innloggede brukere**, **Medlemmer og ansatte**, **Kun ansatte**, **Medlemmer av tjenesteteam** eller **Bestemte grupper...** (huk deretter av gruppene under **Velg grupper:**). For en fane av typen **Medlemskatalog** styrer dette bare hvem som ser selve fanen; hvem som kan åpne katalogen settes med **Vis i katalog** på siden Medlemsportal (se [Innstillinger for medlemskatalog og meldinger](#member-directory--messaging-settings)).
+3. Klikk på **Lagre fane** for å legge den til i appen (knappen leser **Lagrer...** mens den jobber), eller **Avbryt** for å forkaste den. En fane du flytter inn i eller ut av en mappe, havner sist i den nye listen.
 
 ## Redigere en eksisterende fane {#editing-an-existing-tab}
 
 1. Klikk på redigeringsikonet (blyanten) på en fane i listen **App-faner**.
 2. Oppdater fanens navn, ikon, bilde, type eller synlighet.
-3. Klikk på **Lagre fane** for å bruke endringene. For å fjerne fanen klikker du på **Slett fane** i stedet. Hvis du sletter en mappe, flyttes fanene i den tilbake til øverste nivå.
+3. Klikk på **Lagre fane** for å bruke endringene. For å fjerne fanen klikker du på **Slett fane** nederst i skjemaet og bekrefter. Hvis du sletter en mappe, eller endrer en mappes **Fanetype** til noe annet, flyttes fanene i den tilbake til øverste nivå.
 
 ## Endre rekkefølgen på faner {#reordering-tabs}
 
@@ -75,7 +75,21 @@ Hold antall faner håndterbart. Tre til fem faner fungerer godt for de fleste me
 2. For hver farge -- **Bakgrunn**, **Flate**, **Primær**, **Primærkontrast** (tekst på knapper og topptekster i primærfarge), **Sekundær** og **Tekstfarge** -- klikker du på fargeprøven for å velge en farge, eller skriver den inn i boksen **Hex**. **Forhåndsvisningen** under viser en topptekst, et kort og en knapp i fargene dine.
 3. Klikk på **Lagre**.
 
-Klikk på **Tilbakestill til standard** for å gå tilbake til standardfargene. Egentemaet **Egendefinert** i B1 Admin bruker også fargen **Primær** i lys modus -- se [Administrere profilen din](../profile/managing-profile.md).
+Klikk på **Tilbakestill til standard** for å legge standardfargene tilbake i skjemaet, og klikk deretter på **Lagre** for å beholde dem. Egentemaet **Egendefinert** i B1 Admin bruker også fargen **Primær** i lys modus -- se [Administrere profilen din](../profile/managing-profile.md). Innsjekkingskiosken bruker alltid fargene i **Lys modus** -- se [Kioskskjerm](../../b1-checkin/getting-started/kiosk-display.md#colors).
+
+## Dele installasjonslenken {#sharing-the-install-link}
+
+Siden **Medlemsportal** (`/mobile/b1-mobile`) åpnes med en boks **Install link** som inneholder menighetens lenke til installasjonssiden for appen. Medlemmene åpner den på telefonen sin for å få appen.
+
+1. I hurtigmenyen utvider du **Mobil** og klikker på **Medlemsportal**.
+2. I boksen **Install link** øverst klikker du på lenken for å åpne installasjonssiden selv, eller klikker på **Copy** for å kopiere den (knappen leser kort **Copied**) og lime den inn i en e-post, en tekstmelding eller et innlegg i sosiale medier.
+3. Klikk på **QR Code** for å vise en QR-kode for lenken. Klikk på **Download PNG** for å lagre den som et bilde, eller klikk på kopi-ikonet under koden for å kopiere lenken. Klikk på **Close** når du er ferdig.
+
+Alle som skanner koden, havner på installasjonssiden for menighetens app.
+
+:::tip
+Legg QR-koden i menighetsbladet eller på et lysbilde før eller etter gudstjenesten, slik at folk kan installere appen med én gang.
+:::
 
 ## Innstillinger for medlemskatalog og meldinger {#member-directory--messaging-settings}
 
@@ -93,11 +107,19 @@ Punktet **Medlemsportal** i samme del Mobil (`/mobile/b1-mobile`, med tittelen *
   «Ansatte» i disse nivåene betyr alle hvis medlemsstatus er Ansatt, eller som har tillatelsen Personer > Se. Endringer i grupper trer i kraft med en gang: Den som blir med i en gruppe, eller gjøres til gruppeleder, kan se de tilsvarende detaljene for **Bare grupper**- eller **Mine gruppeledere og ansatte**-nivåene til medlemmene i den gruppen, uten å logge av og på igjen.
 
   Medlemmer kan overstyre disse standardverdiene for sin egen registrering under fanen **Personvern** på profilen sin i B1.church-PWA-en -- se [Redigere profilen din](/docs/b1-church/getting-started/me-page).
-- **Minimumsalder for private meldinger** -- En barnesikkerhetsfunksjon. B1 åpner ikke en **ny** privat samtale når en av personene er under denne alderen, basert på fødselsdatoen (rolle i husstanden brukes som reserve når ingen fødselsdato er registrert). Personer under aldersgrensen forblir fullt synlige i katalogen -- bare direkte meldinger blokkeres, i **begge retninger**, for alle, inkludert ansatte. Gruppesamtaler og meldinger til et barns foreldre fungerer fortsatt. Alternativene er Av, 13, 16 eller 18; standarden er **18**. Eksisterende samtaler påvirkes ikke.
+- **Minimumsalder for private meldinger** -- En barnesikkerhetsfunksjon. B1 åpner ikke en **ny** privat samtale når en av personene er under denne alderen, basert på fødselsdatoen (rolle i husstanden brukes som reserve når ingen fødselsdato er registrert). Personer under aldersgrensen forblir fullt synlige i katalogen -- bare direkte meldinger blokkeres, i **begge retninger**, for alle, inkludert ansatte. Gruppesamtaler og meldinger til et barns foreldre fungerer fortsatt. Alternativene er Av, 13, 16 eller 18; standarden er **18**. Eksisterende samtaler påvirkes ikke. For å blokkere private meldinger for én bestemt person uansett alder, kryss av for **Disable private messages** i [Personlige detaljer](../people/adding-people.md#editing-details) på vedkommendes skjema i stedet; det fungerer også når denne innstillingen er Av.
 
 :::tip
 Fordi kontrollen av minimumsalder bygger på fødselsdatoer, må du sørge for at fødselsdatoer er fylt inn for barn i menigheten din. Denne innstillingen hører til samme familie av barnesikkerhet som [sikkerhetskontrollene for innsjekking](../attendance/checkin-safety.md).
 :::
+
+### Arrangementsforespørsler: instruksjoner {#event-request-instructions}
+
+Medlemmer som åpner **Request an Event** i appen (se [Be om arrangementer og rom](../../b1-church/events/requesting-events.md)), ser en kort merknad øverst på siden. Som standard står det *«Staff will approve each room and item.»*. Innstillingen **Event request page** på siden Medlemsportal (`/mobile/b1-mobile`) lar deg erstatte den:
+
+- **Event request instructions** -- Din egen formulering, opptil 1 000 tegn, som vises i stedet for standarden. Bruk den til retningslinjer for bestilling, hvor lang varsel du trenger, eller vilkår medlemmene godtar ved å be om et arrangement. La den stå tom for å beholde standardsetningen.
+
+Klikk på **Lagre** for å bruke endringene. Forespørslene selv gjennomgås under [Kalendergodkjenninger](../calendars/approvals.md).
 
 ### Påloggingsmelding på startskjermen {#home-screen-sign-in-prompt}
 
@@ -134,7 +156,7 @@ Innloggede medlemmer ser alltid sin egen oppmøtehistorikk og sine innsendte skj
 
 Begge er av som standard. En seksjon vises bare for medlemmer som er innlogget og har minst én registrering å vise.
 
-- **Vis nyheter på startskjermen** -- Legger til en seksjon **Nyheter** rett under hilsenen, som viser de fem siste publiserte [blogginnleggene](../website/blog.md) dine som fotokort i en rad som beveger seg av seg selv. Når man trykker på et kort, åpnes hele innlegget i appen, og en lenke **Alle nyheter** lister de nyeste innleggene dine. Når den er slått på, lar **Bare denne kategorien** deg velge én blogg-kategori (for eksempel *Kunngjøringer*), slik at bare disse innleggene vises; la den stå på **Alle innlegg** for å vise alt. Nyheter vises for alle som åpner appen, innlogget eller ikke, fordi blogginnlegg er offentlige på nettstedet ditt. Den er av som standard og vises bare når du har minst ett publisert innlegg.
+- **Vis nyheter på startskjermen** -- Legger til en seksjon **Nyheter** rett under hilsenen, som viser de fem siste publiserte [blogginnleggene](../website/blog.md) dine som fotokort i en rad som beveger seg av seg selv. Når man trykker på et kort, åpnes hele innlegget i appen, og en lenke **Alle nyheter** lister de nyeste innleggene dine (se [Nyheter](/docs/b1-church/content/news) for medlemsvisningen). Når den er slått på, lar **Bare denne kategorien** deg velge én blogg-kategori (for eksempel *Kunngjøringer*), slik at bare disse innleggene vises; la den stå på **Alle innlegg** for å vise alt. Nyheter vises for alle som åpner appen, innlogget eller ikke, fordi blogginnlegg er offentlige på nettstedet ditt. Den er av som standard og vises bare når du har minst ett publisert innlegg.
 
 Klikk på **Lagre** for å bruke endringene.
 
@@ -144,11 +166,11 @@ Klikk på **Lagre** for å bruke endringene.
 
 1. Klikk på **Send varsel**.
 2. Velg **målgruppen**: **Alle med appen**, eller en av gruppene dine. B1 viser hvor mange personer push-varselet når, og hvor mange som har slått av push; du utelates fra ditt eget push-varsel.
-3. Skriv inn en **tittel** (opptil 80 tegn) og **melding** (opptil 240 tegn), og eventuelt en **lenke til åpning eller flyer** og en **bilde-URL** (de samme feltene som for et [gruppevarsel](../groups/group-members.md#sending-push-notifications-to-group-members)).
+3. Skriv inn en **tittel** (opptil 80 tegn) og **melding** (opptil 240 tegn), og eventuelt en **lenke til åpning eller flyer** (en `https`-adresse eller en sti i appen, for eksempel `/groups`) og en **bilde-URL** (en `https`-adresse), de samme feltene som for et [gruppevarsel](../groups/group-members.md#sending-push-notifications-to-group-members). En forhåndsvisning under feltene viser hvordan varselet vil se ut.
 4. Under **Når** lar du **Send nå** stå, eller velger **Planlegg til senere** og velger et **Send kl.**-tidspunkt i fremtiden.
 5. Klikk på **Send varsel** (eller **Planlegg varsel**).
 
-Siden lister **planlagte** varsler (med **Rediger**, **Send nå** og **Avbryt** på hvert) og **nylige** med status, for eksempel *Sendt: 12 av 15*, *Avbrutt* eller *Savnet (sendetidspunktet har passert)*. Klikk på **Fjern** for å ta et fullført varsel av listen, eller **Tøm alle** for å fjerne alle sendte, mislykkede og avbrutte. Tidspunkter vises i menighetens [tidssone](./church-settings.md#time-zone), eller din egen datamaskins hvis menigheten ikke har en satt. Hvem som mottar et planlagt varsel, beregnes på nytt når det sendes.
+Siden lister **planlagte** varsler (med **Rediger**, **Send nå** og **Avbryt** på hvert; når du redigerer et, kan du endre teksten, lenkene og tidspunktet, men ikke **målgruppen**, og knappen leser **Save Changes**) og **nylige** med status, for eksempel *Sendt: 12 av 15*, *Avbrutt* eller *Savnet (sendetidspunktet har passert)*. Klikk på **Fjern** for å ta et fullført varsel av listen, eller **Tøm alle** for å fjerne alle sendte, mislykkede og avbrutte. Tidspunkter vises i menighetens [tidssone](./church-settings.md#time-zone), eller din egen datamaskins hvis menigheten ikke har en satt. Hvem som mottar et planlagt varsel, beregnes på nytt når det sendes.
 
 Et varsel som er mer enn 30 minutter forsinket når B1 forsøker å sende det, merkes *Savnet* og sendes ikke; et som mislykkes tre ganger, viser *Mislyktes* med feilmeldingen. Å fjerne et varsel fra listen tar det ikke tilbake fra personer som allerede har fått det. Når et push-varsel ikke har en lenke, åpnes appens varselliste når det gjelder et push for hele menigheten, eller gruppens side når det gjelder et gruppe-push. Medlemmer som har slått av **Kirkekunngjøringer** i sine [varslingsinnstillinger](../../b1-church/getting-started/notification-preferences.md), får ikke disse push-varslene, enten de sendes til alle eller til en gruppe.
 
@@ -164,3 +186,6 @@ Faner som ligger inne i en fane av typen **Mappe**, er et unntak: de vises bare 
 
 - [Kirkeinnstillinger](./church-settings.md) -- Konfigurer informasjon om menigheten og merkevare
 - [Roller og tillatelser](./roles-permissions.md) -- Administrer tilgang for teamet ditt
+- [Innsjekking](../attendance/check-in.md) -- Siden **B1-innsjekking**: QR-gjesteregistrering, innsjekkingskunngjøringen og kioskens tema
+- [Etiketter for innsjekking](../attendance/labels.md) -- Design navnelappene og hentelappene kiosken skriver ut
+- [Be om arrangementer og rom](../../b1-church/events/requesting-events.md) -- Hva medlemmene ser på siden Request an Event

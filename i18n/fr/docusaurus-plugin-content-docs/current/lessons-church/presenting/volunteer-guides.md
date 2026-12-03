@@ -1,13 +1,13 @@
 ---
 title: "Guides des bénévoles"
-description: "Configurer des guides par rôle dans Lessons.church pour que chaque bénévole ne voie que ses propres étapes, et les imprimer ou partager avant le cours."
+description: "Retrouver les instructions de chaque rôle de bénévole dans une leçon Lessons.church, et imprimer la leçon aux formats Codé par couleur, Script ou Lessons.church pour votre équipe."
 ---
 
 # Guides des bénévoles
 
 <div class="article-intro">
 
-Chaque leçon dans Lessons.church comprend des guides adaptés aux rôles spécifiques des bénévoles. Au lieu de remettre à chaque bénévole l'intégralité du plan de leçon, vous pouvez les orienter vers un guide qui n'affiche que les instructions pertinentes pour leur rôle, ce qui simplifie les choses et maintient la concentration.
+Chaque section d'une leçon est rédigée comme une suite d'actions Dire, Faire, Note et Jouer, organisées en coulisses par rôle de bénévole. Ce guide explique comment fonctionne cette mise en page, comment imprimer une leçon pour les bénévoles qui préfèrent le papier, et comment envoyer la bonne leçon aux bonnes personnes.
 
 </div>
 
@@ -26,39 +26,38 @@ Les leçons sont décomposées en **sections** (par exemple, « Accueil », « R
 - **Dire** -- Texte scripté que le bénévole doit lire ou reformuler.
 - **Faire** -- Une action physique ou une activité à réaliser.
 - **Note** -- Informations contextuelles ou rappels pour le bénévole (à ne pas dire à voix haute).
-- **Jouer** -- Un clip vidéo ou audio à diffuser pour la classe.
+- **Jouer** -- Une vidéo ou une diapositive à montrer à la classe.
 
-Lorsqu'un bénévole ouvre son guide, il voit chaque section dans l'ordre avec uniquement les actions attribuées à son rôle. Cela simplifie les choses et maintient la concentration.
+Le fournisseur du programme attribue chaque action à un rôle (par exemple, « Animateur » ou « Animateur de petit groupe »), et les actions d'un même rôle sont regroupées au sein de la section. La page de la leçon, l'application B1 et les formats d'impression affichent les actions dans cet ordre sans imprimer les noms de rôles, de sorte que tout le lieu se lit comme un guide continu. La liste **Sections** de la barre latérale permet de passer d'une section à l'autre. Les coordonnateurs peuvent voir quel rôle possède chaque action sur la page **Customize Lesson**, qui présente les sections, les rôles et les actions sous forme d'arborescence.
 
-## Consulter un guide de bénévole
+## Imprimer une leçon {#printing-a-lesson}
 
-1. Ouvrez la leçon que vous souhaitez préparer.
-2. Recherchez la liste des **rôles** associés au lieu d'enseignement de la leçon.
-3. Cliquez sur le nom d'un rôle pour ouvrir le guide correspondant.
+1. Ouvrez la leçon et choisissez le **Venue** (lieu) de la salle.
+2. Cliquez sur l'icône **Print** dans la barre latérale. La boîte de dialogue **Print Preview** s'ouvre.
+3. Choisissez un onglet **Format** :
+   - **Color Coded** (par défaut) -- Chaque section liste ses actions regroupées par type, avec une étiquette SAY, DO, NOTE ou PLAY à côté de chaque groupe. L'image de la leçon, les noms de l'étude et de la leçon, le lieu et la description s'impriment en haut.
+   - **Script** -- Un script compact avec l'en-tête de la leçon centré et les actions de chaque section dans l'ordre, mises en forme selon leur type.
+   - **Lessons.church** -- Les cartes de section exactement telles qu'elles apparaissent sur le site.
+4. Cliquez sur **Print** pour l'envoyer à votre imprimante ou l'enregistrer en PDF, puis sur **Close**.
 
-Le guide affiche chaque section sous forme de parcours étape par étape. Les bénévoles peuvent le faire défiler sur un téléphone, une tablette ou un ordinateur pendant le cours.
+Les coordonnateurs peuvent aussi imprimer une leçon planifiée depuis le portail : ouvrez l'entrée du calendrier et cliquez sur **Aperçu / Imprimer**, ce qui ouvre la leçon dans le générateur de format de leçon ouverte avec le même bouton **Print Preview**.
 
-## Imprimer les guides
+## Partager les leçons avec les bénévoles
 
-Si vos bénévoles préfèrent une copie papier, vous pouvez imprimer n'importe quel guide directement depuis le navigateur.
-
-1. Ouvrez le guide pour le rôle souhaité.
-2. Utilisez la fonction **Imprimer** de votre navigateur (**Ctrl+P** ou **Cmd+P**).
-3. Imprimez la page ou enregistrez-la en PDF pour la distribuer ultérieurement.
-
-:::tip
-Partagez les liens des guides avec vos bénévoles à l'avance afin qu'ils puissent consulter leurs instructions avant le cours. Une lecture rapide pendant la semaine aide chacun à se sentir plus préparé le dimanche matin.
-:::
+- **Lien vers la leçon** -- Copiez l'adresse de la page de la leçon et envoyez-la. Les bénévoles n'ont pas besoin de compte pour l'ouvrir.
+- **Partager la page des leçons à venir** -- Chaque classe dispose d'une page publique listant ses quatre prochaines leçons planifiées. Voir [Pages de classe, flux et groupes B1](../classrooms/sharing-and-feeds.md).
+- **Utiliser l'application B1** -- Liez la classe à une équipe de bénévoles, et les membres de l'équipe ouvrent la leçon en cours depuis l'onglet **Leçons**. Voir [Enseigner depuis l'application B1](./b1-teacher-view.md).
 
 ## Rôles multiples
 
-Certaines leçons comportent plusieurs rôles -- par exemple, un enseignant principal, un animateur de petit groupe et un bénévole technique. Chaque rôle a son propre guide, de sorte que vous pouvez avoir autant de guides spécialisés que la leçon le requiert.
+Certaines leçons comportent plusieurs rôles -- par exemple, un enseignant principal, un animateur de petit groupe et un bénévole technique. Comme leurs actions sont regroupées, une copie imprimée peut être surlignée une fois par personne. Pour voir exactement quelles actions appartiennent à quel rôle, ouvrez la page **Customize** de la leçon depuis le calendrier de la classe.
 
 :::info
-Si un rôle ne s'applique pas à votre salle de classe, vous pouvez le masquer en utilisant les fonctionnalités de [personnalisation](../customization/customizing-lessons.md) afin que vos bénévoles ne voient que les rôles qui les concernent.
+Si un rôle ne s'applique pas à votre salle de classe, vous pouvez le retirer en utilisant les fonctionnalités de [personnalisation](../customization/customizing-lessons.md) afin que ses actions disparaissent de la leçon dans l'application B1.
 :::
 
 ## Articles connexes
 
-- [Mode présentation](./presenter-mode.md) -- Afficher la leçon sur un écran pendant que les bénévoles suivent leurs guides
+- [Mode présentation](./presenter-mode.md) -- Afficher les médias de la leçon sur un écran pendant que les bénévoles suivent leurs guides
 - [Téléchargements et documents](./downloads.md) -- Imprimer des fiches d'activités et des documents pour votre cours
+- [Outils de format de leçon ouverte](../admin/open-lesson-tools.md) -- Le générateur qui s'ouvre depuis Aperçu / Imprimer

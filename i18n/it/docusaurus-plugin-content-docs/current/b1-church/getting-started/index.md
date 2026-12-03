@@ -52,6 +52,9 @@ B1.church funziona in qualsiasi browser mobile. Per un'esperienza più simile a 
 
 ## Prossimi passi {#next-steps}
 
-- [Accedere](./logging-in.md) -- Scopri come effettuare l'accesso e gestire la tua sessione.
+- [Accedere](./logging-in.md) -- Scopri come effettuare l'accesso (con la password o con un codice via email) e gestire la tua sessione.
 - [Navigare in B1App](./navigating.md) -- Orientati nel portale membri.
 - [Installare come app (PWA)](./installing-pwa.md) -- Aggiungi B1.church alla schermata Home del tuo telefono.
+- [La pagina Me](./me-page.md) -- Tutto ciò che ti aspetta, oltre a [I miei compiti](./my-tasks.md), [I miei moduli](./my-forms.md) e [Le mie presenze](./my-attendance.md).
+- [Compilare i moduli](./filling-out-forms.md) -- Rispondi a un modulo che la chiesa ha condiviso tramite link, codice QR o in un gruppo.
+- [Modificare il tuo profilo](./editing-your-profile.md) e [Preferenze di notifica](./notification-preferences.md) -- Tieni i tuoi dati e gli avvisi come li preferisci.

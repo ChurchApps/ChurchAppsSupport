@@ -13,7 +13,7 @@ description: "ChurchApps B1에 연결하는 모든 방법을 정리한 지도: R
 
 ## 한눈에 보는 영역
 
-밖으로 나가거나 안으로 들어오는 방법은 여섯 가지이며, 모두 같은 인증 계층을 공유합니다.
+밖으로 나가거나 안으로 들어오는 방법은 여섯 가지이며 모두 같은 인증 계층을 공유하고, 자격 증명이 전혀 필요 없는 [임베드](#embeds)가 더해집니다:
 
 - **[REST API](../api/api-keys.md)** — 전체 제품 영역. 어떤 언어에서든 bearer 토큰으로 호출할 수 있습니다.
 - **[API 키](../api/api-keys.md)** — 가장 간단한 자격 증명. 한 교회의 한 사람에게 묶이는 `cak_…` 토큰입니다.
@@ -22,7 +22,7 @@ description: "ChurchApps B1에 연결하는 모든 방법을 정리한 지도: R
 - **[MCP 서버](../api/mcp.md)** — `/mcp`에서 REST API를 감싸는 AI 대상 래퍼.
 - **[콘텐츠 제공업체](../freeplay-content-provider.md)** — 외부 미디어 라이브러리가 FreePlay와 B1 앱으로 들어오는 인바운드 경로.
 
-콘텐츠 제공업체를 제외한 모든 것은 단일 모놀리식 API([Api](https://github.com/ChurchApps/Api) 저장소)가 제공하며, 이 API의 모듈은 `/membership`, `/giving`, `/attendance`, `/content`, `/messaging`, `/doing`, `/reporting`, `/mcp` 같은 고정된 기본 경로에 마운트됩니다.
+콘텐츠 제공업체와 임베드를 제외한 모든 것은 단일 모놀리식 API([Api](https://github.com/ChurchApps/Api) 저장소)가 제공하며, 이 API의 모듈은 `/membership`, `/giving`, `/attendance`, `/content`, `/messaging`, `/doing`, `/reporting`, `/mcp` 같은 고정된 기본 경로에 마운트됩니다.
 
 ## 전체 연결 구조
 
@@ -30,9 +30,9 @@ description: "ChurchApps B1에 연결하는 모든 방법을 정리한 지도: R
    ┌─────────────────────┐                          ┌───────────────────────────────────────┐
    │  Third-party app     │   Bearer  cak_… / JWT    │              B1 API (Api)              │
    │  · server / SaaS     │ ───────────────────────▶ │  ┌─────────────────────────────────┐  │
-   │  · Zapier / Make     │                          │  │ CustomAuthProvider.getUser()    │  │
-   │  · Google Sheets     │                          │  │   cak_ key ─┐                    │  │
-   │  · CLI / scripts     │                          │  │   OAuth JWT ┴▶ Principal          │  │
+   │  · Zapier            │                          │  │ CustomAuthProvider.getUser()    │  │
+   │  · CLI / scripts     │                          │  │   cak_ key ─┐                    │  │
+   │                      │                          │  │   OAuth JWT ┴▶ Principal          │  │
    │  · AI client (MCP)   │ ─── POST /mcp ──────────▶ │  │   scopes filter → permissions[] │  │
    └─────────────────────┘                          │  └────────────────┬────────────────┘  │
              ▲                                        │                   ▼                    │
@@ -91,7 +91,7 @@ OAuth 액세스 토큰은 로그인 JWT와 바이트 단위로 같은 형태입�
 
 ### API 키
 
-`cak_<prefix>.<secret>` 형식의 개인 액세스 토큰으로, **B1Admin → Settings → Developer → API Keys**에서 만듭니다. SHA-256 해시만 저장되며, 원본 키는 한 번만 표시됩니다. `/membership/apiKeys`(`Api/src/modules/membership/controllers/ApiKeyController.ts`)에서 관리합니다. 한 교회의 자체 스크립트나 Zapier, Make, Google Sheets 같은 커넥터에 가장 적합합니다. → **[API 키](../api/api-keys.md)**
+`cak_<prefix>.<secret>` 형식의 개인 액세스 토큰으로, **B1Admin → Settings → Developer → API Keys**에서 만듭니다. SHA-256 해시만 저장되며, 원본 키는 한 번만 표시됩니다. `/membership/apiKeys`(`Api/src/modules/membership/controllers/ApiKeyController.ts`)에서 관리합니다. 한 교회의 자체 스크립트나 Zapier 같은 커넥터에 가장 적합합니다. → **[API 키](../api/api-keys.md)**
 
 ### OAuth 2.0 및 연결된 앱
 
@@ -119,6 +119,10 @@ OAuth 액세스 토큰은 로그인 JWT와 바이트 단위로 같은 형태입�
 
 **연간 계획**도 이 경로를 사용합니다. 커리큘럼 발행자(`lessons.edit` 권한 보유)는 Lessons.church 관리자에서 순서가 있는 1/2/3주차 시퀀스를 유지합니다(`LessonsApi` 테이블 `yearPlans` / `yearPlanWeeks`이며, 선택적인 `startMonth`와 주차별 `anchor`인 `easter` / `christmas`를 가집니다). LessonsApi의 `GET /yearPlans/public`은 공개 계획을 익명으로 제공하며, 각 주차의 프로그램/학습/장소를 레슨 트리에서 채웁니다. B1Admin의 **Serving → Plans → Schedule Lesson → Apply Year Plan**이 이 엔드포인트를 사용하여, 포함된 주차마다 DoingApi 계획 하나를 씁니다(`providerId=lessonschurch`, `providerPlanId=/lessons/{programId}/{studyId}/{lessonId}/{venueId}`). `startMonth`가 있는 계획은 고정된 주차를 선택한 연도에 맞춰 해석하고(부활절은 그레고리력 계산법, 성탄절은 12월 25일 이전이나 당일의 일요일), 그 사이의 기간을 채웁니다. `startMonth`가 없는 계획은 여전히 N주차를 `startDate + (N−1)×7`일에 매핑합니다. 외부 OLF 제공업체의 주차나 경로가 불완전한 주차는 적용 시점에 건너뜁니다. 교회는 생성된 계획을 다른 계획처럼 편집하며, FreePlay는 계획에 있는 것을 재생합니다.
 
+### 임베드 {#embeds}
+
+교회는 자체 웹사이트에 B1App 페이지 세 가지를 프레임으로 넣을 수 있습니다: `/embed/donate`, `/embed/forms/{id}`, `/embed/calendar/{id}`(`B1App/src/app/[sdSlug]/embed/`). 공개 콘텐츠 설정 `embedDomains`에는 그 웹사이트의 호스트 이름이 나열됩니다(최대 10개이며, `B1App/src/helpers/embed.ts`의 `parseEmbedDomains`가 파싱하고, B1Admin은 `src/helpers/embedDomains.ts`에서 이를 그대로 반영합니다). B1App 미들웨어는 각 호스트 이름에 대해 `https://{host}`와 `https://*.{host}`를 Content-Security-Policy의 `frame-ancestors` 지시문에 추가하며, 이는 정확히 일치하는 이 세 경로에만 적용됩니다. 그 밖의 경로는 기본 정책을 유지합니다. 이 페이지들은 익명으로 렌더링되며(세션 복원, 분석, 사용자 지정 JavaScript 없음), `X-Robots-Tag: noindex, nofollow` 헤더와 함께 전송되고, 내용의 크기가 바뀔 때마다 부모 창에 `{ type: "b1-embed-height", height }` 메시지를 보냅니다. B1Admin의 `src/helpers/embedCode.ts`에 있는 스니펫은 이 메시지를 사용해 iframe 크기를 맞춥니다. → **[내 웹사이트에 B1 임베드하기](../../b1-admin/website/embedding.md)**
+
 ## 요약
 
 | 영역 | 인증 방식 | 방향 | 구현 위치 | 참고 |
@@ -129,6 +133,7 @@ OAuth 액세스 토큰은 로그인 JWT와 바이트 단위로 같은 형태입�
 | 웹훅 | 웹훅별 비밀, HMAC-SHA256 서명 | 아웃바운드 | `Api/src/shared/webhooks/` + `WebhookController.ts` | [웹훅](../api/webhooks.md) |
 | MCP 서버 | `Bearer` JWT, OAuth JWT(`/.well-known`으로 발견), 또는 `cak_…` 키 | 인바운드(AI) | `Api/src/modules/mcp/` | [MCP 서버](../api/mcp.md) |
 | 콘텐츠 제공업체 | 제공업체별: 없음 / OAuth PKCE / 디바이스 / 폼 | 인바운드 콘텐츠 | `Packages/content-providers/` | [콘텐츠 제공업체](../freeplay-content-provider.md) |
+| 임베드 | 없음(익명 페이지; `embedDomains`로 프레임 제한) | 아웃바운드(프레임된 페이지) | `B1App/src/app/[sdSlug]/embed/` + `src/middleware.ts` | [임베드](../../b1-admin/website/embedding.md) |
 
 ## 기본 제공 커넥터
 
@@ -136,8 +141,7 @@ OAuth 액세스 토큰은 로그인 JWT와 바이트 단위로 같은 형태입�
 
 - **[Slack & Discord](/docs/b1-admin/integrations/slack-discord)** — 웹훅 `connectorType`이 표준 봉투를 채팅 메시지 형태로 바꿉니다. 제3자 계정 없이 B1Admin에서 전부 설정합니다.
 - **[Mailchimp](/docs/b1-admin/integrations/services/mailchimp)** — 사람을 Mailchimp 대상자에 동기화하고, 그룹/목록 멤버십을 태그에 매핑하는 `mailchimp` connectorType(`Api/src/shared/webhooks/MailchimpConnector.ts`). 채팅 커넥터와 달리, 교회가 제공한 URL로 POST하는 대신 이벤트마다 자체 인증 요청(upsert/archive/tag)을 보냅니다. API 키와 대상자 ID는 `webhooks.connectorConfig`에 암호화되어 저장됩니다. 단방향이며, 표준 병합 필드만 사용합니다.
-- **[Zapier](/docs/b1-admin/integrations/zapier)** 및 **[Make](/docs/b1-admin/integrations/make)** — 웹훅 이벤트에서 트리거되고 REST API로 동작합니다. Zap/시나리오가 켜질 때 자체 웹훅을 등록합니다(`settings:write` 권한이 있는 키 필요). Zapier 앱의 소스는 `Integrations` 저장소의 `zapier/` 아래에 있습니다(Zapier CLI, `zapier push`로 배포).
-- **[Google Sheets](/docs/b1-admin/integrations/google-sheets)** — API 키로 인증되는 애드온으로, 사람/헌금/그룹/출석을 요청 시 내보냅니다.
+- **[Zapier](/docs/b1-admin/integrations/zapier)** — 웹훅 이벤트마다 하나의 REST 훅 트리거(25개 전부이며, `WebhookEvents.ts`의 순서를 따르는 `TRIGGERS` 표에서 생성됨)와, REST API를 호출하는 작업(사람 생성 및 업데이트, 헌금 추가, 그룹 구성원 추가 및 제거, 사람 찾기)과 검색(사람 찾기, 그룹 찾기, 사람 찾기 또는 생성)을 제공합니다. Zap이 켜질 때 자체 웹훅을 등록합니다(`settings:write` 권한이 있는 키 필요). Zapier 앱의 소스는 `Integrations` 저장소의 `zapier/` 아래에 있습니다(Zapier CLI, `zapier-platform push`로 배포).
 - **[Claude](/docs/b1-admin/integrations/claude)** 및 **[ChatGPT](/docs/b1-admin/integrations/chatgpt)** — `/mcp`를 가리키는 MCP 클라이언트입니다.
 
 자체 코드를 위해서는 **[`@churchapps/integration-sdk`](https://www.npmjs.com/package/@churchapps/integration-sdk)**(`Packages/integration-sdk`)가 이 모든 것을 감쌉니다. 타입이 지정된 REST 클라이언트, OAuth 클라이언트(인증 코드 / 리프레시 / 디바이스 플로우), Express 미들웨어를 갖춘 HMAC 웹훅 검증기를 제공합니다.

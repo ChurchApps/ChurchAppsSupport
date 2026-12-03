@@ -25,24 +25,35 @@ Bla gjennom ledige frivillige verv og meld deg selv på kommende gudstjenester d
 1. Gå til siden **Frivillige muligheter** (`/volunteer`) på menighetens B1.church-nettsted. I medlemsportalen trykker du på **Meld deg på til tjeneste** på skjermen **Planer** for å åpne skjermen **Frivillig** i stedet.
 2. Du ser en liste over kommende tjenesteplaner med ledige frivillige verv. Hvis menigheten din bare viser den neste uken for hver type plan, vises senere uker når den gjeldende har passert.
 3. Hver plan viser **planens navn**, **tjenestedato** og **tjenestetidspunkter**, hvor mange plasser som er ledige (eller **Full**), og en linje som viser hvor mange verv som er fylt. Tjenestedatoen er planens faktiske kalenderdato, uansett hvilken tidssone du er i. På nettstedet vises hvert ledig verv med hvor mange plasser det har ledig. I medlemsportalen trykker du på **Ledige plasser** for å skjule planer som allerede er fulle.
-4. Klikk på **Se og meld deg på** på nettstedet (eller trykk på planen i medlemsportalen) for å se vervene.
+4. Klikk på **Se og meld deg på** på nettstedet (knappen vises bare så lenge planen fortsatt har ledige plasser) eller trykk på planen i medlemsportalen for å se vervene.
 
-Innenfor en plan er verv gruppert etter kategori (for eksempel «Band», «Gjestfrihet», «Barnearbeid») og deretter listet etter navn. Hvert verv viser:
+I medlemsportalen har skjermen **Frivillig** overskriften «One-time ways to help at» og menighetens navn, og hver plan lister navnene på de ledige vervene. Bruk knappene **All** / **Open spots** for å vise eller skjule planer som allerede er fulle. Hvis det ikke er noe å melde seg på, står det «There are no volunteer opportunities available right now. Check back soon!» (eller «Every opportunity is full right now.» når filteret skjuler alt).
+
+Innenfor en plan vises eventuelle notater som planens oppretter har skrevet, først. Verv er gruppert etter kategori (for eksempel «Band», «Gjestfrihet», «Barnearbeid»; verv uten kategori listes under **General**) og deretter listet etter navn. Hvert verv viser:
 
 - **Vervets navn** -- Rollen du skal fylle, for eksempel «Trommeslager», «Velkomstvert» eller «Kaffeservitør».
 - **Beskrivelse** -- Detaljer om rollen, hvis administratoren har lagt til det.
 - **Ledige plasser** -- Hvor mange plasser som er fylt, og hvor mange som gjenstår (for eksempel «2 av 2 plasser ledig» på nettstedet, eller «0 av 2 fylt» i medlemsportalen).
 - **Hvem som har meldt seg på** -- Hvis menigheten din har slått på **Vis navn på frivillige på påmeldingssiden** for planen, lister en linje «Påmeldt:» navnene på personene som allerede tjenestegjør i vervet. Navnene vises bare når du er logget inn.
 
+### Konfliktmerker i medlemsportalen {#conflict-flags-in-the-member-portal}
+
+Når du åpner en plan fra **Meld deg på til tjeneste** i medlemsportalen, sjekker B1 den mot din egne timeplan:
+
+- Hvis du allerede tjenestegjør den dagen, viser ledige verv merket **Serving that day**, og en merknad øverst sier «You're already serving that day» sammen med vervet du har.
+- Hvis datoen faller innenfor en av dine [blokkeringsdatoer](../plans/viewing-plans.md#the-plans-page), viser ledige verv merket **Blocked out**, og en merknad sier «This date is in your blockout dates.»
+
+Disse merkene er bare et varsel. Du kan fortsatt melde deg på hvis du vil. De vises ikke på verv du allerede har tatt, eller som er fulle, og en oppgave du har takket nei til, teller ikke som at du tjenestegjør den dagen.
+
 ## Melde deg på {#signing-up}
 
 1. Finn et verv du vil melde deg frivillig til.
 2. Klikk på knappen **Meld meg på** ved siden av vervet.
-3. En bekreftelse vises: «Du er påmeldt! Takk for at du melder deg frivillig.» (i medlemsportalen: «Du er påmeldt!»).
+3. Knappen viser **Signing Up...** mens påmeldingen lagres, og deretter vises en bekreftelse: «Du er påmeldt! Takk for at du melder deg frivillig.» (i medlemsportalen: «Du er påmeldt!»). Hvis noen tok den siste plassen først, ser du i stedet «This position is full.» («This position is now full.» på nettstedet).
 4. Vervet viser nå en grønn merkelapp **Du er påmeldt** (**Påmeldt** i medlemsportalen) og en knapp for **Fjern**.
 
 :::info
-Du må være innlogget for å melde deg på. Hvis du ikke er innlogget, viser siden «Logg inn for å melde deg på et verv.» med en lenke til innlogging, og knappene **Meld meg på** er deaktivert.
+Du må være innlogget for å melde deg på. Hvis du ikke er innlogget, viser nettstedet «Log in to sign up for a position.» med en lenke til innlogging, medlemsportalen viser «Sign in to sign up for a position.», og knappene **Meld meg på** er deaktivert.
 :::
 
 ## Fjerne en påmelding {#removing-a-signup}

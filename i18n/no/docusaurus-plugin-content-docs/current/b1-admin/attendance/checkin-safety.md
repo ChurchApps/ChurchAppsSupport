@@ -37,7 +37,7 @@ Den samme seksjonen **Innsjekkingskapasitet** på gruppen inneholder regler for 
 
 Frivillige teller med i disse reglene når de sjekker inn med typen **Frivillig** på kiosken (se [Innsjekkingstyper](#check-in-types) nedenfor).
 
-### Velge mellom advarsel og blokkering
+### Velge mellom advarsel og blokkering {#choosing-warn-vs-block}
 
 Hvor strengt forholdstallene håndheves, er en innstilling for hele menigheten:
 
@@ -52,14 +52,14 @@ Kapasitet og Stengt for innsjekking er alltid harde grenser – valget mellom ad
 
 ## Innsjekkingstyper {#check-in-types}
 
-Hver innsjekking registrerer om personen er **Medlem**, **Gjest** eller **Frivillig**. Typen velges med knapper på kioskens husstandsskjerm (Medlem er standard). Typene inngår i sikkerhetsreglene – frivillige gir dekning for forholdstallene, og gjester teller mot rommets gjestekapasitet.
+Hver innsjekking registrerer om personen er **Medlem**, **Gjest** eller **Frivillig**. Typen velges med knapper på kioskens husstandsskjerm (Medlem er standard); på en [bemannet stasjon](../../b1-checkin/getting-started/admin-settings.md) er det den frivillige som betjener kiosken som velger typen. Typene inngår i sikkerhetsreglene – frivillige gir dekning for forholdstallene, og gjester teller mot rommets gjestekapasitet.
 
 ## Veiledning om alder og klassetrinn for rom {#age-and-grade-room-guidance}
 
 Du kan angi alders- eller klassetrinnsgrenser for hvert rom, slik at kiosken veileder familiene til passende rom:
 
 - I gruppens innstillinger bruker du seksjonen **Alder og klassetrinn** til å angi laveste/høyeste alder (år og måneder) og/eller klassetrinn for rommet.
-- På kiosken utheves rom som barnet passer inn i, og rom som barnet ikke passer inn i, dempes. Et nedtonet rom kan likevel velges med bekreftelse fra en medarbeider – veiledningen blokkerer aldri helt.
+- På kiosken utheves rom som barnet passer inn i, og rom som barnet ikke passer inn i, dempes. Et nedtonet rom kan likevel velges med bekreftelse fra en medarbeider – veiledningen blokkerer aldri helt. Kiosken merker hvert rom **Eligible**, **Outside age range** eller **Closed**; se [Veiledning om alder og klassetrinn](../../b1-checkin/check-in/group-assignment.md#age-and-grade-guidance).
 
 Klassetrinn rulleres på menighetens **dato for opprykk**:
 
@@ -78,11 +78,13 @@ Hver husstand kan ha en liste over personer som har – eller ikke har – lov t
 
 Klikk på en persons statusmerke på kortet for å bytte mellom Betrodd og Ikke autorisert.
 
+Når en henteperson ble lagt til fra personsøket (og dermed er koblet til en personpost), vises telefonnummeret under navnet på kortet **Henting**: mobilnummeret, eller hjemme- eller jobbnummeret hvis det ikke finnes mobilnummer. Klikk på det for å ringe. Personer som bare er lagt til med navn, viser ikke noe telefonnummer.
+
 :::tip
 Legg til bilder av betrodde hentepersoner når det er mulig – utsjekkingsskjermen viser bildet, slik at frivillige kan se at personen som står foran dem, er den rette.
 :::
 
-## Tilkalling av foresatte og nødvarsling
+## Tilkalling av foresatte og nødvarsling {#page-a-parent-and-emergency-broadcast}
 
 Begge funksjonene sender tekstmeldinger via menighetens tilkoblede tekstmeldingstjeneste – det finnes ingen innebygd SMS-tjeneste, så en av de støttede tjenestene må settes opp først.
 
@@ -92,6 +94,13 @@ Begge funksjonene sender tekstmeldinger via menighetens tilkoblede tekstmeldings
 Personer som har reservert seg mot tekstmeldinger, eller som ikke har registrert mobilnummer, hoppes automatisk over – kiosken viser hvor mange meldinger som ble sendt og hvor mange som ble hoppet over.
 
 Se gjennomgangen fra kioskens side i [Utsjekking og barnesikkerhet](../../b1-checkin/check-in/checking-out.md).
+
+## Gjennomgang av utsjekkinger
+
+Ved en bemannet kioskstasjon finner medarbeiderne familien via sikkerhetskoden, eller etter etternavn eller telefonnummer når hentelappen mangler, og kan sjekke ut noen av barna mens andre blir værende. Hver utsjekking registrerer tidspunktet og hvem som hentet barnet. Medarbeidere kan se dette i B1 Admin:
+
+- **I dag, per rom** -- På siden Attendance klikker du på **Today** ved siden av et rom for å se hvem som fortsatt er der, og hvem som er hentet. Se [Se hvem som er i et rom i dag](index.md#seeing-who-is-in-a-room-today).
+- **Per økt eller person** -- Oppmøtelisten for økten og hver persons oppmøtehistorikk viser **Checked In By**, **Checked Out** og **Picked Up By**. Se [Detaljer om innsjekking](recording-attendance.md#check-in-details).
 
 ## Relaterte artikler
 

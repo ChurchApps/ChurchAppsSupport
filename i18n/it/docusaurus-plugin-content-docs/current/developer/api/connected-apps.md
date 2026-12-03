@@ -107,7 +107,7 @@ Usalo quando il dispositivo non ha un browser. Definito da RFC 8628.
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 
@@ -143,7 +143,7 @@ I refresh token ruotano, ma quello vecchio non viene scartato subito. Se un clie
 
 Un token di accesso è un JWT emesso da B1, identico a quello che un utente otterrebbe da `POST /membership/users/login` — stesso claim di permessi modulare, stesso comportamento di `checkAccess` in ogni controller — **tranne** che l'array dei permessi è stato filtrato tramite gli scope concessi al momento dell'emissione. Un token di accesso con scope non può fare nulla che una chiave API con scope simili non possa fare, e non esiste un "percorso OAuth" separato in nessun controller; `actionWrapper` non sa se il portatore è una persona, una chiave API o un client OAuth.
 
-## App connesse (per l'utente)
+## App connesse (per l'utente) {#connected-apps-user-facing}
 
 Dal punto di vista di un amministratore di chiesa, "App connesse" è l'elenco delle app a cui è stato concesso l'accesso alla sua chiesa. Ogni riga è una coppia `(OAuthClient, OAuthToken)` attiva.
 

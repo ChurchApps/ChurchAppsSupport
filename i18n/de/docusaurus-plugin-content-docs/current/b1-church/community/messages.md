@@ -27,8 +27,8 @@ Die Seite **Nachrichten** listet deine Unterhaltungen auf, die neuesten zuerst. 
 
 ## Eine Unterhaltung beginnen {#starting-a-conversation}
 
-1. Tippe auf der Seite Nachrichten auf **Neue Nachricht** (oder auf **Neue Nachricht** im Glockenfenster).
-2. Deine **Zuletzt verwendeten** Kontakte werden zuerst aufgelistet. Um jemand anderen zu finden, gib seinen Namen in **Person zum Schreiben suchen** ein und wähle ihn unter **Treffer** aus.
+1. Tippe auf der Seite Nachrichten auf **Neue Nachricht** (oder auf **Neue Nachricht** im Glockenfenster oder auf das Symbol zum Hinzufügen einer Person oben in einer geöffneten Unterhaltung). Der Bildschirm **Neue Nachricht** sagt „Wähle jemanden aus dem Verzeichnis“.
+2. Deine **Zuletzt verwendeten** Kontakte werden zuerst aufgelistet. Um jemand anderen zu finden, gib seinen Namen in **Person zum Schreiben suchen** ein und wähle ihn unter **Treffer** aus („Keine Treffer gefunden.“, wenn niemand passt).
 3. Schreibe deine Nachricht und tippe auf die Sendeschaltfläche.
 
 Du kannst eine Unterhaltung auch aus dem Profil einer Person im [Mitgliederverzeichnis](./member-directory.md#viewing-a-member-profile) starten, indem du auf **Nachricht** tippst.
@@ -39,7 +39,7 @@ Schreibe in das Feld **Nachricht eingeben…** unten in der Unterhaltung. Tippe 
 
 Um Text fett oder kursiv zu formatieren oder eine Liste hinzuzufügen, markiere ihn und nutze die Schaltflächenleiste unter dem Nachrichtenfeld -- genauso wie im [Gruppenchat](../groups/conversations.md#formatting-your-message).
 
-Neue Nachrichten erscheinen für beide Personen sofort, solange die Unterhaltung geöffnet ist, und jede Nachricht zeigt an, wann sie gesendet wurde. Tippe oben in der Unterhaltung auf den Namen der Person, um ihr Verzeichnisprofil zu öffnen.
+Neue Nachrichten erscheinen für beide Personen sofort, solange die Unterhaltung geöffnet ist, und jede Nachricht zeigt an, wann sie gesendet wurde („jetzt“ für die letzte Minute). Ein Link auf ein Bild zeigt das Bild selbst. Eine brandneue Unterhaltung beginnt mit „Beginne die Unterhaltung mit“ und dem Namen der Person. Tippe oben in der Unterhaltung auf den Namen der Person, um ihr Verzeichnisprofil zu öffnen.
 
 ## Deine Nachrichten bearbeiten oder löschen {#editing-or-deleting-your-messages}
 
@@ -56,7 +56,8 @@ Tippe auf der Seite Nachrichten auf das Papierkorb-Symbol neben einer Unterhaltu
 
 ## Wenn du jemandem keine Nachricht senden kannst {#when-you-cant-message-someone}
 
-- Wenn eine Person unterhalb des [Mindestalters für private Nachrichten](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) deiner Gemeinde liegt, hat ihr Profil keine Schaltfläche **Nachricht**, und in einer Unterhaltung mit ihr erscheint anstelle eines Nachrichtenfelds der Hinweis "Nachrichten sind für dieses Profil nicht verfügbar."
+- Wenn eine Person unterhalb des [Mindestalters für private Nachrichten](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) deiner Gemeinde liegt, hat ihr Profil keine Schaltfläche **Nachricht**, sie erscheint nicht unter **Treffer** auf dem Bildschirm Neue Nachricht, und eine neue Unterhaltung mit ihr zeigt anstelle eines Nachrichtenfelds den Hinweis "Nachrichten sind für dieses Profil nicht verfügbar." Eine Unterhaltung, die schon vor der Regel bestand, bleibt geöffnet.
+- Wenn jemand sich im Verzeichnis ausgeblendet hat, zeigt sein Profil keine Schaltflächen **Nachricht**, **Anrufen** oder **Text**.
 - Wenn eine Nachricht nicht gesendet werden kann, siehst du "Nachricht konnte nicht gesendet werden." Prüfe deine Verbindung und versuche es erneut.
 
 ## Dein Posteingang {#your-inbox}
@@ -64,10 +65,10 @@ Tippe auf der Seite Nachrichten auf das Papierkorb-Symbol neben einer Unterhaltu
 Tippe unten im Glockenfenster auf **Alle anzeigen** oder auf deiner Ich-Seite auf **Posteingang öffnen**, um deinen **Posteingang** (`/mobile/notifications`) zu öffnen. Unter dem Titel wird angezeigt, wie viele ungelesene Nachrichten und neue Benachrichtigungen du hast, mit einer Schaltfläche **Benachrichtigungseinstellungen**, um festzulegen, [worüber du benachrichtigt wirst](../getting-started/notification-preferences.md).
 
 - **Nachrichten** -- deine neuesten Unterhaltungen, mit **Alle Nachrichten anzeigen**, um die Seite Nachrichten zu öffnen.
-- **Benachrichtigungen** -- deine neuesten Benachrichtigungen, ungelesene mit einem Abzeichen **Neu**. Tippe auf eine Benachrichtigung, um zur Gruppe, zum Plan, zur Unterhaltung oder zur Seite zu gelangen, von der sie stammt.
+- **Benachrichtigungen** -- deine neuesten Benachrichtigungen, ungelesene mit einem Abzeichen **Neu**, und oben ein Link **Alle löschen**. Tippe auf eine Benachrichtigung, um zur Gruppe, zum Plan, zur Unterhaltung oder zur Seite zu gelangen, von der sie stammt -- eine Ankündigung oder Leiternotiz öffnet den Chat dieser Gruppe im richtigen Bereich, eine Entscheidung zu einer Veranstaltungsanfrage öffnet **Meine Anfragen**, eine Aufgabe oder Karte öffnet **Meine Aufgaben**, und ein Link auf eine Notiz in B1 Admin öffnet sich in einem neuen Tab.
 - **Push-Benachrichtigungen** -- Schalte Push-Benachrichtigungen für das Gerät, das du gerade verwendest, ein oder aus. Siehe [Push-Benachrichtigungen auf diesem Gerät](../getting-started/notification-preferences.md#push-notifications-on-this-device).
 
-Tippe auf **Alle Benachrichtigungen anzeigen**, um jede Benachrichtigung zu sehen, gruppiert unter **Heute**, **Diese Woche** und **Früher**. Tippe auf **Ungelesen**, um nur die noch nicht gelesenen anzuzeigen, oder auf **Alle**, um wieder alles zu sehen. Tippe auf das Papierkorb-Symbol neben einer Benachrichtigung, um sie zu löschen, oder auf **Alle löschen** und bestätige, um jede Benachrichtigung in deiner Liste dauerhaft zu entfernen. Tippe auf **Zurück zum Posteingang**, um zurückzukehren.
+Tippe auf **Alle Benachrichtigungen anzeigen** (erscheint, sobald du mindestens eine hast), um jede Benachrichtigung zu sehen, gruppiert unter **Heute**, **Diese Woche** und **Früher**. Tippe auf **Ungelesen** (mit der Anzahl, zum Beispiel „Ungelesen · 3“), um nur die noch nicht gelesenen anzuzeigen („Keine ungelesenen Benachrichtigungen.“, wenn keine da sind), oder auf **Alle**, um wieder alles zu sehen. Tippe auf das Papierkorb-Symbol neben einer Benachrichtigung, um sie zu löschen, oder auf **Alle löschen** und bestätige, um jede Benachrichtigung in deiner Liste dauerhaft zu entfernen. Tippe auf **Zurück zum Posteingang**, um zurückzukehren.
 
 ## Verwandte Artikel {#related-articles}
 

@@ -1,69 +1,62 @@
 ---
 title: "Downloads e Materiais"
-description: "Encontre e baixe fichas de atividades, guias do líder e PDFs imprimíveis anexados às lições, estudos ou programas do Lessons.church para sua turma."
+description: "Encontre e baixe os pacotes zip de fichas de atividades imprimíveis, guias do líder e arquivos de vídeo listados na barra lateral de Downloads de uma lição do Lessons.church."
 ---
 
 # Downloads e Materiais
 
 <div class="article-intro">
 
-As lições no Lessons.church vêm com recursos para download que você pode imprimir ou compartilhar digitalmente. Esses materiais apoiam o conteúdo da lição e dão aos seus voluntários e alunos algo tangível para trabalhar durante e após a aula.
+As lições no Lessons.church vêm com recursos para download que você pode imprimir ou compartilhar digitalmente. Esses materiais apoiam o conteúdo da lição e dão aos seus voluntários e alunos algo tangível para usar durante e depois da aula.
 
 </div>
 
 <div class="prereqs">
 <h4>Antes de Começar</h4>
 
-- [Navegue até uma lição](../browsing/viewing-lessons.md) ou abra uma lição agendada do [cronograma da sala de aula](../classrooms/scheduling-lessons.md)
+- [Navegue até uma lição](../browsing/viewing-lessons.md) ou abra uma lição agendada a partir da sua [programação de salas de aula](../classrooms/scheduling-lessons.md)
 
 </div>
 
-## Tipos de Materiais
+## Tipos de materiais
 
 Dependendo da lição e do provedor, você pode encontrar recursos como:
 
-- **Folhas de atividades** -- Exercícios práticos para os alunos completarem durante a aula.
-- **Páginas para colorir** -- Páginas para impressão para faixas etárias mais jovens.
-- **Guias do líder** -- Instruções detalhadas e informações de contexto para os professores.
-- **PDFs complementares** -- Leituras adicionais, folhetos para levar para casa ou informativos para os pais.
+- **Fichas de atividades** -- Folhas práticas para os alunos completarem durante a aula.
+- **Páginas para colorir** -- Páginas imprimíveis para as faixas etárias menores.
+- **Guias do líder** -- Instruções detalhadas e informações de base para os professores.
+- **PDFs complementares** -- Leituras adicionais, folhetos para levar para casa ou materiais para os pais.
+- **Arquivos de vídeo** -- Os vídeos da lição como downloads MP4 para reprodução offline.
 
 Nem toda lição inclui todos esses materiais. Os materiais disponíveis dependem do que o provedor de conteúdo forneceu.
 
-## Onde Encontrar Downloads
+## Onde encontrar os downloads
 
-Os recursos estão disponíveis em três níveis:
+1. Abra a lição e escolha o **Local** da sua sala.
+2. Na barra lateral, localize o título **Downloads**. Cada item é um pacote (um arquivo zip, como "Mídia da Lição 1" ou "Imprimíveis") ou um vídeo, com um ícone de download.
+3. Clique em um item para baixá-lo. Descompacte os pacotes para acessar os arquivos individuais.
 
-- **Nível do programa** -- Recursos gerais que se aplicam à série de currículo inteira.
-- **Nível do estudo** -- Materiais vinculados a um estudo específico dentro de um programa.
-- **Nível da lição** -- Recursos para uma lição individual.
+A lista cobre os arquivos que aquela lição realmente usa. Os provedores anexam alguns pacotes a um estudo ou programa inteiro, e esses aparecem em cada lição que os utiliza; por isso, você não encontrará uma área de downloads separada nas páginas de programas ou estudos.
 
-Para baixar materiais:
-
-1. Navegue até a página da lição, estudo ou programa.
-2. Procure a seção de **Downloads** ou **Recursos** na página.
-3. Clique no nome do arquivo para baixá-lo no seu dispositivo.
-
-Os arquivos são geralmente em formato PDF e prontos para impressão.
-
-## Preparando-se para a Aula
+## Preparando-se para a aula
 
 Uma boa rotina é verificar os materiais para download alguns dias antes da aula:
 
 1. Abra a próxima lição e revise os downloads disponíveis.
-2. Imprima cópias suficientes de folhas de atividades e páginas para colorir para a frequência esperada.
-3. Revise o guia do líder para que você esteja familiarizado com o fluxo da lição.
-4. Separe os materiais para levar para casa para distribuir no final da aula.
+2. Imprima cópias suficientes das fichas de atividades e páginas para colorir para o número esperado de presentes.
+3. Revise o guia do líder para se familiarizar com o andamento da lição.
+4. Separe os materiais para levar para casa e entregar no fim da aula.
 
 :::info
-Alguns provedores incluem todos os seus materiais no nível do estudo em vez de anexá-los a lições individuais. Se você não encontrar downloads em uma página de lição específica, verifique a página do estudo ou programa pai.
+Os downloads são contados para que os provedores vejam como o seu currículo é usado. Você não precisa estar conectado para baixar, mas, se estiver, a sua igreja aparece nas estatísticas do provedor.
 :::
 
 :::tip
-Crie uma lista de verificação semanal para seus voluntários que inclua baixar e imprimir materiais. Isso garante que nada seja esquecido antes do domingo de manhã.
+Crie uma lista semanal de verificação para os seus voluntários que inclua baixar e imprimir os materiais. Assim, nada é esquecido antes do domingo de manhã.
 :::
 
-## Artigos Relacionados
+## Artigos relacionados
 
-- [Guias do Voluntário](./volunteer-guides.md) -- Compartilhar instruções específicas por função com sua equipe
-- [Modo Apresentador](./presenter-mode.md) -- Exibir a lição em uma tela durante a aula
-- [Visualizando Lições](../browsing/viewing-lessons.md) -- Navegar até lições e explorar seu conteúdo
+- [Guias para voluntários](./volunteer-guides.md) -- Imprima o roteiro da lição para a sua equipe
+- [Modo apresentador](./presenter-mode.md) -- Exiba a mídia da lição em uma tela durante a aula
+- [Visualizando lições](../browsing/viewing-lessons.md) -- Navegue até as lições e explore o conteúdo

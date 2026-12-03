@@ -28,7 +28,7 @@ description: "在 B1 Admin 中设置活动的推送、电子邮件和短信提�
 - 对于**已有的活动**，可在以下任一位置使用 **Reminders** 部分，并点击该部分内的 **Save** 按钮：点击日历上的活动后打开的对话框、**Edit Event** 编辑器，或活动的报名页面（**Calendars > Registrations**，然后选择该活动）。
 
 1. 开启 **Enable reminders**。
-2. 选择要发送的 **When (up to 3)**（最多 3 个时间点）：**7 days before**（提前 7 天）、**3 days before**（提前 3 天）、**1 day before**（提前 1 天）和 **Day of**（当天）。选满三个后，其余选项会被禁用，直到你取消选择其中一个。
+2. 选择要发送的 **When (up to 3)**（最多 3 个时间点）：**7 days before**（提前 7 天）、**3 days before**（提前 3 天）、**1 day before**（提前 1 天）和 **Day of**（当天）。**1 day before**（提前 1 天）默认已选中。选满三个后，其余选项会被禁用，界面会显示 "Maximum of 3 times selected"（最多只能选择 3 个时间点），直到你取消选择其中一个。没有选择任何时间点时，**Save** 按钮处于禁用状态。
 3. 设置提醒发出的 **Time of day**（时刻）（默认为 **9:00 AM**，以教会的[时区](../settings/church-settings.md#time-zone)为准）。
 4. 选择应被提醒的 **Who**（对象）（参见下文[提醒对象](#who-gets-reminded)）。
 5. 可选填写 **Message (optional)**（消息，可选）。留空则使用默认措辞，或自行撰写——你可以加入 `{{eventTitle}}`，它会被替换为活动名称。
@@ -37,7 +37,11 @@ description: "在 B1 Admin 中设置活动的推送、电子邮件和短信提�
 
 若要停止某个活动的提醒，请关闭 **Enable reminders** 并保存。
 
-对于已保存的活动，**实时预览**会在你做出更改时，大致显示将被提醒的人数、无法联系到的参与者人数，以及下一次计划发送的时间——让你在保存前确认提醒的效果。全新的活动在保存之前没有预览。
+对于已保存的活动，**实时预览**会在你做出更改时，大致显示将被提醒的人数（*~24 people will be reminded*，约 24 人将收到提醒）、无法联系到的参与者人数（*2 unlinked attendees*，2 位未关联的参与者），以及下一次计划发送的时间（*Next: Mar 3, 9:00 AM, Mar 9, 9:00 AM*）——让你在保存前确认提醒的效果。全新的活动在保存之前没有预览。
+
+### 立即发送提醒 {#send-now}
+
+在已保存的活动上，**Save** 旁边有一个 **Send now**（立即发送）按钮。点击后会立即按你所选的渠道，将提醒发送给 **Who** 设置涵盖的所有人——适用于临时更改，或忘记排定提醒的情况。只有在已保存且开启了 **Enable reminders** 的提醒后，**Send now** 才可使用；请先保存你的更改，以确保消息与收件人为最新内容。发送后会显示一行结果，例如 *Sent to 24 people*（已发送给 24 人），若开启了 **Text** 渠道，则显示 *Sent to 24 people · 20 texted, 4 skipped*（已发送给 24 人 · 20 人已发短信，4 人被跳过），并附上跳过短信的原因。立即发送不会更改已排定的提醒，它们仍会在设定的时间发出。
 
 ## 提醒对象 {#who-gets-reminded}
 
@@ -60,7 +64,7 @@ description: "在 B1 Admin 中设置活动的推送、电子邮件和短信提�
 - 定期活动会自动处理：每个即将到来的安排都会有自己的提醒。
 
 :::tip
-提醒**优先通过推送发送，以电子邮件作为备选**。如果成员已开启推送通知，他们会收到推送；否则将改为收到电子邮件。成员可以在各自的[通知偏好设置](../../b1-church/getting-started/notification-preferences.md)中，按通知类型选择希望使用的渠道。
+当 **Push** 与 **Email** 同时勾选时，每条提醒会同时以推送通知发送到成员已登录的设备，并以电子邮件发送——推送失败的人也不会因此被延后收到电子邮件。成员可以在各自的[通知偏好设置](../../b1-church/getting-started/notification-preferences.md)中，按通知类型选择实际要接收的渠道，因此，若某人已为活动提醒关闭电子邮件，则只会收到推送。
 :::
 
 ## 短信提醒 {#text-reminders}
@@ -91,5 +95,6 @@ description: "在 B1 Admin 中设置活动的推送、电子邮件和短信提�
 ## 后续步骤 {#next-steps}
 
 - [通知偏好设置](../../b1-church/getting-started/notification-preferences.md)——成员可以控制的内容
+- [管理报名](./managing-registrations.md)——也可在此设置提醒的报名页面
 - [活动报名指南](../guides/event-registration.md)——设置报名，以便提醒能够送达参与者
 - [创建日历](./creating-calendars.md)——返回日历设置

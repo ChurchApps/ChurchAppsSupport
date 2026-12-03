@@ -26,7 +26,7 @@ Naglalantad ang Zapier app ng VOMO ng apat na instant trigger at apat na aksyon.
 
 | Direksyon | Trigger | Aksyon |
 |---|---|---|
-| VOMO → B1 | VOMO Membership (nalikha) | B1: Find Person → Create Person (kung bago) |
+| VOMO → B1 | VOMO Membership (nalikha) | B1: Find or Create Person |
 | VOMO → B1 | VOMO Kiosk check-in | B1: Add Group Member sa grupong "Currently Serving", o itala bilang attendance |
 | B1 → VOMO | B1 `person.created` | VOMO: Find Organizer (ayon sa email); kung wala, custom na hakbang |
 | Alinman | VOMO Participation (mga sign-up) | B1: Add Group Member sa grupong partikular sa proyekto |
@@ -47,10 +47,10 @@ Limitado ang mga aksyon ng VOMO sa **pag-draft ng mga proyekto** at **paghahanap
 ### 2. Buuin ang Zap ng pag-sync ng membership {#2-build-the-membership-sync-zap}
 
 1. **Trigger** — VOMO: Membership (event = `created`).
-2. **Aksyon** — B1.church: Find Person, itugma ayon sa email.
+2. **Aksyon** — B1.church: Find or Create Person, itugma ayon sa email (imapa ang first name, last name, at email para sa mga bagong volunteer).
 3. **Aksyon** — B1.church: Add Group Member, idagdag ang tao mula sa hakbang 2 sa angkop na grupo ng volunteer.
 
-   Hihinto ang *Find Person* ng B1 sa Zap na may error na "No person found" kapag walang tumutugma. Para sa mga volunteer na wala pa sa B1, i-on ang error handling ng Zapier para sa Find Person step at patakbuhin ang B1.church: Create Person, pagkatapos ay Add Group Member, sa error path nito.
+   Itinutugma ng *Find or Create Person* ang buong email address at idinadagdag ang volunteer sa B1 kapag wala pang may ganoong email, kaya hindi na kailangan ng hiwalay na hakbang para sa mga volunteer na wala pa sa B1.
 4. I-on. Ang mga bagong volunteer ng VOMO ay lalabas na ngayon sa B1 na may tamang membership sa grupo.
 
 ### 3. (Opsyonal) Buuin ang Zap ng check-in sa kiosk {#3-optional-build-the-kiosk-check-in-zap}
@@ -58,8 +58,8 @@ Limitado ang mga aksyon ng VOMO sa **pag-draft ng mga proyekto** at **paghahanap
 1. **Trigger** — VOMO: Kiosk
 2. **Aksyon** — B1.church: Find Person (ayon sa email)
 3. **Aksyon** — ang pipiliin mo:
-   - *Kung ituturing na attendance* — Webhooks by Zapier POST sa endpoint na `/attendance/visits` ng B1 (wala pang first-class na *Record Attendance* action ang Zapier app ng B1). Ang B1 [API key](/docs/developer/api/api-keys) ay nasa header na `Authorization: Bearer cak_…`.
-   - *Kung ituturing na membership sa grupo* — B1.church: Add Group Member sa grupong "Currently Serving (Today)", at ang ikalawang Zap na mamaya sa araw ay magtatanggal sa kanila sa pamamagitan ng nakaiskedyul na cleanup.
+   - *Kung ituturing na attendance* — Webhooks by Zapier POST sa endpoint na `/attendance/visits` ng B1 (walang *Record Attendance* action ang Zapier app ng B1). Ang B1 [API key](/docs/developer/api/api-keys) ay nasa header na `Authorization: Bearer cak_…`.
+   - *Kung ituturing na membership sa grupo* — B1.church: Add Group Member sa grupong "Currently Serving (Today)", at ang ikalawang Zap na mamaya sa araw ay magtatanggal sa kanila gamit ang B1.church: Remove Group Member.
 
 ## Karaniwang Recipe {#common-recipes}
 
@@ -69,7 +69,7 @@ Limitado ang mga aksyon ng VOMO sa **pag-draft ng mga proyekto** at **paghahanap
 - **Aksyon** — Filter by Zapier sa project id, pagkatapos ay
 - **Aksyon** — B1.church: Add Group Member sa grupo ng B1 na ang pangalan ay tumutugma sa proyekto ng VOMO.
 
-Kapag natapos ang proyekto ng VOMO, manwal na linisin ang grupo sa B1 (o ipares ito sa trigger na *Participation deleted* na nag-aalis sa kanila).
+Kapag natapos ang proyekto ng VOMO, manwal na linisin ang grupo sa B1 (o ipares ito sa trigger na *Participation deleted* at B1.church: Remove Group Member).
 
 ### Magpadala ng text na "salamat sa pag-sign up" sa pamamagitan ng SMS {#send-a-thanks-for-signing-up-text-via-sms}
 

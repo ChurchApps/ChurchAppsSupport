@@ -55,7 +55,7 @@ Trate la URL del webhook de Slack como un secreto. Cualquiera que la tenga puede
 
 Vuelva a abrir el webhook desde la lista y haga clic en **Send Test Event**. B1 envía una muestra del primer evento que marcó; en uno o dos segundos aparecerá un mensaje como
 
-> 💝 New donation: $50.00
+> 💝 New donation: $50.00 from Sample Person
 
 en su canal de Slack, y en la tabla **Recent Deliveries** de la misma pantalla aparecerá una fila nueva con el estado `succeeded`. Listo.
 
@@ -85,15 +85,27 @@ Use el mismo botón **Send Test Event**: Discord muestra el mensaje en el canal 
 |---|---|
 | `person.created` | 👤 New person added: Jordan Rivera |
 | `person.updated` | 👤 Person updated: Jordan Rivera |
+| `person.destroyed` | 👤 A person was removed |
 | `group.created` | 👥 New group created: Tuesday Bible Study |
-| `group.member.added` | ➕ Someone was added to a group |
-| `donation.created` | 💝 New donation: $50.00 |
-| `donation.updated` | 💝 Donation updated: $75.00 |
-| `attendance.recorded` | ✅ Attendance recorded |
-| `form.submission.created` | 📝 New form submission received |
+| `group.updated` | 👥 Group updated: Tuesday Bible Study |
+| `group.destroyed` | 👥 A group was removed |
+| `group.member.added` | ➕ Jordan Rivera was added to Tuesday Bible Study |
+| `group.member.removed` | ➖ Jordan Rivera was removed from Tuesday Bible Study |
+| `household.created` | 🏠 New household: Rivera |
+| `household.updated` | 🏠 Household updated: Rivera |
+| `household.destroyed` | 🏠 A household was removed |
+| `donation.created` | 💝 New donation: $50.00 from Jordan Rivera |
+| `donation.updated` | 💝 Donation updated: $75.00 from Jordan Rivera |
+| `attendance.recorded` | ✅ Attendance recorded for Jordan Rivera |
+| `session.created` | 📋 New attendance session created for Tuesday Bible Study |
+| `form.submission.created` | 📝 New form submission received: Connect Card |
 | `event.created` | 📅 New event: Easter Service |
+| `event.updated` | 📅 Event updated: Easter Service |
+| `event.destroyed` | 📅 An event was removed |
 
-La lista completa está en el [catálogo de eventos de webhooks](/docs/developer/api/webhooks#event-catalog): cualquier evento de ahí se puede enviar a Slack/Discord.
+Un donativo sin donante asociado omite el nombre, y un monto en una moneda distinta del dólar estadounidense se lee como *50.00 EUR*.
+
+La lista completa está en el [catálogo de eventos de webhooks](/docs/developer/api/webhooks#event-catalog): cualquier evento de ahí se puede enviar a Slack/Discord. Los seis eventos que no tienen un mensaje propio (`group.member.requested`, `attendance.checkout`, `registration.created`, `registration.cancelled`, `list.member.added` y `list.member.removed`) se publican como una campana seguida del nombre del evento, por ejemplo *🔔 registration.created*.
 
 ## Un canal por tema {#one-channel-per-topic}
 
@@ -107,15 +119,15 @@ No hay límite de webhooks por iglesia. Cada uno es independiente: eliminar o de
 
 ## Revisión de entregas {#inspecting-deliveries}
 
-La tabla **Recent Deliveries** del editor de webhooks muestra los últimos 50 intentos. Haga clic en una fila para ver la carga exacta que se envió y la respuesta que llegó. En un conector de Slack, la carga es `{"text":"💝 New donation: $50.00"}`, no el sobre `{event,churchId,...}` sin procesar, porque B1 la transforma antes de enviarla.
+La tabla **Recent Deliveries** del editor de webhooks muestra los últimos 50 intentos. Haga clic en una fila para ver la carga exacta que se envió y la respuesta que llegó. En un conector de Slack, la carga es `{"text":"💝 New donation: $50.00 from Jordan Rivera"}`, no el sobre `{event,churchId,...}` sin procesar, porque B1 la transforma antes de enviarla.
 
 Si algo falló (una insignia ámbar `failed` mientras B1 sigue reintentando, o una insignia roja `exhausted` cuando ya se rindió), la columna **Response** muestra el estado HTTP, y el cuadro de diálogo de la fila muestra el cuerpo de la respuesta, para que vea exactamente qué no le gustó a Slack o Discord; por lo general, es un error de copia y pegado en la URL. Haga clic en **Redeliver** para enviar de nuevo esa entrega.
 
 ## Solución de problemas {#troubleshooting}
 
 - **No aparece ningún mensaje y el estado de entrega es `400`**: normalmente el Connector Type está en **Standard** pero la URL es de Slack/Discord. Slack/Discord rechazan el sobre sin procesar. Cambie el menú a **Slack** o **Discord** y vuelva a enviar la prueba.
-- **Webhook desactivado automáticamente**: B1 reintenta cada entrega fallida durante unos cinco días. Si tres entregas seguidas agotan sus reintentos, B1 apaga el webhook (su estado aparece como **Disabled**). Corrija la URL (o rótela en Slack/Discord), vuelva a activar **Active** y guarde.
-- **El mensaje llegó pero le falta detalle**: cada plataforma de chat limita el tamaño de los mensajes. Los mensajes de B1 son de una sola línea por diseño; para notificaciones más completas, use [Zapier](./zapier.md) o [Make](./make.md) para redactar un mensaje de Slack más completo con sus acciones de Slack.
+- **Webhook desactivado automáticamente**: B1 reintenta cada entrega fallida con intervalos crecientes durante unos once días. Si tres entregas seguidas agotan sus reintentos, B1 apaga el webhook (su estado aparece como **Disabled**). Corrija la URL (o rótela en Slack/Discord), vuelva a activar **Active** y guarde.
+- **El mensaje llegó pero le falta detalle**: cada plataforma de chat limita el tamaño de los mensajes. Los mensajes de B1 son de una sola línea por diseño; para notificaciones más completas, use [Zapier](./zapier.md) para redactar un mensaje de Slack más completo con sus acciones de Slack.
 
 ## Cambiar el Connector Type más adelante {#switching-connector-types-later}
 
@@ -124,5 +136,4 @@ Puede cambiar el Connector Type de un webhook existente; el cambio surte efecto 
 ## Vea también {#see-also}
 
 - [Zapier](./zapier.md): para flujos de trabajo de varios pasos activados por eventos de B1
-- [Make](./make.md): generador visual de escenarios
 - [Webhooks (referencia para desarrolladores)](/docs/developer/api/webhooks): el formato completo de carga y firma si alguna vez apunta un webhook a su propio servidor

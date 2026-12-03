@@ -14,7 +14,7 @@ O processo de check-in no B1 Church Checkin segue um fluxo simples, passo a pass
 ## O Fluxo de Check-In em Resumo
 
 1. **[Selecione um culto](./selecting-service.md)** -- Escolha qual culto você está frequentando (por exemplo, domingo de manhã, domingo à noite, meio de semana).
-2. **[Procure sua família](./looking-up-members.md)** -- Pesquise por número de telefone ou sobrenome para se localizar no sistema.
+2. **[Procure sua família](./looking-up-members.md)** -- Pesquise por número de telefone ou sobrenome para se localizar no sistema. Famílias que já [fizeram check-in pelo celular](./scanning-codes.md) escaneiam o código QR aqui para imprimir as etiquetas.
 3. **[Revise sua família](./household-review.md)** -- Veja todos os membros da família e suas designações de grupo atuais.
 4. **[Designe grupos](./group-assignment.md)** -- Escolha qual classe ou grupo cada membro da família deve frequentar em cada horário de culto.
 5. **[Adicione convidados](./adding-guests.md)** (opcional) -- Adicione um visitante à sua família, se ele estiver com você.
@@ -22,6 +22,17 @@ O processo de check-in no B1 Church Checkin segue um fluxo simples, passo a pass
 7. **[Faça o checkout](./checking-out.md)** (estações com atendente) -- No momento da retirada, verifique o código de segurança e a pessoa responsável pela retirada, com listas de retirada confiáveis, chamada de pais e reimpressão de etiquetas.
 
 Depois que o check-in é concluído, o aplicativo exibe uma tela de sucesso e retorna automaticamente à tela de busca, pronto para a próxima família.
+
+## Páginas desta Seção
+
+- [Selecionando um serviço](./selecting-service.md)
+- [Buscando membros](./looking-up-members.md)
+- [Lendo um código de check-in pelo celular](./scanning-codes.md)
+- [Revisando sua família](./household-review.md)
+- [Designando Grupos](./group-assignment.md)
+- [Adicionando Visitantes](./adding-guests.md)
+- [Concluindo o Check-in](./completing-checkin.md)
+- [Saída e Segurança da Criança](./checking-out.md)
 
 :::tip
 Todo o fluxo foi projetado para que os membros da igreja o utilizem de forma independente. Os voluntários não precisam operar o quiosque, embora seja sempre uma boa ideia ter alguém por perto para ajudar visitantes de primeira viagem.
@@ -37,5 +48,5 @@ Certifique-se de que o seguinte esteja configurado no B1 Admin antes de usar o q
 - **Pessoas** foram adicionadas ao sistema com associações de família. Veja [adicionando pessoas](../../b1-admin/people/adding-people.md).
 
 :::info
-Se você ainda não configurou o quiosque em si, veja [Primeiros Passos](../getting-started/index.md) para instruções de instalação, login e configuração de impressora.
+Se você ainda não configurou o quiosque em si, veja [Primeiros Passos](../getting-started/index.md) para instruções de instalação, login, configuração de impressora e [Configurações de Administrador](../getting-started/admin-settings.md), como o modo de estação com voluntários e o PIN do quiosque.
 :::

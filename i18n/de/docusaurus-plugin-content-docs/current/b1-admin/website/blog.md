@@ -63,7 +63,7 @@ Veröffentlichte Beiträge erscheinen unter `{yoursite}/blog`, 10 pro Seite, mit
 Veröffentlichte Beiträge können auch im Abschnitt **Nachrichten** auf dem Startbildschirm der App Ihrer Gemeinde erscheinen, wenn Sie das aktivieren – siehe [Abschnitte auf dem Startbildschirm](../settings/mobile-app.md#home-screen-sections).
 
 :::info
-Blogbeiträge sind ein eigener Inhaltstyp, getrennt von regulären Website-Seiten. Sie werden nicht im [Seiteneditor](./page-editor.md) erstellt und erscheinen nicht in der Liste der Seiten. So bleibt das Verfassen von Blogbeiträgen schnell und auf das Schreiben konzentriert.
+Blogbeiträge sind ein eigener Inhaltstyp, getrennt von regulären Website-Seiten. Sie werden nicht im [Seiteneditor](./page-editor.md) erstellt und erscheinen nicht in der Liste der Seiten. So bleibt das Verfassen von Blogbeiträgen schnell und auf das Schreiben konzentriert. Es gibt einen Blog pro Gemeinde: Wenn Sie [mehr als eine Website](./managing-pages.md#multiple-websites) betreiben, erscheinen dieselben Beiträge unter `/blog` auf jeder davon.
 :::
 
 ## Kommentare unter Beiträgen hinzufügen {#adding-comments-below-posts}

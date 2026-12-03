@@ -41,6 +41,14 @@ Gere esta lista no início de cada mês, para ter tempo de preparar os cartões 
 Os dados de aniversário de casamento vêm do campo de aniversário de casamento do perfil de cada pessoa. Se alguém estiver sem essa informação, basta incluir a data no perfil. Veja [Como adicionar pessoas](../people/adding-people.md).
 :::
 
+## O relatório de aniversários por mês {#the-anniversaries-by-month-report}
+
+Para uma lista simples para impressão, sem configurar colunas, execute o relatório integrado **Aniversários por mês**. Ele não tem item no menu, então acesse diretamente **admin.b1.church/reports/anniversaries** (salve nos favoritos); você precisa da permissão para visualizar Pessoas.
+
+1. No painel **Filtrar relatório**, escolha o **Mês** e, opcionalmente, um **Grupo** para limitar a lista aos membros de um grupo.
+2. Clique em **Executar relatório**.
+3. A tabela lista o **Aniversário** e o **Nome** de cada pessoa. Use o ícone de impressão para imprimi-la.
+
 ## Veja também {#also-see}
 
 Procurando também aniversários de nascimento ao mesmo tempo? Veja [Listas de aniversários e de aniversários de casamento](./birthday-report.md) para obter as duas listas em uma única pesquisa.

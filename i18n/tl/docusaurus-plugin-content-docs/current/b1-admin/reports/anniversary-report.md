@@ -41,6 +41,14 @@ Patakbuhin ito sa simula ng bawat buwan para may panahon kang maghanda ng mga ca
 Galing ang datos ng anibersaryo sa anniversary field ng profile ng bawat tao. Kung may nawawala, kailangan lang idagdag ang petsa sa kanilang profile. Tingnan ang [Adding People](../people/adding-people.md).
 :::
 
+## Ang Ulat na Listahan ng Anibersaryo ayon sa Buwan {#the-anniversaries-by-month-report}
+
+Para sa simpleng listahang maaaring i-print nang walang pag-set up ng mga column, patakbuhin ang built-in na ulat na **Anniversaries by Month**. Walang menu entry ito, kaya pumunta nang diretso sa **admin.b1.church/reports/anniversaries** (i-bookmark ito); kailangan mo ng pahintulot na tingnan ang People.
+
+1. Sa panel na **Filter Report**, piliin ang **Month**, at opsyonal ang **Group** para limitahan ang listahan sa mga miyembro ng isang grupo.
+2. I-click ang **Run Report**.
+3. Nakalista sa table ang **Anniversary** at **Name** ng bawat tao. Gamitin ang print icon para i-print ito.
+
 ## Tingnan Din {#also-see}
 
 Naghahanap ka rin ba ng mga kaarawan nang sabay? Tingnan ang [Birthday & Anniversary Lists](./birthday-report.md) para makuha ang dalawa sa iisang search.

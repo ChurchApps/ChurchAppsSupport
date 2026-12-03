@@ -28,7 +28,7 @@ description: "Lagre et personsøk i B1 Admin som en navngitt liste, og last det 
 5. Du kan valgfritt skrive inn en **Kategori** for å gruppere beslektede lister (for eksempel «Oppsøking» eller «Medlemskap»).
 6. Under **Hvem kan se denne listen** velger du **Alle ansatte** eller **Bare meg**.
 7. Under **Treff** velger du **Alle filtre** (personer må treffe alle filtrene) eller **Ett av filtrene** (personer som treffer minst ett filter).
-8. Under **Ta med husstand** velger du **Bare treff**, **Barn av treff** (legger også til barna i hver treffpersons husstand), eller **Hele husstanden** (legger til alle i hver treffpersons husstand).
+8. Under **Ta med husstand** velger du **Bare treff**, **Barn av treff** (legger også til barna i hver treffpersons husstand), eller **Hele husstanden** (legger til alle i hver treffpersons husstand), eller **Adults of matches** (erstatter hver treffperson med Head og Spouse i husstanden deres, nyttig for å nå foreldrene til en liste med barn).
 9. Du kan valgfritt kryss av for **Oppdater hver natt** (se [Nattlig oppdatering](#nightly-refresh) nedenfor). Når den er avkrysset, kan du også kryss av for **Send meg e-post når medlemskap endres**.
 10. Klikk på **Lagre**.
 
@@ -37,6 +37,10 @@ Listen er nå lagret og vises som en knapp i raden med lagrede lister øverst p�
 :::info
 Lister satt til **Alle ansatte** deles på tvers av kirken din. Alle med tilgang til Personer kan se og laste dem. Bare ansatte med riktig tillatelse kan endre eller slette lister.
 :::
+
+## Duplisere en liste {#duplicating-a-list}
+
+For å starte en ny liste fra en eksisterende, laster du listen, klikker på ikonet **Listeinnstillinger** (tannhjul) og klikker på **Duplicate**. B1 lagrer en kopi med navnet «*Listenavn* (copy)» med de samme filtrene og alternativene, og åpner den. Bruk tannhjulikonet på kopien for å gi den nytt navn.
 
 ## Laste inn en lagret liste {#loading-a-saved-list}
 
@@ -57,16 +61,25 @@ Ansatte med administrasjonstillatelse kan gi nytt navn til eller slette en hvilk
 
 ## Nattlig oppdatering {#nightly-refresh}
 
-Å laste en liste kjører alltid søket på nytt, enten **Oppdater hver natt** er avkrysset eller ikke. **Oppdater hver natt** får også B1 til å kjøre listen på nytt hver natt og holde styr på hvem som ble med i den eller forlot den. Hvis du har krysset av for **Send meg e-post når medlemskap endres**, sender B1 deg e-post (personen som lagret listen) etter en nattlig oppdatering som la til eller fjernet noen, med hvor mange personer som ble lagt til og fjernet. Den nattlige oppdateringen sender også endringer i listemedlemskap til [integrasjonene](../integrations/index.md) dine, for eksempel Mailchimp-merkelapper.
+Å laste en liste kjører alltid søket på nytt, enten **Oppdater hver natt** er avkrysset eller ikke. **Oppdater hver natt** får også B1 til å kjøre listen på nytt hver natt og holde styr på hvem som ble med i den eller forlot den. Hvis du har krysset av for **Send meg e-post når medlemskap endres**, sender B1 deg e-post (personen som lagret listen) etter en nattlig oppdatering som la til eller fjernet noen. E-posten lister navnene på personene som ble lagt til og fjernet (opptil 100 av hver, deretter et antall for resten). Den nattlige oppdateringen sender også endringer i listemedlemskap til [integrasjonene](../integrations/index.md) dine, for eksempel Mailchimp-merkelapper.
 
 ## Bruksområder {#use-cases}
 
 | Scenario | Slik bygger du listen |
 |---|---|
-| Alle besøkende | Avansert søk: Medlemsstatus = Besøkende |
+| Alle besøkende | Avansert søk: Medlemsstatus **is any of** Besøkende |
+| Alle unntatt besøkende | Avansert søk: Medlemsstatus **is none of** Besøkende |
+| Bursdager denne måneden | Avansert søk: Fødselsmåned = **This month** (listen følger kalenderen) |
+| Foreldre til barna i en klasse | Avansert søk: Gruppemedlem = [klassen], deretter Ta med husstand = **Adults of matches** |
+| Alle i dine små grupper | Avansert søk: Gruppekategori = [kategorien for dine små grupper] |
+| Oppmøtte som ikke har gitt i år | Avansert søk: Medlemsstatus, pluss Medlemsgaver **has not donated (in general)** fra 1. januar til i dag |
 | Medlemmer på en bestemt kampus | Avansert søk: Kampus = [din kampus] |
 | Frivillige med utløpt bakgrunnssjekk | Avansert søk: [egendefinert felt](../settings/custom-fields.md) «Bakgrunnssjekk utløper» er før i dag |
 | Resultater fra et KI-spørsmål | Still et spørsmål i KI-søk, og lagre deretter |
+
+:::info
+Et filter for **Gruppekategori** lagres som de gruppene som var i den kategorien da du lagret listen. Lister som bruker **Any filter**, et alternativ for **Ta med husstand** som ikke er **Bare treff**, eller **Oppdater hver natt**, henter ikke grupper som legges til kategorien senere. For å ta med nye grupper, kjører du søket på nytt og lagrer det som en ny liste.
+:::
 
 ## Relaterte artikler {#related-articles}
 

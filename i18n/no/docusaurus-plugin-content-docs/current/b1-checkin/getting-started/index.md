@@ -1,50 +1,59 @@
 ---
 title: "Komme i gang med B1 Checkin"
 sidebar_label: "Kom i Gang"
-description: "Sett opp B1 Checkin-kioskappen på et Android-nettbrett: installer den, logg inn, velg menighet og koble eventuelt til en etikettskriver."
+description: "Sett opp B1 Checkin-kioskappen på et iPad- eller Android-nettbrett: installer den, logg inn, velg menighet, koble til en etikettskriver og lås administratorinnstillingene."
 ---
 
 # Kom i Gang med B1 Church Checkin
 
 <div class="article-intro">
 
-Det tar bare noen minutter å sette opp B1 Church Checkin. Denne seksjonen veileder deg gjennom installasjon av appen på et Android-nettbrett, innlogging med ChurchApps-kontoen din, og eventuelt konfigurering av en nettverksetikettskriver.
+Det tar bare noen minutter å sette opp B1 Church Checkin. Denne seksjonen veileder deg gjennom installasjon av appen på et iPad- eller Android-nettbrett, innlogging med ChurchApps-kontoen din, eventuelt konfigurering av en nettverksetikettskriver, og beskyttelse av administratorinnstillingene på kiosken med en PIN-kode.
 
 </div>
 
 ## Hva Du Trenger
 
-- **Et Android-nettbrett** -- Et 10-tommers nettbrett fungerer best for kioskopplevelsen.
-- **En ChurchApps-konto** -- E-posten og passordet du bruker for B1 Admin eller andre ChurchApps-produkter.
-- **En nettverksetikettskriver** (valgfritt) -- For utskrift av navnelapper og hentesedler for foreldre. Appen kan skanne det lokale nettverket for å finne kompatible skrivere.
+- **Et iPad- eller Android-nettbrett** -- Et 10-tommers nettbrett fungerer best for kioskopplevelsen. Appen kjører i stående format.
+- **En ChurchApps-konto med tilgang til innsjekking** -- E-posten og passordet du bruker for B1 Admin eller andre ChurchApps-produkter, med tillatelsen **Checkin** i menigheten din (se [Kontoer for innsjekkingskiosk](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)).
+- **Wi-Fi** -- Kiosken trenger en internettforbindelse for hver innsjekking; se [Feilsøking og oppførsel uten nett](./troubleshooting.md).
+- **En nettverksetikettskriver** (valgfritt) -- En Brother QL- eller Zebra-etikettskriver på samme Wi-Fi-nettverk, for utskrift av navnelapper og hentesedler for foreldre. Appen kan skanne nettverket for å finne den.
 
 ## Installasjon
 
-1. Åpne **Google Play Store** på Android-nettbrettet ditt.
-2. Søk etter **B1 Church Checkin**.
-3. Trykk **Install** og vent til nedlastingen er ferdig.
-4. Åpne appen. Du vil se en startskjerm mens den initialiseres.
+1. Åpne appbutikken på nettbrettet ditt: [Apple App Store](https://apps.apple.com/us/app/b1-church-check-in/id6775081998) på iPad, [Google Play Store](https://play.google.com/store/apps/details?id=church.b1.checkin) på Android, eller [Amazon App Store](https://www.amazon.com/Live-Church-Solutions-B1-Check-In/dp/B0FW5HKRB5/) på et Fire-nettbrett.
+2. Søk etter **B1 Church Check-In**.
+3. Trykk **Install** (eller **Get**) og vent til nedlastingen er ferdig.
+4. Åpne appen. Du vil se en startskjerm mens den initialiseres og ser etter oppdateringer.
 
 ## Førstegangsoppsett
 
-Når du starter appen for første gang, går du gjennom tre trinn:
+Når du starter appen for første gang, går du gjennom disse trinnene:
 
-1. **[Logg inn](./logging-in.md)** -- Skriv inn e-posten og passordet ditt for å autentisere.
-2. **[Velg kirken din](./logging-in.md)** -- Hvis kontoen din er knyttet til flere kirker, velg hvilken denne kiosken skal betjene.
-3. **[Sett opp en skriver](./printer-setup.md)** -- Konfigurer en nettverksskriver for etikettutskrift, eller hopp over dette trinnet hvis du ikke trenger etiketter.
+1. **[Logg inn](./logging-in.md)** -- Skriv inn e-posten og passordet ditt (og en tofaktorkode hvis kontoen bruker det).
+2. **[Velg kirken din](./logging-in.md#selecting-your-church)** -- Velg hvilken menighet denne kiosken skal betjene.
+3. **[Sett opp en skriver](./printer-setup.md)** -- Åpne de skjulte administratorinnstillingene, velg en nettverksskriver og kjør en testutskrift. Hopp over dette hvis du ikke trenger etiketter.
+4. **[Sett en kiosk-PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- Lås administratorinnstillingene slik at familier ikke kan endre kioskens konfigurasjon.
+5. **Velg stasjonstype** -- La kiosken være i selvbetjeningsmodus, eller slå på [bemannet stasjonsmodus](./admin-settings.md#self-service-and-manned-stations) for et skrivebord som bemannes av frivillige, med verktøy for utsjekking.
 
-Etter første innlogging lagrer appen legitimasjonen din og kirkevalget. Ved fremtidige oppstarter hopper den rett til gudstjenesteskjermen automatisk.
+Etter første innlogging lagrer appen innloggingen og valget av menighet. Ved fremtidige oppstarter hopper den rett til gudstjenesteskjermen automatisk.
 
 :::info
-Appen sjekker for trådløse oppdateringer hver gang den starter. Hvis en oppdatering er tilgjengelig, lastes den ned og brukes automatisk før du når innloggingsskjermen.
+Appen sjekker for oppdateringer over lufta hver gang den starter. Hvis en oppdatering er tilgjengelig, lastes den ned og brukes automatisk før du når innloggings- eller gudstjenesteskjermen.
 :::
 
 :::tip
 Sørg for at kirkens administrator har konfigurert gudstjenester, gudstjenestetider og grupper i B1 Admin før du setter opp kiosken. Se [veiledning for oppmøteoppsett](../../b1-admin/attendance/setup.md) for detaljer.
 :::
 
+## I Denne Seksjonen
+
+- [Logge inn](./logging-in.md) -- Innlogging, tofaktorkoder, valg av menighet, automatisk innlogging og personvernerklæringen.
+- [Skriveroppsett](./printer-setup.md) -- Hvordan du finner, velger og tester etikettskriveren, og leser diagnoseloggen for skriveren.
+- [Administratorinnstillinger og kiosk-PIN](./admin-settings.md) -- Den skjulte administratormenyen, kiosk-PIN, selvbetjente stasjoner kontra bemannede stasjoner, og utlogging.
+- [Kioskvisning, hvileskjerm og språk](./kiosk-display.md) -- Merkevare-, skjermspare- og språkinnstillingene som kiosken følger.
+- [Feilsøking og oppførsel uten nett](./troubleshooting.md) -- Hva hver melding betyr, og hva kiosken gjør uten forbindelse.
+
 ## Neste Trinn
 
-- [Logge Inn](./logging-in.md) -- Detaljerte instruksjoner for innlogging og kirkevalg.
-- [Skriveroppsett](./printer-setup.md) -- Hvordan oppdage, velge og teste etikettskriveren din.
-- [Innsjekkingsarbeidsflyt](../check-in/index.md) -- Lær den fullstendige innsjekkingsflyten når kiosken er satt opp.
+Når kiosken er satt opp, lær hele flyten i [innsjekkingsarbeidsflyten](../check-in/index.md).

@@ -29,8 +29,9 @@ Vous voulez que le plan en cours se lance tout seul à une heure donnée ? Dans 
 3. Une fois associé, FreePlay charge le plan en cours et télécharge tous les médias associés
 4. Appuyez sur **Start Plan** (Démarrer le plan) pour lancer la lecture
 
-Le téléviseur reste associé au type de plan. Chaque semaine, il récupère automatiquement le dernier plan et son contenu.
+Le téléviseur reste associé au type de plan. Chaque semaine, il récupère automatiquement le dernier plan et son contenu. Un élément **Plan du jour** en haut de la barre latérale vous ramène à tout moment à l'écran de téléchargement du plan. Voir [Lecture du plan du jour](./playing-todays-plan.md).
 
 ## Dans cette section
 
 - **[Associer votre appareil](./device-pairing.md)** - Comment générer et saisir le code d'association
+- **[Lecture du plan du jour](./playing-todays-plan.md)** - L'écran Plan du jour, Démarrer le plan, l'actualisation horaire et la désactivation du mode Plan

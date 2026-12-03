@@ -35,7 +35,7 @@ description: "Настройте цвета сплошной и прозрачн
 2. Нажмите **Appearance**.
 3. В списке **Style Settings** нажмите **Navigation**.
 
-В редакторе **Navigation Styling** есть две карточки: **Header (solid)** и **Header over hero (transparent)**.
+В редакторе **Navigation Styling** есть две карточки: **Header (solid)** и **Header over hero (transparent)**. Если у вашей церкви несколько сайтов, эти цвета относятся к сайту, выбранному в переключателе сайтов вверху страницы Appearance.
 
 ## Настройка сплошной навигации {#configuring-solid-navigation}
 

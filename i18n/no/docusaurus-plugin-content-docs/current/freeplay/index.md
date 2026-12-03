@@ -22,7 +22,7 @@ Den **<a href="/guides/freeplay-b1admin" target="_blank">fullstendige oppsettsgu
 ## Viktige funksjoner
 
 - **Frakoblet avspilling** – last ned videoer og bildelysbilder på forhånd, så du aldri er avhengig av Wi-Fi under gudstjenestene
-- **Administrasjon av nedlastinger** – se og administrer alt nedlastet innhold under **Innstillinger** > **Nedlastinger**
+- **Administrasjon av nedlastinger** – se og administrer alt nedlastet innhold under **Innstillinger** > **Nedlastinger**, og la FreePlay tømme gamle nedlastinger når lagringsplassen er lav – se [Nedlastinger og lagring](./getting-started/downloads-and-storage.md)
 - **Planlagt modus** – bygg spillelister og legg dem inn i en kalender på [admin.freeplay.church](https://admin.freeplay.church), så spiller parede TV-er dem til riktig tid uten at noen må trykke Start – se [Planlagt modus](./scheduled-mode/index.md)
 - **Planparing** – koble enheten din til en tjenesteplan i menigheten for koordinert innhold på tvers av rommene
 - **Innholdsleverandører** – bla gjennom og last ned innhold fra eksterne kilder som [Lessons.church](/docs/lessons-church/), Bible Project, Dropbox og OneDrive
@@ -36,10 +36,10 @@ Når du starter FreePlay, kobler den seg til innholdsleverandørene dine og ser 
 
 ## Seksjoner
 
-- **[Kom i gang](./getting-started/index.md)** – installer appen, start den og velg hvordan du vil koble til
-- **[Planlagt modus](./scheduled-mode/index.md)** – par TV-er med en kalender og administrer dem i FreePlay Admin
-- **[Planmodus](./plan-mode/index.md)** – par med en tjenesteplan i menigheten
-- **[Innholdsleverandører](./content-providers/index.md)** – koble til eksterne innholdskilder
+- **[Kom i gang](./getting-started/index.md)** – installer appen, start den og velg hvordan du vil koble til. Inkluderer [Velge en enhet](./getting-started/choosing-a-device.md), [Velge en paringsmodus](./getting-started/pairing-modes.md), [Nedlastinger og lagring](./getting-started/downloads-and-storage.md) og [Feilsøking i FreePlay](./getting-started/troubleshooting.md)
+- **[Planlagt modus](./scheduled-mode/index.md)** – par TV-er med en kalender og administrer dem i FreePlay Admin. Starter med [Slik navigerer du i FreePlay Admin](./scheduled-mode/getting-around-freeplay-admin.md)
+- **[Planmodus](./plan-mode/index.md)** – par med en tjenesteplan i menigheten og [spill av dagens plan](./plan-mode/playing-todays-plan.md)
+- **[Innholdsleverandører](./content-providers/index.md)** – koble til eksterne innholdskilder, bla og last ned, og loop kunngjøringer
 
 :::info
 FreePlay er en del av [ChurchApps](https://churchapps.org)-pakken med gratis, åpen kildekode-verktøy for menigheter.

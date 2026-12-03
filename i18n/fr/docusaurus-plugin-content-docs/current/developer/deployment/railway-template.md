@@ -135,7 +135,7 @@ ChurchApps est multilocataire par conception — un seul déploiement peut hébe
 
 #### Ajouter des églises supplémentaires
 
-1. Dans **B1 Admin**, allez dans **Paramètres → Gérer l'église → Changer d'église → Créer**.
+1. Déconnectez-vous de **B1 Admin**, puis reconnectez-vous. Sur l'écran de sélection de l'église, cliquez sur **Enregistrer une nouvelle église** et saisissez le nom et l'adresse de la nouvelle église. (L'élément **Changer d'église** du menu de profil ne liste que les églises auxquelles vous appartenez déjà.)
 2. Chaque église a un **slug de sous-domaine** unique (par exemple `premiereeglise`, `communautegrace`).
 3. La nouvelle église dispose de ses propres données, membres, site web et configuration des dons, entièrement isolés des autres églises de la même instance.
 
@@ -165,11 +165,11 @@ Les domaines personnalisés génériques exigent un forfait Railway payant. Le r
 Les dons se configurent **par église, dans l'interface d'administration**, et non par des variables d'environnement — ainsi, chaque église peut utiliser son propre compte marchand.
 
 1. Obtenez les identifiants développeur auprès de [Stripe](https://dashboard.stripe.com/) (Developers → API keys) ou de [PayPal](https://developer.paypal.com/) (My Apps & Credentials).
-2. Dans B1 Admin, allez dans **Paramètres → Paramètres des dons**.
+2. Dans B1 Admin, ouvrez **Paramètres**, puis la section **Dons**.
 3. Choisissez votre fournisseur, collez les clés publique et secrète, et configurez la gestion des frais.
 4. Facultativement, ajoutez `GOOGLE_RECAPTCHA_SECRET_KEY` au service **Api** dans Railway pour protéger les formulaires de dons publics contre les robots.
 
-### 5. Stockage des fichiers {#file-storage}
+### 5. Stockage des fichiers {#5-file-storage}
 
 Le modèle provisionne un **volume persistant de 1 Go** monté sur le service Api, pour les photos des membres, les fichiers de sermons et les documents téléversés.
 
@@ -187,7 +187,7 @@ AWS_REGION=us-east-2
 
 Les fichiers existants du volume ne migrent pas automatiquement — copiez-les dans le seau avant de changer la variable.
 
-### 6. Intégrations facultatives {#optional-feature-integrations}
+### 6. Intégrations facultatives {#6-optional-feature-integrations}
 
 Elles débloquent des fonctions précises et peuvent toutes être ajoutées plus tard depuis le tableau de bord Railway. Définissez-les sur le service **Api**.
 

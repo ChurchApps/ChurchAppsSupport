@@ -18,7 +18,7 @@ Ang mga service plan ang nag-oorganisa kung sino ang naglilingkod at kailan. Baw
 <div class="prereqs">
 <h4>Bago Ka Magsimula</h4>
 
-- I-set up ang iyong mga ministry at team sa Serving area
+- I-set up ang iyong [mga ministry, team, at plan type](./ministries-and-teams.md) sa Serving area
 - Tiyaking naidagdag ang mga volunteer sa iyong [people directory](../people/adding-people.md) at naitalaga sa mga team
 
 </div>
@@ -31,6 +31,8 @@ Ang mga service plan ang nag-oorganisa kung sino ang naglilingkod at kailan. Baw
 4. I-click ang isang partikular na plan para buksan ito.
 
 Ang bawat plan page ay may mga link pabalik sa plan type nito at sa **Plans**, para makabalik ka nang hindi ginagamit ang back button ng browser.
+
+Para lumipat sa plan bago o pagkatapos nito, gamitin ang mga arrow sa magkabilang gilid ng service date sa itaas ng pahina. Dumadaan ang mga ito sa mga plan ng parehong plan type ayon sa service date, at pinananatili ka sa parehong pahina, kaya kung nasa order of service o serving team page ka, ang arrow ay magbubukas ng parehong pahinang iyon sa katabing plan. I-hover ang arrow para makita kung aling plan ang pupuntahan nito.
 
 :::info
 Hindi kailangan ng buong admin access para pamahalaan ang mga plan. Sinumang miyembro ng isang ministry ay maaaring pumunta sa Serving at gumawa, mag-edit, at mag-iskedyul ng mga plan para sa sarili nilang ministry nang hindi kailangan ang permiso na Plans Edit. Ang mga editor na may Plans Edit role ay maaaring mamahala ng mga plan sa bawat ministry.
@@ -80,8 +82,8 @@ I-click ang pangalan ng isang oras para i-edit o burahin ito.
 1. Magbukas ng plan at i-click ang **Manage serving team**.
 2. I-click ang **Add Position**. Sa dialog na **Add a Position**, pumili o mag-type ng **Category Name** (halimbawa, Worship o Hospitality), ilagay ang posisyon **Name** at ang **Volunteer Count**, at pumili ng **Volunteer Group**. Para payagan ang sinuman sa simbahan mo na punan ang posisyon (hindi lamang miyembro ng isang team), iwan ang **Volunteer Group** sa **None**. Lagyan ng check ang **Allow Self-Signup** para payagan ang mga volunteer na mag-sign up sa mga bakanteng puwesto, at magdagdag ng opsyonal na **Description** na makikita ng mga volunteer kapag nagba-browse sila ng mga oportunidad sa signup. I-click ang **Save**.
 3. I-click ang link na **People Needed** sa tabi ng posisyon (halimbawa, "2 People Needed").
-4. Sa dialog na **Assign Position**, i-click ang pangalan ng miyembro ng team para i-assign sila. Kung nakatakda sa **None** ang Volunteer Group ng posisyon, maghanap ng sinuman sa simbahan mo at i-click ang add-person icon sa tabi ng tao sa halip. I-click ang **Done** kapag tapos ka na.
-5. Lalabas ang mga naitalagang volunteer sa tabi ng posisyon. Ang berdeng tuldok sa kanilang larawan ay nangangahulugang tinanggap nila, at ang pulang tuldok ay nangangahulugang tumanggi sila.
+4. Sa dialog na **Assign Position**, i-click ang pangalan ng miyembro ng team para i-assign sila. Sa malaking team, mag-type sa kahong **Search team** para i-filter ang listahan ayon sa pangalan; nag-i-scroll ang listahan sa loob ng dialog para laging nakikita ang **Done**. Kung nakatakda sa **None** ang Volunteer Group ng posisyon, maghanap ng sinuman sa simbahan mo at i-click ang add-person icon sa tabi ng tao sa halip. I-click ang **Done** kapag tapos ka na.
+5. Lalabas ang mga naitalagang volunteer sa tabi ng posisyon. Ang berdeng tuldok sa kanilang larawan ay nangangahulugang tinanggap nila, at ang pulang tuldok ay nangangahulugang tumanggi sila. Ang volunteer na nag-block out ng petsa ng plan ay nagpapakita ng pulang badge na **Unavailable** (tingnan ang [Block-Out Dates](#block-out-dates)). Kapag tumanggap o tumanggi ang volunteer, nakakatanggap ng notification ang mga leader ng ministry ng plan. Kung nagbigay ng dahilan ang volunteer sa pagtanggi, kasama ito sa dulo ng notification na iyon (halimbawa, "...Reason: Out of town").
 6. I-notify ang mga volunteer mula sa panel na **Validation** (tingnan ang [Notifying Volunteers](./plan-validation.md#notifying-volunteers)). Kung gumagamit ang plan ng [confirmation workflow](#plan-settings), ang pag-notify ay nagsisimula rin ng workflow card na sumusubaybay sa bawat kahilingan hanggang tumugon ang volunteer.
 
 Para baguhin o alisin ang isang assignment, i-click ang pangalan ng volunteer at i-click ang **Delete** sa dialog na **Edit Assignment**. Para baguhin ang isang posisyon, i-click ang pangalan nito; ang **Delete** sa dialog na **Edit Position** ay nag-aalis ng posisyon at nag-a-unschedule sa sinumang naitalaga dito.
@@ -89,8 +91,18 @@ Para baguhin o alisin ang isang assignment, i-click ang pangalan ng volunteer at
 Bawat posisyon ay nagpapakita ng count chip (halimbawa, "2/3", o "1/2 signup" para sa mga posisyong self-signup) para makita mo agad kung ilang puwesto ang napuno. Sa itaas ng serving team page, ipinapakita ng buod ("X of Y positions filled") ang pangkalahatang staffing ng plan, kasama kung ilan pa ang kailangan, at nagiging **Fully staffed** kapag kumpleto na ang bawat posisyon.
 
 :::tip
-I-set up ang iyong mga team sa mga setting ng ministry bago gumawa ng mga plan. Sa ganitong paraan, may handa kang pool ng mga volunteer na mapagtatalagahan.
+I-set up ang iyong [serving teams](./ministries-and-teams.md#creating-serving-teams) bago gumawa ng mga plan. Sa ganitong paraan, may handa kang pool ng mga volunteer na mapagtatalagahan. Sa listahan ng posisyon, ang team na kinukuhanan ng posisyon ay nakasulat sa loob ng bracket pagkatapos ng pangalan ng posisyon.
 :::
+
+### Pagpili Kung Sino ang Ia-assign {#choosing-who-to-assign}
+
+Tumutulong ang dialog na **Assign Position** na ipamahagi nang pantay ang trabaho sa iyong team:
+
+- Sa ilalim ng bawat pangalan, ipinapakita ng **Last served** ang petsa ng huling paglilingkod ng taong iyon sa isang plan bago ito (hindi binibilang ang mga tinanggihang assignment). Ang mga hindi pa naglilingkod ay nagpapakita ng **Hasn't served yet**.
+- Ang badge na **Serving that day** ay nangangahulugang naitalaga na ang tao sa ibang lugar sa parehong araw. I-hover ito para makita ang ibang posisyon at plan.
+- Ang badge na **Unavailable** ay nangangahulugang nag-block out ng petsa ang tao. I-hover ito para makita ang mga petsa.
+
+Inilalagay ng listahan ang mga taong available muna, sumunod ang mga naglilingkod na sa araw na iyon, at pagkatapos ang mga unavailable. Sa loob ng bawat grupo, ang pinakahuling naglingkod ang nauuna, parehong pagkakasunod-sunod na ginagamit ng Auto Assign. Maaari ka pa ring pumili ng sinuman sa listahan, kasama ang mga may markang **Serving that day** o **Unavailable**.
 
 ### Auto Assign {#auto-assign}
 
@@ -99,6 +111,21 @@ I-click ang **Auto Assign** sa serving team page para punan ang bawat bakanteng 
 ### Mga Kagustuhan sa Pag-iskedyul {#scheduling-preferences}
 
 Sa dialog na **Assign Position**, i-click ang icon ng sliders sa tabi ng miyembro ng team para itakda ang kanyang **Scheduling Preferences**: **Max times per month**, **Preferred service times**, at **Household scheduling** (i-iskedyul ang buong pamilya nang sabay, o huwag sa iisang araw). Binabalaan ka ng [plan validation](./plan-validation.md) kapag may assignment na sumasalungat sa mga kagustuhang ito.
+
+Maaari ring itakda ng mga volunteer ang sarili nilang kagustuhan mula sa pahinang **Plans** ng member app (tingnan ang [Scheduling Preferences](../../b1-church/plans/viewing-plans.md#scheduling-preferences)). Pareho ang inaayos ng dalawang lugar.
+
+### Block-Out Dates {#block-out-dates}
+
+Karaniwang inilalagay ng mga volunteer ang mga petsang hindi sila makakapaglingkod sa pahinang **Plans** ng member app. Para sa mga volunteer na hindi gagawa niyon, maaaring magtala ang staff ng block-out date para sa kanila sa pahina ng team:
+
+1. Sa **Serving**, piliin ang ministry tab at i-click ang pangalan ng team sa listahang **Serving Teams**.
+2. Sa ilalim ng mga miyembro ng team, nakalista sa card na **Block-out dates** ang mga paparating na block-out date ng bawat miyembro, kasama ang petsang **From** at **To**.
+3. I-click ang **Add block-out**, piliin ang **Team member**, itakda ang mga petsang **From** at **To**, at i-click ang **Save**.
+4. Para mag-alis ng isa, i-click ang trash icon sa row nito at kumpirmahin.
+
+Ang pagdaragdag at pag-alis ng block-out date sa pahina ng team ay nangangailangan ng permiso na Plans Edit.
+
+Kapag nag-block out ng petsa ng plan ang isang volunteer, lumalabas ang pulang badge na **Unavailable** sa tabi ng pangalan nila sa listahan ng posisyon ng serving team, sa dialog na **Assign Position**, at sa grid ng [Plans Overview](./plans-overview.md). I-hover ang badge para makita ang mga petsang na-block out. Ipinapakita rin ng panel na [Validation](./plan-validation.md#blockout-dates) ang conflict.
 
 ### Pagkopya ng mga Posisyon sa Bakanteng Plan {#copying-positions-into-an-empty-plan}
 
@@ -127,7 +154,7 @@ Ang oras at nilalaman ng paalala ay itinatakda kada **plan type**, kaya maaaring
 1. Mula sa seksyong **Serving**, piliin ang ministry na naglalaman ng plan type.
 2. Sa listahan ng **Plan Types**, i-click ang **Edit** sa tabi ng plan type.
 3. Palawakin ang seksyong **Reminders** at i-on ang **Send reminders for plans of this type**.
-4. Sa ilalim ng **When should reminders go out?**, pumili ng hanggang tatlong timing: **7 days before**, **3 days before**, **2 days before**, **1 day before**, o **Day of**.
+4. Sa ilalim ng **When should reminders go out?**, pumili ng hanggang tatlong timing. Gamitin ang mabilisang pagpili (**7 days before**, **3 days before**, **2 days before**, **1 day before**, **Day of**) o mag-type ng anumang bilang ng araw hanggang 14 sa kahong **Other** at i-click ang **Add**. Para sa serbisyo tuwing Linggo, ang 6 days before ay Lunes.
 5. Itakda ang **Time of Day** kung kailan ipapadala ang mga paalala.
 6. Opsyonal na magdagdag ng **Message**. Iwan itong blangko para gamitin ang karaniwang wording ng paalala.
 7. Sa ilalim ng **Send By**, piliin ang **Push**, **Email**, at, kung may nakakabit na [texting provider](../settings/church-settings.md#texting) ang simbahan mo, **Text**.
@@ -148,6 +175,17 @@ Para mag-text agad sa lahat ng naka-iskedyul sa isang hanay ng mga petsa, gamiti
 :::info
 Isang beses lamang naipapadala ang bawat paalala. Ang mga text reminder ay ipinapadala bilang dagdag sa push at email, hindi kapalit ng mga ito.
 :::
+
+### Mga Alerto sa Kakulangan ng Leader {#leader-gap-alerts}
+
+Maaari ring bigyan ng babala ng parehong seksyong **Reminders** ang mga leader ng ministry mo kapag hindi pa ganap na napunan ang isang plan.
+
+1. Buksan ang seksyong **Reminders** ng plan type gaya ng nasa itaas.
+2. I-on ang **Alert ministry leaders about scheduling gaps**.
+3. Ilagay kung ilang araw bago ang serbisyo dapat lumabas ang alerto (0 hanggang 14; nagsisimula sa 3).
+4. I-click ang **Save Reminders**.
+
+Bawat leader ng ministry ng plan (ang mga miyembrong minarkahang leader ng ministry) ay makakatanggap ng isang push notification at email na naglilista ng mga bakanteng posisyon at ng mga taong hindi pa nagkukumpirma, kasama ang link sa plan. Walang ipinapadala kapag ganap nang naiskedyul ang plan, at isang beses lamang nakakakuha ng alerto ang bawat plan. Lumalabas ang alerto sa **Time of Day** na itinakda para sa mga paalala (9:00 AM maliban kung babaguhin mo), at hiwalay itong naka-save sa mga paalala ng volunteer, kaya maaari mong gamitin ang alinman nang hindi ang isa.
 
 ## Pag-uugnay ng mga Grupo sa isang Plan Type {#associating-groups-with-a-plan-type}
 
@@ -170,7 +208,22 @@ Maaari mong i-print ang isang plan para ipamahagi sa iyong team. Buksan ang plan
 
 Kapag may higit sa isang service time ang plan, may time column ang printout para sa bawat serbisyo, na may nakasulat na oras ng simula nito. Ang item na hindi kasama sa isang serbisyo (tingnan ang [Including Items in Specific Service Times](./service-order.md#including-items-in-specific-service-times)) ay nagpapakita ng dash sa column ng serbisyong iyon.
 
+Para maibigay sa mga musikero ang kanilang chart sa parehong printout, lagyan ng check ang **Include chord charts** sa itaas ng print page. Idinadagdag ang bawat kanta sa order of service sa sarili nitong pahina pagkatapos ng plan, kasama ang title, artist, key, at sequence nito, at ang lyrics at chord nito ay na-transpose sa key na pinili para sa kanta sa plan. Tanging ang mga kantang may lyrics sa arrangement sa B1 ang nakakakuha ng chart. Lumalabas lamang ang checkbox kapag may kanta ang plan, at tinatandaan ng B1 Admin ang pinili mo sa browser na iyon.
+
 Hindi isinasama sa printout ang anumang walang laman. Kung walang naitalagang volunteer, walang team box at gagamitin ng service order ang buong lapad ng pahina. Kung walang item na may haba, wala ang column na **Length**, at kung walang service time at haba ang plan, wala rin ang column na **Time**. Para alisin ang itim na heading bar na **Service Order** kasama ang service date, alisan ng check ang **Show Service Order heading** sa itaas ng print page; tinatandaan ng B1 Admin ang pinili mo sa browser na iyon.
+
+Nagbubukas ang print page sa bagong browser tab na may mga button na **Print** at **Close** sa itaas. Binubuksan ng **Print** ang print dialog ng iyong browser; kapag natapos ka nang mag-print (o nagkansela), babalik ang tab sa plan.
+
+### Pag-print ng Lesson Plan {#printing-a-lesson-plan}
+
+Kapag naka-link ang plan sa isang aralin mula sa content provider (tingnan ang [Scheduling Lessons](./scheduling-lessons.md)), ang **Print** ay nagbubukas ng full-screen na **Print Preview** sa halip, dahil mas mainam i-print ang aralin bilang script kaysa bilang run sheet. Gamitin ang mga tab na **Format:** sa itaas para pumili ng layout:
+
+- **Lessons.church** -- isang card kada seksyon ng aralin, may pangalan ng seksyon at listahang **Materials:**, kasunod ang bawat linya at ang media nito.
+- **Color Coded** -- compact na leader guide. Nasa itaas ng pahina ang pangalan ng aralin, venue, at larawan. Sa loob ng bawat seksyon, ang magkakasunod na linya ng iisang uri ay pinagpapangkat sa ilalim ng bold na label gaya ng **SAY**, **DO**, o **PLAY**, para madaling makita ng guro ang susunod na bahaging sasabihin.
+- **Script** -- ang parehong header kasunod ng bawat linya ng bawat seksyon, nakaayos ayon sa pagkakasunod-sunod at naka-istilo ayon sa uri nito, para mabasa nang tuloy-tuloy.
+- **Service Order** -- ang regular na run sheet na inilarawan sa itaas, kasama ang team box, mga oras, at ang mga opsyong **Show Service Order heading** at **Include chord charts**.
+
+Kasama lamang sa mga format ng aralin ang mga seksyon at linyang iniwan mo sa plan: anumang inalis mo habang [nag-e-edit ng seksyon ng aralin](./service-order.md#editing-a-lesson-section) ay wala rin sa printout. I-click ang **Print** sa toolbar ng preview para ipadala ang napiling format sa iyong printer, o **Close** para bumalik sa plan.
 
 :::info
 Nakaayos ayon sa ministry ang mga plan. Siguraduhing nasa tamang ministry tab ka bago gumawa o tingnan ang mga plan.
@@ -178,6 +231,7 @@ Nakaayos ayon sa ministry ang mga plan. Siguraduhing nasa tamang ministry tab ka
 
 ## Mga Susunod na Hakbang {#next-steps}
 
+- Idagdag ang mga ministry, serving team, at plan type sa [Ministries, Teams, at Plan Types](./ministries-and-teams.md)
 - Gamitin ang [Plans Overview](./plans-overview.md) para makita ang lahat ng paparating na assignment sa maraming linggo sa iisang grid at matukoy ang mga hindi napunang posisyon -- at mag-assign ng volunteer nang direkta mula sa grid
 - I-save ang istruktura ng plan bilang [Plan Template](./plan-templates.md) para mailapat mo ito sa mga susunod na plan sa isang click
 - Buuin ang iyong [Service Order](./service-order.md) gamit ang mga kanta, pagbasa, at iba pang elemento

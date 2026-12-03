@@ -28,7 +28,7 @@ Lag egendefinerte skjemaer for å samle inn informasjon fra menigheten. Du kan l
 1. Åpne [hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu) (søkefeltet øverst til venstre i B1 Admin), utvid **People** og klikk **Forms**.
 2. Klikk **Add Form**.
 3. Skriv inn et **name** for skjemaet.
-4. Velg skjematype i nedtrekkslisten **Associate With**:
+4. Velg skjematype i nedtrekkslisten **Associate With** (hjelpeteksten lyder «People forms are filled in from a person's record. Choose Stand Alone to get a shareable link.»):
    - **People** – knytter innsendinger til [personposter](../people/adding-people.md) i databasen din. Skjemaer av typen People fylles ut fra en persons post, og får derfor ingen lenke som kan deles.
    - **Stand Alone** – lager et uavhengig skjema med sin egen offentlige nettadresse, ideelt for eksterne påmeldinger. Bare frittstående skjemaer tilbyr et [bannerbilde](#adding-a-header-photo), en [QR-kode](#sharing-a-form-with-a-qr-code), en [tilknyttet gruppe](#linking-a-form-to-a-group) og **Create a person record from submissions**.
 5. For et frittstående skjema kan du fylle inn resten av [egenskapene](#configuring-form-properties) nå eller senere.
@@ -38,17 +38,20 @@ Det nye skjemaet vises i listen. Klikk på det for å begynne å legge til spør
 
 ## Skrive ut et tomt skjema {#printing-a-blank-form}
 
-Trenger du en papirkopi å dele ut – for et besøkskort ved velkomstdisken, eller et skjema noen uten internettilgang kan fylle ut for hånd? Klikk **Print** ved siden av et skjema på hovedlisten over Forms for å åpne en forhåndsvisning, og klikk deretter **Print**. Tomme felt skrives ut med en understrek eller en avkrysningsboks for hvert spørsmål, slik at folk kan fylle dem ut for hånd; påkrevde spørsmål er merket med en stjerne. Øverst på siden vises menighetens logo (**Light Background Logo** fra [Nettside > Utseende](../website/appearance.md), hvis du har lastet opp en) med menighetens navn under, deretter skjemaets navn. Det finnes ingen andre utskriftsvalg – du skriver ut hele skjemaet eller ingenting.
+Trenger du en papirkopi å dele ut – for et besøkskort ved velkomstdisken, eller et skjema noen uten internettilgang kan fylle ut for hånd? Klikk **Print** ved siden av et skjema på hovedlisten over Forms for å åpne en forhåndsvisning **Print Form**, og klikk deretter **Print**. Tomme felt skrives ut med en understrek eller en avkrysningsboks for hvert spørsmål, slik at folk kan fylle dem ut for hånd: en boks for **Text Area**-spørsmål, **Yes** og **No** avkrysningsbokser for **Yes/No**-spørsmål, en rund markør for hvert alternativ ved **Multiple Choice**, og en firkant for hvert alternativ ved **Checkbox**. Påkrevde spørsmål er merket med en stjerne, og **Payment**-spørsmål er utelatt fra papirkopien, siden de bare kan betales på nett. Øverst på siden vises menighetens logo (**Light Background Logo** fra [Nettside > Utseende](../website/appearance.md), hvis du har lastet opp en) med menighetens navn under, deretter skjemaets navn. Det finnes ingen andre utskriftsvalg – du skriver ut hele skjemaet eller ingenting.
 
 ## Dele et skjema med en QR-kode {#sharing-a-form-with-a-qr-code}
 
 Frittstående skjemaer har en lenke **QR Code** ved siden av seg på hovedlisten over Forms (arkiverte skjemaer har ikke denne). Klikk på den for å åpne en QR-kode for skjemaets offentlige nettadresse, med lenken vist under. Klikk **Download PNG** for å lagre koden som et bilde du kan skrive ut på menighetsbladet eller vise på lysbilder. Den som skanner koden, åpner skjemaet på telefonen sin.
+
+For å vise et frittstående skjema på et nettsted du er vert for utenfor B1, åpne skjemaet, klikk **Embed code**, og følg [Bygge inn B1 på ditt eget nettsted](../website/embedding.md).
 
 ## Legge til spørsmål {#adding-questions}
 
 1. Åpne skjemaet ditt og gå til fanen **Questions**.
 2. Klikk **Add Question**.
 3. Velg en **Field Type**:
+   - **Heading** – en seksjonstittel som deler opp et langt skjema i deler (se [Legge til seksjonsoverskrifter](#adding-section-headings))
    - **Textbox** – for korte tekstsvar
    - **Whole Number** og **Decimal** – for tall
    - **Date** – for datovalg
@@ -59,20 +62,28 @@ Frittstående skjemaer har en lenke **QR Code** ved siden av seg på hovedlisten
    - **Multiple Choice** – for å velge ett av flere alternativer
    - **Checkbox** – for å krysse av for et hvilket som helst antall alternativer
    - **Payment** – for å ta imot betalinger
-4. Skriv inn en **Title** og en valgfri **Description** for spørsmålet. Beskrivelsen vises under spørsmålet når folk fyller ut skjemaet, så bruk den til hint som «Ta med eventuelle allergier vi bør vite om.»
+4. Skriv inn en **Title** og en valgfri **Description** for spørsmålet. Beskrivelsen vises under spørsmålet når folk fyller ut skjemaet, så bruk den til hint som «Ta med eventuelle allergier vi bør vite om.» Beskrivelser kan være opptil 255 tegn og støtter Markdown: `**bold**`, `*italic*`, lister og lenker som `[our policy](https://example.com)`.
 5. Fyll inn de ekstra feltene for typen du valgte:
    - For spørsmål om tekst, tall, dato, e-post og telefon kan du angi en valgfri **Placeholder**, som viser eksempeltekst inne i den tomme boksen.
-   - For **Multiple Choice** og **Checkbox** legger du til hvert alternativ under **Choices**: skriv inn en **Value** (det som lagres) og **Text** (det folk ser), og klikk deretter på legg-til-knappen. Klikk på fjern-ikonet for å ta bort et alternativ.
-   - For **Payment** velger du **Fund** pengene skal gå til, og **Amount**.
+   - For **Multiple Choice** og **Checkbox** legger du til hvert alternativ under **Choices**: skriv inn en **Value** (det som lagres) og **Text** (det folk ser), og klikk deretter på legg-til-knappen. Klikk på fjern-ikonet for å ta bort et alternativ. Alternativene vises i den rekkefølgen de står i listen: bruk pil opp og pil ned på en rad for å flytte den, eller, når det er to eller flere, klikk **Sort A–Z** øverst i listen for å sortere dem alfabetisk etter teksten (tall sorteres numerisk, så 2 kommer før 10). Den nye rekkefølgen lagres sammen med spørsmålet.
+   - For **Payment** velger du **Fund** pengene skal gå til, og **Amount**. Kryss av for **Let the respondent choose the amount** for at beløpet skal være et forslag som personen som fyller ut skjemaet kan endre; hvis de angir 0, sendes skjemaet inn uten betaling.
 6. Kryss av for **Require an answer for this question** hvis feltet er obligatorisk. (Betalingsspørsmål har ikke dette alternativet.)
 7. Klikk **Save**.
 8. Gjenta for å legge til flere spørsmål.
 
 Fanen **Questions** lister hvert spørsmål med type og om det er påkrevd. Klikk på tittelen til et spørsmål for å redigere det, eller klikk **Delete** i spørsmålets skjema og bekreft for å fjerne det. Bruk pilene **Move up** og **Move down** på en rad for å endre rekkefølgen spørsmålene vises i.
 
+For å legge til et spørsmål som ligner på et du allerede har, klikk på kopi-ikonet (**Duplicate question**) på raden. Kopien, med samme type, beskrivelse og alternativer, plasseres rett under originalen med «(copy)» etter tittelen, og åpnes for redigering slik at du kan endre det du trenger.
+
 :::warning
 Feltypen **Payment** krever at Stripe er satt opp. Hvis du ikke har satt opp nettbasert giving ennå, se [Oppsett av nettbasert giving](../donations/online-giving-setup.md) før du legger til betalingsfelt. Personer som betaler på et skjema uten å logge inn, må krysse av for **I'm not a robot** før kortet godtas.
 :::
+
+### Legge til seksjonsoverskrifter {#adding-section-headings}
+
+Velg feltypen **Heading** for å dele et langt skjema inn i seksjoner, for eksempel «Contact Information» eller «Medical Details». Skriv inn overskriftens **Title** og eventuelt en **Description** med instruksjoner for den seksjonen. Overskrifter har ingen plassholder og kan ikke være påkrevd.
+
+På skjemaet vises en overskrift som en seksjonstittel med beskrivelsen under, og på [utskriftsversjonen av skjemaet](#printing-a-blank-form) skrives den ut som en tittel med en strek under. Overskrifter samler ikke inn et svar, så de utelates fra tabellen med innsendinger, oppsummeringen og CSV-eksporten.
 
 ## Administrere skjemamedlemmer {#managing-form-members}
 
@@ -85,7 +96,7 @@ Frittstående skjemaer har en fane **Form Members** for å gi personer tilgang t
    - **View Only** – kan se innsendinger, men ikke redigere skjemaet.
 4. Slå på **Email Notification** for alle som skal få en e-post hver gang skjemaet sendes inn.
 
-For å fjerne noen fra skjemaet klikker du **Remove** på raden deres og bekrefter.
+For å fjerne noen fra skjemaet klikker du **Remove** på raden deres og bekrefter. For hvordan skjemamedlemmer sammenlignes med de menighetsomfattende tillatelsene **Form Admin** og **Edit Forms**, og hva hver av dem kan se, les [Tilgang til skjemaer og tillatelser](./form-access.md).
 
 ## Knytte et skjema til en gruppe {#linking-a-form-to-a-group}
 
@@ -113,6 +124,8 @@ Hver gang noen sender inn skjemaet, legges den matchede eller nyopprettede perso
 
 Når **Create a person record from submissions** er avkrysset, kan du også sende en e-post til hver person som sender inn skjemaet. Fyll inn **Follow-up Email Subject** og **Follow-up Email Body** i skjemaets innstillinger. Du kan bruke tokenene `{firstName}` og `{churchName}` i begge. E-posten sendes bare når begge feltene er fylt ut.
 
+Legg til tokenet `{answers}` i teksten for å inkludere en kopi av det personen sendte inn: en tabell med hvert spørsmål og svaret. Ja/nei-spørsmål viser **Yes** eller **No**, svar på multiple choice og checkbox viser alternativteksten folk så, og overskrifter og spørsmål som står tomme hoppes over. `{answers}` fungerer bare i teksten; i emnefeltet utelates det.
+
 :::info
 Oppfølgings-e-poster sendes først når menigheten din er godkjent for å sende gruppe-e-post, og de teller mot menighetens daglige e-postgrense. Se [Slå på gruppe-e-post for menigheten din](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::
@@ -132,10 +145,10 @@ Du kan oppdatere skjemaets navn og innstillinger når som helst: åpne skjemaet 
 Innstillingene under **Edit Form** er:
 
 - **Form Name** – navnet som vises i B1 Admin og øverst i skjemaet.
-- **Description** *(Stand Alone)* – tekst som vises over spørsmålene på den offentlige skjemasiden, nyttig for å fortelle folk hva skjemaet er til før de begynner å fylle det ut.
+- **Description** *(Stand Alone)* – tekst som vises over spørsmålene på den offentlige skjemasiden, nyttig for å fortelle folk hva skjemaet er til før de begynner å fylle det ut. Den støtter Markdown, så du kan bruke `**bold**`, `*italic*`, lister og lenker. Formateringen vises på den offentlige skjemasiden, på skjemaets side i B1 Admin og på det utskrevne skjemaet. Ren tekst med linjeskift ser ut som før.
 - **Header Photo** *(Stand Alone)* – se [Legge til et bannerbilde](#adding-a-header-photo).
-- **Form Access** *(Stand Alone)* – **Public** lar hvem som helst med lenken fylle ut skjemaet; **Restricted** krever at folk logger inn på menighetens nettside før de kan åpne det.
-- **Set Form Availability Timeframe** *(Stand Alone)* – velg **Yes** og angi en **Availability Start Date** og **Availability End Date** for å ta imot innsendinger bare mellom disse datoene. Utenfor dem er skjemaet lukket.
+- **Form Access** *(Stand Alone)* – **Public** lar hvem som helst med lenken fylle ut skjemaet; **Restricted** krever at folk logger inn på menighetens nettside før de kan åpne det. Se [Hvem som kan fylle ut et skjema](./form-access.md#who-can-fill-in-a-form).
+- **Set Form Availability Timeframe** *(Stand Alone)* – velg **Yes** og angi en **Availability Start Date** og **Availability End Date** for å ta imot innsendinger bare mellom disse datoene (sluttdatoen teller helt med). Utenfor dem er skjemaet lukket, men personer som administrerer skjemaet kan fortsatt sende det inn.
 - **Thank You Message** – det folk ser etter at de har sendt inn (se nedenfor).
 - **Display Mode** – **Standard** viser alle spørsmål på én side; **Conversational (one question at a time)** går gjennom spørsmålene ett om gangen.
 - **Create a person record from submissions** *(Stand Alone)*, **Linked group** og feltene for oppfølgings-e-post – se [Knytte et skjema til en gruppe](#linking-a-form-to-a-group) og [Sende en oppfølgings-e-post](#sending-a-follow-up-email).
@@ -146,7 +159,7 @@ Klikk **Save** for å beholde endringene. For å fjerne et skjema permanent klik
 
 Frittstående skjemaer kan vise et **Header Photo** øverst i skjemaet. I skjemaets detaljer klikker du på bildeboksen eller **Add Photo**, og velger eller laster opp et bilde (det beskjæres til et format på 16:9). Klikk **Save**. Bildet vises under skjemaets navn, over beskrivelsen, på skjemaets offentlige nettadresse, og overalt der skjemaet er innebygd med elementet **Form** på nettstedet. Bruk **Change Photo** for å erstatte det, eller **Remove** for å fjerne det.
 
-Bruk feltet **Thank You Message** til å angi hva folk ser etter at de har sendt inn skjemaet, også på skjemaets offentlige nettadresse. Hvis du lar det stå tomt, ser de «Thank you for submitting the form!»
+Bruk feltet **Thank You Message** til å angi hva folk ser etter at de har sendt inn skjemaet, også på skjemaets offentlige nettadresse. Hvis du lar det stå tomt, ser de «Thank you for submitting the form!» For hva medlemmer ser når de åpner et Public- eller Restricted-skjema, og hvor deres tidligere innsendinger vises, se [Fylle ut skjemaer](../../b1-church/getting-started/filling-out-forms.md) og [Mine skjemaer](../../b1-church/getting-started/my-forms.md).
 
 :::tip
 Frittstående skjemaer er gode for påmeldinger til arrangementer. Del den offentlige nettadressen via e-post eller sosiale medier, eller bygg skjemaet direkte inn på menighetens nettside.

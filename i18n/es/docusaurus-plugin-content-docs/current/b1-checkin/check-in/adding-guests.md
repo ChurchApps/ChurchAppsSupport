@@ -21,16 +21,17 @@ Si alguien visita a su familia y necesita registrarse con su hogar, puede agrega
 
 ## Cómo agregar un invitado
 
-1. En la **pantalla de revisión del hogar**, toque el botón **Agregar invitado** ubicado debajo de la lista de miembros del hogar.
-2. Aparece el formulario para agregar invitados con dos campos:
+1. En la **pantalla de revisión del hogar**, toque **Agregar un invitado** debajo de la lista de miembros del hogar.
+2. Aparece el formulario **Agregar invitado** con estos campos:
    - **Nombre** -- Escriba el nombre de pila del invitado.
    - **Apellido** -- Escriba el apellido del invitado.
-3. Toque el botón **Agregar invitado** para guardar.
+   - **Correo electrónico** (opcional) -- Escriba el correo electrónico del invitado para que la iglesia pueda darle seguimiento. Déjelo en blanco si no quiere incluirlo.
+3. Toque **Agregar invitado** para guardar.
 
-El invitado se agrega a su hogar y usted regresa a la pantalla de revisión del hogar. El nuevo invitado aparecerá en su lista de miembros junto con los demás miembros de su familia.
+El invitado se agrega a su hogar y usted regresa a la pantalla de revisión del hogar. El nuevo invitado aparece en su lista de miembros junto con los demás miembros de su familia, con su tipo de registro ya establecido en **Invitado**, para que cuente hacia la capacidad de invitados de la sala e imprima como invitado en las etiquetas diseñadas para mostrar el tipo de registro. Si no se puede guardar, el formulario muestra **No se pudo agregar el invitado. Intente de nuevo.**
 
 :::info
-Si el nombre del invitado coincide con el de alguien que ya está en el sistema y que no es miembro, la aplicación vinculará ese registro existente en lugar de crear un duplicado. Esto ayuda a mantener limpia la base de datos de la iglesia.
+Si el nombre del invitado coincide con el de alguien que ya está en el sistema y que no es miembro, la aplicación vinculará ese registro existente en lugar de crear un duplicado. Esto ayuda a mantener limpia la base de datos de la iglesia. El correo electrónico solo se guarda en un registro nuevo; un registro existente no se modifica.
 :::
 
 ## Después de agregar un invitado

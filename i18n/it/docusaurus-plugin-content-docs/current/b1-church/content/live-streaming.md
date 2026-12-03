@@ -28,7 +28,7 @@ La pagina Stream ti permette di guardare i culti della tua chiesa mentre accadon
 
 Quando non c'è nessun culto in corso, il lettore mostra invece uno di questi messaggi:
 
-- **Prima del culto** -- il titolo del culto (oppure **Orario del prossimo culto**) con un conto alla rovescia. Quando il culto è a più di un giorno di distanza, al suo posto vengono mostrati data e ora. Il video parte da solo allo scadere del conto alla rovescia; non devi ricaricare la pagina.
+- **Prima del culto** -- il titolo della predica in programma per il culto (oppure **Orario del prossimo culto**) con un conto alla rovescia. Quando il culto è a più di un giorno di distanza, al suo posto vengono mostrati data e ora. Il video parte da solo allo scadere del conto alla rovescia; non devi ricaricare la pagina.
 - **Dopo il culto** -- "Il culto in corso è terminato."
 - **Nessun culto in programma** -- il logo della tua chiesa, o altri contenuti che la chiesa ha scelto di mostrare quando la diretta è offline.
 
@@ -36,7 +36,7 @@ Quando non c'è nessun culto in corso, il lettore mostra invece uno di questi me
 
 La pagina della diretta può includere schede interattive accanto al video, a seconda di ciò che la tua chiesa ha configurato. Possono includere:
 
-- **Chat** -- Invia messaggi e interagisci con gli altri spettatori durante la trasmissione. In cima alla chat compare quante persone stanno guardando; cliccaci sopra per vederne i nomi. Scrivi nella casella **Messaggio** e clicca su **Invia** (il pulsante con la faccina aggiunge emoji). La chat si apre un certo tempo prima dell'inizio del culto e resta aperta per un po' dopo la sua conclusione; fino ad allora, al posto della casella di scrittura compaiono "La chat si apre alle" e l'orario.
+- **Chat** -- Invia messaggi e interagisci con gli altri spettatori durante la trasmissione. In cima alla chat compare quante persone stanno guardando ("12 partecipanti"); cliccaci sopra per vederne i nomi. Se sei su un'altra scheda, la scheda **Chat** lampeggia quando arrivano nuovi messaggi. Scrivi nella casella **Messaggio** e clicca su **Invia** (il pulsante con la faccina aggiunge emoji). La chat si apre un certo tempo prima dell'inizio del culto e resta aperta per un po' dopo la sua conclusione; fino ad allora, al posto della casella di scrittura compaiono "La chat si apre alle" e l'orario.
 - **Chat dei conduttori** -- Se hai effettuato l'accesso e la tua chiesa ti ha assegnato il ruolo di conduttore della chat, una scheda separata **Chat dei conduttori** ti permette di parlare in privato con gli altri conduttori.
 - **Schede aggiuntive** -- La tua chiesa può aggiungere schede personalizzate con link a bollettini, note della predicazione, [pagine delle donazioni](../giving/making-donations.md) o altre risorse.
 
@@ -44,11 +44,13 @@ Clicca sulle icone o sulle etichette delle schede per passare da una funzionalit
 
 ### Il tuo nome in chat {#your-name-in-chat}
 
-Puoi usare la chat senza effettuare l'accesso. Entri come **Anonimo** seguito da un numero; clicca sull'icona della matita accanto a quel nome per scegliere il nome che vuoi mostrare, poi clicca su **Aggiorna**. Se hai effettuato l'accesso, i tuoi messaggi in chat usano il nome del tuo account.
+Puoi usare la chat senza effettuare l'accesso. Entri come **Anonimo** seguito da un numero; clicca su **Cambia nome** per scegliere il nome che vuoi mostrare e clicca su **Aggiorna** (in seguito, un'icona a matita accanto al tuo nome ti permette di cambiarlo di nuovo). Se hai effettuato l'accesso, i tuoi messaggi in chat usano il nome del tuo account.
+
+Se entri in ritardo in una diretta su YouTube o Vimeo, il video salta avanti fino al punto in cui è arrivato il culto, così guardi insieme a tutti gli altri.
 
 ## Guardare nel portale membri {#watching-in-the-member-portal}
 
-La schermata **Stream** del portale membri (`/mobile/stream`) mostra un distintivo **In diretta** o **Offline** accanto al titolo e, quando non c'è nessuna diretta, quando inizia la prossima. Sotto il lettore, ogni chat ha una sezione con i suoi ultimi messaggi; tocca **Apri chat** per leggere e inviare messaggi. Le altre schede dello streaming della tua chiesa sono elencate sotto -- tocca una di esse per aprirla.
+La schermata **Stream** del portale membri (`/mobile/stream`) mostra un distintivo **In diretta** o **Offline** accanto al titolo e, quando non c'è nessuna diretta, quando inizia la prossima. Il lettore compare entro un'ora dal culto; prima di allora il riquadro mostra il titolo del culto e "Inizia tra" con i giorni, le ore o i minuti che mancano, oppure "Non siamo in diretta in questo momento" con "Torna durante gli orari dei culti" quando non c'è nulla in programma. Sotto il lettore, ogni chat ha una sezione con i suoi ultimi due messaggi ("La chat si apre all'inizio della diretta." finché non parte); tocca **Apri chat** per leggere e inviare messaggi, e **Torna allo stream** per tornare indietro. Le altre schede dello streaming della tua chiesa sono elencate sotto -- tocca una di esse per aprirla direttamente nell'app.
 
 ## Prima e dopo il culto {#before-and-after-the-service}
 

@@ -32,7 +32,9 @@ Gruppechatten kan ha to strømmer, avhengig av hvilke menigheten har slått på 
 - **Chat** -- Diskusjoner, der alle gruppemedlemmer kan skrive meldinger og svare andre.
 - **Kunngjøringer** -- Meldinger fra gruppelederne som er viktige for alle medlemmer å se. Vanlige medlemmer kan lese kunngjøringer og reagere på dem, men bare ledere kan skrive. I stedet for et meldingsfelt ser vanlige medlemmer «Bare gruppeledere kan skrive kunngjøringer.»
 
-Når begge strømmene er på, viser en stripe **Kunngjøring** øverst i chatten den nyeste kunngjøringen. Trykk på **Alle kunngjøringer** for å åpne strømmen med kunngjøringer, og **Tilbake til chat** for å gå tilbake til diskusjonene. (Medlemmer ser stripen først når gruppen har minst én kunngjøring.)
+Når begge strømmene er på, viser en stripe **Kunngjøring** øverst i chatten den nyeste kunngjøringen. Trykk på **Alle kunngjøringer** for å åpne strømmen med kunngjøringer, og **Tilbake til chat** for å gå tilbake til diskusjonene. (Medlemmer ser stripen først når gruppen har minst én kunngjøring; ledere ser den med en gang, med teksten «No announcements yet».) Meldingsfeltet endres med strømmen -- **Send a message…** i Chat, **Post an announcement…** i Kunngjøringer.
+
+Et klokkeikon i chattens topptekst demper eller slår på varsler for denne gruppens chat («Notifications on — click to mute» / «Notifications muted — click to enable»). Det gjør det samme som bryteren **Mute this group** på gruppesiden.
 
 Hvis menigheten bare har slått på én av de to strømmene for denne gruppen, åpnes chatten direkte i den strømmen. Hvis begge er av, har gruppen ingen chat og ingen seksjon **Meldinger**.
 
@@ -43,7 +45,9 @@ Hvis menigheten bare har slått på én av de to strømmene for denne gruppen, �
 3. Skriv meldingen din i feltet **Skriv en melding…**.
 4. Trykk på send-knappen for å dele den med gruppen. På en telefon eller et nettbrett starter retur-tasten en ny linje. På en datamaskin sender **Enter**, og **Shift+Enter** starter en ny linje.
 
-Meldingen din er synlig for alle gruppens medlemmer. Hver melding viser når den ble sendt: klokkeslettet for dagens meldinger, «i går» og klokkeslettet, eller dato og klokkeslett for eldre.
+Meldingen din er synlig for alle gruppens medlemmer. Hver melding viser når den ble sendt: «now» for det siste minuttet, klokkeslettet for dagens meldinger, «i går» og klokkeslettet, eller dato og klokkeslett for eldre. Hvis det ikke er postet noe ennå, sier chatten «Start the conversation» -- «Be the first to share something with the group.». Hvis en melding ikke kan sendes, ser du «Message failed to send.».
+
+Andre personers meldinger viser avsenderens bilde og navn. Trykk på en av dem for å åpne personens profil i [medlemskatalogen](../community/member-directory.md), på samme måte som i private meldinger.
 
 ## Formatere meldingen din {#formatting-your-message}
 
@@ -61,13 +65,13 @@ Verktøylinjen legger til enkel markdown i teksten din: `**bold**`, `_italic_`, 
 
 Du kan redigere eller slette enhver melding du har skrevet:
 
-1. Trykk på knappen **flere valg** (⋮) under meldingen din for å åpne meldingsmenyen.
+1. Trykk på knappen **Meldingshandlinger** (⋮) under meldingen din for å åpne meldingsmenyen.
 2. Velg **Rediger** for å endre meldingsteksten, eller **Slett** for å fjerne den.
    - Ved redigering legges meldingsteksten tilbake i inndatafeltet med en merknad **Redigerer melding** over (trykk på **Avbryt** for å stoppe redigeringen). Gjør endringene og send for å lagre dem.
    - Ved sletting vises en bekreftelse **Slette meldingen?**. Trykk på **Slett** for å fjerne meldingen permanent for alle i samtalen.
 
 :::info
-Du kan bare redigere dine egne meldinger. Gruppeledere kan også slette andres meldinger. Vanlige medlemmer ser bare valgene på sine egne meldinger.
+Du kan bare redigere dine egne meldinger. Gruppeledere kan også slette andres meldinger (menyen på andres meldinger tilbyr bare **Slett**). Vanlige medlemmer ser bare valgene på sine egne meldinger. Hvis en sletting mislykkes, ser du «Could not delete the message.».
 :::
 
 ## Reagere på meldinger {#reacting-to-messages}
@@ -80,7 +84,7 @@ I gruppechatten kan du reagere på en hvilken som helst melding med en emoji:
 Reaksjoner vises som små brikker under meldingen med et antall som viser hvor mange som har brukt hver enn. Din egen reaksjon er uthevet. Trykk på brikken (eller velg den samme emojien igjen) for å fjerne den, eller velg en annen emoji for å legge til en ny. Reaksjoner vises live for alle i chatten.
 
 :::tip
-Gruppesamtaler finnes i hver gruppes chat. Den gamle samlede [Tidslinjen](../community/timeline.md) er avviklet. Aktivitet som krever oppmerksomheten din kommer som et varsel under **klokke**-ikonet i appfeltet.
+Gruppesamtaler finnes i hver gruppes chat. Den gamle samlede [Tidslinjen](../community/timeline.md) er avviklet. Aktivitet som krever oppmerksomheten din kommer som et varsel under **klokke**-ikonet i appfeltet. Hvis en travel gruppe sender deg flere varsler enn du ønsker, slår du på **Mute this group** nederst på gruppens side for å stoppe varsler og e-poster for meldingene i den (se [Gruppedetaljer](./group-details.md#member-view-logged-in)).
 :::
 
 ## Lederfunksjoner {#leader-features}

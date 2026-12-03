@@ -19,6 +19,8 @@ La sección de Servicio en B1.church te permite explorar oportunidades de volunt
 - **Ver tus planes** -- Consulta tus [asignaciones de servicio](../plans/viewing-plans.md) próximas y pasadas.
 - **Responder a las asignaciones** -- Acepta o rechaza las posiciones para las que te programaron, desde la página de Planes o desde la sección **Estás sirviendo** de Inicio. Si tus planes cambian después de aceptar, puedes [rechazar una asignación aceptada](../plans/viewing-plans.md#declining-an-accepted-assignment) hasta que termine el servicio.
 - **Eliminar inscripciones** -- Cancela tu inscripción voluntaria si tus planes cambian (antes de la fecha límite).
+- **Ver conflictos antes de inscribirte** -- En el portal de miembros, las posiciones abiertas se marcan cuando ya estás sirviendo ese día o has bloqueado la fecha. Consulte [Indicadores de conflicto](./volunteer-signup.md#conflict-flags-in-the-member-portal).
+- **Configurar preferencias de programación y suscribirte a tu calendario** -- Desde la página de Planes, indica con qué frecuencia y en qué momentos te gusta servir, y agrega tus horarios de servicio aceptados a tu aplicación de calendario. Consulte [Ver planes](../plans/viewing-plans.md#scheduling-preferences).
 
 ## Cómo funciona {#how-it-works}
 

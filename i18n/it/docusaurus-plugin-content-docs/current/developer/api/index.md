@@ -69,4 +69,5 @@ L'API usa i moduli ES (`"type": "module"` in `package.json`). Assicurati che i t
 - **[App collegate (OAuth)](./connected-apps.md)** -- Flusso OAuth multi-tenant per app di terze parti
 - **[Webhook](./webhooks.md)** -- Invio di notifiche di eventi a sistemi esterni
 - **[Server MCP](./mcp.md)** -- Endpoint Model Context Protocol che espone l'API agli assistenti IA
+- **[Campi personalizzati delle persone](./custom-fields.md)** -- Definizioni dei campi, valori di ciascuna persona e filtro di persone ed elenchi in base a essi
 - **[Riferimento degli endpoint](./endpoints/index.md)** -- Documentazione REST completa dell'API per tutti i moduli

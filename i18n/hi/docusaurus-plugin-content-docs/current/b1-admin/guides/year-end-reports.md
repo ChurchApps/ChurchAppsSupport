@@ -7,7 +7,7 @@ description: "B1 Admin में वर्ष की donation records पूर�
 
 <div class="article-intro">
 
-donation records को अंतिम रूप देने, fund settings सत्यापित करने, और हर donor के लिए कर-कटौती योग्य giving statements बनाने की वर्ष-अंत प्रक्रिया से गुज़रें। यह आम तौर पर पिछले कैलेंडर वर्ष के लिए जनवरी की शुरुआत में किया जाता है।
+donation records को अंतिम रूप देने, fund settings सत्यापित करने, और हर donor के लिए कर-कटौती योग्य giving statements बनाने की वर्ष-अंत प्रक्रिया से गुज़रें। यह आम तौर पर पिछले कैलेंडर वर्ष के लिए जनवरी की शुरुआत में किया जाता है। यदि आपके चर्च का कर वर्ष किसी दूसरे महीने से शुरू होता है, तो **Statement Year Starts In** (चरण 4) सेट करें और यह प्रक्रिया उस वर्ष के बंद होने के बाद चलाएँ।
 
 </div>
 
@@ -64,8 +64,9 @@ statements बनाने से पहले सत्यापित कर�
 इन कामों के लिए [Giving Statements](../donations/giving-statements.md) गाइड का पालन करें:
 
 1. Jump menu में **Donations > Giving Statements** चुनें
-2. **Year** चुनें और summary statistics की समीक्षा करें। कनाडा, ऑस्ट्रेलिया, या न्यूज़ीलैंड के चर्च अपने देश के आधिकारिक receipt layout पर जाने के लिए **Statement format** पर क्लिक कर सकते हैं
-3. अपनी download विधि चुनें:
+2. **Statement format** पर क्लिक करें और प्रिंट करने से पहले [statement settings](../donations/giving-statements.md#statement-settings) जाँचें: **Tax ID** और **Organization Address** (भरे होने पर Standard statement पर छपते हैं), **Tax Disclaimer** (मानक "no goods or services" वाक्य की जगह आपके अपने शब्द), और **Statement Year Starts In** (जनवरी, जब तक आपका कर वर्ष किसी दूसरे महीने से शुरू न होता हो)। कनाडा, ऑस्ट्रेलिया, या न्यूज़ीलैंड के चर्च अपने देश के आधिकारिक receipt layout पर जाने के लिए **Statement Format** भी बदल सकते हैं
+3. Giving Statements पेज पर वापस आकर **Year** चुनें और summary statistics की समीक्षा करें
+4. अपनी download विधि चुनें:
    - **Download ZIP** — व्यक्तिगत CSV फ़ाइलें, हर donor के लिए एक
    - **Print All** — छपने योग्य दृश्य, हर statement नए पन्ने पर, और ऊपर आपके चर्च का लोगो (यदि आपने अपलोड किया हो)
 
@@ -89,7 +90,7 @@ statements अपने donors के हाथों तक पहुँचा�
 - [Stripe Import](../donations/stripe-import.md) — ऑनलाइन transactions इंपोर्ट करें
 - [Donation Reports](../donations/donation-reports.md) — giving के रुझान और totals देखें
 - [Funds](../donations/funds.md) — funds और कर-कटौती योग्य सेटिंग प्रबंधित करें
-- [Giving Statements](../donations/giving-statements.md) — वर्ष-अंत statements बनाएँ
+- [Giving Statements](../donations/giving-statements.md) — वर्ष-अंत statements बनाएँ, और देखें [statement पर क्या होता है](../donations/giving-statements.md#whats-on-a-statement)
 - [Recording Donations](../donations/recording-donations.md) — नकद/चेक donations मैन्युअली दर्ज करें
 - [Donation History (Web)](../../b1-church/giving/donation-history.md) — सदस्य का अपना देखने का दृश्य
 - [Set Up Online Giving Guide](./online-giving.md) — प्रारंभिक Stripe और giving सेटअप

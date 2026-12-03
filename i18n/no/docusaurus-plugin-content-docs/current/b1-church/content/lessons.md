@@ -11,7 +11,7 @@ Den innebygde fanen **Leksjoner** på B1.church er utfasa. Avspilling av lærepl
 
 For å bla i, planlegge eller redigere læreplaner direkte logger du inn på [Lessons.church](https://lessons.church) i nettleseren. For å spille av leksjoner på en TV i klasserommet installerer du [FreePlay](/docs/freeplay/getting-started/) på TV-enheten din.
 
-Foresatte i grupper som er knyttet til en leksjonsplantype i B1Admin, ser **ukas leksjon** på siden for [gruppedetaljer](../groups/group-details.md) — ikke i denne utfasa fanen.
+Foresatte i grupper som er knyttet til en leksjonsplantype i B1Admin, ser **ukas leksjon** på siden for [gruppedetaljer](/docs/b1-church/groups/group-details)  — ikke i denne utfasa fanen.
 :::
 
 <div class="article-intro">
@@ -30,11 +30,13 @@ Fanen **Leksjoner** ga deg tilgang til menighetens læreplaner og undervisningsm
 
 ## Åpne leksjoner
 
-1. Logg inn på medlemsportalen din i B1.church.
-2. Klikk på fanen **Leksjoner** i [medlemsnavigasjonen](../getting-started/navigating.md).
-3. Innholdet fra Lessons.church lastes direkte inne på siden.
+Fanen fungerer fortsatt for menigheter som har beholdt en fane **Leksjoner** i navigasjonen for medlemsportalen:
 
-Innloggingen din følger automatisk med når du åpner Leksjoner-fanen. Du trenger ikke logge inn på nytt for Lessons.church.
+1. Logg inn på medlemsportalen din i B1.church. Når du er logget ut, står det «Sign in to view lessons» med en knapp **Sign In**.
+2. Trykk på fanen **Leksjoner** (menigheten din har kanskje gitt den et annet navn) i [medlemsnavigasjonen](../getting-started/navigating.md).
+3. Innholdet fra Lessons.church lastes direkte inne på siden («Loading lessons…»). Hvis det ikke har lastet etter en stund, står det «Unable to load lessons» med en knapp **Retry**.
+
+Innloggingen din følger automatisk med når du åpner Leksjoner-fanen. Du trenger ikke logge inn på nytt for Lessons.church. Lenker i leksjonsinnholdet som peker tilbake til gruppene, planene, katalogen, innsjekking, giving eller dagens vers, åpner den tilsvarende skjermen i appen.
 
 ## Hva du kan gjøre {#what-you-can-do}
 

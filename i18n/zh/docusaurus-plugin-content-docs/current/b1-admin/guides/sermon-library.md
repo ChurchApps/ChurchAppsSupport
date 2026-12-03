@@ -58,6 +58,8 @@ description: "在 B1 Admin 中为教会网站导入你的 YouTube 或 Vimeo 讲�
 2. 选择 **Playlist** 和 **Video Provider**（YouTube、Vimeo、Facebook 或 Custom Embed Url），然后粘贴视频链接或 ID
 3. 对于 YouTube 和 Vimeo，点击 **Fetch**，从视频中自动填入标题、描述、缩略图、时长和发布日期，然后点击 **Save**
 
+如果导入的视频中有你不需要的，请在讲道列表中勾选它们，然后点击 **Delete Selected**（删除所选）一并移除。参见[一次删除多个讲道](../sermons/managing-sermons.md#deleting-several-sermons-at-once)。
+
 ## 步骤 4：设置直播 {#step-4-set-up-live-streaming}
 
 连接你的 YouTube 频道，让你的 B1 网站自动获取直播内容。
@@ -81,6 +83,10 @@ description: "在 B1 Admin 中为教会网站导入你的 YouTube 或 Vimeo 讲�
 1. 在 B1 网站的页面中添加 **Sermons** 元素，让访客可以浏览你的资料库
 2. 添加 **Stream** 元素，提供直播观看体验
 
+:::tip
+在你网站的导航中添加一个指向 `/sermons/latest` 的"最新讲道"链接。它始终会打开你最新的讲道，因此你无需再更新它。参见[链接到最新讲道](../sermons/managing-sermons.md#linking-to-the-latest-sermon)。
+:::
+
 ## 步骤 6：手机访问 {#step-6-mobile-access}
 
 会员可以通过任何设备观看讲道和直播。
@@ -102,5 +108,7 @@ description: "在 B1 Admin 中为教会网站导入你的 YouTube 或 Vimeo 讲�
 - [批量导入](../sermons/bulk-import.md)：从 YouTube 或 Vimeo 导入
 - [管理讲道](../sermons/managing-sermons.md)：添加和编辑个别讲道
 - [直播](../sermons/live-streaming.md)：设置直播礼拜
+- [直播设置](../sermons/stream-settings.md)：聊天、内容标签页和直播页面
+- [播客订阅源](../sermons/podcast-feed.md)：供播客应用使用的自动 RSS 订阅源
 - [讲道（会员）](../../b1-church/content/sermons.md)：会员观看讲道的体验
 - [直播（会员）](../../b1-church/content/live-streaming.md)：会员的直播体验

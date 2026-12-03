@@ -28,6 +28,7 @@ description: "B1 Admin에서 헌금 기금을 만들고, Stripe를 연결하고,
 1. [점프 메뉴](../introduction.md#getting-around-with-the-jump-menu)에서 **Donations > Funds**를 선택하고 **Add Fund**를 클릭합니다.
 2. 가장 흔한 기금을 만듭니다(예: "General Fund", "Building Fund", "Missions").
 3. 연말 헌금 명세서에 들어가야 할 헌금이 있는 기금에는 **Tax Deductible**을 체크하고, 헌금자가 온라인에서 고를 수 있어야 하는 기금에는 **Visible to Donors**를 체크한 상태로 둡니다.
+4. 선택 사항으로 각 기금에 **Description**(설명)을 추가하세요. 헌금자는 헌금 양식에서 기금 아래에 이 설명을 봅니다.
 
 :::tip
 기금은 언제든지 더 추가할 수 있습니다. 가장 흔한 헌금 범주부터 시작하세요.
@@ -58,7 +59,8 @@ Stripe는 Secret Key를 한 번만 보여 줍니다. Stripe 대시보드를 떠�
 1. B1.church 사이트에 **Donation** 탭을 추가하거나(또는 웹사이트 빌더의 페이지에 **Donation** 요소를 추가합니다).
 2. 헌금 주소는 `https://yoursubdomain.b1.church/donate`입니다.
 3. 구성원은 로그인하지 않고도 헌금할 수 있고(공개 페이지), 저장된 결제 수단과 헌금 이력을 쓰려면 로그인할 수 있습니다.
-4. 헌금자를 특정 기금으로 바로 안내하려면 **Donations > Funds**에서 그 기금의 **Giving Link**를 클릭하여, 기금과 금액이 미리 설정된 링크를 복사하거나(또는 QR 코드를 내려받습니다).
+4. 헌금자를 특정 기금으로 바로 안내하려면 **Donations > Funds**에서 그 기금의 **Giving Link**를 클릭하여, 기금과 금액이 미리 설정된 링크를 복사하거나(또는 QR 코드를 내려받습니다). 헌금 페이지 자체로 연결되는 링크가 필요하면 Funds 페이지 상단의 **Giving Page Link**를 클릭하세요.
+5. 두 대화상자 중 하나에서 **Start as a recurring gift**(정기 헌금으로 시작)를 체크하면 양식이 **Recurring**(정기)으로 열립니다. 예를 들어 "매달 헌금하기" 호소에 쓸 수 있습니다([정기 헌금으로 시작하는 링크](../donations/online-giving-setup.md#links-that-start-on-a-recurring-gift) 참고).
 
 ## 4단계: 테스트 헌금 해보기 {#step-4-make-a-test-donation}
 
@@ -102,6 +104,8 @@ Stripe는 Secret Key를 한 번만 보여 줍니다. Stripe 대시보드를 떠�
 ## 관련 문서 {#related-articles}
 
 - [기금](../donations/funds.md) — 헌금 범주 만들기와 관리
+- [헌금 설정 참고](../donations/giving-settings.md) — 모든 제공업체, 수수료, 명세서 항목과 헌금자가 수수료를 부담하도록 하는 **Transaction Fee** 스위치
+- [실패한 정기 헌금](../donations/failed-gifts.md) — 정기 카드 결제가 거절되었을 때 일어나는 일
 - [배치](../donations/batches.md) — 헌금을 그룹으로 정리
 - [헌금 기록하기](../donations/recording-donations.md) — 현금과 수표 헌금을 수동으로 입력
 - [Stripe 가져오기](../donations/stripe-import.md) — 온라인 거래를 B1 Admin으로 가져오기

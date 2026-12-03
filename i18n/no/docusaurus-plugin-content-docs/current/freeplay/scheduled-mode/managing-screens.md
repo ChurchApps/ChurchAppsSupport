@@ -27,33 +27,39 @@ Siden **Skjermer** i FreePlay Admin lister alle TV-er som er paret med menighete
 - **Klare for søndag** — hvor mange planlagte skjermer som har lastet ned alt frem til kommende søndag
 - **Krever oppmerksomhet** — skjermer som er frakoblet eller mangler filer
 
-Under det bruker du **Søk etter skjermer** for å finne en skjerm etter etikett, gruppe eller hva den spiller. Filterbrikkene begrenser listen til **Alle**, **Planlagt**, **Manuell**, **Krever oppmerksomhet**, eller en enkelt gruppe. Bytt mellom visningene **Tabell** og **Rutenett** med bryteren til høyre.
+Undertittelen under sidetittelen oppsummerer det, for eksempel **4 screens in 2 groups · First Church**.
+
+Under det bruker du **Søk etter skjermer** for å finne en skjerm etter etikett, gruppe eller hva den spiller. Filterbrikkene begrenser listen til **Alle**, **Planlagt**, **Manuell**, **Krever oppmerksomhet**, eller en enkelt gruppe. Bytt mellom visningene **Tabell** og **Rutenett** med bryteren til høyre; FreePlay Admin husker valget ditt i denne nettleseren.
 
 Hver skjerm viser sin:
 
-- **Etikett** og enhetsmodell
+- **Etikett** — navnet du ga den, med enhetsmodell og FreePlay-versjon under. En skjerm som er paret uten etikett, viser **Unnamed screen**
 - **Gruppe**
 - **Modus** — **Planlagt** eller **Manuell**
 - **Spilles nå** — hva som vises på skjermen akkurat nå. Manuelle skjermer viser **Klasserom · lærer trykker Start**
-- **Klar til** — datoen skjermen har lastet ned til. Hvis filer ikke ble lastet ned, vises i stedet **N filer mangler**. En ny skjerm viser **Venter på første synkronisering**
-- **Sist sett** — når skjermen sist meldte seg. En skjerm som ikke har meldt seg på en stund, viser **Frakoblet**, og en som aldri har koblet til, viser **Aldri sett**
+- **Klar til** — datoen skjermen har lastet ned til. Hvis filer ikke ble lastet ned, vises i stedet **N filer mangler**. En ny skjerm viser **Venter på første synkronisering**, og manuelle skjermer viser **n/a**
+- **Sist sett** — når skjermen sist meldte seg, for eksempel **3 min ago**. En skjerm som ikke har meldt seg på 15 minutter, viser **Frakoblet**, og en som aldri har koblet til, viser **Aldri sett**
 
-Bruk **Forhåndsvis** for å spille skjermens kalender i nettleseren din, eller **Rediger** for å endre innstillingene.
+Bruk **Forhåndsvis** (bare for planlagte skjermer) for å spille skjermens kalender i nettleseren din, eller **Rediger** for å endre innstillingene. Klikk på etiketten for å åpne skjermens egen side.
 
 ## Vise en skjerm
 
 Klikk på en skjerms etikett for å åpne siden. På venstre side finner du:
 
-- **Forhåndsvis i nettleseren** — spill denne skjermens kalender i fullskjerm i nettleseren din, slik den ville sett ut på TV-en. Se [Forhåndsvisning fra en nettleser](./scheduled-playback.md#presenting-from-a-browser)
+- Skjermens etikett, enhetsmodell og FreePlay-versjon, med brikker for gruppen og modusen
+- En statuslinje: **Online · last seen 2 min ago**, **Offline · last seen 3 hr ago**, eller **N files missing · last seen ...**
+- **Forhåndsvis i nettleseren** (bare for planlagte skjermer) — spill denne skjermens kalender i fullskjerm i nettleseren din, slik den ville sett ut på TV-en. Se [Forhåndsvisning fra en nettleser](./scheduled-playback.md#presenting-from-a-browser)
 - **Rediger** — endre etikett, gruppe eller modus
 - **Mer** > **Koble fra** — koble fra TV-en. Den går tilbake til å vise en paringskode
+- **Paret** — datoen TV-en ble paret
 
 Resten av siden har disse seksjonene:
 
-- **Nå og neste** — hva som spilles nå og til når, etterfulgt av alt som er planlagt for de neste 7 dagene. Klikk **Åpne kalender** for å hoppe til denne gruppens kalender
-- **Nedlastinger** — **Klar til** en dato når alt er lastet ned, eller en liste over filene som mangler
-- **Enhet** — enhets-ID, plattform, modell, FreePlay-appversjon, IP-adresse, brukt og ledig lagringsplass, sist sett og modus
-- **Nylig** — den nyeste aktiviteten skjermen har rapportert
+- **Nå og neste** (planlagte skjermer) — hva som spilles nå og til når, etterfulgt av opptil seks kommende elementer fra de neste 7 dagene. Hvis ingenting er planlagt, viser den standardløkken og når neste plan starter, eller **Nothing (screen is dark)**. Klikk **Åpne kalender** for å hoppe til denne gruppens kalender
+- **Manuell modus** (manuelle skjermer) — en påminnelse om at noen velger innhold med fjernkontrollen, og at **Rediger** bytter skjermen til **Planlagt**
+- **Nedlastinger** (planlagte skjermer) — **Klar til** en dato når alt er lastet ned, eller en tabell over filene som mangler. En skjerm som ikke har meldt seg ennå, sier **This screen hasn't reported its downloads yet**
+- **Enhet** — **Device ID**, **Platform**, **Model**, **App version**, **IP address**, **Polls** (hvor ofte TV-en melder seg), **Storage** (brukt og ledig), **Last seen** og **Mode**
+- **Nylig** — den nyeste aktiviteten skjermen har rapportert, opptil ti oppføringer
 
 :::tip
 Hvis en skjerm viser manglende filer, sørg for at den er online og har ledig lagringsplass. TV-en laster ned manglende filer på egen hånd neste gang den melder seg.
@@ -65,13 +71,13 @@ Hvis en skjerm viser manglende filer, sørg for at den er online og har ledig la
 2. Endre **Etikett**, **Gruppe** eller **Modus** (**Planlagt** eller **Manuell**).
 3. Klikk **Lagre**.
 
-Når du flytter en skjerm til en annen gruppe, bytter den til den gruppens kalender.
+Når du flytter en skjerm til en annen gruppe, bytter den til den gruppens kalender. Å velge **Manuell** slår av feltet **Gruppe**, fordi en manuell skjerm ikke følger en kalender. Du kan også opprette en gruppe herfra med **＋ New group…**.
 
 ## Skjermgrupper {#screen-groups}
 
 En skjermgruppe er et sett skjermer som viser det samme samtidig, for eksempel «Lobby» eller «Barnefløy». Hver gruppe har sin egen kalender og kan ha en **standard løkke** som spilles når ingenting er planlagt.
 
-For å administrere grupper klikker du **Grupper** øverst på siden **Skjermer**. Listen **Skjermgrupper** viser hver gruppes navn, hvor mange skjermer den har, og standard løkke. Klikk **Skjermer** for å gå tilbake.
+For å administrere grupper klikker du **Grupper** øverst på siden **Skjermer**. Listen **Skjermgrupper** viser hver gruppes **Navn**, hvor mange **Skjermer** den har, og dens **Standard løkke** (eller **None — screen goes dark**). Klikk **Skjermer** for å gå tilbake.
 
 ### Legge til en gruppe
 

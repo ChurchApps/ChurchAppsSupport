@@ -7,7 +7,7 @@ description: "Fullfør årets gaveregistreringer i B1 Admin, kontroller skattein
 
 <div class="article-intro">
 
-Gå gjennom årsavslutningen: fullfør gaveregistreringene dine, kontroller innstillingene for fondene, og lag skattefradragsberettigede gaveoppgaver for hver giver. Dette gjøres vanligvis tidlig i januar for forrige kalenderår.
+Gå gjennom årsavslutningen: fullfør gaveregistreringene dine, kontroller innstillingene for fondene, og lag skattefradragsberettigede gaveoppgaver for hver giver. Dette gjøres vanligvis tidlig i januar for forrige kalenderår. Hvis menighetens skatteår starter i en annen måned, angir du **Statement Year Starts In** (steg 4) og kjører denne prosessen etter at det året er avsluttet.
 
 </div>
 
@@ -64,8 +64,9 @@ Lag de offisielle gaveoppgavene for giverne dine.
 Følg veiledningen [Gaveoppgaver](../donations/giving-statements.md) for å:
 
 1. I hurtigmenyen, velg **Gaver > Gaveoppgaver**
-2. Velg **År** og gjennomgå oppsummeringstallene. Kirker i Canada, Australia eller New Zealand kan klikke på **Oppgaveformat** for å bytte til landets offisielle kvitteringsoppsett
-3. Velg nedlastingsmetode:
+2. Klikk **Statement format** og sjekk [innstillingene for oppgavene](../donations/giving-statements.md#statement-settings) før du skriver ut: **Tax ID** og **Organization Address** (skrives ut på standardoppgaven når de er fylt ut), **Tax Disclaimer** (din egen tekst i stedet for standardsetningen om at det ikke er gitt noen varer eller tjenester), og **Statement Year Starts In** (januar, med mindre skatteåret ditt starter i en annen måned). Kirker i Canada, Australia eller New Zealand kan også bytte **Statement Format** til landets offisielle kvitteringsoppsett
+3. Tilbake på siden Giving Statements velger du **Year** og gjennomgår oppsummeringstallene
+4. Velg nedlastingsmetode:
    - **Last ned ZIP** — individuelle CSV-filer, én per giver
    - **Skriv ut alle** — utskriftsvisning med hver oppgave på ny side, med kirkens logo øverst (hvis du har lastet den opp)
 
@@ -89,7 +90,7 @@ Sørg for at oppgavene kommer frem til giverne.
 - [Stripe-import](../donations/stripe-import.md) — importer nettransaksjoner
 - [Gaverapporter](../donations/donation-reports.md) — se gavetrender og summer
 - [Fond](../donations/funds.md) — administrer fond og innstillinger for skattefradrag
-- [Gaveoppgaver](../donations/giving-statements.md) — lag årsoppgaver
+- [Gaveoppgaver](../donations/giving-statements.md) — lag årsoppgaver, og se [hva som står på en oppgave](../donations/giving-statements.md#whats-on-a-statement)
 - [Registrere gaver](../donations/recording-donations.md) — legg inn kontant- og sjekkgaver manuelt
 - [Gavehistorikk (nett)](../../b1-church/giving/donation-history.md) — selvbetjeningsvisning for medlemmer
 - [Veiledning: Sett opp nettbasert giving](./online-giving.md) — førstegangsoppsett av Stripe og giving

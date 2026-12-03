@@ -13,7 +13,7 @@ description: "Карта всех способов подключиться к C
 
 ## Поверхности интеграции
 
-Есть шесть способов войти или выйти, и все они используют один и тот же слой авторизации:
+Есть шесть способов войти или выйти, которые используют один и тот же слой авторизации, а также [встраивания](#embeds), которым не нужны никакие учетные данные:
 
 - **[REST API](../api/api-keys.md)** — вся продуктовая поверхность, доступная с bearer-токеном из любого языка.
 - **[API-ключи](../api/api-keys.md)** — самый простой учётные данные: токен `cak_…`, привязанный к одному человеку в одной церкви.
@@ -22,7 +22,7 @@ description: "Карта всех способов подключиться к C
 - **[Сервер MCP](../api/mcp.md)** — обёртка над REST API для ИИ по адресу `/mcp`.
 - **[Провайдеры контента](../freeplay-content-provider.md)** — входящий путь для внешних медиатек в FreePlay и приложения B1.
 
-Всё, кроме провайдеров контента, обслуживается единым монолитным API (репозиторий [Api](https://github.com/ChurchApps/Api)), модули которого подключаются по стабильным базовым путям — `/membership`, `/giving`, `/attendance`, `/content`, `/messaging`, `/doing`, `/reporting` и `/mcp`.
+Всё, кроме провайдеров контента и встраиваний, обслуживается единым монолитным API (репозиторий [Api](https://github.com/ChurchApps/Api)), модули которого подключаются по стабильным базовым путям — `/membership`, `/giving`, `/attendance`, `/content`, `/messaging`, `/doing`, `/reporting` и `/mcp`.
 
 ## Как всё связано
 
@@ -30,9 +30,9 @@ description: "Карта всех способов подключиться к C
    ┌─────────────────────┐                          ┌───────────────────────────────────────┐
    │  Third-party app     │   Bearer  cak_… / JWT    │              B1 API (Api)              │
    │  · server / SaaS     │ ───────────────────────▶ │  ┌─────────────────────────────────┐  │
-   │  · Zapier / Make     │                          │  │ CustomAuthProvider.getUser()    │  │
-   │  · Google Sheets     │                          │  │   cak_ key ─┐                    │  │
-   │  · CLI / scripts     │                          │  │   OAuth JWT ┴▶ Principal          │  │
+   │  · Zapier            │                          │  │ CustomAuthProvider.getUser()    │  │
+   │  · CLI / scripts     │                          │  │   cak_ key ─┐                    │  │
+   │                      │                          │  │   OAuth JWT ┴▶ Principal          │  │
    │  · AI client (MCP)   │ ─── POST /mcp ──────────▶ │  │   scopes filter → permissions[] │  │
    └─────────────────────┘                          │  └────────────────┬────────────────┘  │
              ▲                                        │                   ▼                    │
@@ -91,7 +91,7 @@ description: "Карта всех способов подключиться к C
 
 ### API-ключи
 
-Персональный токен доступа вида `cak_<prefix>.<secret>`, который создаётся в **B1Admin → Settings → Developer → API Keys**. Хранится только SHA-256-хеш; сам ключ показывается один раз. Управляется по адресу `/membership/apiKeys` (`Api/src/modules/membership/controllers/ApiKeyController.ts`). Лучше всего подходит для собственных скриптов одной церкви и для коннекторов вроде Zapier, Make и Google Sheets. → **[API-ключи](../api/api-keys.md)**
+Персональный токен доступа вида `cak_<prefix>.<secret>`, который создаётся в **B1Admin → Settings → Developer → API Keys**. Хранится только SHA-256-хеш; сам ключ показывается один раз. Управляется по адресу `/membership/apiKeys` (`Api/src/modules/membership/controllers/ApiKeyController.ts`). Лучше всего подходит для собственных скриптов одной церкви и для коннекторов вроде Zapier. → **[API-ключи](../api/api-keys.md)**
 
 ### OAuth 2.0 и подключённые приложения
 
@@ -119,6 +119,10 @@ description: "Карта всех способов подключиться к C
 
 **Планы на год** работают по этому пути. Издатель учебных материалов (с правом `lessons.edit`) ведёт упорядоченные последовательности «неделя 1/2/3» в админке Lessons.church (таблицы `yearPlans` / `yearPlanWeeks` в LessonsApi, с необязательным `startMonth` и для каждой недели — `anchor` со значением `easter` или `christmas`); `GET /yearPlans/public` в LessonsApi отдаёт действующие планы анонимно, наполняя программу, учебный материал и место каждой недели из дерева уроков. В B1Admin раздел **Serving → Plans → Schedule Lesson → Apply Year Plan** использует этот эндпоинт и записывает по одному плану DoingApi на каждую включённую неделю (`providerId=lessonschurch`, `providerPlanId=/lessons/{programId}/{studyId}/{lessonId}/{venueId}`). Планы с `startMonth` привязывают недели с якорем к выбранному году (Пасха по григорианскому вычислению, Рождество — ближайшее воскресенье не позже 25 декабря) и заполняют промежутки между ними; планы без `startMonth` по-прежнему сопоставляют неделю N с датой `startDate + (N−1)×7` дней. Недели из внешних провайдеров OLF или с неполным путём пропускаются при применении; церкви редактируют получившиеся планы как обычные, а FreePlay воспроизводит всё, что стоит в плане.
 
+### Встраивания {#embeds}
+
+Церковь может показывать три страницы B1App на своём сайте: `/embed/donate`, `/embed/forms/{id}` и `/embed/calendar/{id}` (`B1App/src/app/[sdSlug]/embed/`). Публичная настройка контента `embedDomains` перечисляет имена хостов этого сайта (до 10, разбираются функцией `parseEmbedDomains` в `B1App/src/helpers/embed.ts`, а B1Admin повторяет её в `src/helpers/embedDomains.ts`). Для каждого имени хоста промежуточный слой B1App добавляет `https://{host}` и `https://*.{host}` в директиву `frame-ancestors` политики Content-Security-Policy, и только для этих трёх маршрутов, которые сопоставляются точно; все остальные пути сохраняют политику по умолчанию. Страницы отображаются анонимно (без восстановления сеанса, аналитики или пользовательского JavaScript), отправляются с `X-Robots-Tag: noindex, nofollow` и отправляют родительскому окну `{ type: "b1-embed-height", height }` при каждом изменении размера содержимого; фрагмент из `src/helpers/embedCode.ts` в B1Admin использует это значение, чтобы задать размер iframe. → **[Встраивание B1 на вашем сайте](../../b1-admin/website/embedding.md)**
+
 ## Сводка
 
 | Поверхность | Механизм авторизации | Направление | Где реализовано | Справка |
@@ -129,6 +133,7 @@ description: "Карта всех способов подключиться к C
 | Webhook-и | Секрет для каждого хука, подпись HMAC-SHA256 | Исходящее | `Api/src/shared/webhooks/` + `WebhookController.ts` | [Webhook-и](../api/webhooks.md) |
 | Сервер MCP | `Bearer` JWT, JWT OAuth (обнаруживается через `/.well-known`) или ключ `cak_…` | Входящее (ИИ) | `Api/src/modules/mcp/` | [Сервер MCP](../api/mcp.md) |
 | Провайдеры контента | Для каждого провайдера: нет / OAuth PKCE / device / форма | Входящий контент | `Packages/content-providers/` | [Провайдер контента](../freeplay-content-provider.md) |
+| Встраивания | Нет (анонимные страницы; показ ограничен `embedDomains`) | Исходящие (показываемые страницы) | `B1App/src/app/[sdSlug]/embed/` + `src/middleware.ts` | [Встраивание](../../b1-admin/website/embedding.md) |
 
 ## Готовые коннекторы
 
@@ -136,8 +141,7 @@ description: "Карта всех способов подключиться к C
 
 - **[Slack и Discord](/docs/b1-admin/integrations/slack-discord)** — тип коннектора `webhook` превращает стандартный конверт в сообщение чата; настраивается полностью в B1Admin, без стороннего аккаунта.
 - **[Mailchimp](/docs/b1-admin/integrations/services/mailchimp)** — тип коннектора `mailchimp`, который синхронизирует людей с аудиторией Mailchimp и сопоставляет членство в группах и списках с тегами (`Api/src/shared/webhooks/MailchimpConnector.ts`). В отличие от коннекторов чатов, он выполняет собственные аутентифицированные запросы на каждое событие (upsert/archive/tag), а не отправляет POST на URL, указанный церковью; API-ключ и идентификатор аудитории хранятся зашифрованными в `webhooks.connectorConfig`. Односторонняя синхронизация, только стандартные поля для слияния.
-- **[Zapier](/docs/b1-admin/integrations/zapier)** и **[Make](/docs/b1-admin/integrations/make)** — запускаются по событиям webhook и действуют через REST API; они регистрируют собственный webhook при включении Zap/сценария (нужен ключ с правом `settings:write`). Исходный код приложения Zapier находится в репозитории `Integrations` в каталоге `zapier/` (Zapier CLI, публикуется командой `zapier push`).
-- **[Google Sheets](/docs/b1-admin/integrations/google-sheets)** — надстройка с аутентификацией по API-ключу, которая по запросу экспортирует Людей / Пожертвования / Группы / Посещаемость.
+- **[Zapier](/docs/b1-admin/integrations/zapier)** — по одному триггеру REST-hook на каждое событие webhook (всего 25, генерируются из таблицы `TRIGGERS`, которая идёт в порядке `WebhookEvents.ts`), а также действия (создать и обновить человека, добавить пожертвование, добавить и удалить участника группы, найти человека) и поиски (найти человека, найти группу, найти или создать человека), которые вызывают REST API; при включении Zap приложение регистрирует собственный webhook (нужен ключ с правом `settings:write`). Исходный код приложения Zapier находится в репозитории `Integrations` в каталоге `zapier/` (Zapier CLI, публикуется командой `zapier-platform push`).
 - **[Claude](/docs/b1-admin/integrations/claude)** и **[ChatGPT](/docs/b1-admin/integrations/chatgpt)** — клиенты MCP, направленные на `/mcp`.
 
 Для собственного кода **[`@churchapps/integration-sdk`](https://www.npmjs.com/package/@churchapps/integration-sdk)** (`Packages/integration-sdk`) оборачивает всё это: типизированный REST-клиент, клиент OAuth (auth code / refresh / device flow) и верификатор webhook-ов HMAC с middleware для Express.

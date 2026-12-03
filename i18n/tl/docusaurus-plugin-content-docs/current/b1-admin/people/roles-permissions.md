@@ -26,7 +26,7 @@ Ang role ay set ng mga pahintulot na itinatalaga mo sa isa o higit pang user. Ha
 Kinokontrol ng bawat role ang access sa mga partikular na lugar ng B1 Admin, kabilang ang:
 
 - **People** -- pagtingin at pag-edit ng mga profile ng miyembro. Kailangan ng seksyong Notes sa record ng tao ang **Edit People**, at may hiwalay na pahintulot na **View Confidential Notes** na kumokontrol sa access sa seksyong Confidential Notes (para sa pastoral care, personal na kasaysayan, at katulad na sensitibong note). Hinahayaan ng **View People Names Only** ang isang tao na maghanap ng mga tao ayon sa pangalan (nakikita lang ang pangalan, larawan, at membership status) nang walang access sa buong directory. Kasama ang **View Attendance** o **Edit Attendance**, pinapayagan nitong buksan ng isang volunteer ang **Groups** at makita ang mga class roster ayon sa pangalan; sa **Edit Attendance**, maaari rin nilang [itala ang attendance](../attendance/recording-attendance.md). Tingnan ang [People Names Only](../settings/roles-permissions.md#people-names-only).
-- **Donations** -- pamamahala ng mga kontribusyon at financial report. Ang **Enter Donations** ay mas makitid na opsyon para sa mga counting team: pinapayagan nitong maglagay ang isang tao ng mga regalo, pero tanging sa [mga batch](../donations/batches.md#who-can-change-a-batch) na bukas pa.
+- **Donations** -- pamamahala ng mga kontribusyon at financial report. Ang **Enter Donations** ay mas makitid na opsyon para sa mga counting team: pinapayagan nitong buksan at maglagay ng mga regalo ang isang tao, pero tanging sa [mga batch](../donations/batches.md#who-can-change-a-batch) na bukas pa, at nakatago sa kanila ang mga saradong batch.
 - **Attendance** -- pagtatala at pagtingin ng datos ng attendance
 - **Forms** -- paggawa at pamamahala ng [custom na form](../forms/creating-forms.md)
 - **Groups** -- pamamahala ng [membership sa grupo](../groups/group-members.md) at mga kalendaryo
@@ -69,6 +69,6 @@ Sundin ang prinsipyo ng least privilege -- bigyan ang bawat role ng mga pahintul
 - **Group Leaders** -- access sa [Groups](../groups/creating-groups.md) lamang
 - **Check-In Volunteers** -- ang pahintulot na **Checkin** sa attendance, na kailangan ng account na naka-sign in sa isang [check-in kiosk](../attendance/check-in.md)
 - **Finance Team** -- access sa [Donations](../donations/recording-donations.md) at pag-uulat
-- **Counting Team** -- **Enter Donations** at **View Donations**, para makapaglagay ang mga volunteer ng handog sa mga bukas na batch nang hindi nakikita ang mga buod ng giving
+- **Counting Team** -- **Enter Donations** lamang, para makapaglagay ang mga volunteer ng handog sa mga bukas na batch nang hindi nakikita ang mga saradong batch, mga buod ng giving, o donor history
 
 Tingnan ang [Roles & Permissions](../settings/roles-permissions.md) para sa mas malapitang pagtingin sa mga pahintulot sa donasyon at tao.

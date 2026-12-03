@@ -68,10 +68,11 @@ Toutes les informations n'ont pas besoin d'être visibles en même temps. Vous p
    - **Adresse**, **Ville**, **Province / État** et **Code postal**
    - **Courriel principal** et **Téléphone principal** (le numéro mobile, ou le numéro de domicile ou de travail en l'absence de mobile)
    - **Date de naissance**, **Anniversaire (sans année)** et **Âge**
-   - **Genre**, **Statut d'appartenance**, **Campus**, **Situation matrimoniale** et **Anniversaire de mariage**
+   - **Genre**, **Niveau scolaire**, **École**, **Statut d'appartenance**, **Numéro de donateur**, **Campus**, **Situation matrimoniale** et **Anniversaire de mariage**
    - **Notes pour badge**
    - **Date d'ajout** -- date de création de la fiche de la personne
    - **Option de suppression** -- ajoute une icône de suppression à chaque ligne (proposée uniquement si vous pouvez modifier les personnes)
+   **Numéro de donateur** est décoché par défaut. Activez-le si votre église numérote ses donateurs, et cliquez sur son en-tête pour trier par ce champ.
 3. Le tableau se met à jour immédiatement pour refléter vos choix. Cliquez sur **Terminé** (ou **Fermer**) pour fermer la boîte de dialogue **Choisir les colonnes**. B1 mémorise vos colonnes sur cet appareil.
 
 ### Afficher les champs personnalisés en colonnes {#showing-custom-fields-as-columns}
@@ -95,13 +96,44 @@ Pour des requêtes plus avancées -- par exemple, retrouver toutes les personnes
 
 ## Recherche avancée {#advanced-search}
 
-La recherche avancée vous permet de construire des filtres précis en combinant plusieurs conditions. Ouvrez-la en cliquant sur **Avancée** sous la zone de recherche de la page Personnes, puis développez une catégorie et cochez les champs sur lesquels filtrer (vous pouvez cliquer sur le nom du champ ou sur sa case), en choisissant un opérateur et une valeur pour chacun. Les catégories comprennent **Noms**, **Démographie**, **Coordonnées**, **Appartenance et groupes** (statut d'appartenance, campus, date d'ajout et appartenance aux groupes), **Activité** (dons et fréquentation) et **Champs personnalisés**.
+La recherche avancée vous permet de construire des filtres précis en combinant plusieurs conditions. Ouvrez-la en cliquant sur **Avancée** sous la zone de recherche de la page Personnes, puis développez une catégorie et cochez les champs sur lesquels filtrer (vous pouvez cliquer sur le nom du champ ou sur sa case), en choisissant un opérateur et une valeur pour chacun. Les catégories comprennent **Noms**, **Démographie** (y compris **Niveau scolaire** et **École**), **Coordonnées**, **Appartenance et groupes** (statut d'appartenance, campus, date d'ajout, appartenance aux groupes et catégorie de groupe), **Activité** (dons et fréquentation) et **Champs personnalisés**.
 
 Il n'y a pas de bouton de recherche : les résultats se mettent à jour automatiquement environ une demi-seconde après que vous modifiez un filtre, et les personnes doivent correspondre à chaque filtre coché. Les filtres activés apparaissent sous forme de pastilles au-dessus des catégories : cliquez sur le **x** d'une pastille pour retirer ce filtre, ou sur **Tout effacer** pour les retirer tous. Cliquez de nouveau sur **Avancée** pour masquer le panneau.
 
+**Statut d'appartenance** vous permet de choisir plusieurs statuts à la fois. Choisissez **est l'un de** pour trouver les personnes ayant l'un des statuts cochés (par exemple, Membres et Participants réguliers ensemble), ou **n'est aucun de** pour trouver toutes les personnes sauf celles de ces statuts (par exemple, toutes les personnes qui ne sont pas des Visiteurs). **Niveau scolaire** fonctionne de la même façon, avec **est l'un de** / **n'est aucun de** et une liste de niveaux ; **École** est un filtre texte.
+
+**Catégorie de groupe** (sous **Appartenance et groupes**, juste après **Membre du groupe**) trouve toutes les personnes présentes dans un groupe d'une catégorie. Choisissez une catégorie, par exemple Groupes de maison, avec **est membre de**, ou utilisez **n'est pas membre de** pour trouver les personnes qui ne sont dans aucun de ces groupes. Il n'apparaît que si vous pouvez voir les membres des groupes et que les groupes de votre église ont des catégories. Les équipes de ministère ne sont pas listées comme catégories.
+
+**Mois de naissance** et **Mois de l'anniversaire de mariage** incluent une option **Ce mois-ci**. Une [liste enregistrée](./lists.md) qui l'utilise suit toujours le calendrier : une liste « Anniversaires de ce mois-ci » affiche les anniversaires de décembre en décembre, sans être modifiée.
+
 Pour retrouver les nouvelles personnes, ouvrez **Appartenance et groupes** et cochez **Date d'ajout**. Le filtre est réglé par défaut sur **dans les N derniers jours** avec 30 renseignés : vous pouvez ainsi retrouver en un clic toutes les personnes ajoutées au cours du dernier mois. Modifiez le nombre de jours, ou passez sur *égal à / après / avant* pour choisir une date. **Date de naissance** et **Anniversaire de mariage** proposent aussi **dans les N derniers jours**. La date d'ajout n'est enregistrée que pour les personnes créées depuis fin octobre 2026 ; les personnes ajoutées auparavant n'ont pas de date, et ce filtre ne les trouve donc pas.
 
-La catégorie **Champs personnalisés** répertorie les [champs personnalisés](../settings/custom-fields.md) de votre église -- les champs que vous définissez dans les Paramètres pour suivre vos propres informations (comme une date d'expiration de vérification d'antécédents). Les opérateurs proposés correspondent au type de chaque champ : les champs texte acceptent *contient / égal à / commence par / se termine par*, les champs numériques acceptent les opérateurs de comparaison, les champs date acceptent *égal à / après / avant*, et les champs Oui/Non et à choix multiple vous permettent de choisir une valeur. Tout champ que vous pouvez filtrer ici peut être enregistré sous forme de [liste](./lists.md) active.
+### Trouver les personnes qui n'ont pas donné {#finding-people-who-have-not-donated}
+
+Sous **Activité**, cochez **Dons des membres** et cliquez sur **Configurer**. Dans la zone **Type**, choisissez :
+
+- **a donné (en général)** ou **a donné à** (choisissez un **Fonds**) pour trouver les donateurs, ou
+- **n'a pas donné (en général)** ou **n'a pas donné à** (choisissez un **Fonds**) pour trouver les personnes sans don sur la période.
+
+Réglez les dates **Du** et **Au**, puis cliquez sur **Enregistrer**. La pastille de filtre affiche *Non donné : ...* pour les choix « n'a pas ». Vous pouvez l'enregistrer comme une [liste](./lists.md) active, par exemple « Participants réguliers qui n'ont pas donné cette année ». **Dons des membres** n'apparaît que pour le personnel qui peut consulter les dons.
+
+La catégorie **Champs personnalisés** répertorie les [champs personnalisés](../settings/custom-fields.md) de votre église -- les champs de personne que votre église définit dans un [pack de personnalisation](../settings/customizations.md) pour suivre ses propres informations (comme une date d'expiration de vérification d'antécédents). Les opérateurs proposés correspondent au type de chaque champ : les champs texte acceptent *contient / égal à / commence par / se termine par*, les champs numériques acceptent les opérateurs de comparaison, les champs date acceptent *égal à / après / avant*, et les champs Oui/Non et à choix multiple vous permettent de choisir une valeur. Tout champ que vous pouvez filtrer ici peut être enregistré sous forme de [liste](./lists.md) active.
+
+## Doublons possibles {#possible-duplicates}
+
+Le personnel autorisé à modifier les personnes voit un bouton **Doublons possibles** dans la rangée des listes enregistrées, à côté de **Tout le monde**. Cliquez dessus pour voir les paires de fiches qui pourraient correspondre à la même personne. B1 considère deux personnes comme des doublons possibles lorsqu'elles ont le même prénom et le même courriel ou téléphone, ou le même prénom, nom et date de naissance. (Un téléphone ou un courriel de domicile partagé ne suffit pas, de sorte que les conjoints et les enfants ne sont pas listés.)
+
+Chaque paire affiche le nom, le courriel, le téléphone, la date de naissance et la date d'**Ajout** des deux personnes, ainsi que ce qui les rapproche (par exemple *Même courriel, téléphone*). Cliquez sur un nom pour ouvrir la fiche de cette personne.
+
+1. Cliquez sur **Fusionner** à côté d'une paire.
+2. La boîte de dialogue de fusion s'ouvre, avec la fiche ajoutée en premier définie comme celle à conserver (si l'une des deux est votre propre fiche, la vôtre est conservée à la place).
+3. Résolvez les champs où les deux fiches diffèrent, puis cliquez sur **Confirmer**.
+
+La fusion transfère tout de l'autre fiche vers celle que vous conservez. La liste se recharge une fois la fusion terminée. Si aucune paire n'est trouvée, la page indique « Aucun doublon possible trouvé ». Cliquez sur **Tout le monde** pour revenir à votre annuaire.
+
+:::tip
+Après un grand [import](./importing-data.md), vérifiez les **Doublons possibles** pour repérer les personnes entrées deux fois. Pour empêcher l'ajout de nouveaux doublons, voir [Avertissements de doublons](./adding-people.md#duplicate-warnings).
+:::
 
 ## Enregistrer des recherches comme listes {#saving-searches-as-lists}
 

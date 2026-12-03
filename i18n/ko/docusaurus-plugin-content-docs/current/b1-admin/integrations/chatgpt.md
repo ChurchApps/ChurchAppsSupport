@@ -42,7 +42,7 @@ ChatGPT 버전에 따라 화면이 조금 다르게 보일 수 있습니다.
 
 1. [B1 Admin](https://admin.b1.church)에 로그인하고 [Settings → Developer](https://admin.b1.church/settings/developer)로 이동하세요.
 2. **API Keys** 탭에서 **New API Key**를 클릭하고 이름을 `ChatGPT`로 지정하세요.
-3. **Scopes:** ChatGPT가 할 수 있는 작업을 체크하세요. 각 영역에는 **read** 상자(보기만 가능)와 **write** 상자(변경 가능)가 있습니다. 잘 모르겠다면 우선 **read** 상자만 체크하세요.
+3. **Scopes:** ChatGPT가 할 수 있는 작업을 체크하세요. 대부분의 영역에는 **read** 상자(보기만 가능)와 **write** 상자(변경 가능)가 있습니다. forms에는 **forms:write**만 있습니다. 잘 모르겠다면 우선 **read** 상자만 체크하세요.
 4. **Save**를 클릭한 다음 키를 **Copy**하세요(`cak_`로 시작합니다). 키는 한 번만 표시됩니다.
 
 ---

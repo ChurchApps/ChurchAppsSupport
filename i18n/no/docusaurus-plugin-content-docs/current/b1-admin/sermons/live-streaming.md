@@ -1,14 +1,14 @@
 ---
 title: "Tidspunkt for direktesending og oppsett i B1 Admin"
 sidebar_label: "Direktesending"
-description: "Planlegg ukentlige eller engangs direktesendte gudstjenester, sett tidspunkt for chat og tidlig video, koble til en YouTube-kanal og feilsøk innbygginger i B1 Admin."
+description: "Planlegg ukentlige eller engangs direktesendte gudstjenester, sett tidspunkt for chat og tidlig video, velg hva som spilles av, koble til en YouTube-kanal og feilsøk innbygginger i B1 Admin."
 ---
 
 # Direktesending
 
 <div class="article-intro">
 
-Siden for tidspunkt for direktesending lar deg sette opp menighetens strømmeplan, administrere gudstjenestetider og tilpasse seeropplevelsen. Sett opp gjentakende ukentlige gudstjenester eller engangsarrangementer, konfigurer innstillinger for chat og video, og bestem når strømmen går live.
+Siden for tidspunkt for direktesending lar deg sette opp menighetens strømmeplan og seeropplevelsen rundt hver gudstjeneste. Sett opp gjentakende ukentlige gudstjenester eller engangsarrangementer, bestem når chatten åpnes og lukkes, start videoen tidlig for en nedtelling, og velg hvilken preken eller direkte-URL som spilles av. Fanene som vises ved siden av strømmen, settes på den egne siden [Innstillinger for direktesending](./stream-settings.md).
 
 </div>
 
@@ -25,58 +25,50 @@ Siden for tidspunkt for direktesending lar deg sette opp menighetens strømmepla
 
 </div>
 
-Direktesending administreres fra to sider i delen **Preken** i Hurtigmenyen: **Tidspunkt for direktesending** for å administrere planen din for direktesending, og **Innstillinger** for å konfigurere fanene på strømmesiden din.
+Direktesending administreres fra to sider i delen **Preken** i Hurtigmenyen: **Tidspunkt for direktesending** (**/sermons/times**) for planen din, og **Innstillinger** (**/sermons/settings**) for fanene på strømmesiden din.
 
 ## Administrere gudstjenester {#managing-services}
 
-### Legge til en gudstjeneste {#adding-a-service}
+### Vise gudstjenestene dine {#viewing-your-services}
 
 1. I B1 Admin åpner du [Hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu) (søkefeltet øverst til venstre), utvider **Preken** og klikker på **Tidspunkt for direktesending**.
-2. Klikk på knappen **Legg til gudstjeneste** øverst på siden for å opprette en ny planlagt gudstjeneste. Eksisterende gudstjenester vises i en tabell som viser navnet på hver gudstjeneste (med et merke for **Ukentlig** for gjentakende gudstjenester), tidspunkt, leverandør og varighet. Hold musepekeren over en rad og klikk på redigeringsikonet for å endre den.
-3. Skriv inn et **Gudstjenestenavn** (for eksempel «Søndag formiddag»). Nye gudstjenester starter som «Sunday Morning».
-4. Sett **Gudstjenestetid** -- velg datoen og klokkeslettet gudstjenesten starter. Nye gudstjenester starter kl. 09:00 neste søndag.
-5. Sett **Gjentas ukentlig** til **Ja** (**Ukentlig**) for vanlige ukentlige gudstjenester, eller **Nei** (**Engangs**) for et engangsarrangement.
+2. Gudstjenestene dine vises i en tabell med kolonnene **Gudstjeneste** (navnet, med et merke **Ukentlig** for gjentakende gudstjenester), **Tidspunkt**, **Leverandør** og **Varighet**. Kolonnene for leverandør og varighet er bare informative: hver gudstjeneste viser **YouTube Live** og **60 min**, og ingen av dem kan endres i skjemaet; det som faktisk spilles av, styres av nedtrekkslisten **Preken** som beskrives nedenfor.
+3. Hold musepekeren over en rad og klikk på redigeringsikonet for å endre en gudstjeneste. Hvis du ikke har noen ennå, står det «No services yet. Add one to schedule your live stream.».
+
+### Legge til en gudstjeneste {#adding-a-service}
+
+1. Klikk på knappen **Legg til gudstjeneste** øverst på siden. Skjemaet **Legg til ny gudstjeneste** erstatter tabellen.
+2. Under **Basic Information** skriver du inn et **Gudstjenestenavn** (for eksempel «Søndag formiddag»). Nye gudstjenester starter som «Sunday Morning». Navnet er påkrevd.
+3. Sett **Gudstjenestetid** -- velg datoen og klokkeslettet gudstjenesten starter. Nye gudstjenester starter kl. 09:00 neste søndag, i datamaskinens tidssone. Tidspunktet er påkrevd.
+4. Sett **Gjentas ukentlig** til **Ja** (**Ukentlig**) for vanlige ukentlige gudstjenester, eller **Nei** (**Engangs**) for et engangsarrangement.
 
 ### Konfigurere innstillinger for chat og video {#configuring-chat-and-video-settings}
 
-6. Under **Innstillinger for chat** setter du **Aktiver chat - minutter før** og **Aktiver chat - minutter etter** -- hvor mange minutter før og etter gudstjenesten chatten skal være aktiv (10 hver for en ny gudstjeneste). Dette lar besøkende begynne å chatte før gudstjenesten starter og fortsette etterpå. Klokkeslettet ved siden av hver boks viser når chatten åpner og lukkes.
-7. Under **Videoinnstillinger** setter du **Start video tidlig** -- hvor mange minutter før videostrømmen skal starte, for nedtelling eller innhold før gudstjenesten. Chatten åpner så mange minutter *før* den tidlige videoen starter, så klokkeslettet som vises ved siden av innstillingen for chat før gudstjenesten, teller begge tallene. For eksempel åpner chatten kl. 09:40 for en gudstjeneste kl. 10:00 med 15 minutter chat før og 5 minutters tidlig start.
-8. Velg hva som skal spilles av i nedtrekkslisten **Preken**:
-   - **Siste preken** (**Automatisk**) -- Spiller automatisk den videoen du sist la til.
+5. Under **Innstillinger for chat** setter du **Aktiver chat - minutter før** og **Aktiver chat - minutter etter** -- hvor mange minutter før og etter gudstjenesten chatten skal være aktiv (10 hver for en ny gudstjeneste). Dette lar besøkende begynne å chatte før gudstjenesten starter og fortsette etterpå. Klokkeslettet ved siden av hver boks viser når chatten åpner og lukkes.
+6. Under **Videoinnstillinger** setter du **Start video tidlig** («Valgfritt: For nedtellingsvideoer eller innhold før gudstjenesten») -- hvor mange minutter før videostrømmen skal starte (10 for en ny gudstjeneste). Klokkeslettet ved siden av viser når videoen starter. Chatten åpner så mange minutter *før* den tidlige videoen starter, så klokkeslettet som vises ved siden av innstillingen for chat før gudstjenesten, teller begge tallene. For eksempel åpner chatten kl. 09:40 for en gudstjeneste kl. 10:00 med 15 minutter chat før og 5 minutters tidlig start.
+7. Velg hva som skal spilles av i nedtrekkslisten **Preken**:
+   - **Siste preken** (**Automatisk**) -- Spiller automatisk prekenen i biblioteket ditt med nyeste **Publiseringsdato**, slik at en ukentlig gudstjeneste alltid viser den nyeste meldingen uten at du må redigere gudstjenesten.
    - Dine [permanente direkte-URL-er](#setting-up-your-youtube-live-stream), som listes etterpå -- hver spiller kanalens pågående direktesending fra YouTube ved hjelp av kanal-ID-en din. En ny en heter **Nåværende direktesending** hvis du ikke gir den nytt navn.
-   - Under dem vises alle bestemte prekener du allerede har lagret.
-9. Klikk på **Lagre** for å planlegge gudstjenesten, eller **Avbryt** for å lukke skjemaet.
+   - Under en skillelinje vises alle bestemte prekener du allerede har lagret.
+8. Klikk på **Lagre** for å planlegge gudstjenesten, eller **Avbryt** for å lukke skjemaet. Hvis navnet eller tidspunktet mangler, viser en boks «Please correct the following errors:» hva som må rettes.
 
-For å fjerne en gudstjeneste redigerer du den, klikker på **Slett** og bekrefter.
+For å fjerne en gudstjeneste redigerer du den, klikker på **Slett** og bekrefter «Are you sure you wish to delete this service?».
 
 :::info
-Gudstjenesten din oppdateres automatisk hver uke hvis den er satt til å gjentas. Den beholder samme lokale klokkeslett når sommertid starter eller slutter. Du kan legge til så mange gudstjenester du trenger. Besøkende ser neste planlagte gudstjenestetid når de besøker strømmesiden din.
+En gjentakende gudstjeneste ruller én uke frem om gangen når en gudstjeneste har passert, og beholder samme lokale klokkeslett når sommertid starter eller slutter. En engangsgudstjeneste fjernes automatisk fra listen omtrent seks timer etter starttidspunktet, så det er ingenting å rydde opp etter et spesialarrangement. Du kan legge til så mange gudstjenester du trenger; besøkende ser neste planlagte gudstjenestetid når de besøker strømmesiden din.
+:::
+
+:::tip
+Hvis den bestemte prekenen en gudstjeneste peker på senere slettes, går gudstjenesten tilbake til å spille den siste prekenen i stedet for å vise ingenting.
 :::
 
 ## Innstillinger for strømmesiden {#streaming-page-settings}
 
-For å tilpasse fanene og lenkene som vises ved siden av direktesendingen din, åpner du Hurtigmenyen, utvider **Preken** og klikker på **Innstillinger**. Siden **Innstillinger for strømming** viser listen over **innholdsfaner**, i den rekkefølgen seerne ser dem. Faner med eksterne lenker åpner lenken i en ny nettleserfane når du klikker på dem.
-
-### Legge til faner {#adding-tabs}
-
-1. Klikk på knappen **Legg til** for å legge til en ny fane på direktesendingssiden din. Dialogen **Opprett ny fane** åpnes.
-2. Skriv inn fanens navn i boksen **Fanetekst**, og velg et **Ikon** ved å klikke på ikonknappen.
-3. Velg en **Lenketype**: **Ekstern URL** for en egendefinert lenke (standard), eller en av de innebygde fanene **Chat** eller **Bønn**.
-4. For en fane med ekstern URL skriver du inn adressen i boksen **Ekstern URL**. Faner for chat og bønn trenger ikke mer.
-5. Klikk på **Lagre fane**. Nye faner legges til nederst i listen.
-
-De konfigurerte fanene vises på siden for direktesending, slik at seerne får tilgang til flere ressurser og interaktive funksjoner.
-
-### Redigere, endre rekkefølge på og slette faner {#editing-reordering-and-deleting-tabs}
-
-Hold musepekeren over en fane og bruk knappene:
-
-- **Flytt opp** og **Flytt ned**-pilene -- Endre rekkefølgen på fanene.
-- **Rediger** (blyant) -- Endre fanens tekst, ikon, type eller URL, og klikk deretter på **Lagre fane**. For å fjerne fanen klikker du på **Slett** og bekrefter i dialogen **Slett fane**.
+Fanene og lenkene som vises ved siden av direktesendingen din -- de innebygde fanene **Chat** og **Bønn** og dine egne lenker av typen **Ekstern URL** -- administreres på siden **Innstillinger** under **Preken**. Se [Innstillinger for direktesending](./stream-settings.md) for hvordan du legger til, endrer rekkefølge på og sletter faner.
 
 ### Forhåndsvise strømmen din {#previewing-your-stream}
 
-På siden **Tidspunkt for direktesending** klikker du på **Se strømmen din** øverst på siden for å se nøyaktig hvordan siden for direktesending vil se ut for besøkende, inkludert logoen din, gudstjenestetider og konfigurerte faner.
+På siden **Tidspunkt for direktesending** klikker du på **Se strømmen din** øverst på siden for å åpne den offentlige strømmesiden din (`https://yourchurch.b1.church/stream`) i en ny nettleserfane, og se nøyaktig hvordan den ser ut for besøkende, inkludert logoen din, gudstjenestetider og konfigurerte faner. Se [Direktesending (medlemmer)](../../b1-church/content/live-streaming.md) for seerens side.
 
 ## Sette opp din YouTube-direktesending {#setting-up-your-youtube-live-stream}
 
@@ -84,11 +76,11 @@ Slik kobler du YouTube-kanalen din til for automatisk direktesending:
 
 1. Gå til **Preken** og klikk på **Legg til preken**, og velg deretter **Legg til permanent direkte-URL**. Skjemaet **Rediger permanent direkte-URL** åpnes.
 2. **Videoleverandør** står som standard på **Nåværende YouTube-direktesending**. Skriv inn **YouTube-kanal-ID** (ikke kanalens URL; klikk på **Hent kanal-ID** for hjelp).
-3. Tittelen starter som **Nåværende direktesending**. Endre den hvis du vil, legg til en beskrivelse, og klikk deretter på **Lagre**. Permanente direkte-URL-er har ingen spilleliste eller publiseringsdato.
+3. Tittelen starter som **Nåværende direktesending**. Endre den hvis du vil, legg til en beskrivelse, og klikk deretter på **Lagre**. Permanente direkte-URL-er har ingen spilleliste eller publiseringsdato, og de utelates fra podcast-feeden din, fordi de peker til en direktespiller og ikke en mediefil.
 4. Under **Tidspunkt for direktesending** oppretter du en gudstjeneste og velger den permanente direkte-URL-en din i nedtrekkslisten **Preken**.
 
 :::tip
-For å finne YouTube-kanal-ID-en din går du til avanserte innstillinger for YouTube-kanalen din og kopierer verdien for kanal-ID.
+For å finne YouTube-kanal-ID-en din går du til YouTube Studio, åpner **Innstillinger > Kanal > Avanserte innstillinger** og kopierer verdien **Kanal-ID** (den begynner med `UC`).
 :::
 
 ## Tilpasse farger og logo {#customizing-colors-and-logo}
@@ -111,7 +103,7 @@ For å gi teammedlemmer tilgang til den vertsbegrensede chatten sammen med den o
 4. Klikk på den nye rollen, søk etter personer i medlemslisten og legg dem til (se [Legge til brukere i en rolle](../settings/roles-permissions.md#adding-users-to-a-role)).
 5. Scroll ned til **Rediger tillatelser**, utvid delen **Innhold** og kryss av for **Vertschat**.
 
-Når verter logger inn på siden for direktesending, vises en privat fane for **Vertschat** ved siden av den offentlige chatten, for samtaler som bare er for ansatte under sendingen.
+Når verter logger inn på siden for direktesending, vises en privat fane for **Vertschat** ved siden av den offentlige chatten, for samtaler som bare er for ansatte under sendingen. Den ferdiglagde rollen **Content Admin** inkluderer allerede **Vertschat** sammen med **Rediger gudstjenester** og **Rediger innhold**.
 
 :::info
 For mer informasjon om oppretting av roller og administrasjon av tillatelser, se [Roller og tillatelser](../settings/roles-permissions.md).
@@ -144,7 +136,9 @@ Den automatiske innbyggingen av direktesending fra YouTube-kanalen kan blokkeres
 - Innbygging må være tillatt i innstillingene for direktesending på YouTube.
 - Kontroller at du bruker leverandøren **Nåværende YouTube-direktesending** (med kanal-ID), ikke leverandøren **YouTube** (med video-ID).
 
-## Neste steg {#next-steps}
+## Relaterte artikler {#related-articles}
 
+- [Innstillinger for direktesending](./stream-settings.md) -- Velg fanene som vises ved siden av strømmen din
 - [Administrere prekener](./managing-sermons.md) -- Legg til prekener i biblioteket ditt
 - [Spillelister](./playlists.md) -- Organiser prekener i serier
+- [Direktesending (medlemmer)](../../b1-church/content/live-streaming.md) -- Hva seerne ser

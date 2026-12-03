@@ -24,9 +24,9 @@ La página de Archivos es el repositorio central de todos los recursos multimedi
 
 1. En B1 Admin, abra el [menú Salto](../introduction.md#getting-around-with-the-jump-menu) (la barra de búsqueda en la parte superior izquierda), expanda **Sitio web** y haga clic en **Archivos**.
 2. Haga clic en **Subir archivos** en la parte superior de la página, o en **Elegir archivo** en el panel **Subir archivos** de la derecha, y seleccione un archivo de su computadora.
-3. El archivo se sube en cuanto lo selecciona y aparece en la tabla de archivos.
+3. El archivo se sube en cuanto lo selecciona (una barra de progreso muestra las subidas más grandes) y aparece en la tabla de archivos. Un solo archivo puede tener hasta 25 MB; si es más grande, se rechaza con un error de carga.
 
-El panel Subir archivos también muestra cuánto almacenamiento está usando. Se incluyen 100 MB gratis; cuando se llenan, los botones de subida se ocultan hasta que elimine archivos o agregue espacio. Para obtener más, vincule su propio Google Drive, Dropbox, OneDrive o bucket de S3 en **Configuración**, en la sección **Almacenamiento de archivos**. Los archivos se guardan entonces en su cuenta vinculada, y el panel muestra **Almacenado en su cuenta vinculada**.
+El panel Subir archivos también muestra cuánto almacenamiento está usando. Se incluyen 100 MB gratis; cuando se llenan, los botones de subida se ocultan hasta que elimine archivos o agregue espacio. Para obtener más, vincule su propio Google Drive, Dropbox o bucket de S3 compatible en **Configuración**, en la sección **Almacenamiento de archivos**. Los archivos se guardan entonces en su cuenta vinculada, y el panel muestra **Almacenado en su cuenta vinculada**.
 
 :::tip
 Para mejores resultados, optimice las imágenes antes de subirlas. Los archivos más pequeños ayudan a que su sitio web cargue más rápido para los visitantes. Herramientas como TinyPNG o Squoosh pueden comprimir imágenes sin una pérdida de calidad notable.
@@ -39,7 +39,7 @@ La tabla de archivos enumera cada archivo subido con su **Nombre** y su **Tamañ
 ## Usar archivos en su sitio web {#using-files-on-your-website}
 
 1. Busque el archivo en la tabla de archivos.
-2. Haga clic en **Copiar enlace** para copiar la URL del archivo (el botón cambia a **Copiado**). Puede pegar esta URL en elementos de imagen, enlaces de descarga o en cualquier otro lugar que acepte una URL de archivo.
+2. Haga clic en **Copiar enlace** para copiar la URL del archivo (el botón cambia a **Enlace copiado**). Puede pegar esta URL en elementos de imagen, enlaces de descarga o en cualquier otro lugar que acepte una URL de archivo.
 3. Los archivos que sube aquí están disponibles para usarse en todas las páginas y bloques de contenido de su sitio web.
 
 :::info

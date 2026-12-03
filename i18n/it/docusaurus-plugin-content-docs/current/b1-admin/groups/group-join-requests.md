@@ -41,12 +41,14 @@ Quando un gruppo usa la politica **Richiesta**, tutti i tentativi di adesione pa
 2. Fai clic sul nome del gruppo
 3. La sezione **Membri** mostra quante richieste sono in attesa (ad esempio "1 in attesa"). Fai clic su **Tutti i membri** -- le richieste in attesa per questo gruppo compaiono sotto **Richieste in attesa** in cima all'elenco dei membri
 
+I leader possono anche approvare o rifiutare le richieste su B1.church, senza aprire B1 Admin: un elenco **Richieste di adesione** compare in cima alla sezione **Membri** della pagina del gruppo. Vedi [Approvare le richieste come leader](../../b1-church/groups/join-requests.md#approving-requests-as-a-leader).
+
 ### Per gli amministratori {#for-administrators}
 
 Gli amministratori con permessi di gestione dei gruppi possono vedere le richieste in attesa di tutti i gruppi:
 
 1. Nel menu Jump, scegli **Persone > Gruppi**
-2. Fai clic sul pulsante **richieste in attesa** nell'intestazione della pagina (ad esempio "3 richieste in attesa"). Compare solo quando ci sono richieste in attesa.
+2. Fai clic sul pulsante **richieste in attesa** nell'intestazione della pagina (ad esempio "3 richieste in attesa"). Compare solo per chi ha il permesso **Modifica membri del gruppo**, e solo quando ci sono richieste in attesa. Puoi anche andare direttamente a **/groups/pending**.
 3. La pagina **Richieste di adesione in attesa** elenca ogni richiesta in attesa di tutta la chiesa, con il gruppo a cui la persona vuole aderire accanto al nome. Fai clic su **Gruppi** in cima alla pagina per tornare indietro. Quando non c'è nulla in attesa, la pagina mostra **Nessuna richiesta in attesa.**
 
 ## Esaminare una richiesta di adesione {#reviewing-a-join-request}

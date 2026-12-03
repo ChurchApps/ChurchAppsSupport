@@ -1,13 +1,13 @@
 ---
 title: "Consulter les leçons"
-description: "Ouvrir une leçon sur Lessons.church, lire ses sections et actions par rôle, trouver les téléchargements et changer de lieu d'âge avant le cours."
+description: "Parcourir une page de leçon sur Lessons.church : le bouton Démarrer la leçon, le sélecteur de lieu, les liens de sections, les actions par rôle, les aperçus de médias, les téléchargements, l'impression et l'export OLF."
 ---
 
 # Consulter les leçons
 
 <div class="article-intro">
 
-Chaque leçon sur Lessons.church est une session d'enseignement complète avec un contenu structuré, des documents téléchargeables et la prise en charge de plusieurs groupes d'âge. Ce guide explique comment naviguer et utiliser une page de leçon pour préparer votre cours.
+Chaque leçon sur Lessons.church est une session d'enseignement complète avec un contenu structuré, des documents téléchargeables et la prise en charge de plusieurs groupes d'âge. Ce guide présente chaque partie de la page de leçon afin que vous puissiez préparer votre cours.
 
 </div>
 
@@ -27,57 +27,55 @@ Pour consulter une leçon, naviguez dans la hiérarchie du contenu :
 2. Sélectionnez une **étude** sur la page du programme.
 3. Cliquez sur la **leçon** que vous souhaitez consulter sur la page de l'étude.
 
-## Ce que vous verrez
+Vous pouvez aussi arriver sur une leçon depuis la [recherche](./searching.md), depuis le calendrier d'une salle de classe, ou depuis la page publique d'une salle de classe.
 
-La page de la leçon est organisée en plusieurs zones :
+## L'en-tête de la leçon
 
-### Vidéo
+En haut de la page, le programme et l'étude apparaissent sous forme de liens de navigation (fil d'Ariane), suivis du titre de la leçon, de sa description et de l'image de la leçon. Le bouton **Démarrer la leçon** ouvre le [Mode présentateur](../presenting/presenter-mode.md), un diaporama plein écran des vidéos et diapositives de la leçon destiné à l'écran de la classe.
 
-Si la leçon inclut une vidéo, elle apparaît en haut de la page. Cliquez pour la lire directement dans votre navigateur. Les vidéos sont souvent utilisées comme segment d'enseignement principal, en particulier pour le ministère des enfants.
+## La barre latérale
 
-### Sections et rôles
+La colonne de gauche reste à l'écran pendant que vous faites défiler la page. De haut en bas :
 
-Chaque leçon est divisée en **sections** (par exemple, « Ouverture », « Récit biblique », « Activité », « Clôture »). Au sein de chaque section, le contenu est organisé par **rôle** :
+- **Lieu** -- Une liste déroulante des lieux de la leçon (par exemple **Préscolaire** et **Élémentaire**). Choisir l'un d'eux remplace toute la page, y compris les sections et les téléchargements, par la version de ce groupe d'âge.
+- Les icônes **Partager** et **Imprimer** -- **Partager** ouvre un menu dont l'élément **Exporter en OLF** ouvre la leçon dans le [Constructeur de format Open Lesson](../admin/open-lesson-tools.md) pour l'enregistrer comme fichier JSON. **Imprimer** ouvre la boîte de dialogue [Aperçu avant impression](../presenting/volunteer-guides.md#printing-a-lesson).
+- **Sections** -- Liens vers chaque section du lieu. Cliquez sur l'un d'eux pour y accéder ; le lien de la section que vous lisez est mis en évidence.
+- **Téléchargements** -- Les archives zip et vidéos disponibles pour ce lieu. Voir [Téléchargements et matériels](../presenting/downloads.md).
+- **À propos** -- Informations sur le fournisseur du programme, lorsqu'il les fournit.
 
-- **Animateur** -- L'enseignant ou présentateur principal
-- **Assistant** -- Les bénévoles de soutien
-- Autres rôles personnalisés définis par le créateur du programme
+## Sections et rôles
 
-Chaque rôle liste ses **actions**, qui indiquent au bénévole exactement ce qu'il doit faire :
+La colonne principale affiche les **sections** du lieu dans l'ordre (par exemple « Ouverture », « Récit biblique », « Activité », « Clôture »). Chaque carte de section porte son nom et, lorsque le fournisseur en liste, une ligne **Matériel :**.
 
-- **Dire** -- Script ou points de discussion à lire à voix haute
-- **Faire** -- Instructions physiques ou activités à réaliser
-- **Note** -- Informations contextuelles ou conseils pour le bénévole
-- **Jouer** -- Signaux pour lancer une vidéo ou un clip audio
+Dans une section, les **actions** s'enchaînent dans l'ordre. Le fournisseur attribue chaque action à un **rôle** (l'animateur, un assistant, un animateur de petit groupe, ou ce que définit le programme) et regroupe les actions d'un même rôle, bien que les noms de rôles ne soient pas imprimés sur la page. Les actions existent en quatre styles :
 
-### Documents téléchargeables
+- **Dire** -- Script ou points de discussion à lire à voix haute, affichés dans des bulles de dialogue.
+- **Faire** -- Instructions physiques ou activités à réaliser, affichées sous forme de liste de contrôle.
+- **Note** -- Informations contextuelles ou conseils pour le bénévole, non lus à voix haute.
+- **Jouer** -- Une vidéo ou une diapositive. Elle affiche une vignette, la durée lorsqu'elle est connue, et un titre. Cliquez dessus pour l'aperçu : les vidéos s'ouvrent dans une fenêtre **Aperçu vidéo**, et les images dans une fenêtre **Aperçu de diapositive**. Cliquez sur **Fermer** pour revenir à la leçon.
 
-Les leçons peuvent inclure des fichiers que vous pouvez télécharger et imprimer, tels que :
-
-- Documents PDF
-- Fiches d'activités
-- Pages de coloriage
-- Instructions pour les bricolages
-- Fiches à emporter pour les parents
-
-Recherchez les liens de téléchargement dans la page de la leçon pour accéder à ces ressources. Consultez [Téléchargements et documents](../presenting/downloads.md) pour plus de détails sur la préparation des ressources imprimées.
+:::info
+Les actions **Jouer** utilisent les mêmes fichiers que le [Mode présentateur](../presenting/presenter-mode.md) affiche en plein écran. Les prévisualiser ici est le moyen le plus rapide de vérifier une vidéo avant le cours.
+:::
 
 ## Changer de lieu d'enseignement
 
-De nombreuses leçons prennent en charge plusieurs **lieux d'enseignement** (venues), qui représentent différents groupes d'âge tels que Préscolaire, Élémentaire ou Préadolescent. Les lieux d'enseignement permettent d'adapter le même sujet de leçon au niveau approprié pour chaque groupe.
+De nombreuses leçons prennent en charge plusieurs **lieux d'enseignement** (venues), qui représentent différents groupes d'âge tels que Préscolaire, Élémentaire ou Préadolescent. Pour changer de lieu :
 
-Pour changer de lieu d'enseignement :
-
-1. Recherchez le **sélecteur de lieu** sur la page de la leçon.
-2. Cliquez sur un autre nom de lieu (par exemple, passez de **Élémentaire** à **Préscolaire**).
-3. La page se met à jour pour afficher le contenu, les scripts et les documents conçus pour ce groupe d'âge.
+1. Ouvrez la liste déroulante **Lieu** en haut de la barre latérale.
+2. Choisissez un autre nom de lieu.
+3. La page se met à jour pour afficher les sections, les scripts, les médias et les téléchargements de ce groupe d'âge.
 
 :::tip
 Si vous enseignez à plusieurs groupes d'âge, consultez chaque lieu d'enseignement avant votre session afin de voir comment le contenu est adapté aux différents niveaux.
 :::
 
+## Leçons des fournisseurs externes
+
+Les leçons que votre église a planifiées depuis un [fournisseur externe](./external-providers.md) s'ouvrent à une adresse commençant par `lessons.church/external/` et utilisent la même présentation : en-tête avec **Démarrer la leçon**, barre latérale et sections. Leurs outils Partager et Imprimer fonctionnent de la même façon.
+
 ## Articles connexes
 
-- [Mode présentation](../presenting/presenter-mode.md) -- Afficher la leçon sur un écran ou un projecteur pendant le cours
-- [Guides des bénévoles](../presenting/volunteer-guides.md) -- Partager des instructions spécifiques au rôle avec votre équipe
+- [Mode présentateur](../presenting/presenter-mode.md) -- Afficher les médias de la leçon sur un écran ou un projecteur pendant le cours
+- [Guides des bénévoles](../presenting/volunteer-guides.md) -- Intitulés des rôles et impression
 - [Personnaliser les leçons](../customization/customizing-lessons.md) -- Adapter le contenu des leçons à votre salle de classe spécifique

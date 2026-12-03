@@ -76,6 +76,10 @@ description: "B1 Admin에서 어린이 체크인을 설정하세요. 가족을 �
 
 자세한 설정 단계는 전체 [체크인](../attendance/check-in.md) 문서를 참조하세요.
 
+:::tip
+주일 아침을 위한 선택 사항 두 가지가 있습니다. [라벨 디자이너](../attendance/labels.md)에서 직접 이름표를 디자인할 수 있습니다(어린이의 나이나 학년, 자원봉사자 배지, 체크인한 성인의 이름과 전화번호를 인쇄할 수 있습니다). 그리고 키오스크에서 가족이 누구를 체크인할지 고르기 전에 보는 [체크인 공지](../attendance/check-in.md#check-in-announcement)를 설정할 수 있습니다.
+:::
+
 ## 5단계: 하드웨어 준비하기 {#step-5-get-your-hardware}
 
 키오스크용 태블릿이 필요하며, 이름표를 인쇄하려면 선택 사항으로 Brother 라벨 프린터가 필요합니다.
@@ -99,6 +103,8 @@ B1 Checkin 앱과 호환되는 것은 Brother 라벨 프린터뿐입니다. 다�
 4. 자녀 한 명을 체크인하고 다음을 확인합니다.
    - B1 Admin의 **People > Attendance**에 출석이 나타나는지 확인합니다.
    - 프린터를 사용한다면 이름표가 올바르게 인쇄되는지 확인합니다.
+   - B1 Admin에서 자녀의 세션에 **Checked In** 시간과 **Checked In By**가 표시되는지 확인합니다([체크인 세부 정보](../attendance/recording-attendance.md#check-in-details) 참조).
+5. 수동 운영 스테이션이라면 자녀를 체크아웃하고 세션에 **Checked Out**과 **Picked Up By**가 표시되는지 확인합니다. [체크아웃](../../b1-checkin/check-in/checking-out.md)을 참조하세요.
 
 :::tip
 출시 전에 안내 데스크 봉사자에게 체크인 절차를 교육하세요. 보통 5분짜리 간단한 시연이면 충분합니다.

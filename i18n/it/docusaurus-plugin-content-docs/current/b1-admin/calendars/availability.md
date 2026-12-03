@@ -35,11 +35,23 @@ Ogni prenotazione è colorata in base al suo stato:
 | Arancione | In attesa di approvazione |
 | Grigio | Bloccata (non disponibile), mostrata come *Bloccato: motivo* |
 
-Ogni prenotazione riporta il titolo dell'evento seguito dalle sale e dalle risorse che utilizza. Passa con il mouse su una prenotazione per vedere il testo completo. Fai clic su una prenotazione per aprire il suo evento e modificarlo.
+Ogni prenotazione riporta il titolo dell'evento seguito dalle sale e dalle risorse che utilizza, ad esempio *Serata giovani — Sala comunitaria — Proiettore*. Il blocco disegnato nel calendario include eventuali minuti di allestimento e smontaggio oppure una finestra di prenotazione personalizzata, quindi può essere più lungo dell'evento stesso. Passa con il mouse su una prenotazione per vedere il testo completo. Fai clic su una prenotazione per aprire il suo evento nell'editor (i blocchi non sono cliccabili; modificali nella sezione [Blocchi](./rooms-resources.md#blockouts)). Il calendario mostra le prenotazioni da un mese fa fino a un anno in avanti.
 
 ## Filtrare per sala o risorsa {#filtering-by-room-or-resource}
 
-Usa il menu a tendina **Sala / Risorsa** in alto a sinistra per restringere il calendario a una singola sala o risorsa. Seleziona **Tutte le sale e risorse** per tornare alla vista completa.
+Usa il menu a tendina **Sala / Risorsa** in alto a sinistra per restringere il calendario a una singola sala o risorsa. Anche i blocchi relativi ad altre sale e risorse vengono nascosti, mentre restano quelli che si applicano a **Tutte le sale e risorse**. Seleziona **Tutte le sale e risorse** per tornare alla vista completa.
+
+Il filtro influisce anche sul pulsante **Prenota**: con una sala o una risorsa selezionata, **Prenota** apre la finestra **Nuovo evento** con quella sala o risorsa già spuntata.
+
+## Esportare le prenotazioni in un foglio di calcolo {#exporting-bookings}
+
+Fai clic su **Esporta** in cima alla pagina per scaricare un file CSV delle prenotazioni nella vista corrente, ad esempio per il team delle strutture o il calendario del personale addetto alle pulizie.
+
+1. Scegli la vista e le date che ti interessano con **Mese**, **Settimana**, **Giorno** o **Agenda** e **Indietro** / **Avanti**.
+2. Facoltativamente, scegli una sala o una risorsa in **Sala / Risorsa**.
+3. Fai clic su **Esporta**.
+
+Il file contiene una riga per ogni prenotazione in ciascuna data della vista, ordinate per orario di inizio, con queste colonne: **Evento**, **Sala / Risorsa**, **Quantità** (per le risorse), **Inizio** e **Fine** (gli orari dell'evento), **Allestimento (min)** e **Smontaggio (min)**, **Stato** (**Approvata** o **In attesa**) e **Richiesta da**. Una prenotazione con una finestra di prenotazione personalizzata lascia vuote le colonne di allestimento e smontaggio. Le prenotazioni ricorrenti ricevono una riga per ogni data. I blocchi non sono inclusi. Il pulsante **Esporta** compare solo quando nella vista è presente almeno una prenotazione.
 
 ## Prenotare una sala o una risorsa {#booking-a-room-or-resource}
 
@@ -49,13 +61,15 @@ Usa il menu a tendina **Sala / Risorsa** in alto a sinistra per restringere il c
    - **Titolo** *(obbligatorio)*
    - **Inizio** e **Fine** con data e ora *(obbligatori; la Fine deve essere successiva all'Inizio)*
    - **Visibilità** — Pubblico o Privato
-   - **Sale** — seleziona una o più sale da riservare
-   - **Risorse** — seleziona una o più risorse da riservare
+   - **Sale** — seleziona una o più sale da riservare; ciascuna mostra i suoi posti e la sua descrizione
+   - **Risorse** — seleziona una o più risorse da riservare. Per una risorsa di cui possiedi più unità compare una casella **Quantità** (ad esempio *3 disponibili*) per prenotarne più di una
 3. Una volta selezionata una sala o una risorsa, puoi impostare **Allestimento (min prima)** e **Smontaggio (min dopo)**. Questi margini estendono la prenotazione in entrambe le direzioni, così lo spazio è riservato per l'allestimento e la pulizia, anche se gli orari di inizio e fine dell'evento restano gli stessi.
 4. Per ripetere la prenotazione, imposta prima l'**Inizio**, poi seleziona **Si ripete** e configura la ricorrenza:
-   - **Intervallo** -- ogni quanto si ripete (ad esempio 2 con Settimana per ogni 2 settimane).
-   - **Frequenza** -- Giorno, Settimana o Mese. La settimanale ti permette di scegliere uno o più giorni specifici della settimana; la mensile ti permette di scegliere un giorno fisso del mese oppure uno schema relativo come "il secondo martedì".
-   - **Termina** -- **Mai**, **Il** una specifica **Data di fine**, oppure **Dopo** un numero definito di occorrenze.
+   - **Intervallo** -- ogni quanto si ripete (ad esempio 2 con **Settimana** per ogni 2 settimane).
+   - **Frequenza** -- **Giorno**, **Settimana** o **Mese**. La settimanale ti permette di scegliere uno o più giorni specifici della settimana; la mensile ti permette di scegliere **Mensile il giorno** *N* oppure uno schema relativo come **Mensile il** *secondo martedì*.
+   - **Termina** -- **Mai**, **Il** una specifica **Data di fine**, oppure **Dopo** un numero definito di **Occorrenze**.
+
+   Consulta [Eventi ricorrenti](./creating-calendars.md#repeating-events) per i dettagli. Ogni data della serie viene controllata per eventuali conflitti.
 5. Per specificare una finestra di prenotazione personalizzata (diversa dall'inizio/fine dell'evento), attiva **Finestra di prenotazione personalizzata** e inserisci **Riserva dal** e **Riserva fino al**. Questo sostituisce i minuti di allestimento e smontaggio. Usala quando una sala deve essere accessibile al di fuori dell'orario indicato per l'evento.
 6. Fai clic su **Salva** per inviare la prenotazione.
 

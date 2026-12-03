@@ -107,7 +107,7 @@ B1 支持三种 OAuth 流程，均由 RFC 6749 和 RFC 8628 定义。
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 
@@ -126,7 +126,7 @@ B1 支持三种 OAuth 流程，均由 RFC 6749 和 RFC 8628 定义。
 
 B1 SDK 包含 `B1OAuthClient.awaitDeviceToken(...)`，可为您运行符合 RFC 规范的合理退避轮询循环。
 
-### 刷新令牌
+### 刷新令牌 {#refresh-token}
 
 一旦您持有 `refresh_token`，即可随时作为独立请求使用：
 
@@ -143,7 +143,7 @@ POST /membership/oauth/token
 
 访问令牌是 B1 签发的 JWT，与用户通过 `POST /membership/users/login` 获得的令牌完全相同——具有相同的模块化权限声明，并且在每个控制器中都具有相同的 `checkAccess` 行为——**唯一的区别**是权限数组在签发时已经按授予的权限范围进行了过滤。范围受限的访问令牌所能执行的操作，与权限相似的 API 密钥完全一致；并且没有任何控制器存在单独的"OAuth 路径"——`actionWrapper` 并不关心请求方是个人、API 密钥还是 OAuth 客户端。
 
-## 已连接应用（面向用户）
+## 已连接应用（面向用户） {#connected-apps-user-facing}
 
 从教会管理员的角度来看，"已连接应用"是已获得其教会访问权限的应用列表。每一行都是一个有效的 `(OAuthClient, OAuthToken)` 组合。
 

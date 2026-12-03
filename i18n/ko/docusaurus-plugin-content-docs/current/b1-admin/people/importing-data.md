@@ -13,7 +13,7 @@ B1 Transfer 도구를 사용하면 기존 데이터를 B1으로 쉽게 가져올
 
 ## 교육 영상
 
-<YouTube id="G-VnhzACYIU" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
+<YouTube id="SpPE8bkLFM8" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
 
 <div class="prereqs">
 <h4>시작하기 전에</h4>
@@ -71,7 +71,7 @@ Transfer 도구는 Source(원본), Preview(미리 보기), Destination(대상), 
 날짜는 `9/17/1994`와 같은 일반적인 형식으로 입력할 수 있으며 자동으로 변환됩니다. 사용자 지정 필드의 경우 Yes/No 필드는 Yes, No, Y, N, True, False, 1, 0 같은 값을 받으며, 객관식 필드는 선택지 텍스트 또는 그 값을 모두 받습니다.
 
 :::info
-가져오기 전에 B1 Admin에서 사용자 지정 사람 필드를 만드세요. 가져오기가 끝나면 **Custom Fields** 단계에서 B1 필드와 일치하지 않는 열 이름을 나열하고, 필드 유형에 맞지 않는 값의 개수를 세어 보여 줍니다. 이런 값은 건너뛰며, 나머지 가져오기는 계속 완료됩니다.
+가져오기 전에 B1 Admin의 [사용자 지정 팩](../settings/customizations.md)에서 사용자 지정 사람 필드를 만드세요. 가져오기가 끝나면 **Custom Fields** 단계에서 B1 필드와 일치하지 않는 열 이름을 나열하고, 필드 유형에 맞지 않는 값의 개수를 세어 보여 줍니다. 이런 값은 건너뛰며, 나머지 가져오기는 계속 완료됩니다.
 :::
 
 가져오지 않을 열은 **(Skip)**으로 설정할 수 있습니다. 계속 진행하려면 이름 필드(First Name 또는 Last Name) 중 하나 이상을 매핑해야 합니다.
@@ -192,3 +192,5 @@ Tithe.ly 내보내기는 한 번에 한 파일씩 가져올 수 있습니다. �
 4. 가져온 그룹과 헌금 기록을 검토합니다.
 
 문제가 있다면 People 페이지에서 개별 프로필을 수정할 수 있습니다. 또한 전송 도구를 다시 실행하여 백업용으로 [데이터를 내보낼](exporting-data.md) 수도 있습니다.
+
+가져오기 자체가 잘못되었다면(잘못된 파일, 잘못 매핑된 열, 두 번 들어온 사람 등), 30일 이내에 가져오기 전체를 되돌릴 수 있습니다. **B1 Database**로 가져올 때마다 B1 Admin의 **Settings > Batches**에 *Import from `<source>` `<date>`*라는 이름의 배치가 기록됩니다. 여기에서 **Undo**를 클릭하면 가져오기로 만들어진 모든 항목이 제거되며, 그다음 파일을 고쳐서 다시 가져오면 됩니다. 가져온 후 누군가 수정한 기록은 그대로 남습니다. [배치](../settings/batches.md)를 참조하세요.

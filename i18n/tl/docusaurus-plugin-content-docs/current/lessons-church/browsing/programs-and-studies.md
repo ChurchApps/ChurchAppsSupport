@@ -33,23 +33,24 @@ Ang nilalaman ay nakaayos mula sa pinakamalawak hanggang sa pinakapartikular:
 Upang galugarin ang mga programa:
 
 1. Bisitahin ang home page ng Lessons.church.
-2. Mag-scroll sa listahan ng mga available na programa o tingnan ang mga featured na programa sa itaas.
-3. Mag-click sa **pangalan ng programa** o sa larawan nito upang buksan ang pahina ng programa.
+2. Mag-scroll sa mga banda ng **Available Programs**, o gamitin ang mga larawan ng edad sa banner para tumalon sa isa.
+3. I-click ang **Learn More** sa isang programa, o sa isa sa mga thumbnail ng pag-aaral nito.
 
 Ang bawat pahina ng programa ay may kasamang:
 
-- **Paglalarawan** -- Isang pangkalahatang-tanaw kung ano ang sinasaklaw ng kurikulum at para kanino ito dinisenyo.
-- **Larawan ng programa** -- Isang visual na pagkakakilanlan para sa serye.
-- **Video trailer** -- Ang ilang programa ay may kasamang maikling preview ng video upang makita mo ang estilo at kalidad ng nilalaman bago ka mag-commit dito.
-- **Mga Pag-aaral** -- Isang listahan ng lahat ng pag-aaral sa programa, na maaaring nakaayos sa mga kategorya.
+- **Pangalan at isang linyang paglalarawan** sa itaas, kasama ang larawan ng programa.
+- **Watch Trailer** -- Ipinapakita ng mga programang may kasamang preview na video ang button na ito. I-click ito para patugtugin ang trailer sa pop-up; i-click ang **Close** para bumalik.
+- **Mga Pag-aaral** -- Ang buong paglalarawan ng programa, kasunod ang mga pag-aaral nito. Ang mga programang nag-aayos ng pag-aaral sa mga kategorya ay nagpapakita ng hanay ng mga tab: **All** at isang tab bawat kategorya, ayon sa alpabeto. I-click ang isang tab para mag-filter; ang mga pag-aaral sa loob ng kategorya ay lumalabas ayon sa pagkakasunod-sunod na itinakda ng provider.
+
+Ang bawat card ng pag-aaral ay nagpapakita ng larawan nito, kung gaano katagal ito tatakbo (**1 Week**, **4 Weeks**, at iba pa, isang linggo bawat aralin), ang pangalan nito, at ang simula ng paglalarawan nito. I-click ang card para buksan ang pag-aaral.
 
 ## Pagba-browse ng mga Pag-aaral
 
 Mula sa pahina ng programa:
 
-1. I-browse ang listahan ng mga pag-aaral. Kung inaayos ng programa ang mga pag-aaral sa mga kategorya, makikita mong naka-grupo ang mga ito nang naaayon.
-2. Mag-click sa **pangalan ng pag-aaral** upang buksan ang pahina ng pag-aaral.
-3. Ang pahina ng pag-aaral ay nagpapakita ng lahat ng mga aralin na kasama sa pag-aaral na iyon, nakalista sa pagkakasunud-sunod ng pagtuturo.
+1. I-click ang card ng isang pag-aaral. Ipinapakita ng pahina ng pag-aaral ang pangalan ng programa bilang breadcrumb link sa itaas ng pangalan ng pag-aaral.
+2. Basahin ang paglalarawan ng pag-aaral sa ilalim ng **Lessons**, pagkatapos mag-scroll sa mga card ng aralin. Lumalabas ang mga aralin ayon sa pagkakasunod-sunod ng pagtuturo.
+3. Ipinapakita ng bawat card ng aralin ang larawan ng aralin, ang maikling pangalan nito (halimbawa, "Lesson 3"), ang titulo nito, at ang simula ng paglalarawan nito. I-click ang **SEE MORE** o kahit saan sa card para buksan ang aralin.
 
 Mula rito, maaari kang mag-click sa anumang aralin upang makita ang buong nilalaman nito, kabilang ang mga seksyon, tungkulin, at mga nada-download na materyal. Tingnan ang [Pagtingin ng mga Aralin](./viewing-lessons.md) para sa detalyadong walkthrough.
 

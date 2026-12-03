@@ -1,6 +1,6 @@
 ---
 title: "대시보드"
-description: "B1 Admin 대시보드에서 이번 주 예배 순서, 봉사자와 체크인한 사람, 확인이 필요한 항목, 나의 작업과 그룹을 확인하세요."
+description: "B1 Admin 대시보드에서 이번 주 예배 순서, 봉사자와 체크인한 사람, 승인과 확인이 필요한 항목, 아직 마감되지 않은 헌금 배치, 나의 작업과 그룹을 확인하세요."
 ---
 
 # 대시보드
@@ -44,7 +44,7 @@ description: "B1 Admin 대시보드에서 이번 주 예배 순서, 봉사자와
 | **in the room** | 체크인했거나 출석으로 표시된 사람 수입니다. 일요일에는 오늘의 집계가 **Live** 표시와 함께 나오고, 주중에는 **Last Sunday**의 집계가 나옵니다. 이름으로 기록된 사람이 없으면 그날의 [인원수](./attendance/headcount-entry.md)를 사용합니다. |
 | **Serving Sunday** / **Serving this hour** | 계획에 배정된 모든 사람과 그 사람의 직책이며, 사람 기록에 연결되어 있습니다. 거절한 배정은 제외됩니다. |
 | **First time** / **First time last Sunday** | 처음 방문한 게스트(*Visitor* 또는 *Guest* 회원 상태이거나, 게스트로 체크인한 사람)이며, 세대별로 묶여 있습니다. |
-| **Rooms** | 그 주의 반이나 방별 체크인 수입니다. 그룹에 **Capacity**가 설정되어 있으면 정원 막대가 함께 표시됩니다. |
+| **Rooms** | 그 주의 반이나 방별 체크인 수입니다. 그룹에 **Capacity**가 설정되어 있으면 정원 막대가 함께 표시됩니다. 오늘 방에 있는 사람들의 이름과 픽업 기록을 보려면 [출석 페이지](./attendance/index.md#seeing-who-is-in-a-room-today)에서 **Today**를 사용하세요. |
 
 아직 이런 데이터가 없으면 카드에는 **People**, **Attendance**, **Plans**로 가는 링크가 있는 짧은 안내가 표시됩니다(열 수 있는 것만 표시됩니다).
 
@@ -58,6 +58,7 @@ description: "B1 Admin 대시보드에서 이번 주 예배 순서, 봉사자와
 
 - **pending calendar approvals**(대기 중인 캘린더 승인) -- 승인이 필요한 이벤트와 공간 또는 자원 예약입니다. [승인](./calendars/approvals.md) 페이지를 엽니다. 콘텐츠를 편집할 수 있는 사람에게 표시됩니다.
 - **pending group join requests**(대기 중인 그룹 가입 요청) -- 그룹 가입을 요청한 사람들입니다. [대기 중인 요청](./groups/group-join-requests.md) 목록을 엽니다. 구성원을 편집할 수 있는 사람에게 표시됩니다.
+- **open giving batches** -- 지난 30일 안에 날짜가 찍혔고 아직 마감되지 않은 [헌금 배치](./donations/batches.md)입니다. 집계 팀이 마무리해야 할 항목을 확인할 수 있습니다. **Donations > Batches**를 엽니다. 온라인 헌금이 들어가는 상시 열린 배치는 집계에 포함되지 않으며, 더 오래된 열린 배치도 제외됩니다. **View Donation Summaries** 또는 **Enter Donations** 권한이 있는 사람에게 표시됩니다.
 
 할 일이 없으면 카드는 숨겨집니다.
 

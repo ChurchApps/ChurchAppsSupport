@@ -27,7 +27,7 @@ description: "Verbinden Sie B1 Admin und Text In Church über Zapier: API-Schlü
 | B1 → Text In Church | B1 `person.created` | Person erstellen/aktualisieren + zu Gruppe hinzufügen |
 | B1 → Text In Church | B1 `form.submission.created` | Textnachricht über das zuständige Team senden |
 | B1 → Text In Church | B1 `group.member.added` | Zu Gruppe hinzufügen (Gruppenmitgliedschaft spiegeln) |
-| Text In Church → B1 | Connect Card eingereicht | B1: Person erstellen + Gruppenmitglied hinzufügen |
+| Text In Church → B1 | Connect Card eingereicht | B1: Person suchen oder erstellen + Gruppenmitglied hinzufügen |
 | Text In Church → B1 | Person erstellt | B1: Person erstellen |
 | Text In Church → B1 | Person ist einer Gruppe beigetreten | B1: Gruppenmitglied hinzufügen |
 
@@ -53,10 +53,10 @@ Folgen Sie dem [Leitfaden zur Zapier-Integration von Text In Church](https://hel
 Dies ist die häufigste Richtung. Connect Cards, die in TIC eingehen, werden automatisch zu neuen Personen in B1.
 
 1. **Auslöser** – Text In Church: Connect Card eingereicht.
-2. **Aktion** – B1.church: Person suchen (anhand der E-Mail-Adresse).
+2. **Aktion** – B1.church: Person suchen oder erstellen (anhand der E-Mail-Adresse; ordnen Sie für neue Kontakte Vorname, Nachname und E-Mail-Adresse zu).
 3. **Aktion** – B1.church: Gruppenmitglied zur Gruppe „Neuer Kontakt“ hinzufügen, mit der Personen-ID aus Schritt 2.
 
-Die Funktion *Person suchen* von B1 bricht den Zap mit dem Fehler „No person found“ ab, wenn niemand passt; daher kann ein Pfad nicht darauf verzweigen. Richten Sie für neue Kontakte die Fehlerbehandlung von Zapier für den Schritt Person suchen ein und führen Sie im Fehlerpfad B1.church: Person erstellen und danach Gruppenmitglied hinzufügen aus.
+*Person suchen oder erstellen* gleicht die vollständige E-Mail-Adresse ab und legt den Kontakt in B1 an, wenn niemand sie hat; neue Kontakte brauchen daher keinen eigenen Schritt.
 
 Schalten Sie den Zap ein. Die nächste über TIC eingereichte Connect Card landet automatisch unter **B1Admin → Personen**.
 
@@ -71,7 +71,7 @@ Schalten Sie den Zap ein. Die nächste über TIC eingereichte Connect Card lande
 ### Gruppenmitgliedschaft spiegeln {#mirror-group-membership}
 
 - **Auslöser** – B1.church: Neues Gruppenmitglied, gefiltert auf eine bestimmte `groupId`
-- **Aktion** – Text In Church: Zu Gruppe hinzufügen (dieselbe Person, spiegelnde Gruppe). Kombinieren Sie dies mit einem Zap für `group.member.removed`, wenn Sie eine vollständige Synchronisation wünschen.
+- **Aktion** – Text In Church: Zu Gruppe hinzufügen (dieselbe Person, spiegelnde Gruppe). Kombinieren Sie dies mit einem Zap für B1.church: Entferntes Gruppenmitglied, wenn Sie eine vollständige Synchronisation wünschen.
 
 ### Eine Leitung benachrichtigen, wenn jemand beitritt {#page-a-leader-when-someone-joins}
 

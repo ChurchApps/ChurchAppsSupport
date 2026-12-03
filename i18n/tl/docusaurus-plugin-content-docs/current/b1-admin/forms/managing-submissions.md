@@ -28,7 +28,7 @@ Kapag live na ang iyong form, magsisimulang dumating ang mga submission. Hinahay
 May dalawang card ang tab:
 
 - **Form Submission Summary** -- Para sa bawat Multiple Choice, Checkbox, at Yes/No na tanong, isang tally kung ilang tao ang pumili ng bawat sagot.
-- **Form Submission Results** -- Isang table ng bawat sagot, kasama ang bilang ng mga submission. Ipinapakita ng bawat row kung para kanino ang submission (**Submitted For** sa People forms, **Submitted By** sa Stand Alone forms, o **Anonymous**) at ang **Submission Date**, kasunod ang isang column para sa bawat tanong sa form, ayon sa pagkakasunod sa form. Kung maraming tanong ang iyong form, i-scroll nang pahalang ang table para makita ang iba pang column. I-click ang pangalan ng isang tao para buksan ang kanyang record.
+- **Form Submission Results** -- Isang table ng bawat sagot, kasama ang bilang ng mga submission. Ipinapakita ng bawat row kung para kanino ang submission (**Submitted For** sa People forms, **Submitted By** sa Stand Alone forms, o **Anonymous**) at ang **Submission Date**, kasunod ang isang column para sa bawat tanong sa form, ayon sa pagkakasunod sa form. [Mga section heading](./creating-forms.md#adding-section-headings) ay hindi nangongolekta ng sagot, kaya wala silang column dito o sa export. Kung maraming tanong ang iyong form, i-scroll nang pahalang ang table para makita ang iba pang column. I-click ang pangalan ng isang tao para buksan ang kanyang record.
 
 I-click ang **Export** sa alinmang card para i-download ang mga sagot bilang CSV file, na may isang row kada submission. I-click ang icon na **Print** (printer) para i-print ang buod at ang results table, na may pamagat na pangalan ng iyong simbahan.
 
@@ -74,7 +74,7 @@ Makakatulong ang datos na nakolekta sa pamamagitan ng mga form para:
 - Iproseso ang bayad para sa mga event o programa
 
 :::info
-Ang mga form member na may **Admin** o **View Only** na role ay maaaring mag-access sa tab na **Form Submissions**. Siguraduhing ang mga tamang tao sa iyong team ang may access sa mga form na kailangan nila, sa pamamagitan ng pamamahala ng mga role sa tab na **Form Members**.
+Lumalabas ang tab na **Form Submissions** para sa mga taong may **Form Admin** at para sa mga form member na may **Admin** o **View Only** na access sa form. Ang mga taong may **Edit Forms** lamang ay bumabasa ng sagot ng isang tao mula sa record ng taong iyon. Siguraduhing ang mga tamang tao sa iyong team ang may access sa mga form na kailangan nila, sa pamamagitan ng pamamahala ng mga role sa tab na **Form Members** -- tingnan ang [Form Access & Permissions](./form-access.md).
 :::
 
 :::info
@@ -88,5 +88,6 @@ Kung nakatakdang gumawa ng person record ang isang **Stand Alone** na form, lala
 ## Mga Susunod na Hakbang {#next-steps}
 
 - Alamin kung paano gumawa at mag-customize ng mga form sa [Creating Forms](./creating-forms.md)
+- Magpasya kung sino ang dapat magbasa ng mga submission gamit ang [Form Access & Permissions](./form-access.md)
 - Idagdag ang mga tao mula sa mga form submission sa iyong [people directory](../people/adding-people.md) para sa tuloy-tuloy na follow-up
 - [I-link ang isang form sa grupo](./creating-forms.md#linking-a-form-to-a-group) para mabasa ng mga lider nito ang mga sagot, o [awtomatikong idagdag ang mga nagsumite sa grupo](./creating-forms.md#automatically-adding-submitters-to-a-group) para bumuo ang isang stand-alone na sign-up form ng sarili nitong roster

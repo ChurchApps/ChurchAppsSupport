@@ -45,7 +45,8 @@ Una vez que se agrega un proveedor, sus programas, estudios y lecciones están d
 
 1. Cuando [agregues una lección al horario de un salón](../classrooms/scheduling-lessons.md), elige el proveedor en **Proveedor**.
 2. Selecciona el **Programa**, el **Estudio**, la **Lección** y el **Lugar** de la misma manera que lo harías para una lección de Lessons.church.
-3. En el horario del salón, haz clic en **Ver lección** debajo de una lección externa programada para abrirla. Usa el mismo diseño que las lecciones integradas: secciones, roles, acciones, videos y materiales descargables.
+3. En el horario del salón, haz clic en **Ver lección** debajo de una lección externa programada para abrirla. Usa el mismo diseño que las lecciones integradas (**Iniciar lección**, la barra lateral del lugar, secciones, roles, acciones, videos y descargas) en una dirección que empieza con `lessons.church/external/`. Desde ahí puedes hacer clic en las migas de pan para explorar las páginas de estudio y programa del proveedor.
+4. Los voluntarios vinculados al salón abren la misma lección desde la app de B1, y la página pública del salón la muestra como cualquier otra lección.
 
 :::note
 Las lecciones de proveedores externos no se pueden [personalizar](../customization/customizing-lessons.md). Solo las lecciones de Lessons.church muestran el enlace **Personalizar**.

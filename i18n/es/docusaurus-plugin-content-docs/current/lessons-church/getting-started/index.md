@@ -32,3 +32,4 @@ Si ya tiene una cuenta de ChurchApps de B1.church, puede iniciar sesión en Less
 - [Crear una cuenta](./creating-account.md) -- Instrucciones de registro paso a paso
 - [Descripción general del portal](./portal-overview.md) -- Conozca el panel de control de su iglesia
 - [Configurar aulas](../classrooms/setting-up-classrooms.md) -- Cree su primera aula después de orientarse
+- [Explorar contenido](../browsing/index.md) -- Explore la biblioteca antes de iniciar sesión

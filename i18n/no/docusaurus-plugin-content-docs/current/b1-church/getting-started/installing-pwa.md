@@ -75,14 +75,16 @@ Installasjon av PWA på iOS krever Safari. Hvis du bruker Chrome eller en annen 
 ## Installere på Android (Chrome) {#installing-on-android-chrome}
 
 1. Åpne **Chrome** på Android-enheten din og gå til `https://yourchurchname.b1.church/mobile/install`.
-2. Trykk på knappen **Installer på startskjermen**. (Hvis Chrome ikke har tilbudt en installasjonsforespørsel ennå, sier siden fra om det -- trykk på menyknappen med tre prikker (⋮) øverst til høyre og velg **Installer app** i stedet.)
-3. Trykk på **Installer** når du blir bedt om det.
+2. Trykk på knappen **Installer på startskjermen**. (Hvis Chrome ikke har tilbudt en installasjonsforespørsel ennå, sier siden «Install is not available yet. If you're on Android, open this page in Chrome and wait a moment.» -- trykk på menyknappen med tre prikker (⋮) øverst til høyre og velg **Installer app** i stedet.)
+3. Trykk på **Installer** når du blir bedt om det. Siden bekrefter «Installed! Look for the icon on your home screen.» (eller «Install canceled. You can try again any time.» hvis du avbrøt).
+
+Vil du heller fortsette å bruke nettleseren foreløpig, trykker du på **Continue in browser** under trinnene.
 
 Appikonet vises på startskjermen. Trykk på det for å åpne medlemsportalen.
 
 ## Etter installasjonen {#after-installing}
 
-Når appen er installert, åpnes PWA-en direkte i medlemsportalen i et eget vindu i fullskjerm. Hvis du åpner installasjonssiden fra den installerte appen, vises «Alt er klart!» i stedet for trinnene. Du kan:
+Når appen er installert, åpnes PWA-en direkte i medlemsportalen i et eget vindu i fullskjerm. Hvis du installerer fra selve installasjonssiden, byttes den til «Alt er klart!»; å åpne installasjonssiden fra innsiden av den installerte appen tar deg bare til Hjem. Du kan:
 
 - Logge inn med den eksisterende ChurchApps-kontoen din
 - Bruke alle medlemsfunksjonene menigheten har aktivert -- grupper, giving, innsjekking, tjenesteplaner og mer

@@ -36,10 +36,12 @@ Vous pouvez convertir n'importe quelle page générée automatiquement en page p
 ## Ajouter et modifier des pages {#adding-and-editing-pages}
 
 1. Cliquez sur le bouton **Ajouter une page** en haut à droite de la vue Pages du site web.
-2. Choisissez un type de page et saisissez un **titre de la page**, puis cliquez sur **Enregistrer**. **Vierge** crée une page vide ; **Prédications**, **À propos de nous**, **Don** et **Emplacement** proposent un titre suggéré pour ce type de page ; **IA** construit une première version de la page à partir d'une courte description que vous saisissez. Le chemin de la page est formé à partir de son titre (par exemple, « Notre équipe » devient `/our-team`), et vous pouvez le modifier plus tard dans **Paramètres de la page**.
+2. Choisissez un **Type de page** et saisissez un **titre de la page**, puis cliquez sur **Enregistrer**. **Vierge** crée une page vide ; **Prédications**, **À propos de nous**, **Don** et **Emplacement** proposent un titre suggéré pour ce type de page (par exemple « À propos de la Première Église »), que vous pouvez modifier ; **IA** construit une première version de la page à partir d'une courte description que vous saisissez (voir [Générer une page avec l'IA](./site-templates.md#ai)). Le chemin de la page est formé à partir de son titre (par exemple, « Notre équipe » devient `/our-team`), et vous pouvez le modifier plus tard dans **Paramètres de la page**. Si une autre page utilise déjà ce chemin, la boîte de dialogue affiche *A page with this url already exists* (Une page utilise déjà cette URL) -- choisissez un autre titre ou renommez d'abord l'autre page.
 3. Cliquez sur **Modifier le contenu** à côté de n'importe quelle page pour ouvrir l'[éditeur de pages](./page-editor.md), où vous pouvez ajouter des sections, du texte, des images et d'autres éléments.
 4. Cliquez sur **Paramètres de la page** à côté d'une page pour mettre à jour son titre, son chemin d'URL et ses autres métadonnées.
 5. Cliquez sur le chemin d'une page dans la colonne **Chemin** pour ouvrir la page en ligne dans un nouvel onglet et voir exactement son apparence pour les visiteurs.
+
+Le nombre de pages affiché au-dessus du tableau (par exemple *12 pages*) compte les lignes que vous voyez ; les pages générées repliées (comme les pages individuelles des sermons sous **Prédications**) ne sont pas comptées tant que vous ne les développez pas avec la flèche à côté de leur page parente.
 
 :::tip
 Pour votre page d'accueil, réglez le chemin d'URL sur simplement `/`. Pour toutes les autres pages, utilisez un chemin descriptif comme `/about` ou `/contact`.
@@ -55,7 +57,11 @@ Ouvrez **Paramètres de la page** sur n'importe quelle page pour configurer :
 - **Visibilité** -- Choisissez qui peut voir la page : **Tout le monde**, **Utilisateurs connectés**, **Membres et personnel**, **Personnel seulement**, **Membres de l'équipe** ou **Groupes précis** (puis cochez les groupes). C'est un moyen rapide de restreindre une page privée (comme une page de ressources pour le personnel) sans mot de passe séparé. Les visiteurs qui ne sont pas connectés voient « Cette page est réservée aux membres de l'église » avec un bouton **Connexion** ; les personnes connectées auxquelles la page n'est pas partagée voient « Vous n'avez pas accès à cette page. » Les pages restreintes sont exclues de votre plan du site.
 - **Description méta** -- Un bref résumé affiché dans les résultats des moteurs de recherche et les aperçus de liens sur les réseaux sociaux. Visez environ 155 caractères, ou cliquez sur **Générer avec l'IA** pour en rédiger une à partir du contenu de la page.
 
-La boîte de dialogue comporte aussi un bouton **Dupliquer**, qui crée une copie de la page et de tout son contenu, et un bouton **Supprimer**, qui supprime définitivement la page.
+La boîte de dialogue comporte aussi un lien **Dupliquer** dans son en-tête, qui crée une copie de la page et de tout son contenu (il demande confirmation), et un bouton **Supprimer**, qui supprime définitivement la page et son lien de navigation.
+
+### L'écran d'aperçu de la page {#the-page-preview-screen}
+
+Lorsque vous cliquez sur **Exit** (Quitter) dans l'éditeur de pages, ou juste après qu'une page a été créée à partir d'un [modèle de site ou par l'IA](./site-templates.md), vous arrivez sur l'écran d'aperçu de la page, à l'adresse **/site/pages/preview/...**. Il affiche le titre et le chemin de la page, un badge d'état (**Published** (Publiée) lorsque la page utilise le flux de publication, sinon **Live on save** (En ligne à l'enregistrement)), ainsi qu'un cadre montrant la page en ligne telle que la voient les visiteurs à cet instant. Lorsque la page est publiée, la note *This is the published version of the page. Unpublished editor changes are not shown.* (Ceci est la version publiée de la page. Les modifications non publiées de l'éditeur ne sont pas affichées.) rappelle que les modifications en brouillon ne figurent pas dans le cadre. Depuis cet écran, cliquez sur **Edit Content** (Modifier le contenu) pour revenir dans l'éditeur, sur **Page Settings** (Paramètres de la page) pour ouvrir la boîte de dialogue des paramètres, ou sur **Pages** pour revenir à la liste. Une page d'un site web secondaire s'affiche sur le sous-domaine de ce site.
 
 :::tip
 Pour envoyer une ancienne adresse vers une page (par exemple, après avoir renommé `/about-us` en `/about`), ajoutez une redirection sous **Redirections et analytique** dans [Apparence](./appearance.md#redirects--analytics).
@@ -65,9 +71,9 @@ Pour envoyer une ancienne adresse vers une page (par exemple, après avoir renom
 
 Le panneau **Navigation principale**, à droite de la vue Pages du site web, affiche vos liens de navigation. Ces liens contrôlent le menu que voient les visiteurs sur votre site web.
 
-1. Cliquez sur **Ajouter** pour créer un nouveau lien de navigation. Vous pouvez le faire pointer vers n'importe quelle page de votre site ou vers une URL externe.
-2. Pour réordonner les liens, glissez-déposez-les dans l'ordre souhaité. Vous pouvez aussi imbriquer des liens sous un élément parent pour créer des menus déroulants.
-3. Cliquez sur n'importe quel lien pour ouvrir ses **Paramètres du lien**, où vous pouvez modifier son texte, son URL ou sa page parente.
+1. Cliquez sur **Ajouter** pour ouvrir la boîte de dialogue **Ajouter un lien**. Saisissez l'**Url** -- choisissez l'un des chemins de vos pages dans la liste, ou saisissez n'importe quel chemin ou adresse web complète -- ainsi que le **Link Text** (texte du lien) que verront les visiteurs. Choisissez une **Parent Page** (page parente) pour placer le lien dans le menu déroulant d'un autre lien, ou laissez **(none)** (aucun) pour un lien de premier niveau. Cliquez sur **Save** (Enregistrer).
+2. Pour réordonner les liens, glissez-déposez-les dans l'ordre souhaité. Vous pouvez aussi imbriquer des liens sous un élément parent pour créer des menus déroulants. Déposer un lien en dehors de la liste le retire de la navigation.
+3. Cliquez sur n'importe quel lien pour ouvrir ses **Paramètres du lien**, où vous pouvez modifier son **Url**, son **Link Text** ou sa **Parent Page**. Un lien ne peut pas devenir l'enfant de lui-même ni de l'un de ses propres enfants ; ceux-ci n'apparaissent donc pas dans la liste **Parent Page**.
 4. Pour retirer un lien de la navigation, ouvrez ses **Paramètres du lien** et cliquez sur **Supprimer**.
 
 :::info
@@ -80,6 +86,8 @@ Sous les liens du panneau **Navigation principale**, deux commutateurs s'appliqu
 
 - **Afficher la connexion** -- Affiche un bouton **Connexion** dans la barre de navigation de votre site web.
 - **Désactiver le site public** -- Désactive votre site web public. Utilisez-le si votre église n'utilise B1 que pour son portail des membres, les dons et les inscriptions, et héberge son site principal ailleurs.
+
+Sous les commutateurs, **Intégrer sur votre site web** permet à un site web que vous hébergez ailleurs d'afficher votre formulaire de dons, vos formulaires et vos calendriers (voir [Intégrer B1 sur votre propre site web](./embedding.md)).
 
 ### Ce que fait la désactivation du site public {#what-disabling-the-public-website-does}
 
@@ -94,6 +102,7 @@ Ces liens continuent de fonctionner, de sorte que les membres et les invités pe
 - La connexion et la déconnexion
 - Le portail des membres (tout ce qui se trouve sous `/mobile`)
 - Les liens d'[inscription à un événement](../guides/event-registration.md) et l'inscription des visiteurs
+- Les intégrations du formulaire de dons, des formulaires et du calendrier sur votre propre site web, une fois ce site ajouté à la liste (voir [Intégrer B1 sur votre propre site web](./embedding.md#if-your-public-website-is-disabled))
 
 Un avertissement apparaît sous le commutateur tant que le site public est désactivé. Désactivez à nouveau le commutateur pour rétablir vos pages. Rien n'est supprimé pendant que le site est désactivé.
 
@@ -114,28 +123,25 @@ Vous pouvez ajouter des [formulaires](../forms/creating-forms.md) à vos pages p
 
 ## Démarrer à partir d'un modèle de site {#starting-from-a-site-template}
 
-Si vous construisez votre site à partir de zéro, vous pouvez l'amorcer à l'aide d'un **modèle de site** au lieu de créer les pages une à une. Un modèle de site crée un ensemble de pages prédéfinies -- accueil, à propos, rejoindre, donner et d'autres -- avec un contenu provisoire et des liens de navigation déjà reliés.
+Si vous construisez votre site à partir de zéro, vous pouvez l'amorcer à l'aide d'un **modèle de site** au lieu de créer les pages une à une. Un modèle de site crée un ensemble de pages prédéfinies -- accueil, à propos, visite et rejoindre -- avec un contenu provisoire et des liens de navigation déjà reliés.
 
 1. Sur l'écran Pages, cliquez sur le bouton **Démarrer à partir d'un modèle** (à côté du bouton **Ajouter une page**).
-2. Parcourez les modèles disponibles (comme **Classique**, **Moderne**, **Communauté** et **Orienté visiteurs**) et cliquez sur l'un d'eux pour prévisualiser ses pages et les liens de navigation qu'il ajoute.
-3. Lorsque vous en trouvez un qui vous plaît, cliquez sur **Créer le site**.
-4. Les pages qui n'existent pas encore sont créées et ajoutées à votre navigation. Les pages que vous avez déjà sont marquées **Existe déjà** et laissées telles quelles. La première nouvelle page s'ouvre ensuite pour que vous puissiez la parcourir.
+2. Cliquez sur un modèle (**Classique**, **Simple**, **Moderne**, **Orienté visiteurs**, **Communauté**, **Médias d'abord** ou **Patrimoine**) pour prévisualiser ses pages et les liens de navigation qu'il ajoute.
+3. Cliquez sur **Créer le site**. Les pages qui n'existent pas encore sont créées et ajoutées à votre navigation ; les pages que vous avez déjà sont marquées **Existe déjà** et laissées telles quelles. La première nouvelle page s'ouvre ensuite pour que vous puissiez la parcourir.
 
-Après avoir appliqué un modèle, ouvrez chaque page dans l'[éditeur de pages](./page-editor.md) pour remplacer le texte et les images provisoires par le contenu réel de votre église.
-
-:::info
-Un modèle ne définit les couleurs et les polices que sur un site qui n'a jamais eu de palette de couleurs enregistrée. Une fois que vous avez choisi votre propre palette, l'application d'un modèle laisse vos couleurs et vos polices intactes -- elles restent gérées dans [Apparence](./appearance.md).
-:::
+Voir [Modèles de site et pages IA](./site-templates.md) pour le contenu de chaque modèle et la façon dont les modèles traitent vos couleurs et vos polices. Après avoir appliqué un modèle, ouvrez chaque page dans l'[éditeur de pages](./page-editor.md) pour remplacer le texte et les images provisoires par le contenu réel de votre église.
 
 ## Plusieurs sites web {#multiple-websites}
 
 Une église peut exploiter plusieurs sites web à partir du même compte -- par exemple, un site par campus ou un site distinct pour une école.
 
-1. Sur l'écran Pages, ouvrez le sélecteur de site (il affiche d'abord **Site principal**) et choisissez **Gérer les sites web…**.
+1. Sur l'écran Pages, ouvrez le sélecteur de site (il affiche d'abord **Site principal**) et choisissez **Gérer les sites web…**. Cette option n'apparaît que pour les personnes disposant de la permission **Edit Church Settings** ; tous ceux qui ont accès au contenu peuvent tout de même basculer entre les sites existants.
 2. Dans la boîte de dialogue **Sites web**, saisissez un **nom** et un **sous-domaine** (lettres minuscules et chiffres seulement -- il devient `{subdomain}.b1.church`), puis cliquez sur **Ajouter un site web**.
-3. Sélectionnez le nouveau site dans le sélecteur de site pour construire ses pages, sa navigation, ses blocs et son apparence.
+3. Sélectionnez le nouveau site dans le sélecteur de site pour construire ses pages, sa navigation, ses blocs et son apparence. Le même sélecteur apparaît sur les écrans **Blocs** et **Apparence**, et l'éditeur se souvient du site que vous avez choisi.
 
-Pour supprimer un site, ouvrez **Gérer les sites web…** et cliquez sur **Supprimer** à côté de celui-ci. Ses pages, sa navigation et son apparence sont supprimées définitivement, et les domaines personnalisés qu'il avait passent au site principal.
+Pour supprimer un site, ouvrez **Gérer les sites web…** et cliquez sur l'icône de corbeille à côté de celui-ci, puis confirmez. Ses pages, sa navigation et son apparence sont supprimées définitivement, et les domaines personnalisés qu'il avait passent au site principal.
+
+Chaque site web a ses propres pages, liens de navigation, blocs, pied de page et styles d'[apparence](./appearance.md). Ces éléments sont partagés par tous vos sites : le [blogue](./blog.md), les [fichiers](./files.md) téléversés, les logos, les commutateurs **Afficher la connexion** et **Désactiver le site public**, les widgets du site, les redirections et les analytiques. Pour faire pointer un domaine personnalisé vers un site secondaire, voir [Domaine personnalisé](../settings/custom-domain.md).
 
 ## Visionneuse d'images {#image-lightbox}
 
@@ -144,6 +150,7 @@ Lorsque les visiteurs cliquent sur une image de votre site web, elle s'ouvre dan
 ## Étapes suivantes {#next-steps}
 
 - [Configuration initiale](./initial-setup.md) -- Instructions de première configuration
+- [Modèles de site et pages IA](./site-templates.md) -- Créer un site de départ ou rédiger une page avec l'IA
 - [Utiliser l'éditeur de pages](./page-editor.md) -- Apprendre à construire et à mettre en forme le contenu des pages
 - [Apparence](./appearance.md) -- Personnaliser le thème visuel de votre site
 - [Fichiers](./files.md) -- Téléverser et gérer les ressources médias de vos pages

@@ -25,7 +25,7 @@ O cadastro de visitantes foi pensado para visitantes que ainda não têm uma con
 
 Sem celular por perto? Na mesma janela do QR code, no quiosque, toque em **Cadastrar aqui** para preencher o formulário no próprio quiosque. Veja [Cadastrando-se como visitante](../../b1-checkin/check-in/looking-up-members.md#registering-as-a-guest) para saber como isso funciona no quiosque.
 
-A página abre com o título **Cadastro de visitantes**. Se a igreja tiver adicionado uma foto de cabeçalho, ela aparece no topo da página; caso contrário, você verá um pequeno ícone.
+A página abre com o título **Cadastro de visitantes** e o subtítulo "Cadastre sua família como visitantes". Se a igreja tiver adicionado uma foto de cabeçalho, ela aparece no topo da página; caso contrário, você verá um pequeno ícone.
 
 ## Cadastrando a sua família {#registering-your-family}
 
@@ -33,13 +33,14 @@ A página abre com o título **Cadastro de visitantes**. Se a igreja tiver adici
 2. Preencha o cartão **Contato principal**. **Nome** e **Sobrenome** são sempre obrigatórios. Dependendo do que a sua igreja solicita, você também pode ver:
    - **Título** (como Mr, Mrs, Dr ou Pastor), antes do nome
    - **E-mail** e **Telefone**
-   - **Estado civil**
+   - **Foto** -- toque em **Adicionar foto**, escolha uma imagem, recorte-a e salve. Use **Trocar foto** ou **Remover foto** para substituí-la ou apagá-la.
+   - **Estado civil** -- **Não informado**, **Solteiro(a)**, **Casado(a)**, **Divorciado(a)** ou **Viúvo(a)**
    - **Endereço residencial** -- **Endereço**, **Complemento**, **Cidade**, **Estado** e **CEP**. Este endereço é compartilhado por toda a família.
 3. O formulário começa com um segundo cartão para o **Membro da família 2**. Informe o nome e o sobrenome dele, ou toque no **X** no canto do cartão para removê-lo, caso esteja se cadastrando sozinho.
 4. Para adicionar mais pessoas, toque em **Adicionar membro da família**. O novo cartão preenche automaticamente o sobrenome do contato principal para você. Você pode cadastrar até 10 pessoas de uma vez.
-5. Se a sua igreja solicitar, o cartão de cada pessoa também pode incluir **Título**, **Telefone**, **Data de nascimento**, **Gênero** e **Série**. Todos os cartões depois do contato principal também podem pedir um **Papel na família** -- **Cônjuge**, **Filho(a)** ou **Outro** -- para que a igreja saiba qual é a relação de cada pessoa com o contato principal.
+5. Se a sua igreja solicitar, o cartão de cada pessoa também pode incluir **Título**, **E-mail**, **Telefone**, **Data de nascimento**, **Gênero** (**Não especificado**, **Masculino** ou **Feminino**), **Série** (**Pré-escola**, **Jardim**, **1** a **12** ou **Formado**) e uma **Foto**. E-mail, telefone e foto são obrigatórios apenas para o contato principal; são opcionais para todos os demais. Título, data de nascimento, gênero e série, quando a sua igreja os exigir, são obrigatórios para todas as pessoas. Todos os cartões depois do contato principal também podem pedir um **Papel na família** -- **Cônjuge**, **Filho(a)** ou **Outro** -- para que a igreja saiba qual é a relação de cada pessoa com o contato principal.
 6. Se a sua igreja incluir uma caixa de **Comentários** abaixo dos membros da família, use-a para compartilhar o que quiser que a igreja saiba (até 1.000 caracteres).
-7. Toque em **Cadastrar** para enviar.
+7. Toque em **Cadastrar** para enviar. O botão lê **Cadastrando...** enquanto salva; se algo der errado, você verá "Falha no cadastro. Tente novamente." **Adicionar membro da família** fica desativado quando há 10 pessoas no formulário.
 
 Os campos marcados com um asterisco (`*`) são obrigatórios. Cada cartão precisa de nome e sobrenome -- se algum estiver faltando, o formulário exibe "Nome e sobrenome são obrigatórios para cada membro." Se algum outro campo obrigatório ficar em branco, ele exibe "Preencha todos os campos obrigatórios." Nada é enviado até que você os preencha.
 
@@ -50,13 +51,13 @@ Assim que você envia o formulário, uma tela de confirmação aparece com a men
 O seu cadastro cria registros no banco de dados da igreja:
 
 - Uma **família** é criada usando o sobrenome do contato principal, com o contato principal como chefe da família.
-- São criados **registros de pessoas** para cada membro da família, com a situação de membro "Visitante". Cada membro da família recebe o papel na família que você escolheu, ou **Outro**, se nenhum tiver sido solicitado.
+- São criados **registros de pessoas** para cada membro da família, com a situação de membro "Visitante". Cada membro da família recebe o papel na família que você escolheu, ou **Outro**, se nenhum tiver sido solicitado, além do e-mail e da foto que você informou para essa pessoa. Uma foto ajuda os voluntários a reconhecer a sua família no check-in e na retirada das crianças.
 - Quaisquer comentários que você informou são salvos como uma nota no cadastro do contato principal, para que a equipe da igreja leia.
 - Se a igreja tiver escolhido um grupo para novos visitantes, a sua família é adicionada a ele. A igreja também pode registrar a sua presença automaticamente, caso você se cadastre durante um dos horários de culto desse grupo.
 - Um voluntário ou administrador da igreja pode então fazer o check-in da sua família pelo quiosque do [B1 Checkin](../../b1-checkin/check-in/looking-up-members.md).
 
 :::info
-Se você se cadastrar novamente com o mesmo primeiro nome e o mesmo e-mail ou telefone, os registros da igreja reconhecem você e reutilizam o seu perfil existente, em vez de criar um duplicado. Qualquer outra pessoa é adicionada como nova. Se você já se cadastrou, também pode simplesmente pesquisar o seu nome ou o seu telefone no quiosque.
+Se você se cadastrar novamente com o mesmo primeiro nome e o mesmo e-mail ou telefone, os registros da igreja reconhecem você e reutilizam o seu perfil existente, em vez de criar um duplicado. O seu perfil existente não é alterado, então uma nova foto ou e-mail informado no formulário não é salvo nele. Qualquer outra pessoa é adicionada como nova. Se você já se cadastrou, também pode simplesmente pesquisar o seu nome ou o seu telefone no quiosque.
 :::
 
 :::tip

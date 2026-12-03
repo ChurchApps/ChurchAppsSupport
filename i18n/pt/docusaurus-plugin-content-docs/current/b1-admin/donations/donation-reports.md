@@ -37,7 +37,7 @@ O painel de doações é a visão **Painel** da página **Resumo**, a primeira p
 Se as doações do período tiverem sido feitas em mais de uma moeda, os totais dos indicadores são convertidos para a moeda da sua igreja, e uma nota **Convertido pelas taxas de câmbio atuais** aparece abaixo dos cartões. Veja [Suporte a Múltiplas Moedas](./multi-currency.md#converted-totals) para detalhes.
 
 :::info
-O painel mostra dados agregados de doações. Ele não inclui os nomes individuais dos doadores. Para os detalhes por doador, use a página de [Lotes](batches.md).
+O painel mostra dados agregados de doações. Ele não inclui os nomes individuais dos doadores. Para os detalhes por doador, use a página de [Lotes](batches.md) ou abra o [registro da pessoa](person-giving.md) do doador. Somente doações concluídas são contadas: doações reembolsadas, cobranças recorrentes que falharam e doações bancárias ainda pendentes ficam de fora dos indicadores, do gráfico e da visão de Doadores Inativos.
 :::
 
 ## Doadores Inativos {#lapsed-givers}
@@ -69,6 +69,8 @@ Você pode exportar os dados de doações a partir de vários lugares:
 - **Página de Resumo** -- baixe um CSV com os totais de doações por semana, mês ou trimestre e por fundo
 - **Página de detalhes do lote** -- baixe um CSV com as doações individuais e os dados dos doadores
 - **Página de detalhes do fundo** -- baixe o histórico de doações de um fundo específico
+- **Registro da pessoa** -- baixe os presentes de um doador de um ano, ou de todos os anos, com **CSV** na visão de doações dele (veja [Doações no Registro de uma Pessoa](person-giving.md#the-giving-view))
+- **Página de detalhes da campanha** -- baixe a lista de promessas de uma campanha
 
 :::tip
 Para os relatórios de fim de ano, combine a exportação da página Resumo com a ferramenta de [Recibos de Doação](giving-statements.md) para obter tanto as tendências agregadas quanto os recibos individuais dos doadores.

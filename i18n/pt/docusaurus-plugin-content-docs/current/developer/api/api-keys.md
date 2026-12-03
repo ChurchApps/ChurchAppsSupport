@@ -1,13 +1,13 @@
 ---
 title: "Chaves de API"
-description: "Crie, delimite por escopos e revogue chaves de API do B1 no B1 Admin para scripts de servidor e conectores como Zapier, Make ou Google Sheets, sem um fluxo OAuth completo."
+description: "Crie, delimite por escopos e revogue chaves de API do B1 no B1 Admin para scripts de servidor e conectores como o Zapier, sem um fluxo OAuth completo."
 ---
 
 # Chaves de API
 
 <div class="article-intro">
 
-As chaves de API (tokens de acesso pessoais) são a forma mais simples de autenticar na API do B1 a partir de um script de servidor, de um conector de terceiros (Zapier, Make, Google Sheets) ou de qualquer situação em que um fluxo OAuth completo seria excessivo. Uma chave é vinculada a uma pessoa específica em uma igreja específica e herda as permissões dessa pessoa, restringidas por um conjunto opcional de escopos.
+As chaves de API (tokens de acesso pessoais) são a forma mais simples de autenticar na API do B1 a partir de um script de servidor, de um conector de terceiros como o Zapier, ou de qualquer situação em que um fluxo OAuth completo seria excessivo. Uma chave é vinculada a uma pessoa específica em uma igreja específica e herda as permissões dessa pessoa, restringidas por um conjunto opcional de escopos.
 
 </div>
 
@@ -68,7 +68,7 @@ Um escopo **restringe** o que uma chave pode fazer -- ele nunca concede uma perm
 Os escopos `write` incluem implicitamente o `read` correspondente. Permissões de administrador de servidor e de domínio não são expostas como escopos de propósito — uma credencial com escopo nunca pode ser elevada à administração do site.
 
 :::tip
-Se você for usar a chave para registrar webhooks (por exemplo, para uma integração com Zapier ou Make), a chave precisa de `settings:write`. Uma chave apenas com `people:read` retorna 403 silenciosamente em `POST /membership/webhooks`.
+Se você for usar a chave para registrar webhooks (por exemplo, para uma integração com Zapier), a chave precisa de `settings:write`. Uma chave apenas com `people:read` retorna 403 silenciosamente em `POST /membership/webhooks`.
 :::
 
 ## Usando uma chave {#using-a-key}
@@ -98,7 +98,7 @@ Uma chave revogada deixa de funcionar imediatamente — não há período de tol
 ## Boas práticas {#best-practices}
 
 - **Uma chave por integração.** Se algo for comprometido, você revoga uma única chave sem quebrar as outras.
-- **Crie as permissões mais restritas que funcionem.** Uma exportação para Google Sheets precisa apenas de `people:read`, não de `settings:write`.
+- **Crie as permissões mais restritas que funcionem.** Um script que apenas lê pessoas precisa apenas de `people:read`, não de `settings:write`.
 - **Vincule a chave a uma conta de serviço, e não a um membro real da equipe.** Se um membro da equipe sair, o acesso dele ao B1 termina — e com ele, as chaves criadas sob a identidade dele.
 - **Guarde as chaves em um gerenciador de segredos** (variáveis de ambiente do seu provedor de hospedagem, AWS Secrets Manager etc.) — nunca no controle de versão.
 - **Rotacione as chaves** se suspeitar de exposição: crie uma nova chave, atualize a integração e depois exclua a antiga.
@@ -112,4 +112,4 @@ Chaves de API são indicadas quando **sua igreja é a única que usa a integraç
 | Quem instala | Um administrador da igreja | Cada administrador da igreja autoriza o aplicativo |
 | Cabeçalho de autenticação | `Authorization: Bearer cak_…` | `Authorization: Bearer <jwt>` |
 | Duração do token | Até ser revogado | Acesso ≈ 7 dias, atualização ≈ 90 dias |
-| Ideal para | Scripts internos, conectores Zapier/Make/Sheets | Aplicativos de terceiros multi-inquilino |
+| Ideal para | Scripts internos, conectores como o Zapier | Aplicativos de terceiros multi-inquilino |

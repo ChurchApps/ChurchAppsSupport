@@ -41,6 +41,14 @@ Genera questo elenco all'inizio di ogni mese, così hai tempo di preparare bigli
 I dati degli anniversari provengono dal campo anniversario nella scheda di ogni persona. Se manca per qualcuno, basta aggiungere la data nel suo profilo. Vedi [Aggiungere persone](../people/adding-people.md).
 :::
 
+## Il report Anniversari per mese {#the-anniversaries-by-month-report}
+
+Per un semplice elenco stampabile senza configurare colonne, esegui invece il report integrato **Anniversari per mese**. Non ha una voce nel menu, quindi vai direttamente a **admin.b1.church/reports/anniversaries** (salvalo tra i preferiti); ti serve il permesso di visualizzare le Persone.
+
+1. Nel pannello **Filtra report** scegli il **Mese** e, facoltativamente, un **Gruppo** per limitare l'elenco ai membri di un solo gruppo.
+2. Fai clic su **Esegui report**.
+3. La tabella elenca l'**Anniversario** e il **Nome** di ogni persona. Usa l'icona di stampa per stamparla.
+
 ## Vedi anche {#also-see}
 
 Cerchi anche i compleanni nello stesso momento? Vedi [Elenchi di compleanni e anniversari](./birthday-report.md) per ottenerli entrambi con un'unica ricerca.

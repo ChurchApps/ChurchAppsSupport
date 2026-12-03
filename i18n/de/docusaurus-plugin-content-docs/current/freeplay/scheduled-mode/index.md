@@ -12,7 +12,7 @@ Mit dem geplanten Modus kann ein FreePlay-TV selbstständig laufen. Sie erstelle
 </div>
 
 :::tip
-FreePlay Admin verwendet Ihren ChurchApps-Login, denselben, den Sie auch für B1 Admin nutzen. Es muss kein separates Konto angelegt werden.
+FreePlay Admin verwendet Ihren ChurchApps-Login, denselben, den Sie auch für B1 Admin nutzen. Es muss kein separates Konto angelegt werden. Wie Sie sich anmelden und sich zurechtfinden, erfahren Sie unter [FreePlay Admin im Überblick](./getting-around-freeplay-admin.md).
 :::
 
 ## So greift alles ineinander
@@ -33,7 +33,7 @@ Wenn nichts geplant ist, spielen die Bildschirme einer Gruppe ihre **Standard-Sc
 
 Ein Kalendereintrag kann trotzdem einen Gottesdienstplan abspielen. Wählen Sie beim Hinzufügen eines Termins unter **Service plans** den Plantyp aus, und der Bildschirm spielt den Plan ab, der in B1 Admin in dieser Woche aktuell ist. Dazu gehören auch GO! Curriculum-Lektionen, selbst wenn Sie sie im Plan angepasst haben. Der Bildschirm verwendet den GO! Curriculum-Login, der dem Dienstbereich des Plantyps in B1 Admin zugeordnet ist, oder die GO! Curriculum-Verbindung der Gemeinde, falls der Dienstbereich keine hat.
 
-## Erste Schritte
+## Erste Schritte {#getting-started}
 
 Solange Sie keinen dieser Schritte abgeschlossen haben, zeigt die Seite **Bildschirme** eine Checkliste **Get started** mit einem Link für jeden Schritt:
 
@@ -45,11 +45,12 @@ Solange Sie keinen dieser Schritte abgeschlossen haben, zeigt die Seite **Bildsc
 Klicken Sie auf **Hide**, um die Checkliste auszublenden.
 
 :::tip
-Drücken Sie **Strg+K** (**⌘K** auf dem Mac) oder klicken Sie auf das Suchfeld in der Kopfzeile, um die Befehlspalette zu öffnen. Von dort aus können Sie zu jeder Seite springen oder eine Aktion starten, etwa **Pair screen**, **Add playlist** oder **Add schedule**.
+Drücken Sie **Strg+K** (**⌘K** auf dem Mac), drücken Sie **/**, oder klicken Sie auf das Suchfeld in der Kopfzeile, um die Befehlspalette zu öffnen. Von dort aus können Sie zu jeder Seite springen oder eine Aktion starten, etwa **Pair screen**, **Add playlist** oder **Add schedule**. Siehe [FreePlay Admin im Überblick](./getting-around-freeplay-admin.md#the-command-palette).
 :::
 
 ## In diesem Bereich
 
+- **[FreePlay Admin im Überblick](./getting-around-freeplay-admin.md)** – Anmelden, die vier Seiten finden und die Befehlspalette nutzen
 - **[Bildschirm koppeln](./pairing-a-screen.md)** – Den Code auf dem TV anzeigen und in FreePlay Admin koppeln
 - **[Bildschirme und Gruppen verwalten](./managing-screens.md)** – Status und Downloads prüfen sowie Bildschirme in Gruppen organisieren
 - **[Anbieter verbinden und Playlists erstellen](./building-playlists.md)** – Inhaltsquellen verknüpfen und Schleifen aus Bildern und Videos aufbauen

@@ -1,68 +1,92 @@
 ---
-title: "Revisión de su hogar"
-description: "Revise su hogar en B1 Checkin después de elegir una persona, luego asigne grupos para cada horario de servicio y marque a los invitados o voluntarios antes de registrar la entrada."
+title: "Revisione del tuo nucleo familiare"
+description: "Rivedi il tuo nucleo familiare in B1 Checkin dopo aver scelto una persona, poi assegna i gruppi per ogni orario del culto e segna ospiti o volontari prima di registrare il check-in."
 ---
 
-# Revisión de su hogar
+# Revisione del tuo nucleo familiare
 
 <div class="article-intro">
 
-Después de seleccionar una persona de los resultados de búsqueda, la aplicación carga todo su hogar y lo muestra en la pantalla de revisión del hogar. Este es el centro del proceso de registro de entrada, donde puede ver a todos los miembros de su familia y gestionar sus asignaciones de grupo antes de registrar la entrada.
+Dopo aver selezionato una persona dai risultati di ricerca, l'app carica l'intero nucleo familiare e lo mostra nella schermata di revisione del nucleo. È il centro del processo di check-in, dove puoi vedere tutti i membri della famiglia e gestire le loro assegnazioni ai gruppi prima di registrare il check-in.
 
 </div>
 
 <div class="prereqs">
-<h4>Antes de comenzar</h4>
+<h4>Prima di iniziare</h4>
 
-- [Seleccione un servicio](./selecting-service.md) en la pantalla de servicios
-- [Busque a un miembro](./looking-up-members.md) y selecciónelo de los resultados de búsqueda
+- [Seleziona un culto](./selecting-service.md) dalla schermata dei culti
+- [Cerca un membro](./looking-up-members.md) e selezionalo dai risultati di ricerca
 
 </div>
 
-## Ver los miembros del hogar
+## Annuncio del check-in {#check-in-announcement}
 
-Cada miembro del hogar aparece como una tarjeta con:
+Se la tua chiesa ha impostato un annuncio per il check-in, prima della schermata del nucleo familiare compare una finestra **Annuncio**. Leggi il messaggio e tocca **OK** per continuare. Ogni famiglia lo vede una volta; non ricompare quando torni a questa schermata dopo aver aggiunto un ospite o cambiato stanza. Lo staff della chiesa imposta il messaggio in B1 Admin; vedi [Annuncio del check-in](../../b1-admin/attendance/check-in.md#check-in-announcement).
 
-- Su **foto** (o un icono de marcador de posición si no hay foto registrada)
-- Su **nombre para mostrar**
-- Un **resumen de sus asignaciones de grupo actuales** (se muestra como pequeñas etiquetas debajo del nombre cuando la tarjeta está contraída)
-- Una insignia **Ya registrado** si ya ha registrado la entrada para este servicio hoy
-- Una **flecha de expandir/contraer** en el lado derecho
+## Visualizzare i membri del nucleo familiare {#viewing-household-members}
 
-## Expandir a un miembro
+La schermata è intitolata **Chi si registra?** con un indicatore dei passaggi **Trova / Seleziona / Fine** sopra di essa; tu sei nel passaggio **Seleziona**. Ogni membro del nucleo familiare compare come una scheda. I membri con stato di membership **Deceduto** non sono nell'elenco; i membri inattivi compaiono comunque, perché potrebbero tornare. Ogni scheda contiene:
 
-Toque la tarjeta de un miembro para expandirla. Al expandirla, verá una fila para cada **horario de servicio** dentro del servicio seleccionado, del más temprano al más tardío. Los horarios de servicio se ordenan por su día y hora de inicio programados cuando hay uno establecido; de lo contrario, se ordenan por la hora que aparece en su nombre (así, "9:00 AM" aparece antes que "10:30 AM"). Los horarios de servicio sin hora en su nombre aparecen al final, en orden alfabético. Cada fila muestra:
+- La sua **foto** (oppure un'icona segnaposto se non c'è una foto registrata)
+- Il suo **nome visualizzato**
+- Un **riepilogo delle assegnazioni ai gruppi attuali** (mostrato come piccole etichette sotto il nome quando la scheda è chiusa)
+- Un badge **Già registrato** se si è già registrato per questo culto oggi
+- Un **badge di avviso** giallo con le sue **note del cartellino** (allergie o altri avvisi), quando ce ne sono di registrate
+- Un'**icona a matita** nelle [postazioni presidiate](../getting-started/admin-settings.md#self-service-and-manned-stations) per [modificare la scheda della persona](#editing-a-profile-manned-stations)
+- Una **freccia di espansione/chiusura** sul lato destro
 
-- El **nombre del horario de servicio** (por ejemplo, "9:00 AM" o "11:00 AM")
-- Los **grupos ofrecidos** en ese horario de servicio, listados debajo del nombre (por ejemplo, "Guardería, Preescolar, Clase Bíblica para Adultos"), para que pueda ver qué clases están disponibles antes de elegir
-- Un **botón** que muestra el grupo asignado actualmente, o "Seleccionar grupo" si aún no se ha asignado ningún grupo
+Una scheda ottiene una barra colorata sul bordo sinistro una volta che alla persona è stato selezionato almeno un gruppo. Se il nucleo familiare viene caricato senza membri, la schermata mostra **Nessun membro del nucleo familiare trovato**.
 
-Si un horario de servicio tiene un [calendario de registro de entrada](../../b1-admin/attendance/setup.md#setting-a-check-in-schedule) y su ventana está cerrada en este momento, la fila muestra **Cerrado** en lugar de un botón, junto con la próxima hora de apertura cuando hay una, como **Cerrado · abre dom 9:30 AM**. Si la persona ya está registrada en ese horario de servicio, la fila muestra su grupo con una marca de verificación (por ejemplo, **Sala Infantil 1 · Registrado**), para que pueda ver dónde se encuentra aunque la ventana ya esté cerrada.
+## Espandere un membro {#expanding-a-member}
 
-Toque el botón del grupo para ir a la [pantalla de selección de grupo](./group-assignment.md), donde puede elegir o cambiar el grupo de esa persona para ese horario de servicio.
+Tocca la scheda di un membro per espanderla. Se la persona ha note del cartellino, vengono ripetute in un avviso giallo in cima alla scheda espansa. Sotto compare una riga per ogni **orario del culto** all'interno del culto selezionato, dal più presto al più tardi. Gli orari del culto sono ordinati in base al giorno e all'ora di inizio programmati, quando ne è impostato uno; altrimenti in base all'ora presente nel loro nome (così "9:00 AM" viene prima di "10:30 AM"). Gli orari del culto senza un'ora nel nome compaiono per ultimi, in ordine alfabetico. Ogni riga mostra:
 
-La tarjeta expandida también muestra las etiquetas **Miembro**, **Invitado** y **Voluntario**. Toque una para indicar cómo se está registrando esta persona: Miembro es la opción predeterminada. El tipo es importante para las salas infantiles: los voluntarios cuentan para la proporción voluntario-niño de la sala, y los invitados cuentan para la capacidad de invitados que haya establecido su iglesia.
+- Il **nome dell'orario del culto** (ad esempio "9:00 AM" o "11:00 AM")
+- I **gruppi offerti** a quell'orario del culto, elencati sotto il nome (ad esempio "Nursery, Preschool, Classe biblica per adulti"), così puoi vedere quali classi sono disponibili prima di scegliere
+- Un **pulsante** che mostra il gruppo attualmente assegnato, oppure "Seleziona gruppo" se non è stato ancora assegnato alcun gruppo
 
-Vuelva a tocar la tarjeta del miembro para contraerla.
+Se un orario del culto ha un [programma di check-in](../../b1-admin/attendance/setup.md#setting-a-check-in-schedule) e in questo momento la sua finestra è chiusa, la riga mostra **Chiuso** al posto del pulsante -- con l'orario della prossima apertura quando c'è, ad esempio **Chiuso · apre dom 9:30 AM**. Se la persona è già registrata a quell'orario del culto, la riga mostra invece il suo gruppo con un segno di spunta (ad esempio **Sala bambini 1 · Registrato**), così puoi vedere dove si trova anche se la finestra è già chiusa.
+
+Tocca il pulsante del gruppo per andare alla [schermata di selezione del gruppo](./group-assignment.md), dove puoi scegliere o cambiare il gruppo di quella persona per quell'orario del culto.
+
+La scheda espansa mostra anche le etichette **Membro**, **Ospite** e **Volontario**. Tocca una di esse per indicare come si sta registrando questa persona. Membro è l'impostazione predefinita, tranne che chi si è registrato come **Volontario** la volta precedente parte da **Volontario**, così i volontari abituali non devono cambiarla ogni settimana. Un ospite appena aggiunto parte da **Ospite**. Il tipo è importante per le sale dei bambini: i volontari contano nel rapporto volontari-bambini della sala, e gli ospiti contano rispetto all'eventuale capienza per ospiti impostata dalla tua chiesa.
+
+Tocca di nuovo la scheda del membro per chiuderla.
+
+## Modificare un profilo (postazioni presidiate) {#editing-a-profile-manned-stations}
+
+In una postazione in [modalità postazione presidiata](../getting-started/admin-settings.md#self-service-and-manned-stations), ogni scheda membro ha un'**icona a matita**. Un volontario può toccarla per correggere una scheda sul momento senza aprire B1 Admin:
+
+1. Tocca la **matita** sulla scheda del membro. La finestra **Modifica profilo** carica i dati attuali della persona.
+2. Cambia uno qualsiasi tra **Nome**, **Cognome**, **Data di nascita** (inserita come `AAAA-MM-GG`), **Telefono cellulare**, **Email** o **Note del cartellino**.
+3. Tocca **Salva**. **Salva** resta disattivato finché entrambi i nomi non sono compilati. Tocca **Annulla** per chiudere senza salvare.
+
+Vengono modificati solo questi campi; tutto il resto della scheda della persona resta invariato. Una data di nascita corretta influisce subito sulla [guida alle età](./group-assignment.md#age-and-grade-guidance) e sull'età stampata, e le note del cartellino vengono stampate sulle etichette. Se la scheda non può essere caricata o salvata, la finestra mostra **Impossibile caricare questa persona. Riprova.** oppure **Impossibile salvare. Riprova.**
 
 :::tip
-No es necesario asignar a todos los miembros de la familia a un grupo. Los adultos que asisten al servicio principal de adoración pueden quedar sin asignación de grupo. Asigne grupos solo a los miembros que necesiten registrarse en una clase o programa específico.
+Le Note del cartellino sono il posto per allergie e avvisi medici. Compaiono come badge di avviso nella schermata del nucleo familiare e vengono stampate sul cartellino con il nome del bambino e sul tagliando di ritiro.
 :::
 
-## Navegar desde esta pantalla
+:::tip
+Non è necessario assegnare ogni membro della famiglia a un gruppo. Gli adulti che partecipano al culto principale possono restare senza assegnazione di gruppo. Assegna gruppi solo ai membri che devono registrarsi a una classe o a un programma specifico.
+:::
 
-Desde la pantalla de revisión del hogar, tiene tres opciones:
+## Navigare da questa schermata {#navigating-from-this-screen}
 
-- **Expanda a un miembro** y toque el botón de un horario de servicio para [asignar o cambiar un grupo](./group-assignment.md).
-- **Toque el botón Agregar invitado** debajo de la lista de miembros para [agregar un invitado](./adding-guests.md) a su hogar.
-- **Toque el botón Registrar entrada** en la parte inferior de la pantalla para [completar el registro de entrada](./completing-checkin.md) de todos los miembros del hogar.
+Dalla schermata di revisione del nucleo familiare hai tre opzioni:
+
+- **Espandi un membro** e tocca il pulsante di un orario del culto per [assegnare o cambiare un gruppo](./group-assignment.md).
+- **Tocca Aggiungi un ospite** sotto l'elenco dei membri per [aggiungere un ospite](./adding-guests.md) al tuo nucleo familiare.
+- **Tocca Check-in** in fondo alla schermata per [completare il check-in](./completing-checkin.md) per tutti i membri del nucleo. Il pulsante mostra quante persone sono selezionate -- ad esempio **Check-in -- 3** -- e resta disattivato con il suggerimento **Scegli un gruppo per almeno una persona** finché qualcuno non ha un gruppo.
+
+Tocca la **freccia indietro** accanto al titolo per tornare alla schermata di ricerca e ricominciare con un'altra famiglia.
 
 :::info
-Las asignaciones de grupo de un registro de entrada anterior para el mismo servicio se cargan automáticamente. Si sus hijos asisten a los mismos grupos cada semana, es posible que no necesite cambiar nada; solo revise y registre la entrada.
+Le assegnazioni ai gruppi di un check-in precedente per lo stesso culto vengono caricate automaticamente. Se i tuoi figli frequentano gli stessi gruppi ogni settimana, potresti non dover cambiare nulla -- basta rivedere e registrare il check-in.
 :::
 
-## Próximos pasos
+## Prossimi passi {#next-steps}
 
-- [Asigne grupos](./group-assignment.md) a los miembros de la familia que necesiten registrarse en una clase o programa específico.
-- [Agregue un invitado](./adding-guests.md) si alguien visita con su familia.
-- [Complete el registro de entrada](./completing-checkin.md) cuando las asignaciones de todos parezcan correctas.
+- [Assegna i gruppi](./group-assignment.md) ai membri della famiglia che devono registrarsi a una classe o a un programma specifico.
+- [Aggiungi un ospite](./adding-guests.md) se qualcuno è in visita con la tua famiglia.
+- [Completa il check-in](./completing-checkin.md) quando le assegnazioni di tutti sono corrette.

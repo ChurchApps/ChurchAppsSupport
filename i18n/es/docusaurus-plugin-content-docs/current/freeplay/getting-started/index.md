@@ -67,10 +67,28 @@ La barra lateral enumera, de arriba hacia abajo:
 - **Plan de hoy**: se muestra cuando el televisor está vinculado a un plan. Consulte [Modo de plan](../plan-mode/index.md)
 - **Anuncios**: se muestra una vez que haya elegido una carpeta de anuncios. Consulte [Anuncios](../content-providers/announcements.md)
 - **Explorar**: cada proveedor de contenido conectado que puede explorar. Consulte [Explorar y descargar contenido](../content-providers/browsing-content.md)
-- **Configuración**: en la parte inferior de la barra lateral. Abre **Vincular a un calendario** (vincule este televisor a un calendario o plan; consulte [Elegir un modo de vinculación](./pairing-modes.md)), **Descargas** (reproduzca o elimine el contenido guardado en este dispositivo) y **Proveedores** (conecte proveedores de contenido y elija la carpeta de anuncios)
+- **Configuración**: en la parte inferior de la barra lateral. Consulte [La pantalla de configuración](#the-settings-screen) más abajo
+
+Solo se muestran los elementos que corresponden a este televisor. Un televisor sin plan, sin carpeta de anuncios y sin proveedores conectados muestra solo el logotipo y **Configuración**. Un proveedor cuyo interruptor **Browse Library** esté desactivado en sus [Configuración del proveedor](../content-providers/connecting-providers.md#provider-settings) se omite de la lista **Explorar**.
+
+## La pantalla de configuración {#the-settings-screen}
+
+Seleccione **Configuración** en la parte inferior de la barra lateral para abrirla. Tiene tres filas:
+
+- **Vincular a un calendario** -- *Reproduzca lo programado para esta pantalla en freeplay.church, sin que nadie presione Iniciar.* El lado derecho de la fila dice **No vinculado** hasta que el televisor se vincule a un calendario, y luego muestra el nombre del grupo de pantallas que sigue. Selecciónela para mostrar un código de vinculación o, una vez vinculado, para volver al horario, desvincular o vincular a un calendario diferente. Consulte [Elegir un modo de vinculación](./pairing-modes.md)
+- **Descargas** -- *Reproduzca o elimine el contenido guardado en este dispositivo.* Consulte [Descargas y almacenamiento](./downloads-and-storage.md)
+- **Proveedores** -- *Conecte proveedores de contenido y elija la carpeta de anuncios.* Abre la pantalla **Proveedores de contenido**. Consulte [Conectarse a proveedores](../content-providers/connecting-providers.md)
+
+Presione **Atrás** en la pantalla de configuración para abrir la barra lateral.
+
+:::info
+La pantalla **Proveedores de contenido** muestra la versión de FreePlay en su esquina superior derecha, por ejemplo **v1.5.1**. Téngala a mano cuando contacte al soporte. Consulte [Solución de problemas de FreePlay](./troubleshooting.md#finding-your-freeplay-version).
+:::
 
 ## Lo que sigue
 
 - **[Elegir un modo de vinculación](./pairing-modes.md)**: conozca las distintas formas de conectar su televisor
+- **[Descargas y almacenamiento](./downloads-and-storage.md)**: administre lo que se guarda en el televisor y cómo FreePlay libera espacio
+- **[Solución de problemas de FreePlay](./troubleshooting.md)**: qué significan los mensajes del televisor y cómo solucionarlos
 - **[Modo programado](../scheduled-mode/index.md)**: programe sus televisores con FreePlay Admin
 - **[Proveedores de contenido](../content-providers/index.md)**: conéctese con Lessons.church, Bible Project y más

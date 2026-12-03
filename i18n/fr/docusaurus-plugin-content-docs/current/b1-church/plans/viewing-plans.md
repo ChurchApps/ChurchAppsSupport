@@ -1,7 +1,7 @@
 ---
 title: "Vos plans de service dans le portail des membres B1.church"
 sidebar_label: "Consulter les plans"
-description: "Consultez vos affectations de service dans B1.church, acceptez ou refusez des demandes, définissez des dates d'indisponibilité et passez en revue votre historique de service."
+description: "Consultez vos affectations de service dans B1.church, acceptez ou refusez des demandes, définissez des dates d'indisponibilité et vos préférences de planification, abonnez-vous à votre calendrier de service, et passez en revue votre historique de service."
 ---
 
 # Consulter les plans
@@ -28,33 +28,65 @@ La page Plans vous donne une vue claire de tous les plans de service auxquels vo
 
 ## Accéder à vos plans {#accessing-your-plans}
 
-1. Appuyez sur **Plans** dans la barre d'onglets, sur la [page Plus](../getting-started/navigating.md#the-more-page), ou appuyez sur **Tous les plans** dans la section **Vous servez** de l'accueil.
+1. Appuyez sur **Plans** dans la barre d'onglets (lorsque votre église lui a attribué une place), sur la [page Plus](../getting-started/navigating.md#the-more-page), ou appuyez sur **Tous les plans** dans la section **Vous servez** de l'accueil.
 2. Vous verrez les plans sur lesquels vous êtes planifié.
 
 ## La page Plans {#the-plans-page}
 
-En haut de la page, vous voyez combien de vos affectations à venir sont confirmées et combien attendent encore une réponse, ainsi qu'un bouton **S'inscrire pour servir** qui ouvre la page [inscription bénévole](../serving/volunteer-signup.md). En dessous, la page est organisée en sections :
+En haut de la page, vous voyez combien de vos affectations à venir sont confirmées (« 3 confirmées », en comptant les acceptées et les confirmées) et, lorsque certaines attendent, combien attendent une réponse (« · 1 attend une réponse »), ainsi qu'un bouton **S'inscrire pour servir** qui ouvre la page [inscription bénévole](../serving/volunteer-signup.md). En dessous, la page est organisée en sections :
 
-- **Votre réponse est attendue** -- Les affectations auxquelles vous n'avez pas encore répondu, chacune avec les boutons **Accepter** et **Refuser** pour répondre sans ouvrir le plan. Appuyer sur **Refuser** vous demande d'abord une confirmation. Affiché uniquement lorsqu'un élément attend votre réponse.
-- **À venir** -- Vos trois prochaines affectations. Appuyez sur **Toutes les affectations à venir** pour voir le reste.
-- **Dates d'indisponibilité** -- Les dates où vous n'êtes pas disponible pour servir. Appuyez sur **Ajouter des dates**, choisissez une **Date de début** et une **Date de fin**, puis appuyez sur **Enregistrer**. Appuyez sur **Retirer** à côté d'une indisponibilité pour la supprimer. Vos responsables d'équipe voient ces dates afin de planifier en conséquence.
-- **Passé** -- Le nombre de fois où vous avez servi cette année et la date de votre dernier service (ou « Aucune affectation passée. » si vous n'avez encore jamais servi). Appuyez sur **Affectations passées** pour voir la liste complète, que vous pouvez filtrer par année.
+- **Votre réponse est attendue** -- Les affectations auxquelles vous n'avez pas encore répondu, chacune avec les boutons **Accepter** et **Refuser** pour répondre sans ouvrir le plan. Appuyer sur **Refuser** vous demande d'abord une confirmation, et vous permet d'ajouter un motif. Lorsque plusieurs demandes attendent, appuyez sur **Tout accepter** pour toutes les accepter d'un coup. Affiché uniquement lorsqu'un élément attend votre réponse.
+- **À venir** -- Vos trois prochaines affectations auxquelles vous avez déjà répondu. Appuyez sur **Toutes les affectations à venir** (affiché dès que vous avez plus de trois affectations à venir au total) pour voir la liste complète, qui inclut celles qui attendent encore une réponse avec leur badge **Réponse requise** ; appuyez sur **Retour aux plans** pour revenir. Si rien n'est planifié, il indique « Aucun créneau de service à venir. »
+- **Dates d'indisponibilité** -- Les dates où vous n'êtes pas disponible pour servir. Appuyez sur **Ajouter des dates**, choisissez une **Date de début** et une **Date de fin** (toutes deux commencent aujourd'hui), puis appuyez sur **Enregistrer**. Chaque indisponibilité affiche sa période (ou la date unique), et seules les indisponibilités non terminées sont listées (« Aucune date d'indisponibilité. » lorsqu'il n'y en a pas). Appuyez sur **Retirer** à côté d'une indisponibilité, puis confirmez **Supprimer** dans la feuille **Supprimer la date d'indisponibilité ?** pour la supprimer. Vos responsables d'équipe voient ces dates afin de planifier autour de vous, et l'écran [inscription bénévole](../serving/volunteer-signup.md#conflict-flags-in-the-member-portal) signale les postes qui tombent sur elles.
+- **Préférences de planification** -- La fréquence et les moments où vous souhaitez servir. Voir [Préférences de planification](#scheduling-preferences).
+- **Calendrier de service** -- Un abonnement de calendrier aux créneaux que vous avez acceptés. Voir [Ajouter vos créneaux de service à votre agenda](#serving-calendar).
+- **Passé** -- Le nombre de fois où vous avez été planifié cette année et votre dernière affectation passée (« 5 fois en 2026 · Dernier service le 16 nov. 2026, Accueil »), ou « Aucune affectation passée. » si vous n'avez encore jamais servi. Le décompte inclut toutes les affectations passées, quel que soit leur statut. Appuyez sur **Affectations passées** pour voir la liste complète ; utilisez les pastilles **Année** (ou **Tout**) pour la filtrer. Les affectations passées n'affichent pas de badge de statut, sauf si vous les avez refusées.
 
-Chaque affectation affiche la **date du service**, le **nom du plan**, votre **poste** et un badge de statut -- **Acceptée**, **Confirmée**, **Refusée**, **Réponse en attente** ou **Réponse requise** si vous n'avez pas encore répondu.
+Chaque affectation affiche la **date du service**, puis le **nom du plan** et votre **poste** (« Dimanche matin · Accueil »), et un badge de statut -- **Acceptée**, **Confirmée**, **Refusée**, **Réponse en attente** ou **Réponse requise** si vous n'avez pas encore répondu.
 
 :::info
 Votre église peut vous envoyer des **rappels** avant les cultes auxquels vous êtes planifié, par courriel et sous forme de notification dans l'application. Si votre église envoie des textos, vous pouvez aussi les recevoir par texto en activant les **Messages texte** dans vos [préférences de notification](../getting-started/notification-preferences.md). Si vous n'avez pas encore répondu, vous pouvez **Accepter** ou **Refuser** directement depuis le courriel de rappel -- aucune connexion n'est nécessaire.
+:::
+
+## Accepter plusieurs demandes à la fois {#accepting-several-requests-at-once}
+
+Lorsque plusieurs affectations attendent dans **Votre réponse est attendue**, un lien **Tout accepter** apparaît en haut de cette section. Appuyez dessus pour accepter toutes les demandes en attente d'un coup. Si certaines ne peuvent pas être acceptées, elles restent dans la liste avec une note telle que « 2 acceptées sur 3. Les autres attendent encore votre réponse ; réessayez. »
+
+## Préférences de planification {#scheduling-preferences}
+
+Indiquez à vos planificateurs comment vous aimez servir. Ils utilisent ces préférences, ainsi que la planification automatique de l'église, lorsqu'ils pourvoient les postes.
+
+1. Sur la page Plans, repérez **Préférences de planification** et appuyez sur **Modifier**.
+2. Remplissez l'un de ces champs :
+   - **Nombre maximal de fois par mois** -- le plus grand nombre de fois où vous souhaitez servir dans un mois. Laissez vide pour aucune limite. Il doit s'agir d'un nombre entier égal ou supérieur à 1 ; sinon, la feuille indique « Saisissez un nombre entier égal ou supérieur à 1, ou laissez vide. » et vous ne pouvez pas enregistrer.
+   - **Horaires de service préférés** -- les services où vous préférez servir, par exemple « 9 h 00 » ou « Premier service ». Séparez-en plusieurs par des virgules.
+   - **Foyer** -- **Planifier-nous ensemble**, **Pas le même jour** ou **Aucune préférence**.
+3. Appuyez sur **Enregistrer**.
+
+La section affiche ensuite vos préférences -- **Aucune limite** lorsque vous avez laissé le maximum vide, et **N'importe quel moment** lorsque vous n'avez indiqué aucun service préféré -- ou **Aucune préférence définie.** si vous n'en avez défini aucune. Si l'enregistrement échoue, vous verrez « Impossible d'enregistrer vos préférences. Réessayez. » Le personnel peut voir et modifier les mêmes préférences dans B1 Admin (voir [Préférences de planification](../../b1-admin/serving/plans.md#scheduling-preferences)).
+
+## Ajouter vos créneaux de service à votre agenda {#serving-calendar}
+
+La section **Calendrier de service** de la page Plans vous permet de voir votre planning de service dans votre propre application d'agenda, comme Apple Agenda, Google Agenda ou Outlook.
+
+1. Sur la page Plans, repérez **Calendrier de service** et appuyez sur **S'abonner**. La section explique : « Ajoute à votre application d'agenda les créneaux que vous avez acceptés. Toute personne disposant de ce lien peut les voir. »
+2. Votre appareil ouvre l'abonnement dans votre application d'agenda. Confirmez-le là-bas pour l'ajouter.
+
+Le calendrier affiche les affectations que vous avez **acceptées**, avec le plan, votre poste et les horaires de service pour lesquels vous êtes attendu (ou un événement sur la journée entière si le plan n'a pas d'horaires). Les demandes auxquelles vous n'avez pas répondu et les affectations que vous avez refusées ne sont pas incluses. Votre application d'agenda vérifie les modifications selon son propre calendrier, si bien que les mises à jour peuvent prendre un certain temps à apparaître.
+
+:::warning
+Toute personne disposant de votre lien de calendrier peut voir vos horaires de service. Si vous l'avez partagé par erreur, appuyez sur **Réinitialiser le lien**. L'ancien lien cesse aussitôt de fonctionner (« Lien réinitialisé. L'ancien lien ne fonctionne plus ; abonnez-vous à nouveau pour garder votre agenda à jour. ») ; appuyez sur **S'abonner** à nouveau pour ajouter le nouveau à votre agenda.
 :::
 
 ## Consulter les détails d'un plan {#viewing-plan-details}
 
 Appuyez sur un plan pour l'ouvrir. La page du plan affiche le nom du plan et la date du service en haut, suivis des sections suivantes :
 
-- **Votre affectation** -- Chaque poste qui vous est attribué sur ce plan, avec son équipe, votre statut et les **Horaires de service** pour lesquels vous êtes attendu. Si vous n'avez pas encore répondu, appuyez sur **Accepter** ou **Refuser** directement ici. **Refuser** vous demande d'abord une confirmation.
-- **Ordre du culte** -- Les premiers éléments du culte, avec le nombre total d'éléments. Appuyez sur **Ordre du culte complet** pour tout voir. Voir [Ordre du culte](./service-order.md) pour plus de détails.
-- **Équipes de service** -- Les personnes qui servent avec vous et leurs postes, avec un décompte des personnes et des équipes (par exemple, « 10 personnes en service · 3 équipes »). Les personnes qui ont refusé leur poste ne sont pas comptées. Appuyez sur **Toutes les équipes** pour voir chaque équipe et ses membres.
-- **Notes du plan** -- Les notes que le créateur du plan a ajoutées pour l'équipe.
-- **Téléchargements** -- Les fichiers joints au contenu de leçon du plan, le cas échéant.
+- **Votre affectation** -- Chaque poste qui vous est attribué sur ce plan, avec son équipe, votre statut et les **Horaires de service** pour lesquels vous êtes attendu (chacun avec son nom, sa date, son heure de début et de fin). Si vous n'avez pas encore répondu, appuyez sur **Accepter** ou **Refuser** directement ici. **Refuser** vous demande d'abord une confirmation.
+- **Ordre du culte** -- Les cinq premiers éléments du culte, avec le nombre total d'éléments (« 12 éléments »). Si l'ordre du culte provient directement d'une leçon planifiée, les trois premiers éléments de la leçon sont affichés à la place, précédés du nom de la leçon. Appuyez sur **Ordre du culte complet** pour tout voir. Voir [Ordre du culte](./service-order.md) pour plus de détails.
+- **Équipes de service** -- Les personnes qui servent avec vous et leurs postes, sous forme de pastilles (« Pat Jones · Accueil »), avec un décompte des personnes et des équipes (par exemple, « 10 personnes en service · 3 équipes »). Les personnes qui ont refusé leur poste ne sont pas comptées. Appuyez sur **Toutes les équipes** pour voir chaque équipe et ses membres.
+- **Notes du plan** -- Les notes que le créateur du plan a ajoutées pour l'équipe. Affiché uniquement lorsqu'il y a des notes.
+- **Téléchargements** -- Les fichiers joints au contenu de leçon du plan, le cas échéant. Ils s'ouvrent dans un nouvel onglet.
 
 Appuyez sur **Retour à** *nom du plan* en haut de l'ordre du culte complet ou de la liste des équipes pour revenir au plan.
 
@@ -65,15 +97,22 @@ Si un imprévu survient après que vous avez accepté, vous pouvez toujours vous
 1. Ouvrez le plan et repérez votre poste sous **Votre affectation**. Il affiche un badge **Acceptée**.
 2. Appuyez sur le lien rouge **Refuser** sous le poste.
 3. Une confirmation demande **Refuser cette affectation ?** -- « Vos responsables d'équipe seront informés que vous ne pouvez plus servir à ce poste. »
-4. Appuyez sur **Refuser** pour confirmer, ou sur **Annuler** pour conserver l'affectation.
+4. Optionnellement, saisissez une courte note dans **Motif (facultatif)**, comme « En déplacement ».
+5. Appuyez sur **Refuser** pour confirmer, ou sur **Annuler** pour conserver l'affectation.
 
-Votre statut passe à **Refusée**. La même confirmation apparaît chaque fois que vous appuyez sur **Refuser** -- sur la page du plan, dans **Votre réponse est attendue** sur la page Plans, ou dans **Vous servez** sur l'accueil -- afin qu'une erreur de frappe ne refuse jamais une affectation.
+Votre statut passe à **Refusée**. La même confirmation, avec la même case **Motif (facultatif)**, apparaît chaque fois que vous appuyez sur **Refuser** -- sur la page du plan, dans **Votre réponse est attendue** sur la page Plans, ou dans **Vous servez** sur l'accueil -- afin qu'une erreur de frappe ne refuse jamais une affectation. Refuser depuis le bouton **Refuser** d'un courriel de rappel propose aussi une case **Motif (facultatif)**.
+
+:::info
+Si vous indiquez un motif, il est ajouté à la notification que vos responsables de ministère reçoivent lorsque vous refusez. Seuls eux et le personnel pouvant modifier les plans le voient. Un motif est limité à une ligne de 255 caractères maximum.
+:::
 
 ## Accepter une affectation refusée {#accepting-a-declined-assignment}
 
 Vous avez changé d'avis après avoir refusé ? Ouvrez le plan ; sous votre poste, qui affiche un badge **Refusée**, appuyez sur **Accepter**. Votre statut repasse à **Acceptée**.
 
 Les liens **Refuser** et **Accepter** ne sont disponibles que jusqu'à la fin de votre horaire de service -- après, votre affectation ne peut plus être modifiée depuis la page du plan.
+
+Si un plan ne peut pas être ouvert -- il a été supprimé ou n'est pas partagé avec vous -- la page indique « Plan non disponible » avec un lien **Retour aux plans**.
 
 Si vous n'avez jamais répondu à une affectation et que son horaire de service est passé, la page du plan affiche un badge **Réponse fermée** à la place de **Accepter** et **Refuser**, avec la mention *« Cet horaire de service est passé, vous ne pouvez donc plus répondre. »*
 
@@ -90,7 +129,7 @@ Appuyez sur **Enseigner** pour ouvrir une présentation de leçon immersive et p
 La vue Enseigner organise le contenu de la leçon en sections. Vous pouvez :
 
 - Appuyer sur **Sections** en haut pour voir la liste des sections et accéder directement à n'importe quelle partie de la leçon
-- Faire défiler le contenu de la leçon -- l'en-tête indique la section dans laquelle vous vous trouvez (par exemple, « Section 2 sur 5 »)
+- Faire défiler le contenu de la leçon -- l'en-tête indique la section dans laquelle vous vous trouvez et son nom (par exemple, « Section 2 sur 5 · Louange »)
 - Cliquer sur les éléments multimédias (vidéos, images, activités) pour les afficher dans une boîte de dialogue ; les liens audio (enregistrements de chants, extraits de sermons) se lisent directement dans la page grâce à un lecteur audio intégré
 - Voir les types d'actions présentés de façon distincte : **Dire** apparaît dans des bulles de conversation, **Faire** en gras, et **Note** dans des encadrés en surbrillance
 

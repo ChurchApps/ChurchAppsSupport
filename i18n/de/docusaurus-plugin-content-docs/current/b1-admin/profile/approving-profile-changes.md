@@ -15,7 +15,7 @@ Wenn Ihre Gemeinde für Profilaktualisierungen die Genehmigung durch eine Admini
 <h4>Bevor Sie beginnen</h4>
 
 - Sie müssen Mitglied der Gruppe sein, die unter **Mobile &rarr; Mitgliederportal** als **Verzeichnis-Genehmigungsgruppe** festgelegt ist
-- Ist keine Genehmigungsgruppe eingerichtet, werden Profiländerungen ohne Prüfung sofort übernommen
+- Ist keine Genehmigungsgruppe eingerichtet, werden Profiländerungen ohne Prüfung sofort übernommen, und Eltern können über die App keine Änderungen für ihre Kinder senden
 
 </div>
 
@@ -35,14 +35,32 @@ Reicht ein Mitglied eine Profiländerung ein, erscheint sie als Aufgabe, die Ihr
 
 ## Eine Anfrage prüfen und genehmigen {#reviewing-and-approving-a-request}
 
-1. Klicken Sie auf die Aufgabe **Profilaktualisierung**, um sie zu öffnen.
-2. Unter **Gewünschte Änderungen** sehen Sie jedes Feld, das das Mitglied aktualisieren möchte, zusammen mit dem neuen Wert, den es eingereicht hat.
+1. Klicken Sie auf die Profiländerungs-Aufgabe, um sie zu öffnen. Sie trägt den Titel *Profiländerungen für* gefolgt vom Namen der Person.
+2. Unter **Gewünschte Änderungen** sehen Sie jedes Feld, das das Mitglied aktualisieren möchte, zusammen mit dem neuen Wert, den es eingereicht hat. Hat jemand anderes als die Person, deren Daten geändert werden, die Anfrage gesendet, steht über der Liste eine Zeile **Eingereicht von** *Antragsteller* **für** *Person* (zum Beispiel „Eingereicht von Jane Smith für Emma Smith“).
 3. Prüfen Sie die Änderungen.
 4. Klicken Sie auf **Übernehmen**, um die Änderungen zu genehmigen und im Profil des Mitglieds zu speichern.
 
-Eine Anfrage, ein Familienmitglied hinzuzufügen, zeigt Anrede, Name, Haushaltsrolle und Mobilnummer der neuen Person in einer Zeile (zum Beispiel *Herr John Smith · Kind · 555-0100*). Beim Übernehmen wird diese Person im Haushalt des Mitglieds mit diesen Angaben angelegt.
+Eine Anfrage, ein Familienmitglied hinzuzufügen, zeigt Anrede, Name, Haushaltsrolle und Mobilnummer der neuen Person in einer Zeile (zum Beispiel *Herr John Smith · Kind · 555-0100*), zusammen mit der E-Mail-Adresse und dem Foto, die das Mitglied angegeben hat, falls vorhanden. Beim Übernehmen wird diese Person im Haushalt des Mitglieds mit diesen Angaben angelegt, einschließlich E-Mail und Foto.
+
+Eine Anfrage kann den Namen, das Foto, das Geburtsdatum, das Hochzeitsdatum, die E-Mail-Adresse, die Adresse sowie das Festnetz-, Mobil- oder Geschäftstelefon der Person enthalten. Einige Arten von Änderungen sehen in der Liste anders aus:
+
+- **Neues Foto** zeigt das hochgeladene Bild. Beim Übernehmen wird das Foto der Person ersetzt.
+- **Foto entfernen** erscheint, wenn das Mitglied in der App auf **Foto entfernen** getippt hat. Beim Übernehmen wird ihr Foto entfernt, sodass ihr Datensatz das Standardbild zeigt.
+- **Hochzeitstag** zeigt das neue Datum. Beim Übernehmen wird es im Datensatz der Person gespeichert.
 
 Die Aufgabe wird automatisch geschlossen, sobald die Änderungen übernommen wurden.
+
+## Anfragen eines Elternteils für ein Kind {#requests-for-a-child}
+
+Ein Elternteil kann über die B1-App Änderungen am Profil seines Kindes beantragen (siehe [Profil eines Kindes bearbeiten](../../b1-church/getting-started/editing-your-profile.md#editing-a-childs-profile)). Diese Anfragen gehen immer zur Prüfung an Ihre Verzeichnis-Genehmigungsgruppe; sie werden nie direkt gespeichert. Der Aufgabentitel lautet *Profiländerungen für* den Namen des Kindes *(eingereicht von* dem Namen des Elternteils*)*, und das Feld **Gewünschte Änderungen** zeigt **Eingereicht von** *Elternteil* **für** *Kind*. Beim Übernehmen der Anfrage wird der Datensatz des Kindes aktualisiert.
+
+B1 nimmt diese Anfragen nur an, wenn:
+
+- die Person, die sie sendet, **Haushaltsvorstand** oder **Ehepartner** ihres Haushalts ist (und nicht als unter 18 bekannt ist),
+- die Person, deren Daten geändert werden, im selben Haushalt mit der Rolle **Kind** ist (und nicht als 18 oder älter bekannt ist) und
+- Ihre Kirche eine Verzeichnis-Genehmigungsgruppe eingerichtet hat.
+
+Eltern können so das Foto, den Namen und die Kontaktdaten eines Kindes ändern, aber keine Familienmitglieder über das Profil eines Kindes hinzufügen. Damit ein Elternteil das Profil eines Kindes bearbeiten kann, stellen Sie sicher, dass die Haushaltsrollen im [Haushaltsbereich](../people/adding-people.md#managing-households) korrekt gesetzt sind.
 
 ## Die Genehmigungsgruppe einrichten {#setting-up-the-approval-group}
 

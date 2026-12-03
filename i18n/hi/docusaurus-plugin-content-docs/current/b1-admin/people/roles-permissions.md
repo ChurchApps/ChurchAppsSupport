@@ -26,7 +26,7 @@ B1 Admin एक भूमिका-आधारित अनुमति प्�
 हर भूमिका B1 Admin के विशिष्ट क्षेत्रों तक पहुँच नियंत्रित करती है, जिनमें शामिल हैं:
 
 - **People** -- सदस्य profiles देखना और संपादित करना। किसी व्यक्ति के रिकॉर्ड पर Notes सेक्शन के लिए **Edit People** चाहिए, और एक अलग **View Confidential Notes** अनुमति Confidential Notes सेक्शन (pastoral care, व्यक्तिगत इतिहास, और इसी तरह के संवेदनशील notes के लिए) तक पहुँच नियंत्रित करती है। **View People Names Only** किसी को पूरी directory तक पहुँच के बिना लोगों को नाम से खोजने देती है (केवल नाम, फ़ोटो, और सदस्यता स्थिति दिखती है)। **View Attendance** या **Edit Attendance** के साथ मिलाकर, यह एक volunteer को **Groups** खोलने और नाम से कक्षा की सूचियाँ देखने देती है; **Edit Attendance** के साथ वे [attendance दर्ज](../attendance/recording-attendance.md) भी कर सकते हैं। देखें [People Names Only](../settings/roles-permissions.md#people-names-only)।
-- **Donations** -- योगदान और वित्तीय रिपोर्ट प्रबंधित करना। **Enter Donations** गिनती टीमों के लिए एक सीमित विकल्प है: यह किसी को उपहार दर्ज करने देता है, लेकिन केवल उन [batches](../donations/batches.md#who-can-change-a-batch) में जो अभी भी खुले हैं।
+- **Donations** -- योगदान और वित्तीय रिपोर्ट प्रबंधित करना। **Enter Donations** गिनती टीमों के लिए एक सीमित विकल्प है: यह किसी को बैच खोलकर उपहार दर्ज करने देता है, लेकिन केवल उन [batches](../donations/batches.md#who-can-change-a-batch) में जो अभी भी खुले हैं, और बंद batches उनसे छिपे रहते हैं।
 - **Attendance** -- attendance डेटा दर्ज करना और देखना
 - **Forms** -- [custom forms](../forms/creating-forms.md) बनाना और प्रबंधित करना
 - **Groups** -- [group सदस्यताएँ](../groups/group-members.md) और calendars प्रबंधित करना
@@ -69,6 +69,6 @@ B1 Admin एक भूमिका-आधारित अनुमति प्�
 - **Group Leaders** -- केवल [Groups](../groups/creating-groups.md) तक पहुँच
 - **Check-In Volunteers** -- **Checkin** attendance अनुमति, जो उस खाते को चाहिए जिससे [check-in kiosk](../attendance/check-in.md) पर साइन इन किया जाता है
 - **Finance Team** -- [Donations](../donations/recording-donations.md) और रिपोर्टिंग तक पहुँच
-- **Counting Team** -- **Enter Donations** और **View Donations**, ताकि volunteers giving सारांश देखे बिना खुले batches में भेंट दर्ज कर सकें
+- **Counting Team** -- केवल **Enter Donations**, ताकि volunteers खुले batches में भेंट दर्ज कर सकें, बिना बंद batches, giving सारांश, या donor इतिहास देखे
 
 donation और people अनुमतियों पर करीब से नज़र डालने के लिए [Roles & Permissions](../settings/roles-permissions.md) देखें।

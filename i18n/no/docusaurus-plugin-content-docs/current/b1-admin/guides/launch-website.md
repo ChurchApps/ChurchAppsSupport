@@ -36,7 +36,7 @@ Følg veiledningen [Førstegangsoppsett av nettsted](../website/initial-setup.md
 3. Klikk **Edit Content**, legg til en **Section**, og legg deretter til banneret, velkomstmeldingen, menighetens navn og slagord, og annen sentral informasjon
 
 :::tip
-Starter du fra bunnen av? En [nettstedsmal](../website/managing-pages.md#starting-from-a-site-template) lager et sett med ferdige sider (hjem, om oss, koble til, gi og flere) med navigasjonslenker allerede koblet opp – erstatt plassholderinnholdet med ditt eget.
+Starter du fra bunnen av? En [nettstedsmal](../website/site-templates.md) lager et sett med ferdige sider (hjem, om oss, koble til, gi og flere) med navigasjonslenker allerede koblet opp – erstatt plassholderinnholdet med ditt eget, eller la AI-sidebyggeren lage et utkast til en side ut fra en kort beskrivelse.
 :::
 
 ## Steg 2: Konfigurer utseendet {#step-2-configure-appearance}

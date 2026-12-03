@@ -41,6 +41,14 @@ Lancez cette liste au début de chaque mois pour avoir le temps de préparer les
 Les données d'anniversaire de mariage proviennent du champ correspondant sur la fiche de chaque personne. Si une personne n'apparaît pas, il suffit d'ajouter la date à sa fiche. Consultez [Ajouter des personnes](../people/adding-people.md).
 :::
 
+## Le rapport des anniversaires par mois {#the-anniversaries-by-month-report}
+
+Pour une liste imprimable simple sans configurer de colonnes, lancez plutôt le rapport intégré **Anniversaires par mois**. Il n'a pas d'entrée de menu ; allez directement à **admin.b1.church/reports/anniversaries** (ajoutez-le à vos favoris). Vous devez avoir l'autorisation de consulter les personnes.
+
+1. Dans le panneau **Filtrer le rapport**, choisissez le **Mois** et, facultativement, un **Groupe** pour limiter la liste aux membres d'un seul groupe.
+2. Cliquez sur **Exécuter le rapport**.
+3. Le tableau liste l'**Anniversaire** et le **Nom** de chaque personne. Utilisez l'icône d'impression pour l'imprimer.
+
 ## Voir aussi {#also-see}
 
 Vous cherchez aussi les anniversaires de naissance en même temps ? Consultez [Listes des anniversaires et des anniversaires de mariage](./birthday-report.md) pour obtenir les deux dans une seule recherche.

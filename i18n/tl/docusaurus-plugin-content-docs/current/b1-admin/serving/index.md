@@ -26,9 +26,28 @@ Kung admin ka, ang mga tab ay nagpapakita ng mga ministry na kinabibilangan mo, 
 
 Kasama sa seksyong Serving ang mga pangunahing bahaging ito:
 
-- **[Plans](./plans.md)** -- Gumawa ng mga service plan para sa mga partikular na petsa at mag-assign ng mga volunteer sa mga team. Tinutulungan ka ng mga plan na ayusin kung sino ang naglilingkod kailan, para alam ng lahat ang kanilang papel nang maaga. Mag-set up ng awtomatikong [volunteer reminders](./plans.md#volunteer-reminders) sa pamamagitan ng push, email, o text para ma-notify ang iyong team bago ang bawat serbisyo, at gamitin ang **[Plans Overview](./plans-overview.md)** para makita ang lahat ng paparating na assignment sa maraming linggo sa iisang grid.
-- **[Songs](./songs.md)** -- Pamahalaan ang iyong library ng worship song na may lyrics, arrangement, at external links. Magagamit ito ng iyong worship team para maghanda sa mga paparating na serbisyo.
-- **[Tasks](./tasks.md)** -- Mag-assign at subaybayan ang mga gawain para sa mga miyembro ng team mula sa **My Work**.
+**Pag-set up**
+
+- **[Ministries, Teams, and Plan Types](./ministries-and-teams.md)** -- Gumawa ng mga ministry na nag-oorganisa sa Serving page, ang mga serving team na pinupunan ang mga posisyon, at ang mga plan type na naglalaman ng mga plan ng bawat paulit-ulit na serbisyo. Sakop nito ang mga lider ng ministry, mga petsa ng block-out ng team, mga setting ng plan type, at kung aling permission ang kailangan ng bawat isa.
+
+**Pagpaplano ng mga serbisyo**
+
+- **[Service Plans](./plans.md)** -- Gumawa ng mga service plan para sa mga partikular na petsa, magdagdag ng mga posisyon, at mag-assign ng mga volunteer mula sa iyong mga team. Mag-set up ng awtomatikong [volunteer reminders](./plans.md#volunteer-reminders) sa pamamagitan ng push, email, o text, magbabala sa mga lider tungkol sa [mga puwang sa iskedyul](./plans.md#leader-gap-alerts), at mag-print ng plan.
+- **[Plan Templates](./plan-templates.md)** -- I-save nang minsan ang order of service at mga posisyon ng isang plan at ilapat ang mga ito sa mga susunod na plan sa isang click.
+- **[Plans Overview](./plans-overview.md)** -- Makita ang bawat posisyon sa maraming linggo sa iisang grid, punan ang mga puwang mula sa grid, mag-auto-schedule, at mag-email o mag-text sa lahat ng naka-iskedyul.
+- **[Plan Validation & Notifications](./plan-validation.md)** -- Mahuli ang mga hindi napunang posisyon, double-booking, block-out conflict, at hindi tugmang kagustuhan, at pagkatapos ay i-publish at ipaalam sa iyong mga volunteer.
+- **[Service Order](./service-order.md)** -- Ayusin ang daloy ng serbisyo gamit ang mga section, awit, custom na item, at nilalaman ng lesson, itakda ang oras nito, at i-link ang mga item sa mga volunteer na sumasaklaw sa mga ito.
+- **[Songs](./songs.md)** -- Pamahalaan ang iyong library ng worship song, nakaayos sa mga kategoryang maaari mong i-filter, na may lyrics, arrangement, key, rehearsal audio, chord chart PDF, PraiseCharts import, at external links. Mag-export ng iyong library o usage report ng awit na may CCLI number para sa iyong CCLI reporting.
+
+**Mga lesson at screen**
+
+- **[Scheduling Lessons](./scheduling-lessons.md)** -- I-link ang Lessons.church at iba pang curriculum provider sa isang ministry, pagkatapos mag-iskedyul ng isang lesson, buong series, o nai-publish na year plan sa isang plan type, at i-trim ang bawat lesson sa mga bahaging gagamitin ng iyong classroom.
+- **[Connecting FreePlay to B1 Admin](./tv-pairing.md)** -- Ilagay ang nakaiskedyul na lesson sa TV ng classroom gamit ang FreePlay app.
+- **[Digital Signage](./digital-signage.md)** -- Ipadala ang kasalukuyang lesson ng isang plan type sa lobby TV gamit ang feed URL o FreePlay schedule.
+
+**Pag-follow up**
+
+- **[Tasks](./tasks.md)** -- Mag-assign at subaybayan ang mga action item para sa mga miyembro ng team mula sa **My Work**, kasama ang mga due date at reminder.
 - **[Workflows](./workflows.md)** -- Ilipat ang mga tao sa serye ng mga hakbang sa isang visual na Kanban board, gaya ng follow-up sa mga bagong bisita o proseso ng membership. Maaaring magsagawa ng awtomatikong aksyon ang mga hakbang (magpadala ng email, maghintay ng ilang araw, magdagdag sa grupo), at sumusulong ang mga card sa pamamagitan ng mga outcome button, conditional routing, o event at schedule trigger -- kasama ang mga built-in na report.
 
 ## Pagsisimula {#getting-started}
@@ -38,5 +57,5 @@ Kasama sa seksyong Serving ang mga pangunahing bahaging ito:
 3. I-click ang **Create Plan Type** (o **Add Plan Type**) o pumili ng umiiral na plan type para magsimulang [gumawa ng mga service plan](./plans.md), o tuklasin ang mga sub-seksyong [Songs](./songs.md) at [Tasks](./tasks.md).
 
 :::info
-Bago ka makagawa ng mga plan, kailangan mong gumawa ng iyong mga Ministry sa Serving area at mga Team sa loob ng bawat Ministry. Piliin ang isang ministry tab at i-click ang **Create Serving Team** (o **New Serving Team**) sa listahan ng **Serving Teams** para magdagdag ng isa.
+Bago ka makagawa ng mga plan, kailangan mong gumawa ng iyong mga Ministry sa Serving area at mga Team sa loob ng bawat Ministry. Piliin ang isang ministry tab at i-click ang **Create Serving Team** (o **New Serving Team**) sa listahan ng **Serving Teams** para magdagdag ng isa. Ipinapaliwanag ng [Ministries, Teams, and Plan Types](./ministries-and-teams.md) ang lahat ng ito, kasama ang permission na kailangan ng bawat hakbang.
 :::

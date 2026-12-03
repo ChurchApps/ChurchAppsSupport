@@ -15,6 +15,7 @@ Binibigyan ka ng dashboard na Groups Health ng malawakang pagtingin kung paano n
 <h4>Bago Ka Magsimula</h4>
 
 - Kailangan mo ng kahit ilang grupong may miyembro para makita ang makabuluhang datos. Tingnan ang [Creating Groups](./creating-groups.md).
+- Kailangan mo ang **View Group Members** para mabuksan ang Group Health. Kailangan din ng **View Attendance Summary** ang column na **Avg Attendance** at ang chart na **Attendance Trend** ng grupo; kung wala ito, dash ang ipinapakita. Tingnan ang [Roles & Permissions](../people/roles-permissions.md).
 - Kinukuha ang datos ng attendance mula sa mga naitalang session. Tingnan ang seksyong [Attendance](../attendance/index.md).
 
 </div>
@@ -32,16 +33,16 @@ Sa B1 Admin, buksan ang [Jump menu](../introduction.md#getting-around-with-the-j
 | **Members** | Kasalukuyang bilang ng aktibong miyembro |
 | **Joined (90d)** | Mga miyembrong sumali sa nakaraang 90 araw |
 | **Left (90d)** | Mga miyembrong umalis sa nakaraang 90 araw |
-| **Churn (90d)** | Netong churn rate bilang porsyento sa loob ng 90 araw |
-| **Avg Attendance** | Average na headcount kada session ng attendance, o "-" kung walang naitalang attendance |
-| **Avg Age** | Average na edad ng mga miyembrong may naka-file na birth date |
+| **Churn (90d)** | Ang mga miyembrong umalis sa nakaraang 90 araw bilang porsyento ng laki ng grupo 90 araw na ang nakalipas (mga kasalukuyang miyembro, minus ang mga sumali, plus ang mga umalis), hanggang isang decimal place. Ang grupong may 20 na nawalan ng 2 ay magpapakita ng 10%. |
+| **Avg Attendance** | Ang average na bilang ng taong naitalang present kada session sa nakaraang 13 linggo, hanggang isang decimal place, o "-" kung walang session ang grupo sa panahong iyon (o wala kang **View Attendance Summary**) |
+| **Avg Age** | Average na edad ng mga miyembrong may naka-file na birth date, buo ang taon, o "-" kung wala pang may birth date |
 | **Female** / **Male** | Ilan sa mga miyembro ang babae at lalaki |
 
-Nakaayos ayon sa pangalan ang table sa simula. I-click ang alinmang column header para i-sort ang table ayon sa column na iyon. I-click muli para baligtarin ang direksyon ng pag-sort. I-click ang **Groups** sa itaas ng pahina para bumalik sa listahan ng Groups.
+Mga regular na grupo lamang ang nakalista; wala ang mga serving team at ministry. Nakaayos ayon sa pangalan ang table sa simula. I-click ang alinmang column header para i-sort ang table ayon sa column na iyon. I-click muli para baligtarin ang direksyon ng pag-sort. I-click ang **Groups** sa itaas ng pahina para bumalik sa listahan ng Groups.
 
 ## Kalusugan ng Isang Grupo {#one-groups-health}
 
-May seksyong **Health** ang sariling page ng bawat grupo na may isang linyang buod (mga miyembro, sumali, at umalis sa nakaraang 90 araw). I-click ang **See health** para buksan ang health view ng grupo: ang mga numerong **Members**, **Joined (90d)**, **Left (90d)**, at **Churn (90d)** nito, chart na **Membership Changes (12 months)**, chart na **Attendance Trend** para sa mga grupong nagsusubaybay ng attendance, at mga chart na **Age** at **Gender** ng mga miyembro nito.
+May seksyong **Health** ang sariling page ng bawat grupo na may isang linyang buod (mga miyembro, sumali, at umalis sa nakaraang 90 araw). I-click ang **See health** para buksan ang health view ng grupo: ang mga numerong **Members**, **Joined (90d)**, **Left (90d)**, at **Churn (90d)** nito, column chart na **Membership Changes (12 months)** ng mga taong **Joined** at **Left** kada buwan, line chart na **Attendance Trend** ng lingguhang attendance para sa mga grupong nagsusubaybay ng attendance, at mga chart na **Age** at **Gender** ng mga miyembro nito. Ang mga chart na walang maipakita ay nagsasabing "No data". Lumilitaw ang seksyon at view para sa mga may **View Group Members**; tingnan ang [The Group Page](./group-page.md#health).
 
 ## Paggamit ng Datos ng Kalusugan {#using-health-data}
 

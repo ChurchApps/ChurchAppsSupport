@@ -27,7 +27,8 @@ Esto es lo que está disponible en la sección de donaciones:
 - **Pagar con tarjeta o cuenta bancaria** -- Las donaciones se procesan de forma segura a través del proveedor de pagos de tu iglesia (la mayoría de las iglesias usa Stripe). Puedes pagar con tarjeta de crédito o débito y, según el proveedor, con cuenta bancaria, dinero móvil, o PayPal y Venmo. También hay instrucciones para pagos bancarios por ACH.
 - **Configurar donaciones recurrentes** -- Los miembros que han iniciado sesión pueden programar donaciones recurrentes automáticas para que nunca pierdas una ofrenda.
 - **Ver el historial de donaciones** -- Consulta una lista completa de tus donaciones anteriores, con la fecha, el método, el fondo y el monto.
-- **Imprimir estados de cuenta de donaciones** -- Genera estados de cuenta imprimibles del año actual o del año anterior para tus registros fiscales.
+- **Imprimir estados de cuenta de donaciones** -- Genera un estado de cuenta imprimible de cualquier año en el que hayas dado, para tus registros fiscales.
+- **Comprometerse con una campaña** -- Cuando tu iglesia realiza una campaña de donaciones y lo permite, haz o actualiza un compromiso desde la tarjeta de la campaña en la página de Donaciones.
 - **Administrar métodos de pago** -- Guarda y administra tus métodos de pago para dar más rápido en el futuro.
 
 Tu iglesia puede limitar qué años de historial de donaciones ven los miembros, u ocultarlo, y puede agregar una nota de donaciones que se muestra en tu página de Donaciones y en tus estados de cuenta. Consulta [Historial de donaciones](./donation-history.md#if-your-church-limits-giving-history).

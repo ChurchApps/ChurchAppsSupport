@@ -14,7 +14,7 @@ Sinusunod ng proseso ng check-in sa B1 Church Checkin ang isang simpleng, hakban
 ## Ang Daloy ng Check-In sa Isang Tingin
 
 1. **[Pumili ng serbisyo](./selecting-service.md)** -- Piliin kung aling serbisyo ang iyong dinadaluhan (hal., Sunday AM, Sunday PM, Midweek).
-2. **[Hanapin ang iyong pamilya](./looking-up-members.md)** -- Maghanap gamit ang numero ng telepono o apelyido upang mahanap ang iyong sarili sa sistema.
+2. **[Hanapin ang iyong pamilya](./looking-up-members.md)** -- Maghanap gamit ang numero ng telepono o apelyido upang mahanap ang iyong sarili sa sistema. Ang mga pamilyang [nag-check in gamit ang telepono](./scanning-codes.md) ay mag-scan ng kanilang QR code dito para mag-print ng mga label.
 3. **[Suriin ang iyong sambahayan](./household-review.md)** -- Makita ang lahat ng miyembro ng pamilya at ang kanilang kasalukuyang mga pagtatalaga ng grupo.
 4. **[Magtalaga ng mga grupo](./group-assignment.md)** -- Piliin kung aling klase o grupo ang dapat daluhan ng bawat miyembro ng pamilya para sa bawat oras ng serbisyo.
 5. **[Magdagdag ng mga bisita](./adding-guests.md)** (opsyonal) -- Magdagdag ng isang bisita sa iyong sambahayan kung kasali sila sa iyo.
@@ -22,6 +22,17 @@ Sinusunod ng proseso ng check-in sa B1 Church Checkin ang isang simpleng, hakban
 7. **[Mag-check out](./checking-out.md)** (mga istasyong may tauhan) -- Sa oras ng pagkuha, i-verify ang security code at ang taong kukuha, na may mga listahan ng pinagkakatiwalaang tagakuha, page-a-parent, at muling pag-print ng label.
 
 Matapos makumpleto ang check-in, ipinapakita ng app ang isang success screen at awtomatikong bumabalik sa screen ng lookup, handa para sa susunod na pamilya.
+
+## Mga Pahina sa Seksyong Ito
+
+- [Pagpili ng Serbisyo](./selecting-service.md)
+- [Paghahanap ng Mga Miyembro](./looking-up-members.md)
+- [Pag-scan ng Phone Check-In Code](./scanning-codes.md)
+- [Pagrepaso sa Iyong Sambahayan](./household-review.md)
+- [Pagtatalaga ng Mga Grupo](./group-assignment.md)
+- [Pagdaragdag ng Mga Bisita](./adding-guests.md)
+- [Pagkumpleto ng Check-In](./completing-checkin.md)
+- [Pag-check Out at Kaligtasan ng Bata](./checking-out.md)
 
 :::tip
 Idinisenyo ang buong daloy upang magamit nang mag-isa ng mga miyembro ng simbahan. Hindi kailangang mag-operate ng kiosk ang mga boluntaryo, bagaman laging magandang ideya ang pagkakaroon ng isang taong malapit upang tumulong sa mga unang beses na bumibisita.
@@ -37,5 +48,5 @@ Tiyaking nakonpigura ang mga sumusunod sa B1 Admin bago gamitin ang kiosk ng che
 - Naidagdag ang **mga tao** sa sistema na may mga asosasyon sa sambahayan. Tingnan ang [pagdaragdag ng mga tao](../../b1-admin/people/adding-people.md).
 
 :::info
-Kung hindi mo pa nase-set up ang kiosk mismo, tingnan ang [Getting Started](../getting-started/index.md) para sa mga tagubilin sa pag-install, pag-log in, at pagkonpigura ng printer.
+Kung hindi mo pa nase-set up ang kiosk mismo, tingnan ang [Getting Started](../getting-started/index.md) para sa mga tagubilin sa pag-install, pag-log in, pagkonpigura ng printer, at [Admin Settings](../getting-started/admin-settings.md) tulad ng manned station mode at kiosk PIN.
 :::

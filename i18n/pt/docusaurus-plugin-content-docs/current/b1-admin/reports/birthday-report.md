@@ -41,6 +41,16 @@ Os mesmos passos — na seção **Demografia**, marque **Mês de casamento** no 
 As duas listas vêm dos campos de data de nascimento e de casamento do perfil de cada pessoa — se alguém não aparece, basta adicionar a data ao perfil dela.
 :::
 
+## O relatório de aniversários por mês {#the-birthdays-by-month-report}
+
+O B1 também tem um relatório pronto, **Aniversários por mês**. Ele não está nos menus, então acesse diretamente **admin.b1.church/reports/birthdays** (salve nos favoritos) -- você precisa de permissão para visualizar Pessoas.
+
+1. No painel **Filtrar relatório**, escolha o **Mês**. Opcionalmente, escolha um **Grupo** para listar apenas os membros de uma turma ou grupo, como uma turma infantil.
+2. Clique em **Executar relatório**.
+3. A tabela de resultados lista o **Aniversário** e o **Nome** de cada pessoa. Use o ícone de impressão para imprimi-la.
+
+O relatório mostra as mesmas pessoas do filtro **Mês de nascimento** acima, mas como uma tabela simples e imprimível, sem colunas para configurar, o que o torna a escolha mais rápida para uma lista de boletim. A busca de Pessoas é a melhor escolha quando você também quer ver idades, enviar e-mails às pessoas ou salvar a pesquisa como uma [lista](../people/lists.md). O relatório correspondente de casamentos, **Casamentos por mês**, fica em **/reports/anniversaries**; veja [Lista de casamentos](./anniversary-report.md#the-anniversaries-by-month-report).
+
 :::info
-Versões anteriores do B1 Admin tinham um link para um relatório separado de Aniversários no menu. Esse link foi removido — os filtros de busca de Pessoas descritos acima são a forma atual, e também cobrem os casamentos.
+Versões anteriores do B1 Admin tinham um link para o relatório de Aniversários no menu. Esse link foi removido, então acesse o relatório pelo endereço dele ou use os filtros de busca de Pessoas descritos acima, que também cobrem casamentos.
 :::

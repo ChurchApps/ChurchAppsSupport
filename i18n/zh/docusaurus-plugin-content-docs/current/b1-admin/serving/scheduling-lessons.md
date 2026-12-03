@@ -28,7 +28,7 @@ B1 Admin 与 [Lessons.church](https://lessons.church) 直接集成，因此你�
 想从头到尾了解完整的设置过程吗？我们的 **<a href="/guides/freeplay-b1admin" target="_blank">分步指南</a>** 涵盖了链接提供商、安排课程，以及将 FreePlay 连接到教室电视的全过程，配有简短视频和书面步骤，你可以边做边勾选完成。
 :::
 
-## 第 1 步 — 链接你的 Lessons.church 账户 {#step-1--link-your-lessonschurch-account}
+## 第 1 步 — 链接你的 Lessons.church 账户 {#link-your-lessonschurch-account}
 
 每个事工只需进行一次此设置。在浏览和安排内容之前，你需要先连接你的 Lessons.church 账户。
 
@@ -45,7 +45,31 @@ B1 Admin 与 [Lessons.church](https://lessons.church) 直接集成，因此你�
 内容提供商部分是按事工划分的。如果你管理多个事工（例如儿童和青少年），则需要为每个事工分别链接 Lessons.church。
 :::
 
-Lessons.church 并非唯一选择。同一 **Link New Provider** 列表还提供其他课程和文件来源，包括 SignPresenter、The Bible Project、Jesus Film Project、GO! Curriculum、Dropbox、Google Drive 和 OneDrive。链接它们的方式相同，选择课程时它们会作为可切换的提供商出现。
+Lessons.church 并非唯一选择。同一 **Link New Provider** 列表还提供其他课程和文件来源，包括 SignPresenter、The Bible Project、Jesus Film Project、GO! Curriculum、Dropbox、Google Drive 和 OneDrive。链接它们的方式相同，选择课程时它们会作为可切换的提供商出现。需要登录的提供商有两种登录流程：一种是在提供商网站上输入设备代码（如上文的 Lessons.church），另一种是弹出的登录窗口（如果对话框提示 *"Failed to open popup. Please allow popups for this site."*，请允许 B1 Admin 的弹出窗口）。无需账户的提供商在你选择后会立即链接。
+
+### 管理已链接的提供商
+
+每个已链接的提供商都会列在 **Content Providers**（内容提供商）卡片中，显示其标志、文字 **Linked**（已链接），以及对于会过期的账户，显示 **Expires:**（到期）日期。当登录已失效时，该行会改为显示 **Token expired - please re-link**（令牌已过期，请重新链接），在你修复之前，该提供商的课程将无法加载。
+
+- 点击 **Refresh**（刷新）图标，可在不取消链接的情况下重新登录提供商。当你看到 **Token expired** 或该提供商的内容不再出现时，请使用此功能。
+- 点击 **Unlink**（取消链接）可将该提供商从此事工中断开。已包含其课程的计划会保留其崇拜程序顺序，但在重新链接之前，无法浏览新的课程。
+- **Link New Provider**（链接新提供商）仅列出尚未链接的提供商。
+
+### 添加自定义提供商 {#adding-a-custom-provider}
+
+如果你的教会以提供商配置文件（托管在 `https://` 地址的 `.json` 文件）的形式发布了自己的媒体库，你可以将它添加到每个事工的 **Link New Provider**（链接新提供商）列表中。你需要 **Edit Church Settings**（编辑教会设置）权限。
+
+1. 打开设置中的内容提供商部分。可以点击 **Link New Provider** 窗口底部的 **Custom Providers**（自定义提供商），也可以从[跳转菜单](../introduction.md#getting-around-with-the-jump-menu)中选择 **Settings > Settings**，然后在左侧列表中点击 **Content Providers**（内容提供商）。
+2. 点击 **Add Provider**（添加提供商）。
+3. 在 **Config URL**（配置网址）中输入文件的地址，然后点击 **Add Provider**。B1 Admin 会先加载并检查该文件。若地址不以 `https://` 开头，或文件不是有效的提供商配置，则会被拒绝，并显示原因。
+
+该提供商随后会出现在每个事工的 **Link New Provider** 列表中，链接后也会出现在其 **Content Providers** 卡片中，并带有 **Custom**（自定义）标签。链接方式与其他提供商相同。
+
+回到设置中的 Content Providers 部分，每个自定义提供商都会列出其名称和地址。**Could not reach URL**（无法访问网址）标签表示 B1 Admin 上次尝试时无法加载该文件。修改文件后，点击 **Refresh config**（刷新配置）让 B1 Admin 获取新版本；或点击 **Delete**（删除）将该提供商从你的教会中移除。
+
+:::info
+提供商文件的格式说明见[自定义提供商指南](https://github.com/ChurchApps/Packages/blob/main/content-providers/CUSTOM_PROVIDERS.md)（添加表单中的 **Learn how to create one** 链接）。同一文件也可以添加到 FreePlay TV；参见 FreePlay 文档中的[添加自定义提供商](../../freeplay/content-providers/connecting-providers.md#adding-a-custom-provider)。在此添加的自定义提供商也会出现在 FreePlay Admin 的 **Providers** 页面，反之亦然（参见[自定义提供商](../../freeplay/scheduled-mode/building-playlists.md#custom-providers)）。
+:::
 
 ## 第 2 步 — 安排课程 {#step-2--schedule-a-lesson}
 
@@ -169,3 +193,5 @@ Lessons.church 并非唯一选择。同一 **Link New Provider** 列表还提供
 - [自定义课程](/docs/lessons-church/customization/customizing-lessons)
 - [FreePlay -- 在教室电视上播放课程](/docs/freeplay/content-providers/playing-content)
 - [Lessons.church 安排指南](/docs/lessons-church/classrooms/scheduling-lessons)
+- [在 B1 应用程序中授课](/docs/lessons-church/presenting/b1-teacher-view)
+- [教室页面、订阅源与 B1 小组](/docs/lessons-church/classrooms/sharing-and-feeds)

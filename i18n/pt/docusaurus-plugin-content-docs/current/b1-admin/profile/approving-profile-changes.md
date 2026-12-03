@@ -15,7 +15,7 @@ Quando a sua igreja exige aprovação do administrador para atualizações de pe
 <h4>Antes de começar</h4>
 
 - Você precisa ser membro do grupo designado como **Grupo de aprovação do diretório** em **Mobile &rarr; Portal do membro**
-- Se nenhum grupo de aprovação tiver sido configurado, as alterações de perfil são aplicadas imediatamente, sem revisão
+- Se nenhum grupo de aprovação tiver sido configurado, as alterações de perfil são aplicadas imediatamente, sem revisão, e os pais não podem enviar alterações dos filhos pelo aplicativo
 
 </div>
 
@@ -35,14 +35,32 @@ Quando um membro envia uma alteração de perfil, ela aparece como uma tarefa at
 
 ## Revisando e aprovando uma solicitação {#reviewing-and-approving-a-request}
 
-1. Clique na tarefa **Atualização de perfil** para abri-la.
-2. Em **Alterações solicitadas**, você verá cada campo que o membro deseja atualizar, junto com o novo valor enviado.
+1. Clique na tarefa de alteração de perfil para abri-la. O título é *Alterações de perfil de* seguido do nome da pessoa.
+2. Em **Alterações solicitadas**, você verá cada campo que o membro deseja atualizar, junto com o novo valor enviado. Se alguém que não é a pessoa alterada enviou a solicitação, uma linha acima da lista diz **Enviado por** *solicitante* **para** *pessoa* (por exemplo, "Enviado por Jane Smith para Emma Smith").
 3. Revise as alterações.
 4. Clique em **Aplicar** para aprovar e salvar as alterações no perfil dele.
 
-Uma solicitação para incluir um familiar mostra o título, o nome, a função no domicílio e o celular da nova pessoa em uma única linha (por exemplo, *Sr. João Silva · Filho · 555-0100*). Ao aplicá-la, a pessoa é criada no domicílio do membro com esses dados.
+Uma solicitação para incluir um familiar mostra o título, o nome, a função no domicílio e o celular da nova pessoa em uma única linha (por exemplo, *Sr. João Silva · Filho · 555-0100*), junto com o e-mail e a foto fornecidos pelo membro, se houver. Ao aplicá-la, a pessoa é criada no domicílio do membro com esses dados, incluindo o e-mail e a foto.
+
+Uma solicitação pode incluir o nome, a foto, a data de nascimento, a data de aniversário de casamento, o e-mail, o endereço e o telefone residencial, celular ou comercial da pessoa. Alguns tipos de alteração aparecem de forma diferente na lista:
+
+- **Nova foto** mostra a imagem enviada. Ao aplicá-la, a foto da pessoa é substituída.
+- **Remover foto** aparece quando o membro tocou em **Remover foto** no aplicativo. Ao aplicá-la, a foto é retirada, e o registro dela mostra a imagem padrão.
+- **Aniversário de casamento** mostra a nova data. Ao aplicá-la, a data é salva no registro da pessoa.
 
 A tarefa é fechada automaticamente assim que as alterações forem aplicadas.
+
+## Solicitações de pais para filhos {#requests-for-a-child}
+
+Um pai ou uma mãe pode pedir alterações no perfil do filho pelo B1 App (veja [Editando o perfil de um filho](../../b1-church/getting-started/editing-your-profile.md#editing-a-childs-profile)). Essas solicitações sempre vão para o seu Grupo de aprovação do diretório para revisão; nunca são salvas diretamente. O título da tarefa é *Alterações de perfil de* o nome da criança *(enviado por* o nome do pai ou da mãe*)*, e o painel **Alterações solicitadas** mostra **Enviado por** *pai ou mãe* **para** *filho*. Ao aplicar a solicitação, o registro da criança é atualizado.
+
+O B1 só aceita essas solicitações quando:
+
+- quem as envia é o **Responsável** ou o **Cônjuge** do domicílio (e não é conhecido como menor de 18 anos),
+- a pessoa alterada está no mesmo domicílio com a função **Filho** (e não é conhecida como tendo 18 anos ou mais), e
+- sua igreja tem um Grupo de aprovação do diretório configurado.
+
+Pais podem alterar desta forma a foto, o nome e os dados de contato do filho, mas não podem incluir familiares pelo perfil de um filho. Para permitir que um pai ou mãe edite o perfil de um filho, verifique se as funções no domicílio estão corretas no [painel do domicílio](../people/adding-people.md#managing-households).
 
 ## Configurando o grupo de aprovação {#setting-up-the-approval-group}
 

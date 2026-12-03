@@ -27,7 +27,8 @@ Dette er tilgjengelig i givedelen:
 - **Betal med kort eller bankkonto** -- Gaver behandles trygt av menighetens betalingsleverandør (de fleste menigheter bruker Stripe). Du kan betale med kreditt- eller debetkort, og avhengig av leverandøren også med bankkonto, mobilbetaling eller PayPal og Venmo. Instruksjoner for ACH-banketalinger er også tilgjengelige.
 - **Sett opp faste gaver** -- Innloggede medlemmer kan planlegge automatiske faste gaver, slik at du aldri går glipp av en gave.
 - **Se givehistorikk** -- Se en fullstendig liste over tidligere gaver, med dato, metode, fond og beløp.
-- **Skriv ut givekvitteringer** -- Lag utskrivbare givekvitteringer for inneværende år eller forrige år til skattemeldingen din.
+- **Skriv ut givekvitteringer** -- Lag en utskrivbar givekvittering for hvert år du har gitt i, til skattemeldingen din.
+- **Gi et løfte til en kampanje** -- Når menigheten din har en givekampanje og tillater det, kan du gi eller oppdatere et løfte fra kampanjekortet på givesiden.
 - **Administrer betalingsmetoder** -- Lagre og administrer betalingsmetodene dine for raskere giving i fremtiden.
 
 Menigheten din kan begrense hvilke år med givehistorikk medlemmene ser, eller skjule den, og kan legge til et givenotat som vises på givesiden din og på kvitteringene. Se [Givehistorikk](./donation-history.md#if-your-church-limits-giving-history).

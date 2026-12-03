@@ -3,7 +3,7 @@ title: "Gabay: Buuin ang Iyong Sermon Library at Live Stream"
 description: "I-import ang iyong mga sermon mula sa YouTube o Vimeo, ayusin ang mga ito sa mga playlist, at mag-set up ng paulit-ulit na live stream na may chat sa B1 Admin para sa website ng iyong simbahan."
 ---
 
-# Buuin ang Iyong Sermon Library at Live Stream
+# Buuin ang Iyong Sermon Library at Live Stream {#build-your-sermon-library-live-stream}
 
 <div class="article-intro">
 
@@ -58,6 +58,8 @@ Sundin ang gabay na [Managing Sermons](../sermons/managing-sermons.md) para:
 2. Pumili ng **Playlist** at ang **Video Provider** (YouTube, Vimeo, Facebook, o Custom Embed Url), pagkatapos ay i-paste ang video link o ID
 3. Para sa YouTube at Vimeo, i-click ang **Fetch** para mapunan ang pamagat, paglalarawan, thumbnail, tagal, at petsa ng paglathala mula sa video, pagkatapos ay i-click ang **Save**
 
+Kung may na-import na video na hindi mo gusto, lagyan ng check ang mga ito sa sermon list at i-click ang **Delete Selected** para burahin ang mga ito nang sabay-sabay. Tingnan ang [Deleting Several Sermons at Once](../sermons/managing-sermons.md#deleting-several-sermons-at-once).
+
 ## Hakbang 4: Mag-set up ng Live Streaming {#step-4-set-up-live-streaming}
 
 Ikonekta ang iyong YouTube channel para awtomatikong makuha ng iyong B1 site ang iyong live stream.
@@ -81,6 +83,10 @@ Sundin ang gabay na [Page Editor](../website/page-editor.md) para:
 1. Magdagdag ng **Sermons** element sa isang pahina ng iyong B1 website para makapagbrowse ang mga bisita sa iyong library
 2. Magdagdag ng **Stream** element para sa karanasan ng live na panonood
 
+:::tip
+Magdagdag ng "Latest Sermon" na link sa navigation ng iyong site na tumuturo sa `/sermons/latest`. Palagi itong magbubukas sa pinakabagong sermon mo, kaya hindi mo na ito kailangang i-update. Tingnan ang [Linking to the Latest Sermon](../sermons/managing-sermons.md#linking-to-the-latest-sermon).
+:::
+
 ## Hakbang 6: Access sa Mobile {#step-6-mobile-access}
 
 Maaaring ma-access ng mga miyembro ang mga sermon at live na serbisyo mula sa anumang device.
@@ -102,5 +108,7 @@ Online na ang iyong sermon library at naka-configure na ang iyong live stream. M
 - [Bulk Import](../sermons/bulk-import.md) — mag-import mula sa YouTube o Vimeo
 - [Managing Sermons](../sermons/managing-sermons.md) — magdagdag at mag-edit ng indibidwal na sermon
 - [Live Streaming](../sermons/live-streaming.md) — i-configure ang mga live na serbisyo
+- [Stream Settings](../sermons/stream-settings.md) — chat, mga content tab, at ang stream page
+- [Podcast Feed](../sermons/podcast-feed.md) — ang awtomatikong RSS feed para sa mga podcast app
 - [Sermons (Members)](../../b1-church/content/sermons.md) — karanasan sa panonood ng sermon para sa mga miyembro
 - [Live Streaming (Members)](../../b1-church/content/live-streaming.md) — karanasan sa live stream para sa mga miyembro

@@ -7,7 +7,7 @@ description: "Configure webhooks en tiempo real desde B1 Admin: registre endpoin
 
 <div class="article-intro">
 
-Los webhooks permiten que una iglesia envíe notificaciones en tiempo real a herramientas de terceros — plataformas de automatización (Zapier, Make, n8n), CRMs, sistemas de contabilidad, o cualquier cosa que acepte un POST HTTP. Cuando una persona, grupo o hogar cambia en B1, B1 envía un payload JSON firmado a cada URL suscrita a ese evento.
+Los webhooks permiten que una iglesia envíe notificaciones en tiempo real a herramientas de terceros — plataformas de automatización (Zapier, n8n), CRMs, sistemas de contabilidad, o cualquier cosa que acepte un POST HTTP. Cuando una persona, grupo o hogar cambia en B1, B1 envía un payload JSON firmado a cada URL suscrita a ese evento.
 
 </div>
 
@@ -26,6 +26,8 @@ Los webhooks son **solo salida**: B1 llama a tu endpoint, no llamas a B1. Cada w
 
 La entrega usa una **bandeja de salida duradera**: cuando ocurre un evento suscrito, B1 registra una fila de entrega y un trabajador de fondo la POSTs dentro de aproximadamente un minuto. Los envíos fallidos se reintentarán con retroceso exponencial. Nada se pierde si un envío es lento o tu endpoint está brevemente caído.
 
+La acción **Llamar webhook** de un paso de flujo de trabajo es un mecanismo aparte y más sencillo: un solo POST sin firmar, sin reintentos y sin registro de entregas. Consulte [Llamar a un webhook](../../b1-admin/serving/workflows.md#calling-a-webhook).
+
 ## Registrando un Webhook
 
 ### En B1Admin
@@ -34,7 +36,7 @@ Ve a **Configuración → Desarrollador → Webhooks → Nuevo Webhook**. Ingres
 
 ### Vía la API
 
-Todos los endpoints están bajo la ruta base del módulo de Membresía `/membership/webhooks` y requieren un JWT de un administrador de iglesia con el permiso `Settings / Edit`, **o una [clave API](./api-keys.md) acuñada con el alcance `settings:write`**. Las mismas rutas aceptan ambas. Esto es lo que permite que Zapier y Make registren webhooks en nombre de la iglesia cuando un Zap o escenario se activa.
+Todos los endpoints están bajo la ruta base del módulo de Membresía `/membership/webhooks` y requieren un JWT de un administrador de iglesia con el permiso `Settings / Edit`, **o una [clave API](./api-keys.md) acuñada con el alcance `settings:write`**. Las mismas rutas aceptan ambas. Esto es lo que permite que Zapier registre webhooks en nombre de la iglesia cuando un Zap se activa.
 
 ```http
 POST /membership/webhooks
@@ -64,7 +66,7 @@ La respuesta de creación — y **solo** la respuesta de creación — incluye e
 | Método y Ruta | Propósito |
 |---|---|
 | `GET /membership/webhooks` | Lista los webhooks de la iglesia (clave omitida) |
-| `GET /membership/webhooks/events` | El catálogo de nombres de eventos válidos |
+| `GET /membership/webhooks/events` | El catálogo de nombres de eventos válidos, como `{ groups, all }` |
 | `GET /membership/webhooks/:id` | Carga un webhook |
 | `POST /membership/webhooks` | Crear (sin `id`) o actualizar (con `id`) |
 | `POST /membership/webhooks/:id/regenerate-secret` | Rota la clave de firma; devuelve el nuevo valor una vez |
@@ -81,7 +83,7 @@ Los nombres de eventos siguen el patrón `{entity}.{action}`. Obtén la lista en
 |---|---|
 | `person.created` | Se añade una persona |
 | `person.updated` | Se cambia un registro de persona |
-| `person.destroyed` | Se elimina una persona |
+| `person.destroyed` | Se elimina una persona (el payload también incluye el `email` de la persona cuando tenía uno registrado) |
 | `household.created` | Se añade un hogar |
 | `household.updated` | Se cambia un hogar |
 | `household.destroyed` | Se elimina un hogar |
@@ -90,14 +92,20 @@ Los nombres de eventos siguen el patrón `{entity}.{action}`. Obtén la lista en
 | `group.destroyed` | Se elimina un grupo |
 | `group.member.added` | Se añade una persona a un grupo |
 | `group.member.removed` | Se quita una persona de un grupo |
-| `donation.created` | Se registra un regalo — entrada manual, en línea, o la transición pendiente → completo |
-| `donation.updated` | Se edita un registro de donación |
+| `group.member.requested` | Un miembro pide unirse a un grupo que requiere aprobación (el payload incluye `groupName` y `personName`) |
+| `donation.created` | Se registra un regalo, por entrada manual o en línea. Un regalo que empieza como pendiente se activa una vez, cuando se registra por primera vez con `status` `pending` |
+| `donation.updated` | Se edita y guarda un registro de donación. Un cambio de estado por sí solo (pendiente a completo, fallido, reembolsado) no activa ningún evento |
 | `attendance.recorded` | Se registra una visita (entrada manual o check-in) |
+| `attendance.checkout` | Una persona registrada se da de salida en un kiosco (el payload incluye `checkoutTime` y `checkedOutBy`) |
 | `session.created` | Se crea una nueva sesión de asistencia (manualmente o auto en el primer check-in) |
 | `form.submission.created` | Se envía un formulario |
 | `event.created` | Se añade un evento de calendario |
 | `event.updated` | Se edita un evento de calendario |
 | `event.destroyed` | Se elimina un evento de calendario |
+| `registration.created` | Alguien se registra para un evento (el payload incluye los `members` del registro) |
+| `registration.cancelled` | Un registro es cancelado por el miembro o por el personal; se activa una vez por registro, no de nuevo cuando un registro cancelado se restaura |
+| `list.member.added` | Una persona se une a una lista guardada de personas (el payload incluye `listName` y `personName`) |
+| `list.member.removed` | Una persona sale de una lista guardada de personas |
 
 ## Formato de Carga de Datos
 
@@ -128,9 +136,9 @@ El cuerpo envuelve el recurso cambiado en una pequeña envoltura:
 }
 ```
 
-Para eventos `*.destroyed`, `data` contiene solo el `id` y `churchId` del registro eliminado.
+Para eventos `*.destroyed`, `data` contiene solo el `id` y `churchId` del registro eliminado. `person.destroyed` también incluye el `email` de la persona eliminada cuando tenía uno.
 
-Los eventos cuyos payloads referencian otros registros por id también llevan nombres legibles por humanos, resueltos en tiempo de entrega: `personName` y `groupName` en los eventos de membresía de grupo, `personName` en asistencia, donación y eventos de membresía de lista, `groupName` en `session.created`, y `formName` (más `personName` cuando el envío está vinculado a una persona) en `form.submission.created`.
+Los eventos cuyos payloads referencian otros registros por id también llevan nombres legibles por humanos, buscados cuando se activa el evento: `personName` y `groupName` en los eventos de membresía de grupo, `personName` en asistencia, donación y eventos de membresía de lista, `groupName` en `session.created`, y `formName` (más `personName` cuando el envío está vinculado a una persona) en `form.submission.created`. Donde se agrega `personName`, también se agrega `personEmail` cuando la persona tiene una dirección de correo registrada. `form.submission.created` también incluye `submitterName`, el nombre (o, en su defecto, el correo) escrito en el formulario.
 
 ## Tipos de Conector
 
@@ -138,9 +146,9 @@ El formato de entrega por defecto es la envoltura JSON anterior — `connectorTy
 
 | `connectorType` | Cuerpo enviado | Úsalo cuando |
 |---|---|---|
-| `"standard"` (por defecto) | Envoltura `{event, churchId, occurredAt, data}`, firmada | Estás escribiendo tu propia integración, o apuntando a Zapier / Make / un servidor personalizado |
-| `"slack"` | `{ "text": "💝 Nueva donación: $50.00" }` | Estás publicando directamente a una URL de Webhook Entrante de Slack |
-| `"discord"` | `{ "content": "💝 Nueva donación: $50.00" }` | Estás publicando directamente a un webhook de canal de Discord |
+| `"standard"` (por defecto) | Envoltura `{event, churchId, occurredAt, data}`, firmada | Estás escribiendo tu propia integración, o apuntando a Zapier / un servidor personalizado |
+| `"slack"` | `{ "text": "💝 Nueva donación: $50.00 de Jordan Rivera" }` | Estás publicando directamente a una URL de Webhook Entrante de Slack |
+| `"discord"` | `{ "content": "💝 Nueva donación: $50.00 de Jordan Rivera" }` | Estás publicando directamente a un webhook de canal de Discord |
 | `"mailchimp"` | n/a — el conector llama a la API de Mailchimp en sí | Quieres [sincronización de audiencia](/docs/b1-admin/integrations/services/mailchimp) sin URL para hospedar |
 
 El tipo de conector se establece en el desplegable **Tipo de Conector** en el editor de webhook, o vía `connectorType` en el cuerpo `POST /membership/webhooks`. El encabezado `X-B1-Signature` firmado aún se envía para entregas de Slack/Discord (lo ignoran sin problemas), así que cambiar un webhook nuevamente a `standard` posteriormente no requiere re-firmar.
@@ -149,9 +157,9 @@ Slack y Discord son solo cambios de cuerpo — el motor aún POSTs a la URL sumi
 
 ## Entregas de Prueba
 
-Cada editor de webhook tiene un botón **Enviar Evento de Prueba** — la llamada de API correspondiente es `POST /membership/webhooks/:id/test`. La ruta de prueba construye un payload sintético para el primer evento suscrito, lo despacha sincronously a través de la ruta de entrega firmada real (y a través de `formatForConnector` para Slack/Discord), y devuelve la fila de entrega resultante incluyendo `responseStatus` y `responseBody`. Úsalo para confirmar conectividad y manejo de firma antes de encender la integración para real. Para webhooks `mailchimp` la prueba en su lugar verifica las credenciales almacenadas contra la API de Mailchimp (un evento sintético escribiría un suscriptor falso en la audiencia real de la iglesia) y devuelve un resultado en forma de entrega sin crear una fila.
+Cada editor de webhook tiene un botón **Enviar Evento de Prueba** — la llamada de API correspondiente es `POST /membership/webhooks/:id/test`. La ruta de prueba construye un payload sintético para el primer evento suscrito (o para el evento suscrito que nombra un campo opcional `event` del cuerpo de la solicitud), lo despacha sincronously a través de la ruta de entrega firmada real (y a través de `formatForConnector` para Slack/Discord), y devuelve la fila de entrega resultante incluyendo `responseStatus` y `responseBody`. Úsalo para confirmar conectividad y manejo de firma antes de encender la integración para real. Para webhooks `mailchimp` la prueba en su lugar verifica las credenciales almacenadas contra la API de Mailchimp (un evento sintético escribiría un suscriptor falso en la audiencia real de la iglesia) y devuelve un resultado en forma de entrega sin crear una fila.
 
-## Verificando Firmas
+## Verificando Firmas {#verifying-signatures}
 
 Siempre verifica `X-B1-Signature` antes de confiar en un payload. La firma es `sha256=` seguida por el HMAC-SHA256 hexadecimal del **cuerpo bruto de la solicitud** clavado con tu clave de firma. Compútalo sobre los bytes que recibiste — no re-serialices el JSON analizado.
 
@@ -216,7 +224,7 @@ El SDK también expone `WebhookVerifier.verify(secret, rawBody, signatureHeader)
 
 Tu endpoint debe responder con un estado `2xx` tan rápido como sea posible — idealmente después de solo poner el trabajo en cola, no después de procesarlo. Cualquier respuesta non-`2xx`, una falla de conexión, o una respuesta más lenta que **10 segundos** cuenta como una entrega fallida.
 
-Los envíos fallidos se reintentarán con retroceso exponencial — **16 intentos en aproximadamente 5 días**. El intervalo crece de 1 minuto, a través de horas, hasta espacios de 3 días para los intentos finales. Después del intento fallido número 16 la entrega se marca `exhausted` y se abandona.
+Los envíos fallidos se reintentarán con retroceso exponencial — **16 intentos en aproximadamente 11 días**. El intervalo crece de 1 minuto, a través de horas, hasta diario, luego un espacio de 2 días y finalmente uno de 3 días antes del último intento (la programación en `WebhookRetryPolicy.ts` suma unos 11 días). Después del intento fallido número 16 la entrega se marca `exhausted` y se abandona.
 
 La entrega es **al menos una vez**: una entrega puede llegar más de una vez (por ejemplo, si tu endpoint tiene éxito pero la respuesta se pierde). Usa el encabezado `X-B1-Delivery-Id` para deduplicar — procesa cada id solo una vez y trata repeats como no-ops.
 

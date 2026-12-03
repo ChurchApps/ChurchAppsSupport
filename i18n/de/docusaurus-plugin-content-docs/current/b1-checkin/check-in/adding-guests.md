@@ -21,16 +21,17 @@ Wenn jemand Ihre Familie besucht und sich zusammen mit Ihrem Haushalt einchecken
 
 ## So fügen Sie einen Gast hinzu
 
-1. Tippen Sie auf dem **Haushaltsprüfungsbildschirm** auf die Schaltfläche **Gast hinzufügen**, die sich unterhalb der Liste der Haushaltsmitglieder befindet.
-2. Das Formular zum Hinzufügen eines Gastes wird angezeigt und enthält zwei Felder:
+1. Tippen Sie auf dem **Haushaltsprüfungsbildschirm** unterhalb der Liste der Haushaltsmitglieder auf **Gast hinzufügen**.
+2. Das Formular **Gast hinzufügen** erscheint mit diesen Feldern:
    - **Vorname** -- Geben Sie den Vornamen des Gastes ein.
    - **Nachname** -- Geben Sie den Nachnamen des Gastes ein.
-3. Tippen Sie zum Speichern auf die Schaltfläche **Gast hinzufügen**.
+   - **E-Mail** (optional) -- Geben Sie die E-Mail-Adresse des Gastes ein, damit die Gemeinde nachfassen kann. Lassen Sie das Feld leer, um es auszulassen.
+3. Tippen Sie zum Speichern auf **Gast hinzufügen**.
 
-Der Gast wird Ihrem Haushalt hinzugefügt, und Sie gelangen zurück zum Haushaltsprüfungsbildschirm. Der neue Gast erscheint in Ihrer Mitgliederliste neben den anderen Familienmitgliedern.
+Der Gast wird Ihrem Haushalt hinzugefügt, und Sie gelangen zurück zum Haushaltsprüfungsbildschirm. Der neue Gast erscheint in Ihrer Mitgliederliste neben den anderen Familienmitgliedern. Sein Check-in-Typ ist bereits auf **Gast** gesetzt, sodass er auf die Gastkapazität des Raums angerechnet wird und auf Etiketten, die den Check-in-Typ anzeigen, als Gast gedruckt wird. Schlägt das Speichern fehl, zeigt das Formular **Gast konnte nicht hinzugefügt werden. Bitte versuchen Sie es erneut.**
 
 :::info
-Wenn der Name des Gastes mit einer Person übereinstimmt, die bereits im System erfasst ist, aber kein Mitglied ist, verknüpft die App stattdessen diesen vorhandenen Datensatz, anstatt einen Duplikat zu erstellen. So bleibt die Gemeindedatenbank sauber.
+Wenn der Name des Gastes mit einer Person übereinstimmt, die bereits im System erfasst ist, aber kein Mitglied ist, verknüpft die App stattdessen diesen vorhandenen Datensatz, anstatt einen Duplikat zu erstellen. So bleibt die Gemeindedatenbank sauber. Die E-Mail-Adresse wird nur bei einem neuen Datensatz gespeichert; ein vorhandener Datensatz wird nicht verändert.
 :::
 
 ## Nach dem Hinzufügen eines Gastes

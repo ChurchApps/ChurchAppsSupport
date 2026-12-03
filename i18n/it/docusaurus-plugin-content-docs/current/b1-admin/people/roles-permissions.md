@@ -26,7 +26,7 @@ Un ruolo è un insieme di permessi che assegni a uno o più utenti. Ad esempio, 
 Ogni ruolo controlla l'accesso ad aree specifiche di B1 Admin, tra cui:
 
 - **Persone** -- visualizzare e modificare i profili dei membri. La sezione Note di una scheda persona richiede **Modifica persone**, mentre un permesso separato **Visualizza note riservate** controlla l'accesso alla sezione Note riservate (per la cura pastorale, la storia personale e note simili di natura sensibile). **Visualizza solo i nomi delle persone** permette di cercare le persone per nome (vedendo solo nome, foto e stato di membership) senza accedere all'anagrafe completa. Combinato con **Visualizza presenze** o **Modifica presenze**, consente a un volontario di aprire **Gruppi** e vedere gli elenchi delle classi per nome; con **Modifica presenze** può anche [registrare le presenze](../attendance/recording-attendance.md). Vedi [Solo nomi delle persone](../settings/roles-permissions.md#people-names-only).
-- **Donazioni** -- gestire le offerte e i report finanziari. **Inserisci donazioni** è un'opzione più limitata per i team di conteggio: permette di inserire i doni, ma solo nei [lotti](../donations/batches.md#who-can-change-a-batch) ancora aperti.
+- **Donazioni** -- gestire le offerte e i report finanziari. **Inserisci donazioni** è un'opzione più limitata per i team di conteggio: permette di aprire e inserire i doni, ma solo nei [lotti](../donations/batches.md#who-can-change-a-batch) ancora aperti: quelli chiusi gli restano nascosti.
 - **Presenze** -- registrare e visualizzare i dati di presenza
 - **Moduli** -- creare e gestire i [moduli personalizzati](../forms/creating-forms.md)
 - **Gruppi** -- gestire le [appartenenze ai gruppi](../groups/group-members.md) e i calendari
@@ -69,6 +69,6 @@ Segui il principio del privilegio minimo: assegna a ciascun ruolo solo i permess
 - **Leader di gruppo** -- accesso solo a [Gruppi](../groups/creating-groups.md)
 - **Volontari del check-in** -- il permesso di presenza **Checkin**, di cui ha bisogno l'account con cui si accede a un [chiosco di check-in](../attendance/check-in.md)
 - **Team finanze** -- accesso a [Donazioni](../donations/recording-donations.md) e ai report
-- **Team di conteggio** -- **Inserisci donazioni** e **Visualizza donazioni**, così i volontari possono inserire le offerte nei lotti aperti senza vedere i riepiloghi delle donazioni
+- **Team di conteggio** -- solo **Inserisci donazioni**, così i volontari possono inserire le offerte nei lotti aperti senza vedere i lotti chiusi, i riepiloghi delle donazioni o lo storico dei donatori
 
 Vedi [Ruoli e permessi](../settings/roles-permissions.md) per un approfondimento sui permessi relativi a donazioni e persone.

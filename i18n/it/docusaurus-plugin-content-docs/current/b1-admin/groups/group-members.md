@@ -22,7 +22,7 @@ Una volta creato un gruppo, il passo successivo è aggiungere i membri. Dalla pa
 ## Aggiungere membri a un gruppo {#adding-members-to-a-group}
 
 1. Nel [menu Jump](../introduction.md#getting-around-with-the-jump-menu), scegli **Persone > Gruppi** e fai clic sul gruppo che vuoi gestire.
-2. Nella sezione **Membri** della pagina del gruppo, fai clic su **Tutti i membri**. (I team e i ministeri si aprono direttamente nel loro elenco membri.)
+2. Nella sezione **Membri** della pagina del gruppo, fai clic su **Tutti i membri**. (I team e i ministeri si aprono direttamente nel loro elenco membri; sono gruppi con l'etichetta *team* o *ministero*, e la pagina di un team mostra anche le **Date di indisponibilità**. Vedi [Ministeri, team e tipi di piano](../serving/ministries-and-teams.md).)
 3. Nel riquadro **Aggiungi persona** sotto l'elenco dei membri, digita il nome della persona che vuoi aggiungere e premi **Invio** oppure fai clic sull'icona di ricerca. Le persone che sono già nel gruppo non compaiono nei risultati. Per cercare le persone con altri campi invece del nome, fai clic su **Avanzata**.
 4. Fai clic sul nome della persona, oppure sull'icona di aggiunta accanto a esso, nei risultati della ricerca.
 5. La persona ora compare nell'elenco dei membri del gruppo. Se nel suo profilo c'è un indirizzo email, una finestra **Inviare email di invito?** chiede se inviarle un invito; fai clic su **Invia invito** oppure su **No, grazie**.
@@ -31,7 +31,9 @@ Una volta creato un gruppo, il passo successivo è aggiungere i membri. Dalla pa
 Prima di digitare qualsiasi cosa, il riquadro **Aggiungi persona** mostra un breve elenco di **Persone recenti** che puoi aggiungere con un solo clic: prima le persone che hai scelto più di recente in una qualsiasi ricerca di persone (ricordate in questo browser), poi quelle aggiunte più di recente a B1.
 :::
 
-Quando hai finito, fai clic sul link **Torna a** con il nome del gruppo per tornare alla pagina del gruppo. La pagina del gruppo mostra un riepilogo di **Membri** (con **Tutti i membri**), **Sessioni** (**Tutte le sessioni**), **Calendario** (**Tutti gli eventi**) e **Salute** (**Vedi salute**). Ogni link apre la vista completa; **Vedi salute** mostra i conteggi di membri, adesioni, uscite e turnover del gruppo con grafici delle variazioni di appartenenza, presenze, età e genere. Se sei uno dei leader del gruppo, mostra anche le **Note dei leader** (vedi [Note dei leader](#leader-notes) più sotto). Quando dei moduli sono collegati al gruppo, compare anche una sezione **Moduli collegati** (vedi [Moduli collegati](#linked-forms) più sotto).
+Quando hai finito, fai clic sul link **Torna a** con il nome del gruppo per tornare alla pagina del gruppo, dove la sezione **Membri** mostra i primi membri, il conteggio di membri e leader e quante richieste di adesione sono in attesa. Vedi [La pagina del gruppo](./group-page.md) per il resto della pagina.
+
+L'elenco dei membri ha una colonna **Nome** e una colonna **Ruolo** che mostra un badge **Leader** per ogni leader. Aggiungere e rimuovere membri e cambiare i leader richiede **Modifica membri del gruppo**; con **Visualizza membri del gruppo** (oppure **Visualizza presenze** / **Modifica presenze**) puoi vedere l'elenco ma non modificarlo. I nomi sono collegamenti alle schede persona solo se puoi visualizzare le persone.
 
 ### Aggiungere una persona che non è ancora in B1 {#adding-someone-who-isnt-in-b1-yet}
 
@@ -130,7 +132,9 @@ Vedi [Personalizzare gli SMS con i campi di unione](../settings/church-settings.
 Per scaricare l'elenco dei membri del gruppo come file:
 
 1. Nell'elenco dei membri del gruppo, fai clic su **Esporta** sopra l'elenco.
-2. Un file CSV con le informazioni dei membri del gruppo verrà scaricato sul tuo computer.
+2. Un file CSV (`groupmembers.csv`) con le informazioni dei membri del gruppo verrà scaricato sul tuo computer.
+
+Il file contiene una riga per membro. Oltre ai dati di appartenenza (gli ID di gruppo e persona, se la persona è un **leader** e quando si è unita), ogni riga riporta i campi della scheda persona e i recapiti: **personName**, **personEmail**, **personHomePhone**, **personMobilePhone**, **personWorkPhone** e **personAddress1**, **personAddress2**, **personCity**, **personState** e **personZip**, oltre a campi come stato di appartenenza, genere e data di nascita.
 
 Un'esportazione CSV è utile per importare i dati in altri strumenti o per tenere registri offline. Per altre opzioni di esportazione, vedi [Esportare i dati](../people/exporting-data.md).
 

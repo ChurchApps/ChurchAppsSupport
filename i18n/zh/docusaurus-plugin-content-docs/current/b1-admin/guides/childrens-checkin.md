@@ -76,6 +76,10 @@ description: "在 B1 Admin 中设置儿童签到：关联家庭、创建按年�
 
 完整的详细设置步骤，请参见[签到](../attendance/check-in.md)文章。
 
+:::tip
+周日早上可以做两项可选设置：在[标签设计器](../attendance/labels.md)中设计你自己的姓名牌（可打印儿童的年龄或年级、志愿者徽章，以及为其签到的成年人的姓名和电话），并设置[签到公告](../attendance/check-in.md#check-in-announcement)，让家庭在签到亭上选择孩子之前看到。
+:::
+
 ## 第 5 步：准备硬件 {#step-5-get-your-hardware}
 
 你需要一台作为签到亭的平板电脑，以及可选的 Brother 标签打印机用于打印姓名牌。
@@ -99,6 +103,8 @@ description: "在 B1 Admin 中设置儿童签到：关联家庭、创建按年�
 4. 为一名孩子签到，并确认：
    - 考勤记录会出现在 B1 Admin 的 **People > Attendance** 中
    - 如果使用了打印机，姓名牌能正常打印
+   - 该儿童在 B1 Admin 中的场次显示 **Checked In** 时间和 **Checked In By**（参见[签到详情](../attendance/recording-attendance.md#check-in-details)）
+5. 在有人值班的站点，为该儿童办理签出，并确认场次现在显示 **Checked Out** 和 **Picked Up By**。参见[签出](../../b1-checkin/check-in/checking-out.md)。
 
 :::tip
 在正式启用之前，请先对迎宾团队的志愿者进行签到流程培训。通常只需一次简短的 5 分钟讲解即可。

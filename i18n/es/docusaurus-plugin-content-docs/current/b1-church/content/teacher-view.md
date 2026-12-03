@@ -40,7 +40,7 @@ La vista del maestro organiza el contenido de la lección en secciones:
 
 - Cada sección principal de la lección aparece como un bloque con su propio título
 - Haz clic en **Secciones** en la parte superior para abrir la lista de secciones y elige una para ir directamente a ella
-- El encabezado muestra en qué sección estás, por ejemplo "Sección 2 de 5"
+- El encabezado muestra en qué sección estás y su nombre, por ejemplo "Sección 2 de 5 · Adoración"
 - La lista de secciones facilita saltar entre distintas partes de la lección
 - Cuando la lección tiene más de una sección, los botones de anterior y siguiente, con los nombres de las secciones vecinas, permanecen fijos en la parte inferior de la pantalla mientras te desplazas
 
@@ -65,7 +65,7 @@ Cuando las lecciones incluyen videos, imágenes u otros medios:
 
 Si la lección incluye archivos descargables (hojas de actividades, páginas para colorear, etc.):
 
-- Aparecen botones de descarga para cada recurso, después de la última sección de la lección
+- Aparece un enlace de descarga para cada recurso, después de la última sección de la lección
 - Haz clic para descargar los archivos directamente a tu dispositivo
 - Los archivos pueden incluir PDF, imágenes u otros materiales proporcionados por el creador del contenido
 

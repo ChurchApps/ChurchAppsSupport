@@ -28,7 +28,7 @@ Vous configurez les rappels dans la section **Rappels** de l'événement. Dével
 - Pour un **événement existant**, utilisez la section **Rappels** à l'un de ces endroits, puis cliquez sur le bouton **Enregistrer** à l'intérieur de la section : la boîte de dialogue qui s'ouvre lorsque vous cliquez sur l'événement dans un calendrier, l'éditeur **Modifier l'événement**, ou la page d'inscription de l'événement (**Calendriers > Inscriptions**, puis l'événement).
 
 1. Activez **Activer les rappels**.
-2. Choisissez **Quand (jusqu'à 3)** pour envoyer : **7 jours avant**, **3 jours avant**, **1 jour avant** et **Le jour même**. Une fois trois choix faits, les autres sont désactivés jusqu'à ce que vous en décochiez un.
+2. Choisissez **Quand (jusqu'à 3)** pour envoyer : **7 jours avant**, **3 jours avant**, **1 jour avant** et **Le jour même**. **1 jour avant** est présélectionné. Une fois trois choix faits, les autres sont désactivés et la section affiche « Maximum de 3 moments sélectionnés » jusqu'à ce que vous en décochiez un. **Enregistrer** est désactivé tant qu'aucun moment n'est choisi.
 3. Définissez l'**Heure d'envoi** du rappel (par défaut **9 h 00**, dans le [fuseau horaire](../settings/church-settings.md#time-zone) de votre église).
 4. Choisissez **Destinataires** -- qui doit être rappelé (voir [Qui reçoit les rappels](#who-gets-reminded) ci-dessous).
 5. Ajoutez éventuellement un **Message (facultatif)**. Laissez-le vide pour utiliser la formulation par défaut, ou rédigez le vôtre -- vous pouvez inclure `{{eventTitle}}`, qui sera remplacé par le nom de l'événement.
@@ -37,7 +37,11 @@ Vous configurez les rappels dans la section **Rappels** de l'événement. Dével
 
 Pour arrêter les rappels d'un événement, désactivez **Activer les rappels** et enregistrez.
 
-Pour un événement déjà enregistré, un **aperçu en direct** indique approximativement combien de personnes seront rappelées, combien de participants ne peuvent pas être joints, et les prochaines dates d'envoi prévues à mesure que vous modifiez les paramètres -- afin que vous puissiez vérifier que le rappel est correct avant de l'enregistrer. Un événement tout juste créé n'a pas d'aperçu tant qu'il n'a pas été enregistré.
+Pour un événement déjà enregistré, un **aperçu en direct** indique approximativement combien de personnes seront rappelées (*environ 24 personnes seront rappelées*), combien de participants ne peuvent pas être joints (*2 participants non liés*), et les prochaines dates d'envoi prévues (*Prochain : 3 mars, 9 h 00, 9 mars, 9 h 00*) à mesure que vous modifiez les paramètres -- afin que vous puissiez vérifier que le rappel est correct avant de l'enregistrer. Un événement tout juste créé n'a pas d'aperçu tant qu'il n'a pas été enregistré.
+
+### Envoyer un rappel immédiatement {#send-now}
+
+À côté de **Enregistrer**, sur un événement enregistré, se trouve un bouton **Envoyer maintenant**. Il envoie le rappel immédiatement à toutes les personnes visées par le paramètre **Destinataires**, en utilisant les canaux que vous avez choisis -- pratique pour un changement de dernière minute ou un rappel que vous avez oublié de programmer. **Envoyer maintenant** n'est disponible qu'une fois le rappel enregistré avec **Activer les rappels** activé ; enregistrez d'abord vos modifications pour que le message et les destinataires soient à jour. Ensuite, une ligne indique le résultat, par exemple *Envoyé à 24 personnes*, ou, avec le canal **Texto** activé, *Envoyé à 24 personnes · 20 par texto, 4 ignorées*, suivi de la raison pour laquelle des textos ont été ignorés. L'envoi immédiat ne modifie pas les rappels programmés, qui partiront toujours à leur heure prévue.
 
 ## Qui reçoit les rappels {#who-gets-reminded}
 
@@ -60,7 +64,7 @@ Les invités ajoutés seulement par leur nom (sans fiche personne liée) ne peuv
 - Les événements récurrents sont gérés automatiquement : chaque occurrence à venir reçoit son propre rappel.
 
 :::tip
-Les rappels sont envoyés **par notification push en premier, le courriel servant de solution de secours**. Si un membre a activé les notifications push, il reçoit une notification push ; sinon, il reçoit plutôt un courriel. Les membres choisissent les canaux souhaités pour chaque type de notification dans leurs [Préférences de notification](../../b1-church/getting-started/notification-preferences.md).
+Lorsque **Notification push** et **Courriel** sont tous deux cochés, chaque rappel est livré à la fois sous forme de notification push sur les appareils connectés du membre et sous forme de courriel, au même moment -- le courriel n'est pas retenu pour les personnes dont la notification push échoue. Les membres choisissent les canaux qui les rejoignent réellement, pour chaque type de notification, dans leurs [Préférences de notification](../../b1-church/getting-started/notification-preferences.md) ; une personne qui a désactivé le courriel pour les rappels d'événements ne reçoit donc que la notification push.
 :::
 
 ## Rappels par texto {#text-reminders}
@@ -91,5 +95,6 @@ Les bénévoles inscrits à un plan reçoivent un **rappel de service** distinct
 ## Étapes suivantes {#next-steps}
 
 - [Préférences de notification](../../b1-church/getting-started/notification-preferences.md) -- Ce que les membres peuvent contrôler
+- [Gestion des inscriptions](./managing-registrations.md) -- La page d'inscription où les rappels peuvent aussi être configurés
 - [Guide d'inscription aux événements](../guides/event-registration.md) -- Configurer l'inscription pour que les rappels puissent atteindre les participants
 - [Création de calendriers](./creating-calendars.md) -- Revenir à la configuration des calendriers

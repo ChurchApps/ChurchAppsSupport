@@ -19,6 +19,8 @@ La sezione Servizio di B1.church ti permette di sfogliare le opportunità di vol
 - **Consultare i tuoi piani** -- Vedi i tuoi [incarichi di servizio](../plans/viewing-plans.md) imminenti e passati.
 - **Rispondere agli incarichi** -- Accetta o rifiuta le posizioni per cui sei stato programmato, dalla pagina Piani o dalla sezione **Stai servendo** della Home. Se i tuoi impegni cambiano dopo aver accettato, puoi [rifiutare un incarico accettato](../plans/viewing-plans.md#declining-an-accepted-assignment) fino al termine del servizio.
 - **Rimuovere le iscrizioni** -- Annulla un'iscrizione autonoma se i tuoi impegni cambiano (prima della scadenza).
+- **Vedere i conflitti prima di iscriverti** -- Nel portale dei membri, le posizioni aperte vengono segnalate quando sei già in servizio quel giorno o hai bloccato la data. Vedi [Segnalazioni di conflitto](./volunteer-signup.md#conflict-flags-in-the-member-portal).
+- **Impostare le preferenze di pianificazione e iscriversi al calendario** -- Dalla pagina Piani, imposta con che frequenza e quando vuoi servire, e aggiungi gli orari dei tuoi turni accettati all'app del tuo calendario. Vedi [Visualizzare i piani](../plans/viewing-plans.md#scheduling-preferences).
 
 ## Come funziona {#how-it-works}
 

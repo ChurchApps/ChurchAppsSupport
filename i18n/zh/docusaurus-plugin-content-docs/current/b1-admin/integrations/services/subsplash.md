@@ -26,10 +26,10 @@ description: "通过 Zapier 将 Subsplash 的奉献、新人员与表单回复�
 
 | Subsplash 触发器 | B1 操作 |
 |---|---|
-| New Donation | Find Person → Add Donation（若人员不存在则 Create Person） |
+| New Donation | Find or Create Person → Add Donation |
 | New Pledge | Add Donation（`notes` 设为 "Pledge: …"） |
 | New Person Created | Create Person |
-| Person Updated Profile | （没有直接对应的 B1 操作——记录到 Google Sheet 供人工审阅） |
+| Person Updated Profile | Find Person → Update Person（姓名、电子邮件、手机号码） |
 | New Form Response | Create Person +（选填）依表单加入 Add Group Member |
 
 目前 Subsplash 的应用程序只支持 Subsplash → B1 这一个方向。
@@ -52,10 +52,10 @@ description: "通过 Zapier 将 Subsplash 的奉献、新人员与表单回复�
 ### 3. 建立"记录奉献"的 Zap {#3-build-the-record-a-donation-zap}
 
 1. **触发器**——Subsplash：New Donation
-2. **操作**——B1.church：Find Person（依电子邮件）
+2. **操作**——B1.church：Find or Create Person（依电子邮件；若捐献者是新人员，请映射名字、姓氏和电子邮件）
 3. **操作**——B1.church：Add Donation，使用第 2 步中该人员的 ID。映射金额、日期、基金，并将 method 设为 "Online"，notes 设为 Subsplash 交易 ID。
 
-当没有人符合条件时，B1 的 *Find Person* 会以"No person found"错误停止 Zap，因此 Filter 或 Path 步骤无法据此分支。若要处理首次奉献的捐献者，请为 Find Person 步骤开启 Zapier 的错误处理，并在其错误路径中执行 B1.church：Create Person → B1.church：Add Donation（使用新建人员的 ID）。
+*Find or Create Person* 会比对捐献者的完整电子邮件地址，若无人使用该地址，则将其加入 B1，因此首次奉献的捐献者无需额外的步骤。*Find Person* 动作则是较严格的选择：当没有人符合条件时，它会以“No person found”错误停止 Zap。
 
 开启 Zap。之后的 Subsplash 奉献会在数秒内进入 **B1Admin → Donations**。
 

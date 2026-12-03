@@ -33,11 +33,11 @@ Per restringere l'elenco a un solo argomento:
 - **Categoria** -- clicca su una categoria sopra l'elenco dei post, sull'etichetta della categoria di un post nell'elenco, oppure sulla categoria sopra il titolo di un post. Clicca di nuovo sulla categoria evidenziata per mostrare tutti i post.
 - **Tag** -- clicca su un tag in fondo a un post.
 
-L'elenco filtrato riporta come intestazione il nome della categoria o del tag. Clicca su **Tutti i post** sotto l'intestazione per rimuovere il filtro.
+L'elenco filtrato riporta come intestazione il nome della categoria o del tag (con una piccola etichetta **Categoria** o **Tag** sopra). Clicca su **Tutti i post** sotto l'intestazione per rimuovere il filtro. Un post senza categoria mostra invece **Blog** sopra il titolo, che ti riporta all'elenco completo.
 
 ## Post correlati {#related-posts}
 
-Alla fine di un post che ha una categoria, la sezione **Altro in** *categoria* suggerisce fino a tre altri post della stessa categoria.
+Alla fine di un post che ha una categoria, la sezione **Altro in** *categoria* suggerisce fino a tre altri post della stessa categoria, dal più recente. La tua chiesa può aggiungere anche un proprio piè di pagina sotto ogni post, ad esempio un modulo per l'iscrizione alla newsletter. Nel portale dei membri, gli stessi post compaiono come [Notizie](./news.md).
 
 ## Iscriversi tramite RSS {#subscribing-via-rss}
 

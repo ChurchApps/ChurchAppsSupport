@@ -28,7 +28,7 @@ Configura los recordatorios en la sección **Recordatorios** del evento. Expánd
 - Para un **evento existente**, use la sección **Recordatorios** en cualquiera de estos lugares y haga clic en el botón **Guardar** dentro de la sección: el cuadro de diálogo que se abre al hacer clic en el evento en un calendario, el editor **Editar evento**, o la página de registro del evento (**Calendarios > Registros**, y luego el evento).
 
 1. Active **Habilitar recordatorios**.
-2. Elija **Cuándo (hasta 3)** para enviar: **7 días antes**, **3 días antes**, **1 día antes** y **El mismo día**. Una vez elegidos tres, las demás opciones se desactivan hasta que desmarque una.
+2. Elija **Cuándo (hasta 3)** para enviar: **7 días antes**, **3 días antes**, **1 día antes** y **El mismo día**. **1 día antes** aparece marcado desde el principio. Una vez elegidos tres, las demás opciones se desactivan y la sección muestra "Máximo de 3 veces seleccionadas" hasta que desmarque una. **Guardar** está deshabilitado mientras no se elija ningún momento.
 3. Establezca la **Hora del día** en que debe enviarse el recordatorio (el valor predeterminado es **9:00 AM**, en la [zona horaria](../settings/church-settings.md#time-zone) de su iglesia).
 4. Elija **A quién** se debe recordar (consulte [A quién se recuerda](#who-gets-reminded) más abajo).
 5. Opcionalmente, añada un **Mensaje (opcional)**. Déjelo en blanco para usar el texto predeterminado, o escriba el suyo; puede incluir `{{eventTitle}}` y se reemplazará por el nombre del evento.
@@ -37,7 +37,11 @@ Configura los recordatorios en la sección **Recordatorios** del evento. Expánd
 
 Para detener los recordatorios de un evento, desactive **Habilitar recordatorios** y guarde.
 
-En un evento que ya está guardado, una **vista previa en vivo** muestra aproximadamente cuántas personas recibirán el recordatorio, cuántos asistentes no se pueden contactar y los próximos envíos programados a medida que realiza cambios, para que pueda confirmar que el recordatorio se ve bien antes de guardar. Un evento recién creado no tiene vista previa hasta que se haya guardado.
+En un evento que ya está guardado, una **vista previa en vivo** muestra aproximadamente cuántas personas recibirán el recordatorio (*~24 personas recibirán el recordatorio*), cuántos asistentes no se pueden contactar (*2 asistentes no vinculados*) y los próximos envíos programados (*Próximos: 3 de mar., 9:00 AM, 9 de mar., 9:00 AM*) a medida que realiza cambios, para que pueda confirmar que el recordatorio se ve bien antes de guardar. Un evento recién creado no tiene vista previa hasta que se haya guardado.
+
+### Enviar un recordatorio de inmediato {#send-now}
+
+Junto a **Guardar**, en un evento guardado, hay un botón **Enviar ahora**. Envía el recordatorio de inmediato a todas las personas que cubre la configuración **A quién**, usando los canales que eligió; resulta útil para un cambio de último momento o un recordatorio que olvidó programar. **Enviar ahora** solo está disponible una vez que el recordatorio se ha guardado con **Habilitar recordatorios** activado; guarde primero sus cambios para que el mensaje y los destinatarios estén actualizados. Después aparece una línea con el resultado, por ejemplo *Enviado a 24 personas*, o, con el canal **Texto** activado, *Enviado a 24 personas · 20 con texto, 4 omitidas*, seguido del motivo por el que se omitieron los textos. Enviar ahora no cambia los recordatorios programados, que seguirán enviándose a sus horas establecidas.
 
 ## A quién se recuerda {#who-gets-reminded}
 
@@ -60,7 +64,7 @@ Los invitados añadidos solo por nombre (sin un registro de persona vinculado) n
 - Los eventos recurrentes se gestionan automáticamente: cada próxima ocurrencia recibe su propio recordatorio.
 
 :::tip
-Los recordatorios se envían **primero por push, con el correo electrónico como respaldo**. Si un miembro tiene activadas las notificaciones push, recibirá una push; si no, recibirá un correo electrónico. Los miembros eligen qué canales quieren por tipo de notificación en sus [Preferencias de notificación](../../b1-church/getting-started/notification-preferences.md).
+Con **Push** y **Correo electrónico** marcados, cada recordatorio se entrega como notificación push a los dispositivos en los que el miembro ha iniciado sesión y, al mismo tiempo, como correo electrónico; el correo no se retiene para las personas cuyo push falla. Los miembros eligen qué canales llegan realmente a ellos, por tipo de notificación, en sus [Preferencias de notificación](../../b1-church/getting-started/notification-preferences.md), así que quien haya desactivado el correo para los recordatorios de eventos solo recibirá el push.
 :::
 
 ## Recordatorios por texto {#text-reminders}
@@ -91,5 +95,6 @@ Los voluntarios programados en un plan reciben un **recordatorio de servicio** i
 ## Próximos pasos {#next-steps}
 
 - [Preferencias de notificación](../../b1-church/getting-started/notification-preferences.md): lo que los miembros pueden controlar
+- [Gestión de registros](./managing-registrations.md): la página de registro donde también se pueden configurar los recordatorios
 - [Guía de registro a eventos](../guides/event-registration.md): configure el registro para que los recordatorios lleguen a los asistentes
 - [Creación de calendarios](./creating-calendars.md): regrese a la configuración del calendario

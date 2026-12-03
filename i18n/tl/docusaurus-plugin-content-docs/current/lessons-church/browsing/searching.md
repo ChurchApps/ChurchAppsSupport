@@ -20,9 +20,11 @@ Kapag alam mo kung anong paksa ang gusto mong ituro ngunit hindi ka sigurado kun
 
 ## Paano Maghanap
 
-1. I-click ang **search** icon sa itaas ng site ng Lessons.church para buksan ang search box.
-2. Mag-type ng keyword o parirala (halimbawa, "forgiveness," "David and Goliath," o "prayer"). Lalabas sa listahan sa ilalim ng box ang mga tumutugmang resulta habang nagta-type ka -- i-click ang isa para direktang pumunta rito.
-3. Pindutin ang **Enter** para buksan ang buong pahina ng resulta ng paghahanap.
+1. I-click ang kahon na **Search...** sa header sa itaas ng anumang pahina ng Lessons.church. Sa telepono, i-tap ang search icon.
+2. Mag-type ng kahit dalawang karakter ng keyword o parirala (halimbawa, "forgiveness," "David and Goliath," o "prayer"). Hanggang walong tumutugmang resulta ang lalabas sa listahan sa ilalim ng box habang nagta-type ka -- i-click ang isa para direktang pumunta rito.
+3. Pindutin ang **Enter**, o i-click ang **View all results**, para buksan ang buong pahina ng resulta ng paghahanap. Ipinapakita nito kung ilan ang nahanap na resulta at inaayos ang mga ito bilang mga card.
+
+I-click ang **X** sa loob ng box para burahin ang iyong paghahanap.
 
 ## Paano Gumagana ang Paghahanap
 
@@ -30,7 +32,7 @@ Hinahanap ng paghahanap ang mga pangalan, paglalarawan, kategorya, at age group 
 
 ## Pag-navigate ng mga Resulta
 
-Bawat resulta ay may label na **program**, **study**, o **lesson**, kasama ang age group nito kung may nakatakda. Ipinapakita ng mga pag-aaral kung aling programa ang kinabibilangan nila, at ipinapakita ng mga aralin ang kanilang pag-aaral at programa. Mag-click sa anumang resulta para direktang pumunta sa pahinang iyon. Ipinapakita ng pahina ng aralin ang buong nilalaman, mga seksyon, tungkulin, at mga nada-download na materyal.
+Bawat resulta ay may label na **program**, **study**, o **lesson**, kasama ang age group nito kung may nakatakda. Ipinapakita ng mga pag-aaral kung aling programa ang kinabibilangan nila, at ipinapakita ng mga aralin ang kanilang programa at pag-aaral. Ipinapakita rin ng mga pag-aaral at programa kung ilang aralin ang nilalaman nila, at ang anumang kategorya na kinabibilangan ng pag-aaral ay lumilitaw bilang maliliit na tag. Mag-click sa anumang resulta para direktang pumunta sa pahinang iyon. Ipinapakita ng pahina ng aralin ang buong nilalaman, mga seksyon, tungkulin, at mga nada-download na materyal.
 
 ## Kailan Gamitin ang Paghahanap
 

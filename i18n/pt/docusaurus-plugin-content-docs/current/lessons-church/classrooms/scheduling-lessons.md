@@ -1,7 +1,7 @@
 ---
 title: "Agendando Aulas da Sala no Portal"
 sidebar_label: "Agendando Aulas"
-description: "Agende aulas do Lessons.church no calendário da sala no portal B1 Admin, escolhendo um programa, um estudo, uma lição e um local específico por faixa etária para cada data."
+description: "Agende aulas do Lessons.church ou de provedores externos no calendário da sala no portal, escolhendo data, programa, estudo, lição e local, e depois edite ou remova."
 ---
 
 # Agendando Aulas
@@ -22,36 +22,45 @@ Depois que suas salas estiverem configuradas, o próximo passo é agendar as aul
 
 ## Visualizando o Cronograma de uma Sala
 
-1. Faça login e acesse o seu **Portal**.
-2. Clique na **sala** que você deseja agendar.
-3. A caixa **Cronograma de Aulas** lista todas as aulas agendadas para essa sala, da data mais recente para a mais antiga. Cada uma é marcada como **Próximas**, **Hoje** ou **Anteriores**, para que você veja de relance o que foi ensinado recentemente e o que está por vir.
+1. Faça login e abra **Cronogramas** (a página **Gerenciamento de Salas**).
+2. Na caixa **Salas**, clique na **sala** que você deseja agendar.
+3. A caixa **Cronograma de Aulas** lista todas as aulas agendadas para essa sala, da data mais recente para a mais antiga. Cada uma mostra a sua data e é marcada como **Próximas**, **Hoje** ou **Anteriores**, para que você veja de relance o que foi ensinado recentemente e o que está por vir.
+
+Abaixo do nome de cada aula, você verá **Personalizar** para as aulas do Lessons.church ou **Ver aula** para aulas de um provedor externo.
 
 ## Adicionando uma Aula ao Cronograma
 
 1. Na caixa **Cronograma de Aulas**, clique em **Adicionar Cronograma**. Se a sala ainda não tiver nada agendado, clique em **Adicionar Primeiro Cronograma**.
-2. Informe a **Data do Cronograma** da aula.
-3. Se você tiver adicionado algum [provedor externo](../admin/third-party-providers.md), escolha um **Provedor**. Deixe em **Lessons.church** para agendar a partir da biblioteca do Lessons.church.
-4. Escolha o **Programa** que você deseja ensinar (por exemplo, "Histórias Bíblicas para Crianças").
-5. Selecione o **Estudo** dentro desse programa (por exemplo, "Criação e Primeiras Histórias").
-6. Escolha a **Lição** específica que você deseja agendar.
-7. Escolha o **Local** adequado para esta sala. Os locais representam versões do conteúdo da lição voltadas a grupos etários específicos (por exemplo, "Pré-escola" ou "Fundamental"). Escolher o local certo garante que seus voluntários vejam um conteúdo adaptado à faixa etária da sua sala.
-8. Clique em **Salvar**. Para revisar a lição antes, clique em **Visualizar / Imprimir** para abri-la em uma nova aba.
+2. O formulário **Editar Cronograma** abre. Quando a sala já tem aulas, ele vem preenchido com o programa, o estudo e o local da entrada mais recente, a **próxima** lição desse estudo e uma **Data do Cronograma** uma semana depois -- assim, continuar uma série costuma ser só uma questão de clicar em **Salvar**.
+3. Defina a **Data do Cronograma**.
+4. Se você tiver adicionado algum [provedor externo](../admin/third-party-providers.md), aparece uma lista **Provedor**. Deixe em **Lessons.church** para agendar a partir da biblioteca do Lessons.church, ou escolha um provedor para carregar o catálogo dele.
+5. Escolha o **Programa** que você deseja ensinar (por exemplo, "Histórias Bíblicas para Crianças").
+6. Selecione o **Estudo** dentro desse programa (por exemplo, "Criação e Primeiras Histórias").
+7. Escolha a **Lição** específica. As lições já agendadas para esta sala em outra data aparecem em cinza, o que ajuda a evitar repetir uma delas.
+8. Escolha o **Local** adequado para esta sala. Os locais representam versões do conteúdo da lição voltadas a grupos etários específicos (por exemplo, "Pré-escola" ou "Fundamental"). Escolher o local certo garante que seus voluntários vejam um conteúdo adaptado à faixa etária da sua sala.
+9. Clique em **Salvar**. Para revisar a lição antes, clique em **Visualizar / Imprimir**, que abre o local em uma nova aba com uma prévia de impressão.
 
-A lição agora aparecerá no cronograma da sala para aquela data.
+A lição aparece no cronograma da sala para aquela data, com o nome do estudo e da lição.
 
 :::info
 Programas, estudos e lições formam a hierarquia de conteúdo do Lessons.church. Um programa contém vários estudos, e cada estudo contém lições individuais. Os locais oferecem variações específicas por idade da mesma lição. Consulte [Programas e Estudos](../browsing/programs-and-studies.md) para uma explicação completa.
 :::
 
+## Editando ou Removendo uma Aula Agendada
+
+1. Na caixa **Cronograma de Aulas**, clique no ícone **Editar cronograma** (lápis) da entrada.
+2. Altere a data, o provedor, o programa, o estudo, a lição ou o local e clique em **Salvar**, ou em **Cancelar** para deixar como está.
+3. Para remover a entrada, clique no ícone **Excluir cronograma** (lixeira) e confirme.
+
 ## Como os Voluntários Usam o Cronograma
 
-Depois que você agendar as aulas, seus voluntários podem abrir o portal, selecionar a sala e ver imediatamente o que está por vir. Eles podem revisar o conteúdo da lição com antecedência, baixar os materiais de que precisam e chegar preparados. Sem mais dúvidas sobre o que ensinar em seguida.
+Depois que você agendar as aulas, seus voluntários podem abrir a lição de várias formas: pelo portal, se tiverem acesso; pela página pública de próximas aulas da sala; ou pela aba **Aulas** do aplicativo B1, quando a sala está vinculada à equipe deles. Eles podem revisar o conteúdo da lição com antecedência, baixar os materiais de que precisam e chegar preparados. Veja [Páginas, feeds e grupos do B1 da sala](./sharing-and-feeds.md) e [Ensinando pelo aplicativo B1](../presenting/b1-teacher-view.md).
 
 ## Dicas para Agendar
 
-- **Planeje com antecedência** -- As igrejas agendam aulas das salas no [B1 Admin](../../b1-admin/serving/scheduling-lessons.md), inclusive aplicando um plano anual publicado.
-- **Mantenha a consistência** -- Seguir um programa em sequência ajuda as crianças a construir sobre o que aprenderam na semana anterior.
-- **Verifique o histórico** -- Use a lista de aulas anteriores para garantir que você não repita conteúdo sem querer.
+- **Planeje com antecedência** -- As igrejas que usam planos de culto agendam as aulas das salas no [B1 Admin](../../b1-admin/serving/scheduling-lessons.md), inclusive aplicando um plano anual publicado a um ano inteiro de uma vez.
+- **Mantenha a consistência** -- Seguir um programa em sequência ajuda as crianças a construir sobre o que aprenderam na semana anterior. A **próxima** lição preenchida automaticamente torna isso o padrão.
+- **Verifique o histórico** -- Use as entradas **Anteriores** e as lições em cinza no seletor para garantir que você não repita conteúdo sem querer.
 
 :::warning
 Certifique-se de selecionar o local correto para a faixa etária da sua sala. Escolher o local errado significa que seus voluntários verão um conteúdo pensado para outro nível de idade.

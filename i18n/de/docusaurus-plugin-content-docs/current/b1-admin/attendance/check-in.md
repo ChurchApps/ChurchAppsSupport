@@ -17,7 +17,7 @@ B1 Admin unterstützt den Selbst-Check-in bei Gottesdiensten über die begleiten
 
 - Ihre Standorte, Gottesdienstzeiten und Gruppen müssen in der [Anwesenheitseinrichtung](setup.md) konfiguriert sein.
 - Sie benötigen [Personen in Ihrer Datenbank](../people/adding-people.md) mit [Haushalten](../people/adding-people.md#managing-households), damit Familien gemeinsam einchecken können.
-- Sie benötigen ein Tablet und optional einen Brother-Etikettendrucker (siehe [Hardware-Empfehlungen](#recommended-hardware) unten).
+- Sie benötigen ein Tablet und optional einen Brother- oder Zebra-Etikettendrucker (siehe [Hardware-Empfehlungen](#recommended-hardware) unten).
 
 </div>
 
@@ -52,16 +52,16 @@ Wenn Ihre Kirche mehrere Standorte hat, müssen Sie die Einrichtung für jeden S
 - **Großer Bildschirm:** Samsung Galaxy Tab A8 10.5"
 - **Preisgünstig:** Amazon Fire HD 10
 
-**Drucker** – Check-ins funktionieren mit Brother-Etikettendruckern zum Drucken von Namensschildern:
+**Drucker** – Check-ins drucken Namensschilder auf Brother-QL- und Zebra-Etikettendruckern, die mit demselben WLAN-Netzwerk wie das Tablet verbunden sind. Empfohlene Brother-Modelle:
 
-- **Beste Wahl:** Brother QL-1110NWB (unterstützt mehrere Tablets über Bluetooth und WLAN)
+- **Beste Wahl:** Brother QL-1110NWB (unterstützt mehrere Tablets über WLAN)
 - **Gut:** Brother QL-810W (unterstützt mehrere Tablets über WLAN)
 - **Preisgünstig:** Brother QL-1100 (nur WLAN)
 
 **Etiketten:** Brother DK-1201 (1-1/7" x 3-1/2")
 
 :::warning
-Nur Brother-Etikettendrucker sind mit der App B1 Checkin kompatibel. Drucker anderer Marken können keine Namensschilder drucken.
+Die App B1 Checkin findet Drucker nur über WLAN; Bluetooth- und USB-Verbindungen werden nicht genutzt. Drucker anderer Marken als Brother QL und Zebra können keine Namensschilder drucken. Informationen zur Erkennung, zu Testdrucken und zum Diagnoseprotokoll finden Sie unter [Druckereinrichtung](../../b1-checkin/getting-started/printer-setup.md), und zum Logo, zu den Farben, dem Ruhebildschirm und der Sprache des Kiosks unter [Kiosk-Anzeige](../../b1-checkin/getting-started/kiosk-display.md).
 :::
 
 :::info
@@ -119,7 +119,7 @@ Die Checkliste **Anmeldefelder** legt fest, wonach das Anmeldeformular fragt. **
 | Feld | Abgefragt für | Standardmäßig einbezogen |
 |-------|-----------|---------------------|
 | **Anrede** | Jedes Familienmitglied, als Auswahlliste vor dem Namen (Herr, Frau, Fräulein, Ms, Dr., Prof., Pfr., Pastor) | Nein |
-| **E-Mail** | Nur Hauptkontakt | Ja (optional) |
+| **E-Mail** | Jedes Familienmitglied. Wenn ein Pflichtfeld, muss nur der Hauptkontakt es ausfüllen. | Ja (optional) |
 | **Telefon** | Jedes Familienmitglied. Wenn ein Pflichtfeld, muss nur der Hauptkontakt es ausfüllen. | Ja (optional) |
 | **Rolle im Haushalt** | Jedes Familienmitglied nach dem Hauptkontakt – Ehepartner, Kind oder Sonstige. Der Hauptkontakt ist Haushaltsvorstand eines neuen Haushalts. Wer keine Rolle angibt, wird als Sonstige gespeichert. | Ja (optional) |
 | **Wohnadresse** | Einmal für die Familie – Straße, Adresszusatz, Ort, Bundesland und Postleitzahl. Wenn ein Pflichtfeld, müssen alle Angaben außer dem Adresszusatz ausgefüllt werden. Die Adresse wird bei jedem Familienmitglied gespeichert. | Nein |
@@ -128,8 +128,9 @@ Die Checkliste **Anmeldefelder** legt fest, wonach das Anmeldeformular fragt. **
 | **Familienstand** | Nur Hauptkontakt | Nein |
 | **Klassenstufe** | Jedes Familienmitglied (Vorschule bis 12, oder Abschluss) | Nein |
 | **Kommentare** | Einmal, in einem Feld unterhalb der Familienmitglieder (bis zu 1.000 Zeichen) | Nein |
+| **Foto** | Jedes Familienmitglied, mit den Schaltflächen **Foto hinzufügen**, **Foto ändern** und **Foto entfernen**. Gäste schneiden das Bild auf ein Format von 4:3 zu. Wenn ein Pflichtfeld, muss nur der Hauptkontakt ein Foto hinzufügen. | Nein |
 
-Deaktivierte Felder werden nie gespeichert, selbst wenn jemand sie auf anderem Weg an die Anmeldung übermittelt. Kommentare werden als Notiz im Datensatz des Hauptkontakts gespeichert (als „Gästeanmeldung“ gekennzeichnet), sodass Sie sie im Abschnitt **Notizen** seines Profils lesen können.
+Deaktivierte Felder werden nie gespeichert, selbst wenn jemand sie auf anderem Weg an die Anmeldung übermittelt. Ein Foto wird zum Profilfoto der neuen Person, damit Freiwillige die Familie am Kiosk und auf dem Check-out-Bildschirm wiedererkennen. Kommentare werden als Notiz im Datensatz des Hauptkontakts gespeichert (als „Gästeanmeldung“ gekennzeichnet), sodass Sie sie im Abschnitt **Notizen** seines Profils lesen können.
 
 ### Gäste einer Gruppe hinzufügen {#adding-guests-to-a-group}
 
@@ -163,7 +164,7 @@ Fügen Sie den Anmeldelink auf der Seite „Ihr Besuch“ oder „Ich bin neu“
 
 ### Was nach der Anmeldung eines Gastes passiert {#what-happens-after-a-guest-signs-up}
 
-B1 sucht zuerst nach Personen, die bereits unter **Personen** erfasst sind. Ein Familienmitglied wird einer bestehenden Person zugeordnet, wenn genau eine Person denselben Vornamen und dieselbe E-Mail-Adresse oder Telefonnummer hat. Ein Kind, das ohne E-Mail-Adresse oder Telefonnummer eingetragen wird, wird anhand des Vornamens innerhalb des zugeordneten Haushalts zugeordnet. Zugeordnete Personen werden unverändert übernommen – die Anmeldung ändert ihre Angaben oder ihren Mitgliedsstatus nie – und neue Personen werden dem zugeordneten Haushalt hinzugefügt.
+B1 sucht zuerst nach Personen, die bereits unter **Personen** erfasst sind. Ein Familienmitglied wird einer bestehenden Person zugeordnet, wenn genau eine Person denselben Vornamen und dieselbe E-Mail-Adresse oder Telefonnummer hat. Ein Kind, das ohne E-Mail-Adresse oder Telefonnummer eingetragen wird, wird anhand des Vornamens innerhalb des zugeordneten Haushalts zugeordnet. Zugeordnete Personen werden unverändert übernommen – die Anmeldung ändert ihre Angaben, ihr Foto oder ihren Mitgliedsstatus nie – und neue Personen werden dem zugeordneten Haushalt hinzugefügt.
 
 Wenn niemand zugeordnet werden kann, legt die Anmeldung einen neuen Haushalt an, der nach dem Nachnamen des Hauptkontakts benannt wird, mit einem Personendatensatz für jedes Familienmitglied. Alle neuen Personen werden unter **Personen** mit dem Mitgliedsstatus **Besucher** erfasst, wobei der Hauptkontakt Haushaltsvorstand ist.
 
@@ -171,6 +172,26 @@ Zugeordnete und neue Personen werden der von Ihnen gewählten Gruppe hinzugefüg
 
 Um automatisch nachzufassen, fügen Sie einen [Workflow-Auslöser](../serving/workflows.md#triggers) hinzu, etwa **Person · Erstellt** mit der Bedingung *Mitgliedsstatus ist Besucher*, oder **Gruppe · Mitglied beigetreten** für die oben gewählte Gruppe.
 
+## Check-in-Ankündigung {#check-in-announcement}
+
+Sie können Familien auf dem Kiosk eine kurze Nachricht zeigen, bevor sie auswählen, wen sie einchecken, etwa eine Raumänderung, eine besondere Veranstaltung in dieser Woche oder eine Erinnerung, Wickeltaschen zu beschriften.
+
+1. Öffnen Sie in B1 Admin das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu), klappen Sie **Mobil** auf und klicken Sie auf **B1 CheckIn**. Sie benötigen die Berechtigung **Kircheneinstellungen bearbeiten**.
+2. Geben Sie in der Karte **Check-in-Ankündigung** Ihre Nachricht im Feld **Ankündigung** ein (bis zu 500 Zeichen).
+3. Klicken Sie auf **Speichern**.
+
+Am Kiosk sieht jeder Haushalt die Nachricht direkt nach der Auswahl seines Namens in einem Fenster **Ankündigung**, bevor der Haushaltsbildschirm erscheint. Mit **OK** fährt er fort. Das Fenster erscheint einmal pro Familie: Wer zum Haushaltsbildschirm zurückkehrt, um einen Gast hinzuzufügen oder Räume zu ändern, sieht es nicht erneut, aber die nächste Familie sieht es. Die Ankündigung ist reiner Text, und beim Tippen auf **OK** wird nichts gespeichert.
+
+Um die Ankündigung auszuschalten, leeren Sie das Feld **Ankündigung** und klicken Sie auf **Speichern**. Es gibt eine Ankündigung für die gesamte Kirche, und sie wird auf jedem Kiosk und bei jedem Gottesdienst angezeigt.
+
+:::tip
+Kioske laden die Ankündigung, wenn ein Gottesdienst ausgewählt wird. Nach einer Änderung wählen Sie den Gottesdienst am Kiosk erneut aus (oder starten Sie die App neu), um den neuen Text zu übernehmen.
+:::
+
+Informationen darüber, was Familien sehen, finden Sie unter [Ihren Haushalt prüfen](../../b1-checkin/check-in/household-review.md#check-in-announcement).
+
 ## Was erfasst wird {#what-gets-recorded}
 
 Jeder Check-in erstellt einen Anwesenheitseintrag in B1 Admin. Sie können diese Einträge auf der Seite [Anwesenheit](tracking-attendance.md) und in den [Sitzungen jeder Gruppe](../groups/group-members.md) einsehen, genau wie manuell erfasste Anwesenheit. Es gibt keinen Unterschied in der Darstellung der Daten – beide Methoden fließen in dieselben Berichte ein.
+
+Check-ins am Kiosk erfassen auch Details, die manuelle Anwesenheit nicht hat: die Check-in-Zeit, die Check-in-Art (Mitglied, Gast oder Freiwilliger), **wer die Familie eingecheckt hat** und nach der Abholung die Check-out-Zeit sowie wer das Kind abgeholt hat. Diese erscheinen in der Anwesenheitsliste der Sitzung und im Anwesenheitsverlauf jeder Person. Siehe [Check-in-Details](recording-attendance.md#check-in-details).

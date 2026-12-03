@@ -22,7 +22,7 @@ Unser **<a href="/guides/freeplay-b1admin" target="_blank">vollständiger Einric
 ## Hauptfunktionen
 
 - **Offline-Wiedergabe** – Laden Sie Videos und Bildfolien im Voraus herunter, damit Sie während der Gottesdienste niemals auf WLAN angewiesen sind
-- **Verwaltung der Downloads** – Alle heruntergeladenen Inhalte anzeigen und verwalten unter **Einstellungen** > **Downloads**
+- **Verwaltung der Downloads** – Alle heruntergeladenen Inhalte anzeigen und verwalten unter **Einstellungen** > **Downloads**, und lassen Sie FreePlay alte Downloads löschen, wenn der Speicher knapp wird – siehe [Downloads und Speicher](./getting-started/downloads-and-storage.md)
 - **Geplanter Modus** – Erstellen Sie Playlists und legen Sie sie im Kalender unter [admin.freeplay.church](https://admin.freeplay.church) ab. Gekoppelte Fernseher spielen sie dann zur richtigen Zeit ab, ohne dass jemand auf Start drücken muss – siehe [Geplanter Modus](./scheduled-mode/index.md)
 - **Plankopplung** – Verbinden Sie Ihr Gerät mit einem Gottesdienstplan der Gemeinde, um Inhalte für mehrere Räume abzustimmen
 - **Inhaltsanbieter** – Durchsuchen und laden Sie Inhalte aus externen Quellen wie [Lessons.church](/docs/lessons-church/), Bible Project, Dropbox und OneDrive
@@ -36,10 +36,10 @@ Beim Start von FreePlay verbindet sich die App mit Ihren Inhaltsanbietern und pr
 
 ## Bereiche
 
-- **[Erste Schritte](./getting-started/index.md)** – Die App installieren, starten und wählen, wie Sie sich verbinden
-- **[Geplanter Modus](./scheduled-mode/index.md)** – Fernseher mit einem Kalender koppeln und in FreePlay Admin verwalten
-- **[Planmodus](./plan-mode/index.md)** – Mit einem Gottesdienstplan der Gemeinde koppeln
-- **[Inhaltsanbieter](./content-providers/index.md)** – Mit externen Inhaltsquellen verbinden
+- **[Erste Schritte](./getting-started/index.md)** – Die App installieren, starten und wählen, wie Sie sich verbinden. Enthält [Gerät auswählen](./getting-started/choosing-a-device.md), [Einen Kopplungsmodus auswählen](./getting-started/pairing-modes.md), [Downloads und Speicher](./getting-started/downloads-and-storage.md) und [FreePlay-Fehlerbehebung](./getting-started/troubleshooting.md)
+- **[Geplanter Modus](./scheduled-mode/index.md)** – Fernseher mit einem Kalender koppeln und in FreePlay Admin verwalten. Beginnt mit [FreePlay Admin im Überblick](./scheduled-mode/getting-around-freeplay-admin.md)
+- **[Planmodus](./plan-mode/index.md)** – Mit einem Gottesdienstplan der Gemeinde koppeln und [den heutigen Plan abspielen](./plan-mode/playing-todays-plan.md)
+- **[Inhaltsanbieter](./content-providers/index.md)** – Mit externen Inhaltsquellen verbinden, durchsuchen und herunterladen sowie Ankündigungen in einer Schleife abspielen
 
 :::info
 FreePlay ist Teil der [ChurchApps](https://churchapps.org)-Reihe kostenloser Open-Source-Werkzeuge für Gemeinden.

@@ -22,7 +22,8 @@ También puedes tocar el icono de campana, tocar **Ver todo** para abrir tu band
 En la parte superior de la pantalla encontrarás configuraciones que se aplican a todo:
 
 - **Envío**
-  - **Notificaciones push** -- Activa o desactiva las notificaciones push para tu cuenta. Para configurar push en el dispositivo que estás usando, actívalo desde tu bandeja de entrada -- consulta [Notificaciones push en este dispositivo](#push-notifications-on-this-device).
+  - **Notificaciones push** -- Activa o desactiva las notificaciones push para tu cuenta ("Permitir alertas push en esta cuenta"). Para configurar push en el dispositivo que estás usando, actívalo desde tu bandeja de entrada -- consulta [Notificaciones push en este dispositivo](#push-notifications-on-this-device).
+  - **Notificaciones push por día** -- Limita cuántas alertas push recibe tu cuenta en un día: **Sin límite**, **3**, **5**, **10** o **20**.
   - **Mensajes de texto** -- Solo se muestra si tu iglesia tiene configurado el envío de mensajes de texto. Actívalo para recibir recordatorios de servicio y eventos por mensaje de texto al número móvil de tu perfil. Está desactivado hasta que lo actives. El personal de la iglesia también puede activarlo o desactivarlo por ti desde tu registro en B1 Admin.
   - **Silenciar todas las notificaciones** -- Silencia temporalmente todos los canales hasta que lo desactives.
 - **Correo electrónico** -- Elige una **Frecuencia de correo**:
@@ -33,7 +34,7 @@ En la parte superior de la pantalla encontrarás configuraciones que se aplican 
 
 ## Elegir notificaciones por tipo {#choosing-notifications-by-type}
 
-Debajo de los controles generales hay una cuadrícula de tipos de notificación. Para cada uno puedes activar o desactivar los canales que quieras:
+Debajo de los controles generales, **Categorías de notificación** ("Elige qué canales usar por categoría.") enumera cada tipo de notificación. Para cada uno puedes activar o desactivar los canales que quieras:
 
 - **Push** -- Una notificación en tu dispositivo.
 - **Correo electrónico** -- Un mensaje en tu bandeja de entrada.
@@ -42,15 +43,17 @@ Debajo de los controles generales hay una cuadrícula de tipos de notificación.
 
 Los tipos son **Mensajes directos**, **Recordatorios de eventos**, **Servicio y horario**, **Tareas y seguimientos**, **Chat de grupo**, **Anuncios de la iglesia** y **Actividad de grupo** (como solicitudes para unirse a un grupo que diriges). Cada canal aparece como una etiqueta que tocas para activarla o desactivarla. Por ejemplo, podrías mantener las notificaciones push activadas para los Mensajes directos, pero desactivarlas para los Anuncios de la iglesia.
 
-Todos los tipos empiezan con push, correo y en la app activados. Los mensajes de texto empiezan activados para recordatorios, servicio y tareas, y desactivados para anuncios.
+Todos los tipos empiezan con push, correo y en la app activados. Los mensajes de texto empiezan activados para recordatorios, servicio y tareas, y desactivados para anuncios. Una categoría que tu iglesia ha bloqueado muestra un candado ("Requerido por razones de seguridad o legales.") y sus etiquetas no se pueden cambiar.
 
 ## Dejar de recibir mensajes de texto {#stopping-text-messages}
 
-Para dejar de recibir mensajes de texto, desactiva **Mensajes de texto** y guarda. También puedes responder **STOP** a cualquier mensaje de texto de tu iglesia para excluir tu número de sus mensajes.
+Para dejar de recibir mensajes de texto, desactiva **Mensajes de texto** y guarda. También puedes responder **STOP** a cualquier mensaje de texto de tu iglesia para excluir tu número de sus mensajes. Responder STOP solo detiene los mensajes de texto; no te oculta del directorio de miembros.
+
+Para volver a recibir mensajes de texto después de responder STOP, responde **START** al número de tu iglesia. Los mensajes de recordatorio permanecen desactivados hasta que vuelvas a activar **Mensajes de texto** aquí (el personal de la iglesia también puede activarlo por ti).
 
 ## Guardar tus cambios {#saving-your-changes}
 
-Después de ajustar tus preferencias, toca **Guardar preferencias**. Tus cambios se aplican de inmediato y en todos los lugares donde uses B1. Para deshacer cambios que todavía no has guardado, toca **Descartar**.
+Después de ajustar tus preferencias, toca **Guardar preferencias** (permanece desactivado hasta que cambies algo). "Preferencias guardadas." lo confirma; tus cambios se aplican de inmediato y en todos los lugares donde uses B1. Para deshacer cambios que todavía no has guardado, toca **Descartar**.
 
 :::tip
 Las notificaciones urgentes -- mensajes directos, recordatorios de eventos y servicio, y tareas -- siguen llegándote durante las horas de silencio. El chat de grupo, los anuncios y la actividad de grupo esperan hasta que terminen las horas de silencio.
@@ -60,7 +63,7 @@ Las notificaciones urgentes -- mensajes directos, recordatorios de eventos y ser
 
 Las notificaciones push llegan a cada teléfono o computadora por separado. Cuando has iniciado sesión y este dispositivo todavía no está configurado, el Inicio muestra una tarjeta **Activa las notificaciones** -- toca **Activar notificaciones** y elige **Permitir** cuando tu navegador lo pida. También puedes tocar el icono de campana, tocar **Ver todo** para abrir tu bandeja de entrada y tocar **Activar** en la sección **Notificaciones push** al final (toca **Desactivar** allí para dejar de recibir push en este dispositivo).
 
-En un iPhone, las notificaciones solo funcionan una vez que la aplicación está [instalada en tu pantalla de inicio](./installing-pwa.md), así que el botón dice **Instalar aplicación** hasta entonces. Si bloqueaste las notificaciones antes, la aplicación explica cómo permitirlas de nuevo en la configuración de tu navegador o teléfono.
+En un iPhone, las notificaciones solo funcionan una vez que la aplicación está [instalada en tu pantalla de inicio](./installing-pwa.md), así que la tarjeta dice "Instala la aplicación para activar las notificaciones" con un botón **Instalar aplicación** hasta entonces. Si bloqueaste las notificaciones antes, la tarjeta dice "Activa las notificaciones en tu navegador" y la bandeja de entrada muestra **Bloqueadas** con las instrucciones para permitirlas de nuevo en la configuración de tu navegador o teléfono. Si tu navegador concedió el permiso pero el dispositivo todavía no está registrado, verás "Termina la configuración de notificaciones" con **Reintentar registro** (o **Reintentar** en la bandeja de entrada). Si tu iglesia no ha configurado push en absoluto, la bandeja de entrada dice "Las notificaciones push no están activadas en este sitio. Un administrador debe agregar las claves push."
 
 ## Relacionado {#related}
 

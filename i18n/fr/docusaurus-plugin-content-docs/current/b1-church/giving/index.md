@@ -27,7 +27,8 @@ Voici ce qui est disponible dans la section des dons :
 - **Payer par carte ou compte bancaire** -- Les dons sont traités en toute sécurité par le fournisseur de paiement de votre église (la plupart des églises utilisent Stripe). Vous pouvez payer par carte de crédit ou de débit et, selon le fournisseur, par compte bancaire, argent mobile, ou PayPal et Venmo. Les instructions de paiement bancaire ACH sont également disponibles.
 - **Configurer des dons récurrents** -- Les membres connectés peuvent programmer des dons récurrents automatiques pour ne jamais manquer une contribution.
 - **Consulter l'historique des dons** -- Voir la liste complète de vos dons passés, avec la date, le mode de paiement, le fonds et le montant.
-- **Imprimer des relevés de dons** -- Générez des relevés de dons imprimables pour l'année en cours ou l'année précédente, pour vos dossiers fiscaux.
+- **Imprimer des relevés de dons** -- Générez un relevé de dons imprimable pour toute année où vous avez donné, à des fins fiscales.
+- **S'engager envers une campagne** -- Lorsque votre église organise une campagne de dons et l'autorise, prenez ou modifiez un engagement depuis la carte de la campagne sur la page Dons.
 - **Gérer les modes de paiement** -- Enregistrez et gérez vos modes de paiement pour donner plus rapidement à l'avenir.
 
 Votre église peut limiter les années d'historique des dons que les membres voient, ou le masquer, et peut ajouter une note sur les dons affichée sur votre page Dons et vos relevés. Voir [Historique des dons](./donation-history.md#if-your-church-limits-giving-history).

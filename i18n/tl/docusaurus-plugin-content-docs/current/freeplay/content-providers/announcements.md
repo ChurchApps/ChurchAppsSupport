@@ -38,7 +38,7 @@ Kapag na-download na ang mga slide, lumilitaw ang item na **Announcements** mala
 - Pagkatapos ng huling slide, magsisimula muli ang loop sa una
 - Kung iisang video lang ang folder, paulit-ulit itong mag-p-play sa parehong lugar
 
-Nagpe-play ang loop mula sa mga file na naka-save sa device, kaya tuloy-tuloy itong tumatakbo kahit walang internet connection. Maaari mong gamitin ang parehong remote control gaya ng ibang content -- tingnan ang [Playing Content](./playing-content.md).
+Nagpe-play ang loop mula sa mga file na naka-save sa device, kaya tuloy-tuloy itong tumatakbo kahit walang internet connection. Maaari mong gamitin ang parehong remote control gaya ng ibang content -- tingnan ang [Playing Content](./playing-content.md). Pindutin ang **Back** para ihinto ang loop; bubukas ang screen na **Downloads** ng FreePlay, at isa pang **Back** ang layo ng sidebar.
 
 ## Pag-update ng mga Slide
 

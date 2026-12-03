@@ -74,6 +74,7 @@ Sundin ang gabay na [Page Editor](../website/page-editor.md) para:
 
 1. Magdagdag ng **Calendar** element sa isang pahina ng iyong B1 website para ipakita ang curated calendar
 2. Magdagdag ng **Groups Browser** (o **Group List**) element para makapagbrowse ang mga bisita ng mga available na grupo at matutunan kung paano sumali
+3. Para i-promote ang mga grupo mo sa bulletin o sa slide, i-click ang **Share** sa pahinang **Groups** (o sa pahina ng isang grupo) para makakuha ng link at QR code na magbubukas sa public groups page mo (o sa pahina ng grupong iyon). Tingnan ang [Sharing a Group Link](../groups/creating-groups.md#sharing-a-group-link)
 
 ## Hakbang 6: Karanasan ng Miyembro {#step-6-member-experience}
 
@@ -81,7 +82,8 @@ Puwedeng matuklasan, salihan, at salihan ng mga miyembro ang mga grupo mula sa k
 
 1. Nagbabrowse at sumasali ang mga miyembro sa mga grupo sa [B1.church](../../b1-church/groups/browsing-groups.md)
 2. Makikita ng mga miyembro ng grupo ang mga detalye, kalendaryo, at makakapag-post sa [mga usapan](../../b1-church/groups/conversations.md)
-3. Available din sa [B1 App](../../b1-church/groups/index.md) ang lahat ng feature ng grupo
+3. Puwedeng aprubahan o tanggihan ng mga group leader ang [mga join request](../../b1-church/groups/join-requests.md#approving-requests-as-a-leader) mismo mula sa pahina ng grupo
+4. Available din sa [B1 App](../../b1-church/groups/index.md) ang lahat ng feature ng grupo
 
 :::info
 Nakikita ng mga miyembro ang kanilang mga grupo, paparating na event, at mga usapan ng grupo sa web at mobile — laging magkakasabay ang lahat.

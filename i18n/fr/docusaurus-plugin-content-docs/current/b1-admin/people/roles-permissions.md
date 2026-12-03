@@ -26,7 +26,7 @@ Un rôle est un ensemble d'autorisations que vous attribuez à un ou plusieurs u
 Chaque rôle contrôle l'accès à des domaines précis de B1 Admin, notamment :
 
 - **Personnes** -- consultation et modification des fiches de membres. La section Notes d'une fiche de personne exige l'autorisation **Modifier les personnes**, et une autorisation distincte, **Voir les notes confidentielles**, contrôle l'accès à la section Notes confidentielles (pour le soin pastoral, l'historique personnel et les notes sensibles similaires). **Voir les noms des personnes uniquement** permet à quelqu'un de rechercher des personnes par nom (en ne voyant que le nom, la photo et le statut d'appartenance) sans accéder à l'annuaire complet. Combinée à **Voir la fréquentation** ou **Modifier la fréquentation**, elle permet à un bénévole d'ouvrir **Groupes** et de voir les listes de classe par nom ; avec **Modifier la fréquentation**, il peut aussi [enregistrer la fréquentation](../attendance/recording-attendance.md). Voir [Noms des personnes uniquement](../settings/roles-permissions.md#people-names-only).
-- **Dons** -- gestion des contributions et des rapports financiers. **Saisir les dons** est une option plus restreinte destinée aux équipes de comptage : elle permet de saisir des dons, mais uniquement dans les [lots](../donations/batches.md#who-can-change-a-batch) encore ouverts.
+- **Dons** -- gestion des contributions et des rapports financiers. **Saisir les dons** est une option plus restreinte destinée aux équipes de comptage : elle permet d'ouvrir un lot et de saisir des dons, mais uniquement dans les [lots](../donations/batches.md#who-can-change-a-batch) encore ouverts ; les lots fermés lui sont masqués.
 - **Fréquentation** -- enregistrement et consultation des données de fréquentation
 - **Formulaires** -- création et gestion des [formulaires personnalisés](../forms/creating-forms.md)
 - **Groupes** -- gestion des [appartenances aux groupes](../groups/group-members.md) et des calendriers
@@ -69,6 +69,6 @@ Appliquez le principe du moindre privilège : n'accordez à chaque rôle que les
 - **Responsables de groupe** -- accès aux [Groupes](../groups/creating-groups.md) uniquement
 - **Bénévoles du pointage** -- l'autorisation de fréquentation **Pointage**, dont a besoin le compte connecté à une [borne de pointage](../attendance/check-in.md)
 - **Équipe financière** -- accès aux [Dons](../donations/recording-donations.md) et aux rapports
-- **Équipe de comptage** -- **Saisir les dons** et **Voir les dons**, pour que les bénévoles puissent saisir l'offrande dans les lots ouverts sans voir les récapitulatifs des dons
+- **Équipe de comptage** -- **Saisir les dons** seulement, pour que les bénévoles puissent saisir l'offrande dans les lots ouverts sans voir les lots fermés, les récapitulatifs des dons ni l'historique des donateurs
 
 Consultez [Rôles et autorisations](../settings/roles-permissions.md) pour une présentation plus détaillée des autorisations relatives aux dons et aux personnes.

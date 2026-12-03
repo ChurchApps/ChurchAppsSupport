@@ -44,6 +44,12 @@ Open **My Requests** from the Me page ("Rooms and equipment you've asked for.").
 
 While a request is still pending, you can withdraw it with **Cancel request**. A confirmation asks "Cancel this request? This cannot be undone." — tap **Cancel request** to confirm or **Keep** to leave it.
 
+### Messaging Staff About a Request {#messaging-staff}
+
+To ask the church a question about a request, or answer one, tap **Message staff** on the request. A sheet opens with the messages between you and church staff about that request. Type your message and send it. Once there are messages, the link shows how many, for example **Messages (2)**.
+
+When staff reply, you get a notification that opens My Requests with that request's messages showing. Only you and the church's calendar staff can see these messages.
+
 You can also start a new request with the **Request an Event** button at the top of My Requests.
 
 :::info

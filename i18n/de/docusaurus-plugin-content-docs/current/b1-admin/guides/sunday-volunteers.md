@@ -23,7 +23,7 @@ Richten Sie Ihre Ehrenamtsteams ein, erstellen Sie wöchentliche Gottesdienstpl�
 
 Ordnen Sie Ihre Ehrenamtlichen in Teams, damit Sie Einsätze nach Dienstbereich verwalten können. Teams gehören innerhalb des Bereichs Dienst zu einem Dienstbereich.
 
-Folgen Sie den Anleitungen [Dienst](../serving/index.md) und [Gruppenmitglieder](../groups/group-members.md), um:
+Folgen Sie den Anleitungen [Dienstbereiche, Teams und Plantypen](../serving/ministries-and-teams.md) und [Gruppenmitglieder](../groups/group-members.md), um:
 
 1. im [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) **Dienst > Pläne** zu wählen und auf **Dienstbereich hinzufügen** zu klicken, um einen Dienstbereich anzulegen (z. B. „Sonntagmorgen“)
 2. den Reiter des Dienstbereichs auszuwählen und auf **Dienstteam erstellen** (oder **Neues Dienstteam**) zu klicken, um Teams wie „Lobpreisteam“, „Ton & Medien“, „Begrüßungsdienst“ oder „Ehrenamtliche Kinderarbeit“ hinzuzufügen
@@ -41,7 +41,7 @@ Folgen Sie der Anleitung [Lieder](../serving/songs.md), um:
 
 1. im Sprungmenü **Dienst > Lieder** zu wählen, auf **Lied hinzufügen** zu klicken und die Liederdatenbank nach Titel oder Interpret zu durchsuchen (oder auf **Manuell erstellen** zu klicken)
 2. für jedes Lied Arrangements mit Liedtexten und Tonarten hinzuzufügen
-3. externe Links zu YouTube-Aufführungen, Akkordblättern oder Notenblättern hinzuzufügen und, falls vorhanden, Probenaufnahmen hochzuladen
+3. externe Links zu YouTube-Aufführungen, Akkordblättern oder Notenblättern hinzuzufügen und, falls vorhanden, Probenaufnahmen oder Akkord-PDFs hochzuladen
 
 :::info
 Hier hinzugefügte Lieder können später in jeden Gottesdienstplan übernommen werden. Bauen Sie Ihre Bibliothek einmal auf und verwenden Sie sie jede Woche erneut.
@@ -55,9 +55,9 @@ Folgen Sie der Anleitung [Pläne](../serving/plans.md), um:
 
 1. im Sprungmenü **Dienst > Pläne** zu wählen, den Reiter Ihres Dienstbereichs auszuwählen und Ihren Plantyp zu öffnen (klicken Sie auf **Plantyp erstellen**, falls Sie noch keinen haben)
 2. auf **Neuer Plan** zu klicken und das **Gottesdienstdatum** auszuwählen. Um mehrere Sonntage auf einmal einzurichten, kopieren Sie einen früheren Plan, wählen **Wiederholen alle** und **Häufigkeit** und geben unter **Anzahl der Pläne** ein, wie viele es sein sollen
-3. auf der Planseite auf **Dienstteam verwalten** klicken, auf **Position hinzufügen** klicken, um jede Position anzulegen, und dann auf deren Link **Benötigte Personen** klicken, um Ehrenamtliche zuzuweisen
+3. auf der Planseite auf **Dienstteam verwalten** klicken, auf **Position hinzufügen** klicken, um jede Position anzulegen, und dann auf deren Link **Benötigte Personen** klicken, um Ehrenamtliche zuzuweisen. Die Auswahl zeigt, wann jede Person zuletzt gedient hat (**Zuletzt gedient**), und markiert alle, die **An diesem Tag im Einsatz** oder **Nicht verfügbar** sind, damit Sie [die Last verteilen](../serving/plans.md#choosing-who-to-assign) können
 4. im Bereich **Validierung** auf den Link **_N_ Ehrenamtliche benachrichtigen** klicken, damit die Ehrenamtlichen ihre Anfragen erhalten (siehe [Ehrenamtliche benachrichtigen](../serving/plan-validation.md#notifying-volunteers)). Ein grüner Punkt am Bild einer Person bedeutet, dass sie angenommen hat, ein roter Punkt, dass sie abgelehnt hat. Die Kachel **Antworten** auf der Planseite zählt angenommene, ausstehende und abgelehnte Einsätze
-5. aktivieren Sie [Erinnerungen für Ehrenamtliche](../serving/plans.md#volunteer-reminders) für den Plantyp, damit Ehrenamtliche vor jedem Gottesdienst per Push-Nachricht, E-Mail oder SMS erinnert werden
+5. aktivieren Sie [Erinnerungen für Ehrenamtliche](../serving/plans.md#volunteer-reminders) für den Plantyp, damit Ehrenamtliche vor jedem Gottesdienst per Push-Nachricht, E-Mail oder SMS erinnert werden. Aktivieren Sie im selben Abschnitt außerdem [Warnungen zu Lücken für Leitende](../serving/plans.md#leader-gap-alerts), damit die Leitenden Ihrer Dienstbereiche einige Tage im Voraus von offenen Positionen erfahren
 
 ## Schritt 4: Den Gottesdienstablauf gestalten {#step-4-build-the-service-order}
 
@@ -108,8 +108,8 @@ Zugewiesene Ehrenamtliche sehen ihre Pläne automatisch und können darauf antwo
 
 1. Ehrenamtliche sehen ihre Pläne auf [B1.church und in der B1-App](../../b1-church/plans/viewing-plans.md)
 2. Sie können Einsätze direkt von ihrem Telefon oder Computer aus annehmen oder ablehnen
-3. Sie können Sperrtermine für Wochen festlegen, in denen sie nicht verfügbar sind
-4. Pläne können für Proben ausgedruckt oder hinter der Bühne ausgehängt werden
+3. Sie können Sperrtermine für Wochen festlegen, in denen sie nicht verfügbar sind, sowie [Planungseinstellungen](../../b1-church/plans/viewing-plans.md#scheduling-preferences) festlegen und ihre angenommenen Dienstzeiten in ihrer eigenen Kalender-App abonnieren. Für Ehrenamtliche, die die App nicht nutzen, können Sie Sperrtermine auf der Seite des Teams eintragen (siehe [Sperrtermine](../serving/plans.md#block-out-dates))
+4. Pläne können für Proben ausgedruckt oder hinter der Bühne ausgehängt werden, mit einer Akkordseite für jedes Lied, wenn Sie **Akkordblätter einschließen** aktivieren
 5. Ehrenamtliche können offene Positionen über die [Anmeldeseite für Ehrenamtliche](../../b1-church/serving/volunteer-signup.md) durchsuchen und sich dafür anmelden
 
 :::tip
@@ -122,7 +122,7 @@ Ihr System zur Verwaltung der Ehrenamtlichen ist eingerichtet. Erstellen Sie jed
 
 ## Verwandte Artikel {#related-articles}
 
-- [Dienst](../serving/index.md) — Dienstbereiche und Dienstteams einrichten
+- [Dienstbereiche, Teams und Plantypen](../serving/ministries-and-teams.md) — Dienstbereiche, Dienstteams und Plantypen einrichten
 - [Gruppenmitglieder](../groups/group-members.md) — Teammitglieder hinzufügen und verwalten
 - [Pläne](../serving/plans.md) — Gottesdienstpläne erstellen und verwalten
 - [Gottesdienstablauf](../serving/service-order.md) — den Ablauf eines Gottesdienstes gestalten

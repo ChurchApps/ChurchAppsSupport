@@ -135,7 +135,7 @@ ChurchApps er multi-tenant ved design — én distribusjon kan være vert for et
 
 #### Legge til flere kirker
 
-1. I **B1 Admin** går du til **Settings → Manage Church → Switch Church → Create New**.
+1. Logg ut av **B1 Admin** og logg inn igjen. På skjermen for valg av kirke klikker du på **Register a New Church** og fyller inn navnet og adressen til den nye kirken. (Elementet **Switch Church** i profilmenyen viser bare kirker du allerede er medlem av.)
 2. Hver kirke har en unik **underdomene-slug** (f.eks. `firstchurch`, `gracecommunity`).
 3. Den nye kirken får sine egne data, medlemmer, nettsted og gavekonfigurasjon, fullt isolert fra andre kirker på samme instans.
 
@@ -165,7 +165,7 @@ Wildcard-egendomener krever en betalt Railway-plan. Stibasert ruting fungerer p�
 Giving konfigureres **per kirke i admin-grensesnittet**, ikke via miljøvariabler — slik kan hver kirke bruke sin egen forhandlerkonto.
 
 1. Hent utviklerlegitimasjon fra [Stripe](https://dashboard.stripe.com/) (Developers → API keys) eller [PayPal](https://developer.paypal.com/) (My Apps & Credentials).
-2. I B1 Admin går du til **Settings → Giving Settings**.
+2. I B1 Admin går du til **Settings** og åpner delen **Giving**.
 3. Velg leverandør, lim inn de offentlige og hemmelige nøklene, og konfigurer håndtering av gebyrer.
 4. Du kan eventuelt legge til `GOOGLE_RECAPTCHA_SECRET_KEY` på **Api**-tjenesten i Railway for å beskytte offentlige givskjemaer mot roboter.
 

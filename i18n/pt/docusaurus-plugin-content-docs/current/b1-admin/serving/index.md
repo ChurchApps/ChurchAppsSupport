@@ -26,9 +26,28 @@ Se você é administrador, as abas mostram os ministérios aos quais você perte
 
 A seção Servindo inclui estas áreas principais:
 
-- **[Planos](./plans.md)** -- Crie planos de culto para datas específicas e escale voluntários para as equipes. Os planos ajudam a organizar quem serve e quando, para que todos conheçam seu papel com antecedência. Configure [lembretes automáticos para voluntários](./plans.md#volunteer-reminders) por notificação push, e-mail ou SMS para que sua equipe seja avisada antes de cada culto, e use a **[Visão geral dos planos](./plans-overview.md)** para ver todas as escalas futuras de várias semanas em uma única grade.
-- **[Músicas](./songs.md)** -- Gerencie sua biblioteca de músicas de louvor com letras, arranjos e links externos. Sua equipe de louvor pode usá-la para se preparar para os próximos cultos.
-- **[Tarefas](./tasks.md)** -- Atribua e acompanhe tarefas para os membros da sua equipe em **Meu trabalho**.
+**Configuração**
+
+- **[Ministérios, Equipes e Tipos de Plano](./ministries-and-teams.md)** -- Crie os ministérios que organizam a página Servindo, as equipes de serviço das quais as posições são preenchidas e os tipos de plano que guardam os planos de cada culto recorrente. Aborda os líderes de ministério, as datas de bloqueio das equipes, as configurações dos tipos de plano e quem precisa de cada permissão.
+
+**Planejando os cultos**
+
+- **[Planos de Culto](./plans.md)** -- Crie planos de culto para datas específicas, adicione posições e escale voluntários das suas equipes. Configure [lembretes automáticos para voluntários](./plans.md#volunteer-reminders) por push, e-mail ou SMS, avise os líderes sobre [lacunas na escala](./plans.md#leader-gap-alerts) e imprima o plano.
+- **[Modelos de Plano](./plan-templates.md)** -- Salve uma vez a ordem do culto e as posições de um plano e aplique-as aos planos futuros com um clique.
+- **[Visão Geral dos Planos](./plans-overview.md)** -- Veja todas as posições de muitas semanas em uma única grade, preencha lacunas a partir da grade, faça a escala automaticamente e envie e-mail ou SMS a todas as pessoas escaladas.
+- **[Validação de Planos e Notificações](./plan-validation.md)** -- Identifique posições não preenchidas, conflitos de horário, conflitos com datas bloqueadas e incompatibilidades com as preferências; depois publique o plano e notifique os seus voluntários.
+- **[Ordem do Culto](./service-order.md)** -- Organize o fluxo do culto com seções, músicas, itens personalizados e conteúdo de lição, cronometre-o e vincule os itens aos voluntários que os conduzem.
+- **[Músicas](./songs.md)** -- Gerencie a sua biblioteca de músicas de louvor, organizada em categorias que você pode filtrar, com letras, arranjos, tons, áudio de ensaio, PDFs de cifras, importações do PraiseCharts e links externos. Exporte a sua biblioteca ou um relatório de uso de músicas com os números CCLI para o seu relatório à CCLI.
+
+**Lições e telas**
+
+- **[Agendando Lições](./scheduling-lessons.md)** -- Vincule o Lessons.church e outros provedores de currículo a um ministério e, em seguida, agende uma lição, uma série inteira ou um plano anual publicado em um tipo de plano, e ajuste cada lição às partes que a sua sala usa.
+- **[Conectando o FreePlay ao B1 Admin](./tv-pairing.md)** -- Exiba a lição agendada em uma TV da sala de aula com o aplicativo FreePlay.
+- **[Sinalização Digital](./digital-signage.md)** -- Envie a lição atual de um tipo de plano para uma TV do saguão com uma URL de feed ou uma programação do FreePlay.
+
+**Acompanhamento**
+
+- **[Tarefas](./tasks.md)** -- Atribua e acompanhe itens de ação para os membros da sua equipe em **Meu trabalho**, com datas de vencimento e lembretes.
 - **[Fluxos de trabalho](./workflows.md)** -- Movimente pessoas por uma sequência de etapas em um quadro Kanban visual, como o acompanhamento de novos visitantes ou um processo de membresia. As etapas podem executar ações automáticas (enviar um e-mail, aguardar alguns dias, adicionar a um grupo), e os cards avançam por botões de resultado, roteamento condicional ou gatilhos de evento e de agenda -- com relatórios integrados.
 
 ## Primeiros passos {#getting-started}
@@ -38,5 +57,5 @@ A seção Servindo inclui estas áreas principais:
 3. Clique em **Criar tipo de plano** (ou **Adicionar tipo de plano**) ou escolha um tipo de plano existente para começar a [criar planos de culto](./plans.md), ou explore as subseções [Músicas](./songs.md) e [Tarefas](./tasks.md).
 
 :::info
-Antes de criar planos, você precisará criar seus Ministérios na área Servindo e as Equipes dentro de cada Ministério. Selecione uma aba de ministério e clique em **Criar equipe de serviço** (ou **Nova equipe de serviço**) na lista **Equipes de serviço** para adicionar uma.
+Antes de criar planos, você precisará criar seus Ministérios na área Servindo e as Equipes dentro de cada Ministério. Selecione uma aba de ministério e clique em **Criar equipe de serviço** (ou **Nova equipe de serviço**) na lista **Equipes de serviço** para adicionar uma. [Ministérios, Equipes e Tipos de Plano](./ministries-and-teams.md) explica tudo isso, incluindo as permissões que cada etapa exige.
 :::

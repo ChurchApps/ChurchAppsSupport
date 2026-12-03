@@ -133,6 +133,10 @@ Directory opt-out नियंत्रित करता है कि लो�
 आप खुद को चुन नहीं सकते, इसलिए अपना रिकॉर्ड थोक में हटा या संपादित नहीं कर सकते।
 
 
+## थोक क्रिया वापस लेना {#undoing-a-bulk-action}
+
+**Set Membership Status**, **Set Marital Status**, **Set Gender**, **Set Directory Opt-Out**, **Set Campus**, **Add to Group**, **Remove from Group**, और **Delete** में से हर एक एक batch के रूप में दर्ज होती है। यदि उनमें से कोई गलत लोगों पर गई, तो **Edit Church Settings** अनुमति वाला एक प्रशासक **Settings > Batches** खोल सकता है, batch खोज सकता है (जैसे *Bulk update 42 people*), और 30 दिनों के भीतर **Undo** पर क्लिक करके हर प्रभावित रिकॉर्ड को पहले जैसा कर सकता है। थोक क्रिया के बाद जिस रिकॉर्ड को किसी ने संपादित किया है, उसे छोड़ दिया जाता है। **Set Custom Field** और **Add to Workflow** batch के रूप में दर्ज नहीं होते। देखें [Batches](../settings/batches.md)।
+
 ## सर्वोत्तम प्रथाएँ {#best-practices}
 
 - **छोटे से शुरू करें** -- सही बदलाव हो रहे हैं यह सुनिश्चित करने के लिए पहले कुछ रिकॉर्ड पर थोक क्रियाओं का परीक्षण करें

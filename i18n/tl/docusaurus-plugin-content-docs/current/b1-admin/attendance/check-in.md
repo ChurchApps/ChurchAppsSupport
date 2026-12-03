@@ -17,7 +17,7 @@ Sinusuportahan ng B1 Admin ang self check-in sa mga serbisyo sa pamamagitan ng k
 
 - Dapat na naka-configure ang iyong mga campus, oras ng serbisyo, at grupo sa [Attendance Setup](setup.md).
 - Kailangan mo ng [mga tao sa iyong database](../people/adding-people.md) na may mga [household](../people/adding-people.md#managing-households) na naka-set up para sabay-sabay na makapag-check in ang mga pamilya.
-- Kakailanganin mo ng tablet at, opsyonal, isang Brother label printer (tingnan ang [mga rekomendasyon sa hardware](#recommended-hardware) sa ibaba).
+- Kakailanganin mo ng tablet at, opsyonal, isang Brother o Zebra label printer (tingnan ang [mga rekomendasyon sa hardware](#recommended-hardware) sa ibaba).
 
 </div>
 
@@ -52,16 +52,16 @@ Kung may maraming campus ang iyong simbahan, kailangan mong ulitin ang setup par
 - **Malaking screen:** Samsung Galaxy Tab A8 10.5"
 - **Budget:** Amazon Fire HD 10
 
-**Mga printer** — gumagana ang check-in sa mga Brother label printer para sa pag-print ng name tag:
+**Mga printer** — nagpi-print ang check-in ng name tag sa mga Brother QL at Zebra label printer na nakakonekta sa parehong Wi-Fi network ng tablet. Inirerekomendang Brother models:
 
-- **Pinakamahusay:** Brother QL-1110NWB (sumusuporta sa maraming tablet sa pamamagitan ng Bluetooth at WiFi)
+- **Pinakamahusay:** Brother QL-1110NWB (sumusuporta sa maraming tablet sa pamamagitan ng WiFi)
 - **Maganda:** Brother QL-810W (sumusuporta sa maraming tablet sa pamamagitan ng WiFi)
 - **Budget:** Brother QL-1100 (WiFi lamang)
 
 **Mga label:** Brother DK-1201 (1-1/7" x 3-1/2")
 
 :::warning
-Tanging mga Brother label printer lamang ang compatible sa B1 Checkin app. Hindi gagana ang ibang brand ng printer para sa pag-print ng name tag.
+Gumagamit lamang ang B1 Checkin app ng Wi-Fi para hanapin ang mga printer; hindi ginagamit ang Bluetooth at USB na koneksyon, at hindi magpi-print ng name tag ang mga brand maliban sa Brother QL at Zebra. Tingnan ang [Printer Setup](../../b1-checkin/getting-started/printer-setup.md) para sa paghahanap ng printer, test print at diagnostics log, at ang [Kiosk Display](../../b1-checkin/getting-started/kiosk-display.md) para sa logo, kulay, idle screen at wika ng kiosk.
 :::
 
 :::info
@@ -119,7 +119,7 @@ Kinokontrol ng **Sign-up fields** checklist kung ano ang hinihingi ng registrati
 | Field | Hinihingi para sa | Kasama bilang default |
 |-------|-----------|---------------------|
 | **Title** | Bawat miyembro ng pamilya, bilang dropdown sa harap ng pangalan (Mr, Mrs, Miss, Ms, Dr, Prof, Rev, Pastor) | Hindi |
-| **Email** | Primary contact lamang | Oo (opsyonal) |
+| **Email** | Bawat miyembro ng pamilya. Kapag required, primary contact lamang ang kailangang maglagay nito. | Oo (opsyonal) |
 | **Phone** | Bawat miyembro ng pamilya. Kapag required, primary contact lamang ang kailangang maglagay nito. | Oo (opsyonal) |
 | **Household role** | Bawat miyembro ng pamilya maliban sa primary contact -- Spouse, Child, o Other. Ang primary contact ay head ng bagong household. Ang sinumang walang role ay sine-save bilang Other. | Oo (opsyonal) |
 | **Home address** | Minsan para sa pamilya -- street, address line 2, city, state, at zip. Kapag required, lahat maliban sa address line 2 ay kailangang punan. Sine-save ang address sa bawat miyembro ng pamilya. | Hindi |
@@ -128,8 +128,9 @@ Kinokontrol ng **Sign-up fields** checklist kung ano ang hinihingi ng registrati
 | **Marital status** | Primary contact lamang | Hindi |
 | **Grade** | Bawat miyembro ng pamilya (PreK hanggang 12, o Graduated) | Hindi |
 | **Comments** | Minsan, sa isang kahon sa ibaba ng mga miyembro ng pamilya (hanggang 1,000 characters) | Hindi |
+| **Photo** | Bawat miyembro ng pamilya, na may mga button na **Add Photo**, **Change Photo**, at **Remove Photo**. Ginugupit ng mga bisita ang larawan sa hugis na 4:3. Kapag required, primary contact lamang ang kailangang maglagay nito. | Hindi |
 
-Hindi kailanman sine-save ang mga field na naka-off, kahit ipadala pa ito ng isang tao sa sign-up sa ibang paraan. Sine-save ang comments bilang note sa record ng primary contact (nakalagay bilang "Guest sign-up"), kaya mababasa mo ito sa **Notes** section ng kanyang profile.
+Hindi kailanman sine-save ang mga field na naka-off, kahit ipadala pa ito ng isang tao sa sign-up sa ibang paraan. Nagiging profile photo ng bagong tao ang larawan, para makilala ng mga boluntaryo ang pamilya sa kiosk at sa check-out screen. Sine-save ang comments bilang note sa record ng primary contact (nakalagay bilang "Guest sign-up"), kaya mababasa mo ito sa **Notes** section ng kanyang profile.
 
 ### Pagdagdag ng Bisita sa Grupo {#adding-guests-to-a-group}
 
@@ -163,7 +164,7 @@ Idagdag ang registration link sa pahinang "Plan Your Visit" o "I'm New" ng websi
 
 ### Ano ang Mangyayari Pagkatapos Mag-sign Up ang Bisita {#what-happens-after-a-guest-signs-up}
 
-Unang hinahanap ng B1 ang mga taong nasa **People** na. Itinutugma ang miyembro ng pamilya sa umiiral nang tao kapag eksaktong isang tao lamang ang may parehong first name at parehong email o phone number. Ang batang inilagay nang walang email o phone ay itinutugma sa pamamagitan ng first name sa loob ng household na naitugma. Ginagamit muli ang mga naitugmang tao nang buo ang kanilang detalye -- hindi binabago ng sign-up ang kanilang mga detalye o membership status -- at anumang bagong tao ay sumasali sa naitugmang household.
+Unang hinahanap ng B1 ang mga taong nasa **People** na. Itinutugma ang miyembro ng pamilya sa umiiral nang tao kapag eksaktong isang tao lamang ang may parehong first name at parehong email o phone number. Ang batang inilagay nang walang email o phone ay itinutugma sa pamamagitan ng first name sa loob ng household na naitugma. Ginagamit muli ang mga naitugmang tao nang buo ang kanilang detalye -- hindi binabago ng sign-up ang kanilang mga detalye, photo, o membership status -- at anumang bagong tao ay sumasali sa naitugmang household.
 
 Kapag walang natugma, lumilikha ang sign-up ng bagong household na pinangalanan ayon sa last name ng primary contact, na may person record para sa bawat miyembro ng pamilya. Lahat ng bago ay idinadagdag sa **People** na may membership status na **Visitor**, kasama ang primary contact bilang head ng household.
 
@@ -171,6 +172,26 @@ Ang mga naitugma at bagong tao ay idinadagdag sa grupong pinili mo (kung wala pa
 
 Para awtomatikong i-follow up sila, magdagdag ng [workflow trigger](../serving/workflows.md#triggers) gaya ng **Person · Created** na may kondisyong *Membership Status is Visitor*, o **Group · Member Joined** para sa grupong pinili mo sa itaas.
 
+## Anunsiyo sa Check-In {#check-in-announcement}
+
+Maaari mong ipakita sa mga pamilya ang maikling mensahe sa kiosk bago sila pumili kung sino ang ica-check in, gaya ng pagbabago ng kuwarto, espesyal na event ngayong linggo, o paalala na lagyan ng label ang diaper bag.
+
+1. Sa B1 Admin, buksan ang [Jump menu](../introduction.md#getting-around-with-the-jump-menu), i-expand ang **Mobile**, at i-click ang **B1 CheckIn**. Kailangan mo ng permiso na **Edit Church Settings**.
+2. Sa **Check-in announcement** card, i-type ang iyong mensahe sa **Announcement** box (hanggang 500 characters).
+3. I-click ang **Save**.
+
+Sa kiosk, makikita ng bawat pamilya ang mensahe sa isang **Announcement** window pagkatapos nilang piliin ang kanilang pangalan, bago ang household screen. Tina-tap nila ang **OK** para magpatuloy. Isang beses lamang lumalabas ang window sa bawat pamilya: ang pagbalik sa household screen para magdagdag ng bisita o magpalit ng kuwarto ay hindi ito muling ipapakita, pero makikita ito ng susunod na pamilya. Plain text ang anunsiyo, at walang naitatala kapag tina-tap ng pamilya ang **OK**.
+
+Para i-off ang anunsiyo, burahin ang laman ng **Announcement** box at i-click ang **Save**. Iisa lang ang anunsiyo para sa buong simbahan, at lumalabas ito sa bawat kiosk at sa bawat serbisyo.
+
+:::tip
+Kinukuha ng mga kiosk ang anunsiyo kapag napili ang isang serbisyo. Pagkatapos mo itong baguhin, piliin muli ang serbisyo sa kiosk (o i-restart ang app) para makuha ang bagong teksto.
+:::
+
+Tingnan ang [Reviewing Your Household](../../b1-checkin/check-in/household-review.md#check-in-announcement) para sa nakikita ng mga pamilya.
+
 ## Ano ang Naitatala {#what-gets-recorded}
 
 Bawat check-in ay lumilikha ng attendance record sa B1 Admin. Makikita mo ang mga record na ito sa [Attendance](tracking-attendance.md) page at sa mga session ng bawat [grupo](../groups/group-members.md), katulad ng manu-manong inilagay na attendance. Walang pagkakaiba sa paraan ng pagpapakita ng datos -- parehong pinagmumulan ay napupunta sa parehong mga ulat.
+
+Ang mga kiosk check-in ay nagtatala rin ng mga detalyeng wala sa manual na attendance: ang oras ng check-in, ang uri ng check-in (Member, Guest, o Volunteer), **sino ang nag-check in sa pamilya**, at, pagkatapos ng pickup, ang oras ng check-out at kung sino ang sumundo sa bata. Makikita ang mga ito sa attendance list ng session at sa attendance history ng bawat tao. Tingnan ang [Check-In Details](recording-attendance.md#check-in-details).

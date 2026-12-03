@@ -74,6 +74,7 @@ description: "在 B1 Admin 中设置小组、查经班和事工团队，然后�
 
 1. 在 B1 网站的页面中添加 **Calendar** 元素，以显示精选日历
 2. 添加 **Groups Browser**（或 **Group List**）元素，让访客可以浏览可加入的小组，并了解如何参与
+3. 若要在周报或幻灯片中宣传你的小组，请在 **Groups** 页面（或某个小组的页面）上点击 **Share**，获取一个链接和二维码，它们会打开你的公开小组页面（或该小组的页面）。参见[分享小组链接](../groups/creating-groups.md#sharing-a-group-link)
 
 ## 步骤 6：会员体验 {#step-6-member-experience}
 
@@ -81,7 +82,8 @@ description: "在 B1 Admin 中设置小组、查经班和事工团队，然后�
 
 1. 会员可以在 [B1.church](../../b1-church/groups/browsing-groups.md) 上浏览并加入小组
 2. 小组成员可以查看详情和日历，并在[讨论](../../b1-church/groups/conversations.md)中发帖
-3. 所有小组功能也可在 [B1 App](../../b1-church/groups/index.md) 中使用
+3. 小组负责人可以直接在小组页面上批准或拒绝[加入申请](../../b1-church/groups/join-requests.md#approving-requests-as-a-leader)
+4. 所有小组功能也可在 [B1 App](../../b1-church/groups/index.md) 中使用
 
 :::info
 会员无论在网页还是手机上，都能看到自己的小组、即将举行的活动和小组讨论——所有内容保持同步。

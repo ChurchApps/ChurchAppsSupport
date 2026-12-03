@@ -26,7 +26,7 @@ VOMOs Zapier-app har fire øyeblikkelige utløsere og fire handlinger. Oppskrift
 
 | Retning | Utløser | Handling |
 |---|---|---|
-| VOMO → B1 | VOMO-medlemskap (opprettet) | B1: Finn person → Opprett person (hvis ny) |
+| VOMO → B1 | VOMO-medlemskap (opprettet) | B1: Finn eller opprett person |
 | VOMO → B1 | VOMO-innsjekking ved kiosk | B1: Legg til gruppemedlem i gruppen «Tjener nå», eller registrer som oppmøte |
 | B1 → VOMO | B1 `person.created` | VOMO: Finn organisator (etter e-post); ellers egendefinert steg |
 | Begge | VOMO-deltakelse (påmeldinger) | B1: Legg til gruppemedlem i prosjektspesifikk gruppe |
@@ -47,10 +47,10 @@ VOMO-handlingene er begrenset til å **utarbeide prosjekter** og **finne** eksis
 ### 2. Bygg Zapen for medlemskapssynkronisering {#2-build-the-membership-sync-zap}
 
 1. **Utløser**: VOMO: Medlemskap (hendelse = `created`).
-2. **Handling**: B1.church: Finn person, med treff på e-post.
+2. **Handling**: B1.church: Finn eller opprett person, med treff på e-post (map fornavn, etternavn og e-post for frivillige som er nye).
 3. **Handling**: B1.church: Legg til gruppemedlem, og legg til personen fra steg 2 i den riktige frivillig-gruppen.
 
-   B1s *Finn person* stopper Zapen med feilen «No person found» når ingen samsvarer. For frivillige som ikke finnes i B1 ennå, slår du på Zapiers feilhåndtering for steget Finn person, og kjører B1.church: Opprett person og deretter Legg til gruppemedlem i feilbanen.
+   *Finn eller opprett person* samsvarer med hele e-postadressen og legger frivilligen til i B1 når ingen har den, så frivillige som ikke finnes i B1 ennå, trenger ikke et eget steg.
 4. Slå på. Nye VOMO-frivillige vises nå i B1 med riktig gruppemedlemskap.
 
 ### 3. (Valgfritt) Bygg Zapen for innsjekking ved kiosk {#3-optional-build-the-kiosk-check-in-zap}
@@ -58,8 +58,8 @@ VOMO-handlingene er begrenset til å **utarbeide prosjekter** og **finne** eksis
 1. **Utløser**: VOMO: Kiosk
 2. **Handling**: B1.church: Finn person (etter e-post)
 3. **Handling**: ditt valg:
-   - *Hvis du behandler det som oppmøte*: Webhooks by Zapier POST til B1s endepunkt `/attendance/visits` (B1s Zapier-app har ennå ingen førsteklasses handling *Registrer oppmøte*). B1-[API-nøkkelen](/docs/developer/api/api-keys) legges i headeren `Authorization: Bearer cak_…`.
-   - *Hvis du behandler det som gruppemedlemskap*: B1.church: Legg til gruppemedlem med gruppen «Tjener nå (i dag)», og en andre Zap senere samme dag fjerner dem via en planlagt opprydding.
+   - *Hvis du behandler det som oppmøte*: Webhooks by Zapier POST til B1s endepunkt `/attendance/visits` (B1s Zapier-app har ingen handling *Registrer oppmøte*). B1-[API-nøkkelen](/docs/developer/api/api-keys) legges i headeren `Authorization: Bearer cak_…`.
+   - *Hvis du behandler det som gruppemedlemskap*: B1.church: Legg til gruppemedlem med gruppen «Tjener nå (i dag)», og en andre Zap senere samme dag fjerner dem med B1.church: Fjern gruppemedlem.
 
 ## Vanlige oppskrifter {#common-recipes}
 
@@ -69,7 +69,7 @@ VOMO-handlingene er begrenset til å **utarbeide prosjekter** og **finne** eksis
 - **Handling**: Filter by Zapier på prosjekt-ID, deretter
 - **Handling**: B1.church: Legg til gruppemedlem i en B1-gruppe som speiler VOMO-prosjektets navn.
 
-Når VOMO-prosjektet er avsluttet, tøm B1-gruppen manuelt (eller kombiner dette med en utløser for *Deltakelse slettet* som fjerner dem).
+Når VOMO-prosjektet er avsluttet, tøm B1-gruppen manuelt (eller kombiner dette med en utløser for *Deltakelse slettet* og B1.church: Fjern gruppemedlem).
 
 ### Send en «takk for påmeldingen»-tekst via SMS {#send-a-thanks-for-signing-up-text-via-sms}
 

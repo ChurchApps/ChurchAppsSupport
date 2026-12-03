@@ -76,6 +76,10 @@ Nå kobler du alt sammen ved å installere innsjekkingsappen på et nettbrett.
 
 Se hele artikkelen [Innsjekking](../attendance/check-in.md) for detaljerte oppsettstrinn.
 
+:::tip
+To valgfrie tillegg for søndag morgen: lag egne navnelapper i [etikettdesigneren](../attendance/labels.md) (den kan skrive ut et barns alder eller klassetrinn, et frivilligmerke, og navnet og telefonnummeret til voksenpersonen som sjekket barnet inn), og angi en [innsjekkingsmelding](../attendance/check-in.md#check-in-announcement) som familiene ser på kiosken før de velger hvem de vil sjekke inn.
+:::
+
 ## Steg 5: Skaff maskinvaren {#step-5-get-your-hardware}
 
 Du trenger et nettbrett til kiosken, og eventuelt en Brother-etikettskriver for navnelapper.
@@ -99,6 +103,8 @@ Gjør en testkjøring før søndag morgen:
 4. Sjekk inn et barn og kontroller at:
    - Oppmøtet vises i B1 Admin under **People > Attendance**
    - Hvis du bruker en skriver, skrives navnelappen ut riktig
+   - Oppmøtet for barnets økt i B1 Admin viser tidspunktet for **Checked In** og **Checked In By** (se [Detaljer om innsjekking](../attendance/recording-attendance.md#check-in-details))
+5. Ved en bemannet stasjon sjekker du barnet ut og bekrefter at økten nå viser **Checked Out** og **Picked Up By**. Se [Utsjekking](../../b1-checkin/check-in/checking-out.md).
 
 :::tip
 Lær opp frivillige i velkomstteamet i innsjekkingsprosessen før dere starter. En rask gjennomgang på 5 minutter er vanligvis alt som trengs.

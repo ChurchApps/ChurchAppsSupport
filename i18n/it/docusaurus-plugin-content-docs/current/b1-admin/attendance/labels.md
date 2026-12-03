@@ -50,11 +50,39 @@ In cima all'editor puoi impostare:
 
 Un'etichetta è composta da blocchi, cioè singoli elementi di contenuto posizionati sull'etichetta. Fai clic su un pulsante nel pannello **Aggiungi blocco** per aggiungerne uno:
 
-- **Campi** — inseriscono un valore al momento della stampa. I cartellini con nome offrono **Nome visualizzato**, **Nome**, **Cognome**, **Soprannome**, **Note del cartellino** (le note nella scheda della persona), **Compleanno questa settimana** (vero quando il compleanno della persona cade entro 3 giorni prima o dopo la data del check-in), **Sessioni** (gli orari dei culti e le sale a cui si sono registrati), **Codice di sicurezza**, **Data** e **Nome della chiesa**. I tagliandi di ritiro offrono **Bambini**, **Bambini e allergie**, **Codice di sicurezza**, **Data** e **Nome della chiesa**.
+- **Campi** — inseriscono un valore al momento della stampa. I cartellini con nome e i tagliandi di ritiro offrono campi diversi (vedi [Campi dei cartellini con nome e dei tagliandi di ritiro](#nametag-and-pickup-slip-fields) più sotto).
 - **Testo** — testo statico che digiti (per titoli, etichette o istruzioni)
 - **Codice a barre** — un codice a barre Code 128 o Code 39 di un campo, come il codice di sicurezza
 - **Codice QR** — un codice QR di un campo
 - **Riquadro** — un rettangolo con colore di riempimento e bordo facoltativi
+
+### Campi dei cartellini con nome e dei tagliandi di ritiro {#nametag-and-pickup-slip-fields}
+
+I cartellini con nome offrono questi campi:
+
+| Campo | Cosa viene stampato |
+|-------|-------------|
+| **Nome visualizzato**, **Nome**, **Cognome**, **Soprannome** | Il nome della persona dalla sua scheda |
+| **Note del cartellino** | Le **Note del cartellino** nella scheda della persona, ad esempio allergie |
+| **Compleanno questa settimana** | `true` quando il compleanno della persona cade entro 3 giorni prima o dopo la data del check-in (utile in una condizione) |
+| **Età** | L'età della persona in anni interi. I bambini sotto i 2 anni vengono stampati in mesi, ad esempio `18 mesi`. Vuoto se non c'è una data di nascita registrata. |
+| **Classe** | La classe nella scheda della persona, ad esempio `PreK` o `3` |
+| **Data di nascita** | La data di nascita della persona, nel formato data del tablet del kiosk |
+| **Tipo di check-in** | **Membro**, **Ospite** o **Volontario**, come scelto nella schermata del nucleo familiare al kiosk |
+| **Registrato da (nome)** | Il nome dell'adulto che ha registrato la famiglia al kiosk |
+| **Registrato da (telefono)** | Il numero di telefono di quell'adulto (cellulare, poi casa, poi lavoro) |
+| **Sessioni** | Gli orari dei culti e le sale a cui la persona si è registrata |
+| **Codice di sicurezza**, **Data**, **Nome della chiesa** | Il codice di sicurezza per il ritiro, la data di oggi e il nome della tua chiesa |
+
+I tagliandi di ritiro offrono **Bambini**, **Bambini e allergie**, **Codice di sicurezza**, **Data** e **Nome della chiesa**.
+
+Il cartellino con nome predefinito che viene stampato quando non hai modelli non include Età, Classe, Data di nascita, Tipo di check-in o Registrato da. Per stamparli, aggiungili a un modello tuo.
+
+**Registrato da** è la persona il cui nome o numero di telefono la famiglia ha cercato al kiosk, ma solo quando quella persona è chiaramente un adulto: non contrassegnata come **Bambino** nel nucleo familiare, e con 18 anni o più secondo la data di nascita oppure con il ruolo **Capofamiglia** o **Coniuge** quando non c'è una data di nascita registrata. Se è stato cercato il nome di un bambino, o se nulla indica che la persona è un adulto, questi due campi vengono stampati vuoti. Aggiungi una **Condizione** di **Non è vuoto** così una riga "Registrato da" vuota non viene stampata.
+
+:::tip
+Usa **Tipo di check-in** per rendere diversi i badge dei volontari. Ad esempio, aggiungi un riquadro o un blocco di testo "VOLONTARIO" con la condizione **Tipo di check-in** **Uguale a** **Volontario**, oppure mostra un blocco "Benvenuto!" solo per gli ospiti.
+:::
 
 ### Posizionare e stilizzare i blocchi {#positioning-and-styling-blocks}
 
@@ -65,7 +93,7 @@ Trascina un blocco sull'etichetta per spostarlo, oppure fai clic su di esso e us
 - **Allineamento** — Sinistra, Centro o Destra
 - **Simbologia** e **Valore** — per codici a barre e codici QR
 - **Riempimento** e **Bordo** — per i riquadri
-- **Condizione** — **Sempre** mostra il blocco. Scegli un campo per mostrare il blocco solo quando quel campo **Non è vuoto**, **È vuoto**, **Uguale a** o **Diverso da** un valore. Ad esempio, mostra le note del cartellino solo se sono compilate, oppure mostra una grafica di compleanno solo quando **Compleanno questa settimana** è uguale a `true`.
+- **Condizione** — **Sempre** mostra il blocco. Scegli un campo per mostrare il blocco solo quando quel campo **Non è vuoto**, **È vuoto**, **Uguale a** o **Diverso da** un valore. Ad esempio, mostra le note del cartellino solo se sono compilate, oppure mostra una grafica di compleanno solo quando **Compleanno questa settimana** è uguale a `true`. Quando il campo della condizione è **Tipo di check-in**, il **Valore** è un elenco di **Membro**, **Ospite** e **Volontario** invece di una casella di testo, e corrisponde a prescindere dalla lingua usata dal kiosk.
 
 Fai clic su **Rimuovi blocco** per eliminare il blocco selezionato.
 

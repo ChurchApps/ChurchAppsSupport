@@ -132,6 +132,9 @@ Slettede personer forsvinner fra katalogen, gruppene og søkene dine. Bruk bare 
 
 Du kan ikke velge deg selv, så du kan ikke slette eller masseredigere din egen post i bulk.
 
+## Angre en masseoperasjon {#undoing-a-bulk-action}
+
+**Sett medlemsstatus**, **Sett sivilstatus**, **Sett kjønn**, **Sett valg om å stå utenfor katalogen**, **Sett kampus**, **Legg til i gruppe**, **Fjern fra gruppe** og **Slett** registreres hver som en batch. Hvis en av dem gikk til feil personer, kan en administrator med **Edit Church Settings** åpne **Settings > Batches**, finne batchen (for eksempel *Bulk update 42 people*), og klikke **Angre** innen 30 dager for å sette alle berørte poster tilbake slik de var. Poster som noen har redigert etter masseoperasjonen, hoppes over. **Sett egendefinert felt** og **Legg til i arbeidsflyt** registreres ikke som batcher. Se [Batcher](../settings/batches.md).
 
 ## Beste praksis {#best-practices}
 

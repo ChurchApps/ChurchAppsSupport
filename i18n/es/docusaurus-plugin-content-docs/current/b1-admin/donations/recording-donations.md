@@ -17,7 +17,7 @@ Registrar donaciones en B1 Admin se hace a través del sistema de lotes. Usted c
 - Configure sus [fondos](funds.md) para poder asignar las donaciones a las categorías correctas
 - Cree un [lote](batches.md) para contener las donaciones que va a ingresar
 - Asegúrese de que los donantes estén en su [directorio de personas](../people/adding-people.md) para poder buscarlos al ingresar los donativos
-- Necesita **Editar donaciones**, o **Ingresar donaciones** junto con **Ver donaciones**, para ingresar donativos en un lote (consulte [Quién puede modificar un lote](batches.md#who-can-change-a-batch))
+- Necesita **Editar donaciones**, o **Ingresar donaciones** para un lote que aún esté abierto, para ingresar donativos en un lote (consulte [Quién puede modificar un lote](batches.md#who-can-change-a-batch))
 
 </div>
 
@@ -35,6 +35,18 @@ Registrar donaciones en B1 Admin se hace a través del sistema de lotes. Usted c
 2. Después de seleccionar una persona, el formulario de ingreso muestra los campos **Fecha** (que comienza con la fecha del lote), **Método** (Cheque, Efectivo, Tarjeta o En especie), **Fondo** (se muestra cuando su iglesia tiene más de un fondo), **Memo (se imprime en el estado)**, **Notas (internas)**, **Monto** y **N.º de cheque** (o **Últimos 4 dígitos** para donativos con tarjeta, o **Artículo** para describir un donativo en especie; los donativos en efectivo no tienen campo de detalle). Haga clic en **Cambiar** junto al nombre del donante para elegir a otra persona.
 3. Complete los datos y haga clic en **Añadir donación** (o presione Enter). Si el monto está vacío o es cero, el formulario le pedirá ingresar un monto mayor que cero en lugar de guardar.
 4. La donación se añade a la lista de donaciones, y el formulario se reinicia para que pueda ingresar la siguiente. La fecha, el método, el fondo, el memo y las notas se mantienen como los configuró, así que una pila de cheques similares solo necesita el donante, el monto y el número de cheque.
+
+El primer donativo que ingrese comienza con la fecha del lote. Si cambia la fecha, el siguiente donativo comienza con la fecha que usó, ya sea que lo ingrese en el panel de ingreso rápido o en el editor completo de donaciones, hasta que salga del lote.
+
+### Agregar a un donante que todavía no está en la base de datos
+
+Si la búsqueda de donantes no encuentra a nadie, el panel muestra **No records found** con un enlace **Add New Person**.
+
+1. Haga clic en **Add New Person**.
+2. Introduzca el **First Name** y el **Last Name** del donante y, opcionalmente, su **Email**, y luego haga clic en **Add**. Si B1 encuentra personas que podrían ser ya ese donante, las enumera para que elija **Use Existing** o **Create Anyway**.
+3. La nueva persona queda seleccionada como donante de inmediato, así que puede terminar de ingresar el donativo sin salir del lote.
+
+El mismo enlace aparece en la búsqueda de donantes del editor completo de donaciones. Solo se ofrece a las personas que pueden editar registros de personas; los demás pueden seguir buscando donantes existentes.
 
 :::tip ¿Memo o Notas?
 El **Memo** se imprime en el estado de donación y en el recibo del donante, junto al donativo. Úselo para lo que el donante debe ver, como el propósito de un donativo destinado a un fin específico ("Viaje de jóvenes"). Las **Notas** son solo para su personal y nunca se imprimen. Cuando alguien da en línea, lo que escribe en el cuadro de memo del formulario de donación se guarda como el memo del donativo.
@@ -85,7 +97,7 @@ El donativo se guarda en el lote de esa fecha. Si todavía no existe un lote par
 
 A veces un mismo donante da a más de un fondo en una sola transacción. Para manejarlo:
 
-1. Debajo del panel de ingreso, haga clic en el enlace del **editor completo de donaciones** (o haga clic en **Editar** en la fila de una donación existente). Un donativo nuevo comienza con la fecha del lote.
+1. Debajo del panel de ingreso, haga clic en el enlace del **editor completo de donaciones** (o haga clic en **Editar** en la fila de una donación existente). Un donativo nuevo comienza con la fecha del lote, o con la fecha del último donativo que ingresó si la cambió.
 2. En el editor completo, introduzca un monto y un fondo, luego haga clic en **Añadir más** para agregar otro fondo y monto. El total se calcula a partir de los montos de cada fondo.
 3. Haga clic en **Guardar**. Un donativo sin monto en ningún fondo no se guarda; el editor le pedirá un monto mayor que cero.
 
@@ -101,22 +113,37 @@ Para editar una donación, haga clic en el botón **Editar** de su fila en el lo
 La línea debajo del nombre del lote en la parte superior de la página se actualiza automáticamente para mostrar la fecha del lote, el número de donativos y el monto combinado en dólares a medida que añade o edita registros. Úselo para conciliar con su boleta de depósito.
 :::
 
+### Mover un donativo a otro lote
+
+Si un donativo se ingresó en el lote equivocado, no necesita eliminarlo y volver a ingresarlo. Haga clic en **Editar** en el donativo y use el menú desplegable **Batch** del editor. Enumera todos los lotes abiertos, del más reciente al más antiguo, como "Nov 1, 2025 – Sunday Offering" (o solo la fecha para un lote sin nombre), además del lote actual del donativo aunque ese esté cerrado. Elija el lote correcto y haga clic en **Guardar**. Los totales de ambos lotes se actualizan y, como es una edición y no un donativo nuevo, no vuelve a iniciar ningún [flujo de trabajo](../serving/workflows.md#triggers) de **Donación · Creada**.
+
+Las personas con **Ingresar donaciones** solo pueden mover un donativo entre dos lotes abiertos; **Editar donaciones** puede moverlo a cualquier lugar.
+
+## Estados del donativo {#gift-statuses}
+
+La mayoría de los donativos no tienen insignia: están completos y cuentan en todas partes. Los donativos en línea pueden tener una de estas insignias en la lista de lotes y en la impresión del lote:
+
+- **Pendiente** -- un donativo bancario (ACH) que Stripe todavía está liquidando. El monto aparece en naranja y ya está incluido en el total del lote. Se completa por sí solo cuando el pago se acredita.
+- **Reembolsado** -- el donativo fue reembolsado a través de la pasarela (vea más abajo) o el donante ganó una disputa de tarjeta. El monto aparece tachado y se excluye del total del lote, de los totales por fondo, de los informes y de los estados de cuenta.
+
+Un cobro recurrente que la pasarela no pudo cobrar no aparece en ningún lote; va a [Donativos fallidos](failed-gifts.md).
+
 ## Reembolsar una donación {#refunding-a-donation}
 
-Si se le cobró a un donante por error o pide que le devuelvan su dinero, puede reembolsar una donación completada directamente desde su pantalla de edición, sin necesidad de ir al panel de su pasarela de pagos.
+Si se le cobró a un donante por error o pide que le devuelvan su dinero, puede reembolsar una donación completada directamente desde su pantalla de edición, sin necesidad de ir al panel de su pasarela de pagos. Los reembolsos desde B1 Admin están disponibles para **Stripe**; para otros proveedores, reembolse el pago en el propio panel del proveedor.
 
 1. Abra la donación y haga clic en **Editar**.
 2. Haga clic en el botón **Reembolsar** junto a Eliminar, en la parte inferior del formulario.
 3. Confirme el cuadro de diálogo: "¿Reembolsar esta donación en su totalidad a través de la pasarela de pagos? Esta acción no se puede deshacer."
 
-La donación se reembolsa en su totalidad a través de la pasarela de pagos original y se marca como **Reembolsada** en sus listas de donaciones.
+La donación se reembolsa en su totalidad a través de la pasarela de pagos original y se marca como **Reembolsada** en sus listas de donaciones. Si Stripe rechaza el reembolso (por ejemplo, el cobro ya se reembolsó en el panel de Stripe), el mensaje de la pasarela aparece en rojo en la parte superior del formulario y el donativo queda como estaba.
 
 :::warning
 Los reembolsos son solo totales: no hay forma de reembolsar un monto parcial desde B1 Admin. Además, el reembolso no se puede deshacer una vez confirmado.
 :::
 
 :::info
-El botón **Reembolsar** solo aparece para las donaciones pagadas en línea (que tienen una transacción en la pasarela) y que todavía están en estado **Completada**. Las donaciones ingresadas manualmente (efectivo, cheque) no tienen una transacción en la pasarela que reembolsar; edítelas o elimínelas en su lugar.
+El botón **Reembolsar** solo aparece a las personas con **Editar donaciones**, y únicamente para las donaciones pagadas en línea (que tienen una transacción en la pasarela) y que todavía están en estado **Completada**. Las donaciones ingresadas manualmente (efectivo, cheque) no tienen una transacción en la pasarela que reembolsar; edítelas o elimínelas en su lugar.
 :::
 
 ## Imprimir un recibo de un solo donativo {#printing-a-receipt-for-one-gift}
@@ -124,13 +151,13 @@ El botón **Reembolsar** solo aparece para las donaciones pagadas en línea (que
 Cuando alguien entrega un cheque, paga un evento o una camiseta, o una organización visitante trae una donación, puede imprimir un recibo solo para ese donativo, en lugar de para un lote completo o un estado de fin de año.
 
 1. Abra el lote que contiene la donación.
-2. Haga clic en **Recibo** junto a **Editar** en la fila de la donación. También puede hacer clic en **Recibo** en la parte inferior del formulario Editar donación.
+2. Haga clic en **Recibo** junto a **Editar** en la fila de la donación. Cualquiera que pueda abrir el lote ve **Recibo**, incluso si no puede editar donativos. También puede hacer clic en **Recibo** en la parte inferior del formulario Editar donación.
 3. Haga clic en **Imprimir**, o en **Cerrar** para volver.
 
-El recibo usa el mismo diseño que el estado de donación: su iglesia y el donante (o "Anónimo"), la fecha y el método del donativo, cada fondo y monto, el memo del donativo (si tiene uno), su Nota de donación, y el bloque de recibo oficial si ha configurado un **Formato del estado** (consulte [Estados de donación](giving-statements.md)). El número de recibo de ese bloque es el ID de la donación.
+El recibo usa el mismo diseño que el estado de donación: su iglesia y el donante (o "Anónimo"), la fecha y el método del donativo, cada fondo y monto, el memo del donativo (si tiene uno), el **Número de donante** del donante (si tiene uno), su Nota de donación, y el bloque de recibo oficial si ha configurado un **Formato del estado** (consulte [Estados de donación](giving-statements.md)). El número de recibo de ese bloque es el ID de la donación. En el formato **Standard**, su **Tax ID** y su **Dirección de la organización** se imprimen en el recuadro de la organización cuando los haya completado (consulte [Configuración del estado](giving-statements.md#statement-settings)).
 
 :::info
-La redacción "sin bienes ni servicios" solo se imprime cuando todos los fondos del donativo están marcados como deducibles de impuestos. Si alguna parte del donativo fue a un fondo no deducible de impuestos, como una cuota de evento o una compra, el recibo omite esa redacción para que se lea como un pago y no como un donativo caritativo.
+La redacción "sin bienes ni servicios" (o su propio **Descargo fiscal**, si ha configurado uno) solo se imprime cuando todos los fondos del donativo están marcados como deducibles de impuestos. Si alguna parte del donativo fue a un fondo no deducible de impuestos, como una cuota de evento o una compra, el recibo omite esa redacción para que se lea como un pago y no como un donativo caritativo.
 :::
 
 :::tip
@@ -140,4 +167,5 @@ Las donaciones en línea ya reciben automáticamente un correo de agradecimiento
 ## Próximos pasos {#next-steps}
 
 - Revise sus registros con los [Informes de donaciones](donation-reports.md) para verificar su exactitud
+- Abra el registro de un donante para ver todo lo que ha dado e imprimir un solo estado: consulte [Donativos en el registro de una persona](person-giving.md)
 - Al final del año, genere los [Estados de donación](giving-statements.md) para sus donantes

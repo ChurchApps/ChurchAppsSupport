@@ -29,7 +29,7 @@ Når du går til **Donations > Batches**, ser du en liste over batchene dine. Hv
 - **Total** – samlet beløp i dollar
 - **Status** – **Open** eller **Closed** (se [Lukke og gjenåpne en batch](#closing-and-reopening-a-batch))
 
-Over listen lar årsknapper deg vise bare batcher fra ett år, eller alle batcher med **All**. Et sammendrag på én linje viser antall batcher, antall gaver og totalbeløpet for batchene som vises.
+Over listen lar årsknapper deg vise bare batcher fra ett år, eller alle batcher med **All**. Ved siden av dem filtrerer statusknappene **All**, **Open** og **Closed** listen etter status. Siden åpnes på **Open**, slik at du ser batchene som fortsatt jobbes med, og avsluttede batcher er ett klikk unna under **Closed** eller **All**. Hvis alle batcher er lukket, sier listen det og peker deg til **All**. Et sammendrag på én linje viser antall batcher, antall gaver og totalbeløpet for batchene som vises.
 
 ## Opprette en ny batch {#creating-a-new-batch}
 
@@ -46,7 +46,7 @@ Den nye batchen vises i listen, klar for at du kan legge til gaver.
 - **Redigere batchdetaljer** – klikk på knappen **Edit** på en batchrad (eller **Edit Batch** øverst i en åpen batch) for å endre navnet eller datoen. Bare personer med **Edit Donations** ser **Delete** der. Å slette en batch fjerner gavene i den, og hvis du sletter den fra batchens egen side, kommer du tilbake til listen over batcher.
 - **Sortere** – bruk kolonneoverskriftene for å sortere batcher etter navn eller dato.
 - **Eksportere** – klikk **Export** øverst på siden for å laste ned batchene som vises, som et regneark (CSV).
-- **Mislykkede hendelser** – hvis betalingsløsningen din har rapportert problemer, vises en knapp **Failed events** (med antall uløste hendelser) øverst på siden. Klikk på den for å vise eller skjule listen over hendelser under batchene.
+- **Mislykkede hendelser** – hvis betalingsløsningen din har rapportert problemer, vises en knapp **Failed events** (med antall uløste hendelser) øverst på siden. Klikk på den for å vise eller skjule listen over hendelser under batchene, der du kan markere hver enkelt som løst. Se [Mislykkede betalingshendelser på batchsiden](failed-gifts.md#failed-gateway-events-on-the-batches-page).
 - **Importere fra Stripe** – klikk **Import missing Stripe transactions** øverst på siden for å åpne verktøyet [Stripe-import](stripe-import.md). Knappen vises bare når menighetens giveløsning er Stripe.
 
 ## Hvem som registrerte hver gave {#who-entered-each-gift}
@@ -55,6 +55,8 @@ Hver gave som er lagt inn i en batch, viser **Entered by** og personens navn und
 
 Nettgaver, gaver lagt til med verktøyet [Stripe-import](stripe-import.md), og gaver som ble registrert før dette ble lagt til i november 2026, viser ikke et navn.
 
+Under datoen for hver gave viser **Entered** datoen og klokkeslettet da gaven ble lagret i B1, for eksempel når en gave datert søndag ble skrevet inn mandag morgen. Utskriften av batchen viser den samme linjen.
+
 ## Lukke og gjenåpne en batch {#closing-and-reopening-a-batch}
 
 Når en batch er talt opp og innsatt, lukker du den slik at gavene forblir nøyaktig som de var da du lukket den.
@@ -62,7 +64,7 @@ Når en batch er talt opp og innsatt, lukker du den slik at gavene forblir nøya
 1. Åpne batchen.
 2. Klikk **Close Batch** øverst på siden.
 
-Statusmerket ved siden av batchnavnet endres fra **Open** til **Closed**, batchen viser **Closed** i kolonnen **Status** på siden Batcher, og en melding øverst i batchen forklarer at den er lukket. Mens en batch er lukket, kan personer med **Enter Donations** fortsatt se den, men de kan ikke legge til, redigere eller slette gavene i den, eller endre navnet eller datoen til batchen.
+Statusmerket ved siden av batchnavnet endres fra **Open** til **Closed**, batchen viser **Closed** i kolonnen **Status** på siden Batcher, og en melding øverst i batchen forklarer at den er lukket. Mens en batch er lukket, står personer som bare har **Enter Donations**, ikke lenger den i listen: den forsvinner fra siden Batcher deres, og de kan ikke åpne den, legge til, redigere eller slette gavene i den, eller endre navnet eller datoen til batchen. Å lukke hver batch etter telling er slik du holder telleteamet til offeret de har foran seg.
 
 For å gjøre endringer igjen åpner du batchen og klikker **Reopen Batch**. Nye batcher starter alltid åpne.
 
@@ -77,10 +79,10 @@ To [rolletillatelser](../settings/roles-permissions.md) lar noen arbeide med bat
 - **Edit Donations** – full tilgang: legge til og slette batcher, lukke og gjenåpne dem, og legge til, redigere eller slette alle gaver, enten batchen er åpen eller lukket.
 - **Enter Donations** – for telleteam og frivillige som registrerer offergaver. De kan legge til batcher og legge til, redigere eller slette gaver, men bare mens batchen er åpen. De kan ikke slette batcher, lukke eller gjenåpne dem, eller endre gaver som er kommet inn via nettbasert giving.
 
-Noen med **Enter Donations** men uten **View Donation Summaries** ser **Donations** i B1 Admin-menyen, som går rett til siden Batcher. **Summary**, **Funds**, **Campaigns** og **Giving Statements** er skjult for dem. For å åpne en batch og se gavene i den, må rollen også ha **View Donations**.
+**Enter Donations** fungerer alene. Noen med bare denne tillatelsen ser **Donations** i B1 Admin-menyen, som går rett til siden Batcher. Der ser de bare åpne batcher – ingen statusknapper **Open** / **Closed**, ingen **Print** eller **Export** – og kan klikke på et batchnavn for å åpne den, se gavene i den, og registrere, redigere eller slette dem. Lukkede batcher, **Summary**, **Funds**, **Campaigns**, **Giving Statements**, utskrift av alle batcher og hver givers giving-historikk er skjult for dem. Legg bare til **View Donations** for ansatte som trenger denne historikken, lukkede batcher og **Print** og **Export** på siden Batcher.
 
 :::tip
-Et vanlig oppsett er en rolle «Telleteam» med **Enter Donations** og **View Donations**, og en kasserer med **Edit Donations** som lukker hver batch når innskuddet er avstemt.
+Et vanlig oppsett er en rolle «Telleteam» med bare **Enter Donations**, og en kasserer med **Edit Donations** som lukker hver batch når innskuddet er avstemt. Når batchen er lukket, ser ikke telleteamet den lenger.
 :::
 
 ## Skrive ut en batch {#printing-a-batch}
@@ -88,7 +90,7 @@ Et vanlig oppsett er en rolle «Telleteam» med **Enter Donations** og **View Do
 Åpne en batch og klikk **Print** over gavelisten for å skrive ut en papirkopi til telleteamet eller til innskuddsarkivet ditt. Utskriften inneholder:
 
 - Menighetens brevhode – logoen din (**Light Background Logo** fra [Nettside > Utseende](../website/appearance.md), hvis du har lastet opp en) med menighetens navn under, deretter batchnavnet og batchdatoen
-- Alle gaver i batchen, med giverens navn, hvem som registrerte den, metode, notater, dato og beløp (refunderte gaver er streket over og merket som refundert)
+- Alle gaver i batchen, med giverens navn, hvem som registrerte den, metode, notater, dato (med når den ble registrert) og beløp (refunderte gaver er streket over og merket som refundert, og holdes utenfor delsummene)
 - **Fund Subtotals** – summen som er gitt til hvert fond i batchen
 - **Batch Total** – det samlede beløpet for hele batchen
 
@@ -111,3 +113,5 @@ Gi batchene dine konsekvente navn, slik at de er lette å finne senere. Å ta me
 ## Neste steg {#next-steps}
 
 Når du har en batch, se [Registrere gaver](recording-donations.md) for å lære hvordan du legger til enkeltgaver i den. Du kan også [importere Stripe-transaksjoner](stripe-import.md) for automatisk å opprette batcher fra nettbasert giving.
+
+Leter du etter siden **Batches** under **Settings**? Den holder oversikt over massehendringer og importer av personer og grupper, slik at de kan angres; se [Batcher (Innstillinger)](../settings/batches.md).

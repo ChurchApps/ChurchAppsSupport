@@ -28,7 +28,7 @@ Erstellen Sie eigene Formulare, um Informationen von Ihrer Gemeinde zu sammeln. 
 1. Öffnen Sie das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) (die Suchleiste oben links in B1 Admin), klappen Sie **Personen** auf und klicken Sie auf **Formulare**.
 2. Klicken Sie auf **Formular hinzufügen**.
 3. Geben Sie einen **Namen** für Ihr Formular ein.
-4. Wählen Sie den Formulartyp im Dropdown-Menü **Zuordnen zu**:
+4. Wählen Sie den Formulartyp im Dropdown-Menü **Zuordnen zu** (der Hilfetext lautet: „Personenformulare werden aus dem Datensatz einer Person ausgefüllt. Wählen Sie Eigenständig, um einen teilbaren Link zu erhalten.“):
    - **Personen** – ordnet Einsendungen [Personendatensätzen](../people/adding-people.md) in Ihrer Datenbank zu. Personenformulare werden aus dem Datensatz einer Person ausgefüllt, daher erhalten sie keinen teilbaren Link.
    - **Eigenständig** – erstellt ein unabhängiges Formular mit eigener öffentlicher URL, ideal für externe Anmeldungen. Nur eigenständige Formulare bieten ein [Kopfbild](#adding-a-header-photo), einen [QR-Code](#sharing-a-form-with-a-qr-code), eine [verknüpfte Gruppe](#linking-a-form-to-a-group) und **Aus Einsendungen einen Personendatensatz anlegen**.
 5. Bei einem eigenständigen Formular können Sie den Rest seiner [Eigenschaften](#configuring-form-properties) jetzt oder später festlegen.
@@ -38,17 +38,20 @@ Ihr neues Formular erscheint in der Liste. Klicken Sie darauf, um Fragen hinzuzu
 
 ## Ein leeres Formular drucken {#printing-a-blank-form}
 
-Benötigen Sie eine Papierfassung zum Verteilen – etwa eine Besucherkarte am Empfangstisch oder ein Formular für Personen ohne Internetzugang, die es von Hand ausfüllen sollen? Klicken Sie in der Hauptliste der Formulare neben einem Formular auf **Drucken**, um eine Vorschau zu öffnen, und klicken Sie dann auf **Drucken**. Leere Felder werden mit einer Unterstreichung oder einem Kästchen pro Frage gedruckt, damit Personen sie von Hand ausfüllen können; Pflichtfragen sind mit einem Sternchen markiert. Oben auf der Seite erscheint Ihr Kirchenlogo (das **Logo für helle Hintergründe** aus [Website > Erscheinungsbild](../website/appearance.md), falls Sie eines hochgeladen haben) mit dem Namen Ihrer Kirche darunter, dann der Name des Formulars. Weitere Druckoptionen gibt es nicht – Sie drucken das ganze Formular oder nichts.
+Benötigen Sie eine Papierfassung zum Verteilen – etwa eine Besucherkarte am Empfangstisch oder ein Formular für Personen ohne Internetzugang, die es von Hand ausfüllen sollen? Klicken Sie in der Hauptliste der Formulare neben einem Formular auf **Drucken**, um eine Vorschau **Formular drucken** zu öffnen, und klicken Sie dann auf **Drucken**. Leere Felder werden mit einer Unterstreichung oder einem Kästchen pro Frage gedruckt, damit Personen sie von Hand ausfüllen können: ein Feld für Fragen vom Typ **Textbereich**, die Kästchen **Ja** und **Nein** für **Ja/Nein**-Fragen, einen runden Marker pro Auswahlmöglichkeit bei **Multiple Choice** und ein Quadrat pro Auswahlmöglichkeit bei **Kontrollkästchen**. Pflichtfragen sind mit einem Sternchen markiert, **Zahlung**-Fragen werden auf der Papierfassung weggelassen, da sie nur online bezahlt werden können. Oben auf der Seite erscheint Ihr Kirchenlogo (das **Logo für helle Hintergründe** aus [Website > Erscheinungsbild](../website/appearance.md), falls Sie eines hochgeladen haben) mit dem Namen Ihrer Kirche darunter, dann der Name des Formulars. Weitere Druckoptionen gibt es nicht – Sie drucken das ganze Formular oder nichts.
 
 ## Ein Formular per QR-Code teilen {#sharing-a-form-with-a-qr-code}
 
 Eigenständige Formulare haben in der Hauptliste der Formulare neben sich einen Link **QR-Code** (archivierte Formulare nicht). Klicken Sie darauf, um einen QR-Code für die öffentliche URL des Formulars zu öffnen; der Link wird darunter angezeigt. Klicken Sie auf **PNG herunterladen**, um den Code als Bild zu speichern, das Sie auf dem Gemeindebrief drucken oder auf Folien zeigen können. Wer ihn scannt, öffnet das Formular auf seinem Handy.
+
+Um ein eigenständiges Formular in einer Website zu zeigen, die Sie außerhalb von B1 hosten, öffnen Sie das Formular, klicken Sie auf **Einbettungscode** und folgen Sie der Anleitung [B1 auf Ihrer eigenen Website einbetten](../website/embedding.md).
 
 ## Fragen hinzufügen {#adding-questions}
 
 1. Öffnen Sie Ihr Formular und wechseln Sie zum Reiter **Fragen**.
 2. Klicken Sie auf **Frage hinzufügen**.
 3. Wählen Sie einen **Feldtyp**:
+   - **Überschrift** – ein Abschnittstitel, der ein langes Formular in Teile gliedert (siehe [Abschnittsüberschriften hinzufügen](#adding-section-headings))
    - **Textfeld** – für kurze Textantworten
    - **Ganze Zahl** und **Dezimalzahl** – für Zahlen
    - **Datum** – für Datumsangaben
@@ -59,20 +62,28 @@ Eigenständige Formulare haben in der Hauptliste der Formulare neben sich einen 
    - **Multiple Choice** – um eine von mehreren Optionen zu wählen
    - **Kontrollkästchen** – um beliebig viele Optionen anzukreuzen
    - **Zahlung** – um Zahlungen einzuziehen
-4. Geben Sie einen **Titel** und optional eine **Beschreibung** für die Frage ein. Die Beschreibung erscheint unter der Frage, wenn Personen das Formular ausfüllen, verwenden Sie sie also für Hinweise wie „Bitte nennen Sie uns Allergien, die wir kennen sollten.“.
+4. Geben Sie einen **Titel** und optional eine **Beschreibung** für die Frage ein. Die Beschreibung erscheint unter der Frage, wenn Personen das Formular ausfüllen, verwenden Sie sie also für Hinweise wie „Bitte nennen Sie uns Allergien, die wir kennen sollten.“. Beschreibungen können bis zu 255 Zeichen lang sein und unterstützen Markdown: `**fett**`, `*kursiv*`, Listen und Links wie `[unsere Richtlinie](https://example.com)`.
 5. Füllen Sie die zusätzlichen Felder für den gewählten Typ aus:
    - Bei Text-, Zahlen-, Datums-, E-Mail- und Telefonfragen zeigt ein optionaler **Platzhalter** Beispieltext im leeren Feld.
-   - Bei **Multiple Choice** und **Kontrollkästchen** fügen Sie unter **Auswahlmöglichkeiten** jede Option hinzu: Geben Sie einen **Wert** (der gespeichert wird) und einen **Text** (den Personen sehen) ein und klicken Sie dann auf die Schaltfläche zum Hinzufügen. Mit dem Entfernen-Symbol nehmen Sie eine Option wieder heraus.
-   - Bei **Zahlung** wählen Sie den **Fonds**, dem das Geld zufließt, und den **Betrag**.
+   - Bei **Multiple Choice** und **Kontrollkästchen** fügen Sie unter **Auswahlmöglichkeiten** jede Option hinzu: Geben Sie einen **Wert** (der gespeichert wird) und einen **Text** (den Personen sehen) ein und klicken Sie dann auf die Schaltfläche zum Hinzufügen. Mit dem Entfernen-Symbol nehmen Sie eine Option wieder heraus. Die Optionen werden in der angegebenen Reihenfolge angezeigt: Verwenden Sie die Pfeile nach oben und unten in einer Zeile, um sie zu verschieben, oder klicken Sie bei zwei oder mehr Optionen oben in der Liste auf **A–Z sortieren**, um sie alphabetisch nach ihrem Text zu ordnen (Zahlen werden numerisch sortiert, sodass 2 vor 10 kommt). Die neue Reihenfolge wird mit der Frage gespeichert.
+   - Bei **Zahlung** wählen Sie den **Fonds**, dem das Geld zufließt, und den **Betrag**. Setzen Sie einen Haken bei **Der Antwortende wählt den Betrag**, damit der Betrag ein Vorschlag wird, den die ausfüllende Person ändern kann; gibt sie 0 ein, wird das Formular ohne Zahlung abgesendet.
 6. Aktivieren Sie **Für diese Frage eine Antwort verlangen**, wenn das Feld Pflicht ist. (Zahlungsfragen haben diese Option nicht.)
 7. Klicken Sie auf **Speichern**.
 8. Wiederholen Sie dies, um weitere Fragen hinzuzufügen.
 
 Der Reiter **Fragen** listet jede Frage mit ihrem Typ und der Angabe, ob sie Pflicht ist. Klicken Sie auf den Titel einer Frage, um sie zu bearbeiten, oder klicken Sie im Formular der Frage auf **Löschen** und bestätigen Sie, um sie zu entfernen. Mit den Pfeilen **Nach oben verschieben** und **Nach unten verschieben** in einer Zeile ändern Sie die Reihenfolge, in der die Fragen erscheinen.
 
+Um eine Frage hinzuzufügen, die einer bereits vorhandenen ähnelt, klicken Sie in ihrer Zeile auf das Kopiersymbol (**Frage duplizieren**). Die Kopie mit demselben Typ, derselben Beschreibung und denselben Auswahlmöglichkeiten wird direkt unter dem Original eingefügt, erhält ein „(copy)“ nach ihrem Titel und öffnet sich zum Bearbeiten, damit Sie ändern können, was nötig ist.
+
 :::warning
 Der Feldtyp **Zahlung** setzt voraus, dass Stripe eingerichtet ist. Haben Sie Online-Spenden noch nicht eingerichtet, lesen Sie [Einrichtung der Online-Spenden](../donations/online-giving-setup.md), bevor Sie Zahlungsfelder hinzufügen. Personen, die auf einem Formular bezahlen, ohne angemeldet zu sein, müssen das Kontrollkästchen **Ich bin kein Roboter** ankreuzen, bevor die Karte akzeptiert wird.
 :::
+
+### Abschnittsüberschriften hinzufügen {#adding-section-headings}
+
+Wählen Sie den Feldtyp **Überschrift**, um ein langes Formular in Abschnitte zu gliedern, etwa „Kontaktdaten“ oder „Medizinische Angaben“. Geben Sie den **Titel** der Überschrift und optional eine **Beschreibung** mit Hinweisen für diesen Abschnitt ein. Überschriften haben keinen Platzhalter und können nicht verpflichtend sein.
+
+Im Formular erscheint eine Überschrift als Abschnittstitel mit ihrer Beschreibung darunter, und auf dem [gedruckten Formular](#printing-a-blank-form) wird sie als Titel mit einer Linie darunter gedruckt. Überschriften erfassen keine Antwort, daher fehlen sie in der Tabelle der Einsendungen, der Zusammenfassung und dem CSV-Export.
 
 ## Mitglieder des Formulars verwalten {#managing-form-members}
 
@@ -85,7 +96,7 @@ Eigenständige Formulare haben einen Reiter **Mitglieder des Formulars**, um Per
    - **Nur Anzeigen** – kann Einsendungen ansehen, aber das Formular nicht bearbeiten.
 4. Aktivieren Sie **E-Mail-Benachrichtigung** für alle, die bei jeder Einsendung des Formulars eine E-Mail erhalten sollen.
 
-Um jemanden aus dem Formular zu entfernen, klicken Sie in seiner Zeile auf **Entfernen** und bestätigen Sie.
+Um jemanden aus dem Formular zu entfernen, klicken Sie in seiner Zeile auf **Entfernen** und bestätigen Sie. Wie sich Mitglieder des Formulars zu den unternehmensweiten Berechtigungen **Formularadministrator** und **Formulare bearbeiten** verhalten und was jeweils sichtbar ist, lesen Sie unter [Formularzugriff & Berechtigungen](./form-access.md).
 
 ## Ein Formular mit einer Gruppe verknüpfen {#linking-a-form-to-a-group}
 
@@ -113,6 +124,8 @@ Jedes Mal, wenn jemand das Formular absendet, wird die zugeordnete oder neu ange
 
 Wenn **Aus Einsendungen einen Personendatensatz anlegen** aktiviert ist, können Sie außerdem jeder Person, die das Formular absendet, eine E-Mail schicken. Füllen Sie in den Einstellungen des Formulars **Betreff der Nachfass-E-Mail** und **Text der Nachfass-E-Mail** aus. In beiden können Sie die Platzhalter `{firstName}` und `{churchName}` verwenden. Die E-Mail wird nur versendet, wenn beide Felder ausgefüllt sind.
 
+Fügen Sie im Text den Platzhalter `{answers}` ein, um eine Kopie der Angaben der Person einzubinden: eine Tabelle mit jeder Frage und der Antwort. Ja/Nein-Fragen zeigen **Ja** oder **Nein**, Antworten bei Multiple Choice und Kontrollkästchen zeigen den Text der Auswahl, wie ihn die Personen gesehen haben, und Überschriften sowie leer gebliebene Fragen werden übersprungen. `{answers}` funktioniert nur im Text; im Betreff wird er weggelassen.
+
 :::info
 Nachfass-E-Mails werden erst verschickt, nachdem Ihre Kirche für den Versand von Gruppen-E-Mails freigegeben wurde, und sie zählen zum täglichen E-Mail-Limit Ihrer Kirche. Siehe [Gruppen-E-Mail für Ihre Kirche aktivieren](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::
@@ -132,10 +145,10 @@ Sie können Name und Einstellungen Ihres Formulars jederzeit ändern: Öffnen Si
 Die Einstellungen von **Formular bearbeiten** sind:
 
 - **Formularname** – der Name, der in B1 Admin und oben im Formular angezeigt wird.
-- **Beschreibung** *(eigenständig)* – Text oberhalb der Fragen auf der öffentlichen Formularseite; nützlich, um Personen vorab zu erklären, wozu das Formular dient.
+- **Beschreibung** *(eigenständig)* – Text oberhalb der Fragen auf der öffentlichen Formularseite; nützlich, um Personen vorab zu erklären, wozu das Formular dient. Sie unterstützt Markdown, sodass Sie `**fett**`, `*kursiv*`, Listen und Links verwenden können. Die Formatierung erscheint auf der öffentlichen Formularseite, auf der Seite des Formulars in B1 Admin und auf dem gedruckten Formular. Reiner Text mit Zeilenumbrüchen sieht wie bisher aus.
 - **Kopfbild** *(eigenständig)* – siehe [Ein Kopfbild hinzufügen](#adding-a-header-photo).
-- **Formularzugang** *(eigenständig)* – **Öffentlich** erlaubt jedem mit dem Link, das Formular auszufüllen; **Eingeschränkt** verlangt, dass sich Personen auf der Website Ihrer Kirche anmelden, bevor sie es öffnen können.
-- **Verfügbarkeitszeitraum des Formulars festlegen** *(eigenständig)* – Wählen Sie **Ja** und legen Sie ein **Datum für den Beginn der Verfügbarkeit** und ein **Datum für das Ende der Verfügbarkeit** fest, um Einsendungen nur zwischen diesen Daten anzunehmen. Außerhalb davon ist das Formular geschlossen.
+- **Formularzugang** *(eigenständig)* – **Öffentlich** erlaubt jedem mit dem Link, das Formular auszufüllen; **Eingeschränkt** verlangt, dass sich Personen auf der Website Ihrer Kirche anmelden, bevor sie es öffnen können. Siehe [Wer ein Formular ausfüllen darf](./form-access.md#who-can-fill-in-a-form).
+- **Verfügbarkeitszeitraum des Formulars festlegen** *(eigenständig)* – Wählen Sie **Ja** und legen Sie ein **Datum für den Beginn der Verfügbarkeit** und ein **Datum für das Ende der Verfügbarkeit** fest, um Einsendungen nur zwischen diesen Daten anzunehmen (der Endtag zählt vollständig mit). Außerhalb davon ist das Formular geschlossen, auch wenn Personen, die das Formular verwalten, es weiterhin absenden können.
 - **Dankesnachricht** – was Personen nach dem Absenden sehen (siehe unten).
 - **Anzeigemodus** – **Standard** zeigt alle Fragen auf einer Seite; **Dialogartig (eine Frage nach der anderen)** führt Schritt für Schritt durch die Fragen.
 - **Aus Einsendungen einen Personendatensatz anlegen** *(eigenständig)*, **Verknüpfte Gruppe** und die Felder für die Nachfass-E-Mail – siehe [Ein Formular mit einer Gruppe verknüpfen](#linking-a-form-to-a-group) und [Eine Nachfass-E-Mail senden](#sending-a-follow-up-email).
@@ -146,7 +159,7 @@ Klicken Sie auf **Speichern**, um Ihre Änderungen zu behalten. Um ein Formular 
 
 Eigenständige Formulare können oben im Formular ein **Kopfbild** anzeigen. Klicken Sie in den Details des Formulars auf das Fotofeld oder auf **Foto hinzufügen** und wählen oder laden Sie dann ein Bild hoch (es wird im Format 16:9 zugeschnitten). Klicken Sie auf **Speichern**. Das Foto erscheint unter dem Namen des Formulars, oberhalb der Beschreibung, auf der Seite der öffentlichen URL des Formulars und überall dort, wo das Formular mit dem Website-Element **Formular** eingebettet ist. Mit **Foto ändern** ersetzen Sie es, mit **Entfernen** nehmen Sie es wieder heraus.
 
-Mit dem Feld **Dankesnachricht** legen Sie fest, was Personen nach dem Absenden des Formulars sehen, auch auf der Seite der öffentlichen URL des Formulars. Lassen Sie es leer, sehen sie „Vielen Dank für das Absenden des Formulars!“.
+Mit dem Feld **Dankesnachricht** legen Sie fest, was Personen nach dem Absenden des Formulars sehen, auch auf der Seite der öffentlichen URL des Formulars. Lassen Sie es leer, sehen sie „Vielen Dank für das Absenden des Formulars!“. Was Mitglieder sehen, wenn sie ein öffentliches oder eingeschränktes Formular öffnen, und wo ihre früheren Einsendungen erscheinen, lesen Sie unter [Formulare ausfüllen](../../b1-church/getting-started/filling-out-forms.md) und [Meine Formulare](../../b1-church/getting-started/my-forms.md).
 
 :::tip
 Eigenständige Formulare eignen sich hervorragend für Veranstaltungsanmeldungen. Teilen Sie die öffentliche URL per E-Mail oder in sozialen Medien oder betten Sie das Formular direkt auf der Website Ihrer Kirche ein.

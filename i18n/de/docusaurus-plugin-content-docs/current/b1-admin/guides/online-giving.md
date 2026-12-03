@@ -28,6 +28,7 @@ Folgen Sie der Anleitung [Fonds](../donations/funds.md), um Ihre Gebekategorien 
 1. Wählen Sie im [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) **Spenden > Fonds** und klicken Sie auf **Fonds hinzufügen**
 2. Legen Sie Ihre gebräuchlichsten Fonds an (z. B. „Allgemeiner Fonds“, „Baufonds“, „Mission“)
 3. Aktivieren Sie **Steuerlich absetzbar** bei Fonds, deren Gaben in die Jahresbescheinigungen gehören, und lassen Sie **Für Spendende sichtbar** bei Fonds aktiviert, die Spendende online auswählen können sollen
+4. Fügen Sie optional jedem Fonds eine **Beschreibung** hinzu. Spendende sehen sie unter dem Fonds im Spendenformular
 
 :::tip
 Sie können jederzeit weitere Fonds hinzufügen. Beginnen Sie mit Ihren gebräuchlichsten Gebekategorien.
@@ -58,7 +59,8 @@ Folgen Sie den Anleitungen [Einrichtung der Online-Spenden](../donations/online-
 1. einen Reiter **Spende** zu Ihrer B1.church-Seite hinzuzufügen (oder ein Element **Spende** zu einer Seite im Website-Baukasten)
 2. Ihre Gebe-URL lautet: `https://yoursubdomain.b1.church/donate`
 3. Mitglieder können ohne Anmeldung geben (öffentliche Seite) oder sich anmelden, um gespeicherte Zahlungsmethoden und ihren Spendenverlauf zu nutzen
-4. Spendende direkt zu einem einzelnen Fonds zu führen: Klicken Sie unter **Spenden > Fonds** bei diesem Fonds auf **Gebe-Link**, um einen Link (oder einen QR-Code zum Herunterladen) mit vorbelegtem Fonds und Betrag zu kopieren
+4. Spendende direkt zu einem einzelnen Fonds zu führen: Klicken Sie unter **Spenden > Fonds** bei diesem Fonds auf **Gebe-Link**, um einen Link (oder einen QR-Code zum Herunterladen) mit vorbelegtem Fonds und Betrag zu kopieren. Für einen Link zur Gabeseite selbst klicken Sie oben auf der Seite Fonds auf **Gabeseite-Link**.
+5. Aktivieren Sie **Als wiederkehrende Gabe starten** in einem der beiden Dialoge, damit das Formular bei **Wiederkehrend** öffnet, zum Beispiel für einen Aufruf „monatlich geben“ (siehe [Links, die bei einer wiederkehrenden Gabe starten](../donations/online-giving-setup.md#links-that-start-on-a-recurring-gift)).
 
 ## Schritt 4: Eine Testspende machen {#step-4-make-a-test-donation}
 
@@ -102,6 +104,8 @@ Ihre Kirche nimmt jetzt Online-Spenden an. Mitglieder können über Ihre Website
 ## Verwandte Artikel {#related-articles}
 
 - [Fonds](../donations/funds.md) – Gebekategorien anlegen und verwalten
+- [Referenz der Spendeneinstellungen](../donations/giving-settings.md) – jeder Anbieter, jede Gebühr und jedes Abrechnungsfeld, einschließlich des Schalters **Transaktionsgebühr**, der Spendende zur Übernahme der Gebühren verpflichtet
+- [Fehlgeschlagene wiederkehrende Gaben](../donations/failed-gifts.md) – was passiert, wenn eine wiederkehrende Karte abgelehnt wird
 - [Stapel](../donations/batches.md) – Spenden in Gruppen organisieren
 - [Spenden erfassen](../donations/recording-donations.md) – Bargeld- und Scheckspenden manuell eingeben
 - [Stripe-Import](../donations/stripe-import.md) – Online-Transaktionen in B1 Admin übernehmen

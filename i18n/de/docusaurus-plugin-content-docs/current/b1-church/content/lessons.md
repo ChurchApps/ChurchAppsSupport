@@ -11,7 +11,7 @@ Die eingebettete Registerkarte **Lektionen** auf B1.church ist veraltet. Die Wie
 
 Um Lehrplan direkt zu durchsuchen, zu planen oder zu bearbeiten, melden Sie sich in Ihrem Browser bei [Lessons.church](https://lessons.church) an. Um Lektionen auf einem Klassenzimmer-Fernseher abzuspielen, installieren Sie [FreePlay](/docs/freeplay/getting-started/) auf Ihrem Fernseh-Gerät.
 
-Eltern von Gruppen, die einem Lehrplanktyp in B1Admin zugeordnet sind, sehen **diese Woche's Lektion** auf der Seite [Gruppendetails](../groups/group-details.md) – nicht auf dieser veralteten Registerkarte.
+Eltern von Gruppen, die einem Lehrplanktyp in B1Admin zugeordnet sind, sehen **diese Woche's Lektion** auf der Seite [Gruppendetails](/docs/b1-church/groups/group-details) – nicht auf dieser veralteten Registerkarte.
 :::
 
 <div class="article-intro">
@@ -30,11 +30,13 @@ Die Registerkarte **Lektionen** gab Ihnen Zugriff auf Ihren Kirchenlehrplan und 
 
 ## Zugriff auf Lektionen
 
-1. Melden Sie sich bei Ihrem B1.church-Mitgliederportal an.
-2. Klicken Sie auf die Registerkarte **Lektionen** in der [Mitgliedernavigation](../getting-started/navigating.md).
-3. Die Lessons.church-Inhalte laden direkt auf der Seite.
+Die Registerkarte funktioniert weiterhin für Gemeinden, die in der Navigation ihres Mitgliederbereichs eine Registerkarte **Lektionen** behalten haben:
 
-Ihr Login wird automatisch übertragen, wenn Sie die Registerkarte Lektionen öffnen. Sie müssen sich nicht separat bei Lessons.church anmelden.
+1. Melden Sie sich in Ihrem B1.church-Mitgliederbereich an. Abgemeldet zeigt der Bildschirm „Anmelden, um Lektionen anzuzeigen“ mit einer Schaltfläche **Anmelden**.
+2. Tippen Sie auf die Registerkarte **Lektionen** (Ihre Gemeinde hat sie möglicherweise umbenannt) in der [Mitgliedernavigation](../getting-started/navigating.md).
+3. Die Lessons.church-Inhalte werden direkt auf der Seite geladen („Lektionen werden geladen…“). Wurden sie nach kurzer Zeit nicht geladen, zeigt der Bildschirm „Lektionen konnten nicht geladen werden“ mit einer Schaltfläche **Erneut versuchen**.
+
+Ihr Login wird automatisch übertragen, wenn Sie die Registerkarte Lektionen öffnen. Sie müssen sich nicht separat bei Lessons.church anmelden. Links innerhalb der Lektionsinhalte, die auf Ihre Gruppen, Pläne, Mitgliederverzeichnis, Check-in, Spenden oder den Tagesvers verweisen, öffnen den passenden Bildschirm in der App.
 
 ## Was Sie Tun Können {#what-you-can-do}
 

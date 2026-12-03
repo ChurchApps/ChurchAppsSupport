@@ -21,9 +21,11 @@ Hinahayaan ka ng mga gawain (tasks) na mag-assign ng mga action item sa mga tao 
 
 ## Pagtingin sa mga Gawain {#viewing-tasks}
 
-Sa Jump menu, piliin ang **Serving > My Work** (o maghanap ng "My Work"). Ipinapakita ng listahan ng **Tasks** ang pamagat ng bawat gawain, kung kanino ito nauugnay, kung kanino ito naitalaga, kung kailan ito binuksan, at ang status nito. Lumalabas sa tabi nito ang iyong mga [workflow](./workflows.md) card sa ilalim ng **My Cards**. Maaari ring makita at magtrabaho ang mga naitalagang tao sa kanilang mga card at bukas na gawain mula sa screen na **Me** sa B1 app.
+Sa Jump menu, piliin ang **Serving > My Work** (o maghanap ng "My Work"). Ipinapakita ng listahan ng **Tasks** ang pamagat at numero ng bawat gawain (halimbawa, "#42"), kung kanino ito nauugnay, kung kanino ito naitalaga, kung kailan at ng sino ito binuksan, at ang status nito. Lumalabas sa tabi nito ang iyong mga [workflow](./workflows.md) card sa ilalim ng **My Cards**. Nasa itaas ng pahina ang link na **Workflows** na nagbubukas ng listahan ng Workflows. Maaari ring makita at magtrabaho ang mga naitalagang tao sa kanilang mga card at bukas na gawain mula sa screen na **Me** sa B1 app.
 
-Gamitin ang mga tab sa itaas ng listahan para lumipat sa pagitan ng mga gawaing **Assigned to Me**, **Assigned to My Groups**, at **Requested by Me**. Ipinapakita ng bawat tab kung ilang gawain ang laman nito. Nakalista ang mga gawain at **My Cards** mula sa pinakabago, kaya nasa itaas ang kakarating lang.
+Maaaring buksan ng bawat naka-sign in na staff ang **My Work** at makita ang mga gawaing naitalaga sa kanila, sa kanilang mga grupo, o hiniling nila. Ang pagtingin sa mga workflow board ng ibang tao, pag-edit ng mga card na hindi naitalaga sa iyo, at pamamahala ng mga workflow ay magkakahiwalay na permiso sa **Tasks** (tingnan ang [Workflows](./workflows.md#who-can-do-what)).
+
+Gamitin ang mga tab sa itaas ng listahan para lumipat sa pagitan ng mga gawaing **Assigned to Me**, **Assigned to My Groups**, at **Requested by Me**. Ipinapakita ng bawat tab kung ilang gawain ang laman nito. Nakalista ang mga gawain at **My Cards** mula sa pinakabago, kaya nasa itaas ang kakarating lang. Ipinapakita ng listahan kung kailan binuksan ang bawat gawain sa maikling anyo, gaya ng "3d ago"; i-hover ito para makita ang eksaktong petsa at oras.
 
 :::tip
 Bukas na gawain lamang ang ipinapakita bilang default. Piliin ang **Closed** sa itaas ng listahan para makita naman ang mga natapos na gawain.
@@ -33,7 +35,7 @@ Bukas na gawain lamang ang ipinapakita bilang default. Piliin ang **Closed** sa 
 
 1. Sa pahinang **My Work**, i-click ang **Add Task**. Magbubukas ang form na **New Task**.
 2. Opsyonal na i-click ang kahong **Associate with** at piliin ang taong o grupong tungkol sa gawain. Iwanang blangko kung simpleng to-do ito na hindi tungkol sa sinuman, gaya ng paalala para sa sarili mo.
-3. I-click ang kahong **Assign to**. Sa window na **Select people or a group**, maghanap sa tab na **Person**, o lumipat sa tab na **Group** at maghanap ng grupo, pagkatapos piliin ang resulta.
+3. I-click ang kahong **Assign to**. Sa window na **Select people or a group**, mag-type ng pangalan sa tab na **Person**, o lumipat sa tab na **Group** at mag-type ng pangalan ng grupo, pagkatapos piliin ang resulta. Lumalabas ang mga resulta habang nagta-type ka; sa tab na **Person** maaari ka ring mag-click sa search button. Ginagamit ng kahong **Associate with** ang parehong window.
 4. Ilagay ang **Title** ng gawain.
 5. Opsyonal na pumili ng **Due date**.
 6. Magdagdag ng **Notes** na may anumang detalye o tagubilin para sa taong naitalaga.
@@ -47,14 +49,24 @@ Parehong tumatanggap ng maraming tao ang **Associate with** at **Assign to**. Pa
 
 ## Pamamahala ng Gawain {#managing-a-task}
 
-I-click ang alinmang gawain para buksan ang detail page nito. Mula rito, maaari kang:
+I-click ang alinmang gawain para buksan ang detail page nito. Nasa itaas ng pahina ang pamagat ng gawain, kung kailan ito ginawa at ng sino (halimbawa, "Created Nov 12, 2026 6:25 PM by Jane Smith"), at, para sa saradong gawain, ang petsa at oras nang isara ito. Ang mga pangalang **Associated** at **Assigned** ay mga link: magbubukas ang grupo sa [pahina ng grupo](../groups/group-page.md), at magbubukas ang tao sa kanyang record kung kaya mong tingnan ang mga tao. Ganoon din ang mga link sa mga column na **Associated** at **Assigned** ng listahan ng gawain. Kapag tungkol sa isang tao ang gawain, lumalabas sa tabi ng **Associated** ang kanyang mobile phone at email bilang mga link na maaari mong i-click para tawagan o i-email. Tanging ang mga taong makakakita ng gawain ang makakakita nito. Kung maaari mong i-edit ang mga miyembro ng grupo, ang pag-click sa email address ay nagbubukas ng window na **Email** para makapagpadala mula sa B1 (tingnan ang [Emailing a Person](../people/adding-people.md#emailing-a-person)); kung hindi, bubuksan nito ang sarili mong email app.
+
+Mula rito, maaari kang:
 
 - **Isara o buksang muli ang gawain** -- I-click ang **Close task** kapag tapos na ang trabaho, o **Reopen task** para buksan itong muli.
-- **Ilipat ang pag-assign ng gawain** -- I-click ang **Assign** para pumili ng ibang tao o grupo.
+- **Ilipat ang pag-assign ng gawain** -- I-click ang **Assign** para pumili ng ibang tao o grupo. Ang bagong assignee ay makakatanggap ng parehong notification na "New Assignment" na ipinapadala ng bagong gawain (sa grupo, aabisuhan ang bawat miyembro ng grupo). Walang ipapadala kung piliin mo muli ang kasalukuyang assignee.
 - **Baguhin kung sino ang tungkol dito** -- I-click ang **Associate** para pumili ng ibang tao o grupo, o piliin ang **No person or group** para alisin ito.
 - **Baguhin ang due date** -- Pumili ng petsa sa field na **Due**; nagse-save ito kapag nag-click ka sa labas. (Ang mga gawaing ginawa para sa [serving assignment confirmation](./workflows.md#serving-assignment-confirmations) ay nagpapakita ng kanilang due date pero hindi ito mababago dito.)
 - **Magdagdag ng notes** -- Mag-post ng mga update o detalye para sa naitalagang tao sa notes ng gawain.
 - **Mag-set ng paalala** -- Tingnan ang [Task Reminders](#task-reminders) sa ibaba.
+- **Palitan ang pangalan ng gawain** -- I-click ang lapis (**Edit title**) sa tabi ng pamagat, i-type ang bagong pamagat, at i-click ang **Save** (o pindutin ang **Enter**). I-click ang **Cancel** (o pindutin ang **Esc**) para panatilihin ang lumang pamagat.
+- **Burahin ang gawain** -- I-click ang **Delete task** at kumpirmahin ang "Delete this task? This cannot be undone." Babalik ka sa **My Work**. Kung gusto mong may maiwang talaan, isara na lang ang gawain.
+
+Available ang pagpapalit ng pangalan at pagbura sa mga taong may permiso na mag-edit ng lahat ng card at gawain (ang seksyong **Tasks** ng permiso ng isang role; tingnan ang [Roles & Permissions](../settings/roles-permissions.md)). Hindi maaaring burahin sa ganitong paraan ang [mga kahilingan sa pagbura ng account](../profile/account-deletion.md).
+
+### Kasaysayan ng Gawain {#task-history}
+
+Kapag naipasa na sa iba ang isang gawain, may listahang **History** sa ilalim ng detalye ng gawain na nagtatala ng bawat pagbabago kasama ang petsa at oras, halimbawa "Reassigned from Jane Smith to Youth Leaders." Makikita mo rito kung sino ang dating may hawak ng gawain, kahit pagkatapos itong magpalit ng kamay nang maraming beses.
 
 ## Mga Paalala sa Gawain {#task-reminders}
 

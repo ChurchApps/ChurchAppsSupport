@@ -27,7 +27,8 @@ Ecco cosa è disponibile nella sezione donazioni:
 - **Pagare con carta o conto bancario** -- Le donazioni vengono elaborate in modo sicuro dal fornitore di pagamenti della tua chiesa (la maggior parte delle chiese usa Stripe). Puoi pagare con carta di credito o di debito e, a seconda del fornitore, con conto bancario, denaro mobile oppure PayPal e Venmo. Sono disponibili anche le istruzioni per i bonifici ACH.
 - **Impostare donazioni ricorrenti** -- I membri registrati possono programmare donazioni ricorrenti automatiche, così non perdi mai un'offerta.
 - **Visualizzare la cronologia delle donazioni** -- Consulta l'elenco completo delle tue donazioni passate, con data, metodo, fondo e importo.
-- **Stampare gli estratti conto** -- Genera estratti conto stampabili per l'anno in corso o per quello precedente, da conservare per la dichiarazione dei redditi.
+- **Stampare gli estratti conto** -- Genera un estratto conto stampabile per ogni anno in cui hai donato, da conservare per la dichiarazione dei redditi.
+- **Impegnarsi per una campagna** -- Quando la tua chiesa avvia una campagna di donazioni e lo consente, puoi fare o aggiornare un impegno dalla scheda della campagna nella pagina Donazioni.
 - **Gestire i metodi di pagamento** -- Salva e gestisci i tuoi metodi di pagamento per donare più rapidamente in futuro.
 
 La tua chiesa può limitare quali anni di cronologia delle donazioni i membri possono vedere, oppure nasconderla, e può aggiungere una nota sulle donazioni visualizzata nella pagina Donazioni e negli estratti conto. Vedi [Cronologia delle donazioni](./donation-history.md#if-your-church-limits-giving-history).

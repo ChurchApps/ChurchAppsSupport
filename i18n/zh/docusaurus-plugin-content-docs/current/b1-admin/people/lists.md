@@ -28,7 +28,7 @@ description: "将 B1 Admin 中的人员搜索保存为具名名单，之后只�
 5. 也可以选择性地输入 **Category**，将相关的名单归在一起（例如"外展"或"会员"）。
 6. 在 **Who can see this list** 下，选择 **All staff** 或 **Only me**。
 7. 在 **Match** 下，选择 **All filters**（人员必须符合所有筛选条件）或 **Any filter**（人员只需符合至少一项筛选条件）。
-8. 在 **Include household** 下，选择 **Matches only**（仅符合条件者）、**Children of matches**（同时加入每位符合条件者住户中的子女），或 **Entire household**（加入每位符合条件者住户中的所有人）。
+8. 在 **Include household** 下，选择 **Matches only**（仅符合条件者）、**Children of matches**（同时加入每位符合条件者住户中的子女），**Entire household**（加入每位符合条件者住户中的所有人），或 **Adults of matches**（以每位符合条件者住户中的户长与配偶取代该人员，便于联系名单中子女的父母）。
 9. 也可以选择性地勾选 **Refresh nightly**（请参阅下方的[每晚更新](#nightly-refresh)）。勾选后，你也可以勾选 **Email me when membership changes**。
 10. 点击 **Save**。
 
@@ -55,18 +55,31 @@ description: "将 B1 Admin 中的人员搜索保存为具名名单，之后只�
 - 点击**名单设置**（齿轮）图标，即可重新命名，或更改其类别与共享设置。使用这些选项保存的名单，也可以在此处更改 **Include household**、**Refresh nightly** 与 **Email me when membership changes**。名单保存之后，**Match** 设置便无法更改。
 - 点击**删除**（垃圾桶）图标即可删除该名单（系统会要求你确认）。
 
+### 复制名单
+
+要从现有名单开始建立新名单，请载入该名单，点击**名单设置**（齿轮）图标，然后点击 **Duplicate**（复制）。B1 会保存一份名为"*名单名称* (copy)"的副本，其筛选条件与选项相同，并随即打开。若要重命名副本，请使用该副本上的齿轮图标。
+
 ## 每晚更新 {#nightly-refresh}
 
-无论是否勾选 **Refresh nightly**，载入名单时都会以全新的方式执行搜索。**Refresh nightly** 则会让 B1 每晚重新执行该名单，并记录谁加入或离开了名单。如果你勾选了 **Email me when membership changes**，每次每晚更新新增或移除了任何人员后，B1 都会向你（即保存该名单的人）发送电子邮件，告知新增与移除的人数。每晚更新也会将名单成员的变动同步到你的[整合](../integrations/index.md)，例如 Mailchimp 标签。
+无论是否勾选 **Refresh nightly**，载入名单时都会以全新的方式执行搜索。**Refresh nightly** 则会让 B1 每晚重新执行该名单，并记录谁加入或离开了名单。如果你勾选了 **Email me when membership changes**，每次每晚更新新增或移除了任何人员后，B1 都会向你（即保存该名单的人）发送电子邮件。邮件会列出被新增和移除的人员姓名（每类最多 100 位，其余则以数量表示）。每晚更新也会将名单成员的变动同步到你的[整合](../integrations/index.md)，例如 Mailchimp 标签。
 
 ## 使用情境 {#use-cases}
 
 | 情境 | 如何建立名单 |
 |---|---|
-| 所有访客 | 进阶搜索：Membership Status = Visitor |
+| 所有访客 | 进阶搜索：Membership Status **is any of** Visitor |
+| 除访客以外的所有人 | 进阶搜索：Membership Status **is none of** Visitor |
+| 本月生日的人 | 进阶搜索：Birth Month = **This month**（名单会随日历更新） |
+| 某班级儿童的父母 | 进阶搜索：Group Member = [该班级]，然后将 Include household 设为 **Adults of matches** |
+| 你所在家庭小组中的所有人 | 进阶搜索：Group Category = [你的家庭小组类别] |
+| 今年尚未奉献的参加者 | 进阶搜索：Membership Status，并加上 Member Donations **has not donated (in general)**，日期范围为 1 月 1 日至今天 |
 | 特定校区的会员 | 进阶搜索：Campus = [你的校区] |
 | 背景调查已过期的志愿者 | 进阶搜索：[自定义栏位](../settings/custom-fields.md)"Background check expires"早于今天 |
 | AI 问题的结果 | 在 AI 搜索中提问，然后保存 |
+
+:::info
+**Group Category** 筛选条件会以你保存名单时该类别中的小组来保存。使用 **Any filter**、**Include household** 选项不为 **Matches only**，或勾选了 **Refresh nightly** 的名单，不会纳入之后才加入该类别的小组。若要纳入新小组，请重新执行搜索，并另存为新名单。
+:::
 
 ## 相关文章 {#related-articles}
 

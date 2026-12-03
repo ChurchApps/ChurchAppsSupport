@@ -63,7 +63,7 @@ Gli articoli pubblicati appaiono su `{yoursite}/blog`, 10 per pagina con i colle
 Gli articoli pubblicati possono comparire anche in una sezione **Notizie** nella schermata Home dell'app della tua chiesa, se la attivi — vedi [Sezioni della schermata Home](../settings/mobile-app.md#home-screen-sections).
 
 :::info
-Gli articoli del blog sono un tipo di contenuto separato dalle normali pagine del sito — non si creano nell'[editor di pagina](./page-editor.md) e non compaiono nell'elenco delle Pagine. Questo mantiene la scrittura degli articoli rapida e concentrata sul testo.
+Gli articoli del blog sono un tipo di contenuto separato dalle normali pagine del sito — non si creano nell'[editor di pagina](./page-editor.md) e non compaiono nell'elenco delle Pagine. Questo mantiene la scrittura degli articoli rapida e concentrata sul testo. C'è un solo blog per chiesa: se gestisci [più di un sito web](./managing-pages.md#multiple-websites), gli stessi articoli compaiono su `/blog` in ciascuno di essi.
 :::
 
 ## Aggiungere commenti sotto gli articoli {#adding-comments-below-posts}

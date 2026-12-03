@@ -36,7 +36,7 @@ Folgen Sie der Anleitung [Ersteinrichtung der Website](../website/initial-setup.
 3. auf **Inhalt bearbeiten** zu klicken, einen **Abschnitt** hinzuzufügen und dann Ihren Hauptbereich, Ihre Willkommensnachricht, den Namen und den Leitsatz Ihrer Kirche sowie weitere wichtige Informationen einzufügen
 
 :::tip
-Beginnen Sie von vorn? Eine [Website-Vorlage](../website/managing-pages.md#starting-from-a-site-template) legt eine Reihe fertiger Seiten an (Startseite, Über uns, Kontakt, Geben und weitere) mit bereits verknüpfter Navigation – ersetzen Sie die Platzhalterinhalte durch Ihre eigenen.
+Beginnen Sie von vorn? Eine [Website-Vorlage](../website/site-templates.md) legt eine Reihe fertiger Seiten an (Startseite, Über uns, Kontakt, Geben und weitere) mit bereits verknüpfter Navigation – ersetzen Sie die Platzhalterinhalte durch Ihre eigenen oder lassen Sie den KI-Seitenersteller anhand einer kurzen Beschreibung eine Seite entwerfen.
 :::
 
 ## Schritt 2: Das Erscheinungsbild konfigurieren {#step-2-configure-appearance}

@@ -26,7 +26,14 @@ Der schnellste Weg, Ihr Verzeichnis zu exportieren, führt direkt über die Seit
 1. Öffnen Sie das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) (die Suchleiste oben links in B1 Admin), klappen Sie **Personen** auf und klicken Sie auf **Personen**.
 2. Nutzen Sie die Suchleiste oder Filter, um die Ergebnisse einzugrenzen, die Sie exportieren möchten (oder lassen Sie sie ungefiltert, um alle Personen zu exportieren). Tipps zum Filtern finden Sie unter [Personen suchen](searching-people.md).
 3. Klicken Sie im Seitenkopf der Seite Personen auf die Schaltfläche **Exportieren**.
-4. Eine CSV-Datei namens `people.csv` wird auf Ihren Computer heruntergeladen. Sie enthält die Personen aus Ihren aktuellen Ergebnissen mit Name, Kontaktdaten, Adresse und anderen Standardfeldern. Haben Sie nicht gesucht, enthält der Export Ihr gesamtes Verzeichnis, auch wenn die Seite nur den ersten Teil anzeigt.
+4. Eine CSV-Datei namens `people.csv` wird auf Ihren Computer heruntergeladen. Sie enthält die Personen aus Ihren aktuellen Ergebnissen mit Name, Kontaktdaten, Adresse, Klassenstufe und Schule sowie anderen Standardfeldern. Haben Sie nicht gesucht, enthält der Export Ihr gesamtes Verzeichnis, auch wenn die Seite nur den ersten Teil anzeigt.
+
+Die Datei enthält außerdem eine Spalte für jedes [Eigene Feld](../settings/custom-fields.md) Ihrer Gemeinde. Sie steht nach den Standardspalten und trägt den Namen des Feldes als Überschrift:
+
+- Text und Zahlen erscheinen so, wie sie eingegeben wurden, Datumsangaben als Kurzdatum, Ja/Nein-Felder als *Ja* oder *Nein* und Auswahlfelder als Bezeichnung der gewählten Option.
+- Die Zelle ist leer, wenn eine Person keinen Wert hat; ein Feld, das niemand ausgefüllt hat, erhält trotzdem seine Spalte.
+- Ein eigenes Feld mit demselben Namen wie eine Standardspalte erhält in der Überschrift den Zusatz " (custom)". Ein eigenes Feld namens *Grade* wird zum Beispiel als *Grade (custom)* exportiert.
+- Kann B1 die Werte eines Feldes nicht laden, wird diese Spalte weggelassen, und Sie sehen die Meldung *Some custom fields could not be loaded and were left out of the export.*
 
 :::tip
 Der Export umfasst alle Personen in Ihren aktuellen Ergebnissen. Führen Sie zuerst eine Suche aus, laden Sie eine [gespeicherte Liste](./lists.md) oder nutzen Sie die **erweiterte** Suche, um nur die Personen zu exportieren, die Sie benötigen.
@@ -60,6 +67,28 @@ Die B1-Export-ZIP-Datei ist ein vollständiges Backup Ihrer Gemeindedaten. Sie e
 Lässt sich das Foto einer Person während des Exports nicht herunterladen oder lesen, wird dieses Foto übersprungen und der Export läuft ohne es weiter.
 
 Zur Wiederherstellung wählen Sie **B1-Import-ZIP** als Quelle und **B1-Datenbank** als Ziel (siehe [Daten importieren](./importing-data.md)). Haushalte, Abholkontakte und gespeicherte Listen werden zusammen mit den Personen wiederhergestellt. Die Filter gespeicherter Listen verweisen anschließend auf die wiederhergestellten Gruppen, Fonds, Standorte und Eigenfelder.
+:::
+
+## Den Datensatz einer Person exportieren {#exporting-one-persons-record}
+
+Das Profil einer Person hat zwei Exportaktionen in der Linkreihe unter ihrem Haushalt, neben **Workflow** und **Zusammenführen**. Sie erfüllen unterschiedliche Aufgaben.
+
+### Exportieren (Details und Formularantworten als CSV)
+
+**Exportieren** erstellt eine Tabelle mit den Angaben einer Person sowie den Antworten, die sie in Ihren [Personenformularen](../forms/creating-forms.md) gegeben hat. Sie erscheint für Mitarbeitende, die Formulare bearbeiten oder verwalten können.
+
+1. Öffnen Sie den Datensatz der Person und klicken Sie unter ihrem Haushalt auf **Exportieren**.
+2. Der Dialog **Exportieren** listet jedes Personenformular auf, das die Person eingereicht hat. Entfernen Sie unter **Formulare** den Haken bei Formularen, die Sie auslassen möchten, oder nutzen Sie **Alle Formulare**, um alle umzuschalten. Die Tabelle rechts zeigt eine Vorschau jeder **Formular**-, **Frage**- und **Antwort**-Zeile, die enthalten sein wird; geben Sie unter **Suche** einen Begriff ein, um eine Frage oder Antwort zu finden. Die Chips über der Tabelle zählen die *passenden Antworten* und die *ausgewählten Formulare*.
+3. Klicken Sie auf **Exportieren**. Haben Sie alle Formulare abgewählt, lautet die Schaltfläche **Ohne Formulare exportieren**, und die Datei enthält nur die persönlichen Angaben.
+
+Die Datei wird nach der Person benannt (zum Beispiel `Jane_Smith_details.csv`). Sie beginnt mit einem Abschnitt **Person** – Anzeigename, Vorname, zweiter Vorname, Spitzname, E-Mail, Notizen für Namensschilder, Spendernummer, Mitgliedschaftsstatus, Geschlecht, Familienstand, Geburtsdatum, Jubiläum, Adresse, Privat-, Geschäfts- und Mobiltelefon (mit Durchwahlen) sowie ob die Person im Mitgliederverzeichnis ausgeblendet ist. Danach folgt ein Abschnitt pro Formular mit einer Zeile für jede Frage und ihre Antwort. Überschriften- und Zahlungsfragen werden weggelassen. Ja/Nein-Antworten lauten *Ja* oder *Nein*, und Datumsangaben werden als Kurzdatum geschrieben.
+
+### Daten exportieren (alles, was B1 speichert, als JSON)
+
+**Daten exportieren** lädt eine einzelne JSON-Datei mit allen Daten herunter, die B1 über die Person speichert: ihren Datensatz, Haushalt, Gruppenmitgliedschaften, Anwesenheit, Spenden, Notizen, Dokumente und Formulareinsendungen. Sie ist für Auskunftsanfragen nach der DSGVO gedacht und um Mitgliedern eine vollständige Kopie ihrer Daten zu geben. Die Schaltfläche erscheint für Mitarbeitende, die Personen bearbeiten können. Dieselbe Schaltfläche **Daten exportieren** befindet sich auch im Bereich **Datenverwaltung** des Bearbeitungsformulars der Person. Die Datei heißt `person-data-<id>.json`. Siehe [Die Werkzeuge zur Datenverwaltung nutzen](../settings/data-security.md#using-the-data-management-tools).
+
+:::tip
+Verwenden Sie **Exportieren**, wenn eine Ministeriumsleitung die Anmelde- oder Aufnahmeantworten einer Person in einer Tabelle braucht. Verwenden Sie **Daten exportieren**, wenn die Person selbst um ihre Daten bittet.
 :::
 
 ## Gruppendaten exportieren {#exporting-group-data}

@@ -52,6 +52,9 @@ B1.church는 모든 모바일 브라우저에서 작동합니다. 더 앱처럼 
 
 ## 다음 단계 {#next-steps}
 
-- [로그인하기](./logging-in.md) -- 로그인하고 세션을 관리하는 방법을 알아봅니다.
+- [로그인하기](./logging-in.md) -- 비밀번호 또는 이메일로 받은 코드로 로그인하고 세션을 관리하는 방법을 알아봅니다.
 - [B1App 둘러보기](./navigating.md) -- 교인 포털에서 길 찾는 방법을 알아봅니다.
 - [앱(PWA)으로 설치하기](./installing-pwa.md) -- B1.church를 휴대폰 홈 화면에 추가합니다.
+- [내 정보 페이지](./me-page.md) -- 나에게 다가오는 모든 일정과 함께 [내 할 일](./my-tasks.md), [내 양식](./my-forms.md), [내 출석](./my-attendance.md)을 봅니다.
+- [양식 작성하기](./filling-out-forms.md) -- 교회가 링크, QR 코드, 또는 그룹을 통해 공유한 양식에 답합니다.
+- [프로필 편집하기](./editing-your-profile.md)와 [알림 설정](./notification-preferences.md) -- 내 정보와 알림을 원하는 대로 유지합니다.

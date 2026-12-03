@@ -74,6 +74,7 @@ Følg veiledningen [Sideredigering](../website/page-editor.md) for å:
 
 1. Legge til et **Kalender**-element på en side på B1-nettstedet ditt for å vise den kuraterte kalenderen
 2. Legge til et **Gruppeoversikt**-element (eller **Gruppeliste**) slik at besøkende kan bla i tilgjengelige grupper og lære hvordan de blir med
+3. For å promotere gruppene dine i et ukeblad eller på et lysbilde, klikk på **Share** på siden **Groups** (eller på en gruppes side) for å få en lenke og en QR-kode som åpner den offentlige gruppesiden din (eller den gruppens side). Se [Dele en gruppelenke](../groups/creating-groups.md#sharing-a-group-link)
 
 ## Steg 6: Medlemsopplevelsen {#step-6-member-experience}
 
@@ -81,7 +82,8 @@ Medlemmer kan finne, bli med i og delta i grupper fra telefonen eller datamaskin
 
 1. Medlemmer blar i og blir med i grupper på [B1.church](../../b1-church/groups/browsing-groups.md)
 2. Gruppemedlemmer kan se detaljer og kalendere, og skrive i [samtaler](../../b1-church/groups/conversations.md)
-3. Alle gruppefunksjoner er også tilgjengelige i [B1 App](../../b1-church/groups/index.md)
+3. Gruppeledere kan godkjenne eller avslå [forespørsler om å bli med](../../b1-church/groups/join-requests.md#approving-requests-as-a-leader) rett fra gruppens side
+4. Alle gruppefunksjoner er også tilgjengelige i [B1 App](../../b1-church/groups/index.md)
 
 :::info
 Medlemmene ser sine grupper, kommende arrangementer og gruppesamtaler både på nett og på mobil. Alt holdes synkronisert.

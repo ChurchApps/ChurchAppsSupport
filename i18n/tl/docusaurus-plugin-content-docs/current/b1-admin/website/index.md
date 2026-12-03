@@ -3,7 +3,7 @@ title: "Website"
 description: "Alamin ang pangkalahatang-ideya ng B1 Admin Website builder: mga pahina, blog, block, appearance, files, at calendar, kasama ang mga link sa mga gabay sa setup at pag-edit."
 ---
 
-# Website
+# Website {#website}
 
 <div class="article-intro">
 
@@ -20,6 +20,12 @@ Nakaayos ang website builder sa mga sumusunod na pangunahing lugar:
 Gumawa at mamahala ng lahat ng pahina sa website ng iyong simbahan. Nakalista sa talahanayang **Pages** ang bawat pahina -- ang mga pahinang awtomatikong nilikha ng sistema ay may badge na **Generated**, at ang iba ay mga custom na pahinang ginawa mo. Maaari kang magdagdag ng bagong custom na pahina, mag-edit ng umiiral, o gawing custom na pahina ang mga awtomatikong nalikhang pahina para ganap mong makontrol ang nilalaman nito.
 
 Nakalista ang iyong mga navigation link sa panel na **Main Navigation** sa tabi ng Pages table. Maaari mong ayusin muli at i-nest ang mga link gamit ang drag-and-drop para itakda ang eksaktong hierarchy at pagkakasunod-sunod na gusto mong makita ng mga bisita. Tingnan ang [Managing Pages](./managing-pages.md).
+
+Bago ka magsimula sa wala? Binubuo ng **Start From a Template** ang buong starter site, at ang uri ng pahinang **AI** ay nagda-draft ng isang pahina mula sa iyong paglalarawan. Tingnan ang [Site Templates and AI Pages](./site-templates.md).
+
+### Page Editor {#page-editor}
+
+Ginagawa ang mga pahina sa isang drag-and-drop na editor mula sa mga seksyon at elemento -- teksto, larawan, button, gallery, sermon, calendar, giving form, at marami pa. Nagpapakita ang editor ng preview para sa desktop at mobile, nagtatago ng edit history, kayang hawakan ang mga pagbabago bilang draft hanggang i-click mo ang **Publish**, at sinusuri ang iyong pahina para sa mga problema sa accessibility. Tingnan ang [Using the Page Editor](./page-editor.md), ang [Element Reference](./element-reference.md) para sa mga setting ng bawat elemento, at ang [Accessibility Checker](./accessibility-checker.md).
 
 ### Blog {#blog}
 
@@ -49,8 +55,13 @@ Magsimula sa [Initial Setup](./initial-setup.md) kung unang beses mong ino-confi
 
 - [Initial Setup](./initial-setup.md) -- Paandarin ang website mo sa unang pagkakataon
 - [Managing Pages](./managing-pages.md) -- Alamin kung paano gumawa at mag-ayos ng iyong mga pahina
+- [Site Templates and AI Pages](./site-templates.md) -- Gumawa ng starter site o hayaang mag-draft ang AI ng pahina
 - [Using the Page Editor](./page-editor.md) -- Buuin at istilohan ang nilalaman ng iyong pahina gamit ang visual editor
+- [Element Reference](./element-reference.md) -- Bawat elemento at ang bawat setting nito
+- [Accessibility Checker](./accessibility-checker.md) -- Hanapin at ayusin ang mga problema sa accessibility bago mag-publish
 - [Reusable Blocks](./blocks.md) -- Gumawa ng nilalaman nang isang beses at gamitin ito sa maraming pahina
 - [Blog](./blog.md) -- Mag-publish ng balita at devotional
 - [Appearance](./appearance.md) -- I-customize ang itsura at dating ng iyong site
+- [Navigation Styles](./navigation-styles.md) -- Kulayan ang navigation bar sa solid at transparent na mode
 - [Files](./files.md) -- Mag-upload at mamahala ng mga media file
+- [Embedding B1 on Your Own Website](./embedding.md) -- Ipakita ang iyong giving form, isang form, o calendar sa website na ihino-host mo sa ibang lugar

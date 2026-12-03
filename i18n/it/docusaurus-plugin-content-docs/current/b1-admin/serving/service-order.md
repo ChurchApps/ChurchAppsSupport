@@ -30,6 +30,8 @@ L'ordine del servizio definisce la sequenza degli elementi del tuo culto. Usalo 
 2. Fai clic su un **tipo di piano**, quindi apri un **piano** specifico.
 3. La pagina del piano mostra un'anteprima dell'**Ordine del servizio**. Fai clic su **Modifica ordine del servizio** (oppure **Visualizza ordine del servizio** se non puoi modificare il piano) per aprire l'ordine del servizio completo nella sua pagina. Fai clic su **Torna al piano** per tornare indietro.
 
+Per lavorare su più settimane di seguito, usa le frecce accanto alla data del servizio in cima alla pagina. Aprono l'ordine del servizio del piano precedente o successivo dello stesso tipo di piano.
+
 ## Costruire l'ordine del servizio {#building-your-service-order}
 
 L'ordine del servizio è un elenco di elementi disposti nella sequenza in cui si svolgeranno durante il culto. Gli elementi più comuni includono:
@@ -53,6 +55,10 @@ L'ordine del servizio è un elenco di elementi disposti nella sequenza in cui si
 Puoi aggiungere i canti direttamente dalla tua libreria [Canti](./songs.md). Questo collega i dettagli del canto, inclusi testo e arrangiamenti, al tuo piano di servizio, così il tuo team di lode ha tutto ciò che gli serve. Quando scegli un canto, ogni opzione di tonalità mostra accanto alla tonalità il nome dell'arrangiamento, così gli arrangiamenti che condividono la stessa tonalità sono facili da distinguere.
 :::
 
+### Copiare da un piano precedente {#copying-from-a-previous-plan}
+
+Per riutilizzare un ordine del servizio già costruito, fai clic su **Copia dal piano precedente** nella pagina **Ordine del servizio**, scegli uno dei piani precedenti dello stesso ministero e fai clic su **Copia**. Le sue sezioni e i suoi elementi vengono aggiunti dopo quelli che questo piano ha già; il piano precedente non viene modificato.
+
 ### Importare più elementi da un fornitore esterno {#importing-multiple-items-from-an-external-provider}
 
 Scegliendo **Elemento esterno** (oppure **Aggiungi da lezione**) si apre un browser per i fornitori di lezioni collegati, invece di un singolo modulo per un elemento. Sfoglia (o cerca) tra i contenuti di un fornitore e seleziona la casella accanto a ciascuna sezione o azione che vuoi. La finestra tiene il conto di quante ne hai selezionate (ad esempio, "3 selezionati") -- fai clic su **Importa (3)** per aggiungerle tutte insieme all'ordine del servizio, invece di ripetere la procedura di aggiunta per ciascuna.
@@ -68,6 +74,39 @@ Questo è il modo più veloce per trasferire in un solo passaggio tutte le sezio
 Per collegare un'intera lezione al piano, fai clic su **Associa lezione** sopra l'ordine del servizio e scegli la lezione. Il nome della lezione compare poi sopra l'ordine del servizio, con un collegamento **Scollega** per rimuoverla. (I piani creati con [Pianifica lezione](./scheduling-lessons.md) sono già collegati.)
 
 Quando un piano ha una lezione collegata, l'ordine del servizio mostra per prima cosa un'**Anteprima lezione** di quella lezione. Fai clic su **Personalizza** (oppure aggiungi una sezione, un elemento o un canto) per copiare le sezioni della lezione nel piano così da poterle modificare. Per le lezioni che sono semplicemente un elenco di file, come le lezioni GO! Curriculum, i file vengono raggruppati in una sezione che porta il nome della lezione, così hai comunque una barra di sezione in cui inserire i tuoi elementi.
+
+### Modificare i dettagli di un elemento {#editing-an-items-details}
+
+Fai clic sull'icona a matita di un elemento per aprire la sua finestra di modifica (**Modifica elemento**, **Modifica canto**, **Modifica intestazione** per una sezione, oppure **Modifica aggiuntivo** per un file di un fornitore). A seconda del tipo di elemento puoi impostare:
+
+- **Nome** e **Descrizione** -- ciò che dice la riga. Per un canto, la descrizione parte dall'artista e dalla tonalità scelta.
+- **Minuti** e **Secondi** -- quanto dura l'elemento. Vedi [Tempi e contenuti multimediali](#timing-and-media).
+- **Posizione** -- la posizione di servizio responsabile di questo elemento, così accanto ad esso compare il volontario che lo copre (vedi [Collegare un elemento a una posizione](#linking-an-item-to-a-position)). Questo menu compare solo quando il piano ha delle posizioni.
+- **Includi nei servizi** -- in quali orari del servizio compare l'elemento, quando il piano ne ha più di uno (vedi [Includere gli elementi in orari di servizio specifici](#including-items-in-specific-service-times)).
+
+Fai clic su **Salva**. La finestra ha anche **Elimina** e, per tutto tranne un'intestazione di sezione, **Duplica**, che aggiunge una copia subito dopo l'originale.
+
+### Collegare un elemento a una posizione {#linking-an-item-to-a-position}
+
+Impostare una **Posizione** su un elemento o su un'intestazione di sezione collega l'ordine del servizio al team di servizio: l'ordine mostra accanto alla riga il nome del volontario assegnato (oppure il nome della posizione, se nessuno è ancora assegnato), e il piano stampato fa lo stesso quando l'opzione **Mostra i nomi dei volontari nella pagina di iscrizione** è attiva.
+
+1. Aggiungi prima le posizioni nella pagina del team di servizio del piano (vedi [Assegnazioni del team](./plans.md#assigning-team-members)).
+2. Torna all'ordine del servizio e fai clic sull'icona a matita dell'elemento o dell'intestazione di sezione.
+3. Scegli la posizione da **Posizione** (elencata come categoria e nome, ad esempio "Lode - Guida della lode"), oppure **Nessuna** per cancellarla.
+4. Fai clic su **Salva**.
+
+Impostala su un'intestazione di sezione (ad esempio "Lode" guidata dal leader di lode, "Messaggio" dal relatore) quando una persona è responsabile di un'intera parte del culto, e sui singoli elementi quando sono gestiti da persone diverse.
+
+### Visualizzare lo spartito di un canto dall'ordine del servizio {#viewing-a-songs-chart-from-the-service-order}
+
+Fai clic sul titolo di un canto nell'ordine del servizio per aprire la sua finestra senza lasciare il piano. La finestra mostra i dettagli del canto a destra e, a sinistra:
+
+- **File** -- tutto ciò che è allegato alla tonalità scelta per questo piano: i download di PraiseCharts per quella tonalità (vedi [Importare da PraiseCharts](./songs.md#importing-from-praisecharts)), i link esterni e le tracce audio che puoi riprodurre direttamente lì.
+- **Testo** -- lo spartito con gli accordi dell'arrangiamento, nella tonalità scelta per questo piano. Usa il menu **Tonalità** sopra di esso per trasporre al volo.
+
+I dettagli a destra usano l'arrangiamento e la tonalità del piano: **Tonalità** mostra la tonalità scelta per il piano (o quella in cui hai trasposto), e **BPM**, **Metrica** e **Durata** provengono dall'arrangiamento quando ne ha, altrimenti dai dati del canto nella libreria. Quando aggiungi un canto al piano, anche la durata dell'elemento viene presa dall'arrangiamento scelto.
+
+Fai clic su **Chiudi** per tornare all'ordine del servizio. È la stessa vista che il tuo team ottiene aprendo il canto da un piano nell'app per i membri.
 
 ## Riordinare gli elementi {#reordering-items}
 
@@ -98,8 +137,9 @@ Ogni elemento e ogni sezione mostra quanto dura e quando inizia:
 
 ## Modificare e rimuovere elementi {#editing-and-removing-items}
 
-- Fai clic sull'icona a matita di un elemento qualsiasi (o di un'intestazione di sezione) per **modificarne** i dettagli.
-- Nella finestra di modifica, fai clic su **Elimina** per rimuovere l'elemento dall'ordine, oppure su **Duplica** per aggiungerne una copia.
+- Fai clic sull'icona a matita di un elemento qualsiasi (o di un'intestazione di sezione) per **modificarne** i dettagli (vedi [Modificare i dettagli di un elemento](#editing-an-items-details)).
+- Fai clic sull'icona del cestino di un elemento, o di un'intestazione di sezione, per **eliminarlo** dopo conferma. Eliminare una sezione rimuove anche gli elementi che contiene. Puoi eliminare anche dalla finestra di modifica.
+- Fai clic sull'icona di copia di un elemento per **duplicarlo**.
 
 :::info
 L'ordine del servizio è specifico per ogni piano. Le modifiche apportate qui riguardano solo il piano selezionato e non alterano altri piani né la tua libreria dei canti.

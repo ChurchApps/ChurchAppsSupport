@@ -74,7 +74,7 @@ B1 usa questo fuso orario per gli orari validi per tutta la chiesa, come i prome
 L'impostazione **Regione** controlla come vengono scritte date e orari in tutto B1. Per impostazione predefinita le date usano il formato statunitense (ad esempio, "Sep 28, 2026" e "9/28/2026"). Le chiese al di fuori degli Stati Uniti possono passare al proprio formato -- ad esempio, scegliendo Inglese (Regno Unito) vengono mostrate invece "28 Sept 2026" e "28/09/2026".
 
 1. Nella pagina Impostazioni, fai clic su **Regione** nell'elenco a sinistra, poi su **Modifica** nella sezione **Regione**.
-2. Scegli la tua regione dal menu a discesa **Regione**. Ogni opzione mostra una data di esempio, così puoi vedere esattamente come appariranno le date.
+2. Scegli la tua regione dal menu a discesa **Regione**. Ogni opzione mostra una data di esempio, così puoi vedere esattamente come appariranno le date. Le scelte sono Inglese (Stati Uniti, Regno Unito, Australia, Canada), Tedesco (Germania), Francese (Francia), Spagnolo (Spagna, Messico), Portoghese (Brasile), Olandese (Paesi Bassi) e Ungherese (Ungheria).
 3. Fai clic su **Salva**.
 
 La sezione Regione mostra poi la regione selezionata, un esempio del **Formato data** e il formato dei tuoi **Numeri di telefono**.
@@ -109,7 +109,7 @@ Collega un fornitore di SMS per inviare messaggi a una persona o a un intero gru
    - **Clearstream** -- inserisci una **Chiave API**. Creala nelle impostazioni del tuo account Clearstream, nella sezione Chiavi API.
    - **Text In Church** -- inserisci una **Chiave API**. Chiedi prima al supporto di Text In Church l'accesso API per sviluppatori, poi crea una chiave in Impostazioni account > sezione API per sviluppatori.
    - **Nalo Solutions** (Ghana) -- inserisci la chiave di autenticazione del tuo account Nalo Solutions come **Chiave API**, e un **ID mittente** (fino a 11 caratteri) approvato da Nalo per te.
-   - **Twilio** -- usa l'account Twilio della tua chiesa; Twilio ti addebita direttamente i costi. Copia l'**Account SID** e l'**Auth Token** dalla [Console Twilio](https://console.twilio.com), e inserisci un **Numero mittente** -- un numero di telefono Twilio registrato per A2P 10DLC, in un formato come `+15551234567`. Dopo il salvataggio, incolla l'URL del webhook in arrivo (vedi sotto) nel webhook **Arriva un messaggio** del numero in Twilio, così anche le risposte STOP vengono registrate in B1.
+   - **Twilio** -- usa l'account Twilio della tua chiesa; Twilio ti addebita direttamente i costi. Copia l'**Account SID** e l'**Auth Token** dalla [Console Twilio](https://console.twilio.com), e inserisci un **Numero mittente** -- un numero di telefono Twilio registrato per A2P 10DLC, in un formato come `+15551234567` (anche un SID di un Servizio di messaggistica Twilio funziona qui). Dopo il salvataggio, incolla l'URL del webhook in arrivo (vedi sotto) nel webhook **Arriva un messaggio** del numero in Twilio, così anche le risposte STOP vengono registrate in B1.
 3. Fai clic su **Salva**.
 
 Per interrompere gli SMS, imposta **Fornitore** su **Nessuno** e salva. Questo rimuove il fornitore salvato.
@@ -159,7 +159,7 @@ Questo riguarda solo i nuovi caricamenti nei File del sito web e in aree di cont
 
 ## Donazioni {#giving}
 
-La sezione **Donazioni** collega il tuo fornitore di pagamenti e imposta la valuta della tua chiesa per le donazioni online e le iscrizioni a pagamento. Vedi [Configurazione delle donazioni online](../donations/online-giving-setup.md). Compare solo per le persone che possono modificare le impostazioni delle donazioni.
+La sezione **Donazioni** collega il tuo fornitore di pagamenti e imposta la valuta della tua chiesa per le donazioni online e le iscrizioni a pagamento. Vedi [Configurazione delle donazioni online](../donations/online-giving-setup.md) per la procedura passo passo e il [Riferimento delle impostazioni delle donazioni](../donations/giving-settings.md) per ogni campo di fornitore, commissione e ricevuta. Compare solo per le persone che possono modificare le impostazioni delle donazioni.
 
 ## Check-in {#check-in}
 

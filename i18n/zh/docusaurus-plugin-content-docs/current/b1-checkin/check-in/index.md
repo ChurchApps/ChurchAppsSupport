@@ -14,7 +14,7 @@ B1 Church Checkin 中的签到流程遵循一套简单的分步流程。教会�
 ## 签到流程一览
 
 1. **[选择服事场次](./selecting-service.md)**——选择您要参加的服事场次(例如主日上午、主日下午、周中聚会)。
-2. **[查找您的家庭](./looking-up-members.md)**——通过电话号码或姓氏搜索,在系统中找到自己。
+2. **[查找您的家庭](./looking-up-members.md)**——通过电话号码或姓氏搜索,在系统中找到自己。已经[在手机上签到](./scanning-codes.md)的家庭,则改为在此扫描其二维码以打印标签。
 3. **[审核您的家庭成员](./household-review.md)**——查看所有家庭成员及其当前的小组分配情况。
 4. **[分配小组](./group-assignment.md)**——为每位家庭成员在每个服事时间选择应参加的班级或小组。
 5. **[添加访客](./adding-guests.md)**(可选)——如果有访客与您同行,将其添加到您的家庭中。
@@ -22,6 +22,17 @@ B1 Church Checkin 中的签到流程遵循一套简单的分步流程。教会�
 7. **[签退](./checking-out.md)**(有人值守的接送点)——接送时核对安全码和接送人身份,支持信任接送人名单、寻呼家长和标签重印。
 
 签到完成后,应用会显示成功界面,并自动返回查找界面,准备迎接下一个家庭。
+
+## 本节页面
+
+- [选择服事场次](./selecting-service.md)
+- [查找成员](./looking-up-members.md)
+- [扫描手机签到代码](./scanning-codes.md)
+- [审核您的家庭成员](./household-review.md)
+- [分配小组](./group-assignment.md)
+- [添加访客](./adding-guests.md)
+- [完成签到](./completing-checkin.md)
+- [签出与儿童安全](./checking-out.md)
 
 :::tip
 整个流程都是为教会成员独立操作而设计的。志愿者无需操作自助签到亭,不过安排人手在旁协助首次到访的访客始终是个不错的主意。
@@ -37,5 +48,5 @@ B1 Church Checkin 中的签到流程遵循一套简单的分步流程。教会�
 - 已将**人员**添加到系统中并设置好家庭关联。请参阅[添加人员](../../b1-admin/people/adding-people.md)。
 
 :::info
-如果您还未设置好签到亭本身,请参阅[入门指南](../getting-started/index.md)以了解安装、登录和打印机配置说明。
+如果您还未设置好签到亭本身,请参阅[入门指南](../getting-started/index.md)以了解安装、登录、打印机配置，以及[管理员设置](../getting-started/admin-settings.md)（例如有人值守站点模式和签到亭 PIN）。
 :::

@@ -1,6 +1,6 @@
 ---
 title: "Pag-setup ng Printer"
-description: "I-set up ang network label printer para sa B1 Checkin kiosk: hanapin sa Wi-Fi, piliin ito, mag-test print, at i-save ang pagpili."
+description: "I-set up ang Brother QL o Zebra network label printer para sa B1 Checkin kiosk: hanapin sa Wi-Fi o ilagay ang IP address nito, mag-test print, basahin ang diagnostics log, at i-save ang pagpili."
 ---
 
 # Pag-setup ng Printer
@@ -19,58 +19,108 @@ Ang B1 Church Checkin ay maaaring mag-print ng mga name label at parent pickup s
 
 </div>
 
+## Mga Sinusuportahang Printer at Label {#supported-printers-and-labels}
+
+Nagpi-print ang kiosk sa lokal na network (Wi-Fi) sa dalawang pamilya ng printer:
+
+- **Brother QL** na label printer na may suporta sa network, gaya ng QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W, at QL-580N.
+- **Zebra** na label printer na may suporta sa network.
+
+Hindi sinusuportahan ang mga printer na USB lamang o Bluetooth lamang; kailangang may IP address ang printer sa parehong network ng tablet.
+
+Ang default na label template ng B1 Checkin ay para sa mga label na **1.1" x 3.5"**. Kung gumagamit ka ng **Brother QL printer**, kailangan mong gumamit ng **Brother DK-1201** na label (1.1" x 3.5"). Nade-detect ng mga Brother printer ang laki ng label mula sa aktuwal na roll na nakalagay sa printer -- kapag hindi tumugma ang roll sa laki ng template, hindi magpi-print ang printer. Huwag gumamit ng ibang laki.
+
+[Brother DK-1201 Compatible Labels -- 12 Rolls (Amazon)](https://www.amazon.com/dp/B0716XB6JG?tag=signpresenter-20)
+
+Nasa [Check-In: Mga Inirerekomendang Hardware](../../b1-admin/attendance/check-in.md#recommended-hardware) ang mga rekomendasyon sa hardware.
+
 ## Pag-access sa Printer Settings
 
-Maaari mong buksan ang printer settings screen anumang oras sa pamamagitan ng **Admin Settings** menu:
+Maaari mong buksan ang screen na **Select a Printer** anumang oras sa pamamagitan ng **Admin Settings** menu:
 
 1. I-tap ang **church logo** sa header nang **pitong beses** nang sunud-sunod (sa loob ng dalawang segundo).
 2. Kung may nakatakdang kiosk PIN, ilagay ang PIN kapag hiniling.
 3. Sa Admin Settings screen, i-tap ang **Change Printer**.
 
-Bubuksan nito ang printer settings screen kung saan maaari kang mag-scan ng mga printer, pumili ng isa, at mag-test print.
+Kapag napili na ang printer, maaari mo ring i-tap ang maliit na **printer status dot** sa kanang gilid ng header (kailangan ang PIN kung may nakatakda) para dumiretso sa screen na ito.
+
+:::info
+Sa iPad, hihingi ang unang scan ng pahintulot na makita ang mga device sa **local network**. I-tap ang **Allow**; kung wala ito, walang printer na makikita ng scan.
+:::
 
 ## Pag-scan ng mga Printer
 
-Kapag bumukas ang printer settings screen, awtomatikong i-scan ng app ang iyong local network para sa mga compatible na printer. Makikita mo ang loading indicator na may mensaheng "Scanning for printers" habang nagsa-scan.
+Kapag bumukas ang printer settings screen, awtomatikong i-scan ng app ang iyong local network para sa mga compatible na printer. Makikita mo ang loading indicator na may mensaheng **Scanning for printers...** habang nagsa-scan.
 
-Kapag natapos ang scan, makikita mo ang listahan ng mga natuklasang printer. Ang bawat printer card ay nagpapakita ng:
+Kapag natapos ang scan, makikita mo ang listahan ng mga natuklasang printer. Ang bawat row ay nagpapakita ng:
 
-- Ang **modelo ng printer**
+- Ang pangalan ng **modelo ng printer**, halimbawa *Brother QL-820NWB*
 - Ang **IP address** ng printer sa iyong network
 
-Ang opsyong **No Printer** ay laging kasama sa ibaba ng listahan.
+Ang opsyong **No Printer** ay laging kasama sa ibaba ng listahan. I-tap ang **Rescan** sa kanang-itaas para maghanap muli, halimbawa pagkatapos mong i-on ang printer.
+
+Kapag walang nakita, may lalabas na paalalang **No printers found on this network** sa itaas ng listahan, at ipinapaliwanag ng row na **Enter IP address** na maaari mong i-type ang address ng printer sa halip.
 
 :::warning
-Ang tablet at printer ay dapat na nakakonekta sa parehong local network para matukoy ng scan ang printer. Kung hindi lumalabas ang iyong printer, i-verify na pareho ang Wi-Fi network ng dalawang device at naka-on ang printer.
+Dapat na nakakonekta ang tablet at printer sa parehong local network para matuklasan ng scan ang printer. Kung hindi lumalabas ang iyong printer, i-verify na pareho ang Wi-Fi network ng dalawang device at naka-on ang printer, o [ilagay ito gamit ang IP address](#entering-a-printer-by-ip-address).
+:::
+
+## Paglalagay ng Printer gamit ang IP Address {#entering-a-printer-by-ip-address}
+
+Kung hindi mahanap ng scan ang iyong printer (may ilang network na humaharang sa pagtuklas ng printer), maaari mo itong idagdag gamit ang IP address nito. Makikita mo ang address sa printout ng network settings ng printer o sa display nito.
+
+1. Sa ilalim ng listahan ng printer, i-tap ang **Enter IP address**.
+2. I-type ang **IP address** ng printer, halimbawa `192.168.1.50`.
+3. Sa ilalim ng **Printer model**, i-tap ang iyong modelo: Brother QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W, QL-580N, o Zebra Printer.
+4. I-tap ang **Use This Printer**. Mananatiling naka-disable ang button hangga't hindi wasto ang address.
+
+Idadagdag ang printer sa listahan at pipiliin ito. Mag-run ng [test print](#test-printing), pagkatapos i-tap ang **Save & Restart**. Mananatili sa listahan ang printer na inilagay sa ganitong paraan sa susunod mong pagbukas ng printer settings, kahit hindi ito mahanap ng scan.
+
+:::tip
+Bigyan ang printer ng reserved (static) na IP address sa iyong router para hindi magbago ang address at tuloy-tuloy ang pag-print ng kiosk.
 :::
 
 ## Pagpili ng Printer
 
-1. I-tap ang printer na gusto mong gamitin. Ang napiling printer card ay made-highlight na may checkmark.
+1. I-tap ang printer na gusto mong gamitin. Made-highlight ang napiling row na may checkmark.
 2. Para mag-print nang walang pisikal na printer (para sa testing o attendance-only mode), piliin ang **No Printer**.
 
-## Test Printing
+## Test Printing {#test-printing}
 
-Bago i-save ang iyong pagpili, maaari mong i-verify na gumagana ang koneksyon:
+Bago i-save ang iyong pagpili, i-verify na gumagana ang koneksyon:
 
 1. Pumili ng printer mula sa listahan.
-2. I-tap ang **Test Print** button sa ibaba ng screen.
-3. Nagpapadala ang app ng test label sa printer. Kung maayos ang koneksyon ng printer, magpi-print ng test page.
+2. I-tap ang **Test Print** sa ibaba ng screen.
+3. Sine-save ng app ang pagpili at nagpapadala ng maliit na test label. Kung maayos ang koneksyon ng printer, magpi-print ito sa loob ng ilang segundo.
 
-Kung ita-tap mo ang **Test Print** habang **No Printer** ang napili, magpapakita ang app ng alert na nagpapaalala na walang napiling printer.
+Kung ita-tap mo ang **Test Print** habang **No Printer** ang napili, magpapakita ang app ng alert na **No printer selected**.
 
 :::tip
 Laging mag-run ng test print pagkatapos pumili ng printer para kumpirmahin ang koneksyon bago ang susunod na serbisyo.
 :::
 
+## Pagbasa ng Diagnostics Log
+
+Sa ilalim ng listahan ng printer, i-tap ang **Diagnostics** para buksan ang printer log. Nakalista rito, mula sa pinakabago, ang bawat print job na sinubukan ng tablet na ito -- test print, check-in ng pamilya, print mula sa QR scan, at reprint sa check-out -- kasama kung ilang label ang nagawa at anumang status o error na iniulat ng printer driver. I-tap ang **Share** para ipadala ang log sa email o message kapag nakikipag-ugnayan sa support, o ang **Clear** para burahin ito.
+
 ## Pag-save ng Iyong Pagpili
 
 Kapag satisfied ka na sa iyong pagpili ng printer:
 
-1. I-tap ang **Save & Restart** button sa ibaba ng screen.
-2. Sine-save ng app ang iyong pagpili ng printer at nagre-restart para i-apply ang mga setting.
+1. I-tap ang **Save & Restart** sa ibaba ng screen.
+2. Sine-save ng app ang iyong pagpili ng printer at nagre-restart para i-apply ang mga setting. Awtomatiko itong nag-si-sign in muli at bumabalik sa screen ng mga serbisyo.
 
-Ang iyong pagpili ng printer ay naaalala sa pagitan ng mga app restart. Hindi mo na kailangang i-setup ito ulit maliban kung gusto mong magpalit ng printer.
+Ang iyong pagpili ng printer ay naaalala sa pagitan ng mga app restart at nananatili kahit mag-log out. Hindi mo na kailangang i-setup ito ulit maliban kung gusto mong magpalit ng printer.
+
+## Ang Printer Status Dot {#the-printer-status-dot}
+
+Kapag may napiling printer, may maliit na dot sa kanang gilid ng header sa bawat screen ng kiosk:
+
+- **Berde** -- iniulat ng printer na handa na ito.
+- **Pula** -- nag-ulat ang printer ng error o nabigong koneksyon.
+- **Amber** -- wala pang status (halimbawa, hindi pa sumasagot ang printer mula nang bumukas ang app).
+
+I-tap ang dot para buksan ang printer settings. Kung huminto sa pag-print ang mga label, doon magsimula; tingnan ang [Labels Are Not Printing](./troubleshooting.md#labels-are-not-printing).
 
 :::info
 Kung inilipat mo ang kiosk sa ibang lokasyon o binago ang iyong network setup, bumalik sa printer settings para mag-scan ulit ng mga printer at i-update ang iyong pagpili.
@@ -78,4 +128,10 @@ Kung inilipat mo ang kiosk sa ibang lokasyon o binago ang iyong network setup, b
 
 ## Mga Susunod na Hakbang
 
-Kapag naka-configure na ang iyong printer, handa ka nang magsimulang mag-check in. Tingnan ang [workflow ng check-in](../check-in/index.md) para malaman kung paano gumagana ang buong proseso, simula sa [pagpili ng serbisyo](../check-in/selecting-service.md).
+Kapag naka-configure na ang iyong printer, handa ka nang magsimulang mag-check in. Tingnan ang [workflow ng check-in](../check-in/index.md) para malaman kung paano gumagana ang buong proseso, simula sa [pagpili ng serbisyo](../check-in/selecting-service.md). Para idisenyo ang sarili mong name tag at pickup slip, tingnan ang [Label Designer](../../b1-admin/attendance/labels.md).
+
+## Mga Kaugnay na Artikulo
+
+- [Completing Check-In](../check-in/completing-checkin.md#label-printing) -- aling mga label ang nagpi-print at ano ang nasa mga ito
+- [Pag-troubleshoot at Offline na Pag-uugali](./troubleshooting.md)
+- [Admin Settings at Kiosk PIN](./admin-settings.md)

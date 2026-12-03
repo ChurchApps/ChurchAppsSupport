@@ -135,7 +135,7 @@ ChurchApps è multi-tenant per progettazione -- un unico deployment può ospitar
 
 #### Aggiungere altre chiese
 
-1. In **B1 Admin**, vai su **Impostazioni → Gestisci chiesa → Cambia chiesa → Crea nuova**.
+1. Esci da **B1 Admin** e accedi di nuovo. Nella schermata di selezione della chiesa, fai clic su **Registra una nuova chiesa** e inserisci nome e indirizzo della nuova chiesa. (La voce **Cambia chiesa** nel menu del profilo elenca solo le chiese a cui appartieni già.)
 2. Ogni chiesa ha uno **slug di sottodominio** univoco (ad esempio `primachiesa`, `comunitagrazia`).
 3. La nuova chiesa ottiene i propri dati, membri, sito web e configurazione delle donazioni, completamente isolati dalle altre chiese della stessa istanza.
 
@@ -165,7 +165,7 @@ I domini personalizzati con wildcard richiedono un piano Railway a pagamento. Il
 Le donazioni si configurano **per chiesa dall'interfaccia di amministrazione**, non tramite variabili d'ambiente -- così ogni chiesa può usare il proprio conto commerciante.
 
 1. Ottieni le credenziali per sviluppatori da [Stripe](https://dashboard.stripe.com/) (Developers → API keys) oppure [PayPal](https://developer.paypal.com/) (My Apps & Credentials).
-2. In B1 Admin, vai su **Impostazioni → Impostazioni donazioni**.
+2. In B1 Admin, vai su **Impostazioni** e apri la sezione **Donazioni**.
 3. Scegli il tuo provider, incolla le chiavi Pubblica e Segreta e configura la gestione delle commissioni.
 4. Facoltativamente aggiungi `GOOGLE_RECAPTCHA_SECRET_KEY` al servizio **Api** in Railway per proteggere i moduli di donazione pubblici dai bot.
 

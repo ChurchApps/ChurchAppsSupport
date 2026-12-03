@@ -20,9 +20,11 @@ Cuando sabe qué tema desea enseñar pero no está seguro de qué programa o est
 
 ## Cómo buscar
 
-1. Haga clic en el icono de **búsqueda** en la parte superior del sitio de Lessons.church para abrir el cuadro de búsqueda.
-2. Escriba una palabra clave o frase (por ejemplo, "perdón", "David y Goliat" o "oración"). Los resultados coincidentes aparecen en una lista debajo del cuadro mientras escribe; haga clic en uno para ir directamente a él.
-3. Presione **Enter** para abrir la página completa de resultados de búsqueda.
+1. Haga clic en el cuadro **Search...** en el encabezado de cualquier página de Lessons.church. En un teléfono, toque el icono de búsqueda.
+2. Escriba al menos dos caracteres de una palabra clave o frase (por ejemplo, "perdón", "David y Goliat" o "oración"). Hasta ocho resultados coincidentes aparecen en una lista debajo del cuadro mientras escribe; haga clic en uno para ir directamente a él.
+3. Presione **Enter**, o haga clic en **View all results**, para abrir la página completa de resultados de búsqueda. Muestra cuántos resultados se encontraron y los organiza como tarjetas.
+
+Haga clic en la **X** del cuadro para borrar su búsqueda.
 
 ## Cómo funciona la búsqueda
 
@@ -30,7 +32,7 @@ La búsqueda revisa los nombres, descripciones, categorías y grupos de edad de 
 
 ## Navegar por los resultados
 
-Cada resultado se identifica como **programa**, **estudio** o **lección**, junto con su grupo de edad cuando está definido. Los estudios muestran a qué programa pertenecen, y las lecciones muestran su estudio y programa. Haga clic en cualquier resultado para ir directamente a esa página. La página de una lección muestra el contenido completo, secciones, roles y materiales descargables.
+Cada resultado se identifica como **programa**, **estudio** o **lección**, junto con su grupo de edad cuando está definido. Los estudios muestran a qué programa pertenecen, y las lecciones muestran su programa y estudio. Los estudios y programas también muestran cuántas lecciones contienen, y las categorías a las que pertenece el estudio aparecen como pequeñas etiquetas. Haga clic en cualquier resultado para ir directamente a esa página. La página de una lección muestra el contenido completo, secciones, roles y materiales descargables.
 
 ## Cuándo usar la búsqueda
 

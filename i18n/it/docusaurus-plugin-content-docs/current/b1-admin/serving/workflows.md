@@ -39,7 +39,7 @@ Apri il [menu di salto](../introduction.md#getting-around-with-the-jump-menu) (l
 
    Costruire i passaggi di un modello può richiedere un momento. Mentre lavora, il pulsante **Aggiungi flusso di lavoro** riporta **Creazione in corso...** e non può essere cliccato di nuovo, così non finirai per creare un duplicato. Se qualcosa va storto, la pagina mostra *"Impossibile creare il flusso di lavoro. Riprova."*
 3. Assegna al flusso di lavoro un **Nome**.
-4. Se vuoi, assegna una **Categoria** per raggruppare i flussi di lavoro correlati. Puoi creare una nuova categoria direttamente dal menu a discesa.
+4. Se vuoi, assegna una **Categoria** per raggruppare i flussi di lavoro correlati. Scegli **+ Aggiungi categoria** in fondo al menu a discesa per crearne una al volo (digita il **Nome della nuova categoria** e fai clic sul segno di spunta), oppure fai clic sulla matita accanto a una categoria esistente per rinominarla. I flussi di lavoro senza categoria compaiono come **Senza categoria**.
    Per un flusso di lavoro vuoto, scegli anche la sua **Finalità**: **Follow-up delle persone** (il tipo abituale) oppure **Conferma assegnazione di servizio**. La finalità non può essere modificata dopo la creazione del flusso di lavoro.
 5. Lascia il flusso di lavoro **Attivo** così che le persone possano esserci aggiunte, oppure impostalo su **Inattivo** per nasconderlo dagli elenchi di aggiunta ai flussi di lavoro.
 6. Fai clic su **Salva**.
@@ -55,6 +55,7 @@ Ogni bacheca di un flusso di lavoro è composta da **passaggi**, mostrati come c
 Quando aggiungi o modifichi un passaggio, puoi configurare:
 
 - **Nome passaggio** -- l'intestazione della colonna (ad esempio, "Telefonata di benvenuto" oppure "In attesa di iscrizione").
+- **Istruzioni** -- indicazioni facoltative per chi lavora la scheda, come uno script telefonico o una checklist. Compaiono in cima a ogni scheda di questo passaggio (vedi [Lavorare sulla bacheca](#working-the-board)). Lasciale vuote se non servono. Duplicando un flusso di lavoro vengono copiate anche le istruzioni di ogni passaggio.
 - **Scadenza tra (giorni)** -- imposta automaticamente una data di scadenza quando una scheda entra in questo passaggio. Le schede oltre la data di scadenza vengono contrassegnate come **In ritardo**.
 - **Assegnatario predefinito** -- la persona o il gruppo a cui vengono assegnate automaticamente le nuove schede di questo passaggio. Quando l'assegnatario predefinito è una persona, riceve una notifica che una scheda le è stata assegnata.
 - **Azioni automatiche** -- operazioni che il sistema esegue da solo quando una scheda arriva (vedi sotto).
@@ -74,18 +75,20 @@ Nell'editor del passaggio, apri **Azioni automatiche**, fai clic su **Aggiungi a
 
 | Azione | Cosa fa |
 |---|---|
+| **Attesa** | Mette in pausa la scheda per un numero di giorni prima di proseguire (vedi sotto). |
 | **Invia email** | Invia alla persona un modello di email a tua scelta. Puoi sostituire la riga dell'oggetto. |
 | **Invia SMS** | Invia alla persona un messaggio che scrivi, tramite il [fornitore di SMS](../settings/church-settings.md#texting) della tua chiesa. |
-| **Attesa** | Mette in pausa la scheda per un numero di giorni prima di proseguire (vedi sotto). |
 | **Aggiungi a gruppo** | Aggiunge la persona a un [gruppo](../groups/index.md) che scegli. |
-| **Rimuovi da gruppo** | Rimuove la persona da un gruppo che scegli. |
+| **Rimuovi dal gruppo** | Rimuove la persona da un gruppo che scegli. |
 | **Registra presenza** | Segna la persona come presente all'orario di servizio in corso di un gruppo (vedi sotto). |
 | **Aggiungi a flusso di lavoro** | Avvia la persona su un altro flusso di lavoro -- utile per passare la persona da un processo all'altro. |
 | **Aggiungi nota** | Registra una nota nello storico della scheda. |
-| **Imposta campo** | Aggiorna un campo nella scheda della persona: Stato di appartenenza, Stato civile, Genere, Città, Provincia o CAP. |
-| **Webhook** | Invia i dettagli della scheda a un indirizzo web esterno (URL) che fornisci, per collegarsi ad altri sistemi. |
-| **Crea attività** | Crea un'[attività](./tasks.md) con il titolo e la descrizione che inserisci, assegnata a chi scegli. |
+| **Imposta campo** | Aggiorna un campo nella scheda della persona: un campo predefinito oppure uno dei tuoi [campi personalizzati](../settings/custom-fields.md) (vedi [Impostare un campo](#setting-a-field)). |
+| **Chiama webhook** | Invia i dettagli della scheda a un indirizzo web (URL) che fornisci, per collegarsi ad altri sistemi (vedi [Chiamare un webhook](#calling-a-webhook)). |
+| **Crea attività** | Crea un'[attività](./tasks.md) con il **Titolo dell'attività** e la descrizione facoltativa che inserisci, assegnata a chi scegli. Compila **Scadenza attività in giorni** per dare all'attività una data di scadenza. |
 | **Notifica persona** | Invia a un membro dello staff o a un volontario che scegli un'email e una notifica di B1 sulla scheda (vedi sotto). |
+
+La tabella segue l'ordine dell'elenco dei tipi di azione. Una nuova azione parte come **Attesa** finché non ne scegli un altro tipo. I flussi di lavoro di [Conferma assegnazione di servizio](#serving-assignment-confirmations) offrono un elenco leggermente diverso, con **Invia richiesta di servizio** al posto di **Invia email**, **Invia SMS** e **Aggiungi a flusso di lavoro**.
 
 Dopo che tutte le azioni di un passaggio sono terminate, la scheda **resta su quel passaggio** così che una persona possa occuparsene -- a meno che il passaggio non abbia un instradamento automatico che la sposta più avanti (vedi [Passaggi completamente automatizzati](#fully-automated-steps)).
 
@@ -95,7 +98,7 @@ Le azioni automatiche vengono eseguite solo quando una scheda arriva attraverso 
 
 ### Inviare email {#sending-email}
 
-Scegli **Invia email**, seleziona uno dei tuoi modelli di email e, se vuoi, digita un oggetto personalizzato. Quando una scheda entra nel passaggio, la persona riceve automaticamente quell'email. (Se la persona non ha un indirizzo email registrato, il passaggio salta semplicemente questa azione.) I [campi unione](../settings/email-templates.md#merge-fields) del modello, come `{{firstName}}`, vengono compilati con i dati della persona. Se un attivatore **Donazione · Creata** ha avviato il flusso di lavoro, i campi della donazione `{{amount}}`, `{{giftDate}}`, `{{fund}}` e `{{receipt}}` vengono compilati con i dati di quella donazione, anche nei passaggi che vengono eseguiti dopo un'Attesa. Vedi [Campi unione delle donazioni](../settings/email-templates.md#gift-merge-fields).
+Scegli **Invia email**, seleziona uno dei tuoi modelli di email e, se vuoi, digita un oggetto personalizzato. Quando una scheda entra nel passaggio, la persona riceve automaticamente quell'email. (Se la persona non ha un indirizzo email registrato, il passaggio salta semplicemente questa azione.) I [campi unione](../settings/email-templates.md#merge-fields) del modello, come `{{firstName}}` o `{{donorNumber}}`, vengono compilati con i dati della persona. Se un attivatore **Donazione · Creata** ha avviato il flusso di lavoro, i campi della donazione `{{amount}}`, `{{giftDate}}`, `{{fund}}` e `{{receipt}}` vengono compilati con i dati di quella donazione, anche nei passaggi che vengono eseguiti dopo un'Attesa. Vedi [Campi unione delle donazioni](../settings/email-templates.md#gift-merge-fields).
 
 Quando l'email viene inviata, lo storico della scheda registra **Email inviata**. Se non può essere inviata -- ad esempio perché l'email della tua chiesa non è ancora stata approvata oppure è stato raggiunto il limite giornaliero -- non viene aggiunta alcuna voce "Email inviata".
 
@@ -117,7 +120,7 @@ Scegli **Notifica persona**, fai clic su **Scegli persona** e, se vuoi, digita u
 
 ### Inviare un SMS {#sending-a-text}
 
-Scegli **Invia SMS** e digita il **Messaggio di testo** (fino a 1.600 caratteri). Se la tua chiesa ha salvato dei [modelli di testo](../settings/email-templates.md), sopra la casella compare un elenco **Inizia da un modello**. Scegliendone uno, il testo del modello viene copiato nel messaggio, che puoi comunque modificare. Il passaggio mantiene una propria copia, quindi le modifiche successive al modello non cambiano il passaggio. Quando una scheda entra nel passaggio, la persona riceve quel messaggio sul cellulare. Per personalizzare il messaggio, fai clic su un'etichetta sotto la casella del messaggio -- **Nome**, **Cognome**, **Nome visualizzato** oppure **Nome della chiesa** -- per inserire `{{firstName}}`, `{{lastName}}`, `{{displayName}}` o `{{churchName}}` nel punto del cursore. Ognuno viene compilato con i dati della persona quando l'SMS viene inviato. Le etichette **Importo**, **Data donazione**, **Fondo** e **Ricevuta** inseriscono i campi della donazione, che vengono compilati solo quando un attivatore **Donazione · Creata** ha avviato il flusso di lavoro. Ad esempio: `Thanks {{firstName}} for your gift of {{amount}} to {{fund}}!`
+Scegli **Invia SMS** e digita il **Messaggio di testo** (fino a 1.600 caratteri). Se la tua chiesa ha salvato dei [modelli di testo](../settings/email-templates.md), sopra la casella compare un elenco **Inizia da un modello**. Scegliendone uno, il testo del modello viene copiato nel messaggio, che puoi comunque modificare. Il passaggio mantiene una propria copia, quindi le modifiche successive al modello non cambiano il passaggio. Quando una scheda entra nel passaggio, la persona riceve quel messaggio sul cellulare. Per personalizzare il messaggio, fai clic su un'etichetta sotto la casella del messaggio -- **Nome**, **Cognome**, **Nome visualizzato**, **Nome della chiesa** oppure **Numero donatore** -- per inserire `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}` o `{{donorNumber}}` nel punto del cursore. Ognuno viene compilato con i dati della persona quando l'SMS viene inviato. **Numero donatore** è il numero presente nella scheda della persona e resta vuoto se non ne ha uno. Le etichette **Importo**, **Data donazione**, **Fondo** e **Ricevuta** inseriscono i campi della donazione, che vengono compilati solo quando un attivatore **Donazione · Creata** ha avviato il flusso di lavoro. Ad esempio: `Thanks {{firstName}} for your gift of {{amount}} to {{fund}}!`
 
 - Se la persona non ha un cellulare registrato, non viene inviato alcun SMS e lo storico della scheda registra **SMS saltato: nessun cellulare**.
 - Se la persona ha annullato l'iscrizione, non viene inviato alcun SMS e lo storico della scheda registra **SMS saltato: disiscritto**.
@@ -126,6 +129,41 @@ Scegli **Invia SMS** e digita il **Messaggio di testo** (fino a 1.600 caratteri)
 :::warning
 Gli SMS vengono inviati tramite il [fornitore di SMS](../settings/church-settings.md#texting) della tua chiesa. Se non è collegato alcun fornitore, l'editor dell'azione mostra l'avviso *"Nessun fornitore di SMS configurato"* e gli SMS non verranno inviati.
 :::
+
+### Impostare un campo {#setting-a-field}
+
+Scegli **Imposta campo**, scegli il **Campo** e inserisci il **Valore** da salvare sulla persona della scheda.
+
+- **I campi predefiniti** compaiono per primi, con i loro nomi salvati: `membershipStatus`, `maritalStatus`, `gender`, `city`, `state` e `zip`. Qualunque cosa inserisci in **Valore** viene salvata così com'è, quindi usa la stessa grafia che usa B1 (ad esempio *Member* o *Regular Attendee*).
+- **I campi personalizzati** vengono dopo quelli predefiniti e sono elencati per nome. Quando la tua chiesa ha dei campi personalizzati, l'elenco è diviso sotto le intestazioni **Campi persona** e **Campi personalizzati**. Il campo **Valore** rispetta il tipo del campo: un elenco delle opzioni per Scelta multipla, **Sì** o **No** per Sì/No, un selettore di date per Data, una casella numerica per Numero intero e Decimale, e una casella di testo per Testo.
+
+Passare da o verso un campo personalizzato cancella il valore, perché il valore di un campo personalizzato è valido solo per il proprio tipo. Quando l'azione viene eseguita, lo storico della scheda registra **Impostato** seguito dal campo: il nome di un campo personalizzato, oppure il nome salvato di un campo predefinito.
+
+Se un campo personalizzato viene eliminato mentre un'azione lo usa ancora, l'editor del passaggio mostra *Questo campo personalizzato non esiste più, quindi non verrà impostato nulla. Scegli un altro campo.* Finché non scegli un altro campo, l'azione fallisce ogni volta che viene eseguita. Il fallimento viene registrato nello storico della scheda e le restanti azioni del passaggio vengono comunque eseguite.
+
+### Chiamare un webhook {#calling-a-webhook}
+
+Scegli **Chiama webhook** e incolla l'indirizzo dell'altro sistema in **URL del webhook (https)**. Quando una scheda entra nel passaggio, B1 invia una sola richiesta HTTP `POST` a quell'indirizzo, con l'intestazione `Content-Type: application/json` e questo corpo JSON:
+
+```json
+{
+  "cardId": "a1b2c3d4e5f",
+  "workflowId": "g6h7i8j9k0l",
+  "stepId": "m1n2o3p4q5r",
+  "personId": "Pq7Rs2Tu4Vw",
+  "personName": "Jordan Rivera"
+}
+```
+
+`cardId`, `workflowId` e `stepId` identificano la scheda e il passaggio in cui si trova. `personId` e `personName` sono l'ID e il nome della persona a cui si riferisce la scheda. (Nel raro caso di una scheda relativa ad altro, come il gruppo di un attivatore **Gruppo · Creato**, contengono l'ID e il nome di quel record.) Questi cinque campi sono tutto ciò che B1 invia.
+
+:::warning
+Questa richiesta **non è firmata**. Non contiene un'intestazione di firma né un segreto condiviso, quindi il sistema ricevente non può verificare che la chiamata provenga da B1. Se ti servono consegne firmate che vengono ripetute in caso di errore, crea invece un webhook in **Impostazioni → Sviluppatori → Webhook**. Vedi [Impostazioni sviluppatori](../integrations/developer-settings.md#webhooks). Quei webhook si attivano quando i record cambiano in B1 (una persona viene aggiunta, un modulo viene inviato e così via), non quando una scheda entra in un passaggio.
+:::
+
+- L'indirizzo deve iniziare con `https` ed essere raggiungibile da internet. B1 non chiama `localhost`, nomi host che terminano con `.local` o `.internal`, né alcun indirizzo che risolve in un IP privato, di loopback, link-local o di metadati cloud. Un indirizzo che non supera questo controllo viene saltato: non viene inviato nulla e non viene aggiunto nulla allo storico della scheda.
+- B1 invia la richiesta una sola volta e attende fino a 10 secondi che si completi. Non segue i reindirizzamenti e non riprova.
+- Quando la richiesta si completa, lo storico della scheda registra **Webhook inviato**, qualunque codice di stato abbia risposto l'altro sistema. Se la richiesta non può essere completata (ad esempio, la connessione fallisce o va in timeout), il fallimento viene registrato nello storico della scheda e le restanti azioni del passaggio vengono comunque eseguite.
 
 ### Attendere alcuni giorni (sequenze programmate) {#waiting-a-few-days-drip-sequences}
 
@@ -142,7 +180,7 @@ Un'**Attesa** all'inizio di un passaggio è un modo semplice per "trattenere" un
 
 Ci sono diversi modi per mettere le persone su una bacheca:
 
-- **Dalla bacheca** -- Fai clic su **Aggiungi scheda** in fondo a una colonna di passaggio e scegli una persona. Puoi anche scegliere un gruppo, e ogni membro di quel gruppo viene aggiunto come scheda.
+- **Dalla bacheca** -- Fai clic su **Aggiungi scheda** in fondo a una colonna di passaggio e scegli una persona. La ricerca della persona parte mentre digiti. Se nessuno corrisponde e puoi modificare le persone, la ricerca mostra **Nessun record trovato** con un collegamento **Aggiungi nuova persona**, così puoi creare la persona e aggiungere la sua scheda in un unico passaggio. Puoi anche scegliere un gruppo, e ogni membro di quel gruppo viene aggiunto come scheda.
 - **Dalla scheda di una persona** -- Usa **Aggiungi a flusso di lavoro** nella pagina di una persona per inserirla in un flusso di lavoro.
 - **Dalla ricerca Persone** -- Seleziona più persone e usa l'azione multipla **Aggiungi a flusso di lavoro** per aggiungerle tutte insieme.
 - **Automaticamente con un attivatore** -- Aggiungi persone quando succede qualcosa, come l'invio di un modulo o un primo dono (vedi [Attivatori](#triggers) più sotto).
@@ -153,26 +191,33 @@ Aggiungere una persona a mano, oppure con un'azione del passaggio **Aggiungi a f
 
 Apri un flusso di lavoro per vedere la sua bacheca. Ogni scheda mostra il nome della persona, a chi è assegnata e un'etichetta con la scadenza o lo stato (**In ritardo** oppure **Posticipata**). Una colonna di passaggio mostra anche piccole etichette per le azioni automatiche che esegue e annotazioni per il suo instradamento, offrendoti una mappa a colpo d'occhio di come si muovono le schede. All'interno di ogni colonna, la scheda entrata più di recente nel passaggio si trova in cima.
 
+Quando la bacheca contiene delle schede, due menu sopra di essa cambiano ciò che vedi:
+
+- Il menu di ordinamento -- **Più recenti prima** (predefinito), **Più vecchie prima**, **Nome** o **Cognome**. L'ordinamento si applica in ogni colonna.
+- Il filtro per assegnatario -- **Tutte le schede** (predefinito), **Le mie schede** (schede assegnate a te), **Non assegnate**, oppure una persona o un gruppo che ha schede su questa bacheca. Cambiare questo filtro cancella le schede selezionate.
+
 - **Sposta una scheda** -- Trascina una scheda dalla colonna corrente a quella successiva man mano che la persona avanza.
 - **Apri una scheda** -- Fai doppio clic su una scheda (oppure fai clic) per aprire il suo pannello dei dettagli, dove puoi cambiare passaggio, riassegnarla, aggiungere note e rivedere ciò che è già successo.
 
+Se il passaggio della scheda ha delle [istruzioni](#building-the-board-with-steps), compaiono in un riquadro ombreggiato in cima al pannello, così chi ha la scheda vede cosa fare in questo passaggio. Una scheda aggiunta da un [attivatore](#triggers) mostra anche **Aggiunta dall'attivatore:** seguito dal nome dell'attivatore.
+
 Dal pannello della scheda puoi:
 
-- **Assegnare** la scheda a un'altra persona o a un altro gruppo.
-- **Posticipare** la scheda di 1 giorno, 3 giorni o 1 settimana per nasconderne temporaneamente la scadenza.
+- **Assegnare** la scheda a un'altra persona o a un altro gruppo. Il nuovo assegnatario riceve una notifica che una scheda gli è stata assegnata, a meno che tu non assegni la scheda a te stesso.
+- **Posticipare** la scheda di 1 giorno, 3 giorni o 1 settimana per nasconderne temporaneamente la scadenza, oppure scegli **Scegli una data…** e seleziona un giorno nella finestra **Posticipa fino al** (domani o successivo), poi fai clic su **Posticipa**. La scheda torna visibile all'inizio di quel giorno.
 - **Rimandare indietro** la scheda al passaggio precedente oppure **Saltare** al passaggio successivo.
 - **Blocca assegnazione** -- mantiene lo stesso responsabile sulla scheda anche quando si sposta tra i passaggi. Per impostazione predefinita, spostare una scheda in un nuovo passaggio la riassegna all'assegnatario predefinito di quel passaggio; il blocco mantiene la persona attuale responsabile per tutto il percorso.
 - **Completare** la scheda per chiuderla, oppure scegliere un pulsante di **Esito** se il passaggio ha degli esiti configurati (vedi [Instradamento](#routing-cards-with-outcomes-and-conditions)).
 - **Rimuovi scheda** -- toglie una scheda dalla bacheca senza completarla, ad esempio quando qualcuno è stato aggiunto per errore. Dopo la conferma, la scheda viene chiusa e rimossa dall'elenco di tutti. Non viene eseguito alcun esito, percorso o azione del passaggio, e lo storico viene conservato con una voce **Rimossa**. Per una scheda di [conferma di un'assegnazione di servizio](#serving-assignment-confirmations), rimuoverla chiude la richiesta nello stesso modo.
 - **Aggiungere note** e rivedere l'**Attività** della scheda -- un registro delle azioni automatiche eseguite (email inviate, attese e così via), ciascuna con la data e l'ora in cui è avvenuta.
 
-Per una scheda relativa a una persona, il pannello mostra anche il cellulare e l'email di quella persona come collegamenti su cui puoi fare clic per chiamarla o scriverle, insieme a un collegamento **Visualizza profilo** se hai l'autorizzazione per vedere le persone. La persona a cui è assegnata la scheda vede il telefono e l'email anche senza accesso alle Persone.
+Per una scheda relativa a una persona, il pannello mostra anche il cellulare e l'email di quella persona come collegamenti su cui puoi fare clic per chiamarla o scriverle, insieme a un collegamento **Visualizza profilo** se hai l'autorizzazione per vedere le persone. La persona a cui è assegnata la scheda vede il telefono e l'email anche senza accesso alle Persone. Se puoi modificare i membri dei gruppi, facendo clic sull'indirizzo email si apre la finestra **Email**, da cui puoi caricare un modello salvato e inviare da B1 (vedi [Inviare un'email a una persona](../people/adding-people.md#emailing-a-person)); altrimenti si apre la tua app di posta.
 
 Le note vengono salvate con la scheda. Chiunque possa aprire la scheda -- compresa la persona o il gruppo a cui è assegnata -- può leggere le note e aggiungerne di proprie. Chi non può aprire la scheda non ne vede le note.
 
 ### Azioni multiple {#bulk-actions}
 
-Seleziona le caselle di più schede per agire su di esse insieme. Per selezionare tutte le schede di un passaggio in una volta, spunta la casella **Seleziona tutto** nell'intestazione della colonna di quel passaggio; spuntala di nuovo per deselezionarle. Compare una barra degli strumenti che ti permette di **Completare**, **Posticipare**, **Assegnare** (riassegnare) oppure **Sposta in…** un altro passaggio per tutte le schede selezionate contemporaneamente.
+Seleziona le caselle di più schede per agire su di esse insieme. Per selezionare tutte le schede di un passaggio in una volta, spunta la casella **Seleziona tutto** nell'intestazione della colonna di quel passaggio; spuntala di nuovo per deselezionarle. Compare una barra degli strumenti che ti permette di **Completare**, **Posticipare** (incluso **Scegli una data…**), **Assegnare** (riassegnare) oppure **Sposta in…** un altro passaggio per tutte le schede selezionate contemporaneamente.
 
 ## Instradare le schede con esiti e condizioni {#routing-cards-with-outcomes-and-conditions}
 
@@ -212,31 +257,67 @@ Combinalo con **Attesa**: *Invia email di benvenuto → Attendi 3 giorni → ava
 
 ## Attivatori {#triggers}
 
-Gli attivatori aggiungono automaticamente le persone a un flusso di lavoro quando succede qualcosa, così non devi mai aggiungere schede a mano. Su una bacheca di un flusso di lavoro, fai clic sulla scheda **Attivatori**, poi su **Aggiungi attivatore**. Ci sono due tipi:
+Gli attivatori aggiungono automaticamente le persone a un flusso di lavoro quando succede qualcosa, così non devi mai aggiungere schede a mano. Su una bacheca di un flusso di lavoro, fai clic sulla scheda **Attivatori**, poi su **Aggiungi attivatore**. Dai all'attivatore un **Nome** (compare su ogni scheda che crea come **Aggiunta dall'attivatore:**), poi scegli uno dei due tipi con l'interruttore in cima -- **Quando succede qualcosa** oppure **In base a una pianificazione**. Il tipo non può essere cambiato una volta salvato l'attivatore. Aggiungere, modificare, mettere in pausa ed eliminare gli attivatori richiede l'autorizzazione di gestione dei flussi di lavoro (vedi [Chi può fare cosa](#who-can-do-what)).
 
 ### Attivatori di evento {#event-triggers}
 
-Si attivano non appena un dato cambia in B1. Scegli l'evento e, se vuoi, aggiungi **condizioni** in modo che vengano aggiunte solo le persone corrispondenti:
+Si attivano non appena un record cambia in B1. Sotto **Quando succede questo**, scegli l'evento:
 
-- **Persona · Creata / Aggiornata** -- ad esempio, aggiungi chiunque il cui stato diventa *Visitatore* o *Ospite* (lo stato assegnato alle persone che si registrano da sole).
-- **Donazione · Creata** -- ad esempio, aggiungi un primo dono o un dono importante a un flusso di ringraziamento (corrispondenza per importo, fondo o metodo).
-- **Gruppo · Membro aggiunto** / **Gruppo · Creato**.
-- **Modulo · Inviato** -- aggiungi chiunque invii un modulo scelto (ottimo per una scheda "Sono nuovo" o "Connessione").
+| Evento | La scheda riguarda | Campi su cui puoi confrontare |
+|---|---|---|
+| **Persona · Creata** / **Persona · Aggiornata** | la persona | **Stato di membership**, **Genere**, **Stato civile** |
+| **Donazione · Creata** | il donatore | **Importo**, **Metodo**, **Primo donatore** (Sì/No), **Stato di membership del donatore**, **Fondo** |
+| **Donazione ricorrente · Creata** | il donatore | **Importo**, **Fondo**, **Frequenza** (**Settimanale**, **Ogni 2 settimane**, **Mensile**, **Trimestrale**, **Annuale**) |
+| **Gruppo · Membro aggiunto** / **Gruppo · Membro rimosso** / **Gruppo · Richiesta di adesione** | il membro | **Gruppo**, **Nome del gruppo** |
+| **Gruppo · Creato** | il gruppo | **Nome del gruppo**, **Categoria** |
+| **Modulo · Inviato** | la persona a cui si riferisce il modulo, oppure altrimenti la persona autenticata che l'ha inviato. Un invio non collegato a nessuno riceve una scheda intitolata come chi ha inviato o come il modulo | **Modulo**, **Stato di membership di chi ha inviato** |
+| **Check-in · Registrato** | la persona registrata | **Gruppo**, **Stato di membership** |
+| **Evento · Iscrizione creata** / **Evento · Iscrizione annullata** | l'iscritto | **Evento**, **Stato di membership dell'iscritto** |
+| **Lista · Membro aggiunto** / **Lista · Membro rimosso** | la persona | **Lista**, **Nome della lista** |
+
+Qualche esempio: aggiungi chiunque il cui stato diventa *Visitatore* o *Ospite* (lo stato assegnato alle persone che si registrano da sole) con **Persona · Aggiornata**; aggiungi un primo dono o un dono importante a un flusso di ringraziamento con **Donazione · Creata**; ringrazia un donatore che si impegna a donare regolarmente con **Donazione ricorrente · Creata** (si attiva una sola volta, quando la donazione ricorrente viene impostata per la prima volta, non quando viene modificata in seguito); oppure trasforma un modulo "Sono nuovo" in un follow-up con **Modulo · Inviato**.
+
+Sotto **Solo se**, aggiungi condizioni in modo che solo i record corrispondenti avviino una scheda. Ogni riga di condizione è un **Campo**, un **Operatore** e un **Valore**: i campi di testo offrono *è*, *non è*, *contiene*, *è uno di*, *non è uno di*; i numeri offrono *è*, *non è*, *maggiore di*, *minore di*, *almeno*, *al massimo*; e i campi a scelta come Fondo, Gruppo o Stato di membership offrono *è*, *non è*, *è uno di*, *non è uno di*, con un menu a tendina dei valori della tua chiesa. Scegli **Corrispondi TUTTE le condizioni** oppure **Corrispondi ALMENO UNA condizione** per decidere come si combinano più righe. Senza righe l'attivatore *"Viene eseguito per ogni evento corrispondente."*
 
 ### Attivatori a pianificazione {#schedule-triggers}
 
-Vengono eseguiti periodicamente -- ogni giorno, ogni settimana, ogni mese o ogni anno -- in base a un insieme di condizioni. Usali per iniziative legate al tempo, come *tutti quelli il cui compleanno è oggi* (Data di nascita · Giorno del mese = **Oggi**, con il mese corrispondente a **Mese corrente**) oppure un controllo *mensile*. Anche senza **Solo una volta per persona**, un attivatore a pianificazione non aggiunge di nuovo la stessa persona nello stesso periodo di ripetizione (un giorno, una settimana, un mese o un anno, a seconda della frequenza con cui viene eseguito).
+Vengono eseguiti periodicamente -- scegli **Giornaliero**, **Settimanale**, **Mensile** o **Annuale** in **Si ripete** -- in base a un insieme di condizioni. Usali per iniziative legate al tempo, come *tutti quelli il cui compleanno è oggi* (Data di nascita · Giorno del mese = **Oggi**, con il mese corrispondente a **Mese corrente**) oppure un controllo *mensile*. Anche senza **Solo una volta per persona**, un attivatore a pianificazione non aggiunge di nuovo la stessa persona nello stesso periodo di ripetizione (un giorno, una settimana, un mese o un anno, a seconda della frequenza con cui viene eseguito).
 
-Per qualsiasi attivatore puoi anche impostare:
+Le condizioni della pianificazione usano lo stesso editor delle [condizioni del percorso automatico](#automatic-routing-conditional), comprese le condizioni su date, donazioni e attributi personali. Salva prima l'attivatore; l'area **Condizioni** offre poi **Aggiungi condizione**, e ogni condizione salvata compare come un'etichetta che puoi rimuovere. Un attivatore a pianificazione senza condizioni non corrisponde a nessuno, quindi aggiungine sempre almeno una.
+
+Gli attivatori a pianificazione vengono eseguiti all'inizio di ogni giorno nel [fuso orario](../settings/church-settings.md#time-zone) della tua chiesa, entro circa due ore dopo la mezzanotte. Una regola giornaliera per i compleanni quindi aggiunge le persone il giorno del compleanno nel calendario locale, non il giorno prima.
+
+### Impostazioni per ogni attivatore {#settings-for-every-trigger}
+
+Per ogni attivatore puoi anche impostare:
 
 - Il **Passaggio iniziale** su cui atterra la nuova scheda (per impostazione predefinita il primo passaggio).
-- **Solo una volta per persona** -- così la stessa persona non viene aggiunta due volte al flusso di lavoro dall'attivatore. Con questa opzione attiva, chiunque abbia già una scheda in questo flusso di lavoro viene saltato.
+- **Solo una volta per persona** -- così la stessa persona non viene aggiunta due volte al flusso di lavoro dall'attivatore. Con questa opzione attiva (predefinita), chiunque abbia già una scheda in questo flusso di lavoro viene saltato.
   - **Aggiungi di nuovo dopo la chiusura della scheda** -- compare quando **Solo una volta per persona** è attiva. Selezionala per permettere all'attivatore di aggiungere di nuovo una persona una volta chiusa la sua precedente scheda in questo flusso di lavoro. Una persona non avrà mai due schede aperte contemporaneamente nel flusso di lavoro. Usalo per situazioni che possono ripetersi più volte, come un ospite che torna o un processo annuale.
 - **Attivo** -- attiva o disattiva l'attivatore senza eliminarlo.
 
 :::tip
 Abbina un attivatore **Modulo · Inviato** al modello **Follow-up nuovo visitatore** per trasformare la tua scheda "Connessione" o il modulo "Sono nuovo" in una pipeline di follow-up automatica.
 :::
+
+### Gestire gli attivatori {#managing-triggers}
+
+La scheda **Attivatori** elenca ogni attivatore con il suo evento (oppure **A pianificazione · Settimanale**, e così via) e un riepilogo delle sue condizioni, come *Corrispondi TUTTE le condizioni (2)*. Fai clic su un attivatore per modificarlo. Le icone su ogni riga ti permettono di:
+
+- **Esegui ora** -- applica l'attivatore alle persone che già corrispondono, invece di aspettare il prossimo evento. Per un attivatore a pianificazione questo esegue subito la regola. Per **Persona · Creata** o **Persona · Aggiornata** controlla tutte le persone della tua anagrafe rispetto alle condizioni. Per **Gruppo · Membro aggiunto** o **Lista · Membro aggiunto** aggiunge i membri attuali del gruppo o della lista indicati in una condizione **Gruppo** o **Lista** (l'attivatore deve averne una). Gli altri tipi di evento non possono essere eseguiti su richiesta. Al termine compare un messaggio: *"Applicato a 12 persone; 3 saltate (già nel flusso di lavoro)."* **Solo una volta per persona** e la regola del periodo di ripetizione restano comunque validi.
+- **Metti in pausa l'automazione** -- ferma l'attivatore senza eliminarlo. Mettendolo in pausa, anche le sue esecuzioni ancora in attesa vengono sospese, e la riga mostra un badge **In pausa**. **Riprendi l'automazione** lo riattiva e permette alle esecuzioni sospese di proseguire.
+- L'icona del cestino elimina l'attivatore. Le schede che ha già creato restano sulla bacheca, con l'etichetta *(attivatore eliminato)*.
+
+### Cronologia delle esecuzioni {#execution-history}
+
+Sotto l'elenco degli attivatori, **Cronologia delle esecuzioni** registra ogni volta che un attivatore si è attivato, con **Quando**, quale **Attivatore**, la **Persona** a cui si riferiva, uno **Stato** e quanti **Tentativi** sono stati necessari. Fai clic su **Aggiorna** per aggiornare l'elenco. Gli stati sono:
+
+- **Riuscita** -- la scheda è stata creata.
+- **In attesa** -- il primo tentativo è fallito e B1 riproverà; i nuovi tentativi seguono circa dopo 5 minuti, 30 minuti, 2 ore, 12 ore e 24 ore.
+- **Fallita** -- sei tentativi sono falliti. Passa il mouse sullo stato per vedere l'ultimo errore, poi fai clic su **Riprova** quando la causa è stata risolta.
+- **In pausa** -- l'esecuzione è sospesa perché il suo attivatore è in pausa (oppure hai messo in pausa questa esecuzione). Usa **Riprendi** per farla proseguire, **Riprova** per tentarla subito, oppure **Metti in pausa** su un'esecuzione in attesa per sospenderla.
+
+Un'esecuzione ritentata non crea mai una seconda scheda per la stessa persona: se la scheda esiste già, l'esecuzione viene segnata come riuscita e non viene aggiunto nulla.
 
 ## Conferme delle assegnazioni di servizio {#serving-assignment-confirmations}
 
@@ -281,6 +362,19 @@ Apri un flusso di lavoro e fai clic su **Report** per vedere le statistiche di q
 - **Completate (30 giorni)** -- la produttività degli ultimi 30 giorni, mostrata come grafico a linee.
 
 Usali per individuare i colli di bottiglia -- ad esempio, un passaggio in cui le schede si accumulano senza mai avanzare.
+
+## Chi può fare cosa {#who-can-do-what}
+
+L'accesso ai flussi di lavoro deriva dalla sezione **Attività** dei permessi di un ruolo (vedi [Ruoli e autorizzazioni](../settings/roles-permissions.md)), su tre livelli:
+
+| Vuoi... | Serve |
+|---|---|
+| Lavorare le schede assegnate a te (o ai tuoi gruppi) da **Il mio lavoro**, aggiungere note, completarle | Nulla di più -- ogni membro dello staff che ha effettuato l'accesso ha **Il mio lavoro** |
+| Aprire l'elenco **Flussi di lavoro**, aprire le bacheche, leggere le schede, vedere attivatori e report | **Visualizza** attività e flussi di lavoro |
+| Trascinare e modificare qualsiasi scheda, aggiungere schede, usare le azioni multiple, rinominare o eliminare attività | **Modifica** attività e flussi di lavoro (schede e attività) |
+| Aggiungere, modificare, duplicare o eliminare flussi di lavoro e passaggi, configurare azioni e instradamento, gestire attivatori, eseguire o mettere in pausa l'automazione | **Amministratore** (gestione) di attività e flussi di lavoro |
+
+Senza il livello di visualizzazione, la pagina Flussi di lavoro mostra *"Non hai accesso a questa sezione."*, e una scheda aperta da **Il mio lavoro** non ha il collegamento **Apri bacheca del flusso di lavoro** né l'elenco dei passaggi. Creare un flusso di lavoro di **Conferma assegnazione di servizio** dal suo modello richiede anche il permesso di inviare SMS, perché il modello include un passaggio di SMS.
 
 ## Articoli correlati {#related-articles}
 

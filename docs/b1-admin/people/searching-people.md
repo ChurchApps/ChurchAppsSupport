@@ -117,7 +117,7 @@ Under **Activity**, check **Member Donations** and click **Configure**. In the *
 
 Set the **From** and **To** dates and click **Save**. The filter chip reads *Not donated: ...* for the "has not" choices. You can save it as a live [List](./lists.md), for example "Regular attendees who haven't given this year." **Member Donations** only appears for staff who can view donations.
 
-The **Custom Fields** category lists your church's [Custom Fields](../settings/custom-fields.md) — the fields you define in Settings to track your own information (such as a background-check expiration date). The operators offered match each field's type: text fields support *contains / equals / starts with / ends with*, number fields support the comparison operators, date fields support *equals / after / before*, and Yes/No and Multiple Choice fields let you pick a value. Any field you can filter on here can be saved as a live [List](./lists.md).
+The **Custom Fields** category lists your church's [Custom Fields](../settings/custom-fields.md) — the person fields your church defines in a [customization pack](../settings/customizations.md) to track its own information (such as a background-check expiration date). The operators offered match each field's type: text fields support *contains / equals / starts with / ends with*, number fields support the comparison operators, date fields support *equals / after / before*, and Yes/No and Multiple Choice fields let you pick a value. Any field you can filter on here can be saved as a live [List](./lists.md).
 
 ## Possible Duplicates {#possible-duplicates}
 

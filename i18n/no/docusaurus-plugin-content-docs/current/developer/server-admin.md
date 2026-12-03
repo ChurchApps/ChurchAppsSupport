@@ -71,7 +71,7 @@ Commons er den felles moderasjonskøen for brukerinnsendt innhold på tvers av p
 
 ### Åpne Commons
 
-1. Gå til fanen **Commons** i panelet for serveradministrasjon.
+1. Velg **Commons** i den venstre listen i panelet for serveradministrasjon.
 2. Du ser tre underfaner: **Queue**, **Reports** og **Assets**.
 
 En begrenset rolle for **musikkredigerer** kan også se køfanen, men den er blokkert fra å godkjenne innsendinger som endrer en sangs rettigheter eller lisensiering.
@@ -102,7 +102,7 @@ Se siden [Content Commons-arkitektur](/docs/developer/architecture/commons) for 
 
 Kirker kan ikke sende kirkeskrevet e-post (gruppe-e-post, oppfølginger fra skjemaer, arbeidsflyt-e-poster og kontoinvitasjoner) før en serveradministrator har godkjent dem. Dette hindrer kirker som er registrert av roboter i å bruke den felles ChurchApps-avsenderadressen til spam.
 
-1. Åpne fanen **Churches** i panelet for serveradministrasjon.
+1. Velg **Churches** i den venstre listen i panelet for serveradministrasjon.
 2. Hver kirke viser en merkelapp **Group Email**: **Approved** (grønn) eller **Not approved** (kun kontur).
 3. Klikk på merkelappen og bekreft for å godkjenne kirken, eller for å trekke tilbake en godkjenning.
 

@@ -28,6 +28,10 @@ Planoversikten gir deg et fugleperspektiv på alle frivillige oppdrag over flere
 
 Oversikten gjelder plantypen du åpnet den fra. Klikk på plantypens navn øverst i oversikten for å gå tilbake til planlisten.
 
+:::info
+Alle som kan åpne plantypen, kan lese rutenettet, men redigeringsverktøyene i oversikten -- å klikke på en celle for å tildele, **Planlegg automatisk**, **Send e-post til frivillige** og **Send tekstmelding til frivillige** -- krever tillatelsen **Planer: Rediger** (se [Roller og tillatelser](../settings/roles-permissions.md)). Medlemmer av tjenesteområdet som administrerer planer uten den tillatelsen, ser oversikten skrivebeskyttet og tildeler i stedet fra tjenestelagssiden til planen. **Eksporter CSV** fungerer for alle som kan se rutenettet.
+:::
+
 ## Lese oversiktsrutenettet {#reading-the-overview-grid}
 
 Oversikten viser et rutenett der:
@@ -37,6 +41,14 @@ Oversikten viser et rutenett der:
 - **Celler** viser navnet på den frivillige som er tilordnet posisjonen på den datoen
 
 Celler uthevet i **rødt** er ubesatte — ingen frivillig er tilordnet ennå. Dette gjør det enkelt å se bemanningshull med et blikk, uten å åpne hver plan enkeltvis.
+
+Navnene viser også hvordan hver frivillig har svart, forklart i en tekstforklaring over rutenettet:
+
+- Et timeglass-ikon etter et navn betyr **Pending**: den frivillige har ikke svart ennå.
+- Et rødt ikon og et gjennomstreket navn betyr **Declined**: den frivillige har sagt nei, og plassen regnes som ledig igjen, så cellen er uthevet som ubesatt hvis ingen andre dekker den.
+- Et rødt kalenderikon etter et navn betyr at den frivillige har satt en dato som fravær. Hold musepekeren over det for å se datoene for fravær.
+
+Godkjente navn har ingen merke. Når du klikker på en celle, viser panelet samme status som et merke **Pending** eller **Declined** (og et merke **Unavailable** for frivillige med fravær) ved siden av hvert navn.
 
 :::tip
 Navnene til frivillige vises i en forkortet form (fornavn og første bokstav i etternavnet, f.eks. «John D.») for å holde rutenettet kompakt når du har mange posisjoner.
@@ -92,7 +104,7 @@ Du kan justere hva oversikten viser ved hjelp av kontrollene over rutenettet. Ru
 
 ## Eksportere til CSV {#exporting-to-csv}
 
-Klikk på **Eksporter CSV** for å laste ned det gjeldende rutenettet som et regneark. Eksporten inkluderer alle posisjoner og frivillige oppdrag for det filtrerte datointervallet, noe som gjør det enkelt å dele med ledere i tjenesten eller skrive ut til planleggingsmøter.
+Klikk på **Eksporter CSV** for å laste ned det gjeldende rutenettet som et regneark. Eksporten inkluderer alle posisjoner og frivillige oppdrag for det filtrerte datointervallet, noe som gjør det enkelt å dele med ledere i tjenesten eller skrive ut til planleggingsmøter. Frivillige som ikke har svart, og frivillige som har takket nei, er også merket i eksporten, med **(Pending)** eller **(Declined)** etter navnet.
 
 :::info
 CSV-eksporten gjenspeiler filtrene som er brukt akkurat nå — bare datoene og plantypen som vises i rutenettet, er med i nedlastingen.

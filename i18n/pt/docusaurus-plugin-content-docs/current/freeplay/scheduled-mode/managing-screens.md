@@ -27,33 +27,39 @@ No topo, três números oferecem uma verificação rápida da situação:
 - **Prontas para o domingo** - Quantas telas agendadas já têm tudo baixado até este próximo domingo
 - **Precisa de atenção** - Telas que estão offline ou com arquivos faltando
 
-Logo abaixo, use **Pesquisar telas** para encontrar uma tela pelo rótulo, pelo grupo ou pelo que está sendo exibido. Os filtros em forma de chip restringem a lista a **Todas**, **Agendadas**, **Manuais**, **Precisa de atenção** ou a um único grupo. Alterne entre as visualizações **Tabela** e **Grade** com o botão à direita.
+O subtítulo abaixo do título da página resume tudo, por exemplo **4 telas em 2 grupos · Igreja Central**.
+
+Logo abaixo, use **Pesquisar telas** para encontrar uma tela pelo rótulo, pelo grupo ou pelo que está sendo exibido. Os filtros em forma de chip restringem a lista a **Todas**, **Agendadas**, **Manuais**, **Precisa de atenção** ou a um único grupo. Alterne entre as visualizações **Tabela** e **Grade** com o botão à direita; o FreePlay Admin lembra da sua escolha neste navegador.
 
 Cada tela mostra seu:
 
-- **Rótulo** e modelo do dispositivo
+- **Rótulo** -- O nome que você deu a ela, com o modelo do dispositivo e a versão do FreePlay logo abaixo. Uma tela pareada sem rótulo aparece como **Tela sem nome**
 - **Grupo**
 - **Modo** - **Agendado** ou **Manual**
 - **Reproduzindo agora** - O que está na tela neste momento. Telas manuais mostram **Sala de aula · professor pressiona Iniciar**
-- **Pronta até** - A data até a qual a tela baixou o conteúdo. Se os arquivos não foram baixados, mostra **N arquivos faltando** no lugar. Uma tela nova mostra **Aguardando a primeira sincronização**
-- **Visto por último** - Quando a tela fez check-in pela última vez. Uma tela que não faz check-in há algum tempo mostra **Offline**, e uma que nunca se conectou mostra **Nunca visto**
+- **Pronta até** - A data até a qual a tela baixou o conteúdo. Se os arquivos não foram baixados, mostra **N arquivos faltando** no lugar. Uma tela nova mostra **Aguardando a primeira sincronização**, e telas manuais mostram **n/d**
+- **Visto por último** - Quando a tela fez check-in pela última vez, por exemplo **há 3 min**. Uma tela que não faz check-in há 15 minutos mostra **Offline**, e uma que nunca se conectou mostra **Nunca visto**
 
-Use **Apresentar** para reproduzir o calendário da tela no seu navegador, ou **Editar** para alterar suas configurações.
+Use **Apresentar** (somente telas agendadas) para reproduzir o calendário da tela no seu navegador, ou **Editar** para alterar suas configurações. Clique no rótulo para abrir a página própria da tela.
 
 ## Visualizando uma Tela
 
 Clique no rótulo de uma tela para abrir a página dela. À esquerda, você encontra:
 
-- **Apresentar no navegador** - Reproduz o calendário desta tela em tela cheia no seu navegador, como apareceria na TV. Veja [Apresentando a partir de um Navegador](./scheduled-playback.md#presenting-from-a-browser)
+- O rótulo, o modelo do dispositivo e a versão do FreePlay da tela, com etiquetas para o grupo e o modo
+- Uma linha de status: **Online · visto por último há 2 min**, **Offline · visto por último há 3 h** ou **N arquivos faltando · visto por último ...**
+- **Apresentar no navegador** (somente telas agendadas) - Reproduz o calendário desta tela em tela cheia no seu navegador, como apareceria na TV. Veja [Apresentando a partir de um Navegador](./scheduled-playback.md#presenting-from-a-browser)
 - **Editar** - Altera o rótulo, o grupo ou o modo
 - **Mais** > **Desparear** - Desconecta a TV. Ela volta a exibir um código de pareamento
+- **Pareada** - A data em que a TV foi pareada
 
 O restante da página tem estas seções:
 
-- **Agora e a seguir** - O que está sendo reproduzido agora e até quando, seguido de tudo o que está agendado para os próximos 7 dias. Clique em **Abrir calendário** para ir ao calendário deste grupo
-- **Downloads** - **Pronta até** uma data em que tudo foi baixado, ou uma lista dos arquivos que estão faltando
-- **Dispositivo** - ID do dispositivo, plataforma, modelo, versão do aplicativo FreePlay, endereço IP, armazenamento usado e livre, última vez visto e modo
-- **Recentes** - As atividades mais recentes que a tela reportou
+- **Agora e a seguir** (telas agendadas) - O que está sendo reproduzido agora e até quando, seguido de até seis itens futuros dos próximos 7 dias. Se nada estiver agendado, mostra o loop padrão e quando a próxima programação começa, ou **Nada (tela apagada)**. Clique em **Abrir calendário** para ir ao calendário deste grupo
+- **Modo manual** (telas manuais) - Um lembrete de que alguém escolhe o conteúdo com o controle remoto, e que **Editar** muda a tela para **Agendado**
+- **Downloads** (telas agendadas) - **Pronta até** uma data em que tudo foi baixado, ou uma tabela dos arquivos que estão faltando. Uma tela que ainda não fez check-in mostra **Esta tela ainda não informou seus downloads**
+- **Dispositivo** - **ID do dispositivo**, **Plataforma**, **Modelo**, **Versão do app**, **Endereço IP**, **Consultas** (com que frequência a TV faz check-in), **Armazenamento** (usado e livre), **Visto por último** e **Modo**
+- **Recentes** - As atividades mais recentes que a tela reportou, até dez entradas
 
 :::tip
 Se uma tela mostrar arquivos faltando, verifique se ela está online e se tem espaço livre no armazenamento. A TV baixa os arquivos faltantes por conta própria na próxima vez que fizer check-in.
@@ -65,13 +71,13 @@ Se uma tela mostrar arquivos faltando, verifique se ela está online e se tem es
 2. Altere o **Rótulo**, o **Grupo** ou o **Modo** (**Agendado** ou **Manual**).
 3. Clique em **Salvar**.
 
-Mover uma tela para outro grupo faz com que ela passe a seguir o calendário desse grupo.
+Mover uma tela para outro grupo faz com que ela passe a seguir o calendário desse grupo. Escolher **Manual** desativa o campo **Grupo**, porque uma tela manual não segue um calendário. Você também pode criar um grupo aqui com **＋ Novo grupo…**.
 
 ## Grupos de Telas {#screen-groups}
 
 Um grupo de telas é um conjunto de telas que reproduzem a mesma coisa ao mesmo tempo, como "Saguão" ou "Ala Infantil". Cada grupo tem seu próprio calendário e pode ter um **loop padrão** que é reproduzido sempre que nada estiver agendado.
 
-Para gerenciar os grupos, clique em **Grupos** no topo da página **Telas**. A lista **Grupos de telas** mostra o nome de cada grupo, quantas telas ele possui e seu loop padrão. Clique em **Telas** para voltar.
+Para gerenciar os grupos, clique em **Grupos** no topo da página **Telas**. A lista **Grupos de telas** mostra o **Nome** de cada grupo, quantas **Telas** ele possui e seu **Loop padrão** (ou **Nenhum — tela apagada**). Clique em **Telas** para voltar.
 
 ### Adicionando um Grupo
 

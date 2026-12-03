@@ -135,7 +135,7 @@ O ChurchApps é multi-inquilino por design — uma única implantação pode hos
 
 #### Adicionando igrejas extras
 
-1. No **B1 Admin**, acesse **Configurações → Gerenciar igreja → Trocar de igreja → Criar nova**.
+1. Saia do **B1 Admin** e entre novamente. Na tela de seleção de igreja, clique em **Cadastrar uma nova igreja** e informe o nome e o endereço da nova igreja. (O item **Trocar de igreja** do menu de perfil lista apenas as igrejas às quais você já pertence.)
 2. Cada igreja tem um **slug de subdomínio** exclusivo (por exemplo, `primeiraigreja`, `graca-comunidade`).
 3. A nova igreja recebe seus próprios dados, membros, site e configuração de doações, totalmente isolados das outras igrejas da mesma instância.
 
@@ -165,7 +165,7 @@ Domínios personalizados curinga exigem um plano pago do Railway. O roteamento p
 As doações são configuradas **por igreja, dentro da interface administrativa**, e não por variáveis de ambiente — assim cada igreja pode usar a sua própria conta de comerciante.
 
 1. Obtenha as credenciais de desenvolvedor no [Stripe](https://dashboard.stripe.com/) (Developers → API keys) ou no [PayPal](https://developer.paypal.com/) (My Apps & Credentials).
-2. No B1 Admin, acesse **Configurações → Configurações de doações**.
+2. No B1 Admin, acesse **Configurações** e abra a seção **Doações**.
 3. Escolha o seu provedor, cole as chaves Pública e Secreta e configure o tratamento das taxas.
 4. Opcionalmente, adicione `GOOGLE_RECAPTCHA_SECRET_KEY` ao serviço **Api** no Railway para proteger os formulários públicos de doação contra robôs.
 

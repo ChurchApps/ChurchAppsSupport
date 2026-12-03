@@ -102,7 +102,9 @@ Set it on a section header (for example "Worship" led by the worship leader, "Me
 Click a song's title in the order of service to open its song dialog without leaving the plan. The dialog shows the song's details on the right and, on the left:
 
 - **Files** -- anything attached to the key chosen for this plan: PraiseCharts downloads for that key (see [Importing from PraiseCharts](./songs.md#importing-from-praisecharts)), external links, and audio tracks you can play right there.
-- **Lyrics** -- the arrangement's chord chart. Use the **Key** dropdown above it to transpose on the fly; it starts in the song's written key.
+- **Lyrics** -- the arrangement's chord chart, in the key chosen for this plan. Use the **Key** dropdown above it to transpose on the fly.
+
+The details on the right use the plan's arrangement and key: **Key Signature** shows the key chosen for the plan (or the key you transposed to), and **BPM**, **Meter**, and **Length** come from the arrangement when it has them, falling back to the song's library details. When you add a song to the plan, the item's length is also taken from the arrangement you picked.
 
 Click **Close** to return to the order of service. This is the same view your team gets when they open the song from a plan in the member app.
 

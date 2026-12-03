@@ -28,6 +28,10 @@ El Resumen de planes le ofrece una vista panorámica de todas sus asignaciones d
 
 El resumen abarca el tipo de plan desde el que lo abrió. Haga clic en el nombre del tipo de plan en la parte superior del resumen para volver a su lista de planes.
 
+:::info
+Cualquiera que pueda abrir el tipo de plan puede leer la cuadrícula, pero las herramientas de edición del resumen (hacer clic en una celda para asignar, **Auto-schedule**, **Enviar correo a voluntarios** y **Enviar mensaje de texto a voluntarios**) requieren el permiso **Editar planes** (consulte [Roles y permisos](../settings/roles-permissions.md)). Los miembros de un ministerio que administran planes sin ese permiso ven el resumen solo de lectura y asignan desde la página de equipo de servicio del propio plan. **Exportar CSV** funciona para todos los que pueden ver la cuadrícula.
+:::
+
 ## Leer la cuadrícula del resumen {#reading-the-overview-grid}
 
 El resumen muestra una cuadrícula donde:
@@ -37,6 +41,14 @@ El resumen muestra una cuadrícula donde:
 - Las **celdas** muestran el nombre del voluntario asignado a ese puesto en esa fecha
 
 Las celdas resaltadas en **rojo** no están cubiertas: todavía no se ha asignado ningún voluntario. Así es fácil ver los huecos de personal de un vistazo, sin abrir cada plan individualmente.
+
+Los nombres también muestran cómo ha respondido cada voluntario, explicado en una leyenda encima de la cuadrícula:
+
+- Un icono de reloj de arena después de un nombre significa **Pendiente**: el voluntario todavía no ha respondido.
+- Un icono rojo y un nombre tachado significan **Rechazada**: el voluntario dijo que no, y el lugar vuelve a quedar abierto, así que la celda se resalta como no cubierta si nadie más la cubre.
+- Un icono rojo de calendario después de un nombre significa que el voluntario ha bloqueado esa fecha. Pase el cursor sobre él para ver las fechas bloqueadas.
+
+Los nombres aceptados no tienen marca. Al hacer clic en una celda, el panel muestra el mismo estado como una insignia **Pendiente** o **Rechazada** (y una insignia **No disponible** para los voluntarios con fechas bloqueadas) junto a cada nombre.
 
 :::tip
 Los nombres de los voluntarios se muestran en formato abreviado (nombre y la inicial del apellido, por ejemplo, "Juan P.") para que la cuadrícula sea compacta cuando hay muchos puestos.
@@ -92,7 +104,7 @@ Puede ajustar lo que muestra el resumen con los controles encima de la cuadrícu
 
 ## Exportar a CSV {#exporting-to-csv}
 
-Haga clic en **Exportar CSV** para descargar la cuadrícula actual como hoja de cálculo. La exportación incluye todos los puestos y asignaciones de voluntarios del rango de fechas filtrado, lo que facilita compartirla con los líderes de ministerio o imprimirla para las reuniones de planificación.
+Haga clic en **Exportar CSV** para descargar la cuadrícula actual como hoja de cálculo. La exportación incluye todos los puestos y asignaciones de voluntarios del rango de fechas filtrado, lo que facilita compartirla con los líderes de ministerio o imprimirla para las reuniones de planificación. Los voluntarios pendientes y rechazados también aparecen marcados en la exportación, con **(Pendiente)** o **(Rechazada)** después de su nombre.
 
 :::info
 La exportación CSV refleja los filtros aplicados en ese momento: solo se incluyen en la descarga las fechas y el tipo de plan que se muestran en la cuadrícula.

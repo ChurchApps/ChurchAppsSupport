@@ -23,7 +23,7 @@ Configure sus equipos de voluntarios, cree planes de servicio semanales, asigne 
 
 Organice a sus voluntarios en equipos para administrar las asignaciones por área de ministerio. Los equipos se encuentran dentro de un ministerio en el área de Serving.
 
-Siga las guías [Serving](../serving/index.md) y [Miembros del grupo](../groups/group-members.md) para:
+Siga las guías [Ministerios, equipos y tipos de plan](../serving/ministries-and-teams.md) y [Miembros del grupo](../groups/group-members.md) para:
 
 1. En el [menú Jump](../introduction.md#getting-around-with-the-jump-menu), elija **Serving > Plans** y haga clic en **Add Ministry** para crear un ministerio (por ejemplo, "Domingo por la mañana")
 2. Seleccione la pestaña del ministerio y haga clic en **Create Serving Team** (o **New Serving Team**) para agregar equipos como "Equipo de adoración", "Sonido y medios", "Recibidores", "Voluntarios de ministerio infantil"
@@ -41,7 +41,7 @@ Siga la guía [Canciones](../serving/songs.md) para:
 
 1. En el menú Jump, elija **Serving > Songs**, haga clic en **Add Song** y busque la canción en la base de datos por título o artista (o haga clic en **Create Manually**)
 2. Para cada canción, agregue arreglos con letra y tonalidades
-3. Agregue enlaces externos a interpretaciones en YouTube, cifrados de acordes o partituras, y suba audio de ensayo si lo tiene
+3. Agregue enlaces externos a interpretaciones en YouTube, cifrados de acordes o partituras, y suba audio de ensayo o PDF de cifrados de acordes si los tiene
 
 :::info
 Las canciones agregadas aquí se pueden incorporar después en cualquier plan de servicio. Cree su biblioteca una sola vez y reutilícela cada semana.
@@ -55,9 +55,9 @@ Siga la guía [Planes](../serving/plans.md) para:
 
 1. En el menú Jump, elija **Serving > Plans**, seleccione la pestaña de su ministerio y abra su tipo de plan (haga clic en **Create Plan Type** si todavía no tiene uno)
 2. Haga clic en **New Plan** y seleccione la **Service Date**. Para configurar varios domingos a la vez, copie desde un plan anterior, elija **Repeat every** y **Frequency**, e introduzca cuántos en **Number of plans**
-3. En la página del plan, haga clic en **Manage serving team**, haga clic en **Add Position** para agregar cada posición y luego haga clic en su enlace **People Needed** para asignar voluntarios
+3. En la página del plan, haga clic en **Manage serving team**, haga clic en **Add Position** para agregar cada posición y luego haga clic en su enlace **People Needed** para asignar voluntarios. El selector muestra cuándo sirvió por última vez cada persona (**Last served**) y marca a quienes ya tienen **Serving that day** o están **Unavailable**, para que pueda [repartir la carga](../serving/plans.md#choosing-who-to-assign)
 4. En el panel **Validation**, haga clic en el enlace **Notify _N_ volunteer(s)** para que los voluntarios reciban sus solicitudes (consulte [Notificar a los voluntarios](../serving/plan-validation.md#notifying-volunteers)). Un punto verde en la foto de un voluntario significa que aceptó y un punto rojo significa que rechazó; el recuadro **Responses** de la página del plan cuenta los que aceptaron, los pendientes y los que rechazaron
-5. Active los [recordatorios para voluntarios](../serving/plans.md#volunteer-reminders) para el tipo de plan, de modo que reciban un recordatorio por notificación push, correo electrónico o mensaje de texto antes de cada servicio
+5. Active los [recordatorios para voluntarios](../serving/plans.md#volunteer-reminders) para el tipo de plan, de modo que reciban un recordatorio por notificación push, correo electrónico o mensaje de texto antes de cada servicio. En la misma sección, active las [alertas de huecos para líderes](../serving/plans.md#leader-gap-alerts) para que sus líderes de ministerio se enteren de las posiciones abiertas con unos días de anticipación
 
 ## Paso 4: Arme la orden de servicio {#step-4-build-the-service-order}
 
@@ -108,8 +108,8 @@ Los voluntarios asignados ven automáticamente sus planes y pueden responder.
 
 1. Los voluntarios ven sus planes en [B1.church y en la aplicación B1](../../b1-church/plans/viewing-plans.md)
 2. Pueden aceptar o rechazar asignaciones directamente desde su teléfono o computadora
-3. Pueden marcar fechas de no disponibilidad para las semanas en las que no puedan participar
-4. Los planes se pueden imprimir para los ensayos o publicar detrás del escenario
+3. Pueden marcar fechas de no disponibilidad para las semanas en las que no puedan participar y [preferencias de programación](../../b1-church/plans/viewing-plans.md#scheduling-preferences), y suscribirse a sus horarios de servicio aceptados desde la aplicación de calendario de su preferencia. Para los voluntarios que no usan la aplicación, usted puede introducir las fechas de no disponibilidad en la página del equipo (consulte [Fechas de no disponibilidad](../serving/plans.md#block-out-dates))
+4. Los planes se pueden imprimir para los ensayos o publicar detrás del escenario, con una página de cifrados de acordes para cada canción si marca **Include chord charts**
 5. Los voluntarios pueden explorar e inscribirse en las posiciones abiertas a través de la [página de inscripción de voluntarios](../../b1-church/serving/volunteer-signup.md)
 
 :::tip
@@ -122,7 +122,7 @@ Su sistema de administración de voluntarios está configurado. Cada semana, cre
 
 ## Artículos relacionados {#related-articles}
 
-- [Serving](../serving/index.md): configure ministerios y equipos de servicio
+- [Ministerios, equipos y tipos de plan](../serving/ministries-and-teams.md): configure ministerios, equipos de servicio y tipos de plan
 - [Miembros del grupo](../groups/group-members.md): agregue y administre a los miembros del equipo
 - [Planes](../serving/plans.md): cree y administre planes de servicio
 - [Orden de servicio](../serving/service-order.md): arme el flujo de un servicio

@@ -1,13 +1,13 @@
 ---
 title: "Mobile Message"
-description: "Koble B1 Admin-hendelser til Mobile Message, en australsk SMS-API, med Zapier- eller Make-webhooks for å sende velkomst-, gave- og påminnelsestekstmeldinger."
+description: "Koble B1 Admin-hendelser til Mobile Message, en australsk SMS-API, med Webhooks by Zapier for å sende velkomst-, gave- og påminnelsestekstmeldinger til personene dine."
 ---
 
 # Mobile Message
 
 <div class="article-intro">
 
-[Mobile Message](https://mobilemessage.com.au) er en australsk SMS-API. Den er populær blant kirker i Australia fordi den tilbyr lokale numre og konkurransedyktige priser i Australia, der Clearstream og Text In Church er USA-orienterte. Mobile Message har ingen førsteklasses Zapier-app i dag, men den publiserer et offentlig REST-API. Du kan derfor koble B1-hendelser til Mobile Message-tekstmeldinger gjennom **Webhooks by Zapier** (eller Makes HTTP-modul) på noen få minutter.
+[Mobile Message](https://mobilemessage.com.au) er en australsk SMS-API. Den er populær blant kirker i Australia fordi den tilbyr lokale numre og konkurransedyktige priser i Australia, der Clearstream og Text In Church er USA-orienterte. Mobile Message har ingen førsteklasses Zapier-app i dag, men den publiserer et offentlig REST-API. Du kan derfor koble B1-hendelser til Mobile Message-tekstmeldinger gjennom **Webhooks by Zapier** på noen få minutter.
 
 </div>
 
@@ -15,7 +15,7 @@ description: "Koble B1 Admin-hendelser til Mobile Message, en australsk SMS-API,
 <h4>Før du begynner</h4>
 
 - En [Mobile Message](https://mobilemessage.com.au)-konto med registrert avsender-ID og API-legitimasjon (API-brukernavn + passord under *Konto → API-innstillinger*)
-- En [Zapier](https://zapier.com)-konto (eller [Make](https://www.make.com))
+- En [Zapier](https://zapier.com)-konto
 - En B1 Admin-bruker med tillatelsen **Rediger innstillinger**
 
 </div>
@@ -26,10 +26,10 @@ Mobile Messages API er bygget rundt «send SMS». Det finnes ingen utløsere, ba
 
 | Retning | B1-utløser | Resultat |
 |---|---|---|
-| B1 → Mobile Message | `person.created` | Velkomsttekst til den nye personen |
-| B1 → Mobile Message | `donation.created` | Takketekst til giveren |
-| B1 → Mobile Message | `form.submission.created` | Varsle vaktteamet |
-| B1 → Mobile Message | `event.created` | Påminnelseskringkasting til en liste |
+| B1 → Mobile Message | New Person (`person.created`) | Velkomsttekst til den nye personen |
+| B1 → Mobile Message | New Donation (`donation.created`) | Takketekst til giveren |
+| B1 → Mobile Message | New Form Submission (`form.submission.created`) | Varsle vaktteamet |
+| B1 → Mobile Message | New Event (`event.created`) | Send en tekst til en liste når et arrangement legges til i kalenderen |
 
 ## Oppsett {#setup}
 
@@ -42,8 +42,8 @@ Mobile Messages API er bygget rundt «send SMS». Det finnes ingen utløsere, ba
 
 ### 2. Bygg Zapen med Webhooks by Zapier {#2-build-the-zap-with-webhooks-by-zapier}
 
-1. **Utløser**: B1.church: velg hendelsen du vil ha (f.eks. Ny gave).
-2. **Handling**: B1.church: Finn person (med `data.personId`) for å hente telefonnummer og navn.
+1. **Utløser**: B1.church: velg utløseren du vil ha (f.eks. Ny gave).
+2. **Handling**: B1.church: Finn person (med utløserens `personId`) for å hente telefonnummer og navn. Hopp over dette steget for Ny hendelse, som ikke gjelder én bestemt person.
 3. **Handling**: Webhooks by Zapier: **POST**. Konfigurer som vist nedenfor.
 
 Innstillingene for POST-steget:
@@ -83,10 +83,6 @@ Mobile Messages endepunkt `/v1/messages` tar imot opptil 10 000 meldinger per ka
 - **Handling**: Webhooks by Zapier: GET `/membership/groupmembers?groupId=…` for å liste medlemmene i målgruppen. B1s Zapier-app har ingen listehandling for dette. Send API-nøkkelen som en `Authorization: Bearer cak_…`-header.
 - **Handling**: Formatter by Zapier → Utilities → Line-itemize responsen til en `messages`-matrise
 - **Handling**: Webhooks by Zapier: POST hele matrisen til `/v1/messages`
-
-### Make som alternativ {#make-alternative}
-
-Hvis du foretrekker Make, legg modulen **HTTP: Lag en forespørsel** etter utløseren Følg hendelser i B1, og konfigurer den på samme måte (POST, Basic Auth, JSON-innhold). Se [Make-oversikten](../make.md) for B1-delen. Merk at B1.church-appen for Make ikke er lansert ennå.
 
 ## Begrensninger og merknader {#limits--notes}
 

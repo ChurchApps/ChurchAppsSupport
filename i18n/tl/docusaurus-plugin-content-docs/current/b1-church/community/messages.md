@@ -27,8 +27,8 @@ Nakalista sa pahina ng **Messages** ang iyong mga usapan, mula sa pinakabago. Ip
 
 ## Pagsisimula ng Usapan {#starting-a-conversation}
 
-1. I-tap ang **New message** sa pahina ng Messages (o ang **New message** sa panel ng kampana).
-2. Nakalista muna ang iyong mga kamakailang **Recent** na contact. Para maghanap ng iba, i-type ang kanilang pangalan sa **Search for a person to message** at piliin sila mula sa **Matches**.
+1. I-tap ang **New message** sa pahina ng Messages (o ang **New message** sa panel ng kampana, o ang add-person icon sa itaas ng bukas na usapan). Ang screen na **New Message** ay nagsasabing "Pick someone from the directory".
+2. Nakalista muna ang iyong mga kamakailang **Recent** na contact. Para maghanap ng iba, i-type ang kanilang pangalan sa **Search for a person to message** at piliin sila mula sa **Matches** ("No matches found." kung walang tumugma).
 3. I-type ang iyong mensahe at i-tap ang send button.
 
 Maaari ka ring magsimula ng usapan mula sa profile ng isang tao sa [direktoryo ng miyembro](./member-directory.md#viewing-a-member-profile) sa pamamagitan ng pag-tap sa **Message**.
@@ -39,7 +39,7 @@ I-type sa kahon na **Type a message…** sa ibaba ng usapan. I-tap ang smiley-fa
 
 Para gawing bold o italic ang text, o magdagdag ng listahan, i-highlight ito at gamitin ang hanay ng mga button sa ilalim ng message box -- pareho sa paraan sa [group chat](../groups/conversations.md#formatting-your-message).
 
-Lumalabas agad ang mga bagong mensahe para sa parehong tao habang bukas ang usapan, at ipinapakita ng bawat mensahe kung kailan ito ipinadala. I-tap ang pangalan ng tao sa itaas ng usapan para buksan ang kanyang profile sa direktoryo.
+Lumalabas agad ang mga bagong mensahe para sa parehong tao habang bukas ang usapan, at ipinapakita ng bawat mensahe kung kailan ito ipinadala ("now" para sa huling minuto). Ang link sa larawan ay ipinapakita bilang mismong larawan. Ang bagong usapan ay nagsisimula sa "Start the conversation with" at pangalan ng tao. I-tap ang pangalan ng tao sa itaas ng usapan para buksan ang kanyang profile sa direktoryo.
 
 ## Pag-edit o Pagbura ng Iyong Mga Mensahe {#editing-or-deleting-your-messages}
 
@@ -56,7 +56,8 @@ Sa pahina ng Messages, i-tap ang trash icon sa tabi ng usapan at kumpirmahin sa 
 
 ## Kapag Hindi Ka Makapagpadala ng Mensahe sa Isang Tao {#when-you-cant-message-someone}
 
-- Kung ang isang tao ay nasa ilalim ng [pinakamababang edad para sa pribadong mensahe](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) ng iyong simbahan, walang button na **Message** sa kanyang profile, at ang usapan sa kanila ay magpapakita ng "Messaging isn't available for this profile." sa halip na message box.
+- Kung ang isang tao ay nasa ilalim ng [pinakamababang edad para sa pribadong mensahe](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) ng iyong simbahan, walang button na **Message** sa kanyang profile, hindi siya lumalabas sa **Matches** sa screen ng New Message, at ang pagsisimula ng bagong usapan sa kanya ay magpapakita ng "Messaging isn't available for this profile." sa halip na message box. Nananatiling bukas ang usapang umiral na bago nalapat ang patakaran.
+- Kung itinago ng isang tao ang sarili sa direktoryo, walang button na **Message**, **Call**, o **Text** sa kanyang profile.
 - Kung hindi maipadala ang mensahe, makikita mo ang "Message failed to send." Suriin ang iyong koneksyon at subukan muli.
 
 ## Ang Iyong Inbox {#your-inbox}
@@ -64,10 +65,10 @@ Sa pahina ng Messages, i-tap ang trash icon sa tabi ng usapan at kumpirmahin sa 
 I-tap ang **See all** sa ibaba ng panel ng kampana, o ang **Open inbox** sa iyong Me page, para buksan ang iyong **Inbox** (`/mobile/notifications`). Sa ilalim ng pamagat, ipinapakita nito kung ilan ang hindi mo pa nababasang mensahe at bagong abiso, kasama ang button na **Notification Preferences** para piliin [kung ano ang gusto mong ipaalam sa iyo](../getting-started/notification-preferences.md).
 
 - **Messages** -- ang iyong pinakabagong usapan, kasama ang **View all messages** para buksan ang pahina ng Messages.
-- **Notifications** -- ang iyong pinakabagong abiso, na may badge na **New** sa mga hindi pa nababasa. I-tap ang isang abiso para pumunta sa grupo, plano, usapan, o pahinang pinanggalingan nito.
+- **Notifications** -- ang iyong pinakabagong abiso, na may badge na **New** sa mga hindi pa nababasa, at link na **Clear All** sa header. I-tap ang isang abiso para pumunta sa grupo, plano, usapan, o pahinang pinanggalingan nito -- ang anunsiyo o tala ng lider ay nagbubukas ng chat ng grupo sa tamang feed, ang desisyon sa event request ay nagbubukas ng **My Requests**, ang task o card ay nagbubukas ng **My tasks**, at ang link sa isang tala sa B1 Admin ay nagbubukas sa bagong tab.
 - **Push notifications** -- i-on o i-off ang push notifications para sa device na ginagamit mo. Tingnan ang [Push Notifications sa Device na Ito](../getting-started/notification-preferences.md#push-notifications-on-this-device).
 
-I-tap ang **View all notifications** para makita ang lahat ng abiso, na nakapangkat sa ilalim ng **Today**, **This week**, at **Earlier**. I-tap ang **Unread** para ipakita lamang ang mga hindi mo pa nababasa, o ang **All** para makita muli ang lahat. I-tap ang trash icon sa tabi ng isang abiso para burahin ito, o i-tap ang **Clear All** at kumpirmahin para permanenteng alisin ang lahat ng abiso sa iyong listahan. I-tap ang **Back to Inbox** para bumalik.
+I-tap ang **View all notifications** (lumalabas kapag may kahit isang abiso) para makita ang lahat ng abiso, na nakapangkat sa ilalim ng **Today**, **This week**, at **Earlier**. I-tap ang **Unread** (ipinapakita nito ang bilang, halimbawa "Unread · 3") para ipakita lamang ang mga hindi mo pa nababasa ("No unread notifications." kapag wala), o ang **All** para makita muli ang lahat. I-tap ang trash icon sa tabi ng isang abiso para burahin ito, o i-tap ang **Clear All** at kumpirmahin para permanenteng alisin ang lahat ng abiso sa iyong listahan. I-tap ang **Back to Inbox** para bumalik.
 
 ## Mga Kaugnay na Artikulo {#related-articles}
 

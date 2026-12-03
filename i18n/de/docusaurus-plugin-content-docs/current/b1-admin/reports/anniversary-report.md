@@ -41,6 +41,14 @@ Erstellen Sie die Liste zu Beginn jedes Monats, damit Sie Karten oder Ankündigu
 Die Hochzeitstagsdaten stammen aus dem Feld Hochzeitstag im Profil jeder Person. Fehlt jemand, muss im Profil lediglich das Datum ergänzt werden. Siehe [Personen hinzufügen](../people/adding-people.md).
 :::
 
+## Der Bericht „Hochzeitstage nach Monat“ {#the-anniversaries-by-month-report}
+
+Für eine einfache druckbare Liste ohne Einrichtung von Spalten führen Sie stattdessen den integrierten Bericht **Hochzeitstage nach Monat** aus. Er hat keinen Menüeintrag, rufen Sie ihn daher direkt unter **admin.b1.church/reports/anniversaries** auf (setzen Sie ein Lesezeichen). Sie benötigen die Berechtigung, Personen anzuzeigen.
+
+1. Wählen Sie im Bereich **Bericht filtern** den **Monat** und optional eine **Gruppe**, um die Liste auf die Mitglieder einer Gruppe zu beschränken.
+2. Klicken Sie auf **Bericht ausführen**.
+3. Die Tabelle listet das **Hochzeitstag** und den **Namen** jeder Person auf. Mit dem Drucksymbol drucken Sie sie aus.
+
 ## Siehe auch {#also-see}
 
 Sie möchten gleichzeitig Geburtstage sehen? Unter [Geburtstags- & Hochzeitstagslisten](./birthday-report.md) finden Sie, wie Sie beide mit einer einzigen Suche abrufen.

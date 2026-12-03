@@ -76,6 +76,10 @@ Ahora conecte todo instalando la app de registro de entrada en una tableta.
 
 Consulte el artículo completo de [Registro de entrada](../attendance/check-in.md) para los pasos detallados de configuración.
 
+:::tip
+Dos complementos opcionales para el domingo por la mañana: diseñe sus propias credenciales con el [Diseñador de etiquetas](../attendance/labels.md) (puede imprimir la edad o el grado del niño, una insignia de voluntario, y el nombre y teléfono del adulto que lo registró), y configure un [anuncio de registro de entrada](../attendance/check-in.md#check-in-announcement) que las familias ven en el quiosco antes de elegir a quién registrar.
+:::
+
 ## Paso 5: conseguir el equipo {#step-5-get-your-hardware}
 
 Necesita una tableta para el quiosco y, opcionalmente, una impresora de etiquetas Brother para las credenciales.
@@ -99,6 +103,8 @@ Antes del domingo por la mañana, haga una prueba:
 4. Registre a un niño y verifique:
    - Que la asistencia aparezca en B1 Admin en **Personas > Asistencia**
    - Si usa una impresora, que la credencial se imprima correctamente
+   - La sesión del niño en B1 Admin muestra la hora de **Registrado** y **Registrado por** (consulte [Detalles del registro](../attendance/recording-attendance.md#check-in-details))
+5. En una estación atendida, registre la salida del niño y confirme que la sesión ahora muestra **Salida registrada** y **Recogido por**. Consulte [Registro de salida](../../b1-checkin/check-in/checking-out.md).
 
 :::tip
 Capacite a los voluntarios de su equipo de bienvenida sobre el proceso de registro de entrada antes del lanzamiento. Por lo general, basta con una presentación rápida de 5 minutos.

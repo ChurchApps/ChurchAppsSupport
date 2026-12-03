@@ -67,10 +67,28 @@ La barra laterale elenca, dall'alto in basso:
 - **Piano di oggi** -- Mostrato quando la TV è abbinata a un piano. Vedi [Modalità piano](../plan-mode/index.md)
 - **Annunci** -- Mostrati dopo aver scelto una cartella degli annunci. Vedi [Annunci](../content-providers/announcements.md)
 - **Sfoglia** -- Ogni fornitore di contenuti collegato che puoi sfogliare. Vedi [Sfogliare e scaricare i contenuti](../content-providers/browsing-content.md)
-- **Impostazioni** -- In fondo alla barra laterale. Apre **Abbina a un calendario** (abbina questa TV a un calendario o a un piano -- vedi [Scegliere una modalità di abbinamento](./pairing-modes.md)), **Download** (riproduci o elimina i contenuti salvati su questo dispositivo) e **Fornitori** (collega i fornitori di contenuti e scegli la cartella degli annunci)
+- **Impostazioni** -- In fondo alla barra laterale. Vedi [La schermata Impostazioni](#the-settings-screen) più sotto
+
+Vengono mostrate solo le voci che si applicano a questa TV. Una TV senza piano, senza cartella degli annunci e senza fornitori collegati mostra solo il logo e **Impostazioni**. Un fornitore il cui interruttore **Sfoglia libreria** è disattivato nelle sue [Impostazioni del fornitore](../content-providers/connecting-providers.md#provider-settings) viene escluso dall'elenco **Sfoglia**.
+
+## La schermata Impostazioni {#the-settings-screen}
+
+Seleziona **Impostazioni** in fondo alla barra laterale per aprirla. Ha tre righe:
+
+- **Abbina a un calendario** -- *Riproduce ciò che è in programma per questo schermo su freeplay.church, senza che nessuno prema Avvia.* Sul lato destro della riga compare **Non abbinata** finché la TV non è abbinata a un calendario, poi mostra il nome del gruppo di schermi che segue. Selezionala per mostrare un codice di abbinamento oppure, una volta abbinata, per tornare al programma, disabbinare o abbinare a un altro calendario. Vedi [Scegliere una modalità di abbinamento](./pairing-modes.md)
+- **Download** -- *Riproduci o elimina i contenuti salvati su questo dispositivo.* Vedi [Download e spazio di archiviazione](./downloads-and-storage.md)
+- **Fornitori** -- *Collega i fornitori di contenuti e scegli la cartella degli annunci.* Apre la schermata **Fornitori di contenuti**. Vedi [Collegarsi ai fornitori](../content-providers/connecting-providers.md)
+
+Premi **Indietro** nella schermata Impostazioni per aprire la barra laterale.
+
+:::info
+La schermata **Fornitori di contenuti** mostra in alto a destra la versione di FreePlay, ad esempio **v1.5.1**. Tienila a portata di mano quando contatti l'assistenza. Vedi [Risolvere i problemi con FreePlay](./troubleshooting.md#finding-your-freeplay-version).
+:::
 
 ## Prossimi passi
 
 - **[Scegliere una modalità di abbinamento](./pairing-modes.md)** - Scopri i diversi modi per collegare la tua TV
+- **[Download e spazio di archiviazione](./downloads-and-storage.md)** - Gestisci ciò che è salvato sulla TV e come FreePlay libera spazio
+- **[Risolvere i problemi con FreePlay](./troubleshooting.md)** - Cosa significano i messaggi sulla TV e come risolverli
 - **[Modalità programmata](../scheduled-mode/index.md)** - Metti le tue TV su un calendario con FreePlay Admin
 - **[Fornitori di contenuti](../content-providers/index.md)** - Collegati a Lessons.church, Bible Project e altri ancora

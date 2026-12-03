@@ -40,7 +40,7 @@ Lærervisningen organiserer leksjonsinnholdet i seksjoner:
 
 - Hver hovedseksjon i leksjonen vises som en egen blokk med tittel
 - Klikk på **Seksjoner** øverst for å åpne listen over seksjoner, og velg en for å gå direkte dit
-- Overskriften viser hvilken seksjon du er i, for eksempel «Seksjon 2 av 5»
+- Overskriften viser hvilken seksjon du er i og navnet på den, for eksempel «Seksjon 2 av 5 · Worship»
 - Seksjonslisten gjør det enkelt å hoppe rundt til ulike deler av leksjonen
 - Når leksjonen har mer enn én seksjon, blir knapper for forrige og neste, merket med navnene på nabo-seksjonene, værende festet nederst på skjermen mens du ruller
 
@@ -65,7 +65,7 @@ Når leksjonene inneholder videoer, bilder eller andre medier:
 
 Hvis leksjonen inneholder filer som kan lastes ned (aktivitetsark, fargeleggingsark osv.):
 
-- Nedlastingsknapper vises for hver ressurs, etter den siste seksjonen i leksjonen
+- En nedlastingslenke vises for hver ressurs, etter den siste seksjonen i leksjonen
 - Klikk for å laste ned filene direkte til enheten din
 - Filene kan være PDF-er, bilder eller annet materiale som innholdsskaperen har lagt ut
 

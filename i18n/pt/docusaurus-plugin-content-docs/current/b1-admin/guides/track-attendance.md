@@ -67,6 +67,7 @@ Siga o guia [Check-in](../attendance/check-in.md) para:
 1. Instalar o aplicativo B1 Checkin em um tablet para o check-in de autoatendimento
 2. Os membros pesquisam o próprio nome e fazem o check-in deles e de sua família
 3. Os registros de check-in aparecem junto aos registros inseridos manualmente, sem diferença nos dados
+4. Os check-ins feitos em quiosques e pelo celular também registram o horário de check-in e quem fez o check-in da família, além do horário de check-out e de quem retirou cada criança. Veja [Detalhes do Check-in](../attendance/recording-attendance.md#check-in-details).
 
 :::info
 Para uma configuração completa do ministério infantil, incluindo hardware e impressora, veja o [Guia de check-in infantil](./childrens-checkin.md).

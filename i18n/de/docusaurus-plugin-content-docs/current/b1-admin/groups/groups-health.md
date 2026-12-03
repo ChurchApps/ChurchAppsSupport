@@ -15,6 +15,7 @@ Das Dashboard Gesundheit der Gruppen gibt Ihnen eine Gesamtübersicht darüber, 
 <h4>Bevor Sie beginnen</h4>
 
 - Sie benötigen mindestens einige Gruppen mit Mitgliedern, um aussagekräftige Daten zu sehen. Siehe [Gruppen erstellen](./creating-groups.md).
+- Sie benötigen **Gruppenmitglieder anzeigen**, um die Gruppen-Gesundheit zu öffnen. Die Spalte **Ø Anwesenheit** und das Diagramm **Anwesenheitsverlauf** einer Gruppe benötigen außerdem **Anwesenheitsübersicht anzeigen**; ohne diese Berechtigung steht dort ein Strich. Siehe [Rollen & Berechtigungen](../people/roles-permissions.md).
 - Die Anwesenheitsdaten stammen aus erfassten Sitzungen. Siehe den Bereich [Anwesenheit](../attendance/index.md).
 
 </div>
@@ -32,16 +33,16 @@ Das Dashboard Gesundheit der Gruppen gibt Ihnen eine Gesamtübersicht darüber, 
 | **Mitglieder** | Aktuelle Anzahl aktiver Mitglieder |
 | **Beigetreten (90 T.)** | Mitglieder, die in den letzten 90 Tagen beigetreten sind |
 | **Ausgetreten (90 T.)** | Mitglieder, die in den letzten 90 Tagen ausgetreten sind |
-| **Fluktuation (90 T.)** | Netto-Fluktuationsrate in Prozent über 90 Tage |
-| **Ø Anwesenheit** | Durchschnittliche Personenzahl pro Anwesenheitssitzung oder „-“, falls keine Anwesenheit erfasst wurde |
-| **Ø Alter** | Durchschnittsalter der Mitglieder mit hinterlegtem Geburtsdatum |
+| **Fluktuation (90 T.)** | Die Mitglieder, die in den letzten 90 Tagen ausgetreten sind, als Prozentsatz der Gruppengröße vor 90 Tagen (heutige Mitglieder minus Beigetretene plus Ausgetretene), auf eine Nachkommastelle gerundet. Eine Gruppe mit 20 Personen, die 2 verloren hat, zeigt 10 %. |
+| **Ø Anwesenheit** | Die durchschnittliche Anzahl der Personen, die pro Sitzung als anwesend erfasst wurden, in den letzten 13 Wochen, auf eine Nachkommastelle gerundet, oder „-“, falls die Gruppe in diesem Zeitraum keine Sitzungen hatte (oder Ihnen **Anwesenheitsübersicht anzeigen** fehlt) |
+| **Ø Alter** | Durchschnittsalter der Mitglieder mit hinterlegtem Geburtsdatum, auf ganze Jahre gerundet, oder „-“, falls keines hinterlegt ist |
 | **Weiblich** / **Männlich** | Wie viele Mitglieder weiblich bzw. männlich sind |
 
-Die Tabelle ist zunächst nach Name sortiert. Klicken Sie auf eine beliebige Spaltenüberschrift, um die Tabelle nach dieser Spalte zu sortieren. Ein erneuter Klick kehrt die Sortierrichtung um. Klicken Sie oben auf der Seite auf **Gruppen**, um zur Liste der Gruppen zurückzukehren.
+Nur reguläre Gruppen werden aufgelistet; Dienstteams und Arbeitsbereiche sind ausgenommen. Die Tabelle ist zunächst nach Name sortiert. Klicken Sie auf eine beliebige Spaltenüberschrift, um die Tabelle nach dieser Spalte zu sortieren. Ein erneuter Klick kehrt die Sortierrichtung um. Klicken Sie oben auf der Seite auf **Gruppen**, um zur Liste der Gruppen zurückzukehren.
 
 ## Die Gesundheit einer einzelnen Gruppe {#one-groups-health}
 
-Die Seite jeder Gruppe hat einen Bereich **Gesundheit** mit einer einzeiligen Zusammenfassung (Mitglieder, Beitritte und Austritte in den letzten 90 Tagen). Klicken Sie auf **Gesundheit ansehen**, um die Gesundheitsansicht der Gruppe zu öffnen: ihre Zahlen **Mitglieder**, **Beigetreten (90 T.)**, **Ausgetreten (90 T.)** und **Fluktuation (90 T.)**, ein Diagramm **Mitgliederveränderungen (12 Monate)**, ein Diagramm **Anwesenheitsverlauf** für Gruppen, die Anwesenheit erfassen, sowie Diagramme **Alter** und **Geschlecht** ihrer Mitglieder.
+Die Seite jeder Gruppe hat einen Bereich **Gesundheit** mit einer einzeiligen Zusammenfassung (Mitglieder, Beitritte und Austritte in den letzten 90 Tagen). Klicken Sie auf **Gesundheit ansehen**, um die Gesundheitsansicht der Gruppe zu öffnen: ihre Zahlen **Mitglieder**, **Beigetreten (90 T.)**, **Ausgetreten (90 T.)** und **Fluktuation (90 T.)**, ein Säulendiagramm **Mitgliederveränderungen (12 Monate)** mit den Personen, die jeden Monat **beigetreten** und **ausgetreten** sind, ein Liniendiagramm **Anwesenheitsverlauf** mit der wöchentlichen Anwesenheit für Gruppen, die Anwesenheit erfassen, sowie Diagramme **Alter** und **Geschlecht** ihrer Mitglieder. Diagramme ohne Daten zeigen „Keine Daten“. Der Bereich und die Ansicht erscheinen für Personen mit **Gruppenmitglieder anzeigen**; siehe [Die Gruppenseite](./group-page.md#health).
 
 ## Die Gesundheitsdaten nutzen {#using-health-data}
 

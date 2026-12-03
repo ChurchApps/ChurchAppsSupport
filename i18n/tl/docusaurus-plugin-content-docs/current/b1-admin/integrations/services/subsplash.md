@@ -26,10 +26,10 @@ Ang lahat ng trigger sa ibaba ay mula sa Subsplash. Mula sa B1 ang mga aksyon.
 
 | Trigger ng Subsplash | Aksyon sa B1 |
 |---|---|
-| New Donation | Find Person → Add Donation (Create Person kung wala pa) |
+| New Donation | Find or Create Person → Add Donation |
 | New Pledge | Add Donation (na may `notes` = "Pledge: …") |
 | New Person Created | Create Person |
-| Person Updated Profile | (walang direktang aksyon sa B1 — ilagay sa Google Sheet para sa manwal na pagsusuri) |
+| Person Updated Profile | Find Person → Update Person (pangalan, email, mobile phone) |
 | New Form Response | Create Person + (opsyonal) Add Group Member batay sa form |
 
 Subsplash → B1 ang tanging direksyong sinusuportahan ng app ng Subsplash sa ngayon.
@@ -52,10 +52,10 @@ Sundin ang [gabay sa Zapier integration ng Subsplash](https://support.subsplash.
 ### 3. Buuin ang Zap na "magtala ng donasyon" {#3-build-the-record-a-donation-zap}
 
 1. **Trigger** — Subsplash: New Donation
-2. **Aksyon** — B1.church: Find Person (ayon sa email)
+2. **Aksyon** — B1.church: Find or Create Person (ayon sa email; imapa ang first name, last name, at email para sa mga donor na bago pa lang)
 3. **Aksyon** — B1.church: Add Donation, gamit ang id ng tao mula sa hakbang 2. Imapa ang amount, date, fund, method = "Online", notes = transaction id ng Subsplash.
 
-Hihinto ang *Find Person* ng B1 sa Zap na may error na "No person found" kapag walang tumutugma, kaya hindi makakapag-branch ang Filter o Path step dito. Para hawakan ang mga unang beses na donor, i-on ang error handling ng Zapier para sa Find Person step at, sa error path nito, patakbuhin ang B1.church: Create Person → B1.church: Add Donation (gamit ang id ng bagong likhang tao).
+Itinutugma ng *Find or Create Person* ang buong email address ng donor at idinadagdag siya sa B1 kapag wala pang ganoon, kaya hindi na kailangan ng hiwalay na hakbang para sa mga unang beses na donor. Ang *Find Person* ang mas mahigpit na pagpipilian: hihinto ito sa Zap na may error na "No person found" kapag walang tumutugma.
 
 I-on ang Zap. Ang mga susunod na donasyon ng Subsplash ay papasok sa **B1Admin → Donations** sa loob ng ilang segundo.
 

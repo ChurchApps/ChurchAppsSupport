@@ -27,7 +27,7 @@ description: "Conecte B1 Admin con Text In Church mediante Zapier: cree una clav
 | B1 → Text In Church | B1 `person.created` | Create/Update Person + Add to Group |
 | B1 → Text In Church | B1 `form.submission.created` | Enviar un mensaje de texto a través del equipo correspondiente |
 | B1 → Text In Church | B1 `group.member.added` | Add to Group (reflejar la membresía del grupo) |
-| Text In Church → B1 | Connect Card Submitted | B1: Create Person + Add Group Member |
+| Text In Church → B1 | Connect Card Submitted | B1: Find or Create Person + Add Group Member |
 | Text In Church → B1 | Person Created | B1: Create Person |
 | Text In Church → B1 | Person Joined Group | B1: Add Group Member |
 
@@ -53,10 +53,10 @@ Siga la [guía de integración de Text In Church con Zapier](https://help.textin
 Es la dirección más común. Las tarjetas de conexión enviadas desde TIC se convierten automáticamente en personas nuevas de B1.
 
 1. **Disparador**: Text In Church: Connect Card Submitted.
-2. **Acción**: B1.church: Find Person (por correo electrónico).
+2. **Acción**: B1.church: Find or Create Person (por correo electrónico; asigne el nombre, apellido y correo electrónico de los contactos nuevos).
 3. **Acción**: B1.church: Add Group Member a un grupo "Contacto nuevo", usando el id de la persona del paso 2.
 
-*Find Person* de B1 detiene el Zap con un error "No person found" cuando nadie coincide, así que un Path no puede bifurcarse según ese resultado. Para los contactos nuevos, active el manejo de errores de Zapier para el paso Find Person y, en su ruta de error, ejecute B1.church: Create Person y luego Add Group Member.
+*Find or Create Person* compara la dirección de correo electrónico completa y agrega el contacto a B1 cuando nadie lo tiene, así que los contactos nuevos no necesitan un paso aparte.
 
 Active el Zap. La siguiente tarjeta de conexión enviada a través de TIC aparecerá automáticamente en **B1Admin → People**.
 
@@ -71,7 +71,7 @@ Active el Zap. La siguiente tarjeta de conexión enviada a través de TIC aparec
 ### Reflejar la membresía de grupos {#mirror-group-membership}
 
 - **Disparador**: B1.church: New Group Member, filtrado por un `groupId` específico
-- **Acción**: Text In Church: Add to Group (la misma persona, en el grupo reflejado). Combínelo con un Zap de `group.member.removed` si quiere una sincronización completa.
+- **Acción**: Text In Church: Add to Group (la misma persona, en el grupo reflejado). Combínelo con un Zap de B1.church: Removed Group Member si quiere una sincronización completa.
 
 ### Avisar a un líder cuando alguien se une {#page-a-leader-when-someone-joins}
 

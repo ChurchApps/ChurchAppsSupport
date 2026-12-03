@@ -1,13 +1,13 @@
 ---
 title: "Modo Apresentador"
-description: "Rode uma lição em tela cheia em projetor ou TV da sala com o Presenter Mode do Lessons.church e avance por cada seção durante a aula."
+description: "Reproduza os vídeos e slides de uma lição do Lessons.church em tela cheia, em projetor ou TV da sala, com Iniciar Lição, e avance entre eles com as setas do teclado."
 ---
 
 # Modo Apresentador
 
 <div class="article-intro">
 
-Modo Apresentador transforma uma lição em uma exibição de tela inteira, amigável à projeção. É projetado para mostrar conteúdo de lição em telas de sala de aula, projetores ou TVs para que todos na sala possam acompanhar durante o tempo de aula.
+O Modo Apresentador transforma a mídia de uma lição em uma apresentação de slides em tela cheia. Cada vídeo e slide que a lição reproduz, na ordem da lição, é mostrado um de cada vez sobre um fundo preto, para que todos na sala possam ver. Ele foi projetado para o computador da sala conectado a um projetor ou TV.
 
 </div>
 
@@ -15,39 +15,44 @@ Modo Apresentador transforma uma lição em uma exibição de tela inteira, amig
 <h4>Antes de Começar</h4>
 
 - [Agende uma lição](../classrooms/scheduling-lessons.md) para uma sala de aula ou navegue para uma lição através da [biblioteca de conteúdo](../browsing/index.md)
-- Certifique-se de que seu display (projetor, TV ou monitor) está conectado e configurado
+- Certifique-se de que seu display (projetor, TV ou monitor) está conectado e configurado para espelhar ou estender sua tela
 
 </div>
 
-## Entrando em Modo Apresentador
+## Iniciando a apresentação
 
-1. Abra a lição que você quer apresentar.
-2. Clique no botão **Apresentar** na página da lição.
-3. A lição mudará para uma visão de tela inteira com fundo preto e texto grande e fácil de ler.
+1. Abra a lição que você quer apresentar e escolha o **Ambiente** certo na barra lateral.
+2. Clique em **Iniciar Lição** no topo da página.
+3. O navegador passa para tela cheia e o primeiro item é reproduzido. Os vídeos começam automaticamente; os slides permanecem até você avançar.
 
-Uma vez que você está em Modo Apresentador, você pode se mover através da lição seção por seção usando os controles de navegação na tela.
+## Movendo-se entre os itens
 
-## Como Se Parece
+- Pressione a tecla **seta para a direita**, ou clique no botão de seta na borda direita da tela, para ir ao próximo vídeo ou slide.
+- Pressione a tecla **seta para a esquerda**, ou clique no botão de seta na borda esquerda, para voltar.
+- A ordem segue a lição: cada ação **Reproduzir** da primeira seção até a última, incluindo cada slide de uma apresentação de slides e quaisquer vídeos de louvor adicionais. Nada mais da lição (roteiros, notas, instruções) é mostrado, então mantenha o seu roteiro aberto em outro dispositivo ou no papel.
 
-Modo Apresentador usa um fundo limpo e escuro para que o conteúdo se destaque em uma tela projetada. Cada seção da lição é exibida um de cada vez, mantendo o foco na atividade atual. Texto, imagens e embeds de vídeo estão todos formatados para serem legíveis de toda uma sala.
+## Encerrando a apresentação
 
-## Usando com FreeShow
+Clique no botão **X** no canto superior direito, ou pressione **Esc** para sair da tela cheia. Em ambos os casos, você volta à página da lição.
 
-Lessons.church se integra com [FreeShow](https://freeshow.app), um aplicativo de apresentação gratuito. FreeShow pode extrair conteúdo de lição direto de Lessons.church, permitindo que você incorpore slides de lição em seu fluxo de trabalho de apresentação existente. Isso é especialmente útil se você já usa FreeShow para letras de adoração ou anúncios.
+:::info
+Vídeos do Vimeo que o provedor marcou como em loop (por exemplo, uma contagem regressiva ou um fundo em repetição) se repetem até você pressionar a seta. Todo o resto é reproduzido uma vez e depois aguarda.
+:::
 
 ## Usando com FreePlay
 
-**[FreePlay](https://freeplay.church)** permite que você exiba lições em uma TV sem um computador separado. Instale o aplicativo em um dispositivo Android TV, Fire TV ou Apple TV, conecte-o à sua sala de aula Lessons.church e a lição agendada aparecerá automaticamente. Essa é uma ótima opção sem mãos para salas de aula que têm uma tela dedicada. Veja a [documentação do FreePlay](/docs/freeplay/) para configuração.
+**[FreePlay](https://freeplay.church)** permite exibir lições em uma TV sem um computador separado. Instale o aplicativo em um dispositivo Android TV, Fire TV ou Apple TV, conecte-o à sua igreja, e a lição agendada para cada sala de aula é reproduzida automaticamente com a mesma mídia que o Modo Apresentador mostra. Essa é uma ótima opção sem mãos para salas de aula que têm uma tela dedicada. Veja a [documentação do FreePlay](/docs/freeplay/) para configuração.
+
+## Usando com FreeShow
+
+O Lessons.church se integra com o [FreeShow](https://freeshow.app), um aplicativo de apresentação gratuito. O FreeShow pode extrair o conteúdo da lição diretamente do Lessons.church, permitindo que você incorpore a mídia da lição ao seu fluxo de trabalho de apresentação existente. Isso é especialmente útil se você já usa o FreeShow para letras de louvor ou anúncios.
 
 :::tip
-Se você está usando um projetor, certifique-se de que seu display está definido para espelhar ou estender para o projetor antes de entrar em Modo Apresentador. Isso garante que a visão de tela inteira apareça na tela correta.
+Antes da aula, percorra a apresentação inteira uma vez. Isso confirma que todos os vídeos carregam e mostra em que ponto da lição cai cada slide.
 :::
-
-## Saindo do Modo Apresentador
-
-Para deixar Modo Apresentador, pressione a chave **Escape** ou clique no botão de saída no canto da tela. Você retornará à visão normal da lição.
 
 ## Artigos Relacionados
 
-- [Guias de Voluntário](./volunteer-guides.md) -- Compartilhe instruções específicas de função com sua equipe enquanto você apresenta
-- [Downloads e Materiais](./downloads.md) -- Imprima apostilas e folhas de atividade para complementar a apresentação
+- [Visualizando Lições](../browsing/viewing-lessons.md) -- Pré-visualize vídeos e slides individuais na página da lição
+- [Ensinando pelo App B1](./b1-teacher-view.md) -- Os voluntários acompanham o roteiro enquanto você conduz a mídia
+- [Downloads e Materiais](./downloads.md) -- Imprima folhetos e folhas de atividade para complementar a apresentação

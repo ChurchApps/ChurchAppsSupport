@@ -44,7 +44,7 @@ Der Leser füllt den Inhaltsbereich der Seite aus und bietet dir viel Platz für
 Im Mitgliederportal (`/mobile/bible`) werden dein gewähltes Buch, Kapitel und deine Übersetzung auf diesem Gerät gespeichert, sodass der Leser dort wieder öffnet, wo du aufgehört hast. Der Leser auf der Website beginnt immer bei Genesis 1.
 :::
 
-Wenn der Leser nicht geladen werden kann, teilt die Seite dies mit und bietet eine Schaltfläche, um stattdessen auf Bible.com zu lesen (das Mitgliederportal bietet außerdem Biblia.com an).
+Wenn der Leser nicht geladen werden kann, teilt die Seite dies mit und bietet eine Schaltfläche, um stattdessen auf Bible.com zu lesen. Das Mitgliederportal zeigt den Text „Der In-App-Leser konnte nicht geladen werden. Sie können die Bibel trotzdem in Ihrem Browser öffnen.“ mit den Schaltflächen **Bible.com öffnen** und **Biblia.com öffnen**, folgt dem hellen oder dunklen Design der App und öffnet ein neu gewähltes Buch bei Kapitel 1.
 
 :::tip
 Du kannst die Bibelseite in deinem Browser als Lesezeichen speichern, um für deine tägliche Lektüre schnell dorthin zurückzukehren. Kombiniere sie mit dem [Vers des Tages](./verse-of-the-day.md) für tägliche Inspiration aus der Schrift.

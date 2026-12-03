@@ -67,6 +67,7 @@ Folgen Sie der Anleitung [Check-in](../attendance/check-in.md), um:
 1. die B1-Checkin-App auf einem Tablet für das Selbst-Check-in zu installieren
 2. Mitglieder suchen ihren Namen und checken sich selbst und ihre Familie ein
 3. Check-in-Anwesenheitsdaten erscheinen zusammen mit manuell erfassten Daten – es gibt keinen Unterschied in den Daten
+4. Check-ins an Kiosk-Terminals und per Telefon erfassen außerdem die Check-in-Zeit und wer die Familie eingecheckt hat sowie die Check-out-Zeit und wer jedes Kind abgeholt hat. Siehe [Check-in-Details](../attendance/recording-attendance.md#check-in-details)
 
 :::info
 Für eine vollständige Einrichtung der Kinderarbeit einschließlich Hardware und Druckerkonfiguration siehe die [Anleitung zum Kinder-Check-in](./childrens-checkin.md).

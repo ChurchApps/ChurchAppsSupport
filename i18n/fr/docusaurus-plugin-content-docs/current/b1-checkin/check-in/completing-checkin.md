@@ -22,25 +22,27 @@ Une fois que vous avez vérifié votre foyer et effectué les affectations de gr
 
 ## Comment enregistrer
 
-1. Depuis l'**écran de vérification du foyer**, appuyez sur le bouton **Enregistrer** en bas de l'écran.
-2. L'application envoie les données de présence au serveur et affiche un **écran de confirmation** avec une coche verte et un message de bienvenue.
+1. Depuis l'**écran de vérification du foyer**, appuyez sur **Enregistrer** en bas de l'écran. Le bouton indique le nombre de personnes sélectionnées, par exemple **Enregistrer -- 3**.
+2. L'application envoie les données de présence au serveur et affiche l'étape **Terminé** : une coche verte, **Tout est prêt !**, **Bon service.**, ainsi que les photos et les prénoms de toutes les personnes enregistrées.
 
 C'est tout ce qu'il faut faire. La présence de votre famille a été enregistrée.
 
 Si l'une des personnes sélectionnées s'est déjà enregistrée pour ce service aujourd'hui, une fenêtre **Déjà enregistré** s'affiche en premier et les nomme. Appuyez sur **Enregistrer à nouveau** pour sauvegarder leurs nouveaux choix de groupe, ou sur **Annuler** pour revenir à l'écran du foyer.
 
-## Salles complètes et ratios de bénévoles
+## Salles complètes et ratios de bénévoles {#full-rooms-and-volunteer-ratios}
 
 Si votre église a configuré des [limites de sécurité](../../b1-admin/attendance/checkin-safety.md) pour ses salles, le serveur les vérifie avant d'enregistrer :
 
 - Si une salle sélectionnée est **complète ou fermée**, l'enregistrement n'aboutit pas et l'application nomme la salle afin que vous puissiez en choisir une autre.
 - Si l'heure de service comporte un [calendrier d'enregistrement](../../b1-admin/attendance/setup.md#setting-a-check-in-schedule) et que sa fenêtre d'enregistrement n'est pas ouverte en ce moment, l'enregistrement dans les salles de cette heure de service est également refusé. L'écran **Impossible d'enregistrer pour le moment** affiche la salle avec la raison « l'enregistrement n'est pas ouvert actuellement » ; appuyez sur **Changer de salles** pour choisir une autre heure de service ou un autre groupe. (Les heures de service déjà fermées apparaissent comme **Fermé** sur l'[écran du foyer](./household-review.md) et ne peuvent pas être sélectionnées ; vous ne verrez donc généralement ce message que si une fenêtre se ferme pendant un enregistrement.)
 - Un foyer qui s'est enregistré pour une heure de service antérieure peut revenir plus tard et ajouter une heure de service ouverte, même après la fermeture de la fenêtre précédente. Leurs enregistrements existants sont conservés et n'empêchent pas le nouvel enregistrement.
-- Si une salle pour enfants manque de bénévoles pour son ratio, l'application affiche soit un avertissement qu'un membre du personnel peut confirmer pour continuer, soit bloque complètement l'enregistrement, selon la façon dont votre église a configuré l'application du ratio.
+- Si une salle pour enfants manque de bénévoles pour son ratio, ce qui se passe dépend de la façon dont votre église a configuré le [respect des ratios](../../b1-admin/attendance/checkin-safety.md#choosing-warn-vs-block). Avec **Avertir**, une fenêtre **Avertissement de ratio de bénévoles** indique quelle salle est sous son ratio ; appuyez sur **Enregistrer quand même** pour continuer ou sur **Changer de salles** pour revenir en arrière. Avec **Bloquer**, la salle est listée sur l'écran **Impossible d'enregistrer pour le moment** comme « a besoin d'un autre bénévole ».
 
-## Impression des étiquettes
+Rien n'est enregistré tant qu'un enregistrement est refusé ; vous pouvez donc changer de salles et réessayer sans créer de doublons.
 
-Si une imprimante réseau est configurée, l'application imprime automatiquement les étiquettes après l'enregistrement :
+## Impression des étiquettes {#label-printing}
+
+Si une imprimante réseau est configurée, l'application imprime automatiquement les étiquettes après l'enregistrement. L'écran de confirmation affiche **Impression de vos badges...** pendant le travail, puis **Badges imprimés** lorsque les étiquettes ont été envoyées à l'imprimante.
 
 - Les **étiquettes de nom** sont imprimées pour chaque personne affectée à un groupe dont le paramètre **Imprimer le badge** est activé. Elles comprennent le nom de la personne, son affectation de groupe et, s'il y en a, les informations sur les allergies ou les remarques.
 - Les **coupons de récupération parent** sont imprimés lorsqu'une personne enregistrée figure dans un groupe dont le paramètre **Récupération parent** est activé. Les personnes enregistrées comme **Bénévole** sont ignorées : un employé de garderie qui sert dans une salle de récupération parent ne reçoit donc pas de coupon. Le coupon répertorie les enfants, leurs affectations de groupe et un **code de sécurité unique de 4 caractères**.
@@ -51,9 +53,19 @@ Le même code de sécurité apparaît sur l'étiquette de nom de l'enfant et sur
 
 Le code de sécurité est généré à nouveau pour chaque enregistrement et n'utilise que des consonnes et des chiffres (les voyelles sont exclues afin d'éviter la formation de mots inappropriés).
 
+Si votre église conçoit ses propres badges avec le [concepteur d'étiquettes](../../b1-admin/attendance/labels.md), ceux-ci peuvent aussi imprimer l'**âge**, le **niveau scolaire** et la **date de naissance** de l'enfant, son **type d'enregistrement** (Membre, Invité ou Bénévole), ainsi que le nom et le numéro de téléphone de l'adulte qui l'a enregistré.
+
 :::warning
 Si les étiquettes ne s'impriment pas, ouvrez les paramètres d'administration en appuyant sept fois sur le **logo de l'église**, puis appuyez sur **Changer d'imprimante** pour vérifier la connexion à l'imprimante. Consultez [Configuration de l'imprimante](../getting-started/printer-setup.md) pour les étapes de dépannage.
 :::
+
+## Jalons de présence
+
+Le serveur compte le nombre de semaines consécutives pendant lesquelles chaque personne a assisté au service. Lorsqu'une personne atteint un multiple de cinq -- 5, 10, 15 semaines, et ainsi de suite -- l'écran de confirmation célèbre l'occasion avec des confettis et une bannière **Semaines consécutives !**, et reste affiché un peu plus longtemps pour que la famille le voie. Rien n'a besoin d'être configuré ; cela se fait automatiquement.
+
+## En cas de problème
+
+Si l'enregistrement ou l'impression des étiquettes échoue -- généralement parce que la tablette a perdu sa connexion -- l'écran de confirmation affiche **Quelque chose n'a pas abouti -- veuillez voir un bénévole.** et revient à l'écran de recherche. Rien n'est enregistré pour les personnes qui n'ont pas été sauvegardées ; recherchez donc à nouveau la famille et enregistrez-la une fois de plus. Les personnes qui ont bien été sauvegardées affichent **Déjà enregistré** sur l'écran du foyer. Consultez [Dépannage et fonctionnement hors ligne](../getting-started/troubleshooting.md).
 
 ## Ce qui se passe après l'enregistrement
 
@@ -62,7 +74,7 @@ Si les étiquettes ne s'impriment pas, ouvrez les paramètres d'administration e
 
 Dans les deux cas, l'écran de confirmation reste affiché pendant au moins 6 secondes à partir de son apparition (8 secondes lorsqu'il célèbre le jalon de présence d'une personne), afin que les familles puissent voir que l'enregistrement a réussi. Si l'impression prend plus de temps, l'application revient environ une seconde et demie après la fin de l'impression.
 
-Vous n'avez pas besoin de toucher l'écran pour revenir à l'écran de recherche : l'application gère la transition automatiquement. Une fois l'écran affiché depuis un moment, vous pouvez appuyer dessus pour revenir immédiatement ; un appui dans la première seconde et demie est ignoré, de sorte qu'un double appui rapide sur **Enregistrer** ne saute pas cette étape.
+Une barre de progression **Retour au début...** en bas indique quand le kiosque se réinitialisera. Vous n'avez pas besoin de toucher l'écran pour revenir à l'écran de recherche : l'application gère la transition automatiquement. Une fois l'écran affiché depuis un moment, vous pouvez appuyer dessus pour revenir immédiatement ; un appui dans la première seconde et demie est ignoré, de sorte qu'un double appui rapide sur **Enregistrer** ne saute pas cette étape.
 
 :::tip
 L'application se réinitialise complètement après chaque enregistrement ; il n'y a donc aucun risque qu'une famille voie les informations d'une autre famille.
@@ -75,5 +87,17 @@ Lorsque vous appuyez sur **Enregistrer**, l'application envoie au serveur les é
 - La **personne** enregistrée
 - Le **service** auquel elle participe
 - L'**heure de service** et le **groupe** auxquels elle est affectée
+- Son **type d'enregistrement** (Membre, Invité ou Bénévole) depuis l'écran du foyer
+- **Qui a enregistré la famille** -- la personne dont le nom ou le numéro de téléphone a été recherché, lorsqu'il s'agit clairement d'un adulte (non marqué comme enfant dans le foyer, et âgé de 18 ans ou plus selon la date de naissance, ou le chef ou le conjoint du foyer lorsqu'aucune date de naissance n'est au dossier). Si le nom d'un enfant a été recherché, personne n'est enregistré.
+
+L'heure d'enregistrement est aussi conservée. Le personnel voit ces détails, ainsi que l'heure de départ et la personne qui a récupéré l'enfant, sur la liste de participation de la séance dans B1 Admin. Voir [Détails de l'enregistrement](../../b1-admin/attendance/recording-attendance.md#check-in-details).
 
 Ces données apparaissent dans B1 Admin, sous la section Présence, où les administrateurs de votre église peuvent consulter et gérer les registres de présence. Consultez le [guide d'administration de l'enregistrement](../../b1-admin/attendance/check-in.md) pour plus de détails.
+
+## Articles connexes
+
+- [Vérifier votre foyer](./household-review.md)
+- [Départ et sécurité des enfants](./checking-out.md) -- utiliser le code de sécurité au moment de la récupération
+- [Numériser un code d'enregistrement par téléphone](./scanning-codes.md) -- imprimer des étiquettes pour un enregistrement par téléphone
+- [Sécurité de l'enregistrement](../../b1-admin/attendance/checkin-safety.md) -- capacités, ratios et types d'enregistrement dans B1 Admin
+- [Concepteur d'étiquettes](../../b1-admin/attendance/labels.md)

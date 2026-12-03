@@ -13,11 +13,12 @@ Ang Lessons.church ay nag-aalok ng libreng library ng kurikulum ng simbahan na m
 
 ## Ang Home Page
 
-Kapag unang dumating ka sa Lessons.church, ang home page ay nagbibigay sa iyo ng mabilisang pangkalahatang-tanaw ng lahat ng available:
+Kapag unang dumating ka sa [Lessons.church](https://lessons.church), ang home page ay nagbibigay sa iyo ng mabilisang pangkalahatang-tanaw ng lahat ng available:
 
-- **Mga featured na programa** -- Ang mga naka-highlight na serye ng kurikulum ay lalabas sa itaas, na nagpapadali sa pagdiskubre ng sikat o kamakailang na-update na nilalaman.
-- **Lahat ng programa** -- Sa ibaba ng featured na seksyon, makikita mo ang kumpletong listahan ng bawat available na programa ng kurikulum kasama ang mga istatistika tulad ng bilang ng mga aralin at pag-aaral sa bawat isa.
-- **Nilalaman mula sa provider** -- Ang nilalaman mula sa Lessons.church at mga external na provider ng kurikulum ay magkasamang ipinapakita, na nagbibigay sa iyo ng iisang lugar upang mag-explore.
+- **Library counts** -- Ipinapakita ng banner kung ilang provider, pag-aaral, at aralin ang nasa library, kasama ang button na **Join for FREE Curriculum** na nagbubukas ng registration.
+- **Age shortcuts** -- Apat na larawan para sa **Preschool**, **Elementary**, **Teen**, at **Adult** ang nagdadala sa iyo pababa ng pahina sa programa para sa edad na iyon.
+- **Available Programs** -- Bawat programa ay may sariling band na nagpapakita ng age group, pangalan, isang linyang paglalarawan, button na **Learn More**, at thumbnail ng hanggang anim sa mga pag-aaral nito. I-click ang thumbnail para direktang pumunta sa pag-aaral na iyon, o ang **Learn More** para sa pahina ng programa.
+- **Partner programs** -- Sa ibaba ng pangunahing listahan, may band na **Additional Elementary Curriculum Offered by Partner Organizations** na nag-uugnay sa mga programang ibinahagi ng mga partner na simbahan.
 
 ## Mga Paraan upang Maghanap ng Nilalaman
 
@@ -25,9 +26,9 @@ May ilang paraan upang mag-navigate sa library ng kurikulum:
 
 1. **Mag-browse ayon sa programa** -- Mag-click sa anumang programa sa home page upang makita ang mga pag-aaral at aralin nito. Ito ang pinakamahusay na paraan kapag gusto mong galugarin ang isang partikular na serye ng kurikulum. Tingnan ang [Mga Programa at Pag-aaral](./programs-and-studies.md) para sa mga detalye.
 
-2. **Maghanap** -- Gamitin ang pahina ng paghahanap upang maghanap ng mga aralin ayon sa keyword sa buong library. Ito ay kapaki-pakinabang kapag alam mo ang paksa ngunit hindi ka sigurado kung aling programa ang sumasaklaw dito. Tingnan ang [Paghahanap](./searching.md) para sa mga detalye.
+2. **Maghanap** -- Gamitin ang search box sa header upang maghanap ng mga programa, pag-aaral, at aralin ayon sa keyword sa buong library. Ito ay kapaki-pakinabang kapag alam mo ang paksa ngunit hindi ka sigurado kung aling programa ang sumasaklaw dito. Tingnan ang [Paghahanap](./searching.md) para sa mga detalye.
 
-3. **Galugarin ang mga external na provider** -- Ang ilang nilalaman ay nagmumula sa mga third-party na provider ng kurikulum na nag-publish sa Open Lesson Format. Maaari mong i-browse ang kanilang mga programa at pag-aaral tulad ng built-in na nilalaman. Tingnan ang [Mga External na Provider](./external-providers.md) para sa mga detalye.
+3. **Mag-ugnay ng external provider** -- Maaaring magdagdag ang mga simbahan ng third-party na kurikulum na inilalathala sa Open Lesson Format. Hindi lumalabas sa home page o sa paghahanap ang mga programa nito; nakikita ng iyong simbahan ang mga ito kapag nag-iskedyul at mabubuksan ang kanilang mga aralin mula sa iskedyul. Tingnan ang [Mga External na Provider](./external-providers.md) para sa mga detalye.
 
 ## Hindi Kailangan ng Login
 
@@ -36,3 +37,7 @@ Ang pagba-browse ay ganap na bukas. Maaari mong tingnan ang mga programa, pag-aa
 :::tip
 Magsimula sa pamamagitan ng pag-explore ng ilang programa sa home page upang makuha ang pakiramdam kung paano nakaayos ang kurikulum bago sumisid sa isang partikular na pag-aaral.
 :::
+
+## Tulong at FAQ
+
+Naglalaman ang footer ng bawat pahina ng link sa **FAQ** sa `lessons.church/faq`, na sumasagot sa mga karaniwang tanong tungkol sa gastos, pinagmumulan ng kurikulum, FreePlay, B1 app, at offline na paggamit. Naglalaman din ito ng link sa **Comparisons** sa mga bayad na kurikulum at sa **Help Center** na ito.

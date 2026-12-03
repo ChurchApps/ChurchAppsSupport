@@ -21,7 +21,7 @@ Por ejemplo, una lección puede incluir una actividad de manualidades que funcio
 
 - **Eliminar secciones** -- Quite secciones completas de una lección que no apliquen a un salón o grupo de edad específico.
 - **Eliminar roles o acciones** -- Quite roles o acciones individuales dentro de una sección si no son necesarios.
-- **Reordenar el contenido** -- Reorganice las secciones y acciones para que sigan el flujo que prefiera en su salón.
+- **Reordenar el contenido** -- Reorganice las secciones, roles y acciones para que sigan el flujo que prefiera en su salón.
 
 ## Específico del salón o global
 
@@ -31,6 +31,10 @@ Cada vez que realiza un cambio, usted elige qué tan amplio será su alcance:
 - **Todos los salones** -- El cambio se aplica a todos los salones de su iglesia.
 
 Esta flexibilidad le permite configurar distintas versiones de la misma lección para diferentes grupos de edad, o hacer un cambio que se aplique a todos los salones al mismo tiempo.
+
+## Dónde ver el resultado
+
+Las lecciones personalizadas aparecen en la pestaña **Lecciones** de la app B1 y en los planes de B1 Admin. La página pública de la lección en lessons.church conserva el contenido original del proveedor, y las lecciones de proveedores externos no se pueden personalizar.
 
 :::tip
 Si es nuevo en la personalización, comience con un solo salón para ver cómo funciona antes de aplicar cambios en todos los salones.

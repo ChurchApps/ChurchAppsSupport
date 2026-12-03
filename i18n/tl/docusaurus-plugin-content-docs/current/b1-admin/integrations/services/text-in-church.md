@@ -27,7 +27,7 @@ Pinagsasama ng [Text In Church](https://textinchurch.com) ang SMS, mga drip work
 | B1 → Text In Church | B1 `person.created` | Create/Update Person + Add to Group |
 | B1 → Text In Church | B1 `form.submission.created` | Send Text Message sa kaugnay na team |
 | B1 → Text In Church | B1 `group.member.added` | Add to Group (i-mirror ang membership sa grupo) |
-| Text In Church → B1 | Connect Card Submitted | B1: Create Person + Add Group Member |
+| Text In Church → B1 | Connect Card Submitted | B1: Find or Create Person + Add Group Member |
 | Text In Church → B1 | Person Created | B1: Create Person |
 | Text In Church → B1 | Person Joined Group | B1: Add Group Member |
 
@@ -53,10 +53,10 @@ Sundin ang [gabay sa Zapier integration ng Text In Church](https://help.textinch
 Ito ang pinakakaraniwang direksyon. Ang mga connect card na ipinadala mula sa TIC ay awtomatikong nagiging mga bagong tao sa B1.
 
 1. **Trigger** — Text In Church: Connect Card Submitted.
-2. **Aksyon** — B1.church: Find Person (ayon sa email).
+2. **Aksyon** — B1.church: Find or Create Person (ayon sa email; imapa ang first name, last name, at email para sa mga bagong contact).
 3. **Aksyon** — B1.church: Add Group Member sa grupong "New Contact", gamit ang id ng tao mula sa hakbang 2.
 
-Hihinto ang *Find Person* ng B1 sa Zap na may error na "No person found" kapag walang tumutugma, kaya hindi makakapag-branch ang Path dito. Para sa mga bagong contact, i-on ang error handling ng Zapier para sa Find Person step at patakbuhin ang B1.church: Create Person, pagkatapos ay Add Group Member, sa error path nito.
+Tumutugma ang *Find or Create Person* sa buong email address at idinadagdag ang contact sa B1 kapag walang may hawak nito, kaya hindi na kailangan ng hiwalay na step para sa mga bagong contact.
 
 I-on ang Zap. Ang susunod na connect card na ipapadala sa pamamagitan ng TIC ay awtomatikong lalabas sa **B1Admin → People**.
 
@@ -71,7 +71,7 @@ I-on ang Zap. Ang susunod na connect card na ipapadala sa pamamagitan ng TIC ay 
 ### I-mirror ang membership sa grupo {#mirror-group-membership}
 
 - **Trigger** — B1.church: New Group Member, i-filter sa partikular na `groupId`
-- **Aksyon** — Text In Church: Add to Group (parehong tao, mirror na grupo). Ipares sa Zap na `group.member.removed` kung gusto mo ng buong sync.
+- **Aksyon** — Text In Church: Add to Group (parehong tao, mirror na grupo). Ipares sa Zap sa B1.church: Removed Group Member kung gusto mo ng buong sync.
 
 ### Mag-page ng leader kapag may sumali {#page-a-leader-when-someone-joins}
 

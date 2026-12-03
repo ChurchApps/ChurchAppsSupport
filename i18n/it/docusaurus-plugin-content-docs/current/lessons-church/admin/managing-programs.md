@@ -1,6 +1,6 @@
 ---
 title: "Gestione dei programmi"
-description: "Creare e modificare programmi in Lessons.church: slug e miniature, raggruppamento degli studi in categorie e risorse a livello di programma."
+description: "Creare e modificare programmi nell'amministrazione di Lessons.church: immagine, stato pubblicato, slug, descrizioni, sezione informazioni, trailer, categorie, file, statistiche e cache."
 ---
 
 # Gestione dei programmi
@@ -15,49 +15,59 @@ I programmi sono i contenitori di primo livello per il materiale didattico su Le
 <h4>Prima di iniziare</h4>
 
 - Disponi dei permessi di amministratore per Lessons.church (vedi la [Panoramica dell'amministrazione](./index.md))
-- Prepara un nome per il programma, una descrizione e un'immagine di anteprima
+- Prepara un nome per il programma, le descrizioni e un'immagine di anteprima 16:9
 
 </div>
 
 ## Creazione di un programma
 
-1. Vai all'area **Amministrazione**.
-2. Clicca su **Aggiungi programma**.
-3. Compila i seguenti campi:
-   - **Nome** -- Il nome visualizzato del programma (ad es. "Ark Kids").
-   - **Slug** -- Un identificatore compatibile con gli URL (ad es. "ark-kids"). Viene utilizzato negli indirizzi web.
-   - **Descrizione** -- Un breve riassunto di cosa tratta il programma.
-   - **Immagine** -- Carica un'immagine di anteprima che rappresenti il programma.
-4. Salva il programma.
+1. Apri **Amministrazione**. La pagina **Gestione programmi** si apre su **Programmi**.
+2. Clicca su **Aggiungi programma** nell'intestazione della pagina (oppure sull'icona **+** in cima alla colonna **Programmi**).
+3. Compila il modulo **Aggiungi programma** nel pannello di destra:
+   - **Immagine del programma** -- Clicca sul riquadro dell'immagine, clicca su **Carica**, scegli un'immagine, regola il ritaglio 16:9 e clicca su **Aggiorna**. L'immagine ritagliata viene salvata a 1280x720 quando salvi il programma.
+   - **Pubblicato** -- **No** tiene il programma nascosto dal sito pubblico mentre lo costruisci; passa a **Sì** per pubblicarlo.
+   - **Nome del programma** -- Obbligatorio. Il nome visualizzato (ad es. "Ark Kids").
+   - **Slug URL** -- Un identificatore compatibile con gli URL (ad es. "ark-kids"). L'anteprima **URL del programma** qui sotto mostra l'indirizzo risultante.
+   - **Descrizione in una riga** -- Il breve riassunto mostrato negli elenchi e nella fascia della pagina iniziale.
+   - **Descrizione** -- La descrizione completa mostrata sopra gli studi nella pagina del programma. È supportato il Markdown.
+   - **Sezione informazioni** -- Informazioni sul fornitore. Compare sotto **Informazioni** nella barra laterale di ogni lezione del programma.
+   - **URL video incorporato** -- Un indirizzo di incorporamento come `https://www.youtube.com/embed/...` o `https://player.vimeo.com/video/...`. Quando è impostato, la pagina del programma mostra un pulsante **Guarda il trailer**.
+4. Clicca su **Salva**.
 
-Il tuo nuovo programma apparirà ora nell'elenco dei programmi dell'amministrazione e, una volta che avrà studi e lezioni, sul sito pubblico.
+Il tuo nuovo programma compare nella colonna **Programmi** e, una volta pubblicato e con studi e lezioni pubblicati, sul sito pubblico.
 
 ## Modifica di un programma
 
-1. Clicca sul nome del programma nell'elenco dell'amministrazione.
-2. Aggiorna uno qualsiasi dei campi (**Nome**, **Slug**, **Descrizione** o **Immagine**).
-3. Salva le modifiche.
+1. Clicca sul programma nella colonna **Programmi**. Il suo modulo **Modifica programma** si apre nel pannello.
+2. Aggiorna uno qualsiasi dei campi e clicca su **Salva**, oppure su **Annulla** per scartare le modifiche.
+3. Per rimuovere il programma, clicca sul pulsante **Elimina programma** (icona del cestino) e conferma. Un programma che ha ancora studi o file non può essere rimosso; elimina prima quelli.
 
 ## Organizzazione degli studi all'interno di un programma
 
-Una volta che un programma esiste, puoi aggiungervi degli studi. Gli studi appaiono annidati sotto il programma nella vista amministrativa. Clicca sulla freccia di espansione accanto a un programma per vederne gli studi, oppure aggiungine uno nuovo da lì. Vedi [Gestione degli studi](./managing-studies.md) per i dettagli.
+Con un programma selezionato, la colonna centrale elenca i suoi studi come schede con il numero di lezioni. Clicca su **Aggiungi studio** per crearne uno, oppure clicca su una scheda per espandere le sue lezioni e modificarla. Vedi [Gestione degli studi](./managing-studies.md) per i dettagli.
 
 ## Categorie di studio
 
-Se il tuo programma ha molti studi, puoi organizzarli in **categorie**. Le categorie raggruppano gli studi per argomento, fascia d'età o qualsiasi altro criterio tu scelga. Questo rende più facile per gli utenti navigare un programma ampio.
+Se il tuo programma ha molti studi, raggruppali in **categorie** che compaiono come schede nella pagina pubblica del programma. Clicca su **Modifica categorie** nell'intestazione di **Modifica programma** per aprire la pagina delle categorie. Vedi [Categorie di studio](./study-categories.md).
 
-## Caricamento di risorse a livello di programma
+## File a livello di programma
 
-Puoi allegare file scaricabili a un programma. Si tratta di risorse che si applicano al programma nel suo complesso piuttosto che a uno studio o una lezione specifica -- ad esempio, un documento di programmazione generale o un manuale per i volontari.
+Clicca sulla scheda **File** nel pannello del programma per allegare pacchetti, risorse e video esterni che riguardano l'intero programma -- un documento di programmazione generale, un manuale per i volontari o un video di conto alla rovescia che ogni lezione riproduce. Qualsiasi sede del programma può usarli. Vedi [Gestione di file e contenuti multimediali](./managing-files.md).
 
-1. Apri il programma nella vista amministrativa.
-2. Vai alla sezione **Risorse**.
-3. Carica i tuoi file.
+## Statistiche
+
+Clicca sull'icona **Visualizza statistiche** accanto a **Aggiungi studio** per aprire le statistiche di download del programma. Vedi [Statistiche](./statistics.md).
 
 ## Svuotamento della cache
 
-Dopo aver apportato modifiche a un programma, potresti dover svuotare la cache affinché gli aggiornamenti appaiano sul sito pubblico. Usa l'opzione **Svuota cache** nell'area di amministrazione per aggiornare i contenuti.
+Le pagine pubbliche vengono memorizzate nella cache per un massimo di un'ora. Salvare un programma svuota automaticamente la cache; se una modifica non compare ancora, clicca su **Svuota cache** nell'intestazione della pagina. Un messaggio conferma **Cache svuotata**.
 
 :::tip
-Scegli un nome descrittivo per il programma e scrivi una descrizione chiara. Questa è la prima cosa che le chiese vedono quando sfogliano la libreria didattica, quindi un buon riassunto le aiuta a decidere se il programma è adatto alle loro esigenze.
+Scegli un nome descrittivo per il programma e scrivi una descrizione in una riga chiara. Questa è la prima cosa che le chiese vedono quando sfogliano la libreria didattica, quindi un buon riassunto le aiuta a decidere se il programma è adatto alle loro esigenze.
 :::
+
+## Articoli correlati
+
+- [Categorie di studio](./study-categories.md) -- Raggruppa gli studi in schede
+- [Gestione degli studi](./managing-studies.md) -- Aggiungi studi al programma
+- [Gestione di file e contenuti multimediali](./managing-files.md) -- File a livello di programma

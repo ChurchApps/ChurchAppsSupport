@@ -1,6 +1,6 @@
 ---
 title: "Portal-Übersicht"
-description: "Lernen Sie das Lessons.church-Portal kennen: Klassen finden, geplante Lektionen prüfen, Feed-Links einrichten und zu External Providers und Admin-Werkzeugen gelangen."
+description: "Lernen Sie das Lessons.church-Portal kennen: die Seite Schedules mit Klassen und Lektionsplan, die Seite External Providers, den Link Admin und das Benutzermenü."
 ---
 
 # Portal-Übersicht
@@ -19,39 +19,46 @@ Nach der Anmeldung bei Lessons.church gelangen Sie zum **Portal** -- dem Dashboa
 
 </div>
 
+## Zum Portal gelangen {#finding-the-portal}
+
+Nach der Anmeldung landen Sie im Portal. Von jeder Stelle der öffentlichen Website aus klicken Sie oben rechts auf Ihren Namen, um das Benutzermenü zu öffnen. Es enthält **Schedules** (das Portal), **Admin**, sofern Sie die Berechtigung zum Bearbeiten von Inhalten haben, und **Logout**.
+
 ## Was Sie sehen
 
 Das Portal öffnet sich auf der Seite **Classroom Management**, die in zwei Hauptbereiche gegliedert ist:
 
-- **Classrooms** (rechte Seite) -- Eine Liste der Klassen Ihrer Gemeinde. Klicken Sie auf einen Klassennamen, um dessen geplante Lektionen anzuzeigen. Außerdem können Sie hier neue Klassen hinzufügen oder bestehende bearbeiten.
-- **Lesson Schedule** (linke Seite) -- Sobald Sie eine Klasse ausgewählt haben, zeigt dieser Bereich die dafür geplanten Lektionen an. Wenn Sie noch keine Klassen eingerichtet haben, sehen Sie ein Einrichtungsvideo, das Ihnen den Einstieg erleichtert.
+- **Classrooms** (rechte Seite) -- Eine Liste der Klassen Ihrer Gemeinde. Klicken Sie auf einen Klassennamen, um dessen geplante Lektionen anzuzeigen. Jede Zeile hat ein Symbol **Feed abonnieren** (RSS) und ein Stiftsymbol **Klasse bearbeiten**, und die Kopfzeile des Kastens hat eine Schaltfläche **Hinzufügen**.
+- **Lesson Schedule** (linke Seite) -- Sobald Sie eine Klasse ausgewählt haben, listet dieser Bereich die dafür geplanten Lektionen auf, mit **Zeitplan hinzufügen** in seiner Kopfzeile. Bevor Sie eine Klasse auswählen, zeigt er ein Einrichtungsvideo unter **Setup Instructions**.
+
+Unterhalb beider Kästen werden Links zum Herunterladen der FreePlay-TV-App und der B1-App für Mobilgeräte angezeigt.
 
 ## Was Sie im Portal tun können
 
 Im Portal können Sie:
 
-1. **Klassen verwalten** -- Klassen hinzufügen, bearbeiten oder entfernen. Jede Klasse kann mit einem Ehrenamtsteam verknüpft werden (damit es die bevorstehenden Lektionen in der B1 App sieht) und mit einer Eltern- oder Schülergruppe (damit sie auf aktuelle Lektionen zugreifen kann). Gemeinden, die noch über diesen Klassenplan arbeiten, haben folgende Möglichkeit: Eltern öffnen die Klassenseite (ohne `?upcoming=1`), um Materialien für zu Hause zu sehen. Gemeinden mit B1Admin-Planarten sehen die Karte für Materialien zum Mitnehmen stattdessen auf der Seite der zugehörigen Gruppe in B1.
-2. **Geplante Lektionen anzeigen und verwalten** -- Sehen Sie, welche Lektionen für jede Klasse anstehen, und nehmen Sie bei Bedarf Änderungen vor.
-3. **Klassen-Feeds abonnieren** -- Klicken Sie neben einer Klasse auf das Feed-Symbol, um eine Playlist-Feed-URL zu erhalten, die Sie in kompatiblen Apps verwenden können.
-4. **Auf External Providers zugreifen** -- Nutzen Sie die Seite **External Providers**, um Inhalte von Drittanbietern einzurichten, die das Open Lesson Format unterstützen. So können Sie Lektionen von anderen Anbietern einbinden, zusätzlich zur integrierten Bibliothek von Lessons.church.
-5. **Auf den Admin-Bereich zugreifen** -- Wenn Sie Administratorrechte haben, sehen Sie in der Navigation die Option **Admin**. Der Admin-Bereich ermöglicht Ihnen, Programme, Studien und Lektionen auf Inhaltsebene zu verwalten.
+1. **Klassen verwalten** -- Klassen hinzufügen, bearbeiten oder entfernen und jede Klasse mit einem B1-Ehrenamtsteam (damit Teammitglieder die bevorstehenden Lektionen in der B1 App sehen) und einer Eltern- oder Schülergruppe (damit Mitglieder aktuelle Lektionen sehen) verknüpfen. Siehe [Klassen einrichten](../classrooms/setting-up-classrooms.md).
+2. **Geplante Lektionen anzeigen und verwalten** -- Sehen Sie, welche Lektionen für jede Klasse anstehen, fügen Sie neue hinzu und bearbeiten oder löschen Sie Einträge. Siehe [Lektionen planen](../classrooms/scheduling-lessons.md).
+3. **Eine Lektion anpassen** -- Klicken Sie unter einer geplanten Lessons.church-Lektion auf **Anpassen**, um deren Abschnitte für diese Klasse zu entfernen oder umzuordnen. Siehe [Lektionen anpassen](../customization/customizing-lessons.md).
+4. **Klassenlinks und Feeds abrufen** -- Klicken Sie auf das Symbol **Feed abonnieren**, um die öffentliche Seite der Klasse, ihre Seite mit den bevorstehenden Lektionen für Lehrkräfte und die Playlist-Feed-URL für digitale Beschilderung zu erhalten. Siehe [Klassenseiten, Feeds und B1-Gruppen](../classrooms/sharing-and-feeds.md).
+5. **Externe Anbieter verwalten** -- Nutzen Sie die Seite **External Providers**, um Inhalte von Drittanbietern hinzuzufügen, die im Open Lesson Format veröffentlichen. Siehe [Drittanbieter](../admin/third-party-providers.md).
+6. **Den Admin-Bereich öffnen** -- Wenn Sie die Berechtigung zum Bearbeiten von Inhalten haben, erscheint die Option **Admin**. Im Admin-Bereich verwalten Lehrplananbieter Programme, Studien, Lektionen und Dateien.
 
 ## Navigation
 
-Die Navigation des Portals umfasst:
+Die Kopfzeile des Portals hat ein Hauptmenü mit **Home**, **Schedules** und (für Inhaltsersteller) **Admin**. Unter **Schedules** wechselt ein sekundäres Menü zwischen:
 
-- **Home** -- Zurück zur öffentlichen Startseite von Lessons.church, um Inhalte zu durchsuchen.
-- **Schedules** -- Die zentrale Portalansicht zur Verwaltung von Klassen und Lektionsplänen.
-- **External Providers** -- Externe Lektionsanbieter einrichten.
-- **Admin** -- Programme, Studien und Lektionsinhalte verwalten (nur sichtbar, wenn Sie Administratorrechte haben).
+- **Schedules** -- Die oben beschriebene Seite Classroom Management.
+- **External Providers** -- Die Seite **External Lesson Providers**.
+
+Unter **Admin** bietet das sekundäre Menü **Programme**, **Jahrespläne** und **Zusatzmodule** an.
 
 :::info
-Die Option **Admin** erscheint nur, wenn Ihrem Konto die Berechtigung zur Bearbeitung von Inhalten erteilt wurde. Die meisten Mitarbeitenden der Gemeinde nutzen für die tägliche Verwaltung die Seiten **Schedules** und **External Providers**.
+Für **Schedules** ist die Berechtigung zum Bearbeiten der Zeitpläne Ihrer Gemeinde erforderlich, für **Admin** die Berechtigung zum Bearbeiten von Lektionen. Beides vergibt die Administration Ihrer Gemeinde in B1 Admin. Die meisten Mitarbeitenden der Gemeinde nutzen für die tägliche Verwaltung die Seiten **Schedules** und **External Providers**.
 :::
 
 ## Erste Schritte
 
-Wenn Sie das Portal zum ersten Mal besuchen und noch keine Klassen angelegt haben, klicken Sie zunächst im Klassenbereich auf **Add First Classroom**. Geben Sie Ihrer Klasse einen Namen (zum Beispiel „Vorschule“ oder „3.-5. Klasse“) und speichern Sie sie. Danach können Sie [Lektionen planen](../classrooms/scheduling-lessons.md).
+Wenn Sie das Portal zum ersten Mal besuchen und noch keine Klassen angelegt haben, klicken Sie zunächst im Kasten **Classrooms** auf **Add First Classroom**. Geben Sie Ihrer Klasse einen Namen (zum Beispiel „Vorschule“ oder „3.-5. Klasse“) und speichern Sie sie. Danach können Sie [Lektionen planen](../classrooms/scheduling-lessons.md).
 
 ## Verwandte Artikel
 

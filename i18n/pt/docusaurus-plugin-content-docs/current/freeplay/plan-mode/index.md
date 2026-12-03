@@ -29,8 +29,9 @@ Quer que o plano atual seja reproduzido sozinho em um horário definido? No Free
 3. Depois de pareado, o FreePlay carrega o plano atual e baixa toda a mídia associada
 4. Pressione **Iniciar Plano** para começar a reprodução
 
-A TV permanece pareada ao tipo de plano. A cada semana, ela pega automaticamente o plano mais recente e o seu conteúdo.
+A TV permanece pareada ao tipo de plano. A cada semana, ela pega automaticamente o plano mais recente e o seu conteúdo. Um item **Plano de hoje** no topo da barra lateral leva você de volta à tela de download do plano a qualquer momento. Veja [Reproduzindo o Plano de Hoje](./playing-todays-plan.md).
 
 ## Nesta Seção
 
 - **[Pareando Seu Dispositivo](./device-pairing.md)** - Como gerar e inserir o código de pareamento
+- **[Reproduzindo o Plano de Hoje](./playing-todays-plan.md)** - A tela Plano de hoje, Iniciar Plano, a atualização a cada hora e como desligar o Modo de Plano

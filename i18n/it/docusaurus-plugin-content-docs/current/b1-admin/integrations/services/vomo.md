@@ -26,7 +26,7 @@ L'app Zapier di VOMO espone quattro trigger istantanei e quattro azioni. Le rice
 
 | Direzione | Trigger | Azione |
 |---|---|---|
-| VOMO → B1 | Iscrizione VOMO (creata) | B1: Trova persona → Crea persona (se nuova) |
+| VOMO → B1 | Iscrizione VOMO (creata) | B1: Trova o crea persona |
 | VOMO → B1 | Check-in al chiosco VOMO | B1: Aggiungi membro al gruppo "In servizio ora", oppure registra come presenza |
 | B1 → VOMO | B1 `person.created` | VOMO: Trova organizzatore (per email); altrimenti passaggio personalizzato |
 | Entrambe | Partecipazione VOMO (iscrizioni) | B1: Aggiungi membro al gruppo del progetto specifico |
@@ -47,10 +47,10 @@ Le azioni di VOMO si limitano a **creare bozze di progetti** e a **cercare** org
 ### 2. Costruisci lo Zap di sincronizzazione delle appartenenze {#2-build-the-membership-sync-zap}
 
 1. **Trigger**: VOMO: Appartenenza (evento = `created`).
-2. **Azione**: B1.church: Trova persona, abbinata per email.
+2. **Azione**: B1.church: Trova o crea persona, abbinata per email (collega nome, cognome ed email dei volontari che sono nuovi).
 3. **Azione**: B1.church: Aggiungi membro al gruppo, aggiungendo la persona del passaggio 2 al gruppo di volontari appropriato.
 
-   Il passaggio *Trova persona* di B1 interrompe lo Zap con un errore "Nessuna persona trovata" quando nessuno corrisponde. Per i volontari che non sono ancora in B1, attiva la gestione degli errori di Zapier per il passaggio Trova persona ed esegui nel suo percorso di errore B1.church: Crea persona, poi Aggiungi membro al gruppo.
+   *Trova o crea persona* confronta l'intero indirizzo email e aggiunge il volontario a B1 quando nessuno lo ha, quindi i volontari che non sono ancora in B1 non richiedono un passaggio separato.
 4. Attiva lo Zap. I nuovi volontari VOMO ora compaiono in B1 con l'appartenenza al gruppo giusto.
 
 ### 3. (Facoltativo) Costruisci lo Zap per il check-in al chiosco {#3-optional-build-the-kiosk-check-in-zap}
@@ -58,8 +58,8 @@ Le azioni di VOMO si limitano a **creare bozze di progetti** e a **cercare** org
 1. **Trigger**: VOMO: Chiosco
 2. **Azione**: B1.church: Trova persona (per email)
 3. **Azione**: a tua scelta:
-   - *Se lo tratti come presenza*: POST di Webhooks by Zapier all'endpoint `/attendance/visits` di B1 (l'app Zapier di B1 non ha ancora un'azione *Registra presenza* dedicata). La [chiave API](/docs/developer/api/api-keys) di B1 va nell'intestazione `Authorization: Bearer cak_…`.
-   - *Se lo tratti come appartenenza a un gruppo*: B1.church: Aggiungi membro al gruppo con il gruppo "In servizio oggi", e uno Zap separato più tardi nella giornata li rimuove tramite una pulizia pianificata.
+   - *Se lo tratti come presenza*: POST di Webhooks by Zapier all'endpoint `/attendance/visits` di B1 (l'app Zapier di B1 non ha un'azione *Registra presenza*). La [chiave API](/docs/developer/api/api-keys) di B1 va nell'intestazione `Authorization: Bearer cak_…`.
+   - *Se lo tratti come appartenenza a un gruppo*: B1.church: Aggiungi membro al gruppo con il gruppo "In servizio oggi", e uno Zap separato più tardi nella giornata li rimuove con B1.church: Rimuovi membro dal gruppo.
 
 ## Ricette comuni {#common-recipes}
 
@@ -69,7 +69,7 @@ Le azioni di VOMO si limitano a **creare bozze di progetti** e a **cercare** org
 - **Azione**: Filtro di Zapier sull'ID del progetto, poi
 - **Azione**: B1.church: Aggiungi membro al gruppo, a un gruppo di B1 il cui nome rispecchia il progetto VOMO.
 
-Quando il progetto VOMO termina, svuota manualmente il gruppo di B1 (oppure abbina questa ricetta a un trigger *Partecipazione eliminata* che li rimuove).
+Quando il progetto VOMO termina, svuota manualmente il gruppo di B1 (oppure abbina questa ricetta a un trigger *Partecipazione eliminata* e a B1.church: Rimuovi membro dal gruppo).
 
 ### Invia un SMS "grazie per esserti iscritto" {#send-a-thanks-for-signing-up-text-via-sms}
 

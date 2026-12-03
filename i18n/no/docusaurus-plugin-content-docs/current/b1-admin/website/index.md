@@ -21,6 +21,12 @@ Lag og administrer alle sidene på menighetens nettside. Tabellen **Sider** list
 
 Navigasjonslenkene dine listes i panelet **Hovednavigasjon** ved siden av sidetabellen. Du kan ordne og nøste lenker med dra-og-slipp for å sette akkurat den hierarkiet og rekkefølgen du vil at besøkende skal se. Se [Administrere sider](./managing-pages.md).
 
+Starter du fra bunnen? **Start From a Template** bygger et helt startnettsted, og sidetypen **KI** lager et utkast til én enkelt side ut fra beskrivelsen din. Se [Nettstedsmaler og KI-sider](./site-templates.md).
+
+### Sideeditor {#page-editor}
+
+Sider bygges i en editor med dra-og-slipp, av seksjoner og elementer – tekst, bilder, knapper, gallerier, prekener, kalendere, gaveskjemaer og mer. Editoren viser forhåndsvisning for PC og mobil, beholder en endringshistorikk, kan holde endringer som utkast til du klikker **Publish**, og sjekker siden for tilgjengelighetsproblemer. Se [Bruke sideeditoren](./page-editor.md), [Elementreferansen](./element-reference.md) for innstillingene til hvert element, og [Tilgjengelighetssjekkeren](./accessibility-checker.md).
+
 ### Blogg {#blog}
 
 Publiser nyheter, oppdateringer og andakter som blogginnlegg på `/blog` på nettstedet ditt, med en RSS-feed. Se veiledningen [Blogg](./blog.md).
@@ -49,8 +55,13 @@ Start med [Førstegangsoppsett](./initial-setup.md) hvis du setter opp nettstede
 
 - [Førstegangsoppsett](./initial-setup.md) -- Få nettstedet ditt i gang for første gang
 - [Administrere sider](./managing-pages.md) -- Lær hvordan du lager og organiserer sidene dine
+- [Nettstedsmaler og KI-sider](./site-templates.md) -- Lag et startnettsted, eller la KI lage et utkast til en side
 - [Bruke sideeditoren](./page-editor.md) -- Bygg og stil sideinnholdet ditt med den visuelle editoren
+- [Elementreferansen](./element-reference.md) -- Alle elementer og hver av innstillingene deres
+- [Tilgjengelighetssjekkeren](./accessibility-checker.md) -- Finn og rett tilgjengelighetsproblemer før publisering
 - [Gjenbrukbare blokker](./blocks.md) -- Lag innhold én gang og gjenbruk det på mange sider
 - [Blogg](./blog.md) -- Publiser nyheter og andakter
 - [Utseende](./appearance.md) -- Tilpass nettstedets utseende og følelse
+- [Navigasjonsstiler](./navigation-styles.md) -- Farg navigasjonsfeltet i fast og gjennomsiktig modus
 - [Filer](./files.md) -- Last opp og administrer mediefiler
+- [Bygge inn B1 på ditt eget nettsted](./embedding.md) -- Vis gaveskjemaet, et skjema eller en kalender på et nettsted du selv er vert for

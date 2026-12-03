@@ -34,16 +34,16 @@ Crear un grupo en B1 Admin es muy sencillo. Usted configurará una categoría, d
 
 Una vez creado el grupo, puede completar más detalles:
 
-1. Haga clic en el **nombre del grupo** en la lista para abrirlo.
-2. Haga clic en el botón **Editar** en el lado izquierdo de la página del grupo, debajo de sus detalles. Se abre el formulario **Detalles del grupo**.
+1. Haga clic en el **nombre del grupo** en la lista para abrirlo (consulte [La página del grupo](./group-page.md) para un recorrido por lo que encontrará allí).
+2. Haga clic en el botón **Editar** en el lado izquierdo de la página del grupo, debajo de sus detalles. Se abre el formulario **Detalles del grupo**. El botón solo aparece para quienes tienen el permiso **Editar grupos**.
 3. Configure las siguientes opciones:
    - **Nombre de categoría** y **Nombre del grupo**: cambie la categoría del grupo o renómbrelo.
    - **Horario de reunión** y **Lugar de reunión**: cuándo y dónde se reúne normalmente el grupo (por ejemplo, "Miércoles a las 7 PM" en "Salón 204").
    - **Descripción**: un breve resumen de lo que trata el grupo, escrito en el editor de formato. Es visible para los miembros.
    - **Foto**: haga clic en el recuadro de la foto o en **Añadir foto** para elegir o subir una imagen para el grupo.
-   - **Slug**: el nombre clave corto que se usa en la dirección web del grupo en el sitio de su iglesia.
+   - **Slug (nombre clave usado en las URL)**: el nombre clave corto que se usa en la dirección web del grupo en el sitio de su iglesia (por ejemplo, `young-adults`). Si está en blanco, se usa en su lugar el ID del grupo.
    - **Etiquetas**: asigne una o más etiquetas descriptivas al grupo (por ejemplo, "Presencial", "En línea", "Se dan la bienvenida a nuevos miembros"). Las etiquetas son términos libres que usted define; marque todas las que correspondan, o haga clic en **Añadir nueva etiqueta** para crear una. Las etiquetas pueden usarse para filtrar grupos en el elemento Buscador de grupos del sitio web, y un elemento Lista de grupos del sitio web puede mostrar solo los grupos que tienen una etiqueta.
-   - **Campus**: el campus al que pertenece el grupo, si su iglesia tiene más de uno.
+   - **Campus**: el campus al que pertenece el grupo, si su iglesia tiene más de uno. La página principal de Grupos puede [filtrarse por campus](./index.md#overview).
    - **Inscripción**: elija quién puede unirse a este grupo:
      - **Abierto (los miembros pueden unirse de inmediato)**: cualquiera puede unirse sin aprobación
      - **Solicitar unirse (requiere aprobación del líder)**: las personas deben enviar una solicitud de ingreso que requiere aprobación (consulte [Solicitudes para unirse a grupos](./group-join-requests.md))
@@ -55,7 +55,7 @@ Una vez creado el grupo, puede completar más detalles:
 4. Para clases y salas infantiles, el formulario también tiene estas secciones:
    - **Edad y grado**: **Edad mínima** y **Edad máxima** (en años y meses) y **Grado mínimo** y **Grado máximo**, que se usan para sugerir la sala correcta en el registro de entrada. Déjelos en blanco (o en **Sin límite**) si no hay límite. Consulte [Seguridad en el registro de entrada](../attendance/checkin-safety.md#age-and-grade-room-guidance).
    - **Capacidad de registro de entrada**: **Capacidad**, **Capacidad de invitados**, **Niños por voluntario**, **Voluntarios mínimos** y **Cerrado para registro de entrada**. Consulte [Seguridad en el registro de entrada](../attendance/checkin-safety.md#room-capacity-and-closing-a-room).
-   - **Asistencia**: **Registrar asistencia** (configúrelo en **Sí** para registrar la [asistencia](../attendance/tracking-attendance.md) de este grupo), **Correos de recordatorio de asistencia** (recuerda a los líderes del grupo cuando uno de los eventos del calendario del grupo se realizó ayer pero no se registró asistencia), **Recogida por padres** e **Imprimir credencial** (opciones de registro de entrada para grupos infantiles).
+   - **Asistencia**: **Registrar asistencia** (configúrelo en **Sí** para registrar la [asistencia](../attendance/tracking-attendance.md) de este grupo; también puede hacer clic en **Habilitar asistencia** en la sección **Sesiones** de la página del grupo), **Correos de recordatorio de asistencia** (recuerda a los líderes del grupo cuando uno de los eventos del calendario del grupo se realizó ayer pero no se registró asistencia), **Recogida por padres** e **Imprimir credencial** (opciones de registro de entrada para grupos infantiles).
    - **Horarios de servicio (opcional)**: elija un horario de servicio en **Añadir horario de servicio** y haga clic en el botón de más para asociar el grupo a él; haga clic en el icono de eliminar junto a un horario de servicio para quitarlo. Consulte [Configuración de asistencia](../attendance/setup.md) para más detalles sobre los horarios de servicio.
 5. Haga clic en **Guardar** para aplicar los cambios, o en **Cancelar** para cerrar el formulario sin guardar.
 
@@ -69,6 +69,23 @@ Añadir una descripción clara y un horario de reunión ayuda a los miembros a s
 Desactivar tanto Debates como Anuncios elimina por completo la pestaña Mensajes del grupo en el portal de miembros. Si desactiva solo uno, se oculta su pestaña y los miembros pasan al feed que siga activo. Los mensajes existentes se conservan en cualquier caso; los interruptores solo controlan las nuevas publicaciones.
 :::
 
+## Compartir un enlace al grupo {#sharing-a-group-link}
+
+Invite a personas a un grupo compartiendo un enlace o un código QR que abre la página del grupo en el sitio de B1.church de su iglesia. Desde esa página, las personas inician sesión y se unen, o solicitan unirse, según la configuración de **Inscripción** del grupo.
+
+1. Abra el grupo.
+2. Haga clic en **Compartir** en el lado izquierdo de la página del grupo, junto a otras acciones del grupo como **Duplicar**.
+3. Se abre una ventana **Compartir** con un código QR y el enlace del grupo. Haga clic en el icono de copiar junto al enlace para copiarlo, o en **Descargar PNG** para guardar el código QR como una imagen que puede imprimir en un volante o mostrar en una diapositiva.
+4. Haga clic en **Cerrar** cuando termine.
+
+El botón **Compartir** solo aparece en los grupos regulares que tienen una página pública. Se oculta para los grupos [confidenciales](#configuring-group-settings), los grupos archivados y otros tipos de grupos, como los equipos de servicio.
+
+Para compartir todos sus grupos a la vez, haga clic en **Compartir** en el encabezado de la página principal de Grupos. Ese enlace y código QR abren la página pública de grupos de su iglesia, donde las personas pueden explorar los grupos y solicitar unirse a uno.
+
+:::tip
+Los miembros pueden compartir el mismo enlace y código QR desde la página del grupo en B1.church. Consulte [Detalles del grupo](../../b1-church/groups/group-details.md#sharing-a-group).
+:::
+
 ## Duplicar un grupo {#duplicating-a-group}
 
 ¿Va a iniciar una nueva sesión de una clase o ministerio recurrente? En lugar de volver a introducir toda la configuración, duplique un grupo existente:
@@ -76,7 +93,7 @@ Desactivar tanto Debates como Anuncios elimina por completo la pestaña Mensajes
 1. Abra el grupo y haga clic en **Duplicar** (debajo del botón **Editar** en el lado izquierdo de la página del grupo).
 2. Confirme la duplicación.
 
-La copia conserva la configuración del original —categoría, descripción, foto, horario y lugar de reunión, inscripción, etiquetas, campus, feeds de chat, confidencialidad, límites de edad y grado, capacidad de registro de entrada y opciones de asistencia—, pero **no** sus miembros ni sus horarios de servicio. El nuevo grupo se abre de inmediato; se llama igual que el original con " (Copia)" añadido, así que cámbiele el nombre desde la configuración del grupo.
+La copia conserva la configuración del original —categoría, descripción, foto, horario y lugar de reunión, inscripción, etiquetas, campus, feeds de chat, confidencialidad, **Mostrar lista de miembros en el sitio web**, límites de edad y grado, capacidad de registro de entrada y opciones de asistencia—, pero **no** sus miembros, sus horarios de servicio, su slug, sus eventos del calendario ni sus sesiones. El nuevo grupo se abre de inmediato; se llama igual que el original con " (Copia)" añadido, así que cámbiele el nombre desde la configuración del grupo.
 
 ## Archivar un grupo {#archiving-a-group}
 
@@ -99,6 +116,7 @@ Para eliminar un grupo de forma permanente, ábralo, haga clic en **Editar**, ha
 
 Después de crear y configurar su grupo, estará listo para:
 
+- **Conocer la página del grupo**: sus detalles, las etiquetas de estado, las acciones y las secciones Miembros, Sesiones, Calendario y Salud. Consulte [La página del grupo](./group-page.md).
 - **Añadir miembros**: busque personas y añádalas al grupo. Use el icono de estrella (**Hacer líder**) para designar a los líderes del grupo. Consulte [Miembros del grupo](./group-members.md).
 - **Configurar un calendario**: cree eventos y reuniones recurrentes para el grupo. Consulte [Calendario del grupo](./group-calendar.md).
 - **Comunicarse**: envíe correo electrónico, mensajes de texto o notificaciones push a los miembros del grupo desde la página del grupo. Consulte [Miembros del grupo](./group-members.md#emailing-group-members).

@@ -29,7 +29,7 @@ O log de auditoria registra todas as ações e alterações relevantes em todo o
    - **Ação** -- O que foi feito (por exemplo, Doação salva, Login realizado com sucesso, Anotação atualizada).
    - **Entidade** -- O tipo e o ID do registro afetado.
    - **Endereço IP** -- O endereço IP do usuário que realizou a ação.
-4. Clique na seta no início de uma linha para ver os detalhes: uma tabela com cada campo alterado, com o **Valor anterior** e o **Novo valor**, ou o **Registro excluído** no caso de uma exclusão.
+4. Clique na seta no início de uma linha para ver os detalhes: uma tabela com cada campo alterado, com o **Valor anterior** e o **Novo valor** (os campos alterados ficam destacados), ou o **Registro excluído** no caso de uma exclusão. Se o B1 não tiver um registro anterior daquele item, ele informa **Nenhum registro anterior encontrado; exibindo apenas os valores enviados.** Alterações muito grandes são armazenadas de forma resumida e marcadas com **Os detalhes foram truncados e esta entrada não pode ser desfeita.**
 
 ## Filtrando o log {#filtering-the-log}
 
@@ -45,6 +45,7 @@ Use os filtros no topo da página para refinar os resultados:
   - **Grupos** -- Ações de gestão de grupos.
   - **Formulários** -- Atividade de envio de formulários.
   - **Configurações** -- Alterações de configuração.
+  - **Segurança** -- Alterações de segurança da conta, como a ativação, desativação ou redefinição da verificação em duas etapas, alterações de senha e de e-mail, e o login como outro usuário.
 - **Data inicial** -- Mostra entradas a partir desta data.
 - **Data final** -- Mostra entradas até esta data.
 
@@ -57,9 +58,25 @@ A categoria de cada entrada é mostrada como um marcador colorido, para identifi
 - **login** -- Marcador azul. Registra tentativas de login bem-sucedidas e com falha.
 - **person** -- Marcador azul. Registra a criação, atualização e exclusão de registros de pessoas.
 - **permission** -- Marcador vermelho. Registra quando direitos de acesso são concedidos ou revogados.
+- **security** -- Marcador vermelho. Registra alterações de segurança da conta (veja abaixo).
 - **donation** -- Marcador verde. Registra alterações em registros de doações.
 - **form** -- Marcador laranja. Registra a atividade de envio de formulários.
 - **group**, **settings** e outras categorias (como **userchurch**) -- Marcador cinza.
+
+## Entradas de segurança {#security-entries}
+
+Escolha **Segurança** no filtro **Categoria** para revisar alterações na forma como as pessoas entram no sistema. Estas entradas mostram um nome legível na coluna **Ação**:
+
+- **Verificação em duas etapas ativada**
+- **Verificação em duas etapas desativada**
+- **Verificação em duas etapas redefinida**
+- **Senha alterada**
+- **E-mail alterado**
+- **Login realizado como outro usuário** -- alguém entrou no B1 como um usuário diferente.
+
+:::tip
+Verifique a categoria **Segurança** depois que um membro da equipe sair ou se você suspeitar que uma conta foi usada indevidamente. Uma alteração de senha ou de e-mail que você não reconheça merece um acompanhamento com essa pessoa.
+:::
 
 ## Histórico de anotações de pessoas e grupos {#note-history-on-people-and-groups}
 
@@ -71,6 +88,10 @@ Se você pode abrir o log de auditoria, também verá um registro das anotaçõe
 4. Na coluna **Entidade**, o ID de uma anotação de pessoa ou grupo leva de volta às anotações dessa pessoa ou grupo.
 
 Membros da equipe que não podem abrir o log de auditoria veem a lista de anotações sem esses marcadores.
+
+## Ações em massa e importações {#bulk-actions-and-imports}
+
+As alterações feitas por uma ação em massa sobre pessoas ou por uma importação do B1 Transfer são gravadas no log um registro de cada vez, marcadas com o lote a que pertencem. Para vê-las agrupadas, ou para desfazer o lote inteiro em até 30 dias, use a página [Lotes](../settings/batches.md) em **Configurações**; a caixa **Ver resultados** dela lista as mesmas entradas, e uma desfazer bem-sucedida grava aqui uma entrada correspondente de *desfeita* para cada registro restaurado.
 
 ## Exportando o log {#exporting-the-log}
 

@@ -74,8 +74,17 @@ Répétez l'opération jusqu'à ce que les éléments soient dans l'ordre souhai
 
 Pour rétablir un élément que vous avez supprimé, cliquez de nouveau sur son bouton **Supprimer**. Le menu propose désormais aussi l'option **Aucun**. Choisissez **Aucun** pour annuler la suppression et afficher de nouveau l'élément, ou sélectionnez l'autre option pour modifier l'endroit où s'applique la suppression.
 
+## Où les personnalisations prennent effet {#where-customizations-take-effect}
+
+Les personnalisations sont liées à votre église et à votre classe ; elles apparaissent donc partout où une leçon est affichée pour cette classe :
+
+- La vue de la leçon dans l'onglet **Leçons** de l'application B1 (voir [Enseigner depuis l'application B1](../presenting/b1-teacher-view.md)) masque les éléments supprimés et utilise votre ordre.
+- Les leçons planifiées dans les plans de service de B1 Admin utilisent les mêmes personnalisations.
+
+La page publique de la leçon sur lessons.church affiche toujours le contenu original du fournisseur, car elle est partagée par toutes les églises. Ouvrez la leçon depuis l'application B1 ou depuis un plan pour voir la version personnalisée.
+
 :::tip
-Commencez par personnaliser une seule leçon pour une seule classe. Une fois à l'aise avec le processus, vous pourrez appliquer des personnalisations plus largement, à toutes les classes.
+Commencez par personnaliser une seule leçon pour une classe. Une fois à l'aise avec le processus, vous pouvez appliquer les personnalisations plus largement à toutes les classes.
 :::
 
 ## Quand personnaliser

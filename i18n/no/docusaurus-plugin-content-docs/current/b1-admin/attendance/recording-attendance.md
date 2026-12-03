@@ -20,9 +20,17 @@ Når kirkesteder, gudstjenestetider og grupper er satt opp, kan du registrere op
 
 - Kirkesteder, gudstjenestetider og grupper må være konfigurert. Se [oppsett for oppmøte](setup.md) hvis du ikke har gjort dette ennå.
 - Gruppene du vil følge må ha **Følg oppmøte** aktivert. Se [oppsett for oppmøte](setup.md) for detaljer.
-- Du trenger tillatelsen **Rediger oppmøte** for å lagre oppmøte. Frivillige som bare har **Vis kun navn** for personer, kan fortsatt registrere oppmøte på denne måten -- de åpner klasser fra **Grupper** og ser medlemmene med navn. Se [kun navn for personer](../settings/roles-permissions.md#people-names-only).
+- Du trenger tillatelsen **Rediger oppmøte** for å legge til økter og lagre oppmøte i B1 Admin. **Vis oppmøte** lar deg åpne økter og se hvem som var til stede, uten å endre noe. Frivillige som bare har **Vis kun navn** for personer, kan fortsatt registrere oppmøte på denne måten -- de åpner klasser fra **Grupper** og ser medlemmene med navn. Se [kun navn for personer](../settings/roles-permissions.md#people-names-only).
 
 </div>
+
+:::info
+Gruppeledere kan se gruppens egne økter og oppmøte i B1 Admin uten noen oppmøtetillatelse. For å registrere oppmøte og skrive møtenotater selv bruker ledere gruppens side på B1.church. Se [Gruppedetaljer](../../b1-church/groups/group-details.md#meeting-notes-and-attendance).
+:::
+
+## Slå på oppmøtesporing fra gruppesiden {#turning-on-attendance-tracking-from-the-group-page}
+
+Økter er bare tilgjengelige for grupper der **Følg oppmøte** er slått på. Når den er av, står det i delen **Økter** på [gruppesiden](../groups/group-page.md#sessions) «Turn on attendance tracking to record sessions and check-ins for this group», og når du klikker **All sessions**, vises **Attendance tracking isn't enabled**. Personer med **Rediger grupper** kan klikke **Enable Attendance** på et av stedene for å slå den på med en gang, uten å åpne gruppens innstillinger; øktlisten vises så snart den er lagret. For å slå den av igjen setter du **Følg oppmøte** tilbake til **No** i gruppens innstillinger. Se [Konfigurere gruppeinnstillinger](../groups/creating-groups.md#configuring-group-settings).
 
 ## Opprette en økt
 
@@ -50,6 +58,25 @@ Det opprettes en økt for den nåværende gruppen og for hver av de andre gruppe
 Du kan opprette økter for tidligere datoer for å registrere oppmøte du ikke har ført ennå, eller opprette dem på forhånd slik at de er klare når gruppen din samles.
 :::
 
+## Bla gjennom økter {#browsing-sessions}
+
+Listen **Økter** til venstre i visningen viser gruppens økter, med de nyeste først, og et antall for hvor mange som vises:
+
+- **Årsknapper** over listen filtrerer den til ett år. Det nyeste året er valgt når listen åpnes. Når gruppen har økter i mer enn ett år, klikker du **All Years** for å se dem alle.
+- Hver rad viser øktens **dato** og ukedag, gudstjenestetidspunktet hvis det finnes ett, og til høyre antallet personer som er registrert som til stede. Økter med datoer i fremtiden viser **upcoming** i stedet for et antall, og den valgte økten er merket **Active**. Antallene vises for personer som kan se oppmøte, og for gruppens ledere.
+- Lange lister deles opp i sider med 25; bruk sidetallene nederst i listen.
+- Når du åpner visningen, velges den nyeste økten som ikke er i fremtiden for deg. Klikk på en annen rad for å åpne den øktens oppmøteliste til høyre.
+
+Knappen **New** nederst i listen (vises med **Rediger oppmøte**) legger til en økt, slik det er beskrevet ovenfor. Hvis gruppen ikke har noen økter ennå, minner listen deg på å knytte gruppen til et gudstjenestetidspunkt under **People > Attendance > Setup**. Det er valgfritt, men da kan du velge en **Gudstjenestetid** for hver økt.
+
+## Redigere eller slette en økt {#editing-or-deleting-a-session}
+
+1. I listen **Økter** klikker du på blyant-ikonet **Edit** på øktens rad. Skjemaet **Edit Session** åpnes over oppmøtelisten.
+2. Endre **Gudstjenestetid** (for grupper som er knyttet til en), **Øktdato** eller **Notater**, og klikk **Lagre**. Øktlisten og oppmøtelisten oppdateres for å stemme.
+3. For å fjerne økten i stedet klikker du **Delete** nederst i skjemaet og bekrefter. Økten forsvinner fra gruppen, og oppmøtet teller ikke lenger i rapportene, så [eksporter den](#exporting-attendance-to-a-spreadsheet) først hvis du trenger en oversikt.
+
+Redigering og sletting av økter krever **Rediger oppmøte**.
+
 ## Øktnotater {#session-notes}
 
 Hver økt kan ha notater -- en oppsummering av det som ble gjennomgått, kunngjøringer eller bønneemner.
@@ -61,19 +88,36 @@ Notatene vises øverst i øktens oppmøteliste. De er også møtenotatene som gr
 
 ## Registrere oppmøte
 
-Velg en økt for å se oppmøtelisten. Alle gruppemedlemmer vises med en avkrysningsboks, sortert etter etternavn, og alle som allerede er registrert som tilstede, er krysset av.
+Velg en økt for å se oppmøtelisten, med overskriften **Attendance for** og gruppens navn, og øktens dato og gudstjenestetid under. Antallet personer som allerede er registrert som tilstede, vises ved siden av overskriften, sammen med et antall innsjekkede **frivillige** når det finnes noen. Alle gruppemedlemmer vises med en avkrysningsboks, sortert etter etternavn, og alle som allerede er registrert som tilstede, er krysset av. En kolonne **Type** viser en brikke for **Volunteer** eller **Guest** for innsjekkinger på kiosk, og en brikke for **Guest** for alle som ikke er medlemmer av gruppen.
 
 1. Kryss av boksen ved siden av hver person som deltok. Bruk **Velg alle** eller **Velg ingen** for å endre alle samtidig.
 2. Antallet over listen (for eksempel «12 av 15 til stede») oppdateres etter hvert som du krysser av.
 3. Klikk **Lagre oppmøte**. Ingenting registreres før du lagrer, og en melding bekrefter når lagringen er ferdig. Hvis du prøver å lukke eller laste inn nettleserfanen på nytt mens en lagring fortsatt pågår, varsler nettleseren deg først, slik at endringene ikke går tapt.
 
-Hvis du fjerner avkrysningen for noen som tidligere var registrert som tilstede, og deretter lagrer, fjernes de fra økten.
+Hvis du fjerner avkrysningen for noen som tidligere var registrert som tilstede, og deretter lagrer, fjernes de fra økten. **Lagre oppmøte** forblir deaktivert til du endrer minst én avkrysningsboks, og avkrysningsboksene kan bare leses av personer uten **Rediger oppmøte**.
 
 ### Legge til gjester
 
-For å registrere noen som ikke er medlem av gruppen, søker du etter dem i personsøket ved siden av oppmøtelisten. Hvis de ikke finnes i databasen din ennå, kan du opprette dem fra søket. Uansett blir de lagt til i listen allerede avkrysset. Klikk **Lagre oppmøte** for å registrere dem.
+For å registrere noen som ikke er medlem av gruppen, søker du etter dem i boksen **Add Person** under oppmøtelisten. Hvis de ikke finnes i databasen din ennå, kan du opprette dem fra søket. Uansett blir de lagt til i listen allerede avkrysset. Klikk **Lagre oppmøte** for å registrere dem.
 
-Personer som sjekket inn på en kiosk, vises med en brikke for **Frivillig** eller **Gjest**. Personer som ikke er medlemmer av gruppen, vises med en brikke for **Gjest**.
+## Innsjekkingsdetaljer {#check-in-details}
+
+Når personer sjekker inn på en [B1 Checkin-kiosk](check-in.md) eller gjennom [selvinnsjekking](../../b1-church/checkin/self-checkin.md), viser oppmøtelisten for økten ekstra kolonner ved siden av hvert navn:
+
+| Kolonne | Det den viser |
+|--------|---------------|
+| **Checked In** | Tidspunktet personen sjekket inn. Vises alltid. |
+| **Checked In By** | Voksenpersonen som sjekket familien inn. På kiosken er dette den voksne hvis navn eller telefonnummer ble søkt opp; ved selvinnsjekking er det medlemmet som var innlogget. Tomt når ingen tydelig voksen gjorde oppslaget (for eksempel når et barns navn ble søkt opp). |
+| **Checked Out** | Tidspunktet barnet ble sjekket ut ved en bemannet kioskstasjon. |
+| **Picked Up By** | Navnet som ble valgt på kioskens utsjekkingsskjerm. En overstyring av en henting som ikke er godkjent, vises som «OVERRIDE:» etterfulgt av navnet. |
+
+**Checked In By**, **Checked Out** og **Picked Up By** vises først når minst én person i økten har en verdi. Personer som er merket til stede manuelt, viser en strek.
+
+De samme kolonnene finnes i personens fullstendige oppmøtehistorikk: åpne profilen deres, finn oppsummeringen **Attendance** og klikk **All years**. Se [Legge til personer](../people/adding-people.md) for resten av profilen.
+
+:::tip
+For å se alle i ett rom i dag, og hvem som ennå ikke er hentet, klikker du **Today** ved siden av rommet på [siden for oppmøte](index.md#seeing-who-is-in-a-room-today).
+:::
 
 ## Se hvilke grupper som fortsatt mangler oppmøte
 
@@ -93,19 +137,21 @@ Kombiner dette med **Skriv ut alle klasser** og [å legge til økter for alle kl
 
 En navneliste er en utskrivbar klasseliste som lærere kan krysse av for hånd og levere tilbake til deg for å føre inn senere. Hver liste viser kirkens logo (**logo for lys bakgrunn** fra [Nettsted > Utseende](../website/appearance.md), hvis du har lastet opp en) med kirkens navn under, klassen, en stor linje for **Dato** under klassenavnet, og gudstjenestetiden. Medlemmene vises i to kolonner (les nedover i venstre kolonne, deretter høyre) slik at flere navn får plass på en side, og alle medlemmer har bokser for **Til stede** og **Fraværende**. Det finnes tomme linjer for besøkende og et område for **Lærer / Notater**.
 
-- **Fra en økt** -- Klikk på ikonet **Skriv ut navneliste** (skriver) øverst i øktens oppmøteliste. Listen er datert med øktens dato og viser øktens gudstjenestetid.
-- **Alle klasser for en gudstjeneste** -- Hvis økten har en gudstjenestetid, klikker du **Skriv ut alle klasser** for å skrive ut én liste per klasse som er knyttet til gudstjenestetiden. Hver klasse skrives ut på sin egen side.
+- **Fra en økt** -- Klikk på ikonet **Skriv ut navneliste** (skriver) øverst i øktens oppmøteliste. Listen er datert med øktens dato og viser øktens gudstjenestetid. Ikonet vises for personer med **View Group Members** og for gruppens ledere.
+- **Alle klasser for en gudstjeneste** -- Hvis økten har en gudstjenestetid, klikker du **Skriv ut alle klasser** for å skrive ut én liste per klasse som er knyttet til gudstjenestetiden. Hver klasse skrives ut på sin egen side. Dette krever **View Group Members**.
 - **Fra medlemslisten** -- På gruppens side klikker du **Alle medlemmer**, deretter ikonet **Skriv ut navneliste** over medlemslisten og velger **Oppmøteliste** for å skrive ut en udatert liste. Den samme menyen har et oppsett for **Kontaktliste** med hvert medlems telefon, e-post og adresse -- se [Skrive ut medlemslisten](../groups/group-members.md#printing-the-member-list).
 
 Listen åpnes i en ny fane, og nettleserens utskriftsdialog vises automatisk.
 
-## Eksportere oppmøte til et regneark
+## Eksportere oppmøte til et regneark {#exporting-attendance-to-a-spreadsheet}
 
 Du kan laste ned en oversikt over økten som en CSV-fil for bruk i Excel, Numbers eller Google Sheets.
 
 1. Åpne økten du vil eksportere.
-2. Klikk knappen **Eksporter** øverst i oppmøtelisten.
-3. Åpne den nedlastede filen i regnearkprogrammet ditt.
+2. Klikk knappen **Eksporter** øverst i oppmøtelisten. Den vises når økten har minst én person registrert, for personer med **View Attendance**.
+3. Åpne den nedlastede filen (navngitt etter gruppen, for eksempel `Kids Room 1_visits.csv`) i regnearkprogrammet ditt.
+
+Filen har én rad per gruppemedlem med navnet deres og om de var til stede eller fraværende, pluss øktens dato og øktens notater. For personer som sjekket inn på en kiosk eller på telefonen sin, har den også innsjekkingsdetaljene: **checkinTime**, **checkedInBy**, **checkoutTime**, **pickedUpBy** og **checkinType** (member, guest eller volunteer).
 
 ## Se registrert oppmøte
 

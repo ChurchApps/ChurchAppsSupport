@@ -17,7 +17,7 @@ Spenden erfassen Sie in B1 Admin über das System der Stapel. Sie legen einen St
 - Richten Sie Ihre [Fonds](funds.md) ein, damit Sie Spenden den richtigen Kategorien zuordnen können
 - Legen Sie einen [Stapel](batches.md) an, der die Spenden aufnimmt, die Sie gleich eingeben
 - Stellen Sie sicher, dass die Spendenden im [Personenverzeichnis](../people/adding-people.md) stehen, damit Sie sie beim Erfassen der Gaben finden können
-- Sie benötigen **Spenden bearbeiten** oder **Spenden erfassen** zusammen mit **Spenden anzeigen**, um Gaben in einen Stapel einzutragen (siehe [Wer einen Stapel ändern kann](batches.md#who-can-change-a-batch))
+- Sie benötigen **Spenden bearbeiten** oder **Spenden erfassen** für einen Stapel, der noch offen ist, um Gaben in einen Stapel einzutragen (siehe [Wer einen Stapel ändern kann](batches.md#who-can-change-a-batch))
 
 </div>
 
@@ -35,6 +35,18 @@ Spenden erfassen Sie in B1 Admin über das System der Stapel. Sie legen einen St
 2. Nachdem Sie eine Person gewählt haben, zeigt das Formular die Felder **Datum** (beginnt mit dem Datum des Stapels), **Art** (Scheck, Bargeld, Karte oder Sachspende), **Fonds** (wird angezeigt, wenn Ihre Kirche mehr als einen Fonds hat), **Memo (wird auf der Bescheinigung gedruckt)**, **Notizen (intern)**, **Betrag** sowie **Scheck-Nr.** (bzw. **Letzte 4 Ziffern** bei Kartengaben oder **Gegenstand** zur Beschreibung einer Sachspende; Bargeldgaben haben kein Detailfeld). Klicken Sie neben dem Namen des Spendenden auf **Ändern**, um eine andere Person zu wählen.
 3. Füllen Sie die Angaben aus und klicken Sie auf **Spende hinzufügen** (oder drücken Sie die Eingabetaste). Ist der Betrag leer oder null, fordert das Formular einen Betrag größer als null, statt zu speichern.
 4. Die Spende wird der Liste hinzugefügt, und das Formular wird zurückgesetzt, damit Sie die nächste eingeben können. Datum, Art, Fonds, Memo und Notizen bleiben so, wie Sie sie eingestellt haben. Bei einem Stapel ähnlicher Schecks müssen Sie nur noch Spendenden, Betrag und Schecknummer eingeben.
+
+Die erste Gabe, die Sie erfassen, beginnt mit dem Datum des Stapels. Ändern Sie das Datum, beginnt die nächste Gabe mit dem von Ihnen verwendeten Datum, egal ob Sie sie im Schnelleingabefeld oder im vollständigen Spendeneditor erfassen, bis Sie den Stapel verlassen.
+
+### Einen Spendenden hinzufügen, der noch nicht in der Datenbank ist
+
+Findet die Suche nach Spendenden niemanden, zeigt das Feld **Keine Einträge gefunden** einen Link **Neue Person hinzufügen**.
+
+1. Klicken Sie auf **Neue Person hinzufügen**.
+2. Geben Sie **Vorname** und **Nachname** des Spendenden sowie optional die **E-Mail** ein und klicken Sie auf **Hinzufügen**. Findet B1 Personen, die dieser Spendende sein könnten, listet es sie auf, damit Sie **Vorhandene verwenden** oder **Trotzdem erstellen** wählen können.
+3. Die neue Person wird sofort als Spendender ausgewählt, sodass Sie die Gabe fertig erfassen können, ohne den Stapel zu verlassen.
+
+Derselbe Link erscheint in der Spendendensuche des vollständigen Spendeneditors. Er wird nur Personen angeboten, die Personendatensätze bearbeiten können; andere können weiterhin nach vorhandenen Spendenden suchen.
 
 :::tip Memo oder Notizen?
 Das **Memo** wird auf der Spendenbescheinigung und der Quittung neben der Gabe gedruckt. Verwenden Sie es für das, was der Spendende sehen soll, etwa den Zweck einer zweckgebundenen Gabe („Jugendreise“). **Notizen** sind nur für Ihre Mitarbeitenden bestimmt und werden nie gedruckt. Wenn jemand online gibt, wird alles, was er im Memo-Feld des Gabenformulars eingibt, als Memo der Gabe gespeichert.
@@ -85,7 +97,7 @@ Die Gabe wird für dieses Datum im Stapel gespeichert. Gibt es für dieses Datum
 
 Manchmal gibt ein Spendender in einer Transaktion an mehr als einen Fonds. So gehen Sie dabei vor:
 
-1. Klicken Sie unterhalb des Eingabefelds auf den Link zum **vollständigen Spendeneditor** (oder auf **Bearbeiten** in einer bestehenden Spendenzeile). Eine neue Gabe beginnt mit dem Datum des Stapels.
+1. Klicken Sie unterhalb des Eingabefelds auf den Link zum **vollständigen Spendeneditor** (oder auf **Bearbeiten** in einer bestehenden Spendenzeile). Eine neue Gabe beginnt mit dem Datum des Stapels oder, wenn Sie das Datum der zuletzt erfassten Gabe geändert haben, mit diesem Datum.
 2. Geben Sie im vollständigen Editor einen Betrag und einen Fonds ein und klicken Sie dann auf **Weitere hinzufügen**, um einen weiteren Fonds und Betrag hinzuzufügen. Die Summe wird aus den einzelnen Fondsbeträgen berechnet.
 3. Klicken Sie auf **Speichern**. Eine Gabe ohne Betrag in einem Fonds wird nicht gespeichert; der Editor fordert dann einen Betrag größer als null.
 
@@ -101,22 +113,37 @@ Um eine Spende zu bearbeiten, klicken Sie in ihrer Zeile im Stapel auf die Schal
 Die Zeile unter dem Stapelnamen oben auf der Seite aktualisiert sich automatisch und zeigt das Datum des Stapels, die Anzahl der Gaben und den kombinierten Geldbetrag, während Sie Einträge hinzufügen oder ändern. Nutzen Sie sie, um mit Ihrem Einzahlungsbeleg abzugleichen.
 :::
 
+### Eine Gabe in einen anderen Stapel verschieben
+
+Wurde eine Gabe im falschen Stapel erfasst, müssen Sie sie nicht löschen und neu eingeben. Klicken Sie bei der Gabe auf **Bearbeiten** und verwenden Sie das Auswahlfeld **Stapel** im Editor. Es listet jeden offenen Stapel auf, den neuesten zuerst, etwa als „1. Nov. 2025 – Sonntagskollekte“ (oder nur das Datum bei einem unbenannten Stapel), dazu den aktuellen Stapel der Gabe, auch wenn dieser geschlossen ist. Wählen Sie den richtigen Stapel und klicken Sie auf **Speichern**. Beide Stapelsummen werden aktualisiert, und da es sich um eine Bearbeitung und nicht um eine neue Gabe handelt, wird kein Workflow [**Spende · Erstellt**](../serving/workflows.md#triggers) erneut ausgelöst.
+
+Personen mit **Spenden erfassen** können eine Gabe nur zwischen zwei offenen Stapeln verschieben; **Spenden bearbeiten** kann sie überall hin verschieben.
+
+## Gabenstatus {#gift-statuses}
+
+Die meisten Gaben haben kein Abzeichen: Sie sind vollständig und zählen überall. Online-Gaben können eines dieser Abzeichen in der Stapelliste und auf dem Stapelausdruck tragen:
+
+- **Ausstehend** -- eine Bankgabe (ACH), die Stripe noch verbucht. Der Betrag erscheint orange und ist bereits in der Stapelsumme enthalten. Sie wird von selbst vollständig, sobald die Zahlung eingeht.
+- **Erstattet** -- die Gabe wurde über das Gateway erstattet (siehe unten) oder der Spendende hat eine Kartenrückbuchung gewonnen. Der Betrag ist durchgestrichen und fließt nicht in die Stapelsumme, die Fondssummen, Berichte und Bescheinigungen ein.
+
+Eine wiederkehrende Belastung, die das Gateway nicht einziehen konnte, wird gar nicht in einem Stapel angezeigt; sie landet unter [Fehlgeschlagene Gaben](failed-gifts.md).
+
 ## Eine Spende erstatten {#refunding-a-donation}
 
-Wurde ein Spendender irrtümlich belastet oder bittet er um sein Geld zurück, können Sie eine abgeschlossene Spende direkt aus ihrem Bearbeitungsbildschirm erstatten – ohne zum Dashboard Ihres Zahlungsgateways zu wechseln.
+Wurde ein Spendender irrtümlich belastet oder bittet er um sein Geld zurück, können Sie eine abgeschlossene Spende direkt aus ihrem Bearbeitungsbildschirm erstatten – ohne zum Dashboard Ihres Zahlungsgateways zu wechseln. Erstattungen über B1 Admin sind für **Stripe** verfügbar; bei anderen Anbietern erstatten Sie die Zahlung im Dashboard des Anbieters.
 
 1. Öffnen Sie die Spende und klicken Sie auf **Bearbeiten**.
 2. Klicken Sie unten im Formular neben **Löschen** auf die Schaltfläche **Erstatten**.
 3. Bestätigen Sie den Dialog: „Diese Spende vollständig über das Zahlungsgateway erstatten? Dies kann nicht rückgängig gemacht werden.“
 
-Die Spende wird vollständig über das ursprüngliche Zahlungsgateway erstattet und in Ihren Spendenlisten als **Erstattet** markiert.
+Die Spende wird vollständig über das ursprüngliche Zahlungsgateway erstattet und in Ihren Spendenlisten als **Erstattet** markiert. Lehnt Stripe die Erstattung ab (etwa weil die Belastung bereits im Stripe-Dashboard erstattet wurde), erscheint die Meldung des Gateways oben im Formular in Rot, und die Gabe bleibt unverändert.
 
 :::warning
 Es gibt nur vollständige Erstattungen – eine Teilerstattung ist in B1 Admin nicht möglich. Eine Erstattung kann nach der Bestätigung auch nicht rückgängig gemacht werden.
 :::
 
 :::info
-Die Schaltfläche **Erstatten** erscheint nur bei Spenden, die online bezahlt wurden (sie haben eine Transaktion im Gateway) und sich noch im Status **Abgeschlossen** befinden. Manuell erfasste Spenden (Bargeld, Scheck) haben keine Gateway-Transaktion, die erstattet werden könnte – bearbeiten oder löschen Sie diese stattdessen.
+Die Schaltfläche **Erstatten** erscheint nur für Personen mit **Spenden bearbeiten**, und nur bei Spenden, die online bezahlt wurden (sie haben eine Transaktion im Gateway) und sich noch im Status **Abgeschlossen** befinden. Manuell erfasste Spenden (Bargeld, Scheck) haben keine Gateway-Transaktion, die erstattet werden könnte – bearbeiten oder löschen Sie diese stattdessen.
 :::
 
 ## Eine Quittung für eine einzelne Gabe drucken {#printing-a-receipt-for-one-gift}
@@ -124,13 +151,13 @@ Die Schaltfläche **Erstatten** erscheint nur bei Spenden, die online bezahlt wu
 Wenn jemand einen Scheck abgibt, für eine Veranstaltung oder ein T-Shirt bezahlt oder eine Gastorganisation eine Spende mitbringt, können Sie eine Quittung nur für diese Gabe drucken – statt für einen ganzen Stapel oder eine Jahresbescheinigung.
 
 1. Öffnen Sie den Stapel, der die Spende enthält.
-2. Klicken Sie in der Zeile der Spende neben **Bearbeiten** auf **Quittung**. Sie können auch unten im Formular „Spende bearbeiten“ auf **Quittung** klicken.
+2. Klicken Sie in der Zeile der Spende neben **Bearbeiten** auf **Quittung**. Wer den Stapel öffnen kann, sieht **Quittung**, auch wenn er Gaben nicht bearbeiten kann. Sie können auch unten im Formular „Spende bearbeiten“ auf **Quittung** klicken.
 3. Klicken Sie auf **Drucken** oder auf **Schließen**, um zurückzukehren.
 
-Die Quittung verwendet dasselbe Layout wie die Spendenbescheinigung: Ihre Kirche und den Spendenden (oder „Anonym“), Datum und Art der Gabe, jeden Fonds und Betrag, das Memo der Gabe (falls vorhanden), Ihren Gebehinweis und den offiziellen Belegblock, sofern Sie ein **Bescheinigungsformat** festgelegt haben (siehe [Spendenbescheinigungen](giving-statements.md)). Die Belegnummer in diesem Block ist die ID der Spende.
+Die Quittung verwendet dasselbe Layout wie die Spendenbescheinigung: Ihre Kirche und den Spendenden (oder „Anonym“), Datum und Art der Gabe, jeden Fonds und Betrag, das Memo der Gabe (falls vorhanden), die **Spendernummer** des Spendenden (falls vorhanden), Ihren Gebehinweis und den offiziellen Belegblock, sofern Sie ein **Bescheinigungsformat** festgelegt haben (siehe [Spendenbescheinigungen](giving-statements.md)). Die Belegnummer in diesem Block ist die ID der Spende. Im Format **Standard** werden Ihre **Steuernummer** und Ihre **Organisationsadresse** im Kasten Organisation gedruckt, sobald Sie sie ausgefüllt haben (siehe [Bescheinigungseinstellungen](giving-statements.md#statement-settings)).
 
 :::info
-Der Hinweis „keine Waren oder Dienstleistungen“ wird nur gedruckt, wenn alle Fonds der Gabe als steuerlich absetzbar markiert sind. Ist ein Teil der Gabe an einen nicht absetzbaren Fonds gegangen, etwa für eine Veranstaltungsgebühr oder einen Kauf, lässt die Quittung diesen Hinweis weg, damit sie als Zahlung und nicht als Spende gelesen wird.
+Der Hinweis „keine Waren oder Dienstleistungen“ (oder Ihr eigener **Steuerhinweis**, falls Sie einen festgelegt haben) wird nur gedruckt, wenn alle Fonds der Gabe als steuerlich absetzbar markiert sind. Ist ein Teil der Gabe an einen nicht absetzbaren Fonds gegangen, etwa für eine Veranstaltungsgebühr oder einen Kauf, lässt die Quittung diesen Hinweis weg, damit sie als Zahlung und nicht als Spende gelesen wird.
 :::
 
 :::tip
@@ -140,4 +167,5 @@ Online-Gaben erhalten bereits automatisch eine Dankes-E-Mail; die Quittung ist v
 ## Wie es weitergeht {#next-steps}
 
 - Prüfen Sie Ihre Einträge mit den [Spendenberichten](donation-reports.md), um die Richtigkeit zu kontrollieren
+- Öffnen Sie den Datensatz eines Spendenden, um alles zu sehen, was er gegeben hat, und einen einzelnen Bescheid zu drucken – siehe [Spenden im Datensatz einer Person](person-giving.md)
 - Erstellen Sie zum Jahresende [Spendenbescheinigungen](giving-statements.md) für Ihre Spendenden

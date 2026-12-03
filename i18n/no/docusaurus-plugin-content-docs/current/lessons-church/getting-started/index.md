@@ -32,3 +32,4 @@ Hvis du allerede har en ChurchApps-konto fra B1.church, kan du logge inn på Les
 - [Opprette en konto](./creating-account.md) -- Trinn-for-trinn registreringsinstruksjoner
 - [Portaloversikt](./portal-overview.md) -- Lær deg rundt i menighetens dashbord
 - [Sette opp klasserom](../classrooms/setting-up-classrooms.md) -- Opprett ditt første klasserom etter at du har fått oversikt
+- [Bla i innhold](../browsing/index.md) -- Utforsk biblioteket før du logger inn

@@ -29,8 +29,9 @@ Soll der aktuelle Plan zu einer festen Zeit automatisch abgespielt werden? Füge
 3. Nach der Kopplung lädt FreePlay den aktuellen Plan und lädt alle zugehörigen Medien herunter
 4. Drücken Sie **Plan starten**, um die Wiedergabe zu beginnen
 
-Der Fernseher bleibt mit dem Plantyp gekoppelt. Jede Woche übernimmt er automatisch den neuesten Plan und dessen Inhalte.
+Der Fernseher bleibt mit dem Plantyp gekoppelt. Jede Woche übernimmt er automatisch den neuesten Plan und dessen Inhalte. Ein Eintrag **Heutiger Plan** oben in der Seitenleiste bringt Sie jederzeit zurück zum Bildschirm zum Herunterladen des Plans. Siehe [Heutigen Plan abspielen](./playing-todays-plan.md).
 
 ## In diesem Abschnitt
 
 - **[Ihr Gerät koppeln](./device-pairing.md)** - Wie Sie den Kopplungscode erzeugen und eingeben
+- **[Heutigen Plan abspielen](./playing-todays-plan.md)** - Der Bildschirm „Heutiger Plan“, Plan starten, stündliche Aktualisierung und das Ausschalten des Plan-Modus

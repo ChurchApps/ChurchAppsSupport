@@ -26,7 +26,7 @@ Eine Rolle ist eine Gruppe von Berechtigungen, die Sie einem oder mehreren Benut
 Jede Rolle steuert den Zugriff auf bestimmte Bereiche von B1 Admin, darunter:
 
 - **Personen** -- Ansehen und Bearbeiten von Mitgliedsprofilen. Der Bereich Notizen eines Personendatensatzes erfordert **Personen bearbeiten**, und eine eigene Berechtigung **Vertrauliche Notizen ansehen** steuert den Zugriff auf den Bereich Vertrauliche Notizen (für Seelsorge, persönliche Hintergründe und ähnlich sensible Notizen). **Nur Namen der Personen ansehen** erlaubt jemandem, Personen anhand des Namens nachzuschlagen (es sind nur Name, Foto und Mitgliedschaftsstatus sichtbar), ohne Zugriff auf das vollständige Verzeichnis. In Verbindung mit **Anwesenheit ansehen** oder **Anwesenheit bearbeiten** kann ein Ehrenamtlicher **Gruppen** öffnen und Klasselisten nach Namen einsehen; mit **Anwesenheit bearbeiten** kann er außerdem [Anwesenheit erfassen](../attendance/recording-attendance.md). Siehe [Nur Namen der Personen](../settings/roles-permissions.md#people-names-only).
-- **Spenden** -- Verwalten von Zuwendungen und Finanzberichten. **Spenden erfassen** ist eine engere Option für Zählteams: Sie erlaubt, Gaben einzutragen, aber nur in [Chargen](../donations/batches.md#who-can-change-a-batch), die noch offen sind.
+- **Spenden** -- Verwalten von Zuwendungen und Finanzberichten. **Spenden erfassen** ist eine engere Option für Zählteams: Sie erlaubt, Chargen zu öffnen und Gaben einzutragen, aber nur in [Chargen](../donations/batches.md#who-can-change-a-batch), die noch offen sind; geschlossene Chargen sind für sie ausgeblendet.
 - **Anwesenheit** -- Erfassen und Ansehen von Anwesenheitsdaten
 - **Formulare** -- Erstellen und Verwalten von [eigenen Formularen](../forms/creating-forms.md)
 - **Gruppen** -- Verwalten von [Gruppenmitgliedschaften](../groups/group-members.md) und Kalendern
@@ -69,6 +69,6 @@ Halten Sie sich an das Prinzip der minimalen Rechte -- geben Sie jeder Rolle nur
 - **Gruppenleitende** -- nur Zugriff auf [Gruppen](../groups/creating-groups.md)
 - **Check-in-Ehrenamtliche** -- die Anwesenheitsberechtigung **Checkin**, die das Konto benötigt, mit dem man sich an einem [Check-in-Terminal](../attendance/check-in.md) anmeldet
 - **Finanzteam** -- Zugriff auf [Spenden](../donations/recording-donations.md) und Berichte
-- **Zählteam** -- **Spenden erfassen** und **Spenden ansehen**, damit Ehrenamtliche die Kollekte in offene Chargen eintragen können, ohne Spendenübersichten zu sehen
+- **Zählteam** -- nur **Spenden erfassen**, damit Ehrenamtliche die Kollekte in offene Chargen eintragen können, ohne geschlossene Chargen, Spendenübersichten oder die Spendenhistorie von Gebern zu sehen
 
 Einen genaueren Blick auf die Berechtigungen für Spenden und Personen finden Sie unter [Rollen & Berechtigungen](../settings/roles-permissions.md).

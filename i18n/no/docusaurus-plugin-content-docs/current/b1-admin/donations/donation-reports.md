@@ -37,7 +37,7 @@ Giving-oversikten er visningen **Dashboard** på siden **Summary**, den første 
 Hvis gavene i perioden ble gitt i mer enn én valuta, omregnes nøkkeltallene til menighetens valuta, og en merknad **Converted at current exchange rates** vises under kortene. Se [Flervalutastøtte](./multi-currency.md#converted-totals) for detaljer.
 
 :::info
-Oversikten viser samlede givedata. Den inneholder ikke navnene på enkeltgivere. For detaljer på givernivå bruker du siden [Batcher](batches.md).
+Oversikten viser samlede givedata. Den inneholder ikke navnene på enkeltgivere. For detaljer på givernivå bruker du siden [Batcher](batches.md), eller åpner givers [personpost](person-giving.md). Bare fullførte gaver telles: refunderte gaver, mislykkede gjentakende trekk og banktransaksjoner som fortsatt venter, holdes utenfor nøkkeltallene, diagrammet og visningen Lapsed Givers.
 :::
 
 ## Lapsed Givers {#lapsed-givers}
@@ -69,6 +69,8 @@ Du kan eksportere givedata fra flere steder:
 - **Siden Summary** – last ned en CSV med givertotaler per uke, måned eller kvartal og fond
 - **Detaljsiden for batch** – last ned en CSV med enkeltgaver og giverdetaljer
 - **Detaljsiden for fond** – last ned gavehistorikken for et bestemt fond
+- **Personpost** – last ned en givers gaver for ett år, eller alle år, med **CSV** i giving-visningen (se [Giving på en persons post](person-giving.md#the-giving-view))
+- **Detaljsiden for kampanje** – last ned løftelisten for en kampanje
 
 :::tip
 Til årsrapportering kan du kombinere eksporten fra siden Summary med verktøyet [Giving Statements](giving-statements.md) for å få både samlede trender og gaveoversikter for enkeltgivere.

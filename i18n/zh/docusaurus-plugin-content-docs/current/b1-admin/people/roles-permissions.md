@@ -26,7 +26,7 @@ B1 Admin 使用基于角色的权限系统，控制团队中每位用户可以�
 每个角色都控制 B1 Admin 中特定区域的访问权限，包括：
 
 - **人员**——查看与编辑会员的个人资料。人员记录上的备注区块需要 **Edit People** 权限，另有独立的 **View Confidential Notes** 权限，用于控制对机密备注区块的访问（适用于牧养关怀、个人历史等敏感备注）。**View People Names Only** 让某人只能依姓名查找人员（仅能看到姓名、照片与会员状态），而无法访问完整的通讯录。搭配 **View Attendance** 或 **Edit Attendance**，它能让志愿者打开**小组**并依姓名查看班级名单；若有 **Edit Attendance** 权限，他们还能[登记出席](../attendance/recording-attendance.md)。请参阅[仅限人员姓名](../settings/roles-permissions.md#people-names-only)。
-- **奉献**——管理捐献与财务报表。**Enter Donations** 是专为计数团队设计的较窄选项：它允许某人输入奉献，但只限于仍然开启的[批次](../donations/batches.md#who-can-change-a-batch)。
+- **奉献**——管理捐献与财务报表。**Enter Donations** 是专为计数团队设计的较窄选项：它允许某人打开并录入奉献，但只限于仍然开启的[批次](../donations/batches.md#who-can-change-a-batch)，已关闭的批次对他们是隐藏的。
 - **出席**——登记与查看出席资料
 - **表单**——建立与管理[自定义表单](../forms/creating-forms.md)
 - **小组**——管理[小组成员资格](../groups/group-members.md)与日历
@@ -69,6 +69,6 @@ B1 Admin 使用基于角色的权限系统，控制团队中每位用户可以�
 - **小组负责人**——仅能访问[小组](../groups/creating-groups.md)
 - **报到志愿者**——**Checkin** 出席权限，供登入[报到机](../attendance/check-in.md)的账户使用
 - **财务团队**——访问[奉献](../donations/recording-donations.md)与报表
-- **计数团队**——**Enter Donations** 与 **View Donations**，让志愿者能将奉献输入开启中的批次，而无需看到奉献摘要
+- **计数团队**——仅 **Enter Donations**，让志愿者能将奉献输入开启中的批次，而无需看到已关闭的批次、奉献摘要或捐赠人历史
 
 有关奉献与人员权限的详细说明，请参阅[角色与权限](../settings/roles-permissions.md)。

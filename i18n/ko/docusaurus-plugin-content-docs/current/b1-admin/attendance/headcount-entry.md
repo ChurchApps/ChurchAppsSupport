@@ -15,7 +15,7 @@ description: "B1 Admin에서 명단 없이 예배나 그룹의 총 인원수를 
 <h4>시작하기 전에</h4>
 
 - 캠퍼스, 예배, 예배 시간이 설정되어 있어야 합니다. [출석 설정](setup.md)을 참조하세요.
-- 인원수를 입력하려면 **Attendance &gt; Edit** 권한이 필요하며, 추이 보고서를 보려면 **Attendance &gt; View** 권한이 필요합니다. [역할 및 권한](../settings/roles-permissions.md)을 참조하세요.
+- 인원수를 입력하려면 **Edit Attendance** 권한이 필요하며, 추이 보고서를 보려면 **View Attendance** 권한이 필요합니다. [역할 및 권한](../settings/roles-permissions.md)을 참조하세요.
 
 </div>
 
@@ -35,7 +35,7 @@ description: "B1 Admin에서 명단 없이 예배나 그룹의 총 인원수를 
    - **Headcount** -- 참석한 총 인원수(0 이상의 정수)
 4. **Save**를 클릭합니다.
 
-양식 옆의 **Recent Headcounts** 표에는 최근 입력한 몇 건이 날짜, 예배, 예배 시간, 그룹, 인원수와 함께 표시됩니다. 수정하거나 삭제해야 한다면 행을 클릭하여 양식에 다시 불러올 수 있습니다.
+양식 옆의 **Recent Headcounts** 표에는 입력한 항목이 **Date**(날짜), **Service**(예배), **Service Time**(예배 시간), **Group**(그룹), **Headcount**(인원수) 열과 함께 표시됩니다. 행을 클릭하면 양식에 다시 불러오며, 이때 제목이 **Edit Headcount**로 바뀝니다. 값을 바꾼 뒤 **Save**를 클릭하면 저장되고, **Delete**를 클릭한 뒤 확인하면 항목이 삭제되며, **Cancel**을 클릭하면 새 항목 입력으로 돌아갑니다. 저장할 때마다 양식은 사용했던 예배, 예배 시간, 날짜를 그대로 유지하므로 다음 인원수를 빠르게 입력할 수 있습니다.
 
 ## 인원수 추이 보고서 {#headcount-trend-report}
 

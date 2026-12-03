@@ -44,7 +44,7 @@ Die Synchronisation läuft **nur in eine Richtung** (B1 → Mailchimp) und verä
 4. Die relevanten Ereignisse sind bereits ausgewählt; entfernen Sie die Auswahl bei allen, die Sie nicht möchten (lassen Sie z. B. Personenereignisse aktiv, aber verzichten Sie auf Gruppenmarkierungen).
 5. Speichern Sie. B1 prüft Schlüssel und Zielgruppe bei Mailchimp, bevor die Angaben übernommen werden – ein Tippfehler schlägt sofort mit einer Begründung fehl.
 
-Öffnen Sie den Webhook jederzeit erneut und klicken Sie auf **Testereignis senden**, um die Verbindung erneut zu prüfen (bei Mailchimp werden Schlüssel und Zielgruppe geprüft, statt einen Beispielabonnenten zu senden). Jeder Synchronisationsversuch wird im Zustellverlauf des Webhooks mit der tatsächlichen Antwort von Mailchimp protokolliert. Fehlgeschlagene Zustellungen werden automatisch mit zunehmenden Wartezeiten etwa fünf Tage lang wiederholt.
+Öffnen Sie den Webhook jederzeit erneut und klicken Sie auf **Testereignis senden**, um die Verbindung erneut zu prüfen (bei Mailchimp werden Schlüssel und Zielgruppe geprüft, statt einen Beispielabonnenten zu senden). Jeder Synchronisationsversuch wird im Zustellverlauf des Webhooks mit der tatsächlichen Antwort von Mailchimp protokolliert. Fehlgeschlagene Zustellungen werden automatisch mit zunehmenden Wartezeiten etwa elf Tage lang wiederholt.
 
 ## Erstimport {#initial-import}
 
@@ -64,9 +64,9 @@ Wenn Sie den Erstimport über den Importer von Mailchimp abwickeln, behalten Sie
 - **Markierungsnamen entsprechen den Namen der Gruppen bzw. Listen.** Wenn Sie eine Gruppe oder Liste umbenennen, werden neue Markierungen unter dem neuen Namen vergeben. Die alte Markierung bleibt bei bestehenden Abonnenten erhalten, bis Sie sie in Mailchimp entfernen.
 - **Die Kontaktlimits von Mailchimp gelten weiterhin** – bringt eine Synchronisation eine kostenlose Zielgruppe über ihr Limit, werden im Zustellverlauf Fehler `Member limit reached` protokolliert.
 
-## Weitere Rezepte (Zapier / Make) {#other-recipes-zapier--make}
+## Weitere Rezepte (Zapier) {#other-recipes-zapier}
 
-Alles, was über die Synchronisation der Zielgruppe hinausgeht – Spender mit `donation.created` markieren, eine umgekehrte Richtung von Mailchimp nach B1 oder die Synchronisation mit einer ganz anderen E-Mail-Plattform (Constant Contact, Brevo usw.) –, ist weiterhin über [Zapier](../zapier.md) oder [Make](../make.md) möglich. Beide lösen auf denselben Webhook-Ereignissen aus:
+Alles, was über die Synchronisation der Zielgruppe hinausgeht – Spender mit `donation.created` markieren, eine umgekehrte Richtung von Mailchimp nach B1 oder die Synchronisation mit einer ganz anderen E-Mail-Plattform (Constant Contact, Brevo usw.) –, ist weiterhin über [Zapier](../zapier.md) möglich, das bei denselben Webhook-Ereignissen auslöst:
 
 - **Spender markieren:** B1 *Neue Spende* → B1 *Person suchen* → Mailchimp *Abonnent einer Markierung hinzufügen* (`Gave-2026`)
 - **Zwei Richtungen:** Mailchimp *Neuer Abonnent* → B1 *Person erstellen*

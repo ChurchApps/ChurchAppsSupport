@@ -17,7 +17,7 @@ B1 Admin permite el autoservicio de registro de entrada en los servicios mediant
 
 - Sus campus, horarios de servicio y grupos deben estar configurados en [Configuración de asistencia](setup.md).
 - Necesita [personas en su base de datos](../people/adding-people.md) con [hogares](../people/adding-people.md#managing-households) configurados para que las familias puedan registrarse juntas.
-- Necesitará una tableta y, opcionalmente, una impresora de etiquetas Brother (consulte las [recomendaciones de hardware](#recommended-hardware) más abajo).
+- Necesitará una tableta y, opcionalmente, una impresora de etiquetas Brother o Zebra (consulte las [recomendaciones de hardware](#recommended-hardware) más abajo).
 
 </div>
 
@@ -52,16 +52,16 @@ Si su iglesia tiene varios campus, deberá repetir la configuración para cada c
 - **Pantalla grande:** Samsung Galaxy Tab A8 10.5"
 - **Económica:** Amazon Fire HD 10
 
-**Impresoras**: el registro de entrada funciona con impresoras de etiquetas Brother para imprimir credenciales:
+**Impresoras** — el registro de entrada imprime credenciales en impresoras de etiquetas Brother QL y Zebra conectadas a la misma red Wi-Fi que la tableta. Modelos Brother recomendados:
 
-- **Mejor opción:** Brother QL-1110NWB (admite varias tabletas por Bluetooth y WiFi)
+- **Mejor opción:** Brother QL-1110NWB (admite varias tabletas por WiFi)
 - **Buena opción:** Brother QL-810W (admite varias tabletas por WiFi)
 - **Económica:** Brother QL-1100 (solo WiFi)
 
 **Etiquetas:** Brother DK-1201 (1-1/7" x 3-1/2")
 
 :::warning
-Solo las impresoras de etiquetas Brother son compatibles con la app B1 Checkin. Las impresoras de otras marcas no funcionarán para imprimir credenciales.
+La app B1 Checkin encuentra las impresoras solo por Wi-Fi; no se usan las conexiones Bluetooth ni USB, y las marcas distintas de Brother QL y Zebra no imprimirán credenciales. Consulte [Configuración de Impresora](../../b1-checkin/getting-started/printer-setup.md) para la detección, las impresiones de prueba y el registro de diagnóstico, y [Pantalla del quiosco](../../b1-checkin/getting-started/kiosk-display.md) para el logotipo, los colores, la pantalla de inactividad y el idioma que muestra el quiosco.
 :::
 
 :::info
@@ -119,7 +119,7 @@ La lista de **Campos de registro** controla lo que pide el formulario de registr
 | Campo | Se solicita | Incluido por defecto |
 |-------|-----------|---------------------|
 | **Título** | A cada miembro de la familia, como un menú desplegable delante del nombre (Sr., Sra., Srta., Ms., Dr., Prof., Rev., Pastor) | No |
-| **Correo electrónico** | Solo al contacto principal | Sí (opcional) |
+| **Correo electrónico** | A cada miembro de la familia. Cuando es obligatorio, solo el contacto principal debe completarlo. | Sí (opcional) |
 | **Teléfono** | A cada miembro de la familia. Cuando es obligatorio, solo el contacto principal debe completarlo. | Sí (opcional) |
 | **Rol en el hogar** | A cada miembro de la familia después del contacto principal: Cónyuge, Hijo o Otro. El contacto principal es el jefe de un nuevo hogar. Quien no tenga un rol se guarda como Otro. | Sí (opcional) |
 | **Dirección particular** | Una vez para la familia: calle, línea de dirección 2, ciudad, estado y código postal. Cuando es obligatoria, todo excepto la línea de dirección 2 debe completarse. La dirección se guarda en cada miembro de la familia. | No |
@@ -128,8 +128,9 @@ La lista de **Campos de registro** controla lo que pide el formulario de registr
 | **Estado civil** | Solo al contacto principal | No |
 | **Grado** | A cada miembro de la familia (de PreK a 12, o Graduado) | No |
 | **Comentarios** | Una vez, en un cuadro debajo de los miembros de la familia (hasta 1,000 caracteres) | No |
+| **Foto** | A cada miembro de la familia, con los botones **Añadir foto**, **Cambiar foto** y **Quitar foto**. Los invitados recortan la imagen a un formato 4:3. Cuando es obligatoria, solo el contacto principal debe añadir una. | No |
 
-Los campos que desactive nunca se guardan, incluso si alguien los envía al formulario de otra forma. Los comentarios se guardan como una nota en el registro del contacto principal (publicada como "Registro de invitado"), para que pueda leerlos en la sección **Notas** de su perfil.
+Los campos que desactive nunca se guardan, incluso si alguien los envía al formulario de otra forma. Una foto se convierte en la foto de perfil de la nueva persona, para que los voluntarios puedan reconocer a la familia en el quiosco y en la pantalla de salida. Los comentarios se guardan como una nota en el registro del contacto principal (publicada como "Registro de invitado"), para que pueda leerlos en la sección **Notas** de su perfil.
 
 ### Añadir invitados a un grupo {#adding-guests-to-a-group}
 
@@ -163,7 +164,7 @@ Añada el enlace de registro a la página "Planifique su visita" o "Soy nuevo" d
 
 ### Qué sucede después de que un invitado se registra {#what-happens-after-a-guest-signs-up}
 
-B1 primero busca personas que ya estén en **Personas**. Un miembro de la familia se relaciona con una persona existente cuando exactamente una persona tiene el mismo nombre y el mismo correo electrónico o teléfono. Un niño introducido sin correo electrónico ni teléfono se relaciona por nombre dentro del hogar que sí se relacionó. Las personas relacionadas se reutilizan tal como están: el registro nunca cambia sus datos ni su estado de membresía, y cualquier persona nueva se une al hogar relacionado.
+B1 primero busca personas que ya estén en **Personas**. Un miembro de la familia se relaciona con una persona existente cuando exactamente una persona tiene el mismo nombre y el mismo correo electrónico o teléfono. Un niño introducido sin correo electrónico ni teléfono se relaciona por nombre dentro del hogar que sí se relacionó. Las personas relacionadas se reutilizan tal como están: el registro nunca cambia sus datos, su foto ni su estado de membresía, y cualquier persona nueva se une al hogar relacionado.
 
 Cuando nadie coincide, el registro crea un nuevo hogar con el apellido del contacto principal, con un registro de persona para cada miembro de la familia. Todas las personas nuevas se añaden a **Personas** con el estado de membresía **Visitante**, y el contacto principal es el jefe del hogar.
 
@@ -171,6 +172,26 @@ Tanto las personas relacionadas como las nuevas se añaden al grupo que eligió 
 
 Para dar seguimiento automáticamente, añada un [disparador de flujo de trabajo](../serving/workflows.md#triggers) como **Persona · Creada** con la condición *Estado de membresía es Visitante*, o **Grupo · Miembro se unió** para el grupo que eligió arriba.
 
+## Anuncio de registro de entrada {#check-in-announcement}
+
+Puede mostrar a las familias un breve mensaje en el quiosco antes de que elijan a quién registrar, como un cambio de sala, un evento especial de esta semana o un recordatorio para etiquetar las bolsas de pañales.
+
+1. En B1 Admin, abra el [menú Jump](../introduction.md#getting-around-with-the-jump-menu), despliegue **Móvil** y haga clic en **B1 CheckIn**. Necesita el permiso **Editar configuración de la iglesia**.
+2. En la tarjeta **Anuncio de registro de entrada**, escriba su mensaje en el cuadro **Anuncio** (hasta 500 caracteres).
+3. Haga clic en **Guardar**.
+
+En el quiosco, cada hogar ve el mensaje en una ventana **Anuncio** justo después de elegir su nombre, antes de la pantalla del hogar. Toca **OK** para continuar. La ventana aparece una vez por familia: si regresan a la pantalla del hogar para añadir un invitado o cambiar de sala, no vuelve a mostrarse, pero la siguiente familia sí lo verá. El anuncio es texto sin formato, y no se registra nada cuando una familia toca **OK**.
+
+Para desactivar el anuncio, borre el cuadro **Anuncio** y haga clic en **Guardar**. Hay un único anuncio para toda la iglesia, y se muestra en todos los quioscos y en todos los servicios.
+
+:::tip
+Los quioscos cargan el anuncio cuando se selecciona un servicio. Después de cambiarlo, vuelva a elegir el servicio en el quiosco (o reinicie la app) para ver el nuevo texto.
+:::
+
+Consulte [Revisión de su hogar](../../b1-checkin/check-in/household-review.md#check-in-announcement) para ver lo que ven las familias.
+
 ## Qué se registra {#what-gets-recorded}
 
 Cada registro de entrada crea un registro de asistencia en B1 Admin. Puede ver estos registros en la página de [Asistencia](tracking-attendance.md) y en las sesiones de cada [grupo](../groups/group-members.md), igual que la asistencia introducida manualmente. No hay diferencia en la forma en que se muestran los datos: ambos métodos alimentan los mismos informes.
+
+Los registros de entrada en el quiosco también guardan detalles que la asistencia manual no tiene: la hora de registro, el tipo de registro (Miembro, Invitado o Voluntario), **quién registró a la familia** y, después de la recogida, la hora de salida y quién recogió al niño. Estos datos se muestran en la lista de asistencia de la sesión y en el historial de asistencia de cada persona. Consulte [Detalles del registro](recording-attendance.md#check-in-details).

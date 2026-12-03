@@ -29,8 +29,9 @@ Gusto mo bang awtomatikong ma-play ang kasalukuyang plan sa itinakdang oras? Sa 
 3. Kapag naka-pair na, ilo-load ng FreePlay ang kasalukuyang plan at idodownload ang lahat ng kaugnay na media
 4. Pindutin ang **Simulan ang Plan** para simulan ang playback
 
-Nananatiling naka-pair ang TV sa uri ng plan. Kada linggo, awtomatiko nitong kukunin ang pinakabagong plan at ang content nito.
+Nananatiling naka-pair ang TV sa uri ng plan. Kada linggo, awtomatiko nitong kukunin ang pinakabagong plan at ang content nito. Ang item na **Today's Plan** sa itaas ng sidebar ay magdadala sa iyo pabalik sa screen ng plan download anumang oras. Tingnan ang [Playing Today's Plan](./playing-todays-plan.md).
 
 ## Sa Seksyong Ito
 
 - **[Pairing Your Device](./device-pairing.md)** -- Paano bumuo at maglagay ng pairing code
+- **[Playing Today's Plan](./playing-todays-plan.md)** -- Ang screen ng Today's Plan, Start Plan, hourly refresh, at pag-off ng Plan Mode
