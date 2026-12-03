@@ -24,35 +24,37 @@ La página de Apariencia le permite personalizar el aspecto general de su sitio 
 
 1. En B1 Admin, abra el [menú Salto](../introduction.md#getting-around-with-the-jump-menu) (la barra de búsqueda en la parte superior izquierda) y expanda **Sitio web**.
 2. Haga clic en **Apariencia**.
-3. Se carga la página **Estilos del sitio**. La tarjeta **Tema, fuentes y pie de página** muestra la lista **Configuración de estilos** a la izquierda y una vista previa de un sitio de ejemplo a la derecha. Debajo están las tarjetas **Anuncio y widgets** y **Redirecciones y analítica**.
+3. Se carga la página **Estilos del sitio**. La tarjeta **Tema, fuentes y pie de página** muestra la lista **Configuración de estilos** a la izquierda y una vista previa de un sitio de ejemplo a la derecha. Como indica la página, es un sitio de ejemplo con sus colores, fuentes y logotipos, no su contenido real; también aplica su CSS personalizado para que pueda comprobar su efecto. Debajo están las tarjetas **Anuncio y widgets** y **Redirecciones y analítica**.
+
+Si su iglesia tiene más de un sitio web, use el selector de sitios del encabezado para elegir el sitio cuyos estilos está editando. Consulte [Apariencia y varios sitios web](#appearance-and-multiple-websites).
 
 ## Paleta de colores {#color-palette}
 
 1. Haga clic en **Paleta de colores** en el panel Configuración de estilos.
-2. Verá **Colores base** (tonos claros, de acento y oscuros) y **Colores semánticos** (Primario, Secundario, Éxito, Advertencia y Error).
+2. En **Valores de color** verá los cinco **Colores base** -- **Claro** (el tono más claro, para fondos de sección), **Acento claro** (acento suave para fondos discretos), **Acento** (acento principal para botones y destacados), **Acento oscuro** (acento profundo para encabezados y enlaces) y **Oscuro** (el tono más oscuro, para el texto del cuerpo) -- y los **Colores semánticos**: **Primario** (botones y enlaces principales), **Secundario**, **Éxito**, **Advertencia** y **Error**. Los colores base son las muestras que se ofrecen en todas partes en el editor de páginas; los colores semánticos determinan las opciones de **Color** del elemento **Botón enlace** y los mensajes de estado.
 3. Haga clic en cualquier muestra de color para abrir el selector de color. Arrastre el selector o escriba un valor hexadecimal para elegir su color.
-4. La **Vista previa de combinaciones de color** muestra cómo funcionan juntos los colores seleccionados.
-5. Use las **Paletas sugeridas** para empezar con un esquema de color ya diseñado. Al hacer clic en una paleta, solo se cargan sus colores en el editor.
+4. La **Vista previa de combinaciones de color** muestra cada par de sus colores base como fondo y texto, para que vea cuáles se leen bien juntos.
+5. Use las **Paletas sugeridas** (dieciséis esquemas prediseñados, de **Paleta 1** a **Paleta 16**) para empezar con un esquema de color ya diseñado. Al hacer clic en una paleta, solo se cargan sus cinco colores base en el editor; sus colores semánticos se conservan.
 6. Haga clic en **Guardar paleta** para aplicar sus colores al sitio, o en **Cancelar** para descartarlos.
 
 ## Tipografía {#typography}
 
 1. Haga clic en **Fuentes** en el panel Configuración de estilos.
-2. Haga clic en el botón **Fuente de encabezados** o **Fuente del cuerpo** para abrir el explorador **Seleccionar una fuente**, que enumera las Google Fonts por popularidad, diez por página. Escriba en **Buscar** para encontrar una fuente por nombre, o use el **Filtro por categoría** (Serif, Sans Serif, Display, Manuscrita o Monoespaciada). Haga clic en una fuente para elegirla. También puede hacer clic en una de las **Combinaciones de fuentes populares** para establecer ambas fuentes a la vez.
+2. Haga clic en el botón **Fuente de encabezados** o **Fuente del cuerpo** para abrir el explorador **Seleccionar una fuente**, que enumera las Google Fonts por popularidad, diez por página, cada una con una línea de **Muestra** en esa fuente. Escriba en **Buscar** para encontrar una fuente por nombre, o use el **Filtro por categoría** (**Serif**, **Sans Serif**, **Display**, **Handwriting** o **Monospace**). Haga clic en una fuente para elegirla. También puede hacer clic en una de las **Combinaciones de fuentes populares** -- parejas de Open Sans, Montserrat, Oswald, Roboto, Poppins, Playfair Display, Lato, Raleway e Inter -- para establecer ambas fuentes a la vez. La **Vista previa de tipografía** muestra los encabezados y el texto del cuerpo con sus elecciones actuales.
 3. Haga clic en **Guardar fuentes** para aplicar sus elecciones de fuente.
-4. Para ajustar la jerarquía de tamaños de Encabezado 1 a Encabezado 4, haga clic en **Escala tipográfica** en el panel Configuración de estilos. Use los campos **Multiplicador de escala**, **Tamaño base** y **Altura de línea** para afinar, y luego haga clic en **Guardar tipografía**.
+4. Para ajustar la jerarquía de tamaños de Encabezado 1 a Encabezado 4, haga clic en **Escala tipográfica** en el panel Configuración de estilos. Establezca el **Tamaño base (px)** del texto del cuerpo (de 12 a 24, predeterminado 16), el multiplicador de **Escala de tipos** que se aplica a cada nivel de encabezado (de 1.1 a 2, predeterminado 1.25) y la **Altura de línea** del texto del cuerpo (de 1 a 2.5, predeterminado 1.6). La **Vista previa** muestra el tamaño en píxeles resultante de cada encabezado y del texto pequeño. Haga clic en **Guardar tipografía**.
 
 ## Espaciado {#spacing}
 
 1. Haga clic en **Escala de espaciado** en el panel Configuración de estilos.
-2. Ajuste los valores de espaciado desde Extra pequeño hasta Extra grande. Los ejemplos prácticos muestran cómo afecta cada valor al diseño.
-3. Haga clic en **Guardar espaciado** para aplicar los valores en todo su sitio.
+2. Ajuste los seis **Valores de espaciado** en píxeles: **Extra pequeño** (predeterminado 4), **Pequeño** (8), **Mediano** (16), **Grande** (24), **Extra grande** (32) y **2X grande** (48). Los **Ejemplos prácticos** de abajo -- una fila de iconos, una tarjeta, una sección hero y un banner de ancho completo -- se redibujan mientras escribe, para que vea cómo afecta cada valor al diseño.
+3. Haga clic en **Guardar espaciado** para aplicar los valores en todo su sitio. Estos son también los pasos a los que se ajustan los controles de espaciado del editor de páginas.
 
 ## Logotipo y marca {#logo-and-branding}
 
 1. Haga clic en **Logotipo** en el panel Configuración de estilos.
-2. Suba su **Logotipo para fondo claro** y su **Logotipo para fondo oscuro**. Para mejores resultados, use imágenes con fondo transparente y una relación de aspecto de 4:1.
-3. Suba una **Imagen para redes sociales** para las vistas previas de enlaces y un **Favicon** para el icono de la pestaña del navegador.
+2. En **Logotipos principales**, haga clic en **Subir logotipo para fondo claro** y **Subir logotipo para fondo oscuro** (o en **Editar ...** para reemplazar uno). Cada uno abre una herramienta de recorte fijada a una forma de 4:1 y guardada a 1280 x 320 píxeles, así que use un logotipo horizontal con fondo transparente.
+3. En **Recursos de SEO y del navegador**, suba una **Imagen para redes sociales** para las vistas previas de enlaces (recortada a 1200 x 630) y un **Favicon** para el icono de la pestaña del navegador (cuadrado, guardado a 400 x 400; se crea automáticamente una copia pequeña de 16 x 16). La imagen para redes sociales es la que aparece cuando alguien comparte un enlace a su sitio en Facebook, en un mensaje de texto o en otra aplicación. Se recorta a una forma horizontal de 1200 x 630 píxeles, y se guarda exactamente como se recortó, llenando toda la vista previa sin borde.
 4. Opcionalmente, escriba un **Nombre corto de la PWA** (de hasta 12 caracteres): es el nombre que aparece debajo del icono de la aplicación de su iglesia cuando alguien la agrega a la pantalla de inicio de su teléfono.
 5. Haga clic en **Guardar cambios**. Las imágenes subidas no se guardan hasta que usted guarda, así que si intenta cerrar o recargar la pestaña del navegador antes, el navegador le advertirá que tiene cambios sin guardar.
 
@@ -74,7 +76,7 @@ Para instrucciones detalladas, consulte [Estilos de navegación](./navigation-st
 
 ## Pie de página del sitio {#site-footer}
 
-Haga clic en **Pie de página del sitio** en el panel Configuración de estilos para abrir su pie de página en el editor de bloques. Constrúyalo como cualquier sección de página (por ejemplo, su dirección, los horarios de servicio y los enlaces a redes sociales) y haga clic en **Salir** cuando termine. El pie de página aparece en la parte inferior de cada página que use el diseño **Encabezado y pie de página**. Cada uno de sus sitios web tiene su propio pie de página.
+Haga clic en **Pie de página del sitio** en el panel Configuración de estilos para abrir su pie de página en el editor de bloques (la primera vez, B1 crea para usted un bloque vacío llamado **Site Footer**). Constrúyalo como cualquier sección de página (por ejemplo, su dirección, los horarios de servicio y los enlaces a redes sociales) y haga clic en **Salir** cuando termine. El pie de página aparece en la parte inferior de cada página que use el diseño **Encabezado y pie de página**; hasta que le agregue contenido, los visitantes ven un pie de página predeterminado con su logotipo para fondo oscuro, el nombre de la iglesia y la dirección. Cada uno de sus sitios web tiene su propio pie de página. También puede llegar al pie de página desde cualquier página del editor mediante **Más** (⋮) > **Editar pie de página del sitio**. Consulte [Su pie de página del sitio es un bloque](./blocks.md#your-site-footer-is-a-block).
 
 ## Anuncio y widgets {#announcement--widgets}
 
@@ -95,7 +97,7 @@ Desmarque **Habilitado** y haga clic en **Guardar** para desactivar un widget. E
 La tarjeta **Redirecciones y analítica** (debajo de la Configuración de estilos) contiene dos opciones no relacionadas, pero que se necesitan con frecuencia:
 
 - **Analítica** -- Agregue su **ID de medición de GA4** (formato `G-XXXXXXXXXX`) y haga clic en **Guardar** para dar seguimiento al tráfico de visitantes de su sitio web. El mismo ID también registra las vistas de página en la aplicación B1 de su iglesia (el portal de miembros en `/mobile`, incluida la aplicación instalada), etiquetadas con un `display_mode` de `installed` o `browser`, para que pueda distinguir en Google Analytics las visitas desde la aplicación instalada de las visitas desde el navegador.
-- **Redirecciones** -- Asigne una ruta de URL antigua a una nueva, para que los enlaces a una página que movió o renombró sigan funcionando en lugar de dar error 404. Escriba la **Ruta de origen** antigua y la **Ruta de destino** nueva, y luego haga clic en **Agregar**. La redirección se guarda de inmediato y aparece en la lista encima de los campos; haga clic en su icono de eliminar para quitarla. Las rutas se guardan en minúsculas, con una barra inicial y sin barra final. Una redirección también tiene prioridad sobre las páginas integradas de B1 (`/sermons`, `/stream`, `/donate`, `/bible` y `/votd`), así que puede enviar esa dirección a otro lugar (por ejemplo, a su propia página de sermones o a un canal de YouTube). No reemplaza una página que usted haya creado en la misma dirección. Elimine primero esa página si quiere que la redirección se aplique.
+- **Redirecciones** -- Asigne una ruta de URL antigua a una nueva, para que los enlaces a una página que movió o renombró sigan funcionando en lugar de dar error 404. Escriba la **Ruta de origen** antigua y la **Ruta de destino** nueva, y luego haga clic en **Agregar**. La redirección se guarda de inmediato y aparece en la lista encima de los campos; haga clic en su icono de eliminar para quitarla. Las rutas se guardan en minúsculas, con una barra inicial y sin barra final. Ambas rutas son obligatorias, no pueden ser iguales, y una iglesia puede tener hasta 200 redirecciones. Una redirección también tiene prioridad sobre las páginas integradas de B1 (`/sermons`, `/stream`, `/donate`, `/bible` y `/votd`), así que puede enviar esa dirección a otro lugar (por ejemplo, a su propia página de sermones o a un canal de YouTube). No reemplaza una página que usted haya creado en la misma dirección. Elimine primero esa página si quiere que la redirección se aplique.
 
 ## CSS y JavaScript personalizados {#custom-css-and-javascript}
 
@@ -114,7 +116,13 @@ Su sitio aplica una Política de seguridad de contenido que bloquea los scripts 
 
 ## Temas de estilo {#style-themes}
 
-Si quiere un punto de partida rápido, las **Paletas sugeridas** de la sección Paleta de colores ofrecen temas prediseñados con colores coordinados. Haga clic en uno para cargarlo, ajuste cualquier color que desee y luego haga clic en **Guardar paleta**.
+Si quiere un punto de partida rápido, las **Paletas sugeridas** de la sección Paleta de colores ofrecen temas prediseñados con colores coordinados. Haga clic en uno para cargarlo, ajuste cualquier color que desee y luego haga clic en **Guardar paleta**. Una [plantilla de sitio](./site-templates.md) también establece un par de paleta y fuentes, pero solo en un sitio que nunca haya guardado una paleta.
+
+## Apariencia y varios sitios web {#appearance-and-multiple-websites}
+
+Si su iglesia administra [más de un sitio web](./managing-pages.md#multiple-websites), las configuraciones de **Paleta de colores**, **Fuentes**, **Escala tipográfica**, **Escala de espaciado**, **Navegación**, **CSS y JavaScript** y **Pie de página del sitio** pertenecen al sitio seleccionado en el selector de sitios. Un sitio nuevo empieza mostrando los estilos del sitio web principal; la primera vez que guarde cualquiera de estas configuraciones para él, obtiene su propia copia y, desde entonces, los dos sitios pueden divergir.
+
+Las configuraciones de **Logotipo**, **Anuncio y widgets** y **Redirecciones y analítica** las comparten todos los sitios web de su iglesia.
 
 ## Próximos pasos {#next-steps}
 

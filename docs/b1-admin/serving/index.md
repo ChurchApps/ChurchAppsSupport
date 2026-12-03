@@ -37,7 +37,7 @@ The Serving section includes these key areas:
 - **[Plans Overview](./plans-overview.md)** -- See every position across many weeks in one grid, fill gaps from the grid, auto-schedule, and email or text everyone scheduled.
 - **[Plan Validation & Notifications](./plan-validation.md)** -- Catch unfilled positions, double-bookings, block-out conflicts, and preference mismatches, then publish and notify your volunteers.
 - **[Service Order](./service-order.md)** -- Lay out the flow of the service with sections, songs, custom items, and lesson content, time it, and link items to the volunteers covering them.
-- **[Songs](./songs.md)** -- Manage your worship song library with lyrics, arrangements, keys, rehearsal audio, chord chart PDFs, PraiseCharts imports, and external links. Export your library or a song usage report with CCLI numbers for your CCLI reporting.
+- **[Songs](./songs.md)** -- Manage your worship song library, sorted into categories you can filter by, with lyrics, arrangements, keys, rehearsal audio, chord chart PDFs, PraiseCharts imports, and external links. Export your library or a song usage report with CCLI numbers for your CCLI reporting.
 
 **Lessons and screens**
 

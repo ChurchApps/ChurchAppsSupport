@@ -49,6 +49,18 @@ Provider connections in FreePlay Admin belong to the whole church, not to one pe
 
 **FreeShow** is listed as **On your church network · each TV finds it itself**. There's nothing to connect for it in FreePlay Admin.
 
+### Custom Providers {#custom-providers}
+
+If your church publishes its own media library as a provider file (a `.json` file at an `https://` address), add it in the **Custom** section at the bottom of the **Providers** page. You need the **Edit Church Settings** permission to add, reload, or remove one.
+
+1. Click **Add custom provider**.
+2. Paste the file's address in **Provider JSON URL** and click **Add provider**. FreePlay Admin loads and checks the file first and tells you if it can't. The **How to make one** link opens the [custom provider guide](https://github.com/ChurchApps/Packages/blob/main/content-providers/CUSTOM_PROVIDERS.md).
+3. The provider shows up in the provider lists with a **Custom** tag. Connect it like any other provider. One that needs no sign-in is ready to browse right away.
+
+Each custom provider in the **Custom** section shows its name and address. **Reload** picks up changes after you edit the file, and **Remove** takes it off after you confirm. Screens scheduled to one of its folders stop loading them. **Couldn't reach this URL · the last saved copy is in use** means the file couldn't be loaded the last time FreePlay Admin tried.
+
+The list is shared with B1 Admin: a custom provider added here also appears in B1 Admin's Content Providers settings, and one added there appears here. See [Adding a Custom Provider](../../b1-admin/serving/scheduling-lessons.md#adding-a-custom-provider).
+
 ## The Playlists Page
 
 The **Playlists** page lists each playlist in a table with its **Name**, number of **Items**, total **Duration**, **Used by** (**Default loop · Lobby** for a group, **2 schedules**, or **Not scheduled**), and when it was last **Updated**. Use **Search playlists** to filter the list. Each row has these actions:

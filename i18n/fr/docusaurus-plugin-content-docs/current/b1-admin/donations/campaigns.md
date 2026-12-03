@@ -32,8 +32,8 @@ Dans B1 Admin, ouvrez le [menu Jump](../introduction.md#getting-around-with-the-
    - **Montant objectif** *(facultatif)* — le montant visé pour la campagne. Sans objectif, la campagne n'affiche aucune barre de progression.
    - **Date de début** *(obligatoire, commence aujourd'hui)* et **Date de fin** *(facultatif)* — la période de collecte. Sans date de fin, la campagne s'affiche comme **En cours**.
    - **Description** — une courte description de la campagne.
-   - **Afficher la progression sur la page de dons** — montre la progression de la campagne aux donateurs sur votre page de dons.
-   - **Permettre aux donateurs de faire un engagement** — permet aux donateurs de prendre leurs propres engagements envers la campagne.
+   - **Afficher la progression sur la page de dons** — affiche la campagne sur votre page de dons B1.church, avec le montant déjà donné (et l'objectif, s'il y en a un) et le montant engagé.
+   - **Permettre aux donateurs de faire un engagement** — ajoute un bouton **Faire un engagement** à cette campagne sur la page de dons, pour les membres connectés. Un membre saisit un **Montant de l'engagement** et peut revenir plus tard pour **Mettre à jour l'engagement** ; son engagement apparaît alors ici comme celui que vous avez saisi, et la page de dons lui affiche « Vous vous êtes engagé … · … donné » avec son statut.
 3. Cliquez sur **Enregistrer**. Si le nom, le fonds ou la date de début manque, le formulaire indique lequel remplir.
 
 ## Suivre la progression {#tracking-progress}
@@ -42,10 +42,18 @@ Chaque ligne de campagne affiche :
 
 - **Objectif** — le montant visé
 - **Engagé** — le montant total que les membres se sont engagés à donner
-- **Donné** — le montant total réellement donné au fonds de cette campagne pendant la période de collecte
-- **Progression** — une barre et un pourcentage indiquant où vous en êtes par rapport à l'objectif
+- **Donné** — le montant total réellement donné au fonds de cette campagne pendant la période de collecte : les dons complétés (ni remboursés, ni échoués, ni en attente) datés de la **Date de début** jusqu'à la **Date de fin** incluse, ou à partir de la date de début pour une campagne en cours. Les dons faits au fonds avant le début de la campagne ne sont pas comptés, ce qui permet de lancer une nouvelle campagne sur un fonds existant
+- **Progression** — une barre et un pourcentage (plafonné à 100 %) indiquant où vous en êtes par rapport à l'objectif
 
-Cliquez sur le nom d'une campagne pour ouvrir la vue détaillée. Elle affiche le pourcentage de l'objectif atteint et liste les engagements individuels, avec les montants engagés et donnés de chaque donateur ainsi qu'un statut (**Non commencé**, **En cours**, **Honoré**, **Au-delà de l'engagement** ou **Sans engagement** pour les donateurs qui ont donné sans s'engager). Les donateurs sont classés par nom de famille, puis par prénom ; cliquez sur un en-tête de colonne pour trier plutôt par cette colonne. Cliquez sur **Exporter** en haut de la vue détaillée pour télécharger la liste des engagements au format CSV.
+Cliquez sur le nom d'une campagne pour ouvrir la vue détaillée. Elle affiche le pourcentage de l'objectif atteint et liste les engagements individuels, avec les montants engagés et donnés de chaque donateur ainsi qu'un statut :
+
+- **Non commencé** — engagé, rien encore donné
+- **En cours** — un montant a été donné, inférieur à l'engagement
+- **Honoré** — montant donné exactement égal à l'engagement
+- **Au-delà de l'engagement** — montant donné supérieur à l'engagement
+- **Sans engagement** — a donné au fonds pendant la campagne sans s'engager (un don anonyme apparaît comme **Anonyme**)
+
+Si une personne a plusieurs engagements pour la même campagne, elle n'apparaît qu'une fois, avec ses engagements additionnés. Les donateurs sont classés par nom de famille, puis par prénom ; cliquez sur un en-tête de colonne pour trier plutôt par cette colonne. Cliquez sur **Exporter** en haut de la vue détaillée pour télécharger la liste des engagements au format CSV, avec les colonnes donateur, engagé, donné et statut.
 
 ## Ajouter des engagements {#adding-pledges}
 
@@ -63,6 +71,10 @@ Les engagements apparaissent dans le détail de la campagne et contribuent au to
 Les engagements sont distincts des dons réels. Un engagement consigne une promesse ; un don consigne le don effectif. Les deux sont affichés sur la campagne afin que vous puissiez voir dans quelle mesure les engagements sont honorés.
 :::
 
+## Engagements sur les relevés de dons {#pledges-on-giving-statements}
+
+L'activité de campagne d'un donateur figure sur son [relevé de dons](giving-statements.md#whats-on-a-statement). Lorsqu'un donateur a un engagement, ou a donné au fonds d'une campagne pendant la campagne, le relevé comporte un tableau **Progression des engagements** listant chaque **Campagne** avec le montant **Engagé**, le montant **Donné** et le **Statut** de la liste ci-dessus. Ce tableau apparaît sur **Tout imprimer**, sur le relevé individuel depuis la fiche d'une personne, et sur les relevés que les membres impriment eux-mêmes. Les donateurs sans activité de campagne ne voient aucun tableau de ce type.
+
 ## Modifier ou supprimer une campagne {#editing-or-deleting-a-campaign}
 
 Cliquez sur **Modifier** sur n'importe quelle ligne de campagne (ou sur **Modifier la campagne** en haut de la vue détaillée de la campagne) pour mettre à jour l'un de ses détails. Dans le formulaire de modification, cliquez sur **Supprimer** pour retirer définitivement la campagne et ses engagements ; vous revenez alors à la liste des campagnes. La suppression d'une campagne ne supprime aucun don enregistré dans son fonds.
@@ -72,3 +84,4 @@ Cliquez sur **Modifier** sur n'importe quelle ligne de campagne (ou sur **Modifi
 - [Enregistrer des dons](./recording-donations.md) — enregistrer les dons réels qui honorent les engagements
 - [Fonds](./funds.md) — configurer le fonds à associer à une campagne
 - [Rapports sur les dons](./donation-reports.md) — rapports sur les dons par fonds
+- [Relevés de dons](./giving-statements.md) — où la progression des engagements est imprimée pour chaque donateur

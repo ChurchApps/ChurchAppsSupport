@@ -58,6 +58,8 @@ Segui la guida [Gestione dei sermoni](../sermons/managing-sermons.md) per:
 2. Scegli una **Playlist** e il **Fornitore video** (YouTube, Vimeo, Facebook oppure URL di incorporamento personalizzato), poi incolla il link o l'ID del video
 3. Per YouTube e Vimeo, clicca su **Recupera** per compilare automaticamente titolo, descrizione, miniatura, durata e data di pubblicazione dal video, poi clicca su **Salva**
 
+Se un'importazione porta video che non vuoi, selezionali nell'elenco dei sermoni e clicca su **Elimina selezionati** per rimuoverli insieme. Vedi [Eliminare più sermoni alla volta](../sermons/managing-sermons.md#deleting-several-sermons-at-once).
+
 ## Passaggio 4: Configura la diretta streaming {#step-4-set-up-live-streaming}
 
 Collega il tuo canale YouTube in modo che il sito B1 riprenda automaticamente la tua diretta.
@@ -81,6 +83,10 @@ Segui la guida [Editor di pagina](../website/page-editor.md) per:
 1. Aggiungere un elemento **Sermoni** a una pagina del tuo sito B1, così i visitatori possono sfogliare la libreria
 2. Aggiungere un elemento **Stream** per l'esperienza di visione in diretta
 
+:::tip
+Aggiungi un link "Ultimo sermone" alla navigazione del tuo sito che punti a `/sermons/latest`. Apre sempre il sermone più recente, così non devi mai aggiornarlo. Vedi [Collegarsi all'ultimo sermone](../sermons/managing-sermons.md#linking-to-the-latest-sermon).
+:::
+
 ## Passaggio 6: Accesso da mobile {#step-6-mobile-access}
 
 I membri possono accedere a sermoni e culti in diretta da qualsiasi dispositivo.
@@ -102,5 +108,7 @@ La tua libreria di sermoni è online e la diretta streaming è configurata. I me
 - [Importazione massiva](../sermons/bulk-import.md) — importa da YouTube o Vimeo
 - [Gestione dei sermoni](../sermons/managing-sermons.md) — aggiungi e modifica i singoli sermoni
 - [Diretta streaming](../sermons/live-streaming.md) — configura i culti in diretta
+- [Impostazioni dello stream](../sermons/stream-settings.md) — chat, schede dei contenuti e la pagina dello stream
+- [Feed del podcast](../sermons/podcast-feed.md) — il feed RSS automatico per le app dei podcast
 - [Sermoni (membri)](../../b1-church/content/sermons.md) — esperienza di visione dei sermoni per i membri
 - [Diretta streaming (membri)](../../b1-church/content/live-streaming.md) — esperienza della diretta per i membri

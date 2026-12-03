@@ -15,13 +15,15 @@ Cada grupo no B1 pode ter o seu próprio calendário de eventos. Os líderes do 
 <h4>Antes de Começar</h4>
 
 - Você precisa de um grupo criado no B1 Admin com pelo menos um membro. Veja [Criando Grupos](creating-groups.md) e [Membros do Grupo](group-members.md).
-- Para adicionar ou editar eventos do calendário, você precisa ser designado como líder do grupo. Veja [Designando Líderes de Grupo](group-members.md#designating-group-leaders) para as instruções.
+- Para adicionar ou editar eventos do calendário no B1.church, você precisa ser designado como líder do grupo. Veja [Designando Líderes de Grupo](group-members.md#designating-group-leaders) para as instruções.
 
 </div>
 
 ## Acessando o Calendário do Grupo {#accessing-the-group-calendar}
 
-O calendário do grupo está disponível pelo aplicativo voltado ao membro, o B1.church:
+Membros e líderes veem o calendário do grupo no aplicativo de membros do B1.church. A equipe também pode agendar e gerenciar eventos pela página do grupo no B1 Admin (veja [Criando Eventos em Lote no B1 Admin](#bulk-creating-events-in-b1-admin)).
+
+Para abrir o calendário no B1.church:
 
 1. No B1 Admin, clique no **menu suspenso** no canto superior direito da tela.
 2. Selecione **Trocar de aplicativo**.
@@ -31,7 +33,7 @@ O calendário do grupo está disponível pelo aplicativo voltado ao membro, o B1
 6. Em **Próximo evento**, clique em **Todos os eventos** para abrir a visão de **Eventos** do grupo. Use a alternância **Calendário** ali para ver a visão mensal.
 
 :::info
-O calendário do grupo é gerenciado pelo B1.church (o aplicativo do membro), e não pelo B1 Admin. Os líderes do grupo acessam-no trocando de aplicativo pelo painel administrativo.
+Os líderes do grupo adicionam e editam eventos individuais no B1.church. Os eventos do mesmo grupo também podem ser criados e gerenciados no B1 Admin.
 :::
 
 ## Adicionando um Evento {#adding-an-event}
@@ -39,8 +41,9 @@ O calendário do grupo é gerenciado pelo B1.church (o aplicativo do membro), e 
 1. No calendário do grupo, clique em **Adicionar Evento**.
 2. Informe um **título** para o evento.
 3. Escreva uma breve **descrição** sobre o que é o evento.
-4. Defina o **horário de início** e o **horário de término**.
-5. Clique em **Salvar** para adicionar o evento ao calendário.
+4. Opcionalmente, informe um **Local** para eventos realizados fora da igreja (por exemplo, *Parque da Cidade, abrigo 3*). Ele aparece na página do evento no aplicativo.
+5. Defina o **horário de início** e o **horário de término**.
+6. Clique em **Salvar** para adicionar o evento ao calendário.
 
 ## Configurando Eventos Recorrentes {#setting-up-recurring-events}
 
@@ -58,7 +61,7 @@ Para um grupo que se reúne todo sábado, defina a frequência como "semana" e e
 
 ## Criando Eventos em Lote no B1 Admin {#bulk-creating-events-in-b1-admin}
 
-A página do grupo no B1 Admin também tem uma seção **Calendário**, na qual a equipe pode agendar uma temporada inteira de reuniões de uma só vez:
+A página do grupo no B1 Admin também tem uma seção **Calendário**, na qual a equipe pode agendar uma temporada inteira de reuniões de uma só vez. Salvar eventos aqui exige a permissão **Editar Conteúdo**, ou que você seja líder do grupo:
 
 1. Abra o grupo no B1 Admin e, na seção **Calendário**, clique em **Todos os eventos**.
 2. Clique em **+ Adicionar Eventos** para abrir a caixa **Adicionar Eventos Recorrentes**.
@@ -69,7 +72,7 @@ A página do grupo no B1 Admin também tem uma seção **Calendário**, na qual 
 7. Revise a lista de datas de reunião e desmarque as que quiser pular.
 8. Deixe **Permitir confirmações de presença** marcada se quiser que os membros possam responder a esses eventos (veja abaixo) e clique em **Salvar**.
 
-A lista de eventos do B1 Admin tem os botões **Próximos** e **Anteriores** acima dela. **Próximos** mostra os eventos que ainda não terminaram, além das séries recorrentes que continuam em andamento, do mais próximo para o mais distante. **Anteriores** mantém todos os eventos passados do grupo, do mais recente para o mais antigo. Cada linha mostra o título do evento, o início, como ele se repete, quantas datas foram puladas, a visibilidade e as confirmações de presença. Clique em **Excluir** em uma linha e confirme para remover o evento e todas as suas ocorrências.
+A lista de eventos do B1 Admin tem os botões **Próximos** e **Anteriores** acima dela. **Próximos** mostra os eventos que ainda não terminaram, além das séries recorrentes que continuam em andamento, do mais próximo para o mais distante. **Anteriores** mantém todos os eventos passados do grupo, do mais recente para o mais antigo. Cada linha mostra o **Título**, o **Início**, como ele se **Repete** (**Uma vez**, **Semanal** ou **A cada 2 semanas**, com a data até a qual a série **Vai até**), a quantidade de **Datas puladas**, a **Visibilidade** e as **Confirmações de presença**. Quem tem a permissão **Editar Conteúdo** vê um link **Excluir** em cada linha; clique nele e confirme para remover o evento e todas as suas ocorrências. (Líderes sem essa permissão editam e excluem os eventos do grupo no B1.church, como descrito abaixo.)
 
 ## Confirmações de Presença (RSVP) {#event-rsvps}
 

@@ -28,7 +28,7 @@ Sobald Ihr Formular online ist, gehen Einsendungen ein. Auf dem Reiter **Einsend
 Der Reiter enthält zwei Karten:
 
 - **Zusammenfassung der Einsendungen** – Bei jeder Frage vom Typ Multiple Choice, Kontrollkästchen und Ja/Nein eine Auszählung, wie viele Personen jede Antwort gewählt haben.
-- **Ergebnisse der Einsendungen** – eine Tabelle aller Antworten mit der Anzahl der Einsendungen. Jede Zeile zeigt, für wen die Einsendung ist (**Eingereicht für** bei Personenformularen, **Eingereicht von** bei eigenständigen Formularen oder **Anonym**) und das **Datum der Einsendung**, gefolgt von einer Spalte für jede Frage des Formulars in der Reihenfolge des Formulars. Hat Ihr Formular viele Fragen, scrollen Sie die Tabelle seitlich, um die übrigen Spalten zu sehen. Klicken Sie auf den Namen einer Person, um ihren Datensatz zu öffnen.
+- **Ergebnisse der Einsendungen** – eine Tabelle aller Antworten mit der Anzahl der Einsendungen. Jede Zeile zeigt, für wen die Einsendung ist (**Eingereicht für** bei Personenformularen, **Eingereicht von** bei eigenständigen Formularen oder **Anonym**) und das **Datum der Einsendung**, gefolgt von einer Spalte für jede Frage des Formulars in der Reihenfolge des Formulars. [Abschnittsüberschriften](./creating-forms.md#adding-section-headings) erfassen keine Antworten, daher erhalten sie hier und im Export keine Spalte. Hat Ihr Formular viele Fragen, scrollen Sie die Tabelle seitlich, um die übrigen Spalten zu sehen. Klicken Sie auf den Namen einer Person, um ihren Datensatz zu öffnen.
 
 Klicken Sie auf einer der beiden Karten auf **Exportieren**, um die Antworten als CSV-Datei herunterzuladen, mit einer Zeile pro Einsendung. Klicken Sie auf das Symbol **Drucken** (Drucker), um die Zusammenfassung und die Ergebnistabelle zu drucken, mit dem Namen Ihrer Kirche als Kopfzeile.
 
@@ -74,7 +74,7 @@ Die über Formulare gesammelten Daten können Ihnen helfen:
 - Zahlungen für Veranstaltungen oder Programme abzuwickeln
 
 :::info
-Formularmitglieder mit den Rollen **Administrator** oder **Nur Anzeigen** können auf den Reiter **Einsendungen** zugreifen. Stellen Sie über den Reiter **Mitglieder des Formulars** sicher, dass die richtigen Personen in Ihrem Team Zugriff auf die Formulare haben, die sie brauchen.
+Der Reiter **Einsendungen** erscheint für Personen mit der Berechtigung **Formularverwaltung** und für Formularmitglieder mit der Rolle **Administrator** oder **Nur Anzeigen** für das Formular. Personen, die nur **Formulare bearbeiten** haben, lesen die Antworten einer Person stattdessen aus deren Datensatz. Stellen Sie über den Reiter **Mitglieder des Formulars** sicher, dass die richtigen Personen in Ihrem Team Zugriff auf die Formulare haben, die sie brauchen – siehe [Zugriff & Berechtigungen für Formulare](./form-access.md).
 :::
 
 :::info
@@ -88,5 +88,6 @@ Ist ein **eigenständiges** Formular so eingestellt, dass ein Personendatensatz 
 ## Wie es weitergeht {#next-steps}
 
 - Lernen Sie, wie Sie Formulare erstellen und anpassen, in [Formulare erstellen](./creating-forms.md)
+- Legen Sie fest, wer Einsendungen lesen darf, mit [Zugriff & Berechtigungen für Formulare](./form-access.md)
 - Fügen Sie Personen aus Formulareinsendungen Ihrem [Personenverzeichnis](../people/adding-people.md) hinzu, um sie dauerhaft nachzuverfolgen
 - [Verknüpfen Sie ein Formular mit einer Gruppe](./creating-forms.md#linking-a-form-to-a-group), damit deren Leitende die Antworten lesen können, oder [fügen Sie Einsendende automatisch der Gruppe hinzu](./creating-forms.md#automatically-adding-submitters-to-a-group), damit ein eigenständiges Anmeldeformular seine eigene Teilnehmerliste aufbaut

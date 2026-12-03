@@ -25,15 +25,17 @@ Voici un aperçu des principales fonctionnalités disponibles dans la section Pe
 
 5. **Modifier des personnes en masse** -- Mettez à jour plusieurs personnes à la fois en changeant leur statut d'appartenance, leur situation matrimoniale, leur genre, leur retrait de l'annuaire, leur campus ou leurs appartenances aux groupes, ou en les ajoutant à un flux de travail. Cela fait gagner du temps lorsque vous appliquez la même modification à de nombreuses personnes. Voir [Modification en masse](./bulk-editing.md).
 
-6. **Imprimer votre annuaire** -- Générez un annuaire des membres imprimable et mis en forme, regroupé par foyer, avec les photos et les coordonnées. Voir [Annuaire imprimé](./print-directory.md).
+6. **Imprimer votre annuaire** -- Générez un annuaire des membres imprimable et mis en forme, regroupé par foyer, avec les photos et les coordonnées. Choisissez les champs à inclure avant d'imprimer. Voir [Annuaire imprimé](./print-directory.md).
 
 7. **Importer et exporter des données** -- Importez les données des membres depuis un fichier CSV ou migrez depuis un autre système de gestion d'église comme Breeze. Vous pouvez aussi exporter votre annuaire au format CSV à tout moment. Voir [Importer des données](./importing-data.md) et [Exporter des données](./exporting-data.md).
 
-8. **Gérer les fiches** -- Consultez et modifiez les fiches détaillées de chaque personne, y compris ses coordonnées, les membres de son foyer, ses [appartenances aux groupes](../groups/group-members.md), son [historique de fréquentation](../attendance/tracking-attendance.md), ses [dons](../donations/recording-donations.md) et ses [formulaires personnalisés](../forms/creating-forms.md). Le nom, les coordonnées et le foyer de la personne figurent à gauche de la fiche, avec les résumés de sa fréquentation, de ses dons, de ses groupes, de ses notes et de ses formulaires à côté. Survolez une adresse ou un numéro de téléphone (domicile ou travail) pour le copier en un clic.
+8. **Gérer les fiches** -- Consultez et modifiez les fiches détaillées de chaque personne, y compris ses coordonnées, les membres de son foyer, ses [appartenances aux groupes](../groups/group-members.md), son [historique de fréquentation](../attendance/tracking-attendance.md), ses [dons](../donations/recording-donations.md) et ses [formulaires personnalisés](../forms/creating-forms.md). Le nom, les coordonnées et le foyer de la personne figurent à gauche de la fiche, avec les résumés de sa fréquentation, de ses dons, de ses groupes, de ses notes, de ses [documents](./adding-people.md#documents), de ses [problèmes de livraison](./adding-people.md#delivery-problems) et de ses formulaires à côté. Survolez une adresse ou un numéro de téléphone (domicile ou travail) pour le copier en un clic.
 
-9. **Suivre les notes** -- Consultez les dernières notes rédigées sur les personnes, les groupes, les événements et les fiches de flux de travail, dans une seule liste. Voir [Notes](./notes.md).
+9. **Nettoyer les doublons** -- Examinez les paires de personnes qui sont peut-être la même personne et fusionnez-les. Voir [Doublons possibles](./searching-people.md#possible-duplicates).
 
-10. **Attribuer des rôles et des autorisations** -- Contrôlez quels membres de votre équipe peuvent accéder aux différentes parties de B1 Admin en leur attribuant des rôles. Voir [Attribuer des rôles](./roles-permissions.md).
+10. **Suivre les notes** -- Consultez les dernières notes rédigées sur les personnes, les groupes, les événements et les fiches de flux de travail, dans une seule liste. Voir [Notes](./notes.md).
+
+11. **Attribuer des rôles et des autorisations** -- Contrôlez quels membres de votre équipe peuvent accéder aux différentes parties de B1 Admin en leur attribuant des rôles. Voir [Attribuer des rôles](./roles-permissions.md).
 
 ## Premiers pas {#getting-started}
 

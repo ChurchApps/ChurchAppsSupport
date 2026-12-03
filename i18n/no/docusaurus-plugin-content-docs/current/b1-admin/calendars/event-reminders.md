@@ -28,7 +28,7 @@ Du konfigurerer påminnelser i delen **Reminders** for hendelsen. Utvid den for 
 - For en **eksisterende hendelse** bruker du delen **Reminders** et av disse stedene, og klikker på knappen **Save** inne i delen: dialogen som åpnes når du klikker på hendelsen i en kalender, redigeringsvisningen **Edit Event**, eller hendelsens påmeldingsside (**Calendars > Registrations**, og deretter hendelsen).
 
 1. Slå på **Enable reminders**.
-2. Velg **When (up to 3)** for når den skal sendes: **7 days before**, **3 days before**, **1 day before** og **Day of**. Når tre er valgt, er de andre deaktivert til du fjerner ett.
+2. Velg **When (up to 3)** for når den skal sendes: **7 days before**, **3 days before**, **1 day before** og **Day of**. **1 day before** er valgt fra start. Når tre er valgt, er de andre deaktivert, og delen viser «Maximum of 3 times selected» til du fjerner ett. **Save** er deaktivert så lenge ingen tidspunkter er valgt.
 3. Angi **Time of day** for når påminnelsen skal sendes (standard er **9:00 AM**, i menighetens [tidssone](../settings/church-settings.md#time-zone)).
 4. Velg hvem som skal få påminnelsen under **Who** (se [Hvem får påminnelse](#who-gets-reminded) nedenfor).
 5. Legg eventuelt til en **Message (optional)**. La feltet stå tomt for å bruke standardteksten, eller skriv din egen – du kan bruke `{{eventTitle}}`, som erstattes med hendelsens navn.
@@ -37,7 +37,11 @@ Du konfigurerer påminnelser i delen **Reminders** for hendelsen. Utvid den for 
 
 For å stoppe påminnelsene for en hendelse slår du av **Enable reminders** og lagrer.
 
-For en hendelse som allerede er lagret, viser en **live preview** omtrent hvor mange som får påminnelse, hvor mange deltakere som ikke kan nås, og de neste planlagte utsendelsestidspunktene mens du gjør endringer – slik at du kan bekrefte at påminnelsen ser riktig ut før du lagrer. En helt ny hendelse har ingen forhåndsvisning før den er lagret.
+For en hendelse som allerede er lagret, viser en **live preview** omtrent hvor mange som får påminnelse (*~24 people will be reminded*), hvor mange deltakere som ikke kan nås (*2 unlinked attendees*), og de neste planlagte utsendelsestidspunktene (*Next: Mar 3, 9:00 AM, Mar 9, 9:00 AM*) mens du gjør endringer – slik at du kan bekrefte at påminnelsen ser riktig ut før du lagrer. En helt ny hendelse har ingen forhåndsvisning før den er lagret.
+
+### Send en påminnelse med én gang {#send-now}
+
+Ved siden av **Save** på en lagret hendelse finner du knappen **Send now**. Den sender påminnelsen med én gang til alle som dekkes av innstillingen **Who**, via kanalene du har valgt – nyttig ved en siste-liten-endring eller en påminnelse du glemte å planlegge. **Send now** er bare tilgjengelig når påminnelsen er lagret med **Enable reminders** på; lagre endringene dine først, slik at meldingen og mottakerne er oppdaterte. Deretter vises en linje med resultatet, for eksempel *Sent to 24 people*, eller med kanalen **Text** på, *Sent to 24 people · 20 texted, 4 skipped*, etterfulgt av hvorfor tekstmeldingene ble hoppet over. Å sende nå endrer ikke de planlagte påminnelsene, som fortsatt sendes på de satte tidspunktene.
 
 ## Hvem får påminnelse {#who-gets-reminded}
 
@@ -60,7 +64,7 @@ Gjester som bare er oppgitt med navn (uten koblet personpost), kan ikke motta p�
 - Gjentakende hendelser håndteres automatisk: hver kommende forekomst får sin egen påminnelse.
 
 :::tip
-Påminnelser sendes **først som push, med e-post som reserve**. Hvis et medlem har pushvarsler aktivert, får de et push; ellers får de en e-post i stedet. Medlemmer velger selv hvilke kanaler de vil ha for hver type varsel i sine [varslingsinnstillinger](../../b1-church/getting-started/notification-preferences.md).
+Med både **Push** og **E-post** avkrysset leveres hver påminnelse som et pushvarsel til medlemmets innloggede enheter og samtidig som en e-post – e-posten holdes ikke tilbake for personer der push mislykkes. Medlemmer velger selv hvilke kanaler som faktisk når dem, for hver type varsel, i sine [varslingsinnstillinger](../../b1-church/getting-started/notification-preferences.md). Har noen slått av e-post for påminnelser om hendelser, får de bare pushvarselet.
 :::
 
 ## Tekstpåminnelser {#text-reminders}
@@ -91,5 +95,6 @@ Frivillige som er satt opp på en plan, får en egen **tjenestepåminnelse** med
 ## Neste steg {#next-steps}
 
 - [Varslingsinnstillinger](../../b1-church/getting-started/notification-preferences.md) – det medlemmene kan styre selv
+- [Administrere påmeldinger](./managing-registrations.md) – påmeldingssiden der påminnelser også kan settes opp
 - [Veiledning for påmelding til hendelser](../guides/event-registration.md) – sett opp påmelding slik at påminnelser kan nå deltakerne
 - [Opprette kalendere](./creating-calendars.md) – tilbake til oppsett av kalender

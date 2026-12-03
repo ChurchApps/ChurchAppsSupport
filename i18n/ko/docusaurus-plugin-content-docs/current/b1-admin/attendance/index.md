@@ -19,10 +19,20 @@ B1 Admin의 출석 섹션에서는 교회에 누가 나오고 있는지, 그룹�
 
 페이지의 주요 영역에는 다음이 표시됩니다.
 
-- **Rooms** -- 이번 주에 성도가 체크인한 그룹별 목록과 체크인 인원수입니다(체크인 정원이 설정된 그룹에는 정원 막대도 표시됩니다). 그룹을 클릭하면 열립니다.
+- **Rooms** -- 이번 주에 성도가 체크인한 그룹별 목록과 체크인 인원수입니다(체크인 정원이 설정된 그룹에는 정원 막대도 표시됩니다). 그룹을 클릭하면 열리고, 그룹 옆의 **Today**를 클릭하면 오늘 그 객실에 있는 사람을 볼 수 있습니다.
 - **Guests** -- 이번 주에 게스트로 체크인한 사람들입니다. 이름을 클릭하면 해당 기록이 열립니다.
 - **Last 13 weeks** -- 주별 체크인을 보여 주는 작은 막대 그래프이며, 체크인이 있었던 주의 수도 함께 표시됩니다. **All years** 링크를 클릭하면 보고서가 열립니다.
 - **Headcounts this week** -- 이번 주 예배에 입력된 인원수입니다.
+
+### 오늘 객실에 있는 사람 확인하기 {#seeing-who-is-in-a-room-today}
+
+**Rooms** 목록에서 객실 옆의 **Today**를 클릭하면 객실 이름을 딴 창(예: "Kids Room 1 today")이 열립니다. 오늘 날짜의 해당 객실 세션에 체크인한 모든 사람이 가장 먼저 체크인한 순서로 나열되며, 맨 위에는 "12 checked in, 3 not picked up yet"과 같은 요약이 표시됩니다.
+
+각 행에는 사람의 이름과 [체크인 세부 정보](recording-attendance.md#check-in-details)가 표시됩니다. **Checked In**이 있으며, 누군가 기록했다면 **Checked In By**, **Checked Out**, **Picked Up By**도 함께 나타납니다. 객실이 오늘 둘 이상의 예배 시간에 모이면 **Service Time** 열이 추가됩니다. 이름을 클릭하면 사람의 기록이 열립니다(사람을 볼 권한이 있는 경우). 오늘 아무도 해당 객실에 체크인하지 않았다면 창에 "No one has checked in to this room today."라고 표시됩니다.
+
+:::tip
+예배 중에 "보육실에 아직 누가 있지?"라는 질문에 한눈에 답하려면 이 기능을 사용하세요. **Checked Out** 시간이 없는 사람은 아직 픽업되지 않은 것입니다.
+:::
 
 ## 작업 {#actions}
 
@@ -43,6 +53,20 @@ B1 Admin의 출석 섹션에서는 교회에 누가 나오고 있는지, 그룹�
 ### 키오스크(Kiosk) {#kiosk}
 
 **Kiosk**를 클릭하면 **Kiosk Theme** 설정이 열리며, 여기에서 체크인 키오스크의 배경 이미지와 대기 화면을 설정합니다. **Check-in kiosk, QR, and labels** 링크를 클릭하면 전체 [B1 CheckIn 설정](check-in.md)으로 이동하며, 이 설정에서는 QR 게스트 가입과 [라벨 디자이너](labels.md)도 다룹니다. 키오스크의 색상은 **Mobile > App Theme**에서 가져옵니다.
+
+## 권한별 표시 내용 {#who-sees-what}
+
+출석 페이지는 사용자의 역할이 허용하는 부분만 표시합니다:
+
+| 페이지의 부분 | 필요한 권한 |
+|------------------|-------------------|
+| 이번 주 총계, **Rooms**, **Guests**, **Headcounts this week**, 그리고 **Today** 객실 목록 | **View Attendance** |
+| **Last 13 weeks** 차트와 **All years** 보고서 | 차트는 **View Attendance Summary**; **All years**는 **View Attendance** |
+| **Enter headcount** | **Edit Attendance** |
+| **Setup** | **Edit Services** |
+| **Kiosk** | **Edit Attendance** 또는 **Edit Church Settings** |
+
+**View Attendance** 권한이 없으면 페이지에는 제목과 사용할 수 있는 작업만 표시됩니다. 출석을 기록하는 작업은 각 그룹의 페이지에서 이루어지며 **Edit Attendance** 권한이 필요합니다 -- [출석 기록하기](recording-attendance.md)를 참조하세요. 권한 이름은 **Edit Permissions** 패널에 표시된 그대로입니다. [권한 설정하기](../settings/roles-permissions.md#configuring-permissions)를 참조하세요.
 
 ## 다음 단계 {#next-steps}
 

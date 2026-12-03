@@ -7,7 +7,7 @@ description: "In B1 Admin, completa le registrazioni delle donazioni dell'anno, 
 
 <div class="article-intro">
 
-Segui il processo di fine anno per completare le registrazioni delle donazioni, verificare le impostazioni dei fondi e generare le ricevute di donazione detraibili per ogni donatore. Di solito si fa a inizio gennaio per l'anno solare precedente.
+Segui il processo di fine anno per completare le registrazioni delle donazioni, verificare le impostazioni dei fondi e generare le ricevute di donazione detraibili per ogni donatore. Di solito si fa a inizio gennaio per l'anno solare precedente. Se l'anno fiscale della tua chiesa inizia in un altro mese, imposta **Inizio anno di riferimento** (Passaggio 4) ed esegui questo processo dopo la chiusura di quell'anno.
 
 </div>
 
@@ -64,8 +64,9 @@ Crea le ricevute ufficiali per i tuoi donatori.
 Segui la guida [Ricevute di donazione](../donations/giving-statements.md) per:
 
 1. Nel menu Jump, scegli **Donazioni > Ricevute di donazione**
-2. Seleziona l'**Anno** e controlla le statistiche di riepilogo. Le chiese in Canada, Australia o Nuova Zelanda possono cliccare su **Formato ricevuta** per passare al modello ufficiale di ricevuta del loro paese
-3. Scegli il metodo di download:
+2. Clicca su **Formato ricevuta** e controlla le [impostazioni della ricevuta](../donations/giving-statements.md#statement-settings) prima di stampare: **Codice fiscale** e **Indirizzo dell'organizzazione** (stampati sulla ricevuta Standard quando sono compilati), **Dichiarazione fiscale** (il tuo testo al posto della frase standard "nessun bene o servizio") e **Inizio anno di riferimento** (gennaio, a meno che il tuo anno fiscale inizi in un altro mese). Le chiese in Canada, Australia o Nuova Zelanda possono anche cambiare **Formato ricevuta** nel modello ufficiale di ricevuta del loro paese
+3. Torna alla pagina Ricevute di donazione, seleziona l'**Anno** e controlla le statistiche di riepilogo
+4. Scegli il metodo di download:
    - **Scarica ZIP** — file CSV individuali, uno per donatore
    - **Stampa tutto** — vista stampabile con ogni ricevuta su una pagina nuova, con il logo della chiesa in alto (se ne hai caricato uno)
 
@@ -89,7 +90,7 @@ Le tue ricevute annuali delle donazioni sono complete. I donatori hanno le loro 
 - [Importazione da Stripe](../donations/stripe-import.md) — importa le transazioni online
 - [Report sulle donazioni](../donations/donation-reports.md) — consulta andamento e totali delle donazioni
 - [Fondi](../donations/funds.md) — gestisci i fondi e le impostazioni di detraibilità
-- [Ricevute di donazione](../donations/giving-statements.md) — genera le ricevute di fine anno
+- [Ricevute di donazione](../donations/giving-statements.md) — genera le ricevute di fine anno, e scopri [cosa c'è in una ricevuta](../donations/giving-statements.md#whats-on-a-statement)
 - [Registrare le donazioni](../donations/recording-donations.md) — inserisci manualmente donazioni in contanti o con assegno
 - [Cronologia donazioni (web)](../../b1-church/giving/donation-history.md) — vista self-service per i membri
 - [Guida alla configurazione delle donazioni online](./online-giving.md) — configurazione iniziale di Stripe e delle donazioni

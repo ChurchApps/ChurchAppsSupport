@@ -32,7 +32,9 @@ Maaaring magkaroon ng dalawang feed ang group chat, depende sa kung alin ang in-
 - **Chat** -- Mga talakayan, kung saan maaaring mag-post ng mensahe at sumagot sa iba ang sinumang miyembro ng grupo.
 - **Announcements** -- Mga mensaheng ipino-post ng mga lider ng grupo na mahalaga para makita ng lahat ng miyembro. Maaaring basahin ng mga regular na miyembro ang mga anunsyo at mag-react sa mga ito, ngunit mga lider lamang ang maaaring mag-post; sa halip na message box, makikita ng mga regular na miyembro ang "Only group leaders can post announcements."
 
-Kapag parehong naka-on ang dalawang feed, may strip na **Announcement** sa itaas ng chat na nagpapakita ng pinakabagong anunsyo. I-tap ang **All announcements** para buksan ang feed ng mga anunsyo, at ang **Back to chat** para bumalik sa mga talakayan. (Makikita lamang ng mga miyembro ang strip kapag may kahit isang anunsyo ang grupo.)
+Kapag parehong naka-on ang dalawang feed, may strip na **Announcement** sa itaas ng chat na nagpapakita ng pinakabagong anunsyo. I-tap ang **All announcements** para buksan ang feed ng mga anunsyo, at ang **Back to chat** para bumalik sa mga talakayan. (Makikita lamang ng mga miyembro ang strip kapag may kahit isang anunsyo ang grupo; nakikita ito kaagad ng mga lider, na nagsasabing "No announcements yet".) Nagbabago ang message box ayon sa feed -- **Send a message…** sa Chat, **Post an announcement…** sa Announcements.
+
+Ang icon na kampana sa header ng chat ay nagmu-mute o nag-u-unmute ng mga abiso ng chat ng grupong ito ("Notifications on — click to mute" / "Notifications muted — click to enable"). Pareho ito ng ginagawa ng switch na **Mute this group** sa pahina ng grupo.
 
 Kung isa lamang sa dalawang feed ang in-on ng iyong simbahan para sa grupong ito, direktang bubukas ang chat sa feed na iyon. Kung parehong naka-off, walang chat ang grupo at walang seksyong **Messages**.
 
@@ -43,7 +45,9 @@ Kung isa lamang sa dalawang feed ang in-on ng iyong simbahan para sa grupong ito
 3. I-type ang iyong mensahe sa kahon na **Send a message…**.
 4. I-tap ang send button para ibahagi ito sa grupo. Sa telepono o tablet, ang return key ay nagsisimula ng bagong linya; sa computer, ang **Enter** ay nagpapadala at ang **Shift+Enter** ay nagsisimula ng bagong linya.
 
-Makikita ng lahat ng miyembro ng grupo ang iyong mensahe. Ipinapakita ng bawat mensahe kung kailan ito ipinadala: ang oras para sa mga mensahe ngayong araw, "yesterday" at ang oras, o ang petsa at oras para sa mas lumang mensahe.
+Makikita ng lahat ng miyembro ng grupo ang iyong mensahe. Ipinapakita ng bawat mensahe kung kailan ito ipinadala: "now" para sa huling minuto, ang oras para sa mga mensahe ngayong araw, "yesterday" at ang oras, o ang petsa at oras para sa mas lumang mensahe. Kung wala pang naipopost, sinasabi ng chat na "Start the conversation" -- "Be the first to share something with the group." Kung hindi maipadala ang mensahe, makikita mo ang "Message failed to send."
+
+Ang mga mensahe ng ibang tao ay nagpapakita ng larawan at pangalan ng nagpadala. I-tap ang alinman sa dalawa para buksan ang profile ng taong iyon sa [direktoryo ng miyembro](../community/member-directory.md), pareho sa mga pribadong mensahe.
 
 ## Pag-format ng Iyong Mensahe {#formatting-your-message}
 
@@ -61,13 +65,13 @@ Nagdaragdag ang toolbar ng simpleng markdown sa iyong teksto: `**bold**`, `_ital
 
 Maaari mong i-edit o burahin ang alinmang mensaheng ipinost mo:
 
-1. I-tap ang button na **more options** (⋮) sa ilalim ng iyong mensahe para buksan ang menu ng mensahe.
+1. I-tap ang button na **Message actions** (⋮) sa ilalim ng iyong mensahe para buksan ang menu ng mensahe.
 2. Piliin ang **Edit** para baguhin ang teksto ng mensahe, o **Delete** para alisin ito.
    - Kapag nag-e-edit, babalik sa input field ang teksto ng mensahe na may tala na **Editing message** sa itaas (i-tap ang **Cancel** para itigil ang pag-edit). Gawin ang iyong mga pagbabago at ipadala para i-save ang mga ito.
    - Kapag nagbubura, lalabas ang kumpirmasyong **Delete message?**. I-tap ang **Delete** para permanenteng alisin ang mensahe para sa lahat sa usapan.
 
 :::info
-Mga sarili mo lamang na mensahe ang maaari mong i-edit. Maaari ring burahin ng mga lider ng grupo ang mga mensahe ng ibang miyembro; nakikita lamang ng mga regular na miyembro ang mga opsyon sa sarili nilang mensahe.
+Mga sarili mo lamang na mensahe ang maaari mong i-edit. Maaari ring burahin ng mga lider ng grupo ang mga mensahe ng ibang miyembro (ang menu sa mensahe ng iba ay nag-aalok ng **Delete** lamang); nakikita lamang ng mga regular na miyembro ang mga opsyon sa sarili nilang mensahe. Kung hindi mabura ang mensahe, makikita mo ang "Could not delete the message."
 :::
 
 ## Pag-react sa Mga Mensahe {#reacting-to-messages}
@@ -80,7 +84,7 @@ Sa group chat, maaari kang mag-react sa alinmang mensahe gamit ang emoji:
 Lumilitaw ang mga reaction bilang maliliit na chip sa ilalim ng mensahe, kasama ang bilang ng mga taong gumamit ng bawat isa. Naka-highlight ang sarili mong reaction -- i-tap ang chip (o piliin muli ang parehong emoji) para alisin ito, o pumili ng ibang emoji para magdagdag ng isa pa. Agad na nakikita ng lahat sa chat ang mga reaction.
 
 :::tip
-Nasa chat ng bawat grupo ang mga usapan ng grupo -- wala na ang dating pinagsamang [Timeline](../community/timeline.md) feed. Ang mga aktibidad na nangangailangan ng iyong pansin ay dumarating bilang abiso sa ilalim ng icon na **kampana** sa app bar.
+Nasa chat ng bawat grupo ang mga usapan ng grupo -- wala na ang dating pinagsamang [Timeline](../community/timeline.md) feed. Ang mga aktibidad na nangangailangan ng iyong pansin ay dumarating bilang abiso sa ilalim ng icon na **kampana** sa app bar. Kung nagpapadala sa iyo ng sobrang dami ng alerto ang isang aktibong grupo, i-on ang **Mute this group** sa ibaba ng pahina ng grupo para huminto ang mga abiso at email para sa mga mensahe nito (tingnan ang [Group Details](./group-details.md#member-view-logged-in)).
 :::
 
 ## Mga Feature ng Lider {#leader-features}

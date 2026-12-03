@@ -40,6 +40,8 @@ If a request overlaps another booking or blockout for the same room or resource,
 
 Hover over a booking request and click **Approve** or **Reject**. The requester is notified of the decision (see [Rejecting with a Reason](#rejecting-with-a-reason)), and a "Booking approved." or "Booking rejected." message confirms it. Approved bookings are locked to that room or resource for the event; rejected bookings free the slot for others.
 
+Each booking request also has **Edit**, which opens the event the booking belongs to, and **Delete**, which removes just that room or resource request after you confirm (the event itself stays). Delete needs the **Edit Content** permission. Both are on **History** too.
+
 When you click **Approve**, an **Approve booking** dialog opens so you can also publish the event in the same step:
 
 1. Check **Publish to public calendar** to make the event public on its group's calendar. Leave it unchecked to approve the booking without changing the event's visibility.
@@ -59,11 +61,21 @@ The requester gets a notification in the B1 app. Without a reason it reads, for 
 
 Events that members request (for example, from **Request an Event** in the B1 app) appear in the **Event Requests** section with their date, **Description**, and **Requested by**. Click **Approve** to publish the event: its **Visibility** is set to **Public** so it appears on its group's calendar. Click **Reject** to turn it down; the event is kept but set to **Private**, and the member is told, with your reason if you give one (see [Rejecting with a Reason](#rejecting-with-a-reason)). Click **Edit** to fix the request's details before you decide, or **Delete** to remove it entirely (after confirming).
 
+When a member submits a request, the people who can approve it get a notification in B1, for example *Donald Clark requested an event: "Youth Retreat"*, which opens this page. Those are the people with the **Edit Content** or **Resolve Calendar Conflicts & Approvals** permission (or your Domain Admins, if no one else has those), not counting the member who asked.
+
 Member requests don't belong to a group, so the editor shows **(no group)** in **Group**. You can save your changes without picking a group, or choose one if the event belongs to a ministry. Members can also enter an optional **Location** for events away from the church building, which shows in the editor's **Location** field.
 
 :::tip
 Set up an Approval Group on a room in [Rooms & Resources](./rooms-resources.md) to require approval for that room. Groups with access can then request the room when creating events, and those requests flow into this page.
 :::
+
+## Discussing a Request with the Requester {#discussing-a-request}
+
+To ask a question or talk through details before you decide, click **Discuss** on an event request (in **Pending** or **History**). The **Discuss request** window shows the event title and who requested it, and holds a message thread between your calendar staff and that member. Type your message and send it. The member sees the thread under **My Requests** in the B1 app and is notified when you reply. Once a request has messages, its link shows how many, for example **Discuss (3)**.
+
+- Only the requester and staff with the **Edit Content** or **Resolve Calendar Conflicts & Approvals** permission can read or post in the thread. It is separate from the event's staff notes, so those are never shown to the member.
+- When the member replies, the staff who have posted in the thread and whoever approved or rejected the request are notified. The notification opens this page with that request's thread already open.
+- Discussing a request doesn't approve or reject it. Use **Approve** and **Reject** when you're ready.
 
 ## Writing Your Own Request Instructions {#request-instructions}
 

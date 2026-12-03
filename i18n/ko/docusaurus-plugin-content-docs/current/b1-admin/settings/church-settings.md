@@ -74,7 +74,7 @@ B1은 행사 알림이나 [FreePlay](../../freeplay/scheduled-mode/scheduling-th
 **Region**(지역) 설정은 B1 전체에서 날짜와 시간을 표기하는 방식을 조절합니다. 기본값은 미국 형식의 날짜입니다(예: "Sep 28, 2026", "9/28/2026"). 미국 이외 지역의 교회는 자체 형식으로 바꿀 수 있습니다. 예를 들어 English (United Kingdom)(영어(영국))을 선택하면 "28 Sept 2026", "28/09/2026"으로 표시됩니다.
 
 1. 설정 페이지에서 왼쪽 목록의 **Region**을 클릭한 다음 **Region** 섹션에서 **Edit**를 클릭하세요.
-2. **Region** 드롭다운에서 지역을 선택하세요. 각 옵션에는 예시 날짜가 표시되므로, 날짜가 어떻게 보일지 정확히 확인할 수 있습니다.
+2. **Region** 드롭다운에서 지역을 선택하세요. 각 옵션에는 예시 날짜가 표시되므로, 날짜가 어떻게 보일지 정확히 확인할 수 있습니다. 선택할 수 있는 지역은 English (United States, United Kingdom, Australia, Canada), German (Germany), French (France), Spanish (Spain, Mexico), Portuguese (Brazil), Dutch (Netherlands), Hungarian (Hungary)입니다.
 3. **Save**를 클릭하세요.
 
 그러면 Region 섹션에 선택한 지역, **Date format**(날짜 형식)의 예시, **Phone numbers**(전화번호) 형식이 표시됩니다.
@@ -109,7 +109,7 @@ B1은 행사 알림이나 [FreePlay](../../freeplay/scheduled-mode/scheduling-th
    - **Clearstream** -- **API Key**(API 키)를 입력하세요. Clearstream 계정 설정의 API Keys에서 키를 만드세요.
    - **Text In Church** -- **API Key**를 입력하세요. 먼저 Text In Church 지원팀에 개발자 API 접근을 요청한 다음, 계정 설정의 Developer API 섹션에서 키를 만드세요.
    - **Nalo Solutions**(가나) -- Nalo Solutions 계정의 인증 키를 **API Key**로, Nalo가 승인한 **Sender ID**(발신자 ID)(최대 11자)를 입력하세요.
-   - **Twilio** -- 교회 자체 Twilio 계정을 사용하세요. Twilio가 직접 요금을 청구합니다. [Twilio Console](https://console.twilio.com)에서 **Account SID**와 **Auth Token**을 복사하고, **From Number**(발신 번호)를 입력하세요. 이는 A2P 10DLC에 등록된 Twilio 전화번호이며 `+15551234567`과 같은 형식입니다. 저장한 후에는 아래의 수신 웹훅 URL을 Twilio 번호의 **A message comes in**(메시지 수신 시) 웹훅에 붙여 넣으면, STOP 답장도 B1에 기록됩니다.
+   - **Twilio** -- 교회 자체 Twilio 계정을 사용하세요. Twilio가 직접 요금을 청구합니다. [Twilio Console](https://console.twilio.com)에서 **Account SID**와 **Auth Token**을 복사하고, **From Number**(발신 번호)를 입력하세요. 이는 A2P 10DLC에 등록된 Twilio 전화번호이며 `+15551234567`과 같은 형식입니다(Twilio Messaging Service SID도 여기에 사용할 수 있습니다). 저장한 후에는 아래의 수신 웹훅 URL을 Twilio 번호의 **A message comes in**(메시지 수신 시) 웹훅에 붙여 넣으면, STOP 답장도 B1에 기록됩니다.
 3. **Save**를 클릭하세요.
 
 문자 발송을 중단하려면 **Provider**를 **None**(없음)으로 설정하고 저장하세요. 저장된 제공자가 삭제됩니다.
@@ -159,7 +159,7 @@ B1은 행사 알림이나 [FreePlay](../../freeplay/scheduled-mode/scheduling-th
 
 ## 헌금 {#giving}
 
-**Giving**(헌금) 섹션은 온라인 헌금과 유료 등록을 위해 결제 제공자를 연결하고 교회의 통화를 설정합니다. [온라인 헌금 설정](../donations/online-giving-setup.md)을 참고하세요. 헌금 설정을 편집할 권한이 있는 사람에게만 표시됩니다.
+**Giving**(헌금) 섹션은 온라인 헌금과 유료 등록을 위해 결제 제공자를 연결하고 교회의 통화를 설정합니다. [온라인 헌금 설정](../donations/online-giving-setup.md)을 참고하고, 제공자, 수수료, 명세서의 모든 항목은 [헌금 설정 참조](../donations/giving-settings.md)에서 확인하세요. 헌금 설정을 편집할 권한이 있는 사람에게만 표시됩니다.
 
 ## 체크인 {#check-in}
 

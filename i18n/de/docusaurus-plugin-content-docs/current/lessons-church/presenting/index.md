@@ -1,43 +1,48 @@
 ---
 title: "Präsentation"
-description: "Lektionen per Beamer mit dem Präsentationsmodus von Lessons.church zeigen, Leitfäden für Ehrenamtliche teilen und Material vorab drucken."
+description: "Zeigen Sie die Videos und Folien einer Lektion mit dem Präsentationsmodus von Lessons.church per Beamer, folgen Sie in der B1-App dem Skript, drucken Sie farbcodierte Skripte und laden Sie Materialien herunter."
 ---
 
 # Präsentation
 
 <div class="article-intro">
 
-Lessons.church bietet Tools, um Ihren Freiwilligen zu helfen, jede Lektion mit Zuversicht zu unterrichten. Ob Sie Inhalte auf einem Bildschirm projizieren, gedruckte Anleitungen verteilen oder Arbeitsblätter verteilen, alles, was Sie brauchen, ist in die Plattform integriert.
+Lessons.church bietet Tools, um Ihren Freiwilligen zu helfen, jede Lektion mit Zuversicht zu unterrichten. Ob Sie Medien auf einem Bildschirm projizieren, dem Skript auf einem Telefon folgen, gedruckte Anleitungen verteilen oder Arbeitsblätter austeilen: Alles, was Sie brauchen, ist in die Plattform integriert.
 
 </div>
 
-## Präsentationsmodus
+## Presenter-Modus
 
-Wenn es Zeit ist zu unterrichten, können Sie den **Präsentationsmodus** direkt von jeder Lektion starten. Dies gibt Ihnen eine Vollbildansicht, die zum Projizieren geeignet ist und für Klassenzimmer-Bildschirme und Projektoren ausgelegt ist. Es integriert sich auch mit FreeShow-Präsentationssoftware und [FreePlay](https://freeplay.church) für automatisierte Displays.
+Wenn es Zeit zum Unterrichten ist, klicken Sie bei einer beliebigen Lektion auf **Lektion starten**. Der Presenter-Modus spielt die Videos und Folien der Lektion im Vollbild ab, nacheinander und in der Reihenfolge der Lektion. Sie blättern mit den Pfeiltasten oder den Pfeilen auf dem Bildschirm. Für einen freihändig betriebenen Fernseher im Gruppenraum spielt die App [FreePlay](https://freeplay.church) die geplante Lektion automatisch ab.
 
-## Freiwilligen-Anleitungen
+## Unterricht über die B1-App
 
-Jede Lektion enthält rollenbasierte Anleitungen, damit Ihre Freiwilligen genau wissen, was sie zu sagen und zu tun haben. Ein Greeter sieht ihre Anweisungen, ein Kleingruppenleitender sieht seins und so weiter. Anleitungen können auf einem Telefon oder Tablet während des Klassenzimmers angezeigt oder vorher ausgedruckt werden.
+Helfende öffnen den Reiter **Lektionen** in der mobilen B1-App, um die geplante Lektion ihres Gruppenraums auf dem Telefon zu sehen, mit Reitern für jeden Abschnitt, Links zur vorherigen und nächsten Woche sowie allen Anpassungen, die Ihre Gemeinde gespeichert hat.
 
-## Herunterladbare Materialien
+## Helferanleitungen und Drucken
 
-Lektionen kommen mit herunterladbaren Ressourcen wie Arbeitsblättern, Malblättern, Leitfäden und unterstützenden PDFs. Diese Materialien sind auf den Ebenen Programm, Studie und Lektion verfügbar, sodass Sie alles brauchen, um alles an einem Ort zu bekommen.
+Innerhalb jedes Abschnitts sind die Aktionen nach Rollen geordnet, sodass eine Leitung, eine Gastgeberin oder ein Kleingruppenleiter die eigenen Texte leicht findet. Das Werkzeug **Drucken** bietet das Format **Farbcodiert**, das Sagen-, Tun-, Hinweis- und Abspiel-Aktionen mit Beschriftungen gruppiert, ein schlichtes Format **Skript** und das Standardlayout von **Lessons.church**.
 
-## Es Alles Zusammensetzen
+## Downloadbare Materialien
 
-Ein typischer Sonntag-Morgen-Workflow könnte so aussehen:
+Lektionen enthalten herunterladbare ZIP-Pakete mit Arbeitsblättern, Malvorlagen, Leitfäden und Videodateien, die in der Seitenleiste der Lektion unter **Downloads** aufgeführt sind.
 
-1. Laden Sie Arbeitsblätter oder Malblätter früher in der Woche herunter und drucken Sie sie aus.
-2. Teilen Sie Anleitungs-Links mit Ihrem Team, damit sie ihre Rollen überprüfen können.
-3. Öffnen Sie die Lektion im **Präsentationsmodus** auf dem Klassenzimmer-Computer oder Fernseher.
-4. Gehen Sie die Lektionsabschnitte durch, während Freiwillige mit ihren individuellen Anleitungen folgen.
+## Alles zusammenführen
+
+Ein typischer Ablauf am Sonntagmorgen könnte so aussehen:
+
+1. Laden Sie das Paket herunter und drucken Sie Arbeitsblätter oder Malvorlagen früher in der Woche aus.
+2. Teilen Sie den Link zur Lektion oder die Seite mit den kommenden Lektionen des Gruppenraums mit Ihrem Team, damit es die Rollen prüfen kann.
+3. Öffnen Sie die Lektion am Computer oder Fernseher des Gruppenraums und klicken Sie auf **Lektion starten**, wenn das erste Video an der Reihe ist.
+4. Gehen Sie die Lektion durch, während die Helfenden in der B1-App oder auf einem gedruckten Skript mitlesen.
 
 :::tip
-Die Vorbereitung von Materialien und das Teilen von Anleitungs-Links wenige Tage vor dem Klassenzimmer gibt Ihren Freiwilligen Zeit, ihre Rollen zu überprüfen und mit Zuversicht am Sonntagmorgen anzukommen.
+Wenn Sie Materialien vorbereiten und Links ein paar Tage vor dem Unterricht teilen, haben Ihre Helfenden Zeit, ihre Rollen durchzusehen, und kommen am Sonntagmorgen mit Zuversicht.
 :::
 
 ## Nächste Schritte
 
-- [Präsentationsmodus](./presenter-mode.md) – Zeigen Sie Lektionen auf einem Bildschirm oder Projektor an
-- [Freiwilligen-Anleitungen](./volunteer-guides.md) – Rollenbasierte Anweisungen für Ihr Team
-- [Downloads und Materialien](./downloads.md) – Drucken und verteilen Sie Lektionsressourcen
+- [Presenter-Modus](./presenter-mode.md) -- Lektionsmedien auf einem Bildschirm oder Projektor anzeigen
+- [Unterricht über die B1-App](./b1-teacher-view.md) -- Die Lektion auf dem Telefon verfolgen
+- [Helferanleitungen](./volunteer-guides.md) -- Anweisungen nach Rollen und Druckformate
+- [Downloads und Materialien](./downloads.md) -- Lektionsmaterial drucken und verteilen

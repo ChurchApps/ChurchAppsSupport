@@ -7,45 +7,47 @@ description: "Explora, programa y presenta lecciones gratuitas por edad de más 
 
 <div class="article-intro">
 
-Lessons.church es una plataforma de currículo completamente gratuita para iglesias. No hay suscripciones, sin cuotas, y sin límites de uso. Proporciona 1,100+ lecciones basadas en video en 189+ estudios de 12+ proveedores, cubriendo grupos de edad desde preescolar hasta adultos.
+Lessons.church es una plataforma de currículo completamente gratuita para iglesias. No hay suscripciones, sin cuotas, y sin límites de uso. Proporciona más de 1,100 lecciones basadas en video en más de 189 estudios de más de 12 proveedores, cubriendo grupos de edad desde preescolar hasta adultos.
 
 </div>
 
-## Lo que Puedes Hacer {#what-you-can-do}
+## Lo que puedes hacer {#what-you-can-do}
 
 Con Lessons.church, tu iglesia puede:
 
-- **Explorar contenido** -- Navega a través de una biblioteca creciente de programas y estudios de múltiples proveedores, organizados por grupo de edad y tema.
-- **Configurar aulas** -- Crea aulas que coincidan con tu estructura ministerial (por ejemplo, preescolar, primaria, jóvenes o adultos).
-- **Programar lecciones** -- Asigna lecciones específicas a tus aulas en las fechas que las necesites.
-- **Personaliza para tus necesidades** -- Ajusta el contenido de la lección para que se adapte al estilo de enseñanza y preferencias de tu iglesia.
-- **Presenta a las clases** -- Usa el modo de presentador integrado para recorrer las lecciones paso a paso durante la clase.
+- **Explorar contenido** -- Navega por una biblioteca creciente de programas y estudios de múltiples proveedores, organizados por grupo de edad y tema, y búscalos por palabra clave.
+- **Configurar aulas** -- Crea aulas que coincidan con la estructura de tu ministerio (por ejemplo, preescolar, primaria, jóvenes o adultos) y vincúlalas con equipos y grupos de B1.
+- **Programar lecciones** -- Asigna lecciones específicas a tus aulas en las fechas que necesites, desde la biblioteca o desde un proveedor externo.
+- **Personalizar para tus necesidades** -- Quita o reordena secciones, roles y acciones para un aula o para todas.
+- **Presentar a las clases** -- Reproduce los videos y las diapositivas de una lección a pantalla completa con **Iniciar lección**, sigue el guion en la aplicación B1, o imprímelo.
+- **Publicar currículo** -- Los proveedores de contenido administran programas, estudios, lecciones, lugares, archivos, complementos y planes anuales en el área de administración, o publican a través del Formato Abierto de Lección.
 
-## Cómo se Organiza el Contenido
+## Cómo se organiza el contenido {#how-content-is-organized}
 
 Lessons.church organiza el currículo en una jerarquía clara:
 
 1. **Programas** -- Una serie de currículo de nivel superior de un proveedor (por ejemplo, un programa de ministerio infantil).
 2. **Estudios** -- Un grupo de lecciones relacionadas dentro de un programa (por ejemplo, una serie de cuatro semanas sobre un tema específico).
-3. **Lecciones** -- Una sesión de enseñanza individual dentro de un estudio, típicamente usada para una reunión de clase única.
-4. **Lugares** -- Versiones diferentes de una lección adaptadas para grupos de edad específicos o configuraciones (por ejemplo, una versión de preescolar y una versión de primaria).
+3. **Lecciones** -- Una sesión de enseñanza individual dentro de un estudio, normalmente usada para una sola reunión de clase.
+4. **Lugares** -- Versiones diferentes de una lección adaptadas a grupos de edad o entornos específicos (por ejemplo, una versión de preescolar y una versión de primaria).
 
-## Integraciones
+## Integraciones {#integrations}
 
-Lessons.church funciona con otras herramientas de ChurchApps para ayudarte a entregar contenido:
+Lessons.church funciona con otras herramientas de ChurchApps para ayudarte a entregar el contenido:
 
-- **B1.church** -- Los voluntarios y padres pueden acceder a lecciones próximas y recientes a través de la aplicación B1.
-- **FreeShow** -- Usa el software de presentación FreeShow para mostrar contenido de lecciones en la pantalla.
-- **[FreePlay](https://freeplay.church)** -- Muestra lecciones directamente en un TV usando la aplicación FreePlay para Android TV, Fire TV y Apple TV.
+- **B1.church** -- Los voluntarios abren la lección de su aula desde la pestaña **Lecciones** de la aplicación B1, y los padres ven el contenido para llevar a casa de los grupos vinculados. Las iglesias que usan planes de servicio programan lecciones en B1 Admin.
+- **FreeShow** -- Usa el software de presentación FreeShow para mostrar el contenido de las lecciones en pantalla.
+- **[FreePlay](https://freeplay.church)** -- Muestra lecciones directamente en un televisor con la aplicación FreePlay para Android TV, Fire TV y Apple TV.
+- **Señalización digital** -- Cada aula tiene una URL de feed de lista de reproducción para software de señalización como SignPresenter.
 
-## Secciones de Documentación
+## Secciones de documentación {#documentation-sections}
 
-- [Iniciando](./getting-started/index.md) -- Crea tu cuenta y aprende lo básico
-- [Explorando Contenido](./browsing/index.md) -- Encuentra programas, estudios y lecciones
-- [Aulas](./classrooms/index.md) -- Configura aulas y programa lecciones
-- [Personalización](./customization/index.md) -- Personaliza lecciones para tu iglesia
-- [Presentación](./presenting/index.md) -- Entrega lecciones en clase usando modo de presentador
-- [Administración](./admin/index.md) -- Gestiona programas, estudios y lecciones como administrador
-- [Declaración de Fe](./statement-of-faith.md) -- Creencias centrales y directrices del currículo
+- [Primeros pasos](./getting-started/index.md) -- Crea tu cuenta y aprende lo básico
+- [Explorar contenido](./browsing/index.md) -- Encuentra programas, estudios y lecciones
+- [Aulas](./classrooms/index.md) -- Configura aulas, programa lecciones y compártelas
+- [Personalización](./customization/index.md) -- Adapta las lecciones a tu iglesia
+- [Presentación](./presenting/index.md) -- Entrega lecciones en clase con el Modo de presentador, la aplicación B1 e impresión
+- [Administración](./admin/index.md) -- Administra programas, estudios, lecciones, archivos, complementos y planes anuales como proveedor de contenido
+- [Declaración de fe](./statement-of-faith.md) -- Creencias centrales y directrices del currículo
 
-Para soporte, correo electrónico [support@churchapps.org](mailto:support@churchapps.org).
+Para soporte, escribe a [support@churchapps.org](mailto:support@churchapps.org), o consulta las preguntas frecuentes en [lessons.church/faq](https://lessons.church/faq).

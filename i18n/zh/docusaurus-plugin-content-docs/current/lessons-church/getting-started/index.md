@@ -32,3 +32,4 @@ Lessons.church 完全免费使用。没有订阅费、没有试用期、没有�
 - [创建账号](./creating-account.md) -- 分步注册说明
 - [门户概览](./portal-overview.md) -- 了解教会仪表板的使用方法
 - [设置教室](../classrooms/setting-up-classrooms.md) -- 完成入门后创建您的第一个教室
+- [浏览内容](../browsing/index.md) -- 登录前先浏览课程库

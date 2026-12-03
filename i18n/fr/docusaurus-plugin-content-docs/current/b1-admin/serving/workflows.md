@@ -39,7 +39,7 @@ Ouvrez le [menu de navigation rapide](../introduction.md#getting-around-with-the
 
    La construction des étapes d'un modèle peut prendre un moment. Pendant ce temps, le bouton **Ajouter un flux de travail** affiche **Création...** et ne peut pas être cliqué de nouveau, afin d'éviter tout doublon. Si quelque chose ne fonctionne pas, la page affiche *« Le flux de travail n'a pas pu être créé. Veuillez réessayer. »*
 3. Donnez un **nom** au flux de travail.
-4. Attribuez facultativement une **catégorie** pour regrouper des flux de travail liés. Vous pouvez créer une nouvelle catégorie directement depuis la liste déroulante.
+4. Attribuez facultativement une **catégorie** pour regrouper des flux de travail liés. Choisissez **+ Ajouter une catégorie** au bas de la liste déroulante pour en créer une sur-le-champ (saisissez le **Nom de la nouvelle catégorie** puis cliquez sur la coche), ou cliquez sur le crayon à côté d'une catégorie existante dans la liste pour la renommer. Les flux de travail sans catégorie sont listés sous **Sans catégorie**.
    Pour un flux de travail vierge, vous choisissez aussi sa **finalité** : **Suivi des personnes** (le type habituel) ou **Confirmation d'affectation de service**. La finalité ne peut pas être modifiée après la création du flux de travail.
 5. Laissez le flux de travail **Actif** pour pouvoir y ajouter des personnes, ou réglez-le sur **Inactif** pour le masquer des listes d'ajout à un flux de travail.
 6. Cliquez sur **Enregistrer**.
@@ -55,6 +55,7 @@ Chaque tableau de flux de travail est composé d'**étapes**, affichées sous fo
 Lorsque vous ajoutez ou modifiez une étape, vous pouvez configurer :
 
 - **Nom de l'étape** -- l'en-tête de la colonne (par exemple, « Appel de bienvenue » ou « En attente d'inscription »).
+- **Instructions** -- indications facultatives pour la personne qui traite la carte, comme un script d'appel ou une liste de contrôle. Elles apparaissent en haut de chaque carte de cette étape (voir [Travailler le tableau](#working-the-board)). Laissez vide s'il n'y en a pas. Dupliquer un flux de travail copie les instructions de chaque étape.
 - **Échéance dans (jours)** -- définit automatiquement une date d'échéance lorsqu'une carte entre dans cette étape. Les cartes dépassant leur date d'échéance sont signalées **En retard**.
 - **Responsable par défaut** -- la personne ou le groupe auquel les nouvelles cartes de cette étape sont assignées automatiquement. Lorsque le responsable par défaut est une personne, elle reçoit une notification indiquant qu'une carte lui a été assignée.
 - **Actions automatisées** -- ce que le système fait de lui-même lorsqu'une carte arrive (voir ci-dessous).
@@ -74,18 +75,20 @@ Dans l'éditeur de l'étape, ouvrez **Actions automatisées**, cliquez sur **Ajo
 
 | Action | Ce qu'elle fait |
 |---|---|
+| **Attendre** | Met la carte en pause pendant un nombre de jours avant de continuer (voir ci-dessous). |
 | **Envoyer un courriel** | Envoie à la personne un modèle de courriel de votre choix. Vous pouvez remplacer l'objet. |
 | **Envoyer un texto** | Envoie à la personne un message que vous rédigez, par le [fournisseur de messages texte](../settings/church-settings.md#texting) de votre église. |
-| **Attendre** | Met la carte en pause pendant un nombre de jours avant de continuer (voir ci-dessous). |
 | **Ajouter au groupe** | Ajoute la personne à un [groupe](../groups/index.md) que vous choisissez. |
 | **Retirer du groupe** | Retire la personne d'un groupe que vous choisissez. |
 | **Enregistrer la présence** | Marque la personne présente au moment du service en cours d'un groupe (voir ci-dessous). |
 | **Ajouter au flux de travail** | Inscrit la personne dans un autre flux de travail -- utile pour passer d'un processus à l'autre. |
 | **Ajouter une note** | Consigne une note dans l'historique de la carte. |
-| **Définir un champ** | Met à jour un champ de la fiche de la personne : statut de membre, état civil, genre, ville, province ou code postal. |
-| **Webhook** | Envoie les détails de la carte à une adresse web externe (URL) que vous fournissez, pour la connexion à d'autres systèmes. |
-| **Créer une tâche** | Crée une [tâche](./tasks.md) avec le titre et la description que vous saisissez, assignée à la personne de votre choix. |
+| **Définir un champ** | Met à jour **un** champ de la fiche de la personne : un champ intégré ou l'un des [champs personnalisés](../settings/custom-fields.md) de votre église (voir [Définir un champ](#setting-a-field)). |
+| **Appeler un webhook** | Envoie les détails de la carte à une adresse web (URL) que vous fournissez, pour la connexion à d'autres systèmes (voir [Appeler un webhook](#calling-a-webhook)). |
+| **Créer une tâche** | Crée une [tâche](./tasks.md) avec le **Titre de la tâche** et la description facultative que vous saisissez, assignée à la personne de votre choix. Renseignez **Échéance de la tâche dans (jours)** pour lui donner une date d'échéance. |
 | **Aviser une personne** | Envoie à un membre du personnel ou à un bénévole de votre choix un courriel et une notification B1 concernant la carte (voir ci-dessous). |
+
+L'ordre du tableau suit celui de la liste des types d'actions. Une nouvelle action commence par **Attendre** jusqu'à ce que vous choisissiez un autre type. Les flux de travail de [confirmation d'affectation de service](#serving-assignment-confirmations) proposent une liste légèrement différente, avec **Envoyer une demande de service** à la place de **Envoyer un courriel**, **Envoyer un texto** et **Ajouter au flux de travail**.
 
 Une fois toutes les actions d'une étape terminées, la carte **reste sur cette étape** afin qu'une personne puisse la traiter -- sauf si l'étape comporte un acheminement automatique qui la fait avancer (voir [Étapes entièrement automatisées](#fully-automated-steps)).
 
@@ -95,7 +98,7 @@ Les actions automatisées ne s'exécutent que lorsqu'une carte arrive par le flu
 
 ### Envoyer un courriel {#sending-email}
 
-Choisissez **Envoyer un courriel**, sélectionnez l'un de vos modèles de courriel et, si vous le souhaitez, saisissez un objet personnalisé. Lorsqu'une carte entre dans l'étape, la personne reçoit ce courriel automatiquement. (Si la personne n'a pas d'adresse courriel au dossier, l'étape ignore simplement cette action.) Les [champs de fusion](../settings/email-templates.md#merge-fields) du modèle, comme `{{firstName}}`, sont remplis avec les renseignements de la personne. Si un déclencheur **Don · Créé** a démarré le flux de travail, les champs de don `{{amount}}`, `{{giftDate}}`, `{{fund}}` et `{{receipt}}` sont remplis à partir de ce don, même sur les étapes exécutées après une attente. Voir [Champs de fusion des dons](../settings/email-templates.md#gift-merge-fields).
+Choisissez **Envoyer un courriel**, sélectionnez l'un de vos modèles de courriel et, si vous le souhaitez, saisissez un objet personnalisé. Lorsqu'une carte entre dans l'étape, la personne reçoit ce courriel automatiquement. (Si la personne n'a pas d'adresse courriel au dossier, l'étape ignore simplement cette action.) Les [champs de fusion](../settings/email-templates.md#merge-fields) du modèle, comme `{{firstName}}` ou `{{donorNumber}}`, sont remplis avec les renseignements de la personne. Si un déclencheur **Don · Créé** a démarré le flux de travail, les champs de don `{{amount}}`, `{{giftDate}}`, `{{fund}}` et `{{receipt}}` sont remplis à partir de ce don, même sur les étapes exécutées après une attente. Voir [Champs de fusion des dons](../settings/email-templates.md#gift-merge-fields).
 
 Lorsque le courriel part, l'historique de la carte enregistre **Courriel envoyé**. S'il ne peut pas être envoyé -- par exemple, parce que le courriel de votre église n'est pas encore approuvé ou que la limite quotidienne a été atteinte -- aucune entrée « Courriel envoyé » n'est ajoutée.
 
@@ -117,7 +120,7 @@ Choisissez **Aviser une personne**, cliquez sur **Choisir une personne** et sais
 
 ### Envoyer un texto {#sending-a-text}
 
-Choisissez **Envoyer un texto** et saisissez le **message texte** (jusqu'à 1 600 caractères). Si votre église a enregistré des [modèles de textes](../settings/email-templates.md), une liste **Démarrer à partir d'un modèle** apparaît au-dessus de la zone. En choisir un copie le texte du modèle dans le message, que vous pouvez encore modifier. L'étape conserve sa propre copie ; les modifications ultérieures du modèle ne changent donc pas l'étape. Lorsqu'une carte entre dans l'étape, la personne reçoit ce texte sur son téléphone mobile. Pour personnaliser le message, cliquez sur une puce sous la zone de message -- **Prénom**, **Nom**, **Nom d'affichage** ou **Nom de l'église** -- pour insérer `{{firstName}}`, `{{lastName}}`, `{{displayName}}` ou `{{churchName}}` à l'emplacement de votre curseur. Chacun est rempli avec les renseignements de la personne au moment de l'envoi. Les puces **Montant**, **Date du don**, **Fonds** et **Reçu** insèrent les champs de don, qui ne se remplissent que lorsqu'un déclencheur **Don · Créé** a démarré le flux de travail. Par exemple : `Thanks {{firstName}} for your gift of {{amount}} to {{fund}}!`
+Choisissez **Envoyer un texto** et saisissez le **message texte** (jusqu'à 1 600 caractères). Si votre église a enregistré des [modèles de textes](../settings/email-templates.md), une liste **Démarrer à partir d'un modèle** apparaît au-dessus de la zone. En choisir un copie le texte du modèle dans le message, que vous pouvez encore modifier. L'étape conserve sa propre copie ; les modifications ultérieures du modèle ne changent donc pas l'étape. Lorsqu'une carte entre dans l'étape, la personne reçoit ce texte sur son téléphone mobile. Pour personnaliser le message, cliquez sur une puce sous la zone de message -- **Prénom**, **Nom**, **Nom d'affichage**, **Nom de l'église** ou **Numéro de donateur** -- pour insérer `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}` ou `{{donorNumber}}` à l'emplacement de votre curseur. Chacun est rempli avec les renseignements de la personne au moment de l'envoi. **Numéro de donateur** est le numéro de la fiche de la personne, et reste vide si elle n'en a pas. Les puces **Montant**, **Date du don**, **Fonds** et **Reçu** insèrent les champs de don, qui ne se remplissent que lorsqu'un déclencheur **Don · Créé** a démarré le flux de travail. Par exemple : `Thanks {{firstName}} for your gift of {{amount}} to {{fund}}!`
 
 - Si la personne n'a pas de téléphone mobile au dossier, aucun texte n'est envoyé et l'historique de la carte enregistre **Texto ignoré : aucun téléphone mobile**.
 - Si la personne s'est désabonnée, aucun texte n'est envoyé et l'historique de la carte enregistre **Texto ignoré : désabonné**.
@@ -126,6 +129,41 @@ Choisissez **Envoyer un texto** et saisissez le **message texte** (jusqu'à 1 60
 :::warning
 Les textos sont envoyés par le [fournisseur de messages texte](../settings/church-settings.md#texting) de votre église. Si aucun fournisseur n'est connecté, l'éditeur d'action affiche *« Aucun fournisseur de messages texte n'est configuré »* et les textos ne partiront pas.
 :::
+
+### Définir un champ {#setting-a-field}
+
+Choisissez **Définir un champ**, sélectionnez le **Champ**, puis saisissez la **Valeur** à enregistrer sur la personne de la carte.
+
+- Les **champs intégrés** sont listés en premier, sous leurs noms enregistrés : `membershipStatus`, `maritalStatus`, `gender`, `city`, `state` et `zip`. Ce que vous saisissez dans **Valeur** est enregistré tel quel ; respectez donc l'orthographe utilisée par B1 (par exemple *Member* ou *Regular Attendee*).
+- Les **champs personnalisés** viennent après les champs intégrés et sont listés par nom. Lorsque votre église a des champs personnalisés, la liste se répartit sous les intitulés **Champs de la personne** et **Champs personnalisés**. La zone **Valeur** correspond au type du champ : une liste des options pour les choix multiples, **Oui** ou **Non** pour les champs Oui/Non, un sélecteur de date pour les dates, une zone numérique pour les nombres entiers et décimaux, et une zone de texte pour les champs texte.
+
+Passer à un champ personnalisé, ou en changer, efface la valeur, car la valeur d'un champ personnalisé ne convient qu'à son propre type. Lorsque l'action s'exécute, l'historique de la carte enregistre **Défini** suivi du champ : le nom d'un champ personnalisé, ou le nom enregistré d'un champ intégré.
+
+Si un champ personnalisé est supprimé alors qu'une action l'utilise encore, l'éditeur d'étape affiche *Ce champ personnalisé n'existe plus, donc rien ne sera défini. Choisissez un autre champ.* Tant que vous n'avez pas choisi un autre champ, l'action échoue à chaque exécution. L'échec est consigné dans l'historique de la carte, et les autres actions de l'étape s'exécutent tout de même.
+
+### Appeler un webhook {#calling-a-webhook}
+
+Choisissez **Appeler un webhook** et collez l'adresse de l'autre système dans **URL du webhook (https)**. Lorsqu'une carte entre dans l'étape, B1 envoie une seule requête HTTP `POST` à cette adresse, avec un en-tête `Content-Type: application/json` et ce corps JSON :
+
+```json
+{
+  "cardId": "a1b2c3d4e5f",
+  "workflowId": "g6h7i8j9k0l",
+  "stepId": "m1n2o3p4q5r",
+  "personId": "Pq7Rs2Tu4Vw",
+  "personName": "Jordan Rivera"
+}
+```
+
+`cardId`, `workflowId` et `stepId` identifient la carte et l'étape où elle se trouve. `personId` et `personName` sont l'identifiant et le nom de la personne concernée par la carte. (Pour la rare carte qui concerne autre chose, comme le groupe d'un déclencheur **Groupe · Créé**, ces champs contiennent l'identifiant et le nom de cet enregistrement.) Ces cinq champs sont tout ce que B1 envoie.
+
+:::warning
+Cette requête **n'est pas signée**. Elle ne comporte ni en-tête de signature ni secret partagé ; le système destinataire ne peut donc pas vérifier que l'appel vient de B1. Si vous avez besoin d'une livraison signée et relancée en cas d'échec, créez plutôt un webhook sous **Paramètres → Développeur → Webhooks**. Voir [Paramètres du développeur](../integrations/developer-settings.md#webhooks). Ces webhooks se déclenchent lorsque des enregistrements changent dans B1 (une personne est ajoutée, un formulaire est soumis, etc.), et non lorsqu'une carte entre dans une étape.
+:::
+
+- L'adresse doit commencer par `https` et être accessible depuis Internet public. B1 n'appelle pas `localhost`, les noms d'hôte se terminant par `.local` ou `.internal`, ni toute adresse qui correspond à une IP privée, de boucle locale, de liaison locale ou de métadonnées cloud. Une adresse qui échoue à cette vérification est ignorée : rien n'est envoyé et rien n'est ajouté à l'historique de la carte.
+- B1 envoie la requête une fois et attend jusqu'à 10 secondes qu'elle se termine. Il ne suit pas les redirections et ne réessaie pas.
+- Lorsque la requête se termine, l'historique de la carte enregistre **Webhook envoyé**, quel que soit le code de statut renvoyé par l'autre système. Si la requête ne peut pas aboutir (par exemple, la connexion échoue ou expire), l'échec est consigné dans l'historique de la carte, et les autres actions de l'étape s'exécutent tout de même.
 
 ### Attendre quelques jours (séquences goutte-à-goutte) {#waiting-a-few-days-drip-sequences}
 
@@ -142,7 +180,7 @@ Une **attente** au tout début d'une étape est un moyen simple de « retenir »
 
 Plusieurs méthodes permettent de placer des personnes sur un tableau :
 
-- **Depuis le tableau** -- Cliquez sur **Ajouter une carte** au bas d'une colonne d'étape et choisissez une personne. Vous pouvez aussi choisir un groupe ; chaque membre de ce groupe est alors ajouté comme carte.
+- **Depuis le tableau** -- Cliquez sur **Ajouter une carte** au bas d'une colonne d'étape et choisissez une personne. La recherche de personnes démarre dès que vous saisissez un nom. Si personne ne correspond et que vous pouvez modifier les personnes, la recherche affiche **Aucun enregistrement trouvé** avec un lien **Ajouter une nouvelle personne**, afin que vous puissiez créer la personne et ajouter sa carte en une seule étape. Vous pouvez aussi choisir un groupe ; chaque membre de ce groupe est alors ajouté comme carte.
 - **Depuis la fiche d'une personne** -- Utilisez **Ajouter au flux de travail** sur la page d'une personne pour l'inscrire dans un flux.
 - **Depuis la recherche de personnes** -- Sélectionnez plusieurs personnes et utilisez l'action groupée **Ajouter au flux de travail** pour toutes les ajouter d'un coup.
 - **Automatiquement avec un déclencheur** -- Ajoutez des personnes lorsqu'un événement survient, comme la soumission d'un formulaire ou un premier don (voir [Déclencheurs](#triggers) ci-dessous).
@@ -153,26 +191,33 @@ Ajouter quelqu'un manuellement, ou avec une action d'étape **Ajouter au flux de
 
 Ouvrez un flux de travail pour voir son tableau. Chaque carte affiche le nom de la personne, la personne à qui elle est assignée, et une puce d'échéance ou de statut (**En retard** ou **En veille**). Une colonne d'étape affiche aussi de petits badges pour les actions automatisées qu'elle exécute, ainsi que des annotations pour son acheminement, ce qui donne une vue d'ensemble du cheminement des cartes. Dans chaque colonne, la carte qui est entrée le plus récemment dans l'étape se trouve en haut.
 
+Une fois le tableau alimenté, deux menus au-dessus de celui-ci modifient l'affichage :
+
+- Le menu de tri -- **Plus récent d'abord** (par défaut), **Plus ancien d'abord**, **Prénom** ou **Nom**. Le tri s'applique dans chaque colonne.
+- Le filtre par responsable -- **Toutes les cartes** (par défaut), **Mes cartes** (cartes qui vous sont assignées), **Non assignées**, ou une personne ou un groupe qui a des cartes sur ce tableau. Modifier ce filtre désélectionne toutes les cartes que vous aviez choisies.
+
 - **Déplacer une carte** -- Faites glisser une carte d'une colonne à la suivante à mesure que la personne progresse.
 - **Ouvrir une carte** -- Double-cliquez sur une carte (ou cliquez dessus) pour ouvrir son tiroir de détails, où vous pouvez changer d'étape, la réassigner, ajouter des notes et consulter ce qui s'est déjà passé.
 
+Si l'étape de la carte comporte des [instructions](#building-the-board-with-steps), elles apparaissent dans un encadré grisé en haut du tiroir, afin que la personne qui a la carte voie quoi faire à cette étape. Une carte ajoutée par un [déclencheur](#triggers) affiche aussi **Ajouté par le déclencheur :** suivi du nom du déclencheur.
+
 Depuis le tiroir de la carte, vous pouvez :
 
-- **Assigner** la carte à une autre personne ou à un autre groupe.
-- **Mettre en veille** la carte pendant 1 jour, 3 jours ou 1 semaine pour masquer temporairement son échéance.
+- **Assigner** la carte à une autre personne ou à un autre groupe. La nouvelle personne responsable reçoit une notification indiquant qu'une carte lui a été assignée, sauf si vous vous assignez la carte à vous-même.
+- **Mettre en veille** la carte pendant 1 jour, 3 jours ou 1 semaine pour masquer temporairement son échéance, ou choisissez **Choisir une date…** et sélectionnez un jour dans la fenêtre **Mettre en veille jusqu'au** (demain ou plus tard), puis cliquez sur **Mettre en veille**. La carte se réveille au début de ce jour.
 - **Renvoyer** à l'étape précédente ou **Passer** à l'étape suivante.
 - **Épingler l'assignation** -- conserver le même responsable sur la carte même lorsqu'elle passe d'une étape à l'autre. Par défaut, déplacer une carte vers une nouvelle étape la réassigne au responsable par défaut de cette étape ; l'épingler maintient la personne actuelle responsable du début à la fin.
 - **Terminer** la carte pour la clore, ou choisir un bouton de **Résultat** si l'étape en comporte (voir [Acheminement](#routing-cards-with-outcomes-and-conditions)).
 - **Retirer la carte** -- la sortir du tableau sans la terminer, par exemple lorsqu'une personne a été ajoutée par erreur. Après confirmation, la carte est fermée et retirée de la liste de tout le monde. Aucun résultat, aucun acheminement ni aucune action d'étape ne s'exécute, et son historique est conservé avec une entrée **Retirée**. Pour une carte de [confirmation d'affectation de service](#serving-assignment-confirmations), la retirer ferme la demande de la même façon.
 - **Ajouter des notes** et consulter l'**Activité** de la carte -- un journal des actions automatisées exécutées (courriels envoyés, attentes, etc.), chacune avec la date et l'heure où elle a eu lieu.
 
-Pour une carte concernant une personne, le tiroir affiche aussi le téléphone mobile et le courriel de cette personne sous forme de liens sur lesquels vous pouvez cliquer pour lui téléphoner ou lui écrire, ainsi qu'un lien **Voir le profil** si vous avez l'autorisation de consulter les personnes. La personne à qui la carte est assignée voit le téléphone et le courriel même sans accès aux Personnes.
+Pour une carte concernant une personne, le tiroir affiche aussi le téléphone mobile et le courriel de cette personne sous forme de liens sur lesquels vous pouvez cliquer pour lui téléphoner ou lui écrire, ainsi qu'un lien **Voir le profil** si vous avez l'autorisation de consulter les personnes. La personne à qui la carte est assignée voit le téléphone et le courriel même sans accès aux Personnes. Si vous pouvez modifier les membres de groupes, cliquer sur l'adresse courriel ouvre la fenêtre **Courriel**, où vous pouvez charger un modèle enregistré et envoyer depuis B1 (voir [Écrire un courriel à une personne](../people/adding-people.md#emailing-a-person)) ; sinon, cela ouvre votre propre application de courriel.
 
 Les notes sont enregistrées avec la carte. Toute personne pouvant ouvrir la carte -- y compris la personne ou le groupe auquel elle est assignée -- peut lire les notes et ajouter les siennes. Les personnes qui ne peuvent pas ouvrir la carte ne voient pas ses notes.
 
 ### Actions groupées {#bulk-actions}
 
-Cochez les cases de plusieurs cartes pour agir sur elles ensemble. Pour sélectionner toutes les cartes d'une étape d'un coup, cochez la case **Tout sélectionner** dans l'en-tête de la colonne de cette étape ; recochez-la pour tout désélectionner. Une barre d'outils apparaît et vous permet de **Terminer**, **Mettre en veille**, **Assigner** (réassigner) ou **Déplacer vers…** une autre étape pour toutes les cartes sélectionnées à la fois.
+Cochez les cases de plusieurs cartes pour agir sur elles ensemble. Pour sélectionner toutes les cartes d'une étape d'un coup, cochez la case **Tout sélectionner** dans l'en-tête de la colonne de cette étape ; recochez-la pour tout désélectionner. Une barre d'outils apparaît et vous permet de **Terminer**, **Mettre en veille** (y compris **Choisir une date…**), **Assigner** (réassigner) ou **Déplacer vers…** une autre étape pour toutes les cartes sélectionnées à la fois.
 
 ## Acheminer les cartes avec des résultats et des conditions {#routing-cards-with-outcomes-and-conditions}
 
@@ -212,31 +257,65 @@ Combinez cela avec **Attendre** : *Envoyer un courriel de bienvenue → Attendre
 
 ## Déclencheurs {#triggers}
 
-Les déclencheurs ajoutent automatiquement des personnes à un flux de travail lorsqu'un événement survient, de sorte que vous n'avez jamais à ajouter les cartes à la main. Sur le tableau d'un flux de travail, cliquez sur l'onglet **Déclencheurs**, puis sur **Ajouter un déclencheur**. Il en existe deux types :
+Les déclencheurs ajoutent automatiquement des personnes à un flux de travail lorsqu'un événement survient, de sorte que vous n'avez jamais à ajouter les cartes à la main. Sur le tableau d'un flux de travail, cliquez sur l'onglet **Déclencheurs**, puis sur **Ajouter un déclencheur**. Donnez au déclencheur un **Nom** (il apparaît sur chaque carte qu'il crée sous **Ajouté par le déclencheur :**), puis choisissez l'un des deux types avec le commutateur en haut -- **Lorsque quelque chose se produit** ou **Selon un calendrier**. Le type ne peut pas être modifié une fois le déclencheur enregistré. Ajouter, modifier, suspendre et supprimer des déclencheurs nécessite l'autorisation de gérer les flux de travail (voir [Qui peut faire quoi](#who-can-do-what)).
 
 ### Déclencheurs d'événement {#event-triggers}
 
-Ils se déclenchent dès qu'un enregistrement change dans B1. Choisissez l'événement, puis ajoutez facultativement des **conditions** afin que seules les personnes correspondantes soient ajoutées :
+Ils se déclenchent dès qu'un enregistrement change dans B1. Sous **Lorsque cela se produit**, choisissez l'événement :
 
-- **Personne · Créée / Modifiée** -- par exemple, ajouter toute personne dont le statut devient *Visiteur* ou *Invité* (le statut attribué aux personnes qui s'inscrivent elles-mêmes).
-- **Don · Créé** -- par exemple, ajouter un premier don ou un don important à un flux de remerciement (en fonction du montant, du fonds ou du mode de paiement).
-- **Groupe · Membre ajouté** / **Groupe · Créé**.
-- **Formulaire · Soumis** -- ajouter toute personne qui soumet un formulaire choisi (idéal pour une carte « Je suis nouveau » ou « Connexion »).
+| Événement | La carte concerne | Champs sur lesquels vous pouvez filtrer |
+|---|---|---|
+| **Personne · Créée** / **Personne · Modifiée** | la personne | **Statut de membre**, **Genre**, **État civil** |
+| **Don · Créé** | le donateur | **Montant**, **Mode de paiement**, **Premier don** (Oui/Non), **Statut de membre du donateur**, **Fonds** |
+| **Don récurrent · Créé** | le donateur | **Montant**, **Fonds**, **Fréquence** (**Hebdomadaire**, **Toutes les 2 semaines**, **Mensuelle**, **Trimestrielle**, **Annuelle**) |
+| **Groupe · Membre ajouté** / **Groupe · Membre retiré** / **Groupe · Demande d'adhésion** | le membre | **Groupe**, **Nom du groupe** |
+| **Groupe · Créé** | le groupe | **Nom du groupe**, **Catégorie** |
+| **Formulaire · Soumis** | la personne concernée par le formulaire, sinon la personne connectée qui l'a soumis. Une soumission liée à personne reçoit une carte portant le nom de l'auteur ou du formulaire | **Formulaire**, **Statut de membre de l'auteur** |
+| **Présence · Enregistrée** | la personne pointée | **Groupe**, **Statut de membre** |
+| **Événement · Inscription créée** / **Événement · Inscription annulée** | la personne inscrite | **Événement**, **Statut de membre de l'inscrit** |
+| **Liste · Membre ajouté** / **Liste · Membre retiré** | la personne | **Liste**, **Nom de la liste** |
+
+Quelques exemples : ajouter toute personne dont le statut devient *Visiteur* ou *Invité* (le statut attribué aux personnes qui s'inscrivent elles-mêmes) avec **Personne · Modifiée** ; ajouter un premier don ou un don important à un flux de remerciement avec **Don · Créé** ; remercier un donateur qui s'engage à donner régulièrement avec **Don récurrent · Créé** (il se déclenche une fois, lors de la configuration initiale du don récurrent, et non lorsqu'il est modifié ensuite) ; ou transformer un formulaire « Je suis nouveau » en suivi avec **Formulaire · Soumis**.
+
+Sous **Uniquement si**, ajoutez des conditions afin que seuls les enregistrements correspondants démarrent une carte. Chaque ligne de condition comporte un **Champ**, un **Opérateur** et une **Valeur** : les champs texte proposent *est*, *n'est pas*, *contient*, *est l'un de* et *n'est aucun de* ; les nombres proposent *est*, *n'est pas*, *supérieur à*, *inférieur à*, *au moins* et *au plus* ; et les champs à choix comme Fonds, Groupe ou Statut de membre proposent *est*, *n'est pas*, *est l'un de* et *n'est aucun de*, avec une liste déroulante des valeurs de votre église. Choisissez **Respecter TOUTES les conditions** ou **Respecter AU MOINS UNE condition** pour déterminer la combinaison de plusieurs lignes. Sans ligne, le déclencheur *« S'exécute pour chaque événement correspondant. »*
 
 ### Déclencheurs de calendrier {#schedule-triggers}
 
-Ils s'exécutent de façon récurrente -- quotidiennement, hebdomadairement, mensuellement ou annuellement -- selon un ensemble de conditions. Utilisez-les pour des démarches liées au temps, comme *toutes les personnes dont c'est l'anniversaire aujourd'hui* (Date de naissance · Jour du mois = **Aujourd'hui**, avec le mois réglé sur **Mois en cours**) ou un contrôle *mensuel*. Même sans **Une seule fois par personne**, un déclencheur de calendrier n'ajoutera pas la même personne à nouveau pendant une même période de répétition (un jour, une semaine, un mois ou une année, selon sa fréquence d'exécution).
+Ils s'exécutent de façon récurrente -- choisissez **Quotidien**, **Hebdomadaire**, **Mensuel** ou **Annuel** sous **Se répète** -- selon un ensemble de conditions. Utilisez-les pour des démarches liées au temps, comme *toutes les personnes dont c'est l'anniversaire aujourd'hui* (Date de naissance · Jour du mois = **Aujourd'hui**, avec le mois réglé sur **Mois en cours**) ou un contrôle *mensuel*. Même sans **Une seule fois par personne**, un déclencheur de calendrier n'ajoutera pas la même personne à nouveau pendant une même période de répétition (un jour, une semaine, un mois ou une année, selon sa fréquence d'exécution).
 
-Pour tout déclencheur, vous pouvez aussi définir :
+Les conditions d'un déclencheur de calendrier utilisent le même éditeur de conditions que l'[acheminement automatique](#automatic-routing-conditional), y compris les conditions de date, de dons et d'attributs personnels. Enregistrez d'abord le déclencheur ; la zone **Conditions** propose alors **Ajouter une condition**, et chaque condition enregistrée apparaît comme une pastille que vous pouvez retirer. Un déclencheur de calendrier sans condition ne correspond à personne ; ajoutez donc toujours au moins une condition.
 
-- L'**Étape de départ** sur laquelle atterrit la nouvelle carte (par défaut, la première étape).
-- **Une seule fois par personne** -- afin que la même personne ne soit pas ajoutée au flux deux fois par le déclencheur. Avec cette option activée, toute personne ayant déjà une carte dans ce flux est ignorée.
+Les déclencheurs de calendrier s'exécutent tôt chaque jour, dans le [fuseau horaire](../settings/church-settings.md#time-zone) de votre église, dans les deux heures suivant minuit. Une règle quotidienne d'anniversaire ajoute donc les personnes le jour de leur anniversaire dans votre calendrier local, et non la veille.
+
+### Paramètres de chaque déclencheur
+
+- L'**Étape de départ** sur laquelle atterrit la nouvelle carte (par défaut, **Première étape**).
+- **Une seule fois par personne** -- afin que la même personne ne soit pas ajoutée au flux deux fois par le déclencheur. Avec cette option activée (par défaut), toute personne ayant déjà une carte dans ce flux est ignorée.
   - **Ajouter à nouveau après la fermeture de sa carte** -- apparaît lorsque **Une seule fois par personne** est activé. Cochez-la pour que le déclencheur puisse ajouter de nouveau une personne une fois sa carte précédente dans ce flux fermée. Une personne n'a jamais deux cartes ouvertes dans le flux en même temps. Utilisez cette option pour des événements qui peuvent se produire plusieurs fois, comme un invité de retour ou un processus annuel.
 - **Actif** -- activez ou désactivez le déclencheur sans le supprimer.
 
 :::tip
 Associez un déclencheur **Formulaire · Soumis** au modèle **Suivi d'un nouveau visiteur** pour transformer votre formulaire « Carte de contact » ou « Je suis nouveau » en un parcours de suivi automatique.
 :::
+
+### Gérer les déclencheurs {#managing-triggers}
+
+L'onglet **Déclencheurs** répertorie chaque déclencheur avec son événement (ou **Selon un calendrier · Hebdomadaire**, etc.) et un résumé de ses conditions, comme *Respecter TOUTES les conditions (2)*. Cliquez sur un déclencheur pour le modifier. Les icônes de chaque ligne vous permettent de :
+
+- **Exécuter maintenant** -- appliquer le déclencheur aux personnes qui correspondent déjà, au lieu d'attendre le prochain événement. Pour un déclencheur de calendrier, cela applique la règle immédiatement. Pour **Personne · Créée** ou **Personne · Modifiée**, il vérifie chaque personne de votre annuaire par rapport aux conditions. Pour **Groupe · Membre ajouté** ou **Liste · Membre ajouté**, il ajoute les membres actuels du groupe ou de la liste nommé dans une condition **Groupe** ou **Liste** (le déclencheur doit en avoir une). Les autres types d'événements ne peuvent pas être exécutés à la demande. Une fois terminé, un message indique *« Appliqué à 12 personnes ; 3 ignorées (déjà dans le flux). »* **Une seule fois par personne** et la règle de période de répétition s'appliquent toujours.
+- **Suspendre l'automatisation** -- arrêter le déclencheur sans le supprimer. La suspension met aussi en attente les exécutions qui attendent encore, et la ligne affiche un badge **Suspendu**. **Reprendre l'automatisation** le réactive et laisse poursuivre les exécutions en attente.
+- L'icône de corbeille supprime le déclencheur. Les cartes qu'il a déjà créées restent sur le tableau, marquées *(déclencheur supprimé)*.
+
+### Historique d'exécution {#execution-history}
+
+Sous la liste des déclencheurs, **Historique d'exécution** enregistre chaque fois qu'un déclencheur s'est déclenché, avec **Quand**, le **Déclencheur** concerné, la **Personne** visée, un **Statut** et le nombre de **Tentatives** nécessaires. Cliquez sur **Actualiser** pour mettre la liste à jour. Les statuts sont :
+
+- **Réussi** -- la carte a été créée.
+- **En attente** -- la première tentative a échoué et B1 réessaiera ; les nouvelles tentatives suivent environ 5 minutes, 30 minutes, 2 heures, 12 heures et 24 heures plus tard.
+- **Échoué** -- six tentatives ont échoué. Passez la souris sur le statut pour voir la dernière erreur, puis cliquez sur **Réessayer** une fois la cause corrigée.
+- **Suspendu** -- l'exécution est en attente parce que son déclencheur a été suspendu (ou que vous avez suspendu cette exécution). Utilisez **Reprendre** pour la laisser continuer, **Réessayer** pour la tenter immédiatement, ou **Suspendre** sur une exécution en attente pour la retenir.
+
+Une exécution réessayée ne crée jamais une deuxième carte pour la même personne : si la carte existe déjà, l'exécution est marquée comme réussie et rien n'est ajouté.
 
 ## Confirmations d'affectation de service {#serving-assignment-confirmations}
 
@@ -282,10 +361,23 @@ Ouvrez un flux de travail et cliquez sur **Rapports** pour voir les statistiques
 
 Utilisez-les pour repérer les goulets d'étranglement -- par exemple, une étape où les cartes s'accumulent sans jamais avancer.
 
+## Qui peut faire quoi {#who-can-do-what}
+
+L'accès aux flux de travail provient de la section **Tâches** des autorisations d'un rôle (voir [Rôles et autorisations](../settings/roles-permissions.md)), selon trois niveaux :
+
+| Vous voulez... | Nécessite |
+|---|---|
+| Traiter les cartes qui vous sont assignées (ou à vos groupes) depuis **Mon travail**, ajouter des notes, les terminer | Rien de plus -- tout membre du personnel connecté dispose de **Mon travail** |
+| Ouvrir la liste des **Flux de travail**, ouvrir les tableaux, lire les cartes, voir les déclencheurs et les rapports | Autorisations **Consulter** les tâches et flux de travail |
+| Glisser et modifier n'importe quelle carte, ajouter des cartes, utiliser les actions groupées, renommer ou supprimer des tâches | Autorisations **Modifier** les tâches et flux de travail (cartes et tâches) |
+| Ajouter, modifier, dupliquer ou supprimer des flux de travail et des étapes, configurer les actions et l'acheminement, gérer les déclencheurs, exécuter ou suspendre l'automatisation | Autorisation **Admin** (gestion) des tâches et flux de travail |
+
+Sans le niveau de consultation, la page Flux de travail affiche *« Vous n'avez pas accès à cette section. »*, et une carte ouverte depuis **Mon travail** n'a ni lien **Ouvrir le tableau du flux de travail** ni liste d'étapes. Créer un flux de travail **Confirmation d'affectation de service** à partir de son modèle exige aussi l'autorisation d'envoyer des textos, car le modèle comprend une étape de texto.
+
 ## Articles connexes {#related-articles}
 
 - [Tâches](./tasks.md) -- les actions individuelles sur lesquelles reposent les cartes des flux de travail
 - [Formulaires](../forms/index.md) -- créez les formulaires qui peuvent déclencher des flux de travail
-- [Groupes](../groups/index.md) -- les groupes dans lesquels une action « Ajouter au groupe » peut placer des personnes
+- [Groupes](../groups/index.md) -- les groupes dans lesquels une action **Ajouter au groupe** peut placer des personnes
 - [Plans de service](./plans.md) -- choisissez un flux de confirmation pour les demandes de service d'un plan
 - [Rôles et autorisations](../settings/roles-permissions.md) -- contrôlez qui peut consulter, modifier et gérer les flux de travail

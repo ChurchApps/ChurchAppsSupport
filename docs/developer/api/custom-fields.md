@@ -11,6 +11,10 @@ Churches add their own fields to person records in B1 Admin, such as a backgroun
 
 </div>
 
+:::info
+Since November 2026, churches define custom fields in B1 Admin with [customization packs](../../b1-admin/settings/customizations.md), and fields can belong to groups, funds, donations and other records as well as people. The person resources on this page still work: they read and write the same person fields. For other object types, and for a pack's own fields, use the [Custom Fields and Custom Field Values endpoints](./endpoints/membership.md#custom-fields). A field a pack owns can only be changed through the pack, so changing or deleting one here needs the **Edit Church Settings** permission, and deleting it archives it instead.
+:::
+
 <div class="prereqs">
 <h4>Before You Begin</h4>
 

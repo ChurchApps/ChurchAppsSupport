@@ -28,7 +28,7 @@ B1 Admin se integra directamente con [Lessons.church](https://lessons.church) pa
 ¿Quiere ver la configuración completa de principio a fin? Nuestra **<a href="/guides/freeplay-b1admin" target="_blank">guía paso a paso</a>** explica cómo vincular proveedores, programar una lección y conectar FreePlay al televisor de su salón, con videos breves y pasos escritos que puede marcar a medida que avanza.
 :::
 
-## Paso 1: vincule su cuenta de Lessons.church {#step-1--link-your-lessonschurch-account}
+## Paso 1: vincule su cuenta de Lessons.church {#link-your-lessonschurch-account}
 
 Esta es una configuración única por ministerio. Debe conectar su cuenta de Lessons.church antes de poder explorar y programar contenido.
 
@@ -45,7 +45,31 @@ Esta es una configuración única por ministerio. Debe conectar su cuenta de Les
 La sección Proveedores de contenido es por ministerio. Si administra varios ministerios (por ejemplo, Infantil y Jóvenes), deberá vincular Lessons.church por separado en cada uno.
 :::
 
-Lessons.church no es la única opción. La misma lista **Vincular nuevo proveedor** también ofrece otras fuentes de currículo y archivos, como SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive y OneDrive. Vincúlelos de la misma forma, y aparecerán como proveedores a los que puede cambiar al seleccionar una lección.
+Lessons.church no es la única opción. La misma lista **Vincular nuevo proveedor** también ofrece otras fuentes de currículo y archivos, como SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive y OneDrive. Vincúlelos de la misma forma, y aparecerán como proveedores a los que puede cambiar al seleccionar una lección. Los proveedores que necesitan inicio de sesión usan uno de dos flujos: un código de dispositivo que ingresa en el sitio del proveedor (como Lessons.church arriba), o una ventana emergente de inicio de sesión (permita las ventanas emergentes para B1 Admin si el diálogo indica *"No se pudo abrir la ventana emergente. Permita las ventanas emergentes para este sitio."*). Un proveedor que no necesita cuenta se vincula en cuanto lo elige.
+
+### Administrar proveedores vinculados {#managing-linked-providers}
+
+Cada proveedor vinculado aparece en la tarjeta **Proveedores de contenido** con su logotipo, la palabra **Vinculado** y, en las cuentas que caducan, la fecha **Vence:**. Cuando un inicio de sesión ha caducado, la línea dice **Token vencido: vuelva a vincular** en su lugar, y las lecciones de ese proveedor dejan de cargarse hasta que lo corrija.
+
+- Haga clic en el icono **Actualizar** para volver a iniciar sesión en el proveedor sin desvincularlo. Úselo cuando vea **Token vencido** o cuando el contenido del proveedor deje de aparecer.
+- Haga clic en **Desvincular** para desconectar el proveedor de este ministerio. Los planes que ya contienen sus lecciones conservan su orden de servicio, pero las lecciones nuevas no se pueden explorar hasta que vuelva a vincularlo.
+- **Vincular nuevo proveedor** solo ofrece los proveedores que aún no están vinculados.
+
+### Agregar un proveedor personalizado {#adding-a-custom-provider}
+
+Si su iglesia publica su propia biblioteca de medios como un archivo de configuración de proveedor (un archivo `.json` alojado en una dirección `https://`), puede agregarlo a la lista **Vincular nuevo proveedor** de todos los ministerios de su iglesia. Necesita el permiso **Edit Church Settings**.
+
+1. Abra la sección Proveedores de contenido de Settings. Haga clic en **Proveedores personalizados** al final de la ventana **Vincular nuevo proveedor**, o elija **Settings > Settings** en el [menú Salto](../introduction.md#getting-around-with-the-jump-menu) y haga clic en **Proveedores de contenido** en la lista de la izquierda.
+2. Haga clic en **Agregar proveedor**.
+3. Escriba la dirección del archivo en **URL de configuración** y haga clic en **Agregar proveedor**. B1 Admin carga y revisa el archivo primero. Una dirección que no empieza con `https://`, o un archivo que no es una configuración de proveedor válida, se rechaza con un mensaje que explica por qué.
+
+El proveedor aparece después en la lista **Vincular nuevo proveedor** de cada ministerio, y en su tarjeta **Proveedores de contenido** una vez vinculado, con una etiqueta **Personalizado**. Vincúlelo como cualquier otro proveedor.
+
+De vuelta en la sección Proveedores de contenido de Settings, cada proveedor personalizado aparece con su nombre y dirección. Una etiqueta **No se pudo acceder a la URL** indica que B1 Admin no pudo cargar el archivo la última vez que lo intentó. Haga clic en **Actualizar configuración** después de cambiar el archivo para que B1 Admin tome la nueva versión, o en **Eliminar** para quitar el proveedor de su iglesia.
+
+:::info
+El formato del archivo del proveedor se describe en la [guía de proveedores personalizados](https://github.com/ChurchApps/Packages/blob/main/content-providers/CUSTOM_PROVIDERS.md) (el enlace **Learn how to create one** del formulario de agregar). El mismo archivo también se puede agregar a un televisor de FreePlay; consulte [Agregar un proveedor personalizado](../../freeplay/content-providers/connecting-providers.md#adding-a-custom-provider) en la documentación de FreePlay. Los proveedores personalizados que agregue aquí también aparecen en la página **Proveedores** de FreePlay Admin, y los que agregue allí aparecen aquí (consulte [Proveedores personalizados](../../freeplay/scheduled-mode/building-playlists.md#custom-providers)).
+:::
 
 ## Paso 2: programe una lección {#step-2--schedule-a-lesson}
 
@@ -169,3 +193,5 @@ Puede copiar y enviar directamente a su proveedor de currículo el mensaje sigui
 - [Personalizar lecciones](/docs/lessons-church/customization/customizing-lessons)
 - [FreePlay: reproducir lecciones en el televisor del salón](/docs/freeplay/content-providers/playing-content)
 - [Guía de programación de Lessons.church](/docs/lessons-church/classrooms/scheduling-lessons)
+- [Enseñar desde la app B1](/docs/lessons-church/presenting/b1-teacher-view)
+- [Páginas del salón, feeds y grupos de B1](/docs/lessons-church/classrooms/sharing-and-feeds)

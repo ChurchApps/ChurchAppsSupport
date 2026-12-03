@@ -132,6 +132,9 @@ description: "在 B1 Admin 中一次更新多位人员的会员状态、婚姻�
 
 你无法选取自己，因此也无法批量删除或批量编辑你自己的记录。
 
+## 撤销批量操作
+
+**Set Membership Status**（设置会员状态）、**Set Marital Status**（设置婚姻状况）、**Set Gender**（设置性别）、**Set Directory Opt-Out**（设置通讯录退出）、**Set Campus**（设置校区）、**Add to Group**（加入小组）、**Remove from Group**（从小组移除）和 **Delete**（删除）各自都会被记录为一个批次。如果其中某项操作套用到了错误的人员，拥有 **Edit Church Settings**（编辑教会设置）权限的管理员可以打开**设置 > Batches**，找到该批次（例如 *Bulk update 42 people*），并在 30 天内点击 **Undo**（撤销），将所有受影响的记录恢复原状。若有人在批量操作之后编辑过某笔记录，该记录会被跳过。**Set Custom Field**（设置自定义栏位）与 **Add to Workflow**（加入工作流程）不会被记录为批次。参见[批次](../settings/batches.md)。
 
 ## 最佳实践 {#best-practices}
 

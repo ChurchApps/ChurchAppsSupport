@@ -107,7 +107,7 @@ Gamitin kapag walang browser ang device. Tinukoy ng RFC 8628.
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 
@@ -143,7 +143,7 @@ Nagre-rotate ang mga refresh token, ngunit hindi agad itinatapon ang luma. Kung 
 
 Ang access token ay isang JWT na inisyu ng B1 na kapareho ng nakukuha ng user mula sa `POST /membership/users/login` -- parehong modular permission claim, parehong `checkAccess` behavior sa bawat controller -- **maliban** na ang permission array ay sinala ayon sa mga ipinagkaloob na scope sa oras ng paglikha. Ang scoped na access token ay hindi kayang gawin ang anumang hindi kayang gawin ng katulad na scoped na API key, at walang hiwalay na "OAuth path" sa anumang controller; hindi alam ng `actionWrapper` kung ang bearer ay tao, API key, o OAuth client.
 
-## Connected Apps (Para sa User)
+## Connected Apps (Para sa User) {#connected-apps-user-facing}
 
 Mula sa pananaw ng church admin, ang "Connected Apps" ay ang listahan ng mga app na nabigyan ng access sa kanilang simbahan. Ang bawat hanay ay isang buhay na pares ng `(OAuthClient, OAuthToken)`.
 

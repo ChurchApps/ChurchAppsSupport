@@ -1,13 +1,13 @@
 ---
 title: "Visualizzazione delle lezioni"
-description: "Come aprire una lezione su Lessons.church, leggere sezioni e azioni per ruolo, trovare i download e cambiare sede per fascia d'età prima della lezione."
+description: "Guida alla pagina di una lezione su Lessons.church: il pulsante Inizia lezione, il selettore di sede, i link delle sezioni, le azioni per ruolo, le anteprime multimediali, i download, la stampa ed esportazione OLF."
 ---
 
 # Visualizzazione delle lezioni
 
 <div class="article-intro">
 
-Ogni lezione su Lessons.church è una sessione di insegnamento completa con contenuti strutturati, materiali scaricabili e supporto per molteplici fasce d'età. Questa guida spiega come navigare e utilizzare la pagina di una lezione per prepararti alla tua classe.
+Ogni lezione su Lessons.church è una sessione di insegnamento completa con contenuti strutturati, materiali scaricabili e supporto per molteplici fasce d'età. Questa guida spiega ogni parte della pagina di una lezione, così puoi prepararti alla tua classe.
 
 </div>
 
@@ -27,57 +27,55 @@ Per visualizzare una lezione, naviga attraverso la gerarchia dei contenuti:
 2. Seleziona uno **studio** dalla pagina del programma.
 3. Clicca sulla **lezione** che vuoi visualizzare dalla pagina dello studio.
 
-## Cosa vedrai
+Puoi anche arrivare a una lezione dalla [ricerca](./searching.md), dal programma di una classe o dalla pagina pubblica di una classe.
 
-La pagina della lezione è organizzata in diverse aree:
+## L'intestazione della lezione
 
-### Video
+In cima alla pagina compaiono il programma e lo studio come link di navigazione, il titolo della lezione, la sua descrizione e l'immagine della lezione. Il pulsante **Inizia lezione** apre la [Modalità presentatore](../presenting/presenter-mode.md), una presentazione a schermo intero dei video e delle diapositive della lezione per lo schermo della classe.
 
-Se la lezione include un video, appare in cima alla pagina. Clicca per riprodurlo direttamente nel browser. I video vengono spesso utilizzati come segmento principale di insegnamento, specialmente per il ministero dei bambini.
+## La barra laterale
 
-### Sezioni e ruoli
+La colonna sinistra resta visibile mentre scorri. Dall'alto verso il basso:
 
-Ogni lezione è divisa in **sezioni** (ad esempio, "Apertura", "Storia biblica", "Attività", "Chiusura"). All'interno di ogni sezione, il contenuto è organizzato per **ruolo**:
+- **Sede** -- Un menu a tendina con le sedi della lezione (ad esempio **Prescolare** ed **Elementari**). Scegliendone una, l'intera pagina, comprese le sezioni e i download, passa alla versione per quella fascia d'età.
+- Le icone **Condividi** e **Stampa** -- **Condividi** apre un menu la cui voce **Esporta in OLF** apre la lezione nel [Costruttore Open Lesson Format](../admin/open-lesson-tools.md), così puoi salvarla come file JSON. **Stampa** apre la finestra [Anteprima di stampa](../presenting/volunteer-guides.md#printing-a-lesson).
+- **Sezioni** -- Link a ogni sezione della sede. Clicca su uno per andarci; il link della sezione che stai leggendo è evidenziato.
+- **Download** -- I pacchetti zip e i video disponibili per questa sede. Vedi [Download e materiali](../presenting/downloads.md).
+- **Info** -- Informazioni sul fornitore del curriculum, quando le fornisce.
 
-- **Leader** -- L'insegnante o presentatore principale
-- **Aiutante** -- Volontari di supporto
-- Altri ruoli personalizzati definiti dal creatore del materiale didattico
+## Sezioni e ruoli
 
-Ogni ruolo elenca le sue **azioni**, che indicano al volontario esattamente cosa fare:
+La colonna principale mostra le **sezioni** della sede in ordine (ad esempio "Apertura", "Storia biblica", "Attività", "Chiusura"). Ogni scheda di sezione ha il nome della sezione e, quando il fornitore elenca dei materiali, una riga **Materiali:**.
 
-- **Dire** -- Copione o punti da leggere ad alta voce
-- **Fare** -- Istruzioni fisiche o attività da svolgere
-- **Nota** -- Informazioni di contesto o suggerimenti per il volontario
-- **Riprodurre** -- Indicazioni per riprodurre un video o una clip audio
+All'interno di una sezione, le **azioni** si susseguono in ordine. Il fornitore assegna ogni azione a un **ruolo** (il leader, un aiutante, un responsabile di piccolo gruppo o qualsiasi altro ruolo definito dal curriculum) e tiene insieme le azioni di un ruolo, anche se i nomi dei ruoli non sono stampati nella pagina. Le azioni hanno quattro stili:
 
-### Materiali scaricabili
+- **Dire** -- Copione o punti da leggere ad alta voce, mostrati come fumetti di conversazione.
+- **Fare** -- Istruzioni fisiche o attività da svolgere, mostrate come lista di controllo.
+- **Nota** -- Informazioni di contesto o suggerimenti per il volontario, non lette ad alta voce.
+- **Riprodurre** -- Un video o una diapositiva. Mostra una miniatura, la durata quando è nota e un titolo. Cliccaci sopra per l'anteprima: i video si aprono in una finestra **Anteprima video**, le immagini in una finestra **Anteprima diapositiva**. Clicca su **Chiudi** per tornare alla lezione.
 
-Le lezioni possono includere file che puoi scaricare e stampare, come:
-
-- Schede in PDF
-- Schede attività
-- Pagine da colorare
-- Istruzioni per lavoretti
-- Fogli da portare a casa per i genitori
-
-Cerca i link per il download all'interno della pagina della lezione per accedere a queste risorse. Vedi [Download e materiali](../presenting/downloads.md) per maggiori dettagli sulla preparazione delle risorse stampate.
-
-## Passaggio tra ambienti
-
-Molte lezioni supportano molteplici **ambienti**, che rappresentano diverse fasce d'età come Prescolare, Elementare o Pre-adolescenti. Gli ambienti permettono di adattare lo stesso argomento della lezione al livello appropriato per ogni gruppo.
-
-Per passare da un ambiente all'altro:
-
-1. Cerca il **selettore di ambiente** nella pagina della lezione.
-2. Clicca su un nome di ambiente diverso (ad esempio, passa da **Elementare** a **Prescolare**).
-3. La pagina si aggiorna per mostrare i contenuti, i copioni e i materiali progettati per quella fascia d'età.
-
-:::tip
-Se insegni a più fasce d'età, esamina ogni ambiente prima della tua sessione così puoi vedere come il contenuto è adattato per i diversi livelli.
+:::info
+Le azioni Riproduci usano gli stessi file che la [Modalità presentatore](../presenting/presenter-mode.md) mostra a schermo intero. Visualizzarle qui è il modo più rapido per controllare un video prima della classe.
 :::
 
-## Articoli correlati
+## Passare tra le sedi
 
-- [Modalità presentazione](../presenting/presenter-mode.md) -- Visualizzare la lezione su uno schermo o proiettore durante la classe
-- [Guide per i volontari](../presenting/volunteer-guides.md) -- Condividere istruzioni specifiche per ruolo con il tuo team
+Molte lezioni supportano molteplici **sedi**, che rappresentano diverse fasce d'età come Prescolare, Elementare o Pre-adolescenti. Per passare da una all'altra:
+
+1. Apri il menu a tendina **Sede** in cima alla barra laterale.
+2. Scegli un nome di sede diverso.
+3. La pagina si aggiorna per mostrare le sezioni, i copioni, i contenuti multimediali e i download di quella fascia d'età.
+
+:::tip
+Se insegni a più fasce d'età, esamina ogni sede prima della tua sessione così puoi vedere come il contenuto è adattato per i diversi livelli.
+:::
+
+## Lezioni da fornitori esterni {#lessons-from-external-providers}
+
+Le lezioni che la tua chiesa ha programmato da un [fornitore esterno](./external-providers.md) si aprono a un indirizzo che inizia con `lessons.church/external/` e usano questo stesso layout: intestazione con **Inizia lezione**, barra laterale e sezioni. Gli strumenti Condividi e Stampa funzionano allo stesso modo.
+
+## Articoli correlati {#related-articles}
+
+- [Modalità presentatore](../presenting/presenter-mode.md) -- Mostra i contenuti multimediali della lezione su uno schermo o proiettore durante la classe
+- [Guide per i volontari](../presenting/volunteer-guides.md) -- Etichette dei ruoli e stampa
 - [Personalizzazione delle lezioni](../customization/customizing-lessons.md) -- Adattare il contenuto della lezione alla tua specifica classe

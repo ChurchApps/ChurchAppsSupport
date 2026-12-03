@@ -24,7 +24,7 @@ Hvis kirken din tar imot gaver gjennom Donorbox, men registrerer personer og opp
 
 | Retning | Donorbox-utløser | B1-handling |
 |---|---|---|
-| Donorbox → B1 | Ny eller oppdatert gave (øyeblikkelig) | Finn person → Legg til gave |
+| Donorbox → B1 | Ny eller oppdatert gave (øyeblikkelig) | Finn eller opprett person → Legg til gave |
 | Donorbox → B1 | Ny eller oppdatert giver | Opprett person |
 | Donorbox → B1 | Ny eller oppdatert plan (gjentakende) | Finn person → Legg til gave (bruk plan-ID-en som notat) |
 
@@ -45,7 +45,7 @@ I B1 Admin: **Innstillinger → Utvikler → API-nøkler → Ny API-nøkkel**. O
 ### 2. Bygg Zapen «registrer en gave» {#2-build-the-record-a-donation-zap}
 
 1. **Utløser**: Donorbox: Ny gave. Koble til med Donorbox' API-nøkkel (i Donorbox: *Konto → Profil → API-innstillinger*).
-2. **Handling**: B1.church: Finn person. Map giverens e-post fra utløseren til feltet *E-post*.
+2. **Handling**: B1.church: Finn eller opprett person. Map giverens e-post fra utløseren til feltet *E-post*, og map giverens fornavn, etternavn og e-post for tilfellet der de er nye.
 3. **Handling**: B1.church: Legg til gave. Map:
    - Person → ID-en fra steg 2
    - Beløp → gavebeløpet fra utløseren
@@ -56,7 +56,7 @@ I B1 Admin: **Innstillinger → Utvikler → API-nøkler → Ny API-nøkkel**. O
 
 Slå på Zapen. Neste direkte gave via Donorbox havner automatisk i **B1 Admin → Gaver**.
 
-B1s *Finn person* stopper Zapen med feilen «No person found» når ingen har den e-postadressen. Et filtreringssteg kan derfor ikke forgrene seg på det. For å håndtere førstegangsgivere slår du på Zapiers feilhåndtering for steget Finn person, og i feilbanen kjører du B1.church: Opprett person (map fornavn, etternavn og e-post) og deretter Legg til gave med den nye personens ID. Alternativt kjører du Zapen *Ny giver* → *Opprett person* fra tabellen over, slik at giverne finnes i B1 før gaven kommer.
+*Finn eller opprett person* samsvarer med hele e-postadressen til giveren og legger dem til i B1 når ingen har den, så førstegangsgivere trenger ikke et eget steg. Hvis du heller vil gå gjennom ukjente givere for hånd, bruker du handlingen *Finn person* i stedet: den stopper Zapen med feilen «No person found» når ingen har den e-postadressen.
 
 ## Vanlige oppskrifter {#common-recipes}
 
@@ -81,7 +81,7 @@ Donorbox' *Ny eller oppdatert gave* utløses også ved redigeringer. Bruk et Zap
 
 ## Feilsøking {#troubleshooting}
 
-- **Feil «No person found»**: giveren finnes ikke i B1 ennå (eller ga med en annen e-post). Legg til feilbanen beskrevet over, og kontroller at API-nøkkelen har `people:write`, slik at *Opprett person* kan kjøre.
+- **Feil «No person found»**: Zapen bruker handlingen *Finn person*, og giveren finnes ikke i B1 ennå (eller ga med en annen e-post). Bytt steget til *Finn eller opprett person*, og kontroller at API-nøkkelen har `people:write`, slik at personen kan opprettes.
 - **Gavebeløpet ser 100 ganger for stort eller lite ut**: Donorbox sender cent i noen nyttelastvarianter og dollar i andre. Bruk et steg *Formatter by Zapier: Numbers* for å dele på 100 om nødvendig.
 - **Dupliserte gaver fra én gave**: Donorbox utløser både *Ny gave* og *Oppdatert gave*. Enten filtrer til `event_type = "donation.succeeded"`, eller bygg to Zaper med ikke-overlappende filtre.
 

@@ -24,9 +24,9 @@ A página Arquivos é o repositório central de todas as mídias e documentos us
 
 1. No B1 Admin, abra o [Menu de atalhos](../introduction.md#getting-around-with-the-jump-menu) (a barra de busca no canto superior esquerdo), expanda **Site** e clique em **Arquivos**.
 2. Clique em **Enviar arquivos** no topo da página, ou em **Escolher arquivo** no painel **Enviar arquivos** à direita, e selecione um arquivo do seu computador.
-3. O arquivo é enviado assim que você o seleciona e aparece na tabela de arquivos.
+3. O arquivo é enviado assim que você o seleciona (uma barra de progresso mostra os envios maiores) e aparece na tabela de arquivos. Um único arquivo pode ter até 25 MB; um arquivo maior é recusado com um erro de envio.
 
-O painel Enviar arquivos também mostra quanto espaço de armazenamento você está usando. São fornecidos 100 MB gratuitamente; quando eles acabam, os botões de envio ficam ocultos até que você exclua arquivos ou adicione espaço. Para obter mais, vincule o seu próprio Google Drive, Dropbox, OneDrive ou bucket S3 em **Configurações**, na seção **Armazenamento de arquivos**. Os arquivos então vão para a sua conta vinculada, e o painel mostra **Armazenado na sua conta vinculada**.
+O painel Enviar arquivos também mostra quanto espaço de armazenamento você está usando. São fornecidos 100 MB gratuitamente; quando eles acabam, os botões de envio ficam ocultos até que você exclua arquivos ou adicione espaço. Para obter mais, vincule o seu próprio Google Drive, Dropbox ou bucket compatível com S3 em **Configurações**, na seção **Armazenamento de arquivos**. Os arquivos então vão para a sua conta vinculada, e o painel mostra **Armazenado na sua conta vinculada**.
 
 :::tip
 Para melhores resultados, otimize as imagens antes de enviá-las. Tamanhos de arquivo menores ajudam o seu site a carregar mais rápido para os visitantes. Ferramentas como TinyPNG ou Squoosh podem comprimir imagens sem perda de qualidade perceptível.
@@ -39,7 +39,7 @@ A tabela de arquivos lista todos os arquivos enviados, com o **Nome** e o **Tama
 ## Usando arquivos no seu site {#using-files-on-your-website}
 
 1. Localize o arquivo na tabela de arquivos.
-2. Clique em **Copiar link** para copiar o URL do arquivo (o botão muda para **Copiado**). Você pode colar esse URL em elementos de imagem, links de download ou em qualquer outro lugar que aceite o URL de um arquivo.
+2. Clique em **Copiar link** para copiar o URL do arquivo (o botão muda para **Link copiado**). Você pode colar esse URL em elementos de imagem, links de download ou em qualquer outro lugar que aceite o URL de um arquivo.
 3. Os arquivos enviados aqui ficam disponíveis para uso em todas as páginas e blocos de conteúdo do seu site.
 
 :::info

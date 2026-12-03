@@ -24,9 +24,9 @@ La pagina File è il deposito centrale di tutti i contenuti multimediali e i doc
 
 1. In B1 Admin, apri il [menu di salto](../introduction.md#getting-around-with-the-jump-menu) (la barra di ricerca in alto a sinistra), espandi **Sito web** e fai clic su **File**.
 2. Fai clic su **Carica file** in cima alla pagina, oppure su **Scegli file** nel pannello **Carica file** a destra, e seleziona un file dal tuo computer.
-3. Il file viene caricato non appena lo selezioni e compare nella tabella dei file.
+3. Il file viene caricato non appena lo selezioni (una barra di avanzamento mostra i caricamenti più grandi) e compare nella tabella dei file. Un singolo file può arrivare fino a 25 MB; uno più grande viene rifiutato con un errore di caricamento.
 
-Il pannello Carica file mostra anche quanto spazio di archiviazione stai usando. Sono forniti gratuitamente 100 MB; quando sono esauriti, i pulsanti di caricamento vengono nascosti finché non elimini dei file o non aggiungi spazio. Per ottenerne di più, collega il tuo Google Drive, Dropbox, OneDrive o bucket S3 nelle **Impostazioni**, nella sezione **Archiviazione file**. I file vanno allora sul tuo account collegato, e il pannello mostra **Archiviato nel tuo account collegato**.
+Il pannello Carica file mostra anche quanto spazio di archiviazione stai usando. Sono forniti gratuitamente 100 MB; quando sono esauriti, i pulsanti di caricamento vengono nascosti finché non elimini dei file o non aggiungi spazio. Per ottenerne di più, collega il tuo Google Drive, Dropbox o bucket compatibile con S3 nelle **Impostazioni**, nella sezione **Archiviazione file**. I file vanno allora sul tuo account collegato, e il pannello mostra **Archiviato nel tuo account collegato**.
 
 :::tip
 Per i risultati migliori, ottimizza le immagini prima di caricarle. Dimensioni dei file più piccole fanno caricare più rapidamente il sito ai visitatori. Strumenti come TinyPNG o Squoosh possono comprimere le immagini senza una perdita di qualità evidente.
@@ -39,7 +39,7 @@ La tabella dei file elenca ogni file caricato con il suo **Nome** e la sua **Dim
 ## Usare i file nel sito {#using-files-on-your-website}
 
 1. Trova il file nella tabella dei file.
-2. Fai clic su **Copia collegamento** per copiare l'URL del file (il pulsante cambia in **Copiato**). Puoi incollare questo URL negli elementi immagine, nei collegamenti di download o in qualsiasi altro punto che accetti l'URL di un file.
+2. Fai clic su **Copia collegamento** per copiare l'URL del file (il pulsante cambia in **Link copiato**). Puoi incollare questo URL negli elementi immagine, nei collegamenti di download o in qualsiasi altro punto che accetti l'URL di un file.
 3. I file caricati qui sono disponibili per tutte le pagine del sito e per tutti i blocchi di contenuto.
 
 :::info

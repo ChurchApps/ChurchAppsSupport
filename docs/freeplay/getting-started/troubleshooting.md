@@ -44,6 +44,10 @@ In Plan Mode, this means the TV is paired but there's no plan to show. The scree
 - **Provider sign-in codes** also expire. The **Connect to** screen shows **Code expires in N minutes**. If it runs out, you see **Authentication code expired. Please try again.** Select **Generate New Code** or **Try Again**. See [Connecting to Providers](../content-providers/connecting-providers.md).
 - **Failed to generate pairing code** means the TV couldn't reach the internet. Check the connection and select **Try Again**.
 
+## "Your ... connection has expired" {#connection-expired}
+
+When the TV opens a provider and the provider refuses to renew its sign-in, FreePlay shows **Your (provider) connection has expired** and **Pair this TV again to keep showing its content.** Select **Pair Again** to go straight to that provider's sign-in screen and connect it again. See [Connecting to Providers](../content-providers/connecting-providers.md).
+
 ## "That code didn't match a TV" in FreePlay Admin
 
 The four letters you typed don't match any TV that's waiting to pair. Check the code on the screen, and make sure it hasn't expired. If the TV has already moved on to a new code, use that one.

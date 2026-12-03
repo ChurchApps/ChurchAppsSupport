@@ -7,7 +7,7 @@ description: "设置 B1 Admin 的实时 Webhook：注册端点、选择事件、
 
 <div class="article-intro">
 
-Webhooks 让教会向第三方工具推送实时通知——自动化平台（Zapier、Make、n8n）、CRM、会计系统或任何接受 HTTP POST 的东西。当人员、团体或家庭在 B1 中改变时，B1 向订阅该事件的每个 URL 发送签名的 JSON 负载。
+Webhooks 让教会向第三方工具推送实时通知——自动化平台（Zapier、n8n）、CRM、会计系统或任何接受 HTTP POST 的东西。当人员、团体或家庭在 B1 中改变时，B1 向订阅该事件的每个 URL 发送签名的 JSON 负载。
 
 </div>
 
@@ -26,6 +26,8 @@ Webhooks 是**仅出站**：B1 调用您的端点，您不调用 B1。每个 web
 
 交付使用**持久出站箱**：当订阅的事件发生时，B1 记录一条交付行，背景工作者在约一分钟内 POST 它。失败的交付使用指数退避进行重试。如果交付缓慢或您的端点短暂停机，不会丢失任何内容。
 
+工作流步骤的 **Call Webhook**（调用 Webhook）操作是一种独立且更简单的机制：一次未签名的 POST，无重试，也没有交付日志。参见[调用 webhook](../../b1-admin/serving/workflows.md#calling-a-webhook)。
+
 ## 注册 Webhook
 
 ### 在 B1Admin 中
@@ -34,7 +36,7 @@ Webhooks 是**仅出站**：B1 调用您的端点，您不调用 B1。每个 web
 
 ### 通过 API
 
-所有端点都在成员模块基本路径 `/membership/webhooks` 下，并需要具有 `Settings / Edit` 权限的教会管理员的 JWT，**或使用 `settings:write` 作用域的 [API 密钥](./api-keys.md)****。相同的路由接受两者。这就是当 Zap 或场景打开时 Zapier 和 Make 代表教会注册 webhooks 的方式。
+所有端点都在成员模块基本路径 `/membership/webhooks` 下，并需要具有 `Settings / Edit` 权限的教会管理员的 JWT，**或使用 `settings:write` 作用域的 [API 密钥](./api-keys.md)****。相同的路由接受两者。这就是当 Zap 打开时 Zapier 代表教会注册 webhooks 的方式。
 
 ```http
 POST /membership/webhooks
@@ -64,7 +66,7 @@ Content-Type: application/json
 | 方法和路径 | 用途 |
 |---|---|
 | `GET /membership/webhooks` | 列出教会的 webhooks（密钥省略） |
-| `GET /membership/webhooks/events` | 有效事件名称的目录 |
+| `GET /membership/webhooks/events` | 有效事件名称的目录，格式为 `{ groups, all }` |
 | `GET /membership/webhooks/:id` | 加载一个 webhook |
 | `POST /membership/webhooks` | 创建（无 `id`）或更新（带 `id`） |
 | `POST /membership/webhooks/:id/regenerate-secret` | 轮换签名密钥；返回新值一次 |
@@ -81,7 +83,7 @@ Content-Type: application/json
 |---|---|
 | `person.created` | 人员被添加 |
 | `person.updated` | 人员记录被更改 |
-| `person.destroyed` | 人员被删除 |
+| `person.destroyed` | 人员被删除（当人员有电子邮件时，负载还会携带其 `email`） |
 | `household.created` | 家庭被添加 |
 | `household.updated` | 家庭被改变 |
 | `household.destroyed` | 家庭被删除 |
@@ -90,14 +92,20 @@ Content-Type: application/json
 | `group.destroyed` | 团体被删除 |
 | `group.member.added` | 人员被添加到团体 |
 | `group.member.removed` | 人员被从团体中移除 |
-| `donation.created` | 礼物被记录——手动输入、在线或待定 → 完成转换 |
-| `donation.updated` | 捐赠记录被编辑 |
+| `group.member.requested` | 成员申请加入需要审批的团体（负载包含 `groupName` 和 `personName`） |
+| `donation.created` | 礼物被记录（手动输入或在线）。开始时即为待定状态的礼物，会在首次以 `status` 为 `pending` 记录时触发一次 |
+| `donation.updated` | 捐赠记录被编辑并保存。仅状态变化（待定转为完成、失败、退款）不会触发事件 |
 | `attendance.recorded` | 访问被记录（手动输入或签到） |
+| `attendance.checkout` | 已签到的人员在自助设备上被签出（负载包含 `checkoutTime` 和 `checkedOutBy`） |
 | `session.created` | 新的出席会话被创建（手动或在第一次签到时自动） |
 | `form.submission.created` | 表单被提交 |
 | `event.created` | 日历事件被添加 |
 | `event.updated` | 日历事件被编辑 |
 | `event.destroyed` | 日历事件被删除 |
+| `registration.created` | 有人报名参加活动（负载包含报名的 `members`） |
+| `registration.cancelled` | 报名被成员或工作人员取消；每次报名只触发一次，恢复已取消的报名时不会再次触发 |
+| `list.member.added` | 人员加入已保存的人员名单（负载包含 `listName` 和 `personName`） |
+| `list.member.removed` | 人员离开已保存的人员名单 |
 
 ## 负载格式
 
@@ -128,9 +136,9 @@ Content-Type: application/json
 }
 ```
 
-对于 `*.destroyed` 事件，`data` 仅包含已删除记录的 `id` 和 `churchId`。
+对于 `*.destroyed` 事件，`data` 仅包含已删除记录的 `id` 和 `churchId`。`person.destroyed` 还会携带已删除人员的 `email`（如果有）。
 
-其负载按 id 引用其他记录的事件也携带人类可读的名称，在交付时解析：组成员事件上的 `personName` 和 `groupName`、出席、捐赠和列表成员事件上的 `personName`、`session.created` 上的 `groupName`，以及 `form.submission.created` 上的 `formName`（加上提交与人员绑定时的 `personName`）。
+其负载按 id 引用其他记录的事件也携带人类可读的名称，在事件触发时查找：组成员事件上的 `personName` 和 `groupName`、出席、捐赠和列表成员事件上的 `personName`、`session.created` 上的 `groupName`，以及 `form.submission.created` 上的 `formName`（加上提交与人员绑定时的 `personName`）。凡添加 `personName` 的地方，若该人员档案中有电子邮件地址，也会添加 `personEmail`。`form.submission.created` 还携带 `submitterName`，即在表单上填写的姓名（若没有则为电子邮件）。
 
 ## 连接器类型
 
@@ -138,9 +146,9 @@ Content-Type: application/json
 
 | `connectorType` | 发送的主体 | 用于 |
 |---|---|---|
-| `"standard"`（默认） | `{event, churchId, occurredAt, data}` 信封，已签名 | 您编写自己的集成，或指向 Zapier / Make / 自定义服务器 |
-| `"slack"` | `{ "text": "💝 新捐赠：$50.00" }` | 您直接发布到 Slack 传入 Webhook URL |
-| `"discord"` | `{ "content": "💝 新捐赠：$50.00" }` | 您直接发布到 Discord 频道 webhook URL |
+| `"standard"`（默认） | `{event, churchId, occurredAt, data}` 信封，已签名 | 您编写自己的集成，或指向 Zapier / 自定义服务器 |
+| `"slack"` | `{ "text": "💝 新捐赠：$50.00 来自 Jordan Rivera" }` | 您直接发布到 Slack 传入 Webhook URL |
+| `"discord"` | `{ "content": "💝 新捐赠：$50.00 来自 Jordan Rivera" }` | 您直接发布到 Discord 频道 webhook URL |
 | `"mailchimp"` | n/a——连接器自己调用 Mailchimp 的 API | 您想要 [受众同步](/docs/b1-admin/integrations/services/mailchimp)，无需托管 URL |
 
 连接器类型在 webhook 编辑器中的**连接器类型**下拉菜单中设置，或通过 `POST /membership/webhooks` 主体中的 `connectorType`。对于 Slack/Discord 交付，已签名的 `X-B1-Signature` 标题仍会发送（它们无害地忽略它），所以稍后将 webhook 切换回 `standard` 不需要重新签名。
@@ -149,9 +157,9 @@ Slack 和 Discord 是纯主体重塑——引擎仍然 POST 到教会提供的 U
 
 ## 测试交付
 
-每个 webhook 编辑器都有一个**发送测试事件**按钮——相应的 API 调用是 `POST /membership/webhooks/:id/test`。测试路由为第一个订阅的事件构建综合负载，通过真实的签名交付路径（以及通过 `formatForConnector` 用于 Slack/Discord）调度它，并返回生成的交付行，包括 `responseStatus` 和 `responseBody`。使用它在真实启用集成前确认连接和签名处理。对于 `mailchimp` webhooks，测试改为验证存储的凭证与 Mailchimp API（综合事件会将虚假订阅者写入教会的真实受众），并返回没有创建行的交付形状结果。
+每个 webhook 编辑器都有一个**发送测试事件**按钮——相应的 API 调用是 `POST /membership/webhooks/:id/test`。测试路由为第一个订阅的事件（或请求正文中可选的 `event` 字段所指定的已订阅事件）构建综合负载，通过真实的签名交付路径（以及通过 `formatForConnector` 用于 Slack/Discord）调度它，并返回生成的交付行，包括 `responseStatus` 和 `responseBody`。使用它在真实启用集成前确认连接和签名处理。对于 `mailchimp` webhooks，测试改为验证存储的凭证与 Mailchimp API（综合事件会将虚假订阅者写入教会的真实受众），并返回没有创建行的交付形状结果。
 
-## 验证签名
+## 验证签名 {#verifying-signatures}
 
 在信任负载前始终验证 `X-B1-Signature`。签名是 `sha256=` 后跟原始请求主体的 hex HMAC-SHA256，使用您的签名密钥。在您收到的字节上计算——不要重新序列化解析的 JSON。
 
@@ -216,7 +224,7 @@ SDK 也为非 Express 运行时（无服务器函数、Fastify 等）公开 `Web
 
 您的端点应该以 `2xx` 状态尽快响应——理想情况下仅在队列工作后，而不是在处理后。任何非 `2xx` 响应、连接失败或响应慢于 **10 秒**都算作失败的交付。
 
-失败的交付使用指数退避进行重试——**16 次尝试超过大约 5 天**。间隔从 1 分钟增长，通过小时，直到最后尝试的 3 天间隔。在第 16 次失败尝试后，交付被标记为 `exhausted` 并被放弃。
+失败的交付使用指数退避进行重试——**16 次尝试超过大约 11 天**。间隔从 1 分钟增长，经过数小时，再到每日一次，然后是 2 天的间隔，最后是 3 天的间隔后进行最后一次尝试（`WebhookRetryPolicy.ts` 中的时间表合计约 11 天）。在第 16 次失败尝试后，交付被标记为 `exhausted` 并被放弃。
 
 交付是 **at-least-once**：交付可能多次到达（例如，如果您的端点成功但响应丢失）。使用 `X-B1-Delivery-Id` 标题进行去重——仅处理每个 id 一次，并将重复视为无操作。
 

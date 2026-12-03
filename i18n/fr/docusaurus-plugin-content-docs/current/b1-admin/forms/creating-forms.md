@@ -28,7 +28,7 @@ Créez des formulaires personnalisés pour recueillir des informations auprès d
 1. Ouvrez le [menu Jump](../introduction.md#getting-around-with-the-jump-menu) (la barre de recherche en haut à gauche de B1 Admin), développez **Personnes** et cliquez sur **Formulaires**.
 2. Cliquez sur **Ajouter un formulaire**.
 3. Saisissez un **nom** pour votre formulaire.
-4. Choisissez le type de formulaire dans la liste déroulante **Associer à** :
+4. Choisissez le type de formulaire dans la liste déroulante **Associer à** (le texte d'aide indique : « Les formulaires Personnes se remplissent à partir de la fiche d'une personne. Choisissez Autonome pour obtenir un lien partageable. ») :
    - **Personnes** — Associe les soumissions aux [fiches personnes](../people/adding-people.md) de votre base de données. Les formulaires Personnes se remplissent à partir de la fiche d'une personne ; ils n'ont donc pas de lien partageable.
    - **Autonome** — Crée un formulaire indépendant avec sa propre adresse web publique, idéal pour les inscriptions externes. Seuls les formulaires Autonomes proposent une [photo d'en-tête](#adding-a-header-photo), un [code QR](#sharing-a-form-with-a-qr-code), un [groupe lié](#linking-a-form-to-a-group) et l'option **Créer une fiche personne à partir des soumissions**.
 5. Pour un formulaire Autonome, vous pouvez renseigner dès maintenant le reste de ses [propriétés](#configuring-form-properties), ou plus tard.
@@ -38,17 +38,20 @@ Votre nouveau formulaire apparaîtra dans la liste. Cliquez dessus pour commence
 
 ## Imprimer un formulaire vierge {#printing-a-blank-form}
 
-Vous avez besoin d'une copie papier à distribuer -- pour une carte de visiteur au bureau d'accueil, ou un formulaire qu'une personne sans accès à Internet pourra remplir à la main ? Cliquez sur **Imprimer** à côté d'un formulaire dans la liste principale des Formulaires pour ouvrir un aperçu, puis cliquez sur **Imprimer**. Les champs vierges s'impriment avec un trait de soulignement ou une case à cocher pour chaque question afin que les personnes puissent les remplir à la main ; les questions obligatoires sont marquées d'un astérisque. En haut de la page figurent le logo de votre église (le **logo pour fond clair** de [Site web > Apparence](../website/appearance.md), si vous en avez téléversé un) avec le nom de votre église en dessous, puis le nom du formulaire. Il n'y a pas d'autres options d'impression -- vous imprimez le formulaire complet ou rien.
+Vous avez besoin d'une copie papier à distribuer -- pour une carte de visiteur au bureau d'accueil, ou un formulaire qu'une personne sans accès à Internet pourra remplir à la main ? Cliquez sur **Imprimer** à côté d'un formulaire dans la liste principale des Formulaires pour ouvrir un aperçu **Imprimer le formulaire**, puis cliquez sur **Imprimer**. Les champs vierges s'impriment avec un trait de soulignement ou une case à cocher pour chaque question afin que les personnes puissent les remplir à la main : une zone à remplir pour les questions **Zone de texte long**, les cases **Oui** et **Non** pour les questions **Oui/Non**, un petit rond par choix pour **Choix multiple**, et un carré par choix pour **Case à cocher**. Les questions obligatoires sont marquées d'un astérisque, et les questions **Paiement** sont omises de la copie papier, car elles ne peuvent être payées qu'en ligne. En haut de la page figurent le logo de votre église (le **Logo pour fond clair** de [Site web > Apparence](../website/appearance.md), si vous en avez téléversé un) avec le nom de votre église en dessous, puis le nom du formulaire. Il n'existe pas d'autres options d'impression -- imprimez le formulaire entier ou rien.
 
 ## Partager un formulaire avec un code QR {#sharing-a-form-with-a-qr-code}
 
 Les formulaires Autonomes ont un lien **Code QR** à côté d'eux dans la liste principale des Formulaires (les formulaires archivés n'en ont pas). Cliquez dessus pour ouvrir un code QR pointant vers l'adresse web publique du formulaire, avec le lien affiché en dessous. Cliquez sur **Télécharger le PNG** pour enregistrer le code sous forme d'image que vous pouvez imprimer sur les feuillets dominicaux ou afficher sur des diapositives. Quiconque le scanne ouvre le formulaire sur son téléphone.
+
+Pour afficher un formulaire Autonome dans un site web que vous hébergez hors de B1, ouvrez le formulaire, cliquez sur **Code d'intégration**, et suivez [Intégrer B1 sur votre propre site web](../website/embedding.md).
 
 ## Ajouter des questions {#adding-questions}
 
 1. Ouvrez votre formulaire et accédez à l'onglet **Questions**.
 2. Cliquez sur **Ajouter une question**.
 3. Sélectionnez un **Type de champ** :
+   - **Titre de section** — Un titre de section qui découpe un long formulaire en parties (voir [Ajouter des titres de section](#adding-section-headings))
    - **Zone de texte** — Pour de courtes réponses textuelles
    - **Nombre entier** et **Décimal** — Pour les nombres
    - **Date** — Pour la sélection de dates
@@ -59,20 +62,28 @@ Les formulaires Autonomes ont un lien **Code QR** à côté d'eux dans la liste 
    - **Choix multiple** — Pour choisir une option parmi plusieurs
    - **Case à cocher** — Pour cocher autant d'options que souhaité
    - **Paiement** — Pour recueillir des paiements
-4. Saisissez un **Titre** et une **Description** facultative pour la question. La description s'affiche sous la question lorsque les personnes remplissent le formulaire ; utilisez-la pour donner des indications comme « Indiquez les allergies que nous devrions connaître. »
+4. Saisissez un **Titre** et une **Description** facultative pour la question. La description s'affiche sous la question lorsque les personnes remplissent le formulaire ; utilisez-la pour donner des indications comme « Indiquez les allergies que nous devrions connaître. » Les descriptions peuvent comporter jusqu'à 255 caractères et prennent en charge le Markdown : `**gras**`, `*italique*`, des listes et des liens comme `[notre politique](https://example.com)`.
 5. Remplissez les champs supplémentaires selon le type choisi :
    - Pour les questions de texte, de nombre, de date, de courriel et de téléphone, un **Texte indicatif** facultatif affiche un exemple de texte dans la case vide.
-   - Pour **Choix multiple** et **Case à cocher**, ajoutez chaque option sous **Choix** : saisissez une **Valeur** (ce qui est enregistré) et un **Texte** (ce que voient les personnes), puis cliquez sur le bouton d'ajout. Cliquez sur l'icône de retrait pour supprimer une option.
-   - Pour **Paiement**, choisissez le **Fonds** qui reçoit l'argent et le **Montant**.
+   - Pour **Choix multiple** et **Case à cocher**, ajoutez chaque option sous **Choix** : saisissez une **Valeur** (ce qui est enregistré) et un **Texte** (ce que voient les personnes), puis cliquez sur le bouton d'ajout. Cliquez sur l'icône de retrait pour supprimer une option. Les options s'affichent dans l'ordre de la liste : utilisez les flèches haut et bas d'une ligne pour la déplacer, ou, dès qu'il y en a deux ou plus, cliquez sur **Trier de A à Z** en haut de la liste pour les classer par ordre alphabétique de leur texte (les nombres sont triés numériquement, donc 2 vient avant 10). Le nouvel ordre est enregistré avec la question.
+   - Pour **Paiement**, choisissez le **Fonds** qui reçoit l'argent et le **Montant**. Cochez **Laisser le répondant choisir le montant** pour que ce montant soit une suggestion que la personne qui remplit le formulaire peut modifier ; si elle saisit 0, le formulaire est soumis sans paiement.
 6. Cochez **Exiger une réponse pour cette question** si le champ est obligatoire. (Les questions de paiement n'ont pas cette option.)
 7. Cliquez sur **Enregistrer**.
 8. Répétez l'opération pour ajouter d'autres questions.
 
 L'onglet **Questions** liste chaque question avec son type et indique si elle est obligatoire. Cliquez sur le titre d'une question pour la modifier, ou cliquez sur **Supprimer** dans le formulaire de la question et confirmez pour la retirer. Utilisez les flèches **Monter** et **Descendre** sur une ligne pour modifier l'ordre d'affichage des questions.
 
+Pour ajouter une question semblable à une question existante, cliquez sur l'icône de copie (**Dupliquer la question**) sur sa ligne. La copie, avec le même type, la même description et les mêmes choix, est placée juste sous l'original avec « (copie) » après son titre, et s'ouvre pour modification afin que vous puissiez changer ce qu'il faut.
+
 :::warning
 Le type de champ **Paiement** exige que Stripe soit configuré. Si vous n'avez pas encore configuré les dons en ligne, consultez la [Configuration des dons en ligne](../donations/online-giving-setup.md) avant d'ajouter des champs de paiement. Les personnes qui paient sur un formulaire sans se connecter doivent cocher la case **Je ne suis pas un robot** avant que la carte soit acceptée.
 :::
+
+### Ajouter des titres de section {#adding-section-headings}
+
+Choisissez le type de champ **Titre de section** pour découper un long formulaire en sections, comme « Coordonnées » ou « Renseignements médicaux ». Saisissez le **Titre** du titre de section et, facultativement, une **Description** avec les instructions pour cette section. Les titres de section n'ont pas de texte indicatif et ne peuvent pas être obligatoires.
+
+Dans le formulaire, un titre de section s'affiche comme un titre de section avec sa description en dessous, et sur le [formulaire imprimé](#printing-a-blank-form) il s'imprime comme un titre souligné d'un trait. Les titres de section ne recueillent aucune réponse ; ils sont donc exclus du tableau des soumissions, du résumé et de l'exportation CSV.
 
 ## Gérer les membres du formulaire {#managing-form-members}
 
@@ -85,7 +96,7 @@ Les formulaires Autonomes disposent d'un onglet **Membres du formulaire** qui pe
    - **Consultation seulement** — Peut consulter les soumissions mais ne peut pas modifier le formulaire.
 4. Activez **Notification par courriel** pour toute personne qui doit recevoir un courriel à chaque soumission du formulaire.
 
-Pour retirer une personne du formulaire, cliquez sur **Retirer** sur sa ligne et confirmez.
+Pour retirer une personne du formulaire, cliquez sur **Retirer** sur sa ligne et confirmez. Pour comparer les membres du formulaire aux autorisations **Administrateur du formulaire** et **Modifier les formulaires** à l'échelle de l'église, et voir ce que chacun peut consulter, lisez [Accès et autorisations des formulaires](./form-access.md).
 
 ## Lier un formulaire à un groupe {#linking-a-form-to-a-group}
 
@@ -113,6 +124,8 @@ Chaque fois qu'une personne soumet le formulaire, la personne associée ou nouve
 
 Avec **Créer une fiche personne à partir des soumissions** coché, vous pouvez aussi envoyer un courriel à chaque personne qui soumet le formulaire. Renseignez **Objet du courriel de suivi** et **Corps du courriel de suivi** dans les paramètres du formulaire. Vous pouvez utiliser les jetons `{firstName}` et `{churchName}` dans les deux champs. Le courriel n'est envoyé que lorsque les deux champs sont remplis.
 
+Ajoutez le jeton `{answers}` au corps du courriel pour y inclure une copie de ce que la personne a soumis : un tableau avec chaque question et sa réponse. Les questions Oui/Non affichent **Oui** ou **Non**, les réponses à choix multiple et à case à cocher affichent le texte du choix tel que vu par les personnes, et les titres de section ainsi que les questions laissées vides sont ignorés. `{answers}` ne fonctionne que dans le corps ; dans l'objet, il est omis.
+
 :::info
 Les courriels de suivi ne sont envoyés qu'après l'approbation de votre église pour l'envoi de courriels de groupe, et ils comptent dans la limite quotidienne de courriels de votre église. Voir [Activer les courriels de groupe pour votre église](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::
@@ -132,10 +145,10 @@ Vous pouvez mettre à jour le nom et les paramètres de votre formulaire à tout
 Les paramètres de **Modifier le formulaire** sont :
 
 - **Nom du formulaire** -- Le nom affiché dans B1 Admin et en haut du formulaire.
-- **Description** *(Autonome)* -- Texte affiché au-dessus des questions sur la page publique du formulaire, utile pour expliquer à quoi sert le formulaire avant que les personnes ne commencent à le remplir.
+- **Description** *(Autonome)* -- Texte affiché au-dessus des questions sur la page publique du formulaire, utile pour expliquer à quoi sert le formulaire avant que les personnes ne commencent à le remplir. Elle accepte le Markdown : vous pouvez utiliser `**gras**`, `*italique*`, des listes et des liens. La mise en forme s'affiche sur la page publique du formulaire, sur la page du formulaire dans B1 Admin et sur le formulaire imprimé. Un texte brut avec des sauts de ligne s'affiche comme avant.
 - **Photo d'en-tête** *(Autonome)* -- Voir [Ajouter une photo d'en-tête](#adding-a-header-photo).
-- **Accès au formulaire** *(Autonome)* -- **Public** permet à quiconque possède le lien de remplir le formulaire ; **Restreint** exige que les personnes se connectent au site de votre église avant de pouvoir l'ouvrir.
-- **Définir une période de disponibilité du formulaire** *(Autonome)* -- Choisissez **Oui** et définissez une **Date de début de disponibilité** et une **Date de fin de disponibilité** pour n'accepter les soumissions que pendant ces dates. En dehors de celles-ci, le formulaire est fermé.
+- **Accès au formulaire** *(Autonome)* -- **Public** permet à quiconque possède le lien de remplir le formulaire ; **Restreint** exige que les personnes se connectent au site de votre église avant de pouvoir l'ouvrir. Voir [Qui peut remplir un formulaire](./form-access.md#who-can-fill-in-a-form).
+- **Définir une période de disponibilité du formulaire** *(Autonome)* -- Choisissez **Oui** et définissez une **Date de début de disponibilité** et une **Date de fin de disponibilité** pour n'accepter les soumissions que pendant ces dates (la date de fin est incluse en entier). En dehors de celles-ci, le formulaire est fermé, bien que les personnes qui gèrent le formulaire puissent toujours le soumettre.
 - **Message de remerciement** -- Ce que les personnes voient après avoir soumis le formulaire (voir ci-dessous).
 - **Mode d'affichage** -- **Standard** affiche toutes les questions sur une seule page ; **Conversationnel (une question à la fois)** fait passer les questions une par une.
 - **Créer une fiche personne à partir des soumissions** *(Autonome)*, **Groupe lié** et les champs du courriel de suivi -- Voir [Lier un formulaire à un groupe](#linking-a-form-to-a-group) et [Envoyer un courriel de suivi](#sending-a-follow-up-email).
@@ -146,7 +159,7 @@ Cliquez sur **Enregistrer** pour conserver vos modifications. Pour supprimer dé
 
 Les formulaires Autonomes peuvent afficher une **Photo d'en-tête** en haut du formulaire. Dans les détails du formulaire, cliquez sur la case photo ou sur **Ajouter une photo**, puis choisissez ou téléversez une image (elle est recadrée au format 16:9). Cliquez sur **Enregistrer**. La photo apparaît sous le nom du formulaire, au-dessus de la description, sur la page de l'adresse web publique du formulaire et partout où le formulaire est intégré avec l'élément **Formulaire** du site web. Utilisez **Changer la photo** pour la remplacer ou **Retirer** pour la supprimer.
 
-Utilisez le champ **Message de remerciement** pour définir ce que les personnes voient après avoir soumis le formulaire, y compris sur la page de l'adresse web publique du formulaire. Si vous le laissez vide, elles voient « Merci d'avoir soumis le formulaire ! »
+Utilisez le champ **Message de remerciement** pour définir ce que les personnes voient après avoir soumis le formulaire, y compris sur la page de l'adresse web publique du formulaire. Si vous le laissez vide, elles voient « Merci d'avoir soumis le formulaire ! » Pour savoir ce que voient les membres lorsqu'ils ouvrent un formulaire Public ou Restreint, et où apparaissent leurs soumissions passées, voir [Remplir des formulaires](../../b1-church/getting-started/filling-out-forms.md) et [Mes formulaires](../../b1-church/getting-started/my-forms.md).
 
 :::tip
 Les formulaires Autonomes sont parfaits pour les inscriptions aux événements. Partagez l'adresse web publique par courriel ou sur les réseaux sociaux, ou intégrez directement le formulaire sur le site web de votre église.

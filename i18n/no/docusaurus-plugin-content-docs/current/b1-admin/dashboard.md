@@ -1,6 +1,6 @@
 ---
 title: "Oversikt"
-description: "Se hva B1 Admin-oversikten viser: gudstjenestens rekkefølge denne uken, hvem som tjener og har sjekket inn, saker som venter på deg, og dine oppgaver og grupper."
+description: "Se hva B1 Admin-oversikten viser: gudstjenestens rekkefølge denne uken, hvem som tjener og har sjekket inn, godkjenninger og åpne batcher som trenger oppmerksomhet, og dine oppgaver og grupper."
 ---
 
 # Oversikt
@@ -44,7 +44,7 @@ Ved siden av gudstjenestens rekkefølge legger oversikten til det som skjer rund
 | **in the room** | Hvor mange som har sjekket inn eller er registrert som til stede. På søndag er det dagens antall, med en markering **Live**; ellers i uken vises antallet for **Last Sunday**. Hvis ingen er registrert med navn, brukes dagens [antallsregistreringer](./attendance/headcount-entry.md). |
 | **Serving Sunday** / **Serving this hour** | Alle som er planlagt på planen, med sin posisjon, lenket til personposten. Avslåtte oppgaver utelates. |
 | **First time** / **First time last Sunday** | Førstegangsgjester (personer med medlemsstatus *Visitor* eller *Guest*, eller som har sjekket inn som gjest), gruppert etter husstand. |
-| **Rooms** | Innsjekkinger per klasse eller rom for uken, med en kapasitetslinje når gruppen har satt en **Capacity**. |
+| **Rooms** | Innsjekkinger per klasse eller rom for uken, med en kapasitetslinje når gruppen har satt en **Capacity**. For å se navnene i et rom i dag og hvem som er hentet, bruk **Today** på [Oppmøtesiden](./attendance/index.md#seeing-who-is-in-a-room-today). |
 
 Før noe av dette finnes, viser kortet et kort hint med lenker til **People**, **Attendance** og **Plans** (bare de du har tilgang til).
 
@@ -58,6 +58,7 @@ Når noe venter på deg, lister kortet **Needs attention** det opp med en lenke:
 
 - **pending calendar approvals** – hendelser og booking av rom eller ressurser som må godkjennes. Åpner [Approvals](./calendars/approvals.md). Vises for personer som kan redigere innhold.
 - **pending group join requests** – personer som ber om å bli med i en gruppe. Åpner listen over [ventende forespørsler](./groups/group-join-requests.md). Vises for personer som kan redigere gruppemedlemmer.
+- **open giving batches** – [gavebatcher](./donations/batches.md) datert de siste 30 dagene som ikke er lukket ennå, slik at et telleteam kan se hva som fortsatt må fullføres. Åpner **Donations > Batches**. Den alltid åpne batchen som nettgaver havner i, telles ikke med, og eldre åpne batcher utelates. Vises for personer med **View Donation Summaries** eller **Enter Donations**.
 
 Kortet skjules når det ikke er noe å gjøre.
 

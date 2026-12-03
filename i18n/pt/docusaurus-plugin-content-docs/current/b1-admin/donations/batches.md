@@ -29,7 +29,7 @@ Ao acessar **Doações > Lotes**, você verá uma lista dos seus lotes. Cada lin
 - **Total** -- o valor total em dinheiro
 - **Situação** -- **Aberto** ou **Fechado** (veja [Fechando e Reabrindo um Lote](#closing-and-reopening-a-batch))
 
-Acima da lista, botões de ano permitem mostrar apenas os lotes de um ano específico, ou **Todos** os lotes. Um resumo em uma linha mostra a quantidade de lotes, o número de contribuições e o valor total dos lotes exibidos.
+Acima da lista, botões de ano permitem mostrar apenas os lotes de um ano específico, ou **Todos** os lotes. Ao lado deles, os botões de situação **Todos**, **Abertos** e **Fechados** filtram a lista pela situação. A página abre em **Abertos**, para que você veja os lotes ainda em andamento, e os lotes finalizados estão a um clique em **Fechados** ou **Todos**. Se todos os lotes estiverem fechados, a lista informa isso e aponta para **Todos**. Um resumo em uma linha mostra a quantidade de lotes, o número de contribuições e o valor total dos lotes exibidos.
 
 ## Criando um Novo Lote {#creating-a-new-batch}
 
@@ -46,7 +46,7 @@ O seu novo lote aparece na lista, pronto para você adicionar doações.
 - **Editar os dados do lote** -- clique no botão **Editar** em uma linha de lote (ou em **Editar Lote** no topo de um lote aberto) para alterar o nome ou a data. Somente quem tem a permissão **Editar Doações** vê o botão **Excluir** ali; excluir um lote remove as doações que ele contém, e, se você o excluir pela própria página do lote, volta para a lista de Lotes.
 - **Ordenar** -- use os cabeçalhos das colunas para ordenar os lotes por nome ou data.
 - **Exportar** -- clique em **Exportar** no topo da página para baixar os lotes exibidos como planilha (CSV).
-- **Eventos com falha** -- se o seu gateway de pagamento tiver registrado problemas, um botão **Eventos com falha** (com a quantidade de eventos não resolvidos) aparece no topo da página. Clique nele para mostrar ou ocultar a lista de eventos abaixo dos lotes.
+- **Eventos com falha** -- se o seu gateway de pagamento tiver registrado problemas, um botão **Eventos com falha** (com a quantidade de eventos não resolvidos) aparece no topo da página. Clique nele para mostrar ou ocultar a lista de eventos abaixo dos lotes, onde você pode marcar cada um como resolvido. Veja [Eventos de gateway com falha na página de Lotes](failed-gifts.md#failed-gateway-events-on-the-batches-page).
 - **Importar do Stripe** -- clique em **Importar transações do Stripe ausentes** no topo da página para abrir a ferramenta de [Importação do Stripe](stripe-import.md). O botão só aparece quando o gateway de doações da sua igreja é o Stripe.
 
 ## Quem Lançou Cada Doação {#who-entered-each-gift}
@@ -55,6 +55,8 @@ Cada doação lançada em um lote mostra **Lançado por** e o nome da pessoa aba
 
 As doações feitas online, as lançadas pela ferramenta de [Importação do Stripe](stripe-import.md) e as lançadas antes de este recurso ser adicionado, em novembro de 2026, não mostram nome.
 
+Abaixo da data de cada doação, **Lançado em** mostra a data e a hora em que a doação foi salva no B1, por exemplo quando uma doação datada de domingo foi digitada na segunda-feira de manhã. O lote impresso mostra a mesma informação.
+
 ## Fechando e Reabrindo um Lote {#closing-and-reopening-a-batch}
 
 Assim que um lote tiver sido contado e depositado, feche-o para que as doações permaneçam exatamente como estavam quando você o fechou.
@@ -62,7 +64,7 @@ Assim que um lote tiver sido contado e depositado, feche-o para que as doações
 1. Abra o lote.
 2. Clique em **Fechar Lote** no topo da página.
 
-O selo de situação ao lado do nome do lote muda de **Aberto** para **Fechado**, o lote mostra **Fechado** na coluna **Situação** da página de Lotes, e um aviso no topo do lote explica que ele está fechado. Enquanto um lote estiver fechado, quem tem a permissão **Lançar Doações** ainda pode visualizá-lo, mas não pode adicionar, editar ou excluir as doações dele nem alterar o nome ou a data do lote.
+O selo de situação ao lado do nome do lote muda de **Aberto** para **Fechado**, o lote mostra **Fechado** na coluna **Situação** da página de Lotes, e um aviso no topo do lote explica que ele está fechado. Enquanto um lote estiver fechado, quem tem apenas a permissão **Lançar Doações** deixa de vê-lo por completo: ele sai da página de Lotes dessa pessoa, e ela não consegue abri-lo, adicionar, editar ou excluir as doações dele, nem alterar o nome ou a data do lote. Fechar cada lote contado é o que mantém a equipe de contagem restrita às ofertas que está diante dela.
 
 Para fazer alterações novamente, abra o lote e clique em **Reabrir Lote**. Novos lotes sempre começam abertos.
 
@@ -77,10 +79,10 @@ Duas [permissões de função](../settings/roles-permissions.md) permitem que al
 - **Editar Doações** -- acesso completo: adicionar e excluir lotes, fechá-los e reabri-los, e adicionar, editar ou excluir qualquer doação, esteja o lote aberto ou fechado.
 - **Lançar Doações** -- para equipes de contagem e voluntários que lançam as ofertas. Eles podem adicionar lotes e adicionar, editar ou excluir doações, mas somente enquanto o lote estiver aberto. Não podem excluir lotes, fechá-los ou reabri-los, nem alterar doações recebidas pelas doações online.
 
-Quem tem a permissão **Lançar Doações**, mas não tem **Visualizar Resumos de Doações**, vê **Doações** no menu do B1 Admin, que leva diretamente à página de Lotes. **Resumo**, **Fundos**, **Campanhas** e **Recibos de Doação** ficam ocultos para essa pessoa. Para abrir um lote e ver as doações nele, a função também precisa da permissão **Visualizar Doações**.
+**Lançar Doações** funciona sozinha. Quem tem apenas essa permissão vê **Doações** no menu do B1 Admin, que leva diretamente à página de Lotes. Lá, vê somente os lotes abertos -- sem os botões de situação **Aberto** / **Fechado**, sem **Imprimir** ou **Exportar** -- e pode clicar no nome de um lote para abri-lo, ver as doações nele e lançar, editar ou excluir doações. Lotes fechados, **Resumo**, **Fundos**, **Campanhas**, **Recibos de Doação**, a impressão de todos os lotes e o histórico de doações de cada doador ficam ocultos para essa pessoa. Adicione **Visualizar Doações** somente para a equipe que precisa desse histórico, dos lotes fechados e dos botões **Imprimir** e **Exportar** da página de Lotes.
 
 :::tip
-Uma configuração comum é uma função "Equipe de Contagem" com **Lançar Doações** e **Visualizar Doações**, e um tesoureiro com **Editar Doações** que fecha cada lote depois que o depósito é conciliado.
+Uma configuração comum é uma função "Equipe de Contagem" com somente **Lançar Doações**, e um tesoureiro com **Editar Doações** que fecha cada lote depois que o depósito é conciliado. Depois que o lote é fechado, a equipe de contagem deixa de vê-lo.
 :::
 
 ## Imprimindo um Lote {#printing-a-batch}
@@ -88,7 +90,7 @@ Uma configuração comum é uma função "Equipe de Contagem" com **Lançar Doa�
 Abra um lote e clique em **Imprimir** acima da lista de doações para imprimir uma cópia em papel para a sua equipe de contagem ou para os seus registros de depósito. A impressão inclui:
 
 - O cabeçalho da sua igreja -- o seu logotipo (o **Logotipo para Fundo Claro** de [Site > Aparência](../website/appearance.md), se você tiver enviado um) com o nome da igreja abaixo dele -- seguido do nome do lote e da data do lote
-- Cada doação do lote, com o nome do doador, quem a lançou, a forma de pagamento, as observações, a data e o valor (doações reembolsadas aparecem riscadas e marcadas como reembolsadas)
+- Cada doação do lote, com o nome do doador, quem a lançou, a forma de pagamento, as observações, a data (com quando foi lançada) e o valor (doações reembolsadas aparecem riscadas e marcadas como reembolsadas, e ficam fora dos subtotais)
 - **Subtotais por Fundo** -- o total doado a cada fundo no lote
 - **Total do Lote** -- o valor somado de todo o lote
 
@@ -111,3 +113,5 @@ Dê nomes consistentes aos seus lotes para encontrá-los facilmente depois. Incl
 ## Próximos Passos {#next-steps}
 
 Depois de criar um lote, veja [Registrando Doações](recording-donations.md) para aprender a adicionar doações individuais a ele. Você também pode [importar transações do Stripe](stripe-import.md) para criar lotes automaticamente a partir das doações online.
+
+Procurando a página de **Lotes** em **Configurações**? Ela controla as alterações e importações em massa de pessoas e grupos, que podem ser desfeitas; veja [Lotes (Configurações)](../settings/batches.md).

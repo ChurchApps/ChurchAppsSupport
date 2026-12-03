@@ -12,7 +12,7 @@ Le mode programmé permet à un téléviseur FreePlay de fonctionner tout seul. 
 </div>
 
 :::tip
-FreePlay Admin utilise votre identifiant ChurchApps, le même que celui de B1 Admin. Il n'y a pas de compte distinct à créer.
+FreePlay Admin utilise votre identifiant ChurchApps, le même que celui de B1 Admin. Il n'y a pas de compte distinct à créer. Voir [Se repérer dans FreePlay Admin](./getting-around-freeplay-admin.md) pour vous connecter et vous orienter.
 :::
 
 ## Comment les éléments s'articulent
@@ -33,7 +33,7 @@ Lorsque rien n'est programmé, les écrans d'un groupe diffusent sa **boucle par
 
 Une entrée du calendrier peut aussi diffuser un plan de culte. Choisissez le type de plan sous **Service plans** lorsque vous ajoutez une programmation, et l'écran diffuse le plan en cours dans B1 Admin cette semaine-là. Cela inclut les leçons GO! Curriculum, même celles que vous avez personnalisées dans le plan. L'écran utilise l'identifiant GO! Curriculum lié au ministère du type de plan dans B1 Admin, ou la connexion GO! Curriculum de l'église si le ministère n'en a pas.
 
-## Premiers pas
+## Premiers pas {#getting-started}
 
 Tant que vous n'avez pas effectué chacune de ces étapes, la page **Screens** affiche une liste de contrôle **Get started** avec un lien pour chaque étape :
 
@@ -45,11 +45,12 @@ Tant que vous n'avez pas effectué chacune de ces étapes, la page **Screens** a
 Cliquez sur **Hide** pour masquer la liste de contrôle.
 
 :::tip
-Appuyez sur **Ctrl+K** (**⌘K** sur Mac), ou cliquez sur la zone de recherche dans l'en-tête, pour ouvrir la palette de commandes. Vous pouvez y accéder à n'importe quelle page ou lancer une action comme **Pair screen**, **Add playlist** ou **Add schedule**.
+Appuyez sur **Ctrl+K** (**⌘K** sur Mac), appuyez sur **/**, ou cliquez sur la zone de recherche dans l'en-tête, pour ouvrir la palette de commandes. Vous pouvez y accéder à n'importe quelle page ou lancer une action comme **Pair screen**, **Add playlist** ou **Add schedule**. Voir [Se repérer dans FreePlay Admin](./getting-around-freeplay-admin.md#the-command-palette).
 :::
 
 ## Dans cette section
 
+- **[Se repérer dans FreePlay Admin](./getting-around-freeplay-admin.md)** - Se connecter, trouver les quatre pages et utiliser la palette de commandes
 - **[Associer un écran](./pairing-a-screen.md)** - Afficher le code sur le téléviseur et l'associer dans FreePlay Admin
 - **[Gérer les écrans et les groupes](./managing-screens.md)** - Consulter l'état et les téléchargements, et organiser les écrans en groupes
 - **[Connecter les fournisseurs et créer des listes de lecture](./building-playlists.md)** - Relier des sources de contenu et créer des boucles d'images et de vidéos

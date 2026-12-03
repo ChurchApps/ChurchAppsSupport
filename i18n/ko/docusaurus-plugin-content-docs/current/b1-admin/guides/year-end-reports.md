@@ -7,7 +7,7 @@ description: "B1 Admin에서 한 해의 헌금 기록을 마무리하고, 기금
 
 <div class="article-intro">
 
-헌금 기록을 마무리하고, 기금 설정을 확인하고, 모든 헌금자를 위한 세금 공제 헌금 명세서를 만드는 연말 절차를 안내합니다. 보통 이전 해의 헌금 정리는 1월 초에 진행합니다.
+헌금 기록을 마무리하고, 기금 설정을 확인하고, 모든 헌금자를 위한 세금 공제 헌금 명세서를 만드는 연말 절차를 안내합니다. 보통 이전 해의 헌금 정리는 1월 초에 진행합니다. 교회의 세무 연도가 다른 달에 시작한다면 **Statement Year Starts In**(4단계 참조)을 설정하고, 해당 연도가 마감된 뒤에 이 절차를 진행하세요.
 
 </div>
 
@@ -64,8 +64,9 @@ description: "B1 Admin에서 한 해의 헌금 기록을 마무리하고, 기금
 [헌금 명세서](../donations/giving-statements.md) 가이드를 따라 진행하세요:
 
 1. 점프 메뉴에서 **Donations > Giving Statements**를 선택하세요
-2. **Year**를 선택하고 요약 통계를 검토하세요. 캐나다, 호주 또는 뉴질랜드의 교회는 **Statement format**을 클릭하여 해당 국가의 공식 영수증 양식으로 전환할 수 있습니다
-3. 다운로드 방법을 선택하세요:
+2. **Statement format**을 클릭하고, 인쇄하기 전에 [명세서 설정](../donations/giving-statements.md#statement-settings)을 확인하세요. **Tax ID**와 **Organization Address**(입력되어 있으면 Standard 명세서에 인쇄됨), **Tax Disclaimer**(표준 "상품이나 서비스가 제공되지 않음" 문구 대신 직접 작성한 문구), **Statement Year Starts In**(세무 연도가 다른 달에 시작하지 않는다면 1월)을 확인하세요. 캐나다, 호주 또는 뉴질랜드의 교회는 **Statement Format**을 바꿔 해당 국가의 공식 영수증 양식을 사용할 수도 있습니다.
+3. 헌금 명세서 페이지로 돌아와 **Year**를 선택하고 요약 통계를 검토하세요
+4. 다운로드 방법을 선택하세요:
    - **Download ZIP** — 헌금자마다 한 개씩 있는 개별 CSV 파일
    - **Print All** — 각 명세서가 새 페이지에 있고, 교회 로고가 있으면 상단에 표시되는 인쇄용 보기
 
@@ -89,7 +90,7 @@ description: "B1 Admin에서 한 해의 헌금 기록을 마무리하고, 기금
 - [Stripe 가져오기](../donations/stripe-import.md) — 온라인 거래 가져오기
 - [헌금 보고서](../donations/donation-reports.md) — 헌금 추세 및 합계 보기
 - [기금](../donations/funds.md) — 기금 및 세금 공제 설정 관리
-- [헌금 명세서](../donations/giving-statements.md) — 연말 명세서 생성
+- [헌금 명세서](../donations/giving-statements.md) — 연말 명세서 생성, 그리고 [명세서에 무엇이 들어가는지](../donations/giving-statements.md#whats-on-a-statement) 확인
 - [헌금 기록](../donations/recording-donations.md) — 현금/수표 헌금 수동 입력
 - [헌금 내역 (웹)](../../b1-church/giving/donation-history.md) — 성도의 셀프 서비스 보기
 - [온라인 헌금 설정 가이드](./online-giving.md) — 초기 Stripe 및 헌금 설정

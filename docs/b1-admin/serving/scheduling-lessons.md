@@ -55,6 +55,22 @@ Each linked provider is listed in the **Content Providers** card with its logo, 
 - Click **Unlink** to disconnect the provider from this ministry. Plans that already contain its lessons keep their order of service, but new lessons can't be browsed until it is linked again.
 - **Link New Provider** only offers providers that aren't linked yet.
 
+### Adding a Custom Provider {#adding-a-custom-provider}
+
+If your church publishes its own media library as a provider config file (a `.json` file hosted at an `https://` address), you can add it to the **Link New Provider** list for every ministry in your church. You need the **Edit Church Settings** permission.
+
+1. Open the Content Providers section of Settings. Either click **Custom Providers** at the bottom of the **Link New Provider** window, or choose **Settings > Settings** from the [Jump menu](../introduction.md#getting-around-with-the-jump-menu) and click **Content Providers** in the left-hand list.
+2. Click **Add Provider**.
+3. Enter the file's address in **Config URL** and click **Add Provider**. B1 Admin loads and checks the file first. An address that doesn't start with `https://` or a file that isn't a valid provider config is rejected with a message saying why.
+
+The provider then appears in each ministry's **Link New Provider** list, and in its **Content Providers** card once linked, with a **Custom** tag. Link it like any other provider.
+
+Back in the Content Providers section of Settings, each custom provider is listed with its name and address. A **Could not reach URL** tag means B1 Admin couldn't load the file the last time it tried. Click **Refresh config** after you change the file so B1 Admin picks up the new version, or **Delete** to remove the provider from your church.
+
+:::info
+The provider file format is described in the [custom provider guide](https://github.com/ChurchApps/Packages/blob/main/content-providers/CUSTOM_PROVIDERS.md) (the **Learn how to create one** link in the add form). The same file can also be added to a FreePlay TV; see [Adding a Custom Provider](../../freeplay/content-providers/connecting-providers.md#adding-a-custom-provider) in the FreePlay docs. Custom providers you add here also appear on the **Providers** page in FreePlay Admin, and ones added there appear here (see [Custom Providers](../../freeplay/scheduled-mode/building-playlists.md#custom-providers)).
+:::
+
 ## Step 2 — Schedule a Lesson
 
 Once linked, you can schedule lessons directly from Plans.

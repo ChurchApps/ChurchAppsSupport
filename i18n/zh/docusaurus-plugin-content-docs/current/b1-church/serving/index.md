@@ -19,6 +19,8 @@ B1.church 的服事板块让您可以浏览志愿服事机会，并报名教会�
 - **查看您的计划** -- 查看您即将进行和过往的[服事安排](../plans/viewing-plans.md)。
 - **回复安排** -- 在计划页面或主页的**您正在服事**板块中接受或拒绝您被排班的职位。如果您接受后计划有变，可以在礼拜结束前[拒绝已接受的安排](../plans/viewing-plans.md#declining-an-accepted-assignment)。
 - **取消报名** -- 如果您的计划有变，可以在截止日期前取消自行报名的职位。
+- **在报名前查看冲突** -- 在会员门户中，若您当天已在服事，或已标记该日期不可服事，则开放的职位会被标记。参见[冲突标记](./volunteer-signup.md#conflict-flags-in-the-member-portal)。
+- **设置排班偏好并订阅日历** -- 在计划页面中设置您希望的服事频率和时间，并将已接受的服事时间添加到您的日历应用中。参见[查看计划](../plans/viewing-plans.md#scheduling-preferences)。
 
 ## 运作方式 {#how-it-works}
 

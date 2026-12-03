@@ -30,6 +30,8 @@ L'ordre de service définit la séquence des éléments de votre culte. Utilisez
 2. Cliquez sur un **type de plan**, puis ouvrez un **plan** précis.
 3. La page du plan affiche un aperçu de l'**Ordre de service**. Cliquez sur **Modifier l'ordre de service** (ou sur **Voir l'ordre de service** si vous ne pouvez pas modifier le plan) pour ouvrir l'ordre de service complet sur sa propre page. Cliquez sur **Retour au plan** pour revenir.
 
+Pour parcourir plusieurs semaines à la suite, utilisez les flèches à côté de la date du service en haut de la page. Elles ouvrent l'ordre de service du plan précédent ou suivant du même type de plan.
+
 ## Construire votre ordre de service {#building-your-service-order}
 
 L'ordre de service est une liste d'éléments disposés dans l'ordre où ils auront lieu pendant le service. Les éléments courants comprennent :
@@ -53,6 +55,10 @@ L'ordre de service est une liste d'éléments disposés dans l'ordre où ils aur
 Vous pouvez ajouter des chansons directement depuis votre bibliothèque de [Chansons](./songs.md). Cela relie les détails de la chanson, y compris les paroles et les arrangements, à votre plan de service afin que votre équipe de louange ait tout ce dont elle a besoin. Lorsque vous choisissez une chanson, chaque tonalité affiche le nom de l'arrangement à côté, afin de distinguer facilement les arrangements qui partagent la même tonalité.
 :::
 
+### Copier depuis un plan précédent {#copying-from-a-previous-plan}
+
+Pour réutiliser un ordre de service déjà construit, cliquez sur **Copier depuis le plan précédent** sur la page **Ordre de service**, choisissez l'un des plans antérieurs du même ministère, puis cliquez sur **Copier**. Ses sections et ses éléments sont ajoutés après ceux que ce plan contient déjà ; le plan antérieur n'est pas modifié.
+
 ### Importer plusieurs éléments depuis un fournisseur externe {#importing-multiple-items-from-an-external-provider}
 
 Choisir **Élément externe** (ou **Ajouter depuis une leçon**) ouvre un navigateur pour vos fournisseurs de leçons reliés, au lieu d'un formulaire pour un seul élément. Parcourez (ou recherchez) le contenu d'un fournisseur, puis cochez la case de chaque section ou action que vous voulez. La boîte de dialogue indique combien vous en avez sélectionné (par exemple « 3 sélectionnés ») -- cliquez sur **Importer (3)** pour les ajouter tous d'un coup à l'ordre de service, au lieu de répéter le processus d'ajout pour chacun.
@@ -68,6 +74,39 @@ C'est le moyen le plus rapide d'intégrer en une seule fois toutes les sections 
 Pour lier une leçon complète au plan, cliquez sur **Associer la leçon** au-dessus de l'ordre de service et choisissez la leçon. Le nom de la leçon apparaît alors au-dessus de l'ordre de service, avec un lien **Dissocier** pour la retirer. (Les plans créés avec [Planifier une leçon](./scheduling-lessons.md) sont déjà liés.)
 
 Lorsqu'un plan a une leçon liée, l'ordre de service affiche d'abord un **Aperçu de la leçon** de celle-ci. Cliquez sur **Personnaliser** (ou ajoutez une section, un élément ou une chanson) pour copier les sections de la leçon dans le plan afin de les modifier. Pour les leçons qui ne sont qu'une liste de fichiers, comme les leçons GO! Curriculum, les fichiers sont regroupés sous une section portant le nom de la leçon, de sorte que vous disposez toujours d'une barre de section pour y ajouter vos propres éléments.
+
+### Modifier les détails d'un élément {#editing-an-items-details}
+
+Cliquez sur l'icône de crayon d'un élément pour ouvrir sa boîte de dialogue de modification (**Modifier l'élément**, **Modifier la chanson**, **Modifier l'en-tête** pour une section, ou **Modifier le complément** pour un fichier d'un fournisseur). Selon le type d'élément, vous pouvez définir :
+
+- **Nom** et **Description** -- ce qu'affiche la ligne. Pour une chanson, la description commence par l'artiste et la tonalité choisie.
+- **Minutes** et **Secondes** -- la durée de l'élément. Voir [Durée et médias](#timing-and-media).
+- **Position** -- le poste de service responsable de cet élément, afin que le bénévole qui le couvre soit affiché à côté (voir [Lier un élément à un poste](#linking-an-item-to-a-position)). Cette liste déroulante n'apparaît que lorsque le plan comporte des postes.
+- **Inclure dans les services** -- les horaires de culte où l'élément apparaît, lorsque le plan en comporte plusieurs (voir [Inclure des éléments dans des horaires de service précis](#including-items-in-specific-service-times)).
+
+Cliquez sur **Enregistrer**. La boîte de dialogue comporte aussi **Supprimer** et, pour tout sauf un en-tête de section, **Dupliquer**, qui ajoute une copie juste après l'original.
+
+### Lier un élément à un poste {#linking-an-item-to-a-position}
+
+Définir une **Position** sur un élément ou un en-tête de section relie l'ordre de service à l'équipe de service : l'ordre de service affiche le nom du bénévole assigné à côté de la ligne (ou le nom du poste si personne n'est encore assigné), et le plan imprimé fait de même lorsque **Afficher les noms des bénévoles sur la page d'inscription** est activé.
+
+1. Ajoutez d'abord les postes sur la page de l'équipe de service du plan (voir [Assigner des membres de l'équipe](./plans.md#assigning-team-members)).
+2. Revenez à l'ordre de service et cliquez sur l'icône de crayon de l'élément ou de l'en-tête de section.
+3. Choisissez le poste dans **Position** (affiché sous la forme catégorie et nom, par exemple « Louange - Responsable de la louange »), ou **Aucune** pour l'effacer.
+4. Cliquez sur **Enregistrer**.
+
+Définissez-le sur un en-tête de section (par exemple « Louange » dirigée par le responsable de la louange, « Message » par le conférencier) lorsqu'une personne est responsable de toute une partie du service, et sur des éléments individuels lorsqu'ils sont pris en charge par des personnes différentes.
+
+### Afficher la fiche d'une chanson depuis l'ordre de service {#viewing-a-songs-chart-from-the-service-order}
+
+Cliquez sur le titre d'une chanson dans l'ordre de service pour ouvrir sa boîte de dialogue sans quitter le plan. La boîte affiche les détails de la chanson à droite et, à gauche :
+
+- **Fichiers** -- tout ce qui est joint à la tonalité choisie pour ce plan : téléchargements PraiseCharts pour cette tonalité (voir [Importer depuis PraiseCharts](./songs.md#importing-from-praisecharts)), liens externes et pistes audio que vous pouvez lire sur place.
+- **Paroles** -- la grille d'accords de l'arrangement, dans la tonalité choisie pour ce plan. Utilisez la liste déroulante **Tonalité** au-dessus pour transposer à la volée.
+
+Les détails à droite utilisent l'arrangement et la tonalité du plan : **Armure** affiche la tonalité choisie pour le plan (ou celle vers laquelle vous avez transposé), et **BPM**, **Mesure** et **Durée** proviennent de l'arrangement lorsqu'il en a, sinon des détails de la bibliothèque. Lorsque vous ajoutez une chanson au plan, la durée de l'élément est aussi reprise de l'arrangement choisi.
+
+Cliquez sur **Fermer** pour revenir à l'ordre de service. C'est la même vue que votre équipe obtient lorsqu'elle ouvre la chanson depuis un plan dans l'application des membres.
 
 ## Réordonner les éléments {#reordering-items}
 
@@ -98,8 +137,9 @@ Chaque élément et chaque section indique sa durée et son heure de début :
 
 ## Modifier et retirer des éléments {#editing-and-removing-items}
 
-- Cliquez sur l'icône de crayon de n'importe quel élément (ou d'un en-tête de section) pour **modifier** ses détails.
-- Dans la boîte de dialogue de modification, cliquez sur **Supprimer** pour retirer l'élément de l'ordre, ou sur **Dupliquer** pour en ajouter une copie.
+- Cliquez sur l'icône de crayon de n'importe quel élément (ou d'un en-tête de section) pour **modifier** ses détails (voir [Modifier les détails d'un élément](#editing-an-items-details)).
+- Cliquez sur l'icône de corbeille d'un élément, ou d'un en-tête de section, pour le **supprimer** après confirmation. Supprimer une section supprime aussi les éléments qu'elle contient. Vous pouvez toujours supprimer depuis la boîte de dialogue de modification.
+- Cliquez sur l'icône de copie d'un élément pour le **dupliquer**.
 
 :::info
 L'ordre de service est propre à chaque plan. Les modifications que vous faites ici ne touchent que le plan sélectionné et ne modifient ni les autres plans ni votre bibliothèque de chansons.

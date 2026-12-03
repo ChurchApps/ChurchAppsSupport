@@ -26,7 +26,7 @@ VOMO के Zapier ऐप में चार तत्काल triggers और
 
 | दिशा | Trigger | Action |
 |---|---|---|
-| VOMO → B1 | VOMO Membership (बनाया गया) | B1: Find Person → Create Person (अगर नया है) |
+| VOMO → B1 | VOMO Membership (बनाया गया) | B1: Find or Create Person |
 | VOMO → B1 | VOMO Kiosk check-in | B1: "Currently Serving" group में Add Group Member, या attendance के रूप में दर्ज करें |
 | B1 → VOMO | B1 `person.created` | VOMO: Find Organizer (email से); नहीं मिला तो कस्टम चरण |
 | कोई भी | VOMO Participation (signups) | B1: project-विशिष्ट group में Add Group Member |
@@ -47,10 +47,10 @@ VOMO actions केवल **projects का मसौदा बनाने** �
 ### 2. membership-सिंक Zap बनाएँ {#2-build-the-membership-sync-zap}
 
 1. **Trigger** — VOMO: Membership (event = `created`)।
-2. **Action** — B1.church: Find Person, email पर मिलान करके।
+2. **Action** — B1.church: Find or Create Person, email पर मिलान करके (नए volunteers के लिए first name, last name और email map करें)।
 3. **Action** — B1.church: Add Group Member, चरण 2 के व्यक्ति को उपयुक्त volunteer group में जोड़ते हुए।
 
-   जब कोई मेल नहीं खाता तो B1 का *Find Person* "No person found" त्रुटि के साथ Zap रोक देता है। जो volunteers अभी B1 में नहीं हैं, उनके लिए Find Person चरण के लिए Zapier की error handling चालू करें और उसके error path में B1.church: Create Person, फिर Add Group Member चलाएँ।
+   *Find or Create Person* पूरे email पते से मिलान करता है और जब किसी के पास वह नहीं होता तो volunteer को B1 में जोड़ देता है, इसलिए जो volunteers अभी B1 में नहीं हैं उनके लिए अलग चरण की ज़रूरत नहीं है।
 4. चालू करें। नए VOMO volunteers अब सही group सदस्यता के साथ B1 में दिखते हैं।
 
 ### 3. (वैकल्पिक) kiosk-check-in Zap बनाएँ {#3-optional-build-the-kiosk-check-in-zap}
@@ -58,8 +58,8 @@ VOMO actions केवल **projects का मसौदा बनाने** �
 1. **Trigger** — VOMO: Kiosk
 2. **Action** — B1.church: Find Person (email से)
 3. **Action** — आपकी पसंद:
-   - *अगर इसे attendance मानते हैं* — B1 के `/attendance/visits` endpoint पर Webhooks by Zapier POST (B1 के Zapier ऐप में अभी पहली-श्रेणी का *Record Attendance* action नहीं है)। B1 [API key](/docs/developer/api/api-keys) `Authorization: Bearer cak_…` header में जाती है।
-   - *अगर इसे group सदस्यता मानते हैं* — B1.church: "Currently Serving (Today)" group में Add Group Member, और दिन में बाद में एक दूसरा Zap, जो एक निर्धारित सफ़ाई के ज़रिए उन्हें हटाता है।
+   - *अगर इसे attendance मानते हैं* — B1 के `/attendance/visits` endpoint पर Webhooks by Zapier POST (B1 के Zapier ऐप में *Record Attendance* action नहीं है)। B1 [API key](/docs/developer/api/api-keys) `Authorization: Bearer cak_…` header में जाती है।
+   - *अगर इसे group सदस्यता मानते हैं* — B1.church: "Currently Serving (Today)" group में Add Group Member, और दिन में बाद में एक दूसरा Zap उन्हें B1.church: Remove Group Member से हटाता है।
 
 ## सामान्य रेसिपी {#common-recipes}
 
@@ -69,7 +69,7 @@ VOMO actions केवल **projects का मसौदा बनाने** �
 - **Action** — Zapier द्वारा project id पर Filter, फिर
 - **Action** — B1.church: एक B1 group में Add Group Member, जिसका नाम VOMO project से मेल खाता हो।
 
-जब VOMO project समाप्त हो, तो B1 group को मैन्युअल रूप से साफ़ करें (या इसे *Participation deleted* trigger के साथ जोड़ें जो उन्हें हटाता है)।
+जब VOMO project समाप्त हो, तो B1 group को मैन्युअल रूप से साफ़ करें (या इसे *Participation deleted* trigger और B1.church: Remove Group Member के साथ जोड़ें)।
 
 ### "साइन अप करने के लिए धन्यवाद" SMS भेजें {#send-a-thanks-for-signing-up-text-via-sms}
 

@@ -69,4 +69,5 @@ Die API verwendet ES-Module (`"type": "module"` in `package.json`). Achten Sie d
 - **[Connected Apps (OAuth)](./connected-apps.md)** -- Mandantenfähiger OAuth-Ablauf für Apps von Drittanbietern
 - **[Webhooks](./webhooks.md)** -- Ereignisbenachrichtigungen an externe Systeme senden
 - **[MCP-Server](./mcp.md)** -- Model-Context-Protocol-Endpunkt, der die API für KI-Assistenten bereitstellt
+- **[Benutzerdefinierte Personenfelder](./custom-fields.md)** -- Felddefinitionen, die Werte jeder Person und das Filtern von Personen und Listen danach
 - **[Endpunkt-Referenz](./endpoints/index.md)** -- Vollständige REST-API-Dokumentation für alle Module

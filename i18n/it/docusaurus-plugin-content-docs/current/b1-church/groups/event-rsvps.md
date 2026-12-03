@@ -26,7 +26,7 @@ Gli eventi di gruppo possono raccogliere conferme di partecipazione (RSVP), cos�
 3. Tocca la tua risposta. La tua scelta si evidenzia e ciascun pulsante mostra un conteggio in tempo reale di quante persone hanno dato quella risposta.
 4. Tocca di nuovo la risposta evidenziata per annullarla, oppure tocca un altro pulsante per cambiare la tua risposta.
 
-La tua conferma vale per quella specifica occorrenza — per un incontro settimanale, rispondi separatamente a ogni evento della settimana. Una volta concluso un evento, i suoi pulsanti scompaiono; la tua risposta resta visibile come badge accanto all'evento.
+La tua conferma vale per quella specifica occorrenza — per un incontro settimanale, rispondi separatamente a ogni evento della settimana. La tua risposta attuale compare anche come badge accanto all'evento, e la scheda **Prossimo evento** aggiunge quante persone ci saranno ("5 presenti"). Una volta concluso un evento, i suoi pulsanti scompaiono; il badge resta. Un pulsante senza ancora risposte non mostra alcun conteggio.
 
 ## Per i leader del gruppo {#for-group-leaders}
 

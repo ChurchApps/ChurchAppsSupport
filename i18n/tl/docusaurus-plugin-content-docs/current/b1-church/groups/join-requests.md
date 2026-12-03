@@ -31,7 +31,7 @@ Maaaring magkaiba ang patakaran sa pagsali ng mga grupo na itinakda ng kanilang 
 1. Mag-browse sa grupong nais mong salihan. Tingnan ang [Pag-browse ng mga Grupo](./browsing-groups.md) kung kailangan mo ng tulong sa paghahanap nito.
 2. Buksan ang detail page ng grupo.
 3. I-click ang **Request to Join**.
-4. Lilitaw ang dialog na **Request to join** kung saan maaari mong opsyonal na isulat ang **Message (optional)** para sa lider ng grupo na nagpapaliwanag kung bakit mo gustong sumali.
+4. Lilitaw ang dialog na **Request to Join:** na may pamagat ng pangalan ng grupo ("Optionally include a short note for the group leader."), kung saan maaari mong opsyonal na isulat ang **Message (optional)** na hanggang 1,000 character para sa lider ng grupo na nagpapaliwanag kung bakit mo gustong sumali.
 5. I-click ang **Send Request** para ipadala ang iyong kahilingan.
 
 Ipinapakita na ngayon ng pahina ng grupo ang abisong **Request Pending** sa halip na ang button. Makakatanggap ng abiso ang mga lider ng grupo tungkol sa iyong kahilingan. Kapag nasuri na nila ito, makakatanggap ka ng abiso tungkol sa resulta.
@@ -58,7 +58,22 @@ Kung magbago ang isip mo bago suriin ng lider ang kahilingan mo:
 2. Hanapin ang iyong kahilingan sa seksyong **Pending Requests**.
 3. I-click ang **Cancel request** sa tabi ng kahilingan.
 
-Agad na binabawi ang kahilingan at hindi na ito makikita ng lider.
+Agad na binabawi ang kahilingan at hindi na ito makikita ng lider. Kung hindi ito mabawi, makikita mo ang "Unable to save changes."
+
+## Pag-apruba ng Mga Kahilingan Bilang Lider {#approving-requests-as-a-leader}
+
+Kung ikaw ang lider ng isang grupo, maaari mong hawakan ang mga join request nito mismo sa pahina ng grupo:
+
+1. Buksan ang pahina ng grupo. Lumilitaw ang mga nakabinbing kahilingan sa ilalim ng **Join requests** (may bilang, halimbawa "Join requests · 2") sa itaas ng seksyong **Members**, at sa itaas ng listahang **All members**.
+2. Ipinapakita ng bawat kahilingan ang pangalan at larawan ng tao, at ang kanyang mensahe kung sumulat siya nito.
+3. I-tap ang **Approve** para idagdag ang tao sa grupo. Lumilitaw agad siya sa listahan ng miyembro.
+4. O i-tap ang **Decline** para tanggihan ang kahilingan.
+
+Nawawala ang kahilingan sa listahan sa alinmang paraan, at naaabisuhan ang tao tungkol sa resulta. Ang lider lamang ng grupo ang nakakakita ng listahang **Join requests**, at nakatago ito kapag walang naghihintay. Kung hindi ma-update ang kahilingan, lalabas ang "That request could not be updated. Try again."
+
+:::info
+Hindi nagtatanong ng dahilan ang pag-decline sa app. Para magdagdag ng dahilan sa pag-decline, gamitin ang B1 Admin -- tingnan ang [Group Join Requests](../../b1-admin/groups/group-join-requests.md#declining-a-request).
+:::
 
 ## Mga Kaugnay na Artikulo {#related-articles}
 

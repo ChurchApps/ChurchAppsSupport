@@ -1,6 +1,6 @@
 ---
 title: "Gestione degli studi"
-description: "Creare, modificare e categorizzare studi in un programma di Lessons.church, allegando a ciascuno panoramiche di serie o modelli di newsletter."
+description: "Creare, modificare, ordinare e pubblicare studi in un programma dell'area di amministrazione di Lessons.church, verificare gli slug degli URL e allegare file a livello di studio."
 ---
 
 # Gestione degli studi
@@ -21,43 +21,43 @@ Uno studio è una serie di lezioni correlate all'interno di un programma. Ad ese
 
 ## Creazione di uno studio
 
-1. Vai all'area **Amministrazione** ed espandi il programma a cui vuoi aggiungere uno studio.
-2. Clicca su **Aggiungi studio**.
-3. Compila i seguenti campi:
-   - **Nome** -- Il nome visualizzato dello studio (ad es. "Il buon samaritano").
-   - **Slug** -- Un identificatore compatibile con gli URL (ad es. "the-good-samaritan").
-   - **Descrizione** -- Un riassunto di cosa tratta questo studio e quante lezioni include.
-   - **Immagine** -- Carica un'immagine di anteprima per lo studio.
-4. Salva lo studio.
+1. Apri **Amministrazione** e clicca sul programma nella colonna **Programmi**.
+2. Clicca su **Aggiungi studio** in cima alla colonna centrale.
+3. Compila il modulo **Aggiungi studio** (l'intestazione indica in quale programma lo stai **inserendo**):
+   - **Immagine dello studio** -- Clicca sul riquadro per caricare e ritagliare un'anteprima 16:9.
+   - **Live** -- **No** nasconde lo studio dal sito pubblico; **Sì** lo pubblica.
+   - **Ordine** -- Un numero che controlla la posizione dello studio tra quelli del programma nella pagina pubblica.
+   - **Nome dello studio** -- Obbligatorio (ad es. "Il buon samaritano").
+   - **Slug dell'URL** -- Scrivi uno slug (ad es. "the-good-samaritan") e clicca su **Verifica**. Lo slug viene ripulito e viene mostrato l'indirizzo completo dello studio. Devi verificare lo slug prima di salvare; per cambiarlo in seguito, clicca sull'icona della matita accanto ad esso.
+   - **Descrizione breve** -- Il breve riassunto mostrato sulle schede degli studi.
+   - **Descrizione** -- La descrizione completa mostrata sopra le lezioni nella pagina dello studio. È supportato il Markdown.
+   - **URL del video di anteprima** -- Indirizzo di incorporamento facoltativo del trailer.
+4. Clicca su **Salva**.
 
 ## Modifica di uno studio
 
-1. Clicca sul nome dello studio nell'elenco dell'amministrazione.
-2. Aggiorna i campi secondo necessità.
-3. Salva le modifiche.
+1. Clicca sulla scheda dello studio nella colonna centrale. Le sue lezioni si espandono e il modulo **Modifica studio** si apre nel pannello.
+2. Aggiorna i campi secondo necessità e clicca su **Salva**.
+3. Per rimuovere lo studio, clicca sul pulsante **Elimina studio** (icona del cestino) e conferma. Uno studio che contiene ancora lezioni o file non può essere rimosso; elimina prima quelli.
 
-## Assegnazione di una categoria
+## Categorie
 
-Se il programma padre utilizza categorie di studio, puoi assegnare il tuo studio a una di esse:
-
-1. Apri lo studio nella vista amministrativa.
-2. Seleziona una **Categoria** dal menu a tendina.
-3. Salva.
-
-Le categorie aiutano gli utenti a navigare i programmi che hanno molti studi. Ad esempio, potresti avere categorie come "Antico Testamento", "Nuovo Testamento" e "Tematici".
+Le categorie vengono assegnate dal programma, non dal modulo dello studio. Apri il programma, clicca su **Modifica categorie** e aggiungi lo studio a una o più categorie da lì. Vedi [Categorie degli studi](./study-categories.md).
 
 ## Gestione delle lezioni all'interno di uno studio
 
-Gli studi contengono una o più lezioni. Espandi uno studio nella vista amministrativa per vederne le lezioni, oppure clicca su **Aggiungi lezione** per crearne una nuova. Vedi [Gestione delle lezioni](./managing-lessons.md) per i dettagli sulla costruzione dei contenuti della lezione.
+Le schede degli studi espanse elencano le loro lezioni in ordine, ciascuna numerata. Clicca su **Aggiungi lezione a questo studio** in fondo all'elenco per crearne una nuova, oppure clicca su una riga della lezione per modificarla. Vedi [Gestione delle lezioni](./managing-lessons.md).
 
-## Caricamento di risorse a livello di studio
+## File a livello di studio
 
-Puoi allegare file scaricabili che si applicano all'intero studio -- ad esempio, una panoramica della serie, grafiche promozionali o un modello di newsletter per i genitori.
-
-1. Apri lo studio nella vista amministrativa.
-2. Vai alla sezione **Risorse**.
-3. Carica i tuoi file.
+Clicca sulla scheda **File** nel pannello dello studio per allegare pacchetti e video che si applicano all'intera serie -- una panoramica della serie, grafiche promozionali o un modello di newsletter per i genitori. Vedi [Gestione di file e contenuti multimediali](./managing-files.md).
 
 :::tip
 Scrivi la descrizione dello studio pensando ai leader della chiesa. Un riassunto chiaro del tema, della fascia d'età target e del numero di lezioni aiuta le chiese a decidere se utilizzare la serie.
 :::
+
+## Articoli correlati
+
+- [Gestione dei programmi](./managing-programs.md) -- Il programma che contiene lo studio
+- [Gestione delle lezioni](./managing-lessons.md) -- Aggiungi lezioni allo studio
+- [Categorie degli studi](./study-categories.md) -- Raggruppa gli studi in schede nella pagina del programma

@@ -1,13 +1,13 @@
 ---
 title: "Administrere studier"
-description: "Opprett, rediger og kategoriser studier i et program i Lessons.church-administrasjonen, og legg til seriesammendrag eller nyhetsbrevmaler for hvert av dem."
+description: "Opprett, rediger, sorter og publiser studier i et program i Lessons.church-administrasjonen, sjekk URL-slugene deres, og legg til filer på studienivå."
 ---
 
 # Administrere studier
 
 <div class="article-intro">
 
-En studie er en serie med relaterte leksjoner innenfor et program. For eksempel vil en fire ukers serie kalt «Den barmhjertige samaritan» være en studie innenfor et større program for barnearbeidet. Denne guiden dekker oppretting, redigering og organisering av studier i administrasjonsområdet.
+En studie er en serie med relaterte leksjoner innenfor et program. For eksempel vil en fire ukers serie kalt «Den barmhjertige samaritan» være en studie innenfor et større program for barnearbeidet. Denne guiden dekker hvordan du oppretter, redigerer og organiserer studier.
 
 </div>
 
@@ -21,43 +21,43 @@ En studie er en serie med relaterte leksjoner innenfor et program. For eksempel 
 
 ## Opprette en studie
 
-1. Naviger til **Admin**-området og utvid programmet du vil legge til en studie i.
-2. Klikk **Legg til studie**.
-3. Fyll inn følgende felt:
-   - **Navn** -- Visningsnavnet for studien (f.eks. «Den barmhjertige samaritan»).
-   - **Slug** -- En URL-vennlig identifikator (f.eks. «den-barmhjertige-samaritan»).
-   - **Beskrivelse** -- En oppsummering av hva denne studien dekker og hvor mange leksjoner den inneholder.
-   - **Bilde** -- Last opp et miniatyrbilde for studien.
-4. Lagre studien.
+1. Åpne **Admin** og klikk på programmet i kolonnen **Programs**.
+2. Klikk **Add Study** øverst i midtkolonnen.
+3. Fyll inn skjemaet **Add Study** (overskriften viser hvilket program studien legges **i**):
+   - **Study Image** -- Klikk på boksen for å laste opp og beskjære et miniatyrbilde i 16:9.
+   - **Live** -- **No** skjuler studien fra den offentlige siden; **Yes** publiserer den.
+   - **Order** -- Et tall som styrer hvor studien vises blant programmets studier på den offentlige siden.
+   - **Study Name** -- Påkrevd (f.eks. «Den barmhjertige samaritan»).
+   - **URL Slug** -- Skriv inn en slug (f.eks. «den-barmhjertige-samaritan») og klikk **Check**. Slugen ryddes opp, og hele studieadressen vises. Du må sjekke slugen før du lagrer; for å endre den senere klikker du blyantikonet ved siden av den.
+   - **One-Line Description** -- Den korte oppsummeringen som vises på studiekort.
+   - **Description** -- Hele beskrivelsen som vises over leksjonene på studiesiden. Markdown støttes.
+   - **Video Embed URL** -- Valgfri innbyggingsadresse for en trailer.
+4. Klikk **Save**.
 
 ## Redigere en studie
 
-1. Klikk på studienavnet i administratorlisten.
-2. Oppdater alle feltene etter behov.
-3. Lagre endringene dine.
+1. Klikk på studiekortet i midtkolonnen. Leksjonene utvides, og skjemaet **Edit Study** åpnes i panelet.
+2. Oppdater alle feltene etter behov, og klikk **Save**.
+3. For å fjerne studien klikker du knappen **Delete study** (søppelbøtte) og bekrefter. En studie som fortsatt har leksjoner eller filer, kan ikke fjernes; slett dem først.
 
-## Tilordne en kategori
+## Kategorier
 
-Hvis foreldreprogrammet bruker studiekategorier, kan du tilordne studien din til en:
-
-1. Åpne studien i administrasjonsvisningen.
-2. Velg en **Kategori** fra nedtrekksmenyen.
-3. Lagre.
-
-Kategorier hjelper brukere med å bla gjennom programmer som har mange studier. For eksempel kan du ha kategorier som «Det gamle testamente», «Det nye testamente» og «Tematisk».
+Kategorier tilordnes fra programmet, ikke fra studieskjemaet. Åpne programmet, klikk **Edit Categories**, og legg studien til en eller flere kategorier der. Se [Studiekategorier](./study-categories.md).
 
 ## Administrere leksjoner innenfor en studie
 
-Studier inneholder én eller flere leksjoner. Utvid en studie i administrasjonsvisningen for å se dens leksjoner, eller klikk **Legg til leksjon** for å opprette en ny. Se [Administrere leksjoner](./managing-lessons.md) for detaljer om å bygge ut leksjonsinnhold.
+Utvidede studiekort lister leksjonene sine i rekkefølge, hver nummerert. Klikk **Add lesson to this study** nederst på listen for å opprette en ny, eller klikk på en leksjonsrad for å redigere den. Se [Administrere leksjoner](./managing-lessons.md).
 
-## Laste opp ressurser på studienivå
+## Filer på studienivå
 
-Du kan legge ved nedlastbare filer som gjelder hele studien -- for eksempel en serieoversikt, markedsføringsgrafikk eller en mal for foreldrebrev.
-
-1. Åpne studien i administrasjonsvisningen.
-2. Naviger til **Ressurser**-seksjonen.
-3. Last opp filene dine.
+Klikk på fanen **Files** i studiens panel for å legge ved pakker og videoer som gjelder hele serien -- en serieoversikt, markedsføringsgrafikk eller en mal for foreldrebrev. Se [Administrere filer og media](./managing-files.md).
 
 :::tip
-Skriv studiebeskrivelsen din med menightsledere i tankene. En tydelig oppsummering av temaet, målgruppen og antall leksjoner hjelper menigheter med å avgjøre om de vil bruke serien.
+Skriv studiebeskrivelsen din med menighetsledere i tankene. En tydelig oppsummering av temaet, målgruppen og antall leksjoner hjelper menigheter med å avgjøre om de vil bruke serien.
 :::
+
+## Relaterte artikler
+
+- [Administrere programmer](./managing-programs.md) -- Programmet som inneholder studien
+- [Administrere leksjoner](./managing-lessons.md) -- Legg til leksjoner i studien
+- [Studiekategorier](./study-categories.md) -- Grupper studier i faner på programsiden

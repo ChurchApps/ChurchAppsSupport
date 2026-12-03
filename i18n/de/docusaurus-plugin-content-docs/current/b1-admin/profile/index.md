@@ -22,7 +22,7 @@ Im Bereich Profil können Sie:
 - **Designs wechseln** -- Wechseln Sie über das Benutzermenü (klicken Sie oben rechts auf Ihr Profilbild) zwischen hellem und dunklem Modus.
 - **Verbundene Geräte verwalten** -- Ansehen, koppeln, umbenennen und entfernen Sie die ChurchAppsPlayer- und FreePlay-Bildschirme, die mit Ihrem Konto verbunden sind.
 - **Verknüpfte Konten ansehen** -- Sehen Sie externe Dienste, die mit Ihrem ChurchApps-Konto verbunden sind, und verwalten Sie sie.
-- **Anfragen zu Profiländerungen genehmigen** -- Prüfen und übernehmen Sie Aktualisierungen, die Mitglieder eingereicht haben.
+- **Anfragen zu Profiländerungen genehmigen** -- Prüfen und übernehmen Sie Aktualisierungen, die Mitglieder eingereicht haben, einschließlich der Änderungen, die Eltern für ihre Kinder einreichen.
 - **Anfragen zur Kontolöschung prüfen** -- Genehmigen oder lehnen Sie Anfragen von Mitgliedern ab, ihr Konto zu löschen.
 
 ## Unterbereiche des Profils {#profile-sub-sections}

@@ -1,6 +1,6 @@
 ---
 title: "Configuração da Impressora"
-description: "Configure uma impressora de etiquetas de rede para os quiosques B1 Checkin: encontre-a no Wi-Fi, escolha-a, faça um teste de impressão e salve a seleção."
+description: "Configure uma impressora de etiquetas de rede Brother QL ou Zebra para os quiosques B1 Checkin: encontre-a no Wi-Fi ou informe o endereço IP, faça um teste de impressão, leia o registro de diagnóstico e salve a seleção."
 ---
 
 # Configuração da Impressora
@@ -19,73 +19,119 @@ O B1 Church Checkin pode imprimir etiquetas com nomes e comprovantes de retirada
 
 </div>
 
-## Etiquetas Recomendadas
+## Impressoras e Etiquetas Compatíveis {#supported-printers-and-labels}
 
-O modelo de etiqueta padrão do B1 Checkin é dimensionado para etiquetas de **1,1" × 3,5"**.
+O quiosque imprime pela rede local (Wi-Fi) em duas famílias de impressoras:
 
-Se você estiver usando uma **impressora Brother QL**, deve usar etiquetas **Brother DK-1201** (1,1" × 3,5"). As impressoras Brother detectam o tamanho da etiqueta a partir do rolo físico carregado na impressora -- se o rolo não corresponder ao tamanho do modelo, a impressora não imprimirá. Não use um tamanho diferente.
+- Impressoras de etiquetas **Brother QL** com suporte a rede, como as QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W e QL-580N.
+- Impressoras de etiquetas **Zebra** com suporte a rede.
 
-[Etiquetas Brother DK-1201 Compatíveis — 12 Rolos (Amazon)](https://www.amazon.com/dp/B0716XB6JG?tag=signpresenter-20)
+Impressoras somente USB e somente Bluetooth não são compatíveis; a impressora precisa ter um endereço IP na mesma rede do tablet.
 
----
+O modelo de etiqueta padrão do B1 Checkin é dimensionado para etiquetas de **1,1" x 3,5"**. Se você estiver usando uma **impressora Brother QL**, deve usar etiquetas **Brother DK-1201** (1,1" x 3,5"). As impressoras Brother detectam o tamanho da etiqueta a partir do rolo físico carregado na impressora -- se o rolo não corresponder ao tamanho do modelo, a impressora não imprimirá. Não use um tamanho diferente.
 
-## Acessando as Configurações da Impressora
+[Etiquetas Brother DK-1201 Compatíveis -- 12 Rolos (Amazon)](https://www.amazon.com/dp/B0716XB6JG?tag=signpresenter-20)
 
-Você pode abrir a tela de configurações da impressora a qualquer momento pelo menu **Configurações de Administrador**:
+Recomendações de hardware estão em [Check-In: Hardware recomendado](../../b1-admin/attendance/check-in.md#recommended-hardware).
+
+## Acessando as Configurações da Impressora {#accessing-printer-settings}
+
+Você pode abrir a tela **Selecionar uma impressora** a qualquer momento pelo menu **Configurações de Administrador**:
 
 1. Toque no **logotipo da igreja** no cabeçalho **sete vezes** em rápida sucessão (dentro de dois segundos).
 2. Se um PIN de quiosque tiver sido definido, insira o PIN quando solicitado.
 3. Na tela Configurações de Administrador, toque em **Alterar Impressora**.
 
-Isso abre a tela de configurações da impressora, onde você pode buscar impressoras, selecionar uma e executar uma impressão de teste.
+Depois que uma impressora estiver selecionada, você também pode tocar no pequeno **indicador de status da impressora** à direita do cabeçalho (PIN obrigatório, se definido) para ir direto a esta tela.
 
-## Buscando Impressoras
-
-Quando a tela de configurações da impressora abrir, o aplicativo buscará automaticamente impressoras compatíveis na sua rede local. Você verá um indicador de carregamento com a mensagem "Buscando impressoras" enquanto a busca estiver em andamento.
-
-Quando a busca terminar, você verá uma lista de impressoras encontradas. Cada cartão de impressora mostra:
-
-- O **nome do modelo** da impressora
-- O **endereço IP** da impressora na sua rede
-
-Uma opção **Nenhuma Impressora** sempre está incluída na parte inferior da lista.
-
-:::warning
-O tablet e a impressora devem estar conectados à mesma rede local para que a busca encontre a impressora. Se sua impressora não aparecer, verifique se os dois dispositivos estão na mesma rede Wi-Fi e se a impressora está ligada.
+:::info
+No iPad, a primeira busca pede permissão para encontrar dispositivos na **rede local**. Toque em **Permitir**; sem isso, a busca não consegue ver nenhuma impressora.
 :::
 
-## Selecionando uma Impressora
+## Buscando Impressoras {#scanning-for-printers}
 
-1. Toque na impressora que deseja usar. O cartão da impressora selecionada ficará destacado com uma marca de seleção.
-2. Para imprimir sem uma impressora física (para testes ou no modo somente presença), selecione **Nenhuma Impressora**.
+Quando a tela de configurações da impressora abrir, o aplicativo buscará automaticamente impressoras compatíveis na sua rede local. Você verá um indicador de carregamento com a mensagem **Buscando impressoras...** enquanto a busca estiver em andamento.
 
-## Impressão de Teste
+Quando a busca terminar, você verá uma lista de impressoras encontradas. Cada linha mostra:
 
-Antes de salvar sua seleção, você pode verificar se a conexão funciona:
+- O **nome do modelo** da impressora, por exemplo *Brother QL-820NWB*
+- O **endereço IP** da impressora na sua rede
+
+Uma opção **Nenhuma impressora** sempre está incluída na parte inferior da lista. Toque em **Buscar novamente**, no canto superior direito, para pesquisar de novo, por exemplo depois de ligar uma impressora.
+
+Se nada for encontrado, um aviso **Nenhuma impressora encontrada nesta rede** aparece acima da lista, e a linha **Informar endereço IP** explica que você pode digitar o endereço da impressora.
+
+:::warning
+O tablet e a impressora devem estar conectados à mesma rede local para que a busca encontre a impressora. Se sua impressora não aparecer, verifique se os dois dispositivos estão na mesma rede Wi-Fi e se a impressora está ligada, ou [informe-a pelo endereço IP](#entering-a-printer-by-ip-address).
+:::
+
+## Informando uma Impressora pelo Endereço IP {#entering-a-printer-by-ip-address}
+
+Se a busca não encontrar sua impressora (algumas redes bloqueiam a descoberta de impressoras), você pode adicioná-la pelo endereço IP. O endereço está na página de configurações de rede impressa pela impressora ou no visor dela.
+
+1. Abaixo da lista de impressoras, toque em **Informar endereço IP**.
+2. Digite o **endereço IP** da impressora, por exemplo `192.168.1.50`.
+3. Em **Modelo da impressora**, toque no seu modelo: Brother QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W, QL-580N ou Impressora Zebra.
+4. Toque em **Usar esta impressora**. O botão fica desativado até que o endereço seja um endereço IP válido.
+
+A impressora é adicionada à lista e selecionada. Execute uma [impressão de teste](#test-printing) e depois toque em **Salvar e Reiniciar**. Uma impressora informada dessa forma continua na lista na próxima vez que você abrir as configurações da impressora, mesmo que a busca não a encontre.
+
+:::tip
+Dê à impressora um endereço IP reservado (estático) no seu roteador, para que o endereço não mude e o quiosque continue imprimindo.
+:::
+
+## Selecionando uma Impressora {#selecting-a-printer}
+
+1. Toque na impressora que deseja usar. A linha selecionada fica destacada com uma marca de seleção.
+2. Para imprimir sem uma impressora física (para testes ou no modo somente presença), selecione **Nenhuma impressora**.
+
+## Impressão de Teste {#test-printing}
+
+Antes de salvar sua seleção, verifique se a conexão funciona:
 
 1. Selecione uma impressora da lista.
-2. Toque no botão **Imprimir Teste** na parte inferior da tela.
-3. O aplicativo envia uma etiqueta de teste para a impressora. Se a impressora estiver conectada corretamente, uma página de teste será impressa.
+2. Toque em **Imprimir teste** na parte inferior da tela.
+3. O aplicativo salva a seleção e envia uma pequena etiqueta de teste. Se a impressora estiver conectada corretamente, ela imprime em alguns segundos.
 
-Se você tocar em **Imprimir Teste** com **Nenhuma Impressora** selecionada, o aplicativo exibirá um alerta lembrando que nenhuma impressora está selecionada.
+Se você tocar em **Imprimir teste** com **Nenhuma impressora** selecionada, o aplicativo exibirá um alerta **Nenhuma impressora selecionada**.
 
 :::tip
 Sempre execute uma impressão de teste após selecionar uma impressora para confirmar a conexão antes do seu próximo culto.
 :::
 
-## Salvando Sua Seleção
+## Lendo o Registro de Diagnóstico {#reading-the-diagnostics-log}
 
-Quando estiver satisfeito com a impressora escolhida:
+Abaixo da lista de impressoras, toque em **Diagnóstico** para expandir o registro da impressora. Ele lista, do mais recente para o mais antigo, cada trabalho de impressão que este tablet tentou -- impressões de teste, check-ins de famílias, impressões a partir de leitura de QR code e reimpressões de check-out -- com a quantidade de etiquetas produzidas e qualquer status ou erro informado pelo driver da impressora. Toque em **Compartilhar** para enviar o registro por e-mail ou mensagem ao trabalhar com o suporte, ou em **Limpar** para esvaziá-lo.
 
-1. Toque no botão **Salvar e Reiniciar** na parte inferior da tela.
-2. O aplicativo salva sua seleção de impressora e reinicia para aplicar as configurações.
+## Salvando Sua Seleção {#saving-your-selection}
 
-Sua seleção de impressora é lembrada entre reinicializações do aplicativo. Você não precisa configurá-la novamente, a menos que queira trocar de impressora.
+Quando estiver satisfeito com a escolha da impressora:
+
+1. Toque em **Salvar e Reiniciar** na parte inferior da tela.
+2. O aplicativo salva sua seleção de impressora e reinicia para aplicar as configurações. Ele entra novamente automaticamente e volta para a tela de cultos.
+
+Sua seleção de impressora é lembrada entre reinicializações do aplicativo e permanece mesmo ao sair da conta. Você não precisa configurá-la novamente, a menos que queira trocar de impressora.
+
+## O Indicador de Status da Impressora {#the-printer-status-dot}
+
+Sempre que uma impressora estiver selecionada, um pequeno indicador fica à direita do cabeçalho em todas as telas do quiosque:
+
+- **Verde** -- a impressora informou que está pronta.
+- **Vermelho** -- a impressora informou um erro ou uma falha de conexão.
+- **Âmbar** -- ainda sem status (por exemplo, a impressora não respondeu desde que o aplicativo foi iniciado).
+
+Toque no indicador para abrir as configurações da impressora. Se as etiquetas pararem de sair, comece por aí; veja [As etiquetas não estão sendo impressas](./troubleshooting.md#labels-are-not-printing).
 
 :::info
 Se você mover o quiosque para outro local ou alterar sua configuração de rede, volte às configurações da impressora para buscar impressoras novamente e atualizar sua seleção.
 :::
 
-## Próximos Passos
+## Próximos Passos {#next-steps}
 
-Com sua impressora configurada, você está pronto para começar o check-in. Veja o [fluxo de check-in](../check-in/index.md) para entender como todo o processo funciona, começando por [selecionar um culto](../check-in/selecting-service.md).
+Com sua impressora configurada, você está pronto para começar o check-in. Veja o [fluxo de check-in](../check-in/index.md) para entender como todo o processo funciona, começando por [selecionar um culto](../check-in/selecting-service.md). Para criar seus próprios crachás e comprovantes de retirada, veja o [Editor de Etiquetas](../../b1-admin/attendance/labels.md).
+
+## Artigos Relacionados {#related-articles}
+
+- [Concluindo o check-in](../check-in/completing-checkin.md#label-printing) -- quais etiquetas são impressas e o que contêm
+- [Solução de problemas e comportamento offline](./troubleshooting.md)
+- [Configurações de administrador e PIN do quiosque](./admin-settings.md)

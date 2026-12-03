@@ -19,10 +19,20 @@ A coluna da esquerda mostra as datas da semana e o total de pessoas **na sala** 
 
 A área principal da página mostra:
 
-- **Salas** -- cada grupo em que as pessoas fizeram check-in nesta semana, com o número de check-ins (e uma barra de capacidade para os grupos que têm capacidade de check-in). Clique em um grupo para abri-lo.
+- **Salas** -- cada grupo em que as pessoas fizeram check-in nesta semana, com o número de check-ins (e uma barra de capacidade para os grupos que têm capacidade de check-in). Clique em um grupo para abri-lo, ou clique em **Hoje** ao lado dele para ver quem está nessa sala hoje.
 - **Visitantes** -- pessoas que fizeram check-in como visitantes nesta semana. Clique em um nome para abrir o registro dela.
 - **Últimas 13 semanas** -- um pequeno gráfico de barras com os check-ins semanais e quantas dessas semanas tiveram check-ins. O link **Todos os anos** abre os relatórios.
 - **Contagens totais desta semana** -- contagens lançadas para os cultos desta semana.
+
+### Vendo quem está em uma sala hoje {#seeing-who-is-in-a-room-today}
+
+Clique em **Hoje** ao lado de uma sala na lista **Salas** para abrir uma janela com o nome da sala (por exemplo, "Kids Room 1 hoje"). Ela lista todas as pessoas que fizeram check-in nas sessões dessa sala com data de hoje, da primeira entrada para a última, com um resumo como "12 com check-in, 3 ainda não retiradas" no topo.
+
+Cada linha mostra o nome da pessoa e os [detalhes do check-in](recording-attendance.md#check-in-details): **Check-in às** e, quando houver, **Check-in feito por**, **Check-out às** e **Retirado por**. Se a sala se reunir em mais de um horário de culto hoje, é acrescentada uma coluna **Horário do culto**. Clique em um nome para abrir o registro da pessoa (se você puder ver pessoas). Se ninguém tiver feito check-in na sala hoje, a janela informa: "Ninguém fez check-in nesta sala hoje."
+
+:::tip
+Use isto durante um culto para responder "quem ainda está na creche?" de relance: quem não tiver um horário de **Check-out às** ainda não foi retirado.
+:::
 
 ## Ações {#actions}
 
@@ -43,6 +53,20 @@ Clique em **Lançar contagem total** para registrar um total simples de pessoas 
 ### Quiosque {#kiosk}
 
 Clique em **Quiosque** para abrir as configurações do **Tema do Quiosque**, onde você define a imagem de fundo e a tela ociosa do quiosque de check-in. Um link **Check-in por quiosque, QR e etiquetas** leva às [configurações completas do B1 CheckIn](check-in.md), que também abrangem o cadastro de visitantes por QR code e o [editor de etiquetas](labels.md). As cores do quiosque vêm de **Mobile > Tema do Aplicativo**.
+
+## Quem pode ver o quê {#who-sees-what}
+
+A página de Presença mostra cada parte apenas para as pessoas cuja função permite:
+
+| Parte da página | Permissão necessária |
+|-----------------|----------------------|
+| Total desta semana, **Salas**, **Visitantes**, **Contagens totais desta semana** e as listas de salas de **Hoje** | **Ver Presença** |
+| Gráfico **Últimas 13 semanas** | **Ver Resumo de Presença**; **Todos os anos** exige **Ver Presença** |
+| **Lançar contagem total** | **Editar Presença** |
+| **Configuração** | **Editar Cultos** |
+| **Quiosque** | **Editar Presença** ou **Editar Configurações da Igreja** |
+
+Sem **Ver Presença**, a página mostra apenas o seu título e as ações que você pode usar. O registro de quem compareceu é feito na página de cada grupo e exige **Editar Presença** -- veja [Registro de Presença](recording-attendance.md). Os nomes das permissões são os que aparecem no painel **Editar Permissões**; veja [Configurando permissões](../settings/roles-permissions.md#configuring-permissions).
 
 ## Próximos Passos {#next-steps}
 

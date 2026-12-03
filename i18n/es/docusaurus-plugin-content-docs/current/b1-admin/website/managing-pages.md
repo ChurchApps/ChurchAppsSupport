@@ -36,10 +36,12 @@ Puede convertir cualquier página generada automáticamente en una página perso
 ## Agregar y editar páginas {#adding-and-editing-pages}
 
 1. Haga clic en el botón **Agregar página** en la parte superior derecha de la vista Páginas del sitio web.
-2. Elija un tipo de página e ingrese un **Título de la página**, y luego haga clic en **Guardar**. **En blanco** inicia una página vacía; **Sermones**, **Sobre nosotros**, **Donar** y **Ubicación** completan un título sugerido para ese tipo de página; **IA** crea un primer borrador de la página a partir de una breve descripción que escriba. La ruta de la página se forma con su título (por ejemplo, "Nuestro equipo" se convierte en `/our-team`), y puede cambiarla más adelante en **Configuración de la página**.
+2. Elija un **Tipo de página** e ingrese un **Título de la página**, y luego haga clic en **Guardar**. **En blanco** inicia una página vacía; **Sermones**, **Sobre nosotros**, **Donar** y **Ubicación** completan un título sugerido para ese tipo de página (por ejemplo, "Acerca de First Church"), que puede cambiar; **IA** crea un primer borrador de la página a partir de una breve descripción que escriba (consulte [Generar una página con IA](./site-templates.md#ai)). La ruta de la página se forma con su título (por ejemplo, "Nuestro equipo" se convierte en `/our-team`), y puede cambiarla más adelante en **Configuración de la página**. Si otra página ya usa esa ruta, el diálogo muestra *A page with this url already exists*: elija otro título o renombre primero la otra página.
 3. Haga clic en **Editar contenido** junto a cualquier página para abrir el [editor de páginas](./page-editor.md), donde puede agregar secciones, texto, imágenes y otros elementos.
 4. Haga clic en **Configuración de la página** junto a una página para actualizar el título, la ruta de URL y otros metadatos.
 5. Haga clic en la ruta de una página en la columna **Ruta** para abrir la página en vivo en una nueva pestaña y ver exactamente cómo la verán los visitantes.
+
+El número de páginas encima de la tabla (por ejemplo, *12 pages*) cuenta las filas que puede ver; las páginas generadas contraídas (como las páginas individuales de sermones bajo **Sermones**) no se cuentan hasta que las despliegue con la flecha junto a su padre.
 
 :::tip
 Para su página de inicio, establezca la ruta de URL como solo `/`. Para todas las demás páginas, use una ruta descriptiva como `/about` o `/contact`.
@@ -55,7 +57,11 @@ Abra **Configuración de la página** en cualquier página para configurar:
 - **Visibilidad** -- Elija quién puede ver la página: **Todos**, **Usuarios con sesión iniciada**, **Miembros y personal**, **Solo personal**, **Miembros del equipo** o **Grupos específicos** (luego marque los grupos). Es una forma rápida de restringir una página privada (como una página de recursos para el personal) sin una contraseña aparte. Los visitantes que no han iniciado sesión ven "Esta página es para miembros de la iglesia" con un botón **Iniciar sesión**; las personas con sesión iniciada con las que la página no está compartida ven "No tiene acceso a esta página." Las páginas restringidas se excluyen de su mapa del sitio.
 - **Descripción meta** -- Un breve resumen que se muestra en los resultados de los motores de búsqueda y en las vistas previas de enlaces en redes sociales. Procure unos 155 caracteres, o haga clic en **Generar con IA** para redactar uno a partir del contenido de la página.
 
-El diálogo también tiene un botón **Duplicar**, que crea una copia de la página y de todo su contenido, y un botón **Eliminar**, que elimina la página de forma permanente.
+El diálogo también tiene un enlace **Duplicar** en su encabezado, que crea una copia de la página y de todo su contenido (le pedirá confirmación), y un botón **Eliminar**, que elimina la página de forma permanente junto con su enlace de navegación.
+
+### La pantalla de vista previa de la página {#the-page-preview-screen}
+
+Cuando hace clic en **Exit** en el editor de páginas, o justo después de crear una página a partir de una [plantilla de sitio o con IA](./site-templates.md), llega a la pantalla de vista previa de la página en **/site/pages/preview/...**. Muestra el título y la ruta de la página, una insignia de estado (**Published** cuando la página usa el flujo de publicación; en caso contrario, **Live on save**) y un marco con la página en vivo tal como la ven los visitantes en ese momento. Cuando la página está publicada, la nota *This is the published version of the page. Unpublished editor changes are not shown.* le recuerda que los cambios del borrador no aparecen en el marco. Desde aquí, haga clic en **Edit Content** para volver al editor, en **Page Settings** para abrir el diálogo de configuración, o en **Pages** para volver a la lista. Una página de un sitio web secundario se previsualiza en el subdominio propio de ese sitio.
 
 :::tip
 Para enviar una dirección antigua a una página (por ejemplo, después de renombrar `/about-us` a `/about`), agregue una redirección en **Redirecciones y analítica** en [Apariencia](./appearance.md#redirects--analytics).
@@ -65,9 +71,9 @@ Para enviar una dirección antigua a una página (por ejemplo, después de renom
 
 El panel **Navegación principal** en el lado derecho de la vista Páginas del sitio web muestra sus enlaces de navegación. Estos enlaces controlan el menú que ven los visitantes en su sitio web.
 
-1. Haga clic en **Agregar** para crear un nuevo enlace de navegación. Puede apuntarlo a cualquier página de su sitio o a una URL externa.
-2. Para reordenar los enlaces, arrástrelos y suéltelos en el orden que desee. También puede anidar enlaces debajo de un elemento padre para crear menús desplegables.
-3. Haga clic en cualquier enlace para abrir su **Configuración del enlace**, donde puede cambiar su texto, su URL o su página padre.
+1. Haga clic en **Agregar** para abrir el diálogo **Add Link**. Introduzca la **Url** (elija una de las rutas de sus páginas de la lista, o escriba cualquier ruta o dirección web completa) y el **Link Text** que verán los visitantes. Elija una **Parent Page** para colocar el enlace dentro del menú desplegable de otro enlace, o déjela en **(none)** para un enlace de nivel superior. Haga clic en **Save**.
+2. Para reordenar los enlaces, arrástrelos y suéltelos en el orden que desee. También puede anidar enlaces debajo de un elemento padre para crear menús desplegables. Si suelta un enlace fuera de la lista, se quita de la navegación.
+3. Haga clic en cualquier enlace para abrir su **Configuración del enlace**, donde puede cambiar su **Url**, su **Link Text** o su **Parent Page**. Un enlace no puede ser hijo de sí mismo ni de uno de sus propios hijos, así que esos no aparecen en la lista **Parent Page**.
 4. Para quitar un enlace de la navegación, abra su **Configuración del enlace** y haga clic en **Eliminar**.
 
 :::info
@@ -80,6 +86,8 @@ Debajo de los enlaces del panel **Navegación principal** hay dos interruptores 
 
 - **Mostrar inicio de sesión** -- Muestra un botón **Iniciar sesión** en la barra de navegación de su sitio web.
 - **Desactivar sitio web público** -- Apaga su sitio web público. Úselo si su iglesia usa B1 solo para su portal de miembros, las ofrendas y los registros, y mantiene su sitio principal en otro lugar.
+
+Debajo de los interruptores, **Incrustar en su sitio web** permite que un sitio web que aloja en otro lugar muestre su formulario de donación, sus formularios y sus calendarios (consulte [Incrustar B1 en su propio sitio web](./embedding.md)).
 
 ### Qué hace desactivar el sitio web público {#what-disabling-the-public-website-does}
 
@@ -94,6 +102,7 @@ Estos enlaces siguen funcionando, para que los miembros y los invitados puedan l
 - Iniciar y cerrar sesión
 - El portal de miembros (todo lo que está bajo `/mobile`)
 - Enlaces de [registro a eventos](../guides/event-registration.md) y el registro de invitados
+- Los incrustados de formulario de donación, formulario y calendario en su propio sitio web, una vez que haya registrado ese sitio (consulte [Incrustar B1 en su propio sitio web](./embedding.md#if-your-public-website-is-disabled))
 
 Mientras el sitio web público está desactivado aparece una advertencia debajo del interruptor. Vuelva a desactivar el interruptor para restaurar sus páginas. Mientras el sitio está desactivado no se elimina nada.
 
@@ -114,28 +123,25 @@ Puede agregar [formularios](../forms/creating-forms.md) a sus páginas para reco
 
 ## Empezar desde una plantilla de sitio {#starting-from-a-site-template}
 
-Si construye su sitio desde cero, puede crearlo a partir de una **Plantilla de sitio** en lugar de crear las páginas una por una. Una plantilla de sitio crea un conjunto de páginas prediseñadas (inicio, sobre nosotros, conectar, dar y otras) con contenido de marcador de posición y los enlaces de navegación ya conectados.
+Si construye su sitio desde cero, puede crearlo a partir de una **Plantilla de sitio** en lugar de crear las páginas una por una. Una plantilla de sitio crea un conjunto de páginas prediseñadas (inicio, acerca de, visita, conectar) con contenido de marcador de posición y los enlaces de navegación ya conectados.
 
 1. En la pantalla Páginas, haga clic en el botón **Empezar desde una plantilla** (junto al botón **Agregar página**).
-2. Explore las plantillas disponibles (como **Clásica**, **Moderna**, **Comunidad** y **Enfocada en visitantes**) y haga clic en una para ver sus páginas y los enlaces de navegación que agrega.
-3. Cuando encuentre una que le guste, haga clic en **Crear sitio**.
-4. Las páginas que todavía no existen se crean y se agregan a su navegación. Las páginas que ya tiene se marcan como **Ya existe** y se dejan como están. Luego se abre la primera página nueva para que la revise.
+2. Haga clic en una plantilla (**Clásica**, **Simple**, **Moderna**, **Enfocada en visitantes**, **Comunidad**, **Prioridad a medios** o **Herencia**) para ver sus páginas y los enlaces de navegación que agrega.
+3. Haga clic en **Crear sitio**. Las páginas que todavía no existen se crean y se agregan a su navegación; las páginas que ya tiene se marcan como **Ya existe** y se dejan como están. Luego se abre la primera página nueva para que la revise.
 
-Después de aplicar una plantilla, abra cada página en el [editor de páginas](./page-editor.md) para reemplazar el texto de marcador de posición y las imágenes por el contenido real de su iglesia.
-
-:::info
-Una plantilla solo establece colores y fuentes en un sitio que nunca ha tenido guardada una paleta de colores. Una vez que haya elegido su propia paleta, aplicar una plantilla no modifica sus colores ni sus fuentes; esos se mantienen en [Apariencia](./appearance.md).
-:::
+Consulte [Plantillas de sitio y páginas con IA](./site-templates.md) para saber qué crea cada plantilla y cómo tratan sus colores y fuentes. Después de aplicar una plantilla, abra cada página en el [editor de páginas](./page-editor.md) para reemplazar el texto de marcador de posición y las imágenes por el contenido real de su iglesia.
 
 ## Varios sitios web {#multiple-websites}
 
 Una iglesia puede tener más de un sitio web desde la misma cuenta; por ejemplo, uno por campus o un sitio aparte para una escuela.
 
-1. En la pantalla Páginas, abra el selector de sitio (al principio muestra **Sitio web principal**) y elija **Administrar sitios web…**.
+1. En la pantalla Páginas, abra el selector de sitio (al principio muestra **Sitio web principal**) y elija **Administrar sitios web…**. Esta opción solo aparece para quienes tienen el permiso **Editar configuración de la iglesia**; quienes tienen acceso al contenido siguen pudiendo cambiar entre los sitios existentes.
 2. En el diálogo **Sitios web**, escriba un **Nombre** y un **Subdominio** (solo letras minúsculas y números; se convierte en `{subdomain}.b1.church`) y haga clic en **Agregar sitio web**.
-3. Elija el nuevo sitio en el selector de sitios para construir sus páginas, su navegación, sus bloques y su apariencia.
+3. Elija el nuevo sitio en el selector de sitios para construir sus páginas, su navegación, sus bloques y su apariencia. El mismo selector aparece en las pantallas de **Bloques** y **Apariencia**, y el editor recuerda el sitio que eligió.
 
-Para eliminar un sitio, abra **Administrar sitios web…** y haga clic en **Eliminar** junto a él. Sus páginas, su navegación y su apariencia se eliminan de forma permanente, y cualquier dominio personalizado que tuviera pasa al sitio principal.
+Para eliminar un sitio, abra **Administrar sitios web…** y haga clic en el icono de papelera junto a él, y luego confirme. Sus páginas, su navegación y su apariencia se eliminan de forma permanente, y cualquier dominio personalizado que tuviera pasa al sitio principal.
+
+Cada sitio web tiene sus propias páginas, enlaces de navegación, bloques, pie de página y [estilos de apariencia](./appearance.md). Estos se comparten entre todos sus sitios: el [blog](./blog.md), los [archivos](./files.md) subidos, los logotipos, los interruptores **Mostrar inicio de sesión** y **Desactivar sitio web público**, los widgets del sitio, las redirecciones y la analítica. Para apuntar un dominio personalizado a un sitio secundario, consulte [Dominio personalizado](../settings/custom-domain.md).
 
 ## Visor de imágenes {#image-lightbox}
 
@@ -144,6 +150,7 @@ Cuando los visitantes hacen clic en una imagen de su sitio web, se abre en un vi
 ## Próximos pasos {#next-steps}
 
 - [Configuración inicial](./initial-setup.md) -- Instrucciones de configuración para la primera vez
+- [Plantillas de sitio y páginas con IA](./site-templates.md) -- Cree un sitio inicial o redacte una página con IA
 - [Uso del editor de páginas](./page-editor.md) -- Aprenda a construir y dar formato al contenido de sus páginas
 - [Apariencia](./appearance.md) -- Personalice el tema visual de su sitio
 - [Archivos](./files.md) -- Suba y administre recursos multimedia para sus páginas

@@ -37,7 +37,7 @@ Le tableau de bord des dons correspond à la vue **Tableau de bord** de la page 
 Si les dons de la période ont été faits dans plusieurs devises, les totaux des indicateurs sont convertis dans la devise de votre église, et une note **Converti aux taux de change actuels** apparaît sous les cartes. Voir [Prise en charge multidevise](./multi-currency.md#converted-totals) pour plus de détails.
 
 :::info
-Le tableau de bord affiche des données de dons agrégées. Il n'inclut pas le nom des donateurs individuels. Pour les détails par donateur, utilisez la page [Lots](batches.md).
+Le tableau de bord affiche des données de dons agrégées. Il n'inclut pas le nom des donateurs individuels. Pour les détails par donateur, utilisez la page [Lots](batches.md) ou ouvrez la [fiche de la personne](person-giving.md) du donateur. Seuls les dons complétés sont comptés : les dons remboursés, les prélèvements récurrents échoués et les dons bancaires encore en attente sont exclus des indicateurs, du graphique et de la vue Donateurs inactifs.
 :::
 
 ## Donateurs inactifs {#lapsed-givers}
@@ -69,6 +69,8 @@ Vous pouvez exporter les données de dons depuis plusieurs endroits :
 - **Page Résumé** -- télécharger un CSV des totaux de dons par semaine, par mois ou par trimestre et par fonds
 - **Page de détail d'un lot** -- télécharger un CSV des dons individuels avec les détails des donateurs
 - **Page de détail d'un fonds** -- télécharger l'historique des dons d'un fonds précis
+- **Fiche d'une personne** -- télécharger les dons d'un donateur pour une année, ou pour toutes les années, avec **CSV** dans sa vue des dons (voir [Dons sur la fiche d'une personne](person-giving.md#the-giving-view))
+- **Page de détail d'une campagne** -- télécharger la liste des engagements pour une campagne
 
 :::tip
 Pour la déclaration de fin d'année, combinez l'export de la page Résumé avec l'outil [Relevés de dons](giving-statements.md) afin d'obtenir à la fois les tendances globales et les relevés individuels des donateurs.

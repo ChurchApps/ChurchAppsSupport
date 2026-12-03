@@ -59,7 +59,8 @@ FreePlay 通过一小组 REST 端点与您的服务通信。我们为每个提�
 |-------|----------|-------------|
 | `title` | 是 | 媒体项目的显示标题 |
 | `mediaType` | 是 | `video` 或 `image` |
-| `url` | 是 | 文件的直接下载链接(请参阅下面的[媒体格式](#media-formats))| `thumbnail` | 推荐 | 项目的缩略图 |
+| `url` | 是 | 文件的直接下载链接(请参阅下面的[媒体格式](#media-formats)) |
+| `thumbnail` | 推荐 | 项目的缩略图 |
 | `duration` | 推荐 | 持续时间(以秒为单位)(用于视频)|
 
 ## 媒体格式 {#media-formats}

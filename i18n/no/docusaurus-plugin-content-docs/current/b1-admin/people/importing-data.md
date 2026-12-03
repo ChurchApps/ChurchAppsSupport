@@ -13,7 +13,7 @@ B1 Transfer-verktøyet gjør det enkelt å hente eksisterende data inn i B1, ent
 
 ## Opplæringsvideo
 
-<YouTube id="G-VnhzACYIU" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
+<YouTube id="SpPE8bkLFM8" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
 
 <div class="prereqs">
 <h4>Før du begynner</h4>
@@ -71,7 +71,7 @@ Tilgjengelige B1-felt inkluderer:
 Datoer kan være i vanlige formater som `9/17/1994` og konverteres automatisk. For egendefinerte felt godtar Ja/Nei-felt verdier som Yes, No, Y, N, True, False, 1 og 0, og flervalgsfelt godtar enten valgteksten eller verdien.
 
 :::info
-Opprett de egendefinerte personfeltene dine i B1 Admin før du importerer. Når importen er ferdig, lister steget **Custom Fields** opp kolonnenavn som ikke samsvarer med et B1-felt, og teller verdier som ikke passer til feltets type. Disse verdiene hoppes over, og resten av importen fullføres likevel.
+Opprett de egendefinerte personfeltene dine i B1 Admin (i en [tilpasningspakke](../settings/customizations.md)) før du importerer. Når importen er ferdig, lister steget **Custom Fields** opp kolonnenavn som ikke samsvarer med et B1-felt, og teller verdier som ikke passer til feltets type. Disse verdiene hoppes over, og resten av importen fullføres likevel.
 :::
 
 Kolonner du ikke vil importere, kan settes til **(Skip)**. Minst ett navnefelt (First Name eller Last Name) må kobles før du kan gå videre.
@@ -192,3 +192,5 @@ Når overføringen er ferdig, bruk noen minutter på å kontrollere dataene dine
 4. Gå gjennom importerte grupper og gaveregistreringer.
 
 Hvis du oppdager problemer, kan du redigere enkeltprofiler fra People-siden. Du kan også kjøre overføringsverktøyet på nytt for å [eksportere dataene dine](exporting-data.md) som en sikkerhetskopi.
+
+Hvis selve importen gikk galt – feil fil, en kolonne som er koblet feil, eller personer som kom inn to ganger – kan du angre hele importen innen 30 dager. Hver import til **B1-databasen** blir lagret som en batch med navnet *Import from `<source>` `<date>`* under **Settings > Batches** i B1 Admin. Klikk **Undo** på den for å fjerne alt importen opprettet, rett deretter opp filen og kjør importen på nytt. Poster som noen har endret etter importen, blir værende. Se [Batcher](../settings/batches.md).

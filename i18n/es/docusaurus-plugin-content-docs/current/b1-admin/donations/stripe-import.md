@@ -35,8 +35,8 @@ El proceso de importación usa un flujo de dos pasos: primero se previsualiza lo
 La vista previa enumera cada evento de Stripe con su **ID del evento**, **Tipo**, **Monto**, **Fecha** y un **Estado**:
 
 - **Nueva**: esta transacción aún no se ha importado y se incluirá si continúa.
-- **Ya importada**: esta transacción ya existe en B1 Admin y se omitirá.
-- **Omitida**: esta transacción se excluyó por otro motivo (por ejemplo, un reembolso o un cobro fallido).
+- **Ya importada**: esta transacción ya existe en B1 Admin y se omitirá. B1 la reconoce de tres formas: el evento de Stripe ya se procesó, el ID de transacción del cobro está en una donación (así se reconocen las donaciones bancarias que se liquidan días después; la columna **Notas** dice "Matched existing donation by transaction id"), o ya existe una donación con el mismo monto, fecha y donante ("Matched existing donation by amount/date/person").
+- **Omitida**: un cobro que pertenece a una donación recurrente. Stripe los informa dos veces, una como cobro y otra como factura pagada; B1 registra la factura, así que el cobro se omite con la nota "Subscription event - handled by invoice.paid". Los reembolsos y los cobros fallidos no aparecen en la lista.
 
 Un resumen en la parte superior muestra el número **Total** de eventos y cuántos están **Nuevos**, **Ya importados** y **Omitidos**. Si algún evento no se pudo leer, aparece un contador de **Errores** y la fila del evento muestra el mensaje en la columna **Notas**.
 
@@ -48,7 +48,9 @@ El paso de vista previa no crea ningún registro. Es una comprobación de solo l
 
 1. Revise los resultados de la vista previa y los totales del resumen.
 2. Haga clic en **Importar faltantes** para importar todas las transacciones marcadas como **Nuevas**.
-3. Al terminar la importación, la lista se convierte en **Resultados de importación**: cada transacción añadida muestra **Importada**, y el resumen añade un contador de **Importadas**.
+3. Al terminar la importación, la lista se convierte en **Resultados de importación**: cada transacción añadida muestra **Importada**, y el resumen añade un contador de **Importadas**. Una transacción que no se pudo guardar muestra **Error** con el motivo en **Notas**; las demás sí se importan.
+
+Las donaciones importadas se registran a nombre de la persona vinculada al cliente de Stripe (o como anónimas si no hay ninguna), en el lote actual, y sin un nombre en **Ingresado por**.
 
 ## Consejos para usar la Importación de Stripe {#tips-for-using-stripe-import}
 

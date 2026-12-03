@@ -25,7 +25,7 @@ Sa B1 Admin, buksan ang [Jump menu](../introduction.md#getting-around-with-the-j
 
 ## Mga Kahilingan sa Pag-book {#booking-requests}
 
-Kapag may nag-book ng kuwarto o resource na may **Approval Group**, at hindi siya miyembro ng grupong iyon, lalabas ang kahilingan sa seksyong **Room & Resource Requests**. (Awtomatikong naaaprubahan ang mga booking ng mga miyembro ng Approval Group.) Nakakatanggap din ng email ang mga miyembro ng Approval Group na naglilista ng mga bagong nakabinbing kahilingan, kasama ang link sa pahinang ito. Ipinapakita ng bawat row ang:
+Kapag may nag-book ng kuwarto o resource na may **Approval Group**, at hindi siya miyembro ng grupong iyon, lalabas ang kahilingan sa seksyong **Room & Resource Requests**. (Awtomatikong naaaprubahan ang mga booking ng mga miyembro ng Approval Group.) Nakakatanggap din ng digest email ang mga miyembro ng Approval Group na naglilista ng mga bagong nakabinbing kahilingan para sa kanilang grupo, kasama ang link sa pahinang ito; ipinapadala ang mga digest humigit-kumulang bawat kalahating oras, kaya maaaring sakupin ng isang email ang ilang kahilingan. Ipinapakita ng bawat row ang:
 
 - Ang pangalan ng event at petsa/oras
 - Ang kuwarto o resource na hinihiling (kasama ang dami para sa mga multi-unit na resource)
@@ -38,21 +38,54 @@ Kung nagko-overlap ang isang kahilingan sa ibang booking o blockout para sa pare
 
 ### Pag-approve o Pag-reject {#approving-or-rejecting}
 
-I-hover ang isang kahilingan sa booking at i-click ang **Approve** o **Reject** (kailangan munang kumpirmahin ang pag-reject). Aabisuhan ang humiling tungkol sa desisyon. Ang mga naaprubahang booking ay naka-lock sa kuwarto o resource na iyon para sa event; ang mga na-reject na booking ay nagpapalaya ng slot para sa iba.
+I-hover ang isang kahilingan sa booking at i-click ang **Approve** o **Reject**. Aabisuhan ang humiling tungkol sa desisyon (tingnan ang [Pag-reject na May Dahilan](#rejecting-with-a-reason)), at may mensaheng "Booking approved." o "Booking rejected." na magkukumpirma nito. Ang mga naaprubahang booking ay naka-lock sa kuwarto o resource na iyon para sa event; ang mga na-reject na booking ay nagpapalaya ng slot para sa iba.
+
+Ang bawat kahilingan sa booking ay mayroon ding **Edit**, na nagbubukas sa event na pinagmulan ng booking, at **Delete**, na nag-aalis lamang sa kahilingan ng kuwarto o resource na iyon pagkatapos mong kumpirmahin (mananatili ang event mismo). Kailangan ng **Delete** ang **Edit Content** permission. Nasa **History** din ang parehong aksyon.
 
 Kapag na-click mo ang **Approve**, magbubukas ang dialog na **Approve booking** para maipublish mo rin ang event sa parehong hakbang:
 
 1. Lagyan ng check ang **Publish to public calendar** para gawing pampubliko ang event sa calendar ng grupo nito. Iwanang walang check para i-approve ang booking nang hindi binabago ang visibility ng event.
-2. Kapag may check na ang **Publish to public calendar**, maaari kang opsyonal na pumili ng curated calendar mula sa **Also add to calendar** para idagdag din ang event sa isa sa iyong [curated calendars](./curated-calendar.md). Iwanan sa **None** para laktawan ito. (Lumalabas lamang ang opsyong ito kung mayroon kang **content.edit** permission.)
+2. Kapag may check na ang **Publish to public calendar**, maaari kang opsyonal na pumili ng curated calendar mula sa **Also add to calendar** para idagdag din ang event sa isa sa iyong [curated calendars](./curated-calendar.md). Iwanan sa **None** para laktawan ito. (Lumalabas lamang ang kahong ito kung mayroon kang **Edit Content** permission; ang **Resolve Calendar Conflicts & Approvals** lamang ay nakakapag-publish pero hindi nakakapagdagdag sa curated calendar.)
 3. I-click ang **Approve**.
+
+## Pag-reject na May Dahilan {#rejecting-with-a-reason}
+
+Kapag na-click ang **Reject** sa booking o event request, magbubukas ang dialog na **Reject Request**, na nagtatanong ng "Are you sure you wish to reject this request?" at nag-aalok ng kahon na **Reason (optional)** (hanggang 500 characters).
+
+1. I-type ang dahilan kung gusto mong malaman ng humiling kung bakit, halimbawa "Nire-refloor ang hall sa linggong iyon; subukan ang chapel." Iwanang blangko para ipadala ang desisyon nang mag-isa.
+2. I-click ang **Reject**.
+
+Makakatanggap ang humiling ng notification sa B1 app. Kapag walang dahilan, ganito ang nakasulat, halimbawa, *Your request for Fellowship Hall for "Youth Lock-In" was rejected.*; kapag may dahilan, ang tekstong itinype mo ang susunod pagkatapos ng desisyon, pagkatapos ng colon. Ganoon din ang notification para sa mga approval, na may *approved*. Naka-link ang notification sa pahinang **My Requests** ng miyembro.
 
 ## Mga Nakabinbing Event {#pending-events}
 
-Ang mga event na hinihiling ng mga miyembro (halimbawa, mula sa **My Requests** sa B1 app) ay lumalabas sa seksyong **Event Requests** kasama ang petsa, **Description**, at **Requested by**. I-click ang **Approve** para ipublish ang event sa calendar, o **Reject** para abisuhan ang nagsumite na kailangan ng mga pagbabago. I-click ang **Edit** para ayusin ang detalye ng kahilingan bago magdesisyon, o **Delete** para alisin ito.
+Ang mga event na hinihiling ng mga miyembro (halimbawa, mula sa **Request an Event** sa B1 app) ay lumalabas sa seksyong **Event Requests** kasama ang petsa, **Description**, at **Requested by**. I-click ang **Approve** para ipublish ang event: ang **Visibility** nito ay itatakda sa **Public** para lumitaw ito sa calendar ng grupo nito. I-click ang **Reject** para tanggihan ito; mananatili ang event pero itatakda sa **Private**, at aabisuhan ang miyembro, kasama ang iyong dahilan kung maglalagay ka nito (tingnan ang [Pag-reject na May Dahilan](#rejecting-with-a-reason)). I-click ang **Edit** para ayusin ang detalye ng kahilingan bago magdesisyon, o **Delete** para tuluyang alisin ito (pagkatapos kumpirmahin).
+
+Kapag may nagsumite ng kahilingan, makakatanggap ng notification sa B1 ang mga taong maaaring mag-approve nito, halimbawa *Donald Clark requested an event: "Youth Retreat"*, na magbubukas sa pahinang ito. Sila ang mga may **Edit Content** o **Resolve Calendar Conflicts & Approvals** permission (o ang iyong Domain Admins, kung walang ibang may mga iyon), hindi kasama ang miyembrong humiling.
+
+Walang grupo ang mga kahilingan ng miyembro, kaya ipinapakita ng editor ang **(no group)** sa **Group**. Maaari mong i-save ang mga pagbabago nang hindi pumipili ng grupo, o pumili ng isa kung kabilang ang event sa isang ministry. Maaari ring maglagay ang mga miyembro ng opsyonal na **Location** para sa mga event sa labas ng gusali ng simbahan, at lumalabas ito sa field na **Location** ng editor.
 
 :::tip
 Mag-set up ng Approval Group sa isang kuwarto sa [Rooms & Resources](./rooms-resources.md) para mangailangan ng approval para sa kuwartong iyon. Maaaring humiling ng kuwarto ang mga grupong may access kapag gumagawa ng event, at dumadaloy ang mga kahilingang iyon sa pahinang ito.
 :::
+
+## Pag-uusap Tungkol sa Kahilingan kasama ang Humiling {#discussing-a-request}
+
+Para magtanong o pag-usapan ang mga detalye bago ka magdesisyon, i-click ang **Discuss** sa isang event request (sa **Pending** o **History**). Ipinapakita ng window na **Discuss request** ang pamagat ng event at kung sino ang humiling, at naglalaman ng thread ng mensahe sa pagitan ng mga calendar staff mo at ng miyembrong iyon. I-type ang mensahe mo at ipadala ito. Makikita ng miyembro ang thread sa ilalim ng **My Requests** sa B1 app at aabisuhan siya kapag sumagot ka. Kapag may mga mensahe na ang isang kahilingan, ipinapakita ng link nito kung ilan sila, halimbawa **Discuss (3)**.
+
+- Ang humiling at ang mga staff na may **Edit Content** o **Resolve Calendar Conflicts & Approvals** permission lamang ang makakabasa o makakapagpost sa thread. Hiwalay ito sa staff notes ng event, kaya hindi kailanman ipinapakita ang mga iyon sa miyembro.
+- Kapag sumagot ang miyembro, aabisuhan ang mga staff na nagpost sa thread at ang sinumang nag-approve o nag-reject ng kahilingan. Magbubukas ang notification sa pahinang ito na nakabukas na ang thread ng kahilingang iyon.
+- Ang pag-uusap tungkol sa kahilingan ay hindi ito inaaprubahan o nire-reject. Gamitin ang **Approve** at **Reject** kapag handa ka na.
+
+## Pagsulat ng Sarili Mong Tagubilin sa Kahilingan {#request-instructions}
+
+Ang itaas ng pahinang **Request an Event** sa B1 app ay nagsasabing "Staff will approve each room and item." bilang default. Maaari mong palitan ang linyang iyon ng sarili mong alituntunin sa pag-book, mga panahon ng paunawa, o mga tuntunin.
+
+1. Sa [Jump menu](../introduction.md#getting-around-with-the-jump-menu), i-expand ang **Mobile** at i-click ang **Member portal** (ang pahinang **Portal settings**). Kailangan mo ng permiso na **Edit Church Settings**.
+2. Sa ilalim ng **Event request page**, i-type ang iyong teksto sa **Event request instructions** (hanggang 1,000 characters). Pinananatili ang mga line break.
+3. I-click ang **Save** sa ibaba ng pahina.
+
+Makikita ng mga miyembro ang iyong teksto sa itaas ng pahina sa susunod nilang pagbukas nito. Burahin ang laman ng kahon at i-save para bumalik sa default na linya. Tingnan ang [Requesting Events & Rooms](../../b1-church/events/requesting-events.md) para sa nakikita ng mga miyembro.
 
 ## Pagpapalit ng Taong Pinagkakahilingan {#changing-who-a-request-is-for}
 
@@ -73,3 +106,4 @@ I-click ang pangalan sa ilalim ng **Requested by** para buksan ang record ng tao
 
 - [Rooms, Resources & Scheduling](./rooms-resources.md) — i-configure ang mga kuwarto at resource na maaaring i-book
 - [Creating Calendars](./creating-calendars.md) — pamahalaan ang mga calendar at event
+- [Requesting Events & Rooms](../../b1-church/events/requesting-events.md) — paano nagsusumite ng mga kahilingan ang mga miyembro

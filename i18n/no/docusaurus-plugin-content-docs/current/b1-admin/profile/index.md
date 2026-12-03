@@ -22,7 +22,7 @@ Fra seksjonen Profil kan du:
 - **Bytte tema**: veksle mellom lys og mørk modus fra brukermenyen (klikk på profilbildet ditt øverst til høyre).
 - **Administrere tilkoblede enheter**: se, par, gi nytt navn til og fjern ChurchAppsPlayer- og FreePlay-skjermene som er koblet til kontoen din.
 - **Se koblede kontoer**: se og administrer eksterne tjenester som er koblet til ChurchApps-kontoen din.
-- **Godkjenne forespørsler om profilendringer**: gjennomgå og bruk oppdateringer som medlemmene har sendt inn.
+- **Godkjenne forespørsler om profilendringer**: gjennomgå og bruk oppdateringer som medlemmene har sendt inn, inkludert endringer foreldre sender for barna sine.
 - **Gjennomgå forespørsler om sletting av konto**: godkjenn eller avslå medlemmenes forespørsler om å slette kontoene sine.
 
 ## Underseksjoner i profilen {#profile-sub-sections}

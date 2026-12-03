@@ -31,7 +31,7 @@ Os grupos podem ter políticas de participação diferentes, definidas pelos adm
 1. Acesse o grupo em que você quer participar. Veja [Navegando pelos grupos](./browsing-groups.md) se precisar de ajuda para encontrá-lo.
 2. Abra a página de detalhes do grupo.
 3. Clique em **Solicitar participação**.
-4. Aparece uma caixa de diálogo **Solicitar participação** em que você pode, opcionalmente, escrever uma **Mensagem (opcional)** para o líder do grupo, explicando por que gostaria de participar.
+4. Aparece a caixa **Solicitar participação:** com o nome do grupo no cabeçalho ("Opcionalmente, inclua um breve recado para o líder do grupo."), na qual você pode, opcionalmente, escrever uma **Mensagem (opcional)** de até 1.000 caracteres para o líder do grupo, explicando por que gostaria de participar.
 5. Clique em **Enviar solicitação** para enviar sua solicitação.
 
 A página do grupo passa a mostrar um aviso **Solicitação pendente** no lugar do botão. Os líderes do grupo receberão uma notificação sobre a sua solicitação. Depois que eles a analisarem, você receberá uma notificação com o resultado.
@@ -58,7 +58,22 @@ Se você mudar de ideia antes de um líder analisar sua solicitação:
 2. Encontre sua solicitação na seção **Solicitações pendentes**.
 3. Clique em **Cancelar solicitação** ao lado dela.
 
-A solicitação é retirada imediatamente, e o líder não a verá mais.
+A solicitação é retirada imediatamente, e o líder não a verá mais. Se ela não puder ser retirada, você verá "Não foi possível salvar as alterações."
+
+## Aprovando solicitações como líder {#approving-requests-as-a-leader}
+
+Se você lidera um grupo, pode tratar as solicitações de participação diretamente na página do grupo:
+
+1. Abra a página do grupo. As solicitações pendentes aparecem em **Solicitações de participação** (com uma contagem, por exemplo "Solicitações de participação · 2") no topo da seção **Membros** e no topo da lista **Todos os membros**.
+2. Cada solicitação mostra o nome e a foto da pessoa e a mensagem dela, se ela tiver escrito uma.
+3. Toque em **Aprovar** para adicionar a pessoa ao grupo. Ela aparece na lista de membros imediatamente.
+4. Ou toque em **Recusar** para não aceitar a solicitação.
+
+A solicitação sai da lista de qualquer forma, e a pessoa é notificada do resultado. Somente os líderes do grupo veem a lista **Solicitações de participação**, que fica oculta quando não há nada aguardando. Se uma solicitação não puder ser atualizada, aparece "Não foi possível atualizar esta solicitação. Tente novamente."
+
+:::info
+Recusar pelo aplicativo não pede um motivo. Para incluir um motivo ao recusar, use o B1 Admin -- veja [Solicitações de participação em grupos](../../b1-admin/groups/group-join-requests.md#declining-a-request).
+:::
 
 ## Artigos relacionados {#related-articles}
 

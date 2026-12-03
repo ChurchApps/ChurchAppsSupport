@@ -1,50 +1,59 @@
 ---
 title: "Primeiros Passos com o B1 Checkin"
 sidebar_label: "Primeiros Passos"
-description: "Configure o app de quiosque B1 Checkin em um tablet Android: instale, faça login, escolha sua igreja e, se quiser, conecte uma impressora de etiquetas."
+description: "Configure o app de quiosque B1 Checkin em um tablet iPad ou Android: instale, faça login, escolha sua igreja, conecte uma impressora de etiquetas e proteja as configurações de administrador."
 ---
 
 # Primeiros Passos com o B1 Church Checkin
 
 <div class="article-intro">
 
-Configurar o B1 Church Checkin leva apenas alguns minutos. Esta seção orienta você na instalação do aplicativo em um tablet Android, no login com sua conta ChurchApps e, opcionalmente, na configuração de uma impressora de etiquetas de rede.
+Configurar o B1 Church Checkin leva apenas alguns minutos. Esta seção orienta você na instalação do aplicativo em um tablet iPad ou Android, no login com sua conta ChurchApps, na configuração opcional de uma impressora de etiquetas de rede e na proteção das configurações de administrador do quiosque com um PIN.
 
 </div>
 
 ## O Que Você Precisa
 
-- **Um tablet Android** -- Um tablet de 10 polegadas funciona melhor para a experiência de quiosque.
-- **Uma conta ChurchApps** -- O e-mail e a senha que você usa no B1 Admin ou em outros produtos ChurchApps.
-- **Uma impressora de etiquetas de rede** (opcional) -- Para imprimir etiquetas de nome e comprovantes de retirada para os pais. O aplicativo pode escanear sua rede local para encontrar impressoras compatíveis.
+- **Um tablet iPad ou Android** -- Um tablet de 10 polegadas funciona melhor para a experiência de quiosque. O aplicativo funciona na orientação retrato.
+- **Uma conta ChurchApps com acesso ao check-in** -- O e-mail e a senha que você usa no B1 Admin ou em outros produtos ChurchApps, com a permissão **Checkin** na sua igreja (veja [Contas de quiosque de check-in](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)).
+- **Wi-Fi** -- O quiosque precisa de conexão com a internet para cada check-in; veja [Solução de problemas e comportamento offline](./troubleshooting.md).
+- **Uma impressora de etiquetas de rede** (opcional) -- Uma impressora de etiquetas Brother QL ou Zebra na mesma rede Wi-Fi, para imprimir etiquetas de nome e comprovantes de retirada para os pais. O aplicativo pode escanear sua rede local para encontrá-la.
 
 ## Instalação
 
-1. Abra a **Google Play Store** no seu tablet Android.
-2. Pesquise por **B1 Church Checkin**.
-3. Toque em **Instalar** e aguarde o download terminar.
-4. Abra o aplicativo. Você verá uma tela de apresentação enquanto ele inicializa.
+1. Abra a loja de aplicativos do seu tablet: a [Apple App Store](https://apps.apple.com/us/app/b1-church-check-in/id6775081998) no iPad, a [Google Play Store](https://play.google.com/store/apps/details?id=church.b1.checkin) no Android, ou a [Amazon App Store](https://www.amazon.com/Live-Church-Solutions-B1-Check-In/dp/B0FW5HKRB5/) em um tablet Fire.
+2. Pesquise por **B1 Church Check-In**.
+3. Toque em **Instalar** (ou **Obter**) e aguarde o download terminar.
+4. Abra o aplicativo. Você verá uma tela de apresentação enquanto ele inicializa e verifica atualizações.
 
 ## Configuração Inicial
 
-Ao abrir o aplicativo pela primeira vez, você passará por três etapas:
+Ao abrir o aplicativo pela primeira vez, você passará pelas seguintes etapas:
 
-1. **[Fazer login](./logging-in.md)** -- Insira seu e-mail e senha para se autenticar.
-2. **[Selecionar sua igreja](./logging-in.md)** -- Se sua conta estiver vinculada a várias igrejas, escolha qual este quiosque deve atender.
-3. **[Configurar uma impressora](./printer-setup.md)** -- Configure uma impressora de rede para impressão de etiquetas, ou pule esta etapa se você não precisar de etiquetas.
+1. **[Fazer login](./logging-in.md)** -- Insira seu e-mail e senha (e um código de dois fatores, se a conta usar).
+2. **[Selecionar sua igreja](./logging-in.md#selecting-your-church)** -- Escolha qual igreja este quiosque deve atender.
+3. **[Configurar uma impressora](./printer-setup.md)** -- Abra as Configurações de Administrador ocultas, escolha uma impressora de rede e faça uma impressão de teste. Pule esta etapa se você não precisar de etiquetas.
+4. **[Definir um PIN do quiosque](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- Bloqueie as Configurações de Administrador para que as famílias não possam alterar a configuração do quiosque.
+5. **Escolher o tipo de estação** -- Deixe o quiosque no modo de autoatendimento ou ative o [modo de estação com voluntários](./admin-settings.md#self-service-and-manned-stations) para uma mesa operada por voluntários, com ferramentas de check-out.
 
-Após o primeiro login, o aplicativo salva suas credenciais e a seleção da igreja. Nos próximos acessos, ele irá direto para a tela de cultos automaticamente.
+Após o primeiro login, o aplicativo salva seu acesso e a seleção da igreja. Nos próximos acessos, ele irá direto para a tela de cultos automaticamente.
 
 :::info
-O aplicativo verifica atualizações over-the-air sempre que é iniciado. Se uma atualização estiver disponível, ela será baixada e aplicada automaticamente antes de você chegar à tela de login.
+O aplicativo verifica atualizações over-the-air sempre que é iniciado. Se uma atualização estiver disponível, ela será baixada e aplicada automaticamente antes de você chegar à tela de login ou de cultos.
 :::
 
 :::tip
 Certifique-se de que o administrador da sua igreja configurou cultos, horários de culto e grupos no B1 Admin antes de configurar o quiosque. Consulte o [guia de configuração de presença](../../b1-admin/attendance/setup.md) para detalhes.
 :::
 
+## Nesta Seção
+
+- [Fazer Login](./logging-in.md) -- Login, códigos de dois fatores, seleção de igreja, login automático e a política de privacidade.
+- [Configuração da Impressora](./printer-setup.md) -- Como descobrir, selecionar e testar sua impressora de etiquetas, e ler o registro de diagnóstico da impressora.
+- [Configurações de Administrador e PIN do Quiosque](./admin-settings.md) -- O menu administrativo oculto, o PIN do quiosque, estações de autoatendimento ou com voluntários, e como sair.
+- [Tela do Quiosque, Tela de Espera e Idioma](./kiosk-display.md) -- A identidade visual, o protetor de tela e as configurações de idioma que o quiosque respeita.
+- [Solução de problemas e comportamento offline](./troubleshooting.md) -- O que cada mensagem significa e o que o quiosque faz sem conexão.
+
 ## Próximos Passos
 
-- [Fazer Login](./logging-in.md) -- Instruções detalhadas de login e seleção de igreja.
-- [Configuração da Impressora](./printer-setup.md) -- Como descobrir, selecionar e testar sua impressora de etiquetas.
-- [Fluxo de Check-In](../check-in/index.md) -- Aprenda o fluxo completo de check-in depois que seu quiosque estiver configurado.
+Depois que o quiosque estiver configurado, conheça o fluxo completo em [Fluxo de Check-In](../check-in/index.md).

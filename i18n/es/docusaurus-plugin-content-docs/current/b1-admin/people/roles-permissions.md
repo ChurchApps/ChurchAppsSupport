@@ -26,7 +26,7 @@ Un rol es un conjunto de permisos que asigna a uno o más usuarios. Por ejemplo,
 Cada rol controla el acceso a áreas específicas de B1 Admin, entre ellas:
 
 - **People**: ver y editar perfiles de miembros. La sección de Notas de un registro de persona requiere **Edit People**, y un permiso aparte, **View Confidential Notes**, controla el acceso a la sección de Notas confidenciales (para el cuidado pastoral, historial personal y notas delicadas similares). **View People Names Only** permite buscar personas por nombre (viendo solo el nombre, la foto y el estado de membresía) sin acceso al directorio completo. Combinado con **View Attendance** o **Edit Attendance**, permite que un voluntario abra **Groups** y vea las listas de clase por nombre; con **Edit Attendance** también puede [registrar la asistencia](../attendance/recording-attendance.md). Consulte [Solo nombres de personas](../settings/roles-permissions.md#people-names-only).
-- **Donations**: administrar contribuciones e informes financieros. **Enter Donations** es una opción más limitada para los equipos de conteo: permite ingresar donativos, pero solo en los [lotes](../donations/batches.md#who-can-change-a-batch) que todavía estén abiertos.
+- **Donations**: administrar contribuciones e informes financieros. **Enter Donations** es una opción más limitada para los equipos de conteo: permite abrir e ingresar donativos, pero solo en los [lotes](../donations/batches.md#who-can-change-a-batch) que todavía estén abiertos; los lotes cerrados quedan ocultos para esa persona.
 - **Attendance**: registrar y consultar datos de asistencia
 - **Forms**: crear y administrar [formularios personalizados](../forms/creating-forms.md)
 - **Groups**: administrar [membresías de grupo](../groups/group-members.md) y calendarios
@@ -69,6 +69,6 @@ Siga el principio de privilegio mínimo: asigne a cada rol solo los permisos que
 - **Líderes de grupo**: acceso solo a [Groups](../groups/creating-groups.md)
 - **Voluntarios de registro de entrada**: el permiso de asistencia **Checkin**, que necesita la cuenta con la que se inicia sesión en un [quiosco de registro de entrada](../attendance/check-in.md)
 - **Equipo de finanzas**: acceso a [Donations](../donations/recording-donations.md) e informes
-- **Equipo de conteo**: **Enter Donations** y **View Donations**, para que los voluntarios puedan ingresar la ofrenda en los lotes abiertos sin ver los resúmenes de donaciones
+- **Equipo de conteo**: solo **Enter Donations**, para que los voluntarios puedan ingresar la ofrenda en los lotes abiertos sin ver los lotes cerrados, los resúmenes de donaciones ni el historial de donantes
 
 Consulte [Roles y permisos](../settings/roles-permissions.md) para un análisis más detallado de los permisos de donaciones y de personas.

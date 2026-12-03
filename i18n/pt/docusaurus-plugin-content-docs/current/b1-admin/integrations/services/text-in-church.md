@@ -27,7 +27,7 @@ O [Text In Church](https://textinchurch.com) reúne SMS, fluxos de trabalho de a
 | B1 → Text In Church | B1 `person.created` | Criar/atualizar pessoa + Adicionar ao grupo |
 | B1 → Text In Church | B1 `form.submission.created` | Enviar mensagem de texto pela equipe responsável |
 | B1 → Text In Church | B1 `group.member.added` | Adicionar ao grupo (espelhar a participação no grupo) |
-| Text In Church → B1 | Cartão de conexão enviado | B1: Criar pessoa + Adicionar membro ao grupo |
+| Text In Church → B1 | Cartão de conexão enviado | B1: Encontrar ou criar pessoa + Adicionar membro ao grupo |
 | Text In Church → B1 | Pessoa criada | B1: Criar pessoa |
 | Text In Church → B1 | Pessoa entrou no grupo | B1: Adicionar membro ao grupo |
 
@@ -53,10 +53,10 @@ Siga o [guia de integração do Text In Church com o Zapier](https://help.textin
 É a direção mais comum. Os cartões de conexão enviados pelo TIC se tornam automaticamente novas pessoas no B1.
 
 1. **Gatilho** -- Text In Church: Cartão de conexão enviado.
-2. **Ação** -- B1.church: Encontrar pessoa (por e-mail).
+2. **Ação** -- B1.church: Encontrar ou criar pessoa (por e-mail; mapeie nome, sobrenome e e-mail para contatos novos).
 3. **Ação** -- B1.church: Adicionar membro ao grupo "Novo contato", usando o ID da pessoa obtido na etapa 2.
 
-O *Encontrar pessoa* do B1 interrompe o Zap com o erro "No person found" quando ninguém corresponde, então um Path não consegue ramificar por isso. Para novos contatos, ative o tratamento de erros do Zapier na etapa Encontrar pessoa e, no caminho de erro, execute B1.church: Criar pessoa e, em seguida, Adicionar membro ao grupo.
+O *Encontrar ou criar pessoa* compara o endereço de e-mail completo e adiciona o contato ao B1 quando ninguém o possui, então novos contatos não precisam de uma etapa separada.
 
 Ative o Zap. O próximo cartão de conexão enviado pelo TIC aparecerá automaticamente em **B1Admin → Pessoas**.
 
@@ -71,7 +71,7 @@ Ative o Zap. O próximo cartão de conexão enviado pelo TIC aparecerá automati
 ### Espelhar a participação em grupos {#mirror-group-membership}
 
 - **Gatilho** -- B1.church: Novo membro do grupo, filtrado por um `groupId` específico
-- **Ação** -- Text In Church: Adicionar ao grupo (mesma pessoa, grupo espelhado). Combine com um Zap de `group.member.removed` se quiser uma sincronização completa.
+- **Ação** -- Text In Church: Adicionar ao grupo (mesma pessoa, grupo espelhado). Combine com um Zap em B1.church: Membro do grupo removido se quiser uma sincronização completa.
 
 ### Avisar um líder quando alguém entrar {#page-a-leader-when-someone-joins}
 

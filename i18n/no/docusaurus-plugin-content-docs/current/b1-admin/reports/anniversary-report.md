@@ -41,6 +41,14 @@ Kjør dette i begynnelsen av hver måned, slik at du har tid til å forberede ko
 Bryllupsdata kommer fra bryllupsdagsfeltet på hver persons profil. Hvis noen mangler, må datoen bare legges til på profilen. Se [Legge til personer](../people/adding-people.md).
 :::
 
+## Rapporten Anniversaries by Month {#the-anniversaries-by-month-report}
+
+Hvis du vil ha en enkel liste til utskrift uten å sette opp kolonner, kjør den innebygde rapporten **Anniversaries by Month** i stedet. Den har ingen menyoppføring, så gå rett til **admin.b1.church/reports/anniversaries** (legg den i bokmerkene); du trenger tillatelse til å se Personer.
+
+1. I panelet **Filter Report** velger du **Month**, og eventuelt en **Group** for å begrense listen til medlemmene i én gruppe.
+2. Klikk **Run Report**.
+3. Tabellen viser hver persons **Anniversary** og **Name**. Bruk utskriftsikonet for å skrive den ut.
+
 ## Se også {#also-see}
 
 Ser du etter bursdager samtidig? Se [Liste over bursdager og bryllupsdager](./birthday-report.md) for å hente begge i ett søk.

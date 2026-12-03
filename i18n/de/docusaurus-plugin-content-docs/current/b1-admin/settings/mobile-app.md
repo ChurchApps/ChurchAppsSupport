@@ -1,6 +1,6 @@
 ---
 title: "Einstellungen der mobilen App"
-description: "Konfigurieren Sie in B1 Admin die Navigationsreiter, Kacheln des Startbildschirms, die Anmeldeaufforderung und die Datenschutzeinstellungen des Mitgliederverzeichnisses für die Mitglieder-App von B1.church."
+description: "Konfigurieren Sie in B1 Admin die Navigationsreiter, Kacheln des Startbildschirms, die Anmeldeaufforderung, Hinweise für Veranstaltungsanfragen, App-Farben, Push-Benachrichtigungen und die Datenschutzeinstellungen des Mitgliederverzeichnisses für die Mitglieder-App von B1.church."
 ---
 
 # Einstellungen der mobilen App
@@ -16,13 +16,13 @@ Auf der Seite Einstellungen der mobilen App konfigurieren Sie die Navigationsrei
 <YouTube id="7x2CQG_pH6o" title="Anpassen der Mitglieder-App Ihrer Gemeinde in B1" />
 
 :::info
-Hier konfigurierte Reiter erscheinen in der B1-App, die Mitglieder als [Progressive Web App (PWA)](../../b1-church/getting-started/installing-pwa.md) installieren können. Teilen Sie mit Ihren Mitgliedern die Installationsseite Ihrer Gemeinde – `https://yourchurchname.b1.church/mobile/install`. Dort werden sie Schritt für Schritt durch die Installation der App auf ihrem Gerät geführt, ganz ohne Download aus dem App Store oder Google Play.
+Hier konfigurierte Reiter erscheinen in der B1-App, die Mitglieder als [Progressive Web App (PWA)](../../b1-church/getting-started/installing-pwa.md) installieren können. Teilen Sie mit Ihren Mitgliedern die Installationsseite Ihrer Gemeinde – `https://yourchurchname.b1.church/mobile/install`. Dort werden sie Schritt für Schritt durch die Installation der App auf ihrem Gerät geführt, ganz ohne Download aus dem App Store oder Google Play. Das Feld **Installationslink** oben auf der Seite Mitgliederportal enthält diesen Link und einen QR-Code (siehe [Installationslink teilen](#sharing-the-install-link)).
 :::
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>
 
-- Sie benötigen die Berechtigung „Kircheneinstellungen bearbeiten“. Falls Sie keinen Zugriff haben, lesen Sie [Rollen und Berechtigungen](./roles-permissions.md).
+- **Navigation** und **Push-Benachrichtigungen** erfordern die Berechtigung **Inhalte bearbeiten**; **App-Design**, **Mitgliederportal** und **B1 Check-in** erfordern **Kircheneinstellungen bearbeiten**; **Etiketten** erfordert **Anwesenheit bearbeiten**. Falls Sie keinen Zugriff haben, lesen Sie [Rollen und Berechtigungen](./roles-permissions.md).
 - Richten Sie zuerst Ihre [Kircheneinstellungen](./church-settings.md) ein, einschließlich des Namens Ihrer Gemeinde und des Erscheinungsbilds
 
 </div>
@@ -30,30 +30,30 @@ Hier konfigurierte Reiter erscheinen in der B1-App, die Mitglieder als [Progress
 ## Die Navigationseinstellungen öffnen {#accessing-navigation-settings}
 
 1. Öffnen Sie in B1 Admin das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) (die Suchleiste oben links) und klappen Sie **Mobil** auf.
-2. Klicken Sie auf **Navigation** (`/mobile/navigation`). Dafür benötigen Sie die Berechtigung **Inhalte bearbeiten**.
-3. Die Liste **App-Reiter** zeigt Ihre aktuellen Reiter in der richtigen Reihenfolge, jeweils mit ihrer Sichtbarkeit. Reiter in einem Ordner sind darunter eingerückt.
+2. Klicken Sie auf **Navigation** (`/mobile/navigation`). Dafür benötigen Sie die Berechtigung **Inhalte bearbeiten**. Öffnen Sie `/mobile` direkt, landen Sie mit dieser Berechtigung hier, sonst auf **App-Design**.
+3. Die Liste **App-Reiter** zeigt Ihre aktuellen Reiter in der richtigen Reihenfolge. Jede Zeile zeigt das Symbol oder Foto des Reiters, seinen Namen, ein Abzeichen mit seiner Sichtbarkeit und wohin er führt: die Adresse bei einem Reiter **Externe URL**, den Typ bei anderen Reitern oder **Ordner · 3 Reiter** (die Anzahl der enthaltenen Reiter) bei einem Ordner. Reiter in einem Ordner sind darunter eingerückt. Der Hinweis über der Liste erinnert Sie daran, dass die ersten drei Reiter in der Reiterleiste des Telefons erscheinen und die übrigen unter **Mehr**.
 
-Das Menü Mobil enthält außerdem **App-Design**, **Mitgliederportal**, **B1 Check-in**, **Etiketten** und **Push-Benachrichtigungen**. App-Design und Mitgliederportal werden unten beschrieben; zum Planen von Benachrichtigungen siehe [Push-Benachrichtigungen](#push-notifications).
+Das Menü Mobil enthält außerdem **App-Design**, **Mitgliederportal**, **B1 Check-in**, **Etiketten** und **Push-Benachrichtigungen**. App-Design und Mitgliederportal werden unten beschrieben; zum Planen von Benachrichtigungen siehe [Push-Benachrichtigungen](#push-notifications). **B1 Check-in** enthält die Kiosk-Einstellungen: QR-Gastregistrierung, die [Check-in-Ankündigung](../attendance/check-in.md#check-in-announcement), die Familien sehen, bevor sie auswählen, wer eingecheckt wird, und das Kiosk-Design. Siehe [Check-in](../attendance/check-in.md).
 
 ## Einen neuen Reiter hinzufügen {#adding-a-new-tab}
 
 1. Klicken Sie oben auf der Seite auf die Schaltfläche **Reiter hinzufügen**.
 2. Füllen Sie die Angaben zum Reiter aus:
    - **Reitername** -- Die Beschriftung, die auf dem Reiter erscheint (zum Beispiel „Predigten“ oder „Geben“).
-   - **Symbol** -- Klicken Sie auf die Symbolauswahl, um ein Symbol für Ihren Reiter zu wählen.
+   - **Symbol** -- Klicken Sie auf die Schaltfläche für das Symbol am Ende des Feldes **Reitername** (beschriftet mit **Ändern**), um die Symbolauswahl zu öffnen und ein Symbol zu wählen. Ein neuer Reiter erhält zunächst ein Link-Symbol; wählen Sie bei Bedarf ein anderes.
    - **Bild** -- Klicken Sie auf **Bild auswählen** (oder **Bild ändern**), um dem Reiter ein Foto zu geben. Reiter mit Foto erscheinen als Fotokacheln auf dem Startbildschirm der App – siehe [Kacheln auf dem Startbildschirm](#home-screen-tiles). Um das Foto zu entfernen, klicken Sie auf **Bild entfernen** und speichern; der Reiter erscheint dann als einfacher Reiter und nicht als Kachel auf dem Startbildschirm.
-   - **Reitertyp** -- **Bibel**, **Livestream**, **Vers des Tages**, **Predigten**, **Check-in**, **Spende**, **Mitgliederverzeichnis**, **Meine Gruppen**, **Freiwilligenmöglichkeiten**, **Dienstpläne**, **Anmeldungen**, **Anfragen**, **Externe URL**, **Interne Seite** oder **Ordner**. **Anmeldungen** öffnet die Veranstaltungsanmeldungen des Mitglieds; **Anfragen** öffnet „Meine Anfragen“, wo ein Mitglied eine Veranstaltung anfragen und den Status früherer Anfragen sehen kann. Stellen Sie die Sichtbarkeit für diese Typen auf **Angemeldete Benutzer** oder **Mitglieder und Mitarbeitende**, da sie ein angemeldetes Mitglied benötigen.
+   - **Reitertyp** -- **Bibel**, **Livestream**, **Vers des Tages**, **Predigten**, **Check-in**, **Spende**, **Mitgliederverzeichnis**, **Meine Gruppen**, **Freiwilligenmöglichkeiten**, **Dienstpläne**, **Songs**, **Anmeldungen**, **Anfragen**, **Externe URL**, **Interne Seite** oder **Ordner**. **Anmeldungen** öffnet die Veranstaltungsanmeldungen des Mitglieds; **Anfragen** öffnet „Meine Anfragen“, wo ein Mitglied eine Veranstaltung anfragen und den Status früherer Anfragen sehen kann. **Songs** öffnet eine durchsuchbare Liste aller Lieder in Ihrer Bibliothek (aus **Dienste > Lieder**); das Antippen eines Schlüssels zeigt Text und Akkorde, Dateien und Audio, dieselbe Ansicht, die ein Plan öffnet (siehe [Liedbibliothek](/docs/b1-church/plans/songs)). Bei **Songs** wählen Sie Mitglieder des Dienstteams oder bestimmte Gruppen (etwa Ihr Anbetungsteam), um einzuschränken, wer die Liedbibliothek sieht. Stellen Sie die Sichtbarkeit für diese Typen auf **Angemeldete Benutzer** oder **Mitglieder und Mitarbeitende**, da sie ein angemeldetes Mitglied benötigen.
    - **URL** -- Wird bei Reitern vom Typ **Externe URL** angezeigt: die Webadresse, die der Reiter öffnet.
    - **Seite** -- Wird bei Reitern vom Typ **Interne Seite** angezeigt: Wählen Sie eine der Seiten Ihrer Website.
    - **Übergeordneter Reiter** -- Legen Sie den Reiter in einen Reiter vom Typ **Ordner**, oder belassen Sie die Auswahl bei **Keiner (oberste Ebene)**. Siehe [Wo diese Reiter erscheinen](#where-these-tabs-appear).
-   - **Sichtbarkeit** -- Wer diesen Reiter sieht: **Alle (einschließlich anonymer Besucher)**, **Angemeldete Benutzer**, **Mitglieder und Mitarbeitende**, **Nur Mitarbeitende**, **Mitglieder des Dienstteams** oder **Bestimmte Gruppen...** (dann die Gruppen anhaken). Bei einem Reiter **Mitgliederverzeichnis** steuert dies nur, wer den Reiter selbst sieht; wer das Verzeichnis öffnen darf, legt **Im Verzeichnis anzeigen** auf der Seite Mitgliederportal fest (siehe [Einstellungen für Mitgliederverzeichnis und Nachrichten](#member-directory--messaging-settings)).
-3. Klicken Sie auf **Reiter speichern**, um ihn Ihrer App hinzuzufügen.
+   - **Sichtbarkeit** -- Wer diesen Reiter sieht: **Alle (einschließlich anonymer Besucher)**, **Angemeldete Benutzer**, **Mitglieder und Mitarbeitende**, **Nur Mitarbeitende**, **Mitglieder des Dienstteams** oder **Bestimmte Gruppen...** (dann die Gruppen unter **Gruppen auswählen:** anhaken). Bei einem Reiter **Mitgliederverzeichnis** steuert dies nur, wer den Reiter selbst sieht; wer das Verzeichnis öffnen darf, legt **Im Verzeichnis anzeigen** auf der Seite Mitgliederportal fest (siehe [Einstellungen für Mitgliederverzeichnis und Nachrichten](#member-directory--messaging-settings)).
+3. Klicken Sie auf **Reiter speichern** (die Schaltfläche zeigt **Wird gespeichert ...**, während sie arbeitet), um ihn Ihrer App hinzuzufügen, oder auf **Abbrechen**, um ihn zu verwerfen. Ein Reiter, den Sie in einen Ordner hinein- oder aus ihm herausverschieben, rutscht ans Ende der neuen Liste.
 
 ## Einen vorhandenen Reiter bearbeiten {#editing-an-existing-tab}
 
 1. Klicken Sie in der Liste **App-Reiter** auf das Bearbeiten-Symbol (Stift) eines Reiters.
 2. Ändern Sie den Namen, das Symbol, das Bild, den Typ oder die Sichtbarkeit des Reiters.
-3. Klicken Sie auf **Reiter speichern**, um Ihre Änderungen zu übernehmen. Um den Reiter zu entfernen, klicken Sie stattdessen auf **Reiter löschen**. Beim Löschen eines Ordners werden die darin enthaltenen Reiter wieder auf die oberste Ebene verschoben.
+3. Klicken Sie auf **Reiter speichern**, um Ihre Änderungen zu übernehmen. Um den Reiter zu entfernen, klicken Sie unten im Formular auf **Reiter löschen** und bestätigen Sie. Beim Löschen eines Ordners oder beim Ändern des **Reitertyps** eines Ordners in einen anderen Typ werden die darin enthaltenen Reiter wieder auf die oberste Ebene verschoben.
 
 ## Reiter neu anordnen {#reordering-tabs}
 
@@ -75,7 +75,22 @@ Halten Sie die Anzahl der Reiter überschaubar. Drei bis fünf Reiter funktionie
 2. Wählen Sie für jede Farbe – **Hintergrund**, **Oberfläche**, **Primär**, **Primärer Kontrast** (Text auf Schaltflächen und Kopfzeilen in der Primärfarbe), **Sekundär** und **Textfarbe** – das Farbfeld, um eine Farbe auszuwählen, oder geben Sie sie im Feld **Hex** ein. Die **Vorschau** darunter zeigt eine Kopfzeile, eine Karte und eine Schaltfläche in Ihren Farben.
 3. Klicken Sie auf **Speichern**.
 
-Mit **Auf Standard zurücksetzen** kehren Sie zu den Standardfarben zurück. Das eigene Design **Benutzerdefiniert** von B1 Admin verwendet ebenfalls die Primärfarbe des Hellmodus – siehe [Ihr Profil verwalten](../profile/managing-profile.md).
+Mit **Auf Standard zurücksetzen** setzen Sie die Standardfarben ins Formular zurück; klicken Sie anschließend auf **Speichern**, um sie zu behalten. Das eigene Design **Benutzerdefiniert** von B1 Admin verwendet ebenfalls die Primärfarbe des Hellmodus – siehe [Ihr Profil verwalten](../profile/managing-profile.md). Der Kiosk von B1 Checkin verwendet immer die Farben des **Hellmodus** – siehe [Kioskanzeige](../../b1-checkin/getting-started/kiosk-display.md#colors).
+
+## Installationslink teilen {#sharing-the-install-link}
+
+Die Seite **Mitgliederportal** (`/mobile/b1-mobile`) öffnet sich mit einem Feld **Installationslink**, das die Adresse der Installationsseite Ihrer Gemeinde für die App enthält. Mitglieder öffnen sie auf ihrem Telefon, um die App zu erhalten.
+
+1. Erweitern Sie im Sprungmenü **Mobil** und klicken Sie auf **Mitgliederportal**.
+2. Klicken Sie im Feld **Installationslink** oben auf den Link, um die Installationsseite selbst zu öffnen, oder auf **Kopieren**, um ihn zu kopieren (die Schaltfläche zeigt kurz **Kopiert**), und fügen Sie ihn in eine E-Mail, Textnachricht oder einen Beitrag in sozialen Medien ein.
+3. Klicken Sie auf **QR-Code**, um einen QR-Code für den Link anzuzeigen. Mit **PNG herunterladen** speichern Sie ihn als Bild; mit dem Kopiersymbol unter dem Code kopieren Sie den Link. Klicken Sie auf **Schließen**, wenn Sie fertig sind.
+
+Wer den Code scannt, landet auf der Installationsseite für die App Ihrer Gemeinde.
+
+:::tip
+Legen Sie den QR-Code vor oder nach dem Gottesdienst in Ihren Gemeindebrief oder auf eine Folie, damit Menschen die App direkt vor Ort installieren können.
+:::
+
 
 ## Einstellungen für Mitgliederverzeichnis und Nachrichten {#member-directory--messaging-settings}
 
@@ -93,7 +108,7 @@ Der Eintrag **Mitgliederportal** im selben Bereich Mobil (`/mobile/b1-mobile`, �
   „Mitarbeitende“ bedeutet in diesen Stufen: alle, deren Mitgliedsstatus Mitarbeitende ist oder die die Berechtigung Personen &gt; Anzeigen haben. Änderungen an Gruppen wirken sofort: Wer einer Gruppe beitritt oder zur Gruppenleitung ernannt wird, sieht die passenden Angaben **Nur Gruppen** bzw. **Meine Gruppenleitenden und Mitarbeitende** der Mitglieder dieser Gruppe, ohne sich ab- und wieder anmelden zu müssen.
 
   Mitglieder können diese Standardwerte für ihren eigenen Datensatz über den Reiter **Datenschutz** in ihrem Profil in der B1.church-PWA überschreiben – siehe [Ihr Profil bearbeiten](/docs/b1-church/getting-started/me-page).
-- **Mindestalter für private Nachrichten** -- Eine Schutzfunktion für Kinder. B1 öffnet **keine neue** private Nachrichtenunterhaltung, wenn eine der beiden Personen jünger als dieses Alter ist; maßgeblich ist das Geburtsdatum (ersatzweise die Haushaltsrolle, wenn kein Geburtsdatum hinterlegt ist). Personen unter diesem Alter bleiben im Verzeichnis vollständig sichtbar – blockiert wird nur die direkte Nachricht, und zwar **in beide Richtungen** für alle, auch für Mitarbeitende. Gruppenunterhaltungen und Nachrichten an die Eltern eines Kindes funktionieren weiterhin. Zur Auswahl stehen Aus, 13, 16 oder 18; Standard ist **18**. Bestehende Unterhaltungen bleiben unberührt.
+- **Mindestalter für private Nachrichten** -- Eine Schutzfunktion für Kinder. B1 öffnet **keine neue** private Nachrichtenunterhaltung, wenn eine der beiden Personen jünger als dieses Alter ist; maßgeblich ist das Geburtsdatum (ersatzweise die Haushaltsrolle, wenn kein Geburtsdatum hinterlegt ist). Personen unter diesem Alter bleiben im Verzeichnis vollständig sichtbar – blockiert wird nur die direkte Nachricht, und zwar **in beide Richtungen** für alle, auch für Mitarbeitende. Gruppenunterhaltungen und Nachrichten an die Eltern eines Kindes funktionieren weiterhin. Zur Auswahl stehen Aus, 13, 16 oder 18; Standard ist **18**. Bestehende Unterhaltungen bleiben unberührt. Um private Nachrichten für eine bestimmte Person unabhängig von ihrem Alter zu sperren, aktivieren Sie stattdessen das Kästchen **Private Nachrichten deaktivieren** im Formular [Persönliche Angaben](../people/adding-people.md#editing-details) dieser Person; das funktioniert auch dann, wenn diese Einstellung auf Aus steht.
 
 :::tip
 Da die Prüfung des Mindestalters auf Geburtsdaten beruht, achten Sie darauf, dass bei Kindern in Ihrer Gemeinde die Geburtsdaten eingetragen sind. Diese Einstellung gehört zur selben Familie von Schutzfunktionen wie die [Sicherheitsfunktionen des Check-ins](../attendance/checkin-safety.md).
@@ -107,6 +122,15 @@ Besucher, die die App öffnen, ohne sich anzumelden, sehen auf dem [Startbildsch
 - **Text der Anmeldeaufforderung** -- Ersetzen Sie den Standardtext durch eine eigene Nachricht (bis zu 150 Zeichen). Lassen Sie das Feld leer, um den Standard zu verwenden. Dieses Feld ist deaktiviert, solange die Aufforderung ausgeschaltet ist.
 
 Klicken Sie auf **Speichern**, um die Änderungen zu übernehmen. Eine Meldung **Gespeichert** bestätigt die Änderung. Beim Speichern werden die zwischengespeicherten Einstellungen der App aktualisiert, sodass die Änderung beim nächsten Laden des Startbildschirms sichtbar ist.
+
+### Anfragehinweise für Veranstaltungen {#event-request-instructions}
+
+Mitglieder, die in der App **Veranstaltung anfragen** öffnen (siehe [Veranstaltungen & Räume anfragen](../../b1-church/events/requesting-events.md)), sehen oben auf der Seite einen kurzen Hinweis. Standardmäßig lautet er *„Mitarbeitende genehmigen jeden Raum und jedes Element.“* Die Einstellung **Seite für Veranstaltungsanfragen** auf der Seite Mitgliederportal (`/mobile/b1-mobile`) lässt Sie ihn ersetzen:
+
+- **Hinweise für Veranstaltungsanfragen** -- Ihr eigener Wortlaut, bis zu 1.000 Zeichen, der an Stelle des Standards angezeigt wird. Nutzen Sie ihn für Buchungsrichtlinien, wie viel Vorlauf Sie brauchen oder Bedingungen, denen Mitglieder mit ihrer Anfrage zustimmen. Lassen Sie das Feld leer, um den Standardsatz beizubehalten.
+
+Klicken Sie auf **Speichern**, um die Änderung zu übernehmen. Die Anfragen selbst prüfen Sie unter [Kalender-Genehmigungen](../calendars/approvals.md).
+
 
 ### Kacheln auf dem Startbildschirm {#home-screen-tiles}
 
@@ -134,7 +158,7 @@ Angemeldete Mitglieder sehen ihren eigenen Anwesenheitsverlauf und eingereichte 
 
 Beide sind standardmäßig ausgeschaltet. Ein Abschnitt erscheint nur für angemeldete Mitglieder, die mindestens einen anzuzeigenden Eintrag haben.
 
-- **Nachrichten auf dem Startbildschirm anzeigen** -- Fügt direkt unter der Begrüßung einen Abschnitt **Nachrichten** hinzu, der Ihre fünf neuesten veröffentlichten [Blogbeiträge](../website/blog.md) als Fotokarten in einer Reihe zeigt, die sich von selbst weiterbewegt. Ein Tipp auf eine Karte öffnet den vollständigen Beitrag in der App, und ein Link **Alle Nachrichten** listet Ihre aktuellen Beiträge auf. Ist die Option aktiv, können Sie mit **Nur diese Kategorie** eine Blogkategorie wählen (zum Beispiel *Ankündigungen*), sodass nur deren Beiträge erscheinen; belassen Sie es auf **Alle Beiträge**, um alles anzuzeigen. Nachrichten sind für alle sichtbar, die die App öffnen, angemeldet oder nicht, da Blogbeiträge auf Ihrer Website öffentlich sind. Die Option ist standardmäßig ausgeschaltet und erscheint nur, wenn mindestens ein veröffentlichter Beitrag vorhanden ist.
+- **Nachrichten auf dem Startbildschirm anzeigen** -- Fügt direkt unter der Begrüßung einen Abschnitt **Nachrichten** hinzu, der Ihre fünf neuesten veröffentlichten [Blogbeiträge](../website/blog.md) als Fotokarten in einer Reihe zeigt, die sich von selbst weiterbewegt. Ein Tipp auf eine Karte öffnet den vollständigen Beitrag in der App, und ein Link **Alle Nachrichten** listet Ihre aktuellen Beiträge auf (die Ansicht für Mitglieder beschreibt [Neuigkeiten](/docs/b1-church/content/news)). Ist die Option aktiv, können Sie mit **Nur diese Kategorie** eine Blogkategorie wählen (zum Beispiel *Ankündigungen*), sodass nur deren Beiträge erscheinen; belassen Sie es auf **Alle Beiträge**, um alles anzuzeigen. Nachrichten sind für alle sichtbar, die die App öffnen, angemeldet oder nicht, da Blogbeiträge auf Ihrer Website öffentlich sind. Die Option ist standardmäßig ausgeschaltet und erscheint nur, wenn mindestens ein veröffentlichter Beitrag vorhanden ist.
 
 Klicken Sie auf **Speichern**, um die Änderungen zu übernehmen.
 
@@ -144,11 +168,11 @@ Klicken Sie auf **Speichern**, um die Änderungen zu übernehmen.
 
 1. Klicken Sie auf **Benachrichtigung senden**.
 2. Wählen Sie die **Zielgruppe**: **Alle mit der App** oder eine Ihrer Gruppen. B1 zeigt an, wie viele Personen die Push-Nachricht erreicht und wie viele Push deaktiviert haben. Sie selbst erhalten Ihre eigene Push-Nachricht nicht.
-3. Geben Sie einen **Titel** (bis zu 80 Zeichen) und eine **Nachricht** (bis zu 240 Zeichen) ein sowie optional eine **URL für Link oder Flyer öffnen** und eine **Bild-URL** (dieselben Felder wie bei einer [Gruppenbenachrichtigung](../groups/group-members.md#sending-push-notifications-to-group-members)).
+3. Geben Sie einen **Titel** (bis zu 80 Zeichen) und eine **Nachricht** (bis zu 240 Zeichen) ein sowie optional eine **URL für Link oder Flyer öffnen** (eine `https`-Adresse oder ein Pfad in der App wie `/groups`) und eine **Bild-URL** (eine `https`-Adresse) (dieselben Felder wie bei einer [Gruppenbenachrichtigung](../groups/group-members.md#sending-push-notifications-to-group-members)). Eine Vorschau unter den Feldern zeigt, wie die Benachrichtigung wirkt.
 4. Unter **Wann** behalten Sie **Jetzt senden** bei oder wählen Sie **Für später planen** und einen Zeitpunkt in der Zukunft unter **Senden um**.
 5. Klicken Sie auf **Benachrichtigung senden** (oder **Benachrichtigung planen**).
 
-Die Seite listet **Geplante** Benachrichtigungen (jeweils mit **Bearbeiten**, **Jetzt senden** und **Abbrechen**) und **Letzte** mit ihrem Status, etwa *Gesendet: 12 von 15*, *Abgebrochen* oder *Verpasst (Sendezeit ist vorbei)*. Mit **Entfernen** nehmen Sie eine abgeschlossene Benachrichtigung von der Liste, mit **Alle löschen** entfernen Sie alle gesendeten, fehlgeschlagenen und abgebrochenen. Die Zeiten werden in der [Zeitzone](./church-settings.md#time-zone) Ihrer Gemeinde angezeigt, oder in der Ihres Computers, falls die Gemeinde keine festgelegt hat. Wer eine geplante Benachrichtigung erhält, wird beim Versand erneut ermittelt.
+Die Seite listet **Geplante** Benachrichtigungen (jeweils mit **Bearbeiten**, **Jetzt senden** und **Abbrechen**; beim Bearbeiten können Sie Text, Links und Zeit ändern, aber nicht die **Zielgruppe**, und die Schaltfläche heißt **Änderungen speichern**) und **Letzte** mit ihrem Status, etwa *Gesendet: 12 von 15*, *Abgebrochen* oder *Verpasst (Sendezeit ist vorbei)*. Mit **Entfernen** nehmen Sie eine abgeschlossene Benachrichtigung von der Liste, mit **Alle löschen** entfernen Sie alle gesendeten, fehlgeschlagenen und abgebrochenen. Die Zeiten werden in der [Zeitzone](./church-settings.md#time-zone) Ihrer Gemeinde angezeigt, oder in der Ihres Computers, falls die Gemeinde keine festgelegt hat. Wer eine geplante Benachrichtigung erhält, wird beim Versand erneut ermittelt.
 
 Kann B1 eine Benachrichtigung mehr als 30 Minuten nach dem geplanten Zeitpunkt senden, wird sie als *Verpasst* markiert und nicht gesendet. Eine Benachrichtigung, die dreimal fehlschlägt, zeigt *Fehlgeschlagen* mit der Fehlermeldung. Das Entfernen einer Benachrichtigung von der Liste nimmt sie den Personen, die sie bereits erhalten haben, nicht wieder weg. Hat eine Push-Nachricht keinen Link, öffnet ein Tipp darauf bei einer gemeindeweiten Nachricht die Benachrichtigungsliste der App oder bei einer Gruppennachricht die Seite der Gruppe. Mitglieder, die **Gemeindeankündigungen** in ihren [Benachrichtigungseinstellungen](../../b1-church/getting-started/notification-preferences.md) deaktiviert haben, erhalten diese Push-Nachrichten nicht – unabhängig davon, ob sie an alle oder an eine Gruppe gehen.
 
@@ -164,3 +188,6 @@ Eine Ausnahme sind Reiter, die in einem Reiter vom Typ **Ordner** liegen: Sie er
 
 - [Kircheneinstellungen](./church-settings.md) -- Gemeindeinformationen und Erscheinungsbild konfigurieren
 - [Rollen und Berechtigungen](./roles-permissions.md) -- Zugriff für Ihr Team verwalten
+- [Check-in](../attendance/check-in.md) -- Die Seite **B1 Check-in**: QR-Gastregistrierung, Check-in-Ankündigung und Kiosk-Design
+- [Etiketten für Check-in](../attendance/labels.md) -- Namensschilder und Abholzettel gestalten, die der Kiosk druckt
+- [Veranstaltungen & Räume anfragen](../../b1-church/events/requesting-events.md) -- Was Mitglieder auf der Seite Veranstaltung anfragen sehen

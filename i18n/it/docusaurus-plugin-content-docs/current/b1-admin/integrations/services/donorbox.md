@@ -24,7 +24,7 @@ Se la tua chiesa riceve donazioni tramite Donorbox ma gestisce persone ed estrat
 
 | Direzione | Trigger di Donorbox | Azione in B1 |
 |---|---|---|
-| Donorbox → B1 | Donazione nuova o aggiornata (istantaneo) | Trova persona → Aggiungi donazione |
+| Donorbox → B1 | Donazione nuova o aggiornata (istantaneo) | Trova o crea persona → Aggiungi donazione |
 | Donorbox → B1 | Donatore nuovo o aggiornato | Crea persona |
 | Donorbox → B1 | Piano nuovo o aggiornato (ricorrente) | Trova persona → Aggiungi donazione (usa l'ID del piano come nota) |
 
@@ -45,7 +45,7 @@ In B1Admin: **Impostazioni → Sviluppatori → Chiavi API → Nuova chiave API*
 ### 2. Crea lo Zap "registra una donazione" {#2-build-the-record-a-donation-zap}
 
 1. **Trigger**: Donorbox: Nuova donazione. Collegati con la chiave API di Donorbox (in Donorbox: *Account → Profilo → Impostazioni API*).
-2. **Azione**: B1.church: Trova persona. Collega l'email del donatore dal trigger al campo *Email*.
+2. **Azione**: B1.church: Trova o crea persona. Collega l'email del donatore dal trigger al campo *Email*, e collega nome, cognome ed email del donatore per il caso in cui sia nuovo.
 3. **Azione**: B1.church: Aggiungi donazione. Collega:
    - Persona → l'ID del passaggio 2
    - Importo → l'importo della donazione dal trigger
@@ -56,7 +56,7 @@ In B1Admin: **Impostazioni → Sviluppatori → Chiavi API → Nuova chiave API*
 
 Attiva lo Zap. La prossima donazione reale ricevuta tramite Donorbox compare automaticamente in **B1Admin → Donazioni**.
 
-Il passaggio *Trova persona* di B1 interrompe lo Zap con un errore "Nessuna persona trovata" quando nessuno ha quell'email, quindi un passaggio Filtro non può ramificarsi su questo. Per gestire i donatori alla prima donazione, attiva la gestione degli errori di Zapier per il passaggio Trova persona e, nel suo percorso di errore, esegui B1.church: Crea persona (collega nome, cognome ed email) e poi Aggiungi donazione con l'ID della nuova persona. In alternativa, esegui lo Zap *Nuovo donatore* → *Crea persona* dalla tabella sopra, così i donatori esistono già in B1 prima che arrivi il loro dono.
+*Trova o crea persona* confronta l'indirizzo email completo del donatore e aggiunge il donatore a B1 quando nessuno lo ha, quindi i donatori alla prima donazione non richiedono un passaggio separato. Se preferisci verificare a mano i donatori sconosciuti, usa invece l'azione *Trova persona*: interrompe lo Zap con un errore "Nessuna persona trovata" quando nessuno ha quell'email.
 
 ## Ricette comuni {#common-recipes}
 
@@ -81,7 +81,7 @@ Il trigger *Donazione nuova o aggiornata* di Donorbox si attiva anche alle modif
 
 ## Risoluzione dei problemi {#troubleshooting}
 
-- **Errori "Nessuna persona trovata"**: il donatore non è ancora in B1 (oppure ha donato con un'email diversa). Aggiungi il percorso di errore descritto sopra e verifica che la chiave API abbia `people:write` così da poter eseguire *Crea persona*.
+- **Errori "Nessuna persona trovata"**: lo Zap usa l'azione *Trova persona* e il donatore non è ancora in B1 (oppure ha donato con un'email diversa). Passa il passaggio a *Trova o crea persona* e verifica che la chiave API abbia `people:write` così la persona può essere creata.
 - **L'importo della donazione sembra 100 volte più grande o più piccolo**: Donorbox invia centesimi in alcune varianti del payload e dollari in altre. Usa un passaggio *Formatter by Zapier — Numbers* per dividere per 100, se necessario.
 - **Donazioni duplicate per un singolo dono**: Donorbox attiva sia *Donazione nuova* sia *Donazione aggiornata*. Filtra su `event_type = "donation.succeeded"` oppure crea due Zap con filtri non sovrapposti.
 

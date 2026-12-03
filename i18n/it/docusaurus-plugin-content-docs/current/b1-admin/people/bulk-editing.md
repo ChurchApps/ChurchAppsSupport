@@ -132,6 +132,10 @@ Le persone eliminate scompaiono dall'anagrafe, dai gruppi e dalle ricerche. Usa 
 
 Non puoi selezionare te stesso, quindi non puoi eliminare o modificare in blocco la tua scheda.
 
+## Annullare un'azione in blocco {#undoing-a-bulk-action}
+
+**Imposta stato di membership**, **Imposta stato civile**, **Imposta genere**, **Imposta esclusione dall'anagrafe**, **Imposta sede**, **Aggiungi al gruppo**, **Rimuovi dal gruppo** ed **Elimina** vengono registrate ciascuna come un lotto. Se una di queste azioni ha raggiunto le persone sbagliate, un amministratore con **Modifica impostazioni della chiesa** può aprire **Impostazioni > Lotti**, trovare il lotto (ad esempio *Aggiornamento in blocco di 42 persone*) e cliccare su **Annulla** entro 30 giorni per riportare ogni scheda interessata com'era. I record modificati da qualcuno dopo l'azione in blocco vengono saltati. **Imposta campo personalizzato** e **Aggiungi a flusso di lavoro** non vengono registrate come lotti. Vedi [Lotti](../settings/batches.md).
+
 
 ## Buone pratiche {#best-practices}
 

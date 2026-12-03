@@ -132,6 +132,10 @@ Gelöschte Personen verschwinden aus Ihrem Verzeichnis, aus Gruppen und aus Such
 
 Sie können sich selbst nicht auswählen, daher können Sie Ihren eigenen Datensatz nicht massenhaft löschen oder bearbeiten.
 
+## Massenaktion rückgängig machen
+
+**Mitgliedschaftsstatus festlegen**, **Familienstand festlegen**, **Geschlecht festlegen**, **Verzeichnis-Abmeldung festlegen**, **Campus festlegen**, **Zur Gruppe hinzufügen**, **Aus Gruppe entfernen** und **Löschen** werden jeweils als Stapel erfasst. Wenn eine dieser Aktionen die falschen Personen betroffen hat, kann ein Administrator mit **Kircheneinstellungen bearbeiten** unter **Einstellungen > Stapel** den Stapel suchen (zum Beispiel *Massenaktualisierung von 42 Personen*) und innerhalb von 30 Tagen auf **Rückgängig machen** klicken, um jeden betroffenen Datensatz wieder in seinen früheren Zustand zu versetzen. Datensätze, die jemand seit der Massenaktion bearbeitet hat, werden übersprungen. **Eigenes Feld festlegen** und **Zum Workflow hinzufügen** werden nicht als Stapel erfasst. Siehe [Stapel](../settings/batches.md).
+
 
 ## Bewährte Vorgehensweisen {#best-practices}
 

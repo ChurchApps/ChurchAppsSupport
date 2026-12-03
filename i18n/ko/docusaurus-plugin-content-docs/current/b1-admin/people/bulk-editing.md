@@ -132,6 +132,10 @@ description: "B1 Admin에서 여러 사람의 교인 상태, 혼인 상태, 성�
 
 자기 자신은 선택할 수 없으므로, 본인의 기록을 일괄 삭제하거나 일괄 편집할 수 없습니다.
 
+## 일괄 작업 되돌리기 {#undoing-a-bulk-action}
+
+**Set Membership Status**, **Set Marital Status**, **Set Gender**, **Set Directory Opt-Out**, **Set Campus**, **Add to Group**, **Remove from Group**, **Delete**는 각각 하나의 배치로 기록됩니다. 그중 하나가 잘못된 사람들에게 적용되었다면, **Edit Church Settings** 권한이 있는 관리자가 **Settings > Batches**를 열어 배치(예: *Bulk update 42 people*)를 찾고, 30일 안에 **Undo**를 클릭하면 영향을 받은 모든 기록을 원래대로 되돌릴 수 있습니다. 일괄 작업 이후 누군가 편집한 기록은 건너뜁니다. **Set Custom Field**와 **Add to Workflow**는 배치로 기록되지 않습니다. 자세한 내용은 [배치](../settings/batches.md)를 참조하세요.
+
 
 ## 모범 사례 {#best-practices}
 

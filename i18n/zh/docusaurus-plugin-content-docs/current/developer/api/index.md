@@ -69,4 +69,5 @@ API 使用 ES 模块（`package.json` 中为 `"type": "module"`）。请确保�
 - **[已连接的应用（OAuth）](./connected-apps.md)** —— 第三方应用的多租户 OAuth 流程
 - **[Webhooks](./webhooks.md)** —— 向外部系统推送事件通知
 - **[MCP 服务器](./mcp.md)** —— 向 AI 助手开放 API 的模型上下文协议（Model Context Protocol）端点
+- **[自定义人员字段](./custom-fields.md)** —— 字段定义、每位人员的数值，以及按这些数值筛选人员和列表
 - **[端点参考](./endpoints/index.md)** —— 所有模块完整的 REST API 文档

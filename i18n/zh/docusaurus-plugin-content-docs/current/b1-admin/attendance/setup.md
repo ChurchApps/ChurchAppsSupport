@@ -34,7 +34,7 @@ description: "在 B1 Admin 中设置堂区、聚会、聚会时间和小组分�
 ## 设置考勤结构 {#setting-up-your-attendance-structure}
 
 1. 打开 **B1 Admin**，打开[跳转菜单](../introduction.md#getting-around-with-the-jump-menu)（左上角的搜索栏），然后展开 **People**。
-2. 点击 **Attendance**，再点击左侧栏中的 **Setup**。**Service structure** 表格会打开，顶部显示堂区、聚会时间、已排定和未排定小组以及小组总数的统计。你在表格中添加、编辑或删除任何内容时，统计数字都会立即更新。每个堂区会列出其聚会、各聚会的时间以及分配到每个时间的小组，并按类别分组（服事团队会显示在其所属事工的名称下）。已跟踪考勤但没有聚会时间的小组会列在底部的 **Unassigned** 下。
+2. 点击 **Attendance**，再点击左侧栏中的 **Setup**。**Service structure** 表格会打开，顶部显示 **Campuses**（堂区）、**Service times**（聚会时间）、**Scheduled** 和 **Unscheduled** 小组以及 **Total Groups**（小组总数）的统计。（标题下方的说明会提醒你，此页面仅用于为小组分配聚会时间；若要记录记名考勤，请打开小组及其 **Sessions**。）在尚未创建堂区之前，表格只会显示一个 **Manage Campuses** 按钮。你在表格中添加、编辑或删除任何内容时，统计数字都会立即更新。每个堂区会列出其聚会、各聚会的时间以及分配到每个时间的小组，并按类别分组（服事团队会显示在其所属事工的名称下）。已跟踪考勤但没有聚会时间的小组会列在底部的 **Unassigned** 下。
 3. 点击 **Manage Campuses**（位于 **Service structure** 面板右上角）。这会带你进入 **Settings → Campuses**。点击 **Add Campus**，输入地点名称（地址和时区为可选项），然后点击 **Save**。
 4. 返回 **People → Attendance**，点击 **Setup**。你的堂区现在会出现在设置表格中。
 5. 点击堂区下方 **Service** 列中的 **+ 按钮**。输入聚会名称，例如"主日崇拜"，然后点击 **Save**。

@@ -12,6 +12,8 @@ A church customization is **one JSON file** (a "pack"). In that single file you 
 
 Writing a pack involves no code, no deploy and no app update. You paste or upload the JSON in **Settings → Customizations** (or load a starter pack and edit it). B1Admin validates it with `@churchapps/customizations` and won't publish it until every error is fixed, reporting each one with its exact JSON path. Packs are stored in the church's database with version history and one-click rollback.
 
+The Customizations section replaced the old **Custom Fields** section, and each church's existing person fields were moved into a pack named **Custom Person Fields** (`legacy-person-fields`). The same section also holds the **Titles** list; see [Custom Fields](./custom-fields.md) for both.
+
 > ### The core rule: Fields defined in JSON never appear automatically
 >
 > Declaring a field in `objects.<entity>.fields` only creates the storage for it. Nothing shows up until you place it. Put each field explicitly wherever you want to see or edit it:

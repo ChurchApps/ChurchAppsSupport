@@ -55,7 +55,7 @@ Slack 웹훅 URL은 비밀로 취급하세요. 이 URL을 가진 누구나 채�
 
 목록에서 웹훅을 다시 열고 **Send Test Event**를 클릭하세요. B1은 체크한 이벤트 중 첫 번째 이벤트의 샘플을 보냅니다. 몇 초 안에 다음과 같은 메시지가 Slack 채널에 나타나야 합니다:
 
-> 💝 New donation: $50.00
+> 💝 New donation: $50.00 from Sample Person
 
 같은 화면의 **Recent Deliveries** 표에도 상태 `succeeded`인 새 행이 나타납니다. 끝났습니다.
 
@@ -85,15 +85,27 @@ Discord URL 끝에 `/slack`을 붙일 **필요가 없습니다**. B1은 Slack �
 |---|---|
 | `person.created` | 👤 New person added: Jordan Rivera |
 | `person.updated` | 👤 Person updated: Jordan Rivera |
+| `person.destroyed` | 👤 A person was removed |
 | `group.created` | 👥 New group created: Tuesday Bible Study |
-| `group.member.added` | ➕ Someone was added to a group |
-| `donation.created` | 💝 New donation: $50.00 |
-| `donation.updated` | 💝 Donation updated: $75.00 |
-| `attendance.recorded` | ✅ Attendance recorded |
-| `form.submission.created` | 📝 New form submission received |
+| `group.updated` | 👥 Group updated: Tuesday Bible Study |
+| `group.destroyed` | 👥 A group was removed |
+| `group.member.added` | ➕ Jordan Rivera was added to Tuesday Bible Study |
+| `group.member.removed` | ➖ Jordan Rivera was removed from Tuesday Bible Study |
+| `household.created` | 🏠 New household: Rivera |
+| `household.updated` | 🏠 Household updated: Rivera |
+| `household.destroyed` | 🏠 A household was removed |
+| `donation.created` | 💝 New donation: $50.00 from Jordan Rivera |
+| `donation.updated` | 💝 Donation updated: $75.00 from Jordan Rivera |
+| `attendance.recorded` | ✅ Attendance recorded for Jordan Rivera |
+| `session.created` | 📋 New attendance session created for Tuesday Bible Study |
+| `form.submission.created` | 📝 New form submission received: Connect Card |
 | `event.created` | 📅 New event: Easter Service |
+| `event.updated` | 📅 Event updated: Easter Service |
+| `event.destroyed` | 📅 An event was removed |
 
-전체 목록은 [웹훅 이벤트 카탈로그](/docs/developer/api/webhooks#event-catalog)에 있습니다. 그곳의 어떤 이벤트든 Slack/Discord로 보낼 수 있습니다.
+헌금에 연결된 사람이 없으면 메시지에서 이름이 빠지며, 미국 달러가 아닌 통화의 금액은 *50.00 EUR*처럼 표시됩니다.
+
+전체 목록은 [웹훅 이벤트 카탈로그](/docs/developer/api/webhooks#event-catalog)에 있습니다. 그곳의 어떤 이벤트든 Slack/Discord로 보낼 수 있습니다. 자체 메시지가 없는 여섯 가지 이벤트(`group.member.requested`, `attendance.checkout`, `registration.created`, `registration.cancelled`, `list.member.added`, `list.member.removed`)는 종 아이콘과 이벤트 이름으로 게시됩니다. 예를 들어 *🔔 registration.created*처럼 표시됩니다.
 
 ## 주제별로 채널 하나씩 {#one-channel-per-topic}
 
@@ -107,15 +119,15 @@ Discord URL 끝에 `/slack`을 붙일 **필요가 없습니다**. B1은 Slack �
 
 ## 전송 내역 확인하기 {#inspecting-deliveries}
 
-웹훅 편집기의 **Recent Deliveries** 표는 최근 시도 50개를 보여 줍니다. 행을 클릭하면 실제로 보낸 페이로드와 돌아온 응답을 볼 수 있습니다. Slack 커넥터의 경우 페이로드는 원시 `{event,churchId,...}` 봉투가 아니라 `{"text":"💝 New donation: $50.00"}`입니다. B1이 전송 전에 형식을 바꾸기 때문입니다.
+웹훅 편집기의 **Recent Deliveries** 표는 최근 시도 50개를 보여 줍니다. 행을 클릭하면 실제로 보낸 페이로드와 돌아온 응답을 볼 수 있습니다. Slack 커넥터의 경우 페이로드는 원시 `{event,churchId,...}` 봉투가 아니라 `{"text":"💝 New donation: $50.00 from Jordan Rivera"}`입니다. B1이 전송 전에 형식을 바꾸기 때문입니다.
 
 실패한 경우(B1이 아직 재시도 중이면 노란색 `failed` 배지, 재시도를 포기했으면 빨간색 `exhausted` 배지)에는 **Response** 열에 HTTP 상태가 표시되고, 행의 대화상자에 응답 본문이 표시됩니다. 그래서 Slack이나 Discord가 무엇을 거부했는지 정확히 확인할 수 있습니다. 보통 URL을 잘못 복사/붙여넣기한 것입니다. 해당 전송을 다시 보내려면 **Redeliver**를 클릭하세요.
 
 ## 문제 해결 {#troubleshooting}
 
 - **메시지가 나타나지 않고 전송 상태가 `400`** — 대부분 Connector Type이 **Standard**로 되어 있는데 URL은 Slack/Discord URL이기 때문입니다. Slack/Discord는 원시 봉투를 거부합니다. 드롭다운을 **Slack** 또는 **Discord**로 바꾸고 테스트를 다시 보내세요.
-- **웹훅이 자동으로 비활성화됨** — B1은 실패한 전송을 약 5일 동안 재시도합니다. 연속으로 세 번의 전송이 재시도를 모두 소진하면 B1은 웹훅을 끕니다(상태가 **Disabled**로 표시됨). URL을 고치거나(Slack/Discord에서 교체), **Active**를 다시 켜고 저장하세요.
-- **메시지는 도착했지만 세부 내용이 빠짐** — 모든 채팅 플랫폼은 메시지 크기를 제한합니다. B1의 메시지는 설계상 한 줄짜리입니다. 더 풍부한 알림이 필요하다면 [Zapier](./zapier.md)나 [Make](./make.md)를 사용하여 Slack 작업으로 더 자세한 Slack 메시지를 만드세요.
+- **웹훅이 자동으로 비활성화됨** — B1은 실패한 전송을 약 11일 동안 점점 간격을 늘려 가며 재시도합니다. 연속으로 세 번의 전송이 재시도를 모두 소진하면 B1은 웹훅을 끕니다(상태가 **Disabled**로 표시됨). URL을 고치거나(Slack/Discord에서 교체), **Active**를 다시 켜고 저장하세요.
+- **메시지는 도착했지만 세부 내용이 빠짐** — 모든 채팅 플랫폼은 메시지 크기를 제한합니다. B1의 메시지는 설계상 한 줄짜리입니다. 더 풍부한 알림이 필요하다면 [Zapier](./zapier.md)를 사용하여 Slack 작업으로 더 자세한 Slack 메시지를 만드세요.
 
 ## 나중에 커넥터 유형 바꾸기 {#switching-connector-types-later}
 
@@ -124,5 +136,4 @@ Discord URL 끝에 `/slack`을 붙일 **필요가 없습니다**. B1은 Slack �
 ## 함께 보기 {#see-also}
 
 - [Zapier](./zapier.md) — B1 이벤트로 트리거되는 다단계 워크플로용
-- [Make](./make.md) — 시각적 시나리오 빌더
 - [웹훅(개발자 참고)](/docs/developer/api/webhooks) — 웹훅을 자체 서버로 보낼 때 필요한 전체 페이로드와 서명 형식

@@ -31,6 +31,16 @@ description: "Cree una lista de todas las personas que cumplen años o tienen an
 
 Los mismos pasos: en la sección **Demografía**, marque **Mes de aniversario** en su lugar (o además), elija el mes y active la columna **Aniversario** en los resultados.
 
+## El informe de cumpleaños por mes {#the-birthdays-by-month-report}
+
+B1 también tiene un informe listo para usar, **Cumpleaños por mes**. No aparece en los menús, así que vaya directamente a **admin.b1.church/reports/birthdays** (guárdelo en sus marcadores); necesita permiso para ver Personas.
+
+1. En el panel **Filtrar informe**, elija el **Mes**. Opcionalmente, elija un **Grupo** para listar solo los miembros de una clase o grupo, como una clase infantil.
+2. Haga clic en **Ejecutar informe**.
+3. La tabla de resultados enumera el **Cumpleaños** y el **Nombre** de cada persona. Use el icono de impresión para imprimirla.
+
+El informe muestra las mismas personas que el filtro **Mes de nacimiento** de arriba, pero como una tabla sencilla e imprimible, sin columnas que configurar, lo que lo hace la opción más rápida para una lista del boletín. La búsqueda de Personas es mejor opción cuando también quiere ver edades, enviar correos a las personas o guardar la búsqueda como una [lista](../people/lists.md). El informe equivalente de **Aniversarios por mes** está en **/reports/anniversaries**; consulte [Lista de aniversarios](./anniversary-report.md#the-anniversaries-by-month-report).
+
 ## Usos prácticos {#practical-uses}
 
 - **Boletines semanales** -- Ejecute la lista del mes en curso y lea los nombres directamente en el boletín.
@@ -42,5 +52,5 @@ Ambas listas se generan a partir de los campos de fecha de nacimiento y de anive
 :::
 
 :::info
-Las versiones anteriores de B1 Admin tenían un enlace independiente al informe de Cumpleaños en el menú. Ese enlace se ha eliminado: los filtros de búsqueda de Personas descritos arriba son ahora la forma actual de hacerlo, e incluyen también los aniversarios.
+Las versiones anteriores de B1 Admin mostraban el informe de Cumpleaños en el menú. Ese enlace se ha eliminado, así que llegue al informe por su dirección, o use los filtros de búsqueda de Personas descritos arriba, que también incluyen los aniversarios.
 :::

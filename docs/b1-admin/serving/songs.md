@@ -22,13 +22,17 @@ The Songs page manages your worship song library. Keep all your song details, ly
 
 ## Browsing Your Song Library
 
-When you open the **Songs** page, your songs are listed in a table. Each row shows the song's thumbnail image, title, artist, and duration. Use the page controls under the list to move through a large library (10, 25, or 50 songs per page), or search to find what you need.
+When you open the **Songs** page, your songs are listed in a table. Each row shows the song's thumbnail image, title, artist, duration, and category (if it has one). Use the page controls under the list to move through a large library (10, 25, or 50 songs per page), or search to find what you need.
 
 ## Searching for Songs
 
 1. Click in the **Search Songs** box at the top of the Songs page.
 2. Type a song **title** or **artist** name.
 3. The list filters as you type, showing matching songs from your library and how many matched. Click **Clear** to show every song again.
+
+### Filtering by Category {#filtering-by-category}
+
+Once any song has a [category](#song-categories), a row of category chips appears under the search box. Click a category to list only its songs, or **All** to show every song again. The five most-used categories get their own chips; the rest are under **More categories**. The category filter works together with the search box, and **Clear** resets both.
 
 ## Adding a Song
 
@@ -81,11 +85,16 @@ The CCLI number comes from the song's **CCLI** external link. Add a CCLI link to
 Click a song's title to open its detail page. The song's title, artist, and details such as album, key, length, BPM, meter, and language appear on the left, along with its arrangements and external links. The selected arrangement, with its lyrics and keys, fills the rest of the page. From here you can:
 
 - **Edit song details** -- Click **Edit** to change the song's **Album**, **Language**, **Release Date**, **BPM**, **Key**, and length in **Seconds**, then click **Save**. The title and artist come from the catalog entry the song was added from and can't be changed here; to fix a wrong title, add the song again from the right catalog entry (or with **Create Manually**) and delete this one. Click **Done** to leave the edit view. To remove the song from your library, click **Edit** and then **Delete song**.
+- **Set a category** -- Click **Edit**, and in the **Category** card type or pick a category, such as "Sunday", "Christmas", or "Youth" (up to 50 characters), then click **Save**. The list suggests the categories your church already uses. Clear the box and save to remove the category. See [Song Categories](#song-categories).
 - **Manage arrangements** -- Each song can have multiple arrangements (for example, different keys or versions). Click **Add Arrangement** to create one named "New Arrangement" with a **Default** key in the song's key, and click an arrangement's name under **Arrangements** to open it. To start a new arrangement from an existing one, click **Duplicate** next to the arrangement's name (see [Duplicating an Arrangement](#duplicating-an-arrangement)).
 - **Add lyrics** -- Click **Edit** next to the arrangement's name to change its **Arrangement Name**, **BPM**, **Meter**, **Length** (in seconds), **Sequence**, and **Lyrics**. Enter the lyrics using ChordPro notation (for example, `[G]Amazing grace`, with section headers such as `[Verse 1]`). A live preview next to the editor renders the formatted chord chart as you type, so you can see exactly what your team will see. The same form has a **Delete** button that removes the arrangement.
 - **Set the key** -- Specify the musical key for each arrangement using the **Key** picker above the lyrics. The picker lists keys the way musicians usually write them (C, Db, D, Eb, E, F, F#, G, Ab, A, Bb, B). Changing the key transposes the displayed chords immediately, both on the arrangement page and when opening the song from a service plan, so your team always sees chords in the key they're actually playing. Chords are spelled to match the key: flat keys such as Bb or Eb show flat chord names (Bb, Eb, Ab) instead of sharps. The picker only appears when the song has a key saved in its details.
 - **Add external links** -- See [External Links](#external-links) below. Links to chord charts or sheet music hosted elsewhere go on a key instead (see **Manage keys**).
 - **Manage keys** -- Under **Keys**, click **Add key** to add a key the arrangement is played in: enter the **Key Signature** and an optional **Label (optional)**, such as "John's Key", and click **Save**. Keys appear as tabs labeled with the label and key (for example, "Default · G"). Select a key and click **Edit** next to the **Keys** heading to change or delete it, or click **Add Files** to **Import files from PraiseCharts**, **Add external link** for that key (such as a chord chart in that key), or **Upload Audio or Chart PDF**.
+
+### Song Categories {#song-categories}
+
+Categories let you sort your library into groups like "Sunday", "Christmas", "Hymns", or "Youth". Each song can have one category. It shows in the song's details on its page and next to the artist and length in the Songs list, and you can [filter the list by category](#filtering-by-category). Categories belong to your church's copy of the song, so they don't change the song's catalog details. There's no separate list to set up: a category exists as long as at least one song uses it.
 
 ### External Links {#external-links}
 

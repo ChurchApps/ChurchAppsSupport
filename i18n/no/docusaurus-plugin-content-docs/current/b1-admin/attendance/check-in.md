@@ -17,7 +17,7 @@ B1 Admin støtter selvinnsjekking til gudstjenester gjennom den tilhørende appe
 
 - Menighetene, gudstjenestetidspunktene og gruppene dine må være satt opp i [oppmøteoppsett](setup.md).
 - Du trenger [personer i databasen](../people/adding-people.md) med [husstander](../people/adding-people.md#managing-households) satt opp, slik at familier kan sjekke inn sammen.
-- Du trenger et nettbrett og eventuelt en Brother-etikettskriver (se [maskinvareanbefalinger](#recommended-hardware) nedenfor).
+- Du trenger et nettbrett og eventuelt en Brother- eller Zebra-etikettskriver (se [maskinvareanbefalinger](#recommended-hardware) nedenfor).
 
 </div>
 
@@ -52,16 +52,16 @@ Hvis menigheten din har flere menigheter, må du gjenta oppsettet for hver menig
 - **Stor skjerm:** Samsung Galaxy Tab A8 10,5"
 - **Budsjett:** Amazon Fire HD 10
 
-**Skrivere** — innsjekking fungerer med Brother-etikettskrivere for utskrift av navnelapper:
+**Skrivere** — innsjekking skriver ut navnelapper på Brother QL- og Zebra-etikettskrivere som er koblet til samme WiFi-nettverk som nettbrettet. Anbefalte Brother-modeller:
 
-- **Best:** Brother QL-1110NWB (støtter flere nettbrett via Bluetooth og WiFi)
+- **Best:** Brother QL-1110NWB (støtter flere nettbrett via WiFi)
 - **God:** Brother QL-810W (støtter flere nettbrett via WiFi)
 - **Budsjett:** Brother QL-1100 (kun WiFi)
 
 **Etiketter:** Brother DK-1201 (1-1/7" x 3-1/2")
 
 :::warning
-Bare Brother-etikettskrivere er kompatible med appen B1 Checkin. Skrivere fra andre merker fungerer ikke for utskrift av navnelapper.
+Appen B1 Checkin finner skrivere bare over WiFi; Bluetooth- og USB-tilkoblinger brukes ikke, og andre merker enn Brother QL og Zebra skriver ikke ut navnelapper. Se [Skriveroppsett](../../b1-checkin/getting-started/printer-setup.md) for oppdagelse, testutskrifter og diagnoselogg, og [Kioskvisning](../../b1-checkin/getting-started/kiosk-display.md) for logo, farger, hvilebilde og språk som vises på kiosken.
 :::
 
 :::info
@@ -128,8 +128,9 @@ Sjekklisten **Sign-up fields** styrer hva registreringsskjemaet spør om. **Firs
 | **Marital status** | Kun hovedkontakten | Nei |
 | **Grade** | Hvert familiemedlem (PreK til 12, eller Graduated) | Nei |
 | **Comments** | Én gang, i en boks under familiemedlemmene (opptil 1 000 tegn) | Nei |
+| **Photo** | Hvert familiemedlem, med knappene **Add Photo**, **Change Photo** og **Remove Photo**. Gjester beskjærer bildet til 4:3-format. Når feltet er påkrevd, må bare hovedkontakten legge til ett. | Nei |
 
-Felter du slår av, lagres aldri, selv om noen sender dem til registreringen på en annen måte. Kommentarer lagres som et notat på hovedkontaktens post (registrert som "Guest sign-up"), slik at du kan lese dem i delen **Notes** på profilen deres.
+Felter du slår av, lagres aldri, selv om noen sender dem til registreringen på en annen måte. Et bilde blir den nye personens profilbilde, slik at frivillige kan kjenne igjen familien ved kiosken og på utsjekkingsskjermen. Kommentarer lagres som et notat på hovedkontaktens post (registrert som "Guest sign-up"), slik at du kan lese dem i delen **Notes** på profilen deres.
 
 ### Legge gjester til en gruppe {#adding-guests-to-a-group}
 
@@ -163,7 +164,7 @@ Legg registreringslenken til på menighetens nettside, for eksempel siden «Plan
 
 ### Hva som skjer etter at en gjest har registrert seg {#what-happens-after-a-guest-signs-up}
 
-B1 ser først etter personer som allerede finnes i **People**. Et familiemedlem blir koblet til en eksisterende person når nøyaktig én person har samme fornavn og samme e-postadresse eller telefonnummer. Et barn som er oppgitt uten e-post eller telefon, kobles etter fornavn innenfor den husstanden som ble funnet. Personer som finnes fra før, brukes uendret – registreringen endrer aldri detaljene eller medlemsstatusen deres – og alle nye personer blir med i den matchede husstanden.
+B1 ser først etter personer som allerede finnes i **People**. Et familiemedlem blir koblet til en eksisterende person når nøyaktig én person har samme fornavn og samme e-postadresse eller telefonnummer. Et barn som er oppgitt uten e-post eller telefon, kobles etter fornavn innenfor den husstanden som ble funnet. Personer som finnes fra før, brukes uendret – registreringen endrer aldri detaljene, bildet eller medlemsstatusen deres – og alle nye personer blir med i den matchede husstanden.
 
 Når ingen treff, oppretter registreringen en ny husstand som får navnet til hovedkontaktens etternavn, med en personpost for hvert familiemedlem. Alle nye blir lagt til i **People** med medlemsstatusen **Visitor**, og hovedkontakten er leder av husstanden.
 
@@ -171,6 +172,26 @@ Både eksisterende og nye personer blir lagt til i gruppen du valgte (hvis de ik
 
 For å følge opp automatisk kan du legge til en [arbeidsflytutløser](../serving/workflows.md#triggers), for eksempel **Person · Created** med betingelsen *Membership Status is Visitor*, eller **Group · Member Joined** for gruppen du valgte ovenfor.
 
+## Innsjekkingsmelding {#check-in-announcement}
+
+Du kan vise familiene en kort melding på kiosken før de velger hvem som skal sjekkes inn, for eksempel en romendring, et spesialarrangement denne uken eller en påminnelse om å merke bleieposene.
+
+1. I B1 Admin åpner du [hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu), utvider **Mobile** og klikker **B1 CheckIn**. Du trenger tillatelsen **Edit Church Settings**.
+2. I kortet **Check-in announcement** skriver du meldingen i boksen **Announcement** (opptil 500 tegn).
+3. Klikk **Save**.
+
+På kiosken ser hver husstand meldingen i et vindu med **Announcement** like etter at de har valgt navnet sitt, før husstandskjermen. De trykker **OK** for å fortsette. Vinduet vises én gang per familie: går man tilbake til husstandskjermen for å legge til en gjest eller endre rom, vises det ikke på nytt, men neste familie får det. Meldingen er ren tekst, og det registreres ingenting når en familie trykker **OK**.
+
+For å slå av meldingen tømmer du boksen **Announcement** og klikker **Save**. Det finnes én melding for hele menigheten, og den vises på alle kiosker og på alle gudstjenester.
+
+:::tip
+Kioskene laster meldingen når en gudstjeneste velges. Etter at du har endret den, velger du gudstjenesten på nytt på kiosken (eller starter appen på nytt) for å få den nye teksten.
+:::
+
+Se [Gjennomgang av husstanden din](../../b1-checkin/check-in/household-review.md#check-in-announcement) for hva familiene ser.
+
 ## Hva som registreres {#what-gets-recorded}
 
 Hver innsjekking oppretter en oppmøteregistrering i B1 Admin. Du kan se disse registreringene på siden [Attendance](tracking-attendance.md) og i hver [gruppes](../groups/group-members.md) møter, akkurat som oppmøte som er lagt inn manuelt. Det er ingen forskjell på hvordan dataene vises – begge metodene gir data til de samme rapportene.
+
+Innsjekkinger på kiosk registrerer også detaljer som manuelt oppmøte ikke har: tidspunktet for innsjekkingen, innsjekkingstypen (Member, Guest eller Volunteer), **hvem som sjekket familien inn**, og etter henting tidspunktet for utsjekking og hvem som hentet barnet. Disse vises i oppmøtelisten for gudstjenesten og i oppmøtehistorikken til hver person. Se [Innsjekkingsdetaljer](recording-attendance.md#check-in-details).

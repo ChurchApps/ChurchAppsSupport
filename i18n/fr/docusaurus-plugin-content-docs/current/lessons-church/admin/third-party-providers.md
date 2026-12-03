@@ -21,26 +21,26 @@ Lessons.church prend en charge les fournisseurs de programmes externes grâce au
 
 ## Ajouter un fournisseur
 
-1. Cliquez sur **Fournisseurs externes** dans la navigation de Lessons.church. La page **Fournisseurs de leçons externes** s'ouvre.
+1. Connectez-vous et ouvrez **Horaires** depuis votre menu de nom, puis cliquez sur **Fournisseurs externes** dans le menu secondaire. La page **Fournisseurs de leçons externes** s'ouvre.
 2. Cliquez sur **Ajouter un fournisseur**. Si vous n'en avez encore ajouté aucun, cliquez plutôt sur **Ajouter le premier fournisseur**.
 3. Saisissez un **Nom du fournisseur**. C'est le nom que votre équipe verra lorsqu'elle choisira le fournisseur.
 4. Saisissez l'**URL de l'API**. C'est l'adresse à laquelle le fournisseur publie ses programmes au format Open Lesson.
 5. Cliquez sur **Enregistrer**.
 
-Le fournisseur n'est ajouté que pour votre église. Il apparaît ensuite comme un choix sous **Fournisseur** lorsque vous [planifiez une leçon](../classrooms/scheduling-lessons.md) pour une classe, et sous **Source** lorsque vous créez un [plan annuel](./managing-year-plans.md).
+Le fournisseur n'est ajouté que pour votre église. Il apparaît ensuite comme un choix sous **Fournisseur** lorsque vous [planifiez une leçon](../classrooms/scheduling-lessons.md) pour une classe, et sous **Source** lorsque vous créez un [plan annuel](./managing-year-plans.md). Lessons.church lit le catalogue du fournisseur à chaque ouverture de ces formulaires ; les nouveaux contenus du fournisseur apparaissent donc sans aucune configuration supplémentaire.
 
 ## Gérer les fournisseurs
 
 La page **Fournisseurs de leçons externes** répertorie tous les fournisseurs ajoutés par votre église. Pour en modifier un :
 
-- **Modifier** -- Cliquez sur l'icône **Modifier le fournisseur** (crayon), modifiez le **Nom du fournisseur** ou l'**URL de l'API**, puis cliquez sur **Enregistrer**.
+- **Modifier** -- Cliquez sur l'icône **Modifier le fournisseur** (crayon). Le formulaire **Modifier le fournisseur** s'ouvre ; modifiez le **Nom du fournisseur** ou l'**URL de l'API** et cliquez sur **Enregistrer**.
 - **Supprimer** -- Cliquez sur l'icône **Modifier le fournisseur**, puis sur l'icône de suppression (corbeille) et confirmez.
 
 ## Qu'est-ce que le format Open Lesson ?
 
 Le format Open Lesson est un schéma normalisé qui décrit le contenu des programmes (programmes, études, leçons, lieux, sections et actions) de manière structurée. Toute organisation qui publie son contenu selon ce format peut être ajoutée comme fournisseur dans Lessons.church.
 
-Si vous êtes un fournisseur de contenu et souhaitez rendre vos programmes disponibles sur Lessons.church, vous trouverez la documentation complète du schéma dans le guide [Format Open Lesson](./open-lesson-format.md).
+Si vous êtes un fournisseur de contenu et souhaitez rendre vos programmes disponibles sur Lessons.church, vous trouverez la documentation complète du schéma dans le guide [Format Open Lesson](./open-lesson-format.md), et construisez les fichiers avec les [outils du format Open Lesson](./open-lesson-tools.md).
 
 ## Pourquoi utiliser des fournisseurs tiers ?
 

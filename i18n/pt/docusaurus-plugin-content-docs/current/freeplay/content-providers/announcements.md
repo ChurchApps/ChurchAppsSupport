@@ -38,7 +38,7 @@ Depois que os slides forem baixados, um item **Announcements** aparece perto do 
 - Após o último slide, o loop recomeça pelo primeiro
 - Se a pasta tiver um único vídeo, ele se repete continuamente
 
-O loop é reproduzido a partir dos arquivos salvos no dispositivo, então continua funcionando sem conexão com a internet. Você pode usar os mesmos controles remotos de qualquer outro conteúdo — consulte [Reproduzindo Conteúdo](./playing-content.md).
+O loop é reproduzido a partir dos arquivos salvos no dispositivo, então continua funcionando sem conexão com a internet. Você pode usar os mesmos controles remotos de qualquer outro conteúdo — consulte [Reproduzindo Conteúdo](./playing-content.md). Pressione **Voltar** para parar o loop; o FreePlay abre a tela de **Downloads**, e a barra lateral fica mais um **Voltar** adiante.
 
 ## Atualizando os Slides
 

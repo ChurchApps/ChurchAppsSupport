@@ -53,7 +53,7 @@ POST /attendance/visits/checkin ──▶ { securityCode, streaks }
 | `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | 예배 안의 시간대. 예: "9:00 AM"(`models/ServiceTime.ts`). 일정 열은 선택 사항이며(마이그레이션 `tools/migrations/attendance/2026-10-10_service_time_schedule.ts`), [체크인 시간대](#scheduled-check-in-windows)를 결정함 |
 | `groupServiceTimes` | groupId, serviceTimeId | 조인 테이블. 어떤 그룹(교실)이 어떤 예배 시간에 모이는지 정함(`models/GroupServiceTime.ts`) |
 | `sessions` | groupId, serviceTimeId, sessionDate | 하루에 한 그룹이 가지는 모임 1회. 체크인 시점에 지연 생성됨(`models/Session.ts`) |
-| `visits` | personId, serviceId, visitDate, checkinTime, securityCode, checkinType, checkedInById, checkoutTime, checkedOutBy, checkedOutById | 하루에 한 사람이 출석한 기록(`models/Visit.ts`). `checkinType`은 `member` / `guest` / `volunteer`(NULL = 레거시 교인). 키오스크가 설정하며 정원/비율 게이트가 사용함 |
+| `visits` | personId, serviceId, visitDate, checkinTime, securityCode, checkinType, checkedInById, checkoutTime, checkedOutBy, checkedOutById | 하루에 한 사람이 출석한 기록(`models/Visit.ts`). `checkinType`은 `member` / `guest` / `volunteer`(NULL = 레거시 교인). 키오스크가 설정하며 정원/비율 게이트가 사용함. `checkedInById`는 가구를 체크인한 교인 본인입니다([누가 체크인했는지](#who-checked-in) 참조). 읽을 때 임시 `checkedInBy` 표시 이름이 채워지며 저장되지는 않습니다. `checkoutTime` / `checkedOutBy` / `checkedOutById`는 체크아웃할 때 기록됩니다. |
 | `visitSessions` | visitId, sessionId | 방문이 포함하는 세션. 두 예배 시간에 체크인한 아이는 두 행을 가짐(`models/VisitSession.ts`) |
 | `labelTemplates` | name, labelType(`nametag`/`pickup`), width, height, isDefault, content(JSON 블록) | 디자인 가능한 라벨 레이아웃(`models/LabelTemplate.ts`) |
 
@@ -61,20 +61,38 @@ POST /attendance/visits/checkin ──▶ { securityCode, streaks }
 
 `VisitController.postCheckin`(`Api/src/modules/attendance/controllers/VisitController.ts`)이 `POST /attendance/visits/checkin?serviceId=&peopleIds=`를 처리합니다. 요청 본문은 `Visit` 객체의 배열이며, 각 객체는 `visitSessions`를 가지고, 그 안의 `session`은 `(serviceTimeId, groupId)` 쌍만 지정합니다. 그다음 서버는 다음을 수행합니다.
 
-1. **쓰기 전에 정원과 비율을 확인합니다.** `evaluateGates()` → `CheckinGateHelper.evaluate()`가 대상 방마다 정원, 손님 정원, 닫힘 여부, 현재 인원 대비 봉사자 비율을 확인합니다. postCheckin은 **트랜잭션이 아니므로**, 게이트는 첫 저장 전에 실행되어야 합니다. 심각한 위반이 있으면 문제가 된 방을 명시한 409가 반환되며 아무것도 저장되지 않습니다. [정원 및 봉사자 비율 게이트](#capacity-and-volunteer-ratio-gates)를 참고하세요.
-2. **세션을 지연 방식으로 확인합니다.** `getSessionId()`가 `(groupId, serviceTimeId, today)`에 대한 `sessions` 행을 찾거나 만듭니다. 세션 ID는 날짜별로 프로세스 안에서 캐시됩니다. 새 세션은 `session.created` 웹훅을 발송합니다. 반복문은 `await`를 쓰는 `for..of`입니다. 예전의 fire-and-forget `forEach(async …)`는 저장과 경합하여 첫 세션 생성 시 sessionId를 NULL로 기록하는 문제가 있었습니다(수정됨. 반복문 옆 코드 주석에 기록됨).
-3. **그날의 기록을 교체합니다.** 해당 예배의 오늘 날짜에 그 사람들의 기존 방문과 visitSessions를 모두 삭제한 뒤, 제출된 집합을 저장합니다. 따라서 가족을 다시 체크인하는 것은 추가가 아니라 "이것이 현재 상태다"라는 멱등성 있는 작업입니다. 대신 `?checkDuplicates=true`를 전달하면 쓰지 않고 `{ duplicates: [personId…] }`를 반환합니다. 키오스크가 덮어쓰기 전에 경고할 때 이 방식을 씁니다.
-4. **배치당 보안 코드 하나를 만듭니다.** `SecurityCodeHelper.generate()`는 `23456789BCDFGHJKLMNPQRSTVWXYZ` 알파벳에서 4자리 코드를 만듭니다(모음과 헷갈리기 쉬운 문자가 없으므로 코드가 단어를 이루거나 잘못 읽히지 않습니다). 서버는 같은 교회의 같은 날 열린 방문과 충돌하면 다시 시도하며, 배치의 모든 방문에 이 코드를 찍습니다.
-5. **`{ streaks, securityCode }`를 반환합니다.** `streaks`는 personId를 연속 출석 주 수에 대응시키며, 키오스크는 이정표(5주마다)에 색종이 효과로 축하합니다.
+1. **요청자를 제한합니다.** 직원이 아닌 호출자(교인의 셀프 체크인)는 자신의 가구로만 제한되며, `checkinType`이 `member`가 아닌 값은 지워지고, `checkedInById`는 자신의 `au.personId`로 강제됩니다. 직원이나 키오스크 호출자는 제출된 `checkedInById`를 `CheckedInByHelper.keepChurchPeopleOnly()`(`helpers/CheckedInByHelper.ts`)가 교회의 현재 교인으로 확인한 경우에만 유지합니다. 그 밖의 값은 지워지므로, 클라이언트가 외부인에게 체크인을 돌릴 수 없습니다.
+2. **쓰기 전에 정원과 비율을 확인합니다.** `evaluateGates()` → `CheckinGateHelper.evaluate()`가 대상 방마다 정원, 손님 정원, 닫힘 여부, 현재 인원 대비 봉사자 비율을 확인합니다. postCheckin은 **트랜잭션이 아니므로**, 게이트는 첫 저장 전에 실행되어야 합니다. 심각한 위반이 있으면 문제가 된 방을 명시한 409가 반환되며 아무것도 저장되지 않습니다. [정원 및 봉사자 비율 게이트](#capacity-and-volunteer-ratio-gates)를 참고하세요.
+3. **세션을 지연 방식으로 확인합니다.** `getSessionId()`가 `(groupId, serviceTimeId, today)`에 대한 `sessions` 행을 찾거나 만듭니다. 세션 ID는 날짜별로 프로세스 안에서 캐시됩니다. 새 세션은 `session.created` 웹훅을 발송합니다. 반복문은 `await`를 쓰는 `for..of`입니다. 예전의 fire-and-forget `forEach(async …)`는 저장과 경합하여 첫 세션 생성 시 sessionId를 NULL로 기록하는 문제가 있었습니다(수정됨. 반복문 옆 코드 주석에 기록됨).
+4. **그날의 기록을 교체합니다.** 해당 예배의 오늘 날짜에 그 사람들의 기존 방문과 visitSessions를 모두 삭제한 뒤, 제출된 집합을 저장합니다. 따라서 가족을 다시 체크인하는 것은 추가가 아니라 "이것이 현재 상태다"라는 멱등성 있는 작업입니다. 대신 `?checkDuplicates=true`를 전달하면 쓰지 않고 `{ duplicates: [personId…] }`를 반환합니다. 키오스크가 덮어쓰기 전에 경고할 때 이 방식을 씁니다.
+5. **배치당 보안 코드 하나를 만듭니다.** `SecurityCodeHelper.generate()`는 `23456789BCDFGHJKLMNPQRSTVWXYZ` 알파벳에서 4자리 코드를 만듭니다(모음과 헷갈리기 쉬운 문자가 없으므로 코드가 단어를 이루거나 잘못 읽히지 않습니다). 서버는 같은 교회의 같은 날 열린 방문과 충돌하면 다시 시도하며, 배치의 모든 방문에 이 코드를 찍습니다.
+6. **`{ streaks, securityCode }`를 반환합니다.** `streaks`는 personId를 연속 출석 주 수에 대응시키며, 키오스크는 이정표(5주마다)에 색종이 효과로 축하합니다.
 
 저장된 방문마다 `attendance.recorded` 웹훅도 발송됩니다. 읽기 쪽인 `GET /attendance/visits/checkin`은 사람들의 방문을 **마지막으로 기록된 날짜**부터 반환합니다. 그날이 지난주라면 id를 제거하므로, 클라이언트는 지난주 방 선택을 미리 채운 복사본을 받으며, 이것은 새 기록으로 저장됩니다.
+
+### 누가 체크인했는지 {#who-checked-in}
+
+`visits.checkedInById`(기존 컬럼이며 마이그레이션 없음)는 가구를 체크인한 성인을 기록합니다. B1Checkin은 `app/lookup.tsx`에서 이를 설정합니다. 가구를 불러온 뒤 조회된 사람에 대해 `VisitHelper.getCheckedInById()`를 호출합니다(`householdRole`과 `birthDate`를 담은 가구 목록에서 다시 읽음). 규칙은 의도적으로 보수적입니다. `householdRole: "Child"`가 아니어야 하며, 생년월일을 알고 있으면 18세 이상(`EligibilityHelper.ageInMonths >= 216`)이어야 합니다. 생년월일이 없으면 `Head` 또는 `Spouse`만 해당합니다(`Other`는 손자녀나 위탁 자녀일 수 있습니다). 그 밖의 경우에는 아무도 기록하지 않습니다(`""` → `undefined`). `CachedData.checkedInById`는 사람을 선택할 때마다, 그리고 완료 후에 초기화되며, `VisitHelper.stampCheckedInBy()`가 제출 시점에 대기 중인 모든 방문에 이를 기록하므로 지난주에서 넘어온 방문이 오래된 값을 갖지 않습니다. B1App 셀프 체크인은 이 값을 보내지 않으며, 서버가 호출자를 기록합니다.
+
+이름은 읽을 때 `CheckedInByHelper`가 한 번의 일괄 `MembershipModuleGateway.loadPeople` 호출로 확인합니다(삭제되었거나 알 수 없는 사람은 `""`).
+
+### 체크인 세부 정보 읽기
+
+- `GET /attendance/visitsessions?sessionId=`는 각 포함된 `visit`에 `checkinTime`, `checkedInBy`, `checkoutTime`, `checkedOutBy`를 반환합니다(`personId`, `checkinType`과 함께. `VisitSessionRepo`가 `visits`와 조인합니다).
+- `GET /attendance/attendancerecords?personId=` 기록도 같은 네 필드를 담습니다(`AttendanceRepo`).
+- `GET /attendance/visitsessions/download/:sessionId` 행은 `toSessionDownloadRow()`(`VisitSessionController.ts`)로 만들어지며, `checkinTime`, `checkedInBy`, `checkoutTime`, `checkedOutBy`, `checkinType`을 추가합니다.
+
+B1Admin은 이 값을 `B1Admin/src/attendance/checkinDetails.ts`(`checkinDetailColumns`: Checked In, Checked In By, Checked Out, Picked Up By)의 한 열 정의로 렌더링합니다. `visibleCheckinColumns()`는 항상 Checked In을 보여 주고, 어떤 행에라도 값이 있을 때만 나머지 열을 추가합니다. 이 열은 세션 명단(`groups/components/SessionAttendance.tsx`. CSV에도 열을 추가하며, 시각은 시계 형식으로 바꾸고 `checkedOutBy`는 `pickedUpBy`로 이름을 바꿈), 교인별 이력(`people/components/PersonAttendance.tsx`), 출석 페이지의 **Today** 방 명단(`attendance/components/RoomRosterDialog.tsx`)이 함께 사용합니다. 명단은 `GET /attendance/sessions?groupId=`를 불러와 오늘 날짜(브라우저의 현지 날짜)인 세션만 남기고, 각 세션의 visitSessions를 가져오며, `GET /membership/people/ids`로 이름을 확인하고, `checkinTime`으로 정렬합니다. 그리고 `checkoutTime`이 없는 행에서 `"{checkedIn} checked in, {stillHere} not picked up yet"`(체크인 N명, 아직 픽업 전 M명)을 요약합니다. 오늘 세션이 둘 이상의 예배 시간에 걸쳐 있을 때만 예배 시간 열이 나타납니다.
+
+각 저장된 방문은 `attendance.recorded` 웹훅도 발송합니다. 읽기 쪽인 `GET /attendance/visits/checkin`은 사람들의 방문을 **마지막으로 기록된 날짜**부터 반환합니다. 그날이 지난주라면 id를 제거하므로, 클라이언트는 지난주 방 선택을 미리 채운 복사본을 받으며, 이것은 새 기록으로 저장됩니다.
 
 ### 체크아웃
 
 두 엔드포인트가 흐름을 완성합니다(`VisitController`).
 
 - `GET /attendance/visits/code/:code` -- 해당 보안 코드를 가진, 아직 체크아웃되지 않은 오늘의 방문. 세션이 채워져 있음.
-- `POST /attendance/visits/checkout` -- 본문 `{ visitIds, checkedOutBy?, checkedOutById? }`. `checkoutTime`과 픽업한 사람을 기록하며, 방문마다 `attendance.checkout` 웹훅을 발송함.
+- `GET /attendance/visits/active?peopleIds=a,b,c`: 나열된 사람들의 아직 체크아웃되지 않은 오늘의 방문(ID와 세션)입니다(`VisitRepo.loadActiveTodayByPeople`, `personId IN (...)`을 가진 `loadByCodeToday` 쿼리). `code/:code`와 같은 권한 확인(`attendance.view` 또는 `attendance.checkin`)을 씁니다. 인쇄된 코드가 없을 때 이름이나 전화번호로 체크아웃하는 기능을 뒷받침합니다.
+- `POST /attendance/visits/checkout` — 본문 `{ visitIds, checkedOutBy?, checkedOutById? }`. `checkoutTime`과 픽업한 사람을 기록하고, 방문마다 `attendance.checkout` 웹훅을 보냅니다. 나열된 방문만 변경되므로 아이별 체크아웃이 가능합니다. 키오스크가 일부만 보내면 나머지는 같은 코드 아래 열린 상태로 남습니다.
 
 권한: 키오스크는 `attendance.checkin`으로 인증합니다. 이 권한은 체크인/체크아웃/라벨 템플릿 기능만 정확히 부여하며, `people.view`가 없어도 키오스크에 필요한 가구 조회(전화번호/이름 검색, 체크인 모델의 가구 구성원, 가구 픽업 목록)를 함께 허용합니다. B1Checkin의 `SessionHelper.filterChurches`는 계정이 `Attendance/Checkin` 또는 `Attendance/Edit`를 가진 교회만 보여 줍니다. `Checkin`은 더 이상 Everyone(역할 없음) 권한에 포함되지 않으므로(`RoleHelper`와 마이그레이션 `2026-11-01_remove_everyone_checkin`), 실제 역할을 통해 부여해야 합니다. `attendance.view`/`attendance.edit`는 보고와 수동 입력을 담당하며, 구조(예배, 예배 시간, 그룹 배정)는 `services.edit`가 필요합니다. 교인 셀프 체크인(B1App)에는 어떤 권한도 필요하지 않습니다. 교회에 연결된 교인이 있는 인증 사용자라면 누구나 `GET`/`POST /attendance/visits/checkin`을 호출할 수 있으며, 서버는 제출된 `personId`를 호출자 자신의 가구로 제한합니다(그 밖에는 403). 이 울타리 덕분에 다른 가족의 `securityCode`를 읽을 수 없습니다. 교인 자격이 곧 권한이며, 교인이 기능을 *볼 수 있는지*는 교회의 B1App 탐색 탭으로 제어합니다. 나머지 체크인 엔드포인트(`code/:code`, `checkout`, `guardians`, `CheckinController`)는 여전히 키오스크와 직원 전용입니다.
 
@@ -123,11 +141,11 @@ POST /attendance/visits/checkin ──▶ { securityCode, streaks }
 
 ### 연령/학년 적격성(키오스크 쪽) {#agegrade-eligibility-kiosk-side}
 
-방 적격성은 권고용 UI이며, 키오스크에서 평가하고 서버는 강제하지 않습니다. `B1Checkin/src/helpers/EligibilityHelper.ts`는 교인의 생년월일/학년을 그룹의 `minAgeMonths`/`maxAgeMonths`/`minGrade`/`maxGrade`와 비교하며(학년 순서: PreK, K, 1–12, Graduated), `eligible` / `ineligible` / `unknown`을 반환합니다. 데이터가 없으면 `unknown`이 되며, 방을 절대 숨기지 않습니다. 나이와 학년은 교회의 **학년 진급일**(`gradePromotionDate` 설정, `"MM-DD"`, `B1Admin/src/settings/components/GradePromotionSettingsEdit.tsx`에서 편집)을 기준으로 계산합니다. 키오스크는 `GET /attendance/checkin/settings`에서 이 값을 가져오며, `resolveAsOfDate`가 오늘 이전 또는 오늘인 가장 최근 발생일을 고릅니다. 방 선택기는 적격한 방을 강조하고 부적격한 방은 흐리게 표시합니다. 흐려진 방을 고르려면 직원 확인이 필요합니다.
+방 적격성은 권고용 UI이며, 키오스크에서 평가하고 서버는 강제하지 않습니다. `B1Checkin/src/helpers/EligibilityHelper.ts`는 교인의 생년월일/학년을 그룹의 `minAgeMonths`/`maxAgeMonths`/`minGrade`/`maxGrade`와 비교하며(학년 순서: PreK, K, 1–12, Graduated), `eligible` / `ineligible` / `unknown`을 반환합니다. 데이터가 없으면 `unknown`이 되며, 방을 절대 숨기지 않습니다. 나이와 학년은 교회의 **학년 진급일**(`gradePromotionDate` 설정, `"MM-DD"`, `B1Admin/src/settings/components/GradePromotionSettingsEdit.tsx`에서 편집)을 기준으로 계산합니다. 키오스크는 `GET /attendance/checkin/settings`(`{ gradePromotionDate, checkinAnnouncement }`를 반환)에서 이 값을 가져오며, `resolveAsOfDate`가 오늘 이전 또는 오늘인 가장 최근 발생일을 고릅니다. 방 선택기는 적격한 방을 강조하고 부적격한 방은 흐리게 표시합니다. 흐려진 방을 고르려면 직원 확인이 필요합니다.
 
 ### 신뢰 픽업과 미승인 픽업 {#trusted-and-not-authorized-pickup}
 
-픽업 인원은 가구마다 두는 membership 엔티티입니다. `householdPickupPeople`(`Api/src/modules/membership/models/HouseholdPickupPerson.ts`. householdId, 선택적 personId, name, photoUrl, relationship, `status`인 `trusted` / `notAuthorized`, notes)입니다. CRUD는 `GET /membership/householdpickup/:householdId`(키오스크가 읽을 수 있도록 인증된 교회 사용자 누구나 가능)와 `people.edit`로 제한된 `POST` / `DELETE`입니다. 직원은 교인 페이지의 **Pickup** 카드(`B1Admin/src/people/components/PickupPeople.tsx`)에서 목록을 관리합니다. 사진, 관계, Trusted/Not Authorized 상태 칩을 다룹니다.
+픽업 인원은 가구마다 두는 membership 엔티티입니다. `householdPickupPeople`(`Api/src/modules/membership/models/HouseholdPickupPerson.ts`. householdId, 선택적 personId, name, photoUrl, relationship, `status`인 `trusted` / `notAuthorized`, notes)입니다. CRUD는 `GET /membership/householdpickup/:householdId`(키오스크가 읽을 수 있도록 인증된 교회 사용자 누구나 가능)와 `people.edit`로 제한된 `POST` / `DELETE`입니다. 직원은 교인 페이지의 **Pickup** 카드(`B1Admin/src/people/components/PickupPeople.tsx`)에서 목록을 관리합니다. 사진, 관계, Trusted/Not Authorized 상태 칩을 다룹니다. `personId`가 있는 항목은 그 사람의 전화번호도 `tel:` 링크로 표시합니다(휴대폰, 집, 직장 순으로, `GET /membership/people/ids`를 통해).
 
 체크아웃(`B1Checkin/app/checkout.tsx`)에서 키오스크는 가구의 픽업 목록을 불러옵니다. `trusted` 항목은 가구 성인 사진 격자와 함께 누를 수 있는 픽업 카드로 표시됩니다. 직접 입력한 "Other" 이름은 `notAuthorized` 항목과 퍼지 매칭됩니다(레벤슈타인 거리, `src/helpers/PickupMatchHelper.ts`). 일치하면 경고 시트와 직원용 **Override** 버튼으로 체크아웃이 차단됩니다. 우회 기록은 방문 자체에 남습니다. 일반 `POST /attendance/visits/checkout`을 통해 `checkedOutBy`를 `"OVERRIDE: {name}"`으로 보내므로, 별도의 감사 테이블이 아니라 출석 기록과 `attendance.checkout` 웹훅에 남습니다.
 
@@ -152,14 +170,14 @@ index (부팅/자동 로그인) → selectChurch → services ──▶ lookup �
              labelTemplates 불러오기       │                                            lookup으로 복귀
 ```
 
-1. **조회** (`app/lookup.tsx`) -- 전화번호(`GET /membership/people/search/phone?number=`, 끝 4자리 또는 전체) 또는 이름(`GET /membership/people/search?term=`)으로 검색합니다. 일치하는 사람을 고르면 가구(`GET /membership/people/household/{householdId}`)와 기존 방문(`GET /attendance/visits/checkin`)을 불러오고, 지난주 선택으로 `pendingVisits`를 채웁니다.
-2. **가구 확인** (`app/household.tsx`, `src/components/MemberList.tsx`) -- 각 교인 행에는 이미 체크인했다는 배지, 알레르기/`nametagNotes` 배지, 현재 방 칩이 표시됩니다. 교인 행을 펼치면 모든 예배 시간이 방 버튼과 Member / Guest / Volunteer 체크인 유형 칩(`MemberServiceTimes.tsx`)과 함께 나열됩니다. 예배 시간 이름 아래의 `ServiceTimeHelper.getGroupSummary()`는 그 시간에 열리는 그룹을 보여 줍니다(`serviceTime.groups` 이름을 다듬고, 대소문자를 구분하지 않고 중복을 제거한 뒤 쉼표로 이어 붙임). 시간에 그룹이 없으면 아무것도 표시하지 않습니다.
+1. **조회** (`app/lookup.tsx`) -- 전화번호(`GET /membership/people/search/phone?number=`, 끝 4자리 또는 전체) 또는 이름(`GET /membership/people/search?term=`)으로 검색합니다. 검색 버튼의 최소 입력(숫자 4자리 / 글자 2개)을 채우면 마지막 입력 후 400ms 뒤에 같은 검색이 실시간으로도 실행되며, 오래된 응답은 순번 카운터로 버립니다. 일치하는 사람을 선택하면 가구(`GET /membership/people/household/{householdId}`)를 불러오고, `membershipStatus`가 `Deceased`인 구성원은 제외합니다(비활성 교인은 남김). [누가 체크인했는지](#who-checked-in)를 계산하고, 기존 방문(`GET /attendance/visits/checkin`)을 불러와 지난주 선택으로 `pendingVisits`를 채웁니다. B1App 셀프 체크인도 `CheckinPage.tsx`에서 같은 `Deceased` 필터를 적용합니다.
+2. **가구 확인** (`app/household.tsx`, `src/components/MemberList.tsx`) -- 먼저 `src/components/CheckinAnnouncement.tsx`가 교회의 체크인 공지가 비어 있지 않을 때 닫을 수 없는 창과 확인 버튼으로 공지를 보여 줍니다. 이 텍스트는 비공개 `checkinAnnouncement` 설정(최대 500자이며, B1Admin의 Mobile > B1 CheckIn 페이지에서 `src/mobile/CheckinAnnouncementEdit.tsx`로 편집하고 `POST /membership/settings`로 저장)이고, 예배를 선택할 때(`app/services.tsx`) `GET /attendance/checkin/settings`에서 키오스크가 읽어 `CachedData.checkinAnnouncement`에 캐시합니다. `AnnouncementHelper`는 확인한 가구 배열을 기억합니다. 조회는 가족마다 새 배열을 불러오므로, 손님 추가나 방 변경에서 돌아와도 다시 뜨지 않지만 다음 가족에게는 뜹니다. 일반 `<Text>`로 렌더링되며 아무것도 기록하지 않습니다. 그 아래에서 각 구성원 행에는 이미 체크인했다는 배지, 알레르기/`nametagNotes` 배지, 현재 방 칩이 표시됩니다. 구성원을 펼치면 모든 예배 시간이 방 버튼과 Member / Guest / Volunteer 체크인 유형 칩과 함께 나열됩니다(`MemberServiceTimes.tsx`). 칩의 기본값은 `VisitHelper.getDefaultCheckinType()`에서 옵니다. 방금 추가한 손님은 `guest`, 이 예배에 대한 사람의 지난 방문(`GET /visits/checkin`)이 자원봉사 방문이었다면 `volunteer`, 그 밖에는 `member`입니다. Guest는 이어지지 않습니다. `checkinComplete.tsx`도 방문에 기록할 때 같은 기본값을 씁니다. 각 예배 시간 이름 아래에는 `ServiceTimeHelper.getGroupSummary()`가 그곳에서 제공되는 그룹을 보여 줍니다(`serviceTime.groups` 이름을 다듬고, 대소문자 구분 없이 중복을 제거하여 쉼표로 이음). 그룹이 없는 시간에는 아무것도 표시되지 않습니다.
 3. **그룹 배정** (`app/selectGroup.tsx`) -- `serviceTime.groups`로 만든 카테고리 트리입니다. 연령/학년이 맞는 방은 강조되고, 맞지 않는 방은 직원 확인 뒤에서 흐리게 표시됩니다([연령/학년 적격성](#agegrade-eligibility-kiosk-side) 참고). 방을 고르면 그 사람의 대기 중인 방문에 `{ session: { serviceTimeId, groupId } }` visitSession이 기록됩니다(`src/helpers/VisitSessionHelper.ts`). "None"을 고르면 지워집니다.
-4. **완료** (`app/checkinComplete.tsx`) -- `pendingVisits`(각각 `checkinType`이 찍힘)와 함께 `POST /attendance/visits/checkin`을 호출한 뒤, 프린터가 설정되어 있으면 라벨을 인쇄하고 자동으로 조회 화면으로 돌아갑니다. `409` 정원 또는 `notOpen` 응답이 오면 사유(가득 참/닫힘, 또는 체크인 시작 전)와 함께 문제가 된 방을 보여 줍니다. 비율 경고가 오면 직원 확인을 제안하며, 확인하면 `acknowledgeWarnings=true`로 다시 제출합니다.
+4. **완료** (`app/checkinComplete.tsx`) -- `pendingVisits`(각각 `checkinType`과 `checkedInById`가 찍힘)와 함께 `POST /attendance/visits/checkin`을 호출한 다음, 프린터가 설정되어 있으면 라벨을 인쇄하고 조회 화면으로 자동 복귀합니다. `409` 정원 또는 `notOpen` 응답은 이유(가득 참/닫힘, 또는 체크인이 열리지 않음)와 함께 해당 방을 보여 주고, 비율 경고는 직원 확인을 제안하며 `acknowledgeWarnings=true`로 다시 제출합니다.
 
-**체크아웃** 화면(`app/checkout.tsx`)은 자동으로 포커스되는 입력란에서 4자리 보안 코드를 받습니다. 그래서 USB/블루투스 키보드 방식의 바코드 스캐너를 카메라 없이 사용할 수 있습니다. 화면 키패드도 같은 알파벳을 사용하며, 4자리가 되면 자동으로 제출합니다. **Scan** 버튼은 공유 `src/components/CodeScanner.tsx` 카메라(기본은 후면, QR, Code 128, Code 39 인식)를 여는 시트를 띄워, 스캐너가 없는 스테이션도 픽업 라벨을 읽을 수 있게 합니다. 스캔된 코드는 입력된 코드와 같은 `handleCode()` 경로로 들어갑니다. 이 화면은 코드를 조회하고, 픽업될 아이들을 보여 주고, 가구 성인 사진 격자와 함께 가구의 **신뢰 픽업 인원**을 누를 수 있는 카드로 제시합니다(미승인 이름과 퍼지 확인되는 "Other" 자유 입력 옵션도 포함. [신뢰 픽업과 미승인 픽업](#trusted-and-not-authorized-pickup) 참고). 그다음 선택한 사람의 이름/ID와 함께 `POST /attendance/visits/checkout`을 보냅니다. 직원 응대 모드에서는 화면에 **Page a parent**(`POST /attendance/checkin/page`)와 **보안 라벨 재인쇄**도 나타납니다. `reprint()`는 `LabelHelper.getAllLabelsFor(...)`로 가족의 라벨을 다시 만들고, 체크인과 같은 `PrintUI` 파이프라인으로 보냅니다.
+**체크아웃** 화면(`app/checkout.tsx`)은 자동으로 포커스되는 입력란에서 4자리 보안 코드를 받습니다. 그래서 USB/블루투스 키보드 방식의 바코드 스캐너를 카메라 없이 사용할 수 있습니다. 화면 키패드도 같은 알파벳을 사용하며, 4자리가 되면 자동으로 제출합니다. **Scan** 버튼은 공유 `src/components/CodeScanner.tsx` 카메라(기본은 후면, QR, Code 128, Code 39 인식)를 여는 시트를 띄워, 스캐너가 없는 스테이션도 픽업 라벨을 읽을 수 있게 합니다. 스캔된 코드는 입력된 코드와 같은 `handleCode()` 경로로 들어갑니다. **Search by name** 버튼은 키패드를 `src/components/HouseholdSearch.tsx`로 바꿉니다(기본은 성 검색, **Use phone number**로 전화번호 검색). 사람을 고르면 가구를 불러오고 모든 구성원 ID와 함께 `GET /attendance/visits/active?peopleIds=`를 호출하여 같은 픽업 화면으로 이동합니다. 어느 방식이든 픽업될 아이들을 체크박스로 보여 줍니다(기본은 모두 선택되며, `selectedPersonIds`가 제출되는 `visitIds`를 걸러내고, 선택된 사람이 없으면 픽업 버튼이 비활성화됨). 그리고 가구의 **신뢰 픽업 인원**을 누를 수 있는 카드로 제시하며, 가구 성인 사진 격자도 함께 보여 줍니다(미승인 이름과 퍼지 확인되는 "Other" 자유 입력 옵션도 포함. [신뢰 픽업과 미승인 픽업](#trusted-and-not-authorized-pickup) 참고). 그다음 선택한 사람의 이름/ID와 함께 `POST /attendance/visits/checkout`을 보냅니다. 직원 응대 모드에서는 화면에 **Page a parent**(`POST /attendance/checkin/page`)와 **보안 라벨 재인쇄**도 나타납니다. `reprint()`는 `LabelHelper.getAllLabelsFor(...)`로 가족의 라벨을 다시 만들고, 체크인과 같은 `PrintUI` 파이프라인으로 보냅니다.
 
-스테이션 성격은 AsyncStorage 플래그 `@StationMode`(`"self"` | `"manned"`, `app/adminSettings.tsx`에서 전환)로 정합니다. 직원 응대 모드에서는 조회 화면에 체크아웃 진입점이 추가되고, 가구 화면에서 교인 프로필을 편집할 수 있습니다(`POST /membership/people`). 키오스크 보안은 기본으로 내장되어 있습니다. 선택 사항인 PIN(`app/setPin.tsx`, `src/components/PinEntryModal.tsx`)이 관리자 화면과 프린터 화면을 보호하고, 관리자 화면은 헤더 로고를 빠르게 7번 눌러야만 열립니다. 유휴 대기 화면(`src/hooks/useInactivityTimer.ts`)은 가족과 가족 사이에 화면을 넘겨받습니다.
+스테이션 성격은 AsyncStorage 플래그 `@StationMode`(`"self"` | `"manned"`, `app/adminSettings.tsx`에서 전환)로 정합니다. 두 번째 기기별 플래그 `@StartOnScanner`(`CachedData.startOnScanner`)는 조회 화면이 마운트될 때 `/scan`으로 이동하게 하며, `scan.tsx`는 인쇄 후 조회 화면으로 돌아가지 않고 카메라에 머뭅니다. 직원 응대 모드에서는 조회 화면에 체크아웃 진입점이 추가되고, 가구 화면에서 교인 프로필을 편집할 수 있습니다(`POST /membership/people`). 키오스크 보안은 기본으로 내장되어 있습니다. 선택 사항인 PIN(`app/setPin.tsx`, `src/components/PinEntryModal.tsx`)이 관리자 화면과 프린터 화면을 보호하고, 관리자 화면은 헤더 로고를 빠르게 7번 눌러야만 열립니다. 유휴 대기 화면(`src/hooks/useInactivityTimer.ts`)은 가족과 가족 사이에 화면을 넘겨받습니다.
 
 ## 셀프 체크인(B1App)
 
@@ -194,7 +212,7 @@ index (부팅/자동 로그인) → selectChurch → services ──▶ lookup �
 | Brother | `BrotherProvider.kt`(Brother 인쇄 SDK) | `BrotherProvider.swift`(`BRLMPrinterKit.xcframework`) | QL 시리즈 네트워크 프린터(QL-800/810W/820NWB/1100/1110NWB…), 다이컷 29×90 라벨, 권장 기본값 |
 | Zebra | `ZebraProvider.kt`(Link-OS SDK) | `ZebraProvider.swift` + `ZebraBridge` | 네트워크 검색 + TCP/ZPL 이미지 인쇄 |
 
-프린터 선택은 `app/printers.tsx`에서 합니다(네트워크 스캔은 `brand~model~ip` 항목을 반환하며, 선택은 AsyncStorage에 저장됨). `src/helpers/PrinterLog.ts`는 기기 내 진단 로그를 유지하며, 키오스크 헤더의 실시간 상태 점으로 확인할 수 있습니다.
+프린터 선택은 `app/printers.tsx`에서 합니다(네트워크 스캔은 `brand~model~ip` 항목을 반환합니다. **Enter IP address**(IP 주소 입력) 시트는 고정된 `MANUAL_MODELS` 목록에서 IPv4 검증과 함께 하나를 수동으로 추가하며, 저장된 수동 프린터는 스캔 후에도 목록에 다시 추가됩니다. 선택은 AsyncStorage에 저장됨). `src/helpers/PrinterLog.ts`는 기기 내 진단 로그를 유지하며, 키오스크 헤더의 실시간 상태 점으로 확인할 수 있습니다.
 
 ## 손님 등록
 
@@ -208,12 +226,12 @@ QR 가입은 B1Admin의 **QR Guest Registration** 카드(`src/mobile/CheckInPage
 | 설정 | 공개 여부 | 목적 |
 |---|---|---|
 | `enableQRGuestRegistration` | 공개 | 키오스크 QR과 익명 엔드포인트를 켜는 옵트인 스위치 |
-| `guestRegistrationFields` | 공개 | `email`, `phone`, `address`, `birthDate`, `gender`, `maritalStatus`, `grade`, `comments`를 `"off"` / `"optional"` / `"required"`로 매핑한 JSON. 기본값: 이메일과 전화번호는 선택, 나머지는 끔. 이름과 성은 항상 필수 |
+| `guestRegistrationFields` | 공개 | `title`, `email`, `phone`, `householdRole`, `address`, `birthDate`, `gender`, `maritalStatus`, `grade`, `comments`, `photo`를 `"off"` / `"optional"` / `"required"`로 매핑한 JSON. 기본값: 이메일, 전화번호, 가구 역할은 선택, 나머지는 끔. 이름과 성은 항상 필수 |
 | `guestRegistrationImage` | 공개 | 머리글 사진 URL. B1App은 양식과 확인 화면에서 아이콘 대신 16:9로 표시함 |
 | `guestRegistrationGroupId` | 비공개 | 모든 가입이 추가되는 그룹(손님은 이를 보거나 고를 수 없음) |
 | `guestRegistrationRecordAttendance` | 비공개 | `"true"`이면 그 그룹의 출석도 함께 기록함 |
 
-B1App의 `src/components/checkin/GuestRegister.tsx`는 익명 `GET /membership/people/guest-register/options?churchId=`에서 체크리스트를 가져와, 포함된 필드만 렌더링합니다(주 연락처의 이메일, 전화번호, 결혼 여부, 주소. 교인마다 생년월일, 성별, 학년. 댓글 상자 하나). 그리고 그 필드들만 보냅니다. 서버는 `PersonHelper.registerGuestHousehold()`가 실행되기 전에 `GuestRegistrationHelper.sanitize()`에서 체크리스트를 다시 적용합니다. 꺼진 필드는 버리고, 필수 값이 없거나 목록에 없는 값은 400으로 거부합니다. 먼저 이메일이나 전화번호가 있는 교인마다 `PersonRepo.findGuestMatch()`를 호출합니다. 같은 이름과 같은 이메일이나 전화번호 숫자를 가진 살아 있는 사람이 정확히 한 명이면 재사용합니다. 0명이거나 여러 명이면 새 사람을 만듭니다. 그래서 추측하지 않습니다. 연락처가 없는 교인은 일치한 가구 안에서 이름으로 매칭합니다. 재사용된 사람은 절대 수정하지 않으므로, 익명 양식이 저장된 정보를 덮어쓸 수 없습니다. 응답에는 제출된 이름이 그대로 되돌아옵니다. 매칭되지 않은 교인은 일치한 가구 또는 새 가구에 `membershipStatus: "Visitor"`로 들어가며, 새 사람마다 `person.created`를 발송합니다. 그 뒤의 실패는 응답에 담지 않고 기록만 합니다. 교인은 설정된 그룹에 추가되며(`group.member.added`), 출석 기록이 켜져 있으면 `AttendanceModuleGateway.recordAttendance()`가 그 그룹의 예배 시간 중 일정이 있고 체크인 창(`CheckinGateHelper.isServiceTimeOpen`)이 지금 열려 있는 모든 시간에 대해 교인을 출석 처리합니다. 필요하면 교회 현지 날짜의 세션을 만듭니다. 일정이 없는 예배 시간이나 창 밖의 가입은 아무것도 기록하지 않습니다. 댓글은 가구장에 대한 숨김 교인 메모 대화가 되며(메시지 작성자 "Guest sign-up"), `person.conversationId`로 연결됩니다.
+B1App의 `src/components/checkin/GuestRegister.tsx`는 익명 `GET /membership/people/guest-register/options?churchId=`에서 체크리스트를 가져와, 포함된 필드만 렌더링합니다(주 연락처의 결혼 여부와 주소. 교인마다 이메일, 전화번호, 생년월일, 성별, 학년, 사진. 이메일, 전화번호, 사진은 주 연락처에서만 필수가 될 수 있으며, 댓글 상자 하나). 그리고 그 필드들만 보냅니다. 사진은 브라우저에서 apphelper의 `ImageEditor`로 4:3으로 자르고 PNG 데이터 URL로 보냅니다. `sanitize()`가 `PhotoDataUrl.isAcceptable`로 검사하면 새 교인의 프로필 사진이 됩니다. 서버는 `PersonHelper.registerGuestHousehold()`가 실행되기 전에 `GuestRegistrationHelper.sanitize()`에서 체크리스트를 다시 적용합니다. 꺼진 필드는 버리고, 필수 값이 없거나 목록에 없는 값은 400으로 거부합니다. 먼저 이메일이나 전화번호가 있는 교인마다 `PersonRepo.findGuestMatch()`를 호출합니다. 같은 이름과 같은 이메일이나 전화번호 숫자를 가진 살아 있는 사람이 정확히 한 명이면 재사용합니다. 0명이거나 여러 명이면 새 사람을 만듭니다. 그래서 추측하지 않습니다. 연락처가 없는 교인은 일치한 가구 안에서 이름으로 매칭합니다. 재사용된 사람은 절대 수정하지 않으므로, 익명 양식이 저장된 정보를 덮어쓸 수 없습니다. 응답에는 제출된 이름이 그대로 되돌아옵니다. 매칭되지 않은 교인은 일치한 가구 또는 새 가구에 `membershipStatus: "Visitor"`로 들어가며, 새 사람마다 `person.created`를 발송합니다. 그 뒤의 실패는 응답에 담지 않고 기록만 합니다. 교인은 설정된 그룹에 추가되며(`group.member.added`), 출석 기록이 켜져 있으면 `AttendanceModuleGateway.recordAttendance()`가 그 그룹의 예배 시간 중 일정이 있고 체크인 창(`CheckinGateHelper.isServiceTimeOpen`)이 지금 열려 있는 모든 시간에 대해 교인을 출석 처리합니다. 필요하면 교회 현지 날짜의 세션을 만듭니다. 일정이 없는 예배 시간이나 창 밖의 가입은 아무것도 기록하지 않습니다. 댓글은 가구장에 대한 숨김 교인 메모 대화가 되며(메시지 작성자 "Guest sign-up"), `person.conversationId`로 연결됩니다.
 
 ## 관련 문서
 

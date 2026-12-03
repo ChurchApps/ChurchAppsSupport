@@ -11,7 +11,7 @@ B1.church의 내장 **수업** 탭은 지원이 중단되었습니다. Lessons.c
 
 교과 과정을 찾아보거나 일정을 정하거나 직접 편집하려면 브라우저에서 [Lessons.church](https://lessons.church)에 로그인하세요. 교실 TV에서 수업을 재생하려면 TV 기기에 [FreePlay](/docs/freeplay/getting-started/)를 설치하세요.
 
-B1Admin에서 수업 계획 유형과 연결된 그룹의 부모는 이 지원 중단된 탭이 아닌 [그룹 세부정보](../groups/group-details.md) 페이지에서 **이 주의 수업**을 봅니다.
+B1Admin에서 수업 계획 유형과 연결된 그룹의 부모는 이 지원 중단된 탭이 아닌 [그룹 세부정보](/docs/b1-church/groups/group-details) 페이지에서 **이 주의 수업**을 봅니다.
 :::
 
 <div class="article-intro">
@@ -30,11 +30,13 @@ B1Admin에서 수업 계획 유형과 연결된 그룹의 부모는 이 지원 �
 
 ## 수업 접근
 
-1. B1.church 회원 포털에 로그인합니다.
-2. [회원 네비게이션](../getting-started/navigating.md)에서 **수업** 탭을 클릭합니다.
-3. Lessons.church 콘텐츠가 페이지 내에서 직접 로드됩니다.
+수업 탭은 회원 포털 네비게이션에 **수업** 탭을 유지한 교회에서 여전히 작동합니다.
 
-수업 탭을 열 때 로그인이 자동으로 이월됩니다. Lessons.church에 별도로 다시 로그인할 필요가 없습니다.
+1. B1.church 회원 포털에 로그인합니다. 로그아웃 상태라면 "Sign in to view lessons"(수업을 보려면 로그인하세요)와 **Sign In**(로그인) 버튼이 표시됩니다.
+2. [회원 네비게이션](../getting-started/navigating.md)에서 **수업** 탭(교회에서 이름을 바꾸었을 수도 있습니다)을 누릅니다.
+3. Lessons.church 콘텐츠가 페이지 내에서 직접 로드됩니다("Loading lessons…"). 잠시 후에도 로드되지 않으면 "Unable to load lessons"(수업을 불러올 수 없습니다)와 **Retry**(다시 시도) 버튼이 표시됩니다.
+
+수업 탭을 열 때 로그인이 자동으로 이월됩니다. Lessons.church에 별도로 다시 로그인할 필요가 없습니다. 수업 콘텐츠 안의 링크 중 그룹, 계획, 디렉터리, 체크인, 헌금, 또는 오늘의 말씀으로 연결되는 링크는 앱에서 해당 화면을 엽니다.
 
 ## 할 수 있는 것 {#what-you-can-do}
 

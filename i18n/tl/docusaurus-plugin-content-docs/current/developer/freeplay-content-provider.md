@@ -40,7 +40,8 @@ Kung ang iyong content ay nangangailangan ng authentication, ang auth endpoint a
 
 Isang endpoint (o set ng mga endpoint) na nagbabalik ng **folder tree** ng lahat ng available na aralin.
 
-Ang bawat item sa tree ay dapat magsama ng:
+- Maaari itong maging isang **single call** na nagbabalik ng buong tree, o **multiple calls** kung saan ang bawat isa ay nagbabalik ng isang level habang lumalalim ang user.
+- Ang bawat item sa tree ay dapat magsama ng:
 
 | Field | Kinakailangan | Paglalarawan |
 |-------|----------|-------------|
@@ -58,7 +59,7 @@ Ang bawat item sa playlist ay dapat magsama ng:
 |-------|----------|-------------|
 | `title` | Oo | Display title ng media item |
 | `mediaType` | Oo | `video` o `image` |
-| `url` | Oo | Direktang download link sa file |
+| `url` | Oo | Direktang download link sa file (tingnan ang [Media Formats](#media-formats) sa ibaba) |
 | `thumbnail` | Inirerekomenda | Isang thumbnail image para sa item |
 | `duration` | Inirerekomenda | Tagal sa segundo (para sa mga video) |
 

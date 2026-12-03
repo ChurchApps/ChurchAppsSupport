@@ -50,11 +50,39 @@ Oben im Editor können Sie Folgendes festlegen:
 
 Ein Etikett besteht aus Blöcken – einzelnen Inhaltselementen, die auf dem Etikett platziert werden. Klicken Sie im Bereich **Block hinzufügen** auf eine Schaltfläche, um einen Block hinzuzufügen:
 
-- **Felder** – übernehmen beim Drucken einen Wert. Namensschilder bieten **Anzeigename**, **Vorname**, **Nachname**, **Spitzname**, **Notizen für Namensschild** (die Notizen im Datensatz der Person), **Geburtstag diese Woche** (wahr, wenn der Geburtstag der Person innerhalb von 3 Tagen vor oder nach dem Check-in-Datum liegt), **Sitzungen** (die Gottesdienstzeiten und Räume, in die sie eingecheckt wurden), **Sicherheitscode**, **Datum** und **Name der Kirche**. Abholzettel bieten **Kinder**, **Kinder & Allergien**, **Sicherheitscode**, **Datum** und **Name der Kirche**.
+- **Felder** – übernehmen beim Drucken einen Wert. Namensschilder und Abholzettel bieten unterschiedliche Felder (siehe [Felder für Namensschilder und Abholzettel](#nametag-and-pickup-slip-fields) unten).
 - **Text** – fester Text, den Sie eingeben (für Überschriften, Beschriftungen oder Anweisungen)
 - **Barcode** – ein Barcode nach Code 128 oder Code 39 eines Feldes, etwa des Sicherheitscodes
 - **QR-Code** – ein QR-Code eines Feldes
 - **Rahmen** – ein Rechteck mit optionaler Füllfarbe und Umrandung
+
+### Felder für Namensschilder und Abholzettel {#nametag-and-pickup-slip-fields}
+
+Namensschilder bieten diese Felder:
+
+| Feld | Was gedruckt wird |
+|-------|-------------|
+| **Anzeigename**, **Vorname**, **Nachname**, **Spitzname** | Der Name der Person aus ihrem Datensatz |
+| **Notizen für Namensschild** | Die **Notizen für Namensschild** im Datensatz der Person, etwa Allergien |
+| **Geburtstag diese Woche** | `true`, wenn der Geburtstag der Person innerhalb von 3 Tagen vor oder nach dem Check-in-Datum liegt (nützlich in einer Bedingung) |
+| **Alter** | Das Alter der Person in vollen Jahren. Kinder unter 2 Jahren werden stattdessen in Monaten gedruckt, zum Beispiel `18 Mo.`. Leer, wenn kein Geburtsdatum hinterlegt ist. |
+| **Klassenstufe** | Die Klassenstufe im Datensatz der Person, etwa `PreK` oder `3` |
+| **Geburtsdatum** | Das Geburtsdatum der Person im Datumsformat des Kiosk-Tablets |
+| **Check-in-Art** | **Mitglied**, **Gast** oder **Freiwilliger**, wie auf dem Haushaltsbildschirm des Kiosks gewählt |
+| **Eingecheckt von Name** | Der Name des Erwachsenen, der die Familie am Kiosk eingecheckt hat |
+| **Eingecheckt von Telefon** | Die Telefonnummer dieses Erwachsenen (Mobil, dann privat, dann geschäftlich) |
+| **Sitzungen** | Die Gottesdienstzeiten und Räume, in die die Person eingecheckt wurde |
+| **Sicherheitscode**, **Datum**, **Name der Kirche** | Der Sicherheitscode für die Abholung, das heutige Datum und der Name Ihrer Kirche |
+
+Abholzettel bieten **Kinder**, **Kinder & Allergien**, **Sicherheitscode**, **Datum** und **Name der Kirche**.
+
+Die eingebaute Namensschild-Vorlage, die gedruckt wird, solange Sie keine Vorlagen haben, enthält kein Alter, keine Klassenstufe, kein Geburtsdatum, keine Check-in-Art und kein Eingecheckt von. Um diese Felder zu drucken, fügen Sie sie einer eigenen Vorlage hinzu.
+
+**Eingecheckt von** ist die Person, deren Name oder Telefonnummer die Familie am Kiosk gesucht hat, aber nur, wenn diese Person eindeutig ein Erwachsener ist: nicht im Haushalt als **Kind** markiert und entweder 18 Jahre oder älter laut Geburtsdatum oder, wenn kein Geburtsdatum hinterlegt ist, Haushaltsvorstand bzw. Ehepartner. Wurde nach einem Kind gesucht oder zeigt nichts, dass die Person erwachsen ist, bleiben diese beiden Felder leer. Fügen Sie eine **Bedingung** **ist nicht leer** hinzu, damit keine leere Zeile „Eingecheckt von“ gedruckt wird.
+
+:::tip
+Verwenden Sie **Check-in-Art**, um Freiwilligen-Abzeichen anders aussehen zu lassen. Fügen Sie zum Beispiel einen Rahmen oder einen Textblock „FREIWILLIGER“ mit der Bedingung **Check-in-Art** **gleich** **Freiwilliger** hinzu oder zeigen Sie einen Block „Willkommen!“ nur für Gäste an.
+:::
 
 ### Blöcke positionieren und gestalten {#positioning-and-styling-blocks}
 
@@ -65,7 +93,7 @@ Ziehen Sie einen Block auf dem Etikett, um ihn zu verschieben, oder klicken Sie 
 - **Ausrichtung** – Links, Zentriert oder Rechts
 - **Symbologie** und **Wert** – für Barcodes und QR-Codes
 - **Füllung** und **Umrandung** – für Rahmen
-- **Bedingung** – **Immer** zeigt den Block an. Wählen Sie ein Feld, um den Block nur anzuzeigen, wenn dieses Feld **nicht leer ist**, **leer ist**, **gleich** oder **ungleich** einem Wert ist. Zum Beispiel: Notizen nur anzeigen, wenn sie ausgefüllt sind, oder eine Geburtstagsgrafik nur anzeigen, wenn **Geburtstag diese Woche** gleich `true` ist.
+- **Bedingung** – **Immer** zeigt den Block an. Wählen Sie ein Feld, um den Block nur anzuzeigen, wenn dieses Feld **nicht leer ist**, **leer ist**, **gleich** oder **ungleich** einem Wert ist. Zum Beispiel: Notizen nur anzeigen, wenn sie ausgefüllt sind, oder eine Geburtstagsgrafik nur anzeigen, wenn **Geburtstag diese Woche** gleich `true` ist. Wenn das Feld der Bedingung **Check-in-Art** ist, ist der **Wert** eine Auswahl aus **Mitglied**, **Gast** und **Freiwilliger** statt eines Textfelds, und er passt unabhängig davon, in welcher Sprache der Kiosk läuft.
 
 Klicken Sie auf **Block entfernen**, um den ausgewählten Block zu löschen.
 

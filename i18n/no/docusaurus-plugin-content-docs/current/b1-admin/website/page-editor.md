@@ -29,7 +29,18 @@ Sideeditoren i B1 er en visuell dra-og-slipp-bygger som lar deg designe sidene p
 1. I B1 Admin åpner du [Hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu) (søkefeltet øverst til venstre), utvider **Nettside** og klikker på **Sider**.
 2. Finn siden du vil redigere i tabellen Sider og klikk på **Rediger innhold**.
 
-Editoren åpnes i fullskjermmodus med en live forhåndsvisning av siden din. Verktøylinjen øverst har **Avslutt**, sidens publiseringsstatus, **Angre** og **Gjør om**, lagringsstatusen, **Publiser**, knappene for forhåndsvisning på desktop og mobil, **Legg til innhold**, tilgjengelighetssjekken og en meny **Mer** (⋮). Klikk på **Legg til innhold** for å åpne panelet **Legg til elementer** til venstre; klikk på en seksjon eller et element for å åpne innstillingene for det til høyre.
+Editoren åpnes i fullskjermmodus med en live forhåndsvisning av siden din. Verktøylinjen øverst har, fra venstre mot høyre:
+
+- **Avslutt** -- forlater editoren og åpner sidens [forhåndsvisning](./managing-pages.md#the-page-preview-screen) (eller listen over blokker når du redigerer en blokk).
+- Etiketten **Page** eller **Block** med navnet, og for sider en statusbrikke: **Live on save**, **Published** eller **Unpublished changes** (se [Lagre og publisere](#saving-and-publishing)).
+- **Angre** og **Gjør om**, og deretter lagringsstatusen: **Saving…**, **All changes saved** med hvor lenge siden, eller **Couldn't save**.
+- **Publiser** (bare for sider), knappene for forhåndsvisning på **Desktop** og **Mobil**, og **Legg til innhold**.
+- Ikonet **Sjekk tilgjengelighet**, som viser et antall når siden har problemer (se [Tilgjengelighetssjekkeren](./accessibility-checker.md)).
+- Menyen **Mer** (⋮) med **View history**, **Discard unpublished changes** og **Turn off publishing** (begge bare på en publisert side), **Edit site footer** (åpner [bunnteksten din](./blocks.md#your-site-footer-is-a-block)), og **Help**.
+
+Klikk på **Legg til innhold** for å åpne panelet **Legg til elementer** til venstre; klikk på en seksjon eller et element for å åpne innstillingene for det til høyre.
+
+**Help** åpner **Page editor basics**, et kort kort med tips for å legge til, redigere og flytte innhold, angre og historikk, og hurtigtastene, pluss en lenke **Full documentation** til dette nettstedet.
 
 Editoren krever en skjerm som er minst rundt 880 piksler bred. På telefon ser du en melding som ber deg åpne siden på et nettbrett eller en datamaskin.
 
@@ -46,22 +57,29 @@ Hver side er bygget av to nivåer:
 
 ### Legge til en seksjon {#adding-a-section}
 
-1. Klikk på **Legg til innhold** og dra **Seksjon** inn på siden. Du kan også holde musepekeren mellom to seksjoner og klikke på **+**-knappen (**Legg til seksjon**) som dukker opp.
+1. På en tom side klikker du på **Add your first section** i boksen **This page is empty**. Ellers klikker du på **Legg til innhold** og drar **Seksjon** inn på siden, eller holder musepekeren mellom to seksjoner og klikker på **+**-knappen (**Legg til seksjon**) som dukker opp på linjen mellom dem.
 2. I dialogen **Velg et seksjonsoppsett** velger du hvordan du vil starte:
-   - **Fra en mal** — bla gjennom seksjonsmalene etter kategori (Hovedbilde, Om oss, Tjenester, Personer, Media, Giving og Oppfordring til handling) og klikk på en for å sette den inn som en ferdigstilt, forhåndsutfylt seksjon. Du kan tilpasse alt etter at den er lagt til.
-   - **Tom seksjon** — en tom seksjon å bygge fra bunnen av. For å dele den i kolonner legger du til et **Rad**-element inni den.
+   - **Fra en mal** -- klikk på et malkort for å sette det inn som en ferdigstilt, forhåndsutfylt seksjon. Bruk brikkene øverst (**All**, **Hero**, **About**, **Services**, **People**, **Media**, **Giving**, **Call to Action**) for å filtrere etter kategori. Malene er:
+     - **Hero** -- **Centered Hero**, **Split Hero**, **Gradient Hero**
+     - **About** -- **Welcome**, **About Us**, **Our Story**, **Testimony**
+     - **Services** -- **Service Times**, **Find Us**
+     - **People** -- **Meet the Team**, **Ministries**, **Browse Groups**, **Group List**, **FAQ**
+     - **Media** -- **Latest Sermons**, **Watch Online**
+     - **Giving** -- **Giving Banner**, **Ways to Give**
+     - **Call to Action** -- **Call to Action**, **Connect**, **Photo Gallery**, **Verse Banner**
+   - **Blank Section** -- en tom seksjon å bygge fra bunnen av. For å dele den i kolonner legger du til et **Rad**-element inni den.
 3. Den nye seksjonen vises i forhåndsvisningen. Klikk på den for å velge den og konfigurere bakgrunn, farger og andre stilalternativer.
 
-Når du holder musepekeren over en seksjon, vises verktøylinjen: dra-håndtak, **Seksjonsinnstillinger**, **Flytt seksjon opp**, **Flytt seksjon ned**, **Dupliser seksjon**, **Prøv et annet oppsett** og **Slett seksjon**.
+Når du holder musepekeren over en seksjon, vises verktøylinjen øverst til høyre: et dra-håndtak (**Drag to reorder**), **Seksjonsinnstillinger**, **Flytt seksjon opp**, **Flytt seksjon ned**, **Dupliser seksjon**, **Prøv et annet oppsett** og **Slett seksjon**. Ved å dobbeltklikke på en tom del av en seksjon åpnes innstillingene også.
 
 ### Bytte oppsett for en seksjon {#switching-a-sections-layout}
 
-Har du allerede bygget en seksjon, men vil ha en annen struktur? Klikk på **Prøv et annet oppsett** på seksjonens verktøylinje for å bytte arrangementet til et annet fra galleriet, mens det eksisterende innholdet og elementene dine beholdes på plass.
+Har du allerede bygget en seksjon, men vil ha en annen struktur? Klikk på **Prøv et annet oppsett** på seksjonens verktøylinje. Dialogen **Switch Section Layout** viser det samme malgalleriet; velg ett, og de eksisterende overskriftene, tekstene, knappene og bildene dine helles inn i det nye oppsettet. Som dialogen advarer om: *Extra content that doesn't fit the new layout is dropped. Use undo to restore it.* Knappen tilbys bare for seksjoner som har innhold å ta med seg, og ikke for seksjoner fra [gjenbrukbare blokker](./blocks.md).
 
 ### Legge til elementer i en seksjon {#adding-elements-to-a-section}
 
 1. Klikk på **Legg til innhold** for å åpne panelet **Legg til elementer**. Bruk **Søk i elementer** eller fanene (**Alle**, **Vanlige**, **Media**, **Menighet**, **Avansert** og **Blokker** når du har [gjenbrukbare blokker](./blocks.md)) for å finne et element.
-2. Dra elementet inn i en seksjon i forhåndsvisningen, eller velg et element på siden og klikk deretter på et kort for å legge det nye elementet rett etter det. Elementene er:
+2. Dra elementet inn i en seksjon i forhåndsvisningen (et mål **Drop here to add element** vises der det kan plasseres), eller velg et element på siden og klikk deretter på et kort for å legge det nye elementet rett etter det. Hold musepekeren over et kort for å lese beskrivelsen på én linje. Elementene er (se [Elementreferansen](./element-reference.md) for alle innstillingene til hvert av dem):
    - **Rad** -- Deler en seksjon i kolonner ved siden av hverandre
    - **Boks** -- Grupperer elementer sammen i en stilisert beholder
    - **Karusell** -- Blar gjennom et sett med lysbilder i full bredde
@@ -91,7 +109,7 @@ Har du allerede bygget en seksjon, men vil ha en annen struktur? Klikk på **Pr�
    - **Tekst med bilde** -- Tekst og et bilde side om side
    - **Logo** -- Menighetens logo, hentet fra [Utseende](./appearance.md)
    - **Strøm** -- Din spiller for direktesending, innbygd direkte på siden
-   - **Podcast** -- En liste over episoder hentet fra en ekstern podcast-RSS-feed-URL du oppgir, med innstillinger for hvor mange episoder som vises, og om datoer og beskrivelser skal vises. Hver episode på det live nettstedet har en lydspiller og en lenke for **Last ned** som lagrer episodens lydfil under episodetittelen. Dette er for å vise frem en hvilken som helst podcast-feed på nettstedet ditt; for å publisere dine egne prekener som podcast, se [Administrere prekener](../sermons/managing-sermons.md#your-podcast-feed) i stedet
+   - **Podcast** -- En liste over episoder hentet fra en ekstern podcast-RSS-feed-URL du oppgir, med innstillinger for hvor mange episoder som vises, og om datoer og beskrivelser skal vises. Hver episode på det live nettstedet har en lydspiller, en lenke for **Last ned** som lagrer episodens lydfil under episodetittelen, og en knapp **Share** som sender episodens side (eller lydfilen når feeden ikke har en sidelenke), og kopierer lenken der enheten ikke kan dele. Dette er for å vise frem en hvilken som helst podcast-feed på nettstedet ditt; for å publisere dine egne prekener som podcast, se [Administrere prekener](../sermons/managing-sermons.md#your-podcast-feed) i stedet
    - **Gave** -- Et fullstendig givingsskjema innbygd på siden
    - **Gavelenke** -- En knapp som åpner gavesiden din
    - **HTML** -- Din egen rå HTML, for avanserte bruksområder som å bygge inn en tredjepartswidget (se [Bruke HTML-elementet](#using-the-html-element))
@@ -115,7 +133,7 @@ Hvis du limer inn bare en webadresse (for eksempel en bildelenke) i JavaScript-b
 2. Under **Velg kalender** velger du gruppen eller kalenderen.
 3. Under **Visning** velger du hvordan den skal vises:
    - **Månedskalender** -- Et månedsrutenett besøkende kan bla gjennom. Hvert arrangement har farge etter gruppen det tilhører, slik at en gruppes arrangementer har samme farge i hver kalender. B1 velger fargene automatisk; det er ingenting å sette opp.
-   - **Kommende arrangementer** -- Et rutenett med fliser for de neste 12 kommende arrangementene, der et gjentakende arrangement vises én gang på sin neste dato. Hver flis viser arrangementets bilde (eller tittelen på temaets mørke farge når det ikke har bilde), et datomerke, dag og tidspunkt, og første linje i beskrivelsen. En knapp for **Abonner** over flisene lar besøkende kopiere kalenderens ICS-lenke eller laste den ned. Det finnes en innstilling for **Oppsett** for denne visningen: **Rutenett** (standard) eller **Rulling (automatisk)**, som plasserer flisene i én rad som ruller av seg selv (se [Rulleoppsett](#scrolling-layouts)). For en **Kuratert kalender** slår du på innstillingen **Gruppemerke** for å vise hvert arrangements gruppenavn i øverste høyre hjørne av flisen, i gruppens kalenderfarge. Arrangementer fra arkiverte eller konfidensielle grupper får ikke merke.
+   - **Kommende arrangementer** -- Et rutenett med fliser for de neste kommende arrangementene (12 som standard; endre det med innstillingen **Number of Events**), der et gjentakende arrangement vises én gang på sin neste dato. Hver flis viser arrangementets bilde (eller tittelen på temaets mørke farge når det ikke har bilde), et datomerke, dag og tidspunkt, og første linje i beskrivelsen. En knapp for **Abonner** over flisene lar besøkende kopiere kalenderens ICS-lenke eller laste den ned. Det finnes en innstilling for **Oppsett** for denne visningen: **Rutenett** (standard) eller **Rulling (automatisk)**, som plasserer flisene i én rad som ruller av seg selv (se [Rulleoppsett](#scrolling-layouts)). For en **Kuratert kalender** slår du på innstillingen **Gruppemerke** for å vise hvert arrangements gruppenavn i øverste høyre hjørne av flisen, i gruppens kalenderfarge. Arrangementer fra arkiverte eller konfidensielle grupper får ikke merke.
 4. For å vise bare noen av arrangementene skriver du inn en etikett under **Bare arrangementer med etikett** -- for eksempel `youth`. Bare arrangementer der **Etiketter** inneholder det ordet vises. La feltet stå tomt for å vise alle arrangementene. Etiketter settes på hvert arrangement; se [Legge til og redigere arrangementer](../calendars/creating-calendars.md#adding-and-editing-events).
 
 I begge visningene åpner et klikk på et arrangement sin egen side på nettstedet ditt. Arrangementssiden viser bildet, tittelen, dato og klokkeslett og beskrivelsen, i tillegg til en boks med **Når** (inkludert gjentakelsesmønsteret for et gjentakende arrangement) og **Hvor** (rommene som er reservert for det). Den har også en knapp **Meld deg på dette arrangementet** når påmelding er slått på, og en lenke **Legg til i min kalender** som laster ned arrangementet som en kalenderfil. Siden er satt opp slik at søkemotorer kan vise arrangementets dato og detaljer i resultatene. Arrangementssider fra kuraterte kalendere som vises på sidene dine (for arrangementer de neste seks månedene), står også i nettstedkartet ditt, slik at søkemotorer kan finne dem.
@@ -130,31 +148,48 @@ Oppsettet **Rulling (automatisk)** på **Gruppeoversikt**, **Gruppeliste** og vi
 
 På enheter der redusert bevegelse er slått på, står raden stille, og besøkende sveiper eller ruller den selv. Hvis alle flisene får plass, beveger ikke raden seg, og det vises ingen prikker.
 
-### Omorganisere innhold {#reordering-content}
+### Velge og ordne elementer {#selecting-and-arranging-elements}
 
-Dra seksjoner eller elementer med håndtaket (seks prikker) på venstre side av hvert element for å endre rekkefølgen. Du kan dra elementer innenfor en seksjon eller flytte dem mellom seksjoner.
+Klikk på et element for å velge det. En tynn kontur markerer valget, en liten verktøylinje vises over det med **Duplicate**, **Move up**, **Move down** og **Delete**, og elementets innstillinger åpnes i panelet til høyre. Panelhodet viser en brødsmule over hvor elementet står -- for eksempel **Section > Row > Column > Image** -- og du kan klikke på hvilken som helst del av den for å hoppe til den seksjonen, raden eller kolonnen (panelet kaller en valgt kolonne en **Layout container**). Trykk **Esc** for å fjerne valget.
+
+Mens et element er valgt, kan du også dra de små håndtakene på kantene for å endre avstanden direkte på siden: de blå håndtakene setter margin (plass utenfor elementet), og de oransje håndtakene setter padding (plass inni elementet). Et tooltip viser verdien mens du drar.
+
+For å endre rekkefølgen drar du seksjoner eller elementer med håndtaket (seks prikker) for å flytte dem. Du kan dra elementer innenfor en seksjon eller flytte dem mellom seksjoner; mens du drar, vises målene **Scroll Up** og **Scroll Down** øverst og nederst på en lang side, slik at du kan nå resten av den. Å slette et element eller en seksjon ber deg bekrefte (**Delete element?** / **Delete section?**); begge kan angres med **Undo** rett etterpå.
+
+### Hurtigtaster {#keyboard-shortcuts}
+
+- **Ctrl+Z** / **Cmd+Z** -- Angre; **Ctrl+Shift+Z** (eller **Ctrl+Y**) / **Cmd+Shift+Z** -- Gjør om
+- **Delete** eller **Backspace** -- slett det valgte elementet (etter bekreftelse)
+- **Ctrl+D** / **Cmd+D** -- dupliser det valgte elementet
+- **Alt+Opp** / **Alt+Ned** -- flytt det valgte elementet opp eller ned
+- **Esc** -- fjern valget og lukk innstillingspanelet
+
+Hurtigtastene ignoreres mens du skriver i en tekstboks, så de forstyrrer ikke redigeringen av innholdet.
 
 ## Stile siden din {#styling-your-page}
 
 ### Seksjonsstiler {#section-styles}
 
-Klikk på en hvilken som helst seksjon for å åpne stilpanelet. Du kan angi:
+Klikk på en seksjon (eller på knappen **Seksjonsinnstillinger**) for å åpne panelet **Edit Section**. Du kan angi:
 
-- **Farger** -- Under fanen **Foreslått** klikker du på en av fargekombinasjonene fra paletten din. Under fanen **Egendefinert** setter du **bakgrunnstype** (**Farge**, **Bilde** eller **YouTube-video**) og farger for overskrift, tekst og lenker. Med et bildebakgrunn klikker du på bildet for å sette fokuspunktet (delen som holdes synlig når bildet beskjæres), og bruker **Overlegg-farge** og **Bakgrunnsdekkevne** for å farge bildet slik at teksten forblir lesbar.
-- **Synlighet** -- **Skjul på desktop** eller **Skjul på mobil**
-- **Stiler** -- Legg til enkeltstiler, for eksempel topp- og bunnmarg, for alle enheter, bare desktop eller bare mobil
-- **Animasjoner** -- En effekt og hastighet for når seksjonen scroller inn i synsfeltet
-- **Formdelere** -- Dekorative former (bølge, bølger, skråning, kurve, topper og trekant) på øvre eller nedre kant av seksjonen, med alternativer for farge, høyde og speiling
+- **ID** -- et valgfritt ankernavn for seksjonen, for eksempel `staff`. Besøkende kan da hoppe rett dit med en lenke som `/about#staff`, og en navigasjonslenke kan peke dit på samme måte.
+- **Current Colors** -- et eksempel viser seksjonens nåværende bakgrunns- og tekstfarger. Under fanen **Suggested** klikker du på en av kombinasjonene som er laget av [paletten](./appearance.md#color-palette) din; bare kombinasjoner med nok kontrast tilbys, og en passende lenkefarge velges for deg. Under fanen **Custom** setter du **Background Type** -- **Color** (en fargevelger, en rad med gråtoner, paletfargene dine, eller en skrevet verdi i **Background**), **Image** (**Select photo** fra galleriet ditt) eller **Youtube Video** (skriv inn **Youtube ID**) -- og velger **Heading Color**, **Text Color** og **Link Color** fra paletfargene dine. Med et bildebakgrunn klikker du på bildet for å sette **Focal Point** (delen som holdes synlig når bildet beskjæres), og bruker **Background Opacity** (0 til 1) og **Overlay Color** for å farge bildet slik at teksten forblir lesbar.
+- **Visibility** -- **Hide on desktop** eller **Hide on mobile**.
+- **Styles** -- overstyringer per seksjon for border, farge, skrift, høyde, linjehøyde, margin, padding og bredde, for **All**, **Desktop Only** eller **Mobile Only** (se [Stiler for én seksjon eller ett element](#styles-for-one-section-or-element)).
+- **Animations** -- en **On Show Animation** og **On Show Speed** for når seksjonen scroller inn i synsfeltet (de samme valgene som for elementer; se [Animasjonsgruppen](./element-reference.md#animation-group)).
+- **Shape Dividers** -- en **Top Divider** og **Bottom Divider**. Velg en **Shape** (**None**, **Wave**, **Waves**, **Slant**, **Curve**, **Triangle** eller **Peaks**), og deretter **Color**, **Height** i piksler (standard 60) og **Flip Horizontally** for å speile den.
 
-Seksjonsinnstillingene har også **Dupliser** og **Konverter til blokk**, som kopierer seksjonen til en ny [gjenbrukbar blokk](./blocks.md).
+Klikk på **Save** for å lagre endringene, eller **Cancel** for å forkaste dem. Panelhodet har også **Duplicate** (lager en kopi av seksjonen under den) og **Convert To**, som kopierer seksjonen til en ny [gjenbrukbar seksjonsblokk](./blocks.md) etter at du har gitt blokken et navn. **Delete** fjerner seksjonen og alt i den.
 
-### Elementstiler {#element-styles}
+En seksjon som er en plassert [seksjonsblokk](./blocks.md), viser bare en liste **Block** for å velge hvilken blokk som vises; rediger innholdet i blokken fra **Website > Blocks**.
 
-Klikk på et hvilket som helst element for å åpne stilpanelet. Vanlige alternativer er skriftstørrelse, farge, justering, margin og padding. For bilder kan du angi alternativ tekst og lenkemål.
+### Elementinnstillinger {#element-settings}
+
+Klikk på et hvilket som helst element for å åpne panelet **Edit Element**. De fleste elementer har tre grupper -- **Content** (elementets egne felt), **Style** (overstyringer for avstand, størrelse, kant, farge og skrift) og **Animation** -- pluss bryterne **Hide on desktop** og **Hide on mobile** øverst. Klikk **Save** for å beholde endringene. Alle elementenes **Content**-felt er listet i [Elementreferansen](./element-reference.md).
 
 ### Stiler for én seksjon eller ett element {#styles-for-one-section-or-element}
 
-For mer finjustert kontroll åpner du panelet **Stiler** i innstillingene til en seksjon eller et element og klikker på **Legg til en stil** under **Alle**, **Bare desktop** eller **Bare mobil**. Hver stil gjelder bare for den seksjonen eller det elementet, så den påvirker ikke resten av siden.
+For mer finjustert kontroll åpner du panelet **Stiler** i innstillingene til en seksjon eller gruppen **Style** i innstillingene til et element, og klikker på **Legg til en stil** under **All**, **Desktop Only** eller **Mobile Only**. Velg en **Property** (for eksempel **Padding Top**, **Font Size**, **Background Color** eller **Text Shadow**), skriv inn en verdi og klikk **Update**; klikk på en eksisterende stil for å endre den, eller **Delete** for å fjerne den. Hver stil gjelder bare for den seksjonen eller det elementet, så den påvirker ikke resten av siden. Hele egenskapslisten finnes i [Elementreferansen](./element-reference.md#style-group).
 
 :::tip
 Hvis du trenger å bruke stiler på hele nettstedet ditt -- for eksempel en egendefinert skrift eller en global farge -- bruk innstillingene under [Utseende](./appearance.md) i stedet for egendefinert CSS på enkeltsider.
@@ -173,7 +208,7 @@ For å se den live siden akkurat slik besøkende ser den, gå tilbake til listen
 
 ## Sjekke tilgjengelighet {#checking-accessibility}
 
-Klikk på ikonet **Sjekk tilgjengelighet** i verktøylinjen (det viser et antall når problemer blir funnet) for å kjøre en rask sjekk av vanlige problemer -- bilder uten alternativ tekst, lav fargekontrast eller overskrifter i feil rekkefølge. Hvert problem lenker direkte til elementet som trenger oppmerksomhet, slik at du kan fikse det på stedet.
+Klikk på ikonet **Sjekk tilgjengelighet** i verktøylinjen (det viser et antall når problemer blir funnet) for å åpne panelet **Accessibility**, som lister bilder uten alternativ tekst, lav fargekontrast, overskrifter i feil rekkefølge og lenker uten tekst, gruppert etter seksjon med en knapp **Show in page** for hvert problem. Se [Tilgjengelighetssjekkeren](./accessibility-checker.md) for hver regel og hvordan du fikser den.
 
 ## Angre endringer {#undoing-changes}
 
@@ -190,7 +225,7 @@ Endringer som er gjort etter punktet du gjenopprettet, blir værende i historikk
 
 ## Lagre og publisere {#saving-and-publishing}
 
-Endringer lagres automatisk mens du jobber. En statusindikator i verktøylinjen viser om endringene dine er lagret.
+Å flytte, duplisere og slette seksjoner og elementer, dra avstandshåndtak og legge til innhold lagres så snart du gjør det; endringer du gjør i et innstillingspanel lagres når du klikker på knappen **Save** i det. Statusindikatoren i verktøylinjen viser **Saving…** mens en lagring pågår, **All changes saved** (med hvor lenge siden) når alt er lagret, eller **Couldn't save** hvis en lagring mislyktes – sjekk da tilkoblingen og prøv endringen igjen.
 
 ### Utkast- og publiseringsstatus {#draft-and-published-state}
 
@@ -212,6 +247,9 @@ Bruk utkast-/publiseringsarbeidsflyten når du vil forberede en side -- for ekse
 
 ## Relaterte artikler {#related-articles}
 
+- [Elementreferansen](./element-reference.md) -- Alle elementer og hver av innstillingene deres
+- [Tilgjengelighetssjekkeren](./accessibility-checker.md) -- Hva editoren sjekker, og hvordan du retter hvert problem
+- [Gjenbrukbare blokker](./blocks.md) -- Lag innhold én gang og plasser det på mange sider
 - [Administrere sider](./managing-pages.md) -- Lag sider, sett URL-er og administrer navigasjonen på nettstedet
 - [Utseende](./appearance.md) -- Angi farger, skrifter og merkevare for hele nettstedet
 - [Filer](./files.md) -- Last opp bilder og dokumenter til bruk i editoren

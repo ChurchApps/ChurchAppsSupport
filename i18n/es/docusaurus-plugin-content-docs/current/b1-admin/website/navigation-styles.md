@@ -35,7 +35,7 @@ Puede personalizar los colores de ambos modos de forma independiente.
 2. Haga clic en **Apariencia**
 3. En la lista **Configuración de estilos**, haga clic en **Navegación**
 
-El editor de **Estilos de navegación** tiene dos tarjetas: **Encabezado (sólido)** y **Encabezado sobre el hero (transparente)**.
+El editor de **Estilos de navegación** tiene dos tarjetas: **Encabezado (sólido)** y **Encabezado sobre el hero (transparente)**. Si su iglesia tiene más de un sitio web, estos colores pertenecen al sitio seleccionado en el selector de sitios en la parte superior de la página Apariencia.
 
 ## Configurar la navegación sólida {#configuring-solid-navigation}
 

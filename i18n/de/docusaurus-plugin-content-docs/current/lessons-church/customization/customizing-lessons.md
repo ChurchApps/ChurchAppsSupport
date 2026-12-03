@@ -1,6 +1,6 @@
 ---
 title: "Lektionen anpassen"
-description: "Abschnitte, Rollen und Aktionen in einer Lessons.church-Lektion entfernen oder neu anordnen und festlegen, ob jede Änderung für einen Klassenraum oder alle Klassenräume gilt."
+description: "Abschnitte, Rollen und Aktionen in einer Lessons.church-Lektion entfernen oder neu anordnen und festlegen, ob jede Änderung für einen Klassenraum oder alle Klassenräume gilt und wo sie wirksam wird."
 ---
 
 # Lektionen anpassen
@@ -22,11 +22,11 @@ Diese Anleitung führt Sie durch die Anpassung einer Lektion für Ihren Klassenr
 
 ## Die Anpassungsansicht öffnen
 
-1. Melden Sie sich an und navigieren Sie zu Ihrem **Portal**.
+1. Melden Sie sich an und öffnen Sie **Zeitpläne** (die Seite **Klassenraumverwaltung**).
 2. Wählen Sie den **Klassenraum** aus, der die Lektion enthält, die Sie anpassen möchten.
 3. Suchen Sie in der Zeitplanansicht des Klassenraums die Lektion und klicken Sie unter ihrem Namen auf **Anpassen**.
 
-Die Seite **Lektion anpassen** listet die Abschnitte der Lektion auf, darunter jeweils die Rollen des Abschnitts und darunter die Aktionen jeder Rolle. Jede Zeile hat rechts Schaltflächen:
+Die Seite **Lektion anpassen** zeigt die Studie, die Lektion und den Veranstaltungsort, die Sie bearbeiten, und darunter eine Tabelle **Abschnitte** mit den Abschnitten der Lektion, darunter jeweils die Rollen des Abschnitts und darunter die Aktionen jeder Rolle. Jede Zeile hat rechts Schaltflächen:
 
 - **Pfeil nach oben** und **Pfeil nach unten** -- Verschiebt das Element um eine Position nach oben oder unten innerhalb seiner Nachbarn
 - **Löschen** (Papierkorb) -- Entfernt das Element
@@ -73,6 +73,15 @@ Wiederholen Sie dies, bis die Elemente in der gewünschten Reihenfolge stehen. D
 ## Eine Entfernung rückgängig machen
 
 Um ein entferntes Element wiederherzustellen, klicken Sie erneut auf dessen Schaltfläche **Löschen**. Das Menü bietet nun zusätzlich die Option **Keine** an. Wählen Sie **Keine**, um die Entfernung aufzuheben und das Element wieder anzuzeigen, oder wählen Sie die andere Option, um festzulegen, wofür die Entfernung gilt.
+
+## Wo Anpassungen wirksam werden
+
+Anpassungen sind an Ihre Gemeinde und Ihren Klassenraum gebunden und erscheinen daher überall, wo eine Lektion für diesen Klassenraum angezeigt wird:
+
+- Die Ansicht der Lektion im Reiter **Lektionen** der B1-App (siehe [Aus der B1-App unterrichten](../presenting/b1-teacher-view.md)) blendet entfernte Elemente aus und verwendet Ihre Reihenfolge.
+- Lektionen, die über Dienstpläne in B1 Admin geplant wurden, verwenden dieselben Anpassungen.
+
+Die öffentliche Lektionsseite auf lessons.church zeigt immer die ursprünglichen Inhalte des Anbieters, da sie von allen Gemeinden gemeinsam genutzt wird. Öffnen Sie die Lektion über die B1-App oder einen Plan, um die angepasste Version zu sehen.
 
 :::tip
 Beginnen Sie damit, eine einzelne Lektion für einen Klassenraum anzupassen. Sobald Sie mit dem Vorgehen vertraut sind, können Sie Anpassungen auch breiter auf alle Klassenräume anwenden.

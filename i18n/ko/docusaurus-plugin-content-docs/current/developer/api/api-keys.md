@@ -1,13 +1,13 @@
 ---
 title: "API 키"
-description: "서버 스크립트와 Zapier, Make, Google Sheets 커넥터를 위해 B1 Admin에서 B1 API 키를 만들고, 범위를 지정하고, 폐기하세요. 전체 OAuth 흐름은 필요하지 않습니다."
+description: "서버 측 스크립트와 Zapier 같은 커넥터를 위해 B1 Admin에서 B1 API 키를 만들고, 범위를 지정하고, 폐기하세요. 전체 OAuth 흐름을 설정할 필요는 없습니다."
 ---
 
 # API 키
 
 <div class="article-intro">
 
-API 키(개인 액세스 토큰)는 서버 측 스크립트, 타사 커넥터(Zapier, Make, Google Sheets), 또는 전체 OAuth 흐름이 과한 모든 환경에서 B1 API에 인증하는 가장 간단한 방법입니다. 키는 특정 교회의 특정 사람에게 연결되며, 그 사람의 권한을 그대로 물려받되 선택적으로 지정하는 범위(scope)로 권한을 좁힐 수 있습니다.
+API 키(개인 액세스 토큰)는 서버 측 스크립트, Zapier 같은 타사 커넥터, 또는 전체 OAuth 흐름이 과한 모든 환경에서 B1 API에 인증하는 가장 간단한 방법입니다. 키는 특정 교회의 특정 사람에게 연결되며, 그 사람의 권한을 그대로 물려받되 선택적으로 지정하는 범위(scope)로 권한을 좁힐 수 있습니다.
 
 </div>
 
@@ -68,7 +68,7 @@ API 인증 계층은 `cak_`로 시작하는 모든 토큰을 API 키 경로로 �
 `write` 범위에는 대응하는 `read` 권한이 포함됩니다. 서버 및 도메인 관리자 권한은 범위로 노출되지 않습니다. 따라서 범위가 지정된 자격 증명으로는 사이트 관리 권한을 얻을 수 없습니다.
 
 :::tip
-웹훅 등록(예: Zapier나 Make 연동용)에 키를 사용한다면 `settings:write` 범위가 필요합니다. `people:read`만 있는 키는 `POST /membership/webhooks`에서 조용히 403 오류를 반환합니다.
+웹훅 등록(예: Zapier 연동용)에 키를 사용한다면 `settings:write` 범위가 필요합니다. `people:read`만 있는 키는 `POST /membership/webhooks`에서 조용히 403 오류를 반환합니다.
 :::
 
 ## 키 사용하기 {#using-a-key}
@@ -98,7 +98,7 @@ curl https://api.churchapps.org/membership/people \
 ## 권장 사항 {#best-practices}
 
 - **연동 하나당 키 하나.** 문제가 생기면 다른 연동에 영향을 주지 않고 해당 키 하나만 폐기할 수 있습니다.
-- **작동하는 가장 좁은 범위만 부여하세요.** Google Sheets 내보내기에는 `settings:write`가 아니라 `people:read`만 있으면 충분합니다.
+- **작동하는 가장 좁은 범위만 부여하세요.** 사람 정보만 읽는 스크립트에는 `settings:write`가 아니라 `people:read`만 있으면 충분합니다.
 - **실제 직원이 아닌 서비스 계정에 키를 연결하세요.** 직원이 떠나면 그 직원의 B1 접근 권한이 끝나고, 그 직원의 신원으로 만든 키도 함께 사라집니다.
 - **키는 비밀 관리 도구에 보관하세요**(호스팅 제공업체의 환경 변수, AWS Secrets Manager 등). 소스 관리 시스템에 절대 넣지 마세요.
 - 노출이 의심되면 **키를 교체하세요**. 새 키를 만들고, 연동을 업데이트한 다음, 이전 키를 삭제합니다.
@@ -112,4 +112,4 @@ API 키는 **교회 한 곳만 연동을 사용할 때** 적합합니다. B1 커
 | 설치하는 사람 | 교회 관리자 한 명 | 각 교회의 관리자가 앱을 승인 |
 | 인증 헤더 | `Authorization: Bearer cak_…` | `Authorization: Bearer <jwt>` |
 | 토큰 수명 | 폐기 전까지 | 액세스 약 7일, 갱신 약 90일 |
-| 적합한 용도 | 내부 스크립트, Zapier/Make/Sheets 커넥터 | 여러 교회를 대상으로 하는 타사 앱 |
+| 적합한 용도 | 내부 스크립트, Zapier 같은 커넥터 | 여러 교회를 대상으로 하는 타사 앱 |

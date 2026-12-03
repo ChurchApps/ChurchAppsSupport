@@ -1,6 +1,6 @@
 ---
 title: "Estatísticas"
-description: "Veja downloads por estudo, quais igrejas usam seus recursos e a localização delas no mapa, com filtro de datas nas estatísticas do Lessons.church."
+description: "Abra as estatísticas de um programa no admin do Lessons.church para ver downloads únicos por estudo, as igrejas logadas que baixam e um mapa das localizações dos downloads em um intervalo de datas."
 ---
 
 # Estatísticas
@@ -21,44 +21,38 @@ A página de estatísticas dá aos administradores uma visão de como seu conte�
 
 ## Acessando as Estatísticas
 
-1. Navegue até a área de **Administração**.
-2. Selecione a página de **Estatísticas**.
-3. Escolha o **programa** para o qual deseja visualizar as estatísticas.
+1. Abra **Administração** e clique no programa na coluna **Programas**.
+2. No cabeçalho da coluna do meio, ao lado de **Adicionar estudo**, clique no ícone **Ver estatísticas**.
+3. A página **Estatísticas de** seguida do nome do programa abre, mostrando o mês atual por padrão.
 
 ## O Que Você Pode Ver
 
-A página de estatísticas fornece várias visualizações dos seus dados de download:
+### Downloads Únicos por Estudo
 
-### Downloads por Estudo
-
-Uma análise dos downloads únicos para cada estudo dentro do programa selecionado. Isso mostra quais séries estão tendo mais aderência e ajuda a decidir onde investir seus esforços de criação de conteúdo.
-
-### Lista de Igrejas
-
-Uma lista de igrejas que baixaram recursos do seu programa. Isso dá uma noção do seu público e de quão amplamente seu conteúdo está sendo adotado.
+Uma tabela de cada estudo do programa e seus **Downloads únicos**. As contagens são únicas: uma pessoa que baixa vários arquivos de uma mesma lição, baixa a mesma lição várias vezes ou baixa várias lições de uma série conta uma única vez. Isso mostra quais séries estão tendo mais aderência.
 
 ### Distribuição Geográfica
 
-Uma visualização em mapa mostrando onde as igrejas que baixam estão localizadas. Isso ajuda a entender o alcance geográfico do seu currículo e identificar regiões onde seu conteúdo é popular.
+Um **Mapa de downloads** com um ponto para cada localização de onde vieram os downloads. Passe o cursor sobre um ponto para ver a cidade, o estado, o país e o total de downloads de lá. Arraste e use a rolagem para mover e ampliar o mapa.
 
-### Filtro por Período
+### Lista de Igrejas
 
-Você pode filtrar todas as estatísticas por um período para focar em um intervalo de tempo específico. Isso é útil para ver tendências ao longo do tempo ou medir o impacto de um estudo recém-lançado.
+Uma tabela das igrejas que baixaram deste programa, com a cidade e o estado. Não é preciso fazer login para baixar, então muitos downloads são anônimos; esta lista mostra apenas as igrejas cujos usuários estavam logados no momento do download.
 
-1. Defina a **data de início** e a **data de término** usando os seletores de data.
-2. As estatísticas serão atualizadas para refletir apenas a atividade dentro desse período.
+### Filtro de Datas
+
+As três visualizações abrangem o intervalo de datas da caixa **Filtro de datas**, que começa no primeiro e no último dia do mês atual.
+
+1. Altere a **Data de início** e a **Data de término**.
+2. Clique em **Atualizar resultados**. A tabela, o mapa e a lista de igrejas são atualizados para o novo intervalo.
 
 ## Usando as Estatísticas de Forma Eficaz
 
 Aqui estão algumas formas de aproveitar seus dados de download:
 
 - **Identificar conteúdo popular** -- Concentre seus esforços em criar mais material no estilo e temas que têm mais downloads.
-- **Acompanhar novos lançamentos** -- Após publicar um novo estudo, filtre por data para ver quão rapidamente ele está sendo adotado.
+- **Acompanhar novos lançamentos** -- Após publicar um novo estudo, defina o intervalo para a semana do lançamento para ver quão rapidamente ele está sendo adotado.
 - **Entender seu público** -- Use a lista de igrejas e o mapa para ver quem está usando seu conteúdo e considere entrar em contato com essas comunidades.
-
-:::info
-As estatísticas são baseadas em downloads únicos. Se a mesma igreja baixar um recurso várias vezes, é contado apenas uma vez.
-:::
 
 ## Artigos Relacionados
 

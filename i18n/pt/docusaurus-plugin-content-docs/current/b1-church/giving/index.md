@@ -27,7 +27,8 @@ Veja o que está disponível na seção de ofertas:
 - **Pagar com cartão ou conta bancária** -- As doações são processadas com segurança pelo provedor de pagamentos da sua igreja (a maioria das igrejas usa o Stripe). Você pode pagar com cartão de crédito ou débito e, dependendo do provedor, com conta bancária, dinheiro móvel, ou PayPal e Venmo. As instruções de pagamento por ACH também estão disponíveis.
 - **Configurar doações recorrentes** -- Membros conectados podem agendar doações recorrentes automáticas para nunca perder uma contribuição.
 - **Ver o histórico de doações** -- Veja uma lista completa das suas doações anteriores, incluindo data, método, fundo e valor.
-- **Imprimir extratos de ofertas** -- Gere extratos de ofertas para impressão, referentes ao ano atual ou ao anterior, para os seus registros fiscais.
+- **Imprimir extratos de ofertas** -- Gere um extrato de ofertas para impressão de qualquer ano em que você tenha contribuído, para os seus registros fiscais.
+- **Fazer uma promessa para uma campanha** -- Quando a sua igreja realiza uma campanha de ofertas e permite, faça ou atualize uma promessa pelo cartão da campanha na página Ofertas.
 - **Gerenciar formas de pagamento** -- Salve e gerencie suas formas de pagamento para contribuir mais rapidamente no futuro.
 
 Sua igreja pode limitar quais anos do histórico de ofertas os membros veem, ou ocultá-lo, e pode adicionar uma nota sobre ofertas exibida na sua página Ofertas e nos extratos. Veja [Histórico de doações](./donation-history.md#if-your-church-limits-giving-history).

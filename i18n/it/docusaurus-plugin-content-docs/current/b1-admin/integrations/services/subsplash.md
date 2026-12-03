@@ -26,10 +26,10 @@ Tutti i trigger qui sotto sono di Subsplash. Le azioni sono di B1.
 
 | Trigger di Subsplash | Azione in B1 |
 |---|---|
-| Nuova donazione | Trova persona → Aggiungi donazione (Crea persona se manca) |
+| Nuova donazione | Trova o crea persona → Aggiungi donazione |
 | Nuovo impegno di donazione | Aggiungi donazione (con `notes` = "Impegno: …") |
 | Nuova persona creata | Crea persona |
-| Profilo della persona aggiornato | (nessuna azione diretta in B1: registra in un Google Sheet per una revisione manuale) |
+| Profilo della persona aggiornato | Trova persona → Aggiorna persona (nome, email, cellulare) |
 | Nuova risposta a modulo | Crea persona + (facoltativamente) Aggiungi membro al gruppo in base al modulo |
 
 Da Subsplash a B1 è l'unica direzione supportata oggi dall'app di Subsplash.
@@ -52,10 +52,10 @@ Segui la [guida all'integrazione Zapier di Subsplash](https://support.subsplash.
 ### 3. Crea lo Zap "registra una donazione" {#3-build-the-record-a-donation-zap}
 
 1. **Trigger**: Subsplash: Nuova donazione
-2. **Azione**: B1.church: Trova persona (per email)
+2. **Azione**: B1.church: Trova o crea persona (per email; associa nome, cognome ed email per i donatori nuovi)
 3. **Azione**: B1.church: Aggiungi donazione, usando l'ID della persona dal passaggio 2. Collega importo, data, fondo, metodo = "Online" e note = ID della transazione Subsplash.
 
-Il passaggio *Trova persona* di B1 interrompe lo Zap con un errore "Nessuna persona trovata" quando nessuno corrisponde, quindi un passaggio Filtro o Percorso non può ramificarsi su questo. Per gestire i donatori alla prima donazione, attiva la gestione degli errori di Zapier per il passaggio Trova persona e, nel suo percorso di errore, esegui B1.church: Crea persona → B1.church: Aggiungi donazione (usando l'ID della persona appena creata).
+Il passaggio *Trova o crea persona* confronta l'indirizzo email completo del donatore e aggiunge a B1 chi non ne ha uno, quindi i donatori alla prima donazione non richiedono un passaggio separato. L'azione *Trova persona* è la scelta più rigorosa: interrompe lo Zap con un errore "Nessuna persona trovata" quando nessuno corrisponde.
 
 Attiva lo Zap. Le future donazioni Subsplash confluiranno in **B1Admin → Donazioni** in pochi secondi.
 

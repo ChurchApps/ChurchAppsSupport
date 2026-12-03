@@ -55,7 +55,7 @@ Behandeln Sie die Slack-Webhook-URL wie ein Geheimnis. Wer sie besitzt, kann bel
 
 Öffnen Sie den Webhook in der Liste erneut und klicken Sie auf **Testereignis senden**. B1 sendet ein Beispiel für das erste markierte Ereignis. Innerhalb von ein bis zwei Sekunden erscheint eine Nachricht wie
 
-> 💝 New donation: $50.00
+> 💝 New donation: $50.00 from Sample Person
 
 in Ihrem Slack-Kanal, und im Bereich **Letzte Zustellungen** auf derselben Seite erscheint eine neue Zeile mit dem Status `succeeded`. Fertig.
 
@@ -85,15 +85,27 @@ Dieselbe Schaltfläche **Testereignis senden** – Discord zeigt die Nachricht i
 |---|---|
 | `person.created` | 👤 New person added: Jordan Rivera |
 | `person.updated` | 👤 Person updated: Jordan Rivera |
+| `person.destroyed` | 👤 A person was removed |
 | `group.created` | 👥 New group created: Tuesday Bible Study |
-| `group.member.added` | ➕ Someone was added to a group |
-| `donation.created` | 💝 New donation: $50.00 |
-| `donation.updated` | 💝 Donation updated: $75.00 |
-| `attendance.recorded` | ✅ Attendance recorded |
-| `form.submission.created` | 📝 New form submission received |
+| `group.updated` | 👥 Group updated: Tuesday Bible Study |
+| `group.destroyed` | 👥 A group was removed |
+| `group.member.added` | ➕ Jordan Rivera was added to Tuesday Bible Study |
+| `group.member.removed` | ➖ Jordan Rivera was removed from Tuesday Bible Study |
+| `household.created` | 🏠 New household: Rivera |
+| `household.updated` | 🏠 Household updated: Rivera |
+| `household.destroyed` | 🏠 A household was removed |
+| `donation.created` | 💝 New donation: $50.00 from Jordan Rivera |
+| `donation.updated` | 💝 Donation updated: $75.00 from Jordan Rivera |
+| `attendance.recorded` | ✅ Attendance recorded for Jordan Rivera |
+| `session.created` | 📋 New attendance session created for Tuesday Bible Study |
+| `form.submission.created` | 📝 New form submission received: Connect Card |
 | `event.created` | 📅 New event: Easter Service |
+| `event.updated` | 📅 Event updated: Easter Service |
+| `event.destroyed` | 📅 An event was removed |
 
-Die vollständige Liste finden Sie im [Katalog der Webhook-Ereignisse](/docs/developer/api/webhooks#event-catalog) – jedes dort aufgeführte Ereignis kann an Slack/Discord gesendet werden.
+Eine Spende ohne zugeordnete Person lässt den Namen weg, und ein Betrag in einer anderen Währung als US-Dollar sieht etwa so aus: *50.00 EUR*.
+
+Die vollständige Liste finden Sie im [Katalog der Webhook-Ereignisse](/docs/developer/api/webhooks#event-catalog) – jedes dort aufgeführte Ereignis kann an Slack/Discord gesendet werden. Die sechs Ereignisse ohne eigene Nachricht (`group.member.requested`, `attendance.checkout`, `registration.created`, `registration.cancelled`, `list.member.added` und `list.member.removed`) werden als Glocke gefolgt vom Ereignisnamen gesendet, zum Beispiel *🔔 registration.created*.
 
 ## Ein Kanal pro Thema {#one-channel-per-topic}
 
@@ -107,15 +119,15 @@ Die Anzahl der Webhooks pro Gemeinde ist unbegrenzt. Jeder ist unabhängig – d
 
 ## Zustellungen prüfen {#inspecting-deliveries}
 
-Die Tabelle **Letzte Zustellungen** im Webhook-Editor zeigt die letzten 50 Versuche. Klicken Sie auf eine Zeile, um die genau gesendete Nutzlast und die zurückgekommene Antwort zu sehen. Bei einem Slack-Connector lautet die Nutzlast `{"text":"💝 New donation: $50.00"}` – nicht der rohe Umschlag `{event,churchId,...}`, weil B1 sie vor der Zustellung umformt.
+Die Tabelle **Letzte Zustellungen** im Webhook-Editor zeigt die letzten 50 Versuche. Klicken Sie auf eine Zeile, um die genau gesendete Nutzlast und die zurückgekommene Antwort zu sehen. Bei einem Slack-Connector lautet die Nutzlast `{"text":"💝 New donation: $50.00 from Jordan Rivera"}` – nicht der rohe Umschlag `{event,churchId,...}`, weil B1 sie vor der Zustellung umformt.
 
 Ist etwas fehlgeschlagen (ein gelbes Abzeichen `failed`, während B1 noch wiederholt, oder ein rotes Abzeichen `exhausted`, sobald B1 aufgegeben hat), zeigt die Spalte **Antwort** den HTTP-Status, und der Dialog der Zeile zeigt den Antworttext. So sehen Sie genau, was Slack oder Discord nicht akzeptiert hat – meist ein Kopierfehler in der URL. Klicken Sie auf **Erneut zustellen**, um diese Zustellung noch einmal zu senden.
 
 ## Fehlerbehebung {#troubleshooting}
 
 - **Keine Nachricht erscheint, und der Zustellstatus ist `400`** – meist ist der Connector-Typ auf **Standard** gesetzt, die URL ist aber eine Slack- oder Discord-URL. Slack und Discord weisen den rohen Umschlag ab. Stellen Sie das Dropdown auf **Slack** oder **Discord** um und senden Sie den Test erneut.
-- **Webhook automatisch deaktiviert** – B1 wiederholt jede fehlgeschlagene Zustellung etwa fünf Tage lang. Sind drei Zustellungen hintereinander ohne weitere Wiederholungen ausgeschöpft, schaltet B1 den Webhook ab (sein Status lautet dann **Deaktiviert**). Korrigieren Sie die URL (oder rotieren Sie sie in Slack/Discord), aktivieren Sie **Aktiv** wieder und speichern Sie.
-- **Nachricht kam an, enthält aber nicht alle Details** – jede Chat-Plattform begrenzt die Nachrichtengröße. Die Nachrichten von B1 sind absichtlich einzeilig; für reichhaltigere Benachrichtigungen verwenden Sie [Zapier](./zapier.md) oder [Make](./make.md), um über deren Slack-Aktionen eine umfangreichere Slack-Nachricht zu verfassen.
+- **Webhook automatisch deaktiviert** – B1 wiederholt jede fehlgeschlagene Zustellung mit wachsenden Abständen etwa elf Tage lang. Sind drei Zustellungen hintereinander ohne weitere Wiederholungen ausgeschöpft, schaltet B1 den Webhook ab (sein Status lautet dann **Deaktiviert**). Korrigieren Sie die URL (oder rotieren Sie sie in Slack/Discord), aktivieren Sie **Aktiv** wieder und speichern Sie.
+- **Nachricht kam an, enthält aber nicht alle Details** – jede Chat-Plattform begrenzt die Nachrichtengröße. Die Nachrichten von B1 sind absichtlich einzeilig; für reichhaltigere Benachrichtigungen verwenden Sie [Zapier](./zapier.md), um über dessen Slack-Aktionen eine umfangreichere Slack-Nachricht zu verfassen.
 
 ## Connector-Typ später ändern {#switching-connector-types-later}
 
@@ -124,5 +136,5 @@ Sie können den Connector-Typ eines bestehenden Webhooks ändern – die Änderu
 ## Siehe auch {#see-also}
 
 - [Zapier](./zapier.md) – für mehrstufige Abläufe, die von B1-Ereignissen ausgelöst werden
-- [Make](./make.md) – visueller Szenario-Editor
+
 - [Webhooks (Entwickler-Referenz)](/docs/developer/api/webhooks) – das vollständige Format von Nutzlast und Signatur, falls Sie einen Webhook einmal auf Ihren eigenen Server richten

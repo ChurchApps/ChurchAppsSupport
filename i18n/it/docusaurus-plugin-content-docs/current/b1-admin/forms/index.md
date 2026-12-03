@@ -18,7 +18,7 @@ Quando apri **Moduli**, vedi queste schede:
 - **Moduli** -- Mostra tutti i tuoi moduli attivi.
 - **Moduli archiviati** -- Mostra i moduli archiviati. Puoi ripristinare i moduli archiviati in qualsiasi momento. Questa scheda compare solo quando almeno un modulo è stato archiviato.
 
-Sopra l'elenco è mostrato il conteggio dei moduli. Ogni modulo nell'elenco mostra il suo nome e, per i moduli Autonomi, il suo URL pubblico che puoi condividere all'esterno (i moduli Persone mostrano invece **Modulo profilo persona**). Passa con il mouse su una riga (su telefono i link sono sempre visibili) per vedere le sue azioni: **Modifica**, **Stampa**, **Codice QR** (solo moduli Autonomi), **Duplica** e **Archivia**. I moduli archiviati mostrano **Stampa** e **Ripristina**.
+Sopra l'elenco è mostrato il conteggio dei moduli. Ogni modulo nell'elenco mostra il suo nome e, per i moduli Autonomi, il suo URL pubblico che puoi condividere all'esterno (i moduli Persone mostrano invece **Modulo profilo persona**). Passa con il mouse su una riga (su telefono i link sono sempre visibili) per vedere le sue azioni: **Modifica**, **Stampa**, **Codice QR** (solo moduli Autonomi), **Duplica** e **Archivia**. I moduli archiviati mostrano **Stampa** e **Ripristina**. **Modifica**, **Duplica**, **Archivia** e **Ripristina** compaiono solo per i moduli che puoi gestire -- vedi [Accesso e permessi dei moduli](./form-access.md).
 
 ## Cosa puoi fare {#what-you-can-do}
 
@@ -33,21 +33,24 @@ Dalla pagina Moduli puoi:
 
 ## Lavorare con un modulo {#working-with-a-form}
 
-Fai clic su un nome di modulo per aprirlo. Il lato sinistro della pagina mostra il nome del modulo, il tipo e il link pubblico, con un pulsante **Modifica modulo** per le sue [impostazioni](./creating-forms.md#configuring-form-properties) e un link **Moduli** per tornare all'elenco. Il modulo ha fino a tre schede, a seconda dei tuoi permessi:
+Fai clic su un nome di modulo per aprirlo. Il lato sinistro della pagina mostra il nome del modulo, dei tag per il suo tipo (**Persone** o **Autonomo**), il suo accesso (**Pubblico** o **Limitato**, per i moduli Autonomi) e **Archiviato** quando è stato archiviato, il suo link pubblico e la sua descrizione, con un pulsante **Modifica modulo** per le sue [impostazioni](./creating-forms.md#configuring-form-properties) e un link **Moduli** per tornare all'elenco. Il modulo ha fino a tre schede, a seconda dei tuoi permessi (vedi [Accesso e permessi dei moduli](./form-access.md#what-each-person-sees)):
 
 - **Domande** -- Costruisci la struttura del modulo aggiungendo campi di tipi diversi. Vedi [Creare moduli](./creating-forms.md) per i dettagli.
 - **Membri del modulo** -- Controlla chi può accedere e gestire il modulo (solo per i moduli autonomi).
 - **Risposte al modulo** -- Visualizza le risposte inviate. Vedi [Gestire le risposte](./managing-submissions.md) per i dettagli.
+
+Quando per te è disponibile una sola scheda, si apre direttamente senza barra delle schede.
 
 :::tip
 I moduli con un URL pubblico possono essere condivisi tramite link, incorporati nel tuo sito web o inclusi nelle email. Questo facilita la raccolta di informazioni da persone che potrebbero non avere un account nella chiesa.
 :::
 
 :::info
-Puoi controllare chi ha accesso a ciascun modulo usando la scheda **Membri del modulo**. Assegna i ruoli **Amministratore** o **Solo visualizzazione** per dare al tuo team il livello di accesso giusto.
+Aprire la pagina Moduli richiede **Amministratore moduli** o **Modifica moduli**. Puoi anche dare a singole persone l'accesso a un solo modulo Autonomo tramite la scheda **Membri del modulo**, come **Amministratore** o **Solo visualizzazione**. Vedi [Accesso e permessi dei moduli](./form-access.md).
 :::
 
 ## Scopri di più {#learn-more}
 
 - [Creare moduli](./creating-forms.md) -- Guida passo passo per costruire moduli e aggiungere domande.
 - [Gestire le risposte](./managing-submissions.md) -- Come visualizzare e gestire le risposte ai moduli.
+- [Accesso e permessi dei moduli](./form-access.md) -- Chi può gestire, leggere e compilare ogni modulo.

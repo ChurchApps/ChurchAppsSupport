@@ -63,7 +63,7 @@ description: "在 B1 Admin 中为教会网站创建、定时和发布博客文�
 如果你启用了该选项，已发布的文章还可以显示在教会应用主屏幕的 **News**（新闻）版块中 -- 参见[主屏幕版块](../settings/mobile-app.md#home-screen-sections)。
 
 :::info
-博客文章是与普通网站页面不同的内容类型 -- 它们不在[页面编辑器](./page-editor.md)中构建，也不会出现在页面列表中。这样可以让博客撰写过程快速、专注于写作本身。
+博客文章是与普通网站页面不同的内容类型 -- 它们不在[页面编辑器](./page-editor.md)中构建，也不会出现在页面列表中。这样可以让博客撰写过程快速、专注于写作本身。每个教会只有一个博客：如果你经营[多个网站](./managing-pages.md#multiple-websites)，相同的文章会出现在每个网站的 `/blog` 上。
 :::
 
 ## 在文章下方添加评论 {#adding-comments-below-posts}

@@ -7,7 +7,7 @@ description: "Dans B1 Admin, finalisez les enregistrements de dons de l'année, 
 
 <div class="article-intro">
 
-Suivez le processus de fin d'année : finalisez vos enregistrements de dons, vérifiez les paramètres des fonds et générez les relevés de dons déductibles d'impôt pour chaque donateur. Cette opération se fait généralement début janvier pour l'année civile précédente.
+Suivez le processus de fin d'année : finalisez vos enregistrements de dons, vérifiez les paramètres des fonds et générez les relevés de dons déductibles d'impôt pour chaque donateur. Cette opération se fait généralement début janvier pour l'année civile précédente. Si l'année fiscale de votre église commence un autre mois, définissez **L'année du relevé commence en** (étape 4) et exécutez ce processus une fois cette année close.
 
 </div>
 
@@ -64,8 +64,9 @@ Créez les relevés de dons officiels pour vos donateurs.
 Suivez le guide [Relevés de dons](../donations/giving-statements.md) pour :
 
 1. Dans le menu Accès rapide, choisir **Dons > Relevés de dons**
-2. Sélectionner l'**Année** et examiner les statistiques récapitulatives. Les églises du Canada, d'Australie ou de Nouvelle-Zélande peuvent cliquer sur **Format du relevé** pour passer à la mise en page officielle de reçu de leur pays
-3. Choisissez votre méthode de téléchargement :
+2. Cliquez sur **Format du relevé** et vérifiez les [paramètres des relevés](../donations/giving-statements.md#statement-settings) avant d'imprimer : **Numéro d'identification fiscale** et **Adresse de l'organisation** (imprimés sur le relevé standard lorsqu'ils sont remplis), **Mention fiscale** (votre propre formulation à la place de la phrase standard « aucun bien ni service »), et **L'année du relevé commence en** (janvier, sauf si l'année fiscale de votre église commence un autre mois). Les églises du Canada, d'Australie ou de Nouvelle-Zélande peuvent aussi changer le **Format du relevé** pour passer à la mise en page officielle de reçu de leur pays
+3. De retour sur la page Relevés de dons, sélectionnez l'**Année** et examinez les statistiques récapitulatives
+4. Choisissez votre méthode de téléchargement :
    - **Télécharger le ZIP** — fichiers CSV individuels, un par donateur
    - **Tout imprimer** — vue imprimable avec chaque relevé sur une nouvelle page, avec le logo de votre église en haut (si vous en avez téléversé un)
 
@@ -89,7 +90,7 @@ Vos relevés de dons de fin d'année sont prêts. Les donateurs disposent de leu
 - [Importation Stripe](../donations/stripe-import.md) — importer les transactions en ligne
 - [Rapports de dons](../donations/donation-reports.md) — consulter les tendances et les totaux des dons
 - [Fonds](../donations/funds.md) — gérer les fonds et les paramètres de déductibilité fiscale
-- [Relevés de dons](../donations/giving-statements.md) — générer les relevés de fin d'année
+- [Relevés de dons](../donations/giving-statements.md) — générer les relevés de fin d'année, et voir [ce qui figure sur un relevé](../donations/giving-statements.md#whats-on-a-statement)
 - [Enregistrer des dons](../donations/recording-donations.md) — saisir manuellement les dons en espèces ou par chèque
 - [Historique des dons (web)](../../b1-church/giving/donation-history.md) — vue en libre-service pour les membres
 - [Guide de configuration des dons en ligne](./online-giving.md) — configuration initiale de Stripe et des dons

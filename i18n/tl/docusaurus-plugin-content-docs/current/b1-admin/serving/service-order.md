@@ -30,6 +30,8 @@ Tinutukoy ng service order ang pagkakasunod-sunod ng mga elemento sa iyong worsh
 2. I-click ang isang **plan type**, pagkatapos buksan ang partikular na **plan**.
 3. Ipinapakita ng plan page ang preview ng **Order of Service**. I-click ang **Edit order of service** (o **View order of service** kung hindi mo mae-edit ang plan) para buksan ang buong order of service sa sarili nitong pahina. I-click ang **Back to plan** para bumalik.
 
+Para sa sunod-sunod na linggo, gamitin ang mga arrow sa tabi ng petsa ng serbisyo sa itaas ng pahina. Binubuksan nila ang order of service ng nakaraan o susunod na plan ng parehong plan type.
+
 ## Pagbuo ng Iyong Service Order {#building-your-service-order}
 
 Ang service order ay listahan ng mga item na nakaayos ayon sa pagkakasunod-sunod ng mga ito sa serbisyo. Kabilang sa mga karaniwang elemento ang:
@@ -53,6 +55,10 @@ Ang service order ay listahan ng mga item na nakaayos ayon sa pagkakasunod-sunod
 Maaari kang magdagdag ng mga kanta nang direkta mula sa iyong [Songs](./songs.md) library. Iniuugnay nito ang mga detalye ng kanta, kabilang ang lyrics at arrangement, sa iyong service plan para may lahat ng kailangan ang iyong worship team. Kapag pumili ka ng kanta, ipinapakita ng bawat susing pagpipilian ang pangalan ng arrangement sa tabi ng susi, kaya madaling makilala ang mga arrangement na magkapareho ng susi.
 :::
 
+### Pagkopya mula sa Nakaraang Plan
+
+Para gamitin muli ang order of service na nagawa mo na, i-click ang **Copy from Previous Plan** sa pahinang **Order of Service**, pumili ng isa sa mga naunang plan sa parehong ministry, at i-click ang **Copy**. Ang mga seksyon at item nito ay idinadagdag pagkatapos ng anumang mayroon na ang plan na ito; hindi nagbabago ang naunang plan.
+
 ### Pag-import ng Maraming Item mula sa External Provider {#importing-multiple-items-from-an-external-provider}
 
 Ang pagpili sa **External Item** (o **Add From Lesson**) ay nagbubukas ng browser para sa mga naka-link mong lesson provider sa halip na iisang form ng item. Mag-browse (o maghanap) sa content ng provider, at lagyan ng check ang kahon sa tabi ng bawat seksyon o aksyong gusto mo. Binibilang ng dialog kung ilan ang napili mo (halimbawa, "3 selected") -- i-click ang **Import (3)** para idagdag silang lahat sa service order nang sabay-sabay, sa halip na ulitin ang add-item flow para sa bawat isa.
@@ -68,6 +74,39 @@ Ito ang pinakamabilis na paraan para mailipat ang buong seksyon at cue ng isang 
 Para i-link ang buong aralin sa plan, i-click ang **Associate Lesson** sa itaas ng order of service at piliin ang aralin. Lilitaw ang pangalan ng aralin sa itaas ng order of service na may link na **Unlink** para alisin ito. (Ang mga planong ginawa gamit ang [Schedule Lesson](./scheduling-lessons.md) ay naka-link na.)
 
 Kapag may naka-link na aralin ang isang plan, ipinapakita muna ng order of service ang **Lesson Preview** ng aralin. I-click ang **Customize** (o magdagdag ng seksyon, item, o kanta) para kopyahin ang mga seksyon ng aralin sa plan para maaari mong i-edit ang mga ito. Para sa mga araling listahan lamang ng mga file, gaya ng mga aralin ng GO! Curriculum, ang mga file ay pinagpapangkat sa ilalim ng seksyong ipinapangalan sa aralin, kaya mayroon ka pa ring section bar na pagdadagdagan ng sarili mong mga item.
+
+### Pag-edit ng Detalye ng Item {#editing-an-items-details}
+
+Mag-click sa pencil icon ng isang item para buksan ang edit dialog nito (**Edit Item**, **Edit Song**, **Edit Header** para sa seksyon, o **Edit Add-On** para sa file mula sa provider). Depende sa uri ng item, maaari mong itakda ang:
+
+- **Name** at **Description** -- ang sinasabi ng row. Para sa kanta, nagsisimula ang description sa artist at sa key na pinili mo.
+- **Minutes** at **Seconds** -- gaano katagal tumatakbo ang item. Tingnan ang [Oras at Media](#timing-and-media).
+- **Position** -- ang serving position na responsable sa item na ito, para maipakita sa tabi nito ang volunteer na sumasaklaw dito (tingnan ang [Pag-link ng Item sa Posisyon](#linking-an-item-to-a-position)). Lumilitaw lamang ang dropdown na ito kapag may mga posisyon na ang plan.
+- **Include in services** -- aling mga service time lalabas ang item, kapag higit sa isa ang service time ng plan (tingnan ang [Pagsasama ng mga Item sa Partikular na Service Time](#including-items-in-specific-service-times)).
+
+I-click ang **Save**. May **Delete** din ang dialog at, para sa alinmang bukod sa header ng seksyon, **Duplicate**, na nagdaragdag ng kopya kaagad pagkatapos ng orihinal.
+
+### Pag-link ng Item sa Posisyon {#linking-an-item-to-a-position}
+
+Ang pagtatakda ng **Position** sa isang item o header ng seksyon ay nagkokonekta ng service order sa serving team: ipinapakita ng service order ang pangalan ng naitalagang volunteer sa tabi ng row (o ang pangalan ng posisyon kung wala pang naitalaga), at ganoon din ang ginagawa ng naka-print na plan kapag naka-on ang **Show volunteer names on signup page**.
+
+1. Idagdag muna ang mga posisyon sa serving team page ng plan (tingnan ang [Pag-assign ng Team Member](./plans.md#assigning-team-members)).
+2. Bumalik sa order of service, i-click ang pencil icon sa item o header ng seksyon.
+3. Piliin ang posisyon mula sa **Position** (nakalista bilang kategorya at pangalan, halimbawa "Worship - Worship Leader"), o **None** para alisin ito.
+4. I-click ang **Save**.
+
+Itakda ito sa header ng seksyon (halimbawa "Worship" na pinangungunahan ng worship leader, "Message" ng speaker) kapag iisang tao ang may-ari ng buong bahagi ng serbisyo, at sa indibidwal na item kapag magkakaibang tao ang humahawak nito.
+
+### Pagtingin sa Chart ng Kanta mula sa Service Order
+
+I-click ang pamagat ng kanta sa service order para buksan ang dialog ng kanta nang hindi umaalis sa plan. Ipinapakita ng dialog ang mga detalye ng kanta sa kanan at, sa kaliwa:
+
+- **Files** -- anumang nakakabit sa key na pinili para sa plan na ito: mga PraiseCharts download para sa key na iyon (tingnan ang [Pag-import mula sa PraiseCharts](./songs.md#importing-from-praisecharts)), mga external link, at mga audio track na mapapakinggan mo mismo roon.
+- **Lyrics** -- ang chord chart ng arrangement, sa key na pinili para sa planong ito. Gamitin ang dropdown na **Key** sa itaas nito para mag-transpose habang nagbabasa.
+
+Ang mga detalye sa kanan ay gumagamit ng arrangement at key ng plano: ang **Key Signature** ay nagpapakita ng key na pinili para sa plano (o ang key na na-transpose mo), at ang **BPM**, **Meter**, at **Length** ay galing sa arrangement kapag mayroon ang mga ito, at kung wala, sa mga detalye ng awit sa library. Kapag nagdagdag ka ng awit sa plano, kinukuha rin mula sa arrangement na pinili mo ang haba ng item.
+
+I-click ang **Close** para bumalik sa order of service. Ito rin ang view na makukuha ng iyong team kapag binuksan nila ang kanta mula sa plan sa member app.
 
 ## Pag-aayos ng Mga Item {#reordering-items}
 
@@ -98,8 +137,9 @@ Ipinapakita ng bawat item at seksyon kung gaano katagal ito at kung kailan ito m
 
 ## Pag-edit at Pag-alis ng Mga Item {#editing-and-removing-items}
 
-- I-click ang pencil icon sa alinmang item (o sa header ng seksyon) para **i-edit** ang mga detalye nito.
-- Sa edit dialog, i-click ang **Delete** para alisin ang item sa order, o ang **Duplicate** para magdagdag ng kopya nito.
+- I-click ang pencil icon sa alinmang item (o sa header ng seksyon) para **i-edit** ang mga detalye nito (tingnan ang [Pag-edit ng Detalye ng Item](#editing-an-items-details)).
+- I-click ang trash icon sa isang item, o sa header ng seksyon, para **burahin** ito pagkatapos kumpirmahin. Kapag binura ang seksyon, nabubura rin ang mga item sa loob nito. Maaari ka pa ring magbura mula sa edit dialog.
+- I-click ang copy icon sa isang item para **i-duplicate** ito.
 
 :::info
 Partikular sa bawat plan ang service order. Ang mga pagbabagong gagawin mo rito ay nakakaapekto lamang sa napiling plan at hindi nito babaguhin ang ibang plan o ang iyong song library.

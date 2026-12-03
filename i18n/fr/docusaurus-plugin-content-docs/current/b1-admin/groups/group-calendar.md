@@ -15,13 +15,15 @@ Chaque groupe de B1 peut avoir son propre calendrier d'événements. Les respons
 <h4>Avant de commencer</h4>
 
 - Vous devez avoir un groupe créé dans B1 Admin avec au moins un membre. Voir [Créer des groupes](creating-groups.md) et [Membres du groupe](group-members.md).
-- Pour ajouter ou modifier des événements du calendrier, vous devez être désigné comme responsable du groupe. Voir [Désigner les responsables de groupe](group-members.md#designating-group-leaders) pour les instructions.
+- Pour ajouter ou modifier des événements du calendrier dans B1.church, vous devez être désigné comme responsable du groupe. Voir [Désigner les responsables de groupe](group-members.md#designating-group-leaders) pour les instructions.
 
 </div>
 
 ## Accéder au calendrier du groupe {#accessing-the-group-calendar}
 
-Le calendrier du groupe est accessible depuis l'application destinée aux membres de B1.church :
+Les membres et les responsables de groupe consultent le calendrier du groupe dans l'application destinée aux membres de B1.church. Le personnel peut aussi planifier et gérer les événements depuis la page du groupe dans B1 Admin (voir [Créer des événements en lot dans B1 Admin](#bulk-creating-events-in-b1-admin)).
+
+Pour ouvrir le calendrier dans B1.church :
 
 1. Depuis B1 Admin, cliquez sur le **menu déroulant** dans le coin supérieur droit de votre écran.
 2. Sélectionnez **Changer d'application**.
@@ -31,7 +33,7 @@ Le calendrier du groupe est accessible depuis l'application destinée aux membre
 6. Sous **Prochain événement**, cliquez sur **Tous les événements** pour ouvrir la vue **Événements** du groupe. Utilisez l'interrupteur **Calendrier** pour obtenir une vue mensuelle.
 
 :::info
-Le calendrier du groupe est géré depuis B1.church (l'application des membres) plutôt que depuis B1 Admin. Les responsables de groupe y accèdent en changeant d'application depuis le tableau de bord d'administration.
+Les responsables de groupe ajoutent et modifient les événements individuels dans B1.church. Les événements du même groupe peuvent aussi être créés et gérés dans B1 Admin.
 :::
 
 ## Ajouter un événement {#adding-an-event}
@@ -39,8 +41,9 @@ Le calendrier du groupe est géré depuis B1.church (l'application des membres) 
 1. Depuis le calendrier du groupe, cliquez sur **Ajouter un événement**.
 2. Saisissez un **titre** pour l'événement.
 3. Rédigez une brève **description** de l'événement.
-4. Définissez l'**heure de début** et l'**heure de fin**.
-5. Cliquez sur **Enregistrer** pour ajouter l'événement au calendrier.
+4. Indiquez éventuellement un **Lieu** pour les événements tenus hors de l'église (par exemple *Parc municipal, abri 3*). Il apparaît sur la page de l'événement dans l'application.
+5. Définissez l'**heure de début** et l'**heure de fin**.
+6. Cliquez sur **Enregistrer** pour ajouter l'événement au calendrier.
 
 ## Configurer des événements récurrents {#setting-up-recurring-events}
 
@@ -58,7 +61,7 @@ Pour un groupe qui se réunit tous les samedis, réglez la fréquence sur « sem
 
 ## Créer des événements en lot dans B1 Admin {#bulk-creating-events-in-b1-admin}
 
-La page du groupe dans B1 Admin comporte aussi une section **Calendrier** où le personnel peut planifier toute une saison de réunions d'un coup :
+La page du groupe dans B1 Admin comporte aussi une section **Calendrier** où le personnel peut planifier toute une saison de réunions d'un coup. Pour enregistrer des événements ici, il faut l'autorisation **Modifier le contenu**, ou être responsable du groupe :
 
 1. Ouvrez le groupe dans B1 Admin et, dans la section **Calendrier**, cliquez sur **Tous les événements**.
 2. Cliquez sur **+ Ajouter des événements** pour ouvrir la boîte de dialogue **Ajouter des événements récurrents**.
@@ -69,7 +72,7 @@ La page du groupe dans B1 Admin comporte aussi une section **Calendrier** où le
 7. Vérifiez la liste des dates de réunion et décochez celles que vous voulez ignorer.
 8. Laissez **Autoriser les RSVP** coché si vous voulez que les membres puissent répondre à ces événements (voir ci-dessous), puis cliquez sur **Enregistrer**.
 
-La liste des événements dans B1 Admin comporte les boutons **À venir** et **Passés** au-dessus. **À venir** affiche les événements qui ne sont pas encore terminés, ainsi que les séries récurrentes encore en cours, les plus proches en premier. **Passés** conserve tous les événements antérieurs du groupe, les plus récents en premier. Chaque ligne affiche le titre de l'événement, son début, sa répétition, le nombre de dates ignorées, sa visibilité et ses RSVP. Cliquez sur **Supprimer** sur une ligne et confirmez pour retirer l'événement et toutes ses occurrences.
+La liste des événements dans B1 Admin comporte les boutons **À venir** et **Passés** au-dessus. **À venir** affiche les événements qui ne sont pas encore terminés, ainsi que les séries récurrentes encore en cours, les plus proches en premier. **Passés** conserve tous les événements antérieurs du groupe, les plus récents en premier. Chaque ligne affiche le **Titre**, le **Début**, la **Répétition** (**Une fois**, **Chaque semaine** ou **Toutes les 2 semaines**, avec la date **jusqu'au** de la série), le nombre de **Dates ignorées**, la **Visibilité** et les **RSVP**. Les personnes disposant de l'autorisation **Modifier le contenu** voient un lien **Supprimer** sur chaque ligne ; cliquez dessus et confirmez pour retirer l'événement et toutes ses occurrences. (Les responsables sans cette autorisation modifient et suppriment les événements du groupe dans B1.church, comme décrit ci-dessous.)
 
 ## RSVP aux événements {#event-rsvps}
 

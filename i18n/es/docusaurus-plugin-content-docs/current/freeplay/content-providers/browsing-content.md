@@ -26,7 +26,9 @@ El explorador de contenido muestra los elementos en una cuadrícula de 3 columna
 - **Carpetas**: Se representan con una miniatura o un ícono de carpeta. Selecciona una carpeta para ver su contenido.
 - **Archivos**: Elementos multimedia individuales (videos o imágenes). Los archivos de video muestran un ícono de reproducción superpuesto en su miniatura.
 
-El encabezado en la parte superior de la pantalla muestra el nombre de la carpeta actual o el nombre del proveedor si estás en el nivel raíz.
+El encabezado en la parte superior de la pantalla muestra el nombre de la carpeta actual o el nombre del proveedor si estás en el nivel raíz. Dentro de una carpeta, una ruta de navegación debajo del encabezado muestra el camino que seguiste, por ejemplo **Lessons.church › Lessons › Preschool**. Cada tarjeta muestra su título debajo, y las tarjetas de archivo también dicen **Image** o **Video**.
+
+Mientras FreePlay carga una carpeta muestra tarjetas de marcador de posición, y mientras abre la que seleccionaste oscurece la pantalla con **Cargando contenido...**.
 
 ## Navegar por las carpetas
 
@@ -35,7 +37,9 @@ El encabezado en la parte superior de la pantalla muestra el nombre de la carpet
 3. El explorador carga el contenido de la carpeta, que puede incluir más carpetas o archivos reproducibles
 4. Presiona **Atrás** en el control remoto para subir un nivel
 
-Puedes avanzar hasta el nivel más profundo que permita la estructura de contenido del proveedor. El explorador lleva un registro de la ruta de carpetas para que puedas volver atrás por cada nivel.
+Puedes avanzar hasta el nivel más profundo que permita la estructura de contenido del proveedor. El explorador lleva un registro de la ruta de carpetas para que puedas volver atrás por cada nivel, y recuerda qué tarjeta tenías resaltada cuando vuelves hacia arriba.
+
+Presionar **Atrás** en el nivel superior de un proveedor abre la barra lateral en su lugar.
 
 ## Explorar Lessons.church
 
@@ -48,7 +52,7 @@ Presiona **Atrás** en cualquier nivel para subir un paso.
 
 ## Explorar GO! Curriculum
 
-Después de [iniciar sesión con tu cuenta de gocurriculum.com](./connecting-providers.md#phone-sign-in-qr-code-only), GO! Curriculum abre sus grupos de edad, **Elementary** y **Preschool**. Avanza por grupo de edad, luego por colección y después por lección, y selecciona una lección para abrir su pantalla de descarga.
+Después de [iniciar sesión con tu cuenta de gocurriculum.com](./connecting-providers.md#phone-sign-in-qr-code-only), GO! Curriculum abre sus grupos de edad, **Elementary** y **Preschool**. Avanza por grupo de edad, luego por colección y después por lección, y selecciona una lección para abrir su pantalla de descarga. Las guías de Small Group son solo texto, así que FreePlay no las incluye.
 
 Lo que ves depende de tu membresía de Go:
 
@@ -57,23 +61,26 @@ Lo que ves depende de tu membresía de Go:
 
 ## Descargar y reproducir contenido
 
-Cuando seleccionas una carpeta que contiene archivos reproducibles (o seleccionas un archivo individual), FreePlay muestra el título del contenido con una imagen de portada y dos opciones:
+Cuando seleccionas una carpeta que contiene archivos reproducibles (o seleccionas un archivo individual), FreePlay muestra el título del contenido sobre una imagen de portada y dos opciones:
 
-- **Descargar**: Guarda todos los archivos en el TV primero, para que la reproducción no dependa del Wi-Fi. Una barra de progreso se llena a medida que se guarda cada archivo. Cuando termina, aparece el botón **Iniciar** con un ícono de reproducción. Presiona **Seleccionar** para comenzar la reproducción
+- **Descargar**: Guarda todos los archivos en el TV primero, para que la reproducción no dependa del Wi-Fi. Una barra de progreso se llena a medida que se guarda cada archivo y dice **Descargando elemento X de Y**. Cuando termina, aparece el botón **Iniciar** con un ícono de reproducción. Presiona **Seleccionar** para comenzar la reproducción
 - **Transmitir**: Comienza a reproducir de inmediato por internet sin guardar los archivos
+
+Al seleccionar un archivo individual se reproduce toda su carpeta, empezando por ese archivo. Presiona **Atrás** en esta pantalla para volver a la carpeta de donde venías.
+
+Si todos los archivos de la carpeta ya están en el TV, FreePlay omite la opción y muestra **Iniciar** de inmediato.
 
 :::tip
 Descarga las lecciones antes del domingo por la mañana, mientras tu edificio tenga una buena conexión a internet. Una vez descargado, el contenido se reproduce sin conexión, y si lo reproduces más tarde, se carga al instante sin volver a descargarlo.
 :::
 
+:::info
+Antes de que empiece una descarga, FreePlay revisa el espacio libre del TV y elimina descargas antiguas si queda poco. Consulta [Descargas y almacenamiento](../getting-started/downloads-and-storage.md).
+:::
+
 ## Administrar descargas
 
-Abre **Configuración** en la parte inferior de la barra lateral y luego selecciona **Descargas** para ver todo lo que se guardó en este TV:
-
-- Selecciona una descarga para reproducirla
-- Resalta una descarga y selecciona el ícono de eliminar en su esquina para quitarla y liberar espacio de almacenamiento
-
-Si la pantalla dice **Aún no hay descargas**, significa que no se ha guardado nada en este TV.
+Abre **Configuración** en la parte inferior de la barra lateral y luego selecciona **Descargas** para ver todo lo que se guardó en este TV. Selecciona una descarga para reproducirla, o resáltala y selecciona el ícono de papelera en su esquina para eliminarla. Consulta [Descargas y almacenamiento](../getting-started/downloads-and-storage.md) para los detalles.
 
 ## Reproducir contenido del proveedor
 
@@ -85,7 +92,7 @@ Usa estos controles durante la reproducción:
 - **Flecha arriba**: Abre el selector de mensajes para saltar a un elemento específico
 - **Atrás**: Sale al explorador de contenido
 
-Cuando sales del reproductor, vuelves al explorador de contenido en el nivel raíz del proveedor actual.
+Cuando sales del reproductor, vuelves al explorador de contenido en la carpeta que contiene el contenido que estabas reproduciendo.
 
 :::info
 Para ver una referencia completa de todos los controles del reproductor, consulta [Reproducir contenido](./playing-content.md).
@@ -100,5 +107,11 @@ Los proveedores conectados aparecen como elementos bajo el encabezado **Explorar
 3. El explorador de contenido se actualiza con la biblioteca de ese proveedor
 
 :::warning
-Si una carpeta muestra "No hay contenido disponible", el proveedor no tiene elementos en ese nivel. Intenta navegar a otra carpeta o vuelve a revisar más tarde.
+Si una carpeta muestra **No hay contenido disponible** con **Probar otra carpeta**, el proveedor no tiene elementos en ese nivel. Presiona **Atrás** y elige otra carpeta, o vuelve a revisar más tarde.
 :::
+
+## Artículos relacionados
+
+- **[Conectarse a proveedores](./connecting-providers.md)** - Agrega un proveedor antes de explorarlo
+- **[Descargas y almacenamiento](../getting-started/downloads-and-storage.md)** - Reproduce o elimina lo que guardaste, y cómo FreePlay libera espacio
+- **[Reproducir contenido](./playing-content.md)** - Cada control remoto del reproductor

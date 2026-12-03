@@ -38,7 +38,7 @@ Når lysbildene er lastet ned, vises et **Kunngjøringer**-element nær toppen a
 - Etter det siste lysbildet starter loopen på nytt fra det første
 - Hvis mappen har én enkelt video, gjentas den på stedet
 
-Loopen spilles fra filene som er lagret på enheten, så den fortsetter å kjøre uten internettforbindelse. Du kan bruke de samme fjernkontrollene som for alt annet innhold — se [Spille av innhold](./playing-content.md).
+Loopen spilles fra filene som er lagret på enheten, så den fortsetter å kjøre uten internettforbindelse. Du kan bruke de samme fjernkontrollene som for alt annet innhold — se [Spille av innhold](./playing-content.md). Trykk på **Back** for å stoppe loopen; FreePlay åpner skjermbildet **Downloads**, og sidefeltet er ett **Back**-trykk til.
 
 ## Oppdatere lysbildene
 

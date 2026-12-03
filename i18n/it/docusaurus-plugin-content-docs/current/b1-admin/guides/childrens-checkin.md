@@ -76,6 +76,10 @@ Ora collega tutto installando l'app di check-in su un tablet.
 
 Vedi l'articolo completo [Check-In](../attendance/check-in.md) per i passaggi dettagliati di configurazione.
 
+:::tip
+Due ritocchi facoltativi per la domenica mattina: crea i cartellini personalizzati nell'[editor delle etichette](../attendance/labels.md) (può stampare l'età o la classe del bambino, un badge del volontario e il nome e il telefono dell'adulto che lo ha registrato), e imposta un [annuncio di check-in](../attendance/check-in.md#check-in-announcement) che le famiglie vedono sul kiosk prima di scegliere chi registrare.
+:::
+
 ## Passo 5: procurati l'hardware {#step-5-get-your-hardware}
 
 Ti serve un tablet per il kiosk e, facoltativamente, una stampante per etichette Brother per i cartellini con il nome.
@@ -99,6 +103,8 @@ Prima della domenica mattina, fai una prova:
 4. Registra un bambino e verifica che:
    - La presenza compaia in B1 Admin, in **Persone > Presenze**
    - Se usi una stampante, un cartellino venga stampato correttamente
+   - La registrazione del bambino in B1 Admin mostri l'orario **Registrato** e **Registrato da** (vedi [Dettagli del check-in](../attendance/recording-attendance.md#check-in-details))
+5. Su una postazione presidiata, registra l'uscita del bambino e verifica che la registrazione mostri ora **Check-out** e **Ritirato da**. Vedi [Check-out](../../b1-checkin/check-in/checking-out.md).
 
 :::tip
 Prima del lancio, forma i volontari dell'accoglienza sulla procedura di check-in. Di solito basta una breve dimostrazione di 5 minuti.

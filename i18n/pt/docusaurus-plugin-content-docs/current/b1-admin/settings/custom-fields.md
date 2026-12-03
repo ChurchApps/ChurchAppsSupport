@@ -1,13 +1,13 @@
 ---
 title: "Campos personalizados"
-description: "Defina campos personalizados no B1 Admin para registrar detalhes extras das pessoas, como datas de validade de verificação de antecedentes ou tamanhos de camiseta, e depois pesquise e filtre por eles."
+description: "Registre detalhes extras das pessoas no B1 Admin, como datas de validade de verificação de antecedentes ou tamanhos de camiseta, com campos personalizados definidos em um pacote de personalização, e depois pesquise e filtre por eles."
 ---
 
 # Campos personalizados
 
 <div class="article-intro">
 
-Os **Campos personalizados** permitem registrar suas próprias informações em todo cadastro de pessoa — coisas para as quais o B1 não tem um campo integrado, como a data de validade de uma verificação de antecedentes, o tamanho da camiseta ou a situação em uma turma de batismo. Você define um campo uma vez nas Configurações, preenche um valor no perfil de cada pessoa e pesquisa ou monta listas com base nele. Isso substitui o antigo recurso alternativo de criar um formulário de Pessoas apenas para guardar um dado personalizado.
+Os **Campos personalizados** permitem registrar suas próprias informações em todo cadastro de pessoa — coisas para as quais o B1 não tem um campo integrado, como a data de validade de uma verificação de antecedentes, o tamanho da camiseta ou a situação em uma turma de batismo. Você define os campos de pessoas em um [pacote de personalização](./customizations.md), preenche um valor no perfil de cada pessoa e pesquisa ou monta listas com base neles. Isso substitui o antigo recurso alternativo de criar um formulário de Pessoas apenas para guardar um dado personalizado.
 
 </div>
 
@@ -15,21 +15,25 @@ Os **Campos personalizados** permitem registrar suas próprias informações em 
 
 <YouTube id="yUfDEbp2HQ4" title="Campos personalizados, edição em massa e exportação no B1" next="Criando grupos e adicionando membros no B1" nextUrl="/docs/b1-admin/groups/creating-groups" />
 
+:::info Campos personalizados passaram para Personalizações
+O B1 Admin não tem mais uma seção separada de **Campos personalizados** nas Configurações, por isso o vídeo mostra uma tela antiga. Os campos de pessoas agora são definidos na seção **Personalizações**, da mesma forma que os campos de grupos, fundos, doações e outros registros. Os campos que a sua igreja criou na tela antiga foram transferidos para você, com os valores, para um pacote chamado **Campos personalizados de pessoa**. Links antigos para **/settings/custom-fields** abrem a seção Personalizações.
+:::
+
 <div class="prereqs">
 <h4>Antes de começar</h4>
 
-- Você precisa da permissão **Editar configurações da igreja** para abrir a página de Configurações (e para salvar a lista de Títulos), além da permissão de edição de **Pessoas** para definir campos e preencher valores. Quem tem permissão de visualização de Pessoas pode ver os valores. Veja [Funções e permissões](./roles-permissions.md).
+- Você precisa da permissão **Editar configurações da igreja** para abrir a página de Configurações, publicar pacotes de personalização e salvar a lista de Títulos. Preencher valores em uma pessoa exige a permissão de edição de **Pessoas**, e quem tem permissão de visualização de Pessoas pode ver os valores. Veja [Funções e permissões](./roles-permissions.md).
 - Decida o que você quer registrar e qual tipo se encaixa melhor (texto, número, data, sim/não ou lista de opções) antes de começar.
 
 </div>
 
-## Abrindo os campos personalizados {#opening-custom-fields}
+## Abrindo as Personalizações {#opening-customizations}
 
-No B1 Admin, abra o [Menu de atalhos](../introduction.md#getting-around-with-the-jump-menu) (a barra de busca no canto superior esquerdo), escolha **Configurações > Configurações** e clique em **Campos personalizados** na lista à esquerda para rolar até a seção **Campos personalizados**. Você também pode ir diretamente para **/settings/custom-fields**. Você verá uma lista de todos os campos definidos, com o **Nome** e o **Tipo de campo** de cada um. Se ainda não tiver criado nenhum, o painel exibe *"Nenhum campo personalizado foi adicionado ainda."*
+No B1 Admin, abra o [Menu de atalhos](../introduction.md#getting-around-with-the-jump-menu) (a barra de busca no canto superior esquerdo), escolha **Configurações > Configurações** e clique em **Personalizações** na lista à esquerda para rolar até essa seção. Ela lista os pacotes de personalização da sua igreja, com a versão de cada pacote, uma chave **Ativado** e botões para editar, ver o histórico, baixar ou excluir. Abaixo da lista ficam o cartão **Títulos** e a chave **Modo seguro**.
 
 ## Títulos {#titles}
 
-O cartão **Títulos** no topo da seção Campos personalizados lista os títulos oferecidos na caixa **Título** quando alguém adiciona ou edita uma pessoa, no B1 Admin e no aplicativo B1 (o editor de perfil e o formulário de cadastro de visitantes). A lista começa com Mr, Mrs, Miss, Ms, Dr, Prof, Rev e Pastor.
+O cartão **Títulos** na seção Personalizações lista os títulos oferecidos na caixa **Título** quando alguém adiciona ou edita uma pessoa, no B1 Admin e no aplicativo B1 (o editor de perfil e o formulário de cadastro de visitantes). A lista começa com Mr, Mrs, Miss, Ms, Dr, Prof, Rev e Pastor.
 
 1. Digite um título em **Novo título** (até 10 caracteres), como *Diácono* ou *Presbítero*, e clique em **Adicionar título**.
 2. Para retirar um título da lista, clique no **×** no seu selo.
@@ -39,50 +43,50 @@ O cartão **Títulos** no topo da seção Campos personalizados lista os título
 A caixa Título ainda aceita digitação livre, então a equipe e os membros podem informar um título que não esteja na lista. Remover um título da lista não altera as pessoas que já o possuem.
 :::
 
-## Adicionando um campo {#adding-a-field}
+## Adicionando ou alterando um campo {#adding-or-changing-a-field}
 
-1. Clique em **Adicionar campo**.
-2. No editor que se abre à direita, digite um **Nome** — este é o rótulo que a equipe verá nos perfis de pessoas e na busca (por exemplo, *Verificação de antecedentes vence em*).
-3. Escolha um **Tipo de campo**:
-   - **Caixa de texto** — texto curto de formato livre.
-   - **Número inteiro** — números sem casas decimais (por exemplo, uma contagem).
-   - **Decimal** — números que podem ter casas decimais.
-   - **Data** — uma data do calendário.
-   - **Sim/Não** — uma resposta simples de sim ou não.
-   - **Múltipla escolha** — uma lista de opções. Ao escolher este tipo, aparece um **editor de opções** para que você adicione cada alternativa que as pessoas podem selecionar.
-4. Clique em **Salvar**.
+Os campos de pessoas ficam no JSON de um pacote, em `objects.person.fields`. Cada campo tem uma `key` permanente, um `label` (o nome que a equipe vê) e um `type`:
 
-O campo passa a estar disponível no perfil de todas as pessoas.
+| Tipo | O que armazena | Tipo antigo de Campos personalizados |
+|---|---|---|
+| `text` | Texto curto de formato livre | Caixa de texto |
+| `number` | Um número inteiro | Número inteiro |
+| `decimal` | Um número que pode ter casas decimais | Decimal |
+| `date` | Uma data do calendário | Data |
+| `boolean` | Uma resposta de sim ou não | Sim/Não |
+| `select` | Uma lista de opções (informe as opções em `choices`) | Múltipla escolha |
 
-:::info
-Os tipos de campo são o mesmo conjunto usado nas [perguntas de formulários](../forms/creating-forms.md), então os valores se comportam de forma consistente no B1.
+Declarar um campo apenas o cria. O pacote também precisa indicar onde o campo é mostrado (por exemplo, nos detalhes ao lado das informações de contato da pessoa) e onde ele é editado (o formulário **Editar** da pessoa). [Personalizações](./customizations.md) explica como fazer isso, com exemplos completos que você pode copiar.
+
+Para adicionar um campo aos que foram transferidos da tela antiga:
+
+1. Na seção Personalizações, clique no botão **Editar JSON** (ícone de lápis) do pacote **Campos personalizados de pessoa**. Se a sua igreja nunca teve campos personalizados, clique em **Adicionar pacote** e comece por um pacote inicial ou por um dos exemplos.
+2. Adicione o campo em `objects.person.fields` e, depois, inclua-o no slot `identity.details` de `person.overview` e no slot `custom.sections` de `person.edit`, da mesma forma como os campos existentes estão listados ali.
+3. Corrija os erros que o editor mostrar (cada um indica o ponto exato do JSON) e clique em **Publicar**. Uma mensagem confirma a nova versão.
+
+Para renomear um campo, altere o `label`, não a `key`: os valores são armazenados pela chave, e uma nova chave começa vazia.
+
+:::tip
+Você não precisa escrever o JSON sozinho. Clique em **Baixar .json** no pacote, entregue o arquivo e a página [Personalizações](./customizations.md) a um assistente de IA e descreva o campo que você quer. Cole a resposta no editor, que a verifica antes de qualquer publicação.
 :::
 
-## Editando um campo {#editing-a-field}
+## Removendo um campo {#removing-a-field}
 
-Clique em qualquer linha de campo na lista para reabri-lo no editor. Altere o nome, o tipo ou as opções e clique em **Salvar**.
-
-:::warning
-Alterar o **Tipo de campo** de um campo que já tem valores (por exemplo, de Caixa de texto para Data) pode deixar valores já informados em um formato que não corresponde mais ao novo tipo. Altere os tipos com cuidado depois que a equipe já tiver começado a preencher o campo.
-:::
-
-## Excluindo um campo {#deleting-a-field}
-
-Abra um campo para edição e clique em **Excluir**. Você será solicitado a confirmar: *"Tem certeza de que deseja excluir este campo personalizado? Os valores armazenados também serão removidos."* Excluir um campo remove permanentemente o campo **e todos os valores armazenados para ele** de todas as pessoas — isso não pode ser desfeito.
+Exclua o campo do pacote (junto com os lugares em que ele é mostrado) e publique. O campo é arquivado: ele desaparece dos perfis, dos formulários e da busca, mas os valores armazenados são mantidos. Excluir um pacote inteiro funciona da mesma forma: os campos definidos somente por ele são arquivados, e os valores são mantidos. Cada pacote mantém o histórico de versões, então **Histórico / Reversão** traz de volta uma versão anterior.
 
 ## Preenchendo valores em uma pessoa {#filling-in-values-on-a-person}
 
-Quando existe pelo menos um campo personalizado, os valores ficam ao lado dos dados integrados no cadastro de cada pessoa — você os vê junto com os dados de contato da pessoa, à esquerda do perfil, e os edita no mesmo formulário usado para o restante das informações dela. Nada extra aparece até que você defina o seu primeiro campo.
+Cada campo aparece onde o pacote o posiciona. Os campos transferidos da antiga tela de Campos personalizados ficam junto com os dados integrados no cadastro de cada pessoa.
 
 1. Abra o cadastro de uma pessoa em **Pessoas**.
 2. Clique no botão **Editar** à esquerda do perfil, abaixo dos dados de contato da pessoa.
-3. Role até a área **Campos personalizados** na parte inferior do formulário de edição e preencha um valor para cada campo. Cada campo mostra o controle que corresponde ao seu tipo — um seletor de data para campos de Data, uma lista sim/não para campos Sim/Não, uma lista de opções para Múltipla escolha, e assim por diante.
+3. Role até o final do formulário de edição e preencha um valor para cada campo. Cada campo mostra o controle que corresponde ao seu tipo — um seletor de data para campos de data, uma escolha sim/não para campos sim/não, uma lista de opções para campos de lista, e assim por diante.
 4. Clique em **Salvar**. Os valores dos seus campos personalizados são salvos junto com os demais dados da pessoa.
 
-De volta ao perfil, qualquer campo que tenha valor agora aparece abaixo dos dados de contato da pessoa no formato *Nome do campo: valor* (respostas Sim/Não aparecem como *Sim* ou *Não*, e Múltipla escolha mostra o rótulo da opção). Campos deixados em branco ficam simplesmente ocultos. Para remover um valor, edite a pessoa, limpe o campo e salve — um valor vazio é excluído do cadastro, em vez de ser armazenado como em branco.
+De volta ao perfil, qualquer campo que tenha valor aparece abaixo dos dados de contato da pessoa. Campos deixados em branco ficam ocultos.
 
 :::tip
-O caso de uso clássico é a segurança de voluntários: crie um campo **Data** chamado *Verificação de antecedentes vence em*, registre a data de cada voluntário e depois crie uma [Lista salva](../people/lists.md) que sinalize quem já teve a data ultrapassada.
+O caso de uso clássico é a segurança de voluntários: crie um campo de **data** chamado *Verificação de antecedentes vence em*, registre a data de cada voluntário e depois crie uma [Lista salva](../people/lists.md) que sinalize quem já teve a data ultrapassada.
 :::
 
 ## Pesquisando e criando listas com campos personalizados {#searching-and-building-lists-on-custom-fields}
@@ -104,6 +108,16 @@ Salve qualquer pesquisa por campo personalizado como uma [Lista](../people/lists
 
 Para ver os valores de um campo para todos de uma vez, adicione-o como coluna na página **Pessoas**. Altere **Visualizar como** para **Tabela**, clique no ícone **Selecionar colunas** no cabeçalho da página, mude para a aba **Personalizados** e marque o campo. O valor de cada pessoa aparece em sua própria coluna, ao lado das colunas integradas. Veja [Exibindo campos personalizados como colunas](../people/searching-people.md#showing-custom-fields-as-columns).
 
+## Exportando campos personalizados {#exporting-custom-fields}
+
+O botão **Exportar** na página **Pessoas** inclui os seus campos personalizados. O arquivo `people.csv` ganha uma coluna para cada campo, posicionada depois das colunas padrão e com o nome do campo no cabeçalho. Datas são escritas em formato curto, respostas Sim/Não como *Sim* ou *Não*, e respostas de múltipla escolha pelo rótulo da opção. Veja [Exportando pela página Pessoas](../people/exporting-data.md#exporting-from-the-people-page).
+
+## Definindo um campo personalizado por um fluxo de trabalho {#setting-a-custom-field-from-a-workflow}
+
+Uma etapa de [fluxo de trabalho](../serving/workflows.md) pode preencher um campo personalizado para você. Adicione a ação **Definir campo** à etapa, escolha o campo em **Campos personalizados** e informe o valor. A caixa de valor corresponde ao tipo do campo: um campo Sim/Não oferece **Sim** e **Não**, e um campo de múltipla escolha oferece as suas opções. Veja [Definindo um campo](../serving/workflows.md#setting-a-field).
+
+Se você excluir um campo personalizado usado por uma ação **Definir campo**, essa ação deixa de definir qualquer valor. O editor da etapa sinaliza isso com a mensagem *Este campo personalizado não existe mais, então nada será definido. Escolha outro campo.*
+
 ## O que acontece na mesclagem {#what-happens-on-merge}
 
 Ao [mesclar dois cadastros de pessoas](../people/adding-people.md), os valores dos campos personalizados são transferidos automaticamente. A pessoa que você mantém conserva os próprios valores; para qualquer campo em que apenas a pessoa removida tinha um valor, esse valor é copiado, para que nada se perca.
@@ -112,5 +126,6 @@ Ao [mesclar dois cadastros de pessoas](../people/adding-people.md), os valores d
 
 - [Pesquisando pessoas](../people/searching-people.md) — busca avançada, incluindo a categoria Campos personalizados, e exibição de campos personalizados como colunas
 - [Listas salvas](../people/lists.md) — salve uma pesquisa por campo personalizado e execute-a novamente em tempo real
+- [Personalizações](./customizations.md) — escreva o pacote que define e posiciona os seus campos
 - [Funções e permissões](./roles-permissions.md) — quem pode definir campos e editar valores
 - [Criando formulários](../forms/creating-forms.md) — para coleta de dados com várias perguntas, quando um formulário completo se encaixa melhor do que campos isolados

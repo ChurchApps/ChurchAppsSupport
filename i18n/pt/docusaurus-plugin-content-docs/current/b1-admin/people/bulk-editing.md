@@ -133,6 +133,10 @@ As pessoas excluídas desaparecem do seu diretório, dos grupos e das pesquisas.
 Você não pode selecionar a si mesmo, por isso não é possível excluir ou editar em massa o seu próprio registro.
 
 
+## Desfazendo uma ação em massa {#undoing-a-bulk-action}
+
+**Definir situação de membro**, **Definir estado civil**, **Definir gênero**, **Definir exclusão do diretório**, **Definir campus**, **Adicionar a grupo**, **Remover do grupo** e **Excluir** são, cada uma, registrada como um lote. Se alguma delas tiver sido aplicada às pessoas erradas, um administrador com **Editar configurações da igreja** pode abrir **Configurações > Lotes**, encontrar o lote (por exemplo, *Atualização em massa de 42 pessoas*) e clicar em **Desfazer** em até 30 dias para devolver cada registro afetado ao estado anterior. Registros que alguém editou depois da ação em massa são ignorados. **Definir campo personalizado** e **Adicionar ao fluxo de trabalho** não são registrados como lotes. Veja [Lotes](../settings/batches.md).
+
 ## Boas práticas {#best-practices}
 
 - **Comece pequeno** -- Teste as operações em massa em alguns registros primeiro, para garantir que está fazendo as alterações certas

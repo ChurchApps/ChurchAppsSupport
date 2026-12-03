@@ -3,7 +3,7 @@ title: "Website Routing at Multi-Site"
 description: "Paano minamapa ng B1.church ang subdomain at custom domain sa tamang simbahan o secondary site, at ang Caddy edge na humahawak ng TLS."
 ---
 
-# Website Routing at Multi-Site
+# Website Routing at Multi-Site {#website-routing-multi-site}
 
 <div class="article-intro">
 
@@ -11,7 +11,7 @@ Kaya nang maghain ng higit sa isang natatanging website ang iisang simbahan, at 
 
 </div>
 
-## Pangkalahatang-tanaw
+## Pangkalahatang-tanaw {#overview}
 
 ```
    grace.b1.church              www.gracechurch.org  (custom domain)
@@ -55,9 +55,9 @@ Tatlong panuntunan ang nananatili sa layer na ito:
 2. **Batay sa host label ang resolution at nagtatagpo.** Ang subdomain na `*.b1.church` ay nagru-route ayon sa host label nito nang direkta; ang custom domain ay nire-rewrite sa host label na `{sub}.b1.church` sa Caddy edge bago ito makita ng B1App (may DB lookup sa middleware na nagse-stamp ng header na `x-site` bilang fallback para sa anumang raw na custom `Host`). Parehong dumadaong sa iisang route na `[sdSlug]` at sa iisang tawag na `churches/lookup`, kaya magkapareho ang downstream rendering.
 3. **Stateless ang Caddy edge sa iisang pinagmumulan ng katotohanan.** Nagtatapos ang mga custom domain sa isang self-managed na Caddy proxy sa EC2 na nagre-rewrite ng bawat domain papunta sa upstream nitong `{sub}.b1.church`. Isang best-effort na `CaddyHelper.updateCaddy()` lang ang tinatawag ng pag-save ng domain, at binabasa rin ng Caddy nang direkta ang table ng `domains` (ang mga endpoint na `authorize` at `hostmap` sa ibaba). Ang table ang awtoritatibo -- hindi kailanman mabibigo ang isang save dahil hindi maabot ang Caddy.
 
-## Pag-resolve ng site
+## Pag-resolve ng site {#site-resolution}
 
-### Mga subdomain na `*.b1.church`
+### Mga subdomain na `*.b1.church` {#b1church-subdomains}
 
 Ni-re-rewrite ng `B1App/next.config.mjs` ang mga papasok na request ayon sa host. Kinukuha ng host rule na may pattern na `(?<subdomain>.*?)\..*` ang **unang label** ng host at nire-rewrite ang `/` at `/:path*` sa `/{subdomain}` -- ang App-Router segment na `[sdSlug]`. Kaya ang `grace.b1.church/about` ay nagiging `/grace/about`.
 
@@ -95,24 +95,24 @@ Dalawang detalye sa pagpapatakbo ng middleware:
 - **Matcher.** Sadyang muling isinasama ng matcher ang `/sitemap.xml`, `/robots.txt`, at `/manifest.webmanifest`. Inaalis ng unang pattern nito ang mga dotted na path, na kung hindi ay maglalaglag sa mga file na iyon; ibinabalik ang mga ito para makatanggap din ng header na `x-site` ang per-church na SEO/PWA file ng custom domain.
 - **Canonical na header.** Para sa mga pahina ng simbahan, nagdadagdag ang middleware ng response header na `Link: <{proto}://{host}{path}>; rel="canonical"` na nagpapangalan sa host kung saan aktwal na inihain ang pahina -- subdomain o custom domain (`helpers/canonicalLink.ts`). Kapag umabot ang custom domain sa B1App sa pamamagitan ng [Caddy proxy](../deployment/caddy-proxy.md), ang request host ay ang subdomain na `{sub}.b1.church`, kaya ginagamit ng middleware ang domain ng bisita mula sa `X-Church-Host` -- pero pagkatapos lang kumpirmahin ng `/domains/public/lookup/{host}` na ang domain na iyon ay tumutugma sa parehong subdomain (`ownsSubdomain()`). Pagkatapos, ang canonical link, `robots.txt`, at `sitemap.xml` ay nagpapangalan sa custom domain sa halip na sa subdomain na `b1.church`. Nilalaktawan ito sa mga non-church na host (`b1.church`, `localhost`, `*.vercel.app`, `*.up.railway.app`) at sa `/mobile`, `/login`, `/logout`, at sa mga generated na robots/sitemap/manifest file.
 
-### Nakadisable na pampublikong website
+### Nakadisable na pampublikong website {#disabled-public-website}
 
 Maaaring i-on ng simbahan ang **Disable Public Website** sa B1Admin (church-level na content setting na `hidePublicSite = "true"`). Pagkatapos, ang site ay naghahain lang ng mga route na nakaharap sa miyembro:
 
-- **Sinusuri ng middleware ng B1App ang subdomain** (`/membership/churches/lookup` pagkatapos `/content/settings/public/:churchId`) at nire-redirect ang mga anonymous na request para sa anumang path sa labas ng allowlist sa `/login?returnUrl={path}{query}`. Ang allowlist (`helpers/publicSite.ts`) ay `/login`, `/logout`, `/mobile/*`, `/register/*`, `/guest-register`, at ang manifest/robots/sitemap file. Tanging ang mga kumpirmadong sagot ang nakakache (60 segundo sa production, dahil hindi maaalis ng revalidate call ng admin ang per-instance na map na ito; hindi nakakache sa dev/test). Ang error ng API ay naghahain ng site sa halip na i-lock out ang lahat.
+- **Sinusuri ng middleware ng B1App ang subdomain** (`/membership/churches/lookup` pagkatapos `/content/settings/public/:churchId`) at nire-redirect ang mga anonymous na request para sa anumang path sa labas ng allowlist sa `/login?returnUrl={path}{query}`. Ang allowlist (`helpers/publicSite.ts`) ay `/login`, `/logout`, `/mobile/*`, `/register/*`, `/guest-register`, at ang manifest/robots/sitemap file. Ang tatlong embed route (`/embed/donate`, `/embed/forms/{id}`, `/embed/calendar/{id}`) ay isinisilbi rin kapag kahit isang website ang nakalista sa setting na `embedDomains` ng simbahan (`isEmbedServedOnHiddenSite` sa `helpers/embed.ts`); tingnan ang [Embeds](./integrations.md#embeds). Tanging ang mga kumpirmadong sagot ang nakakache (60 segundo sa production, dahil hindi maaalis ng revalidate call ng admin ang per-instance na map na ito; hindi nakakache sa dev/test). Ang error ng API ay naghahain ng site sa halip na i-lock out ang lahat.
 - **Buong site ang nakikita ng mga naka-sign in na miyembro.** Ang request na may dalang hindi pa nag-e-expire na cookie na `jwt` (dine-decode ng `hasSession()` ng middleware ang `exp` ng payload nang hindi bine-verify ang signature -- soft gate ito, hindi access control) ay lumalampas sa redirect, kaya pagkatapos mag-log in ay babalik ang miyembro sa pahinang hiniling niya at makikita ang normal na mga pahina, built-in na pahina (Groups, Sermons, atbp.), at navigation ng header. Hindi na sinusuri ng mga component ng pahina at ng `Header` ang `hidePublicSite` sa kanilang sarili.
 - **Hinaharangan ng `robots.txt`** ang lahat, gaya ng sa mga noindex na host.
 - **API.** Ang `GET /content/pages/public/:churchId` (ang listahan ng pahina ng sitemap) ay nagbabalik ng `[]`, kaya hindi makakalista ng mga pahina ang mga anonymous na tumatawag.
 
-### Pagdaloy ng `siteId`
+### Pagdaloy ng `siteId` {#siteid-threading}
 
 Iniimbak ng `ConfigHelper` ang nireresolbang `siteId` sa kanyang per-request na `ConfigurationInterface` (memoized gamit ang `cache()` ng React) at dinudugtungan ng `?siteId=` ang mga content call na ginagawa nito at ng mga component ng pahina -- **may kondisyon**: ang walang-lamang na `siteId` (isang subdomain ng pangunahing simbahan) ay ganap na nilalaktawan ang parameter. Ang mga endpoint na may dalang threading ay ang page tree (`/content/pages/:id/tree`), ang pampublikong listahan ng pahina na ginagamit ng sitemap (`/content/pages/public/:id`), global styles (`/content/globalStyles/church/:id`), nav link (`/content/links/church/:id`), at ang standalone na footer block (`/content/blocks/public/footer/:id`). Sa normal na render path, kasama ang footer sa loob ng page tree (mga seksyong may markang `zone: "siteFooter"`), na nakuha na gamit ang `siteId`, kaya walang puwang na hindi naka-scope na footer.
 
 Sadyang nasa labas nito ang member portal ng B1App (`mobile`): nireresolba ng `loadChurchAppearance.ts` ang simbahan sa pamamagitan ng `churches/lookup` pero binabasa ang church-level na `/settings/public/{id}` at hindi kailanman nagthre-thread ng `siteId` -- ang portal ay church-wide sa v1 (tingnan sa ibaba).
 
-## Maraming website bawat simbahan
+## Maraming website bawat simbahan {#multiple-websites-per-church}
 
-### Data model
+### Data model {#data-model}
 
 Sadyang maliit ang bagong table na `membership.sites`:
 
@@ -136,7 +136,7 @@ Dalawang migration ang nagdaragdag ng lahat ng ito (`tools/migrations/membership
 
 **Lumawak ang uniqueness ng mga pahina** mula sa `(churchId, url)` patungong `(churchId, siteId, url)`, kaya ang dalawang site ng iisang simbahan ay maaaring may kanya-kanyang `/about`.
 
-### Per-site na nilalaman, may mga fallback
+### Per-site na nilalaman, may mga fallback {#per-site-content-with-fallbacks}
 
 Bawat site-scoped na content **list/tree** endpoint ay tumatanggap ng opsyonal na `?siteId=` (kung wala ay `''` = pangunahin): listahan/tree/publiko ng pages, listahan/ayon-sa-uri/footer ng blocks, links (anonymous / na-filter / lahat), at global styles. Hindi direktang naka-scope ang mga seksyon at elemento -- nagmamana sila sa pamamagitan ng kanilang parent na pahina o block.
 
@@ -145,7 +145,7 @@ Dalawang resolution chain ang gumagawa ng kawili-wiling trabaho:
 - **Global styles -- `site → primary → default`.** Ibinabalik ng `GlobalStyleRepo.loadForChurch(churchId, siteId)` ang sariling row ng site; kung walang row ang pangalawang site, ibinabalik nito ang **row ng pangunahin (`''`) gaya ng dati** (pinapanatili ang `id`/`siteId` ng pangunahin, na ginagamit ng client para sa copy-on-write); kung walang pangunahin rin, ang `GlobalStyleController` ay nagbabalik ng hard-coded na default na palette/font.
 - **Footer block -- nananalo ang site-specific, babagsak sa shared.** Ibinabalik ng `BlockRepo.loadByBlockType(churchId, "footerBlock", siteId)` ang shared (`''`) *at* site-specific na mga row; pinipili ng resolver ang sariling footer ng site kung naroon, kung hindi ang shared. Pareho ang lohika sa `TreeHelper.insertBlocks` (page tree) at sa standalone na endpoint na `/content/blocks/public/footer/:churchId`.
 
-### Cascade ng pagbura ng site
+### Cascade ng pagbura ng site {#site-deletion-cascade}
 
 Ang `SiteController.delete` (nakasalalay sa permiso ng membership na Settings→Edit) ay nagbubura ng pangalawang site sa tatlong hakbang:
 
@@ -153,7 +153,7 @@ Ang `SiteController.delete` (nakasalalay sa permiso ng membership na Settings→
 2. Ang `DomainRepo.clearSiteId` ay **nagtatalaga muli** ng mga domain ng site pabalik sa pangunahin (`siteId → ''`) sa halip na burahin ang mga ito, kaya nabubuhay ang custom domain kahit mabura ang site.
 3. Binubura ang row ng `sites` at muling sini-sync ang mga route ng Caddy (best-effort).
 
-### Surface ng B1Admin
+### Surface ng B1Admin {#b1admin-surface}
 
 | Kakayahan | Saan | Mekanismo |
 |-----------|------|-----------|
@@ -166,13 +166,13 @@ Ang `SiteController.delete` (nakasalalay sa permiso ng membership na Settings→
 **Ano ang nananatiling church-wide sa v1 (sinadyang pagpili sa saklaw, hindi limitasyon ng data model):** ang **blog** (walang switcher ang `BlogPage` at nilo-load ang `/posts` nang walang `siteId`), ang **site widgets** (announcement banner + launcher), ang **redirects**, ang **logo / GA4 / church settings**, at ang **member portal** (B1App mobile). Tandaang HINDI ito ang "lahat ng Appearance" -- ang mga global style ng pangalawang site (palette, font, typography, spacing, nav, custom CSS) **ay** per-site sa pamamagitan ng copy-on-write path sa itaas; ang mga sub-panel ng banner/launcher/redirect/logo lang sa pahina ng Appearance ang nananatiling church-wide.
 :::
 
-## Mga custom domain: Caddy edge (static-config plan)
+## Mga custom domain: Caddy edge (static-config plan) {#custom-domains-caddy-edge-static-config-plan}
 
 :::info
 **Binago ang direksyon noong 2026-07-02.** Ang naunang plano na ilipat ang custom-domain hosting sa mga domain na pinamamahalaan ng Vercel ay **kinansela**, at ang lahat ng code ng pagrerehistro ng domain sa Vercel (`VercelHelper`, ang mga env var nitong `vercelToken`/`vercelProjectId`/`vercelTeamId`, SSM param, at health entry) ay inalis sa Api. Nananatili ang self-managed na **Caddy proxy sa EC2** bilang permanenteng custom-domain edge. Ang tanging natitirang trabaho ay panloob: ang pagpapalit ng *runtime* admin-API configuration ng Caddy ng isang *static* na config na nabubuhay sa mga restart.
 :::
 
-### Ang edge
+### Ang edge {#the-edge}
 
 Bawat custom domain ng simbahan ay tumuturo ng DNS sa iisang EC2 box -- `3.23.251.61`, na maaari ring maabot bilang `proxy.b1.church`. Ang screen ng Settings→Domains ng B1Admin ay nagtuturo sa mga simbahan na magdagdag ng apex `A → 3.23.251.61` o `CNAME → proxy.b1.church`. Tinatapos ng Caddy ang TLS gamit ang per-domain na Let's Encrypt cert, ni-re-rewrite ang header na `Host` papunta sa upstream na `{sub}.b1.church` ng domain, at nagre-reverse-proxy sa B1App -- na pagkatapos ay nagruruta ayon sa host label gaya ng anumang native na subdomain (tingnan ang [Custom domains](#custom-domains) sa itaas).
 
@@ -185,7 +185,7 @@ WHERE d.domainName NOT LIKE '%www.%'
 
 Hindi kasama sa map ang mga row na `www.*`; inihahain ng Caddy ang `www.{host}` sa pamamagitan ng redirect na `302` papunta sa apex.
 
-### Dalawang anonymous na endpoint ang nagpapakain sa edge
+### Dalawang anonymous na endpoint ang nagpapakain sa edge {#two-anonymous-endpoints-feed-the-edge}
 
 Naglalantad ang `DomainController` ng dalawang endpoint na walang auth at read-only na direktang kinokonsumo ng box -- anonymous dahil kailangan, dahil tinatanong ng edge ang mga ito bago pa magkaroon ng konteksto ng simbahan:
 
@@ -196,19 +196,19 @@ Naglalantad ang `DomainController` ng dalawang endpoint na walang auth at read-o
 
 Muling ginagamit ng `authorize` ang `DomainRepo.loadByName` (eksaktong host, pagkatapos isang retry ng `www.`→apex); muling ginagamit ng `hostmap` ang `loadPairs` -- kaya site-aware ito at hindi kasama ang `www.*`, eksaktong kapareho ng proxy route -- at tinatanggal lang ang suffix na `:443`.
 
-### Pag-save/pagbura ng domain -- isang best-effort na push
+### Pag-save/pagbura ng domain -- isang best-effort na push {#domain-savedelete-one-best-effort-push}
 
 Sinusulat ng `DomainController.save` ang mga row ng `domains` at pagkatapos ay gumagawa ng **isang best-effort** na tawag na `CaddyHelper.updateCaddy()`, na nakabalot sa `try/catch` na nagla-log (`console.error`) at nilalamon; ginagawa rin ito ng `delete` (na nag-ayos din sa dating bug ng stale na route sa pagbura), gayundin ng pagbura ng pangalawang site (`SiteController.delete`). Limitado mismo ang `updateCaddy` ng **10s** na Axios timeout, kaya hindi kailanman makapagbibigay ng `500` sa pag-save ng domain ang Caddy na hindi maabot o nakahinto -- ang table ng `domains` ang pinagmumulan ng katotohanan.
 
-### Kasalukuyang estado -- static config, walang runtime state
+### Kasalukuyang estado -- static config, walang runtime state {#current-state-static-config-no-runtime-state}
 
 Pinapatakbo ng box (Windows EC2 sa likod ng permanenteng Elastic IP) ang Caddy mula sa isang **static na Caddyfile**: on-demand TLS na ang `ask` ay tumuturo sa `/membership/domains/authorize`, kasama ang host→upstream map file na nire-refresh kada 5 minuto mula sa `/membership/domains/hostmap` ng isang scheduled task na nagtatapos sa isang graceful na `caddy reload`. Nabubuhay ang config sa mga restart nang walang runtime state -- walang sayaw ng re-priming -- at ang hindi kilalang SNI ay **tinatanggihan ng TLS** (walang cert na minimint para sa host na tinanggihan ng `authorize`), habang ang host na pinahintulutan ngunit hindi pa namamapa (isang bagong domain sa loob ng sync window) ay nakakakuha ng malinis na 404. Nagiging routable ang mga bagong domain sa loob ng ~5 minuto mula sa save; ang mga certificate ay minimint sa unang hit. Build/setup, operasyon, at mga bitag na nasubukan na sa field: [Caddy Custom-Domain Proxy](../deployment/caddy-proxy.md).
 
-### Legacy na runtime push -- rollback path, nakabinbing burahin
+### Legacy na runtime push -- rollback path, nakabinbing burahin {#legacy-runtime-push-rollback-path-pending-deletion}
 
 Maaari pa ring patakbuhin ng `CaddyHelper` (membership module) ang Caddy sa pamamagitan ng **admin API** nito sa `caddyHost:caddyPort` (SSM `caddyHost`/`caddyPort`; walang-gawa kapag walang nakatakda; lumalabas sa ilalim ng grupong Integrations ng `ServerHealthController`): ang `updateCaddy()` ay nagPATCH ng buong array ng mga route, at ang `initializeCaddy()` + ang mga endpoint na `GET /membership/domains/caddy/init` / `GET /membership/domains/caddy` ay muling bumubuo ng runtime-configured na server mula sa simula. Ang config ng mode na iyon ay nasa memorya lamang ng Caddy -- ang restart-amnesia na pinalitan ng arkitekturang ito. Nananatili ang makinarya bilang rollback path lang at nakatakdang burahin kapag naging matatag na ang static box; ang best-effort na push na `updateCaddy()` sa save/delete ng domain ay isang hindi nakakapinsalang walang-gawa laban sa static box (localhost lang ang admin API nito).
 
-## Mga Kaugnay na Pahina
+## Mga Kaugnay na Pahina {#related-pages}
 
 - [Caddy Custom-Domain Proxy](../deployment/caddy-proxy.md) -- ang mismong edge box: fresh-box setup, WinSW service, map sync task, at mga operasyonal na bitag
 - [Website Builder](./website-builder.md) -- ang page/section/element tree, mga renderer, blog, SEO, at AI generation (ang nire-render kapag nareresolba na ang request sa isang simbahan/site)

@@ -23,7 +23,7 @@ description: "B1 Admin में volunteer teams, साप्ताहिक se
 
 अपने volunteers को teams में व्यवस्थित करें ताकि आप ministry क्षेत्र के अनुसार assignments प्रबंधित कर सकें। Teams Serving क्षेत्र में एक ministry के भीतर रहती हैं।
 
-इन कामों के लिए [Serving](../serving/index.md) और [Group Members](../groups/group-members.md) गाइड का पालन करें:
+इन कामों के लिए [Ministries, Teams, and Plan Types](../serving/ministries-and-teams.md) और [Group Members](../groups/group-members.md) गाइड का पालन करें:
 
 1. [Jump menu](../introduction.md#getting-around-with-the-jump-menu) में **Serving > Plans** चुनें और ministry बनाने के लिए **Add Ministry** पर क्लिक करें (जैसे "Sunday Morning")
 2. ministry का tab चुनें और "Worship Team", "Sound & Media", "Greeters", "Kids Ministry Volunteers" जैसी teams जोड़ने के लिए **Create Serving Team** (या **New Serving Team**) पर क्लिक करें
@@ -41,7 +41,7 @@ worship songs जोड़ें ताकि आप हर हफ़्ते �
 
 1. Jump menu में **Serving > Songs** चुनें, **Add Song** पर क्लिक करें, और title या artist से song database खोजें (या **Create Manually** पर क्लिक करें)
 2. हर song के लिए lyrics और keys के साथ arrangements जोड़ें
-3. YouTube performances, chord charts, या sheet music के बाहरी links जोड़ें, और अगर आपके पास हो तो rehearsal audio अपलोड करें
+3. YouTube performances, chord charts, या sheet music के बाहरी links जोड़ें, और अगर आपके पास हों तो rehearsal audio या chord chart PDFs अपलोड करें
 
 :::info
 यहाँ जोड़े गए songs बाद में किसी भी service plan में लाए जा सकते हैं। library एक बार बनाएँ, हर हफ़्ते दोबारा उपयोग करें।
@@ -55,9 +55,9 @@ Plans साप्ताहिक assignments होते हैं जो volu
 
 1. Jump menu में **Serving > Plans** चुनें, अपनी ministry का tab चुनें, और अपना plan type खोलें (अगर अभी तक कोई नहीं है तो **Create Plan Type** पर क्लिक करें)
 2. **New Plan** पर क्लिक करें और **Service Date** चुनें। एक साथ कई Sundays सेट करने के लिए, पिछले plan से copy करें, **Repeat every** और **Frequency** चुनें, और **Number of plans** में संख्या दर्ज करें
-3. plan पेज पर **Manage serving team** पर क्लिक करें, हर position जोड़ने के लिए **Add Position** पर क्लिक करें, फिर volunteers assign करने के लिए उसके **People Needed** link पर क्लिक करें
+3. plan पेज पर **Manage serving team** पर क्लिक करें, हर position जोड़ने के लिए **Add Position** पर क्लिक करें, फिर volunteers assign करने के लिए उसके **People Needed** link पर क्लिक करें। picker दिखाता है कि हर व्यक्ति ने अंतिम बार कब सेवा की (**Last served**), और **Serving that day** या **Unavailable** वालों को चिह्नित करता है, ताकि आप [काम बाँट सकें](../serving/plans.md#choosing-who-to-assign)
 4. **Validation** panel में **Notify _N_ volunteer(s)** link पर क्लिक करें ताकि volunteers को उनके अनुरोध मिलें (देखें [Notifying Volunteers](../serving/plan-validation.md#notifying-volunteers))। volunteer की तस्वीर पर हरा बिंदु का मतलब है कि उन्होंने स्वीकार किया, और लाल बिंदु का मतलब है कि उन्होंने अस्वीकार किया; plan पेज का **Responses** tile स्वीकृत, लंबित, और अस्वीकृत की गिनती दिखाता है
-5. plan type के लिए [volunteer reminders](../serving/plans.md#volunteer-reminders) चालू करें ताकि हर service से पहले volunteers को push, email, या text से याद दिलाया जाए
+5. plan type के लिए [volunteer reminders](../serving/plans.md#volunteer-reminders) चालू करें ताकि हर service से पहले volunteers को push, email, या text से याद दिलाया जाए। उसी section में, [leader gap alerts](../serving/plans.md#leader-gap-alerts) चालू करें ताकि आपके ministry leaders हर service से कुछ दिन पहले खाली positions के बारे में सुनें
 
 ## चरण 4: Service Order बनाएँ {#step-4-build-the-service-order}
 
@@ -108,8 +108,8 @@ assign किए गए volunteers अपने plans अपने-आप दे
 
 1. volunteers [B1.church और B1 App पर](../../b1-church/plans/viewing-plans.md) अपने plans देखते हैं
 2. वे अपने फ़ोन या कंप्यूटर से सीधे assignments स्वीकार या अस्वीकार कर सकते हैं
-3. वे उन हफ़्तों के लिए blockout dates सेट कर सकते हैं जब वे उपलब्ध नहीं हैं
-4. rehearsals के लिए plans प्रिंट किए जा सकते हैं या backstage पर लगाए जा सकते हैं
+3. वे उन हफ़्तों के लिए blockout dates और [scheduling preferences](../../b1-church/plans/viewing-plans.md#scheduling-preferences) सेट कर सकते हैं, और अपने स्वीकृत serving times अपने कैलेंडर ऐप में subscribe कर सकते हैं। जो volunteers ऐप इस्तेमाल नहीं करते, उनके लिए आप team के पेज पर block-out dates दर्ज कर सकते हैं (देखें [Block-Out Dates](../serving/plans.md#block-out-dates))
+4. अगर आप **Include chord charts** चुनते हैं, तो rehearsals के लिए plans हर गीत के chord chart पेज के साथ प्रिंट किए जा सकते हैं या backstage पर लगाए जा सकते हैं
 5. volunteers [volunteer signup पेज](../../b1-church/serving/volunteer-signup.md) के माध्यम से खुली positions ब्राउज़ और उनमें signup कर सकते हैं
 
 :::tip
@@ -122,7 +122,7 @@ B1 App में push notifications volunteers को सूचित करत�
 
 ## संबंधित लेख {#related-articles}
 
-- [Serving](../serving/index.md) — ministries और serving teams सेट करें
+- [Ministries, Teams, and Plan Types](../serving/ministries-and-teams.md) — ministries, serving teams, और plan types सेट करें
 - [Group Members](../groups/group-members.md) — team members जोड़ें और प्रबंधित करें
 - [Plans](../serving/plans.md) — service plans बनाएँ और प्रबंधित करें
 - [Service Order](../serving/service-order.md) — service का प्रवाह बनाएँ

@@ -1,13 +1,13 @@
 ---
 title: "Mobile Message"
-description: "Collega gli eventi di B1 Admin a Mobile Message, un'API SMS australiana, usando i webhook di Zapier o Make per inviare SMS di benvenuto, di ringraziamento per le donazioni e di promemoria."
+description: "Collega gli eventi di B1 Admin a Mobile Message, un'API SMS australiana, usando Webhooks by Zapier per inviare SMS di benvenuto, di ringraziamento per le donazioni e di promemoria alle tue persone."
 ---
 
 # Mobile Message
 
 <div class="article-intro">
 
-[Mobile Message](https://mobilemessage.com.au) è un'API SMS australiana, apprezzata dalle chiese australiane perché offre numeri locali e tariffe australiane competitive, dove Clearstream e Text In Church sono orientati agli Stati Uniti. Oggi Mobile Message non dispone di un'app Zapier di prima classe, ma pubblica una REST API pubblica, quindi puoi collegare gli eventi di B1 agli SMS di Mobile Message tramite **Webhooks by Zapier** (oppure il modulo HTTP di Make) in pochi minuti.
+[Mobile Message](https://mobilemessage.com.au) è un'API SMS australiana, apprezzata dalle chiese australiane perché offre numeri locali e tariffe australiane competitive, dove Clearstream e Text In Church sono orientati agli Stati Uniti. Oggi Mobile Message non dispone di un'app Zapier di prima classe, ma pubblica una REST API pubblica, quindi puoi collegare gli eventi di B1 agli SMS di Mobile Message tramite **Webhooks by Zapier** in pochi minuti.
 
 </div>
 
@@ -15,7 +15,7 @@ description: "Collega gli eventi di B1 Admin a Mobile Message, un'API SMS austra
 <h4>Prima di iniziare</h4>
 
 - Un account [Mobile Message](https://mobilemessage.com.au) con un Sender ID registrato e le credenziali API (nome utente e password API in *Account → Impostazioni API*)
-- Un account [Zapier](https://zapier.com) (oppure [Make](https://www.make.com))
+- Un account [Zapier](https://zapier.com)
 - Un utente B1Admin con il permesso **Modifica impostazioni**
 
 </div>
@@ -26,10 +26,10 @@ L'API di Mobile Message è pensata solo per "inviare SMS": nessun trigger, solo 
 
 | Direzione | Trigger di B1 | Risultato |
 |---|---|---|
-| B1 → Mobile Message | `person.created` | SMS di benvenuto alla nuova persona |
-| B1 → Mobile Message | `donation.created` | SMS di ringraziamento al donatore |
-| B1 → Mobile Message | `form.submission.created` | Avviso al team di turno |
-| B1 → Mobile Message | `event.created` | Messaggio di promemoria a una lista |
+| B1 → Mobile Message | Nuova persona (`person.created`) | SMS di benvenuto alla nuova persona |
+| B1 → Mobile Message | Nuova donazione (`donation.created`) | SMS di ringraziamento al donatore |
+| B1 → Mobile Message | Nuovo modulo compilato (`form.submission.created`) | Avviso al team di turno |
+| B1 → Mobile Message | Nuovo evento (`event.created`) | Invia un SMS a una lista quando un evento viene aggiunto al calendario |
 
 ## Configurazione {#setup}
 
@@ -42,8 +42,8 @@ L'API di Mobile Message è pensata solo per "inviare SMS": nessun trigger, solo 
 
 ### 2. Costruisci lo Zap con Webhooks by Zapier {#2-build-the-zap-with-webhooks-by-zapier}
 
-1. **Trigger**: B1.church: scegli l'evento che ti interessa (ad esempio, Nuova donazione).
-2. **Azione**: B1.church: Trova persona (usando `data.personId`) per ottenere numero di telefono e nome.
+1. **Trigger**: B1.church: scegli il trigger che ti interessa (ad esempio, Nuova donazione).
+2. **Azione**: B1.church: Trova persona (usando `personId` del trigger) per ottenere numero di telefono e nome. Salta questo passaggio per Nuovo evento, che non riguarda una persona specifica.
 3. **Azione**: Webhooks by Zapier: **POST**. Configura come segue.
 
 Le impostazioni del passaggio POST:
@@ -83,10 +83,6 @@ L'endpoint `/v1/messages` di Mobile Message accetta fino a 10.000 messaggi per c
 - **Azione**: Webhooks by Zapier: GET `/membership/groupmembers?groupId=…` per elencare i membri del gruppo di destinazione (l'app Zapier di B1 non ha un'azione di elenco per questo; invia la chiave API come intestazione `Authorization: Bearer cak_…`)
 - **Azione**: Formatter by Zapier → Utilities → Line-itemize per trasformare la risposta in un array `messages`
 - **Azione**: Webhooks by Zapier: POST dell'intero array a `/v1/messages`
-
-### Alternativa con Make {#make-alternative}
-
-Se preferisci Make, inserisci il modulo **HTTP — Effettua una richiesta** dopo il trigger Osserva eventi di B1 e configuralo nello stesso modo (POST, Basic Auth, corpo JSON). Vedi la [panoramica di Make](../make.md) per la parte B1: nota che l'app B1.church per Make non è ancora stata rilasciata.
 
 ## Limiti e note {#limits--notes}
 

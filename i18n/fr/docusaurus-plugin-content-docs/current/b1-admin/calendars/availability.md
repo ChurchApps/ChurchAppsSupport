@@ -35,11 +35,23 @@ Chaque réservation est colorée selon son statut :
 | Orange | En attente d'approbation |
 | Gris | Bloquée (non disponible), affichée comme *Bloquée : motif* |
 
-Chaque réservation affiche le titre de l'événement suivi des salles et des ressources utilisées. Passez la souris sur une réservation pour voir le texte complet. Cliquez sur une réservation pour ouvrir son événement et le modifier.
+Chaque réservation affiche le titre de l'événement suivi des salles et des ressources utilisées, par exemple *Soirée jeunes — Salle polyvalente — Projecteur*. Le bloc affiché sur le calendrier inclut les éventuelles minutes de préparation et de rangement ou la fenêtre de réservation personnalisée, il peut donc être plus long que l'événement lui-même. Passez la souris sur une réservation pour voir le texte complet. Cliquez sur une réservation pour ouvrir son événement dans l'éditeur (les blocages ne peuvent pas être cliqués ; modifiez-les dans la section [Blocages](./rooms-resources.md#blockouts)). Le calendrier couvre les réservations d'un mois en arrière à un an à venir.
 
 ## Filtrer par salle ou ressource {#filtering-by-room-or-resource}
 
-Utilisez la liste déroulante **Salle / Ressource** en haut à gauche pour restreindre le calendrier à une seule salle ou ressource. Sélectionnez **Toutes les salles et ressources** pour revenir à la vue complète.
+Utilisez la liste déroulante **Salle / Ressource** en haut à gauche pour restreindre le calendrier à une seule salle ou ressource. Les blocages concernant d'autres salles et ressources sont également masqués, tandis que ceux qui s'appliquent à **Toutes les salles et ressources** restent visibles. Sélectionnez **Toutes les salles et ressources** pour revenir à la vue complète.
+
+Le filtre agit aussi sur le bouton **Réserver** : si une salle ou une ressource est sélectionnée, **Réserver** ouvre la boîte de dialogue **Nouvel événement** avec cette salle ou ressource déjà cochée.
+
+## Exporter les réservations dans un tableur {#exporting-bookings}
+
+Cliquez sur **Exporter** en haut de la page pour télécharger un fichier CSV des réservations de la vue en cours, par exemple pour l'équipe des installations ou un planning d'entretien.
+
+1. Choisissez la vue et les dates souhaitées avec **Mois**, **Semaine**, **Jour** ou **Agenda**, puis **Précédent** / **Suivant**.
+2. Vous pouvez éventuellement choisir une salle ou une ressource dans **Salle / Ressource**.
+3. Cliquez sur **Exporter**.
+
+Le fichier contient une ligne par réservation et par date de la vue, triées par heure de début, avec les colonnes suivantes : **Événement**, **Salle / Ressource**, **Quantité** (pour les ressources), **Début** et **Fin** (les horaires propres à l'événement), **Préparation (min)** et **Rangement (min)**, **Statut** (**Approuvée** ou **En attente**) et **Demandée par**. Une réservation avec une fenêtre de réservation personnalisée laisse vides les colonnes de préparation et de rangement. Les réservations répétées reçoivent une ligne par date. Les blocages ne sont pas inclus. Le bouton **Exporter** n'apparaît que lorsqu'il y a au moins une réservation dans la vue.
 
 ## Réserver une salle ou une ressource {#booking-a-room-or-resource}
 
@@ -49,13 +61,15 @@ Utilisez la liste déroulante **Salle / Ressource** en haut à gauche pour restr
    - **Titre** *(obligatoire)*
    - **Début** et **Fin** date/heure *(obligatoires ; la Fin doit être postérieure au Début)*
    - **Visibilité** — Publique ou Privée
-   - **Salles** — sélectionnez une ou plusieurs salles à réserver
-   - **Ressources** — sélectionnez une ou plusieurs ressources à réserver
+   - **Salles** — sélectionnez une ou plusieurs salles à réserver ; chacune affiche ses places et sa description
+   - **Ressources** — sélectionnez une ou plusieurs ressources à réserver. Pour une ressource dont vous disposez de plusieurs exemplaires, une zone **Quantité** apparaît (par exemple *3 disponibles*) pour vous permettre d'en réserver plusieurs.
 3. Une fois une salle ou une ressource sélectionnée, vous pouvez définir **Préparation (min avant)** et **Rangement (min après)**. Ces durées prolongent la réservation de part et d'autre afin que l'espace soit réservé pour la préparation et le nettoyage, même si les heures de début et de fin de l'événement restent les mêmes.
 4. Pour répéter la réservation, définissez d'abord le **Début**, puis cochez **Répétition** et configurez la récurrence :
-   - **Intervalle** -- la fréquence de répétition (par exemple 2 avec Semaine pour toutes les 2 semaines).
-   - **Fréquence** -- Jour, Semaine ou Mois. Pour une fréquence hebdomadaire, vous pouvez choisir un ou plusieurs jours précis de la semaine ; pour une fréquence mensuelle, vous pouvez choisir un jour fixe du mois ou un motif relatif comme « le deuxième mardi ».
-   - **Se termine** -- **Jamais**, **Le** à une **Date de fin** précise, ou **Après** un nombre donné d'occurrences.
+   - **Intervalle** -- la fréquence de répétition (par exemple 2 avec **Semaine** pour toutes les 2 semaines).
+   - **Fréquence** -- **Jour**, **Semaine** ou **Mois**. Pour une fréquence hebdomadaire, vous pouvez choisir un ou plusieurs jours précis de la semaine ; pour une fréquence mensuelle, vous pouvez choisir **Mensuel le jour** *N* ou un motif relatif comme **Mensuel le** *deuxième mardi*.
+   - **Se termine** -- **Jamais**, **Le** à une **Date de fin** précise, ou **Après** un nombre donné d'**Occurrences**.
+
+   Consultez [Événements récurrents](./creating-calendars.md#repeating-events) pour plus de détails. Chaque date de la série est vérifiée pour détecter les conflits.
 5. Pour définir une fenêtre de réservation personnalisée (différente du début et de la fin de l'événement), activez **Fenêtre de réservation personnalisée** et saisissez **Réserver à partir de** et **Réserver jusqu'à**. Cela remplace les minutes de préparation et de rangement. Utilisez cette option lorsqu'une salle doit être accessible en dehors des heures indiquées pour l'événement.
 6. Cliquez sur **Enregistrer** pour soumettre la réservation.
 

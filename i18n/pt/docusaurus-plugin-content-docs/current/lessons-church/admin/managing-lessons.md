@@ -1,13 +1,13 @@
 ---
 title: "Gerenciando Lições"
-description: "Monte a estrutura de uma lição no admin do Lessons.church: locais, seções e ações por função (Say, Do, Note ou Play), texto para levar para casa e recursos."
+description: "Crie uma lição no admin do Lessons.church com nome, título, slug, descrição, resumo para os pais e trailer, depois adicione os locais que guardam o conteúdo."
 ---
 
 # Gerenciando Lições
 
 <div class="article-intro">
 
-As lições são as sessões individuais de ensino de um estudo. Cada lição representa o que acontece durante um único encontro de classe. É aqui que você desenvolve o conteúdo detalhado -- locais, seções, funções e ações -- que os voluntários usarão quando forem ensinar.
+As lições são as sessões individuais de ensino de um estudo. Cada lição representa o que acontece durante um único encontro de classe. Este guia cobre os detalhes da lição e os seus locais; as seções, funções e ações dentro de um local são explicadas em [Montando o conteúdo do local](./sections-roles-actions.md).
 
 </div>
 
@@ -21,14 +21,23 @@ As lições são as sessões individuais de ensino de um estudo. Cada lição re
 
 ## Criando uma Lição
 
-1. Acesse a área **Admin**, expanda o programa e o estudo, e encontre o estudo ao qual você deseja adicionar uma lição.
-2. Clique em **Adicionar Lição**.
-3. Digite um **Nome** e outros detalhes para a lição.
-4. Salve a lição.
+1. Abra **Admin**, clique no programa e clique no cartão do estudo para expandir as suas lições.
+2. Clique em **Adicionar lição a este estudo**.
+3. Preencha o formulário **Adicionar lição**:
+   - **Imagem da lição** -- Clique na caixa para enviar e recortar uma miniatura 16:9.
+   - **Publicada** -- **Não** oculta a lição do site público; **Sim** a publica.
+   - **Ordem** -- Posição dentro do estudo.
+   - **Nome da lição** -- Obrigatório. O rótulo curto, geralmente "Lição 1", "Lição 2" e assim por diante.
+   - **Título** -- O título descritivo, como "Jesus alimenta 5.000". Os cartões das lições mostram os dois.
+   - **Slug da URL** -- Digite um slug e clique em **Verificar** antes de salvar. O endereço completo da lição é mostrado depois da verificação.
+   - **Descrição** -- Texto do catálogo para professores que navegam pelo lessons.church. Aparece no cartão da lição e abaixo do título na página da lição.
+   - **Resumo para os pais** -- Veja abaixo.
+   - **URL de incorporação do vídeo** -- Endereço opcional de incorporação do trailer.
+4. Clique em **Salvar**. A lição aparece na lista do estudo; clique nela novamente para adicionar locais.
 
 ## Resumo para os Pais
 
-Cada lição tem uma seção opcional **Resumo para os pais** em Descrição. Estes campos são o que os pais veem em seu grupo do B1 após a aula (e na página de pais da sala de aula). Eles não são uma segunda descrição da lição.
+Cada lição tem um grupo opcional de campos **Resumo para os pais** abaixo da Descrição. Estes campos são o que os pais veem em seu grupo do B1 após a aula e na página pública da sala de aula. Eles não são uma segunda descrição da lição.
 
 | Campo | Finalidade |
 |---|---|
@@ -37,51 +46,32 @@ Cada lição tem uma seção opcional **Resumo para os pais** em Descrição. Es
 | **Pergunta** | Uma pergunta para o trajeto de carro que os pais podem fazer sem precisar de um PDF. |
 | **Observação opcional** | Extra (sugestão de oração, atividade em família). Markdown. Fica oculto quando vazio. |
 
-A ideia central e a pergunta são mais importantes do que uma visão geral. Deixe os quatro campos vazios se não tiver nada para os pais naquela semana — nada será exibido.
+A ideia central e a pergunta são mais importantes do que uma visão geral. Deixe os quatro campos vazios se não tiver nada para os pais naquela semana; nada é exibido.
 
-Não coloque conteúdo para os pais na **Descrição**. A Descrição é o texto do catálogo para professores que navegam pelas lições no lessons.church.
+Não coloque conteúdo para os pais na **Descrição**. A Descrição é o texto do catálogo para professores.
+
+## Editando ou excluindo uma lição
+
+Clique na linha da lição para abrir **Editar lição**, altere qualquer campo e clique em **Salvar**. Para remover uma lição, clique no botão **Excluir lição** (ícone de lixeira) e confirme.
 
 ## Entendendo a Estrutura da Lição
 
 Cada lição é organizada em várias camadas:
 
-- **Locais** -- Diferentes versões da lição para diferentes faixas etárias ou contextos. Por exemplo, você pode ter um local "Maternal" e um local "Infantil" para a mesma lição.
+- **Locais** -- Diferentes versões da lição para diferentes faixas etárias ou contextos. Por exemplo, você pode ter um local "Maternal" e um local "Infantil" para a mesma lição. Igrejas escolhem um local ao agendar.
 - **Seções** -- Os segmentos dentro de um local, como "Boas-vindas", "Vídeo", "História Bíblica" e "Atividade". As seções controlam o fluxo do tempo da aula.
-- **Funções e Ações** -- Dentro de cada seção, você atribui funções (por exemplo, "Professor Principal" ou "Líder de Pequeno Grupo") e dá a cada função ações específicas.
-
-## Tipos de Ação
-
-Há quatro tipos de ações que você pode atribuir a uma função dentro de uma seção:
-
-- **Falar** -- Texto que o voluntário deve dizer ou parafrasear para a classe.
-- **Fazer** -- Uma atividade física ou instrução a ser executada.
-- **Observação** -- Informações de contexto ou um lembrete para o voluntário (não é lido em voz alta).
-- **Tocar** -- Um clipe de vídeo ou áudio a ser reproduzido durante a seção.
+- **Funções e Ações** -- Dentro de cada seção, você atribui funções (por exemplo, "Líder" ou "Líder de Pequeno Grupo") e dá a cada função ações específicas.
 
 ## Adicionando um Local
 
-1. Abra a lição na visualização de administração.
+1. Abra a lição e clique na aba **Locais** no seu painel. (A aba fica disponível depois que a lição for salva.)
 2. Clique em **Adicionar Local**.
-3. Digite um nome para o local (por exemplo, "Maternal" ou "Infantil").
-4. Salve. Agora você pode adicionar seções a este local.
+3. Informe a **Ordem** e um **Nome do local** (por exemplo, "Maternal" ou "Infantil") e clique em **Salvar**.
+4. O local aparece na lista **Locais**. Clique no ícone **Editar local** (lápis) para renomear, reordenar ou excluir, ou clique no nome do local para abrir a página de estrutura e começar a adicionar seções. Veja [Montando o conteúdo do local](./sections-roles-actions.md).
 
-## Adicionando Seções e Ações
+## Arquivos no nível da lição
 
-1. Expanda um local para ver suas seções.
-2. Clique em **Adicionar Seção** e dê a ela um nome (por exemplo, "Boas-vindas").
-3. Dentro da seção, clique em **Adicionar Ação**.
-4. Escolha a **função**, o **tipo de ação** (Falar, Fazer, Observação ou Tocar) e digite o conteúdo.
-5. Salve.
-
-Repita este processo para montar o fluxo completo da lição.
-
-## Enviando Recursos no Nível da Lição
-
-Você pode anexar materiais para download diretamente a uma lição -- por exemplo, uma folha de atividades ou uma página para colorir específica daquela semana.
-
-1. Abra a lição na visualização de administração.
-2. Acesse a seção **Recursos**.
-3. Envie seus arquivos.
+Clique na aba **Arquivos** para anexar a mídia e os materiais imprimíveis da semana -- o vídeo de ensino, os slides, uma folha de atividades ou uma página para colorir. Os arquivos anexados aqui são oferecidos às ações Tocar e Baixar desta lição, no grupo **Lição**. Veja [Gerenciando arquivos e mídia](./managing-files.md).
 
 :::tip
 Monte a sua lição a partir da perspectiva do voluntário. Percorra as seções e ações na ordem e pergunte a si mesmo se um voluntário de primeira viagem conseguiria acompanhar sem qualquer outra preparação.
@@ -89,6 +79,7 @@ Monte a sua lição a partir da perspectiva do voluntário. Percorra as seções
 
 ## Artigos Relacionados
 
-- [Gerenciando Programas](./managing-programs.md) -- Configure o contêiner curricular de nível superior
+- [Montando o conteúdo do local](./sections-roles-actions.md) -- Preencha um local com seções, funções e ações
+- [Gerenciando arquivos e mídia](./managing-files.md) -- Envie os vídeos e materiais imprimíveis da lição
 - [Gerenciando Estudos](./managing-studies.md) -- Organize as lições em grupos de estudo
 - [Estatísticas](./statistics.md) -- Acompanhe como suas lições estão sendo usadas

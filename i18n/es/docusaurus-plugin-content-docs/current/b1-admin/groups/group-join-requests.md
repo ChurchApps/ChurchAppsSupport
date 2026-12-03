@@ -41,12 +41,14 @@ Cuando un grupo usa la política **Solicitud**, todos los intentos de unión pas
 2. Haga clic en el nombre del grupo
 3. La sección **Miembros** muestra cuántas solicitudes están pendientes (por ejemplo, "1 pendiente"). Haga clic en **Todos los miembros**: las solicitudes pendientes de este grupo aparecen bajo **Solicitudes pendientes** en la parte superior de la lista de miembros
 
+Los líderes también pueden aprobar o rechazar solicitudes en B1.church, sin abrir B1 Admin: una lista **Solicitudes para unirse** aparece en la parte superior de la sección **Miembros** de la página del grupo. Consulte [Aprobar solicitudes como líder](../../b1-church/groups/join-requests.md#approving-requests-as-a-leader).
+
 ### Para administradores {#for-administrators}
 
 Los administradores con permisos de gestión de grupos pueden ver las solicitudes pendientes de todos los grupos:
 
 1. En el menú Jump, elija **Personas > Grupos**
-2. Haga clic en el botón **solicitudes pendientes** del encabezado de la página (por ejemplo, "3 solicitudes pendientes"). Solo aparece cuando hay solicitudes en espera.
+2. Haga clic en el botón **solicitudes pendientes** del encabezado de la página (por ejemplo, "3 solicitudes pendientes"). Solo aparece para personas con **Editar miembros del grupo**, y solo cuando hay solicitudes en espera. También puede ir directamente a **/groups/pending**.
 3. La página **Solicitudes de unión pendientes** enumera todas las solicitudes pendientes de toda la iglesia, con el grupo al que cada persona quiere unirse junto a su nombre. Haga clic en **Grupos** en la parte superior de la página para regresar. Cuando no hay nada en espera, la página muestra **No hay solicitudes pendientes.**
 
 ## Revisar una solicitud de unión {#reviewing-a-join-request}

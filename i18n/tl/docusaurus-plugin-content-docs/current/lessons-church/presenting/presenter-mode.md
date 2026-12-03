@@ -1,53 +1,58 @@
 ---
 title: "Presenter Mode"
-description: "Patakbuhin ang aralin nang full-screen sa classroom projector o TV gamit ang Presenter Mode ng Lessons.church, at dumaan sa bawat section sa klase."
+description: "I-play ang mga video at slide ng aralin sa Lessons.church nang full screen sa projector o TV ng classroom gamit ang Start Lesson, at lumipat sa pagitan ng mga ito gamit ang arrow keys."
 ---
 
 # Presenter Mode
 
 <div class="article-intro">
 
-Ang Presenter Mode ay nagiging isang leksyon sa isang full-screen, projection-friendly display. Ito ay dinisenyo para sa pagpapakita ng lesson content sa mga classroom screen, projectors, o TVs upang ang lahat sa kwarto ay maaaring sumunod sa panahon ng class time.
+Ginagawang full-screen na slideshow ng Presenter Mode ang media ng aralin. Bawat video at slide na pinapatugtog ng aralin, ayon sa pagkakasunod-sunod nito, ay ipinapakita nang isa-isa sa itim na background para makita ng lahat sa kuwarto. Idinisenyo ito para sa computer ng classroom na nakakonekta sa projector o TV.
 
 </div>
 
 <div class="prereqs">
-<h4>Bago Kang Magsimula</h4>
+<h4>Bago Ka Magsimula</h4>
 
-- [I-schedule ang leksyon](../classrooms/scheduling-lessons.md) sa isang classroom, o mag-navigate sa isang leksyon sa pamamagitan ng [content library](../browsing/index.md)
-- Siguraduhin na ang iyong display (projector, TV, o monitor) ay konektado at na-configure
+- [I-iskedyul ang aralin](../classrooms/scheduling-lessons.md) sa isang classroom, o pumunta sa aralin sa pamamagitan ng [content library](../browsing/index.md)
+- Siguraduhing nakakonekta at naka-set ang iyong display (projector, TV, o monitor) sa mirror o extend ng iyong screen
 
 </div>
 
-## Pagpasok sa Presenter Mode
+## Pagsisimula ng Presentasyon {#starting-the-presentation}
 
-1. Buksan ang leksyon na gusto mong ipresenta.
-2. I-click ang **Present** button sa lesson page.
-3. Ang leksyon ay lumipat sa isang full-screen view na may black background at malaki, madaling basahin na text.
+1. Buksan ang aralin na gusto mong ipresenta at piliin ang tamang **Venue** sa sidebar.
+2. I-click ang **Start Lesson** sa itaas ng pahina.
+3. Lilipat ang browser sa full screen at ipapatugtog ang unang item. Awtomatikong nagpe-play ang mga video; nananatili ang mga slide hanggang lumipat ka.
 
-Kapag nasa Presenter Mode ka na, maaari kang gumalaw sa buong leksyon section sa section gamit ang on-screen navigation controls.
+## Paglipat sa Pagitan ng mga Item {#moving-between-items}
 
-## Ano Ang Hitsura Nito
+- Pindutin ang **right arrow** key, o i-click ang arrow button sa kanang gilid ng screen, para pumunta sa susunod na video o slide.
+- Pindutin ang **left arrow** key, o i-click ang arrow button sa kaliwang gilid, para bumalik.
+- Sumusunod ang pagkakasunod sa aralin: bawat **Play** action mula sa unang seksyon hanggang sa huli, kasama ang bawat slide ng slideshow at anumang karagdagang worship video. Walang ibang bahagi ng aralin (script, note, instruksiyon) ang ipinapakita, kaya panatilihing bukas ang iyong script sa ibang device o sa papel.
 
-Ang Presenter Mode ay gumagamit ng isang malinis, dark background upang ang content ay tumaas sa isang projected screen. Bawat section ng leksyon ay ipinapakita nang isa, na pinapanatili ang focus sa kasalukuyang aktibidad. Ang text, larawan, at video embeds ay lahat ay formatted upang mabasa mula sa kabaligtaran ng isang kwarto.
+## Pagtatapos ng Presentasyon {#ending-the-presentation}
 
-## Paggamit sa FreeShow
+I-click ang button na **X** sa kanang itaas, o pindutin ang **Escape** para lumabas sa full screen. Parehong ibabalik ka nito sa pahina ng aralin.
 
-Ang Lessons.church ay sumasaklaw sa [FreeShow](https://freeshow.app), isang libreng presentation application. Ang FreeShow ay maaaring mag-pull ng lesson content direkta mula sa Lessons.church, na nagpapahintulot sa iyo na isama ang lesson slides sa iyong umiiral na presentation workflow. Ito ay partikular na kapaki-pakinabang kung ginagamit mo na ang FreeShow para sa worship lyrics o announcements.
-
-## Paggamit sa FreePlay
-
-Ang **[FreePlay](https://freeplay.church)** ay nagpapahintulot sa iyo na ipakita ang mga leksyon sa isang TV nang walang hiwalay na computer. I-install ang app sa isang Android TV, Fire TV, o Apple TV device, ikonekta ito sa iyong Lessons.church classroom, at ang nakaplanong leksyon ay lilitaw awtomatiko. Ito ay isang mahusay na hands-free option para sa mga classroom na may isang dedicated screen. Tingnan ang [FreePlay docs](/docs/freeplay/) para sa setup.
-
-:::tip
-Kung gumagamit ka ng projector, siguraduhin na ang iyong display ay nakatakda sa mirror o extend sa projector bago pumasok sa Presenter Mode. Sinisiguro nito na ang full-screen view ay lumilitaw sa tamang screen.
+:::info
+Ang mga Vimeo video na minarkahan ng provider bilang looping (halimbawa, countdown o background loop) ay mauulit hanggang pindutin mo ang arrow key. Ang iba ay isang beses lamang na tumatakbo at pagkatapos ay naghihintay.
 :::
 
-## Paglabas sa Presenter Mode
+## Paggamit sa FreePlay {#using-with-freeplay}
 
-Upang iwanan ang Presenter Mode, pindutin ang **Escape** key o i-click ang exit button sa sulok ng screen. Babalik ka sa normal na lesson view.
+Hinahayaan ka ng **[FreePlay](https://freeplay.church)** na ipakita ang mga aralin sa TV nang walang hiwalay na computer. I-install ang app sa Android TV, Fire TV, o Apple TV device, ikonekta ito sa iyong simbahan, at awtomatikong lalabas ang nakaiskedyul na aralin para sa bawat classroom gamit ang parehong media na ipinapakita ng Presenter Mode. Magandang opsyong walang kamay ito para sa mga classroom na may nakalaang screen. Tingnan ang [FreePlay docs](/docs/freeplay/) para sa setup.
 
-## Related Articles
+## Paggamit sa FreeShow {#using-with-freeshow}
 
-- [Volunteer Guides](./volunteer-guides.md) -- Ibahagi ang role-specific instructions sa iyong team habang ipinipresenta
-- [Downloads at Materials](./downloads.md) -- I-print ang handouts at activity sheets upang suportahan ang presentation
+Nakakonekta ang Lessons.church sa [FreeShow](https://freeshow.app), isang libreng presentation application. Maaaring kunin ng FreeShow ang nilalaman ng aralin nang direkta mula sa Lessons.church, para maisama mo ang media ng aralin sa iyong kasalukuyang presentation workflow. Lalo itong kapaki-pakinabang kung gumagamit ka na ng FreeShow para sa worship lyrics o announcements.
+
+:::tip
+Bago ang klase, i-click muna ang buong presentasyon minsan. Tinitiyak nitong nale-load ang bawat video at makikita mo kung nasaan ang bawat slide sa aralin.
+:::
+
+## Mga Kaugnay na Artikulo
+
+- [Pagtingin ng mga Aralin](../browsing/viewing-lessons.md) -- Mag-preview ng indibidwal na video at slide mula sa pahina ng aralin
+- [Pagtuturo mula sa B1 App](./b1-teacher-view.md) -- Sinusundan ng mga volunteer ang script habang pinapatakbo mo ang media
+- [Downloads and Materials](./downloads.md) -- I-print ang mga handout at activity sheet bilang pandagdag sa presentasyon

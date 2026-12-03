@@ -1,13 +1,13 @@
 ---
 title: "Frivilligguider"
-description: "Sett opp rollespesifikke veiledninger i Lessons.church slik at hver frivillig bare ser sine egne steg, og skriv dem ut eller del dem før timen."
+description: "Finn hver frivilligrolles instruksjoner i en Lessons.church-leksjon, og skriv ut leksjonen i formatet Color Coded, Script eller Lessons.church til teamet ditt."
 ---
 
 # Frivilligguider
 
 <div class="article-intro">
 
-Hver leksjon i Lessons.church inkluderer guider tilpasset spesifikke frivilligroller. I stedet for å gi hver frivillig hele leksjonsplanen, kan du peke dem til en guide som bare viser instruksjonene som er relevante for deres rolle, noe som gjør ting enkelt og fokusert.
+Hver seksjon i en leksjon er skrevet som en rekke med handlingene Say, Do, Note og Play, organisert bak kulissene etter frivillig rolle. Denne guiden forklarer hvordan oppsettet fungerer, hvordan du skriver ut en leksjon til frivillige som foretrekker papir, og hvordan du sender riktig leksjon til riktige personer.
 
 </div>
 
@@ -26,39 +26,38 @@ Leksjoner er delt inn i **seksjoner** (for eksempel «Velkommen», «Bibelfortel
 - **Si** -- Skriptet tekst for den frivillige å lese eller parafrasere.
 - **Gjør** -- En fysisk handling eller aktivitet å utføre.
 - **Notat** -- Bakgrunnsinformasjon eller påminnelser for den frivillige (sies ikke høyt).
-- **Spill av** -- Et video- eller lydklipp å spille av for klassen.
+- **Spill av** -- En video eller et lysbilde å vise klassen.
 
-Når en frivillig åpner sin guide, ser de hver seksjon i rekkefølge med bare handlingene som er tildelt deres rolle. Dette gjør ting enkelt og fokusert.
+Læreplanleverandøren tildeler hver handling til en rolle (for eksempel «Leader» eller «Small Group Leader»), og handlingene for én rolle holdes samlet innenfor seksjonen. Leksjonssiden, B1-appen og utskriftsformatene viser handlingene i den rekkefølgen, men skriver ikke ut rollenavnene, slik at hele arenaen leses som én sammenhengende guide. Listen **Sections** i sidemenyen hopper mellom seksjonene. Koordinatorer kan se hvilken rolle som eier hver handling på siden **Customize Lesson**, som viser seksjoner, roller og handlinger som et tre.
 
-## Se en frivilligguide
+## Skrive ut en leksjon {#printing-a-lesson}
 
-1. Åpne leksjonen du vil forberede.
-2. Se etter listen over **roller** knyttet til leksjonens arena.
-3. Klikk på et rollenavn for å åpne guiden for den rollen.
+1. Åpne leksjonen og velg **Venue** for rommet.
+2. Klikk på **Print**-ikonet i sidemenyen. Dialogen **Print Preview** åpnes.
+3. Velg en **Format**-fane:
+   - **Color Coded** (standard) -- Hver seksjon lister sine handlinger gruppert etter type, med en etikett SAY, DO, NOTE eller PLAY ved siden av hver gruppe. Leksjonsbildet, navnene på studien og leksjonen, arenaen og beskrivelsen skrives ut øverst.
+   - **Script** -- Et kompakt skript med leksjonsoverskriften sentrert og hver seksjons handlinger i rekkefølge, stilet etter type.
+   - **Lessons.church** -- Seksjonskortene akkurat slik de vises på nettstedet.
+4. Klikk **Print** for å sende den til skriveren eller lagre den som PDF, og deretter **Close**.
 
-Guiden viser hver seksjon som en trinn-for-trinn-gjennomgang. Frivillige kan bla gjennom den på en telefon, nettbrett eller datamaskin under timen.
+Koordinatorer kan også skrive ut en planlagt leksjon fra portalen: åpne planoppføringen og klikk **Preview / Print**, som åpner leksjonen i Open Lesson Format Builder med samme knapp **Print Preview**.
 
-## Skrive ut guider
+## Dele leksjoner med frivillige
 
-Hvis de frivillige foretrekker en papirkopi, kan du skrive ut enhver guide direkte fra nettleseren.
-
-1. Åpne guiden for ønsket rolle.
-2. Bruk nettleserens **Skriv ut**-funksjon (**Ctrl+P** eller **Cmd+P**).
-3. Skriv ut siden eller lagre den som en PDF for å distribuere senere.
-
-:::tip
-Del guidelenker med de frivillige på forhånd slik at de kan gjennomgå instruksjonene sine før timen. En rask gjennomlesing i løpet av uken hjelper alle med å føle seg mer forberedt søndag morgen.
-:::
+- **Lenke til leksjonen** -- Kopier adressen til leksjonssiden og send den. Frivillige trenger ikke konto for å åpne den.
+- **Del siden for kommende leksjoner** -- Hvert klasserom har en offentlig side som lister de neste fire planlagte leksjonene. Se [Klasseromssider, feeder og B1-grupper](../classrooms/sharing-and-feeds.md).
+- **Bruk B1-appen** -- Knytt klasserommet til et frivillig team, og teammedlemmene åpner gjeldende leksjon fra fanen **Lessons**. Se [Undervise fra B1-appen](./b1-teacher-view.md).
 
 ## Flere roller
 
-Noen leksjoner har flere roller -- for eksempel en hovedlærer, en smågruppeleder og en teknisk frivillig. Hver rolle har sin egen guide, slik at du kan ha like mange spesialiserte guider som leksjonen krever.
+Noen leksjoner har flere roller -- for eksempel en hovedlærer, en smågruppeleder og en teknisk frivillig. Fordi handlingene deres er gruppert sammen, kan en utskriftskopi markeres én gang per person. For å se nøyaktig hvilke handlinger som hører til hvilken rolle, åpner du leksjonens side **Customize** fra klasseromsplanen.
 
 :::info
-Hvis en rolle ikke gjelder for klasserommet ditt, kan du skjule den ved hjelp av [tilpasningsfunksjonene](../customization/customizing-lessons.md) slik at de frivillige bare ser rollene som er relevante.
+Hvis en rolle ikke gjelder for klasserommet ditt, kan du fjerne den ved hjelp av [tilpasningsfunksjonene](../customization/customizing-lessons.md), slik at handlingene forsvinner fra leksjonen i B1-appen.
 :::
 
 ## Relaterte artikler
 
-- [Presentasjonsmodus](./presenter-mode.md) -- Vis leksjonen på en skjerm mens frivillige følger sine guider
+- [Presentasjonsmodus](./presenter-mode.md) -- Vis leksjonens medier på en skjerm mens frivillige følger sine guider
 - [Nedlastinger og materiell](./downloads.md) -- Skriv ut aktivitetsark og utdelingsark for klassen din
+- [Verktøy for åpent leksjonsformat](../admin/open-lesson-tools.md) -- Builderen som åpnes fra Preview / Print

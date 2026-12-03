@@ -37,17 +37,25 @@ Se la tua chiesa ha più di un sito web, usa il selettore del sito in cima alla 
 
 ## Costruire il contenuto di un blocco {#building-a-blocks-content}
 
-1. Fai clic sul nome del blocco, oppure su **Modifica** nella sua riga. Il blocco si apre nell'[editor di pagina](./page-editor.md).
-2. Aggiungi e formatta i contenuti come faresti in una pagina, partendo da una sezione.
-3. Le modifiche si salvano automaticamente. Fai clic su **Esci** nella barra degli strumenti per tornare all'elenco dei Blocchi.
+1. Fai clic sul nome del blocco, oppure su **Modifica** nella sua riga. Il blocco si apre nell'[editor di pagina](./page-editor.md) con l'etichetta **Blocco** e il nome del blocco nella barra degli strumenti, e l'area dei contenuti è etichettata **Anteprima blocco**.
+2. Aggiungi e formatta i contenuti come faresti in una pagina:
+   - Per un blocco **Sezione/i**, aggiungi una o più sezioni (da un modello o vuote) e riempile.
+   - Per un blocco **Elemento/i**, non ci sono sezioni da aggiungere. Fai clic su **Aggiungi contenuto** e trascina gli elementi direttamente nell'area **Anteprima blocco**; il layout del blocco deriva dalla sezione in cui viene inserito in ciascuna pagina.
+3. Fai clic su **Esci** nella barra degli strumenti per tornare all'elenco dei Blocchi. Le modifiche a un blocco vanno online su ogni pagina che lo usa non appena vengono salvate; i blocchi non hanno una bozza né un proprio flusso di pubblicazione.
 
 ## Usare un blocco in una pagina {#using-a-block-on-a-page}
 
 1. Apri una pagina nell'[editor di pagina](./page-editor.md) e fai clic su **Aggiungi contenuto**.
 2. Seleziona la scheda **Blocchi** nel pannello **Aggiungi elementi**. (La scheda compare solo quando hai almeno un blocco.)
-3. Trascina il blocco nella pagina: un blocco di elementi dentro una sezione, oppure un blocco di sezioni tra due sezioni.
+3. Trascina il blocco nella pagina: un blocco di elementi (l'icona dei widget, descritta come **Blocco di elementi riutilizzabile**) dentro una sezione, oppure un blocco di sezioni (l'icona delle righe impilate, **Sezione riutilizzabile**) tra due sezioni.
 
-La pagina mostra il contenuto attuale del blocco. Per cambiarlo, modifica il blocco stesso dalla pagina **Blocchi**; ogni pagina che lo usa si aggiorna.
+La pagina mostra il contenuto attuale del blocco. Per cambiarlo, modifica il blocco stesso dalla pagina **Blocchi**; ogni pagina che lo usa si aggiorna. Selezionando un blocco inserito in una pagina, nelle sue impostazioni compare solo un menu a tendina **Blocco**, per sostituirlo con un altro blocco.
+
+Puoi anche trasformare una sezione esistente in un blocco: apri le impostazioni della sezione e fai clic su **Converti in** (vedi [Stili delle sezioni](./page-editor.md#section-styles)). Questo copia la sezione in un nuovo blocco di sezione e lascia l'originale nella pagina. I blocchi di elementi possono anche essere mostrati dall'elemento **Streaming** quando non sei in diretta: imposta il suo **Contenuto offline** su **Blocco**.
+
+## Il piè di pagina del sito è un blocco {#your-site-footer-is-a-block}
+
+Il piè di pagina in fondo a ogni pagina **Intestazione e piè di pagina** è un blocco speciale che non compare nell'elenco dei Blocchi. Aprilo da **Piè di pagina del sito** in [Aspetto](./appearance.md#site-footer), oppure dal menu **Altro** (⋮) dell'editor con **Modifica piè di pagina del sito** mentre modifichi una qualsiasi pagina. La prima volta che lo apri, B1 crea per te un blocco vuoto chiamato **Piè di pagina del sito**; finché non aggiungi sezioni, il tuo sito mostra un piè di pagina predefinito con il logo per sfondo scuro, il nome della chiesa e l'indirizzo.
 
 ## Rinominare o eliminare un blocco {#renaming-or-deleting-a-block}
 

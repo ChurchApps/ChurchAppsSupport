@@ -15,7 +15,7 @@ Los conteos totales le permiten registrar un número simple de asistencia total 
 <h4>Antes de comenzar</h4>
 
 - Sus campus, servicios y horarios de servicio deben estar configurados. Consulte [Configuración de asistencia](setup.md).
-- Para introducir un conteo total se requiere el permiso **Asistencia &gt; Editar**; para ver el informe de tendencia se requiere **Asistencia &gt; Ver**. Consulte [Roles y permisos](../settings/roles-permissions.md).
+- Para introducir un conteo total se requiere el permiso **Editar asistencia**; para ver el informe de tendencia se requiere **Ver asistencia**. Consulte [Roles y permisos](../settings/roles-permissions.md).
 
 </div>
 
@@ -35,7 +35,7 @@ Los conteos totales son una alternativa que solo guarda el total de [Registrar a
    - **Conteo total**: el número total de personas presentes (un número entero, 0 o más)
 4. Haga clic en **Guardar**.
 
-La tabla **Conteos totales recientes** junto al formulario muestra sus últimos registros con fecha, servicio, horario de servicio, grupo y cantidad. Haga clic en una fila para cargarla de nuevo en el formulario si necesita corregirla o eliminarla.
+La tabla **Conteos totales recientes** junto al formulario muestra sus registros con la **Fecha**, el **Servicio**, el **Horario de servicio**, el **Grupo** y el **Conteo total**. Haga clic en una fila para cargarla de nuevo en el formulario, que cambia su título a **Editar conteo total**; modifique los valores y haga clic en **Guardar**, haga clic en **Eliminar** y confírmelo para quitar el registro, o haga clic en **Cancelar** para volver a introducir uno nuevo. Después de cada guardado, el formulario conserva el servicio, el horario de servicio y la fecha que usó, para que pueda introducir el siguiente conteo más rápido.
 
 ## Informe de tendencia de conteo total {#headcount-trend-report}
 

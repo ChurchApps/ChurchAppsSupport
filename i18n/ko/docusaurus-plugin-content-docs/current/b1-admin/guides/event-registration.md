@@ -12,7 +12,7 @@ description: "B1 Admin에서 이벤트 등록 양식을 설정하여 참석자 �
 </div>
 
 :::info
-**이벤트 등록을 처리하는 두 가지 방법:** 이 가이드는 **양식 기반 등록**을 다룹니다. 자체 공개 링크, 사용자 지정 질문, 선택 결제 항목이 있는 Stand Alone 양식입니다. 캘린더에 있는 행사라면, 캘린더에 내장된 **행사 등록**을 대신 사용할 수 있습니다. [캘린더 만들기](../calendars/creating-calendars.md#enabling-event-registration)를 참조하세요. 이 방식은 구성원이 [B1.church나 B1 앱](../../b1-church/events/registering.md)에서 직접 신청할 수 있게 하며, 정원, 등록 시작일과 마감일, 대기자 명단, 양식의 선택 등록 질문, 가격이 있는 참석자 유형을 지원합니다([유료 등록](../calendars/paid-registrations.md) 참조).
+**이벤트 등록을 처리하는 두 가지 방법:** 이 가이드는 **양식 기반 등록**을 다룹니다. 자체 공개 링크, 사용자 지정 질문, 선택 결제 항목이 있는 Stand Alone 양식입니다. 캘린더에 있는 행사라면, 캘린더에 내장된 **행사 등록**을 대신 사용할 수 있습니다. [캘린더 만들기](../calendars/creating-calendars.md#enabling-event-registration)를 참조하세요. 이 방식은 구성원이 [B1.church나 B1 앱](../../b1-church/events/registering.md)에서 직접 신청할 수 있게 하며, 정원, 등록 시작일과 마감일, 대기자 명단, 양식의 선택 등록 질문, 가격이 있는 참석자 유형을 지원합니다([유료 등록](../calendars/paid-registrations.md) 참조). 캘린더 행사 등록은 보증금, 현금이나 수표로 나중에 결제하는 옵션, 사용자 지정 확인 이메일 문구, 잔액 알림 이메일, 명단에서의 결제 및 환불 기록도 지원하며, 이전 행사의 설정 전체를 복사할 수도 있습니다. 직원은 [등록 페이지](../calendars/managing-registrations.md)에서 신청을 처리합니다.
 :::
 
 <div class="prereqs">

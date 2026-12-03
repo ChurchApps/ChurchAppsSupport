@@ -35,7 +35,7 @@ Du kan tilpasse farger for begge modusene uavhengig av hverandre.
 2. Klikk på **Utseende**
 3. I listen **Stilinnstillinger** klikker du på **Navigasjon**
 
-Redigeringsverktøyet **Navigasjonsstil** har to kort: **Topptekst (solid)** og **Topptekst over hovedbilde (gjennomsiktig)**.
+Redigeringsverktøyet **Navigasjonsstil** har to kort: **Topptekst (solid)** og **Topptekst over hovedbilde (gjennomsiktig)**. Hvis menigheten din har mer enn ett nettsted, tilhører disse fargene nettstedet som er valgt i nettstedsvelgeren øverst på siden Utseende.
 
 ## Konfigurere solid navigasjon {#configuring-solid-navigation}
 

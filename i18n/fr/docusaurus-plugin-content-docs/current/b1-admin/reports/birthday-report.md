@@ -41,6 +41,16 @@ La procédure est la même : dans la section **Démographie**, cochez plutôt (o
 Ces deux listes proviennent des champs de date de naissance et d'anniversaire de mariage du profil de chaque personne. Si quelqu'un n'apparaît pas, il suffit d'ajouter la date à son profil.
 :::
 
+## Le rapport Anniversaires de naissance par mois {#the-birthdays-by-month-report}
+
+B1 propose aussi un rapport **Anniversaires de naissance par mois** prêt à l'emploi. Il ne figure pas dans les menus : rendez-vous directement à l'adresse **admin.b1.church/reports/birthdays** (ajoutez-la à vos favoris). Vous devez avoir l'autorisation de consulter les Personnes.
+
+1. Dans le panneau **Filtrer le rapport**, choisissez le **Mois**. Vous pouvez éventuellement choisir un **Groupe** pour ne lister que les membres d'une classe ou d'un groupe, comme une classe d'enfants.
+2. Cliquez sur **Exécuter le rapport**.
+3. Le tableau des résultats affiche l'**Anniversaire** et le **Nom** de chaque personne. Utilisez l'icône d'impression pour l'imprimer.
+
+Le rapport affiche les mêmes personnes que le filtre **Mois de naissance** ci-dessus, mais sous forme de tableau simple et imprimable, sans colonne à configurer, ce qui en fait le choix le plus rapide pour une liste destinée au bulletin. La recherche Personnes est préférable si vous souhaitez aussi voir les âges, écrire aux personnes ou enregistrer la recherche comme une [liste](../people/lists.md). Le rapport correspondant **Anniversaires de mariage par mois** se trouve à l'adresse **/reports/anniversaries** ; voir [Le rapport des anniversaires par mois](./anniversary-report.md#the-anniversaries-by-month-report).
+
 :::info
-Les versions antérieures de B1 Admin proposaient un rapport distinct des anniversaires depuis le menu. Ce lien a été supprimé : les filtres de recherche Personnes ci-dessus sont désormais la méthode à utiliser, et ils couvrent aussi les anniversaires de mariage.
+Les versions antérieures de B1 Admin proposaient un lien vers le rapport des anniversaires depuis le menu. Ce lien a été supprimé : accédez au rapport par son adresse, ou utilisez les filtres de recherche Personnes ci-dessus, qui couvrent aussi les anniversaires de mariage.
 :::

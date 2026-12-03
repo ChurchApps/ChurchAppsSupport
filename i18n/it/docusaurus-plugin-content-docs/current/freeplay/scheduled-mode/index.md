@@ -12,7 +12,7 @@ La Modalità pianificata permette a una TV FreePlay di funzionare da sola. Crei 
 </div>
 
 :::tip
-FreePlay Admin usa il tuo accesso ChurchApps, lo stesso che usi per B1 Admin. Non c'è nessun account separato da creare.
+FreePlay Admin usa il tuo accesso ChurchApps, lo stesso che usi per B1 Admin. Non c'è nessun account separato da creare. Vedi [Orientarsi in FreePlay Admin](./getting-around-freeplay-admin.md) per l'accesso e per orientarsi tra le pagine.
 :::
 
 ## Come funziona nel complesso
@@ -33,7 +33,7 @@ Quando non è programmato nulla, gli schermi di un gruppo riproducono il suo **l
 
 Una voce del calendario può comunque riprodurre un piano di servizio. Scegli il tipo di piano sotto **Piani di servizio** quando aggiungi una programmazione, e lo schermo riproduce il piano attualmente attivo in B1 Admin in quella settimana. Questo include le lezioni di GO! Curriculum, anche quelle che hai personalizzato nel piano. Lo schermo usa l'accesso a GO! Curriculum collegato al ministero del tipo di piano in B1 Admin, oppure la connessione a GO! Curriculum della chiesa se il ministero non ne ha una.
 
-## Per iniziare
+## Per iniziare {#getting-started}
 
 Finché non avrai completato ciascuno di questi passaggi, la pagina **Schermi** mostra una lista di controllo **Per iniziare** con un collegamento per ogni passo:
 
@@ -45,11 +45,12 @@ Finché non avrai completato ciascuno di questi passaggi, la pagina **Schermi** 
 Clicca su **Nascondi** per chiudere la lista di controllo.
 
 :::tip
-Premi **Ctrl+K** (**⌘K** su un Mac), oppure clicca sulla casella di ricerca nell'intestazione, per aprire la barra dei comandi. Da lì puoi andare su qualsiasi pagina o avviare un'azione come **Abbina schermo**, **Aggiungi playlist** o **Aggiungi programmazione**.
+Premi **Ctrl+K** (**⌘K** su un Mac), premi **/**, oppure clicca sulla casella di ricerca nell'intestazione, per aprire la barra dei comandi. Da lì puoi andare su qualsiasi pagina o avviare un'azione come **Abbina schermo**, **Aggiungi playlist** o **Aggiungi programmazione**. Vedi [Orientarsi in FreePlay Admin](./getting-around-freeplay-admin.md#the-command-palette).
 :::
 
 ## In questa sezione
 
+- **[Orientarsi in FreePlay Admin](./getting-around-freeplay-admin.md)** - Accedi, trova le quattro pagine e usa la barra dei comandi
 - **[Abbinare uno schermo](./pairing-a-screen.md)** - Mostra il codice sulla TV e abbinalo in FreePlay Admin
 - **[Gestire schermi e gruppi](./managing-screens.md)** - Controlla stato e download, e organizza gli schermi in gruppi
 - **[Collegare i provider e creare playlist](./building-playlists.md)** - Collega le fonti di contenuti e crea loop di immagini e video

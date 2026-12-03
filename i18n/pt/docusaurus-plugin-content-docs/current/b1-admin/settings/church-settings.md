@@ -74,7 +74,7 @@ O B1 usa esse fuso horário para os horários de toda a igreja, como os lembrete
 A configuração **Região** controla como datas e horários são escritos em todo o B1. Por padrão, as datas usam o formato dos Estados Unidos (por exemplo, "Sep 28, 2026" e "9/28/2026"). Igrejas fora dos EUA podem trocar para o formato local -- por exemplo, escolhendo Inglês (Reino Unido), as datas aparecem como "28 Sept 2026" e "28/09/2026".
 
 1. Na página Configurações, clique em **Região** na lista à esquerda e depois em **Editar** na seção **Região**.
-2. Escolha sua região na lista suspensa **Região**. Cada opção mostra uma data de exemplo, para que você veja exatamente como as datas ficarão.
+2. Escolha sua região na lista suspensa **Região**. Cada opção mostra uma data de exemplo, para que você veja exatamente como as datas ficarão. As opções são Inglês (Estados Unidos, Reino Unido, Austrália, Canadá), Alemão (Alemanha), Francês (França), Espanhol (Espanha, México), Português (Brasil), Holandês (Países Baixos) e Húngaro (Hungria).
 3. Clique em **Salvar**.
 
 A seção Região então mostra a região selecionada, um exemplo do **Formato de data** e o formato dos seus **Números de telefone**.
@@ -109,7 +109,7 @@ Conecte um provedor de SMS para enviar mensagens de texto a uma pessoa ou a um g
    - **Clearstream** -- digite uma **Chave de API**. Crie uma em Configurações da sua conta Clearstream, na seção Chaves de API.
    - **Text In Church** -- digite uma **Chave de API**. Peça antes ao suporte do Text In Church o acesso à API para desenvolvedores e depois crie uma chave em Configurações da conta > seção API para desenvolvedores.
    - **Nalo Solutions** (Gana) -- digite a chave de autenticação da sua conta Nalo Solutions como **Chave de API**, e um **ID do remetente** (até 11 caracteres) aprovado pela Nalo para a sua conta.
-   - **Twilio** -- use a conta Twilio da sua igreja; a Twilio cobra diretamente de você. Copie o **Account SID** e o **Auth Token** do [Console da Twilio](https://console.twilio.com) e digite um **Número de origem** -- um número de telefone da Twilio registrado para A2P 10DLC, em um formato como `+15551234567`. Depois de salvar, cole a URL do webhook de mensagens recebidas (veja abaixo) no webhook **Quando uma mensagem chegar** do número na Twilio, para que as respostas STOP também sejam registradas no B1.
+   - **Twilio** -- use a conta Twilio da sua igreja; a Twilio cobra diretamente de você. Copie o **Account SID** e o **Auth Token** do [Console da Twilio](https://console.twilio.com) e digite um **Número de origem** -- um número de telefone da Twilio registrado para A2P 10DLC, em um formato como `+15551234567` (um SID de Messaging Service da Twilio também funciona aqui). Depois de salvar, cole a URL do webhook de mensagens recebidas (veja abaixo) no webhook **Quando uma mensagem chegar** do número na Twilio, para que as respostas STOP também sejam registradas no B1.
 3. Clique em **Salvar**.
 
 Para parar de enviar SMS, defina o **Provedor** como **Nenhum** e salve. Isso remove o provedor salvo.
@@ -159,7 +159,7 @@ Isto afeta apenas os novos envios para os Arquivos do seu site e áreas de conte
 
 ## Doações {#giving}
 
-A seção **Doações** conecta o seu provedor de pagamentos e define a moeda da sua igreja para as doações online e as inscrições pagas. Veja [Configuração de doações online](../donations/online-giving-setup.md). Ela só aparece para as pessoas que podem editar as configurações de doações.
+A seção **Doações** conecta o seu provedor de pagamentos e define a moeda da sua igreja para as doações online e as inscrições pagas. Veja [Configuração de doações online](../donations/online-giving-setup.md) para o passo a passo e a [Referência das configurações de doações](../donations/giving-settings.md) para cada campo de provedor, taxa e recibo. Ela só aparece para as pessoas que podem editar as configurações de doações.
 
 ## Check-in {#check-in}
 

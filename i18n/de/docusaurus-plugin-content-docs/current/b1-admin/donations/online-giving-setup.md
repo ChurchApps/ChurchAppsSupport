@@ -69,11 +69,25 @@ Spendende auf der öffentlichen Gebeseite können **Anonym geben** ankreuzen. Ei
 
 Schlägt eine wiederkehrende Gabe über Stripe fehl (etwa wegen einer abgelaufenen oder abgelehnten Karte), erscheint die fehlgeschlagene Belastung unter **Spenden > Fehlgeschlagene Gaben** mit dem Spendenden, dem Betrag, dem Datum und dem Grund, den das Gateway angegeben hat. Klicken Sie auf **Erneut versuchen**, um die Belastung erneut auszuführen, sobald der Spendende seine Zahlungsmethode aktualisiert hat.
 
-B1 schickt dem Spendenden außerdem eine E-Mail, wenn die Belastung fehlschlägt, und erneut drei und sieben Tage später, falls sie immer noch nicht durchgegangen ist. Die E-Mail enthält einen Link, mit dem die Zahlungsmethode in B1.church aktualisiert werden kann.
+B1 schickt dem Spendenden außerdem eine E-Mail, wenn die Belastung fehlschlägt, und erneut drei und sieben Tage später, falls sie immer noch nicht durchgegangen ist. Die E-Mail enthält einen Link, mit dem die Zahlungsmethode in B1.church aktualisiert werden kann. Siehe [Fehlgeschlagene wiederkehrende Gaben](failed-gifts.md) für die Seite, die E-Mails und das Bedienfeld **Fehlgeschlagene Ereignisse** auf der Seite Stapel.
 
 :::info
 Hat Ihre Kirche Stripe eingerichtet, bevor diese Funktion existierte, öffnen Sie **Einstellungen** > **Spenden**, klicken Sie auf Bearbeiten und einmal auf **Speichern**. Dadurch wird der Stripe-Webhook aktualisiert, sodass fehlgeschlagene Belastungen an B1 gemeldet werden.
 :::
+
+## Verlorene Rückbuchungen (Stripe)
+
+Bestreitet ein Spendender bei seiner Bank eine Kartenspende und meldet Stripe, dass die Kirche die Rückbuchung **verloren** hat, markiert B1 die Gabe als **Erstattet**, genau wie eine Rückerstattung. Sie fällt dann aus den Spendenbescheinigungen, Summen und Berichten heraus. Rückbuchungen, die die Kirche gewinnt oder die anders enden, lassen die Gabe unverändert.
+
+:::info
+Hat Ihre Kirche Stripe vor November 2026 eingerichtet, öffnen Sie **Einstellungen** > **Spenden**, klicken Sie auf Bearbeiten und einmal auf **Speichern**. Dadurch wird der Stripe-Webhook aktualisiert, sodass B1 benachrichtigt wird, wenn eine Rückbuchung abgeschlossen ist.
+:::
+
+## Zahlungsmethoden einer wiederkehrenden Gabe
+
+Eine gespeicherte Karte oder ein Bankkonto lässt sich nicht löschen, solange eine aktive wiederkehrende Gabe des Spendenden darüber belastet wird. Der Versuch zeigt die Meldung „This payment method is used by a recurring gift. Move the gift to another payment method, then delete this one.“ Dies gilt für Mitarbeitende, die die Zahlungsmethoden eines Spendenden verwalten, ebenso wie für Mitglieder. Bearbeiten Sie zuerst die wiederkehrende Gabe, sodass sie eine andere Methode nutzt, oder kündigen Sie sie, und löschen Sie dann die alte Methode.
+
+Diese Prüfung funktioniert für Stripe, Kingdom Funding und Paystack. Bei PayPal kann B1 nicht nachsehen, welche Methode eine wiederkehrende Gabe nutzt, daher wird das Löschen wie bisher ausgeführt.
 
 ## Eine Spendenseite zu Ihrer B1.church-Seite hinzufügen {#adding-a-donation-page-to-your-b1church-site}
 
@@ -92,7 +106,9 @@ Ihre Gebe-URL finden Sie in **B1 Admin**: Klicken Sie auf das Symbol **Einstellu
 
 `https://yoursubdomain.b1.church/donate`
 
-Teilen Sie diesen Link auf Ihrer Website, in E-Mails oder im Gemeindebrief, damit Mitglieder wissen, wo sie online geben können.
+Teilen Sie diesen Link auf Ihrer Website, in E-Mails oder im Gemeindebrief, damit Mitglieder wissen, wo sie online geben können. Um das Spendenformular selbst auf einer Website zu zeigen, die Sie außerhalb von B1 hosten, siehe [B1 auf Ihrer eigenen Website einbetten](../website/embedding.md).
+
+Sie können auch oben unter **Spenden > Fonds** auf **Link zur Gebeseite** klicken, um diesen Link zu kopieren oder als QR-Code herunterzuladen (**PNG herunterladen**).
 
 ### Links mit voreingestelltem Fonds und Betrag {#links-with-a-preset-fund-and-amount}
 
@@ -102,13 +118,38 @@ Um Spendende direkt zu einem bestimmten Fonds zu führen, gehen Sie zu **Spenden
 
 Dieselben Parameter funktionieren im Element **Spenden-Link** des Website-Builders.
 
+### Links, die bei einer wiederkehrenden Gabe beginnen {#links-that-start-on-a-recurring-gift}
+
+Sowohl der Dialog **Gebe-Link** als auch der Dialog **Link zur Gebeseite** haben das Kästchen **Als wiederkehrende Gabe beginnen**. Wenn Sie es aktivieren, erhält der Link (und sein QR-Code) `recurring=1`, zum Beispiel:
+
+`https://yoursubdomain.b1.church/donate?fundId=FUND_ID&amount=25&recurring=1`
+
+Das Spendenformular öffnet sich dann mit ausgewähltem **Wiederkehrend** statt einmalig. Spendende sehen weiterhin beide Optionen und können vor dem Geben auf eine einmalige Gabe wechseln. Verwenden Sie dies für eine Schaltfläche „Monatlich geben“ oder einen QR-Code auf einer Zusagekarte.
+
+:::info
+Angemeldete Mitglieder werden von `/donate` auf ihre eigene Seite **Giving** weitergeleitet. Fonds, Betrag und die Auswahl für wiederkehrende Gaben aus dem Link werden übernommen, und das Spendenformular öffnet sich bereit zum Ausfüllen.
+:::
+
+Hat ein Fonds eine **Beschreibung** (festgelegt auf der Seite [Fonds](funds.md#fund-descriptions-on-the-giving-form)), wird sie unter dem Fonds angezeigt, wenn ein Spendender den Link dieses Fonds öffnet.
+
 ## Spendenbenachrichtigungen {#donation-notifications}
 
 Stripe sendet bei jeder eingegangenen Spende eine E-Mail-Benachrichtigung. Um die Adresse für Benachrichtigungen zu ändern, gehen Sie im Stripe-Dashboard auf Ihr Profil oben rechts, wählen Sie **Profil** und aktualisieren Sie Ihre E-Mail-Adresse.
 
+## E-Mails an Spendende {#donor-emails}
+
+B1 sendet dem Spendenden eigene E-Mails im Namen Ihrer Gemeinde, mit Ihrem **Logo für helle Hintergründe** oben. Für Online-Gaben benötigen Sie daher keinen separaten Quittungsprozess:
+
+- **Vielen Dank für Ihre Spende** -- wird an die E-Mail-Adresse der Gabe gesendet, sobald eine einmalige Gabe erfolgreich ist oder eine wiederkehrende Gabe eingerichtet ist. Sie listet jeden **Fonds** und **Betrag** auf; hat der Spendende die Bearbeitungsgebühr übernommen, kommt eine Zeile **Transaktionsgebühr** und die **Summe** hinzu. Bei einer wiederkehrenden Gabe zeigt sie außerdem das **Intervall** und das Startdatum und enthält den Link „Modify your subscription here!“ zur Seite Giving des Spendenden in B1.church. Anonyme Spendende erhalten sie ebenfalls, da sie trotzdem eine E-Mail-Adresse angeben.
+- **Ihre wiederkehrende Spende benötigt Aufmerksamkeit** und **Ihre wiederkehrende Spende wurde gekündigt** -- werden gesendet, wenn eine wiederkehrende Belastung fehlschlägt und wenn Stripe den Zeitplan schließlich kündigt. Siehe [Fehlgeschlagene wiederkehrende Gaben](failed-gifts.md#what-the-donor-receives).
+
+Gaben, die Sie von Hand in einem Stapel erfassen, lösen keine E-Mail aus. Drucken Sie für diese eine [Quittung](recording-donations.md#printing-a-receipt-for-one-gift), falls der Spendende eine möchte. Um Spendende mit eigenen Worten zu danken, verwenden Sie einen [Workflow](../serving/workflows.md#triggers) **Spende · Erstellt** mit einer E-Mail-Vorlage.
+
 ## Optionen für Bearbeitungsgebühren {#processing-fee-options}
 
-Sie können Spendenden die Möglichkeit geben, Bearbeitungsgebühren freiwillig zu übernehmen, damit Ihre Kirche den vollen Spendenbetrag erhält. Gehen Sie unter **Einstellungen > Spenden** auf Bearbeiten und aktivieren Sie den Schalter **Transaktionsgebühr** neben Ihren Schlüsseln. Die Sätze zur Berechnung der Gebühr finden Sie unter **Gebühren & Bescheinigungen**: **Pauschalsatz** und **Transaktionsgebühr** für Karten sowie bei Stripe-Bankgaben (ACH) einen Prozentsatz und eine **Obergrenze**. Sie beginnen mit den Standardsätzen Ihres Anbieters; ändern Sie sie, falls Ihre ausgehandelten Sätze abweichen, und klicken Sie dann auf **Speichern**.
+Spendende sehen auf dem Spendenformular immer ein Kästchen, mit dem sie die Bearbeitungsgebühr übernehmen können, damit Ihre Kirche den vollen Betrag erhält: „I'll generously add ... to cover the transaction fees so you can keep 100% of my donation.“ Damit das Übernehmen der Gebühr *verpflichtend* statt freiwillig ist, gehen Sie unter **Einstellungen > Spenden**, klicken Sie auf Bearbeiten und aktivieren Sie den Schalter **Transaktionsgebühr** neben Ihren Schlüsseln (sein Hilfetext lautet „Automatically forces users to cover the transaction fees“). Das Formular zeigt dann „Transaction fees of ... are applied.“, und die Gebühr wird immer zur Summe addiert.
+
+Die Sätze zur Berechnung der Gebühr finden Sie unter **Gebühren & Bescheinigungen**: **Flat Rate [ Credit Card ]** und **Transaction Fee [ Credit Card ]** für Karten sowie bei Stripe-Bankgaben (ACH) in US-Dollar **Flat Rate [ ACH ]** (ein Prozentsatz) und **Hard limit [ ACH ]**. Sie beginnen mit den Standardsätzen Ihres Anbieters; ändern Sie sie, falls Ihre ausgehandelten Sätze abweichen, und klicken Sie dann auf **Speichern**. Jedes Feld ist in der [Referenz der Spendeneinstellungen](giving-settings.md#processing-fee-rates) beschrieben.
 
 :::tip
 Machen Sie nach der Einrichtung eine kleine Testspende, um zu prüfen, dass alles funktioniert, bevor Sie die Online-Gaben Ihrer Gemeinde ankündigen.
@@ -155,6 +196,7 @@ Spendende schließen ihre Zahlung in einem gesicherten Paystack-Fenster ab und k
 
 ## Wie es weitergeht {#next-steps}
 
+- Schlagen Sie jedes Feld unter **Einstellungen > Spenden** in der [Referenz der Spendeneinstellungen](giving-settings.md) nach
 - Nutzen Sie den [Stripe-Import](stripe-import.md), um Online-Transaktionen in B1 Admin zu übernehmen, falls sie nicht automatisch synchronisiert werden
 - Prüfen Sie Ihre [Spendenberichte](donation-reports.md), um zu kontrollieren, dass Online-Spenden korrekt erscheinen
 - Erstellen Sie [Spendenbescheinigungen](giving-statements.md), die sowohl Online- als auch Offline-Spenden enthalten

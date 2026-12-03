@@ -63,7 +63,7 @@ Las entradas publicadas aparecen en `{yoursite}/blog`, 10 por página, con enlac
 Las entradas publicadas también pueden aparecer en una sección de **Noticias** en la pantalla de inicio de la aplicación de su iglesia, si lo activa; consulte [Secciones de la pantalla de inicio](../settings/mobile-app.md#home-screen-sections).
 
 :::info
-Las entradas de blog son un tipo de contenido distinto de las páginas normales del sitio web: no se crean en el [editor de páginas](./page-editor.md) y no aparecen en la lista de Páginas. Así la redacción del blog es rápida y se centra en escribir.
+Las entradas de blog son un tipo de contenido distinto de las páginas normales del sitio web: no se crean en el [editor de páginas](./page-editor.md) y no aparecen en la lista de Páginas. Así la redacción del blog es rápida y se centra en escribir. Hay un solo blog por iglesia: si tiene [más de un sitio web](./managing-pages.md#multiple-websites), las mismas entradas aparecen en `/blog` en cada uno de ellos.
 :::
 
 ## Agregar comentarios debajo de las entradas {#adding-comments-below-posts}

@@ -13,7 +13,7 @@ Tutto ciò a cui una terza parte può collegarsi passa attraverso un'unica API e
 
 ## Le superfici in sintesi
 
-Ci sono sei modi di entrare o uscire, e condividono tutti lo stesso livello di autenticazione:
+Ci sono sei modi di entrare o uscire che condividono lo stesso livello di autenticazione, più gli [incorporamenti](#embeds), che non usano alcuna credenziale:
 
 - **[REST API](../api/api-keys.md)** — l'intera superficie del prodotto, richiamabile con un bearer token da qualsiasi linguaggio.
 - **[Chiavi API](../api/api-keys.md)** — la credenziale più semplice: un token `cak_…` legato a una persona in una chiesa.
@@ -22,7 +22,7 @@ Ci sono sei modi di entrare o uscire, e condividono tutti lo stesso livello di a
 - **[Server MCP](../api/mcp.md)** — un wrapper orientato all'IA sull'API REST, disponibile su `/mcp`.
 - **[Provider di contenuti](../freeplay-content-provider.md)** — il percorso in ingresso per le librerie multimediali esterne verso FreePlay e le app B1.
 
-Tutto tranne i provider di contenuti è servito da un'unica API monolitica (il repository [Api](https://github.com/ChurchApps/Api)) i cui moduli sono montati su percorsi di base stabili — `/membership`, `/giving`, `/attendance`, `/content`, `/messaging`, `/doing`, `/reporting` e `/mcp`.
+Tutto tranne i provider di contenuti e gli incorporamenti è servito da un'unica API monolitica (il repository [Api](https://github.com/ChurchApps/Api)) i cui moduli sono montati su percorsi di base stabili — `/membership`, `/giving`, `/attendance`, `/content`, `/messaging`, `/doing`, `/reporting` e `/mcp`.
 
 ## Come si incastra tutto
 
@@ -30,9 +30,9 @@ Tutto tranne i provider di contenuti è servito da un'unica API monolitica (il r
    ┌─────────────────────┐                          ┌───────────────────────────────────────┐
    │  Third-party app     │   Bearer  cak_… / JWT    │              B1 API (Api)              │
    │  · server / SaaS     │ ───────────────────────▶ │  ┌─────────────────────────────────┐  │
-   │  · Zapier / Make     │                          │  │ CustomAuthProvider.getUser()    │  │
-   │  · Google Sheets     │                          │  │   cak_ key ─┐                    │  │
-   │  · CLI / scripts     │                          │  │   OAuth JWT ┴▶ Principal          │  │
+   │  · Zapier            │                          │  │ CustomAuthProvider.getUser()    │  │
+   │  · CLI / scripts     │                          │  │   cak_ key ─┐                    │  │
+   │                      │                          │  │   OAuth JWT ┴▶ Principal          │  │
    │  · AI client (MCP)   │ ─── POST /mcp ──────────▶ │  │   scopes filter → permissions[] │  │
    └─────────────────────┘                          │  └────────────────┬────────────────┘  │
              ▲                                        │                   ▼                    │
@@ -91,7 +91,7 @@ L'intera superficie del prodotto. Ogni endpoint autenticato accetta sia un JWT s
 
 ### Chiavi API
 
-Un token di accesso personale `cak_<prefix>.<secret>`, creato in **B1Admin → Impostazioni → Sviluppatore → Chiavi API**. Viene memorizzato solo un hash SHA-256; la chiave in chiaro viene mostrata una sola volta. Gestito su `/membership/apiKeys` (`Api/src/modules/membership/controllers/ApiKeyController.ts`). Ideale per gli script di una singola chiesa e per connettori come Zapier, Make e Google Sheets. → **[Chiavi API](../api/api-keys.md)**
+Un token di accesso personale `cak_<prefix>.<secret>`, creato in **B1Admin → Impostazioni → Sviluppatore → Chiavi API**. Viene memorizzato solo un hash SHA-256; la chiave in chiaro viene mostrata una sola volta. Gestito su `/membership/apiKeys` (`Api/src/modules/membership/controllers/ApiKeyController.ts`). Ideale per gli script di una singola chiesa e per connettori come Zapier. → **[Chiavi API](../api/api-keys.md)**
 
 ### OAuth 2.0 e App connesse
 
@@ -119,6 +119,10 @@ Il percorso dei contenuti in ingresso, nel pacchetto separato `Packages/content-
 
 **I piani annuali** utilizzano questo percorso. Un editore di curricoli (con `lessons.edit`) mantiene sequenze ordinate di settimane 1/2/3 nell'amministrazione di Lessons.church (tabelle `yearPlans` / `yearPlanWeeks` di LessonsApi, con `startMonth` facoltativo e `anchor` per settimana di `easter` / `christmas`); `GET /yearPlans/public` su LessonsApi serve in forma anonima i piani attivi, idratando il programma/studio/luogo di ogni settimana dall'albero delle lezioni. B1Admin, in **Servizio → Piani → Programma lezione → Applica piano annuale**, consuma quell'endpoint e scrive un piano DoingApi per ogni settimana inclusa (`providerId=lessonschurch`, `providerPlanId=/lessons/{programId}/{studyId}/{lessonId}/{venueId}`). I piani con `startMonth` risolvono le settimane ancorate rispetto all'anno scelto (Pasqua tramite il computo gregoriano, Natale come la domenica precedente o uguale al 25 dicembre) e riempiono gli intervalli tra di esse; i piani senza `startMonth` associano comunque la settimana N a `startDate + (N−1)×7` giorni. Le settimane provenienti da provider OLF esterni o con un percorso incompleto vengono saltate al momento dell'applicazione; le chiese modificano i piani risultanti come qualsiasi altro, e FreePlay riproduce ciò che è presente nel piano.
 
+### Incorporamenti {#embeds}
+
+Una chiesa può incorporare tre pagine di B1App nel proprio sito web: `/embed/donate`, `/embed/forms/{id}` e `/embed/calendar/{id}` (`B1App/src/app/[sdSlug]/embed/`). L'impostazione pubblica `embedDomains` elenca i nomi host di quel sito (fino a 10, letti da `parseEmbedDomains` in `B1App/src/helpers/embed.ts`, che B1Admin replica in `src/helpers/embedDomains.ts`). Per ogni nome host il middleware di B1App aggiunge `https://{host}` e `https://*.{host}` alla direttiva `frame-ancestors` della Content-Security-Policy, e solo su quelle tre rotte, che vengono confrontate esattamente; ogni altro percorso mantiene la policy predefinita. Le pagine vengono visualizzate in forma anonima (senza ripristino della sessione, analitiche o JavaScript personalizzato), vengono inviate con `X-Robots-Tag: noindex, nofollow` e inviano `{ type: "b1-embed-height", height }` alla finestra padre ogni volta che il loro contenuto cambia dimensione; lo snippet di `src/helpers/embedCode.ts` di B1Admin usa questo messaggio per dimensionare l'iframe. → **[Incorporare B1 nel proprio sito web](../../b1-admin/website/embedding.md)**
+
 ## Riepilogo
 
 | Superficie | Meccanismo di autenticazione | Direzione | Dove è implementata | Riferimento |
@@ -129,6 +133,7 @@ Il percorso dei contenuti in ingresso, nel pacchetto separato `Packages/content-
 | Webhook | Segreto per hook, firma HMAC-SHA256 | In uscita | `Api/src/shared/webhooks/` + `WebhookController.ts` | [Webhook](../api/webhooks.md) |
 | Server MCP | JWT `Bearer`, JWT OAuth (scoperto tramite `/.well-known`), o chiave `cak_…` | In ingresso (IA) | `Api/src/modules/mcp/` | [Server MCP](../api/mcp.md) |
 | Provider di contenuti | Per provider: nessuno / OAuth PKCE / device / form | Contenuti in ingresso | `Packages/content-providers/` | [Provider di contenuti](../freeplay-content-provider.md) |
+| Incorporamenti | Nessuna (pagine anonime; l'inclusione è limitata da `embedDomains`) | In uscita (pagine incluse) | `B1App/src/app/[sdSlug]/embed/` + `src/middleware.ts` | [Incorporamento](../../b1-admin/website/embedding.md) |
 
 ## Connettori predefiniti
 
@@ -136,8 +141,7 @@ Invece di costruire tutto da zero, ChurchApps offre connettori pronti sopra le s
 
 - **[Slack e Discord](/docs/b1-admin/integrations/slack-discord)** — un `connectorType` di tipo webhook trasforma l'envelope standard in un messaggio di chat; si configura interamente in B1Admin, senza un account di terze parti.
 - **[Mailchimp](/docs/b1-admin/integrations/services/mailchimp)** — un `connectorType` `mailchimp` che sincronizza le persone con un pubblico Mailchimp e associa l'appartenenza a gruppi/liste a dei tag (`Api/src/shared/webhooks/MailchimpConnector.ts`). A differenza dei connettori di chat, invia proprie richieste autenticate per evento (upsert/archiviazione/tag) invece di inviare un POST a un URL fornito dalla chiesa; la chiave API e l'id del pubblico sono conservati cifrati in `webhooks.connectorConfig`. Unidirezionale, solo campi di unione standard.
-- **[Zapier](/docs/b1-admin/integrations/zapier)** e **[Make](/docs/b1-admin/integrations/make)** — si attivano sugli eventi webhook e agiscono tramite la REST API; registrano il proprio webhook quando uno Zap/scenario viene attivato (richiede una chiave con `settings:write`). Il codice sorgente dell'app Zapier si trova nel repository `Integrations` in `zapier/` (Zapier CLI, distribuito con `zapier push`).
-- **[Google Sheets](/docs/b1-admin/integrations/google-sheets)** — un add-on con autenticazione tramite chiave API che esporta Persone / Donazioni / Gruppi / Presenze su richiesta.
+- **[Zapier](/docs/b1-admin/integrations/zapier)** — un trigger REST-hook per ogni evento webhook (tutti i 25, generati da una tabella `TRIGGERS` nell'ordine di `WebhookEvents.ts`), più azioni (creare e aggiornare una persona, aggiungere una donazione, aggiungere e rimuovere un membro di un gruppo, trovare una persona) e ricerche (trovare una persona, trovare un gruppo, trovare o creare una persona) che richiamano la REST API; registra il proprio webhook quando uno Zap viene attivato (richiede una chiave con `settings:write`). Il codice sorgente dell'app Zapier si trova nel repository `Integrations` in `zapier/` (Zapier CLI, distribuito con `zapier-platform push`).
 - **[Claude](/docs/b1-admin/integrations/claude)** e **[ChatGPT](/docs/b1-admin/integrations/chatgpt)** — client MCP puntati su `/mcp`.
 
 Per il tuo codice, **[`@churchapps/integration-sdk`](https://www.npmjs.com/package/@churchapps/integration-sdk)** (`Packages/integration-sdk`) racchiude tutto questo: un client REST tipizzato, un client OAuth (auth-code / refresh / device flow) e un verificatore di webhook HMAC con middleware Express.

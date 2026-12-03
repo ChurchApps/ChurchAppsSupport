@@ -67,6 +67,7 @@ Siga la guía [Registro de entrada](../attendance/check-in.md) para:
 1. Instale la aplicación B1 Checkin en una tableta para el registro de entrada por autoservicio
 2. Los miembros buscan su nombre y se registran ellos mismos y a su familia
 3. Los registros de asistencia del registro de entrada aparecen junto con los registros ingresados manualmente, sin ninguna diferencia en los datos
+4. Los registros de entrada en quiosco y por teléfono también guardan la hora de registro y quién registró a la familia, además de la hora de salida y quién recogió a cada niño. Consulte [Detalles del registro de entrada](../attendance/recording-attendance.md#check-in-details)
 
 :::info
 Para una configuración completa del ministerio infantil, incluidos el hardware y la configuración de la impresora, consulte la [Guía de registro de entrada infantil](./childrens-checkin.md).

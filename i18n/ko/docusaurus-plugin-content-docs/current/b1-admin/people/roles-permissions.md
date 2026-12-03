@@ -26,7 +26,7 @@ B1 Admin은 역할 기반 권한 시스템을 사용하여 팀의 각 사용자�
 각 역할은 다음을 포함하여 B1 Admin의 특정 영역에 대한 접근을 제어합니다:
 
 - **사람** -- 성도 프로필 보기 및 편집. 사람 기록의 메모 섹션에는 **Edit People**이 필요하며, 별도의 **View Confidential Notes** 권한이 기밀 메모 섹션(목회 돌봄, 개인 이력 등 민감한 메모용)에 대한 접근을 제어합니다. **View People Names Only**를 사용하면 전체 디렉터리에 접근하지 않고도 누군가 이름으로 사람을 찾을 수 있습니다(이름, 사진, 교인 상태만 보임). **View Attendance** 또는 **Edit Attendance**와 함께 사용하면 봉사자가 **Groups**를 열고 이름으로 반 명단을 볼 수 있습니다. **Edit Attendance**가 있으면 [출석을 기록](../attendance/recording-attendance.md)할 수도 있습니다. [이름만 보기](../settings/roles-permissions.md#people-names-only)를 참고하세요.
-- **헌금** -- 헌금과 재무 보고서 관리. **Enter Donations**는 집계 팀을 위한 더 좁은 옵션입니다. 이 권한이 있으면 헌금을 입력할 수 있지만, 아직 열려 있는 [배치](../donations/batches.md#who-can-change-a-batch)에만 입력할 수 있습니다.
+- **헌금** -- 헌금과 재무 보고서 관리. **Enter Donations**는 집계 팀을 위한 더 좁은 옵션입니다. 이 권한이 있으면 아직 열려 있는 [배치](../donations/batches.md#who-can-change-a-batch)를 열고 그 안에 헌금을 입력할 수 있으며, 마감된 배치는 이들에게 보이지 않습니다.
 - **출석** -- 출석 데이터 기록 및 보기
 - **양식** -- [맞춤 양식](../forms/creating-forms.md) 만들기 및 관리
 - **그룹** -- [그룹 구성원 자격](../groups/group-members.md)과 캘린더 관리
@@ -69,6 +69,6 @@ B1 Admin은 역할 기반 권한 시스템을 사용하여 팀의 각 사용자�
 - **그룹 리더** -- [그룹](../groups/creating-groups.md)에만 접근
 - **체크인 봉사자** -- [체크인 키오스크](../attendance/check-in.md)에 로그인하는 계정에 필요한 **Checkin** 출석 권한
 - **재무팀** -- [헌금](../donations/recording-donations.md)과 보고서 접근
-- **집계팀** -- **Enter Donations**와 **View Donations**. 봉사자가 헌금 요약을 보지 않고도 열린 배치에 헌금을 입력할 수 있습니다.
+- **집계팀** -- **Enter Donations**만. 봉사자가 마감된 배치, 헌금 요약, 헌금자 내역을 보지 않고도 열린 배치에 헌금을 입력할 수 있습니다.
 
 헌금 및 사람 권한에 대해 자세히 보려면 [역할 및 권한](../settings/roles-permissions.md)을 참고하세요.

@@ -69,4 +69,5 @@ A API usa módulos ES (`"type": "module"` no `package.json`). Certifique-se de q
 - **[Aplicativos conectados (OAuth)](./connected-apps.md)** -- Fluxo OAuth multi-inquilino para aplicativos de terceiros
 - **[Webhooks](./webhooks.md)** -- Envia notificações de eventos para sistemas externos
 - **[Servidor MCP](./mcp.md)** -- Endpoint do Model Context Protocol que expõe a API para assistentes de IA
+- **[Campos personalizados de pessoas](./custom-fields.md)** -- Definições de campos, os valores de cada pessoa e a filtragem de pessoas e listas por eles
 - **[Referência de endpoints](./endpoints/index.md)** -- Documentação REST completa de todos os módulos

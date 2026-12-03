@@ -15,14 +15,18 @@ Inhalte-Anbieter sind externe Dienste, die Lehrmaterialien, Videos und Bilder f�
 
 FreePlay umfasst derzeit folgende Anbieter:
 
-- **[Lessons.church](../../lessons-church/index.md)** - Kostenloser, quelloffener Lehrplan für die Kinderarbeit
-- **Bible Project** - Videos und Materialien zur Erkundung der Bibel
-- **SignPresenter** - Präsentations- und Beschilderungsinhalte für Kirchen
-- **B1.church** - Inhalte aus Ihrer eigenen B1-Kirchen-Einrichtung
-- **GO! Curriculum** - Lehrplan von gocurriculum.com, geordnet nach Altersgruppen (**Elementary** und **Preschool**), dann nach Sammlung und Lektion. Sie sehen nur die Altersgruppen und Videos, die in Ihrer Go-Mitgliedschaft enthalten sind
-- **Dropbox** - Bilder und Videos aus Ihrer eigenen Dropbox durchsuchen und abspielen
-- **Jesus Film Project** - Filme und Videoclips des Jesus Film Project
-- **OneDrive** - Bilder, Videos und Audiodateien aus Ihrem eigenen Microsoft OneDrive durchsuchen und abspielen
+- **SignPresenter** - Präsentations- und Beschilderungsinhalte für Kirchen. Verbindung über einen QR-Code und einen Kurzcode
+- **[Lessons.church](../../lessons-church/index.md)** - Kostenloser, quelloffener Lehrplan für die Kinderarbeit. Keine Anmeldung nötig
+- **B1.Church** - Der aktuelle Gottesdienstplan aus Ihrer eigenen B1-Admin-Einrichtung. Verbindung über einen QR-Code und einen Kurzcode; kann außerdem **Heutiger Plan** bereitstellen – siehe [Heutigen Plan abspielen](../plan-mode/playing-todays-plan.md)
+- **Bible Project** - Videos und Materialien zur Erkundung der Bibel. Keine Anmeldung nötig
+- **Dropbox** - Bilder und Videos aus Ihrer eigenen Dropbox durchsuchen und abspielen. Anmeldung über Ihr Telefon
+- **Jesus Film Project** - Filme und Videoclips des Jesus Film Project. Keine Anmeldung nötig
+- **GO! Curriculum** - Lehrplan von gocurriculum.com, geordnet nach Altersgruppen (**Elementary** und **Preschool**), dann nach Sammlung und Lektion. Sie sehen nur die Altersgruppen und Videos, die in Ihrer Go-Mitgliedschaft enthalten sind. Anmeldung über Ihr Telefon
+- **OneDrive** - Bilder, Videos und Audiodateien aus Ihrem eigenen Microsoft OneDrive durchsuchen und abspielen. Anmeldung mit Ihrem Microsoft-Konto über Ihr Telefon
+
+Die Karten erscheinen in dieser Reihenfolge auf dem Bildschirm **Inhalte-Anbieter**. Die Anmeldemethoden für jeden Anbieter finden Sie unter [Anbieter verbinden](./connecting-providers.md).
+
+Sie können auch einen eigenen Anbieter aus einer `.json`-Konfigurationsdatei mit der Karte **Anbieter hinzufügen** am Ende der Liste hinzufügen. Siehe [Eigenen Anbieter hinzufügen](./connecting-providers.md#adding-a-custom-provider).
 
 :::note
 Google Drive und FreeShow werden in der FreePlay TV-App nicht mehr angezeigt. Um Google Drive-Inhalte auf Ihren Fernsehern zu verwenden, verbinden Sie es in [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers), fügen Sie die Dateien einer Playlist hinzu und planen Sie diese Playlist.

@@ -21,16 +21,17 @@ Hvis noen besøker familien din og trenger å sjekke inn med husstanden din, kan
 
 ## Hvordan Legge til en Gjest
 
-1. Fra **husstandsgjennomgangsskjermen**, trykk på **Add Guest**-knappen under listen over husstandsmedlemmer.
-2. Skjemaet for å legge til gjest vises med to felt:
+1. Fra **husstandsgjennomgangsskjermen**, trykk på **Add a Guest** under listen over husstandsmedlemmer.
+2. Skjemaet **Add Guest** vises med disse feltene:
    - **First Name** -- Skriv inn gjestens fornavn.
    - **Last Name** -- Skriv inn gjestens etternavn.
-3. Trykk på **Add Guest**-knappen for å lagre.
+   - **Email** (valgfritt) -- Skriv inn gjestens e-postadresse slik at kirken kan følge opp. La feltet være tomt for å hoppe over det.
+3. Trykk på **Add Guest** for å lagre.
 
-Gjesten legges til i husstanden din og du kommer tilbake til husstandsgjennomgangsskjermen. Den nye gjesten vil vises i medlemslisten sammen med de andre familiemedlemmene dine.
+Gjesten legges til i husstanden din og du kommer tilbake til husstandsgjennomgangsskjermen. Den nye gjesten vises i medlemslisten sammen med de andre familiemedlemmene dine, med innsjekkingstypen allerede satt til **Guest**, slik at de teller mot eventuell gjestekapasitet i rommet og skrives ut som gjest på etiketter som er laget for å vise innsjekkingstypen. Hvis lagringen mislykkes, viser skjemaet **Couldn't add the guest. Please try again.**
 
 :::info
-Hvis gjestens navn samsvarer med noen som allerede er i systemet og ikke er et medlem, vil appen koble til den eksisterende posten i stedet for å opprette en duplikat. Dette bidrar til å holde kirkens database ren.
+Hvis gjestens navn samsvarer med noen som allerede er i systemet og ikke er et medlem, vil appen koble til den eksisterende posten i stedet for å opprette en duplikat. Dette bidrar til å holde kirkens database ren. E-posten lagres bare på en ny post; en eksisterende post endres ikke.
 :::
 
 ## Etter å ha Lagt til en Gjest

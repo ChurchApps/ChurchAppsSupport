@@ -132,6 +132,10 @@ Las personas eliminadas desaparecen de su directorio, sus grupos y sus búsqueda
 
 No puede seleccionarse a sí mismo, así que no puede eliminar ni editar masivamente su propio registro.
 
+## Deshacer una acción masiva {#undoing-a-bulk-action}
+
+**Set Membership Status**, **Set Marital Status**, **Set Gender**, **Set Directory Opt-Out**, **Set Campus**, **Add to Group**, **Remove from Group** y **Delete** se registran cada uno como un lote. Si una de ellas afectó a las personas equivocadas, un administrador con **Edit Church Settings** puede abrir **Settings > Batches**, buscar el lote (por ejemplo, *Bulk update 42 people*) y hacer clic en **Undo** dentro de los 30 días para devolver cada registro afectado a como estaba. Los registros que alguien haya editado desde la acción masiva se omiten. **Set Custom Field** y **Add to Workflow** no se registran como lotes. Consulte [Lotes de cambios](../settings/batches.md).
+
 
 ## Buenas prácticas {#best-practices}
 

@@ -21,9 +21,11 @@ As tarefas permitem atribuir itens de ação a pessoas ou grupos da sua igreja. 
 
 ## Visualizando tarefas {#viewing-tasks}
 
-No Menu de atalhos, escolha **Servindo > Meu trabalho** (ou pesquise por "Meu trabalho"). A lista de **Tarefas** mostra o título de cada tarefa, a quem ela está associada, para quem foi atribuída, quando foi aberta e seu status. Seus cards de [fluxo de trabalho](./workflows.md) aparecem ao lado, em **Meus cards**. Os responsáveis também podem ver e trabalhar nos seus cards e tarefas abertas pela tela **Eu** no aplicativo B1.
+No Menu de atalhos, escolha **Servindo > Meu trabalho** (ou pesquise por "Meu trabalho"). A lista de **Tarefas** mostra o título e o número de cada tarefa (por exemplo, "#42"), a quem ela está associada, para quem foi atribuída, quando e por quem foi aberta e seu status. Seus cards de [fluxo de trabalho](./workflows.md) aparecem ao lado, em **Meus cards**. Um link **Fluxos de trabalho** no topo da página abre a lista de fluxos de trabalho. Os responsáveis também podem ver e trabalhar nos seus cards e tarefas abertas pela tela **Eu** no aplicativo B1.
 
-Use as abas acima da lista para alternar entre as tarefas **Atribuídas a mim**, **Atribuídas aos meus grupos** e **Solicitadas por mim**. Cada aba mostra quantas tarefas contém. As tarefas e os **Meus cards** são listados do mais recente para o mais antigo, de modo que o que acabou de chegar fica no topo.
+Qualquer membro da equipe conectado pode abrir **Meu trabalho** e ver as tarefas atribuídas a ele, aos seus grupos ou que ele solicitou. Ver os painéis de fluxo de trabalho de outras pessoas, editar cards que não estão atribuídos a você e gerenciar fluxos de trabalho são permissões separadas de **Tarefas** (veja [Fluxos de trabalho](./workflows.md#who-can-do-what)).
+
+Use as abas acima da lista para alternar entre as tarefas **Atribuídas a mim**, **Atribuídas aos meus grupos** e **Solicitadas por mim**. Cada aba mostra quantas tarefas contém. As tarefas e os **Meus cards** são listados do mais recente para o mais antigo, de modo que o que acabou de chegar fica no topo. A lista mostra há quanto tempo cada tarefa foi aberta, em forma abreviada, como "há 3d"; passe o mouse sobre ela para ver a data e a hora exatas.
 
 :::tip
 Por padrão, somente as tarefas abertas são exibidas. Escolha **Concluídas** acima da lista para ver as tarefas finalizadas.
@@ -33,7 +35,7 @@ Por padrão, somente as tarefas abertas são exibidas. Escolha **Concluídas** a
 
 1. Na página **Meu trabalho**, clique em **Adicionar tarefa**. Abre-se um formulário **Nova tarefa**.
 2. Opcionalmente, clique na caixa **Associar a** e escolha a pessoa ou o grupo ao qual a tarefa se refere. Deixe em branco para uma pendência simples que não se refira a ninguém, como um lembrete para você mesmo.
-3. Clique na caixa **Atribuir a**. Na janela **Selecione pessoas ou um grupo**, pesquise na aba **Pessoa** ou mude para a aba **Grupo** e pesquise um grupo, depois selecione o resultado.
+3. Clique na caixa **Atribuir a**. Na janela **Selecione pessoas ou um grupo**, digite um nome na aba **Pessoa** ou mude para a aba **Grupo** e digite o nome de um grupo, depois selecione o resultado. Os resultados aparecem conforme você digita; na aba **Pessoa** você também pode clicar no botão de pesquisa. A caixa **Associar a** usa a mesma janela.
 4. Digite um **Título** para a tarefa.
 5. Opcionalmente, escolha uma **Data de vencimento**.
 6. Adicione **Observações** com quaisquer detalhes ou instruções para o responsável.
@@ -47,14 +49,24 @@ Tanto **Associar a** quanto **Atribuir a** aceitam várias pessoas. Continue esc
 
 ## Gerenciando uma tarefa {#managing-a-task}
 
-Clique em qualquer tarefa para abrir a página de detalhes. A partir daqui você pode:
+Clique em qualquer tarefa para abrir a página de detalhes. No topo da página aparecem o título da tarefa, quando ela foi criada e por quem (por exemplo, "Criada em 12 nov 2026 18:25 por Jane Smith") e, no caso de uma tarefa concluída, a data e a hora em que foi concluída. Os nomes em **Associada** e **Atribuída** são links: um grupo abre [a página do grupo](../groups/group-page.md), e uma pessoa abre o registro dela se você puder ver pessoas. Os mesmos links aparecem nas colunas **Associada** e **Atribuída** da lista de tarefas. Quando a tarefa é sobre uma pessoa, o celular e o e-mail dela aparecem ao lado de **Associada** como links que você pode clicar para ligar ou enviar e-mail. Somente quem pode ver a tarefa os vê. Se você pode editar membros de grupos, clicar no endereço de e-mail abre a janela **E-mail** para enviar pelo B1 (veja [Enviando e-mail a uma pessoa](../people/adding-people.md#emailing-a-person)); caso contrário, abre o seu próprio aplicativo de e-mail.
+
+A partir daqui você pode:
 
 - **Concluir ou reabrir a tarefa** -- Clique em **Concluir tarefa** quando o trabalho estiver feito, ou em **Reabrir tarefa** para abri-la novamente.
-- **Reatribuir a tarefa** -- Clique em **Atribuir** para escolher outra pessoa ou grupo.
+- **Reatribuir a tarefa** -- Clique em **Atribuir** para escolher outra pessoa ou grupo. O novo responsável recebe a mesma notificação de "Nova atribuição" que uma nova tarefa envia (no caso de um grupo, todos os membros do grupo são notificados). Nada é enviado se você escolher novamente o responsável atual.
 - **Alterar a quem ela se refere** -- Clique em **Associar** para escolher outra pessoa ou grupo, ou escolha **Nenhuma pessoa ou grupo** para removê-la.
 - **Alterar a data de vencimento** -- Escolha uma data no campo **Vencimento**; ela é salva quando você clica em outro lugar. (Tarefas criadas para uma [confirmação de escala de serviço](./workflows.md#serving-assignment-confirmations) mostram a data de vencimento, mas não podem ser alteradas aqui.)
 - **Adicionar observações** -- Publique atualizações ou detalhes para o responsável nas observações da tarefa.
 - **Configurar lembretes** -- Veja [Lembretes de tarefas](#task-reminders) abaixo.
+- **Renomear a tarefa** -- Clique no lápis (**Editar título**) ao lado do título, digite o novo título e clique em **Salvar** (ou pressione **Enter**). Clique em **Cancelar** (ou pressione **Esc**) para manter o título antigo.
+- **Excluir a tarefa** -- Clique em **Excluir tarefa** e confirme "Excluir esta tarefa? Isso não pode ser desfeito." Você volta para **Meu trabalho**. Para manter um registro, conclua a tarefa.
+
+Renomear e excluir estão disponíveis para pessoas com permissão para editar todos os cards e tarefas (a seção **Tarefas** das permissões de uma função; veja [Funções e permissões](../settings/roles-permissions.md)). [Solicitações de exclusão de conta](../profile/account-deletion.md) não podem ser excluídas dessa forma.
+
+### Histórico da tarefa {#task-history}
+
+Quando uma tarefa é reatribuída, uma lista **Histórico** abaixo dos detalhes da tarefa registra cada alteração com a data e a hora, por exemplo "Reatribuída de Jane Smith para Líderes de jovens." Isso permite ver quem já teve a tarefa antes, mesmo depois de ela mudar de mãos várias vezes.
 
 ## Lembretes de tarefas {#task-reminders}
 

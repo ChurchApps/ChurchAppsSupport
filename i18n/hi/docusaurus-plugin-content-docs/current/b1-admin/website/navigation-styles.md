@@ -35,7 +35,7 @@ description: "B1 Admin में ठोस और पारदर्शी व�
 2. **Appearance** पर क्लिक करें
 3. **Style Settings** सूची में **Navigation** पर क्लिक करें
 
-**Navigation Styling** संपादक में दो कार्ड हैं: **Header (solid)** और **Header over hero (transparent)**।
+**Navigation Styling** संपादक में दो कार्ड हैं: **Header (solid)** और **Header over hero (transparent)**। यदि आपके चर्च की एक से अधिक वेबसाइटें हैं, तो ये रंग Appearance पेज के ऊपर की साइट स्विचर में चुनी गई साइट के लिए होते हैं।
 
 ## ठोस नेविगेशन कॉन्फ़िगर करना {#configuring-solid-navigation}
 

@@ -3,7 +3,7 @@ title: "Gabay: Pamahalaan ang mga Sunday Volunteer"
 description: "Mag-set up ng mga volunteer team, lingguhang service plan, service order, at Sunday task sa B1 Admin, para makita at masagot ng mga volunteer ang kanilang mga atas sa B1.church at sa mobile app."
 ---
 
-# Pamahalaan ang mga Sunday Volunteer
+# Pamahalaan ang mga Sunday Volunteer {#manage-sunday-volunteers}
 
 <div class="article-intro">
 
@@ -23,7 +23,7 @@ Mag-set up ng iyong mga volunteer team, gumawa ng lingguhang service plan, mag-a
 
 Ayusin ang iyong mga volunteer sa mga team para mapamahalaan mo ang mga atas ayon sa lugar ng ministry. Nasa loob ng isang ministry sa Serving area ang mga team.
 
-Sundin ang mga gabay na [Serving](../serving/index.md) at [Group Members](../groups/group-members.md) para:
+Sundin ang mga gabay na [Ministries, Teams, and Plan Types](../serving/ministries-and-teams.md) at [Group Members](../groups/group-members.md) para:
 
 1. Sa [Jump menu](../introduction.md#getting-around-with-the-jump-menu), piliin ang **Serving > Plans** at i-click ang **Add Ministry** para gumawa ng ministry (hal., "Sunday Morning")
 2. Piliin ang tab ng ministry at i-click ang **Create Serving Team** (o **New Serving Team**) para magdagdag ng mga team tulad ng "Worship Team", "Sound & Media", "Greeters", "Kids Ministry Volunteers"
@@ -41,7 +41,7 @@ Sundin ang gabay na [Songs](../serving/songs.md) para:
 
 1. Sa Jump menu, piliin ang **Serving > Songs**, i-click ang **Add Song**, at maghanap sa song database ayon sa pamagat o artist (o i-click ang **Create Manually**)
 2. Para sa bawat kanta, magdagdag ng mga arrangement na may lyrics at key
-3. Magdagdag ng mga external link sa mga YouTube performance, chord chart, o sheet music, at mag-upload ng rehearsal audio kung mayroon ka nito
+3. Magdagdag ng mga external link sa mga YouTube performance, chord chart, o sheet music, at mag-upload ng rehearsal audio o chord chart PDF kung mayroon ka ng mga ito
 
 :::info
 Ang mga kantang idinagdag dito ay maisasama sa anumang service plan sa hinaharap. Buuin ang iyong library nang isang beses, gamitin ito kada linggo.
@@ -55,9 +55,9 @@ Sundin ang gabay na [Plans](../serving/plans.md) para:
 
 1. Sa Jump menu, piliin ang **Serving > Plans**, piliin ang tab ng iyong ministry, at buksan ang iyong plan type (i-click ang **Create Plan Type** kung wala ka pa nito)
 2. I-click ang **New Plan** at piliin ang **Service Date**. Para mag-set up ng ilang Linggo nang sabay-sabay, kopyahin mula sa nakaraang plan, piliin ang **Repeat every** at **Frequency**, at ilagay kung ilan ang nasa **Number of plans**
-3. Sa pahina ng plan, i-click ang **Manage serving team**, i-click ang **Add Position** para idagdag ang bawat posisyon, pagkatapos ay i-click ang link na **People Needed** nito para mag-assign ng mga volunteer
+3. Sa pahina ng plan, i-click ang **Manage serving team**, i-click ang **Add Position** para idagdag ang bawat posisyon, pagkatapos ay i-click ang link na **People Needed** nito para mag-assign ng mga volunteer. Ipinapakita ng picker kung kailan huling nagserbisyo ang bawat tao at minamarkahan ang sinumang **Serving that day** o **Unavailable**, para magawa mong [ipamahagi nang pantay ang trabaho](../serving/plans.md#choosing-who-to-assign)
 4. Sa panel na **Validation**, i-click ang link na **Notify _N_ volunteer(s)** para matanggap ng mga volunteer ang kanilang mga kahilingan (tingnan ang [Notifying Volunteers](../serving/plan-validation.md#notifying-volunteers)). Ang berdeng tuldok sa larawan ng volunteer ay nangangahulugang tinanggap nila, at ang pulang tuldok ay nangangahulugang tinanggihan; ang tile na **Responses** sa pahina ng plan ang nagbibilang ng mga tumanggap, naghihintay, at tumanggi
-5. I-on ang [volunteer reminders](../serving/plans.md#volunteer-reminders) para sa plan type para makatanggap ng paalala ang mga volunteer sa pamamagitan ng push, email, o text bago ang bawat service
+5. I-on ang [volunteer reminders](../serving/plans.md#volunteer-reminders) para sa plan type para makatanggap ng paalala ang mga volunteer sa pamamagitan ng push, email, o text bago ang bawat service. Sa parehong seksyon, i-on ang [leader gap alerts](../serving/plans.md#leader-gap-alerts) para malaman ng mga lider ng ministry ang mga bukas na posisyon ilang araw nang maaga
 
 ## Hakbang 4: Buuin ang Service Order {#step-4-build-the-service-order}
 
@@ -108,8 +108,8 @@ Awtomatikong nakikita ng mga naitalagang volunteer ang kanilang mga plan at maka
 
 1. Makikita ng mga volunteer ang kanilang mga plan sa [B1.church at sa B1 App](../../b1-church/plans/viewing-plans.md)
 2. Puwede nilang tanggapin o tanggihan nang direkta ang mga assignment mula sa kanilang telepono o computer
-3. Puwede rin nilang magtakda ng blockout date para sa mga linggong hindi sila available
-4. Puwedeng i-print ang mga plan para sa mga rehearsal o i-post sa likod ng entablado
+3. Puwede rin nilang magtakda ng blockout date para sa mga linggong hindi sila available at ng [scheduling preferences](../../b1-church/plans/viewing-plans.md#scheduling-preferences), at mag-subscribe sa kanilang tinanggap na oras ng serbisyo sa sarili nilang calendar app. Para sa mga volunteer na hindi gumagamit ng app, maaari mong ilagay ang block-out date sa pahina ng team (tingnan ang [Block-Out Dates](../serving/plans.md#block-out-dates))
+4. Puwedeng i-print ang mga plan para sa mga rehearsal o i-post sa likod ng entablado, na may chord chart page para sa bawat kanta kung markahan mo ang **Include chord charts**
 5. Puwedeng magbrowse at mag-sign up ang mga volunteer para sa mga bukas na posisyon sa pamamagitan ng [volunteer signup page](../../b1-church/serving/volunteer-signup.md)
 
 :::tip
@@ -122,7 +122,7 @@ Naka-set up na ang iyong sistema ng pamamahala ng volunteer. Kada linggo, gumawa
 
 ## Mga Kaugnay na Artikulo {#related-articles}
 
-- [Serving](../serving/index.md) — mag-set up ng mga ministry at serving team
+- [Ministries, Teams, and Plan Types](../serving/ministries-and-teams.md) — mag-set up ng mga ministry, serving team, at plan type
 - [Group Members](../groups/group-members.md) — magdagdag at mamahala ng mga miyembro ng team
 - [Plans](../serving/plans.md) — gumawa at mamahala ng mga service plan
 - [Service Order](../serving/service-order.md) — buuin ang daloy ng isang service

@@ -1,6 +1,6 @@
 ---
 title: "Gestionar estudios"
-description: "Crea, edita y categoriza estudios dentro de un programa en Lessons.church, y adjunta a cada uno resúmenes de serie o plantillas de boletín."
+description: "Cree, edite, ordene y publique estudios dentro de un programa en el área de administración de Lessons.church, revise sus slugs de URL y adjunte archivos a nivel de estudio."
 ---
 
 # Gestionar estudios
@@ -21,43 +21,43 @@ Un estudio es una serie de lecciones relacionadas dentro de un programa. Por eje
 
 ## Crear un estudio
 
-1. Navegue al área de **Admin** y expanda el programa al que desea agregar un estudio.
-2. Haga clic en **Agregar estudio**.
-3. Complete los siguientes campos:
-   - **Nombre** -- El nombre de visualización del estudio (p. ej., "El buen samaritano").
-   - **Slug** -- Un identificador compatible con URLs (p. ej., "el-buen-samaritano").
-   - **Descripción** -- Un resumen de lo que cubre este estudio y cuántas lecciones incluye.
-   - **Imagen** -- Suba una imagen en miniatura para el estudio.
-4. Guarde el estudio.
+1. Abra **Admin** y haga clic en el programa en la columna **Programs**.
+2. Haga clic en **Agregar estudio** en la parte superior de la columna central.
+3. Complete el formulario **Agregar estudio** (el encabezado indica en qué programa **se encuentra**):
+   - **Imagen del estudio**: haga clic en el recuadro para subir y recortar una miniatura de 16:9.
+   - **En vivo**: **No** oculta el estudio del sitio público; **Sí** lo publica.
+   - **Orden**: un número que controla dónde aparece el estudio entre los estudios del programa en la página pública.
+   - **Nombre del estudio**: obligatorio (p. ej., "El buen samaritano").
+   - **Slug de URL**: escriba un slug (p. ej., "el-buen-samaritano") y haga clic en **Check**. El slug se limpia y se muestra la dirección completa del estudio. Debe verificar el slug antes de guardar; para cambiarlo más adelante, haga clic en el icono de lápiz junto a él.
+   - **Descripción en una línea**: el resumen breve que aparece en las tarjetas de estudio.
+   - **Descripción**: la descripción completa que se muestra encima de las lecciones en la página del estudio. Se admite Markdown.
+   - **URL para incrustar video**: dirección opcional para incrustar un tráiler.
+4. Haga clic en **Save**.
 
 ## Editar un estudio
 
-1. Haga clic en el nombre del estudio en la lista de administración.
-2. Actualice cualquiera de los campos según sea necesario.
-3. Guarde sus cambios.
+1. Haga clic en la tarjeta del estudio en la columna central. Sus lecciones se expanden y el formulario **Editar estudio** se abre en el panel.
+2. Actualice los campos que necesite y haga clic en **Save**.
+3. Para eliminar el estudio, haga clic en el botón **Delete study** (icono de papelera) y confirme. Un estudio que todavía tiene lecciones o archivos no se puede eliminar; elimine primero esos elementos.
 
-## Asignar una categoría
+## Categorías
 
-Si el programa principal utiliza categorías de estudios, puede asignar su estudio a una:
-
-1. Abra el estudio en la vista de administración.
-2. Seleccione una **Categoría** del menú desplegable.
-3. Guarde.
-
-Las categorías ayudan a los usuarios a explorar programas que tienen muchos estudios. Por ejemplo, podría tener categorías como "Antiguo Testamento", "Nuevo Testamento" y "Temáticos".
+Las categorías se asignan desde el programa, no desde el formulario del estudio. Abra el programa, haga clic en **Edit Categories** y agregue el estudio a una o más categorías allí. Consulte [Categorías de estudios](./study-categories.md).
 
 ## Gestionar lecciones dentro de un estudio
 
-Los estudios contienen una o más lecciones. Expanda un estudio en la vista de administración para ver sus lecciones, o haga clic en **Agregar lección** para crear una nueva. Consulte [Gestionar lecciones](./managing-lessons.md) para más detalles sobre cómo desarrollar el contenido de las lecciones.
+Las tarjetas de estudio expandidas muestran sus lecciones en orden, cada una numerada. Haga clic en **Add lesson to this study** al final de la lista para crear una nueva, o haga clic en la fila de una lección para editarla. Consulte [Gestionar lecciones](./managing-lessons.md).
 
-## Subir recursos a nivel de estudio
+## Archivos a nivel de estudio
 
-Puede adjuntar archivos descargables que apliquen al estudio completo, por ejemplo, una descripción general de la serie, gráficos promocionales o una plantilla de boletín para padres.
-
-1. Abra el estudio en la vista de administración.
-2. Navegue a la sección de **Recursos**.
-3. Suba sus archivos.
+Haga clic en la pestaña **Files** del panel del estudio para adjuntar paquetes y videos que apliquen a toda la serie, por ejemplo, una descripción general de la serie, gráficos promocionales o una plantilla de boletín para padres. Consulte [Gestionar archivos y medios](./managing-files.md).
 
 :::tip
 Escriba la descripción de su estudio pensando en los líderes de iglesia. Un resumen claro del tema, grupo de edad objetivo y número de lecciones ayuda a las iglesias a decidir si usar la serie.
 :::
+
+## Artículos relacionados
+
+- [Gestionar programas](./managing-programs.md): el programa que contiene el estudio
+- [Gestionar lecciones](./managing-lessons.md): agregue lecciones al estudio
+- [Categorías de estudios](./study-categories.md): agrupe los estudios en pestañas de la página del programa

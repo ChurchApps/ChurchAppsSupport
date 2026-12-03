@@ -69,11 +69,25 @@ Os doadores da página pública de doações podem marcar **Doar anonimamente**.
 
 Quando uma doação recorrente no Stripe falha (por exemplo, por um cartão vencido ou recusado), a cobrança com falha aparece em **Doações > Doações não concluídas**, com o doador, o valor, a data e o motivo informado pelo gateway. Clique em **Tentar novamente** para refazer a cobrança depois que o doador atualizar a forma de pagamento.
 
-O B1 também envia um e-mail ao doador quando a cobrança falha e, novamente, três e sete dias depois, caso ela ainda não tenha sido concluída, com um link para atualizar a forma de pagamento no B1.church.
+O B1 também envia um e-mail ao doador quando a cobrança falha e, novamente, três e sete dias depois, caso ela ainda não tenha sido concluída, com um link para atualizar a forma de pagamento no B1.church. Veja [Doações Recorrentes Não Concluídas](failed-gifts.md) para saber sobre a página, os e-mails e o painel **Eventos com falha** na página de Lotes.
 
 :::info
 Se a sua igreja configurou o Stripe antes de este recurso existir, acesse **Configurações** > **Doações**, clique em editar e clique em **Salvar** uma vez. Isso atualiza o webhook do Stripe para que as cobranças com falha sejam informadas ao B1.
 :::
+
+## Disputas de Cartão Perdidas (Stripe) {#lost-card-disputes-stripe}
+
+Se um doador contestar uma doação com cartão junto ao seu banco e o Stripe informar que a igreja **perdeu** a contestação, o B1 marca a doação como **Reembolsada**, da mesma forma que um reembolso. Ela então deixa de aparecer nos recibos de doação, nos totais e nos relatórios. Contestações que a igreja vence, ou que se encerram de outra forma, deixam a doação como estava.
+
+:::info
+Se a sua igreja configurou o Stripe antes de novembro de 2026, acesse **Configurações** > **Doações**, clique em editar e clique em **Salvar** uma vez. Isso atualiza o webhook do Stripe para que o B1 seja informado quando uma contestação for encerrada.
+:::
+
+## Formas de Pagamento Usadas por uma Doação Recorrente {#payment-methods-used-by-a-recurring-gift}
+
+Um cartão ou uma conta bancária salvos não podem ser excluídos enquanto alguma doação recorrente ativa do doador for cobrada neles. Ao tentar, aparece: "Esta forma de pagamento é usada por uma doação recorrente. Mova a doação para outra forma de pagamento e depois exclua esta." Isso vale para a equipe que gerencia as formas de pagamento de um doador, assim como para os membros. Edite primeiro a doação recorrente para usar outra forma de pagamento, ou cancele-a, e depois exclua a forma antiga.
+
+Essa verificação funciona para Stripe, Kingdom Funding e Paystack. Para o PayPal, o B1 não consegue saber qual forma de pagamento uma doação recorrente usa, então a exclusão prossegue como antes.
 
 ## Adicionando uma Página de Doações ao Seu Site B1.church {#adding-a-donation-page-to-your-b1church-site}
 
@@ -92,7 +106,9 @@ Para encontrar o endereço da sua página de doações, acesse o **B1 Admin** e 
 
 `https://yoursubdomain.b1.church/donate`
 
-Compartilhe este link no seu site, em e-mails ou no seu boletim, para que os membros saibam onde contribuir online.
+Compartilhe este link no seu site, em e-mails ou no seu boletim, para que os membros saibam onde contribuir online. Para colocar o próprio formulário de doação em um site que você hospeda fora do B1, veja [Incorporando o B1 no Seu Próprio Site](../website/embedding.md).
+
+Você também pode clicar em **Link da página de doações** no topo de **Doações > Fundos** para copiar este link ou baixá-lo como QR code (**Baixar PNG**).
 
 ### Links com Fundo e Valor Pré-definidos {#links-with-a-preset-fund-and-amount}
 
@@ -102,13 +118,38 @@ Para enviar os doadores diretamente a um fundo específico, acesse **Doações >
 
 Os mesmos parâmetros funcionam no elemento **Link de doação** do criador de sites.
 
+### Links que Começam em uma Doação Recorrente {#links-that-start-on-a-recurring-gift}
+
+As caixas **Link de doação** e **Link da página de doações** têm a opção **Iniciar como doação recorrente**. Marque-a e o link (e o seu QR code) ganha `recurring=1`, por exemplo:
+
+`https://yoursubdomain.b1.church/donate?fundId=FUND_ID&amount=25&recurring=1`
+
+O formulário de doação então abre com **Recorrente** selecionada, em vez de avulsa. Os doadores ainda veem as duas opções e podem trocar para uma doação avulsa antes de contribuir. Use isso para um botão "Doe mensalmente" ou um QR code em um cartão de compromisso.
+
+:::info
+Os membros que já estão conectados são enviados de `/donate` para a própria página **Doações** deles. O fundo, o valor e a escolha de recorrência do link são mantidos, e o formulário de doação abre pronto para ser preenchido.
+:::
+
+Se um fundo tiver uma **Descrição** (definida na página [Fundos](funds.md#fund-descriptions-on-the-giving-form)), ela aparece abaixo do fundo quando um doador abre o link desse fundo.
+
 ## Notificações de Doação {#donation-notifications}
 
 O Stripe envia uma notificação por e-mail sempre que uma doação é recebida. Para alterar o endereço de e-mail das notificações, acesse o painel do Stripe, clique no seu perfil no canto superior direito, escolha **Perfil** e atualize o seu endereço de e-mail.
 
+## E-mails para o Doador {#donor-emails}
+
+O B1 envia os próprios e-mails ao doador, em nome do nome da sua igreja e com o seu **Logo para fundo claro** no topo, de modo que você não precisa de um processo separado de recibos para doações online:
+
+- **Obrigado por Doar** -- enviado ao endereço de e-mail da doação assim que uma doação avulsa é concluída ou uma doação recorrente é configurada. Lista cada **Fundo** e **Valor**; quando o doador cobriu a taxa de processamento, acrescenta uma linha de **Taxa de transação** e o **Total**. Para uma doação recorrente, mostra também o **Intervalo** e a data de início, e tem um link "Modifique sua assinatura aqui!" para a página de Doações do doador no B1.church. Doadores anônimos também o recebem, já que continuam informando um e-mail.
+- **Sua Doação Recorrente Precisa de Atenção** e **Sua Doação Recorrente Foi Cancelada** -- enviados quando uma cobrança recorrente falha e se o Stripe acabar cancelando a programação. Veja [Doações Recorrentes Não Concluídas](failed-gifts.md#what-the-donor-receives).
+
+As doações que você lança manualmente em um lote não enviam e-mail; imprima um [recibo](recording-donations.md#printing-a-receipt-for-one-gift) para elas, se o doador quiser um. Para agradecer aos doadores com as suas próprias palavras, use um [fluxo de trabalho](../serving/workflows.md#triggers) de **Doação · Criada** com um modelo de e-mail.
+
 ## Opções de Taxa de Processamento {#processing-fee-options}
 
-Você pode permitir que os doadores cubram opcionalmente as taxas de processamento, para que a sua igreja receba o valor integral da doação. Em **Configurações > Doações**, clique em editar e ative o botão **Taxa de transação** ao lado das suas chaves. As taxas usadas para calcular o valor são exibidas em **Taxas e recibos**: **Taxa fixa** e **Taxa de transação** para cartões e, para as doações por conta bancária do Stripe (ACH), um percentual e um **Limite máximo**. Elas começam com as taxas padrão do seu provedor; altere-as se as suas taxas negociadas forem diferentes e clique em **Salvar**.
+Os doadores sempre veem uma caixa de seleção no formulário de doação oferecendo cobrir a taxa de processamento para que a sua igreja receba o valor integral: "Eu gentilmente acrescento ... para cobrir as taxas de transação para que vocês fiquem com 100% da minha doação." Para tornar a cobertura da taxa *obrigatória* em vez de opcional, acesse **Configurações > Doações**, clique em editar e ative o botão **Taxa de transação** ao lado das suas chaves (o texto de ajuda diz "Força automaticamente os usuários a cobrir as taxas de transação"). O formulário então mostra "Taxas de transação de ... são aplicadas." e a taxa é sempre somada ao total.
+
+As taxas usadas para calcular o valor ficam em **Taxas e recibos**: **Taxa fixa [ Cartão de crédito ]** e **Taxa de transação [ Cartão de crédito ]** para cartões e, para as doações por conta bancária do Stripe (ACH) em dólares americanos, **Taxa fixa [ ACH ]** (um percentual) e **Limite máximo [ ACH ]**. Elas começam com as taxas padrão do seu provedor; altere-as se as suas taxas negociadas forem diferentes e clique em **Salvar**. Cada campo é descrito na [Referência das Configurações de Doações](giving-settings.md#processing-fee-rates).
 
 :::tip
 Depois da configuração, faça uma pequena doação de teste para confirmar que tudo funciona antes de anunciar as doações online à sua congregação.
@@ -155,6 +196,7 @@ Os doadores concluem o pagamento em uma janela segura do Paystack e podem escolh
 
 ## Próximos Passos {#next-steps}
 
+- Consulte qualquer campo em **Configurações > Doações** na [Referência das Configurações de Doações](giving-settings.md)
 - Use a [Importação do Stripe](stripe-import.md) para trazer transações online para o B1 Admin, caso elas não estejam sendo sincronizadas automaticamente
 - Confira os seus [Relatórios de Doações](donation-reports.md) para verificar se as doações online estão aparecendo corretamente
 - Gere os [Recibos de Doação](giving-statements.md) que incluem tanto as doações online quanto as offline

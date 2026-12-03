@@ -32,3 +32,4 @@ B1.church에서 이미 ChurchApps 계정을 가지고 있다면, 같은 자격 �
 - [계정 만들기](./creating-account.md) -- 단계별 등록 안내
 - [포털 개요](./portal-overview.md) -- 교회 대시보드 사용법을 배웁니다
 - [교실 설정하기](../classrooms/setting-up-classrooms.md) -- 오리엔테이션 후 첫 교실을 만듭니다
+- [라이브러리 둘러보기](../browsing/index.md) -- 로그인하기 전에 라이브러리를 살펴봅니다

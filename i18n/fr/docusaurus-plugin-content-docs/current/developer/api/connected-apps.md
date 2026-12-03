@@ -107,7 +107,7 @@ B1 prend en charge trois flux OAuth, tous définis par la RFC 6749 et la RFC 862
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 
@@ -126,7 +126,7 @@ B1 prend en charge trois flux OAuth, tous définis par la RFC 6749 et la RFC 862
 
 Le SDK B1 inclut `B1OAuthClient.awaitDeviceToken(...)`, qui exécute pour vous la boucle d'interrogation avec un recul conforme à la RFC.
 
-### Jeton de rafraîchissement
+### Jeton de rafraîchissement {#refresh-token}
 
 Toujours disponible comme requête autonome dès que vous possédez un `refresh_token` :
 
@@ -143,7 +143,7 @@ Les jetons de rafraîchissement tournent, mais l'ancien n'est pas supprimé imm�
 
 Un jeton d'accès est un JWT émis par B1, identique à celui qu'un utilisateur obtiendrait via `POST /membership/users/login` -- même revendication d'autorisations modulaire, même comportement de `checkAccess` dans chaque contrôleur -- **à ceci près** que le tableau des autorisations a été filtré par les portées accordées au moment de la création. Un jeton d'accès limité ne peut rien faire qu'une clé d'API aux portées similaires ne puisse faire, et il n'existe aucune « voie OAuth » distincte dans un contrôleur ; `actionWrapper` ignore si le porteur est une personne, une clé d'API ou un client OAuth.
 
-## Applications connectées (côté utilisateur)
+## Applications connectées (côté utilisateur) {#connected-apps-user-facing}
 
 Du point de vue d'un administrateur d'église, « Applications connectées » est la liste des applications auxquelles l'accès a été accordé pour son église. Chaque ligne correspond à une paire `(OAuthClient, OAuthToken)` active.
 

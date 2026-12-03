@@ -37,7 +37,7 @@ Das Spenden-Dashboard ist die Ansicht **Dashboard** der Seite **Übersicht**, de
 Wenn Spenden im Zeitraum in mehr als einer Währung gegeben wurden, werden die Kennzahlen in die Währung Ihrer Kirche umgerechnet, und unter den Karten erscheint der Hinweis **Umgerechnet zu den aktuellen Wechselkursen**. Details finden Sie unter [Mehrwährungsunterstützung](./multi-currency.md#converted-totals).
 
 :::info
-Das Dashboard zeigt aggregierte Gebedaten. Es enthält keine Namen einzelner Spendender. Für Details auf Ebene einzelner Spendender verwenden Sie die Seite [Stapel](batches.md).
+Das Dashboard zeigt aggregierte Gebedaten. Es enthält keine Namen einzelner Spendender. Für Details auf Ebene einzelner Spendender verwenden Sie die Seite [Stapel](batches.md) oder öffnen Sie den [Personendatensatz](person-giving.md) der spendenden Person. Nur abgeschlossene Gaben werden gezählt: erstattete Gaben, fehlgeschlagene wiederkehrende Abbuchungen und noch ausstehende Banküberweisungen fließen weder in die Kennzahlen, das Diagramm noch in die Ansicht Inaktive Spendende ein.
 :::
 
 ## Inaktive Spendende {#lapsed-givers}
@@ -69,6 +69,8 @@ Sie können Spendendaten an mehreren Stellen exportieren:
 - **Seite Übersicht** – laden Sie eine CSV-Datei mit den Gebesummen nach Woche, Monat oder Quartal und Fonds herunter
 - **Detailseite des Stapels** – laden Sie eine CSV-Datei mit einzelnen Spenden samt Angaben zu den Spendenden herunter
 - **Detailseite des Fonds** – laden Sie den Spendenverlauf für einen bestimmten Fonds herunter
+- **Personendatensatz** – laden Sie die Gaben einer Person für ein Jahr oder alle Jahre mit **CSV** in ihrer Gabenansicht herunter (siehe [Spenden im Personendatensatz](person-giving.md#the-giving-view))
+- **Detailseite der Kampagne** – laden Sie die Zusagenliste für eine Kampagne herunter
 
 :::tip
 Für die Jahresabschlussberichte kombinieren Sie den Export der Seite Übersicht mit dem Werkzeug [Spendenbescheinigungen](giving-statements.md), um sowohl aggregierte Trends als auch individuelle Bescheinigungen für Spendende zu erhalten.

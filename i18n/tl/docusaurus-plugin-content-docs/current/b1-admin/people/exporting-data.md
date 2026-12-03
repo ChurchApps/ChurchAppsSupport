@@ -26,7 +26,14 @@ Ang pinakamabilis na paraan para i-export ang directory mo ay direkta sa pahinan
 1. Buksan ang [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (ang search bar sa kaliwang itaas ng B1 Admin), buksan ang **People**, at i-click ang **People**.
 2. Gamitin ang search bar o mga filter para paliitin ang mga resultang gusto mong i-export (o iwanang walang filter para i-export ang lahat). Tingnan ang [Searching People](searching-people.md) para sa mga tip sa pag-filter.
 3. I-click ang button na **Export** sa header ng pahinang People.
-4. Made-download sa iyong computer ang CSV file na pinangalanang `people.csv` kasama ang mga taong nasa kasalukuyan mong resulta, kabilang ang pangalan, impormasyon ng contact, address, at iba pang karaniwang field. Kung hindi ka nag-search, kasama sa export ang buong directory mo, kahit na ang pahina ay nagpapakita lang ng unang bahagi nito.
+4. Made-download sa iyong computer ang CSV file na pinangalanang `people.csv` kasama ang mga taong nasa kasalukuyan mong resulta, kabilang ang pangalan, impormasyon ng contact, address, grade at school, at iba pang karaniwang field. Kung hindi ka nag-search, kasama sa export ang buong directory mo, kahit na ang pahina ay nagpapakita lang ng unang bahagi nito.
+
+Mayroon ding isang column ang file para sa bawat [custom field](../settings/custom-fields.md) ng iyong simbahan, nakalagay pagkatapos ng mga karaniwang column at may heading na pangalan ng field:
+
+- Ipinapakita ang text at numero gaya ng pagkakalagay ng mga ito, ang petsa bilang maikling petsa, ang Yes/No na field bilang *Yes* o *No*, at ang Multiple Choice na field bilang label ng opsyon.
+- Blangko ang cell para sa sinumang walang halaga, at nakakakuha pa rin ng column ang field na walang sumagot.
+- Dinadagdagan ng " (custom)" ang heading ng custom field na may kaparehong pangalan ng isang standard column. Halimbawa, ang custom field na pinangalanang *Grade* ay ie-export bilang *Grade (custom)*.
+- Kapag hindi ma-load ng B1 ang mga halaga ng isang field, aalisin ang column na iyon at makikita mo ang *Some custom fields could not be loaded and were left out of the export.*
 
 :::tip
 Kasama sa export ang lahat ng tao sa kasalukuyan mong resulta. Mag-search muna, mag-load ng [Saved List](./lists.md), o gamitin ang **Advanced** search para i-export lang ang mga taong kailangan mo.
@@ -60,6 +67,28 @@ Ang B1 Export Zip ay kumpletong backup ng datos ng iyong simbahan. Naglalaman it
 Kung hindi ma-download o mabasa ang larawan ng isang tao habang nag-e-export, lalaktawan ang larawang iyon at magpapatuloy ang export nang wala ito.
 
 Para ibalik ito, piliin ang **B1 Import Zip** bilang source at ang **B1 Database** bilang destinasyon (tingnan ang [Importing Data](./importing-data.md)). Muling bubuuin ang mga household, pickup contact, at naka-save na listahan kasama ng mga tao. Ituturo sa mga naibalik na grupo, pondo, campus, at custom field ang mga filter ng naka-save na listahan.
+:::
+
+## Pag-export ng Record ng Isang Tao {#exporting-one-persons-record}
+
+Ang profile ng isang tao ay may dalawang export action sa hanay ng mga link sa ilalim ng kanyang household, katabi ng **Workflow** at **Merge**. Magkaiba ang ginagawa ng mga ito:
+
+### Export (mga detalye at sagot sa form bilang CSV)
+
+Ang **Export** ay gumagawa ng spreadsheet ng mga detalye ng isang tao kasama ang mga sagot niya sa iyong [People forms](../forms/creating-forms.md). Lumalabas ito para sa staff na maaaring mag-edit o mag-admin ng mga form.
+
+1. Buksan ang record ng tao at i-click ang **Export** sa ilalim ng kanyang household.
+2. Inililista ng dialog na **Export** ang bawat People form na naisumite ng tao. Sa ilalim ng **Forms**, alisan ng check ang anumang form na gusto mong alisin, o gamitin ang **All Forms** para i-toggle silang lahat. Ipinapakita ng table sa kanan ang preview ng bawat **Form**, **Question**, at **Answer** na isasama; i-type sa **Search** para hanapin ang isang tanong o sagot, at binibilang ng mga chip sa itaas ng table ang *matching responses* at *forms selected*.
+3. I-click ang **Export**. Kapag inalis mo ang check sa lahat ng form, ang button ay magbabasa ng **Export without forms** at ang file ay maglalaman lamang ng personal na detalye.
+
+Ang pangalan ng download ay batay sa tao (halimbawa, `Jane_Smith_details.csv`). Nagsisimula ito sa seksyong **Person** -- display, first, middle, at last name, nick name, email, name tag notes, donor number, membership status, gender, marital status, birth date, anniversary, address, home, work, at mobile phone (kasama ang extension), at kung nakatago ba ang tao sa member directory -- na sinusundan ng isang seksyon bawat form na may row para sa bawat tanong at sagot nito. Inaalis ang heading at payment question. Ang sagot na Yes/No ay nababasang *Yes* o *No*, at ang petsa ay nakasulat bilang maikling petsa.
+
+### Export Data (lahat ng hawak ng B1, bilang JSON)
+
+Ang **Export Data** ay nagda-download ng iisang JSON file ng lahat ng datos ng tao na nakaimbak sa B1: ang kanyang record, household, membership sa grupo, attendance, giving, notes, dokumento, at mga form submission. Para ito sa mga data-subject access request sa ilalim ng GDPR at para mabigyan ang isang miyembro ng kumpletong kopya ng kanyang datos. Lumalabas ito para sa staff na maaaring mag-edit ng people, at nasa seksyong **Data Management** ng edit form ng tao rin ang parehong button na **Export Data**. Ang pangalan ng file ay `person-data-<id>.json`. Tingnan ang [Using the Data Management Tools](../settings/data-security.md#using-the-data-management-tools).
+
+:::tip
+Gamitin ang **Export** kapag kailangan ng lider ng ministry ang sagot sa registration o intake ng isang tao sa spreadsheet. Gamitin ang **Export Data** kapag ang mismong tao ang humiling ng kanyang datos.
 :::
 
 ## Pag-export ng Datos ng Grupo {#exporting-group-data}

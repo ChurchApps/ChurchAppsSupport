@@ -67,6 +67,7 @@ description: "B1 Admin में campuses और service times सेट कर�
 1. self-service check-in के लिए tablet पर B1 Checkin ऐप इंस्टॉल करें
 2. सदस्य अपना नाम खोजते हैं और खुद व अपने परिवार को check in करते हैं
 3. Check-in की उपस्थिति के रिकॉर्ड मैन्युअली दर्ज रिकॉर्ड के साथ दिखते हैं — डेटा में कोई अंतर नहीं होता
+4. Kiosk और फ़ोन check-ins भी check-in का समय और किसने परिवार को check in किया, साथ ही check-out का समय और किसने हर बच्चे को लिया, यह रिकॉर्ड करते हैं। देखें [Check-In Details](../attendance/recording-attendance.md#check-in-details)।
 
 :::info
 hardware और printer कॉन्फ़िगरेशन सहित पूर्ण बच्चों की ministry सेटअप के लिए देखें [Children's Check-In Guide](./childrens-checkin.md)।

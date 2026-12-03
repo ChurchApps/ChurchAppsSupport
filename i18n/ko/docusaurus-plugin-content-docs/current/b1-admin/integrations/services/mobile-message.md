@@ -1,13 +1,13 @@
 ---
 title: "Mobile Message"
-description: "Zapier 또는 Make 웹훅을 사용하여 B1 Admin 이벤트를 호주의 SMS API인 Mobile Message에 연결하고, 환영, 헌금, 알림 문자를 보내세요."
+description: "Webhooks by Zapier를 사용하여 B1 Admin 이벤트를 호주의 SMS API인 Mobile Message에 연결하고, 환영, 헌금, 알림 문자를 성도에게 보내세요."
 ---
 
 # Mobile Message
 
 <div class="article-intro">
 
-[Mobile Message](https://mobilemessage.com.au)는 호주의 SMS API입니다. Clearstream이나 Text In Church는 미국 중심인 반면, Mobile Message는 현지 번호를 제공하고 호주 요금이 경쟁력이 있어 호주 교회에서 인기가 많습니다. Mobile Message에는 현재 기본 Zapier 앱이 없지만, 공개 REST API를 제공하므로 **Webhooks by Zapier**(또는 Make의 HTTP 모듈)를 통해 몇 분 안에 B1 이벤트를 Mobile Message 문자에 연결할 수 있습니다.
+[Mobile Message](https://mobilemessage.com.au)는 호주의 SMS API입니다. Clearstream이나 Text In Church는 미국 중심인 반면, Mobile Message는 현지 번호를 제공하고 호주 요금이 경쟁력이 있어 호주 교회에서 인기가 많습니다. Mobile Message에는 현재 기본 Zapier 앱이 없지만, 공개 REST API를 제공하므로 **Webhooks by Zapier**를 통해 몇 분 안에 B1 이벤트를 Mobile Message 문자에 연결할 수 있습니다.
 
 </div>
 
@@ -15,7 +15,7 @@ description: "Zapier 또는 Make 웹훅을 사용하여 B1 Admin 이벤트를 �
 <h4>시작하기 전에</h4>
 
 - 등록된 발신자 ID와 API 인증 정보(*Account → API Settings*의 API 사용자 이름 + 비밀번호)가 있는 [Mobile Message](https://mobilemessage.com.au) 계정
-- [Zapier](https://zapier.com) 계정(또는 [Make](https://www.make.com))
+- [Zapier](https://zapier.com) 계정
 - **Edit Settings** 권한이 있는 B1Admin 사용자
 
 </div>
@@ -26,10 +26,10 @@ Mobile Message의 API는 "SMS 보내기" 형태이며, 트리거가 없고 발�
 
 | 방향 | B1 트리거 | 결과 |
 |---|---|---|
-| B1 → Mobile Message | `person.created` | 새 사람에게 환영 문자 |
-| B1 → Mobile Message | `donation.created` | 헌금자에게 감사 문자 |
-| B1 → Mobile Message | `form.submission.created` | 당직 팀 호출 |
-| B1 → Mobile Message | `event.created` | 목록에 알림 일괄 발송 |
+| B1 → Mobile Message | 새 사람 (`person.created`) | 새 사람에게 환영 문자 |
+| B1 → Mobile Message | 새 헌금 (`donation.created`) | 헌금자에게 감사 문자 |
+| B1 → Mobile Message | 새 양식 제출 (`form.submission.created`) | 당직 팀 호출 |
+| B1 → Mobile Message | 새 행사 (`event.created`) | 행사가 캘린더에 추가되면 목록에 문자 발송 |
 
 ## 설정 {#setup}
 
@@ -42,8 +42,8 @@ Mobile Message의 API는 "SMS 보내기" 형태이며, 트리거가 없고 발�
 
 ### 2. Webhooks by Zapier로 Zap 만들기 {#2-build-the-zap-with-webhooks-by-zapier}
 
-1. **Trigger** — B1.church: 원하는 이벤트를 선택하세요(예: New Donation).
-2. **Action** — B1.church: Find Person(`data.personId` 사용)으로 전화번호와 이름을 가져오세요.
+1. **Trigger** — B1.church: 원하는 트리거를 선택하세요(예: New Donation).
+2. **Action** — B1.church: Find Person(트리거의 `personId` 사용)으로 전화번호와 이름을 가져오세요. 한 사람과 관련이 없는 New Event에서는 이 단계를 건너뛰세요.
 3. **Action** — Webhooks by Zapier: **POST**. 아래와 같이 설정하세요.
 
 POST 단계의 설정:
@@ -83,10 +83,6 @@ Mobile Message의 `/v1/messages` 엔드포인트는 한 번의 호출에 최대 
 - **Action** — Webhooks by Zapier: `/membership/groupmembers?groupId=…`에 GET 요청을 보내 대상 그룹의 구성원을 가져오세요(B1의 Zapier 앱에는 이를 위한 목록 작업이 없습니다. API 키는 `Authorization: Bearer cak_…` 헤더로 보내세요)
 - **Action** — Formatter by Zapier → Utilities → Line-itemize: 응답을 `messages` 배열로 변환
 - **Action** — Webhooks by Zapier: 전체 배열을 `/v1/messages`에 POST
-
-### Make 대안 {#make-alternative}
-
-Make를 선호한다면, B1 Watch Events 트리거 뒤에 **HTTP — Make a request** 모듈을 놓고 같은 방식(POST, Basic Auth, JSON 본문)으로 설정하세요. B1 쪽 설정은 [Make 개요](../make.md)를 참고하세요. B1.church Make 앱은 아직 출시되지 않았다는 점에 유의하세요.
 
 ## 제한 사항 및 참고 {#limits--notes}
 

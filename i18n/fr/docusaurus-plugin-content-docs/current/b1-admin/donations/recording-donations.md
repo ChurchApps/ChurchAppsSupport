@@ -17,7 +17,7 @@ L'enregistrement des dons dans B1 Admin se fait par le système de lots. Vous cr
 - Configurez vos [fonds](funds.md) afin de pouvoir affecter les dons aux bonnes catégories
 - Créez un [lot](batches.md) pour accueillir les dons que vous allez saisir
 - Assurez-vous que les donateurs figurent dans votre [répertoire des personnes](../people/adding-people.md) afin de pouvoir les retrouver lors de la saisie des dons
-- Vous devez disposer de **Modifier les dons**, ou de **Saisir des dons** avec **Consulter les dons**, pour saisir des dons dans un lot (voir [Qui peut modifier un lot](batches.md#who-can-change-a-batch))
+- Vous devez disposer de **Modifier les dons**, ou de **Saisir des dons** pour un lot encore ouvert, pour saisir des dons dans un lot (voir [Qui peut modifier un lot](batches.md#who-can-change-a-batch))
 
 </div>
 
@@ -35,6 +35,18 @@ L'enregistrement des dons dans B1 Admin se fait par le système de lots. Vous cr
 2. Après avoir sélectionné une personne, le formulaire de saisie affiche les champs **Date** (qui commence à la date du lot), **Mode** (Chèque, Espèces, Carte ou En nature), **Fonds** (affiché lorsque votre église a plus d'un fonds), **Mémo (imprimé sur le relevé)**, **Notes (interne)**, **Montant** et **N° de chèque** (ou **4 derniers chiffres** pour les dons par carte, ou **Article** pour décrire un don en nature ; les dons en espèces n'ont pas de champ de détail). Cliquez sur **Changer** à côté du nom du donateur pour choisir quelqu'un d'autre.
 3. Remplissez les détails et cliquez sur **Ajouter le don** (ou appuyez sur Entrée). Si le montant est vide ou égal à zéro, le formulaire vous demande de saisir un montant supérieur à zéro au lieu d'enregistrer.
 4. Le don est ajouté à la liste des dons, et le formulaire se réinitialise pour que vous puissiez saisir le suivant. La date, le mode, le fonds, le mémo et les notes restent tels que vous les avez définis ; une pile de chèques semblables ne nécessite donc que le donateur, le montant et le numéro de chèque.
+
+Le premier don que vous saisissez commence à la date du lot. Si vous modifiez la date, le don suivant commence à la date utilisée, que vous le saisissiez dans le panneau de saisie rapide ou dans l'éditeur de don complet, jusqu'à ce que vous quittiez le lot.
+
+### Ajouter un donateur qui n'est pas encore dans la base de données
+
+Si la recherche de donateurs ne trouve personne, le panneau affiche **Aucun enregistrement trouvé** avec un lien **Ajouter une nouvelle personne**.
+
+1. Cliquez sur **Ajouter une nouvelle personne**.
+2. Saisissez le **Prénom** et le **Nom** du donateur, et éventuellement son **Courriel**, puis cliquez sur **Ajouter**. Si B1 trouve des personnes qui pourraient déjà être ce donateur, il les liste pour que vous puissiez choisir **Utiliser l'existant** ou **Créer quand même**.
+3. La nouvelle personne est immédiatement sélectionnée comme donateur, afin que vous puissiez terminer la saisie du don sans quitter le lot.
+
+Le même lien apparaît dans la recherche de donateurs de l'éditeur de don complet. Il n'est proposé qu'aux personnes autorisées à modifier les fiches de personnes ; les autres peuvent toujours rechercher les donateurs existants.
 
 :::tip Mémo ou Notes ?
 Le **Mémo** est imprimé sur le relevé de dons et le reçu du donateur, à côté du don. Utilisez-le pour ce que le donateur doit voir, comme l'affectation d'un don destiné à un usage précis (« Voyage des jeunes »). Les **Notes** sont réservées à votre personnel et ne sont jamais imprimées. Lorsqu'une personne donne en ligne, tout ce qu'elle saisit dans la zone mémo du formulaire de don est enregistré comme mémo du don.
@@ -85,7 +97,7 @@ Le don est enregistré dans le lot de cette date. Si aucun lot n'existe encore p
 
 Il arrive qu'un même donateur donne à plus d'un fonds dans une seule transaction. Pour gérer ce cas :
 
-1. Sous le panneau de saisie, cliquez sur le lien vers l'**éditeur de don complet** (ou cliquez sur **Modifier** sur la ligne d'un don existant). Un nouveau don commence à la date du lot.
+1. Sous le panneau de saisie, cliquez sur le lien vers l'**éditeur de don complet** (ou cliquez sur **Modifier** sur la ligne d'un don existant). Un nouveau don commence à la date du lot, ou à la date du dernier don saisi si vous l'avez modifiée.
 2. Dans l'éditeur complet, saisissez un montant et un fonds, puis cliquez sur **Ajouter** pour ajouter un autre fonds et un autre montant. Le total est calculé à partir des montants de chaque fonds.
 3. Cliquez sur **Enregistrer**. Un don sans montant dans aucun fonds n'est pas enregistré ; l'éditeur demande un montant supérieur à zéro.
 
@@ -101,22 +113,37 @@ Pour modifier un don, cliquez sur le bouton **Modifier** sur sa ligne dans le lo
 La ligne sous le nom du lot, en haut de la page, se met à jour automatiquement pour afficher la date du lot, le nombre de dons et le montant total en dollars à mesure que vous ajoutez ou modifiez des saisies. Utilisez-la pour rapprocher les montants de votre bordereau de dépôt.
 :::
 
+### Déplacer un don vers un autre lot
+
+Si un don a été saisi dans le mauvais lot, inutile de le supprimer puis de le ressaisir. Cliquez sur **Modifier** pour le don et utilisez la liste déroulante **Lot** dans l'éditeur. Elle liste chaque lot ouvert, du plus récent au plus ancien, sous la forme « 1 nov. 2025 – Offrande du dimanche » (ou seulement la date pour un lot sans nom), ainsi que le lot actuel du don même s'il est fermé. Choisissez le bon lot et cliquez sur **Enregistrer**. Les deux totaux de lots sont mis à jour et, comme il s'agit d'une modification et non d'un nouveau don, aucun [flux de travail](../serving/workflows.md#triggers) « Don · Créé » n'est relancé.
+
+Les personnes disposant de **Saisir des dons** ne peuvent déplacer un don qu'entre deux lots ouverts ; **Modifier les dons** permet de le déplacer n'importe où.
+
+## Statuts des dons {#gift-statuses}
+
+La plupart des dons n'affichent aucun badge : ils sont complets et comptent partout. Les dons en ligne peuvent porter l'un de ces badges dans la liste des lots et sur l'impression du lot :
+
+- **En attente** -- un don par prélèvement bancaire (ACH) que Stripe est encore en train de régler. Le montant s'affiche en orange et est déjà inclus dans le total du lot. Il passe à l'état complet automatiquement lorsque le paiement est encaissé.
+- **Remboursé** -- le don a été remboursé via la passerelle (voir ci-dessous) ou le donateur a gagné un litige sur sa carte. Le montant est barré et exclu du total du lot, des totaux par fonds, des rapports et des relevés.
+
+Un prélèvement récurrent que la passerelle n'a pas pu encaisser n'apparaît pas du tout dans un lot ; il est envoyé vers [Dons échoués](failed-gifts.md).
+
 ## Rembourser un don {#refunding-a-donation}
 
-Si un donateur a été débité par erreur ou demande le remboursement de son argent, vous pouvez rembourser un don complété directement depuis son écran de modification -- inutile de passer par le tableau de bord de votre passerelle de paiement.
+Si un donateur a été débité par erreur ou demande le remboursement de son argent, vous pouvez rembourser un don complété directement depuis son écran de modification -- inutile de passer par le tableau de bord de votre passerelle de paiement. Les remboursements depuis B1 Admin sont disponibles pour **Stripe** ; pour les autres fournisseurs, remboursez le paiement depuis le tableau de bord du fournisseur.
 
 1. Ouvrez le don et cliquez sur **Modifier**.
 2. Cliquez sur le bouton **Rembourser**, à côté de Supprimer, au bas du formulaire.
 3. Confirmez la boîte de dialogue : « Rembourser ce don intégralement par la passerelle de paiement ? Cette action est irréversible. »
 
-Le don est remboursé intégralement par la passerelle de paiement d'origine et marqué **Remboursé** dans vos listes de dons.
+Le don est remboursé intégralement par la passerelle de paiement d'origine et marqué **Remboursé** dans vos listes de dons. Si Stripe refuse le remboursement (par exemple, le paiement a déjà été remboursé dans le tableau de bord Stripe), le message de la passerelle apparaît en rouge en haut du formulaire et le don reste inchangé.
 
 :::warning
 Les remboursements sont uniquement intégraux -- il n'est pas possible de rembourser un montant partiel depuis B1 Admin. Le remboursement ne peut pas non plus être annulé une fois confirmé.
 :::
 
 :::info
-Le bouton **Rembourser** n'apparaît que pour les dons payés en ligne (ils ont une transaction sur la passerelle) et qui sont encore au statut **Complété**. Les dons saisis manuellement (espèces, chèque) n'ont pas de transaction sur une passerelle à rembourser -- modifiez-les ou supprimez-les à la place.
+Le bouton **Rembourser** n'apparaît qu'aux personnes disposant de **Modifier les dons**, et seulement pour les dons payés en ligne (ils ont une transaction sur la passerelle) et qui sont encore au statut **Complété**. Les dons saisis manuellement (espèces, chèque) n'ont pas de transaction sur une passerelle à rembourser -- modifiez-les ou supprimez-les à la place.
 :::
 
 ## Imprimer un reçu pour un seul don {#printing-a-receipt-for-one-gift}
@@ -124,13 +151,13 @@ Le bouton **Rembourser** n'apparaît que pour les dons payés en ligne (ils ont 
 Lorsqu'une personne remet un chèque, paie un événement ou un t-shirt, ou qu'un organisme visiteur apporte un don, vous pouvez imprimer un reçu pour ce seul don, au lieu de tout un lot ou d'un relevé de fin d'année.
 
 1. Ouvrez le lot qui contient le don.
-2. Cliquez sur **Reçu** à côté de **Modifier** sur la ligne du don. Vous pouvez aussi cliquer sur **Reçu** au bas du formulaire Modifier le don.
+2. Cliquez sur **Reçu** à côté de **Modifier** sur la ligne du don. Toute personne qui peut ouvrir le lot voit **Reçu**, même si elle ne peut pas modifier les dons. Vous pouvez aussi cliquer sur **Reçu** au bas du formulaire Modifier le don.
 3. Cliquez sur **Imprimer**, ou sur **Fermer** pour revenir en arrière.
 
-Le reçu utilise la même mise en page que le relevé de dons : votre église et le donateur (ou « Anonyme »), la date et le mode du don, chaque fonds et son montant, le mémo du don (s'il en a un), votre Note sur les dons, et le bloc de reçu officiel si vous avez défini un **Format du relevé** (voir [Relevés de dons](giving-statements.md)). Le numéro de reçu de ce bloc correspond à l'identifiant du don.
+Le reçu utilise la même mise en page que le relevé de dons : votre église et le donateur (ou « Anonyme »), la date et le mode du don, chaque fonds et son montant, le mémo du don (s'il en a un), le **Numéro de donateur** du donateur (s'il en a un), votre Note sur les dons, et le bloc de reçu officiel si vous avez défini un **Format du relevé** (voir [Relevés de dons](giving-statements.md)). Le numéro de reçu de ce bloc correspond à l'identifiant du don. Sur le format **Standard**, votre **Tax ID** et votre **Adresse de l'organisme** s'impriment dans la boîte de l'organisme lorsque vous les avez renseignés (voir [Paramètres des relevés](giving-statements.md#statement-settings)).
 
 :::info
-La mention « aucun bien ni service fourni » n'est imprimée que lorsque chaque fonds du don est marqué comme déductible d'impôt. Si une partie du don est allée à un fonds non déductible, comme des frais d'événement ou un achat, le reçu omet cette mention afin de se lire comme un paiement plutôt que comme un don de bienfaisance.
+La mention « aucun bien ni service fourni » (ou votre propre **Mention fiscale**, si vous en avez défini une) n'est imprimée que lorsque chaque fonds du don est marqué comme déductible d'impôt. Si une partie du don est allée à un fonds non déductible, comme des frais d'événement ou un achat, le reçu omet cette mention afin de se lire comme un paiement plutôt que comme un don de bienfaisance.
 :::
 
 :::tip
@@ -140,4 +167,5 @@ Les dons en ligne reçoivent déjà automatiquement un courriel de remerciement 
 ## Étapes suivantes {#next-steps}
 
 - Vérifiez vos saisies à l'aide des [Rapports sur les dons](donation-reports.md) pour en confirmer l'exactitude
+- Ouvrez la fiche d'un donateur pour voir tout ce qu'il a donné et imprimer un seul relevé -- voir [Dons sur la fiche d'une personne](person-giving.md)
 - En fin d'année, générez les [Relevés de dons](giving-statements.md) de vos donateurs

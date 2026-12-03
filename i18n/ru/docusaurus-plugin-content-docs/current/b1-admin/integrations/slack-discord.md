@@ -55,7 +55,7 @@ B1 не обращается к Slack для каждой церкви отде�
 
 Откройте веб-хук из списка снова и нажмите **Send Test Event**. B1 отправит пример первого отмеченного события, и примерно через секунду-две в канале Slack появится сообщение вида
 
-> 💝 New donation: $50.00
+> 💝 New donation: $50.00 from Sample Person
 
 а в таблице **Recent Deliveries** на том же экране появится новая строка со статусом `succeeded`. Готово.
 
@@ -85,15 +85,27 @@ B1 не обращается к Slack для каждой церкви отде�
 |---|---|
 | `person.created` | 👤 New person added: Jordan Rivera |
 | `person.updated` | 👤 Person updated: Jordan Rivera |
+| `person.destroyed` | 👤 A person was removed |
 | `group.created` | 👥 New group created: Tuesday Bible Study |
-| `group.member.added` | ➕ Someone was added to a group |
-| `donation.created` | 💝 New donation: $50.00 |
-| `donation.updated` | 💝 Donation updated: $75.00 |
-| `attendance.recorded` | ✅ Attendance recorded |
-| `form.submission.created` | 📝 New form submission received |
+| `group.updated` | 👥 Group updated: Tuesday Bible Study |
+| `group.destroyed` | 👥 A group was removed |
+| `group.member.added` | ➕ Jordan Rivera was added to Tuesday Bible Study |
+| `group.member.removed` | ➖ Jordan Rivera was removed from Tuesday Bible Study |
+| `household.created` | 🏠 New household: Rivera |
+| `household.updated` | 🏠 Household updated: Rivera |
+| `household.destroyed` | 🏠 A household was removed |
+| `donation.created` | 💝 New donation: $50.00 from Jordan Rivera |
+| `donation.updated` | 💝 Donation updated: $75.00 from Jordan Rivera |
+| `attendance.recorded` | ✅ Attendance recorded for Jordan Rivera |
+| `session.created` | 📋 New attendance session created for Tuesday Bible Study |
+| `form.submission.created` | 📝 New form submission received: Connect Card |
 | `event.created` | 📅 New event: Easter Service |
+| `event.updated` | 📅 Event updated: Easter Service |
+| `event.destroyed` | 📅 An event was removed |
 
-Полный список находится в [каталоге событий веб-хуков](/docs/developer/api/webhooks#event-catalog) — любое событие оттуда можно направить в Slack/Discord.
+Если пожертвование не привязано к жертвователю, в сообщении не будет имени, а сумма в валюте, отличной от доллара США, выглядит как *50.00 EUR*.
+
+Полный список находится в [каталоге событий веб-хуков](/docs/developer/api/webhooks#event-catalog) — любое событие оттуда можно направить в Slack/Discord. Шесть событий без собственного сообщения (`group.member.requested`, `attendance.checkout`, `registration.created`, `registration.cancelled`, `list.member.added` и `list.member.removed`) публикуются как колокольчик и название события, например *🔔 registration.created*.
 
 ## Один канал на тему {#one-channel-per-topic}
 
@@ -107,15 +119,15 @@ B1 не обращается к Slack для каждой церкви отде�
 
 ## Просмотр доставок {#inspecting-deliveries}
 
-В таблице **Recent Deliveries** в редакторе веб-хука показаны последние 50 попыток. Нажмите на строку, чтобы увидеть точный пакет, который был отправлен, и ответ, который пришёл в ответ. Для коннектора Slack пакет выглядит как `{"text":"💝 New donation: $50.00"}`, а не как исходный конверт `{event,churchId,...}`, потому что B1 преобразует его перед отправкой.
+В таблице **Recent Deliveries** в редакторе веб-хука показаны последние 50 попыток. Нажмите на строку, чтобы увидеть точный пакет, который был отправлен, и ответ, который пришёл в ответ. Для коннектора Slack пакет выглядит как `{"text":"💝 New donation: $50.00 from Jordan Rivera"}`, а не как исходный конверт `{event,churchId,...}`, потому что B1 преобразует его перед отправкой.
 
 Если что-то не сработало (жёлтый значок `failed`, пока B1 ещё повторяет попытки, или красный значок `exhausted`, когда B1 перестала пытаться), в столбце **Response** показан HTTP-статус, а в диалоге строки — тело ответа, так что вы видите, что именно не понравилось Slack или Discord, обычно это ошибка копирования URL. Нажмите **Redeliver**, чтобы отправить доставку повторно.
 
 ## Устранение неполадок {#troubleshooting}
 
 - **Сообщение не появляется, статус доставки `400`** — обычно тип коннектора установлен **Standard**, но URL принадлежит Slack/Discord. Slack/Discord отклоняют исходный конверт. Переключите список на **Slack** или **Discord** и отправьте тестовое событие снова.
-- **Веб-хук отключился автоматически** — B1 повторяет каждую неудачную доставку примерно пять дней. Если три доставки подряд исчерпали повторы, B1 выключает веб-хук (его статус становится **Disabled**). Исправьте URL (или перегенерируйте его в Slack/Discord), снова включите **Active** и сохраните.
-- **Сообщение пришло, но без подробностей** — все платформы чата ограничивают размер сообщения. Сообщения B1 намеренно короткие; для более насыщенных уведомлений используйте [Zapier](./zapier.md) или [Make](./make.md), чтобы составить полное сообщение Slack через их действия Slack.
+- **Веб-хук отключился автоматически** — B1 повторяет каждую неудачную доставку с нарастающими интервалами примерно одиннадцать дней. Если три доставки подряд исчерпали повторы, B1 выключает веб-хук (его статус становится **Disabled**). Исправьте URL (или перегенерируйте его в Slack/Discord), снова включите **Active** и сохраните.
+- **Сообщение пришло, но без подробностей** — все платформы чата ограничивают размер сообщения. Сообщения B1 намеренно короткие; для более насыщенных уведомлений используйте [Zapier](./zapier.md), чтобы составить полное сообщение Slack через его действия Slack.
 
 ## Смена типа коннектора {#switching-connector-types-later}
 
@@ -124,5 +136,4 @@ B1 не обращается к Slack для каждой церкви отде�
 ## См. также {#see-also}
 
 - [Zapier](./zapier.md) — для многошаговых процессов, которые запускаются событиями B1
-- [Make](./make.md) — визуальный конструктор сценариев
 - [Веб-хуки (справочник для разработчиков)](/docs/developer/api/webhooks) — полный формат пакета и подписи, если вы когда-нибудь направите веб-хук на собственный сервер

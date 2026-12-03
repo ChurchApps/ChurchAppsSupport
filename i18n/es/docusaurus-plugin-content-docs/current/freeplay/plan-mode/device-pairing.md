@@ -48,8 +48,10 @@ Después de emparejar, FreePlay carga el plan vigente de ese tipo de plan. Muest
 Cuando terminan de descargarse todos los archivos multimedia, aparece el botón **Iniciar plan**. Pulsa **Seleccionar** en tu control remoto para iniciar la reproducción.
 
 :::tip
-El plan se actualiza automáticamente cada hora. Si alguien modifica el plan durante el día, FreePlay recoge los cambios por sí solo.
+El plan se actualiza automáticamente cada hora mientras esta pantalla está abierta, y de nuevo cada vez que FreePlay se inicia. Si alguien modifica el plan durante el día, FreePlay recoge los cambios por sí solo. Consulte [Reproducir el plan de hoy](./playing-todays-plan.md) para el resto de esta pantalla.
 :::
+
+Si el televisor no puede conectarse a internet, FreePlay muestra **Sin conexión: el acceso a internet no está disponible actualmente** en su lugar. Cuando el plan se descargó antes, un botón **Iniciar** le permite reproducirlo de todos modos.
 
 ## Si el emparejamiento falla
 
@@ -62,5 +64,6 @@ Los códigos de emparejamiento caducan a los 15 minutos. FreePlay muestra un có
 ## Artículos relacionados
 
 - **[Visión general del modo plan](./index.md)**: en qué se diferencia el modo plan del modo programado
+- **[Reproducir el plan de hoy](./playing-todays-plan.md)**: iniciar el plan, mantenerlo actualizado y desactivar el modo plan
 - **[Emparejar una pantalla](../scheduled-mode/pairing-a-screen.md)**: empareja el mismo televisor con un calendario en FreePlay Admin
 - **[Reproducir contenido](../content-providers/playing-content.md)**: controles del reproductor para la reproducción de planes

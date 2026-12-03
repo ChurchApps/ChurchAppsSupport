@@ -34,7 +34,7 @@ description: "B1 Admin에서 캠퍼스, 예배, 예배 시간, 그룹 배정을 
 ## 출석 구조 설정하기 {#setting-up-your-attendance-structure}
 
 1. **B1 Admin**을 열고 [점프 메뉴](../introduction.md#getting-around-with-the-jump-menu)(왼쪽 상단의 검색창)를 연 뒤 **People**을 펼칩니다.
-2. **Attendance**를 클릭한 다음 왼쪽 열에서 **Setup**을 클릭합니다. **Service structure** 표가 열리며, 상단에는 캠퍼스, 예배 시간, 일정이 있는 그룹과 없는 그룹, 전체 그룹의 수가 표시됩니다. 표에서 항목을 추가, 수정, 삭제하면 숫자가 바로 갱신됩니다. 각 캠퍼스 아래에는 예배, 예배 시간, 각 시간에 배정된 그룹이 분류별로 나타납니다(사역팀은 소속 사역의 이름 아래에 표시됩니다). 출석은 추적하지만 예배 시간이 없는 그룹은 맨 아래 **Unassigned** 아래에 나열됩니다.
+2. **Attendance**를 클릭한 다음 왼쪽 열에서 **Setup**을 클릭합니다. **Service structure** 표가 열리며, 상단에는 **Campuses**, **Service times**, **Scheduled**와 **Unscheduled** 그룹, **Total Groups**의 수가 표시됩니다. (제목 아래의 안내 문구는 이 페이지가 그룹을 예배 시간에 배정하는 곳일 뿐이라는 점을 알려 줍니다. 이름이 있는 출석을 기록하려면 그룹을 열고 **Sessions**를 사용하세요.) 캠퍼스가 아직 없으면 표 대신 **Manage Campuses** 버튼만 표시됩니다. 표에서 항목을 추가, 수정, 삭제하면 숫자가 바로 갱신됩니다. 각 캠퍼스 아래에는 예배, 예배 시간, 각 시간에 배정된 그룹이 분류별로 나타납니다(사역팀은 소속 사역의 이름 아래에 표시됩니다). 출석은 추적하지만 예배 시간이 없는 그룹은 맨 아래 **Unassigned** 아래에 나열됩니다.
 3. **Service structure** 패널의 오른쪽 상단에 있는 **Manage Campuses**를 클릭합니다. **Settings → Campuses**로 이동합니다. **Add Campus**를 클릭하고 장소의 이름을 입력한 뒤(주소와 시간대는 선택 사항입니다) **Save**를 클릭합니다.
 4. **People → Attendance**로 돌아가 **Setup**을 클릭합니다. 이제 설정 표에 캠퍼스가 나타납니다.
 5. 캠퍼스 아래 **Service** 열의 **+ 버튼**을 클릭합니다. "Sunday Service" 같은 예배 이름을 입력하고 **Save**를 클릭합니다.

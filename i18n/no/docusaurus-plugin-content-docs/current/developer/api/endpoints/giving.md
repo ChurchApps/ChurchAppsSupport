@@ -1,13 +1,13 @@
 ---
 title: "Giving-endepunkter"
-description: "Referanse for Giving-API-endepunktene i ChurchApps: gaver, batcher, gatewayer, abonnementer og betalingsmetoder, med autentisering og tillatelser."
+description: "Referanse for Giving-API-endepunktene i ChurchApps: gaver, batcher, fond, kampanjer og løfter, gatewayer, abonnementer og betalingsmetoder, med autentisering og tillatelsesregler."
 ---
 
 # Giving-endepunkter
 
 <div class="article-intro">
 
-Giving-modulen administrerer gaver, fond, betalingsbehandling, abonnementer og relaterte økonomiske operasjoner. Den støtter flere betalingsløsninger (Stripe, PayPal), håndterer engangs- og gjentakende gaver, følger gavebunter, og tilbyr webhook-behandling for asynkrone betalingshendelser.
+Giving-modulen administrerer gaver, fond, løftekampanjer, betalingsbehandling, abonnementer og relaterte økonomiske operasjoner. Den støtter flere betalingsløsninger (Stripe, PayPal), håndterer engangs- og gjentakende gaver, følger gavebunter, registrerer løfter mot kampanjer, og tilbyr webhook-behandling for asynkrone betalingshendelser.
 
 </div>
 
@@ -19,15 +19,16 @@ Basisti: `/giving/donations`
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Donations.View eller egen personId | List alle gaver. Filtrer med `?batchId=` eller `?personId=`. Med `?personId=` utelates gaver til ikke-fradragsberettigede fond (som på giveroppgaver) med mindre en innringer med Donations.View legger til `&includeNonDeductible=1`, som B1Admins personpost gjør |
-| GET | `/:id` | JWT | Donations.View | Hent en gave etter ID |
+| GET | `/` | JWT | Donations.View or own personId | List alle gaver. Filtrer med `?batchId=` eller `?personId=`. Donations.Enter uten Donations.View kan bruke `?batchId=` for en åpen bunt bare (`401` for en lukket eller et annet filter). Med `?personId=` utelates gaver til ikke-fradragsberettigede fond (som på giveroppgaver) med mindre en innringer med Donations.View legger til `&includeNonDeductible=1`, som B1Admins personpost gjør. Med `?startDate=&endDate=` i stedet (bare Donations.View) returneres gaver datert innenfor intervallet (inkludert); begge datoene kreves som `YYYY-MM-DD`, ellers `400`. B1Admins giveroppgavesider ber om ett kalenderår på denne måten i stedet for kirkens fulle historikk |
+| GET | `/:id` | JWT | Donations.View or Donations.Enter | Hent en gave etter ID. Donations.Enter uten Donations.View får `401` med mindre gavens bunt er åpen |
 | GET | `/my` | JWT | — | Hent gjeldende brukers gaver |
 | GET | `/my/summary?year=` | JWT | — | Gjeldende brukers givertotal for et år (standard er inneværende år): `{ year, total, count, currency, isConverted }`, med totaler konvertert til kirkens valuta. Brukes av giveforhåndsvisningen på hjemmesiden for medlemmer |
-| GET | `/?startDate=&endDate=` | JWT | Donations.View | Gaver datert innenfor intervallet (inkludert). Begge datoene kreves som `YYYY-MM-DD`, ellers `400`. B1Admins giveroppgavesider ber om ett kalenderår på denne måten i stedet for kirkens fulle historikk |
 | GET | `/summary` | JWT | Donations.ViewSummary | Hent gaveoppsummering. Filtrer med `?startDate=&endDate=&type=`. Bruk `type=person` for oppdeling per person |
-| GET | `/testEmail` | Offentlig | — | Send en teste-post (utvikling/feilsøking) |
-| POST | `/` | JWT | Donations.Edit eller Donations.Enter | Opprett eller oppdater gaver (bunt). Med bare Donations.Enter må både målbunten og (ved oppdatering) gavens nåværende bunt være åpne, og gatewaygaver (de med en `transactionId`) kan ikke endres; ellers `403 { "error": "This batch is closed." }` |
-| DELETE | `/:id` | JWT | Donations.Edit eller Donations.Enter | Slett en gave. Bare Donations.Enter: gaven må ligge i en åpen bunt og ikke være en gatewaygave, ellers `403` |
+| GET | `/kpis?startDate=&endDate=&fundId=` | JWT | Donations.ViewSummary | Dashbordtotaler for datointervallet (alt siden 2000 og frem til nå når det utelates), eventuelt for ett fond: `{ totalGiving, avgGift, donorCount, donationCount, currency, isConverted, amountsByCurrency }`. Teller bare gaver med status `complete` eller uten status. Beløp konverteres til kirkens valuta med serverens valutakurser |
+| GET | `/exchange-rates` | JWT | — | Kirkens valuta og serverens valutakurstabell for den: `{ base, rates, asOf }`. `base` er første gateways valuta, ellers kirkens `currency`-innstilling, ellers `usd`; `rates` er tom når ingen kurser er tilgjengelige. Kurser aksepteres aldri fra en klient |
+| GET | `/failed` | JWT | Donations.View | List gaver med status `failed`, nyeste først. Hver rad har i tillegg `gatewayMessage` (den siste feilmeldingen som er logget for giverens kunde hos gatewayen) og `canRetry` (sann når en av kirkens gatewayer støtter nye forsøk). Prøv en av dem på nytt med `POST /giving/donate/retry/:donationId` |
+| POST | `/` | JWT | Donations.Edit or Donations.Enter | Opprett eller oppdater gaver (bunt). Med bare Donations.Enter må både målbunten og (ved oppdatering) gavens nåværende bunt være åpne, og gatewaygaver (de med en `transactionId`) kan ikke endres; ellers `403 { "error": "This batch is closed." }` |
+| DELETE | `/:id` | JWT | Donations.Edit or Donations.Enter | Slett en gave. Bare Donations.Enter: gaven må ligge i en åpen bunt og ikke være en gatewaygave, ellers `403` |
 
 ### Eksempel: List gaver etter bunt
 
@@ -71,37 +72,40 @@ Authorization: Bearer <token>
 
 Basisti: `/giving/donationbatches`
 
-Utvider `GenericCrudController` med CRUD-ruter: `getById`, `getAll`, `post`, `delete`. Sletteoperasjonen fjerner også alle gaver i bunten.
+Å slette en bunt sletter også alle gavene i bunten.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Donations.ViewSummary eller Donations.Enter | List alle gavebunter |
-| GET | `/:id` | JWT | Donations.ViewSummary eller Donations.Enter | Hent en gavebunt etter ID |
-| POST | `/` | JWT | Donations.Edit eller Donations.Enter | Opprett eller oppdater gavebunter. Bare Donations.Enter: å oppdatere en eksisterende bunt krever at den er åpen, ellers `403 { "error": "This batch is closed." }`. `status` ignoreres her, så lagring av en bunt kan ikke gjenåpne den |
+| GET | `/` | JWT | Donations.ViewSummary or Donations.Enter | List alle gavebunter. Donations.Enter uten Donations.ViewSummary, Donations.View eller Donations.Edit får bare åpne bunter |
+| GET | `/:id` | JWT | Donations.ViewSummary or Donations.Enter | Hent en gavebunt etter ID. Samme regel: en lukket bunt gir `404` for Donations.Enter alene |
+| POST | `/` | JWT | Donations.Edit or Donations.Enter | Opprett eller oppdater gavebunter. Bare Donations.Enter: å oppdatere en eksisterende bunt krever at den er åpen, ellers `403 { "error": "This batch is closed." }`. `status` ignoreres her, så lagring av en bunt kan ikke gjenåpne den |
 | POST | `/:id/close` | JWT | Donations.Edit | Lukk en bunt: setter `status` til `closed`, `closedDate` til nå, og `closedBy` til den innringendes bruker-ID. Returnerer bunten |
 | POST | `/:id/reopen` | JWT | Donations.Edit | Gjenåpne en bunt: setter `status` til `open` og fjerner `closedDate` og `closedBy`. Returnerer bunten |
 | DELETE | `/:id` | JWT | Donations.Edit | Slett en bunt og alle dens gaver |
 
-Hver bunt inkluderer `status` (`open` eller `closed`; nye og eksisterende bunter er `open`), `closedDate` og `closedBy`. Donations.Edit kan endre gaver i alle bunter; Donations.Enter (vist som **Registrer gaver** i rolleredigeringsprogrammet) kan bare legge til, endre eller slette gaver og fondsfordelinger mens bunten er åpen.
+Hver bunt inkluderer `status` (`open` eller `closed`; nye og eksisterende bunter er `open`), `closedDate` og `closedBy`. Donations.Edit kan endre gaver i alle bunter; Donations.Enter (vist som **Registrer gaver** i rolleredigeringsprogrammet) kan bare lese, legge til, endre eller slette gaver og fondsfordelinger mens bunten er åpen, og alene ser den ikke lukkede bunter.
 
 ## Donasjon
 
 Basisti: `/giving/donate`
 
-Håndterer den offentlige giveflyten, inkludert belastninger, abonnementer, webhooks og gebyrberegninger. Ingen basis-CRUD-ruter er aktivert; alle endepunkter er egendefinerte.
+Håndterer den offentlige giveflyten, inkludert belastninger, abonnementer, webhooks og gebyrberegninger, samt etterfølgende handlinger på en gave for ansatte: å prøve en mislykket betaling på nytt og å refundere en fullført betaling. [Giving-arkitekturen](../../architecture/giving.md) beskriver flyten fra start til slutt.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
-| GET | `/gateways/:churchId` | Offentlig | — | Hent tilgjengelige betalingsløsninger for en kirke (kun offentlige nøkler) |
+| GET | `/gateways/:churchId` | Public | — | Hent tilgjengelige betalingsløsninger for en kirke (kun offentlige nøkler) |
 | POST | `/client-token` | JWT | — | Generer et klienttoken for initialisering av betalingsløsningen |
 | POST | `/create-order` | JWT | — | Opprett en betalingsordre (PayPal-stil kassen) |
 | POST | `/charge` | JWT | — | Behandle en engangs gavebelastning |
 | POST | `/subscribe` | JWT | — | Opprett et gjentakende gaveabonnement |
-| POST | `/log` | Offentlig | — | Logg en gave. Body: `{ donation, fundData }` |
-| POST | `/webhook/:provider` | Offentlig | — | Motta webhook-hendelser for betaling (Stripe, PayPal). Krever `?churchId=` |
+| POST | `/log` | Public | — | Logg en gave. Body: `{ donation, fundData }` |
+| POST | `/webhook/:provider` | Public | — | Motta webhook-hendelser for betaling (Stripe, PayPal). Krever `?churchId=` |
+| POST | `/retry/:donationId` | JWT | Donations.Edit | Prøv en mislykket gatewaybetaling på nytt. Gaven må ha status `failed` og en `transactionId`, og kirken trenger en gateway som støtter nye forsøk (Stripe, og bare for mislykkede abonnementsfakturaer, hvis transaksjons-ID-er starter med `in_`). Ber gatewayen betale fakturaen på nytt, noe som belaster giveren; når den er betalt settes gavens status til `complete`, og svaret er `{ success: true }`. `404` når gaven ikke finnes; `400` med `{ error }` for enhver annen avvisning eller et forsøk som ikke lykkes |
+| POST | `/refund/:donationId` | JWT | Donations.Edit | Refunder en gatewaygave i sin helhet (delvise refusjoner støttes ikke). Gaven må ha status `complete` (eller ingen) og en `transactionId`, og kirken trenger en gateway som støtter refusjoner (Stripe, for transaksjons-ID-er som starter med `ch_` eller `pi_`). Oppretter refusjonen hos gatewayen, som returnerer pengene til giveren, og setter deretter gavens status til `refunded` og returnerer `{ success: true, refundId }`. `404` når gaven ikke finnes; `400` med `{ error }` for enhver annen avvisning eller en refusjon som mislykkes |
 | POST | `/replay-stripe-events` | JWT | Donations.Edit | Spill av Stripe-hendelser for et datointervall. Body: `{ startDate, endDate, dryRun }` |
-| POST | `/fee` | Offentlig | — | Beregn transaksjonsgebyrer. Body: `{ type, provider, gatewayId, amount, currency }`. Krever `?churchId=` |
-| POST | `/captcha-verify` | Offentlig | — | Verifiser reCAPTCHA-token. Body: `{ token, churchId? }`. Et menneskelig svar returnerer `{ response: "human", pass }`, der `pass` er et signert gjestegivepass som gjelder i 10 minutter (og bare for `churchId` når en sendes) |
+| POST | `/fee` | Public | — | Beregn transaksjonsgebyrer. Body: `{ type, provider, gatewayId, amount, currency }`. Krever `?churchId=` |
+| POST | `/captcha-verify` | Public | — | Verifiser reCAPTCHA-token. Body: `{ token, churchId? }`. Et menneskelig svar returnerer `{ response: "human", pass }`, der `pass` er et signert gjestegivepass som gjelder i 10 minutter (og bare for `churchId` når en sendes) |
+| POST | `/register-domain` | Public | — | Registrer et nettstedsdomene hos kirkens Stripe-gateway som betalingsmetodedomene, noe betalinger med lommebok, som Apple Pay, krever på den vertsmaskinen. Body: `{ churchId, domain }`. Domenet må være kirkens eget `b1.church`-underdomene eller et egendefinert domene som tilhører kirken, ellers `400`. Returnerer `{ registered: true, created }`, eller `{ registered: false, reason }` med `reason` `local` (localhost) eller `unsupported`. Et nytt kall for samme kirke og domene innen en time returnerer `{ registered: true, created: false }` uten å kontakte gatewayen. `404` når kirken ikke har en Stripe-gateway; `502` når gateway-kallet mislykkes |
 
 Når API-et kjøres med `CAPTCHA_ENFORCE=true`, må kall fra gjester (ikke innloggede) til `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard` og `/giving/paymentmethods/ach-setup-intent-anon` (og gjester med priset `POST /content/registrations/register`-kall) inkludere `captchaPass` i body, ellers returneres 403 `Captcha verification required`. Passet kan gjenbrukes til det utløper, fordi gjestflyten for Stripe gjør to kall (legg til kort, deretter belastning). Kall fra innloggede brukere påvirkes ikke. `CAPTCHA_ENFORCE` er som standard `false`; skjemaene for gjestegivning i `@churchapps/apphelper` sender passet automatisk.
 
@@ -159,14 +163,14 @@ Authorization: Bearer <token>
 
 Basisti: `/giving/funds`
 
-Utvider `GenericCrudController` med CRUD-ruter: `getById`, `getAll`, `post`, `delete`. Tillatelsen `view` er `null` (ingen tillatelse kreves for å se fond).
+Å se fond krever ingen tillatelse, men `GET /` inkluderer skjulte fond (med `visible` satt til `false`) bare for innringere med Donations.View eller Donations.Edit.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | — | List alle fond |
 | GET | `/:id` | JWT | — | Hent et fond etter ID |
-| GET | `/churchId/:churchId` | Offentlig | — | Hent alle fond for en bestemt kirke (offentlig) |
-| GET | `/public/:churchId/:fundId/total?startDate=&endDate=` | Offentlig | — | Hent et fonds gavetotal: `{ fundId, totalAmount, donationCount }`. Driver elementet `campaignProgress` i nettstedsbyggeren |
+| GET | `/churchId/:churchId` | Public | — | Hent alle fond for en bestemt kirke (offentlig) |
+| GET | `/public/:churchId/:fundId/total?startDate=&endDate=` | Public | — | Hent et fonds gavetotal: `{ fundId, totalAmount, donationCount }`. Driver elementet `campaignProgress` i nettstedsbyggeren |
 | POST | `/` | JWT | Donations.Edit | Opprett eller oppdater fond |
 | DELETE | `/:id` | JWT | Donations.Edit | Slett et fond |
 
@@ -174,28 +178,62 @@ Utvider `GenericCrudController` med CRUD-ruter: `getById`, `getAll`, `post`, `de
 
 Basisti: `/giving/funddonations`
 
-Sporer hvordan enkeltgaver fordeles på fond. Ingen basis-CRUD-ruter er aktivert; alle endepunkter er egendefinerte.
+Sporer hvordan enkeltgaver fordeles på fond.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Donations.View | List fondgaver. Filtrer med `?donationId=`, `?personId=`, `?fundId=` eller `?fundName=`. Du kan valgfritt legge til `?startDate=&endDate=` for datofiltrering |
+| GET | `/` | JWT | Donations.View | List fondgaver. Filtrer med `?batchId=`, `?donationId=`, `?personId=`, `?fundId=` eller `?fundName=`. Du kan valgfritt legge til `?startDate=&endDate=` for datofiltrering. Donations.Enter uten Donations.View kan bruke `?batchId=` eller `?donationId=` for en gave i en åpen bunt bare |
 | GET | `/:id` | JWT | Donations.View | Hent en fondgave etter ID |
 | GET | `/my` | JWT | — | Hent gjeldende brukers fondgaver |
-| POST | `/` | JWT | Donations.Edit eller Donations.Enter | Opprett eller oppdater fondgaver (bunt). Bare Donations.Enter: den overordnede gaven må ligge i en åpen bunt og ikke være en gatewaygave, ellers `403` |
-| DELETE | `/:id` | JWT | Donations.Edit eller Donations.Enter | Slett en fondgave. Samme regel for åpen bunt for Donations.Enter |
+| GET | `/totals?fundId=&startDate=&endDate=` | JWT | Donations.View | Totalt gitt til ett fond, i kirkens valuta: `{ totalAmount, currency, isConverted, amountsByCurrency }`. `fundId` kreves (`400` ellers); datointervallet gjelder bare når begge datoene sendes. Teller bare gaver med status `complete` eller uten status |
+| POST | `/` | JWT | Donations.Edit or Donations.Enter | Opprett eller oppdater fondgaver (bunt). Bare Donations.Enter: den overordnede gaven må ligge i en åpen bunt og ikke være en gatewaygave, ellers `403` |
+| DELETE | `/:id` | JWT | Donations.Edit or Donations.Enter | Slett en fondgave. Samme regel for åpen bunt for Donations.Enter |
+
+## Kampanjer
+
+Basisti: `/giving/campaigns`
+
+En kampanje er en løfteinnsamling knyttet til ett fond. Feltene er `fundId`, `name`, `description`, `goalAmount`, `startDate`, `endDate` (valgfri), `showPublic` og `allowSelfPledge`. Fremdriften sammenligner løfter med gaver: det gitte beløpet er summen av fondgaver til kampanjens fond på gaver datert fra `startDate` til og med `endDate` (åpen ende når det ikke finnes noen `endDate`), med status `complete` eller uten status, gruppert etter person.
+
+| Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
+|--------|------|------|------------|-------------|
+| GET | `/` | JWT | — | List kirkens kampanjer, sortert etter startdato, deretter navn |
+| GET | `/:id` | JWT | — | Hent en kampanje etter ID |
+| GET | `/churchId/:churchId` | Public | — | Fremdrift for en kirkes offentlige kampanjer: de med `showPublic` satt og der `endDate` ikke har passert. Returnerer `[{ campaign, totalPledged, totalGiven, pledgeCount, donorCount }]`, uten data per person |
+| GET | `/progress` | JWT | Donations.ViewSummary | Fremdriftstotaler for alle kampanjer: `[{ campaign, totalPledged, totalGiven, pledgeCount, donorCount }]` |
+| GET | `/progress/people` | JWT | Donations.ViewSummary | En rad per person per kampanje, på tvers av alle kampanjer: `[{ campaignId, campaignName, personId, pledgeId, pledgedAmount, givenAmount, status }]`. `status` er `notStarted`, `inProgress`, `fulfilled`, `beyondPledged` eller `nonPledged` (ga uten å ha lovet). Gaver uten person grupperes under `personId: null` |
+| GET | `/:id/progress` | JWT | Donations.ViewSummary | Fremdriftstotaler for én kampanje, pluss `rows` med samme oppdeling per person (uten `campaignName`). `404` når kampanjen ikke finnes |
+| POST | `/` | JWT | Donations.Edit | Opprett eller oppdater kampanjer (bunt) |
+| DELETE | `/:id` | JWT | Donations.Edit | Slett en kampanje (mykt slett) og slett dens løfter permanent |
+
+## Løfter
+
+Basisti: `/giving/pledges`
+
+Et løfte er beløpet én person forplikter seg til i en kampanje: `{ campaignId, personId, amount }`. En person har ett løfte per kampanje. `/my`-rutene lar en innlogget medlem administrere sine egne løfter.
+
+| Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
+|--------|------|------|------------|-------------|
+| GET | `/` | JWT | Donations.View or own personId | List løfter. Filtrer med `?campaignId=` (bare Donations.View) eller `?personId=`. Uten Donations.View må innringeren sende sin egen `personId` |
+| GET | `/:id` | JWT | Donations.View | Hent et løfte etter ID |
+| GET | `/my` | JWT | — | Gjeldende brukers løfter med fremdrift: `[{ pledge, campaign, givenAmount, status }]`. `givenAmount` er det de har gitt mot kampanjen, og `status` bruker de samme verdiene som kampanjefremdriften |
+| POST | `/` | JWT | Donations.Edit | Opprett eller oppdater løfter (bunt). Et nytt løfte for en person som allerede har et i kampanjen, oppdaterer det eksisterende løftet i stedet for å legge til et nytt |
+| POST | `/my` | JWT | — | Opprett eller endre gjeldende brukers løfte for en kampanje. Body: `{ campaignId, amount }`. `amount` må være større enn null, og kampanjen må ha `allowSelfPledge` satt, ellers `400`. Et eksisterende løfte for kampanjen oppdateres |
+| DELETE | `/:id` | JWT | Donations.Edit | Slett et løfte |
+| DELETE | `/my/:id` | JWT | — | Slett ett av gjeldende brukers egne løfter. `401` når løftet ikke tilhører dem eller ikke finnes |
 
 ## Gatewayer
 
 Basisti: `/giving/gateways`
 
-Administrerer konfigurasjoner for betalingsløsninger (Stripe, PayPal osv.). Ingen basis-CRUD-ruter er aktivert; alle endepunkter er egendefinerte. Hemmeligheter for gatewayer lagres kryptert i hvile.
+Administrerer konfigurasjoner for betalingsløsninger (Stripe, PayPal osv.). Gatewayhemmeligheter er kryptert i hvile.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | — | List alle gatewayer for kirken |
 | GET | `/:id` | JWT | Settings.Edit | Hent en gateway etter ID |
-| GET | `/churchId/:churchId` | Offentlig | — | Hent gatewayer for en kirke (kun offentlige nøkler) |
-| GET | `/configured/:churchId` | Offentlig | — | Sjekk om en kirke har en konfigurert betalingsgateway |
+| GET | `/churchId/:churchId` | Public | — | Hent gatewayer for en kirke (kun offentlige nøkler) |
+| GET | `/configured/:churchId` | Public | — | Sjekk om en kirke har en konfigurert betalingsgateway |
 | POST | `/` | JWT | Settings.Edit | Opprett eller oppdater gatewayer (krypterer nøkler, oppretter webhooks og produkter) |
 | PATCH | `/:id` | JWT | Settings.Edit | Oppdater en gateway delvis |
 | DELETE | `/:id` | JWT | Settings.Edit | Slett en gateway (fjerner også dens webhooks) |
@@ -216,64 +254,66 @@ GET /giving/gateways/configured/church-123
 
 Basisti: `/giving/customers`
 
-Utvider `GenericCrudController` med CRUD-ruter: `getAll`, `delete`. Kobler personer til deres kunderegistreringer hos betalingsgatewayen.
+Kobler personer til deres kunderegistreringer hos betalingsgatewayen.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Donations.ViewSummary | List alle kunder |
-| GET | `/:id` | JWT | Donations.ViewSummary eller egen post | Hent en kunde etter ID |
-| GET | `/:id/subscriptions` | JWT | Donations.ViewSummary eller egen post | Hent abonnementer hos gatewayen for en kunde |
+| GET | `/:id` | JWT | Donations.ViewSummary or own record | Hent en kunde etter ID |
+| GET | `/:id/subscriptions` | JWT | Donations.ViewSummary or own record | Hent abonnementer hos gatewayen for en kunde |
 | DELETE | `/:id` | JWT | Donations.Edit | Slett en kunde |
 
 ## Abonnementer
 
 Basisti: `/giving/subscriptions`
 
-Administrerer gjentakende gaveabonnementer. Ingen basis-CRUD-ruter er aktivert; alle endepunkter er egendefinerte.
+Administrerer gjentakende gaveabonnementer.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Donations.ViewSummary | List alle abonnementer |
 | GET | `/:id` | JWT | Donations.ViewSummary | Hent et abonnement etter ID |
-| POST | `/` | JWT | Donations.Edit eller eget abonnement | Oppdater abonnementer hos betalingsgatewayen |
-| DELETE | `/:id` | JWT | Donations.Edit eller eget abonnement | Avslutt et abonnement og fjern det fra databasen. Body: `{ provider, reason }` |
+| POST | `/` | JWT | Donations.Edit or own subscription | Oppdater abonnementer hos betalingsgatewayen |
+| POST | `/:id/pause` | JWT | Donations.Edit or own subscription | Sett en gjentakende gave på pause hos betalingsgatewayen. En valgfri `provider` (spørring eller body) velger gatewayen; ellers brukes leverandøren for abonnementets kunde, deretter en hvilken som helst gateway som støtter abonnementer. På Stripe settes `pause_collection` med atferden `void`, slik at fakturaer som opprettes mens den er på pause, annulleres, og giveren ikke belastes. Den lagrede abonnementsposten endres ikke. Returnerer `{ success: true }`. `400` når ingen gateway er konfigurert; `500` `{ error: "Subscription pause failed" }` når gatewayen avviser kallet, noe alle gatewayer unntatt Stripe gjør |
+| POST | `/:id/resume` | JWT | Donations.Edit or own subscription | Gjenoppta en gjentakende gave som er på pause (på Stripe fjernes `pause_collection`, slik at belastningene fortsetter). Samme gatewayvalg, tillatelse og svar som `/pause`, med `500` `{ error: "Subscription resume failed" }` ved feil |
+| DELETE | `/:id` | JWT | Donations.Edit or own subscription | Avslutt et abonnement og fjern det fra databasen. Body: `{ provider, reason }` |
 
 ## Fond for abonnementer
 
 Basisti: `/giving/subscriptionfunds`
 
-Sporer fondfordelinger for gjentakende abonnementer. Ingen basis-CRUD-ruter er aktivert; alle endepunkter er egendefinerte.
+Sporer fondfordelinger for gjentakende abonnementer.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Donations.View eller eget abonnement | List fond for abonnementer. Filtrer med `?subscriptionId=` |
+| GET | `/` | JWT | Donations.View or own subscription | List fond for abonnementer. Filtrer med `?subscriptionId=` |
 | GET | `/:id` | JWT | Donations.ViewSummary | Hent et fond for abonnement etter ID |
 | DELETE | `/:id` | JWT | Donations.Edit | Slett et fond for abonnement |
-| DELETE | `/subscription/:id` | JWT | Donations.Edit eller eget abonnement | Slett alle fond for et abonnement |
+| DELETE | `/subscription/:id` | JWT | Donations.Edit or own subscription | Slett alle fond for et abonnement |
 
 ## Betalingsmetoder
 
 Basisti: `/giving/paymentmethods`
 
-Administrerer lagrede betalingsmetoder (kort, bankkontoer) via betalingsgatewayens API-er. Ingen basis-CRUD-ruter er aktivert; alle endepunkter er egendefinerte.
+Administrerer lagrede betalingsmetoder (kort, bankkontoer) via betalingsgatewayenes API-er.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
-| GET | `/personid/:id` | JWT | Donations.View eller egen personId | Hent alle lagrede betalingsmetoder for en person (kort, bankkontoer) |
+| GET | `/personid/:id` | JWT | Donations.View or own personId | Hent alle lagrede betalingsmetoder for en person (kort, bankkontoer) |
 | POST | `/addcard` | JWT | — | Legg til en kortbetalingsmetode. Body: `{ id, personId, customerId, email, name, churchId, provider }` |
-| POST | `/updatecard` | JWT | Donations.Edit eller egen personId | Oppdater kortdetaljer. Body: `{ personId, paymentMethodId, cardData, provider }` |
-| POST | `/ach-setup-intent` | JWT | Donations.Edit eller egen personId | Opprett en Stripe ACH SetupIntent for kobling av bankkonto. Body: `{ personId, customerId, email, name, churchId }` |
-| POST | `/ach-setup-intent-anon` | Offentlig | — | Opprett en anonym ACH SetupIntent for gjestegaver. Body: `{ email, name, churchId, gatewayId }` |
-| POST | `/addbankaccount` | JWT | Donations.Edit eller egen personId | Legg til en bankkonto via token (utdatert; bruk `ach-setup-intent`). Body: `{ id, personId, customerId, email, name }` |
-| POST | `/updatebank` | JWT | Donations.Edit eller egen personId | Oppdater bankkontodetaljer. Body: `{ paymentMethodId, personId, bankData, customerId }` |
-| POST | `/verifybank` | JWT | Donations.Edit eller egen kunde | Verifiser en bankkonto med småbeløp. Body: `{ paymentMethodId, customerId, amountData }` |
-| DELETE | `/:id/:customerid` | JWT | Donations.Edit eller egen kunde | Slett en betalingsmetode (kort eller bankkonto) |
+| POST | `/updatecard` | JWT | Donations.Edit or own personId | Oppdater kortdetaljer. Body: `{ personId, paymentMethodId, cardData, provider }` |
+| POST | `/ach-setup-intent` | JWT | Donations.Edit or own personId | Opprett en Stripe ACH SetupIntent for kobling av bankkonto. Body: `{ personId, customerId, email, name, churchId }` |
+| POST | `/ach-setup-intent-anon` | Public | — | Opprett en anonym ACH SetupIntent for gjestegaver. Body: `{ email, name, churchId, gatewayId }` |
+| POST | `/addbankaccount` | JWT | Donations.Edit or own personId | Legg til en bankkonto via token (utdatert; bruk `ach-setup-intent`). Body: `{ id, personId, customerId, email, name }` |
+| POST | `/updatebank` | JWT | Donations.Edit or own personId | Oppdater bankkontodetaljer. Body: `{ paymentMethodId, personId, bankData, customerId }` |
+| POST | `/verifybank` | JWT | Donations.Edit or own customer | Verifiser en bankkonto med småbeløp. Body: `{ paymentMethodId, customerId, amountData }` |
+| DELETE | `/:id/:customerid` | JWT | Donations.Edit or own customer | Slett en betalingsmetode (kort eller bankkonto). Returnerer `409` med `code: "payment_method_in_use"` når en aktiv gjentakende gave fortsatt bruker den; kanseller eller pek abonnementet om først |
 
 ## Hendelseslogg
 
 Basisti: `/giving/eventLog`
 
-Utvider `GenericCrudController` med CRUD-ruter: `getById`, `getAll`, `post`, `delete`. Sporer webhook-hendelser fra betalingsgatewayer for revisjon og deduplisering.
+Sporer betalingsgatewayenes webhook-hendelser for revisjon og deduplisering.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
@@ -285,6 +325,7 @@ Utvider `GenericCrudController` med CRUD-ruter: `getById`, `getAll`, `post`, `de
 
 ## Relaterte sider
 
+- [Giving-arkitekturen](../../architecture/giving.md) — Systemkart over gatewayene, gaveflyten, webhooks og gjenoppretting etter mislykkede betalinger
 - [Medlemskapsendepunkter](./membership.md) — Personer, kirker, grupper, roller og tillatelser
 - [Autentisering og tillatelser](./authentication.md) — Innloggingsflyt, JWT, OAuth, tillatelsesmodell
 - [Modulstruktur](../module-structure.md) — Mønstre for kodeorganisering

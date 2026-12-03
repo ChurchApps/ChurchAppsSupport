@@ -68,10 +68,11 @@ Hindi kailangang nakikita nang sabay-sabay ang bawat impormasyon. Puwede mong pi
    - **Address**, **City**, **State/Province**, at **Zip/Postal**
    - **Primary Email** at **Primary Phone** (ang mobile number, o ang home o work number kapag walang mobile)
    - **Birth Date**, **Birthday (No Year)**, at **Age**
-   - **Gender**, **Membership Status**, **Campus**, **Marital Status**, at **Anniversary**
+   - **Gender**, **Grade**, **School**, **Membership Status**, **Donor Number**, **Campus**, **Marital Status**, at **Anniversary**
    - **Name Tag Notes**
    - **Date Added** -- kailan ginawa ang record ng tao
    - **Delete Option** -- nagdadagdag ng delete icon sa bawat hilera (iniaalok lang kung kaya mong i-edit ang mga tao)
+   **Donor Number** ay naka-uncheck bilang default. I-on ito kung nilalagyan ng numero ng simbahan mo ang mga nagbibigay, at i-click ang header nito para mag-sort ayon dito.
 3. Agad na ina-update ng table ang ipinapakita ayon sa iyong mga pinili. I-click ang **Done** (o **Close**) para isara ang dialog na **Select Columns**. Tinatandaan ng B1 ang iyong mga column sa device na iyon.
 
 ### Pagpapakita ng Custom Field bilang mga Column {#showing-custom-fields-as-columns}
@@ -95,13 +96,44 @@ Para sa mas advanced na query -- gaya ng paghahanap sa lahat ng hindi dumalo sa 
 
 ## Advanced Search {#advanced-search}
 
-Hinahayaan ka ng Advanced Search na bumuo ng tumpak na filter sa pamamagitan ng pagsasama-sama ng mga kondisyon. Buksan ito sa pamamagitan ng pag-click sa **Advanced** sa ilalim ng search box sa pahinang People, pagkatapos ay buksan ang isang kategorya at lagyan ng check ang mga field na gusto mong i-filter (puwede mong i-click ang pangalan ng field o ang checkbox nito), pumipili ng operator at halaga para sa bawat isa. Kabilang sa mga kategorya ang **Names**, **Demographics**, **Contact Information**, **Membership & Groups** (membership status, campus, date added, at membership sa grupo), **Activity** (donasyon at attendance), at **Custom Fields**.
+Hinahayaan ka ng Advanced Search na bumuo ng tumpak na filter sa pamamagitan ng pagsasama-sama ng mga kondisyon. Buksan ito sa pamamagitan ng pag-click sa **Advanced** sa ilalim ng search box sa pahinang People, pagkatapos ay buksan ang isang kategorya at lagyan ng check ang mga field na gusto mong i-filter (puwede mong i-click ang pangalan ng field o ang checkbox nito), pumipili ng operator at halaga para sa bawat isa. Kabilang sa mga kategorya ang **Names**, **Demographics** (kasama ang **Grade** at **School**), **Contact Information**, **Membership & Groups** (membership status, campus, date added, membership sa grupo, at group category), **Activity** (donasyon at attendance), at **Custom Fields**.
 
 Walang search button: awtomatikong nag-u-update ang mga resulta mga kalahating segundo pagkatapos mong baguhin ang isang filter, at dapat tumugma ang mga tao sa bawat filter na naka-check. Lumalabas bilang mga chip sa itaas ng mga kategorya ang mga filter na naka-on -- i-click ang **x** sa chip para alisin ang filter na iyon, o ang **Clear All** para alisin silang lahat. I-click muli ang **Advanced** para itago ang panel.
 
+**Membership Status** ay nagpapahintulot na pumili ng ilang status nang sabay. Piliin ang **is any of** para hanapin ang mga taong may alinman sa mga naka-check na status (halimbawa, Members at Regular Attendees nang magkasama), o **is none of** para hanapin ang lahat maliban sa mga status na iyon (halimbawa, lahat ng hindi Visitor). Ganito rin ang gawi ng **Grade**, na may **is any of** / **is none of** at listahan ng mga grade; ang **School** ay text filter.
+
+**Group Category** (sa ilalim ng **Membership & Groups**, kasunod mismo ng **Group Member**) ay naghahanap ng lahat ng nasa anumang grupo ng isang kategorya. Pumili ng kategorya, gaya ng Homegroups, na may **is member of**, o gamitin ang **is not member of** para hanapin ang mga taong wala sa alinman sa mga grupong iyon. Lumalabas lamang ito kung nakikita mo ang mga miyembro ng grupo at may kategorya ang mga grupo ng iyong simbahan. Hindi nakalista bilang kategorya ang mga ministry team.
+
+Ang **Birth Month** at **Anniversary Month** ay may opsyong **This month**. Ang [saved list](./lists.md) na gumagamit nito ay palaging sumusunod sa kalendaryo, kaya ang listahang "Birthdays this month" ay nagpapakita ng mga kaarawan sa Disyembre tuwing Disyembre nang hindi kailangang i-edit.
+
 Para makahanap ng mga bagong tao, buksan ang **Membership & Groups** at lagyan ng check ang **Date Added**. Nagsisimula ito sa **in the last N days** na may nakalagay na 30, kaya makikita mo ang lahat ng idinagdag sa nakaraang buwan sa isang click; baguhin ang bilang ng mga araw, o lumipat sa *equals / after / before* para pumili ng petsa. Nag-aalok din ng **in the last N days** ang **Birth Date** at **Anniversary**. Ang Date Added ay naitatala lamang para sa mga taong nagawa mula huling bahagi ng Oktubre 2026; ang mga naidagdag nang mas maaga ay walang petsa, kaya hindi sila mahahanap ng filter na ito.
 
-Inililista ng kategoryang **Custom Fields** ang mga [Custom Field](../settings/custom-fields.md) ng iyong simbahan -- ang mga field na itinakda mo sa Settings para subaybayan ang sarili mong impormasyon (gaya ng petsa ng pag-expire ng background check). Tumutugma ang mga operator na iniaalok sa uri ng bawat field: sinusuportahan ng mga text field ang *contains / equals / starts with / ends with*, sinusuportahan ng mga number field ang mga comparison operator, sinusuportahan ng mga date field ang *equals / after / before*, at hinahayaan ka ng mga field na Yes/No at Multiple Choice na pumili ng halaga. Anumang field na maaari mong i-filter dito ay maaaring i-save bilang live na [List](./lists.md).
+### Paghahanap ng mga Taong Hindi Pa Nagbibigay {#finding-people-who-have-not-donated}
+
+Sa ilalim ng **Activity**, lagyan ng check ang **Member Donations** at i-click ang **Configure**. Sa kahong **Type**, pumili ng:
+
+- **has donated (in general)** o **has donated to** (pumili ng **Fund**) para hanapin ang mga nagbibigay, o
+- **has not donated (in general)** o **has not donated to** (pumili ng **Fund**) para hanapin ang mga taong walang handog sa saklaw.
+
+Itakda ang mga petsang **From** at **To** at i-click ang **Save**. Ang filter chip ay nagbabasang *Not donated: ...* para sa mga pagpiling "has not". Maaari mo itong i-save bilang live na [List](./lists.md), halimbawa "Regular attendees na hindi pa nagbibigay ngayong taon." Lumalabas lamang ang **Member Donations** para sa mga staff na nakakakita ng donasyon.
+
+Inililista ng kategoryang **Custom Fields** ang mga [Custom Field](../settings/custom-fields.md) ng iyong simbahan -- ang mga field ng tao na itinakda ng iyong simbahan sa isang [customization pack](../settings/customizations.md) para subaybayan ang sarili nitong impormasyon (gaya ng petsa ng pag-expire ng background check). Tumutugma ang mga operator na iniaalok sa uri ng bawat field: sinusuportahan ng mga text field ang *contains / equals / starts with / ends with*, sinusuportahan ng mga number field ang mga comparison operator, sinusuportahan ng mga date field ang *equals / after / before*, at hinahayaan ka ng mga field na Yes/No at Multiple Choice na pumili ng halaga. Anumang field na maaari mong i-filter dito ay maaaring i-save bilang live na [List](./lists.md).
+
+## Mga Posibleng Duplicate {#possible-duplicates}
+
+Ang mga staff na maaaring mag-edit ng mga tao ay makakakita ng button na **Possible duplicates** sa hilera ng mga saved list, katabi ng **Everyone**. I-click ito para makita ang mga pares ng record na maaaring iisang tao. Itinuturing ng B1 na posibleng duplicate ang dalawang tao kapag pareho ang first name at pareho ang email o phone number, o pareho ang first name, last name, at birth date. (Ang shared na home phone o email lamang ay hindi sapat, kaya hindi nakalista ang mag-asawa at mga anak.)
+
+Ipinapakita ng bawat pares ang pangalan, email, phone, at birth date ng dalawang tao, at ang petsang idinagdag sila (**Added**), kasama kung ano ang tumugma (halimbawa, *Same email, phone*). I-click ang pangalan para buksan ang record ng taong iyon.
+
+1. I-click ang **Merge** sa tabi ng pares.
+2. Bubukas ang merge dialog na ang record na unang naidagdag ang nakatakdang panatilihin (kung ang isa sa pares ay sarili mong record, ang sa iyo ang pinananatili).
+3. Ayusin ang anumang field na magkaiba ang dalawang record, pagkatapos i-click ang **Confirm**.
+
+Inililipat ng pagsasama ang lahat mula sa kabilang record papunta sa pinanatili mo. Nire-reload ang listahan kapag natapos ang merge. Kung walang nakitang pares, sinasabi ng pahina ang "No possible duplicates found". I-click ang **Everyone** para bumalik sa directory mo.
+
+:::tip
+Pagkatapos ng malaking [import](./importing-data.md), i-check ang **Possible duplicates** para mahuli ang mga taong pumasok nang dalawang beses. Para pigilan ang mga bagong duplicate habang idinaragdag ang mga ito, tingnan ang [Duplicate Warnings](./adding-people.md#duplicate-warnings).
+:::
 
 ## Pag-save ng mga Search bilang Listahan {#saving-searches-as-lists}
 

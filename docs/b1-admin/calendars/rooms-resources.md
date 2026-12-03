@@ -41,7 +41,7 @@ The Rooms list shows each room's **Room Name**, **Category**, **Capacity**, and 
 
 ### Editing or Deleting a Room
 
-Hover over a room and click **Edit**, make your changes, and click **Save**. Use **Delete** to remove a room permanently.
+Hover over a room and click **Edit**, make your changes, and click **Save**. Use **Delete** to remove a room permanently. Deleting a room also removes its booking requests, so they no longer show on the [Approvals](./approvals.md) page.
 
 If a room is closed for a while — a renovation, a season, or no set return date — turn its **Active** switch off and click **Save** instead of deleting it. An inactive room keeps its details and every past booking, but it no longer appears in the room lists when someone schedules an event or requests a room. Turn the switch back on to make it bookable again. A blockout is better when the room is closed for specific dates, because it keeps the room in the list and warns about bookings during those dates.
 

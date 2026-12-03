@@ -35,7 +35,7 @@ Puoi personalizzare i colori per entrambe le modalità in modo indipendente.
 2. Fai clic su **Aspetto**
 3. Nell'elenco **Impostazioni di stile**, fai clic su **Navigazione**
 
-L'editor **Stile di navigazione** ha due schede: **Intestazione (piena)** e **Intestazione sopra l'hero (trasparente)**.
+L'editor **Stile di navigazione** ha due schede: **Intestazione (piena)** e **Intestazione sopra l'hero (trasparente)**. Se la tua chiesa ha più di un sito web, questi colori appartengono al sito selezionato nel selettore dei siti in cima alla pagina Aspetto.
 
 ## Configurare la navigazione piena {#configuring-solid-navigation}
 

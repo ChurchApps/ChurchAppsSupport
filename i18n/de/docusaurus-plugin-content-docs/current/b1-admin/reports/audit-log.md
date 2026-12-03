@@ -29,7 +29,7 @@ Das Änderungsprotokoll erfasst alle wichtigen Aktionen und Änderungen in Ihrem
    - **Aktion** -- Was getan wurde (z. B. Spende gespeichert, Anmeldung erfolgreich, Notiz aktualisiert).
    - **Objekt** -- Die Art und ID des betroffenen Datensatzes.
    - **IP-Adresse** -- Die IP-Adresse des Benutzers, der die Aktion ausgeführt hat.
-4. Klicken Sie auf den Pfeil am Anfang einer Zeile, um deren Details zu sehen: eine Tabelle mit jedem geänderten Feld samt **Alter Wert** und **Neuer Wert** oder den **Gelöschter Datensatz** bei einer Löschung.
+4. Klicken Sie auf den Pfeil am Anfang einer Zeile, um deren Details zu sehen: eine Tabelle mit jedem geänderten Feld samt **Alter Wert** und **Neuer Wert** (geänderte Felder sind hervorgehoben) oder den **Gelöschter Datensatz** bei einer Löschung. Gibt es für diesen Datensatz keinen früheren Eintrag, steht dort **Kein früherer Eintrag gefunden; es werden nur die übermittelten Werte angezeigt.** Sehr umfangreiche Änderungen werden gekürzt gespeichert und mit **Details wurden gekürzt, und dieser Eintrag kann nicht rückgängig gemacht werden.** markiert.
 
 ## Das Protokoll filtern {#filtering-the-log}
 
@@ -45,6 +45,7 @@ Verwenden Sie die Filter oben auf der Seite, um die Ergebnisse einzugrenzen:
   - **Gruppen** -- Aktionen zur Gruppenverwaltung.
   - **Formulare** -- Aktivität bei Formulareinreichungen.
   - **Einstellungen** -- Konfigurationsänderungen.
+  - **Sicherheit** -- Änderungen an der Kontosicherheit, etwa das Ein-, Ausschalten oder Zurücksetzen der Zwei-Faktor-Anmeldung, Änderungen von Passwort und E-Mail-Adresse sowie das Anmelden als anderer Benutzer.
 - **Startdatum** -- Einträge ab diesem Datum anzeigen.
 - **Enddatum** -- Einträge bis zu diesem Datum anzeigen.
 
@@ -57,9 +58,25 @@ Die Kategorie jedes Eintrags wird als farbiges Etikett angezeigt, damit sie sich
 - **login** -- Blaues Etikett. Erfasst erfolgreiche und fehlgeschlagene Anmeldeversuche.
 - **person** -- Blaues Etikett. Erfasst das Anlegen, Aktualisieren und Löschen von Personendatensätzen.
 - **permission** -- Rotes Etikett. Erfasst, wann Zugriffsrechte erteilt oder entzogen werden.
+- **security** -- Rotes Etikett. Erfasst Änderungen an der Kontosicherheit (siehe unten).
 - **donation** -- Grünes Etikett. Erfasst Änderungen an Spendendatensätzen.
 - **form** -- Oranges Etikett. Erfasst Aktivität bei Formulareinreichungen.
 - **group** sowie weitere Kategorien (etwa **userchurch**) -- Graues Etikett.
+
+## Sicherheitseinträge {#security-entries}
+
+Wählen Sie im Filter **Kategorie** den Eintrag **Sicherheit**, um Änderungen daran zu prüfen, wie sich Personen anmelden. Diese Einträge zeigen in der Spalte **Aktion** einen lesbaren Namen:
+
+- **Zwei-Faktor-Anmeldung aktiviert**
+- **Zwei-Faktor-Anmeldung deaktiviert**
+- **Zwei-Faktor-Anmeldung zurückgesetzt**
+- **Passwort geändert**
+- **E-Mail-Adresse geändert**
+- **Als anderer Benutzer angemeldet** -- jemand hat sich bei B1 als anderer Benutzer angemeldet.
+
+:::tip
+Prüfen Sie die Kategorie **Sicherheit**, nachdem ein Teammitglied ausgeschieden ist oder wenn Sie vermuten, dass ein Konto missbraucht wurde. Eine Passwort- oder E-Mail-Änderung, die Sie nicht erkennen, sollten Sie mit dieser Person klären.
+:::
 
 ## Notizverlauf bei Personen und Gruppen {#note-history-on-people-and-groups}
 
@@ -71,6 +88,10 @@ Wenn Sie das Änderungsprotokoll öffnen können, sehen Sie auch einen Nachweis 
 4. In der Spalte **Objekt** führt die ID einer Personen- oder Gruppennotiz zurück zu den Notizen dieser Person bzw. Gruppe.
 
 Mitarbeitende, die das Änderungsprotokoll nicht öffnen können, sehen die Notizliste ohne diese Markierungen.
+
+## Massenaktionen und Importe
+
+Änderungen aus einer Massenaktion an Personen oder einem Import über B1 Transfer werden einzeln pro Datensatz im Protokoll erfasst und mit dem Stapel markiert, zu dem sie gehören. Um sie gruppiert zu sehen oder den gesamten Stapel innerhalb von 30 Tagen rückgängig zu machen, verwenden Sie die Seite [Stapel](../settings/batches.md) unter **Einstellungen**. Ihr Dialog **Ergebnisse anzeigen** listet dieselben Einträge auf, und eine erfolgreiche Rücknahme schreibt hier für jeden wiederhergestellten Datensatz einen passenden Eintrag *rückgängig gemacht*.
 
 ## Das Protokoll exportieren {#exporting-the-log}
 

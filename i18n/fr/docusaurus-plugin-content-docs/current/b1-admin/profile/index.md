@@ -22,7 +22,7 @@ Depuis la section Profil, vous pouvez :
 - **Changer de thème** -- Basculez entre le mode clair et le mode sombre depuis le menu utilisateur (cliquez sur votre photo de profil en haut à droite).
 - **Gérer les appareils connectés** -- Consultez, associez, renommez et retirez les écrans ChurchAppsPlayer et FreePlay liés à votre compte.
 - **Consulter les comptes liés** -- Voyez et gérez les services externes connectés à votre compte ChurchApps.
-- **Approuver les demandes de modification de profil** -- Examinez et appliquez les mises à jour soumises par les membres.
+- **Approuver les demandes de modification de profil** -- Examinez et appliquez les mises à jour soumises par les membres, y compris les modifications envoyées par les parents pour leurs enfants.
 - **Examiner les demandes de suppression de compte** -- Approuvez ou refusez les demandes des membres qui souhaitent supprimer leur compte.
 
 ## Sous-sections du profil {#profile-sub-sections}

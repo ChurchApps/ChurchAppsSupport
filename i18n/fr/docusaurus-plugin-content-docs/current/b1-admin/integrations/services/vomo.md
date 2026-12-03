@@ -26,7 +26,7 @@ L'application Zapier de VOMO propose quatre déclencheurs instantanés et quatre
 
 | Sens | Déclencheur | Action |
 |---|---|---|
-| VOMO → B1 | Adhésion VOMO (créée) | B1 : Rechercher une personne → Créer une personne (si nouvelle) |
+| VOMO → B1 | Adhésion VOMO (créée) | B1 : Rechercher ou créer une personne |
 | VOMO → B1 | Pointage à la borne VOMO | B1 : Ajouter un membre de groupe à un groupe « En service actuellement », ou enregistrer comme fréquentation |
 | B1 → VOMO | B1 `person.created` | VOMO : Rechercher un organisateur (par courriel) ; sinon étape personnalisée |
 | Les deux | Participation VOMO (inscriptions) | B1 : Ajouter un membre de groupe au groupe propre au projet |
@@ -47,10 +47,10 @@ Les actions VOMO se limitent à **créer des brouillons de projets** et à **rec
 ### 2. Créer le Zap de synchronisation des adhésions {#2-build-the-membership-sync-zap}
 
 1. **Déclencheur** — VOMO : Adhésion (événement = `created`).
-2. **Action** — B1.church : Rechercher une personne, par courriel.
+2. **Action** — B1.church : Rechercher ou créer une personne, par courriel (associez le prénom, le nom et le courriel des bénévoles qui sont nouveaux).
 3. **Action** — B1.church : Ajouter un membre de groupe, en ajoutant la personne de l'étape 2 au groupe de bénévoles approprié.
 
-   L'étape *Rechercher une personne* de B1 arrête le Zap avec une erreur « No person found » lorsque personne ne correspond. Pour les bénévoles qui ne sont pas encore dans B1, activez la gestion des erreurs de Zapier pour l'étape Rechercher une personne et exécutez, dans son chemin d'erreur, B1.church : Créer une personne, puis Ajouter un membre de groupe.
+   *Rechercher ou créer une personne* compare l'adresse courriel complète et ajoute le bénévole à B1 lorsque personne ne la possède ; les bénévoles qui ne sont pas encore dans B1 n'ont donc besoin d'aucune étape distincte.
 4. Activez. Les nouveaux bénévoles VOMO apparaissent désormais dans B1 avec la bonne appartenance à un groupe.
 
 ### 3. (Facultatif) Créer le Zap de pointage à la borne {#3-optional-build-the-kiosk-check-in-zap}
@@ -58,8 +58,8 @@ Les actions VOMO se limitent à **créer des brouillons de projets** et à **rec
 1. **Déclencheur** — VOMO : Borne
 2. **Action** — B1.church : Rechercher une personne (par courriel)
 3. **Action** — à votre choix :
-   - *Si vous traitez le pointage comme une présence* — Webhooks by Zapier POST vers le point de terminaison `/attendance/visits` de B1 (l'application Zapier de B1 ne dispose pas encore d'une action *Enregistrer une présence* dédiée). La [clé API](/docs/developer/api/api-keys) de B1 va dans l'en-tête `Authorization: Bearer cak_…`.
-   - *Si vous traitez le pointage comme une appartenance à un groupe* — B1.church : Ajouter un membre de groupe à un groupe « En service actuellement (aujourd'hui) », puis un second Zap planifié plus tard dans la journée les retire via un nettoyage programmé.
+   - *Si vous traitez le pointage comme une présence* — Webhooks by Zapier POST vers le point de terminaison `/attendance/visits` de B1 (l'application Zapier de B1 n'a pas d'action *Enregistrer une présence*). La [clé API](/docs/developer/api/api-keys) de B1 va dans l'en-tête `Authorization: Bearer cak_…`.
+   - *Si vous traitez le pointage comme une appartenance à un groupe* — B1.church : Ajouter un membre de groupe à un groupe « En service actuellement (aujourd'hui) », puis un second Zap planifié plus tard dans la journée les retire avec B1.church : Retirer un membre de groupe.
 
 ## Recettes courantes {#common-recipes}
 
@@ -69,7 +69,7 @@ Les actions VOMO se limitent à **créer des brouillons de projets** et à **rec
 - **Action** — Filtre Zapier sur l'identifiant du projet, puis
 - **Action** — B1.church : Ajouter un membre de groupe à un groupe B1 dont le nom reprend celui du projet VOMO.
 
-Lorsque le projet VOMO se termine, videz manuellement le groupe B1 (ou associez cette recette à un déclencheur *Participation supprimée* qui retire les personnes).
+Lorsque le projet VOMO se termine, videz manuellement le groupe B1 (ou associez cette recette à un déclencheur *Participation supprimée* et à l'action B1.church : Retirer un membre de groupe).
 
 ### Envoyer un SMS de « merci pour votre inscription » {#send-a-thanks-for-signing-up-text-via-sms}
 

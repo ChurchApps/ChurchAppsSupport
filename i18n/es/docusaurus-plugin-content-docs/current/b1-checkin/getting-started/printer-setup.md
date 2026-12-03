@@ -1,8 +1,137 @@
 ---
 title: "Configuración de Impresora"
-description: "Configura una impresora de etiquetas en red para los quioscos de B1 Checkin: encuéntrala en tu Wi-Fi, selecciónala, haz una impresión de prueba y guarda la selección."
+description: "Configura una impresora de etiquetas en red Brother QL o Zebra para los quioscos de B1 Checkin: encuéntrala en tu Wi-Fi o introduce su dirección IP, haz una impresión de prueba, lee el registro de diagnóstico y guarda la selección."
 ---
 
 # Configuración de Impresora
 
-B1 Church Checkin puede imprimir etiquetas de nombre y comprobantes de recogida de padres en una impresora de etiquetas de red. La configuración de la impresora es opcional.
+<div class="article-intro">
+
+B1 Church Checkin puede imprimir etiquetas de nombre y comprobantes de recogida de padres en una impresora de etiquetas de red. La configuración de la impresora es opcional: puedes usar la app sin impresora solo para llevar el registro de asistencia.
+
+</div>
+
+<div class="prereqs">
+<h4>Antes de comenzar</h4>
+
+- [Inicia sesión](./logging-in.md) en la app B1 Church Checkin y selecciona tu iglesia
+- Conecta una impresora de etiquetas de red compatible a la misma red Wi-Fi que la tableta
+
+</div>
+
+## Impresoras y etiquetas compatibles
+
+El quiosco imprime por la red local (Wi-Fi) en dos familias de impresoras:
+
+- Impresoras de etiquetas **Brother QL** con soporte de red, como la QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W y QL-580N.
+- Impresoras de etiquetas **Zebra** con soporte de red.
+
+No se admiten impresoras que solo tengan USB o solo Bluetooth; la impresora debe tener una dirección IP en la misma red que la tableta.
+
+La plantilla de etiqueta predeterminada de B1 Checkin está dimensionada para etiquetas de **1.1" x 3.5"**. Si usas una **impresora Brother QL**, debes usar etiquetas **Brother DK-1201** (1.1" x 3.5"). Las impresoras Brother detectan el tamaño de la etiqueta a partir del rollo físico cargado en la impresora; si el rollo no coincide con el tamaño de la plantilla, la impresora no imprimirá. No uses un tamaño distinto.
+
+[Etiquetas compatibles Brother DK-1201 -- 12 rollos (Amazon)](https://www.amazon.com/dp/B0716XB6JG?tag=signpresenter-20)
+
+Las recomendaciones de hardware están en [Check-In: hardware recomendado](../../b1-admin/attendance/check-in.md#recommended-hardware).
+
+## Cómo acceder a la configuración de la impresora
+
+Puedes abrir la pantalla **Seleccionar una impresora** en cualquier momento desde el menú **Configuración de administrador**:
+
+1. Toca el **logotipo de la iglesia** en el encabezado **siete veces** seguidas (en menos de dos segundos).
+2. Si hay un PIN de quiosco configurado, introdúcelo cuando se te pida.
+3. En la pantalla de Configuración de administrador, toca **Cambiar impresora**.
+
+Una vez seleccionada una impresora, también puedes tocar el pequeño **indicador de estado de la impresora** en el extremo derecho del encabezado (se pide el PIN si está configurado) para ir directamente a esta pantalla.
+
+:::info
+En un iPad, el primer escaneo pide permiso para buscar dispositivos en la **red local**. Toca **Permitir**; sin este permiso, el escaneo no puede ver ninguna impresora.
+:::
+
+## Buscar impresoras
+
+Cuando se abre la pantalla de configuración de la impresora, la app busca automáticamente en tu red local las impresoras compatibles. Verás un indicador de carga con el mensaje **Buscando impresoras...** mientras el escaneo está en curso.
+
+Cuando el escaneo termina, verás una lista de las impresoras encontradas. Cada fila muestra:
+
+- El nombre del **modelo de la impresora**, por ejemplo *Brother QL-820NWB*
+- La **dirección IP** de la impresora en tu red
+
+Siempre aparece una opción **Sin impresora** al final de la lista. Toca **Buscar de nuevo** en la parte superior derecha para volver a buscar, por ejemplo después de encender una impresora.
+
+Si no se encuentra nada, aparece un aviso **No se encontraron impresoras en esta red** encima de la lista, y la fila **Introducir dirección IP** explica que puedes escribir la dirección de la impresora.
+
+:::warning
+La tableta y la impresora deben estar conectadas a la misma red local para que el escaneo encuentre la impresora. Si tu impresora no aparece, verifica que ambos dispositivos estén en la misma red Wi-Fi y que la impresora esté encendida, o [introdúcela por su dirección IP](#entering-a-printer-by-ip-address).
+:::
+
+## Introducir una impresora por su dirección IP {#entering-a-printer-by-ip-address}
+
+Si el escaneo no encuentra tu impresora (algunas redes bloquean la detección de impresoras), puedes añadirla por su dirección IP. Puedes encontrar la dirección en la impresión de la configuración de red de la impresora o en su pantalla.
+
+1. Debajo de la lista de impresoras, toca **Introducir dirección IP**.
+2. Escribe la **dirección IP** de la impresora, por ejemplo `192.168.1.50`.
+3. En **Modelo de impresora**, toca tu modelo: Brother QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W, QL-580N o Zebra Printer.
+4. Toca **Usar esta impresora**. El botón permanece desactivado hasta que la dirección sea una dirección IP válida.
+
+La impresora se añade a la lista y queda seleccionada. Haz una [impresión de prueba](#test-printing), y luego toca **Guardar y reiniciar**. Una impresora introducida de esta forma permanece en la lista la próxima vez que abras la configuración de la impresora, aunque el escaneo no la encuentre.
+
+:::tip
+Asigna a la impresora una dirección IP reservada (estática) en tu router para que la dirección no cambie y el quiosco siga imprimiendo.
+:::
+
+## Seleccionar una impresora
+
+1. Toca la impresora que quieres usar. La fila seleccionada se resalta con una marca de verificación.
+2. Para imprimir sin una impresora física (para pruebas o en modo solo asistencia), selecciona **Sin impresora**.
+
+## Impresión de prueba {#test-printing}
+
+Antes de guardar tu selección, verifica que la conexión funcione:
+
+1. Selecciona una impresora de la lista.
+2. Toca **Imprimir prueba** en la parte inferior de la pantalla.
+3. La app guarda la selección y envía una pequeña etiqueta de prueba. Si la impresora está bien conectada, imprimirá en pocos segundos.
+
+Si tocas **Imprimir prueba** con **Sin impresora** seleccionada, la app muestra una alerta **No hay ninguna impresora seleccionada**.
+
+:::tip
+Haz siempre una impresión de prueba después de seleccionar una impresora para confirmar la conexión antes de tu próximo servicio.
+:::
+
+## Leer el registro de diagnóstico
+
+Debajo de la lista de impresoras, toca **Diagnóstico** para expandir el registro de la impresora. Muestra, de más reciente a más antiguo, cada trabajo de impresión que esta tableta ha intentado —impresiones de prueba, registros de familias, impresiones por escaneo de código QR y reimpresiones de salida— con cuántas etiquetas se produjeron y cualquier estado o error que haya informado el controlador de la impresora. Toca **Compartir** para enviar el registro por correo o mensaje cuando trabajes con soporte, o **Borrar** para vaciarlo.
+
+## Guardar tu selección
+
+Cuando estés conforme con tu elección de impresora:
+
+1. Toca **Guardar y reiniciar** en la parte inferior de la pantalla.
+2. La app guarda tu selección de impresora y se reinicia para aplicar la configuración. Vuelve a iniciar sesión automáticamente y regresa a la pantalla de servicios.
+
+Tu selección de impresora se recuerda entre reinicios de la app y se mantiene aunque cierres sesión. No necesitas configurarla de nuevo a menos que quieras cambiar de impresora.
+
+## El indicador de estado de la impresora
+
+Siempre que hay una impresora seleccionada, aparece un pequeño punto en el extremo derecho del encabezado de cada pantalla del quiosco:
+
+- **Verde**: la impresora informó que está lista.
+- **Rojo**: la impresora informó de un error o de una conexión fallida.
+- **Ámbar**: aún no hay estado (por ejemplo, la impresora no ha respondido desde que se inició la app).
+
+Toca el punto para abrir la configuración de la impresora. Si las etiquetas dejan de imprimirse, empieza ahí; consulta [Las etiquetas no se imprimen](./troubleshooting.md#labels-are-not-printing).
+
+:::info
+Si cambias el quiosco de ubicación o modificas tu configuración de red, vuelve a la configuración de la impresora para buscar impresoras de nuevo y actualizar tu selección.
+:::
+
+## Próximos pasos
+
+Con tu impresora configurada, estás listo para empezar a registrar entradas. Consulta el [flujo de registro](../check-in/index.md) para aprender cómo funciona todo el proceso, empezando por [seleccionar un servicio](../check-in/selecting-service.md). Para diseñar tus propias credenciales y comprobantes de recogida, consulta el [Diseñador de etiquetas](../../b1-admin/attendance/labels.md).
+
+## Artículos relacionados
+
+- [Completar el registro de entrada](../check-in/completing-checkin.md#label-printing): qué etiquetas se imprimen y qué contienen
+- [Solución de problemas y funcionamiento sin conexión](./troubleshooting.md)
+- [Configuración de administrador y PIN del quiosco](./admin-settings.md)

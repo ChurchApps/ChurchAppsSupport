@@ -34,16 +34,16 @@ Créer un groupe dans B1 Admin est simple. Vous définissez une catégorie, nomm
 
 Une fois le groupe créé, vous pouvez compléter ses informations :
 
-1. Cliquez sur le **nom du groupe** dans la liste pour l'ouvrir.
-2. Cliquez sur le bouton **Modifier** à gauche de la page du groupe, sous les détails du groupe. Le formulaire **Détails du groupe** s'ouvre.
+1. Cliquez sur le **nom du groupe** dans la liste pour l'ouvrir (voir [La page du groupe](./group-page.md) pour un aperçu de ce que vous y trouverez).
+2. Cliquez sur le bouton **Modifier** à gauche de la page du groupe, sous les détails du groupe. Le formulaire **Détails du groupe** s'ouvre. Le bouton n'apparaît que pour les personnes disposant de **Edit Groups**.
 3. Configurez les options suivantes :
    - **Nom de catégorie** et **Nom du groupe** -- Changez la catégorie du groupe ou renommez-le.
    - **Heure de rencontre** et **Lieu de rencontre** -- Quand et où le groupe se réunit habituellement (par exemple « Mercredis à 19 h » dans la « Salle 204 »).
    - **Description** -- Un bref résumé de l'objet du groupe, rédigé dans l'éditeur de mise en forme. Elle est visible par les membres.
    - **Photo** -- Cliquez sur la case photo ou sur **Ajouter une photo** pour choisir ou téléverser une image pour le groupe.
-   - **Identifiant** -- Le nom court utilisé dans l'adresse web du groupe sur le site de votre église.
+   - **Slug (key name used for urls)** -- Le nom court utilisé dans l'adresse web du groupe sur le site de votre église (par exemple `young-adults`). Lorsqu'il est vide, l'identifiant du groupe est utilisé à la place.
    - **Étiquettes** -- Attribuez une ou plusieurs étiquettes descriptives au groupe (par exemple « En personne », « En ligne », « Nouveaux membres bienvenus »). Les étiquettes sont des mots-clés libres que vous définissez ; cochez celles qui s'appliquent, ou cliquez sur **Ajouter une nouvelle étiquette** pour en créer une. Les étiquettes peuvent servir à filtrer les groupes dans l'élément Répertoire des groupes du site web, et un élément Liste des groupes du site web peut n'afficher que les groupes portant une étiquette donnée.
-   - **Campus** -- Le campus auquel appartient le groupe, si votre église en compte plusieurs.
+   - **Campus** -- Le campus auquel appartient le groupe, si votre église en compte plusieurs. La page principale des Groupes peut alors être [filtrée par campus](./index.md#overview).
    - **Inscription** -- Choisissez qui peut rejoindre ce groupe :
      - **Ouvert (les membres peuvent rejoindre immédiatement)** -- Toute personne peut rejoindre sans approbation
      - **Demande d'adhésion (approbation du responsable requise)** -- Les personnes doivent soumettre une demande d'adhésion qui nécessite une approbation (voir [Demandes d'adhésion aux groupes](./group-join-requests.md))
@@ -55,7 +55,7 @@ Une fois le groupe créé, vous pouvez compléter ses informations :
 4. Pour les classes et les salles d'enfants, le formulaire comporte aussi ces sections :
    - **Âge et niveau scolaire** -- **Âge minimum** et **Âge maximum** (en années et en mois) ainsi que **Niveau minimum** et **Niveau maximum**, utilisés pour suggérer la bonne salle lors de l'enregistrement. Laissez-les vides (ou sur **Aucune limite**) pour ne fixer aucune limite. Voir [Sécurité de l'enregistrement](../attendance/checkin-safety.md#age-and-grade-room-guidance).
    - **Capacité d'enregistrement** -- **Capacité**, **Capacité pour les visiteurs**, **Enfants par bénévole**, **Nombre minimum de bénévoles** et **Fermé pour l'enregistrement**. Voir [Sécurité de l'enregistrement](../attendance/checkin-safety.md#room-capacity-and-closing-a-room).
-   - **Présences** -- **Suivre les présences** (réglez sur **Oui** pour consigner les [présences](../attendance/tracking-attendance.md) de ce groupe), **Courriels de rappel de présences** (rappelle aux responsables du groupe qu'un événement du calendrier du groupe a eu lieu hier sans qu'aucune présence n'ait été consignée), **Remise aux parents** et **Imprimer l'étiquette de nom** (options d'enregistrement pour les groupes d'enfants).
+   - **Présences** -- **Suivre les présences** (réglez sur **Oui** pour consigner les [présences](../attendance/tracking-attendance.md) de ce groupe ; vous pouvez aussi cliquer sur **Enable Attendance** dans la section **Sessions** de la page du groupe), **Courriels de rappel de présences** (rappelle aux responsables du groupe qu'un événement du calendrier du groupe a eu lieu hier sans qu'aucune présence n'ait été consignée), **Remise aux parents** et **Imprimer l'étiquette de nom** (options d'enregistrement pour les groupes d'enfants).
    - **Horaires de service (facultatif)** -- Choisissez un horaire de service dans **Ajouter un horaire de service** et cliquez sur le bouton plus pour associer le groupe à cet horaire ; cliquez sur l'icône de retrait à côté d'un horaire de service pour le supprimer. Voir [Configuration des présences](../attendance/setup.md) pour plus de détails sur les horaires de service.
 5. Cliquez sur **Enregistrer** pour appliquer vos modifications, ou sur **Annuler** pour fermer le formulaire sans enregistrer.
 
@@ -69,6 +69,23 @@ Une description claire et une heure de rencontre précise aident les membres à 
 Désactiver à la fois les Discussions et les Annonces retire complètement l'onglet Messages du groupe dans le portail des membres. Désactiver une seule de ces options masque son onglet ; les membres sont alors dirigés vers le fil encore activé. Les messages existants sont conservés dans tous les cas -- les interrupteurs ne contrôlent que la publication de nouveaux messages.
 :::
 
+## Partager un lien de groupe {#sharing-a-group-link}
+
+Invitez des personnes à un groupe en partageant un lien ou un code QR qui ouvre la page du groupe sur le site B1.church de votre église. Depuis cette page, les personnes se connectent et rejoignent le groupe, ou demandent à le rejoindre, selon le paramètre **Inscription** du groupe.
+
+1. Ouvrez le groupe.
+2. Cliquez sur **Share** à gauche de la page du groupe, à côté des autres actions comme **Dupliquer**.
+3. Une fenêtre **Share** s'ouvre avec un code QR et le lien du groupe. Cliquez sur l'icône de copie à côté du lien pour le copier, ou cliquez sur **Download PNG** pour enregistrer le code QR sous forme d'image que vous pouvez imprimer sur un feuillet ou afficher sur une diapositive.
+4. Cliquez sur **Close** lorsque vous avez terminé.
+
+Le bouton **Share** n'apparaît que pour les groupes ordinaires qui ont une page publique. Il est masqué pour les groupes [confidentiels](#configuring-group-settings), les groupes archivés et les autres types de groupes, comme les équipes de service.
+
+Pour partager tous vos groupes à la fois, cliquez plutôt sur **Share** dans l'en-tête de la page principale des Groupes. Ce lien et ce code QR ouvrent la page publique des groupes de votre église, où les personnes peuvent parcourir vos groupes et demander à en rejoindre un.
+
+::::tip
+Les membres peuvent partager le même lien et le même code QR depuis la page du groupe sur B1.church. Voir [Détails du groupe](../../b1-church/groups/group-details.md#sharing-a-group).
+::::
+
 ## Dupliquer un groupe {#duplicating-a-group}
 
 Vous démarrez une nouvelle session d'un cours ou d'un ministère récurrent ? Au lieu de ressaisir tous les paramètres, dupliquez un groupe existant :
@@ -76,7 +93,7 @@ Vous démarrez une nouvelle session d'un cours ou d'un ministère récurrent ? A
 1. Ouvrez le groupe et cliquez sur **Dupliquer** (sous le bouton **Modifier**, à gauche de la page du groupe).
 2. Confirmez la duplication.
 
-La copie reprend les paramètres du groupe d'origine -- catégorie, description, photo, heure et lieu de rencontre, inscription, étiquettes, campus, fils de clavardage, confidentialité, limites d'âge et de niveau, capacité d'enregistrement et options de présences -- mais **pas** ses membres ni ses horaires de service. Le nouveau groupe s'ouvre immédiatement ; il porte le nom de l'original auquel « (Copie) » est ajouté. Renommez-le donc depuis les paramètres du groupe.
+La copie reprend les paramètres du groupe d'origine -- catégorie, description, photo, heure et lieu de rencontre, inscription, étiquettes, campus, fils de clavardage, confidentialité, **Afficher la liste des membres sur le site web**, limites d'âge et de niveau, capacité d'enregistrement et options de présences -- mais **pas** ses membres, ses horaires de service, son identifiant, ses événements de calendrier ni ses sessions. Le nouveau groupe s'ouvre immédiatement ; il porte le nom de l'original auquel « (Copie) » est ajouté. Renommez-le donc depuis les paramètres du groupe.
 
 ## Archiver un groupe {#archiving-a-group}
 
@@ -99,6 +116,7 @@ Pour retirer définitivement un groupe, ouvrez-le, cliquez sur **Modifier**, cli
 
 Une fois le groupe créé et configuré, vous pouvez :
 
+- **Découvrir la page du groupe** -- Ses détails, ses pastilles d'état, ses actions et les sections Membres, Sessions, Calendrier et Santé. Voir [La page du groupe](./group-page.md).
 - **Ajouter des membres** -- Recherchez des personnes et ajoutez-les au groupe. Utilisez l'icône en étoile (**Nommer responsable**) pour désigner les responsables du groupe. Voir [Membres du groupe](./group-members.md).
 - **Configurer un calendrier** -- Créez des événements et des réunions récurrentes pour le groupe. Voir [Calendrier du groupe](./group-calendar.md).
 - **Communiquer** -- Envoyez un courriel, un texto ou une notification push aux membres du groupe depuis la page du groupe. Voir [Membres du groupe](./group-members.md#emailing-group-members).

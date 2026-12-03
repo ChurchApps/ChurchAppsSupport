@@ -33,11 +33,11 @@ Para paliitin ang listahan sa isang paksa:
 - **Kategorya** -- i-click ang category chip sa itaas ng listahan ng post, ang label ng kategorya sa isang post sa listahan, o ang kategorya sa itaas ng pamagat ng isang post. I-click muli ang naka-highlight na chip para ipakita ang lahat ng post.
 - **Tag** -- i-click ang tag chip sa ibaba ng isang post.
 
-Nasa itaas ng na-filter na listahan ang pangalan ng kategorya o tag. I-click ang **All posts** sa ilalim ng heading para i-clear ang filter.
+Nasa itaas ng na-filter na listahan ang pangalan ng kategorya o tag (may maliit na label na **Category** o **Tag** sa itaas nito). I-click ang **All posts** sa ilalim ng heading para i-clear ang filter. Ang post na walang kategorya ay nagpapakita ng **Blog** sa itaas ng pamagat nito, na bumabalik sa buong listahan.
 
 ## Mga Kaugnay na Post {#related-posts}
 
-Sa dulo ng isang post na may kategorya, may seksyong **More in** *kategorya* na nagmumungkahi ng hanggang tatlong iba pang post mula sa parehong kategorya.
+Sa dulo ng isang post na may kategorya, may seksyong **More in** *kategorya* na nagmumungkahi ng hanggang tatlong iba pang post mula sa parehong kategorya, pinakabago muna. Maaaring maglagay din ang iyong simbahan ng sarili nitong footer sa ibaba ng bawat post, gaya ng newsletter signup. Sa member portal, lumalabas ang parehong mga post bilang [News](./news.md).
 
 ## Pag-subscribe sa pamamagitan ng RSS {#subscribing-via-rss}
 

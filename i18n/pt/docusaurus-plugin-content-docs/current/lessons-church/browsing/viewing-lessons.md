@@ -1,13 +1,13 @@
 ---
 title: "Visualizando Lições"
-description: "Abra uma lição no Lessons.church, leia suas seções e ações por função, encontre downloads e troque de local por faixa etária antes da aula."
+description: "Percorra uma página de lição do Lessons.church: o botão Iniciar Lição, o seletor de ambiente, os links de seção, as ações por função, as prévias de mídia, os downloads, a impressão e a exportação OLF."
 ---
 
 # Visualizando Lições
 
 <div class="article-intro">
 
-Cada lição no Lessons.church é uma sessão de ensino completa com conteúdo estruturado, materiais para download e suporte para múltiplas faixas etárias. Este guia explica como navegar e usar uma página de lição para se preparar para sua aula.
+Cada lição no Lessons.church é uma sessão de ensino completa com conteúdo estruturado, materiais para download e suporte para múltiplas faixas etárias. Este guia explica cada parte da página da lição para que você possa se preparar para a aula.
 
 </div>
 
@@ -27,57 +27,55 @@ Para visualizar uma lição, navegue pela hierarquia de conteúdo:
 2. Selecione um **estudo** na página do programa.
 3. Clique na **lição** que deseja visualizar na página do estudo.
 
-## O Que Você Verá
+Você também pode chegar a uma lição pela [busca](./searching.md), pelo cronograma de uma sala de aula ou pela página pública de uma sala de aula.
 
-A página da lição é organizada em várias áreas:
+## O Cabeçalho da Lição
 
-### Vídeo
+O topo da página mostra o programa e o estudo como links de trilha, o título da lição, a descrição e a imagem da lição. O botão **Iniciar Lição** abre o [Modo Apresentador](../presenting/presenter-mode.md), uma apresentação de slides em tela cheia com os vídeos e slides da lição para a tela da sala.
 
-Se a lição inclui um vídeo, ele aparece no topo da página. Clique para reproduzi-lo diretamente no seu navegador. Os vídeos são frequentemente usados como segmento principal de ensino, especialmente para ministério infantil.
+## A Barra Lateral
 
-### Seções e Funções
+A coluna da esquerda permanece na tela enquanto você rola a página. De cima para baixo:
 
-Cada lição é dividida em **seções** (por exemplo, "Abertura", "História Bíblica", "Atividade", "Encerramento"). Dentro de cada seção, o conteúdo é organizado por **função**:
+- **Ambiente** -- Um menu suspenso com os ambientes da lição (por exemplo, **Preschool** e **Elementary**). Ao escolher um, a página inteira, incluindo as seções e os downloads, passa para a versão daquela faixa etária.
+- Ícones **Compartilhar** e **Imprimir** -- **Compartilhar** abre um menu cujo item **Exportar para OLF** abre a lição no [Construtor do Open Lesson Format](../admin/open-lesson-tools.md), para que você a salve como um arquivo JSON. **Imprimir** abre a caixa de [Pré-visualização de impressão](../presenting/volunteer-guides.md#printing-a-lesson).
+- **Seções** -- Links para cada seção do ambiente. Clique em um para ir até ele; o link da seção que você está lendo fica destacado.
+- **Downloads** -- Os pacotes em zip e os vídeos disponíveis para este ambiente. Veja [Downloads e Materiais](../presenting/downloads.md).
+- **Sobre** -- Informações sobre o provedor do currículo, quando ele as fornece.
 
-- **Líder** -- O professor ou apresentador principal
-- **Auxiliar** -- Voluntários de apoio
-- Outras funções personalizadas definidas pelo criador do currículo
+## Seções e Funções
 
-Cada função lista suas **ações**, que dizem ao voluntário exatamente o que fazer:
+A coluna principal mostra as **seções** do ambiente em ordem (por exemplo, "Abertura", "História Bíblica", "Atividade", "Encerramento"). Cada cartão de seção tem o nome da seção e, quando o provedor lista materiais, uma linha **Materiais:**.
 
-- **Falar** -- Roteiro ou pontos para falar em voz alta
-- **Fazer** -- Instruções físicas ou atividades a realizar
-- **Nota** -- Informação de contexto ou dicas para o voluntário
-- **Reproduzir** -- Indicações para reproduzir um clipe de vídeo ou áudio
+Dentro de uma seção, as **ações** são executadas em ordem. O provedor atribui cada ação a uma **função** (o líder, um auxiliar, um líder de grupo pequeno ou o que o currículo definir) e mantém as ações de uma função juntas, embora os nomes das funções não sejam impressos na página. As ações têm quatro estilos:
 
-### Materiais para Download
+- **Falar** -- Roteiro ou pontos para falar em voz alta, mostrados como balões de fala.
+- **Fazer** -- Instruções físicas ou atividades a realizar, mostradas como uma lista de verificação.
+- **Nota** -- Informação de contexto ou dicas para o voluntário, que não são lidas em voz alta.
+- **Reproduzir** -- Um vídeo ou slide. Ele mostra uma miniatura, a duração quando conhecida e um título. Clique para visualizar: vídeos abrem em uma janela **Pré-visualizar vídeo**, e imagens abrem em uma janela **Pré-visualização de slide**. Clique em **Fechar** para voltar à lição.
 
-As lições podem incluir arquivos que você pode baixar e imprimir, como:
-
-- Folhetos em PDF
-- Folhas de atividades
-- Páginas para colorir
-- Instruções de artesanato
-- Folhetos para levar para casa para os pais
-
-Procure os links de download na página da lição para acessar esses recursos. Veja [Downloads e Materiais](../presenting/downloads.md) para mais detalhes sobre a preparação de recursos impressos.
+:::info
+As ações de reprodução usam os mesmos arquivos que o [Modo Apresentador](../presenting/presenter-mode.md) exibe em tela cheia. Visualizá-los aqui é a forma mais rápida de conferir um vídeo antes da aula.
+:::
 
 ## Alternando Entre Ambientes
 
-Muitas lições suportam múltiplos **ambientes**, que representam diferentes faixas etárias como Pré-escolar, Fundamental ou Pré-adolescente. Os ambientes permitem que o mesmo tema de lição seja adaptado ao nível apropriado para cada grupo.
+Muitas lições suportam múltiplos **ambientes**, que representam diferentes faixas etárias como Pré-escolar, Fundamental ou Pré-adolescente. Para alternar:
 
-Para alternar entre ambientes:
-
-1. Procure o **seletor de ambiente** na página da lição.
-2. Clique em um nome de ambiente diferente (por exemplo, mude de **Fundamental** para **Pré-escolar**).
-3. A página é atualizada para mostrar o conteúdo, roteiros e materiais projetados para aquela faixa etária.
+1. Abra o menu suspenso **Ambiente** no topo da barra lateral.
+2. Escolha um nome de ambiente diferente.
+3. A página é atualizada para mostrar as seções, roteiros, mídias e downloads daquela faixa etária.
 
 :::tip
 Se você ensina para múltiplas faixas etárias, revise cada ambiente antes da sua sessão para ver como o conteúdo é adaptado para diferentes níveis.
 :::
 
+## Lições de Provedores Externos
+
+As lições que a sua igreja agendou de um [provedor externo](./external-providers.md) abrem em um endereço que começa com `lessons.church/external/` e usam este mesmo layout: cabeçalho com **Iniciar Lição**, barra lateral e seções. As ferramentas de Compartilhar e Imprimir funcionam da mesma forma.
+
 ## Artigos Relacionados
 
-- [Modo Apresentador](../presenting/presenter-mode.md) -- Exibir a lição em uma tela ou projetor durante a aula
-- [Guias do Voluntário](../presenting/volunteer-guides.md) -- Compartilhar instruções específicas por função com sua equipe
+- [Modo Apresentador](../presenting/presenter-mode.md) -- Exibir a mídia da lição em uma tela ou projetor durante a aula
+- [Guias do Voluntário](../presenting/volunteer-guides.md) -- Rótulos de função e impressão
 - [Personalizando Lições](../customization/customizing-lessons.md) -- Adaptar o conteúdo da lição para sua sala de aula específica

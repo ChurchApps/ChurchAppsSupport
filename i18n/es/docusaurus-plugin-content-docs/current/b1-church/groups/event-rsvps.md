@@ -26,7 +26,7 @@ Los eventos de grupo pueden recopilar confirmaciones de asistencia (RSVP) para q
 3. Toca tu respuesta. Tu elección se resalta, y cada botón muestra en vivo cuántas personas han dado esa respuesta.
 4. Toca tu respuesta resaltada de nuevo para quitarla, o toca otro botón para cambiar tu respuesta.
 
-Tu confirmación se aplica a esa ocurrencia específica: en una reunión semanal, respondes por separado el evento de cada semana. Una vez que el evento termina, sus botones desaparecen; tu respuesta sigue mostrándose como una insignia junto al evento.
+Tu confirmación se aplica a esa ocurrencia específica: en una reunión semanal, respondes por separado el evento de cada semana. Tu respuesta actual también se muestra como una insignia junto al evento, y la tarjeta **Próximo evento** agrega cuántas personas asistirán («5 asistirán»). Una vez que el evento termina, sus botones desaparecen; la insignia permanece. Un botón sin respuestas todavía no muestra ningún conteo.
 
 ## Para líderes de grupo {#for-group-leaders}
 

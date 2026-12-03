@@ -28,7 +28,7 @@ description: "B1 Admin에서 양식 제출 내용을 검토하고, 인쇄하고,
 이 탭에는 두 개의 카드가 있습니다.
 
 - **Form Submission Summary** -- 객관식, 체크박스, 예/아니요 질문마다 각 답을 고른 사람 수를 집계합니다.
-- **Form Submission Results** -- 모든 응답의 표이며, 제출 건수가 표시됩니다. 각 행에는 제출 대상(사람 양식에서는 **Submitted For**, Stand Alone 양식에서는 **Submitted By**, 또는 **Anonymous**)과 **Submission Date**(제출 날짜)가 나오고, 그다음에 양식의 질문마다 한 열씩 양식 순서대로 나옵니다. 질문이 많으면 표를 옆으로 스크롤하여 나머지 열을 볼 수 있습니다. 사람의 이름을 클릭하면 그 사람의 기록이 열립니다.
+- **Form Submission Results** -- 모든 응답의 표이며, 제출 건수가 표시됩니다. 각 행에는 제출 대상(사람 양식에서는 **Submitted For**, Stand Alone 양식에서는 **Submitted By**, 또는 **Anonymous**)과 **Submission Date**(제출 날짜)가 나오고, 그다음에 양식의 질문마다 한 열씩 양식 순서대로 나옵니다. [섹션 제목](./creating-forms.md#adding-section-headings)은 답변을 수집하지 않으므로, 여기에도 내보내기에도 열이 생기지 않습니다. 질문이 많으면 표를 옆으로 스크롤하여 나머지 열을 볼 수 있습니다. 사람의 이름을 클릭하면 그 사람의 기록이 열립니다.
 
 어느 카드에서든 **Export**를 클릭하면 응답을 제출 건당 한 행인 CSV 파일로 내려받을 수 있습니다. **Print**(프린터) 아이콘을 클릭하면 교회 이름이 맨 위에 있는 요약과 결과 표를 인쇄합니다.
 
@@ -74,7 +74,7 @@ description: "B1 Admin에서 양식 제출 내용을 검토하고, 인쇄하고,
 - 행사나 프로그램의 결제 처리하기
 
 :::info
-**Admin** 또는 **View Only** 역할의 양식 구성원은 **Form Submissions** 탭에 접근할 수 있습니다. 팀의 적절한 사람이 필요한 양식에 접근할 수 있도록 **Form Members** 탭에서 역할을 관리하세요.
+**Form Admin**인 사람과 양식에 대해 **Admin** 또는 **View Only** 접근 권한을 가진 양식 구성원에게는 **Form Submissions** 탭이 나타납니다. **Edit Forms**만 있는 사람은 대신 그 사람의 기록에서 답변을 읽습니다. 팀의 적절한 사람이 필요한 양식에 접근할 수 있도록 **Form Members** 탭에서 역할을 관리하세요. [양식 접근 및 권한](./form-access.md)을 참고하세요.
 :::
 
 :::info
@@ -88,5 +88,6 @@ Stand Alone 양식이 사람 기록을 만들도록 설정되어 있다면, 기�
 ## 다음 단계 {#next-steps}
 
 - [양식 만들기](./creating-forms.md)에서 양식을 만들고 사용자 지정하는 방법을 익히세요.
+- [양식 접근 및 권한](./form-access.md)으로 누가 제출 내용을 읽을지 정하세요.
 - 지속적인 후속 조치를 위해 양식 제출자를 [사람 목록](../people/adding-people.md)에 추가하세요.
 - 그룹 리더가 답변을 읽을 수 있도록 [양식을 그룹에 연결](./creating-forms.md#linking-a-form-to-a-group)하거나, 독립 신청 양식이 자체 명단을 만들도록 [제출자를 그룹에 자동으로 추가](./creating-forms.md#automatically-adding-submitters-to-a-group)하세요.

@@ -15,6 +15,7 @@ O painel Saúde dos Grupos oferece uma visão geral de como todos os seus grupos
 <h4>Antes de Começar</h4>
 
 - Você precisa de pelo menos alguns grupos com membros para ver dados relevantes. Veja [Criando Grupos](./creating-groups.md).
+- Você precisa da permissão **Ver Membros do Grupo** para abrir a Saúde dos Grupos. A coluna **Presença média** e o gráfico **Tendência de presença** de um grupo também exigem **Ver Resumo de Presença**; sem ela, eles mostram um traço. Veja [Funções e Permissões](../people/roles-permissions.md).
 - Os dados de presença vêm das sessões registradas. Veja a seção [Presença](../attendance/index.md).
 
 </div>
@@ -32,16 +33,16 @@ No B1 Admin, abra o [menu Jump](../introduction.md#getting-around-with-the-jump-
 | **Membros** | Quantidade atual de membros ativos |
 | **Entradas (90d)** | Membros que entraram nos últimos 90 dias |
 | **Saídas (90d)** | Membros que saíram nos últimos 90 dias |
-| **Desligamento (90d)** | Taxa líquida de desligamento, em percentual, nos últimos 90 dias |
-| **Presença média** | Média de pessoas por sessão de presença, ou "-" se nenhuma presença tiver sido registrada |
-| **Idade média** | Idade média dos membros com data de nascimento cadastrada |
+| **Desligamento (90d)** | Os membros que saíram nos últimos 90 dias, como percentual do tamanho do grupo 90 dias atrás (membros de hoje, menos os que entraram, mais os que saíram), com uma casa decimal. Um grupo de 20 que perdeu 2 mostra 10%. |
+| **Presença média** | A média de pessoas registradas como presentes por sessão nas últimas 13 semanas, com uma casa decimal, ou "-" se o grupo não teve sessões nesse período (ou se você não tem **Ver Resumo de Presença**) |
+| **Idade média** | Idade média dos membros com data de nascimento cadastrada, arredondada para o ano inteiro, ou "-" se nenhum tiver data |
 | **Mulheres** / **Homens** | Quantos membros são mulheres e quantos são homens |
 
-A tabela começa ordenada pelo nome. Clique em qualquer cabeçalho de coluna para ordenar a tabela por essa coluna. Clique novamente para inverter a ordem. Clique em **Grupos** no topo da página para voltar à lista de Grupos.
+Só são listados grupos regulares; equipes de culto e ministérios ficam de fora. A tabela começa ordenada pelo nome. Clique em qualquer cabeçalho de coluna para ordenar a tabela por essa coluna. Clique novamente para inverter a ordem. Clique em **Grupos** no topo da página para voltar à lista de Grupos.
 
 ## Saúde de Um Grupo {#one-groups-health}
 
-A página de cada grupo tem uma seção **Saúde** com um resumo de uma linha (membros, entradas e saídas nos últimos 90 dias). Clique em **Ver saúde** para abrir a visão de saúde do grupo: os números de **Membros**, **Entradas (90d)**, **Saídas (90d)** e **Desligamento (90d)**, um gráfico de **Mudanças na composição (12 meses)**, um gráfico de **Tendência de presença** para os grupos que controlam a presença, e gráficos de **Idade** e **Gênero** dos membros.
+A página de cada grupo tem uma seção **Saúde** com um resumo de uma linha (membros, entradas e saídas nos últimos 90 dias). Clique em **Ver saúde** para abrir a visão de saúde do grupo: os números de **Membros**, **Entradas (90d)**, **Saídas (90d)** e **Desligamento (90d)**, um gráfico de colunas de **Mudanças na composição (12 meses)** com as pessoas que **Entraram** e **Saíram** a cada mês, um gráfico de linhas de **Tendência de presença** com a presença semanal para os grupos que controlam a presença, e gráficos de **Idade** e **Gênero** dos membros. Gráficos sem nada a mostrar exibem "Sem dados". A seção e a visão aparecem para pessoas com **Ver Membros do Grupo**; veja [A Página do Grupo](./group-page.md#health).
 
 ## Usando os Dados de Saúde {#using-health-data}
 

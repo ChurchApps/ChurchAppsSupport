@@ -22,7 +22,7 @@ FreePlay 是一款面向教会的电视应用，可在教室电视上显示课�
 ## 主要功能
 
 - **离线播放** - 提前下载视频和图片幻灯片，使您在礼拜期间无需依赖 Wi-Fi
-- **下载管理** - 通过**设置** > **下载**查看和管理所有已下载的内容
+- **下载管理** - 通过**设置** > **下载**查看和管理所有已下载的内容，并让 FreePlay 在存储空间不足时清除旧的下载内容 -- 参见[下载与存储](./getting-started/downloads-and-storage.md)
 - **定时模式** - 在 [admin.freeplay.church](https://admin.freeplay.church) 构建播放列表并将其安排到日历中，已配对的电视会在正确的时间自动播放，无需任何人按下开始 -- 参见[定时模式](./scheduled-mode/index.md)
 - **计划配对** - 将您的设备关联到教会的服务计划，以便在各个房间协调播放内容
 - **内容提供方** - 从外部来源浏览和下载内容，例如 [Lessons.church](/docs/lessons-church/)、Bible Project、Dropbox 和 OneDrive
@@ -36,10 +36,10 @@ FreePlay 是一款面向教会的电视应用，可在教室电视上显示课�
 
 ## 章节
 
-- **[入门](./getting-started/index.md)** - 安装应用、启动应用并选择连接方式
-- **[定时模式](./scheduled-mode/index.md)** - 将电视与日历配对，并在 FreePlay Admin 中进行管理
-- **[计划模式](./plan-mode/index.md)** - 与教会的服务计划配对
-- **[内容提供方](./content-providers/index.md)** - 连接外部内容来源
+- **[入门](./getting-started/index.md)** - 安装应用、启动应用并选择连接方式。包括[选择设备](./getting-started/choosing-a-device.md)、[选择配对模式](./getting-started/pairing-modes.md)、[下载与存储](./getting-started/downloads-and-storage.md)和[FreePlay 故障排除](./getting-started/troubleshooting.md)
+- **[定时模式](./scheduled-mode/index.md)** - 将电视与日历配对，并在 FreePlay Admin 中进行管理。从[FreePlay Admin 导览](./scheduled-mode/getting-around-freeplay-admin.md)开始
+- **[计划模式](./plan-mode/index.md)** - 与教会的服务计划配对，并[播放今日计划](./plan-mode/playing-todays-plan.md)
+- **[内容提供方](./content-providers/index.md)** - 连接外部内容来源，浏览和下载内容，并循环播放公告
 
 :::info
 FreePlay 是 [ChurchApps](https://churchapps.org) 面向教会的免费开源工具套件的一部分。

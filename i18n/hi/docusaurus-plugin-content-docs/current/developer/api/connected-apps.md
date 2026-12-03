@@ -107,7 +107,7 @@ B1 तीन OAuth फ़्लो का समर्थन करता है
 
    ```json
    { "device_code": "...", "user_code": "WXYZ-1234",
-     "verification_uri": "https://app.b1.church/device",
+     "verification_uri": "https://admin.b1.church/device",
      "expires_in": 900, "interval": 5 }
    ```
 
@@ -143,7 +143,7 @@ POST /membership/oauth/token
 
 एक एक्सेस टोकन B1 द्वारा जारी JWT है, जो ठीक वैसा ही है जैसा उपयोगकर्ता `POST /membership/users/login` से पाता -- वही मॉड्यूलर अनुमति क्लेम, और हर कंट्रोलर में वही `checkAccess` व्यवहार -- **सिवाय** इसके कि अनुमतियों की सूची मिंट के समय दिए गए स्कोप से फ़िल्टर की गई होती है। एक सीमित एक्सेस टोकन वह कुछ नहीं कर सकता जो समान रूप से सीमित API कुंजी नहीं कर सकती, और किसी कंट्रोलर में कोई अलग "OAuth पथ" नहीं है; `actionWrapper` को यह पता नहीं होता कि बेरर कोई व्यक्ति है, API कुंजी है, या OAuth क्लाइंट।
 
-## Connected Apps (उपयोगकर्ता के सामने)
+## Connected Apps (उपयोगकर्ता के सामने) {#connected-apps-user-facing}
 
 किसी चर्च प्रशासक के दृष्टिकोण से, "Connected Apps" उन ऐप्स की सूची है जिन्हें उनके चर्च तक पहुँच दी गई है। हर पंक्ति एक जीवित `(OAuthClient, OAuthToken)` जोड़ी है।
 

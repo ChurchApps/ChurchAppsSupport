@@ -19,6 +19,8 @@ La section Service de B1.church vous permet de parcourir les occasions de béné
 - **Consulter vos plans** -- Consultez vos [affectations de service](../plans/viewing-plans.md) à venir et passées.
 - **Répondre aux affectations** -- Acceptez ou refusez les postes auxquels vous avez été planifié, depuis la page Plans ou la section **Vous servez** de l'accueil. Si vos disponibilités changent après avoir accepté, vous pouvez [refuser une affectation acceptée](../plans/viewing-plans.md#declining-an-accepted-assignment) jusqu'à la fin du service.
 - **Retirer vos inscriptions** -- Annulez une inscription que vous avez faite vous-même si vos disponibilités changent (avant la date limite).
+- **Voir les conflits avant de vous inscrire** -- Dans le portail des membres, les postes ouverts sont signalés lorsque vous servez déjà ce jour-là ou que vous avez bloqué la date. Voir [Indicateurs de conflit](./volunteer-signup.md#conflict-flags-in-the-member-portal).
+- **Définir vos préférences de planification et vous abonner à votre calendrier** -- Depuis la page Plans, indiquez à quelle fréquence et à quels moments vous souhaitez servir, et ajoutez vos créneaux de service acceptés à votre application de calendrier. Voir [Consulter vos plans](../plans/viewing-plans.md#scheduling-preferences).
 
 ## Fonctionnement {#how-it-works}
 

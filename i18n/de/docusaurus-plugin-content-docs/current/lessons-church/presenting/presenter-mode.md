@@ -1,53 +1,58 @@
 ---
-title: "Präsentationsmodus"
-description: "Lektion bildschirmfüllend per Beamer oder TV im Klassenzimmer zeigen, mit dem Präsentationsmodus von Lessons.church, Abschnitt für Abschnitt."
+title: "Presenter-Modus"
+description: "Spielen Sie die Videos und Folien einer Lessons.church-Lektion mit „Lektion starten“ im Vollbild auf dem Projektor oder Fernseher im Gruppenraum ab und wechseln Sie mit den Pfeiltasten zwischen ihnen."
 ---
 
-# Präsentationsmodus
+# Presenter-Modus
 
 <div class="article-intro">
 
-Der Präsentationsmodus transformiert eine Lektion in eine Vollbild-, zum Projizieren geeignete Anzeige. Er ist so ausgelegt, dass er Lektionsinhalte auf Klassenzimmer-Bildschirmen, Projektoren oder Fernsehern anzeigt, damit alle im Raum während der Unterrichtszeit folgen können.
+Der Presenter-Modus verwandelt die Medien einer Lektion in eine Vollbild-Diashow. Jedes Video und jede Folie, die die Lektion abspielt, wird in der Reihenfolge der Lektion einzeln auf schwarzem Hintergrund angezeigt, damit alle im Raum sie sehen können. Er ist für den Computer im Gruppenraum gedacht, der mit einem Projektor oder Fernseher verbunden ist.
 
 </div>
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>
 
-- [Planen Sie eine Lektion](../classrooms/scheduling-lessons.md) für ein Klassenzimmer oder navigieren Sie zu einer Lektion durch die [Inhaltsbibliothek](../browsing/index.md)
-- Stellen Sie sicher, dass Ihr Display (Projektor, Fernseher oder Monitor) verbunden und konfiguriert ist
+- [Planen Sie eine Lektion](../classrooms/scheduling-lessons.md) für einen Gruppenraum oder öffnen Sie eine Lektion über die [Inhaltsbibliothek](../browsing/index.md)
+- Stellen Sie sicher, dass Ihr Bildschirm (Projektor, Fernseher oder Monitor) angeschlossen ist und Ihren Bildschirm spiegelt oder erweitert
 
 </div>
 
-## Eintritt in den Präsentationsmodus
+## Die Präsentation starten
 
-1. Öffnen Sie die Lektion, die Sie präsentieren möchten.
-2. Klicken Sie auf die Schaltfläche **Present** auf der Lektionsseite.
-3. Die Lektion wechselt zu einer Vollbildansicht mit schwarzem Hintergrund und großem, leicht lesbarem Text.
+1. Öffnen Sie die Lektion, die Sie präsentieren möchten, und wählen Sie in der Seitenleiste das richtige **Venue** aus.
+2. Klicken Sie oben auf der Seite auf **Lektion starten**.
+3. Der Browser wechselt in den Vollbildmodus, und das erste Element wird abgespielt. Videos starten automatisch; Folien bleiben stehen, bis Sie weiterschalten.
 
-Sobald Sie im Präsentationsmodus sind, können Sie sich durch die Lektion Abschnitt für Abschnitt mit den On-Screen-Navigationselementen bewegen.
+## Zwischen Elementen wechseln
 
-## Wie es aussieht
+- Drücken Sie die **Rechtstaste**, oder klicken Sie auf die Pfeilschaltfläche am rechten Bildschirmrand, um zum nächsten Video oder zur nächsten Folie zu gelangen.
+- Drücken Sie die **Linkstaste**, oder klicken Sie auf die Pfeilschaltfläche am linken Rand, um zurückzugehen.
+- Die Reihenfolge folgt der Lektion: jede Abspielaktion vom ersten bis zum letzten Abschnitt, einschließlich jeder Folie einer Diashow und zusätzlicher Anbetungsvideos. Anderes aus der Lektion (Skripte, Hinweise, Anweisungen) wird nicht angezeigt; halten Sie Ihr Skript daher auf einem anderen Gerät oder auf Papier bereit.
 
-Der Präsentationsmodus verwendet einen sauberen, dunklen Hintergrund, sodass sich der Inhalt auf einem projizierten Bildschirm abhebt. Jeder Abschnitt der Lektion wird jeweils einer angezeigt, wodurch der Fokus auf die aktuelle Aktivität gehalten wird. Text, Bilder und Video-Einbettungen sind alle so formatiert, dass sie von über einem Raum lesbar sind.
+## Die Präsentation beenden
 
-## Verwendung mit FreeShow
+Klicken Sie auf die Schaltfläche **X** in der oberen rechten Ecke oder drücken Sie **Esc**, um den Vollbildmodus zu verlassen. In beiden Fällen kehren Sie zur Lektionsseite zurück.
 
-Lessons.church integriert sich mit [FreeShow](https://freeshow.app), einer kostenlosen Präsentationsanwendung. FreeShow kann Lektionsinhalte direkt von Lessons.church ziehen, sodass Sie Lektionsfolien in Ihren bestehenden Präsentations-Workflow einbeziehen können. Dies ist besonders nützlich, wenn Sie bereits FreeShow für Anbetungs-Lyrics oder Ankündigungen verwenden.
+:::info
+Vimeo-Videos, die der Anbieter als wiederholend markiert hat (zum Beispiel ein Countdown oder eine Hintergrundschleife), wiederholen sich, bis Sie die Pfeiltaste drücken. Alles andere wird einmal abgespielt und wartet dann.
+:::
 
 ## Verwendung mit FreePlay
 
-**[FreePlay](https://freeplay.church)** ermöglicht es Ihnen, Lektionen auf einem Fernseher ohne einen separaten Computer anzuzeigen. Installieren Sie die App auf einem Android TV-, Fire TV- oder Apple TV-Gerät, verbinden Sie sie mit Ihrem Lessons.church-Klassenzimmer, und die geplante Lektion wird automatisch angezeigt. Dies ist eine großartige freihändige Option für Klassenzimmer, die einen dedizierten Bildschirm haben. Siehe die [FreePlay-Dokumentation](/docs/freeplay/) zum Setup.
+**[FreePlay](https://freeplay.church)** ermöglicht es, Lektionen auf einem Fernseher anzuzeigen, ohne einen separaten Computer zu brauchen. Installieren Sie die App auf einem Android TV, Fire TV oder Apple TV, verbinden Sie sie mit Ihrer Gemeinde, und die geplante Lektion für jeden Gruppenraum wird automatisch mit denselben Medien abgespielt, die der Presenter-Modus zeigt. Das ist eine hervorragende freihändige Option für Gruppenräume mit einem eigenen Bildschirm. Einrichtungsanleitung: [FreePlay-Dokumentation](/docs/freeplay/).
+
+## Verwendung mit FreeShow
+
+Lessons.church ist mit [FreeShow](https://freeshow.app), einer kostenlosen Präsentationsanwendung, verbunden. FreeShow kann Lektionsinhalte direkt von Lessons.church abrufen, sodass Sie Lektionsmedien in Ihren bestehenden Präsentationsablauf einbinden können. Das ist besonders nützlich, wenn Sie FreeShow ohnehin für Liedtexte oder Ankündigungen nutzen.
 
 :::tip
-Wenn Sie einen Projektor verwenden, stellen Sie sicher, dass Ihr Display vor dem Eintritt in den Präsentationsmodus auf Spiegeln oder Erweitern auf den Projektor eingestellt ist. Dies stellt sicher, dass die Vollbildansicht auf dem richtigen Bildschirm angezeigt wird.
+Klicken Sie vor dem Unterricht die gesamte Präsentation einmal durch. So bestätigen Sie, dass alle Videos laden, und sehen, wo jede Folie in der Lektion liegt.
 :::
-
-## Beendigung des Präsentationsmodus
-
-Um den Präsentationsmodus zu verlassen, drücken Sie die **Escape**-Taste oder klicken Sie auf die Exit-Schaltfläche in der Ecke des Bildschirms. Sie kehren zur normalen Lektionsansicht zurück.
 
 ## Verwandte Artikel
 
-- [Freiwilligen-Anleitungen](./volunteer-guides.md) – Teilen Sie rollenspezifische Anweisungen mit Ihrem Team, während Sie präsentieren
-- [Downloads und Materialien](./downloads.md) – Drucken Sie Handouts und Arbeitsblätter, um die Präsentation zu ergänzen
+- [Lektionen ansehen](../browsing/viewing-lessons.md) -- Einzelne Videos und Folien auf der Lektionsseite vorab ansehen
+- [Unterricht über die B1-App](./b1-teacher-view.md) -- Helfende folgen dem Skript, während Sie die Medien steuern
+- [Downloads und Materialien](./downloads.md) -- Arbeitsblätter und Handouts zur Präsentation ausdrucken

@@ -28,7 +28,7 @@ Ina-configure mo ang mga paalala sa seksyong **Reminders** ng event. I-expand it
 - Para sa **umiiral nang event**, gamitin ang seksyong **Reminders** sa alinman sa mga lugar na ito, at i-click ang button na **Save** sa loob ng seksyon: ang dialog na bumubukas kapag na-click mo ang event sa calendar, ang **Edit Event** editor, o ang registration page ng event (**Calendars > Registrations**, pagkatapos ang event).
 
 1. I-on ang **Enable reminders**.
-2. Piliin ang **When (up to 3)** na ipapadala: **7 days before**, **3 days before**, **1 day before**, at **Day of**. Kapag tatlo na ang napili, made-disable ang iba hanggang may alisin ka.
+2. Piliin ang **When (up to 3)** na ipapadala: **7 days before**, **3 days before**, **1 day before**, at **Day of**. **1 day before** ang paunang napili. Kapag tatlo na ang napili, made-disable ang iba at magpapakita ang seksyon ng "Maximum of 3 times selected" hanggang may alisin ka. Naka-disable ang **Save** habang walang napiling oras.
 3. Itakda ang **Time of day** kung kailan dapat ipadala ang paalala (ang default ay **9:00 AM**, sa [time zone](../settings/church-settings.md#time-zone) ng iyong simbahan).
 4. Piliin kung **sino** ang dapat paalalahanan (tingnan ang [Who Gets Reminded](#who-gets-reminded) sa ibaba).
 5. Opsyonal na magdagdag ng **Message (optional)**. Iwanang blangko para gamitin ang default na pananalita, o sumulat ng sarili mo -- maaari mong isama ang `{{eventTitle}}` at papalitan ito ng pangalan ng event.
@@ -37,7 +37,11 @@ Ina-configure mo ang mga paalala sa seksyong **Reminders** ng event. I-expand it
 
 Para ihinto ang mga paalala ng isang event, i-off ang **Enable reminders** at i-save.
 
-Sa event na naka-save na, ipinapakita ng **live preview** ang tinatayang bilang ng taong mapapaalalahanan, kung ilang dadalo ang hindi maaabot, at ang susunod na nakaiskedyul na oras ng pagpapadala habang gumagawa ka ng mga pagbabago -- para makumpirmang tama ang paalala bago mo i-save. Ang bagong event ay walang preview hanggang ma-save ito.
+Sa event na naka-save na, ipinapakita ng **live preview** ang tinatayang bilang ng taong mapapaalalahanan (*~24 people will be reminded*), kung ilang dadalo ang hindi maaabot (*2 unlinked attendees*), at ang susunod na nakaiskedyul na oras ng pagpapadala (*Next: Mar 3, 9:00 AM, Mar 9, 9:00 AM*) habang gumagawa ka ng mga pagbabago -- para makumpirmang tama ang paalala bago mo i-save. Ang bagong event ay walang preview hanggang ma-save ito.
+
+### Agad na Magpadala ng Paalala {#send-now}
+
+Sa tabi ng **Save** sa naka-save na event ay may button na **Send now**. Agad nitong ipinapadala ang paalala sa lahat ng saklaw ng setting na **Who**, gamit ang mga channel na pinili mo -- kapaki-pakinabang para sa huling-minutong pagbabago o paalalang nakalimutan mong iskedyul. Available lamang ang **Send now** kapag na-save na ang paalala na naka-on ang **Enable reminders**; i-save muna ang mga pagbabago para updated ang mensahe at mga tatanggap. Pagkatapos, may linyang nag-uulat ng resulta, halimbawa *Sent to 24 people*, o kapag naka-on ang channel na **Text**, *Sent to 24 people · 20 texted, 4 skipped* na sinusundan ng dahilan kung bakit nilaktawan ang mga text. Hindi nito binabago ang mga nakaiskedyul na paalala, na ipapadala pa rin sa mga takdang oras.
 
 ## Sino ang Pinapaalalahanan {#who-gets-reminded}
 
@@ -60,7 +64,7 @@ Ang mga bisitang idinagdag lamang sa pangalan (nang walang naka-link na person r
 - Awtomatikong hinahawakan ang mga paulit-ulit na event: bawat paparating na occurrence ay may sariling paalala.
 
 :::tip
-Ang mga paalala ay **push muna, at email bilang alternatibo**. Kung naka-enable ang push notification ng miyembro, makakatanggap siya ng push; kung hindi, email ang ipapadala. Pinipili ng mga miyembro kung aling channel ang gusto nila kada uri ng notification sa kanilang [Notification Preferences](../../b1-church/getting-started/notification-preferences.md).
+Kapag naka-check ang **Push** at **Email**, ipinapadala ang bawat paalala bilang push notification sa mga naka-sign in na device ng miyembro at bilang email nang sabay -- hindi pinipigil ang email para sa mga taong nabigo ang push. Pinipili ng mga miyembro kung aling channel ang aktwal na makakarating sa kanila, kada uri ng notification, sa kanilang [Notification Preferences](../../b1-church/getting-started/notification-preferences.md), kaya ang taong nag-off ng email para sa event reminders ay push lamang ang matatanggap.
 :::
 
 ## Mga Text na Paalala {#text-reminders}
@@ -91,5 +95,6 @@ Ang mga boluntaryong nakaiskedyul sa isang plan ay tumatanggap ng hiwalay na **s
 ## Mga Susunod na Hakbang {#next-steps}
 
 - [Notification Preferences](../../b1-church/getting-started/notification-preferences.md) -- Ano ang maaaring kontrolin ng mga miyembro
+- [Managing Registrations](./managing-registrations.md) -- Ang registration page kung saan maaari ring itakda ang mga paalala
 - [Event Registration Guide](../guides/event-registration.md) -- I-set up ang registration para maabot ng mga paalala ang mga dadalo
 - [Creating Calendars](./creating-calendars.md) -- Bumalik sa pag-set up ng calendar

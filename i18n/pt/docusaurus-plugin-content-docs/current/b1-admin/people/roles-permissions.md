@@ -26,7 +26,7 @@ Uma função é um conjunto de permissões que você atribui a um ou mais usuár
 Cada função controla o acesso a áreas específicas do B1 Admin, incluindo:
 
 - **Pessoas** -- visualizar e editar perfis de membros. A seção de anotações de um registro de pessoa exige **Editar pessoas**, e uma permissão separada, **Ver anotações confidenciais**, controla o acesso à seção de anotações confidenciais (para cuidado pastoral, histórico pessoal e anotações semelhantes de caráter sensível). **Ver apenas nomes de pessoas** permite que alguém procure pessoas pelo nome (vendo somente nome, foto e situação de membro), sem acesso ao diretório completo. Combinada com **Ver presença** ou **Editar presença**, essa permissão permite que um voluntário abra **Grupos** e veja as listas de chamada das turmas pelo nome; com **Editar presença**, ele também pode [registrar a presença](../attendance/recording-attendance.md). Veja [Ver apenas nomes de pessoas](../settings/roles-permissions.md#people-names-only).
-- **Doações** -- gerenciar contribuições e relatórios financeiros. **Lançar doações** é uma opção mais restrita para equipes de contagem: permite lançar ofertas, mas somente em [lotes](../donations/batches.md#who-can-change-a-batch) que ainda estejam abertos.
+- **Doações** -- gerenciar contribuições e relatórios financeiros. **Lançar doações** é uma opção mais restrita para equipes de contagem: permite abrir e lançar ofertas, mas somente em [lotes](../donations/batches.md#who-can-change-a-batch) que ainda estejam abertos; lotes fechados ficam ocultos para essa pessoa.
 - **Presença** -- registrar e visualizar dados de presença
 - **Formulários** -- criar e gerenciar [formulários personalizados](../forms/creating-forms.md)
 - **Grupos** -- gerenciar [participações em grupos](../groups/group-members.md) e calendários
@@ -69,6 +69,6 @@ Siga o princípio do menor privilégio -- dê a cada função somente as permiss
 - **Líderes de grupo** -- acesso somente a [Grupos](../groups/creating-groups.md)
 - **Voluntários de check-in** -- a permissão de presença **Checkin**, de que precisa a conta conectada a um [quiosque de check-in](../attendance/check-in.md)
 - **Equipe financeira** -- acesso a [Doações](../donations/recording-donations.md) e relatórios
-- **Equipe de contagem** -- **Lançar doações** e **Ver doações**, para que os voluntários possam lançar a oferta em lotes abertos sem ver os resumos das contribuições
+- **Equipe de contagem** -- somente **Lançar doações**, para que os voluntários possam lançar a oferta em lotes abertos sem ver lotes fechados, resumos das contribuições ou o histórico de doações dos doadores
 
 Veja [Funções e permissões](../settings/roles-permissions.md) para uma análise mais detalhada das permissões de doações e de pessoas.

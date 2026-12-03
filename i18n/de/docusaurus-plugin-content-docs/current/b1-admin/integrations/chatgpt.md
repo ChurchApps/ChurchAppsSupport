@@ -42,7 +42,7 @@ Der Schlüssel ist das, was ChatGPT Zugang zu *Ihrer* B1-Gemeinde verschafft –
 
 1. Melden Sie sich bei [B1 Admin](https://admin.b1.church) an und gehen Sie zu [Einstellungen → Entwickler](https://admin.b1.church/settings/developer).
 2. Klicken Sie auf dem Reiter **API-Schlüssel** auf **Neuer API-Schlüssel** und benennen Sie ihn `ChatGPT`.
-3. **Berechtigungen:** Markieren Sie, was ChatGPT tun darf. Jeder Bereich hat ein Feld **Lesen** (nur ansehen) und ein Feld **Schreiben** (Änderungen vornehmen). Sie sind unsicher? Markieren Sie zu Beginn nur die Felder **Lesen**.
+3. **Berechtigungen:** Markieren Sie, was ChatGPT tun darf. Die meisten Bereiche haben ein Feld **Lesen** (nur ansehen) und ein Feld **Schreiben** (Änderungen vornehmen); Formulare hat nur **forms:write**. Sie sind unsicher? Markieren Sie zu Beginn nur die Felder **Lesen**.
 4. Klicken Sie auf **Speichern** und dann auf **Kopieren**, um den Schlüssel zu kopieren (er beginnt mit `cak_`). Er wird nur einmal angezeigt.
 
 ---

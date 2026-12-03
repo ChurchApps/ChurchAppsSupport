@@ -29,7 +29,7 @@ Il registro di controllo tiene traccia di tutte le azioni e modifiche significat
    - **Azione** -- Cosa è stato fatto (ad esempio, Donazione salvata, Accesso riuscito, Nota aggiornata).
    - **Entità** -- Il tipo e l'ID della scheda interessata.
    - **Indirizzo IP** -- L'indirizzo IP dell'utente che ha eseguito l'azione.
-4. Fai clic sulla freccia all'inizio di una riga per vedere i dettagli: una tabella di ciascun campo modificato con il **Valore precedente** e il **Nuovo valore**, oppure il **Record eliminato** in caso di eliminazione.
+4. Fai clic sulla freccia all'inizio di una riga per vedere i dettagli: una tabella di ciascun campo modificato con il **Valore precedente** e il **Nuovo valore** (i campi modificati sono evidenziati), oppure il **Record eliminato** in caso di eliminazione. Se B1 non ha una voce precedente per quel record, compare il messaggio **Nessuna voce precedente trovata; vengono mostrati solo i valori inviati.** Le modifiche molto grandi vengono memorizzate in forma abbreviata e contrassegnate con **I dettagli sono stati troncati e questa voce non può essere annullata.**
 
 ## Filtrare il registro {#filtering-the-log}
 
@@ -45,6 +45,7 @@ Usa i filtri in cima alla pagina per restringere i risultati:
   - **Gruppi** -- Azioni di gestione dei gruppi.
   - **Moduli** -- Attività di invio dei moduli.
   - **Impostazioni** -- Modifiche alla configurazione.
+  - **Sicurezza** -- Modifiche alla sicurezza dell'account, come l'accesso a due fattori attivato, disattivato o reimpostato, le modifiche di password ed email e l'accesso come un altro utente.
 - **Data di inizio** -- Mostra le voci da questa data in avanti.
 - **Data di fine** -- Mostra le voci fino a questa data.
 
@@ -57,9 +58,25 @@ La categoria di ogni voce è mostrata come etichetta colorata, per un'identifica
 - **login** -- Etichetta blu. Tiene traccia dei tentativi di accesso riusciti e falliti.
 - **person** -- Etichetta blu. Tiene traccia della creazione, dell'aggiornamento e dell'eliminazione delle schede persona.
 - **permission** -- Etichetta rossa. Tiene traccia di quando i diritti di accesso vengono concessi o revocati.
+- **security** -- Etichetta rossa. Tiene traccia delle modifiche alla sicurezza dell'account (vedi sotto).
 - **donation** -- Etichetta verde. Tiene traccia delle modifiche alle schede delle donazioni.
 - **form** -- Etichetta arancione. Tiene traccia dell'attività di invio dei moduli.
 - **group**, **settings** e le altre categorie (come **userchurch**) -- Etichetta grigia.
+
+## Voci di sicurezza {#security-entries}
+
+Scegli **Sicurezza** nel filtro **Categoria** per verificare le modifiche al modo in cui le persone accedono. Queste voci mostrano un nome leggibile nella colonna **Azione**:
+
+- **Accesso a due fattori attivato**
+- **Accesso a due fattori disattivato**
+- **Accesso a due fattori reimpostato**
+- **Password modificata**
+- **Email modificata**
+- **Accesso come un altro utente** -- qualcuno ha effettuato l'accesso a B1 come un utente diverso.
+
+:::tip
+Controlla la categoria **Sicurezza** dopo che un membro dello staff se ne va o se sospetti un uso improprio di un account. Una modifica di password o email che non riconosci merita un approfondimento con quella persona.
+:::
 
 ## Cronologia delle note su persone e gruppi {#note-history-on-people-and-groups}
 
@@ -71,6 +88,10 @@ Se puoi aprire il registro di controllo, vedi anche una traccia delle note modif
 4. Nella colonna **Entità**, l'ID di una nota di persona o di gruppo rimanda alle note di quella persona o di quel gruppo.
 
 Il personale che non può aprire il registro di controllo vede l'elenco delle note senza questi contrassegni.
+
+## Azioni in blocco e importazioni {#bulk-actions-and-imports}
+
+Le modifiche apportate da un'azione in blocco sulle persone o da un'importazione di B1 Transfer vengono scritte nel registro un record alla volta, contrassegnate con il lotto a cui appartengono. Per vederle raggruppate, o per annullare l'intero lotto entro 30 giorni, usa la pagina [Lotti](../settings/batches.md) in **Impostazioni**; la sua finestra **Visualizza risultati** elenca le stesse voci, e un annullamento riuscito scrive qui una voce corrispondente *annullata* per ciascun record ripristinato.
 
 ## Esportare il registro {#exporting-the-log}
 

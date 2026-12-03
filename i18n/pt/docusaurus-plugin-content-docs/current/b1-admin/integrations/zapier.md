@@ -7,13 +7,9 @@ description: "Conecte o B1 Admin ao Zapier para iniciar automações com novas p
 
 <div class="article-intro">
 
-O aplicativo oficial do B1.church no Zapier permite que um Zap reaja a eventos da sua igreja (nova pessoa, nova doação, novo membro de grupo, …) e grave registros de volta no B1. Sem programação, sem infraestrutura -- você monta tudo no editor de arrastar e soltar do Zapier, cola uma chave de API e ativa o Zap.
+O [aplicativo oficial do B1.church no Zapier](https://zapier.com/apps/b1church/integrations) permite que um Zap reaja a eventos da sua igreja (nova pessoa, nova doação, novo membro de grupo, …) e grave registros de volta no B1. Sem programação, sem infraestrutura -- você monta tudo no editor de arrastar e soltar do Zapier, cola uma chave de API e ativa o Zap.
 
 </div>
-
-:::caution Aguardando a aprovação do Zapier
-O aplicativo B1.church está pronto e funcionando, mas ainda aguarda a revisão do Zapier antes de aparecer publicamente no diretório de apps do editor de Zaps. Até ser aprovado, somente contas convidadas podem usá-lo. Tudo o que está abaixo descreve como ele funcionará depois da aprovação.
-:::
 
 <div class="prereqs">
 <h4>Antes de começar</h4>
@@ -24,19 +20,67 @@ O aplicativo B1.church está pronto e funcionando, mas ainda aguarda a revisão 
 
 </div>
 
-## Gatilhos e ações {#triggers-and-actions}
+## Gatilhos, ações e buscas {#triggers-and-actions}
 
-| Tipo | O que faz | Evento / endpoint do B1 |
+### Gatilhos
+
+Há um gatilho para cada [evento de webhook](../../developer/api/webhooks.md#event-catalog) do B1, 25 no total. Todo gatilho exige o escopo **`settings:write`**, porque ativar o Zap registra um webhook para ele. A última coluna mostra o escopo extra que permite ao Zapier carregar registros reais da sua igreja ao testar o gatilho. Sem esse escopo, ou quando a coluna diz *somente exemplo*, o teste usa um exemplo integrado e o gatilho continua funcionando.
+
+| Gatilho | Evento do B1 | Dispara quando | Escopo para registros reais de teste |
+|---|---|---|---|
+| Nova pessoa | `person.created` | Uma pessoa é adicionada | `people:read` |
+| Pessoa atualizada | `person.updated` | Um cadastro de pessoa é alterado | `people:read` |
+| Pessoa excluída | `person.destroyed` | Uma pessoa é excluída ou anonimizada | Somente exemplo |
+| Novo grupo | `group.created` | Um grupo é criado | Não é necessário |
+| Grupo atualizado | `group.updated` | As configurações de um grupo são alteradas | Não é necessário |
+| Grupo excluído | `group.destroyed` | Um grupo é excluído | Somente exemplo |
+| Novo membro de grupo | `group.member.added` | Uma pessoa é adicionada a um grupo | `groups:read` |
+| Membro de grupo removido | `group.member.removed` | Uma pessoa é removida de um grupo | Somente exemplo |
+| Nova solicitação para entrar no grupo | `group.member.requested` | Uma pessoa pede para entrar em um grupo que exige aprovação | Somente exemplo |
+| Nova família | `household.created` | Uma família é criada | `people:read` |
+| Família atualizada | `household.updated` | Uma família é editada | `people:read` |
+| Família excluída | `household.destroyed` | Uma família é excluída | Somente exemplo |
+| Nova doação | `donation.created` | Uma contribuição é registrada, por lançamento manual ou por doações online | `donations:read` |
+| Doação atualizada | `donation.updated` | Uma doação existente é editada | `donations:read` |
+| Novo registro de presença | `attendance.recorded` | A presença de uma pessoa é registrada, por check-in ou por marcação como presente | Somente exemplo |
+| Nova saída de presença | `attendance.checkout` | Uma pessoa tem a saída registrada de um culto ou aula | Somente exemplo |
+| Nova sessão de presença | `session.created` | Uma sessão de presença (uma reunião de grupo ou culto em uma data) é criada | Somente exemplo |
+| Novo envio de formulário | `form.submission.created` | Um formulário é enviado | `forms:write` |
+| Novo evento | `event.created` | Um evento do calendário é criado | Somente exemplo |
+| Evento atualizado | `event.updated` | Um evento do calendário é alterado | Somente exemplo |
+| Evento excluído | `event.destroyed` | Um evento do calendário é excluído | Somente exemplo |
+| Nova inscrição | `registration.created` | Alguém se inscreve em um evento | Somente exemplo |
+| Inscrição cancelada | `registration.cancelled` | Uma inscrição em evento é cancelada | Somente exemplo |
+| Novo membro de lista | `list.member.added` | A atualização noturna acrescenta uma pessoa a uma lista salva | Somente exemplo |
+| Membro de lista removido | `list.member.removed` | A atualização noturna remove uma pessoa de uma lista salva | Somente exemplo |
+
+Dois destes se comportam de forma diferente do que o nome sugere:
+
+- **Nova doação** dispara uma vez, quando a contribuição é registrada pela primeira vez. Ele não dispara de novo quando uma contribuição pendente (uma transferência bancária que ainda está sendo compensada, por exemplo) é concluída depois.
+- **Novo membro de lista** e **Membro de lista removido** só disparam para uma [lista salva](../people/lists.md#nightly-refresh) com **Atualizar todas as noites** marcado, e disparam durante essa atualização noturna, e não no momento em que uma pessoa passa a corresponder ou deixa de corresponder.
+
+### Ações
+
+| Ação | O que faz | Escopo |
 |---|---|---|
-| **Gatilho** | Nova pessoa | `person.created` |
-| **Gatilho** | Pessoa atualizada | `person.updated` |
-| **Gatilho** | Nova doação | `donation.created` |
-| **Gatilho** | Novo membro de grupo | `group.member.added` |
-| **Gatilho** | Novo envio de formulário | `form.submission.created` |
-| **Ação** | Criar pessoa | adiciona uma nova pessoa |
-| **Ação** | Adicionar doação | registra uma doação |
-| **Ação** | Adicionar membro ao grupo | adiciona uma pessoa a um grupo |
-| **Ação** | Encontrar pessoa | busca uma pessoa por ID, e-mail ou nome; interrompe a tarefa se ninguém corresponder |
+| Criar pessoa | Adiciona uma nova pessoa a partir de nome, sobrenome e, opcionalmente, e-mail e celular | `people:write` |
+| Atualizar pessoa | Altera o nome, o sobrenome, o e-mail, o celular ou o status de membro de uma pessoa. Os campos deixados em branco mantêm o valor atual | `people:write` |
+| Adicionar doação | Registra uma doação, com um fundo opcional. Deixe **Pessoa** em branco para uma contribuição anônima | `donations:write` |
+| Adicionar membro ao grupo | Adiciona uma pessoa a um grupo | `groups:write` |
+| Remover membro do grupo | Remove uma pessoa de um grupo. Interrompe o Zap se ela não estiver no grupo | `groups:write` |
+| Encontrar pessoa | Busca uma pessoa por ID, e-mail ou nome. Interrompe o Zap se ninguém corresponder | `people:read` |
+
+O app não tem uma ação para adicionar uma pessoa a uma lista salva, criar uma família ou registrar presença.
+
+### Buscas
+
+| Busca | O que faz | Escopo |
+|---|---|---|
+| Encontrar pessoa | Encontra uma pessoa por ID, e-mail ou nome | `people:read` |
+| Encontrar grupo | Encontra um grupo pelo nome exato, ignorando maiúsculas e minúsculas | Não é necessário |
+| Encontrar ou criar pessoa | Executa Encontrar pessoa e, se ninguém corresponder, cria a pessoa | `people:write` |
+
+**Encontrar pessoa** usa o primeiro entre ID, e-mail e nome que você preencher. Um e-mail precisa corresponder ao endereço inteiro (sem considerar maiúsculas), enquanto um nome pode corresponder a parte de um nome; quando várias pessoas correspondem a um nome, é usada a primeira pelo sobrenome. Ela existe tanto como busca quanto como ação. A busca não retorna nada quando ninguém corresponde, e a ação interrompe o Zap com um erro. Use **Encontrar ou criar pessoa** quando alguém que ainda não está no B1 deve ser adicionado.
 
 Combine-os livremente com qualquer um dos mais de 7.000 apps compatíveis com o Zapier.
 
@@ -47,7 +91,7 @@ Combine-os livremente com qualquer um dos mais de 7.000 apps compatíveis com o 
 1. No B1Admin, acesse **Configurações → Desenvolvedor → Chaves de API**.
 2. Clique em **Nova chave de API**, dê um nome como "Zapier" e selecione os escopos de que o Zap precisa.
 3. **Importante:** inclua sempre o escopo **`settings:write`**. O Zapier verifica a chave contra a lista de webhooks do B1 quando você a conecta, e os gatilhos do B1 registram um webhook em seu nome quando o Zap é ativado -- ambos exigem `settings:write`. Uma chave sem ele falha no teste de conexão, mesmo que os seus Zaps usem apenas ações do B1.
-4. Conceda também os escopos que as ações precisam -- por exemplo, a ação "Adicionar doação" precisa de `donations:write`, e "Criar pessoa" precisa de `people:write`.
+4. Conceda também os escopos que os seus gatilhos, ações e buscas precisam. As tabelas acima os listam. Por exemplo, Adicionar doação precisa de `donations:write` e Criar pessoa precisa de `people:write`.
 5. Salve. A chave completa `cak_…` é exibida **uma única vez** -- copie-a.
 
 ### 2. Conecte o Zapier ao B1 {#2-connect-zapier-to-b1}
@@ -95,7 +139,7 @@ Isso significa que o gatilho só dispara para eventos que acontecem **depois** d
 ## Limites e observações {#limits--notes}
 
 - **Vários Zaps com o mesmo gatilho** registram, cada um, o seu próprio webhook no B1 -- não há conflito, mas vale saber caso você esteja olhando **Configurações → Desenvolvedor → Webhooks** e estranhe as três linhas idênticas `Zapier — donation.created`.
-- **Dados de teste na configuração do Zap** -- ao montar um Zap, o Zapier pede dados de exemplo para mapear os campos. Ele busca o evento correspondente mais recente no B1, se houver; caso contrário, usa um exemplo sintético da definição do app.
+- **Dados de teste na configuração do Zap.** Ao montar um Zap, o Zapier pede dados de exemplo para mapear os campos. Para pessoas, grupos, membros de grupos, famílias, doações e envios de formulários, ele busca registros recentes da sua igreja, desde que a chave tenha o escopo de leitura indicado na tabela de gatilhos. Para todos os outros gatilhos, e quando a chave não tem esse escopo, ele usa um exemplo integrado.
 - **Falhas de ação aparecem como erros do Zap** no histórico de tarefas do Zapier. Causa comum: uma chave de API sem o escopo certo (por exemplo, a ação "Adicionar doação" precisa de `donations:write`). Gere a chave novamente com os escopos corretos e reconecte no Zapier.
 - **Cotas de chamadas de API de saída** -- cada chamada à API do B1 feita por uma ação conta para a sua cota de tarefas do Zapier, e não para nada do lado do B1.
 
@@ -107,6 +151,5 @@ Isso significa que o gatilho só dispara para eventos que acontecem **depois** d
 
 ## Veja também {#see-also}
 
-- [Make](./make.md) -- o mesmo padrão, em outra plataforma
 - [Slack e Discord](./slack-discord.md) -- notificações de chat mais simples, sem o Zapier
 - [Webhooks (referência para desenvolvedores)](/docs/developer/api/webhooks)

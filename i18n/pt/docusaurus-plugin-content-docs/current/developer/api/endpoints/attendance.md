@@ -1,13 +1,13 @@
 ---
 title: "Endpoints de Frequência"
-description: "Referência da API de presença no B1 Admin e B1 Checkin: campi, cultos, horários, sessões, visitas, regras de check-in e endpoints de exportação."
+description: "Referência da API de frequência no B1 Admin e no B1 Checkin: serviços, horários de serviço, sessões, visitas, check-in e checkout, contagens de pessoas e modelos de etiquetas."
 ---
 
 # Endpoints de Frequência
 
 <div class="article-intro">
 
-O módulo de Frequência gerencia locais de campus, serviços, horários de serviço, sessões de frequência, visitas e sessões de visita. Ele fornece a infraestrutura para registrar quem compareceu a qual culto ou reunião de grupo, oferece suporte aos fluxos de check-in e disponibiliza relatórios de tendências e resumos de frequência.
+O módulo de Frequência gerencia serviços, horários de serviço, sessões de frequência, visitas e sessões de visita, além de contagens de pessoas e modelos de etiquetas de check-in. Ele fornece a infraestrutura para registrar quem compareceu a qual culto ou reunião de grupo, oferece suporte aos fluxos de check-in e checkout (incluindo o envio de mensagens de texto aos adultos da família de uma pessoa com check-in) e disponibiliza relatórios de tendências e resumos de frequência. Os campi agora são gerenciados no módulo de Membresia; as rotas de campus aqui são somente leitura.
 
 </div>
 
@@ -17,20 +17,16 @@ O módulo de Frequência gerencia locais de campus, serviços, horários de serv
 
 Caminho base: `/attendance/campuses`
 
-Controlador CRUD padrão (estende GenericCrudController). Fornece as rotas `getById`, `getAll`, `post` e `delete` por meio da classe base CRUD.
+Obsoleto e somente leitura. Os campi agora são gerenciados no módulo de Membresia: crie, altere e exclua-os por `/membership/campuses` (Settings.Edit), documentado na página [Endpoints de Membresia](./membership.md). As duas rotas abaixo leem a cópia congelada da lista de campi do próprio módulo de frequência, que está prevista para ser removida; por isso, novas integrações devem ler os campi também de `/membership/campuses`. `POST /attendance/campuses` e `DELETE /attendance/campuses/:id` não existem mais.
 
 | Método | Caminho | Autenticação | Permissão | Descrição |
 |--------|---------|--------------|-----------|-----------|
-| GET | `/` | JWT | — | Listar todos os campus da igreja |
+| GET | `/` | JWT | — | Listar todos os campi da igreja |
 | GET | `/:id` | JWT | — | Obter um campus pelo ID |
-| POST | `/` | JWT | Services.Edit | Criar ou atualizar campus |
-| DELETE | `/:id` | JWT | Services.Edit | Excluir um campus |
 
 ## Serviços
 
 Caminho base: `/attendance/services`
-
-Estende GenericCrudController com as rotas CRUD `getById`, `getAll`, `post` e `delete`. Os endpoints `getAll` (`GET /`) e `search` são sobrescritos com implementações personalizadas.
 
 | Método | Caminho | Autenticação | Permissão | Descrição |
 |--------|---------|--------------|-----------|-----------|
@@ -62,14 +58,12 @@ Authorization: Bearer <token>
 
 Caminho base: `/attendance/servicetimes`
 
-Estende GenericCrudController com as rotas CRUD `getById`, `post` e `delete`. Os endpoints `getAll` e `search` têm implementações personalizadas.
-
 | Método | Caminho | Autenticação | Permissão | Descrição |
 |--------|---------|--------------|-----------|-----------|
 | GET | `/` | JWT | — | Listar todos os horários de serviço. Filtrar por `?serviceId=`. Adicione `?include=groups` para incluir os dados dos grupos. Cada linha inclui um booleano calculado `checkinOpen` (falso somente quando o horário de serviço tem uma programação de check-in cuja janela está fechada neste momento). A janela é medida no fuso horário do campus do serviço, depois no fuso horário da igreja, depois no primeiro campus que tiver um, e por fim em `America/New_York` |
 | GET | `/:id` | JWT | — | Obter um horário de serviço pelo ID |
 | GET | `/search?campusId=&serviceId=` | JWT | — | Pesquisar horários de serviço por campus e serviço |
-| GET | `/public/:churchId` | Pública | — | Obter a árvore campus → serviço → horário de uma igreja. Alimenta o elemento `serviceTimes` do construtor de sites |
+| GET | `/public/:churchId` | Public | — | Obter a árvore campus → serviço → horário de uma igreja. Alimenta o elemento `serviceTimes` do construtor de sites |
 | POST | `/` | JWT | Services.Edit | Criar ou atualizar horários de serviço. Campos opcionais de programação: `dayOfWeek` (0 = domingo … 6), `startTime` / `endTime` (`HH:mm`), `checkinOpenMinutes` (antes do início), `checkinCloseMinutes` (após o término). O check-in só é limitado por horário quando `dayOfWeek` e `startTime` estão definidos |
 | DELETE | `/:id` | JWT | Services.Edit | Excluir um horário de serviço |
 
@@ -99,6 +93,7 @@ Fornece visões agregadas somente leitura dos dados de frequência para relatór
 | GET | `/tree` | JWT | — | Carregar a árvore completa de frequência (campus, serviços, horários de serviço, grupos) |
 | GET | `/trend?campusId=&serviceId=&serviceTimeId=&groupId=` | JWT | Attendance.View Summary | Carregar os dados de tendência de frequência com filtros opcionais |
 | GET | `/groups?serviceId=&week=` | JWT | Attendance.View | Carregar a frequência dos grupos de um serviço em uma determinada semana |
+| GET | `/groupsummary?weeks=` | JWT | Attendance.View Summary | Resumo de frequência por grupo, considerando as sessões com data nas últimas `weeks` semanas (padrão 13, mínimo 1): `[{ groupId, sessionCount, totalVisits, averageAttendance, lastSessionDate }]`. `averageAttendance` é o número de visitas por sessão, arredondado para uma casa decimal. Grupos sem sessão no período ficam de fora |
 | GET | `/sessionStatus?serviceTimeId=&date=` | JWT | Attendance.View | Para cada grupo atribuído ao horário de serviço, retorna `{ groupId, sessionId, attendanceCount }` para aquela data (`date` no formato `YYYY-MM-DD`; `sessionId` é null quando o grupo não tem sessão). Alimenta o diálogo **Who Still Needs Attendance** do B1Admin |
 | GET | `/search?campusId=&serviceId=&serviceTimeId=&groupId=&startDate=&endDate=` | JWT | Attendance.View | Pesquisar registros de frequência com filtros (campus, serviço, horário de serviço, grupo, intervalo de datas) |
 
@@ -121,13 +116,13 @@ Authorization: Bearer <token>
 
 Caminho base: `/attendance/sessions`
 
-Estende GenericCrudController com as rotas CRUD `getById` e `delete`. Os endpoints `getAll` e `save` têm implementações personalizadas que também permitem que líderes de grupo gerenciem as sessões de seus grupos.
+Os líderes de grupo podem criar e alterar sessões dos grupos que lideram, e os membros e líderes de um grupo podem listar as sessões desse grupo, sem precisar de uma permissão de frequência.
 
 | Método | Caminho | Autenticação | Permissão | Descrição |
 |--------|---------|--------------|-----------|-----------|
-| GET | `/` | JWT | Attendance.View ou Group Leader | Listar todas as sessões. Filtre por `?groupId=` (inclui os nomes). Líderes de grupo podem visualizar as sessões dos seus próprios grupos |
+| GET | `/` | JWT | Attendance.View or group member | Listar todas as sessões. Filtre por `?groupId=` (inclui os nomes). Sem Attendance.View, quem chama deve informar o `groupId` de um grupo do qual participa ou que lidera |
 | GET | `/:id` | JWT | Attendance.View | Obter uma sessão pelo ID |
-| POST | `/` | JWT | Attendance.Edit ou Group Leader | Criar ou atualizar sessões. Líderes de grupo podem salvar sessões dos seus próprios grupos |
+| POST | `/` | JWT | Attendance.Edit or Group Leader | Criar ou atualizar sessões. Líderes de grupo podem salvar sessões dos seus próprios grupos |
 | DELETE | `/:id` | JWT | Attendance.Edit | Excluir uma sessão |
 
 ## Visitas
@@ -140,9 +135,13 @@ Gerencia os registros individuais de visita (uma pessoa comparecendo em uma data
 |--------|---------|--------------|-----------|-----------|
 | GET | `/` | JWT | Attendance.View | Listar todas as visitas. Filtre por `?personId=` |
 | GET | `/:id` | JWT | Attendance.View | Obter uma visita pelo ID |
-| GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View ou Attendance.Checkin | Carregar os dados de check-in de pessoas em um serviço. Retorna as visitas com as sessões de visita da última data registrada |
+| GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Carregar os dados de check-in de pessoas em um serviço. Retorna as visitas com as sessões de visita da última data registrada |
+| GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Visitas de hoje que ainda não foram feitas checkout, para uma lista de IDs de pessoas separados por vírgula. Cada visita inclui suas `visitSessions`, cada uma com a sua `session`. Retorna `400` quando `peopleIds` está vazio |
+| GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | Visitas de hoje que ainda não foram feitas checkout e que têm o código de segurança `code` (sem diferenciar maiúsculas de minúsculas), com `visitSessions` e a respectiva `session`. Usado no checkout para encontrar todas as pessoas com check-in feito sob um mesmo código |
+| GET | `/:id/guardians` | JWT | Attendance.Checkin or Attendance.Edit | Os adultos da família da pessoa da visita (membros da família cuja função não é `Child`): `[{ personId, name, mobilePhone }]`. Retorna `[]` quando a visita não é encontrada |
 | POST | `/` | JWT | Attendance.Edit | Criar ou atualizar visitas |
-| POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit ou Attendance.Checkin | Enviar os dados de check-in. Cria/atualiza visitas e sessões de visita e remove os registros obsoletos |
+| POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit or Attendance.Checkin | Enviar os dados de check-in. Cria/atualiza visitas e sessões de visita e remove os registros obsoletos. Retorna `{ streaks, securityCode }`: `streaks` associa cada ID de pessoa em `peopleIds` ao seu número de semanas consecutivas de presença, até esta semana inclusive, e `securityCode` é o código de 4 caracteres deste lote (um novo check-in mantém o código que essas pessoas já têm hoje, quando a requisição o envia de volta) |
+| POST | `/checkout` | JWT | Attendance.Edit or Attendance.Checkin | Fazer checkout de visitas. Corpo: `{ visitIds, checkedOutBy?, checkedOutById? }`. Define `checkoutTime` como o momento atual em cada visita e registra quem as retirou, emite um webhook `attendance.checkout` por visita e retorna as visitas atualizadas. Um `visitIds` vazio retorna `[]` |
 | DELETE | `/:id` | JWT | Attendance.Edit | Excluir uma visita |
 
 ### Exemplo: Fluxo de Check-in
@@ -205,13 +204,13 @@ Gerencia a associação entre visitas e sessões (em qual sessão específica um
 
 | Método | Caminho | Autenticação | Permissão | Descrição |
 |--------|---------|--------------|-----------|-----------|
-| GET | `/` | JWT | Attendance.View ou Group Leader | Listar sessões de visita. Filtre por `?sessionId=`. Líderes de grupo podem visualizar as sessões de visita dos seus próprios grupos |
+| GET | `/` | JWT | Attendance.View or Group Leader | Listar sessões de visita. Filtre por `?sessionId=`. Líderes de grupo podem visualizar as sessões de visita dos seus próprios grupos |
 | GET | `/:id` | JWT | Attendance.View | Obter uma sessão de visita pelo ID |
 | GET | `/download/:sessionId` | JWT | Attendance.View | Baixar a frequência de uma sessão (retorna os nomes das pessoas com o status de presente/ausente) |
 | POST | `/` | JWT | Attendance.Edit | Criar ou atualizar sessões de visita |
-| POST | `/log` | JWT | Attendance.Edit ou Group Leader | Registrar rapidamente a frequência de uma pessoa em uma sessão. Cria a visita automaticamente, se necessário. Líderes de grupo podem registrar a frequência dos seus próprios grupos |
+| POST | `/log` | JWT | Attendance.Edit or Group Leader | Registrar rapidamente a frequência de uma pessoa em uma sessão. Cria a visita automaticamente, se necessário. Líderes de grupo podem registrar a frequência dos seus próprios grupos |
 | DELETE | `/:id` | JWT | Attendance.Edit | Excluir uma sessão de visita pelo ID |
-| DELETE | `/?personId=&sessionId=` | JWT | Attendance.Edit ou Group Leader | Remover uma pessoa de uma sessão. Exclui a sessão de visita e a visita pai caso não restem sessões. Líderes de grupo podem remover a frequência dos seus próprios grupos |
+| DELETE | `/?personId=&sessionId=` | JWT | Attendance.Edit or Group Leader | Remover uma pessoa de uma sessão. Exclui a sessão de visita e a visita pai caso não restem sessões. Líderes de grupo podem remover a frequência dos seus próprios grupos |
 
 ### Exemplo: Registro Rápido de Frequência
 
@@ -259,18 +258,47 @@ Authorization: Bearer <token>
 ]
 ```
 
-## Sequências
+## Check-in
 
-Caminho base: `/attendance/streaks`
+Caminho base: `/attendance/checkin`
 
-Acompanha as sequências de frequência de cada pessoa -- semanas consecutivas em que ela compareceu. Útil para métricas de engajamento e gamificação.
+Rotas de apoio para as estações de check-in: as configurações da igreja de que um quiosque precisa e o envio de mensagens de texto aos adultos de pessoas com check-in. As mensagens são enviadas pelo provedor de mensagens de texto da igreja para o celular de cada adulto da família da pessoa (membros da família cuja função não é `Child`). Adultos sem celular cadastrado ou que optaram por não receber mensagens são ignorados, um número compartilhado por vários adultos recebe a mensagem uma única vez, e uma requisição alcança no máximo 500 números. Cada envio é salvo como uma mensagem de texto enviada, com registros de entrega por destinatário. Veja [Check-ins](../../architecture/check-ins.md) para entender como o check-in se encaixa no conjunto.
 
 | Método | Caminho | Autenticação | Permissão | Descrição |
 |--------|---------|--------------|-----------|-----------|
-| GET | `/person/:personId` | JWT | — | Carregar as sequências de frequência de uma pessoa |
+| GET | `/settings` | JWT | Attendance.Checkin or Attendance.View | As configurações da igreja de que um quiosque precisa: `{ gradePromotionDate, checkinAnnouncement }`. `gradePromotionDate` é `null` e `checkinAnnouncement` é `""` quando não definidos |
+| POST | `/page` | JWT | Attendance.Checkin or Attendance.Edit | Enviar mensagem de texto aos adultos da família de uma pessoa com check-in. Corpo: `{ visitId, message }` (`message` com até 480 caracteres). Retorna `{ sent, failed, skippedOptedOut, skippedNoPhone }`. Retorna `400` quando um campo está ausente, a mensagem é longa demais ou a igreja não tem provedor de mensagens de texto; `404` quando a visita não é encontrada |
+| POST | `/broadcast` | JWT | Attendance.Checkin or Attendance.Edit | Enviar mensagem de texto aos adultos da família de todas as pessoas ainda com check-in em um serviço (visitas de hoje para `serviceId` sem horário de checkout). Corpo: `{ serviceId, message }` (`message` com até 480 caracteres). Retorna `{ sent, failed, skippedOptedOut, skippedNoPhone }`, com `sent: 0` quando ninguém está com check-in. Limitado a 10 envios em massa por igreja por hora (`429`); `400` pelos mesmos motivos de `/page` |
+
+## Contagens de Pessoas
+
+Caminho base: `/attendance/headcounts`
+
+Contagens de pessoas informadas manualmente: um número de pessoas para um serviço, horário de serviço ou grupo em uma data.
+
+| Método | Caminho | Autenticação | Permissão | Descrição |
+|--------|---------|--------------|-----------|-----------|
+| GET | `/` | JWT | Attendance.View | Listar as contagens, da data mais recente para a mais antiga. Filtre por `?serviceTimeId=` ou `?groupId=`. A lista sem filtro também inclui `serviceName` e `serviceTimeName` |
+| GET | `/:id` | JWT | Attendance.View | Obter uma contagem pelo ID |
+| POST | `/` | JWT | Attendance.Edit | Criar ou atualizar contagens (em lote). Cada item precisa de `headcountDate`, de um `value` inteiro igual ou maior que zero e de pelo menos um entre `serviceId`, `serviceTimeId` ou `groupId` (`campusId` é opcional); caso contrário, `400`. Novas linhas registram quem fez a chamada como `enteredBy` |
+| DELETE | `/:id` | JWT | Attendance.Edit | Excluir uma contagem |
+
+## Modelos de Etiquetas
+
+Caminho base: `/attendance/labeltemplates`
+
+Layouts de etiquetas de check-in que podem ser desenhados. Cada modelo tem um `name`, `labelType`, `width`, `height`, `content` e uma flag `isDefault`; uma igreja tem no máximo um padrão por `labelType`.
+
+| Método | Caminho | Autenticação | Permissão | Descrição |
+|--------|---------|--------------|-----------|-----------|
+| GET | `/` | JWT | Attendance.View or Attendance.Checkin | Listar os modelos de etiquetas da igreja, em ordem alfabética pelo nome |
+| GET | `/:id` | JWT | Attendance.View or Attendance.Checkin | Obter um modelo de etiqueta pelo ID |
+| POST | `/` | JWT | Attendance.Edit | Criar ou atualizar modelos de etiquetas (em lote). Salvar um modelo com `isDefault` definido remove `isDefault` dos outros modelos da igreja com o mesmo `labelType` |
+| DELETE | `/:id` | JWT | Attendance.Edit | Excluir um modelo de etiqueta |
 
 ## Páginas Relacionadas
 
+- [Check-ins](../../architecture/check-ins.md) — Como o check-in funciona entre os aplicativos de quiosque, membro e administração
 - [Endpoints de Membresia](./membership.md) — Pessoas, grupos, funções e gestão da igreja
 - [Autenticação e Permissões](./authentication.md) — Fluxo de login, JWT, modelo de permissões
 - [Estrutura de Módulos](../module-structure.md) — Padrões de organização do código

@@ -67,10 +67,28 @@ Le panneau latéral énumère, de haut en bas :
 - **Plan du jour** -- Affiché lorsque le téléviseur est associé à un plan. Voir [Mode plan](../plan-mode/index.md)
 - **Annonces** -- Affiché une fois que vous avez choisi un dossier d'annonces. Voir [Annonces](../content-providers/announcements.md)
 - **Parcourir** -- Chaque fournisseur de contenu connecté que vous pouvez parcourir. Voir [Parcourir et télécharger du contenu](../content-providers/browsing-content.md)
-- **Paramètres** -- Au bas du panneau latéral. Ouvre **Associer à un calendrier** (associer ce téléviseur à un calendrier ou un plan — voir [Choisir un mode d'association](./pairing-modes.md)), **Téléchargements** (lire ou supprimer le contenu enregistré sur cet appareil) et **Fournisseurs** (connecter des fournisseurs de contenu et choisir le dossier d'annonces)
+- **Paramètres** -- Au bas du panneau latéral. Voir [L'écran Paramètres](#the-settings-screen) ci-dessous
+
+Seuls les éléments qui s'appliquent à ce téléviseur sont affichés. Un téléviseur sans plan, sans dossier d'annonces et sans fournisseur connecté n'affiche que le logo et **Paramètres**. Un fournisseur dont l'interrupteur **Browse Library** est désactivé dans ses [paramètres du fournisseur](../content-providers/connecting-providers.md#provider-settings) est exclu de la liste **Parcourir**.
+
+## L'écran Paramètres {#the-settings-screen}
+
+Sélectionnez **Paramètres** au bas du panneau latéral pour l'ouvrir. Il comporte trois lignes :
+
+- **Associer à un calendrier** -- *Lisez ce qui est programmé pour cet écran sur freeplay.church, sans que personne n'appuie sur Démarrer.* À droite de la ligne, **Non associé** s'affiche tant que le téléviseur n'est pas associé à un calendrier, puis le nom du groupe d'écrans qu'il suit. Sélectionnez-la pour afficher un code d'association ou, une fois associé, pour revenir au calendrier, dissocier ou associer à un autre calendrier. Voir [Choisir un mode d'association](./pairing-modes.md)
+- **Téléchargements** -- *Lisez ou supprimez le contenu enregistré sur cet appareil.* Voir [Téléchargements et stockage](./downloads-and-storage.md)
+- **Fournisseurs** -- *Connectez des fournisseurs de contenu et choisissez le dossier d'annonces.* Ouvre l'écran **Fournisseurs de contenu**. Voir [Se connecter aux fournisseurs](../content-providers/connecting-providers.md)
+
+Appuyez sur **Retour** dans l'écran Paramètres pour ouvrir le panneau latéral.
+
+:::info
+L'écran **Fournisseurs de contenu** affiche la version de FreePlay en haut à droite, par exemple **v1.5.1**. Ayez-la sous la main lorsque vous contactez le support. Voir [Dépannage de FreePlay](./troubleshooting.md#finding-your-freeplay-version).
+:::
 
 ## Et ensuite
 
 - **[Choisir un mode d'association](./pairing-modes.md)** - Découvrez les différentes façons de connecter votre téléviseur
+- **[Téléchargements et stockage](./downloads-and-storage.md)** - Gérez ce qui est enregistré sur le téléviseur et la façon dont FreePlay libère de l'espace
+- **[Dépannage de FreePlay](./troubleshooting.md)** - Ce que signifient les messages du téléviseur et comment les résoudre
 - **[Mode planifié](../scheduled-mode/index.md)** - Mettez vos téléviseurs sur un calendrier avec FreePlay Admin
 - **[Fournisseurs de contenu](../content-providers/index.md)** - Connectez-vous à Lessons.church, Bible Project et plus encore

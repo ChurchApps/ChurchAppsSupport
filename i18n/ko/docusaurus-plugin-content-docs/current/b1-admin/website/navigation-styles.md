@@ -35,7 +35,7 @@ description: "B1 Admin에서 고정 및 투명 웹사이트 탐색 모음의 색
 2. **Appearance**(모양)를 클릭하세요.
 3. **Style Settings**(스타일 설정) 목록에서 **Navigation**(탐색)을 클릭하세요.
 
-**Navigation Styling**(탐색 스타일) 편집기에는 두 개의 카드가 있습니다. **Header (solid)**(머리글(고정))과 **Header over hero (transparent)**(히어로 위 머리글(투명))입니다.
+**Navigation Styling**(탐색 스타일) 편집기에는 두 개의 카드가 있습니다. **Header (solid)**(머리글(고정))과 **Header over hero (transparent)**(히어로 위 머리글(투명))입니다. 교회에 웹사이트가 여러 개 있다면, 이 색상은 Appearance 페이지 상단의 사이트 전환기에서 선택한 사이트에 적용됩니다.
 
 ## 고정 탐색 설정하기 {#configuring-solid-navigation}
 

@@ -1,13 +1,13 @@
 ---
 title: "Mobile Message"
-description: "B1 Admin events को Mobile Message (एक ऑस्ट्रेलियाई SMS API) से जोड़ें, Zapier या Make webhooks का उपयोग करके स्वागत, donation, और reminder texts भेजें।"
+description: "Webhooks by Zapier का उपयोग करके B1 Admin events को Mobile Message (एक ऑस्ट्रेलियाई SMS API) से जोड़ें, और अपने लोगों को स्वागत, donation, और reminder texts भेजें।"
 ---
 
 # Mobile Message
 
 <div class="article-intro">
 
-[Mobile Message](https://mobilemessage.com.au) एक ऑस्ट्रेलियाई SMS API है — AU चर्चों में लोकप्रिय, क्योंकि यह स्थानीय नंबर और प्रतिस्पर्धी AU मूल्य निर्धारण देता है, जहाँ Clearstream और Text In Church अमेरिका-केंद्रित हैं। Mobile Message के पास आज पहली-श्रेणी का Zapier ऐप नहीं है, पर वह एक सार्वजनिक REST API प्रकाशित करता है, इसलिए आप **Webhooks by Zapier** (या Make के HTTP module) के माध्यम से B1 events को Mobile Message texts से कुछ ही मिनटों में वायर कर सकते हैं।
+[Mobile Message](https://mobilemessage.com.au) एक ऑस्ट्रेलियाई SMS API है — AU चर्चों में लोकप्रिय, क्योंकि यह स्थानीय नंबर और प्रतिस्पर्धी AU मूल्य निर्धारण देता है, जहाँ Clearstream और Text In Church अमेरिका-केंद्रित हैं। Mobile Message के पास आज पहली-श्रेणी का Zapier ऐप नहीं है, पर वह एक सार्वजनिक REST API प्रकाशित करता है, इसलिए आप **Webhooks by Zapier** के माध्यम से B1 events को Mobile Message texts से कुछ ही मिनटों में वायर कर सकते हैं।
 
 </div>
 
@@ -15,7 +15,7 @@ description: "B1 Admin events को Mobile Message (एक ऑस्ट्र�
 <h4>शुरू करने से पहले</h4>
 
 - पंजीकृत Sender ID और API credentials वाला [Mobile Message](https://mobilemessage.com.au) account (API username + password, *Account → API Settings* के अंतर्गत)
-- एक [Zapier](https://zapier.com) account (या [Make](https://www.make.com))
+- एक [Zapier](https://zapier.com) account
 - **Edit Settings** अनुमति वाला एक B1Admin user
 
 </div>
@@ -26,10 +26,10 @@ Mobile Message का API "SMS भेजो"-आकार का है — क�
 
 | दिशा | B1 trigger | परिणाम |
 |---|---|---|
-| B1 → Mobile Message | `person.created` | नए व्यक्ति को स्वागत text |
-| B1 → Mobile Message | `donation.created` | donor को धन्यवाद text |
-| B1 → Mobile Message | `form.submission.created` | on-call टीम को पेज करना |
-| B1 → Mobile Message | `event.created` | एक list को reminder broadcast |
+| B1 → Mobile Message | New Person (`person.created`) | नए व्यक्ति को स्वागत text |
+| B1 → Mobile Message | New Donation (`donation.created`) | donor को धन्यवाद text |
+| B1 → Mobile Message | New Form Submission (`form.submission.created`) | on-call टीम को पेज करना |
+| B1 → Mobile Message | New Event (`event.created`) | जब कैलेंडर में कोई event जुड़े, तो एक list को text भेजना |
 
 ## सेटअप {#setup}
 
@@ -42,8 +42,8 @@ Mobile Message का API "SMS भेजो"-आकार का है — क�
 
 ### 2. Webhooks by Zapier के साथ Zap बनाएँ {#2-build-the-zap-with-webhooks-by-zapier}
 
-1. **Trigger** — B1.church: वह event चुनें जो चाहिए (जैसे New Donation)।
-2. **Action** — B1.church: Find Person (`data.personId` से) ताकि फ़ोन नंबर और नाम मिले।
+1. **Trigger** — B1.church: वह trigger चुनें जो चाहिए (जैसे New Donation)।
+2. **Action** — B1.church: Find Person (trigger के `personId` से) ताकि फ़ोन नंबर और नाम मिले। New Event के लिए यह चरण छोड़ दें, क्योंकि वह किसी एक व्यक्ति के बारे में नहीं है।
 3. **Action** — Webhooks by Zapier: **POST**। नीचे के अनुसार कॉन्फ़िगर करें।
 
 POST चरण की settings:
@@ -83,10 +83,6 @@ Mobile Message का `/v1/messages` endpoint प्रति call 10,000 messag
 - **Action** — Webhooks by Zapier: लक्षित group के सदस्यों की सूची के लिए GET `/membership/groupmembers?groupId=…` (B1 के Zapier ऐप में इसके लिए list action नहीं है; API key को `Authorization: Bearer cak_…` header के रूप में भेजें)
 - **Action** — Formatter by Zapier → Utilities → Line-itemize प्रतिक्रिया को `messages` array में बदलने के लिए
 - **Action** — Webhooks by Zapier: पूरे array को `/v1/messages` पर POST करें
-
-### Make विकल्प {#make-alternative}
-
-अगर आप Make पसंद करते हैं, तो B1 Watch Events trigger के बाद **HTTP — Make a request** module रखें, उसे उसी तरह कॉन्फ़िगर करें (POST, Basic Auth, JSON body)। B1 की ओर के लिए [Make overview](../make.md) देखें — ध्यान दें कि B1.church Make ऐप अभी रिलीज़ नहीं हुआ है।
 
 ## सीमाएँ और नोट्स {#limits--notes}
 

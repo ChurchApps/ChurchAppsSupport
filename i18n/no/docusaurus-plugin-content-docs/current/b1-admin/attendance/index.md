@@ -19,10 +19,20 @@ I venstre kolonne vises datoene for uken og det totale antallet personer **i rom
 
 Hovedområdet på siden viser:
 
-- **Rooms** – hver gruppe folk har sjekket inn til denne uken, med antall innsjekkede (og en kapasitetslinje for grupper med innsjekkingskapasitet). Klikk på en gruppe for å åpne den.
+- **Rooms** – hver gruppe folk har sjekket inn til denne uken, med antall innsjekkede (og en kapasitetslinje for grupper med innsjekkingskapasitet). Klikk på en gruppe for å åpne den, eller klikk på **Today** ved siden av for å se hvem som er i rommet i dag.
 - **Guests** – personer som har sjekket inn som gjester denne uken. Klikk på et navn for å åpne posten deres.
 - **Last 13 weeks** – et lite søylediagram over ukentlige innsjekkinger, med hvor mange av ukene som hadde innsjekkinger. Lenken **All years** åpner rapportene.
 - **Headcounts this week** – antall som er registrert for denne ukens gudstjenester.
+
+### Se hvem som er i et rom i dag {#seeing-who-is-in-a-room-today}
+
+Klikk på **Today** ved siden av et rom i listen **Rooms** for å åpne et vindu med navnet på rommet (for eksempel «Kids Room 1 today»). Det viser alle som har sjekket inn til rommets økter datert i dag, med den tidligste innsjekkingen først, og en oppsummering som «12 checked in, 3 not picked up yet» øverst.
+
+Hver rad viser personens navn og [detaljene for innsjekking](recording-attendance.md#check-in-details): **Checked In**, og når noen har verdier for dem, **Checked In By**, **Checked Out** og **Picked Up By**. Hvis rommet har samling på mer enn ett gudstjenestetidspunkt i dag, legges det til en kolonne **Service Time**. Klikk på et navn for å åpne personens post (hvis du kan se personer). Hvis ingen har sjekket inn til rommet i dag, står det «No one has checked in to this room today» i vinduet.
+
+:::tip
+Bruk dette under en gudstjeneste for å se med ett blikk hvem som fortsatt er i barnehagen: alle uten et tidspunkt for **Checked Out** er ikke hentet ennå.
+:::
 
 ## Handlinger {#actions}
 
@@ -43,6 +53,20 @@ Klikk **Enter headcount** for å registrere et enkelt samlet antall for en gudst
 ### Kiosk {#kiosk}
 
 Klikk **Kiosk** for å åpne innstillingene for **Kiosk Theme**, der du angir bakgrunnsbildet og hvilemodusen for innsjekkingskiosken. En lenke **Check-in kiosk, QR, and labels** tar deg til de fullstendige [innstillingene for B1 CheckIn](check-in.md), som også dekker QR-registrering av gjester og [etikettdesigneren](labels.md). Fargene på kiosken hentes fra **Mobile > App Theme**.
+
+## Hvem som ser hva {#who-sees-what}
+
+Siden Attendance viser hver del bare til personer hvis rolle tillater det:
+
+| Del av siden | Nødvendig tillatelse |
+|------------------|-------------------|
+| Ukens totale antall, **Rooms**, **Guests**, **Headcounts this week** og romlistene for **Today** | **View Attendance** |
+| Diagrammet **Last 13 weeks** og rapportene under **All years** | **View Attendance Summary** for diagrammet; **View Attendance** for **All years** |
+| **Enter headcount** | **Edit Attendance** |
+| **Setup** | **Edit Services** |
+| **Kiosk** | **Edit Attendance** eller **Edit Church Settings** |
+
+Uten **View Attendance** viser siden bare tittelen og handlingene du har lov til å bruke. Registrering av hvem som har deltatt skjer på hver gruppes side og krever **Edit Attendance** – se [Registrering av oppmøte](recording-attendance.md). Tillatelsesnavnene er slik de står i panelet **Edit Permissions**; se [Konfigurering av tillatelser](../settings/roles-permissions.md#configuring-permissions).
 
 ## Neste steg {#next-steps}
 

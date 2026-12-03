@@ -26,7 +26,7 @@ Os eventos de grupo podem coletar confirmações de presença (RSVPs) para que o
 3. Toque na sua resposta. Sua escolha fica destacada, e cada botão mostra uma contagem em tempo real de quantas pessoas deram aquela resposta.
 4. Toque novamente na resposta destacada para limpá-la, ou toque em outro botão para mudar sua resposta.
 
-Sua confirmação vale para aquela ocorrência específica -- em um encontro semanal, você responde separadamente ao evento de cada semana. Depois que um evento termina, seus botões desaparecem; sua resposta continua aparecendo como um selo ao lado do evento.
+Sua confirmação vale para aquela ocorrência específica -- em um encontro semanal, você responde separadamente ao evento de cada semana. Sua resposta atual também aparece como um selo ao lado do evento, e o cartão **Próximo evento** acrescenta quantas pessoas vão ("5 vão"). Depois que um evento termina, seus botões desaparecem; o selo permanece. Um botão sem respostas ainda não mostra contagem.
 
 ## Para líderes de grupo {#for-group-leaders}
 

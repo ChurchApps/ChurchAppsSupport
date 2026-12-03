@@ -1,13 +1,13 @@
 ---
 title: "Integrations"
-description: "B1 Admin को Slack, Discord, Zapier, Make, Google Sheets, और Claude जैसे AI सहायकों से जोड़ें, हर एक के लिए सेटअप चरण और आवश्यक API key scopes के साथ।"
+description: "B1 Admin को Slack, Discord, Zapier, Mailchimp, और Claude व ChatGPT जैसे AI सहायकों से जोड़ें, हर एक के लिए सेटअप चरण और आवश्यक API key scopes के साथ।"
 ---
 
 # Integrations
 
 <div class="article-intro">
 
-B1 आपकी टीम के पहले से उपयोग किए जा रहे उपकरणों से जुड़ता है। staff सूचनाओं के लिए Slack या Discord जोड़ें, Zapier या Make में workflows स्वचालित करें, या Google Sheets में मांग पर डेटा निर्यात करें — बिना अलग integration platform के पैसे दिए और बिना ChurchApps द्वारा कुछ अतिरिक्त होस्ट किए। हर integration तीसरे पक्ष के अपने infrastructure पर चलता है और B1 के webhooks या REST API के माध्यम से आपके चर्च से बात करता है।
+B1 आपकी टीम के पहले से उपयोग किए जा रहे उपकरणों से जुड़ता है। staff सूचनाओं के लिए Slack या Discord जोड़ें, Zapier में workflows स्वचालित करें, या AI सहायक जैसे Claude से अपने चर्च के डेटा के बारे में पूछें — बिना अलग integration platform के पैसे दिए और बिना ChurchApps द्वारा कुछ अतिरिक्त होस्ट किए। हर integration तीसरे पक्ष के अपने infrastructure पर चलता है और B1 के webhooks या REST API के माध्यम से आपके चर्च से बात करता है।
 
 </div>
 
@@ -17,43 +17,42 @@ B1 आपकी टीम के पहले से उपयोग किए �
 |---|---|---|---|
 | **[Slack](./slack-discord.md)** | Slack channel में पढ़ने योग्य सूचनाएँ (नए लोग, donations, sign-ups, …) पोस्ट करता है | B1 → Slack | 2 मिनट |
 | **[Discord](./slack-discord.md)** | वही, Discord channel में | B1 → Discord | 2 मिनट |
-| **[Zapier](./zapier.md)** | Zapier के 7,000+ ऐप्स में से किसी में भी B1 events को triggers और B1 actions के रूप में उपयोग करें (Zapier की स्वीकृति की प्रतीक्षा है) | दोनों | प्रति Zap 5–10 मिनट |
-| **[Make](./make.md)** | Zapier जैसा ही विचार, Make के visual scenario builder में (अभी रिलीज़ नहीं हुआ) | दोनों | प्रति scenario 5–10 मिनट |
-| **[Google Sheets](./google-sheets.md)** | People / Donations / Groups / Attendance को मांग पर spreadsheet में निर्यात करें (अभी रिलीज़ नहीं हुआ) | B1 → Sheet | 5 मिनट |
+| **[Zapier](./zapier.md)** | Zapier के 7,000+ ऐप्स में से किसी में भी B1 events को triggers और B1 actions के रूप में उपयोग करें | दोनों | प्रति Zap 5–10 मिनट |
 | **[Claude](./claude.md)** | Anthropic के Claude से अपने चर्च के डेटा के बारे में पूछें, आपकी अनुमतियों के दायरे में — आज़माना मुफ़्त है, अनुशंसित | दोनों | 3 मिनट से कम |
 | **[ChatGPT](./chatgpt.md)** | OpenAI के ChatGPT के साथ वही विचार (भुगतान वाला ChatGPT plan चाहिए) | दोनों | 10 मिनट |
 | **[Mailchimp](./services/mailchimp.md)** | अपने लोगों, groups, और सहेजी गई सूचियों के साथ Mailchimp audience को सिंक रखें — B1 में अंतर्निहित | B1 → Mailchimp | 5 मिनट |
-| **[जुड़ी हुई सेवाएँ](./services/index.md)** | Donorbox, Subsplash, VOMO, Clearstream, Text In Church, Mobile Message, Checkr के लिए चुनी हुई विधियाँ | अलग-अलग | प्रत्येक के लिए 5–10 मिनट |
+| **[अपनी वेबसाइट पर एम्बेड करें](../website/embedding.md)** | अपनी किसी दूसरी होस्ट की गई वेबसाइट के अंदर अपना B1 giving फ़ॉर्म, कोई फ़ॉर्म, या कैलेंडर दिखाएं | B1 → आपकी वेबसाइट | 5 मिनट |
+| **[जुड़ी हुई सेवाएँ](./services/index.md)** | Donorbox, Subsplash, VOMO, Clearstream, Text In Church, Mobile Message के लिए चुनी हुई विधियाँ | अलग-अलग | प्रत्येक के लिए 5–10 मिनट |
 
 ## कैसे चुनें {#how-to-pick}
 
 - **बस chat में एक सूचना चाहिए?** **Slack** या **Discord** का उपयोग करें — किसी तीसरे पक्ष के account की ज़रूरत नहीं, संभालने के लिए कोई Zap नहीं। पूरी तरह B1Admin के अंदर कॉन्फ़िगर होता है।
-- **ऐप्स के बीच कुछ स्वचालित करना चाहते हैं** (जैसे "जब कोई दान करे, तो उसे मेरी Mailchimp सूची और Slack #donations में जोड़ो")? **Zapier** या **Make** का उपयोग करें। Zapier आसान है; Make बड़े पैमाने पर सस्ता है और उसका तर्क अधिक लचीला है।
-- **एक बार का डेटा निकालना या निर्धारित रिपोर्ट चाहिए?** **Google Sheets** का उपयोग करें — add-on के sidebar में API key चिपकाएँ और Export पर क्लिक करें।
+- **ऐप्स के बीच कुछ स्वचालित करना चाहते हैं** (जैसे "जब कोई दान करे, तो उसे मेरी Mailchimp सूची और Slack #donations में जोड़ो")? **Zapier** का उपयोग करें।
+- **एक बार का डेटा निकालना चाहिए?** B1 के अंतर्निहित CSV निर्यात का उपयोग करें। People पेज पर **Export** बटन आपकी directory या किसी भी खोज को डाउनलोड करता है, और Settings में **Import/Export** आपके चर्च का सारा डेटा डाउनलोड करता है। देखें [Exporting Data](../people/exporting-data.md)। जो रिपोर्ट निर्धारित समय पर अपने-आप ताज़ा होनी चाहिए, उसके लिए किसी script से [API key](../../developer/api/api-keys.md) के साथ [REST API](../../developer/api/index.md) को call करवाएं।
 - **सरल भाषा में सवाल पूछना चाहते हैं** ("पिछले रविवार कितने पहली बार आने वाले मेहमान थे?", "इस महीने की giving का सारांश दो")? **[Claude](./claude.md)** से शुरू करें — आज़माना मुफ़्त है और 3 मिनट से कम में सेट हो जाता है। **[ChatGPT](./chatgpt.md)** भी भुगतान वाले plan के साथ काम करता है। Claude अपने B1 account से साइन इन करके जुड़ता है; ChatGPT B1 API key का उपयोग करता है।
 - **अपनी खुद की custom integration बना रहे हैं?** ऊपर में से कोई नहीं — [API key](/docs/developer/api/api-keys) के साथ सीधे [REST API](/docs/developer/api) से बात करें, या अपने नियंत्रण वाले server को [webhooks](/docs/developer/api/webhooks) की सदस्यता दें।
 
 ## इनमें क्या समान है {#what-they-have-in-common}
 
-सब कुछ B1Admin में **Settings → Developer** के अंतर्गत सेट होता है, जिसमें तीन tabs हैं: **API Keys**, **Webhooks**, और **Connected Apps**।
+सब कुछ B1Admin में **Settings → Developer** के अंतर्गत सेट होता है, जिसमें तीन tabs हैं: **API Keys**, **Webhooks**, और **Connected Apps**। [Developer Settings](./developer-settings.md) में उन tabs का हर फ़ील्ड समझाया गया है, जिसमें webhook event सूची, delivery log, और API key scopes शामिल हैं।
 
 - **Slack, Discord, और Mailchimp** वे webhooks हैं जिन्हें आप **Webhooks** tab पर खुद बनाते हैं (मेल खाता **Connector Type** चुनें)। इन्हें API key की ज़रूरत नहीं होती।
 - **Claude** (अपने B1 account से साइन इन करके) **Connected Apps** tab पर दिखता है, जहाँ आप उसे रद्द कर सकते हैं।
-- **Zapier, Make, Google Sheets, ChatGPT, और key वाला Claude** एक **B1 API key** से प्रमाणित होते हैं, जो **API Keys** tab पर बनती है। key:
+- **Zapier, ChatGPT, और key वाला Claude** एक **B1 API key** से प्रमाणित होते हैं, जो **API Keys** tab पर बनती है। key:
 
   - उस व्यक्ति से बंधी होती है जिसने उसे बनाया और उस व्यक्ति की अनुमतियाँ लेती है
-  - **scopes** से सीमित की जा सकती है — उदाहरण के लिए Google Sheets निर्यात को केवल `people:read` चाहिए, `settings:write` नहीं
+  - **scopes** से सीमित की जा सकती है। उदाहरण के लिए, केवल आपकी directory पढ़ने वाली script को `people:read` चाहिए, `settings:write` नहीं
   - किसी भी समय हटाई जा सकती है, जिससे integration की पहुँच तुरंत रुक जाती है और कुछ और प्रभावित नहीं होता
 
-कुछ connectors (Zapier, Make) Zap या scenario चालू होने पर आपकी ओर से एक [webhook](/docs/developer/api/webhooks) भी रजिस्टर करते हैं, और Zap बंद होने पर उसे हटा देते हैं — webhook URL आपको खुद प्रबंधित नहीं करना होता।
+Zapier भी Zap चालू होने पर आपकी ओर से एक [webhook](/docs/developer/api/webhooks) रजिस्टर करता है, और Zap बंद होने पर उसे हटा देता है, इसलिए webhook URL आपको खुद प्रबंधित नहीं करना होता।
 
 :::tip
-Zapier और Make के webhooks अपने-आप रजिस्टर करने के लिए, API key में **`settings:write`** scope (साथ ही integration जो भी छूता है उसके resource scopes) होना चाहिए। केवल-पढ़ने वाली key actions और निर्यात के लिए काम करती है, पर triggers के लिए नहीं।
+Zapier के webhooks अपने-आप रजिस्टर करने के लिए, API key में **`settings:write`** scope (साथ ही integration जो भी छूता है उसके resource scopes) होना चाहिए। Zapier कनेक्ट करते समय key को B1 की webhook सूची से भी मिलाता है, इसलिए `settings:write` के बिना key कनेक्शन परीक्षण में विफल होती है, भले ही आपके Zaps केवल B1 actions उपयोग करते हों।
 :::
 
 ## लागत {#cost}
 
-ChurchApps मुफ़्त और open-source है। Slack/Discord, [`@churchapps/integration-sdk`](https://www.npmjs.com/package/@churchapps/integration-sdk), और आधिकारिक Zapier / Make / Google Sheets connectors भी हमारी ओर से मुफ़्त हैं। तीसरे पक्ष अपने platforms के लिए शुल्क ले सकते हैं (Zapier और Make दोनों में उदार मुफ़्त स्तर हैं; इस उद्देश्य के लिए Slack, Discord, और Google Sheets मुफ़्त हैं)।
+ChurchApps मुफ़्त और open-source है। Slack/Discord, [`@churchapps/integration-sdk`](https://www.npmjs.com/package/@churchapps/integration-sdk), और आधिकारिक Zapier app भी हमारी ओर से मुफ़्त हैं। तीसरे पक्ष अपने platforms के लिए शुल्क ले सकते हैं (Zapier में उदार मुफ़्त स्तर है; इस उद्देश्य के लिए Slack और Discord मुफ़्त हैं)।
 
 ## अपना खुद का बनाना {#building-your-own}
 
@@ -65,10 +64,9 @@ ChurchApps मुफ़्त और open-source है। Slack/Discord, [`@chu
 
 ## अगले चरण {#next-steps}
 
+- [Developer Settings](./developer-settings.md) — API Keys, Webhooks, और Connected Apps tabs, फ़ील्ड दर फ़ील्ड
 - [Slack & Discord](./slack-discord.md) — chat सूचनाएँ पोस्ट करें
 - [Zapier](./zapier.md) — 7,000+ ऐप्स से जुड़ें
-- [Make](./make.md) — visual workflow स्वचालन
-- [Google Sheets](./google-sheets.md) — spreadsheets में निर्यात करें
 - [Claude](./claude.md) — Anthropic के Claude से अपने चर्च के डेटा के बारे में पूछें
 - [ChatGPT](./chatgpt.md) — OpenAI के ChatGPT से अपने चर्च के डेटा के बारे में पूछें
 - [जुड़ी हुई सेवाएँ](./services/index.md) — सेवा-विशिष्ट विधियाँ (Mailchimp, Donorbox, Clearstream, …)

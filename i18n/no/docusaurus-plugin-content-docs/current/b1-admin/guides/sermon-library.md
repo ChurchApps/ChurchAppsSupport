@@ -58,6 +58,8 @@ Følg veiledningen [Administrere prekener](../sermons/managing-sermons.md) for �
 2. Velg en **Spilleliste** og **Videoleverandør** (YouTube, Vimeo, Facebook eller egendefinert innbygd URL), og lim deretter inn videolenken eller -ID-en
 3. For YouTube og Vimeo, klikk på **Hent** for å fylle inn tittel, beskrivelse, miniatyrbilde, varighet og publiseringsdato fra videoen, og klikk deretter på **Lagre**
 
+Hvis en import henter inn videoer du ikke vil ha, kryss dem av i preken-listen og klikk **Delete Selected** for å fjerne dem samlet. Se [Slette flere prekener samtidig](../sermons/managing-sermons.md#deleting-several-sermons-at-once).
+
 ## Steg 4: Sett opp direktesending {#step-4-set-up-live-streaming}
 
 Koble til YouTube-kanalen din, slik at B1-nettstedet ditt automatisk henter opp direktesendingen din.
@@ -81,6 +83,10 @@ Følg veiledningen [Sideredigering](../website/page-editor.md) for å:
 1. Legge til et **Prekener**-element på en side på B1-nettstedet ditt, slik at besøkende kan bla i arkivet
 2. Legge til et **Direktesending**-element for direktesendt gudstjenesteopplevelse
 
+:::tip
+Legg til en lenke «Latest Sermon» i navigasjonen på nettstedet ditt som peker til `/sermons/latest`. Den åpner alltid den nyeste prekenen din, så du trenger aldri å oppdatere den. Se [Lenke til den nyeste prekenen](../sermons/managing-sermons.md#linking-to-the-latest-sermon).
+:::
+
 ## Steg 6: Mobiltilgang {#step-6-mobile-access}
 
 Medlemmer kan se prekener og direktesendte gudstjenester fra alle enheter.
@@ -102,5 +108,7 @@ Prekenarkivet ditt er nå på nettet, og direktesendingen din er konfigurert. Me
 - [Masseimport](../sermons/bulk-import.md) — importer fra YouTube eller Vimeo
 - [Administrere prekener](../sermons/managing-sermons.md) — legg til og rediger enkeltprekener
 - [Direktesending](../sermons/live-streaming.md) — konfigurer direktesendte gudstjenester
+- [Innstillinger for direktesending](../sermons/stream-settings.md) — chat, innholdsfaner og direktesendingssiden
+- [Podcastfeed](../sermons/podcast-feed.md) — den automatiske RSS-feeden for podcastapper
 - [Prekener (medlemmer)](../../b1-church/content/sermons.md) — medlemmenes opplevelse av prekener
 - [Direktesending (medlemmer)](../../b1-church/content/live-streaming.md) — medlemmenes opplevelse av direktesending

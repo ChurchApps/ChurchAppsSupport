@@ -1,6 +1,6 @@
 ---
 title: "Nedlastinger og materiell"
-description: "Finn og last ned utskrivbare aktivitetsark, lederveiledninger og PDF-er knyttet til Lessons.church-leksjoner, studier eller programmer til klassen din."
+description: "Finn og last ned zip-pakkene med utskrivbare aktivitetsark, lederveiledninger og videofiler som er oppført i sidemenyen for Nedlastinger i en Lessons.church-leksjon."
 ---
 
 # Nedlastinger og materiell
@@ -26,24 +26,17 @@ Avhengig av leksjonen og leverandøren kan du finne ressurser som:
 - **Fargeleggingssider** -- Utskrivbare sider for yngre aldersgrupper.
 - **Lederguider** -- Detaljerte instruksjoner og bakgrunnsinformasjon for lærere.
 - **Tilleggs-PDF-er** -- Tilleggslesning, ark til å ta med hjem eller utdelingsark til foreldre.
+- **Videofiler** -- Leksjonens videoer som MP4-nedlastinger, for avspilling uten nett.
 
 Ikke alle leksjoner inkluderer alle disse. De tilgjengelige materialene avhenger av hva innholdsleverandøren har levert.
 
 ## Hvor du finner nedlastinger
 
-Ressurser er tilgjengelige på tre nivåer:
+1. Åpne leksjonen og velg **Venue** for rommet ditt.
+2. I sidemenyen finner du overskriften **Downloads**. Hver oppføring er en pakke (en zip-fil, for eksempel «Lesson 1 Media» eller «Printables») eller en video, med et nedlastingsikon.
+3. Klikk på en oppføring for å laste den ned. Pakk ut pakkene for å få tilgang til de enkelte filene.
 
-- **Programnivå** -- Generelle ressurser som gjelder hele læreplansserien.
-- **Studienivå** -- Materiell knyttet til en spesifikk studie innenfor et program.
-- **Leksjonsnivå** -- Ressurser for en individuell leksjon.
-
-For å laste ned materiell:
-
-1. Naviger til leksjons-, studie- eller programsiden.
-2. Se etter **Nedlastinger** eller **Ressurser**-seksjonen på siden.
-3. Klikk på et filnavn for å laste det ned til enheten din.
-
-Filer er vanligvis i PDF-format og klare til å skrives ut.
+Listen omfatter filene som den leksjonen faktisk bruker. Leverandører knytter noen pakker til en hel studie eller et helt program, og de vises under hver leksjon som bruker dem, så du finner ikke et eget nedlastingsområde på program- eller studiesidene.
 
 ## Forberede seg til timen
 
@@ -55,7 +48,7 @@ En god rutine er å sjekke etter nedlastbart materiell noen dager før timen:
 4. Sett til side eventuelle materialer til å ta med hjem for å dele ut på slutten av timen.
 
 :::info
-Noen leverandører inkluderer alle materialene sine på studienivå i stedet for å legge dem ved individuelle leksjoner. Hvis du ikke ser nedlastinger på en spesifikk leksjonsside, sjekk den overordnede studie- eller programsiden.
+Nedlastinger telles, slik at leverandørene kan se hvordan læreplanen deres brukes. Du trenger ikke å være innlogget for å laste ned, men hvis du er det, står menigheten din med i leverandørens statistikk.
 :::
 
 :::tip
@@ -64,6 +57,6 @@ Lag en ukentlig sjekkliste for de frivillige som inkluderer nedlasting og utskri
 
 ## Relaterte artikler
 
-- [Frivilligguider](./volunteer-guides.md) -- Del rollespesifikke instruksjoner med teamet ditt
-- [Presentasjonsmodus](./presenter-mode.md) -- Vis leksjonen på en skjerm under timen
+- [Frivilligguider](./volunteer-guides.md) -- Skriv ut leksjonsmanuset for teamet ditt
+- [Presentasjonsmodus](./presenter-mode.md) -- Vis leksjonens media på en skjerm under timen
 - [Se leksjoner](../browsing/viewing-lessons.md) -- Naviger til leksjoner og utforsk innholdet deres

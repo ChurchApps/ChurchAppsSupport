@@ -19,6 +19,8 @@ Der Bereich Dienst auf B1.church ermöglicht es dir, Ehrenamtsmöglichkeiten zu 
 - **Deine Pläne ansehen** -- Sieh deine kommenden und vergangenen [Diensteinsätze](../plans/viewing-plans.md).
 - **Auf Einsätze reagieren** -- Nimm Positionen an oder lehne sie ab, für die du eingeteilt wurdest, über die Seite Pläne oder den Abschnitt **Du dienst mit** auf der Startseite. Ändern sich deine Pläne nach der Zusage, kannst du einen [angenommenen Einsatz ablehnen](../plans/viewing-plans.md#declining-an-accepted-assignment), bis der Gottesdienst vorbei ist.
 - **Anmeldungen entfernen** -- Storniere deine Selbstanmeldung, wenn sich deine Pläne ändern (vor der Frist).
+- **Konflikte vor der Anmeldung erkennen** -- Im Mitgliederportal werden offene Positionen markiert, wenn du an diesem Tag bereits eingeteilt bist oder den Termin gesperrt hast. Siehe [Konflikthinweise](./volunteer-signup.md#conflict-flags-in-the-member-portal).
+- **Planungspräferenzen festlegen und deinen Kalender abonnieren** -- Lege auf der Seite Pläne fest, wie oft und wann du dienen möchtest, und füge deine angenommenen Dienstzeiten deiner Kalender-App hinzu. Siehe [Pläne ansehen](../plans/viewing-plans.md#scheduling-preferences).
 
 ## So funktioniert es {#how-it-works}
 

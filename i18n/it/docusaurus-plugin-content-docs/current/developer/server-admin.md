@@ -71,7 +71,7 @@ Commons è la coda di moderazione condivisa per i contenuti inviati dagli utenti
 
 ### Accedere a Commons
 
-1. Vai alla scheda **Commons** nel pannello di amministrazione del server.
+1. Scegli **Commons** nell'elenco a sinistra del pannello di amministrazione del server.
 2. Vedrai tre sotto-schede: **Coda**, **Segnalazioni** e **Risorse**.
 
 Un ruolo limitato di **editor musicale** può vedere anche la scheda Coda, ma non può approvare le proposte che modificano i diritti o le licenze di un canto.
@@ -102,7 +102,7 @@ Vedi la pagina [Architettura di Content Commons](/docs/developer/architecture/co
 
 Le chiese non possono inviare email scritte dalla chiesa (email di gruppo, follow-up dei moduli, email dei flussi di lavoro e inviti agli account) finché un amministratore del server non le approva. Questo impedisce alle chiese registrate da bot di usare l'indirizzo di invio condiviso di ChurchApps per lo spam.
 
-1. Apri la scheda **Chiese** nel pannello di amministrazione del server.
+1. Scegli **Chiese** nell'elenco a sinistra del pannello di amministrazione del server.
 2. Ogni chiesa mostra un badge **Email di gruppo**: **Approvata** (verde) o **Non approvata** (contorno).
 3. Clicca sul badge e conferma per approvare la chiesa, oppure per revocare un'approvazione.
 

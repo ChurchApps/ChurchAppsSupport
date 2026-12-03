@@ -67,6 +67,7 @@ Suivez le guide [Pointage](../attendance/check-in.md) pour :
 1. Installer l'application B1 Checkin sur une tablette pour le pointage en libre-service
 2. Les membres recherchent leur nom et se pointent eux-mêmes ainsi que leur famille
 3. Les présences enregistrées par pointage apparaissent avec celles saisies manuellement — les données sont identiques
+4. Les pointages sur borne et par téléphone enregistrent aussi l'heure du pointage et la personne qui a pointé la famille, ainsi que l'heure de départ et la personne qui a récupéré chaque enfant. Voir [Détails du pointage](../attendance/recording-attendance.md#check-in-details).
 
 :::info
 Pour une configuration complète du ministère des enfants, y compris le matériel et l'imprimante, consultez le [Guide du pointage des enfants](./childrens-checkin.md).

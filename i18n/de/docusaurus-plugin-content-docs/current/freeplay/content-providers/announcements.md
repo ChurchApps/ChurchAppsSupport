@@ -25,7 +25,7 @@ FreePlay kann einen Ordner mit Ankündigungsfolien auf Ihrem Fernseher in einer 
 2. Wählen Sie den verbundenen Anbieter, bei dem Ihre Folien liegen (er zeigt ein Abzeichen **Verbunden**), um dessen **Anbietereinstellungen** zu öffnen
 3. Wählen Sie **Für Ankündigungen verwenden**
 4. Der Dialog **Ordner für Ankündigungen auswählen** wird geöffnet. Navigieren Sie durch die Ordner, bis Sie den Ordner mit Ihren Folien erreichen, und wählen Sie diesen Ordner (oder eine beliebige Datei darin) aus
-5. FreePlay lädt die Folien herunter und kehrt zu **Anbietereinstellungen** zurück, wo die Zeile nun **Schleife â*Ordnername*â -- *Anzahl* Folien heruntergeladen** anzeigt
+5. FreePlay lädt die Folien herunter und kehrt zu **Anbietereinstellungen** zurück, wo die Zeile nun **Schleife „*Ordnername*“ -- *Anzahl* Folien heruntergeladen** anzeigt
 
 Es wird jeweils nur ein Ordner für Ankündigungen verwendet. Wenn Sie einen Ordner eines anderen Anbieters wählen, wird der bisherige ersetzt.
 
@@ -38,7 +38,7 @@ Sobald die Folien heruntergeladen sind, erscheint oben in der Seitenleiste ein E
 - Nach der letzten Folie beginnt die Schleife wieder mit der ersten
 - Besteht der Ordner aus einem einzigen Video, wird es an Ort und Stelle wiederholt
 
-Die Schleife wird aus den auf dem Gerät gespeicherten Dateien abgespielt, sodass sie auch ohne Internetverbindung weiterläuft. Sie können dieselben Fernbedienungsfunktionen wie bei allen anderen Inhalten verwenden — siehe [Inhalte abspielen](./playing-content.md).
+Die Schleife wird aus den auf dem Gerät gespeicherten Dateien abgespielt, sodass sie auch ohne Internetverbindung weiterläuft. Sie können dieselben Fernbedienungsfunktionen wie bei allen anderen Inhalten verwenden — siehe [Inhalte abspielen](./playing-content.md). Drücken Sie **Zurück**, um die Schleife zu beenden. FreePlay öffnet dann den Bereich **Downloads**, und die Seitenleiste ist einen weiteren Druck auf **Zurück** entfernt.
 
 ## Die Folien aktualisieren
 

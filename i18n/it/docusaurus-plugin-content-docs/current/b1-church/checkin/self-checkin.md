@@ -30,17 +30,17 @@ Il check-in segue un semplice processo in tre passaggi. Apri **Check-in** dalla 
 
 ### Passaggio 1: seleziona un servizio {#step-1-select-a-service}
 
-Quando apri la pagina di check-in, vedrai un elenco dei servizi disponibili (ad esempio, "Domenica mattina" oppure "Mercoledì sera"). Ogni scheda del servizio mostra il nome del servizio e il campus, se la tua chiesa ha più sedi.
+Quando apri la pagina di check-in ("Passaggio 1 di 3 · Servizio" -- "Scegli a quale servizio partecipi"), vedrai un elenco dei servizi disponibili (ad esempio, "Domenica mattina" oppure "Mercoledì sera"). Ogni scheda del servizio mostra il nome del servizio e la sua sede, quando la chiesa ne ha assegnata una.
 
 Tocca un servizio per selezionarlo e passare al passaggio successivo.
 
 ### Passaggio 2: seleziona i membri del nucleo familiare e i gruppi {#step-2-select-household-members-and-groups}
 
-Dopo aver selezionato un servizio, vedrai i membri del tuo nucleo familiare sotto **Chi è qui**. Per ogni persona che partecipa:
+Dopo aver selezionato un servizio ("Passaggio 2 di 3 · Nucleo familiare" -- "Seleziona i gruppi per ogni familiare"), vedrai i membri del tuo nucleo familiare sotto **Chi è qui**, ciascuno con la dicitura "Tocca per selezionare i gruppi". I membri del nucleo familiare contrassegnati come **Deceduto** nei registri della chiesa non compaiono; quelli inattivi invece sì. Per ogni persona che partecipa:
 
 1. Tocca un membro del nucleo familiare per espandere la sua voce.
 2. Vedrai gli **orari di servizio** disponibili per il servizio selezionato. Se la tua chiesa ha impostato un calendario di check-in per un orario di servizio, puoi sceglierlo solo mentre il check-in per quell'orario è aperto (ad esempio, da 30 minuti prima del servizio fino a poco dopo la sua fine). Al di fuori di quella finestra, l'orario di servizio compare come **Chiuso**, con l'indicazione di quando apre, se è nota -- ad esempio, **Chiuso · apre dom 9:30**.
-3. Tocca **Seleziona gruppo** accanto a un orario di servizio per scegliere il gruppo in cui la persona deve fare il check-in (ad esempio "Culto principale", "Aula bambini 1" oppure "Gruppo giovani"). I gruppi sono elencati sotto le intestazioni delle rispettive categorie (**Gruppi generali** per quelli senza categoria). Tocca **Nessun gruppo** per annullare la scelta, oppure **Indietro** per tornare senza modificarla.
+3. Tocca **Seleziona gruppo** accanto a un orario di servizio per scegliere il gruppo in cui la persona deve fare il check-in (ad esempio "Culto principale", "Aula bambini 1" oppure "Gruppo giovani"). I gruppi sono elencati sotto le intestazioni delle rispettive categorie (**Gruppi generali** per quelli senza categoria). Tocca **Nessun gruppo** per annullare la scelta, oppure **Indietro** per tornare senza modificarla. Il selettore ("Passaggio 3 di 3 · Gruppi") è intitolato "Scegli un gruppo per" il nome della persona e l'orario di servizio. Una volta che una persona ha un gruppo, la sua voce si chiude mostrando i nomi dei gruppi scelti (con l'orario di servizio quando ce ne sono più di uno) e un link **Cambia**; quando è aperto un solo orario di servizio, **Cambia** porta direttamente al selettore dei gruppi.
 4. Ripeti per ogni membro del nucleo familiare che partecipa.
 
 Non devi fare il check-in per ogni membro del nucleo familiare: espandi e assegna i gruppi solo alle persone che sono effettivamente presenti.
@@ -49,13 +49,13 @@ Chiunque abbia già fatto il check-in per questo servizio oggi mostra un distint
 
 ### Passaggio 3: conferma {#step-3-confirmation}
 
-Quando hai selezionato i gruppi per tutti i partecipanti, tocca il pulsante in fondo alla pagina. Il pulsante conta le persone che hai selezionato -- ad esempio **Registra 1 persona** oppure **Registra 3 persone**.
+Quando hai selezionato i gruppi per tutti i partecipanti, tocca il pulsante in fondo alla pagina. Il pulsante conta le persone che hai selezionato -- ad esempio **Registra 1 persona** oppure **Registra 3 persone** (riporta **Completa check-in** finché nessuno è selezionato). **Indietro** sotto di esso torna all'elenco dei servizi.
 
 Se qualcuno che hai selezionato ha già fatto il check-in per questo servizio oggi, compare prima una finestra **Già registrato** che lo indica. Tocca **Registra di nuovo** per aggiornare i suoi gruppi, oppure **Annulla** per tornare indietro.
 
-Vedrai **Check-in completato** con un elenco **Dove si trova ciascuno** che mostra il gruppo (e l'orario di servizio) in cui è stata registrata ogni persona. Dopo un momento la pagina torna all'elenco dei servizi, pronta per il check-in successivo.
+Vedrai **Check-in completato** ("La tua presenza è stata salvata. Grazie!") con un elenco **Dove si trova ciascuno** che mostra il gruppo (e l'orario di servizio) in cui è stata registrata ogni persona. Dopo un momento la pagina torna all'elenco dei servizi, pronta per il check-in successivo.
 
-Se la tua chiesa stampa cartellini con il nome a una postazione di check-in, vedrai invece **Sei registrato!** con un codice QR, un codice di sicurezza e l'elenco **Dove si trova ciascuno**. Mostra il codice a una postazione di check-in per stampare i cartellini, poi tocca **Fatto**. Su un chiosco B1 Checkin, tocca **Scansiona codice** e avvicina il codice QR alla fotocamera -- vedi [Stampare le etichette per un check-in dal telefono](../../b1-checkin/check-in/looking-up-members.md#printing-labels-for-a-phone-check-in).
+Se la tua chiesa stampa cartellini con il nome a una postazione di check-in, vedrai invece **Sei registrato!** con un codice QR, un **Codice di sicurezza** e l'elenco **Dove si trova ciascuno** ("Mostra questo codice a una postazione di check-in per stampare i cartellini."). Mostra il codice a una postazione di check-in per stampare i cartellini, poi tocca **Fatto**. Su un chiosco B1 Checkin, tocca **Scansiona codice** e avvicina il codice QR alla fotocamera -- vedi [Scansionare un codice di check-in dal telefono](../../b1-checkin/check-in/scanning-codes.md).
 
 Se il tuo nucleo familiare è già registrato per il servizio selezionato, accanto al titolo **Chi è qui** compare il collegamento **Mostra codice di check-in**. Tocca per riportare visualizzati il codice QR e il codice di sicurezza -- ad esempio, se hai chiuso la pagina prima di arrivare a una postazione di check-in.
 
@@ -66,6 +66,7 @@ Se devi cambiare la scelta di un gruppo prima di completare il check-in, tocca i
 ## Cose da sapere {#things-to-know}
 
 - Puoi fare il check-in solo per i membri del nucleo familiare collegati al tuo account. Se manca un familiare, chiedi all'amministratore della chiesa di aggiungerlo al tuo nucleo familiare.
+- Il personale della chiesa può vedere che sei stato tu a fare il check-in della tua famiglia. Il tuo nome compare come **Registrato da** nelle presenze di B1 Admin.
 - Se nella pagina di check-in non compare alcun servizio, la tua chiesa potrebbe non avere al momento alcun servizio configurato per il check-in.
 - Se selezioni un servizio e vedi un messaggio come "Il check-in apre dom 9:30." (oppure "Il check-in non è aperto per questo servizio in questo momento."), nessuno degli orari di quel servizio rientra al momento nella finestra di check-in. Riprova quando il check-in apre.
 - Se il tuo nucleo familiare ha fatto il check-in per un orario di servizio precedente, puoi tornare a fare il check-in per un orario successivo non appena apre, anche se quello precedente è già chiuso.

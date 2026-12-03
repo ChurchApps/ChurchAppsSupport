@@ -38,7 +38,7 @@ Una volta scaricate le diapositive, nella parte alta della barra laterale compar
 - Dopo l'ultima diapositiva, il loop ricomincia dalla prima
 - Se la cartella contiene un solo video, questo viene ripetuto sul posto
 
-Il loop riproduce i file salvati sul dispositivo, quindi continua a funzionare senza connessione internet. Puoi usare gli stessi comandi del telecomando di qualsiasi altro contenuto — consulta [Riproduzione dei contenuti](./playing-content.md).
+Il loop riproduce i file salvati sul dispositivo, quindi continua a funzionare senza connessione internet. Puoi usare gli stessi comandi del telecomando di qualsiasi altro contenuto — consulta [Riproduzione dei contenuti](./playing-content.md). Premi **Indietro** per fermare il loop: FreePlay apre la schermata **Download**, e la barra laterale si raggiunge con un altro **Indietro**.
 
 ## Aggiornare le diapositive
 

@@ -1,6 +1,6 @@
 ---
 title: "工作流"
-description: "在 B1 Admin 中建立看板式流程，通过自动电子邮件、短信和自动添加人员的触发器，帮助人员逐步完成跟进步骤。"
+description: "在 B1 Admin 中建立看板式流程，通过自动电子邮件、短信、Webhook 和自动添加人员的触发器，帮助人员逐步完成跟进步骤。"
 ---
 
 # 工作流
@@ -16,8 +16,8 @@ description: "在 B1 Admin 中建立看板式流程，通过自动电子邮件�
 
 - 确保你想要跟踪的人员已存在于 B1 Admin 中
 - 熟悉[任务](./tasks.md)的运作方式，因为看板上的每张卡片都是一项任务
-- 若要使用 **Send email**（发送电子邮件）操作，请先创建你要发送的电子邮件模板（在 **Settings → Email Templates**（设置 → 电子邮件模板）下管理）
-- 若要使用 **Send text**（发送短信）操作，请先连接[短信服务商](../settings/church-settings.md#texting)
+- 若要使用 **Send Email**（发送电子邮件）操作，请先创建你要发送的电子邮件模板（在 **Settings → Email Templates**（设置 → 电子邮件模板）下管理）
+- 若要使用 **Send Text**（发送短信）操作，请先连接[短信服务商](../settings/church-settings.md#texting)
 - 你需要相应的任务权限。查看、编辑卡片和管理工作流是各自独立的权限级别（参见[角色与权限](../settings/roles-permissions.md)）
 
 </div>
@@ -39,7 +39,7 @@ description: "在 B1 Admin 中建立看板式流程，通过自动电子邮件�
 
    创建模板的步骤可能需要一点时间。在处理期间，**Add Workflow** 按钮会显示 **Creating...**（创建中...），且无法再次点击，因此不会产生重复的工作流。如果出现问题，页面会显示 *"The workflow could not be created. Please try again."*（无法创建工作流，请重试。）
 3. 为工作流输入 **Name**（名称）。
-4. 可选：为其分配 **Category**（类别），将相关工作流归为一组。你可以直接在下拉菜单中新建类别。
+4. 可选：为其分配 **Category**（类别），将相关工作流归为一组。在下拉菜单底部选择 **+ Add Category**（添加类别），即可就地新建类别（输入 **New category name**（新类别名称）并点击对勾）；或点击下拉菜单中现有类别旁边的铅笔图标以重命名。没有类别的工作流会列在 **Uncategorized**（未分类）下。
    对于空白工作流，你还需要选择其 **Workflow purpose**（工作流用途）：**People follow-up**（人员跟进，常规类型）或 **Serving assignment confirmation**（服事分派确认）。工作流创建后，用途无法更改。
 5. 保持工作流为 **Active**（启用），以便向其中添加人员；或将其设为 **Inactive**（停用），以将其从"添加到工作流"的列表中隐藏。
 6. 点击 **Save**（保存）。
@@ -55,6 +55,7 @@ description: "在 B1 Admin 中建立看板式流程，通过自动电子邮件�
 在添加或编辑步骤时，你可以配置：
 
 - **Step Name**（步骤名称）-- 列标题（例如 "Welcome Call"（欢迎电话）或 "Awaiting Registration"（等待报名））。
+- **Instructions**（说明）-- 给处理卡片之人的可选指引，例如电话话术或检查清单。它们会显示在该步骤每张卡片的顶部（参见[操作看板](#working-the-board)）。留空则不显示。复制工作流时，会一并复制每个步骤的说明。
 - **Due in (days)**（截止天数）-- 卡片进入此步骤时自动设置截止日期。超过截止日期的卡片会被标记为 **Overdue**（逾期）。
 - **Default assignee**（默认负责人）-- 进入此步骤的新卡片会自动指派给的人员或小组。当默认负责人为个人时，该人员会收到一条通知，告知有卡片已指派给他。
 - **Automated actions**（自动化操作）-- 卡片到达时系统自行执行的操作（见下文）。
@@ -74,18 +75,20 @@ description: "在 B1 Admin 中建立看板式流程，通过自动电子邮件�
 
 | 操作 | 作用 |
 |---|---|
-| **Send email**（发送电子邮件） | 向该人员发送你选择的电子邮件模板。你可以覆盖邮件主题。 |
-| **Send text**（发送短信） | 通过你教会的[短信服务商](../settings/church-settings.md#texting)，向该人员发送你撰写的消息。 |
 | **Wait**（等待） | 在继续之前，将卡片暂停指定天数（见下文）。 |
-| **Add to group**（加入小组） | 将该人员加入你选择的[小组](../groups/index.md)。 |
-| **Remove from group**（移出小组） | 将该人员移出你选择的小组。 |
+| **Send Email**（发送电子邮件） | 向该人员发送你选择的电子邮件模板。你可以覆盖邮件主题。 |
+| **Send Text**（发送短信） | 通过你教会的[短信服务商](../settings/church-settings.md#texting)，向该人员发送你撰写的消息。 |
+| **Add to Group**（加入小组） | 将该人员加入你选择的[小组](../groups/index.md)。 |
+| **Remove from Group**（移出小组） | 将该人员移出你选择的小组。 |
 | **Record Attendance**（记录出勤） | 将该人员标记为在某个小组进行中的礼拜时间出席（见下文）。 |
-| **Add to workflow**（加入工作流） | 让该人员开始另一个工作流 -- 便于在不同流程之间交接。 |
-| **Add note**（添加备注） | 在卡片的历史记录中添加一条备注。 |
-| **Set field**（设置字段） | 更新该人员记录中的字段：Membership Status（会员状态）、Marital Status（婚姻状况）、Gender（性别）、City（城市）、State（州/省）或 Zip（邮政编码）。 |
-| **Webhook**（网络钩子） | 将卡片的详细信息发送到你提供的外部网址（URL），用于连接其他系统。 |
-| **Create task**（创建任务） | 创建一项[任务](./tasks.md)，其标题和描述由你输入，并指派给你选择的人员。 |
+| **Add to Workflow**（加入工作流） | 让该人员开始另一个工作流 -- 便于在不同流程之间交接。 |
+| **Add Note**（添加备注） | 在卡片的历史记录中添加一条备注。 |
+| **Set Field**（设置字段） | 更新该人员记录中的一个字段：内置字段，或你教会的[自定义字段](../settings/custom-fields.md)之一（见[设置字段](#setting-a-field)）。 |
+| **Call Webhook**（调用 Webhook） | 将卡片的详细信息发送到你提供的外部网址（URL），用于连接其他系统（见[调用 Webhook](#calling-a-webhook)）。 |
+| **Create Task**（创建任务） | 创建一项[任务](./tasks.md)，其**任务标题**和描述由你输入，并指派给你选择的人员。填写 **Task due in days**（任务截止天数）即可为任务设置截止日期。 |
 | **Notify Person**（通知人员） | 向你选择的工作人员或志愿者发送一封关于该卡片的电子邮件和一条 B1 通知（见下文）。 |
+
+该表格的顺序与操作类型列表的顺序一致。新添加的操作默认为 **Wait**（等待），直到你选择其他类型为止。[服事分派确认](#serving-assignment-confirmations)工作流提供的列表略有不同：用 **Send serving request**（发送服事请求）代替 **Send Email**、**Send Text** 和 **Add to Workflow**。
 
 在步骤的所有操作完成后，卡片会**停留在该步骤**，以便有人处理 -- 除非该步骤设有自动分流规则，将其推进到下一步（参见[全自动步骤](#fully-automated-steps)）。
 
@@ -95,12 +98,12 @@ description: "在 B1 Admin 中建立看板式流程，通过自动电子邮件�
 
 ### 发送电子邮件 {#sending-email}
 
-选择 **Send email**，挑选你的一个电子邮件模板，并可选择输入自定义主题。卡片进入该步骤时，该人员会自动收到此邮件。（如果该人员档案中没有电子邮件地址，该步骤会直接跳过此操作。）模板中的[合并字段](../settings/email-templates.md#merge-fields)（例如 `{{firstName}}`）会自动填入该人员自己的信息。如果由 **Donation · Created**（奉献 · 已创建）触发器启动了工作流，则 `{{amount}}`、`{{giftDate}}`、`{{fund}}` 和 `{{receipt}}` 等奉献字段会根据该笔奉献自动填入，即使是在等待之后运行的步骤也是如此。参见[奉献合并字段](../settings/email-templates.md#gift-merge-fields)。
+选择 **Send Email**，挑选你的一个电子邮件模板，并可选择输入自定义主题。卡片进入该步骤时，该人员会自动收到此邮件。（如果该人员档案中没有电子邮件地址，该步骤会直接跳过此操作。）模板中的[合并字段](../settings/email-templates.md#merge-fields)（例如 `{{firstName}}` 或 `{{donorNumber}}`）会自动填入该人员自己的信息。如果由 **Donation · Created**（奉献 · 已创建）触发器启动了工作流，则 `{{amount}}`、`{{giftDate}}`、`{{fund}}` 和 `{{receipt}}` 等奉献字段会根据该笔奉献自动填入，即使是在等待之后运行的步骤也是如此。参见[奉献合并字段](../settings/email-templates.md#gift-merge-fields)。
 
 邮件发出后，卡片的历史记录会显示 **Email sent**（邮件已发送）。如果无法发送 -- 例如教会的电子邮件尚未获得批准，或已达到每日上限 -- 则不会添加 "Email sent" 记录。
 
 :::info
-只有在你的教会获准发送小组电子邮件后，工作流邮件才会发出，并且这些邮件会计入教会的每日电子邮件上限。参见[为你的教会开启小组电子邮件](../groups/group-members.md#turning-on-group-email-for-your-church)。当这些邮件无法发送时，**Send email** 操作会在步骤编辑器中向你发出警告：如果审批仍在等待中，会显示 *"Your church's email hasn't been approved yet..."*（你教会的电子邮件尚未获得批准……）；如果近期邮件被退回或被举报为垃圾邮件，则显示 *"Your church's email is paused..."*（你教会的电子邮件已暂停……）。
+只有在你的教会获准发送小组电子邮件后，工作流邮件才会发出，并且这些邮件会计入教会的每日电子邮件上限。参见[为你的教会开启小组电子邮件](../groups/group-members.md#turning-on-group-email-for-your-church)。当这些邮件无法发送时，**Send Email** 操作会在步骤编辑器中向你发出警告：如果审批仍在等待中，会显示 *"Your church's email hasn't been approved yet..."*（你教会的电子邮件尚未获得批准……）；如果近期邮件被退回或被举报为垃圾邮件，则显示 *"Your church's email is paused..."*（你教会的电子邮件已暂停……）。
 :::
 
 ### 记录出勤 {#recording-attendance}
@@ -117,7 +120,7 @@ description: "在 B1 Admin 中建立看板式流程，通过自动电子邮件�
 
 ### 发送短信 {#sending-a-text}
 
-选择 **Send Text**（发送短信），并输入 **Text message**（短信内容）（最多 1,600 个字符）。如果你的教会已保存[短信模板](../settings/email-templates.md)，则输入框上方会出现 **Start from a template**（从模板开始）列表。选择一个模板会将其文字复制到消息中，之后你仍可编辑。该步骤保留其自己的副本，因此之后对模板的更改不会影响该步骤。卡片进入该步骤时，该人员会在其手机上收到此短信。若要个性化消息，请点击消息框下方的标签 -- **First Name**（名字）、**Last Name**（姓氏）、**Display Name**（显示名称）或 **Church Name**（教会名称）-- 即可在光标处插入 `{{firstName}}`、`{{lastName}}`、`{{displayName}}` 或 `{{churchName}}`。发送短信时，每个占位符都会用该人员的信息替换。**Amount**（金额）、**Gift Date**（奉献日期）、**Fund**（基金）和 **Receipt**（收据）标签会插入奉献字段，且仅当由 **Donation · Created** 触发器启动工作流时才会填入。例如：`Thanks {{firstName}} for your gift of {{amount}} to {{fund}}!`
+选择 **Send Text**（发送短信），并输入 **Text message**（短信内容）（最多 1,600 个字符）。如果你的教会已保存[短信模板](../settings/email-templates.md)，则输入框上方会出现 **Start from a template**（从模板开始）列表。选择一个模板会将其文字复制到消息中，之后你仍可编辑。该步骤保留其自己的副本，因此之后对模板的更改不会影响该步骤。卡片进入该步骤时，该人员会在其手机上收到此短信。若要个性化消息，请点击消息框下方的标签 -- **First Name**（名字）、**Last Name**（姓氏）、**Display Name**（显示名称）、**Church Name**（教会名称）或 **Donor Number**（奉献者编号）-- 即可在光标处插入 `{{firstName}}`、`{{lastName}}`、`{{displayName}}`、`{{churchName}}` 或 `{{donorNumber}}`。发送短信时，每个占位符都会用该人员的信息替换。**Donor Number** 为该人员记录上的编号；若其没有编号，则留空。**Amount**（金额）、**Gift Date**（奉献日期）、**Fund**（基金）和 **Receipt**（收据）标签会插入奉献字段，且仅当由 **Donation · Created** 触发器启动工作流时才会填入。例如：`Thanks {{firstName}} for your gift of {{amount}} to {{fund}}!`
 
 - 如果该人员档案中没有手机号码，则不会发送短信，卡片的历史记录会注明 **Text skipped: no mobile phone**（已跳过短信：无手机号码）。
 - 如果该人员已退订，则不会发送短信，卡片的历史记录会注明 **Text skipped: opted out**（已跳过短信：已退订）。
@@ -126,6 +129,41 @@ description: "在 B1 Admin 中建立看板式流程，通过自动电子邮件�
 :::warning
 短信通过你教会自己的[短信服务商](../settings/church-settings.md#texting)发送。如果未连接任何服务商，操作编辑器会提示 *"No texting provider is set up"*（尚未设置短信服务商），短信将无法发送。
 :::
+
+### 设置字段 {#setting-a-field}
+
+选择 **Set Field**（设置字段），挑选 **Field**（字段），然后输入要保存到卡片所属人员记录上的 **Value**（值）。
+
+- **内置字段**按其存储名称列在最前面：`membershipStatus`、`maritalStatus`、`gender`、`city`、`state` 和 `zip`。你在 **Value** 中输入的内容会原样保存，因此请使用 B1 所用的拼写（例如 *Member* 或 *Regular Attendee*）。
+- **自定义字段**排在内置字段之后，并按名称列出。当你的教会设有自定义字段时，列表会分为 **Person fields**（人员字段）和 **Custom fields**（自定义字段）两个标题。**Value** 输入框与字段类型相匹配：多选字段显示选项列表，是／否字段显示 **Yes** 或 **No**，日期字段显示日期选择器，整数和小数字段显示数字框，文本字段显示文本框。
+
+切换到或切换出自定义字段会清空其值，因为自定义字段的值只适用于其自身的类型。操作运行时，卡片的历史记录会先记录 **Set**（设置），后跟字段名称：自定义字段为其名称，内置字段为其存储名称。
+
+如果某个仍被操作使用的自定义字段被删除，步骤编辑器会显示 *This custom field no longer exists, so nothing will be set. Pick another field.*（此自定义字段已不存在，因此不会设置任何内容。请选择其他字段。）在您选择其他字段之前，该操作每次运行都会失败。失败记录会写入卡片的历史记录，该步骤的其余操作仍会继续运行。
+
+### 调用 Webhook {#calling-a-webhook}
+
+选择 **Call Webhook**（调用 Webhook），并将另一个系统的地址粘贴到 **Webhook URL (https)**（Webhook 网址（https））中。卡片进入该步骤时，B1 会向该地址发送一次 HTTP `POST` 请求，请求头为 `Content-Type: application/json`，请求正文为以下 JSON：
+
+```json
+{
+  "cardId": "a1b2c3d4e5f",
+  "workflowId": "g6h7i8j9k0l",
+  "stepId": "m1n2o3p4q5r",
+  "personId": "Pq7Rs2Tu4Vw",
+  "personName": "Jordan Rivera"
+}
+```
+
+`cardId`、`workflowId` 和 `stepId` 用于标识卡片及其所在的步骤。`personId` 和 `personName` 是卡片所涉及人员的 ID 和姓名。（对于极少数与某人员无关的卡片，例如由 **Group · Created** 触发器生成的卡片所对应的小组，这两个字段则保存该记录的 ID 和名称。）这五个字段就是 B1 发送的全部内容。
+
+:::warning
+此请求**未经签名**。它不包含签名标头，也不包含共享密钥，因此接收方系统无法证明该调用来自 B1。如果你需要经过签名并在失败时自动重试的投递，请改为在 **Settings → Developer → Webhooks**（设置 → 开发者 → Webhooks）下创建 Webhook。参见[开发者设置](../integrations/developer-settings.md#webhooks)。这些 Webhook 会在 B1 中的记录发生变化时触发（例如添加人员、提交表单等），而不是在卡片进入某个步骤时触发。
+:::
+
+- 网址必须以 `https` 开头，并且可以从公共互联网访问。B1 不会调用 `localhost`、以 `.local` 或 `.internal` 结尾的主机名，也不会调用解析为私有、回环、链路本地或云元数据 IP 的任何地址。未通过此检查的地址会被跳过：既不发送任何内容，也不会添加到卡片的历史记录中。
+- B1 只发送一次请求，并最多等待 10 秒以使其完成。它不会跟随重定向，也不会重试。
+- 请求完成后，卡片的历史记录会显示 **Webhook sent**（已发送 Webhook），无论对方系统返回什么状态码。如果请求无法完成（例如连接失败或超时），失败原因会记录在卡片的历史记录中，且该步骤的其余操作仍会继续运行。
 
 ### 等待数天（渐进式跟进序列） {#waiting-a-few-days-drip-sequences}
 
@@ -142,37 +180,44 @@ description: "在 B1 Admin 中建立看板式流程，通过自动电子邮件�
 
 有多种方式可以将人员放到看板上：
 
-- **从看板添加** -- 点击某个步骤列底部的 **Add Card**（添加卡片），然后选择一个人员。你也可以选择一个小组，该小组的每位成员都会被添加为卡片。
+- **从看板添加** -- 点击某个步骤列底部的 **Add Card**（添加卡片），然后搜索并选择一个人员。人员搜索会随您输入而开始。如果没有符合的人员，且您有编辑人员的权限，搜索结果会显示 **No records found**（未找到记录）并附带 **Add New Person**（添加新人员）链接，以便您一步创建该人员并添加其卡片。你也可以选择一个小组，该小组的每位成员都会被添加为卡片。
 - **从人员记录添加** -- 在某人的页面上使用 **Add to Workflow**（加入工作流），即可将其放入某个工作流。
 - **从人员搜索添加** -- 选择多个人员，然后使用批量 **Add to Workflow** 操作，一次性全部添加。
 - **通过触发器自动添加** -- 当某事发生时自动添加人员，例如表单提交或首次奉献（见下文的[触发器](#triggers)）。
 
-无论是手动添加，还是通过 **Add to workflow** 步骤操作添加，都不会让某人在同一工作流上同时拥有第二张未完成的卡片。如果他们已有未完成的卡片，则会被跳过（在批量添加时，只有没有卡片的人员会获得新卡片）。卡片关闭后，你可以再次添加他们。触发器则遵循其自身的 **Only once per person**（每人仅一次）设置。
+无论是手动添加，还是通过 **Add to Workflow** 步骤操作添加，都不会让某人在同一工作流上同时拥有第二张未完成的卡片。如果他们已有未完成的卡片，则会被跳过（在批量添加时，只有没有卡片的人员会获得新卡片）。卡片关闭后，你可以再次添加他们。触发器则遵循其自身的 **Only once per person**（每人仅一次）设置。
 
 ## 操作看板 {#working-the-board}
 
 打开工作流即可查看其看板。每张卡片会显示人员姓名、指派对象，以及截止日期或状态标签（**Overdue**（逾期）或 **Snoozed**（已暂停））。步骤列还会以小徽标显示其运行的任何自动化操作，并标注其分流规则，让你一目了然地看清卡片的流转方式。在每一列中，最近进入该步骤的卡片会排在最上方。
 
+看板有卡片后，其上方的两个菜单会改变显示内容：
+
+- 排序菜单 -- **Newest first**（最新优先，默认）、**Oldest first**（最早优先）、**First name**（名字）或 **Last name**（姓氏）。排序会应用于每一列。
+- 指派人筛选 -- **All cards**（全部卡片，默认）、**My cards**（我的卡片，即指派给您的卡片）、**Unassigned**（未指派），或本看板上拥有卡片的某个人员或小组。更改此筛选会清除您已选中的所有卡片。
+
 - **移动卡片** -- 随着人员的进展，将卡片从一列拖到下一列。
 - **打开卡片** -- 双击卡片（或点击它）即可打开其详情抽屉，在其中你可以更改步骤、重新指派、添加备注，以及查看已发生的事件。
 
+如果卡片所在步骤设有[说明](#building-the-board-with-steps)，说明会以阴影框的形式显示在抽屉顶部，让持有该卡片的人看到此步骤应做什么。由[触发器](#triggers)添加的卡片还会显示 **Added by trigger:**（由触发器添加：），后跟触发器名称。
+
 在卡片抽屉中，你可以：
 
-- **Assign**（指派）-- 将卡片指派给其他人员或小组。
-- **Snooze**（暂停）-- 将卡片暂停 1 天、3 天或 1 周，以暂时隐藏其截止日期。
+- **Assign**（指派）-- 将卡片指派给其他人员或小组。新的负责人会收到一条通知，告知有卡片已指派给他，除非你是将卡片指派给自己。
+- **Snooze**（暂停）-- 将卡片暂停 1 天、3 天或 1 周，以暂时隐藏其截止日期；或选择 **Pick a date…**（选择日期……），在 **Snooze until**（暂停至）窗口中选择一天（明天或之后），然后点击 **Snooze**。卡片会在该日的开始时间重新出现。
 - **Send Back**（退回）至上一步骤，或 **Skip**（跳过）至下一步骤。
 - **Pin assignment**（固定指派）-- 即使卡片在各步骤之间移动，也保持同一负责人。默认情况下，将卡片移到新步骤会将其重新指派给该步骤的默认负责人；固定指派则会让当前负责人在整个过程中保持负责。
 - **Complete**（完成）卡片以结束它；如果该步骤已配置结果，则可以选择 **Outcome**（结果）按钮（参见[分流](#routing-cards-with-outcomes-and-conditions)）。
 - **Remove card**（移除卡片）-- 在未完成的情况下将卡片从看板上移除，例如某人被误加入时。确认后，卡片会被关闭，并从所有人的列表中移除。不会运行任何结果、分流规则或步骤操作，其历史记录会保留，并显示 **Removed**（已移除）记录。对于[服事分派确认](#serving-assignment-confirmations)卡片，移除它会以相同方式关闭该请求。
 - **Add notes**（添加备注）并查看卡片的 **Activity**（活动）-- 一份已运行的自动化操作日志（已发送的邮件、等待等），每项都附有发生的日期和时间。
 
-对于关联某个人员的卡片，抽屉中还会以链接形式显示该人员的手机号码和电子邮件，点击即可拨打电话或发送邮件；如果你有查看人员的权限，还会显示 **View profile**（查看个人资料）链接。即使没有人员页面的访问权限，卡片被指派的人员也能看到手机号码和电子邮件。
+对于关联某个人员的卡片，抽屉中还会以链接形式显示该人员的手机号码和电子邮件，点击即可拨打电话或发送邮件；如果你有查看人员的权限，还会显示 **View profile**（查看个人资料）链接。即使没有人员页面的访问权限，卡片被指派的人员也能看到手机号码和电子邮件。如果你有编辑小组成员的权限，点击电子邮件地址会打开 **Email**（电子邮件）窗口，你可以在其中加载已保存的模板并从 B1 发送（参见[给人员发送电子邮件](../people/adding-people.md#emailing-a-person)）；否则它会打开你自己的电子邮件应用。
 
 备注会与卡片一同保存。任何能够打开该卡片的人 -- 包括卡片被指派的人员或小组 -- 都可以阅读备注并添加自己的备注。无法打开卡片的人员则看不到其备注。
 
 ### 批量操作 {#bulk-actions}
 
-勾选多张卡片的复选框，即可对其一并操作。若要一次选中某个步骤中的所有卡片，请勾选该步骤列标题中的 **Select all**（全选）复选框；再次勾选即可取消全部选择。此时会出现一个工具栏，可让你对所有已选卡片一并执行 **Complete**（完成）、**Snooze**（暂停）、**Assign**（重新指派）或 **Move to…**（移至……）其他步骤。
+勾选多张卡片的复选框，即可对其一并操作。若要一次选中某个步骤中的所有卡片，请勾选该步骤列标题中的 **Select all**（全选）复选框；再次勾选即可取消全部选择。此时会出现一个工具栏，可让你对所有已选卡片一并执行 **Complete**（完成）、**Snooze**（暂停，包括 **Pick a date…**（选择日期……））、**Assign**（重新指派）或 **Move to…**（移至……）其他步骤。
 
 ## 通过结果和条件进行分流 {#routing-cards-with-outcomes-and-conditions}
 
@@ -212,31 +257,65 @@ description: "在 B1 Admin 中建立看板式流程，通过自动电子邮件�
 
 ## 触发器 {#triggers}
 
-触发器会在某事发生时自动将人员加入工作流，因此你无需手动添加卡片。在工作流看板上，点击 **Triggers**（触发器）标签页，然后点击 **Add Trigger**（添加触发器）。触发器有两种类型：
+触发器会在某事发生时自动将人员加入工作流，因此你无需手动添加卡片。在工作流看板上，点击 **Triggers**（触发器）标签页，然后点击 **Add Trigger**（添加触发器）。为触发器输入 **Name**（名称）（它会以 **Added by trigger:**（由触发器添加：）的形式显示在其创建的每张卡片上），然后通过顶部的切换按钮选择两种类型之一 -- **When something happens**（事件发生时）或 **On a schedule**（按计划）。保存后，类型无法更改。添加、编辑、暂停和删除触发器需要管理工作流的权限（参见[谁可以做什么](#who-can-do-what)）。
 
 ### 事件触发器 {#event-triggers}
 
-在 B1 中的记录发生变化时立即触发。选择事件，然后可选择添加**条件**，使只有符合条件的人员才会被添加：
+在 B1 中的记录发生变化时立即触发。在 **When this happens**（发生以下情况时）下选择事件，然后可选择在 **Only if**（仅当）下添加条件，使只有符合条件的记录才会启动卡片：
 
-- **Person · Created / Updated**（人员 · 已创建 / 已更新）-- 例如，将状态变为 *Visitor*（访客）或 *Guest*（宾客）的任何人（这是授予自行登记者的状态）加入工作流。
-- **Donation · Created**（奉献 · 已创建）-- 例如，将首次或大额奉献添加到感谢工作流（可按金额、基金或方式匹配）。
-- **Group · Member Joined**（小组 · 成员加入）/ **Group · Created**（小组 · 已创建）。
-- **Form · Submitted**（表单 · 已提交）-- 将提交指定表单的任何人加入工作流（非常适合 "I'm New"（我是新来的）或 "Connect"（联系）卡片）。
+| 事件 | 卡片所涉及的对象 | 可匹配的字段 |
+|---|---|---|
+| **Person · Created**（人员 · 已创建） / **Person · Updated**（人员 · 已更新） | 该人员 | **Membership Status**（会员状态）、**Gender**（性别）、**Marital Status**（婚姻状况） |
+| **Donation · Created**（奉献 · 已创建） | 捐赠人 | **Amount**（金额）、**Method**（方式）、**First-Time Donor**（首次捐赠者，是／否）、**Donor Membership Status**（捐赠人会员状态）、**Fund**（基金） |
+| **Recurring gift · Created**（定期奉献 · 已创建） | 捐赠人 | **Amount**（金额）、**Fund**（基金）、**Frequency**（频率）（**Weekly**（每周）、**Every 2 Weeks**（每两周）、**Monthly**（每月）、**Quarterly**（每季）、**Annually**（每年）） |
+| **Group · Member Joined**（小组 · 成员加入） / **Group · Member Left**（小组 · 成员离开） / **Group · Join Requested**（小组 · 已申请加入） | 该成员 | **Group**（小组）、**Group Name**（小组名称） |
+| **Group · Created**（小组 · 已创建） | 该小组 | **Group Name**（小组名称）、**Category**（类别） |
+| **Form · Submitted**（表单 · 已提交） | 表单所涉及的人员；若无，则为提交表单的已登录人员。与任何人无关的提交会生成以提交人或表单命名的卡片 | **Form**（表单）、**Submitter Membership Status**（提交人会员状态） |
+| **Check-In · Recorded**（签到 · 已记录） | 已签到的人员 | **Group**（小组）、**Membership Status**（会员状态） |
+| **Event · Registration Created**（活动 · 已创建报名） / **Event · Registration Cancelled**（活动 · 报名已取消） | 报名人 | **Event**（活动）、**Registrant Membership Status**（报名人会员状态） |
+| **List · Member Added**（名单 · 成员已添加） / **List · Member Removed**（名单 · 成员已移除） | 该人员 | **List**（名单）、**List Name**（名单名称） |
+
+几个示例：使用 **Person · Updated** 将状态变为 *Visitor*（访客）或 *Guest*（宾客）的任何人（这是授予自行登记者的状态）加入工作流；使用 **Donation · Created** 将首次或大额奉献添加到感谢工作流；使用 **Recurring gift · Created** 感谢承诺定期奉献的捐赠人（它只在定期奉献首次设置时触发一次，之后更改时不会触发）；或使用 **Form · Submitted** 将 "I'm New"（我是新来的）表单转为后续跟进。
+
+在 **Only if**（仅当）下，添加条件，使只有符合条件的记录才会启动卡片。每个条件行都包含一个 **Field**（字段）、一个 **Operator**（运算符）和一个 **Value**（值）：文本字段提供 *is*（是）、*is not*（不是）、*contains*（包含）、*is one of*（属于其中之一）和 *is not one of*（不属于其中任何一个）；数字提供 *is*、*is not*、*greater than*（大于）、*less than*（小于）、*at least*（至少）和 *at most*（至多）；而 Fund、Group 或 Membership Status 等选择类字段则提供 *is*、*is not*、*is one of* 和 *is not one of*，并附带教会相应值的下拉菜单。选择 **Match ALL conditions**（匹配所有条件）或 **Match ANY condition**（匹配任一条件），以决定多行条件如何组合。若没有任何条件行，则触发器显示 *"Runs for every matching event."*（对每个符合的事件运行。）
 
 ### 定时触发器 {#schedule-triggers}
 
-按周期运行 -- 每天、每周、每月或每年 -- 并针对一组条件进行判断。可用于基于时间的外展，例如 *生日为今天的每个人*（Birth Date · Day of Month = **Today**，并将月份匹配为 **Current Month**），或*每月*一次的关怀回访。即使未开启 **Only once per person**（每人仅一次），定时触发器也不会在同一重复周期内（一天、一周、一个月或一年，取决于其运行频率）再次添加同一人员。
+按周期运行 -- 在 **Repeats**（重复）下选择 **Daily**（每天）、**Weekly**（每周）、**Monthly**（每月）或 **Yearly**（每年） -- 并针对一组条件进行判断。可用于基于时间的外展，例如 *生日为今天的每个人*（Birth Date · Day of Month = **Today**，并将月份匹配为 **Current Month**），或*每月*一次的关怀回访。即使未开启 **Only once per person**（每人仅一次），定时触发器也不会在同一重复周期内（一天、一周、一个月或一年，取决于其运行频率）再次添加同一人员。
 
-对于任何触发器，你还可以设置：
+定时触发器的条件使用与[自动分流](#automatic-routing-conditional)相同的条件编辑器，包括日期、奉献和个人属性条件。请先保存触发器；随后 **Conditions**（条件）区域会提供 **Add Condition**（添加条件），每个已保存的条件都会显示为可移除的标签。没有任何条件的定时触发器不会匹配任何人，因此请务必至少添加一个条件。
 
-- **Starting step**（起始步骤）-- 新卡片落入的步骤（默认为第一个步骤）。
-- **Only once per person**（每人仅一次）-- 使触发器不会将同一人员重复加入工作流。开启后，已在该工作流上拥有卡片的人员会被跳过。
+定时触发器会在每天的早些时候、按教会的[时区](../settings/church-settings.md#time-zone)运行，通常在午夜后约两小时内。因此，每日生日规则会在按您当地日历计算的生日当天添加人员，而不是前一天。
+
+### 所有触发器的设置 {#settings-for-every-trigger}
+
+- **Starting step**（起始步骤）-- 新卡片落入的步骤（默认为 **First step**（第一个步骤））。
+- **Only once per person**（每人仅一次）-- 使触发器不会将同一人员重复加入工作流。开启后（默认开启），已在该工作流上拥有卡片的人员会被跳过。
   - **Add again after their card is closed**（卡片关闭后可再次添加）-- 在开启 **Only once per person** 时出现。勾选后，允许触发器在某人在该工作流上较早的卡片关闭后再次将其添加。人员在该工作流上仍然绝不会同时拥有两张未完成的卡片。适用于可能发生多次的情况，例如回访的宾客或每年一次的流程。
 - **Active**（启用）-- 开启或关闭触发器，而无需删除它。
 
 :::tip
 将 **Form · Submitted** 触发器与 **New Visitor Follow-up**（新访客跟进）模板搭配使用，即可将你的 "Connect Card"（联系卡）或 "I'm New"（我是新来的）表单转变为自动跟进流程。
 :::
+
+### 管理触发器 {#managing-triggers}
+
+**Triggers**（触发器）标签页会列出每个触发器及其事件（或 **On a schedule · Weekly**（按计划 · 每周）等），以及其条件摘要，例如 *Match ALL conditions (2)*（匹配所有条件（2））。点击某个触发器即可编辑它。每行上的图标可让你：
+
+- **Run now**（立即运行）-- 将触发器应用于已符合条件的人员，而不是等待下一次事件。对于定时触发器，这会立即运行该规则。对于 **Person · Created** 或 **Person · Updated**，它会根据条件检查你名录中的所有人员。对于 **Group · Member Joined** 或 **List · Member Added**，它会添加 **Group** 或 **List** 条件中所指定的小组或名单的当前成员（触发器必须包含此条件）。其他事件类型无法按需运行。完成后，会显示一条消息报告 *"Applied to 12 people; 3 skipped (already in workflow)."*（已应用于 12 人；3 人已跳过（已在工作流中））。**Only once per person**（每人仅一次）和重复周期规则仍然适用。
+- **Pause automation**（暂停自动化）-- 停止触发器，而无需删除它。暂停时，它仍在等待中的运行也会被搁置，该行会显示 **Paused**（已暂停）标记。**Resume automation**（恢复自动化）会重新开启它，并让被搁置的运行继续。
+- 垃圾桶图标会删除该触发器。它已创建的卡片会保留在看板上，并标注为 *(deleted trigger)*（已删除的触发器）。
+
+### 执行历史 {#execution-history}
+
+在触发器列表下方，**Execution History**（执行历史）会记录触发器每次启动的情况，包括 **When**（时间）、**Trigger**（触发器）、所涉及的 **Person**（人员）、**Status**（状态），以及花费了多少次 **Attempts**（尝试）。点击 **Refresh**（刷新）可更新列表。状态包括：
+
+- **Success**（成功）-- 卡片已创建。
+- **Pending**（待处理）-- 第一次尝试失败，B1 将再次尝试；重试间隔约为 5 分钟、30 分钟、2 小时、12 小时和 24 小时之后。
+- **Failed**（失败）-- 六次尝试均失败。将鼠标悬停在状态上可查看最后一次错误，待原因修复后点击 **Retry**（重试）。
+- **Paused**（已暂停）-- 由于其触发器已暂停（或您暂停了此次运行），该运行被搁置。使用 **Resume**（恢复）让其继续，使用 **Retry** 立即尝试，或在待处理的运行上点击 **Pause**（暂停）将其搁置。
+
+重试的运行绝不会为同一人员创建第二张卡片：如果卡片已存在，则该运行会被标记为成功，且不会添加任何内容。
 
 ## 服事分派确认 {#serving-assignment-confirmations}
 
@@ -251,7 +330,7 @@ description: "在 B1 Admin 中建立看板式流程，通过自动电子邮件�
 3. 编辑等待时间、消息和步骤，使其符合你教会的需要。
 4. 打开[计划设置](./plans.md#plan-settings)，并在 **Confirmation workflow**（确认工作流）下选择此工作流。
 
-这些工作流使用 **Send serving request**（发送服事请求）操作，而不是 **Send email** 和 **Send text**。选择 **Email**（电子邮件）或 **Text message**（短信），并可选择撰写 **Request message**（请求消息）。请求中始终包含岗位、计划、礼拜日期以及回复链接；你可以在消息中使用 `{{planName}}`、`{{positionName}}` 和 `{{serviceDate}}`。若将消息留空，则使用默认请求内容。志愿者的通知偏好、短信接收同意、你的短信服务商以及教会的电子邮件批准都会生效，任何被跳过或被阻止的发送尝试都会记录在卡片上。这些看板上不提供 **Send email**、**Send text** 和 **Add to workflow** 操作。
+这些工作流使用 **Send serving request**（发送服事请求）操作，而不是 **Send Email** 和 **Send Text**。选择 **Email**（电子邮件）或 **Text message**（短信），并可选择撰写 **Request message**（请求消息）。请求中始终包含岗位、计划、礼拜日期以及回复链接；你可以在消息中使用 `{{planName}}`、`{{positionName}}` 和 `{{serviceDate}}`。若将消息留空，则使用默认请求内容。志愿者的通知偏好、短信接收同意、你的短信服务商以及教会的电子邮件批准都会生效，任何被跳过或被阻止的发送尝试都会记录在卡片上。这些看板上不提供 **Send Email**、**Send Text** 和 **Add to Workflow** 操作。
 
 确认工作流的 **Triggers**（触发器）标签页会说明卡片是如何启动的，而不提供触发器，并且这些工作流不会出现在人员的 **Add to Workflow** 列表中。
 
@@ -282,10 +361,23 @@ description: "在 B1 Admin 中建立看板式流程，通过自动电子邮件�
 
 利用这些数据可以发现瓶颈，例如某个步骤上的卡片不断堆积而无法推进。
 
+## 谁可以做什么 {#who-can-do-what}
+
+工作流的访问权限来自角色权限中的 **Tasks**（任务）部分（参见[角色与权限](../settings/roles-permissions.md)），分为三个层级：
+
+| 您想要…… | 所需权限 |
+|---|---|
+| 从 **My Work**（我的工作）处理分配给您（或您的小组）的卡片、添加备注、完成卡片 | 无需额外权限 -- 每位已登录的工作人员都有 **My Work** |
+| 打开 **Workflows**（工作流）列表、打开看板、阅读卡片、查看触发器和报表 | **View** 任务和工作流 |
+| 拖动和编辑任意卡片、添加卡片、使用批量操作、重命名或删除任务 | **Edit** 任务和工作流（卡片和任务） |
+| 添加、编辑、复制或删除工作流和步骤，配置操作和分流，管理触发器，运行或暂停自动化 | **Admin**（管理）任务和工作流 |
+
+若没有查看层级的权限，工作流页面会显示 *"You do not have access to this section."*（您没有访问此部分的权限。），从 **My Work** 打开的卡片也不会显示 **Open workflow board** 链接或步骤列表。从模板创建 **Serving Assignment Confirmation** 工作流还需要发送短信的权限，因为模板包含一个短信步骤。
+
 ## 相关文章 {#related-articles}
 
 - [任务](./tasks.md) -- 工作流卡片所依托的各项行动事项
 - [表单](../forms/index.md) -- 创建可以触发工作流的表单
-- [小组](../groups/index.md) -- "加入小组"操作可将人员放入的小组
+- [小组](../groups/index.md) -- **Add to Group**（加入小组）操作可将人员放入的小组
 - [服事计划](./plans.md) -- 为计划的服事请求选择确认工作流
 - [角色与权限](../settings/roles-permissions.md) -- 控制谁可以查看、编辑和管理工作流

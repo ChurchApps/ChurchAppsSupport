@@ -11,7 +11,7 @@ B1.church 上的嵌入式 **课程** 标签已被弃用。来自 Lessons.church 
 
 要浏览、安排或直接编辑课程，请在浏览器中登录 [Lessons.church](https://lessons.church)。要在教室电视上播放课程，请在您的电视设备上安装 [FreePlay](/docs/freeplay/getting-started/)。
 
-与在 B1Admin 中关联到课程计划类型的小组相关联的家长在 [小组详情](../groups/group-details.md) 页面上看到 **本周的课程** -- 不在这个已弃用的标签上。
+与在 B1Admin 中关联到课程计划类型的小组相关联的家长在 [小组详情](/docs/b1-church/groups/group-details) 页面上看到 **本周的课程** -- 不在这个已弃用的标签上。
 :::
 
 <div class="article-intro">
@@ -30,11 +30,13 @@ B1.church 上的嵌入式 **课程** 标签已被弃用。来自 Lessons.church 
 
 ## 访问课程
 
-1. 登录您的 B1.church 成员门户。
-2. 点击 [成员导航](../getting-started/navigating.md) 中的 **课程** 标签。
-3. Lessons.church 内容直接加载到页面中。
+对于在成员门户导航中保留了 **课程** 标签的教会，该标签仍可使用：
 
-当您打开课程标签时，您的登录会自动进行。您无需单独再次登录 Lessons.church。
+1. 登录您的 B1.church 成员门户。未登录时，页面会显示"Sign in to view lessons"（登录以查看课程），并附有 **Sign In**（登录）按钮。
+2. 点击 [成员导航](../getting-started/navigating.md) 中的 **课程** 标签（您的教会可能已为其更名）。
+3. Lessons.church 内容直接加载到页面中（显示"Loading lessons…"（正在加载课程…））。若等待片刻后仍未加载，页面会显示"Unable to load lessons"（无法加载课程），并附有 **Retry**（重试）按钮。
+
+当您打开课程标签时，您的登录会自动进行。您无需单独再次登录 Lessons.church。课程内容中指向您的小组、计划、通讯录、报到、奉献或每日经文的链接，会在应用中打开相应的页面。
 
 ## 您可以做什么 {#what-you-can-do}
 

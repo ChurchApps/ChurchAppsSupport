@@ -22,7 +22,7 @@ Kapag nakagawa ka na ng grupo, ang susunod na hakbang ay ang pagdaragdag ng mga 
 ## Pagdaragdag ng Miyembro sa Grupo {#adding-members-to-a-group}
 
 1. Sa [Jump menu](../introduction.md#getting-around-with-the-jump-menu), piliin ang **People > Groups** at i-click ang grupong gusto mong pamahalaan.
-2. Sa seksyong **Members** ng page ng grupo, i-click ang **All members**. (Ang mga team at ministry ay direktang bumubukas sa kanilang listahan ng miyembro.)
+2. Sa seksyong **Members** ng page ng grupo, i-click ang **All members**. (Ang mga team at ministry ay direktang bumubukas sa kanilang listahan ng miyembro; mga grupo sila na may tag na *team* o *ministry*, at ang page ng team ay nagpapakita rin ng **Block-out dates**. Tingnan ang [Ministries, Teams, and Plan Types](../serving/ministries-and-teams.md).)
 3. Sa kahong **Add Person** sa ilalim ng listahan ng miyembro, i-type ang pangalan ng taong gusto mong idagdag at pindutin ang **Enter** o i-click ang search icon. Hindi kasama sa resulta ang mga taong nasa grupo na. Para maghanap ng tao gamit ang ibang field sa halip na pangalan, i-click ang **Advanced**.
 4. I-click ang pangalan ng tao, o ang add icon sa tabi nito, sa mga resulta ng paghahanap.
 5. Lalabas na ngayon ang tao sa listahan ng miyembro ng grupo. Kung may naka-file na email address siya, magtatanong ang dialog na **Send Invite Email?** kung gusto mo siyang padalhan ng imbitasyon; i-click ang **Send Invite** o **No Thanks**.
@@ -31,7 +31,9 @@ Kapag nakagawa ka na ng grupo, ang susunod na hakbang ay ang pagdaragdag ng mga 
 Bago ka mag-type ng anuman, nagpapakita ang kahong **Add Person** ng maikling listahan ng **Recent people** na maaari mong idagdag sa isang click lamang: ang mga taong pinili mo kamakailan sa anumang paghahanap ng tao (naaalala sa browser na ito), kasunod ang mga taong kamakailang idinagdag sa B1.
 :::
 
-Kapag tapos ka na, i-click ang link na **Back to** kasama ang pangalan ng grupo para bumalik sa page ng grupo. Ipinapakita ng page ng grupo ang buod ng **Members** ng grupo (kasama ang **All members**), **Sessions** (**All sessions**), **Calendar** (**All events**), at **Health** (**See health**). Bumubukas sa buong view ang bawat link; ipinapakita ng **See health** ang bilang ng member, join, departure, at churn ng grupo kasama ang mga chart ng pagbabago sa pagiging miyembro, attendance, edad, at kasarian. Kung isa ka sa mga lider ng grupo, ipinapakita rin nito ang **Leader notes** (tingnan ang [Leader Notes](#leader-notes) sa ibaba). Kapag may naka-link na form sa grupo, lalabas din ang seksyong **Linked forms** (tingnan ang [Linked Forms](#linked-forms) sa ibaba).
+Kapag tapos ka na, i-click ang link na **Back to** kasama ang pangalan ng grupo para bumalik sa page ng grupo, kung saan ipinapakita ng seksyong **Members** ang unang ilang miyembro, ang bilang ng mga miyembro at lider, at kung ilan ang nakabinbing join request. Tingnan ang [The Group Page](./group-page.md) para sa iba pang bahagi ng page.
+
+May column na **Name** at column na **Role** ang listahan ng miyembro, na nagpapakita ng badge na **Leader** para sa bawat lider. Ang pagdaragdag at pag-alis ng miyembro at ang pagpalit ng lider ay nangangailangan ng **Edit Group Members**; sa **View Group Members** (o **View Attendance** / **Edit Attendance**) makikita mo ang listahan pero hindi mo ito mababago. Ang mga pangalan ay nagiging link sa record ng tao kung makakakita ka ng mga tao.
 
 ### Pagdaragdag ng Taong Wala pa sa B1 {#adding-someone-who-isnt-in-b1-yet}
 
@@ -107,7 +109,7 @@ Kung hindi pa nasusuri ang iyong simbahan, ipinapakita ng dialog na Send Email a
 2. Magbabago ang dialog tungo sa **Review requested**. Maaari mo na itong isara.
 3. Kadalasang naka-on ang group email sa loob ng isang business day. Buksan muli ang dialog na Send Email pagkatapos nito para maipadala ang iyong mensahe.
 
-Hanggang maaprubahan ang iyong simbahan, hindi rin magpapadala ang B1 ng [form follow-up email](../forms/creating-forms.md#sending-a-follow-up-email) o ng hakbang na **Send email** sa [workflows](../serving/workflows.md).
+Hanggang maaprubahan ang iyong simbahan, hindi rin magpapadala ang B1 ng [form follow-up email](../forms/creating-forms.md#sending-a-follow-up-email) o ng hakbang na **Send Email** sa [workflows](../serving/workflows.md).
 
 :::info Mga limitasyon sa pagpapadala
 Pagkatapos ng approval, maaaring magpadala ang isang simbahan ng hanggang 150 email na isinulat ng simbahan kada araw. Tumataas ang limitasyon habang bumubuo ang iyong simbahan ng malinis na kasaysayan ng pagpapadala, hanggang 2,000 kada araw. Kung na-bounce o namarkahang spam ang mga kamakailang mensahe, pansamantalang ihihinto ang group email at hihilingin ng dialog na makipag-ugnayan sa support. Kung lalampas sa araw-araw na limitasyon ang isang pagpapadala, hindi ito ipapadala ng B1 at magpapakita ng error.
@@ -130,7 +132,9 @@ Tingnan ang [Personalizing Texts with Merge Fields](../settings/church-settings.
 Para i-download ang listahan ng miyembro ng grupo bilang file:
 
 1. Sa listahan ng miyembro ng grupo, i-click ang **Export** sa itaas ng listahan.
-2. Made-download sa iyong kompyuter ang CSV file na naglalaman ng impormasyon ng mga miyembro ng grupo.
+2. Made-download sa iyong kompyuter ang CSV file (`groupmembers.csv`) na naglalaman ng impormasyon ng mga miyembro ng grupo.
+
+Isang row bawat miyembro ang file. Kasama ng mga detalye ng pagiging miyembro (ang ID ng grupo at tao, kung ang tao ay **leader**, at kailan siya sumali), dala rin ng bawat row ang mga field ng record ng tao at contact details: **personName**, **personEmail**, **personHomePhone**, **personMobilePhone**, **personWorkPhone**, at **personAddress1**, **personAddress2**, **personCity**, **personState**, at **personZip**, pati mga field gaya ng membership status, gender, at birth date.
 
 Kapaki-pakinabang ang CSV export sa pag-import ng datos sa ibang tool, o sa pagtatago ng offline na talaan. Para sa iba pang opsyon sa pag-export, tingnan ang [Exporting Data](../people/exporting-data.md).
 

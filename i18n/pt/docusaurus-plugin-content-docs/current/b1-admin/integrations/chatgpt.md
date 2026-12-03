@@ -42,7 +42,7 @@ A chave é o que permite que o ChatGPT acesse o B1 *da sua* igreja -- pense nela
 
 1. Entre no [B1 Admin](https://admin.b1.church) e acesse [Configurações → Desenvolvedor](https://admin.b1.church/settings/developer).
 2. Na aba **Chaves de API**, clique em **Nova chave de API** e dê a ela o nome `ChatGPT`.
-3. **Escopos:** marque o que o ChatGPT poderá fazer. Cada área tem uma caixa **leitura** (apenas consultar) e uma caixa **escrita** (fazer alterações). Não tem certeza? Para começar, marque apenas as caixas de **leitura**.
+3. **Escopos:** marque o que o ChatGPT poderá fazer. A maioria das áreas tem uma caixa **leitura** (apenas consultar) e uma caixa **escrita** (fazer alterações); formulários tem somente **forms:write**. Não tem certeza? Para começar, marque apenas as caixas de **leitura**.
 4. Clique em **Salvar** e depois em **Copiar** a chave (ela começa com `cak_`). Ela é exibida apenas uma vez.
 
 ---

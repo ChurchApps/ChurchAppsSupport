@@ -1,6 +1,6 @@
 ---
 title: "Configurazione della stampante"
-description: "Configura una stampante di etichette di rete per i chioschi B1 Checkin: trovala sulla tua Wi-Fi, selezionala, esegui una stampa di prova e salva la scelta."
+description: "Configura una stampante di etichette Brother QL o Zebra di rete per i chioschi B1 Checkin: trovala sulla tua Wi-Fi o inserisci il suo indirizzo IP, esegui una stampa di prova, leggi il registro diagnostico e salva la selezione."
 ---
 
 # Configurazione della stampante
@@ -19,73 +19,119 @@ B1 Church Checkin può stampare etichette con i nomi e tagliandi di ritiro per i
 
 </div>
 
-## Etichette consigliate
+## Stampanti ed etichette supportate {#supported-printers-and-labels}
 
-Il modello di etichetta predefinito di B1 Checkin è dimensionato per etichette da **1,1" × 3,5"**.
+Il chiosco stampa attraverso la rete locale (Wi-Fi) su due famiglie di stampanti:
 
-Se stai usando una **stampante Brother QL**, devi usare etichette **Brother DK-1201** (1,1" × 3,5"). Le stampanti Brother rilevano le dimensioni dell'etichetta dal rotolo fisico caricato nella stampante: se il rotolo non corrisponde alle dimensioni del modello, la stampante non stamperà. Non sostituirle con un formato diverso.
+- Stampanti per etichette **Brother QL** con supporto di rete, come QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W e QL-580N.
+- Stampanti per etichette **Zebra** con supporto di rete.
+
+Le stampanti solo USB e solo Bluetooth non sono supportate; la stampante deve avere un indirizzo IP sulla stessa rete del tablet.
+
+Il modello di etichetta predefinito di B1 Checkin è dimensionato per etichette da **1,1" x 3,5"**. Se stai usando una **stampante Brother QL**, devi usare etichette **Brother DK-1201** (1,1" x 3,5"). Le stampanti Brother rilevano le dimensioni dell'etichetta dal rotolo fisico caricato nella stampante: se il rotolo non corrisponde alle dimensioni del modello, la stampante non stamperà. Non sostituirle con un formato diverso.
 
 [Etichette compatibili Brother DK-1201 — 12 rotoli (Amazon)](https://www.amazon.com/dp/B0716XB6JG?tag=signpresenter-20)
 
----
+Le raccomandazioni sull'hardware si trovano in [Check-In: hardware consigliato](../../b1-admin/attendance/check-in.md#recommended-hardware).
 
-## Accesso alle impostazioni della stampante
+## Accesso alle impostazioni della stampante {#accessing-printer-settings}
 
-Puoi aprire la schermata delle impostazioni della stampante in qualsiasi momento tramite il menu **Impostazioni amministratore**:
+Puoi aprire la schermata **Seleziona una stampante** in qualsiasi momento tramite il menu **Impostazioni amministratore**:
 
 1. Tocca il **logo della chiesa** nell'intestazione **sette volte** in rapida successione (entro due secondi).
 2. Se è stato impostato un PIN del chiosco, inseriscilo quando richiesto.
 3. Nella schermata Impostazioni amministratore, tocca **Cambia stampante**.
 
-Si apre la schermata delle impostazioni della stampante, dove puoi cercare le stampanti, selezionarne una ed eseguire una stampa di prova.
+Una volta selezionata una stampante, puoi anche toccare il piccolo **indicatore di stato della stampante** sul bordo destro dell'intestazione (se è impostato un PIN, va inserito) per andare direttamente a questa schermata.
 
-## Ricerca delle stampanti
-
-Quando si apre la schermata delle impostazioni della stampante, l'app analizza automaticamente la rete locale alla ricerca di stampanti compatibili. Mentre la ricerca è in corso, vedrai un indicatore di caricamento con il messaggio "Ricerca stampanti in corso".
-
-Al termine della ricerca, vedrai un elenco delle stampanti trovate. Ogni scheda stampante mostra:
-
-- Il nome del **modello di stampante**
-- L'**indirizzo IP** della stampante nella tua rete
-
-In fondo all'elenco è sempre presente l'opzione **Nessuna stampante**.
-
-:::warning
-Il tablet e la stampante devono essere connessi alla stessa rete locale perché la ricerca possa trovare la stampante. Se la stampante non compare, verifica che entrambi i dispositivi siano sulla stessa rete Wi-Fi e che la stampante sia accesa.
+:::info
+Su un iPad, la prima ricerca chiede il permesso di trovare dispositivi sulla **rete locale**. Tocca **Consenti**; senza questo permesso la ricerca non può vedere alcuna stampante.
 :::
 
-## Selezione di una stampante
+## Ricerca delle stampanti {#scanning-for-printers}
 
-1. Tocca la stampante che vuoi usare. La scheda della stampante selezionata viene evidenziata con un segno di spunta.
+Quando si apre la schermata delle impostazioni della stampante, l'app analizza automaticamente la rete locale alla ricerca di stampanti compatibili. Mentre la ricerca è in corso, vedrai un indicatore di caricamento con il messaggio **Ricerca stampanti in corso...**.
+
+Al termine della ricerca, vedrai un elenco delle stampanti trovate. Ogni riga mostra:
+
+- Il nome del **modello di stampante**, ad esempio *Brother QL-820NWB*
+- L'**indirizzo IP** della stampante nella tua rete
+
+In fondo all'elenco è sempre presente l'opzione **Nessuna stampante**. Tocca **Cerca di nuovo** in alto a destra per cercare di nuovo, ad esempio dopo aver acceso una stampante.
+
+Se non viene trovato nulla, sopra l'elenco compare un avviso **Nessuna stampante trovata su questa rete** e la riga **Inserisci indirizzo IP** spiega che puoi digitare invece l'indirizzo della stampante.
+
+:::warning
+Il tablet e la stampante devono essere connessi alla stessa rete locale perché la ricerca possa trovare la stampante. Se la stampante non compare, verifica che entrambi i dispositivi siano sulla stessa rete Wi-Fi e che la stampante sia accesa, oppure [inseriscila tramite indirizzo IP](#entering-a-printer-by-ip-address).
+:::
+
+## Inserire una stampante tramite indirizzo IP {#entering-a-printer-by-ip-address}
+
+Se la ricerca non trova la stampante (alcune reti bloccano il rilevamento delle stampanti), puoi aggiungerla tramite il suo indirizzo IP. Puoi trovare l'indirizzo nella stampa delle impostazioni di rete della stampante o sul suo display.
+
+1. Sotto l'elenco delle stampanti, tocca **Inserisci indirizzo IP**.
+2. Digita l'**indirizzo IP** della stampante, ad esempio `192.168.1.50`.
+3. Sotto **Modello di stampante**, tocca il tuo modello: Brother QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W, QL-580N oppure Zebra Printer.
+4. Tocca **Usa questa stampante**. Il pulsante resta disattivato finché l'indirizzo non è un indirizzo IP valido.
+
+La stampante viene aggiunta all'elenco e selezionata. Esegui una [stampa di prova](#test-printing), poi tocca **Salva e riavvia**. Una stampante inserita in questo modo resta nell'elenco la prossima volta che apri le impostazioni della stampante, anche se la ricerca non la trova.
+
+:::tip
+Assegna alla stampante un indirizzo IP riservato (statico) nel tuo router, così l'indirizzo non cambia e il chiosco continua a stampare.
+:::
+
+## Selezione di una stampante {#selecting-a-printer}
+
+1. Tocca la stampante che vuoi usare. La riga selezionata viene evidenziata con un segno di spunta.
 2. Per stampare senza una stampante fisica (per test o in modalità solo presenze), seleziona **Nessuna stampante**.
 
-## Stampa di prova
+## Stampa di prova {#test-printing}
 
-Prima di salvare la selezione, puoi verificare che la connessione funzioni:
+Prima di salvare la selezione, verifica che la connessione funzioni:
 
 1. Seleziona una stampante dall'elenco.
-2. Tocca il pulsante **Stampa di prova** in fondo alla schermata.
-3. L'app invia un'etichetta di prova alla stampante. Se la stampante è collegata correttamente, verrà stampata una pagina di prova.
+2. Tocca **Stampa di prova** in fondo alla schermata.
+3. L'app salva la selezione e invia una piccola etichetta di prova. Se la stampante è collegata correttamente, stampa entro pochi secondi.
 
-Se tocchi **Stampa di prova** con **Nessuna stampante** selezionata, l'app mostrerà un avviso che ricorda che non è stata selezionata alcuna stampante.
+Se tocchi **Stampa di prova** con **Nessuna stampante** selezionata, l'app mostra un avviso **Nessuna stampante selezionata**.
 
 :::tip
 Esegui sempre una stampa di prova dopo aver selezionato una stampante, per confermare la connessione prima del tuo prossimo culto.
 :::
 
-## Salvataggio della selezione
+## Leggere il registro diagnostico {#reading-the-diagnostics-log}
+
+Sotto l'elenco delle stampanti, tocca **Diagnostica** per espandere il registro della stampante. Mostra, dalla più recente, ogni processo di stampa tentato da questo tablet -- stampe di prova, check-in delle famiglie, stampe da scansione del codice QR e ristampe al check-out -- con il numero di etichette prodotte e qualsiasi stato o errore segnalato dal driver della stampante. Tocca **Condividi** per inviare il registro via email o messaggio quando lavori con l'assistenza, oppure **Cancella** per svuotarlo.
+
+## Salvataggio della selezione {#saving-your-selection}
 
 Quando sei soddisfatto della stampante scelta:
 
-1. Tocca il pulsante **Salva e riavvia** in fondo alla schermata.
-2. L'app salva la selezione della stampante e si riavvia per applicare le impostazioni.
+1. Tocca **Salva e riavvia** in fondo alla schermata.
+2. L'app salva la selezione della stampante e si riavvia per applicare le impostazioni. Accede di nuovo automaticamente e torna alla schermata dei culti.
 
-La selezione della stampante viene ricordata anche dopo i riavvii dell'app. Non devi configurarla di nuovo, a meno che tu non voglia cambiare stampante.
+La selezione della stampante viene ricordata anche dopo i riavvii dell'app e resta anche dopo il logout. Non devi configurarla di nuovo, a meno che tu non voglia cambiare stampante.
+
+## L'indicatore di stato della stampante {#the-printer-status-dot}
+
+Ogni volta che una stampante è selezionata, su ogni schermata del chiosco compare un piccolo indicatore sul bordo destro dell'intestazione:
+
+- **Verde** -- la stampante ha segnalato di essere pronta.
+- **Rosso** -- la stampante ha segnalato un errore o una connessione non riuscita.
+- **Ambra** -- nessuno stato ancora (ad esempio, la stampante non ha risposto dall'avvio dell'app).
+
+Tocca l'indicatore per aprire le impostazioni della stampante. Se le etichette smettono di essere stampate, inizia da lì; vedi [Le etichette non vengono stampate](./troubleshooting.md#labels-are-not-printing).
 
 :::info
 Se sposti il chiosco in un'altra posizione o modifichi la configurazione della rete, torna alle impostazioni della stampante per cercare di nuovo le stampanti e aggiornare la selezione.
 :::
 
-## Passaggi successivi
+## Passaggi successivi {#next-steps}
 
-Con la stampante configurata, sei pronto a iniziare con i check-in. Consulta il [flusso di lavoro del check-in](../check-in/index.md) per capire come funziona l'intero processo, a partire da [selezione di un culto](../check-in/selecting-service.md).
+Con la stampante configurata, sei pronto a iniziare con i check-in. Consulta il [flusso di lavoro del check-in](../check-in/index.md) per capire come funziona l'intero processo, a partire da [selezione di un culto](../check-in/selecting-service.md). Per progettare i tuoi cartellini con il nome e i tagliandi di ritiro, vedi l'[Editor delle etichette](../../b1-admin/attendance/labels.md).
+
+## Articoli correlati {#related-articles}
+
+- [Completare il check-in](../check-in/completing-checkin.md#label-printing) -- quali etichette vengono stampate e cosa contengono
+- [Risoluzione dei problemi e funzionamento offline](./troubleshooting.md)
+- [Impostazioni amministratore e PIN del chiosco](./admin-settings.md)

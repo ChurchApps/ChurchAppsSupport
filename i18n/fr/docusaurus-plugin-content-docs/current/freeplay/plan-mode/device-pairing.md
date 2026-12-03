@@ -48,8 +48,10 @@ Après le couplage, FreePlay charge le plan en cours pour ce type de plan. Il af
 Lorsque tous les fichiers multimédias sont téléchargés, le bouton **Démarrer le plan** apparaît. Appuyez sur **OK** de votre télécommande pour lancer la diffusion.
 
 :::tip
-Le plan est actualisé automatiquement toutes les heures. Si quelqu'un met à jour le plan dans la journée, FreePlay récupère les modifications seul.
+Le plan est actualisé automatiquement toutes les heures tant que cet écran est ouvert, et à nouveau à chaque démarrage de FreePlay. Si quelqu'un met à jour le plan dans la journée, FreePlay récupère les modifications seul. Consultez [Lecture du plan du jour](./playing-todays-plan.md) pour le reste de cet écran.
 :::
+
+Si le téléviseur ne peut pas accéder à Internet, FreePlay affiche à la place **Hors ligne : l'accès à Internet est actuellement indisponible**. Lorsque le plan a déjà été téléchargé, un bouton **Démarrer** vous permet de le lire malgré tout.
 
 ## Si le couplage échoue
 
@@ -62,5 +64,6 @@ Les codes de couplage expirent au bout de 15 minutes. FreePlay affiche automatiq
 ## Articles connexes
 
 - **[Vue d'ensemble du mode Plan](./index.md)** -- En quoi le mode Plan diffère du mode programmé
+- **[Lecture du plan du jour](./playing-todays-plan.md)** -- Démarrer le plan, le maintenir à jour et désactiver le mode Plan
 - **[Coupler un écran](../scheduled-mode/pairing-a-screen.md)** -- Coupler le même téléviseur à un calendrier dans FreePlay Admin à la place
 - **[Lecture du contenu](../content-providers/playing-content.md)** -- Commandes du lecteur pour la lecture d'un plan

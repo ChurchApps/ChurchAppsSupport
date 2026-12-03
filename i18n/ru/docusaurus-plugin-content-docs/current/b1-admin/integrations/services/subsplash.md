@@ -26,10 +26,10 @@ description: "Подключите пожертвования, новых люд
 
 | Триггер Subsplash | Действие B1 |
 |---|---|
-| New Donation | Find Person → Add Donation (Create Person, если человека нет) |
+| New Donation | Find or Create Person → Add Donation |
 | New Pledge | Add Donation (с `notes` = «Pledge: …») |
 | New Person Created | Create Person |
-| Person Updated Profile | (нет прямого действия в B1 — записывать в таблицу Google для ручной проверки) |
+| Person Updated Profile | Find Person → Update Person (имя, email, мобильный телефон) |
 | New Form Response | Create Person + (при необходимости) Add Group Member в зависимости от формы |
 
 Направление Subsplash → B1 — единственное, которое сейчас поддерживает приложение Subsplash.
@@ -52,10 +52,10 @@ description: "Подключите пожертвования, новых люд
 ### 3. Создайте Zap «записать пожертвование» {#3-build-the-record-a-donation-zap}
 
 1. **Триггер** — Subsplash: New Donation
-2. **Действие** — B1.church: Find Person (по адресу электронной почты)
+2. **Действие** — B1.church: Find or Create Person (по адресу электронной почты; сопоставьте имя, фамилию и email для новых жертвователей)
 3. **Действие** — B1.church: Add Donation, с id человека из шага 2. Сопоставьте сумму, дату, фонд, method = «Online», notes = id транзакции Subsplash.
 
-Find Person в B1 останавливает Zap с ошибкой «No person found», если совпадений нет, поэтому шаг Filter или Path не может ветвиться по этому условию. Чтобы обработать пожертвования от новых жертвователей, включите в Zapier обработку ошибок для шага Find Person и в её пути ошибки выполните B1.church: Create Person → B1.church: Add Donation (с id только что созданного человека).
+*Find or Create Person* сопоставляет весь адрес электронной почты жертвователя и добавляет его в B1, если такого адреса ни у кого нет, поэтому новым жертвователям не нужен отдельный шаг. Действие *Find Person* строже: при отсутствии совпадений оно останавливает Zap с ошибкой «No person found».
 
 Включите Zap. Последующие пожертвования Subsplash за несколько секунд появятся в **B1Admin → Donations**.
 

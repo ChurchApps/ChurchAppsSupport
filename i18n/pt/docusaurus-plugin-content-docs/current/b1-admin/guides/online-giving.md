@@ -28,6 +28,7 @@ Siga o guia [Fundos](../donations/funds.md) para configurar as suas categorias d
 1. No [menu Jump](../introduction.md#getting-around-with-the-jump-menu), escolha **Doações > Fundos** e clique em **Adicionar Fundo**
 2. Crie os fundos mais comuns (por exemplo, "Fundo Geral", "Fundo de Construção", "Missões")
 3. Marque **Dedutível de impostos** nos fundos cujas contribuições devem constar nos recibos de doação de fim de ano, e mantenha **Visível para doadores** marcada nos fundos que os doadores devem poder escolher online
+4. Opcionalmente, adicione uma **Descrição** a cada fundo. Os doadores a veem abaixo do fundo no formulário de doação
 
 :::tip
 Você pode adicionar mais fundos a qualquer momento. Comece pelas categorias de doação mais comuns.
@@ -58,7 +59,8 @@ Siga os guias [Configuração de Doações Online](../donations/online-giving-se
 1. Adicionar uma aba **Doação** ao seu site B1.church (ou um elemento **Doação** a uma página no criador de sites)
 2. O endereço da sua página de doações será: `https://yoursubdomain.b1.church/donate`
 3. Os membros podem contribuir sem fazer login (página pública) ou fazer login para usar formas de pagamento salvas e ver o histórico de doações
-4. Para direcionar os doadores diretamente a um único fundo, clique em **Link de doação** nesse fundo, em **Doações > Fundos**, para copiar um link (ou baixar um QR code) com o fundo e o valor já preenchidos
+4. Para direcionar os doadores diretamente a um único fundo, clique em **Link de doação** nesse fundo, em **Doações > Fundos**, para copiar um link (ou baixar um QR code) com o fundo e o valor já preenchidos. Para um link para a própria página de doações, clique em **Link da página de doações** no topo da página Fundos
+5. Marque **Começar como doação recorrente** em qualquer um dos diálogos para que o formulário abra em **Recorrente**, por exemplo para uma campanha de "contribua mensalmente" (veja [Links que começam em uma doação recorrente](../donations/online-giving-setup.md#links-that-start-on-a-recurring-gift))
 
 ## Passo 4: Faça uma Doação de Teste {#step-4-make-a-test-donation}
 
@@ -102,6 +104,8 @@ A sua igreja já está recebendo doações online. Os membros podem contribuir p
 ## Artigos Relacionados {#related-articles}
 
 - [Fundos](../donations/funds.md) — crie e gerencie as categorias de doação
+- [Referência de Configurações de Doações](../donations/giving-settings.md) — todos os provedores, taxas e campos de recibo, incluindo a chave **Taxa de transação** que exige que os doadores cubram as taxas
+- [Doações recorrentes não concluídas](../donations/failed-gifts.md) — o que acontece quando o cartão de uma doação recorrente é recusado
 - [Lotes](../donations/batches.md) — organize as doações em grupos
 - [Registrando Doações](../donations/recording-donations.md) — lance manualmente as doações em dinheiro e em cheque
 - [Importação do Stripe](../donations/stripe-import.md) — traga as transações online para o B1 Admin

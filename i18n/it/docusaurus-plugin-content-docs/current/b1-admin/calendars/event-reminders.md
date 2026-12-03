@@ -28,7 +28,7 @@ Configuri i promemoria nella sezione **Promemoria** dell'evento. Espandila per v
 - Per un **evento già esistente**, usa la sezione **Promemoria** in uno di questi punti, e fai clic sul pulsante **Salva** all'interno della sezione: la finestra che si apre quando fai clic sull'evento in un calendario, l'editor **Modifica evento** oppure la pagina di iscrizione dell'evento (**Calendari > Iscrizioni**, poi l'evento).
 
 1. Attiva **Abilita promemoria**.
-2. Scegli **Quando (fino a 3)** per l'invio: **7 giorni prima**, **3 giorni prima**, **1 giorno prima** e **Il giorno stesso**. Una volta scelti tre, gli altri sono disabilitati finché non ne deselezioni uno.
+2. Scegli **Quando (fino a 3)** per l'invio: **7 giorni prima**, **3 giorni prima**, **1 giorno prima** e **Il giorno stesso**. **1 giorno prima** è selezionato per impostazione predefinita. Una volta scelti tre, gli altri sono disabilitati e la sezione mostra "Massimo 3 orari selezionati" finché non ne deselezioni uno. **Salva** è disabilitato finché non è scelto nessun orario.
 3. Imposta l'**Ora del giorno** in cui deve partire il promemoria (il valore predefinito è **9:00**, nel [fuso orario](../settings/church-settings.md#time-zone) della tua chiesa).
 4. Scegli **Chi** deve ricevere il promemoria (vedi [Chi riceve il promemoria](#who-gets-reminded) più sotto).
 5. Facoltativamente aggiungi un **Messaggio (facoltativo)**. Lascialo vuoto per usare il testo predefinito, oppure scrivi il tuo -- puoi includere `{{eventTitle}}` e verrà sostituito con il nome dell'evento.
@@ -37,7 +37,11 @@ Configuri i promemoria nella sezione **Promemoria** dell'evento. Espandila per v
 
 Per interrompere i promemoria di un evento, disattiva **Abilita promemoria** e salva.
 
-Su un evento già salvato, un'**anteprima in tempo reale** mostra approssimativamente quante persone riceveranno il promemoria, quanti partecipanti non possono essere raggiunti e i prossimi orari di invio previsti mentre apporti modifiche -- così puoi verificare che il promemoria sia corretto prima di salvarlo. Un evento appena creato non ha anteprima finché non viene salvato.
+Su un evento già salvato, un'**anteprima in tempo reale** mostra approssimativamente quante persone riceveranno il promemoria (*~24 persone riceveranno il promemoria*), quanti partecipanti non possono essere raggiunti (*2 partecipanti non collegati*) e i prossimi orari di invio previsti (*Prossimi: 3 mar, 9:00, 9 mar, 9:00*) mentre apporti modifiche -- così puoi verificare che il promemoria sia corretto prima di salvarlo. Un evento appena creato non ha anteprima finché non viene salvato.
+
+### Invio immediato di un promemoria {#send-now}
+
+Accanto a **Salva**, su un evento già salvato, c'è il pulsante **Invia ora**. Invia subito il promemoria a tutti quelli coperti dall'impostazione **Chi**, usando i canali selezionati -- utile per una modifica dell'ultimo minuto o per un promemoria che hai dimenticato di programmare. **Invia ora** è disponibile solo quando il promemoria è stato salvato con **Abilita promemoria** attivo; salva prima le modifiche così messaggio e destinatari sono aggiornati. Subito dopo compare una riga con l'esito, ad esempio *Inviato a 24 persone*, oppure, con il canale **SMS** attivo, *Inviato a 24 persone · 20 con SMS, 4 saltate*, seguito dal motivo per cui gli SMS sono stati saltati. Inviare ora non modifica i promemoria programmati, che partiranno comunque all'orario impostato.
 
 ## Chi riceve il promemoria {#who-gets-reminded}
 
@@ -60,7 +64,7 @@ Gli ospiti aggiunti solo con il nome (senza una scheda persona collegata) non po
 - Gli eventi ricorrenti sono gestiti automaticamente: ogni occorrenza futura riceve il proprio promemoria.
 
 :::tip
-I promemoria vengono inviati **prima tramite push, con l'email come alternativa**. Se un membro ha attive le notifiche push, riceverà una push; altrimenti riceverà un'email. I membri scelgono per ciascun tipo di notifica quali canali vogliono nelle proprie [Preferenze di notifica](../../b1-church/getting-started/notification-preferences.md).
+Con **Push** ed **Email** entrambi selezionati, ogni promemoria viene consegnato come notifica push ai dispositivi su cui il membro ha effettuato l'accesso e come email nello stesso momento -- l'email non viene trattenuta per chi non riceve la push. I membri scelgono quali canali li raggiungono effettivamente, per tipo di notifica, nelle proprie [Preferenze di notifica](../../b1-church/getting-started/notification-preferences.md), quindi chi ha disattivato le email per i promemoria degli eventi riceverà solo la push.
 :::
 
 ## Promemoria via SMS {#text-reminders}
@@ -91,5 +95,6 @@ I volontari programmati in un piano ricevono un **promemoria di servizio** separ
 ## Prossimi passi {#next-steps}
 
 - [Preferenze di notifica](../../b1-church/getting-started/notification-preferences.md) -- Cosa possono controllare i membri
+- [Gestire le iscrizioni](./managing-registrations.md) -- La pagina delle iscrizioni dove si possono impostare anche i promemoria
 - [Guida alle iscrizioni agli eventi](../guides/event-registration.md) -- Configura le iscrizioni così i promemoria possono raggiungere i partecipanti
 - [Creare calendari](./creating-calendars.md) -- Torna alla configurazione dei calendari

@@ -30,6 +30,8 @@ Mit Rollen legen Sie fest, worauf verschiedene Benutzer in Ihrem ChurchApps-Kont
 2. Klicken Sie auf **Rollen**.
 3. Die Seite Rollen zeigt alle derzeit für Ihre Gemeinde definierten Rollen. Die Spalte **Mitglieder** zeigt, wie viele Benutzer in jeder Rolle sind, und die Zeile **(Alle)** zeigt **Alle Benutzer**.
 
+Die Seiten Rollen benötigen die Berechtigung **Rollen und Benutzer anzeigen**; Änderungen erfordern **Rollen und Benutzer bearbeiten** (beide im Abschnitt **Personen und Gruppen**). Wer **Rollen und Benutzer anzeigen** besitzt, aber nicht **Kircheneinstellungen bearbeiten**, sieht im Sprungmenü weiterhin **Einstellungen**, der Eintrag öffnet jedoch direkt diese Seite Rollen. Die Schaltfläche **Rolle hinzufügen** und die Zeile **(Alle)** erscheinen nur für Personen, die Rollen bearbeiten können. Der Link **Bearbeiten** in der Zeile einer Rolle erfordert außerdem die Berechtigung, Personen anzuzeigen.
+
 ## Eine Rolle erstellen {#creating-a-role}
 
 Klicken Sie oben auf der Seite Rollen auf **Rolle hinzufügen**. Das Menü bietet:
@@ -77,12 +79,32 @@ Aktivieren oder deaktivieren Sie eine Berechtigung, um sie der Rolle zu erteilen
 Der Abschnitt **Spenden** enthält diese Berechtigungen:
 
 - **Spendenübersichten anzeigen** -- Zugriff auf den Bereich Spenden, einschließlich der Seiten Übersicht, Stapel, Fonds, Kampagnen und Spendenbescheinigungen.
-- **Spenden anzeigen** -- Einzelne Spenden sehen, etwa die Gaben innerhalb eines Stapels.
-- **Spenden bearbeiten** -- Volle Kontrolle: Spenden und Stapel hinzufügen, bearbeiten und löschen sowie [Stapel schließen und wieder öffnen](../donations/batches.md#closing-and-reopening-a-batch).
-- **Spenden erfassen** -- Stapel anlegen sowie Spenden erfassen, bearbeiten oder löschen, aber nur in Stapeln, die noch geöffnet sind. Personen mit nur dieser Berechtigung können Stapel nicht löschen, nicht schließen oder wieder öffnen und keine Spenden ändern, die über Online-Spenden eingegangen sind.
+- **Spenden anzeigen** -- Einzelne Spenden sehen, etwa die Gaben innerhalb eines Stapels, sowie die Seite [Fehlgeschlagene Gaben](../donations/failed-gifts.md).
+- **Spenden bearbeiten** -- Volle Kontrolle: Spenden und Stapel hinzufügen, bearbeiten und löschen, [Stapel schließen und wieder öffnen](../donations/batches.md#closing-and-reopening-a-batch), fehlgeschlagene Gaben erneut versuchen und den [Stripe-Import](../donations/stripe-import.md) ausführen.
+- **Spenden erfassen** -- Stapel anlegen, öffnen sowie Spenden erfassen, bearbeiten oder löschen, aber nur in Stapeln, die noch geöffnet sind. Personen mit nur dieser Berechtigung sehen keine geschlossenen Stapel, können Stapel nicht löschen, nicht schließen oder wieder öffnen, die Stapelliste nicht drucken oder exportieren und keine Spenden ändern, die über Online-Spenden eingegangen sind.
 - **Einstellungen bearbeiten** -- Spendeneinstellungen verwalten.
 
-Wer **Spenden erfassen**, aber nicht **Spendenübersichten anzeigen** besitzt, sieht unter **Spenden** nur die Seite **Stapel**. Geben Sie einem Zählteam sowohl **Spenden erfassen** als auch **Spenden anzeigen**, damit es einen Stapel öffnen und die selbst erfassten Gaben sehen kann. Einzelheiten finden Sie unter [Wer einen Stapel ändern kann](../donations/batches.md#who-can-change-a-batch).
+Wer **Spenden erfassen**, aber nicht **Spendenübersichten anzeigen** besitzt, sieht unter **Spenden** nur die Seite **Stapel** mit den offenen Stapeln. **Spenden erfassen** allein genügt, damit ein Zählteam einen Stapel öffnen und die selbst erfassten Gaben sehen kann; lassen Sie **Spenden anzeigen** ausgeschaltet, damit es keine geschlossenen Stapel und keine Spendenhistorie einzelner Personen sieht. Einzelheiten finden Sie unter [Wer einen Stapel ändern kann](../donations/batches.md#who-can-change-a-batch), und unter [Wer sieht was](../donations/index.md#who-can-see-what) finden Sie jede Seite der Spenden.
+
+### Inhaltsberechtigungen
+
+Der Abschnitt **Inhalte** umfasst die Website, Predigten, Kalender und Anmeldungen:
+
+- **Inhalte bearbeiten** -- Website-Seiten, Blöcke und Erscheinungsbild, Kalender und Termine, die Navigation im Mitgliederportal und Push-Benachrichtigungen bearbeiten. Die meisten Kalender und Website-Seiten benötigen diese Berechtigung.
+- **Gottesdienste bearbeiten** -- Livestream-Zeiten und Stream-Einstellungen unter Predigten verwalten. Dies ist eine andere Berechtigung als **Gottesdienste bearbeiten** im Abschnitt **Anwesenheit**, die die Einrichtung der Anwesenheit (Standorte, Gottesdienste und Gottesdienstzeiten) steuert. Achten Sie beim Erteilen auf die Überschrift des Abschnitts.
+- **Anmeldungen anzeigen** und **Anmeldungen bearbeiten** -- die Teilnehmerliste einer Veranstaltung lesen oder zusätzlich Zahlungen, Rückerstattungen und Stornierungen erfassen. Siehe [Anmeldungen verwalten](../calendars/managing-registrations.md).
+- **Kalenderkonflikte & Genehmigungen auflösen** -- Anfragen für Räume, Ressourcen und Veranstaltungen auf der Seite [Genehmigungen](../calendars/approvals.md) genehmigen oder ablehnen.
+- **Kircheneinstellungen bearbeiten** -- öffnet die Seite Einstellungen, einschließlich Standorte, [Anpassungspakete](./customizations.md) (eigene Felder) und [Stapel](./batches.md).
+
+### Wo die Berechtigungen der einzelnen Bereiche erläutert werden
+
+Mehrere Abschnitte dieser Website listen genau auf, welche Schaltflächen jede Berechtigung freischaltet:
+
+- [Die Gruppenseite -- Wer was tun kann](../groups/group-page.md#who-can-do-what)
+- [Formularzugriff & Berechtigungen](../forms/form-access.md)
+- [Anwesenheit -- Wer sieht was](../attendance/index.md#who-sees-what)
+- [Spenden -- Wer sieht was](../donations/index.md#who-can-see-what)
+- [Dienstbereiche, Teams und Planarten](../serving/ministries-and-teams.md) für den Dienst sowie die Stufen Anzeigen, Bearbeiten und Verwalten bei [Workflows](../serving/workflows.md)
 
 ### Nur Namen von Personen {#people-names-only}
 
@@ -106,5 +128,5 @@ Check-in wird nicht mehr über die Zeile **(Alle)** erteilt. Eine Mitgliedschaft
 :::
 
 :::tip
-Legen Sie gezielte Rollen an, etwa „Schatzmeister“ mit nur Zugriff auf **Spenden**, „Zählteam“ mit **Spenden erfassen** und **Spenden anzeigen** oder „Check-in-Ehrenamtliche“ mit nur Zugriff auf **Anwesenheit**. So gilt das Prinzip der minimalen Berechtigung, und Ihre Daten bleiben geschützt. Mehr dazu, wie ChurchApps Ihre Informationen schützt, finden Sie unter [Datensicherheit](./data-security.md).
+Legen Sie gezielte Rollen an, etwa „Schatzmeister“ mit nur Zugriff auf **Spenden**, „Zählteam“ mit nur **Spenden erfassen** oder „Check-in-Ehrenamtliche“ mit nur Zugriff auf **Anwesenheit**. So gilt das Prinzip der minimalen Berechtigung, und Ihre Daten bleiben geschützt. Mehr dazu, wie ChurchApps Ihre Informationen schützt, finden Sie unter [Datensicherheit](./data-security.md).
 :::

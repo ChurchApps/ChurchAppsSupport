@@ -12,7 +12,7 @@ Hinahayaan ng Scheduled Mode na tumakbo nang kusa ang isang FreePlay TV. Gumagaw
 </div>
 
 :::tip
-Ginagamit ng FreePlay Admin ang iyong ChurchApps login, ang parehong ginagamit mo sa B1 Admin. Walang hiwalay na account na kailangang gawin.
+Ginagamit ng FreePlay Admin ang iyong ChurchApps login, ang parehong ginagamit mo sa B1 Admin. Walang hiwalay na account na kailangang gawin. Tingnan ang [Pag-alam sa FreePlay Admin](./getting-around-freeplay-admin.md) para sa pag-sign in at paghahanap sa paligid.
 :::
 
 ## Paano Ito Nagkakasama-sama
@@ -33,7 +33,7 @@ Kapag walang nakaiskedyul, pinapatugtog ng mga screen ng isang grupo ang **defau
 
 Maaari pa ring magpatugtog ng service plan ang isang entry sa kalendaryo. Piliin ang plan type sa ilalim ng **Service plans** kapag nagdaragdag ka ng schedule, at ipapatugtog ng screen ang anumang plan na kasalukuyan sa B1 Admin sa linggong iyon. Kasama rito ang mga aralin ng GO! Curriculum, kahit ang mga na-customize mo sa plan. Ginagamit ng screen ang GO! Curriculum login na naka-link sa ministry ng plan type sa B1 Admin, o ang GO! Curriculum connection ng simbahan kung walang ministry na nakatakda.
 
-## Pagsisimula
+## Pagsisimula {#getting-started}
 
 Hangga't hindi mo pa natatapos ang bawat isa sa mga ito, magpapakita ang pahinang **Screens** ng **Get started** na checklist na may link para sa bawat hakbang:
 
@@ -45,11 +45,12 @@ Hangga't hindi mo pa natatapos ang bawat isa sa mga ito, magpapakita ang pahinan
 I-click ang **Hide** para itago ang checklist.
 
 :::tip
-Pindutin ang **Ctrl+K** (**⌘K** sa Mac), o i-click ang search box sa header, para buksan ang command palette. Mula roon, maaari kang tumalon sa anumang pahina o magsimula ng aksyon tulad ng **Pair screen**, **Add playlist**, o **Add schedule**.
+Pindutin ang **Ctrl+K** (**⌘K** sa Mac), pindutin ang **/**, o i-click ang search box sa header, para buksan ang command palette. Mula roon, maaari kang tumalon sa anumang pahina o magsimula ng aksyon tulad ng **Pair screen**, **Add playlist**, o **Add schedule**. Tingnan ang [Pag-alam sa FreePlay Admin](./getting-around-freeplay-admin.md#the-command-palette).
 :::
 
 ## Sa Seksyong Ito
 
+- **[Pag-alam sa FreePlay Admin](./getting-around-freeplay-admin.md)** - Mag-sign in, hanapin ang apat na pahina, at gamitin ang command palette
 - **[Pagpapares ng Screen](./pairing-a-screen.md)** - Ipakita ang code sa TV at ipares ito sa FreePlay Admin
 - **[Pamamahala ng mga Screen at Grupo](./managing-screens.md)** - Tingnan ang status at mga download, at ayusin ang mga screen sa mga grupo
 - **[Pagkonekta ng mga Provider at Paggawa ng Playlist](./building-playlists.md)** - Ikonekta ang mga content source at gumawa ng mga loop ng larawan at video

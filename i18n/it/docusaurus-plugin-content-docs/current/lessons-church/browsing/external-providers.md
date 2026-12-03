@@ -45,7 +45,8 @@ Una volta aggiunto un fornitore, i suoi programmi, studi e lezioni sono disponib
 
 1. Quando [aggiungi una lezione al programma di una classe](../classrooms/scheduling-lessons.md), scegli il fornitore in **Fornitore**.
 2. Seleziona **Programma**, **Studio**, **Lezione** e **Sede** nello stesso modo in cui faresti per una lezione di Lessons.church.
-3. Nel programma della classe, fai clic su **Visualizza lezione** sotto una lezione esterna pianificata per aprirla. Utilizza lo stesso layout delle lezioni integrate: sezioni, ruoli, azioni, video e materiali scaricabili.
+3. Nel programma della classe, fai clic su **Visualizza lezione** sotto una lezione esterna pianificata per aprirla. Utilizza lo stesso layout delle lezioni integrate -- **Avvia lezione**, la barra laterale della sede, sezioni, ruoli, azioni, video e download -- a un indirizzo che inizia con `lessons.church/external/`. Da lì puoi fare clic sulle briciole di pane per sfogliare le pagine degli studi e dei programmi del fornitore.
+4. I volontari collegati alla classe aprono la stessa lezione dall'app B1, e la pagina pubblica della classe la elenca come qualsiasi altra lezione.
 
 :::note
 Le lezioni dei fornitori esterni non possono essere [personalizzate](../customization/customizing-lessons.md). Solo le lezioni di Lessons.church mostrano il link **Personalizza**.

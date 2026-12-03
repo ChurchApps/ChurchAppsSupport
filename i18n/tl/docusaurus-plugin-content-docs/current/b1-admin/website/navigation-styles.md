@@ -35,7 +35,7 @@ Maaari mong i-customize ang mga kulay para sa parehong mode nang hiwalay.
 2. I-click ang **Appearance**
 3. Sa listahang **Style Settings**, i-click ang **Navigation**
 
-May dalawang card ang editor na **Navigation Styling**: ang **Header (solid)** at ang **Header over hero (transparent)**.
+May dalawang card ang editor na **Navigation Styling**: ang **Header (solid)** at ang **Header over hero (transparent)**. Kung may higit sa isang website ang iyong simbahan, ang mga kulay na ito ay para sa site na napili sa site switcher sa itaas ng pahina ng Appearance.
 
 ## Pag-configure ng Solid Navigation {#configuring-solid-navigation}
 

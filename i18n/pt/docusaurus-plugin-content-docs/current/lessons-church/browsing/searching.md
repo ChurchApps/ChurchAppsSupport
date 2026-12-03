@@ -20,9 +20,11 @@ Quando você sabe qual tema quer ensinar, mas não tem certeza qual programa ou 
 
 ## Como Pesquisar
 
-1. Clique no ícone de **pesquisa** no topo do site do Lessons.church para abrir a caixa de pesquisa.
-2. Digite uma palavra-chave ou frase (por exemplo, "perdão", "Davi e Golias" ou "oração"). Os resultados correspondentes aparecem em uma lista abaixo da caixa conforme você digita -- clique em um para ir direto a ele.
-3. Pressione **Enter** para abrir a página completa de resultados da pesquisa.
+1. Clique na caixa **Pesquisar...** no cabeçalho de qualquer página do Lessons.church. No celular, toque no ícone de pesquisa.
+2. Digite pelo menos dois caracteres de uma palavra-chave ou frase (por exemplo, "perdão", "Davi e Golias" ou "oração"). Até oito resultados correspondentes aparecem em uma lista abaixo da caixa conforme você digita -- clique em um para ir direto a ele.
+3. Pressione **Enter**, ou clique em **Ver todos os resultados**, para abrir a página completa de resultados da pesquisa. Ela mostra quantos resultados foram encontrados e os organiza em cartões.
+
+Clique no **X** da caixa para limpar a pesquisa.
 
 ## Como a Pesquisa Funciona
 
@@ -30,7 +32,7 @@ A pesquisa analisa os nomes, descrições, categorias e faixas etárias de cada 
 
 ## Navegando pelos Resultados
 
-Cada resultado é rotulado como **programa**, **estudo** ou **lição**, junto com sua faixa etária quando definida. Estudos mostram a qual programa pertencem, e lições mostram seu estudo e programa. Clique em qualquer resultado para ir diretamente a essa página. Uma página de lição mostra o conteúdo completo, seções, funções e materiais para download.
+Cada resultado é rotulado como **programa**, **estudo** ou **lição**, junto com sua faixa etária quando definida. Estudos mostram a qual programa pertencem, e lições mostram seu programa e estudo. Estudos e programas também mostram quantas lições contêm, e as categorias às quais o estudo pertence aparecem como pequenas etiquetas. Clique em qualquer resultado para ir diretamente a essa página. Uma página de lição mostra o conteúdo completo, seções, funções e materiais para download.
 
 ## Quando Usar a Pesquisa
 

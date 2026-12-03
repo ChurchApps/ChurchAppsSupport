@@ -31,8 +31,8 @@ Un calendario seleccionado reúne los eventos de varios grupos en una sola vista
 
 1. Haga clic en el nombre de su nuevo calendario (o en **Administrar eventos** en su fila) para abrirlo.
 2. Haga clic en **Añadir grupo** encima del calendario. Los grupos que añada aparecerán en la lista **Grupos en el calendario** en el lado izquierdo de la página.
-3. Elija un grupo en **Seleccione un grupo**. Se muestran todos los grupos de su iglesia, incluidos aquellos de los que no es miembro.
-4. Elija **Añadir todos los eventos del grupo**, o **Añadir eventos específicos** y haga clic en los eventos que desee.
+3. Elija un grupo en **Seleccione un grupo**. Se muestran todos los grupos regulares de su iglesia, incluidos aquellos de los que no es miembro (los equipos de servicio no aparecen).
+4. Elija **Añadir todos los eventos del grupo**, o **Añadir eventos específicos** y haga clic en los eventos que desee. Solo los eventos públicos del grupo pueden elegirse uno por uno.
 5. Haga clic en **Guardar**.
 6. Repita este proceso para añadir tantos grupos como desee incluir.
 
@@ -49,9 +49,13 @@ Añada todos sus grupos ministeriales activos para crear un calendario completo 
 Una vez configurado su calendario seleccionado, puede compartirlo de varias maneras:
 
 - **Insertar en su sitio web**: añada un elemento **Calendario** a una página para mostrar el calendario como una cuadrícula mensual o como miniaturas de próximos eventos, opcionalmente limitado a eventos con una etiqueta. Cada evento enlaza a su propia página en su sitio. Consulte [Uso del elemento Calendario](../website/page-editor.md#using-the-calendar-element).
-- **Suscribirse mediante ICS**: haga clic en **Suscribirse** encima del calendario y elija **Copiar enlace ICS**. Su congregación puede pegar este enlace en Google Calendar, Apple Calendar, Outlook o cualquier otra app de calendario para mantenerse sincronizada.
-- **Descargar el archivo ICS**: haga clic en **Suscribirse** y elija **Descargar archivo ICS** para importar el calendario en una aplicación de calendario.
-- **Imprimir**: haga clic en **Imprimir** en la página del calendario para obtener una vista imprimible.
+- **Insertar en un sitio web externo a B1**: haga clic en **Código para insertar** en la página del calendario para obtener un código que puede pegar en un sitio web que aloje en otro lugar (consulte [Insertar B1 en su propio sitio web](../website/embedding.md)).
+- **Suscribirse mediante ICS**: haga clic en **Suscribirse** encima del calendario y elija **Copiar enlace ICS** (un mensaje "Copiado al portapapeles" lo confirma). Su congregación puede pegar este enlace en Google Calendar, Apple Calendar, Outlook o cualquier otra app de calendario para mantenerse sincronizada. El enlace no requiere inicio de sesión, así que puede publicarlo en su sitio web o en un boletín; la app de calendario lo actualiza por su cuenta, normalmente cada pocas horas. La fuente incluye todos los eventos públicos del calendario, tanto los grupos añadidos completos como los eventos que eligió individualmente, y los eventos que se repiten conservan sus reglas y fechas omitidas.
+- **Descargar el archivo ICS**: haga clic en **Suscribirse** y elija **Descargar archivo ICS** para guardar una copia `calendar.ics` de una sola vez que puede importar en una aplicación de calendario. A diferencia del enlace, un archivo descargado no se actualiza.
+- **Imprimir**: haga clic en **Imprimir** en la página del calendario para obtener un mes imprimible con el logotipo y el nombre de su iglesia en la parte superior. Consulte [La página de detalle del calendario](./creating-calendars.md#the-calendar-detail-page).
+- **Compartir un evento**: haga clic en un evento y elija **Compartir** para obtener su propio enlace y código QR. Consulte [Compartir el enlace de un evento](./creating-calendars.md#sharing-an-event-link). Cada página de evento público también ofrece una descarga *Añadir a mi calendario* solo de ese evento.
+
+Un [calendario propio del grupo](../groups/group-calendar.md#subscribing-to-the-calendar) tiene su propio enlace de suscripción, así que un grupo pequeño puede suscribirse solo a sus eventos.
 
 :::info
 Cuando los líderes de grupo añaden nuevos eventos a sus [grupos](../groups/creating-groups.md), esos eventos aparecen automáticamente en su calendario seleccionado. No necesita actualizar manualmente el calendario seleccionado cada vez que se añade un evento nuevo.

@@ -27,7 +27,7 @@ description: "Koble B1 Admin og Text In Church sammen med Zapier: lag en API-nø
 | B1 → Text In Church | B1 `person.created` | Opprett/oppdater person + Legg til i gruppe |
 | B1 → Text In Church | B1 `form.submission.created` | Send tekstmelding via det relevante teamet |
 | B1 → Text In Church | B1 `group.member.added` | Legg til i gruppe (speil gruppemedlemskap) |
-| Text In Church → B1 | Connect-kort innsendt | B1: Opprett person + Legg til gruppemedlem |
+| Text In Church → B1 | Connect-kort innsendt | B1: Finn eller opprett person + Legg til gruppemedlem |
 | Text In Church → B1 | Person opprettet | B1: Opprett person |
 | Text In Church → B1 | Person ble med i gruppe | B1: Legg til gruppemedlem |
 
@@ -53,10 +53,10 @@ Følg [Text In Churchs veiledning for Zapier-integrasjon](https://help.textinchu
 Dette er den vanligste retningen. Connect-kort sendt fra TIC blir automatisk nye B1-personer.
 
 1. **Utløser**: Text In Church: Connect-kort innsendt.
-2. **Handling**: B1.church: Finn person (etter e-post).
+2. **Handling**: B1.church: Finn eller opprett person (etter e-post; map fornavn, etternavn og e-post for kontakter som er nye).
 3. **Handling**: B1.church: Legg til gruppemedlem i gruppen «Ny kontakt», med personens ID fra steg 2.
 
-B1s *Finn person* stopper Zapen med feilen «No person found» når ingen samsvarer, så en Path kan ikke forgrene seg på det. For nye kontakter slår du på Zapiers feilhåndtering for steget Finn person, og kjører B1.church: Opprett person og deretter Legg til gruppemedlem i feilbanen.
+*Finn eller opprett person* samsvarer med hele e-postadressen og legger til kontakten i B1 når ingen har den, så nye kontakter trenger ikke et eget steg.
 
 Slå på Zapen. Neste connect-kort som sendes inn gjennom TIC havner automatisk i **B1 Admin → Personer**.
 
@@ -71,7 +71,7 @@ Slå på Zapen. Neste connect-kort som sendes inn gjennom TIC havner automatisk 
 ### Speil gruppemedlemskap {#mirror-group-membership}
 
 - **Utløser**: B1.church: Nytt gruppemedlem, filtrert på en bestemt `groupId`
-- **Handling**: Text In Church: Legg til i gruppe (samme person, speilgruppe). Kombiner med en Zap for `group.member.removed` hvis du vil ha full synkronisering.
+- **Handling**: Text In Church: Legg til i gruppe (samme person, speilgruppe). Kombiner med en Zap på B1.church: Removed Group Member hvis du vil ha full synkronisering.
 
 ### Varsle en leder når noen blir med {#page-a-leader-when-someone-joins}
 

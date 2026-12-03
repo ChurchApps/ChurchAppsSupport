@@ -561,9 +561,10 @@ Base path: `/content/songs`
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
 | GET | `/search?q=` | JWT | — | Search songs by query |
+| GET | `/categories` | JWT | — | The church's song category names, most-used first |
 | GET | `/:id` | JWT | — | Get a song by ID |
 | GET | `/` | JWT | Content.Edit | List all songs |
-| POST | `/` | JWT | Content.Edit | Create or update songs (batch) |
+| POST | `/` | JWT | Content.Edit | Create or update songs (batch). `categoryName` is trimmed and cut to 50 characters; an empty value clears it |
 | POST | `/import` | JWT | — | Import songs from FreeShow (batch) |
 | DELETE | `/:id` | JWT | Content.Edit | Delete a song |
 
@@ -576,7 +577,7 @@ Song details are global (not church-scoped). These represent canonical song meta
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
 | GET | `/:id` | JWT | — | Get a song detail by ID (global) |
-| GET | `/` | JWT | — | List song details for the church |
+| GET | `/` | JWT | — | List song details for the church. With `?limit=&offset=&search=&category=` (any of them) it returns `{ songDetails, count }`, one page of rows with each song's `songId` and `categoryName`; `category` keeps only songs in that category |
 | POST | `/create` | JWT | — | Create a song detail from PraiseCharts ID (returns existing if already created). Auto-fetches metadata from PraiseCharts and MusicBrainz |
 | POST | `/` | JWT | — | Create or update song details (batch) |
 

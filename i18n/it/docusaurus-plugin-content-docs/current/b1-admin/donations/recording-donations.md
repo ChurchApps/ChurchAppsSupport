@@ -17,7 +17,7 @@ In B1 Admin la registrazione delle donazioni avviene tramite il sistema dei Lott
 - Configura i tuoi [fondi](funds.md) così puoi assegnare le donazioni alle categorie corrette
 - Crea un [lotto](batches.md) che conterrà le donazioni che stai per inserire
 - Assicurati che i donatori siano nella tua [rubrica persone](../people/adding-people.md) così puoi cercarli quando inserisci le offerte
-- Ti serve **Modifica donazioni**, oppure **Inserisci donazioni** insieme a **Visualizza donazioni**, per inserire offerte in un lotto (vedi [Chi può modificare un lotto](batches.md#who-can-change-a-batch))
+- Ti serve **Modifica donazioni**, oppure **Inserisci donazioni** per un lotto ancora aperto, per inserire offerte in un lotto (vedi [Chi può modificare un lotto](batches.md#who-can-change-a-batch))
 
 </div>
 
@@ -35,6 +35,18 @@ In B1 Admin la registrazione delle donazioni avviene tramite il sistema dei Lott
 2. Dopo aver selezionato una persona, il modulo di inserimento mostra i campi **Data** (che parte dalla data del lotto), **Metodo** (Assegno, Contanti, Carta o In natura), **Fondo** (mostrato quando la tua chiesa ha più di un fondo), **Memo (stampato sulla ricevuta)**, **Note (interne)**, **Importo** e **Assegno n.** (oppure **Ultime 4 cifre** per le offerte con carta, oppure **Oggetto** per descrivere un'offerta in natura; le offerte in contanti non hanno un campo di dettaglio). Fai clic su **Cambia** accanto al nome del donatore per sceglierne un altro.
 3. Compila i dettagli e fai clic su **Aggiungi donazione** (oppure premi Invio). Se l'importo è vuoto o pari a zero, il modulo ti chiede di inserire un importo maggiore di zero invece di salvare.
 4. La donazione viene aggiunta all'elenco e il modulo si azzera così puoi inserire la successiva. Data, metodo, fondo, memo e note restano come li hai impostati, quindi una pila di assegni simili richiede solo il donatore, l'importo e il numero dell'assegno.
+
+La prima offerta che inserisci parte dalla data del lotto. Se cambi la data, l'offerta successiva parte dalla data che hai usato, sia che la inserisca nel pannello di inserimento rapido sia nell'editor completo delle donazioni, finché non esci dal lotto.
+
+### Aggiungere un donatore che non è ancora nel database
+
+Se la ricerca del donatore non trova nessuno, il pannello mostra **Nessun record trovato** con un link **Aggiungi nuova persona**.
+
+1. Fai clic su **Aggiungi nuova persona**.
+2. Inserisci il **Nome** e il **Cognome** del donatore e, facoltativamente, la sua **Email**, poi fai clic su **Aggiungi**. Se B1 trova persone che potrebbero essere già quel donatore, le elenca così puoi scegliere **Usa esistente** o **Crea comunque**.
+3. La nuova persona viene subito selezionata come donatore, così puoi completare l'offerta senza uscire dal lotto.
+
+Lo stesso link compare nella ricerca del donatore dell'editor completo delle donazioni. Viene offerto solo a chi può modificare le schede persone; gli altri possono comunque cercare i donatori esistenti.
 
 :::tip Memo o Note?
 Il **Memo** viene stampato sulla ricevuta del donatore, accanto all'offerta. Usalo per ciò che il donatore deve vedere, come lo scopo di un'offerta destinata a un fine preciso ("Viaggio dei giovani"). Le **Note** sono solo per il tuo staff e non vengono mai stampate. Quando qualcuno dona online, qualsiasi cosa scriva nella casella memo del modulo di donazione viene salvata come memo dell'offerta.
@@ -85,7 +97,7 @@ L'offerta viene salvata nel lotto di quella data. Se non esiste ancora un lotto 
 
 A volte un singolo donatore dona a più di un fondo in un'unica transazione. Per gestire questo caso:
 
-1. Sotto il pannello di inserimento, fai clic sul link **editor completo delle donazioni** (oppure fai clic su **Modifica** sulla riga di una donazione esistente). Una nuova offerta parte dalla data del lotto.
+1. Sotto il pannello di inserimento, fai clic sul link **editor completo delle donazioni** (oppure fai clic su **Modifica** sulla riga di una donazione esistente). Una nuova offerta parte dalla data del lotto, oppure dalla data dell'ultima offerta inserita se l'hai cambiata.
 2. Nell'editor completo, inserisci un importo e un fondo, poi fai clic su **Aggiungi altro** per aggiungere un altro fondo e un altro importo. Il totale viene calcolato dagli importi dei singoli fondi.
 3. Fai clic su **Salva**. Un'offerta senza importo in nessun fondo non viene salvata; l'editor chiede un importo maggiore di zero.
 
@@ -101,22 +113,37 @@ Per modificare una donazione, fai clic sul pulsante **Modifica** sulla sua riga 
 La riga sotto il nome del lotto in cima alla pagina si aggiorna automaticamente e mostra la data del lotto, il numero di offerte e l'importo complessivo in dollari man mano che aggiungi o modifichi le voci. Usala per riconciliare con la distinta di versamento.
 :::
 
+### Spostare un'offerta in un altro lotto
+
+Se un'offerta è stata inserita nel lotto sbagliato, non serve eliminarla e inserirla di nuovo. Fai clic su **Modifica** sull'offerta e usa il menu a tendina **Lotto** nell'editor. Elenca ogni lotto aperto, dal più recente, come "1 nov 2025 – Offerta domenicale" (oppure solo la data per un lotto senza nome), più il lotto attuale dell'offerta anche se è chiuso. Scegli il lotto giusto e fai clic su **Salva**. Entrambi i totali dei lotti si aggiornano e, poiché si tratta di una modifica e non di una nuova offerta, non avvia di nuovo alcun [flusso di lavoro](../serving/workflows.md#triggers) **Donazione · Creata**.
+
+Chi ha **Inserisci donazioni** può spostare un'offerta solo tra due lotti aperti; **Modifica donazioni** può spostarla ovunque.
+
+## Stati delle offerte {#gift-statuses}
+
+La maggior parte delle offerte non ha alcun badge: sono complete e vengono conteggiate ovunque. Le offerte online possono avere uno di questi badge nell'elenco del lotto e nella stampa del lotto:
+
+- **In sospeso** -- un'offerta bancaria (ACH) che Stripe sta ancora regolando. L'importo compare in arancione ed è già incluso nel totale del lotto. Diventa completa da sola quando il pagamento viene accreditato.
+- **Rimborsata** -- l'offerta è stata rimborsata tramite il gateway (vedi sotto) oppure il donatore ha vinto una contestazione su carta. L'importo è barrato e non viene conteggiato nel totale del lotto, nei totali dei fondi, nei report e nelle ricevute.
+
+Un addebito ricorrente che il gateway non è riuscito a riscuotere non compare affatto in un lotto; finisce in [Donazioni fallite](failed-gifts.md).
+
 ## Rimborsare una donazione {#refunding-a-donation}
 
-Se un donatore è stato addebitato per errore o chiede la restituzione del denaro, puoi rimborsare una donazione completata direttamente dalla sua schermata di modifica, senza andare nella dashboard del tuo gateway di pagamento.
+Se un donatore è stato addebitato per errore o chiede la restituzione del denaro, puoi rimborsare una donazione completata direttamente dalla sua schermata di modifica, senza andare nella dashboard del tuo gateway di pagamento. I rimborsi tramite B1 Admin sono disponibili per **Stripe**; per gli altri fornitori, rimborsa il pagamento dalla dashboard del fornitore.
 
 1. Apri la donazione e fai clic su **Modifica**.
 2. Fai clic sul pulsante **Rimborsa** accanto a Elimina in fondo al modulo.
 3. Conferma la finestra: "Rimborsare questa donazione per intero tramite il gateway di pagamento? Questa operazione non può essere annullata."
 
-La donazione viene rimborsata integralmente tramite il gateway di pagamento originale e contrassegnata come **Rimborsata** negli elenchi delle donazioni.
+La donazione viene rimborsata integralmente tramite il gateway di pagamento originale e contrassegnata come **Rimborsata** negli elenchi delle donazioni. Se Stripe rifiuta il rimborso (ad esempio perché l'addebito era già stato rimborsato nella dashboard di Stripe), il messaggio del gateway compare in rosso in cima al modulo e l'offerta resta com'era.
 
 :::warning
 I rimborsi sono solo totali -- non c'è modo di rimborsare un importo parziale da B1 Admin. Inoltre il rimborso non può essere annullato una volta confermato.
 :::
 
 :::info
-Il pulsante **Rimborsa** compare solo per le donazioni pagate online (che hanno una transazione sul gateway) e che sono ancora in stato **Completata**. Le donazioni inserite manualmente (contanti, assegno) non hanno una transazione sul gateway da rimborsare -- modificale o eliminale.
+Il pulsante **Rimborsa** compare solo alle persone con il permesso **Modifica donazioni**, e solo per le donazioni pagate online (che hanno una transazione sul gateway) e che sono ancora in stato **Completata**. Le donazioni inserite manualmente (contanti, assegno) non hanno una transazione sul gateway da rimborsare -- modificale o eliminale.
 :::
 
 ## Stampare una ricevuta per una singola offerta {#printing-a-receipt-for-one-gift}
@@ -124,13 +151,13 @@ Il pulsante **Rimborsa** compare solo per le donazioni pagate online (che hanno 
 Quando qualcuno consegna un assegno, paga un evento o una maglietta, oppure un'organizzazione in visita porta una donazione, puoi stampare una ricevuta solo per quell'offerta invece di un intero lotto o di una ricevuta di fine anno.
 
 1. Apri il lotto che contiene la donazione.
-2. Fai clic su **Ricevuta** accanto a **Modifica** sulla riga della donazione. Puoi anche fare clic su **Ricevuta** in fondo al modulo Modifica donazione.
+2. Fai clic su **Ricevuta** accanto a **Modifica** sulla riga della donazione. Chiunque possa aprire il lotto vede **Ricevuta**, anche se non può modificare le offerte. Puoi anche fare clic su **Ricevuta** in fondo al modulo Modifica donazione.
 3. Fai clic su **Stampa**, oppure su **Chiudi** per tornare indietro.
 
-La ricevuta usa lo stesso layout della ricevuta di donazione: la tua chiesa e il donatore (oppure "Anonimo"), la data e il metodo dell'offerta, ogni fondo e importo, il memo dell'offerta (se ne ha uno), la tua Nota sulle donazioni e il blocco della ricevuta ufficiale se hai impostato un **Formato ricevuta** (vedi [Ricevute di donazione](giving-statements.md)). Il numero di ricevuta in quel blocco è l'ID della donazione.
+La ricevuta usa lo stesso layout della ricevuta di donazione: la tua chiesa e il donatore (oppure "Anonimo"), la data e il metodo dell'offerta, ogni fondo e importo, il memo dell'offerta (se ne ha uno), il **Numero donatore** del donatore (se ne ha uno), la tua Nota sulle donazioni e il blocco della ricevuta ufficiale se hai impostato un **Formato ricevuta** (vedi [Ricevute di donazione](giving-statements.md)). Il numero di ricevuta in quel blocco è l'ID della donazione. Nel formato **Standard**, il tuo **Codice fiscale** e il tuo **Indirizzo dell'organizzazione** vengono stampati nel riquadro Organizzazione quando li hai compilati (vedi [Impostazioni della ricevuta](giving-statements.md#statement-settings)).
 
 :::info
-La dicitura "nessun bene o servizio" viene stampata solo quando ogni fondo dell'offerta è contrassegnato come fiscalmente deducibile. Se una parte dell'offerta è andata a un fondo non deducibile, come una quota di partecipazione a un evento o un acquisto, la ricevuta non riporta quella dicitura, così appare come un pagamento anziché come un'offerta benefica.
+La dicitura "nessun bene o servizio" (oppure la tua **Dichiarazione fiscale**, se ne hai impostata una) viene stampata solo quando ogni fondo dell'offerta è contrassegnato come fiscalmente deducibile. Se una parte dell'offerta è andata a un fondo non deducibile, come una quota di partecipazione a un evento o un acquisto, la ricevuta non riporta quella dicitura, così appare come un pagamento anziché come un'offerta benefica.
 :::
 
 :::tip
@@ -140,4 +167,5 @@ Le offerte online ricevono già un'email di ringraziamento automatica, quindi la
 ## Prossimi passi {#next-steps}
 
 - Verifica le tue registrazioni usando i [Report sulle donazioni](donation-reports.md) per controllarne l'accuratezza
+- Apri la scheda di un donatore per vedere tutto ciò che ha donato e stampare un'unica ricevuta -- vedi [Donazioni nella scheda di una persona](person-giving.md)
 - A fine anno, genera le [Ricevute di donazione](giving-statements.md) per i tuoi donatori

@@ -35,8 +35,8 @@ Importen bruker en arbeidsflyt i to trinn: først forhåndsviser du hva som vill
 Forhåndsvisningen lister hver Stripe-hendelse med **Event ID**, **Type**, **Amount**, **Date** og en **Status**:
 
 - **New** – denne transaksjonen er ikke importert ennå og vil bli med hvis du fortsetter.
-- **Already Imported** – denne transaksjonen finnes allerede i B1 Admin og hoppes over.
-- **Skipped** – denne transaksjonen er ekskludert av en annen grunn (f.eks. en refusjon eller en mislykket belastning).
+- **Already Imported** – denne transaksjonen finnes allerede i B1 Admin og hoppes over. B1 finner treff på tre måter: Stripe-hendelsen er allerede behandlet, transaksjons-ID-en for belastningen står på en gave (slik gjenkjennes bankgaver som gjøres opp flere dager senere; kolonnen **Notes** sier «Matched existing donation by transaction id»), eller en gave med samme beløp, dato og giver finnes allerede («Matched existing donation by amount/date/person»).
+- **Skipped** – en belastning som tilhører en gjentakende gave. Stripe rapporterer disse to ganger, én gang som belastning og én gang som betalt faktura; B1 registrerer fakturaen, så belastningen hoppes over med notatet «Subscription event - handled by invoice.paid». Refusjoner og mislykkede belastninger vises ikke i det hele tatt.
 
 Et sammendrag øverst viser **Total** antall hendelser og hvor mange som er **New**, **Already Imported** og **Skipped**. Hvis en hendelse ikke kunne leses, vises et antall **Errors**, og radens melding vises i kolonnen **Notes**.
 
@@ -48,7 +48,9 @@ Forhåndsvisningen oppretter ikke noen registreringer. Den er en skrivebeskyttet
 
 1. Gå gjennom resultatene i forhåndsvisningen og summene i sammendraget.
 2. Klikk **Import Missing** for å importere alle transaksjoner som er merket som **New**.
-3. Når importen er fullført, endres listen til **Import Results**: hver transaksjon som ble lagt til, viser **Imported**, og sammendraget får et tall for **Imported**.
+3. Når importen er fullført, endres listen til **Import Results**: hver transaksjon som ble lagt til, viser **Imported**, og sammendraget får et tall for **Imported**. En transaksjon som ikke kunne lagres, viser **Error** med årsaken i **Notes**; de andre importeres likevel.
+
+Importerte gaver registreres under personen som er koblet til Stripe-kunden (eller som anonyme når det ikke finnes noen), i gjeldende batch, og uten navn i **Entered by**.
 
 ## Tips for bruk av Stripe-import {#tips-for-using-stripe-import}
 

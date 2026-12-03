@@ -21,26 +21,26 @@ Lessons.church admite proveedores externos de currículo mediante el Formato Abi
 
 ## Añadir un proveedor
 
-1. Haz clic en **Proveedores externos** en la navegación de Lessons.church. Se abre la página **Proveedores externos de lecciones**.
+1. Inicia sesión y abre **Horarios** desde tu menú de nombre, luego haz clic en **Proveedores externos** en el menú secundario. Se abre la página **Proveedores externos de lecciones**.
 2. Haz clic en **Añadir proveedor**. Si todavía no has añadido ninguno, haz clic en **Añadir primer proveedor**.
 3. Escribe un **Nombre del proveedor**. Es el nombre que verá tu equipo al elegir el proveedor.
 4. Escribe la **URL de la API**. Es la dirección donde el proveedor publica su currículo en el Formato Abierto de Lecciones.
 5. Haz clic en **Guardar**.
 
-El proveedor se añade solo para tu iglesia. Después aparece como opción en **Proveedor** cuando [programas una lección](../classrooms/scheduling-lessons.md) para un aula, y en **Fuente** cuando creas un [plan anual](./managing-year-plans.md).
+El proveedor se añade solo para tu iglesia. Después aparece como opción en **Proveedor** cuando [programas una lección](../classrooms/scheduling-lessons.md) para un aula, y en **Fuente** cuando creas un [plan anual](./managing-year-plans.md). Lessons.church lee el catálogo del proveedor cada vez que abres esos formularios, así que el contenido nuevo del proveedor aparece sin configuración adicional.
 
 ## Administrar proveedores
 
 La página **Proveedores externos de lecciones** muestra todos los proveedores que tu iglesia ha añadido. Para modificar uno:
 
-- **Editar** -- Haz clic en el icono **Editar proveedor** (lápiz), cambia el **Nombre del proveedor** o la **URL de la API**, y haz clic en **Guardar**.
+- **Editar** -- Haz clic en el icono **Editar proveedor** (lápiz). Se abre el formulario **Editar proveedor**; cambia el **Nombre del proveedor** o la **URL de la API** y haz clic en **Guardar**.
 - **Eliminar** -- Haz clic en el icono **Editar proveedor**, luego en el icono de eliminar (papelera) y confirma.
 
 ## ¿Qué es el Formato Abierto de Lecciones?
 
 El Formato Abierto de Lecciones es un esquema estandarizado que describe el contenido del currículo -- programas, estudios, lecciones, lugares, secciones y acciones -- de forma estructurada. Cualquier organización que publique su contenido con este formato puede añadirse como proveedor en Lessons.church.
 
-Si eres un proveedor de contenido interesado en poner tu currículo a disposición a través de Lessons.church, puedes consultar la documentación completa del esquema en la guía [Formato Abierto de Lecciones](./open-lesson-format.md).
+Si eres un proveedor de contenido interesado en poner tu currículo a disposición a través de Lessons.church, puedes consultar la documentación completa del esquema en la guía [Formato Abierto de Lecciones](./open-lesson-format.md), y crear los archivos con las [Herramientas del Formato Abierto de Lecciones](./open-lesson-tools.md).
 
 ## ¿Por qué usar proveedores externos?
 

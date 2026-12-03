@@ -26,7 +26,7 @@ VOMO의 Zapier 앱은 즉시 트리거 4개와 작업 4개를 제공합니다. �
 
 | 방향 | 트리거 | 작업 |
 |---|---|---|
-| VOMO → B1 | VOMO Membership (생성됨) | B1: Find Person → Create Person(새 사람인 경우) |
+| VOMO → B1 | VOMO Membership (생성됨) | B1: Find or Create Person |
 | VOMO → B1 | VOMO Kiosk 체크인 | B1: "Currently Serving" 그룹에 Add Group Member, 또는 출석으로 기록 |
 | B1 → VOMO | B1 `person.created` | VOMO: Find Organizer(이메일 기준); 없으면 사용자 지정 단계 |
 | 양방향 | VOMO Participation (신청) | B1: 프로젝트 전용 그룹에 Add Group Member |
@@ -47,10 +47,10 @@ VOMO 작업은 현재 **프로젝트 초안 작성**과 기존 주최자/프로�
 ### 2. 구성원 동기화 Zap 만들기 {#2-build-the-membership-sync-zap}
 
 1. **Trigger** — VOMO: Membership(event = `created`).
-2. **Action** — B1.church: Find Person, 이메일로 일치 확인.
+2. **Action** — B1.church: Find or Create Person, 이메일로 일치 확인(새 봉사자인 경우를 위해 이름, 성, 이메일도 매핑하세요).
 3. **Action** — B1.church: Add Group Member. 2단계의 사람을 적절한 봉사자 그룹에 추가하세요.
 
-   B1의 *Find Person*은 일치하는 사람이 없으면 "No person found" 오류와 함께 Zap을 중단합니다. 아직 B1에 없는 봉사자를 위해, Find Person 단계에 Zapier의 오류 처리를 켜고 오류 경로에서 B1.church: Create Person을 실행한 다음 Add Group Member를 실행하세요.
+   *Find or Create Person*은 이메일 주소 전체를 맞추며, 아무도 그 이메일을 갖고 있지 않으면 봉사자를 B1에 추가하므로, 아직 B1에 없는 봉사자를 위한 별도의 단계가 필요 없습니다.
 4. 켜세요. 이제 새 VOMO 봉사자가 올바른 그룹 구성원 자격과 함께 B1에 나타납니다.
 
 ### 3. (선택 사항) 키오스크 체크인 Zap 만들기 {#3-optional-build-the-kiosk-check-in-zap}
@@ -58,8 +58,8 @@ VOMO 작업은 현재 **프로젝트 초안 작성**과 기존 주최자/프로�
 1. **Trigger** — VOMO: Kiosk
 2. **Action** — B1.church: Find Person(이메일 기준)
 3. **Action** — 선택 사항:
-   - *출석으로 취급하는 경우* — B1의 `/attendance/visits` 엔드포인트에 Webhooks by Zapier POST(B1의 Zapier 앱에는 아직 기본 *Record Attendance* 작업이 없습니다). B1 [API 키](/docs/developer/api/api-keys)는 `Authorization: Bearer cak_…` 헤더에 넣으세요.
-   - *그룹 구성원 자격으로 취급하는 경우* — "Currently Serving (Today)" 그룹에 B1.church: Add Group Member를 사용하고, 같은 날 나중에 예약된 정리 작업을 통해 두 번째 Zap이 이들을 제거하도록 하세요.
+   - *출석으로 취급하는 경우* — B1의 `/attendance/visits` 엔드포인트에 Webhooks by Zapier POST(B1의 Zapier 앱에는 *Record Attendance* 작업이 없습니다). B1 [API 키](/docs/developer/api/api-keys)는 `Authorization: Bearer cak_…` 헤더에 넣으세요.
+   - *그룹 구성원 자격으로 취급하는 경우* — "Currently Serving (Today)" 그룹에 B1.church: Add Group Member를 사용하고, 같은 날 나중에 두 번째 Zap이 B1.church: Remove Group Member로 이들을 제거하도록 하세요.
 
 ## 자주 쓰는 활용 예시 {#common-recipes}
 
@@ -69,7 +69,7 @@ VOMO 작업은 현재 **프로젝트 초안 작성**과 기존 주최자/프로�
 - **Action** — Filter by Zapier: 프로젝트 id로 필터링한 다음
 - **Action** — B1.church: Add Group Member. VOMO 프로젝트 이름을 본뜬 B1 그룹에 추가하세요.
 
-VOMO 프로젝트가 끝나면 B1 그룹을 수동으로 비우거나, 이 Zap과 *Participation deleted* 트리거를 짝지어 구성원을 제거하세요.
+VOMO 프로젝트가 끝나면 B1 그룹을 수동으로 비우거나, 이 Zap과 *Participation deleted* 트리거를 짝지어 B1.church: Remove Group Member로 구성원을 제거하세요.
 
 ### 문자로 "신청해 주셔서 감사합니다" 보내기 {#send-a-thanks-for-signing-up-text-via-sms}
 

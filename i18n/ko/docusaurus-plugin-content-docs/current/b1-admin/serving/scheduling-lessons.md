@@ -28,7 +28,7 @@ B1 Admin은 [Lessons.church](https://lessons.church)와 직접 연동되므로, 
 처음부터 끝까지 전체 설정 과정을 보고 싶으신가요? **<a href="/guides/freeplay-b1admin" target="_blank">단계별 가이드</a>** 에서 제공자 연결, 수업 일정 잡기, 교실 TV에 FreePlay 연결하기를 다룹니다. 짧은 영상과 글로 된 단계가 있어 진행하면서 하나씩 체크할 수 있습니다.
 :::
 
-## 1단계 — Lessons.church 계정 연결하기 {#step-1--link-your-lessonschurch-account}
+## 1단계 — Lessons.church 계정 연결하기 {#link-your-lessonschurch-account}
 
 이 설정은 사역마다 한 번만 하면 됩니다. 콘텐츠를 찾아보고 일정에 넣으려면 먼저 Lessons.church 계정을 연결해야 합니다.
 
@@ -45,7 +45,31 @@ B1 Admin은 [Lessons.church](https://lessons.church)와 직접 연동되므로, 
 Content Providers 섹션은 사역별로 있습니다. 여러 사역을 운영한다면(예: 어린이부와 청소년부), 각 사역마다 Lessons.church를 따로 연결해야 합니다.
 :::
 
-Lessons.church만 있는 것은 아닙니다. 같은 **Link New Provider** 목록에는 SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive, OneDrive를 포함하여 다른 커리큘럼 및 파일 소스도 있습니다. 어느 것이든 같은 방식으로 연결하면, 수업을 선택할 때 전환할 수 있는 제공자로 나타납니다.
+Lessons.church만 있는 것은 아닙니다. 같은 **Link New Provider** 목록에는 SignPresenter, The Bible Project, Jesus Film Project, GO! Curriculum, Dropbox, Google Drive, OneDrive를 포함하여 다른 커리큘럼 및 파일 소스도 있습니다. 어느 것이든 같은 방식으로 연결하면, 수업을 선택할 때 전환할 수 있는 제공자로 나타납니다. 로그인이 필요한 제공자는 두 가지 절차 중 하나를 사용합니다. 제공자 사이트에 입력하는 기기 코드(위의 Lessons.church처럼), 또는 로그인 팝업 창입니다(대화 상자에 *"Failed to open popup. Please allow popups for this site."*라고 표시되면 B1 Admin의 팝업을 허용하세요). 계정이 필요 없는 제공자는 선택하는 즉시 연결됩니다.
+
+### 연결된 제공자 관리하기
+
+연결된 각 제공자는 **Content Providers**(콘텐츠 제공자) 카드에 로고, **Linked**(연결됨)라는 표시와 함께 나열되며, 만료되는 계정이라면 **Expires:**(만료:) 날짜도 표시됩니다. 로그인이 만료되면 해당 줄에 대신 **Token expired - please re-link**(토큰 만료 - 다시 연결하세요)라고 표시되며, 수정할 때까지 그 제공자의 수업은 불러와지지 않습니다.
+
+- 연결을 해제하지 않고 제공자에 다시 로그인하려면 **Refresh**(새로 고침) 아이콘을 클릭하세요. **Token expired**가 보이거나 제공자의 콘텐츠가 나타나지 않을 때 사용하세요.
+- 이 사역에서 제공자의 연결을 끊으려면 **Unlink**(연결 해제)를 클릭하세요. 이미 수업이 들어 있는 계획은 예배 순서를 유지하지만, 다시 연결하기 전까지는 새 수업을 찾아볼 수 없습니다.
+- **Link New Provider**(새 제공자 연결)에는 아직 연결되지 않은 제공자만 나타납니다.
+
+### 사용자 지정 제공자 추가하기 {#adding-a-custom-provider}
+
+교회가 자체 미디어 라이브러리를 제공자 설정 파일(`https://` 주소에 호스팅된 `.json` 파일)로 게시한다면, 교회의 모든 사역의 **Link New Provider** 목록에 추가할 수 있습니다. **Edit Church Settings**(교회 설정 편집) 권한이 필요합니다.
+
+1. 설정에서 콘텐츠 제공자 섹션을 엽니다. **Link New Provider**(새 제공자 연결) 창 아래의 **Custom Providers**(사용자 지정 제공자)를 클릭하거나, [점프 메뉴](../introduction.md#getting-around-with-the-jump-menu)에서 **Settings > Settings**를 고른 다음 왼쪽 목록의 **Content Providers**(콘텐츠 제공자)를 클릭하세요.
+2. **Add Provider**(제공자 추가)를 클릭합니다.
+3. 파일의 주소를 **Config URL**에 입력하고 **Add Provider**를 클릭합니다. B1 Admin은 먼저 파일을 불러와 확인합니다. `https://`로 시작하지 않는 주소이거나 올바른 제공자 설정이 아닌 파일이면, 이유와 함께 거부됩니다.
+
+제공자는 각 사역의 **Link New Provider** 목록에 나타나며, 연결한 뒤에는 그 사역의 **Content Providers** 카드에도 **Custom**(사용자 지정) 태그와 함께 나타납니다. 다른 제공자와 같은 방식으로 연결하세요.
+
+설정의 콘텐츠 제공자 섹션으로 돌아가면, 각 사용자 지정 제공자가 이름과 주소와 함께 나열됩니다. **Could not reach URL**(URL에 연결할 수 없음) 태그는 B1 Admin이 마지막으로 시도했을 때 파일을 불러올 수 없었다는 뜻입니다. 파일을 바꾼 뒤에는 **Refresh config**(설정 새로 고침)를 클릭하여 B1 Admin이 새 버전을 가져오게 하거나, **Delete**(삭제)를 클릭하여 교회에서 제공자를 제거하세요.
+
+:::info
+제공자 파일의 형식은 [사용자 지정 제공자 가이드](https://github.com/ChurchApps/Packages/blob/main/content-providers/CUSTOM_PROVIDERS.md)(추가 양식의 **Learn how to create one**(만드는 방법 알아보기) 링크)에 설명되어 있습니다. 같은 파일을 FreePlay TV에도 추가할 수 있습니다. FreePlay 문서의 [사용자 지정 제공자 추가하기](../../freeplay/content-providers/connecting-providers.md#adding-a-custom-provider)를 참고하세요. 여기에서 추가한 사용자 지정 제공자는 FreePlay Admin의 **Providers**(제공자) 페이지에도 나타나며, 그곳에서 추가한 제공자도 여기에 나타납니다([사용자 지정 제공자](../../freeplay/scheduled-mode/building-playlists.md#custom-providers) 참고).
+:::
 
 ## 2단계 — 수업 일정 잡기 {#step-2--schedule-a-lesson}
 
@@ -169,3 +193,5 @@ B1 Admin에서 수업을 예약하면 **[FreePlay](/docs/freeplay/)** 와 완벽
 - [수업 맞춤 설정](/docs/lessons-church/customization/customizing-lessons)
 - [FreePlay — 교실 TV에서 수업 재생하기](/docs/freeplay/content-providers/playing-content)
 - [Lessons.church 일정 가이드](/docs/lessons-church/classrooms/scheduling-lessons)
+- [B1 앱에서 가르치기](/docs/lessons-church/presenting/b1-teacher-view)
+- [교실 페이지, 피드 및 B1 그룹](/docs/lessons-church/classrooms/sharing-and-feeds)

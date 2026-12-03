@@ -22,8 +22,8 @@ El primer paso de cada registro de entrada es elegir a qué servicio asiste. La 
 ## Cómo funciona
 
 1. Después de iniciar sesión (o después del inicio de sesión automático en visitas posteriores), la aplicación muestra la **pantalla de servicios**.
-2. Verá una lista de todos los servicios configurados para su iglesia. Cada servicio aparece como una tarjeta con el nombre del servicio (por ejemplo, "Domingo por la mañana" o "Miércoles por la noche").
-3. Toque el servicio al que asiste.
+2. Verá una lista de todos los servicios configurados para su iglesia. Cada servicio aparece como una fila con el nombre del servicio (por ejemplo, "Domingo por la mañana" o "Miércoles por la noche") y, debajo, el **campus** al que pertenece el servicio.
+3. Toque el servicio al que asiste. La fila muestra un indicador de carga mientras el servicio se carga.
 
 La aplicación carga los horarios de servicio y los grupos asociados a ese servicio, y luego lo lleva a la [pantalla de búsqueda de miembros](./looking-up-members.md).
 
@@ -41,15 +41,26 @@ Las ventanas de registro siguen la zona horaria de la sede del servicio. Si esa 
 Los servicios los configura el administrador de su iglesia en B1 Admin, en la sección de Asistencia. Si no ve el servicio que espera, pida a su administrador que verifique que se haya creado en la [configuración de asistencia](../../b1-admin/attendance/setup.md).
 :::
 
+## Si la lista está vacía o no se carga
+
+- **Aún no hay servicios configurados**: no existen servicios en B1 Admin. Créelos siguiendo la [guía de configuración de asistencia](../../b1-admin/attendance/setup.md) y luego toque **Intentar de nuevo**.
+- **No se pudieron cargar los servicios.**: la tableta no pudo conectarse con el servidor. Revise la conexión Wi-Fi y toque **Intentar de nuevo**. Consulte [Solución de problemas y funcionamiento sin conexión](../getting-started/troubleshooting.md).
+
+## Cambiar el servicio más adelante
+
+El quiosco permanece en el servicio elegido hasta que alguien lo cambie. Para cambiarlo -- por ejemplo, del servicio de la mañana a un evento de la tarde -- abra la [Configuración de administrador](../getting-started/admin-settings.md) (siete toques en el logotipo del encabezado, más el PIN si hay uno configurado) y toque **Cambiar servicio**.
+
 ## Qué sucede detrás de escena
 
-Cuando selecciona un servicio, la aplicación obtiene tres cosas del servidor:
+Cuando selecciona un servicio, la aplicación obtiene todo lo que necesita el resto del flujo:
 
-- Los **horarios de servicio** de ese servicio (por ejemplo, un solo servicio puede tener un horario de 9:00 AM y otro de 11:00 AM).
-- Los **grupos** disponibles en cada horario de servicio (por ejemplo, Guardería, Preescolar, Primaria).
+- Los **horarios de servicio** de ese servicio (por ejemplo, un solo servicio puede tener un horario de 9:00 AM y otro de 11:00 AM), incluidas sus ventanas de registro.
+- Los **grupos** disponibles en cada horario de servicio (por ejemplo, Guardería, Preescolar, Primaria) con sus rangos de edad y grado, capacidad y estado de cerrado.
 - Los **vínculos entre grupos y horarios de servicio**, que determinan qué grupos están disponibles en cada horario.
+- El **anuncio de registro de entrada** de la iglesia y la **fecha de promoción de grado**.
+- Las **plantillas de etiquetas** de su iglesia desde el [Diseñador de etiquetas](../../b1-admin/attendance/labels.md). La copia más reciente también se guarda en la tableta, para que las etiquetas sigan imprimiéndose con su diseño si esta descarga falla más adelante.
 
-Estos datos se guardan en caché local para que el resto del proceso de registro sea rápido y responda sin demoras.
+Estos datos se guardan en la memoria de la aplicación para que el resto del proceso de registro sea rápido y responda sin demoras. Se actualizan cada vez que se selecciona un servicio, así que después de cambiar grupos o etiquetas en B1 Admin, use **Cambiar servicio** en el quiosco para recibir los cambios.
 
 :::tip
 Si su iglesia tiene configurado un solo servicio, aun así debe tocarlo para continuar. La aplicación no selecciona automáticamente un servicio único.
@@ -58,3 +69,9 @@ Si su iglesia tiene configurado un solo servicio, aun así debe tocarlo para con
 ## Próximo paso
 
 Después de seleccionar un servicio, [buscará a su familia](./looking-up-members.md) por número de teléfono o por nombre.
+
+## Artículos relacionados {#related-articles}
+
+- [Configuración de asistencia](../../b1-admin/attendance/setup.md): crear servicios, horarios de servicio y calendarios de registro
+- [Configuración de administrador y PIN del quiosco](../getting-started/admin-settings.md): cambiar el servicio en un quiosco en funcionamiento
+- [Buscar miembros](./looking-up-members.md)

@@ -1,13 +1,13 @@
 ---
 title: "Mga API Key"
-description: "Gumawa, magtakda ng saklaw, at magbawi ng mga B1 API key sa B1 Admin para sa mga server script at sa mga connector na Zapier, Make, o Google Sheets, nang walang buong OAuth flow."
+description: "Gumawa, magtakda ng saklaw, at magbawi ng mga B1 API key sa B1 Admin para sa mga server-side script at connector gaya ng Zapier, nang walang buong OAuth flow."
 ---
 
 # Mga API Key
 
 <div class="article-intro">
 
-Ang mga API key (personal access token) ang pinakasimpleng paraan para mag-authenticate sa B1 API mula sa server-side script, third-party connector (Zapier, Make, Google Sheets), o saanman na sobra na ang buong OAuth flow. Nakatali ang isang key sa isang partikular na tao sa isang partikular na simbahan at minamana ang mga pahintulot ng taong iyon, na pinaliit ng opsyonal na hanay ng mga scope.
+Ang mga API key (personal access token) ang pinakasimpleng paraan para mag-authenticate sa B1 API mula sa server-side script, third-party connector gaya ng Zapier, o saanman na sobra na ang buong OAuth flow. Nakatali ang isang key sa isang partikular na tao sa isang partikular na simbahan at minamana ang mga pahintulot ng taong iyon, na pinaliit ng opsyonal na hanay ng mga scope.
 
 </div>
 
@@ -68,7 +68,7 @@ Dinidirekta ng API auth layer ang anumang token na nagsisimula sa `cak_` sa API-
 Kasama na implicit ang kaukulang `read` sa mga `write` scope. Sinadyang hindi ilantad bilang scope ang mga pahintulot ng server at domain admin -- hindi kailanman makakataas sa administrasyon ng site ang isang credential na may saklaw.
 
 :::tip
-Kung gagamitin mo ang key para magrehistro ng webhook (halimbawa, para sa integration ng Zapier o Make), kailangan ng key ang `settings:write`. Ang key na `people:read` lamang ay tahimik na magbabalik ng 403 sa `POST /membership/webhooks`.
+Kung gagamitin mo ang key para magrehistro ng webhook (halimbawa, para sa integration ng Zapier), kailangan ng key ang `settings:write`. Ang key na `people:read` lamang ay tahimik na magbabalik ng 403 sa `POST /membership/webhooks`.
 :::
 
 ## Paggamit ng Key {#using-a-key}
@@ -98,7 +98,7 @@ Agad na nawawala ang nabawing key -- walang grace period.
 ## Mga Pinakamahusay na Gawi {#best-practices}
 
 - **Isang key bawat integration.** Kung may makompromiso, isang key lamang ang babawiin mo nang hindi nasisira ang iba.
-- **Gumawa ng pinakamakitid na scope na gumagana.** Ang export sa Google Sheets ay kailangan lamang ng `people:read`, hindi `settings:write`.
+- **Gumawa ng pinakamakitid na scope na gumagana.** Ang script na nagbabasa lamang ng mga tao ay kailangan lamang ng `people:read`, hindi `settings:write`.
 - **Itali ang key sa service account, hindi sa totoong staff.** Kapag umalis ang isang staff, magtatapos ang kanyang access sa B1 -- at gayundin ang anumang key na ginawa sa ilalim ng kanyang pagkakakilanlan.
 - **Itabi ang mga key sa secret manager** (environment variable ng iyong hosting provider, AWS Secrets Manager, atbp.) -- huwag kailanman sa source control.
 - **I-rotate ang mga key** kung pinaghihinalaang nalantad: gumawa ng bagong key, i-update ang integration, pagkatapos burahin ang luma.
@@ -112,4 +112,4 @@ Angkop ang mga API key kapag **ang iyong simbahan lamang ang gumagamit ng integr
 | Sino ang nag-i-install | Isang admin ng simbahan | Bawat admin ng simbahan ang nag-aawtorisa ng app |
 | Auth header | `Authorization: Bearer cak_…` | `Authorization: Bearer <jwt>` |
 | Haba ng token | Hanggang mabawi | Access ≈ 7 araw, refresh ≈ 90 araw |
-| Pinakamainam para sa | Internal na script, Zapier/Make/Sheets connector | Multi-tenant na third-party app |
+| Pinakamainam para sa | Internal na script, mga connector gaya ng Zapier | Multi-tenant na third-party app |

@@ -38,7 +38,7 @@ Une fois les diapositives téléchargées, un élément **Annonces** apparaît p
 - Après la dernière diapositive, la boucle recommence à la première
 - Si le dossier ne contient qu'une seule vidéo, elle se répète sur place
 
-La boucle est lue à partir des fichiers enregistrés sur l'appareil ; elle continue donc de fonctionner sans connexion Internet. Vous pouvez utiliser les mêmes commandes de télécommande que pour tout autre contenu -- voir [Lecture de contenu](./playing-content.md).
+La boucle est lue à partir des fichiers enregistrés sur l'appareil ; elle continue donc de fonctionner sans connexion Internet. Vous pouvez utiliser les mêmes commandes de télécommande que pour tout autre contenu -- voir [Lecture de contenu](./playing-content.md). Appuyez sur **Retour** pour arrêter la boucle ; FreePlay ouvre alors l'écran **Téléchargements**, et la barre latérale n'est plus qu'un **Retour** de plus.
 
 ## Mettre à jour les diapositives
 

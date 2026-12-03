@@ -32,3 +32,4 @@ Wenn Sie bereits ein ChurchApps-Konto von B1.church haben, können Sie sich mit 
 - [Ein Konto erstellen](./creating-account.md) -- Schritt-für-Schritt-Anleitung zur Registrierung
 - [Portalübersicht](./portal-overview.md) -- Lernen Sie das Gemeinde-Dashboard kennen
 - [Klassenzimmer einrichten](../classrooms/setting-up-classrooms.md) -- Erstellen Sie Ihr erstes Klassenzimmer, nachdem Sie sich orientiert haben
+- [Inhalte durchsuchen](../browsing/index.md) -- Entdecken Sie die Bibliothek, bevor Sie sich anmelden

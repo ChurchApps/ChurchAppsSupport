@@ -15,6 +15,7 @@ Oversikten Groups Health gir deg et helhetsbilde av hvordan alle gruppene dine h
 <h4>Før du begynner</h4>
 
 - Du trenger minst noen få grupper med medlemmer for å se meningsfulle data. Se [Opprette grupper](./creating-groups.md).
+- Du trenger **View Group Members** for å åpne Group Health. Kolonnen **Avg Attendance** og diagrammet **Attendance Trend** for en gruppe krever også **View Attendance Summary**; uten den vises en strek. Se [Roller og tillatelser](../people/roles-permissions.md).
 - Oppmøtedata hentes fra registrerte samlinger. Se seksjonen [Oppmøte](../attendance/index.md).
 
 </div>
@@ -32,16 +33,16 @@ I B1 Admin åpner du [hurtigmenyen](../introduction.md#getting-around-with-the-j
 | **Members** | Nåværende antall aktive medlemmer |
 | **Joined (90d)** | Medlemmer som ble med de siste 90 dagene |
 | **Left (90d)** | Medlemmer som forlot gruppen de siste 90 dagene |
-| **Churn (90d)** | Netto frafallsrate i prosent over 90 dager |
-| **Avg Attendance** | Gjennomsnittlig antall deltakere per oppmøtesamling, eller «-» hvis det ikke er registrert noe oppmøte |
-| **Avg Age** | Gjennomsnittlig alder for medlemmer med fødselsdato registrert |
+| **Churn (90d)** | Medlemmene som forlot gruppen de siste 90 dagene, som prosent av gruppens størrelse for 90 dager siden (dagens medlemmer, minus de som ble med, pluss de som forlot), med én desimal. En gruppe på 20 som mistet 2 viser 10 %. |
+| **Avg Attendance** | Gjennomsnittlig antall personer registrert til stede per samling de siste 13 ukene, med én desimal, eller «-» hvis gruppen ikke hadde samlinger i den perioden (eller du mangler **View Attendance Summary**) |
+| **Avg Age** | Gjennomsnittlig alder for medlemmer med fødselsdato registrert, avrundet til et helt år, eller «-» hvis ingen har en |
 | **Female** / **Male** | Hvor mange medlemmer som er kvinner og menn |
 
-Tabellen er som standard sortert etter navn. Klikk på en kolonneoverskrift for å sortere tabellen etter den kolonnen. Klikk igjen for å snu sorteringsretningen. Klikk **Groups** øverst på siden for å gå tilbake til listen over grupper.
+Bare vanlige grupper vises; tjenesteteam og ministerier utelates. Tabellen er som standard sortert etter navn. Klikk på en kolonneoverskrift for å sortere tabellen etter den kolonnen. Klikk igjen for å snu sorteringsretningen. Klikk **Groups** øverst på siden for å gå tilbake til listen over grupper.
 
 ## Helsen til én gruppe {#one-groups-health}
 
-Hver gruppes egen side har en seksjon **Health** med et sammendrag på én linje (medlemmer, nye og avgåtte de siste 90 dagene). Klikk **See health** for å åpne gruppens helsevisning: tallene for **Members**, **Joined (90d)**, **Left (90d)** og **Churn (90d)**, et diagram for **Membership Changes (12 months)**, et diagram for **Attendance Trend** for grupper som fører oppmøte, og diagrammer for **Age** og **Gender** for gruppens medlemmer.
+Hver gruppes egen side har en seksjon **Health** med et sammendrag på én linje (medlemmer, nye og avgåtte de siste 90 dagene). Klikk **See health** for å åpne gruppens helsevisning: tallene for **Members**, **Joined (90d)**, **Left (90d)** og **Churn (90d)**, et søylediagram for **Membership Changes (12 months)** med personer som er **Joined** og **Left** hver måned, et linjediagram for **Attendance Trend** med ukentlig oppmøte for grupper som fører oppmøte, og diagrammer for **Age** og **Gender** for gruppens medlemmer. Diagrammer uten data viser «No data». Seksjonen og visningen vises for personer med **View Group Members**; se [Gruppesiden](./group-page.md#health).
 
 ## Bruke helsedata {#using-health-data}
 

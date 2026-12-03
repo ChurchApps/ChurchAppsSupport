@@ -36,7 +36,7 @@ Tous les groupes publics de l'église sont affichés ensemble. Utilisez les comm
 
 Si rien ne correspond, la page indique « Aucun groupe ne correspond à vos filtres. »
 
-Votre église peut aussi établir un lien vers une page pour une seule étiquette de groupe, comme `/groups/youth`, qui ne liste que les groupes portant cette étiquette.
+Votre église peut aussi établir un lien vers une page pour une seule étiquette de groupe, comme `/groups/youth`, qui ne liste que les groupes portant cette étiquette sous un titre tel que « Groupes jeunesse » (« Aucun groupe trouvé » si l'étiquette ne correspond à rien).
 
 ## Lire les fiches de groupe {#reading-group-cards}
 
@@ -60,13 +60,13 @@ Si vous recherchez un type de groupe précis, sélectionnez-le d'abord dans le f
 
 L'écran **Groupes** du portail des membres liste les groupes auxquels vous appartenez. Le titre indique combien de groupes vous rejoignez (et combien de demandes d'adhésion sont en attente).
 
-- **Rechercher dans vos groupes** -- Filtrez vos groupes par nom.
+- **Rechercher dans vos groupes** -- Filtrez vos groupes par nom. Pendant la recherche, toutes les correspondances sont listées sous **Vos groupes** (« Aucun résultat trouvé. » s'il n'y en a aucune).
 - **Vos groupes** -- Les groupes que vous ouvrez le plus souvent, jusqu'à cinq, chacun avec son horaire et son lieu de rencontre. Appuyez sur l'un d'eux pour l'ouvrir.
 - **Autres groupes** -- Le reste de vos groupes.
 - **Demandes en attente** -- Les groupes que vous avez demandé à rejoindre et qui attendent l'accord d'un responsable. Voir [Demander à rejoindre un groupe](./join-requests.md).
-- **Événements à venir** -- Les événements de l'église qui acceptent les inscriptions, chacun avec un lien **S'inscrire**. Voir [S'inscrire à un événement](../events/registering.md).
+- **Événements à venir** -- Les événements de l'église qui acceptent les inscriptions, chacun avec sa date et son heure (« (Toute la journée) » pour les événements de la journée entière) et un lien **S'inscrire**. Voir [S'inscrire à un événement](../events/registering.md).
 
-Appuyez sur **Trouver un groupe** pour parcourir tous les groupes de l'église. Si vous n'êtes encore membre d'aucun groupe, l'écran indique « Aucun groupe pour le moment » avec un bouton **Parcourir les groupes** ; si vous n'êtes pas connecté, il vous invite à vous connecter pour voir vos groupes, mais affiche tout de même les **Événements à venir** de l'église qui acceptent les inscriptions afin que vous puissiez vous inscrire.
+Appuyez sur **Trouver un groupe** en haut de l'écran pour parcourir tous les groupes de l'église. Si vous n'êtes encore membre d'aucun groupe, l'écran indique plutôt « Aucun groupe pour le moment » avec un bouton **Parcourir les groupes** ; si vous n'êtes pas connecté, il vous invite à vous connecter pour voir vos groupes (avec les boutons **Se connecter** et **Parcourir les groupes**), mais affiche tout de même les **Événements à venir** de l'église qui acceptent les inscriptions afin que vous puissiez vous inscrire. Sur un ordinateur, les **Demandes en attente** et les **Événements à venir** se trouvent dans une colonne à droite de vos groupes.
 
 ## Étapes suivantes {#next-steps}
 

@@ -36,7 +36,7 @@ Segui la guida [Configurazione iniziale del sito](../website/initial-setup.md) p
 3. Fare clic su **Modifica contenuto**, aggiungere una **Sezione**, poi aggiungere il tuo banner principale, il messaggio di benvenuto, il nome e lo slogan della chiesa e le altre informazioni essenziali
 
 :::tip
-Parti da zero? Un [Modello di sito](../website/managing-pages.md#starting-from-a-site-template) crea una serie di pagine già pronte (home, chi siamo, connettiti, dona e altre) con i link di navigazione già collegati -- sostituisci il contenuto segnaposto con il tuo.
+Parti da zero? Un [Modello di sito](../website/site-templates.md) crea una serie di pagine già pronte (home, chi siamo, connettiti, dona e altre) con i link di navigazione già collegati -- sostituisci il contenuto segnaposto con il tuo, oppure lascia che il generatore di pagine con IA ne scriva una bozza partendo da una breve descrizione.
 :::
 
 ## Passo 2: configura l'aspetto {#step-2-configure-appearance}

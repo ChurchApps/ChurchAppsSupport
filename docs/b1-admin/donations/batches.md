@@ -55,6 +55,8 @@ Each gift typed into a batch shows **Entered by** and the person's name under th
 
 Online gifts, gifts added by the [Stripe Import](stripe-import.md) tool, and gifts entered before this was added in November 2026 don't show a name.
 
+Under each gift's date, **Entered** shows the date and time the gift was saved into B1, for example when a gift dated Sunday was typed in on Monday morning. The printed batch shows the same line.
+
 ## Closing and Reopening a Batch {#closing-and-reopening-a-batch}
 
 Once a batch has been counted and deposited, close it so its donations stay exactly as they were when you closed it.
@@ -88,7 +90,7 @@ A common setup is a "Counting Team" role with **Enter Donations** only, and a tr
 Open a batch and click **Print** above the donations list to print a paper copy for your counting team or deposit records. The printout includes:
 
 - Your church's letterhead -- your logo (the **Light Background Logo** from [Website > Appearance](../website/appearance.md), if you've uploaded one) with your church's name beneath it -- then the batch name and the batch date
-- Every donation in the batch, with the donor's name, who entered it, method, notes, date, and amount (refunded gifts are crossed out and marked as refunded, and are left out of the subtotals)
+- Every donation in the batch, with the donor's name, who entered it, method, notes, date (with when it was entered), and amount (refunded gifts are crossed out and marked as refunded, and are left out of the subtotals)
 - **Fund Subtotals** -- the total given to each fund in the batch
 - **Batch Total** -- the combined amount for the whole batch
 

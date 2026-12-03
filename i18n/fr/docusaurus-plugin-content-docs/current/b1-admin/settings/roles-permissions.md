@@ -30,6 +30,8 @@ Les rôles vous permettent de contrôler ce à quoi les différents utilisateurs
 2. Cliquez sur **Rôles**.
 3. La page Rôles affiche tous les rôles actuellement définis pour votre église. La colonne **Membres** indique combien d'utilisateurs se trouvent dans chaque rôle, et la ligne **(Tout le monde)** indique **Tous les utilisateurs**.
 
+Les pages Rôles nécessitent l'autorisation **Voir les rôles et les utilisateurs** ; toute modification nécessite **Modifier les rôles et les utilisateurs** (les deux dans la section **Personnes et groupes**). Une personne qui dispose de **Voir les rôles et les utilisateurs** sans **Modifier les paramètres de l'église** voit toujours **Paramètres** dans le menu de navigation rapide, mais celui-ci ouvre directement cette page Rôles. Le bouton **Ajouter un rôle** et la ligne **(Tout le monde)** n'apparaissent que pour les personnes qui peuvent modifier les rôles, et le lien **Modifier** sur la ligne d'un rôle exige aussi l'autorisation de voir les personnes.
+
 ## Créer un rôle {#creating-a-role}
 
 Cliquez sur **Ajouter un rôle** en haut de la page Rôles. Le menu propose :
@@ -78,12 +80,32 @@ Cochez ou décochez une autorisation pour l'accorder ou la retirer au rôle. Cha
 La section **Dons** comporte ces autorisations :
 
 - **Voir les sommaires de dons** -- voir la section Dons, y compris les pages Sommaire, Lots, Fonds, Campagnes et Relevés de dons.
-- **Voir les dons** -- voir les dons individuels, comme les dons contenus dans un lot.
-- **Modifier les dons** -- contrôle complet : ajouter, modifier et supprimer des dons et des lots, et [fermer et rouvrir les lots](../donations/batches.md#closing-and-reopening-a-batch).
-- **Saisir des dons** -- ajouter des lots et saisir, modifier ou supprimer des dons, mais uniquement dans les lots encore ouverts. Les personnes qui ne disposent que de cette autorisation ne peuvent pas supprimer des lots, les fermer ou les rouvrir, ni modifier les dons reçus par les dons en ligne.
+- **Voir les dons** -- voir les dons individuels, comme les dons contenus dans un lot, et la page [Dons échoués](../donations/failed-gifts.md).
+- **Modifier les dons** -- contrôle complet : ajouter, modifier et supprimer des dons et des lots, [fermer et rouvrir les lots](../donations/batches.md#closing-and-reopening-a-batch), relancer les dons échoués et lancer l'[Importation Stripe](../donations/stripe-import.md).
+- **Saisir des dons** -- ajouter des lots, les ouvrir, et saisir, modifier ou supprimer des dons, mais uniquement dans les lots encore ouverts. Les personnes qui ne disposent que de cette autorisation ne voient pas les lots fermés, ne peuvent pas supprimer des lots, les fermer ou les rouvrir, imprimer ou exporter la liste des lots, ni modifier les dons reçus par les dons en ligne.
 - **Modifier les paramètres** -- gérer les paramètres des dons.
 
-Une personne qui dispose de **Saisir des dons** sans **Voir les sommaires de dons** ne voit que la page **Lots**, sous **Dons**. Donnez à une équipe de comptage à la fois **Saisir des dons** et **Voir les dons** afin qu'elle puisse ouvrir un lot et voir les dons qu'elle a saisis. Voir [Qui peut modifier un lot](../donations/batches.md#who-can-change-a-batch) pour plus de détails.
+Une personne qui dispose de **Saisir des dons** sans **Voir les sommaires de dons** ne voit que la page **Lots**, sous **Dons**, avec les lots encore ouverts. **Saisir des dons** seul suffit à une équipe de comptage pour ouvrir un lot et voir les dons qu'elle a saisis ; n'ajoutez **Voir les dons** que si vous ne voulez pas qu'elle voie les lots fermés ou l'historique de dons de qui que ce soit. Voir [Qui peut modifier un lot](../donations/batches.md#who-can-change-a-batch) pour plus de détails, et [Qui peut voir quoi](../donations/index.md#who-can-see-what) pour chaque page des Dons.
+
+### Autorisations de contenu {#content-permissions}
+
+La section **Contenu** couvre le site web, les sermons, les calendriers et les inscriptions :
+
+- **Modifier le contenu** -- modifier les pages, blocs et apparence du site web, les calendriers et événements, la navigation du portail des membres et les notifications push. La plupart des calendriers et des pages du site web nécessitent cette autorisation.
+- **Modifier les services** -- gérer les horaires de diffusion en direct et les paramètres de diffusion dans la section Sermons. C'est une autorisation différente de **Modifier les services** dans la section **Présences**, qui contrôle la configuration des présences (campus, services et horaires de service) ; vérifiez le titre de la section lorsque vous l'accordez.
+- **Voir les inscriptions** et **Modifier les inscriptions** -- lire la liste des inscrits à un événement, ou aussi enregistrer les paiements, remboursements et annulations. Voir [Gérer les inscriptions](../calendars/managing-registrations.md).
+- **Résoudre les conflits et approbations du calendrier** -- approuver ou refuser les demandes de salles, de ressources et d'événements sur la page [Approbations](../calendars/approvals.md).
+- **Modifier les paramètres de l'église** -- ouvre la page Paramètres, y compris les campus, les [paquets de personnalisation](./customizations.md) (champs personnalisés) et les [Lots](./batches.md).
+
+### Où sont expliquées les autorisations de chaque domaine {#where-each-areas-permissions-are-explained}
+
+Plusieurs sections de ce site énumèrent précisément les boutons que chaque autorisation débloque :
+
+- [La page du groupe -- Qui peut faire quoi](../groups/group-page.md#who-can-do-what)
+- [Accès et autorisations des formulaires](../forms/form-access.md)
+- [Présences -- Qui voit quoi](../attendance/index.md#who-sees-what)
+- [Dons -- Qui peut voir quoi](../donations/index.md#who-can-see-what)
+- [Ministères, équipes et types de plans](../serving/ministries-and-teams.md) pour le service, et les niveaux voir/modifier/administrer des [flux de travail](../serving/workflows.md)
 
 ### Noms des personnes seulement {#people-names-only}
 
@@ -107,5 +129,5 @@ Les **Administrateurs du domaine** ont un accès complet à tous les domaines de
 :::
 
 :::tip
-Créez des rôles précis, comme « Trésorier » avec seulement l'accès aux **Dons**, « Équipe de comptage » avec **Saisir des dons** et **Voir les dons**, ou « Bénévole du pointage » avec seulement l'accès aux **Présences**. Cela applique le principe du moindre privilège et protège vos données. Voir [Sécurité des données](./data-security.md) pour en savoir plus sur la façon dont ChurchApps protège vos informations.
+Créez des rôles précis, comme « Trésorier » avec seulement l'accès aux **Dons**, « Équipe de comptage » avec seulement **Saisir des dons**, ou « Bénévole du pointage » avec seulement l'accès aux **Présences**. Cela applique le principe du moindre privilège et protège vos données. Voir [Sécurité des données](./data-security.md) pour en savoir plus sur la façon dont ChurchApps protège vos informations.
 :::

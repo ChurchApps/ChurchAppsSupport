@@ -55,7 +55,9 @@ Der heutige Vers sowie jeder frühere Tag, den Sie öffnen, hat drei Schaltfläc
 
 - **Teilen** – teilt den Text des Verses, die Stellenangabe und einen Link zum Versbild. Hat Ihr Gerät kein Teilen-Menü, werden Text und Link in die Zwischenablage kopiert.
 - **Bild teilen** – teilt das Versbild selbst, sodass Sie es veröffentlichen oder in einer Nachricht versenden können. Auf Geräten, die keine Dateien teilen können (etwa die meisten Desktop-Browser), wird stattdessen das Bild heruntergeladen.
-- **Herunterladen** – speichert das Versbild auf Ihrem Gerät.
+- **Herunterladen** – speichert das Versbild auf Ihrem Gerät (benannt nach `votd-` und dem Tag).
+
+Kann das Bild für einen Tag nicht geladen werden, wird dafür nur **Teilen** angeboten.
 
 Auf der Website Ihrer Gemeinde wird dafür immer das Breitbild (16:9) verwendet. Im Mitgliederportal wird das Format verwendet, das zu Ihrem Bildschirm passt.
 

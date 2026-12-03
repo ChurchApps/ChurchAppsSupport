@@ -12,7 +12,7 @@ Planlagt modus lar en FreePlay-TV kjøre seg selv. Du lager spillelister og legg
 </div>
 
 :::tip
-FreePlay Admin bruker din ChurchApps-innlogging, den samme som du bruker for B1 Admin. Det er ingen egen konto å opprette.
+FreePlay Admin bruker din ChurchApps-innlogging, den samme som du bruker for B1 Admin. Det er ingen egen konto å opprette. Se [Slik finner du rundt i FreePlay Admin](./getting-around-freeplay-admin.md) for hvordan du logger inn og finner frem.
 :::
 
 ## Slik henger det sammen
@@ -33,7 +33,7 @@ Når ingenting er planlagt, spiller en gruppes skjermer sin **standard-sløyfe**
 
 En kalenderoppføring kan fortsatt spille en tjenesteplan. Velg plantypen under **Tjenesteplaner** når du legger til en tidsplan, og skjermen spiller hvilken plan som er gjeldende i B1 Admin den uken. Dette inkluderer GO! Curriculum-leksjoner, også de du har tilpasset i planen. Skjermen bruker GO! Curriculum-innloggingen som er koblet til plantypens tjeneste i B1 Admin, eller kirkens GO! Curriculum-tilkobling hvis tjenesten ikke har en.
 
-## Komme i gang
+## Komme i gang {#getting-started}
 
 Helt til du har gjort hvert av disse, viser **Skjermer**-siden en **Kom i gang**-sjekkliste med en lenke for hvert trinn:
 
@@ -45,11 +45,12 @@ Helt til du har gjort hvert av disse, viser **Skjermer**-siden en **Kom i gang**
 Klikk **Skjul** for å lukke sjekklisten.
 
 :::tip
-Trykk **Ctrl+K** (**⌘K** på en Mac), eller klikk på søkefeltet i toppteksten, for å åpne kommandopaletten. Derfra kan du hoppe til en hvilken som helst side eller starte en handling som **Koble til skjerm**, **Legg til spilleliste** eller **Legg til tidsplan**.
+Trykk **Ctrl+K** (**⌘K** på en Mac), trykk på **/**, eller klikk på søkefeltet i toppteksten, for å åpne kommandopaletten. Se [Slik finner du rundt i FreePlay Admin](./getting-around-freeplay-admin.md#the-command-palette). Derfra kan du hoppe til en hvilken som helst side eller starte en handling som **Koble til skjerm**, **Legg til spilleliste** eller **Legg til tidsplan**.
 :::
 
 ## I denne delen
 
+- **[Slik finner du rundt i FreePlay Admin](./getting-around-freeplay-admin.md)** - Logg inn, finn de fire sidene, og bruk kommandopaletten
 - **[Koble til en skjerm](./pairing-a-screen.md)** - Vis koden på TV-en og koble den til i FreePlay Admin
 - **[Administrere skjermer og grupper](./managing-screens.md)** - Sjekk status og nedlastinger, og organiser skjermer i grupper
 - **[Koble til leverandører og lage spillelister](./building-playlists.md)** - Koble til innholdskilder og lag sløyfer med bilder og videoer

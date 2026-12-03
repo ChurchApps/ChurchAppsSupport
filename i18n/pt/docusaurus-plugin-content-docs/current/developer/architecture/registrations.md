@@ -1,13 +1,13 @@
 ---
 title: "Inscrições em eventos"
-description: "Como funcionam as inscrições em eventos no B1 Admin e B1App: tipos de participante, complementos pagos, cupons, pagamentos via gateway e lista de espera."
+description: "Como funcionam as inscrições em eventos no B1 Admin e B1App: tipos de participante, sinais, complementos pagos, cupons, pagamentos via gateway ou offline, reembolsos, lista de espera e cancelamento."
 ---
 
 # Inscrições em eventos
 
 <div class="article-intro">
 
-A inscrição nativa em eventos vive no módulo de conteúdo e, desde a onda de inscrições pagas, traz um modelo comercial completo: tipos de participante com preço, opções complementares com preço, códigos de desconto, pagamentos pelo gateway de doações existente da igreja e uma lista de espera controlada por status. O caminho do dinheiro reutiliza deliberadamente a pilha de doações — o controller de inscrições cobra pela mesma abstração `GatewayService` / `IGatewayProvider` documentada em [Doações](./giving.md), de modo que nenhum dado de cartão ou conhecimento de SDK de gateway vive no módulo de conteúdo. Esta página mapeia o modelo de dados, as regras de preço e capacidade e os fluxos de inscrição, pagamento e lista de espera.
+A inscrição nativa em eventos vive no módulo de conteúdo e, desde a onda de inscrições pagas, traz um modelo comercial completo: tipos de participante com preço, opções complementares com preço, códigos de desconto, pagamentos pelo gateway de doações existente da igreja e uma lista de espera controlada por status. O caminho do dinheiro reutiliza deliberadamente a pilha de doações — o controller de inscrições cobra pela mesma abstração `GatewayService` / `IGatewayProvider` documentada em [Doações](./giving.md), de modo que nenhum dado de cartão ou conhecimento de SDK de gateway vive no módulo de conteúdo. Esta página mapeia o modelo de dados, as regras de preço e capacidade e os fluxos de inscrição, pagamento, reembolso, lista de espera e cancelamento.
 
 </div>
 
@@ -44,17 +44,20 @@ Os modelos ficam em `models/Registration.ts`; os mapeamentos de tabelas em `db/D
 |--------|-------------|-------------------|
 | `registrations` | Uma inscrição (uma família/grupo para um evento) | eventId, personId, householdId, **status** (`pending` / `confirmed` / `waitlisted` / `cancelled`), totalAmount, amountPaid, couponId, waitlistNotifiedDate, registeredDate, cancelledDate |
 | `registrationMembers` | Um participante em uma inscrição | registrationId, personId, firstName, lastName, **registrationTypeId** |
-| `registrationTypes` | Tipos de participante por evento (por exemplo, Adulto / Criança) | eventId, name, description, **price**, **capacity**, minAgeYears, maxAgeYears, formId, sort, active |
+| `registrationTypes` | Tipos de participante por evento (por exemplo, Adulto / Criança) | eventId, name, description, **price**, **depositAmount** (anulável; cobrado por participante no checkout em vez do preço), **capacity**, minAgeYears, maxAgeYears, formId, sort, active |
 | `registrationSelections` | Opções complementares nomeadas com preço (por exemplo, camiseta) | eventId, name, description, **price**, **capacity**, **maxQuantity** (limite por inscrição), sort, active |
 | `registrationSelectionChoices` | Quantidade de uma opção escolhida por uma inscrição/membro | registrationId, registrationMemberId, selectionId, **quantity** |
-| `registrationPayments` | Uma cobrança bem-sucedida contra uma inscrição | registrationId, gatewayId, provider, transactionId, method, amount, currency, kind (`charge`), status (`succeeded`), personId |
+| `registrationPayments` | O livro-razão de pagamentos: uma linha por movimentação de dinheiro em uma inscrição | registrationId, gatewayId, provider, transactionId, method, amount, currency, **kind** (`charge` online / `payment` registrado pela equipe offline / `refund`), **status** (`succeeded`, ou `pending` enquanto um reembolso pelo gateway está em andamento), personId |
 | `registrationCoupons` | Códigos de desconto por evento | eventId, code, **discountType** (`percent` / `amount`), **value**, startDate, endDate, **minMembers**, **maxUses**, active |
+
+As configurações de inscrição ficam na linha de `events`: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (bit, padrão 1), **`allowPayLater`** (bit, padrão 0) e **`confirmationMessage`** (VARCHAR(2000) anulável, texto simples). As três últimas vieram nas migrações `content/2026-11-24_registration_payment_options` e `content/2026-11-24_event_confirmation_message`, junto com `registrationTypes.depositAmount` (DECIMAL(10,2) NULL). Os eventos também ganharam um campo de texto livre `location` (VARCHAR(255)), sem relação com o restante, na migração `content/2026-11-23_event_location`.
 
 Observações:
 
 - **Não existe tabela de lista de espera.** As inscrições em lista de espera são linhas de `registrations` com `status = 'waitlisted'`; todo o ciclo de vida da lista de espera são transições de status nessa única tabela.
 - **Sem contadores armazenados.** Os totais "vendidos" / "usados" (capacidade do evento, capacidade por tipo, capacidade por opção, usos de cupons) são calculados com subconsultas correlacionadas sobre linhas cujo status está em `('pending','confirmed')` (`RegistrationTypeRepo.loadActiveWithUsage`, `RegistrationRepo.countActiveForEvent` / `countActiveForCoupon`). Cancelar uma inscrição, portanto, libera a capacidade sem nenhuma contabilidade.
 - Os preços são colunas DECIMAL do MySQL (strings na transmissão), convertidas com `Number()` dentro do auxiliar de preços.
+- **`amountPaid` é o líquido do livro-razão.** Cobranças e pagamentos offline somam a ele, reembolsos subtraem, e o saldo devido é sempre `totalAmount − amountPaid` (`RegistrationPaymentHelper.balanceDue`). Reembolsos nunca alteram o `status`.
 
 ## Superfície REST
 
@@ -68,13 +71,20 @@ Tudo fica em `/content/registrations` (`controllers/RegistrationController.ts`),
 | `POST /coupons/validate` | público | Validação inline do código de desconto durante o assistente |
 | `GET /coupons/event/:eventId` | equipe | Cupons com contagens de usos |
 | `GET /event/:eventId` · `GET /event/:eventId/count` | equipe · público | Lista de inscritos; contagem de ativos para exibir a capacidade |
+| `GET /event/:eventId/household` | autenticado | `{ personIds }`: quais membros do próprio domicílio do chamador já estão em uma inscrição ativa do evento (alimenta as marcas **Já inscrito** do assistente) |
+| `POST /event/:eventId/balance-reminders` | `registrations.edit` | Envia e-mail a todo inscrito ativo que deve dinheiro; retorna `{ sent }` |
 | `GET /person/:personId` · `GET /:id` · `GET /payments/:registrationId` | autenticado | Minhas inscrições, detalhe, histórico de pagamentos |
-| `PUT /:id` | dono/equipe | Edição pós-envio — substitui os membros e as escolhas de opções com novas verificações atômicas de capacidade, recalcula `totalAmount`; nunca cobra nem reembolsa automaticamente |
-| `POST /:id/pay` | dono | "Concluir pagamento": cobra `totalAmount − amountPaid`, muda `waitlisted`/`pending` → `confirmed` |
+| `PUT /:id` | dono/equipe | Edição pós-envio — substitui os membros e as escolhas de opções com novas verificações atômicas de capacidade, recalcula `totalAmount`; nunca cobra nem reembolsa automaticamente. Um corpo somente com `formSubmissionId` ou `notes` não recalcula o preço (usado por **Responder perguntas**) |
+| `POST /:id/pay` | dono/equipe | "Concluir pagamento": cobra `totalAmount − amountPaid` (409 enquanto `waitlisted`), confirma uma inscrição `pending` assim que paga integralmente |
+| `POST /:id/payments` | `registrations.edit` | Registra um pagamento offline (`cash` / `check` / `other`) |
+| `POST /:id/refunds` | `registrations.edit` | Registra um reembolso offline (sem chamada ao gateway) |
+| `POST /payments/:paymentId/refund` | `registrations.edit` | Reembolso total ou parcial de uma cobrança online pelo gateway |
 | `POST /:id/promote` | equipe | Promoção manual da lista de espera |
-| `POST /:id/cancel` · `DELETE /:id` | dono · equipe | Cancelar / excluir; ambos disparam a promoção automática da lista de espera |
+| `POST /:id/cancel` | dono/equipe | Cancelar; o dono recebe 403 quando `allowSelfCancel` do evento está desativada; dispara a promoção automática da lista de espera |
+| `POST /:id/restore` | `registrations.edit` | Restaura uma inscrição cancelada, com novas verificações de capacidade, tipo, cupom e duplicidade |
+| `DELETE /:id` | `registrations.edit` | Exclusão definitiva; 409 `registration-has-payments` quando existe qualquer linha no livro-razão; dispara a promoção automática da lista de espera |
 
-Uma inscrição não cancelada já existente para o mesmo `personId` no mesmo evento é rejeitada com 409, e cada inscrição criada emite um webhook `registration.created` pelo `WebhookDispatcher`.
+**Participantes duplicados são bloqueados no servidor.** `register` (para envios que não são de convidados), `PUT /:id` e `restore` chamam `RegistrationRepo.loadRegisteredPersonIds` para o inscrito e para cada `personId` de membro vinculado, e recusam com 409 `already-registered` (e os `personIds` envolvidos) se algum deles já estiver em outra inscrição ativa do evento. Isso também vale para Adicionar participante pela equipe. Cada inscrição criada emite um webhook `registration.created` pelo `WebhookDispatcher`, e cada cancelamento real emite `registration.cancelled` (veja [Cancelamento, restauração e exclusão](#cancellation-restore-and-delete)).
 
 ## Preço e cupons de desconto
 
@@ -83,6 +93,7 @@ Uma inscrição não cancelada já existente para o mesmo `personId` no mesmo ev
 - `computeTotal()` soma o preço do tipo de cada membro mais o `preço × quantidade` de cada escolha de opção.
 - `validateCoupon()` aplica a flag de ativo, a janela de datas (`startDate`/`endDate`), `minMembers` em relação ao tamanho do grupo enviado e `maxUses` em relação ao número de resgates derivado do status.
 - `applyDiscount()` — `percent` subtrai `total × value/100`; `amount` subtrai `value`; ambos param em zero.
+- `computeDueNow()` — o que o checkout cobra hoje: a mesma soma de `computeTotal()`, mas com o preço de cada tipo substituído pelo seu sinal (`depositFor()` devolve o sinal somente quando ele é maior que zero e menor que o preço), opções a preço cheio, limitado ao total com desconto. `isValidDeposit()` sustenta `POST /types`, que recusa com 400 um sinal igual ou menor que zero, ou maior que o preço.
 
 O assistente chama `POST /coupons/validate` para o retorno inline, mas `register` revalida e reaplica o cupom no servidor — o total exibido ao cliente é apenas indicativo.
 
@@ -111,16 +122,41 @@ RegistrationController ─▶ RepoManager.getRepos("giving").gateway
                              └▶ IGatewayProvider.processCharge  (Stripe / PayPal / Kingdom Funding)
 ```
 
-A tokenização acontece no navegador exatamente como nas doações (veja [Doações](./giving.md)) — o assistente reutiliza o registro de provedores de pagamento do apphelper, de modo que membros conectados podem pagar com cartões salvos e convidados tokenizam um novo cartão. O controller espelha as particularidades dos provedores do `DonateController` (ids de método de pagamento `pm-{id}` do Kingdom Funding, respostas SCA `requires_action` do Stripe devolvidas ao cliente sem registrar um pagamento). Uma cobrança bem-sucedida grava uma linha em `registrationPayments`, incrementa `amountPaid` e confirma a inscrição. **Reembolsos não estão implementados** — uma inscrição paga cancelada mantém suas linhas de pagamento, e qualquer reembolso é tratado fora do sistema, no painel do gateway.
+A tokenização acontece no navegador exatamente como nas doações (veja [Doações](./giving.md)) — o assistente reutiliza o registro de provedores de pagamento do apphelper, de modo que membros conectados podem pagar com cartões salvos e convidados tokenizam um novo cartão. O controller espelha as particularidades dos provedores do `DonateController` (ids de método de pagamento `pm-{id}` do Kingdom Funding, respostas SCA `requires_action` do Stripe devolvidas ao cliente sem registrar um pagamento). Uma cobrança bem-sucedida grava uma linha em `registrationPayments` (tipo `charge`), incrementa `amountPaid` e confirma a inscrição. Reembolsos são tratados na seção Pagamentos offline e reembolsos, abaixo; uma inscrição paga cancelada mantém suas linhas de pagamento.
 
-Os dois pontos de entrada passam pelo mesmo caminho de código: `register` (pagamento na inscrição) e `pay` (pagamento do saldo / conclusão da lista de espera).
+Os dois pontos de entrada passam pelo mesmo caminho de código: `register` (pagamento na inscrição) e `pay` (pagamento do saldo / conclusão da lista de espera). No cadastro, `register` cobra `computeDueNow()`, e não o total; assim, uma inscrição com tipos de sinal é confirmada com saldo ainda devido, e `pay` cobra depois o que restar.
 
-`register` pula a cobrança em dois casos e salva a inscrição como `pending` com `amountPaid = 0`, deixando o total inteiro como saldo devedor:
+`register` pula a cobrança em três casos e salva a inscrição como `pending` com `amountPaid = 0`, deixando o total inteiro como saldo devedor:
 
 - **Adicionar participante pela equipe.** O corpo traz um `personId` que não é o do chamador, sem `guestInfo`, e o chamador tem `registrations.edit` naquela igreja. A pessoa precisa existir (404 caso contrário), o filtro de membros do domicílio é ignorado e nenhum cartão é cobrado.
 - **Sem gateway.** A igreja não tem gateway de doações (`hasGateway` verifica `gateway.loadAll`). A etapa de pagamento do B1App mostra **Inscrever e pagar depois** no lugar do formulário de cartão.
+- **Pagar depois.** O corpo envia `payLater: true` e a opção `allowPayLater` do evento está ativa. Com gateway e `allowPayLater` desativada, `payLater` é recusado com 400. O B1App mostra o botão **Inscrever e pagar depois** ao lado do formulário de cartão somente quando `allowPayLater` está ativa.
 
 Inscrições pagas de convidados (sem `au.id`) precisam trazer um `captchaPass` de `POST /giving/donate/captcha-verify`. O `CaptchaPass.verify` (agora em `shared/helpers`) roda logo antes da cobrança, de modo que inscrições na lista de espera e gratuitas não são afetadas. Quando `CAPTCHA_ENFORCE=true` e o passe está ausente ou é inválido, a nova inscrição é desfeita com `deleteCascade()` e a chamada retorna 403. O `RegistrationPaymentForm` do B1App mostra a caixa do reCAPTCHA para convidados e envia o passe junto com o salvamento do cartão e com a inscrição.
+
+## Pagamentos offline e reembolsos {#offline-payments-and-refunds}
+
+A movimentação de dinheiro da equipe fora do checkout passa por três rotas `registrations.edit`. `RegistrationPaymentHelper` concentra a matemática, para que o controller e o `registrationCommerce.ts` do B1Admin concordem sobre o que é permitido.
+
+- **Pagamento offline** (`POST /:id/payments`, corpo `{ amount, method, checkNumber? }`). `method` é `cash`, `check` ou `other`; o número do cheque é guardado em `transactionId`. O valor precisa ser positivo, ter no máximo duas casas decimais e não exceder o saldo devido (o excedente nunca é registrado). Recusado para inscrições `cancelled` e `waitlisted`. Grava uma linha `kind: "payment"` e aplica `statusAfterPayment()`, de modo que `pending` passa a `confirmed` quando paga integralmente.
+- **Reembolso offline** (`POST /:id/refunds`). Mesmo corpo; limitado a `amountPaid`; grava uma linha `kind: "refund"` sem chamada ao gateway.
+- **Reembolso pelo gateway** (`POST /payments/:paymentId/refund`, corpo `{ amount }`). Somente para uma cobrança online (`isGatewayPayment`: não é reembolso, tem `provider` e `transactionId`, e foi bem-sucedida). O valor é limitado por `refundableForPayment()`: a cobrança menos os reembolsos anteriores com o mesmo `transactionId`, e nunca mais que o `amountPaid` líquido. O controller encontra o gateway da igreja para aquele provedor que `GatewayService.supportsRefund()`, reserva uma linha de reembolso `pending` de forma atômica (`reservePendingRefund`, que também bloqueia um segundo reembolso em andamento por 15 minutos) e então chama o mesmo caminho `GatewayService.refundDonation` que as doações usam, com o valor e uma chave de idempotência `registration-refund-{rowId}`. Em caso de falha, a linha reservada é excluída e nada é registrado; em caso de sucesso, a linha é marcada como `succeeded` e o `amountPaid` é reduzido com uma tentativa de comparação e troca (`updatePaidIfUnchanged`).
+
+Todas as três rejeitam uma linha idêntica reenviada em até 60 segundos como envio duplicado (409), atualizam `amountPaid` com comparação e troca, e devolvem a inscrição com os pagamentos atualizados. Reembolsos nunca alteram o `status`. O handler `charge.refunded` do webhook de doações nunca grava em `registrationPayments`, então um reembolso de inscrição não pode ser registrado duas vezes.
+
+## E-mails e lembretes de saldo {#emails-and-balance-reminders}
+
+`RegistrationHelper` envia todos os e-mails de inscrição por meio do `TransactionalEmailHelper`:
+
+- **Confirmação** (`sendConfirmationEmail`) ao se inscrever, inclusive inscrições na lista de espera. Quando o evento tem uma `confirmationMessage`, `confirmationMessageHtml()` acrescenta essa mensagem com escape de HTML e quebras de linha convertidas em `<br>`, exceto para inscrições `waitlisted`. A mensagem fica de fora das respostas públicas anônimas do evento.
+- **Lembrete de saldo** (`sendBalanceReminderEmail`) enviado por `POST /event/:eventId/balance-reminders`. Os destinatários são inscrições `pending` ou `confirmed` com `personId` e saldo positivo; o e-mail da pessoa é carregado pelo gateway de membership, e as pessoas sem e-mail são ignoradas. O e-mail lista total, pago e saldo na moeda da igreja e leva a Minhas inscrições (`/mobile/registrations` no site B1 da igreja). Nada registra que um lembrete foi enviado; a resposta é `{ sent }`.
+- **Cancelamento** (`sendCancellationEmail`) ao cancelar, e **disponibilidade na lista de espera** na promoção (abaixo).
+
+## Cancelamento, restauração e exclusão {#cancellation-restore-and-delete}
+
+- **Cancelar** (`POST /:id/cancel`). O inscrito ou a equipe com `registrations.edit`; um inscrito é recusado com 403 quando `allowSelfCancel` do evento é `false`. Linhas já canceladas retornam 400, então a transição acontece uma única vez: o status vira `cancelled`, `cancelledDate` é definido, `registration.cancelled` é emitido por `WebhookDispatcher` com a mesma forma de `registration.created` (também exposto como o gatilho de fluxo de trabalho "Evento · Inscrição cancelada" em `EventTriggerHelper`), o e-mail de cancelamento é enviado e a inscrição mais antiga da lista de espera é promovida. As linhas de pagamento são mantidas.
+- **Restaurar** (`POST /:id/restore`, `registrations.edit`). Somente a partir de `cancelled`. Verifica, nesta ordem: ninguém na inscrição está em outra inscrição ativa (409 `already-registered`); capacidade do evento via `RegistrationRepo.restoreWithCapacityCheck`, uma atualização atômica no mesmo estilo do idioma de inserção (409 `event-full`); depois a capacidade por tipo e o `maxUses` do cupom, desfazendo a restauração com 409 `type-full` ou `coupon-max-uses` se algum estiver excedido. O status restaurado é `pending` quando há saldo devido e `confirmed` caso contrário, e `cancelledDate` é limpo. A restauração não promove nem envia e-mail.
+- **Excluir** (`DELETE /:id`, `registrations.edit`). Recusado com 409 `registration-has-payments` quando a inscrição tem qualquer linha em `registrationPayments`, para que o livro-razão nunca seja apagado; a equipe cancela em vez disso. Caso contrário, `deleteCascade()` e promoção da lista de espera.
 
 ## Ciclo de vida da lista de espera
 
@@ -140,9 +176,9 @@ Um aumento de capacidade não promove ninguém automaticamente — a equipe usa 
 
 ## Superfícies do cliente
 
-- **Assistente do B1App** — um único hook compartilhado, `B1App/src/components/registration/useEventRegistration.ts`, comanda tanto o componente do site (`components/registration/EventRegister.tsx`) quanto a tela do portal móvel (`app/[sdSlug]/mobile/components/screens/EventRegisterPage.tsx`) pelas etapas `info → members → selections → questions → payment → confirm` (as etapas do meio aparecem somente quando o evento tem opções, um formulário anexado ou um total maior que zero). As etapas de informações/membros mostram seletores por tipo de participante com estados de capacidade restante e esgotado ao vivo; o pagamento (`RegistrationPaymentForm.tsx`) mostra o resumo do pedido, a entrada de código de desconto e — para membros conectados — os métodos de pagamento salvos pelo registro de provedores do apphelper, com convidados tokenizando um novo cartão. A tela **Inscrições** do mobile (`screens/RegistrationsPage.tsx`) é Minhas inscrições: situação, saldo devedor, Concluir pagamento (`POST /:id/pay`), Editar (`PUT /:id` — contato, tipos de membro, quantidades de opções) e Cancelar.
-- **Configurações no B1Admin** — `B1Admin/src/registrations/components/RegistrationSettingsEdit.tsx` adiciona o interruptor Ativar lista de espera e acordeões para Tipos de participante, Opções e Códigos de desconto (`RegistrationTypesEdit.tsx` / `RegistrationSelectionsEdit.tsx` / `RegistrationCouponsEdit.tsx`), todos com CRUD nas rotas `/types`, `/selections`, `/coupons`.
-- **Lista de inscritos no B1Admin** — `B1Admin/src/registrations/RegistrationDetailsPage.tsx`: coluna de Tipo por participante, coluna Pago/Total com selo de saldo, contadores por tipo, uma janela de detalhes de pagamentos (`RegistrationDetailDialog.tsx`, a partir de `GET /payments/:registrationId`), a ação de linha Promover da lista de espera e a exportação em CSV, incluindo tipos de participante, opções, pago/total/saldo e respostas às perguntas.
+- **Assistente do B1App** — um único hook compartilhado, `B1App/src/components/registration/useEventRegistration.ts`, comanda tanto o componente do site (`components/registration/EventRegister.tsx`) quanto a tela do portal móvel (`app/[sdSlug]/mobile/components/screens/EventRegisterPage.tsx`) pelas etapas `info → members → selections → questions → payment → confirm` (as etapas do meio aparecem somente quando o evento tem opções, um formulário anexado ou um total maior que zero). Para um usuário conectado, o hook chama `GET /event/:eventId/household` e marca os membros do domicílio já inscritos (eles não podem ser marcados, e a etapa de informações não avança se o próprio usuário já estiver inscrito). Marcar um membro do domicílio pré-seleciona o primeiro tipo cuja faixa `minAgeYears`/`maxAgeYears` combina com a data de nascimento; tipos sem faixa nunca são selecionados automaticamente. As etapas de informações/membros mostram seletores por tipo de participante com estados de capacidade restante e esgotado ao vivo. O hook também calcula `dueNow` com a mesma regra de sinal do servidor. O pagamento (`RegistrationPaymentForm.tsx`) mostra o resumo do pedido, **Devido hoje** / **Saldo a pagar depois** quando `dueNow` é menor que o total, a entrada de código de desconto e, para membros conectados, os métodos de pagamento salvos pelo registro de provedores do apphelper, com convidados tokenizando um novo cartão; o cartão é cobrado em `dueNow`. Quando a opção `allowPayLater` do evento está ativa, um botão **Inscrever e pagar depois** envia com `payLater: true`. A tela **Inscrições** do mobile (`screens/RegistrationsPage.tsx`) é Minhas inscrições: situação, saldo devido, Concluir pagamento (`POST /:id/pay`), Editar (`PUT /:id` — contato, tipos de membro, quantidades de opções), **Responder perguntas** (exibida quando o evento tem um `formId` e a inscrição não tem `formSubmissionId`; salva o envio e depois o vincula com um `PUT` que carrega somente `formSubmissionId`) e Cancelar (oculto quando `allowSelfCancel` do evento é `false`).
+- **Configurações no B1Admin** — `B1Admin/src/registrations/components/RegistrationSettingsEdit.tsx` concentra as chaves do evento (Ativar lista de espera, `allowSelfCancel`, `allowPayLater`) e a Mensagem de confirmação, além de acordeões para Tipos de participante (com Sinal e Idade mín./máx.), Opções e Códigos de desconto (`RegistrationTypesEdit.tsx` / `RegistrationSelectionsEdit.tsx` / `RegistrationCouponsEdit.tsx`), todos com CRUD nas rotas `/types`, `/selections`, `/coupons`. `CopyRegistrationSetupDialog.tsx` copia a capacidade, a flag de lista de espera, as tags e o formulário de outro evento com inscrições para este, e também cria como novas linhas os tipos, as opções e os cupons dele, pulando qualquer um cujo nome (ou código) já exista aqui; ele roda inteiramente no cliente, sobre as rotas existentes.
+- **Lista de inscritos no B1Admin** — `B1Admin/src/registrations/RegistrationDetailsPage.tsx`: coluna de Tipo por participante, coluna Pago/Total com selo de saldo, contadores por tipo, filtros por status, tipo, saldo devido e sem resposta feitos no cliente, ações de linha Cancelar / Restaurar / Excluir / Promover, **Enviar lembrete de saldo** e exportação em CSV das linhas filtradas, incluindo tipos de participante, opções, pago/total/saldo e respostas às perguntas. `RegistrationDetailDialog.tsx` mostra o livro-razão de `GET /:id`, edita membros e quantidades de opções por `PUT /:id`, e abre `RegistrationPaymentDialog.tsx` para **Registrar pagamento**, **Registrar reembolso** e **Reembolsar** por cobrança (gateway), controlados no cliente por `Registrations Edit` para corresponder ao servidor. `RegistrationsPage.tsx` divide a lista de eventos em Próximos e Anteriores no cliente (um evento recorrente continua como próximo enquanto sua RRULE tiver uma data futura).
 
 Consultas entre módulos (localizar ou criar a pessoa convidada, carregar a igreja para os e-mails) passam por `getMembershipModuleGateway()` — o módulo de conteúdo nunca lê as tabelas de membership diretamente.
 
@@ -150,5 +186,5 @@ Consultas entre módulos (localizar ou criar a pessoa convidada, carregar a igre
 
 - [Doações](./giving.md) — a abstração de gateway, o registro de provedores e o modelo de tokenização que esta funcionalidade reutiliza
 - [Endpoints de Content](../api/endpoints/content.md) — a superfície REST do módulo de conteúdo
-- [Webhooks](../api/webhooks.md) — o evento `registration.created`
+- [Webhooks](../api/webhooks.md) — os eventos `registration.created` e `registration.cancelled`
 - [Estrutura do módulo](../api/module-structure.md) — como o módulo de conteúdo é organizado no servidor

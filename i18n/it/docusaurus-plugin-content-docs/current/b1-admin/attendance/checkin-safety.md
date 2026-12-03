@@ -37,7 +37,7 @@ La stessa sezione **Capacità del Check-In** sul gruppo include regole di staffi
 
 I volontari contano verso queste regole quando si registrano con il tipo **Volontario** al chiosco (vedere [Tipi di Check-In](#check-in-types) di seguito).
 
-### Scelta tra Avvertimento e Blocco
+### Scelta tra Avvertimento e Blocco {#choosing-warn-vs-block}
 
 Come vengono applicate rigorosamente le proporzioni è un'impostazione a livello di chiesa:
 
@@ -52,14 +52,14 @@ La capacità e la chiusura per check-in sono sempre limiti vincolanti -- la scel
 
 ## Tipi di Check-In {#check-in-types}
 
-Ogni check-in registra se la persona è un **Membro**, un **Ospite**, o un **Volontario**. Il tipo viene scelto con chip sulla schermata del nucleo familiare del chiosco (Membro è il valore predefinito). I tipi alimentano le regole di sicurezza -- i volontari forniscono copertura della proporzione, e gli ospiti contano contro la Capacità ospiti della stanza.
+Ogni check-in registra se la persona è un **Membro**, un **Ospite**, o un **Volontario**. Il tipo viene scelto con chip sulla schermata del nucleo familiare del chiosco (Membro è il valore predefinito); in una [postazione presidiata](../../b1-checkin/getting-started/admin-settings.md) il volontario che gestisce il chiosco lo sceglie. I tipi alimentano le regole di sicurezza -- i volontari forniscono copertura della proporzione, e gli ospiti contano contro la Capacità ospiti della stanza.
 
 ## Indicazioni su età e grado della stanza {#age-and-grade-room-guidance}
 
 Potete dare a ogni stanza limiti di età o grado in modo che il chiosco guidi le famiglie nelle stanze appropriate:
 
 - Nelle impostazioni del gruppo, utilizzate la sezione **Età e grado** per impostare l'età minima/massima (anni e mesi) e/o il grado per la stanza.
-- Al chiosco, le stanze per le quali un bambino si qualifica sono evidenziate e le stanze per le quali non si qualificano sono attenuate. Una stanza attenuata può comunque essere scelta con una conferma dello staff -- la guida non blocca mai.
+- Al chiosco, le stanze per le quali un bambino si qualifica sono evidenziate e le stanze per le quali non si qualificano sono attenuate. Una stanza attenuata può comunque essere scelta con una conferma dello staff -- la guida non blocca mai. Il chiosco contrassegna ogni stanza come **Idonea**, **Fuori fascia d'età** o **Chiusa**; vedere [Indicazioni su età e grado](../../b1-checkin/check-in/group-assignment.md#age-and-grade-guidance).
 
 I gradi si rinnovano nella vostra data di **promozione di grado della chiesa**:
 
@@ -78,11 +78,13 @@ Ogni nucleo familiare può avere un elenco di persone che sono -- o non sono -- 
 
 Fate clic sul chip di stato di una persona sulla scheda per passare tra Autorizzata e Non autorizzata.
 
+Quando una persona autorizzata al ritiro è stata aggiunta dalla ricerca di persone (quindi è collegata a una scheda persona), il suo numero di telefono compare sotto il nome nella scheda **Ritiro**: il cellulare, oppure il telefono di casa o di lavoro se non c'è un cellulare. Fate clic per chiamare. Le persone aggiunte solo con il nome non mostrano alcun telefono.
+
 :::tip
 Aggiungete foto alle persone autorizzate al ritiro ogni volta che è possibile -- la schermata di check-out mostra la foto in modo che i volontari possano verificare visivamente la persona davanti a loro.
 :::
 
-## Page-a-Parent e Emergency Broadcast
+## Page-a-Parent e Emergency Broadcast {#page-a-parent-and-emergency-broadcast}
 
 Entrambe le funzioni inviano messaggi di testo attraverso il provider di messaggistica connesso della vostra chiesa -- non c'è alcun servizio SMS integrato, quindi uno dei provider supportati deve essere configurato prima.
 
@@ -92,6 +94,13 @@ Entrambe le funzioni inviano messaggi di testo attraverso il provider di messagg
 Le persone che hanno rinunciato ai messaggi di testo, o che non hanno un numero di cellulare in archivio, vengono saltate automaticamente -- il chiosco segnala quanti messaggi sono stati inviati e quanti sono stati saltati.
 
 Vedere la procedura dettagliata dal lato del chiosco in [Check-Out e sicurezza dei bambini](../../b1-checkin/check-in/checking-out.md).
+
+## Revisione dei check-out
+
+In una postazione presidiata, il personale trova la famiglia tramite il codice di sicurezza, oppure tramite cognome o numero di telefono quando manca l'etichetta del ritiro, e può far uscire alcuni bambini mentre altri restano. Ogni check-out registra l'orario e chi ha ritirato il bambino. Il personale può consultare questi dati in B1 Admin:
+
+- **Oggi, per stanza** -- Nella pagina Presenze, fate clic su **Oggi** accanto a una stanza per vedere chi è ancora presente e chi è stato ritirato. Vedere [Vedere chi è in una stanza oggi](index.md#seeing-who-is-in-a-room-today).
+- **Per sessione o persona** -- L'elenco presenze della sessione e la cronologia presenze di ogni persona mostrano **Registrato da**, **Check-out** e **Ritirato da**. Vedere [Dettagli del check-in](recording-attendance.md#check-in-details).
 
 ## Articoli correlati
 

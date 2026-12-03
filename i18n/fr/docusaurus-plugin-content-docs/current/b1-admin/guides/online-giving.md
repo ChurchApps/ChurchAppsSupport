@@ -28,6 +28,7 @@ Suivez le guide [Fonds](../donations/funds.md) pour configurer vos catégories d
 1. Dans le [menu Jump](../introduction.md#getting-around-with-the-jump-menu), choisissez **Dons > Fonds** et cliquez sur **Ajouter un fonds**
 2. Créez vos fonds les plus courants (par exemple « Fonds général », « Fonds de construction », « Missions »)
 3. Cochez **Déductible d'impôt** pour les fonds dont les dons doivent figurer sur les relevés de fin d'année, et laissez **Visible pour les donateurs** cochée pour les fonds que les donateurs doivent pouvoir choisir en ligne
+4. Facultatif : ajoutez une **Description** à chaque fonds. Les donateurs la voient sous le fonds dans le formulaire de don
 
 :::tip
 Vous pouvez ajouter d'autres fonds à tout moment. Commencez par vos catégories de dons les plus courantes.
@@ -58,7 +59,8 @@ Suivez les guides [Configuration des dons en ligne](../donations/online-giving-s
 1. Ajouter un onglet **Don** à votre site B1.church (ou un élément **Don** à une page dans le générateur de site web)
 2. Votre adresse de dons sera : `https://yoursubdomain.b1.church/donate`
 3. Les membres peuvent donner sans se connecter (page publique) ou se connecter pour enregistrer leurs modes de paiement et consulter leur historique de dons
-4. Pour diriger les donateurs directement vers un fonds, cliquez sur **Lien de don** pour ce fonds dans **Dons > Fonds** afin de copier un lien (ou de télécharger un code QR) avec le fonds et le montant préremplis
+4. Pour diriger les donateurs directement vers un fonds, cliquez sur **Lien de don** pour ce fonds dans **Dons > Fonds** afin de copier un lien (ou de télécharger un code QR) avec le fonds et le montant préremplis. Pour un lien vers la page de dons elle-même, cliquez sur **Lien de la page de dons** en haut de la page Fonds
+5. Cochez **Commencer par un don récurrent** dans l'une ou l'autre boîte de dialogue pour que le formulaire s'ouvre sur **Récurrent**, par exemple pour un appel « donner chaque mois » (voir [Liens qui commencent par un don récurrent](../donations/online-giving-setup.md#links-that-start-on-a-recurring-gift))
 
 ## Étape 4 : Effectuer un don test {#step-4-make-a-test-donation}
 
@@ -102,6 +104,8 @@ Votre église accepte maintenant les dons en ligne. Les membres peuvent donner p
 ## Articles connexes {#related-articles}
 
 - [Fonds](../donations/funds.md) — créer et gérer les catégories de dons
+- [Réglages des dons](../donations/giving-settings.md) — chaque fournisseur, frais et champ de relevé, y compris l'interrupteur **Frais de transaction** qui exige que les donateurs couvrent les frais
+- [Dons récurrents échoués](../donations/failed-gifts.md) — ce qui se passe lorsqu'une carte récurrente est refusée
 - [Lots](../donations/batches.md) — regrouper les dons
 - [Enregistrer des dons](../donations/recording-donations.md) — saisir manuellement les dons en espèces et par chèque
 - [Importation Stripe](../donations/stripe-import.md) — importer les transactions en ligne dans B1 Admin

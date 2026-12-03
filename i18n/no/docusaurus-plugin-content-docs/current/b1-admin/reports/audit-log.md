@@ -29,7 +29,7 @@ Revisjonsloggen registrerer alle viktige handlinger og endringer i kirkeadminist
    - **Handling** -- Hva som ble gjort (f.eks. Gave lagret, Innlogging vellykket, Notat oppdatert).
    - **Enhet** -- Typen og ID-en til registreringen som ble berørt.
    - **IP-adresse** -- IP-adressen til brukeren som utførte handlingen.
-4. Klikk på pilen i starten av en rad for å se detaljene: en tabell med hvert endret felt, med **gammel verdi** og **ny verdi**, eller den **slettede registreringen** ved sletting.
+4. Klikk på pilen i starten av en rad for å se detaljene: en tabell med hvert endret felt, med **gammel verdi** og **ny verdi** (endrede felt er uthevet), eller den **slettede registreringen** ved sletting. Hvis B1 ikke har en tidligere oppføring for den registreringen, står det **No previous entry found; showing submitted values only.** Svært store endringer lagres forkortet og merkes **Details were truncated and this entry cannot be undone.**
 
 ## Filtrere loggen {#filtering-the-log}
 
@@ -45,6 +45,7 @@ Bruk filtrene øverst på siden for å begrense resultatene:
   - **Grupper** -- Handlinger for gruppeadministrasjon.
   - **Skjemaer** -- Aktivitet for innsendte skjemaer.
   - **Innstillinger** -- Endringer i konfigurasjon.
+  - **Security** -- Endringer av kontosikkerhet, som at tofaktorinnlogging slås på, av eller tilbakestilles, passord- og e-postendringer, og innlogging som en annen bruker.
 - **Startdato** -- Vis oppføringer fra og med denne datoen.
 - **Sluttdato** -- Vis oppføringer frem til og med denne datoen.
 
@@ -57,9 +58,25 @@ Kategorien for hver oppføring vises som en brikke med farge for rask identifise
 - **login** -- Blå brikke. Registrerer vellykkede og mislykkede innloggingsforsøk.
 - **person** -- Blå brikke. Registrerer opprettelse, oppdatering og sletting av personregistreringer.
 - **permission** -- Rød brikke. Registrerer når tilganger gis eller fjernes.
+- **security** -- Rød brikke. Registrerer endringer i kontosikkerhet (se nedenfor).
 - **donation** -- Grønn brikke. Registrerer endringer i gaveregistreringer.
 - **form** -- Oransje brikke. Registrerer aktivitet for innsendte skjemaer.
 - **group**, **settings** og andre kategorier (for eksempel **userchurch**) -- Grå brikke.
+
+## Sikkerhetsoppføringer {#security-entries}
+
+Velg **Security** i filteret **Kategori** for å gå gjennom endringer i hvordan folk logger inn. Disse oppføringene viser et lesbart navn i kolonnen **Handling**:
+
+- **Tofaktorinnlogging slått på**
+- **Tofaktorinnlogging slått av**
+- **Tofaktorinnlogging tilbakestilt**
+- **Passord endret**
+- **E-post endret**
+- **Logget inn som en annen bruker** -- noen logget inn i B1 som en annen bruker.
+
+:::tip
+Gå gjennom kategorien **Security** etter at en medarbeider har sluttet, eller hvis du mistenker at en konto er misbrukt. En passordendring eller e-postendring du ikke kjenner igjen, er verdt å følge opp med personen.
+:::
 
 ## Notathistorikk for personer og grupper {#note-history-on-people-and-groups}
 
@@ -71,6 +88,10 @@ Hvis du kan åpne revisjonsloggen, ser du også en oversikt over endrede notater
 4. I kolonnen **Enhet** kobler ID-en til et person- eller gruppenotat tilbake til notatene for den personen eller gruppen.
 
 Ansatte som ikke kan åpne revisjonsloggen ser notatlisten uten disse markørene.
+
+## Massehandlinger og importer {#bulk-actions-and-imports}
+
+Endringer gjort av en massehandling for personer eller en import fra B1 Transfer skrives til loggen én registrering om gangen, merket med batchen de hører til. For å se dem gruppert, eller for å angre hele batchen innen 30 dager, bruk siden [Batcher](../settings/batches.md) under **Innstillinger**; dialogen **View Results** der lister de samme oppføringene, og en vellykket angring skriver en tilsvarende *undone*-oppføring her for hver gjenopprettet registrering.
 
 ## Eksportere loggen {#exporting-the-log}
 

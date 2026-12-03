@@ -1,13 +1,13 @@
 ---
 title: "API-Schlüssel"
-description: "Erstelle, begrenze und widerrufe B1-API-Schlüssel in B1 Admin für Server-Skripte sowie Zapier-, Make- oder Google-Sheets-Konnektoren, ohne einen vollständigen OAuth-Ablauf."
+description: "Erstelle, begrenze und widerrufe B1-API-Schlüssel in B1 Admin für serverseitige Skripte und Konnektoren wie Zapier, ohne einen vollständigen OAuth-Ablauf einrichten zu müssen."
 ---
 
 # API-Schlüssel
 
 <div class="article-intro">
 
-API-Schlüssel (persönliche Zugriffstoken) sind der einfachste Weg, sich von einem serverseitigen Skript, einem Drittanbieter-Konnektor (Zapier, Make, Google Sheets) oder überall dort gegen die B1-API zu authentifizieren, wo ein vollständiger OAuth-Ablauf übertrieben wäre. Ein Schlüssel ist an eine bestimmte Person in einer bestimmten Gemeinde gebunden und erbt deren Berechtigungen, eingeschränkt durch eine optionale Menge von Scopes.
+API-Schlüssel (persönliche Zugriffstoken) sind der einfachste Weg, sich von einem serverseitigen Skript, einem Drittanbieter-Konnektor wie Zapier oder überall dort gegen die B1-API zu authentifizieren, wo ein vollständiger OAuth-Ablauf übertrieben wäre. Ein Schlüssel ist an eine bestimmte Person in einer bestimmten Gemeinde gebunden und erbt deren Berechtigungen, eingeschränkt durch eine optionale Menge von Scopes.
 
 </div>
 
@@ -68,7 +68,7 @@ Ein Scope **schränkt ein**, was ein Schlüssel tun kann -- er kann nie eine Ber
 `write`-Scopes umfassen implizit den entsprechenden `read`-Scope. Server- und Domain-Administratorrechte werden bewusst nicht als Scopes angeboten -- ein eingeschränktes Zugangsdatum kann sich nie zur Website-Administration erheben.
 
 :::tip
-Wenn du den Schlüssel zum Registrieren von Webhooks verwenden willst (z. B. für eine Zapier- oder Make-Integration), braucht der Schlüssel `settings:write`. Ein Schlüssel mit nur `people:read` scheitert bei `POST /membership/webhooks` stillschweigend mit 403.
+Wenn du den Schlüssel zum Registrieren von Webhooks verwenden willst (z. B. für eine Zapier-Integration), braucht der Schlüssel `settings:write`. Ein Schlüssel mit nur `people:read` scheitert bei `POST /membership/webhooks` stillschweigend mit 403.
 :::
 
 ## Einen Schlüssel verwenden {#using-a-key}
@@ -98,7 +98,7 @@ Ein widerrufener Schlüssel ist sofort ungültig -- es gibt keine Schonfrist.
 ## Bewährte Vorgehensweisen {#best-practices}
 
 - **Ein Schlüssel pro Integration.** Wird etwas kompromittiert, widerrufst du nur einen Schlüssel, ohne die anderen zu unterbrechen.
-- **Die engsten Scopes wählen, die funktionieren.** Ein Google-Sheets-Export braucht nur `people:read`, nicht `settings:write`.
+- **Die engsten Scopes wählen, die funktionieren.** Ein Skript, das nur Personen liest, braucht nur `people:read`, nicht `settings:write`.
 - **Den Schlüssel an ein Dienstkonto binden, nicht an einen echten Mitarbeiter.** Verlässt ein Mitarbeiter die Gemeinde, endet sein B1-Zugang -- und mit ihm alle Schlüssel, die unter seiner Identität erstellt wurden.
 - **Schlüssel in einem Geheimnis-Manager speichern** (Umgebungsvariablen deines Hosting-Anbieters, AWS Secrets Manager usw.) -- niemals in der Quellcodeverwaltung.
 - **Schlüssel rotieren**, wenn du einen Verlust vermutest: einen neuen Schlüssel erstellen, die Integration aktualisieren und dann den alten löschen.
@@ -112,4 +112,4 @@ API-Schlüssel eignen sich, wenn **deine Gemeinde die einzige ist, die die Integ
 | Wer installiert es | Ein Gemeindeadministrator | Jeder Gemeindeadministrator autorisiert die App |
 | Auth-Header | `Authorization: Bearer cak_…` | `Authorization: Bearer <jwt>` |
 | Lebensdauer des Tokens | Bis zum Widerruf | Zugriff ca. 7 Tage, Refresh ca. 90 Tage |
-| Am besten für | Interne Skripte, Zapier-/Make-/Sheets-Konnektoren | Mandantenfähige Drittanbieter-Apps |
+| Am besten für | Interne Skripte, Konnektoren wie Zapier | Mandantenfähige Drittanbieter-Apps |

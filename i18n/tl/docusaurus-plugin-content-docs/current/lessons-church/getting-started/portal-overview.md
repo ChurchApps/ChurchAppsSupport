@@ -1,6 +1,6 @@
 ---
 title: "Pangkalahatang-tanaw ng Portal"
-description: "Libutin ang portal ng Lessons.church para makita ang mga silid-aralan, suriin ang mga nakaiskedyul na aralin, mag-set up ng mga feed link, at makarating sa mga External Provider at mga kasangkapan ng Admin."
+description: "Libutin ang Lessons.church portal: ang pahinang Schedules na may Classrooms at Lesson Schedule, ang pahinang External Providers, ang link ng Admin, at ang user menu."
 ---
 
 # Pangkalahatang-tanaw ng Portal
@@ -19,39 +19,46 @@ Pagkatapos mag-log in sa Lessons.church, madadala ka sa **Portal** -- ang dashbo
 
 </div>
 
+## Paghanap sa Portal
+
+Pagkatapos mag-log in, mapupunta ka sa portal. Mula sa kahit saang pahina ng pampublikong site, i-click ang pangalan mo sa kanang itaas para buksan ang user menu. Naglalaman ito ng **Schedules** (ang portal), **Admin** kung mayroon kang permiso sa pag-edit ng nilalaman, at **Logout**.
+
 ## Ano ang Makikita Mo
 
 Nagbubukas ang portal sa pahinang **Classroom Management**, na nahahati sa dalawang pangunahing bahagi:
 
-- **Classrooms** (sa kanang bahagi) -- Listahan ng mga silid-aralan ng iyong simbahan. I-click ang pangalan ng silid-aralan para makita ang mga nakaiskedyul nitong aralin. Maaari ka ring magdagdag ng bagong silid-aralan o mag-edit ng mga umiiral na mula rito.
-- **Lesson Schedule** (sa kaliwang bahagi) -- Kapag napili mo na ang isang silid-aralan, ipinapakita ng bahaging ito ang mga aralin na nakaiskedyul para dito. Kung wala ka pang na-set up na silid-aralan, makakakita ka ng video ng mga tagubilin sa pag-set up para matulungan kang makapagsimula.
+- **Classrooms** (sa kanang bahagi) -- Listahan ng mga silid-aralan ng iyong simbahan. I-click ang pangalan ng silid-aralan para makita ang mga nakaiskedyul nitong aralin. Bawat row ay may icon na **Subscribe to feed** (RSS) at icon na **Edit classroom** (lapis), at ang header ng kahon ay may button na **Add**.
+- **Lesson Schedule** (sa kaliwang bahagi) -- Kapag napili mo na ang isang silid-aralan, nakalista rito ang mga aralin na nakaiskedyul para dito, kasama ang **Add Schedule** sa header nito. Bago ka pa pumili ng silid-aralan, nagpapakita ito ng video na **Setup Instructions**.
+
+Sa ibaba ng dalawang kahon, makikita ang mga link para i-download ang FreePlay TV app at ang B1 mobile app.
 
 ## Ano ang Maaari Mong Gawin mula sa Portal
 
 Mula sa portal, maaari mong:
 
-1. **Pamahalaan ang mga silid-aralan** -- Magdagdag, mag-edit, o mag-alis ng mga silid-aralan. Maaaring i-link ang bawat silid-aralan sa isang volunteer team (para makita nila ang mga paparating na aralin sa B1 app) at sa isang parent/student group (para ma-access nila ang mga kamakailang aralin). Ang mga simbahang gumagamit pa rin ng landas ng iskedyul ng silid-aralan na ito ay binubuksan ng mga magulang ang pahina ng silid-aralan (nang walang `?upcoming=1`) para makita ang mga materyales na maaaring iuwi. Ang mga simbahang gumagamit ng uri ng plano ng B1Admin ay makikita ang take-home card sa pahina ng kaugnay na grupo sa B1 sa halip.
-2. **Tingnan at pamahalaan ang mga nakaiskedyul na aralin** -- Tingnan kung aling mga aralin ang paparating para sa bawat silid-aralan at gumawa ng mga pagbabago kung kinakailangan.
-3. **Mag-subscribe sa mga feed ng silid-aralan** -- I-click ang icon ng feed sa tabi ng silid-aralan para makakuha ng URL ng playlist feed na magagamit mo sa mga katugmang app.
-4. **I-access ang External Providers** -- Gamitin ang pahinang **External Providers** para i-configure ang mga third-party na pinagmumulan ng nilalaman na sumusuporta sa Open Lesson Format. Pinapayagan nito na magdala ng mga aralin mula sa ibang provider, lampas sa built-in na aklatan ng Lessons.church.
-5. **I-access ang Admin area** -- Kung mayroon kang admin permissions, makikita mo ang opsyong **Admin** sa navigation. Pinapayagan ng admin area na pamahalaan ang mga programa, pag-aaral, at aralin sa antas ng nilalaman.
+1. **Pamahalaan ang mga silid-aralan** -- Magdagdag, mag-edit, o mag-alis ng mga silid-aralan, at i-link ang bawat isa sa isang volunteer team ng B1 (para makita ng mga miyembro ng team ang mga paparating na aralin sa B1 app) at sa isang parent/student group (para makita ng mga miyembro ang mga kamakailang aralin). Tingnan ang [Pag-set Up ng mga Silid-aralan](../classrooms/setting-up-classrooms.md).
+2. **Tingnan at pamahalaan ang mga nakaiskedyul na aralin** -- Tingnan kung aling mga aralin ang paparating para sa bawat silid-aralan, magdagdag ng bago, at mag-edit o magbura ng mga entry. Tingnan ang [Pag-iskedyul ng mga Aralin](../classrooms/scheduling-lessons.md).
+3. **I-customize ang isang aralin** -- I-click ang **Customize** sa ilalim ng nakaiskedyul na aralin ng Lessons.church para alisin o ayusin ang pagkakasunod-sunod ng mga seksyon nito para sa silid-aralang ito. Tingnan ang [Pag-customize ng mga Aralin](../customization/customizing-lessons.md).
+4. **Kunin ang mga link at feed ng silid-aralan** -- I-click ang icon na **Subscribe to feed** para makuha ang pampublikong pahina ng silid-aralan, ang pahina ng paparating na aralin para sa mga guro, at ang playlist feed URL para sa digital signage. Tingnan ang [Mga Pahina ng Silid-aralan, Feed, at B1 Group](../classrooms/sharing-and-feeds.md).
+5. **Pamahalaan ang mga external provider** -- Gamitin ang pahinang **External Providers** para magdagdag ng mga third-party na pinagmumulan ng nilalaman na nagpa-publish sa Open Lesson Format. Tingnan ang [Mga Third-Party Provider](../admin/third-party-providers.md).
+6. **Buksan ang Admin area** -- Kung mayroon kang permiso sa pag-edit ng nilalaman, lalabas ang opsyong **Admin**. Ang admin area ang lugar kung saan pinamamahalaan ng mga curriculum provider ang mga programa, pag-aaral, aralin, at file.
 
 ## Navigation
 
-Kasama sa navigation ng portal ang:
+Ang header ng portal ay may pangunahing menu na may **Home**, **Schedules**, at (para sa mga editor ng nilalaman) **Admin**. Sa ilalim ng **Schedules**, lumilipat ang secondary menu sa pagitan ng:
 
-- **Home** -- Bumalik sa pampublikong home page ng Lessons.church para mag-browse ng nilalaman.
-- **Schedules** -- Ang pangunahing view ng portal para sa pamamahala ng mga silid-aralan at iskedyul ng aralin.
-- **External Providers** -- I-configure ang mga third-party na provider ng aralin.
-- **Admin** -- Pamahalaan ang mga programa, pag-aaral, at nilalaman ng aralin (nakikita lamang kung mayroon kang admin permissions).
+- **Schedules** -- Ang pahinang Classroom Management na inilarawan sa itaas.
+- **External Providers** -- Ang pahinang **External Lesson Providers**.
+
+Sa ilalim ng **Admin**, nag-aalok ang secondary menu ng **Programs**, **Year Plans**, at **Add-ons**.
 
 :::info
-Lalabas lamang ang opsyong **Admin** kung nabigyan ng content editing permissions ang iyong account. Karamihan sa mga kawani ng simbahan ay gagamit ng pahinang **Schedules** at **External Providers** para sa pang-araw-araw na pamamahala.
+Kailangan ng permiso na mag-edit ng mga iskedyul para sa iyong simbahan ang **Schedules**, at kailangan ng permiso na mag-edit ng mga aralin ang **Admin**. Parehong ibinibigay sa B1 Admin ng administrator ng iyong simbahan. Karamihan sa mga kawani ng simbahan ay gagamit ng pahinang **Schedules** at **External Providers** para sa pang-araw-araw na pamamahala.
 :::
 
 ## Pagsisimula
 
-Kung ngayon ka pa lamang bumibisita sa portal at wala ka pang nagawang silid-aralan, simulan sa pag-click sa **Add First Classroom** sa panel ng mga silid-aralan. Bigyan ng pangalan ang iyong silid-aralan (halimbawa, "Preschool" o "3rd-5th Grade") at i-save ito. Mula roon, maaari mo nang simulan ang [pag-iskedyul ng mga aralin](../classrooms/scheduling-lessons.md).
+Kung ngayon ka pa lamang bumibisita sa portal at wala ka pang nagawang silid-aralan, simulan sa pag-click sa **Add First Classroom** sa kahon na **Classrooms**. Bigyan ng pangalan ang iyong silid-aralan (halimbawa, "Preschool" o "3rd-5th Grade") at i-save ito. Mula roon, maaari mo nang simulan ang [pag-iskedyul ng mga aralin](../classrooms/scheduling-lessons.md).
 
 ## Mga Kaugnay na Artikulo
 

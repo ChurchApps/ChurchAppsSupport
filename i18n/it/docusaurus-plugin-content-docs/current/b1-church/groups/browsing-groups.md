@@ -36,7 +36,7 @@ Tutti i gruppi pubblici della chiesa sono mostrati insieme. Usa i comandi sopra 
 
 Se nulla corrisponde, la pagina mostra "Nessun gruppo corrisponde ai filtri."
 
-La tua chiesa può anche collegare una pagina per una singola etichetta di gruppo, come `/groups/youth`, che elenca solo i gruppi con quell'etichetta.
+La tua chiesa può anche collegare una pagina per una singola etichetta di gruppo, come `/groups/youth`, che elenca solo i gruppi con quell'etichetta sotto un titolo come "Gruppi giovanili" ("Nessun gruppo trovato" se l'etichetta non corrisponde a nulla).
 
 ## Leggere le schede dei gruppi {#reading-group-cards}
 
@@ -60,13 +60,13 @@ Se cerchi un tipo specifico di gruppo, scegline prima la categoria dal filtro **
 
 La schermata **Gruppi** del portale membri elenca i gruppi di cui fai parte. L'intestazione indica quanti gruppi hai (e quante richieste di adesione sono in attesa).
 
-- **Cerca nei tuoi gruppi** -- Filtra i tuoi gruppi per nome.
+- **Cerca nei tuoi gruppi** -- Filtra i tuoi gruppi per nome. Mentre cerchi, ogni corrispondenza viene elencata sotto **I tuoi gruppi** ("Nessun risultato trovato." se non corrisponde nulla).
 - **I tuoi gruppi** -- I gruppi che apri più spesso, fino a cinque, ciascuno con orario e luogo di incontro. Tocca un gruppo per aprirlo.
 - **Altri gruppi** -- Tutti gli altri tuoi gruppi.
 - **Richieste in attesa** -- I gruppi a cui hai chiesto di unirti e che attendono l'approvazione di un leader. Vedi [Richiedere di unirsi a un gruppo](./join-requests.md).
-- **Eventi in programma** -- Eventi della chiesa che accettano iscrizioni, ciascuno con un link **Iscriviti**. Vedi [Iscriversi agli eventi](../events/registering.md).
+- **Eventi in programma** -- Eventi della chiesa che accettano iscrizioni, ciascuno con data e ora ("(Tutto il giorno)" per gli eventi di tutto il giorno) e un link **Iscriviti**. Vedi [Iscriversi agli eventi](../events/registering.md).
 
-Tocca **Trova un gruppo** per sfogliare tutti i gruppi della chiesa. Se non fai ancora parte di alcun gruppo, la schermata dice "Nessun gruppo ancora" con un pulsante **Sfoglia i gruppi**; se non hai effettuato l'accesso, ti chiede di accedere per vedere i tuoi gruppi, ma mostra comunque gli **Eventi in programma** della chiesa che accettano iscrizioni, così puoi iscriverti.
+Tocca **Trova un gruppo** in alto per sfogliare tutti i gruppi della chiesa. Se non fai ancora parte di alcun gruppo, la schermata dice "Nessun gruppo ancora" con un pulsante **Sfoglia i gruppi** al suo posto; se non hai effettuato l'accesso, ti chiede di accedere (con i pulsanti **Accedi** e **Sfoglia i gruppi**) per vedere i tuoi gruppi, ma mostra comunque gli **Eventi in programma** della chiesa che accettano iscrizioni, così puoi iscriverti. Sul computer, **Richieste in attesa** ed **Eventi in programma** si trovano in una colonna a destra dei tuoi gruppi.
 
 ## Prossimi passi {#next-steps}
 

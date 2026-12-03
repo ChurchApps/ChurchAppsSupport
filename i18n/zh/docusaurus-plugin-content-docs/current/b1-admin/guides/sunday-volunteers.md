@@ -23,7 +23,7 @@ description: "在 B1 Admin 中设置志愿者团队、每周礼拜计划、礼�
 
 将志愿者分组为团队，方便你按事工领域管理分工。团队位于服事区的某个事工之下。
 
-请按照[服事](../serving/index.md)和[小组成员](../groups/group-members.md)指南完成以下操作：
+请按照[事工、团队与计划类型](../serving/ministries-and-teams.md)和[小组成员](../groups/group-members.md)指南完成以下操作：
 
 1. 在[快速菜单](../introduction.md#getting-around-with-the-jump-menu)中，选择 **Serving > Plans**，点击 **Add Ministry** 建立事工（例如「主日早崇」）
 2. 选择该事工的标签页，点击 **Create Serving Team**（或 **New Serving Team**），添加团队，例如「敬拜团队」、「音响与媒体」、「迎宾」、「儿童事工志愿者」
@@ -41,7 +41,7 @@ description: "在 B1 Admin 中设置志愿者团队、每周礼拜计划、礼�
 
 1. 在快速菜单中，选择 **Serving > Songs**，点击 **Add Song**，然后按曲名或演唱者搜索诗歌数据库（或点击 **Create Manually** 手动建立）
 2. 为每首诗歌添加编曲版本，包括歌词与调号
-3. 添加 YouTube 演唱版本、和弦谱或乐谱的外部链接；如有排练录音，也可上传
+3. 添加 YouTube 演唱版本、和弦谱或乐谱的外部链接；如有排练录音或和弦谱 PDF，也可上传
 
 :::info
 在此添加的诗歌，之后可加入任何礼拜计划。只需建立一次资料库，每周都可重复使用。
@@ -55,9 +55,9 @@ description: "在 B1 Admin 中设置志愿者团队、每周礼拜计划、礼�
 
 1. 在快速菜单中，选择 **Serving > Plans**，选择你的事工标签页，然后打开你的计划类型（如果还没有，请点击 **Create Plan Type**）
 2. 点击 **New Plan**，选择 **Service Date**。若要一次设置多个主日，可从之前的计划复制，选择 **Repeat every** 和 **Frequency**，并在 **Number of plans** 中输入数量
-3. 在计划页面，点击 **Manage serving team**，点击 **Add Position** 添加每个岗位，然后点击其 **People Needed** 链接，指派志愿者
+3. 在计划页面，点击 **Manage serving team**，点击 **Add Position** 添加每个岗位，然后点击其 **People Needed** 链接，指派志愿者。选人界面会显示每个人**上次服事**（Last served）的时间，并标示出**当天服事**（Serving that day）或**无法服事**（Unavailable）的人，方便你[分散工作负担](../serving/plans.md#choosing-who-to-assign)
 4. 在 **Validation** 面板中，点击 **Notify _N_ volunteer(s)** 链接，让志愿者收到邀请（参见[通知志愿者](../serving/plan-validation.md#notifying-volunteers)）。志愿者头像上的绿点表示已接受，红点表示已婉拒；计划页面的 **Responses** 方块会统计已接受、待回应和已婉拒的人数
-5. 为计划类型开启[志愿者提醒](../serving/plans.md#volunteer-reminders)，让志愿者在每次礼拜前通过推送通知、电子邮件或短信收到提醒
+5. 为计划类型开启[志愿者提醒](../serving/plans.md#volunteer-reminders)，让志愿者在每次礼拜前通过推送通知、电子邮件或短信收到提醒。在同一板块中，开启[负责人空缺提醒](../serving/plans.md#leader-gap-alerts)，让事工负责人提前几天得知有空缺的岗位
 
 ## 步骤 4：编排礼拜程序 {#step-4-build-the-service-order}
 
@@ -108,8 +108,8 @@ B1 Admin 不再建立定期重复的任务。若要处理需要让人员逐步�
 
 1. 志愿者可在 [B1.church 和 B1 App](../../b1-church/plans/viewing-plans.md) 中查看自己的计划
 2. 他们可以直接用手机或电脑接受或婉拒分派的工作
-3. 他们可以为无法服事的周次设置不可服事日期
-4. 计划可以打印出来用于排练，或张贴在后台
+3. 他们可以为无法服事的周次设置不可服事日期，并设置[排班偏好](../../b1-church/plans/viewing-plans.md#scheduling-preferences)，也可以在自己的日历应用中订阅已接受的服事时间。对于不使用应用程序的志愿者，你可以在团队页面中为他们输入不可服事日期（参见[不可服事日期](../serving/plans.md#block-out-dates)）
+4. 计划可以打印出来用于排练，或张贴在后台；如果勾选了 **Include chord charts**（包含和弦谱），每首诗歌都会附上一页和弦谱
 5. 志愿者可以通过[志愿者报名页面](../../b1-church/serving/volunteer-signup.md)浏览并报名开放的岗位
 
 :::tip
@@ -122,7 +122,7 @@ B1 Admin 不再建立定期重复的任务。若要处理需要让人员逐步�
 
 ## 相关文章 {#related-articles}
 
-- [服事](../serving/index.md)：设置事工与服事团队
+- [事工、团队与计划类型](../serving/ministries-and-teams.md)：设置事工、服事团队和计划类型
 - [小组成员](../groups/group-members.md)：添加并管理团队成员
 - [计划](../serving/plans.md)：建立并管理礼拜计划
 - [礼拜程序](../serving/service-order.md)：规划礼拜的流程

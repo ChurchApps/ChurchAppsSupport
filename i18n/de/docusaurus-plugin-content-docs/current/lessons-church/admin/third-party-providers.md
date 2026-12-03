@@ -21,26 +21,26 @@ Lessons.church unterstützt externe Lehrplananbieter über das Open Lesson Forma
 
 ## Einen Anbieter hinzufügen
 
-1. Klicken Sie in der Navigation von Lessons.church auf **Externe Anbieter**. Die Seite **Externe Lektionsanbieter** wird geöffnet.
+1. Melden Sie sich an, öffnen Sie **Zeitpläne** über Ihr Namensmenü und klicken Sie dann im sekundären Menü auf **Externe Anbieter**. Die Seite **Externe Lektionsanbieter** wird geöffnet.
 2. Klicken Sie auf **Anbieter hinzufügen**. Falls Sie noch keinen Anbieter angelegt haben, klicken Sie stattdessen auf **Ersten Anbieter hinzufügen**.
 3. Geben Sie einen **Anbieternamen** ein. Dieser Name sehen Ihre Teammitglieder, wenn sie den Anbieter auswählen.
 4. Geben Sie die **API-URL** ein. Dies ist die Adresse, unter der der Anbieter seinen Lehrplan im Open Lesson Format veröffentlicht.
 5. Klicken Sie auf **Speichern**.
 
-Der Anbieter wird nur für Ihre Gemeinde hinzugefügt. Anschließend erscheint er als Auswahlmöglichkeit unter **Anbieter**, wenn Sie eine [Lektion planen](../classrooms/scheduling-lessons.md) für einen Klassenraum, sowie unter **Quelle**, wenn Sie einen [Jahresplan erstellen](./managing-year-plans.md).
+Der Anbieter wird nur für Ihre Gemeinde hinzugefügt. Anschließend erscheint er als Auswahlmöglichkeit unter **Anbieter**, wenn Sie eine [Lektion planen](../classrooms/scheduling-lessons.md) für einen Klassenraum, sowie unter **Quelle**, wenn Sie einen [Jahresplan erstellen](./managing-year-plans.md). Lessons.church liest den Katalog des Anbieters jedes Mal, wenn Sie diese Formulare öffnen, sodass neue Inhalte des Anbieters ohne weitere Einrichtung erscheinen.
 
 ## Anbieter verwalten
 
 Auf der Seite **Externe Lektionsanbieter** sind alle Anbieter aufgeführt, die Ihre Gemeinde hinzugefügt hat. So ändern Sie einen Anbieter:
 
-- **Bearbeiten** -- Klicken Sie auf das Symbol **Anbieter bearbeiten** (Stift), ändern Sie den **Anbieternamen** oder die **API-URL** und klicken Sie auf **Speichern**.
+- **Bearbeiten** -- Klicken Sie auf das Symbol **Anbieter bearbeiten** (Stift). Es öffnet sich das Formular **Anbieter bearbeiten**; ändern Sie den **Anbieternamen** oder die **API-URL** und klicken Sie auf **Speichern**.
 - **Löschen** -- Klicken Sie auf das Symbol **Anbieter bearbeiten** und anschließend auf das Papierkorb-Symbol. Bestätigen Sie den Vorgang.
 
 ## Was ist das Open Lesson Format?
 
 Das Open Lesson Format ist ein standardisiertes Schema, das Lehrinhalte strukturiert beschreibt -- Programme, Studien, Lektionen, Orte, Abschnitte und Aktionen. Jede Organisation, die ihre Inhalte in diesem Format veröffentlicht, kann als Anbieter in Lessons.church hinzugefügt werden.
 
-Wenn Sie als Inhaltsanbieter Ihren Lehrplan über Lessons.church verfügbar machen möchten, finden Sie die vollständige Schema-Dokumentation in der Anleitung zum [Open Lesson Format](./open-lesson-format.md).
+Wenn Sie als Inhaltsanbieter Ihren Lehrplan über Lessons.church verfügbar machen möchten, finden Sie die vollständige Schema-Dokumentation in der Anleitung zum [Open Lesson Format](./open-lesson-format.md) und erstellen Sie die Dateien mit den [Open-Lesson-Format-Werkzeugen](./open-lesson-tools.md).
 
 ## Warum Drittanbieter nutzen?
 

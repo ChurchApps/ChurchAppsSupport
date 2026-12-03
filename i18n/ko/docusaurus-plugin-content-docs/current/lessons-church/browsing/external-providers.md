@@ -45,7 +45,8 @@ Lessons.church는 자체 교육과정에만 국한되지 않습니다. 타사 �
 
 1. [교실 일정에 레슨 추가](../classrooms/scheduling-lessons.md)를 할 때 **Provider**에서 제공자를 선택합니다.
 2. Lessons.church 레슨과 같은 방식으로 **Program**, **Study**, **Lesson**, **Venue**를 선택합니다.
-3. 교실 일정에서 예약된 외부 레슨 아래의 **View Lesson**을 클릭하면 레슨이 열립니다. 기본 제공 레슨과 동일한 레이아웃(섹션, 역할, 작업, 영상, 다운로드 가능한 자료)을 사용합니다.
+3. 교실 일정에서 예약된 외부 레슨 아래의 **View Lesson**을 클릭하면 레슨이 열립니다. 기본 제공 레슨과 동일한 레이아웃(**Start Lesson**, 장소 사이드바, 섹션, 역할, 작업, 영상, 다운로드)을 사용하며, 주소는 `lessons.church/external/`로 시작합니다. 여기에서 이동 경로(breadcrumb)를 클릭하면 제공자의 학습 과정과 프로그램 페이지를 둘러볼 수 있습니다.
+4. 교실에 연결된 봉사자는 B1 앱에서 같은 레슨을 열 수 있으며, 교실의 공개 페이지에도 다른 레슨과 마찬가지로 나열됩니다.
 
 :::note
 외부 제공자의 레슨은 [사용자 지정](../customization/customizing-lessons.md)할 수 없습니다. **Customize** 링크는 Lessons.church 레슨에만 표시됩니다.

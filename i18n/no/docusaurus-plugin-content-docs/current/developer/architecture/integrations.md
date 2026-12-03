@@ -13,7 +13,7 @@ Alt en tredjepart kan koble seg til, går gjennom ett API og én autorisasjonsmo
 
 ## Flatene i korte trekk
 
-Det finnes seks måter inn eller ut på, og de deler alle samme autorisasjonslag:
+Det finnes seks måter inn eller ut på som deler samme autorisasjonslag, pluss [innbygginger](#embeds), som ikke bruker noen legitimasjon i det hele tatt:
 
 - **[REST API](../api/api-keys.md)** — hele produktflaten, kan kalles med et bearer-token fra hvilket som helst språk.
 - **[API-nøkler](../api/api-keys.md)** — den enkleste legitimasjonen: et `cak_…`-token knyttet til én person i én menighet.
@@ -22,7 +22,7 @@ Det finnes seks måter inn eller ut på, og de deler alle samme autorisasjonslag
 - **[MCP-server](../api/mcp.md)** — en AI-vendt innpakning over REST API-et på `/mcp`.
 - **[Innholdsleverandører](../freeplay-content-provider.md)** — den innkommende veien for eksterne mediebiblioteker inn i FreePlay og B1-appene.
 
-Alt unntatt innholdsleverandører betjenes av ett samlet API (repositoriet [Api](https://github.com/ChurchApps/Api)) der modulene monteres under faste basisstier — `/membership`, `/giving`, `/attendance`, `/content`, `/messaging`, `/doing`, `/reporting` og `/mcp`.
+Alt unntatt innholdsleverandører og innbygginger betjenes av ett samlet API (repositoriet [Api](https://github.com/ChurchApps/Api)) der modulene monteres under faste basisstier — `/membership`, `/giving`, `/attendance`, `/content`, `/messaging`, `/doing`, `/reporting` og `/mcp`.
 
 ## Slik henger det sammen
 
@@ -30,9 +30,9 @@ Alt unntatt innholdsleverandører betjenes av ett samlet API (repositoriet [Api]
    ┌─────────────────────┐                          ┌───────────────────────────────────────┐
    │  Third-party app     │   Bearer  cak_… / JWT    │              B1 API (Api)              │
    │  · server / SaaS     │ ───────────────────────▶ │  ┌─────────────────────────────────┐  │
-   │  · Zapier / Make     │                          │  │ CustomAuthProvider.getUser()    │  │
-   │  · Google Sheets     │                          │  │   cak_ key ─┐                    │  │
-   │  · CLI / scripts     │                          │  │   OAuth JWT ┴▶ Principal          │  │
+   │  · Zapier            │                          │  │ CustomAuthProvider.getUser()    │  │
+   │  · CLI / scripts     │                          │  │   cak_ key ─┐                    │  │
+   │                      │                          │  │   OAuth JWT ┴▶ Principal          │  │
    │  · AI client (MCP)   │ ─── POST /mcp ──────────▶ │  │   scopes filter → permissions[] │  │
    └─────────────────────┘                          │  └────────────────┬────────────────┘  │
              ▲                                        │                   ▼                    │
@@ -91,7 +91,7 @@ Hele produktflaten. Ethvert autentisert endepunkt godtar enten en JWT eller en `
 
 ### API-nøkler
 
-Et personlig tilgangstoken `cak_<prefix>.<secret>`, opprettet i **B1Admin → Settings → Developer → API Keys**. Det lagres kun en SHA-256-hash; den rå nøkkelen vises én gang. Administreres på `/membership/apiKeys` (`Api/src/modules/membership/controllers/ApiKeyController.ts`). Best for en enkelt menighets egne skript og for koblinger som Zapier, Make og Google Sheets. → **[API-nøkler](../api/api-keys.md)**
+Et personlig tilgangstoken `cak_<prefix>.<secret>`, opprettet i **B1Admin → Settings → Developer → API Keys**. Det lagres kun en SHA-256-hash; den rå nøkkelen vises én gang. Administreres på `/membership/apiKeys` (`Api/src/modules/membership/controllers/ApiKeyController.ts`). Best for en enkelt menighets egne skript og for koblinger som Zapier. → **[API-nøkler](../api/api-keys.md)**
 
 ### OAuth 2.0 og tilkoblede apper
 
@@ -119,6 +119,10 @@ Den innkommende innholdsveien, i den egne pakken `Packages/content-providers` (`
 
 **Årsplaner** går over denne veien. En læreplanutgiver (med `lessons.edit`) vedlikeholder ordnede sekvenser for uke 1/2/3 i administrasjonen til Lessons.church (tabellene `yearPlans` / `yearPlanWeeks` i `LessonsApi`, med valgfri `startMonth` og en `anchor` per uke som kan være `easter` / `christmas`); `GET /yearPlans/public` i LessonsApi serverer levende planer anonymt og fyller inn programmet, studiet og stedet for hver uke fra leksjonstreet. B1Admin under **Serving → Plans → Schedule Lesson → Apply Year Plan** bruker dette endepunktet og skriver én DoingApi-plan per inkludert uke (`providerId=lessonschurch`, `providerPlanId=/lessons/{programId}/{studyId}/{lessonId}/{venueId}`). Planer med `startMonth` løser forankrede uker mot det valgte året (påske etter gregoriansk computus, jul som søndagen på eller før 25. desember) og fyller periodene mellom dem; planer uten `startMonth` kartlegger fortsatt uke N til `startDate + (N−1)×7` dager. Uker fra eksterne OLF-leverandører, eller med en ufullstendig sti, hoppes over ved anvendelse; menigheter redigerer de resulterende planene som alle andre, og FreePlay spiller det som står i planen.
 
+### Innbygginger {#embeds}
+
+En menighet kan innramme tre B1App-sider på sitt eget nettsted: `/embed/donate`, `/embed/forms/{id}` og `/embed/calendar/{id}` (`B1App/src/app/[sdSlug]/embed/`). Det offentlige innstillingsfeltet `embedDomains` lister vertsnavnene til nettstedet (opptil 10, tolket av `parseEmbedDomains` i `B1App/src/helpers/embed.ts`, som B1Admin speiler i `src/helpers/embedDomains.ts`). For hvert vertsnavn legger B1App-middlewaren til `https://{host}` og `https://*.{host}` i direktivet `frame-ancestors` i Content-Security-Policy, og bare på de tre rutene, som matches eksakt; alle andre stier beholder standardpolicyen. Sidene vises anonymt (ingen sesjonsgjenoppretting, analyse eller egen JavaScript), sendes med `X-Robots-Tag: noindex, nofollow`, og sender `{ type: "b1-embed-height", height }` til foreldrevinduet hver gang innholdet endrer størrelse. Snutten fra B1Admins `src/helpers/embedCode.ts` bruker dette til å bestemme størrelsen på iframe-en. → **[Innbygge B1 på ditt eget nettsted](../../b1-admin/website/embedding.md)**
+
 ## Oppsummering
 
 | Flate | Autentiseringsmekanisme | Retning | Hvor den implementeres | Referanse |
@@ -129,6 +133,7 @@ Den innkommende innholdsveien, i den egne pakken `Packages/content-providers` (`
 | Webhooks | Hemmelighet per hook, HMAC-SHA256-signatur | Ut | `Api/src/shared/webhooks/` + `WebhookController.ts` | [Webhooks](../api/webhooks.md) |
 | MCP-server | `Bearer` JWT, OAuth-JWT (oppdaget via `/.well-known`), eller `cak_…`-nøkkel | Inn (AI) | `Api/src/modules/mcp/` | [MCP-server](../api/mcp.md) |
 | Innholdsleverandører | Per leverandør: ingen / OAuth PKCE / device / skjema | Innkommende innhold | `Packages/content-providers/` | [Innholdsleverandør](../freeplay-content-provider.md) |
+| Innbygginger | Ingen (anonyme sider; innramming begrenset av `embedDomains`) | Ut (innrammede sider) | `B1App/src/app/[sdSlug]/embed/` + `src/middleware.ts` | [Innbygging](../../b1-admin/website/embedding.md) |
 
 ## Ferdigbygde koblinger
 
@@ -136,8 +141,7 @@ I stedet for at alle bygger fra bunnen av, leverer ChurchApps koblinger oppå fl
 
 - **[Slack og Discord](/docs/b1-admin/integrations/slack-discord)** — en webhook-`connectorType` omformer den standardiserte konvolutten til en chat-melding; konfigureres helt i B1Admin, uten tredjepartskonto.
 - **[Mailchimp](/docs/b1-admin/integrations/services/mailchimp)** — en `mailchimp`-`connectorType` som synkroniserer personer til en Mailchimp-målgruppe og knytter gruppe-/listemedlemskap til tagger (`Api/src/shared/webhooks/MailchimpConnector.ts`). I motsetning til chat-koblingene sender den sine egne autentiserte forespørsler per hendelse (opprett/oppdater, arkiver, tagg) i stedet for å POST-e til en URL oppgitt av menigheten; API-nøkkelen og målgruppe-ID-en lagres kryptert i `webhooks.connectorConfig`. Enveis, kun standardiserte flettefelt.
-- **[Zapier](/docs/b1-admin/integrations/zapier)** og **[Make](/docs/b1-admin/integrations/make)** — utløses av webhook-hendelser og handler via REST API-et; de registrerer sin egen webhook når en Zap/scenario slås på (krever en nøkkel med `settings:write`). Kildekoden til Zapier-appen ligger i repositoriet `Integrations` under `zapier/` (Zapier CLI, publisert med `zapier push`).
-- **[Google Sheets](/docs/b1-admin/integrations/google-sheets)** — et tilleggsprogram med API-nøkkelautentisering som eksporterer Personer / Donasjoner / Grupper / Oppmøte på forespørsel.
+- **[Zapier](/docs/b1-admin/integrations/zapier)** — én REST-hook-utløser per webhook-hendelse (alle 25, generert fra en `TRIGGERS`-tabell i samme rekkefølge som `WebhookEvents.ts`), pluss handlinger (opprett og oppdater en person, legg til en gave, legg til og fjern et gruppemedlem, finn en person) og søk (finn en person, finn en gruppe, finn eller opprett en person) som kaller REST API-et; den registrerer sin egen webhook når en Zap slås på (krever en nøkkel med `settings:write`). Kildekoden til Zapier-appen ligger i repositoriet `Integrations` under `zapier/` (Zapier CLI, publisert med `zapier-platform push`).
 - **[Claude](/docs/b1-admin/integrations/claude)** og **[ChatGPT](/docs/b1-admin/integrations/chatgpt)** — MCP-klienter som peker til `/mcp`.
 
 For din egen kode pakker **[`@churchapps/integration-sdk`](https://www.npmjs.com/package/@churchapps/integration-sdk)** (`Packages/integration-sdk`) alt dette: en typet REST-klient, en OAuth-klient (auth-code / refresh / device-flyt) og en HMAC-webhookverifisering med Express-middleware.

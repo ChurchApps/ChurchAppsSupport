@@ -55,7 +55,7 @@ Behandle Slack-webhook-URL-en som en hemmelighet. Alle som har den, kan publiser
 
 Åpne webhooken på nytt fra listen, og klikk på **Send testhendelse**. B1 sender et eksempel på den første hendelsen du krysset av for. Innen et sekund eller to vises en melding som
 
-> 💝 New donation: $50.00
+> 💝 New donation: $50.00 from Sample Person
 
 i Slack-kanalen din, og en ny rad dukker opp i tabellen **Nylige leveranser** på samme skjerm med status `succeeded`. Da er du ferdig.
 
@@ -85,15 +85,26 @@ Samme knapp **Send testhendelse**. Discord viser meldingen i den valgte kanalen,
 |---|---|
 | `person.created` | 👤 New person added: Jordan Rivera |
 | `person.updated` | 👤 Person updated: Jordan Rivera |
+| `person.destroyed` | 👤 A person was removed |
 | `group.created` | 👥 New group created: Tuesday Bible Study |
-| `group.member.added` | ➕ Someone was added to a group |
-| `donation.created` | 💝 New donation: $50.00 |
-| `donation.updated` | 💝 Donation updated: $75.00 |
-| `attendance.recorded` | ✅ Attendance recorded |
-| `form.submission.created` | 📝 New form submission received |
+| `group.updated` | 👥 Group updated: Tuesday Bible Study |
+| `group.destroyed` | 👥 A group was removed |
+| `group.member.added` | ➕ Jordan Rivera was added to Tuesday Bible Study |
+| `group.member.removed` | ➖ Jordan Rivera was removed from Tuesday Bible Study |
+| `household.created` | 🏠 New household: Rivera |
+| `household.updated` | 🏠 Household updated: Rivera |
+| `household.destroyed` | 🏠 A household was removed |
+| `donation.created` | 💝 New donation: $50.00 from Jordan Rivera |
+| `donation.updated` | 💝 Donation updated: $75.00 from Jordan Rivera |
+| `attendance.recorded` | ✅ Attendance recorded for Jordan Rivera |
+| `session.created` | 📋 New attendance session created for Tuesday Bible Study |
+| `form.submission.created` | 📝 New form submission received: Connect Card |
 | `event.created` | 📅 New event: Easter Service |
+| `event.updated` | 📅 Event updated: Easter Service |
+| `event.destroyed` | 📅 An event was removed |
 
-Hele listen finner du i [hendelseskatalogen for webhooks](/docs/developer/api/webhooks#event-catalog). Alle hendelser der kan sendes til Slack eller Discord.
+En gave uten knyttet giver utelater navnet, og et beløp i en annen valuta enn amerikanske dollar leses som *50.00 EUR*.
+Hele listen finner du i [hendelseskatalogen for webhooks](/docs/developer/api/webhooks#event-catalog). Alle hendelser der kan sendes til Slack eller Discord. De seks hendelsene som ikke har en egen melding (`group.member.requested`, `attendance.checkout`, `registration.created`, `registration.cancelled`, `list.member.added` og `list.member.removed`) sendes som en bjelle etterfulgt av hendelsesnavnet, for eksempel *🔔 registration.created*.
 
 ## Én kanal per tema {#one-channel-per-topic}
 
@@ -107,15 +118,15 @@ Det er ingen grense for hvor mange webhooks en kirke kan ha. Hver enkelt er uavh
 
 ## Inspiser leveranser {#inspecting-deliveries}
 
-Tabellen **Nylige leveranser** i webhook-editoren viser de siste 50 forsøkene. Klikk på en rad for å se nøyaktig nyttelast som ble sendt, og svaret som kom tilbake. For en Slack-connector er nyttelasten `{"text":"💝 New donation: $50.00"}`, ikke den rå `{event,churchId,...}`-konvolutten, fordi B1 formaterer den om før levering.
+Tabellen **Nylige leveranser** i webhook-editoren viser de siste 50 forsøkene. Klikk på en rad for å se nøyaktig nyttelast som ble sendt, og svaret som kom tilbake. For en Slack-connector er nyttelasten `{"text":"💝 New donation: $50.00 from Jordan Rivera"}`, ikke den rå `{event,churchId,...}`-konvolutten, fordi B1 formaterer den om før levering.
 
 Hvis noe mislyktes (et gult merke `failed` mens B1 fortsatt prøver på nytt, eller et rødt merke `exhausted` når den har gitt opp), viser kolonnen **Respons** HTTP-statusen. Dialogen for raden viser responsteksten, slik at du kan se nøyaktig hva Slack eller Discord ikke likte. Det er vanligvis en kopierings- eller limfeil i URL-en. Klikk på **Send på nytt** for å sende leveransen på nytt.
 
 ## Feilsøking {#troubleshooting}
 
 - **Ingen melding vises, og leveransestatusen er `400`**: vanligvis er Connector-typen satt til **Standard**, men URL-en er en Slack- eller Discord-URL. Slack og Discord avviser den rå konvolutten. Bytt nedtrekksmenyen til **Slack** eller **Discord**, og send testen på nytt.
-- **Webhooken er deaktivert automatisk**: B1 prøver hver mislykket leveranse på nytt i omtrent fem dager. Hvis tre leveranser på rad går tom for forsøk, slår B1 av webhooken (statusen viser **Disabled**). Rett URL-en (eller bytt den på Slack/Discord), slå **Active** på igjen, og lagre.
-- **Meldingen kom frem, men mangler detaljer**: alle chatplattformer begrenser størrelsen på meldinger. B1s meldinger er korte med vilje. For rikere varsler bruker du [Zapier](./zapier.md) eller [Make](./make.md) til å lage en mer fullstendig Slack-melding med deres Slack-handlinger.
+- **Webhooken er deaktivert automatisk**: B1 prøver hver mislykket leveranse på nytt med økende mellomrom i omtrent elleve dager. Hvis tre leveranser på rad går tom for forsøk, slår B1 av webhooken (statusen viser **Disabled**). Rett URL-en (eller bytt den på Slack/Discord), slå **Active** på igjen, og lagre.
+- **Meldingen kom frem, men mangler detaljer**: alle chatplattformer begrenser størrelsen på meldinger. B1s meldinger er korte med vilje. For rikere varsler bruker du [Zapier](./zapier.md) til å lage en mer fullstendig Slack-melding med dens Slack-handlinger.
 
 ## Bytte Connector-type senere {#switching-connector-types-later}
 
@@ -124,5 +135,4 @@ Du kan endre Connector-typen på en eksisterende webhook. Endringen gjelder fra 
 ## Se også {#see-also}
 
 - [Zapier](./zapier.md): for flertrinnsarbeidsflyter utløst av B1-hendelser
-- [Make](./make.md): visuell scenariobygger
 - [Webhooks (referanse for utviklere)](/docs/developer/api/webhooks): fullt format for nyttelast og signatur, hvis du noen gang peker en webhook mot din egen server

@@ -71,7 +71,7 @@ Ang Commons ang shared na moderation queue para sa content na isinumite ng mga u
 
 ### Pag-access sa Commons
 
-1. Pumunta sa tab na **Commons** sa Server Admin panel.
+1. Piliin ang **Commons** sa kaliwang listahan ng Server Admin panel.
 2. Makikita mo ang tatlong sub-tab: **Queue**, **Reports**, at **Assets**.
 
 Maaari ring makita ng limitadong role na **music editor** ang tab na Queue, pero hinaharangan ito sa pag-apruba ng mga isinumiteng nagbabago ng mga karapatan o lisensya ng awit.
@@ -102,7 +102,7 @@ Tingnan ang pahinang [Content Commons architecture](/docs/developer/architecture
 
 Hindi maaaring magpadala ang mga simbahan ng email na sinulat ng simbahan (group email, follow-up ng form, workflow email, at imbitasyon ng account) hangga't hindi ito inaaprubahan ng server admin. Pinipigilan nito ang mga simbahang nairehistro ng bot na gamitin ang shared na sending address ng ChurchApps para sa spam.
 
-1. Buksan ang tab na **Churches** sa Server Admin panel.
+1. Piliin ang **Churches** sa kaliwang listahan ng Server Admin panel.
 2. Bawat simbahan ay nagpapakita ng chip na **Group Email**: **Approved** (berde) o **Not approved** (naka-outline).
 3. I-click ang chip at kumpirmahin para aprubahan ang simbahan, o bawiin ang approval.
 

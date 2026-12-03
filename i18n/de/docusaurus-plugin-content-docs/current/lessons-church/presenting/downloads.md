@@ -1,6 +1,6 @@
 ---
 title: "Downloads und Materialien"
-description: "Druckbare Aktivitätsblätter, Leiterhandbücher und PDFs zu Lessons.church-Lektionen, Studien oder Programmen finden und für Ihre Klasse herunterladen."
+description: "Laden Sie die Zip-Pakete mit druckbaren Aktivitätsblättern, Leiterhandbüchern und Videodateien herunter, die in der Seitenleiste „Downloads“ einer Lessons.church-Lektion aufgeführt sind."
 ---
 
 # Downloads und Materialien
@@ -26,24 +26,17 @@ Je nach Lektion und Anbieter finden Sie möglicherweise Ressourcen wie:
 - **Ausmalseiten** -- Druckbare Seiten für jüngere Altersgruppen.
 - **Leitfäden für Leiter** -- Detaillierte Anweisungen und Hintergrundinformationen für Lehrer.
 - **Ergänzende PDFs** -- Zusätzliche Lektüre, Informationsblätter zum Mitnehmen oder Elternhandouts.
+- **Videodateien** -- Die Videos der Lektion als MP4-Downloads für die Wiedergabe ohne Internetverbindung.
 
 Nicht jede Lektion enthält all diese Materialien. Die verfügbaren Materialien hängen davon ab, was der Inhaltsanbieter bereitgestellt hat.
 
 ## Wo Sie Downloads finden
 
-Ressourcen sind auf drei Ebenen verfügbar:
+1. Öffnen Sie die Lektion und wählen Sie den **Venue** für Ihren Raum.
+2. Suchen Sie in der Seitenleiste die Überschrift **Downloads**. Jeder Eintrag ist ein Paket (eine Zip-Datei wie „Lesson 1 Media“ oder „Printables“) oder ein Video, mit einem Download-Symbol.
+3. Klicken Sie auf einen Eintrag, um ihn herunterzuladen. Entpacken Sie Pakete, um an die einzelnen Dateien zu gelangen.
 
-- **Programmebene** -- Allgemeine Ressourcen, die für die gesamte Lehrplanreihe gelten.
-- **Studienreihenebene** -- Materialien, die an eine bestimmte Studienreihe innerhalb eines Programms gebunden sind.
-- **Lektionsebene** -- Ressourcen für eine einzelne Lektion.
-
-So laden Sie Materialien herunter:
-
-1. Navigieren Sie zur Lektions-, Studienreihen- oder Programmseite.
-2. Suchen Sie den Bereich **Downloads** oder **Resources** auf der Seite.
-3. Klicken Sie auf einen Dateinamen, um ihn auf Ihr Gerät herunterzuladen.
-
-Dateien liegen typischerweise im PDF-Format vor und sind druckfertig.
+Die Liste enthält die Dateien, die diese Lektion tatsächlich verwendet. Manche Anbieter hängen Pakete an eine ganze Studienreihe oder ein Programm an; diese erscheinen dann bei jeder Lektion, die sie nutzt. Eigene Downloadbereiche auf Programm- oder Studienseiten gibt es daher nicht.
 
 ## Vorbereitung auf den Unterricht
 
@@ -55,7 +48,7 @@ Eine gute Routine ist es, einige Tage vor dem Unterricht nach herunterladbaren M
 4. Legen Sie Materialien zum Mitnehmen bereit, die am Ende des Unterrichts verteilt werden sollen.
 
 :::info
-Einige Anbieter stellen alle ihre Materialien auf Studienreihenebene zur Verfügung, anstatt sie an einzelne Lektionen anzuhängen. Wenn Sie auf einer bestimmten Lektionsseite keine Downloads sehen, prüfen Sie die übergeordnete Studienreihen- oder Programmseite.
+Downloads werden gezählt, damit Anbieter sehen, wie ihr Lehrplan genutzt wird. Zum Herunterladen müssen Sie nicht angemeldet sein; wenn Sie es sind, wird Ihre Kirche jedoch in der Statistik des Anbieters aufgeführt.
 :::
 
 :::tip
@@ -64,6 +57,6 @@ Erstellen Sie eine wöchentliche Checkliste für Ihre Freiwilligen, die das Heru
 
 ## Verwandte Artikel
 
-- [Leitfäden für Freiwillige](./volunteer-guides.md) -- Rollenspezifische Anweisungen mit Ihrem Team teilen
-- [Präsentationsmodus](./presenter-mode.md) -- Die Lektion während des Unterrichts auf einem Bildschirm anzeigen
+- [Leitfäden für Freiwillige](./volunteer-guides.md) -- Den Lektionsablauf für Ihr Team ausdrucken
+- [Präsentationsmodus](./presenter-mode.md) -- Die Medien der Lektion während des Unterrichts auf einem Bildschirm anzeigen
 - [Lektionen ansehen](../browsing/viewing-lessons.md) -- Zu Lektionen navigieren und deren Inhalte erkunden

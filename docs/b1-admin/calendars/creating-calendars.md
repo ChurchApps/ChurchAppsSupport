@@ -129,7 +129,7 @@ The copy doesn't repeat and has no reminders or registration settings. Change an
 
 When you click a date of a repeating event on the calendar and then **Edit**, saving or deleting asks which dates to change:
 
-- **Just this date** -- Only the date you clicked. On save, that date becomes its own one-time event with your changes, and the rest of the series stays as it was. On delete, only that date is removed.
+- **Just this date** -- Only the date you clicked. On save, that date becomes its own one-time event with your changes, and the rest of the series stays as it was. On delete, only that date is removed, and the rooms and resources the series books are freed for that date, so other events can book them and the [Availability](./availability.md) calendar no longer shows them as taken.
 - **This and all following dates** -- The series ends the day before the date you clicked. On save, your changes start a new series from that date; on delete, the remaining dates are removed.
 - **All dates** -- The whole series, as before.
 

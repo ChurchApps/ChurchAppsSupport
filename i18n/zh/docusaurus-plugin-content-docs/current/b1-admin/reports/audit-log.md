@@ -29,7 +29,7 @@ description: "在 B1 Admin 中查看审计日志，了解谁登录、编辑了�
    - **Action** -- 所执行的操作（例如 Donation Saved、Login Success、Note Updated）。
    - **Entity** -- 受影响记录的类型和 ID。
    - **IP Address** -- 执行该操作的用户的 IP 地址。
-4. 点击某行开头的箭头可查看其详细信息：列出每个被更改字段及其 **Old Value**（旧值）和 **New Value**（新值）的表格；如果是删除操作，则显示 **Deleted Record**（已删除记录）。
+4. 点击某行开头的箭头可查看其详细信息：列出每个被更改字段及其 **Old Value**（旧值）和 **New Value**（新值）的表格（已更改的字段会高亮显示），如果是删除操作，则显示 **Deleted Record**（已删除记录）。如果 B1 中没有该记录更早的条目，会显示 **No previous entry found; showing submitted values only.**（未找到更早的条目；仅显示提交的值。）过大的更改会被截短保存，并标记为 **Details were truncated and this entry cannot be undone.**（详细信息已被截断，此条目无法撤销。）
 
 ## 筛选日志 {#filtering-the-log}
 
@@ -45,6 +45,7 @@ description: "在 B1 Admin 中查看审计日志，了解谁登录、编辑了�
   - **Groups** -- 小组管理操作。
   - **Forms** -- 表单提交活动。
   - **Settings** -- 配置更改。
+  - **Security**（安全）-- 账户安全更改，例如开启、关闭或重置双重验证登录、更改密码和电子邮件，以及以其他用户身份登录。
 - **Start Date** -- 显示从该日期起的条目。
 - **End Date** -- 显示截至该日期的条目。
 
@@ -57,9 +58,25 @@ description: "在 B1 Admin 中查看审计日志，了解谁登录、编辑了�
 - **login** -- 蓝色标签。记录成功和失败的登录尝试。
 - **person** -- 蓝色标签。记录人员记录的创建、更新和删除。
 - **permission** -- 红色标签。记录访问权限的授予或撤销。
+- **security** -- 红色标签。记录账户安全更改（见下文）。
 - **donation** -- 绿色标签。记录奉献记录的更改。
 - **form** -- 橙色标签。记录表单提交活动。
 - **group**、**settings** 以及其他分类（例如 **userchurch**）-- 灰色标签。
+
+## 安全条目 {#security-entries}
+
+在 **Category**（分类）筛选中选择 **Security**（安全），即可查看有关人员登录方式的更改。这些条目会在 **Action** 列中显示易读的名称：
+
+- **Two-factor sign-in turned on**（双重验证登录已开启）
+- **Two-factor sign-in turned off**（双重验证登录已关闭）
+- **Two-factor sign-in reset**（双重验证登录已重置）
+- **Password changed**（密码已更改）
+- **Email changed**（电子邮件已更改）
+- **Logged in as another user**（以其他用户身份登录）-- 有人以其他用户身份登录了 B1。
+
+:::tip
+当工作人员离职后，或你怀疑账户被滥用时，请检查 **Security**（安全）分类。若发现你不认识的密码或电子邮件更改，值得与相关人员跟进。
+:::
 
 ## 人员和小组的备注历史 {#note-history-on-people-and-groups}
 
@@ -71,6 +88,10 @@ description: "在 B1 Admin 中查看审计日志，了解谁登录、编辑了�
 4. 在 **Entity** 列中，人员或小组备注的 ID 会链接回该人员或小组的备注列表。
 
 无法打开审计日志的工作人员看到的备注列表中不会显示这些标记。
+
+## 批量操作与导入
+
+通过批量人员操作或 B1 Transfer 导入所做的更改，会逐条记录到日志中，并标记其所属的批次。若要将其归组查看，或在 30 天内撤销整个批次，请使用**设置**下的[批次](../settings/batches.md)页面；其 **View Results**（查看结果）对话框会列出相同的条目，成功撤销后，此处会为每条已恢复的记录写入一条对应的 *undone*（已撤销）条目。
 
 ## 导出日志 {#exporting-the-log}
 

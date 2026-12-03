@@ -24,7 +24,7 @@ Kung tumatanggap ang iyong simbahan ng donasyon sa pamamagitan ng Donorbox pero 
 
 | Direksyon | Trigger ng Donorbox | Aksyon sa B1 |
 |---|---|---|
-| Donorbox → B1 | New or Updated Donation (instant) | Find Person → Add Donation |
+| Donorbox → B1 | New or Updated Donation (instant) | Find or Create Person → Add Donation |
 | Donorbox → B1 | New or Updated Donor | Create Person |
 | Donorbox → B1 | New or Updated Plan (paulit-ulit) | Find Person → Add Donation (gamitin ang Plan id bilang note) |
 
@@ -45,7 +45,7 @@ Sa B1Admin: **Settings → Developer → API Keys → New API Key**. Mga scope:
 ### 2. Buuin ang Zap na "magtala ng donasyon" {#2-build-the-record-a-donation-zap}
 
 1. **Trigger** — Donorbox: New Donation. Ikonekta gamit ang API key ng Donorbox (sa Donorbox: *Account → Profile → API Settings*).
-2. **Aksyon** — B1.church: Find Person. Imapa ang email ng donor mula sa trigger sa field na *Email*.
+2. **Aksyon** — B1.church: Find or Create Person. Imapa ang email ng donor mula sa trigger sa field na *Email*, at imapa ang first name, last name, at email ng donor para sa kaso na bago sila.
 3. **Aksyon** — B1.church: Add Donation. Imapa:
    - Person → ang id mula sa hakbang 2
    - Amount → ang halaga ng donasyon mula sa trigger
@@ -56,7 +56,7 @@ Sa B1Admin: **Settings → Developer → API Keys → New API Key**. Mga scope:
 
 I-on ang Zap. Ang susunod na live na donasyon sa pamamagitan ng Donorbox ay awtomatikong lalabas sa **B1Admin → Donations**.
 
-Hihinto ang *Find Person* ng B1 sa Zap na may error na "No person found" kapag walang taong may ganoong email, kaya hindi makakapag-branch ang Filter step dito. Para hawakan ang mga unang beses na donor, i-on ang error handling ng Zapier para sa Find Person step at, sa error path nito, patakbuhin ang B1.church: Create Person (imapa ang first/last/email) at pagkatapos ay Add Donation gamit ang id ng bagong tao. O patakbuhin ang Zap na *New Donor* → *Create Person* mula sa talahanayan sa itaas para umiral na ang mga donor sa B1 bago dumating ang kanilang regalo.
+Itinutugma ng *Find or Create Person* ang buong email address ng donor at idinadagdag siya sa B1 kapag wala pang may ganoong email, kaya walang hiwalay na hakbang na kailangan para sa mga unang beses na donor. Kung mas gusto mong suriin nang manwal ang mga hindi kilalang donor, gamitin na lang ang aksyong *Find Person*: hihinto ito sa Zap na may error na "No person found" kapag walang taong may ganoong email.
 
 ## Karaniwang Recipe {#common-recipes}
 
@@ -81,7 +81,7 @@ Nagfa-fire din ang *New or Updated Donation* ng Donorbox kapag may na-edit. Guma
 
 ## Troubleshooting {#troubleshooting}
 
-- **Mga error na "No person found"** — wala pa sa B1 ang donor (o nagbigay siya gamit ang ibang email). Idagdag ang error path na inilarawan sa itaas, at tiyaking may `people:write` ang API key para tumakbo ang *Create Person*.
+- **Mga error na "No person found"** — gumagamit ang Zap ng aksyong *Find Person* at wala pa sa B1 ang donor (o nagbigay siya gamit ang ibang email). Palitan ang step ng *Find or Create Person*, at tiyaking may `people:write` ang API key para magawa ang tao.
 - **Mukhang 100× mas malaki o mas maliit ang halaga ng donasyon** — nagpapadala ang Donorbox ng sentimo sa ilang variant ng payload at dolyar sa iba. Gumamit ng *Formatter by Zapier — Numbers* step para hatiin sa 100 kung kailangan.
 - **Doble ang donasyon mula sa iisang regalo** — nagfa-fire ang Donorbox ng *New Donation* at *Updated Donation* pareho. Alinman sa i-filter sa `event_type = "donation.succeeded"` o gumawa ng dalawang Zap na may hindi nagkakapatong na filter.
 

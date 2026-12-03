@@ -24,7 +24,7 @@ Se a sua igreja recebe doações pelo Donorbox, mas acompanha pessoas e extratos
 
 | Direção | Gatilho do Donorbox | Ação no B1 |
 |---|---|---|
-| Donorbox → B1 | Doação nova ou atualizada (instantâneo) | Encontrar pessoa → Adicionar doação |
+| Donorbox → B1 | Doação nova ou atualizada (instantâneo) | Encontrar ou criar pessoa → Adicionar doação |
 | Donorbox → B1 | Doador novo ou atualizado | Criar pessoa |
 | Donorbox → B1 | Plano novo ou atualizado (recorrente) | Encontrar pessoa → Adicionar doação (use o ID do plano como observação) |
 
@@ -45,7 +45,7 @@ No B1Admin: **Configurações → Desenvolvedor → Chaves de API → Nova chave
 ### 2. Monte o Zap "registrar uma doação" {#2-build-the-record-a-donation-zap}
 
 1. **Gatilho** -- Donorbox: Nova doação. Conecte com a chave de API do Donorbox (no Donorbox: *Conta → Perfil → Configurações de API*).
-2. **Ação** -- B1.church: Encontrar pessoa. Mapeie o e-mail do doador, vindo do gatilho, para o campo *E-mail*.
+2. **Ação** -- B1.church: Encontrar ou criar pessoa. Mapeie o e-mail do doador, vindo do gatilho, para o campo *E-mail*, e mapeie nome, sobrenome e e-mail do doador para o caso de ele ser novo.
 3. **Ação** -- B1.church: Adicionar doação. Mapeie:
    - Pessoa → o ID da etapa 2
    - Valor → o valor da doação do gatilho
@@ -56,7 +56,7 @@ No B1Admin: **Configurações → Desenvolvedor → Chaves de API → Nova chave
 
 Ative o Zap. A próxima doação online recebida pelo Donorbox aparecerá automaticamente em **B1Admin → Doações**.
 
-O *Encontrar pessoa* do B1 interrompe o Zap com o erro "No person found" quando ninguém tem aquele e-mail, então um passo de Filtro não consegue ramificar por isso. Para tratar doadores de primeira vez, ative o tratamento de erros do Zapier na etapa Encontrar pessoa e, no caminho de erro, execute B1.church: Criar pessoa (mapeie nome, sobrenome e e-mail) e depois Adicionar doação com o ID da nova pessoa. Ou execute o Zap *Doador novo* → *Criar pessoa* da tabela acima, para que os doadores existam no B1 antes de a contribuição chegar.
+*Encontrar ou criar pessoa* compara o endereço de e-mail completo do doador e o adiciona ao B1 quando ninguém o tem, então doadores de primeira vez não precisam de uma etapa separada. Se preferir revisar manualmente os doadores desconhecidos, use em vez disso a ação *Encontrar pessoa*: ela interrompe o Zap com o erro "No person found" quando ninguém tem aquele e-mail.
 
 ## Receitas comuns {#common-recipes}
 
@@ -81,7 +81,7 @@ O gatilho *Doação nova ou atualizada* do Donorbox também dispara em edições
 
 ## Solução de problemas {#troubleshooting}
 
-- **Erros "No person found"** -- o doador ainda não está no B1 (ou contribuiu com outro e-mail). Adicione o caminho de erro descrito acima e confirme que a chave de API tem `people:write`, para que Criar pessoa possa ser executada.
+- **Erros "No person found"** -- o Zap usa a ação *Encontrar pessoa* e o doador ainda não está no B1 (ou contribuiu com outro e-mail). Troque a etapa para *Encontrar ou criar pessoa* e confirme que a chave de API tem `people:write`, para que a pessoa possa ser criada.
 - **O valor da doação parece 100 vezes maior ou menor** -- o Donorbox envia centavos em algumas variantes de payload e reais em outras. Use uma etapa *Formatter by Zapier -- Numbers* para dividir por 100, se necessário.
 - **Doações duplicadas de uma mesma contribuição** -- o Donorbox dispara *Doação nova* e *Doação atualizada*. Filtre por `event_type = "donation.succeeded"` ou crie dois Zaps com filtros sem sobreposição.
 

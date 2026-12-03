@@ -40,7 +40,7 @@ Inaayos ng teacher view ang content ng aralin sa mga seksyon:
 
 - Ang bawat pangunahing seksyon ng aralin ay lumalabas bilang sariling may pamagat na block
 - I-click ang **Sections** sa itaas para buksan ang listahan ng mga seksyon, pagkatapos ay pumili ng isa para direktang tumalon dito
-- Ipinapakita ng heading kung nasaang seksyon ka, gaya ng "Section 2 of 5"
+- Ipinapakita ng heading kung nasaang seksyon ka at ang pangalan nito, gaya ng "Section 2 of 5 · Worship"
 - Pinapadali ng listahan ng seksyon ang paglaktaw-laktaw sa iba't ibang bahagi ng aralin
 - Kapag may higit sa isang seksyon ang aralin, nananatiling nakapirmi sa ibaba ng screen ang mga button na nakaraan at susunod, na may label ayon sa pangalan ng mga katabing seksyon, habang nag-i-scroll ka
 
@@ -65,7 +65,7 @@ Kapag may kasamang video, larawan, o iba pang media ang mga aralin:
 
 Kung ang aralin ay may kasamang mga file na maaaring i-download (activity sheet, coloring page, at iba pa):
 
-- Lumalabas ang mga download button para sa bawat materyal, pagkatapos ng huling seksyon ng aralin
+- Lumalabas ang download link para sa bawat materyal, pagkatapos ng huling seksyon ng aralin
 - I-click para direktang mag-download ng mga file sa iyong device
 - Maaaring kasama sa mga file ang PDF, larawan, o iba pang materyal na ibinigay ng gumawa ng content
 

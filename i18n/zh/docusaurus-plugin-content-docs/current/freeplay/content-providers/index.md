@@ -15,14 +15,18 @@ description: "在 FreePlay 电视应用中浏览并下载来自 Lessons.church�
 
 FreePlay 目前包含以下提供商：
 
-- **[Lessons.church](../../lessons-church/index.md)** - 免费的开源儿童事工课程
-- **Bible Project** - 探索圣经的视频和资源
-- **SignPresenter** - 为教会提供的演示文稿和标识内容
-- **B1.church** - 来自您自己 B1 教会设置的内容
-- **GO! Curriculum** - 来自 gocurriculum.com 的课程，按年龄组（**Elementary** 和 **Preschool**）分类，然后是系列和课程。您只能看到您的 Go 会员资格所包含的年龄组和视频
-- **Dropbox** - 浏览并播放您自己 Dropbox 中的图片和视频
-- **Jesus Film Project** - 来自 Jesus Film Project 的电影和视频片段
-- **OneDrive** - 浏览并播放您自己 Microsoft OneDrive 中的图片、视频和音频
+- **SignPresenter** - 为教会提供的演示文稿和标识内容。通过二维码和短代码连接
+- **[Lessons.church](../../lessons-church/index.md)** - 免费的开源儿童事工课程。无需登录
+- **B1.Church** - 您自己 B1 Admin 设置中的当前服事计划。通过二维码和短代码连接，并可提供 **Today's Plan**（今日计划）-- 参见[播放今日计划](../plan-mode/playing-todays-plan.md)
+- **Bible Project** - 探索圣经的视频和资源。无需登录
+- **Dropbox** - 浏览并播放您自己 Dropbox 中的图片和视频。请在手机上登录
+- **Jesus Film Project** - 来自 Jesus Film Project 的电影和视频片段。无需登录
+- **GO! Curriculum** - 来自 gocurriculum.com 的课程，按年龄组（**Elementary** 和 **Preschool**）分类，然后是系列和课程。您只能看到您的 Go 会员资格所包含的年龄组和视频。请在手机上登录
+- **OneDrive** - 浏览并播放您自己 Microsoft OneDrive 中的图片、视频和音频。请在手机上使用您的 Microsoft 账户登录
+
+提供商卡片在**内容提供商**页面中按上述顺序排列。每种登录方式的说明请参见[连接提供商](./connecting-providers.md)。
+
+你也可以使用列表末尾的 **Add Provider**（添加提供商）卡片，从 `.json` 配置文件添加自己的提供商。参见[添加自定义提供方](./connecting-providers.md#adding-a-custom-provider)。
 
 :::note
 Google Drive 和 FreeShow 不再显示在 FreePlay 电视应用中。要在电视上使用 Google Drive 内容，请在 [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers) 中进行连接，将文件添加到播放列表，然后安排该播放列表。

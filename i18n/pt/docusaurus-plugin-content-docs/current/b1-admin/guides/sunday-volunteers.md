@@ -23,7 +23,7 @@ Configure suas equipes de voluntários, crie planos semanais de culto, atribua p
 
 Organize seus voluntários em equipes para gerenciar as atribuições por área ministerial. As equipes ficam dentro de um ministério na área de Serviço.
 
-Siga os guias [Serviço](../serving/index.md) e [Membros do grupo](../groups/group-members.md) para:
+Siga os guias [Ministérios, equipes e tipos de plano](../serving/ministries-and-teams.md) e [Membros do grupo](../groups/group-members.md) para:
 
 1. No [menu Jump](../introduction.md#getting-around-with-the-jump-menu), escolher **Serviço > Planos** e clicar em **Adicionar ministério** para criar um ministério (por exemplo, "Domingo de manhã")
 2. Selecionar a aba do ministério e clicar em **Criar equipe de serviço** (ou **Nova equipe de serviço**) para adicionar equipes como "Equipe de louvor", "Som e mídia", "Recepção" e "Voluntários do ministério infantil"
@@ -41,7 +41,7 @@ Siga o guia [Músicas](../serving/songs.md) para:
 
 1. No menu Jump, escolher **Serviço > Músicas**, clicar em **Adicionar música** e pesquisar no banco de dados de músicas pelo título ou pelo artista (ou clicar em **Criar manualmente**)
 2. Para cada música, adicionar arranjos com letras e tons
-3. Adicionar links externos para apresentações no YouTube, cifras ou partituras e enviar o áudio do ensaio, se você tiver
+3. Adicionar links externos para apresentações no YouTube, cifras ou partituras e enviar o áudio do ensaio ou PDFs de cifras, se você tiver
 
 :::info
 As músicas adicionadas aqui podem ser incluídas em qualquer plano de culto depois. Monte sua biblioteca uma vez e reutilize-a toda semana.
@@ -55,9 +55,9 @@ Siga o guia [Planos](../serving/plans.md) para:
 
 1. No menu Jump, escolher **Serviço > Planos**, selecionar a aba do seu ministério e abrir o seu tipo de plano (clique em **Criar tipo de plano** se ainda não tiver um)
 2. Clicar em **Novo plano** e escolher a **Data do culto**. Para configurar vários domingos de uma vez, copie de um plano anterior, escolha **Repetir a cada** e a **Frequência** e informe quantos em **Número de planos**
-3. Na página do plano, clicar em **Gerenciar equipe de serviço**, clicar em **Adicionar posição** para incluir cada posição e, em seguida, clicar no link **Pessoas necessárias** para atribuir voluntários
+3. Na página do plano, clicar em **Gerenciar equipe de serviço**, clicar em **Adicionar posição** para incluir cada posição e, em seguida, clicar no link **Pessoas necessárias** para atribuir voluntários. O seletor mostra quando cada pessoa **Serviu pela última vez** e sinaliza quem está **Servindo naquele dia** ou **Indisponível**, para que você possa [distribuir a carga](../serving/plans.md#choosing-who-to-assign)
 4. No painel **Validação**, clicar no link **Notificar _N_ voluntário(s)** para que os voluntários recebam os pedidos (veja [Notificando voluntários](../serving/plan-validation.md#notifying-volunteers)). Um ponto verde na foto do voluntário indica que ele aceitou, e um ponto vermelho indica que recusou. O bloco **Respostas** da página do plano mostra quantos aceitaram, quantos estão pendentes e quantos recusaram
-5. Ative os [lembretes para voluntários](../serving/plans.md#volunteer-reminders) no tipo de plano para que os voluntários sejam lembrados por notificação push, e-mail ou mensagem de texto antes de cada culto
+5. Ative os [lembretes para voluntários](../serving/plans.md#volunteer-reminders) no tipo de plano para que os voluntários sejam lembrados por notificação push, e-mail ou mensagem de texto antes de cada culto. Na mesma seção, ative os [alertas de lacuna para líderes](../serving/plans.md#leader-gap-alerts) para que os líderes do ministério saibam das posições abertas com alguns dias de antecedência
 
 ## Passo 4: Monte a ordem do culto {#step-4-build-the-service-order}
 
@@ -108,8 +108,8 @@ Os voluntários atribuídos veem automaticamente os seus planos e podem responde
 
 1. Os voluntários veem seus planos no [B1.church e no B1 App](../../b1-church/plans/viewing-plans.md)
 2. Eles podem aceitar ou recusar atribuições diretamente pelo celular ou pelo computador
-3. Podem definir datas de indisponibilidade para as semanas em que não estarão disponíveis
-4. Os planos podem ser impressos para ensaios ou afixados nos bastidores
+3. Podem definir datas de indisponibilidade para as semanas em que não estarão disponíveis e [preferências de escala](../../b1-church/plans/viewing-plans.md#scheduling-preferences), além de assinar os horários de culto aceitos no aplicativo de calendário deles. Para voluntários que não usam o aplicativo, você pode informar as datas de indisponibilidade na página da equipe (veja [Datas de indisponibilidade](../serving/plans.md#block-out-dates))
+4. Os planos podem ser impressos para ensaios ou afixados nos bastidores, com uma página de cifra para cada música se você marcar **Incluir cifras**
 5. Os voluntários podem navegar e se inscrever em posições abertas pela [página de inscrição de voluntários](../../b1-church/serving/volunteer-signup.md)
 
 :::tip
@@ -122,7 +122,7 @@ Seu sistema de gestão de voluntários está configurado. Toda semana, crie um n
 
 ## Artigos relacionados {#related-articles}
 
-- [Serviço](../serving/index.md) — configure ministérios e equipes de serviço
+- [Ministérios, equipes e tipos de plano](../serving/ministries-and-teams.md) — configure ministérios, equipes de serviço e tipos de plano
 - [Membros do grupo](../groups/group-members.md) — adicione e gerencie os membros da equipe
 - [Planos](../serving/plans.md) — crie e gerencie planos de culto
 - [Ordem do culto](../serving/service-order.md) — monte o fluxo de um culto

@@ -58,6 +58,8 @@ Folgen Sie der Anleitung [Predigten verwalten](../sermons/managing-sermons.md), 
 2. eine **Playlist** und den **Videoanbieter** (YouTube, Vimeo, Facebook oder Benutzerdefinierte Einbettungs-URL) auszuwählen und dann den Videolink oder die ID einzufügen
 3. Bei YouTube und Vimeo auf **Abrufen** zu klicken, um Titel, Beschreibung, Vorschaubild, Dauer und Veröffentlichungsdatum aus dem Video zu übernehmen, und dann auf **Speichern** zu klicken
 
+Wenn ein Import Videos mitbringt, die Sie nicht möchten, markieren Sie sie in der Predigtliste und klicken Sie auf **Ausgewählte löschen**, um sie gemeinsam zu entfernen. Siehe [Mehrere Predigten auf einmal löschen](../sermons/managing-sermons.md#deleting-several-sermons-at-once).
+
 ## Schritt 4: Livestreaming einrichten {#step-4-set-up-live-streaming}
 
 Verbinden Sie Ihren YouTube-Kanal, damit Ihre B1-Website Ihren Livestream automatisch übernimmt.
@@ -81,6 +83,10 @@ Folgen Sie der Anleitung [Seiteneditor](../website/page-editor.md), um:
 1. ein Element **Predigten** zu einer Seite Ihrer B1-Website hinzuzufügen, damit Besucher Ihre Bibliothek durchsuchen können
 2. ein Element **Stream** für das Live-Erlebnis hinzuzufügen
 
+:::tip
+Fügen Sie in der Navigation Ihrer Website einen Link „Neueste Predigt“ hinzu, der auf `/sermons/latest` zeigt. Er öffnet immer Ihre neueste Predigt, sodass Sie ihn nie aktualisieren müssen. Siehe [Link zur neuesten Predigt](../sermons/managing-sermons.md#linking-to-the-latest-sermon).
+:::
+
 ## Schritt 6: Mobiler Zugriff {#step-6-mobile-access}
 
 Mitglieder können von jedem Gerät aus auf Predigten und Live-Gottesdienste zugreifen.
@@ -102,5 +108,7 @@ Ihre Predigtbibliothek ist online und Ihr Livestream ist eingerichtet. Mitgliede
 - [Massenimport](../sermons/bulk-import.md) — Import von YouTube oder Vimeo
 - [Predigten verwalten](../sermons/managing-sermons.md) — einzelne Predigten hinzufügen und bearbeiten
 - [Livestreaming](../sermons/live-streaming.md) — Live-Gottesdienste konfigurieren
+- [Stream-Einstellungen](../sermons/stream-settings.md) — Chat, Inhalts-Reiter und die Streamseite
+- [Podcast-Feed](../sermons/podcast-feed.md) — der automatische RSS-Feed für Podcast-Apps
 - [Predigten (Mitglieder)](../../b1-church/content/sermons.md) — Predigt-Erlebnis für Mitglieder
 - [Livestreaming (Mitglieder)](../../b1-church/content/live-streaming.md) — Livestream-Erlebnis für Mitglieder

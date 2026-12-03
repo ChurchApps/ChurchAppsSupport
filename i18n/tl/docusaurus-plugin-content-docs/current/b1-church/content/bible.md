@@ -44,7 +44,7 @@ Pinupuno ng reader ang content area ng pahina, kaya maluwag kang makakabasa.
 Sa member portal (`/mobile/bible`), naaalala sa device na iyon ang napili mong aklat, kabanata, at salin, kaya magbubukas muli ang reader kung saan ka huminto. Palaging nagsisimula sa Genesis 1 ang website reader.
 :::
 
-Kung hindi ma-load ng reader, sasabihin ito ng pahina at mag-aalok ng button para magbasa sa Bible.com sa halip (nag-aalok din ang member portal ng Biblia.com).
+Kung hindi ma-load ng reader, sasabihin ito ng pahina at mag-aalok ng button para magbasa sa Bible.com sa halip. Sinasabi ng member portal ang "The in-app reader failed to load. You can still open the Bible in your browser." na may mga button na **Open Bible.com** at **Open Biblia.com**, sinusunod nito ang light o dark theme ng app, at nagsisimula sa kabanata 1 ang bagong piniling aklat.
 
 :::tip
 Maaari mong i-bookmark ang Bible page sa iyong browser para mabilis itong mabalikan para sa araw-araw mong pagbasa. Ipares ito sa [Verse of the Day](./verse-of-the-day.md) para sa pang-araw-araw na inspirasyon mula sa Kasulatan.

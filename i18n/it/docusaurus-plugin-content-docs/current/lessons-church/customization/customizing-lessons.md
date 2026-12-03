@@ -1,6 +1,6 @@
 ---
 title: "Personalizzare le lezioni"
-description: "Rimuovi o riordina sezioni, ruoli e azioni in una lezione di Lessons.church, e scegli se ogni modifica si applica a una sola aula o a tutte."
+description: "Rimuovi o riordina sezioni, ruoli e azioni in una lezione di Lessons.church, scegli se ogni modifica si applica a una sola aula o a tutte, e scopri dove ha effetto."
 ---
 
 # Personalizzare le lezioni
@@ -22,11 +22,11 @@ Questa guida ti accompagna nella personalizzazione di una lezione per la tua aul
 
 ## Aprire la vista di personalizzazione
 
-1. Accedi e vai al tuo **Portale**.
+1. Accedi e apri **Programmazioni** (la pagina **Gestione aule**).
 2. Seleziona l'**aula** che contiene la lezione che vuoi personalizzare.
 3. Nel calendario dell'aula, trova la lezione e fai clic su **Personalizza** sotto il suo nome.
 
-La pagina **Personalizza lezione** elenca le sezioni della lezione, con i ruoli di ciascuna sezione e le azioni di ciascun ruolo sotto di essa. Ogni riga ha dei pulsanti sulla destra:
+La pagina **Personalizza lezione** mostra lo studio, la lezione e la sede che stai modificando, poi una tabella **Sezioni** che elenca le sezioni della lezione, con i ruoli di ciascuna sezione e le azioni di ciascun ruolo sotto di essa. Ogni riga ha dei pulsanti sulla destra:
 
 - **Freccia su** e **Freccia giù** -- Sposta l'elemento di una posizione verso l'alto o verso il basso rispetto ai suoi vicini
 - **Elimina** (icona del cestino) -- Rimuove l'elemento
@@ -73,6 +73,15 @@ Ripeti finché gli elementi non sono nell'ordine desiderato. Il nuovo ordine è 
 ## Annullare una rimozione
 
 Per ripristinare un elemento che hai rimosso, fai di nuovo clic sul suo pulsante **Elimina**. Il menu ora offre anche **Nessuno**. Scegli **Nessuno** per annullare la rimozione e mostrare di nuovo l'elemento, oppure scegli l'altra opzione per modificare dove si applica la rimozione.
+
+## Dove le personalizzazioni hanno effetto
+
+Le personalizzazioni sono legate alla tua chiesa e alla tua aula, quindi compaiono ovunque venga mostrata una lezione per quell'aula:
+
+- La vista della lezione nella scheda **Lezioni** dell'app B1 (vedi [Insegnare dall'app B1](../presenting/b1-teacher-view.md)) nasconde gli elementi rimossi e usa il tuo ordine.
+- Le lezioni programmate tramite i piani di servizio di B1 Admin usano le stesse personalizzazioni.
+
+La pagina pubblica della lezione su lessons.church mostra sempre il contenuto originale del fornitore, perché è condiviso da tutte le chiese. Apri la lezione dall'app B1 o da un piano per vedere la versione personalizzata.
 
 :::tip
 Inizia personalizzando una sola lezione per una sola aula. Quando avrai preso confidenza con il processo, potrai applicare le personalizzazioni in modo più ampio a tutte le aule.

@@ -15,14 +15,18 @@ Innholdsleverandører er eksterne tjenester som leverer leksjonsmateriell, video
 
 FreePlay inkluderer for øyeblikket følgende leverandører:
 
-- **[Lessons.church](../../lessons-church/index.md)** - Gratis, åpen kildekode-læreplan for barnearbeid
-- **Bible Project** - Videoer og ressurser som utforsker Bibelen
-- **SignPresenter** - Presentasjons- og skiltinnhold for menigheter
-- **B1.church** - Innhold fra ditt eget B1-menighetsoppsett
-- **GO! Curriculum** - Læreplan fra gocurriculum.com, organisert etter aldersgruppe (**Elementary** og **Preschool**), deretter samling og leksjon. Du ser bare de aldersgruppene og videoene som medlemskapet ditt i Go inkluderer
-- **Dropbox** - Bla gjennom og spill av bilder og videoer fra din egen Dropbox
-- **Jesus Film Project** - Filmer og videoklipp fra Jesus Film Project
-- **OneDrive** - Bla gjennom og spill av bilder, videoer og lyd fra ditt eget Microsoft OneDrive
+- **SignPresenter** - Presentasjons- og skiltinnhold for menigheter. Kobles til med en QR-kode og en kortkode
+- **[Lessons.church](../../lessons-church/index.md)** - Gratis, åpen kildekode-læreplan for barnearbeid. Ingen innlogging nødvendig
+- **B1.Church** - Den gjeldende gudstjenesteplanen fra ditt eget B1 Admin-oppsett. Kobles til med en QR-kode og en kortkode, og kan levere **Today's Plan** -- se [Spille av dagens plan](../plan-mode/playing-todays-plan.md)
+- **Bible Project** - Videoer og ressurser som utforsker Bibelen. Ingen innlogging nødvendig
+- **Dropbox** - Bla gjennom og spill av bilder og videoer fra din egen Dropbox. Logg inn fra telefonen
+- **Jesus Film Project** - Filmer og videoklipp fra Jesus Film Project. Ingen innlogging nødvendig
+- **GO! Curriculum** - Læreplan fra gocurriculum.com, organisert etter aldersgruppe (**Elementary** og **Preschool**), deretter samling og leksjon. Du ser bare aldersgruppene og videoene som medlemskapet ditt i Go inkluderer. Logg inn fra telefonen
+- **OneDrive** - Bla gjennom og spill av bilder, videoer og lyd fra ditt eget Microsoft OneDrive. Logg inn med Microsoft-kontoen din fra telefonen
+
+Kortene vises i denne rekkefølgen på skjermbildet **Content Providers**. Se [Koble til leverandører](./connecting-providers.md) for hver påloggingsmetode.
+
+Du kan også legge til din egen leverandør fra en `.json`-konfigurasjonsfil med kortet **Add Provider** på slutten av listen. Se [Legge til en egendefinert leverandør](./connecting-providers.md#adding-a-custom-provider).
 
 :::note
 Google Drive og FreeShow vises ikke lenger i FreePlay TV-appen. For å bruke innhold fra Google Drive på TV-ene dine, koble det til i [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers), legg filene til i en spilleliste, og planlegg den spillelisten.

@@ -1,6 +1,6 @@
 ---
 title: "Mga Istatistika"
-description: "Tingnan ang bilang ng download kada study, kung aling simbahan ang gumagamit ng resources, at kanilang lokasyon sa statistics, na may filter ayon sa petsa."
+description: "Buksan ang stats ng isang programa sa admin ng Lessons.church para makita ang natatanging download kada pag-aaral, ang mga naka-log in na simbahang nagda-download, at mapa ng lokasyon ng download para sa isang saklaw ng petsa."
 ---
 
 # Mga Istatistika
@@ -21,44 +21,38 @@ Ang pahina ng mga istatistika ay nagbibigay sa mga admin ng kaalaman kung paano 
 
 ## Pag-access ng mga Istatistika
 
-1. Mag-navigate sa **Admin** area.
-2. Piliin ang pahina ng **Stats** o **Statistics**.
-3. Piliin ang **programa** na gusto mong tingnan ang mga istatistika.
+1. Buksan ang **Admin** at i-click ang programa sa column na **Programs**.
+2. Sa header ng gitnang column, sa tabi ng **Add Study**, i-click ang icon na **View Stats**.
+3. Bubukas ang pahinang **Stats for** kasunod ang pangalan ng programa, na nagpapakita ng kasalukuyang buwan bilang default.
 
 ## Ano ang Maaari Mong Makita
 
-Ang pahina ng mga istatistika ay nagbibigay ng ilang mga view ng iyong data sa pag-download:
+### Natatanging Download Kada Pag-aaral
 
-### Mga Download Ayon sa Pag-aaral
-
-Isang breakdown ng mga natatanging download para sa bawat pag-aaral sa loob ng napiling programa. Ipinapakita nito sa iyo kung aling mga serye ang nakakakuha ng pinakamaraming atensyon at nakakatulong sa iyo na magpasya kung saan mag-invest ng iyong mga pagsisikap sa paglikha ng nilalaman.
-
-### Listahan ng mga Simbahan
-
-Isang listahan ng mga simbahan na nag-download ng mga mapagkukunan mula sa iyong programa. Nagbibigay ito sa iyo ng ideya tungkol sa iyong audience at kung gaano kalawak na inaangkop ang iyong nilalaman.
+Isang table ng bawat pag-aaral sa programa at ang **Unique Downloads** nito. Natatangi ang bilang: ang taong nagda-download ng ilang file mula sa iisang aralin, nagda-download ng isang aralin nang maraming beses, o nagda-download ng ilang aralin sa isang serye ay binibilang nang isang beses. Ipinapakita nito kung aling mga serye ang nakakakuha ng pinakamaraming atensyon.
 
 ### Distribusyon ayon sa Heograpiya
 
-Isang map view na nagpapakita kung saan matatagpuan ang iyong mga nagda-download na simbahan. Nakakatulong ito sa iyo na maunawaan ang heograpikal na abot ng iyong kurikulum at matukoy ang mga rehiyon kung saan sikat ang iyong nilalaman.
+Isang **Map of Downloads** na may tuldok para sa bawat lokasyong pinanggalingan ng mga download. I-hover ang isang tuldok para makita ang lungsod, estado, bansa, at kabuuang download mula roon. I-drag at mag-scroll para mag-pan at mag-zoom.
 
-### Pag-filter ayon sa Saklaw ng Petsa
+### Listahan ng mga Simbahan
 
-Maaari mong i-filter ang lahat ng istatistika ayon sa saklaw ng petsa upang mag-focus sa isang partikular na panahon. Ito ay kapaki-pakinabang para sa pagtingin ng mga trend sa paglipas ng panahon o pagsukat ng epekto ng isang bagong inilabas na pag-aaral.
+Isang table ng mga simbahang nag-download mula sa programang ito, kasama ang kanilang lungsod at estado. Hindi kailangan ng login para mag-download, kaya marami sa mga download ay anonymous; ipinapakita lamang ng listahang ito ang mga simbahang naka-log in ang mga user nang mag-download sila.
 
-1. Itakda ang **petsa ng simula** at **petsa ng pagtatapos** gamit ang mga date picker.
-2. Mag-a-update ang mga istatistika upang ipakita lamang ang aktibidad sa loob ng saklaw na iyon.
+### Filter ng Petsa
+
+Sakop ng lahat ng tatlong view ang saklaw ng petsa sa kahon na **Date Filter**, na nagsisimula sa una at huling araw ng kasalukuyang buwan.
+
+1. Palitan ang **Start Date** at **End Date**.
+2. I-click ang **Update Results**. Ire-refresh ang table, mapa, at listahan ng simbahan para sa bagong saklaw.
 
 ## Epektibong Paggamit ng mga Istatistika
 
 Narito ang ilang paraan upang magamit ang iyong data sa pag-download:
 
 - **Tukuyin ang sikat na nilalaman** -- Ituon ang iyong pagsisikap sa paglikha ng mas maraming materyal sa estilo at mga paksa na nakakakuha ng pinakamaraming download.
-- **Subaybayan ang mga bagong release** -- Pagkatapos mag-publish ng bagong pag-aaral, mag-filter ayon sa petsa upang makita kung gaano kabilis itong pinapansin.
-- **Unawain ang iyong audience** -- Gamitin ang listahan ng mga simbahan at mapa upang makita kung sino ang gumagamit ng iyong nilalaman at isaalang-alang ang pakikipag-ugnayan sa mga komunidad na iyon.
-
-:::info
-Ang mga istatistika ay batay sa mga natatanging download. Kung ang parehong simbahan ay nag-download ng mapagkukunan nang maraming beses, ito ay binibilang nang isang beses.
-:::
+- **Subaybayan ang mga bagong release** -- Pagkatapos mag-publish ng bagong pag-aaral, itakda ang saklaw sa linggo ng paglabas nito para makita kung gaano kabilis itong pinapansin.
+- **Unawain ang iyong audience** -- Gamitin ang listahan ng mga simbahan at mapa para makita kung sino ang gumagamit ng iyong nilalaman at isaalang-alang ang pakikipag-ugnayan sa mga komunidad na iyon.
 
 ## Mga Kaugnay na Artikulo
 

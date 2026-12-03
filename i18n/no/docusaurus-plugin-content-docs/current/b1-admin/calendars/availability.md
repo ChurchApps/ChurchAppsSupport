@@ -35,11 +35,23 @@ Hver booking er fargekodet etter status:
 | Oransje | Venter på godkjenning |
 | Grå | Sperret (ikke tilgjengelig), vises som *Blocked: reason* |
 
-Hver booking vises som hendelsens tittel etterfulgt av rommene og ressursene den bruker. Hold musepekeren over en booking for å se hele teksten. Klikk på en booking for å åpne hendelsen og redigere den.
+Hver booking vises som hendelsens tittel etterfulgt av rommene og ressursene den bruker, for eksempel *Youth Night — Fellowship Hall — Projector*. Blokken som tegnes i kalenderen inkluderer eventuelle minutter for oppsett og opprydding eller et eget reservasjonsvindu, så den kan være lengre enn selve hendelsen. Hold musepekeren over en booking for å se hele teksten. Klikk på en booking for å åpne hendelsen i redigeringsvisningen (sperringer kan ikke klikkes; rediger dem under [Sperringer](./rooms-resources.md#blockouts)). Kalenderen dekker bookinger fra én måned tilbake til ett år frem i tid.
 
 ## Filtrere etter rom eller ressurs {#filtering-by-room-or-resource}
 
-Bruk nedtrekkslisten **Room / Resource** øverst til venstre for å begrense kalenderen til ett rom eller én ressurs. Velg **All rooms & resources** for å gå tilbake til hele oversikten.
+Bruk nedtrekkslisten **Room / Resource** øverst til venstre for å begrense kalenderen til ett rom eller én ressurs. Sperringer for andre rom og ressurser skjules også, mens sperringer som gjelder **All rooms & resources** beholdes. Velg **All rooms & resources** for å gå tilbake til hele oversikten.
+
+Filteret brukes også av knappen **Book**: når et rom eller en ressurs er valgt, åpner **Book** dialogen **New Event** med det rommet eller den ressursen allerede avkrysset.
+
+## Eksportere bookinger til et regneark {#exporting-bookings}
+
+Klikk på **Export** øverst på siden for å laste ned en CSV-fil med bookingene i gjeldende visning, for eksempel til et driftsteam eller en vaktmesterplan.
+
+1. Velg visningen og datoene du vil ha med **Month**, **Week**, **Day** eller **Agenda** og **Back** / **Next**.
+2. Velg eventuelt ett rom eller én ressurs i **Room / Resource**.
+3. Klikk på **Export**.
+
+Filen har én rad per booking for hver dato i visningen, sortert etter starttidspunkt, med disse kolonnene: **Event**, **Room / Resource**, **Quantity** (for ressurser), **Start** og **End** (hendelsens egne tidspunkter), **Setup (min)** og **Teardown (min)**, **Status** (**Approved** eller **Pending**) og **Requested by**. En booking med eget reservasjonsvindu later kolonnene for oppsett og opprydding stå tomme. Gjentakende bookinger får en rad for hver dato. Sperringer er ikke med. Knappen **Export** vises bare når det finnes minst én booking i visningen.
 
 ## Booke et rom eller en ressurs {#booking-a-room-or-resource}
 
@@ -49,13 +61,15 @@ Bruk nedtrekkslisten **Room / Resource** øverst til venstre for å begrense kal
    - **Title** *(påkrevd)*
    - **Start** og **End** dato/klokkeslett *(påkrevd; End må være etter Start)*
    - **Visibility** – Public eller Private
-   - **Rooms** – velg ett eller flere rom å reservere
-   - **Resources** – velg én eller flere ressurser å reservere
+   - **Rooms** – velg ett eller flere rom å reservere; hvert rom viser antall seter og beskrivelse
+   - **Resources** – velg én eller flere ressurser å reservere. For en ressurs du har flere av, vises en boks for **Quantity** (for eksempel *3 available*), slik at du kan booke mer enn én.
 3. Når et rom eller en ressurs er valgt, kan du angi **Setup (min before)** og **Teardown (min after)**. Disse utvider bookingen i begge ender, slik at lokalet reserveres til oppsett og opprydding, selv om start- og sluttidspunktet for hendelsen forblir det samme.
 4. For å gjenta bookingen angir du **Start** først, og deretter krysser du av for **Repeats** og konfigurerer gjentakelsen:
-   - **Interval** – hvor ofte den gjentas (for eksempel 2 med Week for hver 2. uke).
-   - **Frequency** – Day, Week eller Month. Ukentlig lar deg velge bestemte ukedager; månedlig lar deg velge en fast dag i måneden eller et relativt mønster, for eksempel «den andre tirsdagen».
-   - **Ends** – **Never**, **On** med en bestemt **End Date**, eller **After** et angitt antall forekomster.
+   - **Interval** – hvor ofte den gjentas (for eksempel 2 med **Week** for hver 2. uke).
+   - **Frequency** – **Day**, **Week** eller **Month**. Ukentlig lar deg velge bestemte ukedager; månedlig lar deg velge **Monthly on day** *N* eller et relativt mønster, for eksempel **Monthly on the** *second Tuesday*.
+   - **Ends** – **Never**, **On** med en bestemt **End Date**, eller **After** et angitt antall **Occurrences**.
+
+   Se [Gjentakende hendelser](./creating-calendars.md#repeating-events) for detaljer. Alle datoer i serien kontrolleres for konflikter.
 5. For å angi et eget bookingvindu (annerledes enn start og slutt for hendelsen), slår du på **Custom reservation window** og fyller inn **Reserve from** og **Reserve until**. Dette erstatter minuttene for oppsett og opprydding. Bruk dette når et rom må være tilgjengelig utenfor hendelsens oppgitte tidspunkter.
 6. Klikk **Save** for å sende inn bookingen.
 

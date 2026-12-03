@@ -1,6 +1,6 @@
 ---
 title: "Personalizando Lições"
-description: "Remova ou reordene seções, funções e ações em uma lição do Lessons.church, e escolha se cada alteração se aplica a uma sala ou a todas."
+description: "Remova ou reordene seções, funções e ações em uma lição do Lessons.church, escolha se cada alteração se aplica a uma sala ou a todas e veja onde ela tem efeito."
 ---
 
 # Personalizando Lições
@@ -22,11 +22,11 @@ Este guia mostra como personalizar uma lição para a sua sala. As personalizaç
 
 ## Abrindo a Tela de Personalização
 
-1. Faça login e acesse o seu **Portal**.
+1. Faça login e abra **Cronogramas** (a página **Gerenciamento de Salas**).
 2. Selecione a **sala** que tem a lição que você deseja personalizar.
 3. Na programação da sala, encontre a lição e clique em **Personalizar** abaixo do nome dela.
 
-A página **Personalizar Lição** lista as seções da lição, com as funções de cada seção e as ações de cada função logo abaixo. Cada linha tem botões à direita:
+A página **Personalizar Lição** mostra o estudo, a lição e o local que você está editando, depois uma tabela **Seções** com as seções da lição, com as funções de cada seção e as ações de cada função logo abaixo. Cada linha tem botões à direita:
 
 - **Seta para cima** e **Seta para baixo** -- Move o item uma posição para cima ou para baixo entre os seus vizinhos
 - **Excluir** (ícone de lixeira) -- Remove o item
@@ -73,6 +73,15 @@ Repita até que os itens estejam na ordem desejada. A nova ordem é a que os seu
 ## Desfazendo uma Remoção
 
 Para restaurar um item que você removeu, clique novamente no botão **Excluir** dele. O menu agora também oferece a opção **Nenhum**. Escolha **Nenhum** para cancelar a remoção e exibir o item novamente, ou selecione a outra opção para alterar onde a remoção se aplica.
+
+## Onde as Personalizações Têm Efeito
+
+As personalizações estão vinculadas à sua igreja e à sua sala, então aparecem onde quer que uma lição seja exibida para essa sala:
+
+- A visão da lição na aba **Lições** do aplicativo B1 (veja [Ensinando pelo Aplicativo B1](../presenting/b1-teacher-view.md)) oculta os itens removidos e usa a sua ordem.
+- As lições agendadas pelas escalas de culto do B1 Admin usam as mesmas personalizações.
+
+A página pública da lição no lessons.church sempre mostra o conteúdo original do provedor, porque é compartilhada por todas as igrejas. Abra a lição pelo aplicativo B1 ou por uma escala para ver a versão personalizada.
 
 :::tip
 Comece personalizando uma única lição para uma sala. Quando você se sentir confortável com o processo, pode aplicar as personalizações de forma mais ampla, em todas as salas.

@@ -41,12 +41,14 @@ description: "B1 Admin에서 그룹 가입 요청을 검토하고, 승인하거�
 2. 그룹 이름을 클릭합니다.
 3. **Members** 섹션에는 대기 중인 요청 수가 표시됩니다(예: "1 pending"). **All members**를 클릭하면 이 그룹의 대기 중인 요청이 구성원 목록 맨 위의 **Pending Requests** 아래에 나타납니다.
 
+리더는 B1 Admin을 열지 않고도 B1.church에서 요청을 승인하거나 거절할 수 있습니다. 그룹 페이지의 **Members** 섹션 맨 위에 **Join requests** 목록이 나타납니다. [리더로서 요청 승인하기](../../b1-church/groups/join-requests.md#approving-requests-as-a-leader)를 참조하세요.
+
 ### 관리자용 {#for-administrators}
 
 그룹 관리 권한이 있는 관리자는 모든 그룹의 대기 중인 요청을 볼 수 있습니다.
 
 1. 점프 메뉴에서 **People > Groups**를 선택합니다.
-2. 페이지 머리글의 **pending requests** 버튼을 클릭합니다(예: "3 pending requests"). 대기 중인 요청이 있을 때만 나타납니다.
+2. 페이지 머리글의 **pending requests** 버튼을 클릭합니다(예: "3 pending requests"). **Edit Group Members** 권한이 있는 사람에게만 나타나며, 대기 중인 요청이 있을 때만 나타납니다. **/groups/pending**으로 바로 이동할 수도 있습니다.
 3. **Pending Join Requests** 페이지에는 교회 전체의 모든 대기 중인 요청이 나열되며, 각 사람의 이름 옆에 가입을 요청한 그룹이 표시됩니다. 페이지 상단의 **Groups**를 클릭하면 돌아갑니다. 대기 중인 요청이 없으면 페이지에 **No pending requests**.가 표시됩니다.
 
 ## 가입 요청 검토하기 {#reviewing-a-join-request}

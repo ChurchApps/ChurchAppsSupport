@@ -11,7 +11,7 @@ L'onglet **Leçons** intégré sur B1.church a été déprécié. La lecture du 
 
 Pour parcourir, planifier ou modifier le curriculum directement, connectez-vous à [Lessons.church](https://lessons.church) dans votre navigateur. Pour jouer des leçons sur un téléviseur de classe, installez [FreePlay](/docs/freeplay/getting-started/) sur votre appareil TV.
 
-Les parents de groupes associés à un type de plan de leçon dans B1Admin voient **cette semaine la leçon** sur la page des [détails du groupe](../groups/group-details.md) -- pas sur cet onglet déprécié.
+Les parents de groupes associés à un type de plan de leçon dans B1Admin voient **cette semaine la leçon** sur la page des [détails du groupe](/docs/b1-church/groups/group-details) -- pas sur cet onglet déprécié.
 :::
 
 <div class="article-intro">
@@ -30,11 +30,13 @@ L'onglet **Leçons** vous a donné accès au curriculum et aux matériels d'appr
 
 ## Accès aux leçons
 
-1. Connectez-vous à votre portail membre B1.church.
-2. Cliquez sur l'onglet **Leçons** dans la [navigation des membres](../getting-started/navigating.md).
-3. Le contenu de Lessons.church se charge directement dans la page.
+L'onglet fonctionne encore pour les églises qui ont conservé un onglet **Leçons** dans la navigation de leur portail membre :
 
-Votre connexion est reportée automatiquement lorsque vous ouvrez l'onglet Leçons. Vous n'avez pas besoin de vous connecter à nouveau séparément à Lessons.church.
+1. Connectez-vous à votre portail membre B1.church. Déconnecté, l'écran indique « Connectez-vous pour voir les leçons » avec un bouton **Se connecter**.
+2. Touchez l'onglet **Leçons** (votre église peut l'avoir renommé) dans la [navigation des membres](../getting-started/navigating.md).
+3. Le contenu de Lessons.church se charge directement dans la page (« Chargement des leçons… »). S'il ne se charge pas après un court instant, l'écran indique « Impossible de charger les leçons » avec un bouton **Réessayer**.
+
+Votre connexion est reportée automatiquement lorsque vous ouvrez l'onglet Leçons. Vous n'avez pas besoin de vous connecter à nouveau séparément à Lessons.church. Les liens du contenu des leçons qui pointent vers vos groupes, plans, annuaire, enregistrement, dons ou le verset du jour ouvrent l'écran correspondant dans l'application.
 
 ## Ce que vous pouvez faire {#what-you-can-do}
 

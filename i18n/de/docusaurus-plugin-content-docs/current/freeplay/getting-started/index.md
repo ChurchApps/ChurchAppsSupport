@@ -67,10 +67,28 @@ Die Seitenleiste enthält von oben nach unten:
 - **Heutiger Plan** — Wird angezeigt, wenn der Fernseher mit einem Plan gekoppelt ist. Siehe [Plan-Modus](../plan-mode/index.md)
 - **Ankündigungen** — Wird angezeigt, sobald Sie einen Ankündigungsordner ausgewählt haben. Siehe [Ankündigungen](../content-providers/announcements.md)
 - **Durchsuchen** — Jeder verbundene Inhaltsanbieter, den Sie durchsuchen können. Siehe [Inhalte durchsuchen und herunterladen](../content-providers/browsing-content.md)
-- **Einstellungen** — Unten in der Seitenleiste. Öffnet **Mit einem Kalender koppeln** (diesen Fernseher mit einem Kalender oder Plan koppeln — siehe [Einen Kopplungsmodus auswählen](./pairing-modes.md)), **Downloads** (auf diesem Gerät gespeicherte Inhalte abspielen oder löschen) und **Anbieter** (Inhaltsanbieter verbinden und den Ankündigungsordner auswählen)
+- **Einstellungen** — Unten in der Seitenleiste. Siehe [Der Bildschirm Einstellungen](#the-settings-screen) unten
+
+Nur die Einträge, die für diesen Fernseher zutreffen, werden angezeigt. Ein Fernseher ohne Plan, ohne Ankündigungsordner und ohne verbundene Anbieter zeigt nur das Logo und **Einstellungen**. Ein Anbieter, dessen Schalter **Bibliothek durchsuchen** in seinen [Anbietereinstellungen](../content-providers/connecting-providers.md#provider-settings) ausgeschaltet ist, wird aus der Liste **Durchsuchen** ausgelassen.
+
+## Der Bildschirm Einstellungen {#the-settings-screen}
+
+Wählen Sie unten in der Seitenleiste **Einstellungen**, um sie zu öffnen. Sie hat drei Zeilen:
+
+- **Mit einem Kalender koppeln** -- *Spielt ab, was für diesen Bildschirm auf freeplay.church geplant ist, ohne dass jemand auf Start drücken muss.* Auf der rechten Seite der Zeile steht **Nicht gekoppelt**, bis der Fernseher mit einem Kalender gekoppelt ist; danach zeigt sie den Namen der Bildschirmgruppe, der er folgt. Wählen Sie sie aus, um einen Kopplungscode anzuzeigen, oder – sobald gekoppelt – um zum Zeitplan zurückzukehren, die Kopplung zu lösen oder mit einem anderen Kalender zu koppeln. Siehe [Einen Kopplungsmodus auswählen](./pairing-modes.md)
+- **Downloads** -- *Auf diesem Gerät gespeicherte Inhalte abspielen oder löschen.* Siehe [Downloads und Speicher](./downloads-and-storage.md)
+- **Anbieter** -- *Inhaltsanbieter verbinden und den Ankündigungsordner auswählen.* Öffnet den Bildschirm **Inhaltsanbieter**. Siehe [Mit Anbietern verbinden](../content-providers/connecting-providers.md)
+
+Drücken Sie auf dem Bildschirm Einstellungen **Zurück**, um die Seitenleiste zu öffnen.
+
+:::info
+Der Bildschirm **Inhaltsanbieter** zeigt oben rechts die FreePlay-Version, zum Beispiel **v1.5.1**. Halten Sie sie bereit, wenn Sie den Support kontaktieren. Siehe [FreePlay-Fehlerbehebung](./troubleshooting.md#finding-your-freeplay-version).
+:::
 
 ## Wie geht es weiter?
 
 - **[Einen Kopplungsmodus auswählen](./pairing-modes.md)** — Erfahren Sie mehr über die verschiedenen Möglichkeiten, Ihren Fernseher zu verbinden
+- **[Downloads und Speicher](./downloads-and-storage.md)** — Verwalten Sie, was auf dem Fernseher gespeichert ist, und wie FreePlay Platz schafft
+- **[FreePlay-Fehlerbehebung](./troubleshooting.md)** — Was die Meldungen auf dem Fernseher bedeuten und wie Sie sie beheben
 - **[Geplanter Modus](../scheduled-mode/index.md)** — Stellen Sie Ihre Fernseher mit FreePlay Admin auf einen Kalender ein
 - **[Inhaltsanbieter](../content-providers/index.md)** — Verbinden Sie sich mit Lessons.church, Bible Project und mehr

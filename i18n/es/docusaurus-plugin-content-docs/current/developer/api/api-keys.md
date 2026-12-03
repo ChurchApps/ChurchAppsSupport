@@ -1,13 +1,13 @@
 ---
 title: "Claves de API"
-description: "Crea, limita con alcances y revoca claves de API de B1 en B1 Admin para scripts de servidor y conectores como Zapier, Make o Google Sheets, sin necesidad de un flujo OAuth completo."
+description: "Crea, limita con alcances y revoca claves de API de B1 en B1 Admin para scripts de servidor y conectores como Zapier, sin necesidad de un flujo OAuth completo."
 ---
 
 # Claves de API
 
 <div class="article-intro">
 
-Las claves de API (tokens de acceso personal) son la forma más sencilla de autenticarse con la API de B1 desde un script del lado del servidor, un conector de terceros (Zapier, Make, Google Sheets) o cualquier caso en el que un flujo OAuth completo sea excesivo. Una clave está vinculada a una persona específica en una iglesia específica y hereda los permisos de esa persona, limitados por un conjunto opcional de alcances.
+Las claves de API (tokens de acceso personal) son la forma más sencilla de autenticarse con la API de B1 desde un script del lado del servidor, un conector de terceros como Zapier o cualquier caso en el que un flujo OAuth completo sea excesivo. Una clave está vinculada a una persona específica en una iglesia específica y hereda los permisos de esa persona, limitados por un conjunto opcional de alcances.
 
 </div>
 
@@ -68,7 +68,7 @@ Un alcance **limita** lo que puede hacer una clave: nunca puede otorgar un permi
 Los alcances de `write` incluyen implícitamente el `read` correspondiente. Los permisos de administrador del servidor y del dominio no se exponen como alcances a propósito: una credencial limitada nunca puede elevarse a administración del sitio.
 
 :::tip
-Si vas a usar la clave para registrar webhooks (por ejemplo, para una integración de Zapier o Make), la clave necesita `settings:write`. Una clave solo con `people:read` responde 403 silenciosamente en `POST /membership/webhooks`.
+Si vas a usar la clave para registrar webhooks (por ejemplo, para una integración de Zapier), la clave necesita `settings:write`. Una clave solo con `people:read` responde 403 silenciosamente en `POST /membership/webhooks`.
 :::
 
 ## Usar una clave {#using-a-key}
@@ -98,7 +98,7 @@ Una clave revocada deja de funcionar de inmediato; no hay período de gracia.
 ## Buenas prácticas {#best-practices}
 
 - **Una clave por integración.** Si algo se compromete, revocas una sola clave sin romper las demás.
-- **Crea con los alcances más restrictivos que funcionen.** Una exportación a Google Sheets solo necesita `people:read`, no `settings:write`.
+- **Crea con los alcances más restrictivos que funcionen.** Un script que solo lee personas necesita únicamente `people:read`, no `settings:write`.
 - **Vincula la clave a una cuenta de servicio, no a un miembro real del personal.** Si un miembro del personal se va, su acceso a B1 termina, y con él las claves creadas bajo su identidad.
 - **Guarda las claves en un gestor de secretos** (las variables de entorno de tu proveedor de hosting, AWS Secrets Manager, etc.), nunca en el control de versiones.
 - **Rota las claves** si sospechas que se expusieron: crea una nueva, actualiza la integración y luego elimina la anterior.
@@ -112,4 +112,4 @@ Las claves de API son adecuadas cuando **tu iglesia es la única que usa la inte
 | Quién la instala | Un administrador de una iglesia | Cada administrador de iglesia autoriza la app |
 | Encabezado de autenticación | `Authorization: Bearer cak_…` | `Authorization: Bearer <jwt>` |
 | Vida del token | Hasta que se revoque | Acceso ≈ 7 días, actualización ≈ 90 días |
-| Ideal para | Scripts internos, conectores Zapier/Make/Sheets | Apps de terceros multiinquilino |
+| Ideal para | Scripts internos, conectores como Zapier | Apps de terceros multiinquilino |

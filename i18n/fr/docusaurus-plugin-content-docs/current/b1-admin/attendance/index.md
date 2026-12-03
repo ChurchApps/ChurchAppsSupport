@@ -19,10 +19,20 @@ La colonne de gauche affiche les dates de la semaine et le nombre total de perso
 
 La zone principale de la page affiche :
 
-- **Salles** — chaque groupe auquel des personnes se sont enregistrées cette semaine, avec le nombre d'enregistrements (et une barre de capacité pour les groupes ayant une capacité d'enregistrement). Cliquez sur un groupe pour l'ouvrir.
+- **Salles** — chaque groupe auquel des personnes se sont enregistrées cette semaine, avec le nombre d'enregistrements (et une barre de capacité pour les groupes ayant une capacité d'enregistrement). Cliquez sur un groupe pour l'ouvrir, ou cliquez sur **Aujourd'hui** à côté pour voir qui est dans cette salle aujourd'hui.
 - **Visiteurs** — les personnes qui se sont enregistrées en tant que visiteurs cette semaine. Cliquez sur un nom pour ouvrir sa fiche.
 - **13 dernières semaines** — un petit graphique à barres des enregistrements hebdomadaires, avec le nombre de semaines comportant des enregistrements. Son lien **Toutes les années** ouvre les rapports.
 - **Nombres de participants cette semaine** — les nombres de participants saisis pour les services de cette semaine.
+
+### Voir qui est dans une salle aujourd'hui {#seeing-who-is-in-a-room-today}
+
+Cliquez sur **Aujourd'hui** à côté d'une salle dans la liste **Salles** pour ouvrir une fenêtre portant le nom de la salle (par exemple, « Salle des enfants 1 aujourd'hui »). Elle liste toutes les personnes enregistrées aux séances de cette salle datées d'aujourd'hui, par ordre d'arrivée, avec en haut un résumé du type « 12 enregistrés, 3 pas encore récupérés ».
+
+Chaque ligne affiche le nom de la personne et les [détails du pointage](recording-attendance.md#check-in-details) : **Pointé**, et dès qu'il y en a, **Pointé par**, **Sorti** et **Récupéré par**. Si la salle se réunit à plusieurs horaires de service aujourd'hui, une colonne **Horaire de service** est ajoutée. Cliquez sur un nom pour ouvrir la fiche de la personne (si vous pouvez consulter les personnes). Si personne ne s'est enregistré dans la salle aujourd'hui, la fenêtre indique « Personne ne s'est enregistré dans cette salle aujourd'hui. »
+
+:::tip
+Utilisez cette vue pendant un service pour savoir d'un coup d'œil « qui est encore dans la garderie ? » : toute personne sans heure de **Sorti** n'a pas encore été récupérée.
+:::
 
 ## Actions {#actions}
 
@@ -43,6 +53,20 @@ Cliquez sur **Saisir un nombre de participants** pour enregistrer un simple tota
 ### Borne {#kiosk}
 
 Cliquez sur **Borne** pour ouvrir les paramètres du **Thème de la borne**, où vous définissez l'image d'arrière-plan de la borne d'enregistrement et son écran de veille. Un lien **Enregistrement, code QR et étiquettes** vous mène aux [paramètres complets de B1 CheckIn](check-in.md), qui couvrent aussi l'inscription des visiteurs par code QR et le [concepteur d'étiquettes](labels.md). Les couleurs de la borne proviennent de **Mobile > Thème de l'application**.
+
+## Qui voit quoi {#who-sees-what}
+
+La page Présences n'affiche chaque partie qu'aux personnes dont le rôle le permet :
+
+| Partie de la page | Autorisation requise |
+|------------------|-------------------|
+| Le total de cette semaine, **Salles**, **Visiteurs**, **Nombres de participants cette semaine** et les listes de salles **Aujourd'hui** | **Voir les présences** |
+| Le graphique **13 dernières semaines** et les rapports **Toutes les années** | **Voir le résumé des présences** pour le graphique ; **Voir les présences** pour **Toutes les années** |
+| **Saisir un nombre de participants** | **Modifier les présences** |
+| **Configuration** | **Modifier les services** |
+| **Borne** | **Modifier les présences** ou **Modifier les paramètres de l'église** |
+
+Sans l'autorisation **Voir les présences**, la page n'affiche que son titre et les actions que vous êtes autorisé à utiliser. L'enregistrement des présences se fait sur la page de chaque groupe et nécessite l'autorisation **Modifier les présences** — voir [Enregistrement des présences](recording-attendance.md). Les noms d'autorisations sont ceux qui apparaissent dans le panneau **Modifier les autorisations** ; voir [Configurer les autorisations](../settings/roles-permissions.md#configuring-permissions).
 
 ## Étapes suivantes {#next-steps}
 

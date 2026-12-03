@@ -24,7 +24,7 @@ Si su iglesia recibe donaciones a través de Donorbox pero registra a las person
 
 | Dirección | Disparador de Donorbox | Acción de B1 |
 |---|---|---|
-| Donorbox → B1 | New or Updated Donation (instantáneo) | Find Person → Add Donation |
+| Donorbox → B1 | New or Updated Donation (instantáneo) | Find or Create Person → Add Donation |
 | Donorbox → B1 | New or Updated Donor | Create Person |
 | Donorbox → B1 | New or Updated Plan (recurrente) | Find Person → Add Donation (use el id del plan como nota) |
 
@@ -45,7 +45,7 @@ En B1Admin: **Settings → Developer → API Keys → New API Key**. Scopes:
 ### 2. Cree el Zap "registrar una donación" {#2-build-the-record-a-donation-zap}
 
 1. **Disparador**: Donorbox: New Donation. Conéctelo con la clave de API de Donorbox (en Donorbox: *Account → Profile → API Settings*).
-2. **Acción**: B1.church: Find Person. Asigne el correo electrónico del donante que viene del disparador al campo *Email*.
+2. **Acción**: B1.church: Find or Create Person. Asigne el correo electrónico del donante que viene del disparador al campo *Email*, y asigne el nombre, apellido y correo electrónico del donante para el caso de que sea nuevo.
 3. **Acción**: B1.church: Add Donation. Asigne:
    - Person → el id del paso 2
    - Amount → el monto de la donación del disparador
@@ -56,7 +56,7 @@ En B1Admin: **Settings → Developer → API Keys → New API Key**. Scopes:
 
 Active el Zap. La siguiente donación en vivo a través de Donorbox aparecerá automáticamente en **B1Admin → Donations**.
 
-*Find Person* de B1 detiene el Zap con un error "No person found" cuando nadie tiene ese correo electrónico, así que un paso de Filter no puede bifurcarse según ese resultado. Para manejar a los donantes que dan por primera vez, active el manejo de errores de Zapier para el paso Find Person y, en su ruta de error, ejecute B1.church: Create Person (asigne nombre, apellido y correo electrónico) y luego Add Donation con el id de la persona nueva. También puede ejecutar el Zap *New Donor* → *Create Person* de la tabla anterior para que los donantes existan en B1 antes de que llegue su donativo.
+*Find or Create Person* compara la dirección de correo electrónico completa del donante y lo añade a B1 cuando nadie la tiene, así que los donantes que dan por primera vez no necesitan un paso aparte. Si prefiere revisar a los donantes desconocidos manualmente, use en su lugar la acción *Find Person*: detiene el Zap con un error "No person found" cuando nadie tiene ese correo electrónico.
 
 ## Recetas comunes {#common-recipes}
 
@@ -81,7 +81,7 @@ Si ejecuta varias campañas de Donorbox que corresponden a fondos separados de B
 
 ## Solución de problemas {#troubleshooting}
 
-- **Errores "No person found"**: el donante todavía no está en B1 (o donó con otro correo electrónico). Agregue la ruta de error descrita arriba y verifique que la clave de API tenga `people:write` para que *Create Person* pueda ejecutarse.
+- **Errores "No person found"**: el Zap usa la acción *Find Person* y el donante todavía no está en B1 (o donó con otro correo electrónico). Cambie el paso a *Find or Create Person* y verifique que la clave de API tenga `people:write` para que se pueda crear la persona.
 - **El monto de la donación parece 100 veces mayor o menor**: Donorbox envía centavos en algunas variantes de carga y dólares en otras. Use un paso *Formatter by Zapier — Numbers* para dividir entre 100 si es necesario.
 - **Donaciones duplicadas de un solo donativo**: Donorbox activa tanto *New Donation* como *Updated Donation*. Filtre por `event_type = "donation.succeeded"` o cree dos Zaps con filtros que no se solapen.
 

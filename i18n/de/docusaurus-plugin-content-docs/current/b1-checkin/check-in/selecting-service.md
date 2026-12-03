@@ -22,8 +22,8 @@ Der erste Schritt jedes Check-ins ist die Auswahl des Gottesdienstes, den Sie be
 ## So funktioniert es
 
 1. Nach der Anmeldung (oder nach der automatischen Anmeldung bei späteren Besuchen) zeigt die App den **Gottesdienstbildschirm**.
-2. Sie sehen eine Liste aller Gottesdienste, die für Ihre Gemeinde eingerichtet wurden. Jeder Gottesdienst erscheint als Karte mit dem Namen des Gottesdienstes (zum Beispiel „Sonntagmorgen“ oder „Mittwochabend“).
-3. Tippen Sie auf den Gottesdienst, den Sie besuchen.
+2. Sie sehen eine Liste aller Gottesdienste, die für Ihre Gemeinde eingerichtet wurden. Jeder Gottesdienst erscheint als Zeile mit dem Namen des Gottesdienstes (zum Beispiel „Sonntagmorgen“ oder „Mittwochabend“) und darunter dem **Standort**, zu dem der Gottesdienst gehört.
+3. Tippen Sie auf den Gottesdienst, den Sie besuchen. Die Zeile zeigt einen Ladeindikator, während der Gottesdienst geladen wird.
 
 Die App lädt die Gottesdienstzeiten und Gruppen, die diesem Gottesdienst zugeordnet sind, und bringt Sie dann zum [Suchbildschirm für Gemeindemitglieder](./looking-up-members.md).
 
@@ -41,15 +41,26 @@ Check-in-Fenster richten sich nach der Zeitzone des Standorts des Gottesdienstes
 Gottesdienste werden von Ihrem Gemeindeadministrator in B1 Admin im Bereich Anwesenheit eingerichtet. Wenn Sie den erwarteten Gottesdienst nicht sehen, bitten Sie Ihren Administrator zu prüfen, ob er in der [Einrichtung der Anwesenheit](../../b1-admin/attendance/setup.md) angelegt wurde.
 :::
 
+## Wenn die Liste leer ist oder nicht geladen werden kann
+
+- **Noch keine Gottesdienste eingerichtet** -- In B1 Admin existieren keine Gottesdienste. Legen Sie sie gemäß der [Anleitung zur Einrichtung der Anwesenheit](../../b1-admin/attendance/setup.md) an und tippen Sie dann auf **Erneut versuchen**.
+- **Gottesdienste konnten nicht geladen werden.** -- Das Tablet konnte den Server nicht erreichen. Prüfen Sie die WLAN-Verbindung und tippen Sie auf **Erneut versuchen**. Siehe [Fehlerbehebung und Verhalten ohne Verbindung](../getting-started/troubleshooting.md).
+
+## Den Gottesdienst später ändern
+
+Der Kiosk bleibt bei dem gewählten Gottesdienst, bis jemand ihn ändert. Um zu wechseln – zum Beispiel vom Morgengottesdienst zu einer Abendveranstaltung –, öffnen Sie die [Admin-Einstellungen](../getting-started/admin-settings.md) (siebenmal auf das Logo in der Kopfzeile tippen, dazu die PIN, falls eine festgelegt ist) und tippen Sie auf **Gottesdienst ändern**.
+
 ## Was im Hintergrund geschieht
 
-Wenn Sie einen Gottesdienst auswählen, ruft die App drei Dinge vom Server ab:
+Wenn Sie einen Gottesdienst auswählen, ruft die App alles ab, was der restliche Ablauf benötigt:
 
-- Die **Gottesdienstzeiten** dieses Gottesdienstes (ein einzelner Gottesdienst kann zum Beispiel einen Zeitblock um 9:00 Uhr und einen um 11:00 Uhr haben).
-- Die **Gruppen**, die zu jeder Gottesdienstzeit verfügbar sind (zum Beispiel Krippe, Vorschule, Grundschule).
+- Die **Gottesdienstzeiten** dieses Gottesdienstes (ein einzelner Gottesdienst kann zum Beispiel einen Zeitblock um 9:00 Uhr und einen um 11:00 Uhr haben), einschließlich ihrer Check-in-Fenster.
+- Die **Gruppen**, die zu jeder Gottesdienstzeit verfügbar sind (zum Beispiel Krippe, Vorschule, Grundschule), mit ihren Alters- und Klassenstufenbereichen, ihrer Kapazität und ihrem Status „geschlossen“.
 - Die **Verknüpfungen von Gruppen und Gottesdienstzeiten**, die festlegen, welche Gruppen zu welchen Zeiten verfügbar sind.
+- Die **Check-in-Ankündigung** und das **Datum der Klassenstufenbeförderung** Ihrer Gemeinde.
+- Die **Etikettenvorlagen** Ihrer Gemeinde aus dem [Etikettengestalter](../../b1-admin/attendance/labels.md). Die neueste Fassung wird außerdem auf dem Tablet gespeichert, damit Etiketten auch dann mit Ihrem Design gedruckt werden, wenn der Download später fehlschlägt.
 
-Diese Daten werden lokal zwischengespeichert, damit der restliche Check-in-Ablauf schnell und reaktionsschnell bleibt.
+Diese Daten werden im Arbeitsspeicher gehalten, damit der restliche Check-in-Ablauf schnell und reaktionsschnell bleibt. Sie werden bei jeder Auswahl eines Gottesdienstes neu geladen; nachdem Sie Gruppen oder Etiketten in B1 Admin geändert haben, verwenden Sie am Kiosk **Gottesdienst ändern**, um die Änderungen zu übernehmen.
 
 :::tip
 Ist für Ihre Gemeinde nur ein Gottesdienst eingerichtet, müssen Sie ihn trotzdem antippen, um fortzufahren. Die App wählt einen einzelnen Gottesdienst nicht automatisch aus.
@@ -58,3 +69,9 @@ Ist für Ihre Gemeinde nur ein Gottesdienst eingerichtet, müssen Sie ihn trotzd
 ## Nächster Schritt
 
 Nach der Auswahl eines Gottesdienstes suchen Sie Ihre Familie [anhand der Telefonnummer oder des Namens](./looking-up-members.md).
+
+## Verwandte Artikel
+
+- [Anwesenheitseinrichtung](../../b1-admin/attendance/setup.md) -- Gottesdienste, Gottesdienstzeiten und Check-in-Zeitpläne anlegen
+- [Admin-Einstellungen und Kiosk-PIN](../getting-started/admin-settings.md) -- den Gottesdienst auf einem laufenden Kiosk ändern
+- [Haushaltsmitglieder suchen](./looking-up-members.md)

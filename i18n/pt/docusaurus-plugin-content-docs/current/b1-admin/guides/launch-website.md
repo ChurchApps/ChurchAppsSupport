@@ -36,7 +36,7 @@ Siga o guia [Configuração Inicial do Site](../website/initial-setup.md) para:
 3. Clique em **Editar conteúdo**, adicione uma **Seção** e, em seguida, inclua o seu destaque principal, a mensagem de boas-vindas, o nome e o slogan da igreja e outras informações importantes
 
 :::tip
-Começando do zero? Um [Modelo de site](../website/managing-pages.md#starting-from-a-site-template) cria um conjunto de páginas prontas (início, sobre, conecte-se, contribua e outras), com os links de navegação já configurados -- basta substituir o conteúdo de exemplo pelo seu.
+Começando do zero? Um [Modelo de site](../website/site-templates.md) cria um conjunto de páginas prontas (início, sobre, conecte-se, contribua e outras), com os links de navegação já configurados -- basta substituir o conteúdo de exemplo pelo seu, ou deixar o criador de páginas com IA redigir uma página a partir de uma breve descrição.
 :::
 
 ## Passo 2: Configure a Aparência {#step-2-configure-appearance}

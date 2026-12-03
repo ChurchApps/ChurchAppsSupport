@@ -13,7 +13,7 @@ La herramienta B1 Transfer facilita traer tus datos existentes a B1, ya sea que 
 
 ## Video de capacitación
 
-<YouTube id="G-VnhzACYIU" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
+<YouTube id="SpPE8bkLFM8" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
 
 <div class="prereqs">
 <h4>Antes de empezar</h4>
@@ -71,7 +71,7 @@ Los campos disponibles de B1 incluyen:
 Las fechas pueden estar en formatos comunes como `9/17/1994` y se convierten automáticamente. Para los campos personalizados, los campos de Sí/No aceptan valores como Yes, No, Y, N, True, False, 1 y 0, y los campos de opción múltiple aceptan el texto de la opción o su valor.
 
 :::info
-Crea tus campos personalizados de personas en B1 Admin antes de importar. Cuando termine la importación, el paso **Campos personalizados** enumera los nombres de columna que no coinciden con ningún campo de B1 y cuenta los valores que no se ajustan al tipo del campo. Esos valores se omiten, y el resto de la importación se completa normalmente.
+Crea tus campos personalizados de personas en B1 Admin (en un [paquete de personalización](../settings/customizations.md)) antes de importar. Cuando termine la importación, el paso **Campos personalizados** enumera los nombres de columna que no coinciden con ningún campo de B1 y cuenta los valores que no se ajustan al tipo del campo. Esos valores se omiten, y el resto de la importación se completa normalmente.
 :::
 
 Las columnas que no quieras importar pueden configurarse como **(Omitir)**. Al menos un campo de nombre (Nombre o Apellidos) debe estar asignado antes de continuar.
@@ -192,3 +192,5 @@ Una vez completada la transferencia, tómate unos minutos para verificar tus dat
 4. Revisa los grupos y los registros de ofrendas importados.
 
 Si notas problemas, puedes editar perfiles individuales desde la página de Personas. También puedes volver a ejecutar la herramienta de transferencia para [exportar tus datos](exporting-data.md) como respaldo.
+
+Si la importación en sí salió mal (el archivo equivocado, una columna mal asignada, personas que entraron dos veces), puedes deshacer toda la importación dentro de los 30 días. Cada importación a la **Base de datos de B1** queda registrada como un lote llamado *Importación desde `<origen>` `<fecha>`* en **Configuración > Lotes** de B1 Admin; haz clic en **Deshacer** en él para eliminar todo lo que creó la importación, luego corrige tu archivo y vuelve a ejecutar la importación. Los registros que alguien haya editado desde la importación se conservan. Consulta [Lotes](../settings/batches.md).

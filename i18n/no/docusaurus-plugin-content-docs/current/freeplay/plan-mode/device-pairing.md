@@ -48,8 +48,10 @@ Etter paringen laster FreePlay inn gjeldende plan for den plantypen. Den viser:
 Når alle mediefilene er lastet ned, vises knappen **Start plan**. Trykk **Velg** på fjernkontrollen for å starte avspillingen.
 
 :::tip
-Planen oppdateres automatisk hver time. Hvis noen oppdaterer planen i løpet av dagen, henter FreePlay endringene av seg selv.
+Planen oppdateres automatisk hver time mens denne skjermen er åpen, og igjen hver gang FreePlay starter. Hvis noen oppdaterer planen i løpet av dagen, henter FreePlay endringene av seg selv. Se [Spille av dagens plan](./playing-todays-plan.md) for resten av denne skjermen.
 :::
+
+Hvis TV-en ikke kan nå internett, viser FreePlay **Frakoblet: Internettilgang er ikke tilgjengelig for øyeblikket** i stedet. Når planen ble lastet ned tidligere, lar en knapp **Start** deg spille den likevel.
 
 ## Hvis paringen mislykkes
 
@@ -62,5 +64,6 @@ Paringskoder utløper etter 15 minutter. FreePlay viser en ny kode automatisk n�
 ## Relaterte artikler
 
 - **[Oversikt over Planmodus](./index.md)** - Hvordan Planmodus skiller seg fra Planlagt modus
+- **[Spille av dagens plan](./playing-todays-plan.md)** - Start planen, hold den oppdatert, og slå av Planmodus
 - **[Pare en skjerm](../scheduled-mode/pairing-a-screen.md)** - Par den samme TV-en til en kalender i FreePlay Admin i stedet
 - **[Spille av innhold](../content-providers/playing-content.md)** - Kontroller for avspilling

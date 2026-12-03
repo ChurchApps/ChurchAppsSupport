@@ -29,7 +29,7 @@ Quando vai su **Donazioni > Lotti**, vedi un elenco dei tuoi lotti. Ogni riga mo
 - **Totale** -- l'importo complessivo in dollari
 - **Stato** -- **Aperto** o **Chiuso** (vedi [Chiudere e riaprire un lotto](#closing-and-reopening-a-batch))
 
-Sopra l'elenco, i pulsanti degli anni ti permettono di mostrare solo i lotti di un anno, oppure **Tutti** i lotti. Un riepilogo su una riga mostra il numero di lotti, il numero di offerte e l'importo totale dei lotti visualizzati.
+Sopra l'elenco, i pulsanti degli anni ti permettono di mostrare solo i lotti di un anno, oppure **Tutti** i lotti. Accanto a essi, i pulsanti di stato **Tutti**, **Aperti** e **Chiusi** restringono l'elenco per stato. La pagina si apre su **Aperti**, così vedi i lotti ancora in lavorazione, mentre i lotti completati sono a un clic di distanza sotto **Chiusi** o **Tutti**. Se tutti i lotti sono chiusi, l'elenco lo indica e ti rimanda a **Tutti**. Un riepilogo su una riga mostra il numero di lotti, il numero di offerte e l'importo totale dei lotti visualizzati.
 
 ## Creare un nuovo lotto {#creating-a-new-batch}
 
@@ -46,7 +46,7 @@ Il tuo nuovo lotto compare nell'elenco, pronto per l'aggiunta delle donazioni.
 - **Modificare i dettagli del lotto** -- fai clic sul pulsante **Modifica** di una riga del lotto (oppure su **Modifica lotto** in cima a un lotto aperto) per cambiarne il nome o la data. Solo chi ha **Modifica donazioni** vede lì il pulsante **Elimina**; eliminare un lotto rimuove le donazioni che contiene, e se lo elimini dalla sua pagina dedicata torni all'elenco dei Lotti.
 - **Ordinare** -- usa le intestazioni di colonna per ordinare i lotti per nome o data.
 - **Esportare** -- fai clic su **Esporta** in cima alla pagina per scaricare i lotti visualizzati come foglio di calcolo (CSV).
-- **Eventi non riusciti** -- se il tuo gateway di pagamento ha segnalato dei problemi, in cima alla pagina compare un pulsante **Eventi non riusciti** (con il numero di eventi non risolti). Fai clic su di esso per mostrare o nascondere l'elenco degli eventi sotto i lotti.
+- **Eventi non riusciti** -- se il tuo gateway di pagamento ha segnalato dei problemi, in cima alla pagina compare un pulsante **Eventi non riusciti** (con il numero di eventi non risolti). Fai clic su di esso per mostrare o nascondere l'elenco degli eventi sotto i lotti, dove puoi segnare ciascun evento come risolto. Vedi [Eventi di gateway non riusciti nella pagina dei lotti](failed-gifts.md#failed-gateway-events-on-the-batches-page).
 - **Importare da Stripe** -- fai clic su **Importa transazioni Stripe mancanti** in cima alla pagina per aprire lo strumento [Importazione Stripe](stripe-import.md). Il pulsante compare solo quando il gateway di donazioni della tua chiesa è Stripe.
 
 ## Chi ha inserito ogni offerta {#who-entered-each-gift}
@@ -55,6 +55,8 @@ Ogni offerta inserita in un lotto mostra **Inserito da** e il nome della persona
 
 Le donazioni online, quelle aggiunte dallo strumento [Importazione Stripe](stripe-import.md) e quelle inserite prima che questa funzione fosse aggiunta, nel novembre 2026, non mostrano un nome.
 
+Sotto la data di ogni offerta, **Inserito** mostra la data e l'ora in cui l'offerta è stata salvata in B1, ad esempio quando un'offerta datata domenica è stata digitata lunedì mattina. Anche il lotto stampato mostra la stessa riga.
+
 ## Chiudere e riaprire un lotto {#closing-and-reopening-a-batch}
 
 Una volta che un lotto è stato contato e versato, chiudilo così le sue donazioni restano esattamente come erano quando l'hai chiuso.
@@ -62,7 +64,7 @@ Una volta che un lotto è stato contato e versato, chiudilo così le sue donazio
 1. Apri il lotto.
 2. Fai clic su **Chiudi lotto** in cima alla pagina.
 
-Il badge di stato accanto al nome del lotto passa da **Aperto** a **Chiuso**, il lotto mostra **Chiuso** nella colonna **Stato** della pagina Lotti, e un avviso in cima al lotto spiega che è chiuso. Mentre un lotto è chiuso, chi ha **Inserisci donazioni** può ancora visualizzarlo, ma non può aggiungere, modificare o eliminare le sue donazioni né cambiarne il nome o la data.
+Il badge di stato accanto al nome del lotto passa da **Aperto** a **Chiuso**, il lotto mostra **Chiuso** nella colonna **Stato** della pagina Lotti, e un avviso in cima al lotto spiega che è chiuso. Mentre un lotto è chiuso, chi ha solo **Inserisci donazioni** non lo vede più: sparisce dalla sua pagina Lotti, e non può aprirlo, aggiungere, modificare o eliminare le sue donazioni, né cambiarne il nome o la data. Chiudere ogni lotto contato è il modo per far vedere al team di conteggio solo l'offerta che ha davanti.
 
 Per apportare di nuovo modifiche, apri il lotto e fai clic su **Riapri lotto**. I nuovi lotti partono sempre aperti.
 
@@ -77,10 +79,10 @@ Due [permessi di ruolo](../settings/roles-permissions.md) permettono a qualcuno 
 - **Modifica donazioni** -- accesso completo: aggiungere ed eliminare lotti, chiuderli e riaprirli, e aggiungere, modificare o eliminare qualsiasi donazione, che il lotto sia aperto o chiuso.
 - **Inserisci donazioni** -- per i team di conteggio e i volontari che registrano le offerte. Possono aggiungere lotti e aggiungere, modificare o eliminare donazioni, ma solo mentre il lotto è aperto. Non possono eliminare lotti, chiuderli o riaprirli, né modificare le offerte arrivate tramite le donazioni online.
 
-Chi ha **Inserisci donazioni** ma non **Visualizza riepiloghi donazioni** vede **Donazioni** nel menu di B1 Admin, che porta direttamente alla pagina Lotti. **Riepilogo**, **Fondi**, **Campagne** e **Ricevute di donazione** restano nascosti per loro. Per aprire un lotto e vedere le donazioni che contiene, il ruolo deve anche avere **Visualizza donazioni**.
+**Inserisci donazioni** funziona da solo. Chi ha solo questo permesso vede **Donazioni** nel menu di B1 Admin, che porta direttamente alla pagina Lotti. Lì vede solo i lotti aperti -- niente pulsanti di stato **Aperto** / **Chiuso**, niente **Stampa** o **Esporta** -- e può fare clic sul nome di un lotto per aprirlo, vedere le offerte che contiene, e inserire, modificare o eliminarle. Restano nascosti i lotti chiusi, **Riepilogo**, **Fondi**, **Campagne**, **Ricevute di donazione**, la stampa di tutti i lotti e lo storico donazioni di ogni donatore. Aggiungi **Visualizza donazioni** solo per il personale che ha bisogno di quello storico, dei lotti chiusi e di **Stampa** ed **Esporta** nella pagina Lotti.
 
 :::tip
-Una configurazione comune è un ruolo "Team di conteggio" con **Inserisci donazioni** e **Visualizza donazioni**, e un tesoriere con **Modifica donazioni** che chiude ogni lotto dopo che il versamento è stato riconciliato.
+Una configurazione comune è un ruolo "Team di conteggio" con solo **Inserisci donazioni**, e un tesoriere con **Modifica donazioni** che chiude ogni lotto dopo che il versamento è stato riconciliato. Una volta chiuso il lotto, il team di conteggio non lo vede più.
 :::
 
 ## Stampare un lotto {#printing-a-batch}
@@ -88,7 +90,7 @@ Una configurazione comune è un ruolo "Team di conteggio" con **Inserisci donazi
 Apri un lotto e fai clic su **Stampa** sopra l'elenco delle donazioni per stampare una copia cartacea per il tuo team di conteggio o per i registri dei versamenti. La stampa include:
 
 - L'intestazione della tua chiesa -- il tuo logo (il **Logo per sfondo chiaro** da [Sito web > Aspetto](../website/appearance.md), se ne hai caricato uno) con il nome della tua chiesa sotto -- poi il nome del lotto e la sua data
-- Ogni donazione del lotto, con il nome del donatore, chi l'ha inserita, il metodo, le note, la data e l'importo (le offerte rimborsate sono barrate e contrassegnate come rimborsate)
+- Ogni donazione del lotto, con il nome del donatore, chi l'ha inserita, il metodo, le note, la data (con il momento in cui è stata inserita) e l'importo (le offerte rimborsate sono barrate e contrassegnate come rimborsate, e non vengono conteggiate nei subtotali)
 - **Subtotali dei fondi** -- il totale donato a ciascun fondo nel lotto
 - **Totale del lotto** -- l'importo complessivo dell'intero lotto
 
@@ -111,3 +113,5 @@ Dai ai lotti nomi coerenti così sono facili da trovare in seguito. Includere la
 ## Prossimi passi {#next-steps}
 
 Una volta creato un lotto, consulta [Registrare le donazioni](recording-donations.md) per imparare ad aggiungervi le singole donazioni. Puoi anche [importare le transazioni Stripe](stripe-import.md) per creare automaticamente lotti dalle donazioni online.
+
+Cerchi la pagina **Lotti** in **Impostazioni**? Quella tiene traccia delle modifiche massive a persone e gruppi e delle importazioni, in modo che possano essere annullate; vedi [Lotti (Impostazioni)](../settings/batches.md).

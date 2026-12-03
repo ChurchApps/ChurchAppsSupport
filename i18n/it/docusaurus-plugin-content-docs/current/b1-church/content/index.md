@@ -34,6 +34,10 @@ Visualizza un'immagine di un versetto biblico, formattata con cura, che cambia o
 
 Leggi notizie, aggiornamenti e devozionali pubblicati dalla tua chiesa, filtrali per categoria o tag e segui i nuovi post tramite RSS.
 
+### Notizie {#news}
+
+Quando la tua chiesa lo attiva, gli ultimi articoli del blog compaiono come schede **Notizie** in cima alla schermata Home del portale membri, con un elenco **Tutte le notizie** e ogni articolo leggibile dentro l'app. Vedi [Notizie](./news.md).
+
 ### Lezioni {#lessons}
 
 Visualizza le lezioni in programma nei piani della tua chiesa. Se sei un insegnante o un leader, apri il piano e usa il pulsante **Insegna** per vedere la lezione a schermo intero in una [Vista insegnante](./teacher-view.md) facile da navigare, perfetta per insegnare o presentare.
@@ -47,7 +51,7 @@ La scheda **Lezioni** incorporata è stata dismessa. La riproduzione dei materia
 Le pagine dei contenuti sono disponibili tramite la navigazione del sito della tua chiesa. L'amministratore della chiesa decide quali funzionalità dei contenuti sono attive e come compaiono nel menu. Se non vedi una particolare funzionalità elencata sopra, potrebbe non essere configurata per la tua chiesa.
 
 :::info
-[Predicazioni](./sermons.md), [Diretta streaming](./live-streaming.md), la [Bibbia](./bible.md), il [Versetto del giorno](./verse-of-the-day.md) e il [Blog](./blog.md) sono disponibili pubblicamente. Lezioni e Vista insegnante richiedono che tu abbia [effettuato l'accesso](../getting-started/logging-in.md).
+[Predicazioni](./sermons.md), [Diretta streaming](./live-streaming.md), la [Bibbia](./bible.md), il [Versetto del giorno](./verse-of-the-day.md), il [Blog](./blog.md) e le [Notizie](./news.md) sono disponibili pubblicamente. Lezioni e Vista insegnante richiedono che tu abbia [effettuato l'accesso](../getting-started/logging-in.md).
 :::
 
 ## Passaggi successivi {#next-steps}
@@ -57,5 +61,6 @@ Le pagine dei contenuti sono disponibili tramite la navigazione del sito della t
 - [Bibbia](./bible.md) -- leggi le Scritture nel lettore integrato
 - [Versetto del giorno](./verse-of-the-day.md) -- leggi il versetto di oggi
 - [Blog](./blog.md) -- leggi e segui gli articoli del blog della tua chiesa
+- [Notizie](./news.md) -- gli stessi articoli all'interno del portale membri
 - [Vista insegnante](./teacher-view.md) -- usa l'interfaccia estesa per il contenuto delle lezioni
 - [FreePlay](/docs/freeplay/) -- riproduci le lezioni sulle TV delle aule (sostituisce la scheda Lezioni incorporata nell'app, ormai dismessa)

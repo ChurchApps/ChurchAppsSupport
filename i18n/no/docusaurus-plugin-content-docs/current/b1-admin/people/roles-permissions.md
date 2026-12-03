@@ -26,7 +26,7 @@ En rolle er et sett med tillatelser som du tildeler til én eller flere brukere.
 Hver rolle styrer tilgangen til bestemte områder i B1 Admin, inkludert:
 
 - **Personer**: se og redigere medlemsprofiler. Seksjonen Notater på en personpost krever **Rediger personer**, og en egen tillatelse **Se konfidensielle notater** styrer tilgangen til seksjonen Konfidensielle notater (for pastoral omsorg, personlig historikk og lignende sensitive notater). **Se bare navn på personer** lar noen slå opp personer etter navn (og bare se navn, bilde og medlemsstatus) uten tilgang til hele katalogen. Kombinert med **Se oppmøte** eller **Rediger oppmøte** kan en frivillig åpne **Grupper** og se klasselister med navn. Med **Rediger oppmøte** kan de også [registrere oppmøte](../attendance/recording-attendance.md). Se [Bare navn på personer](../settings/roles-permissions.md#people-names-only).
-- **Gaver**: administrere bidrag og økonomirapporter. **Registrer gaver** er et smalere alternativ for tellerteam. Det lar noen registrere gaver, men bare i [batcher](../donations/batches.md#who-can-change-a-batch) som fortsatt er åpne.
+- **Gaver**: administrere bidrag og økonomirapporter. **Registrer gaver** er et smalere alternativ for tellerteam. Det lar noen åpne og registrere gaver, men bare i [batcher](../donations/batches.md#who-can-change-a-batch) som fortsatt er åpne, og lukkede batcher er skjult for dem.
 - **Oppmøte**: registrere og se oppmøtedata
 - **Skjemaer**: opprette og administrere [egendefinerte skjemaer](../forms/creating-forms.md)
 - **Grupper**: administrere [gruppemedlemskap](../groups/group-members.md) og kalendere
@@ -69,6 +69,6 @@ Følg prinsippet om minst mulig tilgang: gi hver rolle bare de tillatelsene den 
 - **Gruppeledere**: tilgang til [Grupper](../groups/creating-groups.md) alene
 - **Frivillige ved innsjekking**: tillatelsen **Innsjekking** under oppmøte, som kontoen som er logget inn på en [innsjekkingsterminal](../attendance/check-in.md) trenger
 - **Økonomiteam**: tilgang til [Gaver](../donations/recording-donations.md) og rapportering
-- **Tellerteam**: **Registrer gaver** og **Se gaver**, slik at frivillige kan registrere offeret i åpne batcher uten å se oppsummeringer av giving
+- **Tellerteam**: bare **Registrer gaver**, slik at frivillige kan registrere offeret i åpne batcher uten å se lukkede batcher, oppsummeringer av giving eller givernes historikk
 
 Se [Roller og tillatelser](../settings/roles-permissions.md) for en nærmere titt på tillatelsene for gaver og personer.

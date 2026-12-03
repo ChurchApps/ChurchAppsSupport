@@ -7,7 +7,7 @@ description: "No B1 Admin, finalize os registros de doações do ano, verifique 
 
 <div class="article-intro">
 
-Percorra o processo de fim de ano para finalizar os registros de doações, verificar as configurações dos fundos e gerar extratos de doações dedutíveis de impostos para cada doador. Normalmente, isso é feito no início de janeiro, referente ao ano civil anterior.
+Percorra o processo de fim de ano para finalizar os registros de doações, verificar as configurações dos fundos e gerar extratos de doações dedutíveis de impostos para cada doador. Normalmente, isso é feito no início de janeiro, referente ao ano civil anterior. Se o ano fiscal da sua igreja começar em outro mês, defina **O ano do recibo começa em** (Passo 4) e execute este processo depois que esse ano for encerrado.
 
 </div>
 
@@ -64,8 +64,9 @@ Crie os extratos oficiais de doações para os seus doadores.
 Siga o guia [Extratos de doações](../donations/giving-statements.md) para:
 
 1. No menu Jump, escolher **Doações > Extratos de doações**
-2. Selecionar o **Ano** e revisar as estatísticas de resumo. Igrejas no Canadá, na Austrália ou na Nova Zelândia podem clicar em **Formato do extrato** para alternar para o layout oficial de recibo do país
-3. Escolher o método de download:
+2. Clicar em **Formato do extrato** e conferir as [configurações do extrato](../donations/giving-statements.md#statement-settings) antes de imprimir: **Identificação fiscal** e **Endereço da organização** (impressos no extrato padrão quando preenchidos), **Aviso fiscal** (o seu próprio texto no lugar da frase padrão sobre "nenhum bem ou serviço") e **O ano do recibo começa em** (janeiro, a menos que o ano fiscal da sua igreja comece em outro mês). Igrejas no Canadá, na Austrália ou na Nova Zelândia também podem mudar o **Formato do extrato** para o layout oficial de recibo do país
+3. De volta à página Extratos de doações, selecionar o **Ano** e revisar as estatísticas de resumo
+4. Escolher o método de download:
    - **Baixar ZIP**: arquivos CSV individuais, um por doador
    - **Imprimir tudo**: visualização para impressão, com cada extrato em uma nova página e o logotipo da sua igreja no topo (caso você tenha enviado um)
 
@@ -89,7 +90,7 @@ Seus relatórios de doações de fim de ano estão concluídos. Os doadores têm
 - [Importação do Stripe](../donations/stripe-import.md) — importe transações online
 - [Relatórios de doações](../donations/donation-reports.md) — veja tendências e totais de doações
 - [Fundos](../donations/funds.md) — gerencie fundos e configurações de dedutibilidade fiscal
-- [Extratos de doações](../donations/giving-statements.md) — gere extratos de fim de ano
+- [Extratos de doações](../donations/giving-statements.md) — gere extratos de fim de ano e veja [o que há em um extrato](../donations/giving-statements.md#whats-on-a-statement)
 - [Registrar doações](../donations/recording-donations.md) — insira manualmente doações em dinheiro ou cheque
 - [Histórico de doações (Web)](../../b1-church/giving/donation-history.md) — visualização de autoatendimento para membros
 - [Guia de configuração de doações online](./online-giving.md) — configuração inicial do Stripe e das doações
