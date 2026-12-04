@@ -5,6 +5,8 @@ description: "Write a B1 Admin customization pack: one JSON file that adds custo
 
 # Customizations
 
+<YouTube id="F22CIuyo8zg" title="Building Your Own Customizations in B1" />
+
 A church customization is **one JSON file** (a "pack"). In that single file you define:
 
 1. **Custom fields** on any ChurchApps object (people, groups, funds, donations, campaigns, events and more), under `objects.<objectType>.fields`.
