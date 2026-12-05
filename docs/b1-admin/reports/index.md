@@ -13,7 +13,7 @@ B1 Admin gives you several ways to pull data about your congregation, attendance
 
 ## Training Video
 
-<YouTube id="vn5SonVe94Q" title="Running Reports in B1" />
+<YouTube id="vn5SonVe94Q" title="Running Reports in B1" next="Connecting Integrations in B1" nextUrl="/docs/b1-admin/integrations" />
 
 ## Where to Find Reports
 
