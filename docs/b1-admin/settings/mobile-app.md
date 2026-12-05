@@ -13,7 +13,7 @@ The Mobile App Settings page lets you configure the navigation tabs that appear 
 
 ## Training Video
 
-<YouTube id="7x2CQG_pH6o" title="Customizing Your Church's Member App in B1" />
+<YouTube id="7x2CQG_pH6o" title="Customizing Your Church's Member App in B1" next="Connecting Integrations in B1" nextUrl="/docs/b1-admin/integrations" />
 
 :::info
 Tabs configured here appear in the B1 App, which members can [install as a Progressive Web App (PWA)](../../b1-church/getting-started/installing-pwa.md). Share your church's install page — `https://yourchurchname.b1.church/mobile/install` — with members; it walks them through installing the app on their device, with no App Store or Google Play download required. The **Install link** box at the top of the Member portal page gives you this link and a QR code (see [Sharing the Install Link](#sharing-the-install-link)).

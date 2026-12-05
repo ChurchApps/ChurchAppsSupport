@@ -11,6 +11,10 @@ B1 plugs into the tools your team already uses. Connect Slack or Discord for sta
 
 </div>
 
+## Training Video
+
+<YouTube id="wT3C-lFCxMc" title="Connecting Integrations in B1" next="What Is B1.church?" nextUrl="/docs/b1-admin/introduction" />
+
 ## What's Available
 
 | Integration | What it does | Direction | Effort to set up |
