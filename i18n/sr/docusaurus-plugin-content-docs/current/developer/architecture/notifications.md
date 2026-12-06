@@ -87,7 +87,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **Испорука** (`ReminderEngine.scan()`) ради на тајмеру од 30 минута. Преузима појаве којима је дошао рок (закуп спречава двоструку обраду), учитава примаоце преко адаптера ентитета, филтрира оне који су већ забележени у `reminderSentLog` за ту појаву и позива `createNotifications` са `deliveryStartLevel: 1` (директно на push) плус `emailImmediate`/`emailByPerson` кад канали дефиниције укључују имејл.
 
-### Текстуални подсетници
+### Текстуални подсетници {#text-reminders}
 
 Кад `channels` дефиниције укључује `sms`, `scan()` позива `ReminderEngine.sendSms()` након што су креирана push/имејл обавештења, за исте нове примаоце. Слање порука је опт-ин по члану:
 

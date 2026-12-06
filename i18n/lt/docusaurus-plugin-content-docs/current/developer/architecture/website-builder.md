@@ -119,7 +119,7 @@ Kuruojami renginiai nukreipia pagal `realEventId` (`eventPageId()`), todėl URL 
 
 Du valdikliai rodomi kiekviename viešame puslapyje, o ne medžio viduje: **AnnouncementBanner** (juosta viršuje, kurią galima uždaryti) ir **Launcher** (plaukiantis veiksmų centras mygtukams, pvz., aukoti, apsilankyti ar žiūrėti). Abu komponentai ir jų `parse*Config()` pagalbinės funkcijos yra apphelper ppakete. Konfigūraciją sudaro du viešieji nustatymų įrašai, kurių raktai yra `announcementBanner` ir `launcher`. Juos įrašo B1Admin `SiteWidgetsEdit` (puslapyje Išvaizda), o skaito B1App viešasis maketas per `GET /content/settings/public/:churchId`. API šiuos įrašus traktuoja kaip neaiškias raktas-reikšmė poras. Raktų pavadinimai yra dviejų programų susitarimas.
 
-## Tinklaraštis
+## Tinklaraštis {#blog}
 
 Tinklaraštis yra savarankiškas turinio tipas, o ne sluoksnis virš kūrėjo puslapių. `posts` įrašas talpina visą įrašą: `title`, `slug`, `excerpt`, `content` (Markdown tekstas), `authorId`, `photoUrl`, `publishDate`, `category`, `tags`. Viešoji dalis (visa anoniminė, `PostController`):
 
@@ -144,7 +144,7 @@ Tinklaraštis yra savarankiškas turinio tipas, o ne sluoksnis virš kūrėjo pu
 Vartų detalumas skiriasi pagal lygį. `groups` tikrina prieigos žetono `groupIds` su puslapio sąrašu, o `staff` tikrina `membershipStatus`. Tačiau `members` ir `team` šiuo metu leidžia bet kurį bažnyčios autentifikuotą naudotoją. Laikykite `groups` griežtu pasirinkimu.
 :::
 
-## SEO ir matomumas paieškoje
+## SEO ir matomumas paieškoje {#seo-and-discoverability}
 
 Visa tai yra B1App pusės atvaizdavimas ContentApi duomenų pagrindu: API saugo, programa skelbia.
 

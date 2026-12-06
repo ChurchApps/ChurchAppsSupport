@@ -119,7 +119,7 @@ Curated-tapahtumat linkittyvät `realEventId`-kentän kautta (`eventPageId()`), 
 
 Kaksi widgetiä renderöityy jokaiselle julkiselle sivulle puun ulkopuolella: **AnnouncementBanner** (suljettava ilmoituspalkki sivun yläreunassa) ja **Launcher** (kelluva toimintakeskus antaa-, käy- ja katso-tyylisille linkeille). Molemmat komponentit ja niiden `parse*Config()`-apufunktiot toimitetaan apphelperissä. Asetukset ovat kaksi julkista asetusriviä, joiden avaimet ovat `announcementBanner` ja `launcher`. B1Adminin `SiteWidgetsEdit` kirjoittaa ne Ulkoasu-sivulla, ja B1Appin julkinen asettelu lukee ne päätepisteestä `GET /content/settings/public/:churchId`. API käsittelee nämä läpinäkyvinä avain-arvo-pareina. Avainten nimet ovat kahden sovelluksen välinen sopimus.
 
-## Blogi
+## Blogi {#blog}
 
 Blogi on itsenäinen sisältötyyppi, ei kerros rakentajan sivujen päällä. `posts`-rivi sisältää koko kirjoituksen: `title`, `slug`, `excerpt`, `content` (Markdown-runko), `authorId`, `photoUrl`, `publishDate`, `category` ja `tags`. Julkinen pinta koostuu seuraavista reiteistä. Kaikki ovat anonyymejä, ja ne on toteutettu `PostController`-ohjaimessa:
 
@@ -150,7 +150,7 @@ Kommentit jätetään kolmannen osapuolen palveluille. Seurakuntakohtainen julki
 Portin tarkkuus vaihtelee tasoittain. `groups` tarkistaa tokenin `groupIds`-kentän sivun listaa vastaan, ja `staff` tarkistaa `membershipStatus`-kentän. `members` ja `team` hyväksyvät kuitenkin tällä hetkellä minkä tahansa seurakunnan todennetun käyttäjän. Pidä `groups`-vaihtoehtoa tiukimpana.
 :::
 
-## SEO ja löydettävyys
+## SEO ja löydettävyys {#seo-and-discoverability}
 
 Tämä kaikki on B1Appin puolella tehtävää renderöintiä ContentApi-datan päällä. API tallentaa, sovellus tuottaa:
 

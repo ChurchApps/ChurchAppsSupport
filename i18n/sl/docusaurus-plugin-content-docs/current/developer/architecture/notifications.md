@@ -87,7 +87,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **Odpošiljanje** (`ReminderEngine.scan()`) teče na 30-minutnem časovniku. Prevzame zapadle pojavitve (zakup preprečuje dvojno obdelavo), prejemnike naloži prek adapterja entitete, odfiltrira vse, ki so že zabeleženi v `reminderSentLog` za to pojavitev, in pokliče `createNotifications` z `deliveryStartLevel: 1` (takoj na potisk) ter `emailImmediate`/`emailByPerson`, kadar kanali definicije vključujejo e-pošto.
 
-### Opomniki po SMS-u
+### Opomniki po SMS-u {#text-reminders}
 
 Kadar kanali definicije vključujejo `sms`, `scan()` po ustvarjenju obvestil za potisk in e-pošto pokliče `ReminderEngine.sendSms()` za iste sveže prejemnike. Pošiljanje SMS-ov je izbirno za vsakega člana:
 

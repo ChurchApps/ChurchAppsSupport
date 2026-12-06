@@ -88,7 +88,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **Dispatch** (`ReminderEngine.scan()`) runs on the 30-minute timer. It claims due occurrences (a lease prevents double-processing), loads recipients through the entity's adapter, filters out anyone already recorded in `reminderSentLog` for that occurrence, and calls `createNotifications` with `deliveryStartLevel: 1` (skip straight to push) plus `emailImmediate`/`emailByPerson` when the definition's channels include email.
 
-### Text reminders
+### Text reminders {#text-reminders}
 
 When a definition's `channels` include `sms`, `scan()` calls `ReminderEngine.sendSms()` after the push/email notifications are created, for the same fresh recipients. Texting is opt-in per member:
 

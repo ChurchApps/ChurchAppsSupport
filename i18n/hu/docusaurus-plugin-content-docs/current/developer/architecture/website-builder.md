@@ -144,7 +144,7 @@ A `pages.visibility` ugyanazt a felsorolást használja, mint a navigációs lin
 A korlátozás finomsága szintenként eltér: a `groups` a token `groupIds` mezőit veti össze az oldal listájával, a `staff` a `membershipStatus` mezőt ellenőrzi, de a `members` és a `team` jelenleg bármely hitelesített felhasználót átenged a gyülekezetből. A `groups` szigorú opciónak tekintendő.
 :::
 
-## SEO és felfedezhetőség
+## SEO és felfedezhetőség {#seo-and-discoverability}
 
 Mindez a B1App oldalán történő megjelenítés a ContentApi adatai fölött: az API tárol, az alkalmazás kibocsát.
 

@@ -87,7 +87,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **Gönderim** (`ReminderEngine.scan()`) 30 dakikalık zamanlayıcıda çalışır. Vadesi gelen occurrence'ları talep eder (bir kiralama, çift işlemeyi önler), alıcıları varlığın adaptörü üzerinden yükler, o occurrence için `reminderSentLog` içinde zaten kayıtlı olanları eler ve `createNotifications` fonksiyonunu `deliveryStartLevel: 1` ile (doğrudan push'a geç) çağırır. Tanımın kanalları e-posta içeriyorsa `emailImmediate` ve `emailByPerson` de eklenir.
 
-### Metin hatırlatıcıları
+### Metin hatırlatıcıları {#text-reminders}
 
 Bir tanımın `channels` listesi `sms` içerdiğinde `scan()`, aynı yeni alıcılar için push/e-posta bildirimleri oluşturulduktan sonra `ReminderEngine.sendSms()` fonksiyonunu çağırır. Metin gönderimi üye başına isteğe bağlıdır:
 

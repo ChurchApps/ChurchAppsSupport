@@ -87,7 +87,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **配信**（`ReminderEngine.scan()`）は 30 分タイマーで実行されます。期限の来た発生を取得し（リースによって二重処理を防ぎます）、エンティティのアダプターを通じて受信者を読み込み、その発生について `reminderSentLog` にすでに記録されている人を除外し、`createNotifications` を `deliveryStartLevel: 1`（プッシュへ直接進む）で呼び出します。定義のチャンネルにメールが含まれる場合は、`emailImmediate` と `emailByPerson` も指定します。
 
-### テキストリマインダー
+### テキストリマインダー {#text-reminders}
 
 定義の `channels` に `sms` が含まれている場合、`scan()` はプッシュ・メールの通知を作成した後、同じ新規受信者に対して `ReminderEngine.sendSms()` を呼び出します。テキスト送信はメンバーごとのオプトインです。
 

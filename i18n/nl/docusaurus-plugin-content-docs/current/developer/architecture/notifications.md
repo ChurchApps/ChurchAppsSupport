@@ -87,7 +87,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **Verzending** (`ReminderEngine.scan()`) draait op de timer van 30 minuten. Het claimt vervallen voorkomens (een lease voorkomt dubbele verwerking), laadt de ontvangers via de adapter van de entiteit en filtert iedereen eruit die al in `reminderSentLog` voor dat voorkomen staat. Daarna roept het `createNotifications` aan met `deliveryStartLevel: 1` (direct naar push), plus `emailImmediate` en `emailByPerson` wanneer de kanalen van de definitie e-mail bevatten.
 
-### Tekstherinneringen
+### Tekstherinneringen {#text-reminders}
 
 Wanneer de `channels` van een definitie `sms` bevatten, roept `scan()` `ReminderEngine.sendSms()` aan nadat de push- en e-mailmeldingen zijn aangemaakt, voor dezelfde nieuwe ontvangers. Tekstberichten zijn per lid opt-in:
 

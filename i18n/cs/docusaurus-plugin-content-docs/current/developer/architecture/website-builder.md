@@ -148,7 +148,7 @@ Autorské rozhraní B1Admin (**Site → Blog**) upravuje příspěvky v dialogu.
 Granularita brány se liší podle úrovně. `groups` kontroluje `groupIds` z tokenu oproti seznamu stránky a `staff` kontroluje `membershipStatus`, ale `members` a `team` zatím propustí každého ověřeného uživatele kostela. Berte `groups` jako přísnou možnost.
 :::
 
-## SEO a objevitelnost
+## SEO a objevitelnost {#seo-and-discoverability}
 
 Vše zde je vykreslování na straně B1App nad daty ContentApi. API ukládá, aplikace vydává:
 

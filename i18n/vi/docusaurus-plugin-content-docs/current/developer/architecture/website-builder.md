@@ -144,7 +144,7 @@ Một bài được coi là "đã xuất bản" khi `publishDate` đã được 
 Mức độ chi tiết của cổng thay đổi theo từng cấp: `groups` kiểm tra `groupIds` trong token với danh sách của trang, và `staff` kiểm tra `membershipStatus`; còn `members` và `team` hiện chỉ cần bất kỳ người dùng đã xác thực nào của nhà thờ. Hãy xem `groups` là lựa chọn nghiêm ngặt nhất.
 :::
 
-## SEO và khả năng khám phá
+## SEO và khả năng khám phá {#seo-and-discoverability}
 
 Tất cả những điều này là việc render phía B1App trên dữ liệu ContentApi. API lưu trữ, còn ứng dụng phát ra:
 

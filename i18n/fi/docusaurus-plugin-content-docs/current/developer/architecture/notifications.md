@@ -87,7 +87,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **Lähetys** (`ReminderEngine.scan()`) ajetaan 30 minuutin ajastimella. Se varaa erääntyneet esiintymät (lease estää kaksoiskäsittelyn), lataa vastaanottajat kokonaisuuden sovittimen kautta ja suodattaa pois kaikki, jotka on jo kirjattu `reminderSentLog`-lokiin kyseiselle esiintymälle. Sitten se kutsuu `createNotifications`-funktiota arvolla `deliveryStartLevel: 1` (suoraan push-tasolle) sekä arvoilla `emailImmediate` ja `emailByPerson`, jos määritelmän kanavat sisältävät sähköpostin.
 
-### Tekstimuistutukset
+### Tekstimuistutukset {#text-reminders}
 
 Kun definitionin `channels` sisältää `sms`, `scan()` kutsuu `ReminderEngine.sendSms()`-funktiota push- ja sähköposti-ilmoitusten luomisen jälkeen samoille tuoreille vastaanottajille. Tekstiviestit ovat jokaisen jäsenen erikseen valitsemia:
 

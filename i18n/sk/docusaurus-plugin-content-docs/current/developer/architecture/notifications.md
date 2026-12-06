@@ -87,7 +87,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **Odosielanie** (`ReminderEngine.scan()`) beží na 30-minútovom časovači. Prevezme splatné výskyty (zámka lease bráni dvojitému spracovaniu), načíta príjemcov cez adaptér entity, odfiltruje každého, kto je už zaznamenaný v `reminderSentLog` pre daný výskyt, a zavolá `createNotifications` s `deliveryStartLevel: 1` (priamo na push) plus `emailImmediate`/`emailByPerson`, ak kanály definície obsahujú e-mail.
 
-### Textové pripomienky
+### Textové pripomienky {#text-reminders}
 
 Keď kanály definície obsahujú `sms`, `scan()` zavolá `ReminderEngine.sendSms()` po vytvorení push/e-mailových upozornení, pre tých istých nových príjemcov. Posielanie textov je pre každého člena dobrovoľné:
 

@@ -119,7 +119,7 @@ Kuraterade händelser länkar via `realEventId` (`eventPageId()`), så URL:en an
 
 Två widgets renderas på varje publik sida, utanför trädet: **AnnouncementBanner** (en avfärdbar banderoll överst på sidan) och **Launcher** (en flytande åtgärdshubb för länkar av typen ge/besök/titta). Båda komponenterna och deras hjälpfunktioner `parse*Config()` levereras i apphelper. Konfigurationen ligger i två publika inställningsrader med nycklarna `announcementBanner` och `launcher`. De skrivs av B1Admins `SiteWidgetsEdit` (på sidan Utseende) och läses av B1Apps publika layout via `GET /content/settings/public/:churchId`. API:et behandlar dessa som ogenomskinliga nyckel-värde-par. Nyckelnamnen är en överenskommelse mellan de två apparna.
 
-## Blogg
+## Blogg {#blog}
 
 Bloggen är en fristående innehållstyp, inte ett lager ovanpå byggarens sidor. En rad i `posts` innehåller hela inlägget: `title`, `slug`, `excerpt`, `content` (brödtext i markdown), `authorId`, `photoUrl`, `publishDate`, `category` och `tags`. Den publika ytan (alla anonyma, `PostController`):
 
@@ -144,7 +144,7 @@ Ett inlägg är "publicerat" när `publishDate` är satt och har passerat. Ett f
 Spärrens detaljnivå varierar mellan nivåerna: `groups` kontrollerar tokenens `groupIds` mot sidans lista och `staff` kontrollerar `membershipStatus`. Men `members` och `team` godkänner för närvarande varje inloggad användare i kyrkan. Behandla `groups` som det strikta alternativet.
 :::
 
-## SEO och sökbarhet
+## SEO och sökbarhet {#seo-and-discoverability}
 
 Allt detta är rendering på B1App-sidan över ContentApi-data. API:et lagrar, appen skickar ut:
 

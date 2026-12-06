@@ -87,7 +87,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **Dyspozycja** (`ReminderEngine.scan()`) działa w 30-minutowym timerze. Przejmuje wystąpienia, które są należne (dzierżawa zapobiega podwójnemu przetwarzaniu), ładuje odbiorców przez adapter encji, odfiltrowuje osoby już zapisane w `reminderSentLog` dla danego wystąpienia i wywołuje `createNotifications` z `deliveryStartLevel: 1` (przejście od razu do push) oraz `emailImmediate`/`emailByPerson`, gdy kanały definicji zawierają e-mail.
 
-### Przypomnienia tekstowe
+### Przypomnienia tekstowe {#text-reminders}
 
 Gdy `channels` definicji zawiera `sms`, `scan()` wywołuje `ReminderEngine.sendSms()` po utworzeniu powiadomień push/e-mail, dla tych samych świeżych odbiorców. Wysyłanie SMS wymaga zgody każdego członka:
 
