@@ -119,7 +119,7 @@ Curated events link by `realEventId` (`eventPageId()`), so the URL always names 
 
 Two widgets render on every public page rather than inside the tree: **AnnouncementBanner** (dismissible top-of-page bar) and **Launcher** (floating action hub for give/visit/watch-style links). Both components and their `parse*Config()` helpers ship in apphelper. Configuration is two public settings rows — keys `announcementBanner` and `launcher` — written by B1Admin's `SiteWidgetsEdit` (on the Appearance page) and read by B1App's public layout via `GET /content/settings/public/:churchId`. The API treats these as opaque key-value pairs; the key names are a convention between the two apps.
 
-## Blog
+## Blog {#blog}
 
 The blog is a standalone content type, not a layer over builder pages. A `posts` row holds the whole post: `title`, `slug`, `excerpt`, `content` (markdown body), `authorId`, `photoUrl`, `publishDate`, `category`, `tags`. Public surface (all anonymous, `PostController`):
 
@@ -144,7 +144,7 @@ A post is "published" once `publishDate` is set and past; a future `publishDate`
 The gate's granularity varies by level: `groups` checks the token's `groupIds` against the page's list and `staff` checks `membershipStatus`, but `members` and `team` currently pass any authenticated user of the church. Treat `groups` as the strict option.
 :::
 
-## SEO and discoverability
+## SEO and discoverability {#seo-and-discoverability}
 
 All of this is B1App-side rendering over ContentApi data — the API stores, the app emits:
 

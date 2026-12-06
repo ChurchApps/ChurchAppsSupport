@@ -144,7 +144,7 @@ Wpis jest „opublikowany”, gdy ustawiono `publishDate` i jej data już minę�
 Szczegółowość bramki różni się w zależności od poziomu: `groups` sprawdza `groupIds` z tokenu względem listy strony, a `staff` sprawdza `membershipStatus`, natomiast `members` i `team` obecnie przepuszczają każdego uwierzytelnionego użytkownika danego kościoła. Traktuj `groups` jako opcję ścisłą.
 :::
 
-## SEO i wykrywalność
+## SEO i wykrywalność {#seo-and-discoverability}
 
 Wszystko to jest renderowane przez B1App na podstawie danych ContentApi: API przechowuje dane, a aplikacja je emituje.
 

@@ -150,7 +150,7 @@ Yorumlar üçüncü taraf hizmetlere bırakılmıştır. Kilise genelinde herkes
 Kapının ayrıntı düzeyi seviyeye göre değişir. `groups`, belirteçteki `groupIds` değerini sayfanın listesiyle karşılaştırır. `staff` ise `membershipStatus` değerini denetler. Ancak `members` ve `team` şu anda kilisenin herhangi bir kimliği doğrulanmış kullanıcısını geçirir. `groups` seçeneğini katı seçenek olarak değerlendirin.
 :::
 
-## SEO ve keşfedilebilirlik
+## SEO ve keşfedilebilirlik {#seo-and-discoverability}
 
 Bunların tümü ContentApi verisi üzerinde B1App tarafında yapılan işlemedir. API depolar, uygulama üretir:
 

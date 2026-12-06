@@ -146,7 +146,7 @@ Objava je „objavljena“, ko je `publishDate` nastavljen in že minil; prihodn
 Natančnost zapore se razlikuje po ravneh: `groups` preveri `groupIds` iz žetona glede na seznam strani, `staff` pa preveri `membershipStatus`, vendar `members` in `team` trenutno spustita vsakega prijavljenega uporabnika cerkve. Obravnavajte `groups` kot strogo možnost.
 :::
 
-## SEO in odkrljivost
+## SEO in odkrljivost {#seo-and-discoverability}
 
 Vse to je upodabljanje na strani B1App nad podatki ContentApi — API shranjuje, aplikacija oddaja:
 

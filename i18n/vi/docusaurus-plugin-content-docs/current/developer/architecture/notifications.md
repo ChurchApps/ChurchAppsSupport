@@ -87,7 +87,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **Phân phối** (`ReminderEngine.scan()`) chạy theo bộ đếm 30 phút. Hàm nhận các lần xuất hiện đến hạn (một lease ngăn việc xử lý trùng), tải người nhận qua bộ điều hợp của thực thể, lọc bỏ những ai đã được ghi trong `reminderSentLog` cho lần xuất hiện đó, và gọi `createNotifications` với `deliveryStartLevel: 1` (bỏ qua thẳng đến push) cùng `emailImmediate`/`emailByPerson` khi các kênh của định nghĩa bao gồm email.
 
-### Nhắc nhở qua tin nhắn văn bản
+### Nhắc nhở qua tin nhắn văn bản {#text-reminders}
 
 Khi `channels` của một định nghĩa bao gồm `sms`, `scan()` gọi `ReminderEngine.sendSms()` sau khi các thông báo push/email được tạo, cho cùng những người nhận mới. Việc nhắn tin là tùy chọn theo từng thành viên:
 

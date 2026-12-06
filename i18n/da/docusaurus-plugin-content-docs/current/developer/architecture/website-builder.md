@@ -144,7 +144,7 @@ Et indlæg er "publiceret", når `publishDate` er sat og passeret. En fremtidig 
 Gatens granularitet varierer efter niveau. `groups` kontrollerer tokenets `groupIds` mod sidens liste, og `staff` kontrollerer `membershipStatus`. Men `members` og `team` lader i øjeblikket enhver godkendt bruger fra kirken igennem. Behandl `groups` som den strenge mulighed.
 :::
 
-## SEO og synlighed
+## SEO og synlighed {#seo-and-discoverability}
 
 Alt dette er B1App-side gengivelse over ContentApi-data. API'et gemmer, og appen udsender:
 

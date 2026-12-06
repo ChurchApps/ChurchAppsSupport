@@ -87,7 +87,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **A küldés** (`ReminderEngine.scan()`) a 30 perces időzítőn fut. Lefoglalja az esedékes előfordulásokat (egy bérlet megakadályozza a kétszeres feldolgozást), a címzetteket az entitás adapterén keresztül tölti be, kiszűri azokat, akik már szerepelnek a `reminderSentLog` naplóban az adott előfordulásra, és meghívja a `createNotifications` függvényt `deliveryStartLevel: 1` értékkel (ugrás közvetlenül a pushra), valamint `emailImmediate`/`emailByPerson` opciókkal, ha a definíció csatornái között szerepel az e-mail.
 
-### Szöveges emlékeztetők
+### Szöveges emlékeztetők {#text-reminders}
 
 Ha egy definíció `channels` listája tartalmazza az `sms`-t, a `scan()` a push/email értesítések létrehozása után meghívja a `ReminderEngine.sendSms()` függvényt ugyanazokra a friss címzettekre. A szövegezés tagonként opt-in:
 

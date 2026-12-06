@@ -150,7 +150,7 @@ Komentar diserahkan kepada layanan pihak ketiga. Pengaturan konten publik untuk 
 Granularitas gerbang berbeda-beda per level. `groups` memeriksa `groupIds` pada token terhadap daftar halaman dan `staff` memeriksa `membershipStatus`, tetapi `members` dan `team` saat ini meloloskan pengguna terautentikasi mana pun dari gereja tersebut. Perlakukan `groups` sebagai opsi yang paling ketat.
 :::
 
-## SEO dan kemudahan ditemukan
+## SEO dan kemudahan ditemukan {#seo-and-discoverability}
 
 Semua ini adalah rendering di sisi B1App di atas data ContentApi. API menyimpan, aplikasi yang memancarkan:
 

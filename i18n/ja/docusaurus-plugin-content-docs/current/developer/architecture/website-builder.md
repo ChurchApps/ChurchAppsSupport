@@ -119,7 +119,7 @@ B1App で提供されるすべての教会ウェブサイトは、ContentApi に
 
 ツリーの内部ではなく、2つのウィジェットがすべての公開ページに描画されます。**AnnouncementBanner**（閉じられるページ上部のバー）と **Launcher**（給付、訪問、視聴などのリンクをまとめるフローティングのアクションハブ）です。どちらのコンポーネントも、その `parse*Config()` ヘルパーも apphelper に含まれます。設定は、2つの公開設定の行で構成されます。キーは `announcementBanner` と `launcher` です。B1Admin の `SiteWidgetsEdit`（外観ページ）が書き込み、B1App の公開レイアウトが `GET /content/settings/public/:churchId` を通じて読み込みます。API はこれらを不透明なキーと値のペアとして扱います。キー名は2つのアプリの間の取り決めです。
 
-## ブログ
+## ブログ {#blog}
 
 ブログは独立したコンテンツタイプであり、ビルダーのページの上に重ねられたレイヤーではありません。`posts` の1行が投稿全体を保持します。`title`、`slug`、`excerpt`、`content`（Markdown の本文）、`authorId`、`photoUrl`、`publishDate`、`category`、`tags` です。公開インターフェース（すべて匿名、`PostController`）は次のとおりです。
 
@@ -148,7 +148,7 @@ B1Admin の投稿作成 UI（**Site → Blog**）は、ダイアログで投稿�
 制限の細かさはレベルによって異なります。`groups` はトークンの `groupIds` をページのリストと照合し、`staff` は `membershipStatus` を確認します。一方、`members` と `team` は現在、その教会の認証済みユーザーであれば誰でも通過させます。厳格にしたい場合は `groups` を使ってください。
 :::
 
-## SEO と検索での発見性
+## SEO と検索での発見性 {#seo-and-discoverability}
 
 これらはすべて、ContentApi のデータの上で B1App 側が描画するものです。API が保存し、アプリが出力します。
 

@@ -148,7 +148,7 @@ Interfața de creare a articolelor din B1Admin (**Site → Blog**) editează pos
 Granularitatea porții variază în funcție de nivel: `groups` verifică `groupIds` din token față de lista paginii, iar `staff` verifică `membershipStatus`, dar `members` și `team` acceptă momentan orice utilizator autentificat al bisericii. Tratați `groups` ca opțiunea strictă.
 :::
 
-## SEO și descoperabilitate
+## SEO și descoperabilitate {#seo-and-discoverability}
 
 Toate acestea sunt randate de B1App peste datele ContentApi — API-ul stochează, aplicația emite:
 

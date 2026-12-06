@@ -87,7 +87,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **Utskick** (`ReminderEngine.scan()`) körs på 30-minuterstimern. Den reserverar förfallna förekomster (ett lease förhindrar dubbelbearbetning), laddar mottagare via entitetens adapter, filtrerar bort alla som redan finns i `reminderSentLog` för förekomsten och anropar `createNotifications` med `deliveryStartLevel: 1` (hoppa direkt till push) samt `emailImmediate`/`emailByPerson` när definitionens kanaler innehåller e-post.
 
-### Textpåminnelser
+### Textpåminnelser {#text-reminders}
 
 När en definitions `channels` innehåller `sms` anropar `scan()` `ReminderEngine.sendSms()` efter att push- och e-postaviseringarna har skapats, för samma nya mottagare. Sms är aktivt per medlem (opt-in):
 

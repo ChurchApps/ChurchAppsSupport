@@ -87,7 +87,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **Siuntimas** (`ReminderEngine.scan()`) veikia 30 minučių laikmačiu. Jis paima paskirtus laiku poslinkius (rezervavimo mechanizmas neleidžia jų apdoroti dukart), gavėjus įkelia per subjekto adapterį, atfiltruoja tuos, kurie jau įrašyti `reminderSentLog` tam poslinkiui, ir iškviečia `createNotifications` su `deliveryStartLevel: 1` (tiesiai į push) bei `emailImmediate`/`emailByPerson`, jei apibrėžimo kanalai apima el. paštą.
 
-### Tekstiniai priminimai
+### Tekstiniai priminimai {#text-reminders}
 
 Kai apibrėžimo `channels` apima `sms`, `scan()` po push/el. pašto pranešimų sukūrimo iškviečia `ReminderEngine.sendSms()` tiems patiems naujiems gavėjams. Tekstinės žinutės siunčiamos tik tiems nariams, kurie su tuo sutiko:
 

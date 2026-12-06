@@ -146,7 +146,7 @@ De auteursinterface van B1Admin (**Site → Blog**) bewerkt berichten in een dia
 De fijnheid van de poort verschilt per niveau. `groups` controleert de `groupIds` in het token tegen de lijst van de pagina en `staff` controleert `membershipStatus`. `members` en `team` laten echter elke geauthenticeerde gebruiker van de kerk door. Behandel `groups` als de strikte optie.
 :::
 
-## SEO en vindbaarheid
+## SEO en vindbaarheid {#seo-and-discoverability}
 
 Dit alles wordt aan de kant van B1App weergegeven op basis van gegevens van ContentApi. De API slaat op, de app zendt uit:
 

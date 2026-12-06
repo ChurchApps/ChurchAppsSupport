@@ -87,7 +87,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **Expedierea** (`ReminderEngine.scan()`) rulează la cronometrul de 30 de minute. Revendică aparițiile scadente (o rezervare temporară previne procesarea dublă), încarcă destinatarii prin adaptorul entității, exclude pe oricine este deja înregistrat în `reminderSentLog` pentru acea apariție și apelează `createNotifications` cu `deliveryStartLevel: 1` (trece direct la push), plus `emailImmediate`/`emailByPerson` când canalele definiției includ e-mail.
 
-### Memento-uri prin text
+### Memento-uri prin text {#text-reminders}
 
 Când `channels` dintr-o definiție include `sms`, `scan()` apelează `ReminderEngine.sendSms()` după crearea notificărilor push/e-mail, pentru aceiași destinatari proaspeți. Trimiterea de mesaje text este opt-in pentru fiecare membru:
 

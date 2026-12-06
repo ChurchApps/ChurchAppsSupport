@@ -87,7 +87,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **التوزيع** (`ReminderEngine.scan()`) يعمل على مؤقت الثلاثين دقيقة. يحجز الإرساليات المستحقة (يمنع عقد الإيجار المزدوج المعالجة)، ويحمّل المستلمين عبر محوِّل الكيان، ويستبعد أي شخص مسجّل بالفعل في `reminderSentLog` لتلك الإرسالية، ثم يستدعي `createNotifications` مع `deliveryStartLevel: 1` (التخطي مباشرة إلى push) إضافةً إلى `emailImmediate`/`emailByPerson` عندما تتضمن قنوات التعريف البريد الإلكتروني.
 
-### التذكيرات النصية
+### التذكيرات النصية {#text-reminders}
 
 عندما تتضمن `channels` للتعريف القيمة `sms`، يستدعي `scan()` الدالة `ReminderEngine.sendSms()` بعد إنشاء إشعارات push/email، للمستلمين الجدد أنفسهم. الإرسال النصي اختياري لكل عضو:
 

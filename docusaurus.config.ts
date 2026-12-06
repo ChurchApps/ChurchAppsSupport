@@ -151,7 +151,6 @@ const config: Config = {
           { from: '/docs/b1-mobile/profile/privacy-settings', to: '/docs/b1-church/getting-started/editing-your-profile' },
           { from: '/docs/developer/mobile/b1-mobile', to: '/docs/developer/mobile/' },
           { from: '/b1/portal/donations', to: '/docs/b1-church/giving/' },
-          { from: '/developer/open-lesson-schema.html', to: '/docs/developer/' },
 
           // Top-level old section landing page
           { from: '/b1Admin', to: '/docs/b1-admin/' },

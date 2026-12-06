@@ -144,7 +144,7 @@ Príspevok je „publikovaný“, keď je nastavený `publishDate` a tento dátu
 Granularita brány sa líši podľa úrovne: `groups` porovnáva `groupIds` z tokenu so zoznamom stránky a `staff` kontroluje `membershipStatus`, no `members` a `team` momentálne prepustia každého overeného používateľa cirkvi. Ako prísnu možnosť berte `groups`.
 :::
 
-## SEO a zjaviteľnosť
+## SEO a zjaviteľnosť {#seo-and-discoverability}
 
 Všetko toto je vykresľovanie na strane B1App nad dátami ContentApi — API ukladá, aplikácia vydáva:
 

@@ -87,7 +87,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **Pengiriman** (`ReminderEngine.scan()`) berjalan pada timer 30 menit. Proses ini mengklaim kemunculan yang sudah jatuh tempo (sebuah lease mencegah pemrosesan ganda), memuat penerima melalui adapter entitas, menyaring siapa pun yang sudah tercatat di `reminderSentLog` untuk kemunculan tersebut, lalu memanggil `createNotifications` dengan `deliveryStartLevel: 1` (langsung ke push) ditambah `emailImmediate`/`emailByPerson` ketika saluran definisi mencakup email.
 
-### Pengingat teks
+### Pengingat teks {#text-reminders}
 
 Ketika `channels` sebuah definisi mencakup `sms`, `scan()` memanggil `ReminderEngine.sendSms()` setelah notifikasi push/email dibuat, untuk penerima baru yang sama. Pengiriman teks bersifat opt-in per anggota:
 
