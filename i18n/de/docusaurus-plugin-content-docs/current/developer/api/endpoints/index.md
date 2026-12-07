@@ -85,7 +85,7 @@ Das Reporting-Modul funktioniert anders als die anderen Module. Statt datenbankg
 |--------|------|------|------------|-------------|
 | GET | `/reporting/reports/:keyName` | JWT | — | Eine Berichtsdefinition (Anzeigename, Parameter, Queries, Ausgaben) anhand des Schlüsselnamens laden. `keyName` darf nur Buchstaben, Ziffern, `_` und `-` enthalten (sonst `400`). `404`, wenn kein Bericht diesen Schlüssel hat |
 | GET | `/reporting/reports/:keyName/run` | JWT | Set by the report | Einen Bericht ausführen und `{ displayName, description, outputs, table }` zurückgeben, wobei `table` die Ergebniszeilen enthält. `401`, wenn der Aufrufer die Berechtigung des Berichts nicht hat; `404`, wenn kein Bericht diesen Schlüssel hat |
-| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | Den Download der Gruppenanwesenheit ausführen. Gleiche Antwortform, aber `table` enthält eine Zeile pro Gruppenmitglied (`displayName`, `groupName`, `personId`, `groupId`) mit einer Spalte `present` / `absent` pro datierter Sitzung |
+| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | Den Download der Gruppenanwesenheit ausführen. Gleiche Antwortform, aber `table` enthält eine Zeile pro Gruppenmitglied oder eingechecktem Teilnehmer der Gruppe (`displayName`, `groupName`, `personId`, `groupId`) mit einer Spalte `present` / `absent` pro datierter Sitzung (ein wiederholter Sitzungsname erhält das Suffix ` #2`) |
 
 Berichtsparameter werden als Query-String-Werte übergeben (z.B. `?startDate=2024-01-01&endDate=2024-12-31`); ein weggelassener Parameter wird als leerer String an die Abfrage übergeben. Der Parameter `churchId` wird automatisch aus dem JWT-Token eingefügt.
 

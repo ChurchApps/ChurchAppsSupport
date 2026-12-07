@@ -45,7 +45,7 @@ Authorization: Bearer cak_<prefix>.<secret>
 
 该响应的 HTTP 状态码为 401，并带有 `WWW-Authenticate: Bearer resource_metadata="<api>/.well-known/oauth-protected-resource"` 头，支持 OAuth 的客户端会依据该头开始登录流程。
 
-在托管 API（生产和演示环境）上，`/mcp` 通过 API Gateway HTTP API 提供，而不是其他端点所用的 REST API。REST API 会在 Lambda 代理响应中将 `WWW-Authenticate` 重命名为 `x-amzn-remapped-www-authenticate`，这导致 ChatGPT 等客户端只收到一个空白的 401 响应，无法开始登录。HTTP API 则会原样传递该头。
+在托管 API（生产和演示环境）上，API Gateway 的 `/mcp` 路由设有令牌授权方（token authorizer），会在请求到达 Lambda 之前返回这一 401。它会拒绝缺少请求头以及缺少、无效或已过期 JWT 的请求，并将 `cak_` 密钥和有效的 JWT 放行给 API，由 API 进行完整检查。API Gateway 会在 Lambda 响应中将 `WWW-Authenticate` 重命名为 `x-amzn-remapped-www-authenticate`，这导致 ChatGPT 等客户端只收到一个空白的 401 响应，无法开始登录；授权方返回的 401 则保留了该头。已撤销或已过期的 `cak_` 密钥由 API 本身拒绝，因此其 401 不带该头。
 
 ## 工具
 

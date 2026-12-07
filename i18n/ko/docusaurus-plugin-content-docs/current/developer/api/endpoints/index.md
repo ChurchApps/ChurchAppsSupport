@@ -85,7 +85,7 @@ Authorization: Bearer <token>
 |--------|------|------|------|------|
 | GET | `/reporting/reports/:keyName` | JWT | — | 키 이름으로 보고서 정의(표시 이름, 매개변수, 쿼리, 출력)를 로드. `keyName`에는 문자, 숫자, `_`, `-`만 사용할 수 있음(그 밖에는 400). 해당 키의 보고서가 없으면 404 |
 | GET | `/reporting/reports/:keyName/run` | JWT | Set by the report | 보고서를 실행하고 `{ displayName, description, outputs, table }`을 반환. `table`은 결과 행. 호출자에게 보고서의 권한이 없으면 401, 해당 키의 보고서가 없으면 404 |
-| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | 그룹 출석 다운로드를 실행. 응답 형태는 같지만, `table`은 그룹 구성원 한 명당 한 행(`displayName`, `groupName`, `personId`, `groupId`)이며, 날짜가 있는 세션마다 `present` / `absent` 열이 하나씩 있음 |
+| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | 그룹 출석 다운로드를 실행. 응답 형태는 같지만, `table`은 그룹 구성원 또는 그룹에 체크인한 참석자 한 명당 한 행(`displayName`, `groupName`, `personId`, `groupId`)이며, 날짜가 있는 세션마다 `present` / `absent` 열이 하나씩 있음(같은 세션 이름이 반복되면 ` #2` 접미사가 붙음) |
 
 보고서 매개변수는 쿼리 문자열 값으로 전달됩니다(예: `?startDate=2024-01-01&endDate=2024-12-31`). 빠진 매개변수는 빈 문자열로 쿼리에 전달됩니다. `churchId` 매개변수는 JWT 토큰에서 자동으로 삽입됩니다.
 

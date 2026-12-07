@@ -85,7 +85,7 @@ Authorization: Bearer <token>
 |--------|------|------|------------|-------------|
 | GET | `/reporting/reports/:keyName` | JWT | — | की-नेम द्वारा रिपोर्ट परिभाषा (प्रदर्शन नाम, पैरामीटर, क्वेरी, आउटपुट) लोड करें। `keyName` में केवल अक्षर, अंक, `_` और `-` हो सकते हैं (अन्यथा 400)। जब उस की-नेम की कोई रिपोर्ट न हो तो 404 |
 | GET | `/reporting/reports/:keyName/run` | JWT | Set by the report | रिपोर्ट चलाएँ और `{ displayName, description, outputs, table }` लौटाएँ, जहाँ `table` परिणाम पंक्तियाँ है। कॉलर के पास रिपोर्ट की अनुमति न होने पर 401, और उस की-नेम की कोई रिपोर्ट न होने पर 404 |
-| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | समूह उपस्थिति डाउनलोड चलाएँ। प्रतिक्रिया का आकार वही है, पर `table` में समूह के हर सदस्य के लिए एक पंक्ति होती है (`displayName`, `groupName`, `personId`, `groupId`), और हर तारीख वाले सत्र के लिए एक `present` / `absent` कॉलम |
+| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | समूह उपस्थिति डाउनलोड चलाएँ। प्रतिक्रिया का आकार वही है, पर `table` में समूह के हर सदस्य या समूह में चेक-इन किए गए हर उपस्थित व्यक्ति के लिए एक पंक्ति होती है (`displayName`, `groupName`, `personId`, `groupId`), और हर तारीख वाले सत्र के लिए एक `present` / `absent` कॉलम (दोहराए गए सत्र नाम को ` #2` प्रत्यय मिलता है) |
 
 रिपोर्ट पैरामीटर क्वेरी स्ट्रिंग मानों के रूप में पास किए जाते हैं (जैसे `?startDate=2024-01-01&endDate=2024-12-31`); जो पैरामीटर छोड़ दिया गया हो, उसे क्वेरी में खाली स्ट्रिंग के रूप में भेजा जाता है। `churchId` पैरामीटर JWT टोकन से स्वचालित रूप से जोड़ा जाता है।
 

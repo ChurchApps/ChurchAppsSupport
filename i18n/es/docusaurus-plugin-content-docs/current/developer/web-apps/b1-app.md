@@ -1,6 +1,6 @@
 ---
 title: "B1App"
-description: "Configura la app web para miembros B1App en local con Next.js 22+, define sus endpoints de API en .env y ejecuta el servidor de desarrollo en el puerto 3301."
+description: "Configura la app web para miembros B1App en local con Node.js 24+, define sus endpoints de API en .env y ejecuta el servidor de desarrollo en el puerto 3301."
 ---
 
 # B1App
@@ -14,13 +14,13 @@ B1App es la aplicación pública para los miembros de la iglesia, creada con Nex
 <div class="prereqs">
 <h4>Antes de empezar</h4>
 
-- Instala **Node.js 22+** y **Git** -- consulta [Requisitos previos](../setup/prerequisites.md)
+- Instala **Node.js 24+** y **Git** -- consulta [Requisitos previos](../setup/prerequisites.md)
 - Configura el destino de tu API (demo o local) -- consulta [Variables de entorno](../setup/environment-variables.md)
 
 </div>
 
 :::warning
-B1App requiere Node.js 22 o posterior. Las versiones anteriores no son compatibles.
+B1App requiere Node.js 24 o posterior (consulta `.nvmrc`). Las versiones anteriores no son compatibles.
 :::
 
 ## Configuración

@@ -13,7 +13,7 @@ description: "B1 Admin에서 B1.church 구성원 앱의 탐색 탭, 홈 화면 �
 
 ## 교육 동영상 {#training-video}
 
-<YouTube id="7x2CQG_pH6o" title="B1에서 교회 구성원 앱 맞춤 설정하기" />
+<YouTube id="7x2CQG_pH6o" title="B1에서 교회 구성원 앱 맞춤 설정하기" next="B1에서 통합 기능 연결하기" nextUrl="/docs/b1-admin/integrations" />
 
 :::info
 여기에서 구성한 탭은 구성원이 [프로그레시브 웹 앱(PWA)으로 설치](../../b1-church/getting-started/installing-pwa.md)할 수 있는 B1 App에 나타납니다. 교회의 설치 페이지 — `https://yourchurchname.b1.church/mobile/install` — 를 구성원에게 공유하세요. 이 페이지는 앱 스토어나 Google Play 다운로드 없이 기기에 앱을 설치하는 방법을 안내합니다. 회원 포털 페이지 상단의 **Install link**(설치 링크) 상자에서 이 링크와 QR 코드를 얻을 수 있습니다([설치 링크 공유하기](#sharing-the-install-link) 참고).

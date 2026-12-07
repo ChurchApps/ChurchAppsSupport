@@ -85,7 +85,7 @@ Authorization: Bearer <token>
 |--------|------|------|------------|-------------|
 | GET | `/reporting/reports/:keyName` | JWT | — | 按键名加载报表定义（显示名称、参数、查询和输出）。`keyName` 只能包含字母、数字、`_` 和 `-`（否则返回 400）。没有对应键名的报表返回 404 |
 | GET | `/reporting/reports/:keyName/run` | JWT | Set by the report | 运行报表并返回 `{ displayName, description, outputs, table }`，其中 `table` 为结果行。调用者缺少报表所需权限时返回 401，没有对应键名的报表返回 404 |
-| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | 运行小组出席下载。响应结构相同，但 `table` 为每位小组成员一行（`displayName`、`groupName`、`personId`、`groupId`），并为每个已记录日期的场次提供一列 `present` / `absent` |
+| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | 运行小组出席下载。响应结构相同，但 `table` 为每位小组成员或已签到小组的参与者一行（`displayName`、`groupName`、`personId`、`groupId`），并为每个已记录日期的场次提供一列 `present` / `absent`（同名场次会加上 ` #2` 后缀） |
 
 报表参数以查询字符串的值传递（如 `?startDate=2024-01-01&endDate=2024-12-31`）；未提供的参数会以空字符串传给查询。`churchId` 参数从 JWT 令牌中自动注入。
 

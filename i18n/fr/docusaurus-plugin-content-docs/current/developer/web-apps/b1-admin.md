@@ -14,7 +14,7 @@ B1Admin est le tableau de bord d'administration de l'église -- une application 
 <div class="prereqs">
 <h4>Before You Begin</h4>
 
-- Installez **Node.js 22+** et **Git** -- voir [Prérequis](../setup/prerequisites.md)
+- Installez **Node.js 24+** et **Git** -- voir [Prérequis](../setup/prerequisites.md)
 - Configurez votre cible d'API (démo ou locale) -- voir [Variables d'environnement](../setup/environment-variables.md)
 
 </div>

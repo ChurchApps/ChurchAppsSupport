@@ -1,6 +1,6 @@
 ---
 title: "LessonsApp"
-description: "Configure localmente o editor de lições LessonsApp (Next.js) no Node.js 22+, aponte para uma LessonsApi local e entenda seu build e deploy em S3/CloudFront."
+description: "Configure localmente o editor de lições LessonsApp (Next.js) no Node.js 24+, aponte para uma LessonsApi local e entenda seu build e deploy em S3/CloudFront."
 ---
 
 # LessonsApp
@@ -14,13 +14,13 @@ O LessonsApp é a aplicação de gerenciamento de conteúdo de lições do [Less
 <div class="prereqs">
 <h4>Antes de começar</h4>
 
-- Instale o **Node.js 22+** e o **Git** -- veja [Pré-requisitos](../setup/prerequisites.md)
+- Instale o **Node.js 24+** e o **Git** -- veja [Pré-requisitos](../setup/prerequisites.md)
 - Configure o destino da sua API (LessonsApi local) -- veja [Variáveis de Ambiente](../setup/environment-variables.md)
 
 </div>
 
 :::warning
-O LessonsApp requer o Node.js 22 ou superior. Versões anteriores não são compatíveis.
+O LessonsApp requer o Node.js 24 ou superior (veja o `.nvmrc`). Versões anteriores não são compatíveis.
 :::
 
 ## Configuração

@@ -13,7 +13,7 @@ Siden Innstillinger for mobilappen lar deg konfigurere navigasjonsfanene som vis
 
 ## Opplæringsvideo {#training-video}
 
-<YouTube id="7x2CQG_pH6o" title="Tilpasse menighetens medlemsapp i B1" />
+<YouTube id="7x2CQG_pH6o" title="Tilpasse menighetens medlemsapp i B1" next="Koble til integrasjoner i B1" nextUrl="/docs/b1-admin/integrations" />
 
 :::info
 Faner som settes opp her, vises i B1-appen, som medlemmene kan [installere som en progressiv webapp (PWA)](../../b1-church/getting-started/installing-pwa.md). Del menighetens installasjonsside — `https://yourchurchname.b1.church/mobile/install` — med medlemmene; den veileder dem gjennom installasjonen av appen på enheten sin, uten at det kreves nedlasting fra App Store eller Google Play. Boksen **Install link** øverst på siden Medlemsportal gir deg denne lenken og en QR-kode (se [Dele installasjonslenken](#sharing-the-install-link)).

@@ -13,7 +13,7 @@ description: "Создавайте пользовательские формы �
 
 ## Обучающее видео {#training-video}
 
-<YouTube id="UZ4dGCNIFw4" title="Создание форм и управление ответами в B1" next="Запуск сайта вашей церкви в B1" nextUrl="/docs/b1-admin/guides/launch-website" />
+<YouTube id="ZoJgln8E_wU" title="Создание форм и управление ответами в B1" next="Запуск сайта вашей церкви в B1" nextUrl="/docs/b1-admin/guides/launch-website" />
 
 <div class="prereqs">
 <h4>Перед началом</h4>

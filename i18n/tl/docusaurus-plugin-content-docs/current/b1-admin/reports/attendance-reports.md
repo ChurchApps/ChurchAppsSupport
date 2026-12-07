@@ -48,9 +48,9 @@ Nakapangkat ang mga resulta ayon sa session date, pagkatapos ayon sa service tim
 
 Para mag-download ng spreadsheet, i-click ang **Download Options** at piliin ang **Summary**. Ang CSV ay may:
 
-- Isang row bawat miyembro ng bawat grupong nagkita sa saklaw ng petsa, nakaayos ayon sa grupo at pagkatapos ayon sa pangalan.
+- Isang row bawat miyembro ng bawat grupong nagkita sa saklaw ng petsa, kasama ang isang row para sa sinumang nag-check in sa grupo pero hindi miyembro (gaya ng bisita), nakaayos ayon sa grupo at pagkatapos ayon sa pangalan. Lumilitaw ang bawat tao nang isang beses bawat grupo.
 - Ang pangalan ng tao at pangalan ng grupo sa mga unang column.
-- Isang column bawat may petsang session, na pinangalanan ayon sa service, service time, at petsa (halimbawa, "Sunday - 9:00 AM (2026-09-27)"), kung saan may markang **present** o **absent** ang bawat tao. Ang session na walang service time ay pinangalanan ayon sa petsa lamang.
+- Isang column bawat may petsang session, na pinangalanan ayon sa service, service time, at petsa (halimbawa, "Sunday - 9:00 AM (2026-09-27)"), kung saan may markang **present** o **absent** ang bawat tao. Ang session na walang service time ay pinangalanan ayon sa petsa lamang. Kung may dalawang service time na pareho ang pangalan sa iisang petsa, idinadagdag ang " #2" sa pangalan ng ikalawang column para hindi mawala ang alinman sa mga ito.
 
 Gamitin ang report na ito para ikumpara ang attendance ng iba't ibang grupo at tukuyin kung aling mga grupo ang lumalago o nangangailangan ng pansin.
 

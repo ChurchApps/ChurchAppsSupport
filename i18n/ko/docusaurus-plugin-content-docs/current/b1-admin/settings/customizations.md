@@ -5,6 +5,8 @@ description: "B1 Admin 사용자 지정 팩을 작성하세요. 하나의 JSON �
 
 # 사용자 지정
 
+<YouTube id="F22CIuyo8zg" title="B1에서 나만의 사용자 지정 만들기" />
+
 교회의 사용자 지정은 **JSON 파일 하나**("팩")입니다. 이 파일 하나에서 다음을 정의합니다:
 
 1. 모든 ChurchApps 객체(사람, 그룹, 펀드, 기부, 캠페인, 이벤트 등)의 **사용자 지정 필드**. `objects.<objectType>.fields` 아래에 정의합니다.

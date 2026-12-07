@@ -13,7 +13,7 @@ Machen Sie Ihr Predigtarchiv online verfügbar und richten Sie Livestreaming ein
 
 ## Schulungsvideo {#training-video}
 
-<YouTube id="b3B3A25g2Sk" title="Ihre Predigtbibliothek in B1 aufbauen" next="Livestreaming in B1 einrichten" nextUrl="/docs/b1-admin/sermons/live-streaming" />
+<YouTube id="WTcIuhBs9ck" title="Ihre Predigtbibliothek in B1 aufbauen" next="Livestreaming in B1 einrichten" nextUrl="/docs/b1-admin/sermons/live-streaming" />
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>

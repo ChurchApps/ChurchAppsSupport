@@ -56,7 +56,7 @@ Der Reiter **Anwesenheit in Gruppen** zeigt, wer an welcher Gruppensitzung teilg
 
 Die Ergebnisse sind nach Sitzungsdatum gruppiert, dann nach Gottesdienstzeit und Gruppe, wobei unter jeder Gruppe die teilnehmenden Personen aufgeführt sind. Gottesdienstzeiten, Gruppen und Namen sind alphabetisch sortiert, damit jede Überschrift nur einmal erscheint. Die Zeile jeder Person zeigt außerdem eine Spalte **Eingecheckt** mit der Uhrzeit, zu der ihre Anwesenheit erfasst wurde (leer, wenn keine Uhrzeit vorliegt), und eine Spalte **Mitgliedsstatus** (zum Beispiel Mitglied oder Besucher), damit Sie Gäste auf einen Blick erkennen.
 
-Um die Daten herunterzuladen, klicken Sie auf **Download-Optionen** und wählen Sie **Zusammenfassung**. Die CSV-Datei enthält eine Zeile pro Gruppenmitglied, sortiert nach Gruppe und dann nach Name, sowie eine Spalte für jede datierte Sitzung im Zeitraum (zum Beispiel „Sonntag - 9:00 Uhr (2026-09-27)“), markiert als **anwesend** oder **abwesend**.
+Um die Daten herunterzuladen, klicken Sie auf **Download-Optionen** und wählen Sie **Zusammenfassung**. Die CSV-Datei enthält eine Zeile pro Gruppenmitglied sowie eine Zeile für jede andere Person, die in diesem Zeitraum in der Gruppe eingecheckt war (zum Beispiel ein Gast oder ein Kind, das nicht auf der Mitgliederliste steht), sortiert nach Gruppe und dann nach Name, sowie eine Spalte für jede datierte Sitzung im Zeitraum (zum Beispiel „Sonntag - 9:00 Uhr (2026-09-27)“), markiert als **anwesend** oder **abwesend**.
 
 :::tip
 Die Gruppenanwesenheit ist besonders wertvoll für Leiter von [Hauskreisen](../groups/creating-groups.md), die das Engagement in ihrer Gruppe über die Zeit verfolgen möchten.

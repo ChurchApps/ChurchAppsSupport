@@ -45,7 +45,7 @@ Une requête dont l'en-tête `Authorization` est absent ou invalide renvoie :
 
 avec le code HTTP 401 et un en-tête `WWW-Authenticate: Bearer resource_metadata="<api>/.well-known/oauth-protected-resource"`, que suivent les clients compatibles OAuth pour démarrer la connexion.
 
-Sur l'API hébergée (production et démo), `/mcp` est servi par une API HTTP d'API Gateway et non par l'API REST utilisée pour le reste des points de terminaison. L'API REST renomme `WWW-Authenticate` en `x-amzn-remapped-www-authenticate` dans les réponses proxy de Lambda, ce qui laissait des clients comme ChatGPT avec un 401 nu et sans moyen de démarrer la connexion ; l'API HTTP transmet cet en-tête sans le modifier.
+Sur l'API hébergée (production et démo), un autorisateur par jeton sur la route `/mcp` d'API Gateway envoie ce 401 avant que la requête n'atteigne Lambda. Il rejette un en-tête absent, ainsi qu'un JWT absent, invalide ou expiré, et transmet les clés `cak_` et les JWT valides à l'API, qui effectue la vérification complète. API Gateway renomme `WWW-Authenticate` en `x-amzn-remapped-www-authenticate` dans les réponses de Lambda, ce qui laissait des clients comme ChatGPT avec un 401 nu et aucun moyen de démarrer la connexion ; le 401 de l'autorisateur conserve l'en-tête. Une clé `cak_` révoquée ou expirée est rejetée par l'API elle-même, donc son 401 arrive sans cet en-tête.
 
 ## Outils
 

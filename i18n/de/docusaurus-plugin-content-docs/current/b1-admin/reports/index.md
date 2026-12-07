@@ -13,7 +13,7 @@ B1 Admin bietet mehrere Möglichkeiten, Daten zu Ihrer Gemeinde, zur Anwesenheit
 
 ## Schulungsvideo {#training-video}
 
-<YouTube id="vn5SonVe94Q" title="Berichte in B1 ausführen" />
+<YouTube id="vn5SonVe94Q" title="Berichte in B1 ausführen" next="Integrationen in B1 verbinden" nextUrl="/docs/b1-admin/integrations" />
 
 ## Wo Sie Berichte finden {#where-to-find-reports}
 

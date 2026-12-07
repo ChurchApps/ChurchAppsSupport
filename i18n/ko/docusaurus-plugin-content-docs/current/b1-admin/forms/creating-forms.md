@@ -13,7 +13,7 @@ description: "B1 Admin에서 이벤트 등록, 설문조사, 방문자 카드를
 
 ## 교육 영상 {#training-video}
 
-<YouTube id="UZ4dGCNIFw4" title="B1에서 양식 만들기와 제출 관리하기" next="B1에서 교회 웹사이트 출시하기" nextUrl="/docs/b1-admin/guides/launch-website" />
+<YouTube id="ZoJgln8E_wU" title="B1에서 양식 만들기와 제출 관리하기" next="B1에서 교회 웹사이트 출시하기" nextUrl="/docs/b1-admin/guides/launch-website" />
 
 <div class="prereqs">
 <h4>시작하기 전에</h4>

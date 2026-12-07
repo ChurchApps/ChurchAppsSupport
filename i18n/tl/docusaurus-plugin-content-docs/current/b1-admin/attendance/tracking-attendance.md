@@ -56,7 +56,7 @@ Ipinapakita ng **Group Attendance** tab kung sino ang dumalo sa bawat session ng
 
 Nakapangkat ang mga resulta ayon sa petsa ng session, pagkatapos ayon sa oras ng serbisyo at grupo, kasama ang mga taong dumalo na nakalista sa ilalim ng bawat grupo. Nakaayos nang alpabeto ang mga oras ng serbisyo, grupo, at pangalan para lumitaw ang bawat heading nang isang beses. Ang row ng bawat tao ay nagpapakita rin ng **Checked In** column na may oras kung kailan naitala ang kanyang attendance (blangko kapag walang oras na nakatala) at **Membership Status** column (halimbawa, Member o Visitor), para madaling makita ang mga bisita.
 
-Para i-download ang datos, i-click ang **Download Options** at piliin ang **Summary**. Ang CSV ay may isang row kada miyembro ng grupo, nakaayos ayon sa grupo at pagkatapos ayon sa pangalan, at isang column para sa bawat session na may petsa sa saklaw (halimbawa, "Sunday - 9:00 AM (2026-09-27)") na may markang **present** o **absent**.
+Para i-download ang datos, i-click ang **Download Options** at piliin ang **Summary**. Ang CSV ay may isang row kada miyembro ng grupo, kasama ang isang row para sa sinumang iba pang nag-check in sa grupo sa saklaw na iyon (gaya ng bisita o batang wala sa listahan ng miyembro), nakaayos ayon sa grupo at pagkatapos ayon sa pangalan, at isang column para sa bawat session na may petsa sa saklaw (halimbawa, "Sunday - 9:00 AM (2026-09-27)") na may markang **present** o **absent**.
 
 :::tip
 Lalong mahalaga ang group attendance para sa mga lider ng [small group](../groups/creating-groups.md) na gustong subaybayan ang partisipasyon sa loob ng kanilang grupo sa paglipas ng panahon.

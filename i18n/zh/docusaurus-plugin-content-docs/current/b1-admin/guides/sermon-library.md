@@ -13,7 +13,7 @@ description: "在 B1 Admin 中为教会网站导入你的 YouTube 或 Vimeo 讲�
 
 ## 培训视频 {#training-video}
 
-<YouTube id="b3B3A25g2Sk" title="在 B1 中建立你的讲道资料库" next="在 B1 中设置直播" nextUrl="/docs/b1-admin/sermons/live-streaming" />
+<YouTube id="WTcIuhBs9ck" title="在 B1 中建立你的讲道资料库" next="在 B1 中设置直播" nextUrl="/docs/b1-admin/sermons/live-streaming" />
 
 <div class="prereqs">
 <h4>开始之前</h4>

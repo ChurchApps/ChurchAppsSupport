@@ -13,7 +13,7 @@ Ilagay online ang iyong archive ng sermon at i-set up ang live streaming — mul
 
 ## Training Video {#training-video}
 
-<YouTube id="b3B3A25g2Sk" title="Pagbuo ng Iyong Sermon Library sa B1" next="Pag-set up ng Live Streaming sa B1" nextUrl="/docs/b1-admin/sermons/live-streaming" />
+<YouTube id="WTcIuhBs9ck" title="Pagbuo ng Iyong Sermon Library sa B1" next="Pag-set up ng Live Streaming sa B1" nextUrl="/docs/b1-admin/sermons/live-streaming" />
 
 <div class="prereqs">
 <h4>Bago Ka Magsimula</h4>

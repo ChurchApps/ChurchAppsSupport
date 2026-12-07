@@ -13,7 +13,7 @@ Mobile App Settings पेज आपको उन नेविगेशन ट�
 
 ## प्रशिक्षण वीडियो {#training-video}
 
-<YouTube id="7x2CQG_pH6o" title="B1 में अपने चर्च का सदस्य ऐप अनुकूलित करना" />
+<YouTube id="7x2CQG_pH6o" title="B1 में अपने चर्च का सदस्य ऐप अनुकूलित करना" next="B1 में Integrations जोड़ना" nextUrl="/docs/b1-admin/integrations" />
 
 :::info
 यहाँ कॉन्फ़िगर किए गए टैब B1 ऐप में दिखते हैं, जिसे सदस्य [Progressive Web App (PWA)](../../b1-church/getting-started/installing-pwa.md) के रूप में इंस्टॉल कर सकते हैं। अपने चर्च का इंस्टॉल पेज -- `https://yourchurchname.b1.church/mobile/install` -- सदस्यों के साथ साझा करें; यह उन्हें अपने डिवाइस पर ऐप इंस्टॉल करने के चरणों में ले जाता है, किसी App Store या Google Play डाउनलोड की आवश्यकता के बिना। **Member portal** पेज के शीर्ष पर **Install link** बॉक्स में यह लिंक और एक QR कोड है (देखें [इंस्टॉल लिंक साझा करना](#sharing-the-install-link))।

@@ -14,7 +14,7 @@ B1Admin er administrasjonsdashbordet for kirken -- en React-enkeltsideapplikasjo
 <div class="prereqs">
 <h4>Før du begynner</h4>
 
-- Installer **Node.js 22+** og **Git** -- se [Forutsetninger](../setup/prerequisites.md)
+- Installer **Node.js 24+** og **Git** -- se [Forutsetninger](../setup/prerequisites.md)
 - Konfigurer API-målet ditt (demo eller lokalt) -- se [Miljøvariabler](../setup/environment-variables.md)
 
 </div>

@@ -1,6 +1,6 @@
 ---
 title: "B1App"
-description: "使用 Next.js 22+ 在本地设置 B1App 会员网页应用，在 .env 中配置其 API 端点，并在 3301 端口运行开发服务器。"
+description: "在 Node.js 24+ 上本地设置 B1App 会员网页应用，在 .env 中配置其 API 端点，并在 3301 端口运行开发服务器。"
 ---
 
 # B1App
@@ -14,13 +14,13 @@ B1App 是使用 Next.js 构建的面向公众的教会会员应用程序。它�
 <div class="prereqs">
 <h4>开始之前</h4>
 
-- 安装 **Node.js 22+** 和 **Git** -- 请参阅[前提条件](../setup/prerequisites.md)
+- 安装 **Node.js 24+** 和 **Git** -- 请参阅[前提条件](../setup/prerequisites.md)
 - 配置您的 API 目标（演示环境或本地环境）-- 请参阅[环境变量](../setup/environment-variables.md)
 
 </div>
 
 :::warning
-B1App 需要 Node.js 22 或更高版本。不支持更早的版本。
+B1App 需要 Node.js 24 或更高版本（参见 `.nvmrc`）。不支持更早的版本。
 :::
 
 ## 设置

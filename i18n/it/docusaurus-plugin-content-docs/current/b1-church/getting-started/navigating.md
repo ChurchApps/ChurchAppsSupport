@@ -13,7 +13,7 @@ Il portale membri di B1.church è un'app web pensata per il telefono che si trov
 
 ## Video di presentazione {#tour-video}
 
-<YouTube id="8XKRZvvAbXg" title="Un tour dell'app per membri di B1.church" next="Un tour di B1 Check-In" nextUrl="/docs/b1-checkin" />
+<YouTube id="TKZAHuWOQI0" title="Un tour dell'app per membri di B1.church" next="Un tour di B1 Check-In" nextUrl="/docs/b1-checkin" />
 
 <div class="prereqs">
 <h4>Prima di iniziare</h4>

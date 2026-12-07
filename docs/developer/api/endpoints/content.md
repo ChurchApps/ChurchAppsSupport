@@ -602,7 +602,7 @@ Base path: `/content/arrangements`
 | GET | `/:id` | JWT | — | Get an arrangement by ID |
 | GET | `/song/:songId` | JWT | Content.Edit | Get arrangements for a song |
 | GET | `/songDetail/:songDetailId` | JWT | Content.Edit | Get arrangements for a song detail |
-| GET | `/` | JWT | Content.Edit | List all arrangements |
+| GET | `/` | JWT | Content.Edit | List all arrangements. Add `?summary=1` to leave out lyrics (used by the Songs page exports, since a large library's full list can pass the 6 MB response limit) |
 | POST | `/` | JWT | Content.Edit | Create or update arrangements (batch) |
 | POST | `/freeShow/missing` | JWT | — | Find FreeShow IDs that don't exist in the church. Body: `{ freeShowIds: string[] }` |
 | DELETE | `/:id` | JWT | Content.Edit | Delete an arrangement (also deletes keys; deletes the song if no arrangements remain) |

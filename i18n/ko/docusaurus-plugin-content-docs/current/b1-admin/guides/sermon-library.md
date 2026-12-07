@@ -13,7 +13,7 @@ description: "YouTube 또는 Vimeo 설교 영상을 가져오고, 재생목록�
 
 ## 교육 영상 {#training-video}
 
-<YouTube id="b3B3A25g2Sk" title="B1에서 설교 라이브러리 구축하기" next="B1에서 라이브 스트리밍 설정하기" nextUrl="/docs/b1-admin/sermons/live-streaming" />
+<YouTube id="WTcIuhBs9ck" title="B1에서 설교 라이브러리 구축하기" next="B1에서 라이브 스트리밍 설정하기" nextUrl="/docs/b1-admin/sermons/live-streaming" />
 
 <div class="prereqs">
 <h4>시작하기 전에</h4>

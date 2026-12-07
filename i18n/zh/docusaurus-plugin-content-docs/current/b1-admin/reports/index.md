@@ -13,7 +13,7 @@ B1 Admin 提供多种方式让你提取会众、出勤和奉献的相关数据�
 
 ## 培训视频 {#training-video}
 
-<YouTube id="vn5SonVe94Q" title="在 B1 中运行报表" />
+<YouTube id="vn5SonVe94Q" title="在 B1 中运行报表" next="在 B1 中连接整合" nextUrl="/docs/b1-admin/integrations" />
 
 ## 报表位置 {#where-to-find-reports}
 

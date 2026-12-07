@@ -25,7 +25,7 @@ description: "ChurchApps 프로젝트(B1 Admin, Lessons.church, FreePlay, API �
 
 | 도구 | 버전 | 참고 |
 |------|---------|-------|
-| **Node.js** | 20+ | B1App 및 LessonsApp(Next.js 16)에는 22+ 버전이 필요하며, Api에는 24+ 버전이 필요합니다 |
+| **Node.js** | 24+ | 모든 프로젝트의 `package.json`이 Node.js 24 이상을 요구하며(`engines`), CI는 Node 24에서 빌드합니다. B1App과 LessonsApp에는 `.nvmrc`가 포함되어 있습니다 |
 | **npm** | Node.js에 포함 | 모든 프로젝트에서 패키지 관리자로 사용됩니다 |
 | **Git** | 최신 버전 | 각 프로젝트는 별도의 저장소입니다 |
 

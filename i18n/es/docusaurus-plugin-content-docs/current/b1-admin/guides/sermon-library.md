@@ -13,7 +13,7 @@ Ponga su archivo de sermones en línea y configure la transmisión en vivo: desd
 
 ## Video de capacitación {#training-video}
 
-<YouTube id="b3B3A25g2Sk" title="Cómo crear su biblioteca de sermones en B1" next="Cómo configurar la transmisión en vivo en B1" nextUrl="/docs/b1-admin/sermons/live-streaming" />
+<YouTube id="WTcIuhBs9ck" title="Cómo crear su biblioteca de sermones en B1" next="Cómo configurar la transmisión en vivo en B1" nextUrl="/docs/b1-admin/sermons/live-streaming" />
 
 <div class="prereqs">
 <h4>Antes de comenzar</h4>

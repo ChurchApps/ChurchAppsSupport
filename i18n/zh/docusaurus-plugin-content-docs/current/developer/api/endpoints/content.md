@@ -602,7 +602,7 @@ GET /content/bibles/de4e12af7f28f599-02/verses/GEN.1.1-GEN.1.3
 | GET | `/:id` | JWT | — | 根据 ID 获取编排 |
 | GET | `/song/:songId` | JWT | Content.Edit | 获取某诗歌的编排 |
 | GET | `/songDetail/:songDetailId` | JWT | Content.Edit | 获取某诗歌详情的编排 |
-| GET | `/` | JWT | Content.Edit | 列出所有编排 |
+| GET | `/` | JWT | Content.Edit | 列出所有编排。添加 `?summary=1` 可省略歌词（诗歌页面的导出使用此参数，因为大型曲库的完整列表可能超过 6 MB 的响应上限） |
 | POST | `/` | JWT | Content.Edit | 创建或更新编排（批量） |
 | POST | `/freeShow/missing` | JWT | — | 查找教会中不存在的 FreeShow ID。请求体：`{ freeShowIds: string[] }` |
 | DELETE | `/:id` | JWT | Content.Edit | 删除编排（同时删除调号；若不再有任何编排，则同时删除诗歌） |

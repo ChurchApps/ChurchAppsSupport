@@ -13,7 +13,7 @@ Medlemsportalen i B1.church er en nettapp for telefon som ligger under `/mobile`
 
 ## Omvisningsvideo {#tour-video}
 
-<YouTube id="8XKRZvvAbXg" title="En omvisning i B1.church-medlemsappen" next="En omvisning i B1 Innsjekking" nextUrl="/docs/b1-checkin" />
+<YouTube id="TKZAHuWOQI0" title="En omvisning i B1.church-medlemsappen" next="En omvisning i B1 Innsjekking" nextUrl="/docs/b1-checkin" />
 
 <div class="prereqs">
 <h4>Før du begynner</h4>

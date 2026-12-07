@@ -13,7 +13,7 @@ O portal de membros do B1.church é um aplicativo web feito primeiro para celula
 
 ## Vídeo de apresentação {#tour-video}
 
-<YouTube id="8XKRZvvAbXg" title="Um tour pelo aplicativo de membros do B1.church" next="Um tour pelo B1 Check-In" nextUrl="/docs/b1-checkin" />
+<YouTube id="TKZAHuWOQI0" title="Um tour pelo aplicativo de membros do B1.church" next="Um tour pelo B1 Check-In" nextUrl="/docs/b1-checkin" />
 
 <div class="prereqs">
 <h4>Antes de começar</h4>

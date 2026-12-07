@@ -602,7 +602,7 @@ GET /content/bibles/de4e12af7f28f599-02/verses/GEN.1.1-GEN.1.3
 | GET | `/:id` | JWT | — | ID द्वारा अरेंजमेंट प्राप्त करें |
 | GET | `/song/:songId` | JWT | Content.Edit | किसी गीत के अरेंजमेंट प्राप्त करें |
 | GET | `/songDetail/:songDetailId` | JWT | Content.Edit | किसी गीत विवरण के अरेंजमेंट प्राप्त करें |
-| GET | `/` | JWT | Content.Edit | सभी अरेंजमेंट सूचीबद्ध करें |
+| GET | `/` | JWT | Content.Edit | सभी अरेंजमेंट सूचीबद्ध करें। गीत के बोल (lyrics) छोड़ने के लिए `?summary=1` जोड़ें (Songs पेज के एक्सपोर्ट इसका उपयोग करते हैं, क्योंकि बड़ी लाइब्रेरी की पूरी सूची 6 MB की प्रतिक्रिया सीमा से आगे निकल सकती है) |
 | POST | `/` | JWT | Content.Edit | अरेंजमेंट बनाएँ या अपडेट करें (बैच में) |
 | POST | `/freeShow/missing` | JWT | — | ऐसे FreeShow ID खोजें जो चर्च में मौजूद नहीं हैं। बॉडी: `{ freeShowIds: string[] }` |
 | DELETE | `/:id` | JWT | Content.Edit | अरेंजमेंट हटाएँ (उसकी कुंजियाँ भी हटाता है; कोई अरेंजमेंट न बचे तो गीत भी हटाता है) |

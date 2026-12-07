@@ -25,7 +25,7 @@ Kinakailangan ang mga ito anuman ang proyektong pagtatrabahuhan mo:
 
 | Tool | Bersyon | Mga Tala |
 |------|---------|-------|
-| **Node.js** | 20+ | Kailangan ang bersyon 22+ para sa B1App at LessonsApp (Next.js 16); 24+ para sa Api |
+| **Node.js** | 24+ | Kailangan ng bawat `package.json` ng proyekto ang Node.js 24 o mas bago (`engines`), at nagbi-build ang CI sa Node 24. May `.nvmrc` ang B1App at LessonsApp |
 | **npm** | Kasama ng Node.js | Ginagamit na package manager sa lahat ng proyekto |
 | **Git** | Pinakabago | Magkakahiwalay na repository ang bawat proyekto |
 

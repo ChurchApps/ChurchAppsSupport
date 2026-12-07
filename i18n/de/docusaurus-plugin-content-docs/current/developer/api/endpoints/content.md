@@ -602,7 +602,7 @@ Basispfad: `/content/arrangements`
 | GET | `/:id` | JWT | — | Ein Arrangement anhand der ID abrufen |
 | GET | `/song/:songId` | JWT | Content.Edit | Arrangements eines Liedes abrufen |
 | GET | `/songDetail/:songDetailId` | JWT | Content.Edit | Arrangements einer Liedinformation abrufen |
-| GET | `/` | JWT | Content.Edit | Alle Arrangements auflisten |
+| GET | `/` | JWT | Content.Edit | Alle Arrangements auflisten. Hängen Sie `?summary=1` an, um Liedtexte wegzulassen (wird von den Exporten der Liederseite verwendet, da die vollständige Liste einer großen Bibliothek das Antwortlimit von 6 MB überschreiten kann) |
 | POST | `/` | JWT | Content.Edit | Arrangements erstellen oder aktualisieren (Stapelverarbeitung) |
 | POST | `/freeShow/missing` | JWT | — | FreeShow-IDs ermitteln, die in der Kirche nicht vorhanden sind. Body: `{ freeShowIds: string[] }` |
 | DELETE | `/:id` | JWT | Content.Edit | Ein Arrangement löschen (löscht außerdem die Tonarten; löscht das Lied, wenn keine Arrangements mehr übrig sind) |

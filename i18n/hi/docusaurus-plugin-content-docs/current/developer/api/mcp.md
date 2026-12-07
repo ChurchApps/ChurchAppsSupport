@@ -45,7 +45,7 @@ Authorization: Bearer cak_<prefix>.<secret>
 
 इसके साथ HTTP 401 और `WWW-Authenticate: Bearer resource_metadata="<api>/.well-known/oauth-protected-resource"` हेडर आता है, जिसे OAuth-समर्थित क्लाइंट साइन-इन शुरू करने के लिए फ़ॉलो करते हैं।
 
-होस्टेड API (प्रोडक्शन और डेमो) पर `/mcp`, बाकी एंडपॉइंट्स के लिए उपयोग होने वाले REST API के बजाय API Gateway HTTP API के माध्यम से सर्व होता है। REST API Lambda proxy रिस्पॉन्स पर `WWW-Authenticate` का नाम बदलकर `x-amzn-remapped-www-authenticate` कर देता था, जिससे ChatGPT जैसे क्लाइंट्स को केवल बिना विवरण वाला 401 मिलता था और उनके पास साइन-इन शुरू करने का कोई तरीका नहीं रहता था; HTTP API हेडर को बिना बदले आगे भेजता है।
+होस्टेड API (प्रोडक्शन और डेमो) पर API Gateway के `/mcp` रूट पर एक token authorizer अनुरोध Lambda तक पहुँचने से पहले ही यह 401 भेजता है। यह गायब हेडर और गायब, अमान्य या समाप्त JWT को अस्वीकार करता है, और `cak_` keys व वैध JWTs को API तक आगे भेजता है, जो पूरी जाँच करता है। API Gateway Lambda रिस्पॉन्स पर `WWW-Authenticate` का नाम बदलकर `x-amzn-remapped-www-authenticate` कर देता है, जिससे ChatGPT जैसे क्लाइंट्स को केवल बिना विवरण वाला 401 मिलता था और उनके पास साइन-इन शुरू करने का कोई तरीका नहीं रहता था; authorizer का 401 हेडर को बनाए रखता है। रद्द या समाप्त हो चुकी `cak_` key को API स्वयं अस्वीकार करता है, इसलिए उसका 401 बिना हेडर के आता है।
 
 ## टूल
 

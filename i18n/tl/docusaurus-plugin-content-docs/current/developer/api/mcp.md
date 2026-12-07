@@ -45,7 +45,7 @@ Ang request na kulang o hindi wasto ang `Authorization` header ay nagbabalik ng:
 
 kasama ang HTTP 401 at header na `WWW-Authenticate: Bearer resource_metadata="<api>/.well-known/oauth-protected-resource"`, na sinusundan ng mga OAuth-capable client para simulan ang sign-in.
 
-Sa hosted API (production at demo), ang `/mcp` ay inihahain sa pamamagitan ng API Gateway HTTP API sa halip na REST API na ginagamit ng ibang endpoint. Pinalitan ng pangalan ng REST API ang `WWW-Authenticate` bilang `x-amzn-remapped-www-authenticate` sa mga Lambda proxy response, kaya ang mga client gaya ng ChatGPT ay natitirang may bare na 401 at walang paraan para simulan ang sign-in; ipinapasa ng HTTP API ang header nang hindi binabago.
+Sa hosted API (production at demo), may token authorizer sa API Gateway `/mcp` route na nagpapadala ng 401 na ito bago pa makarating ang request sa Lambda. Tinatanggihan nito ang request na walang header at ang JWT na wala, hindi valid, o expired; ipinapasa nito ang mga `cak_` key at valid na JWT sa API, na siyang gumagawa ng buong pagsusuri. Pinalitan ng pangalan ng API Gateway ang `WWW-Authenticate` bilang `x-amzn-remapped-www-authenticate` sa mga Lambda response, kaya ang mga client gaya ng ChatGPT ay natitirang may bare na 401 at walang paraan para simulan ang sign-in; pinapanatili ng 401 ng authorizer ang header. Ang revoked o expired na `cak_` key ay tinatanggihan ng mismong API, kaya dumarating ang 401 nito nang walang header.
 
 ## Mga Tool
 

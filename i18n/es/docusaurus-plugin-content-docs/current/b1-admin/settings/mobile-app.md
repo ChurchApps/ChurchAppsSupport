@@ -13,7 +13,7 @@ La página de Configuración de la aplicación móvil le permite configurar las 
 
 ## Video de capacitación {#training-video}
 
-<YouTube id="7x2CQG_pH6o" title="Personalizar la aplicación de miembros de su iglesia en B1" />
+<YouTube id="7x2CQG_pH6o" title="Personalizar la aplicación de miembros de su iglesia en B1" next="Conectar integraciones en B1" nextUrl="/docs/b1-admin/integrations" />
 
 :::info
 Las pestañas configuradas aquí aparecen en la aplicación B1, que los miembros pueden [instalar como una aplicación web progresiva (PWA)](../../b1-church/getting-started/installing-pwa.md). Comparta con sus miembros la página de instalación de su iglesia (`https://yourchurchname.b1.church/mobile/install`); les guía para instalar la aplicación en su dispositivo, sin necesidad de descargarla desde App Store ni Google Play. El cuadro **Enlace de instalación** en la parte superior de la página Portal de miembros le ofrece este enlace y un código QR (consulte [Compartir el enlace de instalación](#sharing-the-install-link)).

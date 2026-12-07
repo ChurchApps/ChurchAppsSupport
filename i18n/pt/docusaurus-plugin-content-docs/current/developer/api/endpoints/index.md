@@ -85,7 +85,7 @@ O módulo de Relatórios funciona de forma diferente dos outros módulos. Em vez
 |--------|---------|------|-----------|-----------|
 | GET | `/reporting/reports/:keyName` | JWT | — | Carregar uma definição de relatório (nome de exibição, parâmetros, consultas, saídas) pelo nome de chave. `keyName` pode conter apenas letras, dígitos, `_` e `-` (caso contrário, `400`). `404` quando nenhum relatório tem essa chave |
 | GET | `/reporting/reports/:keyName/run` | JWT | Set by the report | Executar um relatório e retornar `{ displayName, description, outputs, table }`, em que `table` são as linhas do resultado. `401` quando quem chama não tem a permissão do relatório; `404` quando nenhum relatório tem essa chave |
-| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | Executar o download de frequência dos grupos. Mesmo formato de resposta, mas `table` tem uma linha por membro do grupo (`displayName`, `groupName`, `personId`, `groupId`), com uma coluna `present` / `absent` por sessão com data |
+| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | Executar o download de frequência dos grupos. Mesmo formato de resposta, mas `table` tem uma linha por membro do grupo ou por pessoa com check-in no grupo (`displayName`, `groupName`, `personId`, `groupId`), com uma coluna `present` / `absent` por sessão com data (um nome de sessão repetido recebe o sufixo ` #2`) |
 
 Os parâmetros do relatório são passados como valores de query string (ex: `?startDate=2024-01-01&endDate=2024-12-31`); um parâmetro omitido é enviado à consulta como string vazia. O parâmetro `churchId` é injetado automaticamente a partir do token JWT.
 

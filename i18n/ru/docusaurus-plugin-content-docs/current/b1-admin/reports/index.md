@@ -13,7 +13,7 @@ B1 Admin предоставляет несколько способов полу
 
 ## Видеоурок {#training-video}
 
-<YouTube id="vn5SonVe94Q" title="Запуск отчётов в B1" />
+<YouTube id="vn5SonVe94Q" title="Запуск отчётов в B1" next="Подключение интеграций в B1" nextUrl="/docs/b1-admin/integrations" />
 
 ## Где найти отчёты {#where-to-find-reports}
 

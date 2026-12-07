@@ -13,7 +13,7 @@ B1.church 的成员门户是一款以手机为先的网页应用，位于 `/mobi
 
 ## 功能导览视频 {#tour-video}
 
-<YouTube id="8XKRZvvAbXg" title="B1.church 成员应用导览" next="B1 签到导览" nextUrl="/docs/b1-checkin" />
+<YouTube id="TKZAHuWOQI0" title="B1.church 成员应用导览" next="B1 签到导览" nextUrl="/docs/b1-checkin" />
 
 <div class="prereqs">
 <h4>开始之前</h4>

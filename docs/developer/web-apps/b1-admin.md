@@ -14,7 +14,7 @@ B1Admin is the church administration dashboard -- a React single-page applicatio
 <div class="prereqs">
 <h4>Before You Begin</h4>
 
-- Install **Node.js 22+** and **Git** -- see [Prerequisites](../setup/prerequisites.md)
+- Install **Node.js 24+** and **Git** -- see [Prerequisites](../setup/prerequisites.md)
 - Configure your API target (demo or local) -- see [Environment Variables](../setup/environment-variables.md)
 
 </div>

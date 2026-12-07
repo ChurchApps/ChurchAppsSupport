@@ -13,7 +13,7 @@ Auf der Seite Einstellungen der mobilen App konfigurieren Sie die Navigationsrei
 
 ## Schulungsvideo {#training-video}
 
-<YouTube id="7x2CQG_pH6o" title="Anpassen der Mitglieder-App Ihrer Gemeinde in B1" />
+<YouTube id="7x2CQG_pH6o" title="Anpassen der Mitglieder-App Ihrer Gemeinde in B1" next="Integrationen in B1 verbinden" nextUrl="/docs/b1-admin/integrations" />
 
 :::info
 Hier konfigurierte Reiter erscheinen in der B1-App, die Mitglieder als [Progressive Web App (PWA)](../../b1-church/getting-started/installing-pwa.md) installieren können. Teilen Sie mit Ihren Mitgliedern die Installationsseite Ihrer Gemeinde – `https://yourchurchname.b1.church/mobile/install`. Dort werden sie Schritt für Schritt durch die Installation der App auf ihrem Gerät geführt, ganz ohne Download aus dem App Store oder Google Play. Das Feld **Installationslink** oben auf der Seite Mitgliederportal enthält diesen Link und einen QR-Code (siehe [Installationslink teilen](#sharing-the-install-link)).

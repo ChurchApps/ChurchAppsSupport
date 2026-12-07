@@ -11,6 +11,10 @@ B1 lässt sich mit den Werkzeugen verbinden, die Ihr Team bereits nutzt. Verbind
 
 </div>
 
+## Schulungsvideo {#training-video}
+
+<YouTube id="wT3C-lFCxMc" title="Integrationen in B1 verbinden" next="Was ist B1.church?" nextUrl="/docs/b1-admin/introduction" />
+
 ## Was verfügbar ist {#whats-available}
 
 | Integration | Was sie tut | Richtung | Aufwand für die Einrichtung |

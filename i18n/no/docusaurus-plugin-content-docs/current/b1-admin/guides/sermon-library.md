@@ -13,7 +13,7 @@ Gjør prekenarkivet ditt tilgjengelig på nettet og sett opp direktesending, fra
 
 ## Opplæringsvideo {#training-video}
 
-<YouTube id="b3B3A25g2Sk" title="Bygge ditt prekenarkiv i B1" next="Sette opp direktesending i B1" nextUrl="/docs/b1-admin/sermons/live-streaming" />
+<YouTube id="WTcIuhBs9ck" title="Bygge ditt prekenarkiv i B1" next="Sette opp direktesending i B1" nextUrl="/docs/b1-admin/sermons/live-streaming" />
 
 <div class="prereqs">
 <h4>Før du begynner</h4>

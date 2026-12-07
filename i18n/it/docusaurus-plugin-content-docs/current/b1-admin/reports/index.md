@@ -13,7 +13,7 @@ B1 Admin ti offre diversi modi per estrarre dati sulla tua comunità, sulle pres
 
 ## Video di formazione {#training-video}
 
-<YouTube id="vn5SonVe94Q" title="Eseguire report in B1" />
+<YouTube id="vn5SonVe94Q" title="Eseguire report in B1" next="Collegare le integrazioni in B1" nextUrl="/docs/b1-admin/integrations" />
 
 ## Dove trovare i report {#where-to-find-reports}
 

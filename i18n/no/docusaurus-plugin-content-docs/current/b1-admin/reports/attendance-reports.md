@@ -48,9 +48,9 @@ Resultatene er gruppert etter sesjonsdato, deretter gudstjenestetid, deretter gr
 
 For å laste ned et regneark klikker du på **Nedlastingsalternativer** og velger **Sammendrag**. CSV-filen inneholder:
 
-- En rad per medlem av hver gruppe som samlet seg i datointervallet, sortert etter gruppe og deretter navn.
+- En rad per medlem av hver gruppe som samlet seg i datointervallet, pluss en rad for alle som var sjekket inn i gruppen, men ikke er medlem (for eksempel en gjest), sortert etter gruppe og deretter navn. Hver person vises én gang per gruppe.
 - Personens navn og gruppenavnet i de første kolonnene.
-- Én kolonne per datert sesjon, navngitt etter gudstjeneste, gudstjenestetid og dato (for eksempel «Søndag - 09:00 (2026-09-27)»), der hver person er markert som **til stede** eller **fraværende**. En sesjon uten gudstjenestetid får bare datoen som navn.
+- Én kolonne per datert sesjon, navngitt etter gudstjeneste, gudstjenestetid og dato (for eksempel «Søndag - 09:00 (2026-09-27)»), der hver person er markert som **til stede** eller **fraværende**. En sesjon uten gudstjenestetid får bare datoen som navn. Hvis to gudstjenestetidspunkter har samme navn samme dato, får den andre kolonnen tillegget « #2» på navnet, slik at ingen av dem går tapt.
 
 Bruk denne rapporten til å sammenligne oppmøte mellom grupper og finne ut hvilke grupper som vokser, eller som trenger oppmerksomhet.
 

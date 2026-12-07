@@ -11,6 +11,10 @@ B1 работает с инструментами, которые ваша ко�
 
 </div>
 
+## Видеоурок {#training-video}
+
+<YouTube id="wT3C-lFCxMc" title="Подключение интеграций в B1" next="Что такое B1.church?" nextUrl="/docs/b1-admin/introduction" />
+
 ## Что доступно {#whats-available}
 
 | Интеграция | Что делает | Направление | Усилия на настройку |

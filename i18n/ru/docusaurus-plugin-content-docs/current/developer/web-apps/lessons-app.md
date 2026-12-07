@@ -1,6 +1,6 @@
 ---
 title: "LessonsApp"
-description: "Локальная установка редактора уроков LessonsApp на Next.js: Node.js 22+, подключение к локальному LessonsApi и особенности сборки и деплоя в S3/CloudFront."
+description: "Локальная установка редактора уроков LessonsApp на Next.js: Node.js 24+, подключение к локальному LessonsApi и особенности сборки и деплоя в S3/CloudFront."
 ---
 
 # LessonsApp
@@ -14,13 +14,13 @@ LessonsApp — это приложение для управления соде�
 <div class="prereqs">
 <h4>Перед началом</h4>
 
-- Установите **Node.js 22+** и **Git** -- см. [Требования](../setup/prerequisites.md)
+- Установите **Node.js 24+** и **Git** -- см. [Требования](../setup/prerequisites.md)
 - Настройте цель API (локальный LessonsApi) -- см. [Переменные окружения](../setup/environment-variables.md)
 
 </div>
 
 :::warning
-LessonsApp требует Node.js 22 или новее. Более ранние версии не поддерживаются.
+LessonsApp требует Node.js 24 или новее (см. `.nvmrc`). Более ранние версии не поддерживаются.
 :::
 
 ## Настройка

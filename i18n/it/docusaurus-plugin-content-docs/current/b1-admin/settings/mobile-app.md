@@ -13,7 +13,7 @@ La pagina Impostazioni dell'app mobile ti permette di configurare le schede di n
 
 ## Video di formazione {#training-video}
 
-<YouTube id="7x2CQG_pH6o" title="Personalizzare l'app dei membri della tua chiesa in B1" />
+<YouTube id="7x2CQG_pH6o" title="Personalizzare l'app dei membri della tua chiesa in B1" next="Collegare le integrazioni in B1" nextUrl="/docs/b1-admin/integrations" />
 
 :::info
 Le schede configurate qui compaiono nell'app B1, che i membri possono [installare come Progressive Web App (PWA)](../../b1-church/getting-started/installing-pwa.md). Condividi con i membri la pagina di installazione della tua chiesa — `https://yourchurchname.b1.church/mobile/install` — che li guida nell'installazione dell'app sul loro dispositivo, senza bisogno di scaricarla da App Store o Google Play. Il riquadro **Link di installazione** in cima alla pagina Portale membri ti fornisce questo link e un codice QR (vedi [Condividere il link di installazione](#sharing-the-install-link)).

@@ -13,7 +13,7 @@ B1 Admin gir deg flere måter å hente data om menigheten, oppmøte og giving. R
 
 ## Opplæringsvideo {#training-video}
 
-<YouTube id="vn5SonVe94Q" title="Kjøre rapporter i B1" />
+<YouTube id="vn5SonVe94Q" title="Kjøre rapporter i B1" next="Koble til integrasjoner i B1" nextUrl="/docs/b1-admin/integrations" />
 
 ## Hvor du finner rapporter {#where-to-find-reports}
 

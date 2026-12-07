@@ -13,7 +13,7 @@ Créez des formulaires personnalisés pour recueillir des informations auprès d
 
 ## Vidéo de formation {#training-video}
 
-<YouTube id="UZ4dGCNIFw4" title="Créer des formulaires et gérer les soumissions dans B1" next="Lancer votre site web d'église dans B1" nextUrl="/docs/b1-admin/guides/launch-website" />
+<YouTube id="ZoJgln8E_wU" title="Créer des formulaires et gérer les soumissions dans B1" next="Lancer votre site web d'église dans B1" nextUrl="/docs/b1-admin/guides/launch-website" />
 
 <div class="prereqs">
 <h4>Avant de commencer</h4>

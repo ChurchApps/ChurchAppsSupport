@@ -85,7 +85,7 @@ Iba ang gumagana ng Reporting module kumpara sa ibang mga module. Sa halip na mg
 |--------|------|------|------------|-------------|
 | GET | `/reporting/reports/:keyName` | JWT | — | I-load ang kahulugan ng ulat (display name, parameter, query, output) ayon sa key name. Mga letra, digit, `_` at `-` lang ang maaaring nasa `keyName` (kung hindi, `400`). `404` kapag walang ulat na may ganoong key |
 | GET | `/reporting/reports/:keyName/run` | JWT | Set by the report | Patakbuhin ang ulat at ibalik ang `{ displayName, description, outputs, table }`, kung saan ang `table` ay ang mga hilera ng resulta. `401` kapag kulang ang pahintulot ng caller sa ulat, `404` kapag walang ulat na may ganoong key |
-| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | Patakbuhin ang group attendance download. Pareho ang hugis ng tugon, pero ang `table` ay may isang hilera bawat miyembro ng grupo (`displayName`, `groupName`, `personId`, `groupId`) na may isang kolum na `present` / `absent` bawat sesyong may petsa |
+| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | Patakbuhin ang group attendance download. Pareho ang hugis ng tugon, pero ang `table` ay may isang hilera bawat miyembro ng grupo o dumalong nag-check in sa grupo (`displayName`, `groupName`, `personId`, `groupId`) na may isang kolum na `present` / `absent` bawat sesyong may petsa (ang paulit-ulit na pangalan ng session ay may suffix na ` #2`) |
 
 Ipinapasa ang mga parameter ng ulat bilang mga halaga ng query string (hal. `?startDate=2024-01-01&endDate=2024-12-31`); ang parameter na hindi isinama ay ipinapadala sa query bilang walang lamang string. Awtomatikong itinatakda ang parameter na `churchId` mula sa JWT token.
 

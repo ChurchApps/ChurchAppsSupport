@@ -602,7 +602,7 @@ Chemin de base : `/content/arrangements`
 | GET | `/:id` | JWT | — | Obtenir un arrangement par son ID |
 | GET | `/song/:songId` | JWT | Content.Edit | Obtenir les arrangements d'une chanson |
 | GET | `/songDetail/:songDetailId` | JWT | Content.Edit | Obtenir les arrangements d'un détail de chanson |
-| GET | `/` | JWT | Content.Edit | Lister tous les arrangements |
+| GET | `/` | JWT | Content.Edit | Lister tous les arrangements. Ajoutez `?summary=1` pour omettre les paroles (utilisé par les exports de la page Chansons, car la liste complète d'une grande bibliothèque peut dépasser la limite de réponse de 6 Mo) |
 | POST | `/` | JWT | Content.Edit | Créer ou mettre à jour des arrangements (par lot) |
 | POST | `/freeShow/missing` | JWT | — | Trouver les ID FreeShow qui n'existent pas dans l'église. Corps : `{ freeShowIds: string[] }` |
 | DELETE | `/:id` | JWT | Content.Edit | Supprimer un arrangement (supprime aussi ses tonalités ; supprime la chanson s'il ne reste aucun arrangement) |

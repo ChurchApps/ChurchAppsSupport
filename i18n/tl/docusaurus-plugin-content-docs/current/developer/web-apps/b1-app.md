@@ -1,6 +1,6 @@
 ---
 title: "B1App"
-description: "I-set up nang lokal ang B1App member web app gamit ang Next.js 22+, i-configure ang API endpoints sa .env, at patakbuhin ang dev server sa port 3301."
+description: "I-set up nang lokal ang B1App member web app gamit ang Node.js 24+, i-configure ang API endpoints sa .env, at patakbuhin ang dev server sa port 3301."
 ---
 
 # B1App
@@ -14,13 +14,13 @@ Ang B1App ay ang public-facing na church member application na binuo gamit ang N
 <div class="prereqs">
 <h4>Bago Ka Magsimula</h4>
 
-- I-install ang **Node.js 22+** at **Git** -- tingnan ang [Prerequisites](../setup/prerequisites.md)
+- I-install ang **Node.js 24+** at **Git** -- tingnan ang [Prerequisites](../setup/prerequisites.md)
 - I-configure ang iyong API target (demo o local) -- tingnan ang [Environment Variables](../setup/environment-variables.md)
 
 </div>
 
 :::warning
-Kailangan ng B1App ang Node.js 22 o mas bago. Hindi suportado ang mas naunang bersyon.
+Kailangan ng B1App ang Node.js 24 o mas bago (tingnan ang `.nvmrc`). Hindi suportado ang mas naunang bersyon.
 :::
 
 ## Setup

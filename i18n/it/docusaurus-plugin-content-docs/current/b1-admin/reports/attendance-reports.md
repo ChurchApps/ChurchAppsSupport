@@ -48,9 +48,9 @@ I risultati sono raggruppati per data della sessione, poi per orario del servizi
 
 Per scaricare un foglio di calcolo, fai clic su **Opzioni di download** e scegli **Riepilogo**. Il file CSV contiene:
 
-- Una riga per ogni membro dei gruppi che si sono riuniti nell'intervallo di date, ordinata per gruppo e poi per nome.
+- Una riga per ogni membro dei gruppi che si sono riuniti nell'intervallo di date, più una riga per chiunque sia stato registrato al gruppo senza essere membro (ad esempio un ospite), ordinata per gruppo e poi per nome. Ogni persona compare una sola volta per gruppo.
 - Il nome della persona e il nome del gruppo nelle prime colonne.
-- Una colonna per ogni sessione con data, denominata con il servizio, l'orario del servizio e la data (ad esempio, "Domenica - 9:00 AM (2026-09-27)"), con ogni persona contrassegnata come **presente** o **assente**. Una sessione senza orario del servizio è denominata solo con la data.
+- Una colonna per ogni sessione con data, denominata con il servizio, l'orario del servizio e la data (ad esempio, "Domenica - 9:00 AM (2026-09-27)"), con ogni persona contrassegnata come **presente** o **assente**. Una sessione senza orario del servizio è denominata solo con la data. Se due orari di servizio hanno lo stesso nome nella stessa data, alla seconda colonna viene aggiunto " #2" al nome, così non se ne perde nessuna.
 
 Usa questo report per confrontare le presenze tra i gruppi e individuare quali gruppi stanno crescendo o richiedono attenzione.
 

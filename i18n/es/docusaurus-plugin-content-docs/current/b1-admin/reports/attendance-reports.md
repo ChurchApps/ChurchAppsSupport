@@ -48,9 +48,9 @@ Los resultados se agrupan por fecha de sesión, luego por horario de servicio y 
 
 Para descargar una hoja de cálculo, haga clic en **Opciones de descarga** y elija **Resumen**. El CSV contiene:
 
-- Una fila por cada miembro de cada grupo que se reunió en el intervalo de fechas, ordenadas por grupo y luego por nombre.
+- Una fila por cada miembro de cada grupo que se reunió en el intervalo de fechas, más una fila para cualquier persona que estuvo registrada en el grupo pero no es miembro (como un visitante), ordenadas por grupo y luego por nombre. Cada persona aparece una vez por grupo.
 - El nombre de la persona y el nombre del grupo en las primeras columnas.
-- Una columna por cada sesión con fecha, con el nombre del servicio, el horario de servicio y la fecha (por ejemplo, "Domingo - 9:00 AM (2026-09-27)"), y cada persona marcada como **presente** o **ausente**. Una sesión sin horario de servicio se nombra solo con su fecha.
+- Una columna por cada sesión con fecha, con el nombre del servicio, el horario de servicio y la fecha (por ejemplo, "Domingo - 9:00 AM (2026-09-27)"), y cada persona marcada como **presente** o **ausente**. Una sesión sin horario de servicio se nombra solo con su fecha. Si dos horarios de servicio tienen el mismo nombre en la misma fecha, a la segunda columna se le agrega " #2" a su nombre para que no se pierda ninguna de las dos.
 
 Use este informe para comparar la asistencia entre grupos e identificar qué grupos están creciendo o necesitan atención.
 

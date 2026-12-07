@@ -13,7 +13,7 @@ description: "अपने YouTube या Vimeo sermons इंपोर्ट �
 
 ## ट्रेनिंग वीडियो {#training-video}
 
-<YouTube id="b3B3A25g2Sk" title="Building Your Sermon Library in B1" next="Setting Up Live Streaming in B1" nextUrl="/docs/b1-admin/sermons/live-streaming" />
+<YouTube id="WTcIuhBs9ck" title="Building Your Sermon Library in B1" next="Setting Up Live Streaming in B1" nextUrl="/docs/b1-admin/sermons/live-streaming" />
 
 <div class="prereqs">
 <h4>शुरू करने से पहले</h4>

@@ -13,7 +13,7 @@ description: "Как ориентироваться в портале участ
 
 ## Видео-экскурсия {#tour-video}
 
-<YouTube id="8XKRZvvAbXg" title="Экскурсия по мобильному приложению B1.church" next="Экскурсия по B1 Check-In" nextUrl="/docs/b1-checkin" />
+<YouTube id="TKZAHuWOQI0" title="Экскурсия по мобильному приложению B1.church" next="Экскурсия по B1 Check-In" nextUrl="/docs/b1-checkin" />
 
 <div class="prereqs">
 <h4>Прежде чем начать</h4>

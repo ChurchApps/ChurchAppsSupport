@@ -5,6 +5,8 @@ description: "Schreiben Sie ein Anpassungspaket für B1 Admin: eine JSON-Datei, 
 
 # Anpassungen
 
+<YouTube id="F22CIuyo8zg" title="Eigene Anpassungen in B1 erstellen" />
+
 Eine Anpassung für eine Gemeinde ist **eine einzige JSON-Datei** (ein „Paket“). In dieser einen Datei definieren Sie:
 
 1. **Benutzerdefinierte Felder** zu jedem ChurchApps-Objekt (Personen, Gruppen, Fonds, Spenden, Kampagnen, Veranstaltungen und mehr), unter `objects.<objectType>.fields`.

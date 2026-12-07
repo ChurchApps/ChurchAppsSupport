@@ -13,7 +13,7 @@ Maraming paraan ang B1 Admin para kumuha ng datos tungkol sa iyong kongregasyon,
 
 ## Training Video {#training-video}
 
-<YouTube id="vn5SonVe94Q" title="Pagpapatakbo ng mga Report sa B1" />
+<YouTube id="vn5SonVe94Q" title="Pagpapatakbo ng mga Report sa B1" next="Pagkonekta ng mga Integration sa B1" nextUrl="/docs/b1-admin/integrations" />
 
 ## Saan Makikita ang mga Report {#where-to-find-reports}
 

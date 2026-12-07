@@ -5,6 +5,8 @@ description: "Skriv en tilpasningspakke for B1 Admin: én JSON-fil som legger ti
 
 # Tilpasninger
 
+<YouTube id="F22CIuyo8zg" title="Bygge dine egne tilpasninger i B1" />
+
 En kirkelig tilpasning er **én JSON-fil** (en «pakke»). I den ene filen definerer du:
 
 1. **Egendefinerte felt** på alle ChurchApps-objekter (personer, grupper, fond, gaver, kampanjer, arrangementer med mer), under `objects.<objectType>.fields`.

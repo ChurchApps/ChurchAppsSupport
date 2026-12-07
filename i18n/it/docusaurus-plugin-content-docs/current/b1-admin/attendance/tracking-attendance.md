@@ -56,7 +56,7 @@ La scheda **Presenze per gruppo** mostra chi ha partecipato a ogni sessione di g
 
 I risultati sono raggruppati per data della sessione, poi per orario del culto e gruppo, con le persone che hanno partecipato elencate sotto ciascun gruppo. Orari dei culti, gruppi e nomi sono ordinati alfabeticamente, così ogni intestazione compare una sola volta. La riga di ciascuna persona mostra anche una colonna **Registrato** con l'ora in cui è stata registrata la presenza (vuota quando non c'è un orario in archivio) e una colonna **Stato di membership** (ad esempio Membro o Visitatore), così puoi individuare subito gli ospiti.
 
-Per scaricare i dati, fai clic su **Opzioni di download** e scegli **Riepilogo**. Il file CSV ha una riga per ogni membro del gruppo, ordinate per gruppo e poi per nome, e una colonna per ogni sessione datata nell'intervallo (ad esempio "Domenica - 9:00 (2026-09-27)") contrassegnata come **presente** o **assente**.
+Per scaricare i dati, fai clic su **Opzioni di download** e scegli **Riepilogo**. Il file CSV ha una riga per ogni membro del gruppo, più una riga per chiunque altro sia stato registrato al gruppo in quell'intervallo (ad esempio un ospite o un bambino che non è nell'elenco dei membri), ordinate per gruppo e poi per nome, e una colonna per ogni sessione datata nell'intervallo (ad esempio "Domenica - 9:00 (2026-09-27)") contrassegnata come **presente** o **assente**.
 
 :::tip
 Le presenze di gruppo sono particolarmente utili per i leader dei [piccoli gruppi](../groups/creating-groups.md) che vogliono monitorare il coinvolgimento all'interno del proprio gruppo nel tempo.

@@ -13,7 +13,7 @@ Erstellen Sie eigene Formulare, um Informationen von Ihrer Gemeinde zu sammeln. 
 
 ## Schulungsvideo {#training-video}
 
-<YouTube id="UZ4dGCNIFw4" title="Formulare erstellen und Einsendungen verwalten in B1" next="Eine Gemeindewebsite in B1 starten" nextUrl="/docs/b1-admin/guides/launch-website" />
+<YouTube id="ZoJgln8E_wU" title="Formulare erstellen und Einsendungen verwalten in B1" next="Eine Gemeindewebsite in B1 starten" nextUrl="/docs/b1-admin/guides/launch-website" />
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>

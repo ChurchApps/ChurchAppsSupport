@@ -14,7 +14,7 @@ B1Admin चर्च प्रशासन डैशबोर्ड है -- Vi
 <div class="prereqs">
 <h4>शुरू करने से पहले</h4>
 
-- **Node.js 22+** और **Git** इंस्टॉल करें -- देखें [आवश्यकताएं](../setup/prerequisites.md)
+- **Node.js 24+** और **Git** इंस्टॉल करें -- देखें [आवश्यकताएं](../setup/prerequisites.md)
 - अपना API लक्ष्य कॉन्फ़िगर करें (डेमो या लोकल) -- देखें [पर्यावरण चर](../setup/environment-variables.md)
 
 </div>

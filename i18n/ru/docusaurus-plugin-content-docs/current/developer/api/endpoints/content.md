@@ -602,7 +602,7 @@ GET /content/bibles/de4e12af7f28f599-02/verses/GEN.1.1-GEN.1.3
 | GET | `/:id` | JWT | — | Получить аранжировку по ID |
 | GET | `/song/:songId` | JWT | Content.Edit | Получить аранжировки для песни |
 | GET | `/songDetail/:songDetailId` | JWT | Content.Edit | Получить аранжировки для сведений о песне |
-| GET | `/` | JWT | Content.Edit | Список всех аранжировок |
+| GET | `/` | JWT | Content.Edit | Список всех аранжировок. Добавьте `?summary=1`, чтобы не включать тексты (используется экспортами на странице Songs, так как полный список большой библиотеки может превысить лимит ответа в 6 МБ) |
 | POST | `/` | JWT | Content.Edit | Создать или обновить аранжировки (пакетно) |
 | POST | `/freeShow/missing` | JWT | — | Найти ID FreeShow, которых нет в церкви. Тело: `{ freeShowIds: string[] }` |
 | DELETE | `/:id` | JWT | Content.Edit | Удалить аранжировку (также удаляет тональности; удаляет песню, если аранжировок не осталось) |

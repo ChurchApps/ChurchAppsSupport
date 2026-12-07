@@ -85,7 +85,7 @@ The Reporting module works differently from the other modules. Instead of databa
 |--------|------|------|------------|-------------|
 | GET | `/reporting/reports/:keyName` | JWT | — | Load a report definition (display name, parameters, queries, outputs) by key name. `keyName` may contain only letters, digits, `_` and `-` (400 otherwise). 404 when no report has that key |
 | GET | `/reporting/reports/:keyName/run` | JWT | Set by the report | Run a report and return `{ displayName, description, outputs, table }`, where `table` is the result rows. 401 when the caller lacks the report's permission, 404 when no report has that key |
-| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | Run the group attendance download. Same response shape, but `table` holds one row per group member (`displayName`, `groupName`, `personId`, `groupId`) with one `present` / `absent` column per dated session |
+| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | Run the group attendance download. Same response shape, but `table` holds one row per group member or checked-in attendee of the group (`displayName`, `groupName`, `personId`, `groupId`) with one `present` / `absent` column per dated session (a repeated session name gets a ` #2` suffix) |
 
 Report parameters are passed as query string values (e.g. `?startDate=2024-01-01&endDate=2024-12-31`); a parameter that is left out is sent to the query as an empty string. The `churchId` parameter is injected automatically from the JWT token.
 

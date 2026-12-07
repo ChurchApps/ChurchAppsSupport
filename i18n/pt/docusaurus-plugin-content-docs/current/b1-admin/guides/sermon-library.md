@@ -13,7 +13,7 @@ Disponibilize seu arquivo de sermões online e configure a transmissão ao vivo,
 
 ## Vídeo de treinamento {#training-video}
 
-<YouTube id="b3B3A25g2Sk" title="Como criar sua biblioteca de sermões no B1" next="Como configurar a transmissão ao vivo no B1" nextUrl="/docs/b1-admin/sermons/live-streaming" />
+<YouTube id="WTcIuhBs9ck" title="Como criar sua biblioteca de sermões no B1" next="Como configurar a transmissão ao vivo no B1" nextUrl="/docs/b1-admin/sermons/live-streaming" />
 
 <div class="prereqs">
 <h4>Antes de começar</h4>

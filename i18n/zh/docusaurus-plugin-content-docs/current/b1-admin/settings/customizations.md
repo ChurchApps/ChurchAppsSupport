@@ -5,6 +5,8 @@ description: "编写 B1 Admin 配置包：一个 JSON 文件，为任意 ChurchA
 
 # 自定义配置
 
+<YouTube id="F22CIuyo8zg" title="在 B1 中构建您自己的自定义配置" />
+
 教会的自定义配置是**一个 JSON 文件**（称为"配置包"，即 pack）。在这一个文件中，你可以定义：
 
 1. **自定义字段**：适用于任意 ChurchApps 对象（人员、家庭、小组、基金、奉献、募捐活动、活动等），定义在 `objects.<objectType>.fields` 下。

@@ -1,6 +1,6 @@
 ---
 title: "B1App"
-description: "Next.js 22+ के साथ B1App मेंबर वेब ऐप को लोकल रूप से सेट अप करें, .env में इसके API एंडपॉइंट कॉन्फ़िगर करें, और पोर्ट 3301 पर डेव सर्वर चलाएँ।"
+description: "Node.js 24+ पर B1App मेंबर वेब ऐप को लोकल रूप से सेट अप करें, .env में इसके API एंडपॉइंट कॉन्फ़िगर करें, और पोर्ट 3301 पर डेव सर्वर चलाएँ।"
 ---
 
 # B1App
@@ -14,13 +14,13 @@ B1App एक सार्वजनिक-मुखी चर्च सदस्�
 <div class="prereqs">
 <h4>शुरू करने से पहले</h4>
 
-- **Node.js 22+** और **Git** इंस्टॉल करें -- देखें [Prerequisites](../setup/prerequisites.md)
+- **Node.js 24+** और **Git** इंस्टॉल करें -- देखें [Prerequisites](../setup/prerequisites.md)
 - अपना API लक्ष्य कॉन्फ़िगर करें (demo या local) -- देखें [Environment Variables](../setup/environment-variables.md)
 
 </div>
 
 :::warning
-B1App के लिए Node.js 22 या उसके बाद का संस्करण आवश्यक है। पुराने संस्करण समर्थित नहीं हैं।
+B1App के लिए Node.js 24 या उसके बाद का संस्करण आवश्यक है (देखें `.nvmrc`)। पुराने संस्करण समर्थित नहीं हैं।
 :::
 
 ## सेटअप

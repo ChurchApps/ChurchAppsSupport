@@ -602,7 +602,7 @@ Caminho base: `/content/arrangements`
 | GET | `/:id` | JWT | — | Obtém um arranjo pelo ID |
 | GET | `/song/:songId` | JWT | Content.Edit | Obtém os arranjos de uma música |
 | GET | `/songDetail/:songDetailId` | JWT | Content.Edit | Obtém os arranjos de um detalhe de música |
-| GET | `/` | JWT | Content.Edit | Lista todos os arranjos |
+| GET | `/` | JWT | Content.Edit | Lista todos os arranjos. Adicione `?summary=1` para omitir as letras (usado pelas exportações da página de Músicas, já que a lista completa de uma biblioteca grande pode ultrapassar o limite de resposta de 6 MB) |
 | POST | `/` | JWT | Content.Edit | Cria ou atualiza arranjos (em lote) |
 | POST | `/freeShow/missing` | JWT | — | Encontra IDs do FreeShow que não existem na igreja. Corpo: `{ freeShowIds: string[] }` |
 | DELETE | `/:id` | JWT | Content.Edit | Exclui um arranjo (também exclui as tonalidades; exclui a música se não restar nenhum arranjo) |

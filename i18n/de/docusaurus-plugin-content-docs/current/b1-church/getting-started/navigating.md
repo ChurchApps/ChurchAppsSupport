@@ -13,7 +13,7 @@ Das Mitgliederportal von B1.church ist eine webbasierte App für das Telefon, di
 
 ## Rundgang-Video {#tour-video}
 
-<YouTube id="8XKRZvvAbXg" title="Ein Rundgang durch die B1.church-Mitglieder-App" next="Ein Rundgang durch B1 Check-In" nextUrl="/docs/b1-checkin" />
+<YouTube id="TKZAHuWOQI0" title="Ein Rundgang durch die B1.church-Mitglieder-App" next="Ein Rundgang durch B1 Check-In" nextUrl="/docs/b1-checkin" />
 
 <div class="prereqs">
 <h4>Bevor du beginnst</h4>

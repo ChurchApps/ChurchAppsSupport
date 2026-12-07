@@ -48,9 +48,9 @@ Os resultados são agrupados por data da sessão, depois por horário do culto e
 
 Para baixar uma planilha, clique em **Opções de download** e escolha **Resumo**. O CSV contém:
 
-- Uma linha por membro de cada grupo que se reuniu no intervalo de datas, ordenadas por grupo e depois por nome.
+- Uma linha por membro de cada grupo que se reuniu no intervalo de datas, além de uma linha para cada pessoa que fez check-in no grupo mas não é membro (como um visitante), ordenadas por grupo e depois por nome. Cada pessoa aparece uma única vez por grupo.
 - O nome da pessoa e o nome do grupo nas primeiras colunas.
-- Uma coluna por sessão datada, nomeada com o culto, o horário do culto e a data (por exemplo, "Domingo - 9:00 AM (2026-09-27)"), com cada pessoa marcada como **presente** ou **ausente**. Uma sessão sem horário de culto é identificada somente pela data.
+- Uma coluna por sessão datada, nomeada com o culto, o horário do culto e a data (por exemplo, "Domingo - 9:00 AM (2026-09-27)"), com cada pessoa marcada como **presente** ou **ausente**. Uma sessão sem horário de culto é identificada somente pela data. Se dois horários de culto tiverem o mesmo nome na mesma data, a segunda coluna recebe " #2" no nome para que nenhuma seja perdida.
 
 Use este relatório para comparar a presença entre grupos e identificar quais grupos estão crescendo ou precisam de atenção.
 

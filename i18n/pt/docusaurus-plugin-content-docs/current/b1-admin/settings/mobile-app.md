@@ -13,7 +13,7 @@ A página Configurações do aplicativo móvel permite configurar as abas de nav
 
 ## Vídeo de treinamento {#training-video}
 
-<YouTube id="7x2CQG_pH6o" title="Personalizando o aplicativo de membros da sua igreja no B1" />
+<YouTube id="7x2CQG_pH6o" title="Personalizando o aplicativo de membros da sua igreja no B1" next="Conectando integrações no B1" nextUrl="/docs/b1-admin/integrations" />
 
 :::info
 As abas configuradas aqui aparecem no aplicativo B1, que os membros podem [instalar como um Progressive Web App (PWA)](../../b1-church/getting-started/installing-pwa.md). Compartilhe com os membros a página de instalação da sua igreja — `https://yourchurchname.b1.church/mobile/install` — ela os orienta a instalar o aplicativo no próprio dispositivo, sem precisar baixar nada na App Store ou no Google Play. A caixa **Link de instalação** no topo da página do Portal de membros traz este link e um QR code (veja [Compartilhando o link de instalação](#sharing-the-install-link)).

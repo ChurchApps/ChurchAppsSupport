@@ -56,7 +56,7 @@ L'onglet **Présences par groupe** indique qui a participé à chaque séance de
 
 Les résultats sont regroupés par date de séance, puis par horaire de service et par groupe, avec les personnes ayant participé listées sous chaque groupe. Les horaires de service, les groupes et les noms sont triés par ordre alphabétique afin que chaque en-tête n'apparaisse qu'une fois. La ligne de chaque personne affiche aussi une colonne **Enregistré** avec l'heure à laquelle sa présence a été consignée (vide lorsqu'aucune heure n'est enregistrée) et une colonne **Statut de membre** (par exemple Membre ou Visiteur), afin que vous puissiez repérer les visiteurs d'un coup d'œil.
 
-Pour télécharger les données, cliquez sur **Options de téléchargement** et choisissez **Résumé**. Le fichier CSV comporte une ligne par membre du groupe, triée par groupe puis par nom, et une colonne pour chaque séance datée de la période (par exemple « Dimanche - 9 h 00 (2026-09-27) ») marquée **présent** ou **absent**.
+Pour télécharger les données, cliquez sur **Options de téléchargement** et choisissez **Résumé**. Le fichier CSV comporte une ligne par membre du groupe, plus une ligne pour chaque autre personne pointée dans le groupe pendant la période (par exemple un visiteur ou un enfant qui ne figure pas dans la liste des membres), triée par groupe puis par nom, et une colonne pour chaque séance datée de la période (par exemple « Dimanche - 9 h 00 (2026-09-27) ») marquée **présent** ou **absent**.
 
 :::tip
 Les présences par groupe sont particulièrement utiles pour les responsables de [petits groupes](../groups/creating-groups.md) qui veulent suivre l'engagement au sein de leur groupe dans le temps.
