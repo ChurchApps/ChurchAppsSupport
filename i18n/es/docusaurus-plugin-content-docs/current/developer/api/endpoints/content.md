@@ -602,7 +602,7 @@ Ruta base: `/content/arrangements`
 | GET | `/:id` | JWT | — | Obtiene un arreglo por ID |
 | GET | `/song/:songId` | JWT | Content.Edit | Obtiene los arreglos de una canción |
 | GET | `/songDetail/:songDetailId` | JWT | Content.Edit | Obtiene los arreglos de un detalle de canción |
-| GET | `/` | JWT | Content.Edit | Enumera todos los arreglos |
+| GET | `/` | JWT | Content.Edit | Enumera todos los arreglos. Agregue `?summary=1` para omitir las letras (lo usan las exportaciones de la página Canciones, ya que la lista completa de una biblioteca grande puede superar el límite de respuesta de 6 MB) |
 | POST | `/` | JWT | Content.Edit | Crea o actualiza arreglos (por lote) |
 | POST | `/freeShow/missing` | JWT | — | Busca los ID de FreeShow que no existen en la iglesia. Cuerpo: `{ freeShowIds: string[] }` |
 | DELETE | `/:id` | JWT | Content.Edit | Elimina un arreglo (también elimina sus tonalidades; elimina la canción si no quedan arreglos) |

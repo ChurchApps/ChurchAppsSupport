@@ -13,7 +13,7 @@ Crea moduli personalizzati per raccogliere informazioni dalla tua comunità. Puo
 
 ## Video di formazione {#training-video}
 
-<YouTube id="UZ4dGCNIFw4" title="Creare moduli e gestire le risposte in B1" next="Lanciare il sito web della tua chiesa in B1" nextUrl="/docs/b1-admin/guides/launch-website" />
+<YouTube id="ZoJgln8E_wU" title="Creare moduli e gestire le risposte in B1" next="Lanciare il sito web della tua chiesa in B1" nextUrl="/docs/b1-admin/guides/launch-website" />
 
 <div class="prereqs">
 <h4>Prima di iniziare</h4>

@@ -1,6 +1,6 @@
 ---
 title: "LessonsApp"
-description: "I-set up nang lokal ang LessonsApp na Next.js lesson editor sa Node.js 22+, ituro sa lokal na LessonsApi, at unawain ang build at S3/CloudFront deployment."
+description: "I-set up nang lokal ang LessonsApp na Next.js lesson editor sa Node.js 24+, ituro sa lokal na LessonsApi, at unawain ang build at S3/CloudFront deployment."
 ---
 
 # LessonsApp
@@ -14,13 +14,13 @@ Ang LessonsApp ang application sa pamamahala ng nilalaman ng aralin para sa [Les
 <div class="prereqs">
 <h4>Bago Ka Magsimula</h4>
 
-- I-install ang **Node.js 22+** at **Git** -- tingnan ang [Prerequisites](../setup/prerequisites.md)
+- I-install ang **Node.js 24+** at **Git** -- tingnan ang [Prerequisites](../setup/prerequisites.md)
 - I-configure ang iyong API target (lokal na LessonsApi) -- tingnan ang [Environment Variables](../setup/environment-variables.md)
 
 </div>
 
 :::warning
-Nangangailangan ang LessonsApp ng Node.js 22 o mas bago. Hindi suportado ang mas naunang bersyon.
+Nangangailangan ang LessonsApp ng Node.js 24 o mas bago (tingnan ang `.nvmrc`). Hindi suportado ang mas naunang bersyon.
 :::
 
 ## Setup

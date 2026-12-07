@@ -85,7 +85,7 @@ Rapportmodulen fungerer annerledes enn de andre modulene. I stedet for databaseb
 |--------|------|------|------------|-------------|
 | GET | `/reporting/reports/:keyName` | JWT | — | Last en rapportdefinisjon (visningsnavn, parametere, spørringer, utdata) etter nøkkelnavn. `keyName` kan bare inneholde bokstaver, sifre, `_` og `-` (ellers `400`). `404` når ingen rapport har den nøkkelen |
 | GET | `/reporting/reports/:keyName/run` | JWT | Set by the report | Kjør en rapport og returner `{ displayName, description, outputs, table }`, der `table` er resultatradene. `401` når innringeren mangler rapportens tillatelse, `404` når ingen rapport har den nøkkelen |
-| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | Kjør nedlastingen av gruppeoppmøte. Samme responsform, men `table` har én rad per gruppemedlem (`displayName`, `groupName`, `personId`, `groupId`) med én kolonne `present` / `absent` per datert økt |
+| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | Kjør nedlastingen av gruppeoppmøte. Samme responsform, men `table` har én rad per gruppemedlem eller innsjekket deltaker i gruppen (`displayName`, `groupName`, `personId`, `groupId`) med én kolonne `present` / `absent` per datert økt (et gjentatt øktnavn får suffikset ` #2`) |
 
 Rapportparametere sendes som spørringsstrengverdier (f.eks. `?startDate=2024-01-01&endDate=2024-12-31`); en parameter som utelates, sendes til spørringen som en tom streng. `churchId`-parameteren injiseres automatisk fra JWT-tokenet.
 

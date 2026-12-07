@@ -11,6 +11,10 @@ B1 आपकी टीम के पहले से उपयोग किए �
 
 </div>
 
+## प्रशिक्षण वीडियो {#training-video}
+
+<YouTube id="wT3C-lFCxMc" title="B1 में Integrations जोड़ना" next="What Is B1.church?" nextUrl="/docs/b1-admin/introduction" />
+
 ## क्या उपलब्ध है {#whats-available}
 
 | Integration | यह क्या करता है | दिशा | सेटअप में लगने वाला प्रयास |

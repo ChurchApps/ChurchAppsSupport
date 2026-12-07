@@ -14,7 +14,7 @@ O B1Admin é o painel de administração da igreja -- uma aplicação React de p
 <div class="prereqs">
 <h4>Antes de Começar</h4>
 
-- Instale o **Node.js 22+** e o **Git** -- consulte [Pré-requisitos](../setup/prerequisites.md)
+- Instale o **Node.js 24+** e o **Git** -- consulte [Pré-requisitos](../setup/prerequisites.md)
 - Configure o destino da sua API (demo ou local) -- consulte [Variáveis de ambiente](../setup/environment-variables.md)
 
 </div>

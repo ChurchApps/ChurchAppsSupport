@@ -13,7 +13,7 @@ B1.church का मेंबर पोर्टल एक फ़ोन-प्�
 
 ## टूर वीडियो {#tour-video}
 
-<YouTube id="8XKRZvvAbXg" title="B1.church मेंबर ऐप का एक टूर" next="A Tour of B1 Check-In" nextUrl="/docs/b1-checkin" />
+<YouTube id="TKZAHuWOQI0" title="B1.church मेंबर ऐप का एक टूर" next="A Tour of B1 Check-In" nextUrl="/docs/b1-checkin" />
 
 <div class="prereqs">
 <h4>शुरू करने से पहले</h4>

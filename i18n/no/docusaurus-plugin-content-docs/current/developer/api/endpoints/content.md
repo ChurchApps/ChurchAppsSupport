@@ -602,7 +602,7 @@ Basissti: `/content/arrangements`
 | GET | `/:id` | JWT | — | Hent et arrangement etter ID |
 | GET | `/song/:songId` | JWT | Content.Edit | Hent arrangementer for en sang |
 | GET | `/songDetail/:songDetailId` | JWT | Content.Edit | Hent arrangementer for en sangdetalj |
-| GET | `/` | JWT | Content.Edit | List alle arrangementer |
+| GET | `/` | JWT | Content.Edit | List alle arrangementer. Legg til `?summary=1` for å utelate tekster (brukes av eksportene på sangsiden, siden full liste over et stort bibliotek kan overskride svargrensen på 6 MB) |
 | POST | `/` | JWT | Content.Edit | Opprett eller oppdater arrangementer (batch) |
 | POST | `/freeShow/missing` | JWT | — | Finn FreeShow-id-er som ikke finnes i kirken. Body: `{ freeShowIds: string[] }` |
 | DELETE | `/:id` | JWT | Content.Edit | Slett et arrangement (sletter også toneartene; sletter sangen hvis ingen arrangementer er igjen) |

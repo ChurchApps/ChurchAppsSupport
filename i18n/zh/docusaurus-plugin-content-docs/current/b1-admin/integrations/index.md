@@ -11,6 +11,10 @@ B1 可以与你的团队已经在使用的工具相连。你可以连接 Slack �
 
 </div>
 
+## 培训视频 {#training-video}
+
+<YouTube id="wT3C-lFCxMc" title="在 B1 中连接整合" next="什么是 B1.church？" nextUrl="/docs/b1-admin/introduction" />
+
 ## 可用的整合 {#whats-available}
 
 | 整合 | 功能 | 方向 | 设置所需时间 |

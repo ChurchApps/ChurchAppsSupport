@@ -11,6 +11,10 @@ B1은 팀이 이미 사용하는 도구와 연결됩니다. 직원 알림을 위
 
 </div>
 
+## 교육 동영상 {#training-video}
+
+<YouTube id="wT3C-lFCxMc" title="B1에서 통합 기능 연결하기" next="B1.church란 무엇인가?" nextUrl="/docs/b1-admin/introduction" />
+
 ## 사용 가능한 통합 {#whats-available}
 
 | 통합 | 기능 | 방향 | 설정 소요 시간 |

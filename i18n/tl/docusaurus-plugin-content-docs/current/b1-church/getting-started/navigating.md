@@ -13,7 +13,7 @@ Ang member portal ng B1.church ay isang web app na unang idinisenyo para sa tele
 
 ## Tour Video {#tour-video}
 
-<YouTube id="8XKRZvvAbXg" title="Tour ng B1.church Member App" next="Tour ng B1 Check-In" nextUrl="/docs/b1-checkin" />
+<YouTube id="TKZAHuWOQI0" title="Tour ng B1.church Member App" next="Tour ng B1 Check-In" nextUrl="/docs/b1-checkin" />
 
 <div class="prereqs">
 <h4>Bago Ka Magsimula</h4>

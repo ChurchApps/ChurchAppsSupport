@@ -11,6 +11,10 @@ B1 kobles til verktøyene teamet ditt allerede bruker. Koble til Slack eller Dis
 
 </div>
 
+## Opplæringsvideo {#training-video}
+
+<YouTube id="wT3C-lFCxMc" title="Koble til integrasjoner i B1" next="Hva er B1.church?" nextUrl="/docs/b1-admin/introduction" />
+
 ## Hva som finnes {#whats-available}
 
 | Integrasjon | Hva den gjør | Retning | Innsats for oppsett |

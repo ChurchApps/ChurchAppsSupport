@@ -45,7 +45,7 @@ Eine Anfrage, deren `Authorization`-Header fehlt oder ungültig ist, gibt Folgen
 
 mit HTTP 401 und dem Header `WWW-Authenticate: Bearer resource_metadata="<api>/.well-known/oauth-protected-resource"`. OAuth-fähige Clients folgen diesem Header, um die Anmeldung zu starten.
 
-Auf der gehosteten API (Produktion und Demo) wird `/mcp` über eine API-Gateway-HTTP-API ausgeliefert und nicht über die REST-API, die für die übrigen Endpunkte verwendet wird. Die REST-API benennt `WWW-Authenticate` bei Lambda-Proxy-Antworten in `x-amzn-remapped-www-authenticate` um. Dadurch erhielten Clients wie ChatGPT nur eine nackte 401-Antwort ohne Möglichkeit, die Anmeldung zu starten; die HTTP-API leitet den Header unverändert weiter.
+Auf der gehosteten API (Produktion und Demo) sendet ein Token-Authorizer auf der API-Gateway-Route `/mcp` diese 401-Antwort, bevor die Anfrage Lambda erreicht. Er lehnt einen fehlenden Header sowie ein fehlendes, ungültiges oder abgelaufenes JWT ab und lässt `cak_`-Schlüssel und gültige JWTs an die API weiter, die die vollständige Prüfung vornimmt. API Gateway benennt `WWW-Authenticate` bei Lambda-Antworten in `x-amzn-remapped-www-authenticate` um. Dadurch erhielten Clients wie ChatGPT nur eine nackte 401-Antwort ohne Möglichkeit, die Anmeldung zu starten; die 401-Antwort des Authorizers behält den Header. Ein widerrufener oder abgelaufener `cak_`-Schlüssel wird von der API selbst abgelehnt, daher kommt seine 401-Antwort ohne den Header an.
 
 ## Tools
 

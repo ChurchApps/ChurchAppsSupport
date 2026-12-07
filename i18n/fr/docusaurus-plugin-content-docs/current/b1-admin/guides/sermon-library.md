@@ -13,7 +13,7 @@ Mettez vos archives de sermons en ligne et configurez la diffusion en direct, de
 
 ## Vidéo de formation {#training-video}
 
-<YouTube id="b3B3A25g2Sk" title="Créer votre bibliothèque de sermons dans B1" next="Configurer la diffusion en direct dans B1" nextUrl="/docs/b1-admin/sermons/live-streaming" />
+<YouTube id="WTcIuhBs9ck" title="Créer votre bibliothèque de sermons dans B1" next="Configurer la diffusion en direct dans B1" nextUrl="/docs/b1-admin/sermons/live-streaming" />
 
 <div class="prereqs">
 <h4>Avant de commencer</h4>

@@ -13,7 +13,7 @@ B1 Admin आपके congregation, उपस्थिति और दान �
 
 ## प्रशिक्षण वीडियो {#training-video}
 
-<YouTube id="vn5SonVe94Q" title="B1 में रिपोर्ट चलाना" />
+<YouTube id="vn5SonVe94Q" title="B1 में रिपोर्ट चलाना" next="B1 में Integrations जोड़ना" nextUrl="/docs/b1-admin/integrations" />
 
 ## रिपोर्ट कहाँ खोजें {#where-to-find-reports}
 

@@ -13,7 +13,7 @@ description: "在 B1 Admin 中配置 B1.church 成员应用的导航标签、主
 
 ## 培训视频 {#training-video}
 
-<YouTube id="7x2CQG_pH6o" title="在 B1 中自定义教会的成员应用" />
+<YouTube id="7x2CQG_pH6o" title="在 B1 中自定义教会的成员应用" next="在 B1 中连接整合" nextUrl="/docs/b1-admin/integrations" />
 
 :::info
 此处配置的标签会显示在 B1 App 中，成员可以将其[安装为渐进式 Web 应用（PWA）](../../b1-church/getting-started/installing-pwa.md)。请将你教会的安装页面 -- `https://yourchurchname.b1.church/mobile/install` -- 分享给成员；该页面会引导他们在设备上安装应用，无需从 App Store 或 Google Play 下载。会员门户页面顶部的 **Install link**（安装链接）方框会提供此链接以及二维码（参见[分享安装链接](#sharing-the-install-link)）。

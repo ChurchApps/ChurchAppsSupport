@@ -602,7 +602,7 @@ Batayang path: `/content/arrangements`
 | GET | `/:id` | JWT | — | Kunin ang arrangement ayon sa ID |
 | GET | `/song/:songId` | JWT | Content.Edit | Kunin ang mga arrangement ng isang kanta |
 | GET | `/songDetail/:songDetailId` | JWT | Content.Edit | Kunin ang mga arrangement ng isang song detail |
-| GET | `/` | JWT | Content.Edit | Ilista ang lahat ng arrangement |
+| GET | `/` | JWT | Content.Edit | Ilista ang lahat ng arrangement. Idagdag ang `?summary=1` para hindi isama ang lyrics (ginagamit ng mga export ng pahina ng Songs, dahil maaaring lumampas sa 6 MB na limitasyon ng response ang buong listahan ng malaking library) |
 | POST | `/` | JWT | Content.Edit | Gumawa o mag-update ng mga arrangement (batch) |
 | POST | `/freeShow/missing` | JWT | — | Hanapin ang mga FreeShow ID na wala sa simbahan. Body: `{ freeShowIds: string[] }` |
 | DELETE | `/:id` | JWT | Content.Edit | Burahin ang arrangement (binubura rin ang mga key; binubura ang kanta kapag wala nang natitirang arrangement) |

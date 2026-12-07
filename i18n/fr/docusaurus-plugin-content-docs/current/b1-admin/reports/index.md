@@ -13,7 +13,7 @@ B1 Admin vous offre plusieurs façons d'extraire des données sur votre communau
 
 ## Vidéo de formation {#training-video}
 
-<YouTube id="vn5SonVe94Q" title="Générer des rapports dans B1" />
+<YouTube id="vn5SonVe94Q" title="Générer des rapports dans B1" next="Connecter des intégrations dans B1" nextUrl="/docs/b1-admin/integrations" />
 
 ## Où trouver les rapports {#where-to-find-reports}
 

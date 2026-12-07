@@ -13,7 +13,7 @@ Crie formulários personalizados para coletar informações da sua congregação
 
 ## Vídeo de Treinamento {#training-video}
 
-<YouTube id="UZ4dGCNIFw4" title="Criando Formulários e Gerenciando Respostas no B1" next="Lançando o Site da Sua Igreja no B1" nextUrl="/docs/b1-admin/guides/launch-website" />
+<YouTube id="ZoJgln8E_wU" title="Criando Formulários e Gerenciando Respostas no B1" next="Lançando o Site da Sua Igreja no B1" nextUrl="/docs/b1-admin/guides/launch-website" />
 
 <div class="prereqs">
 <h4>Antes de Começar</h4>

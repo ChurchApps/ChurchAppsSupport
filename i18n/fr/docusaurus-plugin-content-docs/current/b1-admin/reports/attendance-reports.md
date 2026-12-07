@@ -48,9 +48,9 @@ Les résultats sont regroupés par date de séance, puis par horaire de service,
 
 Pour télécharger une feuille de calcul, cliquez sur **Options de téléchargement** et choisissez **Sommaire**. Le CSV contient :
 
-- Une ligne par membre de chaque groupe qui s'est réuni pendant la plage de dates, triée par groupe puis par nom.
+- Une ligne par membre de chaque groupe qui s'est réuni pendant la plage de dates, plus une ligne pour chaque personne pointée dans le groupe sans en être membre (par exemple un visiteur), triée par groupe puis par nom. Chaque personne n'apparaît qu'une fois par groupe.
 - Le nom de la personne et le nom du groupe dans les premières colonnes.
-- Une colonne par séance datée, nommée d'après le service, l'horaire de service et la date (par exemple « Dimanche - 9 h 00 (2026-09-27) »), chaque personne étant marquée **présente** ou **absente**. Une séance sans horaire de service est nommée par sa seule date.
+- Une colonne par séance datée, nommée d'après le service, l'horaire de service et la date (par exemple « Dimanche - 9 h 00 (2026-09-27) »), chaque personne étant marquée **présente** ou **absente**. Une séance sans horaire de service est nommée par sa seule date. Si deux horaires de service portent le même nom à la même date, la deuxième colonne reçoit le suffixe « #2 » afin qu'aucune des deux ne soit perdue.
 
 Utilisez ce rapport pour comparer la fréquentation entre les groupes et repérer ceux qui croissent ou qui requièrent une attention particulière.
 

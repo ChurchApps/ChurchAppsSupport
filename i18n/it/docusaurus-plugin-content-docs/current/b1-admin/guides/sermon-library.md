@@ -13,7 +13,7 @@ Metti online il tuo archivio di sermoni e configura la diretta streaming: dall'i
 
 ## Video tutorial {#training-video}
 
-<YouTube id="b3B3A25g2Sk" title="Creare la tua libreria di sermoni in B1" next="Configurare la diretta streaming in B1" nextUrl="/docs/b1-admin/sermons/live-streaming" />
+<YouTube id="WTcIuhBs9ck" title="Creare la tua libreria di sermoni in B1" next="Configurare la diretta streaming in B1" nextUrl="/docs/b1-admin/sermons/live-streaming" />
 
 <div class="prereqs">
 <h4>Prima di iniziare</h4>

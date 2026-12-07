@@ -11,6 +11,10 @@ Nakakabit ang B1 sa mga tool na ginagamit na ng iyong team. Ikonekta ang Slack o
 
 </div>
 
+## Training Video {#training-video}
+
+<YouTube id="wT3C-lFCxMc" title="Pagkonekta ng mga Integration sa B1" next="Ano ang B1.church?" nextUrl="/docs/b1-admin/introduction" />
+
 ## Ano ang Available {#whats-available}
 
 | Integration | Ano ang ginagawa nito | Direksyon | Pagsisikap sa setup |

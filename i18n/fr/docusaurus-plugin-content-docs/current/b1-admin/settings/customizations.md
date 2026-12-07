@@ -5,6 +5,8 @@ description: "Rédigez un pack de personnalisation B1 Admin : un fichier JSON qu
 
 # Personnalisations
 
+<YouTube id="F22CIuyo8zg" title="Créer vos propres personnalisations dans B1" />
+
 Une personnalisation d'église est **un seul fichier JSON** (un « pack »). Dans ce fichier unique, vous définissez :
 
 1. **Des champs personnalisés** sur n'importe quel objet ChurchApps (personnes, groupes, fonds, dons, campagnes, événements et plus), sous `objects.<objectType>.fields`.

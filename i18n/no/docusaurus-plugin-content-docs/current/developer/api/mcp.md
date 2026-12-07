@@ -45,7 +45,7 @@ En forespørsel der `Authorization`-headeren mangler eller er ugyldig, returnere
 
 med HTTP 401 og headeren `WWW-Authenticate: Bearer resource_metadata="<api>/.well-known/oauth-protected-resource"`. OAuth-kompatible klienter følger den for å starte innlogging.
 
-På den hostede API-en (produksjon og demo) serveres `/mcp` gjennom en API Gateway HTTP API i stedet for REST-API-et som brukes for resten av endepunktene. REST-API-et gir nytt navn til `WWW-Authenticate` til `x-amzn-remapped-www-authenticate` i Lambda-proxysvar, noe som gjorde at klienter som ChatGPT fikk et tomt 401 uten måte å starte innlogging på. HTTP-API-et sender headeren videre uendret.
+På den hostede API-en (produksjon og demo) sender en token-autorisator på API Gateway-ruten `/mcp` denne 401-responsen før forespørselen når Lambda. Den avviser en manglende header og en manglende, ugyldig eller utløpt JWT, og sender `cak_`-nøkler og gyldige JWT-er videre til API-et, som gjør hele sjekken. API Gateway gir nytt navn til `WWW-Authenticate` til `x-amzn-remapped-www-authenticate` i Lambda-svar, noe som gjorde at klienter som ChatGPT fikk et tomt 401 uten måte å starte innlogging på; autorisatorens 401 beholder headeren. En tilbakekalt eller utløpt `cak_`-nøkkel avvises av API-et selv, så dets 401 kommer uten headeren.
 
 ## Verktøy
 

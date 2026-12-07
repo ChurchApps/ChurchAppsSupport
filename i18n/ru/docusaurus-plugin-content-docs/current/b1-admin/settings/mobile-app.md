@@ -13,7 +13,7 @@ description: "Настройте вкладки навигации, плитки
 
 ## Видеоурок {#training-video}
 
-<YouTube id="7x2CQG_pH6o" title="Настройка приложения для участников вашей церкви в B1" />
+<YouTube id="7x2CQG_pH6o" title="Настройка приложения для участников вашей церкви в B1" next="Подключение интеграций в B1" nextUrl="/docs/b1-admin/integrations" />
 
 :::info
 Вкладки, настроенные здесь, появляются в приложении B1, которое участники могут [установить как прогрессивное веб-приложение (PWA)](../../b1-church/getting-started/installing-pwa.md). Поделитесь с участниками страницей установки вашей церкви — `https://yourchurchname.b1.church/mobile/install`: там описано, как установить приложение на устройство, без загрузки из App Store или Google Play. Блок **Install link** вверху страницы Member portal даёт вам эту ссылку и QR-код (см. [Передача ссылки для установки](#sharing-the-install-link)).

@@ -56,7 +56,7 @@ The **Group Attendance** tab shows who attended each group session. This is usef
 
 Results are grouped by session date, then by service time and group, with the people who attended listed under each group. Service times, groups, and names are sorted alphabetically so each heading appears once. Each person's row also shows a **Checked In** column with the time their attendance was recorded (blank when no time is on file) and a **Membership Status** column (for example, Member or Visitor), so you can spot guests at a glance.
 
-To download the data, click **Download Options** and choose **Summary**. The CSV has one row per group member, sorted by group and then name, and a column for each dated session in the range (for example, "Sunday - 9:00 AM (2026-09-27)") marked **present** or **absent**.
+To download the data, click **Download Options** and choose **Summary**. The CSV has one row per group member, plus a row for anyone else who was checked in to the group in that range (such as a guest or a child who isn't on the member list), sorted by group and then name, and a column for each dated session in the range (for example, "Sunday - 9:00 AM (2026-09-27)") marked **present** or **absent**.
 
 :::tip
 Group attendance is especially valuable for [small group](../groups/creating-groups.md) leaders who want to track engagement within their group over time.

@@ -1,6 +1,6 @@
 ---
 title: "B1App"
-description: "Sett opp B1App-medlemswebappen lokalt med Next.js 22+, konfigurer API-endepunktene i .env og kjør utviklingsserveren på port 3301."
+description: "Sett opp B1App-medlemswebappen lokalt på Node.js 24+, konfigurer API-endepunktene i .env og kjør utviklingsserveren på port 3301."
 ---
 
 # B1App
@@ -14,13 +14,13 @@ B1App er den offentlige medlemsappen for menigheter, bygget med Next.js. Den gir
 <div class="prereqs">
 <h4>Før du begynner</h4>
 
-- Installer **Node.js 22+** og **Git** — se [Forutsetninger](../setup/prerequisites.md)
+- Installer **Node.js 24+** og **Git** — se [Forutsetninger](../setup/prerequisites.md)
 - Konfigurer API-målet ditt (demo eller lokalt) — se [Miljøvariabler](../setup/environment-variables.md)
 
 </div>
 
 :::warning
-B1App krever Node.js 22 eller nyere. Tidligere versjoner støttes ikke.
+B1App krever Node.js 24 eller nyere (se `.nvmrc`). Tidligere versjoner støttes ikke.
 :::
 
 ## Oppsett

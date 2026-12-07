@@ -56,7 +56,7 @@ La pestaña **Asistencia por grupo** muestra quién asistió a cada sesión de g
 
 Los resultados se agrupan por fecha de sesión, luego por horario de servicio y grupo, con las personas que asistieron listadas bajo cada grupo. Los horarios de servicio, grupos y nombres se ordenan alfabéticamente para que cada encabezado aparezca una sola vez. La fila de cada persona también muestra una columna **Registrado** con la hora en que se registró su asistencia (en blanco cuando no hay hora guardada) y una columna **Estado de membresía** (por ejemplo, Miembro o Visitante), para que pueda identificar a los invitados de un vistazo.
 
-Para descargar los datos, haga clic en **Opciones de descarga** y elija **Resumen**. El archivo CSV tiene una fila por cada miembro del grupo, ordenada por grupo y luego por nombre, y una columna por cada sesión con fecha en el rango (por ejemplo, "Domingo - 9:00 AM (2026-09-27)") marcada como **presente** o **ausente**.
+Para descargar los datos, haga clic en **Opciones de descarga** y elija **Resumen**. El archivo CSV tiene una fila por cada miembro del grupo, más una fila para cualquier otra persona registrada en el grupo en ese rango (como un visitante o un niño que no está en la lista de miembros), ordenada por grupo y luego por nombre, y una columna por cada sesión con fecha en el rango (por ejemplo, "Domingo - 9:00 AM (2026-09-27)") marcada como **presente** o **ausente**.
 
 :::tip
 La asistencia por grupo es especialmente valiosa para los líderes de [grupos pequeños](../groups/creating-groups.md) que quieren seguir la participación dentro de su grupo a lo largo del tiempo.

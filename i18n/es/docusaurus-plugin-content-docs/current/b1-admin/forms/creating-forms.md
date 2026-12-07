@@ -13,7 +13,7 @@ Cree formularios personalizados para recopilar información de su congregación.
 
 ## Video de capacitación {#training-video}
 
-<YouTube id="UZ4dGCNIFw4" title="Creación de formularios y administración de envíos en B1" next="Lanzamiento del sitio web de su iglesia en B1" nextUrl="/docs/b1-admin/guides/launch-website" />
+<YouTube id="ZoJgln8E_wU" title="Creación de formularios y administración de envíos en B1" next="Lanzamiento del sitio web de su iglesia en B1" nextUrl="/docs/b1-admin/guides/launch-website" />
 
 <div class="prereqs">
 <h4>Antes de comenzar</h4>

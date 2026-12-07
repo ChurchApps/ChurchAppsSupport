@@ -48,9 +48,9 @@ Die Ergebnisse sind nach Sitzungsdatum, dann Gottesdienstzeit, dann Gruppe grupp
 
 Um eine Tabelle herunterzuladen, klicken Sie auf **Download-Optionen** und wählen Sie **Zusammenfassung**. Die CSV-Datei enthält:
 
-- Eine Zeile pro Mitglied jeder Gruppe, die sich im Datumsbereich getroffen hat, sortiert nach Gruppe und dann Name.
+- Eine Zeile pro Mitglied jeder Gruppe, die sich im Datumsbereich getroffen hat, zuzüglich einer Zeile für jede Person, die in der Gruppe eingecheckt war, aber kein Mitglied ist (zum Beispiel ein Gast), sortiert nach Gruppe und dann Name. Jede Person erscheint pro Gruppe nur einmal.
 - Den Namen der Person und den Gruppennamen in den ersten Spalten.
-- Eine Spalte pro datierter Sitzung, benannt nach Gottesdienst, Gottesdienstzeit und Datum (zum Beispiel „Sonntag - 9:00 Uhr (2026-09-27)“), wobei jede Person als **anwesend** oder **abwesend** markiert ist. Eine Sitzung ohne Gottesdienstzeit wird nur nach ihrem Datum benannt.
+- Eine Spalte pro datierter Sitzung, benannt nach Gottesdienst, Gottesdienstzeit und Datum (zum Beispiel „Sonntag - 9:00 Uhr (2026-09-27)“), wobei jede Person als **anwesend** oder **abwesend** markiert ist. Eine Sitzung ohne Gottesdienstzeit wird nur nach ihrem Datum benannt. Haben zwei Gottesdienstzeiten am selben Datum denselben Namen, bekommt die zweite Spalte den Zusatz „ #2“, damit keine von beiden verloren geht.
 
 Nutzen Sie diesen Bericht, um die Anwesenheit verschiedener Gruppen zu vergleichen und zu erkennen, welche Gruppen wachsen oder Aufmerksamkeit brauchen.
 

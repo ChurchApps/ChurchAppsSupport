@@ -11,6 +11,10 @@ B1 si integra con gli strumenti che il tuo team già usa. Collega Slack o Discor
 
 </div>
 
+## Video di formazione {#training-video}
+
+<YouTube id="wT3C-lFCxMc" title="Collegare le integrazioni in B1" next="Cos'è B1.church?" nextUrl="/docs/b1-admin/introduction" />
+
 ## Cosa è disponibile {#whats-available}
 
 | Integrazione | Cosa fa | Direzione | Impegno di configurazione |

@@ -45,7 +45,7 @@ Uma requisição cujo cabeçalho `Authorization` esteja ausente ou seja inválid
 
 com HTTP 401 e um cabeçalho `WWW-Authenticate: Bearer resource_metadata="<api>/.well-known/oauth-protected-resource"`, que clientes compatíveis com OAuth seguem para iniciar o login.
 
-Na API hospedada (produção e demo), `/mcp` é servido por meio de uma API HTTP do API Gateway, e não pela API REST usada nos demais endpoints. A API REST renomeia `WWW-Authenticate` para `x-amzn-remapped-www-authenticate` nas respostas de proxy do Lambda, o que deixava clientes como o ChatGPT com um 401 sem qualquer forma de iniciar o login; a API HTTP repassa o cabeçalho sem alterações.
+Na API hospedada (produção e demo), um autorizador de token na rota `/mcp` do API Gateway envia esse 401 antes que a requisição chegue ao Lambda. Ele rejeita a requisição quando o cabeçalho está ausente e quando o JWT está ausente, inválido ou expirado, e repassa as chaves `cak_` e os JWTs válidos para a API, que faz a verificação completa. O API Gateway renomeia `WWW-Authenticate` para `x-amzn-remapped-www-authenticate` nas respostas do Lambda, o que deixava clientes como o ChatGPT com um 401 sem qualquer forma de iniciar o login; o 401 do autorizador mantém o cabeçalho. Uma chave `cak_` revogada ou expirada é rejeitada pela própria API, então o 401 dela chega sem o cabeçalho.
 
 ## Ferramentas
 

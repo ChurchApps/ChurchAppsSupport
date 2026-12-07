@@ -25,7 +25,7 @@ description: "在本地开展 ChurchApps 项目（如 B1 Admin、Lessons.church�
 
 | 工具 | 版本 | 备注 |
 |------|---------|-------|
-| **Node.js** | 20+ | B1App 和 LessonsApp（Next.js 16）需要 22+ 版本；Api 需要 24+ 版本 |
+| **Node.js** | 24+ | 每个项目的 `package.json` 都要求 Node.js 24 或更高版本（`engines`），CI 使用 Node 24 构建。B1App 和 LessonsApp 包含 `.nvmrc` 文件 |
 | **npm** | 随 Node.js 一同安装 | 所有项目统一使用的包管理器 |
 | **Git** | 最新版 | 每个项目都是独立的代码仓库 |
 

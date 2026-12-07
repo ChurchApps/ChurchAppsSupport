@@ -14,7 +14,7 @@ B1Admin es el panel de administración de la iglesia: una aplicación de una sol
 <div class="prereqs">
 <h4>Antes de comenzar</h4>
 
-- Instala **Node.js 22+** y **Git**; consulta [Requisitos previos](../setup/prerequisites.md)
+- Instala **Node.js 24+** y **Git**; consulta [Requisitos previos](../setup/prerequisites.md)
 - Configura el destino de tu API (demo o local); consulta [Variables de entorno](../setup/environment-variables.md)
 
 </div>

@@ -14,7 +14,7 @@ B1Admin ist das Verwaltungs-Dashboard der Kirche -- eine React-Single-Page-Anwen
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>
 
-- Installieren Sie **Node.js 22+** und **Git** -- siehe [Voraussetzungen](../setup/prerequisites.md)
+- Installieren Sie **Node.js 24+** und **Git** -- siehe [Voraussetzungen](../setup/prerequisites.md)
 - Konfigurieren Sie Ihr API-Ziel (Demo oder lokal) -- siehe [Umgebungsvariablen](../setup/environment-variables.md)
 
 </div>

@@ -56,7 +56,7 @@ A aba **Presença por Grupo** mostra quem esteve presente em cada sessão de gru
 
 Os resultados são agrupados por data da sessão e, em seguida, por horário de culto e grupo, com as pessoas que estiveram presentes listadas em cada grupo. Horários de culto, grupos e nomes são ordenados em ordem alfabética, para que cada cabeçalho apareça uma única vez. A linha de cada pessoa também mostra uma coluna **Check-in feito** com o horário em que a presença foi registrada (em branco quando não há horário registrado) e uma coluna **Situação de membro** (por exemplo, Membro ou Visitante), para que você identifique visitantes de relance.
 
-Para baixar os dados, clique em **Opções de download** e escolha **Resumo**. O CSV tem uma linha por integrante do grupo, ordenada por grupo e depois por nome, e uma coluna para cada sessão datada do período (por exemplo, "Domingo - 9:00 (2026-09-27)") marcada como **presente** ou **ausente**.
+Para baixar os dados, clique em **Opções de download** e escolha **Resumo**. O CSV tem uma linha por integrante do grupo, além de uma linha para cada outra pessoa que fez check-in no grupo nesse período (como um visitante ou uma criança que não está na lista de integrantes), ordenada por grupo e depois por nome, e uma coluna para cada sessão datada do período (por exemplo, "Domingo - 9:00 (2026-09-27)") marcada como **presente** ou **ausente**.
 
 :::tip
 A presença por grupo é especialmente valiosa para líderes de [pequenos grupos](../groups/creating-groups.md) que querem acompanhar o engajamento dentro do grupo ao longo do tempo.

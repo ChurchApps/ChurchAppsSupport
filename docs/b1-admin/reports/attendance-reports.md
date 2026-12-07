@@ -48,9 +48,9 @@ The results are grouped by session date, then service time, then group, with the
 
 To download a spreadsheet, click **Download Options** and choose **Summary**. The CSV has:
 
-- One row per member of each group that met in the date range, sorted by group and then name.
+- One row per member of each group that met in the date range, plus a row for anyone who was checked in to the group but isn't a member (such as a guest), sorted by group and then name. Each person appears once per group.
 - The person's name and group name in the first columns.
-- One column per dated session, named with the service, service time, and date (for example, "Sunday - 9:00 AM (2026-09-27)"), with each person marked **present** or **absent**. A session with no service time is named by its date alone.
+- One column per dated session, named with the service, service time, and date (for example, "Sunday - 9:00 AM (2026-09-27)"), with each person marked **present** or **absent**. A session with no service time is named by its date alone. If two service times have the same name on the same date, the second column gets " #2" added to its name so neither is lost.
 
 Use this report to compare attendance across groups and identify which groups are growing or need attention.
 

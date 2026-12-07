@@ -45,7 +45,7 @@ Authorization: Bearer cak_<prefix>.<secret>
 
 이때 HTTP 401과 함께 `WWW-Authenticate: Bearer resource_metadata="<api>/.well-known/oauth-protected-resource"` 헤더가 반환되며, OAuth를 지원하는 클라이언트는 이 헤더를 따라 로그인을 시작합니다.
 
-호스팅 API(운영 및 데모)에서 `/mcp`는 나머지 엔드포인트에 사용되는 REST API가 아니라 API Gateway HTTP API를 통해 제공됩니다. REST API는 Lambda 프록시 응답에서 `WWW-Authenticate`를 `x-amzn-remapped-www-authenticate`로 이름을 바꾸었고, 이 때문에 ChatGPT 같은 클라이언트가 헤더 없는 401만 받아 로그인을 시작할 수 없었습니다. HTTP API는 이 헤더를 변경하지 않고 그대로 전달합니다.
+호스팅 API(운영 및 데모)에서는 API Gateway의 `/mcp` 경로에 있는 토큰 권한 부여자(authorizer)가 요청이 Lambda에 도달하기 전에 이 401을 보냅니다. 권한 부여자는 `WWW-Authenticate` 헤더가 없는 요청과, JWT가 없거나 유효하지 않거나 만료된 요청을 거부하고, `cak_` 키와 유효한 JWT는 API로 넘겨 전체 검사를 맡깁니다. API Gateway는 Lambda 응답에서 `WWW-Authenticate`를 `x-amzn-remapped-www-authenticate`로 이름을 바꾸며, 이 때문에 ChatGPT 같은 클라이언트가 헤더 없는 401만 받아 로그인을 시작할 수 없었습니다. 권한 부여자의 401은 이 헤더를 유지합니다. 취소되었거나 만료된 `cak_` 키는 API 자체가 거부하므로, 그 401에는 헤더가 없습니다.
 
 ## 도구
 

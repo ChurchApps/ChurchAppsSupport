@@ -68,8 +68,6 @@ POST /attendance/visits/checkin ──▶ { securityCode, streaks }
 5. **배치당 보안 코드 하나를 만듭니다.** `SecurityCodeHelper.generate()`는 `23456789BCDFGHJKLMNPQRSTVWXYZ` 알파벳에서 4자리 코드를 만듭니다(모음과 헷갈리기 쉬운 문자가 없으므로 코드가 단어를 이루거나 잘못 읽히지 않습니다). 서버는 같은 교회의 같은 날 열린 방문과 충돌하면 다시 시도하며, 배치의 모든 방문에 이 코드를 찍습니다.
 6. **`{ streaks, securityCode }`를 반환합니다.** `streaks`는 personId를 연속 출석 주 수에 대응시키며, 키오스크는 이정표(5주마다)에 색종이 효과로 축하합니다.
 
-저장된 방문마다 `attendance.recorded` 웹훅도 발송됩니다. 읽기 쪽인 `GET /attendance/visits/checkin`은 사람들의 방문을 **마지막으로 기록된 날짜**부터 반환합니다. 그날이 지난주라면 id를 제거하므로, 클라이언트는 지난주 방 선택을 미리 채운 복사본을 받으며, 이것은 새 기록으로 저장됩니다.
-
 ### 누가 체크인했는지 {#who-checked-in}
 
 `visits.checkedInById`(기존 컬럼이며 마이그레이션 없음)는 가구를 체크인한 성인을 기록합니다. B1Checkin은 `app/lookup.tsx`에서 이를 설정합니다. 가구를 불러온 뒤 조회된 사람에 대해 `VisitHelper.getCheckedInById()`를 호출합니다(`householdRole`과 `birthDate`를 담은 가구 목록에서 다시 읽음). 규칙은 의도적으로 보수적입니다. `householdRole: "Child"`가 아니어야 하며, 생년월일을 알고 있으면 18세 이상(`EligibilityHelper.ageInMonths >= 216`)이어야 합니다. 생년월일이 없으면 `Head` 또는 `Spouse`만 해당합니다(`Other`는 손자녀나 위탁 자녀일 수 있습니다). 그 밖의 경우에는 아무도 기록하지 않습니다(`""` → `undefined`). `CachedData.checkedInById`는 사람을 선택할 때마다, 그리고 완료 후에 초기화되며, `VisitHelper.stampCheckedInBy()`가 제출 시점에 대기 중인 모든 방문에 이를 기록하므로 지난주에서 넘어온 방문이 오래된 값을 갖지 않습니다. B1App 셀프 체크인은 이 값을 보내지 않으며, 서버가 호출자를 기록합니다.
@@ -84,7 +82,7 @@ POST /attendance/visits/checkin ──▶ { securityCode, streaks }
 
 B1Admin은 이 값을 `B1Admin/src/attendance/checkinDetails.ts`(`checkinDetailColumns`: Checked In, Checked In By, Checked Out, Picked Up By)의 한 열 정의로 렌더링합니다. `visibleCheckinColumns()`는 항상 Checked In을 보여 주고, 어떤 행에라도 값이 있을 때만 나머지 열을 추가합니다. 이 열은 세션 명단(`groups/components/SessionAttendance.tsx`. CSV에도 열을 추가하며, 시각은 시계 형식으로 바꾸고 `checkedOutBy`는 `pickedUpBy`로 이름을 바꿈), 교인별 이력(`people/components/PersonAttendance.tsx`), 출석 페이지의 **Today** 방 명단(`attendance/components/RoomRosterDialog.tsx`)이 함께 사용합니다. 명단은 `GET /attendance/sessions?groupId=`를 불러와 오늘 날짜(브라우저의 현지 날짜)인 세션만 남기고, 각 세션의 visitSessions를 가져오며, `GET /membership/people/ids`로 이름을 확인하고, `checkinTime`으로 정렬합니다. 그리고 `checkoutTime`이 없는 행에서 `"{checkedIn} checked in, {stillHere} not picked up yet"`(체크인 N명, 아직 픽업 전 M명)을 요약합니다. 오늘 세션이 둘 이상의 예배 시간에 걸쳐 있을 때만 예배 시간 열이 나타납니다.
 
-각 저장된 방문은 `attendance.recorded` 웹훅도 발송합니다. 읽기 쪽인 `GET /attendance/visits/checkin`은 사람들의 방문을 **마지막으로 기록된 날짜**부터 반환합니다. 그날이 지난주라면 id를 제거하므로, 클라이언트는 지난주 방 선택을 미리 채운 복사본을 받으며, 이것은 새 기록으로 저장됩니다.
+각 저장된 방문은 `attendance.recorded` 웹훅도 발송합니다. 읽기 쪽인 `GET /attendance/visits/checkin`은 사람들의 방문을 **마지막으로 기록된 날짜**부터 반환합니다. 그날이 지난주라면 id를 제거하므로, 클라이언트는 지난주 방 선택을 미리 채운 복사본을 받으며, 이것은 새 기록으로 저장됩니다. `VisitController.dropClosedTemplateSessions()`는 먼저 그 이전 날짜 템플릿에서 그룹이 `checkinClosed`이거나 예배 시간의 체크인 기간이 지금 닫혀 있는 세션을 제외하므로, 기억된 선택 때문에 배치 전체가 거부되지 않습니다. 오늘의 방문은 그대로 유지됩니다.
 
 ### 체크아웃
 
@@ -127,7 +125,7 @@ B1Admin은 이 값을 `B1Admin/src/attendance/checkinDetails.ts`(`checkinDetailC
 
 `CheckinGateHelper.evaluate()`(`Api/src/modules/attendance/helpers/CheckinGateHelper.ts`)는 저장 전에 `postCheckin` 안에서 실행됩니다(이 엔드포인트는 트랜잭션이 아니므로, 저장 전 게이트가 정확성의 메커니즘입니다). 대상 그룹마다 현재 인원(`VisitRepo.countActiveByGroupToday`)을 불러오고, membership 모듈 게이트웨이를 통해 그룹 설정을 가져온 뒤 위반을 분류합니다.
 
-- **심각(항상 차단):** `checkinClosed`, `현재 + 들어오는 인원 > capacity`, 손님 수가 `guestCapacity` 초과. 배치는 `409 { error: "capacity", groups: [{ groupId, groupName, reason }] }`로 거부되며, 키오스크는 문제가 된 방의 이름을 보여 줍니다.
+- **심각(항상 차단):** `checkinClosed`(도착하는 사람에 대해서만 적용됩니다. 그 사람이 오늘 이미 가지고 있는 세션은 이 규칙에 걸리지 않으므로, 직원이 방을 닫은 뒤에도 가구가 기존 방문을 다시 보내면 거부되지 않습니다), `현재 + 들어오는 인원 > capacity`, 손님 수가 `guestCapacity` 초과. 배치는 `409 { error: "capacity", groups: [{ groupId, groupName, reason }] }`로 거부되며, 키오스크는 문제가 된 방의 이름을 보여 줍니다.
 - **비율(경고 또는 차단):** 봉사자가 `minVolunteers`보다 적은 방, 봉사자가 전혀 없는 방, 또는 `아이 수 > 봉사자 수 × volunteerRatio`인 방에 들어오는 봉사자가 아닌 인원. 심각도는 교회별 `ratioEnforcement` 설정을 따릅니다(`"warn"`이 기본값, `"block"`도 가능. B1Admin의 Manage Church → Check-In, `CheckinSettingsEdit.tsx`에서 편집). 경고 모드에서는 클라이언트가 `acknowledgeWarnings=true`를 붙여 다시 제출하지 않으면 `409 { warning: true, error: "ratio", … }`를 반환합니다. 이 재제출이 키오스크의 직원 확인 우회 절차입니다.
 
 ### 예약된 체크인 시간대 {#scheduled-check-in-windows}
@@ -191,7 +189,7 @@ index (부팅/자동 로그인) → selectChurch → services ──▶ lookup �
 
 - **설정** -- `/attendance`(`B1Admin/src/attendance/AttendancePage.tsx`)가 구조 트리를 보여 주고 예배(`ServiceEdit.tsx`)와 예배 시간(`ServiceTimeEdit.tsx`)을 만듭니다. 캠퍼스 데이터는 `useCampuses()` 훅으로 membership에서 가져옵니다.
 - **수동 출석**은 출석 섹션이 아니라 그룹 쪽에 있습니다. `B1Admin/src/groups/components/GroupSessionsTab.tsx`가 세션을 만들고(`POST /attendance/sessions`. 추가할 때 `SessionEdit.tsx`는 선택한 예배 시간을 공유하는 다른 그룹마다 세션 하나를 포함할 수 있으며, 그날 이미 세션이 있는 그룹은 건너뜀), `POST /attendance/visitsessions/log`로 사람을 출석 처리합니다. 이 호출은 그 사람과 세션의 방문을 찾거나 만듭니다. 그룹 리더는 `attendance.edit` 권한 없이도 자기 그룹의 출석을 기록할 수 있습니다. 컨트롤러가 `au.leaderGroupIds`를 확인하기 때문입니다.
-- **보고** -- 출석 추세와 그룹 출석은 서버에서 정의한 보고서입니다(`B1Admin/src/components/reporting/ReportWithFilter.tsx`가 ReportingApi를 사용하며, 정의는 `Api/reports/*.json`). 둘 다 `startDate`/`endDate`(종료일 포함)를 받습니다. 추세 보고서는 기본값으로 1년 전부터 오늘까지이며, 주별 `sessionDates` 열을 추가합니다. 그룹 출석의 화면 트리에는 각 방문의 `checkinTime`과 교인의 `membershipStatus`가 포함됩니다. 그룹 출석의 CSV는 짝이 되는 `groupAttendanceDownload` 보고서에서 가져오며, `GroupAttendanceDownloadHelper`가 그룹 구성원마다 한 행으로 피벗하고, 날짜가 있는 세션마다 출석/결석 열을 붙입니다. 교인별 이력은 `GET /attendance/attendancerecords?personId=`입니다(`B1Admin/src/people/components/PersonAttendance.tsx`).
+- **보고** -- 출석 추세와 그룹 출석은 서버에서 정의한 보고서입니다(`B1Admin/src/components/reporting/ReportWithFilter.tsx`가 ReportingApi를 사용하며, 정의는 `Api/reports/*.json`). 둘 다 `startDate`/`endDate`(종료일 포함)를 받습니다. 추세 보고서는 기본값으로 1년 전부터 오늘까지이며, 주별 `sessionDates` 열을 추가합니다. 그룹 출석의 화면 트리에는 각 방문의 `checkinTime`과 교인의 `membershipStatus`가 포함됩니다. 그룹 출석의 CSV는 짝이 되는 `groupAttendanceDownload` 보고서에서 가져오며, `GroupAttendanceDownloadHelper`가 그룹 구성원 또는 그룹에 체크인한 참석자마다 한 행으로 피벗하고(`groupMembers`와 방문의 `personId`의 합집합이며, 그룹마다 한 번씩 나타남), 날짜가 있는 세션마다 출석/결석 열을 붙이되 같은 세션 이름이 반복되면 ` #2`를 붙여 한 열이 다른 열을 덮어쓰지 않게 합니다. 교인별 이력은 `GET /attendance/attendancerecords?personId=`입니다(`B1Admin/src/people/components/PersonAttendance.tsx`).
 
 ## 라벨 인쇄
 

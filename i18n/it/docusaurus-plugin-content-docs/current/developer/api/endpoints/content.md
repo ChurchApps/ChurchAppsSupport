@@ -602,7 +602,7 @@ Percorso base: `/content/arrangements`
 | GET | `/:id` | JWT | — | Ottiene un arrangiamento tramite ID |
 | GET | `/song/:songId` | JWT | Content.Edit | Ottiene gli arrangiamenti di un canto |
 | GET | `/songDetail/:songDetailId` | JWT | Content.Edit | Ottiene gli arrangiamenti di un dettaglio canto |
-| GET | `/` | JWT | Content.Edit | Elenca tutti gli arrangiamenti |
+| GET | `/` | JWT | Content.Edit | Elenca tutti gli arrangiamenti. Aggiungi `?summary=1` per escludere i testi (usato dalle esportazioni della pagina Canti, perché l'elenco completo di una libreria grande può superare il limite di risposta di 6 MB) |
 | POST | `/` | JWT | Content.Edit | Crea o aggiorna arrangiamenti (in batch) |
 | POST | `/freeShow/missing` | JWT | — | Trova gli ID FreeShow che non esistono nella chiesa. Corpo: `{ freeShowIds: string[] }` |
 | DELETE | `/:id` | JWT | Content.Edit | Elimina un arrangiamento (elimina anche le tonalità; elimina il canto se non restano arrangiamenti) |

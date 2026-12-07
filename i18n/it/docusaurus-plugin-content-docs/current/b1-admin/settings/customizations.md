@@ -5,6 +5,8 @@ description: "Scrivi un pacchetto di personalizzazione per B1 Admin: un unico fi
 
 # Personalizzazioni
 
+<YouTube id="F22CIuyo8zg" title="Creare le tue personalizzazioni in B1" />
+
 Una personalizzazione della chiesa è **un unico file JSON** (un "pacchetto"). In quel singolo file definisci:
 
 1. **Campi personalizzati** su qualsiasi oggetto di ChurchApps (persone, gruppi, fondi, donazioni, campagne, eventi e altro), sotto `objects.<objectType>.fields`.

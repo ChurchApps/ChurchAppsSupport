@@ -85,7 +85,7 @@ Il modulo Reporting funziona diversamente dagli altri moduli. Invece di risorse 
 |--------|----------|------|----------|-------------|
 | GET | `/reporting/reports/:keyName` | JWT | — | Carica una definizione di report (nome visualizzato, parametri, query, output) in base al nome chiave. `keyName` può contenere solo lettere, cifre, `_` e `-` (altrimenti 400). 404 quando nessun report ha quella chiave |
 | GET | `/reporting/reports/:keyName/run` | JWT | Set by the report | Esegue un report e restituisce `{ displayName, description, outputs, table }`, dove `table` contiene le righe del risultato. 401 quando il chiamante non ha il permesso del report, 404 quando nessun report ha quella chiave |
-| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | Esegue il download delle presenze ai gruppi. Stessa forma di risposta, ma `table` contiene una riga per membro del gruppo (`displayName`, `groupName`, `personId`, `groupId`) con una colonna `present` / `absent` per ogni sessione datata |
+| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | Esegue il download delle presenze ai gruppi. Stessa forma di risposta, ma `table` contiene una riga per membro del gruppo o partecipante registrato al gruppo (`displayName`, `groupName`, `personId`, `groupId`) con una colonna `present` / `absent` per ogni sessione datata (un nome di sessione ripetuto riceve il suffisso ` #2`) |
 
 I parametri del report vengono passati come valori nella query string (es. `?startDate=2024-01-01&endDate=2024-12-31`); un parametro omesso viene inviato alla query come stringa vuota. Il parametro `churchId` viene iniettato automaticamente dal token JWT.
 

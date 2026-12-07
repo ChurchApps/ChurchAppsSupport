@@ -13,7 +13,7 @@ Hinahayaan ka ng pahinang Mobile App Settings na i-configure ang mga navigation 
 
 ## Training Video {#training-video}
 
-<YouTube id="7x2CQG_pH6o" title="Pag-customize ng Member App ng Iyong Simbahan sa B1" />
+<YouTube id="7x2CQG_pH6o" title="Pag-customize ng Member App ng Iyong Simbahan sa B1" next="Pagkonekta ng mga Integration sa B1" nextUrl="/docs/b1-admin/integrations" />
 
 :::info
 Lumalabas sa B1 App ang mga tab na naka-configure dito, na maaaring [i-install ng mga miyembro bilang Progressive Web App (PWA)](../../b1-church/getting-started/installing-pwa.md). Ibahagi sa mga miyembro ang install page ng iyong simbahan -- `https://yourchurchname.b1.church/mobile/install` -- gagabayan sila nito sa pag-install ng app sa kanilang device, nang walang kailangang i-download mula sa App Store o Google Play. Ang kahong **Install link** sa itaas ng pahina ng Member portal ang nagbibigay ng link na ito at ng QR code (tingnan ang [Sharing the Install Link](#sharing-the-install-link)).

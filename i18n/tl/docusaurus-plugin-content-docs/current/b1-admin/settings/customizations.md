@@ -5,6 +5,8 @@ description: "Sumulat ng B1 Admin customization pack: isang JSON file na nagdara
 
 # Customizations
 
+<YouTube id="F22CIuyo8zg" title="Pagbuo ng Sarili Mong mga Customization sa B1" />
+
 Ang customization ng simbahan ay **isang JSON file** (isang "pack"). Sa iisang file na iyon, dine-define mo ang:
 
 1. **Custom fields** sa anumang ChurchApps object (tao, group, fund, donasyon, campaign, event at iba pa), sa ilalim ng `objects.<objectType>.fields`.

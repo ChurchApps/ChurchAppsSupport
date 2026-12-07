@@ -25,7 +25,7 @@ Estes itens são necessários independentemente do projeto em que você trabalha
 
 | Ferramenta | Versão | Observações |
 |------|---------|-------|
-| **Node.js** | 20+ | Versão 22+ necessária para o B1App e o LessonsApp (Next.js 16); 24+ necessária para a API |
+| **Node.js** | 24+ | Todos os projetos exigem Node.js 24 ou superior (`engines` no `package.json`), e o CI faz o build no Node 24. O B1App e o LessonsApp incluem um `.nvmrc` |
 | **npm** | Incluído com o Node.js | Usado como gerenciador de pacotes em todos os projetos |
 | **Git** | Mais recente | Cada projeto é um repositório separado |
 

@@ -13,7 +13,7 @@ B1 Admin은 교인, 출석, 헌금에 관한 데이터를 가져올 수 있는 �
 
 ## 교육 동영상 {#training-video}
 
-<YouTube id="vn5SonVe94Q" title="Running Reports in B1" />
+<YouTube id="vn5SonVe94Q" title="Running Reports in B1" next="B1에서 통합 기능 연결하기" nextUrl="/docs/b1-admin/integrations" />
 
 ## 보고서 찾는 곳 {#where-to-find-reports}
 

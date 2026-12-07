@@ -11,6 +11,10 @@ B1 se conecta con las herramientas que su equipo ya usa. Conecte Slack o Discord
 
 </div>
 
+## Video de capacitación {#training-video}
+
+<YouTube id="wT3C-lFCxMc" title="Conectar integraciones en B1" next="¿Qué es B1.church?" nextUrl="/docs/b1-admin/introduction" />
+
 ## Lo que está disponible {#whats-available}
 
 | Integración | Qué hace | Dirección | Esfuerzo de configuración |

@@ -85,7 +85,7 @@ Le module Reporting fonctionne différemment des autres modules. Au lieu de ress
 |---------|--------|------------------|------------|-------------|
 | GET | `/reporting/reports/:keyName` | JWT | — | Charger une définition de rapport (nom d'affichage, paramètres, requêtes, sorties) par nom de clé. `keyName` ne peut contenir que des lettres, des chiffres, `_` et `-` (400 sinon). 404 lorsqu'aucun rapport ne porte cette clé |
 | GET | `/reporting/reports/:keyName/run` | JWT | Set by the report | Exécuter un rapport et retourner `{ displayName, description, outputs, table }`, où `table` contient les lignes de résultat. 401 lorsque l'appelant n'a pas la permission du rapport, 404 lorsqu'aucun rapport ne porte cette clé |
-| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | Exécuter le téléchargement de la présence aux groupes. Même forme de réponse, mais `table` contient une ligne par membre de groupe (`displayName`, `groupName`, `personId`, `groupId`) avec une colonne `present` / `absent` par session datée |
+| GET | `/reporting/reports/groupAttendanceDownload/run` | JWT | Attendance.View | Exécuter le téléchargement de la présence aux groupes. Même forme de réponse, mais `table` contient une ligne par membre de groupe ou personne pointée dans le groupe (`displayName`, `groupName`, `personId`, `groupId`) avec une colonne `present` / `absent` par session datée (un nom de session répété reçoit le suffixe ` #2`) |
 
 Les paramètres du rapport sont passés en tant que valeurs de chaîne de requête (par exemple `?startDate=2024-01-01&endDate=2024-12-31`) ; un paramètre omis est envoyé à la requête sous forme de chaîne vide. Le paramètre `churchId` est injecté automatiquement à partir du jeton JWT.
 

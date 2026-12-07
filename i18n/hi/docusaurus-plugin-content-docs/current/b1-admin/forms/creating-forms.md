@@ -13,7 +13,7 @@ description: "B1 Admin में इवेंट पंजीकरण, सर�
 
 ## प्रशिक्षण वीडियो {#training-video}
 
-<YouTube id="UZ4dGCNIFw4" title="Creating Forms and Managing Submissions in B1" next="Launching Your Church Website in B1" nextUrl="/docs/b1-admin/guides/launch-website" />
+<YouTube id="ZoJgln8E_wU" title="Creating Forms and Managing Submissions in B1" next="Launching Your Church Website in B1" nextUrl="/docs/b1-admin/guides/launch-website" />
 
 <div class="prereqs">
 <h4>शुरू करने से पहले</h4>

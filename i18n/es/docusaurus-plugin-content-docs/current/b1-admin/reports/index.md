@@ -13,7 +13,7 @@ B1 Admin le ofrece varias formas de obtener datos sobre su congregación, asiste
 
 ## Video de capacitación {#training-video}
 
-<YouTube id="vn5SonVe94Q" title="Ejecutar informes en B1" />
+<YouTube id="vn5SonVe94Q" title="Ejecutar informes en B1" next="Conectar integraciones en B1" nextUrl="/docs/b1-admin/integrations" />
 
 ## Dónde encontrar los informes {#where-to-find-reports}
 

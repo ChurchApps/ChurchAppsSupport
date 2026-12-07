@@ -13,7 +13,7 @@ description: "在 B1 Admin 中为活动报名、问卷和访客卡创建自定�
 
 ## 培训视频 {#training-video}
 
-<YouTube id="UZ4dGCNIFw4" title="在 B1 中创建表单和管理提交内容" next="在 B1 中上线你的教会网站" nextUrl="/docs/b1-admin/guides/launch-website" />
+<YouTube id="ZoJgln8E_wU" title="在 B1 中创建表单和管理提交内容" next="在 B1 中上线你的教会网站" nextUrl="/docs/b1-admin/guides/launch-website" />
 
 <div class="prereqs">
 <h4>开始之前</h4>

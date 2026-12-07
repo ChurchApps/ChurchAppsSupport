@@ -14,7 +14,7 @@ B1Admin 是教会管理仪表板——一个基于 Vite 和 Material-UI 构建�
 <div class="prereqs">
 <h4>开始之前</h4>
 
-- 安装 **Node.js 22+** 和 **Git** -- 参见[先决条件](../setup/prerequisites.md)
+- 安装 **Node.js 24+** 和 **Git** -- 参见[先决条件](../setup/prerequisites.md)
 - 配置您的 API 目标（演示或本地）-- 参见[环境变量](../setup/environment-variables.md)
 
 </div>

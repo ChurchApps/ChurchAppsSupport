@@ -14,7 +14,7 @@ B1Admin è la dashboard di amministrazione della chiesa — un'applicazione Reac
 <div class="prereqs">
 <h4>Prima di iniziare</h4>
 
-- Installa **Node.js 22+** e **Git** -- vedi [Prerequisiti](../setup/prerequisites.md)
+- Installa **Node.js 24+** e **Git** -- vedi [Prerequisiti](../setup/prerequisites.md)
 - Configura il target delle API (demo o locale) -- vedi [Variabili d'ambiente](../setup/environment-variables.md)
 
 </div>

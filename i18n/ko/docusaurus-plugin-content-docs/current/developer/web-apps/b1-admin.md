@@ -14,7 +14,7 @@ B1Admin은 교회 관리 대시보드로, Vite와 Material-UI로 만든 React �
 <div class="prereqs">
 <h4>시작하기 전에</h4>
 
-- **Node.js 22+**와 **Git**을 설치하세요 -- [사전 요구 사항](../setup/prerequisites.md)을 참조하세요
+- **Node.js 24+**와 **Git**을 설치하세요 -- [사전 요구 사항](../setup/prerequisites.md)을 참조하세요
 - API 대상(데모 또는 로컬)을 설정하세요 -- [환경 변수](../setup/environment-variables.md)를 참조하세요
 
 </div>

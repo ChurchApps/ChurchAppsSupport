@@ -56,7 +56,7 @@ Fanen **Group Attendance** viser hvem som var til stede på hver gruppesamling. 
 
 Resultatene grupperes etter dato for samlingen, deretter etter gudstjenestetidspunkt og gruppe, med personene som var til stede listet under hver gruppe. Gudstjenestetidspunkter, grupper og navn sorteres alfabetisk, slik at hver overskrift bare vises én gang. Hver persons rad viser også en kolonne **Checked In** med tidspunktet oppmøtet ble registrert (tomt når det ikke finnes noe tidspunkt) og en kolonne **Membership Status** (for eksempel Member eller Visitor), slik at du raskt kan se gjester.
 
-For å laste ned dataene klikker du **Download Options** og velger **Summary**. CSV-filen har én rad per gruppemedlem, sortert etter gruppe og deretter navn, og en kolonne for hver datert samling i perioden (for eksempel «Sunday - 9:00 AM (2026-09-27)»), merket **present** eller **absent**.
+For å laste ned dataene klikker du **Download Options** og velger **Summary**. CSV-filen har én rad per gruppemedlem, pluss en rad for alle andre som ble sjekket inn i gruppen i perioden (for eksempel en gjest eller et barn som ikke står på medlemslisten), sortert etter gruppe og deretter navn, og en kolonne for hver datert samling i perioden (for eksempel «Sunday - 9:00 AM (2026-09-27)»), merket **present** eller **absent**.
 
 :::tip
 Gruppeoppmøte er særlig verdifullt for [smågruppeledere](../groups/creating-groups.md) som vil følge engasjementet i gruppen sin over tid.

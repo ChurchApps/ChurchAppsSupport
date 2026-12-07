@@ -13,7 +13,7 @@ B1.church의 교인 포털은 `/mobile` 경로에서 제공되는 휴대폰 중�
 
 ## 둘러보기 영상 {#tour-video}
 
-<YouTube id="8XKRZvvAbXg" title="B1.church 교인 앱 둘러보기" next="B1 체크인 둘러보기" nextUrl="/docs/b1-checkin" />
+<YouTube id="TKZAHuWOQI0" title="B1.church 교인 앱 둘러보기" next="B1 체크인 둘러보기" nextUrl="/docs/b1-checkin" />
 
 <div class="prereqs">
 <h4>시작하기 전에</h4>

@@ -25,7 +25,7 @@ Ces outils sont requis quel que soit le projet sur lequel vous travaillez :
 
 | Outil | Version | Remarques |
 |------|---------|-------|
-| **Node.js** | 20+ | Version 22+ requise pour B1App et LessonsApp (Next.js 16) ; 24+ requise pour l'API |
+| **Node.js** | 24+ | Chaque `package.json` de projet exige Node.js 24 ou une version ultérieure (`engines`), et la CI compile avec Node 24. B1App et LessonsApp incluent un fichier `.nvmrc` |
 | **npm** | Fourni avec Node.js | Utilisé comme gestionnaire de paquets pour tous les projets |
 | **Git** | Dernière version | Chaque projet est un dépôt distinct |
 

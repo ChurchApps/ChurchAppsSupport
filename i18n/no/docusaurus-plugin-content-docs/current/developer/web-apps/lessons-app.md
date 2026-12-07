@@ -1,6 +1,6 @@
 ---
 title: "LessonsApp"
-description: "Sett opp LessonsApp Next.js-leksjonseditoren lokalt på Node.js 22+, pek den mot et lokalt LessonsApi, og forstå bygging og S3/CloudFront-distribusjon."
+description: "Sett opp LessonsApp Next.js-leksjonseditoren lokalt på Node.js 24+, pek den mot et lokalt LessonsApi, og forstå bygging og S3/CloudFront-distribusjon."
 ---
 
 # LessonsApp
@@ -14,13 +14,13 @@ LessonsApp er applikasjonen for administrasjon av leksjonsinnhold for [Lessons.c
 <div class="prereqs">
 <h4>Før du begynner</h4>
 
-- Installer **Node.js 22+** og **Git**. Se [Forutsetninger](../setup/prerequisites.md)
+- Installer **Node.js 24+** og **Git**. Se [Forutsetninger](../setup/prerequisites.md)
 - Konfigurer API-målet ditt (lokal LessonsApi). Se [miljøvariabler](../setup/environment-variables.md)
 
 </div>
 
 :::warning
-LessonsApp krever Node.js 22 eller nyere. Tidligere versjoner støttes ikke.
+LessonsApp krever Node.js 24 eller nyere (se `.nvmrc`). Tidligere versjoner støttes ikke.
 :::
 
 ## Oppsett

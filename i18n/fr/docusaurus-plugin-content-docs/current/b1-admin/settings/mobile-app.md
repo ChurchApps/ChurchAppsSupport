@@ -13,7 +13,7 @@ La page Paramètres de l'application mobile vous permet de configurer les onglet
 
 ## Vidéo de formation {#training-video}
 
-<YouTube id="7x2CQG_pH6o" title="Personnaliser l'application des membres de votre église dans B1" />
+<YouTube id="7x2CQG_pH6o" title="Personnaliser l'application des membres de votre église dans B1" next="Connecter des intégrations dans B1" nextUrl="/docs/b1-admin/integrations" />
 
 :::info
 Les onglets configurés ici apparaissent dans l'application B1, que les membres peuvent [installer comme application web progressive (PWA)](../../b1-church/getting-started/installing-pwa.md). Partagez la page d'installation de votre église — `https://yourchurchname.b1.church/mobile/install` — avec vos membres ; elle les guide pour installer l'application sur leur appareil, sans téléchargement depuis l'App Store ou Google Play. La zone **Lien d'installation** en haut de la page Portail des membres vous donne ce lien et un code QR (voir [Partager le lien d'installation](#sharing-the-install-link)).

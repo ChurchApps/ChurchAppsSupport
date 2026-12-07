@@ -13,7 +13,7 @@ Le portail des membres de B1.church est une application web conçue d'abord pour
 
 ## Vidéo de présentation {#tour-video}
 
-<YouTube id="8XKRZvvAbXg" title="Visite de l'application membre B1.church" next="Visite de B1 Check-In" nextUrl="/docs/b1-checkin" />
+<YouTube id="TKZAHuWOQI0" title="Visite de l'application membre B1.church" next="Visite de B1 Check-In" nextUrl="/docs/b1-checkin" />
 
 <div class="prereqs">
 <h4>Avant de commencer</h4>

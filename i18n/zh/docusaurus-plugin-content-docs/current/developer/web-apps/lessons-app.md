@@ -1,6 +1,6 @@
 ---
 title: "LessonsApp"
-description: "在 Node.js 22+ 上本地设置 LessonsApp Next.js 课程编辑器，将其指向本地 LessonsApi，并了解其构建过程和 S3/CloudFront 部署方式。"
+description: "在 Node.js 24+ 上本地设置 LessonsApp Next.js 课程编辑器，将其指向本地 LessonsApi，并了解其构建过程和 S3/CloudFront 部署方式。"
 ---
 
 # LessonsApp
@@ -14,13 +14,13 @@ LessonsApp 是 [Lessons.church](https://lessons.church) 的课程内容管理应
 <div class="prereqs">
 <h4>开始之前</h4>
 
-- 安装 **Node.js 22+** 和 **Git** —— 参见[前置条件](../setup/prerequisites.md)
+- 安装 **Node.js 24+** 和 **Git** —— 参见[前置条件](../setup/prerequisites.md)
 - 配置您的 API 目标（本地 LessonsApi）—— 参见[环境变量](../setup/environment-variables.md)
 
 </div>
 
 :::warning
-LessonsApp 需要 Node.js 22 或更高版本。不支持更早的版本。
+LessonsApp 需要 Node.js 24 或更高版本（参见 `.nvmrc`）。不支持更早的版本。
 :::
 
 ## 设置

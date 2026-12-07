@@ -1,6 +1,6 @@
 ---
 title: "LessonsApp"
-description: "Node.js 22+ पर LessonsApp Next.js पाठ संपादक को लोकल रूप से सेट करें, इसे लोकल LessonsApi से जोड़ें, और इसके बिल्ड व S3/CloudFront डिप्लॉयमेंट को समझें।"
+description: "Node.js 24+ पर LessonsApp Next.js पाठ संपादक को लोकल रूप से सेट करें, इसे लोकल LessonsApi से जोड़ें, और इसके बिल्ड व S3/CloudFront डिप्लॉयमेंट को समझें।"
 ---
 
 # LessonsApp
@@ -14,13 +14,13 @@ LessonsApp, [Lessons.church](https://lessons.church) के लिए lesson con
 <div class="prereqs">
 <h4>शुरू करने से पहले</h4>
 
-- **Node.js 22+** और **Git** इंस्टॉल करें -- [Prerequisites](../setup/prerequisites.md) देखें
+- **Node.js 24+** और **Git** इंस्टॉल करें -- [Prerequisites](../setup/prerequisites.md) देखें
 - अपना API target कॉन्फ़िगर करें (local LessonsApi) -- [Environment Variables](../setup/environment-variables.md) देखें
 
 </div>
 
 :::warning
-LessonsApp को Node.js 22 या उसके बाद का संस्करण चाहिए। पुराने संस्करण समर्थित नहीं हैं।
+LessonsApp को Node.js 24 या उसके बाद का संस्करण चाहिए (देखें `.nvmrc`)। पुराने संस्करण समर्थित नहीं हैं।
 :::
 
 ## Setup

@@ -82,7 +82,7 @@ POST /attendance/visits/checkin ──▶ { securityCode, streaks }
 
 B1Admin 通过一个列定义渲染这些字段：`B1Admin/src/attendance/checkinDetails.ts`（`checkinDetailColumns`：Checked In、Checked In By、Checked Out、Picked Up By）。`visibleCheckinColumns()` 始终显示 Checked In，并且仅当某一行有值时才加入其他列。它被以下页面共用：场次名册（`groups/components/SessionAttendance.tsx`，同时会将这些列加入 CSV，将时间格式化为时钟格式，并将 `checkedOutBy` 重命名为 `pickedUpBy`）、人员历史（`people/components/PersonAttendance.tsx`），以及出勤页面的**今日**房间名册（`attendance/components/RoomRosterDialog.tsx`）。名册会加载 `GET /attendance/sessions?groupId=`，保留日期为今天（以浏览器本地日期为准）的场次，获取每个场次的 visitSessions，通过 `GET /membership/people/ids` 解析姓名，按 `checkinTime` 排序，并根据没有 `checkoutTime` 的行汇总出 `"{checkedIn} checked in, {stillHere} not picked up yet"`；只有当今天的场次跨越多个礼拜时间时，才会出现礼拜时间列。
 
-每条保存的到访记录还会触发一个 `attendance.recorded` webhook。读取端 `GET /attendance/visits/checkin` 会返回这些人员自**最近一次记录日期**起的到访记录——如果该日期是上一周，则会去掉 ID，因此客户端收到的是上周房间选择的预填副本，保存后将作为新记录写入。
+每条保存的到访记录还会触发一个 `attendance.recorded` webhook。读取端 `GET /attendance/visits/checkin` 会返回这些人员自**最近一次记录日期**起的到访记录——如果该日期是上一周，则会去掉 ID，因此客户端收到的是上周房间选择的预填副本，保存后将作为新记录写入。`VisitController.dropClosedTemplateSessions()` 会先从这些较早日期的模板中剔除其小组为 `checkinClosed` 状态、或其礼拜时段的签到窗口当前已关闭的场次，以免一条记住的选择导致整批签到被拒绝。当天的到访记录则保持完整。
 
 ### 离场
 
@@ -125,7 +125,7 @@ B1Admin 通过一个列定义渲染这些字段：`B1Admin/src/attendance/checki
 
 `CheckinGateHelper.evaluate()`（`Api/src/modules/attendance/helpers/CheckinGateHelper.ts`）在 `postCheckin` 保存之前运行（该端点非事务性，因此"先门控后保存"是正确性的保障机制）。它会按目标小组加载当前的在场人数（`VisitRepo.countActiveByGroupToday`），并通过会员模块网关加载小组配置，然后对违规情况进行分类：
 
-- **严重（始终阻止）：** `checkinClosed`、`当前人数 + 即将签到人数 > capacity`、访客人数超过 `guestCapacity`。整个批次会被拒绝，并返回 `409 { error: "capacity", groups: [{ groupId, groupName, reason }] }`——自助机会显示所指明的房间。
+- **严重（始终阻止）：** `checkinClosed`（仅针对新到达的人员：该人员当天已持有的场次不会触发此规则，因此在工作人员关闭房间后，家庭重新提交其现有到访记录时不会被拒绝）、`当前人数 + 即将签到人数 > capacity`、访客人数超过 `guestCapacity`。整个批次会被拒绝，并返回 `409 { error: "capacity", groups: [{ groupId, groupName, reason }] }`——自助机会显示所指明的房间。
 - **比例（警告或阻止）：** 将非志愿者人员签入某房间时，若 `志愿者人数 < minVolunteers`、完全没有志愿者，或 `儿童人数 > 志愿者人数 × volunteerRatio`。严重程度由教会的 `ratioEnforcement` 设置决定（默认为 `"warn"`，可选 `"block"`，在 B1Admin 的 Manage Church → Check-In（管理教会 → 签到）中编辑，`CheckinSettingsEdit.tsx`）。警告模式下会返回 `409 { warning: true, error: "ratio", … }`，除非客户端携带 `acknowledgeWarnings=true` 重新提交——这次重新提交即是自助机上工作人员确认覆盖的方式。
 
 ### 签到窗口排期 {#scheduled-check-in-windows}
@@ -189,7 +189,7 @@ index（启动/自动登录）→ selectChurch → services ──▶ lookup ─
 
 - **设置** —— `/attendance`（`B1Admin/src/attendance/AttendancePage.tsx`）渲染结构树，并创建礼拜（`ServiceEdit.tsx`）和礼拜时间（`ServiceTimeEdit.tsx`）。校区数据通过 `useCampuses()` 钩子从会员模块获取。
 - **手动出勤**位于小组一侧，而非出勤板块：`B1Admin/src/groups/components/GroupSessionsTab.tsx` 创建场次（`POST /attendance/sessions`；添加时，`SessionEdit.tsx` 可以为与所选礼拜时间共享的每个其他小组各创建一个场次，并跳过在该日期已有场次的小组），并通过 `POST /attendance/visitsessions/log` 标记人员出席，该接口会为该人员和场次查找或创建到访记录。小组负责人无需 `attendance.edit` 权限即可为自己的小组录入出勤——控制器会检查 `au.leaderGroupIds`。
-- **报表**——出勤趋势和小组出勤是服务器端定义的报表（`B1Admin/src/components/reporting/ReportWithFilter.tsx` 对接 ReportingApi；定义位于 `Api/reports/*.json`）。两者都接受 `startDate`/`endDate`（结束日期包含在内）；趋势报表默认为一年前至今，并增加一个每周的 `sessionDates` 列；屏幕上的小组出勤树包含每条到访记录的 `checkinTime` 以及人员的 `membershipStatus`。小组出勤的 CSV 来自配套的 `groupAttendanceDownload` 报表，由 `GroupAttendanceDownloadHelper` 透视为每位小组成员一行，每个带日期的场次一列（标记出席/缺席）；个人历史记录则通过 `GET /attendance/attendancerecords?personId=` 获取（`B1Admin/src/people/components/PersonAttendance.tsx`）。
+- **报表**——出勤趋势和小组出勤是服务器端定义的报表（`B1Admin/src/components/reporting/ReportWithFilter.tsx` 对接 ReportingApi；定义位于 `Api/reports/*.json`）。两者都接受 `startDate`/`endDate`（结束日期包含在内）；趋势报表默认为一年前至今，并增加一个每周的 `sessionDates` 列；屏幕上的小组出勤树包含每条到访记录的 `checkinTime` 以及人员的 `membershipStatus`。小组出勤的 CSV 来自配套的 `groupAttendanceDownload` 报表，由 `GroupAttendanceDownloadHelper` 透视为每位小组成员或已签到参与者一行（`groupMembers` 与到访记录中 `personId` 的并集，每个小组每人一次），每个带日期的场次一列（标记出席/缺席），并为重复的场次名称编号（` #2`），以免一列覆盖另一列；个人历史记录则通过 `GET /attendance/attendancerecords?personId=` 获取（`B1Admin/src/people/components/PersonAttendance.tsx`）。
 
 ## 标签打印
 

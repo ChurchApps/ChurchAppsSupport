@@ -602,7 +602,7 @@ GET /content/bibles/de4e12af7f28f599-02/verses/GEN.1.1-GEN.1.3
 | GET | `/:id` | JWT | — | ID로 편곡 가져오기 |
 | GET | `/song/:songId` | JWT | Content.Edit | 찬양곡의 편곡 가져오기 |
 | GET | `/songDetail/:songDetailId` | JWT | Content.Edit | 찬양곡 상세 정보의 편곡 가져오기 |
-| GET | `/` | JWT | Content.Edit | 모든 편곡 목록 |
+| GET | `/` | JWT | Content.Edit | 모든 편곡 목록. 가사를 제외하려면 `?summary=1`을 추가하세요(찬양 페이지 내보내기에서 사용됩니다. 큰 라이브러리의 전체 목록은 6 MB 응답 제한을 넘을 수 있기 때문입니다) |
 | POST | `/` | JWT | Content.Edit | 편곡 생성 또는 업데이트(일괄) |
 | POST | `/freeShow/missing` | JWT | — | 교회에 없는 FreeShow ID 찾기. 본문: `{ freeShowIds: string[] }` |
 | DELETE | `/:id` | JWT | Content.Edit | 편곡 삭제(키도 삭제. 남은 편곡이 없으면 찬양곡도 삭제) |

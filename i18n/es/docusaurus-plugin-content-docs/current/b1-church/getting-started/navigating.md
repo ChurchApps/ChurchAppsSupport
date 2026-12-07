@@ -13,7 +13,7 @@ El portal de miembros de B1.church es una aplicación web pensada primero para t
 
 ## Video del recorrido {#tour-video}
 
-<YouTube id="8XKRZvvAbXg" title="Recorrido por la aplicación de miembros de B1.church" next="Recorrido por B1 Check-In" nextUrl="/docs/b1-checkin" />
+<YouTube id="TKZAHuWOQI0" title="Recorrido por la aplicación de miembros de B1.church" next="Recorrido por B1 Check-In" nextUrl="/docs/b1-checkin" />
 
 <div class="prereqs">
 <h4>Antes de comenzar</h4>

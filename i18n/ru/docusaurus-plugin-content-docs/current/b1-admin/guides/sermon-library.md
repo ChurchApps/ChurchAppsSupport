@@ -13,7 +13,7 @@ description: "Импортируйте проповеди с YouTube или Vime
 
 ## Обучающее видео {#training-video}
 
-<YouTube id="b3B3A25g2Sk" title="Создание медиатеки проповедей в B1" next="Настройка прямой трансляции в B1" nextUrl="/docs/b1-admin/sermons/live-streaming" />
+<YouTube id="WTcIuhBs9ck" title="Создание медиатеки проповедей в B1" next="Настройка прямой трансляции в B1" nextUrl="/docs/b1-admin/sermons/live-streaming" />
 
 <div class="prereqs">
 <h4>Прежде чем начать</h4>
