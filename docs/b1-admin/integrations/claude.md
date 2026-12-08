@@ -32,7 +32,7 @@ Works on the Claude website, the Claude desktop app, and the Claude phone app �
 ### Step 1 — Open Claude's connector settings
 
 1. Go to [claude.ai](https://claude.ai) and sign in (or create a free account).
-2. Click your name in the bottom-left corner, then **Customize** → **Connectors**.
+2. Click your name in the bottom-left corner, then **Customize** → **Connectors**. If you don't see it, click **Plugins** in the left menu instead.
 
 ### Step 2 — Add B1
 

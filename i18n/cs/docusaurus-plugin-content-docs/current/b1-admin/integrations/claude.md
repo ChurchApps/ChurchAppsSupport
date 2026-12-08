@@ -32,7 +32,7 @@ Funguje na webu Claude, v desktopové aplikaci Claude i v mobilní aplikaci Clau
 ### Krok 1 — Otevřete nastavení konektorů Claude
 
 1. Přejděte na [claude.ai](https://claude.ai) a přihlaste se (nebo si vytvořte bezplatný účet).
-2. Klikněte na své jméno v levém dolním rohu a poté na **Customize** → **Connectors**.
+2. Klikněte na své jméno v levém dolním rohu a poté na **Customize** → **Connectors**. Pokud tuto možnost nevidíte, klikněte místo toho na **Plugins** v levém menu.
 
 ### Krok 2 — Přidejte B1
 
