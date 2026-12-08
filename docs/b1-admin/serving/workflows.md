@@ -98,7 +98,7 @@ Automated actions run only when a card arrives through the normal flow -- when i
 
 ### Sending email
 
-Choose **Send Email**, pick one of your email templates, and optionally type a custom subject. When a card enters the step, the person receives that email automatically. (If the person has no email address on file, the step simply skips this action.) [Merge fields](../settings/email-templates.md#merge-fields) in the template, such as `{{firstName}}` or `{{donorNumber}}`, are filled in with the person's own details. If a **Donation · Created** trigger started the workflow, the gift fields `{{amount}}`, `{{giftDate}}`, `{{fund}}`, and `{{receipt}}` are filled in from that gift, even on steps that run after a Wait. See [Gift merge fields](../settings/email-templates.md#gift-merge-fields).
+Choose **Send Email**, pick one of your email templates, and optionally type a custom subject. When a card enters the step, the person receives that email automatically. (If the person has no email address on file, the step simply skips this action, unless you turn on the [head of household fallback](#head-of-household-fallback).) [Merge fields](../settings/email-templates.md#merge-fields) in the template, such as `{{firstName}}` or `{{donorNumber}}`, are filled in with the person's own details. If a **Donation · Created** trigger started the workflow, the gift fields `{{amount}}`, `{{giftDate}}`, `{{fund}}`, and `{{receipt}}` are filled in from that gift, even on steps that run after a Wait. See [Gift merge fields](../settings/email-templates.md#gift-merge-fields).
 
 When the email goes out, the card's history records **Email sent**. If it can't be sent -- for example, because your church's email isn't approved yet or the daily limit has been reached -- no "Email sent" entry is added.
 
@@ -129,6 +129,19 @@ Choose **Send Text** and type the **Text message** (up to 1,600 characters). If 
 :::warning
 Texts are sent through your church's own [texting provider](../settings/church-settings.md#texting). If no provider is connected, the action editor warns *"No texting provider is set up"* and texts will not send.
 :::
+
+### Sending to the head of household {#head-of-household-fallback}
+
+Children and other family members often have no email address or mobile phone of their own, so a birthday or anniversary greeting would never reach them. **Send Email** and **Send Text** each have a checkbox, **If the person has no email or mobile phone, send to the head of household**. It is off by default.
+
+When it is on and the person on the card has **neither** an email address **nor** a mobile phone, the email or text goes to the person marked **Head** in their household instead. Merge fields such as `{{firstName}}` still use the family member's own name, so the greeting reads as theirs.
+
+- The card's history records **Email sent to head of household** or **Text sent to head of household**, followed by the head's name.
+- If the person has an email but no mobile phone (or the other way round), nothing changes: they get what they can receive, and the other action is skipped as usual.
+- If the household has no head, or the head has no email (for email) or no mobile phone (for text), the card's history records **Email skipped: no email** or **Text skipped: no mobile phone**. A head who has opted out of texts is skipped with **Text skipped: opted out**.
+- The head's own card never falls back to anyone else.
+
+The setting is per action, so you can turn it on for a birthday greeting and leave it off for messages meant only for the person, such as a giving thank-you.
 
 ### Setting a field {#setting-a-field}
 
