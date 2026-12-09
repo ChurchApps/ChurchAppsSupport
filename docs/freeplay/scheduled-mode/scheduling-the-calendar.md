@@ -91,7 +91,7 @@ If two schedules overlap, the form shows a warning: **Overlaps another schedule.
 
 ## How Screens Pick Up Changes
 
-Paired screens download everything scheduled for the next 7 days, and they check for changes about every 5 minutes while they're playing, and each time FreePlay starts. You don't need to touch the TV after you edit the calendar. To see when a screen has everything it needs, check **Ready through** on the [Screens page](./managing-screens.md).
+Paired screens download everything scheduled for the next 7 days. They check FreePlay Admin for calendar, playlist, and plan changes about every 5 minutes. Content inside connected third-party providers refreshes whenever FreePlay starts or wakes up, every 15 minutes while actively playing a scheduled provider folder (such as a Dropbox or Google Drive signage folder), every 4 hours when idle or playing playlists/plans, or within 5 minutes after clicking **Sync now** on a screen or group in FreePlay Admin. You don't need to touch the TV after you edit the calendar. To see when a screen has everything it needs, check **Ready through** on the [Screens page](./managing-screens.md).
 
 ## Related Articles
 

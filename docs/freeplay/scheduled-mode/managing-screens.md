@@ -49,6 +49,7 @@ Click a screen's label to open its page. On the left:
 - The screen's label, device model, and FreePlay version, with pills for its group and its mode
 - A status line: **Online · last seen 2 min ago**, **Offline · last seen 3 hr ago**, or **N files missing · last seen ...**
 - **Present in browser** (scheduled screens only) - Play this screen's calendar full screen in your browser, as it would look on the TV. See [Presenting from a Browser](./scheduled-playback.md#presenting-from-a-browser)
+- **Sync now** (scheduled screens only) - Tell the TV to pull fresh content from connected third-party providers (such as newly dropped Dropbox or Google Drive files) on its next 5-minute check-in
 - **Edit** - Change the label, group, or mode
 - **More** > **Unpair** - Disconnect the TV. It goes back to showing a pairing code
 - **Paired** - The date the TV was paired
