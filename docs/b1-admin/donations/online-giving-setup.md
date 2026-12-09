@@ -67,12 +67,12 @@ Donors on the public giving page can check **Give anonymously**. An anonymous gi
 
 ## Failed Recurring Gifts
 
-When a recurring gift on Stripe fails (an expired or declined card, for example), the failed charge appears under **Donations > Failed Gifts** with the donor, amount, date and the reason the gateway gave. Click **Retry** to attempt the charge again once the donor has updated their payment method.
+When a recurring gift on Stripe or Kingdom Funding fails (an expired or declined card, for example), the failed charge appears under **Donations > Failed Gifts** with the donor, amount, date and the reason the gateway gave. Click **Retry** to attempt the charge again once the donor has updated their payment method.
 
 B1 also emails the donor when the charge fails, and again three and seven days later if it has still not gone through, with a link to update their payment method in B1.church. See [Failed Recurring Gifts](failed-gifts.md) for the page, the emails, and the **Failed events** panel on the Batches page.
 
 :::info
-If your church set up Stripe before this feature existed, open **Settings** > **Giving**, click edit, and click **Save** once. That refreshes the Stripe webhook so failed charges are reported to B1.
+If your church set up Stripe before this feature existed, open **Settings** > **Giving**, click edit, and click **Save** once. That refreshes the Stripe webhook so failed charges are reported to B1. On Kingdom Funding, check that the webhook in the Kingdom Funding control panel sends failed transactions too, not only successful ones.
 :::
 
 ## Lost Card Disputes (Stripe)
@@ -168,10 +168,10 @@ Kingdom Funding integration is currently in beta. Contact your B1 account repres
 3. In B1 Admin, go to **Settings**, open the **Giving** section and click edit.
 4. Set the **Provider** to **Kingdom Funding**.
 5. Paste the keys into the **Tokenization Key** and **Source Key** fields.
-6. Enter the **Webhook Key** (the webhook signing secret from the Kingdom Funding control panel), and copy the webhook URL shown under the provider into your Kingdom Funding settings so Kingdom Funding can notify B1 of completed transactions.
+6. Enter the **Webhook Key** (the webhook signing secret from the Kingdom Funding control panel), and copy the webhook URL shown under the provider into your Kingdom Funding settings so Kingdom Funding can notify B1 of completed transactions. Turn on both successful and failed transaction events, so declined recurring gifts show up under [Failed Gifts](failed-gifts.md).
 7. Click **Save**.
 
-Once connected, members will see a card/bank toggle on the donation page and can give by credit card or ACH transfer.
+Once connected, members will see a card/bank toggle on the donation page and can give by credit card or ACH transfer. If a gift ever shows in Kingdom Funding but not in B1, use [Import Missing Gifts](stripe-import.md) to bring it in.
 
 ## PayPal and Venmo Buttons
 
@@ -197,6 +197,6 @@ Donors complete their payment in a secure Paystack window and can pick card, mob
 ## Next Steps
 
 - Look up any field in **Settings > Giving** in the [Giving Settings Reference](giving-settings.md)
-- Use [Stripe Import](stripe-import.md) to pull online transactions into B1 Admin if they are not syncing automatically
+- Use [Import Missing Gifts](stripe-import.md) to pull Stripe or Kingdom Funding transactions into B1 Admin if they are not syncing automatically
 - Check your [Donation Reports](donation-reports.md) to verify that online donations are appearing correctly
 - Generate [Giving Statements](giving-statements.md) that include both online and offline donations

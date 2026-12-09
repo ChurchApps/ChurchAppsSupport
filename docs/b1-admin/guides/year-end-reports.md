@@ -20,13 +20,13 @@ Walk through the year-end process of finalizing your donation records, verifying
 
 </div>
 
-## Step 1: Import Final Stripe Transactions
+## Step 1: Import Final Online Transactions
 
 Make sure all online donations from the end of the year are in your system.
 
-Follow the [Stripe Import](../donations/stripe-import.md) guide to:
+Follow the [Import Missing Gifts](../donations/stripe-import.md) guide to:
 
-1. In the [Jump menu](../introduction.md#getting-around-with-the-jump-menu), choose **Donations > Stripe Import** (it appears only when your giving provider is Stripe)
+1. In the [Jump menu](../introduction.md#getting-around-with-the-jump-menu), choose **Donations > Import Missing Gifts** (it appears only when your giving provider is Stripe or Kingdom Funding)
 2. Set the **Start Date** and **End Date** to cover the end of the year (e.g., December 1 - December 31)
 3. Click **Preview** first to review, then **Import Missing** to finalize
 
@@ -87,7 +87,7 @@ Your year-end giving reports are complete. Donors have their tax-deductible stat
 
 ## Related Articles
 
-- [Stripe Import](../donations/stripe-import.md) — import online transactions
+- [Import Missing Gifts](../donations/stripe-import.md) — import online transactions
 - [Donation Reports](../donations/donation-reports.md) — view giving trends and totals
 - [Funds](../donations/funds.md) — manage funds and tax-deductible settings
 - [Giving Statements](../donations/giving-statements.md) — generate year-end statements, and see [what's on a statement](../donations/giving-statements.md#whats-on-a-statement)

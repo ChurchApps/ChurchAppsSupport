@@ -15,13 +15,13 @@ When a donor's scheduled gift cannot be charged -- an expired card, a declined p
 <h4>Before You Begin</h4>
 
 - You need the **View Donations** permission to open **Failed Gifts**, and **Edit Donations** to use **Retry**
-- Failed charges are reported by Stripe webhooks. If your church connected Stripe before this feature existed, open **Settings**, click edit on **Giving**, and click **Save** once to refresh the webhook (see [Online Giving Setup](online-giving-setup.md#failed-recurring-gifts))
+- Failed charges are reported by your gateway's webhook (Stripe or Kingdom Funding). If your church connected Stripe before this feature existed, open **Settings**, click edit on **Giving**, and click **Save** once to refresh the webhook. On Kingdom Funding, make sure the webhook in the Kingdom Funding control panel sends failed transactions as well as successful ones (see [Online Giving Setup](online-giving-setup.md#failed-recurring-gifts))
 
 </div>
 
 ## How a Gift Ends Up Here
 
-Each time Stripe tries to collect a recurring gift and the payment fails, it tells B1, and B1 saves a donation with the status **Failed** for that attempt. Failed gifts are kept out of batch totals, the Summary dashboard, fund totals, campaign progress, and giving statements, so your reports only count money that arrived. Only Stripe reports failed recurring charges to B1; one-time gifts that are declined at checkout never become a record.
+Each time Stripe or Kingdom Funding tries to collect a recurring gift and the payment fails, it tells B1, and B1 saves a donation with the status **Failed** for that attempt. Failed gifts are kept out of batch totals, the Summary dashboard, fund totals, campaign progress, and giving statements, so your reports only count money that arrived. Only Stripe and Kingdom Funding report failed recurring charges to B1; one-time gifts that are declined at checkout never become a record. On Kingdom Funding, a failed charge is recorded only when B1 can tell which donor's saved payment method it was, since without a donor there is no one to email and nothing to retry.
 
 ## The Failed Gifts Page
 
@@ -33,13 +33,13 @@ Each row shows:
 - **Amount** -- in the currency the gift was attempted in
 - **Date** -- the date of the failed attempt
 - **Gateway Message** -- the reason the gateway gave, such as the card issuer's decline message. Long messages are shortened; hover to read the whole text
-- **Retry** -- a button for people with **Edit Donations**, shown when your gateway can retry (Stripe)
+- **Retry** -- a button for people with **Edit Donations**, shown when your gateway can retry (Stripe or Kingdom Funding)
 
 When nothing is outstanding the page says "No failed recurring gifts."
 
 ## Retrying a Charge
 
-Once the donor has fixed the problem -- updated their card in B1.church, or you have added a new payment method for them (see [Managing a Donor's Payment Methods](person-giving.md#managing-a-donors-payment-methods)) -- click **Retry** on the row. B1 asks Stripe to collect the open invoice again.
+Once the donor has fixed the problem -- updated their card in B1.church, or you have added a new payment method for them (see [Managing a Donor's Payment Methods](person-giving.md#managing-a-donors-payment-methods)) -- click **Retry** on the row. On Stripe, B1 asks Stripe to collect the open invoice again. On Kingdom Funding, B1 charges the donor's saved card or bank account once for the gift's amount.
 
 - If the charge goes through, the gift's status changes to **Complete**, it leaves this list, and it counts in totals and statements like any other gift.
 - If the charge is declined again, the row stays and a message appears at the top of the page: "The retry was declined.  Ask the donor to update their payment method." (or the gateway's own error).
@@ -76,7 +76,7 @@ Bank (ACH) gifts take a few days to settle. While Stripe is waiting, the gift ap
 
 ## Related Articles
 
-- [Online Giving Setup](online-giving-setup.md) -- connecting Stripe and refreshing its webhook
+- [Online Giving Setup](online-giving-setup.md) -- connecting Stripe or Kingdom Funding and setting up the webhook
 - [Giving on a Person's Record](person-giving.md) -- change a donor's recurring gift or payment methods
 - [Donation Batches](batches.md) -- where the **Failed events** panel lives
 - [Recording Donations](recording-donations.md#gift-statuses) -- what **Pending**, **Refunded**, and **Failed** mean on a gift

@@ -88,13 +88,13 @@ Members who log in can save payment methods, set up recurring donations, and vie
 
 Keep your donation records current and generate reports throughout the year.
 
-1. Online gifts are recorded automatically. Use [Stripe Import](../donations/stripe-import.md) to catch any Stripe transactions that didn't sync — click **Preview** to see what's missing, then **Import Missing**
+1. Online gifts are recorded automatically. Use [Import Missing Gifts](../donations/stripe-import.md) to catch any Stripe or Kingdom Funding transactions that didn't sync — click **Preview** to see what's missing, then **Import Missing**
 2. [View donation reports](../donations/donation-reports.md) under **Donations > Summary** to track giving trends and totals by fund
 3. Check **Donations > Failed Gifts** for recurring gifts whose card was declined, and click **Retry** once the donor updates their payment method
 4. [Generate year-end giving statements](../donations/giving-statements.md) for your donors' tax records
 
 :::tip
-Run a Stripe Import preview before closing each month so your records match Stripe. See the [Year-End Reports Guide](./year-end-reports.md) for the full year-end process.
+Run an Import Missing Gifts preview before closing each month so your records match your gateway. See the [Year-End Reports Guide](./year-end-reports.md) for the full year-end process.
 :::
 
 ## You're Done!
@@ -108,7 +108,7 @@ Your church is now accepting online donations. Members can give through your web
 - [Failed Recurring Gifts](../donations/failed-gifts.md) — what happens when a recurring card declines
 - [Batches](../donations/batches.md) — organize donations into groups
 - [Recording Donations](../donations/recording-donations.md) — manually enter cash and check donations
-- [Stripe Import](../donations/stripe-import.md) — pull online transactions into B1 Admin
+- [Import Missing Gifts](../donations/stripe-import.md) — pull online transactions into B1 Admin
 - [Donation Reports](../donations/donation-reports.md) — view giving trends and totals
 - [Giving Statements](../donations/giving-statements.md) — generate year-end tax statements
 - [Making Donations](../../b1-church/giving/making-donations.md) — the member giving experience on B1.church and in the B1 App
