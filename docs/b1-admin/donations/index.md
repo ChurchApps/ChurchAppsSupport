@@ -39,9 +39,9 @@ The **[Giving Statements](giving-statements.md)** page generates year-end giving
 
 **[Failed Gifts](failed-gifts.md)** lists recurring online gifts the payment gateway could not collect, with the donor, amount, date and the gateway's message, and a **Retry** button. B1 reminds the donor by email while the gift is unpaid.
 
-### Stripe Import
+### Import Missing Gifts
 
-If you accept online donations through Stripe, the **[Stripe Import](stripe-import.md)** tool lets you pull those transactions into B1 Admin so everything is in one system.
+If you accept online donations through Stripe or Kingdom Funding, the **[Import Missing Gifts](stripe-import.md)** tool lets you pull in gifts the gateway received but B1 Admin never recorded, so everything is in one system.
 
 ## Giving on a Person's Record
 
@@ -65,7 +65,7 @@ Access to the Donations section is controlled by the **Donations** permissions i
 | Add batches and enter gifts into open batches | **Enter Donations** (or **Edit Donations**) |
 | Close or reopen a batch, delete a batch, edit funds and campaigns, add pledges, refund, **Log a gift**, give on a donor's behalf | **Edit Donations** |
 | **Failed Gifts** page | **View Donations**; **Retry** needs **Edit Donations** |
-| **Stripe Import** | **Edit Donations**, and the church's provider must be Stripe |
+| **Import Missing Gifts** | **Edit Donations**, and the church's provider must be Stripe or Kingdom Funding |
 | Giving on a person record | **View Donations**; **Log a gift** needs **Edit Donations** |
 | **Settings > Giving** and **Giving privacy** | **Edit Settings** |
 
@@ -87,5 +87,5 @@ If you are new to donations in B1 Admin, start by [setting up your funds](funds.
 - [Giving Settings Reference](giving-settings.md) -- every field under Settings > Giving
 - [Failed Recurring Gifts](failed-gifts.md) -- retry declined recurring charges and follow up with donors
 - [Multi-Currency Support](multi-currency.md) -- gifts and totals in more than one currency
-- [Stripe Import](stripe-import.md) -- import online transactions
+- [Import Missing Gifts](stripe-import.md) -- import online transactions
 - [Donation Reports](donation-reports.md) -- view and filter donation summaries

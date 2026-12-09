@@ -47,13 +47,13 @@ Your new batch appears in the list, ready for you to add donations.
 - **Sort** -- use the column headers to sort batches by name or date.
 - **Export** -- click **Export** at the top of the page to download the batches shown as a spreadsheet (CSV).
 - **Failed events** -- if your payment gateway has reported problems, a **Failed events** button (with the number of unresolved events) appears at the top of the page. Click it to show or hide the list of events below the batches, where you can mark each one resolved. See [Failed Gateway Events on the Batches Page](failed-gifts.md#failed-gateway-events-on-the-batches-page).
-- **Import from Stripe** -- click **Import missing Stripe transactions** at the top of the page to open the [Stripe Import](stripe-import.md) tool. The button only appears when your church's giving gateway is Stripe.
+- **Import missing gifts** -- click **Import missing gifts** at the top of the page to open the [Import Missing Gifts](stripe-import.md) tool. The link only appears when your church's giving gateway is Stripe or Kingdom Funding.
 
 ## Who Entered Each Gift
 
 Each gift typed into a batch shows **Entered by** and the person's name under the donor's name, so you can tell who entered it without a signature sheet. B1 records this automatically from whoever is signed in, and editing the gift later doesn't change it. Gifts brought in with **Import CSV** show the person who ran the import.
 
-Online gifts, gifts added by the [Stripe Import](stripe-import.md) tool, and gifts entered before this was added in November 2026 don't show a name.
+Online gifts, gifts added by the [Import Missing Gifts](stripe-import.md) tool, and gifts entered before this was added in November 2026 don't show a name.
 
 Under each gift's date, **Entered** shows the date and time the gift was saved into B1, for example when a gift dated Sunday was typed in on Monday morning. The printed batch shows the same line.
 
@@ -112,6 +112,6 @@ Name your batches consistently so they are easy to find later. Including the dat
 
 ## Next Steps
 
-Once you have a batch, see [Recording Donations](recording-donations.md) to learn how to add individual donations to it. You can also [import Stripe transactions](stripe-import.md) to automatically create batches from online giving.
+Once you have a batch, see [Recording Donations](recording-donations.md) to learn how to add individual donations to it. You can also [import missing gifts](stripe-import.md) from Stripe or Kingdom Funding.
 
 Looking for the **Batches** page under **Settings**? That one tracks bulk people and group changes and imports so they can be undone; see [Batches (Settings)](../settings/batches.md).

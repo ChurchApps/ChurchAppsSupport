@@ -81,7 +81,7 @@ The **Donations** section has these permissions:
 
 - **View Donation Summaries** -- see the Donations section, including the Summary, Batches, Funds, Campaigns, and Giving Statements pages.
 - **View Donations** -- see individual donations, such as the gifts inside a batch, and the [Failed Gifts](../donations/failed-gifts.md) page.
-- **Edit Donations** -- full control: add, edit, and delete donations and batches, [close and reopen batches](../donations/batches.md#closing-and-reopening-a-batch), retry failed gifts, and run [Stripe Import](../donations/stripe-import.md).
+- **Edit Donations** -- full control: add, edit, and delete donations and batches, [close and reopen batches](../donations/batches.md#closing-and-reopening-a-batch), retry failed gifts, and run [Import Missing Gifts](../donations/stripe-import.md).
 - **Enter Donations** -- add batches, open them, and enter, edit, or delete donations, but only in batches that are still open. People with only this permission do not see closed batches, cannot delete batches, close or reopen them, print or export the batch list, or change gifts that came in through online giving.
 - **Edit Settings** -- manage donation settings.
 
