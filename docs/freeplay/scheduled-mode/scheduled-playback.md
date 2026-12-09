@@ -24,7 +24,7 @@ Once a TV is paired to a calendar, FreePlay runs it for you. It downloads the we
 - **Opens straight to the schedule** - When a paired TV starts FreePlay, it goes directly to the scheduled player
 - **Downloads ahead** - FreePlay downloads every file scheduled for the next 7 days, plus the default loop, and plays from those downloads. The default loop and the next three days come first
 - **Plays by the clock** - At each scheduled start time the screen switches to that content. When nothing is scheduled, it plays the group's default loop
-- **Checks for changes** - FreePlay checks FreePlay Admin for calendar changes about every 10 minutes while it plays, and again whenever the app starts. It downloads anything new and deletes files that are no longer on the calendar
+- **Checks for changes** - FreePlay checks FreePlay Admin for calendar changes about every 5 minutes while it plays, and again whenever the app starts. It downloads anything new and deletes files that are no longer on the calendar
 - **Skips what isn't there yet** - An item whose file hasn't finished downloading is skipped until it arrives
 - **Fixes bad files** - If a downloaded file won't play, FreePlay takes it out of rotation and downloads it again
 - **Reports back** - After each check the TV tells FreePlay Admin what it's playing, how much is downloaded, and how much storage is free, which is what the **Screens** page shows
@@ -58,7 +58,7 @@ To go back to the schedule after browsing, press **Back** on the remote from the
 | Remote Button | Action |
 |---|---|
 | **Select** | Open the info panel |
-| **Play/Pause** | Pause or resume. A play icon shows while paused |
+| **Play/Pause** (or **Pause** / **Play**) | Pause or resume (works with both combined and separate Play/Pause buttons on Google TV and HDMI-CEC remotes). A play icon shows while paused |
 | **Right arrow** | Next slide or video |
 | **Left arrow** | Previous slide or video |
 | **Up arrow** | Open the slide overview to jump to any slide |
@@ -72,17 +72,19 @@ Next and previous stay within the content that's playing now. They only wrap aro
 
 Press **Up** to open the slide overview. It shows every item in the current playlist or lesson, with the one on screen marked **NOW PLAYING**. Move to the one you want and press **Select** to jump straight to it, or press **Back** to close it. Items whose files haven't downloaded yet can't be jumped to. The item on screen starts again from the beginning when the overview closes.
 
+If **Show Slide Titles** is enabled in **Settings**, a brief title toast appears in the top-left corner whenever a new slide or video loads. The first time you open the scheduled player, a **Scheduled Playback** remote tip card also appears briefly at the bottom of the screen.
+
 ## Teacher Paced Lessons
 
 When a schedule is set to **Teacher paced**, image slides don't move on by themselves. The teacher moves forward with the **Right arrow**. A video plays to the end and then moves on to the next item.
 
-A teacher paced lesson stays on screen past its scheduled end time until the teacher reaches the last slide and it finishes. Then the screen moves on to whatever is scheduled next. This keeps a class that runs long from being cut off in the middle of the lesson.
+A teacher paced lesson stays on screen past its scheduled end time until the last video finishes—or, if the last item is an image slide, until the teacher presses **Right arrow** to finish it. Then the screen moves on to whatever is scheduled next. This keeps a class that runs long from being cut off in the middle of the lesson.
 
 ## Presenting from a Browser
 
-You can also play a screen's calendar in a web browser. In FreePlay Admin, open the screen from the **Screens** page and click **Present in browser**, or click **Present** in the screen's row. The browser follows that screen's calendar the same way the TV does: it switches content at the scheduled times, loops or plays once as the schedule says, and falls back to the group's default loop. Teacher paced lessons wait for the **→** key, and the bar reads **Holding last slide** when the last one is reached.
+You can also play a screen's calendar in a web browser. In FreePlay Admin, open the screen from the **Screens** page and click **Present in browser**, or click **Present** in the screen's row. The browser follows that screen's calendar the same way the TV does: it switches content at the scheduled times, loops or plays once as the schedule says, and falls back to the group's default loop. Teacher paced lessons wait for the **→** key (or the Next button), and the bar reads **Paused on last slide** when the last one is reached.
 
-Move the mouse to show the controls bar. It reads **Following Lobby left's calendar · next:** with the next schedule's name and time, and names the item on screen as **2 of 8 — title**. It hides again after a few seconds. Use **Space** to pause, **←** / **→** to skip, **F** for fullscreen, and **Esc** to exit. Streaming over the internet, the browser doesn't download ahead the way the TV does, so it needs a connection the whole time.
+Move the mouse to show the controls bar. It reads **Following Lobby left's calendar · next:** with the next schedule's name and time, and names the item on screen as **2 of 8 — title**. It includes clickable buttons for Previous, Play/Pause, Next, Fullscreen, and Exit, and hides again after a few seconds. You can also use **Space** to pause, **←** / **→** to skip, **F** for fullscreen, and **Esc** to exit. Streaming over the internet, the browser doesn't download ahead the way the TV does, so it needs a connection the whole time.
 
 ## Related Articles
 

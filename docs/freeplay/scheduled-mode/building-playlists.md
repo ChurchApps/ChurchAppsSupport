@@ -21,10 +21,12 @@ A playlist is a loop of images and videos that you put on the calendar. In FreeP
 
 ## Connecting Providers
 
-The **Providers** page lists your content sources in two sections:
+The **Providers** page lists your content sources in sections:
 
 - **Connected** - Providers you can use right now. Public providers that don't need a sign-in, such as Lessons.church and Bible Project, are always listed here as **Public · no sign-in needed**. Linked accounts show **Account linked** and when the link expires.
-- **Available** - Providers that need you to sign in before you can use them.
+- **Available** - Cloud providers that need you to sign in before you can use them.
+- **Local network** - LAN-only providers such as **FreeShow** (**On your church network · each TV finds it itself**), which don't require signing in through FreePlay Admin.
+- **Custom** - Your church's own custom provider `.json` files.
 
 To connect a provider:
 
@@ -38,8 +40,8 @@ To connect a provider:
 Connected providers have up to three actions:
 
 - **Browse** - Look through the provider's folders in a dialog, the same view you get when adding playlist items
-- **Refresh** - Renew the provider's sign-in. Only shown for linked accounts
-- **Unlink** - Disconnect the account right away, with no confirmation. Playlists that use its files stay as they are, but screens can't fetch those files until you connect it again
+- **Refresh** - Renew the provider's sign-in and confirm with a status message. Only shown for linked accounts
+- **Unlink** - Disconnect the account after you confirm. Playlists that use its files stay as they are, but screens can't fetch those files until you connect it again
 
 Public providers only have **Browse**, since there's nothing to sign in to.
 
@@ -47,17 +49,15 @@ Public providers only have **Browse**, since there's nothing to sign in to.
 Provider connections in FreePlay Admin belong to the whole church, not to one person or one TV. Scheduled screens get their files through these connections, so you don't need to sign in to each provider on every TV.
 :::
 
-**FreeShow** is listed as **On your church network · each TV finds it itself**. There's nothing to connect for it in FreePlay Admin.
-
 ### Custom Providers {#custom-providers}
 
-If your church publishes its own media library as a provider file (a `.json` file at an `https://` address), add it in the **Custom** section at the bottom of the **Providers** page. You need the **Edit Church Settings** permission to add, reload, or remove one.
+If your church publishes its own media library as a provider file (a `.json` file at an `https://` address), add it in the **Custom** section at the bottom of the **Providers** page. You need the **Edit Church Settings** permission to add, refresh, or remove one.
 
 1. Click **Add custom provider**.
 2. Paste the file's address in **Provider JSON URL** and click **Add provider**. FreePlay Admin loads and checks the file first and tells you if it can't. The **How to make one** link opens the [custom provider guide](https://github.com/ChurchApps/Packages/blob/main/content-providers/CUSTOM_PROVIDERS.md).
 3. The provider shows up in the provider lists with a **Custom** tag. Connect it like any other provider. One that needs no sign-in is ready to browse right away.
 
-Each custom provider in the **Custom** section shows its name and address. **Reload** picks up changes after you edit the file, and **Remove** takes it off after you confirm. Screens scheduled to one of its folders stop loading them. **Couldn't reach this URL · the last saved copy is in use** means the file couldn't be loaded the last time FreePlay Admin tried.
+Each custom provider in the **Custom** section shows its name and address. **Refresh** picks up changes after you edit the file, and **Remove** takes it off after you confirm. Screens scheduled to one of its folders stop loading them. **Couldn't reach this URL · the last saved copy is in use** means the file couldn't be loaded the last time FreePlay Admin tried.
 
 The list is shared with B1 Admin: a custom provider added here also appears in B1 Admin's Content Providers settings, and one added there appears here. See [Adding a Custom Provider](../../b1-admin/serving/scheduling-lessons.md#adding-a-custom-provider).
 
@@ -95,7 +95,7 @@ In the **Items** list on the left:
 
 - **Reorder** - Drag an item by its handle on the left
 - **Image timing** - Images show for 10 seconds by default. Change the number of seconds next to an image (1 second is the minimum)
-- **Videos** - Videos show **Plays to end** and run their full length, with the length after it when the provider reports one
+- **Videos** - Videos show **Plays to end** (or **Loops** for looping background videos) with the length after it when the provider reports one
 - **Remove** - Take an item out of the playlist
 
 Each item shows its thumbnail, title, and where it came from, for example **Dropbox · Lobby / welcome.jpg**. The summary at the top shows the number of items and the playlist's total length, counting each video's reported length where there is one.
@@ -107,11 +107,11 @@ The panel on the left side of the editor shows a stack of the first three thumbn
 - **Present** - Play the playlist in your browser. Turned off while the playlist is empty
 - **Rename** - Change the playlist's name. The new name is saved right away
 - **Duplicate** - Make a copy to edit separately
-- **Delete** - Remove the playlist after you confirm. Schedules that play it fall back to the group's default loop
+- **Delete** - Remove the playlist after you confirm. If it is a group's default loop, the confirmation dialog warns you that those screens will go dark between scheduled items; schedules that play it fall back to the group's default loop
 
 ## Presenting a Playlist in Your Browser
 
-Click **Present** to play the playlist full screen in your browser. This is handy for previewing a playlist, or for running it from a laptop that's connected to a projector. The playlist loops. Move the mouse to show the controls bar, which reads for example **Welcome loop · 2 of 8 — Welcome.jpg** with **Next:** and a progress bar, and hides again after a few seconds. Use these keys:
+Click **Present** to play the playlist full screen in your browser. This is handy for previewing a playlist, or for running it from a laptop that's connected to a projector. The playlist loops. Move the mouse to show the controls bar, which reads for example **Welcome loop · 2 of 8 — Welcome.jpg** with **Next:**, a progress bar, and clickable buttons for Previous, Play/Pause, Next, Fullscreen, and Exit, and hides again after a few seconds. You can also use these keys:
 
 | Key | Action |
 |---|---|

@@ -16,7 +16,7 @@ Most FreePlay problems come down to the internet connection, an expired code, or
 This screen appears in [Plan Mode](../plan-mode/index.md) when FreePlay can't reach the internet to load the current plan, or when loading takes more than a few seconds.
 
 - If the plan was downloaded earlier, the screen says **You can still play what was downloaded in advance.** Press **Start** to play it from storage.
-- If nothing has been downloaded, it says **Nothing has been downloaded for offline play yet. Please check your connection and try again.** Reconnect the TV to Wi-Fi, then press **Back** to return to the **Content Providers** screen and open **Today's Plan** again.
+- If nothing has been downloaded, it says **Nothing has been downloaded for offline play yet. Please check your connection and try again.** Reconnect the TV to Wi-Fi, then press **Back** to return to the app and open **Today's Plan** from the sidebar again.
 
 :::tip
 Download the week's content while the building has a good connection. Everything you download plays without internet on Sunday. See [Downloads and Storage](./downloads-and-storage.md).
@@ -66,7 +66,7 @@ That provider isn't available in this version of FreePlay yet. Selecting it only
 
 ## A Paired TV Shows "Nothing is scheduled right now"
 
-The TV is paired to a calendar, but nothing is scheduled for this moment and the screen group has no default loop. Add a schedule or set a default loop in FreePlay Admin. See [Scheduling the Calendar](../scheduled-mode/scheduling-the-calendar.md). The TV picks up the change within about 10 minutes, or right away if you restart FreePlay.
+The TV is paired to a calendar, but nothing is scheduled for this moment and the screen group has no default loop. Add a schedule or set a default loop in FreePlay Admin. See [Scheduling the Calendar](../scheduled-mode/scheduling-the-calendar.md). The TV picks up the change within about 5 minutes, or right away if you restart FreePlay.
 
 ## A Paired TV Is Stuck on "Downloading X of Y files"
 

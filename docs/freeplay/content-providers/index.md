@@ -52,4 +52,5 @@ Providers you connect on the TV are only for that TV. If you use [Scheduled Mode
 
 - **[Connecting to Providers](./connecting-providers.md)** - How to authenticate and connect
 - **[Browsing and Downloading Content](./browsing-content.md)** - Navigate folders, download files, and play content
+- **[Playing Content](./playing-content.md)** - TV remote controls, skipping, and jumping to any slide
 - **[Announcements](./announcements.md)** - Loop a folder of slides from a provider
