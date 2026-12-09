@@ -52,12 +52,12 @@ FreePlay is built for TV remotes. Here are the controls you will use throughout 
 
 - **Directional pad (up/down/left/right)** - Move between items on screen
 - **Select / OK button** - Choose the highlighted item
-- **Left arrow** - Open the sidebar from any screen
+- **Left arrow** - Move left across a grid, or open the sidebar from the left edge
 - **Right arrow** - Close the sidebar and return to the main content area
 - **Back / Menu button** - Go back to the previous screen
 
 :::tip
-The sidebar collapses to a narrow strip of icons when you are browsing content. Press the left arrow on your remote to expand it and see the full labels.
+The sidebar collapses to a narrow strip of icons when you are browsing content. Press the left arrow past the first column (or press **Back** from the top level of a provider) to expand it and see the full labels. The first time you enter a new section—such as the player or content browser—FreePlay briefly shows a remote control tip card at the bottom of the screen.
 :::
 
 ## The Sidebar
@@ -73,11 +73,13 @@ Only the items that apply to this TV are shown. A TV with no plan, no announceme
 
 ## The Settings Screen
 
-Select **Settings** at the bottom of the sidebar to open it. It has three rows:
+Select **Settings** at the bottom of the sidebar to open it. It has five rows:
 
 - **Pair to a calendar** -- *Play what's scheduled for this screen at freeplay.church, with no one pressing Start.* The right side of the row reads **Not paired** until the TV is paired to a calendar, then shows the name of the screen group it follows. Select it to show a pairing code, or, once paired, to go back to the schedule, unpair, or pair to a different calendar. See [Choosing a Pairing Mode](./pairing-modes.md)
 - **Downloads** -- *Play or delete content saved on this device.* See [Downloads and Storage](./downloads-and-storage.md)
 - **Providers** -- *Connect content providers and choose the announcements folder.* Opens the **Content Providers** screen. See [Connecting to Providers](../content-providers/connecting-providers.md)
+- **Show Slide Titles** -- *Briefly show the title when a new slide or video loads.* Toggle **On** or **Off** to display a brief title banner in the top-left corner whenever a new slide or video starts playing
+- **Reset Tutorials** -- *Show first-time remote control tips again when entering each section.* Select it if you want to replay the on-screen control hints for the player, content browser, providers, and downloads
 
 Press **Back** on the Settings screen to open the sidebar.
 

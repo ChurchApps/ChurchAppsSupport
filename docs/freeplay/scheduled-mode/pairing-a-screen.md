@@ -50,7 +50,7 @@ If FreePlay Admin says **That code didn't match a TV**, check the code on the sc
 The **Mode** setting has two options:
 
 - **Scheduled** - Plays by the group's calendar on its own. Nobody has to press Start.
-- **Manual** - Someone picks content with the remote. A manual screen still appears in your **Screens** list, but it doesn't follow a calendar, so the **Group** field is turned off.
+- **Manual** - Someone browses and plays content with the TV remote instead of following a calendar. A manual screen still appears in your **Screens** list (with the **Group** field turned off), and on the TV it opens your connected provider library (or **Content Providers**) instead of the scheduled player. Switching a scheduled screen to **Manual** under **Edit** takes it off the calendar without unpairing it from your church.
 
 You can switch a screen's mode later from **Edit** on the [Screens page](./managing-screens.md).
 

@@ -27,7 +27,7 @@ The **Calendar** page in FreePlay Admin controls what each screen group plays an
 4. Use the arrows to move to the previous or next week, or click **Today** to come back to this week.
 
 :::info
-The grid only draws the hours between 6 AM and 10 PM. A schedule that runs entirely outside those hours still plays on the screens, but you won't see it on the grid. Open it from the **Add schedule** form's times, or keep schedules inside the visible hours.
+The grid draws the hours between 6 AM and 10 PM. A schedule that runs entirely outside those hours still plays on the screens, but it won't be visible on the week grid—keep schedules inside the visible hours if you want to click them directly on the calendar.
 :::
 
 The page subtitle shows the time zone used for the calendar. Schedules follow your church's time zone, which you set in B1 Admin under [Church Information](../../b1-admin/settings/church-settings.md#time-zone). If your church doesn't have a time zone set, FreePlay uses your campus's time zone. The calendar and your TVs use the same time zone, so a block placed at 9:00 AM on the calendar plays at 9:00 AM on the screen, even if your computer is set to a different time zone.
@@ -57,7 +57,7 @@ There are three ways to start a new schedule:
 - Click **Add schedule** in the header. The form opens for today, 9:00 AM to 10:00 AM.
 - Choose **Add schedule** from the command palette (**Ctrl+K** or **⌘K**).
 
-The form starts with the first playlist selected, the clicked day's weekday turned on under **Repeats**, and **Loop until the end time**.
+The form starts with the first playlist selected, the clicked day's weekday turned on under **Frequency**, and **Loop until the end time**.
 
 Then fill in the form:
 
@@ -65,11 +65,11 @@ Then fill in the form:
    - **Playlists** - Any playlist you've built
    - **Service plans** - A plan type from B1 Admin, marked **(current plan)**. The screen plays whatever plan is current for that plan type each week, including GO! Curriculum lessons (customized ones too), which use the Go login linked to the plan type's ministry
    - **Provider folder…** - Opens **Choose a provider folder**. Browse to a folder and click **Use this folder**. To pick a different folder later, click **Change**
-2. **Repeats** - Select the days of the week this schedule plays. For a single date instead, turn on **One time** and pick the **Date**.
-3. **Start** and **End** - The times the schedule starts and stops, in 5-minute steps. If the end time is earlier than the start time, the schedule runs past midnight into the next day.
-4. **If it finishes early** - What to do when the content runs out before the end time:
+2. **Frequency** - Select the days of the week this schedule plays. For a single date instead, turn on **One time only** and pick the **Date**.
+3. **Start** and **End** - The times the schedule starts and stops, in 5-minute steps. If the end time is earlier than the start time, the schedule runs past midnight into the next day (and the form displays a note confirming it).
+4. **Playback behavior** - How slides advance and what to do when content finishes:
    - **Loop until the end time** - Starts over from the beginning. Good for signage loops, announcements, and countdowns
-   - **Teacher paced** - Slides wait for the teacher's remote. The lesson stays up past the end time until the last slide
+   - **Teacher paced** - Slides wait for the teacher's remote. The lesson stays up past the end time until the last slide finishes
    - **Play once, then go back to the default loop**
 5. For repeating schedules, set **Starts** to the first date. Under **Ends**, choose **Never**, or choose **On date** and enter an **End date**.
 6. Click **Save**.
@@ -78,7 +78,7 @@ Then fill in the form:
 **Teacher paced** replaced the older "hold the last slide" option. Schedules saved with that option now play as teacher paced.
 :::
 
-If something is missing, the form tells you what to fix, for example **Pick at least one day, or switch to One time.** or **The end time must be after the start time.**
+If something is missing, the form tells you what to fix, for example **Pick at least one day, or switch to One time.** or **End time can't be the same as start time.**
 
 ## Editing or Deleting a Schedule
 
@@ -91,7 +91,7 @@ If two schedules overlap, the form shows a warning: **Overlaps another schedule.
 
 ## How Screens Pick Up Changes
 
-Paired screens download everything scheduled for the next 7 days, and they check for changes about every 10 minutes while they're playing, and each time FreePlay starts. You don't need to touch the TV after you edit the calendar. To see when a screen has everything it needs, check **Ready through** on the [Screens page](./managing-screens.md).
+Paired screens download everything scheduled for the next 7 days, and they check for changes about every 5 minutes while they're playing, and each time FreePlay starts. You don't need to touch the TV after you edit the calendar. To see when a screen has everything it needs, check **Ready through** on the [Screens page](./managing-screens.md).
 
 ## Related Articles
 

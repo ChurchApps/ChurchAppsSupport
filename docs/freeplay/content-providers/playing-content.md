@@ -30,6 +30,7 @@ Use your TV remote to control playback:
 | Remote Button | Action |
 |---|---|
 | **Select / Play-Pause** | Pause or resume |
+| **Pause / Play** | Pause or resume on remotes with separate Play and Pause buttons (such as Google TV and HDMI-CEC remotes) |
 | **Right arrow** | Skip to the next slide or video |
 | **Left arrow** | Go back to the previous slide or video |
 | **Fast Forward** | Jump ahead 10 seconds in a video. On a slide, go to the next item |
@@ -46,7 +47,9 @@ You can also swipe on touch-enabled remotes. Swipe left to go forward, swipe rig
 
 ## Videos and Slides
 
-When you pause a video, a pause icon and a progress bar appear over it, and they stay until you resume. A paused slide simply stays on screen. Press **Select** or **Play-Pause** again to resume.
+When you pause a video or slide, a pause indicator appears (with a progress bar on videos) and stays until you resume. Press **Select**, **Play-Pause**, or **Play** to resume.
+
+If **Show Slide Titles** is turned on in **Settings**, the title of each new slide or video briefly appears as a toast in the top-left corner when it loads. The first time you open the player, FreePlay also briefly displays a **Player Controls** tip card at the bottom of the screen (you can replay it anytime from **Settings > Reset Tutorials**).
 
 Videos move to the next item when they finish. A video that is set to loop repeats until you skip ahead. After the last item, the player exits unless the content is set to loop, as [announcements](./announcements.md) are.
 

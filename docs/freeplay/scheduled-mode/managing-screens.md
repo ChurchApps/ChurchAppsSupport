@@ -36,9 +36,9 @@ Each screen shows its:
 - **Label** - The name you gave it, with the device model and FreePlay version underneath. A screen paired without a label reads **Unnamed screen**
 - **Group**
 - **Mode** - **Scheduled** or **Manual**
-- **Now playing** - What's on screen right now. Manual screens show **Classroom · teacher presses Start**
-- **Ready through** - The date the screen has downloaded through. If files didn't download, it shows **N files missing** instead. A new screen shows **Waiting for first sync**, and manual screens show **n/a**
-- **Last seen** - When the screen last checked in, for example **3 min ago**. A screen that hasn't checked in for 15 minutes shows **Offline**, and one that never connected shows **Never seen**
+- **Now playing** - What's on screen right now. Manual screens show **Manual · controlled with TV remote**
+- **Ready through** - The date the screen has downloaded through. If files didn't download, it shows **N files missing** instead. A new screen shows **Waiting for first sync**, and manual screens show **—**
+- **Last seen** - When the screen last checked in, for example **3 min ago**. A screen that hasn't checked in for 15 minutes shows **Offline · 3 hr ago**, and one that never connected shows **Never seen**
 
 Use **Present** (scheduled screens only) to play the screen's calendar in your browser, or **Edit** to change its settings. Click the label to open the screen's own page.
 
@@ -58,7 +58,7 @@ The rest of the page has these sections:
 - **Now and next** (scheduled screens) - What's playing now and until when, followed by up to six upcoming items from the next 7 days. If nothing is scheduled, it shows the default loop and when the next schedule starts, or **Nothing (screen is dark)**. Click **Open calendar** to jump to this group's calendar
 - **Manual mode** (manual screens) - A reminder that someone picks content with the remote, and that **Edit** switches the screen to **Scheduled**
 - **Downloads** (scheduled screens) - **Ready through** a date when everything is downloaded, or a table of the files that are missing. A screen that hasn't checked in yet says **This screen hasn't reported its downloads yet**
-- **Device** - **Device ID**, **Platform**, **Model**, **App version**, **IP address**, **Polls** (how often the TV checks in), **Storage** (used and free), **Last seen**, and **Mode**
+- **Device** - **Device ID**, **Platform**, **Model**, **App version**, **IP address**, **Schedule sync** (how often the TV checks in and its current manifest revision), **Storage** (used and free), **Last seen**, and **Mode**
 - **Recent** - The latest activity the screen has reported, up to ten entries
 
 :::tip
