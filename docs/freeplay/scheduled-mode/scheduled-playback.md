@@ -24,7 +24,7 @@ Once a TV is paired to a calendar, FreePlay runs it for you. It downloads the we
 - **Opens straight to the schedule** - When a paired TV starts FreePlay, it goes directly to the scheduled player
 - **Downloads ahead** - FreePlay downloads every file scheduled for the next 7 days, plus the default loop, and plays from those downloads. The default loop and the next three days come first
 - **Plays by the clock** - At each scheduled start time the screen switches to that content. When nothing is scheduled, it plays the group's default loop
-- **Checks for changes** - FreePlay checks FreePlay Admin for calendar changes about every 5 minutes while it plays, and again whenever the app starts. It downloads anything new and deletes files that are no longer on the calendar
+- **Checks for changes** - FreePlay checks FreePlay Admin for calendar, playlist, and plan changes about every 5 minutes. Content inside connected third-party providers refreshes on app start, wake, every 15 minutes while actively playing a scheduled provider folder (such as a Dropbox signage folder), every 4 hours when idle or playing playlists/plans, or on demand via **Sync now** in FreePlay Admin. It downloads anything new and deletes files that are no longer on the calendar
 - **Skips what isn't there yet** - An item whose file hasn't finished downloading is skipped until it arrives
 - **Fixes bad files** - If a downloaded file won't play, FreePlay takes it out of rotation and downloads it again
 - **Reports back** - After each check the TV tells FreePlay Admin what it's playing, how much is downloaded, and how much storage is free, which is what the **Screens** page shows
