@@ -54,9 +54,9 @@ See [Playing Content](../content-providers/playing-content.md) for the remote co
 
 ## Deleting a Download
 
-1. Highlight the card you want to remove. A trash can icon appears in its top-right corner.
-2. Move to the trash can icon and press **Select**. You can also press and hold **Select** on the card.
-3. The download's files are removed right away and the card disappears. There is no confirmation step.
+1. Highlight the card you want to remove. A trash can icon with **Hold OK to delete** appears in its top-right corner.
+2. Press and hold **Select** (OK) on the card. On a touch screen, you can tap the trash can instead.
+3. FreePlay asks you to confirm. Choose **Delete** to remove the download's files, or **Cancel** to keep it. The card disappears once it is deleted.
 
 A deleted lesson can be downloaded again from its provider at any time.
 
