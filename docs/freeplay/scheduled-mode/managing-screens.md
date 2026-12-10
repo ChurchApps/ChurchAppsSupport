@@ -11,6 +11,10 @@ The **Screens** page in FreePlay Admin lists every TV paired to your church, wit
 
 </div>
 
+## Training Video
+
+<YouTube id="tCi6kxTF4DY" title="Pairing and Managing Screens in FreePlay" next="Scheduling the Calendar in FreePlay" nextUrl="/docs/freeplay/scheduled-mode/scheduling-the-calendar" />
+
 <div class="prereqs">
 <h4>Before You Begin</h4>
 
