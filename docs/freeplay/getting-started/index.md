@@ -12,6 +12,10 @@ FreePlay is available for Android TV, Amazon Fire TV, and Apple TV. This guide w
 
 </div>
 
+## Training Video
+
+<YouTube id="4UYTQFdHOpg" title="Setting Up FreePlay on Your TV" next="Connecting Content Providers on the TV" nextUrl="/docs/freeplay/content-providers/connecting-providers" />
+
 :::tip New to FreePlay? Start here
 Follow **<a href="https://mautic.churchapps.org/guides/classroom-tv.html" target="_blank">Your classroom TV, step by step</a>**: 8 short videos that take you from no account to a classroom TV that plays worship and this Sunday's lesson on its own.
 

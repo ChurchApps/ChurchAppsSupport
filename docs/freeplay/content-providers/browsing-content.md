@@ -11,6 +11,10 @@ Once you have connected to a content provider, you can browse its library, downl
 
 </div>
 
+## Training Video
+
+<YouTube id="V1U2tZojkIM" title="Browsing, Downloading, and Playing Content" next="Playing Today's Plan with Plan Mode" nextUrl="/docs/freeplay/plan-mode/playing-todays-plan" />
+
 <div class="prereqs">
 <h4>Before You Begin</h4>
 

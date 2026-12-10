@@ -11,6 +11,10 @@ The **Calendar** page in FreePlay Admin controls what each screen group plays an
 
 </div>
 
+## Training Video
+
+<YouTube id="DwXM9T9q3OU" title="Scheduling the Calendar in FreePlay" next="Setting Up FreePlay on Your TV" nextUrl="/docs/freeplay/getting-started" />
+
 <div class="prereqs">
 <h4>Before You Begin</h4>
 

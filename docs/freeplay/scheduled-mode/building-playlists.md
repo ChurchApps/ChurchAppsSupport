@@ -11,6 +11,10 @@ A playlist is a loop of images and videos that you put on the calendar. In FreeP
 
 </div>
 
+## Training Video
+
+<YouTube id="YPWR51ZOubc" title="Connecting Providers and Building Playlists in FreePlay" next="Pairing and Managing Screens in FreePlay" nextUrl="/docs/freeplay/scheduled-mode/pairing-a-screen" />
+
 <div class="prereqs">
 <h4>Before You Begin</h4>
 

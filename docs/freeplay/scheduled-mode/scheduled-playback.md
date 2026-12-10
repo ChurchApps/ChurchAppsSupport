@@ -11,6 +11,10 @@ Once a TV is paired to a calendar, FreePlay runs it for you. It downloads the we
 
 </div>
 
+## Training Video
+
+<YouTube id="HZNTH9RD40I" title="Scheduled Playback on the TV" />
+
 <div class="prereqs">
 <h4>Before You Begin</h4>
 
