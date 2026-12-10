@@ -62,6 +62,7 @@ To show a Stand Alone form inside a website you host outside B1, open the form, 
    - **Multiple Choice** — For picking one of several options
    - **Checkbox** — For checking any number of options
    - **Payment** — For collecting payments
+   - **File Upload** — For a document or photo, such as a driver's licence (see [Collecting Files](#collecting-files)). Only listed once your church has connected its own storage.
 4. Enter a **Title** and optional **Description** for the question. The description appears under the question when people fill out the form, so use it for hints like "Include any allergies we should know about." Descriptions can be up to 255 characters and support Markdown: `**bold**`, `*italic*`, lists, and links such as `[our policy](https://example.com)`.
 5. Fill in the extra fields for the type you chose:
    - For text, number, date, email, and phone questions, an optional **Placeholder** shows sample text inside the empty box.
@@ -78,6 +79,12 @@ To add a question that is similar to one you already have, click the copy icon (
 :::warning
 The **Payment** field type requires Stripe to be configured. If you haven't set up online giving yet, see [Online Giving Setup](../donations/online-giving-setup.md) before adding payment fields. People who pay on a form without signing in must tick the **I'm not a robot** check before the card is accepted.
 :::
+
+### Collecting Files {#collecting-files}
+
+A **File Upload** question lets the person filling in the form attach one **PDF**, **JPG** or **PNG** file of up to 10 MB, such as a copy of a driver's licence or a working-with-children card for a volunteer application. It works only when your church has connected its own **Google Drive**, **Dropbox** or **OneDrive** under [Settings > File Storage](../settings/church-settings.md#file-storage), so the **File Upload** type appears in the **Field Type** list once storage is connected. Files are saved privately to that storage and are never shared publicly. Visitors who are not signed in can upload too, after the same **I'm not a robot** check the form already asks for.
+
+In the submissions table and on a submission, the answer shows the file's name as a link. Staff who manage the form can click it to open the file: with Dropbox or OneDrive it opens through a short-lived link; with Google Drive it opens in Drive, so sign in with the Google account that connected storage (or one it has shared the **B1 Files** folder with). The CSV export shows the file name, and **File Upload** questions are left off the [printed form](#printing-a-blank-form). Files stay in your storage until the submission is deleted. If your church disconnects its storage later, people see "File uploads are not available for this form right now." when they submit a form with a File Upload question.
 
 ### Adding Section Headings {#adding-section-headings}
 
