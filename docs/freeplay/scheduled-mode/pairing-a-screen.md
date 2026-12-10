@@ -11,6 +11,10 @@ To put a TV on a calendar, pair it with **FreePlay Admin**. The TV shows a four-
 
 </div>
 
+## Training Video
+
+<YouTube id="tCi6kxTF4DY" title="Pairing and Managing Screens in FreePlay" next="Scheduling the Calendar in FreePlay" nextUrl="/docs/freeplay/scheduled-mode/scheduling-the-calendar" />
+
 <div class="prereqs">
 <h4>Before You Begin</h4>
 

@@ -11,6 +11,10 @@ FreePlay Admin at [admin.freeplay.church](https://admin.freeplay.church) is wher
 
 </div>
 
+## Tour Video
+
+<YouTube id="e-4uXESJqxw" title="Getting Around FreePlay Admin" next="Connecting Providers and Building Playlists in FreePlay" nextUrl="/docs/freeplay/scheduled-mode/building-playlists" />
+
 <div class="prereqs">
 <h4>Before You Begin</h4>
 

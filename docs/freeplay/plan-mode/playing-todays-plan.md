@@ -11,6 +11,10 @@ Once a TV follows a plan type from B1 Admin, a **Today's Plan** item sits at the
 
 </div>
 
+## Training Video
+
+<YouTube id="bmcNuFINZNs" title="Playing Today's Plan with Plan Mode" next="Scheduled Playback on the TV" nextUrl="/docs/freeplay/scheduled-mode/scheduled-playback" />
+
 <div class="prereqs">
 <h4>Before You Begin</h4>
 

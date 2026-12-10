@@ -11,6 +11,10 @@ Before you can browse content from a provider, you need to connect to it on the 
 
 </div>
 
+## Training Video
+
+<YouTube id="tvGF47kPBks" title="Connecting Content Providers on the TV" next="Browsing, Downloading, and Playing Content" nextUrl="/docs/freeplay/content-providers/browsing-content" />
+
 <div class="prereqs">
 <h4>Before You Begin</h4>
 
