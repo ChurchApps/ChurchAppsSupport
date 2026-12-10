@@ -1,91 +1,91 @@
 ---
 title: "Dons"
-description: "Enregistrez, organisez et analysez les dons de votre église dans B1 Admin, des lots, fonds et campagnes jusqu'aux relevés de fin d'année et aux dons en ligne."
+description: "Enregistrez, organisez et analysez les dons de votre église dans B1 Admin, des lots, fonds et campagnes jusqu'aux relevés annuels et aux dons en ligne."
 ---
 
 # Dons
 
 <div class="article-intro">
 
-La section Dons de B1 Admin vous fournit tout ce dont vous avez besoin pour gérer les dons de votre église. De l'enregistrement des offrandes hebdomadaires à la génération des relevés fiscaux de fin d'année, tous vos outils de dons sont réunis au même endroit afin que vous puissiez garder le contrôle des finances de votre église.
+La section Dons de B1 Admin vous fournit tout ce dont vous avez besoin pour gérer les dons de votre église. De l'enregistrement des offrandes hebdomadaires à la production des relevés fiscaux annuels, tous vos outils de dons sont regroupés au même endroit afin que vous gardiez une vue d'ensemble des finances de votre église.
 
 </div>
 
-## Sous-sections {#sub-sections}
+## Sous-sections
 
 Vous trouverez les pages suivantes dans la section Dons :
 
-### Résumé {#summary}
+### Summary
 
-La page **Résumé** vous offre une vue d'ensemble visuelle de toute l'activité de dons. Elle affiche des graphiques et des rapports filtrés afin que vous puissiez voir rapidement les tendances des dons dans votre église. Consultez [Rapports sur les dons](donation-reports.md) pour plus de détails sur l'utilisation des outils de résumé et de rapport.
+La page **Summary** offre une vue d'ensemble visuelle de toutes les activités de dons. Elle affiche des graphiques et des rapports filtrés pour vous permettre de repérer rapidement les tendances de dons dans votre église. Consultez [Rapports sur les dons](donation-reports.md) pour plus de détails sur l'utilisation du résumé et des outils de rapport.
 
-### Lots {#batches}
+### Batches
 
-Les **[Lots](batches.md)** vous permettent de regrouper les dons -- par exemple, tous les chèques et l'argent comptant recueillis lors d'une offrande du dimanche. Chaque lot suit son nombre de dons et son montant total pour faciliter le rapprochement. Une fois le lot compté, une personne disposant de l'autorisation **Modifier les dons** peut le fermer afin que les bénévoles chargés du comptage ne puissent plus le modifier. Les bénévoles disposant de la seule autorisation **Saisir des dons** voient les lots ouverts, les ouvrent et y saisissent des dons, sans voir les lots fermés ni le reste de la section Dons.
+**[Lots](batches.md)** vous permettent de regrouper les dons -- par exemple, tous les chèques et espèces collectés lors de l'offrande d'un dimanche. Chaque lot suit le nombre de dons et le montant total pour faciliter le rapprochement. Une fois un lot compté, une personne disposant de **Edit Donations** peut le clôturer afin que les bénévoles du comptage ne puissent plus le modifier. Les bénévoles qui n'ont que l'autorisation **Enter Donations** voient les lots ouverts, peuvent les ouvrir et y saisir des dons, sans voir les lots clôturés ni le reste de la section Dons.
 
-### Fonds {#funds}
+### Funds
 
-Les **[Fonds](funds.md)** classent vos dons selon leur objectif. Les exemples courants incluent le Fonds général, le Fonds de construction et les Missions. Vous pouvez indiquer pour chaque fonds s'il est déductible d'impôt ou non.
+Les **[Fonds](funds.md)** classent vos dons selon leur objet. Les exemples courants incluent le Fonds général, le Fonds de construction et les Missions. Vous pouvez indiquer pour chaque fonds s'il est déductible des impôts ou non.
 
-### Campagnes {#campaigns}
+### Campaigns
 
-Les **[Campagnes](campaigns.md)** suivent une collecte de fonds vers un objectif, avec les engagements des membres en parallèle des dons réels versés au fonds de la campagne.
+Les **[Campagnes](campaigns.md)** suivent une collecte de fonds vers un objectif, avec les promesses de dons des membres ainsi que les dons effectivement reçus pour le fonds de la campagne.
 
-### Relevés de dons {#giving-statements}
+### Giving Statements
 
-La page **[Relevés de dons](giving-statements.md)** génère les relevés de dons de fin d'année pour vos donateurs. Vous pouvez télécharger des fichiers CSV individuels ou imprimer tous les relevés en une seule fois.
+La page **[Giving Statements](giving-statements.md)** génère les relevés annuels de dons pour vos donateurs. Vous pouvez télécharger des fichiers CSV individuels ou imprimer tous les relevés en une seule fois.
 
-### Dons échoués {#failed-gifts}
+### Failed Gifts
 
-**[Dons échoués](failed-gifts.md)** liste les dons en ligne récurrents que la passerelle de paiement n'a pas pu encaisser, avec le donateur, le montant, la date et le message de la passerelle, ainsi qu'un bouton **Réessayer**. B1 rappelle au donateur par courriel tant que le don reste impayé.
+**[Failed Gifts](failed-gifts.md)** répertorie les dons en ligne récurrents que la passerelle de paiement n'a pas pu encaisser, avec le donateur, le montant, la date et le message de la passerelle, ainsi qu'un bouton **Retry**. B1 rappelle au donateur par e-mail tant que le don n'est pas réglé.
 
-### Importation Stripe {#stripe-import}
+### Import Missing Gifts
 
-Si vous acceptez des dons en ligne par Stripe, l'outil **[Importation Stripe](stripe-import.md)** vous permet d'importer ces transactions dans B1 Admin afin que tout se trouve dans un même système.
+Si vous acceptez les dons en ligne via Stripe ou Kingdom Funding, l'outil **[Import Missing Gifts](stripe-import.md)** vous permet de récupérer les dons que la passerelle a reçus mais que B1 Admin n'a jamais enregistrés, afin que tout soit regroupé dans un seul système.
 
-## Dons sur la fiche d'une personne {#giving-on-a-persons-record}
+## Dons sur la fiche d'une personne
 
-En dehors de la section Dons, chaque fiche de personne dans **Personnes** comporte une carte **Dons** avec les dons de l'année en cours, ainsi qu'une vue complète des dons : tous les dons enregistrés, un **Relevé** imprimable pour n'importe quelle année, un export **CSV**, et des outils pour donner au nom du donateur et gérer ses dons récurrents et ses moyens de paiement enregistrés. Voir [Dons sur la fiche d'une personne](person-giving.md).
+En dehors de la section Dons, chaque fiche de personne de **People** comporte une carte **Donations** affichant les dons de l'année en cours, ainsi qu'une vue complète des dons : chaque don enregistré, un **Statement** imprimable pour n'importe quelle année, un export **CSV**, et des outils pour donner au nom du donateur et gérer ses dons récurrents et ses moyens de paiement enregistrés. Consultez [Dons sur la fiche d'une personne](person-giving.md).
 
-## Dons en ligne {#online-giving}
+## Dons en ligne
 
-B1 Admin s'intègre à **Stripe**, **Kingdom Funding** et **Paystack** pour accepter les dons en ligne. Une fois configuré, les membres peuvent donner depuis votre site B1.church, et ces dons apparaissent automatiquement dans vos registres. Consultez [Configuration des dons en ligne](online-giving-setup.md) pour commencer, et la [Référence des paramètres de dons](giving-settings.md) pour la fonction de chaque champ sous **Paramètres > Dons**.
+B1 Admin s'intègre à **Stripe**, **Kingdom Funding** et **Paystack** pour accepter les dons en ligne. Une fois configurés, les membres peuvent donner via votre site B1.church, et ces dons apparaissent automatiquement dans vos registres. Consultez [Configuration des dons en ligne](online-giving-setup.md) pour commencer, et la [Référence des paramètres de dons](giving-settings.md) pour savoir à quoi correspond chaque champ sous **Settings > Giving**.
 
 ## Qui peut voir quoi {#who-can-see-what}
 
-L'accès à la section Dons est contrôlé par les autorisations **Dons** dans [Rôles et autorisations](../settings/roles-permissions.md) :
+L'accès à la section Dons est contrôlé par les autorisations **Donations** définies dans [Rôles et autorisations](../settings/roles-permissions.md) :
 
 | Page ou action | Autorisation requise |
-|----------------|----------------------|
-| Tableau de bord **Résumé**, liste des **Fonds**, **Campagnes**, **Relevés de dons** | **Voir les résumés de dons** |
-| Vue **Donateurs inactifs**, les dons de la page Relevés de dons | **Voir les dons** |
-| Liste des **Lots** | **Voir les résumés de dons** ; **Saisir des dons** seul ne voit que les lots ouverts, sans **Imprimer** ni **Exporter** |
-| Ouvrir un lot et voir ses dons | **Voir les dons**, ou **Saisir des dons** tant que le lot est ouvert |
-| La page de détail d'un fonds, le **Lien de don** d'un fonds, imprimer un reçu, **Imprimer** tous les lots | **Voir les dons** |
-| Ajouter des lots et saisir des dons dans les lots ouverts | **Saisir des dons** (ou **Modifier les dons**) |
-| Fermer ou rouvrir un lot, supprimer un lot, modifier les fonds et les campagnes, ajouter des engagements, rembourser, **Enregistrer un don**, donner au nom d'un donateur | **Modifier les dons** |
-| Page **Dons échoués** | **Voir les dons** ; **Réessayer** nécessite **Modifier les dons** |
-| **Importation Stripe** | **Modifier les dons**, et le fournisseur de l'église doit être Stripe |
-| Dons sur une fiche de personne | **Voir les dons** ; **Enregistrer un don** nécessite **Modifier les dons** |
-| **Paramètres > Dons** et **Confidentialité des dons** | **Modifier les paramètres** |
+|----------------|-------------------|
+| Tableau de bord **Summary**, liste **Funds**, **Campaigns**, **Giving Statements** | **View Donation Summaries** |
+| Vue **Lapsed Givers**, les dons de la page Giving Statements | **View Donations** |
+| Liste **Batches** | **View Donation Summaries** ; **Enter Donations** seul ne permet de voir que les lots ouverts, sans **Print** ni **Export** |
+| Ouvrir un lot et voir ses dons | **View Donations**, ou **Enter Donations** tant que le lot est ouvert |
+| Page de détail d'un fonds, **Giving Link** d'un fonds, imprimer un reçu, **Print** de tous les lots | **View Donations** |
+| Ajouter des lots et saisir des dons dans des lots ouverts | **Enter Donations** (ou **Edit Donations**) |
+| Clôturer ou rouvrir un lot, supprimer un lot, modifier les fonds et campagnes, ajouter des promesses, rembourser, **Log a gift**, donner au nom d'un donateur | **Edit Donations** |
+| Page **Failed Gifts** | **View Donations** ; **Retry** nécessite **Edit Donations** |
+| **Import Missing Gifts** | **Edit Donations**, et le fournisseur de l'église doit être Stripe ou Kingdom Funding |
+| Dons sur la fiche d'une personne | **View Donations** ; **Log a gift** nécessite **Edit Donations** |
+| **Settings > Giving** et **Giving privacy** | **Edit Settings** |
 
-Une personne disposant de **Saisir des dons** mais pas de **Voir les résumés de dons** ne voit que **Lots** sous **Dons** dans le menu, et seulement les lots encore ouverts.
+Une personne disposant de **Enter Donations** mais sans **View Donation Summaries** ne voit que **Batches** sous **Donations** dans le menu, et uniquement les lots encore ouverts.
 
 :::tip
-Si vous découvrez les dons dans B1 Admin, commencez par [configurer vos fonds](funds.md), puis [créez votre premier lot](batches.md) et [enregistrez les dons](recording-donations.md) dans ce lot.
+Si vous découvrez les dons dans B1 Admin, commencez par [configurer vos fonds](funds.md), puis [créez votre premier lot](batches.md) et [enregistrez les dons](recording-donations.md) dedans.
 :::
 
-## Étapes suivantes {#next-steps}
+## Étapes suivantes
 
 - [Enregistrer des dons](recording-donations.md) -- saisir des dons dans un lot
-- [Dons sur la fiche d'une personne](person-giving.md) -- l'historique, le relevé, les dons récurrents et les moyens de paiement d'un donateur
+- [Dons sur la fiche d'une personne](person-giving.md) -- l'historique d'un donateur, son relevé, ses dons récurrents et ses moyens de paiement
 - [Lots de dons](batches.md) -- organiser les dons en groupes
-- [Gestion des fonds](funds.md) -- configurer et gérer les catégories de dons
-- [Campagnes et engagements](campaigns.md) -- suivre un objectif de collecte et les engagements des membres
-- [Relevés de dons](giving-statements.md) -- générer les relevés fiscaux pour les donateurs
+- [Gérer les fonds](funds.md) -- configurer et gérer les catégories de dons
+- [Campagnes et promesses](campaigns.md) -- suivre un objectif de collecte et les promesses des membres
+- [Relevés de dons](giving-statements.md) -- générer les relevés fiscaux des donateurs
 - [Configuration des dons en ligne](online-giving-setup.md) -- connecter Stripe, Kingdom Funding ou Paystack
-- [Référence des paramètres de dons](giving-settings.md) -- chaque champ sous Paramètres > Dons
-- [Dons récurrents échoués](failed-gifts.md) -- relancer les prélèvements récurrents refusés et faire le suivi auprès des donateurs
-- [Multidevise](multi-currency.md) -- dons et totaux dans plusieurs devises
-- [Importation Stripe](stripe-import.md) -- importer les transactions en ligne
+- [Référence des paramètres de dons](giving-settings.md) -- chaque champ sous Settings > Giving
+- [Dons récurrents échoués](failed-gifts.md) -- relancer les prélèvements refusés et faire le suivi auprès des donateurs
+- [Prise en charge multi-devises](multi-currency.md) -- dons et totaux dans plusieurs devises
+- [Import Missing Gifts](stripe-import.md) -- importer les transactions en ligne
 - [Rapports sur les dons](donation-reports.md) -- consulter et filtrer les résumés de dons

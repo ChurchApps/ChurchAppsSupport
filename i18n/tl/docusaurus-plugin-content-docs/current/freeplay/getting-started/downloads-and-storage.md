@@ -1,83 +1,83 @@
 ---
 title: "Mga Download at Storage"
-description: "Tingnan kung ano ang naka-save sa isang TV, mag-play o magburá ng mga download mula sa Settings, at alamin kung paano nagpapalaya ng espasyo ang FreePlay nang kusa kapag kulang na ang storage."
+description: "Tingnan kung ano ang naka-save sa isang TV, tumugtog o magbura ng mga download mula sa Settings, at alamin kung paano nagbibigay ng espasyo ang FreePlay nang mag-isa kapag kulang na ang storage."
 ---
 
 # Mga Download at Storage
 
 <div class="article-intro">
 
-Nasa storage ng TV ang lahat ng pinapatugtog ng FreePlay nang offline. Inililista ng screen na **Downloads** sa ilalim ng **Settings** ang mga lesson at folder na na-save mo, hinahayaan kang i-play ang mga ito muli nang walang koneksyon, at binubura ang mga ito para magkaroon ng espasyo. Naglilinis din nang kusa ang FreePlay ng mga lumang download kapag puno na ang device.
+Lahat ng tinutugtog ng FreePlay nang offline ay nasa storage ng TV. Inililista ng **Downloads** screen sa ilalim ng **Settings** ang mga araling at folder na na-save mo, hinahayaan kang tumugtog ulit ang mga ito nang walang koneksyon, at hinahayaan kang burahin ang mga ito para makakuha ng espasyo. Naglilinis din nang mag-isa ang FreePlay ng mga lumang download kapag puno na ang device.
 
 </div>
 
 <div class="prereqs">
 <h4>Bago Ka Magsimula</h4>
 
-- I-install ang FreePlay at buksan ito. Tingnan ang [Getting Started](./index.md)
-- Mag-download muna ng isang bagay, halimbawa isang lesson mula sa provider. Tingnan ang [Browsing and Downloading Content](../content-providers/browsing-content.md)
+- I-install ang FreePlay at ilunsad ito. Tingnan ang [Getting Started](./index.md)
+- Mag-download muna ng isang bagay, halimbawa isang aralin mula sa provider. Tingnan ang [Browsing and Downloading Content](../content-providers/browsing-content.md)
 
 </div>
 
-## Pagbubukas ng Screen ng Downloads
+## Pagbubukas ng Downloads Screen
 
 1. Buksan ang **Settings** sa ibaba ng sidebar.
-2. Piliin ang **Downloads** (ang row ay nagsasabing **Play or delete content saved on this device**).
+2. Piliin ang **Downloads** (ang row ay nagbabasang **Play or delete content saved on this device**).
 
-Ang screen na **Downloads** ay nagpapakita ng grid ng mga card, tatlo sa bawat hilera. May cover image ang bawat card (o download icon kapag walang larawan), pamagat, at paglalarawan kapag mayroon. Ang pinakabagong download ang unang nakalista.
+Ang **Downloads** screen ay nagpapakita ng grid ng mga card, tatlo bawat hanay. May cover image ang bawat card (o download icon kapag walang larawan), pamagat, at description kung mayroon. Ang na-download na aralin ng Lessons.church ay nagpapakita ng cover at pangalan ng aralin, kasama ang classroom sa ilalim. Nasa pinakaunahan ang pinakabagong download.
 
-Kapag walang na-save sa TV na ito, sinasabi ng screen ang **No downloads yet**.
+Kung walang na-save sa TV na ito, sinasabi ng screen na **No downloads yet**.
 
 ## Ano ang Nakalista Dito
 
-Inililista ng screen na Downloads ang content na sinadya mong i-save:
+Ipinapakita ng Downloads screen ang content na sinadya mong i-save:
 
-- **Provider downloads** - Isang lesson o folder na dinownload mo gamit ang button na **Download** mula sa content provider
+- **Provider downloads** - Isang aralin o folder na dinownload mo gamit ang **Download** button mula sa content provider
 - **Plans** - Ang kasalukuyang service plan na dinownload sa [Plan Mode](../plan-mode/index.md)
 
-Dalawang uri ng naka-save na file ang pinamamahalaan sa ibang lugar at hindi lumalabas sa listahang ito:
+May dalawang uri ng na-save na file na pinamamahalaan sa ibang lugar at hindi lumalabas sa listahang ito:
 
-- **Scheduled content** - Mga file na dinownload ng TV sa [Scheduled Mode](../scheduled-mode/index.md) para sa kalendaryo nito. Idinadagdag at tinatanggal ito ng FreePlay nang kusa habang nagbabago ang kalendaryo
+- **Scheduled content** - Mga file na dinownload ng TV sa [Scheduled Mode](../scheduled-mode/index.md) para sa calendar nito. Kusang idinaragdag at tinatanggal ng FreePlay ang mga ito habang nagbabago ang calendar
 - **Announcement slides** - Pinamamahalaan mula sa **Provider Settings** ng provider. Tingnan ang [Announcements](../content-providers/announcements.md)
 
 :::info
-Sinusuri ng FreePlay ang bawat download kapag bumukas ang screen. Kung may nawawalang file ang isang download sa storage, inaalis ang download na iyon sa listahan. I-download itong muli mula sa provider para maibalik ito.
+Sinusuri ng FreePlay ang bawat download sa pagbukas ng screen. Kung may nawawalang file ang isang download sa storage, aalisin ang download na iyon sa listahan. I-download itong muli mula sa provider para maibalik ito.
 :::
 
-## Pag-play ng Download
+## Pagtugtog ng Download
 
-1. I-highlight ang isang card gamit ang remote at pindutin ang **Select**.
-2. Bumubukas ang player at pinapatugtog ang content mula sa storage, kaya gumagana ito nang walang internet connection.
-3. Pindutin ang **Back** para bumalik sa screen na **Downloads**.
+1. I-highlight ang isang card gamit ang iyong remote at pindutin ang **Select**.
+2. Bubuksan ng player at tutugtugin ang content mula sa storage, kaya gumagana ito kahit walang koneksyon sa internet.
+3. Pindutin ang **Back** para bumalik sa **Downloads** screen.
 
-Tingnan ang [Playing Content](../content-providers/playing-content.md) para sa mga remote control habang nagpe-play.
+Tingnan ang [Playing Content](../content-providers/playing-content.md) para sa mga kontrol ng remote habang tumutugtog.
 
 ## Pagbura ng Download
 
-1. I-highlight ang card na gusto mong alisin. May lalabas na icon na basurahan sa kanang-itaas na sulok nito.
-2. Pumunta sa icon na basurahan at pindutin ang **Select**. Maaari mo ring pindutin nang matagal ang **Select** sa card.
-3. Agad na inaalis ang mga file ng download at nawawala ang card. Walang hakbang ng kumpirmasyon.
+1. I-highlight ang card na gusto mong alisin. Lalabas sa kanang itaas nito ang icon ng basurahan na may **Hold OK to delete**.
+2. Pindutin nang matagal ang **Select** (OK) sa card. Sa touch screen, maaari mong i-tap ang basurahan sa halip.
+3. Magtatanong ang FreePlay para kumpirmahin. Piliin ang **Delete** para burahin ang mga file ng download, o **Cancel** para itago ito. Mawawala ang card kapag nabura na ito.
 
-Maaaring i-download muli ang nabura na lesson mula sa provider nito anumang oras.
+Maaaring i-download muli ang naburang aralin mula sa provider nito anumang oras.
 
-## Paano Nagpapalaya ng Espasyo ang FreePlay Nang Kusa
+## Paano Nagbibigay ng Espasyo ang FreePlay nang Mag-isa
 
-Kapag bumaba sa humigit-kumulang 500 MB ang libreng espasyo, inaalis ng FreePlay ang mga download na pinakamatagal mo nang hindi napapatugtog hanggang humigit-kumulang 1 GB ang muling libre. Buong lesson ang inaalis nito, hindi kalahati ng isa, at hindi nito kailanman inaalis ang lesson na kasalukuyang dinadownload.
+Kapag bumaba sa humigit-kumulang 500 MB ang libreng espasyo, inaalis ng FreePlay ang mga download na pinakamatagal mo nang hindi napapatugtog hanggang sa humigit-kumulang 1 GB ang libre muli. Buong aralin ang inaalis nito, hindi kailanman kalahati ng isa, at hindi nito kailanman inaalis ang araling kasalukuyang dinadownload.
 
-Tumatakbo ang pagsusuring ito sa tuwing nagsisimula ang FreePlay ng bagong download, kasama kapag kumukuha ng nilalaman ng kalendaryo ang TV na nasa Scheduled Mode. Kaya ang TV na naka-pair sa kalendaryo ay maaaring magbura ng mga lumang provider download para makapaglaan ng lugar para sa mga naka-iskedyul.
+Tumatakbo ang pagsusuring ito sa bawat pagsisimula ng FreePlay ng bagong download, kasama na kapag kinukuha ng TV sa Scheduled Mode ang content ng calendar nito. Kaya maaaring burahin ng TV na nakapares sa isang calendar ang mga lumang provider download para makapagbigay ng puwang sa nakatakda.
 
 :::warning
-Humihinto sa pag-download ng nilalaman ng kalendaryo ang TV na nasa Scheduled Mode kapag wala pang humigit-kumulang 300 MB ang libre at wala nang maaaring alisin. Sa FreePlay Admin, nagpapakita ang ganoong screen ng **N files missing**. Burahin ang mga download na hindi mo na kailangan, o lumipat sa device na may mas malaking storage. Tingnan ang [Choosing a Device](./choosing-a-device.md).
+Humihinto sa pag-download ng content ng calendar ang TV sa Scheduled Mode kapag mas mababa sa humigit-kumulang 300 MB ang libre at wala nang maaaring alisin. Sa FreePlay Admin, ipinapakita ng ganoong screen ang **N files missing**. Burahin ang mga download na hindi mo na kailangan, o lumipat sa device na may mas malaking storage. Tingnan ang [Choosing a Device](./choosing-a-device.md).
 :::
 
-## Pagsuri sa Libreng Espasyo
+## Pagtingin sa Libreng Espasyo
 
-Hindi nagpapakita ang FreePlay ng datos ng storage sa TV. Ipinapakita ito ng sarili mong device settings, halimbawa sa ilalim ng **Settings > My Fire TV > About** sa Fire TV.
+Hindi nagpapakita ng datos ng storage ang FreePlay sa TV. Ipinapakita ito ng sariling settings ng device, halimbawa sa ilalim ng **Settings > My Fire TV > About** sa Fire TV.
 
-Para sa TV na naka-pair sa kalendaryo, ipinapakita rin ng FreePlay Admin ang storage. Buksan ang screen mula sa pahinang **Screens** at tingnan ang **Storage** sa seksyong **Device**, na nagsasabing **N GB free**. Tingnan ang [Managing Screens and Groups](../scheduled-mode/managing-screens.md).
+Para sa TV na nakapares sa isang calendar, nagpapakita rin ng storage ang FreePlay Admin. Buksan ang screen mula sa **Screens** page at tingnan ang **Storage** sa seksyong **Device**, na nagbabasang **N GB free**. Tingnan ang [Managing Screens](../scheduled-mode/managing-screens.md).
 
 ## Mga Kaugnay na Artikulo
 
-- **[Browsing and Downloading Content](../content-providers/browsing-content.md)** - Mag-download ng mga lesson bago ang Linggo
+- **[Browsing and Downloading Content](../content-providers/browsing-content.md)** - Mag-download ng mga aralin bago ang Linggo
 - **[Choosing a Device](./choosing-a-device.md)** - Bakit mahalaga ang laki ng storage kapag bumibili ng device
-- **[Scheduled Playback on the TV](../scheduled-mode/scheduled-playback.md)** - Paano nagda-download ang naka-pair na TV para sa susunod na linggo
+- **[Scheduled Playback on the TV](../scheduled-mode/scheduled-playback.md)** - Paano dinadownload ng nakapares na TV ang susunod na linggo

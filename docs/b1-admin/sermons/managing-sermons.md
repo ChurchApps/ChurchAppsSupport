@@ -34,7 +34,7 @@ When your library is empty the table shows "No sermons yet" with an **Add First 
 2. Select a **Playlist** to assign the sermon to (or leave it at **None**).
 3. Choose your **Video Provider** -- **YouTube**, **Vimeo**, **Facebook**, or **Custom Embed Url**. We recommend YouTube as it works best with the B1 system.
 4. Enter the video's **YouTube ID**, **Vimeo ID**, **Sermon ID** (Facebook), or **Sermon Embed Url**. For YouTube, Vimeo, and Facebook you can paste the whole video link and B1 keeps just the ID:
-   - YouTube: `youtube.com/watch?v=...`, `youtu.be/...`, `youtube.com/embed/...`, and YouTube Studio `studio.youtube.com/video/.../edit` links all work. The ID is the string after `v=`.
+   - YouTube: `youtube.com/watch?v=...`, `youtu.be/...`, `youtube.com/live/...`, `youtube.com/shorts/...`, `youtube.com/embed/...`, mobile `m.youtube.com` links, and YouTube Studio `studio.youtube.com/video/.../edit` links all work, including share links with extra text such as `?si=...` on the end. The ID is the string after `v=` (or after `/live/` or `/shorts/`).
    - Vimeo: `vimeo.com/123456789` or `player.vimeo.com/video/123456789`.
    - Facebook: `facebook.com/video.php?v=123456789`.
    - **Custom Embed Url** takes the full address of an embeddable player and uses it as-is.

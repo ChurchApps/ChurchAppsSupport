@@ -1,50 +1,52 @@
 ---
-title: "Directory dei membri nel portale membri di B1.church"
-sidebar_label: "Directory dei membri"
-description: "Cerca e sfoglia i membri della chiesa nella directory di B1.church, visualizza i loro profili e i membri del nucleo familiare e scopri chi può accedere alla directory."
+title: "Rubrica dei membri nel portale membri di B1.church"
+sidebar_label: "Rubrica dei membri"
+description: "Cerca e sfoglia i membri della chiesa nella rubrica di B1.church, consulta i profili e i membri della famiglia, e scopri chi può accedere alla rubrica."
 ---
 
-# Directory dei membri
+# Rubrica dei membri
 
 <div class="article-intro">
 
-La directory dei membri ti permette di sfogliare e cercare le persone della tua chiesa. Che tu debba cercare un altro membro del gruppo o trovare qualcuno di nuovo, la directory ti rende facile entrare in contatto con la tua famiglia di chiesa.
+La rubrica dei membri ti permette di sfogliare e cercare le persone della tua chiesa. Che tu debba cercare un compagno di gruppo o trovare qualcuno di nuovo, la rubrica rende facile entrare in contatto con la tua famiglia di chiesa.
 
 </div>
 
 <div class="prereqs">
 <h4>Prima di iniziare</h4>
 
-- Devi aver [effettuato l'accesso](../getting-started/logging-in.md) al tuo account B1.church.
-- Chi può aprire la directory dipende dall'impostazione **Mostra nella directory** della tua chiesa: **Solo amministratori**, **Membri e superiori** (predefinita), **Frequentatori regolari e superiori** oppure **Visitatori e superiori**. Le persone al di sotto di quel livello vedono invece il messaggio "Solo per membri", mentre chi non ha effettuato l'accesso vede "Accesso richiesto" con un pulsante **Accedi**. Il personale con l'autorizzazione Persone > Visualizza può sempre aprirla e, con l'impostazione **Solo amministratori**, è l'unico a poterlo fare: anche le persone con stato di appartenenza Personale non possono. Le persone con stato Ospite o Inattivo non possono mai accedervi. Vedi [Impostazioni di directory e messaggistica dei membri](../../b1-admin/settings/mobile-app.md#member-directory--messaging-settings).
+- Devi essere [connesso](../getting-started/logging-in.md) al tuo account B1.church.
+- Chi può aprire la rubrica dipende dall'impostazione **Mostra nella rubrica** della tua chiesa: **Solo amministratori**, **Membri e superiori** (predefinita), **Frequentanti abituali e superiori**, oppure **Visitatori e superiori**. Chi è sotto quel livello vede invece il messaggio "Solo per membri", mentre i visitatori non connessi vedono "Accesso richiesto" con un pulsante **Accedi**. Il personale con il permesso Persone > Visualizza può sempre aprirla, e con **Solo amministratori** è l'unico a poterlo fare -- anche le persone con uno stato di appartenenza Staff non possono. Chi ha lo stato Ospite o Inattivo non può mai aprirla. Vedi [Impostazioni rubrica e messaggistica dei membri](../../b1-admin/settings/mobile-app.md#member-directory--messaging-settings).
 
 </div>
 
-## Accedere alla directory {#accessing-the-directory}
+## Accedere alla rubrica
 
 1. Tocca **Comunità** nella [barra delle schede o nella pagina Altro](../getting-started/navigating.md) (la tua chiesa potrebbe averle dato un nome diverso).
-2. La **Directory** si apre mostrando il numero di persone e un elenco di tutti i membri della chiesa visibili.
+2. La **Rubrica** si apre con un conteggio di persone e un elenco di tutti i membri della chiesa visibili.
 
-## Cercare membri {#searching-for-members}
+## Cercare i membri
 
-Digita un nome nella casella **Cerca membri** in cima all'elenco. L'elenco si filtra mentre digiti e la parte corrispondente di ciascun nome viene evidenziata. Svuota la casella per tornare a visualizzare l'intera directory.
+Scrivi un nome nella casella **Cerca membri** in cima all'elenco. L'elenco si filtra mentre scrivi, e la parte corrispondente di ogni nome viene evidenziata. Svuota la casella per rivedere tutta la rubrica.
 
-## Sfogliare la directory {#browsing-the-directory}
+Le persone con stato di appartenenza **Inattivo** o **Deceduto** non compaiono mai nella rubrica né nella sua ricerca, qualunque sia il tuo ruolo.
 
-I membri sono raggruppati sotto intestazioni alfabetiche (A, B, C e così via) in base alla prima lettera del loro cognome (oppure, quando non c'è un cognome registrato, dell'ultima parola del nome visualizzato), e ordinati per cognome e poi per nome all'interno di ciascuna lettera. I nomi che non iniziano con una lettera sono elencati alla fine sotto **Altro**. Ogni voce mostra la foto del membro, il nome visualizzato e lo stato di appartenenza, così da scorrere facilmente l'elenco. Se nessuno corrisponde alla ricerca, compare il messaggio "Nessun membro trovato".
+## Sfogliare la rubrica
 
-## Visualizzare il profilo di un membro {#viewing-a-member-profile}
+I membri sono raggruppati sotto intestazioni alfabetiche (A, B, C e così via) in base alla prima lettera del cognome (o dell'ultima parola del nome visualizzato quando non è registrato un cognome), e ordinati per cognome e poi per nome all'interno di ogni lettera. I nomi che non iniziano con una lettera sono elencati sotto **Altri** alla fine. Ogni voce mostra la foto del membro, il nome visualizzato e lo stato di appartenenza, per rendere facile scorrere l'elenco. Se nessuno corrisponde alla tua ricerca, vedrai "Nessun membro trovato".
 
-Tocca un membro nell'elenco per aprire il suo profilo. Il profilo mostra nome, foto e stato di appartenenza del membro, con i pulsanti **Messaggio** per inviargli un messaggio, **Chiama** per telefonargli (sul cellulare o, se manca, sul telefono di casa) oppure **Testo** per inviargli un SMS (solo cellulare), quando tali informazioni sono disponibili. Più in basso, la sezione **Informazioni di contatto** mostra i dati che la chiesa e il membro hanno scelto di condividere, come email, telefono e indirizzo, mentre **Membri del nucleo familiare** elenca le altre persone del suo nucleo familiare. Tocca l'indirizzo email per scrivergli un'email, oppure l'indirizzo per aprirlo in Google Maps. Se non hanno condiviso alcun dato di contatto con te, vedrai il messaggio "Informazioni di contatto non disponibili"; una persona che si è nascosta dalla directory mostra lo stesso messaggio, senza alcun pulsante **Messaggio**, **Chiama** o **Testo**. Un profilo che non esiste più dice "Persona non trovata" con un link **Torna alla Comunità**.
+## Visualizzare il profilo di un membro
 
-**Messaggio** apre una conversazione privata con quella persona -- vedi [Messaggi e notifiche](./messages.md). Puoi mettere il testo in grassetto o in corsivo, oppure aggiungere un elenco, selezionandolo e usando la fila di pulsanti sotto la casella del messaggio: il procedimento è lo stesso della [chat di gruppo](../groups/conversations.md#formatting-your-message).
+Tocca un membro nell'elenco per aprire il suo profilo. Il profilo mostra il nome, la foto e lo stato di appartenenza del membro, con i pulsanti per **Scrivi** (**Messaggio**), **Chiama** (il suo cellulare, oppure il telefono di casa se non ha un cellulare) o inviare un **SMS** (solo al cellulare) quando queste informazioni sono disponibili. Più sotto, la sezione **Informazioni di contatto** mostra i dettagli che la chiesa e il membro hanno scelto di condividere, come email, telefono e indirizzo, e **Membri della famiglia** elenca le altre persone della sua famiglia. Tocca l'indirizzo email per scrivergli un'email, oppure l'indirizzo per aprirlo in Google Maps. Se non hanno condiviso alcun dato di contatto con te, vedrai "Informazioni di contatto non disponibili"; chi si è nascosto dalla rubrica mostra questo messaggio senza alcun pulsante **Messaggio**, **Chiama** o **SMS**. Un profilo che non esiste più dice "Persona non trovata" con un link **Torna a Comunità**.
 
-All'interno di un profilo puoi toccare i membri del nucleo familiare per accedere anche ai loro profili. Sul tuo profilo, il pulsante **Modifica profilo** prende il posto dei pulsanti **Messaggio**, **Chiama** e **Testo** e ti porta a [Modificare il tuo profilo](../getting-started/editing-your-profile.md).
+**Messaggio** apre una conversazione privata con quella persona -- vedi [Messaggi e notifiche](./messages.md). Puoi rendere il testo in grassetto o in corsivo, oppure aggiungere un elenco, evidenziandolo e usando la riga di pulsanti sotto la casella del messaggio -- allo stesso modo della [chat di gruppo](../groups/conversations.md#formatting-your-message).
+
+Puoi toccare i membri della famiglia all'interno di un profilo per passare anche ai loro profili. Sul tuo profilo, un pulsante **Modifica profilo** ti porta a [Modificare il tuo profilo](../getting-started/editing-your-profile.md) al posto dei pulsanti **Messaggio**, **Chiama** e **SMS**.
 
 :::info
-Le informazioni visibili in ciascun profilo dipendono dalle impostazioni di privacy e directory della tua chiesa. Non tutti i campi potrebbero essere mostrati per ogni membro.
+Le informazioni visibili in ciascun profilo dipendono dalle impostazioni di privacy e della rubrica della tua chiesa. Non tutti i campi possono essere mostrati per ogni membro.
 :::
 
 :::info
-I membri al di sotto dell'[età minima per i messaggi privati](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) della tua chiesa restano visibili nella directory, ma l'opzione per inviare loro un messaggio privato non è disponibile.
+I membri sotto l'[età minima per i messaggi privati](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) della tua chiesa restano visibili nella rubrica, ma l'opzione per inviare loro un messaggio privato non è disponibile.
 :::

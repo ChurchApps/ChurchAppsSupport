@@ -1,77 +1,77 @@
 ---
 title: "Mensajes y notificaciones en el portal de miembros de B1.church"
 sidebar_label: "Mensajes y notificaciones"
-description: "Envía mensajes privados a otros miembros de la iglesia, edita o elimina lo que enviaste, y revisa, filtra y borra tus notificaciones en el portal de miembros de B1.church."
+description: "Envíe mensajes privados a otros miembros de la iglesia, edite o elimine lo que envió, y revise, filtre y borre las notificaciones en el portal de miembros de B1.church."
 ---
 
 # Mensajes y notificaciones
 
 <div class="article-intro">
 
-El portal de miembros reúne tus conversaciones privadas y tus notificaciones. Envía un mensaje privado a cualquier persona del directorio de tu iglesia, y usa tu **Bandeja de entrada** para ponerte al día con todo lo que necesita tu atención: publicaciones de grupos, solicitudes de servicio, tareas y más.
+El portal de miembros reúne sus conversaciones privadas y sus notificaciones. Envíe un mensaje privado a cualquier persona del directorio de su iglesia, y use su **Bandeja de entrada** para ponerse al día con todo lo que necesita su atención -- publicaciones de grupos, solicitudes de servicio, tareas y más.
 
 </div>
 
 <div class="prereqs">
 <h4>Antes de comenzar</h4>
 
-- Necesitas [iniciar sesión](../getting-started/logging-in.md). Si no has iniciado sesión, estas pantallas muestran un botón **Iniciar sesión** en su lugar.
+- Necesita [iniciar sesión](../getting-started/logging-in.md). Si ha cerrado sesión, estas pantallas muestran un botón **Iniciar sesión** en su lugar.
 
 </div>
 
-## Cómo abrir tus mensajes {#opening-your-messages}
+## Abrir sus mensajes
 
-Toca el **icono de campana** en la barra superior para ver de un vistazo tus conversaciones y notificaciones más recientes (consulta [Notificaciones y mensajes](../getting-started/navigating.md#notifications-and-messages)). Para ver la lista completa de conversaciones, abre **Mensajes** (`/mobile/messages`): desde **Mensajes** en la sección Bandeja de entrada de tu [página Yo](../getting-started/me-page.md#inbox), o desde **Ver todos los mensajes** en tu bandeja de entrada.
+Toque la **campana** en la barra de la aplicación para ver de un vistazo sus conversaciones y notificaciones más recientes (vea [Notificaciones y mensajes](../getting-started/navigating.md#notifications-and-messages)). Para ver la lista completa de conversaciones, abra **Mensajes** (`/mobile/messages`) -- desde **Mensajes** en la sección Bandeja de entrada de su [página Yo](../getting-started/me-page.md#inbox), o **Ver todos los mensajes** en su bandeja de entrada.
 
-La página **Mensajes** muestra tus conversaciones, de la más reciente a la más antigua. Cada fila muestra el nombre y la foto de la otra persona, una vista previa del último mensaje y cuándo se envió. Las conversaciones con algo que no has leído aparecen en negrita con una insignia **Nuevo**, y el número de conversaciones no leídas aparece debajo del título de la página. Escribe en **Buscar conversaciones** para filtrar por nombre o por texto del mensaje.
+La página **Mensajes** muestra sus conversaciones, de la más reciente a la más antigua. Cada fila muestra el nombre y la foto de la otra persona, una vista previa del último mensaje y cuándo se envió. Las conversaciones con algo que no ha leído aparecen en negrita con una insignia **Nuevo**, y la cantidad de conversaciones no leídas aparece debajo del título de la página. Escriba en **Buscar conversaciones** para filtrar por nombre o por texto del mensaje.
 
-## Iniciar una conversación {#starting-a-conversation}
+## Iniciar una conversación
 
-1. Toca **Nuevo mensaje** en la página Mensajes (o **Nuevo mensaje** en el panel de la campana, o el icono de agregar persona en la parte superior de una conversación abierta). La pantalla **Nuevo mensaje** dice "Elige a alguien del directorio".
-2. Tus contactos **Recientes** aparecen primero. Para buscar a otra persona, escribe su nombre en **Buscar a una persona para enviarle un mensaje** y elígela de **Coincidencias** ("No se encontraron coincidencias." si nadie coincide).
-3. Escribe tu mensaje y toca el botón de enviar.
+1. Toque **Nuevo mensaje** en la página Mensajes (o **Nuevo mensaje** en el panel de la campana, o el icono de agregar persona en la parte superior de una conversación abierta). La pantalla **Nuevo mensaje** dice "Elija a alguien del directorio".
+2. Sus contactos **Recientes** aparecen primero. Para encontrar a otra persona, escriba su nombre en **Buscar a una persona para enviarle un mensaje** y elíjala en **Coincidencias** ("No se encontraron coincidencias." si nadie coincide). Las personas marcadas como **Inactiva** o **Fallecida** en B1 Admin no aparecen en la lista.
+3. Escriba su mensaje y toque el botón de enviar.
 
-También puedes iniciar una conversación desde el perfil de alguien en el [directorio de miembros](./member-directory.md#viewing-a-member-profile) tocando **Enviar mensaje**.
+También puede iniciar una conversación desde el perfil de alguien en el [directorio de miembros](./member-directory.md#viewing-a-member-profile) tocando **Mensaje**.
 
-## Enviar y dar formato a los mensajes {#sending-and-formatting-messages}
+## Enviar y dar formato a los mensajes
 
-Escribe en el cuadro **Escribe un mensaje…** en la parte inferior de la conversación. Toca el botón de carita sonriente para agregar un emoji. En una computadora, **Enter** envía el mensaje y **Mayús+Enter** inicia una nueva línea; en un teléfono, **Enter** inicia una nueva línea y debes tocar el botón de enviar para enviar el mensaje.
+Escriba en el cuadro **Escriba un mensaje…** en la parte inferior de la conversación. Toque el botón de carita sonriente para agregar un emoji. En una computadora, **Intro** envía el mensaje y **Mayús+Intro** comienza una nueva línea; en un teléfono, **Intro** comienza una nueva línea y debe tocar el botón de enviar para enviar el mensaje.
 
-Para poner el texto en negrita o cursiva, o agregar una lista, selecciónalo y usa la fila de botones debajo del cuadro de mensaje, de la misma forma que en el [chat del grupo](../groups/conversations.md#formatting-your-message).
+Para poner el texto en negrita o cursiva, o agregar una lista, resáltelo y use la fila de botones debajo del cuadro de mensaje -- de la misma forma que en el [chat de grupo](../groups/conversations.md#formatting-your-message).
 
-Los mensajes nuevos aparecen de inmediato para ambas personas mientras la conversación está abierta, y cada mensaje muestra cuándo se envió ("ahora" durante el último minuto). Un enlace a una imagen muestra la imagen misma. Una conversación nueva empieza con "Inicia la conversación con" el nombre de la persona. Toca el nombre de la persona en la parte superior de la conversación para abrir su perfil en el directorio.
+Los mensajes nuevos aparecen de inmediato para ambas personas mientras la conversación está abierta, y cada mensaje muestra cuándo se envió ("ahora" para el último minuto). Un enlace a una imagen muestra la imagen en sí. Una conversación nueva comienza con "Comience la conversación con" el nombre de la persona. Toque el nombre de la persona en la parte superior de la conversación para abrir su perfil del directorio.
 
-## Editar o eliminar tus mensajes {#editing-or-deleting-your-messages}
+## Editar o eliminar sus mensajes
 
-Toca el botón **⋮** junto a uno de tus propios mensajes y luego:
+Toque el botón **⋮** junto a uno de sus propios mensajes, y luego:
 
-- **Editar** -- devuelve el mensaje al cuadro de mensaje. Cámbialo y vuelve a enviarlo; toca **Cancelar** junto a **Editando mensaje** para dejar de editar.
-- **Eliminar** -- pide que confirmes y luego borra el mensaje para todos en la conversación.
+- **Editar** -- devuelve el mensaje al cuadro de mensaje. Cámbielo y envíelo de nuevo; toque **Cancelar** junto a **Editando mensaje** para dejar de editar.
+- **Eliminar** -- le pide confirmación y luego elimina el mensaje para todos en la conversación.
 
-Solo puedes editar o eliminar los mensajes que enviaste.
+Solo puede editar o eliminar los mensajes que usted envió.
 
-## Eliminar una conversación {#deleting-a-conversation}
+## Eliminar una conversación
 
-En la página Mensajes, toca el icono de papelera junto a una conversación y confirma con **Eliminar**. Esto quita la conversación de tu lista.
+En la página Mensajes, toque el icono de papelera junto a una conversación y confirme con **Eliminar**. Esto quita la conversación de su lista.
 
-## Cuando no puedes enviar un mensaje a alguien {#when-you-cant-message-someone}
+## Cuando no puede enviar un mensaje a alguien
 
-- Si alguien tiene menos de la [edad mínima para mensajes privados](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) de tu iglesia, su perfil no tiene botón **Enviar mensaje**, no aparece en **Coincidencias** en la pantalla Nuevo mensaje, y empezar una conversación nueva con esa persona muestra "La mensajería no está disponible para este perfil." en lugar de un cuadro de mensaje. Una conversación que ya existía antes de que se aplicara la regla permanece abierta.
-- Si alguien se ocultó del directorio, su perfil no muestra botones **Enviar mensaje**, **Llamar** ni **Enviar texto**.
-- Si un mensaje no se puede enviar, verás "Error al enviar el mensaje." Revisa tu conexión e inténtalo de nuevo.
+- Si alguien está por debajo de la [edad mínima para mensajes privados](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) de su iglesia, su perfil no tiene botón **Mensaje**, no aparece en **Coincidencias** en la pantalla Nuevo mensaje, y al iniciar una conversación nueva con esa persona aparece "La mensajería no está disponible para este perfil." en lugar de un cuadro de mensaje. Una conversación que ya existía antes de aplicar la regla permanece abierta.
+- Si alguien se ocultó del directorio, su perfil no muestra los botones **Mensaje**, **Llamar** ni **Texto**.
+- Si un mensaje no se puede enviar, verá "El mensaje no se pudo enviar." Revise su conexión e inténtelo de nuevo.
 
-## Tu bandeja de entrada {#your-inbox}
+## Su bandeja de entrada
 
-Toca **Ver todo** en la parte inferior del panel de la campana, o **Abrir bandeja de entrada** en tu página Yo, para abrir tu **Bandeja de entrada** (`/mobile/notifications`). Debajo del título muestra cuántos mensajes no leídos y nuevas notificaciones tienes, con un botón **Preferencias de notificación** para elegir [de qué te notificamos](../getting-started/notification-preferences.md).
+Toque **Ver todas** en la parte inferior del panel de la campana, o **Abrir bandeja de entrada** en su página Yo, para abrir su **Bandeja de entrada** (`/mobile/notifications`). Debajo del título muestra cuántos mensajes no leídos y notificaciones nuevas tiene, con un botón **Preferencias de notificación** para elegir [de qué se le notifica](../getting-started/notification-preferences.md).
 
-- **Mensajes** -- tus conversaciones más recientes, con **Ver todos los mensajes** para abrir la página Mensajes.
-- **Notificaciones** -- tus notificaciones más recientes, con una insignia **Nuevo** en las que no has leído, y un enlace **Borrar todo** en el encabezado. Toca una notificación para ir al grupo, plan, conversación o página de la que proviene: un anuncio o una nota del líder abre el chat de ese grupo en el feed correcto, una decisión sobre una solicitud de evento abre **Mis solicitudes**, una tarea o tarjeta abre **Mis tareas**, y un enlace a una nota en B1 Admin se abre en una pestaña nueva.
-- **Notificaciones push** -- activa o desactiva las notificaciones push para el dispositivo que estás usando. Consulta [Notificaciones push en este dispositivo](../getting-started/notification-preferences.md#push-notifications-on-this-device).
+- **Mensajes** -- sus conversaciones más recientes, con **Ver todos los mensajes** para abrir la página de Mensajes.
+- **Notificaciones** -- sus notificaciones más recientes, con una insignia **Nuevo** en las que no ha leído, y un enlace **Borrar todo** en el encabezado. Toque una notificación para ir al grupo, plan, conversación o página de la que proviene -- un anuncio o nota de líder abre el chat de ese grupo en el feed correcto, una decisión sobre una solicitud de evento abre **Mis solicitudes**, una tarea o tarjeta abre **Mis tareas**, y un enlace a una nota en B1 Admin se abre en una pestaña nueva.
+- **Notificaciones push** -- active o desactive las notificaciones push para el dispositivo que está usando. Vea [Notificaciones push en este dispositivo](../getting-started/notification-preferences.md#push-notifications-on-this-device).
 
-Toca **Ver todas las notificaciones** (que aparece cuando tienes al menos una) para ver cada notificación, agrupada en **Hoy**, **Esta semana** y **Anteriores**. Toca **No leídas** (muestra el número, por ejemplo "No leídas · 3") para mostrar solo las que no has leído ("No hay notificaciones sin leer." cuando no hay ninguna), o **Todas** para volver a ver todo. Toca el icono de papelera junto a una notificación para eliminarla, o toca **Borrar todo** y confirma para quitar de forma permanente todas las notificaciones de tu lista. Toca **Volver a la bandeja de entrada** para regresar.
+Toque **Ver todas las notificaciones** (se muestra cuando tiene al menos una) para ver todas las notificaciones, agrupadas en **Hoy**, **Esta semana** y **Anteriores**. Toque **No leídas** (muestra la cantidad, por ejemplo "No leídas · 3") para mostrar solo las que no ha leído ("No hay notificaciones sin leer." cuando no hay ninguna), o **Todas** para volver a ver todo. Toque el icono de papelera junto a una notificación para eliminarla, o toque **Borrar todo** y confirme para quitar de forma permanente cada notificación de su lista. Toque **Volver a la bandeja de entrada** para regresar.
 
-## Artículos relacionados {#related-articles}
+## Artículos relacionados
 
-- [Directorio de miembros](./member-directory.md) -- Encuentra a alguien a quien enviar un mensaje
-- [Preferencias de notificación](../getting-started/notification-preferences.md) -- Elige cómo quieres recibir notificaciones
-- [Conversaciones de grupo](../groups/conversations.md) -- Chatea con tus grupos
+- [Directorio de miembros](./member-directory.md) -- Encuentre a alguien a quien enviar un mensaje
+- [Preferencias de notificación](../getting-started/notification-preferences.md) -- Elija cómo se le notifica
+- [Conversaciones de grupo](../groups/conversations.md) -- Chatee con sus grupos

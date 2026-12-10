@@ -32,7 +32,7 @@ FreePlay Admin at [admin.freeplay.church](https://admin.freeplay.church) is wher
 After signing in you land on **Screens**. If you opened a specific link, such as a pairing link from a TV's QR code, FreePlay Admin takes you there instead.
 
 :::tip
-Scanning the QR code on a TV's **Pair this screen** screen opens **freeplay.church/pair** with the code already filled in. Sign in if asked, and the **Pair screen** form appears on the **Screens** page with the code typed for you. See [Pairing a Screen](./pairing-a-screen.md).
+Scanning the QR code on a TV's **Pair this screen to a calendar** screen opens **freeplay.church/pair** with the code already filled in. Sign in if asked, and the **Pair screen** form appears on the **Screens** page with the code typed for you. See [Pairing a Screen](./pairing-a-screen.md).
 :::
 
 ## The Four Pages
@@ -41,9 +41,9 @@ The header has a menu with the four main pages:
 
 | Page | What it's for |
 |---|---|
-| **Screens** | Every TV paired to your church, their status, and the **Groups** view for screen groups. See [Managing Screens and Groups](./managing-screens.md) |
+| **Screens** | Every TV paired to your church and their status. See [Managing Screens](./managing-screens.md) |
+| **Calendars** | Each calendar's screens, default loop, and weekly schedule of what plays when. See [Scheduling the Calendar](./scheduling-the-calendar.md) |
 | **Playlists** | Loops of images and videos you pick from your providers. See [Connecting Providers and Building Playlists](./building-playlists.md) |
-| **Calendar** | What each screen group plays, and when. See [Scheduling the Calendar](./scheduling-the-calendar.md) |
 | **Providers** | The content sources your playlists pull from, connected once for the whole church. See [Connecting Providers](./building-playlists.md#connecting-providers) |
 
 The search box in the header shows where you are, for example **Screens › Lobby left**. Click the FreePlay logo next to it to return to **Screens**.
@@ -52,8 +52,8 @@ The search box in the header shows where you are, for example **Screens › Lobb
 
 The search box in the header is a command palette. Open it by clicking it, by pressing **Ctrl+K** (**⌘K** on a Mac), or by pressing **/** when you aren't typing in a field. Then type a few letters and press **Enter**, or use the arrow keys:
 
-- **Sections** - Jump to **Screens** (with its **Groups** view underneath), **Playlists**, **Calendar**, or **Providers**. Press the **Right arrow** on **Screens** to reveal **Groups**
-- **Actions** - **Pair screen**, **Add playlist**, and **Add schedule** open the matching form right away
+- **Sections** - Jump to **Screens**, **Calendars**, **Playlists**, or **Providers**
+- **Actions** - **Pair screen**, **Add playlist**, **Add calendar event**, and **Add calendar** open the matching form right away
 - **Also** - **Open B1 Admin** in a new tab, and **Help · support.churchapps.org/freeplay**, which opens these support pages
 
 Press **Esc** to close the palette. If nothing matches what you typed, it says **Nothing for that.**
@@ -70,4 +70,4 @@ Until each step is done, the **Screens** page shows a **Get started** checklist 
 
 - **[Scheduled Mode](./index.md)** - How screens, playlists, the calendar, and providers fit together
 - **[Pairing a Screen](./pairing-a-screen.md)** - Add your first TV
-- **[Managing Screens and Groups](./managing-screens.md)** - Check that every TV is ready for Sunday
+- **[Managing Screens](./managing-screens.md)** - Check that every TV is ready for Sunday

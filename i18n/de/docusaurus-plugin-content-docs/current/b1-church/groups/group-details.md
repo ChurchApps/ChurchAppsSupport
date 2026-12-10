@@ -1,183 +1,183 @@
 ---
-title: "Gruppendetails im B1.church-Mitgliederportal"
+title: "Gruppendetails im Mitgliederbereich von B1.church"
 sidebar_label: "Gruppendetails"
-description: "Finde, öffne und verwalte die Detailseite einer Gruppe in der mitgliederseitigen B1.church-Ansicht von B1 Admin: sieh dir Veranstaltungen, Treffen, Formulare und Mitglieder an und tritt bei oder stelle eine Beitrittsanfrage."
+description: "Eine Gruppe finden, öffnen und verwalten: Die Detailseite einer Gruppe in der für Mitglieder bestimmten B1.church-Ansicht von B1 Admin ansehen mit Veranstaltungen, Treffen, Formularen und Mitgliedern, und einer Gruppe beitreten oder eine Beitrittsanfrage stellen."
 ---
 
 # Gruppendetails
 
 <div class="article-intro">
 
-Wenn du auf der Gruppenseite auf eine Gruppe klickst, gelangst du zur Detailseite der Gruppe. Was du siehst, hängt davon ab, ob du angemeldet bist: Angemeldete Mitglieder sehen zusätzliche Abschnitte und Funktionen.
+Wenn Sie auf der Gruppenseite auf eine Gruppe klicken, gelangen Sie zur Gruppendetailseite. Was Sie dort sehen, hängt davon ab, ob Sie angemeldet sind. Angemeldete Mitglieder sehen zusätzliche Bereiche und Funktionen.
 
 </div>
 
 <div class="prereqs">
-<h4>Bevor du beginnst</h4>
+<h4>Bevor Sie beginnen</h4>
 
-- Finde eine Gruppe, die du ansehen möchtest, indem du [Gruppen durchsuchst](./browsing-groups.md).
-- Für vollen Zugriff auf jeden Abschnitt [melde dich](../getting-started/logging-in.md) bei deinem Konto an.
+- Suchen Sie eine Gruppe, die Sie ansehen möchten, indem Sie [Gruppen durchsuchen](./browsing-groups.md).
+- Für den vollen Zugriff auf alle Bereiche [melden Sie sich](../getting-started/logging-in.md) bei Ihrem Konto an.
 
 </div>
 
-## Besucheransicht (nicht angemeldet) {#visitor-view-not-logged-in}
+## Besucheransicht (nicht angemeldet)
 
-Wenn du nicht angemeldet bist, siehst du Folgendes:
+Wenn Sie nicht angemeldet sind, sehen Sie Folgendes:
 
-- **Kopfbereich** -- Der Name der Gruppe mit Treffzeit und Ort. Am Computer erscheint darüber das Foto der Gruppe. Besucher erhalten keine Schaltfläche **Teilen**; melde dich an, um eine Gruppe zu teilen.
-- **Anmelden, um beizutreten** -- Eine Schaltfläche unter dem Namen der Gruppe. Melde dich an (oder erstelle ein Konto), um der Gruppe beizutreten oder eine Beitrittsanfrage zu stellen. Nach der Anmeldung kehrst du zur Gruppe zurück und gelangst direkt zum Beitrittsschritt.
-- **Info** -- Die vollständige Beschreibung der Gruppe mit ihrem Zweck und dem, was dich erwartet, oder "Noch keine Details." falls die Gruppe keine Beschreibung hat.
-- **Leiter** -- Die Namen der Gruppenleiter (ausgeblendet, wenn die Gruppe keine hat). Tippe auf den Namen einer Leitung, um ihr Profil zu sehen.
-- **Kommende Veranstaltungen** -- Bis zu drei kommende Veranstaltungen der Gruppe, jeweils mit Titel, Datum, Uhrzeit und Beschreibung, mit einem Link **Anmelden**, wenn die Veranstaltung Anmeldungen annimmt. Hat die Gruppe keine kommenden Veranstaltungen, ist dieser Abschnitt ausgeblendet.
+- **Kopfbereich** -- Der Name der Gruppe mit Versammlungszeit und Ort. Auf einem Computer erscheint darüber das Foto der Gruppe. Besucher sehen keine Schaltfläche **Teilen**. Melden Sie sich an, um eine Gruppe zu teilen.
+- **Anmelden, um beizutreten** -- Eine Schaltfläche unter dem Namen der Gruppe. Melden Sie sich an (oder erstellen Sie ein Konto), um der Gruppe beizutreten oder eine Beitrittsanfrage zu stellen. Nach der Anmeldung kehren Sie zur Gruppe zurück und gelangen direkt zum Schritt für den Beitritt.
+- **Info** -- Die vollständige Beschreibung der Gruppe mit ihrem Zweck und dem, was Sie erwarten können, oder „Noch keine Details.“, wenn die Gruppe keine Beschreibung hat.
+- **Leitung** -- Die Namen der Gruppenleitung (ausgeblendet, wenn die Gruppe keine Leitung hat). Sie können auf den Namen einer Leitung tippen, um deren Profil anzusehen.
+- **Kommende Veranstaltungen** -- Bis zu drei kommende Veranstaltungen der Gruppe, jeweils mit Titel, Datum, Uhrzeit und Beschreibung sowie einem Link **Anmelden**, wenn die Veranstaltung Anmeldungen annimmt. Wenn die Gruppe keine kommenden Veranstaltungen hat, ist dieser Bereich ausgeblendet.
 
-## Mitgliederansicht (angemeldet) {#member-view-logged-in}
+## Mitgliederansicht (angemeldet)
 
-Wenn du angemeldet, aber kein Mitglied der Gruppe bist, siehst du den Kopfbereich und den Abschnitt **Info** der Gruppe sowie die Beitrittsoption (siehe unten [Einer Gruppe beitreten](#joining-a-group)). Die folgenden Abschnitte erscheinen, sobald du Mitglied bist.
+Wenn Sie angemeldet sind, aber nicht Mitglied der Gruppe, sehen Sie den Kopfbereich und den Bereich **Info** der Gruppe sowie die Option, der Gruppe beizutreten (siehe unten [Einer Gruppe beitreten](#joining-a-group)). Die nachfolgend beschriebenen Bereiche erscheinen, sobald Sie Mitglied sind.
 
-Als Mitglied zeigt der Kopfbereich der Gruppe Namen, Wochentag, Uhrzeit und Ort sowie eine Schaltfläche **Chat öffnen**, falls deine Gemeinde den Gruppenchat aktiviert hat. Bist du Leiter der Gruppe, erscheint unter dem Namen die Markierung **Du · Leiter**. Am Computer steht der Kopfbereich links in einer Spalte mit dem Foto der Gruppe, und die Abschnitte erscheinen rechts davon.
+Als Mitglied zeigt der Kopfbereich der Gruppe ihren Namen, Versammlungstag, Uhrzeit und Ort sowie eine Schaltfläche **Chat öffnen**, wenn Ihre Gemeinde den Gruppenchat aktiviert hat. Wenn Sie die Gruppe leiten, erscheint unter dem Namen das Etikett **Sie · Leitung**. Auf einem Computer steht der Kopfbereich links in einer Spalte mit dem Foto der Gruppe, und die Bereiche erscheinen rechts davon.
 
-Die Seite besteht aus einem Blatt mit Abschnitten. Jeder zeigt eine kurze Vorschau, und ein Link in der Kopfzeile des Abschnitts öffnet die vollständige Ansicht; tippe auf **Zurück zu** *Gruppenname*, um zurückzukehren. Die verfügbaren Abschnitte sind:
+Die Seite besteht aus einer Reihe von Bereichen. Jeder zeigt eine kurze Vorschau, und ein Link in der Kopfzeile des Bereichs öffnet die vollständige Ansicht. Tippen Sie auf **Zurück zu** *Gruppenname*, um zurückzukehren. Die verfügbaren Bereiche sind:
 
-- **Nächste Veranstaltung** -- Die nächste kommende Veranstaltung der Gruppe, mit den Schaltflächen **Dabei** / **Vielleicht** / **Nicht dabei** (siehe [Veranstaltungs-RSVPs](./event-rsvps.md)). Eine Veranstaltung, die Anmeldungen annimmt, hat einen Link **Anmelden**; sobald du angemeldet bist, erscheint dein Status an dieser Stelle -- **Angemeldet**, **Ausstehend** oder **Auf der Warteliste** (auf dieser Karte und in der vollständigen Veranstaltungsliste). Ein Tippen darauf öffnet deine [Anmeldungen](../events/my-registrations.md). Eine öffentliche Veranstaltung oder eine, die Anmeldungen annimmt, hat außerdem einen Link **Teilen**, hier und in der vollständigen Veranstaltungsliste. Er öffnet das Teilen-Menü deines Geräts mit einem Link zur öffentlichen Seite der Veranstaltung oder kopiert den Link, falls dein Browser das Teilen nicht unterstützt. Tippe auf **Alle Veranstaltungen**, um den Kalender der Gruppe zu öffnen: Mit den Pfeilen wechselst du zwischen den Monaten, und du kannst zwischen **Kalender** (ein Monatsraster, in dem du auf einen Tag tippst, um seine Veranstaltungen zu sehen -- „Keine Veranstaltungen an diesem Tag.“, wenn es keine gibt) und **Liste** (die Veranstaltungen des Monats in zeitlicher Reihenfolge, nach Tagen gruppiert -- „Keine kommenden Veranstaltungen in diesem Monat.“, wenn es keine gibt) wechseln. Die App merkt sich, welche Ansicht du zuletzt verwendet hast. Betrachtest du den aktuellen Monat, beginnt die Liste heute und zeigt nur, was noch kommt. Eine wiederkehrende Veranstaltung zeigt ihr Muster („Wöchentlich“, „Alle 2 Wochen“, „Monatlich“), und eine Veranstaltung, die nur Mitglieder sehen können, ist mit **Privat** markiert. Haben die Veranstaltungen der Gruppe Schlagwörter, lässt dich eine Zeile **Schlagwörter** nach einem davon (oder **Alle**) filtern. Tippe unten auf **Abonnieren**, um den Kalender der Gruppe in deine eigene Kalender-App aufzunehmen, sodass neue Veranstaltungen dort automatisch erscheinen.
-- **Lektion dieser Woche** -- Ist deine Gruppe mit einem Lessons.church-Plantyp verknüpft, erscheint unter **Nächste Veranstaltung** die jüngste Lektion (die heutige oder die letzte vergangene), die Material zum Mitnehmen für Eltern enthält (nur für Mitglieder).
-- **Treffen** -- Die letzten Treffen der Gruppe, das neueste zuerst. Jedes zeigt das Datum, wie viele Personen da waren (zum Beispiel "8 von 12 anwesend") oder **Anstehend** für heute oder ein künftiges Datum ohne bisherige Anwesenheit, sowie die Notiz der Leitung zu diesem Treffen, wobei fettgedruckter Text, Listen und Links erhalten bleiben. Tippe auf **Alle Treffen**, um sie alle zu sehen. Ein Treffen erscheint erst, wenn es eine Notiz oder Anwesenheit hat. Siehe unten [Treffennotizen und Anwesenheit](#meeting-notes-and-attendance).
-- **Leiternotizen** -- Nur für die Leiter der Gruppe sichtbar. Zeigt die zwei neuesten Leiternotizen; tippe auf **Notizen öffnen**, um alle zu lesen und eine neue zu verfassen. Siehe unten [Leiternotizen](#leader-notes).
-- **Formulare** -- Formulare, die deine Gemeinde der Gruppe zugeordnet hat, bis zu drei gleichzeitig. Mitglieder sehen die offenen Formulare, jeweils mit einer Schaltfläche **Ausfüllen**. Leiter sehen zusätzlich geschlossene Formulare (mit **Geschlossen** markiert), wie viele Antworten jedes hat, sowie die Anmeldeformulare der Veranstaltungen der Gruppe (mit **Veranstaltungsanmeldung** markiert). Tippe auf **Alle Formulare**, um alle zu sehen. Wird nur angezeigt, wenn der Gruppe Formulare zugeordnet sind. Siehe unten [Verknüpfte Formulare](#linked-forms).
-- **Nachrichten** -- Die neuesten Nachrichten aus dem Gruppenchat. Tippe auf **Chat öffnen**, um zu lesen und zu schreiben. Nur für Mitglieder sichtbar, und nur, wenn deine Gemeinde den Gruppenchat für diese Gruppe aktiviert hat. Weitere Einzelheiten findest du unter [Gruppenunterhaltungen](./conversations.md).
-- **Mitglieder** -- Eine Vorschau von bis zu sechs Mitgliedern der Gruppe (Leiter zuerst) sowie die Anzahl der Mitglieder und Leiter („Noch keine Mitglieder.“ bei einer leeren Gruppe). Tippe auf **Alle Mitglieder** für die vollständige Liste, die du mit **Mitglieder suchen** durchsuchen kannst. Tippe auf den Namen eines Mitglieds, um sein Profil im [Mitgliederverzeichnis](../community/member-directory.md) zu öffnen. Leiter sehen außerdem oben in diesem Abschnitt alle ausstehenden **Beitrittsanfragen** (siehe [Als Leitung Anfragen genehmigen](./join-requests.md#approving-requests-as-a-leader)).
-- **Ressourcen** -- Die ersten geteilten Dateien und Links der Gruppe. Tippe auf **Alle Ressourcen**, um alle zu sehen, aufgeteilt in **Links** (jeweils mit der Webadresse) und **Dateien** (jeweils mit ihrer Größe); hochgeladene Dateien kannst du herunterladen, verlinkte Ressourcen öffnen.
-- **Pläne** -- Der nächste Dienstplan der Gruppe oder, wenn nichts geplant ist, der letzte („Keine kommenden Pläne.“, wenn die Gruppe keine datierten Pläne hat). Tippe auf **Alle Pläne**, um alle zu sehen: Wechsle zwischen **Kommend** (das nächste zuerst) und **Vergangen** (das neueste zuerst) und filtere, wenn die Gruppe mehr als eine Art von Plan hat, nach **Plantyp**. Tippe auf einen Plan, um ihn zu öffnen. Wird nur angezeigt, wenn die Gruppe Pläne hat.
-- **Info** -- Die vollständige Beschreibung der Gruppe mit Textformatierung. Wird nur angezeigt, wenn die Gruppe eine Beschreibung hat.
+- **Nächste Veranstaltung** -- Die nächste kommende Veranstaltung der Gruppe mit den Schaltflächen **Dabei** / **Vielleicht** / **Nicht dabei** (siehe [Veranstaltungs-RSVPs](./event-rsvps.md)). Eine Veranstaltung mit Anmeldung hat einen Link **Anmelden**. Sobald Sie sich angemeldet haben, wird Ihr Status an dessen Stelle angezeigt: **Angemeldet**, **Ausstehend** oder **Auf der Warteliste**. Das gilt auf dieser Karte und in der vollständigen Veranstaltungsliste. Ein Tipp darauf öffnet Ihre [Anmeldungen](../events/my-registrations.md). Eine öffentliche Veranstaltung oder eine Veranstaltung mit Anmeldung hat außerdem einen Link **Teilen**, hier und in der vollständigen Veranstaltungsliste. Er öffnet das Teilen-Menü Ihres Geräts mit einem Link zur öffentlichen Seite der Veranstaltung oder kopiert den Link, falls Ihr Browser das Teilen nicht unterstützt. Tippen Sie auf **Alle Veranstaltungen**, um den Kalender der Gruppe zu öffnen. Mit den Pfeilen wechseln Sie zwischen Monaten. Sie können zwischen **Kalender** (eine Monatsübersicht, in der Sie auf einen Tag tippen, um dessen Veranstaltungen zu sehen -- „Keine Veranstaltungen an diesem Tag.“, wenn es keine gibt) und **Liste** (die Veranstaltungen des Monats in zeitlicher Reihenfolge, nach Tagen gruppiert -- „Keine kommenden Veranstaltungen in diesem Monat.“, wenn es keine gibt) umschalten. Die App merkt sich, welche Ansicht Sie zuletzt verwendet haben. Wenn Sie den aktuellen Monat ansehen, beginnt die Liste mit dem heutigen Tag und zeigt nur, was noch bevorsteht. Eine wiederkehrende Veranstaltung zeigt ihr Muster an („Wöchentlich“, „Alle 2 Wochen“, „Monatlich“). Eine Veranstaltung, die nur Mitglieder sehen können, ist mit **Privat** gekennzeichnet. Wenn die Veranstaltungen der Gruppe Schlagwörter haben, können Sie über eine Zeile **Schlagwörter** nach einem davon filtern (oder **Alle**). Tippen Sie unten auf **Abonnieren**, um den Kalender der Gruppe in Ihrer eigenen Kalender-App hinzuzufügen. Neue Veranstaltungen erscheinen dort dann automatisch.
+- **Die Lektion dieser Woche** -- Wenn Ihre Gruppe einem Planungstyp von Lessons.church zugeordnet ist, erscheint unter **Nächste Veranstaltung** die jüngste Lektion (die heutige oder die letzte vergangene), die Inhalte zum Mitnehmen für Eltern hat (nur für Mitglieder).
+- **Treffen** -- Die letzten Treffen der Gruppe, neueste zuerst. Jedes zeigt das Datum, wie viele Personen anwesend waren (zum Beispiel „8 von 12 anwesend“) oder **Anstehend** für heute oder ein künftiges Datum ohne Anwesenheitserfassung, sowie die Notiz der Leitung zu diesem Treffen, wobei fetter Text, Listen und Links erhalten bleiben. Tippen Sie auf **Alle Treffen**, um alle zu sehen. Ein Treffen erscheint erst, wenn es eine Notiz oder Anwesenheit hat. Siehe unten [Treffennotizen und Anwesenheit](#meeting-notes-and-attendance).
+- **Notizen der Leitung** -- Nur für die Leitung der Gruppe sichtbar. Zeigt die zwei neuesten Notizen der Leitung. Tippen Sie auf **Notizen öffnen**, um alle zu lesen und eine neue zu verfassen. Siehe unten [Notizen der Leitung](#leader-notes).
+- **Formulare** -- Formulare, die Ihre Gemeinde mit der Gruppe verknüpft hat, bis zu drei gleichzeitig. Mitglieder sehen die offenen Formulare, jeweils mit einer Schaltfläche **Ausfüllen**. Leitende sehen außerdem geschlossene Formulare (mit **Geschlossen** gekennzeichnet), wie viele Antworten jedes hat, sowie die Anmeldeformulare der Veranstaltungen der Gruppe (mit **Veranstaltungsanmeldung** gekennzeichnet). Tippen Sie auf **Alle Formulare**, um alle zu sehen. Dieser Bereich erscheint nur, wenn der Gruppe Formulare verknüpft sind. Siehe unten [Verknüpfte Formulare](#linked-forms).
+- **Nachrichten** -- Die neuesten Nachrichten aus dem Gruppenchat. Tippen Sie auf **Chat öffnen**, um sie zu lesen und selbst zu schreiben. Dieser Bereich wird nur Mitgliedern gezeigt, und nur wenn Ihre Gemeinde den Gruppenchat für diese Gruppe aktiviert hat. Weitere Informationen finden Sie unter [Gruppenunterhaltungen](./conversations.md).
+- **Mitglieder** -- Eine Vorschau von bis zu sechs Mitgliedern der Gruppe (Leitende zuerst) sowie die Anzahl der Mitglieder und Leitenden („Noch keine Mitglieder.“ bei einer leeren Gruppe). Tippen Sie auf **Alle Mitglieder** für die vollständige Liste, die Sie mit **Mitglieder suchen** durchsuchen können. Tippen Sie auf den Namen eines Mitglieds, um dessen Profil im [Mitgliederverzeichnis](../community/member-directory.md) zu öffnen. Leitende sehen außerdem oben in diesem Bereich offene **Beitrittsanfragen** (siehe [Anfragen als Leitung genehmigen](./join-requests.md#approving-requests-as-a-leader)).
+- **Ressourcen** -- Die ersten geteilten Dateien und Links der Gruppe. Tippen Sie auf **Alle Ressourcen**, um alle zu sehen, aufgeteilt in **Links** (jeweils mit der Webadresse) und **Dateien** (jeweils mit der Größe). Hochgeladene Dateien können Sie herunterladen, verknüpfte Ressourcen öffnen.
+- **Pläne** -- Der nächste Dienstplan der Gruppe oder, wenn nichts geplant ist, der letzte. („Keine kommenden Pläne.“, wenn die Gruppe keine datierten Pläne hat.) Tippen Sie auf **Alle Pläne**, um alle zu sehen. Wechseln Sie zwischen **Kommend** (früheste zuerst) und **Vergangen** (neueste zuerst). Wenn die Gruppe mehr als eine Art von Plan hat, können Sie außerdem nach **Planart** filtern. Tippen Sie auf einen Plan, um ihn zu öffnen. Dieser Bereich erscheint nur, wenn die Gruppe Pläne hat.
+- **Info** -- Die vollständige Beschreibung der Gruppe mit Formatierung. Dieser Bereich erscheint nur, wenn eine Beschreibung vorhanden ist.
 
 Mitglieder sehen außerdem unten auf der Seite einen Schalter **Diese Gruppe stummschalten** und einen Link **Gruppe verlassen**:
 
-- **Diese Gruppe stummschalten** („Keine Benachrichtigungen oder E-Mails für Nachrichten dieser Gruppe.“) -- Schalte ihn ein, um keine Benachrichtigungen und E-Mails mehr für die Nachrichten dieser Gruppe zu erhalten, während du in der Gruppe bleibst. Schalte ihn aus, um sie wieder zu erhalten. Jede Gruppe hat ihren eigenen Schalter, sodass das Stummschalten einer Gruppe die anderen nicht beeinflusst. Lässt sich die Änderung nicht speichern, springt der Schalter zurück und „Konnte nicht speichern. Bitte versuche es erneut.“ erscheint.
-- **Gruppe verlassen** -- Fragt zuerst „Diese Gruppe verlassen?“, da du dann keinen Zugriff mehr auf die Nachrichten, Veranstaltungen und Ressourcen der Gruppe hast; tippe zur Bestätigung erneut auf **Gruppe verlassen**.
+- **Diese Gruppe stummschalten** („Keine Benachrichtigungen oder E-Mails für die Nachrichten dieser Gruppe.“) -- Schalten Sie ihn ein, um keine Benachrichtigungen und E-Mails mehr für die Nachrichten dieser Gruppe zu erhalten, während Sie Mitglied bleiben. Schalten Sie ihn wieder aus, um sie erneut zu erhalten. Jede Gruppe hat einen eigenen Schalter. Eine stummgeschaltete Gruppe beeinflusst die anderen also nicht. Wenn die Änderung nicht gespeichert werden kann, springt der Schalter zurück, und „Speichern nicht möglich. Bitte versuchen Sie es erneut.“ erscheint.
+- **Gruppe verlassen** -- Fragt zuerst „Diese Gruppe verlassen?“, da Sie dann keinen Zugriff mehr auf die Nachrichten, Veranstaltungen und Ressourcen der Gruppe haben. Tippen Sie zur Bestätigung erneut auf **Gruppe verlassen**.
 
 ## Eine Gruppe teilen {#sharing-a-group}
 
-Unter dem Namen der Gruppe erscheint eine Schaltfläche **Teilen**, mit der du eine Freundin oder einen Freund in die Gruppe einladen kannst:
+Unter dem Namen der Gruppe erscheint eine Schaltfläche **Teilen**, mit der Sie einen Freund zur Gruppe einladen können:
 
-1. Tippe auf **Teilen**. Ein Blatt mit dem Titel **Teilen** und dem Namen der Gruppe öffnet sich, mit einem QR-Code, dem Link der Gruppe und dem Hinweis „Wer diesen Code scannt oder den Link öffnet, kann die Gruppe sehen und beitreten oder eine Beitrittsanfrage stellen.“
-2. Lass jemanden den QR-Code mit der Kamera seines Telefons scannen oder tippe auf **Link kopieren** und füge den Link in eine Nachricht oder E-Mail ein.
-3. Tippe auf **Schließen**, wenn du fertig bist.
+1. Tippen Sie auf **Teilen**. Es öffnet sich ein Fenster mit dem Titel **Teilen** und dem Namen der Gruppe, mit einem QR-Code, dem Link der Gruppe und dem Hinweis „Wer diesen Code scannt oder den Link öffnet, kann die Gruppe sehen und beitreten oder eine Beitrittsanfrage stellen.“
+2. Lassen Sie jemanden den QR-Code mit seiner Handykamera scannen, oder tippen Sie auf **Link kopieren** und fügen Sie den Link in eine Nachricht oder E-Mail ein.
+3. Tippen Sie auf **Schließen**, wenn Sie fertig sind.
 
-Wer den Code scannt oder den Link öffnet, sieht die Seite der Gruppe und kann ihr beitreten oder eine Beitrittsanfrage stellen, gemäß der Beitrittsregel der Gruppe (siehe [Einer Gruppe beitreten](#joining-a-group)). Vertrauliche und archivierte Gruppen haben keine Schaltfläche **Teilen**, da sie keine öffentliche Seite haben. Mitarbeiter der Gemeinde können denselben Link über den B1 Admin teilen -- siehe [Einen Gruppenlink teilen](../../b1-admin/groups/creating-groups.md#sharing-a-group-link).
+Wer den Code scannt oder den Link öffnet, sieht die Seite der Gruppe und kann ihr beitreten oder eine Beitrittsanfrage stellen. Dabei gilt die Beitrittsregel der Gruppe (siehe [Einer Gruppe beitreten](#joining-a-group)). Vertrauliche und archivierte Gruppen haben keine Schaltfläche **Teilen**, da sie keine öffentliche Seite haben. Mitarbeitende der Gemeinde können denselben Link über B1 Admin teilen -- siehe [Einen Gruppenlink teilen](../../b1-admin/groups/creating-groups.md#sharing-a-group-link).
 
-## Funktionen für Leiter {#leader-capabilities}
+## Möglichkeiten der Leitung
 
-Bist du Leiter der Gruppe, hast du zusätzliche Bearbeitungsmöglichkeiten:
+Wenn Sie die Gruppe leiten, haben Sie zusätzliche Bearbeitungsmöglichkeiten:
 
-- **Veranstaltungen erstellen und bearbeiten** -- Tippe auf **Alle Veranstaltungen** und dann auf **Veranstaltung hinzufügen** (oder auf den Stift neben einer bestehenden Veranstaltung), um eine Veranstaltung zum Gruppenkalender hinzuzufügen. Siehe unten [Veranstaltungen erstellen und bearbeiten](#creating-and-editing-events).
-- **Wiederkehrende Veranstaltungen bearbeiten** -- Wenn du eine wiederkehrende Veranstaltung zum Bearbeiten öffnest, fragt B1 zuerst, welche Termine geändert werden sollen: **Nur dieser Termin**, **Dieser und alle folgenden Termine** oder **Alle Termine**. Wähle eine Option und klicke auf **Speichern**, um die Veranstaltung zu öffnen. Wenn du **Nur dieser Termin** gewählt hast, ist der Schalter **Wiederkehrend** ausgeblendet, und deine Änderungen (oder eine Löschung) betreffen nur diesen einen Termin.
-- **Veranstaltungen löschen** -- Tippe neben einer Veranstaltung auf das Stift-Symbol, dann auf **Veranstaltung löschen** und bestätige. Bei einer wiederkehrenden Veranstaltung folgt das Löschen den Terminen, die du beim Öffnen gewählt hast -- nur dieser Termin, dieser und alle folgenden Termine oder die ganze Serie. Ein gelöschter Termin erscheint nicht mehr im Gruppenkalender oder in den kommenden Veranstaltungen der Mitglieder.
-- **Veranstaltungserinnerungen festlegen** -- Wenn du eine bestehende Veranstaltung bearbeitest, aktiviere **Erinnerungen senden**. Siehe unten [Veranstaltungserinnerungen](#event-reminders).
-- **Ressourcen verwalten** -- Lade Dateien hoch, füge Links hinzu oder lösche vorhandene Ressourcen. Siehe unten [Ressourcen verwalten](#managing-resources).
-- **Treffennotizen schreiben und Anwesenheit erfassen** -- Verwende **Notiz hinzufügen** und **Anwesenheit erfassen** im Abschnitt **Treffen**. Siehe [Treffennotizen und Anwesenheit](#meeting-notes-and-attendance).
-- **Private Leiternotizen führen** -- Verwende den Abschnitt **Leiternotizen**. Siehe [Leiternotizen](#leader-notes).
-- **Formularantworten lesen und drucken** -- Verwende den Abschnitt **Formulare**. Siehe [Verknüpfte Formulare](#linked-forms).
-- **Beitrittsanfragen genehmigen oder ablehnen** -- Verwende die Liste **Beitrittsanfragen** oben im Abschnitt **Mitglieder**. Siehe [Als Leitung Anfragen genehmigen](./join-requests.md#approving-requests-as-a-leader).
+- **Veranstaltungen erstellen und bearbeiten** -- Tippen Sie auf **Alle Veranstaltungen** und dann auf **Veranstaltung hinzufügen** (oder auf den Stift neben einer bestehenden Veranstaltung), um dem Gruppenkalender eine Veranstaltung hinzuzufügen. Siehe unten [Veranstaltungen erstellen und bearbeiten](#creating-and-editing-events).
+- **Wiederkehrende Veranstaltungen bearbeiten** -- Wenn Sie eine wiederkehrende Veranstaltung zum Bearbeiten öffnen, fragt B1 zuerst, welche Termine geändert werden sollen: **Nur dieser Termin**, **Dieser und alle folgenden Termine** oder **Alle Termine**. Wählen Sie eine Option und klicken Sie auf **Speichern**, um die Veranstaltung zu öffnen. Wenn Sie **Nur dieser Termin** gewählt haben, ist der Schalter **Wiederkehrend** ausgeblendet, und Ihre Änderungen (oder eine Löschung) gelten nur für diesen einen Termin.
+- **Veranstaltungen löschen** -- Tippen Sie auf das Stiftsymbol neben einer Veranstaltung, dann auf **Veranstaltung löschen** und bestätigen Sie. Bei einer wiederkehrenden Veranstaltung richtet sich das Löschen nach den Terminen, die Sie beim Öffnen gewählt haben: nur dieser Termin, dieser und alle folgenden Termine oder die gesamte Reihe. Ein gelöschter Termin erscheint nicht mehr im Gruppenkalender oder in den kommenden Veranstaltungen der Mitglieder.
+- **Erinnerungen für Veranstaltungen festlegen** -- Schalten Sie beim Bearbeiten einer bestehenden Veranstaltung **Erinnerungen senden** ein. Siehe unten [Erinnerungen für Veranstaltungen](#event-reminders).
+- **Ressourcen verwalten** -- Dateien hochladen, Links hinzufügen oder bestehende Ressourcen löschen. Siehe unten [Ressourcen verwalten](#managing-resources).
+- **Treffennotizen schreiben und Anwesenheit erfassen** -- Verwenden Sie **Notiz hinzufügen** und **Anwesenheit erfassen** im Bereich **Treffen**. Siehe [Treffennotizen und Anwesenheit](#meeting-notes-and-attendance).
+- **Private Notizen der Leitung verfassen** -- Verwenden Sie den Bereich **Notizen der Leitung**. Siehe [Notizen der Leitung](#leader-notes).
+- **Antworten auf Formulare lesen und drucken** -- Verwenden Sie den Bereich **Formulare**. Siehe [Verknüpfte Formulare](#linked-forms).
+- **Beitrittsanfragen genehmigen oder ablehnen** -- Verwenden Sie die Liste **Beitrittsanfragen** oben im Bereich **Mitglieder**. Siehe [Anfragen als Leitung genehmigen](./join-requests.md#approving-requests-as-a-leader).
 
-Mitarbeiter mit den passenden Berechtigungen erhalten dieselben Werkzeuge in Gruppen, die sie nicht leiten: Personen, die Gruppen bearbeiten dürfen, sehen **Veranstaltung hinzufügen**, die Bearbeitung von Ressourcen und **Antworten anzeigen**, und Personen, die Anwesenheit bearbeiten dürfen, sehen **Notiz hinzufügen** und **Anwesenheit erfassen**.
+Mitarbeitende der Gemeinde mit den passenden Berechtigungen erhalten dieselben Werkzeuge auch für Gruppen, die sie nicht leiten: Wer Gruppen bearbeiten darf, sieht **Veranstaltung hinzufügen**, die Bearbeitung von Ressourcen und **Antworten anzeigen**. Wer die Anwesenheit bearbeiten darf, sieht **Notiz hinzufügen** und **Anwesenheit erfassen**.
 
-Um den Namen, die Beschreibung oder die Mitgliederliste der Gruppe zu ändern, verwende den B1 Admin. Siehe [Gruppenmitglieder](../../b1-admin/groups/group-members.md).
+Um den Namen, die Beschreibung oder die Mitgliederliste der Gruppe zu ändern, verwenden Sie B1 Admin. Siehe [Gruppenmitglieder](../../b1-admin/groups/group-members.md).
 
 ### Veranstaltungen erstellen und bearbeiten {#creating-and-editing-events}
 
-**Veranstaltung hinzufügen** öffnet das Blatt **Neue Veranstaltung** (beim Bearbeiten **Veranstaltung bearbeiten**). Wenn du aus dem Kalender heraus hinzufügst, beginnt die Veranstaltung am ausgewählten Tag um 14:00 Uhr und dauert eine Stunde.
+**Veranstaltung hinzufügen** öffnet das Fenster **Neue Veranstaltung** (beim Bearbeiten öffnet sich **Veranstaltung bearbeiten**). Wenn Sie aus dem Kalender hinzufügen, beginnt die Veranstaltung am ausgewählten Tag um 14:00 Uhr und dauert eine Stunde.
 
-1. Gib einen **Titel** ein (Pflicht -- sonst erscheint „Bitte gib einen Titel ein.“) und eine **Beschreibung**. Die Beschreibung hat eine Symbolleiste für fetten Text, Listen und Links.
-2. Lege die **Start-** und **Endzeit** fest oder aktiviere **Ganztägig**, um nur Daten auszuwählen.
-3. Füge einen **Ort (optional)** hinzu, wenn die Veranstaltung außerhalb der Gemeinde stattfindet.
-4. Wähle die **Sichtbarkeit**: **Öffentlich** (jeder kann sie im Gemeindekalender sehen) oder **Nur Mitglieder**.
-5. Lass **RSVPs zulassen** eingeschaltet, um Antworten Dabei / Vielleicht / Nicht dabei zu sammeln (siehe [Veranstaltungs-RSVPs](./event-rsvps.md)), oder schalte sie aus.
-6. Aktiviere **Wiederkehrend**, um die Veranstaltung zu wiederholen, und lege das Muster fest (es beginnt als wöchentlich).
-7. Aktiviere **Anmeldung**, um Anmeldungen für die Veranstaltung anzunehmen. Du kannst dann eine **Kapazität**, **Schlagwörter** (die auch den Schlagwortfilter des Kalenders speisen) und wann die **Anmeldung öffnet** und **Anmeldung schließt** festlegen. Siehe [Für Veranstaltungen anmelden](../events/registering.md), was Mitglieder sehen.
-8. Sind in deiner Gemeinde Räume oder Ressourcen eingerichtet, wähle die **Räume** und **Ressourcen**, die die Veranstaltung braucht. Sie sind nach Kategorien gruppiert und zeigen, wie viele Personen ein Raum fasst oder wie viele einer Ressource verfügbar sind; eine Ressource mit mehreren Exemplaren erhält ein Feld **Anzahl**. Lege **Aufbau (Min. vorher)** und **Abbau (Min. nachher)** fest oder aktiviere **Benutzerdefiniertes Reservierungsfenster**, um **Reservieren ab** und **Reservieren bis** selbst zu setzen. Überschneidet sich eine Zeit mit einer bestehenden Buchung, siehst du „Einige Auswahlen sind zu dieser Zeit möglicherweise bereits gebucht.“
-9. Tippe auf **Speichern** (bei Bearbeitung **Änderungen speichern**). Muss ein Raum oder eine Ressource genehmigt werden, bleibt das Blatt geöffnet und zeigt „Deine Anfrage für den Raum/die Ressource wurde gesendet und wartet auf Genehmigung.“; Räume ohne Genehmigungsgruppe werden sofort gebucht.
+1. Geben Sie einen **Titel** ein (erforderlich -- sonst erscheint „Bitte geben Sie einen Titel ein.“) und eine **Beschreibung**. Die Beschreibung hat eine Formatierungsleiste für fetten Text, Listen und Links.
+2. Legen Sie die Zeiten **Beginn** und **Ende** fest oder aktivieren Sie **Ganztägig**, um nur Datumsangaben auszuwählen.
+3. Fügen Sie einen **Ort (optional)** hinzu, wenn die Veranstaltung außerhalb der Gemeinde stattfindet.
+4. Wählen Sie die **Sichtbarkeit**: **Öffentlich** (jeder kann sie im Kalender der Gemeinde sehen) oder **Nur Mitglieder**.
+5. Lassen Sie **Zusagen erlauben** eingeschaltet, um Antworten „Dabei“, „Vielleicht“ und „Nicht dabei“ zu sammeln (siehe [Veranstaltungs-RSVPs](./event-rsvps.md)), oder schalten Sie es aus.
+6. Schalten Sie **Wiederkehrend** ein, um die Veranstaltung zu wiederholen, und legen Sie das Muster fest (es beginnt als wöchentlich).
+7. Schalten Sie **Anmeldung** ein, um Anmeldungen für die Veranstaltung anzunehmen. Anschließend können Sie eine **Kapazität**, **Schlagwörter** (die auch den Schlagwortfilter des Kalenders speisen) sowie festlegen, wann die **Anmeldung öffnet** und wann sie **schließt**. Was Mitglieder sehen, erfahren Sie unter [Für Veranstaltungen anmelden](../events/registering.md).
+8. Wenn Ihre Gemeinde Räume oder Ressourcen eingerichtet hat, wählen Sie die **Räume** und **Ressourcen** aus, die die Veranstaltung benötigt. Sie sind nach Kategorie gruppiert und zeigen, wie viele Personen ein Raum fasst oder wie viele Exemplare einer Ressource verfügbar sind. Eine Ressource mit mehreren Einheiten erhält ein Feld **Anzahl**. Fügen Sie **Aufbau (Min. vorher)** und **Abbau (Min. nachher)** hinzu oder schalten Sie **Benutzerdefiniertes Reservierungsfenster** ein, um **Reservieren ab** und **Reservieren bis** selbst festzulegen. Wenn sich eine Zeit mit einer bestehenden Buchung überschneidet, sehen Sie „Einige Auswahlen sind zu dieser Zeit möglicherweise bereits belegt.“
+9. Tippen Sie auf **Speichern** (bei Änderungen **Änderungen speichern**). Wenn ein Raum oder eine Ressource eine Genehmigung benötigt, bleibt das Fenster geöffnet und zeigt „Ihre Anfrage für den Raum/die Ressource wurde gesendet und wartet auf Genehmigung.“. Räume ohne Genehmigungsgruppe werden sofort gebucht.
 
-Raum- und Ressourcenbuchungen werden gespeichert, wenn du eine Veranstaltung erstellst oder **Alle Termine** einer wiederkehrenden Veranstaltung bearbeitest; sie ändern sich nicht, wenn du **Nur dieser Termin** oder **Dieser und alle folgenden Termine** bearbeitest. Eine Änderung der Anzahl einer Ressource sendet diese Buchung erneut zur Genehmigung.
+Buchungen von Räumen und Ressourcen werden gespeichert, wenn Sie eine Veranstaltung erstellen oder **Alle Termine** einer wiederkehrenden Veranstaltung bearbeiten. Beim Bearbeiten von **Nur dieser Termin** oder **Dieser und alle folgenden Termine** werden sie nicht geändert. Wenn Sie die Anzahl einer Ressource ändern, wird diese Buchung erneut zur Genehmigung eingereicht.
 
-### Veranstaltungserinnerungen {#event-reminders}
+### Erinnerungen für Veranstaltungen {#event-reminders}
 
-Öffne eine bestehende Veranstaltung mit dem Stift und aktiviere **Erinnerungen senden**, um Personen vor Beginn zu erinnern:
+Öffnen Sie eine bestehende Veranstaltung mit dem Stift und schalten Sie **Erinnerungen senden** ein, um Personen vor Beginn zu erinnern:
 
-1. Unter „Wann sollen Erinnerungen versendet werden?“ wähle bis zu drei aus **7 Tage vorher**, **3 Tage vorher**, **1 Tag vorher** und **Am Tag selbst** und lege die **Tageszeit** fest (sie beginnt mit 1 Tag vorher um 9:00 Uhr).
-2. Unter **Wer soll erinnert werden?** wähle **Alle Angemeldeten**, **Eine Person pro Haushalt**, **Alle in der Gruppe** oder **Automatisch**. Veranstaltungen mit Anmeldung beginnen mit **Alle Angemeldeten**, andere mit **Alle in der Gruppe**.
-3. Optional schreibe eine **Nachricht** („Optional. Leer lassen, um den Standardtext der Erinnerung zu verwenden.“).
-4. Unter **Senden per** wähle **Push**, **E-Mail** oder, falls deine Gemeinde Textnachrichten eingerichtet hat, **Text** („Textnachrichten werden über den SMS-Anbieter deiner Gemeinde nur an Personen gesendet, die Text-Erinnerungen aktiviert haben.“ – siehe [Benachrichtigungseinstellungen](../getting-started/notification-preferences.md)).
-5. Tippe auf **Erinnerungen speichern** – die Schaltfläche ist getrennt von **Änderungen speichern** der Veranstaltung und erst aktiv, wenn du mindestens eine Zeit und einen Kanal gewählt hast. „Gespeichert“ bestätigt es. Danach sendet **Jetzt senden** die Erinnerung sofort („An 12 Personen gesendet.“).
+1. Wählen Sie unter „Wann sollen Erinnerungen gesendet werden?“ bis zu drei der Optionen **7 Tage vorher**, **3 Tage vorher**, **1 Tag vorher** und **Am Tag selbst** und legen Sie die **Uhrzeit** fest (standardmäßig 1 Tag vorher um 9:00 Uhr).
+2. Wählen Sie unter **Wer soll erinnert werden?** die Option **Alle Angemeldeten**, **Eine Person pro Haushalt**, **Alle in der Gruppe** oder **Automatisch**. Veranstaltungen mit Anmeldung beginnen mit **Alle Angemeldeten**, alle anderen mit **Alle in der Gruppe**.
+3. Optional können Sie eine **Nachricht** eingeben („Optional. Leer lassen, um den Standardtext der Erinnerung zu verwenden.“).
+4. Wählen Sie unter **Senden über** die Option **Push**, **E-Mail** oder, falls Ihre Gemeinde Textnachrichten eingerichtet hat, **SMS** („SMS werden über den SMS-Dienst Ihrer Gemeinde nur an Personen versendet, die SMS-Erinnerungen aktiviert haben.“ -- siehe [Benachrichtigungseinstellungen](../getting-started/notification-preferences.md)).
+5. Tippen Sie auf **Erinnerungen speichern**. Dafür gibt es eine eigene Schaltfläche, getrennt von **Änderungen speichern** der Veranstaltung. Sie ist deaktiviert, bis Sie mindestens eine Zeit und einen Kanal gewählt haben. „Gespeichert“ bestätigt den Vorgang. Nach dem Speichern sendet **Jetzt senden** die Erinnerung sofort („An 12 Personen gesendet“).
 
-Um Erinnerungen zu beenden, schalte **Erinnerungen senden** aus und tippe auf **Erinnerungen speichern**.
+Um Erinnerungen zu beenden, schalten Sie **Erinnerungen senden** aus und tippen Sie auf **Erinnerungen speichern**.
 
 ### Ressourcen verwalten {#managing-resources}
 
-Im Bereich **Ressourcen** sehen Leiter in den Abschnittsüberschriften **Link hinzufügen** und **Hochladen**:
+In der Ansicht **Ressourcen** sehen Leitende in den Kopfzeilen der Bereiche **Link hinzufügen** und **Hochladen**:
 
-- **Link hinzufügen** -- Gib den **Linktext** und die **URL** ein (https:// wird ergänzt, falls du es weglässt) und speichere.
-- **Hochladen** -- Wähle eine Datei; „Wird hochgeladen“ und ein Prozentwert zeigen den Fortschritt. Eine Anzeige zeigt, wie viel des Speicherplatzes der Gruppe belegt ist („12 MB von 100 MB belegt“); ist er voll, verschwindet der Link **Hochladen**, bis etwas gelöscht wird. Gemeinden, die ihren eigenen Cloud-Speicher verbunden haben, haben keine Obergrenze.
-- **Löschen** -- Das Papierkorb-Symbol neben einem Link oder einer Datei fragt „Diesen Eintrag löschen?“ und nennt ihn; bestätige, um ihn zu entfernen.
+- **Link hinzufügen** -- Geben Sie den **Linktext** und die **URL** ein (https:// wird ergänzt, wenn Sie es weglassen) und speichern Sie.
+- **Hochladen** -- Wählen Sie eine Datei aus. „Wird hochgeladen“ und ein Prozentwert zeigen den Fortschritt. Eine Anzeige zeigt, wie viel des Speicherplatzes der Gruppe belegt ist („Verwendet 12 MB / 100 MB“). Ist er voll, verschwindet der Link **Hochladen**, bis etwas gelöscht wird. Gemeinden, die ihren eigenen Cloud-Speicher verbunden haben, haben keine Begrenzung.
+- **Löschen** -- Das Papierkorbsymbol neben einem Link oder einer Datei fragt „Diesen Eintrag löschen?“ und nennt ihn beim Namen. Bestätigen Sie, um ihn zu entfernen.
 
 Mitglieder sehen dieselben Listen **Links** und **Dateien** („Noch keine Links.“ / „Noch keine Dateien.“) und können alles öffnen oder herunterladen.
 
 ### Treffennotizen und Anwesenheit {#meeting-notes-and-attendance}
 
-Gruppenleiter und Mitarbeiter, die Anwesenheit erfassen dürfen, sehen **Notiz hinzufügen** und **Anwesenheit erfassen** in der Kopfzeile des Abschnitts **Treffen** (und **Alle Treffen**, sobald es mehr als drei gibt). Mitglieder sehen dieselbe Liste aus Treffen und Notizen („Noch keine Treffen.“, bis das erste stattgefunden hat), sodass jeder, der eine Woche verpasst hat, aufholen kann.
+Gruppenleitende und Mitarbeitende, die die Anwesenheit erfassen dürfen, sehen **Notiz hinzufügen** und **Anwesenheit erfassen** in der Kopfzeile des Bereichs **Treffen** (und **Alle Treffen**, sobald es mehr als drei gibt). Mitglieder sehen dieselbe Liste der Treffen und Notizen („Noch keine Treffen.“, bis das erste stattfindet), sodass jeder, der eine Woche verpasst hat, aufholen kann.
 
-Um Anwesenheit zu erfassen:
+So erfassen Sie die Anwesenheit:
 
-1. Tippe auf **Anwesenheit erfassen**. Wähle das **Datum** des Treffens (heute oder früher) – es beginnt mit deinem letzten Treffen der vergangenen Woche oder mit dem heutigen Tag.
-2. Schreibe bei Bedarf eine Zusammenfassung in das Feld **Notizen** (siehe unten).
-3. Der Zähler zeigt „3 von 12 anwesend“. Tippe auf jedes Mitglied, um es zwischen **Anwesend** und **Abwesend** zu wechseln, oder verwende **Alle** / **Keine**, um alle auf einmal zu markieren.
-4. Um einen Gast zu erfassen, tippe auf **Hinzufügen**, gib den Namen unter **Person suchen** ein, tippe auf **Suchen** und dann auf die Person in den Ergebnissen; sie erscheint in der Liste mit **(Gast)** (Personen, die bereits auf der Liste stehen, zeigen **Hinzugefügt**). Gäste werden für dieses Datum gemerkt und erscheinen wieder, wenn du es erneut öffnest.
-5. Tippe auf **Anwesenheit speichern**. „Anwesenheit gespeichert.“ bestätigt es.
+1. Tippen Sie auf **Anwesenheit erfassen**. Wählen Sie das **Datum** des Treffens (heute oder früher). Es beginnt mit Ihrem letzten Treffen aus der vergangenen Woche oder mit heute.
+2. Schreiben Sie bei Bedarf eine Zusammenfassung in das Feld **Notizen** (siehe unten).
+3. Der Zähler zeigt „3 von 12 anwesend“. Tippen Sie auf jedes Mitglied, um es zwischen **Anwesend** und **Abwesend** umzuschalten, oder verwenden Sie **Alle** / **Keine**, um alle auf einmal zu markieren.
+4. Um einen Gast zu erfassen, tippen Sie auf **Hinzufügen**, geben den Namen unter **Person suchen** ein, tippen auf **Suchen** und wählen die Person in den Ergebnissen aus (Personen mit dem Status **Inaktiv** oder **Verstorben** werden nicht aufgeführt). Sie werden mit dem Zusatz **(Gast)** in die Liste aufgenommen. Personen, die bereits auf der Liste stehen, zeigen **Hinzugefügt**. Gäste werden für dieses Datum gespeichert und erscheinen erneut, wenn Sie es wieder öffnen.
+5. Tippen Sie auf **Anwesenheit speichern**. „Anwesenheit gespeichert.“ bestätigt den Vorgang.
 
-Tippst du in der Liste auf ein vergangenes oder heutiges Treffen, öffnet sich seine Anwesenheit erneut; tippst du auf ein künftiges Treffen, öffnet sich stattdessen seine Notiz.
+Wenn Sie in der Liste auf ein vergangenes oder das heutige Treffen tippen, öffnet sich dessen Anwesenheit erneut. Tippen Sie auf ein künftiges Treffen, öffnet sich stattdessen dessen Notiz.
 
-So schreibst du eine Zusammenfassung eines Treffens:
+So schreiben Sie eine Zusammenfassung eines Treffens:
 
-1. Tippe auf **Notiz hinzufügen**.
-2. Wähle das **Datum** des Treffens. Es beginnt mit deinem letzten Treffen der vergangenen Woche oder mit dem heutigen Tag. Du kannst ein künftiges Datum wählen, um eine Notiz vor einem Treffen zu veröffentlichen.
-3. Schreibe die Notiz in das Feld **Notizen** -- zum Beispiel, was behandelt wurde, Ankündigungen oder Gebetsanliegen. Die Symbolleiste erlaubt dir fettgedruckten Text, Listen und Links.
-4. Tippe auf **Speichern**.
+1. Tippen Sie auf **Notiz hinzufügen**.
+2. Wählen Sie das **Datum** des Treffens. Es beginnt mit Ihrem letzten Treffen aus der vergangenen Woche oder mit heute. Sie können ein künftiges Datum wählen, um eine Notiz im Voraus zu veröffentlichen.
+3. Schreiben Sie die Notiz in das Feld **Notizen** -- zum Beispiel, was behandelt wurde, Ankündigungen oder Gebetsanliegen. Die Symbolleiste erlaubt fetten Text, Listen und Links.
+4. Tippen Sie auf **Speichern**.
 
-Hat das Datum bereits eine Notiz, öffnet sie sich zum Bearbeiten. Der Bildschirm **Anwesenheit erfassen** hat unter dem Datum dasselbe Feld **Notizen**, sodass du die Zusammenfassung schreiben kannst, während du die Anwesenheit erfasst. Leiter können außerdem auf ein Treffen in der Liste tippen, um dessen Anwesenheit und Notiz zu öffnen. Treffennotizen sind dieselben Sitzungsnotizen, die Mitarbeiter unter **Sitzungen** der Gruppe im B1 Admin sehen -- siehe [Anwesenheit erfassen](../../b1-admin/attendance/recording-attendance.md#session-notes).
+Wenn für das Datum bereits eine Notiz existiert, öffnet sie sich zum Bearbeiten. Der Bildschirm **Anwesenheit erfassen** hat unter dem Datum dasselbe Feld **Notizen**, sodass Sie die Zusammenfassung während der Anwesenheitserfassung schreiben können. Leitende können auch auf ein Treffen in der Liste tippen, um dessen Anwesenheit und Notiz zu öffnen. Treffennotizen sind dieselben Sitzungsnotizen, die Mitarbeitende unter **Sitzungen** der Gruppe in B1 Admin sehen. Siehe [Anwesenheit erfassen](../../b1-admin/attendance/recording-attendance.md#session-notes).
 
-### Leiternotizen {#leader-notes}
+### Notizen der Leitung {#leader-notes}
 
-**Leiternotizen** ist ein privater Verlauf für die Leiter der Gruppe -- zum Beispiel, um Nachbetreuungen oder seelsorgerliche Anliegen im Blick zu behalten. Nur die Leiter der Gruppe können ihn sehen oder dort schreiben. Andere Mitglieder sehen ihn nie, und Mitarbeiter der Gemeinde ebenfalls nicht, außer sie sind zugleich Leiter der Gruppe.
+**Notizen der Leitung** ist ein privater Verlauf für die Leitenden der Gruppe, zum Beispiel um Nachverfolgungen oder seelsorgerliche Anliegen festzuhalten. Nur die Leitenden der Gruppe können ihn sehen und darin schreiben. Andere Mitglieder sehen ihn nie, und Mitarbeitende der Gemeinde ebenfalls nicht, sofern sie nicht auch Leitende der Gruppe sind.
 
-1. Tippe im Abschnitt **Leiternotizen** auf **Notizen öffnen** (oder auf eine beliebige Notiz).
-2. Schreibe deine Notiz in das Feld unten und sende sie. Markiere Text, um ihn fett oder kursiv zu machen oder in eine Liste zu verwandeln -- siehe [Deine Nachricht formatieren](./conversations.md#formatting-your-message).
+1. Tippen Sie im Bereich **Notizen der Leitung** auf **Notizen öffnen** (oder auf eine beliebige Notiz).
+2. Schreiben Sie Ihre Notiz in das Feld unten und senden Sie sie. Markieren Sie Text, um ihn fett oder kursiv zu machen oder in eine Liste umzuwandeln -- siehe [Ihre Nachricht formatieren](./conversations.md#formatting-your-message).
 
-Solange noch niemand etwas geschrieben hat, zeigt der Verlauf "Noch keine Notizen" mit dem Hinweis "Nur die Leiter dieser Gruppe können diese Notizen sehen." Leiter sehen dieselben Notizen auf der Gruppenseite im B1 Admin -- siehe [Gruppenmitglieder](../../b1-admin/groups/group-members.md#leader-notes).
+Solange noch niemand etwas geschrieben hat, zeigt der Verlauf „Noch keine Notizen“ mit dem Hinweis „Nur die Leitenden dieser Gruppe können diese Notizen sehen.“. Leitende sehen dieselben Notizen auf der Seite der Gruppe in B1 Admin. Siehe [Gruppenmitglieder](../../b1-admin/groups/group-members.md#leader-notes).
 
 ### Verknüpfte Formulare {#linked-forms}
 
-Mitarbeiter der Gemeinde können im B1 Admin ein Formular mit deiner Gruppe verknüpfen -- zum Beispiel eine Gebetsanliegen-Karte oder eine Erlaubnis für eine Reise (siehe [Ein Formular mit einer Gruppe verknüpfen](../../b1-admin/forms/creating-forms.md#linking-a-form-to-a-group)). Verknüpfte Formulare erscheinen im Abschnitt **Formulare** der Gruppe. Mitglieder tippen auf **Ausfüllen**, um das Formular auf der Website der Gemeinde zu öffnen und abzuschicken -- siehe [Formulare ausfüllen](../getting-started/filling-out-forms.md).
+Mitarbeitende der Gemeinde können in B1 Admin ein Formular mit Ihrer Gruppe verknüpfen, zum Beispiel eine Gebetskarte oder eine Einverständniserklärung für eine Reise (siehe [Ein Formular mit einer Gruppe verknüpfen](../../b1-admin/forms/creating-forms.md#linking-a-form-to-a-group)). Verknüpfte Formulare erscheinen im Bereich **Formulare** der Gruppe. Mitglieder tippen auf **Ausfüllen**, um das Formular auf der Website der Gemeinde zu öffnen und abzusenden. Siehe [Formulare ausfüllen](../getting-started/filling-out-forms.md).
 
-Leiter können die Antworten außerdem lesen und drucken:
+Leitende können die Antworten außerdem lesen und drucken:
 
-1. Tippe im Abschnitt **Formulare** auf ein Formular (oder auf **Alle Formulare** und wähle eines aus). Anmeldungen für Veranstaltungen der Gruppe, die Anmeldefragen stellen, werden hier ebenfalls aufgelistet.
-2. Die Liste zeigt jede Person, die geantwortet hat, und das Datum der Einreichung. Antworten von Personen, die nicht angemeldet waren, erscheinen als **Anonym**.
-3. Tippe auf eine Person, um ihre Antworten zu sehen; jede Frage steht über ihrer Antwort.
-4. Tippe auf **Drucken**, um die Antworten dieser Person zu drucken, oder auf **Alle drucken** über der Liste, um alle Antworten zu dem Formular zu drucken.
+1. Tippen Sie im Bereich **Formulare** auf ein Formular (oder auf **Alle Formulare** und wählen Sie eines aus). Anmeldungen zu Veranstaltungen der Gruppe, die Anmeldefragen stellen, werden hier ebenfalls aufgeführt.
+2. Die Liste zeigt jede Person, die geantwortet hat, und das Datum der Abgabe. Antworten von Personen, die nicht angemeldet waren, werden als **Anonym** angezeigt.
+3. Tippen Sie auf eine Person, um deren Antworten zu sehen. Jede Frage steht über ihrer Antwort.
+4. Tippen Sie auf **Drucken**, um die Antworten dieser Person zu drucken, oder auf **Alle drucken** oberhalb der Liste, um alle Antworten zu diesem Formular zu drucken.
 
-Der Ausdruck zeigt oben zentriert das Logo deiner Gemeinde (das **Logo für helle Hintergründe** aus dem B1 Admin, falls hochgeladen) und den Namen, darunter den Namen des Formulars und dann die Antworten jeder Person, überschrieben mit ihrem Namen und dem Datum der Einreichung. Leiter können Antworten lesen, aber nicht ändern oder das Formular bearbeiten. Tippe auf **Alle Formulare**, um zur Liste zurückzukehren.
+Der Ausdruck zeigt das Logo Ihrer Gemeinde (das in B1 Admin hochgeladene **Logo für helle Hintergründe**, falls vorhanden) und den Namen zentriert oben, darunter den Formularnamen und dann die Antworten jeder Person, jeweils mit Name und Abgabedatum als Überschrift. Leitende können Antworten lesen, aber nicht ändern oder das Formular bearbeiten. Tippen Sie auf **Alle Formulare**, um zur Liste zurückzukehren.
 
-## Einer Gruppe beitreten {#joining-a-group}
+## Einer Gruppe beitreten
 
-Wenn du angemeldet und noch nicht Mitglied bist, erscheint auf der Detailseite der Gruppe eine Beitrittsschaltfläche. Ihre Beschriftung hängt von der Beitrittsregel der Gruppe ab:
+Wenn Sie angemeldet sind und noch kein Mitglied, erscheint auf der Seite der Gruppe eine Beitrittsschaltfläche. Die Beschriftung hängt von der Beitrittsregel der Gruppe ab:
 
-- **Gruppe beitreten** -- Die Gruppe ist offen. Ein Klick fügt dich sofort als Mitglied hinzu.
-- **Beitritt anfragen** -- Die Gruppe verlangt eine Genehmigung. Ein Klick öffnet einen Dialog, in dem du optional eine Nachricht an die Gruppenleitung schreiben und deine Anfrage dann absenden kannst. Siehe [Beitritt zu einer Gruppe anfragen](./join-requests.md) für Einzelheiten zur Verwaltung deiner Anfragen.
+- **Gruppe beitreten** -- Die Gruppe ist offen. Ein Klick fügt Sie sofort als Mitglied hinzu.
+- **Beitritt anfragen** -- Die Gruppe erfordert eine Genehmigung. Ein Klick öffnet ein Dialogfeld, in dem Sie der Gruppenleitung optional eine Nachricht hinterlassen und Ihre Anfrage absenden können. Siehe [Einer Gruppe beitreten anfragen](./join-requests.md) für Details zur Verwaltung Ihrer Anfragen.
 
-Nachdem du eine Anfrage gesendet hast, wird die Schaltfläche durch einen Hinweis **Anfrage ausstehend** ersetzt: "Deine Beitrittsanfrage wurde gesendet. Eine Gruppenleitung wird sie prüfen."
+Nachdem Sie eine Anfrage gesendet haben, wird die Schaltfläche durch den Hinweis **Anfrage ausstehend** ersetzt: „Ihre Beitrittsanfrage wurde gesendet. Eine Gruppenleitung wird sie prüfen.“
 
-Wenn du nicht angemeldet warst und auf **Anmelden, um beizutreten** geklickt hast, kehrst du nach der Anmeldung zur Gruppe zurück, und der Beitrittsschritt startet automatisch: Eine offene Gruppe nimmt dich sofort auf, und eine Gruppe mit Genehmigungspflicht öffnet den Dialog **Beitritt anfragen**.
+Wenn Sie nicht angemeldet waren und auf **Anmelden, um beizutreten** geklickt haben, kehren Sie nach der Anmeldung zur Gruppe zurück, und der Beitrittsschritt startet automatisch: Eine offene Gruppe nimmt Sie sofort auf, und eine Gruppe, die eine Genehmigung verlangt, öffnet das Dialogfeld **Beitritt anfragen**.
 
-Erscheint keine der beiden Schaltflächen, ist die Gruppe geschlossen, und Mitglieder müssen von einem Leiter oder Administrator manuell hinzugefügt werden.
+Wenn keine der Schaltflächen erscheint, ist die Gruppe geschlossen, und Mitglieder müssen von einer Leitung oder einem Administrator manuell hinzugefügt werden.
 
 :::info
-Du musst angemeldet sein, um einer Gruppe beizutreten oder eine Beitrittsanfrage zu stellen. Ist eine Gruppe geschlossen und du möchtest beitreten, wende dich an das Gemeindebüro oder an eine Leitung der Gruppe.
+Sie müssen angemeldet sein, um einer Gruppe beizutreten oder eine Beitrittsanfrage zu stellen. Wenn eine Gruppe geschlossen ist und Sie beitreten möchten, wenden Sie sich an das Gemeindebüro oder an eine der Leitenden der Gruppe.
 :::

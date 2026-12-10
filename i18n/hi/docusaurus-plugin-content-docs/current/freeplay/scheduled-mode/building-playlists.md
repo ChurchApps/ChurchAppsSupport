@@ -1,127 +1,131 @@
 ---
-title: "Providers जोड़ना और Playlists बनाना"
-description: "FreePlay Admin में जुड़े कंटेंट प्रोवाइडर सेट करें, फिर शेड्यूल्ड TV स्क्रीन के लिए प्लेलिस्ट बनाएँ, व्यवस्थित करें और पूर्वावलोकन करें।"
+title: "प्रदाताओं को कनेक्ट करना और प्लेलिस्ट बनाना"
+description: "FreePlay Admin में कनेक्टेड कंटेंट प्रदाता सेट करें, फिर शेड्यूल्ड TV स्क्रीन के लिए प्लेलिस्ट बनाएँ, व्यवस्थित करें और पूर्वावलोकन करें।"
 ---
 
-# Providers जोड़ना और Playlists बनाना
+# प्रदाताओं को कनेक्ट करना और प्लेलिस्ट बनाना
 
 <div class="article-intro">
 
-Playlist छवियों और videos का एक loop है जिसे आप calendar पर रखते हैं। FreePlay Admin में आप अपने content providers को पूरे चर्च के लिए एक बार जोड़ते हैं। फिर उन providers से files चुनकर playlists बनाते हैं।
+प्लेलिस्ट चित्रों और वीडियो का एक लूप है, जिसे आप कैलेंडर पर रखते हैं। FreePlay Admin में आप अपने कंटेंट प्रदाताओं को पूरे चर्च के लिए एक बार कनेक्ट करते हैं। फिर उन प्रदाताओं से फ़ाइलें चुनकर प्लेलिस्ट बनाते हैं।
 
 </div>
+
+## प्रशिक्षण वीडियो
+
+<YouTube id="YPWR51ZOubc" title="Connecting Providers and Building Playlists in FreePlay" next="Pairing and Managing Screens in FreePlay" nextUrl="/docs/freeplay/scheduled-mode/pairing-a-screen" />
 
 <div class="prereqs">
 <h4>शुरू करने से पहले</h4>
 
-- [admin.freeplay.church](https://admin.freeplay.church) पर FreePlay Admin में sign in करें
-- उस किसी भी provider account का login रखें जिसे आप जोड़ना चाहते हैं, जैसे Dropbox या OneDrive
+- [admin.freeplay.church](https://admin.freeplay.church) पर FreePlay Admin में साइन इन करें
+- किसी भी प्रदाता खाते का लॉगिन रखें जिसे आप लिंक करना चाहते हैं, जैसे Dropbox या OneDrive
 
 </div>
 
-## Providers जोड़ना {#connecting-providers}
+## प्रदाताओं को कनेक्ट करना
 
-**Providers** पेज आपके content sources को दो section में सूचीबद्ध करता है:
+**Providers** पेज आपके कंटेंट स्रोतों को खंडों में सूचीबद्ध करता है:
 
-- **Connected** - Providers जिन्हें आप अभी उपयोग कर सकते हैं। Public providers जिन्हें sign-in की ज़रूरत नहीं, जैसे Lessons.church और Bible Project, हमेशा यहां **Public · no sign-in needed** के रूप में दिखते हैं। Linked accounts पर **Account linked** और link कब expire होगा, यह दिखता है।
-- **Available** - Providers जिन्हें उपयोग करने से पहले आपको sign in करना होगा।
+- **Connected** - वे प्रदाता जिन्हें आप अभी उपयोग कर सकते हैं। सार्वजनिक प्रदाता जिन्हें साइन-इन की ज़रूरत नहीं, जैसे Lessons.church और Bible Project, हमेशा यहाँ **Public · no sign-in needed** के रूप में दिखते हैं। लिंक किए गए खाते **Account linked** और यह दिखाते हैं कि लिंक कब समाप्त होता है।
+- **Available** - क्लाउड प्रदाता जिन्हें उपयोग से पहले आपको साइन इन करना होगा।
+- **Local network** - केवल LAN वाले प्रदाता, जैसे **FreeShow** (**On your church network · each TV finds it itself**), जिन्हें FreePlay Admin के माध्यम से साइन इन करने की ज़रूरत नहीं।
+- **Custom** - आपके चर्च की अपनी custom provider `.json` फ़ाइलें।
 
-किसी provider को जोड़ने के लिए:
+किसी प्रदाता को कनेक्ट करने के लिए:
 
-1. **Providers** पर जाएं।
-2. **Available** के अंतर्गत provider खोजें और **Connect** पर click करें।
-3. उस provider के साथ अपने account में sign in करें:
-   - **Dropbox**, **Google Drive**, **OneDrive**, और **GO! Curriculum** एक sign-in popup खोलते हैं। पंक्ति यह बताती है, जैसे **Sign in with Google · opens a popup**। यदि कुछ नहीं दिखता, तो admin.freeplay.church के लिए popups की अनुमति दें। Popup बंद करने से sign-in रद्द हो जाता है।
-   - **SignPresenter** और **B1.Church** एक link और एक code दिखाते हैं। Link पर जाएं, code दर्ज करें (उसके बगल में copy बटन है), और access को approve करें। Dialog **Waiting for you to authorize...** कहता है और जब आप पूरा कर लेंगे तो अपने आप अपडेट हो जाता है।
-4. जब आप **Account linked successfully!** देखें, तो provider **Connected** में चला जाता है।
+1. **Providers** पर जाएँ।
+2. **Available** के अंतर्गत प्रदाता खोजें और **Connect** पर क्लिक करें।
+3. उस प्रदाता के साथ अपने खाते में साइन इन करें:
+   - **Dropbox**, **Google Drive**, **OneDrive**, और **GO! Curriculum** एक साइन-इन पॉपअप खोलते हैं। पंक्ति यह बताती है, जैसे **Sign in with Google · opens a popup**। यदि कुछ दिखाई न दे, तो admin.freeplay.church के लिए पॉपअप अनुमति दें। पॉपअप बंद करने से साइन-इन रद्द हो जाता है।
+   - **SignPresenter** और **B1.Church** एक लिंक और एक कोड दिखाते हैं। लिंक खोलें, कोड दर्ज करें (उसके बगल में एक कॉपी बटन है), और पहुँच की स्वीकृति दें। डायलॉग **Waiting for you to authorize...** कहता है और पूरा होने पर अपने आप अपडेट हो जाता है।
+4. जब आप **Account linked successfully!** देखें, तो प्रदाता **Connected** में चला जाता है।
 
-Connected providers के अधिकतम तीन actions होते हैं:
+कनेक्टेड प्रदाताओं के लिए तीन कार्रवाइयाँ तक होती हैं:
 
-- **Browse** - Dialog में provider के folders देखें, वही दृश्य जो playlist items जोड़ते समय मिलता है
-- **Refresh** - Provider का sign-in नवीनीकरण करें। केवल linked accounts के लिए दिखता है
-- **Unlink** - Account को तुरंत disconnect करें, बिना पुष्टि के। जिन playlists में उसकी files हैं वे वैसी ही रहती हैं, लेकिन उसे फिर से connect करने तक screens उन files को नहीं ला सकतीं
+- **Browse** - डायलॉग में प्रदाता के फ़ोल्डरों में देखें, वही दृश्य जो प्लेलिस्ट आइटम जोड़ते समय मिलता है
+- **Refresh** - प्रदाता का साइन-इन नवीनीकृत करें और एक स्थिति संदेश से पुष्टि करें। केवल लिंक किए गए खातों के लिए दिखता है
+- **Unlink** - पुष्टि करने के बाद खाते को डिस्कनेक्ट करें। जो प्लेलिस्ट उसकी फ़ाइलें उपयोग करती हैं, वे जैसी हैं वैसी रहती हैं, लेकिन आप उसे फिर से कनेक्ट न करें तब तक स्क्रीन उन फ़ाइलों को नहीं ला सकतीं
 
-Public providers में केवल **Browse** होता है, क्योंकि sign in करने को कुछ नहीं है।
+सार्वजनिक प्रदाताओं में केवल **Browse** होता है, क्योंकि साइन इन करने के लिए कुछ नहीं है।
 
 :::info
-FreePlay Admin में provider connections पूरे चर्च के होते हैं, किसी एक व्यक्ति या एक TV के नहीं। Scheduled screens अपनी files इन connections के माध्यम से पाती हैं, इसलिए आपको हर TV पर हर provider में अलग से sign in करने की ज़रूरत नहीं है।
+FreePlay Admin में प्रदाता कनेक्शन पूरे चर्च के होते हैं, किसी एक व्यक्ति या एक TV के नहीं। शेड्यूल्ड स्क्रीन इन कनेक्शनों के माध्यम से अपनी फ़ाइलें पाती हैं, इसलिए आपको हर TV पर हर प्रदाता में साइन इन करने की ज़रूरत नहीं।
 :::
 
-**FreeShow** को **On your church network · each TV finds it itself** के रूप में सूचीबद्ध किया गया है। FreePlay Admin में इसके लिए कुछ connect करने को नहीं है।
+### Custom Providers {#custom-providers}
 
-### कस्टम Providers {#custom-providers}
-
-यदि आपका चर्च अपनी मीडिया लाइब्रेरी एक provider फ़ाइल (एक `https://` पते पर `.json` फ़ाइल) के रूप में प्रकाशित करता है, तो उसे **Providers** पेज के सबसे नीचे **Custom** अनुभाग में जोड़ें। कस्टम provider जोड़ने, रीलोड करने, या हटाने के लिए आपको **Edit Church Settings** अनुमति चाहिए।
+यदि आपका चर्च अपनी मीडिया लाइब्रेरी एक प्रदाता फ़ाइल के रूप में प्रकाशित करता है (एक `https://` पते पर `.json` फ़ाइल), तो इसे **Providers** पेज के नीचे **Custom** खंड में जोड़ें। किसी custom provider को जोड़ने, ताज़ा करने, या हटाने के लिए आपको **Edit Church Settings** अनुमति चाहिए।
 
 1. **Add custom provider** पर क्लिक करें।
-2. फ़ाइल का पता **Provider JSON URL** में चिपकाएँ और **Add provider** पर क्लिक करें। FreePlay Admin पहले फ़ाइल लोड करके जाँचता है, और यदि न कर सके तो बताता है। **How to make one** लिंक [कस्टम provider गाइड](https://github.com/ChurchApps/Packages/blob/main/content-providers/CUSTOM_PROVIDERS.md) खोलता है।
-3. Provider provider सूचियों में **Custom** टैग के साथ दिखता है। उसे किसी भी दूसरे provider की तरह कनेक्ट करें। जिसे sign in की ज़रूरत न हो, वह तुरंत browse करने के लिए तैयार है।
+2. फ़ाइल का पता **Provider JSON URL** में चिपकाएँ और **Add provider** पर क्लिक करें। FreePlay Admin पहले फ़ाइल लोड करके उसकी जाँच करता है, और यदि वह न कर सके तो बताता है। **How to make one** लिंक [custom provider guide](https://github.com/ChurchApps/Packages/blob/main/content-providers/CUSTOM_PROVIDERS.md) खोलता है।
+3. प्रदाता **Custom** टैग के साथ प्रदाता सूचियों में दिखता है। किसी भी अन्य प्रदाता की तरह इसे कनेक्ट करें। जिसे साइन-इन की ज़रूरत नहीं, वह ब्राउज़ करने के लिए तुरंत तैयार है।
 
-**Custom** अनुभाग में हर कस्टम provider अपना नाम और पता दिखाता है। फ़ाइल बदलने के बाद बदलाव पाने के लिए **Reload** करें, और **Remove** पुष्टि के बाद उसे हटाता है। जिन स्क्रीन को उसके किसी फ़ोल्डर पर सेट किया गया है, वे उनसे फ़ाइलें लोड करना बंद कर देती हैं। **Couldn't reach this URL · the last saved copy is in use** का अर्थ है कि FreePlay Admin के पिछली बार कोशिश करने पर फ़ाइल लोड नहीं हो सकी।
+**Custom** खंड का हर custom provider अपना नाम और पता दिखाता है। फ़ाइल संपादित करने के बाद बदलाव लेने के लिए **Refresh** का उपयोग करें, और पुष्टि के बाद उसे हटाने के लिए **Remove**। जो स्क्रीन उसके किसी फ़ोल्डर पर शेड्यूल हैं, वे उन्हें लोड करना बंद कर देती हैं। **Couldn't reach this URL · the last saved copy is in use** का अर्थ है कि FreePlay Admin के पिछली बार कोशिश करने पर फ़ाइल लोड नहीं हो सकी।
 
-यह सूची B1 Admin के साथ साझा है: यहां जोड़ा गया कस्टम provider B1 Admin की Content Providers सेटिंग्स में भी दिखता है, और वहां जोड़ा गया यहां। देखें [Adding a Custom Provider](../../b1-admin/serving/scheduling-lessons.md#adding-a-custom-provider)।
+यह सूची B1 Admin के साथ साझा है: यहाँ जोड़ा गया custom provider B1 Admin की Content Providers सेटिंग में भी दिखता है, और वहाँ जोड़ा गया यहाँ दिखता है। देखें [Adding a Custom Provider](../../b1-admin/serving/scheduling-lessons.md#adding-a-custom-provider)।
 
-## Playlists पेज
+## प्लेलिस्ट पेज
 
-**Playlists** पेज हर playlist को एक table में उसके **Name**, **Items** की संख्या, कुल **Duration**, **Used by** (किसी group के लिए **Default loop · Lobby**, **2 schedules**, या **Not scheduled**), और अंतिम **Updated** समय के साथ सूचीबद्ध करता है। सूची को फ़िल्टर करने के लिए **Search playlists** का उपयोग करें। हर पंक्ति में ये actions होते हैं:
+**Playlists** पेज हर प्लेलिस्ट को एक तालिका में दिखाता है, जिसमें उसका **Name**, **Items** की संख्या, कुल **Duration**, **Used by** (कैलेंडर के लिए **Default loop · Lobby**, **2 calendar events**, या **Not on a calendar**), और वह कब **Updated** हुई थी, शामिल हैं। सूची फ़िल्टर करने के लिए **Search playlists** का उपयोग करें। हर पंक्ति में ये कार्रवाइयाँ होती हैं:
 
-- **Present** - Playlist को आपके browser में full screen चलाएं। केवल तभी दिखता है जब playlist में items हों
-- **Edit** - Playlist editor खोलें। नाम पर click करने से भी यही होता है
-- **Duplicate** - "(copy)" नाम से एक प्रति बनाएं और उसे खोलें
+- **Present** - प्लेलिस्ट को आपके ब्राउज़र में पूरी स्क्रीन पर चलाएँ। केवल तभी दिखता है जब प्लेलिस्ट में आइटम हों
+- **Edit** - प्लेलिस्ट संपादक खोलें। नाम पर क्लिक करने से भी यही होता है
+- **Duplicate** - "(copy)" नाम की एक प्रति बनाएँ और उसे खोलें
 
-## Playlist बनाना
+## प्लेलिस्ट बनाना
 
-1. **Playlists** पर जाएं और **Add playlist** पर click करें।
-2. एक **Name** दर्ज करें, उदाहरण के लिए "Welcome loop"।
-3. **Add playlist** पर click करें। Playlist editor खुलता है।
+1. **Playlists** पर जाएँ और **Add playlist** पर क्लिक करें।
+2. एक **Name** दर्ज करें, जैसे "Welcome loop"।
+3. **Add playlist** पर क्लिक करें। प्लेलिस्ट संपादक खुल जाता है।
 
-## Items जोड़ना
+## आइटम जोड़ना
 
-Playlist editor बाईं ओर आपके playlist के **Items** और दाईं ओर **Add from provider** दिखाता है।
+प्लेलिस्ट संपादक बाईं ओर आपकी प्लेलिस्ट के **Items** और दाईं ओर **Add from provider** दिखाता है।
 
-1. दाईं ओर एक provider tab चुनें। केवल connected providers सूचीबद्ध होते हैं। किसी और source को जोड़ने के लिए **Connect another** पर click करें, जो **Providers** पेज खोलता है।
-2. Folders में जाने के लिए उन पर click करें। वापस ऊपर जाने के लिए breadcrumb trail का उपयोग करें। खाली folder पर **Nothing in this folder.** लिखा होता है।
-3. Playlist के अंत में जोड़ने के लिए किसी file पर click करें। हर file card पर **Image**, **Video**, या **Audio** लिखा होता है, और provider अवधि बताए तो वह भी। Playlist में पहले से मौजूद files पर चेक का निशान होता है।
-4. वर्तमान folder में सब कुछ एक साथ जोड़ने के लिए **Add all** पर click करें। बटन दिखाता है कि कितनी files अभी playlist में नहीं हैं, जैसे **Add all (6)**।
-5. Editor के ऊपर **Save** पर click करें। वहां का सारांश **Items · 8 · 2:30** लिखता है।
+1. दाईं ओर, एक प्रदाता टैब चुनें। केवल कनेक्टेड प्रदाता सूचीबद्ध होते हैं। कोई और स्रोत जोड़ने के लिए **Connect another** पर क्लिक करें, जो **Providers** पेज खोलता है।
+2. फ़ोल्डरों में जाने के लिए उन पर क्लिक करें। ऊपर लौटने के लिए ब्रेडक्रंब पथ का उपयोग करें। जिस फ़ोल्डर में कुछ नहीं है, वह **Nothing in this folder.** कहता है।
+3. प्लेलिस्ट के अंत में जोड़ने के लिए किसी फ़ाइल पर क्लिक करें। हर फ़ाइल कार्ड **Image**, **Video**, या **Audio** कहता है, और प्रदाता द्वारा बताई गई हो तो लंबाई भी। जो फ़ाइलें पहले से प्लेलिस्ट में हैं, उन पर एक चेक का निशान होता है।
+4. वर्तमान फ़ोल्डर की सभी फ़ाइलें एक साथ जोड़ने के लिए **Add all** पर क्लिक करें। बटन दिखाता है कि कितनी फ़ाइलें अभी प्लेलिस्ट में नहीं हैं, जैसे **Add all (6)**।
+5. संपादक के शीर्ष पर **Save** पर क्लिक करें। वहाँ का सारांश पढ़ता है **Items · 8 · 2:30**।
 
 :::warning
-**Save** पर click करने तक बदलाव सहेजे नहीं जाते। बिना सहेजे निकलने के लिए **Cancel** पर click करें।
+जब तक आप **Save** पर क्लिक नहीं करते, बदलाव सहेजे नहीं जाते। जब तक आपके पास असहेजे बदलाव हैं, सारांश **Unsaved changes** पढ़ता है। प्लेलिस्ट को उसके अंतिम सहेजे गए रूप में लौटाने के लिए **Discard changes** पर क्लिक करें।
 :::
 
-## Items को व्यवस्थित करना
+## आइटम व्यवस्थित करना
 
 बाईं ओर **Items** सूची में:
 
-- **Reorder** - किसी item को बाईं ओर के handle से खींचें
-- **Image timing** - छवियां डिफ़ॉल्ट रूप से 10 सेकंड दिखती हैं। किसी छवि के आगे सेकंड की संख्या बदलें (न्यूनतम 1 सेकंड)
-- **Videos** - Videos **Plays to end** दिखाते हैं और अपनी पूरी लंबाई तक चलते हैं, और provider अवधि बताए तो उसके बाद लंबाई दिखती है
-- **Remove** - किसी item को playlist से हटाएं
+- **पुनर्व्यवस्थित करें** - किसी आइटम को उसके बाईं ओर के हैंडल से खींचें
+- **चित्र का समय** - चित्र डिफ़ॉल्ट रूप से 10 सेकंड दिखते हैं। किसी चित्र के आगे का सेकंड बदलें (न्यूनतम 1 सेकंड)
+- **वीडियो** - वीडियो **Plays to end** (या लूप होने वाले बैकग्राउंड वीडियो के लिए **Loops**) दिखाते हैं, और प्रदाता द्वारा बताई गई हो तो उसके बाद लंबाई
+- **Remove** - किसी आइटम को प्लेलिस्ट से हटाएँ
 
-हर item अपना thumbnail, शीर्षक, और कहां से आया है, दिखाता है, जैसे **Dropbox · Lobby / welcome.jpg**। ऊपर का सारांश items की संख्या और playlist की कुल लंबाई दिखाता है, जिसमें जहां provider अवधि बताए वहां हर video की लंबाई गिनी जाती है।
+हर आइटम अपना थंबनेल, शीर्षक, और वह कहाँ से आया है, दिखाता है, जैसे **Dropbox · Lobby / welcome.jpg**। शीर्ष का सारांश आइटमों की संख्या और प्लेलिस्ट की कुल लंबाई दिखाता है, जिसमें हर वीडियो की बताई गई लंबाई गिनी जाती है जहाँ वह उपलब्ध हो।
 
-## नाम बदलना, Duplicate करना और Delete करना
+## नाम बदलना, डुप्लिकेट करना, और हटाना
 
-Editor के बाईं ओर का panel पहले तीन thumbnails का एक ढेर, items की संख्या और कुल लंबाई, और दिखाता है कि playlist कहां उपयोग हो रही है: हर उस group के लिए एक **Default loop · Lobby** pill जो उसे loop करता है, और **Used by 2 schedules** या **Not on a schedule yet**, साथ में आखिरी बार सहेजने का समय। इसमें ये actions भी हैं:
+संपादक के बाईं ओर का पैनल पहले तीन थंबनेल का एक ढेर, आइटमों की संख्या और कुल लंबाई, और प्लेलिस्ट कहाँ उपयोग हो रही है, दिखाता है: हर कैलेंडर के लिए जो उसे लूप करता है, एक **Default loop · Lobby** पिल, और **Used by 2 calendar events** या **Not on a calendar yet**, साथ में वह अंतिम बार कब सहेजी गई थी। इसमें ये कार्रवाइयाँ भी हैं:
 
-- **Present** - Playlist को अपने browser में चलाएं। Playlist खाली होने पर यह बंद रहता है
-- **Rename** - Playlist का नाम बदलें। नया नाम तुरंत सहेजा जाता है
-- **Duplicate** - अलग से edit करने के लिए एक प्रति बनाएं
-- **Delete** - पुष्टि के बाद playlist हटाएं। जो schedules इसे चलाते हैं, वे group के default loop पर वापस चले जाते हैं
+- **Present** - प्लेलिस्ट को अपने ब्राउज़र में चलाएँ। प्लेलिस्ट खाली होने पर बंद रहता है
+- **Rename** - प्लेलिस्ट का नाम बदलें। नया नाम तुरंत सहेजा जाता है
+- **Duplicate** - अलग से संपादित करने के लिए एक प्रति बनाएँ
+- **Delete** - पुष्टि के बाद प्लेलिस्ट हटाएँ। यदि यह किसी कैलेंडर का डिफ़ॉल्ट लूप है, तो पुष्टि डायलॉग चेतावनी देता है कि वे स्क्रीन इवेंटों के बीच अंधेरी हो जाएँगी; जो कैलेंडर इवेंट इसे चलाते हैं, वे इसके बजाय डिफ़ॉल्ट लूप दिखाते हैं
 
-## Browser में Playlist Present करना
+## अपने ब्राउज़र में प्लेलिस्ट प्रस्तुत करना
 
-Playlist को अपने browser में full screen चलाने के लिए **Present** पर click करें। यह playlist का पूर्वावलोकन करने, या किसी projector से जुड़े laptop से उसे चलाने के लिए उपयोगी है। Playlist loop करती है। Controls bar दिखाने के लिए माउस हिलाएं, जो उदाहरण के लिए **Welcome loop · 2 of 8 — Welcome.jpg** के साथ **Next:** और एक progress bar दिखाता है, और कुछ सेकंड बाद फिर छिप जाता है। ये keys उपयोग करें:
+प्लेलिस्ट को अपने ब्राउज़र में पूरी स्क्रीन पर चलाने के लिए **Present** पर क्लिक करें। यह प्लेलिस्ट का पूर्वावलोकन करने, या लैपटॉप से प्रोजेक्टर पर चलाने के लिए उपयोगी है। प्लेलिस्ट लूप होती है। नियंत्रण पट्टी दिखाने के लिए माउस हिलाएँ, जो उदाहरण के लिए **Welcome loop · 2 of 8 — Welcome.jpg** पढ़ती है, **Next:** के साथ, एक प्रगति पट्टी, और Previous, Play/Pause, Next, Fullscreen और Exit के क्लिक करने योग्य बटन। यह कुछ सेकंड बाद फिर छिप जाती है। आप ये कीज़ भी उपयोग कर सकते हैं:
 
-| Key | Action |
+| कुंजी | कार्रवाई |
 |---|---|
-| **Space** | Pause या resume |
-| **←** / **→** | पिछला या अगला item |
-| **F** | Fullscreen चालू/बंद करें |
+| **Space** | रोकें या फिर से चलाएँ |
+| **←** / **→** | पिछला या अगला आइटम |
+| **F** | फ़ुलस्क्रीन चालू/बंद करें |
 | **Esc** | बाहर निकलें |
 
 ## संबंधित लेख
 
-- **[Calendar का Scheduling](./scheduling-the-calendar.md)** - अपनी playlist को screen group के calendar पर रखें
-- **[Screens और Groups का प्रबंधन](./managing-screens.md)** - किसी playlist को group का default loop बनाएं
-- **[Content Providers](../content-providers/index.md)** - वे providers जिन्हें आप सीधे TV पर जोड़ सकते हैं
+- **[Scheduling the Calendar](./scheduling-the-calendar.md)** - अपनी प्लेलिस्ट को कैलेंडर पर रखें
+- **[Managing Screens](./managing-screens.md)** - जाँचें कि आपकी स्क्रीन ने आपकी प्लेलिस्ट डाउनलोड कर ली हैं
+- **[Content Providers](../content-providers/index.md)** - ऐसे प्रदाता जिन्हें आप TV पर स्वयं कनेक्ट कर सकते हैं

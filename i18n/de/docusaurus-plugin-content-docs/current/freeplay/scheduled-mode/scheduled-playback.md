@@ -1,92 +1,98 @@
 ---
 title: "Geplante Wiedergabe auf dem Fernseher"
-description: "Gekoppelter FreePlay-TV lädt die kommende Woche und spielt nach Uhrzeit ab, auch offline. Mit Infopanel, Fernbedienungstasten und angepinnter Playlist."
+description: "Ein gekoppelter FreePlay-Fernseher lädt die kommende Woche herunter und spielt nach der Uhr ab, auch offline. Behandelt das Info-Panel, die Fernbedienungstasten und das Anheften einer Playlist."
 ---
 
 # Geplante Wiedergabe auf dem Fernseher
 
 <div class="article-intro">
 
-Sobald ein Fernseher mit einem Kalender gekoppelt ist, betreibt FreePlay ihn für Sie. Es lädt die kommende Woche herunter, wechselt die Inhalte zu den geplanten Zeiten und spielt weiter von seinem eigenen Speicher, falls das Internet ausfällt. Eine Lehrkraft oder ein Freiwilliger kann mit der Fernbedienung des Fernsehers trotzdem pausieren, überspringen und zwischen Inhalten springen.
+Sobald ein Fernseher mit einem Kalender gekoppelt ist, betreibt FreePlay ihn für Sie. Er lädt die kommende Woche herunter, wechselt die Inhalte zu den geplanten Zeiten und spielt aus dem eigenen Speicher weiter, falls das Internet ausfällt. Ein Lehrer oder Ehrenamtlicher kann mit der Fernbedienung des Fernsehers trotzdem pausieren, überspringen und springen.
 
 </div>
+
+## Schulungsvideo
+
+<YouTube id="HZNTH9RD40I" title="Scheduled Playback on the TV" />
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>
 
 - [Den Fernseher mit einem Kalender koppeln](./pairing-a-screen.md)
-- [Etwas in den Kalender eintragen](./scheduling-the-calendar.md) oder eine Standard-Schleife für die Gruppe des Bildschirms festlegen
+- [Etwas in den Kalender legen](./scheduling-the-calendar.md) oder eine Standard-Schleife für den Kalender des Bildschirms festlegen
 
 </div>
 
-## Was der Fernseher selbstständig macht
+## Was der Fernseher selbst tut
 
-- **Öffnet direkt den Zeitplan** — Wenn ein gekoppelter Fernseher FreePlay startet, wechselt er direkt zum geplanten Player
-- **Lädt im Voraus herunter** — FreePlay lädt jede Datei herunter, die für die nächsten 7 Tage geplant ist, sowie die Standard-Schleife, und spielt von diesen Downloads ab. Zuerst kommen die Standard-Schleife und die nächsten drei Tage
-- **Spielt nach der Uhr** — Zu jeder geplanten Startzeit wechselt der Bildschirm zu den entsprechenden Inhalten. Wenn nichts geplant ist, spielt er die Standard-Schleife der Gruppe ab
-- **Prüft auf Änderungen** — Während der Wiedergabe prüft FreePlay etwa alle 10 Minuten FreePlay Admin auf Kalenderänderungen und außerdem jedes Mal, wenn die App startet. Es lädt alles Neue herunter und löscht Dateien, die nicht mehr im Kalender stehen
-- **Überspringt, was noch nicht da ist** — Ein Element, dessen Datei noch nicht vollständig heruntergeladen ist, wird übersprungen, bis sie eintrifft
-- **Behebt fehlerhafte Dateien** — Wenn sich eine heruntergeladene Datei nicht abspielen lässt, nimmt FreePlay sie aus der Wiedergabe und lädt sie erneut herunter
-- **Meldet sich zurück** — Nach jeder Prüfung teilt der Fernseher FreePlay Admin mit, was er gerade abspielt, wie viel heruntergeladen ist und wie viel Speicher frei ist. Das zeigt die Seite **Bildschirme**
+- **Öffnet direkt den Zeitplan** - Wenn ein gekoppelter Fernseher FreePlay startet, geht er direkt zum Zeitplan-Player
+- **Lädt im Voraus** - FreePlay lädt jede Datei herunter, die für die nächsten 7 Tage geplant ist, dazu die Standard-Schleife, und spielt aus diesen Downloads ab. Die Standard-Schleife und die nächsten drei Tage kommen zuerst
+- **Spielt nach der Uhr ab** - Zu jeder geplanten Startzeit wechselt der Bildschirm auf diesen Inhalt. Ist nichts geplant, spielt er die Standard-Schleife des Kalenders
+- **Prüft auf Änderungen** - FreePlay prüft etwa alle 5 Minuten im FreePlay Admin auf Änderungen an Kalender, Playlist und Plan. Inhalte bei verbundenen Drittanbietern werden beim Start der App, beim Aufwachen, alle 15 Minuten während der Wiedergabe eines geplanten Anbieter-Ordners (etwa eines Dropbox-Ordners für Beschilderung), alle 4 Stunden im Leerlauf oder bei der Wiedergabe von Playlists/Plänen sowie auf Abruf über **Sync now** im FreePlay Admin aktualisiert. Neues wird heruntergeladen, und Dateien, die nicht mehr im Kalender stehen, werden gelöscht
+- **Überspringt, was noch nicht da ist** - Ein Element, dessen Datei noch nicht vollständig heruntergeladen ist, wird übersprungen, bis sie ankommt
+- **Repariert fehlerhafte Dateien** - Lässt sich eine heruntergeladene Datei nicht abspielen, nimmt FreePlay sie aus der Rotation und lädt sie erneut herunter
+- **Meldet zurück** - Nach jeder Prüfung teilt der Fernseher dem FreePlay Admin mit, was er gerade spielt, wie viel heruntergeladen ist und wie viel Speicher frei ist; das zeigt die Seite **Screens**
 
-Ein Fernseher beendet das Herunterladen, sobald weniger als etwa 300 MB Speicher frei sind. Siehe [Downloads und Speicher](../getting-started/downloads-and-storage.md).
+Ein Fernseher hört auf, Inhalte herunterzuladen, wenn weniger als etwa 300 MB Speicher frei sind. Siehe [Downloads und Speicher](../getting-started/downloads-and-storage.md).
 
-Bevor die ersten Dateien eintreffen, zeigt der Bildschirm **Zeitplan wird geladen...** oder **Lade Datei X von Y herunter** an. Wenn nichts geplant ist und die Gruppe keine Standard-Schleife hat, zeigt er **Derzeit ist nichts geplant** an.
+Bevor die ersten Dateien ankommen, zeigt der Bildschirm **Loading schedule...** oder **Downloading X of Y files**. Ist nichts geplant und der Kalender hat keine Standard-Schleife, zeigt er **Nothing is scheduled right now. Add an event or a default loop to this calendar at freeplay.church.**
 
-## Die Infoleiste
+## Das Info-Panel
 
-Drücken Sie auf der Fernbedienung auf **Auswahl**, um die Infoleiste zu öffnen. Sie schließt sich nach etwa 8 Sekunden von selbst; mit **Zurück** schließen Sie sie früher. Die Leiste zeigt:
+Drücken Sie auf der Fernbedienung **Select**, um das Info-Panel zu öffnen. Es schließt sich nach etwa 8 Sekunden von selbst, oder Sie drücken **Back**, um es früher zu schließen. Das Panel zeigt:
 
-- **Oben rechts** — **Bereit bis** gefolgt von einem Datum, bis zu dem alles heruntergeladen ist, oder **Lade herunter**, solange noch Dateien eingehen. Darunter steht **X von Y Dateien heruntergeladen** sowie ein Fortschrittsbalken
-- **Unten links** — Der Name des gerade laufenden Inhalts (oder **Standard-Schleife**), **Element X von Y** und **als Nächstes:** der Titel und die Uhrzeit des kommenden Inhalts
-- **Zuletzt geprüft** — Eine Zeile wie **Manifest #12 · zuletzt geprüft vor 3 Min.**, die zeigt, wann FreePlay zuletzt auf Änderungen im Zeitplan geprüft hat
+- **Oben rechts** - **Ready through** gefolgt von einem Datum, bis zu dem alles heruntergeladen ist, oder **Downloading**, solange noch Dateien eintreffen. Darunter **N of M files downloaded** und ein Fortschrittsbalken
+- **Unten links** - Der Name dessen, was gerade läuft (oder **Default loop**), **item X of Y** und **next:** der Titel und die Uhrzeit des nächsten Elements
+- **Last checked** - Eine Zeile wie **Schedule checked 3 min ago**, die anzeigt, wann FreePlay zuletzt auf Änderungen am Zeitplan geprüft hat
 
-Die Leiste enthält außerdem drei Schaltflächen:
+Das Panel hat außerdem drei Schaltflächen:
 
-- **Playlist anheften** — Den aktuellen Inhalt in einer Schleife weiter abspielen und den Kalender ignorieren. Wählen Sie **Anheften aufheben**, um zum Zeitplan zurückzukehren. Ein angehefteter Fernseher prüft außerdem nicht mehr die Uhr, heben Sie das Anheften daher auf, wenn Sie fertig sind
-- **Inhalte durchsuchen** — Verlässt den geplanten Player und öffnet die Bibliothek Ihres ersten verbundenen Anbieters oder den Bildschirm **Inhalte-Anbieter**, falls keiner verbunden ist
-- **Einstellungen** — FreePlay-Einstellungen öffnen, wo Sie [die Kopplung aufheben oder mit einem anderen Kalender koppeln](./pairing-a-screen.md#changing-or-unpairing-from-the-tv) können
+- **Keep Playing This** - Lässt den aktuellen Inhalt in einer Schleife weiterlaufen und ignoriert den Kalender. Wählen Sie **Resume Schedule**, um zum Zeitplan zurückzukehren. Ein Fernseher, der auf einem Element festgehalten wird, prüft auch die Uhr nicht mehr; setzen Sie den Zeitplan daher fort, wenn Sie fertig sind
+- **Browse Content** - Verlässt den Zeitplan-Player und öffnet die Bibliothek Ihres ersten verbundenen Anbieters oder den Bildschirm **Providers**, falls keiner verbunden ist
+- **Settings** - Öffnet die FreePlay-Einstellungen, wo Sie [die Kopplung aufheben oder mit einem anderen Kalender koppeln](./pairing-a-screen.md#changing-or-unpairing-from-the-tv) können
 
-Die Wiedergabe läuft hinter der Leiste weiter.
+Die Wiedergabe läuft hinter dem Panel weiter.
 
 :::tip
-Um nach dem Durchsuchen zum Zeitplan zurückzukehren, drücken Sie auf dem Bildschirm **Inhaltsanbieter** auf der Fernbedienung die Taste **Zurück**. Alternativ öffnen Sie die **Einstellungen**, wählen **Mit einem Kalender koppeln** und dann **Zurück zum Zeitplan**. Ein gekoppelter Fernseher kehrt außerdem immer dann zum geplanten Player zurück, wenn FreePlay wieder in den Vordergrund tritt, und öffnet sich immer direkt im geplanten Player.
+Um nach dem Durchsuchen zum Zeitplan zurückzukehren, drücken Sie auf der Fernbedienung im Bildschirm **Providers** **Back**, oder öffnen Sie **Settings**, wählen Sie **Pair to a calendar** und dann **Back to schedule**. Ein gekoppelter Fernseher kehrt außerdem immer dann zum Zeitplan-Player zurück, wenn FreePlay wieder in den Vordergrund kommt, und er öffnet sich immer zum Zeitplan-Player.
 :::
 
 ## Fernbedienung
 
-| Taste der Fernbedienung | Aktion |
+| Fernbedienungstaste | Aktion |
 |---|---|
-| **Auswahl** | Die Infoleiste öffnen |
-| **Wiedergabe/Pause** | Pausieren oder fortsetzen. Solange pausiert ist, wird ein Play-Symbol angezeigt |
+| **Select** | Info-Panel öffnen |
+| **Play/Pause** (oder **Pause** / **Play**) | Pausieren oder fortsetzen (funktioniert sowohl mit kombinierten als auch mit getrennten Tasten Play/Pause auf Google-TV- und HDMI-CEC-Fernbedienungen). Während der Pause wird ein Play-Symbol angezeigt |
 | **Rechtspfeil** | Nächste Folie oder nächstes Video |
 | **Linkspfeil** | Vorherige Folie oder vorheriges Video |
-| **Pfeil nach oben** | Die Folienübersicht öffnen, um zu jeder Folie zu springen |
-| **Vorspulen** | 10 Sekunden in einem Video vorspringen |
-| **Zurückspulen** | 10 Sekunden in einem Video zurückspringen |
-| **Zurück** | Die Folienübersicht oder die Infoleiste schließen oder die Infoleiste öffnen |
+| **Aufwärtspfeil** | Die Folienübersicht öffnen, um zu jeder Folie zu springen |
+| **Fast Forward** | In einem Video 10 Sekunden vorspringen |
+| **Rewind** | In einem Video 10 Sekunden zurückspringen |
+| **Back** | Die Folienübersicht oder das Info-Panel schließen oder das Info-Panel öffnen |
 
-Weiter und Zurück bleiben innerhalb des Inhalts, der gerade läuft. Sie springen nur dann vom letzten Element zum ersten, wenn der Zeitplan auf Schleife eingestellt ist. Vorspulen und Zurückspulen funktionieren nur während eines Videos. Auf einer Folie haben sie keine Wirkung.
+Weiter und zurück bleiben innerhalb der Inhalte, die gerade laufen. Sie springen nur dann vom letzten zum ersten Element, wenn der Zeitplan auf Schleife eingestellt ist. Fast Forward und Rewind funktionieren nur bei einem Video. Bei einer Folie bewirken sie nichts.
 
 ### Zu einer Folie springen
 
-Drücken Sie **Nach oben**, um die Folienübersicht zu öffnen. Sie zeigt jedes Element der aktuellen Playlist oder Lektion, wobei das gerade auf dem Bildschirm laufende mit **NOW PLAYING** markiert ist. Wechseln Sie zu dem gewünschten Element und drücken Sie **Auswahl**, um direkt dorthin zu springen, oder drücken Sie **Zurück**, um die Übersicht zu schließen. Elemente, deren Dateien noch nicht heruntergeladen sind, können nicht angesprungen werden. Das Element auf dem Bildschirm beginnt beim Schließen der Übersicht wieder von vorn.
+Drücken Sie **Up**, um die Folienübersicht zu öffnen. Sie zeigt jedes Element der aktuellen Playlist oder Lektion, wobei das gerade auf dem Bildschirm laufende mit **NOW PLAYING** markiert ist. Wechseln Sie zu dem gewünschten Element und drücken Sie **Select**, um direkt dorthin zu springen, oder **Back**, um sie zu schließen. Elemente, deren Dateien noch nicht heruntergeladen sind, können nicht angesprungen werden. Das Element auf dem Bildschirm beginnt von vorn, wenn die Übersicht geschlossen wird.
 
-## Vom Lehrer bestimmte Lektionen
+Ist in den **Settings** die Option **Show Slide Titles** aktiviert, erscheint oben links ein kurzer Titel-Hinweis, sobald eine neue Folie oder ein neues Video geladen wird. Beim ersten Öffnen des Zeitplan-Players erscheint außerdem kurz unten auf dem Bildschirm eine Hinweiskarte **Scheduled Playback** zur Fernbedienung.
 
-Wenn ein Zeitplan auf **Vom Lehrer gesteuert** eingestellt ist, wechseln Bildfolien nicht von allein weiter. Die Lehrkraft geht mit dem **Rechtspfeil** vorwärts. Ein Video wird bis zum Ende abgespielt und dann mit dem nächsten Element fortgesetzt.
+## Von Lehrenden getaktete Lektionen
 
-Eine vom Lehrer gesteuerte Lektion bleibt über ihr geplantes Ende hinaus auf dem Bildschirm, bis die Lehrkraft die letzte Folie erreicht und sie abgeschlossen ist. Danach wechselt der Bildschirm zum nächsten geplanten Inhalt. So wird verhindert, dass eine Klasse, die länger dauert, mitten in der Lektion abgeschnitten wird.
+Ist ein Zeitplan auf **Teacher paced** eingestellt, rücken Bildfolien nicht von selbst weiter. Die lehrende Person schaltet mit dem **Rechtspfeil** vor. Ein Video läuft bis zum Ende und geht dann zum nächsten Element über.
 
-## Präsentation aus einem Browser {#presenting-from-a-browser}
+Eine vom Lehrenden getaktete Lektion bleibt über ihre geplante Endzeit hinaus auf dem Bildschirm, bis das letzte Video zu Ende ist — oder, wenn das letzte Element eine Bildfolie ist, bis die lehrende Person **Rechtspfeil** drückt, um sie abzuschließen. Danach geht der Bildschirm zum nächsten geplanten Inhalt über. So wird eine Klasse, die länger dauert, nicht mitten in der Lektion abgeschnitten.
 
-Sie können den Kalender eines Bildschirms auch in einem Webbrowser abspielen. Öffnen Sie in FreePlay Admin den Bildschirm über die Seite **Bildschirme** und klicken Sie auf **Im Browser präsentieren**, oder klicken Sie in der Zeile des Bildschirms auf **Präsentieren**. Der Browser folgt dem Kalender dieses Bildschirms genauso wie der Fernseher: Er wechselt die Inhalte zu den geplanten Zeiten, wiederholt oder spielt einmal ab, wie es der Zeitplan vorsieht, und greift auf die Standard-Schleife der Gruppe zurück. Vom Lehrer gesteuerte Lektionen warten auf die Taste **→**, und die Leiste zeigt **Letzte Folie wird gehalten**, sobald die letzte erreicht ist.
+## Aus einem Browser präsentieren
 
-Bewegen Sie die Maus, um die Steuerleiste einzublenden. Dort steht **Folgt dem Kalender von Lobby left · als Nächstes:** mit dem Namen und der Uhrzeit des nächsten Zeitplans, und das Element auf dem Bildschirm wird als **2 von 8 — Titel** benannt. Sie blendet sich nach einigen Sekunden wieder aus. Mit **Leertaste** pausieren Sie, mit **←** / **→** überspringen Sie, mit **F** wechseln Sie in den Vollbildmodus und mit **Esc** beenden Sie. Beim Streamen über das Internet lädt der Browser nicht im Voraus herunter wie der Fernseher, daher braucht er die ganze Zeit eine Verbindung.
+Sie können den Kalender eines Bildschirms auch in einem Webbrowser abspielen. Öffnen Sie im FreePlay Admin den Bildschirm über die Seite **Screens** und klicken Sie auf **Present in browser**, oder klicken Sie in der Zeile des Bildschirms auf **Present**. Der Browser folgt dem Kalender dieses Bildschirms genauso wie der Fernseher: Er wechselt die Inhalte zu den geplanten Zeiten, läuft als Schleife oder einmal, je nach Zeitplan, und greift auf die Standard-Schleife des Kalenders zurück. Lektionen mit Lehrertakt warten auf die Taste **→** (oder die Schaltfläche Weiter), und die Leiste zeigt **Paused on last slide**, wenn die letzte Folie erreicht ist.
+
+Bewegen Sie die Maus, um die Steuerleiste einzublenden. Sie zeigt **Following Lobby left's calendar · next:** mit dem Namen und der Uhrzeit des nächsten Zeitplans und benennt das Element auf dem Bildschirm als **2 of 8 — title**. Sie enthält anklickbare Schaltflächen für Zurück, Play/Pause, Weiter, Vollbild und Beenden und blendet sich nach einigen Sekunden wieder aus. Außerdem können Sie **Leertaste** zum Pausieren, **←** / **→** zum Überspringen, **F** für Vollbild und **Esc** zum Beenden verwenden. Beim Streamen über das Internet lädt der Browser nicht im Voraus herunter wie der Fernseher, daher braucht er die ganze Zeit eine Verbindung.
 
 ## Verwandte Artikel
 
-- **[Den Kalender planen](./scheduling-the-calendar.md)** — Festlegen, was abgespielt wird und was passiert, wenn eine Lektion früher endet
-- **[Bildschirme und Gruppen verwalten](./managing-screens.md)** — Die Downloads jedes Bildschirms in FreePlay Admin prüfen
-- **[Downloads und Speicher](../getting-started/downloads-and-storage.md)** — Wie FreePlay Platz schafft, wenn ein Fernseher voll ist
-- **[Inhalte abspielen](../content-providers/playing-content.md)** — Player-Steuerung, wenn Sie Inhalte selbst abspielen
+- **[Den Kalender planen](./scheduling-the-calendar.md)** - Festlegen, was abgespielt wird und was geschieht, wenn es früher endet
+- **[Bildschirme verwalten](./managing-screens.md)** - Die Downloads jedes Bildschirms im FreePlay Admin prüfen
+- **[Downloads und Speicher](../getting-started/downloads-and-storage.md)** - Wie FreePlay Speicherplatz freigibt, wenn ein Fernseher voll wird
+- **[Inhalte abspielen](../content-providers/playing-content.md)** - Player-Steuerung, wenn Sie Inhalte selbst abspielen

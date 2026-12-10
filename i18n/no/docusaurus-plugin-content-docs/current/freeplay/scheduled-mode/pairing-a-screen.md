@@ -1,70 +1,74 @@
 ---
 title: "Koble til en skjerm"
-description: "Koble en FreePlay-TV til en skjermgruppekalender i FreePlay Admin med firebokstavskoden på TV-en, slik at den spiller planlagt innhold av seg selv."
+description: "Koble en FreePlay-TV til en kalender i FreePlay Admin ved hjelp av den firebokstavskoden på TV-en, slik at den spiller planlagt innhold av seg selv."
 ---
 
 # Koble til en skjerm
 
 <div class="article-intro">
 
-For å sette en TV på en kalender kobler du den til **FreePlay Admin**. TV-en viser en kode på fire bokstaver. Du skriver inn den koden på [admin.freeplay.church](https://admin.freeplay.church) og velger skjermgruppen hvis kalender den skal følge. Du gjør dette bare én gang per TV.
+For å sette en TV på en kalender, koble den til **FreePlay Admin**. TV-en viser en firebokstavskode. Du skriver inn den koden på [admin.freeplay.church](https://admin.freeplay.church) og velger kalenderen den skal følge. Dette gjør du bare én gang per TV.
 
 </div>
+
+## Opplæringsvideo
+
+<YouTube id="tCi6kxTF4DY" title="Pairing and Managing Screens in FreePlay" next="Scheduling the Calendar in FreePlay" nextUrl="/docs/freeplay/scheduled-mode/scheduling-the-calendar" />
 
 <div class="prereqs">
 <h4>Før du begynner</h4>
 
-- Installer og start FreePlay på TV-en. Se [Komme i gang](../getting-started/index.md)
-- Ha en ChurchApps-innlogging for kirken din slik at du kan logge inn på FreePlay Admin
-- Valgfritt: [bygg en spilleliste](./building-playlists.md) og [planlegg den](./scheduling-the-calendar.md) først, slik at TV-en har noe å spille med en gang
+- Installer og start FreePlay på TV-en. Se [Kom i gang](../getting-started/index.md)
+- Ha en ChurchApps-innlogging for menigheten din, slik at du kan logge inn i FreePlay Admin
+- Du kan eventuelt [bygge en spilleliste](./building-playlists.md) og [planlegge den](./scheduling-the-calendar.md) først, slik at TV-en har noe å spille med en gang
 
 </div>
 
 ## Vise koden på TV-en
 
-1. På TV-en åpner du **Innstillinger** nederst i sidepanelet.
-2. Velg **Koble til en kalender**. Raden viser **Not paired** når TV-en ikke er koblet til ennå.
-3. Skjermen **Koble til denne skjermen** viser en QR-kode og en paringskode på fire bokstaver, med meldingen **Skann med telefonen din, eller gå til freeplay.church/pair og skriv inn denne koden**.
-4. Under koden pulserer **Venter på bekreftelse** mens FreePlay venter på at du skal fullføre paringen.
+1. På TV-en åpner du **Innstillinger** nederst i sidefeltet.
+2. Velg **Koble til en kalender**. Raden viser **Ikke koblet til** når TV-en ikke er koblet til ennå.
+3. Skjermen **Koble denne skjermen til en kalender** viser en QR-kode og en firebokstavs koblingskode, med meldingen **Skann med telefonen din, eller gå til freeplay.church/pair og skriv inn denne koden**.
+4. Under koden vises **Venter på bekreftelse** som pulserer mens FreePlay venter på at du skal fullføre koblingen.
 
-Koden varer i 15 minutter, og en nedtelling under den viser hvor mye tid som er igjen. Når tiden er ute, viser FreePlay automatisk en ny kode. Du kan også velge **Generate New Code** for en ny, eller **Cancel** for å gå tilbake til Innstillinger.
+Koden gjelder i 15 minutter, og en nedtelling under den viser hvor mye tid som er igjen. Når tiden er ute, viser FreePlay automatisk en ny kode. Du kan også velge **Generer ny kode** for å få en ny, eller **Avbryt** for å gå tilbake til Innstillinger.
 
 ## Koble til i FreePlay Admin
 
 1. Skann QR-koden med telefonen din, eller gå til **freeplay.church/pair** på en hvilken som helst datamaskin eller telefon. Logg inn hvis du blir bedt om det. FreePlay Admin åpner skjemaet **Koble til skjerm** med koden allerede fylt inn.
-   - Du kan også åpne skjemaet selv. Gå til **Screens** i FreePlay Admin og klikk **Pair screen**.
-2. Kontroller **paringskoden**. Det er de fire bokstavene på TV-en.
-3. Skriv inn en **etikett** slik at du kan skille denne TV-en fra de andre, for eksempel «Lobby venstre». Dette er valgfritt.
-4. Under **Gruppe** velger du skjermgruppen hvis kalender denne TV-en skal følge. For å starte en ny, velg **＋ New group…** og skriv inn et **nytt gruppenavn**.
-5. Under **Modus** lar du **Scheduled** være valgt. TV-en vil spille etter gruppens kalender av seg selv.
-6. Klikk **Pair**.
+   - Du kan også åpne skjemaet selv. Gå til **Skjermer** i FreePlay Admin og klikk **Koble til skjerm**.
+2. Kontroller **Koblingskoden**. Det er de fire bokstavene på TV-en.
+3. Skriv inn en **Etikett** slik at du kan skille denne TV-en fra de andre, for eksempel "Lobby venstre". Dette er valgfritt.
+4. Under **Kalender** velger du kalenderen denne TV-en skal følge. Flere skjermer kan dele én kalender. For å starte en ny, velg **＋ Ny kalender…** og skriv inn et **Navn på ny kalender**. Hvis du åpnet skjemaet fra **Koble til en skjerm** på en kalender, er den kalenderen allerede valgt.
+5. Under **Modus** lar du **Planlagt** stå valgt. TV-en vil spille kalenderen sin av seg selv.
+6. Klikk **Koble til**.
 
-TV-en viser **Connected!** og deretter **Loading your schedule...**. Den laster ned det som er planlagt og begynner å spille. Se [Planlagt avspilling på TV-en](./scheduled-playback.md).
+TV-en viser **Tilkoblet!** og deretter **Laster inn planen din...**. Den laster ned det som er planlagt, og begynner å spille av. Se [Planlagt avspilling på TV-en](./scheduled-playback.md).
 
 :::info
-Hvis FreePlay Admin sier **That code didn't match a TV**, sjekk koden på skjermen. Hvis den har utløpt, bruk den nye koden TV-en viser nå.
+Hvis FreePlay Admin sier **Den koden samsvarte ikke med en TV**, sjekk koden på skjermen. Hvis den er utløpt, bruk den nye koden TV-en viser nå.
 :::
 
-### Planlagt vs. manuell
+### Planlagt eller manuell
 
 Innstillingen **Modus** har to alternativer:
 
-- **Scheduled** - Spiller etter gruppens kalender av seg selv. Ingen må trykke Start.
-- **Manual** - Noen velger innhold med fjernkontrollen. En manuell skjerm vises fortsatt i listen din over **Screens**, men den følger ikke en kalender, så feltet **Group** er slått av.
+- **Planlagt** - Spiller kalenderen sin av seg selv. Ingen trenger å trykke Start.
+- **Manuell** - Noen blar gjennom og spiller innhold med TV-fjernkontrollen i stedet for å følge en kalender. En manuell skjerm vises fortsatt i listen din over **Skjermer** (med feltet **Kalender** slått av), og på TV-en åpner den det tilkoblede leverandørbiblioteket ditt (eller skjermen **Leverandører**) i stedet for den planlagte spilleren. Hvis du bytter en planlagt skjerm til **Manuell** under **Rediger**, fjernes den fra kalenderen uten at den kobles fra menigheten din.
 
-Du kan bytte en skjerms modus senere fra **Edit** på [siden Screens](./managing-screens.md).
+Du kan endre en skjermes modus senere fra **Rediger** på [Skjermer-siden](./managing-screens.md).
 
 ## Koble til en tjenesteplan i stedet
 
-Koden på skjermen **Koble til denne skjermen** fungerer også i B1 Admin. Hvis du skriver den inn der og velger en plantype under **Show Plans For**, følger TV-en den plantypen i [Planmodus](../plan-mode/index.md) i stedet for en kalender. Se [Koble til enheten din](../plan-mode/device-pairing.md).
+Koden på skjermen **Koble denne skjermen til en kalender** fungerer også i B1 Admin. Hvis du skriver den inn der og velger en plantype under **Vis planer for**, følger TV-en den plantypen i [Planmodus](../plan-mode/index.md) i stedet for en kalender. Se [Koble til enheten din](../plan-mode/device-pairing.md).
 
-## Endre eller koble fra på TV-en {#changing-or-unpairing-from-the-tv}
+## Endre eller koble fra på TV-en
 
-Når TV-en er koblet til, viser raden **Koble til en kalender** i **Innstillinger** navnet på skjermgruppen den følger. Velg raden for å åpne dialogen **Koblet til**, som har tre alternativer:
+Når TV-en er koblet til, viser raden **Koble til en kalender** i **Innstillinger** navnet på kalenderen den følger. Velg raden for å åpne dialogen **Denne skjermen følger** (for eksempel **Denne skjermen følger Lobby**), som har tre alternativer:
 
-- **Back to schedule** - Lukk dialogen og gå tilbake til den planlagte spilleren. Ingenting med paringen endres.
-- **Unpair** - Slutt å følge en plan. FreePlay åpner skjermen **Innholdsleverandører**.
-- **Pair to a different calendar** - Koble fra, og vis deretter en ny paringskode slik at du kan koble TV-en til igjen.
+- **Tilbake til plan** - Lukk dialogen og gå tilbake til den planlagte spilleren. Ingenting om koblingen endres.
+- **Koble fra** - Slutt å følge en plan. FreePlay åpner skjermen **Leverandører**.
+- **Koble til en annen kalender** - Koble fra, og vis deretter en ny koblingskode slik at du kan koble TV-en til igjen.
 
 :::warning
 Frakobling fjerner filene FreePlay lastet ned for den kalenderen.
@@ -72,14 +76,14 @@ Frakobling fjerner filene FreePlay lastet ned for den kalenderen.
 
 ## Koble fra i FreePlay Admin
 
-1. Gå til **Screens** og klikk skjermens etikett.
-2. Klikk **More**, deretter **Unpair**.
-3. Klikk **Unpair** igjen for å bekrefte.
+1. Gå til **Skjermer** og klikk på skjermens etikett.
+2. Klikk **Mer**, og deretter **Koble fra**.
+3. Klikk **Koble fra** igjen for å bekrefte.
 
-TV-en går tilbake til å vise en paringskode. Koble den til igjen når du vil ha den tilbake.
+TV-en går tilbake til å vise en koblingskode. Koble den til igjen når du vil ha den tilbake.
 
 ## Relaterte artikler
 
-- **[Administrere skjermer og grupper](./managing-screens.md)** - Gi nytt navn til en skjerm, flytt den til en annen gruppe, eller sjekk nedlastingene
-- **[Planlegge kalenderen](./scheduling-the-calendar.md)** - Bestem hva gruppens skjermer spiller
-- **[Velge en paringsmodus](../getting-started/pairing-modes.md)** - Sammenlign planlagt modus med planmodus og bla i leverandører selv
+- **[Administrere skjermer](./managing-screens.md)** - Gi en skjerm nytt navn, flytt den til en annen kalender, eller sjekk nedlastingene
+- **[Planlegge kalenderen](./scheduling-the-calendar.md)** - Bestem hva kalenderens skjermer spiller
+- **[Velge koblingsmodus](../getting-started/pairing-modes.md)** - Sammenlign planlagt modus med Planmodus og det å bla gjennom leverandører selv

@@ -1,55 +1,56 @@
 ---
-title: "Inhalte-Anbieter"
-description: "Durchsuchen und Herunterladen von Lehrmaterialien, Videos und Bildern von Lessons.church, Dropbox, OneDrive und anderen Anbietern in der FreePlay TV-App."
+title: "Inhaltsanbieter"
+description: "Durchsuchen und laden Sie Unterrichtsmaterialien, Videos und Bilder von Lessons.church, Dropbox, OneDrive und anderen Anbietern in der FreePlay-TV-App herunter."
 ---
 
-# Inhalte-Anbieter
+# Inhaltsanbieter
 
 <div class="article-intro">
 
-Inhalte-Anbieter sind externe Dienste, die Lehrmaterialien, Videos und Bilder für die Wiedergabe auf Ihrem Fernseher bereitstellen. FreePlay unterstützt mehrere Anbieter, sodass Sie Inhalte aus verschiedenen Quellen in einer einzigen App durchsuchen und herunterladen können.
+Inhaltsanbieter sind externe Dienste, die Unterrichtsmaterialien, Videos und Bilder für die Wiedergabe auf Ihrem Fernseher liefern. FreePlay unterstützt mehrere Anbieter, sodass Sie Inhalte aus verschiedenen Quellen in einer einzigen App durchsuchen und herunterladen können.
 
 </div>
 
 ## Verfügbare Anbieter
 
-FreePlay umfasst derzeit folgende Anbieter:
+FreePlay enthält derzeit die folgenden Anbieter:
 
-- **SignPresenter** - Präsentations- und Beschilderungsinhalte für Kirchen. Verbindung über einen QR-Code und einen Kurzcode
+- **SignPresenter** - Präsentations- und Beschilderungsinhalte für Gemeinden. Verbindung über einen QR-Code und einen kurzen Code
 - **[Lessons.church](../../lessons-church/index.md)** - Kostenloser, quelloffener Lehrplan für die Kinderarbeit. Keine Anmeldung nötig
-- **B1.Church** - Der aktuelle Gottesdienstplan aus Ihrer eigenen B1-Admin-Einrichtung. Verbindung über einen QR-Code und einen Kurzcode; kann außerdem **Heutiger Plan** bereitstellen – siehe [Heutigen Plan abspielen](../plan-mode/playing-todays-plan.md)
-- **Bible Project** - Videos und Materialien zur Erkundung der Bibel. Keine Anmeldung nötig
-- **Dropbox** - Bilder und Videos aus Ihrer eigenen Dropbox durchsuchen und abspielen. Anmeldung über Ihr Telefon
+- **B1.Church** - Der aktuelle Dienstplan aus Ihrer eigenen B1-Admin-Einrichtung. Verbindung über einen QR-Code und einen kurzen Code, und kann **Heutiger Plan** liefern -- siehe [Heutigen Plan abspielen](../plan-mode/playing-todays-plan.md)
+- **Bible Project** - Videos und Materialien, die die Bibel erkunden. Keine Anmeldung nötig
+- **Dropbox** - Bilder und Videos aus Ihrer eigenen Dropbox durchsuchen und abspielen. Melden Sie sich von Ihrem Telefon aus an
 - **Jesus Film Project** - Filme und Videoclips des Jesus Film Project. Keine Anmeldung nötig
-- **GO! Curriculum** - Lehrplan von gocurriculum.com, geordnet nach Altersgruppen (**Elementary** und **Preschool**), dann nach Sammlung und Lektion. Sie sehen nur die Altersgruppen und Videos, die in Ihrer Go-Mitgliedschaft enthalten sind. Anmeldung über Ihr Telefon
-- **OneDrive** - Bilder, Videos und Audiodateien aus Ihrem eigenen Microsoft OneDrive durchsuchen und abspielen. Anmeldung mit Ihrem Microsoft-Konto über Ihr Telefon
+- **GO! Curriculum** - Lehrplan von gocurriculum.com, sortiert nach Altersgruppe (**Grundschule** und **Vorschule**), dann Sammlung und Lektion. Sie sehen nur die Altersgruppen und Videos, die Ihre Go-Mitgliedschaft umfasst. Melden Sie sich von Ihrem Telefon aus an
+- **OneDrive** - Bilder, Videos und Audio aus Ihrem eigenen Microsoft OneDrive durchsuchen und abspielen. Melden Sie sich mit Ihrem Microsoft-Konto von Ihrem Telefon aus an
 
-Die Karten erscheinen in dieser Reihenfolge auf dem Bildschirm **Inhalte-Anbieter**. Die Anmeldemethoden für jeden Anbieter finden Sie unter [Anbieter verbinden](./connecting-providers.md).
+Die Karten erscheinen auf dem Bildschirm **Anbieter** in dieser Reihenfolge. Die Anmeldemethode für jeden Anbieter finden Sie unter [Mit Anbietern verbinden](./connecting-providers.md).
 
-Sie können auch einen eigenen Anbieter aus einer `.json`-Konfigurationsdatei mit der Karte **Anbieter hinzufügen** am Ende der Liste hinzufügen. Siehe [Eigenen Anbieter hinzufügen](./connecting-providers.md#adding-a-custom-provider).
+Sie können außerdem Ihren eigenen Anbieter aus einer `.json`-Konfigurationsdatei hinzufügen, und zwar über die Karte **Anbieter hinzufügen** am Ende der Liste. Siehe [Einen benutzerdefinierten Anbieter hinzufügen](./connecting-providers.md#adding-a-custom-provider).
 
 :::note
-Google Drive und FreeShow werden in der FreePlay TV-App nicht mehr angezeigt. Um Google Drive-Inhalte auf Ihren Fernsehern zu verwenden, verbinden Sie es in [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers), fügen Sie die Dateien einer Playlist hinzu und planen Sie diese Playlist.
+Google Drive und FreeShow werden in der FreePlay-TV-App nicht mehr angezeigt. Um Google-Drive-Inhalte auf Ihren Fernsehern zu nutzen, verbinden Sie es im [FreePlay-Admin](../scheduled-mode/building-playlists.md#connecting-providers), fügen Sie die Dateien einer Playlist hinzu und planen Sie diese Playlist.
 :::
 
 :::info
-Einige Anbieter werden noch hinzugefügt. Wenn eine Anbieterkarte „Coming Soon“ anzeigt, ist sie noch nicht für die Verbindung verfügbar.
+Einige Anbieter werden noch hinzugefügt. Zeigt eine Anbieterkarte „Demnächst verfügbar“, ist sie noch nicht für eine Verbindung verfügbar.
 :::
 
 ## So funktionieren Anbieter
 
-Jeder Anbieter hat eine eigene Inhaltsbibliothek, die in Ordnern und Dateien organisiert ist. Sobald Sie mit einem Anbieter verbunden sind, erscheinen seine Inhalte in einer Ordneransicht, in der Sie in Kategorien navigieren, Elemente auswählen und sie zur Wiedergabe herunterladen können.
+Jeder Anbieter hat seine eigene Inhaltsbibliothek, die in Ordnern und Dateien organisiert ist. Sobald Sie sich mit einem Anbieter verbunden haben, erscheinen seine Inhalte in einem Ordner-Browser, in dem Sie in Kategorien hineingehen, Elemente auswählen und sie zur Wiedergabe herunterladen können.
 
-Verbundene Anbieter werden in der Seitenleiste auf der linken Seite des Bildschirms unter der Überschrift **Browse** angezeigt. Sie können zwischen Anbietern wechseln, indem Sie sie in der Seitenleiste auswählen. So lässt sich während der Einrichtung leicht zwischen den Inhaltsquellen wechseln.
+Verbundene Anbieter erscheinen in der Seitenleiste auf der linken Seite des Bildschirms unter der Überschrift **Durchsuchen**. Sie können zwischen Anbietern wechseln, indem Sie sie in der Seitenleiste auswählen. So springen Sie während der Einrichtung leicht zwischen den Inhaltsquellen hin und her.
 
-Sie können außerdem einen Ordner von einem beliebigen verbundenen Anbieter auswählen, um ihn als [Ankündigungen](./announcements.md) auf Ihrem Fernseher in einer Schleife abzuspielen.
+Sie können außerdem einen Ordner von einem beliebigen verbundenen Anbieter auswählen, der auf Ihrem Fernseher als [Ankündigungen](./announcements.md) in einer Schleife laufen soll.
 
 :::tip
-Anbieter, die Sie am Fernseher verbinden, gelten nur für diesen Fernseher. Wenn Sie den [Geplanten Modus](../scheduled-mode/index.md) verwenden, verbinden Sie Anbieter stattdessen einmal in FreePlay Admin. Dann kann jeder geplante Bildschirm Inhalte von ihnen abspielen.
+Anbieter, die Sie auf dem Fernseher verbinden, gelten nur für diesen Fernseher. Wenn Sie den [Geplanten Modus](../scheduled-mode/index.md) verwenden, verbinden Sie Anbieter stattdessen einmal im FreePlay-Admin. Dann kann jeder geplante Bildschirm Inhalte von ihnen abspielen.
 :::
 
-## In diesem Abschnitt
+## In diesem Bereich
 
-- **[Anbieter verbinden](./connecting-providers.md)** - So authentifizieren und verbinden Sie sich
+- **[Mit Anbietern verbinden](./connecting-providers.md)** - So authentifizieren und verbinden Sie sich
 - **[Inhalte durchsuchen und herunterladen](./browsing-content.md)** - Ordner durchsuchen, Dateien herunterladen und Inhalte abspielen
-- **[Ankündigungen](./announcements.md)** - Eine Ordnerfolge von Anbietern in einer Schleife abspielen
+- **[Inhalte abspielen](./playing-content.md)** - Fernbedienung des Fernsehers, Überspringen und Springen zu jeder Folie
+- **[Ankündigungen](./announcements.md)** - Einen Ordner mit Folien von einem Anbieter in einer Schleife abspielen

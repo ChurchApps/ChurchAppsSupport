@@ -67,7 +67,7 @@ The list is shared with B1 Admin: a custom provider added here also appears in B
 
 ## The Playlists Page
 
-The **Playlists** page lists each playlist in a table with its **Name**, number of **Items**, total **Duration**, **Used by** (**Default loop · Lobby** for a group, **2 schedules**, or **Not scheduled**), and when it was last **Updated**. Use **Search playlists** to filter the list. Each row has these actions:
+The **Playlists** page lists each playlist in a table with its **Name**, number of **Items**, total **Duration**, **Used by** (**Default loop · Lobby** for a calendar, **2 calendar events**, or **Not on a calendar**), and when it was last **Updated**. Use **Search playlists** to filter the list. Each row has these actions:
 
 - **Present** - Play the playlist full screen in your browser. Only shown when the playlist has items
 - **Edit** - Open the playlist editor. Clicking the name does the same
@@ -90,7 +90,7 @@ The playlist editor shows your playlist's **Items** on the left and **Add from p
 5. Click **Save** at the top of the editor. The summary there reads **Items · 8 · 2:30**.
 
 :::warning
-Changes aren't saved until you click **Save**. Click **Cancel** to leave without saving.
+Changes aren't saved until you click **Save**. While you have unsaved changes, the summary reads **Unsaved changes**. Click **Discard changes** to put the playlist back the way it was last saved.
 :::
 
 ## Arranging Items
@@ -106,12 +106,12 @@ Each item shows its thumbnail, title, and where it came from, for example **Drop
 
 ## Renaming, Duplicating, and Deleting
 
-The panel on the left side of the editor shows a stack of the first three thumbnails, the item count and total length, and where the playlist is used: a **Default loop · Lobby** pill for each group that loops it, and **Used by 2 schedules** or **Not on a schedule yet**, plus when it was last saved. It also has these actions:
+The panel on the left side of the editor shows a stack of the first three thumbnails, the item count and total length, and where the playlist is used: a **Default loop · Lobby** pill for each calendar that loops it, and **Used by 2 calendar events** or **Not on a calendar yet**, plus when it was last saved. It also has these actions:
 
 - **Present** - Play the playlist in your browser. Turned off while the playlist is empty
 - **Rename** - Change the playlist's name. The new name is saved right away
 - **Duplicate** - Make a copy to edit separately
-- **Delete** - Remove the playlist after you confirm. If it is a group's default loop, the confirmation dialog warns you that those screens will go dark between scheduled items; schedules that play it fall back to the group's default loop
+- **Delete** - Remove the playlist after you confirm. If it is a calendar's default loop, the confirmation dialog warns you that those screens will go dark between events; calendar events that play it show the default loop instead
 
 ## Presenting a Playlist in Your Browser
 
@@ -126,6 +126,6 @@ Click **Present** to play the playlist full screen in your browser. This is hand
 
 ## Related Articles
 
-- **[Scheduling the Calendar](./scheduling-the-calendar.md)** - Put your playlist on a screen group's calendar
-- **[Managing Screens and Groups](./managing-screens.md)** - Set a playlist as a group's default loop
+- **[Scheduling the Calendar](./scheduling-the-calendar.md)** - Put your playlist on a calendar
+- **[Managing Screens](./managing-screens.md)** - Check that your screens have downloaded your playlists
 - **[Content Providers](../content-providers/index.md)** - Providers you can connect on the TV itself

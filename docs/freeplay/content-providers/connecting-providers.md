@@ -30,7 +30,7 @@ Our **<a href="/guides/freeplay-b1admin" target="_blank">step-by-step guide</a>*
 
 ## Browsing Available Providers
 
-1. Open **Settings** at the bottom of the sidebar, then select **Providers** to open the **Content Providers** screen
+1. Open **Settings** at the bottom of the sidebar, then select **Providers** to open the **Providers** screen
 2. You will see a grid of provider cards, each showing the provider's logo and name
 3. Connected providers display a green **Connected** badge below their name
 4. Providers that are not yet available show a **Coming Soon** label
@@ -51,7 +51,7 @@ Lessons.church, Bible Project, and Jesus Film Project don't need a login. Select
 
 SignPresenter and B1.Church use a device flow, similar to how you sign in to streaming apps on a TV:
 
-1. Select the provider card on the **Content Providers** screen
+1. Select the provider card on the **Providers** screen
 2. FreePlay shows a **Connect to** screen with the provider's name, a QR code, and a web address, with the instruction **Scan the QR code with your phone, or visit** the address **and enter the code below**
 3. Scan the QR code with your phone, or visit the address on any device
 4. Enter the code shown under **Enter this code:** on the TV
@@ -69,12 +69,12 @@ When you connect **B1.Church**, the approval in B1 Admin can also assign a plan 
 
 **Dropbox**, **OneDrive**, and **GO! Curriculum** use a QR-code sign-in with no code to type:
 
-1. Select the provider card on the **Content Providers** screen
+1. Select the provider card on the **Providers** screen
 2. FreePlay shows a **Connect to** screen with the provider's name and a QR code: **Scan the QR code with your phone to authorize access. Your TV will connect automatically once you approve.**
 3. Scan the QR code with your phone and sign in to your account with that provider (your Dropbox account, your Microsoft account for OneDrive, or your gocurriculum.com account for GO! Curriculum)
 4. Approve access. The TV shows **Connecting...**, then **Connected!**, and opens the content browser
 
-**Code expires in N minutes** shows how long you have to finish signing in. If the sign-in is rejected or runs out, the screen explains what happened (for example **Authorization session expired. Please try again.**) and offers **Try Again**. Select **Cancel** to go back to the **Content Providers** screen.
+**Code expires in N minutes** shows how long you have to finish signing in. If the sign-in is rejected or runs out, the screen explains what happened (for example **Authorization session expired. Please try again.**) and offers **Try Again**. Select **Cancel** to go back to the **Providers** screen.
 
 :::tip
 GO! Curriculum only shows the age groups and videos that your Go membership includes. Sign in with the account that holds your church's membership.
@@ -90,15 +90,15 @@ Selecting a provider card that shows the **Connected** badge opens its **Provide
 - **Check for Announcement Updates** -- Shown once an announcements folder is chosen. *Download new slides and remove deleted ones. Also runs each time the app starts.* While it runs the row reads **Checking…**, then **Up to date — N slides** or **Could not update**
 - **Update Provider Config** -- Only for a [custom provider](#adding-a-custom-provider). Shows the file's address; select it to download the latest version of the file. The row reads **Checking for config updates…**, then **Provider config updated** or **Could not refresh provider config. Check your connection and URL.**
 - **Disconnect** -- Remove the connection. See below
-- **Remove Custom Provider** -- Only for a custom provider. Removes it from this TV right away and returns to the **Content Providers** screen
+- **Remove Custom Provider** -- Only for a custom provider. Removes it from this TV right away and returns to the **Providers** screen
 
-Press **Back** to return to the **Content Providers** screen.
+Press **Back** to return to the **Providers** screen.
 
 ## Adding a Custom Provider {#adding-a-custom-provider}
 
 A church or ministry can publish its own media library as a provider config file: a `.json` file hosted at an `https://` address. The [custom provider guide](https://github.com/ChurchApps/Packages/blob/main/content-providers/CUSTOM_PROVIDERS.md) describes the format.
 
-1. On the **Content Providers** screen, select the **Add Provider** card (*From .json URL*) at the end of the list
+1. On the **Providers** screen, select the **Add Provider** card (*From .json URL*) at the end of the list
 2. Enter the file's address in **Provider Config JSON URL** and select **Add Provider**
 3. FreePlay loads and checks the file. If it can't, it shows why (for example *Could not load the provider config from that URL.*) so you can fix the address and try again
 4. A provider that needs no sign-in connects right away and opens its content. Otherwise FreePlay goes to the provider's sign-in screen, the same as for a built-in provider
@@ -113,11 +113,11 @@ Custom providers added in FreePlay are only for that TV. To make one available t
 
 To disconnect from a provider you have already connected:
 
-1. Go to the **Content Providers** screen (**Settings** > **Providers**)
+1. Go to the **Providers** screen (**Settings** > **Providers**)
 2. Select the provider card that shows the **Connected** badge
 3. On the **Provider Settings** screen, select **Disconnect**
 
-FreePlay disconnects right away, with no confirmation step, and returns to the **Content Providers** screen. The provider leaves the **Browse** list in the sidebar. If you were using one of its folders for announcements, those slides are removed as well, and if B1.Church was the source of **Today's Plan**, that stops too.
+FreePlay asks **Disconnect** followed by the provider's name, explaining that the TV stops showing its content, including announcements from it, until you connect again. Select **Disconnect** to confirm, or **Cancel** to keep it. FreePlay then returns to the **Providers** screen. The provider leaves the **Browse** list in the sidebar. If you were using one of its folders for announcements, those slides are removed as well, and if B1.Church was the source of **Today's Plan**, that stops too.
 
 :::warning
 Disconnecting removes the saved sign-in from your device. You will need to sign in again if you want to reconnect later. Content you downloaded from the provider stays under **Settings > Downloads** until you delete it.

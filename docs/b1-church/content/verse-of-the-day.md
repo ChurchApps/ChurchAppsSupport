@@ -59,6 +59,8 @@ Today's verse, and any earlier day you open, has three buttons:
 
 If the picture for a day can't be loaded, only **Share** is offered for it.
 
+If your church has turned it on, **Share image** and **Download** add your church's name in a dark band along the bottom of the picture. Church staff set this in B1 Admin. See [Verse of the Day](/docs/b1-admin/settings/mobile-app#verse-of-the-day) in the Mobile App settings.
+
 On your church's website these always use the widescreen (16:9) picture. In the member portal they use the shape that fits your screen.
 
 :::tip

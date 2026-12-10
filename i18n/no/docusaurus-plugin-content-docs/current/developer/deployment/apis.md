@@ -1,54 +1,49 @@
 ---
-title: "Distribusjon av API"
-description: "Deploy ChurchApps API til AWS Lambda med Serverless: bygg, demo- og produksjons-arbeidsflyter, databasemigreringer og SSM-konfigurasjon."
+title: "Distribusjon av API-er"
+description: "Distribuer ChurchApps API-et til AWS Lambda med CloudFormation, og dekk demo- og prod-arbeidsflytene, forhåndsvisning av endringssett, tilbakerullinger, databasemigreringer og SSM-konfigurasjon."
 ---
 
-# Distribusjon av API
+# Distribusjon av API-er
 
 <div class="article-intro">
 
-ChurchApps-API-ene distribueres som AWS Lambda-funksjoner ved hjelp av Serverless Framework. Denne siden dekker arbeidsflyten for bygging, distribusjon og konfigurasjon for demo- og produksjonsmiljøene.
+ChurchApps-API-er distribueres som AWS Lambda-funksjoner av en CloudFormation-mal og et distribusjonsskript i Api-repoet (`deploy/template.json` og `deploy/deploy.mjs`). Denne siden dekker distribusjonsarbeidsflytene, forhåndsvisninger og tilbakerullinger, infrastrukturendringer, og konfigurasjon for demo- og produksjonsmiljøene.
 
 </div>
 
 <div class="prereqs">
 <h4>Før du begynner</h4>
 
-- Sett opp API-et lokalt. Se [Lokalt oppsett av API](../api/local-setup.md)
-- Konfigurer AWS-legitimasjon på maskinen din
-- Sørg for at du har tilgang til målet AWS-kontoen
+- Sett opp API-et lokalt -- se [Lokalt oppsett av API](../api/local-setup.md)
+- Ha tillatelse til å kjøre arbeidsflytene **Deploy Demo**, **Deploy Prod** og **Rollback Prod** i Api-repoet. Distribusjonslegitimasjon ligger i repoets hemmeligheter for GitHub Actions
 
 </div>
 
-## Bygg
+## Slik kjører en distribusjon
 
-API-ene bygges for produksjon med en egen TypeScript-konfigurasjon:
+Api-et distribueres kun av GitHub Actions: **Deploy Demo** kjører ved hver push til `main`, og **Deploy Prod** startes manuelt (workflow dispatch). Det finnes ikke noe staging-miljø, og det finnes ikke lenger et `deploy-demo`- eller `deploy-prod`-skript å kjøre fra maskinen din.
 
-```bash
-npm run build:prod
-```
+Hver arbeidsflyt:
 
-Dette bruker `tsconfig.prod.json` til å kompilere prosjektet for Lambda-kjøretidsmiljøet.
+1. Bygger koden (`yarn build`) og Lambda-laget med kjøretidsavhengigheter (`yarn build-layer`).
+2. Kjører `node deploy/deploy.mjs deploy --stage <demo|Prod>`. Dette oppdaterer CloudFormation-stakken `api-<Stage>` fra `deploy/template.json` gjennom et endringssett. Serverless Framework og `serverless.yml` brukes ikke lenger.
+3. Kaller funksjonen `migrate` (se nedenfor), og sjekker deretter at hver funksjon kjører den nye bygget.
 
-## Distribuer
+Endringssettet skrives ut og kontrolleres før det kjøres. Alt annet enn oppdateringer av Lambda-kode og -konfigurasjon (og den vanlige rotasjonen av Lambda-versjon, layer-versjon og API Gateway-distribusjon) stopper jobben før noe endres. Etter oppdateringen sammenligner skriptet hver funksjons konfigurasjon i drift med malen.
 
-Distribuer til demomiljøet:
+- **Forhåndsvisning** - Kjør arbeidsflyten manuelt med `plan` avkrysset, fra en hvilken som helst gren. Den oppretter, skriver ut og sletter endringssettet, og viser hvordan funksjonene i drift skiller seg fra bygget. Ingenting endres.
+- **Rull tilbake** - Hver distribusjon logger `recorded release <id>`, og de siste 10 utgivelsene per miljø beholdes. For produksjon kjører du **Rollback Prod** (`releases_back`, standard 1, eller en eksakt `release_id`; kryss av `plan` for å forhåndsvise). For demo kjører du **Deploy Demo** med `rollback_release` satt. En tilbakerulling distribuerer på nytt den utgivelsens mal, kode og layer.
+- **Pakk uten AWS** - `yarn deploy-package` bygger og skriver zip-filene, malen og `.deploy/resolved-template.json` (hver miljøverdi fylt ut, SSM-verdier vist som `<ssm:/path>`) uten å røre AWS.
 
-```bash
-npm run deploy-demo
-```
+## Endre infrastrukturen
 
-Distribuer til produksjon:
+For å legge til en funksjon, en timer, en REST-rute eller en SSM-innstilling, rediger `deploy/template.json` direkte ved å kopiere en eksisterende blokk. `README.md` i Api-et lister opp ressursene hver type endring trenger.
 
-```bash
-npm run deploy-prod
-```
+Fordi endringssettgaten stopper alt nytt, test endringen ved å kjøre miljøets arbeidsflyt med `plan` avkrysset fra grenen din. Planen lister de nye ressursene. Etter sammenslåing distribuerer du med `allow_changes` satt til nøyaktig disse oppføringene, kommaseparert, som `[Add|Modify|Remove:]<ResourceType>:<LogicalId>` (for eksempel `Add:AWS::Lambda::Function:FooLambdaFunction,Add:AWS::Logs::LogGroup:FooLogGroup`). Bare de oppførte endringene slipper gjennom, og en oppføring som ikke matcher noe får kjøringen til å feile. Demo distribueres ved sammenslåing, så den første demo-distribusjonen av en slik endring stopper ved gaten uten å endre noe: kjør **Deploy Demo** manuelt fra `main` med `allow_changes`, og deretter **Deploy Prod** på samme måte.
 
-I praksis distribueres API-et av GitHub Actions: **Deploy Demo** kjøres ved hver push til `main`, og **Deploy Prod** startes manuelt (workflow dispatch). Det finnes ikke lenger et staging-miljø.
+## Databasemigreringer
 
-## Databasemigreringer {#database-migrations}
-
-**Deploy Prod** kjører ventende databasemigreringer som en del av distribusjonen. Produksjonsdatabasene aksepterer bare tilkoblinger fra innsiden av VPC-et. Rett etter `serverless deploy` kaller arbeidsflyten derfor `migrate`-Lambda-funksjonen (`api-Prod-migrate`), som kjører alle modulenes ventende migreringer og returnerer `{ ok, environment, modules }`. Hvis en modul feiler eller blir avvist (for eksempel en database uten migreringshistorikk), mislykkes jobben, slik at skjemaet aldri ligger etter koden. **Rollback Prod** tilbakefører bare Lambda-koden. Migreringene forblir kjørt, så hold dem additive. Se [Serveradministrasjon: databasemigreringer](../server-admin.md#database-migrations) for å sjekke status eller kjøre migreringer manuelt.
+**Deploy Prod** kjører ventende databasemigreringer som en del av distribusjonen. Produksjonsdatabasene aksepterer bare tilkoblinger fra innsiden av VPC-en, så rett etter stakkoppdateringen kaller arbeidsflyten Lambda-funksjonen `migrate` (`api-Prod-migrate`), som kjører alle modulers ventende migreringer og returnerer `{ ok, environment, modules }`. Hvis en modul feiler eller blir avvist (for eksempel en database uten migreringshistorikk), feiler jobben slik at skjemaet aldri blir liggende etter koden. **Rollback Prod** reverserer bare Lambda-koden; migreringer forblir kjørt, så hold dem additive. Se [Serveradministrasjon -- Databasemigreringer](../server-admin.md#database-migrations) for å sjekke status eller kjøre migreringer for hånd.
 
 ## Hva som opprettes
 
@@ -56,26 +51,30 @@ Hver API-distribusjon oppretter eller oppdaterer følgende AWS Lambda-funksjoner
 
 | Funksjon | Formål |
 |----------|---------|
-| `web` | HTTP-forespørselsbehandler via API Gateway |
-| `socket` | Behandler for WebSocket-tilkoblinger |
-| `timer15Min` | Planlagt oppgave som kjører hvert 30. minutt (navnet er historisk) |
-| `timerMidnight` | Planlagt oppgave som kjører daglig ved midnatt |
-| `migrate` | Kjører ventende databasemigreringer. Kalles av arbeidsflyten Deploy Prod |
+| `web` | HTTP-forespørselshåndterer via API Gateway |
+| `mcpAuthorizer` | Forhåndssjekk av token for `/mcp`-forespørsler |
+| `socket` | Håndterer WebSocket-tilkoblinger |
+| `timer15Min` | Enkeltvise e-postvarsler, hvert 30. minutt (navnet er historisk) |
+| `timerMidnight` | Daglige sammendragsepost |
+| `timerScheduledTasks` | Daglige planlagte oppgaver |
+| `timerWebhooks` | Webhook-leveranser og planlagte pushes, hvert minutt |
+| `migrate` | Kjører ventende databasemigreringer; kalles av distribusjonsarbeidsflytene |
+| `sesFeedback` | SES-varsler om studs og klager fra SNS |
 
 ## Miljøkonfigurasjon
 
-I distribuerte miljøer leses konfigurasjonen fra **AWS SSM Parameter Store** i stedet for `.env`-filer. Dette holder hemmeligheter ute av distribusjonspakken og gjør det mulig å endre konfigurasjon uten å distribuere på nytt.
+I distribuerte miljøer kommer konfigurasjonen fra **AWS SSM Parameter Store** i stedet for `.env`-filer. Distribusjonsskriptet leser SSM-verdiene som er listet under `Metadata.SsmParameters` i `deploy/template.json` (stier som `/demo/...` og `/prod/...`), og sender dem til funksjonene som miljøvariabler gjennom NoEcho-stakkparametere, slik at de aldri skrives ut. Fordi verdiene leses under distribusjonen, må du distribuere på nytt (eller rulle tilbake, som leser dem på nytt) etter at du endrer en.
 
 :::warning
-Commit aldri produksjonslegitimasjon til repositoryet. All sensitiv konfigurasjon skal lagres i AWS SSM Parameter Store og hentes ved kjøring.
+Commit aldri produksjonslegitimasjon til repoet. All sensitiv konfigurasjon skal lagres i AWS SSM Parameter Store og hentes ved kjøring.
 :::
 
 :::tip
-Hver sammenslåing til `main` distribueres først til demomiljøet. Kontroller endringen der (for eksempel på [demo.b1.church](https://demo.b1.church)) før du kjører Deploy Prod.
+Hver sammenslåing til `main` distribueres først til demo-miljøet. Sjekk endringen din der (for eksempel på [demo.b1.church](https://demo.b1.church)) før du kjører Deploy Prod.
 :::
 
 ## Relaterte artikler
 
-- **[Lokalt oppsett av API](../api/local-setup.md)**: Sette opp API-et for utvikling
-- **[Modulstruktur](../api/module-structure.md)**: Forstå arkitekturen for Lambda-funksjonene
-- **[Distribusjon av webapper](./web-apps.md)**: Distribuere frontend-applikasjonene
+- **[Lokalt oppsett av API](../api/local-setup.md)** -- Sette opp API-et for utvikling
+- **[Modulstruktur](../api/module-structure.md)** -- Forstå arkitekturen for Lambda-funksjonene
+- **[Distribusjon av web-apper](./web-apps.md)** -- Distribuere frontend-applikasjonene

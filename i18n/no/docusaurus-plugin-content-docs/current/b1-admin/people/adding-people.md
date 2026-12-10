@@ -1,173 +1,173 @@
 ---
 title: "Legge til personer"
-description: "Legg til en person i kirkens database i B1 Admin, fyll ut detaljene deres, og koble familiemedlemmer til husstander for innsjekking og rapportering."
+description: "Legg til en person i menighetens database i B1 Admin, fyll inn detaljene, og koble familiemedlemmer sammen i husstander for innsjekking og rapportering."
 ---
 
 # Legge til personer
 
 <div class="article-intro">
 
-Seksjonen Personer er grunnlaget for B1 Admin. Den er kirkens medlemsdatabase. Alle andre funksjoner (grupper, oppmøte, gaver, skjemaer) er knyttet til personposter. Denne veiledningen viser deg hvordan du legger noen til i databasen, redigerer detaljene deres og kobler familiemedlemmer til husstander.
+Personer-delen er grunnlaget for B1 Admin -- det er menighetens medlemsdatabase. Alle andre funksjoner (grupper, oppmøte, gaver, skjemaer) er knyttet til personposter. Denne veiledningen viser deg hvordan du legger til noen i databasen, redigerer detaljene deres og kobler familiemedlemmer sammen i husstander.
 
 </div>
 
-## Opplæringsvideo {#training-video}
+## Opplæringsvideo
 
-<YouTube id="GtsczJ8JPio" title="Legge til personer og husstander i B1" next="Importere personregisteret ditt i B1" nextUrl="/docs/b1-admin/people/importing-data" />
+<YouTube id="GtsczJ8JPio" title="Adding People and Households in B1" next="Importing Your People Database in B1" nextUrl="/docs/b1-admin/people/importing-data" />
 
 <div class="prereqs">
 <h4>Før du begynner</h4>
 
 - Du trenger en aktiv B1 Admin-konto med tillatelse til å administrere personer. Se [Roller og tillatelser](roles-permissions.md) hvis du er usikker på tilgangsnivået ditt.
-- Hvis du legger til mer enn en håndfull personer, bør du vurdere å bruke verktøyet [CSV-import](importing-data.md) i stedet.
+- Hvis du legger til mer enn en håndfull personer, bør du vurdere å bruke [CSV-import](importing-data.md) i stedet.
 
 </div>
 
-## Legge til en person {#adding-a-person}
+## Legge til en person
 
-1. Gå til dashbordet i B1.church Admin.
-2. Åpne [Hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu) (søkefeltet øverst til venstre), utvid **Personer**, og klikk på **Personer**.
-3. Klikk på knappen **Legg til person** i sidetoppen. Siden ruller ned til skjemaet **Legg til en ny person** under katalogen.
-4. Fyll ut personens **Fornavn** og **Etternavn** (begge er påkrevd). Du kan valgfritt legge til **Tittel**, **E-post** og **Mobiltelefon**, og deretter klikke på **Legg til** (eller trykke **Enter**).
+1. Gå til B1.church Admin-dashbordet.
+2. Åpne [Hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu) (søkefeltet øverst til venstre), utvid **People** og klikk **People**.
+3. Klikk på knappen **Add Person** i sidehodet. Siden ruller ned til skjemaet **Add a New Person** under katalogen.
+4. Fyll inn personens **First Name** og **Last Name** (begge er påkrevd). Legg eventuelt til en **Title**, **Email** og **Mobile Phone**, og klikk deretter **Add** (eller trykk **Enter**).
 
-B1 oppretter en ny husstand for personen, med navnet etter etternavnet.
+B1 oppretter en ny husstand for personen, navngitt etter etternavnet.
 
 Personens profilside åpnes, klar for at du legger til flere detaljer.
 
 :::tip
-Hvis du flytter fra et annet system for kirkeadministrasjon, lar funksjonen [Importer data](importing-data.md) deg hente hele katalogen din fra en CSV-fil. Det er mye raskere enn å legge til personer én og én.
+Hvis du flytter fra et annet system for kirkeadministrasjon, lar funksjonen [Import Data](importing-data.md) deg hente hele katalogen din fra en CSV-fil -- mye raskere enn å legge til personer én om gangen.
 :::
 
-### Advarsler om duplikater {#duplicate-warnings}
+### Duplikatvarsler
 
-Når du skriver inn en e-postadresse i skjemaet **Legg til en ny person**, sjekker B1 for duplikater før lagring. Hvis e-postadressen (eller, når du oppretter en person fra det fulle redigeringsskjemaet, telefonnummeret eller samme fornavn + etternavn + fødselsdato) samsvarer med noen som allerede finnes i databasen din, vises dialogen **Mulig duplikat** før den nye posten lagres. Den viser hver samsvarende person sammen med e-post, telefon og fødselsdato, slik at du kan sammenligne.
+Når du skriver inn en e-postadresse på skjemaet **Add a New Person**, sjekker B1 for duplikater før lagring. Hvis e-postadressen (eller, når du oppretter en person fra det fullstendige redigeringsskjemaet, telefonnummeret eller samsvarende fornavn + etternavn + fødselsdato) samsvarer med noen som allerede finnes i databasen din, vises en dialog **Possible Duplicate** før den nye posten lagres. Den lister opp hver samsvarende person sammen med e-post, telefon og fødselsdato, slik at du kan sammenligne.
 
-- Klikk på **Bruk eksisterende** ved siden av et treff for å bruke den personens post i stedet for å opprette en ny.
-- Klikk på **Opprett likevel** for å legge til den nye personen selv om det ble funnet et mulig treff.
+- Klikk **Use Existing** ved siden av en treff for å bruke den personens post i stedet for å opprette en ny.
+- Klikk **Create Anyway** for å legge til den nye personen selv om det ble funnet en mulig treff.
 
-Dette sjekker bare duplikater når du oppretter en helt ny person. Redigering av en eksisterende post utløser aldri sjekken. Den forhindrer bare nye duplikater. Den slår ikke sammen to poster som allerede finnes. For å finne og slå sammen poster som allerede er duplisert, bruk [Mulige duplikater](./searching-people.md#possible-duplicates) på siden Personer.
+Dette sjekker bare for duplikater når du oppretter en helt ny person -- redigering av en eksisterende post utløser aldri dialogen. Den forhindrer bare nye duplikater; den slår ikke sammen to poster som allerede finnes. For å finne og slå sammen poster som allerede er duplisert, bruk [Possible Duplicates](./searching-people.md#possible-duplicates) på People-siden.
 
-## Redigere detaljer {#editing-details}
+## Redigere detaljer
 
-1. På personens profilside klikker du på knappen **Rediger** til venstre, under seksjonen **Husstand**.
-2. I skjemaet **Personlige detaljer** fyller du ut tilleggsinformasjon, for eksempel en **Tittel** (velg Mr, Mrs, Miss, Ms, Dr, Prof, Rev eller Pastor fra listen, eller skriv din egen, opptil 10 tegn), mellomnavn, kallenavn, **Merknader til navneskilt** (skrives ut på navneskilt ved innsjekking og vises som et advarselsmerke på profilen), **Givernummer**, medlemsstatus (**Besøkende**, **Gjest**, **Fast deltaker**, **Medlem**, **Ansatt**, **Inaktiv** eller **Død**), kjønn, sivilstatus, fødselsdato og bryllupsdag, kampus, adresse, telefonnumre med lokalnummer, og (for barn og elever) klassetrinn og skole. Kryss av for **Skjul meg fra medlemskatalogen** for å utelate personen fra [utskriftskatalogen](./print-directory.md) og appens medlemskatalog. Kryss av for **Deaktiver private meldinger** for å hindre at personen starter eller mottar nye samtaler på tomannshånd i B1-appen; de kan fortsatt delta i gruppesamtaler, eksisterende private samtaler påvirkes ikke, og bare ansatte kan endre denne innstillingen. Den fungerer sammen med den menighetsdekkende innstillingen [Minimumsalder for private meldinger](../settings/mobile-app.md). Eventuelle [egendefinerte felt](../settings/custom-fields.md) vises der menighetens tilpasningspakke plasserer dem (feltene som ble flyttet fra den gamle skjermen for egendefinerte felt, står nederst i skjemaet).
-3. Klikk på **Lagre** for å lagre personopplysningene, eller **Avbryt** for å lukke skjemaet uten å lagre.
+1. På personens profilside klikker du på knappen **Edit** til venstre, under **Household**-seksjonen.
+2. I skjemaet **Personal Details** fyller du inn tilleggsinformasjon, for eksempel en **Title** (velg Mr, Mrs, Miss, Ms, Dr, Prof, Rev eller Pastor fra listen, eller skriv din egen, opptil 10 tegn), mellomnavn, kallenavn, **Name Tag Notes** (skrives ut på navneskilt ved innsjekking og vises som et varselmerke på profilen), **Donor Number**, medlemsstatus (**Visitor**, **Guest**, **Regular Attendee**, **Member**, **Staff**, **Inactive** eller **Deceased**), kjønn, sivilstatus, fødselsdato og bryllupsdag, campus, adresse, telefonnumre med eventuelle innvalgsnumre, og (for barn og elever) klassetrinn og skole. Kryss av for **Hide me from the member directory** for å holde personen utenfor [utskriftskatalogen](./print-directory.md) og appens medlemskatalog. Kryss av for **Disable private messages** for å hindre personen i å starte eller motta nye en-til-en-meldinger i B1-appen; de kan fortsatt delta i gruppesamtaler, eksisterende private samtaler påvirkes ikke, og bare ansatte kan endre denne innstillingen. Den fungerer sammen med den menighetsomfattende innstillingen [Minimum Age for Private Messages](../settings/mobile-app.md). Eventuelle [egendefinerte felt](../settings/custom-fields.md) vises der menighetens tilpasningspakke plasserer dem (feltene som er flyttet over fra den gamle skjermen for egendefinerte felt, ligger nederst i skjemaet).
+3. Klikk **Save** for å lagre personopplysningene, eller **Cancel** for å lukke skjemaet uten å lagre.
 
-Hvis du endrer adressen eller hjemmetelefonen til noen som deler husstand med andre, spør B1 om du vil bruke den nye verdien for hele husstanden. Dialogen har tittelen **Oppdater adresse**, **Oppdater hjemmetelefon** eller **Oppdater adresse og hjemmetelefon**, avhengig av hva som ble endret; klikk **Ja** for å kopiere den til alle i husstanden, eller **Nei** for å endre bare denne personen. Telefonnumre du ikke rører, lagres akkurat slik de var, så redigering av et annet felt formaterer dem aldri på nytt. Profilen viser alle numre i samme stil: amerikanske numre som (555) 123-4567, og andre numre med landskoden etterfulgt av et mellomrom. Hvis menigheten din bruker formatet **Lokal (slik den er skrevet)** for telefon i [regionsinnstillingene](../settings/church-settings.md#region-date-and-phone-format), vises numrene akkurat slik de er lagret.
+Hvis du endrer adressen eller hjemmetelefonen til noen som deler husstand med andre, spør B1 om den nye verdien skal brukes for hele husstanden. Dialogen har tittelen **Update Address**, **Update Home Phone** eller **Update Address and Home Phone**, avhengig av hva som ble endret. Klikk **Yes** for å kopiere den til alle i husstanden, eller **No** for å endre bare denne personen. Telefonnumre du ikke rører, lagres akkurat slik de var, så redigering av et annet felt endrer aldri formatet på dem. Profilen viser alle numre i én stil: amerikanske numre som (555) 123-4567, og andre numre med landskoden etterfulgt av et mellomrom. Hvis menigheten din bruker formatet **Local (as typed)** i [Region settings](../settings/church-settings.md#region-date-and-phone-format), vises numrene nøyaktig slik de er lagret.
 
-Skjemaet har også en **Slett**-knapp (for å slette personen) og en seksjon **Datahåndtering** for å eksportere eller anonymisere personens data (se [Datasikkerhet](../settings/data-security.md#using-the-data-management-tools)).
+Skjemaet har også en knapp **Delete** (for å slette personen) og en seksjon **Data Management** for eksport eller anonymisering av personens data (se [Data Security](../settings/data-security.md#using-the-data-management-tools)).
 
-Venstre side av profilen viser personens bilde, navn, alder, kjønn, sivilstatus, kampus, medlemsstatus, kontaktopplysninger, eventuelle verdier for [egendefinerte felt](../settings/custom-fields.md) og husstanden. Merkelapper under navnet viser når personen **Har innlogging** (en B1-konto), er **Skjult fra katalog**, har **Reservert mot tekstmeldinger**, har **Private meldinger av**, eller har merknader til navneskilt. **Reservert mot tekstmeldinger** betyr at personen har svart STOP på en av menighetens tekstmeldinger; det er ikke det samme som å skjule dem fra katalogen, og bare personen selv kan fjerne det ved å svare START. Hvis den siste e-posten til personens nåværende adresse ble returnert, vises et lite varselikon ved siden av e-postadressen; hold musepekeren over det for å lese «The last email to this address bounced.» (Bare ansatte som kan se eller redigere personer, ser det.) I husstanden viser medlemmer med medlemsstatus **Inaktiv** eller **Død** denne statusen under bildet sitt. Over husstanden viser **Lagt til** datoen posten ble opprettet (bare for personer som er lagt til siden slutten av oktober 2026). Klikk på bildet for å endre det. Under husstanden finner du knappene **Rediger**, **E-post** og **Tekst** (se under), og noen flere handlinger: **Arbeidsflyt** (legg personen til i en [arbeidsflyt](../serving/workflows.md)), **Slå sammen** (se [Slå sammen dupliserte poster](#merging-duplicate-records)), **Eksporter** (en CSV med detaljene og skjemasvarene deres) og **Eksporter data** (en JSON-kopi av alt B1 har om dem). Se [Eksportere én persons post](./exporting-data.md#exporting-one-persons-record) for begge eksportene. Hvis personen tilhører en husstand, viser seksjonen **Henting** hvem som har lov til å hente barn ved [innsjekking](../attendance/checkin-safety.md#trusted-and-not-authorized-pickup-people).
+Venstre side av profilen viser personens bilde, navn, alder, kjønn, sivilstatus, campus, medlemsstatus, kontaktopplysninger, eventuelle verdier for [egendefinerte felt](../settings/custom-fields.md) og husstanden. Merkelapper under navnet viser når personen har **Has login** (en B1-konto), er **Hidden from directory**, har **Opted out of texts**, har **Private messages off**, eller har notater for navneskilt. **Opted out of texts** betyr at personen svarte STOP på en av menighetens tekstmeldinger; det er atskilt fra å skjule dem i katalogen, og bare personen selv kan fjerne det ved å svare START. Hvis den siste e-posten som ble sendt til personens nåværende adresse, ble returnert, vises et lite varselikon ved siden av e-posten; hold musepekeren over det for å lese "The last email to this address bounced." (Bare ansatte som kan se eller redigere personer, ser dette.) I husstanden viser medlemmer med medlemsstatus **Inactive** eller **Deceased** denne statusen under bildet sitt. Over husstanden viser **Added** datoen posten ble opprettet (bare for personer lagt til siden slutten av oktober 2026). Klikk på bildet for å endre det. Under husstanden finner du knappene **Edit**, **Email** og **Text** (se nedenfor) og noen flere handlinger: **Workflow** (legg personen til en [workflow](../serving/workflows.md)), **Merge** (se [Merging Duplicate Records](#merging-duplicate-records)), **Export** (en CSV med detaljene og skjemasvarene deres) og **Export Data** (en JSON-kopi av alt B1 har lagret om dem). Se [Exporting One Person's Record](./exporting-data.md#exporting-one-persons-record) for begge eksportene. Hvis personen tilhører en husstand, viser en seksjon **Pickup** hvem som har lov til å hente barn ved [innsjekking](../attendance/checkin-safety.md#trusted-and-not-authorized-pickup-people).
 
 Resten av profilen viser en oppsummeringsseksjon for hver type relatert informasjon:
 
-- **Oppmøte**: Viser hvilke av de siste ukene personen var til stede, og de nyeste besøkene. Klikk på **Alle år** for hele besøkshistorikken, inkludert kampus, gudstjeneste, gudstjenestetid, gruppe og en kolonne **Sjekket inn** med tidspunktet for innsjekking ved kiosk (vist som en strek for besøk som er registrert uten innsjekking ved kiosk). Besøk fra innsjekking ved kiosk eller selvinnsjekking kan også vise **Sjekket inn av**, **Sjekket ut** og **Hentet av** (se [Innsjekkingsdetaljer](../attendance/recording-attendance.md#check-in-details)). Klikk på **Skriv ut** for å skrive den ut (utskriften har kirkens logo og navn sentrert øverst, over personens navn). For trender for hele kirken i stedet for én persons historikk, se [Følge oppmøte](../attendance/tracking-attendance.md).
-- **Gaver**: Viser årets gaver, inkludert gaver til fond som ikke er fradragsberettigede. Klikk på **Alle år** for hele [gavehistorikken](../donations/person-giving.md), eller **Før en gave** for å registrere en ny. Ansatte kan også gi på personens vegne og administrere gjentakende gaver og betalingsmetoder fra denne visningen; se [Giving på en persons post](../donations/person-giving.md). Hvis kirken din har slått på [personvern for gaver](../settings/church-settings.md#giving-privacy), forblir beløpene skjult til du klikker på **Vis gaver**.
-- **Grupper**: Lister personens [gruppemedlemskap](../groups/group-members.md) (hvert navn åpner [gruppens side](../groups/group-page.md)), med **Ble med** og datoen de ble med i hver gruppe når den er registrert.
-- **Notater**: Viser nylige notater om personen (pastoral omsorg, oppfølging osv.). Klikk på **Alle notater** for å lese og legge til notater. Hvert notat viser hvem som skrev det, og datoen og klokkeslettet det ble lagt ut. For å formatere et notat markerer du tekst i notatfeltet og velger **Fet**, **Kursiv**, **Punktliste** eller **Nummerert liste** fra den lille popup-menyen (eller trykk **Ctrl+B** / **Ctrl+I**, **Cmd** på Mac). Notatet viser formateringen når det er lagt ut. Når du sletter et notat, må du bekrefte først, fordi det ikke kan angres. For å se nylige notater for alle samtidig, bruk siden [Notater](./notes.md).
-- **Leveringsproblemer**: Lister personens siste mislykkede e-poster, tekstmeldinger og appvarsler, med **Dato**, **Kanal** (**E-post**, **Email bounced**, **Marked as spam**, **Text** eller **App notification**), **Adresse** meldingen gikk til, og **Feil**. Innholdet i meldingen vises aldri. Seksjonen vises bare for ansatte som kan redigere personer, og bare når noe har mislyktes. Se [Leveringsproblemer](#delivery-problems) nedenfor.
-- **Dokumenter**: Private filer og lenker lagret på personens post, for eksempel en dåpsattest. Se [Dokumenter](#documents) nedenfor.
-- **Skjemaer**: Lister personens skjemaer og om hvert av dem er sendt inn (se [Arbeide med skjemaer](#working-with-forms) nedenfor).
-- **Forespørsler og påmeldinger**: Lister personens forespørsler om rom og ressurser for [arrangementer](../calendars/approvals.md) (med rommene eller ressursene som er bedt om, og **Venter**, **Godkjent** eller **Avvist**) og personens [påmeldinger til arrangementer](../calendars/paid-registrations.md) (med hvor mange personer de meldte på, og **Påmeldt**, **Venter**, **På venteliste** eller **Kansellert**), nyeste først. De fem siste vises. Klikk på **Alle forespørsler** for hele listen. Du ser forespørsler om arrangementer hvis du kan bruke siden [Kalendergodkjenninger](../calendars/approvals.md), og påmeldinger hvis du kan se påmeldinger. Uten noe av dette er seksjonen skjult.
-- **Oppgaver** — De tre nyeste [oppgavene](../serving/tasks.md) om personen, åpne og lukkede, inkludert [arbeidsflyt](../serving/workflows.md)-kort. Hver rad viser datoen oppgaven ble åpnet, oppgavens tittel (klikk på den for å åpne oppgaven), hvem den er tildelt, en etikett **Workflow** for arbeidsflytkort, og **Open** eller **Closed**. Når det finnes flere, vises «showing latest 3»; klikk på **All tasks** for å se alle oppgavene om personen. Seksjonen vises bare for ansatte med tillatelsen Tasks view.
+- **Attendance** -- Viser hvilke av de siste ukene personen deltok i, og de siste besøkene. Klikk **All years** for hele besøkshistorikken, inkludert campus, gudstjeneste, gudstjenestetid, gruppe og en kolonne **Checked In** med tidspunktet for innsjekking ved kiosk (vises som en strek for besøk som er registrert uten innsjekking ved kiosk). Besøk fra kiosk eller selvinnsjekking kan også vise **Checked In By**, **Checked Out** og **Picked Up By** (se [Check-In Details](../attendance/recording-attendance.md#check-in-details)). Klikk **Print** for å skrive den ut (utskriften har menighetens logo og navn sentrert øverst, over personens navn). For trender for hele menigheten i stedet for én persons historikk, se [Tracking Attendance](../attendance/tracking-attendance.md).
+- **Donations** -- Viser årets gaver, inkludert gaver til fond som ikke er fradragsberettigede. Klikk **All years** for hele [gavehistorikken](../donations/person-giving.md), eller **Log a gift** for å registrere en ny gave. Ansatte kan også gi på personens vegne og administrere personens gjentakende gaver og betalingsmetoder fra denne visningen; se [Giving on a Person's Record](../donations/person-giving.md). Hvis menigheten din har slått på [Giving Privacy](../settings/church-settings.md#giving-privacy), forblir beløpene skjult til du klikker **Show giving**.
+- **Groups** -- Lister personens [gruppemedlemskap](../groups/group-members.md) (hvert navn åpner [gruppens side](../groups/group-page.md)), med **Joined** og datoen de ble med i hver gruppe når den er registrert.
+- **Notes** -- Viser nylige notater om personen (pastoral omsorg, oppfølging osv.). Klikk **All notes** for å lese og legge til notater. Hvert notat viser hvem som skrev det, og datoen og klokkeslettet det ble lagt inn. For å formatere et notat, marker teksten i notatboksen og velg **Bold**, **Italic**, **Bulleted list** eller **Numbered list** fra den lille popupen (eller trykk **Ctrl+B** / **Ctrl+I**, **Cmd** på Mac). Notatet viser formateringen når det er lagt inn. Å slette et notat ber deg bekrefte først, fordi det ikke kan angres. For å se nylige notater for alle på en gang, bruk siden [Notes](./notes.md).
+- **Delivery problems** -- Lister personens nyeste mislykkede e-poster, tekstmeldinger og appvarsler, med **Date**, **Channel** (**Email**, **Email bounced**, **Marked as spam**, **Text** eller **App notification**), **Address** meldingen gikk til, og **Error**. Meldingsinnholdet vises aldri. Seksjonen vises bare for ansatte som kan redigere personer, og bare når noe har feilet. Se [Delivery Problems](#delivery-problems) nedenfor.
+- **Documents** -- Private filer og lenker som ligger på personens post, for eksempel et dåpsbevis. Se [Documents](#documents) nedenfor.
+- **Forms** -- Lister personens skjemaer og om hvert enkelt er sendt inn (se [Working with Forms](#working-with-forms) nedenfor).
+- **Requests & registrations** -- Lister personens rom- og ressursforespørsler for [arrangementer](../calendars/approvals.md) (med rommene eller ressursene som er bedt om, og **Pending**, **Approved** eller **Rejected**; hvis du er Messaging-administrator, viser en avvist forespørsel også begrunnelsen ansatte ga da de avviste den, for eksempel *Rejected: Fellowship Hall is being painted*) og [påmeldinger til arrangementer](../calendars/paid-registrations.md) (med hvor mange de meldte på, og **Registered**, **Pending**, **Waitlisted** eller **Cancelled**), nyeste først. De fem siste vises. Klikk **All requests** for hele listen. Du ser forespørsler om arrangementer hvis du kan bruke siden [Approvals](../calendars/approvals.md), og påmeldinger hvis du kan se påmeldinger. Uten begge er seksjonen skjult.
+- **Tasks** -- De tre nyeste [oppgavene](../serving/tasks.md) om personen, åpne og lukkede, inkludert [workflow](../serving/workflows.md)-kort. Hver rad viser datoen oppgaven ble åpnet, oppgavens tittel (klikk for å åpne den), hvem den er tildelt, en merkelapp **Workflow** for workflow-kort, og **Open** eller **Closed**. Når det finnes flere, vises "showing latest 3". Klikk **All tasks** for å se alle oppgavene om personen. Seksjonen vises bare for ansatte med tillatelsen Tasks view.
 
-Når du åpner en av disse fullstendige visningene, klikker du på lenken **Tilbake til** med personens navn øverst for å gå tilbake til profilen.
+Når du åpner en av disse fullstendige visningene, klikker du på lenken **Back to** med personens navn øverst for å gå tilbake til profilen.
 
-## Legge til en person i en arbeidsflyt {#adding-a-person-to-a-workflow}
+## Legge til en person i en workflow
 
-Ansatte som kan redigere personer, ser en lenke **Arbeidsflyt** under husstanden på en persons profil. Klikk på den for å åpne dialogen **Legg til i arbeidsflyt**, velg en arbeidsflyt fra listen **Arbeidsflyter** (bare aktive arbeidsflyter tilbys; den innebygde arbeidsflyten for bekreftelse av oppdrag er utelatt), og klikk **Legg til**. Et kort for personen opprettes på arbeidsflytens tavle, og dialogen bekrefter det. For å legge til mange personer samtidig velger du dem på siden Personer og bruker **Handlinger > Legg til i arbeidsflyt** i stedet; se [Masseredigering](./bulk-editing.md#add-to-workflow). Selve arbeidsflytene settes opp under **Tjeneste**; se [Arbeidsflyter](../serving/workflows.md).
+Ansatte som kan redigere personer, ser en lenke **Workflow** under husstanden på en persons profil. Klikk på den for å åpne dialogen **Add to Workflow**, velg en workflow fra listen **Workflows** (bare aktive workflows tilbys; den innebygde workflowen for bekreftelse av oppdrag er utelatt), og klikk **Add**. Et kort for personen opprettes på workflowens tavle, og dialogen bekrefter det. For å legge til mange personer samtidig, velg dem på People-siden og bruk **Actions > Add to Workflow** i stedet. Se [Bulk Editing](./bulk-editing.md#add-to-workflow). Workflows settes opp under **Serving**; se [Workflows](../serving/workflows.md).
 
 ## Slå sammen dupliserte poster {#merging-duplicate-records}
 
-Hvis samme person har to poster, slår du dem sammen fra posten du vil beholde. (For å finne duplikater i hele katalogen, bruk [Mulige duplikater](./searching-people.md#possible-duplicates) på siden Personer i stedet.)
+Hvis samme person har to poster, slår du dem sammen fra posten du vil beholde. (For å finne duplikater i hele katalogen, bruk [Possible Duplicates](./searching-people.md#possible-duplicates) på People-siden i stedet.)
 
-1. Åpne posten du vil **beholde**, og klikk **Slå sammen** under husstanden (du må ha tillatelse til å redigere personer). Et panel **Finn person å slå sammen** åpnes over profilen.
-2. Skriv inn navnet på den andre personen og søk, og klikk deretter **slå sammen** ved siden av posten som skal fjernes.
-3. Dialogen for sammenslåing spør *Slå sammen `<this person>` med `<other person>`?* Der de to postene er uenige – en annen e-post, telefon, adresse, fødselsdato, bilde, husstand osv. – lister dialogen feltet under *Løs feltkonfliktene:* med begge verdiene. Velg verdien som skal beholdes for hvert felt; du kan ikke fortsette før hver konflikt har fått et valg.
-4. Klikk **Bekreft**. Knappen viser **Slår sammen...** mens den jobber, og deretter sender B1 deg tilbake til siden Personer.
+1. Åpne posten du vil **beholde**, og klikk **Merge** under husstanden (du må ha tillatelse til å redigere personer). Et panel **Find person to merge** åpnes over profilen.
+2. Skriv inn den andre personens navn og søk, og klikk deretter **merge** ved siden av posten som skal fjernes.
+3. Sammenslåingsdialogen spør *Merge `<this person>` with `<other person>`?* Der de to postene er uenige -- en annen e-post, telefon, adresse, fødselsdato, bilde, husstand og så videre -- lister dialogen feltet under *Please resolve field conflicts:* med begge verdiene. Velg verdien som skal beholdes for hvert felt. Du kan ikke fortsette før hver konflikt har fått et valg.
+4. Klikk **Confirm**. Knappen viser **Merging...** mens den arbeider, og deretter går B1 tilbake til People-siden.
 
-Alt fra den fjernede posten flyttes over til den du beholder: den andre husstandens medlemmer blir med i denne husstanden, gruppemedlemskap legges til (en gruppe begge postene var med i, beholdes én gang), og oppmøte, gaver, skjemainnsendinger, notater, dokumenter og verdier for [egendefinerte felt](../settings/custom-fields.md) overføres alle, og den fjernede posten slettes. Du kan ikke slå sammen bort din egen post. Klikk **Lukk** på panelet for å avbryte uten å slå sammen.
+Alt fra den fjernede posten flyttes over til den du beholder: den andre husstandens medlemmer blir med i denne husstanden, gruppemedlemskap legges til (en gruppe begge postene var i, beholdes én gang), og oppmøte, gaver, skjemainnsendinger, notater, dokumenter og verdier for [egendefinerte felt](../settings/custom-fields.md) overføres alle. Den fjernede posten slettes. Du kan ikke slå sammen bort din egen post. Klikk **Close** på panelet for å avbryte uten å slå sammen.
 
-## Sende e-post til en person {#emailing-a-person}
+## Sende e-post til en person
 
-Hvis personen har en e-postadresse registrert, vises en knapp **E-post** ved siden av **Rediger**, under husstanden til venstre på profilen.
+Hvis personen har en e-postadresse registrert, vises en knapp **Email** ved siden av **Edit**, under husstanden til venstre på profilen.
 
-1. På personens profil klikker du på **E-post**.
-2. En dialog **E-post** med personens navn i tittelen åpnes. Den viser **Sendes til** med personens adresse.
-3. Du kan valgfritt velge en lagret mal fra **Last inn mal (valgfritt)**.
-4. Skriv inn et **Emne** og skriv meldingen.
-5. Klikk på **Send e-post**.
+1. På personens profil klikker du på **Email**.
+2. En dialog **Email** med personens navn i tittelen åpnes og viser **Sending to** med personens adresse.
+3. Velg eventuelt en lagret mal fra **Load Template (optional)**.
+4. Skriv inn et **Subject** og skriv meldingen.
+5. Klikk **Send Email**.
 
-For å skrive meldingen i ditt eget e-postprogram i stedet, klikk på **Åpne i e-postappen min**.
+For å skrive meldingen i ditt eget e-postprogram i stedet, klikk **Open in my email app**.
 
 :::info
-Sending fra B1 bruker de samme godkjennings- og døgngrensene som e-post til grupper. Hvis kirken din ikke er godkjent ennå, ber dialogen deg om å be om en gjennomgang. Du kan fortsatt klikke på **Åpne i e-postappen min** i mellomtiden. Se [Slå på gruppe-e-post for kirken din](../groups/group-members.md#turning-on-group-email-for-your-church). Brukere uten tillatelse til å redigere gruppemedlemmer går rett til e-postappen sin når de klikker på **E-post**.
+Sending fra B1 bruker de samme godkjennings- og dagsgrensene som gruppe-e-post. Hvis menigheten din ikke er godkjent ennå, ber dialogen deg om å be om en gjennomgang. Du kan fortsatt klikke **Open in my email app** i mellomtiden. Se [Turning On Group Email for Your Church](../groups/group-members.md#turning-on-group-email-for-your-church). Brukere uten tillatelse til å redigere gruppemedlemmer går rett til e-postprogrammet sitt når de klikker **Email**.
 :::
 
-## Sende tekstmelding til en person {#texting-a-person}
+## Sende tekstmelding til en person
 
-Hvis kirken din har en [tekstmeldingsleverandør](../settings/church-settings.md#texting) koblet til, du har tillatelse til å sende tekstmeldinger, og personen har et mobilnummer, vises en knapp **Tekst** ved siden av **E-post**. Klikk på den, skriv inn **Melding**, og klikk på **Send**. Dialogen viser nummeret teksten går til. Se [Sende tekstmeldinger til gruppemedlemmer](../groups/group-members.md#texting-group-members) for hvordan tekstmeldinger fungerer.
+Hvis menigheten din har en [tekstmeldingstjeneste](../settings/church-settings.md#texting) tilkoblet, du har tillatelse til å sende tekstmeldinger, og personen har et mobilnummer, vises en knapp **Text** ved siden av **Email**. Klikk på den, skriv inn **Message** og klikk **Send**. Dialogen viser nummeret tekstmeldingen går til. Se [Texting Group Members](../groups/group-members.md#texting-group-members) for hvordan tekstmeldinger fungerer.
 
-### Tekstpåminnelser {#text-reminders}
+### Påminnelser per tekstmelding {#text-reminders}
 
-Oppgave-, arrangements- og tjenestepåminnelser sendes bare som tekstmelding til personer som har slått på tekstmeldinger. Med samme tekstmeldingsleverandør, tillatelse og mobilnummer viser personens post **Text reminders** under mobilnummeret, med **On** eller **Off**. Klikk på **Slå på** for å begynne å sende dem påminnelser som tekstmeldinger, eller **Slå av** for å stoppe. Dette er den samme bryteren som **Text messages** i personens egne [varslingsinnstillinger](../../b1-church/getting-started/notification-preferences.md), så dere kan begge endre den. Noen som har svart STOP på kirkens tekstmeldinger, får fortsatt ingen påminnelser som tekst, selv om **Text reminders** er på; posten deres viser **Reservert mot tekstmeldinger** til de svarer START.
+Påminnelser om oppgaver, arrangementer og tjeneste sendes bare som tekstmelding til personer som har slått på tekstmeldinger. Med samme tekstmeldingstjeneste, tillatelse og mobilnummer viser personens post **Text reminders** under mobilnummeret, med **On** eller **Off**. Klikk **Turn on** for å begynne å sende påminnelser, eller **Turn off** for å stoppe. Dette er den samme bryteren som **Text messages** i personens egne [Notification Preferences](../../b1-church/getting-started/notification-preferences.md), så begge kan endre den. Noen som har svart STOP på menighetens tekstmeldinger, får fortsatt ingen påminnelser som tekstmelding, selv med **Text reminders** på. Posten deres viser **Opted out of texts** til de svarer START.
 
-### Leveringsproblemer {#delivery-problems}
+## Leveringsproblemer {#delivery-problems}
 
-Når en e-post, tekstmelding eller appvarsel til en person mislykkes, registrerer B1 det. Ansatte med tillatelse til å redigere personer ser seksjonen **Leveringsproblemer** på personens profil, med de 25 siste feilene, nyeste først. Bruk den til å oppdage en feilskrevet e-postadresse, et nummer som ikke kan motta tekstmeldinger, eller en adresse som ble returnert, og rett deretter kontaktopplysningene med **Rediger**. Appvarsler viser ingen adresse, fordi det bare er en enhetskode.
+Når en e-post, tekstmelding eller appvarsel til en person mislykkes, registrerer B1 det. Ansatte med tillatelse til å redigere personer ser en seksjon **Delivery problems** på personens profil, som lister de 25 nyeste feilene, nyeste først. Bruk den til å oppdage en feilskrevet e-postadresse, et nummer som ikke kan motta tekstmeldinger, eller en adresse som ble returnert. Rett deretter kontaktopplysningene med **Edit**. Appvarsler viser ingen adresse, fordi den bare er en enhetskode.
 
-Seksjonen er skjult når ingenting har mislyktes.
+Seksjonen er skjult når ingenting har feilet.
 
-### Dokumenter {#documents}
+## Dokumenter {#documents}
 
-Seksjonen **Dokumenter** på en persons profil inneholder private filer og lenker for den personen, for eksempel en dåpsattest, en registrering fra medlemsklassen eller en lenke til en bakgrunnssjekk. Ansatte med tillatelse til å se personer kan se listen og laste ned filer. Opplasting, legge til lenker og sletting krever tillatelse til å redigere personer.
+Seksjonen **Documents** på en persons profil inneholder private filer og lenker for den personen, for eksempel et dåpsbevis, en medlemsklasseattest eller en lenke til en bakgrunnssjekk. Ansatte med tillatelse til å se personer kan se listen og laste ned filer. Opplasting, legging til lenker og sletting krever tillatelse til å redigere personer.
 
 **Slik laster du opp en fil:**
 
-1. På personens profil finner du **Dokumenter** og klikker **Last opp**.
-2. Velg filen og klikk **Last opp**.
+1. På personens profil finner du **Documents** og klikker **Upload**.
+2. Velg filen og klikk **Upload**.
 
 **Slik legger du til en lenke:**
 
-1. Klikk **Legg til lenke**.
-2. Skriv inn et **Navn** og **Webadresse** (den må starte med `http://` eller `https://`).
-3. Klikk **Legg til lenke**.
+1. Klikk **Add link**.
+2. Skriv inn et **Name** og **Web address** (den må begynne med `http://` eller `https://`).
+3. Klikk **Add link**.
 
-Hver fil viser **Navn**, **Størrelse** og datoen den ble **Lagt til**, med handlingen **Last ned**; lenker viser **Åpne**. Klikk **Slett** for å fjerne en fil eller lenke (du blir bedt om å bekrefte, og det kan ikke angres). En linje under listen viser hvor mye av grensen på 100 MB per person som er brukt.
+Hver fil viser **Name**, **Size** og datoen den ble **Added**, med handlingen **Download**. Lenker viser **Open**. Klikk **Delete** for å fjerne en fil eller lenke (du blir bedt om å bekrefte, og det kan ikke angres). En linje under listen viser hvor mye av grensen på 100 MB per person som er brukt.
 
 :::info
-Personlige dokumenter er private. De lagres alltid i ChurchApps lagring, selv om kirken din bruker en egen leverandør for [fillagring](../settings/church-settings.md), og hver nedlasting bruker en lenke som utløper etter noen minutter. En persons dokumenter og lenker tas med når du eksporterer personens data fra **Datahåndtering**.
+Dokumenter for personer er private. De lagres alltid i ChurchApps-lagring, selv om menigheten din bruker sin egen [fillagringsleverandør](../settings/church-settings.md). Hver nedlasting bruker en lenke som utløper etter noen få minutter. En persons dokumenter og lenker tas med når du eksporterer dataene deres fra **Data Management**.
 :::
 
-## Arbeide med skjemaer {#working-with-forms}
+## Arbeide med skjemaer
 
-Du kan fylle ut egendefinerte skjemaer direkte fra en persons profil. Dette er brukerdefinerte skjemaer som du kan bygge ved å følge veiledningen [Lage skjemaer](../forms/creating-forms.md).
+Du kan fylle ut egendefinerte skjemaer direkte fra en persons profil. Dette er brukerdefinerte skjemaer som du kan bygge ved å følge veiledningen [Creating Forms](../forms/creating-forms.md).
 
-1. På personens profil finner du seksjonen **Skjemaer**. Den lister hvert skjema, og om det er **Sendt inn** eller **Ikke sendt inn**.
-2. Klikk på et skjemanavn for å åpne det (eller klikk på **Alle skjemaer** for å se hele listen).
-3. Klikk på **redigeringsikonet** (blyant) for skjemaet, fyll ut detaljene, og klikk på **Lagre**.
+1. På personens profil finner du seksjonen **Forms**. Den lister hvert skjema sammen med om det er **Submitted** eller **Not submitted**.
+2. Klikk på et skjemas navn for å åpne det (eller klikk **All forms** for å se hele listen).
+3. Klikk på **redigeringsikonet** (blyant) på skjemaet, fyll inn detaljene og klikk **Save**.
 
-Når et skjema er sendt inn, klikker du på **utskriftsikonet** ved siden av det for å skrive ut personens utfylte svar. Når personen har én innsending av et skjema, viser skjemaet **Sendt inn** med datoen over svarene.
+Når et skjema er sendt inn, klikker du på **utskriftsikonet** ved siden av det for å skrive ut personens utfylte svar. Når personen har en enkelt innsending av et skjema, viser skjemaet **Submitted** med datoen over svarene.
 
-Hvis en innsending havnet på feil person, klikker du på ikonet **Bytt person** (to piler) ved siden av den for å flytte den til noen andre eller koble den fra. Se [Bytte personen på en innsending](../forms/managing-submissions.md#changing-the-person-on-a-submission).
+Hvis en innsending havnet hos feil person, klikker du på ikonet **Change person** (to piler) ved siden av den for å flytte den til noen andre eller koble den fra. Se [Changing the Person on a Submission](../forms/managing-submissions.md#changing-the-person-on-a-submission).
 
 :::info
-Skjemaer som er koblet til en persons profil bruker skjematypen **People**. Hvis du trenger et frittstående skjema (for eksempel en påmelding til et arrangement), se alternativet [Stand Alone form](../forms/creating-forms.md) i veiledningen for skjemaer.
+Skjemaer koblet til en persons profil bruker skjematypen **People**. Hvis du trenger et frittstående skjema (for eksempel en påmelding til et arrangement), se alternativet [Stand Alone form option](../forms/creating-forms.md) i veiledningen for skjemaer.
 :::
 
 :::tip
-Hvis du bare trenger å spore en eller to ekstra opplysninger om personer, for eksempel en dato, et tall eller et ja/nei-svar, bruk [Egendefinerte felt](../settings/custom-fields.md) i stedet for et skjema. De er raskere å fylle ut, og du kan søke i dem direkte i Avansert søk.
+Hvis du bare trenger å spore en eller to ekstra opplysninger om personer -- en dato, et tall, et ja/nei-svar -- bruk [Custom Fields](../settings/custom-fields.md) i stedet for et skjema. De er raskere å fylle ut og kan søkes direkte i Advanced Search.
 :::
 
 ## Administrere husstander {#managing-households}
 
-Husstander lar deg koble familiemedlemmer sammen. Dette er særlig nyttig ved [innsjekking](../attendance/check-in.md), der en forelder kan sjekke inn alle barna sine samtidig.
+Husstander lar deg koble familiemedlemmer sammen. Dette er spesielt nyttig for [innsjekking](../attendance/check-in.md), der en forelder kan sjekke inn alle barna sine samtidig.
 
-1. På en persons profil klikker du på **Rediger** ved siden av overskriften **Husstand** til venstre.
-2. Redigeringsverktøyet for husstanden åpnes. Velg **husstandsrollen** for den nåværende personen (f.eks. Hode, Ektefelle, Barn eller Annen).
-3. Klikk på **Legg til**-ikonet for å legge til et nytt husstandsmedlem.
-4. Under **Legg til husstandsmedlem** skriver du personens navn i søkefeltet og trykker **Enter** eller klikker på søkeikonet. (Før du skriver, vises en kort liste over **Nylige personer** – de du valgte sist i et personsøk, og deretter de nyeste personene i B1.)
-5. Når personen vises i resultatene, klikker du på navnet deres eller legg-til-ikonet ved siden av. Søket forblir åpent med de samme resultatene, slik at du kan legge til flere familiemedlemmer fra ett søk på etternavnet. Personer som allerede er i husstanden, utelates fra resultatene.
-6. Velg husstandsrollen til hvert nye medlem og klikk på **Lagre** for å fullføre oppsettet av husstanden. Ingenting lagres før du klikker på **Lagre**.
+1. På en persons profil klikker du på **Edit** ved siden av overskriften **Household** til venstre.
+2. Redigeringsverktøyet for husstanden åpnes. Velg **household role** for den nåværende personen (f.eks. Head, Spouse, Child eller Other).
+3. Klikk på **Add**-ikonet for å legge til et annet husstandsmedlem.
+4. Under **Add Household Member** skriver du personens navn i søkefeltet og trykker **Enter** eller klikker søkeikonet. (Før du skriver, vises en kort liste med **Recent people** -- personene du nylig valgte i et personsøk, og deretter de nyeste personene i B1.)
+5. Når personen dukker opp i resultatene, klikker du på navnet eller add-ikonet ved siden av. Søket forblir åpent med de samme resultatene, så du kan legge til flere familiemedlemmer fra ett søk på etternavnet. Personer som allerede er i husstanden, utelates fra resultatene.
+6. Velg husstandsrollen til hvert nytt medlem, og klikk **Save** for å fullføre oppsettet av husstanden. Ingenting lagres før du klikker **Save**.
 
-Hvis personen ikke finnes i B1 ennå, klikker du på **Legg til ny person** under søket i stedet. I tillegg til navn, tittel, e-post og mobiltelefon ber dialogen om **Husstandsrolle** (Head, Spouse, Child eller Other). Den nye personen opprettes og plasseres i denne husstanden med den rollen. Klikk på **Lagre** for å fullføre.
+Hvis personen ikke finnes i B1 ennå, klikker du på **Add New Person** under søket i stedet. I tillegg til navn, tittel, e-post og mobilnummer ber dialogen om **Household Role** (Head, Spouse, Child eller Other). Den nye personen opprettes og plasseres i denne husstanden med den rollen. Klikk **Save** for å fullføre.

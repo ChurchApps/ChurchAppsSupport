@@ -158,6 +158,10 @@ Both are off by default. A section only appears for members who are signed in an
 
 - **Show News on Home** -- Adds a **News** section right under the greeting that shows your five latest published [blog posts](../website/blog.md) as photo cards in a row that moves along on its own. Tapping a card opens the full post inside the app, and an **All news** link lists your recent posts (see [News](/docs/b1-church/content/news) for the member view). Once it is on, **Only this category** lets you pick one blog category (for example, *Announcements*) so only those posts appear; leave it on **All posts** to show everything. News shows for everyone who opens the app, signed in or not, because blog posts are public on your website. It is off by default and only appears when you have at least one published post.
 
+### Verse of the Day {#verse-of-the-day}
+
+Turn on **Add church name to shared Verse of the Day images** to put your church's name along the bottom of the [Verse of the Day](/docs/b1-church/content/verse-of-the-day) picture whenever someone shares or downloads it from the app or your website. It is off by default.
+
 Click **Save** to apply.
 
 ## Push Notifications {#push-notifications}

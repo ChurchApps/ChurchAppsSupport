@@ -51,7 +51,7 @@ When all the media files are downloaded, the **Start Plan** button appears. Pres
 The plan refreshes automatically every hour while this screen is open, and again each time FreePlay starts. If someone updates the plan during the day, FreePlay picks up the changes on its own. See [Playing Today's Plan](./playing-todays-plan.md) for the rest of this screen.
 :::
 
-If the TV can't reach the internet, FreePlay shows **Offline: Internet access is currently unavailable** instead. When the plan was downloaded earlier, a **Start** button lets you play it anyway.
+If the TV can't reach the internet, FreePlay shows **You're offline** and **Internet access is currently unavailable** instead. When the plan was downloaded earlier, a **Play Downloaded Content** button lets you play it anyway.
 
 ## If Pairing Fails
 

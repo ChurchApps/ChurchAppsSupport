@@ -1,13 +1,13 @@
 ---
 title: "Pairing a Screen"
-description: "Pair a FreePlay TV to a screen group calendar in FreePlay Admin using the four-letter code on the TV, so it plays scheduled content on its own."
+description: "Pair a FreePlay TV to a calendar in FreePlay Admin using the four-letter code on the TV, so it plays scheduled content on its own."
 ---
 
 # Pairing a Screen
 
 <div class="article-intro">
 
-To put a TV on a calendar, pair it with **FreePlay Admin**. The TV shows a four-letter code. You enter that code at [admin.freeplay.church](https://admin.freeplay.church) and pick the screen group whose calendar it should follow. You only do this once per TV.
+To put a TV on a calendar, pair it with **FreePlay Admin**. The TV shows a four-letter code. You enter that code at [admin.freeplay.church](https://admin.freeplay.church) and pick the calendar it should follow. You only do this once per TV.
 
 </div>
 
@@ -28,7 +28,7 @@ To put a TV on a calendar, pair it with **FreePlay Admin**. The TV shows a four-
 
 1. On the TV, open **Settings** at the bottom of the sidebar.
 2. Select **Pair to a calendar**. The row shows **Not paired** when the TV isn't paired yet.
-3. The **Pair this screen** screen shows a QR code and a four-letter pairing code, with the message **Scan with your phone, or go to freeplay.church/pair and enter this code**.
+3. The **Pair this screen to a calendar** screen shows a QR code and a four-letter pairing code, with the message **Scan with your phone, or go to freeplay.church/pair and enter this code**.
 4. Below the code, **Waiting for confirmation** pulses while FreePlay waits for you to finish pairing.
 
 The code lasts 15 minutes, and a countdown below it shows how much time is left. When the time runs out, FreePlay shows a new code on its own. You can also select **Generate New Code** for a fresh one, or **Cancel** to go back to Settings.
@@ -39,8 +39,8 @@ The code lasts 15 minutes, and a countdown below it shows how much time is left.
    - You can also open the form yourself. Go to **Screens** in FreePlay Admin and click **Pair screen**.
 2. Check the **Pairing code**. It's the four letters on the TV.
 3. Enter a **Label** so you can tell this TV apart from the others, for example "Lobby left". This is optional.
-4. Under **Group**, choose the screen group whose calendar this TV should follow. To start a new one, choose **＋ New group…** and enter a **New group name**.
-5. Under **Mode**, leave **Scheduled** selected. The TV will play by the group's calendar on its own.
+4. Under **Calendar**, choose the calendar this TV should follow. Several screens can share one calendar. To start a new one, choose **＋ New calendar…** and enter a **New calendar name**. If you opened the form from **Pair a screen** on a calendar, that calendar is already chosen.
+5. Under **Mode**, leave **Scheduled** selected. The TV will play its calendar on its own.
 6. Click **Pair**.
 
 The TV shows **Connected!** and then **Loading your schedule...**. It downloads what's scheduled and starts playing. See [Scheduled Playback on the TV](./scheduled-playback.md).
@@ -53,21 +53,21 @@ If FreePlay Admin says **That code didn't match a TV**, check the code on the sc
 
 The **Mode** setting has two options:
 
-- **Scheduled** - Plays by the group's calendar on its own. Nobody has to press Start.
-- **Manual** - Someone browses and plays content with the TV remote instead of following a calendar. A manual screen still appears in your **Screens** list (with the **Group** field turned off), and on the TV it opens your connected provider library (or **Content Providers**) instead of the scheduled player. Switching a scheduled screen to **Manual** under **Edit** takes it off the calendar without unpairing it from your church.
+- **Scheduled** - Plays its calendar on its own. Nobody has to press Start.
+- **Manual** - Someone browses and plays content with the TV remote instead of following a calendar. A manual screen still appears in your **Screens** list (with the **Calendar** field turned off), and on the TV it opens your connected provider library (or the **Providers** screen) instead of the scheduled player. Switching a scheduled screen to **Manual** under **Edit** takes it off the calendar without unpairing it from your church.
 
 You can switch a screen's mode later from **Edit** on the [Screens page](./managing-screens.md).
 
 ## Pairing to a Service Plan Instead
 
-The code on the **Pair this screen** screen also works in B1 Admin. If you enter it there and pick a plan type under **Show Plans For**, the TV follows that plan type in [Plan Mode](../plan-mode/index.md) instead of a calendar. See [Pairing Your Device](../plan-mode/device-pairing.md).
+The code on the **Pair this screen to a calendar** screen also works in B1 Admin. If you enter it there and pick a plan type under **Show Plans For**, the TV follows that plan type in [Plan Mode](../plan-mode/index.md) instead of a calendar. See [Pairing Your Device](../plan-mode/device-pairing.md).
 
 ## Changing or Unpairing from the TV
 
-Once the TV is paired, the **Pair to a calendar** row in **Settings** shows the name of the screen group it follows. Select the row to open the **Paired to** dialog, which has three options:
+Once the TV is paired, the **Pair to a calendar** row in **Settings** shows the name of the calendar it follows. Select the row to open the **This screen follows** dialog (for example **This screen follows Lobby**), which has three options:
 
 - **Back to schedule** - Close the dialog and go back to the scheduled player. Nothing about the pairing changes.
-- **Unpair** - Stop following a schedule. FreePlay opens the **Content Providers** screen.
+- **Unpair** - Stop following a schedule. FreePlay opens the **Providers** screen.
 - **Pair to a different calendar** - Unpair, then show a new pairing code so you can pair the TV again.
 
 :::warning
@@ -84,6 +84,6 @@ The TV goes back to showing a pairing code. Pair it again whenever you want it b
 
 ## Related Articles
 
-- **[Managing Screens and Groups](./managing-screens.md)** - Rename a screen, move it to another group, or check its downloads
-- **[Scheduling the Calendar](./scheduling-the-calendar.md)** - Decide what the group's screens play
+- **[Managing Screens](./managing-screens.md)** - Rename a screen, move it to another calendar, or check its downloads
+- **[Scheduling the Calendar](./scheduling-the-calendar.md)** - Decide what the calendar's screens play
 - **[Choosing a Pairing Mode](../getting-started/pairing-modes.md)** - Compare Scheduled Mode with Plan Mode and browsing providers yourself

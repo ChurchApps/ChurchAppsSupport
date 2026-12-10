@@ -46,7 +46,7 @@ FreePlay runs on Fire TV (including the newer Vega OS sticks), Android TV and Go
 
 ## Launching the App
 
-When you open FreePlay for the first time, you will see an animated splash screen with the FreePlay logo. The app checks for any previously connected content providers. If you have already connected a provider, it will take you directly to that provider's content browser. Otherwise, it will open the **Content Providers** screen where you can connect to your first content source.
+When you open FreePlay for the first time, you will see an animated splash screen with the FreePlay logo. The app checks for any previously connected content providers. If you have already connected a provider, it will take you directly to that provider's content browser. Otherwise, it will open the **Providers** screen where you can connect to your first content source.
 
 If the TV is paired to a calendar in [Scheduled Mode](../scheduled-mode/index.md), FreePlay skips all of this and opens straight to the scheduled player.
 
@@ -68,6 +68,7 @@ The sidebar collapses to a narrow strip of icons when you are browsing content. 
 
 The sidebar lists, from top to bottom:
 
+- **Now Playing** -- Shown when the TV is paired to a calendar. Returns to the scheduled player from anywhere in the app. See [Scheduled Playback on the TV](../scheduled-mode/scheduled-playback.md)
 - **Today's Plan** -- Shown when the TV is paired to a plan. See [Plan Mode](../plan-mode/index.md)
 - **Announcements** -- Shown once you have chosen an announcements folder. See [Announcements](../content-providers/announcements.md)
 - **Browse** -- Each connected content provider you can browse. See [Browsing and Downloading Content](../content-providers/browsing-content.md)
@@ -79,16 +80,16 @@ Only the items that apply to this TV are shown. A TV with no plan, no announceme
 
 Select **Settings** at the bottom of the sidebar to open it. It has five rows:
 
-- **Pair to a calendar** -- *Play what's scheduled for this screen at freeplay.church, with no one pressing Start.* The right side of the row reads **Not paired** until the TV is paired to a calendar, then shows the name of the screen group it follows. Select it to show a pairing code, or, once paired, to go back to the schedule, unpair, or pair to a different calendar. See [Choosing a Pairing Mode](./pairing-modes.md)
+- **Pair to a calendar** -- *Play what's scheduled for this screen at freeplay.church, with no one pressing Start.* The right side of the row reads **Not paired** until the TV is paired to a calendar, then shows the name of the calendar it follows. Select it to show a pairing code, or, once paired, to go back to the schedule, unpair, or pair to a different calendar. See [Choosing a Pairing Mode](./pairing-modes.md)
 - **Downloads** -- *Play or delete content saved on this device.* See [Downloads and Storage](./downloads-and-storage.md)
-- **Providers** -- *Connect content providers and choose the announcements folder.* Opens the **Content Providers** screen. See [Connecting to Providers](../content-providers/connecting-providers.md)
+- **Providers** -- *Connect providers and choose the announcements folder.* Opens the **Providers** screen. See [Connecting to Providers](../content-providers/connecting-providers.md)
 - **Show Slide Titles** -- *Briefly show the title when a new slide or video loads.* Toggle **On** or **Off** to display a brief title banner in the top-left corner whenever a new slide or video starts playing
 - **Reset Tutorials** -- *Show first-time remote control tips again when entering each section.* Select it if you want to replay the on-screen control hints for the player, content browser, providers, and downloads
 
 Press **Back** on the Settings screen to open the sidebar.
 
 :::info
-The **Content Providers** screen shows the FreePlay version at its top right, for example **v1.5.1**. Have it handy when you contact support. See [Troubleshooting FreePlay](./troubleshooting.md#finding-your-freeplay-version).
+The **Providers** screen shows the FreePlay version at its top right, for example **v1.5.1**. Have it handy when you contact support. See [Troubleshooting FreePlay](./troubleshooting.md#finding-your-freeplay-version).
 :::
 
 ## What's Next

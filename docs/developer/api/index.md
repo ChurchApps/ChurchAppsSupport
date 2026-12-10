@@ -29,7 +29,7 @@ The ChurchApps API is a **modular monolith** -- a single codebase that serves si
 - **Dependency Injection:** Inversify (decorator-based routing)
 - **Database:** MySQL -- one database per module, each with its own connection pool
 - **Auth:** JWT-based authentication via `CustomAuthProvider`
-- **Deployment:** AWS Lambda via Serverless Framework v3
+- **Deployment:** AWS Lambda via a CloudFormation template (`deploy/template.json`)
 
 ## Ports
 

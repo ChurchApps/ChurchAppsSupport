@@ -1,58 +1,58 @@
 ---
 title: "Modo programado"
-description: "Haz que los TV de FreePlay reproduzcan listas según un calendario en FreePlay Admin: inician y se detienen solos y siguen si se cae el Wi-Fi."
+description: "Configure los TV de FreePlay para reproducir listas de reproducción en un calendario en FreePlay Admin, para que las pantallas inicien y se detengan solas y sigan funcionando si el Wi-Fi se cae."
 ---
 
 # Modo programado
 
 <div class="article-intro">
 
-El Modo programado permite que un televisor FreePlay funcione solo. Usted crea listas de reproducción y las coloca en un calendario en **FreePlay Admin**, en [admin.freeplay.church](https://admin.freeplay.church). Cada TV vinculado a ese calendario descarga la semana siguiente y reproduce lo que esté programado, según el reloj, sin que nadie presione Iniciar. Como los archivos ya están descargados, la reproducción continúa aunque se caiga la conexión Wi-Fi.
+El Modo programado permite que un TV de FreePlay funcione solo. Usted crea listas de reproducción y las coloca en un calendario en **FreePlay Admin**, en [admin.freeplay.church](https://admin.freeplay.church). Cada TV emparejado a ese calendario descarga la semana siguiente y reproduce lo que esté programado, según el reloj, sin que nadie presione Iniciar. Como los archivos ya están descargados, la reproducción continúa aunque se caiga el Wi-Fi.
 
 </div>
 
 :::tip
-FreePlay Admin usa su inicio de sesión de ChurchApps, el mismo que utiliza en B1 Admin. No hay que crear una cuenta aparte. Consulte [Cómo moverse por FreePlay Admin](./getting-around-freeplay-admin.md) para iniciar sesión y orientarse.
+FreePlay Admin usa su inicio de sesión de ChurchApps, el mismo que usa para B1 Admin. No hay que crear una cuenta aparte. Vea [Cómo moverse por FreePlay Admin](./getting-around-freeplay-admin.md) para iniciar sesión y encontrar su camino.
 :::
 
 ## Cómo encaja todo
 
 FreePlay Admin tiene cuatro páginas principales, enumeradas en la parte superior del sitio:
 
-- **[Pantallas](./managing-screens.md)**: los TV que ha vinculado, su estado y los **grupos de pantallas** a los que pertenecen. Las pantallas de un grupo comparten un calendario y un bucle predeterminado
+- **[Pantallas](./managing-screens.md)**: los TV que ha emparejado y su estado
+- **[Calendarios](./scheduling-the-calendar.md)**: qué se reproduce y cuándo. Cada calendario es un horario semanal, normalmente para un lugar como el Vestíbulo, y cada pantalla emparejada a él reproduce lo que esté programado
 - **[Listas de reproducción](./building-playlists.md)**: bucles de imágenes y videos que elige de sus proveedores de contenido
-- **[Calendario](./scheduling-the-calendar.md)**: lo que reproduce cada grupo de pantallas y cuándo
-- **[Proveedores](./building-playlists.md#connecting-providers)**: las fuentes de contenido de donde toman sus listas de reproducción. Conecta cada uno una sola vez para toda la iglesia
+- **[Proveedores](./building-playlists.md#connecting-providers)**: las fuentes de contenido de las que toman sus listas de reproducción. Conecta cada una una vez para toda la iglesia
 
-Cuando no hay nada programado, las pantallas de un grupo reproducen su **bucle predeterminado**. Si el grupo no tiene un bucle predeterminado, las pantallas se apagan.
+Cuando nada está programado, las pantallas de un calendario reproducen su **bucle predeterminado**. Si el calendario no tiene bucle predeterminado, las pantallas se apagan.
 
-## En qué se diferencia del Modo plan
+## Cómo se diferencia del Modo Plan
 
-- **[Modo plan](../plan-mode/index.md)** sigue un tipo de plan de servicio de B1 Admin. Alguien presiona **Iniciar plan** en el TV, y la lección se reproduce cuando lo hace
-- **El Modo programado** sigue un calendario. El contenido inicia y se detiene en las horas que usted fija, por lo que funciona bien para la señalización del vestíbulo, los bucles de anuncios y las aulas donde la lección debe estar en pantalla antes de que llegue alguien
+- **[Modo Plan](../plan-mode/index.md)** sigue un tipo de plan de servicio de B1 Admin. Alguien presiona **Iniciar plan** en el TV, y la lección se reproduce cuando lo hace
+- **El Modo programado** sigue un calendario. El contenido comienza y se detiene a las horas que usted establece, así que funciona bien para la señalización del vestíbulo, bucles de anuncios y salones de clase donde la lección debe estar en pantalla antes de que alguien entre
 
-Una entrada del calendario también puede reproducir un plan de servicio. Elija el tipo de plan en **Planes de servicio** al añadir un horario, y la pantalla reproducirá el plan que esté vigente en B1 Admin esa semana. Esto incluye las lecciones de GO! Curriculum, incluso las que haya personalizado en el plan. La pantalla usa el inicio de sesión de GO! Curriculum vinculado al ministerio del tipo de plan en B1 Admin, o la conexión de GO! Curriculum de la iglesia si el ministerio no tiene una.
+Una entrada del calendario todavía puede reproducir un plan de servicio. Elija el tipo de plan en **Planes de servicio** al agregar un evento, y la pantalla reproduce el plan de esa semana desde B1 Admin. Esto incluye las lecciones de GO! Curriculum, incluso las que haya personalizado en el plan. La pantalla usa el inicio de sesión de GO! Curriculum vinculado al ministerio del tipo de plan en B1 Admin, o la conexión de GO! Curriculum de la iglesia si el ministerio no tiene una.
 
-## Primeros pasos {#getting-started}
+## Primeros pasos
 
 Hasta que complete cada uno de estos pasos, la página **Pantallas** muestra una lista de verificación **Primeros pasos** con un enlace para cada paso:
 
 1. **Conecte un proveedor**: vincule Dropbox, OneDrive, Lessons.church u otra fuente en la página **Proveedores**
 2. **Cree una lista de reproducción**: elija imágenes y videos de un proveedor
-3. **Colóquela en el calendario**: elija qué se reproduce y cuándo, o establezca un bucle predeterminado para el grupo
-4. **Vincule una pantalla**: escriba el código de cuatro letras que aparece en el TV
+3. **Colóquela en el calendario**: agregue un calendario y luego elija qué se reproduce cuándo, o configure su bucle predeterminado
+4. **Empareje una pantalla**: ingrese el código de cuatro letras que aparece en el TV y elija su calendario
 
 Haga clic en **Ocultar** para descartar la lista de verificación.
 
 :::tip
-Presione **Ctrl+K** (**⌘K** en un Mac), presione **/**, o haga clic en el cuadro de búsqueda del encabezado, para abrir la paleta de comandos. Desde ahí puede ir a cualquier página o iniciar una acción como **Vincular pantalla**, **Añadir lista de reproducción** o **Añadir horario**. Consulte [Cómo moverse por FreePlay Admin](./getting-around-freeplay-admin.md#the-command-palette).
+Presione **Ctrl+K** (**⌘K** en una Mac), presione **/**, o haga clic en el cuadro de búsqueda del encabezado para abrir la paleta de comandos. Desde ahí puede ir a cualquier página o iniciar una acción como **Emparejar pantalla**, **Agregar lista de reproducción**, **Agregar evento del calendario** o **Agregar calendario**. Vea [Cómo moverse por FreePlay Admin](./getting-around-freeplay-admin.md#the-command-palette).
 :::
 
 ## En esta sección
 
 - **[Cómo moverse por FreePlay Admin](./getting-around-freeplay-admin.md)**: inicie sesión, encuentre las cuatro páginas y use la paleta de comandos
-- **[Vincular una pantalla](./pairing-a-screen.md)**: muestre el código en el TV y vincúlelo en FreePlay Admin
-- **[Administrar pantallas y grupos](./managing-screens.md)**: revise el estado y las descargas, y organice las pantallas en grupos
+- **[Emparejar una pantalla](./pairing-a-screen.md)**: muestre el código en el TV y empárejelo en FreePlay Admin
+- **[Administrar pantallas](./managing-screens.md)**: revise el estado y las descargas, y mueva pantallas entre calendarios
 - **[Conectar proveedores y crear listas de reproducción](./building-playlists.md)**: vincule fuentes de contenido y cree bucles de imágenes y videos
-- **[Programar el calendario](./scheduling-the-calendar.md)**: decida qué se reproduce y cuándo, y qué pasa cuando termina antes de tiempo
+- **[Programar el calendario](./scheduling-the-calendar.md)**: agregue calendarios, decida qué se reproduce cuándo y qué pasa cuando termina antes
 - **[Reproducción programada en el TV](./scheduled-playback.md)**: lo que hace el TV por su cuenta y cómo usar el control remoto durante la reproducción

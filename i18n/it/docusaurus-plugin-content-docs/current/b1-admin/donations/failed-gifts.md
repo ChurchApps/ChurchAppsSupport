@@ -1,82 +1,82 @@
 ---
-title: "Donazioni ricorrenti fallite"
-description: "Trova in B1 Admin le donazioni ricorrenti che il gateway di pagamento non è riuscito a incassare, riprovale, segui le email di promemoria che ricevono i donatori e chiudi gli eventi falliti del gateway."
+title: "Donazioni ricorrenti non riuscite"
+description: "Trova le donazioni ricorrenti che il gateway di pagamento non ha potuto incassare in B1 Admin, riprova l'addebito, segui le email di promemoria che ricevono i donatori e cancella gli eventi di gateway non riusciti."
 ---
 
-# Donazioni ricorrenti fallite
+# Donazioni ricorrenti non riuscite
 
 <div class="article-intro">
 
-Quando non è possibile addebitare l'offerta programmata di un donatore -- una carta scaduta, un pagamento rifiutato, un conto senza fondi -- B1 la registra come donazione fallita invece di scartarla in silenzio. La pagina **Donazioni fallite** le raccoglie in un unico posto, così puoi riprovare l'addebito o seguire il donatore, e B1 invia al donatore un'email per tuo conto finché l'offerta non viene pagata.
+Quando l'offerta programmata di un donatore non può essere addebitata -- una carta scaduta, un pagamento rifiutato, un conto vuoto -- B1 la registra come donazione non riuscita invece di scartarla in silenzio. La pagina **Donazioni non riuscite** le raccoglie tutte in un unico posto, così puoi riprovare l'addebito o fare un follow-up con il donatore, e B1 invia email al donatore per tuo conto finché la donazione non è pagata.
 
 </div>
 
 <div class="prereqs">
 <h4>Prima di iniziare</h4>
 
-- Ti serve il permesso **Visualizza donazioni** per aprire **Donazioni fallite**, e **Modifica donazioni** per usare **Riprova**
-- Gli addebiti falliti vengono segnalati dai webhook di Stripe. Se la tua chiesa ha collegato Stripe prima che esistesse questa funzione, apri **Impostazioni**, fai clic su modifica nella sezione **Donazioni** e clicca una volta su **Salva** per aggiornare il webhook (vedi [Configurazione delle donazioni online](online-giving-setup.md#failed-recurring-gifts))
+- Ti serve il permesso **Visualizza donazioni** per aprire **Donazioni non riuscite**, e **Modifica donazioni** per usare **Riprova**
+- Gli addebiti non riusciti vengono segnalati dal webhook del tuo gateway (Stripe o Kingdom Funding). Se la tua chiesa ha collegato Stripe prima che questa funzione esistesse, apri **Impostazioni**, clicca su modifica in **Donazioni** e clicca una volta su **Salva** per aggiornare il webhook. Su Kingdom Funding, assicurati che il webhook nel pannello di controllo di Kingdom Funding invii le transazioni non riuscite oltre a quelle riuscite (vedi [Configurazione delle donazioni online](online-giving-setup.md#failed-recurring-gifts))
 
 </div>
 
-## Come un'offerta finisce qui {#how-a-gift-ends-up-here}
+## Come una donazione finisce qui
 
-Ogni volta che Stripe tenta di incassare un'offerta ricorrente e il pagamento fallisce, lo comunica a B1, che salva una donazione con stato **Fallita** per quel tentativo. Le offerte fallite restano escluse dai totali dei lotti, dalla dashboard di riepilogo, dai totali dei fondi, dall'avanzamento delle campagne e dalle ricevute di donazione, così i tuoi report contano solo il denaro arrivato. Solo Stripe segnala a B1 gli addebiti ricorrenti falliti; le offerte una tantum rifiutate al checkout non diventano mai un record.
+Ogni volta che Stripe o Kingdom Funding tenta di incassare una donazione ricorrente e il pagamento fallisce, lo comunica a B1, e B1 salva una donazione con lo stato **Non riuscita** per quel tentativo. Le donazioni non riuscite sono escluse dai totali dei lotti, dalla dashboard Riepilogo, dai totali dei fondi, dai progressi delle campagne e dagli estratti conto delle donazioni, così i tuoi report contano solo il denaro effettivamente arrivato. Solo Stripe e Kingdom Funding segnalano a B1 gli addebiti ricorrenti falliti; le donazioni una tantum rifiutate al checkout non diventano mai un record. Su Kingdom Funding, un addebito fallito viene registrato solo quando B1 può capire di quale metodo di pagamento salvato del donatore si tratta, perché senza un donatore non c'è nessuno a cui inviare un'email e nulla da riprovare.
 
-## La pagina Donazioni fallite {#the-failed-gifts-page}
+## La pagina Donazioni non riuscite
 
-Apri il [menu Jump](../introduction.md#getting-around-with-the-jump-menu), espandi **Donazioni** e fai clic su **Donazioni fallite** (oppure vai su **/donations/failed**). La pagina si intitola **Donazioni ricorrenti fallite** e il suo sottotitolo riassume l'elenco: "3 fallite · 275 $ a rischio". L'importo viene convertito nella valuta della tua chiesa se le offerte sono state fatte in un'altra valuta.
+Apri il [menu Jump](../introduction.md#getting-around-with-the-jump-menu), espandi **Donazioni** e clicca su **Donazioni non riuscite** (oppure vai su **/donations/failed**). La pagina si intitola **Donazioni ricorrenti non riuscite** e il suo sottotitolo riassume l'elenco: "3 non riuscite · $275 a rischio". L'importo viene convertito nella valuta della tua chiesa se le donazioni erano in un'altra valuta.
 
 Ogni riga mostra:
 
-- **Persona** -- Il donatore, collegato alla sua scheda se puoi visualizzare le persone, oppure **Anonimo**
-- **Importo** -- Nella valuta in cui era stata tentata l'offerta
-- **Data** -- La data del tentativo fallito
-- **Messaggio del gateway** -- Il motivo indicato dal gateway, come il messaggio di rifiuto dell'emittente della carta. I messaggi lunghi vengono accorciati; passa il mouse sopra per leggere il testo completo
-- **Riprova** -- Un pulsante per chi ha **Modifica donazioni**, mostrato quando il tuo gateway può ritentare l'addebito (Stripe)
+- **Persona** -- il donatore, collegato al suo profilo se puoi visualizzare le persone, oppure **Anonimo**
+- **Importo** -- nella valuta in cui è stato tentato l'addebito
+- **Data** -- la data del tentativo non riuscito
+- **Messaggio del gateway** -- il motivo fornito dal gateway, come il messaggio di rifiuto dell'emittente della carta. I messaggi lunghi vengono abbreviati; passa sopra per leggere il testo completo
+- **Riprova** -- un pulsante per chi ha **Modifica donazioni**, mostrato quando il tuo gateway può ritentare l'addebito (Stripe o Kingdom Funding)
 
-Quando non c'è nulla in sospeso la pagina dice "Nessuna donazione ricorrente fallita."
+Quando non c'è nulla in sospeso, la pagina dice "Nessuna donazione ricorrente non riuscita."
 
-## Riprovare un addebito {#retrying-a-charge}
+## Riprovare un addebito
 
-Una volta che il donatore ha risolto il problema -- ha aggiornato la carta in B1.church, oppure hai aggiunto per lui un nuovo metodo di pagamento (vedi [Gestire i metodi di pagamento di un donatore](person-giving.md#managing-a-donors-payment-methods)) -- fai clic su **Riprova** nella riga. B1 chiede a Stripe di incassare di nuovo la fattura aperta.
+Una volta che il donatore ha risolto il problema -- ha aggiornato la carta in B1.church, oppure hai aggiunto un nuovo metodo di pagamento per lui (vedi [Gestire i metodi di pagamento di un donatore](person-giving.md#managing-a-donors-payment-methods)) -- clicca su **Riprova** nella riga. Su Stripe, B1 chiede a Stripe di incassare di nuovo la fattura aperta. Su Kingdom Funding, B1 addebita una volta la carta o il conto bancario salvato del donatore per l'importo della donazione.
 
-- Se l'addebito va a buon fine, lo stato dell'offerta diventa **Completata**, esce da questo elenco e viene conteggiata nei totali e nelle ricevute come qualsiasi altra offerta.
-- Se l'addebito viene rifiutato di nuovo, la riga resta e in alto nella pagina compare un messaggio: "Il nuovo tentativo è stato rifiutato. Chiedi al donatore di aggiornare il suo metodo di pagamento." (oppure l'errore del gateway stesso).
+- Se l'addebito va a buon fine, lo stato della donazione cambia in **Completata**, esce da questo elenco e conta nei totali e negli estratti conto come qualsiasi altra donazione.
+- Se l'addebito viene rifiutato di nuovo, la riga resta e in cima alla pagina compare un messaggio: "Il tentativo è stato rifiutato. Chiedi al donatore di aggiornare il suo metodo di pagamento." (oppure l'errore del gateway).
 
-Si possono riprovare solo le offerte il cui stato è ancora **Fallita**, e solo tramite un gateway che lo supporta. Da questa pagina non puoi cambiare importo o metodo di pagamento; l'offerta ricorrente del donatore si modifica dalla sua scheda persona, nella sezione **Ricorrenti**.
+Solo le donazioni il cui stato è ancora **Non riuscita** possono essere ritentate, e solo tramite un gateway che lo supporta. Da questa pagina non puoi cambiare l'importo o il metodo di pagamento; la donazione ricorrente del donatore si modifica dal suo profilo persona alla voce **Ricorrenti**.
 
-## Cosa riceve il donatore {#what-the-donor-receives}
+## Cosa riceve il donatore
 
-B1 invia automaticamente un'email al donatore, usando l'indirizzo email della sua scheda persona, quindi di solito non devi inseguire tu il primo fallimento:
+B1 invia automaticamente un'email al donatore, usando l'indirizzo email del suo profilo, così di solito non devi inseguire tu il primo fallimento:
 
 | Quando | Email |
 |------|-------|
-| Il giorno in cui l'addebito fallisce | "Non siamo riusciti a elaborare la tua offerta ricorrente" |
-| 3 giorni dopo, se ancora non pagata | "La tua offerta ricorrente non è ancora andata a buon fine" |
-| 7 giorni dopo, se ancora non pagata | "Ultimo promemoria sulla tua offerta ricorrente" |
+| Il giorno in cui l'addebito fallisce | "Non siamo riusciti a elaborare la tua donazione ricorrente" |
+| 3 giorni dopo, se ancora non pagata | "La tua donazione ricorrente non è ancora andata a buon fine" |
+| 7 giorni dopo, se ancora non pagata | "Ultimo promemoria sulla tua donazione ricorrente" |
 
-Ogni email ha come oggetto "La tua donazione ricorrente richiede attenzione", indica l'importo e la data del tentativo, dice che la banca o l'emittente della carta ha rifiutato il pagamento e contiene un link **Aggiorna il tuo metodo di pagamento** che apre la pagina **Donazioni** del tuo sito B1.church. Ogni promemoria viene inviato una sola volta per ogni offerta fallita. I donatori senza un indirizzo email registrato non ricevono nulla, quindi controlla il **Messaggio del gateway** e contattali in un altro modo.
+Ogni email ha come oggetto "La tua donazione ricorrente richiede attenzione", indica l'importo e la data del tentativo, dice che la banca o l'emittente della carta ha rifiutato il pagamento, e contiene un link **Aggiorna il tuo metodo di pagamento** che apre la pagina **Donazioni** del donatore sul tuo sito B1.church. Ogni promemoria viene inviato una sola volta per ogni donazione non riuscita. I donatori senza un indirizzo email nel profilo non ricevono nulla, quindi controlla il **Messaggio del gateway** e contattali in un altro modo.
 
-Se Stripe rinuncia dopo i propri tentativi e annulla l'offerta ricorrente, il donatore riceve un'ultima email, "La tua donazione ricorrente è stata annullata", che spiega che non verranno effettuati altri addebiti e lo invita a riattivare l'offerta. Un'offerta ricorrente annullata di proposito da te o dal donatore non invia alcuna email.
+Se Stripe rinuncia dopo i propri tentativi e annulla la donazione ricorrente, il donatore riceve un'ultima email, "La tua donazione ricorrente è stata annullata", che spiega che non verranno effettuati ulteriori addebiti e lo invita a riattivare la donazione. Una donazione ricorrente che tu o il donatore annullate di proposito non invia alcuna email.
 
 :::tip
-Un [trigger di flusso di lavoro](../serving/workflows.md#triggers) **Offerta ricorrente · Creata** può aggiungere un donatore a una lavagna di follow-up quando imposta una nuova programmazione, ed è un buon modo per verificare che un'offerta annullata dopo ripetuti fallimenti sia stata sostituita.
+Un **trigger del flusso di lavoro** [Donazione ricorrente · Creata](../serving/workflows.md#triggers) può aggiungere un donatore a una lavagna di follow-up quando imposta una nuova pianificazione, ed è un buon modo per verificare che una donazione annullata dopo ripetuti fallimenti sia stata sostituita.
 :::
 
-## Eventi di gateway falliti nella pagina dei lotti {#failed-gateway-events-on-the-batches-page}
+## Eventi di gateway non riusciti nella pagina Lotti
 
-Separatamente dalle offerte fallite, B1 conserva un registro degli eventi problematici segnalati dal gateway di pagamento. Quando ce ne sono, in cima a **Donazioni > Lotti** compare un pulsante **Eventi falliti (2)**; il numero conta gli eventi non ancora contrassegnati come risolti. Fai clic per mostrare o nascondere il pannello **Donazioni fallite** sotto l'elenco dei lotti.
+Separatamente dalle donazioni non riuscite, B1 tiene un registro degli eventi problematici segnalati dal tuo gateway di pagamento. Quando ce ne sono, in cima a **Donazioni > Lotti** compare un pulsante **Eventi non riusciti (2)**; il numero conta gli eventi non ancora contrassegnati come risolti. Cliccalo per mostrare o nascondere il pannello **Donazioni non riuscite** sotto l'elenco dei lotti.
 
-Ogni evento mostra il tipo di evento e la data, la **Persona** a cui si riferisce (collegata se puoi visualizzare le persone), il nome dell'**Evento** (collegato all'evento nella dashboard del gateway quando il fornitore lo supporta) e il **Messaggio** del gateway. Una volta gestito un evento, fai clic su **Segna come risolto**; la voce passa dal rosso al testo normale ed esce dal conteggio. Fai clic su **Segna come non risolto** per riaprirlo. Per salvare questa modifica serve **Modifica donazioni**.
+Ogni evento mostra il tipo di evento e la data, la **Persona** a cui si riferisce (collegata se puoi visualizzare le persone), il nome dell'**Evento** (collegato all'evento nella dashboard del gateway quando il provider lo supporta) e il **Messaggio** del gateway. Una volta gestito un evento, clicca su **Segna come risolto**; la voce passa da rosso a testo normale ed esce dal conteggio. Clicca su **Segna come non risolto** per riaprirla. Per salvare questa modifica serve **Modifica donazioni**.
 
-## Offerte in attesa {#pending-gifts}
+## Donazioni in sospeso
 
-Le offerte via addebito bancario (ACH) impiegano alcuni giorni per essere accreditate. Mentre Stripe è in attesa, l'offerta compare nel suo lotto con un distintivo **In attesa** e il suo importo in arancione; è già conteggiata nel totale del lotto. Quando il pagamento viene accreditato diventa **Completata** senza alcun intervento da parte tua. Se la banca lo rifiuta, diventa un'offerta fallita e compare in questa pagina.
+I bonifici bancari (ACH) richiedono alcuni giorni per essere regolati. Mentre Stripe attende, la donazione compare nel suo lotto con un badge **In sospeso** e il suo importo in arancione; è già conteggiata nel totale del lotto. Quando il pagamento viene regolato diventa **Completata** senza alcuna azione da parte tua. Se la banca lo rifiuta, diventa una donazione non riuscita e compare in questa pagina.
 
-## Articoli correlati {#related-articles}
+## Articoli correlati
 
-- [Configurazione delle donazioni online](online-giving-setup.md) -- collegare Stripe e aggiornarne il webhook
-- [Donazioni nella scheda di una persona](person-giving.md) -- modificare l'offerta ricorrente o i metodi di pagamento di un donatore
-- [Lotti di donazioni](batches.md) -- dove si trova il pannello **Eventi falliti**
-- [Registrare le donazioni](recording-donations.md#gift-statuses) -- cosa significano **In attesa**, **Rimborsata** e **Fallita** su un'offerta
+- [Configurazione delle donazioni online](online-giving-setup.md) -- collegare Stripe o Kingdom Funding e configurare il webhook
+- [Donazioni sul profilo di una persona](person-giving.md) -- modificare la donazione ricorrente o i metodi di pagamento di un donatore
+- [Lotti di donazioni](batches.md) -- dove si trova il pannello **Eventi non riusciti**
+- [Registrare le donazioni](recording-donations.md#gift-statuses) -- cosa significano **In sospeso**, **Rimborsata** e **Non riuscita** su una donazione

@@ -35,14 +35,14 @@ Use your TV remote to control playback:
 | **Left arrow** | Go back to the previous slide or video |
 | **Fast Forward** | Jump ahead 10 seconds in a video. On a slide, go to the next item |
 | **Rewind** | Jump back 10 seconds in a video. On a slide, go to the previous item |
-| **Up arrow** | Open **Select a Message** to jump to a specific item |
+| **Up arrow** | Open **Jump to an Item** to jump to a specific item |
 | **Down / Back** | Exit the player |
 | **Previous / Info** | Also exit the player, on remotes that have these buttons |
 
 Pressing the **Left arrow** on the first item exits the player too, and so does skipping forward past the last item unless the content loops.
 
 :::tip
-You can also swipe on touch-enabled remotes. Swipe left to go forward, swipe right to go back, swipe down to open **Select a Message**, and swipe up to exit the player.
+You can also swipe on touch-enabled remotes. Swipe left to go forward, swipe right to go back, swipe down to open **Jump to an Item**, and swipe up to exit the player.
 :::
 
 ## Videos and Slides
@@ -57,11 +57,11 @@ Image slides move on by themselves after a few seconds (5 seconds unless the pro
 
 If a file takes more than a second to open, FreePlay shows **Loading video...** or **Loading image...**. A file that won't open shows **Video failed to load** or **Image failed to load** with **Skipping to next item...**, and FreePlay moves on after a few seconds. See [Troubleshooting FreePlay](../getting-started/troubleshooting.md#video-failed-to-load-or-image-failed-to-load).
 
-## Select a Message
+## Jump to an Item
 
-Press **Up** during playback to open **Select a Message**. It shows every item with a thumbnail and title, three to a row, and marks the one that's playing with a green **NOW PLAYING** badge. The highlight starts on the current item. Move to any item and press **Select** to jump straight to it. Press **Back** to close it without changing anything.
+Press **Up** during playback to open **Jump to an Item**. It shows every item with a thumbnail and title, three to a row, and marks the one that's playing with a green **NOW PLAYING** badge. The highlight starts on the current item. Move to any item and press **Select** to jump straight to it. Press **Back** to close it without changing anything.
 
-Playback stops while **Select a Message** is open. When you close it with **Back**, the current item starts again from its beginning.
+Playback stops while **Jump to an Item** is open. When you close it with **Back**, the current item starts again from its beginning.
 
 ## Exiting the Player
 

@@ -1,66 +1,66 @@
 ---
 title: "Einen Kopplungsmodus wählen"
-description: "Die richtige Kopplungsart für einen FreePlay-TV wählen: Kalender aus FreePlay Admin, Gottesdienstplan aus B1 Admin oder keine Kopplung."
+description: "Wählen Sie den richtigen Weg, einen FreePlay-Fernseher zu koppeln: einen Kalender aus dem FreePlay Admin, einen Gottesdienstplan aus B1 Admin oder gar keine Kopplung."
 ---
 
 # Einen Kopplungsmodus wählen
 
 <div class="article-intro">
 
-FreePlay kann einen Fernseher auf drei Arten betreiben. Er kann einem Kalender folgen, den Sie in FreePlay Admin einrichten, einem Gottesdienstplan aus B1 Admin folgen oder das abspielen, was ein Ehrenamtlicher mit der Fernbedienung auswählt. Beide Kopplungsarten beginnen auf demselben Bildschirm des Fernsehers. Wo Sie den Kopplungscode eingeben, entscheidet darüber, welchen Modus der Fernseher verwendet.
+FreePlay kann einen Fernseher auf drei Arten betreiben. Er kann einem Kalender folgen, den Sie im FreePlay Admin einrichten, einem Gottesdienstplan aus B1 Admin folgen oder abspielen, was eine ehrenamtliche Person mit der Fernbedienung auswählt. Beide Kopplungsarten beginnen auf demselben Bildschirm des Fernsehers. Wo Sie den Kopplungscode eingeben, bestimmt, welchen Modus der Fernseher verwendet.
 
 </div>
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>
 
-- Installieren Sie FreePlay und starten Sie es zum ersten Mal. Siehe [Erste Schritte](./index.md)
-- Halten Sie die Fernbedienung Ihres Fernsehers zur Navigation bereit
+- FreePlay installieren und zum ersten Mal starten. Siehe [Erste Schritte](./index.md)
+- Halten Sie die Fernbedienung Ihres Fernsehers für die Navigation bereit
 
 </div>
 
 ## Einen Kopplungscode abrufen
 
-1. Öffnen Sie auf dem Fernseher **Einstellungen** unten in der Seitenleiste.
-2. Wählen Sie **Mit einem Kalender koppeln**.
-3. FreePlay zeigt einen vierstelligen Kopplungscode und einen QR-Code an. Der Code ist 15 Minuten gültig, und FreePlay zeigt automatisch einen neuen an, sobald der alte abläuft.
+1. Öffnen Sie auf dem Fernseher **Settings** am unteren Ende der Seitenleiste.
+2. Wählen Sie **Pair to a calendar**.
+3. FreePlay zeigt einen vierstelligen Kopplungscode und einen QR-Code. Der Code ist 15 Minuten gültig; danach zeigt FreePlay von selbst einen neuen an.
 
-## Geplanter Modus (FreePlay Admin)
+## Scheduled Mode (FreePlay Admin)
 
-Geben Sie den Code in **FreePlay Admin** auf [admin.freeplay.church](https://admin.freeplay.church) ein, wenn der Fernseher selbstständig laufen soll. Sie erstellen Playlists, legen sie für eine Gruppe von Bildschirmen in einen Kalender, und der Fernseher spielt sie zu den geplanten Zeiten ab. Niemand muss auf Start drücken.
+Geben Sie den Code im **FreePlay Admin** unter [admin.freeplay.church](https://admin.freeplay.church) ein, wenn der Fernseher selbstständig laufen soll. Sie erstellen Playlists, legen sie in einen Kalender, dem ein oder mehrere Bildschirme folgen, und der Fernseher spielt sie zu den geplanten Zeiten ab. Niemand muss Start drücken.
 
-**So funktioniert es:** Scannen Sie den QR-Code auf dem Fernseher oder gehen Sie zu **freeplay.church/pair**. Wählen Sie dann die Bildschirmgruppe aus, deren Kalender der Fernseher folgen soll, und klicken Sie auf **Koppeln**. Der Fernseher lädt die kommende Woche herunter und spielt nach der Uhr ab, auch offline.
+**So funktioniert es:** Scannen Sie den QR-Code auf dem Fernseher oder rufen Sie **freeplay.church/pair** auf. Wählen Sie dann den Kalender, dem der Fernseher folgen soll, und klicken Sie auf **Pair**. Der Fernseher lädt die kommende Woche herunter und spielt nach der Uhr ab, auch offline.
 
-**Ideal für:** Beschilderung in Foyer und Gängen, Ankündigungsschleifen und Klassenräume, in denen die Lektion schon laufen soll, wenn die Leute hereinkommen.
+**Ideal für:** Beschilderung in Lobby und Gängen, Ankündigungsschleifen und Klassenzimmer, in denen die Lektion schon laufen soll, wenn die Menschen hereinkommen.
 
-Die vollständige Anleitung finden Sie unter **[Geplanter Modus](../scheduled-mode/index.md)**.
+Den vollständigen Leitfaden finden Sie unter **[Scheduled Mode](../scheduled-mode/index.md)**.
 
-## Planmodus (B1 Admin)
+## Plan-Modus (B1 Admin)
 
-Geben Sie den Code in **B1 Admin** ein, wenn der Fernseher einem Gottesdienstplan-Typ folgen soll. Der Fernseher lädt die Inhalte des aktuellen Plans herunter, und ein Ehrenamtlicher drückt **Plan starten**, um sie abzuspielen.
+Geben Sie den Code in **B1 Admin** ein, wenn der Fernseher einem Gottesdienstplan-Typ folgen soll. Der Fernseher lädt die Inhalte des aktuellen Plans herunter, und eine ehrenamtliche Person drückt **Start Plan**, um sie abzuspielen.
 
-**So funktioniert es:** Fügen Sie in B1 Admin den Bildschirm mit dem Code des Fernsehers hinzu und wählen Sie unter **Pläne anzeigen für** den Planungstyp aus. Jede Woche übernimmt der Fernseher den neuesten Plan für diesen Planungstyp.
+**So funktioniert es:** Fügen Sie in B1 Admin den Bildschirm mit dem Code vom Fernseher hinzu und wählen Sie unter **Show Plans For** den Plantyp. Jede Woche holt sich der Fernseher den neuesten Plan dieses Plantyps.
 
-**Ideal für:** Fernseher, die Inhalte zu Ihrem wöchentlichen Gottesdienstplan zeigen, wenn jemand die Wiedergabe startet, sobald es so weit ist.
+**Ideal für:** Fernseher, die Inhalte zu Ihrem wöchentlichen Gottesdienstplan zeigen, wobei jemand die Wiedergabe startet, wenn es so weit ist.
 
-Die vollständige Anleitung finden Sie unter **[Planmodus](../plan-mode/index.md)**.
+Den vollständigen Leitfaden finden Sie unter **[Plan-Modus](../plan-mode/index.md)**.
 
 :::tip
-Sie können den aktuellen Gottesdienstplan auch nach Zeitplan abspielen. Fügen Sie in FreePlay Admin einen Kalendereintrag hinzu und wählen Sie unter **Gottesdienstpläne** den Planungstyp.
+Sie können den aktuellen Gottesdienstplan auch nach einem Zeitplan abspielen. Fügen Sie im FreePlay Admin einen Kalendereintrag hinzu und wählen Sie unter **Service plans** den Plantyp.
 :::
 
 ## Inhaltsanbieter (ohne Kopplung)
 
-Wenn Sie den Fernseher überhaupt nicht koppeln müssen, können Sie Inhaltsanbieter direkt durchsuchen. Anbieter wie [Lessons.church](../../lessons-church/index.md) und Bible Project bieten Inhalte, die Sie herunterladen und jederzeit abspielen können.
+Wenn Sie den Fernseher überhaupt nicht koppeln müssen, können Sie Inhaltsanbieter direkt durchsuchen. Anbieter wie [Lessons.church](../../lessons-church/index.md) und Bible Project haben Inhalte, die Sie herunterladen und jederzeit abspielen können.
 
-**Ideal für:** Fernseher, bei denen Ehrenamtliche jede Woche auswählen, was gezeigt wird, oder wenn Sie herausfinden möchten, was verfügbar ist.
+**Ideal für:** Fernseher, bei denen Ehrenamtliche jede Woche selbst wählen, was gezeigt wird, oder wenn Sie erkunden möchten, was verfügbar ist.
 
 :::info
-Sie können die Seite **Anbieter** jederzeit über **Einstellungen** unten in der Seitenleiste öffnen. Um Inhalte zu durchsuchen und abzuspielen, müssen Sie den Fernseher nicht koppeln.
+Den Bildschirm **Providers** können Sie jederzeit über **Settings** am unteren Ende der Seitenleiste öffnen. Zum Durchsuchen und Abspielen von Inhalten müssen Sie den Fernseher nicht koppeln.
 :::
 
 ## Verwandte Artikel
 
-- **[Geplanter Modus](../scheduled-mode/index.md)** - Fernseher mit FreePlay Admin nach Kalender laufen lassen
-- **[Planmodus](../plan-mode/index.md)** - Vollständige Anleitung zur Kopplung mit einem Gottesdienstplan
+- **[Scheduled Mode](../scheduled-mode/index.md)** - Fernseher mit dem FreePlay Admin nach einem Kalender betreiben
+- **[Plan-Modus](../plan-mode/index.md)** - Der vollständige Leitfaden zur Kopplung mit einem Gottesdienstplan
 - **[Inhaltsanbieter](../content-providers/index.md)** - Inhalte aus externen Quellen durchsuchen und herunterladen

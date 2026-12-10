@@ -1,85 +1,89 @@
 ---
 title: "Einen Bildschirm koppeln"
-description: "FreePlay-TV per vierstelligem Code an einen Gruppenkalender in FreePlay Admin koppeln, damit er geplante Inhalte selbstständig abspielt."
+description: "Koppeln Sie einen FreePlay-Fernseher in FreePlay Admin mit einem Kalender, indem Sie den vierstelligen Code auf dem Fernseher eingeben. So spielt er geplante Inhalte selbstständig ab."
 ---
 
 # Einen Bildschirm koppeln
 
 <div class="article-intro">
 
-Um einen Fernseher auf einen Kalender zu setzen, koppeln Sie ihn mit **FreePlay Admin**. Der Fernseher zeigt einen vierstelligen Code an. Sie geben diesen Code auf [admin.freeplay.church](https://admin.freeplay.church) ein und wählen die Bildschirmgruppe aus, deren Kalender er folgen soll. Dies müssen Sie nur einmal pro Fernseher tun.
+Um einen Fernseher an einen Kalender zu binden, koppeln Sie ihn mit **FreePlay Admin**. Der Fernseher zeigt einen vierstelligen Code. Sie geben diesen Code unter [admin.freeplay.church](https://admin.freeplay.church) ein und wählen den Kalender aus, dem der Fernseher folgen soll. Das müssen Sie nur einmal pro Fernseher tun.
 
 </div>
+
+## Schulungsvideo
+
+<YouTube id="tCi6kxTF4DY" title="Pairing and Managing Screens in FreePlay" next="Scheduling the Calendar in FreePlay" nextUrl="/docs/freeplay/scheduled-mode/scheduling-the-calendar" />
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>
 
 - Installieren und starten Sie FreePlay auf dem Fernseher. Siehe [Erste Schritte](../getting-started/index.md)
-- Halten Sie einen ChurchApps-Zugang für Ihre Kirche bereit, um sich bei FreePlay Admin anzumelden
-- Optional können Sie zuerst [eine Playlist erstellen](./building-playlists.md) und [diese planen](./scheduling-the-calendar.md), damit der Fernseher sofort etwas abspielen kann
+- Sie benötigen eine ChurchApps-Anmeldung für Ihre Gemeinde, um sich bei FreePlay Admin anzumelden
+- Optional: Erstellen Sie zuerst eine [Playlist](./building-playlists.md) und [planen Sie sie](./scheduling-the-calendar.md), damit der Fernseher sofort etwas abspielen kann
 
 </div>
 
 ## Den Code auf dem Fernseher anzeigen
 
-1. Öffnen Sie auf dem Fernseher **Einstellungen** unten in der Seitenleiste.
+1. Öffnen Sie auf dem Fernseher unten in der Seitenleiste **Einstellungen**.
 2. Wählen Sie **Mit einem Kalender koppeln**. Die Zeile zeigt **Nicht gekoppelt**, solange der Fernseher noch nicht gekoppelt ist.
-3. Der Bildschirm **Diesen Bildschirm koppeln** zeigt einen QR-Code und einen vierstelligen Kopplungscode mit dem Hinweis **Mit Ihrem Telefon scannen oder freeplay.church/pair aufrufen und diesen Code eingeben**.
+3. Der Bildschirm **Diesen Bildschirm mit einem Kalender koppeln** zeigt einen QR-Code und einen vierstelligen Kopplungscode mit der Meldung **Mit Ihrem Telefon scannen oder auf freeplay.church/pair gehen und diesen Code eingeben**.
 4. Unter dem Code blinkt **Warte auf Bestätigung**, solange FreePlay darauf wartet, dass Sie die Kopplung abschließen.
 
-Der Code ist 15 Minuten gültig, und ein Countdown darunter zeigt die verbleibende Zeit an. Wenn die Zeit abläuft, zeigt FreePlay automatisch einen neuen Code an. Sie können auch **Neuen Code generieren** wählen, um einen frischen Code zu erhalten, oder **Abbrechen**, um zu den Einstellungen zurückzukehren.
+Der Code ist 15 Minuten gültig. Ein Countdown darunter zeigt die verbleibende Zeit. Ist die Zeit abgelaufen, zeigt FreePlay automatisch einen neuen Code an. Sie können auch **Neuen Code erzeugen** wählen, um einen frischen Code zu bekommen, oder **Abbrechen**, um zu den Einstellungen zurückzukehren.
 
 ## Kopplung in FreePlay Admin
 
-1. Scannen Sie den QR-Code mit Ihrem Telefon oder rufen Sie **freeplay.church/pair** auf einem beliebigen Computer oder Telefon auf. Melden Sie sich an, falls Sie dazu aufgefordert werden. FreePlay Admin öffnet das Formular **Bildschirm koppeln** mit dem bereits eingetragenen Code.
+1. Scannen Sie den QR-Code mit Ihrem Telefon oder gehen Sie auf einem beliebigen Computer oder Telefon auf **freeplay.church/pair**. Melden Sie sich an, falls Sie dazu aufgefordert werden. FreePlay Admin öffnet das Formular **Bildschirm koppeln** mit bereits eingetragenem Code.
    - Sie können das Formular auch selbst öffnen. Gehen Sie in FreePlay Admin zu **Bildschirme** und klicken Sie auf **Bildschirm koppeln**.
 2. Prüfen Sie den **Kopplungscode**. Es sind die vier Buchstaben auf dem Fernseher.
-3. Geben Sie eine **Bezeichnung** ein, damit Sie diesen Fernseher von den anderen unterscheiden können, zum Beispiel „Foyer links“. Dies ist optional.
-4. Wählen Sie unter **Gruppe** die Bildschirmgruppe aus, deren Kalender dieser Fernseher folgen soll. Um eine neue anzulegen, wählen Sie **＋ Neue Gruppe…** und geben Sie einen **Namen der neuen Gruppe** ein.
-5. Lassen Sie unter **Modus** die Option **Geplant** ausgewählt. Der Fernseher spielt dann selbstständig nach dem Kalender der Gruppe ab.
+3. Geben Sie ein **Label** ein, damit Sie diesen Fernseher von anderen unterscheiden können, zum Beispiel „Foyer links“. Das ist optional.
+4. Wählen Sie unter **Kalender** den Kalender, dem dieser Fernseher folgen soll. Mehrere Bildschirme können denselben Kalender nutzen. Um einen neuen anzulegen, wählen Sie **＋ Neuer Kalender…** und geben einen **Namen des neuen Kalenders** ein. Haben Sie das Formular über **Bildschirm koppeln** bei einem Kalender geöffnet, ist dieser Kalender bereits ausgewählt.
+5. Lassen Sie unter **Modus** **Geplant** ausgewählt. Der Fernseher spielt dann seinen Kalender selbstständig ab.
 6. Klicken Sie auf **Koppeln**.
 
-Der Fernseher zeigt **Verbunden!** und danach **Ihr Zeitplan wird geladen...** an. Er lädt die geplanten Inhalte herunter und beginnt mit der Wiedergabe. Siehe [Geplante Wiedergabe auf dem Fernseher](./scheduled-playback.md).
+Der Fernseher zeigt **Verbunden!** und danach **Dein Zeitplan wird geladen...**. Er lädt das Geplante herunter und beginnt mit der Wiedergabe. Siehe [Geplante Wiedergabe auf dem Fernseher](./scheduled-playback.md).
 
 :::info
-Wenn FreePlay Admin **Dieser Code stimmt mit keinem Fernseher überein** meldet, prüfen Sie den Code auf dem Bildschirm. Ist er abgelaufen, verwenden Sie den neuen Code, den der Fernseher jetzt anzeigt.
+Meldet FreePlay Admin **Dieser Code passt zu keinem Fernseher**, prüfen Sie den Code auf dem Bildschirm. Ist er abgelaufen, verwenden Sie den neuen Code, den der Fernseher jetzt anzeigt.
 :::
 
 ### Geplant oder manuell
 
-Die Einstellung **Modus** bietet zwei Optionen:
+Der Eintrag **Modus** hat zwei Optionen:
 
-- **Geplant** — Spielt nach dem Kalender der Gruppe selbstständig ab. Niemand muss auf Start drücken.
-- **Manuell** — Jemand wählt Inhalte mit der Fernbedienung aus. Ein manueller Bildschirm erscheint trotzdem in Ihrer Liste **Bildschirme**, folgt aber keinem Kalender, daher ist das Feld **Gruppe** deaktiviert.
+- **Geplant** -- Spielt seinen Kalender selbstständig ab. Niemand muss auf Start drücken.
+- **Manuell** -- Jemand durchsucht Inhalte und spielt sie mit der Fernbedienung des Fernsehers ab, statt einem Kalender zu folgen. Ein manueller Bildschirm erscheint weiterhin in Ihrer Liste **Bildschirme** (mit ausgeschaltetem Feld **Kalender**). Auf dem Fernseher öffnet er Ihre verbundene Inhaltsbibliothek des Anbieters (oder die Seite **Anbieter**) statt des geplanten Players. Wenn Sie einen geplanten Bildschirm unter **Bearbeiten** auf **Manuell** umstellen, wird er aus dem Kalender genommen, ohne seine Kopplung mit Ihrer Gemeinde zu lösen.
 
-Sie können den Modus eines Bildschirms später über **Bearbeiten** auf der [Seite Bildschirme](./managing-screens.md) ändern.
+Den Modus eines Bildschirms können Sie später unter **Bearbeiten** auf der Seite [Bildschirme](./managing-screens.md) ändern.
 
-## Stattdessen mit einem Dienstplan koppeln
+## An einen Dienstplan statt an einen Kalender koppeln
 
-Der Code auf dem Bildschirm **Diesen Bildschirm koppeln** funktioniert auch in B1 Admin. Wenn Sie ihn dort eingeben und unter **Pläne anzeigen für** einen Planungstyp auswählen, folgt der Fernseher diesem Planungstyp im [Plan-Modus](../plan-mode/index.md) statt einem Kalender. Siehe [Ihr Gerät koppeln](../plan-mode/device-pairing.md).
+Der Code auf dem Bildschirm **Diesen Bildschirm mit einem Kalender koppeln** funktioniert auch in B1 Admin. Wenn Sie ihn dort eingeben und unter **Pläne anzeigen für** eine Planart wählen, folgt der Fernseher dieser Planart im [Planmodus](../plan-mode/index.md) statt einem Kalender. Siehe [Ihr Gerät koppeln](../plan-mode/device-pairing.md).
 
-## Am Fernseher ändern oder die Kopplung aufheben {#changing-or-unpairing-from-the-tv}
+## Am Fernseher ändern oder die Kopplung lösen
 
-Sobald der Fernseher gekoppelt ist, zeigt die Zeile **Mit einem Kalender koppeln** in den **Einstellungen** den Namen der Bildschirmgruppe, der er folgt. Wählen Sie die Zeile aus, um den Dialog **Gekoppelt mit** zu öffnen, der drei Optionen bietet:
+Sobald der Fernseher gekoppelt ist, zeigt die Zeile **Mit einem Kalender koppeln** unter **Einstellungen** den Namen des Kalenders, dem er folgt. Tippen Sie auf die Zeile, um das Dialogfeld **Dieser Bildschirm folgt** zu öffnen (zum Beispiel **Dieser Bildschirm folgt Foyer**). Es hat drei Optionen:
 
-- **Zurück zum Zeitplan** — Den Dialog schließen und zum geplanten Player zurückkehren. An der Kopplung ändert sich nichts.
-- **Kopplung aufheben** — Dem Zeitplan nicht mehr folgen. FreePlay öffnet den Bildschirm **Inhaltsanbieter**.
-- **Mit einem anderen Kalender koppeln** — Die Kopplung aufheben und dann einen neuen Kopplungscode anzeigen, damit Sie den Fernseher erneut koppeln können.
+- **Zurück zum Zeitplan** -- Schließt das Dialogfeld und kehrt zum geplanten Player zurück. An der Kopplung ändert sich nichts.
+- **Kopplung lösen** -- Beendet das Folgen eines Zeitplans. FreePlay öffnet die Seite **Anbieter**.
+- **Mit einem anderen Kalender koppeln** -- Löst die Kopplung und zeigt einen neuen Kopplungscode, damit Sie den Fernseher erneut koppeln können.
 
 :::warning
-Wenn Sie die Kopplung aufheben, werden die Dateien gelöscht, die FreePlay für diesen Kalender heruntergeladen hat.
+Beim Lösen der Kopplung werden die Dateien entfernt, die FreePlay für diesen Kalender heruntergeladen hat.
 :::
 
-## Kopplung in FreePlay Admin aufheben
+## Kopplung in FreePlay Admin lösen
 
 1. Gehen Sie zu **Bildschirme** und klicken Sie auf die Bezeichnung des Bildschirms.
-2. Klicken Sie auf **Mehr** und dann auf **Kopplung aufheben**.
-3. Klicken Sie zur Bestätigung noch einmal auf **Kopplung aufheben**.
+2. Klicken Sie auf **Mehr** und dann auf **Kopplung lösen**.
+3. Klicken Sie zur Bestätigung noch einmal auf **Kopplung lösen**.
 
-Der Fernseher zeigt wieder einen Kopplungscode an. Koppeln Sie ihn erneut, wenn Sie ihn wieder nutzen möchten.
+Der Fernseher zeigt danach wieder einen Kopplungscode. Koppeln Sie ihn erneut, wann immer Sie ihn wieder nutzen möchten.
 
 ## Verwandte Artikel
 
-- **[Bildschirme und Gruppen verwalten](./managing-screens.md)** — Einen Bildschirm umbenennen, in eine andere Gruppe verschieben oder seine Downloads prüfen
-- **[Kalender planen](./scheduling-the-calendar.md)** — Festlegen, was die Bildschirme der Gruppe abspielen
-- **[Einen Kopplungsmodus auswählen](../getting-started/pairing-modes.md)** — Den geplanten Modus mit dem Plan-Modus und dem eigenständigen Durchsuchen von Anbietern vergleichen
+- **[Bildschirme verwalten](./managing-screens.md)** -- einen Bildschirm umbenennen, in einen anderen Kalender verschieben oder seine Downloads prüfen
+- **[Den Kalender planen](./scheduling-the-calendar.md)** -- festlegen, was die Bildschirme des Kalenders abspielen
+- **[Einen Kopplungsmodus wählen](../getting-started/pairing-modes.md)** -- den Geplanten Modus mit dem Planmodus und dem eigenen Durchsuchen von Anbietern vergleichen

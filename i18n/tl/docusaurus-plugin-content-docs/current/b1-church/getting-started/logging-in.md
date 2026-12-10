@@ -1,95 +1,95 @@
 ---
 title: "Pag-log In sa B1.church at sa Member Portal"
 sidebar_label: "Pag-log In"
-description: "Mag-sign in sa iyong B1.church member portal gamit ang password, single sign-on, o code na ipinadala sa email, gumamit ng two-factor code, i-reset ang nakalimutang password, at mag-log out."
+description: "Mag-sign in sa iyong B1.church member portal gamit ang password, single sign-on, o code na ipinadala sa email; gamitin ang two-factor codes, i-reset ang nakalimutang password, at mag-log out."
 ---
 
 # Pag-log In
 
 <div class="article-intro">
 
-Ang pag-log in sa B1.church ay nagbibigay sa iyo ng access sa member portal kung saan makikita mo ang mga nakatakda para sa iyo, pamamahalaan ang mga grupo, magbigay online, at gamitin ang lahat ng kagamitang inayos ng iyong simbahan. Tinatalakay ng artikulong ito kung paano mag-sign in (gamit ang password, single sign-on, o code na ipinadala sa email), mag-navigate sa iyong user menu, at mag-log out.
+Ang pag-log in sa B1.church ay nagbibigay sa iyo ng access sa member portal, kung saan makikita mo ang mga paparating para sa iyo, mapamamahalaan ang mga grupo, makakapag-give online, at magagamit ang lahat ng tool na inihanda ng iyong simbahan. Tinatalakay ng artikulong ito kung paano mag-sign in (gamit ang password, single sign-on, o code na ipinadala sa email), kung paano mag-navigate sa iyong user menu, at kung paano mag-log out.
 
 </div>
 
-## Training Video {#training-video}
+## Training Video
 
-<YouTube id="Y5dVC9D6cLs" title="Pag-log In at Pag-install ng B1.church App" next="Pag-update ng Iyong Profile at mga Abiso" nextUrl="/docs/b1-church/getting-started/editing-your-profile" />
+<YouTube id="Y5dVC9D6cLs" title="Logging In and Installing the B1.church App" next="Updating Your Profile and Notifications" nextUrl="/docs/b1-church/getting-started/editing-your-profile" />
 
 <div class="prereqs">
 <h4>Bago Ka Magsimula</h4>
 
-- Kailangan mo ng ChurchApps account. Tingnan ang [Pagsisimula](./index.md) para makagawa nito.
+- Kailangan mo ng ChurchApps account. Tingnan ang [Getting Started](./index.md) para gumawa nito.
 - Kailangan mo ang B1.church URL ng iyong simbahan (halimbawa, `https://yourchurchname.b1.church`).
 
 </div>
 
-## Paano Mag-log In {#how-to-log-in}
+## Paano Mag-log In
 
 1. Pumunta sa B1.church URL ng iyong simbahan (halimbawa, `https://yourchurchname.b1.church`).
-2. I-click ang button na **Login** sa kanang itaas ng header. Kung hindi pa naka-on ng iyong simbahan ang button na **Login** para sa website nito, pumunta na lang sa `https://yourchurchname.b1.church/login`.
-3. Ilagay ang iyong **email address** at **password**, o i-click ang **Continue with Google** o **Continue with Microsoft** kapag may alok na single sign-on. Kung ayaw mong gumamit ng password, i-click ang **Email me a code** (tingnan ang [Pag-sign In gamit ang Code na Ipinadala sa Email](#signing-in-with-an-emailed-code)).
+2. I-click ang button na **Login** sa kanang itaas na sulok ng header. Kung hindi pa naka-on ng iyong simbahan ang button na **Login** para sa website nito, pumunta na lang sa `https://yourchurchname.b1.church/login`.
+3. Ilagay ang iyong **email address** at **password**, o i-click ang **Continue with Google** o **Continue with Microsoft** kapag inaalok ang single sign-on. Kung ayaw mong gumamit ng password, i-click ang **Email me a code** sa halip (tingnan ang [Pag-sign In Gamit ang Code na Ipinadala sa Email](#signing-in-with-an-emailed-code)).
 4. I-click ang **Sign In**.
 
-Kung naka-on mo ang [two-factor sign-in](../../b1-admin/profile/managing-profile.md#two-factor-sign-in), hihingi ng code ang susunod na screen. Ilagay ang 6-digit na code mula sa iyong authenticator app, o isa sa iyong backup codes, at i-click ang **Verify Code**. Ganito rin humihingi ng code ang member portal, sa screen na **Two-factor sign-in** na may button na **Verify code** (at **Back to sign in** kung kailangan mong magsimula muli).
+Kung na-on mo ang [two-factor sign-in](../../b1-admin/profile/managing-profile.md#two-factor-sign-in), hihingin ng susunod na screen ang isang code. Ilagay ang 6-digit na code mula sa iyong authenticator app, o isa sa iyong backup code, at i-click ang **Verify Code**. Hihingin ng member portal ang code sa parehong paraan, sa screen na **Two-factor sign-in** na may button na **Verify code** (at **Back to sign in** kung kailangan mong magsimulang muli).
 
-Pagkatapos mag-sign in, ibabalik ka sa pahinang pinanggalingan mo bago ka nag-click ng login. Kung dumiretso ka sa isang pahina ng member portal habang naka-log out, awtomatiko kang ibabalik sa pahinang iyon pagkatapos mag-sign in.
+Pagkatapos mag-sign in, ibabalik ka sa pahinang pinanggalingan mo bago ka nag-click ng login. Kung direkta kang pumunta sa isang pahina ng member portal habang naka-log out, awtomatiko kang ibabalik sa pahinang iyon pagkatapos mag-sign in.
 
-## Pag-sign In Mula sa Member Portal {#signing-in-from-the-member-portal}
+## Pag-sign In Mula sa Member Portal
 
-May sariling sign-in screen ang member portal (`/mobile`). I-tap ang **Sign In** sa Home, sa pahinang **More**, o sa anumang screen na nangangailangan ng account, ilagay ang iyong email at password (ang eye icon ay nagpapakita o nagtatago ng iyong tina-type), at i-tap ang **Sign In**. Mula roon, maaari ka ring mag-tap ng **Email me a code** para mag-sign in nang walang password, **Forgot password?** para i-reset ang iyong password, o **Create an account** kung wala ka pang account. Ang Google at Microsoft sign-in ay inaalok lamang sa login page ng website. Sa alinmang screen na humihingi ng 6-digit na code, awtomatikong nagsa-submit ito kapag na-type o na-paste mo na ang lahat ng anim na digit.
+May sariling screen ng sign-in ang member portal (`/mobile`). I-tap ang **Sign In** sa Home, sa pahinang **More**, o sa anumang screen na nangangailangan ng account, ilagay ang iyong email at password (ang icon na mata ay nagpapakita o nagtatago ng iyong tinype), at i-tap ang **Sign In**. Mula rito, maaari mo ring i-tap ang **Email me a code** para mag-sign in nang hindi gumagamit ng password, ang **Forgot password?** para i-reset ang password, o ang **Create an account** kung wala ka pang account. Ang sign-in gamit ang Google at Microsoft ay nasa login page ng website lang inaalok. Kahit saan humingi ang screen ng 6-digit na code, awtomatiko itong magsusumite sa sandaling i-type o i-paste mo ang lahat ng anim na digit.
 
-Kung sumubok ka ng password sa email na walang account, sinasabi ng portal na "We couldn't find an account with that email. Want to create one?" na may button na **Register** na nagbubukas ng registration na napunan na ang email mo. Kapag nagparehistro ka, sinusuri ng portal ang email mo pagkaalis mo sa field: kung nasa talaan na ng simbahan mo ang pangalan mo, mapupunan ito at sasabihing "We found your record at" ang simbahan mo -- "Complete registration to link your account." Kung may account na para sa email, sinasabi nitong "An account already exists for this email. Please sign in instead."
+Kung susubukan mo ang password, hihingi ng sign-in code, o hihingi ng reset code para sa password sa email na walang account, sasabihin ng portal na "We couldn't find an account with that email. Want to create one?" kasama ang button na **Register** na magbubukas ng registration na napunan na ang iyong email. Kapag nagrehistro ka, sinusuri ng portal ang iyong email sa sandaling umalis ka sa field: kung nakatala ka na sa simbahan mo, mapupunan ang pangalan mo at sasabihing "We found your record at" ang simbahan mo -- "Complete registration to link your account." Kung may umiiral nang account para sa email, sasabihin nitong "An account already exists for this email. Please sign in instead."
 
-## Pag-sign In gamit ang Code na Ipinadala sa Email {#signing-in-with-an-emailed-code}
+## Pag-sign In Gamit ang Code na Ipinadala sa Email {#signing-in-with-an-emailed-code}
 
-Kung hindi mo maalala ang password mo, o ayaw mo lang itong i-type, maaari kang mag-sign in gamit ang isang one-time code na ipinadala sa email mo. Gumagana ito sa login page ng website ng simbahan mo, sa member portal, at sa login page ng B1 Admin.
+Kung hindi mo matandaan ang password mo, o ayaw mo lang itong i-type, maaari kang mag-sign in gamit ang isang beses na code na ipinadala sa iyong email. Gumagana ito sa login page ng website ng iyong simbahan, sa member portal, at sa login page ng B1 Admin.
 
-1. Sa sign-in screen, i-click ang **Email me a code**.
-2. Ilagay ang email address sa iyong ChurchApps account at i-click ang **Send Code** (**Send code** sa member portal).
-3. Tingnan ang email mo para sa **6-digit code** at ilagay ito.
+1. Sa screen ng sign-in, i-click ang **Email me a code**.
+2. Ilagay ang email address ng iyong ChurchApps account at i-click ang **Send Code** (**Send code** sa member portal).
+3. Tingnan ang iyong email para sa **6-digit na code** at ilagay ito.
 4. I-click ang **Sign In** (**Verify code** sa member portal). Naka-sign in ka na.
 
-Kung hindi pa dumarating ang code, maaari kang humiling ng iba gamit ang **Resend code** pagkatapos ng 30 segundo. Para bumalik sa password mo, i-click ang **Sign in with password** (**Back to sign in** sa member portal). Kung naka-on mo ang [two-factor sign-in](../../b1-admin/profile/managing-profile.md#two-factor-sign-in), ilalagay mo pa rin pagkatapos ang code mula sa authenticator app mo.
+Kung hindi pa dumarating ang code, maaari kang humiling ng isa pa gamit ang **Resend code** pagkalipas ng 30 segundo. Para bumalik sa password, i-click ang **Sign in with password** (**Back to sign in** sa member portal). Kung naka-on ang [two-factor sign-in](../../b1-admin/profile/managing-profile.md#two-factor-sign-in) mo, ilalagay mo pa rin pagkatapos ang code mula sa iyong authenticator app.
 
 :::info
-Isang beses lamang gumagana ang code at nag-e-expire ito pagkalipas ng 10 minuto, at pagkatapos ng limang maling subok ay kailangan mong humiling ng bago. Kapag mali o expired na ang code, makakakita ka ng mensaheng nagsasabi nito. Ang mga emailed code ay nagsa-sign in lamang sa umiiral nang account; kung wala ka pang account, [gumawa muna ng account](./index.md). Para sa seguridad mo, hindi kailanman sinasabi ng screen kung may account ang isang email address, kaya kung walang dumating na code, tingnan ang spam folder mo at ang address na na-type mo.
+Isang beses lang gagana ang code at mawawalan ito ng bisa pagkalipas ng 10 minuto, at pagkatapos ng limang maling pagsubok, kailangan mong humiling ng bago. Kung mali o nag-expire na ang code, makakakita ka ng mensaheng nagsasabi nito. Ang mga code na ipinadala sa email ay nagsa-sign in lang sa umiiral na account. Kung walang account ang email na ilalagay mo, walang code na ipapadala at sasabihin ng screen na "No account was found with that email. Please register to continue." (sa member portal, makikita mo ang prompt na **Register** na inilarawan sa itaas). [Gumawa muna ng account](./index.md), o suriin ang address na tinype mo. Kung walang dumating na code para sa address na may account, tingnan ang iyong spam folder.
 :::
 
-## Pananatiling Naka-sign In {#staying-signed-in}
+## Pananatiling Naka-sign In
 
-Nananatili kang naka-sign in sa parehong browser o naka-install na app hanggang mag-log out ka, kahit hindi ka dumalaw nang ilang panahon -- pinananatili ang iyong session nang hanggang humigit-kumulang 30 araw ng hindi paggamit. Ang pag-sign in nang isang beses ay nagpapanatili rin sa iyong naka-sign in kapag lumilipat ka sa pagitan ng website ng iyong simbahan at ng member portal (`/mobile`), kaya hindi mo kailangang mag-log in muli sa bawat lugar.
+Mananatili kang naka-sign in sa parehong browser o naka-install na app hanggang mag-log out ka, kahit hindi ka bumisita nang matagal -- itinatago ang iyong session nang hanggang humigit-kumulang 30 araw ng hindi paggamit. Ang pag-sign in nang isang beses ay nagpapanatili ring naka-sign in ka kapag lumipat ka sa pagitan ng website ng iyong simbahan at ng member portal (`/mobile`), kaya hindi mo na kailangang mag-log in muli sa bawat lugar.
 
-## Pag-access sa Member Portal {#accessing-the-member-portal}
+## Pagpunta sa Member Portal
 
-Kapag naka-log in ka na, maaari mong i-access ang member portal sa pamamagitan ng pag-click sa iyong **pangalan** sa kanang itaas ng pahina at pagpili ng **Member Portal** mula sa menu. Nasa member portal ang lahat ng personal mong kagamitan sa simbahan, kabilang ang iyong [Home dashboard](./navigating.md), [Me page](./me-page.md), [mga grupo](../groups/index.md), [pagbibigay](../giving/index.md), at marami pang iba.
+Kapag naka-log in ka na, mapupuntahan mo ang member portal sa pamamagitan ng pag-click sa iyong **pangalan** sa kanang itaas ng page at pagpili ng **Member Portal** mula sa menu. Nasa member portal ang lahat ng iyong personal na tool sa simbahan, kasama ang iyong [Home dashboard](./navigating.md), [Me page](./me-page.md), [mga grupo](../groups/index.md), [giving](../giving/index.md), at marami pa.
 
-## Ang Iyong User Menu {#your-user-menu}
+## Ang Iyong User Menu
 
-Pagkatapos mag-log in, lalabas ang iyong pangalan bilang chip sa kanang itaas. I-click ito para magbukas ng menu na may mga sumusunod na opsyon:
+Pagkatapos mag-log in, lumilitaw ang iyong pangalan bilang chip sa kanang itaas ng page. I-click ito para buksan ang menu na may mga sumusunod na opsyon:
 
 - **Member Portal** -- Pumunta sa iyong personal na member portal dashboard.
-- **Edit Profile** -- Nagbubukas ng dalawa pang pagpipilian: **Edit Account** (ang iyong login email, password, at mga setting ng two-factor, sa B1 Admin) at **Edit Church Profile** (ang iyong profile sa [direktoryo](../community/member-directory.md) ng member portal).
+- **Edit Profile** -- Nagbubukas ng dalawa pang pagpipilian: **Edit Account** (ang iyong login email, password, at mga setting ng two-factor, sa B1 Admin) at **Edit Church Profile** (ang iyong profile sa [directory](../community/member-directory.md) ng member portal).
 - **Logout** -- Mag-sign out sa iyong account.
 
-## Access ng Admin {#admin-access}
+## Access ng Admin
 
-Kung ikaw ay administrator ng simbahan na may angkop na pahintulot, makikita mo rin ang opsyong **Admin Portal** sa iyong user menu. Ang pag-click dito ay magdadala sa iyo sa B1 Admin kung saan maaari mong pamahalaan ang mga setting, tao, grupo, at content ng iyong simbahan.
+Kung ikaw ay administrator ng simbahan na may tamang permiso, makikita mo rin ang opsyong **Admin Portal** sa iyong user menu. Kapag na-click ito, dadalhin ka sa B1 Admin kung saan maaari mong pamahalaan ang mga setting, tao, grupo, at nilalaman ng iyong simbahan.
 
-## Nakalimutan ang Iyong Password {#forgot-your-password}
+## Nakalimutan ang Password
 
-Kung hindi mo maalala ang iyong password:
+Kung hindi mo matandaan ang iyong password:
 
 1. I-click ang **Forgot Password** sa login page (sa member portal, i-tap ang **Forgot password?**).
-2. Ilagay ang email address na nakatali sa iyong ChurchApps account at i-click ang **Reset** (**Send code** sa member portal).
-3. Tingnan ang iyong email para sa mensaheng may **6-digit verification code**. Valid ang code sa loob ng 15 minuto.
-4. Ilagay ang code at i-click ang **Verify Code**. Kung hindi ito dumating, maaari mong i-tap ang **Resend code** pagkatapos ng 30 segundo.
-5. Pumili ng bagong password (hindi bababa sa 8 karakter), ilagay ito muli para kumpirmahin, at i-click ang **Sign In** (**Save & sign in** sa member portal). Naka-sign in ka na gamit ang bago mong password.
+2. Ilagay ang email address na nakakabit sa iyong ChurchApps account at i-click ang **Reset** (**Send code** sa member portal).
+3. Tingnan ang iyong email para sa mensaheng may **6-digit na verification code**. Valid ang code sa loob ng 15 minuto.
+4. Ilagay ang code at i-click ang **Verify Code**. Kung hindi pa ito dumarating, maaari mong i-tap ang **Resend code** pagkalipas ng 30 segundo.
+5. Pumili ng bagong password (hindi bababa sa 8 karakter), ilagay itong muli para kumpirmahin, at i-click ang **Sign In** (**Save & sign in** sa member portal). Naka-sign in ka na gamit ang bagong password.
 
 :::tip
-Kung hindi dumating ang code sa loob ng ilang minuto, tingnan ang iyong spam folder. Pagkatapos ng limang maling pagsubok, mala-lock ang code -- humiling ng bago mula sa pahinang Forgot Password kung mangyari ito.
+Kung walang account ang email, walang code na ipapadala at sasabihin ito ng screen. Kung hindi dumating ang code sa loob ng ilang minuto, tingnan ang iyong spam folder. Pagkatapos ng limang maling pagtatangka, mai-lock ang code -- humiling ng bago mula sa pahinang Forgot Password kung mangyari ito.
 :::
 
-## Pag-log Out {#logging-out}
+## Pag-log Out
 
-Para mag-log out, i-click ang iyong **pangalan** sa kanang itaas at piliin ang **Logout**. Ma-sign out ka at ibabalik sa pampublikong site.
+Para mag-log out, i-click ang iyong **pangalan** sa kanang itaas ng page at piliin ang **Logout**. Maglo-log out ka at ibabalik sa pampublikong site.

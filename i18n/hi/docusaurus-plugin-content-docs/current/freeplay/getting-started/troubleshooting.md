@@ -1,92 +1,92 @@
 ---
-title: "FreePlay का समस्या निवारण"
-description: "FreePlay TV ऐप की सामान्य समस्याएँ ठीक करें: Offline स्क्रीन, न चलने वाला वीडियो, समाप्त हुआ pairing या sign-in कोड, खाली फ़ोल्डर, या ऐसा TV जिसका शेड्यूल खो गया।"
+title: "FreePlay की समस्याओं का समाधान"
+description: "FreePlay TV ऐप की आम समस्याएँ ठीक करें: Offline स्क्रीन, न चलने वाला वीडियो, समाप्त हो चुका पेयरिंग या साइन-इन कोड, खाली फ़ोल्डर, या ऐसा TV जिसका शेड्यूल खो गया हो।"
 ---
 
-# FreePlay का समस्या निवारण
+# FreePlay की समस्याओं का समाधान
 
 <div class="article-intro">
 
-ज़्यादातर FreePlay समस्याएँ इंटरनेट कनेक्शन, समाप्त हुए कोड, या ऐसी फ़ाइल पर आती हैं जो डाउनलोड नहीं हुई। यह पेज वे संदेश सूचीबद्ध करता है जो आप TV पर देख सकते हैं, हर एक का अर्थ क्या है, और उस पर क्या करना है।
+FreePlay की ज़्यादातर समस्याएँ इंटरनेट कनेक्शन, समाप्त हो चुके कोड, या ऐसी फ़ाइल से जुड़ी होती हैं जो डाउनलोड नहीं हुई। यह पेज उन संदेशों की सूची देता है जो आप TV पर देख सकते हैं, हर एक का अर्थ, और उसके लिए क्या करना है।
 
 </div>
 
-## TV कहता है "Offline: Internet access is currently unavailable" {#the-tv-says-offline-internet-access-is-currently-unavailable}
+## TV कहता है "You're offline" {#the-tv-says-youre-offline}
 
-यह स्क्रीन [Plan Mode](../plan-mode/index.md) में तब दिखती है जब FreePlay मौजूदा योजना लोड करने के लिए इंटरनेट तक नहीं पहुँच सकता, या जब लोड होने में कुछ सेकंड से अधिक लगते हैं।
+यह स्क्रीन [Plan Mode](../plan-mode/index.md) में तब दिखती है जब FreePlay वर्तमान प्लान लोड करने के लिए इंटरनेट तक नहीं पहुँच पाता, या लोड होने में कुछ सेकंड से अधिक समय लगता है।
 
-- यदि योजना पहले डाउनलोड हो चुकी थी, तो स्क्रीन कहती है **You can still play what was downloaded in advance.** स्टोरेज से चलाने के लिए **Start** दबाएँ।
-- यदि कुछ भी डाउनलोड नहीं हुआ है, तो वह कहती है **Nothing has been downloaded for offline play yet. Please check your connection and try again.** TV को Wi-Fi से फिर जोड़ें, फिर **Content Providers** स्क्रीन पर लौटने के लिए **Back** दबाएँ और **Today's Plan** फिर से खोलें।
+- यदि प्लान पहले डाउनलोड हुआ था, तो स्क्रीन कहती है **You can still play what was downloaded in advance.** स्टोरेज से चलाने के लिए **Play Downloaded Content** दबाएँ।
+- यदि कुछ डाउनलोड नहीं हुआ है, तो वह कहती है **Nothing has been downloaded for offline play yet. Please check your connection and try again.** TV को Wi-Fi से फिर जोड़ें, फिर ऐप पर लौटने के लिए **Back** दबाएँ और साइडबार से **Today's Plan** फिर से खोलें।
 
 :::tip
-जब इमारत का कनेक्शन अच्छा हो, तब उस सप्ताह की सामग्री डाउनलोड करें। जो कुछ आप डाउनलोड करते हैं वह रविवार को बिना इंटरनेट के चलता है। देखें [Downloads and Storage](./downloads-and-storage.md)।
+जब भवन में अच्छा कनेक्शन हो, तब सप्ताह का कंटेंट डाउनलोड कर लें। जो कुछ भी आप डाउनलोड करते हैं, वह रविवार को बिना इंटरनेट के चलता है। देखें [Downloads and Storage](./downloads-and-storage.md)।
 :::
 
-## "Video failed to load" या "Image failed to load" {#video-failed-to-load-or-image-failed-to-load}
+## "Video failed to load" या "Image failed to load"
 
-प्लेबैक के दौरान, जो फ़ाइल नहीं खुलती उसके लिए यह संदेश **Skipping to next item...** के साथ कुछ सेकंड दिखता है, फिर FreePlay अपने-आप आगे बढ़ जाता है। जो वीडियो 15 सेकंड के भीतर शुरू नहीं होता, उसके साथ भी यही होता है।
+प्लेबैक के दौरान, जो फ़ाइल नहीं खुलती वह **Skipping to next item...** के साथ यह संदेश दिखाती है, कुछ सेकंड के लिए, फिर FreePlay अपने आप आगे बढ़ जाता है। जो वीडियो 15 सेकंड में शुरू नहीं होता, उसके साथ भी यही होता है।
 
-- **डाउनलोड की गई छवि जो विफल हो** को स्टोरेज से हटा दिया जाता है, ताकि अगला डाउनलोड ताज़ा प्रति लाए। उसके provider से पाठ फिर से डाउनलोड करें।
-- **स्ट्रीम किया गया वीडियो जो विफल हो** आमतौर पर धीमे कनेक्शन का संकेत है। उसे स्ट्रीम करने के बजाय डाउनलोड करें।
-- **कैलेंडर से जुड़े TV पर**, FreePlay खराब फ़ाइल को घुमावदार सूची से हटा देता है और उसे अपने-आप फिर डाउनलोड करता है।
+- **डाउनलोड किया गया चित्र जो विफल होता है** स्टोरेज से हटा दिया जाता है, ताकि अगला डाउनलोड ताज़ा प्रति लाए। उस पाठ को उसके प्रदाता से फिर डाउनलोड करें।
+- **स्ट्रीम किया गया वीडियो जो विफल होता है** आम तौर पर धीमे कनेक्शन का संकेत है। उसे स्ट्रीम करने के बजाय डाउनलोड करें।
+- **एक TV पर जो कैलेंडर से जुड़ा है**, FreePlay खराब फ़ाइल को रोटेशन से हटा देता है और उसे अपने आप फिर डाउनलोड करता है।
 
-## "Playback failed - Press back to return" {#playback-failed---press-back-to-return}
+## "Playback failed - Press back to return"
 
-प्लेयर को ऐसी त्रुटि मिली जिससे वह उबर नहीं सका। प्लेयर से बाहर निकलने के लिए **Back** दबाएँ, फिर सामग्री फिर से खोलें। यदि वही आइटम हर बार विफल हो, तो **Settings > Downloads** से डाउनलोड हटाएँ और उसे फिर से डाउनलोड करें।
+प्लेयर को एक ऐसी त्रुटि मिली जिससे वह उबर नहीं सका। प्लेयर से बाहर निकलने के लिए **Back** दबाएँ, फिर कंटेंट को फिर से खोलें। यदि वही आइटम हर बार विफल होता है, तो **Settings > Downloads** से डाउनलोड हटाएँ और उसे फिर से डाउनलोड करें।
 
-## "The plan could not be loaded" {#the-plan-could-not-be-loaded}
+## "The plan could not be loaded"
 
-Plan Mode में, इसका अर्थ है कि TV पेयर्ड है पर दिखाने के लिए कोई योजना नहीं है। स्क्रीन जोड़ती है **Make sure a plan is scheduled for this plan type.** B1 Admin में उस योजना प्रकार के लिए कोई योजना बनाएँ या शेड्यूल करें, फिर **Try Again** दबाएँ।
+Plan Mode में, इसका अर्थ है कि TV पेयर है लेकिन दिखाने के लिए कोई प्लान नहीं है। स्क्रीन जोड़ती है **Make sure a plan is scheduled for this plan type.** B1 Admin में उस प्लान प्रकार के लिए एक प्लान बनाएँ या शेड्यूल करें, फिर **Try Again** दबाएँ।
 
-## Pairing कोड या Sign-In कोड समाप्त हो गया {#a-pairing-code-or-sign-in-code-expired}
+## पेयरिंग कोड या साइन-इन कोड समाप्त हो गया
 
-- **इस स्क्रीन को पेयर करें** कोड 15 मिनट चलते हैं। पुराना कोड खत्म होने पर FreePlay अपने-आप नया कोड दिखाता है, और आप किसी भी समय **Generate New Code** चुन सकते हैं। हमेशा वही कोड दर्ज करें जो TV अभी दिखा रहा है। देखें [स्क्रीन पेयर करना](../scheduled-mode/pairing-a-screen.md)।
-- **Provider sign-in कोड** भी समाप्त होते हैं। **Connect to** स्क्रीन **Code expires in N minutes** दिखाती है। यदि वह खत्म हो जाए, तो आपको **Authentication code expired. Please try again.** दिखता है। **Generate New Code** या **Try Again** चुनें। देखें [Providers से जुड़ना](../content-providers/connecting-providers.md)।
+- **इस स्क्रीन को कैलेंडर से पेयर करने** के कोड 15 मिनट तक चलते हैं। पुराना कोड खत्म होने पर FreePlay अपने आप नया कोड दिखाता है, और आप किसी भी समय **Generate New Code** चुन सकते हैं। हमेशा वही कोड दर्ज करें जो TV अभी दिखा रहा है। देखें [Pairing a Screen](../scheduled-mode/pairing-a-screen.md)।
+- **प्रदाता के साइन-इन कोड** भी समाप्त होते हैं। **Connect to** स्क्रीन **Code expires in N minutes** दिखाती है। यदि वह खत्म हो जाए, तो आपको **Authentication code expired. Please try again.** दिखता है। **Generate New Code** या **Try Again** चुनें। देखें [Connecting to Providers](../content-providers/connecting-providers.md)।
 - **Failed to generate pairing code** का अर्थ है कि TV इंटरनेट तक नहीं पहुँच सका। कनेक्शन जाँचें और **Try Again** चुनें।
 
 ## "Your ... connection has expired" {#connection-expired}
 
-जब TV कोई provider खोलता है और provider अपना sign-in नवीनीकृत करने से इनकार करता है, तो FreePlay **Your ... connection has expired** और **Pair this TV again to keep showing its content.** दिखाता है। उस provider की sign-in स्क्रीन पर सीधे जाने और उसे फिर से कनेक्ट करने के लिए **Pair Again** चुनें। देखें [Providers से जुड़ना](../content-providers/connecting-providers.md)।
+जब TV किसी प्रदाता को खोलता है और प्रदाता अपना साइन-इन नवीनीकृत करने से इनकार करता है, तो FreePlay **Your (provider) connection has expired** और **Pair this TV again to keep showing its content.** दिखाता है। उस प्रदाता के साइन-इन स्क्रीन पर सीधे जाने और उसे फिर से कनेक्ट करने के लिए **Pair Again** चुनें। देखें [Connecting to Providers](../content-providers/connecting-providers.md)।
 
-## FreePlay Admin में "That code didn't match a TV" {#that-code-didnt-match-a-tv-in-freeplay-admin}
+## FreePlay Admin में "That code didn't match a TV"
 
-आपके टाइप किए चार अक्षर किसी ऐसे TV से मेल नहीं खाते जो पेयर होने की प्रतीक्षा कर रहा हो। स्क्रीन पर कोड जाँचें, और सुनिश्चित करें कि वह समाप्त नहीं हुआ। यदि TV पहले ही नए कोड पर चला गया है, तो वही कोड उपयोग करें।
+आपके द्वारा टाइप किए गए चार अक्षर किसी भी उस TV से मेल नहीं खाते जो पेयर होने का इंतज़ार कर रहा है। स्क्रीन पर दिया कोड जाँचें, और सुनिश्चित करें कि वह समाप्त नहीं हुआ है। यदि TV पहले ही एक नए कोड पर चला गया है, तो वही कोड उपयोग करें।
 
-## फ़ोल्डर में "No content available" {#no-content-available-in-a-folder}
+## फ़ोल्डर में "No content available"
 
-फ़ोल्डर खाली है, या provider ने कुछ नहीं लौटाया। स्क्रीन **Try Different Folder** सुझाती है। एक स्तर ऊपर जाने और कोई दूसरा फ़ोल्डर चुनने के लिए **Back** दबाएँ। यदि साइन-इन माँगने वाला provider हर जगह खाली फ़ोल्डर दिखाए, तो उसे डिस्कनेक्ट करें और **Settings > Providers** से फिर साइन इन करें।
+फ़ोल्डर खाली है, या प्रदाता ने कुछ नहीं लौटाया। स्क्रीन कहती है **This folder is empty. Press Back to choose another.** एक स्तर ऊपर जाने और दूसरा फ़ोल्डर चुनने के लिए **Back** दबाएँ। यदि साइन-इन की ज़रूरत वाला प्रदाता हर जगह खाली फ़ोल्डर दिखाता है, तो उसे डिस्कनेक्ट करें और **Settings > Providers** से फिर साइन इन करें।
 
 :::info
-**GO! Curriculum** केवल वही आयु-समूह और वीडियो सूचीबद्ध करता है जो आपकी Go सदस्यता में शामिल हैं। बिना सदस्यता वाला लॉगिन खाली लाइब्रेरी देखता है। Small Group गाइड केवल टेक्स्ट हैं और TV पर छोड़ दिए जाते हैं।
+**GO! Curriculum** केवल वही आयु-समूह और वीडियो सूचीबद्ध करता है जो आपकी Go सदस्यता में हैं। बिना सदस्यता वाला लॉगिन खाली लाइब्रेरी देखता है। Small Group गाइड केवल टेक्स्ट वाले हैं और TV पर छोड़ दिए जाते हैं।
 :::
 
-## Provider कार्ड पर "Coming Soon" लिखा है {#a-provider-card-says-coming-soon}
+## प्रदाता कार्ड पर "Coming Soon" लिखा है
 
-वह provider FreePlay के इस वर्शन में अभी उपलब्ध नहीं है। उसे चुनने पर केवल **Coming Soon** संदेश दिखता है।
+वह प्रदाता FreePlay के इस संस्करण में अभी उपलब्ध नहीं है। उसे चुनने पर केवल एक **Coming Soon** संदेश दिखता है।
 
-## पेयर्ड TV पर "Nothing is scheduled right now" दिखता है {#a-paired-tv-shows-nothing-is-scheduled-right-now}
+## पेयर किया हुआ TV "Nothing is scheduled right now" दिखाता है
 
-TV एक कैलेंडर से पेयर्ड है, पर इस क्षण के लिए कुछ शेड्यूल नहीं है और स्क्रीन ग्रुप में कोई डिफ़ॉल्ट लूप नहीं है। FreePlay Admin में शेड्यूल जोड़ें या डिफ़ॉल्ट लूप सेट करें। देखें [कैलेंडर शेड्यूल करना](../scheduled-mode/scheduling-the-calendar.md)। TV लगभग 10 मिनट में बदलाव उठा लेता है, या FreePlay रीस्टार्ट करने पर तुरंत।
+TV किसी कैलेंडर से पेयर है, लेकिन इस क्षण के लिए कुछ भी शेड्यूल नहीं है और कैलेंडर में कोई डिफ़ॉल्ट लूप नहीं है। FreePlay Admin में एक इवेंट जोड़ें या डिफ़ॉल्ट लूप सेट करें। देखें [Scheduling the Calendar](../scheduled-mode/scheduling-the-calendar.md)। TV बदलाव लगभग 5 मिनट के भीतर पकड़ लेता है, या FreePlay को फिर से शुरू करने पर तुरंत।
 
-## पेयर्ड TV "Downloading X of Y files" पर अटका है {#a-paired-tv-is-stuck-on-downloading-x-of-y-files}
+## पेयर किया हुआ TV "Downloading X of Y files" पर अटका है
 
-TV को जिस सामग्री की ज़रूरत है, उसका डाउनलोड पूरा नहीं हुआ है। सुनिश्चित करें कि वह ऑनलाइन है और उसके पास खाली स्टोरेज है। यदि FreePlay Admin स्क्रीन के लिए **N files missing** दिखाता है, तो देखें [Downloads and Storage](./downloads-and-storage.md) कि कम स्टोरेज डाउनलोड को कैसे रोकता है।
+TV को जो कंटेंट चाहिए, उसका डाउनलोड पूरा नहीं हुआ है। सुनिश्चित करें कि वह ऑनलाइन है और उसके पास खाली स्टोरेज है। यदि FreePlay Admin उस स्क्रीन के लिए **N files missing** दिखाता है, तो देखें [Downloads and Storage](./downloads-and-storage.md) कि कम स्टोरेज डाउनलोड को कैसे रोकता है।
 
-## पेयर्ड TV फिर से pairing कोड दिखाने लगा {#a-paired-tv-went-back-to-showing-a-pairing-code}
+## पेयर किया हुआ TV वापस पेयरिंग कोड दिखाने लगा
 
-किसी ने FreePlay Admin में स्क्रीन को अनपेयर कर दिया है, या उसका pairing हटा दिया गया है। **Screens** पेज से उसे फिर से पेयर करें। देखें [स्क्रीन पेयर करना](../scheduled-mode/pairing-a-screen.md)।
+किसी ने FreePlay Admin में स्क्रीन को अनपेयर कर दिया है, या उसकी पेयरिंग हटा दी गई है। **Screens** पेज से उसे फिर से पेयर करें। देखें [Pairing a Screen](../scheduled-mode/pairing-a-screen.md)।
 
-## FreePlay गलत स्क्रीन पर खुला {#freeplay-opened-to-the-wrong-screen}
+## FreePlay गलत स्क्रीन पर खुला
 
-- कैलेंडर से पेयर्ड TV हमेशा शेड्यूल किए गए प्लेयर पर खुलता है, और जब भी FreePlay फ़ोरग्राउंड में लौटता है तब उसी पर वापस आता है। इसके बजाय सामग्री ब्राउज़ करने के लिए, प्लेयर में **Select** दबाएँ और **Browse Content** चुनें। देखें [TV पर शेड्यूल्ड प्लेबैक](../scheduled-mode/scheduled-playback.md)।
-- जो TV पेयर्ड नहीं है, वह पहले जुड़े provider की लाइब्रेरी पर खुलता है, या कुछ भी जुड़ा न होने पर **Content Providers** स्क्रीन पर।
+- एक TV जो कैलेंडर से पेयर है, हमेशा शेड्यूल्ड प्लेयर पर खुलता है, और जब भी FreePlay फ़ोरग्राउंड में वापस आता है, वह उसी पर लौटता है। कंटेंट ब्राउज़ करने के लिए, प्लेयर में **Select** दबाएँ और **Browse Content** चुनें। देखें [Scheduled Playback on the TV](../scheduled-mode/scheduled-playback.md)
+- एक TV जो पेयर नहीं है, वह पहले कनेक्टेड प्रदाता की लाइब्रेरी पर खुलता है, या कुछ भी कनेक्ट न होने पर **Providers** स्क्रीन पर
 
-## अपना FreePlay वर्शन खोजना {#finding-your-freeplay-version}
+## अपना FreePlay संस्करण ढूँढना
 
-सहायता पूछ सकती है कि किसी TV पर FreePlay का कौन सा वर्शन चल रहा है। **Settings > Providers** खोलें। वर्शन **Content Providers** स्क्रीन के ऊपर-दाईं ओर दिखता है, जैसे **v1.5.1**। Plan Mode में, योजना डाउनलोड स्क्रीन पर भी यह दिखता है। कैलेंडर से पेयर्ड TV के लिए, FreePlay Admin उस स्क्रीन के **Device** अनुभाग में **App version** सूचीबद्ध करता है।
+सहायता टीम पूछ सकती है कि किसी TV पर FreePlay का कौन सा संस्करण चल रहा है। **Settings > Providers** खोलें। संस्करण **Providers** स्क्रीन के ऊपर-दाईं ओर दिखता है, जैसे **v1.5.1**। Plan Mode में, प्लान डाउनलोड स्क्रीन भी इसे दिखाती है। किसी कैलेंडर से पेयर TV के लिए, FreePlay Admin स्क्रीन के **Device** खंड में **App version** सूचीबद्ध करता है।
 
-## संबंधित लेख {#related-articles}
+## संबंधित लेख
 
-- **[Getting Started](./index.md)** - इंस्टॉलेशन और रिमोट नियंत्रण
-- **[Downloads and Storage](./downloads-and-storage.md)** - TV पर सहेजी गई सामग्री प्रबंधित करें
-- **[Connecting to Providers](../content-providers/connecting-providers.md)** - किसी provider में फिर से साइन इन करें
+- **[Getting Started](./index.md)** - इंस्टॉलेशन और रिमोट कंट्रोल
+- **[Downloads and Storage](./downloads-and-storage.md)** - TV पर सहेजी गई चीज़ों का प्रबंधन
+- **[Connecting to Providers](../content-providers/connecting-providers.md)** - किसी प्रदाता में फिर से साइन इन करें

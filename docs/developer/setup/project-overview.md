@@ -20,7 +20,7 @@ ChurchApps consists of approximately 20 independent repositories, each published
 
 ## Backend APIs
 
-All APIs are built with Node.js, Express, and TypeScript, and are deployed to AWS Lambda via Serverless Framework.
+All APIs are built with Node.js, Express, and TypeScript, and are deployed to AWS Lambda with a CloudFormation template and deploy script.
 
 | Project | Purpose | Dev Port | Database |
 |---------|---------|----------|----------|

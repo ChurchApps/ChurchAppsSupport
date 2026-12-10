@@ -1,96 +1,96 @@
 ---
-title: "Guida: Genera le ricevute annuali delle donazioni"
-description: "In B1 Admin, completa le registrazioni delle donazioni dell'anno, verifica le impostazioni fiscali dei fondi e genera le ricevute di donazione detraibili per ogni donatore."
+title: "Guida: generare i report delle donazioni di fine anno"
+description: "In B1 Admin, completa i registri delle donazioni dell'anno, verifica le impostazioni fiscali dei fondi e genera gli estratti conto delle donazioni deducibili per ogni donatore."
 ---
 
-# Genera le ricevute annuali delle donazioni
+# Generare i report delle donazioni di fine anno
 
 <div class="article-intro">
 
-Segui il processo di fine anno per completare le registrazioni delle donazioni, verificare le impostazioni dei fondi e generare le ricevute di donazione detraibili per ogni donatore. Di solito si fa a inizio gennaio per l'anno solare precedente. Se l'anno fiscale della tua chiesa inizia in un altro mese, imposta **Inizio anno di riferimento** (Passaggio 4) ed esegui questo processo dopo la chiusura di quell'anno.
+Ti guida nel processo di fine anno: completare i registri delle donazioni, verificare le impostazioni dei fondi e generare gli estratti conto delle donazioni deducibili per ogni donatore. Di solito si svolge all'inizio di gennaio per l'anno solare precedente. Se l'anno fiscale della tua chiesa inizia in un altro mese, imposta **Anno dell'estratto conto inizia a** (Passo 4) ed esegui questo processo dopo la chiusura di quell'anno.
 
 </div>
 
 <div class="prereqs">
 <h4>Prima di iniziare</h4>
 
-- Account B1 Admin con accesso alla gestione finanziaria
+- Un account B1 Admin con accesso alle finanze
 - Donazioni registrate durante l'anno (online tramite Stripe e/o inserite manualmente)
-- Accesso al tuo account Stripe, se accetti donazioni online
+- Accesso al tuo account Stripe se accetti donazioni online
 
 </div>
 
-## Passaggio 1: Importa le ultime transazioni Stripe {#step-1-import-final-stripe-transactions}
+## Passo 1: importare le ultime transazioni online
 
-Assicurati che tutte le donazioni online di fine anno siano nel sistema.
+Assicurati che tutte le donazioni online della fine dell'anno siano nel tuo sistema.
 
-Segui la guida [Importazione da Stripe](../donations/stripe-import.md) per:
+Segui la guida [Importa donazioni mancanti](../donations/stripe-import.md) per:
 
-1. Nel [menu Jump](../introduction.md#getting-around-with-the-jump-menu), scegli **Donazioni > Importazione Stripe** (compare solo se il tuo fornitore di donazioni è Stripe)
-2. Imposta la **Data di inizio** e la **Data di fine** per coprire la fine dell'anno (ad esempio, dal 1° al 31 dicembre)
-3. Clicca prima su **Anteprima** per controllare, poi su **Importa mancanti** per completare l'operazione
+1. Nel [menu Jump](../introduction.md#getting-around-with-the-jump-menu), scegli **Donazioni > Importa donazioni mancanti** (compare solo quando il tuo provider di donazioni è Stripe o Kingdom Funding)
+2. Imposta **Data di inizio** e **Data di fine** per coprire la fine dell'anno (ad es. dal 1° al 31 dicembre)
+3. Clicca prima su **Anteprima** per verificare, poi su **Importa mancanti** per completare
 
 :::warning
-Esegui questa importazione prima di generare le ricevute. Le transazioni che non hai importato non compariranno nelle ricevute dei donatori.
+Esegui questa importazione prima di generare gli estratti conto. Le transazioni che non hai importato non compariranno negli estratti conto dei donatori.
 :::
 
-## Passaggio 2: Controlla i report sulle donazioni {#step-2-review-donation-reports}
+## Passo 2: verificare i report delle donazioni
 
-Verifica che le registrazioni siano corrette prima di generare le ricevute.
+Controlla che i tuoi registri siano accurati prima di generare gli estratti conto.
 
-Segui la guida [Report sulle donazioni](../donations/donation-reports.md) per:
+Segui la guida [Report delle donazioni](../donations/donation-reports.md) per:
 
-1. Nel menu Jump, scegli **Donazioni > Riepilogo**, imposta la **Data di inizio** e la **Data di fine** in **Filtra report** sull'intero anno, e clicca su **Esegui report**
-2. Controlla i totali per fondo e confrontali con gli estratti conto bancari per individuare eventuali discrepanze. Clicca su **Opzioni di download** e scegli **Riepilogo** per ottenere un CSV
-3. Se necessario, apri i singoli lotti in **Donazioni > Lotti** per verificare i dettagli di ogni donatore
+1. Nel menu Jump, scegli **Donazioni > Riepilogo**, imposta **Data di inizio** e **Data di fine** in **Filtra report** sull'intero anno, e clicca su **Esegui report**
+2. Controlla i totali per fondo e confrontali con gli estratti conto bancari per individuare eventuali discrepanze. Clicca su **Opzioni di download** e scegli **Riepilogo** per un CSV
+3. Apri i singoli lotti in **Donazioni > Lotti** per verificare i dettagli per donatore, se necessario
 
-## Passaggio 3: Verifica lo stato fiscale dei fondi {#step-3-verify-fund-tax-status}
+## Passo 3: verificare lo stato fiscale dei fondi
 
-Assicurati che l'impostazione di detraibilità di ciascun fondo sia corretta, così le ricevute saranno accurate.
+Assicurati che l'impostazione di deducibilità fiscale di ogni fondo sia corretta, così gli estratti conto sono accurati.
 
 Segui la guida [Fondi](../donations/funds.md) per:
 
 1. Nel menu Jump, scegli **Donazioni > Fondi** e controlla lo **Stato fiscale** di ogni fondo
-2. Clicca su **Modifica** su un fondo per cambiare l'impostazione **Detraibile fiscalmente**
+2. Clicca su **Modifica** su un fondo per cambiare la sua impostazione **Deducibile fiscalmente**
 
 :::info
-Nelle ricevute compaiono solo le donazioni destinate a fondi contrassegnati come detraibili. Se un fondo dovrebbe essere detraibile ma non è contrassegnato come tale, aggiornalo prima di generare le ricevute.
+Solo le donazioni a fondi contrassegnati come deducibili fiscalmente compaiono negli estratti conto delle donazioni. Se un fondo dovrebbe essere deducibile ma non è contrassegnato così, aggiornalo prima di generare gli estratti conto.
 :::
 
-## Passaggio 4: Genera le ricevute di donazione {#step-4-generate-giving-statements}
+## Passo 4: generare gli estratti conto delle donazioni
 
-Crea le ricevute ufficiali per i tuoi donatori.
+Crea gli estratti conto ufficiali delle donazioni per i tuoi donatori.
 
-Segui la guida [Ricevute di donazione](../donations/giving-statements.md) per:
+Segui la guida [Estratti conto delle donazioni](../donations/giving-statements.md) per:
 
-1. Nel menu Jump, scegli **Donazioni > Ricevute di donazione**
-2. Clicca su **Formato ricevuta** e controlla le [impostazioni della ricevuta](../donations/giving-statements.md#statement-settings) prima di stampare: **Codice fiscale** e **Indirizzo dell'organizzazione** (stampati sulla ricevuta Standard quando sono compilati), **Dichiarazione fiscale** (il tuo testo al posto della frase standard "nessun bene o servizio") e **Inizio anno di riferimento** (gennaio, a meno che il tuo anno fiscale inizi in un altro mese). Le chiese in Canada, Australia o Nuova Zelanda possono anche cambiare **Formato ricevuta** nel modello ufficiale di ricevuta del loro paese
-3. Torna alla pagina Ricevute di donazione, seleziona l'**Anno** e controlla le statistiche di riepilogo
+1. Nel menu Jump, scegli **Donazioni > Estratti conto delle donazioni**
+2. Clicca su **Formato dell'estratto conto** e controlla le [impostazioni dell'estratto conto](../donations/giving-statements.md#statement-settings) prima di stampare: **Codice fiscale** e **Indirizzo dell'organizzazione** (stampati sull'estratto Standard quando compilati), **Avviso fiscale** (il tuo testo al posto della frase standard "nessun bene o servizio"), e **Anno dell'estratto conto inizia a** (gennaio, a meno che l'anno fiscale della tua chiesa non inizi in un altro mese). Le chiese in Canada, Australia o Nuova Zelanda possono anche passare il **Formato dell'estratto** al layout ufficiale di ricevuta del loro paese
+3. Torna alla pagina Estratti conto delle donazioni, seleziona l'**Anno** e controlla le statistiche di riepilogo
 4. Scegli il metodo di download:
-   - **Scarica ZIP** — file CSV individuali, uno per donatore
-   - **Stampa tutto** — vista stampabile con ogni ricevuta su una pagina nuova, con il logo della chiesa in alto (se ne hai caricato uno)
+   - **Scarica ZIP** -- singoli file CSV, uno per donatore
+   - **Stampa tutto** -- vista stampabile con ogni estratto su una nuova pagina, con il logo della tua chiesa in alto (se ne hai caricato uno)
 
 :::tip
-Genera le ricevute a inizio gennaio, quando le registrazioni sono ancora fresche. Così hai tempo di risolvere eventuali problemi prima di spedirle.
+Genera gli estratti conto all'inizio di gennaio, mentre i registri sono ancora freschi. Così hai tempo di correggere eventuali problemi prima di spedirli.
 :::
 
-## Passaggio 5: Consegna le ricevute ai donatori {#step-5-distribute-to-donors}
+## Passo 5: consegnare ai donatori
 
-Fai arrivare le ricevute nelle mani dei tuoi donatori.
+Fai arrivare gli estratti conto nelle mani dei tuoi donatori.
 
-1. Stampa e spedisci le ricevute, oppure invia via email i singoli CSV ai donatori
-2. I membri possono anche consultare la propria cronologia delle donazioni e stampare le ricevute su [B1.church o nell'app B1](../../b1-church/giving/donation-history.md)
+1. Stampa e spedisci gli estratti conto, oppure invia via email i singoli CSV ai donatori
+2. I membri possono anche visualizzare la propria cronologia delle donazioni e stampare gli estratti conto su [B1.church o nell'app B1](../../b1-church/giving/donation-history.md)
 
-## Hai finito! {#youre-done}
+## Hai finito!
 
-Le tue ricevute annuali delle donazioni sono complete. I donatori hanno le loro ricevute detraibili e le registrazioni finanziarie dell'anno sono chiuse.
+I tuoi report delle donazioni di fine anno sono completi. I donatori hanno i loro estratti conto deducibili fiscalmente, e i registri finanziari sono chiusi per l'anno.
 
-## Articoli correlati {#related-articles}
+## Articoli correlati
 
-- [Importazione da Stripe](../donations/stripe-import.md) — importa le transazioni online
-- [Report sulle donazioni](../donations/donation-reports.md) — consulta andamento e totali delle donazioni
-- [Fondi](../donations/funds.md) — gestisci i fondi e le impostazioni di detraibilità
-- [Ricevute di donazione](../donations/giving-statements.md) — genera le ricevute di fine anno, e scopri [cosa c'è in una ricevuta](../donations/giving-statements.md#whats-on-a-statement)
-- [Registrare le donazioni](../donations/recording-donations.md) — inserisci manualmente donazioni in contanti o con assegno
-- [Cronologia donazioni (web)](../../b1-church/giving/donation-history.md) — vista self-service per i membri
+- [Importa donazioni mancanti](../donations/stripe-import.md) — importare le transazioni online
+- [Report delle donazioni](../donations/donation-reports.md) — visualizzare andamenti e totali delle donazioni
+- [Fondi](../donations/funds.md) — gestire i fondi e le impostazioni di deducibilità fiscale
+- [Estratti conto delle donazioni](../donations/giving-statements.md) — generare gli estratti di fine anno, e vedere [cosa c'è in un estratto](../donations/giving-statements.md#whats-on-a-statement)
+- [Registrare le donazioni](../donations/recording-donations.md) — inserire manualmente donazioni in contanti/assegno
+- [Cronologia delle donazioni (Web)](../../b1-church/giving/donation-history.md) — vista self-service per i membri
 - [Guida alla configurazione delle donazioni online](./online-giving.md) — configurazione iniziale di Stripe e delle donazioni

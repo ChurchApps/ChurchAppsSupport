@@ -1,68 +1,68 @@
 ---
-title: "Stripe-import"
-description: "Hent Stripe-gaver inn i B1 Admin med en import som viser forhåndsvisning først og markerer hver belastning som ny, allerede importert eller hoppet over før du bekrefter."
+title: "Importer manglende gaver"
+description: "Hent inn Stripe- eller Kingdom Funding-gaver som aldri nådde B1 Admin, til registreringene dine med en import som viser forhåndsvisning først og merker hver enkelt som ny, allerede importert eller hoppet over."
 ---
 
-# Stripe-import
+# Importer manglende gaver
 
 <div class="article-intro">
 
-Hvis du tar imot nettgaver via Stripe, lar verktøyet Stripe-import deg hente disse transaksjonene inn i B1 Admin, slik at alle giving-data ligger på ett sted. Dette er særlig nyttig for å fange opp transaksjoner som ikke ble synkronisert automatisk.
+Hvis du tar imot online gaver via Stripe eller Kingdom Funding, lar verktøyet Importer manglende gaver deg hente inn gaver som betalingsleverandøren din mottok, men som B1 Admin aldri registrerte, slik at alle gavedataene dine ligger på ett sted. Dette er spesielt nyttig for å fange opp transaksjoner som ikke ble synkronisert automatisk.
 
 </div>
 
 <div class="prereqs">
 <h4>Før du begynner</h4>
 
-- Fullfør [oppsettet for nettbasert giving](online-giving-setup.md) for å koble Stripe-kontoen din til B1 Admin. Menypunktet **Stripe Import** og knappen på siden Batches vises bare når menighetens giveløsning er Stripe, og bare for personer som kan redigere gaver
-- Kontroller at du har gaver i Stripe-dashbordet for datoperioden du vil importere
+- Fullfør [Oppsett av online gaver](online-giving-setup.md) for å koble Stripe eller Kingdom Funding til B1 Admin. Menyelementet **Importer manglende gaver** og lenken på siden Batcher vises bare når menighetens gaveleverandør er Stripe eller Kingdom Funding, og bare for personer som kan redigere gaver
+- Kontroller at du har gaver i Stripe- eller Kingdom Funding-dashbordet for datoperioden du vil importere
 
 </div>
 
-## Slik fungerer det {#how-it-works}
+## Slik fungerer det
 
-Importen bruker en arbeidsflyt i to trinn: først forhåndsviser du hva som ville blitt importert, deretter bekrefter du importen. Denne tørrkjøringen lar deg gjennomgå alt før det opprettes noen data.
+Importprosessen bruker en arbeidsflyt i to steg: først forhåndsviser du hva som ville blitt importert, og deretter bekrefter du importen. Denne tørrkjøringen lar deg gå gjennom alt før det opprettes noen data.
 
-## Importere transaksjoner {#importing-transactions}
+## Importere transaksjoner
 
-1. I **B1 Admin** går du til **Donations > Stripe Import**. (Du kan også klikke **Import missing Stripe transactions** øverst på siden **Batches**.)
-2. Siden **Import Stripe Transactions** åpnes.
-3. Under **Select Date Range** angir du **Start Date** og **End Date** for transaksjonene du vil importere. Perioden starter 1. januar i år og går til i dag.
-4. Klikk **Preview** for å kjøre en tørrkjøring. **Import Missing** forblir deaktivert til en forhåndsvisning finner nye transaksjoner, og hvis du endrer en av datoene, fjernes forhåndsvisningen, slik at du må forhåndsvise den nye perioden først.
+1. I **B1 Admin** går du til **Gaver > Importer manglende gaver**. (Du kan også klikke **Importer manglende gaver** øverst på siden **Batcher**.)
+2. Siden **Importer manglende gaver** åpnes.
+3. Under **Velg datoperiode** angir du **Startdato** og **Sluttdato** for transaksjonene du vil importere. Perioden starter 1. januar i år og går til i dag.
+4. Klikk **Forhåndsvisning** for å kjøre en tørrkjøringskontroll. **Importer manglende** er deaktivert til en forhåndsvisning finner nye transaksjoner, og hvis du endrer en av datoene, fjernes forhåndsvisningen, slik at du må forhåndsvise den nye perioden først.
 
-## Gjennomgå forhåndsvisningen {#reviewing-the-preview}
+## Gå gjennom forhåndsvisningen
 
-Forhåndsvisningen lister hver Stripe-hendelse med **Event ID**, **Type**, **Amount**, **Date** og en **Status**:
+Forhåndsvisningen viser hver transaksjon med **Hendelses-ID** (Stripe-hendelsen, eller Kingdom Funding-transaksjons-ID-en), **Type**, **Beløp**, **Dato** og en **Status**:
 
-- **New** – denne transaksjonen er ikke importert ennå og vil bli med hvis du fortsetter.
-- **Already Imported** – denne transaksjonen finnes allerede i B1 Admin og hoppes over. B1 finner treff på tre måter: Stripe-hendelsen er allerede behandlet, transaksjons-ID-en for belastningen står på en gave (slik gjenkjennes bankgaver som gjøres opp flere dager senere; kolonnen **Notes** sier «Matched existing donation by transaction id»), eller en gave med samme beløp, dato og giver finnes allerede («Matched existing donation by amount/date/person»).
-- **Skipped** – en belastning som tilhører en gjentakende gave. Stripe rapporterer disse to ganger, én gang som belastning og én gang som betalt faktura; B1 registrerer fakturaen, så belastningen hoppes over med notatet «Subscription event - handled by invoice.paid». Refusjoner og mislykkede belastninger vises ikke i det hele tatt.
+- **Ny** -- denne transaksjonen er ikke importert ennå, og den vil bli tatt med hvis du fortsetter.
+- **Allerede importert** -- denne transaksjonen finnes allerede i B1 Admin, og den hoppes over. B1 samsvarer på tre måter: hendelsen eller transaksjonen er allerede behandlet, transaksjons-ID-en står på en gave (slik gjenkjennes banke-gaver som gjør opp flere dager senere; kolonnen **Notater** sier "Samsvarte med eksisterende gave etter transaksjons-ID"), eller en gave med samme beløp, dato og giver finnes allerede ("Samsvarte med eksisterende gave etter beløp/dato/person").
+- **Hoppet over** -- (kun Stripe) en belastning som hører til en gjentakende gave. Stripe rapporterer disse to ganger, én gang som belastning og én gang som betalt faktura; B1 registrerer fakturaen, så belastningen hoppes over med notatet "Abonnementshendelse - håndtert av invoice.paid". Kingdom Funding rapporterer hver gjentakende belastning én gang, så ingenting hoppes over. Refusjoner og mislykkede belastninger vises ikke i det hele tatt.
 
-Et sammendrag øverst viser **Total** antall hendelser og hvor mange som er **New**, **Already Imported** og **Skipped**. Hvis en hendelse ikke kunne leses, vises et antall **Errors**, og radens melding vises i kolonnen **Notes**.
+Et sammendrag øverst viser det totale **Totalt** antallet hendelser, og hvor mange som er **Nye**, **Allerede importert** og **Hoppet over**. Hvis en hendelse ikke kunne leses, vises et antall **Feil**, og hendelsens rad viser meldingen i kolonnen **Notater**.
 
 :::info
-Forhåndsvisningen oppretter ikke noen registreringer. Den er en skrivebeskyttet kontroll, slik at du kan se hva som vil skje før du forplikter deg.
+Forhåndsvisningssteget oppretter ikke noen poster. Det er en skrivebeskyttet kontroll, slik at du kan verifisere hva som vil skje før du bekrefter.
 :::
 
-## Fullføre importen {#completing-the-import}
+## Fullføre importen
 
-1. Gå gjennom resultatene i forhåndsvisningen og summene i sammendraget.
-2. Klikk **Import Missing** for å importere alle transaksjoner som er merket som **New**.
-3. Når importen er fullført, endres listen til **Import Results**: hver transaksjon som ble lagt til, viser **Imported**, og sammendraget får et tall for **Imported**. En transaksjon som ikke kunne lagres, viser **Error** med årsaken i **Notes**; de andre importeres likevel.
+1. Gå gjennom forhåndsvisningsresultatene og sammendragstallene.
+2. Klikk **Importer manglende** for å importere alle transaksjoner merket **Ny**.
+3. Når importen er ferdig, blir listen **Importresultater**: hver transaksjon som ble lagt til, viser **Importert**, og sammendraget legger til et antall **Importert**. En transaksjon som ikke kunne lagres, viser **Feil** med årsaken i **Notater**; resten blir likevel importert.
 
-Importerte gaver registreres under personen som er koblet til Stripe-kunden (eller som anonyme når det ikke finnes noen), i gjeldende batch, og uten navn i **Entered by**.
+Importerte gaver registreres på personen som er koblet til Stripe-kunden eller Kingdom Funding-betalingsmetoden som er lagret (eller som anonyme når det ikke finnes noen, slik at du kan tilordne giveren etterpå), i gjeldende batch, og uten navn i **Registrert av**. En Kingdom Funding-gave går til fondene for giverens gjentakende gave når de har en, og til Generelt fond ellers.
 
-## Tips for bruk av Stripe-import {#tips-for-using-stripe-import}
+## Tips for å bruke Importer manglende gaver
 
-- Kjør importen jevnlig (ukentlig eller månedlig) for å holde registreringene dine oppdatert.
-- Hvis en transaksjon vises som **Already Imported**, betyr det at B1 Admin allerede har en tilsvarende registrering – ingen handling er nødvendig.
-- Bruk filteret for datoperioden for å fokusere på en bestemt periode hvis du leter etter bestemte transaksjoner.
+- Kjør importen regelmessig (ukentlig eller månedlig) for å holde registreringene dine oppdatert.
+- Hvis en transaksjon vises som **Allerede importert**, betyr det at B1 Admin allerede har en samsvarende registrering -- ingen handling er nødvendig.
+- Bruk filteret for datoperiode for å fokusere på en bestemt periode hvis du leter etter bestemte transaksjoner.
 
 :::tip
-Etter importen besøker du siden [Batcher](batches.md) for å kontrollere at de importerte gavene vises riktig, og at summene stemmer med det du ser i Stripe-dashbordet.
+Etter importen går du til siden [Batcher](batches.md) for å kontrollere at de importerte gavene vises riktig, og at summene samsvarer med det du ser i Stripe- eller Kingdom Funding-dashbordet.
 :::
 
-## Neste steg {#next-steps}
+## Neste steg
 
-- Sjekk [Gaverapporter](donation-reports.md) for å se de importerte transaksjonene sammen med resten av giving-dataene dine
-- Kontroller at importerte gaver er tilordnet riktige [fond](funds.md), slik at [gaveoversikter](giving-statements.md) blir riktige
+- Sjekk [Gaverapporter](donation-reports.md) for å se de importerte transaksjonene sammen med andre gavedata
+- Sørg for at importerte gaver er tilordnet riktige [fond](funds.md) for nøyaktige [årsoppgaver for gaver](giving-statements.md)

@@ -28,7 +28,7 @@ The **Messages** page lists your conversations, newest first. Each row shows the
 ## Starting a Conversation
 
 1. Tap **New message** on the Messages page (or **New message** in the bell panel, or the add-person icon at the top of an open conversation). The **New Message** screen says "Pick someone from the directory".
-2. Your **Recent** contacts are listed first. To find someone else, type their name in **Search for a person to message** and pick them from **Matches** ("No matches found." if nobody matches).
+2. Your **Recent** contacts are listed first. To find someone else, type their name in **Search for a person to message** and pick them from **Matches** ("No matches found." if nobody matches). People marked **Inactive** or **Deceased** in B1 Admin are not listed.
 3. Type your message and tap the send button.
 
 You can also start a conversation from someone's profile in the [member directory](./member-directory.md#viewing-a-member-profile) by tapping **Message**.

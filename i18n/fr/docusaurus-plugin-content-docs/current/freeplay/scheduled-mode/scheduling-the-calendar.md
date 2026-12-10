@@ -1,101 +1,127 @@
 ---
 title: "Planifier le calendrier"
-description: "Configurez un calendrier hebdomadaire ou ponctuel dans le Calendrier de FreePlay Admin pour diffuser des listes de lecture, des plans de service ou des dossiers de fournisseur sur vos groupes d'écrans, avec des boucles par défaut en secours."
+description: "Ajoutez des calendriers dans FreePlay Admin, associez-leur des écrans et planifiez des événements hebdomadaires ou uniques qui diffusent des listes de lecture, des plans de service ou des dossiers de fournisseur, avec une boucle par défaut entre les événements."
 ---
 
 # Planifier le calendrier
 
 <div class="article-intro">
 
-La page **Calendrier** de FreePlay Admin contrôle ce que chaque groupe d'écrans diffuse et à quel moment. Ajoutez une planification pour une liste de lecture, un plan de service ou un dossier de fournisseur, et réglez-la pour qu'elle se répète chaque semaine ou qu'elle ne joue qu'une fois. Lorsque rien n'est planifié, la boucle par défaut du groupe est diffusée.
+La page **Calendars** de FreePlay Admin détermine ce que vos écrans diffusent et à quel moment. Chaque calendrier est un planning hebdomadaire, généralement destiné à un seul lieu, comme le hall d'accueil ou l'espace enfants, et chaque écran associé diffuse ce qui figure dans ce calendrier. Ajoutez un événement pour une liste de lecture, un plan de service ou un dossier de fournisseur, et réglez-le pour qu'il se répète chaque semaine ou ne soit diffusé qu'une fois. Entre les événements, la boucle par défaut du calendrier est diffusée.
 
 </div>
+
+## Vidéo de formation
+
+<YouTube id="DwXM9T9q3OU" title="Scheduling the Calendar in FreePlay" next="Setting Up FreePlay on Your TV" nextUrl="/docs/freeplay/getting-started" />
 
 <div class="prereqs">
 <h4>Avant de commencer</h4>
 
-- Créez au moins un groupe d'écrans. Voir [Gérer les écrans et les groupes](./managing-screens.md#screen-groups)
-- [Créez une liste de lecture](./building-playlists.md), ou configurez un type de plan dans B1 Admin
+- Connectez-vous à FreePlay Admin sur [admin.freeplay.church](https://admin.freeplay.church)
+- [Créez une liste de lecture](./building-playlists.md), ou configurez un type de planning dans B1 Admin
 
 </div>
 
-## Lire le calendrier {#reading-the-calendar}
+## Ajouter un calendrier
 
-1. Accédez à **Calendrier**.
-2. Choisissez un groupe d'écrans parmi les onglets en haut. Chaque onglet indique le nombre de planifications du groupe.
-3. La vue hebdomadaire va du lundi au dimanche, de 6 h à 22 h, par tranches d'une demi-heure. Une ligne rouge marque l'heure actuelle, et la colonne du jour est mise en évidence.
-4. Utilisez les flèches pour passer à la semaine précédente ou suivante, ou cliquez sur **Aujourd'hui** pour revenir à la semaine en cours.
+1. Accédez à **Calendars**.
+2. Si vous n'avez pas encore de calendrier, cliquez sur **Add calendar**. Sinon, cliquez sur l'onglet **Add calendar** placé à la fin des onglets de calendriers.
+3. Saisissez un **Name**, généralement un lieu, comme « Lobby » ou « Kids Wing ».
+4. Choisissez une liste de lecture pour la **Default loop**, ou laissez **None — screens go dark** (aucun : les écrans s'éteignent). La boucle par défaut est diffusée lorsque rien n'est planifié.
+5. Cliquez sur **Add calendar**.
+
+Vous pouvez aussi ajouter un calendrier pendant l'association ou la modification d'un écran en choisissant **＋ New calendar…** dans le champ **Calendar**, ou en choisissant **Add calendar** dans la palette de commandes (**Ctrl+K** ou **⌘K**).
 
 :::info
-La grille ne dessine que les heures entre 6 h et 22 h. Une planification qui se déroule entièrement en dehors de ces heures est tout de même diffusée sur les écrans, mais elle n'apparaît pas dans la grille. Ouvrez-la depuis les heures du formulaire **Ajouter une planification**, ou gardez les planifications dans les heures visibles.
+Les calendriers s'appelaient auparavant **screen groups** et étaient gérés depuis une vue **Groups** de la page **Screens**. Chaque groupe est désormais un calendrier de la page **Calendars**, avec les mêmes écrans, la même planification et la même boucle par défaut. Les anciens liens vers le calendrier ou la vue des groupes ouvrent la page **Calendars**.
 :::
 
-Le sous-titre de la page indique le fuseau horaire utilisé pour le calendrier. Les planifications suivent le fuseau horaire de votre église, que vous définissez dans B1 Admin sous [Informations sur l'église](../../b1-admin/settings/church-settings.md#time-zone). Si votre église n'a pas de fuseau horaire défini, FreePlay utilise celui de votre campus. Le calendrier et vos téléviseurs utilisent le même fuseau horaire : un bloc placé à 9 h 00 dans le calendrier se lance à 9 h 00 à l'écran, même si votre ordinateur est réglé sur un autre fuseau horaire.
+## Lire un calendrier
 
-Les planifications sont codées par couleur selon leur type. Une légende explique les couleurs :
+1. Accédez à **Calendars**.
+2. Sélectionnez un calendrier dans les onglets en haut.
+3. Sous les onglets, un résumé affiche :
+   - **Screens on this calendar** - Chaque écran associé à ce calendrier. Cliquez sur l'un d'eux pour l'ouvrir. S'il n'y en a aucun, cliquez sur **Pair a screen** pour ouvrir le formulaire d'association avec ce calendrier déjà sélectionné
+   - **Between events** - **Plays** suivi du nom de la boucle par défaut, ou **Screens go dark**. Cliquez sur **Change** ou **Set a default loop** pour en choisir une
+   - **Sync screens** - Affiché lorsque des écrans sont associés au calendrier. Voir [Comment les écrans prennent en compte les modifications](#how-screens-pick-up-changes)
+   - **Settings** - Renommer le calendrier, modifier sa boucle par défaut ou le supprimer
+4. La vue semaine va du lundi au dimanche, par tranches d'une demi-heure, de 6 h à 22 h. Si un événement commence plus tôt ou se termine plus tard, la grille s'agrandit pour l'afficher. Une ligne rouge indique l'heure actuelle, et la colonne du jour est mise en évidence.
+5. Utilisez les flèches pour passer à la semaine précédente ou suivante, ou cliquez sur **Today** pour revenir à la semaine en cours.
 
-- **Boucle par défaut** - Fond hachuré, affiché derrière tout le reste lorsque le groupe a une boucle par défaut
-- **Liste de lecture**
-- **Plan de service**
-- **Dossier de fournisseur**
+Le sous-titre de la page indique le fuseau horaire utilisé pour le calendrier. Les événements suivent le fuseau horaire de votre église, que vous définissez dans B1 Admin sous [Informations sur l'église](../../b1-admin/settings/church-settings.md#time-zone). Si votre église n'a pas de fuseau horaire défini, FreePlay utilise celui de votre campus. Le calendrier et vos téléviseurs utilisent le même fuseau horaire : un bloc placé à 9 h 00 dans le calendrier est donc diffusé à 9 h 00 sur l'écran, même si l'ordinateur est réglé sur un autre fuseau horaire.
 
-Chaque bloc affiche son nom, et les blocs plus hauts affichent aussi les horaires, s'il se répète (**chaque semaine** ou **une fois**), et ce qui se passe lorsqu'il se termine plus tôt.
+Les événements sont codés par couleur selon leur type. Une légende explique les couleurs :
 
-## Définir la boucle par défaut {#setting-the-default-loop}
+- **Default loop** - Fond hachuré, affiché derrière tout le reste lorsque le calendrier dispose d'une boucle par défaut
+- **Playlist** (liste de lecture)
+- **Service plan** (plan de service)
+- **Provider folder** (dossier de fournisseur)
 
-La boucle par défaut est diffusée sur les écrans du groupe chaque fois que rien n'est planifié.
+Chaque bloc affiche son nom ; les blocs les plus hauts affichent aussi les horaires, la répétition (**weekly** ou **once**) et ce qui se passe lorsque le contenu se termine plus tôt. Les dossiers de fournisseur affichent le nom du dossier.
 
-1. Sur la page **Calendrier**, cliquez sur **Boucle par défaut…** dans l'en-tête. Si une boucle par défaut est déjà définie, le bouton affiche **Boucle par défaut :** suivi du nom de la liste de lecture.
-2. Choisissez une **Liste de lecture**, ou choisissez **Aucune — écran éteint**.
-3. Cliquez sur **Enregistrer**.
+## Ajouter un événement
 
-## Ajouter une planification {#adding-a-schedule}
+Il existe trois façons de créer un nouvel événement :
 
-Il existe trois façons de commencer une nouvelle planification :
+- Cliquez sur un emplacement vide du calendrier. Le formulaire s'ouvre avec ce jour et cette demi-heure comme **Start**, et une **End** à une heure plus tard.
+- Cliquez sur **Add event** dans l'en-tête. Le formulaire s'ouvre pour aujourd'hui, de 9 h 00 à 10 h 00.
+- Choisissez **Add calendar event** dans la palette de commandes (**Ctrl+K** ou **⌘K**).
 
-- Cliquez sur un emplacement vide du calendrier. Le formulaire s'ouvre avec ce jour et cette demi-heure comme **Début**, et une **Fin** une heure plus tard.
-- Cliquez sur **Ajouter une planification** dans l'en-tête. Le formulaire s'ouvre pour aujourd'hui, de 9 h 00 à 10 h 00.
-- Choisissez **Ajouter une planification** dans la palette de commandes (**Ctrl+K** ou **⌘K**).
-
-Le formulaire commence avec la première liste de lecture sélectionnée, le jour de la semaine cliqué activé sous **Répétition**, et **Boucler jusqu'à l'heure de fin** sélectionné.
+Le titre du formulaire indique le calendrier, par exemple **Add event · Lobby**. La première liste de lecture est présélectionnée, le jour de la semaine cliqué est activé, et **Loop until the end time** est sélectionné.
 
 Remplissez ensuite le formulaire :
 
-1. **Diffuser** - Choisissez ce qui sera diffusé :
-   - **Listes de lecture** - Toute liste de lecture que vous avez créée
-   - **Plans de service** - Un type de plan de B1 Admin, marqué **(plan en cours)**. L'écran diffuse chaque semaine le plan en cours pour ce type de plan, y compris les leçons GO! Curriculum (y compris les leçons personnalisées), qui utilisent le compte Go lié au ministère du type de plan
-   - **Dossier de fournisseur…** - Ouvre **Choisir un dossier de fournisseur**. Parcourez jusqu'à un dossier et cliquez sur **Utiliser ce dossier**. Pour en choisir un autre plus tard, cliquez sur **Modifier**
-2. **Répétition** - Sélectionnez les jours de la semaine où cette planification sera diffusée. Pour une seule date à la place, activez **Une fois** et choisissez la **Date**.
-3. **Début** et **Fin** - Les heures de début et de fin de la planification, par tranches de 5 minutes. Si l'heure de fin est antérieure à l'heure de début, la planification se prolonge après minuit, jusqu'au jour suivant.
-4. **S'il se termine plus tôt** - Ce qu'il faut faire lorsque le contenu se termine avant l'heure de fin :
-   - **Boucler jusqu'à l'heure de fin** - Recommence depuis le début. Idéal pour les boucles d'affichage, les annonces et les compte à rebours
-   - **Rythme de l'enseignant** - Les diapositives attendent la télécommande de l'enseignant. La leçon reste affichée après l'heure de fin jusqu'à la dernière diapositive
-   - **Lire une fois, puis revenir à la boucle par défaut**
-5. Pour les planifications récurrentes, réglez **Débute le** sur la première date. Sous **Se termine**, choisissez **Jamais**, ou choisissez **À une date** et saisissez une **Date de fin**.
-6. Cliquez sur **Enregistrer**.
+1. **Play** - Choisissez ce qui doit être diffusé :
+   - **Playlists** - Toute liste de lecture que vous avez créée
+   - **Service plans** - Un type de planning de B1 Admin, marqué **(current plan)**. L'écran diffuse le plan de la semaine pour ce type de planning, y compris les leçons GO! Curriculum (y compris celles personnalisées), qui utilisent l'identifiant Go lié au ministère du type de planning
+   - **Provider folder…** - Ouvre **Choose a provider folder**. Parcourez jusqu'à un dossier et cliquez sur **Use this folder**. Pour choisir un autre dossier plus tard, cliquez sur **Change**
+2. **Repeats every week on** - Sélectionnez les jours de la semaine où cet événement doit être diffusé. Pour une date unique, activez **One time only** (le titre devient **Happens once**) et choisissez la **Date**.
+3. **Start** et **End** - Les heures de début et de fin, par pas de 5 minutes. Si l'heure de fin est antérieure à l'heure de début, l'événement se poursuit après minuit jusqu'au lendemain, et le formulaire affiche **Runs past midnight into the next day.**
+4. **How it plays** - Comment les diapositives avancent et ce qui se passe lorsque le contenu se termine :
+   - **Loop until the end time** - Recommence depuis le début. Idéal pour les affichages en boucle, les annonces et les compte à rebours
+   - **Teacher paced** - Les diapositives attendent la télécommande de l'enseignant. La leçon reste affichée au-delà de l'heure de fin jusqu'à la dernière diapositive
+   - **Play once, then go back to the default loop**
+5. Pour les événements récurrents, définissez **Starts** à la première date. Sous **Ends**, choisissez **Never** ou **On date** et saisissez une **End date**.
+6. Cliquez sur **Save**.
 
 :::info
-**Rythme de l'enseignant** remplace l'ancienne option « garder la dernière diapositive ». Les planifications enregistrées avec cette option se diffusent désormais en rythme de l'enseignant.
+**Teacher paced** remplace l'ancienne option « hold the last slide ». Les événements enregistrés avec cette option sont désormais diffusés en mode teacher paced.
 :::
 
-Si quelque chose manque, le formulaire vous indique quoi corriger, par exemple **Choisissez au moins un jour, ou passez à Une fois.** ou **L'heure de fin doit être postérieure à l'heure de début.**
+Si quelque chose manque, le formulaire indique ce qu'il faut corriger, par exemple **Pick at least one day, or turn on One time only.** ou **End time can't be the same as start time.**
 
-## Modifier ou supprimer une planification {#editing-or-deleting-a-schedule}
+## Modifier ou supprimer un événement
 
-1. Cliquez sur le bloc de la planification dans le calendrier. Le formulaire **Modifier la planification** s'ouvre.
-2. Modifiez n'importe quel champ et cliquez sur **Enregistrer**, ou cliquez sur **Supprimer** pour retirer la planification. Supprimer une planification hebdomadaire retire toutes ses semaines.
+1. Cliquez sur le bloc de l'événement dans le calendrier. Le formulaire **Edit event** s'ouvre.
+2. Modifiez un champ puis cliquez sur **Save**, ou cliquez sur **Delete** pour supprimer l'événement. La suppression d'un événement hebdomadaire supprime toutes ses occurrences.
 
-## Planifications qui se chevauchent {#overlapping-schedules}
+## Événements qui se chevauchent
 
-Si deux planifications se chevauchent, le formulaire affiche un avertissement : **Chevauche une autre planification. Celle qui commence en dernier l'emporte.** Pendant que la planification la plus tardive est en cours, les écrans la diffusent. Lorsqu'elle se termine, ils reviennent à la planification précédente si celle-ci est toujours en cours.
+Si deux événements se chevauchent, le formulaire affiche un avertissement : **Overlaps another event. The one that starts later wins.** Pendant que l'événement le plus tardif est en cours, les écrans le diffusent. Lorsqu'il se termine, les écrans reviennent à l'événement précédent s'il est toujours en cours.
+
+## Renommer ou supprimer un calendrier
+
+1. Sélectionnez l'onglet du calendrier et cliquez sur **Settings**. La boîte de dialogue **Calendar settings** s'ouvre.
+2. Modifiez le **Name** ou la **Default loop**, puis cliquez sur **Save**.
+3. Pour supprimer le calendrier, cliquez sur **Delete** puis confirmez.
+
+:::warning
+La suppression d'un calendrier supprime également ses événements. Les écrans qui lui sont associés s'éteignent jusqu'à ce que vous les déplaciez vers un autre calendrier. La confirmation indique combien d'écrans sont concernés.
+:::
+
+Pour déplacer un écran vers un autre calendrier, modifiez l'écran. Voir [Modifier un écran](./managing-screens.md#editing-a-screen).
 
 ## Comment les écrans prennent en compte les modifications {#how-screens-pick-up-changes}
 
-Les écrans jumelés téléchargent tout ce qui est planifié pour les 7 prochains jours, et vérifient seuls s'il y a des modifications environ toutes les 10 minutes pendant la lecture, ainsi qu'à chaque démarrage de FreePlay. Vous n'avez pas besoin de toucher au téléviseur après avoir modifié le calendrier. Pour savoir si un écran a tout ce qu'il lui faut, consultez **Prêt jusqu'au** sur la [page Écrans](./managing-screens.md).
+Les écrans associés téléchargent tout ce qui est planifié pour les 7 prochains jours. Ils vérifient dans FreePlay Admin les modifications de calendrier, de liste de lecture et de plan environ toutes les 5 minutes. Le contenu des fournisseurs tiers connectés est actualisé à chaque démarrage ou réveil de FreePlay, toutes les 15 minutes pendant la diffusion active d'un dossier de fournisseur planifié (comme un dossier de signalétique Dropbox ou Google Drive), et toutes les 4 heures lorsque l'écran est inactif ou diffuse des listes de lecture ou des plans.
 
-## Articles connexes {#related-articles}
+Pour récupérer plus tôt le nouveau contenu d'un fournisseur, cliquez sur **Sync screens** dans le calendrier. Chaque écran du calendrier vérifie la présence de nouveau contenu dans les 5 minutes. Pour synchroniser un seul écran, cliquez sur **Sync now** sur sa page. Vous n'avez pas besoin de toucher au téléviseur après avoir modifié le calendrier. Pour savoir quand un écran dispose de tout ce dont il a besoin, consultez **Ready through** sur la [page Screens](./managing-screens.md).
 
-- **[Créer des listes de lecture](./building-playlists.md)** - Créer les listes de lecture que vous planifiez
-- **[Lecture planifiée sur le téléviseur](./scheduled-playback.md)** - Comment fonctionnent les leçons en rythme de l'enseignant et la télécommande sur le téléviseur
-- **[Gérer les écrans et les groupes](./managing-screens.md)** - Ajouter des groupes et vérifier les téléchargements de chaque écran
-- **[Garder seulement une partie de chaque leçon](/docs/b1-admin/serving/scheduling-lessons#keeping-only-part-of-every-lesson)** - Réduire chaque leçon planifiée d'un type de plan aux parties que votre salle diffuse
+## Articles connexes
+
+- **[Créer des listes de lecture](./building-playlists.md)** - Créez les listes de lecture que vous planifiez
+- **[Associer un écran](./pairing-a-screen.md)** - Associez un téléviseur à un calendrier
+- **[Lecture planifiée sur le téléviseur](./scheduled-playback.md)** - Fonctionnement des leçons teacher paced et de la télécommande sur le téléviseur
+- **[Gérer les écrans](./managing-screens.md)** - Déplacer un écran vers un autre calendrier et vérifier ses téléchargements
+- **[Ne garder qu'une partie de chaque leçon](/docs/b1-admin/serving/scheduling-lessons#keeping-only-part-of-every-lesson)** - Réduire chaque leçon planifiée d'un type de planning aux seules parties diffusées dans votre salle

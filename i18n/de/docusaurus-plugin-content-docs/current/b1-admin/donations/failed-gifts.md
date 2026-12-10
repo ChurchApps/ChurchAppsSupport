@@ -1,82 +1,82 @@
 ---
 title: "Fehlgeschlagene wiederkehrende Gaben"
-description: "Finden Sie in B1 Admin wiederkehrende Gaben, die der Zahlungsdienstleister nicht einziehen konnte, versuchen Sie die Abbuchung erneut, verfolgen Sie die Erinnerungs-E-Mails nach, die Spendende erhalten, und bereinigen Sie fehlgeschlagene Ereignisse des Zahlungsdienstleisters."
+description: "Finden Sie in B1 Admin wiederkehrende Gaben, die das Zahlungs-Gateway nicht einziehen konnte, versuchen Sie erneut die Belastung, verfolgen Sie die Erinnerungs-E-Mails für Spender und bereinigen Sie fehlgeschlagene Gateway-Ereignisse."
 ---
 
 # Fehlgeschlagene wiederkehrende Gaben
 
 <div class="article-intro">
 
-Wenn die geplante Gabe einer spendenden Person nicht abgebucht werden kann – etwa wegen einer abgelaufenen Karte, einer abgelehnten Zahlung oder eines leeren Kontos –, erfasst B1 dies als fehlgeschlagene Gabe, statt sie stillschweigend zu verwerfen. Auf der Seite **Fehlgeschlagene Gaben** sind diese an einer Stelle gesammelt, sodass Sie die Abbuchung erneut versuchen oder sich mit der spendenden Person in Verbindung setzen können. Solange die Gabe unbezahlt ist, sendet B1 der spendenden Person in Ihrem Auftrag E-Mails.
+Kann die planmäßige Gabe eines Spenders nicht belastet werden — etwa wegen einer abgelaufenen Karte, einer abgelehnten Zahlung oder eines leeren Kontos —, erfasst B1 sie als fehlgeschlagene Gabe, statt sie stillschweigend zu verwerfen. Auf der Seite **Failed Gifts** sind diese Gaben an einem Ort gesammelt, sodass Sie die Belastung erneut versuchen oder dem Spender nachgehen können. Solange die Gabe unbezahlt ist, schreibt B1 dem Spender in Ihrem Namen E-Mails.
 
 </div>
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>
 
-- Sie benötigen die Berechtigung **Spenden anzeigen**, um **Fehlgeschlagene Gaben** zu öffnen, und **Spenden bearbeiten**, um **Erneut versuchen** zu verwenden
-- Fehlgeschlagene Abbuchungen werden über Stripe-Webhooks gemeldet. Hat Ihre Kirche Stripe verbunden, bevor es diese Funktion gab, öffnen Sie **Einstellungen**, klicken Sie bei **Giving** auf Bearbeiten und einmal auf **Speichern**, um den Webhook zu aktualisieren (siehe [Einrichtung von Online-Giving](online-giving-setup.md#failed-recurring-gifts))
+- Sie benötigen die Berechtigung **View Donations**, um **Failed Gifts** zu öffnen, und **Edit Donations**, um **Retry** zu verwenden
+- Fehlgeschlagene Belastungen werden über den Webhook Ihres Gateways (Stripe oder Kingdom Funding) gemeldet. Hat Ihre Gemeinde Stripe verbunden, bevor es diese Funktion gab, öffnen Sie **Settings**, klicken Sie bei **Giving** auf Bearbeiten und einmal auf **Save**, um den Webhook zu aktualisieren. Bei Kingdom Funding stellen Sie sicher, dass der Webhook im Kontrollpanel von Kingdom Funding auch fehlgeschlagene Transaktionen sendet und nicht nur erfolgreiche (siehe [Einrichtung der Online-Spenden](online-giving-setup.md#failed-recurring-gifts))
 
 </div>
 
-## So gelangt eine Gabe hierher {#how-a-gift-ends-up-here}
+## Wie eine Gabe hier landet
 
-Jedes Mal, wenn Stripe versucht, eine wiederkehrende Gabe einzuziehen, und die Zahlung fehlschlägt, meldet Stripe dies an B1, und B1 speichert für diesen Versuch eine Spende mit dem Status **Fehlgeschlagen**. Fehlgeschlagene Gaben werden aus Stapelsummen, dem Dashboard „Übersicht“, Fondssummen, Kampagnenfortschritt und Spendenbescheinigungen herausgehalten, sodass Ihre Berichte nur Geld zählen, das tatsächlich eingegangen ist. Nur Stripe meldet fehlgeschlagene wiederkehrende Abbuchungen an B1; einmalige Gaben, die an der Kasse abgelehnt werden, erzeugen keinen Datensatz.
+Jedes Mal, wenn Stripe oder Kingdom Funding versucht, eine wiederkehrende Gabe einzuziehen, und die Zahlung fehlschlägt, meldet dies der Anbieter an B1, und B1 speichert für diesen Versuch eine Spende mit dem Status **Failed**. Fehlgeschlagene Gaben bleiben aus den Stapelsummen, dem Übersichts-Dashboard, den Fondssummen, dem Fortschritt von Kampagnen und den Zuwendungsbestätigungen heraus, sodass Ihre Berichte nur Geld zählen, das tatsächlich eingegangen ist. Nur Stripe und Kingdom Funding melden fehlgeschlagene wiederkehrende Belastungen an B1; einmalige Gaben, die beim Bezahlen abgelehnt werden, entstehen nie als Datensatz. Bei Kingdom Funding wird eine fehlgeschlagene Belastung nur erfasst, wenn B1 erkennen kann, welche gespeicherte Zahlungsmethode des Spenders verwendet wurde, denn ohne Spender gibt es niemanden, dem man eine E-Mail schreiben oder dessen Zahlung man wiederholen könnte.
 
-## Die Seite Fehlgeschlagene Gaben {#the-failed-gifts-page}
+## Die Seite Failed Gifts
 
-Öffnen Sie das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu), klappen Sie **Spenden** auf und klicken Sie auf **Fehlgeschlagene Gaben** (oder rufen Sie **/donations/failed** auf). Die Seite trägt den Titel **Fehlgeschlagene wiederkehrende Gaben**, und ihr Untertitel fasst die Liste zusammen: „3 fehlgeschlagen · 275 $ gefährdet“. Der Betrag wird in Ihre Kirchenwährung umgerechnet, falls die Gaben in einer anderen Währung getätigt wurden.
+Öffnen Sie das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu), klappen Sie **Donations** auf und klicken Sie auf **Failed Gifts** (oder rufen Sie **/donations/failed** auf). Die Seite trägt den Titel **Failed Recurring Gifts**, und ihr Untertitel fasst die Liste zusammen: „3 failed · $275 at risk“. Der Betrag wird in Ihre Gemeindewährung umgerechnet, wenn die Gaben in einer anderen Währung gemacht wurden.
 
 Jede Zeile zeigt:
 
-- **Person** – die spendende Person, verknüpft mit ihrem Datensatz, wenn Sie Personen anzeigen dürfen, oder **Anonym**
-- **Betrag** – in der Währung, in der die Abbuchung versucht wurde
-- **Datum** – das Datum des fehlgeschlagenen Versuchs
-- **Nachricht des Zahlungsdienstleisters** – der Grund, den der Dienstleister angegeben hat, etwa die Ablehnungsmeldung des Kartenausstellers. Lange Meldungen werden gekürzt; fahren Sie mit der Maus darüber, um den vollständigen Text zu lesen
-- **Erneut versuchen** – eine Schaltfläche für Personen mit der Berechtigung **Spenden bearbeiten**, die angezeigt wird, wenn Ihr Zahlungsdienstleister einen erneuten Versuch unterstützt (Stripe)
+- **Person** -- den Spender, verlinkt mit seinem Datensatz, sofern Sie Personen einsehen dürfen, oder **Anonymous**
+- **Amount** -- in der Währung, in der die Gabe versucht wurde
+- **Date** -- das Datum des fehlgeschlagenen Versuchs
+- **Gateway Message** -- der Grund, den das Gateway angegeben hat, etwa die Ablehnungsmeldung des Kartenausstellers. Lange Meldungen werden gekürzt; fahren Sie mit der Maus darüber, um den vollständigen Text zu lesen
+- **Retry** -- eine Schaltfläche für Personen mit **Edit Donations**, angezeigt, wenn Ihr Gateway einen erneuten Versuch unterstützt (Stripe oder Kingdom Funding)
 
-Wenn nichts offen ist, zeigt die Seite „Keine fehlgeschlagenen wiederkehrenden Gaben.“
+Wenn nichts offen ist, zeigt die Seite „No failed recurring gifts.“
 
-## Eine Abbuchung erneut versuchen {#retrying-a-charge}
+## Eine Belastung erneut versuchen
 
-Sobald die spendende Person das Problem behoben hat – sie hat ihre Karte in B1.church aktualisiert, oder Sie haben für sie eine neue Zahlungsmethode hinterlegt (siehe [Zahlungsmethoden einer spendenden Person verwalten](person-giving.md#managing-a-donors-payment-methods)) –, klicken Sie in der Zeile auf **Erneut versuchen**. B1 bittet Stripe, die offene Rechnung erneut einzuziehen.
+Sobald der Spender das Problem behoben hat — er hat seine Karte in B1.church aktualisiert oder Sie haben ihm eine neue Zahlungsmethode hinzugefügt (siehe [Zahlungsmethoden eines Spenders verwalten](person-giving.md#managing-a-donors-payment-methods)) —, klicken Sie in der Zeile auf **Retry**. Bei Stripe bittet B1 Stripe, die offene Rechnung erneut einzuziehen. Bei Kingdom Funding belastet B1 die gespeicherte Karte oder das Bankkonto des Spenders einmal mit dem Betrag der Gabe.
 
-- Geht die Abbuchung durch, ändert sich der Status der Gabe zu **Abgeschlossen**, sie verschwindet aus dieser Liste und zählt in Summen und Bescheinigungen wie jede andere Gabe.
-- Wird die Abbuchung erneut abgelehnt, bleibt die Zeile bestehen, und oben auf der Seite erscheint eine Meldung: „Der erneute Versuch wurde abgelehnt. Bitten Sie die spendende Person, ihre Zahlungsmethode zu aktualisieren.“ (oder die eigene Fehlermeldung des Zahlungsdienstleisters).
+- Geht die Belastung durch, wechselt der Status der Gabe zu **Complete**, sie verschwindet aus dieser Liste und zählt wie jede andere Gabe in Summen und Bestätigungen.
+- Wird die Belastung erneut abgelehnt, bleibt die Zeile bestehen, und oben auf der Seite erscheint eine Meldung: „The retry was declined.  Ask the donor to update their payment method.“ (oder die eigene Fehlermeldung des Gateways).
 
-Nur Gaben, deren Status noch **Fehlgeschlagen** ist, können erneut versucht werden, und nur über einen Zahlungsdienstleister, der dies unterstützt. Betrag oder Zahlungsmethode lassen sich auf dieser Seite nicht ändern; die wiederkehrende Gabe selbst bearbeiten Sie im Personendatensatz der spendenden Person unter **Wiederkehrend**.
+Nur Gaben mit noch dem Status **Failed** lassen sich erneut versuchen, und nur über ein Gateway, das dies unterstützt. Betrag oder Zahlungsmethode können Sie auf dieser Seite nicht ändern; die wiederkehrende Gabe des Spenders selbst bearbeiten Sie in seinem Personendatensatz unter **Recurring**.
 
-## Was die spendende Person erhält {#what-the-donor-receives}
+## Was der Spender erhält
 
-B1 sendet der spendenden Person automatisch eine E-Mail an die E-Mail-Adresse in ihrem Personendatensatz. Sie müssen dem ersten Fehlschlag daher meist nicht selbst nachgehen:
+B1 schreibt dem Spender automatisch an die E-Mail-Adresse seines Personendatensatzes, sodass Sie dem ersten Fehlschlag in der Regel nicht selbst nachgehen müssen:
 
 | Wann | E-Mail |
 |------|--------|
-| Am Tag, an dem die Abbuchung fehlschlägt | „Wir konnten Ihre wiederkehrende Gabe nicht verarbeiten“ |
-| 3 Tage später, falls noch unbezahlt | „Ihre wiederkehrende Gabe ist noch nicht durchgegangen“ |
-| 7 Tage später, falls noch unbezahlt | „Letzte Erinnerung zu Ihrer wiederkehrenden Gabe“ |
+| Am Tag, an dem die Belastung fehlschlägt | „We couldn't process your recurring gift“ |
+| 3 Tage später, falls noch unbezahlt | „Your recurring gift still hasn't gone through“ |
+| 7 Tage später, falls noch unbezahlt | „Last reminder about your recurring gift“ |
 
-Jede E-Mail hat den Betreff „Ihre wiederkehrende Spende benötigt Aufmerksamkeit“, nennt den Betrag und das Datum des Versuchs, teilt mit, dass die Bank oder der Kartenaussteller die Zahlung abgelehnt hat, und enthält einen Link **Zahlungsmethode aktualisieren**, der die Seite **Giving** der spendenden Person auf Ihrer B1.church-Website öffnet. Jede Erinnerung wird pro fehlgeschlagener Gabe nur einmal gesendet. Spendende ohne hinterlegte E-Mail-Adresse erhalten nichts, prüfen Sie daher die **Nachricht des Zahlungsdienstleisters** und kontaktieren Sie sie auf anderem Weg.
+Jede E-Mail trägt den Betreff „Your Recurring Donation Needs Attention“, nennt den Betrag und das Datum des Versuchs, erklärt, dass Bank oder Kartenaussteller die Zahlung abgelehnt haben, und enthält einen Link **Update your payment method**, der die Seite **Giving** des Spenders auf Ihrer B1.church-Website öffnet. Jede Erinnerung wird pro fehlgeschlagener Gabe nur einmal gesendet. Spender ohne hinterlegte E-Mail-Adresse erhalten nichts; prüfen Sie daher die **Gateway Message** und kontaktieren Sie sie auf anderem Wege.
 
-Gibt Stripe nach eigenen Wiederholungsversuchen auf und beendet die wiederkehrende Gabe, erhält die spendende Person eine weitere E-Mail mit dem Betreff „Ihre wiederkehrende Spende wurde beendet“. Darin wird erklärt, dass keine weiteren Abbuchungen erfolgen, und sie wird eingeladen, die Gabe erneut einzurichten. Eine wiederkehrende Gabe, die Sie oder die spendende Person absichtlich beenden, löst keine E-Mail aus.
+Bricht Stripe nach seinen eigenen Wiederholungsversuchen die wiederkehrende Gabe ab, erhält der Spender noch eine E-Mail, „Your Recurring Donation Was Canceled“, die erklärt, dass keine weiteren Belastungen erfolgen, und ihn einlädt, die Gabe erneut einzurichten. Eine wiederkehrende Gabe, die Sie oder der Spender absichtlich abbrechen, löst keine E-Mail aus.
 
 :::tip
-Ein [Workflow-Auslöser](../serving/workflows.md#triggers) **Wiederkehrende Gabe · Erstellt** kann eine spendende Person auf eine Nachfass-Tafel setzen, sobald sie einen neuen Zahlungsplan einrichtet. Das ist ein guter Ort, um zu prüfen, ob eine Gabe, die nach wiederholten Fehlschlägen beendet wurde, ersetzt wurde.
+Ein [Workflow-Auslöser](../serving/workflows.md#triggers) **Recurring gift · Created** kann einen Spender auf einer Nachfass-Liste ergänzen, sobald er einen neuen Zeitplan einrichtet. Das ist eine gute Möglichkeit zu prüfen, ob eine nach wiederholten Fehlschlägen abgebrochene Gabe ersetzt wurde.
 :::
 
-## Fehlgeschlagene Ereignisse des Zahlungsdienstleisters auf der Seite Stapel {#failed-gateway-events-on-the-batches-page}
+## Fehlgeschlagene Gateway-Ereignisse auf der Seite Batches
 
-Getrennt von fehlgeschlagenen Gaben führt B1 ein Protokoll über Problemereignisse, die Ihr Zahlungsdienstleister meldet. Sind welche vorhanden, erscheint oben auf **Spenden > Stapel** eine Schaltfläche **Fehlgeschlagene Ereignisse (2)**; die Zahl zählt die Ereignisse, die noch nicht als gelöst markiert sind. Klicken Sie darauf, um das Feld **Fehlgeschlagene Spenden** unter der Stapelliste ein- oder auszublenden.
+Getrennt von den fehlgeschlagenen Gaben führt B1 ein Protokoll von Problemereignissen, die Ihr Zahlungs-Gateway meldet. Sind welche vorhanden, erscheint oben auf **Donations > Batches** die Schaltfläche **Failed events (2)**; die Zahl zählt die Ereignisse, die noch nicht als gelöst markiert sind. Ein Klick blendet das Panel **Failed Donations** unter der Stapelliste ein oder aus.
 
-Jedes Ereignis zeigt den Ereignistyp und das Datum, die betroffene **Person** (verknüpft, wenn Sie Personen anzeigen dürfen), den Namen des **Ereignisses** (verknüpft mit dem Ereignis im Dashboard Ihres Zahlungsdienstleisters, sofern der Anbieter dies unterstützt) und die **Nachricht** des Zahlungsdienstleisters. Haben Sie sich um ein Ereignis gekümmert, klicken Sie auf **Als gelöst markieren**; der Eintrag wechselt von Rot zu normalem Text und fällt aus der Zählung heraus. Klicken Sie auf **Als ungelöst markieren**, um ihn wieder zu öffnen. Zum Speichern dieser Änderung benötigen Sie die Berechtigung **Spenden bearbeiten**.
+Jedes Ereignis zeigt den Ereignistyp und das Datum, die **Person**, um die es geht (verlinkt, wenn Sie Personen einsehen dürfen), den Namen des **Event** (verlinkt mit dem Ereignis im Dashboard des Gateways, sofern der Anbieter dies unterstützt) und die **Message** des Gateways. Haben Sie sich um ein Ereignis gekümmert, klicken Sie auf **Mark as Resolved**; der Eintrag wechselt von Rot zu normalem Text und fällt aus der Zählung heraus. Mit **Mark as Unresolved** öffnen Sie ihn wieder. Diese Änderung zu speichern erfordert **Edit Donations**.
 
-## Ausstehende Gaben {#pending-gifts}
+## Ausstehende Gaben
 
-Bankeinzüge (ACH) brauchen einige Tage, bis sie verbucht sind. Solange Stripe wartet, erscheint die Gabe in ihrem Stapel mit dem Abzeichen **Ausstehend** und ihrem Betrag in Orange; sie ist bereits in der Stapelsumme enthalten. Sobald die Zahlung verbucht ist, wird sie ohne Ihr Zutun **Abgeschlossen**. Lehnt die Bank sie ab, wird sie zu einer fehlgeschlagenen Gabe und erscheint auf dieser Seite.
+Banküberweisungen (ACH) brauchen einige Tage, bis sie verbucht sind. Solange Stripe wartet, erscheint die Gabe in ihrem Stapel mit einem Abzeichen **Pending** und ihrem Betrag in Orange; sie ist bereits in der Stapelsumme enthalten. Sobald die Zahlung verbucht ist, wird sie ohne Ihr Zutun **Complete**. Lehnt die Bank sie ab, wird sie zur fehlgeschlagenen Gabe und erscheint auf dieser Seite.
 
-## Verwandte Artikel {#related-articles}
+## Verwandte Artikel
 
-- [Einrichtung von Online-Giving](online-giving-setup.md) – Verbinden von Stripe und Aktualisieren des Webhooks
-- [Giving im Personendatensatz](person-giving.md) – wiederkehrende Gabe oder Zahlungsmethoden einer spendenden Person ändern
-- [Spendenstapel](batches.md) – wo sich das Feld **Fehlgeschlagene Ereignisse** befindet
-- [Spenden erfassen](recording-donations.md#gift-statuses) – was **Ausstehend**, **Erstattet** und **Fehlgeschlagen** bei einer Gabe bedeuten
+- [Einrichtung der Online-Spenden](online-giving-setup.md) -- Anbindung von Stripe oder Kingdom Funding und Einrichtung des Webhooks
+- [Spenden einer Person](person-giving.md) -- wiederkehrende Gabe oder Zahlungsmethoden eines Spenders ändern
+- [Spendenstapel](batches.md) -- wo das Panel **Failed events** zu finden ist
+- [Spenden erfassen](recording-donations.md#gift-statuses) -- was **Pending**, **Refunded** und **Failed** bei einer Gabe bedeuten

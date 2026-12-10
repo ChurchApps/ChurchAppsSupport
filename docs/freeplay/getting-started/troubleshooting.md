@@ -11,11 +11,11 @@ Most FreePlay problems come down to the internet connection, an expired code, or
 
 </div>
 
-## The TV Says "Offline: Internet access is currently unavailable"
+## The TV Says "You're offline" {#the-tv-says-youre-offline}
 
 This screen appears in [Plan Mode](../plan-mode/index.md) when FreePlay can't reach the internet to load the current plan, or when loading takes more than a few seconds.
 
-- If the plan was downloaded earlier, the screen says **You can still play what was downloaded in advance.** Press **Start** to play it from storage.
+- If the plan was downloaded earlier, the screen says **You can still play what was downloaded in advance.** Press **Play Downloaded Content** to play it from storage.
 - If nothing has been downloaded, it says **Nothing has been downloaded for offline play yet. Please check your connection and try again.** Reconnect the TV to Wi-Fi, then press **Back** to return to the app and open **Today's Plan** from the sidebar again.
 
 :::tip
@@ -40,7 +40,7 @@ In Plan Mode, this means the TV is paired but there's no plan to show. The scree
 
 ## A Pairing Code or Sign-In Code Expired
 
-- **Pair this screen** codes last 15 minutes. FreePlay shows a new code on its own when the old one runs out, and you can select **Generate New Code** at any time. Always enter the code the TV is showing right now. See [Pairing a Screen](../scheduled-mode/pairing-a-screen.md).
+- **Pair this screen to a calendar** codes last 15 minutes. FreePlay shows a new code on its own when the old one runs out, and you can select **Generate New Code** at any time. Always enter the code the TV is showing right now. See [Pairing a Screen](../scheduled-mode/pairing-a-screen.md).
 - **Provider sign-in codes** also expire. The **Connect to** screen shows **Code expires in N minutes**. If it runs out, you see **Authentication code expired. Please try again.** Select **Generate New Code** or **Try Again**. See [Connecting to Providers](../content-providers/connecting-providers.md).
 - **Failed to generate pairing code** means the TV couldn't reach the internet. Check the connection and select **Try Again**.
 
@@ -54,7 +54,7 @@ The four letters you typed don't match any TV that's waiting to pair. Check the 
 
 ## "No content available" in a Folder
 
-The folder is empty, or the provider returned nothing. The screen suggests **Try Different Folder**. Press **Back** to go up a level and pick another folder. If a provider that needs a sign-in shows empty folders everywhere, disconnect it and sign in again from **Settings > Providers**.
+The folder is empty, or the provider returned nothing. The screen says **This folder is empty. Press Back to choose another.** Press **Back** to go up a level and pick another folder. If a provider that needs a sign-in shows empty folders everywhere, disconnect it and sign in again from **Settings > Providers**.
 
 :::info
 **GO! Curriculum** only lists the age groups and videos your Go membership includes. A login with no membership sees an empty library. Small Group guides are text-only and are left out on the TV.
@@ -66,7 +66,7 @@ That provider isn't available in this version of FreePlay yet. Selecting it only
 
 ## A Paired TV Shows "Nothing is scheduled right now"
 
-The TV is paired to a calendar, but nothing is scheduled for this moment and the screen group has no default loop. Add a schedule or set a default loop in FreePlay Admin. See [Scheduling the Calendar](../scheduled-mode/scheduling-the-calendar.md). The TV picks up the change within about 5 minutes, or right away if you restart FreePlay.
+The TV is paired to a calendar, but nothing is scheduled for this moment and the calendar has no default loop. Add an event or set a default loop in FreePlay Admin. See [Scheduling the Calendar](../scheduled-mode/scheduling-the-calendar.md). The TV picks up the change within about 5 minutes, or right away if you restart FreePlay.
 
 ## A Paired TV Is Stuck on "Downloading X of Y files"
 
@@ -79,11 +79,11 @@ Someone unpaired the screen in FreePlay Admin, or its pairing was removed. Pair 
 ## FreePlay Opened to the Wrong Screen
 
 - A TV paired to a calendar always opens to the scheduled player, and returns to it whenever FreePlay comes back to the foreground. To browse content instead, press **Select** in the player and choose **Browse Content**. See [Scheduled Playback on the TV](../scheduled-mode/scheduled-playback.md)
-- A TV that isn't paired opens to the first connected provider's library, or to the **Content Providers** screen when nothing is connected
+- A TV that isn't paired opens to the first connected provider's library, or to the **Providers** screen when nothing is connected
 
 ## Finding Your FreePlay Version
 
-Support may ask which version of FreePlay a TV is running. Open **Settings > Providers**. The version is shown at the top right of the **Content Providers** screen, for example **v1.5.1**. In Plan Mode, the plan download screen shows it as well. For a TV paired to a calendar, FreePlay Admin lists **App version** in the screen's **Device** section.
+Support may ask which version of FreePlay a TV is running. Open **Settings > Providers**. The version is shown at the top right of the **Providers** screen, for example **v1.5.1**. In Plan Mode, the plan download screen shows it as well. For a TV paired to a calendar, FreePlay Admin lists **App version** in the screen's **Device** section.
 
 ## Related Articles
 
