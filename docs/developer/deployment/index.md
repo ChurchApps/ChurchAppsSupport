@@ -15,7 +15,7 @@ ChurchApps uses different deployment strategies depending on the project type. A
 
 | Project Type | Deployment Target | Tooling |
 |-------------|-------------------|---------|
-| [APIs](./apis.md) | AWS Lambda | Serverless Framework v3 (Node.js 24.x runtime) |
+| [APIs](./apis.md) | AWS Lambda | CloudFormation template + `deploy/deploy.mjs` (Node.js 24.x runtime) |
 | [Web Apps](./web-apps.md) | S3 + CloudFront | Static build, S3 sync, CloudFront invalidation |
 | [Mobile Apps](./mobile.md) | App Stores | Expo EAS Build + OTA Updates |
 | [Self-Hosting (Railway)](./railway-template.md) | Railway | One-click template: MySQL + Api + B1Admin + B1App |

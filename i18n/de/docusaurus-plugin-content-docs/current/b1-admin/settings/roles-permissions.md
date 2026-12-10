@@ -1,132 +1,133 @@
 ---
-title: "Rollen und Berechtigungen"
-description: "Richten Sie in B1 Admin Rollen ein, um festzulegen, was Mitarbeitende und ehrenamtlich Tätige sehen und ändern dürfen – von Spenden und Anwesenheit bis zu Personen und Gruppen."
+title: "Rollen & Berechtigungen"
+description: "Richten Sie in B1 Admin Rollen ein, um festzulegen, was Mitarbeitende und Ehrenamtliche sehen und ändern dürfen – von Spenden und Anwesenheit bis zu Personen und Gruppen."
 ---
 
-# Rollen und Berechtigungen
+# Rollen & Berechtigungen
 
 <div class="article-intro">
 
-Mit Rollen legen Sie fest, worauf verschiedene Benutzer in Ihrem ChurchApps-Konto zugreifen dürfen. Sie können eigene Rollen für Mitarbeitende, ehrenamtlich Tätige und andere Teammitglieder anlegen, jeweils mit eigener Zugriffsstufe, damit Ihre Daten geschützt bleiben.
+Mit Rollen steuern Sie, worauf verschiedene Benutzer in Ihrem ChurchApps-Konto zugreifen können. Sie können eigene Rollen für Mitarbeitende, Ehrenamtliche und andere Teammitglieder anlegen, jeweils mit eigener Zugriffsebene, um Ihre Daten zu schützen.
 
 </div>
 
-## Schulungsvideo {#training-video}
+## Schulungsvideo
 
-<YouTube id="ZzCIkinVMnE" title="Rollen, Berechtigungen und das Einladen Ihres Teams in B1" next="Einrichten von Gottesdiensten und Anwesenheit in B1" nextUrl="/docs/b1-admin/attendance/setup" />
+<YouTube id="ZzCIkinVMnE" title="Roles, Permissions, and Inviting Your Team in B1" next="Setting Up Services and Attendance in B1" nextUrl="/docs/b1-admin/attendance/setup" />
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>
 
-- Sie benötigen Zugriff als Domain-Administrator oder eine Rolle mit der Berechtigung, Rollen zu verwalten
-- Halten Sie eine Liste Ihrer Teammitglieder und der Bereiche bereit, die sie benötigen
-- Sehen Sie sich die unten aufgeführten Berechtigungskategorien an, um Ihre Rollen zu planen
+- Sie benötigen Domain-Admin-Zugriff oder eine Rolle mit der Berechtigung, Rollen zu verwalten
+- Halten Sie eine Liste der Teammitglieder und der Bereiche bereit, zu denen sie Zugriff brauchen
+- Sehen Sie sich die unten aufgeführten verfügbaren Berechtigungskategorien an, um Ihre Rollen zu planen
 
 </div>
 
-## Auf Rollen zugreifen {#accessing-roles}
+## Auf Rollen zugreifen
 
-1. Öffnen Sie in B1 Admin das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) (die Suchleiste oben links) und klappen Sie **Einstellungen** auf.
-2. Klicken Sie auf **Rollen**.
-3. Die Seite Rollen zeigt alle derzeit für Ihre Gemeinde definierten Rollen. Die Spalte **Mitglieder** zeigt, wie viele Benutzer in jeder Rolle sind, und die Zeile **(Alle)** zeigt **Alle Benutzer**.
+1. Öffnen Sie in B1 Admin das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) (das Suchfeld oben links) und klappen Sie **Settings** auf.
+2. Klicken Sie auf **Roles**.
+3. Die Seite Roles zeigt alle derzeit für Ihre Gemeinde definierten Rollen. Die Spalte **Members** zeigt, wie viele Benutzer in jeder Rolle sind, und die Zeile **(Everyone)** zeigt **All users**.
 
-Die Seiten Rollen benötigen die Berechtigung **Rollen und Benutzer anzeigen**; Änderungen erfordern **Rollen und Benutzer bearbeiten** (beide im Abschnitt **Personen und Gruppen**). Wer **Rollen und Benutzer anzeigen** besitzt, aber nicht **Kircheneinstellungen bearbeiten**, sieht im Sprungmenü weiterhin **Einstellungen**, der Eintrag öffnet jedoch direkt diese Seite Rollen. Die Schaltfläche **Rolle hinzufügen** und die Zeile **(Alle)** erscheinen nur für Personen, die Rollen bearbeiten können. Der Link **Bearbeiten** in der Zeile einer Rolle erfordert außerdem die Berechtigung, Personen anzuzeigen.
+Für die Seiten Roles benötigen Sie die Berechtigung **View Roles and Users**; zum Ändern von etwas brauchen Sie **Edit Roles and Users** (beide im Bereich **People and Groups**). Wer **View Roles and Users**, aber nicht **Edit Church Settings** hat, sieht **Settings** im Sprungmenü weiterhin, die Seite öffnet sich jedoch direkt auf dieser Seite Roles. Die Schaltfläche **Add role** und die Zeile **(Everyone)** erscheinen nur für Personen, die Rollen bearbeiten dürfen; der Link **Edit** in der Zeile einer Rolle erfordert außerdem die Berechtigung, Personen anzuzeigen.
 
-## Eine Rolle erstellen {#creating-a-role}
+## Eine Rolle anlegen
 
-Klicken Sie oben auf der Seite Rollen auf **Rolle hinzufügen**. Das Menü bietet:
+Klicken Sie oben auf der Seite Roles auf **Add role**. Das Menü bietet:
 
-- **Eigene Rolle hinzufügen** -- Öffnet ein Formular **Rolle bearbeiten** oberhalb der Liste. Geben Sie einen **Rollennamen** ein und klicken Sie auf **Speichern**. Die neue Rolle startet ohne Berechtigungen.
-- **Rolle „Buchhaltung“ hinzufügen**, **Rolle „Gemeindemitarbeitende“ hinzufügen**, **Rolle „Inhaltsadministration“ hinzufügen** und **Rolle „Lektionsadministration“ hinzufügen** -- Vorgefertigte Rollen mit einer sinnvollen Auswahl an Berechtigungen. B1 bittet um Bestätigung und legt dann die Rolle an. Sie können ihre Berechtigungen danach wie bei jeder anderen Rolle ändern.
+- **Add Custom Role** -- Öffnet ein Formular **Edit Role** oberhalb der Liste. Geben Sie einen **Role Name** ein und klicken Sie auf **Save**. Die neue Rolle beginnt ohne Berechtigungen.
+- **Add "Accounting" Role**, **Add "Church Staff" Role**, **Add "Content Admin" Role** und **Add "Lessons Admin" Role** -- Fertige Rollen mit einer sinnvollen Auswahl an Berechtigungen. B1 bittet um Bestätigung und legt die Rolle dann an. Sie können ihre Berechtigungen anschließend wie bei jeder anderen Rolle ändern.
 
-## Eine Rolle umbenennen oder löschen {#renaming-or-deleting-a-role}
+## Eine Rolle umbenennen oder löschen
 
-Fahren Sie mit der Maus über die Zeile einer Rolle und klicken Sie auf **Bearbeiten**. Ändern Sie im Formular **Rolle bearbeiten** den **Rollennamen** und klicken Sie auf **Speichern**, oder klicken Sie auf **Löschen** und bestätigen Sie, um die Rolle zu entfernen. Die Rolle **Domain-Administratoren** kann nicht gelöscht werden.
+Fahren Sie in der Zeile einer Rolle mit der Maus darüber und klicken Sie auf **Edit**. Ändern Sie im Formular **Edit Role** den **Role Name** und klicken Sie auf **Save**, oder klicken Sie auf **Delete** und bestätigen Sie, um die Rolle zu entfernen. Die Rolle **Domain Admins** kann nicht gelöscht werden.
 
-## Die Seite einer Rolle verstehen {#understanding-a-roles-page}
+## Die Seite einer Rolle verstehen
 
 Klicken Sie auf den Namen einer Rolle, um deren Seite zu öffnen. Sie hat zwei Bereiche:
 
-- **Mitglieder** (links) -- Die Personen in der Rolle, mit Name und E-Mail-Adresse.
-- **Berechtigungen bearbeiten** (rechts) -- Die Berechtigungen, die Sie der Rolle erteilen können.
+- **Members** (links) -- Die Personen in der Rolle mit Name und E-Mail-Adresse.
+- **Edit Permissions** (rechts) -- Die Berechtigungen, die Sie der Rolle erteilen können.
 
-Die Zeile **(Alle)** öffnet eine Seite für Berechtigungen, die für jeden Benutzer Ihrer Gemeinde gelten; sie hat keine Mitgliederliste.
+Die Zeile **(Everyone)** öffnet eine Seite für Berechtigungen, die für jeden Benutzer Ihrer Gemeinde gelten; sie hat keine Mitgliederliste.
 
-## Benutzer einer Rolle hinzufügen {#adding-users-to-a-role}
+## Benutzer einer Rolle hinzufügen
 
-1. Öffnen Sie die Rolle und klicken Sie im Bereich **Mitglieder** auf **Hinzufügen**. Es öffnet sich ein Formular **Hinzufügen zu** für diese Rolle.
+1. Öffnen Sie die Rolle und klicken Sie im Bereich **Members** auf **Add**. Es öffnet sich ein Formular **Add To** für diese Rolle.
 2. Geben Sie einen Namen oder eine E-Mail-Adresse in das Suchfeld ein und klicken Sie auf die Suchschaltfläche.
-3. Klicken Sie neben der Person auf die Schaltfläche zum Hinzufügen. Sie wird sofort der Rolle zugewiesen, und B1 bietet an, ihr eine Einladungs-E-Mail zu senden, damit sie sich anmelden kann.
-4. Ist die Person noch nicht in Ihrer Gemeinde erfasst, klicken Sie unter den Suchergebnissen auf **Neuen Benutzer anlegen**, geben Sie **Vorname**, **Nachname** und **E-Mail** ein und klicken Sie auf **Speichern**.
+3. Klicken Sie neben der Person auf die Hinzufügen-Schaltfläche. Sie wird sofort der Rolle hinzugefügt, und B1 bietet an, ihr eine Einladungs-E-Mail zu senden, damit sie sich anmelden kann.
+4. Wenn die Person noch nicht in Ihrer Gemeinde ist, klicken Sie unter den Suchergebnissen auf **Create New User**, geben Sie **First Name**, **Last Name** und **Email** ein und klicken Sie auf **Save**.
 
-Um den Namen oder die E-Mail-Adresse eines Mitglieds zu ändern, klicken Sie in dessen Zeile auf das Bearbeiten-Symbol.
+Um den Namen oder die E-Mail-Adresse eines Mitglieds zu ändern, klicken Sie auf das Bearbeiten-Symbol in dessen Zeile.
 
-## Benutzer aus einer Rolle entfernen {#removing-users-from-a-role}
+## Benutzer aus einer Rolle entfernen
 
 1. Öffnen Sie die Rolle, die den Benutzer enthält, den Sie entfernen möchten.
-2. Suchen Sie die Person in der Liste **Mitglieder**.
-3. Klicken Sie in ihrer Zeile auf das Löschsymbol und bestätigen Sie.
+2. Suchen Sie die Person in der Liste **Members**.
+3. Klicken Sie in deren Zeile auf das Löschsymbol und bestätigen Sie.
 
-Ihre Gemeinde muss immer mindestens einen Domain-Administrator haben, daher kann das letzte Mitglied der Rolle **Domain-Administratoren** nicht entfernt werden. B1 zeigt die Meldung „Mindestens ein Domain-Administrator ist erforderlich. Fügen Sie einen weiteren Domain-Administrator hinzu, bevor Sie diesen entfernen.“ an. Der einzige Domain-Administrator kann die Gemeinde außerdem nicht verlassen oder das eigene Konto nicht löschen, solange niemand anderes zu **Domain-Administratoren** hinzugefügt wurde.
-## Berechtigungen konfigurieren {#configuring-permissions}
+Ihre Gemeinde muss immer mindestens einen Domain-Admin haben, daher kann das letzte Mitglied von **Domain Admins** nicht entfernt werden. B1 zeigt „At least one Domain Admin is required. Add another Domain Admin before removing this one.“ an. Der einzige Domain-Admin kann die Gemeinde außerdem nicht verlassen oder das eigene Konto nicht löschen, bis jemand anderes zu **Domain Admins** hinzugefügt wurde.
 
-Jede Rolle kann Zugriff auf bestimmte Bereiche von B1 Admin erhalten. Im Bereich **Berechtigungen bearbeiten** sind die Berechtigungen in Abschnitte gruppiert, die Sie aufklappen können, etwa **Anwesenheit**, **Inhalt**, **Spenden**, **Formulare und Pläne**, **Lektionen**, **Nachrichten**, **Personen und Gruppen** und **Aufgaben**. Geben Sie in das Feld **Berechtigungen filtern** einen Begriff ein, um nur passende Berechtigungen anzuzeigen.
+## Berechtigungen konfigurieren
 
-Aktivieren oder deaktivieren Sie eine Berechtigung, um sie der Rolle zu erteilen oder zu entziehen. Jede Änderung wird sofort gespeichert; es gibt keine Schaltfläche Speichern. Beachten Sie, dass **Kircheneinstellungen bearbeiten**, mit dem sich die Seite Einstellungen öffnet, im Abschnitt **Inhalt** liegt. Jede Abschnittsüberschrift zeigt, wie viele ihrer Berechtigungen die Rolle hat, etwa **2 von 5**, und diese Anzahl aktualisiert sich, während Sie Kästchen aktivieren und deaktivieren.
+Jede Rolle kann Zugriff auf bestimmte Bereiche von B1 Admin erhalten. Im Panel **Edit Permissions** sind Berechtigungen in Abschnitte gruppiert, die Sie aufklappen können, etwa **Attendance**, **Content**, **Donations**, **Forms and Plans**, **Lessons**, **Messaging**, **People and Groups** und **Tasks**. Geben Sie im Feld **Filter permissions** ein, um nur die passenden Berechtigungen anzuzeigen.
 
-### Berechtigungen für Spenden {#donations-permissions}
+Aktivieren oder deaktivieren Sie eine Berechtigung, um sie der Rolle zu erteilen oder zu entziehen. Jede Änderung wird sofort gespeichert; es gibt keine Schaltfläche Save. Beachten Sie, dass **Edit Church Settings**, das die Seite Settings öffnet, im Bereich **Content** liegt. Jede Abschnittsüberschrift zeigt an, wie viele ihrer Berechtigungen die Rolle hat, etwa **2 of 5**, und der Zähler aktualisiert sich, wenn Sie Kästchen aktivieren und deaktivieren.
 
-Der Abschnitt **Spenden** enthält diese Berechtigungen:
+### Berechtigungen für Spenden
 
-- **Spendenübersichten anzeigen** -- Zugriff auf den Bereich Spenden, einschließlich der Seiten Übersicht, Stapel, Fonds, Kampagnen und Spendenbescheinigungen.
-- **Spenden anzeigen** -- Einzelne Spenden sehen, etwa die Gaben innerhalb eines Stapels, sowie die Seite [Fehlgeschlagene Gaben](../donations/failed-gifts.md).
-- **Spenden bearbeiten** -- Volle Kontrolle: Spenden und Stapel hinzufügen, bearbeiten und löschen, [Stapel schließen und wieder öffnen](../donations/batches.md#closing-and-reopening-a-batch), fehlgeschlagene Gaben erneut versuchen und den [Stripe-Import](../donations/stripe-import.md) ausführen.
-- **Spenden erfassen** -- Stapel anlegen, öffnen sowie Spenden erfassen, bearbeiten oder löschen, aber nur in Stapeln, die noch geöffnet sind. Personen mit nur dieser Berechtigung sehen keine geschlossenen Stapel, können Stapel nicht löschen, nicht schließen oder wieder öffnen, die Stapelliste nicht drucken oder exportieren und keine Spenden ändern, die über Online-Spenden eingegangen sind.
-- **Einstellungen bearbeiten** -- Spendeneinstellungen verwalten.
+Der Bereich **Donations** enthält diese Berechtigungen:
 
-Wer **Spenden erfassen**, aber nicht **Spendenübersichten anzeigen** besitzt, sieht unter **Spenden** nur die Seite **Stapel** mit den offenen Stapeln. **Spenden erfassen** allein genügt, damit ein Zählteam einen Stapel öffnen und die selbst erfassten Gaben sehen kann; lassen Sie **Spenden anzeigen** ausgeschaltet, damit es keine geschlossenen Stapel und keine Spendenhistorie einzelner Personen sieht. Einzelheiten finden Sie unter [Wer einen Stapel ändern kann](../donations/batches.md#who-can-change-a-batch), und unter [Wer sieht was](../donations/index.md#who-can-see-what) finden Sie jede Seite der Spenden.
+- **View Donation Summaries** -- Zeigt den Bereich Spenden, einschließlich der Seiten Summary, Batches, Funds, Campaigns und Giving Statements.
+- **View Donations** -- Zeigt einzelne Spenden, etwa die Gaben innerhalb einer Batch, und die Seite [Failed Gifts](../donations/failed-gifts.md).
+- **Edit Donations** -- Volle Kontrolle: Spenden und Batches hinzufügen, bearbeiten und löschen, [Batches schließen und wieder öffnen](../donations/batches.md#closing-and-reopening-a-batch), fehlgeschlagene Gaben erneut versuchen und [Import Missing Gifts](../donations/stripe-import.md) ausführen.
+- **Enter Donations** -- Batches hinzufügen, öffnen und Spenden erfassen, bearbeiten oder löschen, aber nur in Batches, die noch offen sind. Personen mit nur dieser Berechtigung sehen keine geschlossenen Batches, können Batches weder löschen noch schließen oder wieder öffnen, die Liste der Batches weder drucken noch exportieren und keine Gaben ändern, die über Online-Spenden eingegangen sind.
+- **Edit Settings** -- Spendeneinstellungen verwalten.
 
-### Inhaltsberechtigungen
+Wer **Enter Donations**, aber nicht **View Donation Summaries** hat, sieht unter **Donations** nur die Seite **Batches** mit den offenen Batches. **Enter Donations** allein genügt einem Zähl-Team, um eine Batch zu öffnen und die selbst erfassten Gaben zu sehen; lassen Sie **View Donations** deaktiviert, damit sie keine geschlossenen Batches oder die Spendenhistorie anderer sehen. Siehe [Wer kann eine Batch ändern](../donations/batches.md#who-can-change-a-batch) für Details und [Wer sieht was](../donations/index.md#who-can-see-what) für alle Seiten des Bereichs Donations.
 
-Der Abschnitt **Inhalte** umfasst die Website, Predigten, Kalender und Anmeldungen:
+### Berechtigungen für Inhalte
 
-- **Inhalte bearbeiten** -- Website-Seiten, Blöcke und Erscheinungsbild, Kalender und Termine, die Navigation im Mitgliederportal und Push-Benachrichtigungen bearbeiten. Die meisten Kalender und Website-Seiten benötigen diese Berechtigung.
-- **Gottesdienste bearbeiten** -- Livestream-Zeiten und Stream-Einstellungen unter Predigten verwalten. Dies ist eine andere Berechtigung als **Gottesdienste bearbeiten** im Abschnitt **Anwesenheit**, die die Einrichtung der Anwesenheit (Standorte, Gottesdienste und Gottesdienstzeiten) steuert. Achten Sie beim Erteilen auf die Überschrift des Abschnitts.
-- **Anmeldungen anzeigen** und **Anmeldungen bearbeiten** -- die Teilnehmerliste einer Veranstaltung lesen oder zusätzlich Zahlungen, Rückerstattungen und Stornierungen erfassen. Siehe [Anmeldungen verwalten](../calendars/managing-registrations.md).
-- **Kalenderkonflikte & Genehmigungen auflösen** -- Anfragen für Räume, Ressourcen und Veranstaltungen auf der Seite [Genehmigungen](../calendars/approvals.md) genehmigen oder ablehnen.
-- **Kircheneinstellungen bearbeiten** -- öffnet die Seite Einstellungen, einschließlich Standorte, [Anpassungspakete](./customizations.md) (eigene Felder) und [Stapel](./batches.md).
+Der Bereich **Content** umfasst die Website, Predigten, Kalender und Anmeldungen:
 
-### Wo die Berechtigungen der einzelnen Bereiche erläutert werden
+- **Edit Content** -- Website-Seiten, Blöcke und Erscheinungsbild, Kalender und Veranstaltungen, die Navigation des Mitgliederportals und Push-Benachrichtigungen bearbeiten. Die meisten Kalender- und Website-Seiten benötigen diese Berechtigung.
+- **Edit Services** -- Livestream-Zeiten und Stream-Einstellungen unter Sermons verwalten. Dies ist eine andere Berechtigung als **Edit Services** im Bereich **Attendance**, die die Anwesenheitseinrichtung steuert (Campus, Gottesdienste und Gottesdienstzeiten); achten Sie beim Erteilen auf die Abschnittsüberschrift.
+- **View Registrations** und **Edit Registrations** -- Die Teilnehmerliste der Anmeldungen zu einer Veranstaltung lesen oder zusätzlich Zahlungen, Erstattungen und Stornierungen erfassen. Siehe [Anmeldungen verwalten](../calendars/managing-registrations.md).
+- **Resolve Calendar Conflicts & Approvals** -- Anfragen für Räume, Ressourcen und Veranstaltungen auf der Seite [Approvals](../calendars/approvals.md) genehmigen oder ablehnen.
+- **Edit Church Settings** -- Öffnet die Seite Settings, einschließlich Campus, [Anpassungspakete](./customizations.md) (benutzerdefinierte Felder) und [Batches](./batches.md).
+
+### Wo die Berechtigungen der einzelnen Bereiche erklärt werden
 
 Mehrere Abschnitte dieser Website listen genau auf, welche Schaltflächen jede Berechtigung freischaltet:
 
-- [Die Gruppenseite -- Wer was tun kann](../groups/group-page.md#who-can-do-what)
+- [Die Gruppenseite – wer was tun kann](../groups/group-page.md#who-can-do-what)
 - [Formularzugriff & Berechtigungen](../forms/form-access.md)
-- [Anwesenheit -- Wer sieht was](../attendance/index.md#who-sees-what)
-- [Spenden -- Wer sieht was](../donations/index.md#who-can-see-what)
-- [Dienstbereiche, Teams und Planarten](../serving/ministries-and-teams.md) für den Dienst sowie die Stufen Anzeigen, Bearbeiten und Verwalten bei [Workflows](../serving/workflows.md)
+- [Anwesenheit – wer was sieht](../attendance/index.md#who-sees-what)
+- [Spenden – wer was sehen kann](../donations/index.md#who-can-see-what)
+- [Dienstbereiche, Teams und Planarten](../serving/ministries-and-teams.md) für Serving sowie die Stufen Ansehen/Bearbeiten/Verwalten bei [Workflows](../serving/workflows.md)
 
-### Nur Namen von Personen {#people-names-only}
+### Nur Namen von Personen
 
-Der Abschnitt **Personen und Gruppen** enthält **Nur Namen von Personen anzeigen**. Verwenden Sie diese Berechtigung für ehrenamtlich Tätige, die Personen über ihren Namen nachschlagen müssen – zum Beispiel, um jemanden in einem Suchfeld auszuwählen –, ohne Zugriff auf das vollständige Verzeichnis zu haben. Mit dieser Berechtigung allein kann eine Person:
+Der Bereich **People and Groups** enthält **View People Names Only**. Nutzen Sie diese Berechtigung für Ehrenamtliche, die Personen nur über den Namen nachschlagen müssen – etwa um jemanden in einem Suchfeld auszuwählen –, ohne Zugriff auf das vollständige Verzeichnis. Nur mit dieser Berechtigung kann eine Person:
 
-- Nach Personen über den Namen suchen und die Liste der kürzlich hinzugefügten Personen sehen, dabei aber nur den Namen, das Foto und den Mitgliedsstatus jeder Person sehen
-- Nicht nach E-Mail-Adressen suchen, keine Kontaktdaten sehen und das Verzeichnis **Personen** nicht öffnen
+- nach Personen über den Namen suchen und die Liste der kürzlich hinzugefügten Personen sehen, aber nur den Namen, das Foto und den Mitgliedschaftsstatus jeder Person sehen
+- nicht nach E-Mail-Adressen suchen, keine Kontaktdaten sehen und das Verzeichnis **People** nicht öffnen
 
-Kombinieren Sie **Nur Namen von Personen anzeigen** mit **Anwesenheit anzeigen** oder **Anwesenheit bearbeiten** für ehrenamtlich Tätige, die die Anwesenheit im Unterricht erfassen. **Personen** in ihrem Menü öffnet dann **Gruppen**, wo sie die Liste **Alle Gruppen** öffnen und die Namen der Mitglieder und die Sitzungen jeder Klasse sehen können. Mit **Anwesenheit bearbeiten** können sie außerdem [Anwesenheit erfassen](../attendance/recording-attendance.md) und Besucher hinzufügen, indem sie deren Namen suchen. Namen sind keine Links zu Personendatensätzen, und vertrauliche Gruppen bleiben verborgen, sofern die ehrenamtlich tätige Person nicht Mitglied ist.
+Kombinieren Sie **View People Names Only** mit **View Attendance** oder **Edit Attendance** für Ehrenamtliche, die die Anwesenheit im Unterricht erfassen. **People** öffnet in ihrem Menü dann **Groups**, wo sie die Liste **All groups** öffnen und die Namen der Teilnehmer und die Termine jeder Klasse sehen können. Mit **Edit Attendance** können sie zusätzlich [Anwesenheit erfassen](../attendance/recording-attendance.md) und Besucher durch Suche nach deren Namen hinzufügen. Namen sind keine Links zu Personendatensätzen, und vertrauliche Gruppen bleiben verborgen, sofern der Ehrenamtliche nicht Mitglied ist.
 
-B1 Admin blendet Links und Schaltflächen aus, für die eine Rolle keine Berechtigung hat. Die Liste **Alle Gruppen** ist zum Beispiel nur für Personen verfügbar, die Gruppen bearbeiten, Gruppenmitglieder anzeigen oder Personen anzeigen können, oder die **Nur Namen von Personen anzeigen** zusammen mit **Anwesenheit anzeigen** oder **Anwesenheit bearbeiten** haben (alle anderen werden zurück zum Dashboard geleitet). Die Einrichtung der Anwesenheit erscheint nur mit **Gottesdienste bearbeiten**, die Schaltfläche **E-Mail** einer Gruppe nur für Personen mit **Gruppenmitglieder bearbeiten** (die Berechtigung für den Versand von Gruppen-E-Mails), das Drucken einer Gruppenliste erfordert **Gruppenmitglieder anzeigen** oder dass man diese Gruppe leitet, und das Löschen eines Kalendertermins erfordert **Inhalte bearbeiten** (oder das Zurückziehen einer eigenen ausstehenden Anfrage).
+B1 Admin blendet Links und Schaltflächen aus, für die eine Rolle keine Berechtigung hat. Zum Beispiel ist die Liste **All groups** nur für Personen verfügbar, die Gruppen bearbeiten, Gruppenmitglieder oder Personen anzeigen können, oder die **View People Names Only** zusammen mit **View Attendance** oder **Edit Attendance** haben (andere werden zum Dashboard zurückgeschickt). Die Anwesenheitseinrichtung erscheint nur mit **Edit Services**, die Schaltfläche **Email** einer Gruppe erscheint nur für Personen mit **Edit Group Members** (die Berechtigung zum Senden von Gruppen-E-Mails), das Drucken einer Gruppenliste erfordert **View Group Members** oder dass Sie diese Gruppe leiten, und das Löschen eines Kalendereintrags erfordert **Edit Content** (oder das Zurückziehen Ihrer eigenen ausstehenden Anfrage).
 
-### Konten für Check-in-Terminals {#check-in-kiosk-accounts}
+### Konten für Check-in-Kioske
 
-Das Konto, mit dem sich ein [B1 Checkin](../../b1-checkin/getting-started/logging-in.md)-Terminal anmeldet, benötigt die Berechtigung **Check-in** im Abschnitt **Anwesenheit** (oder **Anwesenheit bearbeiten**). Mit **Check-in** allein kann das Terminal Familien über Namen oder Telefonnummer suchen, sie ein- und auschecken und anzeigen, wer ein Kind abholen darf – ohne Zugriff auf das Personenverzeichnis.
+Das Konto, mit dem sich ein [B1 Checkin](../../b1-checkin/getting-started/logging-in.md)-Kiosk anmeldet, benötigt die Berechtigung **Checkin** im Bereich **Attendance** (oder **Edit Attendance**). Mit nur **Checkin** kann der Kiosk Familien über Name oder Telefonnummer suchen, sie ein- und auschecken und anzeigen, wer ein Kind abholen darf – ohne Zugriff auf das Personenverzeichnis.
 
-Check-in wird nicht mehr über die Zeile **(Alle)** erteilt. Eine Mitgliedschaft in einer Rolle mit anderen Berechtigungen erlaubt es niemandem, das Terminal zu betreiben; fügen Sie **Check-in** einer Rolle wie „Check-in-Ehrenamtliche“ hinzu und nehmen Sie die Terminal-Konten in diese Rolle auf.
+Checkin wird nicht mehr über die Zeile **(Everyone)** erteilt. Die Mitgliedschaft in einer Rolle mit anderen Berechtigungen erlaubt es niemandem, den Kiosk zu betreiben; fügen Sie **Checkin** einer Rolle wie „Check-In Volunteers“ hinzu und nehmen Sie die Kiosk-Konten in diese Rolle auf.
 
 :::warning
-**Domain-Administratoren** haben vollen Zugriff auf alle Bereiche Ihres ChurchApps-Kontos. Ihre Berechtigungen lassen sich weder ändern noch einschränken. Verwenden Sie diese Rolle nur für Ihre vertrauenswürdigsten Administratoren.
+**Domain Admins** haben vollen Zugriff auf alle Bereiche Ihres ChurchApps-Kontos. Ihre Berechtigungen können nicht geändert oder eingeschränkt werden. Verwenden Sie diese Rolle nur für Ihre vertrauenswürdigsten Administratoren.
 :::
 
 :::tip
-Legen Sie gezielte Rollen an, etwa „Schatzmeister“ mit nur Zugriff auf **Spenden**, „Zählteam“ mit nur **Spenden erfassen** oder „Check-in-Ehrenamtliche“ mit nur Zugriff auf **Anwesenheit**. So gilt das Prinzip der minimalen Berechtigung, und Ihre Daten bleiben geschützt. Mehr dazu, wie ChurchApps Ihre Informationen schützt, finden Sie unter [Datensicherheit](./data-security.md).
+Richten Sie gezielte Rollen ein, etwa „Treasurer“ nur mit Zugriff auf **Donations**, „Counting Team“ nur mit **Enter Donations** oder „Check-In Volunteer“ nur mit Zugriff auf **Attendance**. So folgen Sie dem Prinzip der minimalen Berechtigung und schützen Ihre Daten. Wie ChurchApps Ihre Informationen schützt, lesen Sie unter [Datensicherheit](./data-security.md).
 :::

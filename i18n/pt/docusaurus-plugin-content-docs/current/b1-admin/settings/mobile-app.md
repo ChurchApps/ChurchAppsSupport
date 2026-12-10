@@ -1,191 +1,195 @@
 ---
-title: "Configurações do aplicativo móvel"
-description: "Configure as abas de navegação, os blocos da tela inicial, a mensagem de login, o texto de solicitação de eventos, as cores do aplicativo, as notificações push e as configurações de privacidade do diretório de membros do aplicativo de membros do B1.church no B1 Admin."
+title: "Configurações do Aplicativo Móvel"
+description: "Configure as abas de navegação, os blocos da tela inicial, o aviso de login, as instruções de solicitação de eventos, as cores do aplicativo, as notificações push e as configurações de privacidade do diretório de membros do aplicativo de membros B1.church no B1 Admin."
 ---
 
-# Configurações do aplicativo móvel
+# Configurações do Aplicativo Móvel
 
 <div class="article-intro">
 
-A página Configurações do aplicativo móvel permite configurar as abas de navegação que aparecem na **experiência móvel do B1.church (PWA)** para os membros da sua igreja. Você controla quais abas ficam visíveis, para onde elas levam e como são exibidas.
+A página Configurações do Aplicativo Móvel permite configurar as abas de navegação que aparecem na **experiência móvel do B1.church (PWA)** para os membros da sua igreja. Você controla quais abas ficam visíveis, para onde levam e como são exibidas.
 
 </div>
 
-## Vídeo de treinamento {#training-video}
+## Vídeo de Treinamento
 
-<YouTube id="7x2CQG_pH6o" title="Personalizando o aplicativo de membros da sua igreja no B1" next="Conectando integrações no B1" nextUrl="/docs/b1-admin/integrations" />
+<YouTube id="7x2CQG_pH6o" title="Customizing Your Church's Member App in B1" next="Connecting Integrations in B1" nextUrl="/docs/b1-admin/integrations" />
 
 :::info
-As abas configuradas aqui aparecem no aplicativo B1, que os membros podem [instalar como um Progressive Web App (PWA)](../../b1-church/getting-started/installing-pwa.md). Compartilhe com os membros a página de instalação da sua igreja — `https://yourchurchname.b1.church/mobile/install` — ela os orienta a instalar o aplicativo no próprio dispositivo, sem precisar baixar nada na App Store ou no Google Play. A caixa **Link de instalação** no topo da página do Portal de membros traz este link e um QR code (veja [Compartilhando o link de instalação](#sharing-the-install-link)).
+As abas configuradas aqui aparecem no B1 App, que os membros podem [instalar como Progressive Web App (PWA)](../../b1-church/getting-started/installing-pwa.md). Compartilhe com os membros a página de instalação da sua igreja — `https://yourchurchname.b1.church/mobile/install` —, que os orienta a instalar o aplicativo no próprio dispositivo, sem precisar baixar nada na App Store ou no Google Play. A caixa **Link de instalação** no topo da página Portal do membro traz esse link e um QR code (veja [Compartilhando o Link de Instalação](#sharing-the-install-link)).
 :::
 
 <div class="prereqs">
-<h4>Antes de começar</h4>
+<h4>Antes de Começar</h4>
 
-- **Navegação** e **Notificações push** exigem a permissão **Editar conteúdo**; **Tema do aplicativo**, **Portal de membros** e **B1 CheckIn** exigem **Editar configurações da igreja**; **Etiquetas** exige **Editar presença**. Veja [Funções e permissões](./roles-permissions.md) se você não tiver acesso.
-- Configure primeiro as suas [Configurações da igreja](./church-settings.md), incluindo o nome e a identidade visual da igreja
+- **Navegação** e **Notificações Push** exigem a permissão **Editar Conteúdo**; **Tema do App**, **Portal do membro** e **B1 CheckIn** exigem **Editar Configurações da Igreja**; **Rótulos** exige **Editar Presença**. Veja [Funções e Permissões](./roles-permissions.md) se você não tiver acesso.
+- Configure primeiro as suas [Configurações da Igreja](./church-settings.md), incluindo o nome da igreja e a identidade visual
 
 </div>
 
-## Acessando as configurações de navegação {#accessing-navigation-settings}
+## Acessando as Configurações de Navegação
 
-1. No B1 Admin, abra o [Menu de atalhos](../introduction.md#getting-around-with-the-jump-menu) (a barra de busca no canto superior esquerdo) e expanda **Mobile**.
-2. Clique em **Navegação** (`/mobile/navigation`). Você precisa da permissão **Editar conteúdo** para vê-la. Abrir `/mobile` sozinho leva para cá quando você tem essa permissão, e para **Tema do aplicativo** caso contrário.
-3. A lista **Abas do aplicativo** mostra as abas atuais na ordem em que aparecem. Cada linha mostra o ícone ou a foto da aba, o nome, um selo com a visibilidade e aonde ela leva: o endereço, no caso de uma aba **URL externa**; o tipo, nas demais; ou **Pasta · 3 abas** (o número de abas que ela contém), no caso de uma pasta. As abas dentro de uma pasta ficam recuadas abaixo dela. A nota acima da lista lembra que as três primeiras abas aparecem na barra de abas do celular e as demais ficam em **Mais**.
+1. No B1 Admin, abra o [menu de atalhos](../introduction.md#getting-around-with-the-jump-menu) (a barra de busca no canto superior esquerdo) e expanda **Mobile**.
+2. Clique em **Navegação** (`/mobile/navigation`). Você precisa da permissão **Editar Conteúdo** para vê-la. Abrir `/mobile` diretamente leva a esta página quando você tem essa permissão, e à página **Tema do App** caso contrário.
+3. A lista **Abas do App** mostra as abas atuais na ordem em que aparecem. Cada linha exibe o ícone ou a foto da aba, o nome, um selo com a visibilidade e o que ela abre: o endereço, no caso de uma aba **URL Externa**; o tipo, para as demais abas; ou **Pasta · 3 abas** (o número de abas que ela contém), no caso de uma pasta. As abas dentro de uma pasta ficam recuadas abaixo dela. O aviso acima da lista lembra que as três primeiras abas aparecem na barra de abas do celular e as demais ficam em **Mais**.
 
-O menu Mobile também tem **Tema do aplicativo**, **Portal de membros**, **B1 CheckIn**, **Etiquetas** e **Notificações push**. O Tema do aplicativo e o Portal de membros são explicados abaixo; veja [Notificações push](#push-notifications) para agendar notificações. **B1 CheckIn** reúne as configurações do quiosque: registro de visitantes por QR code, o [aviso de check-in](../attendance/check-in.md#check-in-announcement) que as famílias veem antes de escolher quem fará o check-in, e o tema do quiosque. Veja [Check-in](../attendance/check-in.md).
+O menu Mobile também contém **Tema do App**, **Portal do membro**, **B1 CheckIn**, **Rótulos** e **Notificações Push**. Tema do App e Portal do membro são explicados abaixo; veja [Notificações Push](#push-notifications) para agendar notificações. **B1 CheckIn** reúne as configurações do totem: cadastro de visitantes por QR code, o [aviso de check-in](../attendance/check-in.md#check-in-announcement) que as famílias veem antes de escolher quem registrar, e o tema do totem. Veja [Check-In](../attendance/check-in.md).
 
-## Adicionando uma nova aba {#adding-a-new-tab}
+## Adicionando uma Nova Aba
 
-1. Clique no botão **Adicionar aba** no topo da página.
-2. Preencha os detalhes da aba:
-   - **Nome da aba** -- O texto que aparece na aba (por exemplo, "Sermões" ou "Doar").
-   - **Ícone** -- Clique no botão de ícone no fim da caixa **Nome da aba** (rotulado **Trocar**) para abrir o seletor de ícones e escolher um. Uma nova aba começa com um ícone de link; escolha outro se preferir.
-   - **Imagem** -- Clique em **Selecionar imagem** (ou **Trocar imagem**) para dar uma foto à aba. Abas com foto aparecem como blocos com foto na tela inicial do aplicativo -- veja [Blocos da tela inicial](#home-screen-tiles). Para retirar a foto, clique em **Remover imagem** e salve; a aba passa a aparecer como uma aba simples, e não como um bloco da tela inicial.
-   - **Tipo de aba** -- **Bíblia**, **Transmissão ao vivo**, **Versículo do dia**, **Sermões**, **Check-in**, **Doação**, **Diretório de membros**, **Meus grupos**, **Oportunidades de voluntariado**, **Planos de culto**, **Músicas**, **Inscrições**, **Solicitações**, **URL externa**, **Página interna** ou **Pasta**. **Inscrições** abre as inscrições em eventos do membro; **Solicitações** abre Minhas solicitações, onde o membro pode solicitar um evento e ver o status das solicitações anteriores. Para essas abas, defina a Visibilidade como Usuários conectados ou Membros e equipe, já que elas exigem um membro conectado. **Músicas** abre uma lista pesquisável de todas as músicas da sua biblioteca (de **Servindo > Músicas**); ao tocar em um tom, aparecem a letra e as cifras, os arquivos e o áudio, a mesma visão que um plano abre (veja [Biblioteca de músicas](/docs/b1-church/plans/songs) para o que os membros veem). Para **Músicas**, escolha Membros da equipe de culto ou Grupos específicos (como a sua equipe de louvor) para limitar quem vê a biblioteca de músicas.
-   - **URL** -- Mostrado nas abas de **URL externa**: o endereço web que a aba abre.
-   - **Página** -- Mostrado nas abas de **Página interna**: escolha uma das páginas do seu site.
-   - **Aba pai** -- Coloque a aba dentro de uma aba **Pasta**, ou deixe em **Nenhuma (nível superior)**. Veja [Onde estas abas aparecem](#where-these-tabs-appear).
-   - **Visibilidade** -- Quem pode ver esta aba: **Todos (inclusive anônimos)**, **Usuários conectados**, **Membros e equipe**, **Somente equipe**, **Membros da equipe de serviço** ou **Grupos específicos...** (depois marque os grupos em **Selecionar grupos:**). Para uma aba de **Diretório de membros**, isto controla apenas quem vê a própria aba; quem pode abrir o diretório é definido por **Exibir no diretório** na página Portal de membros (veja [Configurações do diretório de membros e de mensagens](#member-directory--messaging-settings)).
-3. Clique em **Salvar aba** para adicioná-la ao seu aplicativo (o botão lê **Salvando...** enquanto trabalha), ou em **Cancelar** para descartá-la. Uma aba que você move para dentro ou para fora de uma pasta vai para o fim da nova lista.
+1. Clique no botão **Adicionar Aba** no topo da página.
+2. Preencha os dados da aba:
+   - **Nome da Aba** -- O rótulo que aparece na aba (por exemplo, "Sermões" ou "Ofertas").
+   - **Ícone** -- Clique no botão de ícone no final da caixa **Nome da Aba** (com o rótulo **Alterar**) para abrir o seletor de ícones e escolher um. Uma nova aba começa com um ícone de link; escolha outro se preferir.
+   - **Imagem** -- Clique em **Selecionar Imagem** (ou **Alterar Imagem**) para dar uma foto à aba. Abas com foto aparecem como blocos de foto na tela Início do aplicativo -- veja [Blocos da Tela Inicial](#home-screen-tiles). Para remover a foto, clique em **Remover Imagem** e salve; a aba passa a aparecer como uma aba comum, e não como bloco da tela Início.
+   - **Tipo da Aba** -- **Bíblia**, **Transmissão ao Vivo**, **Versículo do Dia**, **Sermões**, **Check-in**, **Doação**, **Diretório de Membros**, **Meus Grupos**, **Oportunidades de Voluntariado**, **Planos de Culto**, **Músicas**, **Inscrições**, **Solicitações**, **URL Externa**, **Página Interna** ou **Pasta**. **Músicas** abre uma lista pesquisável de todas as músicas da sua biblioteca (em **Serviços > Músicas**); ao tocar em uma música, aparecem a letra e os acordes, os arquivos e o áudio, na mesma visualização que um plano usa (veja [Biblioteca de Músicas](/docs/b1-church/plans/songs) para saber o que os membros veem). **Inscrições** abre as inscrições em eventos do membro; **Solicitações** abre Minhas Solicitações, onde o membro pode pedir um evento e acompanhar o status de pedidos anteriores. Defina a Visibilidade como Usuários Logados ou Membros e Equipe para essas abas, pois elas exigem um membro autenticado. Para **Músicas**, escolha Membros da Equipe de Culto ou Grupos Específicos (como a equipe de louvor) para limitar quem vê a biblioteca de músicas.
+   - **URL** -- Exibido nas abas **URL Externa**: o endereço da web que a aba abre.
+   - **Página** -- Exibido nas abas **Página Interna**: escolha uma das páginas do seu site.
+   - **Aba pai** -- Coloque a aba dentro de uma aba **Pasta**, ou deixe em **Nenhuma (nível superior)**. Veja [Onde Essas Abas Aparecem](#where-these-tabs-appear).
+   - **Visibilidade** -- Quem pode ver esta aba: **Todos (incluindo anônimos)**, **Usuários Logados**, **Membros e Equipe**, **Somente Equipe**, **Membros da Equipe de Culto** ou **Grupos Específicos...** (depois marque os grupos em **Selecionar Grupos:**). Para uma aba **Diretório de Membros**, isso controla apenas quem vê a própria aba; quem pode abrir o diretório é definido por **Mostrar no Diretório** na página Portal do membro (veja [Configurações do Diretório de Membros e Mensagens](#member-directory--messaging-settings)).
+3. Clique em **Salvar Aba** para adicioná-la ao aplicativo (o botão mostra **Salvando...** enquanto trabalha), ou em **Cancelar** para descartar. Uma aba movida para dentro ou para fora de uma pasta vai para o final da nova lista.
 
-## Editando uma aba existente {#editing-an-existing-tab}
+## Editando uma Aba Existente
 
-1. Clique no ícone de editar (lápis) em uma aba da lista **Abas do aplicativo**.
+1. Clique no ícone de editar (lápis) em uma aba na lista **Abas do App**.
 2. Atualize o nome, o ícone, a imagem, o tipo ou as configurações de visibilidade da aba.
-3. Clique em **Salvar aba** para aplicar as alterações. Para remover a aba, clique em **Excluir aba** na parte inferior do formulário e confirme. Excluir uma pasta, ou mudar o **Tipo de aba** de uma pasta para outro tipo, move as abas dela de volta para o nível superior.
+3. Clique em **Salvar Aba** para aplicar as alterações. Para remover a aba, clique em **Excluir Aba** no final do formulário e confirme. Excluir uma pasta, ou mudar o **Tipo da Aba** de uma pasta para outro tipo, move as abas dela de volta para o nível superior.
 
-## Reordenando as abas {#reordering-tabs}
+## Reordenando as Abas
 
-Você pode alterar a ordem em que as abas aparecem no aplicativo móvel. Use as setas **Mover para cima** e **Mover para baixo** de cada aba para reorganizá-las. As abas dentro de uma pasta se movem somente dentro dela. A ordem exibida nesta página corresponde à ordem que os membros verão no aplicativo.
+Você pode alterar a ordem em que as abas aparecem no aplicativo móvel. Use as setas **Mover para cima** e **Mover para baixo** em cada aba para reorganizá-las. As abas dentro de uma pasta se movem apenas dentro dessa pasta. A ordem exibida nesta página é a mesma que os membros verão no aplicativo.
 
 :::info
-Algumas abas podem aparecer automaticamente quando certas condições são atendidas -- por exemplo, a aba de Transmissão ao vivo pode surgir quando uma transmissão está ativa. As abas adicionadas manualmente dão a você controle total sobre o que os membros veem o tempo todo.
+Algumas abas podem aparecer automaticamente quando certas condições são atendidas -- por exemplo, uma aba de Transmissão ao Vivo pode aparecer quando uma transmissão está ativa. As abas adicionadas manualmente dão a você controle total sobre o que os membros veem o tempo todo.
 :::
 
 :::tip
-Mantenha o número de abas controlável. De três a cinco abas funcionam bem para a maioria das igrejas. Abas demais podem tornar a navegação confusa para os membros.
+Mantenha o número de abas sob controle. Entre três e cinco abas funcionam bem para a maioria das igrejas. Abas demais podem deixar a navegação confusa para os membros.
 :::
 
-## Tema do aplicativo {#app-theme}
+## Tema do App {#app-theme}
 
-**Mobile > Tema do aplicativo** (`/mobile/theme`) define as cores usadas pelo aplicativo B1, pelo portal de membros e pelo quiosque de check-in. Você precisa da permissão **Editar configurações da igreja**.
+**Mobile > Tema do App** (`/mobile/theme`) define as cores usadas pelo B1 App, pelo portal do membro e pelo totem de check-in. Você precisa da permissão **Editar Configurações da Igreja**.
 
-1. Expanda **Modo claro** ou **Modo escuro**.
-2. Para cada cor -- **Fundo**, **Superfície**, **Primária**, **Contraste da primária** (texto nos botões e cabeçalhos de cor primária), **Secundária** e **Cor do texto** -- clique na amostra para escolher uma cor, ou digite-a na caixa **Hex**. A **Prévia** abaixo mostra um cabeçalho, um cartão e um botão nas suas cores.
+1. Expanda **Modo Claro** ou **Modo Escuro**.
+2. Para cada cor -- **Fundo**, **Superfície**, **Primária**, **Contraste da Primária** (texto em botões e cabeçalhos com a cor primária), **Secundária** e **Cor do Texto** -- clique na amostra para escolher uma cor, ou digite-a na caixa **Hex**. A **Prévia** abaixo mostra um cabeçalho, um cartão e um botão com as suas cores.
 3. Clique em **Salvar**.
 
-Clique em **Restaurar padrões** para colocar as cores padrão de volta no formulário e, em seguida, clique em **Salvar** para mantê-las. O tema **Personalizado** próprio do B1 Admin também usa a cor **Primária** do modo claro -- veja [Gerenciando seu perfil](../profile/managing-profile.md). O quiosque do B1 Checkin sempre usa as cores do **Modo claro** -- veja [Exibição do quiosque](../../b1-checkin/getting-started/kiosk-display.md#colors).
+Clique em **Restaurar Padrões** para colocar as cores padrão de volta no formulário e, em seguida, em **Salvar** para mantê-las. O tema **Personalizado** do próprio B1 Admin também usa a cor **Primária** do modo claro -- veja [Gerenciando Seu Perfil](../profile/managing-profile.md). O totem do B1 Checkin sempre usa as cores do **Modo Claro** -- veja [Exibição do Totem](../../b1-checkin/getting-started/kiosk-display.md#colors).
 
-## Compartilhando o link de instalação {#sharing-the-install-link}
+## Compartilhando o Link de Instalação {#sharing-the-install-link}
 
-A página **Portal de membros** (`/mobile/b1-mobile`) abre com uma caixa **Link de instalação** que traz o link da página de instalação do aplicativo da sua igreja. Os membros a abrem no celular para obter o aplicativo.
+A página **Portal do membro** (`/mobile/b1-mobile`) abre com a caixa **Link de instalação**, que contém o link da página de instalação do aplicativo da sua igreja. Os membros abrem esse link no celular para obter o aplicativo.
 
-1. No menu Jump, expanda **Mobile** e clique em **Portal de membros**.
+1. No menu de atalhos, expanda **Mobile** e clique em **Portal do membro**.
 2. Na caixa **Link de instalação** no topo, clique no link para abrir você mesmo a página de instalação, ou clique em **Copiar** para copiá-lo (o botão mostra **Copiado** por um instante) e colá-lo em um e-mail, mensagem de texto ou publicação em redes sociais.
-3. Clique em **QR Code** para mostrar um QR code do link. Clique em **Baixar PNG** para salvá-lo como imagem, ou clique no ícone de cópia abaixo do código para copiar o link. Clique em **Fechar** quando terminar.
+3. Clique em **QR Code** para exibir um QR code do link. Clique em **Baixar PNG** para salvá-lo como imagem, ou clique no ícone de cópia sob o código para copiar o link. Clique em **Fechar** quando terminar.
 
-Quem escanear o código chega à página de instalação do aplicativo da sua igreja.
+Quem ler o código cai na página de instalação do aplicativo da sua igreja.
 
 :::tip
-Coloque o QR code no boletim ou em um slide antes ou depois do culto, para que as pessoas possam instalar o aplicativo ali mesmo.
+Coloque o QR code no boletim ou em um slide antes ou depois do culto, para que as pessoas possam instalar o aplicativo na hora.
 :::
 
-## Configurações do diretório de membros e de mensagens {#member-directory--messaging-settings}
+## Configurações do Diretório de Membros e Mensagens
 
-O item **Portal de membros**, na mesma seção Mobile (`/mobile/b1-mobile`, com o título **Configurações do portal**), reúne as configurações que governam o diretório de membros e as mensagens privadas na experiência do B1.church. Você precisa da permissão **Editar configurações da igreja**. Altere qualquer uma das configurações abaixo e clique em **Salvar** na parte inferior da página:
+O item **Portal do membro**, na mesma seção Mobile (`/mobile/b1-mobile`, com o título **Configurações do portal**), reúne as configurações que regem o diretório de membros e as mensagens privadas na experiência do B1.church. Você precisa da permissão **Editar Configurações da Igreja**. Altere qualquer uma das configurações abaixo e clique em **Salvar** na parte inferior da página:
 
-- **Grupo de aprovação do diretório** -- O grupo que revisa as atualizações do diretório de membros, e as [solicitações de exclusão de conta](../profile/account-deletion.md), antes de elas terem efeito.
-- **Exibir no diretório** -- Quem pode abrir o diretório de membros e quem aparece nele: **Somente administradores**, **Membros e acima** (o padrão), **Frequentadores regulares e acima** ou **Visitantes e acima**. Pessoas cuja situação de membro esteja abaixo do nível escolhido não veem o diretório e não aparecem nele. **Somente administradores** fecha o diretório para todos, exceto a equipe com a permissão Pessoas &gt; Visualizar (a situação de membro Equipe, sozinha, não basta), que sempre pode abrir o diretório e ver todos, independentemente desta configuração. Visitantes nunca são incluídos, já que quem se cadastra sozinho on-line começa como visitante.
-- **Preferência de visibilidade** -- Define o padrão de toda a igreja para os membros que ainda não escolheram a própria configuração. **Endereço**, **Telefone** e **E-mail** têm cada um sua própria lista suspensa (todas começam em **Membros**), com os mesmos cinco níveis disponíveis em todos os lugares onde a visibilidade é configurada:
+- **Grupo de Aprovação do Diretório** -- O grupo que analisa as atualizações do diretório de membros e as [solicitações de exclusão de conta](../profile/account-deletion.md) antes que elas tenham efeito.
+- **Mostrar no Diretório** -- Quem pode abrir o diretório de membros e quem aparece nele: **Somente Administradores**, **Membros e Acima** (o padrão), **Frequentadores Regulares e Acima** ou **Visitantes e Acima**. Pessoas cujo status de membro esteja abaixo do nível escolhido não veem o diretório e não aparecem nele. **Somente Administradores** fecha o diretório para todos, exceto para a equipe com a permissão Pessoas > Ver (o status de membro Equipe sozinho não basta), que sempre pode abrir o diretório e ver todos, independentemente desta configuração. Visitantes nunca são incluídos, pois quem se cadastra online começa como visitante.
+- **Preferência de Visibilidade** -- Define o padrão de toda a igreja para membros que ainda não escolheram a própria configuração. **Endereço**, **Telefone** e **E-mail** têm cada um sua própria lista suspensa (todas começam em **Membros**), com os mesmos cinco níveis disponíveis em todos os lugares onde a visibilidade é configurada:
   - **Todos** -- visível para qualquer pessoa, inclusive visitantes anônimos
-  - **Membros** -- visível somente para pessoas com um registro de Membro ou Equipe
-  - **Apenas grupos** -- visível somente para pessoas que compartilham um grupo com esta pessoa, além da equipe
-  - **Líderes dos meus grupos e equipe** -- visível somente para líderes de um grupo do qual esta pessoa faz parte, além da equipe
-  - **Somente equipe** -- visível somente para a equipe (qualquer pessoa cuja situação de membro seja Equipe, ou que tenha a permissão Pessoas &gt; Visualizar), e para a própria pessoa
+  - **Membros** -- visível apenas para pessoas com um registro de Membro ou Equipe
+  - **Somente Grupos** -- visível apenas para pessoas que compartilham um grupo com esta pessoa, além da equipe
+  - **Líderes dos Meus Grupos e Equipe** -- visível apenas para líderes de um grupo do qual esta pessoa faz parte, além da equipe
+  - **Somente Equipe** -- visível apenas para a equipe (quem tiver o status de membro Equipe ou a permissão Pessoas > Ver) e para a própria pessoa
 
-  "Equipe" nesses níveis significa qualquer pessoa cuja situação de membro seja Equipe ou que tenha a permissão Pessoas &gt; Visualizar. As alterações de grupo têm efeito imediato: quem entra em um grupo, ou é nomeado líder de um grupo, pode ver os dados **Apenas grupos** ou **Líderes dos meus grupos e equipe** dos membros desse grupo, sem precisar sair e entrar novamente.
+  "Equipe" nesses níveis significa quem tem o status de membro Equipe ou a permissão Pessoas > Ver. As alterações de grupo têm efeito imediato: quem entra em um grupo, ou é nomeado líder de um grupo, pode ver os dados **Somente Grupos** ou **Líderes dos Meus Grupos e Equipe** dos membros desse grupo sem precisar sair e entrar novamente na conta.
 
-  Os membros podem substituir esses padrões para o próprio cadastro pela aba **Privacidade** do perfil, no B1.church PWA -- veja [Editando seu perfil](/docs/b1-church/getting-started/me-page).
-- **Idade mínima para mensagens privadas** -- Um controle de segurança infantil. O B1 não abre uma **nova** conversa de mensagem privada quando uma das pessoas está abaixo dessa idade, com base na data de nascimento (o papel na família é usado como alternativa quando não há data de nascimento cadastrada). As pessoas abaixo da idade continuam totalmente visíveis no diretório -- somente as mensagens diretas são bloqueadas, em **ambos os sentidos**, para todos, inclusive a equipe. Conversas em grupo e mensagens para os pais de uma criança continuam funcionando. As opções são Desativado, 13, 16 ou 18; o padrão é **18**. As conversas existentes não são afetadas. Para bloquear mensagens privadas de uma pessoa específica, de qualquer idade, marque **Desativar mensagens privadas** no formulário [Dados pessoais](../people/adding-people.md#editing-details) dela em vez disso; isso funciona mesmo quando esta configuração está desativada.
+  Os membros podem substituir esses padrões para o próprio registro na aba **Privacidade** do perfil, no PWA do B1.church -- veja [Editando Seu Perfil](/docs/b1-church/getting-started/me-page).
+- **Idade Mínima para Mensagens Privadas** -- Um controle de segurança infantil. O B1 não abre uma **nova** conversa privada quando qualquer uma das duas pessoas está abaixo dessa idade, com base na data de nascimento (o papel na família é usado como alternativa quando não há data de nascimento cadastrada). Pessoas abaixo da idade continuam totalmente visíveis no diretório -- apenas a mensagem direta é bloqueada, **nos dois sentidos**, para todos, inclusive a equipe. Conversas em grupo e o envio de mensagens aos pais de uma criança continuam funcionando. As opções são Desligado, 13, 16 ou 18; o padrão é **18**. As conversas existentes não são afetadas. Para bloquear mensagens privadas de uma pessoa específica, independentemente da idade, marque **Desabilitar mensagens privadas** no formulário de [Dados Pessoais](../people/adding-people.md#editing-details) dela; isso funciona mesmo quando esta configuração está Desligada.
 
 :::tip
-Como a verificação de idade mínima depende das datas de nascimento, certifique-se de que as datas estejam preenchidas para as crianças da sua congregação. Esta configuração pertence à mesma família de controles de segurança infantil dos [controles de segurança do check-in](../attendance/checkin-safety.md).
+Como a verificação de idade mínima depende das datas de nascimento, certifique-se de que as datas de nascimento das crianças da sua congregação estejam preenchidas. Esta configuração pertence à mesma família de controles de segurança infantil dos [controles de segurança do check-in](../attendance/checkin-safety.md).
 :::
 
-### Mensagem de login na tela inicial {#home-screen-sign-in-prompt}
+### Prompt de Login na Tela Inicial
 
-Visitantes que abrem a [tela inicial](/docs/b1-church/getting-started/navigating#home) do aplicativo sem fazer login veem uma mensagem curta -- por padrão, *"Entre para ver seus grupos, doações e muito mais."* -- ao lado de um botão **Entrar**. As configurações de **Mensagem de login na tela inicial**, na mesma página Portal de membros (`/mobile/b1-mobile`), permitem alterá-la:
+Visitantes que abrem a [tela Início](/docs/b1-church/getting-started/navigating#home) do aplicativo sem fazer login veem um breve aviso -- por padrão, *"Entre para ver seus grupos, ofertas e muito mais."* -- ao lado de um botão **Entrar**. As configurações **Prompt de login na tela inicial**, na mesma página Portal do membro (`/mobile/b1-mobile`), permitem alterá-lo:
 
-- **Exibir mensagem de login na tela inicial do aplicativo** -- Desative para ocultar tanto a mensagem quanto o botão **Entrar** da tela inicial. Os visitantes ainda podem fazer login pelo menu do aplicativo.
-- **Texto da mensagem de login** -- Substitua o texto padrão pela sua própria mensagem (até 150 caracteres). Deixe em branco para usar o padrão. Esta caixa fica desativada enquanto a mensagem estiver desligada.
+- **Mostrar prompt de login na tela inicial do aplicativo** -- Desative esta opção para ocultar da tela Início tanto o aviso quanto o botão **Entrar**. Os visitantes ainda podem fazer login pelo menu do aplicativo.
+- **Texto do prompt de login** -- Substitua o texto padrão pela sua própria mensagem (até 150 caracteres). Deixe em branco para usar o padrão. Esta caixa fica desabilitada enquanto o prompt estiver desativado.
 
-Clique em **Salvar** para aplicar. Uma mensagem **Salvo** confirma a alteração. Salvar atualiza as configurações em cache do aplicativo, então a mudança aparece na próxima vez que a tela inicial for carregada.
+Clique em **Salvar** para aplicar. Uma mensagem **Salvo** confirma a alteração. Ao salvar, as configurações em cache do aplicativo são atualizadas, e a mudança aparece na próxima vez que a tela Início for carregada.
 
-### Instruções de solicitação de evento {#event-request-instructions}
+### Instruções de Solicitação de Eventos {#event-request-instructions}
 
-Membros que abrem **Solicitar um evento** no aplicativo (veja [Solicitando eventos e salas](../../b1-church/events/requesting-events.md)) veem uma breve nota no topo da página. Por padrão, ela diz *"A equipe aprovará cada sala e item."* A configuração **Página de solicitação de evento**, na página Portal de membros (`/mobile/b1-mobile`), permite substituí-la:
+Membros que abrem **Solicitar um Evento** no aplicativo (veja [Solicitando Eventos e Salas](../../b1-church/events/requesting-events.md)) veem um breve aviso no topo da página. Por padrão, ele diz *"A equipe aprovará cada sala e item."* A configuração **Página de solicitação de eventos**, na página Portal do membro (`/mobile/b1-mobile`), permite substituí-lo:
 
-- **Instruções de solicitação de evento** -- O seu próprio texto, de até 1.000 caracteres, exibido no lugar do padrão. Use-o para diretrizes de reserva, a antecedência necessária ou os termos que os membros aceitam ao fazer a solicitação. Deixe em branco para manter a frase padrão.
+- **Instruções de solicitação de eventos** -- Seu próprio texto, de até 1.000 caracteres, exibido no lugar do padrão. Use-o para diretrizes de reserva, a antecedência necessária ou os termos que os membros aceitam ao fazer uma solicitação. Deixe em branco para manter a frase padrão.
 
-Clique em **Salvar** para aplicar. As próprias solicitações são revisadas em [Aprovações de calendário](../calendars/approvals.md).
+Clique em **Salvar** para aplicar. As solicitações em si são analisadas em [Aprovações de Calendário](../calendars/approvals.md).
 
-### Blocos da tela inicial {#home-screen-tiles}
+### Blocos da Tela Inicial
 
-As abas que têm foto (veja **Imagem** em [Adicionando uma nova aba](#adding-a-new-tab)) aparecem na [tela inicial](/docs/b1-church/getting-started/navigating#home) do aplicativo como blocos com foto, em uma seção com o nome da sua igreja no cabeçalho. Isso inclui a aba Versículo do dia, se você der a ela uma foto. As abas com foto também continuam aparecendo na barra de abas.
+As abas que têm uma foto (veja **Imagem** em [Adicionando uma Nova Aba](#adding-a-new-tab)) aparecem na [tela Início](/docs/b1-church/getting-started/navigating#home) do aplicativo como blocos de foto, em uma seção com o nome da sua igreja. Isso inclui uma aba Versículo do Dia, se você lhe der uma foto. As abas com foto continuam aparecendo também na barra de abas.
 
-A configuração **Blocos da tela inicial**, na mesma página Portal de membros (`/mobile/b1-mobile`), controla como esses blocos são organizados. Escolha um **Layout**:
+A configuração **Blocos da tela inicial**, na mesma página Portal do membro (`/mobile/b1-mobile`), controla como esses blocos são organizados. Escolha um **Layout**:
 
-- **Grade** -- Dois blocos por linha (o padrão). Quando o número de blocos é ímpar, o primeiro bloco ocupa a largura toda.
-- **Linha com rolagem** -- Uma linha de blocos que os membros deslizam para os lados.
-- **Rolagem (automática)** -- A mesma linha lateral, mas que também se move sozinha, avançando um bloco a cada quatro segundos e voltando ao primeiro bloco depois do último. Ela pausa enquanto um membro toca, passa o mouse ou navega com a tecla Tab até a linha, e retoma alguns segundos depois. Em dispositivos com a opção de reduzir movimento ativada, a linha fica parada e funciona como **Linha com rolagem**.
+- **Grade** -- Dois blocos por linha (o padrão). Quando o número de blocos é ímpar, o primeiro bloco ocupa a largura total.
+- **Linha com rolagem** -- Uma linha de blocos que os membros deslizam para o lado.
+- **Rolagem (automática)** -- A mesma linha lateral, mas que também se move sozinha, avançando um bloco a cada quatro segundos e voltando ao primeiro bloco depois do último. Ela pausa enquanto um membro toca, passa o cursor sobre a linha ou navega até ela pelo teclado, e retoma alguns segundos depois. Em dispositivos configurados para reduzir movimento, a linha fica parada e funciona como **Linha com rolagem**.
 - **Lista** -- Uma lista com uma pequena miniatura da foto ao lado do nome de cada aba.
-- **Grade e lista** -- As três primeiras abas com foto em grade, com o primeiro bloco ocupando a largura toda, e as três seguintes listadas abaixo, com uma pequena miniatura ao lado de cada nome. Quando há mais de três, o cabeçalho da seção mostra um link **Todas**, que abre a página **Mais** do aplicativo, listando todas as abas.
-- **Rolagem (automática) e lista** -- Todas as abas com foto na linha de rolagem automática descrita acima, com as três primeiras também listadas abaixo, e o mesmo link **Todas** quando há mais de três.
+- **Grade e lista** -- As três primeiras abas com foto em grade, com o primeiro bloco ocupando a largura total, e as três seguintes listadas abaixo, com uma pequena miniatura ao lado de cada nome. Quando há mais de três, o título da seção mostra um link **Todas**, que abre a página **Mais** do aplicativo, listando todas as abas.
+- **Rolagem (automática) e lista** -- Todas as abas com foto na linha de avanço automático descrita acima, com as três primeiras também listadas abaixo, e o mesmo link **Todas** quando há mais de três.
 
-Nos dois layouts com rolagem, quando há mais blocos do que cabem na largura da tela, aparece uma fileira de pontos abaixo dos blocos, um para cada bloco, com o ponto do bloco atual preenchido. Os membros podem tocar em um ponto para ir até aquele bloco.
-
-Clique em **Salvar** para aplicar.
-
-### Seções da tela inicial {#home-screen-sections}
-
-Membros conectados sempre veem o próprio histórico de presença e os formulários enviados na [página Eu](/docs/b1-church/getting-started/me-page). As chaves de **Seções da tela inicial**, na mesma página Portal de membros (`/mobile/b1-mobile`), podem exibi-los também na tela inicial:
-
-- **Mostrar Minha presença na início** -- Adiciona uma seção **Minha presença** com quantas vezes o membro compareceu nos últimos 90 dias, suas duas visitas mais recentes e um link **Histórico** para a lista completa de presenças dele.
-- **Mostrar Meus formulários na início** -- Adiciona uma seção **Meus formulários** com os dois envios de formulário mais recentes do membro e um link **Todos os formulários**.
-
-Ambas vêm desativadas por padrão. Uma seção só aparece para membros conectados que tenham pelo menos um registro para mostrar.
-
-- **Mostrar Notícias na início** -- Adiciona uma seção **Notícias**, logo abaixo da saudação, que mostra suas cinco postagens publicadas mais recentes do [blog](../website/blog.md) como cartões com foto, em uma fileira que se move sozinha. Tocar em um cartão abre a postagem completa dentro do aplicativo, e um link **Todas as notícias** lista as postagens recentes (veja [Notícias](/docs/b1-church/content/news) para a visão do membro). Depois de ativada, a opção **Somente esta categoria** permite escolher uma categoria do blog (por exemplo, *Anúncios*) para que apenas essas postagens apareçam; deixe em **Todas as postagens** para mostrar tudo. As notícias são exibidas para todos que abrem o aplicativo, conectados ou não, porque as postagens do blog são públicas no seu site. Vem desativada por padrão e só aparece quando há pelo menos uma postagem publicada.
+Nos dois layouts com rolagem, quando há mais blocos do que cabem na largura da tela, uma fileira de pontos aparece sob os blocos, um para cada bloco, com o ponto do bloco atual preenchido. Os membros podem tocar em um ponto para ir até aquele bloco.
 
 Clique em **Salvar** para aplicar.
 
-## Notificações push {#push-notifications}
+### Seções da Tela Inicial
 
-**Mobile > Notificações push** (`/mobile/notifications`) envia ou agenda uma notificação push para as pessoas que têm o aplicativo B1 instalado com as notificações ativadas. Você precisa da permissão **Editar conteúdo** para enviar para todos, ou **Editar membros do grupo** para enviar para um grupo.
+Membros logados sempre veem seu próprio histórico de presença e os formulários enviados na [página Eu](/docs/b1-church/getting-started/me-page). As opções **Seções da tela inicial**, na mesma página Portal do membro (`/mobile/b1-mobile`), podem mostrá-los também na tela Início:
 
-1. Clique em **Enviar notificação**.
-2. Escolha o **Público**: **Todos com o aplicativo**, ou um dos seus grupos. O B1 mostra quantas pessoas a notificação alcançará e quantas desativaram as notificações push; você fica de fora das suas próprias notificações.
-3. Digite um **Título** (até 80 caracteres) e uma **Mensagem** (até 240 caracteres), e opcionalmente um **URL do link ou do folheto** para abrir (um endereço `https` ou um caminho dentro do aplicativo, como `/groups`) e um **URL da imagem** (um endereço `https`), os mesmos campos de uma [notificação de grupo](../groups/group-members.md#sending-push-notifications-to-group-members). Uma prévia abaixo dos campos mostra como a notificação ficará.
-4. Em **Quando**, mantenha **Enviar agora**, ou escolha **Agendar para depois** e selecione uma data e hora futuras em **Enviar em**.
-5. Clique em **Enviar notificação** (ou **Agendar notificação**).
+- **Mostrar Minha Presença na Início** -- Adiciona a seção **Minha Presença**, com quantas vezes o membro compareceu nos últimos 90 dias, suas duas visitas mais recentes e um link **Histórico** para a lista completa de presenças.
+- **Mostrar Meus Formulários na Início** -- Adiciona a seção **Meus Formulários**, com os dois envios de formulário mais recentes do membro e um link **Todos os formulários**.
 
-A página lista as notificações **Agendadas** (com **Editar**, **Enviar agora** e **Cancelar** em cada uma; ao editar uma, você pode alterar o texto, os links e o horário, mas não o **Público**, e o botão lê **Salvar alterações**) e as **Recentes**, com o status de cada uma, como *Enviada: 12 de 15*, *Cancelada* ou *Perdida (o horário de envio passou)*. Clique em **Remover** para tirar uma notificação concluída da lista, ou em **Limpar tudo** para remover todas as enviadas, com falha e canceladas. Os horários são exibidos no [fuso horário](./church-settings.md#time-zone) da sua igreja, ou no do seu computador, caso a igreja não tenha um definido. Quem recebe uma notificação agendada é determinado novamente no momento do envio.
+Ambas vêm desativadas por padrão. Uma seção só aparece para membros logados que tenham pelo menos um registro para exibir.
 
-Uma notificação enviada com mais de 30 minutos de atraso, quando o B1 tenta enviá-la, é marcada como *Perdida* e não é enviada; uma que falha três vezes aparece como *Falhou*, com o erro. Remover uma notificação da lista não a retira de quem já a recebeu. Quando uma notificação não tem link, tocar nela abre a lista de notificações do aplicativo, no caso de uma notificação para toda a igreja, ou a página do grupo, no caso de uma notificação de grupo. Os membros que desativaram **Avisos da igreja** nas suas [preferências de notificação](../../b1-church/getting-started/notification-preferences.md) não recebem essas notificações, sejam elas enviadas para todos ou para um grupo.
+- **Mostrar Notícias na Início** -- Adiciona a seção **Notícias** logo abaixo da saudação, que exibe suas cinco publicações mais recentes de [blog](../website/blog.md) como cartões com foto, em uma linha que se move sozinha. Tocar em um cartão abre a publicação completa dentro do aplicativo, e um link **Todas as notícias** lista suas publicações recentes (veja [Notícias](/docs/b1-church/content/news) para a visão do membro). Depois de ativada, **Somente esta categoria** permite escolher uma categoria do blog (por exemplo, *Avisos*) para que apenas essas publicações apareçam; deixe em **Todas as publicações** para exibir tudo. As notícias aparecem para todos que abrem o aplicativo, logados ou não, pois as publicações do blog são públicas no seu site. Vêm desativadas por padrão e só aparecem quando há pelo menos uma publicação publicada.
 
-## Onde estas abas aparecem {#where-these-tabs-appear}
+### Versículo do Dia {#verse-of-the-day}
 
-As abas que você configura aqui são exibidas no **PWA do B1.church** que os seus membros instalam a partir de qualquer página de `https://yourchurchname.b1.church`. As alterações feitas nesta página são refletidas na próxima vez que um membro abrir o aplicativo.
+Ative **Adicionar o nome da igreja às imagens compartilhadas do Versículo do Dia** para colocar o nome da sua igreja na parte inferior da imagem do [Versículo do Dia](/docs/b1-church/content/verse-of-the-day) sempre que alguém a compartilhar ou baixar pelo aplicativo ou pelo seu site. Vem desativada por padrão.
 
-No celular, a barra de abas inferior mostra **Início**, até três das suas abas e **Mais**; no computador, o cabeçalho mostra até cinco. As telas integradas (como Sermões, Doações ou Grupos) têm prioridade nesses espaços, e as abas de **Página interna** preenchem os espaços que sobrarem. As abas de **URL externa** e de **Versículo do dia** nunca ocupam um espaço. Todas as abas, inclusive as que não cabem, são listadas na página **Mais** do aplicativo.
+Clique em **Salvar** para aplicar.
 
-As abas colocadas dentro de uma aba **Pasta** são a exceção: elas aparecem somente na própria tela da pasta, que os membros abrem tocando na pasta. Essa tela mostra cada aba que tem imagem como um banner com foto em largura total, com as abas sem imagem listadas abaixo delas. Uma pasta que não contenha abas que um membro possa ver fica oculta para esse membro. Veja [Abas de pasta](../../b1-church/getting-started/navigating.md#folder-tabs). Veja [Navegando no B1App](../../b1-church/getting-started/navigating.md) para saber o que os membros veem.
+## Notificações Push {#push-notifications}
 
-## Próximos passos {#next-steps}
+**Mobile > Notificações Push** (`/mobile/notifications`) envia ou agenda uma notificação push para pessoas que têm o aplicativo B1 instalado com as notificações ativadas. Você precisa da permissão **Editar Conteúdo** para enviar a todos, ou **Editar Membros do Grupo** para enviar a um grupo.
 
-- [Configurações da igreja](./church-settings.md) -- Configure as informações e a identidade visual da sua igreja
-- [Funções e permissões](./roles-permissions.md) -- Gerencie o acesso da sua equipe
-- [Check-in](../attendance/check-in.md) -- A página **B1 CheckIn**: registro de visitantes por QR code, o aviso de check-in e o tema do quiosque
-- [Etiquetas de check-in](../attendance/labels.md) -- Crie as etiquetas e os comprovantes de retirada que o quiosque imprime
-- [Solicitando eventos e salas](../../b1-church/events/requesting-events.md) -- O que os membros veem na página Solicitar um evento
+1. Clique em **Enviar Notificação**.
+2. Escolha o **Público**: **Todos com o aplicativo**, ou um dos seus grupos. O B1 mostra quantas pessoas a notificação alcançará e quantas têm as notificações desativadas; você fica de fora do seu próprio envio.
+3. Digite um **Título** (até 80 caracteres) e uma **Mensagem** (até 240 caracteres), e opcionalmente um **URL do link ou folheto** (um endereço `https` ou um caminho dentro do aplicativo, como `/groups`) e um **URL da imagem** (um endereço `https`), os mesmos campos de uma [notificação de grupo](../groups/group-members.md#sending-push-notifications-to-group-members). Uma prévia abaixo dos campos mostra como a notificação será exibida.
+4. Em **Quando**, mantenha **Enviar agora**, ou escolha **Agendar para depois** e selecione uma data e hora futura em **Enviar em**.
+5. Clique em **Enviar Notificação** (ou **Agendar Notificação**).
+
+A página lista as notificações **Agendadas** (com **Editar**, **Enviar agora** e **Cancelar** em cada uma; ao editar, você pode alterar o texto, os links e o horário, mas não o **Público**, e o botão mostra **Salvar Alterações**) e as **Recentes**, com seu status, como *Enviada: 12 de 15*, *Cancelada* ou *Perdida (o horário de envio passou)*. Clique em **Remover** para tirar uma notificação concluída da lista, ou em **Limpar tudo** para remover todas as enviadas, com falha e canceladas. Os horários são exibidos no [fuso horário](./church-settings.md#time-zone) da sua igreja ou, se ela não tiver um configurado, no do seu computador. Quem vai receber uma notificação agendada é determinado novamente no momento do envio.
+
+Uma notificação com mais de 30 minutos de atraso quando o B1 tenta enviá-la é marcada como *Perdida* e não é enviada; uma que falhe três vezes mostra *Falhou* com o erro. Remover uma notificação da lista não a retira de quem já a recebeu. Quando uma push não tem link, tocar nela abre a lista de notificações do aplicativo, no caso de uma push para toda a igreja, ou a página do grupo, no caso de uma push de grupo. Membros que desativaram **Anúncios da Igreja** nas suas [preferências de notificação](../../b1-church/getting-started/notification-preferences.md) não recebem essas pushes, sejam elas enviadas a todos ou a um grupo.
+
+## Onde Essas Abas Aparecem {#where-these-tabs-appear}
+
+As abas que você configura aqui são exibidas no **PWA do B1.church**, que os membros instalam a partir de qualquer página em `https://yourchurchname.b1.church`. As alterações feitas nesta página são refletidas na próxima vez que um membro abrir o aplicativo.
+
+No celular, a barra de abas inferior mostra **Início**, até três das suas abas e **Mais**; no computador, o cabeçalho mostra até cinco. As telas integradas (como Sermões, Ofertas ou Grupos) recebem essas vagas primeiro, e as abas **Página Interna** preenchem as vagas que sobrarem. As abas **URL Externa** e **Versículo do Dia** nunca recebem uma vaga. Todas as abas, inclusive as que não cabem, aparecem na página **Mais** do aplicativo.
+
+As abas colocadas dentro de uma aba **Pasta** são a exceção: elas aparecem somente na tela da própria pasta, que os membros abrem tocando nela. Essa tela mostra cada aba que tem imagem como um banner de foto em largura total, com as abas sem imagem listadas abaixo. Uma pasta que não contenha abas visíveis para o membro fica oculta para ele. Veja [Abas de Pasta](../../b1-church/getting-started/navigating.md#folder-tabs). Veja [Navegando no B1App](../../b1-church/getting-started/navigating.md) para saber o que os membros veem.
+
+## Próximos Passos
+
+- [Configurações da Igreja](./church-settings.md) -- Configure as informações e a identidade visual da sua igreja
+- [Funções e Permissões](./roles-permissions.md) -- Gerencie o acesso da sua equipe
+- [Check-In](../attendance/check-in.md) -- A página **B1 CheckIn**: cadastro de visitantes por QR code, o aviso de check-in e o tema do totem
+- [Rótulos de Check-in](../attendance/labels.md) -- Crie as etiquetas de identificação e os comprovantes de retirada que o totem imprime
+- [Solicitando Eventos e Salas](../../b1-church/events/requesting-events.md) -- O que os membros veem na página Solicitar um Evento

@@ -1,82 +1,82 @@
 ---
-title: "Doações recorrentes que falharam"
-description: "Encontre as doações recorrentes que o gateway de pagamento não conseguiu cobrar no B1 Admin, tente novamente, acompanhe os e-mails de lembrete que os doadores recebem e limpe os eventos de falha do gateway."
+title: "Ofertas Recorrentes Não Pagas"
+description: "Encontre no B1 Admin as ofertas recorrentes que o gateway de pagamento não conseguiu cobrar, tente novamente, acompanhe os e-mails de lembrete que os doadores recebem e limpe os eventos de gateway com falha."
 ---
 
-# Doações recorrentes que falharam
+# Ofertas Recorrentes Não Pagas
 
 <div class="article-intro">
 
-Quando a doação programada de um doador não pode ser cobrada -- um cartão vencido, um pagamento recusado, uma conta sem saldo --, o B1 registra a doação como uma doação que falhou, em vez de descartá-la silenciosamente. A página **Doações que falharam** reúne essas doações em um só lugar, para que você possa tentar a cobrança novamente ou acompanhar o doador, e o B1 envia e-mails ao doador em seu nome enquanto a doação não for paga.
+Quando a oferta programada de um doador não pode ser cobrada -- um cartão vencido, um pagamento recusado, uma conta sem saldo -- o B1 registra a oferta como não paga, em vez de simplesmente descartá-la. A página **Ofertas Não Pagas** reúne essas ofertas em um só lugar para que você possa tentar a cobrança novamente ou acompanhar o doador, e o B1 envia e-mails ao doador em seu nome enquanto a oferta estiver em aberto.
 
 </div>
 
 <div class="prereqs">
 <h4>Antes de Começar</h4>
 
-- Você precisa da permissão **Ver Doações** para abrir **Doações que falharam**, e **Editar Doações** para usar **Tentar novamente**
-- As cobranças com falha são informadas pelos webhooks do Stripe. Se a sua igreja conectou o Stripe antes deste recurso existir, abra **Configurações**, clique em editar em **Doações** e clique em **Salvar** uma vez para atualizar o webhook (veja [Configuração de doações online](online-giving-setup.md#failed-recurring-gifts))
+- Você precisa da permissão **Ver Doações** para abrir **Ofertas Não Pagas**, e de **Editar Doações** para usar **Tentar novamente**
+- As cobranças com falha são informadas pelo webhook do seu gateway (Stripe ou Kingdom Funding). Se a sua igreja conectou o Stripe antes deste recurso existir, acesse **Configurações**, clique em editar em **Ofertas** e clique em **Salvar** uma vez para atualizar o webhook. No Kingdom Funding, verifique se o webhook no painel de controle do Kingdom Funding envia transações com falha, além das bem-sucedidas (veja [Configuração de Ofertas Online](online-giving-setup.md#failed-recurring-gifts))
 
 </div>
 
-## Como uma doação chega aqui
+## Como uma Oferta Chega Aqui
 
-Cada vez que o Stripe tenta cobrar uma doação recorrente e o pagamento falha, ele informa o B1, e o B1 salva uma doação com a situação **Falhou** para essa tentativa. As doações que falharam ficam fora dos totais de lotes, do painel de Resumo, dos totais de fundos, do progresso de campanhas e dos recibos de doação, para que os seus relatórios contem apenas o dinheiro que chegou. Somente o Stripe informa ao B1 as cobranças recorrentes com falha; doações avulsas recusadas no checkout nunca se tornam um registro.
+Sempre que o Stripe ou o Kingdom Funding tenta cobrar uma oferta recorrente e o pagamento falha, ele informa o B1, e o B1 salva uma doação com o status **Falhou** para essa tentativa. As ofertas não pagas ficam fora dos totais de lotes, do painel de Resumo, dos totais de fundos, do progresso de campanhas e dos extratos de ofertas, de modo que seus relatórios contam apenas o dinheiro que efetivamente chegou. Somente o Stripe e o Kingdom Funding informam ao B1 as cobranças recorrentes com falha; ofertas únicas recusadas no checkout nunca viram registro. No Kingdom Funding, uma cobrança com falha só é registrada quando o B1 consegue identificar qual forma de pagamento salva do doador foi usada, pois sem um doador não há ninguém para receber o e-mail nem nada para tentar novamente.
 
-## A página Doações que falharam
+## A Página de Ofertas Não Pagas
 
-Abra o [menu Jump](../introduction.md#getting-around-with-the-jump-menu), expanda **Doações** e clique em **Doações que falharam** (ou acesse **/donations/failed**). A página se chama **Doações recorrentes que falharam**, e o subtítulo resume a lista: "3 falharam · US$ 275 em risco". O valor é convertido para a moeda da sua igreja se as doações tiverem sido feitas em outra moeda.
+Abra o [menu de atalhos](../introduction.md#getting-around-with-the-jump-menu), expanda **Doações** e clique em **Ofertas Não Pagas** (ou acesse **/donations/failed**). A página se chama **Ofertas Recorrentes Não Pagas** e o subtítulo resume a lista: "3 não pagas · $275 em risco". O valor é convertido para a moeda da sua igreja caso as ofertas tenham sido feitas em outra moeda.
 
 Cada linha mostra:
 
-- **Pessoa** -- o doador, vinculado ao registro dele se você puder ver pessoas, ou **Anônimo**
-- **Valor** -- na moeda em que a doação foi tentada
-- **Data** -- a data da tentativa que falhou
-- **Mensagem do gateway** -- o motivo informado pelo gateway, como a mensagem de recusa do emissor do cartão. Mensagens longas são encurtadas; passe o cursor para ler o texto completo
-- **Tentar novamente** -- um botão para pessoas com **Editar Doações**, exibido quando o seu gateway consegue tentar de novo (Stripe)
+- **Pessoa** -- o doador, vinculado ao registro dele caso você possa ver pessoas, ou **Anônimo**
+- **Valor** -- na moeda em que a oferta foi tentada
+- **Data** -- a data da tentativa não paga
+- **Mensagem do Gateway** -- o motivo informado pelo gateway, como a mensagem de recusa da operadora do cartão. Mensagens longas são encurtadas; passe o cursor para ler o texto completo
+- **Tentar novamente** -- um botão para quem tem **Editar Doações**, exibido quando o gateway pode repetir a cobrança (Stripe ou Kingdom Funding)
 
-Quando não há nada pendente, a página diz "Nenhuma doação recorrente falhou."
+Quando não há nada pendente, a página mostra "Nenhuma oferta recorrente não paga."
 
-## Tentando a cobrança novamente
+## Tentando Novamente uma Cobrança
 
-Quando o doador tiver resolvido o problema -- atualizou o cartão no B1.church, ou você adicionou um novo método de pagamento para ele (veja [Gerenciando os métodos de pagamento de um doador](person-giving.md#managing-a-donors-payment-methods)) --, clique em **Tentar novamente** na linha. O B1 pede ao Stripe que cobre novamente a fatura em aberto.
+Depois que o doador resolver o problema -- atualizou o cartão no B1.church, ou você adicionou uma nova forma de pagamento para ele (veja [Gerenciando as Formas de Pagamento de um Doador](person-giving.md#managing-a-donors-payment-methods)) -- clique em **Tentar novamente** na linha. No Stripe, o B1 pede ao Stripe que cobre novamente a fatura em aberto. No Kingdom Funding, o B1 cobra uma vez o cartão ou a conta bancária salvos do doador pelo valor da oferta.
 
-- Se a cobrança for aprovada, a situação da doação muda para **Concluída**, ela sai desta lista e passa a contar nos totais e recibos como qualquer outra doação.
-- Se a cobrança for recusada novamente, a linha permanece e uma mensagem aparece no topo da página: "A nova tentativa foi recusada. Peça ao doador para atualizar o método de pagamento." (ou o próprio erro do gateway).
+- Se a cobrança for bem-sucedida, o status da oferta muda para **Concluída**, ela sai desta lista e passa a contar nos totais e extratos como qualquer outra oferta.
+- Se a cobrança for recusada novamente, a linha permanece e uma mensagem aparece no topo da página: "A nova tentativa foi recusada. Peça ao doador para atualizar a forma de pagamento." (ou o próprio erro do gateway).
 
-Somente doações cuja situação ainda seja **Falhou** podem ser tentadas novamente, e somente por meio de um gateway que suporte isso. Você não pode alterar o valor ou o método de pagamento nesta página; a própria doação recorrente do doador é editada no registro dele, em **Recorrente**.
+Somente ofertas cujo status ainda seja **Falhou** podem ser tentadas novamente, e somente por um gateway que suporte isso. Você não pode alterar o valor nem a forma de pagamento nesta página; a oferta recorrente do doador é editada no registro dele, em **Recorrente**.
 
-## O que o doador recebe {#what-the-donor-receives}
+## O Que o Doador Recebe
 
-O B1 envia automaticamente um e-mail ao doador, usando o endereço de e-mail do registro dele, então normalmente você não precisa cobrar a primeira falha:
+O B1 envia automaticamente um e-mail ao doador, usando o endereço de e-mail do registro dele, por isso normalmente você não precisa cobrar a primeira falha por conta própria:
 
 | Quando | E-mail |
 |------|-------|
-| No dia em que a cobrança falha | "Não conseguimos processar a sua doação recorrente" |
-| 3 dias depois, se ainda não for paga | "Sua doação recorrente ainda não foi concluída" |
-| 7 dias depois, se ainda não for paga | "Último lembrete sobre a sua doação recorrente" |
+| No dia em que a cobrança falha | "Não conseguimos processar sua oferta recorrente" |
+| 3 dias depois, se ainda não paga | "Sua oferta recorrente ainda não foi concluída" |
+| 7 dias depois, se ainda não paga | "Último lembrete sobre sua oferta recorrente" |
 
-Cada e-mail tem o assunto "Sua doação recorrente precisa de atenção", informa o valor e a data da tentativa, diz que o banco ou o emissor do cartão recusou o pagamento e tem um link **Atualizar seu método de pagamento** que abre a página **Doações** do doador no seu site B1.church. Cada lembrete é enviado apenas uma vez por doação que falhou. Doadores sem endereço de e-mail cadastrado não recebem nada, então verifique a **Mensagem do gateway** e entre em contato de outra forma.
+Cada e-mail tem o assunto "Sua Oferta Recorrente Precisa de Atenção", informa o valor e a data da tentativa, diz que o banco ou a operadora do cartão recusou o pagamento, e tem um link **Atualizar sua forma de pagamento** que abre a página de **Ofertas** do doador no seu site B1.church. Cada lembrete é enviado apenas uma vez por oferta não paga. Doadores sem endereço de e-mail cadastrado não recebem nada, por isso confira a **Mensagem do Gateway** e entre em contato de outra forma.
 
-Se o Stripe desistir após as próprias novas tentativas e cancelar a doação recorrente, o doador recebe mais um e-mail, "Sua doação recorrente foi cancelada", explicando que não haverá novas cobranças e convidando-o a configurar a doação novamente. Uma doação recorrente que você ou o doador cancelarem de propósito não envia e-mail.
+Se o Stripe desistir após as próprias tentativas e cancelar a oferta recorrente, o doador recebe mais um e-mail, "Sua Oferta Recorrente Foi Cancelada", explicando que nenhuma nova cobrança será feita e convidando-o a configurar a oferta novamente. Uma oferta recorrente que você ou o doador cancelarem de propósito não envia nenhum e-mail.
 
 :::tip
-O [gatilho de fluxo de trabalho](../serving/workflows.md#triggers) **Doação recorrente · Criada** pode incluir um doador em um quadro de acompanhamento quando ele configura uma nova programação, o que é um bom lugar para confirmar que uma doação cancelada após falhas repetidas foi substituída.
+Um [gatilho de fluxo de trabalho](../serving/workflows.md#triggers) de **Oferta recorrente · Criada** pode adicionar um doador a um quadro de acompanhamento quando ele configura uma nova programação, o que é um bom lugar para confirmar que uma oferta cancelada após repetidas falhas foi substituída.
 :::
 
-## Eventos de falha do gateway na página de Lotes {#failed-gateway-events-on-the-batches-page}
+## Eventos de Gateway com Falha na Página de Lotes
 
-Separadamente das doações que falharam, o B1 mantém um registro dos eventos de problema informados pelo seu gateway de pagamento. Quando há algum, um botão **Eventos com falha (2)** aparece no topo de **Doações > Lotes**; o número conta os eventos ainda não marcados como resolvidos. Clique nele para mostrar ou ocultar o painel **Doações com falha** abaixo da lista de lotes.
+Separadamente das ofertas não pagas, o B1 mantém um registro de eventos com problemas informados pelo seu gateway de pagamento. Quando existem, um botão **Eventos com falha (2)** aparece no topo de **Doações > Lotes**; o número conta os eventos ainda não marcados como resolvidos. Clique nele para mostrar ou ocultar o painel **Doações com falha** abaixo da lista de lotes.
 
-Cada evento mostra o tipo e a data do evento, a **Pessoa** a que ele se refere (vinculada se você puder ver pessoas), o nome do **Evento** (vinculado ao evento no painel do seu gateway, quando o provedor oferece suporte) e a **Mensagem** do gateway. Depois de tratar um evento, clique em **Marcar como resolvido**; a entrada passa de vermelho para texto normal e sai da contagem. Clique em **Marcar como não resolvido** para reabri-lo. Salvar essa alteração exige **Editar Doações**.
+Cada evento mostra o tipo e a data do evento, a **Pessoa** a que ele se refere (com link, quando você pode ver pessoas), o nome do **Evento** (com link para o evento no painel do gateway, quando o provedor oferece suporte) e a **Mensagem** do gateway. Depois de tratar um evento, clique em **Marcar como resolvido**; a entrada muda de vermelho para texto normal e sai da contagem. Clique em **Marcar como não resolvido** para reabri-lo. Salvar essa alteração exige **Editar Doações**.
 
-## Doações pendentes
+## Ofertas Pendentes
 
-As doações por débito bancário (ACH) levam alguns dias para ser compensadas. Enquanto o Stripe aguarda, a doação aparece no lote com um selo **Pendente** e o valor em laranja; ela já é contada no total do lote. Quando o pagamento é compensado, ela se torna **Concluída** sem nenhuma ação sua. Se o banco rejeitá-la, ela se torna uma doação que falhou e aparece nesta página.
+Ofertas por transferência bancária (ACH) levam alguns dias para serem compensadas. Enquanto o Stripe aguarda, a oferta aparece no seu lote com um selo **Pendente** e o valor em laranja; ela já é contada no total do lote. Quando o pagamento é compensado, ela passa a **Concluída** sem nenhuma ação sua. Se o banco rejeitar a oferta, ela se torna uma oferta não paga e aparece nesta página.
 
 ## Artigos Relacionados
 
-- [Configuração de doações online](online-giving-setup.md) -- conectando o Stripe e atualizando o webhook
-- [Doações no registro de uma pessoa](person-giving.md) -- altere a doação recorrente ou os métodos de pagamento de um doador
-- [Lotes de doações](batches.md) -- onde fica o painel **Eventos com falha**
-- [Registrando doações](recording-donations.md#gift-statuses) -- o que **Pendente**, **Reembolsada** e **Falhou** significam em uma doação
+- [Configuração de Ofertas Online](online-giving-setup.md) -- conectar o Stripe ou o Kingdom Funding e configurar o webhook
+- [Ofertas no Registro de uma Pessoa](person-giving.md) -- alterar a oferta recorrente ou as formas de pagamento de um doador
+- [Lotes de Doações](batches.md) -- onde fica o painel **Eventos com falha**
+- [Registrando Doações](recording-donations.md#gift-statuses) -- o que significam **Pendente**, **Estornada** e **Falhou** em uma oferta

@@ -1,13 +1,13 @@
 ---
 title: "Spendenstapel"
-description: "Fassen Sie Kollekten in Spendenstapel in B1 Admin zusammen und schließen, drucken oder exportieren Sie jeden Stapel, damit die Summen mit Ihren Bankeinzahlungen übereinstimmen."
+description: "Fassen Sie Kollekten in Spendenstapeln in B1 Admin zusammen und schließen, drucken oder exportieren Sie jeden Stapel, damit die Summen mit Ihren Bankeinzahlungen übereinstimmen."
 ---
 
 # Spendenstapel
 
 <div class="article-intro">
 
-Stapel fassen Ihre Spenden zur einfacheren Nachverfolgung und Abstimmung zusammen. Ein typischer Stapel entspricht einer einzelnen Kollekte, etwa einer Sonntagskollekte oder einer Sonderveranstaltung. Mit Stapeln behalten Sie den Überblick und können leicht prüfen, ob Ihre Aufzeichnungen mit den tatsächlichen Einzahlungen übereinstimmen.
+Stapel fassen Ihre Spenden zur leichteren Nachverfolgung und zum Abgleich zusammen. Ein typischer Stapel steht für eine einzelne Kollekte, etwa die Sonntagskollekte oder eine besondere Veranstaltung. Mit Stapeln behalten Sie den Überblick und können leicht prüfen, ob Ihre Aufzeichnungen mit den tatsächlichen Einzahlungen übereinstimmen.
 
 </div>
 
@@ -15,103 +15,103 @@ Stapel fassen Ihre Spenden zur einfacheren Nachverfolgung und Abstimmung zusamme
 <h4>Bevor Sie beginnen</h4>
 
 - Stellen Sie sicher, dass Sie [Ihre Fonds eingerichtet haben](funds.md), damit sie beim Erfassen von Spenden verfügbar sind
-- Sie benötigen die Berechtigung **Spendenübersichten anzeigen**, **Spenden bearbeiten** oder **Spenden erfassen**, um die Seite Stapel zu sehen (siehe [Wer einen Stapel ändern kann](#who-can-change-a-batch))
+- Sie benötigen die Berechtigung **View Donation Summaries**, **Edit Donations** oder **Enter Donations**, um die Seite Batches zu sehen (siehe [Wer einen Stapel ändern darf](#who-can-change-a-batch))
 
 </div>
 
-## Die Seite Stapel {#the-batches-page}
+## Die Seite Batches
 
-Wenn Sie zu **Spenden > Stapel** navigieren, sehen Sie eine Liste Ihrer Stapel. Jede Zeile zeigt:
+Wenn Sie zu **Donations > Batches** navigieren, sehen Sie eine Liste Ihrer Stapel. Jede Zeile zeigt:
 
-- **Name** – die Bezeichnung, die Sie dem Stapel gegeben haben
-- **Datum** – das Datum der Kollekte
-- **Spenden** – die Anzahl der einzelnen Spenden im Stapel
-- **Summe** – der kombinierte Geldbetrag
-- **Status** – **Offen** oder **Geschlossen** (siehe [Einen Stapel schließen und wieder öffnen](#closing-and-reopening-a-batch))
+- **Name** -- die Bezeichnung, die Sie dem Stapel gegeben haben
+- **Date** -- das Datum der Kollekte
+- **Donations** -- die Anzahl der einzelnen Spenden im Stapel
+- **Total** -- der zusammengerechnete Betrag
+- **Status** -- **Open** oder **Closed** (siehe [Stapel schließen und wieder öffnen](#closing-and-reopening-a-batch))
 
-Oberhalb der Liste können Sie mit Jahresschaltflächen nur die Stapel eines Jahres oder **Alle** Stapel anzeigen. Daneben filtern die Statusschaltflächen **Alle**, **Offen** und **Geschlossen** die Liste nach Status. Die Seite öffnet sich auf **Offen**, sodass Sie die Stapel sehen, an denen noch gearbeitet wird; abgeschlossene Stapel sind unter **Geschlossen** oder **Alle** mit einem Klick erreichbar. Sind alle Stapel geschlossen, sagt die Liste das und verweist auf **Alle**. Eine einzeilige Zusammenfassung zeigt die Anzahl der Stapel, die Anzahl der Gaben und die Gesamtsumme für die angezeigten Stapel.
+Oberhalb der Liste können Sie mit den Jahresschaltflächen nur die Stapel eines Jahres anzeigen oder mit **All** alle. Daneben grenzen die Statusschaltflächen **All**, **Open** und **Closed** die Liste nach Status ein. Die Seite öffnet sich auf **Open**, sodass Sie die Stapel sehen, an denen noch gearbeitet wird; abgeschlossene Stapel erreichen Sie mit einem Klick unter **Closed** oder **All**. Sind alle Stapel geschlossen, weist die Liste darauf hin und verweist auf **All**. Eine Übersichtszeile nennt die Anzahl der Stapel, die Anzahl der Gaben und den Gesamtbetrag der angezeigten Stapel.
 
-## Einen neuen Stapel anlegen {#creating-a-new-batch}
+## Einen neuen Stapel anlegen
 
-1. Klicken Sie oben auf der Seite auf **Stapel hinzufügen**.
-2. Geben Sie einen aussagekräftigen Namen ein (z. B. „Sonntagskollekte – 9. Feb.“). Der Name ist optional, aber ein klarer Name erleichtert das spätere Auffinden.
+1. Klicken Sie oben auf der Seite auf **Add Batch**.
+2. Geben Sie einen aussagekräftigen Namen ein (z. B. „Sunday Offering - Feb 9“). Der Name ist optional, aber ein klarer Name erleichtert das spätere Wiederfinden.
 3. Wählen Sie das Datum der Kollekte. Es beginnt mit dem heutigen Datum.
-4. Klicken Sie auf **Speichern**.
+4. Klicken Sie auf **Save**.
 
-Ihr neuer Stapel erscheint in der Liste und ist bereit, Spenden aufzunehmen.
+Ihr neuer Stapel erscheint in der Liste und ist bereit für die Spenden.
 
-## Mit Stapeln arbeiten {#working-with-batches}
+## Mit Stapeln arbeiten
 
-- **Spenden ansehen** – Klicken Sie auf einen Stapelnamen, um ihn zu öffnen und alle darin enthaltenen einzelnen Spenden zu sehen. Von dort aus können Sie Spenden hinzufügen, bearbeiten oder entfernen oder auf **CSV importieren** klicken, um viele Spenden auf einmal aus einer Tabelle hinzuzufügen (siehe [Spenden aus einer CSV-Datei importieren](recording-donations.md#importing-donations-from-a-csv-file)).
-- **Stapeldetails bearbeiten** – Klicken Sie in der Zeile eines Stapels auf die Schaltfläche **Bearbeiten** (oder oben auf einem geöffneten Stapel auf **Stapel bearbeiten**), um Namen oder Datum zu ändern. Nur Personen mit **Spenden bearbeiten** sehen dort **Löschen**; das Löschen eines Stapels entfernt die darin enthaltenen Spenden. Wenn Sie ihn von der Seite des Stapels selbst aus löschen, kehren Sie zur Liste der Stapel zurück.
-- **Sortieren** – Nutzen Sie die Spaltenüberschriften, um Stapel nach Name oder Datum zu sortieren.
-- **Exportieren** – Klicken Sie oben auf der Seite auf **Exportieren**, um die angezeigten Stapel als Tabelle (CSV) herunterzuladen.
-- **Fehlgeschlagene Ereignisse** – Hat Ihr Zahlungsgateway Probleme gemeldet, erscheint oben auf der Seite eine Schaltfläche **Fehlgeschlagene Ereignisse** (mit der Anzahl ungelöster Ereignisse). Klicken Sie darauf, um die Liste der Ereignisse unter den Stapeln ein- oder auszublenden; dort können Sie jedes Ereignis als gelöst markieren. Siehe [Fehlgeschlagene Gateway-Ereignisse auf der Stapelseite](failed-gifts.md#failed-gateway-events-on-the-batches-page).
-- **Aus Stripe importieren** – Klicken Sie oben auf der Seite auf **Fehlende Stripe-Transaktionen importieren**, um das Werkzeug [Stripe-Import](stripe-import.md) zu öffnen. Die Schaltfläche erscheint nur, wenn das Zahlungsgateway Ihrer Kirche Stripe ist.
+- **Spenden anzeigen** -- klicken Sie auf einen Stapelnamen, um ihn zu öffnen und alle enthaltenen einzelnen Spenden zu sehen. Dort können Sie Spenden hinzufügen, bearbeiten oder entfernen oder auf **Import CSV** klicken, um viele Spenden auf einmal aus einer Tabelle hinzuzufügen (siehe [Spenden aus einer CSV-Datei importieren](recording-donations.md#importing-donations-from-a-csv-file)).
+- **Stapeldetails bearbeiten** -- klicken Sie auf die Schaltfläche **Edit** in einer Stapelzeile (oder auf **Edit Batch** oben bei einem offenen Stapel), um Name oder Datum zu ändern. Nur Personen mit **Edit Donations** sehen dort **Delete**; das Löschen eines Stapels entfernt die darin enthaltenen Spenden, und wenn Sie von der Seite des Stapels aus löschen, kehren Sie zur Liste der Stapel zurück.
+- **Sortieren** -- verwenden Sie die Spaltenüberschriften, um Stapel nach Name oder Datum zu sortieren.
+- **Exportieren** -- klicken Sie oben auf der Seite auf **Export**, um die angezeigten Stapel als Tabelle (CSV) herunterzuladen.
+- **Failed events** -- meldet Ihr Zahlungsdienstleister Probleme, erscheint oben auf der Seite die Schaltfläche **Failed events** (mit der Anzahl ungelöster Ereignisse). Ein Klick blendet die Liste der Ereignisse unter den Stapeln ein oder aus, wo Sie jedes Ereignis als gelöst markieren können. Siehe [Fehlgeschlagene Gateway-Ereignisse auf der Seite Batches](failed-gifts.md#failed-gateway-events-on-the-batches-page).
+- **Fehlende Gaben importieren** -- klicken Sie oben auf der Seite auf **Import missing gifts**, um das Werkzeug [Fehlende Gaben importieren](stripe-import.md) zu öffnen. Der Link erscheint nur, wenn das Spenden-Gateway Ihrer Gemeinde Stripe oder Kingdom Funding ist.
 
-## Wer jede Gabe erfasst hat {#who-entered-each-gift}
+## Wer welche Gabe erfasst hat
 
-Jede in einen Stapel eingetragene Gabe zeigt unter dem Namen des Gebers **Erfasst von** und den Namen der Person an. So sehen Sie, wer sie eingetragen hat, ohne ein Unterschriftenblatt. B1 erfasst dies automatisch anhand der angemeldeten Person, und ein späteres Bearbeiten der Gabe ändert es nicht. Gaben, die über **CSV importieren** hinzugefügt wurden, zeigen die Person, die den Import durchgeführt hat.
+Jede in einen Stapel eingegebene Gabe zeigt unter dem Namen des Spenders **Entered by** und den Namen der Person, sodass Sie erkennen, wer sie erfasst hat, ohne eine Unterschriftenliste. B1 erfasst dies automatisch anhand der angemeldeten Person, und spätere Bearbeitungen der Gabe ändern es nicht. Gaben, die mit **Import CSV** hineinkamen, zeigen die Person, die den Import ausgeführt hat.
 
-Online-Gaben, Gaben, die über das Werkzeug [Stripe-Import](stripe-import.md) hinzugefügt wurden, und Gaben, die vor der Ergänzung im November 2026 erfasst wurden, zeigen keinen Namen.
+Online-Gaben, Gaben aus dem Werkzeug [Fehlende Gaben importieren](stripe-import.md) und Gaben, die vor der Einführung dieser Anzeige im November 2026 erfasst wurden, zeigen keinen Namen.
 
-Unter dem Datum jeder Gabe zeigt **Erfasst** das Datum und die Uhrzeit, zu der die Gabe in B1 gespeichert wurde, zum Beispiel wenn eine am Sonntag datierte Gabe am Montagmorgen eingetragen wurde. Der gedruckte Stapel zeigt dieselbe Zeile.
+Unter dem Datum jeder Gabe zeigt **Entered** das Datum und die Uhrzeit, zu der die Gabe in B1 gespeichert wurde, etwa wenn eine auf Sonntag datierte Gabe am Montagmorgen eingetragen wurde. Der gedruckte Stapel zeigt dieselbe Zeile.
 
 ## Einen Stapel schließen und wieder öffnen {#closing-and-reopening-a-batch}
 
 Sobald ein Stapel gezählt und eingezahlt ist, schließen Sie ihn, damit seine Spenden genau so bleiben, wie sie beim Schließen waren.
 
 1. Öffnen Sie den Stapel.
-2. Klicken Sie oben auf der Seite auf **Stapel schließen**.
+2. Klicken Sie oben auf der Seite auf **Close Batch**.
 
-Die Statusmarkierung neben dem Stapelnamen wechselt von **Offen** zu **Geschlossen**, der Stapel zeigt in der Spalte **Status** auf der Seite Stapel **Geschlossen**, und ein Hinweis oben im Stapel erklärt, dass er geschlossen ist. Solange ein Stapel geschlossen ist, sehen Personen, die nur **Spenden erfassen** haben, ihn gar nicht mehr: Er verschwindet von ihrer Seite Stapel, und sie können ihn nicht öffnen, keine Spenden darin hinzufügen, bearbeiten oder löschen und auch Name oder Datum des Stapels nicht ändern. Einen Stapel nach dem Zählen zu schließen ist die Art, wie Sie ein Zählteam bei der Kollekte halten, die vor ihm liegt.
+Der Statusbutton neben dem Stapelnamen wechselt von **Open** auf **Closed**, der Stapel zeigt in der Spalte **Status** der Seite Batches **Closed**, und ein Hinweis oben im Stapel erklärt, dass er geschlossen ist. Solange ein Stapel geschlossen ist, sehen Personen, die nur **Enter Donations** haben, ihn gar nicht mehr: Er verschwindet aus ihrer Seite Batches, und sie können ihn nicht öffnen, keine Spenden darin hinzufügen, bearbeiten oder löschen und auch nicht den Namen oder das Datum des Stapels ändern. Indem Sie jeden gezählten Stapel schließen, halten Sie ein Zählteam bei der Kollekte, die vor ihm liegt.
 
-Um wieder Änderungen vorzunehmen, öffnen Sie den Stapel und klicken Sie auf **Stapel wieder öffnen**. Neue Stapel beginnen immer als offen.
+Um wieder Änderungen vorzunehmen, öffnen Sie den Stapel und klicken Sie auf **Reopen Batch**. Neue Stapel beginnen immer offen.
 
 :::info
-Nur Personen mit **Spenden bearbeiten** sehen die Schaltflächen **Stapel schließen** und **Stapel wieder öffnen**. Sie können Spenden in einem geschlossenen Stapel auch dann noch ändern, wenn eine Korrektur nötig ist, ohne ihn wieder zu öffnen.
+Nur Personen mit **Edit Donations** sehen die Schaltflächen **Close Batch** und **Reopen Batch**. Sie können Spenden in einem geschlossenen Stapel auch dann noch ändern, wenn eine Korrektur nötig ist, ohne den Stapel wieder zu öffnen.
 :::
 
-## Wer einen Stapel ändern kann {#who-can-change-a-batch}
+## Wer einen Stapel ändern darf {#who-can-change-a-batch}
 
-Zwei [Rollenberechtigungen](../settings/roles-permissions.md) erlauben es, mit Stapeln zu arbeiten:
+Zwei [Rollenberechtigungen](../settings/roles-permissions.md) erlauben die Arbeit mit Stapeln:
 
-- **Spenden bearbeiten** – voller Zugriff: Stapel hinzufügen und löschen, schließen und wieder öffnen sowie jede Spende hinzufügen, bearbeiten oder löschen, unabhängig davon, ob der Stapel offen oder geschlossen ist.
-- **Spenden erfassen** – für Zählteams und Ehrenamtliche, die Kollekten eintragen. Sie können Stapel hinzufügen sowie Spenden hinzufügen, bearbeiten oder löschen, aber nur, solange der Stapel offen ist. Sie können Stapel nicht löschen, nicht schließen oder wieder öffnen und keine Gaben ändern, die über Online-Spenden eingegangen sind.
+- **Edit Donations** -- voller Zugriff: Stapel anlegen und löschen, sie schließen und wieder öffnen sowie jede Spende hinzufügen, bearbeiten oder löschen, unabhängig davon, ob der Stapel offen oder geschlossen ist.
+- **Enter Donations** -- für Zählteams und Ehrenamtliche, die Kollekten eintragen. Sie können Stapel anlegen und Spenden hinzufügen, bearbeiten oder löschen, aber nur, solange der Stapel offen ist. Sie können keine Stapel löschen, sie nicht schließen oder wieder öffnen und keine Gaben ändern, die über Online-Spenden eingegangen sind.
 
-**Spenden erfassen** funktioniert allein. Wer nur diese Berechtigung hat, sieht im Menü von B1 Admin **Spenden**, was direkt zur Seite Stapel führt. Dort sieht er nur die offenen Stapel – ohne die Statusschaltflächen **Offen** / **Geschlossen** und ohne **Drucken** oder **Exportieren** – und kann auf einen Stapelnamen klicken, um die darin enthaltenen Gaben zu sehen und sie zu erfassen, zu bearbeiten oder zu löschen. Geschlossene Stapel, **Übersicht**, **Fonds**, **Kampagnen**, **Spendenbescheinigungen**, das Drucken aller Stapel und die Spendenhistorie jedes Gebers bleiben für ihn ausgeblendet. Fügen Sie **Spenden anzeigen** nur bei Personen hinzu, die diese Historie, geschlossene Stapel sowie **Drucken** und **Exportieren** auf der Seite Stapel benötigen.
+**Enter Donations** funktioniert für sich allein. Wer nur diese Berechtigung hat, sieht im B1-Admin-Menü **Donations**, das direkt zur Seite Batches führt. Dort sieht die Person nur die offenen Stapel — ohne die Statusschaltflächen **Open** / **Closed**, ohne **Print** oder **Export** — und kann einen Stapelnamen anklicken, um die darin enthaltenen Gaben zu sehen und sie zu erfassen, bearbeiten oder löschen. Geschlossene Stapel, **Summary**, **Funds**, **Campaigns**, **Giving Statements**, das Drucken aller Stapel und die Spendenhistorie jedes Spenders bleiben für sie verborgen. Geben Sie **View Donations** nur Mitarbeitenden, die diese Historie, geschlossene Stapel sowie **Print** und **Export** auf der Seite Batches benötigen.
 
 :::tip
-Ein üblicher Aufbau ist eine Rolle „Zählteam“ mit nur **Spenden erfassen** sowie ein Schatzmeister mit **Spenden bearbeiten**, der jeden Stapel schließt, nachdem die Einzahlung abgeglichen wurde. Sobald der Stapel geschlossen ist, sieht das Zählteam ihn nicht mehr.
+Eine übliche Einrichtung ist eine Rolle „Zählteam“ mit nur **Enter Donations** und einem Kassenwart mit **Edit Donations**, der jeden Stapel nach dem Abgleich der Einzahlung schließt. Sobald der Stapel geschlossen ist, sieht das Zählteam ihn nicht mehr.
 :::
 
-## Einen Stapel drucken {#printing-a-batch}
+## Einen Stapel drucken
 
-Öffnen Sie einen Stapel und klicken Sie oberhalb der Spendenliste auf **Drucken**, um eine Papierkopie für Ihr Zählteam oder Ihre Einzahlungsbelege auszudrucken. Der Ausdruck enthält:
+Öffnen Sie einen Stapel und klicken Sie oberhalb der Spendenliste auf **Print**, um eine Papierkopie für Ihr Zählteam oder Ihre Einzahlungsunterlagen zu drucken. Der Ausdruck enthält:
 
-- Den Briefkopf Ihrer Kirche – Ihr Logo (das **Logo für helle Hintergründe** aus [Website > Erscheinungsbild](../website/appearance.md), falls Sie eines hochgeladen haben) mit dem Namen Ihrer Kirche darunter – dann den Namen des Stapels und das Datum des Stapels
-- Jede Spende im Stapel mit dem Namen des Gebers, der Person, die sie erfasst hat, der Art, den Notizen, dem Datum (mit dem Zeitpunkt der Erfassung) und dem Betrag (erstattete Gaben sind durchgestrichen und als erstattet gekennzeichnet und aus den Zwischensummen ausgenommen)
-- **Zwischensummen der Fonds** – die Summe, die jedem Fonds im Stapel zugeflossen ist
-- **Stapelsumme** – der Gesamtbetrag des ganzen Stapels
+- Den Briefkopf Ihrer Gemeinde — Ihr Logo (das **Light Background Logo** aus [Website > Appearance](../website/appearance.md), sofern Sie eines hochgeladen haben) mit dem Namen Ihrer Gemeinde darunter — danach den Stapelnamen und das Stapeldatum
+- Jede Spende im Stapel mit dem Namen des Spenders, der Person, die sie erfasst hat, der Methode, Notizen, dem Datum (mit dem Zeitpunkt der Erfassung) und dem Betrag (erstattete Gaben sind durchgestrichen und als erstattet markiert und fließen nicht in die Zwischensummen ein)
+- **Fund Subtotals** -- die Summe, die jedem Fonds im Stapel zugeflossen ist
+- **Batch Total** -- der Gesamtbetrag des ganzen Stapels
 
-Die Schaltfläche **Drucken** erscheint erst, wenn der Stapel mindestens eine Spende enthält.
+Die Schaltfläche **Print** erscheint erst, wenn der Stapel mindestens eine Spende enthält.
 
-### Mehrere Stapel auf einmal drucken {#printing-several-batches-at-once}
+### Mehrere Stapel auf einmal drucken
 
-Um alle Stapel eines Zeitraums auf einmal zu drucken – zum Beispiel alle Einzahlungen des letzten Monats –, klicken Sie oben auf der Seite **Stapel** neben **Exportieren** auf **Drucken**. Die Seite **Stapel drucken** öffnet sich mit einem **Startdatum** und einem **Enddatum**, die zu den angezeigten Stapeln passen: 1. Januar bis 31. Dezember des gewählten Jahres oder vom frühesten bis zum spätesten Stapeldatum, wenn **Alle** ausgewählt ist. Ändern Sie eines der Daten, um einen anderen Zeitraum zu wählen.
+Um alle Stapel eines Zeitraums auf einmal zu drucken — zum Beispiel alle Einzahlungen des letzten Monats —, klicken Sie oben auf der Seite **Batches** neben **Export** auf **Print**. Die Seite **Print Batches** öffnet sich mit einem **Start Date** und einem **End Date**, die zu den angezeigten Stapeln passen: vom 1. Januar bis zum 31. Dezember des gewählten Jahres oder, wenn **All** gewählt ist, vom frühesten bis zum spätesten Stapeldatum. Ändern Sie eines der Daten, um einen anderen Zeitraum zu wählen.
 
-Jeder Stapel mit einem Datum im Zeitraum (einschließlich Start- und Enddatum) wird in Datumsreihenfolge gedruckt, ein Stapel pro Seite, im selben Layout wie ein einzelner Stapeldruck. Stapel ohne Spenden werden weggelassen; wenn keiner der Stapel im Zeitraum Spenden enthält, sehen Sie die Meldung „Keine Stapel mit Spenden in diesem Datumsbereich.“. Klicken Sie auf **Drucken**, um den Druckdialog Ihres Browsers zu öffnen, oder auf **Schließen**, um zur Liste der Stapel zurückzukehren.
+Jeder Stapel, dessen Datum im Zeitraum liegt (einschließlich Anfangs- und Enddatum), wird in Datumsreihenfolge gedruckt, jeweils ein Stapel pro Seite, im selben Layout wie ein einzelner Stapel-Ausdruck. Stapel ohne Spenden werden ausgelassen; wenn keiner der Stapel im Zeitraum Spenden enthält, sehen Sie „No batches with donations in this date range.“ Klicken Sie auf **Print**, um den Druckdialog Ihres Browsers zu öffnen, oder auf **Close**, um zur Stapelliste zurückzukehren.
 
-## Einen Stapel nach QuickBooks Online exportieren {#exporting-a-batch-to-quickbooks-online}
+## Einen Stapel nach QuickBooks Online exportieren
 
-Öffnen Sie einen Stapel und klicken Sie auf **Für QuickBooks exportieren**, um den Stapel als Journalbuchung herunterzuladen, die QuickBooks Online importieren kann (**Einstellungen > Daten importieren > Journalbuchungen**). Die Datei enthält eine Soll-Buchung auf **Nicht eingezahlte Mittel** für die Stapelsumme und eine Haben-Buchung pro Fonds, wobei der Name jedes Fonds als Kontenname verwendet wird. QuickBooks bittet Sie beim Import, diese Namen Ihrem Kontenplan zuzuordnen. Benennen Sie Ihre Fonds daher so, wie Ihr Buchhalter die Ertragskonten benennt, oder ordnen Sie sie beim Import einmalig zu.
+Öffnen Sie einen Stapel und klicken Sie auf **Export for QuickBooks**, um den Stapel als Journalbuchung herunterzuladen, die QuickBooks Online importieren kann (**Settings > Import Data > Journal Entries**). Die Datei enthält eine Soll-Buchung auf **Undeposited Funds** über die Gesamtsumme des Stapels und je eine Haben-Buchung pro Fonds, wobei der Name jedes Fonds als Kontenname verwendet wird. QuickBooks bittet Sie beim Import, diese Namen den Konten Ihres Kontenplans zuzuordnen. Benennen Sie Ihre Fonds daher so, wie Ihr Buchhalter die Ertragskonten benennt, oder ordnen Sie sie beim Import einmal zu.
 
 :::tip
-Benennen Sie Ihre Stapel einheitlich, damit Sie sie später leicht finden. Wenn Sie Datum und Kollektenart angeben (z. B. „Sonntag vormittags – 2025-02-09“), bleibt Ihre Liste auch bei wachsender Anzahl übersichtlich.
+Benennen Sie Ihre Stapel einheitlich, damit Sie sie später leicht finden. Das Datum und die Art der Kollekte (z. B. „Sunday AM - 2025-02-09“) halten Ihre Liste übersichtlich, während sie wächst.
 :::
 
-## Nächste Schritte {#next-steps}
+## Nächste Schritte
 
-Sobald Sie einen Stapel haben, lesen Sie [Spenden erfassen](recording-donations.md), um zu erfahren, wie Sie einzelne Spenden hinzufügen. Sie können außerdem [Stripe-Transaktionen importieren](stripe-import.md), um Stapel automatisch aus Online-Spenden zu erstellen.
+Haben Sie einen Stapel angelegt, lesen Sie unter [Spenden erfassen](recording-donations.md), wie Sie einzelne Spenden hinzufügen. Sie können außerdem [fehlende Gaben importieren](stripe-import.md) aus Stripe oder Kingdom Funding.
 
-Suchen Sie die Seite **Stapel** unter **Einstellungen**? Diese verfolgt Massenänderungen und Importe von Personen und Gruppen, die rückgängig gemacht werden können; siehe [Stapel (Einstellungen)](../settings/batches.md).
+Die Seite **Batches** unter **Settings** erfasst dagegen Massenänderungen und Importe bei Personen und Gruppen, die rückgängig gemacht werden können; siehe [Stapel (Einstellungen)](../settings/batches.md).

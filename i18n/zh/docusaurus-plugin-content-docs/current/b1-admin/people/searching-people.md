@@ -1,140 +1,146 @@
 ---
 title: "搜索人员"
-description: "依姓名搜索 B1 Admin 的人员通讯录，在表格检视中排序与选择栏位，使用进阶搜索建立筛选条件，并将结果汇出为 CSV。"
+description: "按姓名搜索 B1 Admin 的人员通讯录，在表格视图中排序和选择列，使用高级搜索构建筛选条件，并将结果导出为 CSV。"
 ---
 
 # 搜索人员
 
 <div class="article-intro">
 
-**People**页面会将你的教会通讯录显示为可搜索的住户列表，或是可排序的个人表格。你可以快速找到会众中的任何人、自定义显示的资料，并汇出搜索结果。高效的搜索对于日常的教会行政工作至关重要，例如跟进访客、准备联络名单，以及管理会员记录。
+**People** 页面以可搜索的家庭列表形式显示你的教会通讯录，也可以以可排序的表格形式显示各个人员。你可以快速找到教会中的任何人，自定义显示的信息，并导出搜索结果。高效的搜索对于日常教会管理工作至关重要，例如跟进访客、准备联系人名单以及管理成员记录。
 
 </div>
 
-## 培训视频 {#training-video}
+## 培训视频
 
-<YouTube id="7Y-tN9RmnDQ" title="在 B1 中搜索人员与建立名单" next="在 B1 中设置自定义栏位、批量编辑与汇出" nextUrl="/docs/b1-admin/settings/custom-fields" />
+<YouTube id="7Y-tN9RmnDQ" title="Searching People and Building Lists in B1" next="Custom Fields, Bulk Editing, and Exporting in B1" nextUrl="/docs/b1-admin/settings/custom-fields" />
 
 <div class="prereqs">
 <h4>开始之前</h4>
 
-- 你需要一个有效的 B1 Admin 账户，并具有查看人员的权限。如果你不确定自己的访问级别，请参阅[角色与权限](roles-permissions.md)。
-- 你的教会通讯录中应该已有人员。如果你尚未新增任何人员，请参阅[新增人员](adding-people.md)或[导入资料](importing-data.md)。
+- 你需要一个拥有查看人员权限的 B1 Admin 账户。如果你不确定自己的访问级别，请参阅[角色与权限](roles-permissions.md)。
+- 你的教会通讯录中应该已有人员。如果你还没有添加任何人，请参阅[添加人员](adding-people.md)或[导入数据](importing-data.md)。
 
 </div>
 
-## 住户与表格检视 {#households-and-table-views}
+## 家庭视图与表格视图
 
-People 页面会依**住户**将通讯录按字母顺序分组列出。每一列会显示该住户的照片、住户名称（例如"The Smith Family"），以及其中每位成员的姓名。点击某个住户，即可打开户长的个人资料；或点击任何成员的姓名，以打开该人员的资料。清单上方的数字会显示目前显示了多少住户与人员。
+People 页面按**家庭**列出你的通讯录，并按字母顺序分组。每一行显示该家庭的照片、家庭名称（例如“The Smith Family”）以及家庭中每个人的姓名。点击某个家庭可打开户主的档案，或点击任何成员的姓名以打开该人员的档案。列表上方的计数会显示当前显示了多少个家庭和多少人。
 
-使用清单上方的 **View as** 切换开关，即可在 **Households** 与 **Table** 之间切换。**Table** 检视每列显示一位人员，也是你可以排序与选择栏位的地方（见下文）。B1 会在该设备上记住你的选择。
+使用列表上方的 **View as** 切换按钮，可在 **Households** 和 **Table** 之间切换。**Table** 视图每行列出一个人，并可在此进行排序和选择列（见下文）。B1 会在该设备上记住你的选择。
 
-在 **Table** 检视中，每位人员的会员状态会显示在其姓名下方，七种状态各有其专属颜色，与该人员个人资料中所用的颜色相同。住户角色设为 **Child** 的人员，还会在状态旁边显示 **Child** 标签。若要将某人标记为子女，请在其个人资料的[住户面板](./adding-people.md#managing-households)中设置其角色。
+在 **Table** 视图中，每个人的会籍状态会显示在其姓名下方。七种状态各有一种颜色，与该人员档案中使用的颜色相同。家庭角色被设为 **Child** 的人员，还会在状态旁边显示一个 **Child** 标签。若要将某人标记为儿童，请在其档案的[家庭面板](./adding-people.md#managing-households)中设置其角色。
 
-默认情况下，页面只会载入通讯录的前一部分。如果人员较多，请点击清单下方的 **Show All Members**，以载入所有人员。
+默认情况下，页面只加载通讯录的前一部分。如果人数较多，请点击列表下方的 **Show All Members** 以加载所有人员。
 
-## 快速搜索 {#quick-search}
+### 不活跃及已故人员
 
-People 页面顶端的 **Find a household or person** 搜索框，可让你即时查找会员：
+会籍状态为 **Inactive** 或 **Deceased** 的人员默认不会显示在 People 页面中，以便列表只显示你当前正在服务的人员。若要显示他们，请开启 **View as** 切换按钮旁的 **Include inactive and deceased**。B1 会在该设备上记住此设置。
 
-1. 点击 People 页面顶端的**搜索框**。
+当搜索结果中排除了符合条件的不活跃或已故人员时，结果上方会显示一行提示，例如 **3 inactive or deceased people also match**。点击 **Show** 即可将他们包括在内。如果搜索或已保存的列表本身就按会籍状态进行筛选（例如 **Inactive** 列表），则始终会显示其所要求的状态。
+
+## 快速搜索
+
+People 页面顶部的 **Find a household or person** 搜索框可让你实时查找成员：
+
+1. 点击 People 页面顶部的**搜索框**。
 2. 开始输入姓名。
-3. 结果会在你输入时自动筛选（会有约半秒的短暂延迟，以避免每次按键都触发搜索）。
-4. 下方的清单会更新，只显示符合条件的结果。
+3. 结果会在你输入时自动筛选（有大约半秒的短暂延迟，以避免每次按键都触发搜索）。
+4. 下方列表会更新，只显示匹配的结果。
 
-点击搜索框下方的 **Clear**，即可重设搜索，并再次显示整个通讯录。
+点击搜索框下方的 **Clear**，即可重置搜索并重新显示整个通讯录。
 
 :::tip
-你不需要按 Enter。停止输入后，搜索便会自动执行。
+你无需按 Enter。停止输入后搜索会自动执行。
 :::
 
-## 排序结果 {#sorting-results}
+## 排序结果
 
-在 **Table** 检视中，人员默认依姓氏、再依名字排序。你可以点击任何栏位标题，以其他方式排序通讯录：
+在 **Table** 视图中，人员默认按姓氏、再按名字排列。你可以点击任意列标题，以其他方式对通讯录进行排序：
 
-1. 点击某个**栏位标题**（例如 **Name** 或 **Email**），即可依该栏位排序。
-2. 再次点击同一个标题，即可反转排序顺序。
+1. 点击某个**列标题**（例如 **Name** 或 **Email**），即可按该列排序。
+2. 再次点击同一标题，即可反转排序顺序。
 
-第一次点击会以升序排列（A 到 Z、由年轻到年长、日期由早到晚），标题旁的箭头会显示排序方向。该栏位没有数值的人员一律排在最后。如此一来，你便能轻松依字母顺序、年龄，或任何其他可见栏位找到人员。B1 会记住该设备上的排序方式，因此在你刷新页面或稍后返回时，表格仍会保持相同的排序。
+第一次点击会按升序排列该列（A 到 Z、从年轻到年长、最早的日期在前），标题旁的箭头会显示排序方向。该列没有值的人员始终排在最后。这样便于按字母顺序、年龄或任何其他可见列查找人员。B1 会在该设备上记住排序方式，因此刷新页面或稍后返回时，表格仍保持相同的排序。
 
-## 自定义栏位 {#customizing-columns}
+## 自定义列
 
-并非所有资料都需要同时显示。你可以选择表格中要显示哪些栏位：
+并非所有信息都需要同时显示。你可以选择表格中显示哪些列：
 
-1. 点击 People 页面标题中的**选择栏位**图标。（栏位适用于 **Table** 检视，因此勾选栏位也会将页面切换为 **Table** 检视。）
-2. 勾选或取消勾选栏位，以显示或隐藏它们。**Standard** 标签提供以下选项：
-   - **Photo** 与 **Display Name**（预设显示）
-   - **Last Name**、**First Name** 与 **Middle Name**
-   - **Address**、**City**、**State/Province** 与 **Zip/Postal**
-   - **Primary Email** 与 **Primary Phone**（手机号码；若没有手机，则显示住家或工作电话）
-   - **Birth Date**、**Birthday (No Year)** 与 **Age**
-   - **Gender**、**Grade**、**School**、**Membership Status**、**Donor Number**、**Campus**、**Marital Status** 与 **Anniversary**
+1. 点击 People 页面标题中的 **Select columns** 图标。（列只适用于 **Table** 视图，因此勾选某一列也会将页面切换到 **Table** 视图。）
+2. 勾选或取消勾选列，以显示或隐藏它们。**Standard** 选项卡提供以下列：
+   - **Photo** 和 **Display Name**（默认显示）
+   - **Last Name**、**First Name** 和 **Middle Name**
+   - **Address**、**City**、**State/Province** 和 **Zip/Postal**
+   - **Primary Email** 和 **Primary Phone**（手机号码；若没有手机号码，则显示家庭或工作电话）
+   - **Birth Date**、**Birthday (No Year)** 和 **Age**
+   - **Gender**、**Grade**、**School**、**Membership Status**、**Donor Number**、**Campus**、**Marital Status** 和 **Anniversary**
    - **Name Tag Notes**
-   - **Date Added**——建立该人员记录的日期
-   - **Delete Option**——在每一列加入删除图标（仅在你有编辑人员的权限时提供）
-   **Donor Number** 默认不勾选。如果你的教会为奉献者编号，请将其开启，并点击其标题以依此排序。
-3. 表格会立即依你的选择更新。点击 **Done**（或 **Close**）即可关闭 **Select Columns** 对话框。B1 会在该设备上记住你的栏位设置。
+   - **Date Added**——人员记录的创建时间
+   - **Delete Option**——在每一行添加一个删除图标（仅当你有编辑人员的权限时才提供）
+   **Donor Number** 默认未勾选。如果你的教会为奉献者编号，请开启此列，并点击其标题按该编号排序。
+3. 表格会立即根据你的选择更新。点击 **Done**（或 **Close**）即可关闭 **Select Columns** 对话框。B1 会在该设备上记住你的列设置。
 
-### 将自定义栏位显示为栏位 {#showing-custom-fields-as-columns}
+### 将自定义字段显示为列
 
-栏位选择器有两个标签：**Standard** 包含上述的内建栏位，**Custom** 则包含你教会的[自定义栏位](../settings/custom-fields.md)，以及任何人员表单中的题目。在 **Custom** 标签中勾选某个自定义栏位，即可将其加入为栏位，表格中便会显示每位人员在该栏位的值。这些值的显示方式与人员个人资料中相同——是／否栏位显示 *Yes* 或 *No*，多选栏位显示选项的标签，日期则以简短日期格式显示。没有该栏位值的人员则显示空白的储存格。
+列选择器有两个选项卡：**Standard** 包含上面列出的内置列，**Custom** 则包含你教会的[自定义字段](../settings/custom-fields.md)，以及任何人员表单中的问题。在 **Custom** 选项卡中勾选某个自定义字段，即可将其添加为一列，每个人在该字段上的值都会显示在表格中。显示方式与人员档案上的相同：是/否字段显示 *Yes* 或 *No*，多项选择字段显示该选项的标签，日期则以简短日期格式显示。没有该字段值的人员，单元格会显示为空白。
 
 
-## 汇出搜索结果 {#exporting-search-results}
+## 导出搜索结果
 
-你随时都可以将目前的搜索结果下载为 CSV 文件：
+你随时都可以将当前搜索结果下载为 CSV 文件：
 
-1. 套用你想要的任何搜索或筛选条件。
-2. 点击人员页面标题中的 **Export** 按钮。
-3. CSV 文件会下载到你的电脑，可用 Excel、Google Sheets 或任何试算表应用程序打开。
+1. 应用你想要的任何搜索或筛选条件。
+2. 点击 People 页面标题中的 **Export** 按钮。
+3. 系统会将 CSV 文件下载到你的电脑上，可直接在 Excel、Google Sheets 或任何电子表格应用中打开。
 
-有关汇出的更多详情，请参阅[汇出资料](./exporting-data.md)。
-
-:::tip
-若需要更进阶的查询——例如找出过去三个月内都未出席的所有人——请尝试 [AI 搜索](./ai-search.md)功能，它让你能以日常语言提问进行搜索。
-:::
-
-## 进阶搜索 {#advanced-search}
-
-进阶搜索可让你结合多项条件，建立精确的筛选。在 People 页面的搜索框下方点击 **Advanced** 即可打开。然后展开一个类别，并勾选你想要筛选的栏位（可以点击栏位名称或其方框），再为每个栏位选择运算符与值。类别包括 **Names**、**Demographics**（包括 **Grade** 与 **School**）、**Contact Information**、**Membership & Groups**（会员状态、校区、加入日期、小组成员资格与小组类别）、**Activity**（奉献与出席），以及 **Custom Fields**。
-
-此处没有搜索按钮：你更改筛选条件后，结果会在约半秒后自动更新，而人员必须符合你勾选的所有筛选条件。已启用的筛选会以标签的形式显示在类别上方——点击标签上的 **x** 即可移除该筛选，或点击 **Clear All** 移除全部筛选。再次点击 **Advanced** 即可隐藏面板。
-
-**Membership Status** 可让你一次选择多个状态。选择 **is any of** 可找出符合任一所勾选状态的人员（例如同时找出 Members 与 Regular Attendees），或选择 **is none of** 找出除这些状态之外的所有人员（例如除 Visitor 以外的所有人）。**Grade** 的运作方式相同，同样提供 **is any of** / **is none of** 以及年级列表；**School** 则是文字筛选。
-
-**Group Category**（位于 **Membership & Groups** 之下，紧接在 **Group Member** 之后）可找出任何类别小组中的所有人员。选择一个类别（例如 Homegroups）并使用 **is member of**，或使用 **is not member of** 找出不在这些小组中的人员。只有在你能查看小组成员，且教会的小组设有类别时才会显示。事工团队不会列为类别。
-
-**Birth Month** 与 **Anniversary Month** 包含 **This month** 选项。使用此选项的[已保存名单](./lists.md)会始终依日历运作，因此"Birthdays this month"名单会在十二月显示十二月的生日，而无需编辑。
-
-若要找出新加入的人员，请展开 **Membership & Groups** 并勾选 **Date Added**。它预设为 **in the last N days**，并已填入 30，因此只需点击一次，即可找出过去一个月内新增的所有人员；你可以更改天数，或切换为 *equals / after / before* 以选择特定日期。**Birth Date** 与 **Anniversary** 也提供 **in the last N days** 选项。Date Added 只会记录 2026 年 10 月下旬之后建立的人员；更早新增的人员没有日期，因此此筛选无法找到他们。
-
-### 查找尚未奉献的人员
-
-在 **Activity** 之下，勾选 **Member Donations** 并点击 **Configure**。在 **Type** 方框中，选择：
-
-- **has donated (in general)** 或 **has donated to**（选择 **Fund**）以找出奉献者，或
-- **has not donated (in general)** 或 **has not donated to**（选择 **Fund**）以找出在该范围内没有奉献记录的人员。
-
-设置 **From** 与 **To** 日期，然后点击 **Save**。对于"has not"选项，筛选标签会显示 *Not donated: ...*。你可以将其保存为动态的[名单](./lists.md)，例如"今年尚未奉献的常规出席者"。**Member Donations** 仅对有权查看奉献的工作人员显示。
-
-**Custom Fields** 类别会列出你教会的[自定义栏位](../settings/custom-fields.md)——即你的教会在[自定义配置](../settings/customizations.md)中定义，用以追踪自身资料的栏位（例如背景调查到期日）。提供的运算符会依各栏位的类型而有所不同：文字栏位支持 *contains / equals / starts with / ends with*，数字栏位支持比较运算符，日期栏位支持 *equals / after / before*，而是／否与多选栏位则让你选择一个值。你可以在此筛选的任何栏位，都能保存为动态的[名单](./lists.md)。
-
-## 可能的重复人员 {#possible-duplicates}
-
-有权编辑人员的工作人员，会在已保存名单的列中（紧邻 **Everyone** 之处）看到 **Possible duplicates** 按钮。点击即可查看可能是同一个人的记录配对。当两位人员具有相同的名字及相同的电子邮件或电话号码，或相同的名字、姓氏及出生日期时，B1 会将其列为可能的重复人员。（仅共享住家电话或电子邮件并不足以认定，因此配偶与子女不会被列出。）
-
-每一对会显示两人的姓名、电子邮件、电话、出生日期，以及其**新增**（**Added**）日期，并列出其相符的项目（例如 *Same email, phone*）。点击姓名即可打开该人员的记录。
-
-1. 点击配对旁的 **Merge**。
-2. 合并对话框会打开，并将较早新增的记录设为要保留的记录（若配对中有一位是你自己的记录，则保留你的记录）。
-3. 解决两笔记录有差异的任何栏位，然后点击 **Confirm**。
-
-合并会将另一笔记录的所有内容移至你保留的记录上。合并完成后，名单会重新载入。若找不到任何配对，页面会显示"No possible duplicates found"。点击 **Everyone** 即可返回通讯录。
+有关导出的更多详情，请参阅[导出数据](./exporting-data.md)。
 
 :::tip
-在大量[导入](./importing-data.md)之后，请检查 **Possible duplicates**，以找出重复录入的人员。若要在新增人员时阻止新的重复记录，请参阅[重复警告](./adding-people.md#duplicate-warnings)。
+对于更高级的查询，例如查找过去三个月内未到访的所有人，可以尝试 [AI 搜索](./ai-search.md)功能，它允许你使用自然语言提问进行搜索。
 :::
 
-## 将搜索保存为名单 {#saving-searches-as-lists}
+## 高级搜索
 
-执行一个至少返回一位人员的搜索后，人员页面标题中会出现 **Save as List** 按钮（适用于有编辑人员权限的工作人员）。点击它即可将当前查询以名称及（选填的）类别储存起来，之后随时都可以立即重新载入。详细说明请参阅[已保存的名单](./lists.md)。
+高级搜索允许你通过组合多个条件来构建精确的筛选器。点击 People 页面搜索框下方的 **Advanced** 即可打开它，然后展开一个类别，勾选你想要筛选的字段（点击字段名称或其复选框均可），并为每个字段选择运算符和值。类别包括 **Names**、**Demographics**（包括 **Grade** 和 **School**）、**Contact Information**、**Membership & Groups**（会籍状态、校区、添加日期、小组成员资格和小组类别）、**Activity**（奉献和考勤）以及 **Custom Fields**。
+
+没有搜索按钮：你更改筛选条件后，结果会在大约半秒后自动更新，并且人员必须符合你勾选的所有筛选条件。已开启的筛选条件会以标签的形式显示在类别上方——点击标签上的 **x** 即可移除该筛选条件，或点击 **Clear All** 全部移除。再次点击 **Advanced** 即可隐藏面板。
+
+**Membership Status** 允许你同时选择多个状态。选择 **is any of** 可查找符合任一已勾选状态的人员（例如同时包括 Members 和 Regular Attendees），选择 **is none of** 则可查找除这些状态之外的所有人（例如所有不是 Visitor 的人）。**Grade** 的用法相同，提供 **is any of** / **is none of** 以及年级列表；**School** 则是文本筛选。
+
+**Group Category**（位于 **Membership & Groups** 下，紧接在 **Group Member** 之后）可查找属于某类别中任一小组的人员。选择一个类别（例如 Homegroups）并使用 **is member of**，或使用 **is not member of** 查找不属于这些小组中任何一个的人员。只有当你可以查看小组成员，并且你的教会的小组设有类别时，此选项才会出现。事工团队不作为类别列出。
+
+**Birth Month** 和 **Anniversary Month** 包括 **This month** 选项。使用此选项的[已保存列表](./lists.md)会始终按照日历运作，因此“本月生日”列表无需编辑即可在 12 月显示 12 月的生日。
+
+若要查找新加入的人员，请打开 **Membership & Groups** 并勾选 **Date Added**。它默认为 **in the last N days**，并已填入 30，因此只需一次点击即可找到上个月添加的所有人员；你可以更改天数，或切换为 *equals / after / before* 以选择某个日期。**Birth Date** 和 **Anniversary** 同样提供 **in the last N days**。Date Added 仅会为 2026 年 10 月下旬之后创建的人员记录；更早加入的人员没有此日期，因此此筛选器无法找到他们。
+
+### 查找未奉献的人员
+
+在 **Activity** 下，勾选 **Member Donations** 并点击 **Configure**。在 **Type** 框中选择：
+
+- **has donated (in general)** 或 **has donated to**（选择一个 **Fund**），以查找奉献者；或
+- **has not donated (in general)** 或 **has not donated to**（选择一个 **Fund**），以查找在该时间范围内没有奉献的人员。
+
+设置 **From** 和 **To** 日期，然后点击 **Save**。对于“has not”类选项，筛选标签会显示为 *Not donated: ...*。你可以将其保存为实时[列表](./lists.md)，例如“今年尚未奉献的常规出席者”。**Member Donations** 仅对有权查看奉献的员工可见。
+
+**Custom Fields** 类别列出你教会的[自定义字段](../settings/custom-fields.md)——即你的教会在[自定义包](../settings/customizations.md)中定义的、用于追踪自身信息的人员字段（例如背景调查到期日）。所提供的运算符与每个字段的类型相匹配：文本字段支持 *contains / equals / starts with / ends with*，数字字段支持比较运算符，日期字段支持 *equals / after / before*，是/否和多项选择字段则让你选择一个值。你可以在此筛选的任何字段，都可以保存为实时[列表](./lists.md)。
+
+## 可能的重复项 {#possible-duplicates}
+
+有编辑人员权限的员工会在已保存列表的行中、**Everyone** 旁边看到 **Possible duplicates** 按钮。点击它即可查看可能是同一人的记录对。B1 会在以下情况将两人列为可能的重复项：名字相同，且电子邮件或电话号码相同；或者名字、姓氏和出生日期都相同。（仅共享家庭电话或电子邮件不足以构成匹配，因此配偶和子女不会被列出。）
+
+每一对记录都会显示两人的姓名、电子邮件、电话、出生日期以及 **Added** 日期，并注明匹配的依据（例如 *Same email, phone*）。点击姓名即可打开该人员的记录。
+
+1. 点击某一对旁边的 **Merge**。
+2. 合并对话框会打开，并将较早添加的记录设为要保留的记录（如果其中一人是你自己的记录，则保留你自己的记录）。
+3. 处理两条记录有差异的字段，然后点击 **Confirm**。
+
+合并会将另一条记录的所有内容转移到你保留的那条记录上。合并完成后，列表会重新加载。如果未找到任何重复项，页面会显示“No possible duplicates found”。点击 **Everyone** 即可返回你的通讯录。
+
+:::tip
+在大规模[导入](./importing-data.md)之后，请检查 **Possible duplicates**，以找出重复录入的人员。若要在新增人员时防止产生重复记录，请参阅[重复项提醒](./adding-people.md#duplicate-warnings)。
+:::
+
+## 将搜索保存为列表
+
+运行一次返回至少一位人员的搜索后，People 页面标题中会出现 **Save as List** 按钮（对有编辑人员权限的员工可见）。点击它即可以指定名称和可选类别保存当前查询，以便将来在任何会话中快速重新加载。详情请参阅[已保存列表](./lists.md)。

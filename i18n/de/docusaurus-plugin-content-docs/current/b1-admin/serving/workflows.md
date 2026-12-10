@@ -1,149 +1,162 @@
 ---
 title: "Workflows"
-description: "Erstellen Sie Kanban-artige Boards im B1 Admin, um Personen mit automatisierten E-Mails, Textnachrichten und Auslösern, die Personen automatisch hinzufügen, durch Nachfassschritte zu führen."
+description: "Erstellen Sie Kanban-artige Boards in B1 Admin, um Personen mit automatisierten E-Mails, Textnachrichten und Auslösern, die Personen automatisch hinzufügen, durch Nachfolgeschritte zu begleiten."
 ---
 
 # Workflows
 
 <div class="article-intro">
 
-Workflows führen Personen über eine Reihe von Schritten auf einem visuellen Board. Jede Person wird zu einer Karte, die von einem Schritt zum nächsten wandert – von der Nachbetreuung eines Gastes beim ersten Besuch über einen Mitgliedschaftsprozess bis zum Dankeschön für eine erstmalige Spende und allem anderen, wo Sie viele Personen durch dieselben Stufen verfolgen müssen. Ein Schritt kann einen Freiwilligen bitten, etwas zu tun (anrufen, ein Gespräch führen) **und** eigenständig automatisierte Aktionen ausführen – eine E-Mail oder Textnachricht senden, ein paar Tage warten, die Person einer Gruppe hinzufügen. Workflows übernehmen daher sowohl die persönliche Nachbetreuung als auch die Routinearbeit drumherum. Workflows erweitern [Aufgaben](./tasks.md) zu einem Kanban-Board mit Drag-and-drop, damit niemand durch das Raster fällt.
+Workflows bringen Personen auf einem visuellen Board durch eine Reihe von Schritten. Jede Person wird zu einer Karte, die von einem Schritt zum nächsten wandert -- von der Nachbereitung eines Erstbesuchs über einen Mitgliedschaftsprozess bis hin zu einem Dankeschön für erstmalige Spender und allem anderen, bei dem Sie viele Personen durch dieselben Phasen verfolgen müssen. Ein Schritt kann eine ehrenamtlich tätige Person bitten, etwas zu tun (anrufen, ein Gespräch führen), **und** selbst automatische Aktionen ausführen -- eine E-Mail oder Textnachricht senden, einige Tage warten, die Person einer Gruppe hinzufügen. So übernehmen Workflows sowohl die persönliche Nachbereitung als auch die Routinearbeit drumherum. Workflows erweitern [Aufgaben](./tasks.md) zu einem Kanban-Board mit Drag-and-Drop, damit niemand und nichts durch das Raster fällt.
 
 </div>
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>
 
-- Stellen Sie sicher, dass die Personen, die Sie verfolgen möchten, im B1 Admin vorhanden sind
-- Machen Sie sich mit der Funktionsweise von [Aufgaben](./tasks.md) vertraut, denn jede Karte auf einem Board ist eine Aufgabe
-- Um die Aktion **E-Mail senden** zu nutzen, erstellen Sie zuerst die E-Mail-Vorlagen, die Sie versenden möchten (verwaltet unter **Einstellungen → E-Mail-Vorlagen**)
-- Um die Aktion **SMS senden** zu nutzen, verbinden Sie zuerst einen [SMS-Anbieter](../settings/church-settings.md#texting)
+- Stellen Sie sicher, dass die Personen, die Sie verfolgen möchten, in B1 Admin vorhanden sind
+- Machen Sie sich mit der Funktionsweise von [Aufgaben](./tasks.md) vertraut, da jede Karte auf einem Board eine Aufgabe ist
+- Um die Aktion **E-Mail senden** zu verwenden, erstellen Sie zuerst die E-Mail-Vorlagen, die Sie senden möchten (verwaltet unter **Einstellungen → E-Mail-Vorlagen**)
+- Um die Aktion **Textnachricht senden** zu verwenden, verbinden Sie zuerst einen [Anbieter für Textnachrichten](../settings/church-settings.md#texting)
 - Sie benötigen die passende Berechtigung für Aufgaben. Anzeigen, Karten bearbeiten und Workflows verwalten sind getrennte Berechtigungsstufen (siehe [Rollen & Berechtigungen](../settings/roles-permissions.md))
 
 </div>
 
-## Workflows anzeigen {#viewing-workflows}
+## Workflows anzeigen
 
-Öffnen Sie das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) (die Suchleiste oben links im B1 Admin), klappen Sie **Dienste** auf und klicken Sie auf **Workflows**. Ihre Workflows werden in einer Tabelle aufgeführt, die für jeden die **Kategorie** und den **Status** (**Aktiv** oder **Inaktiv**) zeigt. Verwenden Sie Kategorien, können Sie über Reiter oberhalb der Liste nach Kategorie filtern. Klicken Sie auf einen Workflow, um sein Board zu öffnen.
+Öffnen Sie das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) (die Suchleiste oben links in B1 Admin), erweitern Sie **Dienst** und klicken Sie auf **Workflows**. Ihre Workflows werden in einer Tabelle aufgelistet, die für jeden die **Kategorie** und den **Status** (**Aktiv** oder **Inaktiv**) anzeigt. Wenn Sie Kategorien verwenden, können Sie über die Reiter oberhalb der Liste nach Kategorie filtern. Klicken Sie auf einen beliebigen Workflow, um sein Board zu öffnen.
 
-## Einen Workflow erstellen {#creating-a-workflow}
+## Einen Workflow erstellen
 
 1. Klicken Sie auf der Seite Workflows auf **Workflow hinzufügen**.
 2. Wählen Sie, wie Sie beginnen möchten:
-   - **Leerer Workflow** -- Beginnen Sie bei null und erstellen Sie Ihre eigenen Schritte.
-   - **Aus einer Vorlage** -- Beginnen Sie mit einer fertigen Schrittfolge, die Sie bearbeiten können. Eingebaute Vorlagen sind unter anderem:
-     - **Nachbetreuung neuer Besucher** -- Willkommens-E-Mail senden → Persönlicher Anruf → Zum nächsten Schritt einladen → Verbunden
-     - **Mitgliedschaftskurs** -- Interesse bekunden → Für den Kurs anmelden → Am Kurs teilnehmen → Mitgliedschaft abschließen
-     - **Dank an Erstspender** -- Dankesnotiz senden → Wirkung der Gabe teilen → Betreut
-     - **Bestätigung einer Dienstzuweisung** -- Anfrage senden und auf Antwort warten → Freiwilligen zu unbeantworteter Anfrage anrufen (siehe [Bestätigungen von Dienstzuweisungen](#serving-assignment-confirmations))
+   - **Leerer Workflow** -- beginnen Sie von vorne und erstellen Sie Ihre eigenen Schritte.
+   - **Aus einer Vorlage** -- beginnen Sie mit einer fertigen Schrittfolge, die Sie bearbeiten können. Zu den integrierten Vorlagen gehören:
+     - **Nachbereitung neuer Besucher** -- Willkommens-E-Mail senden → Persönlicher Anruf → Zum nächsten Schritt einladen → Verbunden
+     - **Mitgliedschaftskurs** -- Interesse bekunden → Für den Kurs anmelden → Kurs besuchen → Mitgliedschaft abschließen
+     - **Dankeschön für Erstspender** -- Dankeskarte senden → Wirkung der Spende teilen → Betreut
+     - **Bestätigung eines Dienstauftrags** -- Antwort anfordern und abwarten → Ehrenamtlichen anrufen wegen unbeantworteter Anfrage (siehe [Bestätigungen für Dienstaufträge](#serving-assignment-confirmations))
 
-   Das Erstellen der Schritte einer Vorlage kann einen Moment dauern. Während der Arbeit lautet die Schaltfläche **Workflow hinzufügen** **Wird erstellt...** und lässt sich nicht erneut anklicken, sodass kein Duplikat entsteht. Schlägt etwas fehl, zeigt die Seite *„Der Workflow konnte nicht erstellt werden. Bitte versuchen Sie es erneut.“*
+   Das Erstellen der Schritte einer Vorlage kann einen Moment dauern. Während dieser Zeit lautet die Schaltfläche **Workflow hinzufügen** **Wird erstellt...** und kann nicht erneut angeklickt werden, sodass kein Duplikat entsteht. Wenn etwas schiefgeht, zeigt die Seite die Meldung *„The workflow could not be created. Please try again."*
 3. Geben Sie dem Workflow einen **Namen**.
-4. Weisen Sie optional eine **Kategorie** zu, um verwandte Workflows zu gruppieren. Wählen Sie unten im Dropdown-Menü **+ Kategorie hinzufügen**, um sofort eine anzulegen (geben Sie den **Namen der neuen Kategorie** ein und klicken Sie auf das Häkchen), oder klicken Sie neben einer vorhandenen Kategorie im Dropdown auf den Stift, um sie umzubenennen. Workflows ohne Kategorie werden als **Nicht kategorisiert** aufgeführt.
-   Bei einem leeren Workflow wählen Sie außerdem seinen **Zweck des Workflows**: **Nachbetreuung von Personen** (die übliche Art) oder **Bestätigung einer Dienstzuweisung**. Der Zweck lässt sich nach dem Erstellen des Workflows nicht mehr ändern.
-5. Lassen Sie den Workflow auf **Aktiv**, damit Personen hinzugefügt werden können, oder setzen Sie ihn auf **Inaktiv**, um ihn aus den Listen „Zum Workflow hinzufügen“ auszublenden.
+4. Optional können Sie eine **Kategorie** zuweisen, um zusammengehörige Workflows zu gruppieren. Wählen Sie **+ Kategorie hinzufügen** am unteren Ende der Auswahlliste, um direkt eine neue anzulegen (geben Sie den **Namen der neuen Kategorie** ein und klicken Sie auf das Häkchen), oder klicken Sie auf den Stift neben einer vorhandenen Kategorie in der Auswahlliste, um sie umzubenennen. Workflows ohne Kategorie werden als **Nicht kategorisiert** aufgelistet.
+   Für einen leeren Workflow wählen Sie außerdem seinen **Zweck des Workflows**: **Nachbereitung von Personen** (die übliche Variante) oder **Bestätigung eines Dienstauftrags**. Der Zweck kann nach dem Erstellen des Workflows nicht mehr geändert werden.
+5. Lassen Sie den Workflow auf **Aktiv**, damit Personen hinzugefügt werden können, oder setzen Sie ihn auf **Inaktiv**, um ihn aus den Listen zum Hinzufügen zu einem Workflow auszublenden.
 6. Klicken Sie auf **Speichern**.
 
 :::tip
-Verwenden Sie die Schaltfläche **Duplizieren** auf der Liste der Workflows, um einen bestehenden Workflow – einschließlich seiner Schritte, automatisierten Aktionen und Weiterleitungen – als Ausgangspunkt für einen neuen zu kopieren.
+Verwenden Sie die Schaltfläche **Duplizieren** in der Workflow-Liste, um einen vorhandenen Workflow -- einschließlich seiner Schritte, automatischen Aktionen und Weiterleitungen -- als Ausgangspunkt für einen neuen zu kopieren.
 :::
 
-## Das Board mit Schritten aufbauen {#building-the-board-with-steps}
+## Das Board mit Schritten aufbauen
 
-Jedes Workflow-Board besteht aus **Schritten**, die von links nach rechts als Spalten angezeigt werden. Öffnen Sie einen Workflow und verwenden Sie **Schritt hinzufügen**, um jede Stufe Ihres Prozesses anzulegen.
+Jedes Workflow-Board besteht aus **Schritten**, die von links nach rechts als Spalten angezeigt werden. Öffnen Sie einen Workflow und verwenden Sie **Schritt hinzufügen**, um jede Phase Ihres Prozesses anzulegen.
 
-Beim Hinzufügen oder Bearbeiten eines Schritts können Sie Folgendes einstellen:
+Wenn Sie einen Schritt hinzufügen oder bearbeiten, können Sie Folgendes konfigurieren:
 
 - **Schrittname** -- die Spaltenüberschrift (zum Beispiel „Willkommensanruf“ oder „Warten auf Anmeldung“).
-- **Anleitung** -- optionale Hinweise für die Person, die die Karte bearbeitet, etwa ein Telefonskript oder eine Checkliste. Sie erscheinen oben auf jeder Karte dieses Schritts (siehe [Mit dem Board arbeiten](#working-the-board)). Lassen Sie das Feld leer, wenn Sie keine benötigen. Beim Duplizieren eines Workflows wird die Anleitung jedes Schritts mitkopiert.
-- **Fällig in (Tagen)** -- legt automatisch ein Fälligkeitsdatum fest, wenn eine Karte diesen Schritt erreicht. Karten, deren Fälligkeitsdatum überschritten ist, werden als **Überfällig** markiert.
-- **Standardverantwortliche Person** -- die Person oder Gruppe, der neue Karten dieses Schritts automatisch zugewiesen werden. Ist die Standardperson eine einzelne Person, erhält sie eine Benachrichtigung, dass ihr eine Karte zugewiesen wurde.
-- **Automatisierte Aktionen** -- Dinge, die das System selbstständig ausführt, wenn eine Karte eintrifft (siehe unten).
-- **Weiterleitung** -- wohin die Karte wandert, wenn sie den Schritt verlässt (siehe [Weiterleitung](#routing-cards-with-outcomes-and-conditions)).
+- **Anweisungen** -- optionale Hinweise für die Person, die die Karte bearbeitet, etwa ein Telefonskript oder eine Checkliste. Sie erscheinen oben auf jeder Karte in diesem Schritt (siehe [Mit dem Board arbeiten](#working-the-board)). Lassen Sie das Feld leer, wenn Sie keine benötigen. Beim Duplizieren eines Workflows werden die Anweisungen jedes Schritts mitkopiert.
+- **Fällig in (Tagen)** -- legt automatisch ein Fälligkeitsdatum fest, wenn eine Karte in diesen Schritt gelangt. Karten, deren Fälligkeitsdatum überschritten ist, werden als **Überfällig** markiert.
+- **Standardverantwortliche Person** -- die Person oder Gruppe, der neue Karten in diesem Schritt automatisch zugewiesen werden. Ist die Standardverantwortliche eine Person, erhält sie eine Benachrichtigung, dass ihr eine Karte zugewiesen wurde.
+- **Automatische Aktionen** -- Dinge, die das System von selbst erledigt, sobald eine Karte ankommt (siehe unten).
+- **Weiterleitung** -- wohin die Karte gelangt, wenn sie den Schritt verlässt (siehe [Weiterleitung](#routing-cards-with-outcomes-and-conditions)).
 
 Ziehen Sie die Schrittspalten in die Reihenfolge, die Ihrem Prozess entspricht. Die Reihenfolge legt außerdem den Standardweg fest, den eine Karte nimmt, wenn keine andere Weiterleitung greift.
 
 :::info
-Speichern Sie einen neuen Schritt zuerst. Automatisierte Aktionen und Weiterleitungen gehören zum Schritt, daher werden diese Bereiche im Editor erst freigeschaltet, wenn der Schritt existiert.
+Speichern Sie einen neuen Schritt zuerst. Automatische Aktionen und Weiterleitungen gehören zum Schritt, daher werden diese Abschnitte im Editor erst freigeschaltet, wenn der Schritt existiert.
 :::
 
-## Automatisierte Aktionen {#automated-actions}
+## Automatische Aktionen
 
-Jeder Schritt kann eine Liste von **automatisierten Aktionen** enthalten, die von selbst ausgeführt werden, sobald eine Karte den Schritt **betritt** – noch bevor jemand sie anfasst. So fordert ein Schritt sowohl einen Freiwilligen auf *als auch* übernimmt die Routinearbeit rund um die Nachbetreuung.
+Jeder Schritt kann eine Liste von **automatischen Aktionen** enthalten, die von selbst ausgeführt werden, sobald eine Karte den Schritt **betritt** -- noch bevor sich jemand damit befasst. So kann ein Schritt sowohl eine ehrenamtlich tätige Person auffordern als auch die routinemäßige Arbeit rund um die Nachbereitung erledigen.
 
-Öffnen Sie im Schritt-Editor den Bereich **Automatisierte Aktionen**, klicken Sie auf **Aktion hinzufügen**, wählen Sie einen Typ und füllen Sie seine Einstellungen aus. Fügen Sie so viele hinzu, wie Sie benötigen; sie laufen **von oben nach unten in der Reihenfolge**. Klicken Sie auf **Speichern** beim Schritt, um den Schritt und alle seine Aktionen gemeinsam zu speichern. Eine Aktion mit dem Papierkorbsymbol zu entfernen, wirkt sofort.
+Öffnen Sie im Schritteditor den Bereich **Automatische Aktionen**, klicken Sie auf **Aktion hinzufügen**, wählen Sie einen Typ und füllen Sie dessen Einstellungen aus. Fügen Sie so viele hinzu, wie Sie benötigen; sie werden **von oben nach unten in der Reihenfolge** ausgeführt. Klicken Sie auf **Speichern** im Schritt, um den Schritt und alle seine Aktionen gemeinsam zu speichern. Eine Aktion über das Papierkorbsymbol zu entfernen, wird sofort wirksam.
 
 | Aktion | Was sie tut |
 |---|---|
 | **Warten** | Hält die Karte für eine Anzahl von Tagen an, bevor es weitergeht (siehe unten). |
 | **E-Mail senden** | Sendet der Person eine E-Mail-Vorlage Ihrer Wahl. Sie können die Betreffzeile überschreiben. |
-| **SMS senden** | Sendet der Person eine Nachricht, die Sie schreiben, über den [SMS-Anbieter](../settings/church-settings.md#texting) Ihrer Gemeinde. |
-| **Zur Gruppe hinzufügen** | Fügt die Person einer [Gruppe](../groups/index.md) Ihrer Wahl hinzu. |
+| **Textnachricht senden** | Sendet der Person eine von Ihnen verfasste Nachricht über den [Anbieter für Textnachrichten](../settings/church-settings.md#texting) Ihrer Gemeinde. |
+| **Zu Gruppe hinzufügen** | Fügt die Person einer [Gruppe](../groups/index.md) Ihrer Wahl hinzu. |
 | **Aus Gruppe entfernen** | Entfernt die Person aus einer Gruppe Ihrer Wahl. |
-| **Anwesenheit erfassen** | Markiert die Person als anwesend bei der laufenden Gottesdienstzeit einer Gruppe (siehe unten). |
-| **Zum Workflow hinzufügen** | Startet die Person in einem anderen Workflow – nützlich, um zwischen Prozessen zu übergeben. |
+| **Anwesenheit erfassen** | Markiert die Person als anwesend beim laufenden Gottesdienst einer Gruppe (siehe unten). |
+| **Zu Workflow hinzufügen** | Startet die Person in einem anderen Workflow -- nützlich für die Übergabe zwischen Prozessen. |
 | **Notiz hinzufügen** | Erfasst eine Notiz im Verlauf der Karte. |
-| **Feld setzen** | Aktualisiert ein Feld im Datensatz der Person: ein eingebautes Feld oder eines Ihrer [eigenen Felder](../settings/custom-fields.md) (siehe [Ein Feld setzen](#setting-a-field)). |
-| **Webhook aufrufen** | Sendet die Details der Karte an eine Webadresse (URL), die Sie angeben, um andere Systeme anzubinden (siehe [Einen Webhook aufrufen](#calling-a-webhook)). |
-| **Aufgabe erstellen** | Erstellt eine [Aufgabe](./tasks.md) mit dem von Ihnen eingegebenen **Aufgabentitel** und optionaler Beschreibung, zugewiesen an die Person Ihrer Wahl. Tragen Sie **Aufgabe fällig in Tagen** ein, um der Aufgabe ein Fälligkeitsdatum zu geben. |
-| **Person benachrichtigen** | Sendet einem Mitarbeitenden oder Freiwilligen Ihrer Wahl eine E-Mail und eine B1-Benachrichtigung über die Karte (siehe unten). |
+| **Feld setzen** | Aktualisiert ein Feld im Datensatz der Person: ein integriertes Feld oder eines Ihrer [benutzerdefinierten Felder](../settings/custom-fields.md) der Gemeinde (siehe [Ein Feld setzen](#setting-a-field)). |
+| **Webhook aufrufen** | Sendet die Details der Karte an eine von Ihnen angegebene Webadresse (URL), um sie mit anderen Systemen zu verbinden (siehe [Einen Webhook aufrufen](#calling-a-webhook)). |
+| **Aufgabe erstellen** | Erstellt eine [Aufgabe](./tasks.md) mit dem von Ihnen eingegebenen **Aufgabentitel** und optionaler Beschreibung, zugewiesen an die Person Ihrer Wahl. Füllen Sie **Aufgabe fällig in Tagen** aus, um der Aufgabe ein Fälligkeitsdatum zu geben. |
+| **Person benachrichtigen** | Sendet einer Mitarbeiterin, einem Mitarbeiter oder einer ehrenamtlichen Person Ihrer Wahl eine E-Mail und eine B1-Benachrichtigung zur Karte (siehe unten). |
 
-Die Tabelle folgt der Reihenfolge der Liste der Aktionstypen. Eine neue Aktion beginnt als **Warten**, bis Sie einen anderen Typ wählen. Workflows zur [Bestätigung einer Dienstzuweisung](#serving-assignment-confirmations) bieten eine leicht abweichende Liste mit **Dienstanfrage senden** anstelle von **E-Mail senden**, **SMS senden** und **Zum Workflow hinzufügen**.
+Die Tabelle folgt der Reihenfolge der Liste der Aktionstypen. Eine neue Aktion beginnt als **Warten**, bis Sie einen anderen Typ wählen. Workflows für [Bestätigungen von Dienstaufträgen](#serving-assignment-confirmations) bieten eine etwas andere Liste an, mit **Dienstanfrage senden** anstelle von **E-Mail senden**, **Textnachricht senden** und **Zu Workflow hinzufügen**.
 
-Nachdem alle Aktionen eines Schritts abgeschlossen sind, **verweilt die Karte auf diesem Schritt**, damit eine Person sie bearbeiten kann – es sei denn, der Schritt hat eine automatische Weiterleitung, die sie weiterschiebt (siehe [Vollständig automatisierte Schritte](#fully-automated-steps)).
-
-:::info
-Automatisierte Aktionen laufen nur, wenn eine Karte auf dem normalen Weg eintrifft – wenn sie zum ersten Mal hinzugefügt wird, wenn ein Ergebnis oder eine automatische Weiterleitung sie bringt oder nachdem eine Wartezeit abgelaufen ist. Sie laufen **nicht** erneut, wenn Mitarbeitende eine Karte manuell auf den Schritt ziehen oder zurücksenden, sodass eine Person nicht dieselbe E-Mail zweimal erhält.
-:::
-
-### E-Mails senden {#sending-email}
-
-Wählen Sie **E-Mail senden**, wählen Sie eine Ihrer E-Mail-Vorlagen und geben Sie optional eine eigene Betreffzeile ein. Betritt eine Karte den Schritt, erhält die Person diese E-Mail automatisch. (Hat die Person keine E-Mail-Adresse hinterlegt, überspringt der Schritt diese Aktion einfach.) [Platzhalter](../settings/email-templates.md#merge-fields) in der Vorlage, etwa `{{firstName}}` oder `{{donorNumber}}`, werden mit den eigenen Angaben der Person gefüllt. Hat ein Auslöser **Spende · Erstellt** den Workflow gestartet, werden die Platzhalter für Gaben `{{amount}}`, `{{giftDate}}`, `{{fund}}` und `{{receipt}}` aus dieser Gabe gefüllt – auch in Schritten, die nach einer Wartezeit laufen. Siehe [Platzhalter für Gaben](../settings/email-templates.md#gift-merge-fields).
-
-Wenn die E-Mail versendet wird, hält der Verlauf der Karte **E-Mail gesendet** fest. Kann sie nicht versendet werden – etwa weil die E-Mail Ihrer Gemeinde noch nicht freigegeben ist oder das Tageslimit erreicht wurde –, wird kein Eintrag „E-Mail gesendet“ hinzugefügt.
+Nachdem alle Aktionen eines Schritts abgeschlossen sind, **bleibt die Karte auf diesem Schritt**, damit eine Person sie bearbeiten kann -- es sei denn, der Schritt hat eine automatische Weiterleitung, die die Karte weiterbewegt (siehe [Vollautomatische Schritte](#fully-automated-steps)).
 
 :::info
-E-Mails aus Workflows werden erst versendet, nachdem Ihre Gemeinde für den Versand von Gruppen-E-Mails freigegeben wurde, und sie zählen zum täglichen E-Mail-Limit Ihrer Gemeinde. Siehe [Gruppen-E-Mail für Ihre Gemeinde aktivieren](../groups/group-members.md#turning-on-group-email-for-your-church). Die Aktion **E-Mail senden** warnt Sie im Schritt-Editor, wenn diese E-Mails nicht versendet werden: *„Die E-Mail Ihrer Gemeinde wurde noch nicht freigegeben...“*, wenn die Freigabe noch aussteht, oder *„Die E-Mail Ihrer Gemeinde ist pausiert...“*, wenn kürzlich Nachrichten zurückgewiesen oder als Spam gemeldet wurden.
+Automatische Aktionen laufen nur, wenn eine Karte über den regulären Ablauf eintrifft -- wenn sie zum ersten Mal hinzugefügt wird, wenn ein Ergebnis oder eine automatische Weiterleitung sie hereinbringt oder nachdem eine Wartezeit abgelaufen ist. Sie werden **nicht** erneut ausgeführt, wenn eine Mitarbeiterin oder ein Mitarbeiter eine Karte manuell auf den Schritt zieht oder sie zurückschickt, sodass eine Person nicht dieselbe E-Mail doppelt erhält.
 :::
 
-### Anwesenheit erfassen {#recording-attendance}
+### E-Mails senden
 
-Wählen Sie **Anwesenheit erfassen** und klicken Sie auf **Gruppe auswählen**, um die Gruppe zu wählen, deren Anwesenheit erfasst werden soll. Wenn die Aktion läuft, wird die Person als anwesend bei der laufenden Gottesdienstzeit dieser Gruppe markiert – genau wie bei einem Check-in. Das ist nützlich zusammen mit einem Auslöser, der Personen beim Eintreffen in den Workflow aufnimmt, sodass sie ohne separaten Check-in gezählt werden.
+Wählen Sie **E-Mail senden**, wählen Sie eine Ihrer E-Mail-Vorlagen und geben Sie optional eine eigene Betreffzeile ein. Sobald eine Karte den Schritt betritt, erhält die Person diese E-Mail automatisch. (Wenn für die Person keine E-Mail-Adresse hinterlegt ist, überspringt der Schritt diese Aktion einfach, sofern Sie nicht die [Ersatzoption für das Haushaltsoberhaupt](#head-of-household-fallback) aktivieren.) [Seriendruckfelder](../settings/email-templates.md#merge-fields) in der Vorlage, etwa `{{firstName}}` oder `{{donorNumber}}`, werden mit den eigenen Daten der Person ausgefüllt. Wenn ein Auslöser **Spende · Erstellt** den Workflow gestartet hat, werden die Spendenfelder `{{amount}}`, `{{giftDate}}`, `{{fund}}` und `{{receipt}}` aus dieser Spende ausgefüllt -- auch in Schritten, die nach einer Wartezeit laufen. Siehe [Seriendruckfelder für Spenden](../settings/email-templates.md#gift-merge-fields).
 
-- Die Anwesenheit wird zum Zeitpunkt erfasst, zu dem die Karte **erstellt** wurde. Eine **Warten**-Aktion früher im Workflow schiebt sie daher nicht über den Gottesdienst hinaus.
-- Nur Gottesdienstzeiten mit einem Tag und einer Startzeit zählen. Ist zu diesem Zeitpunkt keine Gottesdienstzeit der Gruppe im Gange, wird nichts erfasst und der Verlauf der Karte vermerkt **Kein Gottesdienst im Gange – Anwesenheit nicht erfasst**.
-- Wird die Anwesenheit erfasst, zeigt der Verlauf der Karte **Anwesenheit erfasst** gefolgt vom Namen der Gruppe. Führt man die Aktion für denselben Gottesdienst erneut aus, wird die Person nicht doppelt gezählt.
+Wenn die E-Mail versendet wird, vermerkt der Verlauf der Karte **E-Mail gesendet**. Kann sie nicht gesendet werden -- etwa weil die E-Mail Ihrer Gemeinde noch nicht freigegeben ist oder das Tageslimit erreicht wurde -- wird kein Eintrag „E-Mail gesendet“ hinzugefügt.
 
-### Eine Person benachrichtigen {#notifying-a-person}
+:::info
+Workflow-E-Mails werden erst versendet, nachdem Ihre Gemeinde für den Versand von Gruppen-E-Mails freigegeben wurde, und sie zählen auf das tägliche E-Mail-Limit Ihrer Gemeinde. Siehe [Gruppen-E-Mail für Ihre Gemeinde aktivieren](../groups/group-members.md#turning-on-group-email-for-your-church). Die Aktion **E-Mail senden** warnt Sie im Schritteditor, wenn diese E-Mails nicht versendet werden: *„Your church's email hasn't been approved yet...“*, wenn die Freigabe noch aussteht, oder *„Your church's email is paused...“*, wenn kürzlich Nachrichten unzustellbar waren oder als Spam gemeldet wurden.
+:::
 
-Wählen Sie **Person benachrichtigen**, klicken Sie auf **Person auswählen** und geben Sie optional eine **Nachricht** ein. Betritt eine Karte den Schritt, erhält diese Person eine E-Mail und eine B1-Benachrichtigung mit dem Namen der Person auf der Karte, den Namen des Workflows und des Schritts, Ihrer Nachricht und einem Link, um die Karte zu öffnen. Nutzen Sie das, um einen Mitarbeitenden oder eine Leitung eines Dienstbereichs vorab zu informieren – zum Beispiel *„Den Pastor benachrichtigen, wenn jemand den Schritt Mitgliedschaftsgespräch erreicht.“* Der Verlauf der Karte vermerkt **Benachrichtigt** gefolgt vom Namen der Person.
+### Anwesenheit erfassen
 
-### Eine SMS senden {#sending-a-text}
+Wählen Sie **Anwesenheit erfassen** und klicken Sie auf **Gruppe auswählen**, um die Gruppe zu bestimmen, deren Anwesenheit erfasst werden soll. Wenn die Aktion ausgeführt wird, wird die Person als anwesend beim laufenden Gottesdienst dieser Gruppe markiert -- genauso, als hätte sie sich eingecheckt. Das ist nützlich zusammen mit einem Auslöser, der Personen beim Eintreffen zum Workflow hinzufügt, sodass sie ohne separates Einchecken gezählt werden.
 
-Wählen Sie **SMS senden** und geben Sie die **Textnachricht** ein (bis zu 1.600 Zeichen). Hat Ihre Gemeinde [SMS-Vorlagen](../settings/email-templates.md) gespeichert, erscheint oberhalb des Feldes eine Liste **Aus einer Vorlage starten**. Wählen Sie eine Vorlage aus, wird ihr Text in die Nachricht kopiert, und Sie können ihn weiterhin bearbeiten. Der Schritt behält seine eigene Kopie, sodass spätere Änderungen an der Vorlage den Schritt nicht verändern. Betritt eine Karte den Schritt, erhält die Person diese Nachricht auf ihr Mobiltelefon. Um die Nachricht zu personalisieren, klicken Sie unter dem Nachrichtenfeld auf einen Chip – **Vorname**, **Nachname**, **Anzeigename**, **Name der Gemeinde** oder **Spendernummer** –, um an Ihrer Cursorposition `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}` bzw. `{{donorNumber}}` einzufügen. Jeder wird beim Versenden mit den Angaben der Person gefüllt. Die **Spendernummer** ist die Nummer im Datensatz der Person und bleibt leer, wenn sie keine hat. Die Chips **Betrag**, **Spendendatum**, **Fonds** und **Quittung** fügen die Platzhalter für Gaben ein, die nur gefüllt werden, wenn ein Auslöser **Spende · Erstellt** den Workflow gestartet hat. Zum Beispiel: `Danke {{firstName}} für deine Gabe von {{amount}} an {{fund}}!`
+- Die Anwesenheit wird zum Zeitpunkt des **Erstellens** der Karte gemessen, daher verschiebt eine frühere **Wartezeit** im Workflow die Zählung nicht über den Gottesdienst hinaus.
+- Nur Gottesdienstzeiten mit Wochentag und Beginnzeit zählen. Wenn zu diesem Zeitpunkt keine der Gottesdienstzeiten der Gruppe läuft, wird nichts erfasst und der Verlauf der Karte vermerkt **Kein Gottesdienst läuft gerade -- Anwesenheit nicht erfasst**.
+- Wenn die Anwesenheit erfasst wurde, zeigt der Verlauf der Karte **Anwesenheit erfasst**, gefolgt vom Namen der Gruppe. Wird die Aktion für denselben Gottesdienst erneut ausgeführt, zählt die Person nicht doppelt.
 
-- Ist keine Mobilnummer der Person hinterlegt, wird keine Nachricht gesendet, und der Verlauf der Karte vermerkt **SMS übersprungen: keine Mobilnummer**.
-- Hat sich die Person abgemeldet, wird keine Nachricht gesendet, und der Verlauf der Karte vermerkt **SMS übersprungen: abgemeldet**.
-- Wird die Nachricht versendet, vermerkt der Verlauf der Karte **SMS gesendet**. Schlägt der Versand fehl – etwa weil kein SMS-Anbieter verbunden ist oder Ihrer Gemeinde die SMS-Guthaben ausgegangen sind –, wird der Fehler im Verlauf der Karte protokolliert, und die übrigen Aktionen des Schritts laufen trotzdem.
+### Eine Person benachrichtigen
+
+Wählen Sie **Person benachrichtigen**, klicken Sie auf **Person auswählen** und geben Sie optional eine **Nachricht** ein. Sobald eine Karte den Schritt betritt, erhält diese Person eine E-Mail und eine B1-Benachrichtigung mit dem Namen der Person auf der Karte, den Namen von Workflow und Schritt, Ihrer Nachricht und einem Link zum Öffnen der Karte. Verwenden Sie dies, um einer Mitarbeiterin, einem Mitarbeiter oder einer Gemeindeleitung einen kurzen Hinweis zu geben -- zum Beispiel *„Benachrichtige den Pastor, wenn jemand den Schritt Mitgliedschaftsgespräch erreicht.“* Der Verlauf der Karte vermerkt **Benachrichtigt** gefolgt vom Namen der Person.
+
+### Eine Textnachricht senden {#sending-a-text}
+
+Wählen Sie **Textnachricht senden** und geben Sie die **Textnachricht** ein (bis zu 1.600 Zeichen). Wenn Ihre Gemeinde gespeicherte [Textvorlagen](../settings/email-templates.md) hat, erscheint oberhalb des Feldes eine Liste **Mit einer Vorlage beginnen**. Wenn Sie eine auswählen, wird ihr Text in die Nachricht kopiert, und Sie können ihn weiterhin bearbeiten. Der Schritt behält seine eigene Kopie, sodass spätere Änderungen an der Vorlage den Schritt nicht verändern. Sobald eine Karte den Schritt betritt, erhält die Person diese Nachricht auf ihr Mobiltelefon. Um die Nachricht zu personalisieren, klicken Sie auf einen Chip unterhalb des Nachrichtenfelds -- **Vorname**, **Nachname**, **Anzeigename**, **Name der Gemeinde** oder **Spendernummer** -- um `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}` oder `{{donorNumber}}` an der Cursorposition einzufügen. Jedes davon wird beim Versand mit den Daten der Person ausgefüllt. Die **Spendernummer** ist die Nummer im Datensatz der Person und bleibt leer, falls sie keine hat. Die Chips **Betrag**, **Spendedatum**, **Fonds** und **Quittung** fügen die Spendenfelder ein, die nur ausgefüllt werden, wenn ein Auslöser **Spende · Erstellt** den Workflow gestartet hat. Zum Beispiel: `Danke {{firstName}} für deine Spende von {{amount}} an {{fund}}!`
+
+- Wenn für die Person keine Mobilnummer hinterlegt ist, wird keine Nachricht gesendet und der Verlauf der Karte vermerkt **Textnachricht übersprungen: keine Mobilnummer**.
+- Wenn die Person sich abgemeldet hat, wird keine Nachricht gesendet und der Verlauf der Karte vermerkt **Textnachricht übersprungen: abgemeldet**.
+- Wenn die Nachricht versendet wird, vermerkt der Verlauf der Karte **Textnachricht gesendet**. Schlägt der Versand fehl -- etwa weil kein Anbieter für Textnachrichten verbunden ist oder Ihrer Gemeinde die Textguthaben ausgegangen sind -- wird der Fehler im Verlauf der Karte protokolliert, und die übrigen Aktionen des Schritts werden trotzdem ausgeführt.
 
 :::warning
-Textnachrichten werden über den eigenen [SMS-Anbieter](../settings/church-settings.md#texting) Ihrer Gemeinde versendet. Ist kein Anbieter verbunden, warnt der Aktionseditor *„Es ist kein SMS-Anbieter eingerichtet“*, und Textnachrichten werden nicht versendet.
+Textnachrichten werden über den eigenen [Anbieter für Textnachrichten](../settings/church-settings.md#texting) Ihrer Gemeinde versendet. Ist kein Anbieter verbunden, warnt der Aktionseditor mit *„No texting provider is set up“*, und Nachrichten werden nicht versendet.
 :::
+
+### An das Haushaltsoberhaupt senden {#head-of-household-fallback}
+
+Kinder und andere Familienmitglieder haben oft keine eigene E-Mail-Adresse oder Mobilnummer, daher würde eine Geburtstags- oder Jubiläumsgrußbotschaft sie nie erreichen. **E-Mail senden** und **Textnachricht senden** haben jeweils ein Kontrollkästchen **Wenn die Person keine E-Mail oder Mobilnummer hat, an das Haushaltsoberhaupt senden**. Es ist standardmäßig deaktiviert.
+
+Ist es aktiviert und die Person auf der Karte hat **weder** eine E-Mail-Adresse **noch** eine Mobilnummer, wird die E-Mail oder Textnachricht stattdessen an die Person gesendet, die im Haushalt als **Oberhaupt** markiert ist. Seriendruckfelder wie `{{firstName}}` verwenden weiterhin den eigenen Namen des Familienmitglieds, sodass die Grußbotschaft als persönlich wirkt.
+
+- Der Verlauf der Karte vermerkt **E-Mail an Haushaltsoberhaupt gesendet** oder **Textnachricht an Haushaltsoberhaupt gesendet**, gefolgt vom Namen des Oberhaupts.
+- Hat die Person eine E-Mail-Adresse, aber keine Mobilnummer (oder umgekehrt), ändert sich nichts: Sie erhält, was sie empfangen kann, und die andere Aktion wird wie üblich übersprungen.
+- Hat der Haushalt kein Oberhaupt oder hat das Oberhaupt keine E-Mail-Adresse (für E-Mail) bzw. keine Mobilnummer (für Textnachrichten), vermerkt der Verlauf der Karte **E-Mail übersprungen: keine E-Mail** oder **Textnachricht übersprungen: keine Mobilnummer**. Ein Oberhaupt, das sich von Textnachrichten abgemeldet hat, wird mit **Textnachricht übersprungen: abgemeldet** übersprungen.
+- Die Karte des Oberhaupts selbst greift niemals auf eine andere Person zurück.
+
+Die Einstellung gilt pro Aktion, sodass Sie sie für eine Geburtstagsgrußbotschaft aktivieren und für Nachrichten, die nur an die Person selbst gerichtet sind, etwa einen Dank für eine Spende, deaktiviert lassen können.
 
 ### Ein Feld setzen {#setting-a-field}
 
 Wählen Sie **Feld setzen**, wählen Sie das **Feld** und geben Sie den **Wert** ein, der im Datensatz der Person auf der Karte gespeichert werden soll.
 
-- **Eingebaute Felder** stehen zuerst, unter ihren gespeicherten Namen: `membershipStatus`, `maritalStatus`, `gender`, `city`, `state` und `zip`. Was Sie im **Wert** eingeben, wird unverändert gespeichert. Verwenden Sie daher die Schreibweise, die B1 nutzt (zum Beispiel *Mitglied* oder *Regelmäßiger Besucher*).
-- **Eigene Felder** folgen nach den eingebauten und sind nach Namen aufgeführt. Hat Ihre Gemeinde eigene Felder, ist die Liste unter den Überschriften **Personenfelder** und **Eigene Felder** aufgeteilt. Das Eingabefeld **Wert** passt sich dem Typ des Feldes an: eine Liste der Optionen bei Mehrfachauswahl, **Ja** oder **Nein** bei Ja/Nein, eine Datumsauswahl bei Datum, ein Zahlenfeld bei Ganzzahl und Dezimalzahl und ein Textfeld bei Textfeld.
+- **Integrierte Felder** werden zuerst aufgelistet, unter ihren gespeicherten Namen: `membershipStatus`, `maritalStatus`, `gender`, `city`, `state` und `zip`. Was Sie im **Wert** eingeben, wird unverändert gespeichert. Verwenden Sie daher die Schreibweise, die B1 verwendet (zum Beispiel *Member* oder *Regular Attendee*).
+- **Benutzerdefinierte Felder** folgen nach den integrierten und sind nach Namen aufgelistet. Wenn Ihre Gemeinde benutzerdefinierte Felder hat, ist die Liste unter den Überschriften **Personenfelder** und **Benutzerdefinierte Felder** aufgeteilt. Das Eingabefeld **Wert** passt sich dem Typ des Feldes an: eine Liste der Optionen bei Mehrfachauswahl, **Ja** oder **Nein** bei Ja/Nein, eine Datumsauswahl bei Datum, ein Zahlenfeld bei Ganzzahl und Dezimalzahl und ein Textfeld bei Textfeld.
 
-Wechseln Sie zu einem eigenen Feld oder davon weg, wird der Wert gelöscht, da der Wert eines eigenen Feldes nur zu seinem eigenen Typ passt. Wenn die Aktion läuft, vermerkt der Verlauf der Karte **Gesetzt** gefolgt vom Feld: dem Namen eines eigenen Feldes oder dem gespeicherten Namen eines eingebauten Feldes.
+Ein Wechsel zu einem benutzerdefinierten Feld oder davon weg leert den Wert, da der Wert eines benutzerdefinierten Feldes nur zu seinem eigenen Typ passt. Wenn die Aktion ausgeführt wird, vermerkt der Verlauf der Karte **Gesetzt** gefolgt vom Feld: dem Namen eines benutzerdefinierten Feldes bzw. dem gespeicherten Namen eines integrierten Feldes.
 
-Wird ein eigenes Feld gelöscht, während eine Aktion es noch verwendet, zeigt der Schritt-Editor: *Dieses eigene Feld existiert nicht mehr, daher wird nichts gesetzt. Wählen Sie ein anderes Feld.* Bis Sie ein anderes Feld wählen, schlägt die Aktion bei jedem Lauf fehl. Der Fehler wird im Verlauf der Karte protokolliert, und die übrigen Aktionen des Schritts laufen trotzdem.
+Wird ein benutzerdefiniertes Feld gelöscht, während eine Aktion es noch verwendet, zeigt der Schritteditor an: *Dieses benutzerdefinierte Feld existiert nicht mehr, daher wird nichts gesetzt. Wählen Sie ein anderes Feld.* Bis Sie ein anderes Feld auswählen, schlägt die Aktion bei jeder Ausführung fehl. Der Fehler wird im Verlauf der Karte protokolliert, und die übrigen Aktionen des Schritts werden trotzdem ausgeführt.
 
 ### Einen Webhook aufrufen {#calling-a-webhook}
 
-Wählen Sie **Webhook aufrufen** und fügen Sie die Adresse des anderen Systems in **Webhook-URL (https)** ein. Betritt eine Karte den Schritt, sendet B1 eine HTTP-`POST`-Anfrage an diese Adresse mit dem Header `Content-Type: application/json` und diesem JSON-Körper:
+Wählen Sie **Webhook aufrufen** und fügen Sie die Adresse des anderen Systems in **Webhook-URL (https)** ein. Sobald eine Karte den Schritt betritt, sendet B1 einen HTTP-`POST` an diese Adresse, mit dem Header `Content-Type: application/json` und diesem JSON-Körper:
 
 ```json
 {
@@ -155,229 +168,229 @@ Wählen Sie **Webhook aufrufen** und fügen Sie die Adresse des anderen Systems 
 }
 ```
 
-`cardId`, `workflowId` und `stepId` kennzeichnen die Karte und den Schritt, in dem sie sich befindet. `personId` und `personName` sind die ID und der Name der Person, um die es auf der Karte geht. (Bei der seltenen Karte, die etwas anderes betrifft, etwa die Gruppe bei einem Auslöser **Gruppe · Erstellt**, enthalten sie die ID und den Namen dieses Datensatzes.) Diese fünf Felder sind alles, was B1 sendet.
+`cardId`, `workflowId` und `stepId` kennzeichnen die Karte und den Schritt, in dem sie sich befindet. `personId` und `personName` sind die ID und der Name der Person, um die es auf der Karte geht. (Bei der seltenen Karte, die sich auf etwas anderes bezieht, etwa auf die Gruppe bei einem Auslöser **Gruppe · Erstellt**, enthalten diese Felder die ID und den Namen dieses Datensatzes.) Diese fünf Felder sind alles, was B1 sendet.
 
 :::warning
-Diese Anfrage ist **nicht signiert**. Sie enthält keinen Signaturheader und kein gemeinsames Geheimnis, daher kann das empfangende System nicht nachweisen, dass der Aufruf von B1 stammt. Wenn Sie eine signierte Zustellung benötigen, die bei einem Fehler erneut versucht wird, legen Sie stattdessen unter **Einstellungen → Entwickler → Webhooks** einen Webhook an. Siehe [Entwicklereinstellungen](../integrations/developer-settings.md#webhooks). Diese Webhooks feuern, wenn sich Datensätze in B1 ändern (eine Person wird hinzugefügt, ein Formular wird abgeschickt usw.), nicht wenn eine Karte einen Schritt betritt.
+Diese Anfrage ist **nicht signiert**. Sie enthält keinen Signatur-Header und kein gemeinsames Geheimnis, daher kann das empfangende System nicht nachweisen, dass der Aufruf von B1 stammt. Wenn Sie eine signierte Zustellung benötigen, die bei Fehlschlag wiederholt wird, erstellen Sie stattdessen einen Webhook unter **Einstellungen → Entwickler → Webhooks**. Siehe [Entwickleroptionen](../integrations/developer-settings.md#webhooks). Diese Webhooks werden ausgelöst, wenn sich Datensätze in B1 ändern (eine Person wird hinzugefügt, ein Formular wird abgesendet usw.), nicht wenn eine Karte einen Schritt betritt.
 :::
 
-- Die Adresse muss mit `https` beginnen und aus dem öffentlichen Internet erreichbar sein. B1 ruft `localhost`, Hostnamen, die auf `.local` oder `.internal` enden, oder eine Adresse, die auf eine private, Loopback-, Link-Local- oder Cloud-Metadaten-IP auflöst, nicht auf. Eine Adresse, die diese Prüfung nicht besteht, wird übersprungen: Es wird nichts gesendet und nichts im Verlauf der Karte vermerkt.
-- B1 sendet die Anfrage einmal und wartet bis zu 10 Sekunden auf ihren Abschluss. Weiterleitungen werden nicht verfolgt, und es gibt keine Wiederholungen.
-- Ist die Anfrage abgeschlossen, vermerkt der Verlauf der Karte **Webhook gesendet**, unabhängig davon, mit welchem Statuscode das andere System geantwortet hat. Kann die Anfrage nicht abgeschlossen werden (etwa weil die Verbindung fehlschlägt oder abläuft), wird der Fehler im Verlauf der Karte protokolliert, und die übrigen Aktionen des Schritts laufen trotzdem.
+- Die Adresse muss mit `https` beginnen und über das öffentliche Internet erreichbar sein. B1 ruft `localhost`, Hostnamen, die mit `.local` oder `.internal` enden, sowie jede Adresse, die zu einer privaten, Loopback-, Link-Local- oder Cloud-Metadaten-IP aufgelöst wird, nicht auf. Eine Adresse, die diese Prüfung nicht besteht, wird übersprungen: Es wird nichts gesendet und nichts im Verlauf der Karte vermerkt.
+- B1 sendet die Anfrage einmal und wartet bis zu 10 Sekunden auf deren Abschluss. Weiterleitungen werden nicht verfolgt, und es gibt keine Wiederholungen.
+- Ist die Anfrage abgeschlossen, vermerkt der Verlauf der Karte **Webhook gesendet**, unabhängig davon, mit welchem Statuscode das andere System geantwortet hat. Kann die Anfrage nicht abgeschlossen werden (etwa weil die Verbindung fehlschlägt oder eine Zeitüberschreitung auftritt), wird der Fehler im Verlauf der Karte protokolliert, und die übrigen Aktionen des Schritts werden trotzdem ausgeführt.
 
-### Ein paar Tage warten (Tropfsequenzen) {#waiting-a-few-days-drip-sequences}
+### Einige Tage warten (Tropfsequenzen)
 
-Die Aktion **Warten** hält eine Karte für die von Ihnen festgelegte Anzahl Tage an. Während sie wartet, zeigt die Karte **Zurückgestellt** an. B1 prüft alle 30 Minuten, ob Wartezeiten abgelaufen sind, sodass eine Karte innerhalb von etwa einer halben Stunde nach Ende der Wartezeit weiterläuft. Ist die Wartezeit vorbei:
+Die Aktion **Warten** hält eine Karte für die Anzahl von Tagen, die Sie festlegen. Während sie wartet, wird die Karte als **Zurückgestellt** angezeigt. B1 prüft alle 30 Minuten, ob Wartezeiten abgelaufen sind, daher nimmt eine Karte innerhalb von etwa einer halben Stunde nach Ende der Wartezeit ihren Lauf wieder auf. Wenn die Wartezeit vorbei ist:
 
-1. Laufen alle **übrigen Aktionen desselben Schritts** – so können Sie eine Tropfsequenz wie **E-Mail senden → 3 Tage warten → Erinnerungs-E-Mail senden** aufbauen.
-2. Hat der Schritt danach eine automatische Weiterleitung, wandert die Karte weiter; andernfalls verweilt sie auf dem Schritt, bis eine Person sie übernimmt.
+1. Alle **verbleibenden Aktionen im selben Schritt** werden ausgeführt -- so können Sie eine Tropfsequenz wie **E-Mail senden → 3 Tage warten → Erinnerungs-E-Mail senden** aufbauen.
+2. Danach bewegt sich die Karte weiter, falls der Schritt eine automatische Weiterleitung hat; andernfalls bleibt sie im Schritt, damit eine Person sie übernehmen kann.
 
 :::tip
-Eine **Warten**-Aktion ganz am Anfang eines Schritts ist eine einfache Möglichkeit, eine Karte zurückzuhalten, bevor sie einem Freiwilligen angezeigt wird – zum Beispiel *7 Tage warten, dann meldet sich ein Coach*.
+Eine **Wartezeit** ganz am Anfang eines Schritts ist eine einfache Möglichkeit, eine Karte „zurückzuhalten“, bevor sie einer ehrenamtlich tätigen Person angezeigt wird -- zum Beispiel *7 Tage warten, dann meldet sich ein Coach*.
 :::
 
-## Personen als Karten hinzufügen {#adding-people-as-cards}
+## Personen als Karten hinzufügen
 
-Es gibt mehrere Wege, Personen auf ein Board zu bringen:
+Es gibt mehrere Möglichkeiten, Personen auf ein Board zu bringen:
 
-- **Vom Board aus** -- Klicken Sie unten in einer Schrittspalte auf **Karte hinzufügen** und wählen Sie eine Person. Die Personensuche beginnt, während Sie tippen. Findet sich niemand und dürfen Sie Personen bearbeiten, zeigt die Suche **Keine Datensätze gefunden** mit einem Link **Neue Person hinzufügen**, sodass Sie die Person anlegen und ihre Karte in einem Schritt hinzufügen können. Sie können auch eine Gruppe wählen, dann wird jedes Mitglied dieser Gruppe als Karte hinzugefügt.
-- **Aus dem Datensatz einer Person** -- Verwenden Sie auf der Seite einer Person **Zum Workflow hinzufügen**, um sie auf einen Workflow zu setzen.
-- **Aus der Personensuche** -- Wählen Sie mehrere Personen aus und verwenden Sie die Sammelaktion **Zum Workflow hinzufügen**, um sie alle auf einmal hinzuzufügen.
-- **Automatisch mit einem Auslöser** -- Fügen Sie Personen hinzu, wenn etwas geschieht, etwa eine Formulareinsendung oder eine erste Gabe (siehe unten [Auslöser](#triggers)).
+- **Vom Board aus** -- Klicken Sie unten in einer Schrittspalte auf **Karte hinzufügen** und wählen Sie eine Person aus. Die Personensuche beginnt, sobald Sie tippen. Wenn niemand passt und Sie Personen bearbeiten dürfen, zeigt die Suche **Keine Datensätze gefunden** mit einem Link **Neue Person hinzufügen**, sodass Sie die Person anlegen und ihre Karte in einem Schritt hinzufügen können. Sie können außerdem eine Gruppe auswählen, und jedes Mitglied dieser Gruppe wird als Karte hinzugefügt.
+- **Aus dem Datensatz einer Person** -- Verwenden Sie auf der Seite einer Person **Zu Workflow hinzufügen**, um sie auf einen Workflow zu setzen.
+- **Aus der Personensuche** -- Wählen Sie mehrere Personen aus und verwenden Sie die Sammelaktion **Zu Workflow hinzufügen**, um sie alle auf einmal hinzuzufügen.
+- **Automatisch mit einem Auslöser** -- Fügen Sie Personen hinzu, wenn etwas geschieht, etwa bei einer Formularübermittlung oder einer ersten Spende (siehe [Auslöser](#triggers) unten).
 
-Wenn Sie jemanden von Hand hinzufügen oder mit einer Schrittaktion **Zum Workflow hinzufügen**, erhält diese Person nie eine zweite offene Karte im selben Workflow. Hat sie bereits eine offene Karte, wird sie übersprungen (bei einem Sammelhinzufügen erhalten nur Personen ohne Karte neue Karten). Ist ihre Karte geschlossen, können Sie sie erneut hinzufügen. Auslöser folgen stattdessen ihrer eigenen Einstellung **Nur einmal pro Person**.
+Eine Person von Hand oder mit einer Schrittaktion **Zu Workflow hinzufügen** hinzuzufügen, führt nie zu einer zweiten offenen Karte im selben Workflow. Hat die Person bereits eine offene Karte, wird sie übersprungen (bei einem Sammelhinzufügen erhalten nur Personen ohne Karte eine neue). Sobald ihre Karte abgeschlossen ist, können Sie sie erneut hinzufügen. Auslöser folgen stattdessen ihrer eigenen Einstellung **Nur einmal pro Person**.
 
 ## Mit dem Board arbeiten {#working-the-board}
 
-Öffnen Sie einen Workflow, um sein Board zu sehen. Jede Karte zeigt den Namen der Person, wem sie zugewiesen ist, und ein Fälligkeits- oder Statusabzeichen (**Überfällig** oder **Zurückgestellt**). Eine Schrittspalte zeigt außerdem kleine Abzeichen für die automatisierten Aktionen, die sie ausführt, und Hinweise zu ihrer Weiterleitung – so erhalten Sie auf einen Blick eine Übersicht, wie Karten fließen. Innerhalb jeder Spalte steht die Karte, die den Schritt zuletzt betreten hat, ganz oben.
+Öffnen Sie einen Workflow, um sein Board zu sehen. Jede Karte zeigt den Namen der Person, die zugewiesene Person und einen Chip mit Fälligkeitsdatum oder Status (**Überfällig** oder **Zurückgestellt**). Eine Schrittspalte zeigt außerdem kleine Abzeichen für automatische Aktionen, die sie ausführt, und Anmerkungen zu ihrer Weiterleitung, sodass Sie auf einen Blick sehen, wie die Karten fließen. Innerhalb jeder Spalte steht die Karte, die zuletzt den Schritt betreten hat, ganz oben.
 
-Sobald das Board Karten enthält, verändern zwei Menüs darüber, was Sie sehen:
+Sobald das Board Karten enthält, ändern zwei Menüs oberhalb davon, was Sie sehen:
 
-- Das Sortiermenü -- **Neueste zuerst** (Standard), **Älteste zuerst**, **Vorname** oder **Nachname**. Die Sortierung gilt in jeder Spalte.
-- Der Filter nach Verantwortlichen -- **Alle Karten** (Standard), **Meine Karten** (Karten, die Ihnen zugewiesen sind), **Nicht zugewiesen** oder eine einzelne Person bzw. Gruppe, die Karten auf diesem Board hat. Wenn Sie diesen Filter ändern, werden alle von Ihnen ausgewählten Karten abgewählt.
+- Das Sortiermenü -- **Neueste zuerst** (Standard), **Älteste zuerst**, **Vorname** oder **Nachname**. Die Sortierung gilt innerhalb jeder Spalte.
+- Der Filter für Zuständigkeiten -- **Alle Karten** (Standard), **Meine Karten** (Karten, die Ihnen zugewiesen sind), **Nicht zugewiesen** oder eine Person bzw. Gruppe, die Karten auf diesem Board hat. Wenn Sie diesen Filter ändern, werden alle Karten abgewählt, die Sie ausgewählt hatten.
 
-- **Eine Karte verschieben** -- Ziehen Sie eine Karte von einer Spalte in die nächste, wenn die Person vorankommt.
-- **Eine Karte öffnen** -- Doppelklicken Sie auf eine Karte (oder klicken Sie darauf), um ihre Detailschublade zu öffnen. Dort können Sie den Schritt ändern, sie neu zuweisen, Notizen hinzufügen und sehen, was bereits passiert ist.
+- **Karte verschieben** -- Ziehen Sie eine Karte von einer Spalte zur nächsten, während die Person voranschreitet.
+- **Karte öffnen** -- Doppelklicken Sie auf eine Karte (oder klicken Sie darauf), um ihre Detailansicht zu öffnen. Dort können Sie den Schritt ändern, sie neu zuweisen, Notizen hinzufügen und den bisherigen Verlauf einsehen.
 
-Hat der Schritt der Karte [Anleitungen](#building-the-board-with-steps), erscheinen sie in einem schattierten Kasten oben in der Schublade, sodass die Person mit der Karte sieht, was sie in diesem Schritt tun soll. Eine Karte, die ein [Auslöser](#triggers) hinzugefügt hat, zeigt außerdem **Hinzugefügt durch Auslöser:** gefolgt vom Namen des Auslösers.
+Wenn der Schritt der Karte [Anweisungen](#building-the-board-with-steps) hat, erscheinen sie in einem schattierten Kasten oben in der Ansicht, sodass die Person, die die Karte hat, sieht, was sie in diesem Schritt tun soll. Eine Karte, die ein [Auslöser](#triggers) hinzugefügt hat, zeigt außerdem **Hinzugefügt durch Auslöser:** gefolgt vom Namen des Auslösers.
 
-In der Kartenschublade können Sie:
+In der Kartenansicht können Sie:
 
-- Die Karte einer anderen Person oder Gruppe **zuweisen**. Die neue verantwortliche Person erhält eine Benachrichtigung, dass ihr eine Karte zugewiesen wurde, es sei denn, Sie weisen die Karte sich selbst zu.
-- Die Karte für 1 Tag, 3 Tage oder 1 Woche **zurückstellen**, um ihr Fälligkeitsdatum vorübergehend auszublenden, oder **Datum auswählen…** wählen und einen Tag im Fenster **Zurückstellen bis** festlegen (morgen oder später) und dann auf **Zurückstellen** klicken. Die Karte erwacht zu Beginn dieses Tages.
-- **Zurücksenden** an den vorherigen Schritt oder **Überspringen** zum nächsten Schritt.
-- **Zuweisung anheften** -- behält dieselbe verantwortliche Person auf der Karte, selbst wenn sie zwischen Schritten wandert. Standardmäßig wird eine Karte beim Wechsel in einen neuen Schritt der Standardperson dieses Schritts neu zugewiesen; das Anheften behält die aktuelle Person während des gesamten Prozesses verantwortlich.
-- Die Karte **abschließen**, um sie zu beenden, oder eine Schaltfläche **Ergebnis** wählen, falls für den Schritt Ergebnisse konfiguriert sind (siehe [Weiterleitung](#routing-cards-with-outcomes-and-conditions)).
-- **Karte entfernen** -- nimmt eine Karte vom Board, ohne sie abzuschließen, etwa wenn jemand versehentlich hinzugefügt wurde. Nach Bestätigung wird die Karte geschlossen und von allen Listen entfernt. Es laufen keine Ergebnisse, Weiterleitungen oder Schrittaktionen, und ihr Verlauf bleibt mit einem Eintrag **Entfernt** erhalten. Bei einer Karte einer [Bestätigung einer Dienstzuweisung](#serving-assignment-confirmations) schließt das Entfernen die Anfrage auf dieselbe Weise.
-- **Notizen hinzufügen** und die **Aktivität** der Karte prüfen -- ein Protokoll der automatisierten Aktionen, die gelaufen sind (gesendete E-Mails, Wartezeiten usw.), jeweils mit Datum und Uhrzeit.
+- Die Karte einer anderen Person oder Gruppe **zuweisen**. Die neue zugewiesene Person erhält eine Benachrichtigung, dass ihr eine Karte zugewiesen wurde, es sei denn, Sie weisen die Karte sich selbst zu.
+- Die Karte für 1 Tag, 3 Tage oder 1 Woche **zurückstellen**, um ihr Fälligkeitsdatum vorübergehend auszublenden, oder **Datum auswählen…** wählen und einen Tag im Fenster **Zurückstellen bis** auswählen (morgen oder später) und dann auf **Zurückstellen** klicken. Die Karte wird am Beginn dieses Tages wieder aktiv.
+- **Zurückschicken** in den vorherigen Schritt oder **Überspringen** in den nächsten Schritt.
+- **Zuweisung festhalten** -- behält dieselbe verantwortliche Person auf der Karte, selbst wenn sie zwischen Schritten wandert. Standardmäßig wird eine Karte beim Wechsel in einen neuen Schritt der Standardverantwortlichen dieses Schritts zugewiesen; das Festhalten behält die aktuelle Person durchgehend verantwortlich.
+- Die Karte **abschließen**, um sie zu beenden, oder eine Schaltfläche **Ergebnis** wählen, falls im Schritt Ergebnisse konfiguriert sind (siehe [Weiterleitung](#routing-cards-with-outcomes-and-conditions)).
+- **Karte entfernen** -- nimmt eine Karte vom Board, ohne sie abzuschließen, etwa wenn jemand versehentlich hinzugefügt wurde. Nach Bestätigung wird die Karte geschlossen und von allen Listen entfernt. Keine Ergebnisse, Weiterleitungen oder Schrittaktionen werden ausgeführt, und ihr Verlauf bleibt mit einem Eintrag **Entfernt** erhalten. Bei einer [Bestätigungskarte für einen Dienstauftrag](#serving-assignment-confirmations) schließt das Entfernen die Anfrage auf dieselbe Weise.
+- **Notizen hinzufügen** und die **Aktivität** der Karte einsehen -- ein Protokoll der automatischen Aktionen, die ausgeführt wurden (gesendete E-Mails, Wartezeiten usw.), jeweils mit Datum und Uhrzeit.
 
-Bei einer Karte zu einer Person zeigt die Schublade außerdem Mobilnummer und E-Mail-Adresse dieser Person als Links, über die Sie anrufen oder eine E-Mail schreiben können, sowie einen Link **Profil anzeigen**, wenn Sie Personen einsehen dürfen. Die Person, der eine Karte zugewiesen ist, sieht Telefon und E-Mail auch ohne Zugriff auf Personen. Dürfen Sie Gruppenmitglieder bearbeiten, öffnet ein Klick auf die E-Mail-Adresse das Fenster **E-Mail**, in dem Sie eine gespeicherte Vorlage laden und direkt aus B1 senden können (siehe [Eine Person per E-Mail kontaktieren](../people/adding-people.md#emailing-a-person)); andernfalls öffnet sich Ihre eigene E-Mail-App.
+Bei einer Karte zu einer Person zeigt die Ansicht außerdem die Mobilnummer und E-Mail-Adresse dieser Person als Links, die Sie antippen können, um anzurufen oder eine E-Mail zu schreiben, sowie einen Link **Profil anzeigen**, wenn Sie die Berechtigung haben, Personen anzuzeigen. Die Person, der eine Karte zugewiesen ist, sieht Telefonnummer und E-Mail auch ohne Zugriff auf Personen. Wenn Sie Gruppenmitglieder bearbeiten dürfen, öffnet ein Klick auf die E-Mail-Adresse das Fenster **E-Mail**, in dem Sie eine gespeicherte Vorlage laden und direkt aus B1 senden können (siehe [Eine Person per E-Mail kontaktieren](../people/adding-people.md#emailing-a-person)); andernfalls öffnet sich Ihr eigenes E-Mail-Programm.
 
-Notizen werden mit der Karte gespeichert. Jeder, der die Karte öffnen kann – einschließlich der Person oder Gruppe, der sie zugewiesen ist –, kann die Notizen lesen und eigene hinzufügen. Personen, die die Karte nicht öffnen können, sehen ihre Notizen nicht.
+Notizen werden mit der Karte gespeichert. Jede Person, die die Karte öffnen kann -- einschließlich der Person oder Gruppe, der sie zugewiesen ist -- kann die Notizen lesen und eigene hinzufügen. Personen, die die Karte nicht öffnen können, sehen ihre Notizen nicht.
 
-### Sammelaktionen {#bulk-actions}
+### Sammelaktionen
 
 Wählen Sie die Kontrollkästchen mehrerer Karten aus, um sie gemeinsam zu bearbeiten. Um alle Karten eines Schritts auf einmal auszuwählen, aktivieren Sie das Kontrollkästchen **Alle auswählen** in der Spaltenüberschrift dieses Schritts; aktivieren Sie es erneut, um die Auswahl aufzuheben. Eine Werkzeugleiste erscheint, mit der Sie für alle ausgewählten Karten gleichzeitig **Abschließen**, **Zurückstellen** (einschließlich **Datum auswählen…**), **Zuweisen** (neu zuweisen) oder **Verschieben nach…** einen anderen Schritt wählen können.
 
-## Weiterleitung von Karten mit Ergebnissen und Bedingungen {#routing-cards-with-outcomes-and-conditions}
+## Weiterleitung mit Ergebnissen und Bedingungen {#routing-cards-with-outcomes-and-conditions}
 
-Die Weiterleitung legt fest, wohin eine Karte wandert, wenn sie einen Schritt verlässt. Öffnen Sie den Editor eines Schritts, um zwei Arten der Weiterleitung zu konfigurieren.
+Die Weiterleitung steuert, wohin eine Karte geht, wenn sie einen Schritt verlässt. Öffnen Sie den Editor eines Schritts, um zwei Arten der Weiterleitung zu konfigurieren.
 
-### Ergebnisschaltflächen {#outcome-buttons}
+### Ergebnis-Schaltflächen
 
-Ergebnisse sind Schaltflächen, die in der Kartenschublade erscheinen, wenn Sie eine Karte auf diesem Schritt abschließen. Statt einer einzigen Schaltfläche **Abschließen** können Sie Auswahlmöglichkeiten wie „Einer Gruppe beigetreten“ oder „Kein Interesse“ anbieten. Jedes Ergebnis kann:
+Ergebnisse sind Schaltflächen, die in der Kartenansicht erscheinen, wenn Sie eine Karte in diesem Schritt abschließen. Anstelle einer einzigen Schaltfläche **Abschließen** können Sie Auswahlmöglichkeiten wie „Einer Gruppe beigetreten“ oder „Kein Interesse“ anbieten. Jedes Ergebnis kann:
 
 - die Karte an **einen anderen Schritt** in diesem Workflow senden,
-- die Karte vollständig an einen **anderen Workflow übergeben** oder
+- die Karte vollständig an einen anderen Workflow **übergeben**, oder
 - die Karte **schließen**.
 
-So verzweigt eine einzige Entscheidung die Person auf unterschiedliche Wege.
+So kann eine Entscheidung die Person auf unterschiedliche Wege lenken.
 
-### Automatische Weiterleitung (bedingt) {#automatic-routing-conditional}
+### Automatische Weiterleitung (bedingt)
 
-Automatische Weiterleitungen bewegen eine Karte weiter, **sobald sie einen Schritt betritt** (und nachdem dessen automatisierte Aktionen abgeschlossen sind), ohne dass jemand klicken muss, wenn die Person eine Reihe von Bedingungen erfüllt. Fügen Sie eine Weiterleitung hinzu, wählen Sie den Zielschritt und definieren Sie eine oder mehrere **Bedingungen** (zum Beispiel Standort, Alter oder Mitgliedschaftsstatus einer Person). Textfelder können exakt oder mit **enthält**, **beginnt mit** oder **endet mit** abgeglichen werden. Eine Weiterleitung ohne Bedingungen passt auf alle.
+Automatische Weiterleitungen bewegen eine Karte weiter, **sobald sie einen Schritt betritt** (und nachdem ihre automatischen Aktionen abgeschlossen sind), ohne dass jemand klicken muss, sofern die Person einen festgelegten Satz von Bedingungen erfüllt. Fügen Sie eine Weiterleitung hinzu, wählen Sie den Zielschritt und legen Sie eine oder mehrere **Bedingungen** fest (zum Beispiel den Standort, das Alter oder den Mitgliedschaftsstatus einer Person). Textfelder können exakt oder mit **enthält**, **beginnt mit** oder **endet mit** abgeglichen werden. Eine Weiterleitung ohne Bedingungen trifft auf alle zu.
 
-Datumsbedingungen (Heutiges Datum, Geburtsdatum oder Hochzeitstag) können das vollständige Datum oder nur einen Teil vergleichen – den Wochentag, den **Tag im Monat**, den **Monat** oder die vergangenen Jahre. Beim Geburtsdatum oder Hochzeitstag einer Person bietet **Tag im Monat** die relative Option **Heute**, sodass eine Bedingung wie *Geburtsdatum · Tag im Monat = Heute* Personen erfasst, deren Geburtstag auf den heutigen Tag im Monat fällt. **Monat** bietet **Vorheriger Monat**, **Aktueller Monat** und **Nächster Monat**. Relative Werte wie diese werden anhand der Zeitzone Ihrer Gemeinde berechnet, sodass sie zum Kalendertag Ihrer Gemeinde passen und nicht zu dem des Servers.
+Datumsbedingungen (Heutiges Datum, Geburtsdatum oder Hochzeitstag) können das vollständige Datum oder nur einen Teil davon vergleichen -- den Wochentag, den **Tag des Monats**, den **Monat** oder die verstrichenen Jahre. Für das Geburtsdatum oder den Hochzeitstag einer Person bietet **Tag des Monats** die relative Option **Heute** an, sodass eine Bedingung wie *Geburtsdatum · Tag des Monats = Heute* Personen trifft, deren Geburtstag auf den heutigen Tag im Monat fällt. **Monat** bietet **Vorheriger Monat**, **Aktueller Monat** und **Nächster Monat** an. Relative Werte wie diese werden anhand der Zeitzone Ihrer Gemeinde berechnet, sodass sie mit dem Kalendertag Ihrer Gemeinde übereinstimmen und nicht mit dem des Servers.
 
-Die Gruppe **Spenden** der Bedingungen enthält **Ehemaliger regelmäßiger Spender**, die Personen findet, die früher regelmäßig gegeben und dann aufgehört haben. Legen Sie drei Zahlen fest: *Gegeben in mindestens* **3** *der letzten* **12** *Wochen, dann nichts in den letzten* **3** *Wochen* (das sind die Standardwerte). Die Wochen werden ab heute in der Zeitzone Ihrer Gemeinde zurückgezählt, und eine erstattete Gabe zählt nicht. Am nützlichsten ist die Bedingung bei einem [Zeitplan-Auslöser](#schedule-triggers) – zum Beispiel einer wöchentlichen Regel, die ehemalige Spender einem Board für die seelsorgerliche Nachbetreuung hinzufügt. Die Bedingung betrachtet nur Gabendaten, niemals Beträge, und Karten und Benachrichtigungen zeigen nie Beträge. Da sie offenlegt, wer aufgehört hat zu geben, sehen diese Option nur Personen, die Spenden einsehen dürfen, und nur sie können sie hinzufügen, ändern oder entfernen.
+Die Gruppe **Spenden** der Bedingungen enthält **Ehemaliger regelmäßiger Geber**. Damit werden Personen gefunden, die früher regelmäßig gegeben und dann aufgehört haben. Legen Sie drei Zahlen fest: *Hat in mindestens* **3** *der letzten* **12** *Wochen gegeben, dann in den letzten* **3** *Wochen nichts* (das sind die Standardwerte). Die Wochen werden von heute in der Zeitzone Ihrer Gemeinde zurückgerechnet, und eine erstattete Spende zählt nicht. Am nützlichsten ist die Bedingung in einem [Zeitplan-Auslöser](#schedule-triggers) -- zum Beispiel eine wöchentliche Regel, die ehemalige Geber zu einem Board für seelsorgerliche Nachbetreuung hinzufügt. Die Bedingung betrachtet nur Spendendaten, niemals Beträge, und Karten und Benachrichtigungen zeigen nie Beträge an. Da sie offenlegt, wer nicht mehr gibt, sehen diese Option nur Personen, die Spenden einsehen dürfen, und nur sie können sie hinzufügen, ändern oder entfernen.
 
-Kann eine Bedingung einer Weiterleitung aus irgendeinem Grund nicht geprüft werden, gilt die Weiterleitung als nicht passend. Die Karte bleibt auf dem Schritt (oder folgt einer anderen passenden Weiterleitung), statt festzuhängen.
+Kann die Bedingung einer Weiterleitung aus irgendeinem Grund nicht geprüft werden, gilt diese Weiterleitung als nicht zutreffend. Die Karte bleibt im Schritt (oder folgt einer anderen zutreffenden Weiterleitung), anstatt festzuhängen.
 
 :::info
-Auf dem Board zeigt jede Schrittspalte kleine Hinweise zu ihrer Weiterleitung – etwa eine Ergebnisbezeichnung oder „wenn passend“, gefolgt von einem Pfeil zum Zielschritt oder Workflow.
+Auf dem Board zeigt jede Schrittspalte kleine Anmerkungen zu ihrer Weiterleitung an -- zum Beispiel eine Ergebnisbeschriftung oder „wenn zutreffend“, gefolgt von einem Pfeil zum Zielschritt oder Zielworkflow.
 :::
 
-## Vollständig automatisierte Schritte {#fully-automated-steps}
+## Vollautomatische Schritte {#fully-automated-steps}
 
-Sie können einen Schritt vollständig selbstständig laufen lassen, ohne dass jemand daran arbeitet. Geben Sie dem Schritt seine **automatisierten Aktionen** und fügen Sie eine **automatische Weiterleitung** (ohne Bedingungen) hinzu, die auf den nächsten Schritt zeigt. Betritt eine Karte den Schritt, laufen die Aktionen, und dann schiebt die Weiterleitung sie sofort weiter – die Karte durchläuft den Schritt direkt.
+Sie können einen Schritt vollständig von selbst ablaufen lassen, ohne dass jemand daran arbeitet. Geben Sie dem Schritt seine **automatischen Aktionen** und fügen Sie eine **automatische Weiterleitung** (ohne Bedingungen) hinzu, die auf den nächsten Schritt zeigt. Wenn eine Karte eintrifft, werden die Aktionen ausgeführt, und dann bringt die Weiterleitung sie sofort weiter -- die Karte durchläuft den Schritt direkt.
 
 :::tip
-Kombinieren Sie das mit **Warten**: *Willkommens-E-Mail senden → 3 Tage warten → automatisch zum Schritt „Persönlicher Anruf“ weiterschieben.* E-Mail und Timing übernimmt das System, und ein Freiwilliger sieht die Karte erst, wenn der persönliche Kontakt ansteht.
+Kombinieren Sie dies mit **Warten**: *Willkommens-E-Mail senden → 3 Tage warten → automatisch zum Schritt „Persönlicher Anruf“ weiterleiten.* Die E-Mail und das Timing werden für Sie erledigt, und eine ehrenamtlich tätige Person sieht die Karte erst, wenn es Zeit für den persönlichen Kontakt ist.
 :::
 
 ## Auslöser {#triggers}
 
-Auslöser fügen Personen einem Workflow automatisch hinzu, wenn etwas geschieht, sodass Sie nie Karten von Hand hinzufügen müssen. Klicken Sie auf einem Workflow-Board auf den Reiter **Auslöser** und dann auf **Auslöser hinzufügen**. Geben Sie dem Auslöser einen **Namen** (er wird auf jeder Karte, die er erstellt, als **Hinzugefügt durch Auslöser:** angezeigt) und wählen Sie dann eine von zwei Arten mit dem Umschalter oben – **Wenn etwas geschieht** oder **Nach Zeitplan**. Die Art lässt sich nach dem Speichern des Auslösers nicht mehr ändern. Auslöser hinzuzufügen, zu bearbeiten, anzuhalten und zu löschen erfordert die Berechtigung zum Verwalten von Workflows (siehe [Wer darf was](#who-can-do-what)).
+Auslöser fügen Personen automatisch einem Workflow hinzu, wenn etwas geschieht, sodass Sie nie Karten von Hand hinzufügen müssen. Klicken Sie auf einem Workflow-Board auf den Reiter **Auslöser** und dann auf **Auslöser hinzufügen**. Geben Sie dem Auslöser einen **Namen** (er erscheint auf jeder Karte, die er erstellt, als **Hinzugefügt durch Auslöser:**) und wählen Sie dann eine von zwei Arten mit dem Umschalter oben -- **Wenn etwas geschieht** oder **Nach Zeitplan**. Die Art lässt sich nach dem Speichern des Auslösers nicht mehr ändern. Das Hinzufügen, Bearbeiten, Pausieren und Löschen von Auslösern erfordert die Berechtigung zum Verwalten von Workflows (siehe [Wer darf was](#who-can-do-what)).
 
-### Ereignisauslöser {#event-triggers}
+### Ereignis-Auslöser
 
-Auslöser feuern, sobald sich ein Datensatz in B1 ändert. Wählen Sie unter **Wenn dies geschieht** das Ereignis:
+Ein Ereignis-Auslöser wird ausgelöst, sobald sich ein Datensatz in B1 ändert. Wählen Sie unter **Wenn dies geschieht** das Ereignis:
 
-| Ereignis | Die Karte betrifft | Felder, nach denen Sie abgleichen können |
+| Ereignis | Karte betrifft | Felder, nach denen Sie filtern können |
 |---|---|---|
 | **Person · Erstellt** / **Person · Aktualisiert** | die Person | **Mitgliedschaftsstatus**, **Geschlecht**, **Familienstand** |
 | **Spende · Erstellt** | den Spender | **Betrag**, **Methode**, **Erstspender** (Ja/Nein), **Mitgliedschaftsstatus des Spenders**, **Fonds** |
-| **Wiederkehrende Gabe · Erstellt** | den Spender | **Betrag**, **Fonds**, **Häufigkeit** (**Wöchentlich**, **Alle 2 Wochen**, **Monatlich**, **Vierteljährlich**, **Jährlich**) |
+| **Wiederkehrende Spende · Erstellt** | den Spender | **Betrag**, **Fonds**, **Häufigkeit** (**Wöchentlich**, **Alle 2 Wochen**, **Monatlich**, **Vierteljährlich**, **Jährlich**) |
 | **Gruppe · Mitglied beigetreten** / **Gruppe · Mitglied ausgetreten** / **Gruppe · Beitritt angefragt** | das Mitglied | **Gruppe**, **Gruppenname** |
 | **Gruppe · Erstellt** | die Gruppe | **Gruppenname**, **Kategorie** |
-| **Formular · Abgeschickt** | die Person, um die es im Formular geht, andernfalls die angemeldete Person, die es abgeschickt hat. Eine Einsendung, die niemandem zugeordnet ist, erhält eine Karte, die nach dem Absender oder dem Formular benannt ist | **Formular**, **Mitgliedschaftsstatus des Absenders** |
-| **Check-in · Erfasst** | die eingecheckte Person | **Gruppe**, **Mitgliedschaftsstatus** |
-| **Veranstaltung · Anmeldung erstellt** / **Veranstaltung · Anmeldung storniert** | die anmeldende Person | **Veranstaltung**, **Mitgliedschaftsstatus der anmeldenden Person** |
+| **Formular · Übermittelt** | die Person, auf die sich das Formular bezieht, andernfalls die angemeldete Person, die es übermittelt hat. Eine Übermittlung, die niemandem zugeordnet ist, erhält eine Karte, die nach dem Absender oder dem Formular benannt ist | **Formular**, **Mitgliedschaftsstatus des Absenders** |
+| **Check-in · Erfasst** | die Person, die sich eingecheckt hat | **Gruppe**, **Mitgliedschaftsstatus** |
+| **Veranstaltung · Anmeldung erstellt** / **Veranstaltung · Anmeldung storniert** | die angemeldete Person | **Veranstaltung**, **Mitgliedschaftsstatus der angemeldeten Person** |
 | **Liste · Mitglied hinzugefügt** / **Liste · Mitglied entfernt** | die Person | **Liste**, **Listenname** |
 
-Einige Beispiele: Fügen Sie jede Person, deren Status zu *Besucher* oder *Gast* wird (der Status, den sich selbst registrierende Personen erhalten), mit **Person · Aktualisiert** hinzu; fügen Sie eine erstmalige oder große Gabe mit **Spende · Erstellt** einem Dankes-Workflow hinzu; bedanken Sie sich bei einem Spender, der sich zu regelmäßigem Geben verpflichtet, mit **Wiederkehrende Gabe · Erstellt** (er feuert einmal, wenn die wiederkehrende Gabe erstmals eingerichtet wird, nicht bei späteren Änderungen); oder machen Sie ein Formular „Ich bin neu“ mit **Formular · Abgeschickt** zu einer Nachbetreuung.
+Einige Beispiele: Personen, deren Status zu *Besucher* oder *Gast* wird (der Status, den Personen erhalten, die sich selbst registrieren), mit **Person · Aktualisiert** hinzufügen; Erst- oder große Spenden einem Dankeschön-Workflow mit **Spende · Erstellt** hinzufügen; einem Spender danken, der sich zu regelmäßigem Geben verpflichtet, mit **Wiederkehrende Spende · Erstellt** (er wird einmal ausgelöst, wenn die wiederkehrende Spende zum ersten Mal eingerichtet wird, nicht bei späteren Änderungen); oder ein Formular „Ich bin neu“ mit **Formular · Übermittelt** in eine Nachbereitung verwandeln.
 
-Fügen Sie unter **Nur wenn** Bedingungen hinzu, damit nur passende Datensätze eine Karte starten. Jede Bedingungszeile besteht aus einem **Feld**, einem **Operator** und einem **Wert**: Textfelder bieten *ist*, *ist nicht*, *enthält*, *ist eines von* und *ist keines von*; Zahlen bieten *ist*, *ist nicht*, *größer als*, *kleiner als*, *mindestens* und *höchstens*; und Auswahlfelder wie Fonds, Gruppe oder Mitgliedschaftsstatus bieten *ist*, *ist nicht*, *ist eines von* und *ist keines von* mit einem Dropdown der Werte Ihrer Gemeinde. Wählen Sie **Alle Bedingungen erfüllen** oder **Eine Bedingung erfüllen**, um festzulegen, wie mehrere Zeilen zusammenwirken. Ohne Zeilen lautet der Auslöser *„Läuft für jedes passende Ereignis.“*
+Fügen Sie unter **Nur wenn** Bedingungen hinzu, damit nur passende Datensätze eine Karte starten. Jede Bedingungszeile besteht aus einem **Feld**, einem **Operator** und einem **Wert**. Textfelder bieten *ist*, *ist nicht*, *enthält*, *ist eines von* und *ist nicht eines von* an; Zahlen bieten *ist*, *ist nicht*, *größer als*, *kleiner als*, *mindestens* und *höchstens*; und Auswahlfelder wie Fonds, Gruppe oder Mitgliedschaftsstatus bieten *ist*, *ist nicht*, *ist eines von* und *ist nicht eines von* mit einer Auswahlliste der Werte Ihrer Gemeinde. Wählen Sie **Alle Bedingungen erfüllen** oder **Eine Bedingung erfüllen**, um festzulegen, wie mehrere Zeilen kombiniert werden. Ohne Zeilen heißt es beim Auslöser *„Läuft für jedes passende Ereignis.“*
 
 ### Zeitplan-Auslöser {#schedule-triggers}
 
-Laufen regelmäßig – wählen Sie unter **Wiederholt sich** **Täglich**, **Wöchentlich**, **Monatlich** oder **Jährlich** – anhand einer Reihe von Bedingungen. Verwenden Sie sie für zeitbezogene Ansprache wie *alle, deren Geburtstag heute ist* (Geburtsdatum · Tag im Monat = **Heute**, mit dem Monat **Aktueller Monat**) oder einen *monatlichen* Besuchscheck. Auch ohne **Nur einmal pro Person** fügt ein Zeitplan-Auslöser dieselbe Person nicht innerhalb einer Wiederholungsperiode erneut hinzu (einem Tag, einer Woche, einem Monat oder einem Jahr, je nachdem, wie oft er läuft).
+Sie laufen regelmäßig -- wählen Sie unter **Wiederholung** **Täglich**, **Wöchentlich**, **Monatlich** oder **Jährlich** -- anhand einer Reihe von Bedingungen. Verwenden Sie sie für zeitbasierte Ansprache wie *alle, deren Geburtstag heute ist* (Geburtsdatum · Tag des Monats = **Heute**, wobei der Monat mit **Aktueller Monat** übereinstimmt) oder einen *monatlichen* Check-in. Auch ohne **Nur einmal pro Person** fügt ein Zeitplan-Auslöser dieselbe Person innerhalb eines Wiederholungszeitraums nicht erneut hinzu (ein Tag, eine Woche, ein Monat oder ein Jahr, je nachdem, wie oft er läuft).
 
-Zeitplan-Bedingungen verwenden denselben Bedingungseditor wie die [automatische Weiterleitung](#automatic-routing-conditional), einschließlich der Datums-, Spenden- und persönlichen Attributbedingungen. Speichern Sie den Auslöser zuerst; der Bereich **Bedingungen** bietet dann **Bedingung hinzufügen**, und jede gespeicherte Bedingung erscheint als Chip, den Sie entfernen können. Ein Zeitplan-Auslöser ohne Bedingungen passt auf niemanden, fügen Sie daher immer mindestens eine hinzu.
+Zeitplan-Bedingungen verwenden denselben Bedingungseditor wie die [automatische Weiterleitung](#automatic-routing-conditional), einschließlich der Bedingungen zu Datum, Spenden und persönlichen Merkmalen. Speichern Sie den Auslöser zuerst; der Bereich **Bedingungen** bietet dann **Bedingung hinzufügen**, und jede gespeicherte Bedingung erscheint als Chip, den Sie entfernen können. Ein Zeitplan-Auslöser ohne Bedingungen trifft niemanden, fügen Sie daher immer mindestens eine hinzu.
 
-Zeitplan-Auslöser laufen früh an jedem Tag in der [Zeitzone](../settings/church-settings.md#time-zone) Ihrer Gemeinde, innerhalb von etwa zwei Stunden nach Mitternacht. Eine tägliche Geburtstagsregel fügt Personen daher an ihrem Geburtstag im lokalen Kalender hinzu, nicht am Tag zuvor.
+Zeitplan-Auslöser laufen früh an jedem Tag in der [Zeitzone](../settings/church-settings.md#time-zone) Ihrer Gemeinde, innerhalb von etwa zwei Stunden nach Mitternacht. Eine tägliche Geburtstagsregel fügt Personen daher an ihrem Geburtstag im lokalen Kalender hinzu, nicht einen Tag früher.
 
-### Einstellungen für jeden Auslöser {#settings-for-every-trigger}
+### Einstellungen für jeden Auslöser
 
 - Der **Startschritt**, auf dem die neue Karte landet (Standard ist **Erster Schritt**).
 - **Nur einmal pro Person** -- damit dieselbe Person durch den Auslöser nicht zweimal zum Workflow hinzugefügt wird. Ist dies aktiviert (Standard), wird jede Person übersprungen, die bereits eine Karte in diesem Workflow hat.
-  - **Nach Schließen ihrer Karte erneut hinzufügen** -- erscheint, wenn **Nur einmal pro Person** aktiviert ist. Aktivieren Sie es, damit der Auslöser jemanden erneut hinzufügen darf, sobald seine frühere Karte in diesem Workflow geschlossen ist. Eine Person hat im Workflow trotzdem nie gleichzeitig zwei offene Karten. Verwenden Sie dies für Dinge, die mehr als einmal vorkommen können, etwa einen wiederkehrenden Gast oder einen jährlichen Prozess.
+  - **Nach Abschluss der Karte erneut hinzufügen** -- erscheint, wenn **Nur einmal pro Person** aktiviert ist. Aktivieren Sie es, damit der Auslöser eine Person erneut hinzufügen kann, sobald ihre frühere Karte in diesem Workflow geschlossen ist. Eine Person hat trotzdem nie zwei offene Karten im Workflow gleichzeitig. Verwenden Sie dies für Dinge, die mehr als einmal vorkommen können, etwa einen wiederkehrenden Gast oder einen jährlichen Prozess.
 - **Aktiv** -- schaltet den Auslöser ein oder aus, ohne ihn zu löschen.
 
 :::tip
-Kombinieren Sie einen Auslöser **Formular · Abgeschickt** mit der Vorlage **Nachbetreuung neuer Besucher**, um Ihr Formular „Connect Card“ oder „Ich bin neu“ in eine automatische Nachbetreuungs-Pipeline zu verwandeln.
+Kombinieren Sie einen Auslöser **Formular · Übermittelt** mit der Vorlage **Nachbereitung neuer Besucher**, um Ihre Karte „Verbindung“ oder Ihr Formular „Ich bin neu“ in eine automatische Nachbereitungs-Pipeline zu verwandeln.
 :::
 
-### Auslöser verwalten {#managing-triggers}
+### Auslöser verwalten
 
-Der Reiter **Auslöser** listet jeden Auslöser mit seinem Ereignis (oder **Nach Zeitplan · Wöchentlich** usw.) und einer Zusammenfassung seiner Bedingungen auf, etwa *Alle Bedingungen erfüllen (2)*. Klicken Sie auf einen Auslöser, um ihn zu bearbeiten. Die Symbole in jeder Zeile erlauben Ihnen:
+Die Registerkarte **Auslöser** listet jeden Auslöser mit seinem Ereignis (oder **Nach Zeitplan · Wöchentlich** und so weiter) und einer Zusammenfassung seiner Bedingungen auf, etwa *Alle Bedingungen erfüllen (2)*. Klicken Sie auf einen Auslöser, um ihn zu bearbeiten. Die Symbole in jeder Zeile ermöglichen Ihnen:
 
-- **Jetzt ausführen** -- wendet den Auslöser auf die bereits passenden Personen an, statt auf das nächste Ereignis zu warten. Bei einem Zeitplan-Auslöser führt dies die Regel sofort aus. Bei **Person · Erstellt** oder **Person · Aktualisiert** prüft es alle in Ihrem Verzeichnis anhand der Bedingungen. Bei **Gruppe · Mitglied beigetreten** oder **Liste · Mitglied hinzugefügt** fügt es die aktuellen Mitglieder der Gruppe oder Liste hinzu, die in einer Bedingung **Gruppe** oder **Liste** genannt ist (der Auslöser muss eine solche haben). Andere Ereignistypen lassen sich nicht auf Abruf ausführen. Ist der Vorgang abgeschlossen, meldet eine Nachricht *„Auf 12 Personen angewendet; 3 übersprungen (bereits im Workflow).“* **Nur einmal pro Person** und die Regel der Wiederholungsperiode gelten weiterhin.
-- **Automatisierung pausieren** -- stoppt den Auslöser, ohne ihn zu löschen. Das Pausieren hält außerdem alle seiner Läufe an, die noch warten, und die Zeile zeigt ein Abzeichen **Pausiert**. **Automatisierung fortsetzen** schaltet ihn wieder ein und lässt die zurückgehaltenen Läufe weiterlaufen.
-- Das Papierkorbsymbol löscht den Auslöser. Karten, die er bereits erstellt hat, bleiben auf dem Board und tragen die Bezeichnung *(gelöschter Auslöser)*.
+- **Jetzt ausführen** -- wendet den Auslöser auf die Personen an, die bereits passen, statt auf das nächste Ereignis zu warten. Bei einem Zeitplan-Auslöser führt dies die Regel sofort aus. Bei **Person · Erstellt** oder **Person · Aktualisiert** prüft er alle Personen in Ihrem Verzeichnis anhand der Bedingungen. Bei **Gruppe · Mitglied beigetreten** oder **Liste · Mitglied hinzugefügt** fügt er die aktuellen Mitglieder der Gruppe oder Liste hinzu, die in einer Bedingung **Gruppe** oder **Liste** genannt ist (der Auslöser muss eine solche haben). Andere Ereignistypen lassen sich nicht auf Abruf ausführen. Wenn er fertig ist, meldet eine Nachricht *„Angewendet auf 12 Personen; 3 übersprungen (bereits im Workflow).“* **Nur einmal pro Person** und die Regel für den Wiederholungszeitraum gelten weiterhin.
+- **Automatisierung pausieren** -- stoppt den Auslöser, ohne ihn zu löschen. Das Pausieren hält außerdem alle seine Läufe an, die noch wartend sind, und die Zeile zeigt ein Abzeichen **Pausiert**. **Automatisierung fortsetzen** schaltet ihn wieder ein und lässt die zurückgehaltenen Läufe weiterlaufen.
+- Das Papierkorbsymbol löscht den Auslöser. Karten, die er bereits erstellt hat, bleiben auf dem Board, mit der Kennzeichnung *(gelöschter Auslöser)*.
 
-### Ausführungsverlauf {#execution-history}
+### Ausführungsverlauf
 
-Unter der Liste der Auslöser zeichnet **Ausführungsverlauf** jedes Mal auf, wenn ein Auslöser gefeuert hat, mit **Wann**, welcher **Auslöser**, die **Person**, um die es ging, ein **Status** und wie viele **Versuche** es brauchte. Klicken Sie auf **Aktualisieren**, um die Liste zu aktualisieren. Die Status sind:
+Unterhalb der Auslöser-Liste zeichnet **Ausführungsverlauf** jedes Mal auf, wenn ein Auslöser ausgelöst wurde, mit **Wann**, welcher **Auslöser**, die **Person**, auf die er sich bezog, einem **Status** und wie viele **Versuche** nötig waren. Klicken Sie auf **Aktualisieren**, um die Liste zu aktualisieren. Die Status sind:
 
 - **Erfolgreich** -- die Karte wurde erstellt.
-- **Ausstehend** -- der erste Versuch ist fehlgeschlagen, und B1 versucht es erneut; die Wiederholungen folgen etwa 5 Minuten, 30 Minuten, 2 Stunden, 12 Stunden und 24 Stunden später.
-- **Fehlgeschlagen** -- sechs Versuche sind fehlgeschlagen. Fahren Sie mit der Maus über den Status, um den letzten Fehler zu sehen, und klicken Sie dann auf **Erneut versuchen**, sobald die Ursache behoben ist.
-- **Pausiert** -- der Lauf ist angehalten, weil sein Auslöser pausiert wurde (oder Sie diesen Lauf pausiert haben). Verwenden Sie **Fortsetzen**, damit er weiterläuft, **Erneut versuchen**, um sofort einen Versuch zu starten, oder **Pausieren** bei einem ausstehenden Lauf, um ihn anzuhalten.
+- **Ausstehend** -- der erste Versuch ist fehlgeschlagen und B1 versucht es erneut; die Wiederholungen folgen nach etwa 5 Minuten, 30 Minuten, 2 Stunden, 12 Stunden und 24 Stunden.
+- **Fehlgeschlagen** -- sechs Versuche sind gescheitert. Bewegen Sie den Mauszeiger über den Status, um den letzten Fehler zu sehen, und klicken Sie dann auf **Wiederholen**, sobald die Ursache behoben ist.
+- **Pausiert** -- der Lauf ist angehalten, weil sein Auslöser pausiert wurde (oder Sie diesen Lauf pausiert haben). Verwenden Sie **Fortsetzen**, damit er weiterläuft, **Wiederholen**, um ihn sofort zu versuchen, oder **Pausieren** bei einem ausstehenden Lauf, um ihn anzuhalten.
 
-Ein wiederholter Lauf erstellt nie eine zweite Karte für dieselbe Person: Existiert die Karte bereits, wird der Lauf als erfolgreich markiert, und nichts wird hinzugefügt.
+Ein wiederholter Lauf erstellt nie eine zweite Karte für dieselbe Person: Existiert die Karte bereits, wird der Lauf als erfolgreich markiert und es wird nichts hinzugefügt.
 
-## Bestätigungen von Dienstzuweisungen {#serving-assignment-confirmations}
+## Bestätigungen für Dienstaufträge {#serving-assignment-confirmations}
 
-Eine besondere Art von Workflow kann [Dienstanfragen](./plans.md#assigning-team-members) nachverfolgen, bis jeder Freiwillige zusagt oder absagt. Statt Personen verfolgt jede Karte auf diesem Board **eine Zuweisung** – eine Person auf einer Position bei einem Plan. Zwei Rollen oder zwei Gottesdienste derselben Person erhalten getrennte Karten. Dies ist freiwillig: Für einen Plan ändert sich nichts, bis Sie in seinen Einstellungen einen Bestätigungs-Workflow auswählen.
+Eine besondere Art von Workflow kann [Dienstanfragen](./plans.md#assigning-team-members) nachverfolgen, bis jede ehrenamtlich tätige Person zusagt oder absagt. Statt Personen verfolgt jede Karte auf diesem Board **einen Auftrag** -- eine Person in einer Position an einem Plan. Zwei Rollen oder zwei Gottesdienste für dieselbe Person erhalten getrennte Karten. Dies ist eine Option, die man bewusst wählt: Für einen Plan ändert sich nichts, bis Sie in seinen Einstellungen einen Bestätigungs-Workflow auswählen.
 
-### Einen solchen Workflow einrichten {#setting-one-up}
+### Einrichtung
 
-1. Klicken Sie auf der Seite Workflows auf **Workflow hinzufügen** und wählen Sie die Vorlage **Bestätigung einer Dienstzuweisung**. (Oder beginnen Sie mit einem **Leeren Workflow** und setzen Sie dessen **Zweck des Workflows** auf **Bestätigung einer Dienstzuweisung**.) Das Erstellen aus der Vorlage erfordert die Berechtigung, SMS zu senden, da sie einen SMS-Schritt enthält.
+1. Klicken Sie auf der Seite Workflows auf **Workflow hinzufügen** und wählen Sie die Vorlage **Bestätigung eines Dienstauftrags**. (Oder beginnen Sie mit einem **Leeren Workflow** und setzen Sie dessen **Zweck des Workflows** auf **Bestätigung eines Dienstauftrags**.) Das Erstellen aus der Vorlage erfordert die Berechtigung zum Senden von Textnachrichten, da sie einen Textschritt enthält.
 2. Prüfen Sie die Schritte. Die Vorlage beginnt mit:
-   - **Anfrage senden und auf Antwort warten** -- sendet die Dienstanfrage per E-Mail und SMS, wartet 2 Tage, sendet eine Erinnerungs-E-Mail, wartet einen weiteren Tag und schiebt die Karte dann automatisch weiter.
-   - **Freiwilligen zu unbeantworteter Anfrage anrufen** -- ein Schritt, bei dem eine Person den Freiwilligen anruft, fällig in 1 Tag. Legen Sie auf diesem Schritt eine **Standardverantwortliche Person** fest. Hat er keine, geht die Karte an die Leitung des Dienstbereichs oder, falls es keine gibt, an das Team des Dienstbereichs.
+   - **Anfrage senden und Antwort abwarten** -- sendet die Dienstanfrage per E-Mail und Textnachricht, wartet 2 Tage, sendet eine Erinnerungs-E-Mail, wartet noch 1 Tag und bewegt die Karte dann automatisch weiter.
+   - **Ehrenamtlichen wegen unbeantworteter Anfrage anrufen** -- ein Schritt, in dem eine Person die ehrenamtlich tätige Person anruft, fällig in 1 Tag. Legen Sie in diesem Schritt eine **Standardverantwortliche Person** fest. Hat er keine, geht die Karte an die Leitung des Dienstbereichs oder, falls es keine gibt, an das Dienstteam.
 3. Passen Sie die Wartezeiten, Nachrichten und Schritte an Ihre Gemeinde an.
-4. Öffnen Sie die [Einstellungen eines Plans](./plans.md#plan-settings) und wählen Sie diesen Workflow unter **Bestätigungs-Workflow**.
+4. Öffnen Sie die [Einstellungen eines Plans](./plans.md#plan-settings) und wählen Sie unter **Bestätigungs-Workflow** diesen Workflow.
 
-Diese Workflows verwenden die Aktion **Dienstanfrage senden** statt **E-Mail senden** und **SMS senden**. Wählen Sie **E-Mail** oder **Textnachricht** und schreiben Sie optional eine **Anfragenachricht**. Die Anfrage enthält immer die Rolle, den Plan, das Gottesdienstdatum und einen Link zur Antwort; in Ihrer Nachricht können Sie `{{planName}}`, `{{positionName}}` und `{{serviceDate}}` verwenden. Lassen Sie die Nachricht leer, um die Standardanfrage zu nutzen. Die Benachrichtigungseinstellungen der Freiwilligen, die SMS-Zustimmung, Ihr SMS-Anbieter und die E-Mail-Freigabe Ihrer Gemeinde gelten alle, und jeder übersprungene oder blockierte Versuch wird auf der Karte vermerkt. **E-Mail senden**, **SMS senden** und **Zum Workflow hinzufügen** sind auf diesen Boards nicht verfügbar.
+Diese Workflows verwenden die Aktion **Dienstanfrage senden** anstelle von **E-Mail senden** und **Textnachricht senden**. Wählen Sie **E-Mail** oder **Textnachricht** und schreiben Sie optional eine **Anfragenachricht**. Die Anfrage enthält immer die Rolle, den Plan, das Gottesdienstdatum und einen Link zur Antwort; in Ihrer Nachricht können Sie `{{planName}}`, `{{positionName}}` und `{{serviceDate}}` verwenden. Lassen Sie die Nachricht leer, um die Standardanfrage zu verwenden. Die Benachrichtigungseinstellungen der ehrenamtlich Tätigen, die Textnachricht-Zustimmung, Ihr Anbieter für Textnachrichten und die E-Mail-Freigabe Ihrer Gemeinde gelten alle, und jeder übersprungene oder blockierte Versuch wird auf der Karte vermerkt. **E-Mail senden**, **Textnachricht senden** und **Zu Workflow hinzufügen** sind auf diesen Boards nicht verfügbar.
 
-Der Reiter **Auslöser** eines Bestätigungs-Workflows erklärt, wie Karten gestartet werden, statt Auslöser anzubieten, und diese Workflows erscheinen nicht in den Listen „Zum Workflow hinzufügen“ für Personen.
+Der Reiter **Auslöser** eines Bestätigungs-Workflows erklärt, wie Karten gestartet werden, statt Auslöser anzubieten, und diese Workflows erscheinen nicht in den Listen **Zu Workflow hinzufügen** für Personen.
 
-### Wie Karten gestartet und geschlossen werden {#how-cards-are-started-and-closed}
+### Wie Karten gestartet und geschlossen werden
 
-- Karten starten, wenn Sie Freiwillige in einem veröffentlichten Plan **benachrichtigen** (siehe [Freiwillige benachrichtigen](./plan-validation.md#notifying-volunteers)). Jede neue, unbeantwortete Zuweisung erhält eine Karte. Das Speichern, Veröffentlichen, Kopieren oder automatische Besetzen eines Plans kontaktiert von selbst niemanden, und vorläufig eingeplante Pläne senden nichts.
-- Freiwillige erhalten weiterhin die übliche Benachrichtigung in der App. Nachfassen per E-Mail und SMS übernimmt der Workflow.
-- Wenn der Freiwillige **zusagt oder absagt**, wird seine Karte automatisch geschlossen, zusammen mit allen damit verknüpften Nachfass-Aufgaben.
-- Die Kartenschublade zeigt die Position, das Gottesdienstdatum und einen Link zum Plan. Statt **Abschließen** lautet die Schaltfläche **Nachfassen erledigt**. Ein Klick darauf vermerkt, dass nachgefasst wurde, aber die Karte bleibt offen und zugewiesen (angezeigt als **Warte auf Antwort**), bis der Freiwillige antwortet oder die Antwortfrist verstreicht.
-- Die Antwortfrist ist das Ende des letzten Gottesdienstes, in dem das Team der Position dient. Hat der Plan keine passenden Zeiten, ist es das Ende des Gottesdiensttages. Hat bis dahin niemand geantwortet, wird die Karte mit **Antwortfrist abgelaufen** geschlossen, und eine Aufgabe **Unbeantwortete Dienstanfrage prüfen** geht an die aktuell verantwortliche Person der Karte oder an die Leitung des Dienstbereichs, damit jemand entscheiden kann, wie der Platz besetzt wird. Die Zuweisung bleibt **Unbestätigt**.
-- Das Entfernen der Zuweisung, das Ändern ihrer Person, Position oder des Plandatums, das Zurücksetzen des Plans auf vorläufig eingeplant oder das Wechseln des Plans zu einem anderen Bestätigungs-Workflow schließt die Karte. Eine geschlossene Karte wird nie durch ein weiteres **Benachrichtigen** wieder geöffnet; fügen Sie eine neue Zuweisung hinzu, um eine frische Anfrage zu senden.
+- Karten starten, wenn Sie ehrenamtlich Tätige für einen veröffentlichten Plan **benachrichtigen** (siehe [Ehrenamtliche benachrichtigen](./plan-validation.md#notifying-volunteers)). Jeder neue, unbeantwortete Auftrag erhält genau eine Karte. Das Speichern, Veröffentlichen, Kopieren oder automatische Besetzen eines Plans kontaktiert von selbst niemanden, und Pläne im Bleistiftmodus senden nichts.
+- Ehrenamtlich Tätige erhalten weiterhin die übliche Benachrichtigung in der App. Die Nachfassung per E-Mail und Textnachricht kommt aus dem Workflow.
+- Wenn die ehrenamtlich tätige Person **zusagt oder absagt**, wird ihre Karte automatisch geschlossen, zusammen mit allen damit verknüpften Nachfass-Aufgaben.
+- Die Kartenansicht zeigt Position, Gottesdienstdatum und einen Link zum Plan. Statt **Abschließen** lautet die Schaltfläche **Nachfassen erledigt**. Ein Klick darauf vermerkt, dass jemand nachgefasst hat, aber die Karte bleibt offen und zugewiesen (angezeigt als **Warten auf Antwort**), bis die ehrenamtlich tätige Person antwortet oder die Antwortfrist verstreicht.
+- Die Antwortfrist ist das Ende der letzten Gottesdienstzeit, in der das Team der Position dient. Hat der Plan keine passenden Zeiten, ist es das Ende des Gottesdiensttages. Hat bis dahin niemand geantwortet, wird die Karte mit **Antwortfrist abgelaufen** geschlossen, und eine Aufgabe **Unbeantwortete Dienstanfrage prüfen** geht an die aktuelle verantwortliche Person der Karte oder an die Leitung des Dienstbereichs, damit jemand entscheiden kann, wie die Stelle besetzt wird. Der Auftrag bleibt **Unbestätigt**.
+- Das Entfernen des Auftrags, das Ändern seiner Person, Position oder des Plandatums, das Zurücksetzen des Plans in den Bleistiftmodus oder das Umstellen des Plans auf einen anderen Bestätigungs-Workflow schließt die Karte. Eine geschlossene Karte wird durch ein weiteres **Benachrichtigen** nie wieder geöffnet; fügen Sie einen neuen Auftrag hinzu, um eine frische Anfrage zu senden.
 
 :::info
-Bei Anfragen, die über einen Bestätigungs-Workflow gesendet wurden, gehen [Erinnerungen an Freiwillige](./plans.md#volunteer-reminders) nur an Freiwillige, die **zugesagt** haben, sodass Personen, die auf eine Antwort warten, nicht zusätzlich zu den Nachfassaktionen des Workflows Erinnerungen erhalten.
+Bei Anfragen, die über einen Bestätigungs-Workflow gesendet werden, gehen [Erinnerungen an ehrenamtlich Tätige](./plans.md#volunteer-reminders) nur an Personen, die **zugesagt** haben, damit Personen, die noch auf eine Antwort warten, nicht zusätzlich zu den Nachfassungen des Workflows Erinnerungen erhalten.
 :::
 
-## Meine Karten {#my-cards}
+## Meine Karten
 
-Freiwillige und Mitarbeitende müssen nicht durch jedes Board graben, um ihre Arbeit zu finden. Die Liste **Meine Karten** auf der Seite **Meine Arbeit** zeigt jede Karte, die der aktuellen Person zugewiesen ist, über alle Workflows hinweg. Um dorthin zu gelangen, klicken Sie oben auf der Seite Workflows auf **Meine Karten** oder öffnen Sie im Sprungmenü **Dienste > Meine Arbeit**. Ein Klick auf eine Karte öffnet ihre Detailansicht direkt auf der Seite Meine Arbeit, wo Sie die Karte bearbeiten oder entfernen können, ohne die Seite zu verlassen. Können Sie Workflows einsehen, enthält die Ansicht außerdem einen Link **Workflow-Board öffnen** zum Board, zu dem die Karte gehört.
+Ehrenamtlich Tätige und Mitarbeitende müssen nicht jedes Board durchsuchen, um ihre Aufgaben zu finden. Die Liste **Meine Karten** auf der Seite **Meine Arbeit** zeigt jede Karte, die dem aktuellen Benutzer zugewiesen ist, über alle Workflows hinweg. Um dorthin zu gelangen, klicken Sie oben auf der Seite Workflows auf **Meine Karten** oder öffnen Sie im Sprungmenü **Dienst > Meine Arbeit**. Ein Klick auf eine Karte öffnet ihre Detailansicht direkt auf der Seite Meine Arbeit, wo Sie die Karte bearbeiten oder entfernen können, ohne die Seite zu verlassen. Wenn Sie Workflows anzeigen dürfen, enthält die Ansicht außerdem einen Link **Workflow-Board öffnen** zu dem Board, zu dem die Karte gehört.
 
-## Berichte {#reports}
+## Berichte
 
 Öffnen Sie einen Workflow und klicken Sie auf **Berichte**, um Auswertungen für diesen Workflow zu sehen:
 
 - **Überfällig** -- die Anzahl der Karten, deren Fälligkeitsdatum überschritten ist.
-- **Karten pro Schritt** -- wie viele Karten derzeit auf jedem Schritt liegen, als Säulendiagramm dargestellt.
+- **Karten pro Schritt** -- wie viele Karten derzeit in jedem Schritt liegen, als Säulendiagramm dargestellt.
 - **Abgeschlossen (30 Tage)** -- der Durchsatz der letzten 30 Tage, als Liniendiagramm dargestellt.
 
-Nutzen Sie diese, um Engpässe zu erkennen – etwa einen Schritt, auf dem sich Karten stapeln und nie weiterkommen.
+Nutzen Sie diese Werte, um Engpässe zu erkennen -- etwa einen Schritt, in dem sich Karten stapeln und nie weiterkommen.
 
 ## Wer darf was {#who-can-do-what}
 
-Der Zugriff auf Workflows kommt aus dem Abschnitt **Aufgaben** der Berechtigungen einer Rolle (siehe [Rollen & Berechtigungen](../settings/roles-permissions.md)), in drei Stufen:
+Der Zugriff auf Workflows ergibt sich aus dem Bereich **Aufgaben** der Berechtigungen einer Rolle (siehe [Rollen & Berechtigungen](../settings/roles-permissions.md)), in drei Stufen:
 
 | Sie möchten... | Benötigt |
 |---|---|
-| Die Ihnen (oder Ihren Gruppen) zugewiesenen Karten über **Meine Arbeit** bearbeiten, Notizen hinzufügen, sie abschließen | Nichts Zusätzliches – jedes angemeldete Teammitglied hat **Meine Arbeit** |
-| Die Liste **Workflows** öffnen, Boards öffnen, Karten lesen, Auslöser und Berichte sehen | **Anzeigen** für Aufgaben und Workflows |
-| Jede Karte ziehen und bearbeiten, Karten hinzufügen, Sammelaktionen nutzen, Aufgaben umbenennen oder löschen | **Bearbeiten** für Aufgaben und Workflows (Karten und Aufgaben) |
-| Workflows und Schritte hinzufügen, bearbeiten, duplizieren oder löschen, Aktionen und Weiterleitung konfigurieren, Auslöser verwalten, Automatisierung ausführen oder pausieren | **Administration** (Verwaltung) für Aufgaben und Workflows |
+| Die Karten bearbeiten, die Ihnen (oder Ihren Gruppen) zugewiesen sind, über **Meine Arbeit**, Notizen hinzufügen, sie abschließen | Nichts Zusätzliches -- jede angemeldete Mitarbeiterin und jeder angemeldete Mitarbeiter hat **Meine Arbeit** |
+| Die Liste **Workflows** öffnen, Boards öffnen, Karten lesen, Auslöser und Berichte sehen | Berechtigung **Anzeigen** für Aufgaben und Workflows |
+| Jede Karte ziehen und bearbeiten, Karten hinzufügen, Sammelaktionen verwenden, Aufgaben umbenennen oder löschen | Berechtigung **Bearbeiten** für Aufgaben und Workflows (Karten und Aufgaben) |
+| Workflows und Schritte hinzufügen, bearbeiten, duplizieren oder löschen, Aktionen und Weiterleitung konfigurieren, Auslöser verwalten, Automatisierung ausführen oder pausieren | Berechtigung **Admin** (Verwalten) für Aufgaben und Workflows |
 
-Ohne die Stufe „Anzeigen“ zeigt die Seite Workflows *„Sie haben keinen Zugriff auf diesen Bereich.“*, und eine aus **Meine Arbeit** geöffnete Karte hat keinen Link **Workflow-Board öffnen** und keine Schrittliste. Das Erstellen eines Workflows zur **Bestätigung einer Dienstzuweisung** aus seiner Vorlage erfordert außerdem die Berechtigung, SMS zu senden, da die Vorlage einen SMS-Schritt enthält.
+Ohne die Stufe Anzeigen zeigt die Seite Workflows *„Sie haben keinen Zugriff auf diesen Bereich.“* an, und eine über **Meine Arbeit** geöffnete Karte hat keinen Link **Workflow-Board öffnen** und keine Schrittliste. Das Erstellen eines Workflows **Bestätigung eines Dienstauftrags** aus seiner Vorlage erfordert außerdem die Berechtigung zum Senden von Textnachrichten, da die Vorlage einen Textschritt enthält.
 
-## Verwandte Artikel {#related-articles}
+## Verwandte Artikel
 
-- [Aufgaben](./tasks.md) -- die einzelnen Aktionspunkte, auf denen Workflow-Karten aufbauen
-- [Formulare](../forms/index.md) -- die Formulare erstellen, die Workflows auslösen können
-- [Gruppen](../groups/index.md) -- die Gruppen, in die eine Aktion **Zur Gruppe hinzufügen** Personen einordnen kann
-- [Dienstpläne](./plans.md) -- einen Bestätigungs-Workflow für die Dienstanfragen eines Plans wählen
-- [Rollen & Berechtigungen](../settings/roles-permissions.md) -- steuern, wer Workflows anzeigen, bearbeiten und verwalten darf
+- [Aufgaben](./tasks.md) -- die einzelnen Aufgaben, auf denen Workflow-Karten aufbauen
+- [Formulare](../forms/index.md) -- erstellen Sie die Formulare, die Workflows auslösen können
+- [Gruppen](../groups/index.md) -- die Gruppen, in die eine Aktion **Zu Gruppe hinzufügen** Personen einordnen kann
+- [Dienstpläne](./plans.md) -- wählen Sie einen Bestätigungs-Workflow für die Dienstanfragen eines Plans
+- [Rollen & Berechtigungen](../settings/roles-permissions.md) -- steuern Sie, wer Workflows anzeigen, bearbeiten und verwalten darf

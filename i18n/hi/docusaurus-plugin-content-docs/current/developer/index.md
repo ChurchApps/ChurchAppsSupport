@@ -1,49 +1,49 @@
 ---
 title: "डेवलपर दस्तावेज़"
-description: "ChurchApps के डेवलपर दस्तावेज़ में अपना रास्ता खोजें: स्थानीय सेटअप, API और वेब ऐप गाइड, साझा लाइब्रेरी, मोबाइल बिल्ड और ओपन-सोर्स प्रोजेक्ट्स के लिए डिप्लॉयमेंट।"
+description: "ChurchApps डेवलपर दस्तावेज़ में अपना रास्ता खोजें: स्थानीय सेटअप, API और वेब ऐप गाइड, साझा लाइब्रेरी, मोबाइल बिल्ड, और ओपन-सोर्स प्रोजेक्ट के लिए डिप्लॉयमेंट।"
 ---
 
 # डेवलपर दस्तावेज़
 
 <div class="article-intro">
 
-ChurchApps लगभग 20 ओपन-सोर्स प्रोजेक्ट्स का एक संग्रह है, जो मिलकर एक पूर्ण चर्च प्रबंधन प्लेटफ़ॉर्म प्रदान करते हैं। इन प्रोजेक्ट्स में बैकएंड API, वेब एप्लिकेशन, मोबाइल ऐप, एक डेस्कटॉप एप्लिकेशन और साझा लाइब्रेरी शामिल हैं -- ये सभी TypeScript में लिखे गए हैं। यह अनुभाग स्थानीय डेवलपमेंट वातावरण सेट करने और योगदान शुरू करने के लिए आवश्यक सब कुछ प्रदान करता है।
+ChurchApps लगभग 20 ओपन-सोर्स प्रोजेक्ट्स का एक संग्रह है, जो मिलकर एक पूर्ण चर्च प्रबंधन प्लेटफ़ॉर्म देते हैं। ये प्रोजेक्ट्स बैकएंड API, वेब एप्लिकेशन, मोबाइल ऐप, एक डेस्कटॉप एप्लिकेशन, और साझा लाइब्रेरी तक फैले हैं -- और सभी TypeScript में लिखे गए हैं। यह खंड स्थानीय विकास वातावरण सेट करने और योगदान शुरू करने के लिए आवश्यक सब कुछ देता है।
 
 </div>
 
-## एक नज़र में आर्किटेक्चर
+## आर्किटेक्चर एक नज़र में
 
-ये प्रोजेक्ट्स **स्वतंत्र रिपॉज़िटरी** हैं (मोनोरेपो नहीं)। साझा कोड `@churchapps/*` स्कोप के तहत npm पर प्रकाशित होता है और सामान्य निर्भरताओं के रूप में उपयोग होता है। इसका मतलब है कि आप पूरे इकोसिस्टम को क्लोन किए बिना एक ही प्रोजेक्ट पर काम कर सकते हैं।
+ये प्रोजेक्ट **स्वतंत्र रिपॉज़िटरी** हैं (monorepo नहीं)। साझा कोड `@churchapps/*` स्कोप के तहत npm पर प्रकाशित होता है और सामान्य डिपेंडेंसी के रूप में उपयोग होता है। इसका अर्थ है कि आप पूरे ecosystem को क्लोन किए बिना एक ही प्रोजेक्ट पर काम कर सकते हैं।
 
-मुख्य विशेषताएँ:
+मुख्य विशेषताएं:
 
 - **भाषा:** हर जगह TypeScript
-- **बैकएंड:** Node.js / Express APIs, Serverless Framework के माध्यम से AWS Lambda पर डिप्लॉय
+- **बैकएंड:** Node.js / Express APIs, CloudFormation के माध्यम से AWS Lambda पर डिप्लॉय
 - **वेब:** React 19 (Vite और Next.js), Material-UI 7
 - **मोबाइल:** Expo के साथ React Native
-- **डेटाबेस:** MySQL 8.0, प्रति API मॉड्यूल एक डेटाबेस
+- **डेटाबेस:** MySQL 8.0, हर API मॉड्यूल के लिए एक डेटाबेस
 
-## इस अनुभाग में क्या है
+## इस खंड में क्या है
 
-- **[सेटअप](./setup/index.md)** -- स्थानीय डेवलपमेंट वातावरण, पूर्वापेक्षाएँ और कॉन्फ़िगरेशन
-  - [पूर्वापेक्षाएँ](./setup/prerequisites.md) -- आवश्यक टूल और सॉफ़्टवेयर
-  - [प्रोजेक्ट अवलोकन](./setup/project-overview.md) -- सभी प्रोजेक्ट्स एक नज़र में
-  - [पर्यावरण चर](./setup/environment-variables.md) -- `.env` फ़ाइलें कॉन्फ़िगर करना
-- **[API](./api/index.md)** -- कोर API का स्थानीय सेटअप, डेटाबेस इनिशियलाइज़ेशन और मॉड्यूल संरचना
-- **[वेब ऐप्स](./web-apps/index.md)** -- B1Admin, B1App और LessonsApp को स्थानीय रूप से चलाना
-- **[मोबाइल ऐप्स](./mobile/index.md)** -- B1Checkin और अन्य Expo ऐप्स बनाना
-- **[साझा लाइब्रेरी](./shared-libraries/index.md)** -- Helpers, ApiHelper और AppHelper के साथ काम करना
-- **[डिप्लॉयमेंट](./deployment/index.md)** -- APIs, वेब ऐप्स और मोबाइल ऐप्स को डिप्लॉय करना
-- **[FreePlay कंटेंट प्रोवाइडर](./freeplay-content-provider.md)** -- अपनी लेसन लाइब्रेरी को FreePlay से एकीकृत करना
+- **[Setup](./setup/index.md)** -- स्थानीय विकास वातावरण, पूर्व-आवश्यकताएं, और कॉन्फ़िगरेशन
+  - [Prerequisites](./setup/prerequisites.md) -- आवश्यक उपकरण और सॉफ़्टवेयर
+  - [Project Overview](./setup/project-overview.md) -- सभी प्रोजेक्ट एक नज़र में
+  - [Environment Variables](./setup/environment-variables.md) -- `.env` फ़ाइलें कॉन्फ़िगर करना
+- **[API](./api/index.md)** -- कोर API स्थानीय सेटअप, डेटाबेस initialization, और मॉड्यूल संरचना
+- **[Web Apps](./web-apps/index.md)** -- B1Admin, B1App, और LessonsApp को स्थानीय रूप से चलाना
+- **[Mobile Apps](./mobile/index.md)** -- B1Checkin और अन्य Expo ऐप बनाना
+- **[Shared Libraries](./shared-libraries/index.md)** -- Helpers, ApiHelper, और AppHelper के साथ काम करना
+- **[Deployment](./deployment/index.md)** -- APIs, वेब ऐप, और मोबाइल ऐप डिप्लॉय करना
+- **[FreePlay Content Provider](./freeplay-content-provider.md)** -- अपनी लेसन लाइब्रेरी को FreePlay से एकीकृत करना
 
 ## समुदाय और संसाधन
 
 | संसाधन | लिंक |
 |----------|------|
-| GitHub संगठन | [github.com/ChurchApps](https://github.com/ChurchApps) |
-| समस्या ट्रैकर | [ChurchAppsSupport Issues](https://github.com/ChurchApps/ChurchAppsSupport/issues) |
-| Slack समुदाय | [Slack से जुड़ें](https://join.slack.com/t/livechurchsolutions/shared_invite/zt-i88etpo5-ZZhYsQwQLVclW12DKtVflg) |
+| GitHub Organization | [github.com/ChurchApps](https://github.com/ChurchApps) |
+| Issue Tracker | [ChurchAppsSupport Issues](https://github.com/ChurchApps/ChurchAppsSupport/issues) |
+| Slack Community | [Join Slack](https://join.slack.com/t/livechurchsolutions/shared_invite/zt-i88etpo5-ZZhYsQwQLVclW12DKtVflg) |
 
 :::tip
-योगदान शुरू करने का सबसे तेज़ तरीका है कि कोई वेब ऐप (जैसे B1Admin) चुनें, उसे साझा **डेमो APIs** की ओर इंगित करें, और फ़्रंटएंड में बदलाव करना शुरू करें। किसी डेटाबेस या API सेटअप की आवश्यकता नहीं है।
+योगदान शुरू करने का सबसे तेज़ तरीका है कोई वेब ऐप (जैसे B1Admin) चुनना, उसे साझा **demo APIs** की ओर इंगित करना, और फ्रंटएंड परिवर्तन करना शुरू करना। किसी डेटाबेस या API सेटअप की ज़रूरत नहीं है।
 :::

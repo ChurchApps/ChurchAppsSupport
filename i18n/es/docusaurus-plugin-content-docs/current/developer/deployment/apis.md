@@ -1,54 +1,49 @@
 ---
 title: "Despliegue de la API"
-description: "Despliegue la API de ChurchApps en AWS Lambda con Serverless, incluidas las compilaciones, los flujos de trabajo de demo y producción, las migraciones de base de datos y la configuración de SSM."
+description: "Despliegue la API de ChurchApps en AWS Lambda con CloudFormation, incluidos los flujos de trabajo de demo y producción, las vistas previas de change set, las reversiones, las migraciones de base de datos y la configuración de SSM."
 ---
 
 # Despliegue de la API
 
 <div class="article-intro">
 
-Las APIs de ChurchApps se despliegan como funciones de AWS Lambda usando Serverless Framework. Esta página cubre el flujo de compilación, despliegue y configuración para los entornos de demostración y producción.
+Las APIs de ChurchApps se despliegan como funciones de AWS Lambda mediante una plantilla de CloudFormation y un script de despliegue en el repositorio Api (`deploy/template.json` y `deploy/deploy.mjs`). Esta página cubre los flujos de trabajo de despliegue, las vistas previas y reversiones, los cambios de infraestructura y la configuración de los entornos de demo y producción.
 
 </div>
 
 <div class="prereqs">
 <h4>Antes de comenzar</h4>
 
-- Configura la API localmente; consulta [Configuración local de la API](../api/local-setup.md)
-- Configura tus credenciales de AWS en tu equipo
-- Asegúrate de tener acceso a la cuenta de AWS de destino
+- Configure la API localmente; vea [Configuración local de la API](../api/local-setup.md)
+- Tenga permiso para ejecutar los flujos de trabajo **Deploy Demo**, **Deploy Prod** y **Rollback Prod** en el repositorio Api. Las credenciales de despliegue están en los secretos de GitHub Actions del repositorio
 
 </div>
 
-## Compilar
+## Cómo se ejecuta un despliegue
 
-Las APIs se compilan para producción usando una configuración dedicada de TypeScript:
+La API se despliega solo mediante GitHub Actions: **Deploy Demo** se ejecuta en cada push a `main`, y **Deploy Prod** se inicia manualmente (workflow dispatch). No hay entorno de staging, y ya no existe un script `deploy-demo` ni `deploy-prod` para ejecutar desde su máquina.
 
-```bash
-npm run build:prod
-```
+Cada flujo de trabajo:
 
-Esto usa `tsconfig.prod.json` para compilar el proyecto para el runtime de Lambda.
+1. Compila el código (`yarn build`) y la capa Lambda de dependencias de ejecución (`yarn build-layer`).
+2. Ejecuta `node deploy/deploy.mjs deploy --stage <demo|Prod>`. Esto actualiza el stack de CloudFormation `api-<Stage>` a partir de `deploy/template.json` mediante un change set. Serverless Framework y `serverless.yml` ya no se usan.
+3. Invoca la función `migrate` (vea más abajo) y luego verifica que cada función esté ejecutando la nueva compilación.
 
-## Desplegar
+El change set se imprime y se revisa antes de ejecutarse. Cualquier cambio que no sea una actualización de código o configuración de Lambda (y la rotación habitual de la versión de Lambda, de la versión de la capa y del despliegue de API Gateway) detiene el trabajo antes de que cambie algo. Después de la actualización, el script compara la configuración en vivo de cada función con la plantilla.
 
-Para desplegar en el entorno de demostración:
+- **Vista previa**: ejecute el flujo de trabajo manualmente con `plan` marcado, desde cualquier rama. Crea, imprime y elimina el change set, y muestra en qué difieren las funciones en vivo respecto de la compilación. No cambia nada.
+- **Revertir**: cada despliegue registra `recorded release <id>`, y se conservan las últimas 10 versiones por entorno. Para producción, ejecute **Rollback Prod** (`releases_back`, por defecto 1, o un `release_id` exacto; marque `plan` para previsualizar). Para demo, ejecute **Deploy Demo** con `rollback_release` configurado. Una reversión vuelve a desplegar la plantilla, el código y la capa de esa versión.
+- **Empaquetar sin AWS**: `yarn deploy-package` compila y escribe los zips, la plantilla y `.deploy/resolved-template.json` (con todos los valores de cada entorno completados y los valores de SSM mostrados como `<ssm:/path>`) sin tocar AWS.
 
-```bash
-npm run deploy-demo
-```
+## Cambiar la infraestructura
 
-Para desplegar en producción:
+Para agregar una función, un temporizador, una ruta REST o un ajuste de SSM, edite `deploy/template.json` directamente, copiando un bloque existente. El `README.md` de la Api enumera los recursos que necesita cada tipo de cambio.
 
-```bash
-npm run deploy-prod
-```
+Como la compuerta del change set detiene cualquier elemento nuevo, pruebe el cambio ejecutando el flujo de trabajo del entorno con `plan` marcado desde su rama. El plan lista los recursos nuevos. Después de fusionar, despliegue con `allow_changes` configurado exactamente con esas entradas, separadas por comas, con el formato `[Add|Modify|Remove:]<ResourceType>:<LogicalId>` (por ejemplo `Add:AWS::Lambda::Function:FooLambdaFunction,Add:AWS::Logs::LogGroup:FooLogGroup`). Solo pasan los cambios enumerados, y una entrada que no coincide con nada hace fallar la ejecución. Demo se despliega al fusionar, así que el primer despliegue en demo de un cambio así se detiene en la compuerta sin cambiar nada: vuelva a ejecutar **Deploy Demo** manualmente desde `main` con `allow_changes`, y luego **Deploy Prod** de la misma forma.
 
-En la práctica, la API se despliega mediante GitHub Actions: **Deploy Demo** se ejecuta con cada push a `main`, y **Deploy Prod** se inicia manualmente (workflow dispatch). Ya no existe un entorno de staging.
+## Migraciones de base de datos
 
-## Migraciones de base de datos {#database-migrations}
-
-**Deploy Prod** aplica las migraciones de base de datos pendientes como parte del despliegue. Las bases de datos de producción solo aceptan conexiones desde dentro de la VPC, así que justo después de `serverless deploy` el flujo de trabajo invoca la función Lambda `migrate` (`api-Prod-migrate`), que ejecuta las migraciones pendientes de cada módulo y devuelve `{ ok, environment, modules }`. Si algún módulo falla o es rechazado (por ejemplo, una base de datos sin historial de migraciones), el trabajo falla para que el esquema nunca quede por detrás del código. **Rollback Prod** solo revierte el código de Lambda; las migraciones permanecen aplicadas, así que mantenlas aditivas. Consulta [Administración del servidor: migraciones de base de datos](../server-admin.md#database-migrations) para revisar el estado o ejecutar migraciones manualmente.
+**Deploy Prod** aplica las migraciones de base de datos pendientes como parte del despliegue. Las bases de datos de producción solo aceptan conexiones desde dentro de la VPC, así que justo después de la actualización del stack el flujo de trabajo invoca la Lambda `migrate` (`api-Prod-migrate`), que ejecuta las migraciones pendientes de cada módulo y devuelve `{ ok, environment, modules }`. Si algún módulo falla o es rechazado (por ejemplo, una base de datos sin historial de migraciones), el trabajo falla para que el esquema nunca quede detrás del código. **Rollback Prod** revierte solo el código de la Lambda; las migraciones quedan aplicadas, así que manténgalas aditivas. Vea [Administración del servidor — Migraciones de base de datos](../server-admin.md#database-migrations) para revisar el estado o ejecutar migraciones manualmente.
 
 ## Qué se crea
 
@@ -57,25 +52,29 @@ Cada despliegue de la API crea o actualiza las siguientes funciones de AWS Lambd
 | Función | Propósito |
 |----------|---------|
 | `web` | Manejador de solicitudes HTTP mediante API Gateway |
+| `mcpAuthorizer` | Verificación previa de token para solicitudes a `/mcp` |
 | `socket` | Manejador de conexiones WebSocket |
-| `timer15Min` | Tarea programada que se ejecuta cada 30 minutos (el nombre es histórico) |
-| `timerMidnight` | Tarea programada que se ejecuta diariamente a medianoche |
-| `migrate` | Aplica las migraciones de base de datos pendientes; invocada por el flujo de trabajo Desplegar a producción |
+| `timer15Min` | Notificaciones individuales por correo, cada 30 minutos (el nombre es histórico) |
+| `timerMidnight` | Resúmenes diarios por correo |
+| `timerScheduledTasks` | Tareas programadas diarias |
+| `timerWebhooks` | Entregas de webhooks y envíos programados, cada minuto |
+| `migrate` | Aplica las migraciones de base de datos pendientes; invocada por los flujos de trabajo de despliegue |
+| `sesFeedback` | Notificaciones de rebotes y quejas de SES desde SNS |
 
 ## Configuración del entorno
 
-En los entornos desplegados, la configuración se lee desde **AWS SSM Parameter Store** en lugar de archivos `.env`. Esto mantiene los secretos fuera del paquete de despliegue y permite cambiar la configuración sin volver a desplegar.
+En los entornos desplegados, la configuración proviene de **AWS SSM Parameter Store** en lugar de archivos `.env`. El script de despliegue lee los valores de SSM enumerados bajo `Metadata.SsmParameters` en `deploy/template.json` (rutas como `/demo/...` y `/prod/...`) y los pasa a las funciones como variables de entorno mediante parámetros NoEcho del stack, así que nunca se imprimen. Como los valores se leen en el momento del despliegue, vuelva a desplegar (o revertir, lo que vuelve a leerlos) después de cambiar uno.
 
 :::warning
-Nunca incluyas credenciales de producción en el repositorio. Toda la configuración sensible debe almacenarse en AWS SSM Parameter Store y leerse en tiempo de ejecución.
+Nunca confirme credenciales de producción en el repositorio. Toda la configuración sensible debe guardarse en AWS SSM Parameter Store y accederse en tiempo de ejecución.
 :::
 
 :::tip
-Cada merge a `main` se despliega primero en el entorno de demostración. Verifica tu cambio allí (por ejemplo, en [demo.b1.church](https://demo.b1.church)) antes de ejecutar Desplegar a producción.
+Cada fusión a `main` se despliega primero en el entorno de demo. Verifique su cambio allí (por ejemplo en [demo.b1.church](https://demo.b1.church)) antes de ejecutar Deploy Prod.
 :::
 
 ## Artículos relacionados
 
-- **[Configuración local de la API](../api/local-setup.md)**: cómo configurar la API para desarrollo
-- **[Estructura de módulos](../api/module-structure.md)**: cómo funciona la arquitectura de funciones Lambda
-- **[Despliegue de aplicaciones web](./web-apps.md)**: cómo desplegar las aplicaciones frontend
+- **[Configuración local de la API](../api/local-setup.md)**: configurar la API para desarrollo
+- **[Estructura de módulos](../api/module-structure.md)**: entender la arquitectura de funciones Lambda
+- **[Despliegue de aplicaciones web](./web-apps.md)**: desplegar las aplicaciones de frontend

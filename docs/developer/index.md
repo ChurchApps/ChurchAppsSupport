@@ -18,7 +18,7 @@ The projects are **independent repositories** (not a monorepo). Shared code is p
 Key characteristics:
 
 - **Language:** TypeScript throughout
-- **Backend:** Node.js / Express APIs deployed to AWS Lambda via Serverless Framework
+- **Backend:** Node.js / Express APIs deployed to AWS Lambda via CloudFormation
 - **Web:** React 19 (Vite and Next.js), Material-UI 7
 - **Mobile:** React Native with Expo
 - **Database:** MySQL 8.0, one database per API module

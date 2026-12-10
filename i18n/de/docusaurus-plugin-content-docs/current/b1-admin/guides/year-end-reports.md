@@ -1,96 +1,96 @@
 ---
-title: "Anleitung: Jahresendberichte für Spenden erstellen"
-description: "Schließen Sie in B1 Admin die Spendenaufzeichnungen des Jahres ab, prüfen Sie die steuerlichen Einstellungen der Fonds und erstellen Sie steuerlich absetzbare Spendenbescheinigungen für jeden Spender."
+title: "Anleitung: Jahresendberichte zu Spenden erstellen"
+description: "Schließen Sie in B1 Admin die Spendenaufzeichnungen des Jahres ab, prüfen Sie die steuerlichen Einstellungen der Fonds und erstellen Sie steuerlich absetzbare Zuwendungsbestätigungen für jeden Spender."
 ---
 
-# Jahresendberichte für Spenden erstellen
+# Jahresendberichte zu Spenden erstellen
 
 <div class="article-intro">
 
-Gehen Sie den Jahresabschluss Schritt für Schritt durch: Spendenaufzeichnungen finalisieren, Fondseinstellungen prüfen und steuerlich absetzbare Spendenbescheinigungen für jeden Spender erstellen. Dies geschieht in der Regel Anfang Januar für das vorangegangene Kalenderjahr. Wenn das Steuerjahr Ihrer Gemeinde in einem anderen Monat beginnt, legen Sie **Steuerjahr beginnt im** (Schritt 4) fest und führen Sie diesen Prozess nach Abschluss dieses Jahres aus.
+Diese Anleitung führt Sie durch den Jahresabschluss: die Spendenaufzeichnungen abschließen, die Fonds-Einstellungen prüfen und steuerlich absetzbare Zuwendungsbestätigungen für jeden Spender erstellen. Das geschieht in der Regel Anfang Januar für das vergangene Kalenderjahr. Beginnt das Steuerjahr Ihrer Gemeinde in einem anderen Monat, legen Sie **Statement Year Starts In** (Schritt 4) fest und führen Sie diesen Ablauf nach dem Abschluss dieses Jahres durch.
 
 </div>
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>
 
-- B1-Admin-Konto mit Finanzzugang
-- Im Laufe des Jahres erfasste Spenden (online über Stripe und/oder manuell eingetragen)
-- Zugang zu Ihrem Stripe-Konto, falls Sie Online-Spenden annehmen
+- B1-Admin-Konto mit Zugriff auf die Finanzen
+- Über das Jahr hinweg erfasste Spenden (online über Stripe und/oder manuell eingegeben)
+- Zugriff auf Ihr Stripe-Konto, falls Sie Online-Spenden annehmen
 
 </div>
 
-## Schritt 1: Finale Stripe-Transaktionen importieren {#step-1-import-final-stripe-transactions}
+## Schritt 1: Letzte Online-Transaktionen importieren
 
 Stellen Sie sicher, dass alle Online-Spenden vom Jahresende in Ihrem System vorhanden sind.
 
-Folgen Sie der Anleitung [Stripe-Import](../donations/stripe-import.md), um:
+Folgen Sie der Anleitung [Fehlende Gaben importieren](../donations/stripe-import.md), um:
 
-1. im [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) **Spenden > Stripe-Import** zu wählen (der Menüpunkt erscheint nur, wenn Ihr Spendenanbieter Stripe ist)
-2. das **Startdatum** und das **Enddatum** so festzulegen, dass das Jahresende abgedeckt ist (z. B. 1. Dezember bis 31. Dezember)
-3. zuerst auf **Vorschau** zu klicken, um zu prüfen, und dann auf **Fehlende importieren**, um abzuschließen
+1. Im [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) **Donations > Import Missing Gifts** zu wählen (der Punkt erscheint nur, wenn Ihr Spenden-Anbieter Stripe oder Kingdom Funding ist)
+2. **Start Date** und **End Date** so zu setzen, dass das Jahresende abgedeckt ist (z. B. 1. bis 31. Dezember)
+3. Zuerst auf **Preview** zu klicken, um zu prüfen, und dann auf **Import Missing**, um abzuschließen
 
 :::warning
-Führen Sie diesen Import aus, bevor Sie Bescheinigungen erstellen. Transaktionen, die Sie nicht importiert haben, erscheinen nicht auf den Spenderbescheinigungen.
+Führen Sie diesen Import aus, bevor Sie Zuwendungsbestätigungen erstellen. Transaktionen, die Sie nicht importiert haben, erscheinen nicht auf den Spenderbestätigungen.
 :::
 
-## Schritt 2: Spendenberichte prüfen {#step-2-review-donation-reports}
+## Schritt 2: Spendenberichte prüfen
 
-Überprüfen Sie, ob Ihre Aufzeichnungen korrekt sind, bevor Sie Bescheinigungen erstellen.
+Stellen Sie vor dem Erstellen der Bestätigungen sicher, dass Ihre Aufzeichnungen korrekt sind.
 
 Folgen Sie der Anleitung [Spendenberichte](../donations/donation-reports.md), um:
 
-1. im Sprungmenü **Spenden > Übersicht** zu wählen, im Bereich **Bericht filtern** das **Startdatum** und das **Enddatum** auf das gesamte Jahr einzustellen und auf **Bericht ausführen** zu klicken
-2. die Summen nach Fonds zu prüfen und mit Ihren Kontoauszügen abzugleichen, um Abweichungen zu finden. Klicken Sie auf **Download-Optionen** und wählen Sie **Übersicht** für eine CSV-Datei
-3. bei Bedarf einzelne Chargen unter **Spenden > Chargen** öffnen, um die Details der einzelnen Spender zu prüfen
+1. Im Sprungmenü **Donations > Summary** zu wählen, unter **Filter Report** das **Start Date** und das **End Date** auf das ganze Jahr zu setzen und auf **Run Report** zu klicken
+2. Die Summen nach Fonds zu prüfen und mit Ihren Kontoauszügen zu vergleichen, um Abweichungen zu finden. Klicken Sie auf **Download Options** und wählen Sie **Summary** für eine CSV-Datei
+3. Bei Bedarf einzelne Stapel unter **Donations > Batches** öffnen, um die Details je Spender zu prüfen
 
-## Schritt 3: Steuerlichen Status der Fonds prüfen {#step-3-verify-fund-tax-status}
+## Schritt 3: Steuerstatus der Fonds prüfen
 
-Stellen Sie sicher, dass die Einstellung zur Steuerabsetzbarkeit jedes Fonds korrekt ist, damit die Bescheinigungen stimmen.
+Stellen Sie sicher, dass die Einstellung der steuerlichen Absetzbarkeit jedes Fonds stimmt, damit die Bestätigungen korrekt sind.
 
 Folgen Sie der Anleitung [Fonds](../donations/funds.md), um:
 
-1. im Sprungmenü **Spenden > Fonds** zu wählen und den **Steuerstatus** jedes Fonds zu prüfen
-2. bei einem Fonds auf **Bearbeiten** zu klicken, um die Einstellung **Steuerlich absetzbar** zu ändern
+1. Im Sprungmenü **Donations > Funds** zu wählen und bei jedem Fonds den **Tax Status** zu prüfen
+2. Bei einem Fonds auf **Edit** zu klicken, um die Einstellung **Tax Deductible** zu ändern
 
 :::info
-Nur Spenden an Fonds, die als steuerlich absetzbar markiert sind, erscheinen auf den Spendenbescheinigungen. Wenn ein Fonds steuerlich absetzbar sein sollte, aber nicht so markiert ist, aktualisieren Sie ihn, bevor Sie die Bescheinigungen erstellen.
+Nur Spenden an Fonds, die als steuerlich absetzbar markiert sind, erscheinen auf den Zuwendungsbestätigungen. Sollte ein Fonds absetzbar sein, ist aber nicht so markiert, aktualisieren Sie ihn, bevor Sie die Bestätigungen erstellen.
 :::
 
-## Schritt 4: Spendenbescheinigungen erstellen {#step-4-generate-giving-statements}
+## Schritt 4: Zuwendungsbestätigungen erstellen
 
-Erstellen Sie die offiziellen Spendenbescheinigungen für Ihre Spender.
+Erstellen Sie die offiziellen Zuwendungsbestätigungen für Ihre Spender.
 
-Folgen Sie der Anleitung [Spendenbescheinigungen](../donations/giving-statements.md), um:
+Folgen Sie der Anleitung [Zuwendungsbestätigungen](../donations/giving-statements.md), um:
 
-1. im Sprungmenü **Spenden > Spendenbescheinigungen** zu wählen
-2. auf **Bescheinigungsformat** klicken und vor dem Drucken die [Einstellungen der Bescheinigung](../donations/giving-statements.md#statement-settings) prüfen: **Steuernummer** und **Organisationsadresse** (auf der Standardbescheinigung gedruckt, wenn ausgefüllt), **Steuerhinweis** (Ihr eigener Wortlaut anstelle des Standardsatzes „keine Waren oder Dienstleistungen“) und **Steuerjahr beginnt im** (Januar, sofern Ihr Steuerjahr nicht in einem anderen Monat beginnt). Gemeinden in Kanada, Australien oder Neuseeland können außerdem das **Bescheinigungsformat** auf das offizielle Quittungsformat ihres Landes umstellen.
-3. zurück auf der Seite Spendenbescheinigungen das **Jahr** auswählen und die Übersichtszahlen prüfen
+1. Im Sprungmenü **Donations > Giving Statements** zu wählen
+2. Auf **Statement format** zu klicken und vor dem Drucken die [Einstellungen der Bestätigung](../donations/giving-statements.md#statement-settings) zu prüfen: **Tax ID** und **Organization Address** (auf der Standardbestätigung gedruckt, sofern ausgefüllt), **Tax Disclaimer** (Ihr eigener Wortlaut anstelle des Standardsatzes „keine Waren oder Dienstleistungen“) und **Statement Year Starts In** (Januar, sofern Ihr Steuerjahr nicht in einem anderen Monat beginnt). Gemeinden in Kanada, Australien oder Neuseeland können **Statement Format** außerdem auf das offizielle Belegformat ihres Landes umstellen
+3. Zurück auf der Seite Giving Statements das **Year** wählen und die Übersichtszahlen prüfen
 4. Ihre Download-Methode wählen:
-   - **ZIP herunterladen** – einzelne CSV-Dateien, eine pro Spender
-   - **Alle drucken** – druckbare Ansicht, bei der jede Bescheinigung auf einer neuen Seite steht und oben Ihr Gemeindelogo erscheint (sofern Sie eines hochgeladen haben)
+   - **Download ZIP** — einzelne CSV-Dateien, eine pro Spender
+   - **Print All** — druckbare Ansicht mit jeder Bestätigung auf einer neuen Seite und dem Logo Ihrer Gemeinde oben (sofern hochgeladen)
 
 :::tip
-Erstellen Sie die Bescheinigungen Anfang Januar, solange die Aufzeichnungen noch aktuell sind. So haben Sie Zeit, Probleme zu beheben, bevor Sie sie versenden.
+Erstellen Sie die Bestätigungen früh im Januar, solange die Unterlagen frisch sind. So bleibt Zeit, Probleme vor dem Versand zu beheben.
 :::
 
-## Schritt 5: An Spender verteilen {#step-5-distribute-to-donors}
+## Schritt 5: An die Spender verteilen
 
-Bringen Sie die Bescheinigungen zu Ihren Spendern.
+Bringen Sie die Bestätigungen zu Ihren Spendern.
 
-1. Drucken Sie die Bescheinigungen aus und verschicken Sie sie per Post oder senden Sie einzelne CSV-Dateien per E-Mail an Spender
-2. Mitglieder können ihre eigene Spendenhistorie außerdem auf [B1.church oder in der B1-App](../../b1-church/giving/donation-history.md) einsehen und Bescheinigungen ausdrucken
+1. Bestätigungen drucken und versenden oder einzelne CSV-Dateien per E-Mail an Spender schicken
+2. Mitglieder können ihre eigene Spendenhistorie außerdem einsehen und Bestätigungen auf [B1.church oder in der B1-App](../../b1-church/giving/donation-history.md) ausdrucken
 
-## Geschafft! {#youre-done}
+## Fertig!
 
-Ihre Jahresendberichte zu Spenden sind fertig. Die Spender haben ihre steuerlich absetzbaren Bescheinigungen, und Ihre Finanzaufzeichnungen für das Jahr sind abgeschlossen.
+Ihre Jahresendberichte zu Spenden sind abgeschlossen. Die Spender haben ihre steuerlich absetzbaren Bestätigungen, und Ihre Finanzunterlagen für das Jahr sind abgeschlossen.
 
-## Verwandte Artikel {#related-articles}
+## Verwandte Artikel
 
-- [Stripe-Import](../donations/stripe-import.md) — Online-Transaktionen importieren
-- [Spendenberichte](../donations/donation-reports.md) — Spendentrends und Summen ansehen
-- [Fonds](../donations/funds.md) — Fonds und Einstellungen zur Steuerabsetzbarkeit verwalten
-- [Spendenbescheinigungen](../donations/giving-statements.md) — Bescheinigungen zum Jahresende erstellen und sehen, [was auf einer Bescheinigung steht](../donations/giving-statements.md#whats-on-a-statement)
-- [Spenden erfassen](../donations/recording-donations.md) — Bar- und Scheckspenden manuell eintragen
-- [Spendenhistorie (Web)](../../b1-church/giving/donation-history.md) — Ansicht für Mitglieder im Selbstservice
+- [Fehlende Gaben importieren](../donations/stripe-import.md) — Online-Transaktionen importieren
+- [Spendenberichte](../donations/donation-reports.md) — Spendentrends und Summen einsehen
+- [Fonds](../donations/funds.md) — Fonds und Einstellungen zur steuerlichen Absetzbarkeit verwalten
+- [Zuwendungsbestätigungen](../donations/giving-statements.md) — Jahresbestätigungen erstellen und [was auf einer Bestätigung steht](../donations/giving-statements.md#whats-on-a-statement) nachlesen
+- [Spenden erfassen](../donations/recording-donations.md) — Bar- und Scheckspenden manuell eingeben
+- [Spendenhistorie (Web)](../../b1-church/giving/donation-history.md) — Selbstbedienungsansicht für Mitglieder
 - [Anleitung: Online-Spenden einrichten](./online-giving.md) — erste Einrichtung von Stripe und Spenden

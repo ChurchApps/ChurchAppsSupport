@@ -24,7 +24,7 @@ FreePlay currently includes the following providers:
 - **GO! Curriculum** - Curriculum from gocurriculum.com, organized by age group (**Elementary** and **Preschool**), then collection and lesson. You only see the age groups and videos your Go membership includes. Sign in from your phone
 - **OneDrive** - Browse and play images, videos, and audio from your own Microsoft OneDrive. Sign in with your Microsoft account from your phone
 
-The cards appear in this order on the **Content Providers** screen. See [Connecting to Providers](./connecting-providers.md) for each sign-in method.
+The cards appear in this order on the **Providers** screen. See [Connecting to Providers](./connecting-providers.md) for each sign-in method.
 
 You can also add your own provider from a `.json` config file with the **Add Provider** card at the end of the list. See [Adding a Custom Provider](./connecting-providers.md#adding-a-custom-provider).
 

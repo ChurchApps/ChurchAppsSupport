@@ -67,7 +67,7 @@ What you see depends on your Go membership:
 
 When you select a folder that contains playable files (or select an individual file), FreePlay shows the content title over a cover image and two choices:
 
-- **Download** - Save every file to the TV first, so playback doesn't depend on Wi-Fi. A progress bar fills as each file is saved and reads **Downloading Item X of Y**. When it's done, the **Start** button appears with a play icon. Press **Select** to begin playback
+- **Download** - Save every file to the TV first, so playback doesn't depend on Wi-Fi. A progress bar fills as each file is saved and reads **Downloading item X of Y**. When it's done, the **Start** button appears with a play icon. Press **Select** to begin playback
 - **Stream** - Start playing right away over the internet without saving the files
 
 Selecting a single file plays its whole folder, starting from that file. Press **Back** on this screen to return to the folder you came from.
@@ -111,7 +111,7 @@ Connected providers appear as items under the **Browse** heading in the sidebar 
 3. The content browser refreshes with that provider's library
 
 :::warning
-If a folder shows **No content available** with **Try Different Folder**, the provider does not have any items at that level. Press **Back** and pick another folder, or check back later.
+If a folder shows **No content available** with **This folder is empty. Press Back to choose another.**, the provider does not have any items at that level. Press **Back** and pick another folder, or check back later.
 :::
 
 ## Related Articles

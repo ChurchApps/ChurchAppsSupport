@@ -1,101 +1,127 @@
 ---
 title: "Den Kalender planen"
-description: "Richte im Kalender der FreePlay-Verwaltung einen wöchentlichen oder einmaligen Zeitplan ein, um Playlists, Dienstpläne oder Anbieter-Ordner auf deinen Bildschirmgruppen abzuspielen, mit Standardschleifen als Ausweichlösung."
+description: "Fügen Sie in FreePlay Admin Kalender hinzu, koppeln Sie Bildschirme mit ihnen und planen Sie wöchentliche oder einmalige Ereignisse, die Playlists, Gottesdienstpläne oder Anbieterordner abspielen, mit einer Standardschleife zwischen den Ereignissen."
 ---
 
 # Den Kalender planen
 
 <div class="article-intro">
 
-Die Seite **Kalender** in der FreePlay-Verwaltung steuert, was jede Bildschirmgruppe wann abspielt. Füge einen Zeitplan für eine Playlist, einen Dienstplan oder einen Anbieter-Ordner hinzu und lege fest, ob er wöchentlich wiederholt oder einmal abgespielt wird. Ist nichts geplant, läuft die Standardschleife der Gruppe.
+Die Seite **Calendars** in FreePlay Admin legt fest, was Ihre Bildschirme wann abspielen. Jeder Kalender ist ein wöchentlicher Zeitplan, meist für einen Ort wie die Lobby oder den Kinderbereich, und jeder Bildschirm, der mit ihm gekoppelt ist, spielt, was darin eingeplant ist. Fügen Sie ein Ereignis für eine Playlist, einen Gottesdienstplan oder einen Anbieterordner hinzu und legen Sie fest, ob es sich wöchentlich wiederholt oder nur einmal abgespielt wird. Zwischen den Ereignissen läuft die Standardschleife des Kalenders.
 
 </div>
+
+## Schulungsvideo
+
+<YouTube id="DwXM9T9q3OU" title="Scheduling the Calendar in FreePlay" next="Setting Up FreePlay on Your TV" nextUrl="/docs/freeplay/getting-started" />
 
 <div class="prereqs">
-<h4>Bevor du beginnst</h4>
+<h4>Bevor Sie beginnen</h4>
 
-- Lege mindestens eine Bildschirmgruppe an. Siehe [Bildschirme und Gruppen verwalten](./managing-screens.md#screen-groups)
-- [Erstelle eine Playlist](./building-playlists.md) oder richte im B1 Admin einen Plantyp ein
+- Melden Sie sich bei FreePlay Admin unter [admin.freeplay.church](https://admin.freeplay.church) an
+- [Erstellen Sie eine Playlist](./building-playlists.md) oder richten Sie in B1 Admin einen Planungstyp ein
 
 </div>
 
-## Den Kalender lesen {#reading-the-calendar}
+## Einen Kalender hinzufügen
 
-1. Öffne **Kalender**.
-2. Wähle oben über die Reiter eine Bildschirmgruppe aus. Jeder Reiter zeigt, wie viele Zeitpläne die Gruppe hat.
-3. Die Wochenansicht läuft von Montag bis Sonntag, 6 bis 22 Uhr, in halbstündigen Zeilen. Eine rote Linie markiert die aktuelle Uhrzeit, und die Spalte für heute ist hervorgehoben.
-4. Mit den Pfeilen wechselst du zur vorherigen oder nächsten Woche, oder du klickst auf **Heute**, um zu dieser Woche zurückzukehren.
+1. Gehen Sie zu **Calendars**.
+2. Falls Sie noch keinen Kalender haben, klicken Sie auf **Add calendar**. Andernfalls klicken Sie auf den Reiter **Add calendar** am Ende der Kalenderreiter.
+3. Geben Sie einen **Name** ein, meist einen Ort wie „Lobby“ oder „Kids Wing“.
+4. Wählen Sie eine **Default loop**-Playlist oder belassen Sie es bei **None — screens go dark**. Die Standardschleife läuft immer dann, wenn nichts geplant ist.
+5. Klicken Sie auf **Add calendar**.
+
+Sie können einen Kalender auch hinzufügen, während Sie einen Bildschirm koppeln oder bearbeiten, indem Sie im Feld **Calendar** **＋ New calendar…** wählen, oder indem Sie **Add calendar** in der Befehlspalette (**Strg+K** oder **⌘K**) auswählen.
 
 :::info
-Das Raster zeigt nur die Stunden zwischen 6 und 22 Uhr. Ein Zeitplan, der vollständig außerhalb dieser Stunden liegt, wird auf den Bildschirmen trotzdem abgespielt, du siehst ihn aber nicht im Raster. Öffne ihn über die Uhrzeiten im Formular **Zeitplan hinzufügen**, oder halte Zeitpläne innerhalb der sichtbaren Stunden.
+Kalender hießen früher **screen groups** und wurden in einer Ansicht **Groups** auf der Seite **Screens** verwaltet. Jede Gruppe ist jetzt ein Kalender auf der Seite **Calendars** mit denselben Bildschirmen, demselben Zeitplan und derselben Standardschleife. Alte Links zum Kalender oder zur Gruppenansicht öffnen die Seite **Calendars**.
 :::
 
-Der Untertitel der Seite zeigt die Zeitzone des Kalenders. Zeitpläne richten sich nach der Zeitzone deiner Gemeinde, die du im B1 Admin unter [Gemeindeinformationen](../../b1-admin/settings/church-settings.md#time-zone) festlegst. Hat deine Gemeinde keine Zeitzone eingestellt, verwendet FreePlay die Zeitzone deines Standorts. Kalender und deine Fernseher verwenden dieselbe Zeitzone, sodass ein Block, den du im Kalender auf 9:00 Uhr legst, auch auf dem Bildschirm um 9:00 Uhr abgespielt wird, selbst wenn dein Computer auf eine andere Zeitzone eingestellt ist.
+## Einen Kalender lesen
 
-Zeitpläne sind nach Typ farblich markiert. Eine Legende erklärt die Farben:
+1. Gehen Sie zu **Calendars**.
+2. Wählen Sie einen Kalender aus den Reitern oben.
+3. Unter den Reitern zeigt eine Zusammenfassung:
+   - **Screens on this calendar** – Jeder Bildschirm, der damit gekoppelt ist. Klicken Sie auf einen, um ihn zu öffnen. Gibt es keinen, klicken Sie auf **Pair a screen**, um das Kopplungsformular mit diesem bereits gewählten Kalender zu öffnen
+   - **Between events** – **Plays** gefolgt vom Namen der Standardschleife oder **Screens go dark**. Klicken Sie auf **Change** oder **Set a default loop**, um eine auszuwählen
+   - **Sync screens** – wird angezeigt, wenn Bildschirme am Kalender hängen. Siehe [Wie Bildschirme Änderungen übernehmen](#how-screens-pick-up-changes)
+   - **Settings** – Kalender umbenennen, seine Standardschleife ändern oder ihn löschen
+4. Die Wochenansicht läuft von Montag bis Sonntag in halbstündigen Zeilen, von 6 bis 22 Uhr. Beginnt ein Ereignis früher oder endet es später, wächst das Raster, um es anzuzeigen. Eine rote Linie markiert die aktuelle Uhrzeit, und die heutige Spalte ist hervorgehoben.
+5. Mit den Pfeilen wechseln Sie zur vorherigen oder nächsten Woche, oder Sie klicken auf **Today**, um zur aktuellen Woche zurückzukehren.
 
-- **Standardschleife** - Schraffierter Hintergrund, liegt hinter allem, wenn die Gruppe eine Standardschleife hat
+Der Untertitel der Seite zeigt die für den Kalender verwendete Zeitzone. Ereignisse folgen der Zeitzone Ihrer Gemeinde, die Sie in B1 Admin unter [Church Information](../../b1-admin/settings/church-settings.md#time-zone) festlegen. Hat Ihre Gemeinde keine Zeitzone eingestellt, verwendet FreePlay die Zeitzone Ihres Campus. Kalender und Fernseher nutzen dieselbe Zeitzone, sodass ein Block, der um 9:00 Uhr im Kalender liegt, auf dem Bildschirm um 9:00 Uhr abgespielt wird, selbst wenn Ihr Computer auf eine andere Zeitzone eingestellt ist.
+
+Ereignisse sind nach Typ farblich gekennzeichnet. Eine Legende erklärt die Farben:
+
+- **Default loop** – Schraffierter Hintergrund, der hinter allem angezeigt wird, wenn der Kalender eine Standardschleife hat
 - **Playlist**
-- **Dienstplan**
-- **Anbieter-Ordner**
+- **Service plan**
+- **Provider folder**
 
-Jeder Block zeigt seinen Namen; höhere Blöcke zeigen außerdem die Uhrzeiten, ob er sich wiederholt (**wöchentlich** oder **einmalig**) und was passiert, wenn er vorzeitig endet.
+Jeder Block zeigt seinen Namen; höhere Blöcke zeigen außerdem die Uhrzeiten, ob sie sich wiederholen (**weekly** oder **once**) und was passiert, wenn der Inhalt früher endet. Anbieterordner zeigen den Namen des Ordners.
 
-## Die Standardschleife festlegen {#setting-the-default-loop}
+## Ein Ereignis hinzufügen
 
-Die Standardschleife läuft auf den Bildschirmen der Gruppe, sobald nichts geplant ist.
+Es gibt drei Möglichkeiten, ein neues Ereignis zu beginnen:
 
-1. Klicke auf der Seite **Kalender** im Kopfbereich auf **Standardschleife…**. Ist bereits eine Standardschleife festgelegt, zeigt die Schaltfläche **Standardschleife:** gefolgt vom Namen der Playlist.
-2. Wähle eine **Playlist** oder wähle **Keine -- Bildschirm bleibt dunkel**.
-3. Klicke auf **Speichern**.
+- Klicken Sie auf eine freie Stelle im Kalender. Das Formular öffnet sich mit diesem Tag und dieser halben Stunde als **Start** und einem **End** eine Stunde später.
+- Klicken Sie im Kopfbereich auf **Add event**. Das Formular öffnet sich für heute, von 9:00 bis 10:00 Uhr.
+- Wählen Sie **Add calendar event** in der Befehlspalette (**Strg+K** oder **⌘K**).
 
-## Einen Zeitplan hinzufügen {#adding-a-schedule}
+Der Titel des Formulars nennt den Kalender, zum Beispiel **Add event · Lobby**. Zu Beginn ist die erste Playlist ausgewählt, der Wochentag des angeklickten Tags aktiviert und **Loop until the end time** eingestellt.
 
-Es gibt drei Wege, einen neuen Zeitplan zu beginnen:
+Füllen Sie dann das Formular aus:
 
-- Klicke auf eine freie Stelle im Kalender. Das Formular öffnet sich mit diesem Tag und der halben Stunde als **Beginn** und einem **Ende** eine Stunde später.
-- Klicke im Kopfbereich auf **Zeitplan hinzufügen**. Das Formular öffnet sich für heute, 9:00 bis 10:00 Uhr.
-- Wähle **Zeitplan hinzufügen** in der Befehlspalette (**Strg+K** oder **⌘K**).
-
-Das Formular beginnt mit der ersten Playlist ausgewählt, dem Wochentag des angeklickten Tages unter **Wiederholung** eingeschaltet und **Bis zur Endzeit schleifen**.
-
-Fülle danach das Formular aus:
-
-1. **Abspielen** - Wähle, was abgespielt wird:
-   - **Playlists** - Jede Playlist, die du erstellt hast
-   - **Dienstpläne** - Ein Plantyp aus dem B1 Admin, mit der Markierung **(aktueller Plan)**. Der Bildschirm spielt jede Woche den jeweils aktuellen Plan dieses Plantyps ab, einschließlich GO! Curriculum-Lektionen (auch angepasste), die die Go-Anmeldung der Abteilung des Plantyps verwenden
-   - **Anbieter-Ordner…** - Öffnet **Anbieter-Ordner auswählen**. Navigiere zu einem Ordner und klicke auf **Diesen Ordner verwenden**. Um später einen anderen Ordner zu wählen, klicke auf **Ändern**
-2. **Wiederholung** - Wähle die Wochentage, an denen dieser Zeitplan läuft. Für ein einzelnes Datum stattdessen **Einmalig** aktivieren und das **Datum** wählen.
-3. **Beginn** und **Ende** - Die Uhrzeiten, zu denen der Zeitplan beginnt und endet, in 5-Minuten-Schritten. Liegt die Endzeit vor der Startzeit, läuft der Zeitplan bis in den nächsten Tag hinein.
-4. **Wenn er vorzeitig endet** - Was geschehen soll, wenn der Inhalt vor der Endzeit ausgeht:
-   - **Bis zur Endzeit schleifen** - Beginnt von vorn. Gut für Hinweisschleifen, Ankündigungen und Countdowns
-   - **Vom Lehrer getaktet** - Folien warten auf die Fernbedienung des Lehrers. Die Lektion bleibt über die Endzeit hinaus stehen, bis zur letzten Folie
-   - **Einmal abspielen, dann zur Standardschleife zurückkehren**
-5. Setze bei sich wiederholenden Zeitplänen **Beginnt am** auf das erste Datum. Wähle unter **Endet** entweder **Nie** oder **Am Datum** und trage ein **Enddatum** ein.
-6. Klicke auf **Speichern**.
+1. **Play** – Wählen Sie, was abgespielt wird:
+   - **Playlists** – Jede Playlist, die Sie erstellt haben
+   - **Service plans** – Ein Planungstyp aus B1 Admin, markiert mit **(current plan)**. Der Bildschirm spielt den Plan dieser Woche für den Planungstyp ab, einschließlich GO! Curriculum-Lektionen (auch angepasster), die den Go-Login des Dienstbereichs des Planungstyps verwenden
+   - **Provider folder…** – Öffnet **Choose a provider folder**. Blättern Sie zu einem Ordner und klicken Sie auf **Use this folder**. Um später einen anderen Ordner zu wählen, klicken Sie auf **Change**
+2. **Repeats every week on** – Wählen Sie die Wochentage, an denen dieses Ereignis abgespielt wird. Für ein einzelnes Datum aktivieren Sie stattdessen **One time only** (die Überschrift ändert sich zu **Happens once**) und wählen das **Date**.
+3. **Start** und **End** – Die Zeiten, zu denen das Ereignis beginnt und endet, in 5-Minuten-Schritten. Liegt die Endzeit vor der Startzeit, läuft das Ereignis über Mitternacht in den nächsten Tag, und das Formular zeigt **Runs past midnight into the next day.** an.
+4. **How it plays** – Wie Folien weiterschalten und was geschieht, wenn der Inhalt endet:
+   - **Loop until the end time** – Beginnt von vorne. Gut für Beschilderungsschleifen, Ankündigungen und Countdowns
+   - **Teacher paced** – Folien warten auf die Fernbedienung des Lehrers. Die Lektion bleibt über die Endzeit hinaus bestehen, bis die letzte Folie durch ist
+   - **Play once, then go back to the default loop**
+5. Bei sich wiederholenden Ereignissen legen Sie **Starts** auf das erste Datum fest. Unter **Ends** wählen Sie **Never** oder **On date** und geben ein **End date** ein.
+6. Klicken Sie auf **Save**.
 
 :::info
-**Vom Lehrer getaktet** hat die ältere Option "letzte Folie halten" ersetzt. Zeitpläne, die mit dieser Option gespeichert wurden, werden nun als vom Lehrer getaktet abgespielt.
+**Teacher paced** hat die ältere Option „hold the last slide“ ersetzt. Ereignisse, die mit dieser Option gespeichert wurden, werden jetzt als Teacher paced abgespielt.
 :::
 
-Fehlt etwas, sagt dir das Formular, was du korrigieren musst, zum Beispiel **Wähle mindestens einen Tag oder schalte auf Einmalig.** oder **Die Endzeit muss nach der Startzeit liegen.**
+Fehlt etwas, teilt Ihnen das Formular mit, was zu korrigieren ist, zum Beispiel **Pick at least one day, or turn on One time only.** oder **End time can't be the same as start time.**
 
-## Einen Zeitplan bearbeiten oder löschen {#editing-or-deleting-a-schedule}
+## Ein Ereignis bearbeiten oder löschen
 
-1. Klicke im Kalender auf den Block des Zeitplans. Das Formular **Zeitplan bearbeiten** öffnet sich.
-2. Ändere ein beliebiges Feld und klicke auf **Speichern**, oder klicke auf **Löschen**, um den Zeitplan zu entfernen. Das Löschen eines wöchentlichen Zeitplans entfernt jede Woche davon.
+1. Klicken Sie auf den Block des Ereignisses im Kalender. Das Formular **Edit event** öffnet sich.
+2. Ändern Sie ein beliebiges Feld und klicken Sie auf **Save**, oder klicken Sie auf **Delete**, um das Ereignis zu entfernen. Beim Löschen eines wöchentlichen Ereignisses wird jede Woche davon entfernt.
 
-## Überlappende Zeitpläne {#overlapping-schedules}
+## Überlappende Ereignisse
 
-Überlappen sich zwei Zeitpläne, zeigt das Formular eine Warnung: **Überschneidet sich mit einem anderen Zeitplan. Der später beginnende gewinnt.** Während der spätere Zeitplan läuft, spielen die Bildschirme ihn ab. Endet er, kehren sie zum früheren Zeitplan zurück, sofern dieser noch läuft.
+Überlappen sich zwei Ereignisse, zeigt das Formular eine Warnung: **Overlaps another event. The one that starts later wins.** Während das spätere Ereignis läuft, spielen die Bildschirme es ab. Ist es vorbei und läuft das frühere Ereignis noch, kehren die Bildschirme dorthin zurück.
 
-## Wie Bildschirme Änderungen übernehmen {#how-screens-pick-up-changes}
+## Einen Kalender umbenennen oder löschen
 
-Gekoppelte Bildschirme laden alles herunter, was für die nächsten 7 Tage geplant ist, und prüfen selbstständig etwa alle 10 Minuten während der Wiedergabe sowie jedes Mal, wenn FreePlay startet, auf Änderungen. Du musst den Fernseher nach einer Änderung am Kalender nicht anfassen. Um zu sehen, ob ein Bildschirm alles hat, was er braucht, prüfe **Bereit bis** auf der [Seite Bildschirme](./managing-screens.md).
+1. Wählen Sie den Reiter des Kalenders und klicken Sie auf **Settings**. Der Dialog **Calendar settings** öffnet sich.
+2. Ändern Sie den **Name** oder die **Default loop** und klicken Sie auf **Save**.
+3. Um den Kalender zu entfernen, klicken Sie auf **Delete** und bestätigen Sie.
 
-## Verwandte Artikel {#related-articles}
+:::warning
+Beim Löschen eines Kalenders werden auch seine Ereignisse gelöscht. Bildschirme, die daran gekoppelt sind, bleiben dunkel, bis Sie sie in einen anderen Kalender verschieben. Die Bestätigung nennt, wie viele Bildschirme ihm folgen.
+:::
 
-- **[Playlists erstellen](./building-playlists.md)** - Erstelle die Playlists, die du planst
-- **[Geplante Wiedergabe auf dem Fernseher](./scheduled-playback.md)** - Wie vom Lehrer getaktete Lektionen und die Fernbedienung auf dem Fernseher funktionieren
-- **[Bildschirme und Gruppen verwalten](./managing-screens.md)** - Gruppen hinzufügen und die Downloads jedes Bildschirms prüfen
-- **[Nur einen Teil jeder Lektion behalten](/docs/b1-admin/serving/scheduling-lessons#keeping-only-part-of-every-lesson)** - Kürze jede geplante Lektion eines Plantyps auf die Teile, die dein Raum abspielt
+Um einen Bildschirm in einen anderen Kalender zu verschieben, bearbeiten Sie den Bildschirm. Siehe [Einen Bildschirm bearbeiten](./managing-screens.md#editing-a-screen).
+
+## Wie Bildschirme Änderungen übernehmen
+
+Gekoppelte Bildschirme laden alles herunter, was für die nächsten 7 Tage geplant ist. Sie prüfen etwa alle 5 Minuten in FreePlay Admin auf Änderungen an Kalendern, Playlists und Plänen. Inhalte verbundener Drittanbieter werden aktualisiert, wenn FreePlay startet oder aufwacht, alle 15 Minuten, während ein geplanter Anbieterordner abgespielt wird (etwa ein Dropbox- oder Google-Drive-Ordner für Beschilderung), und alle 4 Stunden, wenn es untätig ist oder Playlists oder Pläne abspielt.
+
+Um neue Inhalte von Anbietern früher abzurufen, klicken Sie im Kalender auf **Sync screens**. Jeder Bildschirm daran prüft innerhalb von 5 Minuten auf neue Inhalte. Um einen einzelnen Bildschirm zu synchronisieren, klicken Sie auf seiner Seite auf **Sync now**. Nach der Bearbeitung des Kalenders müssen Sie den Fernseher nicht anfassen. Um zu sehen, wann ein Bildschirm alles Nötige hat, prüfen Sie **Ready through** auf der [Seite Screens](./managing-screens.md).
+
+## Verwandte Artikel
+
+- **[Playlists erstellen](./building-playlists.md)** – Erstellen Sie die Playlists, die Sie planen
+- **[Einen Bildschirm koppeln](./pairing-a-screen.md)** – Koppeln Sie einen Fernseher mit einem Kalender
+- **[Geplante Wiedergabe auf dem Fernseher](./scheduled-playback.md)** – Wie lehrergesteuerte Lektionen und die Fernbedienung auf dem Fernseher funktionieren
+- **[Bildschirme verwalten](./managing-screens.md)** – Einen Bildschirm in einen anderen Kalender verschieben und seine Downloads prüfen
+- **[Nur einen Teil jeder Lektion behalten](/docs/b1-admin/serving/scheduling-lessons#keeping-only-part-of-every-lesson)** – Jede geplante Lektion eines Planungstyps auf die Teile kürzen, die Ihr Raum abspielt

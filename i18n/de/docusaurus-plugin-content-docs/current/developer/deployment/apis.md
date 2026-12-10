@@ -1,81 +1,80 @@
 ---
-title: "API-Deployment"
-description: "Stellen Sie die ChurchApps-API mit Serverless auf AWS Lambda bereit: Builds, Demo- und Prod-Workflows, Datenbankmigrationen und SSM-Konfiguration."
+title: "API-Bereitstellung"
+description: "Stellen Sie die ChurchApps-API mit CloudFormation auf AWS Lambda bereit. Behandelt werden die Demo- und Prod-Workflows, Vorschauen von Change-Sets, Rollbacks, Datenbankmigrationen und die SSM-Konfiguration."
 ---
 
-# API-Deployment
+# API-Bereitstellung
 
 <div class="article-intro">
 
-ChurchApps-APIs werden als AWS-Lambda-Funktionen mit dem Serverless Framework bereitgestellt. Diese Seite beschreibt den Ablauf von Build, Deployment und Konfiguration für die Demo- und die Produktionsumgebung.
+ChurchApps-APIs werden als AWS-Lambda-Funktionen bereitgestellt, und zwar durch eine CloudFormation-Vorlage und ein Bereitstellungsskript im Api-Repository (`deploy/template.json` und `deploy/deploy.mjs`). Diese Seite behandelt die Bereitstellungs-Workflows, Vorschauen und Rollbacks, Infrastrukturänderungen sowie die Konfiguration für die Demo- und Produktivumgebung.
 
 </div>
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>
 
-- Richten Sie die API lokal ein – siehe [Lokale API-Einrichtung](../api/local-setup.md)
-- Konfigurieren Sie AWS-Zugangsdaten auf Ihrem Rechner
-- Stellen Sie sicher, dass Sie Zugriff auf das Ziel-AWS-Konto haben
+- Richten Sie die API lokal ein -- siehe [Lokale API-Einrichtung](../api/local-setup.md)
+- Sie benötigen die Berechtigung, die Workflows **Deploy Demo**, **Deploy Prod** und **Rollback Prod** im Api-Repository auszuführen. Die Bereitstellungsdaten liegen in den GitHub-Actions-Secrets des Repositorys
 
 </div>
 
-## Build
+## So läuft eine Bereitstellung ab
 
-APIs werden für die Produktion mit einer eigenen TypeScript-Konfiguration erstellt:
+Die Api wird ausschließlich durch GitHub Actions bereitgestellt: **Deploy Demo** läuft bei jedem Push auf `main`, und **Deploy Prod** wird manuell gestartet (Workflow-Dispatch). Es gibt keine Staging-Umgebung, und es gibt kein Skript `deploy-demo` oder `deploy-prod` mehr, das Sie auf Ihrem eigenen Rechner ausführen könnten.
 
-```bash
-npm run build:prod
-```
+Jeder Workflow:
 
-Dies verwendet `tsconfig.prod.json`, um das Projekt für die Lambda-Laufzeitumgebung zu kompilieren.
+1. Erstellt den Code (`yarn build`) und die Lambda-Schicht mit den Laufzeitabhängigkeiten (`yarn build-layer`).
+2. Führt `node deploy/deploy.mjs deploy --stage <demo|Prod>` aus. Das aktualisiert den CloudFormation-Stack `api-<Stage>` aus `deploy/template.json` über ein Change-Set. Serverless Framework und `serverless.yml` werden nicht mehr verwendet.
+3. Ruft die Funktion `migrate` auf (siehe unten) und prüft dann, ob jede Funktion den neuen Build ausführt.
 
-## Deployment
+Das Change-Set wird vor der Ausführung ausgegeben und geprüft. Alles außer Aktualisierungen des Lambda-Codes und der Konfiguration (sowie die üblichen Rotationen der Lambda-Version, der Schichtversion und der API-Gateway-Bereitstellung) stoppt den Auftrag, bevor irgendetwas geändert wird. Nach der Aktualisierung vergleicht das Skript die Live-Konfiguration jeder Funktion mit der Vorlage.
 
-Deployment in die Demo-Umgebung:
+- **Vorschau** - Führen Sie den Workflow manuell mit aktiviertem `plan` aus, von einem beliebigen Branch. Er erstellt das Change-Set, gibt es aus und löscht es wieder, und zeigt, wie sich die Live-Funktionen vom Build unterscheiden. Es wird nichts geändert.
+- **Zurückrollen** - Jede Bereitstellung protokolliert `recorded release <id>`, und die letzten 10 Releases pro Stage werden aufbewahrt. Für die Produktivumgebung führen Sie **Rollback Prod** aus (`releases_back`, Standard 1, oder eine genaue `release_id`; aktivieren Sie `plan`, um es vorab anzusehen). Für die Demo führen Sie **Deploy Demo** mit gesetztem `rollback_release` aus. Ein Rollback stellt die Vorlage, den Code und die Schicht dieses Releases erneut bereit.
+- **Paketieren ohne AWS** - `yarn deploy-package` erstellt die Zip-Dateien, die Vorlage und `.deploy/resolved-template.json` (alle Stage-Werte ausgefüllt, SSM-Werte als `<ssm:/path>` dargestellt), ohne AWS zu berühren.
 
-```bash
-npm run deploy-demo
-```
+## Infrastruktur ändern
 
-Deployment in die Produktion:
+Um eine Funktion, einen Timer, eine REST-Route oder eine SSM-Einstellung hinzuzufügen, bearbeiten Sie `deploy/template.json` direkt und kopieren Sie dabei einen bestehenden Block. Die `README.md` der Api listet die Ressourcen auf, die jede Art von Änderung benötigt.
 
-```bash
-npm run deploy-prod
-```
+Da das Change-Set-Gate alles Neue stoppt, testen Sie die Änderung, indem Sie den Workflow der Stage mit aktiviertem `plan` von Ihrem Branch aus ausführen. Der Plan listet die neuen Ressourcen auf. Nach dem Merge stellen Sie mit `allow_changes` bereit, das genau diese Einträge enthält, durch Kommas getrennt, im Format `[Add|Modify|Remove:]<ResourceType>:<LogicalId>` (zum Beispiel `Add:AWS::Lambda::Function:FooLambdaFunction,Add:AWS::Logs::LogGroup:FooLogGroup`). Nur die aufgeführten Änderungen werden durchgelassen, und ein Eintrag, der auf nichts passt, lässt den Lauf fehlschlagen. Demo wird beim Merge bereitgestellt, daher bleibt die erste Demo-Bereitstellung einer solchen Änderung am Gate hängen, ohne etwas zu ändern: Starten Sie **Deploy Demo** manuell von `main` aus mit `allow_changes` neu und führen Sie danach **Deploy Prod** auf die gleiche Weise aus.
 
-In der Praxis wird die API über GitHub Actions bereitgestellt: **Deploy Demo** läuft bei jedem Push auf `main`, und **Deploy Prod** wird manuell gestartet (Workflow-Dispatch). Eine Staging-Umgebung gibt es nicht mehr.
+## Datenbankmigrationen
 
-## Datenbankmigrationen {#database-migrations}
-
-**Deploy Prod** wendet ausstehende Datenbankmigrationen als Teil des Deployments an. Die Produktionsdatenbanken akzeptieren Verbindungen nur aus dem Inneren der VPC. Deshalb ruft der Workflow direkt nach `serverless deploy` die Lambda-Funktion `migrate` (`api-Prod-migrate`) auf. Diese führt alle ausstehenden Migrationen jedes Moduls aus und liefert `{ ok, environment, modules }` zurück. Schlägt ein Modul fehl oder wird es abgelehnt (etwa bei einer Datenbank ohne Migrationsverlauf), schlägt der Job fehl, damit das Schema nie hinter dem Code zurückbleibt. **Rollback Prod** setzt nur den Lambda-Code zurück; Migrationen bleiben angewendet. Halten Sie Migrationen daher additiv. Wie Sie den Status prüfen oder Migrationen manuell ausführen, finden Sie unter [Serververwaltung – Datenbankmigrationen](../server-admin.md#database-migrations).
+**Deploy Prod** wendet ausstehende Datenbankmigrationen als Teil der Bereitstellung an. Die Produktivdatenbanken akzeptieren Verbindungen nur aus dem VPC heraus. Daher ruft der Workflow direkt nach der Aktualisierung des Stacks die Lambda-Funktion `migrate` (`api-Prod-migrate`) auf, die alle ausstehenden Migrationen jedes Moduls ausführt und `{ ok, environment, modules }` zurückgibt. Schlägt ein Modul fehl oder wird es abgelehnt (etwa bei einer Datenbank ohne Migrationsverlauf), schlägt der Auftrag fehl, damit das Schema nie hinter dem Code zurückbleibt. **Rollback Prod** setzt nur den Lambda-Code zurück; Migrationen bleiben angewendet. Halten Sie Migrationen daher additiv. Zum Prüfen des Status oder zum manuellen Ausführen von Migrationen siehe [Server-Administration -- Datenbankmigrationen](../server-admin.md#database-migrations).
 
 ## Was erstellt wird
 
-Jedes API-Deployment erstellt oder aktualisiert die folgenden AWS-Lambda-Funktionen:
+Jede API-Bereitstellung erstellt oder aktualisiert die folgenden AWS-Lambda-Funktionen:
 
 | Funktion | Zweck |
 |----------|---------|
 | `web` | HTTP-Anfragehandler über API Gateway |
-| `socket` | Handler für WebSocket-Verbindungen |
-| `timer15Min` | Geplante Aufgabe, die alle 30 Minuten läuft (der Name ist historisch bedingt) |
-| `timerMidnight` | Geplante Aufgabe, die täglich um Mitternacht läuft |
-| `migrate` | Wendet ausstehende Datenbankmigrationen an; wird vom Workflow Deploy Prod aufgerufen |
+| `mcpAuthorizer` | Token-Vorprüfung für `/mcp`-Anfragen |
+| `socket` | WebSocket-Verbindungshandler |
+| `timer15Min` | Einzelne E-Mail-Benachrichtigungen, alle 30 Minuten (der Name ist historisch bedingt) |
+| `timerMidnight` | Tägliche Übersichts-E-Mails |
+| `timerScheduledTasks` | Tägliche geplante Aufgaben |
+| `timerWebhooks` | Webhook-Zustellungen und geplante Übertragungen, jede Minute |
+| `migrate` | Wendet ausstehende Datenbankmigrationen an; wird von den Bereitstellungs-Workflows aufgerufen |
+| `sesFeedback` | SES-Bounce- und Beschwerdemeldungen aus SNS |
 
 ## Umgebungskonfiguration
 
-In bereitgestellten Umgebungen wird die Konfiguration aus dem **AWS Systems Manager Parameter Store (SSM)** gelesen und nicht aus `.env`-Dateien. So bleiben Geheimnisse aus dem Deployment-Paket heraus, und Konfigurationsänderungen sind möglich, ohne neu zu deployen.
+In bereitgestellten Umgebungen stammt die Konfiguration aus dem **AWS Systems Manager Parameter Store (SSM)** und nicht aus `.env`-Dateien. Das Bereitstellungsskript liest die SSM-Werte, die unter `Metadata.SsmParameters` in `deploy/template.json` aufgeführt sind (Pfade wie `/demo/...` und `/prod/...`), und übergibt sie über NoEcho-Stack-Parameter als Umgebungsvariablen an die Funktionen, sodass sie nie ausgegeben werden. Da die Werte zur Bereitstellungszeit gelesen werden, stellen Sie erneut bereit (oder rollen Sie zurück, was die Werte frisch einliest), nachdem Sie einen geändert haben.
 
 :::warning
-Speichern Sie niemals Produktionszugangsdaten im Repository. Alle sensiblen Konfigurationen gehören in den AWS Systems Manager Parameter Store und werden zur Laufzeit abgerufen.
+Speichern Sie niemals Produktionszugangsdaten im Repository. Alle vertraulichen Konfigurationen sollten im AWS Systems Manager Parameter Store gespeichert und zur Laufzeit abgerufen werden.
 :::
 
 :::tip
-Jeder Merge in `main` wird zuerst in die Demo-Umgebung deployt. Prüfen Sie Ihre Änderung dort (zum Beispiel auf [demo.b1.church](https://demo.b1.church)), bevor Sie Deploy Prod ausführen.
+Jeder Merge in `main` wird zuerst in der Demo-Umgebung bereitgestellt. Prüfen Sie Ihre Änderung dort (zum Beispiel auf [demo.b1.church](https://demo.b1.church)), bevor Sie Deploy Prod ausführen.
 :::
 
 ## Verwandte Artikel
 
-- **[Lokale API-Einrichtung](../api/local-setup.md)** – Einrichtung der API für die Entwicklung
-- **[Modulstruktur](../api/module-structure.md)** – Verständnis der Architektur der Lambda-Funktionen
-- **[Deployment der Web-Apps](./web-apps.md)** – Bereitstellung der Frontend-Anwendungen
+- **[Lokale API-Einrichtung](../api/local-setup.md)** -- Einrichtung der API für die Entwicklung
+- **[Modulstruktur](../api/module-structure.md)** -- Die Architektur der Lambda-Funktionen verstehen
+- **[Bereitstellung der Web-Apps](./web-apps.md)** -- Bereitstellung der Frontend-Anwendungen

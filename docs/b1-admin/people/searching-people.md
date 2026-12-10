@@ -33,6 +33,12 @@ In the **Table** view, each person's membership status appears under their name,
 
 By default the page loads the first part of your directory. If you have more people, click **Show All Members** below the list to load everyone.
 
+### Inactive and Deceased People
+
+People whose membership status is **Inactive** or **Deceased** are left off the People page by default, so the list shows the people you're working with today. To see them, turn on **Include inactive and deceased** next to the **View as** toggle. B1 remembers this setting on that device.
+
+When a search leaves out matching inactive or deceased people, a line above the results says so, for example **3 inactive or deceased people also match**. Click **Show** to include them. A search or saved list that filters on membership status itself, such as an **Inactive** list, always shows the statuses it asks for.
+
 ## Quick Search
 
 The **Find a household or person** box at the top of the People page lets you find members in real time:

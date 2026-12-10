@@ -1,95 +1,95 @@
 ---
-title: "Anmelden bei B1.church und im Mitgliederportal"
+title: "Anmelden bei B1.church und im Mitgliederbereich"
 sidebar_label: "Anmelden"
-description: "Melde dich in deinem B1.church-Mitgliederportal mit einem Passwort, Single Sign-on oder einem per E-Mail gesendeten Code an, nutze Zwei-Faktor-Codes, setze ein vergessenes Passwort zurück und melde dich ab."
+description: "Melden Sie sich mit einem Passwort, einer Single-Sign-on-Anmeldung oder einem per E-Mail gesendeten Code im Mitgliederbereich von B1.church an. Verwenden Sie Codes zur Zwei-Faktor-Authentifizierung, setzen Sie ein vergessenes Passwort zurück und melden Sie sich ab."
 ---
 
 # Anmelden
 
 <div class="article-intro">
 
-Die Anmeldung bei B1.church verschafft dir Zugang zum Mitgliederportal, in dem du siehst, was für dich ansteht, Gruppen verwaltest, online spendest und alle Werkzeuge nutzt, die deine Gemeinde eingerichtet hat. Dieser Artikel erklärt, wie du dich anmeldest (mit Passwort, Single Sign-on oder einem per E-Mail gesendeten Code), durch dein Benutzermenü navigierst und dich abmeldest.
+Wenn Sie sich bei B1.church anmelden, erhalten Sie Zugang zum Mitgliederbereich. Dort sehen Sie, was für Sie ansteht, verwalten Gruppen, geben online und nutzen alle Werkzeuge, die Ihre Gemeinde eingerichtet hat. Dieser Artikel erklärt, wie Sie sich anmelden (mit Passwort, Single Sign-on oder einem per E-Mail gesendeten Code), wie Sie Ihr Benutzermenü verwenden und wie Sie sich abmelden.
 
 </div>
 
-## Schulungsvideo {#training-video}
+## Schulungsvideo
 
-<YouTube id="Y5dVC9D6cLs" title="Anmelden und die B1.church-App installieren" next="Profil und Benachrichtigungen aktualisieren" nextUrl="/docs/b1-church/getting-started/editing-your-profile" />
+<YouTube id="Y5dVC9D6cLs" title="Logging In and Installing the B1.church App" next="Updating Your Profile and Notifications" nextUrl="/docs/b1-church/getting-started/editing-your-profile" />
 
 <div class="prereqs">
-<h4>Bevor du beginnst</h4>
+<h4>Bevor Sie beginnen</h4>
 
-- Du brauchst ein ChurchApps-Konto. Siehe [Erste Schritte](./index.md), um eines zu erstellen.
-- Du brauchst die B1.church-Adresse deiner Gemeinde (zum Beispiel `https://yourchurchname.b1.church`).
+- Sie benötigen ein ChurchApps-Konto. Um eines zu erstellen, siehe [Erste Schritte](./index.md).
+- Sie benötigen die B1.church-Adresse Ihrer Gemeinde (zum Beispiel `https://ihrgemeindename.b1.church`).
 
 </div>
 
-## So meldest du dich an {#how-to-log-in}
+## So melden Sie sich an
 
-1. Rufe die B1.church-Adresse deiner Gemeinde auf (zum Beispiel `https://yourchurchname.b1.church`).
-2. Klicke oben rechts in der Kopfzeile auf die Schaltfläche **Anmelden**. Hat deine Gemeinde die Schaltfläche **Anmelden** für ihre Website nicht aktiviert, rufe stattdessen `https://yourchurchname.b1.church/login` auf.
-3. Gib deine **E-Mail-Adresse** und dein **Passwort** ein oder klicke auf **Mit Google fortfahren** bzw. **Mit Microsoft fortfahren**, wenn Single Sign-on angeboten wird. Möchtest du kein Passwort verwenden, klicke stattdessen auf **Mir einen Code per E-Mail senden** (siehe [Mit einem per E-Mail gesendeten Code anmelden](#signing-in-with-an-emailed-code)).
-4. Klicke auf **Anmelden**.
+1. Rufen Sie die B1.church-Adresse Ihrer Gemeinde auf (zum Beispiel `https://ihrgemeindename.b1.church`).
+2. Klicken Sie oben rechts im Kopfbereich auf die Schaltfläche **Anmelden**. Hat Ihre Gemeinde die Schaltfläche **Anmelden** für ihre Website nicht aktiviert, rufen Sie stattdessen `https://ihrgemeindename.b1.church/login` auf.
+3. Geben Sie Ihre **E-Mail-Adresse** und Ihr **Passwort** ein oder klicken Sie auf **Mit Google fortfahren** oder **Mit Microsoft fortfahren**, sofern Single Sign-on angeboten wird. Möchten Sie kein Passwort verwenden, klicken Sie stattdessen auf **Mir einen Code per E-Mail senden** (siehe [Mit einem per E-Mail gesendeten Code anmelden](#signing-in-with-an-emailed-code)).
+4. Klicken Sie auf **Anmelden**.
 
-Wenn du die [Zwei-Faktor-Anmeldung](../../b1-admin/profile/managing-profile.md#two-factor-sign-in) aktiviert hast, fragt der nächste Bildschirm nach einem Code. Gib den 6-stelligen Code aus deiner Authenticator-App oder einen deiner Backup-Codes ein und klicke auf **Code bestätigen**. Das Mitgliederportal fragt auf die gleiche Weise nach dem Code, auf einem Bildschirm **Zwei-Faktor-Anmeldung** mit einer Schaltfläche **Code bestätigen** (und **Zurück zur Anmeldung**, falls du neu beginnen möchtest).
+Haben Sie die [Zwei-Faktor-Anmeldung](../../b1-admin/profile/managing-profile.md#two-factor-sign-in) aktiviert, fragt der nächste Bildschirm nach einem Code. Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App oder einen Ihrer Backup-Codes ein und klicken Sie auf **Code prüfen**. Der Mitgliederbereich fragt den Code genauso ab, auf einem Bildschirm **Zwei-Faktor-Anmeldung** mit der Schaltfläche **Code prüfen** (und **Zurück zur Anmeldung**, falls Sie von vorn beginnen möchten).
 
-Nach der Anmeldung kehrst du zu der Seite zurück, auf der du dich vor dem Klick auf Anmelden befandest. Wenn du abgemeldet direkt eine Seite des Mitgliederportals aufgerufen hast, wirst du nach der Anmeldung automatisch zu dieser Seite weitergeleitet.
+Nach der Anmeldung kehren Sie zu der Seite zurück, auf der Sie vor dem Klick auf Anmelden waren. Haben Sie sich abgemeldet und direkt eine Seite des Mitgliederbereichs aufgerufen, werden Sie nach der Anmeldung automatisch zu dieser Seite zurückgeleitet.
 
-## Im Mitgliederportal anmelden {#signing-in-from-the-member-portal}
+## Anmelden im Mitgliederbereich
 
-Das Mitgliederportal (`/mobile`) hat einen eigenen Anmeldebildschirm. Tippe auf **Anmelden** auf der Startseite, der Seite **Mehr** oder auf einem anderen Bildschirm, der ein Konto erfordert, gib deine E-Mail-Adresse und dein Passwort ein (das Augensymbol zeigt oder verbirgt, was du eingetippt hast) und tippe auf **Anmelden**. Von dort aus kannst du außerdem auf **Mir einen Code per E-Mail senden** tippen, um dich ohne Passwort anzumelden, auf **Passwort vergessen?**, um dein Passwort zurückzusetzen, oder auf **Konto erstellen**, falls du noch keines hast. Google- und Microsoft-Anmeldung werden nur auf der Anmeldeseite der Website angeboten. Wo ein Bildschirm einen 6-stelligen Code verlangt, wird er automatisch abgeschickt, sobald du alle sechs Ziffern eingegeben oder eingefügt hast.
+Der Mitgliederbereich (`/mobile`) hat eine eigene Anmeldeseite. Tippen Sie auf **Anmelden** auf der Startseite, auf der Seite **Mehr** oder auf einem anderen Bildschirm, der ein Konto erfordert. Geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein (das Augensymbol zeigt oder verbirgt die Eingabe) und tippen Sie auf **Anmelden**. Außerdem können Sie hier auf **Mir einen Code per E-Mail senden** tippen, um sich ohne Passwort anzumelden, auf **Passwort vergessen?**, um Ihr Passwort zurückzusetzen, oder auf **Konto erstellen**, falls Sie noch keines haben. Google- und Microsoft-Anmeldung gibt es nur auf der Anmeldeseite der Website. Überall dort, wo ein 6-stelliger Code verlangt wird, wird er automatisch abgeschickt, sobald Sie alle sechs Ziffern eingegeben oder eingefügt haben.
 
-Versuchst du ein Passwort für eine E-Mail-Adresse ohne Konto, meldet das Portal: „Wir konnten kein Konto mit dieser E-Mail-Adresse finden. Möchtest du eines erstellen?“ mit einer Schaltfläche **Registrieren**, die die Registrierung mit deiner E-Mail-Adresse bereits ausgefüllt öffnet. Bei der Registrierung prüft das Portal deine E-Mail-Adresse, sobald du das Feld verlässt: Hat deine Gemeinde dich bereits erfasst, wird dein Name ausgefüllt und es heißt „Wir haben deinen Datensatz bei“ deiner Gemeinde gefunden – „Schließe die Registrierung ab, um dein Konto zu verknüpfen.“ Existiert bereits ein Konto, heißt es: „Für diese E-Mail-Adresse existiert bereits ein Konto. Bitte melde dich stattdessen an.“
+Wenn Sie ein Passwort eingeben, einen Anmeldecode anfordern oder einen Code zum Zurücksetzen des Passworts für eine E-Mail-Adresse ohne Konto anfordern, zeigt der Mitgliederbereich „Wir konnten kein Konto mit dieser E-Mail-Adresse finden. Möchten Sie eines erstellen?“ mit einer Schaltfläche **Registrieren**. Sie öffnet die Registrierung mit Ihrer bereits eingetragenen E-Mail-Adresse. Bei der Registrierung prüft der Mitgliederbereich Ihre E-Mail-Adresse, sobald Sie das Feld verlassen. Ist Sie Ihrer Gemeinde bereits bekannt, wird Ihr Name ausgefüllt, und es heißt „Wir haben Ihren Datensatz bei“ Ihrer Gemeinde gefunden. „Schließen Sie die Registrierung ab, um Ihr Konto zu verknüpfen.“. Existiert bereits ein Konto für diese E-Mail-Adresse, heißt es: „Für diese E-Mail-Adresse existiert bereits ein Konto. Bitte melden Sie sich stattdessen an.“.
 
 ## Mit einem per E-Mail gesendeten Code anmelden {#signing-in-with-an-emailed-code}
 
-Wenn du dein Passwort nicht mehr weißt oder es einfach nicht eintippen möchtest, kannst du dich mit einem Einmalcode anmelden, der an deine E-Mail-Adresse gesendet wird. Das funktioniert auf der Anmeldeseite der Website deiner Gemeinde, im Mitgliederportal und auf der Anmeldeseite von B1 Admin.
+Wenn Sie Ihr Passwort nicht mehr wissen oder es einfach nicht eingeben möchten, können Sie sich mit einem einmaligen Code anmelden, den Sie per E-Mail erhalten. Das funktioniert auf der Anmeldeseite der Website Ihrer Gemeinde, im Mitgliederbereich und auf der Anmeldeseite von B1 Admin.
 
-1. Klicke auf dem Anmeldebildschirm auf **Mir einen Code per E-Mail senden**.
-2. Gib die E-Mail-Adresse deines ChurchApps-Kontos ein und klicke auf **Code senden** (im Mitgliederportal **Code senden**).
-3. Prüfe deine E-Mails auf einen **6-stelligen Code** und gib ihn ein.
-4. Klicke auf **Anmelden** (im Mitgliederportal **Code bestätigen**). Du bist angemeldet.
+1. Klicken Sie auf der Anmeldeseite auf **Mir einen Code per E-Mail senden**.
+2. Geben Sie die E-Mail-Adresse Ihres ChurchApps-Kontos ein und klicken Sie auf **Code senden** (im Mitgliederbereich **Code senden**).
+3. Prüfen Sie Ihre E-Mails auf einen **6-stelligen Code** und geben Sie ihn ein.
+4. Klicken Sie auf **Anmelden** (im Mitgliederbereich **Code prüfen**). Sie sind angemeldet.
 
-Ist der Code nicht angekommen, kannst du nach 30 Sekunden einen neuen mit **Code erneut senden** anfordern. Um zu deinem Passwort zurückzukehren, klicke auf **Mit Passwort anmelden** (im Mitgliederportal **Zurück zur Anmeldung**). Hast du die [Zwei-Faktor-Anmeldung](../../b1-admin/profile/managing-profile.md#two-factor-sign-in) aktiviert, gibst du danach trotzdem den Code aus deiner Authenticator-App ein.
+Ist der Code nicht angekommen, können Sie nach 30 Sekunden einen weiteren mit **Code erneut senden** anfordern. Um zu Ihrem Passwort zurückzukehren, klicken Sie auf **Mit Passwort anmelden** (im Mitgliederbereich **Zurück zur Anmeldung**). Haben Sie die [Zwei-Faktor-Anmeldung](../../b1-admin/profile/managing-profile.md#two-factor-sign-in) eingeschaltet, geben Sie anschließend trotzdem den Code aus Ihrer Authenticator-App ein.
 
 :::info
-Der Code funktioniert nur einmal und läuft nach 10 Minuten ab. Nach fünf falschen Eingaben musst du einen neuen anfordern. Ist der Code falsch oder abgelaufen, siehst du eine entsprechende Meldung. Per E-Mail gesendete Codes melden nur an ein bestehendes Konto an; falls du noch keines hast, [erstelle zuerst ein Konto](./index.md). Aus Sicherheitsgründen zeigt der Bildschirm nie an, ob eine E-Mail-Adresse ein Konto hat. Kommt also kein Code an, prüfe deinen Spam-Ordner und die eingegebene Adresse.
+Der Code funktioniert nur einmal und läuft nach 10 Minuten ab. Nach fünf falschen Eingaben müssen Sie einen neuen Code anfordern. Ist der Code falsch oder abgelaufen, sehen Sie eine entsprechende Meldung. Per E-Mail gesendete Codes melden nur an bereits bestehende Konten an. Hat die eingegebene E-Mail-Adresse kein Konto, wird kein Code gesendet, und der Bildschirm zeigt „Kein Konto mit dieser E-Mail-Adresse gefunden. Bitte registrieren Sie sich, um fortzufahren.“ (im Mitgliederbereich erhalten Sie die oben beschriebene Aufforderung **Registrieren**). [Erstellen Sie zuerst ein Konto](./index.md) oder prüfen Sie die eingegebene Adresse. Kommt kein Code für eine Adresse an, zu der es ein Konto gibt, prüfen Sie Ihren Spam-Ordner.
 :::
 
-## Angemeldet bleiben {#staying-signed-in}
+## Angemeldet bleiben
 
-Du bleibst auf demselben Browser oder in derselben installierten App angemeldet, bis du dich abmeldest, auch wenn du längere Zeit nicht vorbeischaust -- deine Sitzung wird für bis zu etwa 30 Tage Inaktivität aufrechterhalten. Eine einmalige Anmeldung hält dich auch angemeldet, wenn du zwischen der Website deiner Gemeinde und dem Mitgliederportal (`/mobile`) wechselst, sodass du dich nicht an jeder Stelle erneut anmelden musst.
+Sie bleiben auf demselben Browser oder in der installierten App angemeldet, bis Sie sich abmelden, auch wenn Sie eine Zeit lang nicht vorbeischauen. Ihre Sitzung bleibt bis zu etwa 30 Tage Inaktivität erhalten. Wenn Sie sich einmal anmelden, bleiben Sie auch beim Wechsel zwischen der Website Ihrer Gemeinde und dem Mitgliederbereich (`/mobile`) angemeldet. Sie müssen sich also nicht an jeder Stelle erneut anmelden.
 
-## Auf das Mitgliederportal zugreifen {#accessing-the-member-portal}
+## Auf den Mitgliederbereich zugreifen
 
-Sobald du angemeldet bist, erreichst du das Mitgliederportal, indem du oben rechts auf der Seite auf deinen **Namen** klickst und im Menü **Mitgliederportal** auswählst. Im Mitgliederportal befinden sich alle deine persönlichen Gemeindewerkzeuge, darunter dein [Startseiten-Dashboard](./navigating.md), deine [Ich-Seite](./me-page.md), [Gruppen](../groups/index.md), [Spenden](../giving/index.md) und mehr.
+Sobald Sie angemeldet sind, erreichen Sie den Mitgliederbereich, indem Sie oben rechts auf der Seite auf Ihren **Namen** klicken und im Menü **Mitgliederbereich** auswählen. Dort befinden sich alle persönlichen Werkzeuge Ihrer Gemeinde, darunter Ihr [Startbereich](./navigating.md), Ihre [Mein-Seite](./me-page.md), [Gruppen](../groups/index.md), [Spenden](../giving/index.md) und mehr.
 
-## Dein Benutzermenü {#your-user-menu}
+## Ihr Benutzermenü
 
-Nach der Anmeldung erscheint dein Name als Chip oben rechts. Klicke darauf, um ein Menü mit den folgenden Optionen zu öffnen:
+Nach der Anmeldung erscheint Ihr Name als Chip oben rechts auf der Seite. Klicken Sie darauf, um ein Menü mit folgenden Optionen zu öffnen:
 
-- **Mitgliederportal** -- Zu deinem persönlichen Dashboard im Mitgliederportal.
-- **Profil bearbeiten** -- Öffnet zwei weitere Auswahlmöglichkeiten: **Konto bearbeiten** (deine Anmelde-E-Mail, dein Passwort und deine Zwei-Faktor-Einstellungen im B1 Admin) und **Gemeindeprofil bearbeiten** (dein Profil im [Verzeichnis](../community/member-directory.md) des Mitgliederportals).
-- **Abmelden** -- Melde dich von deinem Konto ab.
+- **Mitgliederbereich** -- Wechseln Sie zu Ihrem persönlichen Startbereich des Mitgliederbereichs.
+- **Profil bearbeiten** -- Öffnet zwei weitere Auswahlmöglichkeiten: **Konto bearbeiten** (Ihre Anmelde-E-Mail, Ihr Passwort und Ihre Zwei-Faktor-Einstellungen, in B1 Admin) und **Gemeindeprofil bearbeiten** (Ihr Profil im [Verzeichnis](../community/member-directory.md) des Mitgliederbereichs).
+- **Abmelden** -- Melden Sie sich von Ihrem Konto ab.
 
-## Administratorzugang {#admin-access}
+## Administratorzugang
 
-Wenn du Gemeindeadministrator mit den entsprechenden Berechtigungen bist, siehst du im Benutzermenü außerdem die Option **Administratorportal**. Ein Klick darauf führt dich zum B1 Admin, wo du die Einstellungen, Personen, Gruppen und Inhalte deiner Gemeinde verwalten kannst.
+Sind Sie Administrator Ihrer Gemeinde mit den passenden Berechtigungen, sehen Sie in Ihrem Benutzermenü außerdem die Option **Administrationsbereich**. Sie führt Sie zu B1 Admin, wo Sie Einstellungen, Personen, Gruppen und Inhalte Ihrer Gemeinde verwalten.
 
-## Passwort vergessen {#forgot-your-password}
+## Passwort vergessen
 
-Wenn du dein Passwort nicht mehr weißt:
+Wenn Sie sich nicht an Ihr Passwort erinnern:
 
-1. Klicke auf der Anmeldeseite auf **Passwort vergessen** (im Mitgliederportal tippe auf **Passwort vergessen?**).
-2. Gib die E-Mail-Adresse ein, die mit deinem ChurchApps-Konto verknüpft ist, und klicke auf **Zurücksetzen** (im Mitgliederportal **Code senden**).
-3. Prüfe deine E-Mails auf eine Nachricht mit einem **6-stelligen Bestätigungscode**. Der Code ist 15 Minuten gültig.
-4. Gib den Code ein und klicke auf **Code bestätigen**. Ist er nicht angekommen, kannst du nach 30 Sekunden auf **Code erneut senden** tippen.
-5. Wähle ein neues Passwort (mindestens 8 Zeichen), gib es zur Bestätigung ein zweites Mal ein und klicke auf **Anmelden** (im Mitgliederportal **Speichern & anmelden**). Du bist nun mit deinem neuen Passwort angemeldet.
+1. Klicken Sie auf der Anmeldeseite auf **Passwort vergessen** (im Mitgliederbereich tippen Sie auf **Passwort vergessen?**).
+2. Geben Sie die E-Mail-Adresse Ihres ChurchApps-Kontos ein und klicken Sie auf **Zurücksetzen** (im Mitgliederbereich **Code senden**).
+3. Prüfen Sie Ihre E-Mails auf eine Nachricht mit einem **6-stelligen Bestätigungscode**. Der Code ist 15 Minuten gültig.
+4. Geben Sie den Code ein und klicken Sie auf **Code prüfen**. Ist er nicht angekommen, können Sie nach 30 Sekunden auf **Code erneut senden** tippen.
+5. Wählen Sie ein neues Passwort (mindestens 8 Zeichen), geben Sie es zur Bestätigung noch einmal ein und klicken Sie auf **Anmelden** (im Mitgliederbereich **Speichern und anmelden**). Sie sind mit Ihrem neuen Passwort angemeldet.
 
 :::tip
-Kommt der Code nicht innerhalb von ein paar Minuten an, prüfe deinen Spam-Ordner. Nach fünf falschen Eingaben wird der Code gesperrt -- fordere in diesem Fall über die Seite Passwort vergessen einen neuen an.
+Existiert für die E-Mail-Adresse kein Konto, wird kein Code gesendet, und der Bildschirm sagt dies stattdessen. Kommt der Code nicht innerhalb weniger Minuten an, prüfen Sie Ihren Spam-Ordner. Nach fünf falschen Versuchen wird der Code gesperrt. Fordern Sie in diesem Fall über die Seite Passwort vergessen einen neuen an.
 :::
 
-## Abmelden {#logging-out}
+## Abmelden
 
-Zum Abmelden klickst du oben rechts auf deinen **Namen** und wählst **Abmelden**. Du wirst abgemeldet und zur öffentlichen Website zurückgeleitet.
+Um sich abzumelden, klicken Sie oben rechts auf Ihren **Namen** und wählen Sie **Abmelden**. Sie werden abgemeldet und zurück zur öffentlichen Website geleitet.

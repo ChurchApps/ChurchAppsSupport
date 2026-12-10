@@ -39,7 +39,7 @@ After signing in, you will be taken back to the page you were on before you clic
 
 The member portal (`/mobile`) has its own sign-in screen. Tap **Sign In** on Home, the **More** page, or any screen that needs an account, enter your email and password (the eye icon shows or hides what you typed), and tap **Sign In**. From there you can also tap **Email me a code** to sign in without your password, **Forgot password?** to reset your password, or **Create an account** if you don't have one yet. Google and Microsoft sign-in are only offered on the website's login page. Wherever a screen asks for a 6-digit code, it submits on its own as soon as you type or paste all six digits.
 
-If you try a password on an email that has no account, the portal says "We couldn't find an account with that email. Want to create one?" with a **Register** button that opens registration with your email filled in. When you register, the portal checks your email as soon as you leave the field: if your church already has you on file, your name is filled in and it says "We found your record at" your church -- "Complete registration to link your account." If an account already exists, it says "An account already exists for this email. Please sign in instead."
+If you try a password, ask for a sign-in code, or ask for a password reset code on an email that has no account, the portal says "We couldn't find an account with that email. Want to create one?" with a **Register** button that opens registration with your email filled in. When you register, the portal checks your email as soon as you leave the field: if your church already has you on file, your name is filled in and it says "We found your record at" your church -- "Complete registration to link your account." If an account already exists, it says "An account already exists for this email. Please sign in instead."
 
 ## Signing In With an Emailed Code {#signing-in-with-an-emailed-code}
 
@@ -53,7 +53,7 @@ If you don't remember your password, or just don't want to type it, you can sign
 If the code hasn't arrived, you can request another with **Resend code** after 30 seconds. To go back to your password, click **Sign in with password** (**Back to sign in** in the member portal). If you have [two-factor sign-in](../../b1-admin/profile/managing-profile.md#two-factor-sign-in) turned on, you still enter the code from your authenticator app afterward.
 
 :::info
-The code works once and expires after 10 minutes, and after five wrong tries you need to request a new one. If the code is wrong or has expired, you'll see a message saying so. Emailed codes only sign in to an existing account; if you don't have one yet, [create an account](./index.md) first. For your security, the screen never says whether an email address has an account, so if no code arrives, check your spam folder and the address you typed.
+The code works once and expires after 10 minutes, and after five wrong tries you need to request a new one. If the code is wrong or has expired, you'll see a message saying so. Emailed codes only sign in to an existing account. If the email you enter has no account, no code is sent and the screen says "No account was found with that email. Please register to continue." (in the member portal, you get the **Register** prompt described above). [Create an account](./index.md) first, or check the address you typed. If no code arrives for an address that does have an account, check your spam folder.
 :::
 
 ## Staying Signed In
@@ -87,7 +87,7 @@ If you cannot remember your password:
 5. Choose a new password (at least 8 characters), enter it a second time to confirm, and click **Sign In** (**Save & sign in** in the member portal). You are signed in with your new password.
 
 :::tip
-If the code does not arrive within a couple of minutes, check your spam folder. After five incorrect attempts the code is locked — request a new one from the Forgot Password page if that happens.
+If the email has no account, no code is sent and the screen says so instead. If the code does not arrive within a couple of minutes, check your spam folder. After five incorrect attempts the code is locked — request a new one from the Forgot Password page if that happens.
 :::
 
 ## Logging Out

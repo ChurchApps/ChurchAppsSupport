@@ -1,99 +1,127 @@
 ---
 title: "Planlegge kalenderen"
-description: "Sett opp en ukentlig eller engangsplan i kalenderen i FreePlay Admin for å spille av spillelister, tjenesteplaner eller leverandørmapper på skjermgruppene dine, med standardløkker som reserve."
+description: "Legg til kalendere i FreePlay Admin, koble skjermer til dem, og planlegg ukentlige eller engangshendelser som spiller spillelister, tjenesteplaner eller leverandørmapper, med en standardløkke mellom hendelsene."
 ---
 
 # Planlegge kalenderen
 
 <div class="article-intro">
 
-Siden **Kalender** i FreePlay Admin styrer hva hver skjermgruppe spiller av, og når. Legg til en plan for en spilleliste, en tjenesteplan eller en leverandørmappe, og still den inn til å gjentas ukentlig eller spilles én gang. Når ingenting er planlagt, spilles gruppens standardløkke av.
+Siden **Calendars** i FreePlay Admin styrer hva skjermene dine spiller og når. Hver kalender er en ukentlig plan, vanligvis for ett sted som Lobby eller Kids Wing, og alle skjermer koblet til den spiller det som ligger i den. Legg til en hendelse for en spilleliste, en tjenesteplan eller en leverandørmappe, og still den inn til å gjentas ukentlig eller spilles én gang. Mellom hendelsene spilles kalenderens standardløkke.
 
 </div>
+
+## Opplæringsvideo
+
+<YouTube id="DwXM9T9q3OU" title="Scheduling the Calendar in FreePlay" next="Setting Up FreePlay on Your TV" nextUrl="/docs/freeplay/getting-started" />
 
 <div class="prereqs">
 <h4>Før du begynner</h4>
 
-- Opprett minst én skjermgruppe. Se [Administrere skjermer og grupper](./managing-screens.md#screen-groups)
+- Logg inn på FreePlay Admin på [admin.freeplay.church](https://admin.freeplay.church)
 - [Bygg en spilleliste](./building-playlists.md), eller ha en plantype satt opp i B1 Admin
 
 </div>
 
-## Lese kalenderen {#reading-the-calendar}
+## Legge til en kalender
 
-1. Gå til **Kalender**.
-2. Velg en skjermgruppe fra fanene øverst. Hver fane viser hvor mange planer gruppen har.
-3. Ukevisningen går fra mandag til søndag, kl. 06.00 til 22.00, i rader på en halv time. En rød linje markerer gjeldende tidspunkt, og dagens kolonne er uthevet.
-4. Bruk pilene for å gå til forrige eller neste uke, eller klikk på **I dag** for å komme tilbake til denne uken.
+1. Gå til **Calendars**.
+2. Hvis du ikke har en kalender ennå, klikker du på **Add calendar**. Ellers klikker du på fanen **Add calendar** på slutten av kalenderfanene.
+3. Skriv inn et **Name**, vanligvis et sted, for eksempel "Lobby" eller "Kids Wing".
+4. Velg en **Default loop**-spilleliste, eller la den stå på **None — screens go dark**. Standardløkken spilles når ingenting er planlagt.
+5. Klikk **Add calendar**.
 
-Undertittelen på siden viser tidssonen som brukes for kalenderen. Planene følger menighetens tidssone, som du angir i B1 Admin under [Menighetsinformasjon](../../b1-admin/settings/church-settings.md#time-zone). Hvis menigheten ikke har angitt en tidssone, bruker FreePlay tidssonen til campusen din. Kalenderen og TV-ene dine bruker samme tidssone, slik at en blokk plassert kl. 09.00 i kalenderen spilles av kl. 09.00 på skjermen, selv om datamaskinen din er innstilt på en annen tidssone.
-
-Planene er fargekodet etter type. En forklaring viser fargene:
-
-- **Standardløkke** - Skrådd bakgrunn, vises bak alt når gruppen har en standardløkke
-- **Spilleliste**
-- **Tjenesteplan**
-- **Leverandørmappe**
-
-Hver blokk viser navnet sitt. Høyere blokker viser også tidspunktene, om den gjentas (**ukentlig** eller **én gang**), og hva som skjer når den er ferdig tidlig.
+Du kan også legge til en kalender mens du kobler til eller redigerer en skjerm, ved å velge **＋ New calendar…** i feltet **Calendar**, eller ved å velge **Add calendar** fra kommandopaletten (**Ctrl+K** eller **⌘K**).
 
 :::info
-Rutenettet tegner bare timene mellom kl. 06.00 og 22.00. En plan som kjører helt utenfor disse timene, spilles fortsatt av på skjermene, men du ser den ikke på rutenettet. Åpne den fra tidspunktene i skjemaet **Legg til plan**, eller hold planene innenfor de synlige timene.
+Kalendere ble tidligere kalt **screen groups**, og de ble administrert fra en visning **Groups** på siden **Screens**. Hver gruppe er nå en kalender på siden **Calendars**, med de samme skjermene, planen og standardløkken. Gamle lenker til kalenderen eller gruppevisningen åpner siden **Calendars**.
 :::
 
-## Angi standardløkken {#setting-the-default-loop}
+## Lese en kalender
 
-Standardløkken spilles på gruppens skjermer når ingenting er planlagt.
+1. Gå til **Calendars**.
+2. Velg en kalender fra fanene øverst.
+3. Under fanene viser et sammendrag:
+   - **Screens on this calendar** - Hver skjerm koblet til den. Klikk på en for å åpne den. Hvis det ikke finnes noen, klikker du på **Pair a screen** for å åpne koblingsskjemaet med denne kalenderen allerede valgt
+   - **Between events** - **Plays** etterfulgt av navnet på standardløkken, eller **Screens go dark**. Klikk **Change** eller **Set a default loop** for å velge en
+   - **Sync screens** - Vises når det finnes skjermer på kalenderen. Se [How Screens Pick Up Changes](#how-screens-pick-up-changes)
+   - **Settings** - Gi kalenderen nytt navn, endre standardløkken eller slette den
+4. Ukevisningen går fra mandag til søndag i rader på en halv time, fra kl. 06.00 til kl. 22.00. Hvis en hendelse starter tidligere eller slutter senere, vokser rutenettet for å vise den. En rød linje markerer gjeldende tidspunkt, og dagens kolonne er uthevet.
+5. Bruk pilene for å gå til forrige eller neste uke, eller klikk **Today** for å komme tilbake til denne uken.
 
-1. Klikk på **Standardløkke…** i toppfeltet på siden **Kalender**. Hvis en standardløkke allerede er angitt, viser knappen **Standardløkke:** etterfulgt av navnet på spillelisten.
-2. Velg en **Spilleliste**, eller velg **Ingen -- skjermen blir mørk**.
-3. Klikk på **Lagre**.
+Undertittelen på siden viser tidssonen som brukes for kalenderen. Hendelser følger menighetens tidssone, som du angir i B1 Admin under [Church Information](../../b1-admin/settings/church-settings.md#time-zone). Hvis menigheten din ikke har en tidssone satt, bruker FreePlay tidssonen til campusen din. Kalenderen og TV-ene dine bruker samme tidssone, så en blokk satt kl. 09.00 på kalenderen spilles kl. 09.00 på skjermen, selv om datamaskinen din er satt til en annen tidssone.
 
-## Legge til en plan {#adding-a-schedule}
+Hendelser er fargekodet etter type. En forklaring viser fargene:
 
-Det finnes tre måter å starte en ny plan på:
+- **Default loop** - Skravert bakgrunn, vist bak alt når kalenderen har en standardløkke
+- **Playlist** (spilleliste)
+- **Service plan** (tjenesteplan)
+- **Provider folder** (leverandørmappe)
 
-- Klikk på et tomt sted i kalenderen. Skjemaet åpnes med den dagen og det halvtimesintervallet som **Start**, og en **Slutt** én time senere.
-- Klikk på **Legg til plan** i toppfeltet. Skjemaet åpnes for i dag, fra kl. 09.00 til kl. 10.00.
-- Velg **Legg til plan** fra kommandopaletten (**Ctrl+K** eller **⌘K**).
+Hver blokk viser navnet sitt, og høyere blokker viser også tidspunktene, om den gjentas (**weekly** eller **once**), og hva som skjer når den er ferdig tidlig. Leverandørmapper viser mappens navn.
 
-Skjemaet starter med den første spillelisten valgt, ukedagen for dagen du klikket på slått på under **Gjentas**, og **Løkke til sluttidspunktet**.
+## Legge til en hendelse
+
+Det finnes tre måter å starte en ny hendelse på:
+
+- Klikk på et tomt sted i kalenderen. Skjemaet åpnes med den dagen og halvtimen som **Start**, og **End** én time senere.
+- Klikk på **Add event** i toppteksten. Skjemaet åpnes for i dag, fra kl. 09.00 til kl. 10.00.
+- Velg **Add calendar event** fra kommandopaletten (**Ctrl+K** eller **⌘K**).
+
+Tittelen på skjemaet nevner kalenderen, for eksempel **Add event · Lobby**. Den starter med den første spillelisten valgt, ukedagen for dagen du klikket på slått på, og **Loop until the end time**.
 
 Fyll deretter ut skjemaet:
 
-1. **Spill av** - Velg hva som skal spilles av:
-   - **Spillelister** - Alle spillelister du har bygget
-   - **Tjenesteplaner** - En plantype fra B1 Admin, merket **(gjeldende plan)**. Skjermen spiller hver uke den planen som er gjeldende for plantypen, inkludert GO! Curriculum-leksjoner (også tilpassede), som bruker Go-innloggingen knyttet til plantypens tjenesteområde
-   - **Leverandørmappe…** - Åpner **Velg en leverandørmappe**. Bla til en mappe og klikk på **Bruk denne mappen**. For å velge en annen mappe senere klikker du på **Endre**
-2. **Gjentas** - Velg ukedagene planen skal spilles av. For en enkelt dato i stedet slår du på **Én gang** og velger **Dato**.
-3. **Start** og **Slutt** - Tidspunktene planen starter og stopper, i trinn på 5 minutter. Hvis sluttidspunktet er tidligere enn starttidspunktet, går planen over midnatt til neste dag.
-4. **Hvis den er ferdig tidlig** - Hva som skal skje når innholdet er oppbrukt før sluttidspunktet:
-   - **Løkke til sluttidspunktet** - Begynner om fra starten. Bra for skiltløkker, kunngjøringer og nedtellinger
-   - **Lærer styrer tempoet** - Lysbilder venter på lærerens fjernkontroll. Leksjonen forblir oppe forbi sluttidspunktet til det siste lysbildet
-   - **Spill én gang, og gå deretter tilbake til standardløkken**
-5. For planer som gjentas, setter du **Starter** til første dato. Under **Slutter** velger du **Aldri**, eller velger **På dato** og angir en **Sluttdato**.
-6. Klikk på **Lagre**.
+1. **Play** - Velg hva som spilles:
+   - **Playlists** - Hvilken som helst spilleliste du har bygget
+   - **Service plans** - En plantype fra B1 Admin, merket **(current plan)**. Skjermen spiller ukens plan for plantypen, inkludert GO! Curriculum-leksjoner (også tilpassede), som bruker Go-innloggingen koblet til plantypens tjeneste
+   - **Provider folder…** - Åpner **Choose a provider folder**. Bla til en mappe og klikk **Use this folder**. For å velge en annen mappe senere, klikk **Change**
+2. **Repeats every week on** - Velg ukedagene denne hendelsen spilles på. For en enkelt dato i stedet, slå på **One time only** (overskriften endres til **Happens once**) og velg **Date**.
+3. **Start** og **End** - Tidspunktene hendelsen starter og stopper, i trinn på 5 minutter. Hvis sluttidspunktet er tidligere enn starttidspunktet, kjører hendelsen over midnatt til neste dag, og skjemaet viser **Runs past midnight into the next day.**
+4. **How it plays** - Hvordan lysbildene går videre, og hva som skal skje når innholdet er ferdig:
+   - **Loop until the end time** - Starter på nytt fra begynnelsen. Passer godt for skiltløkker, kunngjøringer og nedtellinger
+   - **Teacher paced** - Lysbildene venter på lærerens fjernkontroll. Leksjonen forblir oppe etter sluttidspunktet til siste lysbilde er ferdig
+   - **Play once, then go back to the default loop**
+5. For hendelser som gjentas, sett **Starts** til første dato. Under **Ends** velger du **Never**, eller velger **On date** og skriver inn en **End date**.
+6. Klikk **Save**.
 
 :::info
-**Lærer styrer tempoet** erstattet det eldre alternativet «hold siste lysbilde». Planer som er lagret med det alternativet, spilles nå som lærer styrer tempoet.
+**Teacher paced** erstattet det eldre alternativet "hold the last slide". Hendelser som ble lagret med det alternativet, spilles nå som teacher paced.
 :::
 
-## Redigere eller slette en plan {#editing-or-deleting-a-schedule}
+Hvis noe mangler, forteller skjemaet deg hva du må rette, for eksempel **Pick at least one day, or turn on One time only.** eller **End time can't be the same as start time.**
 
-1. Klikk på planens blokk i kalenderen. Skjemaet **Rediger plan** åpnes.
-2. Endre et hvilket som helst felt og klikk på **Lagre**, eller klikk på **Slett** for å fjerne planen. Å slette en ukentlig plan fjerner alle ukene av den.
+## Redigere eller slette en hendelse
 
-## Overlappende planer {#overlapping-schedules}
+1. Klikk på hendelsens blokk i kalenderen. Skjemaet **Edit event** åpnes.
+2. Endre et felt og klikk **Save**, eller klikk **Delete** for å fjerne hendelsen. Å slette en ukentlig hendelse fjerner hver uke av den.
 
-Hvis to planer overlapper, viser skjemaet en advarsel: **Overlapper med en annen plan. Den som starter senere vinner.** Mens den senere planen kjører, spiller skjermene den. Når den er ferdig, går de tilbake til den tidligere planen hvis den fortsatt kjører.
+## Overlappende hendelser
 
-## Slik henter skjermene endringer {#how-screens-pick-up-changes}
+Hvis to hendelser overlapper, viser skjemaet en advarsel: **Overlaps another event. The one that starts later wins.** Mens den senere hendelsen kjører, spiller skjermene den. Når den er ferdig, går de tilbake til den tidligere hendelsen hvis den fortsatt kjører.
 
-Sammenkoblede skjermer laster ned alt som er planlagt for de neste 7 dagene, og sjekker selv om det finnes endringer omtrent hvert 10. minutt mens de spiller, og hver gang FreePlay starter. Du trenger ikke å røre TV-en etter at du har redigert kalenderen. For å se når en skjerm har alt den trenger, sjekk **Klar til og med** på [Skjermer-siden](./managing-screens.md).
+## Gi nytt navn til eller slette en kalender
 
-## Relaterte artikler {#related-articles}
+1. Velg kalenderens fane og klikk **Settings**. Dialogen **Calendar settings** åpnes.
+2. Endre **Name** eller **Default loop** og klikk **Save**.
+3. For å fjerne kalenderen, klikk **Delete** og bekreft.
 
-- **[Bygge spillelister](./building-playlists.md)** - Lag spillelistene du planlegger
-- **[Planlagt avspilling på TV-en](./scheduled-playback.md)** - Hvordan lærerstyrte leksjoner og fjernkontrollen fungerer på TV-en
-- **[Administrere skjermer og grupper](./managing-screens.md)** - Legg til grupper og sjekk nedlastingene for hver skjerm
-- **[Beholde bare en del av hver leksjon](/docs/b1-admin/serving/scheduling-lessons#keeping-only-part-of-every-lesson)** - Kutt hver planlagte leksjon i en plantype ned til delene rommet ditt spiller
+:::warning
+Å slette en kalender sletter også hendelsene. Skjermer koblet til den blir mørke til du flytter dem til en annen kalender. Bekreftelsen forteller deg hvor mange skjermer som følger den.
+:::
+
+For å flytte en skjerm til en annen kalender, rediger skjermen. Se [Editing a Screen](./managing-screens.md#editing-a-screen).
+
+## Hvordan skjermer henter endringer {#how-screens-pick-up-changes}
+
+Koblede skjermer laster ned alt som er planlagt for de neste 7 dagene. De sjekker FreePlay Admin for endringer i kalender, spilleliste og plan omtrent hvert 5. minutt. Innhold i tilkoblede tredjepartsleverandører oppdateres hver gang FreePlay starter eller våkner, hvert 15. minutt mens en planlagt leverandørmappe spilles (for eksempel en Dropbox- eller Google Drive-mappe med skilting), og hvert 4. time når den er inaktiv eller spiller spillelister eller planer.
+
+For å hente nytt leverandørinnhold raskere, klikk **Sync screens** på kalenderen. Hver skjerm på den sjekker for nytt innhold innen 5 minutter. For å synkronisere én enkelt skjerm, klikk **Sync now** på siden dens. Du trenger ikke røre TV-en etter at du har redigert kalenderen. For å se når en skjerm har alt den trenger, sjekk **Ready through** på [Screens-siden](./managing-screens.md).
+
+## Relaterte artikler
+
+- **[Building Playlists](./building-playlists.md)** - Lag spillelistene du planlegger
+- **[Pairing a Screen](./pairing-a-screen.md)** - Koble en TV til en kalender
+- **[Scheduled Playback on the TV](./scheduled-playback.md)** - Hvordan leksjoner med teacher paced og fjernkontrollen fungerer på TV-en
+- **[Managing Screens](./managing-screens.md)** - Flytt en skjerm til en annen kalender og sjekk nedlastingene
+- **[Keeping Only Part of Every Lesson](/docs/b1-admin/serving/scheduling-lessons#keeping-only-part-of-every-lesson)** - Kutt hver planlagt leksjon i en plantype ned til de delene rommet ditt spiller

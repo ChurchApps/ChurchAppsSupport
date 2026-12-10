@@ -1,191 +1,195 @@
 ---
-title: "Configuración de la aplicación móvil"
-description: "Configure las pestañas de navegación, las fichas de la pantalla de inicio, el aviso para iniciar sesión, las instrucciones de solicitud de eventos, los colores de la app, las notificaciones push y las opciones de privacidad del directorio de miembros de la aplicación de miembros de B1.church en B1 Admin."
+title: "Configuración de la app móvil"
+description: "Configure las pestañas de navegación, los mosaicos de la pantalla de inicio, el aviso para iniciar sesión, las instrucciones para solicitar eventos, los colores de la app, las notificaciones push y la privacidad del directorio de miembros de la app de miembros B1.church en B1 Admin."
 ---
 
-# Configuración de la aplicación móvil
+# Configuración de la app móvil
 
 <div class="article-intro">
 
-La página de Configuración de la aplicación móvil le permite configurar las pestañas de navegación que aparecen en la **experiencia móvil de B1.church (PWA)** para los miembros de su iglesia. Usted controla qué pestañas son visibles, a qué enlazan y cómo se muestran.
+La página de configuración de la app móvil le permite configurar las pestañas de navegación que aparecen en la **experiencia móvil de B1.church (PWA)** para sus miembros. Usted controla qué pestañas son visibles, a qué enlazan y cómo se muestran.
 
 </div>
 
-## Video de capacitación {#training-video}
+## Video de capacitación
 
-<YouTube id="7x2CQG_pH6o" title="Personalizar la aplicación de miembros de su iglesia en B1" next="Conectar integraciones en B1" nextUrl="/docs/b1-admin/integrations" />
+<YouTube id="7x2CQG_pH6o" title="Customizing Your Church's Member App in B1" next="Connecting Integrations in B1" nextUrl="/docs/b1-admin/integrations" />
 
 :::info
-Las pestañas configuradas aquí aparecen en la aplicación B1, que los miembros pueden [instalar como una aplicación web progresiva (PWA)](../../b1-church/getting-started/installing-pwa.md). Comparta con sus miembros la página de instalación de su iglesia (`https://yourchurchname.b1.church/mobile/install`); les guía para instalar la aplicación en su dispositivo, sin necesidad de descargarla desde App Store ni Google Play. El cuadro **Enlace de instalación** en la parte superior de la página Portal de miembros le ofrece este enlace y un código QR (consulte [Compartir el enlace de instalación](#sharing-the-install-link)).
+Las pestañas configuradas aquí aparecen en la app de B1, que los miembros pueden [instalar como aplicación web progresiva (PWA)](../../b1-church/getting-started/installing-pwa.md). Comparta con sus miembros la página de instalación de su iglesia: `https://yourchurchname.b1.church/mobile/install`. Ahí se les explica cómo instalar la app en su dispositivo, sin necesidad de descargarla desde App Store ni Google Play. El cuadro **Enlace de instalación** en la parte superior de la página del portal de miembros le ofrece este enlace y un código QR (vea [Compartir el enlace de instalación](#sharing-the-install-link)).
 :::
 
 <div class="prereqs">
-<h4>Antes de empezar</h4>
+<h4>Antes de comenzar</h4>
 
-- **Navegación** y **Notificaciones push** necesitan el permiso **Editar contenido**; **Tema de la aplicación**, **Portal de miembros** y **Registro de entrada de B1** necesitan **Editar configuración de la iglesia**; **Etiquetas** necesita **Editar asistencia**. Consulte [Roles y permisos](./roles-permissions.md) si no tiene acceso.
-- Configure primero la [Configuración de la iglesia](./church-settings.md), incluidos el nombre de su iglesia y la marca
+- **Navegación** y **Notificaciones push** requieren el permiso **Editar contenido**; **Tema de la app**, **Portal de miembros** y **B1 CheckIn** requieren **Editar configuración de la iglesia**; **Etiquetas** requiere **Editar asistencia**. Consulte [Roles y permisos](./roles-permissions.md) si no tiene acceso.
+- Configure primero la [Configuración de la iglesia](./church-settings.md), incluido el nombre de su iglesia y su identidad visual
 
 </div>
 
-## Acceder a la configuración de navegación {#accessing-navigation-settings}
+## Acceder a la configuración de navegación
 
-1. En B1 Admin, abra el [menú Salto](../introduction.md#getting-around-with-the-jump-menu) (la barra de búsqueda en la parte superior izquierda) y expanda **Móvil**.
-2. Haga clic en **Navegación** (`/mobile/navigation`). Necesita el permiso **Editar contenido** para verla. Al abrir `/mobile` por sí solo, llega aquí si tiene ese permiso, y si no, llega a **Tema de la aplicación**.
-3. La lista **Pestañas de la app** muestra sus pestañas actuales en orden. Cada fila muestra el icono o la foto de la pestaña, su nombre, una insignia con su visibilidad y lo que abre: la dirección de una pestaña de **URL externa**, el tipo para las demás, o **Carpeta · 3 pestañas** (la cantidad de pestañas que contiene) para una carpeta. Las pestañas dentro de una carpeta aparecen con sangría debajo de ella. La nota encima de la lista le recuerda que las tres primeras pestañas aparecen en la barra de pestañas del teléfono y las demás bajo **Más**.
+1. En B1 Admin, abra el [menú Jump](../introduction.md#getting-around-with-the-jump-menu) (la barra de búsqueda en la parte superior izquierda) y expanda **Mobile**.
+2. Haga clic en **Navigation** (`/mobile/navigation`). Necesita el permiso **Editar contenido** para verla. Si abre `/mobile` directamente, llegará aquí cuando tenga ese permiso, y en **App Theme** en caso contrario.
+3. La lista **App Tabs** muestra sus pestañas actuales en orden. Cada fila muestra el icono o la foto de la pestaña, su nombre, una insignia con su visibilidad y a qué abre: la dirección en el caso de una pestaña **External URL**, el tipo en el de otras pestañas, o **Folder · 3 tabs** (la cantidad de pestañas que contiene) en el caso de una carpeta. Las pestañas dentro de una carpeta aparecen sangradas debajo de ella. La nota sobre la lista le recuerda que las primeras tres pestañas aparecen en la barra de pestañas del teléfono y el resto bajo **More**.
 
-El menú Móvil también incluye **Tema de la aplicación**, **Portal de miembros**, **Registro de entrada de B1**, **Etiquetas** y **Notificaciones push**. El Tema de la aplicación y el Portal de miembros se explican más abajo; consulte [Notificaciones push](#push-notifications) para programar notificaciones. **Registro de entrada de B1** contiene la configuración del kiosco: el registro de invitados por QR, el [anuncio de registro de entrada](../attendance/check-in.md#check-in-announcement) que ven las familias antes de elegir a quién registrar, y el tema del kiosco. Consulte [Registro de entrada](../attendance/check-in.md).
+El menú Mobile también incluye **App Theme**, **Member portal**, **B1 CheckIn**, **Labels** y **Push Notifications**. App Theme y Member portal se explican más abajo; consulte [Notificaciones push](#push-notifications) para programar notificaciones. **B1 CheckIn** contiene la configuración del quiosco: el registro de invitados por código QR, el [anuncio de registro](../attendance/check-in.md#check-in-announcement) que ven las familias antes de elegir a quién registrar, y el tema del quiosco. Consulte [Registro de asistencia](../attendance/check-in.md).
 
-## Agregar una pestaña nueva {#adding-a-new-tab}
+## Agregar una nueva pestaña
 
-1. Haga clic en el botón **Agregar pestaña** en la parte superior de la página.
-2. Complete los detalles de la pestaña:
-   - **Nombre de la pestaña** -- La etiqueta que aparece en la pestaña (por ejemplo, "Sermones" o "Dar").
-   - **Icono** -- Haga clic en el botón de icono al final del cuadro **Nombre de la pestaña** (con la etiqueta **Cambiar**) para abrir el selector de iconos y elegir uno. Una pestaña nueva empieza con un icono de enlace; elija otro si lo desea.
-   - **Imagen** -- Haga clic en **Seleccionar imagen** (o **Cambiar imagen**) para asignar a la pestaña una foto. Las pestañas con foto aparecen como fichas con imagen en la pantalla de inicio de la aplicación; consulte [Fichas de la pantalla de inicio](#home-screen-tiles). Para quitar una foto, haga clic en **Quitar imagen** y guarde; la pestaña pasará a mostrarse como una pestaña simple, no como una ficha de inicio.
-   - **Tipo de pestaña** -- **Biblia**, **Transmisión en vivo**, **Versículo del día**, **Sermones**, **Registro de entrada**, **Donación**, **Directorio de miembros**, **Mis grupos**, **Oportunidades de voluntariado**, **Planes de servicio**, **Canciones**, **Inscripciones**, **Solicitudes**, **URL externa**, **Página interna** o **Carpeta**. **Canciones** abre una lista con búsqueda de todas las canciones de su biblioteca (desde **Servicio > Canciones**); al tocar una tonalidad se muestran sus letras y acordes, archivos y audio, la misma vista que abre un plan (consulte [Biblioteca de canciones](/docs/b1-church/plans/songs) para ver lo que ven los miembros). **Inscripciones** abre las inscripciones a eventos del miembro; **Solicitudes** abre Mis solicitudes, donde un miembro puede solicitar un evento y ver el estado de solicitudes anteriores. Configure la Visibilidad como Usuarios con sesión iniciada o Miembros y personal para estas pestañas, ya que requieren un miembro con sesión iniciada. Para **Canciones**, elija Miembros del equipo de servicio o Grupos específicos (como su equipo de adoración) para limitar quién ve la biblioteca de canciones.
-   - **URL** -- Se muestra en las pestañas de **URL externa**: la dirección web que abre la pestaña.
-   - **Página** -- Se muestra en las pestañas de **Página interna**: elija una de las páginas de su sitio web.
-   - **Pestaña principal** -- Coloque la pestaña dentro de una pestaña de **Carpeta**, o déjela en **Ninguna (nivel superior)**. Consulte [Dónde aparecen estas pestañas](#where-these-tabs-appear).
-   - **Visibilidad** -- Quién puede ver esta pestaña: **Todos (incluidos anónimos)**, **Usuarios con sesión iniciada**, **Miembros y personal**, **Solo personal**, **Miembros del equipo de servicio** o **Grupos específicos...** (luego marque los grupos bajo **Seleccionar grupos:**). Para una pestaña de **Directorio de miembros**, esto solo controla quién ve la pestaña en sí; quién puede abrir el directorio se configura con **Mostrar en el directorio** en la página Portal de miembros (consulte [Configuración del directorio de miembros y de mensajería](#member-directory--messaging-settings)).
-3. Haga clic en **Guardar pestaña** para agregarla a su aplicación (el botón dice **Guardando...** mientras trabaja), o en **Cancelar** para descartarla. Una pestaña que mueve dentro o fuera de una carpeta pasa al final de su nueva lista.
+1. Haga clic en el botón **Add Tab** en la parte superior de la página.
+2. Complete los datos de la pestaña:
+   - **Tab Name** -- La etiqueta que aparece en la pestaña (por ejemplo, "Sermons" o "Give").
+   - **Icon** -- Haga clic en el botón de icono al final del cuadro **Tab Name** (con la etiqueta **Change**) para abrir el selector de iconos y elegir uno. Una pestaña nueva comienza con un icono de enlace; elija otro si lo desea.
+   - **Image** -- Haga clic en **Select Image** (o **Change Image**) para asignarle una foto a la pestaña. Las pestañas con foto aparecen como mosaicos de foto en la pantalla de inicio de la app; vea [Mosaicos de la pantalla de inicio](#home-screen-tiles). Para quitar la foto, haga clic en **Remove Image** y guarde; la pestaña pasará a ser una pestaña sencilla, no un mosaico de inicio.
+   - **Tab Type** -- **Bible**, **Live Stream**, **Verse of the Day**, **Sermons**, **Check-in**, **Donation**, **Member Directory**, **My Groups**, **Volunteer Opportunities**, **Serving Plans**, **Songs**, **Registrations**, **Requests**, **External URL**, **Internal Page** o **Folder**. **Songs** abre una lista con búsqueda de todas las canciones de su biblioteca (desde **Serving > Songs**); al tocar una clave se muestran la letra y los acordes, los archivos y el audio, la misma vista que se abre desde un plan (vea [Biblioteca de canciones](/docs/b1-church/plans/songs) para lo que ven los miembros). **Registrations** abre las inscripciones a eventos del miembro; **Requests** abre Mis solicitudes, donde un miembro puede pedir un evento y ver el estado de solicitudes anteriores. Configure Visibility como Logged-in Users o Members & Staff para estas pestañas, ya que requieren un miembro con sesión iniciada. En el caso de **Songs**, elija Serving Team Members o Specific Groups (como su equipo de alabanza) para limitar quién ve la biblioteca de canciones.
+   - **URL** -- Se muestra en las pestañas **External URL**: la dirección web que abre la pestaña.
+   - **Page** -- Se muestra en las pestañas **Internal Page**: elija una de las páginas de su sitio web.
+   - **Parent tab** -- Coloque la pestaña dentro de una pestaña **Folder**, o déjela en **None (top level)**. Vea [Dónde aparecen estas pestañas](#where-these-tabs-appear).
+   - **Visibility** -- Quién puede ver esta pestaña: **Everyone (including anonymous)**, **Logged-in Users**, **Members & Staff**, **Staff Only**, **Serving Team Members** o **Specific Groups...** (luego marque los grupos en **Select Groups:**). En una pestaña **Member Directory**, esto solo controla quién ve la pestaña; quién puede abrir el directorio se configura con **Show in Directory** en la página del Portal de miembros (vea [Configuración del directorio de miembros y de mensajería](#member-directory--messaging-settings)).
+3. Haga clic en **Save Tab** para agregarla a su app (el botón dice **Saving...** mientras trabaja), o en **Cancel** para descartarla. Una pestaña que mueva dentro o fuera de una carpeta pasará al final de su nueva lista.
 
-## Editar una pestaña existente {#editing-an-existing-tab}
+## Editar una pestaña existente
 
-1. Haga clic en el icono de editar (lápiz) de una pestaña en la lista **Pestañas de la app**.
+1. Haga clic en el icono de editar (lápiz) de una pestaña en la lista **App Tabs**.
 2. Actualice el nombre, el icono, la imagen, el tipo o la configuración de visibilidad de la pestaña.
-3. Haga clic en **Guardar pestaña** para aplicar sus cambios. Para quitar la pestaña, haga clic en **Eliminar pestaña** al final del formulario y confirme. Al eliminar una carpeta, o al cambiar el **Tipo de pestaña** de una carpeta a otro tipo, sus pestañas vuelven al nivel superior.
+3. Haga clic en **Save Tab** para aplicar los cambios. Para eliminar la pestaña, haga clic en **Delete Tab** al final del formulario y confirme. Al eliminar una carpeta, o al cambiar el **Tab Type** de una carpeta por otro, sus pestañas vuelven al nivel superior.
 
-## Reordenar pestañas {#reordering-tabs}
+## Reordenar las pestañas
 
-Puede cambiar el orden en que aparecen las pestañas en la aplicación móvil. Use las flechas **Subir** y **Bajar** de cada pestaña para reorganizarlas. Las pestañas dentro de una carpeta se mueven dentro de esa carpeta. El orden que se muestra en esta página coincide con el orden que verán sus miembros en la aplicación.
+Puede cambiar el orden en que aparecen las pestañas en la app móvil. Use las flechas **Move Up** y **Move Down** de cada pestaña para reorganizarlas. Las pestañas dentro de una carpeta se mueven dentro de esa carpeta. El orden que se muestra en esta página coincide con el orden que verán sus miembros en la app.
 
 :::info
-Algunas pestañas pueden aparecer automáticamente cuando se cumplen ciertas condiciones; por ejemplo, una pestaña de Transmisión en vivo puede aparecer cuando hay una transmisión activa. Las pestañas agregadas manualmente le dan control total sobre lo que ven sus miembros en todo momento.
+Algunas pestañas pueden aparecer automáticamente cuando se cumplen ciertas condiciones; por ejemplo, una pestaña Live Stream puede aparecer cuando hay una transmisión activa. Las pestañas agregadas manualmente le dan control total sobre lo que ven sus miembros en todo momento.
 :::
 
 :::tip
-Mantenga un número manejable de pestañas. Entre tres y cinco pestañas funciona bien para la mayoría de las iglesias. Demasiadas pestañas pueden hacer confusa la navegación para sus miembros.
+Mantenga el número de pestañas en un nivel manejable. Entre tres y cinco pestañas funcionan bien en la mayoría de las iglesias. Demasiadas pestañas pueden confundir a sus miembros al navegar.
 :::
 
-## Tema de la aplicación {#app-theme}
+## Tema de la app {#app-theme}
 
-**Móvil > Tema de la aplicación** (`/mobile/theme`) establece los colores que usan la aplicación B1, el portal de miembros y el kiosco de registro. Necesita el permiso **Editar configuración de la iglesia**.
+**Mobile > App Theme** (`/mobile/theme`) define los colores que usan la app de B1, el portal de miembros y el quiosco de registro. Necesita el permiso **Editar configuración de la iglesia**.
 
-1. Expanda **Modo claro** o **Modo oscuro**.
-2. Para cada color -- **Fondo**, **Superficie**, **Primario**, **Contraste primario** (texto en botones y encabezados de color primario), **Secundario** y **Color de texto** -- haga clic en la muestra para elegir un color, o escríbalo en el cuadro **Hex**. La **Vista previa** de abajo muestra un encabezado, una tarjeta y un botón con sus colores.
-3. Haga clic en **Guardar**.
+1. Expanda **Light Mode** o **Dark Mode**.
+2. Para cada color -- **Background**, **Surface**, **Primary**, **Primary Contrast** (texto de los botones y encabezados de color primario), **Secondary** y **Text Color** -- haga clic en la muestra de color para elegir un color, o escriba el valor en el cuadro **Hex**. La **Vista previa** debajo muestra un encabezado, una tarjeta y un botón con sus colores.
+3. Haga clic en **Save**.
 
-Haga clic en **Restablecer valores predeterminados** para volver a poner los colores estándar en el formulario, y luego en **Guardar** para conservarlos. El tema **Personalizado** propio de B1 Admin también usa el color **Primario** del modo claro; consulte [Administrar su perfil](../profile/managing-profile.md). El kiosco de B1 Checkin siempre usa los colores del **Modo claro**; consulte [Pantalla del kiosco](../../b1-checkin/getting-started/kiosk-display.md#colors).
+Haga clic en **Reset to Defaults** para volver a cargar los colores estándar en el formulario, y luego en **Save** para conservarlos. El tema **Custom** propio de B1 Admin también usa el color **Primary** del modo claro; vea [Administrar su perfil](../profile/managing-profile.md). El quiosco de B1 Checkin siempre usa los colores del **Light Mode**; vea [Pantalla del quiosco](../../b1-checkin/getting-started/kiosk-display.md#colors).
 
 ## Compartir el enlace de instalación {#sharing-the-install-link}
 
-La página **Portal de miembros** (`/mobile/b1-mobile`) se abre con un cuadro **Enlace de instalación** que contiene el enlace a la página de instalación de la app de su iglesia. Los miembros la abren en su teléfono para obtener la app.
+La página del **Portal de miembros** (`/mobile/b1-mobile`) se abre con un cuadro **Enlace de instalación** que contiene el enlace a la página de instalación de la app de su iglesia. Los miembros lo abren en su teléfono para obtener la app.
 
-1. En el menú Salto, expanda **Móvil** y haga clic en **Portal de miembros**.
-2. En el cuadro **Enlace de instalación** de la parte superior, haga clic en el enlace para abrir usted mismo la página de instalación, o haga clic en **Copiar** para copiarlo (el botón dice brevemente **Copiado**) y pegarlo en un correo, un mensaje de texto o una publicación en redes sociales.
-3. Haga clic en **Código QR** para mostrar un código QR del enlace. Haga clic en **Descargar PNG** para guardarlo como imagen, o haga clic en el icono de copiar debajo del código para copiar el enlace. Haga clic en **Cerrar** cuando termine.
+1. En el menú Jump, expanda **Mobile** y haga clic en **Member portal**.
+2. En el cuadro **Install link** de la parte superior, haga clic en el enlace para abrir usted mismo la página de instalación, o haga clic en **Copy** para copiarlo (el botón muestra brevemente **Copied**) y pegarlo en un correo, un mensaje de texto o una publicación en redes sociales.
+3. Haga clic en **QR Code** para mostrar un código QR del enlace. Haga clic en **Download PNG** para guardarlo como imagen, o en el icono de copiar debajo del código para copiar el enlace. Haga clic en **Close** cuando termine.
 
-Quien escanee el código llega a la página de instalación de la app de su iglesia.
-
-:::tip
-Ponga el código QR en su boletín o en una diapositiva antes o después del servicio, para que las personas puedan instalar la app en el momento.
-:::
-
-## Configuración del directorio de miembros y de mensajería {#member-directory--messaging-settings}
-
-El elemento **Portal de miembros** de la misma sección Móvil (`/mobile/b1-mobile`, titulado **Configuración del portal**) contiene las opciones que rigen el directorio de miembros y la mensajería privada en la experiencia de B1.church. Necesita el permiso **Editar configuración de la iglesia**. Cambie cualquiera de las opciones siguientes y haga clic en **Guardar** al final de la página:
-
-- **Grupo de aprobación del directorio** -- El grupo que revisa las actualizaciones del directorio de miembros, y las [solicitudes de eliminación de cuenta](../profile/account-deletion.md), antes de que surtan efecto.
-- **Mostrar en el directorio** -- Quién puede abrir el directorio de miembros y quién aparece en él: **Solo administradores**, **Miembros y superiores** (la opción predeterminada), **Asistentes regulares y superiores** o **Visitantes y superiores**. Las personas cuyo estado de membresía es inferior al nivel que elija no ven el directorio y no aparecen en él. **Solo administradores** cierra el directorio para todos excepto el personal con el permiso Personas > Ver (un estado de membresía de Personal por sí solo no basta), que siempre puede abrir el directorio y ver a todos, sin importar esta opción. Los invitados nunca se incluyen, ya que quien se registra por sí mismo en línea empieza como invitado.
-- **Preferencia de visibilidad** -- Establece el valor predeterminado de toda la iglesia para los miembros que todavía no han elegido su propia configuración. **Dirección**, **Número de teléfono** y **Correo electrónico** tienen cada uno su propio menú desplegable (cada uno empieza en **Miembros**), con los mismos cinco niveles disponibles en todos los lugares donde se configura la visibilidad:
-  - **Todos** -- visible para cualquiera, incluidos los visitantes anónimos
-  - **Miembros** -- visible solo para personas con un registro de Miembro o Personal
-  - **Solo grupos** -- visible solo para personas que comparten un grupo con esta persona, y para el personal
-  - **Mis líderes de grupo y personal** -- visible solo para los líderes de un grupo al que pertenece esta persona, y para el personal
-  - **Solo personal** -- visible solo para el personal (cualquiera cuyo estado de membresía sea Personal, o que tenga el permiso Personas > Ver), y para la propia persona
-
-  "Personal" en estos niveles significa cualquiera cuyo estado de membresía es Personal o que tiene el permiso Personas > Ver. Los cambios de grupo surten efecto de inmediato: quien se une a un grupo, o es nombrado líder de grupo, puede ver los datos de los miembros de ese grupo que correspondan a **Solo grupos** o **Mis líderes de grupo y personal**, sin necesidad de cerrar sesión y volver a entrar.
-
-  Los miembros pueden cambiar estos valores predeterminados para su propio registro desde la pestaña **Privacidad** de su perfil en la PWA de B1.church; consulte [Editar su perfil](/docs/b1-church/getting-started/me-page).
-- **Edad mínima para mensajes privados** -- Un control de seguridad infantil. B1 no abrirá una conversación privada **nueva** cuando cualquiera de las dos personas esté por debajo de esta edad, según su fecha de nacimiento (si no hay fecha de nacimiento registrada, se usa el rol familiar como alternativa). Las personas menores de esa edad siguen totalmente visibles en el directorio: solo se bloquea la mensajería directa, en **ambas direcciones**, para todos, incluido el personal. Las conversaciones grupales y los mensajes a los padres de un menor siguen funcionando. Las opciones son Desactivado, 13, 16 o 18; el valor predeterminado es **18**. Las conversaciones existentes no se ven afectadas. Para bloquear los mensajes privados de una persona concreta, de cualquier edad, marque **Desactivar mensajes privados** en su formulario de [Datos personales](../people/adding-people.md#editing-details) en su lugar; funciona incluso cuando esta configuración está desactivada.
+Cualquier persona que escanee el código llegará a la página de instalación de la app de su iglesia.
 
 :::tip
-Como la verificación de edad mínima depende de las fechas de nacimiento, asegúrese de que las fechas de nacimiento de los niños de su congregación estén completas. Esta opción pertenece a la misma familia de controles de seguridad infantil que los [controles de seguridad del registro de entrada](../attendance/checkin-safety.md).
+Coloque el código QR en el boletín o en una diapositiva antes o después del servicio para que las personas puedan instalar la app en el momento.
 :::
 
-### Aviso de inicio de sesión en la pantalla de inicio {#home-screen-sign-in-prompt}
+## Configuración del directorio de miembros y de mensajería
 
-Los visitantes que abren la [pantalla de inicio](/docs/b1-church/getting-started/navigating#home) de la aplicación sin iniciar sesión ven un breve aviso -- por defecto, *"Inicie sesión para ver sus grupos, ofrendas y más."* -- junto a un botón **Iniciar sesión**. Las opciones **Aviso de inicio de sesión en la pantalla de inicio** de la misma página Portal de miembros (`/mobile/b1-mobile`) le permiten cambiarlo:
+El elemento **Member portal** de la misma sección Mobile (`/mobile/b1-mobile`, titulado **Portal settings**) contiene la configuración que rige el directorio de miembros y la mensajería privada en la experiencia de B1.church. Necesita el permiso **Editar configuración de la iglesia**. Cuando cambie cualquiera de los ajustes siguientes, haga clic en **Save** al final de la página:
 
-- **Mostrar aviso de inicio de sesión en la pantalla de inicio de la app** -- Desactívelo para ocultar tanto el aviso como el botón **Iniciar sesión** de la pantalla de inicio. Los visitantes aún pueden iniciar sesión desde el menú de la aplicación.
-- **Texto del aviso de inicio de sesión** -- Reemplace el texto predeterminado con su propio mensaje (de hasta 150 caracteres). Déjelo en blanco para usar el predeterminado. Este cuadro está deshabilitado mientras el aviso está desactivado.
+- **Directory Approval Group** -- El grupo que revisa las actualizaciones del directorio de miembros, y las [solicitudes de eliminación de cuenta](../profile/account-deletion.md), antes de que surtan efecto.
+- **Show in Directory** -- Quién puede abrir el directorio de miembros y quién aparece en él: **Admins Only**, **Members and Above** (la opción predeterminada), **Regular Attendees and Above** o **Visitors and Above**. Las personas cuyo estado de membresía esté por debajo del nivel que elija no ven el directorio ni aparecen en él. **Admins Only** cierra el directorio a todos excepto al personal con el permiso People &gt; View (el estado de membresía Staff por sí solo no basta), que siempre puede abrir el directorio y ver a todos, sin importar esta configuración. Los invitados nunca se incluyen, ya que quien se registra en línea por su cuenta comienza como invitado.
+- **Visibility Preference** -- Define el valor predeterminado para toda la iglesia, para los miembros que todavía no han elegido su propia configuración. **Address**, **Phone Number** y **Email** tienen cada uno su propio menú desplegable (todos empiezan en **Members**), con los mismos cinco niveles disponibles en cualquier lugar donde se configure la visibilidad:
+  - **Everyone** -- visible para cualquiera, incluidos los visitantes anónimos
+  - **Members** -- visible solo para personas con un registro de Miembro o de Personal
+  - **Groups Only** -- visible solo para personas que comparten un grupo con esta persona, además del personal
+  - **My Group Leaders and Staff** -- visible solo para los líderes de un grupo al que pertenece esta persona, además del personal
+  - **Staff Only** -- visible solo para el personal (cualquiera cuyo estado de membresía sea Staff, o que tenga el permiso People &gt; View), y para la propia persona
 
-Haga clic en **Guardar** para aplicar. Un mensaje **Guardado** confirma el cambio. Al guardar se actualiza la configuración en caché de la aplicación, así que el cambio se verá la próxima vez que se cargue la pantalla de inicio.
+  "Personal" en estos niveles significa cualquiera cuyo estado de membresía sea Staff o que tenga el permiso People &gt; View. Los cambios de grupo surten efecto de inmediato: quien se une a un grupo, o es nombrado líder de grupo, puede ver los datos de los miembros de ese grupo marcados como **Groups Only** o **My Group Leaders and Staff**, sin necesidad de cerrar sesión y volver a entrar.
 
-### Instrucciones de solicitud de eventos {#event-request-instructions}
+  Los miembros pueden cambiar estos valores predeterminados para su propio registro desde la pestaña **Privacy** de su perfil en la PWA de B1.church; vea [Editar su perfil](/docs/b1-church/getting-started/me-page).
+- **Minimum Age for Private Messages** -- Un control de protección infantil. B1 no abrirá una conversación privada **nueva** cuando cualquiera de las dos personas sea menor de esta edad, según su fecha de nacimiento (si no hay fecha de nacimiento registrada, se usa el rol del hogar como alternativa). Las personas menores de esa edad siguen totalmente visibles en el directorio; solo se bloquea la mensajería directa, en **ambos sentidos**, para todos, incluido el personal. Las conversaciones grupales y los mensajes a los padres de un niño siguen funcionando. Las opciones son Off, 13, 16 o 18; el valor predeterminado es **18**. Las conversaciones existentes no se ven afectadas. Para bloquear los mensajes privados de una persona concreta, sea cual sea su edad, marque **Disable private messages** en el formulario de [Datos personales](../people/adding-people.md#editing-details) de esa persona; esto funciona incluso si esta configuración está en Off.
 
-Los miembros que abren **Solicitar un evento** en la app (consulte [Solicitar eventos y salas](../../b1-church/events/requesting-events.md)) ven una breve nota en la parte superior de la página. Por defecto dice *"El personal aprobará cada sala y elemento."* La opción **Página de solicitud de eventos** de la página Portal de miembros (`/mobile/b1-mobile`) le permite reemplazarla:
+:::tip
+Como la verificación de edad mínima depende de las fechas de nacimiento, asegúrese de que estén completas para los niños de su congregación. Esta configuración pertenece a la misma familia de controles de protección infantil que los [controles de seguridad del registro de asistencia](../attendance/checkin-safety.md).
+:::
 
-- **Instrucciones de solicitud de eventos** -- Su propio texto, de hasta 1,000 caracteres, que se muestra en lugar del predeterminado. Úselo para las pautas de reserva, cuánta anticipación necesita o las condiciones que los miembros aceptan al solicitar. Déjelo en blanco para conservar la frase predeterminada.
+### Aviso de inicio de sesión en la pantalla de inicio
 
-Haga clic en **Guardar** para aplicar. Las solicitudes en sí se revisan en [Aprobaciones del calendario](../calendars/approvals.md).
+Los visitantes que abren la [pantalla de inicio](/docs/b1-church/getting-started/navigating#home) de la app sin iniciar sesión ven un breve aviso -- de forma predeterminada, *"Inicia sesión para ver tus grupos, donaciones y más."* -- junto a un botón **Sign In**. La configuración **Home screen sign-in prompt** de la misma página del Portal de miembros (`/mobile/b1-mobile`) le permite cambiarlo:
 
-### Fichas de la pantalla de inicio {#home-screen-tiles}
+- **Show sign-in prompt on the app home screen** -- Desactive esta opción para ocultar tanto el aviso como el botón **Sign In** de la pantalla de inicio. Los visitantes aún pueden iniciar sesión desde el menú de la app.
+- **Sign-in prompt text** -- Reemplace el texto predeterminado por su propio mensaje (hasta 150 caracteres). Déjelo en blanco para usar el texto predeterminado. Este cuadro se desactiva mientras el aviso esté apagado.
 
-Las pestañas que tienen una foto (consulte **Imagen** en [Agregar una pestaña nueva](#adding-a-new-tab)) aparecen en la [pantalla de inicio](/docs/b1-church/getting-started/navigating#home) de la aplicación como fichas con foto, en una sección encabezada con el nombre de su iglesia. Esto incluye una pestaña de Versículo del día, si le asigna una foto. Las pestañas con foto también siguen apareciendo en la barra de pestañas.
+Haga clic en **Save** para aplicar los cambios. Un mensaje **Saved** confirma el cambio. Al guardar se actualiza la configuración en caché de la app, así que el cambio se verá la próxima vez que se cargue la pantalla de inicio.
 
-La opción **Fichas de la pantalla de inicio** de la misma página Portal de miembros (`/mobile/b1-mobile`) controla cómo se distribuyen esas fichas. Elija un **Diseño**:
+### Instrucciones para solicitar eventos {#event-request-instructions}
 
-- **Cuadrícula** -- Dos fichas por fila (el valor predeterminado). Cuando la cantidad de fichas es impar, la primera ocupa todo el ancho.
-- **Fila deslizable** -- Una fila de fichas que los miembros deslizan hacia los lados.
-- **Deslizable (automático)** -- La misma fila deslizable, pero que también se mueve sola, avanzando una ficha aproximadamente cada cuatro segundos y volviendo a la primera ficha después de la última. Se pausa mientras un miembro toca, pasa el cursor sobre la fila o navega a ella con el teclado, y se reanuda unos segundos después. En los dispositivos con la opción de reducir movimiento activada, la fila permanece fija y funciona como **Fila deslizable**.
-- **Lista** -- Una lista con una pequeña miniatura de foto junto al nombre de cada pestaña.
-- **Cuadrícula y lista** -- Las tres primeras pestañas con foto en cuadrícula, con la primera ocupando todo el ancho, y las tres siguientes listadas debajo con una pequeña miniatura junto a cada nombre. Cuando hay más de tres, el encabezado de la sección muestra un enlace **Todas** que abre la página **Más** de la aplicación, que enumera todas las pestañas.
-- **Deslizable (automático) y lista** -- Todas las pestañas con foto en la fila de avance automático descrita arriba, con las tres primeras también listadas debajo, y el mismo enlace **Todas** cuando hay más de tres.
+Los miembros que abren **Request an Event** en la app (vea [Solicitar eventos y salas](../../b1-church/events/requesting-events.md)) ven una breve nota en la parte superior de la página. De forma predeterminada dice *"Staff will approve each room and item."* La configuración **Event request page** de la página del Portal de miembros (`/mobile/b1-mobile`) le permite reemplazarla:
 
-En ambos diseños deslizables, cuando hay más fichas de las que caben en la pantalla, aparece una fila de puntos debajo de las fichas, uno por cada ficha, con el punto de la ficha actual relleno. Los miembros pueden tocar un punto para ir a esa ficha.
+- **Event request instructions** -- Su propio texto, de hasta 1,000 caracteres, que se muestra en lugar del predeterminado. Úselo para pautas de reserva, cuánta anticipación necesita o las condiciones que los miembros aceptan al solicitar. Déjelo en blanco para conservar la frase predeterminada.
 
-Haga clic en **Guardar** para aplicar.
+Haga clic en **Save** para aplicar los cambios. Las solicitudes en sí se revisan en [Aprobaciones de calendario](../calendars/approvals.md).
 
-### Secciones de la pantalla de inicio {#home-screen-sections}
+### Mosaicos de la pantalla de inicio
 
-Los miembros con sesión iniciada siempre ven su propio historial de asistencia y los formularios enviados en la [página Yo](/docs/b1-church/getting-started/me-page). Los interruptores de **Secciones de la pantalla de inicio** de la misma página Portal de miembros (`/mobile/b1-mobile`) pueden mostrarlos también en la pantalla de inicio:
+Las pestañas que tienen foto (vea **Image** en [Agregar una nueva pestaña](#adding-a-new-tab)) aparecen en la [pantalla de inicio](/docs/b1-church/getting-started/navigating#home) de la app como mosaicos de foto, en una sección con el nombre de su iglesia como encabezado. Esto incluye una pestaña Verse of the Day, si le asigna una foto. Las pestañas con foto también siguen apareciendo en la barra de pestañas.
 
-- **Mostrar Mi asistencia en inicio** -- Agrega una sección **Mi asistencia** con cuántas veces asistió el miembro en los últimos 90 días, sus dos visitas más recientes y un enlace **Historial** a su lista completa de asistencia.
-- **Mostrar Mis formularios en inicio** -- Agrega una sección **Mis formularios** con los dos envíos de formularios más recientes del miembro y un enlace **Todos los formularios**.
+La configuración **Home screen tiles** de la misma página del Portal de miembros (`/mobile/b1-mobile`) controla la disposición de esos mosaicos. Elija un **Layout**:
+
+- **Grid** -- Dos mosaicos por fila (la opción predeterminada). Cuando la cantidad de mosaicos es impar, el primero ocupa todo el ancho.
+- **Scrolling row** -- Una fila de mosaicos que los miembros deslizan hacia los lados.
+- **Scrolling (automatic)** -- La misma fila deslizable, pero que además se mueve sola, avanzando un mosaico cada cuatro segundos y volviendo al primero después del último. Se pausa cuando un miembro la toca, pasa el cursor sobre ella o entra en ella con el tabulador, y se reanuda unos segundos después. En dispositivos con la opción de reducir movimiento activada, la fila permanece quieta y funciona como **Scrolling row**.
+- **List** -- Una lista con una pequeña miniatura de foto junto al nombre de cada pestaña.
+- **Grid and list** -- Las tres primeras pestañas con foto en forma de cuadrícula, con el primer mosaico ocupando todo el ancho, y las tres siguientes en una lista debajo con una pequeña miniatura junto a cada nombre. Cuando hay más de tres, el encabezado de la sección muestra un enlace **All** que abre la página **More** de la app, que enumera todas las pestañas.
+- **Scrolling (automatic) and list** -- Todas las pestañas con foto en la fila que avanza sola descrita arriba, con las primeras tres también listadas debajo, y el mismo enlace **All** cuando hay más de tres.
+
+En ambos diseños deslizables, cuando hay más mosaicos de los que caben en la pantalla, aparece una fila de puntos debajo de los mosaicos, uno por mosaico, con el punto del mosaico actual relleno. Los miembros pueden tocar un punto para ir directamente a ese mosaico.
+
+Haga clic en **Save** para aplicar los cambios.
+
+### Secciones de la pantalla de inicio
+
+Los miembros con sesión iniciada siempre ven su propio historial de asistencia y los formularios enviados en la [página Me](/docs/b1-church/getting-started/me-page). Los interruptores **Home screen sections** de la misma página del Portal de miembros (`/mobile/b1-mobile`) pueden mostrarlos también en la pantalla de inicio:
+
+- **Show My Attendance on Home** -- Agrega una sección **My Attendance** con la cantidad de veces que el miembro asistió en los últimos 90 días, sus dos visitas más recientes y un enlace **History** a su lista completa de asistencia.
+- **Show My Forms on Home** -- Agrega una sección **My Forms** con los dos envíos de formularios más recientes del miembro y un enlace **All forms**.
 
 Ambas están desactivadas de forma predeterminada. Una sección solo aparece para los miembros que han iniciado sesión y tienen al menos un registro que mostrar.
 
-- **Mostrar Noticias en inicio** -- Agrega una sección **Noticias** justo debajo del saludo, que muestra sus cinco entradas publicadas más recientes del [blog](../website/blog.md) como tarjetas con foto en una fila que se desplaza sola. Al tocar una tarjeta se abre la entrada completa dentro de la aplicación, y un enlace **Todas las noticias** lista sus entradas recientes (consulte [Noticias](/docs/b1-church/content/news) para la vista de los miembros). Una vez activada, **Solo esta categoría** le permite elegir una categoría de blog (por ejemplo, *Anuncios*) para que solo aparezcan esas entradas; déjela en **Todas las entradas** para mostrar todo. Las noticias se muestran a todos los que abren la aplicación, con sesión iniciada o no, porque las entradas del blog son públicas en su sitio web. Está desactivada de forma predeterminada y solo aparece cuando tiene al menos una entrada publicada.
+- **Show News on Home** -- Agrega una sección **News** justo debajo del saludo, que muestra sus cinco publicaciones de [blog](../website/blog.md) más recientes como tarjetas con foto, en una fila que se desplaza sola. Al tocar una tarjeta se abre la publicación completa dentro de la app, y un enlace **All news** muestra sus publicaciones recientes (vea [Noticias](/docs/b1-church/content/news) para la vista del miembro). Una vez activada, **Only this category** le permite elegir una categoría de blog (por ejemplo, *Announcements*) para mostrar solo esas publicaciones; déjelo en **All posts** para mostrar todas. Las noticias se muestran a todos los que abren la app, con sesión iniciada o no, porque las publicaciones del blog son públicas en su sitio web. Está desactivada de forma predeterminada y solo aparece cuando tiene al menos una publicación publicada.
 
-Haga clic en **Guardar** para aplicar.
+### Verse of the Day {#verse-of-the-day}
+
+Active **Add church name to shared Verse of the Day images** para colocar el nombre de su iglesia en la parte inferior de la imagen de [Verse of the Day](/docs/b1-church/content/verse-of-the-day) cada vez que alguien la comparta o descargue desde la app o su sitio web. Está desactivada de forma predeterminada.
+
+Haga clic en **Save** para aplicar los cambios.
 
 ## Notificaciones push {#push-notifications}
 
-**Móvil > Notificaciones push** (`/mobile/notifications`) envía o programa una notificación push a las personas que tienen instalada la aplicación B1 con las notificaciones activadas. Necesita **Editar contenido** para enviar a todos, o **Editar miembros de grupos** para enviar a un grupo.
+**Mobile > Push Notifications** (`/mobile/notifications`) envía o programa una notificación push a las personas que tienen instalada la app de B1 con las notificaciones activadas. Necesita **Editar contenido** para enviar a todos, o **Editar miembros del grupo** para enviar a un grupo.
 
-1. Haga clic en **Enviar notificación**.
-2. Elija la **Audiencia**: **Todos con la aplicación**, o uno de sus grupos. B1 muestra cuántas personas alcanzará la notificación y cuántas tienen las push desactivadas; usted queda excluido de sus propias notificaciones push.
-3. Escriba un **Título** (de hasta 80 caracteres) y un **Mensaje** (de hasta 240 caracteres), y opcionalmente un **Enlace para abrir o URL del folleto** (una dirección `https` o una ruta dentro de la app como `/groups`) y una **URL de imagen** (una dirección `https`), los mismos campos que una [notificación de grupo](../groups/group-members.md#sending-push-notifications-to-group-members). Una vista previa debajo de los campos muestra cómo se leerá la notificación.
-4. En **Cuándo**, deje **Enviar ahora**, o elija **Programar para más tarde** y seleccione una hora futura de **Enviar a las**.
-5. Haga clic en **Enviar notificación** (o en **Programar notificación**).
+1. Haga clic en **Send Notification**.
+2. Elija la **Audience**: **Everyone with the app**, o uno de sus grupos. B1 muestra cuántas personas recibirá la notificación y cuántas la tienen desactivada; usted queda excluido de sus propias notificaciones push.
+3. Escriba un **Title** (hasta 80 caracteres) y un **Message** (hasta 240 caracteres), y opcionalmente una **Open link or flyer URL** (una dirección `https` o una ruta dentro de la app, como `/groups`) y una **Image URL** (una dirección `https`), los mismos campos que en una [notificación de grupo](../groups/group-members.md#sending-push-notifications-to-group-members). Una vista previa debajo de los campos muestra cómo se leerá la notificación.
+4. En **When**, deje **Send now**, o elija **Schedule for later** y seleccione una hora futura en **Send at**.
+5. Haga clic en **Send Notification** (o **Schedule Notification**).
 
-La página enumera las notificaciones **Programadas** (con **Editar**, **Enviar ahora** y **Cancelar** en cada una; al editar una puede cambiar su texto, enlaces y hora, pero no su **Audiencia**, y el botón dice **Guardar cambios**) y las **Recientes** con su estado, como *Enviada: 12 de 15*, *Cancelada* o *No enviada (pasó la hora de envío)*. Haga clic en **Quitar** para retirar de la lista una notificación terminada, o en **Borrar todo** para quitar todas las enviadas, fallidas y canceladas. Las horas se muestran en la [zona horaria](./church-settings.md#time-zone) de su iglesia, o en la de su computadora si la iglesia no tiene ninguna configurada. Quién recibe una notificación programada se calcula de nuevo cuando se envía.
+La página muestra las notificaciones **Scheduled** (con **Edit**, **Send now** y **Cancel** en cada una; al editar una, puede cambiar su texto, enlaces y hora, pero no su **Audience**, y el botón dice **Save Changes**) y las notificaciones **Recent** con su estado, como *Sent: 12 of 15*, *Cancelled* o *Missed (the send time passed)*. Haga clic en **Remove** para quitar de la lista una notificación terminada, o en **Clear all** para quitar todas las enviadas, fallidas y canceladas. Las horas se muestran en la [zona horaria](./church-settings.md#time-zone) de su iglesia, o en la de su computadora si la iglesia no tiene una configurada. Quién recibe una notificación programada se determina de nuevo en el momento del envío.
 
-Si una notificación lleva más de 30 minutos de retraso cuando B1 intenta enviarla, se marca como *No enviada* y no se envía; si falla tres veces, muestra *Fallida* con el error. Quitar una notificación de la lista no la retira de quienes ya la recibieron. Cuando una push no tiene enlace, al tocarla se abre la lista de notificaciones de la aplicación en el caso de una push para toda la iglesia, o la página del grupo en el caso de una push de grupo. Los miembros que desactivaron **Anuncios de la iglesia** en sus [preferencias de notificación](../../b1-church/getting-started/notification-preferences.md) no reciben estas push, sea que se envíen a todos o a un grupo.
+Si una notificación se intenta enviar con más de 30 minutos de retraso, B1 la marca como *Missed* y no la envía; si falla tres veces, muestra *Failed* con el error. Quitar una notificación de la lista no la retira de las personas que ya la recibieron. Cuando una push no tiene enlace, al tocarla se abre la lista de notificaciones de la app en el caso de una push para toda la iglesia, o la página del grupo en el caso de una push de grupo. Los miembros que desactivaron **Church Announcements** en sus [preferencias de notificación](../../b1-church/getting-started/notification-preferences.md) no reciben estas notificaciones, ya vayan a todos o a un grupo.
 
 ## Dónde aparecen estas pestañas {#where-these-tabs-appear}
 
-Las pestañas que configura aquí se muestran en la **PWA de B1.church** que sus miembros instalan desde cualquier página de `https://yourchurchname.b1.church`. Los cambios que haga en esta página se reflejan la próxima vez que un miembro abra la aplicación.
+Las pestañas que configura aquí se muestran en la **PWA de B1.church** que sus miembros instalan desde cualquier página de `https://yourchurchname.b1.church`. Los cambios que haga en esta página se reflejan la próxima vez que un miembro abra la app.
 
-En un teléfono, la barra de pestañas inferior muestra **Inicio**, hasta tres de sus pestañas y **Más**; en una computadora, el encabezado muestra hasta cinco. Las pantallas integradas (como Sermones, Donaciones o Grupos) reciben primero sus espacios, y las pestañas de **Página interna** ocupan los espacios que sobren. Las pestañas de **URL externa** y de **Versículo del día** nunca obtienen un espacio. Todas las pestañas, incluidas las que no caben, aparecen en la página **Más** de la aplicación.
+En un teléfono, la barra de pestañas inferior muestra **Home**, hasta tres de sus pestañas y **More**; en una computadora, el encabezado muestra hasta cinco. Las pantallas integradas (como Sermons, Giving o Groups) reciben primero sus espacios, y las pestañas **Internal Page** ocupan los espacios que queden libres. Las pestañas **External URL** y **Verse of the Day** nunca ocupan un espacio. Todas las pestañas, incluidas las que no caben, aparecen en la página **More** de la app.
 
-Las pestañas colocadas dentro de una pestaña de **Carpeta** son la excepción: solo aparecen en la pantalla de la propia carpeta, que los miembros abren al tocarla. Esa pantalla muestra cada pestaña que tiene imagen como un banner de foto a todo el ancho, y debajo se enumeran las pestañas sin imagen. Una carpeta que no contiene pestañas visibles para un miembro se oculta para ese miembro. Consulte [Pestañas de carpeta](../../b1-church/getting-started/navigating.md#folder-tabs). Consulte [Navegar por B1App](../../b1-church/getting-started/navigating.md) para ver lo que ven los miembros.
+Las pestañas colocadas dentro de una pestaña **Folder** son la excepción: solo aparecen en la pantalla de la propia carpeta, que los miembros abren tocándola. Esa pantalla muestra cada pestaña que tiene imagen como un banner de foto a todo el ancho, y las pestañas sin imagen aparecen listadas debajo. Una carpeta que no contiene pestañas visibles para un miembro se oculta para ese miembro. Vea [Pestañas de carpeta](../../b1-church/getting-started/navigating.md#folder-tabs). Vea [Navegar por B1App](../../b1-church/getting-started/navigating.md) para saber qué ven los miembros.
 
-## Próximos pasos {#next-steps}
+## Próximos pasos
 
-- [Configuración de la iglesia](./church-settings.md) -- Configure la información y la marca de su iglesia
+- [Configuración de la iglesia](./church-settings.md) -- Configure la información de su iglesia y su identidad visual
 - [Roles y permisos](./roles-permissions.md) -- Administre el acceso de su equipo
-- [Registro de entrada](../attendance/check-in.md) -- La página **Registro de entrada de B1**: registro de invitados por QR, el anuncio de registro de entrada y el tema del kiosco
-- [Etiquetas de registro de entrada](../attendance/labels.md) -- Diseñe las etiquetas y los comprobantes de recogida que imprime el kiosco
+- [Registro de asistencia](../attendance/check-in.md) -- La página **B1 CheckIn**: registro de invitados por código QR, anuncio de registro y tema del quiosco
+- [Etiquetas de registro](../attendance/labels.md) -- Diseñe las etiquetas de nombre y los comprobantes de recogida que imprime el quiosco
 - [Solicitar eventos y salas](../../b1-church/events/requesting-events.md) -- Lo que ven los miembros en la página Solicitar un evento

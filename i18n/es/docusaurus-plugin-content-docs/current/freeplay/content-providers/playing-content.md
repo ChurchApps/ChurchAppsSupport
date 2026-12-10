@@ -1,79 +1,82 @@
 ---
 title: "Reproducir contenido"
-description: "Controla FreePlay con el remoto: pausa, salta diapositivas y videos, ve a cualquier mensaje y sal del reproductor desde proveedor, plan o descargas."
+description: "Controle FreePlay con el control remoto del televisor: pause, salte diapositivas y videos, vaya a cualquier mensaje y salga del reproductor desde contenido de proveedores, planes o descargas."
 ---
 
 # Reproducir contenido
 
 <div class="article-intro">
 
-El reproductor de FreePlay ocupa toda la pantalla y está diseñado para los mandos a distancia de los televisores. Reproduce vídeos y diapositivas de imagen de un proveedor, de una lección descargada, de un plan o de tu carpeta de anuncios, y avanza por ellos automáticamente o a tu ritmo.
+El reproductor de FreePlay ocupa toda la pantalla y está diseñado para los controles remotos de televisores. Reproduce videos y diapositivas de imágenes de un proveedor, de una lección descargada, de un plan o de su carpeta de anuncios, y avanza por ellos por sí solo o a su propio ritmo.
 
 </div>
 
 <div class="prereqs">
-<h4>Antes de empezar</h4>
+<h4>Antes de comenzar</h4>
 
-- Elige algo para reproducir. Consulta [Explorar y descargar contenido](./browsing-content.md), [Modo plan](../plan-mode/index.md) o [Anuncios](./announcements.md)
-- Pulsa **Iniciar** para abrir el reproductor
+- Elija algo para reproducir. Consulte [Explorar y descargar contenido](./browsing-content.md), [Modo de plan](../plan-mode/index.md) o [Anuncios](./announcements.md)
+- Presione **Start** para abrir el reproductor
 
 </div>
 
 :::info
-Las pantallas vinculadas a un calendario usan un reproductor programado independiente con controles ligeramente distintos. Consulta [Reproducción programada en el televisor](../scheduled-mode/scheduled-playback.md).
+Las pantallas vinculadas a un calendario usan un reproductor programado distinto, con controles ligeramente diferentes. Consulte [Reproducción programada en el televisor](../scheduled-mode/scheduled-playback.md).
 :::
 
 ## Controles del reproductor
 
-Usa el mando a distancia del televisor para controlar la reproducción:
+Use el control remoto de su televisor para controlar la reproducción:
 
-| Botón del mando | Acción |
+| Botón del control remoto | Acción |
 |---|---|
-| **Seleccionar / Reproducir-Pausa** | Pausar o reanudar |
-| **Flecha derecha** | Saltar a la siguiente diapositiva o vídeo |
-| **Flecha izquierda** | Volver a la diapositiva o vídeo anterior |
-| **Avance rápido** | Saltar 10 segundos hacia delante en un vídeo. En una diapositiva, ir al siguiente elemento |
-| **Rebobinar** | Retroceder 10 segundos en un vídeo. En una diapositiva, ir al elemento anterior |
-| **Flecha arriba** | Abrir **Seleccionar un mensaje** para saltar a un elemento concreto |
-| **Abajo / Atrás** | Salir del reproductor |
-| **Anterior / Info** | También salir del reproductor, en mandos que tienen estos botones |
+| **Select / Play-Pause** | Pausar o reanudar |
+| **Pause / Play** | Pausar o reanudar en controles remotos con botones separados de Play y Pause (como los de Google TV y los controles HDMI-CEC) |
+| **Flecha derecha** | Saltar a la siguiente diapositiva o video |
+| **Flecha izquierda** | Volver a la diapositiva o video anterior |
+| **Fast Forward** | Avanzar 10 segundos en un video. En una diapositiva, ir al siguiente elemento |
+| **Rewind** | Retroceder 10 segundos en un video. En una diapositiva, ir al elemento anterior |
+| **Flecha arriba** | Abrir **Jump to an Item** para saltar a un elemento específico |
+| **Down / Back** | Salir del reproductor |
+| **Previous / Info** | También salen del reproductor, en controles remotos que tengan estos botones |
 
-Pulsar la **Flecha izquierda** en el primer elemento también sale del reproductor, y lo mismo ocurre al saltar más allá del último elemento, salvo que el contenido se repita en bucle.
+Si presiona la **flecha izquierda** en el primer elemento, también se sale del reproductor, y lo mismo ocurre si avanza más allá del último elemento, a menos que el contenido esté en bucle.
 
 :::tip
-También puedes usar gestos en mandos con pantalla táctil. Desliza a la izquierda para avanzar, a la derecha para retroceder, hacia abajo para abrir **Seleccionar un mensaje** y hacia arriba para salir del reproductor.
+También puede deslizar el dedo en controles remotos táctiles. Deslice a la izquierda para avanzar, a la derecha para retroceder, hacia abajo para abrir **Jump to an Item**, y hacia arriba para salir del reproductor.
 :::
 
-## Vídeos y diapositivas
+## Videos y diapositivas
 
-Cuando pausas un vídeo, aparecen un icono de pausa y una barra de progreso sobre él, y permanecen hasta que reanudas. Una diapositiva en pausa simplemente se queda en pantalla. Pulsa **Seleccionar** o **Reproducir-Pausa** de nuevo para reanudar.
+Cuando pausa un video o una diapositiva, aparece un indicador de pausa (con una barra de progreso en los videos) y permanece hasta que reanude. Presione **Select**, **Play-Pause** o **Play** para reanudar.
 
-Los vídeos pasan al siguiente elemento cuando terminan. Un vídeo configurado para repetirse se reproduce en bucle hasta que saltas a otro elemento. Después del último elemento, el reproductor sale, salvo que el contenido esté configurado para repetirse, como ocurre con los [anuncios](./announcements.md).
+Si **Show Slide Titles** está activado en **Settings**, el título de cada nueva diapositiva o video aparece brevemente como una notificación en la esquina superior izquierda cuando se carga. La primera vez que abre el reproductor, FreePlay también muestra brevemente una tarjeta de consejo **Player Controls** en la parte inferior de la pantalla (puede volver a verla en cualquier momento desde **Settings > Reset Tutorials**).
 
-Las diapositivas de imagen avanzan solas después de unos segundos (5 segundos, salvo que el proveedor establezca su propio tiempo). Pulsa la **Flecha derecha** para avanzar antes, o pausa para mantener una diapositiva en pantalla.
+Los videos pasan al siguiente elemento cuando terminan. Un video configurado para repetirse se reinicia hasta que salte hacia adelante. Después del último elemento, el reproductor se cierra a menos que el contenido esté configurado para repetirse, como ocurre con los [anuncios](./announcements.md).
 
-Si un archivo tarda más de un segundo en abrirse, FreePlay muestra **Cargando vídeo...** o **Cargando imagen...**. Un archivo que no se abre muestra **Error al cargar el vídeo** o **Error al cargar la imagen** con **Saltando al siguiente elemento...**, y FreePlay avanza después de unos segundos. Consulta [Solucionar problemas de FreePlay](../getting-started/troubleshooting.md#video-failed-to-load-or-image-failed-to-load).
+Las diapositivas de imagen avanzan por sí solas después de unos segundos (5 segundos, a menos que el proveedor establezca su propio tiempo). Presione la **flecha derecha** para avanzar antes, o pause para mantener una diapositiva en pantalla.
 
-## Seleccionar un mensaje
+Si un archivo tarda más de un segundo en abrirse, FreePlay muestra **Loading video...** o **Loading image...**. Un archivo que no se abre muestra **Video failed to load** o **Image failed to load** con **Skipping to next item...**, y FreePlay avanza después de unos segundos. Consulte [Solución de problemas de FreePlay](../getting-started/troubleshooting.md#video-failed-to-load-or-image-failed-to-load).
 
-Pulsa **Arriba** durante la reproducción para abrir **Seleccionar un mensaje**. Muestra todos los elementos con una miniatura y un título, de tres en tres por fila, y marca el que se está reproduciendo con una insignia verde **REPRODUCIENDO AHORA**. El resaltado empieza en el elemento actual. Desplázate hasta cualquier elemento y pulsa **Seleccionar** para saltar directamente a él. Pulsa **Atrás** para cerrarlo sin cambiar nada.
+## Saltar a un elemento
 
-La reproducción se detiene mientras **Seleccionar un mensaje** está abierto. Al cerrarlo con **Atrás**, el elemento actual vuelve a empezar desde el principio.
+Presione **Arriba** durante la reproducción para abrir **Jump to an Item**. Muestra todos los elementos con una miniatura y un título, tres por fila, y marca el que se está reproduciendo con una insignia verde **NOW PLAYING**. El resaltado comienza en el elemento actual. Muévase a cualquier elemento y presione **Select** para saltar directamente a él. Presione **Back** para cerrarlo sin cambiar nada.
+
+La reproducción se detiene mientras **Jump to an Item** está abierto. Cuando lo cierra con **Back**, el elemento actual comienza de nuevo desde el principio.
 
 ## Salir del reproductor
 
-Pulsa **Abajo** o **Atrás** en el mando para salir del reproductor. A dónde vuelves depende de lo que estabas reproduciendo:
+Presione **Down** o **Back** en el control remoto para salir del reproductor. El destino depende de lo que estaba reproduciendo:
 
-- **Contenido de un proveedor** - Vuelves al explorador de contenido, en la carpeta que contiene lo que reproducías
-- **Un plan** - Vuelves a la pantalla de descarga del plan. Consulta [Reproducir el plan de hoy](../plan-mode/playing-todays-plan.md)
-- **Una descarga o anuncios** - Vuelves a la pantalla **Descargas**
+- **Contenido de proveedor**: vuelve al explorador de contenido, en la carpeta que contiene lo que estaba reproduciendo
+- **Un plan**: vuelve a la pantalla de descarga del plan. Consulte [Reproducir el plan de hoy](../plan-mode/playing-todays-plan.md)
+- **Una descarga o anuncios**: vuelve a la pantalla **Downloads**
 
 :::info
-La pantalla permanece activa mientras el reproductor está abierto, para que el televisor no entre en suspensión en medio de una lección.
+La pantalla permanece activa mientras el reproductor está abierto, así que el televisor no se apaga en medio de una lección.
 :::
 
 ## Artículos relacionados
 
-- **[Explorar y descargar contenido](./browsing-content.md)** - Encuentra contenido y descárgalo para reproducirlo sin conexión
-- **[Descargas y almacenamiento](../getting-started/downloads-and-storage.md)** - Reproduce o elimina lo que está guardado en el televisor
-- **[Reproducción programada en el televisor](../scheduled-mode/scheduled-playback.md)** - Controles del mando para las pantallas que siguen un calendario
+- **[Explorar y descargar contenido](./browsing-content.md)**: encuentre contenido y descárguelo para reproducirlo sin conexión
+- **[Descargas y almacenamiento](../getting-started/downloads-and-storage.md)**: reproduzca o elimine lo que está guardado en el televisor
+- **[Reproducción programada en el televisor](../scheduled-mode/scheduled-playback.md)**: controles remotos para las pantallas que siguen un calendario

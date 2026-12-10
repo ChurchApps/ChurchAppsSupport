@@ -1,68 +1,74 @@
 ---
-title: "Paghahanap ng mga Tao"
-description: "Hanapin ang directory ng mga tao sa B1 Admin ayon sa pangalan, mag-sort at pumili ng mga column sa table view, bumuo ng filter gamit ang Advanced Search, at mag-export ng mga tugma bilang CSV."
+title: "Paghahanap ng Mga Tao"
+description: "Hanapin ang mga tao sa People directory ng B1 Admin ayon sa pangalan, mag-sort at pumili ng column sa table view, gumawa ng filter gamit ang Advanced Search, at i-export ang mga tugma sa CSV."
 ---
 
-# Paghahanap ng mga Tao
+# Paghahanap ng Mga Tao
 
 <div class="article-intro">
 
-Ipinapakita ng pahinang **People** ang directory ng iyong simbahan bilang listahan ng household na maaaring hanapin, o bilang table ng mga indibidwal na maaaring i-sort. Mabilis mong mahahanap ang sinumang nasa iyong kongregasyon, mapipili kung anong impormasyon ang ipapakita, at mae-export ang iyong mga resulta. Mahalaga ang mahusay na paghahanap sa pang-araw-araw na administrasyon ng simbahan, gaya ng pag-follow up sa mga bisita, paghahanda ng listahan ng contact, at pamamahala ng mga record ng miyembro.
+Ipinapakita ng **People** page ang directory ng simbahan mo bilang listahan ng mga household na maaaring hanapin, o bilang table na maaaring i-sort ng mga indibidwal na tao. Mabilis mong mahahanap ang sinumang kasapi ng kongregasyon, mapipili kung anong impormasyon ang ipapakita, at maie-export ang iyong mga resulta. Mahalaga ang mabilis na paghahanap sa pang-araw-araw na pamamahala ng simbahan, gaya ng pag-follow up sa mga bisita, paghahanda ng listahan ng kontak, at pamamahala ng member record.
 
 </div>
 
-## Training Video {#training-video}
+## Training Video
 
-<YouTube id="7Y-tN9RmnDQ" title="Paghahanap ng mga Tao at Pagbuo ng mga Listahan sa B1" next="Custom Fields, Bulk Editing, at Exporting sa B1" nextUrl="/docs/b1-admin/settings/custom-fields" />
+<YouTube id="7Y-tN9RmnDQ" title="Searching People and Building Lists in B1" next="Custom Fields, Bulk Editing, and Exporting in B1" nextUrl="/docs/b1-admin/settings/custom-fields" />
 
 <div class="prereqs">
 <h4>Bago Ka Magsimula</h4>
 
-- Kailangan mo ng aktibong B1 Admin account na may pahintulot na tingnan ang mga tao. Tingnan ang [Roles & Permissions](roles-permissions.md) kung hindi ka sigurado sa antas ng access mo.
-- Dapat may mga tao na sa directory ng iyong simbahan. Kung wala ka pang nadagdag, tingnan ang [Adding People](adding-people.md) o [Importing Data](importing-data.md).
+- Kailangan mo ng aktibong B1 Admin account na may pahintulot na tingnan ang mga tao. Tingnan ang [Roles & Permissions](roles-permissions.md) kung hindi ka sigurado sa iyong antas ng access.
+- Dapat may laman ang directory ng simbahan mo. Kung wala ka pang naidadagdag na tao, tingnan ang [Adding People](adding-people.md) o [Importing Data](importing-data.md).
 
 </div>
 
-## Mga View ng Household at Table {#households-and-table-views}
+## Mga Household at Table View
 
-Nakalista ayon sa **household** ang directory sa pahinang People, pinagpapangkat alpabetikal. Ipinapakita ng bawat hilera ang mga larawan ng household, ang pangalan nito (halimbawa, "The Smith Family"), at ang mga pangalan ng lahat ng nasa loob nito. I-click ang isang household para buksan ang profile ng head of household, o i-click ang pangalan ng sinumang miyembro para buksan ang taong iyon. May bilang sa itaas ng listahan na nagpapakita kung ilang household at tao ang ipinapakita.
+Inililista ng People page ang directory mo ayon sa **household**, nakaayos nang alpabeto. Ipinapakita ng bawat row ang mga larawan ng household, pangalan nito (halimbawa, "The Smith Family"), at ang mga pangalan ng lahat ng nasa loob nito. I-click ang isang household para buksan ang profile ng head of household, o i-click ang pangalan ng sinumang miyembro para buksan ang taong iyon. Sa itaas ng listahan, may bilang na nagpapakita kung ilang household at tao ang kasalukuyang nakikita.
 
-Gamitin ang toggle na **View as** sa itaas ng listahan para lumipat sa pagitan ng **Households** at **Table**. Isang tao bawat hilera ang view na **Table** at dito ka makakapag-sort at makakapili ng mga column (tingnan sa ibaba). Tinatandaan ng B1 ang iyong pinili sa device na iyon.
+Gamitin ang **View as** toggle sa itaas ng listahan para lumipat sa pagitan ng **Households** at **Table**. Naglilista ang **Table** view ng isang tao sa bawat row, at dito ka maaaring mag-sort at pumili ng column (tingnan sa ibaba). Tinatandaan ng B1 ang pinili mo sa device na iyon.
 
-Sa view na **Table**, lumalabas ang membership status ng bawat tao sa ilalim ng kanilang pangalan, at bawat isa sa pitong status ay may sariling kulay, ang parehong kulay na ginagamit sa profile ng tao. Ang sinumang may household role na **Child** ay nagpapakita rin ng tag na **Child** sa tabi ng status. Para markahan ang isang tao bilang bata, itakda ang kanilang role sa [household panel](./adding-people.md#managing-households) sa kanilang profile.
+Sa **Table** view, lumalabas sa ilalim ng pangalan ng tao ang kanyang membership status, at ang bawat isa sa pitong status ay may sariling kulay, ang parehong kulay na ginagamit sa profile ng tao. Ang sinumang may household role na **Child** ay nagpapakita rin ng **Child** tag sa tabi ng status. Para markahan ang isang tao bilang bata, itakda ang kanyang role sa [household panel](./adding-people.md#managing-households) sa kanyang profile.
 
-Bilang default, ang pahina ay nagla-load ng unang bahagi ng iyong directory. Kung may higit pang tao, i-click ang **Show All Members** sa ilalim ng listahan para i-load ang lahat.
+Bilang default, inilo-load ng page ang unang bahagi ng directory mo. Kung mas marami ka pang tao, i-click ang **Show All Members** sa ilalim ng listahan para i-load ang lahat.
 
-## Mabilisang Paghahanap {#quick-search}
+### Mga Inactive at Deceased na Tao
 
-Hinahayaan ka ng kahon na **Find a household or person** sa itaas ng pahinang People na maghanap ng mga miyembro nang real time:
+Ang mga taong may membership status na **Inactive** o **Deceased** ay hindi kasama sa People page bilang default, para ang listahan ay nagpapakita ng mga taong kasalukuyan mong kinakausap. Para makita sila, i-on ang **Include inactive and deceased** sa tabi ng **View as** toggle. Tinatandaan ng B1 ang setting na ito sa device na iyon.
 
-1. I-click ang **search box** sa itaas ng pahinang People.
-2. Simulang mag-type ng pangalan.
-3. Awtomatikong mag-fi-filter ang mga resulta habang nagta-type ka (may maikling pagkaantala na mga kalahating segundo para hindi tumakbo ang search sa bawat keystroke).
-4. Ina-update ng listahan sa ibaba para ipakita lang ang mga tumutugmang resulta.
+Kapag hindi kasama sa paghahanap ang mga tugmang inactive o deceased na tao, may linyang nasa itaas ng resulta na nagsasabi nito, halimbawa **3 inactive or deceased people also match**. I-click ang **Show** para isama sila. Ang paghahanap o naka-save na listahan na nagfi-filter mismo ayon sa membership status, gaya ng listahang **Inactive**, ay laging nagpapakita ng mga status na hinihingi nito.
 
-I-click ang **Clear** (sa ilalim ng search box) para i-reset ang search at ipakitang muli ang buong directory mo.
+## Mabilisang Paghahanap
+
+Hinahayaan ka ng kahon na **Find a household or person** sa itaas ng People page na maghanap ng mga miyembro habang nagta-type:
+
+1. I-click ang **search box** sa itaas ng People page.
+2. Simulan ang pag-type ng pangalan.
+3. Awtomatikong mag-fi-filter ang mga resulta habang nagta-type ka (may maikling pagkaantala na mga kalahating segundo para hindi tumakbo ang paghahanap sa bawat keystroke).
+4. Ia-update ng listahan sa ibaba para ipakita lamang ang mga tugma.
+
+I-click ang **Clear** (sa ilalim ng search box) para i-reset ang paghahanap at ipakitang muli ang buong directory.
 
 :::tip
-Hindi mo kailangang pindutin ang Enter. Awtomatikong tumatakbo ang search pagkatapos mong huminto sa pag-type.
+Hindi mo kailangang pindutin ang Enter. Awtomatikong tumatakbo ang paghahanap pagkatapos mong huminto sa pag-type.
 :::
 
-## Pag-sort ng mga Resulta {#sorting-results}
+## Pag-sort ng Mga Resulta
 
-Sa view na **Table**, nakalista ang mga tao ayon sa apelyido, pagkatapos ang unang pangalan. Puwede mong i-sort ang directory sa ibang paraan sa pamamagitan ng pag-click sa alinmang column header:
+Sa **Table** view, nakalista ang mga tao ayon sa last name, pagkatapos first name. Maaari mong i-sort ang directory sa ibang paraan sa pamamagitan ng pag-click sa anumang column header:
 
-1. I-click ang isang **column header** (halimbawa, **Name** o **Email**) para i-sort ayon sa column na iyon.
-2. I-click muli ang parehong header para baligtarin ang direksyon ng pag-sort.
+1. I-click ang **column header** (halimbawa, **Name** o **Email**) para i-sort ayon sa column na iyon.
+2. I-click muli ang parehong header para baligtarin ang ayos.
 
-Ang unang click ay nag-so-sort ng column nang pataas (A hanggang Z, pinakabata hanggang pinakamatanda, pinakaunang petsa muna), at ipinapakita ng arrow sa tabi ng header ang direksyon. Ang mga taong walang halaga sa column na iyon ay laging nasa huli. Ginagawa nitong madali ang paghahanap ng mga tao ayon sa alpabeto, edad, o anumang ibang nakikitang column. Naaalala ng B1 ang pag-sort sa device na iyon, kaya nananatiling nakaayos ang table sa parehong paraan pagkatapos mong i-refresh ang page o bumalik sa ibang pagkakataon.
+Ang unang pag-click ay nag-aayos ng column nang pataas (A hanggang Z, pinakabata hanggang pinakamatanda, pinakaunang petsa muna), at ipinapakita ng arrow sa tabi ng header ang direksyon. Ang mga taong walang halaga sa column na iyon ay laging nasa dulo ng listahan. Pinapadali nitong mahanap ang mga tao ayon sa alpabeto, edad, o anumang nakikitang column. Tinatandaan ng B1 ang sort sa device na iyon, kaya mananatiling ganoon ang ayos ng table pagkatapos mong i-refresh ang page o bumalik mamaya.
 
-## Pag-customize ng mga Column {#customizing-columns}
+## Pag-customize ng Mga Column
 
-Hindi kailangang nakikita nang sabay-sabay ang bawat impormasyon. Puwede mong piliin kung aling mga column ang lalabas sa table:
+Hindi kailangang lahat ng impormasyon ay nakikita nang sabay-sabay. Maaari mong piliin kung aling mga column ang lalabas sa table:
 
-1. I-click ang icon na **Select columns** sa header ng pahinang People. (Nalalapat ang mga column sa view na **Table**, kaya ang pag-check ng column ay lumilipat din sa view na **Table**.)
-2. Lagyan ng check o alisan ng check ang mga column para ipakita o itago ang mga ito. Nag-aalok ang tab na **Standard** ng:
+1. I-click ang icon na **Select columns** sa header ng People page. (Para sa **Table** view ang mga column, kaya ang pag-check ng column ay naglilipat din ng page sa **Table** view.)
+2. Lagyan ng check o alisin ang check sa mga column para ipakita o itago ang mga ito. Ang **Standard** tab ay nag-aalok ng:
    - **Photo** at **Display Name** (nakikita bilang default)
    - **Last Name**, **First Name**, at **Middle Name**
    - **Address**, **City**, **State/Province**, at **Zip/Postal**
@@ -71,70 +77,69 @@ Hindi kailangang nakikita nang sabay-sabay ang bawat impormasyon. Puwede mong pi
    - **Gender**, **Grade**, **School**, **Membership Status**, **Donor Number**, **Campus**, **Marital Status**, at **Anniversary**
    - **Name Tag Notes**
    - **Date Added** -- kailan ginawa ang record ng tao
-   - **Delete Option** -- nagdadagdag ng delete icon sa bawat hilera (iniaalok lang kung kaya mong i-edit ang mga tao)
-   **Donor Number** ay naka-uncheck bilang default. I-on ito kung nilalagyan ng numero ng simbahan mo ang mga nagbibigay, at i-click ang header nito para mag-sort ayon dito.
-3. Agad na ina-update ng table ang ipinapakita ayon sa iyong mga pinili. I-click ang **Done** (o **Close**) para isara ang dialog na **Select Columns**. Tinatandaan ng B1 ang iyong mga column sa device na iyon.
+   - **Delete Option** -- nagdaragdag ng delete icon sa bawat row (iniaalok lamang kung kaya mong mag-edit ng tao)
+   Hindi naka-check ang **Donor Number** bilang default. I-on ito kung nagnunumero ng mga nagbibigay ang simbahan mo, at i-click ang header nito para i-sort ayon dito.
+3. Agad na ina-update ng table ang ipinapakita ayon sa iyong pinili. I-click ang **Done** (o **Close**) para isara ang **Select Columns** dialog. Tinatandaan ng B1 ang mga column mo sa device na iyon.
 
-### Pagpapakita ng Custom Field bilang mga Column {#showing-custom-fields-as-columns}
+### Pagpapakita ng Custom Fields bilang Column
 
-May dalawang tab ang column chooser: nasa **Standard** ang mga built-in na column na nakalista sa itaas, at nasa **Custom** ang mga [Custom Field](../settings/custom-fields.md) ng iyong simbahan kasama ang mga tanong mula sa anumang form ng People. Lagyan ng check ang custom field sa tab na **Custom** para idagdag ito bilang column, at lalabas sa table ang halaga ng bawat tao para sa field na iyon. Ipinapakita ang mga halaga sa parehong paraan gaya ng sa profile ng tao -- ang mga field na Yes/No ay nagpapakita ng *Yes* o *No*, ang mga field na Multiple Choice ay nagpapakita ng label ng opsyon, at ang mga petsa ay ipinapakitang maikling petsa. Ang mga taong walang halaga para sa field ay may blangkong cell.
+May dalawang tab ang column chooser: ang **Standard** ay naglalaman ng mga built-in na column na nakalista sa itaas, at ang **Custom** ay naglalaman ng mga [Custom Fields](../settings/custom-fields.md) ng simbahan mo, kasama ang mga tanong mula sa anumang People form. Lagyan ng check ang isang custom field sa **Custom** tab para idagdag ito bilang column, at lalabas ang halaga ng bawat tao para sa field na iyon sa table. Ipinapakita ang mga halaga sa parehong paraan gaya ng sa profile ng tao — ang Yes/No field ay nagpapakita ng *Yes* o *No*, ang Multiple Choice field ay nagpapakita ng label ng opsyon, at ipinapakita ang mga petsa bilang maikling petsa. Ang mga taong walang halaga para sa field ay nagpapakita ng blangkong cell.
 
+## Pag-export ng Mga Resulta ng Paghahanap
 
-## Pag-export ng mga Resulta ng Search {#exporting-search-results}
+Maaari mong i-download ang kasalukuyang resulta ng paghahanap bilang CSV file anumang oras:
 
-Puwede mong i-download ang kasalukuyang resulta ng iyong search bilang CSV file anumang oras:
+1. Maglapat ng anumang paghahanap o filter na gusto mo.
+2. I-click ang **Export** button sa header ng People page.
+3. Dina-download ang CSV file sa computer mo, handa nang buksan sa Excel, Google Sheets, o anumang spreadsheet application.
 
-1. Maglapat ng anumang search o filter na gusto mo.
-2. I-click ang button na **Export** sa header ng pahinang People.
-3. Made-download sa iyong computer ang CSV file, handang buksan sa Excel, Google Sheets, o alinmang spreadsheet application.
-
-Para sa karagdagang detalye sa pag-export, tingnan ang [Exporting Data](./exporting-data.md).
+Para sa karagdagang detalye tungkol sa pag-export, tingnan ang [Exporting Data](./exporting-data.md).
 
 :::tip
-Para sa mas advanced na query -- gaya ng paghahanap sa lahat ng hindi dumalo sa nakaraang tatlong buwan -- subukan ang feature na [AI Search](./ai-search.md), na nagpapahintulot sa iyong mag-search gamit ang mga tanong sa simpleng wika.
+Para sa mas advanced na query — gaya ng paghahanap sa lahat ng hindi dumalo sa nakaraang tatlong buwan — subukan ang [AI Search](./ai-search.md) na feature, na hinahayaan kang maghanap gamit ang mga tanong sa simpleng wika.
 :::
 
-## Advanced Search {#advanced-search}
+## Advanced Search
 
-Hinahayaan ka ng Advanced Search na bumuo ng tumpak na filter sa pamamagitan ng pagsasama-sama ng mga kondisyon. Buksan ito sa pamamagitan ng pag-click sa **Advanced** sa ilalim ng search box sa pahinang People, pagkatapos ay buksan ang isang kategorya at lagyan ng check ang mga field na gusto mong i-filter (puwede mong i-click ang pangalan ng field o ang checkbox nito), pumipili ng operator at halaga para sa bawat isa. Kabilang sa mga kategorya ang **Names**, **Demographics** (kasama ang **Grade** at **School**), **Contact Information**, **Membership & Groups** (membership status, campus, date added, membership sa grupo, at group category), **Activity** (donasyon at attendance), at **Custom Fields**.
+Hinahayaan ka ng Advanced Search na gumawa ng eksaktong filter sa pamamagitan ng pagsasama-sama ng mga kondisyon. Buksan ito sa pag-click sa **Advanced** sa ilalim ng search box sa People page, pagkatapos palawakin ang isang kategorya at lagyan ng check ang mga field na gusto mong i-filter (maaari mong i-click ang pangalan ng field o ang checkbox nito), pumipili ng operator at halaga para sa bawat isa. Kabilang sa mga kategorya ang **Names**, **Demographics** (kasama ang **Grade** at **School**), **Contact Information**, **Membership & Groups** (membership status, campus, date added, group membership, at group category), **Activity** (donations at attendance), at **Custom Fields**.
 
-Walang search button: awtomatikong nag-u-update ang mga resulta mga kalahating segundo pagkatapos mong baguhin ang isang filter, at dapat tumugma ang mga tao sa bawat filter na naka-check. Lumalabas bilang mga chip sa itaas ng mga kategorya ang mga filter na naka-on -- i-click ang **x** sa chip para alisin ang filter na iyon, o ang **Clear All** para alisin silang lahat. I-click muli ang **Advanced** para itago ang panel.
+Walang search button: awtomatikong nag-u-update ang mga resulta mga kalahating segundo pagkatapos mong baguhin ang filter, at dapat tumugma ang mga tao sa bawat filter na may check. Lumalabas bilang chip sa itaas ng mga kategorya ang mga filter na nakabukas — i-click ang **x** sa chip para alisin ang filter na iyon, o ang **Clear All** para alisin silang lahat. I-click muli ang **Advanced** para itago ang panel.
 
-**Membership Status** ay nagpapahintulot na pumili ng ilang status nang sabay. Piliin ang **is any of** para hanapin ang mga taong may alinman sa mga naka-check na status (halimbawa, Members at Regular Attendees nang magkasama), o **is none of** para hanapin ang lahat maliban sa mga status na iyon (halimbawa, lahat ng hindi Visitor). Ganito rin ang gawi ng **Grade**, na may **is any of** / **is none of** at listahan ng mga grade; ang **School** ay text filter.
+Hinahayaan ka ng **Membership Status** na pumili ng maraming status nang sabay. Piliin ang **is any of** para hanapin ang mga taong may alinman sa mga naka-check na status (halimbawa, Members at Regular Attendees nang magkasama), o **is none of** para hanapin ang lahat maliban sa mga status na iyon (halimbawa, lahat ng hindi Visitor). Gumagana ang **Grade** sa parehong paraan, na may **is any of** / **is none of** at listahan ng mga grade; ang **School** ay text filter.
 
-**Group Category** (sa ilalim ng **Membership & Groups**, kasunod mismo ng **Group Member**) ay naghahanap ng lahat ng nasa anumang grupo ng isang kategorya. Pumili ng kategorya, gaya ng Homegroups, na may **is member of**, o gamitin ang **is not member of** para hanapin ang mga taong wala sa alinman sa mga grupong iyon. Lumalabas lamang ito kung nakikita mo ang mga miyembro ng grupo at may kategorya ang mga grupo ng iyong simbahan. Hindi nakalista bilang kategorya ang mga ministry team.
+Ang **Group Category** (sa ilalim ng **Membership & Groups**, pagkatapos mismo ng **Group Member**) ay naghahanap ng lahat ng nasa anumang group ng isang kategorya. Pumili ng kategorya, gaya ng Homegroups, na may **is member of**, o gamitin ang **is not member of** para hanapin ang mga taong wala sa mga group na iyon. Lumalabas lamang ito kung kaya mong tingnan ang group members at may mga kategorya ang mga group ng simbahan mo. Hindi nakalista bilang kategorya ang mga ministry team.
 
-Ang **Birth Month** at **Anniversary Month** ay may opsyong **This month**. Ang [saved list](./lists.md) na gumagamit nito ay palaging sumusunod sa kalendaryo, kaya ang listahang "Birthdays this month" ay nagpapakita ng mga kaarawan sa Disyembre tuwing Disyembre nang hindi kailangang i-edit.
+Ang **Birth Month** at **Anniversary Month** ay may opsyong **This month**. Ang [naka-save na listahan](./lists.md) na gumagamit nito ay laging sumusunod sa kalendaryo, kaya ang listahang "Birthdays this month" ay nagpapakita ng mga kaarawan sa Disyembre tuwing Disyembre nang hindi ito kinakailangang i-edit.
 
-Para makahanap ng mga bagong tao, buksan ang **Membership & Groups** at lagyan ng check ang **Date Added**. Nagsisimula ito sa **in the last N days** na may nakalagay na 30, kaya makikita mo ang lahat ng idinagdag sa nakaraang buwan sa isang click; baguhin ang bilang ng mga araw, o lumipat sa *equals / after / before* para pumili ng petsa. Nag-aalok din ng **in the last N days** ang **Birth Date** at **Anniversary**. Ang Date Added ay naitatala lamang para sa mga taong nagawa mula huling bahagi ng Oktubre 2026; ang mga naidagdag nang mas maaga ay walang petsa, kaya hindi sila mahahanap ng filter na ito.
+Para makahanap ng mga bagong tao, buksan ang **Membership & Groups** at lagyan ng check ang **Date Added**. Nagsisimula ito sa **in the last N days** na may nakalagay na 30, kaya madali mong mahahanap ang lahat ng naidagdag sa nakaraang buwan sa isang click; baguhin ang bilang ng araw, o lumipat sa *equals / after / before* para pumili ng petsa. Nag-aalok din ng **in the last N days** ang **Birth Date** at **Anniversary**. Naitatala lamang ang Date Added para sa mga taong ginawa mula huling bahagi ng Oktubre 2026; ang mga naunang naidagdag ay walang petsa, kaya hindi sila mahahanap ng filter na ito.
 
-### Paghahanap ng mga Taong Hindi Pa Nagbibigay {#finding-people-who-have-not-donated}
+### Paghahanap ng Mga Taong Hindi Nagbigay
 
-Sa ilalim ng **Activity**, lagyan ng check ang **Member Donations** at i-click ang **Configure**. Sa kahong **Type**, pumili ng:
+Sa ilalim ng **Activity**, lagyan ng check ang **Member Donations** at i-click ang **Configure**. Sa **Type** box, piliin ang:
 
 - **has donated (in general)** o **has donated to** (pumili ng **Fund**) para hanapin ang mga nagbibigay, o
-- **has not donated (in general)** o **has not donated to** (pumili ng **Fund**) para hanapin ang mga taong walang handog sa saklaw.
+- **has not donated (in general)** o **has not donated to** (pumili ng **Fund**) para hanapin ang mga taong walang regalo sa saklaw.
 
-Itakda ang mga petsang **From** at **To** at i-click ang **Save**. Ang filter chip ay nagbabasang *Not donated: ...* para sa mga pagpiling "has not". Maaari mo itong i-save bilang live na [List](./lists.md), halimbawa "Regular attendees na hindi pa nagbibigay ngayong taon." Lumalabas lamang ang **Member Donations** para sa mga staff na nakakakita ng donasyon.
+Itakda ang mga petsang **From** at **To** at i-click ang **Save**. Ang filter chip ay nagbabasang *Not donated: ...* para sa mga pagpipiliang "has not". Maaari mo itong i-save bilang buhay na [List](./lists.md), halimbawa "Regular attendees who haven't given this year." Lumalabas ang **Member Donations** lamang para sa staff na kayang tingnan ang donations.
 
-Inililista ng kategoryang **Custom Fields** ang mga [Custom Field](../settings/custom-fields.md) ng iyong simbahan -- ang mga field ng tao na itinakda ng iyong simbahan sa isang [customization pack](../settings/customizations.md) para subaybayan ang sarili nitong impormasyon (gaya ng petsa ng pag-expire ng background check). Tumutugma ang mga operator na iniaalok sa uri ng bawat field: sinusuportahan ng mga text field ang *contains / equals / starts with / ends with*, sinusuportahan ng mga number field ang mga comparison operator, sinusuportahan ng mga date field ang *equals / after / before*, at hinahayaan ka ng mga field na Yes/No at Multiple Choice na pumili ng halaga. Anumang field na maaari mong i-filter dito ay maaaring i-save bilang live na [List](./lists.md).
+Inililista ng kategoryang **Custom Fields** ang mga [Custom Fields](../settings/custom-fields.md) ng simbahan mo — ang mga field ng tao na tinutukoy ng simbahan mo sa isang [customization pack](../settings/customizations.md) para subaybayan ang sarili nitong impormasyon (gaya ng petsa ng pag-expire ng background check). Tumutugma ang mga operator na iniaalok sa uri ng bawat field: sinusuportahan ng text field ang *contains / equals / starts with / ends with*, sinusuportahan ng number field ang mga comparison operator, sinusuportahan ng date field ang *equals / after / before*, at hinahayaan ka ng Yes/No at Multiple Choice field na pumili ng halaga. Anumang field na maaari mong i-filter dito ay maaaring i-save bilang buhay na [List](./lists.md).
 
-## Mga Posibleng Duplicate {#possible-duplicates}
+## Posibleng Duplicate {#possible-duplicates}
 
-Ang mga staff na maaaring mag-edit ng mga tao ay makakakita ng button na **Possible duplicates** sa hilera ng mga saved list, katabi ng **Everyone**. I-click ito para makita ang mga pares ng record na maaaring iisang tao. Itinuturing ng B1 na posibleng duplicate ang dalawang tao kapag pareho ang first name at pareho ang email o phone number, o pareho ang first name, last name, at birth date. (Ang shared na home phone o email lamang ay hindi sapat, kaya hindi nakalista ang mag-asawa at mga anak.)
+Nakikita ng staff na maaaring mag-edit ng tao ang button na **Possible duplicates** sa hanay ng mga naka-save na listahan, sa tabi ng **Everyone**. I-click ito para makita ang mga pares ng record na maaaring iisang tao. Inililista ng B1 ang dalawang tao bilang posibleng duplicate kapag magkapareho ang first name at ang email o phone number, o magkapareho ang first name, last name, at birth date. (Hindi sapat ang shared home phone o email lamang, kaya hindi nakalista ang mag-asawa at mga anak.)
 
-Ipinapakita ng bawat pares ang pangalan, email, phone, at birth date ng dalawang tao, at ang petsang idinagdag sila (**Added**), kasama kung ano ang tumugma (halimbawa, *Same email, phone*). I-click ang pangalan para buksan ang record ng taong iyon.
+Ipinapakita ng bawat pares ang pangalan, email, phone, birth date ng dalawang tao, at ang petsang **Added**, kasama kung ano ang tugma nila (halimbawa, *Same email, phone*). I-click ang pangalan para buksan ang record ng taong iyon.
 
-1. I-click ang **Merge** sa tabi ng pares.
-2. Bubukas ang merge dialog na ang record na unang naidagdag ang nakatakdang panatilihin (kung ang isa sa pares ay sarili mong record, ang sa iyo ang pinananatili).
-3. Ayusin ang anumang field na magkaiba ang dalawang record, pagkatapos i-click ang **Confirm**.
+1. I-click ang **Merge** sa tabi ng isang pares.
+2. Bubukas ang merge dialog na ang record na unang naidagdag ang nakatakdang panatilihin (kung ang isa sa pares ay sarili mong record, ang sa iyo ang pananatilihin).
+3. Resolbahin ang mga field kung saan nagkakaiba ang dalawang record, pagkatapos i-click ang **Confirm**.
 
-Inililipat ng pagsasama ang lahat mula sa kabilang record papunta sa pinanatili mo. Nire-reload ang listahan kapag natapos ang merge. Kung walang nakitang pares, sinasabi ng pahina ang "No possible duplicates found". I-click ang **Everyone** para bumalik sa directory mo.
+Ang pagsasama ay naglilipat ng lahat mula sa kabilang record papunta sa pananatilihin mo. Muling ilo-load ang listahan kapag natapos ang pagsasama. Kung walang nakitang pares, sasabihin ng page na "No possible duplicates found". I-click ang **Everyone** para bumalik sa directory mo.
 
 :::tip
-Pagkatapos ng malaking [import](./importing-data.md), i-check ang **Possible duplicates** para mahuli ang mga taong pumasok nang dalawang beses. Para pigilan ang mga bagong duplicate habang idinaragdag ang mga ito, tingnan ang [Duplicate Warnings](./adding-people.md#duplicate-warnings).
+Pagkatapos ng malaking [import](./importing-data.md), i-check ang **Possible duplicates** para mahuli ang mga taong pumasok nang dalawang beses. Para pigilan ang mga bagong duplicate habang naidaragdag sila, tingnan ang [Duplicate Warnings](./adding-people.md#duplicate-warnings).
 :::
 
-## Pag-save ng mga Search bilang Listahan {#saving-searches-as-lists}
+## Pag-save ng Mga Paghahanap bilang Listahan
 
-Pagkatapos magpatakbo ng search na nagbabalik ng kahit isang tao, lalabas ang button na **Save as List** sa header ng pahinang People (para sa mga staff na kayang mag-edit ng mga tao). I-click ito para itago ang kasalukuyan mong query sa ilalim ng pangalan at opsyonal na category, para mai-load mo ito agad sa mga susunod na session. Tingnan ang [Saved Lists](./lists.md) para sa buong detalye.
+Pagkatapos magpatakbo ng paghahanap na nagbabalik ng kahit isang tao, lalabas ang button na **Save as List** sa header ng People page (para sa staff na maaaring mag-edit ng tao). I-click ito para i-save ang kasalukuyang query sa ilalim ng pangalan at opsyonal na kategorya, para mabilis mo itong mai-load muli sa mga susunod na session. Tingnan ang [Saved Lists](./lists.md) para sa buong detalye.

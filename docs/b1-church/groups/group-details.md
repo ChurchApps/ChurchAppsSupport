@@ -129,7 +129,7 @@ To take attendance:
 1. Tap **Take attendance**. Pick the meeting **Date** (today or earlier) -- it starts on your most recent meeting from the past week, or today.
 2. Write a recap in the **Notes** box if you like (see below).
 3. The counter shows "3 of 12 present". Tap each member to switch them between **Present** and **Absent**, or use **All** / **None** to mark everyone at once.
-4. To record a visitor, tap **Add**, type their name in **Search for a person**, tap **Search**, and tap them in the results; they join the list marked **(Guest)** (people already on the list show **Added**). Guests are remembered for that date, so they reappear if you reopen it.
+4. To record a visitor, tap **Add**, type their name in **Search for a person**, tap **Search**, and tap them in the results (people marked **Inactive** or **Deceased** are not listed); they join the list marked **(Guest)** (people already on the list show **Added**). Guests are remembered for that date, so they reappear if you reopen it.
 5. Tap **Save Attendance**. "Attendance saved." confirms it.
 
 Tapping a past or today's meeting in the list reopens its attendance; tapping a future meeting opens its note instead.

@@ -1,13 +1,13 @@
 ---
-title: "Gabay: Gumawa ng Year-End Giving Report"
-description: "Sa B1 Admin, tapusin ang mga talaan ng donasyon ng taon, suriin ang mga tax setting ng pondo, at gumawa ng mga tax-deductible na giving statement para sa bawat donor."
+title: "Gabay: Pag-generate ng Year-End Giving Reports"
+description: "Sa B1 Admin, tapusin ang mga talaan ng donasyon ng taon, suriin ang tax settings ng fund, at mag-generate ng tax-deductible na giving statement para sa bawat donor."
 ---
 
-# Gumawa ng Year-End Giving Report
+# Pag-generate ng Year-End Giving Reports
 
 <div class="article-intro">
 
-Dumaan sa proseso ng year-end para tapusin ang iyong mga talaan ng donasyon, i-verify ang mga setting ng pondo, at gumawa ng mga tax-deductible na giving statement para sa bawat donor. Karaniwang ginagawa ito sa unang bahagi ng Enero para sa nakaraang taong kalendaryo. Kung nagsisimula ang tax year ng iyong simbahan sa ibang buwan, itakda ang **Statement Year Starts In** (Hakbang 4) at patakbuhin ang prosesong ito pagkatapos magsara ng taong iyon.
+Gabayan ka sa proseso ng pagtatapos ng taon: pagpapinal ng iyong talaan ng donasyon, pag-verify ng settings ng fund, at pag-generate ng tax-deductible na giving statement para sa bawat donor. Karaniwan itong ginagawa sa unang bahagi ng Enero para sa nakaraang calendar year. Kung ang tax year ng simbahan mo ay nagsisimula sa ibang buwan, itakda ang **Statement Year Starts In** (Hakbang 4) at patakbuhin ang prosesong ito pagkatapos magsara ang taong iyon.
 
 </div>
 
@@ -15,82 +15,82 @@ Dumaan sa proseso ng year-end para tapusin ang iyong mga talaan ng donasyon, i-v
 <h4>Bago Ka Magsimula</h4>
 
 - B1 Admin account na may financial access
-- Mga donasyong naitala sa buong taon (online sa pamamagitan ng Stripe at/o manu-manong inilagay)
+- Mga donasyong naitala sa buong taon (online sa pamamagitan ng Stripe at/o manwal na inilagay)
 - Access sa iyong Stripe account kung tumatanggap ka ng online na donasyon
 
 </div>
 
-## Hakbang 1: I-import ang Huling mga Transaksyon sa Stripe {#step-1-import-final-stripe-transactions}
+## Hakbang 1: Mag-import ng Huling Online na Transaksyon
 
-Siguraduhing nasa iyong sistema na ang lahat ng online na donasyon mula sa katapusan ng taon.
+Siguraduhing nasa sistema mo ang lahat ng online na donasyon mula sa katapusan ng taon.
 
-Sundin ang gabay na [Stripe Import](../donations/stripe-import.md) para:
+Sundan ang gabay na [Import Missing Gifts](../donations/stripe-import.md) para:
 
-1. Sa [Jump menu](../introduction.md#getting-around-with-the-jump-menu), piliin ang **Donations > Stripe Import** (lumalabas lang ito kapag Stripe ang iyong giving provider)
+1. Sa [Jump menu](../introduction.md#getting-around-with-the-jump-menu), piliin ang **Donations > Import Missing Gifts** (lumalabas lamang ito kapag Stripe o Kingdom Funding ang iyong giving provider)
 2. Itakda ang **Start Date** at **End Date** para masakop ang katapusan ng taon (hal., Disyembre 1 - Disyembre 31)
-3. I-click muna ang **Preview** para suriin, pagkatapos ay i-click ang **Import Missing** para tapusin
+3. I-click muna ang **Preview** para suriin, saka ang **Import Missing** para tapusin
 
 :::warning
-Patakbuhin muna ang import na ito bago gumawa ng mga statement. Ang anumang transaksyong hindi mo na-import ay hindi lalabas sa mga statement ng donor.
+Patakbuhin muna ang import na ito bago mag-generate ng statement. Ang mga transaksyong hindi mo pa na-import ay hindi lalabas sa mga statement ng donor.
 :::
 
-## Hakbang 2: Suriin ang mga Donation Report {#step-2-review-donation-reports}
+## Hakbang 2: Suriin ang Donation Reports
 
-I-verify na tama ang iyong mga talaan bago gumawa ng mga statement.
+Siguraduhing tama ang iyong talaan bago mag-generate ng statement.
 
-Sundin ang gabay na [Donation Reports](../donations/donation-reports.md) para:
+Sundan ang gabay na [Donation Reports](../donations/donation-reports.md) para:
 
 1. Sa Jump menu, piliin ang **Donations > Summary**, itakda ang **Start Date** at **End Date** sa **Filter Report** para sa buong taon, at i-click ang **Run Report**
-2. Suriin ang mga kabuuan kada pondo at ihambing sa iyong bank statement para mahuli ang anumang pagkakaiba. I-click ang **Download Options** at piliin ang **Summary** para sa CSV
-3. Buksan ang mga indibidwal na batch sa ilalim ng **Donations > Batches** para i-verify ang mga detalye kada donor kung kailangan
+2. Suriin ang kabuuan ayon sa fund at ihambing sa iyong bank statement para mahuli ang anumang pagkakaiba. I-click ang **Download Options** at piliin ang **Summary** para sa CSV
+3. Buksan ang mga indibidwal na batch sa ilalim ng **Donations > Batches** para i-verify ang detalye ng bawat donor kung kailangan
 
-## Hakbang 3: I-verify ang Tax Status ng Pondo {#step-3-verify-fund-tax-status}
+## Hakbang 3: I-verify ang Tax Status ng Fund
 
-Siguraduhing tama ang tax-deductible setting ng bawat pondo para tumpak ang mga statement.
+Tiyakin na tama ang tax-deductible setting ng bawat fund para tumpak ang mga statement.
 
-Sundin ang gabay na [Funds](../donations/funds.md) para:
+Sundan ang gabay na [Funds](../donations/funds.md) para:
 
-1. Sa Jump menu, piliin ang **Donations > Funds** at suriin ang **Tax Status** ng bawat pondo
-2. I-click ang **Edit** sa isang pondo para baguhin ang setting nitong **Tax Deductible**
+1. Sa Jump menu, piliin ang **Donations > Funds** at tingnan ang **Tax Status** ng bawat fund
+2. I-click ang **Edit** sa isang fund para baguhin ang **Tax Deductible** setting nito
 
 :::info
-Tanging ang mga donasyon sa mga pondong minarkahang tax-deductible ang lalabas sa mga giving statement. Kung dapat tax-deductible ang isang pondo pero hindi ito minarkahan nang ganoon, i-update ito bago gumawa ng mga statement.
+Tanging ang mga donasyon sa mga fund na markadong tax-deductible ang lalabas sa giving statements. Kung dapat tax-deductible ang isang fund pero hindi ganoon ang marka, i-update ito bago mag-generate ng mga statement.
 :::
 
-## Hakbang 4: Gumawa ng mga Giving Statement {#step-4-generate-giving-statements}
+## Hakbang 4: Mag-generate ng Giving Statements
 
-Gumawa ng opisyal na mga giving statement para sa iyong mga donor.
+Gumawa ng opisyal na giving statement para sa iyong mga donor.
 
-Sundin ang gabay na [Giving Statements](../donations/giving-statements.md) para:
+Sundan ang gabay na [Giving Statements](../donations/giving-statements.md) para:
 
 1. Sa Jump menu, piliin ang **Donations > Giving Statements**
-2. I-click ang **Statement format** at suriin ang [mga setting ng statement](../donations/giving-statements.md#statement-settings) bago mag-print: **Tax ID** at **Organization Address** (ipinapa-print sa Standard statement kapag napuno), **Tax Disclaimer** (sarili mong pananalita kapalit ng karaniwang pangungusap na "no goods or services"), at **Statement Year Starts In** (Enero maliban kung nagsisimula ang tax year mo sa ibang buwan). Ang mga simbahan sa Canada, Australia, o New Zealand ay puwede ring lumipat sa **Statement Format** ng opisyal na resibo layout ng kanilang bansa
-3. Bumalik sa Giving Statements page, piliin ang **Year**, at suriin ang mga summary statistic
+2. I-click ang **Statement format** at suriin ang [statement settings](../donations/giving-statements.md#statement-settings) bago mag-print: **Tax ID** at **Organization Address** (ipinapa-print sa Standard statement kapag napunan), **Tax Disclaimer** (sarili mong wording sa halip na karaniwang pangungusap na "no goods or services"), at **Statement Year Starts In** (Enero maliban kung nagsisimula ang tax year mo sa ibang buwan). Maaari ring lumipat ang mga simbahan sa Canada, Australia, o New Zealand sa **Statement Format** ng opisyal na resibo ng kanilang bansa
+3. Sa Giving Statements page, piliin ang **Year** at suriin ang summary statistics
 4. Piliin ang paraan ng pag-download:
-   - **Download ZIP** — mga indibidwal na CSV file, isa kada donor
-   - **Print All** — printable na view na may bawat statement sa bagong pahina, at logo ng iyong simbahan sa itaas (kung nag-upload ka na nito)
+   - **Download ZIP** -- hiwalay na CSV file, isa bawat donor
+   - **Print All** -- printable view na may bawat statement sa bagong page, kasama ang logo ng iyong simbahan sa itaas (kung nag-upload ka nito)
 
 :::tip
-Gumawa ng mga statement nang maaga sa Enero habang sariwa pa ang mga talaan. Magkakaroon ka ng panahong ayusin ang anumang problema bago ipadala.
+Mag-generate ng statement nang maaga sa Enero habang sariwa pa ang mga talaan. Mabibigyan ka nito ng panahon na masuri ang anumang problema bago ipadala.
 :::
 
-## Hakbang 5: Ipamahagi sa mga Donor {#step-5-distribute-to-donors}
+## Hakbang 5: Ipamahagi sa mga Donor
 
 Ihatid ang mga statement sa mga kamay ng iyong mga donor.
 
-1. I-print at i-mail ang mga statement, o i-email ang mga indibidwal na CSV sa mga donor
-2. Puwede ring tingnan ng mga miyembro ang sarili nilang kasaysayan ng pagbibigay at i-print ang mga statement sa [B1.church o sa B1 App](../../b1-church/giving/donation-history.md)
+1. I-print at ipadala sa koreo ang mga statement, o i-email ang mga indibidwal na CSV sa mga donor
+2. Maaari ring tingnan ng mga miyembro ang sarili nilang kasaysayan ng pagbibigay at i-print ang mga statement sa [B1.church o sa B1 App](../../b1-church/giving/donation-history.md)
 
-## Tapos Ka Na! {#youre-done}
+## Tapos Na!
 
-Kumpleto na ang iyong year-end giving report. Nakuha na ng mga donor ang kanilang tax-deductible na statement, at tapos na ang iyong mga talaang pinansyal para sa taon.
+Kumpleto na ang iyong year-end giving reports. Nakuha na ng mga donor ang kanilang tax-deductible na statement, at pinal na ang iyong financial records para sa taon.
 
-## Mga Kaugnay na Artikulo {#related-articles}
+## Mga Kaugnay na Artikulo
 
-- [Stripe Import](../donations/stripe-import.md) — i-import ang mga online na transaksyon
-- [Donation Reports](../donations/donation-reports.md) — tingnan ang mga trend at kabuuan ng pagbibigay
-- [Funds](../donations/funds.md) — pamahalaan ang mga pondo at tax-deductible setting
-- [Giving Statements](../donations/giving-statements.md) — gumawa ng year-end statement, at tingnan [kung ano ang nasa statement](../donations/giving-statements.md#whats-on-a-statement)
-- [Recording Donations](../donations/recording-donations.md) — manu-manong ilagay ang cash/check na donasyon
-- [Donation History (Web)](../../b1-church/giving/donation-history.md) — self-service na view para sa mga miyembro
+- [Import Missing Gifts](../donations/stripe-import.md) — mag-import ng online na transaksyon
+- [Donation Reports](../donations/donation-reports.md) — tingnan ang trend at kabuuan ng pagbibigay
+- [Funds](../donations/funds.md) — pamahalaan ang mga fund at tax-deductible settings
+- [Giving Statements](../donations/giving-statements.md) — mag-generate ng year-end statement, at tingnan [ano ang nasa statement](../donations/giving-statements.md#whats-on-a-statement)
+- [Recording Donations](../donations/recording-donations.md) — manwal na itala ang cash/check na donasyon
+- [Donation History (Web)](../../b1-church/giving/donation-history.md) — self-service na view para sa miyembro
 - [Set Up Online Giving Guide](./online-giving.md) — paunang setup ng Stripe at giving

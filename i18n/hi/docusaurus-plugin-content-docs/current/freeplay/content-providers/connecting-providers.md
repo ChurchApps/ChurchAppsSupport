@@ -1,130 +1,134 @@
 ---
-title: "प्रोवाइडर से जुड़ना"
-description: "TV पर QR कोड, एक बार का कोड, या बिना साइन-इन के किसी कंटेंट प्रोवाइडर से FreePlay को जोड़ें, फिर उसकी Provider Settings समायोजित करें या कनेक्शन हटाएँ।"
+title: "प्रदाताओं से कनेक्ट करना"
+description: "QR कोड, एक बार के कोड, या बिना किसी साइन-इन के, TV पर FreePlay को कंटेंट प्रदाता से कनेक्ट करें, फिर उसकी Provider Settings समायोजित करें या उसका कनेक्शन काटें।"
 ---
 
-# प्रोवाइडर से जुड़ना
+# प्रदाताओं से कनेक्ट करना
 
 <div class="article-intro">
 
-किसी प्रोवाइडर का कंटेंट ब्राउज़ करने से पहले, आपको उससे TV पर जुड़ना होगा। सार्वजनिक प्रोवाइडर एक दबाव में जुड़ जाते हैं। जिन प्रोवाइडर में आपकी अपनी फ़ाइलें हैं या जो पेड करिकुलम देते हैं, उनके लिए आपको अपने फ़ोन या कंप्यूटर से साइन इन करना होता है, ताकि आपको रिमोट से कभी पासवर्ड न टाइप करना पड़े।
+प्रदाता से कंटेंट ब्राउज़ करने से पहले, आपको उसे TV पर कनेक्ट करना होगा। सार्वजनिक प्रदाता एक ही दबाव में कनेक्ट हो जाते हैं। जो प्रदाता आपकी अपनी फ़ाइलें या सशुल्क पाठ्यक्रम रखते हैं, वे आपको अपने फ़ोन या कंप्यूटर से साइन इन करने को कहते हैं, ताकि आपको रिमोट से पासवर्ड कभी न टाइप करना पड़े।
 
 </div>
+
+## प्रशिक्षण वीडियो
+
+<YouTube id="tvGF47kPBks" title="Connecting Content Providers on the TV" next="Browsing, Downloading, and Playing Content" nextUrl="/docs/freeplay/content-providers/browsing-content" />
 
 <div class="prereqs">
 <h4>शुरू करने से पहले</h4>
 
-- FreePlay इंस्टॉल करें और उसे लॉन्च करें -- देखें [शुरुआत](../getting-started/index.md)
-- अपना TV रिमोट नेविगेशन के लिए तैयार रखें
-- जिन प्रोवाइडर को साइन-इन चाहिए, उनके लिए अपना फ़ोन पास रखें और खाते का लॉगिन जानते हों
+- FreePlay इंस्टॉल करें और लॉन्च करें -- देखें [Getting Started](../getting-started/index.md)
+- नेविगेशन के लिए अपना TV रिमोट तैयार रखें
+- जिन प्रदाताओं को साइन-इन चाहिए, उनके लिए अपना फ़ोन पास रखें और खाते का लॉगिन जानते हों
 
 </div>
 
-:::tip B1 Admin + FreePlay को एक साथ सेट करना चाहते हैं?
-हमारी **<a href="/guides/freeplay-b1admin" target="_blank">चरण-दर-चरण गाइड</a>** में B1 Admin को जोड़ने, लेसन शेड्यूल करने और FreePlay को कनेक्ट करने की पूरी प्रक्रिया एक ही जगह बताई गई है। उसे साथ-साथ पालन करने के लिए नए टैब में खोलें।
+:::tip FreePlay को B1 Admin के साथ एक साथ सेट कर रहे हैं?
+हमारी **<a href="/guides/freeplay-b1admin" target="_blank">चरण-दर-चरण गाइड</a>** B1 Admin को लिंक करने, एक पाठ शेड्यूल करने और FreePlay को कनेक्ट करने की प्रक्रिया एक ही जगह समझाती है। इसे अनुसरण करने के लिए नए टैब में खोलें।
 :::
 
-## उपलब्ध प्रोवाइडर देखना
+## उपलब्ध प्रदाता ब्राउज़ करना
 
-1. साइडबार के नीचे **Settings** खोलें, फिर **Providers** चुनें, ताकि **Content Providers** स्क्रीन खुले
-2. आपको प्रोवाइडर कार्डों की एक ग्रिड दिखेगी, जिसमें हर कार्ड पर प्रोवाइडर का लोगो और नाम होता है
-3. जुड़े हुए प्रोवाइडर उनके नाम के नीचे हरा **Connected** बैज दिखाते हैं
-4. जो प्रोवाइडर अभी उपलब्ध नहीं हैं, उन पर **Coming Soon** लेबल दिखता है
+1. स्क्रीन के नीचे साइडबार में **Settings** खोलें, फिर **Providers** चुनें ताकि **Providers** स्क्रीन खुले
+2. प्रदाता कार्डों की एक ग्रिड दिखेगी, जिसमें हर प्रदाता का लोगो और नाम होता है
+3. कनेक्ट किए गए प्रदाताओं के नाम के नीचे एक हरा **Connected** बैज दिखता है
+4. जो प्रदाता अभी उपलब्ध नहीं हैं, उन पर **Coming Soon** लेबल दिखता है
 
-हर प्रोवाइडर कैसे जुड़ता है, यह उस पर निर्भर करता है:
+आप किस तरह कनेक्ट करते हैं, यह प्रदाता पर निर्भर है:
 
-| प्रोवाइडर | कैसे जुड़ता है |
+| प्रदाता | कैसे कनेक्ट होता है |
 |---|---|
-| **Lessons.church**, **Bible Project**, **Jesus Film Project** | कोई साइन-इन नहीं। कार्ड चुनते ही जुड़ जाता है |
-| **SignPresenter**, **B1.Church** | QR कोड स्कैन करें या एक वेब पता खोलें, फिर TV पर दिखा छोटा कोड दर्ज करें |
-| **Dropbox**, **OneDrive**, **GO! Curriculum** | QR कोड स्कैन करें और अपने फ़ोन पर अपने खाते से साइन इन करें। टाइप करने के लिए कोई कोड नहीं |
+| **Lessons.church**, **Bible Project**, **Jesus Film Project** | कोई साइन-इन नहीं। कार्ड चुनते ही कनेक्ट हो जाता है |
+| **SignPresenter**, **B1.Church** | QR कोड स्कैन करें या कोई वेब पता खोलें, फिर TV पर दिखाया गया छोटा कोड दर्ज करें |
+| **Dropbox**, **OneDrive**, **GO! Curriculum** | QR कोड स्कैन करें और अपने फ़ोन पर अपने खाते में साइन इन करें। कोई कोड टाइप नहीं करना |
 
-## बिना प्रमाणीकरण के जुड़ना
+## बिना प्रमाणीकरण के कनेक्ट करना
 
-Lessons.church, Bible Project, और Jesus Film Project को लॉगिन की आवश्यकता नहीं होती। कार्ड चुनें और FreePlay तुरंत जुड़ जाता है, साइडबार की **Browse** सूची में प्रोवाइडर जोड़ देता है, और उसका कंटेंट ब्राउज़र खोल देता है।
+Lessons.church, Bible Project और Jesus Film Project को लॉगिन की ज़रूरत नहीं है। कार्ड चुनें और FreePlay तुरंत कनेक्ट हो जाता है, प्रदाता को साइडबार की **Browse** सूची में जोड़ता है, और उसका कंटेंट ब्राउज़र खोल देता है।
 
-## डिवाइस फ़्लो प्रमाणीकरण (QR कोड) {#device-flow-authentication-qr-code}
+## डिवाइस फ़्लो प्रमाणीकरण (QR कोड)
 
-SignPresenter और B1.Church डिवाइस फ़्लो का उपयोग करते हैं, जो स्ट्रीमिंग ऐप्स में TV पर साइन इन करने जैसा है:
+SignPresenter और B1.Church एक device flow का उपयोग करते हैं, जो उस तरह का है जैसे आप स्ट्रीमिंग ऐप्स में TV पर साइन इन करते हैं:
 
-1. **Content Providers** स्क्रीन पर प्रोवाइडर कार्ड चुनें
-2. FreePlay **Connect to** स्क्रीन दिखाता है, जिसमें प्रोवाइडर का नाम, एक QR कोड और एक वेब पता होता है, साथ में निर्देश **Scan the QR code with your phone, or visit** पता **and enter the code below**
+1. **Providers** स्क्रीन पर प्रदाता कार्ड चुनें
+2. FreePlay एक **Connect to** स्क्रीन दिखाता है, जिसमें प्रदाता का नाम, एक QR कोड और एक वेब पता होता है, साथ में निर्देश **Scan the QR code with your phone, or visit** पता **and enter the code below**
 3. अपने फ़ोन से QR कोड स्कैन करें, या किसी भी डिवाइस पर पता खोलें
-4. TV पर **Enter this code:** के नीचे दिखाया गया कोड दर्ज करें
+4. TV पर **Enter this code:** के अंतर्गत दिखाया गया कोड दर्ज करें
 5. अपने फ़ोन या कंप्यूटर पर साइन-इन पूरा करें
-6. FreePlay स्वीकृति पहचानता है और **Connected!** दिखाता है, फिर **Loading your content...**
+6. FreePlay आपकी स्वीकृति पहचानता है और **Connected!** दिखाता है, फिर **Loading your content...**
 7. कंटेंट ब्राउज़र अपने आप खुल जाता है
 
 :::info
-धड़कता हुआ **Waiting for confirmation** संकेतक और पंक्ति **Check your phone to confirm** दिखाती है कि FreePlay आपकी स्वीकृति की जाँच कर रहा है। **Code expires in N minutes** बताता है कि आपके पास कितना समय है। समय खत्म होने पर **Authentication code expired. Please try again.** दिखता है। नया कोड पाने के लिए **Generate New Code** चुनें, या वापस जाने के लिए **Cancel**।
+एक धड़कता हुआ **Waiting for confirmation** संकेतक और पंक्ति **Check your phone to confirm** दिखाते हैं कि FreePlay आपकी स्वीकृति की जाँच कर रहा है। **Code expires in N minutes** बताता है कि आपके पास कितना समय है। यदि वह समाप्त हो जाए, तो आपको **Authentication code expired. Please try again.** दिखता है। एक नया कोड पाने के लिए **Generate New Code** चुनें, या वापस जाने के लिए **Cancel**।
 :::
 
-जब आप **B1.Church** जोड़ते हैं, तो B1 Admin में स्वीकृति इस TV को एक प्लान प्रकार भी सौंप सकती है। उस स्थिति में FreePlay ब्राउज़र के बजाय प्लान डाउनलोड स्क्रीन खोलता है, और साइडबार में **Today's Plan** दिखता है। देखें [Playing Today's Plan](../plan-mode/playing-todays-plan.md)।
+जब आप **B1.Church** कनेक्ट करते हैं, तो B1 Admin में स्वीकृति इस TV को एक प्लान प्रकार भी सौंप सकती है। उस स्थिति में FreePlay ब्राउज़र के बजाय प्लान डाउनलोड स्क्रीन खोलता है, और साइडबार में **Today's Plan** दिखने लगता है। देखें [Playing Today's Plan](../plan-mode/playing-todays-plan.md)।
 
-## फ़ोन से साइन-इन (केवल QR कोड) {#phone-sign-in-qr-code-only}
+## फ़ोन साइन-इन (केवल QR कोड)
 
-**Dropbox**, **OneDrive**, और **GO! Curriculum** बिना टाइप किए कोड के QR-कोड साइन-इन का उपयोग करते हैं:
+**Dropbox**, **OneDrive**, और **GO! Curriculum** QR-कोड साइन-इन का उपयोग करते हैं, जिसमें टाइप करने के लिए कोई कोड नहीं होता:
 
-1. **Content Providers** स्क्रीन पर प्रोवाइडर कार्ड चुनें
-2. FreePlay प्रोवाइडर के नाम और QR कोड के साथ **Connect to** स्क्रीन दिखाता है: **Scan the QR code with your phone to authorize access. Your TV will connect automatically once you approve.**
-3. अपने फ़ोन से QR कोड स्कैन करें और उस प्रोवाइडर में अपने खाते से साइन इन करें (आपका Dropbox खाता, OneDrive के लिए आपका Microsoft खाता, या GO! Curriculum के लिए आपका gocurriculum.com खाता)
-4. एक्सेस स्वीकृत करें। TV **Connecting...** और फिर **Connected!** दिखाता है, और कंटेंट ब्राउज़र खोलता है
+1. **Providers** स्क्रीन पर प्रदाता कार्ड चुनें
+2. FreePlay एक **Connect to** स्क्रीन दिखाता है, जिसमें प्रदाता का नाम और एक QR कोड होता है: **Scan the QR code with your phone to authorize access. Your TV will connect automatically once you approve.**
+3. अपने फ़ोन से QR कोड स्कैन करें और उस प्रदाता के साथ अपने खाते में साइन इन करें (आपका Dropbox खाता, OneDrive के लिए आपका Microsoft खाता, या GO! Curriculum के लिए आपका gocurriculum.com खाता)
+4. पहुँच की स्वीकृति दें। TV **Connecting...** और फिर **Connected!** दिखाता है, और कंटेंट ब्राउज़र खोलता है
 
-**Code expires in N minutes** दिखाता है कि साइन-इन पूरा करने के लिए आपके पास कितना समय है। यदि साइन-इन अस्वीकार हो जाए या समय खत्म हो जाए, तो स्क्रीन बताती है कि क्या हुआ (उदाहरण के लिए **Authorization session expired. Please try again.**) और **Try Again** देती है। **Content Providers** स्क्रीन पर लौटने के लिए **Cancel** चुनें।
+**Code expires in N minutes** बताता है कि साइन-इन पूरा करने के लिए आपके पास कितना समय है। यदि साइन-इन अस्वीकार हो जाए या समय समाप्त हो जाए, तो स्क्रीन बताती है कि क्या हुआ (उदाहरण के लिए **Authorization session expired. Please try again.**) और **Try Again** देती है। वापस **Providers** स्क्रीन पर जाने के लिए **Cancel** चुनें।
 
 :::tip
 GO! Curriculum केवल वही आयु-समूह और वीडियो दिखाता है जो आपकी Go सदस्यता में शामिल हैं। उस खाते से साइन इन करें जिसमें आपके चर्च की सदस्यता है।
 :::
 
-## प्रोवाइडर सेटिंग्स {#provider-settings}
+## Provider Settings
 
-**Connected** बैज वाला प्रोवाइडर कार्ड चुनने पर उसकी **Provider Settings** स्क्रीन खुलती है, जिसके शीर्ष पर प्रोवाइडर का लोगो और नाम होता है। हर पंक्ति एक स्विच है जिसे आप **Select** से टॉगल करते हैं:
+**Connected** बैज वाला प्रदाता कार्ड चुनने पर उसकी **Provider Settings** स्क्रीन खुलती है, जिसके शीर्ष पर प्रदाता का लोगो और नाम होता है। हर पंक्ति एक स्विच है, जिसे आप **Select** से बदलते हैं:
 
-- **Browse Library** -- *इस प्रोवाइडर की कंटेंट लाइब्रेरी मेनू में दिखाएँ।* इसे बंद करने से प्रोवाइडर साइडबार की **Browse** सूची से छिप जाता है, बिना डिस्कनेक्ट किए। यह उस प्रोवाइडर के लिए उपयोगी है जिसे आप केवल घोषणाओं के लिए उपयोग करते हैं। फिर से ब्राउज़ करने के लिए इसे वापस चालू करें
-- **Auto-Download Today's Lesson** -- *आज के पाठ के स्रोत के रूप में इस प्रोवाइडर का उपयोग करें और फ़ाइलें पहले से डाउनलोड करें।* केवल **B1.Church** के लिए दिखता है। देखें [Playing Today's Plan](../plan-mode/playing-todays-plan.md#connecting-b1church-as-a-provider)
-- **Use for Announcements** -- *घोषणाओं के मेनू से लूप करने के लिए इस प्रोवाइडर से एक फ़ोल्डर चुनें।* फ़ोल्डर चुने जाने के बाद पंक्ति पढ़ती है **Looping "folder name" — N slides downloaded**। देखें [Announcements](./announcements.md)
-- **Check for Announcement Updates** -- एक announcements फ़ोल्डर चुने जाने पर दिखता है। *नई स्लाइड डाउनलोड करता है और हटाई गई स्लाइड निकालता है। ऐप शुरू होने पर भी हर बार चलता है।* चलते समय पंक्ति **Checking…** दिखाती है, फिर **Up to date — N slides** या **Could not update**
-- **Update Provider Config** -- केवल एक [कस्टम प्रोवाइडर](#adding-a-custom-provider) के लिए। फ़ाइल का पता दिखाता है; उसे चुनने पर फ़ाइल का नवीनतम संस्करण डाउनलोड होता है। पंक्ति पढ़ती है **Checking for config updates…**, फिर **Provider config updated** या **Could not refresh provider config. Check your connection and URL.**
+- **Browse Library** -- *मेनू में इस प्रदाता की कंटेंट लाइब्रेरी दिखाएँ।* इसे बंद करने से प्रदाता साइडबार की **Browse** सूची से छिप जाता है, बिना उसका कनेक्शन काटे। यह उस प्रदाता के लिए उपयोगी है जिसे आप केवल घोषणाओं के लिए उपयोग करते हैं। फिर से ब्राउज़ करने के लिए इसे वापस चालू करें
+- **Auto-Download Today's Lesson** -- *इस प्रदाता को आज के पाठ का स्रोत बनाएँ और फ़ाइलें पहले से डाउनलोड करें।* यह केवल **B1.Church** के लिए दिखता है। देखें [Playing Today's Plan](../plan-mode/playing-todays-plan.md#connecting-b1church-as-a-provider)
+- **Use for Announcements** -- *Announcements मेनू से लूप करने के लिए इस प्रदाता का एक फ़ोल्डर चुनें।* एक फ़ोल्डर चुने जाने के बाद पंक्ति **Looping "folder name" — N slides downloaded** पढ़ती है। देखें [Announcements](./announcements.md)
+- **Check for Announcement Updates** -- घोषणाओं का फ़ोल्डर चुने जाने के बाद दिखता है। *नए स्लाइड डाउनलोड करें और हटाए गए स्लाइड हटाएँ। हर बार ऐप शुरू होने पर भी चलता है।* चलते समय पंक्ति **Checking…** दिखाती है, फिर **Up to date — N slides** या **Could not update**
+- **Update Provider Config** -- केवल एक [custom provider](#adding-a-custom-provider) के लिए। फ़ाइल का पता दिखाता है; उसे चुनने पर फ़ाइल का नवीनतम संस्करण डाउनलोड होता है। पंक्ति **Checking for config updates…** दिखाती है, फिर **Provider config updated** या **Could not refresh provider config. Check your connection and URL.**
 - **Disconnect** -- कनेक्शन हटाएँ। नीचे देखें
-- **Remove Custom Provider** -- केवल कस्टम प्रोवाइडर के लिए। उसे इस TV से तुरंत हटाता है और **Content Providers** स्क्रीन पर लौटाता है
+- **Remove Custom Provider** -- केवल एक custom provider के लिए। उसे तुरंत इस TV से हटाता है और **Providers** स्क्रीन पर लौटाता है
 
-**Content Providers** स्क्रीन पर लौटने के लिए **Back** दबाएँ।
+**Providers** स्क्रीन पर वापस जाने के लिए **Back** दबाएँ।
 
-## कस्टम प्रोवाइडर जोड़ना {#adding-a-custom-provider}
+## कस्टम प्रदाता जोड़ना {#adding-a-custom-provider}
 
-एक चर्च या मंत्रालय अपनी मीडिया लाइब्रेरी एक प्रोवाइडर config फ़ाइल के रूप में प्रकाशित कर सकता है: एक `.json` फ़ाइल जो `https://` पते पर होस्ट हो। [कस्टम प्रोवाइडर गाइड](https://github.com/ChurchApps/Packages/blob/main/content-providers/CUSTOM_PROVIDERS.md) फ़ॉर्मेट का वर्णन करती है।
+कोई चर्च या मंत्रालय अपनी मीडिया लाइब्रेरी एक provider config फ़ाइल के रूप में प्रकाशित कर सकता है: एक `.json` फ़ाइल जो `https://` पते पर होस्ट की गई हो। [custom provider guide](https://github.com/ChurchApps/Packages/blob/main/content-providers/CUSTOM_PROVIDERS.md) इसका प्रारूप समझाती है।
 
-1. **Content Providers** स्क्रीन पर, सूची के अंत में **Add Provider** कार्ड (*From .json URL*) चुनें
-2. फ़ाइल का पता **Provider Config JSON URL** में दर्ज करें और **Add Provider** चुनें
-3. FreePlay फ़ाइल लोड करके उसकी जाँच करता है। यदि ऐसा नहीं कर पाता, तो कारण दिखाता है (जैसे *Could not load the provider config from that URL.*) ताकि आप पता ठीक करके फिर कोशिश कर सकें
-4. जो प्रोवाइडर साइन-इन की ज़रूरत नहीं रखता वह तुरंत जुड़ता है और अपनी सामग्री खोलता है। अन्यथा FreePlay प्रोवाइडर की साइन-इन स्क्रीन पर जाता है, जैसे किसी बिल्ट-इन प्रोवाइडर के लिए
+1. **Providers** स्क्रीन पर, सूची के अंत में **Add Provider** कार्ड (*From .json URL*) चुनें
+2. **Provider Config JSON URL** में फ़ाइल का पता दर्ज करें और **Add Provider** चुनें
+3. FreePlay फ़ाइल लोड करके उसकी जाँच करता है। यदि नहीं कर पाता, तो बताता है कि क्यों (उदाहरण के लिए *Could not load the provider config from that URL.*), ताकि आप पता ठीक करके फिर कोशिश कर सकें
+4. बिना साइन-इन वाला प्रदाता तुरंत कनेक्ट होकर अपना कंटेंट खोल देता है। अन्यथा FreePlay प्रदाता की साइन-इन स्क्रीन पर जाता है, ठीक वैसे ही जैसे किसी अंतर्निहित प्रदाता के लिए
 
-FreePlay फ़ाइल को TV पर सहेजता है, इसलिए प्रोवाइडर ऑफ़लाइन भी काम करता रहता है। कस्टम प्रोवाइडर अपने कार्ड पर **Custom** टैग दिखाते हैं। **Add Provider** स्क्रीन उन्हें **Added Custom Providers** के अंतर्गत भी सूचीबद्ध करती है, हर एक के साथ एक **Remove** बटन होता है जो इस TV से प्रोवाइडर हटाने से पहले पुष्टि माँगता है।
+FreePlay फ़ाइल को TV पर सहेजता है, इसलिए प्रदाता ऑफ़लाइन भी काम करता रहता है। Custom प्रदाता अपने कार्ड पर **Custom** टैग दिखाते हैं। **Add Provider** स्क्रीन उन्हें **Added Custom Providers** के अंतर्गत भी सूचीबद्ध करती है, हर एक के साथ एक **Remove** बटन, जो इस TV से प्रदाता हटाने से पहले पुष्टि माँगता है।
 
 :::tip
-FreePlay में जोड़े गए कस्टम प्रोवाइडर केवल उसी TV के लिए हैं। हर मंत्रालय की सर्विस प्लान के लिए B1 Admin में उसे उपलब्ध कराने हेतु, B1 Admin की settings में वही फ़ाइल जोड़ें। देखें [Adding a Custom Provider](../../b1-admin/serving/scheduling-lessons.md#adding-a-custom-provider)।
+FreePlay में जोड़े गए custom प्रदाता केवल उसी TV के लिए हैं। इसे हर मंत्रालय की सेवा योजनाओं में B1 Admin में उपलब्ध कराने के लिए, B1 Admin की सेटिंग में वही फ़ाइल जोड़ें। देखें [Adding a Custom Provider](../../b1-admin/serving/scheduling-lessons.md#adding-a-custom-provider)।
 :::
 
-## प्रोवाइडर से डिस्कनेक्ट करना
+## प्रदाता का कनेक्शन काटना
 
-जिस प्रोवाइडर से आप पहले से जुड़े हैं, उससे डिस्कनेक्ट करने के लिए:
+किसी ऐसे प्रदाता से डिस्कनेक्ट करने के लिए जिससे आप पहले से जुड़े हैं:
 
-1. **Content Providers** स्क्रीन पर जाएँ (**Settings** > **Providers**)
-2. **Connected** बैज वाला प्रोवाइडर कार्ड चुनें
+1. **Providers** स्क्रीन पर जाएँ (**Settings** > **Providers**)
+2. वह प्रदाता कार्ड चुनें जिस पर **Connected** बैज है
 3. **Provider Settings** स्क्रीन पर **Disconnect** चुनें
 
-FreePlay तुरंत डिस्कनेक्ट करता है, बिना किसी पुष्टि चरण के, और **Content Providers** स्क्रीन पर लौट आता है। प्रोवाइडर **Browse** सूची से साइडबार में हट जाता है। यदि आप उसके किसी फ़ोल्डर को घोषणाओं के लिए उपयोग कर रहे थे, तो वे स्लाइड भी हट जाती हैं, और यदि B1.Church **Today's Plan** का स्रोत था, तो वह भी रुक जाता है।
+FreePlay **Disconnect** के साथ प्रदाता का नाम पूछता है, और समझाता है कि आप फिर से कनेक्ट न करें तब तक TV उसका कंटेंट दिखाना बंद कर देता है, जिसमें उससे आने वाली घोषणाएँ भी शामिल हैं। पुष्टि करने के लिए **Disconnect** चुनें, या रखने के लिए **Cancel**। फिर FreePlay **Providers** स्क्रीन पर लौट आता है। प्रदाता साइडबार की **Browse** सूची से हट जाता है। यदि आप उसका कोई फ़ोल्डर घोषणाओं के लिए उपयोग कर रहे थे, तो वे स्लाइड भी हटा दिए जाते हैं, और यदि B1.Church **Today's Plan** का स्रोत था, तो वह भी बंद हो जाता है।
 
 :::warning
-डिस्कनेक्ट करने से आपके डिवाइस से सहेजा गया साइन-इन हट जाता है। बाद में फिर से जुड़ने के लिए आपको दोबारा साइन इन करना होगा। प्रोवाइडर से डाउनलोड की गई सामग्री तब तक **Settings > Downloads** में रहती है जब तक आप उसे हटा न दें।
+कनेक्शन काटने से आपके डिवाइस से सहेजा गया साइन-इन हट जाता है। बाद में फिर से कनेक्ट करने के लिए आपको दोबारा साइन इन करना होगा। प्रदाता से डाउनलोड किया गया कंटेंट तब तक **Settings > Downloads** में रहता है जब तक आप उसे हटा न दें।
 :::
 
 :::info
-TV पर जोड़े गए प्रोवाइडर केवल उसी TV के लिए हैं। यदि आपकी स्क्रीन कैलेंडर का पालन करती हैं, तो इसके बजाय FreePlay Admin में एक बार प्रोवाइडर जोड़ें, ताकि हर स्क्रीन उनसे चला सके। देखें [Connecting Providers and Building Playlists](../scheduled-mode/building-playlists.md#connecting-providers)।
+TV पर आपके द्वारा कनेक्ट किए गए प्रदाता केवल उसी TV के लिए हैं। यदि आपकी स्क्रीन एक कैलेंडर का अनुसरण करती हैं, तो इसके बजाय FreePlay Admin में एक बार प्रदाता कनेक्ट करें, ताकि हर स्क्रीन उनसे चला सके। देखें [Connecting Providers and Building Playlists](../scheduled-mode/building-playlists.md#connecting-providers)।
 :::
 
 ## संबंधित लेख
 
-- **[कंटेंट ब्राउज़ करना और डाउनलोड करना](./browsing-content.md)** - जुड़ने के बाद फ़ोल्डरों में नेविगेट करें और कंटेंट चलाएँ
-- **[Announcements](./announcements.md)** - किसी जुड़े प्रोवाइडर से स्लाइड का फ़ोल्डर लूप करें
-- **[कंटेंट प्रोवाइडर का अवलोकन](./index.md)** - सभी उपलब्ध प्रोवाइडर देखें
+- **[Browsing and Downloading Content](./browsing-content.md)** - कनेक्ट करने के बाद फ़ोल्डर देखें और कंटेंट चलाएँ
+- **[Announcements](./announcements.md)** - किसी कनेक्टेड प्रदाता से फ़ोल्डर की स्लाइड लूप करें
+- **[Content Providers Overview](./index.md)** - सभी उपलब्ध प्रदाता देखें

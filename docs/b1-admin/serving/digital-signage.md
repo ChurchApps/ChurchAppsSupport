@@ -40,7 +40,7 @@ For step-by-step setup inside SignPresenter, see [SignPresenter's Lessons.church
 If your screens run [FreePlay](../../freeplay/index.md), you don't need the feed URL. The **Digital Signage Feed** dialog links to **admin.freeplay.church/calendar**, where you can schedule this plan type on your FreePlay TVs:
 
 1. Click the **admin.freeplay.church/calendar** link in the dialog. FreePlay Admin uses the same login as B1 Admin.
-2. Pick the screen group for your TVs and click **Add schedule**.
+2. Pick the calendar your TVs follow and click **Add event**.
 3. Under **Play**, choose your plan type from **Service plans**. It's marked **(current plan)**.
 4. Set the days and times, then click **Save**.
 

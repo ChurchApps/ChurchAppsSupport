@@ -1,58 +1,58 @@
 ---
 title: "Geplanter Modus"
-description: "FreePlay-TVs nach Kalender Playlists abspielen lassen: Bildschirme starten und stoppen selbstständig und laufen auch bei WLAN-Abbrüchen weiter."
+description: "Richten Sie FreePlay-Fernseher so ein, dass sie Playlists nach einem Kalender im FreePlay-Admin abspielen. Bildschirme starten und stoppen dann von selbst und laufen auch bei Wi-Fi-Ausfällen weiter."
 ---
 
 # Geplanter Modus
 
 <div class="article-intro">
 
-Mit dem geplanten Modus kann ein FreePlay-TV selbstständig laufen. Sie erstellen Playlists und legen sie in **FreePlay Admin** unter [admin.freeplay.church](https://admin.freeplay.church) in einen Kalender. Jeder TV, der mit diesem Kalender gekoppelt ist, lädt die kommende Woche herunter und spielt zur geplanten Uhrzeit ab, was dafür vorgesehen ist – ohne dass jemand auf Start drückt. Da die Dateien bereits heruntergeladen sind, läuft die Wiedergabe auch dann weiter, wenn das WLAN ausfällt.
+Der geplante Modus lässt einen FreePlay-Fernseher selbstständig laufen. Sie bauen Playlists und legen sie im **FreePlay-Admin** unter [admin.freeplay.church](https://admin.freeplay.church) in den Kalender. Jeder Fernseher, der mit diesem Kalender gekoppelt ist, lädt die kommende Woche herunter und spielt, was geplant ist, nach der Uhrzeit ab, ohne dass jemand auf Start drückt. Da die Dateien bereits heruntergeladen sind, läuft die Wiedergabe auch weiter, wenn das WLAN ausfällt.
 
 </div>
 
 :::tip
-FreePlay Admin verwendet Ihren ChurchApps-Login, denselben, den Sie auch für B1 Admin nutzen. Es muss kein separates Konto angelegt werden. Wie Sie sich anmelden und sich zurechtfinden, erfahren Sie unter [FreePlay Admin im Überblick](./getting-around-freeplay-admin.md).
+Das FreePlay-Admin verwendet Ihre ChurchApps-Anmeldung, dieselbe, die Sie für B1 Admin nutzen. Es ist kein separates Konto nötig. Siehe [Im FreePlay-Admin zurechtfinden](./getting-around-freeplay-admin.md) zur Anmeldung und Navigation.
 :::
 
 ## So greift alles ineinander
 
-FreePlay Admin hat vier Hauptseiten, die oben auf der Website aufgelistet sind:
+Das FreePlay-Admin hat vier Hauptseiten, die oben auf der Website aufgelistet sind:
 
-- **[Bildschirme](./managing-screens.md)** – Die TVs, die Sie gekoppelt haben, ihr Status und die **Bildschirmgruppen**, zu denen sie gehören. Bildschirme in einer Gruppe teilen sich einen Kalender und eine Standard-Schleife
-- **[Playlists](./building-playlists.md)** – Schleifen aus Bildern und Videos, die Sie aus Ihren Inhaltsanbietern auswählen
-- **[Kalender](./scheduling-the-calendar.md)** – Was jede Bildschirmgruppe wann abspielt
-- **[Anbieter](./building-playlists.md#connecting-providers)** – Die Inhaltsquellen, aus denen Ihre Playlists schöpfen. Sie verbinden jeden Anbieter einmal für die gesamte Gemeinde
+- **[Bildschirme](./managing-screens.md)** - Die Fernseher, die Sie gekoppelt haben, und ihr Status
+- **[Kalender](./scheduling-the-calendar.md)** - Was wann abgespielt wird. Jeder Kalender ist ein Wochenplan, meist für einen Ort wie die Lobby, und jeder Bildschirm, der mit ihm gekoppelt ist, spielt, was darin steht
+- **[Playlists](./building-playlists.md)** - Schleifen aus Bildern und Videos, die Sie aus Ihren Inhaltsanbietern auswählen
+- **[Anbieter](./building-playlists.md#connecting-providers)** - Die Inhaltsquellen, aus denen Ihre Playlists schöpfen. Sie verbinden jede einmal für die ganze Gemeinde
 
-Wenn nichts geplant ist, spielen die Bildschirme einer Gruppe ihre **Standard-Schleife** ab. Hat die Gruppe keine Standard-Schleife, bleiben die Bildschirme dunkel.
+Wenn nichts geplant ist, spielen die Bildschirme eines Kalenders dessen **Standardschleife**. Hat der Kalender keine Standardschleife, bleiben die Bildschirme dunkel.
 
 ## Unterschied zum Planmodus
 
-- **[Planmodus](../plan-mode/index.md)** folgt einem Gottesdienstplantyp aus B1 Admin. Jemand drückt auf dem TV auf **Start Plan**, und die Lektion beginnt, sobald diese Person es tut
-- **Geplanter Modus** folgt einem Kalender. Inhalte beginnen und enden zu den von Ihnen festgelegten Zeiten, daher eignet er sich gut für Eingangsbereich-Beschilderung, Ansage-Schleifen und Klassenräume, in denen die Lektion schon laufen soll, bevor jemand hereinkommt
+- **[Planmodus](../plan-mode/index.md)** folgt einem Dienstplantyp aus B1 Admin. Jemand drückt **Plan starten** auf dem Fernseher, und die Lektion läuft, sobald er das tut
+- **Geplanter Modus** folgt einem Kalender. Inhalte starten und stoppen zu den Zeiten, die Sie festlegen. Das eignet sich gut für Lobby-Beschilderung, Ankündigungsschleifen und Klassenräume, in denen die Lektion laufen soll, bevor jemand hereinkommt
 
-Ein Kalendereintrag kann trotzdem einen Gottesdienstplan abspielen. Wählen Sie beim Hinzufügen eines Termins unter **Service plans** den Plantyp aus, und der Bildschirm spielt den Plan ab, der in B1 Admin in dieser Woche aktuell ist. Dazu gehören auch GO! Curriculum-Lektionen, selbst wenn Sie sie im Plan angepasst haben. Der Bildschirm verwendet den GO! Curriculum-Login, der dem Dienstbereich des Plantyps in B1 Admin zugeordnet ist, oder die GO! Curriculum-Verbindung der Gemeinde, falls der Dienstbereich keine hat.
+Ein Kalendereintrag kann trotzdem einen Dienstplan abspielen. Wählen Sie den Planttyp unter **Dienstpläne**, wenn Sie ein Ereignis hinzufügen, und der Bildschirm spielt den Plan der jeweiligen Woche aus B1 Admin ab. Dazu gehören auch GO! Curriculum-Lektionen, selbst solche, die Sie im Plan angepasst haben. Der Bildschirm verwendet die GO! Curriculum-Anmeldung, die dem Dienstbereich des Planttyps in B1 Admin zugeordnet ist, oder die GO! Curriculum-Verbindung der Gemeinde, falls der Dienstbereich keine hat.
 
-## Erste Schritte {#getting-started}
+## Erste Schritte
 
-Solange Sie keinen dieser Schritte abgeschlossen haben, zeigt die Seite **Bildschirme** eine Checkliste **Get started** mit einem Link für jeden Schritt:
+Bis Sie jeden dieser Schritte erledigt haben, zeigt die Seite **Bildschirme** eine Checkliste **Erste Schritte** mit einem Link für jeden Schritt:
 
-1. **Anbieter verbinden** – Verknüpfen Sie Dropbox, OneDrive, Lessons.church oder eine andere Quelle auf der Seite **Anbieter**
-2. **Playlist erstellen** – Wählen Sie Bilder und Videos von einem Anbieter aus
-3. **In den Kalender eintragen** – Legen Sie fest, was wann gespielt wird, oder setzen Sie eine Standard-Schleife für die Gruppe
-4. **Bildschirm koppeln** – Geben Sie den vierstelligen Code ein, der auf dem TV angezeigt wird
+1. **Anbieter verbinden** - Verknüpfen Sie Dropbox, OneDrive, Lessons.church oder eine andere Quelle auf der Seite **Anbieter**
+2. **Playlist erstellen** - Wählen Sie Bilder und Videos von einem Anbieter aus
+3. **In den Kalender legen** - Fügen Sie einen Kalender hinzu und wählen Sie, was wann abgespielt wird, oder legen Sie seine Standardschleife fest
+4. **Einen Bildschirm koppeln** - Geben Sie den vierstelligen Code ein, der auf dem Fernseher angezeigt wird, und wählen Sie seinen Kalender
 
-Klicken Sie auf **Hide**, um die Checkliste auszublenden.
+Klicken Sie auf **Ausblenden**, um die Checkliste zu schließen.
 
 :::tip
-Drücken Sie **Strg+K** (**⌘K** auf dem Mac), drücken Sie **/**, oder klicken Sie auf das Suchfeld in der Kopfzeile, um die Befehlspalette zu öffnen. Von dort aus können Sie zu jeder Seite springen oder eine Aktion starten, etwa **Pair screen**, **Add playlist** oder **Add schedule**. Siehe [FreePlay Admin im Überblick](./getting-around-freeplay-admin.md#the-command-palette).
+Drücken Sie **Strg+K** (**⌘K** auf einem Mac), drücken Sie **/** oder klicken Sie auf das Suchfeld in der Kopfzeile, um die Befehlspalette zu öffnen. Von dort aus können Sie zu jeder Seite springen oder eine Aktion starten, etwa **Bildschirm koppeln**, **Playlist hinzufügen**, **Kalenderereignis hinzufügen** oder **Kalender hinzufügen**. Siehe [Im FreePlay-Admin zurechtfinden](./getting-around-freeplay-admin.md#the-command-palette).
 :::
 
 ## In diesem Bereich
 
-- **[FreePlay Admin im Überblick](./getting-around-freeplay-admin.md)** – Anmelden, die vier Seiten finden und die Befehlspalette nutzen
-- **[Bildschirm koppeln](./pairing-a-screen.md)** – Den Code auf dem TV anzeigen und in FreePlay Admin koppeln
-- **[Bildschirme und Gruppen verwalten](./managing-screens.md)** – Status und Downloads prüfen sowie Bildschirme in Gruppen organisieren
-- **[Anbieter verbinden und Playlists erstellen](./building-playlists.md)** – Inhaltsquellen verknüpfen und Schleifen aus Bildern und Videos aufbauen
-- **[Den Kalender planen](./scheduling-the-calendar.md)** – Festlegen, was wann läuft und was passiert, wenn ein Inhalt früher endet
-- **[Geplante Wiedergabe auf dem TV](./scheduled-playback.md)** – Was der TV selbstständig tut und wie Sie die Fernbedienung während der Wiedergabe verwenden
+- **[Im FreePlay-Admin zurechtfinden](./getting-around-freeplay-admin.md)** - Anmelden, die vier Seiten finden und die Befehlspalette verwenden
+- **[Einen Bildschirm koppeln](./pairing-a-screen.md)** - Den Code auf dem Fernseher anzeigen und im FreePlay-Admin koppeln
+- **[Bildschirme verwalten](./managing-screens.md)** - Status und Downloads prüfen und Bildschirme zwischen Kalendern verschieben
+- **[Anbieter verbinden und Playlists erstellen](./building-playlists.md)** - Inhaltsquellen verknüpfen und Schleifen aus Bildern und Videos erstellen
+- **[Den Kalender planen](./scheduling-the-calendar.md)** - Kalender hinzufügen, festlegen, was wann abgespielt wird, und was passiert, wenn es früh endet
+- **[Geplante Wiedergabe auf dem Fernseher](./scheduled-playback.md)** - Was der Fernseher selbstständig tut und wie Sie die Fernbedienung während der Wiedergabe verwenden

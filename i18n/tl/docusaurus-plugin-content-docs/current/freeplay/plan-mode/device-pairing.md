@@ -1,13 +1,13 @@
 ---
 title: "Pag-pair ng Iyong Device"
-description: "I-pair ang FreePlay TV sa uri ng plan sa B1 Admin gamit ang apat-na-letrang code sa screen, pagkatapos i-download ang media ng plan para sa Plan Mode."
+description: "I-pair ang FreePlay TV sa isang uri ng plan sa B1 Admin gamit ang apat na letrang code na nakikita sa screen, pagkatapos i-download ang media ng plan para sa Plan Mode playback."
 ---
 
 # Pag-pair ng Iyong Device
 
 <div class="article-intro">
 
-Para magamit ang Plan Mode, ipapares mo ang iyong TV sa isang plan type sa B1 Admin. Magpapakita ang FreePlay ng maikling pairing code sa TV. Ilalagay mo ang code na iyon sa B1 Admin at pipiliin ang plan type na susundan, at awtomatikong makukuha ng TV ang content ng plan na iyon tuwing linggo.
+Para gamitin ang Plan Mode, ipinapares mo ang iyong TV sa isang uri ng plan sa B1 Admin. Nagpapakita ang FreePlay ng maikling pairing code sa TV. Ilalagay mo ang code na iyon sa B1 Admin at pipiliin ang uri ng plan na susundan, at awtomatikong makukuha ng TV ang content ng plan na iyon tuwing linggo.
 
 </div>
 
@@ -19,51 +19,51 @@ Para magamit ang Plan Mode, ipapares mo ang iyong TV sa isang plan type sa B1 Ad
 
 </div>
 
-## Paggawa ng Pairing Code
+## Pagbuo ng Pairing Code
 
 1. Sa TV, buksan ang **Settings** sa ibaba ng sidebar.
 2. Piliin ang **Pair to a calendar**.
-3. Magpapakita ang FreePlay ng apat na letrang pairing code sa malalaking letra, katabi ng QR code.
-4. Sa ilalim ng code, ipinapakita ng kumikislap na **Waiting for confirmation** indicator na naghihintay ang FreePlay na matapos mo ang pairing.
+3. Nagpapakita ang FreePlay ng apat na letrang pairing code sa malalaking letra, katabi ng QR code.
+4. Sa ilalim ng code, may kumikislap na **Waiting for confirmation** na indicator na nagpapakitang naghihintay ang FreePlay na matapos mo ang pairing.
 
-Gumagana rin ang parehong code para sa [Scheduled Mode](../scheduled-mode/index.md) sa FreePlay Admin at para sa Plan Mode sa B1 Admin. Ang QR code at ang address na **freeplay.church/pair** sa screen ay nagbubukas sa FreePlay Admin. Para sa Plan Mode, huwag itong pansinin at ilagay ang code sa B1 Admin ayon sa paglalarawan sa ibaba.
+Gumagana rin ang parehong code para sa [Scheduled Mode](../scheduled-mode/index.md) sa FreePlay Admin at para sa Plan Mode sa B1 Admin. Ang QR code at ang address na **freeplay.church/pair** sa screen ay nagbubukas ng FreePlay Admin. Para sa Plan Mode, balewalain ang mga ito at ilagay ang code sa B1 Admin ayon sa nakasaad sa ibaba.
 
 ## Paglalagay ng Code sa B1 Admin
 
 1. Sa B1 Admin, pumunta sa **Profile** > **Devices** at i-click ang **Add Screen**.
 2. Ilagay ang apat na letra mula sa TV sa **Pairing Code**.
-3. Sa ilalim ng **Show Plans For**, piliin ang plan type na gusto mong sundan ng screen na ito, halimbawa "Sunday Service".
+3. Sa ilalim ng **Show Plans For**, piliin ang uri ng plan na gusto mong sundan ng screen na ito, halimbawa "Sunday Service".
 4. I-save.
 
-Tinitingnan ng FreePlay kada ilang segundo kung tapos na ang pairing. Kapag nakumpirma na ito ng B1 Admin, ipapakita ng TV ang **Connected!** at lilipat sa screen ng pag-download ng plan.
+Sinusuri ng FreePlay kada ilang segundo kung tapos na ang pairing. Kapag kinumpirma na ito ng B1 Admin, ipinapakita ng TV ang **Connected!** at lumilipat sa plan download screen.
 
 ## Pag-download ng Content ng Plan
 
-Pagkatapos ng pairing, nilo-load ng FreePlay ang kasalukuyang plan para sa plan type na iyon. Ipinapakita nito:
+Pagkatapos ng pairing, kinukuha ng FreePlay ang kasalukuyang plan para sa uri ng plan na iyon. Ipinapakita nito ang:
 
 - Ang pangalan ng plan at petsa ng serbisyo
-- Ang pangalan ng lesson, kung kasama sa plan ang lesson content
-- Isang progress indicator na nagpapakita ng **Downloading item X of Y**
+- Ang pangalan ng aralin, kung may kasamang content ng aralin ang plan
+- Progress indicator na nagpapakita ng **Downloading item X of Y**
 
-Kapag na-download na ang lahat ng media file, lalabas ang button na **Start Plan**. Pindutin ang **Select** sa iyong remote para simulan ang playback.
+Kapag na-download na ang lahat ng media file, lilitaw ang **Start Plan** na button. Pindutin ang **Select** sa iyong remote para simulan ang pagtugtog.
 
 :::tip
-Awtomatikong nire-refresh ang plan kada oras habang bukas ang screen na ito, at muli sa tuwing magsisimula ang FreePlay. Kung may nag-update ng plan sa buong araw, kusang kinukuha ng FreePlay ang mga pagbabago. Tingnan ang [Playing Today's Plan](./playing-todays-plan.md) para sa iba pang bahagi ng screen na ito.
+Awtomatikong nire-refresh ang plan tuwing isang oras habang bukas ang screen na ito, at muli sa bawat pagsisimula ng FreePlay. Kung may nag-update ng plan sa buong araw, kukunin ng FreePlay ang mga pagbabago nang kusa. Tingnan ang [Playing Today's Plan](./playing-todays-plan.md) para sa iba pang bahagi ng screen na ito.
 :::
 
-Kung hindi maabot ng TV ang internet, ipapakita ng FreePlay ang **Offline: Internet access is currently unavailable**. Kapag na-download na ang plan dati, may button na **Start** na magpapahintulot sa iyong i-play pa rin ito.
+Kung hindi maabot ng TV ang internet, ipinapakita ng FreePlay ang **You're offline** at **Internet access is currently unavailable** sa halip. Kapag na-download nang mas maaga ang plan, may **Play Downloaded Content** na button na hinahayaan kang patugtugin pa rin ito.
 
-## Kung Pumalpak ang Pairing
+## Kapag Pumalya ang Pairing
 
-Kung hindi makagawa ang FreePlay ng pairing code (halimbawa, dahil sa problema sa network), makakakita ka ng mensahe ng error na may button na **Try Again**. Siguraduhing nakakonekta sa internet ang TV at subukan muli.
+Kung hindi makagawa ng pairing code ang FreePlay (halimbawa, dahil sa problema sa network), makikita mo ang mensahe ng error na may **Try Again** na button. Siguraduhing nakakonekta sa internet ang TV at subukan muli.
 
 :::warning
-Nag-e-expire ang mga pairing code pagkalipas ng 15 minuto. Awtomatikong magpapakita ang FreePlay ng bagong code kapag naubos ang luma, at maaari mong piliin ang **Generate New Code** anumang oras. Kung hindi gumana ang code na inilagay mo, gamitin ang kasalukuyang ipinapakita ng TV.
+Nag-e-expire ang mga pairing code pagkalipas ng 15 minuto. Kusang nagpapakita ang FreePlay ng bagong code kapag naubos na ang luma, at maaari mong piliin ang **Generate New Code** anumang oras. Kung hindi gumana ang code na inilagay mo, gamitin ang code na ipinapakita ng TV ngayon.
 :::
 
-## Kaugnay na Artikulo
+## Mga Kaugnay na Artikulo
 
 - **[Plan Mode Overview](./index.md)** - Paano naiiba ang Plan Mode sa Scheduled Mode
-- **[Playing Today's Plan](./playing-todays-plan.md)** - Simulan ang plan, panatilihin itong updated, at i-off ang Plan Mode
-- **[Pairing a Screen](../scheduled-mode/pairing-a-screen.md)** - I-pair ang parehong TV sa isang kalendaryo sa FreePlay Admin sa halip
-- **[Playing Content](../content-providers/playing-content.md)** - Mga kontrol ng player para sa plan playback
+- **[Playing Today's Plan](./playing-todays-plan.md)** - Simulan ang plan, panatilihin itong kasalukuyan, at i-off ang Plan Mode
+- **[Pairing a Screen](../scheduled-mode/pairing-a-screen.md)** - I-pair ang parehong TV sa isang calendar sa FreePlay Admin sa halip
+- **[Playing Content](../content-providers/playing-content.md)** - Mga kontrol ng player para sa pagtugtog ng plan

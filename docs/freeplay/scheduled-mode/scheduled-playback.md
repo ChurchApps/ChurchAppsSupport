@@ -19,7 +19,7 @@ Once a TV is paired to a calendar, FreePlay runs it for you. It downloads the we
 <h4>Before You Begin</h4>
 
 - [Pair the TV to a calendar](./pairing-a-screen.md)
-- [Put something on the calendar](./scheduling-the-calendar.md), or set a default loop for the screen's group
+- [Put something on the calendar](./scheduling-the-calendar.md), or set a default loop for the screen's calendar
 
 </div>
 
@@ -27,7 +27,7 @@ Once a TV is paired to a calendar, FreePlay runs it for you. It downloads the we
 
 - **Opens straight to the schedule** - When a paired TV starts FreePlay, it goes directly to the scheduled player
 - **Downloads ahead** - FreePlay downloads every file scheduled for the next 7 days, plus the default loop, and plays from those downloads. The default loop and the next three days come first
-- **Plays by the clock** - At each scheduled start time the screen switches to that content. When nothing is scheduled, it plays the group's default loop
+- **Plays by the clock** - At each scheduled start time the screen switches to that content. When nothing is scheduled, it plays the calendar's default loop
 - **Checks for changes** - FreePlay checks FreePlay Admin for calendar, playlist, and plan changes about every 5 minutes. Content inside connected third-party providers refreshes on app start, wake, every 15 minutes while actively playing a scheduled provider folder (such as a Dropbox signage folder), every 4 hours when idle or playing playlists/plans, or on demand via **Sync now** in FreePlay Admin. It downloads anything new and deletes files that are no longer on the calendar
 - **Skips what isn't there yet** - An item whose file hasn't finished downloading is skipped until it arrives
 - **Fixes bad files** - If a downloaded file won't play, FreePlay takes it out of rotation and downloads it again
@@ -35,7 +35,7 @@ Once a TV is paired to a calendar, FreePlay runs it for you. It downloads the we
 
 A TV stops downloading when less than about 300 MB of storage is free. See [Downloads and Storage](../getting-started/downloads-and-storage.md).
 
-Before the first files arrive, the screen shows **Loading schedule...** or **Downloading X of Y files**. If nothing is scheduled and the group has no default loop, it shows **Nothing is scheduled right now**.
+Before the first files arrive, the screen shows **Loading schedule...** or **Downloading X of Y files**. If nothing is scheduled and the calendar has no default loop, it shows **Nothing is scheduled right now. Add an event or a default loop to this calendar at freeplay.church.**
 
 ## The Info Panel
 
@@ -43,18 +43,18 @@ Press **Select** on the remote to open the info panel. It closes on its own afte
 
 - **Top right** - **Ready through** followed by a date when everything up to that date is downloaded, or **Downloading** while files are still coming in. Below that, **N of M files downloaded** and a progress bar
 - **Bottom left** - The name of what's playing (or **Default loop**), **item X of Y**, and **next:** the title and time of what's coming up
-- **Last checked** - A line such as **Manifest #12 · last checked 3 min ago**, which tells you when FreePlay last checked for schedule changes
+- **Last checked** - A line such as **Schedule checked 3 min ago**, which tells you when FreePlay last checked for schedule changes
 
 The panel also has three buttons:
 
-- **Pin This Playlist** - Keep the current content playing in a loop and ignore the calendar. Select **Unpin Playlist** to go back to the schedule. A pinned TV also stops checking the clock, so unpin it when you're done
-- **Browse Content** - Leave the scheduled player and open the library of your first connected provider, or the **Content Providers** screen if none is connected
+- **Keep Playing This** - Keep the current content playing in a loop and ignore the calendar. Select **Resume Schedule** to go back to the schedule. A TV kept on one item also stops checking the clock, so resume the schedule when you're done
+- **Browse Content** - Leave the scheduled player and open the library of your first connected provider, or the **Providers** screen if none is connected
 - **Settings** - Open FreePlay settings, where you can [unpair or pair to a different calendar](./pairing-a-screen.md#changing-or-unpairing-from-the-tv)
 
 Playback keeps going behind the panel.
 
 :::tip
-To go back to the schedule after browsing, press **Back** on the remote from the **Content Providers** screen, or open **Settings**, select **Pair to a calendar**, and choose **Back to schedule**. A paired TV also returns to the scheduled player whenever FreePlay comes back to the foreground, and it always opens to the scheduled player.
+To go back to the schedule after browsing, press **Back** on the remote from the **Providers** screen, or open **Settings**, select **Pair to a calendar**, and choose **Back to schedule**. A paired TV also returns to the scheduled player whenever FreePlay comes back to the foreground, and it always opens to the scheduled player.
 :::
 
 ## Remote Controls
@@ -86,13 +86,13 @@ A teacher paced lesson stays on screen past its scheduled end time until the las
 
 ## Presenting from a Browser
 
-You can also play a screen's calendar in a web browser. In FreePlay Admin, open the screen from the **Screens** page and click **Present in browser**, or click **Present** in the screen's row. The browser follows that screen's calendar the same way the TV does: it switches content at the scheduled times, loops or plays once as the schedule says, and falls back to the group's default loop. Teacher paced lessons wait for the **→** key (or the Next button), and the bar reads **Paused on last slide** when the last one is reached.
+You can also play a screen's calendar in a web browser. In FreePlay Admin, open the screen from the **Screens** page and click **Present in browser**, or click **Present** in the screen's row. The browser follows that screen's calendar the same way the TV does: it switches content at the scheduled times, loops or plays once as the schedule says, and falls back to the calendar's default loop. Teacher paced lessons wait for the **→** key (or the Next button), and the bar reads **Paused on last slide** when the last one is reached.
 
 Move the mouse to show the controls bar. It reads **Following Lobby left's calendar · next:** with the next schedule's name and time, and names the item on screen as **2 of 8 — title**. It includes clickable buttons for Previous, Play/Pause, Next, Fullscreen, and Exit, and hides again after a few seconds. You can also use **Space** to pause, **←** / **→** to skip, **F** for fullscreen, and **Esc** to exit. Streaming over the internet, the browser doesn't download ahead the way the TV does, so it needs a connection the whole time.
 
 ## Related Articles
 
 - **[Scheduling the Calendar](./scheduling-the-calendar.md)** - Set what plays and what happens when it finishes early
-- **[Managing Screens and Groups](./managing-screens.md)** - Check each screen's downloads from FreePlay Admin
+- **[Managing Screens](./managing-screens.md)** - Check each screen's downloads from FreePlay Admin
 - **[Downloads and Storage](../getting-started/downloads-and-storage.md)** - How FreePlay frees space when a TV fills up
 - **[Playing Content](../content-providers/playing-content.md)** - Player controls when you play content yourself

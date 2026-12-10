@@ -1,50 +1,52 @@
 ---
-title: "Mitgliederverzeichnis im B1.church Mitgliederportal"
+title: "Mitgliederverzeichnis im Mitgliederbereich von B1.church"
 sidebar_label: "Mitgliederverzeichnis"
-description: "Suche und durchsuche Gemeindemitglieder im B1.church-Verzeichnis, sieh dir ihre Profile und Haushaltsmitglieder an und erfahre, wer auf das Verzeichnis zugreifen kann."
+description: "Suchen und durchsuchen Sie die Mitglieder Ihrer Gemeinde im Verzeichnis von B1.church, sehen Sie Profile und Haushaltsmitglieder und erfahren Sie, wer auf das Verzeichnis zugreifen darf."
 ---
 
 # Mitgliederverzeichnis
 
 <div class="article-intro">
 
-Mit dem Mitgliederverzeichnis kannst du Personen in deiner Gemeinde durchsuchen und finden. Ob du ein anderes Gruppenmitglied suchst oder jemanden Neues finden möchtest -- das Verzeichnis macht es einfach, mit deiner Gemeindefamilie in Kontakt zu treten.
+Das Mitgliederverzeichnis erlaubt Ihnen, die Menschen in Ihrer Gemeinde zu durchsuchen und nachzuschlagen. Ob Sie ein Mitglied Ihrer Gruppe wiederfinden oder jemand Neues kennenlernen möchten: Das Verzeichnis macht es einfach, mit Ihrer Gemeindefamilie in Kontakt zu treten.
 
 </div>
 
 <div class="prereqs">
-<h4>Bevor du beginnst</h4>
+<h4>Bevor Sie beginnen</h4>
 
-- Du musst dich in deinem B1.church-Konto [angemeldet](../getting-started/logging-in.md) haben.
-- Wer das Verzeichnis öffnen kann, richtet sich nach der Einstellung **In Verzeichnis anzeigen** deiner Gemeinde: **Nur Administratoren**, **Mitglieder und höher** (Standard), **Regelmäßige Besucher und höher** oder **Gäste und höher**. Personen unterhalb dieser Stufe sehen stattdessen die Meldung "Nur für Mitglieder", und nicht angemeldete Besucher sehen "Anmeldung erforderlich" mit einer Schaltfläche **Anmelden**. Mitarbeiter mit der Berechtigung Personen > Anzeigen können das Verzeichnis immer öffnen, und bei **Nur Administratoren** sind nur sie berechtigt -- auch Personen mit dem Mitgliedsstatus Mitarbeiter können es nicht. Personen mit dem Status Gast oder Inaktiv können es nie öffnen. Siehe [Einstellungen für Mitgliederverzeichnis & Nachrichten](../../b1-admin/settings/mobile-app.md#member-directory--messaging-settings).
+- Sie müssen bei Ihrem B1.church-Konto [angemeldet](../getting-started/logging-in.md) sein.
+- Wer das Verzeichnis öffnen darf, richtet sich nach der Einstellung **Im Verzeichnis anzeigen** Ihrer Gemeinde: **Nur Administratoren**, **Mitglieder und höher** (Standard), **Regelmäßige Besucher und höher** oder **Gäste und höher**. Personen unterhalb dieser Stufe sehen stattdessen die Meldung „Nur für Mitglieder“, und abgemeldete Besucher sehen „Anmeldung erforderlich“ mit einer Schaltfläche **Anmelden**. Mitarbeitende mit der Berechtigung Personen > Ansehen können das Verzeichnis immer öffnen. Bei **Nur Administratoren** sind nur sie zugelassen -- auch Personen mit dem Mitgliedsstatus Mitarbeitende nicht. Personen mit dem Status Gast oder Inaktiv dürfen es nie. Siehe [Einstellungen für Mitgliederverzeichnis & Nachrichten](../../b1-admin/settings/mobile-app.md#member-directory--messaging-settings).
 
 </div>
 
-## Auf das Verzeichnis zugreifen {#accessing-the-directory}
+## Auf das Verzeichnis zugreifen
 
-1. Tippe auf **Community** in der [Tab-Leiste oder auf der Seite Mehr](../getting-started/navigating.md) (deine Gemeinde hat ihm möglicherweise einen anderen Namen gegeben).
-2. Das **Verzeichnis** öffnet sich mit einer Anzahl an Personen und einer Liste aller sichtbaren Gemeindemitglieder.
+1. Tippen Sie in der [Tab-Leiste oder auf der Seite Mehr](../getting-started/navigating.md) auf **Gemeinschaft** (Ihre Gemeinde hat diesem Bereich eventuell einen anderen Namen gegeben).
+2. Das **Verzeichnis** öffnet sich mit einer Anzahl von Personen und einer Liste aller sichtbaren Mitglieder der Gemeinde.
 
-## Mitglieder suchen {#searching-for-members}
+## Mitglieder suchen
 
-Gib einen Namen in das Feld **Mitglieder suchen** oben in der Liste ein. Die Liste wird während der Eingabe gefiltert, und der passende Teil jedes Namens wird hervorgehoben. Leere das Feld, um das vollständige Verzeichnis wieder anzuzeigen.
+Geben Sie einen Namen in das Feld **Mitglieder suchen** oben in der Liste ein. Die Liste filtert beim Tippen, und der passende Teil jedes Namens wird hervorgehoben. Leeren Sie das Feld, um das vollständige Verzeichnis wieder zu sehen.
 
-## Im Verzeichnis blättern {#browsing-the-directory}
+Personen mit dem Mitgliedsstatus **Inaktiv** oder **Verstorben** erscheinen unabhängig von Ihrer Rolle nie im Verzeichnis oder in der Suche.
 
-Mitglieder sind unter Buchstabenüberschriften (A, B, C usw.) nach dem ersten Buchstaben ihres Nachnamens (oder, wenn kein Nachname hinterlegt ist, des letzten Wortes ihres Anzeigenamens) gruppiert und innerhalb jedes Buchstabens nach Nachname und dann Vorname sortiert. Namen, die nicht mit einem Buchstaben beginnen, stehen am Ende unter **Sonstige**. Jeder Eintrag zeigt das Foto, den Anzeigenamen und den Mitgliedsstatus des Mitglieds, sodass die Liste leicht zu überfliegen ist. Wenn nichts zu deiner Suche passt, erscheint die Meldung "Keine Mitglieder gefunden".
+## Im Verzeichnis blättern
 
-## Ein Mitgliederprofil ansehen {#viewing-a-member-profile}
+Mitglieder sind nach dem ersten Buchstaben ihres Nachnamens unter Buchstabenüberschriften (A, B, C usw.) gruppiert. Fehlt ein Nachname, wird das letzte Wort ihres Anzeigenamens verwendet. Innerhalb jedes Buchstabens sind sie nach Nachname und dann Vorname sortiert. Namen, die nicht mit einem Buchstaben beginnen, stehen am Ende unter **Sonstige**. Jeder Eintrag zeigt Foto, Anzeigenamen und Mitgliedsstatus des Mitglieds, sodass Sie die Liste leicht überfliegen können. Findet die Suche keine Treffer, sehen Sie „Keine Mitglieder gefunden“.
 
-Tippe auf ein beliebiges Mitglied in der Liste, um sein Profil zu öffnen. Das Profil zeigt den Namen, das Foto und den Mitgliedsstatus des Mitglieds mit Schaltflächen für **Nachricht**, **Anrufen** (die Mobilnummer oder, falls keine Mobilnummer hinterlegt ist, die Festnetznummer) oder **SMS** (nur Mobilnummer), sofern diese Angaben vorhanden sind. Darunter zeigt der Abschnitt **Kontaktinformationen** die Angaben, die deine Gemeinde und das Mitglied zum Teilen ausgewählt haben, zum Beispiel E-Mail, Telefon und Adresse. Unter **Haushaltsmitglieder** werden die anderen Personen aus seinem Haushalt aufgelistet. Tippe auf die E-Mail-Adresse, um ihm eine E-Mail zu schreiben, oder auf die Adresse, um sie in Google Maps zu öffnen. Wenn das Mitglied dir keine Kontaktdaten freigegeben hat, siehst du die Meldung "Kontaktinformationen nicht verfügbar"; wer sich im Verzeichnis ausgeblendet hat, zeigt diese Meldung ohne Schaltflächen für **Nachricht**, **Anrufen** oder **SMS**. Ein Profil, das nicht mehr existiert, zeigt "Person nicht gefunden" mit einem Link **Zurück zu Community**.
+## Ein Mitgliederprofil ansehen
 
-**Nachricht** öffnet eine private Unterhaltung mit dieser Person -- siehe [Nachrichten und Benachrichtigungen](./messages.md). Du kannst Text fett oder kursiv formatieren oder eine Liste hinzufügen, indem du ihn markierst und die Schaltflächenleiste unter dem Nachrichtenfeld verwendest -- genauso wie im [Gruppenchat](../groups/conversations.md#formatting-your-message).
+Tippen Sie auf ein beliebiges Mitglied der Liste, um sein Profil zu öffnen. Das Profil zeigt Name, Foto und Mitgliedsstatus des Mitglieds. Dazu gibt es die Schaltflächen **Nachricht** (um ihm zu schreiben), **Anrufen** (seine Mobilnummer oder, falls keine Mobilnummer vorhanden ist, seine Festnetznummer) und **SMS** (nur Mobilnummer), sofern diese Angaben verfügbar sind. Darunter zeigt der Bereich **Kontaktinformationen** die Angaben, die Ihre Gemeinde und das Mitglied zur Veröffentlichung freigegeben haben, etwa E-Mail, Telefon und Adresse. Der Bereich **Haushaltsmitglieder** listet die anderen Personen im Haushalt auf. Tippen Sie auf die E-Mail-Adresse, um dem Mitglied eine E-Mail zu schreiben, oder auf die Adresse, um sie in Google Maps zu öffnen. Hat das Mitglied keine Kontaktdaten mit Ihnen geteilt, sehen Sie „Kontaktinformationen nicht verfügbar“. Wer sich im Verzeichnis ausgeblendet hat, zeigt diese Meldung ohne jede Schaltfläche **Nachricht**, **Anrufen** oder **SMS**. Ein Profil, das nicht mehr existiert, zeigt „Person nicht gefunden“ mit einem Link **Zurück zur Gemeinschaft**.
 
-Du kannst innerhalb eines Profils auch auf Haushaltsmitglieder tippen, um zu deren Profilen zu gelangen. In deinem eigenen Profil erscheint anstelle der Schaltflächen **Nachricht**, **Anrufen** und **SMS** eine Schaltfläche **Profil bearbeiten**, die dich zu [Dein Profil bearbeiten](../getting-started/editing-your-profile.md) führt.
+**Nachricht** öffnet eine private Unterhaltung mit dieser Person. Siehe [Nachrichten und Benachrichtigungen](./messages.md). Sie können Text fett oder kursiv machen oder eine Liste hinzufügen, indem Sie ihn markieren und die Buttonreihe unter dem Nachrichtenfeld verwenden. Das funktioniert genauso wie im [Gruppenchat](../groups/conversations.md#formatting-your-message).
+
+Innerhalb eines Profils können Sie auf Haushaltsmitglieder tippen, um deren Profile zu öffnen. In Ihrem eigenen Profil führt die Schaltfläche **Profil bearbeiten** zu [Ihr Profil bearbeiten](../getting-started/editing-your-profile.md). Sie ersetzt dort die Schaltflächen **Nachricht**, **Anrufen** und **SMS**.
 
 :::info
-Welche Informationen in jedem Profil sichtbar sind, hängt von den Datenschutz- und Verzeichniseinstellungen deiner Gemeinde ab. Nicht alle Felder werden für jedes Mitglied angezeigt.
+Welche Angaben in einem Profil sichtbar sind, hängt von den Datenschutz- und Verzeichniseinstellungen Ihrer Gemeinde ab. Nicht jedes Feld wird bei jedem Mitglied angezeigt.
 :::
 
 :::info
-Mitglieder unterhalb des [Mindestalters für private Nachrichten](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) deiner Gemeinde bleiben im Verzeichnis sichtbar, aber die Option, ihnen eine private Nachricht zu senden, ist nicht verfügbar.
+Mitglieder unterhalb des [Mindestalters für private Nachrichten](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) Ihrer Gemeinde bleiben im Verzeichnis sichtbar. Die Option, ihnen eine private Nachricht zu senden, steht jedoch nicht zur Verfügung.
 :::

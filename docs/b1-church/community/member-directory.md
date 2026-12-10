@@ -29,6 +29,8 @@ The member directory lets you browse and search for people in your church. Wheth
 
 Type a name into the **Search Members** box at the top of the list. The list filters as you type, and the matching part of each name is highlighted. Clear the box to see the full directory again.
 
+People whose membership status is **Inactive** or **Deceased** never appear in the directory or its search, whatever your role.
+
 ## Browsing the Directory
 
 Members are grouped under letter headings (A, B, C, and so on) by the first letter of their last name (or of their display name's last word when no last name is on file), and sorted by last name and then first name within each letter. Names that don't start with a letter are listed under **Other** at the end. Each entry shows the member's photo, display name, and membership status, making it easy to scan through the list. If nobody matches your search, you'll see "No members found".

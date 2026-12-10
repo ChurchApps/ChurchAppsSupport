@@ -1,81 +1,80 @@
 ---
-title: "API Deployment"
-description: "Serverless के साथ ChurchApps API को AWS Lambda पर तैनात करें, जिसमें बिल्ड, डेमो और प्रोड वर्कफ़्लो, डेटाबेस माइग्रेशन और SSM कॉन्फ़िगरेशन शामिल हैं।"
+title: "API डिप्लॉयमेंट"
+description: "ChurchApps API को CloudFormation के साथ AWS Lambda पर डिप्लॉय करें, जिसमें demo और prod वर्कफ़्लो, change-set पूर्वावलोकन, रोलबैक, डेटाबेस माइग्रेशन और SSM कॉन्फ़िगरेशन शामिल हैं।"
 ---
 
-# API Deployment
+# API डिप्लॉयमेंट
 
 <div class="article-intro">
 
-ChurchApps APIs को Serverless Framework का उपयोग करके AWS Lambda functions के रूप में deploy किया जाता है। यह पेज demo और production environments के लिए build, deploy और configuration workflow को कवर करता है।
+ChurchApps APIs को Api रिपो में एक CloudFormation टेम्पलेट और डिप्लॉय स्क्रिप्ट (`deploy/template.json` और `deploy/deploy.mjs`) AWS Lambda फ़ंक्शन के रूप में डिप्लॉय करते हैं। यह पेज डिप्लॉय वर्कफ़्लो, पूर्वावलोकन और रोलबैक, इन्फ़्रास्ट्रक्चर बदलाव, और demo व production वातावरण के लिए कॉन्फ़िगरेशन समझाता है।
 
 </div>
 
 <div class="prereqs">
 <h4>शुरू करने से पहले</h4>
 
-- API को स्थानीय रूप से सेट अप करें -- [Local API Setup](../api/local-setup.md) देखें
-- अपनी मशीन पर AWS credentials कॉन्फ़िगर करें
-- लक्ष्य AWS account तक आपकी पहुंच सुनिश्चित करें
+- स्थानीय रूप से API सेट करें -- देखें [Local API Setup](../api/local-setup.md)
+- Api रिपॉज़िटरी में **Deploy Demo**, **Deploy Prod**, और **Rollback Prod** वर्कफ़्लो चलाने की अनुमति रखें। डिप्लॉय क्रेडेंशियल रिपॉज़िटरी के GitHub Actions secrets में रहते हैं
 
 </div>
 
-## Build
+## डिप्लॉय कैसे चलता है
 
-APIs को एक समर्पित TypeScript config का उपयोग करके production के लिए build किया जाता है:
+Api केवल GitHub Actions द्वारा डिप्लॉय होता है: **Deploy Demo** हर `main` पर push पर चलता है, और **Deploy Prod** मैन्युअली शुरू किया जाता है (workflow dispatch)। कोई staging वातावरण नहीं है, और अब आपकी मशीन से चलाने के लिए `deploy-demo` या `deploy-prod` स्क्रिप्ट नहीं है।
 
-```bash
-npm run build:prod
-```
+हर वर्कफ़्लो:
 
-यह Lambda runtime के लिए project compile करने हेतु `tsconfig.prod.json` का उपयोग करता है।
+1. कोड बनाता है (`yarn build`) और रनटाइम निर्भरताओं की Lambda layer (`yarn build-layer`)।
+2. `node deploy/deploy.mjs deploy --stage <demo|Prod>` चलाता है। यह `deploy/template.json` से CloudFormation स्टैक `api-<Stage>` को एक change set के माध्यम से अपडेट करता है। Serverless Framework और `serverless.yml` अब उपयोग नहीं होते।
+3. `migrate` फ़ंक्शन को आमंत्रित करता है (नीचे देखें), फिर जाँचता है कि हर फ़ंक्शन नए build पर चल रहा है।
 
-## Deploy
+Change set चलने से पहले प्रिंट और जाँची जाती है। Lambda कोड और कॉन्फ़िगरेशन अपडेट (और सामान्य Lambda version, layer version, और API Gateway deployment रोटेशन) के अलावा कुछ भी जॉब को कुछ बदलने से पहले ही रोक देता है। अपडेट के बाद, स्क्रिप्ट हर फ़ंक्शन की लाइव कॉन्फ़िगरेशन की तुलना टेम्पलेट से करती है।
 
-Demo environment पर deploy करें:
+- **Preview** - वर्कफ़्लो को `plan` चेक करके मैन्युअली चलाएँ, किसी भी ब्रांच से। यह change set बनाती है, प्रिंट करती है और हटाती है, और दिखाती है कि लाइव फ़ंक्शन build से कैसे अलग हैं। कुछ नहीं बदलता।
+- **Roll back** - हर डिप्लॉय `recorded release <id>` लॉग करता है, और हर वातावरण के लिए आखिरी 10 releases रखे जाते हैं। Production के लिए, **Rollback Prod** चलाएँ (`releases_back`, डिफ़ॉल्ट 1, या एक सटीक `release_id`; पूर्वावलोकन के लिए `plan` जाँचें)। Demo के लिए, **Deploy Demo** चलाएँ जिसमें `rollback_release` सेट हो। रोलबैक उस release का टेम्पलेट, कोड और layer फिर से डिप्लॉय करता है।
+- **AWS के बिना पैकेज करें** - `yarn deploy-package` zips, टेम्पलेट और `.deploy/resolved-template.json` बनाता है और लिखता है (हर stage का मान भरा हुआ, SSM मान `<ssm:/path>` के रूप में दिखाए गए), AWS को छुए बिना।
 
-```bash
-npm run deploy-demo
-```
+## इन्फ़्रास्ट्रक्चर बदलना
 
-Production पर deploy करें:
+कोई फ़ंक्शन, टाइमर, REST रूट, या SSM सेटिंग जोड़ने के लिए, `deploy/template.json` को सीधे संपादित करें, किसी मौजूदा ब्लॉक की प्रति बनाकर। Api का `README.md` बताता है कि हर प्रकार के बदलाव को किन संसाधनों की ज़रूरत है।
 
-```bash
-npm run deploy-prod
-```
+क्योंकि change-set गेट कुछ भी नया रोकता है, बदलाव को परखने के लिए अपनी ब्रांच से `plan` चेक करके उस stage का वर्कफ़्लो चलाएँ। योजना नए संसाधन सूचीबद्ध करती है। मर्ज होने के बाद, `allow_changes` को ठीक उन प्रविष्टियों पर सेट करके डिप्लॉय करें, कॉमा से अलग, इस रूप में `[Add|Modify|Remove:]<ResourceType>:<LogicalId>` (उदाहरण के लिए `Add:AWS::Lambda::Function:FooLambdaFunction,Add:AWS::Logs::LogGroup:FooLogGroup`)। केवल सूचीबद्ध बदलाव पास होते हैं, और जो प्रविष्टि कुछ भी मेल न खाए, वह रन को विफल करती है। Demo मर्ज पर डिप्लॉय होता है, इसलिए ऐसे बदलाव का पहला demo डिप्लॉय गेट पर रुक जाता है बिना कुछ बदले: `main` से `allow_changes` के साथ **Deploy Demo** मैन्युअली फिर चलाएँ, फिर उसी तरह **Deploy Prod**।
 
-व्यवहार में API GitHub Actions द्वारा deploy होता है: **Deploy Demo** हर `main` पर push होने पर चलता है, और **Deploy Prod** मैन्युअल रूप से (workflow dispatch से) शुरू किया जाता है। अब staging environment नहीं है।
+## डेटाबेस माइग्रेशन
 
-## Database Migrations {#database-migrations}
-
-**Deploy Prod** deploy के हिस्से के रूप में लंबित database migrations लागू करता है। Production databases केवल VPC के भीतर से connections स्वीकार करते हैं, इसलिए `serverless deploy` के ठीक बाद workflow `migrate` Lambda (`api-Prod-migrate`) को invoke करता है, जो हर module की लंबित migrations चलाता है और `{ ok, environment, modules }` लौटाता है। यदि कोई module fail होता है या उसे अस्वीकार किया जाता है (जैसे migration history न होने वाला database), तो job fail हो जाता है, ताकि schema कभी code से पीछे न छूटे। **Rollback Prod** केवल Lambda code को वापस लाता है; migrations लागू रहती हैं, इसलिए उन्हें additive रखें। स्थिति जांचने या migrations को हाथ से चलाने के लिए [Server Admin -- Database Migrations](../server-admin.md#database-migrations) देखें।
+**Deploy Prod** डिप्लॉय के हिस्से के रूप में लंबित डेटाबेस माइग्रेशन लागू करता है। Production डेटाबेस केवल VPC के भीतर से कनेक्शन स्वीकार करते हैं, इसलिए स्टैक अपडेट के ठीक बाद वर्कफ़्लो `migrate` Lambda (`api-Prod-migrate`) को आमंत्रित करता है, जो हर module के लंबित माइग्रेशन चलाता है और `{ ok, environment, modules }` लौटाता है। यदि कोई module विफल होता है या अस्वीकार होता है (उदाहरण के लिए माइग्रेशन इतिहास के बिना डेटाबेस), तो जॉब विफल होता है ताकि schema कभी कोड से पीछे न रह जाए। **Rollback Prod** केवल Lambda कोड को वापस करता है; माइग्रेशन लागू रहते हैं, इसलिए उन्हें additive रखें। स्थिति जाँचने या माइग्रेशन हाथ से चलाने के लिए देखें [Server Admin -- Database Migrations](../server-admin.md#database-migrations)।
 
 ## क्या बनता है
 
-हर API deployment निम्न AWS Lambda functions बनाता या अपडेट करता है:
+हर API डिप्लॉय ये AWS Lambda फ़ंक्शन बनाता या अपडेट करता है:
 
-| Function | उद्देश्य |
+| फ़ंक्शन | उद्देश्य |
 |----------|---------|
-| `web` | API Gateway के माध्यम से HTTP request handler |
-| `socket` | WebSocket connection handler |
-| `timer15Min` | हर 30 मिनट पर चलने वाला scheduled task (नाम ऐतिहासिक है) |
-| `timerMidnight` | हर दिन आधी रात को चलने वाला scheduled task |
-| `migrate` | लंबित database migrations लागू करता है; Deploy Prod workflow द्वारा invoke होता है |
+| `web` | API Gateway के माध्यम से HTTP अनुरोध हैंडलर |
+| `mcpAuthorizer` | `/mcp` अनुरोधों के लिए टोकन पूर्व-जाँच |
+| `socket` | WebSocket कनेक्शन हैंडलर |
+| `timer15Min` | व्यक्तिगत ईमेल सूचनाएँ, हर 30 मिनट में (नाम ऐतिहासिक है) |
+| `timerMidnight` | दैनिक डाइजेस्ट ईमेल |
+| `timerScheduledTasks` | दैनिक शेड्यूल्ड कार्य |
+| `timerWebhooks` | वेबहुक डिलीवरी और शेड्यूल्ड पुश, हर मिनट |
+| `migrate` | लंबित डेटाबेस माइग्रेशन लागू करता है; डिप्लॉय वर्कफ़्लो द्वारा आमंत्रित |
+| `sesFeedback` | SNS से SES bounce और complaint सूचनाएँ |
 
-## Environment Configuration
+## वातावरण कॉन्फ़िगरेशन
 
-Deployed environments में configuration `.env` files के बजाय **AWS SSM Parameter Store** से पढ़ी जाती है। इससे secrets deployment package से बाहर रहते हैं, और configuration बदलने के लिए दोबारा deploy करने की ज़रूरत नहीं पड़ती।
+डिप्लॉय किए गए वातावरण में, कॉन्फ़िगरेशन `.env` फ़ाइलों के बजाय **AWS SSM Parameter Store** से आता है। डिप्लॉय स्क्रिप्ट `deploy/template.json` में `Metadata.SsmParameters` के अंतर्गत सूचीबद्ध SSM मान पढ़ती है (`/demo/...` और `/prod/...` जैसे पथ) और उन्हें NoEcho स्टैक parameters के माध्यम से फ़ंक्शनों को environment variables के रूप में देती है, ताकि वे कभी प्रिंट न हों। चूँकि मान डिप्लॉय के समय पढ़े जाते हैं, किसी मान को बदलने के बाद फिर डिप्लॉय करें (या रोलबैक करें, जो उन्हें नए सिरे से पढ़ता है)।
 
 :::warning
-Production credentials कभी repository में commit न करें। सभी संवेदनशील configuration AWS SSM Parameter Store में रखी जानी चाहिए और runtime पर वहीं से पढ़ी जानी चाहिए।
+Production के क्रेडेंशियल कभी repository में commit न करें। सभी संवेदनशील कॉन्फ़िगरेशन AWS SSM Parameter Store में रखा जाना चाहिए और रनटाइम पर एक्सेस किया जाना चाहिए।
 :::
 
 :::tip
-`main` पर हर merge पहले demo environment पर deploy होता है। Deploy Prod चलाने से पहले अपना बदलाव वहां जांचें (उदाहरण के लिए [demo.b1.church](https://demo.b1.church) पर)।
+`main` पर हर मर्ज पहले demo वातावरण में डिप्लॉय होता है। Deploy Prod चलाने से पहले अपना बदलाव वहाँ जाँचें (उदाहरण के लिए [demo.b1.church](https://demo.b1.church) पर)।
 :::
 
 ## संबंधित लेख
 
-- **[Local API Setup](../api/local-setup.md)** -- development के लिए API सेट अप करना
-- **[Module Structure](../api/module-structure.md)** -- Lambda function architecture को समझना
-- **[Web App Deployment](./web-apps.md)** -- frontend applications को deploy करना
+- **[Local API Setup](../api/local-setup.md)** -- विकास के लिए API सेट करना
+- **[Module Structure](../api/module-structure.md)** -- Lambda फ़ंक्शन आर्किटेक्चर को समझना
+- **[Web App Deployment](./web-apps.md)** -- फ़्रंटएंड एप्लिकेशन डिप्लॉय करना

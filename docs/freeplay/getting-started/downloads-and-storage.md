@@ -24,7 +24,7 @@ Everything FreePlay plays offline lives in the TV's storage. The **Downloads** s
 1. Open **Settings** at the bottom of the sidebar.
 2. Select **Downloads** (the row reads **Play or delete content saved on this device**).
 
-The **Downloads** screen shows a grid of cards, three to a row. Each card has a cover image (or a download icon when there's no image), a title, and a description when there is one. The newest download is listed first.
+The **Downloads** screen shows a grid of cards, three to a row. Each card has a cover image (or a download icon when there's no image), a title, and a description when there is one. A downloaded Lessons.church lesson shows the lesson's cover and name, with the classroom underneath. The newest download is listed first.
 
 If nothing has been saved to this TV, the screen says **No downloads yet**.
 
@@ -74,7 +74,7 @@ A TV in Scheduled Mode stops downloading calendar content when less than about 3
 
 FreePlay doesn't show storage figures on the TV. Your device's own settings do, for example under **Settings > My Fire TV > About** on a Fire TV.
 
-For a TV paired to a calendar, FreePlay Admin shows storage too. Open the screen from the **Screens** page and look at **Storage** in the **Device** section, which reads **N GB free**. See [Managing Screens and Groups](../scheduled-mode/managing-screens.md).
+For a TV paired to a calendar, FreePlay Admin shows storage too. Open the screen from the **Screens** page and look at **Storage** in the **Device** section, which reads **N GB free**. See [Managing Screens](../scheduled-mode/managing-screens.md).
 
 ## Related Articles
 

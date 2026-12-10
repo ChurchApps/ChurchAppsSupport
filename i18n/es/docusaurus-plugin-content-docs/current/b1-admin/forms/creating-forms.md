@@ -1,6 +1,6 @@
 ---
 title: "Crear formularios"
-description: "Cree formularios personalizados en B1 Admin para inscripciones a eventos, encuestas y tarjetas de visitantes, y compártalos por enlace, código QR o impresión."
+description: "Cree formularios personalizados en B1 Admin para inscripciones a eventos, encuestas y tarjetas de visitantes, y luego compártalos por enlace, código QR o impresos."
 ---
 
 # Crear formularios
@@ -11,160 +11,167 @@ Cree formularios personalizados para recopilar información de su congregación.
 
 </div>
 
-## Video de capacitación {#training-video}
+## Video de capacitación
 
-<YouTube id="ZoJgln8E_wU" title="Creación de formularios y administración de envíos en B1" next="Lanzamiento del sitio web de su iglesia en B1" nextUrl="/docs/b1-admin/guides/launch-website" />
+<YouTube id="ZoJgln8E_wU" title="Creating Forms and Managing Submissions in B1" next="Launching Your Church Website in B1" nextUrl="/docs/b1-admin/guides/launch-website" />
 
 <div class="prereqs">
 <h4>Antes de comenzar</h4>
 
 - Para los formularios de **Personas** (vinculados a registros de personas), primero necesita [personas en su base de datos](../people/adding-people.md).
-- Para los formularios que cobran **pagos**, debe tener [Stripe configurado para la donación en línea](../donations/online-giving-setup.md).
+- Para los formularios que cobran **pagos**, debe tener [Stripe configurado para donaciones en línea](../donations/online-giving-setup.md).
 
 </div>
 
-## Crear un formulario nuevo {#creating-a-new-form}
+## Crear un formulario nuevo
 
-1. Abra el [menú Jump](../introduction.md#getting-around-with-the-jump-menu) (la barra de búsqueda en la parte superior izquierda de B1 Admin), despliegue **Personas** y haga clic en **Formularios**.
-2. Haga clic en **Añadir formulario**.
-3. Introduzca un **nombre** para su formulario.
-4. Elija el tipo de formulario en el menú desplegable **Asociar con** (el texto de ayuda dice: "Los formularios de personas se completan desde el registro de una persona. Elija Independiente para obtener un enlace para compartir."):
-   - **Personas**: asocia los envíos con los [registros de personas](../people/adding-people.md) de su base de datos. Los formularios de personas se completan desde el registro de una persona, así que no tienen un enlace para compartir.
-   - **Independiente**: crea un formulario independiente con su propia URL pública, ideal para inscripciones externas. Solo los formularios Independientes ofrecen una [foto de encabezado](#adding-a-header-photo), un [código QR](#sharing-a-form-with-a-qr-code), un [grupo vinculado](#linking-a-form-to-a-group) y **Crear un registro de persona a partir de los envíos**.
-5. Para un formulario Independiente, puede completar el resto de sus [propiedades](#configuring-form-properties) ahora o más adelante.
-6. Haga clic en **Guardar** para crear el formulario.
+1. Abra el [menú Jump](../introduction.md#getting-around-with-the-jump-menu) (la barra de búsqueda en la parte superior izquierda de B1 Admin), expanda **People** y haga clic en **Forms**.
+2. Haga clic en **Add Form**.
+3. Escriba un **nombre** para su formulario.
+4. Elija el tipo de formulario en el menú desplegable **Associate With** (el texto de ayuda dice "People forms are filled in from a person's record. Choose Stand Alone to get a shareable link."):
+   - **People** — Asocia las respuestas con [registros de personas](../people/adding-people.md) de su base de datos. Los formularios de People se completan a partir del registro de una persona, por lo que no reciben un enlace para compartir.
+   - **Stand Alone** — Crea un formulario independiente con su propia URL pública, ideal para inscripciones externas. Solo los formularios Stand Alone ofrecen una [foto de encabezado](#adding-a-header-photo), un [código QR](#sharing-a-form-with-a-qr-code), un [grupo vinculado](#linking-a-form-to-a-group) y **Create a person record from submissions**.
+5. En el caso de un formulario Stand Alone, puede completar ahora o más adelante el resto de sus [propiedades](#configuring-form-properties).
+6. Haga clic en **Save** para crear el formulario.
 
-Su nuevo formulario aparecerá en la lista. Haga clic en él para empezar a añadir preguntas.
+Su nuevo formulario aparecerá en la lista. Haga clic en él para empezar a agregar preguntas.
 
 ## Imprimir un formulario en blanco {#printing-a-blank-form}
 
-¿Necesita una copia en papel para entregar, por ejemplo una tarjeta de visitante en el módulo de bienvenida, o un formulario que alguien sin acceso a internet pueda llenar a mano? Haga clic en **Imprimir** junto a un formulario en la lista principal de Formularios para abrir una vista previa de **Imprimir formulario** y luego haga clic en **Imprimir**. Los campos en blanco se imprimen con una línea o una casilla para cada pregunta, de modo que las personas puedan completarlos a mano: un recuadro para las preguntas de **Área de texto**, casillas **Sí** y **No** para las preguntas **Sí/No**, un círculo por opción para **Opción múltiple** y un cuadrado por opción para **Casilla de verificación**. Las preguntas obligatorias se marcan con un asterisco, y las preguntas de **Pago** no aparecen en la copia impresa, ya que solo pueden pagarse en línea. En la parte superior de la página aparece el logotipo de su iglesia (el **Logotipo para fondo claro** de [Sitio web > Apariencia](../website/appearance.md), si ha subido uno) con el nombre de su iglesia debajo, y luego el nombre del formulario. No hay otras opciones de impresión: se imprime todo el formulario o nada.
+¿Necesita una copia en papel para entregar -- por ejemplo, una tarjeta de visitante en la mesa de bienvenida, o un formulario que alguien sin acceso a internet pueda llenar a mano? Haga clic en **Print** junto a un formulario en la lista principal de Forms para abrir una vista previa de **Print Form** y luego haga clic en **Print**. Los campos en blanco se imprimen con una línea o una casilla para cada pregunta, para que las personas puedan completarlos a mano: un recuadro para las preguntas **Text Area**, casillas **Yes** y **No** para las preguntas **Yes/No**, un círculo por cada opción en **Multiple Choice** y un cuadrado por cada opción en **Checkbox**. Las preguntas obligatorias se marcan con un asterisco, y las preguntas de **Payment** no aparecen en la copia en papel, ya que solo pueden pagarse en línea. En la parte superior de la página aparece el logotipo de su iglesia (el **Light Background Logo** de [Website > Appearance](../website/appearance.md), si ha subido uno) con el nombre de su iglesia debajo, y luego el nombre del formulario. No hay otras opciones de impresión: se imprime el formulario completo o nada.
 
 ## Compartir un formulario con un código QR {#sharing-a-form-with-a-qr-code}
 
-Los formularios Independientes tienen un enlace **Código QR** junto a ellos en la lista principal de Formularios (los formularios archivados no lo tienen). Haga clic en él para abrir un código QR de la URL pública del formulario, con el enlace mostrado debajo. Haga clic en **Descargar PNG** para guardar el código como imagen que puede imprimir en boletines o mostrar en diapositivas. Cualquiera que lo escanee abre el formulario en su teléfono.
+Los formularios Stand Alone tienen un enlace **QR Code** junto a ellos en la lista principal de Forms (los formularios archivados no lo tienen). Haga clic en él para abrir un código QR de la URL pública del formulario, con el enlace mostrado debajo. Haga clic en **Download PNG** para guardar el código como imagen y imprimirlo en boletines o mostrarlo en diapositivas. Quien lo escanee abrirá el formulario en su teléfono.
 
-Para mostrar un formulario Independiente dentro de un sitio web que aloja fuera de B1, abra el formulario, haga clic en **Código para insertar** y siga [Insertar B1 en su propio sitio web](../website/embedding.md).
+Para mostrar un formulario Stand Alone dentro de un sitio web que usted aloja fuera de B1, abra el formulario, haga clic en **Embed code** y siga [Incrustar B1 en su propio sitio web](../website/embedding.md).
 
-## Añadir preguntas {#adding-questions}
+## Agregar preguntas {#adding-questions}
 
-1. Abra su formulario y vaya a la pestaña **Preguntas**.
-2. Haga clic en **Añadir pregunta**.
-3. Seleccione un **Tipo de campo**:
-   - **Encabezado**: un título de sección que divide un formulario largo en partes (consulte [Añadir encabezados de sección](#adding-section-headings))
-   - **Cuadro de texto**: para respuestas de texto cortas
-   - **Número entero** y **Decimal**: para números
-   - **Fecha**: para seleccionar fechas
-   - **Sí/No**: para una respuesta de sí o no
-   - **Correo electrónico**: para direcciones de correo electrónico
-   - **Número de teléfono**: para ingresar teléfonos
-   - **Área de texto**: para respuestas más largas
-   - **Opción múltiple**: para elegir una de varias opciones
-   - **Casilla de verificación**: para marcar cualquier número de opciones
-   - **Pago**: para cobrar pagos
-4. Introduzca un **Título** y una **Descripción** opcional para la pregunta. La descripción aparece debajo de la pregunta cuando las personas llenan el formulario, así que úsela para dar pistas como "Incluya cualquier alergia que debamos conocer". Las descripciones pueden tener hasta 255 caracteres y admiten Markdown: `**negrita**`, `*cursiva*`, listas y enlaces como `[nuestra política](https://example.com)`.
+1. Abra su formulario y vaya a la pestaña **Questions**.
+2. Haga clic en **Add Question**.
+3. Seleccione un **Field Type**:
+   - **Heading** — Un título de sección que divide un formulario largo en partes (vea [Agregar encabezados de sección](#adding-section-headings))
+   - **Textbox** — Para respuestas cortas de texto
+   - **Whole Number** y **Decimal** — Para números
+   - **Date** — Para seleccionar fechas
+   - **Yes/No** — Para una respuesta de sí o no
+   - **Email** — Para direcciones de correo electrónico
+   - **Phone Number** — Para números de teléfono
+   - **Text Area** — Para respuestas más largas
+   - **Multiple Choice** — Para elegir una de varias opciones
+   - **Checkbox** — Para marcar cualquier cantidad de opciones
+   - **Payment** — Para cobrar pagos
+   - **File Upload** — Para un documento o una foto, como una licencia de conducir (vea [Recopilar archivos](#collecting-files)). Solo aparece cuando su iglesia ha conectado su propio almacenamiento.
+4. Escriba un **Title** y una **Description** opcional para la pregunta. La descripción aparece debajo de la pregunta cuando las personas llenan el formulario, así que úsela para dar pistas como "Include any allergies we should know about." Las descripciones pueden tener hasta 255 caracteres y admiten Markdown: `**negrita**`, `*cursiva*`, listas y enlaces como `[nuestra política](https://example.com)`.
 5. Complete los campos adicionales del tipo que eligió:
-   - Para las preguntas de texto, número, fecha, correo electrónico y teléfono, un **Texto de ejemplo** opcional muestra un texto de muestra dentro del cuadro vacío.
-   - Para **Opción múltiple** y **Casilla de verificación**, añada cada opción en **Opciones**: introduzca un **Valor** (lo que se guarda) y un **Texto** (lo que ven las personas), luego haga clic en el botón de añadir. Haga clic en el icono de eliminar para quitar una opción. Las opciones se muestran en el orden en que aparecen en la lista: use las flechas hacia arriba y hacia abajo de una fila para moverla o, cuando haya dos o más, haga clic en **Ordenar A–Z** en la parte superior de la lista para ordenarlas alfabéticamente por su texto (los números se ordenan numéricamente, así que 2 va antes que 10). El nuevo orden se guarda con la pregunta.
-   - Para **Pago**, elija el **Fondo** al que va el dinero y el **Monto**. Marque **Permitir que la persona elija el monto** para que ese monto sea una sugerencia que quien llene el formulario puede cambiar; si introduce 0, el formulario se envía sin un pago.
-6. Marque **Requerir respuesta a esta pregunta** si el campo es obligatorio. (Las preguntas de pago no tienen esta opción).
-7. Haga clic en **Guardar**.
-8. Repita para añadir más preguntas.
+   - Para preguntas de texto, número, fecha, correo electrónico y teléfono, un **Placeholder** opcional muestra un texto de ejemplo dentro del cuadro vacío.
+   - Para **Multiple Choice** y **Checkbox**, agregue cada opción en **Choices**: escriba un **Value** (lo que se guarda) y un **Text** (lo que ven las personas), y luego haga clic en el botón de agregar. Haga clic en el icono de eliminar para quitar una opción. Las opciones se muestran en el orden en que aparecen en la lista: use las flechas arriba y abajo de una fila para moverla, o, cuando haya dos o más, haga clic en **Sort A–Z** en la parte superior de la lista para ordenarlas alfabéticamente por su texto (los números se ordenan numéricamente, así que 2 va antes que 10). El nuevo orden se guarda con la pregunta.
+   - Para **Payment**, elija el **Fund** al que va el dinero y el **Amount**. Marque **Let the respondent choose the amount** para que ese monto sea una sugerencia que la persona que llena el formulario puede cambiar; si introduce 0, el formulario se envía sin pago.
+6. Marque **Require an answer for this question** si el campo es obligatorio. (Las preguntas de pago no tienen esta opción).
+7. Haga clic en **Save**.
+8. Repita para agregar más preguntas.
 
-La pestaña **Preguntas** enumera cada pregunta con su tipo y si es obligatoria. Haga clic en el título de una pregunta para editarla, o haga clic en **Eliminar** en el formulario de la pregunta y confirme para quitarla. Use las flechas **Subir** y **Bajar** de una fila para cambiar el orden en que aparecen las preguntas.
+La pestaña **Questions** muestra cada pregunta con su tipo y si es obligatoria. Haga clic en el título de una pregunta para editarla, o haga clic en **Delete** dentro del formulario de la pregunta y confirme para eliminarla. Use las flechas **Move up** y **Move down** de una fila para cambiar el orden en que aparecen las preguntas.
 
-Para añadir una pregunta similar a una que ya tiene, haga clic en el icono de copiar (**Duplicar pregunta**) en su fila. La copia, con el mismo tipo, descripción y opciones, se coloca justo debajo de la original con "(copia)" después de su título, y se abre para editarla para que pueda cambiar lo que necesite.
+Para agregar una pregunta parecida a una que ya tiene, haga clic en el icono de copiar (**Duplicate question**) en su fila. La copia, con el mismo tipo, descripción y opciones, se coloca justo debajo de la original con "(copy)" después de su título, y se abre para editarla para que cambie lo que necesite.
 
 :::warning
-El tipo de campo **Pago** requiere que Stripe esté configurado. Si todavía no ha configurado la donación en línea, consulte [Configuración de donación en línea](../donations/online-giving-setup.md) antes de añadir campos de pago. Las personas que paguen en un formulario sin iniciar sesión deben marcar la casilla **No soy un robot** antes de que se acepte la tarjeta.
+El tipo de campo **Payment** requiere que Stripe esté configurado. Si todavía no ha configurado las donaciones en línea, vea [Configuración de donaciones en línea](../donations/online-giving-setup.md) antes de agregar campos de pago. Las personas que paguen en un formulario sin iniciar sesión deben marcar la casilla **I'm not a robot** antes de que se acepte la tarjeta.
 :::
 
-### Añadir encabezados de sección {#adding-section-headings}
+### Recopilar archivos {#collecting-files}
 
-Elija el tipo de campo **Encabezado** para dividir un formulario largo en secciones, como "Información de contacto" o "Detalles médicos". Introduzca el **Título** del encabezado y, opcionalmente, una **Descripción** con instrucciones para esa sección. Los encabezados no tienen marcador de posición y no pueden ser obligatorios.
+Una pregunta **File Upload** permite a la persona que llena el formulario adjuntar un archivo **PDF**, **JPG** o **PNG** de hasta 10 MB, como una copia de su licencia de conducir o una tarjeta de trabajo con niños para una solicitud de voluntario. Solo funciona si su iglesia ha conectado su propio **Google Drive**, **Dropbox** u **OneDrive** en [Settings > File Storage](../settings/church-settings.md#file-storage), así que el tipo **File Upload** aparece en la lista **Field Type** una vez conectado el almacenamiento. Los archivos se guardan de forma privada en ese almacenamiento y nunca se comparten públicamente. Los visitantes que no han iniciado sesión también pueden subir archivos, después de la misma verificación **I'm not a robot** que el formulario ya solicita.
 
-En el formulario, un encabezado se muestra como un título de sección con su descripción debajo, y en el [formulario impreso](#printing-a-blank-form) se imprime como un título con una línea debajo. Los encabezados no recopilan una respuesta, así que se omiten de la tabla de envíos, del resumen y de la exportación en CSV.
+En la tabla de respuestas y en cada respuesta, la respuesta muestra el nombre del archivo como un enlace. El personal que administra el formulario puede hacer clic en él para abrir el archivo: con Dropbox u OneDrive se abre mediante un enlace de corta duración; con Google Drive se abre en Drive, así que inicie sesión con la cuenta de Google que conectó el almacenamiento (o una con la que se haya compartido la carpeta **B1 Files**). La exportación en CSV muestra el nombre del archivo, y las preguntas **File Upload** no aparecen en el [formulario impreso](#printing-a-blank-form). Los archivos permanecen en su almacenamiento hasta que se elimina la respuesta. Si su iglesia desconecta el almacenamiento más adelante, las personas verán "File uploads are not available for this form right now." al enviar un formulario con una pregunta File Upload.
 
-## Administrar miembros del formulario {#managing-form-members}
+### Agregar encabezados de sección {#adding-section-headings}
 
-Los formularios Independientes tienen una pestaña **Miembros del formulario** para dar acceso solo a ese formulario.
+Elija el tipo de campo **Heading** para dividir un formulario largo en secciones, como "Contact Information" o "Medical Details." Escriba el **Title** del encabezado y, opcionalmente, una **Description** con instrucciones para esa sección. Los encabezados no tienen marcador de posición y no pueden ser obligatorios.
 
-1. Abra su formulario y vaya a la pestaña **Miembros del formulario**.
-2. En **Añadir persona**, busque a una persona y haga clic en el icono de añadir junto a su nombre. Los nuevos miembros empiezan como **Solo ver**.
-3. En la columna **Permiso**, haga clic en el rol que desee:
-   - **Administrador**: puede editar el formulario y ver todos los envíos.
-   - **Solo ver**: puede ver los envíos, pero no puede editar el formulario.
-4. Active **Notificación por correo electrónico** para cualquiera que deba recibir un correo cada vez que se envíe el formulario.
+En el formulario, un encabezado aparece como un título de sección con su descripción debajo, y en el [formulario impreso](#printing-a-blank-form) se imprime como un título con una línea debajo. Los encabezados no recopilan respuestas, así que no aparecen en la tabla de respuestas, el resumen ni la exportación en CSV.
 
-Para quitar a alguien del formulario, haga clic en **Quitar** en su fila y confirme. Para saber cómo se comparan los miembros del formulario con los permisos de toda la iglesia **Administrador de formularios** y **Editar formularios**, y qué puede ver cada uno, lea [Acceso y permisos de formularios](./form-access.md).
+## Administrar los miembros del formulario {#managing-form-members}
+
+Los formularios Stand Alone tienen una pestaña **Form Members** para dar acceso a ese formulario a personas concretas.
+
+1. Abra su formulario y vaya a la pestaña **Form Members**.
+2. En **Add Person**, busque a una persona y haga clic en el icono de agregar junto a su nombre. Los nuevos miembros empiezan como **View Only**.
+3. En la columna **Permission**, haga clic en el rol que desee:
+   - **Admin** — Puede editar el formulario y ver todas las respuestas.
+   - **View Only** — Puede ver las respuestas pero no puede editar el formulario.
+4. Active **Email Notification** para cualquier persona que deba recibir un correo cada vez que se envíe el formulario.
+
+Para quitar a alguien del formulario, haga clic en **Remove** en su fila y confirme. Para saber cómo se comparan los miembros del formulario con los permisos de toda la iglesia **Form Admin** y **Edit Forms**, y qué puede ver cada uno, lea [Acceso y permisos de formularios](./form-access.md).
 
 ## Vincular un formulario a un grupo {#linking-a-form-to-a-group}
 
-Puede vincular cualquier formulario Independiente a un grupo; por ejemplo, un formulario de peticiones de oración para un grupo pequeño, o una autorización médica para un viaje juvenil:
+Puede vincular cualquier formulario Stand Alone a un grupo -- por ejemplo, un formulario de peticiones de oración para un grupo pequeño, o una autorización médica para un viaje de jóvenes:
 
-1. Abra el formulario y haga clic en **Editar formulario** (o haga clic en **Editar** junto al formulario en la lista de Formularios).
-2. En **Grupo vinculado**, seleccione el grupo, o déjelo en **Ninguno**.
-3. Haga clic en **Guardar**.
+1. Abra el formulario y haga clic en **Edit Form** (o haga clic en **Edit** junto al formulario en la lista de Forms).
+2. En **Linked group**, seleccione el grupo, o déjelo en **None**.
+3. Haga clic en **Save**.
 
-Una vez vinculado un formulario:
+Una vez vinculado el formulario:
 
-- **Los miembros del grupo** ven el formulario en una sección de **Formularios** en la página del grupo en B1.church mientras el formulario está abierto, con un botón **Completar** que lo abre (consulte [Detalles del grupo](../../b1-church/groups/group-details.md#linked-forms)).
-- **Los líderes del grupo** también ven los formularios cerrados, y pueden leer las respuestas de cada envío e imprimirlas (un envío o **Imprimir todos**). Los líderes solo pueden ver las respuestas; no pueden editar el formulario a menos que también sean [miembros del formulario](#managing-form-members).
-- **En B1 Admin**, la página del grupo muestra una sección de **Formularios vinculados** que enumera cada formulario vinculado como **Abierto** o **Cerrado**. Aparece para los líderes del grupo y para las personas que pueden administrar formularios. Consulte [Miembros del grupo](../groups/group-members.md#linked-forms).
+- **Los miembros del grupo** ven el formulario en una sección **Forms** de la página del grupo en B1.church mientras el formulario esté abierto, con un botón **Fill out** que lo abre (vea [Detalles del grupo](../../b1-church/groups/group-details.md#linked-forms)).
+- **Los líderes del grupo** también ven los formularios cerrados, y pueden leer las respuestas de cada envío e imprimirlas (una respuesta o **Print all**). Los líderes solo pueden ver las respuestas; no pueden editar el formulario a menos que también sean [miembros del formulario](#managing-form-members).
+- **En B1 Admin**, la página del grupo muestra una sección **Linked forms** que enumera cada formulario vinculado como **Open** o **Closed**. Aparece para los líderes del grupo y para las personas que pueden administrar formularios. Vea [Miembros del grupo](../groups/group-members.md#linked-forms).
 
-Un formulario está cerrado cuando queda fuera de su periodo de disponibilidad. Los formularios archivados no se muestran en la página del grupo.
+Un formulario está cerrado cuando queda fuera de su período de disponibilidad. Los formularios archivados no se muestran en la página del grupo.
 
-### Añadir automáticamente a quienes envían al grupo {#automatically-adding-submitters-to-a-group}
+### Agregar automáticamente a quienes envían el formulario a un grupo {#automatically-adding-submitters-to-a-group}
 
-Vincular un formulario a un grupo no añade a nadie por sí solo. Para añadir a todas las personas que envían el formulario a la lista del grupo vinculado, marque también **Crear un registro de persona a partir de los envíos** en la configuración del formulario y haga clic en **Guardar**.
+Vincular un formulario a un grupo no agrega a nadie por sí solo. Para agregar a todas las personas que envían el formulario a la lista del grupo vinculado, marque también **Create a person record from submissions** en la configuración del formulario y haga clic en **Save**.
 
-Cada vez que alguien envía el formulario, la persona relacionada o recién creada se añade al grupo (se omiten los miembros que ya están en el grupo). Esto es útil para cosas como un formulario de inscripción a un campamento que debe crear automáticamente la lista del grupo del campamento.
+Cada vez que alguien envía el formulario, la persona encontrada o recién creada se agrega al grupo (los miembros que ya están en el grupo se omiten). Esto resulta útil para cosas como un formulario de inscripción a un campamento que debe crear automáticamente la lista del grupo del campamento.
 
 ### Enviar un correo de seguimiento {#sending-a-follow-up-email}
 
-Con **Crear un registro de persona a partir de los envíos** marcado, también puede enviar un correo electrónico a cada persona que envíe el formulario. Complete el **Asunto del correo de seguimiento** y el **Cuerpo del correo de seguimiento** en la configuración del formulario. Puede usar las etiquetas `{firstName}` y `{churchName}` en ambos. El correo solo se envía cuando ambos campos están completos.
+Con **Create a person record from submissions** marcado, también puede enviar un correo a cada persona que envíe el formulario. Complete **Follow-up Email Subject** y **Follow-up Email Body** en la configuración del formulario. Puede usar los marcadores `{firstName}` y `{churchName}` en ambos. El correo solo se envía cuando se completan ambos campos.
 
-Añada la etiqueta `{answers}` en el cuerpo para incluir una copia de lo que envió la persona: una tabla con cada pregunta y su respuesta. Las preguntas Sí/No muestran **Sí** o **No**, las respuestas de opción múltiple y casilla de verificación muestran el texto de la opción que vieron las personas, y los encabezados y las preguntas en blanco se omiten. `{answers}` solo funciona en el cuerpo; en el asunto se omite.
+Agregue el marcador `{answers}` al cuerpo para incluir una copia de lo que envió la persona: una tabla con cada pregunta y su respuesta. Las preguntas Yes/No muestran **Yes** o **No**, las respuestas de opción múltiple y de casillas muestran el texto de la opción que vieron las personas, y los encabezados y las preguntas en blanco se omiten. `{answers}` solo funciona en el cuerpo; en el asunto se omite.
 
 :::info
-Los correos de seguimiento solo se envían después de que su iglesia haya sido aprobada para enviar correo de grupo, y cuentan para el límite diario de correos de su iglesia. Consulte [Activar el correo de grupo para su iglesia](../groups/group-members.md#turning-on-group-email-for-your-church).
+Los correos de seguimiento solo se envían después de que su iglesia haya sido aprobada para enviar correos de grupo, y cuentan para el límite diario de correos de su iglesia. Vea [Activar el correo de grupo para su iglesia](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::
 
-## Duplicar un formulario {#duplicating-a-form}
+## Duplicar un formulario
 
-Para reutilizar un formulario como punto de partida para uno nuevo, haga clic en **Duplicar** junto al formulario en la lista de Formularios y confirme. Aparece un mensaje de **Formulario duplicado**, y B1 crea una copia exacta del formulario, incluidas todas las preguntas, que luego puede renombrar y editar de forma independiente.
+Para reutilizar un formulario como punto de partida de uno nuevo, haga clic en **Duplicate** junto al formulario en la lista de Forms y confirme. Aparece un mensaje **Form duplicated** y B1 crea una copia exacta del formulario -- con todas sus preguntas -- que puede renombrar y editar de forma independiente.
 
 :::tip
-Duplicar es útil para eventos recurrentes donde las preguntas de inscripción se mantienen de un año a otro. Duplique el formulario del año pasado, actualice el nombre y las fechas, y estará listo.
+Duplicar es útil para eventos recurrentes en los que las preguntas de inscripción se mantienen de un año a otro. Duplique el formulario del año pasado, actualice el nombre y las fechas, y estará listo.
 :::
 
 ## Configurar las propiedades del formulario {#configuring-form-properties}
 
-Puede actualizar el nombre y la configuración de su formulario en cualquier momento: abra el formulario y haga clic en **Editar formulario** en el lado izquierdo de la página, o haga clic en **Editar** junto al formulario en la lista de Formularios. En el lado izquierdo de la página del formulario aparecen el tipo de formulario (**Personas** o **Independiente**) y, para los formularios Independientes, si es **Público** o **Restringido**, además de su **URL pública** única, que puede compartir con cualquiera.
+Puede actualizar el nombre y la configuración de su formulario en cualquier momento: abra el formulario y haga clic en **Edit Form** en el lado izquierdo de la página, o haga clic en **Edit** junto al formulario en la lista de Forms. El lado izquierdo de la página del formulario muestra su tipo (**People** o **Stand Alone**) y, en el caso de los formularios Stand Alone, si es **Public** o **Restricted** y su **public URL** única, que puede compartir con cualquiera.
 
-Las opciones de **Editar formulario** son:
+La configuración de **Edit Form** incluye:
 
-- **Nombre del formulario**: el nombre que se muestra en B1 Admin y en la parte superior del formulario.
-- **Descripción** *(Independiente)*: texto que se muestra encima de las preguntas en la página pública del formulario, útil para explicar a las personas para qué sirve el formulario antes de que empiecen a llenarlo. Admite Markdown, así que puede usar `**negrita**`, `*cursiva*`, listas y enlaces. El formato se muestra en la página pública del formulario, en la página del formulario en B1 Admin y en el formulario impreso. El texto sin formato con saltos de línea se ve igual que antes.
-- **Foto de encabezado** *(Independiente)*: consulte [Añadir una foto de encabezado](#adding-a-header-photo).
-- **Acceso al formulario** *(Independiente)*: **Público** permite que cualquiera con el enlace llene el formulario; **Restringido** requiere que las personas inicien sesión en el sitio de su iglesia antes de poder abrirlo. Consulte [Quién puede llenar un formulario](./form-access.md#who-can-fill-in-a-form).
-- **Configurar periodo de disponibilidad del formulario** *(Independiente)*: elija **Sí** y establezca una **Fecha de inicio de disponibilidad** y una **Fecha de fin de disponibilidad** para aceptar envíos solo entre esas fechas (la fecha de fin cuenta completa). Fuera de ellas, el formulario está cerrado, aunque las personas que administran el formulario todavía pueden enviarlo.
-- **Mensaje de agradecimiento**: lo que ven las personas después de enviar el formulario (consulte más abajo).
-- **Modo de visualización**: **Estándar** muestra todas las preguntas en una sola página; **Conversacional (una pregunta a la vez)** las muestra una por una.
-- **Crear un registro de persona a partir de los envíos** *(Independiente)*, **Grupo vinculado** y los campos del correo de seguimiento: consulte [Vincular un formulario a un grupo](#linking-a-form-to-a-group) y [Enviar un correo de seguimiento](#sending-a-follow-up-email).
+- **Form Name** -- El nombre que se muestra en B1 Admin y en la parte superior del formulario.
+- **Description** *(Stand Alone)* -- Texto que se muestra encima de las preguntas en la página pública del formulario, útil para explicar a las personas para qué es el formulario antes de que empiecen a llenarlo. Admite Markdown, así que puede usar `**negrita**`, `*cursiva*`, listas y enlaces. El formato se muestra en la página pública del formulario, en la página del formulario en B1 Admin y en el formulario impreso. El texto sin formato con saltos de línea se ve igual que antes.
+- **Header Photo** *(Stand Alone)* -- Vea [Agregar una foto de encabezado](#adding-a-header-photo).
+- **Form Access** *(Stand Alone)* -- **Public** permite que cualquiera con el enlace llene el formulario; **Restricted** exige que las personas inicien sesión en el sitio de su iglesia antes de poder abrirlo. Vea [Quién puede llenar un formulario](./form-access.md#who-can-fill-in-a-form).
+- **Set Form Availability Timeframe** *(Stand Alone)* -- Elija **Yes** y configure una **Availability Start Date** y una **Availability End Date** para aceptar envíos solo entre esas fechas (la fecha de fin cuenta completa). Fuera de ellas, el formulario está cerrado, aunque quienes administran el formulario pueden seguir enviándolo.
+- **Thank You Message** -- Lo que ven las personas después de enviar el formulario (vea más abajo).
+- **Display Mode** -- **Standard** muestra todas las preguntas en una sola página; **Conversational (one question at a time)** las presenta una por una.
+- **Create a person record from submissions** *(Stand Alone)*, **Linked group** y los campos del correo de seguimiento -- Vea [Vincular un formulario a un grupo](#linking-a-form-to-a-group) y [Enviar un correo de seguimiento](#sending-a-follow-up-email).
 
-Haga clic en **Guardar** para conservar sus cambios. Para eliminar un formulario de forma permanente, haga clic en **Eliminar** en la configuración del formulario y confirme; si quiere conservarlo pero ocultarlo de la lista, [archívelo](./index.md#what-you-can-do).
+Haga clic en **Save** para conservar los cambios. Para eliminar un formulario de forma permanente, haga clic en **Delete** en la configuración del formulario y confirme; para conservarlo pero ocultarlo de la lista, [archívelo](./index.md#what-you-can-do).
 
-### Añadir una foto de encabezado {#adding-a-header-photo}
+### Agregar una foto de encabezado {#adding-a-header-photo}
 
-Los formularios Independientes pueden mostrar una **Foto de encabezado** en la parte superior del formulario. En los detalles del formulario, haga clic en el recuadro de la foto o en **Añadir foto**, luego elija o suba una imagen (se recorta a un formato 16:9). Haga clic en **Guardar**. La foto aparece debajo del nombre del formulario, encima de la descripción, en la página de URL pública del formulario y en cualquier lugar donde se inserte el formulario con el elemento **Formulario** del sitio web. Use **Cambiar foto** para reemplazarla o **Quitar** para eliminarla.
+Los formularios Stand Alone pueden mostrar una **Header Photo** en la parte superior del formulario. En los detalles del formulario, haga clic en el cuadro de la foto o en **Add Photo**, y luego elija o suba una imagen (se recorta a una proporción de 16:9). Haga clic en **Save**. La foto aparece debajo del nombre del formulario, encima de la descripción, en la página de la URL pública del formulario y en cualquier lugar donde el formulario se incruste con el elemento **Form** del sitio web. Use **Change Photo** para reemplazarla o **Remove** para quitarla.
 
-Use el campo **Mensaje de agradecimiento** para definir lo que ven las personas después de enviar el formulario, incluso en la página de URL pública del formulario. Si lo deja en blanco, verán "¡Gracias por enviar el formulario!" Para saber qué ven los miembros al abrir un formulario Público o Restringido, y dónde aparecen sus envíos anteriores, consulte [Llenar formularios](../../b1-church/getting-started/filling-out-forms.md) y [Mis formularios](../../b1-church/getting-started/my-forms.md).
+Use el campo **Thank You Message** para definir lo que ven las personas después de enviar el formulario, incluso en la página de la URL pública del formulario. Si lo deja en blanco, verán "Thank you for submitting the form!" Para saber qué ven los miembros al abrir un formulario Public o Restricted, y dónde aparecen sus envíos anteriores, vea [Llenar formularios](../../b1-church/getting-started/filling-out-forms.md) y [Mis formularios](../../b1-church/getting-started/my-forms.md).
 
 :::tip
-Los formularios Independientes son ideales para inscripciones a eventos. Comparta la URL pública por correo electrónico o redes sociales, o inserte el formulario directamente en el sitio web de su iglesia.
+Los formularios Stand Alone son ideales para inscripciones a eventos. Comparta la URL pública por correo electrónico o redes sociales, o incruste el formulario directamente en el sitio web de su iglesia.
 :::
 
 :::info
-Para insertar un formulario en su sitio web de B1, vaya al editor de su sitio web, añada una nueva sección y seleccione el elemento **Formulario**. Luego elija el formulario que desea mostrar. Consulte [Administrar páginas](../website/managing-pages.md) para más detalles sobre cómo editar su sitio web.
+Para incrustar un formulario en su sitio web de B1, vaya al editor de su sitio web, agregue una nueva sección y seleccione el elemento **Form**. Luego elija el formulario que desea mostrar. Vea [Administrar páginas](../website/managing-pages.md) para más detalles sobre cómo editar su sitio web.
 :::

@@ -77,8 +77,9 @@ The API starts with hot reload at [http://localhost:8084](http://localhost:8084)
 |---------|-------------|
 | `npm run dev` | Start dev server with hot reload (tsx watch) |
 | `npm run build` | Clean, compile TypeScript, and copy assets |
-| `npm run test` | Run tests with Jest (includes coverage) |
+| `npm run test` | Run tests with the built-in Node test runner (`node:test`) |
 | `npm run test:watch` | Run tests in watch mode |
+| `npm run test:coverage` | Run tests with coverage |
 | `npm run lint` | Run ESLint with auto-fix (ESLint is the sole formatter) |
 
 ## Deployment

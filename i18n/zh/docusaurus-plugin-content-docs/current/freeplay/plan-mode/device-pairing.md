@@ -1,69 +1,69 @@
 ---
 title: "配对您的设备"
-description: "在 B1 Admin 中使用屏幕上显示的四位代码，将 FreePlay TV 与某种计划类型配对，然后下载该计划的媒体，以便在计划模式下播放。"
+description: "使用电视上显示的四位字母配对码，在 B1 Admin 中将 FreePlay 电视与服务计划类型配对，然后下载该计划的媒体内容以供计划模式播放。"
 ---
 
 # 配对您的设备
 
 <div class="article-intro">
 
-要使用礼拜计划模式，您需要将电视与 B1 Admin 中的计划类型进行配对。FreePlay 会在电视上显示一个简短的配对码。您在 B1 Admin 中输入该配对码，并选择要跟随的计划类型，电视便会每周自动获取该计划的内容。
+要使用计划模式，您需要在 B1 Admin 中将电视与服务计划类型配对。FreePlay 会在电视上显示一个简短的配对码。您在 B1 Admin 中输入该配对码，并选择要跟随的计划类型，之后电视就会每周自动获取该计划的内容。
 
 </div>
 
 <div class="prereqs">
 <h4>开始之前</h4>
 
-- 安装并启动 FreePlay。参见[入门指南](../getting-started/index.md)
-- 需要使用电脑或手机访问 **B1 Admin** 以完成配对
+- 安装并启动 FreePlay。请参阅[入门指南](../getting-started/index.md)
+- 需要能够使用电脑或手机访问 **B1 Admin** 以完成配对
 
 </div>
 
 ## 生成配对码
 
-1. 在电视上，打开侧边栏底部的 **设置**。
-2. 选择 **配对到日历**。
-3. FreePlay 会以大字显示一个四个字母的配对码，旁边是一个二维码。
-4. 在配对码下方，一个闪烁的 **等待确认** 指示器表示 FreePlay 正在等待您完成配对。
+1. 在电视上，打开侧边栏底部的 **Settings**（设置）。
+2. 选择 **Pair to a calendar**（与日历配对）。
+3. FreePlay 会以大号字母显示一个四位字母的配对码，旁边是一个二维码。
+4. 在配对码下方，一个闪烁的 **Waiting for confirmation**（等待确认）指示灯表示 FreePlay 正在等待您完成配对。
 
-同一配对码既可用于 FreePlay Admin 中的[定时模式](../scheduled-mode/index.md)，也可用于 B1 Admin 中的礼拜计划模式。屏幕上的二维码和 **freeplay.church/pair** 地址会打开 FreePlay Admin。若使用礼拜计划模式，请忽略它们，并按下文所述在 B1 Admin 中输入配对码。
+同一个配对码既适用于 FreePlay Admin 中的[定时模式](../scheduled-mode/index.md)，也适用于 B1 Admin 中的计划模式。屏幕上的二维码和 **freeplay.church/pair** 地址会打开 FreePlay Admin。对于计划模式，请忽略它们，并按照下文所述在 B1 Admin 中输入配对码。
 
 ## 在 B1 Admin 中输入配对码
 
-1. 在 B1 Admin 中，进入 **个人资料** > **设备**，然后点击 **添加屏幕**。
-2. 在 **配对码** 中输入电视上显示的四个字母。
-3. 在 **显示以下计划** 下，选择您希望此屏幕跟随的计划类型，例如“主日礼拜”。
+1. 在 B1 Admin 中，前往 **Profile**（个人资料）> **Devices**（设备），然后点击 **Add Screen**（添加屏幕）。
+2. 在 **Pairing Code**（配对码）中输入电视上显示的四个字母。
+3. 在 **Show Plans For**（显示以下计划）下，选择您希望此屏幕跟随的计划类型，例如“Sunday Service”（主日崇拜）。
 4. 保存。
 
-FreePlay 每隔几秒钟检查一次配对是否完成。B1 Admin 确认配对后，电视会显示 **已连接！**，并进入计划下载界面。
+FreePlay 每隔几秒钟就会检查一次配对是否完成。一旦 B1 Admin 确认配对，电视会显示 **Connected!**（已连接！），并进入计划下载屏幕。
 
 ## 下载计划内容
 
-配对完成后，FreePlay 会加载该计划类型的当前计划。它会显示：
+配对后，FreePlay 会加载该计划类型的当前计划。它会显示：
 
-- 计划名称和礼拜日期
-- 如果计划包含课程内容，则显示课程名称
-- 显示 **正在下载第 X 项，共 Y 项** 的进度指示器
+- 计划名称和服务日期
+- 课程名称（如果计划包含课程内容）
+- 显示 **Downloading item X of Y**（正在下载第 X 项，共 Y 项）的进度指示
 
-当所有媒体文件下载完成后，会出现 **开始计划** 按钮。在遥控器上按下 **确认** 键即可开始播放。
+所有媒体文件下载完成后，会出现 **Start Plan**（开始计划）按钮。在遥控器上按 **Select** 即可开始播放。
 
 :::tip
-计划在此屏幕打开期间每小时自动刷新一次，并且每次 FreePlay 启动时也会再次刷新。如果有人在白天更新了计划，FreePlay 会自动获取这些更改。有关此屏幕的其余内容，请参阅[播放今日计划](./playing-todays-plan.md)。
+在此屏幕打开期间，计划每小时会自动刷新一次，并且每次 FreePlay 启动时也会刷新。如果有人在白天更新了计划，FreePlay 会自行获取这些更改。有关此屏幕的其他内容，请参阅[播放今日计划](./playing-todays-plan.md)。
 :::
 
-如果电视无法连接互联网，FreePlay 会改为显示 **Offline: Internet access is currently unavailable**（离线：目前无法访问互联网）。如果计划之前已下载，则会出现 **Start**（开始）按钮，让您仍可播放。
+如果电视无法连接互联网，FreePlay 会改为显示 **You're offline**（您处于离线状态）和 **Internet access is currently unavailable**（当前无法访问互联网）。如果计划是之前下载的，则会出现 **Play Downloaded Content**（播放已下载的内容）按钮，让您仍然可以播放。
 
 ## 如果配对失败
 
-如果 FreePlay 无法生成配对码（例如由于网络问题），您会看到一条错误消息，并附有 **重试** 按钮。请确保电视已连接到互联网，然后重试。
+如果 FreePlay 无法生成配对码（例如由于网络问题），您会看到一条错误消息，并带有 **Try Again**（重试）按钮。请确保电视已连接互联网，然后重试。
 
 :::warning
-配对码在 15 分钟后失效。旧的配对码到期时，FreePlay 会自动显示新的配对码，您也可以随时选择 **生成新配对码**。如果您输入的配对码无效，请使用电视当前显示的配对码。
+配对码在 15 分钟后过期。旧的配对码用完后，FreePlay 会自动显示新的配对码，您也可以随时选择 **Generate New Code**（生成新配对码）。如果您输入的配对码无效，请使用电视当前显示的配对码。
 :::
 
 ## 相关文章
 
-- **[礼拜计划模式概览](./index.md)** - 礼拜计划模式与定时模式的区别
-- **[播放今日计划](./playing-todays-plan.md)** - 开始播放计划、保持计划最新，以及关闭礼拜计划模式
-- **[配对屏幕](../scheduled-mode/pairing-a-screen.md)** - 改为在 FreePlay Admin 中将同一台电视配对到日历
-- **[播放内容](../content-providers/playing-content.md)** - 礼拜计划播放的播放器控制
+- **[计划模式概述](./index.md)** - 计划模式与定时模式的区别
+- **[播放今日计划](./playing-todays-plan.md)** - 开始计划、保持计划为最新，以及关闭计划模式
+- **[配对屏幕](../scheduled-mode/pairing-a-screen.md)** - 改为在 FreePlay Admin 中将同一台电视与日历配对
+- **[播放内容](../content-providers/playing-content.md)** - 计划播放时的播放器控制

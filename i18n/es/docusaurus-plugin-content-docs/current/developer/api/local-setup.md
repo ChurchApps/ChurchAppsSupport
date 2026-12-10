@@ -1,13 +1,13 @@
 ---
 title: "Configuración local de la API"
-description: "Configure la API de ChurchApps localmente: clone el repositorio, configure seis bases de datos MySQL por módulo, inicialice el esquema e inicie el servidor de desarrollo con recarga en caliente."
+description: "Configure la API de ChurchApps localmente: clone el repositorio, configure seis bases de datos MySQL de módulos, inicialice el esquema e inicie el servidor de desarrollo con recarga en caliente."
 ---
 
 # Configuración local de la API
 
 <div class="article-intro">
 
-Esta guía le explica cómo preparar la API de ChurchApps para desarrollo local. Clonará el repositorio, configurará las conexiones a la base de datos, inicializará el esquema e iniciará el servidor de desarrollo con recarga en caliente.
+Esta guía le explica cómo configurar la API de ChurchApps para desarrollo local. Clonará el repositorio, configurará las conexiones a la base de datos, inicializará el esquema e iniciará el servidor de desarrollo con recarga en caliente.
 
 </div>
 
@@ -30,7 +30,7 @@ git clone https://github.com/ChurchApps/Api.git
 
 ### 2. Instalar las dependencias
 
-El proyecto usa Yarn (un guardia bloquea `npm install`):
+El proyecto usa Yarn (una protección bloquea `npm install`):
 
 ```bash
 cd Api
@@ -43,13 +43,13 @@ yarn install
 cp .env.sample .env
 ```
 
-Abra `.env` y configure las cadenas de conexión de MySQL. Cada módulo necesita su propia conexión a la base de datos, con el siguiente formato:
+Abra `.env` y configure sus cadenas de conexión a MySQL. Cada módulo necesita su propia conexión a la base de datos en el siguiente formato:
 
 ```
 mysql://root:password@localhost:3306/dbname
 ```
 
-Necesitará cadenas de conexión para las seis bases de datos de los módulos (membership, attendance, content, giving, messaging, doing).
+Necesitará cadenas de conexión para las seis bases de datos de módulos (membership, attendance, content, giving, messaging, doing).
 
 ### 4. Inicializar las bases de datos
 
@@ -77,17 +77,18 @@ La API se inicia con recarga en caliente en [http://localhost:8084](http://local
 |---------|-------------|
 | `npm run dev` | Inicia el servidor de desarrollo con recarga en caliente (tsx watch) |
 | `npm run build` | Limpia, compila TypeScript y copia los recursos |
-| `npm run test` | Ejecuta las pruebas con Jest (incluye cobertura) |
+| `npm run test` | Ejecuta las pruebas con el ejecutor de pruebas integrado de Node (`node:test`) |
 | `npm run test:watch` | Ejecuta las pruebas en modo de vigilancia |
+| `npm run test:coverage` | Ejecuta las pruebas con cobertura |
 | `npm run lint` | Ejecuta ESLint con corrección automática (ESLint es el único formateador) |
 
 ## Despliegue
 
-El entorno de staging ya fue retirado. La API se despliega al entorno de demostración en cada envío a `main`, y a producción mediante el flujo de trabajo manual **Deploy Prod**, que también aplica las migraciones de base de datos pendientes. Consulte [Despliegue de la API](../deployment/apis.md) para más detalles.
+El entorno de staging se ha retirado. La API se despliega al entorno de demostración en cada push a `main` y a producción mediante el flujo de trabajo manual **Deploy Prod**, que también aplica las migraciones de base de datos pendientes. Consulte [Despliegue de APIs](../deployment/apis.md) para más detalles.
 
-## Desarrollo local de bibliotecas
+## Desarrollo de librerías locales
 
-Si necesita desarrollar una biblioteca compartida (`@churchapps/helpers` o `@churchapps/apihelper`) junto con la API, compílela en el espacio de trabajo [Packages](https://github.com/ChurchApps/Packages) y agregue un portal de Yarn temporal en la API:
+Si necesita desarrollar una librería compartida (`@churchapps/helpers` o `@churchapps/apihelper`) junto con la API, compílela en el espacio de trabajo [Packages](https://github.com/ChurchApps/Packages) y agregue un portal temporal de Yarn en la API:
 
 ```bash
 # En el espacio de trabajo Packages
@@ -99,10 +100,10 @@ yarn link ../Packages/helpers
 yarn unlink ../Packages/helpers && yarn install
 ```
 
-Esto le permite probar cambios de la biblioteca contra la API sin publicarlos en npm. Consulte [Bibliotecas compartidas](../shared-libraries/index.md#local-development-against-a-consuming-app) para más detalles, y nunca confirme la resolución de portal que el enlace escribe en `package.json`.
+Esto le permite probar los cambios de la librería con la API sin publicarlos en npm. Consulte [Librerías compartidas](../shared-libraries/index.md#local-development-against-a-consuming-app) para más detalles, y nunca confirme en el repositorio la resolución del portal que el enlace escribe en `package.json`.
 
 ## Artículos relacionados
 
 - **[Base de datos](./database.md)**: cómo funciona la arquitectura de una base de datos por módulo
 - **[Estructura de módulos](./module-structure.md)**: cómo se organizan los controladores, repositorios y modelos
-- **[Bibliotecas compartidas](../shared-libraries/index.md)**: cómo trabajar con `@churchapps/helpers` y `@churchapps/apihelper`
+- **[Librerías compartidas](../shared-libraries/index.md)**: cómo trabajar con `@churchapps/helpers` y `@churchapps/apihelper`

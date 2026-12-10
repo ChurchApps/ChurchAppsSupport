@@ -29,7 +29,7 @@ Select **Today's Plan** at the top of the sidebar. FreePlay loads the current pl
 
 - The plan's cover image, when it has one
 - The plan **title** (or **Service Plan** if it has none) and its **service date**
-- **Downloading Item X of Y** while the plan's files are being saved to the TV
+- **Downloading item X of Y** while the plan's files are being saved to the TV
 - The **Start Plan** button once every file is downloaded
 - The FreePlay version number in small print below
 
@@ -54,7 +54,7 @@ FreePlay also downloads the current plan in the background each time the app sta
 ## If the Plan Won't Load
 
 - **The plan could not be loaded** with **Make sure a plan is scheduled for this plan type** means B1 Admin has no current plan for that plan type. Schedule one, then select **Try Again**.
-- **Offline: Internet access is currently unavailable** means the TV can't reach the internet. If the plan was downloaded earlier, press **Start** to play it anyway. See [Troubleshooting FreePlay](../getting-started/troubleshooting.md#the-tv-says-offline-internet-access-is-currently-unavailable).
+- **You're offline** (**Internet access is currently unavailable**) means the TV can't reach the internet. If the plan was downloaded earlier, press **Play Downloaded Content** to play it anyway. See [Troubleshooting FreePlay](../getting-started/troubleshooting.md#the-tv-says-youre-offline).
 
 ## Connecting B1.Church as a Provider
 

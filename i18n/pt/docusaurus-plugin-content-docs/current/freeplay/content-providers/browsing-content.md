@@ -1,117 +1,121 @@
 ---
-title: "Navegando e Baixando Conteúdo"
-description: "Navegue pela biblioteca de um provedor conectado usando o controle remoto da TV no FreePlay e, em seguida, baixe ou transmita aulas e vídeos para reprodução."
+title: "Navegar e baixar conteúdo"
+description: "Navegue pela biblioteca de um provedor conectado com o controle remoto da TV no FreePlay e, em seguida, baixe ou transmita lições e vídeos para reprodução."
 ---
 
-# Navegando e Baixando Conteúdo
+# Navegar e baixar conteúdo
 
 <div class="article-intro">
 
-Depois de conectar-se a um provedor de conteúdo, você pode navegar pela biblioteca dele, baixar arquivos e reproduzi-los na sua TV. O navegador de conteúdo apresenta uma grade visual de pastas e arquivos, que você percorre com o controle remoto da TV.
+Depois de conectar-se a um provedor de conteúdo, você pode navegar pela biblioteca dele, baixar arquivos e reproduzi-los na sua TV. O navegador de conteúdo oferece uma grade visual de pastas e arquivos que você percorre com o controle remoto da TV.
 
 </div>
 
-<div class="prereqs">
-<h4>Antes de Começar</h4>
+## Vídeo de treinamento
 
-- Conecte-se a pelo menos um provedor de conteúdo -- veja [Conectando-se a Provedores](./connecting-providers.md)
+<YouTube id="V1U2tZojkIM" title="Browsing, Downloading, and Playing Content" next="Playing Today's Plan with Plan Mode" nextUrl="/docs/freeplay/plan-mode/playing-todays-plan" />
+
+<div class="prereqs">
+<h4>Antes de começar</h4>
+
+- Conecte-se a pelo menos um provedor de conteúdo — consulte [Conectar-se a provedores](./connecting-providers.md)
 - Tenha o controle remoto da TV à mão para navegar
 
 </div>
 
-## O Navegador de Conteúdo
+## O navegador de conteúdo
 
-O navegador de conteúdo exibe os itens em uma grade de 3 colunas de cartões. Cada cartão mostra uma imagem em miniatura e um título. Existem dois tipos de itens:
+O navegador de conteúdo exibe os itens em uma grade de 3 colunas com cartões. Cada cartão mostra uma miniatura e um título. Há dois tipos de itens:
 
-- **Pastas** - Representadas por uma miniatura ou um ícone de pasta. Selecione uma pasta para ver o seu conteúdo.
-- **Arquivos** - Itens de mídia individuais (vídeos ou imagens). Arquivos de vídeo exibem um ícone de play sobreposto à miniatura.
+- **Pastas** - Representadas por uma miniatura ou um ícone de pasta. Selecione uma pasta para ver o conteúdo dela.
+- **Arquivos** - Itens de mídia individuais (vídeos ou imagens). Arquivos de vídeo exibem um ícone de play sobre a miniatura.
 
-O cabeçalho no topo da tela mostra o nome da pasta atual ou, se você estiver no nível raiz, o nome do provedor. Dentro de uma pasta, uma trilha de navegação abaixo do cabeçalho mostra o caminho percorrido, por exemplo **Lessons.church › Lessons › Preschool**. Cada cartão mostra seu título embaixo, e os cartões de arquivo também dizem **Imagem** ou **Vídeo**.
+O cabeçalho no topo da tela mostra o nome da pasta atual, ou o nome do provedor se você estiver no nível raiz. Dentro de uma pasta, uma trilha de navegação abaixo do cabeçalho mostra o caminho percorrido, por exemplo **Lessons.church › Lessons › Preschool**. Cada cartão mostra seu título abaixo dele, e os cartões de arquivo também indicam **Imagem** ou **Vídeo**.
 
-Enquanto o FreePlay carrega uma pasta, ele mostra cartões de espaço reservado; ao abrir a que você selecionou, escurece a tela com **Carregando conteúdo...**.
+Enquanto o FreePlay carrega uma pasta, ele mostra cartões de espera, e enquanto abre a que você selecionou, escurece a tela com **Carregando conteúdo...**.
 
-## Navegando pelas Pastas
+## Navegar pelas pastas
 
 1. Use o direcional do controle remoto para destacar uma pasta
 2. Pressione **Selecionar** para abri-la
-3. O navegador carrega o conteúdo da pasta, que pode incluir outras pastas ou arquivos reproduzíveis
+3. O navegador carrega o conteúdo da pasta, que pode ser outras pastas ou arquivos reproduzíveis
 4. Pressione **Voltar** no controle remoto para subir um nível
 
-Você pode avançar até o nível de profundidade permitido pela estrutura de conteúdo do provedor. O navegador mantém o registro do caminho das pastas, para que você possa voltar por cada nível, e lembra qual cartão você tinha destacado quando volta para cima.
+Você pode descer até onde a estrutura de conteúdo do provedor permitir. O navegador mantém o registro do caminho das pastas para que você possa voltar por cada nível, e lembra qual cartão estava destacado quando você retorna.
 
-Pressionar **Voltar** no nível superior de um provedor abre a barra lateral.
+Pressionar **Voltar** no nível mais alto de um provedor abre a barra lateral.
 
-## Navegando pelo Lessons.church
+## Navegar pelo Lessons.church
 
 A biblioteca do [Lessons.church](../../lessons-church/index.md) é organizada da mesma forma que o site. No nível superior, você verá duas pastas:
 
-- **Lessons** - Avance por **programa**, depois por **estudo** e, então, por **lição**. Cada lição lista então os seus **locais**, que são versões da lição para uma faixa etária ou contexto específico, como Maternal ou Infantil. Selecione um local para abrir a tela de download dessa versão da lição.
+- **Lessons** - Entre por **programa**, depois por **estudo** e então por **lição**. Cada lição lista então os seus **locais**, que são versões da lição para uma determinada faixa etária ou contexto, como Preschool ou Elementary. Selecione um local para abrir a tela de download daquela versão da lição
 - **Add-Ons** - Vídeos e recursos extras, agrupados por categoria
 
 Pressione **Voltar** em qualquer nível para subir um passo.
 
-## Navegando pelo GO! Curriculum
+## Navegar pelo GO! Curriculum
 
-Depois que você [entrar com sua conta do gocurriculum.com](./connecting-providers.md#phone-sign-in-qr-code-only), o GO! Curriculum abre nas suas faixas etárias, **Elementary** e **Preschool**. Avance por faixa etária, depois por coleção e, então, por lição, e selecione uma lição para abrir a tela de download. Os guias de Small Group são somente texto, então o FreePlay os deixa de fora.
+Depois que você [entrar com a sua conta do gocurriculum.com](./connecting-providers.md#phone-sign-in-qr-code-only), o GO! Curriculum abre nas suas faixas etárias, **Elementary** e **Preschool**. Entre por faixa etária, depois por coleção e então por lição, e selecione uma lição para abrir a tela de download. Os guias de Small Group são somente texto, então o FreePlay não os inclui.
 
-O que você vê depende da sua assinatura Go:
+O que você vê depende da sua assinatura do Go:
 
-- Somente as faixas etárias cobertas pela sua assinatura são listadas. Se o seu login não tiver assinatura Go, a biblioteca ficará vazia.
-- Alguns vídeos são disponibilizados apenas para determinados níveis de assinatura. Os vídeos que a sua assinatura não inclui são omitidos da lição.
+- Somente as faixas etárias cobertas pela sua assinatura são listadas. Se a sua conta não tiver assinatura do Go, a biblioteca fica vazia
+- Alguns vídeos são exclusivos de certos níveis de assinatura. Os vídeos que a sua assinatura não inclui ficam de fora da lição
 
-## Baixando e Reproduzindo Conteúdo
+## Baixar e reproduzir conteúdo
 
-Quando você seleciona uma pasta que contém arquivos reproduzíveis (ou selecione um arquivo individual), o FreePlay mostra o título do conteúdo sobre uma imagem de capa e duas opções:
+Quando você seleciona uma pasta que contém arquivos reproduzíveis (ou seleciona um arquivo individual), o FreePlay mostra o título do conteúdo sobre uma imagem de capa e duas opções:
 
-- **Download** - Salva todos os arquivos na TV primeiro, para que a reprodução não dependa do Wi-Fi. Uma barra de progresso se preenche conforme cada arquivo é salvo e mostra **Baixando item X de Y**. Quando terminar, o botão **Iniciar** aparece com um ícone de play. Pressione **Selecionar** para começar a reprodução.
-- **Transmitir** - Começa a reproduzir imediatamente pela internet, sem salvar os arquivos.
+- **Baixar** - Salva todos os arquivos na TV antes, para que a reprodução não dependa do Wi-Fi. Uma barra de progresso se completa à medida que cada arquivo é salvo e mostra **Baixando item X de Y**. Quando terminar, o botão **Iniciar** aparece com um ícone de play. Pressione **Selecionar** para começar a reprodução
+- **Transmitir** - Começa a reproduzir imediatamente pela internet, sem salvar os arquivos
 
-Selecionar um único arquivo reproduz a pasta inteira, começando por ele. Pressione **Voltar** nesta tela para retornar à pasta de onde você veio.
+Selecionar um único arquivo reproduz a pasta inteira, começando por esse arquivo. Pressione **Voltar** nesta tela para retornar à pasta de onde você veio.
 
 Se todos os arquivos da pasta já estiverem na TV, o FreePlay pula a escolha e mostra **Iniciar** imediatamente.
 
 :::tip
-Baixe as lições antes do domingo de manhã, enquanto o prédio da igreja tiver uma conexão de internet forte. Depois de baixado, o conteúdo funciona offline e, se você reproduzi-lo novamente mais tarde, ele carrega instantaneamente, sem baixar outra vez.
+Baixe as lições antes do domingo de manhã, enquanto o prédio da igreja tiver uma conexão de internet forte. Depois de baixado, o conteúdo é reproduzido offline, e se você reproduzi-lo novamente mais tarde, ele carrega instantaneamente, sem baixar de novo.
 :::
 
 :::info
-Antes de um download começar, o FreePlay verifica o espaço livre da TV e remove downloads antigos se ele estiver acabando. Veja [Downloads e armazenamento](../getting-started/downloads-and-storage.md).
+Antes de um download começar, o FreePlay verifica o espaço livre da TV e remove downloads antigos se ele estiver acabando. Consulte [Downloads e armazenamento](../getting-started/downloads-and-storage.md).
 :::
 
-## Gerenciando Downloads
+## Gerenciar downloads
 
-Abra **Configurações** na parte inferior da barra lateral e, em seguida, selecione **Downloads** para ver tudo o que está salvo nesta TV. Selecione um download para reproduzi-lo, ou destaque-o e selecione o ícone de lixeira no canto dele para excluí-lo. Veja [Downloads e armazenamento](../getting-started/downloads-and-storage.md) para os detalhes.
+Abra **Configurações** na parte inferior da barra lateral e selecione **Downloads** para ver tudo o que está salvo nesta TV. Selecione um download para reproduzi-lo, ou destaque-o e selecione o ícone de lixeira no canto dele para excluí-lo. Consulte [Downloads e armazenamento](../getting-started/downloads-and-storage.md) para os detalhes.
 
-## Reproduzindo Conteúdo do Provedor
+## Reproduzir conteúdo de provedores
 
 Use estes controles durante a reprodução:
 
 - **Seta para a direita** - Próximo item
 - **Seta para a esquerda** - Item anterior
-- **Selecionar / Play-Pause** - Pausa ou retoma o vídeo
+- **Selecionar / Play-Pause** - Pausar ou retomar o vídeo
 - **Seta para cima** - Abre o seletor de mensagens para pular para um item específico
 - **Voltar** - Sai para o navegador de conteúdo
 
-Quando você sai do player, volta ao navegador de conteúdo, na pasta que contém o conteúdo que você estava reproduzindo.
+Ao sair do player, você volta ao navegador de conteúdo na pasta que contém o conteúdo que estava sendo reproduzido.
 
 :::info
-Para uma referência completa de todos os controles do player, veja [Reproduzindo Conteúdo](./playing-content.md).
+Para uma referência completa de todos os controles do player, consulte [Reproduzir conteúdo](./playing-content.md).
 :::
 
-## Alternando entre Provedores
+## Alternar entre provedores
 
-Os provedores conectados aparecem como itens sob o título **Navegar**, na barra lateral à esquerda. Para alternar para outro provedor:
+Os provedores conectados aparecem como itens sob o título **Navegar** na barra lateral à esquerda. Para trocar para outro provedor:
 
 1. Pressione a seta **Esquerda** no controle remoto para expandir a barra lateral
 2. Selecione o provedor que deseja navegar
 3. O navegador de conteúdo é atualizado com a biblioteca desse provedor
 
 :::warning
-Se uma pasta exibir **Nenhum conteúdo disponível** com **Tentar outra pasta**, o provedor não tem nenhum item nesse nível. Pressione **Voltar** e escolha outra pasta, ou verifique novamente mais tarde.
+Se uma pasta mostrar **Nenhum conteúdo disponível** com **Esta pasta está vazia. Pressione Voltar para escolher outra.**, o provedor não tem itens naquele nível. Pressione **Voltar** e escolha outra pasta, ou tente novamente mais tarde.
 :::
 
 ## Artigos relacionados
 
-- **[Conectando-se a Provedores](./connecting-providers.md)** - Adicione um provedor antes de navegar por ele
-- **[Downloads e armazenamento](../getting-started/downloads-and-storage.md)** - Reproduza ou exclua o que você salvou, e veja como o FreePlay libera espaço
-- **[Reproduzindo Conteúdo](./playing-content.md)** - Cada controle remoto no player
+- **[Conectar-se a provedores](./connecting-providers.md)** - Adicione um provedor antes de navegar por ele
+- **[Downloads e armazenamento](../getting-started/downloads-and-storage.md)** - Reproduza ou exclua o que foi salvo e veja como o FreePlay libera espaço
+- **[Reproduzir conteúdo](./playing-content.md)** - Todos os controles remotos no player

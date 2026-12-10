@@ -1,208 +1,208 @@
 ---
 title: "Kostenpflichtige Anmeldungen"
-description: "Richten Sie in B1 Admin kostenpflichtige Veranstaltungsanmeldungen ein: Teilnehmerarten mit Preisen, Anzahlungen, Zusatzleistungen, Rabattcodes, Später bezahlen, Wartelisten sowie das Erfassen von Zahlungen und Rückerstattungen."
+description: "Richten Sie kostenpflichtige Veranstaltungsanmeldungen in B1 Admin ein: Teilnehmertypen mit Preisen, Anzahlungen, Zusatzoptionen, Rabattcodes, Zahlung später, Wartelisten sowie die Erfassung von Zahlungen und Erstattungen."
 ---
 
 # Kostenpflichtige Anmeldungen
 
 <div class="article-intro">
 
-Die Anmeldung zu Veranstaltungen kann über eine einfache Personenzahl hinausgehen. Sie können kostenpflichtige Teilnehmerarten festlegen (etwa Erwachsene und Kinder) – optional mit Anzahlungen und Altersbereichen –, optionale Zusatzleistungen mit eigenen Preisen und Mengen anbieten, Rabattcodes erstellen und die Zahlung bei der Anmeldung über den bestehenden Zahlungsanbieter Ihrer Kirche einziehen. Mitglieder können, wenn Sie es erlauben, später bar oder per Scheck bezahlen, und Mitarbeitende können diese Zahlungen über die Teilnehmerliste erfassen und Rückerstattungen auslösen. Ist ein Ereignis ausgebucht, hält eine optionale Warteliste interessierte Mitglieder in der Reihenfolge und rückt sie automatisch nach, sobald Plätze frei werden.
+Veranstaltungsanmeldungen können über eine einfache Teilnehmerzahl hinausgehen. Sie können Teilnehmertypen mit Preisen definieren (etwa Erwachsene und Kinder) mit optionalen Anzahlungen und Altersbereichen, optionale Zusatzoptionen mit eigenen Preisen und Mengen anbieten, Rabattcodes anlegen und die Zahlung bei der Anmeldung über den bestehenden Spendenanbieter Ihrer Gemeinde abwickeln. Mitglieder können, wenn Sie es erlauben, später bar oder per Scheck bezahlen; Mitarbeitende können diese Zahlungen über die Teilnehmerliste erfassen und Erstattungen ausstellen. Wenn eine Veranstaltung ausgebucht ist, hält eine optionale Warteliste interessierte Mitglieder auf dem Laufenden und rückt sie automatisch nach, sobald Plätze frei werden.
 
 </div>
 
-## Schulungsvideo {#training-video}
+## Schulungsvideo
 
-<YouTube id="eGSZv24Dlzk" title="Veranstaltungsanmeldung und kostenpflichtige Ereignisse in B1" next="Eine Gemeindewebsite in B1 starten" nextUrl="/docs/b1-admin/guides/launch-website" />
+<YouTube id="PYgUqmrCE78" title="Event Registration and Paid Events in B1" next="Launching Your Church Website in B1" nextUrl="/docs/b1-admin/guides/launch-website" />
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>
 
-- Aktivieren Sie zuerst die Anmeldung für das Ereignis – siehe [Kalender erstellen](./creating-calendars.md#enabling-event-registration)
-- Um Zahlungen online einzuziehen, muss Ihre Kirche [Online-Spenden eingerichtet haben](../donations/online-giving-setup.md) (Stripe, PayPal oder Kingdom Funding). Kostenlose Ereignisse benötigen keine Spendeneinrichtung. Ohne Online-Spenden funktionieren kostenpflichtige Anmeldungen trotzdem, die Personen zahlen dann aber direkt an die Kirche – siehe [Kirchen ohne Online-Spenden](#churches-without-online-giving).
-- Sie benötigen die Berechtigung **Inhalte bearbeiten**, um die Seiten Anmeldungen zu öffnen, **Anmeldungen anzeigen**, um die Teilnehmerliste zu sehen, und **Anmeldungen bearbeiten**, um Teilnehmerarten, Auswahlmöglichkeiten und Rabattcodes zu speichern, Teilnehmende hinzuzufügen, Zahlungen und Rückerstattungen zu erfassen, Saldoerinnerungen zu senden sowie Anmeldungen nachrücken, stornieren, wiederherstellen oder löschen zu lassen. Alle drei finden Sie im Bereich **Inhalte** von [Rollen & Berechtigungen](../settings/roles-permissions.md).
+- Aktivieren Sie zuerst die Anmeldung für die Veranstaltung – siehe [Kalender erstellen](./creating-calendars.md#enabling-event-registration)
+- Sie benötigen die Berechtigung **Edit Content**, um die Seiten für Anmeldungen zu öffnen, **View Registrations**, um die Teilnehmerliste einzusehen, und **Edit Registrations**, um Teilnehmertypen, Auswahlmöglichkeiten und Rabattcodes zu speichern, Teilnehmer hinzuzufügen, Zahlungen und Erstattungen zu erfassen, Saldoerinnerungen zu versenden sowie Anmeldungen hochzustufen, abzubrechen, wiederherzustellen oder zu löschen. Alle drei finden Sie im Bereich **Content** der [Rollen & Berechtigungen](../settings/roles-permissions.md).
+- Um Zahlungen online anzunehmen, muss Ihre Gemeinde [Online-Spenden eingerichtet](../donations/online-giving-setup.md) haben (Stripe, PayPal oder Kingdom Funding). Kostenlose Veranstaltungen benötigen keine Einrichtung für Spenden. Ohne Online-Spenden funktionieren kostenpflichtige Anmeldungen trotzdem, Personen zahlen dann direkt an die Gemeinde – siehe [Gemeinden ohne Online-Spenden](#churches-without-online-giving).
 
 </div>
 
-## Die Anmeldeeinstellungen öffnen {#opening-registration-settings}
+## Anmeldeeinstellungen öffnen
 
-1. Öffnen Sie in B1 Admin das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) (die Suchleiste oben links), wählen Sie **Kalender > Anmeldungen** und klicken Sie auf Ihr Ereignis (oder klicken Sie im Kalender auf das Ereignis und wählen Sie **Anmeldungen verwalten**).
-2. Klicken Sie auf **Einstellungen bearbeiten**. Die Karte **Anmeldeeinstellungen** zeigt die Grundlagen – **Anmeldung aktivieren**, **Kapazität**, **Warteliste aktivieren**, **Mitglieder können ihre eigene Anmeldung stornieren**, **Später bezahlen erlauben (bar oder Scheck)**, **Anmeldung öffnet/schließt**, **Schlagwörter**, **Anmeldefragen** und **Bestätigungsnachricht** – mit der Schaltfläche **Einstellungen speichern**.
-3. Unterhalb der Grundlagen gibt es drei aufklappbare Abschnitte: **Teilnehmerarten**, **Auswahlmöglichkeiten** und **Rabattcodes**. Jeder hat eine eigene Schaltfläche **Speichern**, getrennt von **Einstellungen speichern**; B1 warnt Sie, wenn Sie die Seite mit ungespeicherten Änderungen darin verlassen wollen. Klicken Sie auf **Zurück zu den Anmeldungen**, um zur Teilnehmerliste zurückzukehren.
+1. Öffnen Sie in B1 Admin das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) (das Suchfeld oben links), wählen Sie **Calendars > Registrations** und klicken Sie auf Ihre Veranstaltung (oder klicken Sie auf die Veranstaltung in ihrem Kalender und wählen Sie **Manage Registrations**).
+2. Klicken Sie auf **Edit settings**. Die Karte **Registration Settings** zeigt die Grundeinstellungen – **Enable Registration**, **Capacity**, **Enable Waitlist**, **Members can cancel their own registration**, **Allow pay later (cash or check)**, **Registration Opens/Closes**, **Tags**, **Registration Questions** und **Confirmation Message** – mit einer Schaltfläche **Save Settings**.
+3. Unterhalb der Grundeinstellungen finden Sie drei Akkordeons: **Attendee Types**, **Selections** und **Discount Codes**. Jedes hat eine eigene Schaltfläche **Save**, getrennt von **Save Settings**; B1 warnt Sie, wenn Sie die Seite mit ungespeicherten Änderungen verlassen wollen. Klicken Sie auf **Back to Registrations**, um zur Teilnehmerliste zurückzukehren.
 
-## Setup von einem anderen Ereignis kopieren {#copying-setup-from-another-event}
+## Einrichtung aus einer anderen Veranstaltung kopieren {#copying-setup-from-another-event}
 
-Wenn Sie dieselbe Art von Ereignis erneut durchführen (eine jährliche Freizeit oder VBS jeden Sommer), kopieren Sie dessen Einrichtung, statt jeden Preis neu einzugeben.
+Wenn Sie dieselbe Art von Veranstaltung erneut durchführen (eine jährliche Freizeit oder VBS jeden Sommer), kopieren Sie deren Einrichtung, statt jeden Preis neu einzugeben.
 
-1. Öffnen Sie die Anmeldeseite des neuen Ereignisses und klicken Sie auf **Einstellungen bearbeiten**.
-2. Klicken Sie oben auf der Karte **Anmeldeeinstellungen** auf **Setup von einem anderen Ereignis kopieren**. Die Schaltfläche ist ausgegraut, solange Sie ungespeicherte Änderungen haben; speichern oder verwerfen Sie diese zuerst.
-3. Wählen Sie unter **Kopieren von** das Ereignis aus. Die Liste zeigt jedes andere Ereignis mit aktivierter Anmeldung, das neueste zuerst, jeweils mit Datum. Gibt es keines, sagt der Dialog „Bei keinem anderen Ereignis ist die Anmeldung aktiviert.“
-4. Klicken Sie auf **Setup kopieren**. Eine Meldung bestätigt „Setup kopiert von“ dem gewählten Ereignis, und die drei Abschnitte laden mit den kopierten Zeilen neu.
+1. Öffnen Sie die Anmeldeseite der neuen Veranstaltung und klicken Sie auf **Edit settings**.
+2. Klicken Sie oben auf der Karte **Registration Settings** auf **Copy setup from another event**. Die Schaltfläche ist ausgegraut, solange Sie ungespeicherte Änderungen haben; speichern oder verwerfen Sie diese zuerst.
+3. Wählen Sie die Veranstaltung unter **Copy from**. Die Liste zeigt jede andere Veranstaltung mit aktivierter Anmeldung, die neueste zuerst, jeweils mit ihrem Datum. Gibt es keine, meldet der Dialog: „No other events have registration turned on.“
+4. Klicken Sie auf **Copy Setup**. Eine Meldung bestätigt „Setup copied from“ mit der gewählten Veranstaltung, und die drei Akkordeons werden mit den kopierten Zeilen neu geladen.
 
-Die Kopie übernimmt die Einstellungen **Kapazität**, **Warteliste aktivieren**, **Schlagwörter** und **Anmeldefragen** sowie jede Teilnehmerart (mit Preis, Anzahlung, Kapazität und Altersbereich), jede Auswahlmöglichkeit und jeden Rabattcode. Anmeldungen werden nie kopiert. Hat dieses Ereignis bereits eine Teilnehmerart oder Auswahlmöglichkeit mit demselben Namen oder einen Rabattcode mit demselben Code, bleibt der vorhandene unverändert. Die Öffnungs- und Schließzeiten der Anmeldung, die Schalter für Später bezahlen und Selbststornierung sowie die Bestätigungsnachricht werden nicht kopiert; prüfen Sie diese also, bevor Sie die Anmeldung öffnen.
+Die Kopie übernimmt die Einstellungen **Capacity**, **Enable Waitlist**, **Tags** und **Registration Questions** sowie jeden Teilnehmertyp (mit Preis, Anzahlung, Kapazität und Altersbereich), jede Auswahlmöglichkeit und jeden Rabattcode. Anmeldungen werden nie kopiert. Hat diese Veranstaltung bereits einen Teilnehmertyp oder eine Auswahlmöglichkeit mit demselben Namen oder einen Rabattcode mit demselben Code, bleibt der vorhandene unverändert. Die Anmelde-Start- und -Endtermine, die Schalter für Zahlung später und Selbststornierung sowie die Bestätigungsnachricht werden nicht kopiert; prüfen Sie diese daher, bevor Sie die Anmeldung öffnen.
 
 ## Zahlungs- und Stornierungsoptionen {#payment-and-cancellation-options}
 
-Diese Einstellungen in der Karte **Anmeldeeinstellungen** steuern, wie Mitglieder bezahlen, ob sie online stornieren können und was in ihrer Bestätigungs-E-Mail steht. Klicken Sie nach dem Ändern auf **Einstellungen speichern**.
+Diese Einstellungen in der Karte **Registration Settings** steuern, wie Mitglieder bezahlen, ob sie online stornieren können und was in ihrer Bestätigungs-E-Mail steht. Klicken Sie nach einer Änderung auf **Save Settings**.
 
-- **Mitglieder können ihre eigene Anmeldung stornieren** -- Standardmäßig aktiviert. Schalten Sie es aus, erscheint der Link **Anmeldung stornieren** nicht mehr auf der Seite [Meine Anmeldungen](../../b1-church/events/my-registrations.md) des Mitglieds, sodass es sich an die Kirche wenden muss. Mitarbeitende können weiterhin jede Anmeldung über die Teilnehmerliste stornieren.
-- **Später bezahlen erlauben (bar oder Scheck)** -- Standardmäßig deaktiviert. Ist es aktiviert, bietet der Zahlungsschritt eines kostenpflichtigen Ereignisses unter dem Kartenformular die Schaltfläche **Anmelden und später bezahlen** an, mit dem Hinweis „Oder jetzt anmelden und bar oder per Scheck bei der Veranstaltung bezahlen.“ Die Anmeldung wird als **ausstehend** mit dem vollen Betrag als offenem Saldo gespeichert. Kirchen ohne Online-Spenden erlauben das Später-Bezahlen immer (siehe [Kirchen ohne Online-Spenden](#churches-without-online-giving)).
-- **Bestätigungsnachricht** -- Optionaler Klartext (bis zu 2.000 Zeichen), der der Bestätigungs-E-Mail der Anmeldung hinzugefügt wird, etwa eine Wegbeschreibung, was mitzubringen ist oder ein Link zu einem Treffen. Zeilenumbrüche bleiben erhalten. Personen, die auf die Warteliste kommen, erhalten die Nachricht nicht, da sie noch keinen Platz haben. Leeren Sie das Feld, um den Versand zu beenden.
+- **Members can cancel their own registration** -- Standardmäßig aktiviert. Wenn Sie es deaktivieren, erscheint der Link **Cancel Registration** nicht mehr auf der Seite [Meine Anmeldungen](../../b1-church/events/my-registrations.md) des Mitglieds, und es muss die Gemeinde kontaktieren. Mitarbeitende können jede Anmeldung weiterhin über die Teilnehmerliste stornieren.
+- **Allow pay later (cash or check)** -- Standardmäßig deaktiviert. Ist es aktiviert, bietet der Zahlungsschritt bei einer kostenpflichtigen Veranstaltung unterhalb des Kartenformulars die Schaltfläche **Register and Pay Later** an, mit dem Hinweis „Or register now and pay by cash or check at the event.“ Die Anmeldung wird als **pending** mit dem vollen Betrag als offenem Saldo gespeichert. Gemeinden ohne Online-Spenden erlauben die Zahlung später immer (siehe [Gemeinden ohne Online-Spenden](#churches-without-online-giving)).
+- **Confirmation Message** -- Optionaler Klartext (bis zu 2.000 Zeichen), der der Bestätigungs-E-Mail zur Anmeldung hinzugefügt wird, etwa Wegbeschreibung, was mitzubringen ist oder ein Besprechungslink. Zeilenumbrüche bleiben erhalten. Personen, die auf die Warteliste kommen, erhalten die Nachricht nicht, da sie noch keinen Platz haben. Leeren Sie das Feld, um den Versand zu beenden.
 
-## Teilnehmerarten {#attendee-types}
+## Teilnehmertypen
 
-Teilnehmerarten ermöglichen es, für unterschiedliche Teilnehmende unterschiedliche Preise zu verlangen – und jede Art einzeln zu begrenzen.
+Teilnehmertypen ermöglichen es Ihnen, für verschiedene Arten von Teilnehmern unterschiedliche Preise zu verlangen – und jede Art separat zu begrenzen.
 
-1. Klappen Sie den Abschnitt **Teilnehmerarten** auf und klicken Sie auf **Art hinzufügen**.
-2. Geben Sie einen **Namen** ein (z. B. „Erwachsene“, „Kind“, „Schüler“).
-3. Legen Sie einen **Preis** fest. Verwenden Sie 0 für eine kostenlose Art.
-4. Legen Sie optional eine **Anzahlung** fest, um bei der Anmeldung weniger als den vollen Preis zu berechnen (siehe [Anzahlungen](#deposits)).
-5. Legen Sie optional eine **Kapazität** nur für diese Art fest (z. B. nur 20 Plätze für Kinder). Leer lassen für keine Begrenzung pro Art.
-6. Legen Sie optional einen **Mindestalter** und ein **Höchstalter** fest. Die Altersangaben gelten in Jahren und sind inklusive: Eine Art „Kind“ mit 0 bis 12 Jahren umfasst also 12-Jährige. Wenn ein Mitglied ein Haushaltsmitglied auswählt, dessen Geburtsdatum in den Altersbereich einer Art passt, wählt die Anmeldeseite diese Art für die Person aus. Sie können trotzdem eine andere Art wählen.
-7. Legen Sie optional unter **Sortierung** die Reihenfolge fest, in der die Arten aufgelistet werden.
-8. Klicken Sie auf **Speichern**.
+1. Klappen Sie das Akkordeon **Attendee Types** auf und klicken Sie auf **Add Type**.
+2. Geben Sie einen **Name** ein (z. B. „Adult“, „Child“, „Student“).
+3. Legen Sie einen **Price** fest. Verwenden Sie 0 für einen kostenlosen Typ.
+4. Legen Sie optional eine **Deposit** fest, um bei der Anmeldung weniger als den vollen Preis zu verlangen (siehe [Anzahlungen](#deposits)).
+5. Legen Sie optional eine **Capacity** nur für diesen Typ fest (z. B. nur 20 Plätze für Kinder). Lassen Sie das Feld leer, wenn es kein Limit für diesen Typ geben soll.
+6. Legen Sie optional ein **Min age** und ein **Max age** fest. Die Angaben erfolgen in Jahren und sind inklusive: Ein Typ „Child“ mit 0 bis 12 Jahren umfasst also 12-Jährige. Wenn ein Mitglied ein Haushaltsmitglied einchecken lässt, dessen Geburtsdatum in den Altersbereich eines Typs passt, wählt die Anmeldeseite diesen Typ für die Person aus. Das Mitglied kann trotzdem einen anderen Typ wählen.
+7. Legen Sie optional **Sort** fest, um die Reihenfolge der Typen in der Liste zu bestimmen.
+8. Klicken Sie auf **Save**.
 
-Um eine gespeicherte Art zu entfernen, klicken Sie auf ihr Löschsymbol und bestätigen Sie „Diesen Eintrag entfernen? Dies kann nicht rückgängig gemacht werden.“; sie wird sofort entfernt. Auswahlmöglichkeiten und Rabattcodes werden auf die gleiche Weise entfernt. Zum Speichern von Teilnehmerarten, Auswahlmöglichkeiten und Rabattcodes benötigen Sie die Berechtigung **Anmeldungen bearbeiten**.
+Um einen gespeicherten Typ zu entfernen, klicken Sie auf sein Löschsymbol und bestätigen Sie „Remove this item? This cannot be undone.“; er wird sofort entfernt. Auswahlmöglichkeiten und Rabattcodes werden auf dieselbe Weise entfernt. Zum Speichern von Teilnehmertypen, Auswahlmöglichkeiten und Rabattcodes benötigen Sie die Berechtigung **Edit Registrations**.
 
-Bei der Anmeldung wählt jede teilnehmende Person eine Art aus; ausverkaufte Arten werden als **Ausverkauft** angezeigt und können nicht gewählt werden. Die Teilnehmerliste zeigt die Art jeder teilnehmenden Person und die laufenden Zähler pro Art.
+Bei der Anmeldung wählt jeder Teilnehmer einen Typ; ausverkaufte Typen werden als **Sold out** angezeigt und können nicht ausgewählt werden. Die Teilnehmerliste zeigt den Typ jedes Teilnehmers sowie die laufenden Zähler pro Typ.
 
 ### Anzahlungen {#deposits}
 
-Eine Anzahlung ermöglicht es Personen, sich einen Platz für einen Teil des Preises zu sichern und den Rest später zu bezahlen. Tragen Sie sie im Feld **Anzahlung** der Art ein. Sie muss größer als 0 und höchstens so hoch wie der Preis sein; B1 zeigt „Mehr als 0, bis zum Preis“ an und speichert eine Art mit ungültiger Anzahlung nicht.
+Eine Anzahlung ermöglicht es Personen, einen Platz gegen einen Teil des Preises zu reservieren und den Rest später zu bezahlen. Tragen Sie sie in das Feld **Deposit** des Typs ein. Sie muss größer als 0 und höchstens so hoch wie der Preis sein; B1 zeigt „More than 0, up to the price“ an und speichert keinen Typ mit einer ungültigen Anzahlung.
 
-Bezahlt jemand bei der Anmeldung online, wird für jede teilnehmende Person dieser Art die Anzahlung statt des vollen Preises berechnet. Auswahlmöglichkeiten werden weiterhin vollständig berechnet, und der berechnete Betrag ist nie höher als die Summe nach einem etwaigen Rabattcode. Der Zahlungsschritt zeigt unter der Gesamtsumme **Heute fällig** und **Restbetrag später** an, damit Anmeldende wissen, was sie schulden. Der Rest bleibt als offener Saldo auf der Anmeldung; das Mitglied kann ihn über [Meine Anmeldungen](../../b1-church/events/my-registrations.md) mit **Zahlung abschließen** begleichen, oder Sie erfassen ihn, wenn die Person persönlich bezahlt (siehe [Zahlungen und Rückerstattungen erfassen](#recording-payments-and-refunds)).
+Zahlt jemand bei der Anmeldung online, wird für jeden Teilnehmer dieses Typs die Anzahlung statt des vollen Preises berechnet. Auswahlmöglichkeiten werden weiterhin vollständig berechnet, und der berechnete Betrag übersteigt nie die Summe nach einem Rabattcode. Der Zahlungsschritt zeigt unterhalb der Bestellsumme **Due today** und **Balance due later**, damit der Anmeldende weiß, was er schuldet. Der Rest bleibt als offener Saldo bei der Anmeldung bestehen; das Mitglied kann ihn über **Complete payment** auf der Seite [Meine Anmeldungen](../../b1-church/events/my-registrations.md) bezahlen, oder Sie können die Zahlung erfassen, wenn die Person persönlich bezahlt (siehe [Zahlungen und Erstattungen erfassen](#recording-payments-and-refunds)).
 
-Entspricht die Anzahlung dem Preis, wird der volle Preis berechnet. Wählt die anmeldende Person **Anmelden und später bezahlen**, wird bei der Anmeldung nichts berechnet, und der volle Betrag ist fällig.
+Entspricht die Anzahlung dem Preis, wird der volle Preis berechnet. Wählt der Anmeldende **Register and Pay Later**, wird bei der Anmeldung nichts berechnet und der volle Betrag ist fällig.
 
-## Auswahlmöglichkeiten {#selections}
+## Auswahlmöglichkeiten
 
-Auswahlmöglichkeiten sind optionale, kostenpflichtige Zusatzleistungen – T-Shirts, Verpflegungspakete, Aufwertungen für Aktivitäten.
+Auswahlmöglichkeiten sind optionale, kostenpflichtige Zusatzoptionen – T-Shirts, Verpflegungspakete, Upgrades für Aktivitäten.
 
-1. Klappen Sie den Abschnitt **Auswahlmöglichkeiten** auf und klicken Sie auf **Auswahl hinzufügen**.
-2. Geben Sie einen **Namen**, optional eine **Beschreibung** und einen **Preis** ein (0 wird als „Kostenlos“ angezeigt).
-3. Legen Sie optional eine **Kapazität** (Gesamtzahl verfügbar über alle Anmeldungen) und eine **Höchstmenge** (die meisten Stück, die eine Anmeldung bestellen kann) fest.
-4. Klicken Sie auf **Speichern**.
+1. Klappen Sie das Akkordeon **Selections** auf und klicken Sie auf **Add Selection**.
+2. Geben Sie einen **Name**, optional eine **Description** und einen **Price** ein (0 wird als „Free“ angezeigt).
+3. Legen Sie optional eine **Capacity** (insgesamt verfügbar über alle Anmeldungen) und eine **Max Qty** (die höchste Menge, die eine Anmeldung bestellen kann) fest.
+4. Klicken Sie auf **Save**.
 
-Anmeldende wählen die Mengen bei der Anmeldung, und die Summen werden auf die Kapazität angerechnet, sodass Sie nie mehr verkaufen, als vorhanden ist.
+Anmeldende wählen bei der Anmeldung die Mengen aus, und die Summen werden auf die Kapazität angerechnet, sodass Sie nie überbuchen.
 
-## Rabattcodes {#discount-codes}
+## Rabattcodes
 
-1. Klappen Sie den Abschnitt **Rabattcodes** auf und klicken Sie auf **Rabattcode hinzufügen**.
-2. Geben Sie den **Code** ein, den Anmeldende eingeben werden.
-3. Wählen Sie den **Typ** – **Prozent** oder **Betrag** – und dessen **Wert**.
-4. Schränken Sie den Code optional ein mit einem **Startdatum** / **Enddatum**, einer **Mindestanzahl Mitglieder** (Mindestzahl der Teilnehmenden auf der Anmeldung) und **Maximale Verwendungen**.
-5. Klicken Sie auf **Speichern**.
+1. Klappen Sie das Akkordeon **Discount Codes** auf und klicken Sie auf **Add Discount Code**.
+2. Geben Sie den **Code** ein, den die Anmeldenden eintippen.
+3. Wählen Sie den **Type** – **Percent** oder **Amount** – und dessen **Value**.
+4. Begrenzen Sie den Code optional über ein **Start Date** / **End Date**, eine **Min Members** (Mindestzahl der Teilnehmer in der Anmeldung) und **Max Uses**.
+5. Klicken Sie auf **Save**.
 
-Jeder Code zeigt einen Zähler **Verwendungen**, damit Sie sehen, wie oft er eingelöst wurde. Anmeldende erhalten sofortige Rückmeldung, wenn sie einen Code anwenden – einschließlich klarer Hinweise, wenn ein Code abgelaufen ist, noch nicht gültig ist oder mehr Teilnehmende erfordert.
+Jeder Code zeigt einen Zähler **Uses**, damit Sie sehen, wie oft er eingelöst wurde. Anmeldende erhalten sofortiges Feedback, wenn sie einen Code anwenden – einschließlich klarer Meldungen, wenn ein Code abgelaufen ist, noch nicht begonnen hat oder mehr Teilnehmer erfordert.
 
-## Warteliste {#waitlist}
+## Warteliste
 
-Aktivieren Sie **Warteliste aktivieren** in der Karte Anmeldeeinstellungen. Wenn das Ereignis die Kapazität erreicht:
+Aktivieren Sie **Enable Waitlist** in der Karte Registration Settings. Erreicht die Veranstaltung die Kapazität:
 
-- Neue Anmeldende erhalten einen Platz auf der Warteliste statt einer Absage. Sie schließen dieselbe Anmeldung ab (die Zahlung entfällt, solange sie auf der Warteliste stehen).
-- Wenn jemand absagt, rückt die älteste Anmeldung auf der Warteliste **automatisch nach** und erhält eine E-Mail, dass ein Platz frei geworden ist. Wenn sie noch einen Betrag schuldet, verlinkt die E-Mail auf [Meine Anmeldungen](../../b1-church/events/my-registrations.md) auf der B1-Seite Ihrer Kirche, wo sie die Zahlung abschließen kann.
-- Sie können jemanden jederzeit manuell nachrücken lassen, mit der Aktion **Nachrücken** in einer Zeile auf der Warteliste – nützlich, nachdem Sie die Kapazität des Ereignisses erhöht haben.
+- Neue Anmeldende erhalten einen Wartelistenplatz statt einer Absage. Sie durchlaufen dieselbe Anmeldung (die Zahlung entfällt, solange sie auf der Warteliste stehen).
+- Wenn jemand storniert, wird die älteste Anmeldung auf der Warteliste **automatisch nachgerückt** und erhält eine E-Mail, dass ein Platz frei geworden ist. Schuldet die Person einen Betrag, verlinkt die E-Mail auf [Meine Anmeldungen](../../b1-church/events/my-registrations.md) auf der B1-Website Ihrer Gemeinde, wo sie die Zahlung abschließen kann.
+- Sie können jemanden jederzeit manuell nachrücken lassen, indem Sie in einer Zeile der Warteliste die Aktion **Promote** wählen – nützlich, nachdem Sie die Kapazität der Veranstaltung erhöht haben.
 
 :::info
-Nachgerückte Anmeldungen bleiben *ausstehend*, bis ein offener Betrag bezahlt ist; mit der Zahlung (oder wenn nichts zu zahlen ist) werden sie bestätigt.
+Nachgerückte Anmeldungen bleiben *pending*, bis der Saldo bezahlt ist; mit der Zahlung (oder wenn nichts zu zahlen ist) werden sie bestätigt.
 :::
 
-## Die Teilnehmerliste {#the-registration-roster}
+## Die Teilnehmerliste
 
-Dieser Abschnitt behandelt die finanzielle Seite der Teilnehmerliste. Die Listenseite, die Spalten der Teilnehmerliste, Filter, **Teilnehmende hinzufügen**, **CSV exportieren** sowie die Aktionen zum Stornieren, Wiederherstellen, Nachrücken und Löschen im Detail finden Sie unter [Anmeldungen verwalten](./managing-registrations.md).
+Dieser Abschnitt behandelt die finanzielle Seite der Teilnehmerliste. Für die Listenseite, die Spalten der Teilnehmerliste, Filter, **Add Attendee**, **Export CSV** sowie die Aktionen Stornieren, Wiederherstellen, Nachrücken und Löschen im Detail siehe [Anmeldungen verwalten](./managing-registrations.md).
 
-Öffnen Sie ein Ereignis über die Seite Anmeldungen, um jede Anmeldung zu sehen. Der Kartentitel zeigt, wie viele Anmeldungen einen Platz gegen die Kapazität belegen (zum Beispiel *Anmeldungen (18 / 20)*). Nur ausstehende und bestätigte Anmeldungen zählen; sind Personen auf der Warteliste, ergänzt der Titel die Anzahl (zum Beispiel *· 3 auf der Warteliste*), und dieselbe Anzahl erscheint unter dem Auslastungsbalken. Die größere Zahl über dem Auslastungsbalken zählt **Personen** statt Anmeldungen – alle auf jeder ausstehenden oder bestätigten Anmeldung –, sodass eine Familie mit vier Personen als vier zählt. Die Kapazitätsgrenze selbst zählt weiterhin Anmeldungen. Die Tabelle zeigt **Name**, **Mitglieder**, **Art** (die Art jeder teilnehmenden Person), **Bezahlt / Gesamt** (mit einem Hinweis, wenn noch ein Betrag offen ist), **Status** und **Datum**, dazu oberhalb der Tabelle die Zähler pro Art.
+Öffnen Sie eine Veranstaltung auf der Seite Registrations, um jede Anmeldung zu sehen. Der Kartentitel zeigt, wie viele Anmeldungen einen Platz gegenüber der Kapazität belegen (zum Beispiel *Registrations (18 / 20)*). Nur ausstehende und bestätigte Anmeldungen zählen; sind Personen auf der Warteliste, ergänzt der Titel die Anzahl (zum Beispiel *· 3 waitlisted*), und dieselbe Anzahl erscheint unter der Kapazitätsanzeige. Die größere Zahl über der Kapazitätsanzeige zählt **Personen** statt Anmeldungen – alle Personen auf jeder ausstehenden oder bestätigten Anmeldung –, sodass eine vierköpfige Familie als vier zählt. Das Kapazitätslimit selbst zählt weiterhin Anmeldungen. Die Tabelle zeigt **Name**, **Members**, **Type** (den Typ jedes Teilnehmers), **Paid / Total** (mit einer Saldowarnung, solange noch Geld offen ist), **Status** und **Date** sowie Zähler-Chips pro Typ über der Tabelle.
 
-- Klicken Sie in einer Zeile auf das Symbol für Details, um den Dialog **Anmeldedetails** zu öffnen – Mitglieder mit ihren Arten, Auswahlmöglichkeiten mit Mengen und Preisen, Bezahlt/Offen, eine Tabelle **Zahlungen** mit jeder Zahlung und Rückerstattung (**Betrag**, **Zahlungsart**, **Art**, **Datum**) sowie die Antworten der anmeldenden Person, wenn das Ereignis Fragen hat. Rückerstattungen werden als negative Beträge angezeigt, und „Keine Zahlungen erfasst.“ erscheint, bis eine vorhanden ist.
-- **CSV exportieren** lädt die Teilnehmerliste herunter, mit Spalten für Mitglieder, Teilnehmerarten, Auswahlmöglichkeiten, Bezahlt/Gesamt/Offen, Status und eine Spalte pro Anmeldefrage. Sind Filter aktiviert, werden nur die sichtbaren Anmeldungen exportiert.
-- **Teilnehmende hinzufügen** erfasst eine Anmeldung, die offline oder telefonisch erfolgt ist, für jede Person in Ihrer Kirche. Wählen Sie die Person und bei einem kostenpflichtigen Ereignis ihre Teilnehmerart. Ihr Konto wird nicht belastet: Eine kostenpflichtige Anmeldung wird als **ausstehend** mit dem vollen Betrag als offener Saldo gespeichert. Hat Ihre Kirche Online-Spenden, kann die Person den Betrag über [Meine Anmeldungen](../../b1-church/events/my-registrations.md) bezahlen; andernfalls ziehen Sie ihn persönlich ein und [erfassen die Zahlung](#recording-payments-and-refunds). Zum Hinzufügen von Teilnehmenden benötigen Sie die Berechtigung **Anmeldungen bearbeiten**. Eine Person, die bereits auf einer anderen aktiven Anmeldung für das Ereignis steht, kann nicht erneut hinzugefügt werden.
-- **Saldoerinnerung senden** erscheint, wenn jemand Geld schuldet (siehe [Saldoerinnerungen senden](#sending-balance-reminders)).
+- Klicken Sie auf das Detailsymbol einer Zeile, um den Dialog **Registration Details** zu öffnen – Mitglieder mit ihren Typen, Auswahlmöglichkeiten mit Mengen und Preisen, bezahlt/Saldo, eine Tabelle **Payments** mit jeder Zahlung und Erstattung (**Amount**, **Method**, **Kind**, **Date**) und die Antworten des Anmeldenden, wenn die Veranstaltung Fragen hat. Erstattungen werden als negative Beträge angezeigt, und „No payments recorded.“ erscheint, solange keine Zahlung vorhanden ist.
+- **Export CSV** lädt die Teilnehmerliste mit Spalten für Mitglieder, Teilnehmertypen, Auswahlmöglichkeiten, bezahlt/gesamt/Saldo, Status und einer Spalte pro Anmeldefrage herunter. Sind Filter aktiv, werden nur die für Sie sichtbaren Anmeldungen exportiert.
+- **Add Attendee** erfasst eine Anmeldung, die offline oder telefonisch erfolgt, für jede Person in Ihrer Gemeinde. Wählen Sie die Person und bei einer kostenpflichtigen Veranstaltung ihren Teilnehmertyp. Ihre Karte wird nicht belastet: Eine kostenpflichtige Anmeldung wird als **pending** mit dem vollen Betrag als offenem Saldo gespeichert. Hat Ihre Gemeinde Online-Spenden, kann die Person den Betrag über [Meine Anmeldungen](../../b1-church/events/my-registrations.md) bezahlen; andernfalls kassieren Sie persönlich und [erfassen die Zahlung](#recording-payments-and-refunds). Zum Hinzufügen von Teilnehmern benötigen Sie die Berechtigung **Edit Registrations**. Eine Person, die bereits auf einer anderen aktiven Anmeldung für die Veranstaltung steht, kann nicht erneut hinzugefügt werden.
+- **Send Balance Reminder** erscheint, sobald jemand Geld schuldet (siehe [Saldoerinnerungen versenden](#sending-balance-reminders)).
 
 ### Die Teilnehmerliste filtern
 
-Filter-Chips oberhalb der Tabelle engen die Liste ein. Klicken Sie auf einen Chip, um ihn einzuschalten, und erneut, um ihn auszuschalten; Sie können sie kombinieren.
+Filter-Chips über der Tabelle grenzen die Liste ein. Klicken Sie auf einen Chip, um ihn zu aktivieren, und erneut, um ihn zu deaktivieren; Sie können sie kombinieren.
 
-- **Bestätigt**, **Ausstehend**, **Auf der Warteliste** und **Storniert** – Zeigt einen Status. Ein Chip erscheint nur, wenn mindestens eine Anmeldung diesen Status hat.
-- Ein Chip pro Teilnehmerart – Wird angezeigt, wenn das Ereignis mehr als eine Art hat. Zeigt Anmeldungen mit mindestens einer teilnehmenden Person dieser Art.
-- **Offener Saldo** – Zeigt Anmeldungen, die noch Geld schulden.
-- **Nur unbeantwortete Fragen** – Wird angezeigt, wenn das Ereignis Anmeldefragen hat. Zeigt Anmeldungen ohne Antworten.
+- **Confirmed**, **Pending**, **Waitlisted** und **Cancelled** -- Zeigt einen Status an. Ein Chip erscheint nur, wenn mindestens eine Anmeldung diesen Status hat.
+- Ein Chip pro Teilnehmertyp -- wird angezeigt, wenn die Veranstaltung mehr als einen Typ hat. Zeigt Anmeldungen mit mindestens einem Teilnehmer dieses Typs.
+- **Balance due** -- Zeigt Anmeldungen, die noch Geld schulden.
+- **Unanswered questions only** -- wird angezeigt, wenn die Veranstaltung Anmeldefragen hat. Zeigt Anmeldungen ohne Antworten.
 
-Passt nichts, lautet die Meldung der Teilnehmerliste „Keine Anmeldungen entsprechen diesen Filtern.“
+Passt nichts, zeigt die Liste „No registrations match these filters.“
 
-### Eine Anmeldung bearbeiten {#editing-a-registration}
+### Eine Anmeldung bearbeiten
 
-1. Klicken Sie auf das Symbol für Details in der Zeile, um **Anmeldedetails** zu öffnen, und klicken Sie dann auf **Bearbeiten**. (Stornierte Anmeldungen können nicht bearbeitet werden.)
-2. Ändern Sie Vorname, Nachname oder **Art** jeder Person (jede Art zeigt ihren Preis; **Keine Art** wird ebenfalls angeboten). Klicken Sie auf das Entfernen-Symbol, um jemanden zu entfernen, oder auf **Person hinzufügen** und suchen Sie eine Person in Ihrer Kirche, um sie hinzuzufügen – Personen, die schon auf der Anmeldung stehen, werden in der Suche nicht angezeigt. Jede Person braucht einen Vor- und Nachnamen.
-3. Hat das Ereignis Auswahlmöglichkeiten, ändern Sie die **Menge** jeder Auswahl, bis zur **Höchstmenge** der Auswahl.
-4. Klicken Sie auf **Speichern**.
+1. Klicken Sie auf das Detailsymbol der Zeile, um **Registration Details** zu öffnen, und klicken Sie dann auf **Edit**. (Stornierte Anmeldungen können nicht bearbeitet werden.)
+2. Ändern Sie Vorname, Nachname oder den **Type** jeder Person (jeder Typ zeigt seinen Preis; **No type** wird ebenfalls angeboten). Klicken Sie auf das Entfernen-Symbol, um jemanden zu entfernen, oder auf **Add Person** und suchen Sie eine Person Ihrer Gemeinde, um sie hinzuzufügen – Personen, die bereits auf der Anmeldung stehen, sind aus der Suche ausgeschlossen. Jede Person braucht Vor- und Nachnamen.
+3. Hat die Veranstaltung Auswahlmöglichkeiten, ändern Sie die **Qty** jeder einzelnen, bis zur **Max Qty** der Auswahlmöglichkeit.
+4. Klicken Sie auf **Save**.
 
-Die Gesamtsumme wird beim Speichern neu berechnet, aber es wird nichts berechnet oder erstattet. Hinterlässt die neue Summe einen Saldo, kann das Mitglied ihn über Meine Anmeldungen bezahlen, oder Sie erfassen eine Zahlung. Liegt sie unter dem bereits Bezahlten, erfassen Sie eine Rückerstattung über die Differenz. Die Kapazität von Art und Auswahl gilt weiterhin; B1 teilt Ihnen mit, wenn eine gewählte Art oder Auswahl voll ist.
+Die Summe wird beim Speichern neu berechnet, aber es wird nichts berechnet oder erstattet. Ergibt die neue Summe einen offenen Saldo, kann das Mitglied ihn über Meine Anmeldungen bezahlen, oder Sie erfassen eine Zahlung. Liegt sie unter dem bereits Bezahlten, erfassen Sie eine Erstattung für die Differenz. Kapazitätsgrenzen für Typen und Auswahlmöglichkeiten gelten weiterhin, daher teilt B1 Ihnen mit, wenn ein gewählter Typ oder eine Auswahlmöglichkeit voll ist.
 
 ### Stornieren, Wiederherstellen und Löschen
 
 Die Symbole am Ende jeder Zeile (fahren Sie mit der Maus darüber, um ihre Namen zu sehen) umfassen:
 
-- **Anmeldung stornieren** – Markiert die Anmeldung nach Bestätigung als storniert. Die anmeldende Person erhält eine E-Mail über die Stornierung, ihr Platz wird frei und, wenn das Ereignis eine Warteliste hat, rückt die nächste Person automatisch nach. Zahlungen bleiben erfasst.
-- **Wiederherstellen** – Wird bei einer stornierten Anmeldung statt Stornieren angezeigt. Sie wird wieder **ausstehend**, wenn sie noch Geld schuldet, oder **bestätigt**, wenn nicht. Die Wiederherstellung wird mit einer Meldung abgelehnt, wenn das Ereignis inzwischen voll ist, eine seiner Teilnehmerarten voll ist, der Rabattcode keine Verwendungen mehr hat oder die Person sich inzwischen auf einer anderen Anmeldung erneut angemeldet hat.
-- **Löschen** – Entfernt die Anmeldung nach Bestätigung dauerhaft. Eine Anmeldung mit Zahlungen kann nicht gelöscht werden: B1 zeigt „Diese Anmeldung hat Zahlungen, daher kann sie nicht gelöscht werden. Stornieren Sie sie stattdessen, um die Zahlungsbelege zu behalten.“
+- **Cancel Registration** -- Markiert die Anmeldung nach Ihrer Bestätigung als storniert. Der Anmeldende erhält eine E-Mail über die Stornierung, sein Platz wird freigegeben und, falls die Veranstaltung eine Warteliste hat, rückt automatisch die nächste Person nach. Zahlungen bleiben erfasst.
+- **Restore** -- Erscheint anstelle von Cancel bei einer stornierten Anmeldung. Sie wird wieder **Pending**, wenn noch ein Betrag offen ist, oder **Confirmed**, wenn nicht. Die Wiederherstellung wird mit einer Meldung abgelehnt, wenn die Veranstaltung inzwischen voll ist, einer ihrer Teilnehmertypen voll ist, der Rabattcode keine Verwendungen mehr hat oder die Person sich inzwischen auf einer anderen Anmeldung erneut angemeldet hat.
+- **Delete** -- Entfernt die Anmeldung nach Bestätigung endgültig. Eine Anmeldung mit Zahlungen kann nicht gelöscht werden: B1 zeigt „This registration has payments, so it can't be deleted. Cancel it instead to keep the payment records.“
 
-## Zahlungen und Rückerstattungen erfassen {#recording-payments-and-refunds}
+## Zahlungen und Erstattungen erfassen {#recording-payments-and-refunds}
 
-Wenn jemand bar oder per Scheck bezahlt oder Sie Geld zurückgeben müssen, erfassen Sie es im Dialog **Anmeldedetails**, damit die Teilnehmerliste und der Saldo des Mitglieds korrekt bleiben. Sie benötigen die Berechtigung **Anmeldungen bearbeiten**, um diese Schaltflächen zu sehen.
+Wenn jemand bar oder per Scheck zahlt oder Sie Geld zurückgeben müssen, erfassen Sie dies im Dialog **Registration Details**, damit die Teilnehmerliste und der Saldo des Mitglieds korrekt bleiben. Um diese Schaltflächen zu sehen, benötigen Sie die Berechtigung **Edit Registrations**.
 
 ### Eine Bar- oder Scheckzahlung erfassen
 
-1. Klicken Sie in der Teilnehmerliste auf das Symbol für Details der Zeile, um **Anmeldedetails** zu öffnen.
-2. Klicken Sie auf **Zahlung erfassen**. Die Schaltfläche erscheint nur, wenn die Anmeldung einen offenen Saldo hat und nicht storniert oder auf der Warteliste ist.
-3. Geben Sie den **Betrag** ein. Er beginnt mit dem vollen offenen Saldo und kann nicht höher als der offene Saldo sein.
-4. Wählen Sie die **Zahlungsart**: **Bar**, **Scheck** oder **Andere**. Bei einem Scheck können Sie die **Schecknummer** eingeben.
-5. Klicken Sie auf **Zahlung erfassen**.
+1. Klicken Sie in der Teilnehmerliste auf das Detailsymbol der Zeile, um **Registration Details** zu öffnen.
+2. Klicken Sie auf **Record Payment**. Die Schaltfläche erscheint nur, wenn die Anmeldung einen offenen Saldo hat und weder storniert noch auf der Warteliste ist.
+3. Geben Sie den **Amount** ein. Er beginnt mit dem vollen offenen Saldo und darf nicht höher als der offene Saldo sein.
+4. Wählen Sie die **Method**: **Cash**, **Check** oder **Other**. Bei einem Scheck können Sie die **Check Number** eingeben.
+5. Klicken Sie auf **Record Payment**.
 
-Die Zahlung erscheint in der Tabelle **Zahlungen**, und der Saldo sinkt. Eine **ausstehende** Anmeldung wird **bestätigt**, sobald sie vollständig bezahlt ist.
+Die Zahlung erscheint in der Tabelle **Payments**, und der Saldo sinkt. Eine **pending**-Anmeldung wird **confirmed**, sobald sie vollständig bezahlt ist.
 
 ### Eine Online-Zahlung erstatten
 
-Jede Online-Kartenzahlung in der Tabelle **Zahlungen** hat eine Schaltfläche **Erstatten**.
+Jede Online-Kartenzahlung in der Tabelle **Payments** hat eine Schaltfläche **Refund**.
 
-1. Klicken Sie bei der Zahlung auf **Erstatten**.
-2. Geben Sie im Dialog **Zahlung erstatten** den **Betrag** ein. Sie können die gesamte Zahlung oder einen Teil erstatten, höchstens jedoch den noch nicht erstatteten Betrag.
-3. Klicken Sie auf **Erstatten**.
+1. Klicken Sie bei der Zahlung auf **Refund**.
+2. Geben Sie im Dialog **Refund Payment** den **Amount** ein. Sie können die Zahlung ganz oder teilweise erstatten, höchstens jedoch bis zum noch nicht erstatteten Betrag.
+3. Klicken Sie auf **Refund**.
 
-Die Erstattung geht über Ihr Zahlungsgateway an die ursprüngliche Karte oder das ursprüngliche Bankkonto zurück und kann nicht rückgängig gemacht werden. Lehnt das Gateway sie ab, wird nichts erfasst, und B1 zeigt den Fehler an.
+Die Erstattung geht über Ihren Zahlungsdienstleister zurück auf die ursprüngliche Karte oder das Bankkonto und kann nicht rückgängig gemacht werden. Lehnt der Zahlungsdienstleister sie ab, wird nichts erfasst und B1 zeigt den Fehler an.
 
-### Eine Bar- oder Scheckerstattung erfassen
+### Eine Bar- oder Scheck-Erstattung erfassen
 
-Verwenden Sie **Erstattung erfassen**, wenn Sie Geld außerhalb Ihres Zahlungsgateways zurückgeben (zum Beispiel Bargeld an der Tür oder ein Scheck der Kirche).
+Verwenden Sie **Record Refund**, wenn Sie Geld außerhalb Ihres Zahlungsdienstleisters zurückgeben (zum Beispiel Bargeld an der Tür oder ein Scheck der Gemeinde).
 
-1. Klicken Sie in **Anmeldedetails** auf **Erstattung erfassen**. Die Schaltfläche erscheint, sobald die Anmeldung einen bezahlten Betrag hat.
-2. Geben Sie den **Betrag** ein (er beginnt leer; der Dialog zeigt **Höchstens** den bezahlten Betrag an), wählen Sie die **Zahlungsart** und geben Sie bei einem Scheck eine **Schecknummer** ein.
-3. Klicken Sie auf **Erstattung erfassen**.
+1. Klicken Sie im Dialog **Registration Details** auf **Record Refund**. Die Schaltfläche erscheint, sobald die Anmeldung einen bezahlten Betrag hat.
+2. Geben Sie den **Amount** ein (das Feld ist zu Beginn leer; der Dialog zeigt **Up to** den bezahlten Betrag), wählen Sie die **Method** und geben Sie bei einem Scheck eine **Check Number** ein.
+3. Klicken Sie auf **Record Refund**.
 
 :::info
-Eine Erstattung senkt den bezahlten Betrag. Senken Sie nicht zusätzlich die Gesamtsumme der Anmeldung, steigt der offene Saldo um den erstatteten Betrag. Erstattungen ändern nie den Status einer Anmeldung: Stornieren Sie die Anmeldung separat, wenn die Person nicht kommt.
+Eine Erstattung senkt den bezahlten Betrag. Senken Sie nicht zugleich die Gesamtsumme der Anmeldung, steigt der offene Saldo um den erstatteten Betrag. Erstattungen ändern nie den Status einer Anmeldung: Stornieren Sie die Anmeldung separat, wenn die Person nicht kommt.
 :::
 
-## Saldoerinnerungen senden {#sending-balance-reminders}
+## Saldoerinnerungen versenden {#sending-balance-reminders}
 
-Wenn Anmeldende noch Geld schulden, erscheint oberhalb der Teilnehmerliste die Schaltfläche **Saldoerinnerung senden**.
+Wenn Anmeldende noch Geld schulden, erscheint oberhalb der Teilnehmerliste eine Schaltfläche **Send Balance Reminder**.
 
-1. Klicken Sie auf **Saldoerinnerung senden**.
+1. Klicken Sie auf **Send Balance Reminder**.
 2. Bestätigen Sie die Abfrage, die angibt, wie viele Anmeldende eine E-Mail erhalten.
 
-Jede ausstehende oder bestätigte anmeldende Person mit offenem Saldo erhält eine E-Mail mit dem Ereignis, ihrer Gesamtsumme, dem bereits Bezahlten und dem offenen Saldo sowie einem Link, um über [Meine Anmeldungen](../../b1-church/events/my-registrations.md) zu bezahlen. Warteliste- und stornierte Anmeldungen werden übersprungen, und Personen ohne E-Mail-Adresse können nicht erreicht werden. Eine Meldung zeigt, wie viele Erinnerungen gesendet wurden. B1 speichert frühere Erinnerungen nicht, daher erreicht jeder Klick alle, die noch etwas schulden.
+Jeder Anmeldende mit ausstehender oder bestätigter Anmeldung, der Geld schuldet, erhält eine E-Mail mit der Veranstaltung, seiner Gesamtsumme, dem bereits Bezahlten und dem offenen Saldo sowie einem Link, über den er über [Meine Anmeldungen](../../b1-church/events/my-registrations.md) bezahlen kann. Anmeldungen auf der Warteliste und stornierte Anmeldungen werden übersprungen, und Personen ohne E-Mail-Adresse können nicht erreicht werden. Eine Meldung zeigt, wie viele Erinnerungen versendet wurden. B1 speichert keine früheren Erinnerungen, daher erhält bei jedem Klick jeder, der noch etwas schuldet, eine E-Mail.
 
-## So funktioniert die Zahlung {#how-payment-works}
+## So funktioniert die Zahlung
 
-Zahlungen laufen über dasselbe Zahlungsgateway, das Ihre Kirche bereits für Spenden nutzt – Kartendaten gehen direkt an den Anbieter und berühren nie die Server von B1. Preise werden immer auf dem Server aus Ihren konfigurierten Arten, Auswahlmöglichkeiten und Rabattcodes berechnet, sodass Anmeldende die Summe nicht manipulieren können. Angemeldete Mitglieder können mit einer gespeicherten Karte bezahlen. Gäste geben beim Bezahlvorgang eine Karte ein und müssen vor der Zahlung das Kontrollkästchen **Ich bin kein Roboter** aktivieren.
+Zahlungen laufen über denselben Spendendienst, den Ihre Gemeinde bereits für Spenden nutzt – Kartendaten gehen direkt an den Anbieter und berühren nie die Server von B1. Preise werden immer auf dem Server aus Ihren eingerichteten Typen, Auswahlmöglichkeiten und Rabattcodes berechnet, sodass ein Anmeldender die Summe nicht manipulieren kann. Angemeldete Mitglieder können mit einer gespeicherten Karte bezahlen. Gäste geben beim Bezahlvorgang eine Karte ein und müssen vor der Zahlung das Kästchen **I'm not a robot** ankreuzen.
 
-### Kirchen ohne Online-Spenden {#churches-without-online-giving}
+### Gemeinden ohne Online-Spenden
 
-Hat Ihre Kirche keinen Zahlungsanbieter eingerichtet, können kostenpflichtige Ereignisse trotzdem Anmeldungen annehmen. Der Zahlungsschritt teilt Anmeldenden mit, dass die Online-Zahlung nicht verfügbar ist und sie direkt an die Kirche zahlen können; die Schaltfläche **Anmelden und später bezahlen** speichert die Anmeldung. Sie wird als **ausstehend** mit dem vollen Betrag als offenem Saldo gespeichert und erscheint in der Teilnehmerliste mit einem Hinweis auf den offenen Saldo. Zahlt die Person, nutzen Sie im Dialog Anmeldedetails **Zahlung erfassen** (siehe [Zahlungen und Rückerstattungen erfassen](#recording-payments-and-refunds)); sobald der Saldo vollständig bezahlt ist, wird die Anmeldung bestätigt.
+Hat Ihre Gemeinde keinen Spendenanbieter eingerichtet, können kostenpflichtige Veranstaltungen trotzdem Anmeldungen annehmen. Der Zahlungsschritt teilt den Anmeldenden mit, dass Online-Zahlung nicht verfügbar ist und sie direkt an die Gemeinde zahlen können; eine Schaltfläche **Register and Pay Later** speichert die Anmeldung. Sie wird als **pending** mit dem vollen Betrag als offenem Saldo gespeichert und erscheint mit einer Saldowarnung in der Teilnehmerliste. Wenn die Person zahlt, nutzen Sie **Record Payment** im Dialog Registration Details (siehe [Zahlungen und Erstattungen erfassen](#recording-payments-and-refunds)); sobald der Saldo vollständig bezahlt ist, wird die Anmeldung bestätigt.
 
-## Verwandte Artikel {#related-articles}
+## Verwandte Artikel
 
-- [Kalender erstellen](./creating-calendars.md#enabling-event-registration) — Anmeldung und Grundeinstellungen aktivieren
-- [Anmeldungen verwalten](./managing-registrations.md) — die Liste der Anmeldungen, Spalten der Teilnehmerliste, Filter, Exporte und Zeilenaktionen
-- [Einrichtung der Online-Spenden](../donations/online-giving-setup.md) — das beim Bezahlen verwendete Zahlungsgateway konfigurieren
-- [Für Veranstaltungen anmelden](../../b1-church/events/registering.md) — was Mitglieder sehen, wenn sie sich anmelden
-- [Meine Anmeldungen](../../b1-church/events/my-registrations.md) — wie Mitglieder Salden bezahlen, Fragen beantworten sowie Anmeldungen bearbeiten oder stornieren
+- [Kalender erstellen](./creating-calendars.md#enabling-event-registration) – Anmeldung aktivieren und die Grundeinstellungen
+- [Anmeldungen verwalten](./managing-registrations.md) – die Liste der Anmeldungen, Spalten der Teilnehmerliste, Filter, Exporte und Zeilenaktionen
+- [Online-Spenden einrichten](../donations/online-giving-setup.md) – den beim Bezahlvorgang genutzten Zahlungsdienst konfigurieren
+- [Für Veranstaltungen anmelden](../../b1-church/events/registering.md) – was Mitglieder bei der Anmeldung sehen
+- [Meine Anmeldungen](../../b1-church/events/my-registrations.md) – wie Mitglieder Salden bezahlen, Fragen beantworten sowie Anmeldungen bearbeiten oder stornieren

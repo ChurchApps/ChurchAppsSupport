@@ -1,150 +1,150 @@
 ---
 title: "Betalte påmeldinger"
-description: "Sett opp betalte påmeldinger til hendelser i B1 Admin: prissatte deltakertyper, tilleggsvalg, forskudd, rabattkoder, betaling senere, ventelister, og registrering av betalinger og refusjoner."
+description: "Sett opp betalte påmeldinger til arrangementer i B1 Admin: prisede deltakertyper, depositum, tilleggsvalg, rabattkoder, betal senere, venteliste, og registrering av betalinger og refusjoner."
 ---
 
 # Betalte påmeldinger
 
 <div class="article-intro">
 
-Påmelding til hendelser kan gå lenger enn en enkel deltakerteller. Du kan definere prissatte deltakertyper (for eksempel voksen og barn) med valgfritt forskudd og aldersgrenser, tilby valgfrie tilleggsvalg med egne priser og antall, lage rabattkoder, og ta imot betaling ved påmelding via menighetens eksisterende giveleverandør. Medlemmer kan betale senere med kontanter eller sjekk når du tillater det, og ansatte kan registrere disse betalingene og utstede refusjoner fra deltakerlisten. Når en hendelse blir full, holder en valgfri venteliste interesserte medlemmer i kø og flytter dem opp automatisk etter hvert som plasser blir ledige.
+Påmelding til arrangementer kan gå utover en enkel deltakerteller. Du kan definere prisede deltakertyper (som Adult og Child) med valgfritt depositum og aldersgrenser, tilby valgfrie tilleggsvalg med egne priser og antall, lage rabattkoder og ta imot betaling ved påmelding via menighetens eksisterende givertjeneste. Medlemmer kan betale senere med kontanter eller sjekk når du tillater det, og ansatte kan registrere disse betalingene og utstede refusjoner fra deltakerlisten. Når et arrangement blir fullt, holder en valgfri venteliste interesserte medlemmer i kø og flytter dem automatisk opp når plasser blir ledige.
 
 </div>
 
-## Opplæringsvideo {#training-video}
+## Opplæringsvideo
 
-<YouTube id="eGSZv24Dlzk" title="Event Registration and Paid Events in B1" next="Launching Your Church Website in B1" nextUrl="/docs/b1-admin/guides/launch-website" />
+<YouTube id="PYgUqmrCE78" title="Event Registration and Paid Events in B1" next="Launching Your Church Website in B1" nextUrl="/docs/b1-admin/guides/launch-website" />
 
 <div class="prereqs">
 <h4>Før du begynner</h4>
 
-- Aktiver påmelding på hendelsen først – se [Opprette kalendere](./creating-calendars.md#enabling-event-registration)
-- Du trenger tillatelsen **Edit Content** for å åpne påmeldingssidene, **View Registrations** for å se deltakerlisten, og **Edit Registrations** for å lagre deltakertyper, valg og rabattkoder, legge til deltakere, registrere betalinger og refusjoner, sende saldopåminnelser, og flytte opp, avlyse, gjenopprette eller slette påmeldinger. Alle tre finnes i delen **Content** under [Roller og tillatelser](../settings/roles-permissions.md).
-- For å ta imot betalinger på nett må menigheten din ha [nettbasert giving satt opp](../donations/online-giving-setup.md) (Stripe, PayPal eller Kingdom Funding). Gratis hendelser trenger ikke noe oppsett for giving. Uten nettbasert giving fungerer betalte påmeldinger fortsatt, men folk betaler menigheten direkte – se [Menigheter uten nettbasert giving](#churches-without-online-giving).
+- Aktiver påmelding på arrangementet først -- se [Creating Calendars](./creating-calendars.md#enabling-event-registration)
+- Du trenger tillatelsen **Edit Content** for å åpne sidene for påmeldinger, **View Registrations** for å se deltakerlisten, og **Edit Registrations** for å lagre deltakertyper, valg og rabattkoder, legge til deltakere, registrere betalinger og refusjoner, sende saldopåminnelser og flytte opp, kansellere, gjenopprette eller slette påmeldinger. Alle tre finnes i seksjonen **Content** i [Roller og tillatelser](../settings/roles-permissions.md).
+- For å ta imot betalinger på nett må menigheten din ha [nettbasert giving konfigurert](../donations/online-giving-setup.md) (Stripe, PayPal eller Kingdom Funding). Gratis arrangementer trenger ingen giving-oppsett. Uten nettbasert giving fungerer betalte påmeldinger fortsatt, men folk betaler menigheten direkte. Se [Churches Without Online Giving](#churches-without-online-giving).
 
 </div>
 
-## Åpne innstillingene for påmelding {#opening-registration-settings}
+## Åpne innstillinger for påmelding
 
-1. I B1 Admin åpner du [hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu) (søkefeltet øverst til venstre), velger **Calendars > Registrations**, og klikker på hendelsen din (eller klikker på hendelsen i kalenderen og velger **Manage Registrations**).
-2. Klikk **Edit settings**. Kortet **Registration Settings** viser grunnleggende innstillinger – **Enable Registration**, **Capacity**, **Enable Waitlist**, **Members can cancel their own registration**, **Allow pay later (cash or check)**, **Registration Opens/Closes**, **Tags**, **Registration Questions** og **Confirmation Message** – med knappen **Save Settings**.
-3. Under de grunnleggende innstillingene finner du tre seksjoner som kan utvides: **Attendee Types**, **Selections** og **Discount Codes**. Hver har sin egen knapp **Save**, separat fra **Save Settings**. B1 varsler deg hvis du forsøker å forlate siden med ulagrede endringer i dem. Klikk **Back to Registrations** for å gå tilbake til deltakerlisten.
+1. I B1 Admin åpner du [Hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu) (søkefeltet øverst til venstre), velger **Calendars > Registrations** og klikker på arrangementet ditt (eller klikker på arrangementet i kalenderen og velger **Manage Registrations**).
+2. Klikk **Edit settings**. Kortet **Registration Settings** viser de grunnleggende innstillingene -- **Enable Registration**, **Capacity**, **Enable Waitlist**, **Members can cancel their own registration**, **Allow pay later (cash or check)**, **Registration Opens/Closes**, **Tags**, **Registration Questions** og **Confirmation Message** -- med en knapp **Save Settings**.
+3. Under de grunnleggende innstillingene finner du tre trekkspill: **Attendee Types**, **Selections** og **Discount Codes**. Hver har sin egen knapp **Save**, separat fra **Save Settings**. B1 varsler deg hvis du prøver å forlate siden med ulagrede endringer der. Klikk **Back to Registrations** for å gå tilbake til deltakerlisten.
 
-## Kopiere oppsettet fra en annen hendelse {#copying-setup-from-another-event}
+## Kopiere oppsett fra et annet arrangement {#copying-setup-from-another-event}
 
-Hvis du kjører samme type hendelse igjen (en årlig retrett, eller VBS hver sommer), kan du kopiere oppsettet i stedet for å skrive inn alle prisene på nytt.
+Hvis du kjører det samme arrangementet igjen (en årlig retrett, eller VBS hver sommer), kopier oppsettet i stedet for å skrive inn alle prisene på nytt.
 
-1. Åpne påmeldingssiden for den nye hendelsen og klikk **Edit settings**.
-2. Klikk **Copy setup from another event** øverst på kortet **Registration Settings**. Knappen er nedtonet så lenge du har ulagrede endringer; lagre eller forkast dem først.
-3. Velg hendelsen i **Copy from**. Listen viser alle andre hendelser med påmelding slått på, nyeste først, hver med datoen sin. Finnes det ingen, står det «No other events have registration turned on» i dialogen.
-4. Klikk **Copy Setup**. En melding bekrefter «Setup copied from» hendelsen du valgte, og de tre seksjonene lastes på nytt med de kopierte radene.
+1. Åpne påmeldingssiden for det nye arrangementet og klikk **Edit settings**.
+2. Klikk **Copy setup from another event** øverst på kortet **Registration Settings**. Knappen er gråtonet så lenge du har ulagrede endringer. Lagre eller forkast dem først.
+3. Velg arrangementet i **Copy from**. Listen viser alle andre arrangementer med påmelding slått på, nyeste først, hver med datoen sin. Hvis det ikke finnes noen, sier dialogen "No other events have registration turned on."
+4. Klikk **Copy Setup**. En melding bekrefter "Setup copied from" arrangementet du valgte, og de tre trekkspillene lastes på nytt med de kopierte radene.
 
-Kopien tar med seg innstillingene **Capacity**, **Enable Waitlist**, **Tags** og **Registration Questions**, pluss alle deltakertyper (med pris, forskudd, kapasitet og aldersgrense), valg og rabattkoder. Påmeldinger kopieres aldri. Hvis denne hendelsen allerede har en deltakertype eller et valg med samme navn, eller en rabattkode med samme kode, beholdes den eksisterende som den er. Datoene for åpning og stenging av påmelding, bryterne for betaling senere og avbestilling selv, og bekreftelsesmeldingen kopieres ikke, så sjekk dem før du åpner påmeldingen.
+Kopien tar med innstillingene **Capacity**, **Enable Waitlist**, **Tags** og **Registration Questions**, pluss alle deltakertyper (med pris, depositum, kapasitet og aldersgrense), valg og rabattkoder. Påmeldinger kopieres aldri. Hvis dette arrangementet allerede har en deltakertype eller et valg med samme navn, eller en rabattkode med samme kode, beholdes den eksisterende som den er. Åpnings- og stengingsdatoene for påmelding, bryterne for betal senere og avbestilling selv, og bekreftelsesmeldingen kopieres ikke. Sjekk dem derfor før du åpner for påmelding.
 
-## Betaling og avbestilling {#payment-and-cancellation-options}
+## Betalings- og avbestillingsalternativer {#payment-and-cancellation-options}
 
-Disse innstillingene i kortet **Registration Settings** styrer hvordan medlemmer betaler, om de kan avbestille på nett, og hva bekreftelses-e-posten deres sier. Klikk **Save Settings** etter å ha endret dem.
+Disse innstillingene i kortet **Registration Settings** styrer hvordan medlemmer betaler, om de kan avbestille på nett, og hva bekreftelsesen på e-post sier. Klikk **Save Settings** etter å ha endret dem.
 
-- **Members can cancel their own registration** – På som standard. Slår du den av, forsvinner lenken **Cancel Registration** fra medlemmets side [Mine påmeldinger](../../b1-church/events/my-registrations.md), og de må kontakte menigheten. Ansatte kan fortsatt avlyse alle påmeldinger fra deltakerlisten.
-- **Allow pay later (cash or check)** – Av som standard. Når den er på, viser betalingssteget for en betalt hendelse en knapp **Register and Pay Later** under kortskjemaet, med teksten «Or register now and pay by cash or check at the event.» Påmeldingen lagres som **pending** med hele beløpet som utestående saldo. Menigheter uten nettbasert giving tillater alltid betaling senere (se [Menigheter uten nettbasert giving](#churches-without-online-giving)).
-- **Confirmation Message** – Valgfri ren tekst (opptil 2 000 tegn) som legges til i bekreftelses-e-posten for påmeldingen, for eksempel veibeskrivelse, hva man skal ta med, eller en møtelenke. Linjeskift beholdes. Personer som blir med på ventelisten får ikke meldingen, fordi de ikke har en plass ennå. Tøm feltet for å slutte å sende den.
+- **Members can cancel their own registration** -- Er på som standard. Slår du den av, forsvinner lenken **Cancel Registration** fra medlemmets side [My Registrations](../../b1-church/events/my-registrations.md), og de må kontakte menigheten. Ansatte kan fortsatt avbestille alle påmeldinger fra deltakerlisten.
+- **Allow pay later (cash or check)** -- Er av som standard. Når den er på, tilbyr betalingssteget på et betalt arrangement en knapp **Register and Pay Later** under kortskjemaet, med teksten "Or register now and pay by cash or check at the event." Påmeldingen lagres som **pending** med hele beløpet som utestående saldo. Menigheter uten nettbasert giving tillater alltid betaling senere (se [Churches Without Online Giving](#churches-without-online-giving)).
+- **Confirmation Message** -- Valgfri ren tekst (opptil 2 000 tegn) som legges til i bekreftelses-e-posten for påmeldingen, for eksempel veibeskrivelse, hva man bør ta med, eller en møtelenke. Linjeskift beholdes. Personer som blir med på ventelisten får ikke meldingen, fordi de ikke har en plass ennå. Tøm boksen for å slutte å sende den.
 
-## Deltakertyper {#attendee-types}
+## Deltakertyper
 
-Deltakertyper lar deg ta ulike priser for ulike typer deltakere – og begrense hver type for seg.
+Deltakertyper lar deg ta ulike priser for ulike typer deltakere, og sette en egen grense for hver enkelt.
 
-1. Utvid seksjonen **Attendee Types** og klikk **Add Type**.
-2. Skriv inn et **Name** (f.eks. «Voksen», «Barn», «Elev»).
+1. Utvid trekkspillet **Attendee Types** og klikk **Add Type**.
+2. Skriv inn et **Name** (f.eks. "Adult", "Child", "Student").
 3. Angi en **Price**. Bruk 0 for en gratis type.
-4. Angi eventuelt et **Deposit** for å ta mindre enn full pris ved påmelding (se [Forskudd](#deposits)).
-5. Angi eventuelt en **Capacity** for bare denne typen (f.eks. bare 20 plasser for barn). La feltet stå tomt for ingen grense per type.
-6. Angi eventuelt en **Min age** og **Max age**. Aldrene er i år, og grensene er inkluderende, så en barnetype på 0 til 12 år inkluderer 12-åringer. Når et medlem krysser av for en husstandsmedlem hvis fødselsdato passer innenfor en types aldersgrense, velger påmeldingssiden den typen for vedkommende. De kan fortsatt velge en annen type.
+4. Angi eventuelt et **Deposit** for å ta mindre enn full pris ved påmelding (se [Deposits](#deposits)).
+5. Angi eventuelt en **Capacity** for bare denne typen (f.eks. bare 20 plasser for Child). La feltet stå tomt for ingen grense per type.
+6. Angi eventuelt en **Min age** og **Max age**. Aldrene er i år og inkluderende, så en Child-type fra 0 til 12 inkluderer 12-åringer. Når et medlem krysser av for et husstandsmedlem hvis fødselsdato passer innenfor aldersgrensen til en type, velger påmeldingssiden den typen for dem. De kan fortsatt velge en annen type.
 7. Angi eventuelt **Sort** for å styre rekkefølgen typene vises i.
 8. Klikk **Save**.
 
-For å fjerne en lagret type klikker du på slettikonet og bekrefter «Remove this item? This cannot be undone.»; den fjernes med én gang. Valg og rabattkoder fjernes på samme måte. Å lagre deltakertyper, valg og rabattkoder krever tillatelsen **Edit Registrations**.
+For å fjerne en lagret type klikker du på slettikonet og bekrefter "Remove this item? This cannot be undone."; den fjernes med en gang. Valg og rabattkoder fjernes på samme måte. For å lagre deltakertyper, valg og rabattkoder trenger du tillatelsen **Edit Registrations**.
 
-Under påmeldingen velger hver deltaker en type; typer som er utsolgt, vises som **Sold out** og kan ikke velges. Deltakerlisten viser hver deltakers type og løpende antall per type.
+Under påmelding velger hver deltaker en type. Typer som er utsolgt, vises som **Sold out** og kan ikke velges. Deltakerlisten viser hver deltakers type og løpende antall per type.
 
-### Forskudd {#deposits}
+### Depositum {#deposits}
 
-Et forskudd lar folk reservere en plass ved å betale deler av prisen og betale resten senere. Angi det i typens felt **Deposit**. Det må være større enn 0 og ikke høyere enn prisen; B1 viser «More than 0, up to the price» og lagrer ikke en type med ugyldig forskudd.
+Et depositum lar folk reservere en plass ved å betale en del av prisen og betale resten senere. Skriv det inn i feltet **Deposit** for typen. Det må være mer enn 0 og høyst lik prisen. B1 viser "More than 0, up to the price" og lagrer ikke en type med ugyldig depositum.
 
-Når noen betaler på nett ved påmelding, belastes hver deltaker av den typen med forskuddet i stedet for full pris. Valg belastes fortsatt i sin helhet, og beløpet som belastes er aldri høyere enn totalen etter en eventuell rabattkode. Betalingssteget viser **Due today** og **Balance due later** under totalbeløpet, slik at den påmeldte vet hva de skylder. Resten står på påmeldingen som utestående saldo, som medlemmet kan betale fra [Mine påmeldinger](../../b1-church/events/my-registrations.md) med **Complete payment**, eller som du kan registrere når de betaler på stedet (se [Registrere betalinger og refusjoner](#recording-payments-and-refunds)).
+Når noen betaler på nett ved påmelding, belastes hver deltaker av den typen med depositumet i stedet for full pris. Valg belastes fortsatt med full pris, og beløpet som belastes er aldri mer enn totalen etter eventuell rabattkode. Betalingssteget viser **Due today** og **Balance due later** under totalen, slik at den påmeldte vet hva de skylder. Resten ligger på påmeldingen som utestående saldo. Medlemmet kan betale den fra [My Registrations](../../b1-church/events/my-registrations.md) med **Complete payment**, eller du kan registrere den når de betaler på stedet (se [Recording Payments and Refunds](#recording-payments-and-refunds)).
 
-Et forskudd lik prisen belastes full pris. Hvis den påmeldte velger **Register and Pay Later**, belastes ingenting ved påmelding, og hele beløpet forfaller.
+Et depositum lik prisen belaster full pris. Hvis den påmeldte velger **Register and Pay Later**, belastes ingenting ved påmelding, og hele beløpet forfaller.
 
-## Valg {#selections}
+## Valg
 
-Valg er valgfrie, prissatte tillegg – T-skjorter, måltidspakker, oppgraderinger til aktiviteter.
+Valg er valgfrie tilleggsprodukter med pris -- T-skjorter, måltidsplaner, oppgraderinger av aktiviteter.
 
-1. Utvid seksjonen **Selections** og klikk **Add Selection**.
-2. Skriv inn et **Name**, en valgfri **Description** og en **Price** (0 vises som «Free»).
-3. Angi eventuelt en **Capacity** (totalt tilgjengelig på tvers av alle påmeldinger) og en **Max Qty** (det største antallet én påmelding kan bestille).
+1. Utvid trekkspillet **Selections** og klikk **Add Selection**.
+2. Skriv inn et **Name**, en valgfri **Description** og en **Price** (0 vises som "Free").
+3. Angi eventuelt en **Capacity** (totalt tilgjengelig på tvers av alle påmeldinger) og en **Max Qty** (det mest én påmelding kan bestille).
 4. Klikk **Save**.
 
-Påmeldte velger antall under påmeldingen, og totalene telles mot kapasiteten, slik at du aldri selger for mye.
+De påmeldte velger antall under påmeldingen, og totalene teller mot kapasiteten, slik at du aldri selger for mye.
 
-## Rabattkoder {#discount-codes}
+## Rabattkoder
 
-1. Utvid seksjonen **Discount Codes** og klikk **Add Discount Code**.
-2. Skriv inn **Code** som de påmeldte skal skrive inn.
-3. Velg **Type** – **Percent** eller **Amount** – og angi **Value**.
-4. Begrens koden eventuelt med **Start Date** / **End Date**, **Min Members** (minimum antall deltakere på påmeldingen) og **Max Uses**.
+1. Utvid trekkspillet **Discount Codes** og klikk **Add Discount Code**.
+2. Skriv inn **Code** som de påmeldte skal skrive.
+3. Velg **Type** -- **Percent** eller **Amount** -- og angi **Value**.
+4. Begrens koden eventuelt med en **Start Date** / **End Date**, en **Min Members** (minimum antall deltakere på påmeldingen) og **Max Uses**.
 5. Klikk **Save**.
 
-Hver kode viser en teller **Uses**, slik at du ser hvor ofte den er brukt. De påmeldte får umiddelbar tilbakemelding når de bruker en kode – inkludert tydelige meldinger når en kode har utløpt, ikke har startet ennå, eller krever flere deltakere.
+Hver kode viser et antall **Uses**, slik at du ser hvor ofte den er innløst. De påmeldte får umiddelbar tilbakemelding når de bruker en kode, inkludert tydelige meldinger når en kode er utløpt, ikke har startet ennå, eller krever flere deltakere.
 
-## Venteliste {#waitlist}
+## Venteliste
 
-Slå på **Enable Waitlist** i kortet Registration Settings. Når hendelsen når kapasiteten:
+Slå på **Enable Waitlist** i kortet Registration Settings. Når arrangementet når kapasiteten:
 
-- Nye påmeldte får tilbud om en plass på ventelisten i stedet for å bli avvist. De fullfører den samme påmeldingen (betaling hoppes over mens de står på ventelisten).
-- Når noen avbestiller, blir den eldste påmeldingen på ventelisten **flyttet opp automatisk**, og får en e-post om at en plass er blitt ledig. Hvis de skylder et beløp, lenker e-posten dem til [Mine påmeldinger](../../b1-church/events/my-registrations.md) på menighetens B1-side, der de kan betale.
-- Du kan flytte opp noen manuelt når som helst med handlingen **Promote** på en rad på ventelisten – nyttig etter at du har økt kapasiteten for hendelsen.
+- Nye påmeldte tilbys en plass på ventelisten i stedet for å bli avvist. De fullfører samme påmelding (betaling hoppes over mens de står på ventelisten).
+- Når noen avbestiller, blir den eldste påmeldingen på ventelisten **flyttet opp automatisk**, og får en e-post om at en plass er blitt ledig. Hvis de skylder et beløp, lenker e-posten til [My Registrations](../../b1-church/events/my-registrations.md) på menighetens B1-nettsted, der de kan fullføre betalingen.
+- Du kan flytte opp noen manuelt når som helst med handlingen **Promote** på en rad på ventelisten. Dette er nyttig etter at du har økt kapasiteten på arrangementet.
 
 :::info
-Påmeldinger som er flyttet opp, forblir *ventende* til eventuelt beløp er betalt. Når betalingen er gjort (eller det ikke er noe å betale), bekreftes påmeldingen.
+Oppflyttede påmeldinger forblir *pending* til eventuelt saldo er betalt. Når de betaler (eller det ikke er noe å betale), bekreftes de.
 :::
 
-## Deltakerlisten {#the-registration-roster}
+## Deltakerlisten
 
-Denne seksjonen handler om den økonomiske siden av deltakerlisten. For listesiden, kolonnene i deltakerlisten, filtrene, **Add Attendee**, **Export CSV**, og handlingene avlys, gjenopprett, flytt opp og slett i sin helhet, se [Administrere påmeldinger](./managing-registrations.md).
+Dette avsnittet dekker pengedelen av deltakerlisten. For listesiden, kolonnene i deltakerlisten, filtrene, **Add Attendee**, **Export CSV** og handlingene for å kansellere, gjenopprette, flytte opp og slette fullt ut, se [Managing Registrations](./managing-registrations.md).
 
-Åpne en hendelse fra siden Registrations for å se alle påmeldinger. Kortets tittel viser hvor mange påmeldinger som har en plass i forhold til kapasiteten (for eksempel *Registrations (18 / 20)*). Bare ventende og bekreftede påmeldinger teller; når folk står på ventelisten, legges antallet til i tittelen (for eksempel *· 3 waitlisted*), og det samme antallet vises under kapasitetslinjen. Tallet over kapasitetslinjen teller **personer** i stedet for påmeldinger – alle på hver ventende eller bekreftede påmelding – slik at en familie på fire telles som fire. Selve kapasitetsgrensen teller fortsatt påmeldinger. Tabellen viser **Name**, **Members**, **Type** (hver deltakers type), **Paid / Total** (med en saldoadvarsel når det fortsatt skylles penger), **Status** og **Date**, pluss brikker med antall per type over tabellen.
+Åpne et arrangement fra siden Registrations for å se alle påmeldinger. Korttittelen viser hvor mange påmeldinger som holder en plass mot kapasiteten (for eksempel *Registrations (18 / 20)*). Bare påmeldinger som er pending eller confirmed teller. Når folk står på ventelisten, legger tittelen til antallet (for eksempel *· 3 waitlisted*), og det samme antallet vises under kapasitetsstolpen. Det større tallet over kapasitetsstolpen teller **personer** i stedet for påmeldinger -- alle på hver pending- eller confirmed-påmelding -- slik at en familie på fire teller som fire. Selve kapasitetsgrensen teller fortsatt påmeldinger. Tabellen viser **Name**, **Members**, **Type** (hver deltakers type), **Paid / Total** (med en saldoadvarsel når det fortsatt skyldes penger), **Status** og **Date**, pluss brikker med antall per type over tabellen.
 
-- Klikk på detaljikonet på en rad for å åpne dialogen **Registration Details** – medlemmer med sine typer, valg med antall og priser, betalt/saldo, en tabell **Payments** som lister hver betaling og refusjon (**Amount**, **Method**, **Kind**, **Date**), og den påmeldtes svar når hendelsen har spørsmål. Refusjoner vises som negative beløp, og «No payments recorded.» vises til det finnes en betaling.
-- **Export CSV** laster ned deltakerlisten med kolonner for medlemmer, deltakertyper, valg, betalt/totalt/saldo, status og én kolonne per påmeldingsspørsmål. Hvis du har slått på filtre, eksporteres bare de påmeldingene du kan se.
-- **Add Attendee** registrerer en påmelding gjort på papir eller telefon for en hvilken som helst person i menigheten din. Velg personen og – på en betalt hendelse – deltakertypen. Kortet deres belastes ikke: en betalt påmelding lagres som **pending** med hele beløpet som utestående saldo. Hvis menigheten din har nettbasert giving, kan personen betale via [Mine påmeldinger](../../b1-church/events/my-registrations.md); ellers må du ta inn betalingen på stedet og [registrere betalingen](#recording-payments-and-refunds). Du trenger tillatelsen **Edit Registrations** for å legge til deltakere. En person som allerede står på en annen aktiv påmelding til hendelsen, kan ikke legges til igjen.
-- **Send Balance Reminder** vises når noen skylder penger (se [Sende saldopåminnelser](#sending-balance-reminders)).
+- Klikk på detaljikonet i en rad for å åpne dialogen **Registration Details** -- medlemmer med sine typer, valg med antall og priser, betalt/saldo, en tabell **Payments** som lister alle betalinger og refusjoner (**Amount**, **Method**, **Kind**, **Date**), og den påmeldtes svar når arrangementet har spørsmål. Refusjoner vises som negative beløp, og "No payments recorded." vises helt til det finnes én.
+- **Export CSV** laster ned deltakerlisten med kolonner for medlemmer, deltakertyper, valg, betalt/totalt/saldo, status og én kolonne per påmeldingsspørsmål. Hvis du har filtre slått på, eksporteres bare de påmeldingene du kan se.
+- **Add Attendee** registrerer en påmelding som er gjort på stedet eller per telefon for en hvilken som helst person i menigheten din. Velg personen og, på et betalt arrangement, deltakertypen. Kortet deres belastes ikke: en betalt påmelding lagres som **pending** med hele beløpet som utestående saldo. Hvis menigheten har nettbasert giving, kan personen betale fra [My Registrations](../../b1-church/events/my-registrations.md). Ellers må du ta imot betalingen på stedet og [registrere betalingen](#recording-payments-and-refunds). Du trenger tillatelsen **Edit Registrations** for å legge til deltakere. En person som allerede står på en annen aktiv påmelding til arrangementet, kan ikke legges til igjen.
+- **Send Balance Reminder** vises når noen skylder penger (se [Sending Balance Reminders](#sending-balance-reminders)).
 
-### Filtrere deltakerlisten {#filtering-the-roster}
+### Filtrere deltakerlisten
 
-Filterbrikker over tabellen begrenser listen. Klikk en brikke for å slå den på, og klikk den igjen for å slå den av; du kan kombinere dem.
+Filterbrikker over tabellen avgrenser listen. Klikk på en brikke for å slå den på, og klikk igjen for å slå den av. Du kan kombinere dem.
 
-- **Confirmed**, **Pending**, **Waitlisted** og **Cancelled** – Viser én status. En brikke vises bare når minst én påmelding har den statusen.
-- Én brikke per deltakertype – Vises når hendelsen har mer enn én type. Viser påmeldinger med minst én deltaker av den typen.
-- **Balance due** – Viser påmeldinger som fortsatt skylder penger.
-- **Unanswered questions only** – Vises når hendelsen har Registration Questions. Viser påmeldinger uten svar ennå.
+- **Confirmed**, **Pending**, **Waitlisted** og **Cancelled** -- Viser én status. En brikke vises bare når minst én påmelding har den statusen.
+- Én brikke per deltakertype -- Vises når arrangementet har mer enn én type. Viser påmeldinger med minst én deltaker av den typen.
+- **Balance due** -- Viser påmeldinger som fortsatt skylder penger.
+- **Unanswered questions only** -- Vises når arrangementet har Registration Questions. Viser påmeldinger uten svar ennå.
 
-Hvis ingenting passer, står det «No registrations match these filters.» i deltakerlisten.
+Hvis ingenting passer, står det "No registrations match these filters." i listen.
 
-### Redigere en påmelding {#editing-a-registration}
+### Redigere en påmelding
 
-1. Klikk detaljikonet på raden for å åpne **Registration Details**, og klikk deretter **Edit**. (Avlyste påmeldinger kan ikke redigeres.)
-2. Endre fornavn, etternavn eller **Type** for hver person (hver type viser prisen sin; **No type** tilbys også). Klikk fjernikonet for å ta noen av, eller klikk **Add Person** og søk etter en person i menigheten din for å legge vedkommende til – personer som allerede står på påmeldingen, utelates fra søket. Alle må ha både fornavn og etternavn.
-3. Hvis hendelsen har valg, endrer du **Qty** for hvert valg, opp til valgets **Max Qty**.
+1. Klikk på detaljikonet i raden for å åpne **Registration Details**, og klikk deretter **Edit**. (Avbestilte påmeldinger kan ikke redigeres.)
+2. Endre hver persons fornavn, etternavn eller **Type** (hver type viser prisen sin; **No type** tilbys også). Klikk på fjernikonet for å ta noen av, eller klikk **Add Person** og søk etter noen i menigheten din for å legge til dem. Personer som allerede står på påmeldingen, utelates fra søket. Hver person må ha fornavn og etternavn.
+3. Hvis arrangementet har valg, endrer du **Qty** for hvert av dem, opp til valgets **Max Qty**.
 4. Klikk **Save**.
 
-Totalen beregnes på nytt når du lagrer, men ingenting belastes eller refunderes. Hvis den nye totalen gir en saldo, kan medlemmet betale den fra Mine påmeldinger, eller du kan registrere en betaling. Hvis den går under det de allerede har betalt, registrerer du en refusjon for differansen. Kapasiteten for typer og valg gjelder fortsatt, så B1 forteller deg hvis en type eller et valg du valgte er fullt.
+Totalen beregnes på nytt når du lagrer, men ingenting belastes eller refunderes. Hvis den nye totalen gir et saldo, kan medlemmet betale det fra My Registrations, eller du kan registrere en betaling. Hvis den går under det de allerede har betalt, registrerer du en refusjon for differansen. Kapasiteten for typer og valg gjelder fortsatt, så B1 forteller deg hvis en type eller et valg du valgte er fullt.
 
-### Avlyse, gjenopprette og slette {#cancelling-restoring-and-deleting}
+### Avbestille, gjenopprette og slette
 
-Ikonene til høyre på hver rad (hold musepekeren over for å se navnene) inkluderer:
+Ikonene på slutten av hver rad (hold musepekeren for å se navnene deres) inkluderer:
 
-- **Cancel Registration** – Markerer påmeldingen som avlyst etter at du har bekreftet. Den påmeldte får en e-post om at den er avlyst, plassen frigjøres, og hvis hendelsen har venteliste, flyttes neste person opp automatisk. Betalinger beholdes i journalen.
-- **Restore** – Vises i stedet for Cancel på en avlyst påmelding. Den blir **Pending** igjen hvis den fortsatt skylder penger, eller **Confirmed** hvis den ikke gjør det. Gjenoppretting avvises, med en melding, hvis hendelsen nå er full, en av deltakertypene er full, rabattkoden ikke har flere bruk igjen, eller personen har meldt seg på på nytt på en annen påmelding.
-- **Delete** – Fjerner påmeldingen permanent etter at du har bekreftet. En påmelding med betalinger kan ikke slettes: B1 viser «This registration has payments, so it can't be deleted. Cancel it instead to keep the payment records.»
+- **Cancel Registration** -- Markerer påmeldingen som avbestilt etter at du har bekreftet. Den påmeldte får en e-post om at den er avbestilt, plassen frigjøres, og hvis arrangementet har venteliste, flyttes neste person opp automatisk. Betalinger forblir registrert.
+- **Restore** -- Vises i stedet for Cancel på en avbestilt påmelding. Den blir **Pending** igjen hvis den fortsatt skylder penger, eller **Confirmed** hvis ikke. Gjenoppretting avvises, med en melding, hvis arrangementet nå er fullt, en av deltakertypene er full, rabattkoden ikke har flere bruk igjen, eller personen siden har meldt seg på igjen på en annen påmelding.
+- **Delete** -- Fjerner påmeldingen permanent etter at du har bekreftet. En påmelding med betalinger kan ikke slettes: B1 viser "This registration has payments, so it can't be deleted. Cancel it instead to keep the payment records."
 
 ## Registrere betalinger og refusjoner {#recording-payments-and-refunds}
 
@@ -152,34 +152,34 @@ Når noen betaler med kontanter eller sjekk, eller du må gi penger tilbake, reg
 
 ### Registrere en betaling med kontanter eller sjekk
 
-1. Klikk detaljikonet på raden i deltakerlisten for å åpne **Registration Details**.
-2. Klikk **Record Payment**. Knappen vises bare når påmeldingen har en utestående saldo og ikke er avlyst eller på ventelisten.
-3. Skriv inn **Amount**. Det starter med hele saldoen og kan ikke være høyere enn utestående saldo.
-4. Velg **Method**: **Cash**, **Check** eller **Other**. For en sjekk kan du skrive inn **Check Number**.
+1. I deltakerlisten klikker du på detaljikonet i raden for å åpne **Registration Details**.
+2. Klikk **Record Payment**. Knappen vises bare når påmeldingen har et utestående saldo og ikke er avbestilt eller på venteliste.
+3. Skriv inn **Amount**. Det starter med hele saldoet og kan ikke være mer enn det utestående beløpet.
+4. Velg **Method**: **Cash**, **Check** eller **Other**. For en sjekk kan du skrive inn et **Check Number**.
 5. Klikk **Record Payment**.
 
-Betalingen vises i tabellen **Payments**, og saldoen går ned. En **pending**-påmelding blir **confirmed** når den er betalt i sin helhet.
+Betalingen vises i tabellen **Payments**, og saldoet går ned. En **pending**-påmelding blir **confirmed** når den er betalt i sin helhet.
 
 ### Refundere en nettbetaling
 
-Hver kortbetaling på nett i tabellen **Payments** har en knapp **Refund**.
+Hver nettbetaling med kort i tabellen **Payments** har en knapp **Refund**.
 
 1. Klikk **Refund** på betalingen.
-2. Skriv inn **Amount** i dialogen **Refund Payment**. Du kan refundere hele eller deler av betalingen, opp til det som ikke allerede er refundert.
+2. I dialogen **Refund Payment** skriver du inn **Amount**. Du kan refundere hele eller deler av betalingen, opp til det som ikke allerede er refundert.
 3. Klikk **Refund**.
 
-Refusjonen går tilbake til det opprinnelige kortet eller bankkontoen via betalingsløsningen din, og den kan ikke angres. Hvis løsningen avviser den, registreres ingenting, og B1 viser feilmeldingen.
+Refusjonen går tilbake til det opprinnelige kortet eller bankkontoen via betalingsleverandøren din, og kan ikke angres. Hvis leverandøren avviser den, registreres ingenting, og B1 viser feilmeldingen.
 
-### Registrere en refusjon med kontanter eller sjekk
+### Registrere en refusjon i kontanter eller med sjekk
 
-Bruk **Record Refund** når du gir penger tilbake utenfor betalingsløsningen (for eksempel kontanter ved døren eller en sjekk fra menigheten).
+Bruk **Record Refund** når du gir penger tilbake utenfor betalingsleverandøren din (for eksempel kontanter ved døren eller en sjekk fra menigheten).
 
-1. I **Registration Details** klikker du **Record Refund**. Den vises når påmeldingen har fått inn noe betaling.
-2. Skriv inn **Amount** (feltet er tomt til å begynne med; dialogen viser **Up to** det betalte beløpet), velg **Method**, og legg til **Check Number** for en sjekk.
+1. I **Registration Details** klikker du på **Record Refund**. Knappen vises når påmeldingen har fått betalt noe.
+2. Skriv inn **Amount** (feltet starter tomt; dialogen viser **Up to** det betalte beløpet), velg **Method**, og legg til et **Check Number** for en sjekk.
 3. Klikk **Record Refund**.
 
 :::info
-En refusjon senker det betalte beløpet, så med mindre du også senker totalen på påmeldingen, går utestående saldo opp med det refunderte beløpet. Refusjoner endrer aldri statusen til en påmelding: avlys påmeldingen separat hvis personen ikke kommer.
+En refusjon reduserer det betalte beløpet, så med mindre du også senker totalen for påmeldingen, går utestående saldo opp med det refunderte beløpet. Refusjoner endrer aldri statusen til en påmelding: avbestill påmeldingen separat hvis personen ikke kommer.
 :::
 
 ## Sende saldopåminnelser {#sending-balance-reminders}
@@ -187,22 +187,22 @@ En refusjon senker det betalte beløpet, så med mindre du også senker totalen 
 Når påmeldte fortsatt skylder penger, vises en knapp **Send Balance Reminder** over deltakerlisten.
 
 1. Klikk **Send Balance Reminder**.
-2. Bekreft meldingen, som sier hvor mange påmeldte som får e-post.
+2. Bekreft ledeteksten, som sier hvor mange påmeldte som får e-post.
 
-Hver ventende eller bekreftede påmeldte som skylder penger, får en e-post med hendelsen, totalbeløpet, hva de har betalt og utestående saldo, med en lenke til å betale fra [Mine påmeldinger](../../b1-church/events/my-registrations.md). Påmeldinger på ventelisten og avlyste påmeldinger hoppes over, og personer uten e-postadresse kan ikke nås. En melding viser hvor mange påminnelser som ble sendt. B1 holder ikke oversikt over tidligere påminnelser, så hvert klikk sender e-post til alle som fortsatt skylder.
+Hver påmeldt som er pending eller confirmed og skylder penger, får en e-post som viser arrangementet, totalen, hva de har betalt og utestående saldo, med en lenke for å betale fra [My Registrations](../../b1-church/events/my-registrations.md). Avbestilte påmeldinger og påmeldinger på venteliste hoppes over, og personer uten e-postadresse kan ikke nås. En melding viser hvor mange påminnelser som ble sendt. B1 holder ikke oversikt over tidligere påminnelser, så hvert klikk sender e-post til alle som fortsatt skylder.
 
-## Hvordan betaling fungerer {#how-payment-works}
+## Slik fungerer betaling
 
-Betalinger går gjennom samme giveløsning som menigheten din allerede bruker til gaver – kortopplysninger sendes direkte til leverandøren og berører aldri B1s servere. Priser beregnes alltid på serveren ut fra de konfigurerte typene, valgene og rabattkodene dine, slik at en påmeldt ikke kan manipulere totalbeløpet. Innloggede medlemmer kan betale med et lagret kort. Gjester legger inn kort ved kassen og må krysse av for **I'm not a robot** før de betaler.
+Betalinger går gjennom den samme givertjenesten menigheten din allerede bruker til gaver. Kortopplysninger går rett til leverandøren og berører aldri B1s servere. Priser beregnes alltid på serveren ut fra de konfigurerte typene, valgene og rabattkodene, slik at en påmeldt ikke kan manipulere totalen. Innloggede medlemmer kan betale med et lagret kort. Gjester legger inn et kort ved kassen og må krysse av for **I'm not a robot** før de betaler.
 
-### Menigheter uten nettbasert giving {#churches-without-online-giving}
+### Menigheter uten nettbasert giving
 
-Hvis menigheten din ikke har satt opp en giveleverandør, kan betalte hendelser fortsatt ta imot påmeldinger. Betalingssteget forteller de påmeldte at nettbetaling ikke er tilgjengelig, og at de kan betale menigheten direkte. Knappen **Register and Pay Later** lagrer påmeldingen. Den lagres som **pending** med hele beløpet som utestående saldo, og den vises i deltakerlisten med en saldoadvarsel. Når de betaler, bruk **Record Payment** i dialogen Registration Details (se [Registrere betalinger og refusjoner](#recording-payments-and-refunds)); når saldoen er betalt i sin helhet, bekreftes påmeldingen.
+Hvis menigheten din ikke har satt opp en givertjeneste, kan betalte arrangementer likevel ta imot påmeldinger. Betalingssteget forteller de påmeldte at nettbetaling ikke er tilgjengelig, og at de kan betale menigheten direkte. En knapp **Register and Pay Later** lagrer påmeldingen. Den lagres som **pending** med hele beløpet som utestående saldo, og den vises i deltakerlisten med en saldoadvarsel. Når de betaler, bruker du **Record Payment** i dialogen Registration Details (se [Recording Payments and Refunds](#recording-payments-and-refunds)). Når saldoet er betalt i sin helhet, bekreftes påmeldingen.
 
-## Relaterte artikler {#related-articles}
+## Relaterte artikler
 
-- [Opprette kalendere](./creating-calendars.md#enabling-event-registration) — aktiver påmelding og de grunnleggende innstillingene
-- [Administrere påmeldinger](./managing-registrations.md) — listen over påmeldinger, kolonner i deltakerlisten, filtre, eksporter og handlinger på radene
-- [Oppsett av nettbasert giving](../donations/online-giving-setup.md) — konfigurer betalingsløsningen som brukes ved kassen
-- [Melde seg på hendelser](../../b1-church/events/registering.md) — hva medlemmene ser når de melder seg på
-- [Mine påmeldinger](../../b1-church/events/my-registrations.md) — hvordan medlemmer betaler saldo, svarer på spørsmål og redigerer eller avlyser påmeldinger
+- [Creating Calendars](./creating-calendars.md#enabling-event-registration) -- aktiver påmelding og de grunnleggende innstillingene
+- [Managing Registrations](./managing-registrations.md) -- listen over påmeldinger, kolonnene i deltakerlisten, filtre, eksporter og radhandlinger
+- [Online Giving Setup](../donations/online-giving-setup.md) -- konfigurer betalingsleverandøren som brukes ved kassen
+- [Registering for Events](../../b1-church/events/registering.md) -- hva medlemmene ser når de melder seg på
+- [My Registrations](../../b1-church/events/my-registrations.md) -- hvordan medlemmer betaler saldoer, svarer på spørsmål og redigerer eller avbestiller påmeldinger

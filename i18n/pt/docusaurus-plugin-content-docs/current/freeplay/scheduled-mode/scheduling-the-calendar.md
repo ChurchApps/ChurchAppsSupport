@@ -1,101 +1,127 @@
 ---
-title: "Agendando o calendário"
-description: "Configure uma programação semanal ou pontual no Calendário do FreePlay Admin para reproduzir playlists, planos de culto ou pastas de provedores nos seus grupos de telas, com loops padrão como alternativa."
+title: "Programar o calendário"
+description: "Adicione calendários no FreePlay Admin, vincule telas a eles e programe eventos semanais ou únicos que reproduzem playlists, planos de culto ou pastas de provedores, com um loop padrão entre os eventos."
 ---
 
-# Agendando o calendário
+# Programar o calendário
 
 <div class="article-intro">
 
-A página **Calendário** do FreePlay Admin controla o que cada grupo de telas reproduz e quando. Adicione uma programação para uma playlist, um plano de culto ou uma pasta de provedor, e configure-a para repetir semanalmente ou tocar uma única vez. Quando nada está programado, o loop padrão do grupo é reproduzido.
+A página **Calendários** do FreePlay Admin controla o que as suas telas exibem e quando. Cada calendário é uma programação semanal, geralmente para um lugar só, como o Lobby ou a Ala Infantil, e cada tela vinculada a ele exibe o que estiver programado. Adicione um evento para uma playlist, um plano de culto ou uma pasta de provedor e defina-o para se repetir semanalmente ou tocar uma única vez. Entre os eventos, toca o loop padrão do calendário.
 
 </div>
+
+## Vídeo de treinamento
+
+<YouTube id="DwXM9T9q3OU" title="Scheduling the Calendar in FreePlay" next="Setting Up FreePlay on Your TV" nextUrl="/docs/freeplay/getting-started" />
 
 <div class="prereqs">
 <h4>Antes de começar</h4>
 
-- Crie pelo menos um grupo de telas. Veja [Gerenciando telas e grupos](./managing-screens.md#screen-groups)
+- Entre no FreePlay Admin em [admin.freeplay.church](https://admin.freeplay.church)
 - [Crie uma playlist](./building-playlists.md), ou tenha um tipo de plano configurado no B1 Admin
 
 </div>
 
-## Lendo o calendário {#reading-the-calendar}
+## Adicionar um calendário
 
-1. Acesse **Calendário**.
-2. Escolha um grupo de telas nas abas no topo. Cada aba mostra quantas programações o grupo tem.
-3. A visão semanal vai de segunda a domingo, das 6h às 22h, em linhas de meia hora. Uma linha vermelha marca a hora atual, e a coluna de hoje fica destacada.
+1. Acesse **Calendários**.
+2. Se você ainda não tem um calendário, clique em **Adicionar calendário**. Caso contrário, clique na aba **Adicionar calendário** no final das abas de calendário.
+3. Digite um **Nome**, geralmente um local, como "Lobby" ou "Ala Infantil".
+4. Escolha uma playlist em **Loop padrão**, ou deixe em **Nenhuma — as telas ficam apagadas**. O loop padrão toca sempre que nada estiver programado.
+5. Clique em **Adicionar calendário**.
+
+Você também pode adicionar um calendário ao parear ou editar uma tela, escolhendo **＋ Novo calendário…** no campo **Calendário**, ou escolhendo **Adicionar calendário** na paleta de comandos (**Ctrl+K** ou **⌘K**).
 
 :::info
-A grade só desenha as horas entre 6h e 22h. Uma programação que ocorre totalmente fora desse intervalo continua sendo reproduzida nas telas, mas você não a verá na grade. Abra-a pelos horários do formulário **Adicionar programação**, ou mantenha as programações dentro das horas visíveis.
+Os calendários costumavam se chamar **grupos de telas** e eram gerenciados em uma visualização **Grupos** na página **Telas**. Cada grupo agora é um calendário na página **Calendários**, com as mesmas telas, programação e loop padrão. Links antigos para o calendário ou para a visualização de grupos abrem a página **Calendários**.
 :::
-4. Use as setas para ir para a semana anterior ou seguinte, ou clique em **Hoje** para voltar a esta semana.
 
-O subtítulo da página mostra o fuso horário usado pelo calendário. As programações seguem o fuso horário da sua igreja, que você define no B1 Admin em [Informações da igreja](../../b1-admin/settings/church-settings.md#time-zone). Se a sua igreja não tiver um fuso horário definido, o FreePlay usa o fuso horário do seu campus. O calendário e as suas TVs usam o mesmo fuso horário, então um bloco colocado às 9:00 no calendário é reproduzido às 9:00 na tela, mesmo que o seu computador esteja configurado em outro fuso horário.
+## Ler um calendário
 
-As programações são codificadas por cor de acordo com o tipo. Uma legenda explica as cores:
+1. Acesse **Calendários**.
+2. Escolha um calendário nas abas no topo.
+3. Abaixo das abas, um resumo mostra:
+   - **Telas neste calendário** - Cada tela vinculada a ele. Clique em uma para abri-la. Se não houver nenhuma, clique em **Parear uma tela** para abrir o formulário de pareamento com este calendário já escolhido
+   - **Entre eventos** - **Toca** seguido do nome do loop padrão, ou **As telas ficam apagadas**. Clique em **Alterar** ou **Definir um loop padrão** para escolher um
+   - **Sincronizar telas** - Aparece quando há telas no calendário. Consulte [Como as telas recebem alterações](#how-screens-pick-up-changes)
+   - **Configurações** - Renomear o calendário, alterar o loop padrão ou excluí-lo
+4. A visualização semanal vai de segunda a domingo, em linhas de meia hora, das 6h às 22h. Se um evento começar antes ou terminar depois, a grade cresce para mostrá-lo. Uma linha vermelha marca a hora atual, e a coluna de hoje fica destacada.
+5. Use as setas para ir para a semana anterior ou seguinte, ou clique em **Hoje** para voltar à semana atual.
 
-- **Loop padrão** - Fundo hachurado, exibido atrás de tudo quando o grupo tem um loop padrão
+O subtítulo da página mostra o fuso horário usado pelo calendário. Os eventos seguem o fuso horário da sua igreja, que você define no B1 Admin em [Informações da igreja](../../b1-admin/settings/church-settings.md#time-zone). Se a sua igreja não tiver um fuso horário definido, o FreePlay usa o fuso horário do seu campus. O calendário e as suas TVs usam o mesmo fuso horário, então um bloco marcado para as 9:00 no calendário é reproduzido às 9:00 na tela, mesmo que o seu computador esteja configurado para outro fuso horário.
+
+Os eventos são coloridos por tipo. Uma legenda explica as cores:
+
+- **Loop padrão** - Fundo hachurado, exibido atrás de tudo quando o calendário tem um loop padrão
 - **Playlist**
 - **Plano de culto**
 - **Pasta de provedor**
 
-Cada bloco mostra seu nome, e blocos mais altos também mostram os horários, se ele se repete (**semanal** ou **uma vez**) e o que acontece quando termina antes do previsto.
+Cada bloco mostra seu nome, e os blocos mais altos também mostram os horários, se ele se repete (**semanal** ou **única**) e o que acontece quando termina mais cedo. Pastas de provedores mostram o nome da pasta.
 
-## Definindo o loop padrão {#setting-the-default-loop}
+## Adicionar um evento
 
-O loop padrão é reproduzido nas telas do grupo sempre que nada estiver programado.
+Há três maneiras de iniciar um novo evento:
 
-1. Na página **Calendário**, clique em **Loop padrão…** no cabeçalho. Se um loop padrão já estiver definido, o botão mostra **Loop padrão:** seguido do nome da playlist.
-2. Escolha uma **Playlist**, ou escolha **Nenhum — tela apagada**.
-3. Clique em **Salvar**.
+- Clique em um espaço vazio do calendário. O formulário abre com aquele dia e aquela meia hora como **Início**, e um **Término** uma hora depois.
+- Clique em **Adicionar evento** no cabeçalho. O formulário abre para hoje, das 9:00 às 10:00.
+- Escolha **Adicionar evento de calendário** na paleta de comandos (**Ctrl+K** ou **⌘K**).
 
-## Adicionando uma programação {#adding-a-schedule}
+O título do formulário indica o calendário, por exemplo **Adicionar evento · Lobby**. Ele começa com a primeira playlist selecionada, o dia da semana clicado ativado e **Repetir até o horário de término**.
 
-Há três formas de iniciar uma nova programação:
+Em seguida, preencha o formulário:
 
-- Clique em um espaço vazio do calendário. O formulário abre com aquele dia e meia hora como **Início**, e um **Fim** uma hora depois.
-- Clique em **Adicionar programação** no cabeçalho. O formulário abre para hoje, das 9h às 10h.
-- Escolha **Adicionar programação** na paleta de comandos (**Ctrl+K** ou **⌘K**).
-
-O formulário começa com a primeira playlist selecionada, o dia da semana do dia clicado ligado em **Repete** e **Repetir até o horário de término** marcado.
-
-Depois, preencha o formulário:
-
-1. **Reproduzir** - Escolha o que será reproduzido:
+1. **Reproduzir** - Escolha o que será exibido:
    - **Playlists** - Qualquer playlist que você tenha criado
-   - **Planos de culto** - Um tipo de plano do B1 Admin, marcado como **(plano atual)**. A tela reproduz o plano que estiver atual para aquele tipo de plano a cada semana, incluindo as lições do GO! Curriculum (inclusive as personalizadas), que usam o login do Go vinculado ao ministério do tipo de plano
-   - **Pasta de provedor…** - Abre **Escolha uma pasta de provedor**. Navegue até uma pasta e clique em **Usar esta pasta**. Para escolher outra pasta depois, clique em **Alterar**
-2. **Repete** - Selecione os dias da semana em que esta programação será reproduzida. Para uma data única, ative **Uma vez** e escolha a **Data**.
-3. **Início** e **Fim** - Os horários em que a programação começa e termina, em intervalos de 5 minutos. Se o horário de término for anterior ao de início, a programação avança até o dia seguinte, após a meia-noite.
-4. **Se terminar antes** - O que fazer quando o conteúdo acaba antes do horário de término:
+   - **Planos de culto** - Um tipo de plano do B1 Admin, marcado como **(plano atual)**. A tela exibe o plano da semana para aquele tipo, incluindo as lições do GO! Curriculum (inclusive as personalizadas), que usam o login do Go vinculado ao ministério do tipo de plano
+   - **Pasta de provedor…** - Abre **Escolher uma pasta de provedor**. Navegue até uma pasta e clique em **Usar esta pasta**. Para escolher outra pasta depois, clique em **Alterar**
+2. **Repete toda semana em** - Selecione os dias da semana em que este evento será exibido. Para uma data única, ative **Somente uma vez** (o título muda para **Acontece uma vez**) e escolha a **Data**.
+3. **Início** e **Término** - Os horários em que o evento começa e para, em intervalos de 5 minutos. Se o horário de término for anterior ao de início, o evento segue após a meia-noite até o dia seguinte, e o formulário mostra **Avança após a meia-noite até o dia seguinte.**
+4. **Como reproduz** - Como os slides avançam e o que fazer quando o conteúdo termina:
    - **Repetir até o horário de término** - Recomeça do início. Bom para loops de sinalização, avisos e contagens regressivas
-   - **Ritmo do professor** - Os slides aguardam o controle remoto do professor. A lição permanece na tela após o horário de término até o último slide
-   - **Reproduzir uma vez, depois voltar ao loop padrão**
-5. Para programações que se repetem, defina **Começa em** como a primeira data. Em **Termina**, escolha **Nunca**, ou escolha **Em data** e informe uma **Data de término**.
+   - **Ritmo do professor** - Os slides aguardam o controle remoto do professor. A lição permanece na tela após o horário de término até o último slide terminar
+   - **Tocar uma vez e depois voltar ao loop padrão**
+5. Para eventos repetidos, defina **Começa em** como a primeira data. Em **Termina**, escolha **Nunca** ou escolha **Em uma data** e informe uma **Data de término**.
 6. Clique em **Salvar**.
 
-Se algo estiver faltando, o formulário diz o que corrigir, por exemplo **Escolha pelo menos um dia, ou mude para Uma vez.** ou **O horário de término deve ser posterior ao horário de início.**
-
 :::info
-**Ritmo do professor** substituiu a opção mais antiga "manter o último slide". Programações salvas com essa opção agora são reproduzidas como ritmo do professor.
+**Ritmo do professor** substituiu a antiga opção "manter o último slide". Eventos salvos com essa opção agora são reproduzidos como ritmo do professor.
 :::
 
-## Editando ou excluindo uma programação {#editing-or-deleting-a-schedule}
+Se algo estiver faltando, o formulário informa o que corrigir, por exemplo **Escolha pelo menos um dia, ou ative Somente uma vez.** ou **O horário de término não pode ser igual ao de início.**
 
-1. Clique no bloco da programação no calendário. O formulário **Editar programação** é aberto.
-2. Altere qualquer campo e clique em **Salvar**, ou clique em **Excluir** para remover a programação. Excluir uma programação semanal remove todas as semanas dela.
+## Editar ou excluir um evento
 
-## Programações sobrepostas {#overlapping-schedules}
+1. Clique no bloco do evento no calendário. O formulário **Editar evento** será aberto.
+2. Altere qualquer campo e clique em **Salvar**, ou clique em **Excluir** para remover o evento. Excluir um evento semanal remove todas as semanas dele.
 
-Se duas programações se sobrepuserem, o formulário mostra um aviso: **Sobrepõe-se a outra programação. A que começar mais tarde prevalece.** Enquanto a programação posterior estiver em execução, as telas a reproduzem. Quando ela termina, elas voltam à programação anterior, se esta ainda estiver em execução.
+## Eventos sobrepostos
 
-## Como as telas recebem as alterações {#how-screens-pick-up-changes}
+Se dois eventos se sobrepuserem, o formulário mostra um aviso: **Sobrepõe-se a outro evento. Vence o que começa mais tarde.** Enquanto o evento posterior estiver em andamento, as telas o exibem. Quando ele terminar, elas voltam ao evento anterior, se ainda estiver em andamento.
 
-As telas pareadas baixam tudo o que está programado para os próximos 7 dias, verificam alterações por conta própria cerca de a cada 10 minutos enquanto estão reproduzindo e sempre que o FreePlay é iniciado. Você não precisa mexer na TV depois de editar o calendário. Para ver quando uma tela tem tudo o que precisa, confira **Pronta até** na [página de Telas](./managing-screens.md).
+## Renomear ou excluir um calendário
 
-## Artigos relacionados {#related-articles}
+1. Selecione a aba do calendário e clique em **Configurações**. Abre-se a caixa de diálogo **Configurações do calendário**.
+2. Altere o **Nome** ou o **Loop padrão** e clique em **Salvar**.
+3. Para remover o calendário, clique em **Excluir** e confirme.
 
-- **[Criando playlists](./building-playlists.md)** - Crie as playlists que você vai programar
-- **[Reprodução agendada na TV](./scheduled-playback.md)** - Como as lições em ritmo do professor e o controle remoto funcionam na TV
-- **[Gerenciando telas e grupos](./managing-screens.md)** - Adicione grupos e verifique os downloads de cada tela
-- **[Mantendo apenas parte de cada lição](/docs/b1-admin/serving/scheduling-lessons#keeping-only-part-of-every-lesson)** - Ajuste cada lição programada em um tipo de plano para as partes que a sua sala reproduz
+:::warning
+Excluir um calendário também exclui os seus eventos. As telas vinculadas a ele ficam apagadas até que você as mova para outro calendário. A confirmação informa quantas telas o seguem.
+:::
+
+Para mover uma tela para outro calendário, edite a tela. Consulte [Editar uma tela](./managing-screens.md#editing-a-screen).
+
+## Como as telas recebem alterações {#how-screens-pick-up-changes}
+
+As telas pareadas baixam tudo o que está programado para os próximos 7 dias. Elas verificam no FreePlay Admin se há alterações de calendário, playlist e plano a cada 5 minutos aproximadamente. O conteúdo de provedores de terceiros conectados é atualizado sempre que o FreePlay inicia ou acorda, a cada 15 minutos enquanto reproduz uma pasta de provedor programada (como uma pasta de sinalização do Dropbox ou do Google Drive), e a cada 4 horas quando está ociosa ou reproduzindo playlists ou planos.
+
+Para buscar mais cedo o conteúdo novo de um provedor, clique em **Sincronizar telas** no calendário. Cada tela dele verifica se há conteúdo novo em até 5 minutos. Para sincronizar uma única tela, clique em **Sincronizar agora** na página dela. Você não precisa mexer na TV depois de editar o calendário. Para ver quando uma tela tem tudo de que precisa, verifique **Pronta até** na [página de Telas](./managing-screens.md).
+
+## Artigos relacionados
+
+- **[Criar playlists](./building-playlists.md)** - Crie as playlists que você programa
+- **[Parear uma tela](./pairing-a-screen.md)** - Pareie uma TV a um calendário
+- **[Reprodução programada na TV](./scheduled-playback.md)** - Como as lições em ritmo do professor e o controle remoto funcionam na TV
+- **[Gerenciar telas](./managing-screens.md)** - Mova uma tela para outro calendário e verifique seus downloads
+- **[Manter apenas parte de cada lição](/docs/b1-admin/serving/scheduling-lessons#keeping-only-part-of-every-lesson)** - Corte cada lição programada em um tipo de plano para as partes que a sua sala reproduz

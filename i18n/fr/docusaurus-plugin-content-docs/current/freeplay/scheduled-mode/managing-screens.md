@@ -1,15 +1,19 @@
 ---
-title: "Gérer les écrans et les groupes"
-description: "Vérifier les TV FreePlay en ligne et prêtes pour dimanche, modifier leurs réglages et créer des groupes partageant un calendrier dans FreePlay Admin."
+title: "Gérer les écrans"
+description: "Vérifiez quels téléviseurs FreePlay sont en ligne et prêts pour dimanche, puis renommez les écrans, déplacez-les vers un autre calendrier ou synchronisez-les dans FreePlay Admin."
 ---
 
-# Gérer les écrans et les groupes
+# Gérer les écrans
 
 <div class="article-intro">
 
-La page **Screens** (Écrans) de FreePlay Admin répertorie chaque téléviseur associé à votre église, avec ce qu'il diffuse actuellement et s'il est prêt pour le dimanche. Vous y gérez aussi les **screen groups** (groupes d'écrans). Les écrans d'un même groupe partagent un seul calendrier et une seule boucle par défaut.
+La page **Screens** de FreePlay Admin répertorie chaque téléviseur associé à votre église, avec ce qu'il diffuse actuellement et s'il est prêt pour dimanche. Chaque écran planifié suit un calendrier, et plusieurs écrans peuvent partager un même calendrier. Vous ajoutez et modifiez les calendriers sur la [page Calendars](./scheduling-the-calendar.md).
 
 </div>
+
+## Vidéo de formation
+
+<YouTube id="tCi6kxTF4DY" title="Pairing and Managing Screens in FreePlay" next="Scheduling the Calendar in FreePlay" nextUrl="/docs/freeplay/scheduled-mode/scheduling-the-calendar" />
 
 <div class="prereqs">
 <h4>Avant de commencer</h4>
@@ -21,85 +25,61 @@ La page **Screens** (Écrans) de FreePlay Admin répertorie chaque téléviseur 
 
 ## La page Screens
 
-En haut de la page, trois chiffres vous donnent un aperçu rapide de l'état :
+En haut, trois chiffres vous donnent un aperçu rapide de l'état de vos écrans :
 
-- **Online now** (En ligne maintenant) — Écrans ayant envoyé un signal de présence au cours des 15 dernières minutes
-- **Ready for Sunday** (Prêts pour dimanche) — Nombre d'écrans programmés dont tous les contenus sont téléchargés jusqu'à ce dimanche inclus
-- **Needs attention** (Nécessite une attention) — Écrans hors ligne ou dont des fichiers sont manquants
+- **Online now** - Écrans qui se sont signalés au cours des 15 dernières minutes
+- **Ready for Sunday** - Nombre d'écrans planifiés qui ont tout téléchargé jusqu'au dimanche à venir
+- **Needs attention** - Écrans hors ligne ou dont des fichiers sont manquants
 
-Le sous-titre sous le titre de la page résume la situation, par exemple **4 screens in 2 groups · First Church** (4 écrans dans 2 groupes · First Church).
+Le sous-titre sous le titre de la page résume la situation, par exemple **4 screens · 2 calendars · First Church**.
 
-Ci-dessous, utilisez **Search screens** (Rechercher des écrans) pour trouver un écran par son libellé, son groupe ou ce qu'il diffuse. Les puces de filtre limitent la liste à **All** (Tous), **Scheduled** (Programmés), **Manual** (Manuels), **Needs attention** (Nécessite une attention) ou à un seul groupe. Basculez entre les vues **Table** (Tableau) et **Grid** (Grille) grâce au commutateur à droite ; FreePlay Admin mémorise votre choix dans ce navigateur.
+Sous ce sous-titre, utilisez **Search screens** pour trouver un écran par son libellé, son calendrier ou ce qu'il diffuse. Les puces de filtre restreignent la liste à **All**, **Scheduled**, **Manual**, **Needs attention** ou à un seul calendrier. Basculez entre les vues **Table** et **Grid** à l'aide du bouton à droite ; FreePlay Admin mémorise votre choix dans ce navigateur.
 
 Chaque écran affiche :
 
-- Son **Label** (Libellé) — Le nom que vous lui avez donné, avec le modèle d'appareil et la version de FreePlay en dessous. Un écran associé sans libellé affiche **Unnamed screen** (Écran sans nom)
-- Son **Group** (Groupe)
-- Son **Mode** — **Scheduled** (Programmé) ou **Manual** (Manuel)
-- **Now playing** (En cours de lecture) — Ce qui est affiché à l'écran en ce moment. Les écrans manuels affichent **Classroom · teacher presses Start** (Salle de classe · l'enseignant appuie sur Démarrer)
-- **Ready through** (Prêt jusqu'au) — La date jusqu'à laquelle l'écran a tout téléchargé. Si des fichiers n'ont pas été téléchargés, il affiche **N files missing** (N fichiers manquants) à la place. Un nouvel écran affiche **Waiting for first sync** (En attente de la première synchronisation), et les écrans manuels affichent **n/a** (non applicable)
-- **Last seen** (Vu pour la dernière fois) — Dernière fois que l'écran a envoyé un signal de présence, par exemple **3 min ago** (il y a 3 min). Un écran qui ne s'est pas manifesté depuis 15 minutes affiche **Offline** (Hors ligne), et un écran qui ne s'est jamais connecté affiche **Never seen** (Jamais vu)
+- **Label** - Le nom que vous lui avez donné, avec le modèle d'appareil et la version de FreePlay en dessous. Un écran associé sans libellé s'affiche **Unnamed screen**
+- **Calendar** - Le calendrier suivi par un écran planifié. Les écrans manuels affichent **—**
+- **Mode** - **Scheduled** ou **Manual**
+- **Now playing** - Ce qui est affiché à l'écran en ce moment. Les écrans manuels affichent **Manual · controlled with TV remote**
+- **Ready through** - La date jusqu'à laquelle l'écran a téléchargé son contenu. Si des fichiers n'ont pas été téléchargés, il affiche **N files missing** à la place. Un nouvel écran affiche **Waiting for first sync**, et les écrans manuels affichent **—**
+- **Last seen** - Le moment où l'écran s'est signalé pour la dernière fois, par exemple **3 min ago**. Un écran qui ne s'est pas signalé depuis 15 minutes affiche **Offline · 3 hr ago**, et un écran qui ne s'est jamais connecté affiche **Never seen**
 
-Utilisez **Present** (Présenter, écrans programmés uniquement) pour lire le calendrier de l'écran dans votre navigateur, ou **Edit** (Modifier) pour changer ses paramètres. Cliquez sur le libellé pour ouvrir la page propre à l'écran.
+Utilisez **Present** (écrans planifiés uniquement) pour diffuser le calendrier de l'écran dans votre navigateur, ou **Edit** pour modifier ses paramètres. Cliquez sur le libellé pour ouvrir la page propre à l'écran.
 
-## Afficher un écran
+## Consulter un écran
 
 Cliquez sur le libellé d'un écran pour ouvrir sa page. À gauche :
 
-- Le libellé de l'écran, le modèle d'appareil et la version de FreePlay, avec des pastilles pour son groupe et son mode
-- Une ligne d'état : **Online · last seen 2 min ago** (En ligne · vu pour la dernière fois il y a 2 min), **Offline · last seen 3 hr ago** (Hors ligne · vu pour la dernière fois il y a 3 h) ou **N files missing · last seen ...** (N fichiers manquants · vu pour la dernière fois ...)
-- **Present in browser** (Présenter dans le navigateur, écrans programmés uniquement) — Lit le calendrier de cet écran en plein écran dans votre navigateur, comme il apparaîtrait sur le téléviseur. Voir [Présenter depuis un navigateur](./scheduled-playback.md#presenting-from-a-browser)
-- **Edit** (Modifier) — Change le libellé, le groupe ou le mode
-- **More** (Plus) > **Unpair** (Dissocier) — Déconnecte le téléviseur. Il revient alors à l'affichage d'un code d'association
-- **Paired** (Associé) — La date d'association du téléviseur
+- Le libellé de l'écran, le modèle d'appareil et la version de FreePlay, avec des pastilles pour son calendrier (par exemple **Lobby calendar**, qui ouvre ce calendrier) et son mode
+- Une ligne d'état : **Online · last seen 2 min ago**, **Offline · last seen 3 hr ago**, ou **N files missing · last seen ...**
+- **Present in browser** (écrans planifiés uniquement) - Diffuser le calendrier de cet écran en plein écran dans votre navigateur, tel qu'il apparaîtrait sur le téléviseur. Voir [Présenter depuis un navigateur](./scheduled-playback.md#presenting-from-a-browser)
+- **Sync now** (écrans planifiés uniquement) - Demander au téléviseur de récupérer du contenu récent auprès des fournisseurs tiers connectés (comme des fichiers Dropbox ou Google Drive ajoutés récemment) lors de sa prochaine vérification de 5 minutes
+- **Edit** - Modifier le libellé, le calendrier ou le mode
+- **More** > **Unpair** - Déconnecter le téléviseur. Il revient alors à l'affichage d'un code d'association
+- **Paired** - La date à laquelle le téléviseur a été associé
 
-Le reste de la page comporte ces sections :
+Le reste de la page comporte les sections suivantes :
 
-- **Now and next** (Maintenant et ensuite) (écrans programmés) — Ce qui est diffusé maintenant et jusqu'à quand, suivi d'au plus six éléments à venir dans les 7 prochains jours. S'il n'y a rien de programmé, il affiche la boucle par défaut et le début du prochain calendrier, ou **Nothing (screen is dark)** (Rien (l'écran est éteint)). Cliquez sur **Open calendar** (Ouvrir le calendrier) pour accéder au calendrier de ce groupe
-- **Manual mode** (Mode manuel) (écrans manuels) — Un rappel indiquant que quelqu'un choisit le contenu avec la télécommande, et que **Edit** (Modifier) fait passer l'écran en **Scheduled** (Programmé)
-- **Downloads** (Téléchargements) (écrans programmés) — **Ready through** (Prêt jusqu'au) une date où tout est téléchargé, ou un tableau des fichiers manquants. Un écran qui ne s'est pas encore manifesté affiche **This screen hasn't reported its downloads yet** (Cet écran n'a pas encore signalé ses téléchargements)
-- **Device** (Appareil) — **Device ID** (ID de l'appareil), **Platform** (Plateforme), **Model** (Modèle), **App version** (Version de l'application), **IP address** (Adresse IP), **Polls** (Interrogations, fréquence à laquelle le téléviseur se manifeste), **Storage** (Stockage, utilisé et libre), **Last seen** (Vu pour la dernière fois) et **Mode**
-- **Recent** (Récent) — Les dernières activités signalées par l'écran, jusqu'à dix entrées
+- **Now and next** (écrans planifiés) - Ce qui est diffusé maintenant et jusqu'à quand, suivi d'un maximum de six éléments à venir dans les 7 prochains jours. Si rien n'est planifié, la page affiche la boucle par défaut et le moment où le prochain planning commence, ou **Nothing (screen is dark)**. Cliquez sur **Open Lobby calendar** (nommé d'après le calendrier de l'écran) pour y accéder
+- **Manual mode** (écrans manuels) - Un rappel indiquant que quelqu'un choisit le contenu avec la télécommande, et que **Edit** fait passer l'écran en **Scheduled**
+- **Downloads** (écrans planifiés) - **Ready through** suivi d'une date lorsque tout est téléchargé, ou un tableau des fichiers manquants. Un écran qui ne s'est pas encore signalé affiche **This screen hasn't reported its downloads yet**
+- **Device** - **Device ID**, **Platform**, **Model**, **App version**, **IP address**, **Schedule sync** (la fréquence de vérification du téléviseur et la révision actuelle de son manifeste), **Storage** (utilisé et libre), **Last seen** et **Mode**
+- **Recent** - Les dernières activités signalées par l'écran, jusqu'à dix entrées
 
 :::tip
-Si un écran affiche des fichiers manquants, assurez-vous qu'il est en ligne et dispose d'espace de stockage libre. Le téléviseur télécharge lui-même les fichiers manquants la prochaine fois qu'il envoie un signal de présence.
+Si un écran affiche des fichiers manquants, vérifiez qu'il est en ligne et qu'il dispose d'espace de stockage libre. Le téléviseur télécharge lui-même les fichiers manquants lors de sa prochaine vérification.
 :::
 
 ## Modifier un écran
 
-1. Cliquez sur **Edit** (Modifier) à côté de l'écran, ou sur sa page.
-2. Modifiez le **Label** (Libellé), le **Group** (Groupe) ou le **Mode** (**Scheduled** (Programmé) ou **Manual** (Manuel)).
-3. Cliquez sur **Save** (Enregistrer).
+1. Cliquez sur **Edit** à côté de l'écran, ou sur sa page.
+2. Modifiez le **Label**, le **Calendar** ou le **Mode** (**Scheduled** ou **Manual**).
+3. Cliquez sur **Save**.
 
-Déplacer un écran vers un autre groupe le fait passer au calendrier de ce groupe. Choisir **Manual** (Manuel) désactive le champ **Group** (Groupe), car un écran manuel ne suit aucun calendrier. Vous pouvez aussi créer un groupe ici avec **＋ New group…** (Nouveau groupe…).
+Choisir un autre calendrier déplace l'écran vers celui-ci. Choisir **Manual** désactive le champ **Calendar**, car un écran manuel ne suit pas de calendrier. Vous pouvez aussi créer un calendrier depuis ce formulaire avec **＋ New calendar…** et un **New calendar name**.
 
-## Groupes d'écrans {#screen-groups}
-
-Un groupe d'écrans est un ensemble d'écrans qui diffusent la même chose au même moment, comme « Hall » ou « Espace enfants ». Chaque groupe possède son propre calendrier et peut avoir une **default loop** (boucle par défaut) qui se lance lorsque rien n'est programmé.
-
-Pour gérer les groupes, cliquez sur **Groups** (Groupes) en haut de la page **Screens**. La liste **Screen groups** (Groupes d'écrans) indique le **Name** (Nom) de chaque groupe, le nombre d'**Screens** (Écrans) qu'il contient et sa **Default loop** (boucle par défaut), ou **None — screen goes dark** (Aucune — l'écran s'éteint). Cliquez sur **Screens** (Écrans) pour revenir.
-
-### Ajouter un groupe
-
-1. Dans la vue **Screen groups**, cliquez sur **Add group** (Ajouter un groupe).
-2. Saisissez un **Name** (Nom), par exemple « Hall ».
-3. Choisissez une playlist pour la **Default loop** (Boucle par défaut), ou laissez **None — screen goes dark** (Aucune — l'écran s'éteint).
-4. Cliquez sur **Save** (Enregistrer).
-
-Vous pouvez aussi créer un groupe pendant l'association d'un écran en choisissant **＋ New group…** (Nouveau groupe…) dans le champ **Group** (Groupe).
-
-### Modifier ou supprimer un groupe
-
-1. Cliquez sur **Edit** (Modifier) à côté du groupe.
-2. Modifiez le nom ou la boucle par défaut, puis cliquez sur **Save** (Enregistrer).
-3. Pour supprimer le groupe, cliquez sur **Delete** (Supprimer) et confirmez.
-
-:::warning
-Supprimer un groupe supprime aussi son calendrier. Les écrans de ce groupe s'éteignent jusqu'à ce que vous les déplaciez vers un autre groupe.
-:::
-
-## Articles associés
+## Articles connexes
 
 - **[Associer un écran](./pairing-a-screen.md)** - Ajouter un nouveau téléviseur
-- **[Programmer le calendrier](./scheduling-the-calendar.md)** - Définir ce que diffuse chaque groupe et sa boucle par défaut
-- **[Lecture programmée sur le téléviseur](./scheduled-playback.md)** - Ce que signifie la date « Ready through » sur le téléviseur lui-même
+- **[Planifier le calendrier](./scheduling-the-calendar.md)** - Ajouter des calendriers, définir ce que chacun diffuse et sa boucle par défaut
+- **[Lecture planifiée sur le téléviseur](./scheduled-playback.md)** - Ce que signifie la date « Ready through » sur le téléviseur lui-même

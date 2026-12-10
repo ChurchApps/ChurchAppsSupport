@@ -1,55 +1,55 @@
 ---
 title: "Donazioni"
-description: "Registra, organizza e rendiconta le donazioni della chiesa in B1 Admin, dai lotti, fondi e campagne fino alle ricevute di fine anno e ai regali online."
+description: "Registra, organizza e genera report sulle offerte della chiesa in B1 Admin, dai lotti, fondi e campagne alle dichiarazioni annuali e alle donazioni online."
 ---
 
 # Donazioni
 
 <div class="article-intro">
 
-La sezione Donazioni di B1 Admin ti offre tutto ciò che serve per gestire le donazioni della tua chiesa. Dalla registrazione delle offerte settimanali alla generazione delle ricevute fiscali di fine anno, tutti gli strumenti per le donazioni sono organizzati in un unico posto, così puoi tenere sotto controllo le finanze della tua chiesa.
+La sezione Donazioni di B1 Admin offre tutto ciò che ti serve per gestire le offerte della tua chiesa. Dalla registrazione delle offerte settimanali alla generazione delle dichiarazioni fiscali annuali, tutti gli strumenti per le donazioni sono organizzati in un unico posto, così puoi tenere sotto controllo le finanze della chiesa.
 
 </div>
 
-## Sotto-sezioni {#sub-sections}
+## Sottosezioni
 
 Nella sezione Donazioni troverai le seguenti pagine:
 
-### Riepilogo {#summary}
+### Riepilogo
 
-La pagina **Riepilogo** ti offre una panoramica visiva di tutta l'attività di donazione. Mostra grafici e report filtrati, così puoi vedere rapidamente gli andamenti delle donazioni nella tua chiesa. Vedi [Report sulle donazioni](donation-reports.md) per maggiori dettagli sull'uso degli strumenti di riepilogo e report.
+La pagina **Riepilogo** ti offre una panoramica visiva di tutte le attività di donazione. Mostra grafici e report filtrati, così puoi vedere rapidamente le tendenze delle donazioni nella tua chiesa. Vedi [Report sulle donazioni](donation-reports.md) per maggiori dettagli sull'uso del riepilogo e degli strumenti di report.
 
-### Lotti {#batches}
+### Lotti
 
-**[Lotti](batches.md)** ti permettono di raggruppare le donazioni -- ad esempio tutti gli assegni e il contante raccolti durante l'offerta di una domenica. Ogni lotto tiene traccia del numero di donazioni e dell'importo totale per una riconciliazione semplice. Una volta contato un lotto, chi ha **Modifica donazioni** può chiuderlo così i volontari addetti al conteggio non possono più modificarlo. I volontari con il solo permesso **Inserisci donazioni** vedono i lotti aperti, li aprono e inseriscono offerte al loro interno, senza vedere i lotti chiusi né il resto della sezione Donazioni.
+I **[Lotti](batches.md)** ti permettono di raggruppare le donazioni, ad esempio tutti gli assegni e il contante raccolti durante l'offertorio di una domenica. Ogni lotto tiene traccia del numero di donazioni e dell'importo totale, per una riconciliazione semplice. Una volta conteggiato un lotto, chi ha il permesso **Modifica donazioni** può chiuderlo, così i volontari addetti al conteggio non possono più modificarlo. I volontari con il solo permesso **Inserisci donazioni** vedono i lotti aperti, li aprono e vi inseriscono le offerte, senza vedere i lotti chiusi né il resto della sezione Donazioni.
 
-### Fondi {#funds}
+### Fondi
 
-**[Fondi](funds.md)** classificano le tue donazioni in base allo scopo. Esempi comuni sono il Fondo generale, il Fondo edificio e le Missioni. Puoi contrassegnare ciascun fondo come fiscalmente deducibile oppure no.
+I **[Fondi](funds.md)** classificano le donazioni in base allo scopo. Esempi comuni sono Fondo generale, Fondo per l'edificio e Missioni. Puoi contrassegnare ciascun fondo come detraibile o non detraibile dalle tasse.
 
-### Campagne {#campaigns}
+### Campagne
 
-Le **[Campagne](campaigns.md)** monitorano una raccolta fondi verso un obiettivo, con gli impegni dei membri accanto alle offerte effettive al fondo della campagna.
+Le **[Campagne](campaigns.md)** tengono traccia di una raccolta fondi verso un obiettivo, con le promesse di contributo dei membri affiancate alle offerte effettive versate al fondo della campagna.
 
-### Ricevute di donazione {#giving-statements}
+### Dichiarazioni di donazione
 
-La pagina **[Ricevute di donazione](giving-statements.md)** genera le ricevute di donazione di fine anno per i tuoi donatori. Puoi scaricare i file CSV individuali oppure stampare tutte le ricevute in una sola volta.
+La pagina **[Dichiarazioni di donazione](giving-statements.md)** genera le dichiarazioni annuali per i tuoi donatori. Puoi scaricare i singoli file CSV oppure stampare tutte le dichiarazioni in una volta.
 
-### Donazioni fallite {#failed-gifts}
+### Donazioni non riuscite
 
-**[Donazioni fallite](failed-gifts.md)** elenca le donazioni online ricorrenti che il gateway di pagamento non è riuscito a riscuotere, con il donatore, l'importo, la data e il messaggio del gateway, e un pulsante **Riprova**. B1 ricorda al donatore via email finché la donazione non viene pagata.
+Le **[Donazioni non riuscite](failed-gifts.md)** elenca le donazioni online ricorrenti che il gateway di pagamento non è riuscito a riscuotere, con il donatore, l'importo, la data e il messaggio del gateway, e un pulsante **Riprova**. B1 ricorda al donatore via email finché la donazione resta non pagata.
 
-### Importazione Stripe {#stripe-import}
+### Importa donazioni mancanti
 
-Se accetti donazioni online tramite Stripe, lo strumento **[Importazione Stripe](stripe-import.md)** ti permette di importare quelle transazioni in B1 Admin, così tutto resta in un unico sistema.
+Se accetti donazioni online tramite Stripe o Kingdom Funding, lo strumento **[Importa donazioni mancanti](stripe-import.md)** ti permette di recuperare le donazioni che il gateway ha ricevuto ma B1 Admin non ha mai registrato, così tutto è in un unico sistema.
 
-## Donazioni nella scheda di una persona {#giving-on-a-persons-record}
+## Donazioni nella scheda di una persona
 
-Fuori dalla sezione Donazioni, ogni scheda persona in **Persone** ha una scheda **Donazioni** con le donazioni di quest'anno e una vista completa delle offerte: ogni donazione registrata, una **Ricevuta** stampabile per qualsiasi anno, un'esportazione **CSV**, e strumenti per donare a nome del donatore e gestire le sue donazioni ricorrenti e i metodi di pagamento salvati. Vedi [Donazioni nella scheda di una persona](person-giving.md).
+Al di fuori della sezione Donazioni, ogni scheda persona in **Persone** ha una scheda **Donazioni** con le offerte di quest'anno e una vista completa delle donazioni dietro di essa: ogni dono registrato, una **Dichiarazione** stampabile per qualsiasi anno, un'esportazione **CSV** e strumenti per donare per conto del donatore e gestire le sue donazioni ricorrenti e i metodi di pagamento salvati. Vedi [Donazioni nella scheda di una persona](person-giving.md).
 
-## Donazioni online {#online-giving}
+## Donazioni online
 
-B1 Admin si integra con **Stripe**, **Kingdom Funding** e **Paystack** per accettare donazioni online. Una volta configurato, i membri possono donare dal tuo sito B1.church e quelle donazioni compaiono automaticamente nei tuoi registri. Vedi [Configurazione delle donazioni online](online-giving-setup.md) per iniziare, e il [Riferimento delle impostazioni donazioni](giving-settings.md) per sapere cosa fa ogni campo sotto **Impostazioni > Donazioni**.
+B1 Admin si integra con **Stripe**, **Kingdom Funding** e **Paystack** per accettare donazioni online. Una volta configurato, i membri possono donare tramite il tuo sito B1.church e le donazioni compaiono automaticamente nei tuoi registri. Vedi [Configurazione delle donazioni online](online-giving-setup.md) per iniziare, e il [Riferimento delle impostazioni di donazione](giving-settings.md) per sapere cosa contiene ogni campo sotto **Impostazioni > Donazioni**.
 
 ## Chi può vedere cosa {#who-can-see-what}
 
@@ -57,35 +57,35 @@ L'accesso alla sezione Donazioni è controllato dai permessi **Donazioni** in [R
 
 | Pagina o azione | Permesso richiesto |
 |----------------|-------------------|
-| Dashboard **Riepilogo**, elenco **Fondi**, **Campagne**, **Ricevute di donazione** | **Visualizza riepilogo donazioni** |
-| Vista **Donatori inattivi**, le donazioni nella pagina Ricevute di donazione | **Visualizza donazioni** |
-| Elenco **Lotti** | **Visualizza riepilogo donazioni**; **Inserisci donazioni** da solo vede solo i lotti aperti, senza i pulsanti **Stampa** o **Esporta** |
-| Apertura di un lotto e vista delle sue offerte | **Visualizza donazioni**, oppure **Inserisci donazioni** mentre il lotto è aperto |
-| Pagina di dettaglio di un fondo, **Link di donazione** di un fondo, stampa di una ricevuta, **Stampa** di tutti i lotti | **Visualizza donazioni** |
-| Creare lotti e inserire donazioni nei lotti aperti | **Inserisci donazioni** (oppure **Modifica donazioni**) |
-| Chiudere o riaprire un lotto, eliminare un lotto, modificare fondi e campagne, aggiungere impegni, rimborsare, **Registra una donazione**, donare a nome di un donatore | **Modifica donazioni** |
-| Pagina **Donazioni fallite** | **Visualizza donazioni**; **Riprova** richiede **Modifica donazioni** |
-| **Importazione Stripe** | **Modifica donazioni**, e il fornitore della chiesa deve essere Stripe |
-| Donazioni nella scheda di una persona | **Visualizza donazioni**; **Registra una donazione** richiede **Modifica donazioni** |
-| **Impostazioni > Donazioni** e **Privacy donazioni** | **Modifica impostazioni** |
+| Dashboard **Riepilogo**, elenco **Fondi**, **Campagne**, **Dichiarazioni di donazione** | **Visualizza riepiloghi donazioni** |
+| Vista **Donatori inattivi**, le offerte nella pagina Dichiarazioni di donazione | **Visualizza donazioni** |
+| Elenco **Lotti** | **Visualizza riepiloghi donazioni**; **Inserisci donazioni** da solo vede solo i lotti aperti, senza **Stampa** o **Esporta** |
+| Aprire un lotto e vederne le offerte | **Visualizza donazioni**, oppure **Inserisci donazioni** mentre il lotto è aperto |
+| La pagina di dettaglio di un fondo, il **Link per le donazioni** di un fondo, stampare una ricevuta, **Stampa** tutti i lotti | **Visualizza donazioni** |
+| Aggiungere lotti e inserire offerte nei lotti aperti | **Inserisci donazioni** (oppure **Modifica donazioni**) |
+| Chiudere o riaprire un lotto, eliminare un lotto, modificare fondi e campagne, aggiungere promesse, rimborsare, **Registra un'offerta**, donare per conto di un donatore | **Modifica donazioni** |
+| Pagina **Donazioni non riuscite** | **Visualizza donazioni**; **Riprova** richiede **Modifica donazioni** |
+| **Importa donazioni mancanti** | **Modifica donazioni**, e il fornitore della chiesa deve essere Stripe o Kingdom Funding |
+| Donazioni nella scheda di una persona | **Visualizza donazioni**; **Registra un'offerta** richiede **Modifica donazioni** |
+| **Impostazioni > Donazioni** e **Privacy delle donazioni** | **Modifica impostazioni** |
 
-Chi ha **Inserisci donazioni** ma non **Visualizza riepilogo donazioni** vede solo **Lotti** nella sezione **Donazioni** del menu, e solo i lotti ancora aperti.
+Chi ha **Inserisci donazioni** ma non **Visualizza riepiloghi donazioni** vede solo **Lotti** nella sezione **Donazioni** del menu, e solo i lotti ancora aperti.
 
 :::tip
-Se sei nuovo alle donazioni in B1 Admin, inizia [configurando i tuoi fondi](funds.md), poi [crea il tuo primo lotto](batches.md) e [registra le donazioni](recording-donations.md) al suo interno.
+Se non conosci ancora le donazioni in B1 Admin, inizia [configurando i fondi](funds.md), poi [crea il tuo primo lotto](batches.md) e [registra le donazioni](recording-donations.md) al suo interno.
 :::
 
-## Prossimi passi {#next-steps}
+## Passi successivi
 
 - [Registrare le donazioni](recording-donations.md) -- inserisci le donazioni in un lotto
-- [Donazioni nella scheda di una persona](person-giving.md) -- storico, ricevuta, donazioni ricorrenti e metodi di pagamento di un donatore
+- [Donazioni nella scheda di una persona](person-giving.md) -- lo storico, la dichiarazione, le donazioni ricorrenti e i metodi di pagamento di un singolo donatore
 - [Lotti di donazioni](batches.md) -- organizza le donazioni in gruppi
-- [Gestire i fondi](funds.md) -- configura e gestisci le categorie di donazione
-- [Campagne e impegni](campaigns.md) -- monitora un obiettivo di raccolta fondi e gli impegni dei membri
-- [Ricevute di donazione](giving-statements.md) -- genera le ricevute fiscali per i donatori
+- [Gestire i fondi](funds.md) -- imposta e gestisci le categorie di donazione
+- [Campagne e promesse](campaigns.md) -- tieni traccia di un obiettivo di raccolta fondi e delle promesse dei membri
+- [Dichiarazioni di donazione](giving-statements.md) -- genera le dichiarazioni fiscali per i donatori
 - [Configurazione delle donazioni online](online-giving-setup.md) -- collega Stripe, Kingdom Funding o Paystack
-- [Riferimento delle impostazioni donazioni](giving-settings.md) -- ogni campo sotto Impostazioni > Donazioni
-- [Donazioni ricorrenti non riuscite](failed-gifts.md) -- riprova gli addebiti ricorrenti rifiutati e ricontatta i donatori
-- [Multi-valuta](multi-currency.md) -- donazioni e totali in più di una valuta
-- [Importazione Stripe](stripe-import.md) -- importa le transazioni online
+- [Riferimento delle impostazioni di donazione](giving-settings.md) -- ogni campo sotto Impostazioni > Donazioni
+- [Donazioni ricorrenti non riuscite](failed-gifts.md) -- riprova gli addebiti ricorrenti rifiutati e fai follow-up con i donatori
+- [Supporto multi-valuta](multi-currency.md) -- donazioni e totali in più di una valuta
+- [Importa donazioni mancanti](stripe-import.md) -- importa le transazioni online
 - [Report sulle donazioni](donation-reports.md) -- visualizza e filtra i riepiloghi delle donazioni

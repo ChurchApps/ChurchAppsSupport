@@ -27,9 +27,9 @@ FreePlay can run a TV in three ways. It can follow a calendar you set up in Free
 
 ## Scheduled Mode (FreePlay Admin)
 
-Enter the code in **FreePlay Admin** at [admin.freeplay.church](https://admin.freeplay.church) when you want the TV to run itself. You build playlists, put them on a calendar for a group of screens, and the TV plays them at the scheduled times. Nobody has to press Start.
+Enter the code in **FreePlay Admin** at [admin.freeplay.church](https://admin.freeplay.church) when you want the TV to run itself. You build playlists, put them on a calendar that one or more screens follow, and the TV plays them at the scheduled times. Nobody has to press Start.
 
-**How it works:** Scan the QR code on the TV, or go to **freeplay.church/pair**. Then choose the screen group whose calendar the TV should follow and click **Pair**. The TV downloads the week ahead and plays by the clock, even offline.
+**How it works:** Scan the QR code on the TV, or go to **freeplay.church/pair**. Then choose the calendar the TV should follow and click **Pair**. The TV downloads the week ahead and plays by the clock, even offline.
 
 **Best for:** Lobby and hallway signage, announcement loops, and classrooms where the lesson should already be playing when people walk in.
 
