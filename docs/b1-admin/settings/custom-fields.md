@@ -29,7 +29,7 @@ B1 Admin no longer has a separate **Custom Fields** section in Settings, so the 
 
 ## Opening Customizations
 
-In B1 Admin, open the [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (the search bar at the top-left), choose **Settings > Settings**, and click **Customizations** in the left-hand list to scroll to that section. It lists your church's customization packs, with each pack's version, an **Enabled** switch, and buttons to edit, view history, download, or delete it. Below the list are the **Titles** card and the **Safe Mode** switch.
+In B1 Admin, open the [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (the search bar at the top-left), choose **Settings > Settings**, and click **Customizations** in the left-hand list to scroll to that section. It lists your church's customization packs, with each pack's version, an **Enabled** switch, and buttons to edit, view history, download, or delete it. Below the list are the **Titles** card, the **Membership Statuses** card and the **Safe Mode** switch.
 
 ## Titles
 
@@ -42,6 +42,34 @@ The **Titles** card in the Customizations section lists the titles offered in th
 :::tip
 The Title box still accepts typing, so staff and members can enter a title that is not listed. Removing a title from the list does not change people who already have it.
 :::
+
+## Membership Statuses
+
+Every person has a **Membership Status**. B1 comes with seven: Visitor, Guest, Regular Attendee, Member, Staff, Inactive and Deceased. These built-in statuses decide who appears in the member directory, who can open member-only and staff-only pages, and whose contact details other members can see. The **Membership Statuses** card in the Customizations section lets you add your own statuses and hide built-in ones your church doesn't use.
+
+**Adding your own status**
+
+1. Type a name in **New status** (up to 30 characters), such as *Op Shop Volunteer* or *Deacon*.
+2. Pick what it **Behaves like**: Guest, Visitor, Regular Attendee, Member, Staff or Inactive. The new status follows every rule of the status you pick. For example, a status that behaves like Member is listed in the member directory and can open member-only pages; one that behaves like Guest never appears in the directory.
+3. Click **Add Status**, then **Save**. A *Membership statuses saved.* message confirms the change.
+
+Your statuses then appear in the **Membership Status** box on the person edit form, in bulk edit, in Advanced Search, in list and automation conditions, and as the status chip on the person and in the People list (in the color of the status it behaves like).
+
+**Renaming or removing your status**
+
+- Change the name in its row and click **Save**. Everyone who has that status is moved to the new name.
+- Change **Behaves like** and click **Save** to change how it is treated. People who are signed in get the new rules the next time they sign in.
+- Click the trash icon to remove a status. A status that people still have shows *In use* with a count and cannot be removed; rename it, or use [bulk editing](../people/bulk-editing.md) to give those people another status first.
+
+**Hiding built-in statuses**
+
+Turn off the switch next to a built-in status to hide it. A hidden status is left out when choosing a person's status (the edit form and bulk edit), but:
+
+- People who already have it keep it, and their edit form still shows it, so saving a person never changes their status.
+- Advanced Search and list and automation conditions still offer it, so you can find those people.
+- It keeps working everywhere else (directory, member-only pages, contact details).
+
+Guest and Visitor cannot be hidden, because B1 gives them to new people automatically. Built-in statuses cannot be renamed or removed.
 
 ## Adding or Changing a Field
 
