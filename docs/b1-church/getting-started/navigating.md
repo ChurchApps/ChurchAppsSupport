@@ -66,7 +66,7 @@ A tab your church points at one of its own website pages (for example a "Food Pa
 
 On a wider screen, such as a computer or a large tablet, the bottom tab bar is replaced by a header across the top of the screen in your church's color. It shows your church's logo, or its name if no logo is set (click it to return to Home), **Home**, up to five of the tabs your church configured, and **More**, with the bell and your profile photo on the right. When you open a detail screen, a **Back** link appears above the page content.
 
-## The More Page
+## The More Page {#the-more-page}
 
 Tapping **More** opens the More page at `/mobile/more`. It contains:
 
@@ -90,7 +90,7 @@ On a phone, the bar across the top of every screen shows:
 
 The bell and profile photo only appear when you are signed in.
 
-## Notifications and Messages
+## Notifications and Messages {#notifications-and-messages}
 
 Tapping the bell opens a panel with two sections:
 

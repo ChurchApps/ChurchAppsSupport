@@ -36,7 +36,7 @@ If you type exactly 4 digits, the kiosk matches them against the **last 4 digits
 
 To go back to the keypad, tap **Use phone number**.
 
-## Results as You Type
+## Results as You Type {#results-as-you-type}
 
 You don't have to tap **Search**. Once you've entered at least 4 digits or 2 letters, matching people appear under the keypad or the name box a moment after you stop typing, and the list updates as you keep typing. Tap a person in the list to continue. If nothing matches yet, the list says **No Matches Found**; keep typing or check the number.
 
@@ -66,7 +66,7 @@ Below the keypad you may see up to three more actions, depending on how the chur
 
 If the kiosk sits untouched on this screen long enough, the church's [idle screen](../getting-started/kiosk-display.md#idle-screen) slideshow starts (when one is configured). Tap anywhere to return to the keypad.
 
-## Registering as a Guest
+## Registering as a Guest {#registering-as-a-guest}
 
 If your church has QR guest registration turned on, a **Register as guest** link appears below the keypad. First-time visitors can use it to add their family to the church's system before checking in.
 
@@ -82,7 +82,7 @@ The form opened with **Register here** stays on the guest registration page -- v
 
 Church staff turn this on and choose the form's fields in B1 Admin; see [Guest Registration via QR Code](../../b1-admin/attendance/check-in.md#guest-registration-via-qr-code).
 
-## Printing Labels for a Phone Check-In
+## Printing Labels for a Phone Check-In {#printing-labels-for-a-phone-check-in}
 
 Families who already checked in on their phone through [B1 Church self check-in](../../b1-church/checkin/self-checkin.md) can print their name tags at the kiosk without looking themselves up: tap **Scan code** and hold the phone's QR code up to the camera. A station can also be set to open on the scanner. Both are covered in [Scanning a Phone Check-In Code](./scanning-codes.md).
 

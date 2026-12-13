@@ -112,7 +112,7 @@ Deleting a calendar deletes its events too. Screens paired to it go dark until y
 
 To move a screen to a different calendar, edit the screen. See [Editing a Screen](./managing-screens.md#editing-a-screen).
 
-## How Screens Pick Up Changes
+## How Screens Pick Up Changes {#how-screens-pick-up-changes}
 
 Paired screens download everything scheduled for the next 7 days. They check FreePlay Admin for calendar, playlist, and plan changes about every 5 minutes. Content inside connected third-party providers refreshes whenever FreePlay starts or wakes up, every 15 minutes while actively playing a scheduled provider folder (such as a Dropbox or Google Drive signage folder), and every 4 hours when idle or playing playlists or plans.
 

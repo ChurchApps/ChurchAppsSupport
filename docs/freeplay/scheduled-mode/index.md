@@ -33,7 +33,7 @@ When nothing is scheduled, a calendar's screens play its **default loop**. If th
 
 A calendar entry can still play a service plan. Pick the plan type under **Service plans** when you add an event, and the screen plays that week's plan from B1 Admin. This includes GO! Curriculum lessons, even ones you've customized in the plan. The screen uses the GO! Curriculum login linked to the plan type's ministry in B1 Admin, or the church's GO! Curriculum connection if the ministry has none.
 
-## Getting Started
+## Getting Started {#getting-started}
 
 Until you've done each of these, the **Screens** page shows a **Get started** checklist with a link for every step:
 

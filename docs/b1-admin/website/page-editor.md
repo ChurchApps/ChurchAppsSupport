@@ -55,7 +55,7 @@ Every page is built from two levels:
 - **Sections** -- The top-level containers that divide your page into horizontal bands (for example, a hero section, a content block, or a footer strip). Every page must have at least one section before you can add content.
 - **Elements** -- The individual content pieces placed inside a section, such as text, images, buttons, cards, forms, and calendars.
 
-### Adding a Section
+### Adding a Section {#adding-a-section}
 
 1. On an empty page, click **Add your first section** in the **This page is empty** box. Otherwise click **Add Content** and drag **Section** onto the page, or hover between two sections and click the **+** (**Add section**) button that appears on the line between them.
 2. In the **Choose a Section Layout** dialog, choose how to start:
@@ -72,7 +72,7 @@ Every page is built from two levels:
 
 Hovering over a section shows its toolbar in the top-right corner: a drag handle (**Drag to reorder**), **Section settings**, **Move section up**, **Move section down**, **Duplicate section**, **Try another layout**, and **Delete section**. Double-clicking an empty part of a section also opens its settings.
 
-### Switching a Section's Layout
+### Switching a Section's Layout {#switching-a-sections-layout}
 
 Already built out a section but want a different structure? Click **Try another layout** on the section's toolbar. The **Switch Section Layout** dialog shows the same template gallery; pick one and your existing headings, text, buttons, and photos are poured into the new arrangement. As the dialog warns, *Extra content that doesn't fit the new layout is dropped. Use undo to restore it.* The button is only offered for sections that have content to carry over, and not for [reusable block](./blocks.md) sections.
 
@@ -116,7 +116,7 @@ Already built out a section but want a different structure? Click **Try another 
    - **Embedded Page** -- Embed another web page by URL in a frame
 3. Configure the element using the settings panel that appears.
 
-### Using the HTML element
+### Using the HTML element {#using-the-html-element}
 
 The **HTML** element has two boxes:
 
@@ -168,7 +168,7 @@ The shortcuts are ignored while you are typing in a text box, so they will not i
 
 ## Styling Your Page
 
-### Section Styles
+### Section Styles {#section-styles}
 
 Click a section (or its **Section settings** button) to open the **Edit Section** panel. You can set:
 
@@ -187,7 +187,7 @@ A section that is a placed [section block](./blocks.md) shows only a **Block** l
 
 Click any element to open its **Edit Element** panel. Most elements have three groups -- **Content** (the element's own fields), **Style** (spacing, size, border, color, and font overrides), and **Animation** -- plus **Hide on desktop** and **Hide on mobile** switches at the top. Click **Save** to keep your changes. Every element's **Content** fields are listed in the [Element Reference](./element-reference.md).
 
-### Styles for One Section or Element
+### Styles for One Section or Element {#styles-for-one-section-or-element}
 
 For finer control, open the **Styles** panel in a section's settings or the **Style** group in an element's settings and click **Add a style** under **All**, **Desktop Only**, or **Mobile Only**. Pick a **Property** (such as **Padding Top**, **Font Size**, **Background Color**, or **Text Shadow**), enter a value, and click **Update**; click an existing style to change or **Delete** it. Each style applies only to that section or element, so it will not affect the rest of the page. The full property list is in the [Element Reference](./element-reference.md#style-group).
 
@@ -223,7 +223,7 @@ You can also jump to an earlier point. Open the **More** (⋮) menu in the toolb
 Changes made after the point you restored stay in the history, so you can use **Redo** or pick a later entry to go forward again. Once you make a new edit, those later entries are replaced by it.
 :::
 
-## Saving and Publishing
+## Saving and Publishing {#saving-and-publishing}
 
 Moving, duplicating, and deleting sections and elements, dragging spacing handles, and adding content are saved as soon as you do them; changes you make inside a settings panel are saved when you click its **Save** button. The status indicator in the toolbar shows **Saving…** while a save is in progress, **All changes saved** (with how long ago) when everything is stored, or **Couldn't save** if a save failed -- in that case check your connection and try the change again.
 

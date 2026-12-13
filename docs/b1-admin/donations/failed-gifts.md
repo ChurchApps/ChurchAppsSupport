@@ -46,7 +46,7 @@ Once the donor has fixed the problem -- updated their card in B1.church, or you 
 
 Only gifts whose status is still **Failed** can be retried, and only through a gateway that supports it. You cannot change the amount or payment method from this page; the donor's recurring gift itself is edited from their person record under **Recurring**.
 
-## What the Donor Receives
+## What the Donor Receives {#what-the-donor-receives}
 
 B1 emails the donor automatically, using the email address on their person record, so you usually do not need to chase the first failure yourself:
 
@@ -64,7 +64,7 @@ If Stripe gives up after its own retries and cancels the recurring gift, the don
 A **Recurring gift · Created** [workflow trigger](../serving/workflows.md#triggers) can add a donor to a follow-up board when they set up a new schedule, which is a good place to confirm that a gift cancelled after repeated failures has been replaced.
 :::
 
-## Failed Gateway Events on the Batches Page
+## Failed Gateway Events on the Batches Page {#failed-gateway-events-on-the-batches-page}
 
 Separately from failed gifts, B1 keeps a log of problem events reported by your payment gateway. When there are any, a **Failed events (2)** button appears at the top of **Donations > Batches**; the number counts the events not yet marked resolved. Click it to show or hide the **Failed Donations** panel under the batch list.
 

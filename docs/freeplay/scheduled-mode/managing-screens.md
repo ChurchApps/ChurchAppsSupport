@@ -70,7 +70,7 @@ The rest of the page has these sections:
 If a screen shows missing files, make sure it's online and has free storage. The TV downloads missing files on its own the next time it checks in.
 :::
 
-## Editing a Screen
+## Editing a Screen {#editing-a-screen}
 
 1. Click **Edit** next to the screen, or on its page.
 2. Change the **Label**, **Calendar**, or **Mode** (**Scheduled** or **Manual**).

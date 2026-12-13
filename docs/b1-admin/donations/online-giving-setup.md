@@ -37,7 +37,7 @@ B1 Admin integrates with **Stripe**, **Kingdom Funding**, and **Paystack** (for 
 Your Stripe Secret Key is only shown once. Copy it to a secure location before navigating away from the Stripe dashboard. If you lose it, you will need to generate a new key.
 :::
 
-## Choosing Your Currency
+## Choosing Your Currency {#choosing-your-currency}
 
 After selecting Stripe as your provider, a **Currency** dropdown appears alongside your API keys. Pick the currency that matches your Stripe account's settlement currency so donations are charged correctly.
 
@@ -65,7 +65,7 @@ Google Pay needs no setup. Apple Pay requires your giving page's domain to be re
 
 Donors on the public giving page can check **Give anonymously**. An anonymous gift is recorded with no donor attached, still goes to the fund the donor chose, and shows as **Anonymous** in your batches and reports. The donor's email is still required so the receipt can be sent, but no person record is created. Anonymous gifts are one-time only and do not appear on any giving statement.
 
-## Failed Recurring Gifts
+## Failed Recurring Gifts {#failed-recurring-gifts}
 
 When a recurring gift on Stripe or Kingdom Funding fails (an expired or declined card, for example), the failed charge appears under **Donations > Failed Gifts** with the donor, amount, date and the reason the gateway gave. Click **Retry** to attempt the charge again once the donor has updated their payment method.
 
@@ -100,7 +100,7 @@ This check works for Stripe, Kingdom Funding, and Paystack. For PayPal, B1 can't
 
 Your donation page is now live. Members can visit it at `yoursubdomain.b1.church/donate`.
 
-## Sharing Your Giving Link
+## Sharing Your Giving Link {#sharing-your-giving-link}
 
 To find your giving URL, go to **B1 Admin** and click the **Settings** icon to see your subdomain. Your donation link follows the format:
 
@@ -110,7 +110,7 @@ Share this link on your website, in emails, or in your bulletin so members know 
 
 You can also click **Giving Page Link** at the top of **Donations > Funds** to copy this link or download it as a QR code (**Download PNG**).
 
-### Links With a Preset Fund and Amount
+### Links With a Preset Fund and Amount {#links-with-a-preset-fund-and-amount}
 
 To send donors straight to a specific fund, go to **Donations > Funds** and click **Giving Link** on the fund. Optionally enter an amount, then copy the link. The dialog also shows a QR code for the same link; click **Download PNG** to save it for a bulletin, slide, or poster. When a donor opens the link or scans the code, the fund and amount are already selected on the giving page. The link takes the form:
 
@@ -118,7 +118,7 @@ To send donors straight to a specific fund, go to **Donations > Funds** and clic
 
 The same parameters work in the **Donate Link** element of the website builder.
 
-### Links That Start on a Recurring Gift
+### Links That Start on a Recurring Gift {#links-that-start-on-a-recurring-gift}
 
 Both the **Giving Link** and **Giving Page Link** dialogs have a **Start as a recurring gift** checkbox. Check it and the link (and its QR code) gains `recurring=1`, for example:
 

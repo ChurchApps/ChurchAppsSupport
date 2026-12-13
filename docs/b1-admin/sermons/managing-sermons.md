@@ -83,7 +83,7 @@ To reorganize your library in one pass -- for example, after a bulk import or wh
 
 A message such as "Moved 3 sermons to Easter Services" confirms the move, the **Playlist** column updates, and the selection clears. If the move fails, "Some sermons could not be moved. Please try again." appears and the sermons stay selected so you can try again. Permanent live URLs have no checkbox and can't be moved this way.
 
-## Sermon Details
+## Sermon Details {#sermon-details}
 
 Each sermon entry can include:
 
@@ -96,7 +96,7 @@ Each sermon entry can include:
 - **Description** -- A summary of the sermon content.
 - **Audio File URL (for podcast)** -- A direct link to **one** MP3 or M4A file for this sermon. This is not the place for a podcast feed address; a feed pasted here will not play. To bring in a whole podcast, use [Bulk Import](./bulk-import.md#importing-podcast-episodes). Either paste a URL or, once the sermon has been saved, click **Upload Audio** to upload an MP3 or M4A file (up to 25 MB) and fill the box in automatically, then click **Save**. Sermons with this field (or a direct video file link) set are included in your [podcast feed](./podcast-feed.md), and members see **Listen** and **Download audio** on them in the app.
 
-## Linking to the Latest Sermon
+## Linking to the Latest Sermon {#linking-to-the-latest-sermon}
 
 Your church website has a link that always opens your newest sermon: `/sermons/latest` (for example, `https://yourchurch.b1.church/sermons/latest`). It goes to the public sermon with the most recent **Publish Date**, so you can put it in a navigation menu, a newsletter, or an email signature once and never update it. If there are no sermons, it opens the Sermons page. See [Sermons](../../b1-church/content/sermons.md#browsing-sermons-on-the-website) for what visitors see.
 

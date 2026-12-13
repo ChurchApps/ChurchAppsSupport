@@ -49,7 +49,7 @@ These settings in the **Registration Settings** card control how members pay, wh
 - **Allow pay later (cash or check)** -- Off by default. When it is on, the payment step on a paid event offers a **Register and Pay Later** button below the card form, with the note "Or register now and pay by cash or check at the event." The registration is saved as **pending** with the full amount as a balance due. Churches without online giving always allow paying later (see [Churches Without Online Giving](#churches-without-online-giving)).
 - **Confirmation Message** -- Optional plain text (up to 2,000 characters) added to the registration confirmation email, such as directions, what to bring, or a meeting link. Line breaks are kept. People who join the waitlist don't get the message, because they don't have a spot yet. Clear the box to stop sending it.
 
-## Attendee Types
+## Attendee Types {#attendee-types}
 
 Attendee types let you charge different prices for different kinds of attendees — and cap each one separately.
 
@@ -95,7 +95,7 @@ Registrants choose quantities during signup, and the totals count against capaci
 
 Each code shows a **Uses** count so you can see how often it has been redeemed. Registrants get instant feedback when they apply a code — including clear messages when a code has expired, hasn't started, or needs more attendees.
 
-## Waitlist
+## Waitlist {#waitlist}
 
 Turn on **Enable Waitlist** in the Registration Settings card. When the event reaches capacity:
 
@@ -107,7 +107,7 @@ Turn on **Enable Waitlist** in the Registration Settings card. When the event re
 Promoted registrations stay *pending* until any balance is paid; paying (or having nothing to pay) confirms them.
 :::
 
-## The Registration Roster
+## The Registration Roster {#the-registration-roster}
 
 This section covers the money side of the roster. For the list page, the roster columns, filters, **Add Attendee**, **Export CSV**, and the cancel, restore, promote, and delete actions in full, see [Managing Registrations](./managing-registrations.md).
 
@@ -129,7 +129,7 @@ Filter chips above the table narrow the list. Click a chip to turn it on and cli
 
 If nothing matches, the roster says "No registrations match these filters."
 
-### Editing a Registration
+### Editing a Registration {#editing-a-registration}
 
 1. Click the row's details icon to open **Registration Details**, then click **Edit**. (Cancelled registrations can't be edited.)
 2. Change each person's first name, last name, or **Type** (each type shows its price; **No type** is also offered). Click the remove icon to take someone off, or click **Add Person** and search for someone in your church to add them -- people already on the registration are left out of the search. Every person needs a first and last name.
@@ -195,7 +195,7 @@ Each pending or confirmed registrant who owes money gets an email showing the ev
 
 Payments run through the same giving gateway your church already uses for donations — card details go straight to the provider and never touch B1's servers. Prices are always computed on the server from your configured types, selections, and discount codes, so a registrant can't tamper with the total. Logged-in members can pay with a saved card. Guests enter a card at checkout and must tick the **I'm not a robot** check before paying.
 
-### Churches Without Online Giving
+### Churches Without Online Giving {#churches-without-online-giving}
 
 If your church has no giving provider set up, paid events can still take registrations. The payment step tells registrants that online payment is not available and that they can pay the church directly, and a **Register and Pay Later** button saves the registration. It is saved as **pending** with the full amount as a balance due, and it shows up on the roster with a balance warning. When they pay, use **Record Payment** in the Registration Details dialog (see [Recording Payments and Refunds](#recording-payments-and-refunds)); once the balance is paid in full, the registration is confirmed.
 

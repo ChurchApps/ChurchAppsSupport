@@ -40,7 +40,7 @@ Donations that are still being processed show a **Pending** badge under the amou
 
 If you haven't given yet, the list says "No recent transactions" (and the **Recent Activity** section on the Giving page says "Your donations will appear here once you make your first gift."). Tap **Back to Giving** to return to the Giving page.
 
-## If Your Church Limits Giving History
+## If Your Church Limits Giving History {#if-your-church-limits-giving-history}
 
 Your church chooses how much giving history members can see -- see [Giving Statements](../../b1-admin/donations/giving-statements.md#what-members-see-in-b1church):
 

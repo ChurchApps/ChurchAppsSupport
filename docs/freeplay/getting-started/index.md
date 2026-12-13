@@ -76,7 +76,7 @@ The sidebar lists, from top to bottom:
 
 Only the items that apply to this TV are shown. A TV with no plan, no announcements folder, and no connected providers shows just the logo and **Settings**. A provider whose **Browse Library** switch is turned off in its [Provider Settings](../content-providers/connecting-providers.md#provider-settings) is left out of the **Browse** list.
 
-## The Settings Screen
+## The Settings Screen {#the-settings-screen}
 
 Select **Settings** at the bottom of the sidebar to open it. It has five rows:
 

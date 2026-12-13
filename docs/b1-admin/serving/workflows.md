@@ -48,7 +48,7 @@ Open the [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (the 
 Use the **Duplicate** button on the Workflows list to copy an existing workflow -- including its steps, automated actions, and routing -- as the starting point for a new one.
 :::
 
-## Building the Board with Steps
+## Building the Board with Steps {#building-the-board-with-steps}
 
 Each workflow board is made up of **steps**, shown as columns from left to right. Open a workflow and use **Add Step** to create each stage of your process.
 
@@ -96,7 +96,7 @@ After all of a step's actions finish, the card **rests on that step** so a perso
 Automated actions run only when a card arrives through the normal flow -- when it's first added, when an outcome or automatic route brings it in, or after a Wait finishes. They do **not** re-run when a staff member manually drags a card onto the step or sends it back, so a person won't get the same email twice.
 :::
 
-### Sending email
+### Sending email {#sending-email}
 
 Choose **Send Email**, pick one of your email templates, and optionally type a custom subject. When a card enters the step, the person receives that email automatically. (If the person has no email address on file, the step simply skips this action, unless you turn on the [head of household fallback](#head-of-household-fallback).) [Merge fields](../settings/email-templates.md#merge-fields) in the template, such as `{{firstName}}` or `{{donorNumber}}`, are filled in with the person's own details. If a **Donation · Created** trigger started the workflow, the gift fields `{{amount}}`, `{{giftDate}}`, `{{fund}}`, and `{{receipt}}` are filled in from that gift, even on steps that run after a Wait. See [Gift merge fields](../settings/email-templates.md#gift-merge-fields).
 
@@ -246,7 +246,7 @@ Outcomes are buttons shown on the card drawer when you are completing a card on 
 
 This lets one decision branch the person down different paths.
 
-### Automatic routing (conditional)
+### Automatic routing (conditional) {#automatic-routing-conditional}
 
 Automatic routes move a card onward **the moment it enters a step** (and after its automated actions finish), without anyone clicking, if the person matches a set of conditions. Add a route, choose the target step, and define one or more **conditions** (for example, a person's campus, age, or membership status). Text fields can be matched exactly or with **contains**, **starts with**, or **ends with**. A route with no conditions matches everyone.
 

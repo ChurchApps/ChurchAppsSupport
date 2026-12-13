@@ -35,7 +35,7 @@ Tabs configured here appear in the B1 App, which members can [install as a Progr
 
 The Mobile menu also holds **App Theme**, **Member portal**, **B1 CheckIn**, **Labels**, and **Push Notifications**. App Theme and Member portal are covered below; see [Push Notifications](#push-notifications) for scheduling notifications. **B1 CheckIn** holds the kiosk settings: QR guest registration, the [check-in announcement](../attendance/check-in.md#check-in-announcement) families see before choosing who to check in, and the kiosk theme. See [Check-In](../attendance/check-in.md).
 
-## Adding a New Tab
+## Adding a New Tab {#adding-a-new-tab}
 
 1. Click the **Add Tab** button at the top of the page.
 2. Fill in the tab details:
@@ -91,7 +91,7 @@ Anyone who scans the code lands on the install page for your church's app.
 Put the QR code in your bulletin or on a slide before or after the service so people can install the app on the spot.
 :::
 
-## Member Directory & Messaging Settings
+## Member Directory & Messaging Settings {#member-directory--messaging-settings}
 
 The **Member portal** item in the same Mobile section (`/mobile/b1-mobile`, titled **Portal settings**) holds the settings that govern the member directory and private messaging in the B1.church experience. You need the **Edit Church Settings** permission. Change any of the settings below and click **Save** at the bottom of the page:
 
@@ -113,7 +113,7 @@ The **Member portal** item in the same Mobile section (`/mobile/b1-mobile`, titl
 Because the minimum-age check relies on birthdates, make sure birthdates are filled in for children in your congregation. This setting belongs to the same child-safety family as the [check-in safety controls](../attendance/checkin-safety.md).
 :::
 
-### Home Screen Sign-In Prompt
+### Home Screen Sign-In Prompt {#home-screen-sign-in-prompt}
 
 Visitors who open the app's [Home screen](/docs/b1-church/getting-started/navigating#home) without signing in see a short prompt -- by default, *"Sign in to see your groups, giving, and more."* -- next to a **Sign In** button. The **Home screen sign-in prompt** settings on the same Member portal page (`/mobile/b1-mobile`) let you change it:
 
@@ -130,7 +130,7 @@ Members who open **Request an Event** in the app (see [Requesting Events & Rooms
 
 Click **Save** to apply. Requests themselves are reviewed under [Calendar Approvals](../calendars/approvals.md).
 
-### Home Screen Tiles
+### Home Screen Tiles {#home-screen-tiles}
 
 Tabs that have a photo (see **Image** under [Adding a New Tab](#adding-a-new-tab)) appear on the app's [Home screen](/docs/b1-church/getting-started/navigating#home) as photo tiles, in a section headed with your church's name. This includes a Verse of the Day tab, if you give it a photo. Photo tabs still appear in the tab bar as well.
 
@@ -147,7 +147,7 @@ In both scrolling layouts, when there are more tiles than fit across the screen,
 
 Click **Save** to apply.
 
-### Home Screen Sections
+### Home Screen Sections {#home-screen-sections}
 
 Signed-in members always see their own attendance history and submitted forms on the [Me page](/docs/b1-church/getting-started/me-page). The **Home screen sections** switches on the same Member portal page (`/mobile/b1-mobile`) can show them on the Home screen too:
 
@@ -178,7 +178,7 @@ The page lists **Scheduled** notifications (with **Edit**, **Send now**, and **C
 
 A notification more than 30 minutes late when B1 tries to send it is marked *Missed* and not sent; one that fails three times shows *Failed* with the error. Removing a notification from the list does not take it back from people who already got it. When a push has no link, tapping it opens the app's notification list for a church-wide push, or the group's page for a group push. Members who turned off **Church Announcements** in their [notification preferences](../../b1-church/getting-started/notification-preferences.md) don't get these pushes, whether they go to everyone or to a group.
 
-## Where These Tabs Appear
+## Where These Tabs Appear {#where-these-tabs-appear}
 
 The tabs you configure here are displayed in the **B1.church PWA** that your members install from any page on `https://yourchurchname.b1.church`. Changes you make on this page are reflected the next time a member opens the app.
 

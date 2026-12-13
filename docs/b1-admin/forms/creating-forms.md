@@ -137,7 +137,7 @@ Add the `{answers}` token to the body to include a copy of what the person submi
 Follow-up emails only go out after your church has been approved to send group email, and they count toward your church's daily email limit. See [Turning On Group Email for Your Church](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::
 
-## Duplicating a Form
+## Duplicating a Form {#duplicating-a-form}
 
 To reuse a form as a starting point for a new one, click **Duplicate** next to the form in the Forms list and confirm. A **Form duplicated** message appears, and B1 creates an exact copy of the form — including all questions — which you can then rename and edit independently.
 

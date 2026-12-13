@@ -83,7 +83,7 @@ You can communicate with all members of a group directly from B1 Admin:
 
 Your message is delivered as an app notification to every other member of the group, starting with "Message from" and your first name.
 
-## Emailing Group Members
+## Emailing Group Members {#emailing-group-members}
 
 You can send formatted emails to all members of a group:
 
@@ -115,7 +115,7 @@ Until your church is approved, B1 also does not send [form follow-up emails](../
 After approval, a church can send up to 150 church-written emails a day. The limit grows as your church builds a clean sending history, up to 2,000 a day. If recent messages bounced or were marked as spam, group email pauses and the dialog asks you to contact support. If a send would go over your daily limit, B1 does not send it and shows an error.
 :::
 
-## Texting Group Members
+## Texting Group Members {#texting-group-members}
 
 Once your church has connected a [texting provider](../settings/church-settings.md#texting), a **Text** button (**Text this group**) appears next to the **Email** button on the group page.
 
@@ -127,7 +127,7 @@ Once your church has connected a [texting provider](../settings/church-settings.
 
 See [Personalizing Texts with Merge Fields](../settings/church-settings.md#personalizing-texts-with-merge-fields) for more detail.
 
-## Exporting Group Data
+## Exporting Group Data {#exporting-group-data}
 
 To download the group member list as a file:
 
@@ -138,7 +138,7 @@ The file has one row per member. Along with the membership details (the group an
 
 A CSV export is useful for importing data into other tools, or keeping offline records. For more export options, see [Exporting Data](../people/exporting-data.md).
 
-## Printing the Member List
+## Printing the Member List {#printing-the-member-list}
 
 In the group's member list, click the **Print Roll Sheet** (printer) icon above the list and choose a layout. The icon appears for people who can view group members and for the group's leaders. The page opens in a new tab and your browser's print dialog appears automatically.
 
@@ -149,7 +149,7 @@ In the group's member list, click the **Print Roll Sheet** (printer) icon above 
 A contact roster contains members' personal contact information. Share printed copies only with the group's leaders and others who need them.
 :::
 
-## Sending Push Notifications to Group Members
+## Sending Push Notifications to Group Members {#sending-push-notifications-to-group-members}
 
 You can send a push notification directly to all group members who have the B1.church app installed on their device with push notifications enabled.
 

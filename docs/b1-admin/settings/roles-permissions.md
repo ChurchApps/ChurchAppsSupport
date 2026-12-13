@@ -52,7 +52,7 @@ Click a role's name to open its page. It has two panels:
 
 The **(Everyone)** row opens a page for permissions that apply to every user of your church; it has no member list.
 
-## Adding Users to a Role
+## Adding Users to a Role {#adding-users-to-a-role}
 
 1. Open the role and click **Add** in the **Members** panel. An **Add To** form for that role opens.
 2. Type a name or email in the search box and click the search button.
@@ -69,7 +69,7 @@ To change a member's name or email, click the edit icon on their row.
 
 Your church must always have at least one Domain Admin, so the last member of **Domain Admins** can't be removed. B1 shows "At least one Domain Admin is required. Add another Domain Admin before removing this one." The only Domain Admin also can't leave the church or delete their own account until someone else is added to **Domain Admins**.
 
-## Configuring Permissions
+## Configuring Permissions {#configuring-permissions}
 
 Each role can be granted access to specific areas of B1 Admin. In the **Edit Permissions** panel, permissions are grouped into sections you can expand, such as **Attendance**, **Content**, **Donations**, **Forms and Plans**, **Lessons**, **Messaging**, **People and Groups**, and **Tasks**. Type in the **Filter permissions** box to show only the permissions that match.
 
@@ -107,7 +107,7 @@ Several sections of this site list exactly which buttons each permission unlocks
 - [Donations -- Who Can See What](../donations/index.md#who-can-see-what)
 - [Ministries, Teams, and Plan Types](../serving/ministries-and-teams.md) for Serving, and the view/edit/admin tiers on [Workflows](../serving/workflows.md)
 
-### People Names Only
+### People Names Only {#people-names-only}
 
 The **People and Groups** section includes **View People Names Only**. Use it for volunteers who need to look people up by name -- for example, to pick someone in a search box -- without access to the full directory. With this permission alone, a person:
 
@@ -118,7 +118,7 @@ Pair **View People Names Only** with **View Attendance** or **Edit Attendance** 
 
 B1 Admin hides links and buttons that need permissions a role doesn't have. For example, the **All groups** list is only available to people who can edit groups, view group members, or view people, or who have **View People Names Only** together with **View Attendance** or **Edit Attendance** (others are sent back to the Dashboard), attendance setup only appears with **Edit Services**, a group's **Email** button only appears for people with **Edit Group Members** (the permission needed to send group email), printing a group roster needs **View Group Members** or leading that group, and deleting a calendar event needs **Edit Content** (or withdrawing your own pending request).
 
-### Check-In Kiosk Accounts
+### Check-In Kiosk Accounts {#check-in-kiosk-accounts}
 
 The account that signs in to a [B1 Checkin](../../b1-checkin/getting-started/logging-in.md) kiosk needs the **Checkin** permission in the **Attendance** section (or **Edit Attendance**). With **Checkin** alone, the kiosk can look up families by name or phone, check them in and out, and show who may pick up a child, without access to the People directory.
 

@@ -81,7 +81,7 @@ Not every piece of information needs to be visible at once. You can choose which
    **Donor Number** is unchecked by default. Turn it on if your church numbers its givers, and click its header to sort by it.
 3. The table updates immediately to reflect your selections. Click **Done** (or **Close**) to close the **Select Columns** dialog. B1 remembers your columns on that device.
 
-### Showing Custom Fields as Columns
+### Showing Custom Fields as Columns {#showing-custom-fields-as-columns}
 
 The column chooser has two tabs: **Standard** holds the built-in columns listed above, and **Custom** holds your church's [Custom Fields](../settings/custom-fields.md) along with the questions from any People forms. Check a custom field on the **Custom** tab to add it as a column, and each person's value for that field appears in the table. Values are shown the same way as on the person's profile -- Yes/No fields read *Yes* or *No*, Multiple Choice fields show the option's label, and dates are shown as short dates. People with no value for the field show a blank cell.
 
@@ -100,7 +100,7 @@ For more details on exporting, see [Exporting Data](./exporting-data.md).
 For more advanced queries -- like finding everyone who hasn't attended in the last three months -- try the [AI Search](./ai-search.md) feature, which lets you search using plain language questions.
 :::
 
-## Advanced Search
+## Advanced Search {#advanced-search}
 
 Advanced Search lets you build precise filters by combining conditions. Open it by clicking **Advanced** below the search box on the People page, then expand a category and check the fields you want to filter on (you can click the field's name or its checkbox), choosing an operator and value for each. Categories include **Names**, **Demographics** (including **Grade** and **School**), **Contact Information**, **Membership & Groups** (membership status, campus, date added, group membership, and group category), **Activity** (donations and attendance), and **Custom Fields**.
 
