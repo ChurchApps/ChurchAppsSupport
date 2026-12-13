@@ -38,7 +38,7 @@ The person's profile page will open, ready for you to add more details.
 If you're migrating from another church management system, the [Import Data](importing-data.md) feature lets you bring in your entire directory from a CSV file — much faster than adding people one at a time.
 :::
 
-### Duplicate Warnings
+### Duplicate Warnings {#duplicate-warnings}
 
 When you enter an email address on the **Add a New Person** form, B1 checks for duplicates before saving. If the email address (or, when creating a person from the full Edit form, the phone number or matching first name + last name + birth date) matches someone already in your database, a **Possible Duplicate** dialog appears before the new record is saved. It lists each matching person along with their email, phone, and birth date so you can compare.
 
@@ -47,7 +47,7 @@ When you enter an email address on the **Add a New Person** form, B1 checks for 
 
 This only checks for duplicates when you're creating a brand-new person — editing an existing record never triggers it. It only prevents new duplicates; it doesn't merge two records that already exist. To find and merge records that are already duplicated, use [Possible Duplicates](./searching-people.md#possible-duplicates) on the People page.
 
-## Editing Details
+## Editing Details {#editing-details}
 
 1. On the person's profile page, click the **Edit** button on the left, below the **Household** section.
 2. In the **Personal Details** form, fill in additional information such as a **Title** (pick Mr, Mrs, Miss, Ms, Dr, Prof, Rev, or Pastor from the list, or type your own, up to 10 characters), middle name, nickname, **Name Tag Notes** (printed on check-in name tags and shown as a warning tag on the profile), **Donor Number**, membership status (**Visitor**, **Guest**, **Regular Attendee**, **Member**, **Staff**, **Inactive**, or **Deceased**), gender, marital status, birth date and anniversary, campus, address, phone numbers with extensions, and (for children and students) grade and school. Check **Hide me from the member directory** to leave the person out of the [printed directory](./print-directory.md) and the app's member directory. Check **Disable private messages** to stop the person from starting or receiving new one-on-one messages in the B1 app; they can still take part in group conversations, existing private conversations are not affected, and only staff can change this setting. It works alongside the church-wide [Minimum Age for Private Messages](../settings/mobile-app.md) setting. Any [custom fields](../settings/custom-fields.md) appear where your church's customization pack places them (the fields moved over from the old Custom Fields screen are at the bottom of the form).
@@ -88,7 +88,7 @@ If the same person has two records, merge them from the record you want to keep.
 
 Everything from the removed record moves onto the one you keep: the other household's members join this household, group memberships are added (a group both records were in is kept once), attendance, donations, form submissions, notes, documents, and [custom field](../settings/custom-fields.md) values all carry over, and the removed record is deleted. You cannot merge away your own record. Click **Close** on the panel to cancel without merging.
 
-## Emailing a Person
+## Emailing a Person {#emailing-a-person}
 
 If the person has an email address on file, an **Email** button appears next to **Edit**, below the household on the left of the profile.
 
@@ -139,7 +139,7 @@ Each file shows its **Name**, **Size**, and the date **Added**, with a **Downloa
 Person documents are private. They always go to ChurchApps storage, even if your church uses its own [file storage](../settings/church-settings.md) provider, and each download uses a link that expires after a few minutes. A person's documents and links are included when you export their data from **Data Management**.
 :::
 
-## Working with Forms
+## Working with Forms {#working-with-forms}
 
 You can fill out custom forms directly from a person's profile. These are user-defined forms that you can build by following the [Creating Forms](../forms/creating-forms.md) guide.
 

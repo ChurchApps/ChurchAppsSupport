@@ -84,7 +84,7 @@ When a schedule is set to **Teacher paced**, image slides don't move on by thems
 
 A teacher paced lesson stays on screen past its scheduled end time until the last video finishes—or, if the last item is an image slide, until the teacher presses **Right arrow** to finish it. Then the screen moves on to whatever is scheduled next. This keeps a class that runs long from being cut off in the middle of the lesson.
 
-## Presenting from a Browser
+## Presenting from a Browser {#presenting-from-a-browser}
 
 You can also play a screen's calendar in a web browser. In FreePlay Admin, open the screen from the **Screens** page and click **Present in browser**, or click **Present** in the screen's row. The browser follows that screen's calendar the same way the TV does: it switches content at the scheduled times, loops or plays once as the schedule says, and falls back to the calendar's default loop. Teacher paced lessons wait for the **→** key (or the Next button), and the bar reads **Paused on last slide** when the last one is reached.
 

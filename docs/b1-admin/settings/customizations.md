@@ -52,7 +52,7 @@ Paste its reply into the editor. B1Admin validates it like any other pack, so if
 
 ---
 
-## Example 1: Background Checks
+## Example 1: Background Checks {#example-1-background-checks}
 
 Person fields for a background check status, date and applicant id. A status badge on the person record, a button that opens the check in Protect My Ministry, a **Child Safety** card with an inline form to update the values, and a **BG Check** column in the people directory.
 
@@ -339,7 +339,7 @@ Group fields for a meeting room, childcare and a curriculum link. Inputs on the 
 
 ---
 
-## Rules
+## Rules {#rules}
 
 `validateCustomizationManifest` enforces all of these:
 
@@ -361,7 +361,7 @@ Group fields for a meeting room, childcare and a curriculum link. Inputs on the 
 
 ---
 
-## Top-Level Manifest (`CustomizationManifest`)
+## Top-Level Manifest (`CustomizationManifest`) {#top-level-manifest-customizationmanifest}
 
 | Field | Required | Type | Description |
 |---|---|---|---|
@@ -518,7 +518,7 @@ An input that doesn't suit its field's type is a warning, for example a `date` i
 
 ---
 
-## Actions (Links & Buttons)
+## Actions (Links & Buttons) {#actions-links--buttons}
 
 ```json
 {
@@ -614,7 +614,7 @@ Other keys: `variant` (`contained` \| `outlined` \| `text` \| `link` \| `icon`; 
 
 Text props embed expressions in braces: `"Last cleared on {formatDate(custom.bg_check_date)}."`. These props are templates: alert `title` and `text`, card `title` and `subtitle`, stat `helperText`, the `text` of `heading` / `infoText` / `copyToClipboard`, modal `title`, confirm `message`, `url` and `to`. Missing values render as empty text. In `url` and `to`, every value is URL-encoded.
 
-### Built-in functions
+### Built-in functions {#built-in-functions}
 
 | Function | Description |
 |---|---|
@@ -666,9 +666,9 @@ A church can enable several packs, for example *Background Checks*, *Accounting 
 
 ---
 
-## Catalogs
+## Catalogs {#catalogs}
 
-### Objects and native fields
+### Objects and native fields {#objects-and-native-fields}
 
 | Object type | Label | Default view / edit permission | Native fields (`*` = read-only) |
 |---|---|---|---|
@@ -686,7 +686,7 @@ A church can enable several packs, for example *Background Checks*, *Accounting 
 | `song` | Song | `MembershipApi.Plans.Edit` / `ContentApi.Content.Edit` | `song.id`*, `song.title`, `song.artist`, `song.album`, `song.language`, `song.releaseDate`, `song.seconds`, `song.thumbnail` |
 | `campus` | Campus | `MembershipApi.People.View` / `MembershipApi.Settings.Edit` | `campus.id`*, `campus.name`, `campus.address1`, `campus.address2`, `campus.city`, `campus.state`, `campus.zip`, `campus.timezone`, `campus.website` |
 
-### Screens, slots and sections
+### Screens, slots and sections {#screens-slots-and-sections}
 
 | Screen id | Screen | Record | Edit screen | Slots | Built-in sections |
 |---|---|---|---|---|---|
@@ -729,7 +729,7 @@ Only screens with built-in sections (or a section slot) accept `sections`; on th
 | `registrations.list` | Event registrations | `event` | `name`, `email`, `status`, `registeredDate`, `actions` |
 
 
-### Icons
+### Icons {#icons}
 
 `Add`, `Assignment`, `AttachMoney`, `AutoAwesome`, `Badge`, `Block`, `Bolt`, `Bookmark`, `Cake`, `CalendarMonth`, `Call`, `Campaign`, `CheckCircle`, `ChildCare`, `Church`, `Close`, `Cloud`, `ContentCopy`, `CreditCard`, `Delete`, `Description`, `Download`, `Edit`, `Email`, `Error`, `Event`, `Favorite`, `Flag`, `Folder`, `Group`, `Groups`, `Handshake`, `Help`, `History`, `Home`, `Info`, `Label`, `Launch`, `Link`, `LocalHospital`, `LocationOn`, `Lock`, `MenuBook`, `Message`, `MusicNote`, `Notes`, `Notifications`, `OpenInNew`, `People`, `Person`, `Phone`, `Print`, `Receipt`, `Schedule`, `School`, `Search`, `Security`, `Send`, `Settings`, `Share`, `Shield`, `Star`, `Sync`, `Task`, `ThumbUp`, `Upload`, `VerifiedUser`, `Visibility`, `VolunteerActivism`, `Warning`, `Webhook`, `Work`
 

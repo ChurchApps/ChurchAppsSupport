@@ -47,7 +47,7 @@ How you connect depends on the provider:
 
 Lessons.church, Bible Project, and Jesus Film Project don't need a login. Select the card and FreePlay connects immediately, adds the provider to the **Browse** list in the sidebar, and opens its content browser.
 
-## Device Flow Authentication (QR Code)
+## Device Flow Authentication (QR Code) {#device-flow-authentication-qr-code}
 
 SignPresenter and B1.Church use a device flow, similar to how you sign in to streaming apps on a TV:
 
@@ -65,7 +65,7 @@ A pulsing **Waiting for confirmation** indicator and the line **Check your phone
 
 When you connect **B1.Church**, the approval in B1 Admin can also assign a plan type to this TV. In that case FreePlay opens the plan download screen instead of the browser, and **Today's Plan** appears in the sidebar. See [Playing Today's Plan](../plan-mode/playing-todays-plan.md).
 
-## Phone Sign-In (QR Code Only)
+## Phone Sign-In (QR Code Only) {#phone-sign-in-qr-code-only}
 
 **Dropbox**, **OneDrive**, and **GO! Curriculum** use a QR-code sign-in with no code to type:
 
@@ -80,7 +80,7 @@ When you connect **B1.Church**, the approval in B1 Admin can also assign a plan 
 GO! Curriculum only shows the age groups and videos that your Go membership includes. Sign in with the account that holds your church's membership.
 :::
 
-## Provider Settings
+## Provider Settings {#provider-settings}
 
 Selecting a provider card that shows the **Connected** badge opens its **Provider Settings** screen, headed with the provider's logo and name. Each row is a switch you toggle with **Select**:
 

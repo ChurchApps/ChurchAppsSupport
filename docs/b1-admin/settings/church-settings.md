@@ -37,7 +37,7 @@ The Church Settings page is where you configure your church's basic information,
 
 The church name, subdomain, and address also show in the panel at the top-left of the Settings page.
 
-## Setting Up Your Subdomain
+## Setting Up Your Subdomain {#setting-up-your-subdomain}
 
 Your church gets a free subdomain at **yourchurch.b1.church**. This is the web address where members and visitors can access your church's online presence.
 
@@ -59,17 +59,17 @@ Your logo and colors aren't set on the Settings page. Upload your church logo an
 
 The **General** section holds your **Support Contact**: the email address or contact-form link people use to reach your church. Click **Edit** in the **General** section, enter it in the **Link** field, and click **Save**. Until you set one, the section shows **Not set**.
 
-## First Day of Week
+## First Day of Week {#first-day-of-week}
 
 Choose which day your calendars start on. The **First Day of Week** dropdown on the Church Info section defaults to **Sunday**, but can be set to any day. Once changed, it's honored across calendar grids in B1 Admin and the B1.church member portal -- group calendars, curated calendars, and the event editor all lay out weeks starting on the day you choose.
 
-## Time Zone
+## Time Zone {#time-zone}
 
 The **Time Zone** dropdown in the **Church Information** section sets your church's time zone (for example, *America/Chicago*). Choose **None** to leave it blank. Once saved, the zone appears in the Church Information summary.
 
 B1 uses this time zone for church-wide times, such as event reminders and the schedules on your [FreePlay](../../freeplay/scheduled-mode/scheduling-the-calendar.md) TVs. [Check-in schedules](../attendance/setup.md#setting-a-check-in-schedule) are measured in the time zone of the service's [campus](./campuses.md) first, and use the church time zone only when that campus doesn't have one. If your campuses are all in one time zone, set it on both the church and each campus.
 
-## Region (Date and Phone Format)
+## Region (Date and Phone Format) {#region-date-and-phone-format}
 
 The **Region** setting controls how dates and times are written throughout B1. By default dates use the United States format (for example, "Sep 28, 2026" and "9/28/2026"). Churches outside the US can switch to their own format -- for example, choosing English (United Kingdom) shows "28 Sept 2026" and "28/09/2026" instead.
 
@@ -142,7 +142,7 @@ The 1,600-character limit applies to the message as you type it. After the place
 
 Texts can also go out automatically from a [workflow](../serving/workflows.md#sending-a-text) step with the **Send Text** action, which uses the same provider and placeholders.
 
-## File Storage
+## File Storage {#file-storage}
 
 By default, files you upload to your website (through [Files](../website/files.md)) and other content areas use B1's free hosted storage, up to 100MB. If you need more room, you can connect your own cloud storage instead -- new uploads then go straight to your account with no platform limit.
 

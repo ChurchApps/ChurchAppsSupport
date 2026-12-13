@@ -38,7 +38,7 @@ To read or print one person's answers, open that person's record in [People](../
 
 Click the **print icon** next to the submission to print that person's filled-in answers -- useful for a paper file or a signed release you need to keep on hand. The printout shows your church logo (the **Light Background Logo** from [Website > Appearance](../website/appearance.md), if you've uploaded one) centered at the top with your church's name beneath it. Printouts always use dark text on a white page, even if you use B1 Admin in dark mode. This is separate from [printing a blank form](./creating-forms.md#printing-a-blank-form); it prints one person's already-submitted answers, not an empty copy.
 
-## Changing the Person on a Submission
+## Changing the Person on a Submission {#changing-the-person-on-a-submission}
 
 If a submission is linked to the wrong person — for example, two family members share an email address — you can move it to the right person or unlink it.
 

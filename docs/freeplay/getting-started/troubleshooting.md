@@ -22,7 +22,7 @@ This screen appears in [Plan Mode](../plan-mode/index.md) when FreePlay can't re
 Download the week's content while the building has a good connection. Everything you download plays without internet on Sunday. See [Downloads and Storage](./downloads-and-storage.md).
 :::
 
-## "Video failed to load" or "Image failed to load"
+## "Video failed to load" or "Image failed to load" {#video-failed-to-load-or-image-failed-to-load}
 
 During playback, a file that won't open shows this message with **Skipping to next item...** for a few seconds, then FreePlay moves on by itself. A video that hasn't started within 15 seconds is treated the same way.
 
@@ -81,7 +81,7 @@ Someone unpaired the screen in FreePlay Admin, or its pairing was removed. Pair 
 - A TV paired to a calendar always opens to the scheduled player, and returns to it whenever FreePlay comes back to the foreground. To browse content instead, press **Select** in the player and choose **Browse Content**. See [Scheduled Playback on the TV](../scheduled-mode/scheduled-playback.md)
 - A TV that isn't paired opens to the first connected provider's library, or to the **Providers** screen when nothing is connected
 
-## Finding Your FreePlay Version
+## Finding Your FreePlay Version {#finding-your-freeplay-version}
 
 Support may ask which version of FreePlay a TV is running. Open **Settings > Providers**. The version is shown at the top right of the **Providers** screen, for example **v1.5.1**. In Plan Mode, the plan download screen shows it as well. For a TV paired to a calendar, FreePlay Admin lists **App version** in the screen's **Device** section.
 

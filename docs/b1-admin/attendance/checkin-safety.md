@@ -20,7 +20,7 @@ B1 includes a set of child-safety controls for check-in: room capacity limits an
 
 </div>
 
-## Room Capacity and Closing a Room
+## Room Capacity and Closing a Room {#room-capacity-and-closing-a-room}
 
 Each check-in room (group) can enforce its own limits. Open the group, click **Edit** to edit its settings, and find the **Check-In Capacity** section:
 
@@ -28,7 +28,7 @@ Each check-in room (group) can enforce its own limits. Open the group, click **E
 - **Guest Capacity** -- An optional separate cap on how many guests the room can hold.
 - **Closed for Check-In** -- Set to **Yes** to stop all check-ins to this room immediately (for example, when a class is cancelled or a room is unavailable). Check-outs still work.
 
-## Volunteer Ratios
+## Volunteer Ratios {#volunteer-ratios}
 
 The same **Check-In Capacity** section on the group includes staffing rules:
 
@@ -37,7 +37,7 @@ The same **Check-In Capacity** section on the group includes staffing rules:
 
 Volunteers count toward these rules when they check in with the **Volunteer** type at the kiosk (see [Check-In Types](#check-in-types) below).
 
-### Choosing Warn vs. Block
+### Choosing Warn vs. Block {#choosing-warn-vs-block}
 
 How strictly ratios are enforced is a church-wide setting:
 
@@ -50,11 +50,11 @@ How strictly ratios are enforced is a church-wide setting:
 Capacity and Closed for Check-In are always hard limits — the warn/block choice applies only to volunteer ratios.
 :::
 
-## Check-In Types
+## Check-In Types {#check-in-types}
 
 Every check-in records whether the person is a **Member**, **Guest**, or **Volunteer**. The type is chosen with chips on the kiosk household screen (Member is the default); on a [manned station](../../b1-checkin/getting-started/admin-settings.md) the volunteer running the kiosk picks it. Types feed the safety rules — volunteers provide ratio coverage, and guests count against the room's Guest Capacity.
 
-## Age and Grade Room Guidance
+## Age and Grade Room Guidance {#age-and-grade-room-guidance}
 
 You can give each room age or grade bounds so the kiosk guides families to appropriate rooms:
 
@@ -66,7 +66,7 @@ Grades roll over on your church's **grade promotion date**:
 1. In B1 Admin, go to **Settings** and open the **Grade Promotion** section.
 2. Set the month and day your church promotes students (for example, August 1). Ages and grades at the kiosk are computed as of the most recent promotion date.
 
-## Trusted and Not-Authorized Pickup People
+## Trusted and Not-Authorized Pickup People {#trusted-and-not-authorized-pickup-people}
 
 Each household can carry a list of people who are — or are not — allowed to pick up its children.
 
@@ -84,7 +84,7 @@ When a pickup person was added from the people search (so they are linked to a p
 Add photos to trusted pickup people whenever possible — the check-out screen shows the photo so volunteers can visually verify the person standing in front of them.
 :::
 
-## Page-a-Parent and Emergency Broadcast
+## Page-a-Parent and Emergency Broadcast {#page-a-parent-and-emergency-broadcast}
 
 Both features send text messages through your church's connected texting provider — there is no built-in SMS service, so one of the supported providers must be configured first.
 

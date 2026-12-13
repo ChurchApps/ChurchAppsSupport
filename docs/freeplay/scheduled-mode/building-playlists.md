@@ -23,7 +23,7 @@ A playlist is a loop of images and videos that you put on the calendar. In FreeP
 
 </div>
 
-## Connecting Providers
+## Connecting Providers {#connecting-providers}
 
 The **Providers** page lists your content sources in sections:
 

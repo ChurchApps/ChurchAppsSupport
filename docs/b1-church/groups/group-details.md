@@ -30,7 +30,7 @@ If you are not logged in, you will see the following:
 - **Leaders** -- The names of the group's leaders (hidden when the group has none). You can tap a leader's name to view their profile.
 - **Upcoming Events** -- Up to three upcoming events for the group, each showing the event title, date, time, and description, with a **Register** link when the event takes registrations. If the group has no upcoming events, this section is hidden.
 
-## Member View (Logged In)
+## Member View (Logged In) {#member-view-logged-in}
 
 If you are logged in but not a member of the group, you see the group's header and **About** section along with the join option for the group (see [Joining a Group](#joining-a-group) below). The sections described next appear once you are a member.
 
@@ -165,7 +165,7 @@ Leaders can also read and print the answers:
 
 The printout has your church's logo (the **Light Background Logo** set in B1 Admin, if one was uploaded) and name centered at the top, then the form name, then each person's answers headed with their name and submission date. Leaders can read answers but can't change them or edit the form. Tap **All forms** to go back to the list.
 
-## Joining a Group
+## Joining a Group {#joining-a-group}
 
 When you are logged in and not yet a member, a join button appears on the group detail page. The button label depends on the group's join policy:
 

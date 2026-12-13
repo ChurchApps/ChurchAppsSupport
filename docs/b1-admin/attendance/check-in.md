@@ -44,7 +44,7 @@ Place check-in devices in visible, easy-to-reach locations such as lobby entranc
 If your church has multiple campuses, you'll need to repeat the setup for each campus in [Attendance Setup](setup.md). Each check-in device can be configured for a different campus.
 :::
 
-## Recommended Hardware
+## Recommended Hardware {#recommended-hardware}
 
 **Tablets** — any of these work well with the app:
 
@@ -68,7 +68,7 @@ The B1 Checkin app finds printers over Wi-Fi only; Bluetooth and USB connections
 Follow your printer's setup instructions to connect it to the same WiFi network as your tablet. You can find Brother printer drivers and setup guides on the [Brother support site](https://support.brother.com).
 :::
 
-## Customizing the Kiosk Appearance
+## Customizing the Kiosk Appearance {#customizing-the-kiosk-appearance}
 
 You can customize the look and feel of the B1 Checkin app to match your church's branding. In B1 Admin, go to **Mobile > B1 CheckIn** (or click **Kiosk** on the Attendance page) and use the **Kiosk Theme** card. Click **Save** on the card after making changes.
 
@@ -92,7 +92,7 @@ Configure a screensaver that activates after a period of inactivity:
 Use the idle screen to display announcements, upcoming events, or welcome messages when the kiosk is not actively being used.
 :::
 
-## Guest Registration via QR Code
+## Guest Registration via QR Code {#guest-registration-via-qr-code}
 
 The check-in kiosk can display a QR code that visitors scan to register themselves and their family on their own phone. This speeds up the check-in process for first-time guests.
 
@@ -172,7 +172,7 @@ Matched and new people alike are added to the group you chose (if they aren't in
 
 To follow up automatically, add a [workflow trigger](../serving/workflows.md#triggers) such as **Person · Created** with the condition *Membership Status is Visitor*, or **Group · Member Joined** for the group you chose above.
 
-## Check-In Announcement
+## Check-In Announcement {#check-in-announcement}
 
 You can show families a short message on the kiosk before they choose who to check in, such as a room change, a special event this week, or a reminder to label diaper bags.
 

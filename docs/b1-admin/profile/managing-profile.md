@@ -53,7 +53,7 @@ The **Linked Accounts** section shows the outside services you can connect to yo
 - Click **Sign Up** to create a PraiseCharts account first.
 - Click **Unlink** to disconnect it.
 
-## Two-Factor Sign-In
+## Two-Factor Sign-In {#two-factor-sign-in}
 
 Two-factor sign-in adds a second step to logging in: after your password (or Google, Microsoft, or email sign-in link), you also enter a 6-digit code from an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator, 1Password, or Authy. It is optional and off by default. Once it is on, it applies to every ChurchApps login that uses your account -- B1 Admin, your church's B1.church site and app, B1 Church Checkin, Lessons.church, FreePlay, and the rest.
 

@@ -38,7 +38,7 @@ To move to the plan before or after this one, use the arrows on either side of t
 Full admin access is not required to manage plans. Anyone who is a member of a ministry can navigate to Serving and create, edit, and schedule plans for their own ministry without needing the Plans Edit permission. Editors with the Plans Edit role can manage plans across every ministry.
 :::
 
-## Creating a Plan
+## Creating a Plan {#creating-a-plan}
 
 1. From the plan type page, click **New Plan** at the top of the page. The **Add a Plan** form opens.
 2. Give the plan a name or use the date as the name. Select the **Service Date**. If your church has more than one campus, you can also pick the plan's **Campus**.
@@ -64,7 +64,7 @@ When you open a plan, its ministry and plan type, name, and service date appear 
 
 The order of service and serving team pages each have a **Back to plan** link that returns you to the overview.
 
-## Service Times
+## Service Times {#service-times}
 
 Times tell B1 when the service and any rehearsals happen. They are used for the signup deadline, [plan validation](./plan-validation.md), volunteer reminders, and the clock times in the order of service.
 
@@ -77,7 +77,7 @@ Times tell B1 when the service and any rehearsals happen. They are used for the 
 
 Click a time's name to edit or delete it.
 
-## Assigning Team Members
+## Assigning Team Members {#assigning-team-members}
 
 1. Open a plan and click **Manage serving team**.
 2. Click **Add Position**. In the **Add a Position** dialog, choose or type a **Category Name** (for example, Worship or Hospitality), enter the position **Name** and the **Volunteer Count**, and pick a **Volunteer Group**. To let anyone in your church fill the position (not just members of one team), leave **Volunteer Group** set to **None**. Check **Allow Self-Signup** to let volunteers sign themselves up for open spots, and add an optional **Description** that volunteers see when they browse signup opportunities. Click **Save**.
@@ -94,7 +94,7 @@ Each position shows a count chip (for example, "2/3", or "1/2 signup" for self-s
 Set up your [serving teams](./ministries-and-teams.md#creating-serving-teams) before creating plans. This way, you will have a ready pool of volunteers to assign from. In the position list, the team a position draws from is shown in parentheses after the position's name.
 :::
 
-### Choosing Who to Assign
+### Choosing Who to Assign {#choosing-who-to-assign}
 
 The **Assign Position** dialog helps you spread the load across your team:
 
@@ -108,7 +108,7 @@ The list puts people who are free first, then people already serving that day, t
 
 Click **Auto Assign** on the serving team page to fill every open spot from the position's Volunteer Group. Positions without a Volunteer Group are skipped. To take back the volunteers it just added, click **Undo Auto Assign**. You can also fill many plans at once from the [Plans Overview](./plans-overview.md#auto-scheduling-from-the-overview).
 
-### Scheduling Preferences
+### Scheduling Preferences {#scheduling-preferences}
 
 In the **Assign Position** dialog, click the sliders icon next to a team member to set their **Scheduling Preferences**: **Max times per month**, **Preferred service times**, and **Household scheduling** (schedule the household together, or not on the same day). [Plan validation](./plan-validation.md) warns you when an assignment goes against these preferences.
 
@@ -131,7 +131,7 @@ When a volunteer has blocked out a plan's date, a red **Unavailable** badge appe
 
 If a plan has no positions yet and there is an earlier plan of the same type, a **Copy from Previous Plan** link appears on the serving team page. Choose **Positions Only** or **Positions and Assignments** to fill the plan you have open with the previous plan's positions (and volunteers). The copy goes into the current plan; it does not create a second plan for the same date.
 
-## Plan Settings
+## Plan Settings {#plan-settings}
 
 Each plan has additional settings you can configure by clicking **Edit** next to the plan in the plan type's list, or **Edit details** at the top of the plan page. Click **Done** (or the plan's name above the form) to return to the plan. The same form has a **Delete** button that deletes the plan, including its positions, assignments, and order of service. The settings include:
 
@@ -187,7 +187,7 @@ The same **Reminders** section can also warn your ministry leaders when a plan i
 
 The leaders of the plan's ministry (the members marked as leaders of the ministry) each get one push notification and email listing the unfilled positions and the people who haven't confirmed, with a link to the plan. Nothing is sent when the plan is fully scheduled, and each plan only gets the alert once. The alert goes out at the **Time of Day** set for reminders (9:00 AM unless you change it), and it is saved separately from the volunteer reminders, so you can use either one without the other.
 
-## Associating Groups with a Plan Type
+## Associating Groups with a Plan Type {#associating-groups-with-a-plan-type}
 
 Below the plan list on the plan type page, the **Associated Groups** section lets you decide which groups can see the plans for this plan type from their member portal. This is a quick way to surface upcoming services to the right teams without giving them admin access.
 
@@ -202,7 +202,7 @@ Only groups tagged as **Standard** appear in the picker. Members of an associate
 
 If the plans are Lessons.church lessons, members of the associated group also see a **This week's lesson** card on the group page (bottom line, verse, and a question for parents). Associate a parent group here and set the filter to **Past plans only** so today's lesson is included. Volunteer teams typically use **Upcoming plans only** or **Past and upcoming plans**.
 
-## Printing Plans
+## Printing Plans {#printing-plans}
 
 You can print a plan for distribution to your team. Open the plan and click **Print** at the top of the page to generate a printable version that includes assignments and the service order. The top of the printout shows your church logo (the **Light Background Logo** from [Website > Appearance](../website/appearance.md), if you've uploaded one) with your church's name beneath it, and the plan's name, so loose pages are easy to identify. This is useful for handing out at rehearsals or posting in a common area.
 

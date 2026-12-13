@@ -62,7 +62,7 @@ You can switch a screen's mode later from **Edit** on the [Screens page](./manag
 
 The code on the **Pair this screen to a calendar** screen also works in B1 Admin. If you enter it there and pick a plan type under **Show Plans For**, the TV follows that plan type in [Plan Mode](../plan-mode/index.md) instead of a calendar. See [Pairing Your Device](../plan-mode/device-pairing.md).
 
-## Changing or Unpairing from the TV
+## Changing or Unpairing from the TV {#changing-or-unpairing-from-the-tv}
 
 Once the TV is paired, the **Pair to a calendar** row in **Settings** shows the name of the calendar it follows. Select the row to open the **This screen follows** dialog (for example **This screen follows Lobby**), which has three options:
 

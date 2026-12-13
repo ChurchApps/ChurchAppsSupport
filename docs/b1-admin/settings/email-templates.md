@@ -32,7 +32,7 @@ Email Templates let you save reusable email content -- a welcome message, an eve
 4. Write the **Body** using the rich text editor.
 5. Click **Save**.
 
-## Merge Fields
+## Merge Fields {#merge-fields}
 
 Click a merge field chip above the Subject or Body to insert it at your cursor -- click into the text where you want the field first, then click the chip. Your cursor stays in place, so you can keep typing right after the inserted field. If you click a Body chip without first clicking into the body, the field is added at the end of the body. When the email is sent, each merge field is replaced with the recipient's actual information:
 
@@ -45,7 +45,7 @@ Click a merge field chip above the Subject or Body to insert it at your cursor -
 `{{donorNumber}}` is filled in when a template is sent by a [workflow](../serving/workflows.md#sending-email) **Send Email** or **Send Text** action, or in a text to a single person from their record. In other emails and texts, such as messages to a whole group, it is left blank.
 :::
 
-### Gift merge fields
+### Gift merge fields {#gift-merge-fields}
 
 These fields fill in only when the email is sent by a [workflow](../serving/workflows.md#sending-email) that a **Donation · Created** trigger started. In any other email they are left blank.
 
@@ -54,7 +54,7 @@ These fields fill in only when the email is sent by a [workflow](../serving/work
 - `{{fund}}` -- The fund or funds the gift went to
 - `{{receipt}}` -- A gift summary: the date and method, a row for each fund with its amount, and the total. Use it to send the donor a receipt in the same email as your thank-you. It is only offered for the body, not the subject.
 
-## Text Templates
+## Text Templates {#text-templates}
 
 A template with the **Text** category is a plain-text message for texting rather than an email:
 

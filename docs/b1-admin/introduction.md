@@ -70,7 +70,7 @@ The search can also start common tasks. Type what you want to do and select it:
 
 The actions you see depend on your permissions.
 
-### Quick Actions
+### Quick Actions {#quick-actions}
 
 The last group in the Jump menu is **Quick Actions** -- the setup shortcuts that used to appear on the Dashboard. Expand it to find steps such as **Add Your Church Logo**, **Create Your First Webpage**, **Set Up Online Giving**, **Create Your First Group**, and **Invite Team Members**. Setup actions open their quick setup wizard the first time; once you have set that feature up, they take you to its page instead.
 

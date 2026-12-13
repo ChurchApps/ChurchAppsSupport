@@ -58,7 +58,7 @@ If you assigned the group to a service time in the previous step, also use the *
 If a group meets outside of a regular service -- like a midweek small group that tracks its own attendance -- you can leave it as an unscheduled group. It will still appear in the **Group Attendance** report for attendance reporting.
 :::
 
-## Setting a Check-in Schedule
+## Setting a Check-in Schedule {#setting-a-check-in-schedule}
 
 Each service time can have an optional check-in schedule so that [self check-in](check-in.md) opens and closes on its own each week. Without a schedule, check-in for that service time stays available at any time (as long as the room isn't closed for other reasons, such as being full).
 

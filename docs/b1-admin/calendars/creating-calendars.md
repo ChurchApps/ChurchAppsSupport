@@ -32,7 +32,7 @@ Creating a calendar in B1 Admin lets you build a curated view of events by conne
 
 To rename or delete a calendar later, hover over its row on the Calendars page and click **Edit** (or click **Edit** on the calendar's detail page).
 
-## The Calendar Detail Page
+## The Calendar Detail Page {#the-calendar-detail-page}
 
 After creating a calendar, click its name (or hover over its row and click **Manage Events**) to open the detail page. This page has two main areas:
 

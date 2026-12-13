@@ -44,7 +44,7 @@ A session represents one occurrence of a group meeting -- for example, your K--3
 6. Select the **Session Date** -- this can be today, a past date, or a future date.
 7. Click **Save**.
 
-### Adding Sessions for Every Class in a Service Time
+### Adding Sessions for Every Class in a Service Time {#adding-sessions-for-every-class-in-a-service-time}
 
 If other groups meet at the same service time (for example, all of your children's classes at Sunday 9:00 AM), you can create their sessions in one step instead of visiting each group.
 
@@ -133,7 +133,7 @@ Groups with no one marked present for that date show a **Not entered** chip and 
 Pair this with **Print All Classes** and [adding sessions for every class in a service time](#adding-sessions-for-every-class-in-a-service-time): create the sessions, hand out roll sheets, then use **Who Still Needs Attendance** to see which sheets haven't been entered yet.
 :::
 
-## Printing a Roll Sheet
+## Printing a Roll Sheet {#printing-a-roll-sheet}
 
 A roll sheet is a printable class list that teachers can mark by hand and give back to you to enter later. Each sheet shows your church logo (the **Light Background Logo** from [Website > Appearance](../website/appearance.md), if you've uploaded one) with the church name beneath it, the class, a large **Date** line under the class name, and the service time. Members are listed in two columns (read down the left column, then the right) so more names fit on a page, and every member has **Present** and **Absent** boxes. There are blank lines for visitors and a **Teacher / Notes** area.
 
@@ -143,7 +143,7 @@ A roll sheet is a printable class list that teachers can mark by hand and give b
 
 The sheet opens in a new tab and your browser's print dialog appears automatically.
 
-## Exporting Attendance to a Spreadsheet
+## Exporting Attendance to a Spreadsheet {#exporting-attendance-to-a-spreadsheet}
 
 You can download a record of the session as a CSV file to use in Excel, Numbers, or Google Sheets.
 
