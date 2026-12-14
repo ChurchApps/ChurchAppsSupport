@@ -23,8 +23,8 @@ Die Seite Dateien ist die zentrale Ablage für alle Medien und Dokumente, die au
 ## Dateien hochladen {#uploading-files}
 
 1. Öffnen Sie in B1 Admin das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu) (die Suchleiste oben links), klappen Sie **Website** auf und klicken Sie auf **Dateien**.
-2. Klicken Sie oben auf der Seite auf **Dateien hochladen** oder im Bereich **Dateien hochladen** rechts auf **Datei auswählen** und wählen Sie eine Datei von Ihrem Computer.
-3. Die Datei wird hochgeladen, sobald Sie sie auswählen (ein Fortschrittsbalken zeigt größere Uploads), und erscheint in der Dateitabelle. Eine einzelne Datei darf bis zu 25 MB groß sein; eine größere wird mit einem Upload-Fehler abgelehnt.
+2. Klicken Sie oben auf der Seite auf **Dateien hochladen** oder im Bereich **Dateien hochladen** rechts auf **Datei auswählen** und wählen Sie eine oder mehrere Dateien von Ihrem Computer.
+3. Die Dateien werden hochgeladen, sobald Sie sie auswählen, eine nach der anderen (ein Fortschrittsbalken zeigt die gerade gesendete Datei), und erscheinen in der Dateitabelle. Schlägt eine fehl, etwa weil der Speicher voll ist, bricht der Upload dort mit dem Namen der Datei und dem Grund ab; bereits gesendete Dateien bleiben in der Tabelle, und die übrigen bleiben aufgelistet, damit Sie es erneut versuchen können. Eine einzelne Datei darf bis zu 25 MB groß sein; eine größere wird mit einem Upload-Fehler abgelehnt.
 
 Der Bereich Dateien hochladen zeigt außerdem, wie viel Speicher Sie belegen. 100 MB sind kostenlos enthalten; ist dieser Platz voll, sind die Upload-Schaltflächen ausgeblendet, bis Sie Dateien löschen oder mehr Speicher hinzufügen. Um mehr Platz zu bekommen, verbinden Sie unter **Einstellungen** im Abschnitt **Dateispeicher** Ihr eigenes Google Drive, Dropbox oder einen S3-kompatiblen Bucket. Dateien landen dann in Ihrem verbundenen Konto, und der Bereich zeigt **In Ihrem verbundenen Konto gespeichert**.
 

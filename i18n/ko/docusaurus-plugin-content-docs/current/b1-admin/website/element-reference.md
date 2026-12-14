@@ -28,6 +28,7 @@ description: "B1 Admin 페이지 편집기의 모든 요소와 각 설정: 레�
 - **Content**(내용) -- 요소 고유의 항목입니다. 각 요소마다 아래에 나열되어 있습니다.
 - **Style**(스타일) -- 요소별 간격, 크기, 테두리, 색, 글꼴 재정의입니다([Style 그룹](#style-group) 참조).
 - **Animation**(애니메이션) -- 요소가 화면에 스크롤되어 들어올 때 재생되는 효과입니다([Animation 그룹](#animation-group) 참조).
+- **Advanced**(고급) -- **CSS class**(CSS 클래스) 입력란([Advanced 그룹](#advanced-group) 참조).
 
 변경 사항을 유지하려면 패널 아래쪽의 **Save**(저장)를, 버리려면 **Cancel**(취소)을 클릭하세요. **Delete**(삭제)는 요소를 제거하며, 패널 머리글의 **Duplicate**(복제) 링크는 바로 뒤에 사본을 만듭니다. 저장하지 않은 변경 사항이 있는 상태에서 다른 요소를 클릭하면 편집기가 **Discard changes?**(변경 사항을 버릴까요?)를 묻습니다. **Keep editing**(계속 편집)이나 **Discard**(버리기)를 고르세요.
 
@@ -43,8 +44,9 @@ description: "B1 Admin 페이지 편집기의 모든 요소와 각 설정: 레�
 
 섹션을 나란히 놓인 열로 나눕니다. 각 열에 다른 요소를 놓으세요.
 
-- **Common Options**(공통 옵션) -- **Halves**(절반, 두 개의 같은 너비 열), **Thirds**(삼등분), **Quarters**(사등분), **Custom**(사용자 지정)
+- **Common Options**(공통 옵션) -- **Halves**(절반, 두 개의 같은 너비 열), **Thirds**(삼등분), **Quarters**(사등분), **Fifths**(오등분, 다섯 개의 같은 너비 열), **Custom**(사용자 지정)
 - **Custom** -- 열마다 한 행씩 있는 표입니다. 각 열의 **Width**(너비)는 페이지의 12분의 1 단위입니다(**1 - 1/12th**부터 **12 - Full**까지). **Add Column**(열 추가)이나 **Remove**(제거)를 클릭하면 열 수를 바꿀 수 있습니다. 너비의 합은 12가 되어야 합니다. 합이 12이면 표에 초록색으로 **Total: 12/12**가 표시되며, 합이 맞을 때까지 행을 저장할 수 없습니다.
+- **Make all columns the same width**(모든 열을 같은 너비로) -- **Custom**일 때 표시됩니다. 선택하면 고른 너비와 관계없이 데스크톱에서 모든 열을 같은 너비로 그립니다. 12분의 1로 똑같이 나눌 수 없는 다섯 개나 일곱 개의 열에 편리합니다.
 - **Preview**(미리 보기) -- 결과 열 너비를 보여 주는 색상 막대입니다.
 - **Show Mobile Sizes**(모바일 크기 표시) -- **Customize Mobile Layout**(모바일 레이아웃 사용자 지정) 표를 엽니다. 열마다 **Mobile Width**(모바일 너비)가 있으며, 기본값은 **12 - whole**(전체)이므로 휴대폰에서는 열이 세로로 쌓입니다. 모바일 너비의 합이 12일 필요는 없습니다. 예를 들어 6으로 설정한 두 열은 휴대폰에서도 나란히 놓입니다.
 - **Show Mobile Order**(모바일 순서 표시) -- **Customize Mobile Order**(모바일 순서 사용자 지정) 표를 엽니다. 각 열에 **Mobile Order**(모바일 순서) 위치를 정할 수 있습니다. 예를 들어 데스크톱에서는 오른쪽에 있는 사진 열을 휴대폰에서는 텍스트 위에 보여 줄 수 있습니다.
@@ -172,10 +174,14 @@ description: "B1 Admin 페이지 편집기의 모든 요소와 각 설정: 레�
 
 - **Text**(텍스트) -- 버튼의 라벨입니다. 버튼에 URL은 있는데 텍스트가 없으면 접근성 검사기가 경고합니다.
 - **URL** -- 이동할 곳입니다(`/visit` 같은 페이지 경로나 전체 주소).
-- **Variant**(변형) -- **Contained**(채움) 또는 **Outlined**(테두리)
+- **Variant**(변형) -- **Contained**(채움), **Outlined**(테두리), 또는 **Text only**(텍스트만, 배경과 테두리 없음)
 - **Color**(색) -- **Primary**(기본), **Secondary**(보조), **Error**(오류), **Warning**(경고), **Info**(정보), **Success**(성공) 중 하나이며, [팔레트의 의미 색상](./appearance.md#color-palette)에서 가져옵니다.
+- **Shape**(모양) -- **Theme default**(테마 기본값), **Square**(사각형), **Rounded**(둥근 모서리), 또는 **Pill**(알약형)
+- **Alignment**(정렬) -- **Default**(기본값), **Left**(왼쪽), **Center**(가운데), 또는 **Right**(오른쪽), 열 안에서의 정렬입니다.
+- **Choose icon**(아이콘 선택) -- 아이콘 선택기에서 라벨 옆에 아이콘을 추가합니다. **No icon**(아이콘 없음)을 누르면 제거됩니다.
 - **Open in new tab**(새 탭에서 열기)
 - **Full Width**(전체 너비) -- 버튼을 열 전체로 늘립니다.
+- **Second button (optional)**(두 번째 버튼, 선택 사항) -- 첫 번째 버튼 옆에 표시되는 두 번째 버튼의 **Text**(텍스트)와 **URL**입니다. 색과 모양은 첫 번째 버튼과 같습니다. 둘 중 하나를 입력하면 자체 **Variant**(기본값은 **Outlined**), **Choose icon**, **Open in new tab**도 고를 수 있습니다. 단일 버튼으로 쓰려면 둘 다 비워 두세요.
 
 ## Media(미디어) {#media}
 
@@ -372,6 +378,10 @@ description: "B1 Admin 페이지 편집기의 모든 요소와 각 설정: 레�
 - **On Show Speed**(표시 시 속도) -- **Slow**(느리게), **Normal**(보통), **Fast**(빠르게)
 
 애니메이션 양식의 **Update**(업데이트)를 클릭해 적용한 다음, 요소를 **Save**(저장)하세요.
+
+## Advanced 그룹 {#advanced-group}
+
+모든 요소에는 **CSS class**(CSS 클래스) 입력란 하나가 있는 **Advanced**(고급) 그룹이 있습니다. 공백으로 구분한 클래스 이름이 사이트의 요소에 추가됩니다. 요소 하나, 또는 같은 클래스를 공유하는 여러 요소를 **Style** 그룹이 제공하지 않는 방식으로 꾸미려면 [모양](./appearance.md#custom-css-and-javascript)의 **Custom CSS**에 해당 규칙을 작성하세요. 섹션에도 같은 **CSS class** 입력란이 있습니다([섹션 스타일](./page-editor.md#section-styles) 참조).
 
 ## 관련 문서
 

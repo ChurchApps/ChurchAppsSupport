@@ -56,7 +56,7 @@ FreePlay laster også ned gjeldende plan i bakgrunnen hver gang appen starter, s
 - **Planen kunne ikke lastes** med **Sørg for at en plan er planlagt for denne planttypen** betyr at B1 Admin ikke har en gjeldende plan for den planttypen. Planlegg en, og velg deretter **Prøv igjen**.
 - **Du er frakoblet** (**Internettilgang er for øyeblikket utilgjengelig**) betyr at TV-en ikke kan nå internett. Hvis planen ble lastet ned tidligere, trykk på **Spill av nedlastet innhold** for å spille den likevel. Se [Feilsøking i FreePlay](../getting-started/troubleshooting.md#the-tv-says-youre-offline).
 
-## Koble til B1.Church som leverandør
+## Koble til B1.Church som leverandør {#connecting-b1church-as-a-provider}
 
 Innholdsleverandøren B1.Church tilbyr den samme gjeldende planen uten paringskodeflyten:
 

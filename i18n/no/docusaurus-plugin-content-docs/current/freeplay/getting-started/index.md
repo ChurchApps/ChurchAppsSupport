@@ -76,7 +76,7 @@ Sidepanelet lister, fra topp til bunn:
 
 Bare elementene som gjelder for denne TV-en vises. En TV uten plan, uten kunngjøringsmappe og uten tilkoblede leverandører viser bare logoen og **Settings**. En leverandør der bryteren **Browse Library** er slått av i sine [leverandørinnstillinger](../content-providers/connecting-providers.md#provider-settings), utelates fra listen **Browse**.
 
-## Innstillingsskjermen
+## Innstillingsskjermen {#the-settings-screen}
 
 Velg **Settings** nederst i sidepanelet for å åpne den. Den har fem rader:
 

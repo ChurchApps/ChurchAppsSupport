@@ -102,7 +102,7 @@ Style Settings पैनल में **Site Footer** पर क्लिक क
 ## कस्टम CSS और JavaScript {#custom-css-and-javascript}
 
 1. Style Settings पैनल में **CSS & Javascript** पर क्लिक करें।
-2. उन्नत अनुकूलन के लिए डिफ़ॉल्ट स्टाइल ओवरराइड करने हेतु **Custom CSS** जोड़ें।
+2. उन्नत अनुकूलन के लिए डिफ़ॉल्ट स्टाइल ओवरराइड करने हेतु **Custom CSS** जोड़ें। किसी एक सेक्शन या एलिमेंट को लक्षित करने के लिए, [पेज एडिटर](./page-editor.md#section-styles) में उसे एक **CSS class** दें और यहाँ उस क्लास के लिए नियम लिखें।
 3. ट्रैकिंग कोड या अन्य स्क्रिप्ट के लिए **Custom HTML** जोड़ें।
 4. तैयार स्निपेट के लिए **Common CSS Examples** और **Common JavaScript Examples** अनुभाग उपयोग करें, फिर **Save Changes** पर क्लिक करें।
 

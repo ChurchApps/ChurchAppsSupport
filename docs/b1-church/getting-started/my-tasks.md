@@ -28,6 +28,8 @@ Your open cards and tasks show in three places, always newest first:
 - **Me** -- a **My cards** section and a **My tasks** section, each with its three newest items and an **All cards** / **All tasks** link.
 - **My tasks** (`/mobile/myTasks`) -- the full list, with a **Cards** section and a **Tasks** section. Tap **Back to Me** to return.
 
+When a workflow card is assigned to you, you also get an email headed **Card assigned:** with the card's workflow, step, and due date. Its **Open card** button opens that card here. You can turn these emails off under **Tasks & Follow-Ups** in [Notification Preferences](./notification-preferences.md).
+
 Each row shows the item's title (or, for a task without a title, the person it is about, or the group for a task assigned to a group). A card's row shows its due date ("Due" and the date) and a badge when it is **Overdue** or **Snoozed**; a task's row shows who it is about.
 
 When a notification arrives about a task or card -- a new assignment, or a new note on one -- tapping it opens **My tasks** with that item already open, whether you tap it in your inbox or as a push notification. If the notification is about a task that isn't on your list, such as one you created for someone else, it opens that task in B1 Admin instead.

@@ -22,7 +22,7 @@ Cet écran apparaît dans le [mode Plan](../plan-mode/index.md) lorsque FreePlay
 Téléchargez le contenu de la semaine lorsque le bâtiment dispose d'une bonne connexion. Tout ce que vous téléchargez se lit sans Internet le dimanche. Voir [Téléchargements et stockage](./downloads-and-storage.md).
 :::
 
-## « Échec du chargement de la vidéo » ou « Échec du chargement de l'image »
+## « Échec du chargement de la vidéo » ou « Échec du chargement de l'image » {#video-failed-to-load-or-image-failed-to-load}
 
 Pendant la lecture, un fichier qui ne s'ouvre pas affiche ce message avec **Passage à l'élément suivant...** pendant quelques secondes, puis FreePlay passe tout seul à la suite. Une vidéo qui ne démarre pas dans les 15 secondes est traitée de la même façon.
 
@@ -81,7 +81,7 @@ Quelqu'un a dissocié l'écran dans FreePlay Admin, ou son association a été s
 - Un téléviseur associé à un calendrier s'ouvre toujours sur le lecteur planifié, et y revient chaque fois que FreePlay repasse au premier plan. Pour parcourir du contenu à la place, appuyez sur **Sélectionner** dans le lecteur et choisissez **Parcourir le contenu**. Voir [Lecture planifiée sur le téléviseur](../scheduled-mode/scheduled-playback.md)
 - Un téléviseur non associé s'ouvre sur la bibliothèque du premier fournisseur connecté, ou sur l'écran **Fournisseurs** lorsque rien n'est connecté
 
-## Trouver votre version de FreePlay
+## Trouver votre version de FreePlay {#finding-your-freeplay-version}
 
 Le support peut vous demander quelle version de FreePlay un téléviseur utilise. Ouvrez **Paramètres > Fournisseurs**. La version s'affiche en haut à droite de l'écran **Fournisseurs**, par exemple **v1.5.1**. En mode Plan, l'écran de téléchargement du plan l'affiche également. Pour un téléviseur associé à un calendrier, FreePlay Admin indique **Version de l'application** dans la section **Appareil** de l'écran.
 

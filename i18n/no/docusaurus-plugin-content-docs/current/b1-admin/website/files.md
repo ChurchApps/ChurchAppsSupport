@@ -23,8 +23,8 @@ Siden Filer er det sentrale lageret for all media og alle dokumenter som brukes 
 ## Laste opp filer {#uploading-files}
 
 1. I B1 Admin åpner du [Hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu) (søkefeltet øverst til venstre), utvider **Nettside** og klikker på **Filer**.
-2. Klikk på **Last opp filer** øverst på siden, eller på **Velg fil** i panelet **Last opp filer** til høyre, og velg en fil fra datamaskinen din.
-3. Filen lastes opp med en gang du velger den (en fremdriftslinje viser større opplastinger), og vises i filtabellen. En enkelt fil kan være opptil 25 MB; en større fil avvises med en opplastingsfeil.
+2. Klikk på **Last opp filer** øverst på siden, eller på **Velg fil** i panelet **Last opp filer** til høyre, og velg én eller flere filer fra datamaskinen din.
+3. Filene lastes opp med en gang du velger dem, én etter én (en fremdriftslinje viser filen som sendes), og vises i filtabellen. Hvis en fil mislykkes, for eksempel fordi lagringsplassen er full, stopper opplastingen der, med filens navn og årsaken. Filer som allerede er sendt, forblir i tabellen, og de resterende vises fortsatt i listen, slik at du kan prøve igjen. En enkelt fil kan være opptil 25 MB; en større fil avvises med en opplastingsfeil.
 
 Panelet Last opp filer viser også hvor mye lagringsplass du bruker. 100 MB er gratis; når den er full, skjules opplastingsknappene til du sletter filer eller legger til plass. For å få mer kobler du til din egen Google Drive, Dropbox eller S3-kompatibel bøtte under **Innstillinger**, i delen **Fillagring**. Filer går da til din tilkoblede konto, og panelet viser **Lagret i din tilkoblede konto**.
 

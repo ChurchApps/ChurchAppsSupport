@@ -37,7 +37,7 @@ B1 Admin si integra con **Stripe**, **Kingdom Funding** e **Paystack** (per le c
 La tua Secret Key di Stripe viene mostrata una sola volta. Copiala in un luogo sicuro prima di lasciare la dashboard di Stripe. Se la perdi, dovrai generarne una nuova.
 :::
 
-## Scegliere la valuta
+## Scegliere la valuta {#choosing-your-currency}
 
 Dopo aver selezionato Stripe come provider, accanto alle tue chiavi API compare un menu a tendina **Valuta**. Scegli la valuta che corrisponde alla valuta di regolamento del tuo account Stripe, così le donazioni vengono addebitate correttamente.
 
@@ -65,7 +65,7 @@ Google Pay non richiede alcuna configurazione. Apple Pay richiede che il dominio
 
 I donatori nella pagina pubblica delle donazioni possono spuntare **Dona in forma anonima**. Un'offerta anonima viene registrata senza alcun donatore associato, va comunque al fondo scelto dal donatore e compare come **Anonimo** nei tuoi lotti e nei report. L'email del donatore è comunque richiesta così la ricevuta può essere inviata, ma non viene creato alcun profilo persona. Le donazioni anonime sono solo una tantum e non compaiono in nessun estratto conto delle donazioni.
 
-## Donazioni ricorrenti non riuscite
+## Donazioni ricorrenti non riuscite {#failed-recurring-gifts}
 
 Quando un'offerta ricorrente su Stripe o Kingdom Funding non riesce (ad esempio per una carta scaduta o rifiutata), l'addebito non riuscito compare in **Donazioni > Donazioni non riuscite** con il donatore, l'importo, la data e il motivo fornito dal gateway. Clicca su **Riprova** per ritentare l'addebito una volta che il donatore ha aggiornato il suo metodo di pagamento.
 
@@ -100,7 +100,7 @@ Questo controllo funziona per Stripe, Kingdom Funding e Paystack. Per PayPal, B1
 
 La tua pagina delle donazioni è ora attiva. I membri possono visitarla all'indirizzo `yoursubdomain.b1.church/donate`.
 
-## Condividere il tuo link per le donazioni
+## Condividere il tuo link per le donazioni {#sharing-your-giving-link}
 
 Per trovare il tuo URL per le donazioni, vai su **B1 Admin** e clicca sull'icona **Impostazioni** per vedere il tuo sottodominio. Il link alle donazioni segue questo formato:
 
@@ -110,7 +110,7 @@ Condividi questo link sul tuo sito web, nelle email o nel bollettino così i mem
 
 Puoi anche cliccare su **Link alla pagina delle donazioni** in cima a **Donazioni > Fondi** per copiare questo link oppure scaricarlo come codice QR (**Scarica PNG**).
 
-### Link con un fondo e un importo preimpostati
+### Link con un fondo e un importo preimpostati {#links-with-a-preset-fund-and-amount}
 
 Per indirizzare subito i donatori a un fondo specifico, vai su **Donazioni > Fondi** e clicca su **Link per donare** nel fondo. Facoltativamente inserisci un importo, poi copia il link. La finestra mostra anche un codice QR per lo stesso link; clicca su **Scarica PNG** per salvarlo per un bollettino, una diapositiva o un poster. Quando un donatore apre il link o scansiona il codice, il fondo e l'importo sono già selezionati nella pagina delle donazioni. Il link ha questa forma:
 
@@ -118,7 +118,7 @@ Per indirizzare subito i donatori a un fondo specifico, vai su **Donazioni > Fon
 
 Gli stessi parametri funzionano nell'elemento **Link per donare** del costruttore di siti web.
 
-### Link che partono da una donazione ricorrente
+### Link che partono da una donazione ricorrente {#links-that-start-on-a-recurring-gift}
 
 Sia la finestra **Link per donare** sia **Link alla pagina delle donazioni** hanno una casella **Inizia come donazione ricorrente**. Spuntala e il link (e il suo codice QR) riceve `recurring=1`, ad esempio:
 

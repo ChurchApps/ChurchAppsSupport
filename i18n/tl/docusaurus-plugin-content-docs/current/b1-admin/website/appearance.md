@@ -102,7 +102,7 @@ Ang card na **Redirects & analytics** (sa ibaba ng Style Settings) ay naglalaman
 ## Custom CSS at JavaScript {#custom-css-and-javascript}
 
 1. I-click ang **CSS & Javascript** sa panel na Style Settings.
-2. Magdagdag ng **Custom CSS** para i-override ang mga karaniwang style para sa advanced na pag-customize.
+2. Magdagdag ng **Custom CSS** para i-override ang mga karaniwang style para sa advanced na pag-customize. Para i-target ang isang section o element, bigyan ito ng **CSS class** sa [page editor](./page-editor.md#section-styles) at isulat dito ang rule para sa class na iyon.
 3. Magdagdag ng **Custom HTML** para sa mga tracking code o iba pang script.
 4. Gamitin ang mga seksyong **Common CSS Examples** at **Common JavaScript Examples** para sa mga handang snippet, pagkatapos i-click ang **Save Changes**.
 

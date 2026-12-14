@@ -83,7 +83,7 @@ Per riorganizzare la libreria in un solo passaggio -- ad esempio dopo un'importa
 
 Un messaggio come "Spostate 3 predicazioni in Servizi di Pasqua" conferma lo spostamento, la colonna **Playlist** si aggiorna e la selezione si azzera. Se lo spostamento non riesce, compare "Alcune predicazioni non è stato possibile spostarle. Riprova." e le predicazioni restano selezionate così puoi riprovare. Gli URL di diretta permanenti non hanno casella di controllo e non possono essere spostati in questo modo.
 
-## Dettagli della predicazione
+## Dettagli della predicazione {#sermon-details}
 
 Ogni predicazione può includere:
 
@@ -96,7 +96,7 @@ Ogni predicazione può includere:
 - **Descrizione** -- Un riepilogo del contenuto della predicazione.
 - **URL del file audio (per il podcast)** -- Un link diretto a **un** file MP3 o M4A per questa predicazione. Questo non è il posto per l'indirizzo di un feed podcast; un feed incollato qui non verrà riprodotto. Per importare un intero podcast, usa [Importazione in blocco](./bulk-import.md#importing-podcast-episodes). Puoi incollare un URL oppure, una volta salvata la predicazione, fare clic su **Carica audio** per caricare un file MP3 o M4A (fino a 25 MB) e compilare automaticamente la casella, quindi fare clic su **Salva**. Le predicazioni con questo campo (o con un link diretto a un file video) impostato sono incluse nel tuo [feed podcast](./podcast-feed.md), e i membri vedono **Ascolta** e **Scarica audio** nell'app.
 
-## Collegarsi all'ultima predicazione
+## Collegarsi all'ultima predicazione {#linking-to-the-latest-sermon}
 
 Il tuo sito web della chiesa ha un link che apre sempre la tua predicazione più recente: `/sermons/latest` (ad esempio `https://tuachiesa.b1.church/sermons/latest`). Porta alla predicazione pubblica con la **Data di pubblicazione** più recente, così puoi inserirlo una volta in un menu di navigazione, in una newsletter o in una firma email e non aggiornarlo mai. Se non ci sono predicazioni, apre la pagina Predicazioni. Vedi [Predicazioni](../../b1-church/content/sermons.md#browsing-sermons-on-the-website) per ciò che vedono i visitatori.
 

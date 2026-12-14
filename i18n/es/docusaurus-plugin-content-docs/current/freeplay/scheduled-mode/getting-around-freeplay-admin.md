@@ -48,7 +48,7 @@ El encabezado tiene un menú con las cuatro páginas principales:
 
 El cuadro de búsqueda del encabezado muestra dónde está, por ejemplo **Screens › Lobby left**. Haga clic en el logotipo de FreePlay junto a él para volver a **Screens**.
 
-## La paleta de comandos
+## La paleta de comandos {#the-command-palette}
 
 El cuadro de búsqueda del encabezado es una paleta de comandos. Ábrala haciendo clic en él, presionando **Ctrl+K** (**⌘K** en una Mac), o presionando **/** cuando no esté escribiendo en un campo. Luego escriba unas letras y presione **Enter**, o use las flechas del teclado:
 

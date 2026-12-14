@@ -173,11 +173,12 @@ B1 पेज एडिटर एक दृश्य ड्रैग-एंड-�
 किसी सेक्शन पर क्लिक करें (या उसके **Section settings** बटन पर) ताकि **Edit Section** पैनल खुले। आप ये सेट कर सकते हैं:
 
 - **ID** -- सेक्शन के लिए एक वैकल्पिक एंकर नाम, जैसे `staff`। फिर आगंतुक `/about#staff` जैसे लिंक से सीधे उस तक जा सकते हैं, और नेविगेशन लिंक भी उसी तरह उसकी ओर इंगित कर सकता है।
+- **CSS class** -- सेक्शन के लिए वैकल्पिक, स्पेस से अलग किए गए क्लास नाम, जिन्हें आप [Appearance](./appearance.md#custom-css-and-javascript) के अंतर्गत **Custom CSS** में स्टाइल कर सकते हैं।
 - **Current Colors** -- एक नमूना दिखाता है कि सेक्शन के वर्तमान पृष्ठभूमि और टेक्स्ट रंग क्या हैं। **Suggested** टैब पर, आपके [पैलेट](./appearance.md#color-palette) से बने रंग संयोजनों में से कोई एक क्लिक करें; केवल पर्याप्त कंट्रास्ट वाले जोड़े दिए जाते हैं, और मेल खाता लिंक रंग आपके लिए चुना जाता है। **Custom** टैब पर, **Background Type** सेट करें -- **Color** (एक रंग चुनने वाला, ग्रे की पंक्ति, आपके पैलेट के स्वैच, या **Background** में टाइप किया मान), **Image** (अपनी गैलरी से **Select photo**), या **Youtube Video** (**Youtube ID** दर्ज करें) -- और अपने पैलेट के स्वैच से **Heading Color**, **Text Color**, और **Link Color** चुनें। छवि पृष्ठभूमि के साथ, **Focal Point** सेट करने के लिए छवि पर क्लिक करें (वह भाग जो छवि क्रॉप होने पर दिखता रहता है), और टेक्स्ट पठनीय रखने के लिए **Background Opacity** (0 से 1) और **Overlay Color** से छवि पर रंग चढ़ाएँ।
 - **Visibility** -- **Hide on desktop** या **Hide on mobile**।
 - **Styles** -- **All**, **Desktop Only**, या **Mobile Only** के लिए प्रति-सेक्शन border, color, font, height, line height, margin, padding, और width के ओवरराइड (देखें [एक सेक्शन या एलिमेंट के लिए स्टाइल](#styles-for-one-section-or-element))।
 - **Animations** -- **On Show Animation** और **On Show Speed**, जब सेक्शन स्क्रॉल होकर दिखता है (वही विकल्प जो एलिमेंट के लिए हैं; देखें [Animation group](./element-reference.md#animation-group))।
-- **Shape Dividers** -- एक **Top Divider** और **Bottom Divider**। एक **Shape** चुनें (**None**, **Wave**, **Waves**, **Slant**, **Curve**, **Triangle**, या **Peaks**), फिर उसका **Color**, पिक्सेल में **Height** (डिफ़ॉल्ट 60), और उसे पलटने के लिए **Flip Horizontally**।
+- **Shape Dividers** -- एक **Top Divider** और **Bottom Divider**। एक **Shape** चुनें (**None**, **Wave**, **Waves**, **Slant**, **Curve**, **Triangle**, या **Peaks**), फिर उसका **Color**, एक **Style** -- **Filled shape** (डिफ़ॉल्ट, एक ठोस पट्टी) या **Lines** (आकार का किनारा पतली रेखाओं के रूप में, अंतिम रेखा के लिए **Accent line color** के साथ), पिक्सेल में **Height** (डिफ़ॉल्ट 60), और उसे पलटने के लिए **Flip Horizontally**।
 
 **Save** पर क्लिक करके अपने बदलाव लागू करें, या **Cancel** से उन्हें छोड़ें। पैनल के शीर्ष पर **Duplicate** (नीचे उसकी प्रति बनाता है) और **Convert To** भी हैं, जो सेक्शन को एक नए [पुन: उपयोग योग्य सेक्शन ब्लॉक](./blocks.md) में कॉपी करता है, ब्लॉक को नाम देने के बाद। **Delete** सेक्शन और उसमें मौजूद सब कुछ हटा देता है।
 
@@ -185,7 +186,7 @@ B1 पेज एडिटर एक दृश्य ड्रैग-एंड-�
 
 ### एलिमेंट सेटिंग्स {#element-settings}
 
-किसी भी एलिमेंट पर क्लिक करें ताकि उसका **Edit Element** पैनल खुले। अधिकांश एलिमेंट में तीन समूह होते हैं -- **Content** (एलिमेंट के अपने फ़ील्ड), **Style** (spacing, size, border, color, और font ओवरराइड), और **Animation** -- साथ ही शीर्ष पर **Hide on desktop** और **Hide on mobile** स्विच। अपने बदलाव रखने के लिए **Save** पर क्लिक करें। हर एलिमेंट के **Content** फ़ील्ड [एलिमेंट संदर्भ](./element-reference.md) में सूचीबद्ध हैं।
+किसी भी एलिमेंट पर क्लिक करें ताकि उसका **Edit Element** पैनल खुले। अधिकांश एलिमेंट में तीन समूह होते हैं -- **Content** (एलिमेंट के अपने फ़ील्ड), **Style** (spacing, size, border, color, और font ओवरराइड), और **Animation** -- इनके अलावा एक **Advanced** समूह जिसमें **CSS class** बॉक्स है, साथ ही शीर्ष पर **Hide on desktop** और **Hide on mobile** स्विच। अपने बदलाव रखने के लिए **Save** पर क्लिक करें। हर एलिमेंट के **Content** फ़ील्ड [एलिमेंट संदर्भ](./element-reference.md) में सूचीबद्ध हैं।
 
 ### एक सेक्शन या एलिमेंट के लिए स्टाइल {#styles-for-one-section-or-element}
 

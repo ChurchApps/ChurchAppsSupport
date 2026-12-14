@@ -83,7 +83,7 @@ Para muling ayusin ang iyong library sa isang pagkakataon -- halimbawa, pagkatap
 
 Kinukumpirma ng mensaheng tulad ng "Moved 3 sermons to Easter Services" ang paglipat, ina-update ang column na **Playlist**, at nawawala ang pagpili. Kung mabigo ang paglipat, lilitaw ang "Some sermons could not be moved. Please try again." at mananatiling napili ang mga sermon para maulit mo ang pagsubok. Ang mga permanent live URL ay walang checkbox at hindi maaaring ilipat sa ganitong paraan.
 
-## Mga Detalye ng Sermon
+## Mga Detalye ng Sermon {#sermon-details}
 
 Ang bawat entry ng sermon ay maaaring maglaman ng:
 
@@ -96,7 +96,7 @@ Ang bawat entry ng sermon ay maaaring maglaman ng:
 - **Description** -- Buod ng nilalaman ng sermon.
 - **Audio File URL (for podcast)** -- Direktang link sa **isang** MP3 o M4A file para sa sermon na ito. Hindi ito ang lugar para sa address ng podcast feed; hindi tutugtog ang feed na ipapaste dito. Para mag-import ng buong podcast, gamitin ang [Bulk Import](./bulk-import.md#importing-podcast-episodes). Maaari mong i-paste ang URL, o pagkatapos ma-save ang sermon, i-click ang **Upload Audio** para mag-upload ng MP3 o M4A file (hanggang 25 MB) at awtomatikong mapupunan ang kahon, pagkatapos i-click ang **Save**. Ang mga sermon na may nakatakdang field na ito (o direktang link ng video file) ay isinasama sa iyong [podcast feed](./podcast-feed.md), at makikita ng mga miyembro ang **Listen** at **Download audio** sa mga ito sa app.
 
-## Pag-link sa Pinakabagong Sermon
+## Pag-link sa Pinakabagong Sermon {#linking-to-the-latest-sermon}
 
 May link ang website ng iyong simbahan na laging nagbubukas ng pinakabago mong sermon: `/sermons/latest` (halimbawa, `https://yourchurch.b1.church/sermons/latest`). Dinadala nito ang bisita sa pampublikong sermon na may pinakahuling **Publish Date**, kaya maaari mo itong ilagay sa navigation menu, newsletter, o email signature nang isang beses at hindi na kailangang i-update. Kung walang sermon, bubuksan nito ang pahinang Sermons. Tingnan ang [Sermons](../../b1-church/content/sermons.md#browsing-sermons-on-the-website) para sa nakikita ng mga bisita.
 

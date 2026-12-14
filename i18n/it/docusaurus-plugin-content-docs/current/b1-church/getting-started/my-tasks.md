@@ -28,6 +28,8 @@ Le tue schede e i tuoi compiti aperti compaiono in tre punti, sempre dal più re
 - **Io** -- una sezione **Le mie schede** e una sezione **I miei compiti**, ciascuna con i tre elementi più recenti e un link **Tutte le schede** / **Tutti i compiti**.
 - **I miei compiti** (`/mobile/myTasks`) -- l'elenco completo, con una sezione **Schede** e una sezione **Compiti**. Tocca **Torna a Io** per tornare indietro.
 
+Quando a te viene assegnata una scheda di flusso di lavoro, ricevi anche un'email con intestazione **Scheda assegnata:** con il flusso di lavoro, il passaggio e la scadenza della scheda. Il suo pulsante **Apri scheda** apre quella scheda qui. Puoi disattivare queste email da **Compiti e follow-up** in [Preferenze di notifica](./notification-preferences.md).
+
 Ogni riga mostra il titolo dell'elemento (oppure, per un compito senza titolo, la persona a cui si riferisce o il gruppo, per un compito assegnato a un gruppo). La riga di una scheda mostra la sua scadenza ("Scadenza" e la data) e un distintivo quando è **Scaduta** o **Posticipata**; la riga di un compito mostra di chi si tratta.
 
 Quando arriva una notifica su un compito o una scheda -- una nuova assegnazione, oppure una nuova nota su uno di essi -- toccarla apre **I miei compiti** con quell'elemento già aperto, sia che tu la tocchi nella tua casella di posta sia che arrivi come notifica push. Se la notifica riguarda un compito che non è nella tua lista, come uno che hai creato per qualcun altro, si apre quel compito in B1 Admin.

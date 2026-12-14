@@ -84,7 +84,7 @@ Når et program er satt til **Teacher paced**, går bildelysbilder ikke videre a
 
 En leksjon med lærerstyrt tempo blir stående på skjermen etter planlagt sluttid, til den siste videoen er ferdig -- eller, hvis det siste elementet er et bildelysbilde, til læreren trykker **Høyrepil** for å fullføre det. Da går skjermen videre til det som er planlagt neste. Dette hindrer at en time som går over tiden blir kuttet midt i leksjonen.
 
-## Presentere fra en nettleser
+## Presentere fra en nettleser {#presenting-from-a-browser}
 
 Du kan også spille en skjerms kalender i en nettleser. I FreePlay Admin åpner du skjermen fra siden **Screens** og klikker på **Present in browser**, eller klikker på **Present** på skjermens rad. Nettleseren følger skjermens kalender på samme måte som TV-en: den bytter innhold til planlagte tidspunkter, går i løkke eller spiller én gang etter som programmet sier, og faller tilbake til kalenderens standardløkke. Leksjoner med lærerstyrt tempo venter på **→**-tasten (eller Neste-knappen), og linjen viser **Paused on last slide** når den siste er nådd.
 

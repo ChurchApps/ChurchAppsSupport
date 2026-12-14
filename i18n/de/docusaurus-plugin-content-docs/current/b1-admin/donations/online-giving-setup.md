@@ -37,7 +37,7 @@ B1 Admin lässt sich mit **Stripe**, **Kingdom Funding** und **Paystack** (für 
 Ihr Stripe Secret Key wird nur einmal angezeigt. Kopieren Sie ihn an einen sicheren Ort, bevor Sie das Stripe-Dashboard verlassen. Wenn Sie ihn verlieren, müssen Sie einen neuen Schlüssel erzeugen.
 :::
 
-## Die Währung wählen
+## Die Währung wählen {#choosing-your-currency}
 
 Nachdem Sie Stripe als Anbieter ausgewählt haben, erscheint neben Ihren API-Schlüsseln ein Auswahlmenü **Currency**. Wählen Sie die Währung, die der Abrechnungswährung Ihres Stripe-Kontos entspricht, damit Spenden korrekt belastet werden.
 
@@ -65,7 +65,7 @@ Für Google Pay ist keine Einrichtung nötig. Apple Pay setzt voraus, dass die D
 
 Spender auf der öffentlichen Giving-Seite können **Give anonymously** ankreuzen. Eine anonyme Gabe wird ohne Spender verbucht, fließt trotzdem in den vom Spender gewählten Fonds und erscheint in Ihren Stapeln und Berichten als **Anonymous**. Die E-Mail-Adresse des Spenders ist weiterhin erforderlich, damit die Quittung versendet werden kann, aber es wird kein Personendatensatz angelegt. Anonyme Gaben sind nur einmalig möglich und erscheinen in keiner Zuwendungsbestätigung.
 
-## Fehlgeschlagene wiederkehrende Gaben
+## Fehlgeschlagene wiederkehrende Gaben {#failed-recurring-gifts}
 
 Schlägt eine wiederkehrende Gabe über Stripe oder Kingdom Funding fehl (zum Beispiel wegen einer abgelaufenen oder abgelehnten Karte), erscheint die fehlgeschlagene Belastung unter **Donations > Failed Gifts** mit dem Spender, dem Betrag, dem Datum und dem Grund, den der Zahlungsdienstleister angegeben hat. Klicken Sie auf **Retry**, um die Belastung erneut zu versuchen, sobald der Spender seine Zahlungsmethode aktualisiert hat.
 
@@ -100,7 +100,7 @@ Diese Prüfung gilt für Stripe, Kingdom Funding und Paystack. Bei PayPal kann B
 
 Ihre Spendenseite ist nun online. Mitglieder erreichen sie unter `yoursubdomain.b1.church/donate`.
 
-## Ihren Spendenlink teilen
+## Ihren Spendenlink teilen {#sharing-your-giving-link}
 
 Ihre Spenden-URL finden Sie in **B1 Admin**, wenn Sie auf das Symbol **Settings** klicken; dort sehen Sie Ihre Subdomain. Ihr Spendenlink folgt diesem Format:
 
@@ -110,7 +110,7 @@ Teilen Sie diesen Link auf Ihrer Website, in E-Mails oder im Gemeindebrief, dami
 
 Sie können auch oben auf **Donations > Funds** auf **Giving Page Link** klicken, um diesen Link zu kopieren oder als QR-Code herunterzuladen (**Download PNG**).
 
-### Links mit voreingestelltem Fonds und Betrag
+### Links mit voreingestelltem Fonds und Betrag {#links-with-a-preset-fund-and-amount}
 
 Um Spender direkt zu einem bestimmten Fonds zu führen, gehen Sie zu **Donations > Funds** und klicken Sie beim Fonds auf **Giving Link**. Geben Sie optional einen Betrag ein und kopieren Sie dann den Link. Der Dialog zeigt außerdem einen QR-Code für denselben Link; klicken Sie auf **Download PNG**, um ihn für Gemeindebrief, Folie oder Plakat zu speichern. Wenn ein Spender den Link öffnet oder den Code scannt, sind Fonds und Betrag auf der Giving-Seite bereits ausgewählt. Der Link hat folgende Form:
 
@@ -118,7 +118,7 @@ Um Spender direkt zu einem bestimmten Fonds zu führen, gehen Sie zu **Donations
 
 Dieselben Parameter funktionieren im Element **Donate Link** des Website-Baukastens.
 
-### Links, die mit einer wiederkehrenden Gabe beginnen
+### Links, die mit einer wiederkehrenden Gabe beginnen {#links-that-start-on-a-recurring-gift}
 
 Die Dialoge **Giving Link** und **Giving Page Link** haben beide das Kontrollkästchen **Start as a recurring gift**. Wenn Sie es ankreuzen, erhält der Link (und sein QR-Code) den Zusatz `recurring=1`, zum Beispiel:
 

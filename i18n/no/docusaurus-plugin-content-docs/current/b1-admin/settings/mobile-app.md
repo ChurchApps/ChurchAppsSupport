@@ -35,7 +35,7 @@ Faner som konfigureres her, vises i B1-appen, som medlemmer kan [installere som 
 
 Mobilmenyen inneholder også **App Theme**, **Member portal**, **B1 CheckIn**, **Labels** og **Push Notifications**. App Theme og Member portal forklares nedenfor; se [Push-varsler](#push-notifications) for å planlegge varsler. **B1 CheckIn** inneholder innstillingene for kioskskjermen: QR-registrering av gjester, [kunngjøringen ved innsjekking](../attendance/check-in.md#check-in-announcement) som familier ser før de velger hvem de skal sjekke inn, og kioskens tema. Se [Innsjekking](../attendance/check-in.md).
 
-## Legge til en ny fane
+## Legge til en ny fane {#adding-a-new-tab}
 
 1. Klikk på knappen **Add Tab** øverst på siden.
 2. Fyll inn detaljene for fanen:
@@ -91,7 +91,7 @@ Den som skanner koden, havner på installasjonssiden for menighetens app.
 Legg QR-koden i kirkebladet eller på en lysbilde før eller etter gudstjenesten, slik at folk kan installere appen med en gang.
 :::
 
-## Innstillinger for medlemskatalog og meldinger
+## Innstillinger for medlemskatalog og meldinger {#member-directory--messaging-settings}
 
 Elementet **Member portal** i samme mobilseksjon (`/mobile/b1-mobile`, med tittelen **Portal settings**) inneholder innstillingene som styrer medlemskatalogen og private meldinger i B1.church. Du trenger tillatelsen **Edit Church Settings**. Endrer du noen av innstillingene nedenfor, klikker du på **Save** nederst på siden:
 
@@ -113,7 +113,7 @@ Elementet **Member portal** i samme mobilseksjon (`/mobile/b1-mobile`, med titte
 Fordi aldersbegrensningen bygger på fødselsdatoer, må du sørge for at fødselsdatoer er fylt inn for barn i menigheten din. Denne innstillingen hører til samme gruppe av barnesikkerhetskontroller som [sikkerhetskontrollene ved innsjekking](../attendance/checkin-safety.md).
 :::
 
-### Innloggingsmelding på startskjermen
+### Innloggingsmelding på startskjermen {#home-screen-sign-in-prompt}
 
 Besøkende som åpner appens [startskjerm](/docs/b1-church/getting-started/navigating#home) uten å logge inn, ser en kort melding -- som standard *«Sign in to see your groups, giving, and more.»* -- ved siden av en knapp **Sign In**. Innstillingene **Home screen sign-in prompt** på samme side for Member portal (`/mobile/b1-mobile`) lar deg endre den:
 
@@ -130,7 +130,7 @@ Medlemmer som åpner **Request an Event** i appen (se [Be om arrangementer og ro
 
 Klikk på **Save** for å ta endringene i bruk. Selve forespørslene behandles under [Godkjenninger i kalenderen](../calendars/approvals.md).
 
-### Fliser på startskjermen
+### Fliser på startskjermen {#home-screen-tiles}
 
 Faner som har et bilde (se **Image** under [Legge til en ny fane](#adding-a-new-tab)) vises på appens [startskjerm](/docs/b1-church/getting-started/navigating#home) som bildefliser, i en seksjon med menighetens navn som overskrift. Dette gjelder også en fane for Verse of the Day, hvis du gir den et bilde. Fanene med bilder vises også i fanelinjen.
 
@@ -147,7 +147,7 @@ I begge rullelayoutene, når det er flere fliser enn det får plass på skjermen
 
 Klikk på **Save** for å ta endringene i bruk.
 
-### Seksjoner på startskjermen
+### Seksjoner på startskjermen {#home-screen-sections}
 
 Innloggede medlemmer ser alltid sin egen oppmøtehistorikk og innsendte skjemaer på [Me-siden](/docs/b1-church/getting-started/me-page). Bryterne **Home screen sections** på samme side for Member portal (`/mobile/b1-mobile`) kan vise dem på startskjermen også:
 
@@ -178,7 +178,7 @@ Siden viser **Scheduled**-varsler (med **Edit**, **Send now** og **Cancel** på 
 
 Et varsel som er mer enn 30 minutter forsinket når B1 forsøker å sende det, merkes *Missed* og sendes ikke; et varsel som mislykkes tre ganger, viser *Failed* med feilmeldingen. Å fjerne et varsel fra listen tar det ikke tilbake fra dem som allerede har fått det. Når et push-varsel ikke har en lenke, åpner trykk på det appens varselliste for et varsel til hele menigheten, eller gruppens side for et gruppevarsel. Medlemmer som har slått av **Church Announcements** i sine [varselinnstillinger](../../b1-church/getting-started/notification-preferences.md), får ikke disse varslene, enten de går til alle eller til en gruppe.
 
-## Hvor fanene vises
+## Hvor fanene vises {#where-these-tabs-appear}
 
 Fanene du konfigurerer her, vises i **B1.church-PWA-en** som medlemmene installerer fra en hvilken som helst side på `https://yourchurchname.b1.church`. Endringer du gjør på denne siden, vises neste gang et medlem åpner appen.
 

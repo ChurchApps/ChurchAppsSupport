@@ -32,7 +32,7 @@ Criar um calendário no B1 Admin permite montar uma visão selecionada de evento
 
 Para renomear ou excluir um calendário depois, passe o mouse sobre a linha dele na página Calendários e clique em **Editar** (ou clique em **Editar** na página de detalhes do calendário).
 
-## A página de detalhes do calendário
+## A página de detalhes do calendário {#the-calendar-detail-page}
 
 Depois de criar um calendário, clique no nome dele (ou passe o mouse sobre a linha e clique em **Gerenciar eventos**) para abrir a página de detalhes. Esta página tem duas áreas principais:
 

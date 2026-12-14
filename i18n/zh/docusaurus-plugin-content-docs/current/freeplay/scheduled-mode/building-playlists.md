@@ -23,7 +23,7 @@ description: "在 FreePlay Admin 中设置已连接的内容提供方，然后�
 
 </div>
 
-## 连接提供方
+## 连接提供方 {#connecting-providers}
 
 **提供方**页面会按区段列出您的内容来源：
 

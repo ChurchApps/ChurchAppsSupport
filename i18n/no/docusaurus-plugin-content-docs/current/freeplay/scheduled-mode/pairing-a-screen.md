@@ -62,7 +62,7 @@ Du kan endre en skjermes modus senere fra **Rediger** på [Skjermer-siden](./man
 
 Koden på skjermen **Koble denne skjermen til en kalender** fungerer også i B1 Admin. Hvis du skriver den inn der og velger en plantype under **Vis planer for**, følger TV-en den plantypen i [Planmodus](../plan-mode/index.md) i stedet for en kalender. Se [Koble til enheten din](../plan-mode/device-pairing.md).
 
-## Endre eller koble fra på TV-en
+## Endre eller koble fra på TV-en {#changing-or-unpairing-from-the-tv}
 
 Når TV-en er koblet til, viser raden **Koble til en kalender** i **Innstillinger** navnet på kalenderen den følger. Velg raden for å åpne dialogen **Denne skjermen følger** (for eksempel **Denne skjermen følger Lobby**), som har tre alternativer:
 

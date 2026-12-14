@@ -57,7 +57,7 @@ When you add or edit a step, you can configure:
 - **Step Name** -- the column heading (for example, "Welcome Call" or "Awaiting Registration").
 - **Instructions** -- optional directions for whoever works the card, such as a phone script or a checklist. They appear at the top of every card on this step (see [Working the Board](#working-the-board)). Leave it blank for none. Duplicating a workflow copies each step's instructions.
 - **Due in (days)** -- automatically sets a due date when a card enters this step. Cards past their due date are flagged as **Overdue**.
-- **Default assignee** -- the person or group new cards on this step are assigned to automatically. When the default assignee is a person, they get a notification that a card has been assigned to them.
+- **Default assignee** -- the person or group new cards on this step are assigned to automatically. When the default assignee is a person, they get a notification that a card has been assigned to them, and an email right away (see [Assignment emails](#assignment-emails)).
 - **Automated actions** -- things the system does on its own when a card arrives (see below).
 - **Routing** -- where the card goes when it leaves the step (see [Routing](#routing-cards-with-outcomes-and-conditions)).
 
@@ -216,7 +216,7 @@ If the card's step has [instructions](#building-the-board-with-steps), they appe
 
 From the card drawer you can:
 
-- **Assign** the card to a different person or group. The new assignee gets a notification that a card has been assigned to them, unless you assign the card to yourself.
+- **Assign** the card to a different person or group. The new assignee gets a notification that a card has been assigned to them, unless you assign the card to yourself. A person (not a group) also gets an email right away (see [Assignment emails](#assignment-emails)).
 - **Snooze** the card for 1 day, 3 days, or 1 week to temporarily hide its due date, or choose **Pick a date…** and pick a day in the **Snooze until** window (tomorrow or later), then click **Snooze**. The card wakes up at the start of that day.
 - **Send Back** to the previous step or **Skip** to the next step.
 - **Pin assignment** -- keep the same owner on the card even as it moves between steps. By default, moving a card to a new step reassigns it to that step's default assignee; pinning keeps the current person responsible throughout.
@@ -231,6 +231,10 @@ Notes are saved with the card. Anyone who can open the card -- including the per
 ### Bulk actions
 
 Select the checkboxes on multiple cards to act on them together. To pick every card in a step at once, check the **Select all** box in that step's column header; check it again to clear them. A toolbar appears letting you **Complete**, **Snooze** (including **Pick a date…**), **Assign** (reassign), or **Move to…** another step for all selected cards at once.
+
+### Assignment emails {#assignment-emails}
+
+When a card is assigned to a person -- by a step's **Default assignee** or by someone choosing **Assign** -- that person gets an email right away instead of waiting for the daily digest. The subject is **Card assigned:** followed by the person or title on the card, and the email lists the **Workflow**, **Step**, **Created** and **Due** dates, and who it is **Assigned to**, with an **Open card** button that opens the card in their [My Tasks](../../b1-church/getting-started/my-tasks.md) list in the app. Cards assigned to a group, or to yourself, do not send this email. The person can turn these emails off by switching off email for **Tasks & Follow-Ups** in their [Notification Preferences](../../b1-church/getting-started/notification-preferences.md).
 
 ## Routing Cards with Outcomes and Conditions {#routing-cards-with-outcomes-and-conditions}
 

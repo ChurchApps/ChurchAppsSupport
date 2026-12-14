@@ -47,7 +47,7 @@ Wie Sie sich verbinden, hängt vom Anbieter ab:
 
 Lessons.church, Bible Project und Jesus Film Project benötigen keine Anmeldung. Wählen Sie die Karte aus, und FreePlay verbindet sich sofort, fügt den Anbieter der Liste **Durchsuchen** in der Seitenleiste hinzu und öffnet dessen Inhaltsbrowser.
 
-## Geräteanmeldung (QR-Code)
+## Geräteanmeldung (QR-Code) {#device-flow-authentication-qr-code}
 
 SignPresenter und B1.Church verwenden eine Geräteanmeldung, ähnlich wie Sie sich bei Streaming-Apps am Fernseher anmelden:
 
@@ -65,7 +65,7 @@ Ein pulsierendes Symbol **Warte auf Bestätigung** und die Zeile **Prüfen Sie I
 
 Wenn Sie **B1.Church** verbinden, kann die Freigabe in B1 Admin diesem Fernseher außerdem einen Plantyp zuweisen. In diesem Fall öffnet FreePlay statt des Browsers den Download-Bildschirm für den Plan, und **Heutiger Plan** erscheint in der Seitenleiste. Siehe [Heutigen Plan abspielen](../plan-mode/playing-todays-plan.md).
 
-## Anmeldung per Telefon (nur QR-Code)
+## Anmeldung per Telefon (nur QR-Code) {#phone-sign-in-qr-code-only}
 
 **Dropbox**, **OneDrive** und **GO! Curriculum** verwenden eine Anmeldung per QR-Code ohne Code zum Eingeben:
 
@@ -80,7 +80,7 @@ Wenn Sie **B1.Church** verbinden, kann die Freigabe in B1 Admin diesem Fernseher
 GO! Curriculum zeigt nur die Altersgruppen und Videos, die Ihre Go-Mitgliedschaft umfasst. Melden Sie sich mit dem Konto an, das die Mitgliedschaft Ihrer Gemeinde hat.
 :::
 
-## Anbietereinstellungen
+## Anbietereinstellungen {#provider-settings}
 
 Wenn Sie eine Anbieterkarte mit dem Abzeichen **Verbunden** auswählen, öffnet sich der Bildschirm **Anbietereinstellungen**, der oben das Logo und den Namen des Anbieters zeigt. Jede Zeile ist ein Schalter, den Sie mit **Auswählen** umschalten:
 

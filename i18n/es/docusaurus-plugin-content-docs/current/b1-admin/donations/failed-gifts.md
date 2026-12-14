@@ -46,7 +46,7 @@ Cuando el donante haya resuelto el problema -- actualizó su tarjeta en B1.churc
 
 Solo las ofrendas cuyo estado sigue siendo **Failed** pueden reintentarse, y solo a través de una pasarela que lo admita. No puede cambiar el monto ni el método de pago desde esta página; la ofrenda recurrente del donante se edita desde su registro de persona, en **Recurring**.
 
-## Lo que recibe el donante
+## Lo que recibe el donante {#what-the-donor-receives}
 
 B1 envía automáticamente un correo al donante, usando la dirección de correo de su registro de persona, así que normalmente no necesita dar seguimiento usted mismo al primer fallo:
 
@@ -64,7 +64,7 @@ Si Stripe se rinde después de sus propios reintentos y cancela la ofrenda recur
 El [disparador de flujo de trabajo](../serving/workflows.md#triggers) **Recurring gift · Created** puede agregar a un donante a un tablero de seguimiento cuando configura un nuevo programa, lo cual es un buen lugar para confirmar que una ofrenda cancelada tras fallos repetidos ha sido reemplazada.
 :::
 
-## Eventos fallidos de la pasarela en la página de lotes
+## Eventos fallidos de la pasarela en la página de lotes {#failed-gateway-events-on-the-batches-page}
 
 Aparte de las ofrendas fallidas, B1 guarda un registro de eventos problemáticos reportados por su pasarela de pago. Cuando hay alguno, aparece un botón **Failed events (2)** en la parte superior de **Donations > Batches**; el número cuenta los eventos que aún no están marcados como resueltos. Haga clic en él para mostrar u ocultar el panel **Failed Donations** debajo de la lista de lotes.
 

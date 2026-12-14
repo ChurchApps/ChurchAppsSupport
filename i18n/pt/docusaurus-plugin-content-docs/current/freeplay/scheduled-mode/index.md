@@ -33,7 +33,7 @@ Quando nada está agendado, as telas de um calendário reproduzem o seu **loop p
 
 Uma entrada do calendário ainda pode reproduzir um plano de culto. Escolha o tipo de plano em **Planos de culto** ao adicionar um evento, e a tela reproduz o plano da semana vindo do B1 Admin. Isso inclui as lições do GO! Curriculum, mesmo as que você tiver personalizado no plano. A tela usa o login do GO! Curriculum vinculado ao ministério do tipo de plano no B1 Admin, ou a conexão do GO! Curriculum da igreja se o ministério não tiver nenhuma.
 
-## Primeiros passos
+## Primeiros passos {#getting-started}
 
 Até que você conclua cada um destes passos, a página **Telas** mostra uma lista de verificação **Primeiros passos** com um link para cada etapa:
 

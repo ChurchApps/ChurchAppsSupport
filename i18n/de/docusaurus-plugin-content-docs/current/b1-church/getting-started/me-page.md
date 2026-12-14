@@ -44,7 +44,7 @@ Ist nichts geplant, siehst du "Nichts Anstehendes" -- deine Dienstzeiten, Verans
 Die Seite **Alle demnächst** (erscheint, wenn du mehr als drei kommende Einträge hast) hat neben ihrer Überschrift einen Umschalter **Liste** / **Kalender**:
 
 - **Liste** (Standard) -- Deine kommenden Einträge in zeitlicher Reihenfolge, wie oben beschrieben.
-- **Kalender** -- Ein Monatsraster mit allem aus deinem Terminplan: Dienste, Anmeldungen und Veranstaltungen aus deinen Gruppen und Gemeindekalendern. Tage mit Einträgen sind markiert, der heutige Tag ist umrandet, und die Woche beginnt an dem Tag, den deine Gemeinde gewählt hat. Mit den Pfeilen wechselst du zwischen den Monaten, und wenn du einen Tag antippst, werden seine Einträge unter dem Raster aufgelistet („An diesem Tag keine Veranstaltungen.“, falls keine vorhanden sind). Auch vergangene Tage des Monats sind enthalten, du kannst also zurück- wie vorausschauen.
+- **Kalender** -- Ein Monatsraster mit allem aus deinem Terminplan: Dienste, Anmeldungen und Veranstaltungen aus deinen Gruppen und Gemeindekalendern. Tage mit Einträgen sind markiert, der heutige Tag ist umrandet, und die Woche beginnt an dem Tag, den deine Gemeinde gewählt hat. Mit den Pfeilen wechselst du zwischen den Monaten, und wenn du einen Tag antippst, werden seine Einträge unter dem Raster aufgelistet („An diesem Tag keine Veranstaltungen.“, falls keine vorhanden sind). Auch vergangene Tage des Monats sind enthalten, du kannst also zurück- wie vorausschauen. Eine Veranstaltung, die mehrere Tage oder über Mitternacht hinaus dauert, erscheint an jedem Tag, den sie umfasst, und ihre Zeit zeigt das Start- und das Enddatum.
 
 Die App merkt sich, welche Ansicht du zuletzt gewählt hast, wenn du die Seite das nächste Mal öffnest.
 
@@ -53,7 +53,6 @@ Um die Veranstaltungen deiner Gruppen in deiner eigenen Kalender-App (Google Kal
 :::warning
 Der Abonnierlink gehört nur dir. Wer diesen Link hat, kann die Veranstaltungen deiner Gruppen sehen, teile ihn daher nicht.
 :::
-
 
 ## Meine Karten und meine Aufgaben {#my-cards-and-my-tasks}
 
@@ -113,6 +112,5 @@ Der Abschnitt **Posteingang** zeigt deine neuesten Benachrichtigungen („Noch k
 - [Meine Karten und Aufgaben](./my-tasks.md) -- Die dir zugewiesenen Nachbearbeitungen erledigen
 - [Meine Formulare](./my-forms.md) -- Eingereichte Formulare noch einmal lesen
 - [Meine Anwesenheit](./my-attendance.md) -- Dein Check-in-Verlauf
-
 - [Ehrenamtliche Anmeldung](../serving/volunteer-signup.md) -- Wie Diensteinsätze funktionieren
 - [Self-Check-in](../checkin/self-checkin.md) -- Wie deine Anwesenheit erfasst wird

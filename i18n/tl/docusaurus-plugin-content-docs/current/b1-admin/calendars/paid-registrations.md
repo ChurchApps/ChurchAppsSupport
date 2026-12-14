@@ -49,7 +49,7 @@ Kinokontrol ng mga setting sa **Registration Settings** card kung paano nagbabay
 - **Allow pay later (cash or check)** -- Naka-off bilang default. Kapag naka-on ito, nag-aalok ang payment step ng bayad na event ng button na **Register and Pay Later** sa ilalim ng card form, kasama ang tala na "Or register now and pay by cash or check at the event." Ang registration ay ise-save bilang **pending** na may buong halaga bilang balanseng dapat bayaran. Palaging pinapayagan ng mga simbahang walang online giving ang pagbabayad mamaya (tingnan ang [Churches Without Online Giving](#churches-without-online-giving)).
 - **Confirmation Message** -- Opsyonal na plain text (hanggang 2,000 character) na idinaragdag sa confirmation email ng registration, gaya ng direksyon, mga dadalhin, o meeting link. Napapanatili ang mga line break. Hindi nakakatanggap ng mensaheng ito ang mga taong sumali sa waitlist, dahil wala pa silang puwesto. I-clear ang kahon para ihinto ang pagpapadala nito.
 
-## Mga Attendee Type
+## Mga Attendee Type {#attendee-types}
 
 Hinahayaan ka ng mga attendee type na maningil ng magkaibang presyo para sa iba't ibang uri ng dumalo — at maglimita ng kapasidad ng bawat isa nang hiwalay.
 
@@ -95,7 +95,7 @@ Pumipili ng dami ang mga nagpaparehistro habang nag-sign up, at binibilang ng mg
 
 Ipinapakita ng bawat code ang bilang na **Uses** para makita mo kung gaano na kadalas ito nagamit. Agad na nakakatanggap ng feedback ang mga nagpaparehistro kapag nag-apply sila ng code — kasama ang malinaw na mensahe kapag nag-expire na ang code, hindi pa nagsisimula, o nangangailangan ng mas maraming attendee.
 
-## Waitlist
+## Waitlist {#waitlist}
 
 I-on ang **Enable Waitlist** sa Registration Settings card. Kapag naabot ng event ang kapasidad:
 
@@ -107,7 +107,7 @@ I-on ang **Enable Waitlist** sa Registration Settings card. Kapag naabot ng even
 Mananatiling *pending* ang mga na-promote na registration hanggang mabayaran ang anumang balanse; kapag nabayaran ito (o walang babayaran), kukumpirmahin sila.
 :::
 
-## Ang Registration Roster
+## Ang Registration Roster {#the-registration-roster}
 
 Sakop ng seksyong ito ang panig ng pera ng roster. Para sa list page, mga column ng roster, filter, **Add Attendee**, **Export CSV**, at ang mga aksyong cancel, restore, promote, at delete nang buo, tingnan ang [Managing Registrations](./managing-registrations.md).
 
@@ -129,7 +129,7 @@ Pinapaliit ng mga filter chip sa itaas ng table ang listahan. I-click ang chip p
 
 Kapag walang tugma, sasabihin ng roster na "No registrations match these filters."
 
-### Pag-edit ng Registration
+### Pag-edit ng Registration {#editing-a-registration}
 
 1. I-click ang details icon ng row para buksan ang **Registration Details**, pagkatapos i-click ang **Edit**. (Hindi maaaring i-edit ang mga kinanselang registration.)
 2. Baguhin ang first name, last name, o **Type** ng bawat tao (ipinapakita ng bawat uri ang presyo nito; inaalok din ang **No type**). I-click ang remove icon para alisin ang isang tao, o i-click ang **Add Person** at maghanap ng taong nasa simbahan mo para idagdag sila — hindi kasama sa paghahanap ang mga taong nasa registration na. Kailangan ng bawat tao ng first at last name.
@@ -195,7 +195,7 @@ Ang bawat pending o confirmed na nagpaparehistrong may utang ay makakatanggap ng
 
 Dumadaan ang mga bayad sa parehong giving gateway na ginagamit na ng simbahan mo para sa mga donasyon — dumederetso ang detalye ng card sa provider at hindi kailanman dumadaan sa mga server ng B1. Palaging kinakalkula sa server ang mga presyo mula sa mga uri, selection, at discount code na naka-configure mo, kaya hindi maaaring pakialaman ng nagpaparehistro ang kabuuan. Maaaring magbayad gamit ang naka-save na card ang mga naka-log in na miyembro. Ang mga bisita ay naglalagay ng card sa checkout at dapat i-tick ang **I'm not a robot** bago magbayad.
 
-### Mga Simbahang Walang Online Giving
+### Mga Simbahang Walang Online Giving {#churches-without-online-giving}
 
 Kung walang naka-set up na giving provider ang simbahan mo, maaari pa ring tumanggap ng registration ang mga bayad na event. Sinasabi ng payment step sa mga nagpaparehistro na hindi available ang online payment at maaari silang magbayad nang direkta sa simbahan, at nagse-save ang button na **Register and Pay Later** ng registration. Ise-save ito bilang **pending** na may buong halaga bilang balanseng dapat bayaran, at makikita ito sa roster na may babala ng balanse. Kapag nagbayad na sila, gamitin ang **Record Payment** sa Registration Details dialog (tingnan ang [Recording Payments and Refunds](#recording-payments-and-refunds)); kapag ganap nang nabayaran ang balanse, magiging confirmed ang registration.
 

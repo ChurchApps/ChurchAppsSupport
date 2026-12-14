@@ -38,7 +38,7 @@ A página de perfil da pessoa será aberta, pronta para você adicionar mais det
 Se você estiver migrando de outro sistema de gestão de igrejas, o recurso [Importar dados](importing-data.md) permite trazer todo o seu diretório a partir de um arquivo CSV — bem mais rápido do que adicionar pessoas uma por uma.
 :::
 
-### Alertas de duplicidade
+### Alertas de duplicidade {#duplicate-warnings}
 
 Quando você informa um endereço de e-mail no formulário **Adicionar uma nova pessoa**, o B1 verifica duplicidades antes de salvar. Se o endereço de e-mail (ou, ao criar uma pessoa pelo formulário completo de edição, o telefone ou a combinação de nome, sobrenome e data de nascimento) corresponder a alguém que já está no seu banco de dados, uma caixa de diálogo **Possível duplicata** aparece antes que o novo registro seja salvo. Ela lista cada pessoa correspondente com o e-mail, o telefone e a data de nascimento, para que você possa comparar.
 
@@ -47,7 +47,7 @@ Quando você informa um endereço de e-mail no formulário **Adicionar uma nova 
 
 A verificação de duplicidade só acontece ao criar um registro totalmente novo — editar um registro existente nunca a aciona. Ela impede apenas novas duplicatas; não mescla dois registros que já existem. Para encontrar e mesclar registros que já estão duplicados, use [Possíveis duplicatas](./searching-people.md#possible-duplicates) na página Pessoas.
 
-## Editar detalhes
+## Editar detalhes {#editing-details}
 
 1. Na página de perfil da pessoa, clique no botão **Editar** à esquerda, abaixo da seção **Domicílio**.
 2. No formulário **Dados pessoais**, preencha informações adicionais, como **Título** (escolha Sr., Sra., Srta., Sr.ª, Dr., Prof., Rev. ou Pastor na lista, ou digite o seu próprio, com até 10 caracteres), nome do meio, apelido, **Observações para o crachá** (impressas nos crachás de check-in e exibidas como etiqueta de alerta no perfil), **Número de doador**, status de membresia (**Visitante**, **Convidado**, **Frequentador regular**, **Membro**, **Equipe**, **Inativo** ou **Falecido**), gênero, estado civil, data de nascimento e de casamento, campus, endereço, telefones com ramais e, no caso de crianças e estudantes, série e escola. Marque **Ocultar-me do diretório de membros** para deixar a pessoa fora do [diretório impresso](./print-directory.md) e do diretório de membros do aplicativo. Marque **Desativar mensagens privadas** para impedir que a pessoa inicie ou receba novas mensagens individuais no aplicativo B1; ela ainda poderá participar de conversas em grupo, e as conversas privadas já existentes não são afetadas. Somente a equipe pode alterar essa configuração. Ela funciona em conjunto com a configuração da igreja [Idade mínima para mensagens privadas](../settings/mobile-app.md). Os [campos personalizados](../settings/custom-fields.md) aparecem onde o pacote de personalização da sua igreja os posicionar (os campos migrados da antiga tela de Campos personalizados ficam na parte de baixo do formulário).
@@ -88,7 +88,7 @@ Se a mesma pessoa tiver dois registros, mescle-os a partir do registro que você
 
 Tudo do registro removido passa para o registro que você mantém: os demais membros do outro domicílio passam a fazer parte deste domicílio, as participações em grupos são adicionadas (um grupo do qual os dois registros faziam parte é mantido uma única vez), e presença, doações, respostas de formulários, observações, documentos e valores de [campos personalizados](../settings/custom-fields.md) são todos transferidos; o registro removido é excluído. Você não pode mesclar o seu próprio registro. Clique em **Fechar** no painel para cancelar sem mesclar.
 
-## Enviar e-mail para uma pessoa
+## Enviar e-mail para uma pessoa {#emailing-a-person}
 
 Se a pessoa tiver um endereço de e-mail cadastrado, um botão **E-mail** aparece ao lado de **Editar**, abaixo do domicílio no lado esquerdo do perfil.
 
@@ -139,7 +139,7 @@ Cada arquivo mostra seu **Nome**, **Tamanho** e a data em que foi **Adicionado**
 Os documentos de pessoas são particulares. Eles são sempre armazenados no armazenamento do ChurchApps, mesmo que a sua igreja use um provedor próprio de [armazenamento de arquivos](../settings/church-settings.md), e cada download usa um link que expira após alguns minutos. Os documentos e links de uma pessoa são incluídos quando você exporta os dados dela pelo **Gerenciamento de dados**.
 :::
 
-## Trabalhar com formulários
+## Trabalhar com formulários {#working-with-forms}
 
 Você pode preencher formulários personalizados diretamente no perfil de uma pessoa. São formulários definidos pelo usuário, que você pode criar seguindo o guia [Criar formulários](../forms/creating-forms.md).
 

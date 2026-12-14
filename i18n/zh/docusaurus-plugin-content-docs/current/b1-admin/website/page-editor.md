@@ -173,11 +173,12 @@ B1 页面编辑器是一款可视化的拖放式构建工具，让你无需编�
 点击版块（或其 **Section settings** 按钮）即可打开 **Edit Section**（编辑版块）面板。你可以设置：
 
 - **ID** -- 版块的可选锚点名称，例如 `staff`。访客随后可以通过 `/about#staff` 这样的链接直接跳转到该版块，导航链接也可以以同样的方式指向它。
+- **CSS class**（CSS 类）-- 版块的可选类名，以空格分隔，你可以在[外观](./appearance.md#custom-css-and-javascript)的 **Custom CSS**（自定义 CSS）中为其设置样式。
 - **Current Colors**（当前颜色）-- 样例会显示版块当前的背景色和文字颜色。在 **Suggested**（推荐）标签页中，点击由你的[配色方案](./appearance.md#color-palette)组合而成的一种颜色搭配；系统只会提供对比度足够的搭配，并自动为你选择匹配的链接颜色。在 **Custom**（自定义）标签页中，设置 **Background Type**（背景类型）——**Color**（颜色）（颜色选择器、一排灰色、你的配色方案色板，或在 **Background** 中输入的数值）、**Image**（图片）（从你的图库中 **Select photo**（选择照片））或 **Youtube Video**（YouTube 视频）（输入 **Youtube ID**）——并从配色方案色板中选择 **Heading Color**（标题颜色）、**Text Color**（文字颜色）和 **Link Color**（链接颜色）。若使用图片背景，请点击图片以设置其 **Focal Point**（焦点）（图片裁剪时保持可见的部分），并使用 **Background Opacity**（背景不透明度）（0 到 1）和 **Overlay Color**（叠加颜色）为图片着色，以确保文字清晰可读。
 - **Visibility**（可见性）-- **Hide on desktop**（在桌面端隐藏）或 **Hide on mobile**（在移动端隐藏）。
 - **Styles**（样式）-- 针对 **All**（全部）、**Desktop Only**（仅桌面端）或 **Mobile Only**（仅移动端）的版块级边框、颜色、字体、高度、行高、外边距、内边距和宽度覆盖设置（参见[单个版块或元素的样式](#styles-for-one-section-or-element)）。
 - **Animations**（动画）-- 版块滚动进入视野时的 **On Show Animation**（显示时动画）和 **On Show Speed**（显示速度）（与元素的选项相同；参见[动画组](./element-reference.md#animation-group)）。
-- **Shape Dividers**（形状分隔线）-- **Top Divider**（顶部分隔线）和 **Bottom Divider**（底部分隔线）。选择 **Shape**（形状）（**None**（无）、**Wave**（波浪）、**Waves**（多重波浪）、**Slant**（斜线）、**Curve**（曲线）、**Triangle**（三角形）或 **Peaks**（山峰）），然后设置其 **Color**（颜色）、以像素为单位的 **Height**（高度）（默认为 60），以及是否勾选 **Flip Horizontally**（水平翻转）以镜像显示。
+- **Shape Dividers**（形状分隔线）-- **Top Divider**（顶部分隔线）和 **Bottom Divider**（底部分隔线）。选择 **Shape**（形状）（**None**（无）、**Wave**（波浪）、**Waves**（多重波浪）、**Slant**（斜线）、**Curve**（曲线）、**Triangle**（三角形）或 **Peaks**（山峰）），然后设置其 **Color**（颜色）、**Style**（样式）——**Filled shape**（填充形状，即默认的实心色带）或 **Lines**（线条，将形状的边缘绘制为细线，并可通过 **Accent line color**（强调线颜色）设置最后一条线的颜色）、以像素为单位的 **Height**（高度）（默认为 60），以及是否勾选 **Flip Horizontally**（水平翻转）以镜像显示。
 
 点击 **Save**（保存）以应用更改，或点击 **Cancel**（取消）放弃更改。面板标题中还有 **Duplicate**（复制，会复制其下方的版块）和 **Convert To**（转换为）按钮；后者会在你为区块命名之后，将该版块复制为一个新的[可复用版块区块](./blocks.md)。**Delete**（删除）会移除该版块及其中的所有内容。
 
@@ -185,7 +186,7 @@ B1 页面编辑器是一款可视化的拖放式构建工具，让你无需编�
 
 ### 元素设置 {#element-settings}
 
-点击任意元素即可打开其 **Edit Element**（编辑元素）面板。大多数元素有三组设置——**Content**（内容，即元素自身的字段）、**Style**（样式，包括间距、尺寸、边框、颜色和字体覆盖设置）以及 **Animation**（动画）——顶部还有 **Hide on desktop** 和 **Hide on mobile** 开关。点击 **Save** 保存更改。每个元素的 **Content** 字段都列在[元素参考](./element-reference.md)中。
+点击任意元素即可打开其 **Edit Element**（编辑元素）面板。大多数元素有三组设置——**Content**（内容，即元素自身的字段）、**Style**（样式，包括间距、尺寸、边框、颜色和字体覆盖设置）以及 **Animation**（动画）——另有一个 **Advanced**（高级）组，其中包含 **CSS class**（CSS 类）输入框；顶部还有 **Hide on desktop** 和 **Hide on mobile** 开关。点击 **Save** 保存更改。每个元素的 **Content** 字段都列在[元素参考](./element-reference.md)中。
 
 ### 单个版块或元素的样式 {#styles-for-one-section-or-element}
 

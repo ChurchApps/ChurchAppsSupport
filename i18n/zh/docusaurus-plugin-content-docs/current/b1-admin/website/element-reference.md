@@ -28,6 +28,7 @@ description: "B1 Admin 页面编辑器中的每个元素及其各项设置：布
 - **Content**（内容）-- 元素自身的字段，下方会按元素逐一列出。
 - **Style**（样式）-- 针对该元素的间距、尺寸、边框、颜色和字体覆盖设置（参见[Style 组](#style-group)）。
 - **Animation**（动画）-- 元素滚动进入视野时播放的效果（参见[Animation 组](#animation-group)）。
+- **Advanced**（高级）-- 一个 **CSS class**（CSS 类）输入框（参见[Advanced 组](#advanced-group)）。
 
 点击面板底部的 **Save**（保存）以保留更改，或点击 **Cancel**（取消）放弃更改。**Delete**（删除）会移除该元素；面板标题中的 **Duplicate**（复制）链接会在其后面创建一个副本。如果面板中有未保存的更改时你点击了另一个元素，编辑器会询问 **Discard changes?**（放弃更改？）——请选择 **Keep editing**（继续编辑）或 **Discard**（放弃）。
 
@@ -43,8 +44,9 @@ description: "B1 Admin 页面编辑器中的每个元素及其各项设置：布
 
 将版块分为并排的多列。在每一列中放入其他元素。
 
-- **Common Options**（常用选项）-- **Halves**（两等分）、**Thirds**（三等分）、**Quarters**（四等分）或 **Custom**（自定义）。
+- **Common Options**（常用选项）-- **Halves**（两等分）、**Thirds**（三等分）、**Quarters**（四等分）、**Fifths**（五等分）或 **Custom**（自定义）。
 - **Custom**（自定义）-- 每列一行的表格。每列的 **Width**（宽度）以页面宽度的十二分之一计（从 **1 - 1/12th** 到 **12 - Full**）。点击 **Add Column**（添加列）或 **Remove**（移除）可更改列数。各列宽度之和必须为 12；当总和为 12 时，表格会以绿色显示 **Total: 12/12**，在此之前该行无法保存。
+- **Make all columns the same width**（所有列宽度相同）-- 与 **Custom** 一同显示。勾选后，无论你选择了什么宽度，桌面端的每一列都会绘制为相同宽度，这对于十二分之一无法均分的五列或七列布局很有用。
 - **Preview**（预览）-- 一条彩色条，显示最终的列宽。
 - **Show Mobile Sizes**（显示移动端尺寸）-- 打开 **Customize Mobile Layout**（自定义移动端布局）表格，可为每列设置 **Mobile Width**（移动端宽度）（默认为 **12 - whole**（整行），因此各列在手机上会纵向堆叠）。移动端宽度之和无需为 12；例如两列都设为 6，则在手机上会并排显示。
 - **Show Mobile Order**（显示移动端顺序）-- 打开 **Customize Mobile Order**（自定义移动端顺序）表格，可为每列设置 **Mobile Order**（移动端顺序）位置。例如，即使照片列在桌面端位于右侧，你也可以让它在手机上显示在其文字上方。
@@ -172,10 +174,14 @@ description: "B1 Admin 页面编辑器中的每个元素及其各项设置：布
 
 - **Text**（文字）-- 按钮的标签。如果按钮设有网址但没有文字，无障碍检查器会发出警告。
 - **URL**（网址）-- 按钮指向的位置（页面路径，例如 `/visit`，或完整地址）。
-- **Variant**（样式）-- **Contained**（实心）或 **Outlined**（轮廓）。
+- **Variant**（样式）-- **Contained**（实心）、**Outlined**（轮廓）或 **Text only**（仅文字，无背景或边框）。
 - **Color**（颜色）-- **Primary**（主要）、**Secondary**（次要）、**Error**（错误）、**Warning**（警告）、**Info**（信息）或 **Success**（成功），取自你的[配色方案语义颜色](./appearance.md#color-palette)。
+- **Shape**（形状）-- **Theme default**（主题默认）、**Square**（方形）、**Rounded**（圆角）或 **Pill**（胶囊形）。
+- **Alignment**（对齐）-- **Default**（默认）、**Left**（左对齐）、**Center**（居中）或 **Right**（右对齐），相对于所在列。
+- **Choose icon**（选择图标）-- 从图标选择器中为按钮添加图标；**No icon**（无图标）可将其移除。
 - **Open in new tab**（在新标签页中打开）。
 - **Full Width**（全宽）-- 使按钮横跨其所在列。
+- **Second button (optional)**（第二个按钮（可选））-- 一个 **Text**（文字）和 **URL**（网址），用于在第一个按钮旁显示第二个按钮，并采用相同的颜色和形状。只要填写其中一项，你还可以为其设置独立的 **Variant**（样式，默认为 **Outlined**（轮廓））、**Choose icon**（选择图标）和 **Open in new tab**（在新标签页中打开）。两项都留空则只显示一个按钮。
 
 ## Media（媒体） {#media}
 
@@ -372,6 +378,10 @@ description: "B1 Admin 页面编辑器中的每个元素及其各项设置：布
 - **On Show Speed**（显示速度）-- **Slow**（慢）、**Normal**（正常）或 **Fast**（快）。
 
 在动画表单中点击 **Update**（更新）即可应用，然后对该元素点击 **Save**（保存）。
+
+## Advanced 组 {#advanced-group}
+
+每个元素都有一个 **Advanced** 组，其中只有一个字段 **CSS class**（CSS 类）：以空格分隔的类名，会添加到你网站上的该元素。在[外观](./appearance.md#custom-css-and-javascript)的 **Custom CSS**（自定义 CSS）中编写对应的规则，即可为该元素（或多个共享同一类名的元素）设置 **Style** 组无法提供的样式。版块同样有 **CSS class**（CSS 类）字段（参见[版块样式](./page-editor.md#section-styles)）。
 
 ## 相关文章 {#related-articles}
 

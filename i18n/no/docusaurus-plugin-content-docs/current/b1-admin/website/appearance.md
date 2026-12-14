@@ -102,7 +102,7 @@ Kortet **Omdirigeringer og analyse** (under panelet Stilinnstillinger) inneholde
 ## Egendefinert CSS og JavaScript {#custom-css-and-javascript}
 
 1. Klikk på **CSS og JavaScript** i panelet Stilinnstillinger.
-2. Legg til **egendefinert CSS** for å overstyre standardstiler til avansert tilpasning.
+2. Legg til **egendefinert CSS** for å overstyre standardstiler til avansert tilpasning. For å sikte deg inn på én seksjon eller ett element, gi det en **CSS class** i [sideeditoren](./page-editor.md#section-styles) og skriv en regel for den klassen her.
 3. Legg til **egendefinert HTML** for sporingskoder eller andre skript.
 4. Bruk seksjonene **Vanlige CSS-eksempler** og **Vanlige JavaScript-eksempler** for ferdige utdrag, og klikk deretter på **Lagre endringer**.
 

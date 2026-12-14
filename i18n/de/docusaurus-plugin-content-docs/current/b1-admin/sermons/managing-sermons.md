@@ -83,7 +83,7 @@ Um Ihre Bibliothek in einem Durchgang neu zu ordnen, zum Beispiel nach einem Mas
 
 Eine Meldung wie „3 Predigten in „Ostergottesdienste“ verschoben.“ bestätigt das Verschieben, die Spalte **Playlist** wird aktualisiert, und die Auswahl wird aufgehoben. Schlägt das Verschieben fehl, erscheint „Einige Predigten konnten nicht verschoben werden. Bitte versuchen Sie es erneut.“, und die Predigten bleiben ausgewählt, damit Sie es erneut versuchen können. Dauerhafte Live-URLs haben kein Kästchen und können auf diese Weise nicht verschoben werden.
 
-## Predigtdetails
+## Predigtdetails {#sermon-details}
 
 Jeder Predigteintrag kann Folgendes enthalten:
 
@@ -96,7 +96,7 @@ Jeder Predigteintrag kann Folgendes enthalten:
 - **Beschreibung** -- Eine Zusammenfassung des Inhalts der Predigt.
 - **Audiodatei-URL (für Podcast)** -- Ein direkter Link zu **einer** MP3- oder M4A-Datei für diese Predigt. Hier gehört keine Adresse eines Podcast-Feeds hin. Ein hier eingefügter Feed wird nicht abgespielt. Um eine ganze Podcast-Reihe zu übernehmen, verwenden Sie den [Massenimport](./bulk-import.md#importing-podcast-episodes). Fügen Sie entweder eine URL ein oder klicken Sie, nachdem die Predigt gespeichert wurde, auf **Audio hochladen**, um eine MP3- oder M4A-Datei (bis 25 MB) hochzuladen. Das Feld wird dann automatisch ausgefüllt. Klicken Sie anschließend auf **Speichern**. Predigten, bei denen dieses Feld (oder ein direkter Link zu einer Videodatei) gesetzt ist, werden in Ihren [Podcast-Feed](./podcast-feed.md) aufgenommen. Mitglieder sehen dann in der App **Anhören** und **Audio herunterladen**.
 
-## Auf die neueste Predigt verlinken
+## Auf die neueste Predigt verlinken {#linking-to-the-latest-sermon}
 
 Ihre Gemeindewebsite hat einen Link, der immer Ihre neueste Predigt öffnet: `/sermons/latest` (zum Beispiel `https://ihregemeinde.b1.church/sermons/latest`). Er führt zur öffentlichen Predigt mit dem neuesten **Veröffentlichungsdatum**. Sie können ihn einmal in ein Navigationsmenü, einen Newsletter oder eine E-Mail-Signatur eintragen und müssen ihn nie aktualisieren. Gibt es keine Predigten, öffnet sich die Seite Predigten. Was Besucher sehen, erfahren Sie unter [Predigten](../../b1-church/content/sermons.md#browsing-sermons-on-the-website).
 

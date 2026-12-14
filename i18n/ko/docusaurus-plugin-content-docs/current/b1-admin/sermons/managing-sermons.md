@@ -83,7 +83,7 @@ description: "B1 Admin에서 설교 라이브러리를 관리합니다. YouTube,
 
 "설교 3개를 Easter Services로 옮겼습니다."와 같은 메시지가 이동을 확인해 주며, **Playlist** 열이 업데이트되고 선택이 해제됩니다. 이동에 실패하면 "일부 설교를 옮길 수 없습니다. 다시 시도하세요."가 표시되고, 설교는 선택된 상태로 남아 다시 시도할 수 있습니다. 영구 라이브 URL에는 체크박스가 없으므로 이 방법으로는 옮길 수 없습니다.
 
-## 설교 세부 정보
+## 설교 세부 정보 {#sermon-details}
 
 각 설교 항목에는 다음 내용을 포함할 수 있습니다.
 
@@ -96,7 +96,7 @@ description: "B1 Admin에서 설교 라이브러리를 관리합니다. YouTube,
 - **Description** -- 설교 내용 요약입니다.
 - **Audio File URL (for podcast)** -- 이 설교의 MP3 또는 M4A 파일 **하나**로 바로 연결되는 링크입니다. 팟캐스트 피드 주소를 넣는 곳이 아니며, 여기에 피드를 붙여넣으면 재생되지 않습니다. 팟캐스트 전체를 가져오려면 [대량 가져오기](./bulk-import.md#importing-podcast-episodes)를 사용하세요. URL을 붙여넣거나, 설교를 저장한 뒤 **Upload Audio**를 클릭해 MP3 또는 M4A 파일(최대 25MB)을 업로드하세요. 그러면 상자가 자동으로 채워지며, 그 다음 **Save**를 클릭하세요. 이 항목이나 직접 영상 파일 링크가 설정된 설교는 [팟캐스트 피드](./podcast-feed.md)에 포함되며, 회원은 앱에서 해당 설교에 **Listen**과 **Download audio**를 볼 수 있습니다.
 
-## 최신 설교로 연결하기
+## 최신 설교로 연결하기 {#linking-to-the-latest-sermon}
 
 교회 웹사이트에는 항상 가장 최신 설교를 여는 링크가 있을 수 있습니다. 바로 `/sermons/latest`입니다(예: `https://yourchurch.b1.church/sermons/latest`). 이 링크는 **Publish Date**가 가장 최근인 공개 설교로 이동하므로, 한 번 탐색 메뉴, 뉴스레터, 이메일 서명에 넣어 두면 다시 업데이트할 필요가 없습니다. 설교가 하나도 없으면 설교 페이지가 열립니다. 방문자가 보는 화면은 [설교(회원용)](../../b1-church/content/sermons.md#browsing-sermons-on-the-website)를 참고하세요.
 

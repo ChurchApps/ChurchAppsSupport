@@ -32,7 +32,7 @@ Når du oppretter en kalender i B1 Admin, kan du bygge en utvalgt visning av arr
 
 Hvis du senere vil gi en kalender nytt navn eller slette den, hold musepekeren over raden i Kalendere-siden og klikk **Rediger** (eller klikk **Rediger** på kalenderens detaljside).
 
-## Kalenderens detaljside
+## Kalenderens detaljside {#the-calendar-detail-page}
 
 Etter at du har opprettet en kalender, klikker du på navnet (eller holder musepekeren over raden og klikker **Administrer arrangementer**) for å åpne detaljsiden. Denne siden har to hovedområder:
 

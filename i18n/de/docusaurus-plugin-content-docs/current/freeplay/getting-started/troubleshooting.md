@@ -22,7 +22,7 @@ Dieser Bildschirm erscheint im [Planmodus](../plan-mode/index.md), wenn FreePlay
 Laden Sie die Inhalte der Woche herunter, solange das Gebäude eine gute Verbindung hat. Alles, was Sie herunterladen, spielt am Sonntag ohne Internet ab. Siehe [Downloads und Speicher](./downloads-and-storage.md).
 :::
 
-## „Video konnte nicht geladen werden“ oder „Bild konnte nicht geladen werden“
+## „Video konnte nicht geladen werden“ oder „Bild konnte nicht geladen werden“ {#video-failed-to-load-or-image-failed-to-load}
 
 Während der Wiedergabe zeigt eine Datei, die sich nicht öffnen lässt, diese Meldung mit **Springe zum nächsten Element...** für einige Sekunden, danach geht FreePlay von selbst weiter. Ein Video, das nicht innerhalb von 15 Sekunden startet, wird genauso behandelt.
 
@@ -81,7 +81,7 @@ Jemand hat den Bildschirm im FreePlay-Admin entkoppelt, oder seine Kopplung wurd
 - Ein mit einem Kalender gekoppelter Fernseher öffnet sich immer im geplanten Player und kehrt dorthin zurück, wann immer FreePlay wieder in den Vordergrund kommt. Um stattdessen Inhalte zu durchsuchen, drücken Sie im Player **Auswählen** und wählen Sie **Inhalte durchsuchen**. Siehe [Geplante Wiedergabe auf dem Fernseher](../scheduled-mode/scheduled-playback.md)
 - Ein nicht gekoppelter Fernseher öffnet die Bibliothek des ersten verbundenen Anbieters oder den Bildschirm **Anbieter**, wenn nichts verbunden ist
 
-## Ihre FreePlay-Version ermitteln
+## Ihre FreePlay-Version ermitteln {#finding-your-freeplay-version}
 
 Der Support fragt möglicherweise, welche Version von FreePlay auf einem Fernseher läuft. Öffnen Sie **Einstellungen > Anbieter**. Die Version wird oben rechts auf dem Bildschirm **Anbieter** angezeigt, zum Beispiel **v1.5.1**. Im Planmodus zeigt der Download-Bildschirm des Plans sie ebenfalls an. Für einen mit einem Kalender gekoppelten Fernseher listet das FreePlay-Admin **App-Version** im Bereich **Gerät** des Bildschirms.
 

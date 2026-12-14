@@ -44,7 +44,7 @@ Si rien n'est prévu, vous verrez « Rien à venir » — vos créneaux de servi
 La page **Tous les éléments à venir** (affichée lorsque vous avez plus de trois éléments à venir) comporte un commutateur **Liste** / **Calendrier** à côté de son titre :
 
 - **Liste** (par défaut) -- Vos éléments à venir par ordre de date, comme décrit ci-dessus.
-- **Calendrier** -- Une grille mensuelle de tout ce qui figure à votre agenda : services, inscriptions et événements de vos groupes et des calendriers de l'église. Les jours comportant des éléments sont marqués, aujourd'hui est encadré, et la semaine commence le jour choisi par votre église. Utilisez les flèches pour passer d'un mois à l'autre, et appuyez sur un jour pour voir ses éléments listés sous la grille (« Aucun événement ce jour-là. » s'il n'y en a aucun). Les jours passés du mois sont inclus, afin que vous puissiez regarder en arrière autant qu'en avant.
+- **Calendrier** -- Une grille mensuelle de tout ce qui figure à votre agenda : services, inscriptions et événements de vos groupes et des calendriers de l'église. Les jours comportant des éléments sont marqués, aujourd'hui est encadré, et la semaine commence le jour choisi par votre église. Utilisez les flèches pour passer d'un mois à l'autre, et appuyez sur un jour pour voir ses éléments listés sous la grille (« Aucun événement ce jour-là. » s'il n'y en a aucun). Les jours passés du mois sont inclus, afin que vous puissiez regarder en arrière autant qu'en avant. Un événement qui dure plusieurs jours, ou qui dépasse minuit, apparaît à chaque jour qu'il couvre, et son heure indique les dates de début et de fin.
 
 L'application se souvient de la vue choisie la prochaine fois que vous ouvrez la page.
 

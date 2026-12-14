@@ -49,7 +49,7 @@ Diese Einstellungen in der Karte **Registration Settings** steuern, wie Mitglied
 - **Allow pay later (cash or check)** -- Standardmäßig deaktiviert. Ist es aktiviert, bietet der Zahlungsschritt bei einer kostenpflichtigen Veranstaltung unterhalb des Kartenformulars die Schaltfläche **Register and Pay Later** an, mit dem Hinweis „Or register now and pay by cash or check at the event.“ Die Anmeldung wird als **pending** mit dem vollen Betrag als offenem Saldo gespeichert. Gemeinden ohne Online-Spenden erlauben die Zahlung später immer (siehe [Gemeinden ohne Online-Spenden](#churches-without-online-giving)).
 - **Confirmation Message** -- Optionaler Klartext (bis zu 2.000 Zeichen), der der Bestätigungs-E-Mail zur Anmeldung hinzugefügt wird, etwa Wegbeschreibung, was mitzubringen ist oder ein Besprechungslink. Zeilenumbrüche bleiben erhalten. Personen, die auf die Warteliste kommen, erhalten die Nachricht nicht, da sie noch keinen Platz haben. Leeren Sie das Feld, um den Versand zu beenden.
 
-## Teilnehmertypen
+## Teilnehmertypen {#attendee-types}
 
 Teilnehmertypen ermöglichen es Ihnen, für verschiedene Arten von Teilnehmern unterschiedliche Preise zu verlangen – und jede Art separat zu begrenzen.
 
@@ -95,7 +95,7 @@ Anmeldende wählen bei der Anmeldung die Mengen aus, und die Summen werden auf d
 
 Jeder Code zeigt einen Zähler **Uses**, damit Sie sehen, wie oft er eingelöst wurde. Anmeldende erhalten sofortiges Feedback, wenn sie einen Code anwenden – einschließlich klarer Meldungen, wenn ein Code abgelaufen ist, noch nicht begonnen hat oder mehr Teilnehmer erfordert.
 
-## Warteliste
+## Warteliste {#waitlist}
 
 Aktivieren Sie **Enable Waitlist** in der Karte Registration Settings. Erreicht die Veranstaltung die Kapazität:
 
@@ -107,7 +107,7 @@ Aktivieren Sie **Enable Waitlist** in der Karte Registration Settings. Erreicht 
 Nachgerückte Anmeldungen bleiben *pending*, bis der Saldo bezahlt ist; mit der Zahlung (oder wenn nichts zu zahlen ist) werden sie bestätigt.
 :::
 
-## Die Teilnehmerliste
+## Die Teilnehmerliste {#the-registration-roster}
 
 Dieser Abschnitt behandelt die finanzielle Seite der Teilnehmerliste. Für die Listenseite, die Spalten der Teilnehmerliste, Filter, **Add Attendee**, **Export CSV** sowie die Aktionen Stornieren, Wiederherstellen, Nachrücken und Löschen im Detail siehe [Anmeldungen verwalten](./managing-registrations.md).
 
@@ -129,7 +129,7 @@ Filter-Chips über der Tabelle grenzen die Liste ein. Klicken Sie auf einen Chip
 
 Passt nichts, zeigt die Liste „No registrations match these filters.“
 
-### Eine Anmeldung bearbeiten
+### Eine Anmeldung bearbeiten {#editing-a-registration}
 
 1. Klicken Sie auf das Detailsymbol der Zeile, um **Registration Details** zu öffnen, und klicken Sie dann auf **Edit**. (Stornierte Anmeldungen können nicht bearbeitet werden.)
 2. Ändern Sie Vorname, Nachname oder den **Type** jeder Person (jeder Typ zeigt seinen Preis; **No type** wird ebenfalls angeboten). Klicken Sie auf das Entfernen-Symbol, um jemanden zu entfernen, oder auf **Add Person** und suchen Sie eine Person Ihrer Gemeinde, um sie hinzuzufügen – Personen, die bereits auf der Anmeldung stehen, sind aus der Suche ausgeschlossen. Jede Person braucht Vor- und Nachnamen.
@@ -195,7 +195,7 @@ Jeder Anmeldende mit ausstehender oder bestätigter Anmeldung, der Geld schuldet
 
 Zahlungen laufen über denselben Spendendienst, den Ihre Gemeinde bereits für Spenden nutzt – Kartendaten gehen direkt an den Anbieter und berühren nie die Server von B1. Preise werden immer auf dem Server aus Ihren eingerichteten Typen, Auswahlmöglichkeiten und Rabattcodes berechnet, sodass ein Anmeldender die Summe nicht manipulieren kann. Angemeldete Mitglieder können mit einer gespeicherten Karte bezahlen. Gäste geben beim Bezahlvorgang eine Karte ein und müssen vor der Zahlung das Kästchen **I'm not a robot** ankreuzen.
 
-### Gemeinden ohne Online-Spenden
+### Gemeinden ohne Online-Spenden {#churches-without-online-giving}
 
 Hat Ihre Gemeinde keinen Spendenanbieter eingerichtet, können kostenpflichtige Veranstaltungen trotzdem Anmeldungen annehmen. Der Zahlungsschritt teilt den Anmeldenden mit, dass Online-Zahlung nicht verfügbar ist und sie direkt an die Gemeinde zahlen können; eine Schaltfläche **Register and Pay Later** speichert die Anmeldung. Sie wird als **pending** mit dem vollen Betrag als offenem Saldo gespeichert und erscheint mit einer Saldowarnung in der Teilnehmerliste. Wenn die Person zahlt, nutzen Sie **Record Payment** im Dialog Registration Details (siehe [Zahlungen und Erstattungen erfassen](#recording-payments-and-refunds)); sobald der Saldo vollständig bezahlt ist, wird die Anmeldung bestätigt.
 

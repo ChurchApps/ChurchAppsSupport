@@ -35,7 +35,7 @@ description: "B1 Admin में B1.church सदस्य ऐप के लि�
 
 Mobile मेनू में **App Theme**, **Member portal**, **B1 CheckIn**, **Labels** और **Push Notifications** भी हैं। App Theme और Member portal नीचे समझाए गए हैं; नोटिफ़िकेशन शेड्यूल करने के लिए [Push Notifications](#push-notifications) देखें। **B1 CheckIn** में किओस्क सेटिंग्स हैं: QR अतिथि पंजीकरण, वह [check-in announcement](../attendance/check-in.md#check-in-announcement) जो परिवार यह चुनने से पहले देखते हैं कि किसकी check-in करनी है, और किओस्क थीम। देखें [Check-In](../attendance/check-in.md)।
 
-## नया टैब जोड़ना
+## नया टैब जोड़ना {#adding-a-new-tab}
 
 1. पेज के ऊपर **Add Tab** बटन पर क्लिक करें।
 2. टैब का विवरण भरें:
@@ -91,7 +91,7 @@ Mobile मेनू में **App Theme**, **Member portal**, **B1 CheckIn**, 
 सेवा से पहले या बाद में QR कोड को अपने बुलेटिन में या किसी स्लाइड पर रखें, ताकि लोग तुरंत ऐप इंस्टॉल कर सकें।
 :::
 
-## सदस्य डायरेक्टरी और संदेश सेटिंग्स
+## सदस्य डायरेक्टरी और संदेश सेटिंग्स {#member-directory--messaging-settings}
 
 Mobile सेक्शन के उसी **Member portal** आइटम (`/mobile/b1-mobile`, जिसका शीर्षक **Portal settings** है) में वे सेटिंग्स हैं जो B1.church अनुभव में सदस्य डायरेक्टरी और निजी संदेश को नियंत्रित करती हैं। इसके लिए आपके पास **Edit Church Settings** अनुमति होनी चाहिए। नीचे दी गई कोई भी सेटिंग बदलें और पेज के नीचे **Save** पर क्लिक करें:
 
@@ -113,7 +113,7 @@ Mobile सेक्शन के उसी **Member portal** आइटम (`/mob
 चूँकि न्यूनतम-उम्र की जाँच जन्मतिथि पर निर्भर है, सुनिश्चित करें कि आपके मंडली के बच्चों की जन्मतिथि भरी हुई हों। यह सेटिंग उसी बाल-सुरक्षा परिवार से है जिससे [check-in safety controls](../attendance/checkin-safety.md) हैं।
 :::
 
-### Home Screen साइन-इन प्रॉम्प्ट
+### Home Screen साइन-इन प्रॉम्प्ट {#home-screen-sign-in-prompt}
 
 जो आगंतुक साइन इन किए बिना ऐप का [Home screen](/docs/b1-church/getting-started/navigating#home) खोलते हैं, उन्हें एक छोटा प्रॉम्प्ट दिखता है -- डिफ़ॉल्ट रूप से, *"Sign in to see your groups, giving, and more."* -- जिसके साथ एक **Sign In** बटन होता है। उसी Member portal पेज (`/mobile/b1-mobile`) पर **Home screen sign-in prompt** सेटिंग्स आपको इसे बदलने देती हैं:
 
@@ -130,7 +130,7 @@ Mobile सेक्शन के उसी **Member portal** आइटम (`/mob
 
 परिवर्तन लागू करने के लिए **Save** पर क्लिक करें। अनुरोधों की समीक्षा [Calendar Approvals](../calendars/approvals.md) के अंतर्गत होती है।
 
-### Home Screen टाइल
+### Home Screen टाइल {#home-screen-tiles}
 
 जिन टैब में फ़ोटो है (देखें [Adding a New Tab](#adding-a-new-tab) के अंतर्गत **Image**), वे ऐप के [Home screen](/docs/b1-church/getting-started/navigating#home) पर फ़ोटो टाइल के रूप में दिखते हैं, जो आपके चर्च के नाम वाले एक सेक्शन में होती हैं। इसमें Verse of the Day टैब भी शामिल है, यदि आप उसे फ़ोटो देते हैं। फ़ोटो वाले टैब टैब बार में भी दिखते रहते हैं।
 
@@ -147,7 +147,7 @@ Mobile सेक्शन के उसी **Member portal** आइटम (`/mob
 
 लागू करने के लिए **Save** पर क्लिक करें।
 
-### Home Screen सेक्शन
+### Home Screen सेक्शन {#home-screen-sections}
 
 साइन इन किए हुए सदस्य हमेशा अपनी उपस्थिति का इतिहास और जमा किए गए फ़ॉर्म [Me page](/docs/b1-church/getting-started/me-page) पर देखते हैं। उसी Member portal पेज (`/mobile/b1-mobile`) के **Home screen sections** स्विच इन्हें Home screen पर भी दिखा सकते हैं:
 
@@ -178,7 +178,7 @@ Mobile सेक्शन के उसी **Member portal** आइटम (`/mob
 
 यदि B1 उसे भेजने की कोशिश करते समय नोटिफ़िकेशन 30 मिनट से अधिक देर से हो, तो उसे *Missed* चिह्नित किया जाता है और वह भेजा नहीं जाता; जो नोटिफ़िकेशन तीन बार विफल हो, वह त्रुटि के साथ *Failed* दिखाता है। सूची से नोटिफ़िकेशन हटाने से वह उन लोगों से वापस नहीं लिया जाता जिन्हें वह पहले ही मिल चुका है। जब किसी पुश में लिंक नहीं होता, तो उसे टैप करने पर चर्च-व्यापी पुश के लिए ऐप की नोटिफ़िकेशन सूची खुलती है, या समूह पुश के लिए उस समूह का पेज। जिन सदस्यों ने अपनी [notification preferences](../../b1-church/getting-started/notification-preferences.md) में **Church Announcements** बंद किया है, उन्हें ये पुश नहीं मिलते, चाहे वे सभी को भेजे गए हों या किसी समूह को।
 
-## जहाँ ये टैब दिखते हैं
+## जहाँ ये टैब दिखते हैं {#where-these-tabs-appear}
 
 यहाँ आपके कॉन्फ़िगर किए गए टैब **B1.church PWA** में दिखाए जाते हैं, जिसे आपके सदस्य `https://yourchurchname.b1.church` के किसी भी पेज से इंस्टॉल करते हैं। इस पेज पर किए गए बदलाव अगली बार किसी सदस्य द्वारा ऐप खोलने पर दिखते हैं।
 

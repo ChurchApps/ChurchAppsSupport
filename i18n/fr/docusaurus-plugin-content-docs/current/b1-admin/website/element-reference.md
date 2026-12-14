@@ -28,6 +28,7 @@ Cliquez sur un élément pour le sélectionner : une barre d'outils flottante ap
 - **Contenu** -- les champs propres à l'élément, listés ci-dessous pour chacun.
 - **Style** -- les ajustements d'espacement, de taille, de bordure, de couleur et de police propres à l'élément (voir le [groupe Style](#style-group)).
 - **Animation** -- un effet joué lorsque l'élément arrive dans la vue lors du défilement (voir le [groupe Animation](#animation-group)).
+- **Avancé** -- une zone **Classe CSS** (voir le [groupe Avancé](#advanced-group)).
 
 Cliquez sur **Enregistrer** au bas du panneau pour conserver vos modifications, ou sur **Annuler** pour les abandonner. **Supprimer** retire l'élément ; le lien **Dupliquer** dans l'en-tête du panneau en crée une copie juste après. Si vous cliquez sur un autre élément pendant que le panneau contient des modifications non enregistrées, l'éditeur demande **Abandonner les modifications ?** -- choisissez **Continuer la modification** ou **Abandonner**.
 
@@ -43,8 +44,9 @@ Le panneau **Ajouter des éléments** classe les éléments dans des onglets : *
 
 Divise une section en colonnes côte à côte. Déposez d'autres éléments dans chaque colonne.
 
-- **Options courantes** -- **Moitiés** (deux colonnes égales), **Tiers**, **Quarts** ou **Personnalisé**.
+- **Options courantes** -- **Moitiés** (deux colonnes égales), **Tiers**, **Quarts**, **Cinquièmes** (cinq colonnes égales) ou **Personnalisé**.
 - **Personnalisé** -- un tableau avec une ligne par colonne. La **Largeur** de chaque colonne s'exprime en douzièmes de la page (de **1 - 1/12e** à **12 - Pleine**). Cliquez sur **Ajouter une colonne** ou **Retirer** pour changer le nombre de colonnes. Les largeurs doivent totaliser 12 ; le tableau affiche **Total : 12/12** en vert lorsque c'est le cas, et la rangée ne peut être enregistrée qu'à ce moment-là.
+- **Rendre toutes les colonnes de même largeur** -- affiché avec **Personnalisé**. Cochez-la pour que toutes les colonnes aient la même largeur sur ordinateur, quelles que soient les largeurs choisies. C'est pratique pour cinq ou sept colonnes, que les douzièmes ne permettent pas de répartir uniformément.
 - **Aperçu** -- une barre colorée qui montre la largeur résultante des colonnes.
 - **Afficher les tailles mobiles** -- ouvre le tableau **Personnaliser la disposition mobile**, avec une **Largeur mobile** pour chaque colonne (**12 - pleine** par défaut, de sorte que les colonnes s'empilent sur les téléphones). Les largeurs mobiles n'ont pas à totaliser 12 ; par exemple, deux colonnes réglées à 6 se placent côte à côte sur un téléphone.
 - **Afficher l'ordre mobile** -- ouvre le tableau **Personnaliser l'ordre mobile**, où vous attribuez à chaque colonne sa position **Ordre mobile**, afin que, par exemple, une colonne de photo s'affiche au-dessus de son texte sur les téléphones, même si elle se trouve à droite sur ordinateur.
@@ -172,10 +174,14 @@ Un bouton d'appel à l'action.
 
 - **Texte** -- l'étiquette du bouton. Le vérificateur d'accessibilité signale un bouton qui a une URL mais pas de texte.
 - **URL** -- la destination (un chemin de page comme `/visit` ou une adresse complète).
-- **Variante** -- **Plein** (plein) ou **Contour**.
+- **Variante** -- **Plein** (plein), **Contour** ou **Texte seul** (sans fond ni bordure).
 - **Couleur** -- **Principale**, **Secondaire**, **Erreur**, **Avertissement**, **Info** ou **Succès**, tirées des [couleurs sémantiques de votre palette](./appearance.md#color-palette).
+- **Forme** -- **Par défaut du thème**, **Carrée**, **Arrondie** ou **Pilule**.
+- **Alignement** -- **Par défaut**, **Gauche**, **Centre** ou **Droite** dans la colonne.
+- **Choisir une icône** -- ajoute une icône à côté du libellé, choisie dans le sélecteur d'icônes ; **Aucune icône** la retire.
 - **Ouvrir dans un nouvel onglet**.
 - **Pleine largeur** -- étire le bouton sur toute sa colonne.
+- **Deuxième bouton (facultatif)** -- un **Texte** et une **URL** pour un deuxième bouton affiché à côté du premier, avec la même couleur et la même forme. Dès que vous remplissez l'un des deux champs, vous pouvez aussi choisir sa propre **Variante** (**Contour** par défaut), **Choisir une icône** et **Ouvrir dans un nouvel onglet**. Laissez les deux champs vides pour un seul bouton.
 
 ## Médias {#media}
 
@@ -372,6 +378,10 @@ Vous pouvez aussi faire glisser les marges et les rembourrages d'un élément di
 - **Vitesse d'apparition** -- **Lente**, **Normale** ou **Rapide**.
 
 Cliquez sur **Mettre à jour** dans le formulaire d'animation pour l'appliquer, puis **Enregistrer** l'élément.
+
+## Groupe Avancé {#advanced-group}
+
+Chaque élément possède un groupe **Avancé** avec un seul champ, **Classe CSS** : des noms de classes séparés par des espaces, ajoutés à l'élément sur votre site. Écrivez les règles correspondantes dans **CSS personnalisé** sous [Apparence](./appearance.md#custom-css-and-javascript) pour styliser cet élément, ou plusieurs éléments qui partagent une classe, d'une façon que le groupe **Style** n'offre pas. Les sections ont le même champ **Classe CSS** (voir [Styles de section](./page-editor.md#section-styles)).
 
 ## Articles connexes {#related-articles}
 

@@ -28,6 +28,8 @@ Vos fiches et tâches ouvertes s'affichent à trois endroits, toujours du plus r
 - **Moi** -- une section **Mes fiches** et une section **Mes tâches**, chacune avec ses trois éléments les plus récents et un lien **Toutes les fiches** / **Toutes les tâches**.
 - **Mes tâches** (`/mobile/myTasks`) -- la liste complète, avec une section **Fiches** et une section **Tâches**. Appuyez sur **Retour à Moi** pour revenir.
 
+Lorsqu'une fiche de flux de travail vous est assignée, vous recevez aussi un courriel intitulé **Fiche assignée :** avec le flux de travail, l'étape et la date d'échéance de la fiche. Son bouton **Ouvrir la fiche** ouvre cette fiche ici. Vous pouvez désactiver ces courriels sous **Tâches et suivis** dans les [Préférences de notification](./notification-preferences.md).
+
 Chaque ligne affiche le titre de l'élément (ou, pour une tâche sans titre, la personne concernée, ou le groupe pour une tâche assignée à un groupe). La ligne d'une fiche affiche sa date d'échéance (« Échéance » suivi de la date) et une étiquette lorsqu'elle est **En retard** ou **Reportée** ; la ligne d'une tâche indique la personne concernée.
 
 Lorsqu'une notification arrive au sujet d'une tâche ou d'une fiche -- une nouvelle assignation, ou une nouvelle note sur l'une d'elles --, un appui dessus ouvre **Mes tâches** avec cet élément déjà ouvert, que vous l'ayez touchée dans votre boîte de réception ou dans une notification push. Si la notification concerne une tâche qui ne figure pas dans votre liste, comme une tâche que vous avez créée pour quelqu'un d'autre, elle ouvre cette tâche dans B1 Admin à la place.

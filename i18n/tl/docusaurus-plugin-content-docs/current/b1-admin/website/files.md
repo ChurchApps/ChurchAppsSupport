@@ -23,8 +23,8 @@ Ang pahinang Files ang sentral na lalagyan ng lahat ng media at dokumentong gina
 ## Pag-upload ng Mga File {#uploading-files}
 
 1. Sa B1 Admin, buksan ang [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (ang search bar sa itaas-kaliwa), palawakin ang **Website**, at i-click ang **Files**.
-2. I-click ang **Upload Files** sa itaas ng pahina, o ang **Choose File** sa panel na **Upload Files** sa kanan, at pumili ng file mula sa iyong computer.
-3. Agad na ina-upload ang file pagkapili mo rito (may progress bar para sa mas malalaking upload) at lumalabas ito sa table ng mga file. Hanggang 25 MB ang isang file; ang mas malaki ay tatanggihan na may error sa upload.
+2. I-click ang **Upload Files** sa itaas ng pahina, o ang **Choose File** sa panel na **Upload Files** sa kanan, at pumili ng isa o higit pang file mula sa iyong computer.
+3. Agad na ina-upload ang mga file pagkapili mo sa mga ito, isa-isa (may progress bar na nagpapakita ng file na ipinapadala), at lumalabas sa table ng mga file. Kapag may pumalya, halimbawa dahil puno na ang storage, hihinto ang upload doon at ipapakita ang pangalan ng file at ang dahilan; nananatili sa table ang mga file na naipadala na, at nakalista pa rin ang natitira para maulit mo ang pag-upload. Hanggang 25 MB ang isang file; ang mas malaki ay tatanggihan na may error sa upload.
 
 Ipinapakita rin ng panel na Upload Files kung gaano na karami ang storage na nagamit mo. Libre ang 100 MB; kapag puno na ito, nakatago ang mga upload button hanggang magbura ka ng mga file o magdagdag ng espasyo. Para makakuha ng higit pa, i-link ang sarili mong Google Drive, Dropbox, o S3-compatible bucket sa ilalim ng **Settings**, sa seksyong **File Storage**. Mapupunta na ang mga file sa iyong naka-link na account, at ipapakita ng panel ang **Stored in your linked account**.
 

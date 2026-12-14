@@ -30,7 +30,7 @@ Si no ha iniciado sesión, verá lo siguiente:
 - **Líderes** -- Los nombres de los líderes del grupo (se oculta cuando el grupo no tiene ninguno). Puede tocar el nombre de un líder para ver su perfil.
 - **Próximos eventos** -- Hasta tres eventos próximos del grupo, cada uno con el título, la fecha, la hora y la descripción del evento, y un enlace **Registrarse** cuando el evento acepta inscripciones. Si el grupo no tiene eventos próximos, esta sección se oculta.
 
-## Vista de miembro (con sesión iniciada)
+## Vista de miembro (con sesión iniciada) {#member-view-logged-in}
 
 Si ha iniciado sesión pero no es miembro del grupo, verá el encabezado del grupo y la sección **Acerca de**, junto con la opción para unirse al grupo (vea [Unirse a un grupo](#joining-a-group) más abajo). Las secciones que se describen a continuación aparecen una vez que sea miembro.
 

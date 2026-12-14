@@ -23,8 +23,8 @@ The Files page is the central repository for all media and documents used on you
 ## Uploading Files
 
 1. In B1 Admin, open the [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (the search bar at the top-left), expand **Website**, and click **Files**.
-2. Click **Upload Files** at the top of the page, or **Choose File** in the **Upload Files** panel on the right, and pick a file from your computer.
-3. The file uploads as soon as you pick it (a progress bar shows larger uploads) and appears in the files table. A single file can be up to 25 MB; a larger one is refused with an upload error.
+2. Click **Upload Files** at the top of the page, or **Choose File** in the **Upload Files** panel on the right, and pick one or more files from your computer.
+3. The files upload as soon as you pick them, one after another (a progress bar shows the file being sent), and appear in the files table. If one fails, for example because storage is full, the upload stops there with the file's name and the reason; files already sent stay in the table and the rest stay listed so you can try again. A single file can be up to 25 MB; a larger one is refused with an upload error.
 
 The Upload Files panel also shows how much storage you are using. 100 MB is provided free; once it is full, the upload buttons are hidden until you delete files or add space. To get more, link your own Google Drive, Dropbox, or S3-compatible bucket under **Settings**, in the **File Storage** section. Files then go to your linked account, and the panel shows **Stored in your linked account**.
 

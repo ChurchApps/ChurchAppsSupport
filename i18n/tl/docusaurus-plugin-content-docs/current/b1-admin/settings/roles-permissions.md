@@ -52,7 +52,7 @@ I-click ang pangalan ng tungkulin para buksan ang page nito. May dalawang panel 
 
 Ang row na **(Everyone)** ay nagbubukas ng page para sa mga pahintulot na nalalapat sa bawat user ng simbahan mo; wala itong listahan ng miyembro.
 
-## Pagdaragdag ng Mga User sa Tungkulin
+## Pagdaragdag ng Mga User sa Tungkulin {#adding-users-to-a-role}
 
 1. Buksan ang tungkulin at i-click ang **Add** sa **Members** panel. Magbubukas ang **Add To** form para sa tungkuling iyon.
 2. I-type ang pangalan o email sa search box at i-click ang search button.
@@ -69,7 +69,7 @@ Para baguhin ang pangalan o email ng miyembro, i-click ang edit icon sa row nila
 
 Dapat laging may kahit isang Domain Admin ang simbahan mo, kaya hindi maaaring alisin ang huling miyembro ng **Domain Admins**. Ipinapakita ng B1 ang "At least one Domain Admin is required. Add another Domain Admin before removing this one." Ang tanging Domain Admin ay hindi rin maaaring umalis sa simbahan o burahin ang sarili nilang account hangga't walang ibang naidadagdag sa **Domain Admins**.
 
-## Pag-configure ng Mga Pahintulot
+## Pag-configure ng Mga Pahintulot {#configuring-permissions}
 
 Maaaring bigyan ng access ang bawat tungkulin sa mga tiyak na bahagi ng B1 Admin. Sa **Edit Permissions** panel, nakapangkat ang mga pahintulot sa mga section na maaari mong palawakin, gaya ng **Attendance**, **Content**, **Donations**, **Forms and Plans**, **Lessons**, **Messaging**, **People and Groups**, at **Tasks**. I-type sa **Filter permissions** box para ipakita lamang ang mga pahintulot na tumutugma.
 
@@ -107,7 +107,7 @@ Maraming seksyon ng site na ito ang eksaktong naglilista kung aling mga button a
 - [Donations -- Who Can See What](../donations/index.md#who-can-see-what)
 - [Ministries, Teams, and Plan Types](../serving/ministries-and-teams.md) para sa Serving, at ang view/edit/admin tier sa [Workflows](../serving/workflows.md)
 
-### Mga Pangalan ng Tao Lamang
+### Mga Pangalan ng Tao Lamang {#people-names-only}
 
 Kasama sa **People and Groups** section ang **View People Names Only**. Gamitin ito para sa mga volunteer na kailangang maghanap ng tao ayon sa pangalan — halimbawa, para pumili ng tao sa search box — nang walang access sa buong directory. Kapag ito lamang ang pahintulot, ang isang tao:
 
@@ -118,7 +118,7 @@ Ipares ang **View People Names Only** sa **View Attendance** o **Edit Attendance
 
 Itinatago ng B1 Admin ang mga link at button na nangangailangan ng pahintulot na wala sa tungkulin. Halimbawa, ang listahang **All groups** ay available lamang sa mga taong kayang mag-edit ng group, tumingin ng group members, o tumingin ng mga tao, o may **View People Names Only** kasama ang **View Attendance** o **Edit Attendance** (ang iba ay ibinabalik sa Dashboard); ang setup ng attendance ay lumalabas lamang kasama ang **Edit Services**; ang button na **Email** ng group ay lumalabas lamang para sa mga may **Edit Group Members** (ang pahintulot na kailangan para magpadala ng group email); ang pag-print ng roster ng group ay nangangailangan ng **View Group Members** o pamumuno sa group na iyon; at ang pagbura ng calendar event ay nangangailangan ng **Edit Content** (o pag-withdraw ng sarili mong nakabinbing request).
 
-### Mga Account ng Check-In Kiosk
+### Mga Account ng Check-In Kiosk {#check-in-kiosk-accounts}
 
 Ang account na nag-sign in sa isang [B1 Checkin](../../b1-checkin/getting-started/logging-in.md) kiosk ay nangangailangan ng pahintulot na **Checkin** sa **Attendance** section (o **Edit Attendance**). Sa **Checkin** lamang, maaaring hanapin ng kiosk ang mga pamilya ayon sa pangalan o telepono, i-check in at i-check out sila, at ipakita kung sino ang maaaring kumuha ng bata, nang walang access sa People directory.
 

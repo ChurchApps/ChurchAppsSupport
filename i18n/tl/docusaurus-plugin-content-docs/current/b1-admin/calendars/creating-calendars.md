@@ -32,7 +32,7 @@ Ang paggawa ng kalendaryo sa B1 Admin ay nagbibigay-daan sa iyong bumuo ng pinil
 
 Para palitan ang pangalan o burahin ang kalendaryo sa susunod, i-hover ang row nito sa Calendars page at i-click ang **Edit** (o i-click ang **Edit** sa detail page ng kalendaryo).
 
-## Ang Calendar Detail Page
+## Ang Calendar Detail Page {#the-calendar-detail-page}
 
 Pagkatapos gumawa ng kalendaryo, i-click ang pangalan nito (o i-hover ang row nito at i-click ang **Manage Events**) para buksan ang detail page. May dalawang pangunahing bahagi ang page na ito:
 

@@ -49,7 +49,7 @@ Ces paramètres de la carte **Registration Settings** déterminent la manière d
 - **Allow pay later (cash or check)** -- Désactivé par défaut. Lorsqu'il est activé, l'étape de paiement d'un événement payant propose un bouton **Register and Pay Later** sous le formulaire de carte, accompagné de la mention « Or register now and pay by cash or check at the event. ». L'inscription est enregistrée comme **pending** avec le montant total dû. Les églises sans dons en ligne autorisent toujours le paiement différé (voir [Églises sans dons en ligne](#churches-without-online-giving)).
 - **Confirmation Message** -- Texte brut facultatif (jusqu'à 2 000 caractères) ajouté à l'e-mail de confirmation d'inscription, par exemple des indications d'accès, ce qu'il faut apporter ou un lien de réunion. Les sauts de ligne sont conservés. Les personnes qui rejoignent la liste d'attente ne reçoivent pas ce message, car elles n'ont pas encore de place. Videz la zone de texte pour ne plus l'envoyer.
 
-## Types de participants
+## Types de participants {#attendee-types}
 
 Les types de participants vous permettent de facturer des prix différents selon les catégories de participants, et de plafonner chacune séparément.
 
@@ -95,7 +95,7 @@ Les inscrits choisissent les quantités pendant l'inscription, et les totaux son
 
 Chaque code affiche un compteur **Uses** pour que vous puissiez voir combien de fois il a été utilisé. Les inscrits reçoivent une réponse immédiate lorsqu'ils appliquent un code, y compris des messages clairs indiquant qu'un code est expiré, pas encore commencé ou qu'il exige davantage de participants.
 
-## Liste d'attente
+## Liste d'attente {#waitlist}
 
 Activez **Enable Waitlist** dans la carte Registration Settings. Lorsque l'événement atteint sa capacité :
 
@@ -107,7 +107,7 @@ Activez **Enable Waitlist** dans la carte Registration Settings. Lorsque l'évé
 Les inscriptions promues restent *pending* tant que le solde n'est pas réglé ; le paiement (ou l'absence de solde à régler) les confirme.
 :::
 
-## La liste des participants
+## La liste des participants {#the-registration-roster}
 
 Cette section traite de l'aspect financier de la liste des participants. Pour la page de liste, les colonnes de la liste, les filtres, **Add Attendee**, **Export CSV**, ainsi que les actions d'annulation, de restauration, de promotion et de suppression, consultez [Gérer les inscriptions](./managing-registrations.md).
 
@@ -129,7 +129,7 @@ Les puces de filtre au-dessus du tableau réduisent la liste. Cliquez sur une pu
 
 Si aucun élément ne correspond, la liste indique « No registrations match these filters. »
 
-### Modifier une inscription
+### Modifier une inscription {#editing-a-registration}
 
 1. Cliquez sur l'icône de détails de la ligne pour ouvrir **Registration Details**, puis cliquez sur **Edit**. (Les inscriptions annulées ne peuvent pas être modifiées.)
 2. Modifiez le **First Name**, le **Last Name** ou le **Type** de chaque personne (chaque type affiche son prix ; **No type** est également proposé). Cliquez sur l'icône de suppression pour retirer quelqu'un, ou cliquez sur **Add Person** et recherchez une personne de votre église à ajouter. Les personnes déjà inscrites sont exclues de la recherche. Chaque personne doit avoir un prénom et un nom.
@@ -195,7 +195,7 @@ Chaque inscrit *pending* ou *confirmed* qui doit de l'argent reçoit un e-mail i
 
 Les paiements passent par la même passerelle de dons que celle que votre église utilise déjà pour les dons : les coordonnées de carte sont transmises directement au fournisseur et ne transitent jamais par les serveurs de B1. Les prix sont toujours calculés côté serveur à partir de vos types, sélections et codes de réduction configurés ; un inscrit ne peut donc pas modifier le total. Les membres connectés peuvent payer avec une carte enregistrée. Les invités saisissent une carte au moment du paiement et doivent cocher la case **I'm not a robot** avant de payer.
 
-### Églises sans dons en ligne
+### Églises sans dons en ligne {#churches-without-online-giving}
 
 Si votre église n'a pas de fournisseur de dons configuré, les événements payants peuvent tout de même accepter des inscriptions. L'étape de paiement indique aux inscrits que le paiement en ligne n'est pas disponible et qu'ils peuvent payer directement l'église ; un bouton **Register and Pay Later** enregistre l'inscription. Celle-ci est enregistrée comme **pending** avec le montant total dû, et apparaît sur la liste avec un avertissement de solde. Lorsqu'ils paient, utilisez **Record Payment** dans la boîte de dialogue Registration Details (voir [Enregistrer les paiements et remboursements](#recording-payments-and-refunds)) ; une fois le solde intégralement réglé, l'inscription est confirmée.
 

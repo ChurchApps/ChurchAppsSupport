@@ -48,7 +48,7 @@ Buksan ang [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (an
 Gamitin ang button na **Duplicate** sa listahan ng Workflows para kopyahin ang umiiral na workflow -- kasama ang mga hakbang, awtomatikong aksyon, at routing nito -- bilang panimulang punto ng bago.
 :::
 
-## Pagbuo ng Board gamit ang mga Hakbang
+## Pagbuo ng Board gamit ang mga Hakbang {#building-the-board-with-steps}
 
 Ang bawat workflow board ay binubuo ng **mga hakbang**, na ipinapakita bilang mga column mula kaliwa pakanan. Magbukas ng workflow at gamitin ang **Add Step** para gawin ang bawat yugto ng iyong proseso.
 
@@ -57,7 +57,7 @@ Kapag nagdagdag o nag-edit ka ng hakbang, maaari mong i-configure ang:
 - **Step Name** -- ang heading ng column (halimbawa, "Welcome Call" o "Awaiting Registration").
 - **Instructions** -- opsyonal na tagubilin para sa sinumang gagawa sa card, tulad ng script sa tawag o checklist. Lumalabas ang mga ito sa itaas ng bawat card sa hakbang na ito (tingnan ang [Working the Board](#working-the-board)). Iwanang walang laman kung wala. Kinokopya ng pag-duplicate ng workflow ang instructions ng bawat hakbang.
 - **Due in (days)** -- awtomatikong nagtatakda ng due date kapag pumasok ang card sa hakbang na ito. Ang mga card na lampas na sa due date ay minamarkahang **Overdue**.
-- **Default assignee** -- ang taong o grupong awtomatikong itinatalaga sa mga bagong card sa hakbang na ito. Kapag tao ang default assignee, makakatanggap sila ng notification na may itinalagang card sa kanila.
+- **Default assignee** -- ang taong o grupong awtomatikong itinatalaga sa mga bagong card sa hakbang na ito. Kapag tao ang default assignee, makakatanggap sila ng notification na may itinalagang card sa kanila, at agad ding email (tingnan ang [Mga email sa pagtatalaga](#assignment-emails)).
 - **Automated actions** -- mga bagay na awtomatikong ginagawa ng sistema kapag dumating ang card (tingnan sa ibaba).
 - **Routing** -- kung saan pupunta ang card kapag umalis ito sa hakbang (tingnan ang [Routing](#routing-cards-with-outcomes-and-conditions)).
 
@@ -96,7 +96,7 @@ Matapos matapos ang lahat ng aksyon ng isang hakbang, **nananatili ang card sa h
 Tumatakbo lang ang mga awtomatikong aksyon kapag dumating ang card sa karaniwang daloy -- kapag unang idinagdag ito, kapag may outcome o awtomatikong route na nagdala nito, o pagkatapos matapos ang isang Wait. **Hindi** ito muling tumatakbo kapag manwal na inilipat ng staff member ang card sa hakbang o ibinalik ito, para hindi makatanggap ang tao ng parehong email nang dalawang beses.
 :::
 
-### Pagpapadala ng email
+### Pagpapadala ng email {#sending-email}
 
 Piliin ang **Send Email**, pumili ng isa sa mga email template mo, at opsyonal na mag-type ng sariling subject. Kapag pumasok ang card sa hakbang, awtomatikong natatanggap ng tao ang email na iyon. (Kung walang naka-file na email address ang tao, lalaktawan lang ng hakbang ang aksyong ito, maliban na lang kung i-on mo ang [head of household fallback](#head-of-household-fallback).) Pinupunan ng sarili nilang detalye ang [merge fields](../settings/email-templates.md#merge-fields) sa template, tulad ng `{{firstName}}` o `{{donorNumber}}`. Kung ang trigger na **Donation · Created** ang nagsimula ng workflow, pinupunan ng mga gift field na `{{amount}}`, `{{giftDate}}`, `{{fund}}`, at `{{receipt}}` ang mula sa handog na iyon, kahit sa mga hakbang na tumatakbo pagkatapos ng Wait. Tingnan ang [Gift merge fields](../settings/email-templates.md#gift-merge-fields).
 
@@ -216,7 +216,7 @@ Kung may [instructions](#building-the-board-with-steps) ang hakbang ng card, lal
 
 Mula sa card drawer, maaari mong:
 
-- **I-assign** ang card sa ibang tao o grupo. Makakatanggap ng notification ang bagong assignee na may itinalaga sa kanilang card, maliban kung itatalaga mo ang card sa sarili mo.
+- **I-assign** ang card sa ibang tao o grupo. Makakatanggap ng notification ang bagong assignee na may itinalaga sa kanilang card, maliban kung itatalaga mo ang card sa sarili mo. Ang taong (hindi grupo) ay makakatanggap din agad ng email (tingnan ang [Mga email sa pagtatalaga](#assignment-emails)).
 - **I-snooze** ang card nang 1 araw, 3 araw, o 1 linggo para pansamantalang itago ang due date nito, o piliin ang **Pick a date…** at pumili ng araw sa **Snooze until** window (bukas o mas huli pa), saka i-click ang **Snooze**. Gigising ang card sa simula ng araw na iyon.
 - **Send Back** sa nakaraang hakbang o **Skip** papunta sa susunod na hakbang.
 - **Pin assignment** -- panatilihin ang parehong may-ari ng card kahit gumagalaw ito sa pagitan ng mga hakbang. Bilang default, kapag inilipat ang card sa bagong hakbang, muling itinatalaga ito sa default assignee ng hakbang na iyon; pinapanatili ng pin ang kasalukuyang taong responsable sa buong proseso.
@@ -232,6 +232,10 @@ Naka-save kasama ng card ang mga note. Mababasa at makakapagdagdag ng sarili nil
 
 Piliin ang mga checkbox ng maraming card para sabay-sabay silang aksyunan. Para piliin ang bawat card sa isang hakbang nang sabay, lagyan ng check ang kahon na **Select all** sa header ng column ng hakbang na iyon; lagyan ulit ng check para alisin ang pagkakapili. Lalabas ang isang toolbar na nagpapahintulot sa iyong **Complete**, **Snooze** (kasama ang **Pick a date…**), **Assign** (muling pagtatalaga), o **Move to…** sa ibang hakbang para sa lahat ng napiling card nang sabay.
 
+### Mga email sa pagtatalaga {#assignment-emails}
+
+Kapag naitalaga ang card sa isang tao -- sa pamamagitan ng **Default assignee** ng hakbang o ng taong pumili ng **Assign** -- agad na makakatanggap ng email ang taong iyon sa halip na maghintay sa araw-araw na digest. Ang subject ay **Card assigned:** na sinusundan ng tao o pamagat sa card, at nakalista sa email ang mga petsang **Workflow**, **Step**, **Created** at **Due**, pati kung sino ang **Assigned to**, kasama ang button na **Open card** na nagbubukas ng card sa kanilang listahan ng [My Tasks](../../b1-church/getting-started/my-tasks.md) sa app. Ang mga card na itinalaga sa grupo, o sa sarili mo, ay hindi nagpapadala ng email na ito. Maaaring i-off ng tao ang mga email na ito sa pamamagitan ng pag-off ng email para sa **Tasks & Follow-Ups** sa kanilang [Notification Preferences](../../b1-church/getting-started/notification-preferences.md).
+
 ## Pagruruta ng Card gamit ang mga Outcome at Kondisyon {#routing-cards-with-outcomes-and-conditions}
 
 Kinokontrol ng routing kung saan pupunta ang card kapag umalis ito sa isang hakbang. Buksan ang editor ng hakbang para i-configure ang dalawang uri ng routing.
@@ -246,7 +250,7 @@ Ang mga outcome ay mga button na lumalabas sa card drawer kapag tinatapos mo ang
 
 Dahil dito, maaaring sumanga ang isang desisyon sa iba't ibang landas para sa tao.
 
-### Awtomatikong routing (may kondisyon)
+### Awtomatikong routing (may kondisyon) {#automatic-routing-conditional}
 
 Inililipat ng mga awtomatikong route ang card pasulong **sa sandaling pumasok ito sa hakbang** (at pagkatapos matapos ang mga awtomatikong aksyon nito), nang walang kailangang mag-click ang sinuman, kung tumutugma ang tao sa isang hanay ng mga kondisyon. Magdagdag ng route, piliin ang target na hakbang, at tukuyin ang isa o higit pang **conditions** (halimbawa, campus, edad, o membership status ng tao). Maaaring itugma nang eksakto ang mga text field, o gamit ang **contains**, **starts with**, o **ends with**. Ang route na walang kondisyon ay tumutugma sa lahat.
 

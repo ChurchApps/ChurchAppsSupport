@@ -30,7 +30,7 @@ Se você não estiver conectado, verá o seguinte:
 - **Líderes** -- Os nomes dos líderes do grupo (oculto quando o grupo não tem líderes). Você pode tocar no nome de um líder para ver o perfil dele.
 - **Próximos eventos** -- Até três próximos eventos do grupo, cada um mostrando o título, a data, o horário e a descrição, com um link **Inscrever-se** quando o evento aceita inscrições. Se o grupo não tiver próximos eventos, esta seção fica oculta.
 
-## Visão do membro (conectado)
+## Visão do membro (conectado) {#member-view-logged-in}
 
 Se você estiver conectado, mas não for membro do grupo, verá o cabeçalho e a seção **Sobre** do grupo, junto com a opção de participar (veja [Participando de um grupo](#joining-a-group) abaixo). As seções descritas a seguir aparecem quando você se torna membro.
 
@@ -165,7 +165,7 @@ Os líderes também podem ler e imprimir as respostas:
 
 A impressão tem o logotipo da sua igreja (o **Logotipo para fundo claro** definido no B1 Admin, se tiver sido enviado) e o nome centralizados no topo, depois o nome do formulário, e em seguida as respostas de cada pessoa, com o nome e a data de envio como título. Os líderes podem ler as respostas, mas não podem alterá-las nem editar o formulário. Toque em **Todos os formulários** para voltar à lista.
 
-## Participando de um grupo
+## Participando de um grupo {#joining-a-group}
 
 Quando você está conectado e ainda não é membro, um botão de participação aparece na página de detalhes do grupo. O texto do botão depende da política de participação do grupo:
 

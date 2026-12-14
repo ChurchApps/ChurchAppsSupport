@@ -52,7 +52,7 @@ Klikk på en rolles navn for å åpne siden. Den har to paneler:
 
 Raden **(Everyone)** åpner en side for tillatelser som gjelder for alle brukere i menigheten din. Den har ingen medlemsliste.
 
-## Legge til brukere i en rolle
+## Legge til brukere i en rolle {#adding-users-to-a-role}
 
 1. Åpne rollen og klikk **Add** i panelet **Members**. Et skjema **Add To** for den rollen åpnes.
 2. Skriv inn et navn eller en e-post i søkeboksen og klikk søkeknappen.
@@ -69,7 +69,7 @@ For å endre et medlems navn eller e-post, klikk på redigeringsikonet på raden
 
 Menigheten din må alltid ha minst én Domain Admin, så det siste medlemmet i **Domain Admins** kan ikke fjernes. B1 viser "At least one Domain Admin is required. Add another Domain Admin before removing this one." Den eneste Domain Admin kan heller ikke forlate menigheten eller slette sin egen konto før noen andre er lagt til i **Domain Admins**.
 
-## Konfigurere tillatelser
+## Konfigurere tillatelser {#configuring-permissions}
 
 Hver rolle kan gis tilgang til bestemte områder i B1 Admin. I panelet **Edit Permissions** er tillatelsene gruppert i seksjoner du kan utvide, for eksempel **Attendance**, **Content**, **Donations**, **Forms and Plans**, **Lessons**, **Messaging**, **People and Groups** og **Tasks**. Skriv i boksen **Filter permissions** for å vise bare tillatelsene som samsvarer.
 
@@ -107,7 +107,7 @@ Flere deler av dette nettstedet viser nøyaktig hvilke knapper hver tillatelse l
 - [Donations -- Who Can See What](../donations/index.md#who-can-see-what)
 - [Ministries, Teams, and Plan Types](../serving/ministries-and-teams.md) for Serving, og nivåene for visning, redigering og administrasjon på [Workflows](../serving/workflows.md)
 
-### Bare personnavn
+### Bare personnavn {#people-names-only}
 
 Seksjonen **People and Groups** inkluderer **View People Names Only**. Bruk den for frivillige som må slå opp personer etter navn -- for eksempel for å velge noen i en søkeboks -- uten tilgang til hele katalogen. Med bare denne tillatelsen kan en person:
 
@@ -118,7 +118,7 @@ Kombiner **View People Names Only** med **View Attendance** eller **Edit Attenda
 
 B1 Admin skjuler lenker og knapper som krever tillatelser en rolle ikke har. For eksempel er listen **All groups** bare tilgjengelig for personer som kan redigere grupper, se gruppemedlemmer eller se personer, eller som har **View People Names Only** sammen med **View Attendance** eller **Edit Attendance** (andre sendes tilbake til Dashboard). Oppsett av oppmøte vises bare med **Edit Services**. Knappen **Email** for en gruppe vises bare for personer med **Edit Group Members** (tillatelsen som trengs for å sende gruppe-e-post), og utskrift av en gruppeliste krever **View Group Members** eller at du leder gruppen. Å slette en kalenderhendelse krever **Edit Content** (eller å trekke tilbake din egen ventende forespørsel).
 
-### Kontoer for innsjekkingskiosk
+### Kontoer for innsjekkingskiosk {#check-in-kiosk-accounts}
 
 Kontoen som logger inn på en [B1 Checkin](../../b1-checkin/getting-started/logging-in.md)-kiosk, trenger tillatelsen **Checkin** i seksjonen **Attendance** (eller **Edit Attendance**). Med bare **Checkin** kan kiosken slå opp familier etter navn eller telefon, sjekke dem inn og ut, og vise hvem som kan hente et barn, uten tilgang til katalogen People.
 

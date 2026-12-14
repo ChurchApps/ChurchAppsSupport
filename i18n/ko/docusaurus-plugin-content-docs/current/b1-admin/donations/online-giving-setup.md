@@ -37,7 +37,7 @@ B1 Admin은 **Stripe**, **Kingdom Funding**, 그리고 **Paystack**(아프리카
 Stripe Secret Key는 한 번만 표시됩니다. Stripe 대시보드를 벗어나기 전에 안전한 곳에 복사해 두세요. 잃어버리면 새 키를 생성해야 합니다.
 :::
 
-## 통화 선택하기
+## 통화 선택하기 {#choosing-your-currency}
 
 Stripe를 제공자로 선택하면, API 키 옆에 **Currency** 드롭다운이 나타납니다. Stripe 계정의 정산 통화와 같은 통화를 고르면 헌금이 올바르게 청구됩니다.
 
@@ -65,7 +65,7 @@ Google Pay는 따로 설정할 필요가 없습니다. Apple Pay는 헌금 페�
 
 공개 헌금 페이지의 헌금자는 **Give anonymously**를 체크할 수 있습니다. 익명 헌금은 헌금자와 연결되지 않은 채로 기록되며, 헌금자가 선택한 기금으로 들어가고, 일괄 처리와 보고서에는 **Anonymous**로 표시됩니다. 영수증을 보내려면 헌금자의 이메일이 여전히 필요하지만, 사람 기록은 만들어지지 않습니다. 익명 헌금은 일회성으로만 가능하며, 어떤 헌금 명세서에도 나타나지 않습니다.
 
-## 실패한 정기 헌금
+## 실패한 정기 헌금 {#failed-recurring-gifts}
 
 Stripe나 Kingdom Funding에서 정기 헌금 청구가 실패하면(예: 만료되었거나 거절된 카드), 실패한 청구가 **Donations > Failed Gifts** 아래에 헌금자, 금액, 날짜, 결제 게이트웨이가 알려 준 사유와 함께 나타납니다. 헌금자가 결제 수단을 업데이트한 뒤 **Retry**를 클릭하면 다시 청구를 시도합니다.
 
@@ -100,7 +100,7 @@ Stripe를 이 기능이 생기기 전에 설정했다면, **Settings** > **Givin
 
 이제 헌금 페이지가 공개되었습니다. 회원은 `yoursubdomain.b1.church/donate`에서 헌금 페이지를 방문할 수 있습니다.
 
-## 헌금 링크 공유하기
+## 헌금 링크 공유하기 {#sharing-your-giving-link}
 
 헌금 URL을 찾으려면 **B1 Admin**으로 가서 **Settings** 아이콘을 클릭하여 서브도메인을 확인하세요. 헌금 링크는 다음 형식입니다.
 
@@ -110,7 +110,7 @@ Stripe를 이 기능이 생기기 전에 설정했다면, **Settings** > **Givin
 
 **Donations > Funds** 상단의 **Giving Page Link**를 클릭하면 이 링크를 복사하거나 QR 코드(**Download PNG**)로 내려받을 수 있습니다.
 
-### 기금과 금액이 미리 설정된 링크
+### 기금과 금액이 미리 설정된 링크 {#links-with-a-preset-fund-and-amount}
 
 특정 기금으로 헌금자를 바로 보내려면 **Donations > Funds**로 가서 기금의 **Giving Link**를 클릭하세요. 선택 사항으로 금액을 입력한 뒤 링크를 복사하세요. 대화상자에는 같은 링크의 QR 코드도 표시됩니다. 주보, 슬라이드, 포스터에 쓰려면 **Download PNG**를 클릭해 저장하세요. 헌금자가 링크를 열거나 코드를 스캔하면, 헌금 페이지에서 기금과 금액이 이미 선택되어 있습니다. 링크는 다음 형식입니다.
 
@@ -118,7 +118,7 @@ Stripe를 이 기능이 생기기 전에 설정했다면, **Settings** > **Givin
 
 같은 매개변수가 웹사이트 빌더의 **Donate Link** 요소에서도 작동합니다.
 
-### 정기 헌금으로 시작하는 링크
+### 정기 헌금으로 시작하는 링크 {#links-that-start-on-a-recurring-gift}
 
 **Giving Link**와 **Giving Page Link** 대화상자에는 모두 **Start as a recurring gift** 확인란이 있습니다. 이를 체크하면 링크(와 QR 코드)에 `recurring=1`이 추가됩니다. 예를 들면 다음과 같습니다.
 

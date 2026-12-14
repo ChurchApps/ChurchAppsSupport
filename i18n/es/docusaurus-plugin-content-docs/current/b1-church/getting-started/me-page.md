@@ -44,7 +44,7 @@ Si no hay nada programado, verás "Nada próximo": tus horarios de servicio, eve
 La página **Todos los próximos** (que aparece cuando tienes más de tres elementos próximos) tiene un selector **Lista** / **Calendario** junto a su encabezado:
 
 - **Lista** (la predeterminada) -- Tus elementos próximos en orden de fecha, como se describe arriba.
-- **Calendario** -- Una cuadrícula mensual con todo lo de tu agenda: servicios, inscripciones y eventos de tus grupos y de los calendarios de la iglesia. Los días con elementos están marcados, el día de hoy tiene un contorno, y la semana empieza el día que tu iglesia haya elegido. Usa las flechas para moverte entre meses, y toca un día para ver sus elementos listados debajo de la cuadrícula ("No hay eventos en este día." si no hay ninguno). Se incluyen también los días pasados del mes, así que puedes revisar hacia atrás además de mirar hacia adelante.
+- **Calendario** -- Una cuadrícula mensual con todo lo de tu agenda: servicios, inscripciones y eventos de tus grupos y de los calendarios de la iglesia. Los días con elementos están marcados, el día de hoy tiene un contorno, y la semana empieza el día que tu iglesia haya elegido. Usa las flechas para moverte entre meses, y toca un día para ver sus elementos listados debajo de la cuadrícula ("No hay eventos en este día." si no hay ninguno). Se incluyen también los días pasados del mes, así que puedes revisar hacia atrás además de mirar hacia adelante. Un evento que dura varios días, o que pasa de medianoche, aparece en cada día que abarca, y su hora muestra las fechas de inicio y de fin.
 
 La aplicación recuerda la vista que elegiste la próxima vez que abras la página.
 

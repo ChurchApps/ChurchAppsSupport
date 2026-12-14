@@ -32,7 +32,7 @@ Creare un calendario in B1 Admin ti permette di costruire una vista selezionata 
 
 Per rinominare o eliminare un calendario in seguito, passa il mouse sulla sua riga nella pagina Calendari e fai clic su **Modifica** (oppure fai clic su **Modifica** nella pagina di dettaglio del calendario).
 
-## La pagina di dettaglio del calendario
+## La pagina di dettaglio del calendario {#the-calendar-detail-page}
 
 Dopo aver creato un calendario, fai clic sul suo nome (oppure passa il mouse sulla sua riga e fai clic su **Gestisci eventi**) per aprire la pagina di dettaglio. Questa pagina ha due aree principali:
 

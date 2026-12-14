@@ -23,8 +23,8 @@ La página de Archivos es el repositorio central de todos los recursos multimedi
 ## Subir archivos {#uploading-files}
 
 1. En B1 Admin, abra el [menú Salto](../introduction.md#getting-around-with-the-jump-menu) (la barra de búsqueda en la parte superior izquierda), expanda **Sitio web** y haga clic en **Archivos**.
-2. Haga clic en **Subir archivos** en la parte superior de la página, o en **Elegir archivo** en el panel **Subir archivos** de la derecha, y seleccione un archivo de su computadora.
-3. El archivo se sube en cuanto lo selecciona (una barra de progreso muestra las subidas más grandes) y aparece en la tabla de archivos. Un solo archivo puede tener hasta 25 MB; si es más grande, se rechaza con un error de carga.
+2. Haga clic en **Subir archivos** en la parte superior de la página, o en **Elegir archivo** en el panel **Subir archivos** de la derecha, y seleccione uno o más archivos de su computadora.
+3. Los archivos se suben en cuanto los selecciona, uno tras otro (una barra de progreso muestra el archivo que se envía), y aparecen en la tabla de archivos. Si uno falla, por ejemplo porque el almacenamiento está lleno, la subida se detiene ahí y muestra el nombre del archivo y el motivo; los archivos ya enviados permanecen en la tabla y los demás siguen en la lista para que pueda intentarlo de nuevo. Un solo archivo puede tener hasta 25 MB; si es más grande, se rechaza con un error de carga.
 
 El panel Subir archivos también muestra cuánto almacenamiento está usando. Se incluyen 100 MB gratis; cuando se llenan, los botones de subida se ocultan hasta que elimine archivos o agregue espacio. Para obtener más, vincule su propio Google Drive, Dropbox o bucket de S3 compatible en **Configuración**, en la sección **Almacenamiento de archivos**. Los archivos se guardan entonces en su cuenta vinculada, y el panel muestra **Almacenado en su cuenta vinculada**.
 

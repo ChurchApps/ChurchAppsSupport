@@ -173,11 +173,12 @@ Hurtigtastene ignoreres mens du skriver i en tekstboks, så de forstyrrer ikke r
 Klikk på en seksjon (eller på knappen **Seksjonsinnstillinger**) for å åpne panelet **Edit Section**. Du kan angi:
 
 - **ID** -- et valgfritt ankernavn for seksjonen, for eksempel `staff`. Besøkende kan da hoppe rett dit med en lenke som `/about#staff`, og en navigasjonslenke kan peke dit på samme måte.
+- **CSS class** -- valgfrie klassenavn for seksjonen, adskilt med mellomrom, som du kan style under **Egendefinert CSS** i [Utseende](./appearance.md#custom-css-and-javascript).
 - **Current Colors** -- et eksempel viser seksjonens nåværende bakgrunns- og tekstfarger. Under fanen **Suggested** klikker du på en av kombinasjonene som er laget av [paletten](./appearance.md#color-palette) din; bare kombinasjoner med nok kontrast tilbys, og en passende lenkefarge velges for deg. Under fanen **Custom** setter du **Background Type** -- **Color** (en fargevelger, en rad med gråtoner, paletfargene dine, eller en skrevet verdi i **Background**), **Image** (**Select photo** fra galleriet ditt) eller **Youtube Video** (skriv inn **Youtube ID**) -- og velger **Heading Color**, **Text Color** og **Link Color** fra paletfargene dine. Med et bildebakgrunn klikker du på bildet for å sette **Focal Point** (delen som holdes synlig når bildet beskjæres), og bruker **Background Opacity** (0 til 1) og **Overlay Color** for å farge bildet slik at teksten forblir lesbar.
 - **Visibility** -- **Hide on desktop** eller **Hide on mobile**.
 - **Styles** -- overstyringer per seksjon for border, farge, skrift, høyde, linjehøyde, margin, padding og bredde, for **All**, **Desktop Only** eller **Mobile Only** (se [Stiler for én seksjon eller ett element](#styles-for-one-section-or-element)).
 - **Animations** -- en **On Show Animation** og **On Show Speed** for når seksjonen scroller inn i synsfeltet (de samme valgene som for elementer; se [Animasjonsgruppen](./element-reference.md#animation-group)).
-- **Shape Dividers** -- en **Top Divider** og **Bottom Divider**. Velg en **Shape** (**None**, **Wave**, **Waves**, **Slant**, **Curve**, **Triangle** eller **Peaks**), og deretter **Color**, **Height** i piksler (standard 60) og **Flip Horizontally** for å speile den.
+- **Shape Dividers** -- en **Top Divider** og **Bottom Divider**. Velg en **Shape** (**None**, **Wave**, **Waves**, **Slant**, **Curve**, **Triangle** eller **Peaks**), og deretter **Color**, en **Style** på **Filled shape** (standard, et helfarget bånd) eller **Lines** (kanten til formen tegnet som tynne linjer, med en **Accent line color** for den siste linjen), **Height** i piksler (standard 60) og **Flip Horizontally** for å speile den.
 
 Klikk på **Save** for å lagre endringene, eller **Cancel** for å forkaste dem. Panelhodet har også **Duplicate** (lager en kopi av seksjonen under den) og **Convert To**, som kopierer seksjonen til en ny [gjenbrukbar seksjonsblokk](./blocks.md) etter at du har gitt blokken et navn. **Delete** fjerner seksjonen og alt i den.
 
@@ -185,7 +186,7 @@ En seksjon som er en plassert [seksjonsblokk](./blocks.md), viser bare en liste 
 
 ### Elementinnstillinger {#element-settings}
 
-Klikk på et hvilket som helst element for å åpne panelet **Edit Element**. De fleste elementer har tre grupper -- **Content** (elementets egne felt), **Style** (overstyringer for avstand, størrelse, kant, farge og skrift) og **Animation** -- pluss bryterne **Hide on desktop** og **Hide on mobile** øverst. Klikk **Save** for å beholde endringene. Alle elementenes **Content**-felt er listet i [Elementreferansen](./element-reference.md).
+Klikk på et hvilket som helst element for å åpne panelet **Edit Element**. De fleste elementer har tre grupper -- **Content** (elementets egne felt), **Style** (overstyringer for avstand, størrelse, kant, farge og skrift) og **Animation** -- pluss en gruppe **Advanced** med en boks for **CSS class**, og bryterne **Hide on desktop** og **Hide on mobile** øverst. Klikk **Save** for å beholde endringene. Alle elementenes **Content**-felt er listet i [Elementreferansen](./element-reference.md).
 
 ### Stiler for én seksjon eller ett element {#styles-for-one-section-or-element}
 

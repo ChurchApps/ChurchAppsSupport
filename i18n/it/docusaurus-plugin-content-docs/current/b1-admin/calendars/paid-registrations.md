@@ -49,7 +49,7 @@ Queste impostazioni nella scheda **Impostazioni di iscrizione** controllano come
 - **Consenti pagamento differito (contanti o assegno)** -- Disattivato per impostazione predefinita. Quando è attivo, il passaggio del pagamento su un evento a pagamento mostra un pulsante **Iscriviti e paga dopo** sotto il modulo della carta, con la nota "Oppure iscriviti ora e paga in contanti o con assegno all'evento." L'iscrizione viene salvata come **in attesa** con l'intero importo come saldo dovuto. Le chiese senza donazioni online consentono sempre il pagamento differito (vedi [Chiese senza donazioni online](#churches-without-online-giving)).
 - **Messaggio di conferma** -- Testo semplice facoltativo (fino a 2.000 caratteri) aggiunto all'email di conferma dell'iscrizione, come indicazioni stradali, cosa portare o un link a una riunione. Le interruzioni di riga vengono mantenute. Chi si unisce alla lista d'attesa non riceve il messaggio, perché non ha ancora un posto. Svuota la casella per smettere di inviarlo.
 
-## Tipi di partecipante
+## Tipi di partecipante {#attendee-types}
 
 I tipi di partecipante ti permettono di applicare prezzi diversi a diversi tipi di partecipanti e di limitare separatamente ciascuno di essi.
 
@@ -95,7 +95,7 @@ Chi si iscrive sceglie le quantità durante l'iscrizione, e i totali contano sul
 
 Ogni codice mostra un conteggio **Utilizzi**, così puoi vedere quante volte è stato usato. Chi si iscrive riceve un riscontro immediato quando applica un codice, incluse indicazioni chiare se il codice è scaduto, non ancora iniziato o richiede più partecipanti.
 
-## Lista d'attesa
+## Lista d'attesa {#waitlist}
 
 Attiva **Abilita lista d'attesa** nella scheda Impostazioni di iscrizione. Quando l'evento raggiunge la capienza:
 
@@ -107,7 +107,7 @@ Attiva **Abilita lista d'attesa** nella scheda Impostazioni di iscrizione. Quand
 Le iscrizioni promosse restano *in attesa* finché il saldo non viene pagato; il pagamento (o l'assenza di un saldo da pagare) le conferma.
 :::
 
-## L'elenco dei partecipanti
+## L'elenco dei partecipanti {#the-registration-roster}
 
 Questa sezione riguarda la parte economica dell'elenco. Per la pagina di elenco, le colonne, i filtri, **Aggiungi partecipante**, **Esporta CSV** e le azioni di annullamento, ripristino, promozione ed eliminazione in dettaglio, vedi [Gestire le iscrizioni](./managing-registrations.md).
 
@@ -129,7 +129,7 @@ I chip con i filtri sopra la tabella restringono l'elenco. Clicca su un chip per
 
 Se nulla corrisponde, l'elenco dice "Nessuna iscrizione corrisponde a questi filtri."
 
-### Modificare un'iscrizione
+### Modificare un'iscrizione {#editing-a-registration}
 
 1. Clicca sull'icona dei dettagli della riga per aprire **Dettagli iscrizione**, poi clicca su **Modifica**. (Le iscrizioni annullate non possono essere modificate.)
 2. Cambia il nome, il cognome o il **Tipo** di ogni persona (ogni tipo mostra il suo prezzo; è disponibile anche **Nessun tipo**). Clicca sull'icona di rimozione per togliere qualcuno, oppure clicca su **Aggiungi persona** e cerca qualcuno della tua chiesa per aggiungerlo — le persone già presenti nell'iscrizione sono escluse dalla ricerca. Ogni persona deve avere nome e cognome.
@@ -195,7 +195,7 @@ Ogni iscritto in attesa o confermato che deve dei soldi riceve un'email con l'ev
 
 I pagamenti passano dallo stesso gateway di donazioni che la tua chiesa già usa — i dati della carta vanno direttamente al fornitore e non passano mai dai server di B1. I prezzi vengono sempre calcolati sul server a partire dai tipi, dalle selezioni e dai codici sconto configurati, quindi chi si iscrive non può manomettere il totale. I membri che hanno effettuato l'accesso possono pagare con una carta salvata. Gli ospiti inseriscono la carta al checkout e devono spuntare la casella **Non sono un robot** prima di pagare.
 
-### Chiese senza donazioni online
+### Chiese senza donazioni online {#churches-without-online-giving}
 
 Se la tua chiesa non ha un fornitore di donazioni configurato, gli eventi a pagamento possono comunque accettare iscrizioni. Il passaggio del pagamento informa chi si iscrive che il pagamento online non è disponibile e che può pagare direttamente la chiesa, e un pulsante **Iscriviti e paga dopo** salva l'iscrizione. Viene salvata come **in attesa** con l'intero importo come saldo dovuto, e compare nell'elenco con un avviso di saldo. Quando pagano, usa **Registra pagamento** nella finestra Dettagli iscrizione (vedi [Registrare pagamenti e rimborsi](#recording-payments-and-refunds)); quando il saldo è pagato per intero, l'iscrizione viene confermata.
 

@@ -83,7 +83,7 @@ Pour réorganiser votre bibliothèque en une seule opération -- par exemple, ap
 
 Un message tel que « 3 sermons déplacés vers Services de Pâques » confirme le déplacement, la colonne **Liste de lecture** se met à jour et la sélection est effacée. Si le déplacement échoue, le message « Certains sermons n'ont pas pu être déplacés. Veuillez réessayer. » apparaît et les sermons restent sélectionnés afin que vous puissiez réessayer. Les URL de diffusion en direct permanentes n'ont pas de case à cocher et ne peuvent pas être déplacées de cette façon.
 
-## Détails du sermon
+## Détails du sermon {#sermon-details}
 
 Chaque entrée de sermon peut comporter :
 
@@ -96,7 +96,7 @@ Chaque entrée de sermon peut comporter :
 - **Description** -- Un résumé du contenu du sermon.
 - **URL du fichier audio (pour le podcast)** -- Un lien direct vers **un seul** fichier MP3 ou M4A pour ce sermon. Ce champ n'accepte pas l'adresse d'un flux de podcast : un flux collé ici ne sera pas lu. Pour importer un podcast complet, utilisez l'[import en masse](./bulk-import.md#importing-podcast-episodes). Vous pouvez soit coller une URL, soit, une fois le sermon enregistré, cliquer sur **Téléverser l'audio** pour téléverser un fichier MP3 ou M4A (jusqu'à 25 Mo), qui remplit automatiquement la zone, puis cliquer sur **Enregistrer**. Les sermons dont ce champ (ou un lien direct vers un fichier vidéo) est renseigné sont inclus dans votre [flux de podcast](./podcast-feed.md), et les membres voient **Écouter** et **Télécharger l'audio** sur ces sermons dans l'application.
 
-## Lien vers le dernier sermon
+## Lien vers le dernier sermon {#linking-to-the-latest-sermon}
 
 Le site web de votre église dispose d'un lien qui ouvre toujours votre sermon le plus récent : `/sermons/latest` (par exemple, `https://votreeglise.b1.church/sermons/latest`). Il mène au sermon public ayant la date de publication la plus récente. Vous pouvez donc le placer une fois dans un menu de navigation, une lettre d'information ou une signature de courriel, sans jamais le mettre à jour. S'il n'existe aucun sermon, il ouvre la page Sermons. Voir [Sermons](../../b1-church/content/sermons.md#browsing-sermons-on-the-website) pour ce que voient les visiteurs.
 

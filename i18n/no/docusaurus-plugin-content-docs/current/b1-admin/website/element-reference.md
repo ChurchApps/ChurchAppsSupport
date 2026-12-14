@@ -28,6 +28,7 @@ Klikk på et element for å velge det: en flytende verktøylinje vises over det,
 - **Content** -- elementets egne felt, listet nedenfor for hvert element.
 - **Style** -- overstyringer per element for avstand, størrelse, kant, farge og skrift (se [Style-gruppen](#style-group)).
 - **Animation** -- en effekt som spilles av når elementet scroller inn i synsfeltet (se [Animasjonsgruppen](#animation-group)).
+- **Advanced** -- en boks for **CSS class** (se [Avansert-gruppen](#advanced-group)).
 
 Klikk **Save** nederst i panelet for å beholde endringene, eller **Cancel** for å forkaste dem. **Delete** fjerner elementet; lenken **Duplicate** i panelhodet lager en kopi rett etter det. Hvis du klikker på et annet element mens panelet har ulagrede endringer, spør editoren **Discard changes?** -- velg **Keep editing** eller **Discard**.
 
@@ -43,8 +44,9 @@ Panelet **Legg til elementer** sorterer elementene i faner: **Common** (oppsett-
 
 Deler en seksjon i kolonner ved siden av hverandre. Legg andre elementer inn i hver kolonne.
 
-- **Common Options** -- **Halves** (to like kolonner), **Thirds**, **Quarters** eller **Custom**.
+- **Common Options** -- **Halves** (to like kolonner), **Thirds**, **Quarters**, **Fifths** (fem like kolonner) eller **Custom**.
 - **Custom** -- en tabell med én rad per kolonne. Hver kolonnes **Width** er i tolvtedeler av siden (**1 - 1/12th** til **12 - Full**). Klikk **Add Column** eller **Remove** for å endre antall kolonner. Breddene må summere seg til 12; tabellen viser **Total: 12/12** i grønt når de gjør det, og raden kan ikke lagres før de gjør det.
+- **Make all columns the same width** -- vises sammen med **Custom**. Kryss av for å tegne alle kolonnene med samme bredde på desktop, uansett hvilke bredder du valgte. Det er nyttig for fem eller syv kolonner, som tolvtedeler ikke kan dele jevnt.
 - **Preview** -- en fargelinje som viser de resulterende kolonnebreddene.
 - **Show Mobile Sizes** -- åpner tabellen **Customize Mobile Layout**, med en **Mobile Width** for hver kolonne (**12 - whole** som standard, slik at kolonnene stables på telefoner). Mobilbreddene må ikke summere seg til 12; for eksempel sitter to kolonner satt til 6 ved siden av hverandre på en telefon.
 - **Show Mobile Order** -- åpner tabellen **Customize Mobile Order**, der du gir hver kolonne en **Mobile Order**-posisjon, slik at for eksempel en bildekolonne vises over teksten sin på telefoner selv om den er til høyre på datamaskin.
@@ -172,10 +174,14 @@ En knapp for oppfordring til handling.
 
 - **Text** -- knappens tekst. Tilgjengelighetssjekkeren advarer hvis knappen har en URL, men ingen tekst.
 - **URL** -- hvor den går (en sti som `/visit` eller en full adresse).
-- **Variant** -- **Contained** (fylt) eller **Outlined**.
+- **Variant** -- **Contained** (fylt), **Outlined** eller **Text only** (uten bakgrunn eller kant).
 - **Color** -- **Primary**, **Secondary**, **Error**, **Warning**, **Info** eller **Success**, hentet fra [de semantiske fargene i paletten din](./appearance.md#color-palette).
+- **Shape** -- **Theme default**, **Square**, **Rounded** eller **Pill**.
+- **Alignment** -- **Default**, **Left**, **Center** eller **Right** innenfor kolonnen.
+- **Choose icon** -- legg til et ikon ved siden av teksten fra ikonvelgeren; **No icon** fjerner det.
 - **Open in new tab**.
 - **Full Width** -- strekk knappen over hele kolonnen.
+- **Second button (optional)** -- en **Text** og **URL** for en andre knapp som vises ved siden av den første, med samme farge og form. Når du fyller inn en av dem, kan du også velge egen **Variant** (**Outlined** som standard), **Choose icon** og **Open in new tab**. La begge stå tomme for én knapp.
 
 ## Media
 
@@ -372,6 +378,10 @@ Du kan også dra et elements margin og padding direkte på siden. Velg elementet
 - **On Show Speed** -- **Slow**, **Normal** eller **Fast**.
 
 Klikk **Update** i animasjonsskjemaet for å bruke den, og deretter **Save** på elementet.
+
+## Avansert-gruppen {#advanced-group}
+
+Hvert element har en gruppe **Advanced** med ett felt, **CSS class**: klassenavn adskilt med mellomrom som legges til elementet på nettstedet ditt. Skriv de tilhørende reglene under **Custom CSS** i [Utseende](./appearance.md#custom-css-and-javascript) for å style elementet, eller flere elementer som deler en klasse, på måter som gruppen **Style** ikke tilbyr. Seksjoner har det samme feltet **CSS class** (se [Seksjonsstiler](./page-editor.md#section-styles)).
 
 ## Relaterte artikler
 

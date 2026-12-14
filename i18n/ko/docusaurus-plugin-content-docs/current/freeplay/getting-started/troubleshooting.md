@@ -22,7 +22,7 @@ FreePlay 문제의 대부분은 인터넷 연결, 만료된 코드, 또는 다�
 건물의 인터넷 연결이 좋을 때 이번 주 콘텐츠를 다운로드하세요. 다운로드한 모든 콘텐츠는 일요일에 인터넷 없이 재생됩니다. [다운로드 및 저장 공간](./downloads-and-storage.md)을 참고하세요.
 :::
 
-## "Video failed to load" 또는 "Image failed to load"(동영상 또는 이미지를 불러오지 못함)
+## "Video failed to load" 또는 "Image failed to load"(동영상 또는 이미지를 불러오지 못함) {#video-failed-to-load-or-image-failed-to-load}
 
 재생 중 열리지 않는 파일은 이 메시지와 **Skipping to next item...**(다음 항목으로 건너뛰는 중...)을 몇 초 동안 보여 준 뒤, FreePlay가 스스로 다음으로 넘어갑니다. 15초 안에 시작되지 않는 동영상도 같은 방식으로 처리됩니다.
 
@@ -81,7 +81,7 @@ TV가 필요한 콘텐츠 다운로드를 끝내지 못했습니다. 인터넷�
 - 달력에 페어링된 TV는 항상 예약 플레이어로 열리며, FreePlay가 포그라운드로 돌아올 때마다 다시 그 화면으로 돌아갑니다. 대신 콘텐츠를 찾아보려면 플레이어에서 **Select**(선택)를 누르고 **Browse Content**(콘텐츠 찾아보기)를 고르세요. [TV에서 예약 재생하기](../scheduled-mode/scheduled-playback.md)를 참고하세요.
 - 페어링되지 않은 TV는 처음 연결된 제공자의 라이브러리로 열리며, 연결된 제공자가 없으면 **Providers** 화면으로 열립니다.
 
-## FreePlay 버전 확인하기
+## FreePlay 버전 확인하기 {#finding-your-freeplay-version}
 
 지원팀은 TV에서 실행 중인 FreePlay 버전을 물어볼 수 있습니다. **Settings > Providers**를 여세요. 버전은 **Providers** 화면 오른쪽 위에 표시되며, 예를 들어 **v1.5.1**과 같습니다. 계획 모드에서는 계획 다운로드 화면에도 표시됩니다. 달력에 페어링된 TV라면 FreePlay Admin의 화면 **Device**(기기) 섹션에서 **App version**(앱 버전)을 확인할 수 있습니다.
 

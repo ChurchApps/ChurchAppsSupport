@@ -33,7 +33,7 @@ Når ingenting er planlagt, spiller en kalenders skjermer dens **standardløkke*
 
 En kalenderoppføring kan fortsatt spille en gudstjenesteplan. Velg planttypen under **Gudstjenesteplaner** når du legger til en hendelse, og skjermen spiller ukens plan fra B1 Admin. Dette inkluderer GO! Curriculum-leksjoner, selv de du har tilpasset i planen. Skjermen bruker GO! Curriculum-innloggingen som er koblet til planttypens tjeneste i B1 Admin, eller menighetens GO! Curriculum-tilkobling hvis tjenesten ikke har noen.
 
-## Komme i gang
+## Komme i gang {#getting-started}
 
 Inntil du har gjort hvert av disse, viser siden **Skjermer** en sjekkliste **Kom i gang** med en lenke for hvert steg:
 

@@ -82,7 +82,7 @@ El tipo de campo **Payment** requiere que Stripe esté configurado. Si todavía 
 
 ### Recopilar archivos {#collecting-files}
 
-Una pregunta **File Upload** permite a la persona que llena el formulario adjuntar un archivo **PDF**, **JPG** o **PNG** de hasta 10 MB, como una copia de su licencia de conducir o una tarjeta de trabajo con niños para una solicitud de voluntario. Solo funciona si su iglesia ha conectado su propio **Google Drive**, **Dropbox** u **OneDrive** en [Settings > File Storage](../settings/church-settings.md#file-storage), así que el tipo **File Upload** aparece en la lista **Field Type** una vez conectado el almacenamiento. Los archivos se guardan de forma privada en ese almacenamiento y nunca se comparten públicamente. Los visitantes que no han iniciado sesión también pueden subir archivos, después de la misma verificación **I'm not a robot** que el formulario ya solicita.
+Una pregunta **File Upload** permite a la persona que llena el formulario adjuntar un archivo **PDF**, **JPG** o **PNG** de hasta 10 MB, como una copia de su licencia de conducir o una tarjeta de trabajo con niños para una solicitud de voluntario. Solo funciona si su iglesia ha conectado su propio **Google Drive**, **Dropbox** u **OneDrive** en [Settings > File Storage](../settings/church-settings.md#file-storage), así que el tipo **File Upload** aparece en la lista **Field Type** una vez conectado el almacenamiento. Los archivos se guardan de forma privada en ese almacenamiento y nunca se comparten públicamente. Los visitantes que no han iniciado sesión también pueden subir archivos, después de la misma verificación **I'm not a robot** que el formulario ya solicita. Después de **Submit**, el botón muestra un indicador de carga y dice **Submitting…**, y cada pregunta File Upload muestra una barra de progreso con el porcentaje enviado hasta que su archivo se haya subido.
 
 En la tabla de respuestas y en cada respuesta, la respuesta muestra el nombre del archivo como un enlace. El personal que administra el formulario puede hacer clic en él para abrir el archivo: con Dropbox u OneDrive se abre mediante un enlace de corta duración; con Google Drive se abre en Drive, así que inicie sesión con la cuenta de Google que conectó el almacenamiento (o una con la que se haya compartido la carpeta **B1 Files**). La exportación en CSV muestra el nombre del archivo, y las preguntas **File Upload** no aparecen en el [formulario impreso](#printing-a-blank-form). Los archivos permanecen en su almacenamiento hasta que se elimina la respuesta. Si su iglesia desconecta el almacenamiento más adelante, las personas verán "File uploads are not available for this form right now." al enviar un formulario con una pregunta File Upload.
 
@@ -137,7 +137,7 @@ Agregue el marcador `{answers}` al cuerpo para incluir una copia de lo que envi�
 Los correos de seguimiento solo se envían después de que su iglesia haya sido aprobada para enviar correos de grupo, y cuentan para el límite diario de correos de su iglesia. Vea [Activar el correo de grupo para su iglesia](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::
 
-## Duplicar un formulario
+## Duplicar un formulario {#duplicating-a-form}
 
 Para reutilizar un formulario como punto de partida de uno nuevo, haga clic en **Duplicate** junto al formulario en la lista de Forms y confirme. Aparece un mensaje **Form duplicated** y B1 crea una copia exacta del formulario -- con todas sus preguntas -- que puede renombrar y editar de forma independiente.
 

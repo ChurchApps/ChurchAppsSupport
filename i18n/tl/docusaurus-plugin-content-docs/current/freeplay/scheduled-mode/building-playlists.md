@@ -23,7 +23,7 @@ Ang playlist ay tuloy-tuloy na loop ng mga larawan at video na inilalagay mo sa 
 
 </div>
 
-## Pagkonekta ng mga Provider
+## Pagkonekta ng mga Provider {#connecting-providers}
 
 Inililista ng pahinang **Providers** ang iyong mga content source sa mga seksyon:
 

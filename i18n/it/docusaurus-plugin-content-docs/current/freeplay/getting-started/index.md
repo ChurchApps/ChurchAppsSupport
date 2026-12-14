@@ -76,7 +76,7 @@ La barra laterale elenca, dall'alto in basso:
 
 Vengono mostrate solo le voci che si applicano a questa TV. Una TV senza piano, senza cartella degli annunci e senza provider collegati mostra solo il logo e **Impostazioni**. Un provider con l'interruttore **Sfoglia libreria** disattivato nelle sue [Impostazioni provider](../content-providers/connecting-providers.md#provider-settings) viene escluso dall'elenco **Sfoglia**.
 
-## La schermata Impostazioni
+## La schermata Impostazioni {#the-settings-screen}
 
 Seleziona **Impostazioni** in fondo alla barra laterale per aprirla. Ha cinque righe:
 

@@ -81,7 +81,7 @@ Hindi kailangang lahat ng impormasyon ay nakikita nang sabay-sabay. Maaari mong 
    Hindi naka-check ang **Donor Number** bilang default. I-on ito kung nagnunumero ng mga nagbibigay ang simbahan mo, at i-click ang header nito para i-sort ayon dito.
 3. Agad na ina-update ng table ang ipinapakita ayon sa iyong pinili. I-click ang **Done** (o **Close**) para isara ang **Select Columns** dialog. Tinatandaan ng B1 ang mga column mo sa device na iyon.
 
-### Pagpapakita ng Custom Fields bilang Column
+### Pagpapakita ng Custom Fields bilang Column {#showing-custom-fields-as-columns}
 
 May dalawang tab ang column chooser: ang **Standard** ay naglalaman ng mga built-in na column na nakalista sa itaas, at ang **Custom** ay naglalaman ng mga [Custom Fields](../settings/custom-fields.md) ng simbahan mo, kasama ang mga tanong mula sa anumang People form. Lagyan ng check ang isang custom field sa **Custom** tab para idagdag ito bilang column, at lalabas ang halaga ng bawat tao para sa field na iyon sa table. Ipinapakita ang mga halaga sa parehong paraan gaya ng sa profile ng tao — ang Yes/No field ay nagpapakita ng *Yes* o *No*, ang Multiple Choice field ay nagpapakita ng label ng opsyon, at ipinapakita ang mga petsa bilang maikling petsa. Ang mga taong walang halaga para sa field ay nagpapakita ng blangkong cell.
 
@@ -99,7 +99,7 @@ Para sa karagdagang detalye tungkol sa pag-export, tingnan ang [Exporting Data](
 Para sa mas advanced na query — gaya ng paghahanap sa lahat ng hindi dumalo sa nakaraang tatlong buwan — subukan ang [AI Search](./ai-search.md) na feature, na hinahayaan kang maghanap gamit ang mga tanong sa simpleng wika.
 :::
 
-## Advanced Search
+## Advanced Search {#advanced-search}
 
 Hinahayaan ka ng Advanced Search na gumawa ng eksaktong filter sa pamamagitan ng pagsasama-sama ng mga kondisyon. Buksan ito sa pag-click sa **Advanced** sa ilalim ng search box sa People page, pagkatapos palawakin ang isang kategorya at lagyan ng check ang mga field na gusto mong i-filter (maaari mong i-click ang pangalan ng field o ang checkbox nito), pumipili ng operator at halaga para sa bawat isa. Kabilang sa mga kategorya ang **Names**, **Demographics** (kasama ang **Grade** at **School**), **Contact Information**, **Membership & Groups** (membership status, campus, date added, group membership, at group category), **Activity** (donations at attendance), at **Custom Fields**.
 

@@ -82,7 +82,7 @@ Kailangan ng uring **Payment** na naka-configure ang Stripe. Kung hindi mo pa na
 
 ### Pangongolekta ng mga File {#collecting-files}
 
-Hinahayaan ng **File Upload** na tanong ang taong nagsasagot ng form na mag-attach ng isang **PDF**, **JPG** o **PNG** na file na hanggang 10 MB, gaya ng kopya ng driver's licence o working-with-children card para sa volunteer application. Gumagana lamang ito kapag nakakonekta na ng simbahan mo ang sarili nitong **Google Drive**, **Dropbox** o **OneDrive** sa ilalim ng [Settings > File Storage](../settings/church-settings.md#file-storage), kaya lumalabas ang uring **File Upload** sa **Field Type** list kapag nakakonekta na ang storage. Pribadong sine-save ang mga file sa storage na iyon at hindi kailanman ibinabahagi sa publiko. Maaari ring mag-upload ang mga bisitang hindi naka-sign in, pagkatapos ng parehong **I'm not a robot** check na hinihingi na ng form.
+Hinahayaan ng **File Upload** na tanong ang taong nagsasagot ng form na mag-attach ng isang **PDF**, **JPG** o **PNG** na file na hanggang 10 MB, gaya ng kopya ng driver's licence o working-with-children card para sa volunteer application. Gumagana lamang ito kapag nakakonekta na ng simbahan mo ang sarili nitong **Google Drive**, **Dropbox** o **OneDrive** sa ilalim ng [Settings > File Storage](../settings/church-settings.md#file-storage), kaya lumalabas ang uring **File Upload** sa **Field Type** list kapag nakakonekta na ang storage. Pribadong sine-save ang mga file sa storage na iyon at hindi kailanman ibinabahagi sa publiko. Maaari ring mag-upload ang mga bisitang hindi naka-sign in, pagkatapos ng parehong **I'm not a robot** check na hinihingi na ng form. Pagkatapos ng **Submit**, magpapakita ng spinner ang button at mababasa itong **Submitting…**, at may progress bar na nagpapakita ng porsyento ng naipadala ang bawat File Upload na tanong hanggang sa ma-upload ang file nito.
 
 Sa submissions table at sa isang submission, ang sagot ay nagpapakita ng pangalan ng file bilang link. Maaaring i-click ng staff na namamahala sa form ang link para buksan ang file: sa Dropbox o OneDrive, bumubukas ito sa pamamagitan ng panandaliang link; sa Google Drive, bumubukas ito sa Drive, kaya mag-sign in gamit ang Google account na nag-connect ng storage (o isa na pinagbahagian ng **B1 Files** folder). Ipinapakita ng CSV export ang pangalan ng file, at inaalis sa [naprint na form](#printing-a-blank-form) ang mga **File Upload** na tanong. Nananatili ang mga file sa iyong storage hanggang mabura ang submission. Kapag na-disconnect ng simbahan mo ang storage nito sa hinaharap, makikita ng mga tao ang "File uploads are not available for this form right now." kapag nagsumite sila ng form na may File Upload na tanong.
 
@@ -137,7 +137,7 @@ Idagdag ang token na `{answers}` sa body para isama ang kopya ng isinumite ng ta
 Lalabas lamang ang mga follow-up email pagkatapos maaprubahan ang simbahan mo na magpadala ng group email, at binibilang ang mga ito sa araw-araw na limitasyon ng email ng simbahan mo. Tingnan ang [Turning On Group Email for Your Church](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::
 
-## Pagkopya ng Form
+## Pagkopya ng Form {#duplicating-a-form}
 
 Para gamitin muli ang isang form bilang panimulang punto ng bago, i-click ang **Duplicate** sa tabi ng form sa Forms list at kumpirmahin. Lalabas ang mensaheng **Form duplicated**, at gagawa ang B1 ng eksaktong kopya ng form -- kasama ang lahat ng tanong -- na maaari mong palitan ng pangalan at i-edit nang hiwalay.
 

@@ -37,7 +37,7 @@ Nakikipag-integrate ang B1 Admin sa **Stripe**, **Kingdom Funding**, at **Paysta
 Isang beses lamang ipinapakita ang iyong Stripe Secret Key. Kopyahin ito sa ligtas na lugar bago umalis sa Stripe dashboard. Kapag nawala ito, kakailanganin mong gumawa ng bagong key.
 :::
 
-## Pagpili ng Iyong Currency
+## Pagpili ng Iyong Currency {#choosing-your-currency}
 
 Pagkatapos mong piliin ang Stripe bilang provider, lalabas ang **Currency** dropdown sa tabi ng iyong API keys. Piliin ang currency na tumutugma sa settlement currency ng iyong Stripe account para tama ang pagsingil sa mga donasyon.
 
@@ -65,7 +65,7 @@ Hindi kailangan ng setup para sa Google Pay. Kailangang nakarehistro sa Stripe a
 
 Maaaring i-check ng mga donor sa public giving page ang **Give anonymously**. Ang anonymous na handog ay itinatala nang walang nakakabit na donor, pupunta pa rin sa fund na pinili ng donor, at lalabas bilang **Anonymous** sa iyong batch at report. Kinakailangan pa rin ang email ng donor para maipadala ang resibo, pero walang person record na gagawin. Ang anonymous na handog ay one-time lamang at hindi lumalabas sa anumang giving statement.
 
-## Pumalyang Recurring na Handog
+## Pumalyang Recurring na Handog {#failed-recurring-gifts}
 
 Kapag pumalya ang isang recurring na handog sa Stripe o Kingdom Funding (halimbawa, dahil sa expired o tinanggihang card), lalabas ang pumalyang singil sa ilalim ng **Donations > Failed Gifts** kasama ang donor, halaga, petsa, at dahilan na ibinigay ng gateway. I-click ang **Retry** para subukang singilin muli kapag na-update na ng donor ang kanilang payment method.
 
@@ -100,7 +100,7 @@ Gumagana ang pagsusuring ito para sa Stripe, Kingdom Funding, at Paystack. Para 
 
 Live na ngayon ang iyong donation page. Maaaring bisitahin ito ng mga miyembro sa `yoursubdomain.b1.church/donate`.
 
-## Pagbabahagi ng Iyong Giving Link
+## Pagbabahagi ng Iyong Giving Link {#sharing-your-giving-link}
 
 Para mahanap ang iyong giving URL, pumunta sa **B1 Admin** at i-click ang **Settings** icon para makita ang iyong subdomain. Ganito ang format ng iyong donation link:
 
@@ -110,7 +110,7 @@ Ibahagi ang link na ito sa iyong website, sa email, o sa iyong bulletin para mal
 
 Maaari ka ring i-click ang **Giving Page Link** sa itaas ng **Donations > Funds** para kopyahin ang link na ito o i-download ito bilang QR code (**Download PNG**).
 
-### Mga Link na May Nakatakdang Fund at Halaga
+### Mga Link na May Nakatakdang Fund at Halaga {#links-with-a-preset-fund-and-amount}
 
 Para diretsong dalhin ang mga donor sa isang partikular na fund, pumunta sa **Donations > Funds** at i-click ang **Giving Link** sa fund. Opsyonal, maglagay ng halaga, saka kopyahin ang link. Ipinapakita rin ng dialog ang QR code para sa parehong link; i-click ang **Download PNG** para i-save ito para sa bulletin, slide, o poster. Kapag binuksan ng donor ang link o na-scan ang code, nakapili na ang fund at halaga sa giving page. Ganito ang format ng link:
 
@@ -118,7 +118,7 @@ Para diretsong dalhin ang mga donor sa isang partikular na fund, pumunta sa **Do
 
 Gumagana rin ang parehong parameter sa **Donate Link** element ng website builder.
 
-### Mga Link na Nagsisimula sa Recurring na Handog
+### Mga Link na Nagsisimula sa Recurring na Handog {#links-that-start-on-a-recurring-gift}
 
 Ang mga dialog ng **Giving Link** at **Giving Page Link** ay may checkbox na **Start as a recurring gift**. Kapag na-check ito, idaragdag sa link (at sa QR code nito) ang `recurring=1`, halimbawa:
 

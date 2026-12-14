@@ -28,6 +28,8 @@ Os seus cartões e tarefas abertos aparecem em três lugares, sempre do mais rec
 - **Eu** -- uma seção **Meus cartões** e uma seção **Minhas tarefas**, cada uma com os três itens mais recentes e um link **Todos os cartões** / **Todas as tarefas**.
 - **Minhas tarefas** (`/mobile/myTasks`) -- a lista completa, com uma seção **Cartões** e uma seção **Tarefas**. Toque em **Voltar para Eu** para retornar.
 
+Quando um cartão de fluxo de trabalho é atribuído a você, você também recebe um e-mail com o título **Cartão atribuído:** e a informação do fluxo de trabalho, da etapa e da data de vencimento. O botão **Abrir cartão** abre esse cartão aqui. Você pode desativar esses e-mails em **Tarefas e acompanhamentos**, em [Preferências de notificação](./notification-preferences.md).
+
 Cada linha mostra o título do item (ou, para uma tarefa sem título, a pessoa a quem ela se refere, ou o grupo, no caso de uma tarefa atribuída a um grupo). A linha de um cartão mostra a data de vencimento ("Vence em" e a data) e um selo quando ele está **Atrasado** ou **Adiado**; a linha de uma tarefa mostra a quem ela se refere.
 
 Quando chega uma notificação sobre uma tarefa ou cartão -- uma nova atribuição ou uma nova nota em um deles --, tocar nela abre **Minhas tarefas** com esse item já aberto, seja ao tocar na sua caixa de entrada, seja em uma notificação push. Se a notificação for sobre uma tarefa que não está na sua lista, como uma que você criou para outra pessoa, ela abre essa tarefa no B1 Admin.

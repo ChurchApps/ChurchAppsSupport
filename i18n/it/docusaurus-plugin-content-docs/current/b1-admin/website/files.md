@@ -23,8 +23,8 @@ La pagina File è il deposito centrale di tutti i contenuti multimediali e i doc
 ## Caricare file {#uploading-files}
 
 1. In B1 Admin, apri il [menu di salto](../introduction.md#getting-around-with-the-jump-menu) (la barra di ricerca in alto a sinistra), espandi **Sito web** e fai clic su **File**.
-2. Fai clic su **Carica file** in cima alla pagina, oppure su **Scegli file** nel pannello **Carica file** a destra, e seleziona un file dal tuo computer.
-3. Il file viene caricato non appena lo selezioni (una barra di avanzamento mostra i caricamenti più grandi) e compare nella tabella dei file. Un singolo file può arrivare fino a 25 MB; uno più grande viene rifiutato con un errore di caricamento.
+2. Fai clic su **Carica file** in cima alla pagina, oppure su **Scegli file** nel pannello **Carica file** a destra, e seleziona uno o più file dal tuo computer.
+3. I file vengono caricati non appena li selezioni, uno dopo l'altro (una barra di avanzamento mostra il file in invio), e compaiono nella tabella dei file. Se un caricamento fallisce, per esempio perché lo spazio di archiviazione è pieno, il caricamento si interrompe lì con il nome del file e il motivo; i file già inviati restano nella tabella e quelli rimanenti restano in elenco, così puoi riprovare. Un singolo file può arrivare fino a 25 MB; uno più grande viene rifiutato con un errore di caricamento.
 
 Il pannello Carica file mostra anche quanto spazio di archiviazione stai usando. Sono forniti gratuitamente 100 MB; quando sono esauriti, i pulsanti di caricamento vengono nascosti finché non elimini dei file o non aggiungi spazio. Per ottenerne di più, collega il tuo Google Drive, Dropbox o bucket compatibile con S3 nelle **Impostazioni**, nella sezione **Archiviazione file**. I file vanno allora sul tuo account collegato, e il pannello mostra **Archiviato nel tuo account collegato**.
 

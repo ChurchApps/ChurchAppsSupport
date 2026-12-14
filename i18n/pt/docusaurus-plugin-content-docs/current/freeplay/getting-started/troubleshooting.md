@@ -22,7 +22,7 @@ Esta tela aparece no [Modo Plano](../plan-mode/index.md) quando o FreePlay não 
 Baixe o conteúdo da semana enquanto o prédio tem uma boa conexão. Tudo o que você baixar será reproduzido sem internet no domingo. Veja [Downloads e armazenamento](./downloads-and-storage.md).
 :::
 
-## "Falha ao carregar o vídeo" ou "Falha ao carregar a imagem"
+## "Falha ao carregar o vídeo" ou "Falha ao carregar a imagem" {#video-failed-to-load-or-image-failed-to-load}
 
 Durante a reprodução, um arquivo que não abre mostra esta mensagem com **Pulando para o próximo item...** por alguns segundos, depois o FreePlay avança sozinho. Um vídeo que não começa em 15 segundos é tratado da mesma forma.
 
@@ -81,7 +81,7 @@ Alguém desvinculou a tela no FreePlay Admin, ou o pareamento dela foi removido.
 - Uma TV pareada a um calendário sempre abre no player agendado, e volta a ele sempre que o FreePlay retorna ao primeiro plano. Para navegar pelo conteúdo, pressione **Selecionar** no player e escolha **Navegar pelo conteúdo**. Veja [Reprodução agendada na TV](../scheduled-mode/scheduled-playback.md)
 - Uma TV não pareada abre na biblioteca do primeiro provedor conectado, ou na tela **Provedores** quando nenhum está conectado
 
-## Descobrindo a versão do FreePlay
+## Descobrindo a versão do FreePlay {#finding-your-freeplay-version}
 
 O suporte pode perguntar qual versão do FreePlay uma TV está executando. Abra **Configurações > Provedores**. A versão aparece no canto superior direito da tela **Provedores**, por exemplo **v1.5.1**. No Modo Plano, a tela de download do plano também a mostra. Para uma TV pareada a um calendário, o FreePlay Admin lista **Versão do app** na seção **Dispositivo** da tela.
 

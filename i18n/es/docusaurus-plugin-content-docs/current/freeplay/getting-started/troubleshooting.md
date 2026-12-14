@@ -22,7 +22,7 @@ Esta pantalla aparece en el [Modo Plan](../plan-mode/index.md) cuando FreePlay n
 Descargue el contenido de la semana mientras el edificio tiene una buena conexión. Todo lo que descargue se reproduce sin internet el domingo. Vea [Descargas y almacenamiento](./downloads-and-storage.md).
 :::
 
-## "Error al cargar el video" o "Error al cargar la imagen"
+## "Error al cargar el video" o "Error al cargar la imagen" {#video-failed-to-load-or-image-failed-to-load}
 
 Durante la reproducción, un archivo que no se puede abrir muestra este mensaje con **Saltando al siguiente elemento...** durante unos segundos, y luego FreePlay avanza por sí solo. Un video que no empieza en 15 segundos se trata de la misma manera.
 
@@ -81,7 +81,7 @@ Alguien desvinculó la pantalla en FreePlay Admin, o se eliminó su vinculación
 - Un TV emparejado a un calendario siempre se abre en el reproductor programado, y vuelve a él cada vez que FreePlay regresa al primer plano. Para explorar contenido, presione **Seleccionar** en el reproductor y elija **Explorar contenido**. Vea [Reproducción programada en el TV](../scheduled-mode/scheduled-playback.md)
 - Un TV que no está emparejado se abre en la biblioteca del primer proveedor conectado, o en la pantalla **Proveedores** cuando no hay ninguno conectado
 
-## Cómo encontrar su versión de FreePlay
+## Cómo encontrar su versión de FreePlay {#finding-your-freeplay-version}
 
 El soporte técnico puede preguntar qué versión de FreePlay tiene un TV. Abra **Configuración > Proveedores**. La versión aparece en la esquina superior derecha de la pantalla **Proveedores**, por ejemplo **v1.5.1**. En el Modo Plan, la pantalla de descarga del plan también la muestra. Para un TV emparejado a un calendario, FreePlay Admin muestra **Versión de la aplicación** en la sección **Dispositivo** de la pantalla.
 
