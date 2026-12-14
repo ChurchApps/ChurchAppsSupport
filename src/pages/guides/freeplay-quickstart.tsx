@@ -120,7 +120,7 @@ export default function FreePlayQuickstart(): ReactNode {
               <p className={styles.teaserText}>
                 Connect FreePlay to B1 Admin and the right lesson downloads to your classroom TV automatically every Sunday — no searching, no setup each week.
               </p>
-              <a href="/guides/freeplay-b1admin" className={styles.teaserButton}>
+              <a href="https://mautic.churchapps.org/guides/classroom-tv.html" className={styles.teaserButton}>
                 See the Full Setup Guide →
               </a>
             </div>
