@@ -23,7 +23,7 @@ En spilleliste er en løkke med bilder og videoer som du setter i kalenderen. I 
 
 </div>
 
-## Koble til leverandører
+## Koble til leverandører {#connecting-providers}
 
 Siden **Leverandører** lister opp innholdskildene dine i seksjoner:
 

@@ -48,7 +48,7 @@ description: "使用您的 ChurchApps 登录信息登录 admin.freeplay.church�
 
 页眉中的搜索框会显示您当前所在的位置，例如 **Screens › Lobby left**（屏幕 › Lobby left）。点击其旁边的 FreePlay 标志即可返回 **Screens**。
 
-## 命令面板
+## 命令面板 {#the-command-palette}
 
 页眉中的搜索框是一个命令面板。点击它、按 **Ctrl+K**（Mac 上为 **⌘K**），或者在没有输入任何字段时按 **/**，即可打开它。然后输入几个字母并按 **Enter**，或使用方向键进行选择：
 

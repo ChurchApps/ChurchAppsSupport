@@ -28,6 +28,7 @@ Click an element to select it: a floating toolbar appears above it and its setti
 - **Content** -- the element's own fields, listed below for each element.
 - **Style** -- per-element spacing, size, border, color, and font overrides (see [Style group](#style-group)).
 - **Animation** -- an effect that plays when the element scrolls into view (see [Animation group](#animation-group)).
+- **Advanced** -- a **CSS class** box (see [Advanced group](#advanced-group)).
 
 Click **Save** at the bottom of the panel to keep your changes, or **Cancel** to throw them away. **Delete** removes the element; the **Duplicate** link in the panel header makes a copy right after it. If you click a different element while the panel has unsaved changes, the editor asks **Discard changes?** -- choose **Keep editing** or **Discard**.
 
@@ -43,8 +44,9 @@ The **Add Elements** panel sorts elements into tabs: **Common** (layout and cont
 
 Splits a section into side-by-side columns. Drop other elements into each column.
 
-- **Common Options** -- **Halves** (two equal columns), **Thirds**, **Quarters**, or **Custom**.
+- **Common Options** -- **Halves** (two equal columns), **Thirds**, **Quarters**, **Fifths** (five equal columns), or **Custom**.
 - **Custom** -- a table with one row per column. Each column's **Width** is in twelfths of the page (**1 - 1/12th** through **12 - Full**). Click **Add Column** or **Remove** to change the number of columns. The widths must add up to 12; the table shows **Total: 12/12** in green when they do and the row cannot be saved until they do.
+- **Make all columns the same width** -- shown with **Custom**. Check it to draw every column at the same width on desktop whatever widths you picked, which is handy for five or seven columns that twelfths cannot split evenly.
 - **Preview** -- a colored bar showing the resulting column widths.
 - **Show Mobile Sizes** -- opens the **Customize Mobile Layout** table, with a **Mobile Width** for each column (**12 - whole** by default, so columns stack on phones). Mobile widths do not need to add up to 12; for example two columns set to 6 sit side by side on a phone.
 - **Show Mobile Order** -- opens the **Customize Mobile Order** table, where you give each column its **Mobile Order** position so, for example, a photo column shows above its text on phones even though it is on the right on desktop.
@@ -172,10 +174,14 @@ A call-to-action button.
 
 - **Text** -- the button label. The accessibility checker warns if the button has a URL but no text.
 - **URL** -- where it goes (a page path like `/visit` or a full address).
-- **Variant** -- **Contained** (solid) or **Outlined**.
+- **Variant** -- **Contained** (solid), **Outlined**, or **Text only** (no background or border).
 - **Color** -- **Primary**, **Secondary**, **Error**, **Warning**, **Info**, or **Success**, taken from your [palette's semantic colors](./appearance.md#color-palette).
+- **Shape** -- **Theme default**, **Square**, **Rounded**, or **Pill**.
+- **Alignment** -- **Default**, **Left**, **Center**, or **Right** within the column.
+- **Choose icon** -- add an icon beside the label from the icon picker; **No icon** removes it.
 - **Open in new tab**.
 - **Full Width** -- stretch the button across its column.
+- **Second button (optional)** -- a **Text** and **URL** for a second button shown beside the first, with the same color and shape. Once you fill either in, you can also pick its own **Variant** (**Outlined** by default), **Choose icon**, and **Open in new tab**. Leave both blank for a single button.
 
 ## Media
 
@@ -372,6 +378,10 @@ You can also drag an element's margins and paddings directly on the page. Select
 - **On Show Speed** -- **Slow**, **Normal**, or **Fast**.
 
 Click **Update** in the animation form to apply it, then **Save** the element.
+
+## Advanced Group {#advanced-group}
+
+Every element has an **Advanced** group with one field, **CSS class**: space-separated class names added to the element on your site. Write the matching rules in **Custom CSS** under [Appearance](./appearance.md#custom-css-and-javascript) to style that element, or several elements that share a class, in ways the **Style** group does not offer. Sections have the same **CSS class** field (see [Section Styles](./page-editor.md#section-styles)).
 
 ## Related Articles
 

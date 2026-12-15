@@ -48,7 +48,7 @@ May menu ang header na may apat na pangunahing pahina:
 
 Ipinapakita ng search box sa header kung nasaan ka, halimbawa **Screens › Lobby left**. I-click ang FreePlay logo sa tabi nito para bumalik sa **Screens**.
 
-## Ang Command Palette
+## Ang Command Palette {#the-command-palette}
 
 Ang search box sa header ay isang command palette. Buksan ito sa pag-click dito, sa pagpindot ng **Ctrl+K** (**⌘K** sa Mac), o sa pagpindot ng **/** kapag hindi ka nagta-type sa isang field. Pagkatapos, mag-type ng ilang letra at pindutin ang **Enter**, o gamitin ang mga arrow key:
 

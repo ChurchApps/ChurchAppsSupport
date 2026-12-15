@@ -82,7 +82,7 @@ Feltypen **Payment** krever at Stripe er konfigurert. Hvis du ikke har satt opp 
 
 ### Samle inn filer {#collecting-files}
 
-Et spørsmål av typen **File Upload** lar personen som fyller ut skjemaet, legge ved én fil av typen **PDF**, **JPG** eller **PNG** på opptil 10 MB, for eksempel en kopi av et førerkort eller et politiattest for barn i et frivillig-søknad. Det fungerer kun når menigheten din har koblet til sin egen **Google Drive**, **Dropbox** eller **OneDrive** under [Settings > File Storage](../settings/church-settings.md#file-storage), slik at typen **File Upload** vises i listen **Field Type** når lagringen er tilkoblet. Filer lagres privat i den lagringen og deles aldri offentlig. Besøkende som ikke er innlogget, kan også laste opp, etter den samme kontrollen **I'm not a robot** som skjemaet allerede krever.
+Et spørsmål av typen **File Upload** lar personen som fyller ut skjemaet, legge ved én fil av typen **PDF**, **JPG** eller **PNG** på opptil 10 MB, for eksempel en kopi av et førerkort eller et politiattest for barn i et frivillig-søknad. Det fungerer kun når menigheten din har koblet til sin egen **Google Drive**, **Dropbox** eller **OneDrive** under [Settings > File Storage](../settings/church-settings.md#file-storage), slik at typen **File Upload** vises i listen **Field Type** når lagringen er tilkoblet. Filer lagres privat i den lagringen og deles aldri offentlig. Besøkende som ikke er innlogget, kan også laste opp, etter den samme kontrollen **I'm not a robot** som skjemaet allerede krever. Etter at du klikker **Send**, viser knappen en lasteindikator og teksten **Sender…**, og hvert spørsmål av typen File Upload viser en fremdriftslinje med prosentandelen som er sendt, til filen er lastet opp.
 
 I tabellen over innsendinger og på en innsending vises svaret som et lenke med filens navn. Ansatte som administrerer skjemaet, kan klikke på den for å åpne filen: med Dropbox eller OneDrive åpnes den via en kortvarig lenke; med Google Drive åpnes den i Drive, så logg inn med Google-kontoen som koblet til lagringen (eller en konto som har fått delt mappen **B1 Files**). CSV-eksporten viser filnavnet, og spørsmål av typen **File Upload** utelates fra [utskriftsversjonen av skjemaet](#printing-a-blank-form). Filene blir værende i lagringen din til innsendingen slettes. Hvis menigheten din senere kobler fra lagringen, ser folk meldingen «File uploads are not available for this form right now.» når de sender et skjema med et spørsmål av typen File Upload.
 
@@ -137,7 +137,7 @@ Legg til symbolet `{answers}` i teksten for å inkludere en kopi av det personen
 Oppfølgings-e-poster sendes først når menigheten din er godkjent for å sende gruppe-e-post, og de teller mot menighetens daglige grense for e-post. Se [Slå på gruppe-e-post for menigheten din](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::
 
-## Duplisere et skjema
+## Duplisere et skjema {#duplicating-a-form}
 
 For å bruke et skjema som utgangspunkt for et nytt, klikker du på **Duplicate** ved siden av skjemaet på listen over Forms og bekrefter. Meldingen **Form duplicated** vises, og B1 lager en nøyaktig kopi av skjemaet -- inkludert alle spørsmål -- som du deretter kan gi nytt navn og redigere uavhengig.
 

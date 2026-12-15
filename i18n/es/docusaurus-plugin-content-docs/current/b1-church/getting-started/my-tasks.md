@@ -28,6 +28,8 @@ Sus tarjetas y tareas abiertas se muestran en tres lugares, siempre del más rec
 - **Yo**: una sección **Mis tarjetas** y una sección **Mis tareas**, cada una con sus tres elementos más recientes y un enlace **Todas las tarjetas** / **Todas las tareas**.
 - **Mis tareas** (`/mobile/myTasks`): la lista completa, con una sección **Tarjetas** y una sección **Tareas**. Toque **Volver a Yo** para regresar.
 
+Cuando se le asigna una tarjeta de flujo de trabajo, también recibe un correo electrónico con el encabezado **Card assigned:**, con el flujo de trabajo, el paso y la fecha límite de la tarjeta. Su botón **Open card** abre esa tarjeta aquí. Puede desactivar estos correos en **Tareas y seguimientos** en [Preferencias de notificación](./notification-preferences.md).
+
 Cada fila muestra el título del elemento (o, en una tarea sin título, la persona a la que se refiere, o el grupo en una tarea asignada a un grupo). La fila de una tarjeta muestra su fecha límite («Vence» y la fecha) y una insignia cuando está **Vencida** o **Pospuesta**; la fila de una tarea muestra a quién se refiere.
 
 Cuando llega una notificación sobre una tarea o tarjeta (una nueva asignación o una nueva nota en una), al tocarla se abre **Mis tareas** con ese elemento ya abierto, ya sea que la toque en su bandeja de entrada o como notificación push. Si la notificación trata sobre una tarea que no está en su lista, como una que creó para otra persona, abre esa tarea en B1 Admin en su lugar.

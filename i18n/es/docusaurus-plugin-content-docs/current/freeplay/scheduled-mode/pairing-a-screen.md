@@ -62,7 +62,7 @@ Puede cambiar el modo de una pantalla más adelante desde **Editar** en la [pág
 
 El código de la pantalla **Vincular esta pantalla a un calendario** también funciona en B1 Admin. Si lo ingresa allí y elige un tipo de plan en **Mostrar planes de**, el televisor sigue ese tipo de plan en el [Modo de plan](../plan-mode/index.md) en lugar de un calendario. Vea [Vincular su dispositivo](../plan-mode/device-pairing.md).
 
-## Cambiar o desvincular desde el televisor
+## Cambiar o desvincular desde el televisor {#changing-or-unpairing-from-the-tv}
 
 Una vez vinculado el televisor, la fila **Vincular a un calendario** en **Configuración** muestra el nombre del calendario que sigue. Seleccione la fila para abrir el cuadro de diálogo **Esta pantalla sigue** (por ejemplo, **Esta pantalla sigue Vestíbulo**), que tiene tres opciones:
 

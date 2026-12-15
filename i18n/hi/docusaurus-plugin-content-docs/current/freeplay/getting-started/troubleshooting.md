@@ -22,7 +22,7 @@ FreePlay की ज़्यादातर समस्याएँ इंट�
 जब भवन में अच्छा कनेक्शन हो, तब सप्ताह का कंटेंट डाउनलोड कर लें। जो कुछ भी आप डाउनलोड करते हैं, वह रविवार को बिना इंटरनेट के चलता है। देखें [Downloads and Storage](./downloads-and-storage.md)।
 :::
 
-## "Video failed to load" या "Image failed to load"
+## "Video failed to load" या "Image failed to load" {#video-failed-to-load-or-image-failed-to-load}
 
 प्लेबैक के दौरान, जो फ़ाइल नहीं खुलती वह **Skipping to next item...** के साथ यह संदेश दिखाती है, कुछ सेकंड के लिए, फिर FreePlay अपने आप आगे बढ़ जाता है। जो वीडियो 15 सेकंड में शुरू नहीं होता, उसके साथ भी यही होता है।
 
@@ -81,7 +81,7 @@ TV को जो कंटेंट चाहिए, उसका डाउन�
 - एक TV जो कैलेंडर से पेयर है, हमेशा शेड्यूल्ड प्लेयर पर खुलता है, और जब भी FreePlay फ़ोरग्राउंड में वापस आता है, वह उसी पर लौटता है। कंटेंट ब्राउज़ करने के लिए, प्लेयर में **Select** दबाएँ और **Browse Content** चुनें। देखें [Scheduled Playback on the TV](../scheduled-mode/scheduled-playback.md)
 - एक TV जो पेयर नहीं है, वह पहले कनेक्टेड प्रदाता की लाइब्रेरी पर खुलता है, या कुछ भी कनेक्ट न होने पर **Providers** स्क्रीन पर
 
-## अपना FreePlay संस्करण ढूँढना
+## अपना FreePlay संस्करण ढूँढना {#finding-your-freeplay-version}
 
 सहायता टीम पूछ सकती है कि किसी TV पर FreePlay का कौन सा संस्करण चल रहा है। **Settings > Providers** खोलें। संस्करण **Providers** स्क्रीन के ऊपर-दाईं ओर दिखता है, जैसे **v1.5.1**। Plan Mode में, प्लान डाउनलोड स्क्रीन भी इसे दिखाती है। किसी कैलेंडर से पेयर TV के लिए, FreePlay Admin स्क्रीन के **Device** खंड में **App version** सूचीबद्ध करता है।
 

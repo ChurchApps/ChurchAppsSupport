@@ -28,6 +28,8 @@ Deine offenen Karten und Aufgaben werden an drei Stellen angezeigt, immer die ne
 - **Ich** – ein Abschnitt **Meine Karten** und ein Abschnitt **Meine Aufgaben**, jeweils mit den drei neuesten Einträgen und einem Link **Alle Karten** bzw. **Alle Aufgaben**.
 - **Meine Aufgaben** (`/mobile/myTasks`) – die vollständige Liste mit einem Abschnitt **Karten** und einem Abschnitt **Aufgaben**. Tippe auf **Zurück zu Ich**, um zurückzukehren.
 
+Wenn dir eine Workflow-Karte zugewiesen wird, erhältst du außerdem eine E-Mail mit der Überschrift **Card assigned:** sowie dem Workflow, dem Schritt und dem Fälligkeitsdatum der Karte. Ihre Schaltfläche **Open card** öffnet die Karte hier. Du kannst diese E-Mails unter **Tasks & Follow-Ups** in den [Benachrichtigungseinstellungen](./notification-preferences.md) abschalten.
+
 Jede Zeile zeigt den Titel des Eintrags (bei einer Aufgabe ohne Titel die Person, um die es geht, oder bei einer Gruppenaufgabe die Gruppe). Die Zeile einer Karte zeigt ihr Fälligkeitsdatum („Fällig“ und das Datum) sowie ein Abzeichen, wenn sie **Überfällig** oder **Zurückgestellt** ist; die Zeile einer Aufgabe zeigt, um wen es geht.
 
 Wenn eine Benachrichtigung zu einer Aufgabe oder Karte eintrifft – eine neue Zuweisung oder eine neue Notiz dazu –, öffnet das Antippen davon **Meine Aufgaben** mit genau diesem Eintrag, egal ob du es im Posteingang oder als Push-Benachrichtigung antippst. Betrifft die Benachrichtigung eine Aufgabe, die nicht auf deiner Liste steht, etwa eine, die du für jemand anderen angelegt hast, öffnet sie stattdessen diese Aufgabe in B1 Admin.

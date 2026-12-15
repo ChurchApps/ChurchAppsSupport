@@ -35,7 +35,7 @@ Les onglets configurés ici apparaissent dans l'application B1, que les membres 
 
 Le menu Mobile contient aussi **Thème de l'application**, **Portail membre**, **B1 CheckIn**, **Étiquettes** et **Notifications push**. Le thème de l'application et le portail membre sont décrits ci-dessous ; consultez [Notifications push](#push-notifications) pour la planification des notifications. **B1 CheckIn** regroupe les paramètres des bornes : l'inscription des visiteurs par QR code, l'[annonce d'enregistrement](../attendance/check-in.md#check-in-announcement) que les familles voient avant de choisir qui enregistrer, et le thème de la borne. Consultez [Enregistrement](../attendance/check-in.md).
 
-## Ajouter un nouvel onglet
+## Ajouter un nouvel onglet {#adding-a-new-tab}
 
 1. Cliquez sur le bouton **Ajouter un onglet** en haut de la page.
 2. Remplissez les détails de l'onglet :
@@ -91,7 +91,7 @@ Toute personne qui scanne le code arrive sur la page d'installation de l'applica
 Placez le code QR dans votre bulletin ou sur une diapositive avant ou après le culte pour que les personnes puissent installer l'application sur-le-champ.
 :::
 
-## Paramètres de l'annuaire des membres et de la messagerie
+## Paramètres de l'annuaire des membres et de la messagerie {#member-directory--messaging-settings}
 
 L'élément **Portail membre** dans la même section Mobile (`/mobile/b1-mobile`, intitulé **Paramètres du portail**) regroupe les paramètres qui régissent l'annuaire des membres et la messagerie privée dans l'expérience B1.church. Vous devez disposer de l'autorisation **Modifier les paramètres de l'église**. Modifiez les paramètres ci-dessous puis cliquez sur **Enregistrer** en bas de la page :
 
@@ -113,7 +113,7 @@ L'élément **Portail membre** dans la même section Mobile (`/mobile/b1-mobile`
 Comme la vérification de l'âge minimum repose sur les dates de naissance, assurez-vous que les dates de naissance sont renseignées pour les enfants de votre communauté. Ce paramètre fait partie de la même famille de mesures de protection des enfants que les [contrôles de sécurité de l'enregistrement](../attendance/checkin-safety.md).
 :::
 
-### Invitation à la connexion sur l'écran d'accueil
+### Invitation à la connexion sur l'écran d'accueil {#home-screen-sign-in-prompt}
 
 Les visiteurs qui ouvrent l'[écran d'accueil](/docs/b1-church/getting-started/navigating#home) de l'application sans se connecter voient une courte invitation -- par défaut, *« Connectez-vous pour voir vos groupes, vos dons et plus encore. »* -- à côté d'un bouton **Se connecter**. Les paramètres **Invitation à la connexion sur l'écran d'accueil** de la même page Portail membre (`/mobile/b1-mobile`) vous permettent de la modifier :
 
@@ -130,7 +130,7 @@ Les membres qui ouvrent **Demander un événement** dans l'application (voir [De
 
 Cliquez sur **Enregistrer** pour appliquer. Les demandes elles-mêmes sont examinées dans le cadre des [Approbations du calendrier](../calendars/approvals.md).
 
-### Tuiles de l'écran d'accueil
+### Tuiles de l'écran d'accueil {#home-screen-tiles}
 
 Les onglets qui ont une photo (voir **Image** dans [Ajouter un nouvel onglet](#adding-a-new-tab)) apparaissent sur l'[écran d'accueil](/docs/b1-church/getting-started/navigating#home) de l'application sous forme de tuiles photo, dans une section intitulée du nom de votre église. Cela inclut un onglet Verset du jour, si vous lui donnez une photo. Les onglets avec photo apparaissent aussi dans la barre d'onglets.
 
@@ -147,7 +147,7 @@ Dans les deux dispositions à défilement, lorsqu'il y a plus de tuiles que la l
 
 Cliquez sur **Enregistrer** pour appliquer.
 
-### Sections de l'écran d'accueil
+### Sections de l'écran d'accueil {#home-screen-sections}
 
 Les membres connectés voient toujours leur propre historique de présence et leurs formulaires soumis sur la [page Moi](/docs/b1-church/getting-started/me-page). Les options **Sections de l'écran d'accueil** de la même page Portail membre (`/mobile/b1-mobile`) peuvent aussi les afficher sur l'écran d'accueil :
 
@@ -178,7 +178,7 @@ La page liste les notifications **Planifiées** (avec **Modifier**, **Envoyer ma
 
 Une notification envoyée plus de 30 minutes après l'heure prévue est marquée *Manquée* et n'est pas envoyée ; une notification qui échoue trois fois affiche *Échec* avec l'erreur. Retirer une notification de la liste ne la retire pas des personnes qui l'ont déjà reçue. Lorsqu'une notification push n'a pas de lien, la toucher ouvre la liste des notifications de l'application pour une notification push à toute l'église, ou la page du groupe pour une notification de groupe. Les membres qui ont désactivé **Annonces de l'église** dans leurs [préférences de notification](../../b1-church/getting-started/notification-preferences.md) ne reçoivent pas ces notifications push, qu'elles soient destinées à tout le monde ou à un groupe.
 
-## Où apparaissent ces onglets
+## Où apparaissent ces onglets {#where-these-tabs-appear}
 
 Les onglets que vous configurez ici s'affichent dans la **PWA B1.church** que vos membres installent depuis n'importe quelle page de `https://yourchurchname.b1.church`. Les modifications apportées sur cette page sont visibles la prochaine fois qu'un membre ouvre l'application.
 

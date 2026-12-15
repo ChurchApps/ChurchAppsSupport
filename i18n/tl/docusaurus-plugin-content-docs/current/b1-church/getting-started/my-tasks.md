@@ -28,6 +28,8 @@ Lumilitaw ang iyong mga bukas na card at task sa tatlong lugar, laging pinakabag
 - **Me** -- isang seksyong **My cards** at seksyong **My tasks**, bawat isa may tatlong pinakabago mong item at link na **All cards** / **All tasks**.
 - **My tasks** (`/mobile/myTasks`) -- ang buong listahan, may seksyong **Cards** at seksyong **Tasks**. I-tap ang **Back to Me** para bumalik.
 
+Kapag may itinalagang workflow card sa iyo, makakatanggap ka rin ng email na may headline na **Card assigned:** kasama ang workflow ng card, ang hakbang, at ang due date nito. Ang button nitong **Open card** ay magbubukas sa card na iyon dito. Maaari mong i-off ang mga email na ito sa ilalim ng **Tasks & Follow-Ups** sa [Notification Preferences](./notification-preferences.md).
+
 Ang pamagat ng item (o, para sa task na walang pamagat, ang taong tungkol dito, o ang grupo para sa task na itinalaga sa grupo) ang ipinapakita ng bawat row. Ang row ng card ay nagpapakita ng due date nito ("Due" at ang petsa) at badge kapag **Overdue** o **Snoozed**; ang row ng task ay nagpapakita kung sino ang tungkol dito.
 
 Kapag may dumating na notification tungkol sa task o card -- bagong assignment, o bagong note sa isa -- ang pag-tap dito ay magbubukas sa **My tasks** na nakabukas na ang item na iyon, sa inbox man o bilang push notification. Kung ang notification ay tungkol sa task na wala sa iyong listahan, gaya ng ginawa mo para sa iba, bubukasin nito ang task na iyon sa B1 Admin.

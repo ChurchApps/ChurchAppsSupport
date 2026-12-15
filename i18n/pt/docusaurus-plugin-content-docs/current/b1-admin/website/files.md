@@ -23,8 +23,8 @@ A página Arquivos é o repositório central de todas as mídias e documentos us
 ## Enviando arquivos {#uploading-files}
 
 1. No B1 Admin, abra o [Menu de atalhos](../introduction.md#getting-around-with-the-jump-menu) (a barra de busca no canto superior esquerdo), expanda **Site** e clique em **Arquivos**.
-2. Clique em **Enviar arquivos** no topo da página, ou em **Escolher arquivo** no painel **Enviar arquivos** à direita, e selecione um arquivo do seu computador.
-3. O arquivo é enviado assim que você o seleciona (uma barra de progresso mostra os envios maiores) e aparece na tabela de arquivos. Um único arquivo pode ter até 25 MB; um arquivo maior é recusado com um erro de envio.
+2. Clique em **Enviar arquivos** no topo da página, ou em **Escolher arquivo** no painel **Enviar arquivos** à direita, e selecione um ou mais arquivos do seu computador.
+3. Os arquivos são enviados assim que você os seleciona, um após o outro (uma barra de progresso mostra o arquivo que está sendo enviado), e aparecem na tabela de arquivos. Se um falhar, por exemplo porque o armazenamento está cheio, o envio para ali, com o nome do arquivo e o motivo; os arquivos já enviados continuam na tabela e os restantes continuam listados para que você possa tentar novamente. Um único arquivo pode ter até 25 MB; um arquivo maior é recusado com um erro de envio.
 
 O painel Enviar arquivos também mostra quanto espaço de armazenamento você está usando. São fornecidos 100 MB gratuitamente; quando eles acabam, os botões de envio ficam ocultos até que você exclua arquivos ou adicione espaço. Para obter mais, vincule o seu próprio Google Drive, Dropbox ou bucket compatível com S3 em **Configurações**, na seção **Armazenamento de arquivos**. Os arquivos então vão para a sua conta vinculada, e o painel mostra **Armazenado na sua conta vinculada**.
 

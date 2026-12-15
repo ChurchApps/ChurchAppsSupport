@@ -48,7 +48,7 @@ Abra o [menu de atalhos](../introduction.md#getting-around-with-the-jump-menu) (
 Use o botão **Duplicar** na lista de Fluxos de trabalho para copiar um fluxo de trabalho existente -- incluindo suas etapas, ações automáticas e roteamento -- como ponto de partida para um novo.
 :::
 
-## Montando o quadro com etapas
+## Montando o quadro com etapas {#building-the-board-with-steps}
 
 Cada quadro de fluxo de trabalho é formado por **etapas**, exibidas como colunas da esquerda para a direita. Abra um fluxo de trabalho e use **Adicionar etapa** para criar cada fase do seu processo.
 
@@ -57,7 +57,7 @@ Ao adicionar ou editar uma etapa, você pode configurar:
 - **Nome da etapa** -- o título da coluna (por exemplo, "Ligação de boas-vindas" ou "Aguardando inscrição").
 - **Instruções** -- orientações opcionais para quem trabalha no cartão, como um roteiro de ligação ou uma lista de verificação. Elas aparecem no topo de todos os cartões desta etapa (veja [Trabalhando no quadro](#working-the-board)). Deixe em branco se não houver. Duplicar um fluxo de trabalho copia as instruções de cada etapa.
 - **Vence em (dias)** -- define automaticamente uma data de vencimento quando um cartão entra nesta etapa. Cartões que passam da data de vencimento são sinalizados como **Atrasado**.
-- **Responsável padrão** -- a pessoa ou grupo ao qual os novos cartões desta etapa são atribuídos automaticamente. Quando o responsável padrão é uma pessoa, ela recebe uma notificação de que um cartão foi atribuído a ela.
+- **Responsável padrão** -- a pessoa ou grupo ao qual os novos cartões desta etapa são atribuídos automaticamente. Quando o responsável padrão é uma pessoa, ela recebe uma notificação de que um cartão foi atribuído a ela, e um e-mail imediatamente (veja [E-mails de atribuição](#assignment-emails)).
 - **Ações automáticas** -- ações que o sistema executa por conta própria quando um cartão chega (veja abaixo).
 - **Roteamento** -- para onde o cartão vai quando sai da etapa (veja [Roteamento](#routing-cards-with-outcomes-and-conditions)).
 
@@ -96,7 +96,7 @@ Depois que todas as ações de uma etapa terminam, o cartão **permanece naquela
 As ações automáticas só são executadas quando um cartão chega pelo fluxo normal -- quando é adicionado pela primeira vez, quando um resultado ou uma rota automática o traz, ou depois que uma Espera termina. Elas **não** são executadas novamente quando um membro da equipe arrasta manualmente um cartão para a etapa ou o devolve, então ninguém recebe o mesmo e-mail duas vezes.
 :::
 
-### Enviando e-mail
+### Enviando e-mail {#sending-email}
 
 Escolha **Enviar e-mail**, selecione um dos seus modelos de e-mail e, opcionalmente, digite um assunto personalizado. Quando um cartão entra na etapa, a pessoa recebe esse e-mail automaticamente. (Se a pessoa não tiver um endereço de e-mail cadastrado, a etapa simplesmente pula esta ação, a menos que você ative a [alternativa para o chefe da família](#head-of-household-fallback).) [Campos de mesclagem](../settings/email-templates.md#merge-fields) no modelo, como `{{firstName}}` ou `{{donorNumber}}`, são preenchidos com os dados da própria pessoa. Se um gatilho **Doação · Criada** iniciou o fluxo de trabalho, os campos da contribuição `{{amount}}`, `{{giftDate}}`, `{{fund}}` e `{{receipt}}` são preenchidos a partir dessa contribuição, mesmo em etapas que são executadas após uma Espera. Veja [Campos de mesclagem de contribuição](../settings/email-templates.md#gift-merge-fields).
 
@@ -216,7 +216,7 @@ Se a etapa do cartão tiver [instruções](#building-the-board-with-steps), elas
 
 A partir da gaveta do cartão, você pode:
 
-- **Atribuir** o cartão a outra pessoa ou grupo. O novo responsável recebe uma notificação de que um cartão foi atribuído a ele, a menos que você atribua o cartão a si mesmo.
+- **Atribuir** o cartão a outra pessoa ou grupo. O novo responsável recebe uma notificação de que um cartão foi atribuído a ele, a menos que você atribua o cartão a si mesmo. Uma pessoa (não um grupo) também recebe um e-mail imediatamente (veja [E-mails de atribuição](#assignment-emails)).
 - **Adiar** o cartão por 1 dia, 3 dias ou 1 semana para ocultar temporariamente sua data de vencimento, ou escolher **Escolher uma data…** e selecionar um dia na janela **Adiar até** (amanhã ou depois), depois clicar em **Adiar**. O cartão volta no início desse dia.
 - **Devolver** para a etapa anterior ou **Pular** para a próxima etapa.
 - **Fixar responsável** -- mantém o mesmo responsável no cartão mesmo quando ele se move entre etapas. Por padrão, ao mover um cartão para uma nova etapa, ele é reatribuído ao responsável padrão daquela etapa; fixar mantém a pessoa atual responsável do início ao fim.
@@ -232,6 +232,10 @@ As notas são salvas com o cartão. Qualquer pessoa que possa abrir o cartão --
 
 Marque as caixas de seleção de vários cartões para agir sobre eles em conjunto. Para selecionar todos os cartões de uma etapa de uma vez, marque a caixa **Selecionar tudo** no cabeçalho da coluna da etapa; marque-a novamente para desmarcar. Uma barra de ferramentas aparece permitindo **Concluir**, **Adiar** (incluindo **Escolher uma data…**), **Atribuir** (reatribuir) ou **Mover para…** outra etapa para todos os cartões selecionados de uma só vez.
 
+### E-mails de atribuição {#assignment-emails}
+
+Quando um cartão é atribuído a uma pessoa -- pelo **Responsável padrão** de uma etapa ou por alguém que escolhe **Atribuir** -- essa pessoa recebe um e-mail imediatamente, em vez de esperar pelo resumo diário. O assunto é **Cartão atribuído:** seguido da pessoa ou do título no cartão, e o e-mail lista as datas de **Fluxo de trabalho**, **Etapa**, **Criado** e **Vencimento**, e para quem ele está **Atribuído a**, com um botão **Abrir cartão** que abre o cartão na lista [Minhas tarefas](../../b1-church/getting-started/my-tasks.md) do aplicativo. Cartões atribuídos a um grupo, ou a você mesmo, não enviam este e-mail. A pessoa pode desativar esses e-mails desligando o e-mail de **Tarefas e acompanhamentos** em suas [Preferências de notificação](../../b1-church/getting-started/notification-preferences.md).
+
 ## Roteando cartões com resultados e condições {#routing-cards-with-outcomes-and-conditions}
 
 O roteamento controla para onde um cartão vai quando sai de uma etapa. Abra o editor de uma etapa para configurar dois tipos de roteamento.
@@ -246,7 +250,7 @@ Os resultados são botões exibidos na gaveta do cartão quando você está conc
 
 Isso permite que uma única decisão direcione a pessoa para caminhos diferentes.
 
-### Roteamento automático (condicional)
+### Roteamento automático (condicional) {#automatic-routing-conditional}
 
 As rotas automáticas movem um cartão adiante **no momento em que ele entra em uma etapa** (e depois que suas ações automáticas terminam), sem que ninguém clique, se a pessoa corresponder a um conjunto de condições. Adicione uma rota, escolha a etapa de destino e defina uma ou mais **condições** (por exemplo, o campus, a idade ou o status de membresia de uma pessoa). Campos de texto podem ser comparados exatamente ou com **contém**, **começa com** ou **termina com**. Uma rota sem condições se aplica a todos.
 

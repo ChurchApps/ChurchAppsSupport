@@ -82,7 +82,7 @@ Il tipo di campo **Pagamento** richiede che Stripe sia configurato. Se non hai a
 
 ### Raccogliere file {#collecting-files}
 
-Una domanda **Caricamento file** permette a chi compila il modulo di allegare un solo file **PDF**, **JPG** o **PNG** fino a 10 MB, ad esempio una copia della patente di guida o un certificato per lavorare con i minori per una candidatura di volontariato. Funziona solo quando la tua chiesa ha collegato il proprio **Google Drive**, **Dropbox** o **OneDrive** in [Impostazioni > Archiviazione file](../settings/church-settings.md#file-storage), quindi il tipo **Caricamento file** compare nell'elenco **Tipo di campo** solo dopo che l'archiviazione è collegata. I file vengono salvati in privato in quell'archiviazione e non vengono mai condivisi pubblicamente. Anche i visitatori che non hanno effettuato l'accesso possono caricare file, dopo la stessa verifica **Non sono un robot** che il modulo già richiede.
+Una domanda **Caricamento file** permette a chi compila il modulo di allegare un solo file **PDF**, **JPG** o **PNG** fino a 10 MB, ad esempio una copia della patente di guida o un certificato per lavorare con i minori per una candidatura di volontariato. Funziona solo quando la tua chiesa ha collegato il proprio **Google Drive**, **Dropbox** o **OneDrive** in [Impostazioni > Archiviazione file](../settings/church-settings.md#file-storage), quindi il tipo **Caricamento file** compare nell'elenco **Tipo di campo** solo dopo che l'archiviazione è collegata. I file vengono salvati in privato in quell'archiviazione e non vengono mai condivisi pubblicamente. Anche i visitatori che non hanno effettuato l'accesso possono caricare file, dopo la stessa verifica **Non sono un robot** che il modulo già richiede. Dopo **Invia**, il pulsante mostra una rotellina e riporta **Invio in corso…**, e ogni domanda Caricamento file mostra una barra di avanzamento con la percentuale inviata finché il file non è stato caricato.
 
 Nella tabella delle risposte e in una singola risposta, il valore mostra il nome del file come link. Il personale che gestisce il modulo può cliccarlo per aprire il file: con Dropbox o OneDrive si apre tramite un link a breve scadenza; con Google Drive si apre in Drive, quindi accedi con l'account Google che ha collegato l'archiviazione (o uno con cui è stata condivisa la cartella **B1 Files**). L'esportazione CSV mostra il nome del file, e le domande **Caricamento file** vengono omesse dal [modulo stampato](#printing-a-blank-form). I file restano nella tua archiviazione finché la risposta non viene eliminata. Se in seguito la tua chiesa scollega l'archiviazione, le persone vedono "Al momento i caricamenti di file non sono disponibili per questo modulo." quando inviano un modulo con una domanda Caricamento file.
 
@@ -137,7 +137,7 @@ Aggiungi il segnaposto `{answers}` nel testo per includere una copia di ciò che
 Le email di follow-up vengono inviate solo dopo che la tua chiesa è stata approvata per inviare email di gruppo, e contano nel limite giornaliero di email della chiesa. Vedi [Attivare l'email di gruppo per la tua chiesa](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::
 
-## Duplicare un modulo
+## Duplicare un modulo {#duplicating-a-form}
 
 Per riutilizzare un modulo come punto di partenza per uno nuovo, clicca su **Duplica** accanto al modulo nell'elenco dei Moduli e conferma. Compare un messaggio **Modulo duplicato** e B1 crea una copia esatta del modulo -- incluse tutte le domande -- che puoi poi rinominare e modificare in modo indipendente.
 

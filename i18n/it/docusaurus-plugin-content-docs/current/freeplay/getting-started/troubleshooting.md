@@ -22,7 +22,7 @@ Questa schermata compare in [Modalità piano](../plan-mode/index.md) quando Free
 Scarica i contenuti della settimana mentre l'edificio ha una buona connessione. Tutto ciò che scarichi viene riprodotto senza internet la domenica. Vedi [Download e archiviazione](./downloads-and-storage.md).
 :::
 
-## "Impossibile caricare il video" o "Impossibile caricare l'immagine"
+## "Impossibile caricare il video" o "Impossibile caricare l'immagine" {#video-failed-to-load-or-image-failed-to-load}
 
 Durante la riproduzione, un file che non si apre mostra questo messaggio con **Passaggio all'elemento successivo...** per qualche secondo, poi FreePlay passa da solo al successivo. Un video che non è partito entro 15 secondi viene trattato allo stesso modo.
 
@@ -81,7 +81,7 @@ Qualcuno ha disabbinato lo schermo in FreePlay Admin, oppure il suo abbinamento 
 - Una TV abbinata a un calendario si apre sempre sul lettore pianificato, e vi torna ogni volta che FreePlay ritorna in primo piano. Per sfogliare invece i contenuti, premi **Seleziona** nel lettore e scegli **Sfoglia contenuti**. Vedi [Riproduzione pianificata sulla TV](../scheduled-mode/scheduled-playback.md)
 - Una TV non abbinata si apre sulla libreria del primo provider collegato, oppure sulla schermata **Provider** se non è collegato nulla
 
-## Trovare la versione di FreePlay
+## Trovare la versione di FreePlay {#finding-your-freeplay-version}
 
 Il supporto potrebbe chiederti quale versione di FreePlay sta usando una TV. Apri **Impostazioni > Provider**. La versione è mostrata in alto a destra della schermata **Provider**, per esempio **v1.5.1**. In Modalità piano, anche la schermata di download del piano la mostra. Per una TV abbinata a un calendario, FreePlay Admin elenca **Versione app** nella sezione **Dispositivo** dello schermo.
 

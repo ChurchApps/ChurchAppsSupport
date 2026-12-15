@@ -47,7 +47,7 @@ Nakadepende sa provider kung paano ka kumokonekta:
 
 Hindi nangangailangan ng login ang Lessons.church, Bible Project, at Jesus Film Project. Piliin ang card at agad na kukonekta ang FreePlay, idadagdag ang provider sa listahang **Browse** sa sidebar, at bubuksan ang content browser nito.
 
-## Device Flow Authentication (QR Code)
+## Device Flow Authentication (QR Code) {#device-flow-authentication-qr-code}
 
 Gumagamit ng device flow ang SignPresenter at B1.Church, katulad ng paraan ng pag-sign in sa mga streaming app sa TV:
 
@@ -65,7 +65,7 @@ Ipinapakita ng kumikislap na indicator na **Waiting for confirmation** at ng lin
 
 Kapag kumonekta ka sa **B1.Church**, maaaring magtalaga rin ang pag-apruba sa B1 Admin ng uri ng plan sa TV na ito. Sa kasong iyon, bubuksan ng FreePlay ang screen ng pag-download ng plan sa halip na browser, at lalabas ang **Today's Plan** sa sidebar. Tingnan ang [Playing Today's Plan](../plan-mode/playing-todays-plan.md).
 
-## Pag-sign In gamit ang Telepono (QR Code Lamang)
+## Pag-sign In gamit ang Telepono (QR Code Lamang) {#phone-sign-in-qr-code-only}
 
 Gumagamit ng QR-code sign-in na walang kailangang i-type na code ang **Dropbox**, **OneDrive**, at **GO! Curriculum**:
 
@@ -80,7 +80,7 @@ Ipinapakita ng **Code expires in N minutes** kung gaano ka pa katagal para tapus
 Ipinapakita lamang ng GO! Curriculum ang mga age group at video na kasama sa membership mo sa Go. Mag-sign in gamit ang account na may hawak ng membership ng simbahan mo.
 :::
 
-## Provider Settings
+## Provider Settings {#provider-settings}
 
 Ang pagpili ng card ng provider na may badge na **Connected** ay magbubukas ng screen nitong **Provider Settings**, na may logo at pangalan ng provider sa itaas. Bawat hilera ay isang switch na ina-toggle mo gamit ang **Select**:
 

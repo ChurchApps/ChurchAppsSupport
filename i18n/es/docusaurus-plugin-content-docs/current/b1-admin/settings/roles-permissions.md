@@ -52,7 +52,7 @@ Haga clic en el nombre de un rol para abrir su página. Tiene dos paneles:
 
 La fila **(Everyone)** abre una página para los permisos que se aplican a todos los usuarios de su iglesia; no tiene lista de miembros.
 
-## Agregar usuarios a un rol
+## Agregar usuarios a un rol {#adding-users-to-a-role}
 
 1. Abra el rol y haga clic en **Add** en el panel **Members**. Se abre un formulario **Add To** para ese rol.
 2. Escriba un nombre o correo electrónico en el cuadro de búsqueda y haga clic en el botón de búsqueda.
@@ -69,7 +69,7 @@ Para cambiar el nombre o el correo electrónico de un miembro, haga clic en el i
 
 Su iglesia siempre debe tener al menos un Domain Admin, así que el último miembro de **Domain Admins** no puede ser eliminado. B1 muestra "At least one Domain Admin is required. Add another Domain Admin before removing this one." El único Domain Admin tampoco puede salir de la iglesia ni eliminar su propia cuenta hasta que alguien más sea agregado a **Domain Admins**.
 
-## Configurar permisos
+## Configurar permisos {#configuring-permissions}
 
 Cada rol puede recibir acceso a áreas específicas de B1 Admin. En el panel **Edit Permissions**, los permisos se agrupan en secciones que puede expandir, como **Attendance**, **Content**, **Donations**, **Forms and Plans**, **Lessons**, **Messaging**, **People and Groups** y **Tasks**. Escriba en el cuadro **Filter permissions** para mostrar solo los permisos que coinciden.
 
@@ -107,7 +107,7 @@ Varias secciones de este sitio enumeran exactamente qué botones desbloquea cada
 - [Donaciones: quién puede ver qué](../donations/index.md#who-can-see-what)
 - [Ministerios, equipos y tipos de planificación](../serving/ministries-and-teams.md) para Serving, y los niveles de ver/editar/administrar en [Workflows](../serving/workflows.md)
 
-### Solo nombres de personas
+### Solo nombres de personas {#people-names-only}
 
 La sección **People and Groups** incluye **View People Names Only**. Úselo para voluntarios que necesitan buscar personas por nombre (por ejemplo, para elegir a alguien en un cuadro de búsqueda) sin acceso al directorio completo. Con este permiso por sí solo, una persona:
 
@@ -118,7 +118,7 @@ Combine **View People Names Only** con **View Attendance** o **Edit Attendance**
 
 B1 Admin oculta los enlaces y botones que requieren permisos que un rol no tiene. Por ejemplo, la lista **All groups** solo está disponible para quienes pueden editar grupos, ver miembros de grupos o ver personas, o para quienes tienen **View People Names Only** junto con **View Attendance** o **Edit Attendance** (los demás son enviados de vuelta al Dashboard); la configuración de asistencia solo aparece con **Edit Services**; el botón **Email** de un grupo solo aparece para quienes tienen **Edit Group Members** (el permiso necesario para enviar correos de grupo); imprimir la lista de un grupo necesita **View Group Members** o liderar ese grupo; y eliminar un evento del calendario requiere **Edit Content** (o retirar su propia solicitud pendiente).
 
-### Cuentas de kiosco de registro de entrada
+### Cuentas de kiosco de registro de entrada {#check-in-kiosk-accounts}
 
 La cuenta que inicia sesión en un kiosco de [B1 Checkin](../../b1-checkin/getting-started/logging-in.md) necesita el permiso **Checkin** en la sección **Attendance** (o **Edit Attendance**). Con **Checkin** solamente, el kiosco puede buscar familias por nombre o teléfono, registrar entradas y salidas, y mostrar quién puede recoger a un niño, sin acceso al directorio de People.
 

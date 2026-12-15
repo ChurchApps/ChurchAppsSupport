@@ -112,7 +112,7 @@ FreePlay Admin 中的 **Calendars** 页面控制你的屏幕播放什么内容�
 
 如需将屏幕移至其他日历，请编辑该屏幕。参见[编辑屏幕](./managing-screens.md#editing-a-screen)。
 
-## 屏幕如何获取更改
+## 屏幕如何获取更改 {#how-screens-pick-up-changes}
 
 已配对的屏幕会下载未来 7 天内安排的所有内容。它们大约每 5 分钟检查一次 FreePlay Admin 中的日历、播放列表和计划更改。已连接的第三方服务商中的内容会在 FreePlay 启动或唤醒时刷新；在主动播放已安排的服务商文件夹（例如 Dropbox 或 Google Drive 标识文件夹）时每 15 分钟刷新一次；在空闲或播放播放列表或计划时则每 4 小时刷新一次。
 

@@ -48,7 +48,7 @@ Abra el [menú de salto](../introduction.md#getting-around-with-the-jump-menu) (
 Use el botón **Duplicar** en la lista de Flujos de trabajo para copiar un flujo de trabajo existente, incluidos sus pasos, acciones automatizadas y enrutamiento, como punto de partida para uno nuevo.
 :::
 
-## Armar el tablero con pasos
+## Armar el tablero con pasos {#building-the-board-with-steps}
 
 Cada tablero de flujo de trabajo está formado por **pasos**, que se muestran como columnas de izquierda a derecha. Abra un flujo de trabajo y use **Agregar paso** para crear cada etapa de su proceso.
 
@@ -57,7 +57,7 @@ Al agregar o editar un paso, puede configurar:
 - **Nombre del paso**: el encabezado de la columna (por ejemplo, "Llamada de bienvenida" o "Esperando inscripción").
 - **Instrucciones**: indicaciones opcionales para quien trabaja la tarjeta, como un guion telefónico o una lista de verificación. Aparecen en la parte superior de cada tarjeta de este paso (vea [Trabajar el tablero](#working-the-board)). Déjelo en blanco si no necesita ninguna. Al duplicar un flujo de trabajo, se copian las instrucciones de cada paso.
 - **Vence en (días)**: establece automáticamente una fecha de vencimiento cuando una tarjeta entra en este paso. Las tarjetas que superan su fecha de vencimiento se marcan como **Vencida**.
-- **Responsable predeterminado**: la persona o grupo al que se asignan automáticamente las nuevas tarjetas de este paso. Cuando el responsable predeterminado es una persona, recibe una notificación de que se le ha asignado una tarjeta.
+- **Responsable predeterminado**: la persona o grupo al que se asignan automáticamente las nuevas tarjetas de este paso. Cuando el responsable predeterminado es una persona, recibe una notificación de que se le ha asignado una tarjeta, y un correo electrónico de inmediato (vea [Correos de asignación](#assignment-emails)).
 - **Acciones automatizadas**: cosas que el sistema hace por su cuenta cuando llega una tarjeta (vea más abajo).
 - **Enrutamiento**: adónde va la tarjeta cuando sale del paso (vea [Enrutamiento](#routing-cards-with-outcomes-and-conditions)).
 
@@ -96,7 +96,7 @@ Cuando terminan todas las acciones de un paso, la tarjeta **se queda en ese paso
 Las acciones automatizadas solo se ejecutan cuando una tarjeta llega por el flujo normal: cuando se agrega por primera vez, cuando un resultado o una ruta automática la trae, o después de que termina una Espera. **No** se vuelven a ejecutar cuando un miembro del personal arrastra manualmente una tarjeta al paso o la devuelve, así que una persona no recibirá dos veces el mismo correo electrónico.
 :::
 
-### Enviar correo electrónico
+### Enviar correo electrónico {#sending-email}
 
 Elija **Enviar correo electrónico**, seleccione una de sus plantillas de correo y, opcionalmente, escriba un asunto personalizado. Cuando una tarjeta entra al paso, la persona recibe ese correo automáticamente. (Si la persona no tiene una dirección de correo registrada, el paso simplemente omite esta acción, a menos que active la [alternativa del jefe de familia](#head-of-household-fallback).) Los [campos de combinación](../settings/email-templates.md#merge-fields) de la plantilla, como `{{firstName}}` o `{{donorNumber}}`, se completan con los datos de la propia persona. Si un activador **Donación · Creada** inició el flujo de trabajo, los campos de la ofrenda `{{amount}}`, `{{giftDate}}`, `{{fund}}` y `{{receipt}}` se completan con los datos de esa ofrenda, incluso en pasos que se ejecutan después de una Espera. Vea [Campos de combinación de ofrendas](../settings/email-templates.md#gift-merge-fields).
 
@@ -216,7 +216,7 @@ Si el paso de la tarjeta tiene [instrucciones](#building-the-board-with-steps), 
 
 Desde el panel de la tarjeta puede:
 
-- **Asignar** la tarjeta a otra persona o grupo. El nuevo responsable recibe una notificación de que se le asignó una tarjeta, a menos que la asigne a usted mismo.
+- **Asignar** la tarjeta a otra persona o grupo. El nuevo responsable recibe una notificación de que se le asignó una tarjeta, a menos que la asigne a usted mismo. Una persona (no un grupo) también recibe un correo electrónico de inmediato (vea [Correos de asignación](#assignment-emails)).
 - **Posponer** la tarjeta 1 día, 3 días o 1 semana para ocultar temporalmente su fecha de vencimiento, o elija **Elegir una fecha…** y seleccione un día en la ventana **Posponer hasta** (mañana o después), y luego haga clic en **Posponer**. La tarjeta reaparece al inicio de ese día.
 - **Devolver** al paso anterior o **Omitir** al siguiente paso.
 - **Fijar asignación**: mantiene al mismo responsable en la tarjeta aunque se mueva entre pasos. Por defecto, al mover una tarjeta a un nuevo paso se reasigna al responsable predeterminado de ese paso; fijar la asignación mantiene a la persona actual como responsable en todo momento.
@@ -232,6 +232,10 @@ Las notas se guardan con la tarjeta. Cualquier persona que pueda abrir la tarjet
 
 Seleccione las casillas de varias tarjetas para actuar sobre ellas en conjunto. Para elegir todas las tarjetas de un paso a la vez, marque la casilla **Seleccionar todo** en el encabezado de la columna de ese paso; márquela de nuevo para quitar la selección. Aparece una barra de herramientas que le permite **Completar**, **Posponer** (incluido **Elegir una fecha…**), **Asignar** (reasignar) o **Mover a…** otro paso para todas las tarjetas seleccionadas a la vez.
 
+### Correos de asignación {#assignment-emails}
+
+Cuando se asigna una tarjeta a una persona —por el **Responsable predeterminado** de un paso o porque alguien elige **Asignar**— esa persona recibe un correo electrónico de inmediato, en lugar de esperar al resumen diario. El asunto es **Card assigned:** seguido de la persona o el título de la tarjeta, y el correo muestra el **Workflow**, el **Step**, las fechas **Created** y **Due**, y a quién está **Assigned to**, con un botón **Open card** que abre la tarjeta en su lista de [Mis tareas](../../b1-church/getting-started/my-tasks.md) dentro de la aplicación. Las tarjetas asignadas a un grupo, o a usted mismo, no envían este correo. La persona puede desactivar estos correos desactivando el correo de **Tareas y seguimientos** en sus [Preferencias de notificación](../../b1-church/getting-started/notification-preferences.md).
+
 ## Enrutar tarjetas con resultados y condiciones {#routing-cards-with-outcomes-and-conditions}
 
 El enrutamiento controla adónde va una tarjeta cuando sale de un paso. Abra el editor de un paso para configurar dos tipos de enrutamiento.
@@ -246,7 +250,7 @@ Los resultados son botones que aparecen en el panel de la tarjeta cuando está c
 
 Así, una sola decisión puede llevar a la persona por caminos distintos.
 
-### Enrutamiento automático (condicional)
+### Enrutamiento automático (condicional) {#automatic-routing-conditional}
 
 Las rutas automáticas mueven una tarjeta hacia adelante **en el momento en que entra a un paso** (y después de que terminan sus acciones automatizadas), sin que nadie haga clic, si la persona cumple un conjunto de condiciones. Agregue una ruta, elija el paso de destino y defina una o más **condiciones** (por ejemplo, el campus, la edad o el estado de membresía de la persona). Los campos de texto pueden coincidir exactamente o con **contiene**, **empieza con** o **termina con**. Una ruta sin condiciones coincide con todos.
 

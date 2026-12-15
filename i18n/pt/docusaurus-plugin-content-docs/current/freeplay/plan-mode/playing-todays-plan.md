@@ -56,7 +56,7 @@ O FreePlay também baixa o plano atual em segundo plano toda vez que o aplicativ
 - **Não foi possível carregar o plano** com **Verifique se há um plano agendado para este tipo de plano** significa que o B1 Admin não tem um plano atual para esse tipo. Agende um e depois selecione **Tentar novamente**.
 - **Você está offline** (**O acesso à internet está indisponível no momento**) significa que a TV não consegue acessar a internet. Se o plano tiver sido baixado antes, pressione **Reproduzir conteúdo baixado** para reproduzi-lo mesmo assim. Veja [Solucionando problemas no FreePlay](../getting-started/troubleshooting.md#the-tv-says-youre-offline).
 
-## Conectando o B1.Church como provedor
+## Conectando o B1.Church como provedor {#connecting-b1church-as-a-provider}
 
 O provedor de conteúdo B1.Church oferece o mesmo plano atual sem o fluxo de código de pareamento:
 

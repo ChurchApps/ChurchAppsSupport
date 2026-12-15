@@ -38,7 +38,7 @@ Personens profilside åpnes, klar for at du legger til flere detaljer.
 Hvis du flytter fra et annet system for kirkeadministrasjon, lar funksjonen [Import Data](importing-data.md) deg hente hele katalogen din fra en CSV-fil -- mye raskere enn å legge til personer én om gangen.
 :::
 
-### Duplikatvarsler
+### Duplikatvarsler {#duplicate-warnings}
 
 Når du skriver inn en e-postadresse på skjemaet **Add a New Person**, sjekker B1 for duplikater før lagring. Hvis e-postadressen (eller, når du oppretter en person fra det fullstendige redigeringsskjemaet, telefonnummeret eller samsvarende fornavn + etternavn + fødselsdato) samsvarer med noen som allerede finnes i databasen din, vises en dialog **Possible Duplicate** før den nye posten lagres. Den lister opp hver samsvarende person sammen med e-post, telefon og fødselsdato, slik at du kan sammenligne.
 
@@ -47,7 +47,7 @@ Når du skriver inn en e-postadresse på skjemaet **Add a New Person**, sjekker 
 
 Dette sjekker bare for duplikater når du oppretter en helt ny person -- redigering av en eksisterende post utløser aldri dialogen. Den forhindrer bare nye duplikater; den slår ikke sammen to poster som allerede finnes. For å finne og slå sammen poster som allerede er duplisert, bruk [Possible Duplicates](./searching-people.md#possible-duplicates) på People-siden.
 
-## Redigere detaljer
+## Redigere detaljer {#editing-details}
 
 1. På personens profilside klikker du på knappen **Edit** til venstre, under **Household**-seksjonen.
 2. I skjemaet **Personal Details** fyller du inn tilleggsinformasjon, for eksempel en **Title** (velg Mr, Mrs, Miss, Ms, Dr, Prof, Rev eller Pastor fra listen, eller skriv din egen, opptil 10 tegn), mellomnavn, kallenavn, **Name Tag Notes** (skrives ut på navneskilt ved innsjekking og vises som et varselmerke på profilen), **Donor Number**, medlemsstatus (**Visitor**, **Guest**, **Regular Attendee**, **Member**, **Staff**, **Inactive** eller **Deceased**), kjønn, sivilstatus, fødselsdato og bryllupsdag, campus, adresse, telefonnumre med eventuelle innvalgsnumre, og (for barn og elever) klassetrinn og skole. Kryss av for **Hide me from the member directory** for å holde personen utenfor [utskriftskatalogen](./print-directory.md) og appens medlemskatalog. Kryss av for **Disable private messages** for å hindre personen i å starte eller motta nye en-til-en-meldinger i B1-appen; de kan fortsatt delta i gruppesamtaler, eksisterende private samtaler påvirkes ikke, og bare ansatte kan endre denne innstillingen. Den fungerer sammen med den menighetsomfattende innstillingen [Minimum Age for Private Messages](../settings/mobile-app.md). Eventuelle [egendefinerte felt](../settings/custom-fields.md) vises der menighetens tilpasningspakke plasserer dem (feltene som er flyttet over fra den gamle skjermen for egendefinerte felt, ligger nederst i skjemaet).
@@ -88,7 +88,7 @@ Hvis samme person har to poster, slår du dem sammen fra posten du vil beholde. 
 
 Alt fra den fjernede posten flyttes over til den du beholder: den andre husstandens medlemmer blir med i denne husstanden, gruppemedlemskap legges til (en gruppe begge postene var i, beholdes én gang), og oppmøte, gaver, skjemainnsendinger, notater, dokumenter og verdier for [egendefinerte felt](../settings/custom-fields.md) overføres alle. Den fjernede posten slettes. Du kan ikke slå sammen bort din egen post. Klikk **Close** på panelet for å avbryte uten å slå sammen.
 
-## Sende e-post til en person
+## Sende e-post til en person {#emailing-a-person}
 
 Hvis personen har en e-postadresse registrert, vises en knapp **Email** ved siden av **Edit**, under husstanden til venstre på profilen.
 
@@ -139,7 +139,7 @@ Hver fil viser **Name**, **Size** og datoen den ble **Added**, med handlingen **
 Dokumenter for personer er private. De lagres alltid i ChurchApps-lagring, selv om menigheten din bruker sin egen [fillagringsleverandør](../settings/church-settings.md). Hver nedlasting bruker en lenke som utløper etter noen få minutter. En persons dokumenter og lenker tas med når du eksporterer dataene deres fra **Data Management**.
 :::
 
-## Arbeide med skjemaer
+## Arbeide med skjemaer {#working-with-forms}
 
 Du kan fylle ut egendefinerte skjemaer direkte fra en persons profil. Dette er brukerdefinerte skjemaer som du kan bygge ved å følge veiledningen [Creating Forms](../forms/creating-forms.md).
 

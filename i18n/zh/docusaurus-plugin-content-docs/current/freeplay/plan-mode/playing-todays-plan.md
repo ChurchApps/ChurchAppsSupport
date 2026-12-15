@@ -56,7 +56,7 @@ description: "在 FreePlay 电视上使用「今日计划」画面：下载当�
 - **无法加载计划**，并附带**请确保已为此计划类型排定计划**，表示 B1 Admin 中该计划类型没有当前计划。请排定一个计划，然后选择**重试**。
 - **您已离线**（**目前无法访问互联网**）表示电视无法连接互联网。如果计划先前已下载，请按**播放已下载的内容**，即可照常播放。请参阅[FreePlay 故障排除](../getting-started/troubleshooting.md#the-tv-says-youre-offline)。
 
-## 将 B1.Church 连接为提供方
+## 将 B1.Church 连接为提供方 {#connecting-b1church-as-a-provider}
 
 B1.Church 内容提供方可提供相同的当前计划，且无需配对代码流程：
 

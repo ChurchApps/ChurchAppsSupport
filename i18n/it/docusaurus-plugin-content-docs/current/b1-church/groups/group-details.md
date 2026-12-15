@@ -30,7 +30,7 @@ Se non sei connesso, vedrai quanto segue:
 - **Leader** -- I nomi dei leader del gruppo (nascosto se il gruppo non ne ha). Puoi toccare il nome di un leader per visualizzarne il profilo.
 - **Prossimi eventi** -- Fino a tre eventi futuri del gruppo, ognuno con titolo, data, orario e descrizione, con un link **Registrati** se l'evento prevede iscrizioni. Se il gruppo non ha eventi in programma, questa sezione è nascosta.
 
-## Vista del membro (connesso)
+## Vista del membro (connesso) {#member-view-logged-in}
 
 Se sei connesso ma non fai parte del gruppo, vedi l'intestazione del gruppo e la sezione **Informazioni**, insieme all'opzione per aderire al gruppo (vedi [Unirsi a un gruppo](#joining-a-group) più avanti). Le sezioni descritte di seguito compaiono quando diventi membro.
 
@@ -165,7 +165,7 @@ I leader possono anche leggere e stampare le risposte:
 
 La stampa riporta in alto al centro il logo della chiesa (il **Logo per sfondo chiaro** impostato in B1 Admin, se ne è stato caricato uno) e il nome, poi il nome del modulo, quindi le risposte di ciascuna persona, intestate con il suo nome e la data di invio. I leader possono leggere le risposte ma non modificarle né modificare il modulo. Tocca **Tutti i moduli** per tornare all'elenco.
 
-## Unirsi a un gruppo
+## Unirsi a un gruppo {#joining-a-group}
 
 Quando sei connesso e non ancora membro, nella pagina del gruppo compare un pulsante per aderire. L'etichetta del pulsante dipende dalla politica di adesione del gruppo:
 

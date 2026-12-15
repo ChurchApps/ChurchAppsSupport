@@ -81,7 +81,7 @@ Non tutte le informazioni devono essere visibili contemporaneamente. Puoi scegli
    Il **Numero donatore** è deselezionato per impostazione predefinita. Attivalo se la tua chiesa numera i suoi donatori, e clicca sulla sua intestazione per ordinare per quella colonna.
 3. La tabella si aggiorna subito in base alle tue selezioni. Clicca su **Fatto** (oppure **Chiudi**) per chiudere la finestra **Seleziona colonne**. B1 ricorda le tue colonne su questo dispositivo.
 
-### Mostrare i campi personalizzati come colonne
+### Mostrare i campi personalizzati come colonne {#showing-custom-fields-as-columns}
 
 Il selettore colonne ha due schede: **Standard** contiene le colonne integrate elencate sopra, e **Personalizzate** contiene i [Campi personalizzati](../settings/custom-fields.md) della tua chiesa insieme alle domande di tutti i moduli per le persone. Seleziona un campo personalizzato nella scheda **Personalizzate** per aggiungerlo come colonna, e il valore di ciascuna persona per quel campo compare nella tabella. I valori vengono mostrati allo stesso modo che nella scheda della persona: i campi Sì/No mostrano *Sì* o *No*, i campi a scelta multipla mostrano l'etichetta dell'opzione, e le date vengono mostrate in formato breve. Le persone senza un valore per il campo mostrano una cella vuota.
 
@@ -99,7 +99,7 @@ Per maggiori dettagli sull'esportazione, vedi [Esportare dati](./exporting-data.
 Per interrogazioni più avanzate, come trovare tutti quelli che non sono venuti negli ultimi tre mesi, prova la funzione [Ricerca AI](./ai-search.md), che ti permette di cercare usando domande in linguaggio naturale.
 :::
 
-## Ricerca avanzata
+## Ricerca avanzata {#advanced-search}
 
 La Ricerca avanzata ti permette di creare filtri precisi combinando più condizioni. Aprila cliccando su **Avanzata** sotto la casella di ricerca nella pagina Persone, poi espandi una categoria e seleziona i campi su cui vuoi filtrare (puoi cliccare sul nome del campo oppure sulla sua casella), scegliendo un operatore e un valore per ciascuno. Le categorie includono **Nomi**, **Dati demografici** (con **Classe** e **Scuola**), **Recapiti**, **Appartenenza e gruppi** (stato di membro, campus, data di aggiunta, appartenenza a un gruppo e categoria di gruppo), **Attività** (donazioni e presenze) e **Campi personalizzati**.
 

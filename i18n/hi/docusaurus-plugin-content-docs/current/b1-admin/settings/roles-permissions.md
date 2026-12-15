@@ -52,7 +52,7 @@ Roles पेज के ऊपर **Add role** पर क्लिक करे�
 
 **(Everyone)** पंक्ति एक ऐसा पेज खोलती है जो उन अनुमतियों के लिए है जो आपके चर्च के हर उपयोगकर्ता पर लागू होती हैं; इसमें कोई सदस्य सूची नहीं होती।
 
-## भूमिका में उपयोगकर्ता जोड़ना
+## भूमिका में उपयोगकर्ता जोड़ना {#adding-users-to-a-role}
 
 1. भूमिका खोलें और **Members** पैनल में **Add** पर क्लिक करें। उस भूमिका के लिए एक **Add To** फ़ॉर्म खुलता है।
 2. खोज बॉक्स में नाम या ईमेल टाइप करें और खोज बटन पर क्लिक करें।
@@ -69,7 +69,7 @@ Roles पेज के ऊपर **Add role** पर क्लिक करे�
 
 आपके चर्च में हमेशा कम से कम एक Domain Admin होना चाहिए, इसलिए **Domain Admins** के आखिरी सदस्य को नहीं हटाया जा सकता। B1 दिखाता है "At least one Domain Admin is required. Add another Domain Admin before removing this one."। एकमात्र Domain Admin भी तब तक चर्च नहीं छोड़ सकता या अपना खाता नहीं हटा सकता जब तक **Domain Admins** में कोई और न जोड़ा जाए।
 
-## अनुमतियां कॉन्फ़िगर करना
+## अनुमतियां कॉन्फ़िगर करना {#configuring-permissions}
 
 हर भूमिका को B1 Admin के विशिष्ट क्षेत्रों तक पहुंच दी जा सकती है। **Edit Permissions** पैनल में अनुमतियां उन अनुभागों में समूहित हैं जिन्हें आप विस्तृत कर सकते हैं, जैसे **Attendance**, **Content**, **Donations**, **Forms and Plans**, **Lessons**, **Messaging**, **People and Groups**, और **Tasks**। केवल मेल खाने वाली अनुमतियां दिखाने के लिए **Filter permissions** बॉक्स में टाइप करें।
 
@@ -107,7 +107,7 @@ Roles पेज के ऊपर **Add role** पर क्लिक करे�
 - [Donations -- Who Can See What](../donations/index.md#who-can-see-what)
 - Serving के लिए [Ministries, Teams, and Plan Types](../serving/ministries-and-teams.md), और [Workflows](../serving/workflows.md) पर view/edit/admin स्तर
 
-### केवल लोगों के नाम
+### केवल लोगों के नाम {#people-names-only}
 
 **People and Groups** अनुभाग में **View People Names Only** शामिल है। इसका उपयोग उन स्वयंसेवकों के लिए करें जिन्हें पूरी डायरेक्टरी एक्सेस किए बिना लोगों को नाम से ढूंढना है -- उदाहरण के लिए खोज बॉक्स में किसी को चुनने के लिए। अकेले इस अनुमति के साथ, व्यक्ति:
 
@@ -118,7 +118,7 @@ Roles पेज के ऊपर **Add role** पर क्लिक करे�
 
 B1 Admin उन लिंक और बटनों को छिपाता है जिनके लिए किसी भूमिका के पास आवश्यक अनुमति नहीं है। उदाहरण के लिए, **All groups** सूची केवल उन लोगों को उपलब्ध है जो समूह संपादित कर सकते हैं, समूह के सदस्य देख सकते हैं, या लोगों को देख सकते हैं, या जिनके पास **View People Names Only** के साथ **View Attendance** या **Edit Attendance** है (अन्य लोग डैशबोर्ड पर वापस भेजे जाते हैं); attendance setup केवल **Edit Services** के साथ दिखता है; किसी समूह का **Email** बटन केवल **Edit Group Members** वाले लोगों को दिखता है (समूह ईमेल भेजने के लिए आवश्यक अनुमति); समूह की रोस्टर प्रिंट करने के लिए **View Group Members** चाहिए या उस समूह का नेतृत्व; और कैलेंडर इवेंट हटाने के लिए **Edit Content** चाहिए (या अपना लंबित अनुरोध वापस लेना)।
 
-### Check-In Kiosk खाते
+### Check-In Kiosk खाते {#check-in-kiosk-accounts}
 
 [B1 Checkin](../../b1-checkin/getting-started/logging-in.md) kiosk में साइन इन करने वाले खाते को **Attendance** अनुभाग में **Checkin** अनुमति (या **Edit Attendance**) चाहिए। केवल **Checkin** के साथ, kiosk नाम या फ़ोन से परिवार खोज सकता है, उन्हें चेक इन और चेक आउट कर सकता है, और दिखा सकता है कि बच्चे को कौन ले जा सकता है, बिना People डायरेक्टरी तक पहुंच के।
 

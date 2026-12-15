@@ -70,7 +70,7 @@ O restante da página tem estas seções:
 Se uma tela mostrar arquivos faltando, verifique se ela está online e se tem armazenamento livre. A TV baixa os arquivos que faltam por conta própria na próxima vez que se conectar.
 :::
 
-## Editar uma tela
+## Editar uma tela {#editing-a-screen}
 
 1. Clique em **Editar** ao lado da tela, ou na página dela.
 2. Altere o **Nome**, o **Calendário** ou o **Modo** (**Programada** ou **Manual**).

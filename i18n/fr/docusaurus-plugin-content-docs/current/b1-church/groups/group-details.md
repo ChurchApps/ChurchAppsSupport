@@ -30,7 +30,7 @@ Si vous n'êtes pas connecté, vous verrez les éléments suivants :
 - **Responsables** -- Les noms des responsables du groupe (masqué lorsque le groupe n'en a pas). Vous pouvez toucher le nom d'un responsable pour afficher son profil.
 - **Événements à venir** -- Jusqu'à trois événements à venir pour le groupe, chacun avec son titre, sa date, son heure et sa description, ainsi qu'un lien **S'inscrire** lorsque l'événement accepte les inscriptions. Si le groupe n'a aucun événement à venir, cette section est masquée.
 
-## Vue membre (connecté)
+## Vue membre (connecté) {#member-view-logged-in}
 
 Si vous êtes connecté sans être membre du groupe, vous voyez l'en-tête et la section **À propos** du groupe, ainsi que l'option pour rejoindre le groupe (voir [Rejoindre un groupe](#joining-a-group) ci-dessous). Les sections décrites ensuite apparaissent une fois que vous êtes membre.
 
@@ -165,7 +165,7 @@ Les responsables peuvent aussi lire et imprimer les réponses :
 
 L'impression comporte le logo de votre église (le **logo sur fond clair** défini dans B1 Admin, s'il a été téléversé) et le nom centrés en haut, puis le nom du formulaire, puis les réponses de chaque personne, précédées de son nom et de la date d'envoi. Les responsables peuvent lire les réponses mais ne peuvent pas les modifier ni modifier le formulaire. Touchez **Tous les formulaires** pour revenir à la liste.
 
-## Rejoindre un groupe
+## Rejoindre un groupe {#joining-a-group}
 
 Lorsque vous êtes connecté sans être encore membre, un bouton d'adhésion apparaît sur la page de détails du groupe. Son libellé dépend de la politique d'adhésion du groupe :
 

@@ -52,7 +52,7 @@ Clicca sul nome di un ruolo per aprire la sua pagina. Ha due pannelli:
 
 La riga **(Tutti)** apre una pagina per i permessi che si applicano a ogni utente della tua chiesa; non ha un elenco di membri.
 
-## Aggiungere utenti a un ruolo
+## Aggiungere utenti a un ruolo {#adding-users-to-a-role}
 
 1. Apri il ruolo e clicca su **Aggiungi** nel pannello **Membri**. Si apre un modulo **Aggiungi a** per quel ruolo.
 2. Scrivi un nome o un'email nella casella di ricerca e clicca sul pulsante di ricerca.
@@ -69,7 +69,7 @@ Per cambiare il nome o l'email di un membro, clicca sull'icona di modifica nella
 
 La tua chiesa deve sempre avere almeno un Amministratore di dominio, quindi l'ultimo membro di **Amministratori di dominio** non può essere rimosso. B1 mostra "È richiesto almeno un Amministratore di dominio. Aggiungine un altro prima di rimuovere questo." L'unico Amministratore di dominio non può nemmeno lasciare la chiesa o eliminare il proprio account finché qualcun altro non viene aggiunto ad **Amministratori di dominio**.
 
-## Configurare i permessi
+## Configurare i permessi {#configuring-permissions}
 
 Ogni ruolo può ricevere accesso ad aree specifiche di B1 Admin. Nel pannello **Modifica permessi**, i permessi sono raggruppati in sezioni che puoi espandere, come **Presenze**, **Contenuti**, **Donazioni**, **Moduli e piani**, **Lezioni**, **Messaggistica**, **Persone e gruppi** e **Attività**. Scrivi nella casella **Filtra permessi** per mostrare solo i permessi corrispondenti.
 
@@ -107,7 +107,7 @@ Diverse sezioni di questo sito elencano esattamente quali pulsanti sbloccano i p
 - [Donazioni -- Chi può vedere cosa](../donations/index.md#who-can-see-what)
 - [Ministeri, team e tipi di piano](../serving/ministries-and-teams.md) per il Servizio, e i livelli visualizza/modifica/amministra nei [Flussi di lavoro](../serving/workflows.md)
 
-### Solo nomi delle persone
+### Solo nomi delle persone {#people-names-only}
 
 La sezione **Persone e gruppi** include **Visualizza solo i nomi delle persone**. Usalo per i volontari che devono cercare le persone per nome — ad esempio per selezionare qualcuno in una casella di ricerca — senza accedere all'elenco completo. Con questo permesso da solo, una persona:
 
@@ -118,7 +118,7 @@ Abbina **Visualizza solo i nomi delle persone** a **Visualizza presenze** o **Mo
 
 B1 Admin nasconde link e pulsanti che richiedono permessi che un ruolo non ha. Ad esempio, l'elenco **Tutti i gruppi** è disponibile solo a chi può modificare i gruppi, visualizzare i membri dei gruppi o visualizzare le persone, oppure a chi ha **Visualizza solo i nomi delle persone** insieme a **Visualizza presenze** o **Modifica presenze** (gli altri vengono rimandati alla Dashboard); la configurazione delle presenze compare solo con **Modifica servizi**; il pulsante **Email** di un gruppo compare solo a chi ha **Modifica membri del gruppo** (il permesso necessario per inviare email di gruppo); stampare l'elenco di un gruppo richiede **Visualizza membri del gruppo** oppure essere il leader di quel gruppo; ed eliminare un evento del calendario richiede **Modifica contenuti** (oppure ritirare una tua richiesta in attesa).
 
-### Account dei chioschi di check-in
+### Account dei chioschi di check-in {#check-in-kiosk-accounts}
 
 L'account che accede a un chiosco [B1 Checkin](../../b1-checkin/getting-started/logging-in.md) deve avere il permesso **Check-in** nella sezione **Presenze** (oppure **Modifica presenze**). Con il solo **Check-in**, il chiosco può cercare le famiglie per nome o telefono, registrarle e farle uscire, e mostrare chi può ritirare un bambino, senza accedere all'elenco delle Persone.
 

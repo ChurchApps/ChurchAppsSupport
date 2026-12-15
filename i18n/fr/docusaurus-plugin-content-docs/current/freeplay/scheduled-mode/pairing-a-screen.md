@@ -62,7 +62,7 @@ Vous pouvez changer le mode d'un écran plus tard depuis **Modifier** sur la [pa
 
 Le code affiché sur l'écran **Associer cet écran à un calendrier** fonctionne aussi dans B1 Admin. Si vous le saisissez là-bas et choisissez un type de plan sous **Afficher les plans pour**, la TV suit ce type de plan en [Mode Plan](../plan-mode/index.md) au lieu d'un calendrier. Voir [Associer votre appareil](../plan-mode/device-pairing.md).
 
-## Modifier ou dissocier depuis la TV
+## Modifier ou dissocier depuis la TV {#changing-or-unpairing-from-the-tv}
 
 Une fois la TV associée, la ligne **Associer à un calendrier** dans **Paramètres** affiche le nom du calendrier suivi. Sélectionnez la ligne pour ouvrir la boîte de dialogue **Cet écran suit** (par exemple **Cet écran suit Hall**), qui propose trois options :
 

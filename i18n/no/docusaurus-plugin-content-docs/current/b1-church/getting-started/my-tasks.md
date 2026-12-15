@@ -28,6 +28,8 @@ Dine åpne kort og oppgaver vises på tre steder, alltid nyeste først:
 - **Me** -- en seksjon **My cards** og en seksjon **My tasks**, hver med sine tre nyeste elementer og en lenke **All cards** / **All tasks**.
 - **My tasks** (`/mobile/myTasks`) -- hele listen, med en seksjon **Cards** og en seksjon **Tasks**. Trykk på **Back to Me** for å gå tilbake.
 
+Når et arbeidsflytkort tildeles deg, får du også en e-post med overskriften **Card assigned:** og kortets arbeidsflyt, steg og forfallsdato. Knappen **Open card** åpner kortet her. Du kan slå av disse e-postene under **Tasks & Follow-Ups** i [Varselinnstillinger](./notification-preferences.md).
+
 Hver rad viser elementets tittel (eller, for en oppgave uten tittel, personen den gjelder, eller gruppen for en oppgave som er tildelt en gruppe). En kortrad viser forfallsdatoen («Due» og datoen) og et merke når den er **Overdue** eller **Snoozed**; en oppgaverad viser hvem den gjelder.
 
 Når et varsel kommer om en oppgave eller et kort -- en ny tildeling, eller et nytt notat på et -- åpnes **My tasks** med det elementet allerede åpent når du trykker på det, enten i innboksen eller som pushvarsel. Hvis varselet gjelder en oppgave som ikke står på listen din, for eksempel en du har laget for noen andre, åpnes oppgaven i B1 Admin i stedet.

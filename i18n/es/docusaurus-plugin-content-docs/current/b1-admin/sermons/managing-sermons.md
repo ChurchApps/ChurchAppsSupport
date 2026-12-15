@@ -83,7 +83,7 @@ Para reorganizar su biblioteca en una sola pasada -- por ejemplo, después de un
 
 Un mensaje como "Se movieron 3 sermones a Servicios de Pascua" confirma el traslado, la columna **Lista de reproducción** se actualiza y la selección se borra. Si el traslado falla, aparece "Algunos sermones no se pudieron mover. Inténtelo de nuevo." y los sermones permanecen seleccionados para que pueda reintentar. Las URL permanentes de transmisión en vivo no tienen casilla y no se pueden mover de esta manera.
 
-## Detalles del sermón
+## Detalles del sermón {#sermon-details}
 
 Cada entrada de sermón puede incluir:
 
@@ -96,7 +96,7 @@ Cada entrada de sermón puede incluir:
 - **Descripción** -- Un resumen del contenido del sermón.
 - **URL del archivo de audio (para podcast)** -- Un enlace directo a **un** archivo MP3 o M4A para este sermón. Este no es el lugar para una dirección de feed de podcast; un feed pegado aquí no se reproducirá. Para incorporar un podcast completo, use [Importación masiva](./bulk-import.md#importing-podcast-episodes). Puede pegar una URL o, una vez guardado el sermón, hacer clic en **Subir audio** para subir un archivo MP3 o M4A (de hasta 25 MB) y completar el cuadro automáticamente, y luego hacer clic en **Guardar**. Los sermones con este campo (o un enlace directo a un archivo de video) configurado se incluyen en su [feed de podcast](./podcast-feed.md), y los miembros ven **Escuchar** y **Descargar audio** en ellos en la aplicación.
 
-## Enlazar al sermón más reciente
+## Enlazar al sermón más reciente {#linking-to-the-latest-sermon}
 
 Su sitio web de la iglesia tiene un enlace que siempre abre su sermón más nuevo: `/sermons/latest` (por ejemplo, `https://yourchurch.b1.church/sermons/latest`). Lleva al sermón público con la **Fecha de publicación** más reciente, así que puede colocarlo en un menú de navegación, un boletín o una firma de correo electrónico una sola vez y nunca actualizarlo. Si no hay sermones, abre la página de Sermones. Vea [Sermones](../../b1-church/content/sermons.md#browsing-sermons-on-the-website) para ver lo que ven los visitantes.
 

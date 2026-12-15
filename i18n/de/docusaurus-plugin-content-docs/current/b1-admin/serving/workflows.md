@@ -48,7 +48,7 @@ Workflows bringen Personen auf einem visuellen Board durch eine Reihe von Schrit
 Verwenden Sie die Schaltfläche **Duplizieren** in der Workflow-Liste, um einen vorhandenen Workflow -- einschließlich seiner Schritte, automatischen Aktionen und Weiterleitungen -- als Ausgangspunkt für einen neuen zu kopieren.
 :::
 
-## Das Board mit Schritten aufbauen
+## Das Board mit Schritten aufbauen {#building-the-board-with-steps}
 
 Jedes Workflow-Board besteht aus **Schritten**, die von links nach rechts als Spalten angezeigt werden. Öffnen Sie einen Workflow und verwenden Sie **Schritt hinzufügen**, um jede Phase Ihres Prozesses anzulegen.
 
@@ -57,7 +57,7 @@ Wenn Sie einen Schritt hinzufügen oder bearbeiten, können Sie Folgendes konfig
 - **Schrittname** -- die Spaltenüberschrift (zum Beispiel „Willkommensanruf“ oder „Warten auf Anmeldung“).
 - **Anweisungen** -- optionale Hinweise für die Person, die die Karte bearbeitet, etwa ein Telefonskript oder eine Checkliste. Sie erscheinen oben auf jeder Karte in diesem Schritt (siehe [Mit dem Board arbeiten](#working-the-board)). Lassen Sie das Feld leer, wenn Sie keine benötigen. Beim Duplizieren eines Workflows werden die Anweisungen jedes Schritts mitkopiert.
 - **Fällig in (Tagen)** -- legt automatisch ein Fälligkeitsdatum fest, wenn eine Karte in diesen Schritt gelangt. Karten, deren Fälligkeitsdatum überschritten ist, werden als **Überfällig** markiert.
-- **Standardverantwortliche Person** -- die Person oder Gruppe, der neue Karten in diesem Schritt automatisch zugewiesen werden. Ist die Standardverantwortliche eine Person, erhält sie eine Benachrichtigung, dass ihr eine Karte zugewiesen wurde.
+- **Standardverantwortliche Person** -- die Person oder Gruppe, der neue Karten in diesem Schritt automatisch zugewiesen werden. Ist die Standardverantwortliche eine Person, erhält sie eine Benachrichtigung, dass ihr eine Karte zugewiesen wurde, und sofort außerdem eine E-Mail (siehe [Zuweisungs-E-Mails](#assignment-emails)).
 - **Automatische Aktionen** -- Dinge, die das System von selbst erledigt, sobald eine Karte ankommt (siehe unten).
 - **Weiterleitung** -- wohin die Karte gelangt, wenn sie den Schritt verlässt (siehe [Weiterleitung](#routing-cards-with-outcomes-and-conditions)).
 
@@ -96,7 +96,7 @@ Nachdem alle Aktionen eines Schritts abgeschlossen sind, **bleibt die Karte auf 
 Automatische Aktionen laufen nur, wenn eine Karte über den regulären Ablauf eintrifft -- wenn sie zum ersten Mal hinzugefügt wird, wenn ein Ergebnis oder eine automatische Weiterleitung sie hereinbringt oder nachdem eine Wartezeit abgelaufen ist. Sie werden **nicht** erneut ausgeführt, wenn eine Mitarbeiterin oder ein Mitarbeiter eine Karte manuell auf den Schritt zieht oder sie zurückschickt, sodass eine Person nicht dieselbe E-Mail doppelt erhält.
 :::
 
-### E-Mails senden
+### E-Mails senden {#sending-email}
 
 Wählen Sie **E-Mail senden**, wählen Sie eine Ihrer E-Mail-Vorlagen und geben Sie optional eine eigene Betreffzeile ein. Sobald eine Karte den Schritt betritt, erhält die Person diese E-Mail automatisch. (Wenn für die Person keine E-Mail-Adresse hinterlegt ist, überspringt der Schritt diese Aktion einfach, sofern Sie nicht die [Ersatzoption für das Haushaltsoberhaupt](#head-of-household-fallback) aktivieren.) [Seriendruckfelder](../settings/email-templates.md#merge-fields) in der Vorlage, etwa `{{firstName}}` oder `{{donorNumber}}`, werden mit den eigenen Daten der Person ausgefüllt. Wenn ein Auslöser **Spende · Erstellt** den Workflow gestartet hat, werden die Spendenfelder `{{amount}}`, `{{giftDate}}`, `{{fund}}` und `{{receipt}}` aus dieser Spende ausgefüllt -- auch in Schritten, die nach einer Wartezeit laufen. Siehe [Seriendruckfelder für Spenden](../settings/email-templates.md#gift-merge-fields).
 
@@ -216,7 +216,7 @@ Wenn der Schritt der Karte [Anweisungen](#building-the-board-with-steps) hat, er
 
 In der Kartenansicht können Sie:
 
-- Die Karte einer anderen Person oder Gruppe **zuweisen**. Die neue zugewiesene Person erhält eine Benachrichtigung, dass ihr eine Karte zugewiesen wurde, es sei denn, Sie weisen die Karte sich selbst zu.
+- Die Karte einer anderen Person oder Gruppe **zuweisen**. Die neue zugewiesene Person erhält eine Benachrichtigung, dass ihr eine Karte zugewiesen wurde, es sei denn, Sie weisen die Karte sich selbst zu. Eine Person (nicht eine Gruppe) erhält außerdem sofort eine E-Mail (siehe [Zuweisungs-E-Mails](#assignment-emails)).
 - Die Karte für 1 Tag, 3 Tage oder 1 Woche **zurückstellen**, um ihr Fälligkeitsdatum vorübergehend auszublenden, oder **Datum auswählen…** wählen und einen Tag im Fenster **Zurückstellen bis** auswählen (morgen oder später) und dann auf **Zurückstellen** klicken. Die Karte wird am Beginn dieses Tages wieder aktiv.
 - **Zurückschicken** in den vorherigen Schritt oder **Überspringen** in den nächsten Schritt.
 - **Zuweisung festhalten** -- behält dieselbe verantwortliche Person auf der Karte, selbst wenn sie zwischen Schritten wandert. Standardmäßig wird eine Karte beim Wechsel in einen neuen Schritt der Standardverantwortlichen dieses Schritts zugewiesen; das Festhalten behält die aktuelle Person durchgehend verantwortlich.
@@ -232,6 +232,10 @@ Notizen werden mit der Karte gespeichert. Jede Person, die die Karte öffnen kan
 
 Wählen Sie die Kontrollkästchen mehrerer Karten aus, um sie gemeinsam zu bearbeiten. Um alle Karten eines Schritts auf einmal auszuwählen, aktivieren Sie das Kontrollkästchen **Alle auswählen** in der Spaltenüberschrift dieses Schritts; aktivieren Sie es erneut, um die Auswahl aufzuheben. Eine Werkzeugleiste erscheint, mit der Sie für alle ausgewählten Karten gleichzeitig **Abschließen**, **Zurückstellen** (einschließlich **Datum auswählen…**), **Zuweisen** (neu zuweisen) oder **Verschieben nach…** einen anderen Schritt wählen können.
 
+### Zuweisungs-E-Mails {#assignment-emails}
+
+Wenn einer Person eine Karte zugewiesen wird -- durch die **Standardverantwortliche Person** eines Schritts oder durch eine Person, die **Zuweisen** wählt --, erhält sie sofort eine E-Mail statt erst im täglichen Überblick. Der Betreff lautet **Card assigned:** gefolgt von der Person oder dem Titel auf der Karte. Die E-Mail nennt den **Workflow**, den **Schritt**, das Datum **Created** und das Datum **Due** sowie die Angabe **Assigned to**. Sie enthält außerdem die Schaltfläche **Open card**, die die Karte in der Liste [Meine Aufgaben](../../b1-church/getting-started/my-tasks.md) in der App öffnet. Karten, die einer Gruppe oder Ihnen selbst zugewiesen werden, lösen diese E-Mail nicht aus. Die Person kann diese E-Mails abschalten, indem sie die E-Mails für **Tasks & Follow-Ups** in ihren [Benachrichtigungseinstellungen](../../b1-church/getting-started/notification-preferences.md) deaktiviert.
+
 ## Weiterleitung mit Ergebnissen und Bedingungen {#routing-cards-with-outcomes-and-conditions}
 
 Die Weiterleitung steuert, wohin eine Karte geht, wenn sie einen Schritt verlässt. Öffnen Sie den Editor eines Schritts, um zwei Arten der Weiterleitung zu konfigurieren.
@@ -246,7 +250,7 @@ Ergebnisse sind Schaltflächen, die in der Kartenansicht erscheinen, wenn Sie ei
 
 So kann eine Entscheidung die Person auf unterschiedliche Wege lenken.
 
-### Automatische Weiterleitung (bedingt)
+### Automatische Weiterleitung (bedingt) {#automatic-routing-conditional}
 
 Automatische Weiterleitungen bewegen eine Karte weiter, **sobald sie einen Schritt betritt** (und nachdem ihre automatischen Aktionen abgeschlossen sind), ohne dass jemand klicken muss, sofern die Person einen festgelegten Satz von Bedingungen erfüllt. Fügen Sie eine Weiterleitung hinzu, wählen Sie den Zielschritt und legen Sie eine oder mehrere **Bedingungen** fest (zum Beispiel den Standort, das Alter oder den Mitgliedschaftsstatus einer Person). Textfelder können exakt oder mit **enthält**, **beginnt mit** oder **endet mit** abgeglichen werden. Eine Weiterleitung ohne Bedingungen trifft auf alle zu.
 

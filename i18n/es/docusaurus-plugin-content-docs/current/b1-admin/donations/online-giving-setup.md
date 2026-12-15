@@ -37,7 +37,7 @@ B1 Admin se integra con **Stripe**, **Kingdom Funding** y **Paystack** (para igl
 Su Secret Key de Stripe solo se muestra una vez. Cópiela en un lugar seguro antes de salir del panel de Stripe. Si la pierde, tendrá que generar una clave nueva.
 :::
 
-## Elegir su moneda
+## Elegir su moneda {#choosing-your-currency}
 
 Después de seleccionar Stripe como proveedor, aparece un menú desplegable **Currency** junto a sus claves de API. Elija la moneda que coincida con la moneda de liquidación de su cuenta de Stripe para que las donaciones se cobren correctamente.
 
@@ -65,7 +65,7 @@ Google Pay no requiere configuración. Apple Pay requiere que el dominio de su p
 
 Los donantes en la página pública de donaciones pueden marcar **Give anonymously**. Una ofrenda anónima se registra sin donante asociado, igualmente va al fondo que eligió el donante y aparece como **Anonymous** en sus lotes e informes. El correo electrónico del donante sigue siendo obligatorio para enviar el recibo, pero no se crea ningún registro de persona. Las ofrendas anónimas son solo únicas y no aparecen en ningún estado de cuenta de donaciones.
 
-## Ofrendas recurrentes fallidas
+## Ofrendas recurrentes fallidas {#failed-recurring-gifts}
 
 Cuando una ofrenda recurrente en Stripe o Kingdom Funding falla (por ejemplo, una tarjeta vencida o rechazada), el cargo fallido aparece en **Donations > Failed Gifts** con el donante, el monto, la fecha y el motivo que dio la pasarela de pago. Haga clic en **Retry** para intentar el cobro de nuevo una vez que el donante haya actualizado su método de pago.
 
@@ -100,7 +100,7 @@ Esta verificación funciona para Stripe, Kingdom Funding y Paystack. Para PayPal
 
 Su página de donaciones ya está activa. Los miembros pueden visitarla en `yoursubdomain.b1.church/donate`.
 
-## Compartir su enlace de donaciones
+## Compartir su enlace de donaciones {#sharing-your-giving-link}
 
 Para encontrar la URL de donaciones, vaya a **B1 Admin** y haga clic en el icono **Settings** para ver su subdominio. Su enlace de donaciones tiene este formato:
 
@@ -110,7 +110,7 @@ Comparta este enlace en su sitio web, en correos electrónicos o en su boletín 
 
 También puede hacer clic en **Giving Page Link** en la parte superior de **Donations > Funds** para copiar este enlace o descargarlo como código QR (**Download PNG**).
 
-### Enlaces con un fondo y un monto preestablecidos
+### Enlaces con un fondo y un monto preestablecidos {#links-with-a-preset-fund-and-amount}
 
 Para enviar a los donantes directamente a un fondo específico, vaya a **Donations > Funds** y haga clic en **Giving Link** en el fondo. Opcionalmente, escriba un monto y luego copie el enlace. El cuadro también muestra un código QR para el mismo enlace; haga clic en **Download PNG** para guardarlo para un boletín, una diapositiva o un cartel. Cuando un donante abre el enlace o escanea el código, el fondo y el monto ya están seleccionados en la página de donaciones. El enlace tiene este formato:
 
@@ -118,7 +118,7 @@ Para enviar a los donantes directamente a un fondo específico, vaya a **Donatio
 
 Los mismos parámetros funcionan en el elemento **Donate Link** del creador de sitios web.
 
-### Enlaces que empiezan con una ofrenda recurrente
+### Enlaces que empiezan con una ofrenda recurrente {#links-that-start-on-a-recurring-gift}
 
 Los cuadros **Giving Link** y **Giving Page Link** tienen una casilla **Start as a recurring gift**. Si la marca, el enlace (y su código QR) añade `recurring=1`, por ejemplo:
 

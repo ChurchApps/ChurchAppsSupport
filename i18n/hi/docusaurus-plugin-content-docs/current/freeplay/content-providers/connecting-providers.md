@@ -47,7 +47,7 @@ description: "QR कोड, एक बार के कोड, या बिन�
 
 Lessons.church, Bible Project और Jesus Film Project को लॉगिन की ज़रूरत नहीं है। कार्ड चुनें और FreePlay तुरंत कनेक्ट हो जाता है, प्रदाता को साइडबार की **Browse** सूची में जोड़ता है, और उसका कंटेंट ब्राउज़र खोल देता है।
 
-## डिवाइस फ़्लो प्रमाणीकरण (QR कोड)
+## डिवाइस फ़्लो प्रमाणीकरण (QR कोड) {#device-flow-authentication-qr-code}
 
 SignPresenter और B1.Church एक device flow का उपयोग करते हैं, जो उस तरह का है जैसे आप स्ट्रीमिंग ऐप्स में TV पर साइन इन करते हैं:
 
@@ -65,7 +65,7 @@ SignPresenter और B1.Church एक device flow का उपयोग कर�
 
 जब आप **B1.Church** कनेक्ट करते हैं, तो B1 Admin में स्वीकृति इस TV को एक प्लान प्रकार भी सौंप सकती है। उस स्थिति में FreePlay ब्राउज़र के बजाय प्लान डाउनलोड स्क्रीन खोलता है, और साइडबार में **Today's Plan** दिखने लगता है। देखें [Playing Today's Plan](../plan-mode/playing-todays-plan.md)।
 
-## फ़ोन साइन-इन (केवल QR कोड)
+## फ़ोन साइन-इन (केवल QR कोड) {#phone-sign-in-qr-code-only}
 
 **Dropbox**, **OneDrive**, और **GO! Curriculum** QR-कोड साइन-इन का उपयोग करते हैं, जिसमें टाइप करने के लिए कोई कोड नहीं होता:
 
@@ -80,7 +80,7 @@ SignPresenter और B1.Church एक device flow का उपयोग कर�
 GO! Curriculum केवल वही आयु-समूह और वीडियो दिखाता है जो आपकी Go सदस्यता में शामिल हैं। उस खाते से साइन इन करें जिसमें आपके चर्च की सदस्यता है।
 :::
 
-## Provider Settings
+## Provider Settings {#provider-settings}
 
 **Connected** बैज वाला प्रदाता कार्ड चुनने पर उसकी **Provider Settings** स्क्रीन खुलती है, जिसके शीर्ष पर प्रदाता का लोगो और नाम होता है। हर पंक्ति एक स्विच है, जिसे आप **Select** से बदलते हैं:
 

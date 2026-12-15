@@ -84,7 +84,7 @@ Quando uma programação está configurada como **Ritmo do professor**, os slide
 
 Uma aula com ritmo do professor permanece na tela além do horário de término programado até que o último vídeo termine -- ou, se o último item for um slide de imagem, até que o professor pressione **Seta para a direita** para concluí-lo. Só então a tela passa para o que está programado em seguida. Isso evita que uma aula que se estende seja interrompida no meio.
 
-## Apresentando pelo Navegador
+## Apresentando pelo Navegador {#presenting-from-a-browser}
 
 Você também pode reproduzir o calendário de uma tela em um navegador da web. No FreePlay Admin, abra a tela na página **Telas** e clique em **Apresentar no navegador**, ou clique em **Apresentar** na linha da tela. O navegador segue o calendário dessa tela da mesma forma que a TV: troca o conteúdo nos horários programados, repete ou reproduz uma vez conforme a programação, e recorre à repetição padrão do calendário. Aulas com ritmo do professor aguardam a tecla **→** (ou o botão Próximo), e a barra exibe **Pausado no último slide** quando o último é alcançado.
 

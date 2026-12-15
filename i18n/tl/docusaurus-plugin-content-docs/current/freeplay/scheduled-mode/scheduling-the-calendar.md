@@ -112,7 +112,7 @@ Binubura rin ng pagbura ng calendar ang mga event nito. Mapupunta sa dilim ang m
 
 Para ilipat ang screen sa ibang calendar, i-edit ang screen. Tingnan ang [Editing a Screen](./managing-screens.md#editing-a-screen).
 
-## Paano Kinukuha ng Mga Screen ang Mga Pagbabago
+## Paano Kinukuha ng Mga Screen ang Mga Pagbabago {#how-screens-pick-up-changes}
 
 Dina-download ng mga nakapares na screen ang lahat ng nakaiskedyul para sa susunod na 7 araw. Tinitingnan nila ang FreePlay Admin para sa mga pagbabago sa calendar, playlist, at plano humigit-kumulang bawat 5 minuto. Ang content sa loob ng mga konektadong third-party provider ay nire-refresh tuwing magsisimula o gigising ang FreePlay, bawat 15 minuto habang aktibong tumutugtog ng nakaiskedyul na provider folder (tulad ng Dropbox o Google Drive signage folder), at bawat 4 na oras kapag walang ginagawa o tumutugtog ng mga playlist o plano.
 

@@ -38,7 +38,7 @@ La fiche de la personne s'ouvre, prête pour que vous y ajoutiez d'autres détai
 Si vous migrez depuis un autre système de gestion d'église, la fonctionnalité [Import Data](importing-data.md) vous permet d'importer tout votre annuaire à partir d'un fichier CSV, ce qui est bien plus rapide que d'ajouter les personnes une par une.
 :::
 
-### Avertissements de doublons
+### Avertissements de doublons {#duplicate-warnings}
 
 Lorsque vous saisissez une adresse e-mail dans le formulaire **Add a New Person**, B1 vérifie les doublons avant l'enregistrement. Si l'adresse e-mail (ou, lors de la création d'une personne depuis le formulaire complet de modification, le numéro de téléphone ou la combinaison prénom + nom + date de naissance) correspond à une personne déjà présente dans votre base, une boîte de dialogue **Possible Duplicate** apparaît avant l'enregistrement de la nouvelle fiche. Elle affiche chaque personne correspondante avec son e-mail, son téléphone et sa date de naissance pour que vous puissiez comparer.
 
@@ -47,7 +47,7 @@ Lorsque vous saisissez une adresse e-mail dans le formulaire **Add a New Person*
 
 La vérification des doublons ne s'effectue que lorsque vous créez une toute nouvelle personne : la modification d'une fiche existante ne la déclenche jamais. Elle empêche seulement la création de nouveaux doublons ; elle ne fusionne pas deux fiches déjà existantes. Pour trouver et fusionner des fiches déjà dupliquées, utilisez [Possible Duplicates](./searching-people.md#possible-duplicates) sur la page People.
 
-## Modifier les détails
+## Modifier les détails {#editing-details}
 
 1. Sur la fiche de la personne, cliquez sur le bouton **Edit** à gauche, sous la section **Household**.
 2. Dans le formulaire **Personal Details**, renseignez les informations complémentaires telles que le **Title** (choisissez Mr, Mrs, Miss, Ms, Dr, Prof, Rev ou Pastor dans la liste, ou saisissez le vôtre, jusqu'à 10 caractères), le deuxième prénom, le surnom, les **Name Tag Notes** (imprimées sur les badges de pointage et affichées sous forme d'étiquette d'avertissement sur la fiche), le **Donor Number**, le statut de membre (**Visitor**, **Guest**, **Regular Attendee**, **Member**, **Staff**, **Inactive** ou **Deceased**), le genre, la situation matrimoniale, la date de naissance et d'anniversaire de mariage, le campus, l'adresse, les numéros de téléphone avec leurs extensions et, pour les enfants et les étudiants, la classe et l'école. Cochez **Hide me from the member directory** pour exclure la personne du [répertoire imprimé](./print-directory.md) ainsi que de l'annuaire des membres de l'application. Cochez **Disable private messages** pour empêcher la personne de commencer ou de recevoir de nouveaux messages privés individuels dans l'application B1 ; elle peut toujours participer aux conversations de groupe, et les conversations privées existantes ne sont pas affectées. Seul le personnel peut modifier ce paramètre. Il fonctionne en parallèle du paramètre à l'échelle de l'église [Minimum Age for Private Messages](../settings/mobile-app.md). Les [champs personnalisés](../settings/custom-fields.md) apparaissent à l'emplacement défini par le pack de personnalisation de votre église (les champs repris de l'ancien écran Custom Fields se trouvent en bas du formulaire).
@@ -88,7 +88,7 @@ Si la même personne possède deux fiches, fusionnez-les depuis la fiche que vou
 
 Tout ce qui provient de la fiche supprimée est transféré sur celle que vous conservez : les membres de l'autre foyer rejoignent ce foyer, les appartenances aux groupes sont ajoutées (un groupe commun aux deux fiches n'est conservé qu'une fois), et les présences, dons, réponses aux formulaires, notes, documents et valeurs des [champs personnalisés](../settings/custom-fields.md) sont tous repris. La fiche supprimée est ensuite effacée. Vous ne pouvez pas fusionner votre propre fiche. Cliquez sur **Close** dans le panneau pour annuler sans fusionner.
 
-## Envoyer un e-mail à une personne
+## Envoyer un e-mail à une personne {#emailing-a-person}
 
 Si la personne a une adresse e-mail enregistrée, un bouton **Email** apparaît à côté de **Edit**, sous le foyer, à gauche de la fiche.
 
@@ -139,7 +139,7 @@ Chaque fichier affiche son **Name**, sa **Size** et la date d'**Added**, avec un
 Les documents personnels sont privés. Ils sont toujours stockés dans l'espace de stockage de ChurchApps, même si votre église utilise son propre fournisseur de [stockage de fichiers](../settings/church-settings.md), et chaque téléchargement utilise un lien qui expire au bout de quelques minutes. Les documents et liens d'une personne sont inclus lorsque vous exportez ses données depuis **Data Management**.
 :::
 
-## Utiliser les formulaires
+## Utiliser les formulaires {#working-with-forms}
 
 Vous pouvez remplir des formulaires personnalisés directement depuis la fiche d'une personne. Il s'agit de formulaires définis par l'utilisateur que vous pouvez créer en suivant le guide [Créer des formulaires](../forms/creating-forms.md).
 

@@ -33,7 +33,7 @@ Cuando nada está programado, las pantallas de un calendario reproducen su **buc
 
 Una entrada del calendario todavía puede reproducir un plan de servicio. Elija el tipo de plan en **Planes de servicio** al agregar un evento, y la pantalla reproduce el plan de esa semana desde B1 Admin. Esto incluye las lecciones de GO! Curriculum, incluso las que haya personalizado en el plan. La pantalla usa el inicio de sesión de GO! Curriculum vinculado al ministerio del tipo de plan en B1 Admin, o la conexión de GO! Curriculum de la iglesia si el ministerio no tiene una.
 
-## Primeros pasos
+## Primeros pasos {#getting-started}
 
 Hasta que complete cada uno de estos pasos, la página **Pantallas** muestra una lista de verificación **Primeros pasos** con un enlace para cada paso:
 

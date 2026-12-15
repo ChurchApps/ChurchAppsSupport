@@ -70,7 +70,7 @@ Der Rest der Seite hat diese Abschnitte:
 Zeigt ein Bildschirm fehlende Dateien, stellen Sie sicher, dass er online ist und freien Speicher hat. Der Fernseher lädt fehlende Dateien beim nächsten Check-in selbst herunter.
 :::
 
-## Einen Bildschirm bearbeiten
+## Einen Bildschirm bearbeiten {#editing-a-screen}
 
 1. Klicken Sie neben dem Bildschirm oder auf seiner Seite auf **Edit**.
 2. Ändern Sie die **Label**, den **Calendar** oder den **Mode** (**Scheduled** oder **Manual**).

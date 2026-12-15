@@ -56,7 +56,7 @@ FreePlay también descarga el plan actual en segundo plano cada vez que se inici
 - **No se pudo cargar el plan** con **Asegúrese de que haya un plan programado para este tipo de plan** significa que B1 Admin no tiene un plan actual para ese tipo. Programe uno y luego seleccione **Intentar de nuevo**.
 - **Sin conexión** (**El acceso a internet no está disponible actualmente**) significa que el TV no puede llegar a internet. Si el plan se descargó antes, presione **Reproducir contenido descargado** para reproducirlo de todas formas. Vea [Solución de problemas de FreePlay](../getting-started/troubleshooting.md#the-tv-says-youre-offline).
 
-## Conectar B1.Church como proveedor
+## Conectar B1.Church como proveedor {#connecting-b1church-as-a-provider}
 
 El proveedor de contenido B1.Church ofrece el mismo plan actual sin el flujo de código de emparejamiento:
 

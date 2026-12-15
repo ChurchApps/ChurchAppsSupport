@@ -48,7 +48,7 @@ O cabeçalho tem um menu com as quatro páginas principais:
 
 A caixa de busca no cabeçalho mostra onde você está, por exemplo **Telas › Lobby left**. Clique no logotipo do FreePlay ao lado dela para voltar a **Telas**.
 
-## A Paleta de Comandos
+## A Paleta de Comandos {#the-command-palette}
 
 A caixa de busca no cabeçalho é uma paleta de comandos. Abra-a clicando nela, pressionando **Ctrl+K** (**⌘K** em um Mac) ou pressionando **/** quando você não estiver digitando em um campo. Depois, digite algumas letras e pressione **Enter**, ou use as setas do teclado:
 

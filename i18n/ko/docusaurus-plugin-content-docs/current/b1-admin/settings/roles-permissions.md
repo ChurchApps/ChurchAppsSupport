@@ -52,7 +52,7 @@ Roles 페이지 상단의 **Add role**을 클릭합니다. 메뉴에는 다음�
 
 **(Everyone)** 행은 교회의 모든 사용자에게 적용되는 권한 페이지를 열며, 구성원 목록은 없습니다.
 
-## 역할에 사용자 추가하기
+## 역할에 사용자 추가하기 {#adding-users-to-a-role}
 
 1. 역할을 열고 **Members** 패널의 **Add**를 클릭합니다. 해당 역할의 **Add To** 양식이 열립니다.
 2. 검색창에 이름이나 이메일을 입력하고 검색 버튼을 클릭합니다.
@@ -69,7 +69,7 @@ Roles 페이지 상단의 **Add role**을 클릭합니다. 메뉴에는 다음�
 
 교회에는 항상 최소 한 명의 도메인 관리자가 있어야 하므로, **Domain Admins**의 마지막 구성원은 제거할 수 없습니다. B1은 "At least one Domain Admin is required. Add another Domain Admin before removing this one."이라고 표시합니다. 유일한 도메인 관리자는 다른 사람이 **Domain Admins**에 추가되기 전까지 교회를 떠나거나 자신의 계정을 삭제할 수도 없습니다.
 
-## 권한 구성하기
+## 권한 구성하기 {#configuring-permissions}
 
 각 역할에는 B1 Admin의 특정 영역에 대한 접근 권한을 부여할 수 있습니다. **Edit Permissions** 패널에서 권한은 **Attendance**, **Content**, **Donations**, **Forms and Plans**, **Lessons**, **Messaging**, **People and Groups**, **Tasks** 등 펼칠 수 있는 섹션으로 묶여 있습니다. **Filter permissions** 상자에 입력하면 일치하는 권한만 표시됩니다.
 
@@ -107,7 +107,7 @@ Roles 페이지 상단의 **Add role**을 클릭합니다. 메뉴에는 다음�
 - [헌금 -- 누가 무엇을 볼 수 있는지](../donations/index.md#who-can-see-what)
 - 사역 부서의 [사역, 팀, 계획 유형](../serving/ministries-and-teams.md), 그리고 [워크플로](../serving/workflows.md)의 보기/편집/관리 단계
 
-### 사람 이름만 보기
+### 사람 이름만 보기 {#people-names-only}
 
 **People and Groups** 섹션에는 **View People Names Only**가 포함되어 있습니다. 이 권한은 검색 상자에서 사람을 고르는 등 이름으로 사람을 찾아야 하지만 전체 디렉터리에는 접근할 필요가 없는 봉사자에게 유용합니다. 이 권한만 가진 사람은 다음과 같습니다.
 
@@ -118,7 +118,7 @@ Roles 페이지 상단의 **Add role**을 클릭합니다. 메뉴에는 다음�
 
 B1 Admin은 역할에 없는 권한이 필요한 링크와 버튼을 숨깁니다. 예를 들어 **All groups** 목록은 그룹을 수정할 수 있거나, 그룹 구성원을 볼 수 있거나, 사람을 볼 수 있는 사람, 또는 **View People Names Only**와 **View Attendance** 또는 **Edit Attendance**를 함께 가진 사람에게만 제공됩니다(그 외에는 대시보드로 돌아갑니다). 출석 설정은 **Edit Services**가 있어야 나타나고, 그룹의 **Email** 버튼은 **Edit Group Members**(그룹 이메일을 보내는 데 필요한 권한)가 있는 사람에게만 나타납니다. 그룹 명단을 인쇄하려면 **View Group Members** 또는 해당 그룹을 이끄는 권한이 필요하며, 행사 캘린더 항목을 삭제하려면 **Edit Content**(또는 자신이 보낸 대기 중인 요청을 철회하는 권한)가 필요합니다.
 
-### 체크인 키오스크 계정
+### 체크인 키오스크 계정 {#check-in-kiosk-accounts}
 
 [B1 Checkin](../../b1-checkin/getting-started/logging-in.md) 키오스크에 로그인하는 계정에는 **Attendance** 섹션의 **Checkin** 권한(또는 **Edit Attendance**)이 필요합니다. **Checkin**만 있으면, 키오스크는 이름이나 전화번호로 가족을 찾고, 체크인과 체크아웃을 하고, 어린이를 데려갈 수 있는 사람을 보여 줄 수 있으며, 사람 디렉터리에는 접근할 수 없습니다.
 

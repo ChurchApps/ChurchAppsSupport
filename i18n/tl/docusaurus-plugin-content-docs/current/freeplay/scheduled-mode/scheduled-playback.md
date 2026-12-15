@@ -84,7 +84,7 @@ Kapag nakatakda ang iskedyul sa **Teacher paced**, hindi lumilipat nang kusa ang
 
 Nananatili ang aralin na pinapatakbo ng guro sa screen lampas sa nakatakdang oras ng pagtatapos hanggang matapos ang huling video -- o, kung image slide ang huling item, hanggang pindutin ng guro ang **Right arrow** para tapusin ito. Saka lilipat ang screen sa susunod na nakatakda. Pinipigilan nito ang pagputol sa klaseng lumampas sa oras sa gitna ng aralin.
 
-## Pagpapakita mula sa Browser
+## Pagpapakita mula sa Browser {#presenting-from-a-browser}
 
 Maaari ring i-play ang calendar ng screen sa web browser. Sa FreePlay Admin, buksan ang screen mula sa **Screens** page at i-click ang **Present in browser**, o i-click ang **Present** sa row ng screen. Sinusundan ng browser ang calendar ng screen na katulad ng ginagawa ng TV: nagpapalit ito ng content sa mga nakatakdang oras, nag-loop o tumutugtog nang isang beses ayon sa iskedyul, at bumabalik sa default loop ng calendar. Hinihintay ng mga aralin na pinapatakbo ng guro ang **→** key (o ang Next button), at ang bar ay nagbabasang **Paused on last slide** kapag naabot ang huli.
 

@@ -102,7 +102,7 @@ La scheda **Reindirizzamenti e statistiche** (sotto le Impostazioni di stile) co
 ## CSS personalizzato e JavaScript {#custom-css-and-javascript}
 
 1. Fai clic su **CSS e Javascript** nel pannello Impostazioni di stile.
-2. Aggiungi **CSS personalizzato** per sovrascrivere gli stili predefiniti per personalizzazioni avanzate.
+2. Aggiungi **CSS personalizzato** per sovrascrivere gli stili predefiniti per personalizzazioni avanzate. Per scegliere come target una sezione o un elemento, assegnagli una classe CSS nell'[editor di pagina](./page-editor.md#section-styles) e scrivi qui una regola per quella classe.
 3. Aggiungi **HTML personalizzato** per codici di tracciamento o altri script.
 4. Usa le sezioni **Esempi comuni di CSS** ed **Esempi comuni di JavaScript** per frammenti già pronti, poi fai clic su **Salva modifiche**.
 

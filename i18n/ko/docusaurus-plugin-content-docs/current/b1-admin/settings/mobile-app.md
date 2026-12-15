@@ -35,7 +35,7 @@ description: "B1 Admin에서 B1.church 멤버 앱의 하단 탭, 홈 화면 타�
 
 Mobile 메뉴에는 **App Theme**, **Member portal**, **B1 CheckIn**, **Labels**, **Push Notifications**도 있습니다. App Theme과 Member portal은 아래에서 설명하고, 알림 예약은 [푸시 알림](#push-notifications)을 참고하세요. **B1 CheckIn**에는 키오스크 설정이 있습니다. 여기에는 QR 손님 등록, 가족들이 자녀를 체크인하기 전에 보는 [체크인 안내 메시지](../attendance/check-in.md#check-in-announcement), 그리고 키오스크 테마가 포함됩니다. [체크인](../attendance/check-in.md)을 참고하세요.
 
-## 새 탭 추가하기
+## 새 탭 추가하기 {#adding-a-new-tab}
 
 1. 페이지 상단의 **Add Tab** 버튼을 클릭하세요.
 2. 탭 세부 정보를 입력하세요.
@@ -91,7 +91,7 @@ Mobile 메뉴에는 **App Theme**, **Member portal**, **B1 CheckIn**, **Labels**
 예배 전후에 주보나 슬라이드에 QR 코드를 넣으면, 사람들이 그 자리에서 앱을 설치할 수 있습니다.
 :::
 
-## 회원 디렉터리 및 메시지 설정
+## 회원 디렉터리 및 메시지 설정 {#member-directory--messaging-settings}
 
 같은 Mobile 섹션의 **Member portal** 항목(`/mobile/b1-mobile`, 제목은 **Portal settings**)에는 B1.church 환경에서 회원 디렉터리와 비공개 메시지를 관리하는 설정이 있습니다. **Edit Church Settings** 권한이 필요합니다. 아래 설정을 바꾼 뒤에는 페이지 하단의 **Save**를 클릭하세요.
 
@@ -113,7 +113,7 @@ Mobile 메뉴에는 **App Theme**, **Member portal**, **B1 CheckIn**, **Labels**
 최소 나이 확인은 생년월일에 의존하므로, 교회의 어린이들에 대해 생년월일을 꼭 입력해 두세요. 이 설정은 [체크인 안전 설정](../attendance/checkin-safety.md)과 같은 아동 보호 설정 계열에 속합니다.
 :::
 
-### 홈 화면 로그인 안내
+### 홈 화면 로그인 안내 {#home-screen-sign-in-prompt}
 
 앱의 [홈 화면](/docs/b1-church/getting-started/navigating#home)을 로그인하지 않고 연 방문자에게는 짧은 안내 문구가 보입니다. 기본 문구는 *"Sign in to see your groups, giving, and more."*이며, **Sign In** 버튼과 함께 표시됩니다. 같은 Member portal 페이지(`/mobile/b1-mobile`)의 **Home screen sign-in prompt** 설정으로 이 문구를 바꿀 수 있습니다.
 
@@ -130,7 +130,7 @@ Mobile 메뉴에는 **App Theme**, **Member portal**, **B1 CheckIn**, **Labels**
 
 **Save**를 클릭해 적용하세요. 요청 자체는 [캘린더 승인](../calendars/approvals.md)에서 검토합니다.
 
-### 홈 화면 타일
+### 홈 화면 타일 {#home-screen-tiles}
 
 ([Adding a New Tab](#adding-a-new-tab)의 **Image** 참고) 사진이 있는 탭은 앱의 [홈 화면](/docs/b1-church/getting-started/navigating#home)에 사진 타일로 나타나며, 이 타일은 교회 이름이 붙은 섹션에 묶여 표시됩니다. 사진을 지정했다면 Verse of the Day 탭도 포함됩니다. 사진이 있는 탭은 탭 바에도 계속 나타납니다.
 
@@ -147,7 +147,7 @@ Mobile 메뉴에는 **App Theme**, **Member portal**, **B1 CheckIn**, **Labels**
 
 **Save**를 클릭해 적용하세요.
 
-### 홈 화면 섹션
+### 홈 화면 섹션 {#home-screen-sections}
 
 로그인한 회원은 언제나 [나 페이지](/docs/b1-church/getting-started/me-page)에서 자신의 출석 기록과 제출한 양식을 볼 수 있습니다. 같은 Member portal 페이지(`/mobile/b1-mobile`)의 **Home screen sections** 스위치를 켜면 이 내용을 홈 화면에도 보여 줄 수 있습니다.
 
@@ -178,7 +178,7 @@ Mobile 메뉴에는 **App Theme**, **Member portal**, **B1 CheckIn**, **Labels**
 
 B1이 발송을 시도할 때 예정 시간보다 30분 넘게 늦으면 알림은 *Missed*로 표시되고 발송되지 않습니다. 세 번 실패한 알림은 오류와 함께 *Failed*로 표시됩니다. 알림을 목록에서 지워도 이미 받은 사람에게서 알림이 사라지지는 않습니다. 링크가 없는 푸시를 누르면, 교회 전체 푸시는 앱의 알림 목록이, 그룹 푸시는 해당 그룹 페이지가 열립니다. [알림 설정](../../b1-church/getting-started/notification-preferences.md)에서 **Church Announcements**를 끈 회원은, 전체에게 보낸 푸시든 그룹에 보낸 푸시든 이 알림을 받지 않습니다.
 
-## 이 탭들이 나타나는 위치
+## 이 탭들이 나타나는 위치 {#where-these-tabs-appear}
 
 여기서 설정한 탭은 회원이 `https://yourchurchname.b1.church`의 어느 페이지에서든 설치하는 **B1.church PWA**에 표시됩니다. 이 페이지에서 바꾼 내용은 회원이 다음에 앱을 열 때 반영됩니다.
 

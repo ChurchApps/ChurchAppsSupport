@@ -28,6 +28,7 @@ Haga clic en un elemento para seleccionarlo: aparece una barra de herramientas f
 - **Contenido**: los campos propios del elemento, enumerados abajo para cada elemento.
 - **Estilo**: anulaciones por elemento de espaciado, tamaño, borde, color y fuente (consulte [Grupo de estilo](#style-group)).
 - **Animación**: un efecto que se reproduce cuando el elemento aparece al desplazarse (consulte [Grupo de animación](#animation-group)).
+- **Avanzado**: un cuadro **CSS class** (consulte [Grupo avanzado](#advanced-group)).
 
 Haga clic en **Save** al final del panel para conservar sus cambios, o en **Cancel** para descartarlos. **Delete** elimina el elemento; el enlace **Duplicate** del encabezado del panel crea una copia justo después. Si hace clic en otro elemento mientras el panel tiene cambios sin guardar, el editor pregunta **Discard changes?**; elija **Keep editing** o **Discard**.
 
@@ -43,8 +44,9 @@ El panel **Agregar elementos** clasifica los elementos en pestañas: **Comunes**
 
 Divide una sección en columnas lado a lado. Coloque otros elementos en cada columna.
 
-- **Opciones comunes**: **Mitades** (dos columnas iguales), **Tercios**, **Cuartos** o **Personalizado**.
+- **Opciones comunes**: **Mitades** (dos columnas iguales), **Tercios**, **Cuartos**, **Quintos** (cinco columnas iguales) o **Personalizado**.
 - **Personalizado**: una tabla con una fila por columna. El **Ancho** de cada columna se expresa en doceavos de la página (de **1 - 1/12th** a **12 - Full**). Haga clic en **Add Column** o en **Remove** para cambiar el número de columnas. Los anchos deben sumar 12; la tabla muestra **Total: 12/12** en verde cuando lo hacen, y la fila no se puede guardar hasta entonces.
+- **Make all columns the same width** -- se muestra con **Personalizado**. Márquela para dibujar todas las columnas con el mismo ancho en el escritorio, sin importar los anchos que elija; es útil para cinco o siete columnas, que los doceavos no pueden dividir en partes iguales.
 - **Vista previa**: una barra de color que muestra los anchos resultantes de las columnas.
 - **Mostrar tamaños móviles**: abre la tabla **Customize Mobile Layout**, con un **Mobile Width** para cada columna (**12 - whole** de forma predeterminada, para que las columnas se apilen en los teléfonos). Los anchos móviles no necesitan sumar 12; por ejemplo, dos columnas configuradas en 6 quedan una al lado de la otra en un teléfono.
 - **Mostrar orden móvil**: abre la tabla **Customize Mobile Order**, donde asigna a cada columna su posición **Mobile Order**; así, por ejemplo, una columna de foto se muestra arriba de su texto en los teléfonos aunque en el escritorio esté a la derecha.
@@ -172,10 +174,14 @@ Un botón de llamado a la acción.
 
 - **Texto**: la etiqueta del botón. El verificador de accesibilidad advierte si el botón tiene una URL pero no tiene texto.
 - **URL**: adonde lleva (una ruta de página como `/visit` o una dirección completa).
-- **Variante**: **Contenido** (sólido) o **Contorno**.
+- **Variante**: **Contenido** (sólido), **Contorno** o **Solo texto** (sin fondo ni borde).
 - **Color**: **Primario**, **Secundario**, **Error**, **Advertencia**, **Información** o **Éxito**, tomados de los [colores semánticos de su paleta](./appearance.md#color-palette).
+- **Forma**: **Predeterminada del tema**, **Cuadrada**, **Redondeada** o **Píldora**.
+- **Alineación**: **Predeterminada**, **Izquierda**, **Centro** o **Derecha** dentro de la columna.
+- **Elegir icono**: agrega un icono junto a la etiqueta desde el selector de iconos; **No icon** lo quita.
 - **Abrir en una pestaña nueva**.
 - **Ancho completo**: estira el botón a lo ancho de su columna.
+- **Segundo botón (opcional)**: un **Texto** y una **URL** para un segundo botón que se muestra junto al primero, con el mismo color y forma. Una vez que complete cualquiera de los dos, también puede elegir su propia **Variante** (**Contorno** de forma predeterminada), **Elegir icono** y **Abrir en una pestaña nueva**. Deje ambos en blanco para un solo botón.
 
 ## Multimedia
 
@@ -372,6 +378,10 @@ También puede arrastrar los márgenes y rellenos de un elemento directamente en
 - **Velocidad al mostrar**: **Lenta**, **Normal** o **Rápida**.
 
 Haga clic en **Update** en el formulario de animación para aplicarla y luego en **Save** del elemento.
+
+## Grupo avanzado {#advanced-group}
+
+Cada elemento tiene un grupo **Avanzado** con un solo campo, **CSS class**: nombres de clase separados por espacios que se agregan al elemento en su sitio. Escriba las reglas correspondientes en **Custom CSS** en [Apariencia](./appearance.md#custom-css-and-javascript) para dar estilo al elemento, o a varios elementos que compartan una clase, de maneras que el grupo **Estilo** no ofrece. Las secciones tienen el mismo campo **CSS class** (vea [Estilos de sección](./page-editor.md#section-styles)).
 
 ## Artículos relacionados
 

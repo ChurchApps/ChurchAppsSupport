@@ -81,7 +81,7 @@ Ikke all informasjon trenger å være synlig samtidig. Du kan velge hvilke kolon
    **Donor Number** er ikke krysset av som standard. Slå den på hvis menigheten din nummererer sine givere, og klikk på overskriften for å sortere etter den.
 3. Tabellen oppdateres umiddelbart for å vise valgene dine. Klikk **Done** (eller **Close**) for å lukke dialogen **Select Columns**. B1 husker kolonnene dine på denne enheten.
 
-### Vise egendefinerte felt som kolonner
+### Vise egendefinerte felt som kolonner {#showing-custom-fields-as-columns}
 
 Kolonnevelgeren har to faner: **Standard** holder de innebygde kolonnene listet over, og **Custom** holder menighetens [egendefinerte felt](../settings/custom-fields.md) sammen med spørsmålene fra eventuelle skjemaer for personer. Kryss av et egendefinert felt på fanen **Custom** for å legge det til som kolonne, og hver persons verdi for feltet vises i tabellen. Verdier vises på samme måte som på personens profil: ja/nei-felt viser *Yes* eller *No*, flervalgsfelt viser etiketten til alternativet, og datoer vises som korte datoer. Personer uten verdi for feltet viser en tom celle.
 
@@ -100,7 +100,7 @@ For mer informasjon om eksport, se [Eksportere data](./exporting-data.md).
 For mer avanserte spørringer -- for eksempel å finne alle som ikke har møtt opp de siste tre månedene -- prøv funksjonen [AI Search](./ai-search.md), som lar deg søke med spørsmål i vanlig språk.
 :::
 
-## Advanced Search
+## Advanced Search {#advanced-search}
 
 Advanced Search lar deg lage presise filtre ved å kombinere betingelser. Åpne den ved å klikke på **Advanced** under søkeboksen på siden People. Utvid deretter en kategori og kryss av feltene du vil filtrere på (du kan klikke på feltets navn eller avkrysningsboksen), og velg en operator og verdi for hvert felt. Kategoriene inkluderer **Names**, **Demographics** (inkludert **Grade** og **School**), **Contact Information**, **Membership & Groups** (medlemsstatus, campus, dato lagt til, gruppemedlemskap og gruppekategori), **Activity** (gaver og oppmøte) og **Custom Fields**.
 

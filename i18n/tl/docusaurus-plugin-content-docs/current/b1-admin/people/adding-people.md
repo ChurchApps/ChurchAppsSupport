@@ -38,7 +38,7 @@ Magbubukas ang profile page ng tao, handa para sa karagdagang detalye.
 Kung lilipat ka mula sa ibang church management system, hinahayaan ka ng [Import Data](importing-data.md) feature na i-import ang buong directory mo mula sa CSV file — mas mabilis ito kaysa magdagdag ng isa-isang tao.
 :::
 
-### Mga Babala sa Duplicate
+### Mga Babala sa Duplicate {#duplicate-warnings}
 
 Kapag naglagay ka ng email address sa **Add a New Person** form, sinusuri ng B1 ang mga duplicate bago i-save. Kung ang email address (o, kapag gumagawa ng tao mula sa buong Edit form, ang phone number o kaparehong first name + last name + birth date) ay tumutugma sa taong nasa database mo na, lalabas ang **Possible Duplicate** dialog bago i-save ang bagong record. Nakalista rito ang bawat tugmang tao kasama ang kanyang email, phone, at birth date para maikumpara mo.
 
@@ -47,7 +47,7 @@ Kapag naglagay ka ng email address sa **Add a New Person** form, sinusuri ng B1 
 
 Sinusuri lamang ang mga duplicate kapag gumagawa ka ng bagong tao — hindi kailanman nag-trigger ang pag-edit ng umiiral na record. Pinipigilan lamang nito ang mga bagong duplicate; hindi nito pinagsasama ang dalawang record na umiiral na. Para hanapin at pagsamahin ang mga record na naka-duplicate na, gamitin ang [Possible Duplicates](./searching-people.md#possible-duplicates) sa People page.
 
-## Pag-edit ng Mga Detalye
+## Pag-edit ng Mga Detalye {#editing-details}
 
 1. Sa profile page ng tao, i-click ang **Edit** button sa kaliwa, sa ilalim ng **Household** section.
 2. Sa **Personal Details** form, punan ang karagdagang impormasyon gaya ng **Title** (pumili ng Mr, Mrs, Miss, Ms, Dr, Prof, Rev, o Pastor mula sa listahan, o mag-type ng sarili mo, hanggang 10 character), middle name, nickname, **Name Tag Notes** (ipinaprint sa check-in name tags at ipinapakita bilang warning tag sa profile), **Donor Number**, membership status (**Visitor**, **Guest**, **Regular Attendee**, **Member**, **Staff**, **Inactive**, o **Deceased**), kasarian, marital status, birth date at anniversary, campus, address, phone numbers na may extension, at (para sa mga bata at estudyante) grade at school. Lagyan ng check ang **Hide me from the member directory** para hindi isama ang tao sa [printed directory](./print-directory.md) at sa member directory ng app. Lagyan ng check ang **Disable private messages** para pigilan ang tao sa pagsisimula o pagtanggap ng bagong one-on-one na mensahe sa B1 app; maaari pa rin silang lumahok sa group conversations, hindi maaapektuhan ang umiiral na private conversations, at staff lamang ang makakabago ng setting na ito. Gumagana ito kasabay ng church-wide na [Minimum Age for Private Messages](../settings/mobile-app.md) setting. Lalabas ang anumang [custom fields](../settings/custom-fields.md) kung saan ito inilagay ng customization pack ng iyong simbahan (ang mga field na nailipat mula sa lumang Custom Fields screen ay nasa ilalim ng form).
@@ -88,7 +88,7 @@ Kung may dalawang record ang iisang tao, pagsamahin ang mga ito mula sa record n
 
 Ang lahat mula sa aalisin na record ay ililipat sa isa na iyong pananatilihin: ang mga miyembro ng ibang household ay sasali sa household na ito, idaragdag ang mga group membership (ang group na kinabibilangan ng dalawang record ay itinatago nang isang beses), at ang attendance, donations, form submission, notes, documents, at [custom field](../settings/custom-fields.md) values ay mailipat lahat; mabubura ang aalisin na record. Hindi mo maaaring pagsamahin palayo ang sarili mong record. I-click ang **Close** sa panel para kanselahin nang hindi nagsasama.
 
-## Pag-email sa Isang Tao
+## Pag-email sa Isang Tao {#emailing-a-person}
 
 Kung may email address na nakatala ang tao, lalabas ang **Email** button sa tabi ng **Edit**, sa ilalim ng household sa kaliwa ng profile.
 
@@ -139,7 +139,7 @@ Ipinapakita ng bawat file ang **Name**, **Size**, at petsang **Added**, kasama a
 Pribado ang mga dokumento ng tao. Palagi itong napupunta sa ChurchApps storage, kahit gumagamit ang simbahan mo ng sarili nitong [file storage](../settings/church-settings.md) provider, at ang bawat download ay gumagamit ng link na mag-e-expire pagkaraan ng ilang minuto. Kasama ang mga dokumento at link ng tao kapag ini-export mo ang kanyang data mula sa **Data Management**.
 :::
 
-## Pakikipagtrabaho sa Mga Form
+## Pakikipagtrabaho sa Mga Form {#working-with-forms}
 
 Maaari mong punan ang mga custom form nang direkta mula sa profile ng tao. Ito ay mga form na tinukoy ng user na maaari mong buuin sa pamamagitan ng pagsunod sa gabay na [Creating Forms](../forms/creating-forms.md).
 

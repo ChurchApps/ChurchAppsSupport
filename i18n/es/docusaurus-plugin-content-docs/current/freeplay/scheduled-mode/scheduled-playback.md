@@ -84,7 +84,7 @@ Cuando un horario está configurado como **Teacher paced**, las diapositivas de 
 
 Una lección con ritmo del maestro permanece en pantalla después de su hora de fin programada hasta que termina el último video o, si el último elemento es una diapositiva de imagen, hasta que el maestro presione la **flecha derecha** para terminarla. Entonces la pantalla pasa a lo que siga programado. Así una clase que se alarga no se corta a la mitad de la lección.
 
-## Presentar desde un navegador
+## Presentar desde un navegador {#presenting-from-a-browser}
 
 También puede reproducir el calendario de una pantalla en un navegador web. En FreePlay Admin, abra la pantalla desde la página **Screens** y haga clic en **Present in browser**, o haga clic en **Present** en la fila de la pantalla. El navegador sigue el calendario de esa pantalla igual que el televisor: cambia el contenido a las horas programadas, se repite o se reproduce una vez según indique el horario, y recurre al bucle predeterminado del calendario. Las lecciones con ritmo del maestro esperan la tecla **→** (o el botón Siguiente), y la barra muestra **Paused on last slide** cuando se llega a la última.
 

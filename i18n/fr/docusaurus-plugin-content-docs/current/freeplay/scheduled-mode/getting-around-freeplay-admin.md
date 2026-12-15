@@ -48,7 +48,7 @@ L'en-tête comporte un menu avec les quatre pages principales :
 
 La barre de recherche de l'en-tête indique où vous vous trouvez, par exemple **Écrans › Lobby left**. Cliquez sur le logo FreePlay à côté pour revenir à **Écrans**.
 
-## La palette de commandes
+## La palette de commandes {#the-command-palette}
 
 La barre de recherche de l'en-tête est une palette de commandes. Ouvrez-la en cliquant dessus, en appuyant sur **Ctrl+K** (**⌘K** sur Mac), ou en appuyant sur **/** lorsque vous ne saisissez pas dans un champ. Tapez ensuite quelques lettres et appuyez sur **Entrée**, ou utilisez les flèches du clavier :
 

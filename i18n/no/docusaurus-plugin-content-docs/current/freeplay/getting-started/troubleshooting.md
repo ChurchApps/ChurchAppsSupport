@@ -22,7 +22,7 @@ Denne skjermen vises i [Planmodus](../plan-mode/index.md) når FreePlay ikke kan
 Last ned ukens innhold mens bygget har god forbindelse. Alt du laster ned spilles uten internett på søndag. Se [Nedlastinger og lagring](./downloads-and-storage.md).
 :::
 
-## "Video kunne ikke lastes" eller "Bilde kunne ikke lastes"
+## "Video kunne ikke lastes" eller "Bilde kunne ikke lastes" {#video-failed-to-load-or-image-failed-to-load}
 
 Under avspilling viser en fil som ikke åpnes denne meldingen med **Hopper til neste element...** i noen sekunder, og deretter går FreePlay videre av seg selv. En video som ikke har startet innen 15 sekunder behandles på samme måte.
 
@@ -81,7 +81,7 @@ Noen fjernet paringen av skjermen i FreePlay Admin, eller paringen ble fjernet. 
 - En TV som er paret med en kalender åpner alltid den planlagte spilleren, og går tilbake til den hver gang FreePlay kommer tilbake i forgrunnen. For å bla i innhold i stedet trykker du på **Velg** i spilleren og velger **Bla i innhold**. Se [Planlagt avspilling på TV-en](../scheduled-mode/scheduled-playback.md)
 - En TV som ikke er paret åpner det første tilkoblede leverandørbiblioteket, eller skjermen **Leverandører** når ingenting er tilkoblet
 
-## Finne FreePlay-versjonen din
+## Finne FreePlay-versjonen din {#finding-your-freeplay-version}
 
 Støtte kan spørre hvilken versjon av FreePlay en TV kjører. Åpne **Innstillinger > Leverandører**. Versjonen vises øverst til høyre på skjermen **Leverandører**, for eksempel **v1.5.1**. I Planmodus viser skjermen for nedlasting av planen den også. For en TV som er paret med en kalender lister FreePlay Admin **App-versjon** i **Enhet**-seksjonen for skjermen.
 

@@ -35,7 +35,7 @@ Die hier konfigurierten Tabs erscheinen in der B1-App, die Mitglieder als [Progr
 
 Das Mobile-Menü enthält außerdem **App Theme**, **Member portal**, **B1 CheckIn**, **Labels** und **Push Notifications**. App Theme und Member portal werden unten beschrieben; Hinweise zum Planen von Benachrichtigungen finden Sie unter [Push-Benachrichtigungen](#push-notifications). **B1 CheckIn** enthält die Kiosk-Einstellungen: QR-Gastregistrierung, die [Ankündigung zum Check-in](../attendance/check-in.md#check-in-announcement), die Familien sehen, bevor sie auswählen, wer eingecheckt werden soll, sowie das Kiosk-Design. Siehe [Check-In](../attendance/check-in.md).
 
-## Einen neuen Tab hinzufügen
+## Einen neuen Tab hinzufügen {#adding-a-new-tab}
 
 1. Klicken Sie oben auf der Seite auf die Schaltfläche **Add Tab**.
 2. Füllen Sie die Tab-Details aus:
@@ -91,7 +91,7 @@ Wer den Code scannt, landet auf der Installationsseite der App Ihrer Gemeinde.
 Legen Sie den QR-Code vor oder nach dem Gottesdienst in Ihren Gemeindebrief oder auf eine Folie, damit die Menschen die App direkt vor Ort installieren können.
 :::
 
-## Einstellungen für Mitgliederverzeichnis & Nachrichten
+## Einstellungen für Mitgliederverzeichnis & Nachrichten {#member-directory--messaging-settings}
 
 Der Punkt **Member portal** im selben Mobile-Bereich (`/mobile/b1-mobile`, Überschrift **Portal settings**) enthält die Einstellungen für das Mitgliederverzeichnis und private Nachrichten in der B1.church-Anwendung. Dafür benötigen Sie die Berechtigung **Edit Church Settings**. Ändern Sie eine der folgenden Einstellungen und klicken Sie unten auf der Seite auf **Save**:
 
@@ -113,7 +113,7 @@ Der Punkt **Member portal** im selben Mobile-Bereich (`/mobile/b1-mobile`, Über
 Da die Altersprüfung auf Geburtsdaten beruht, achten Sie darauf, dass für Kinder in Ihrer Gemeinde Geburtsdaten hinterlegt sind. Diese Einstellung gehört zur gleichen Familie von Kinderschutzfunktionen wie die [Sicherheitseinstellungen für den Check-in](../attendance/checkin-safety.md).
 :::
 
-### Anmeldeaufforderung auf dem Startbildschirm
+### Anmeldeaufforderung auf dem Startbildschirm {#home-screen-sign-in-prompt}
 
 Besucher, die die App öffnen und sich nicht anmelden, sehen auf dem [Startbildschirm](/docs/b1-church/getting-started/navigating#home) einen kurzen Hinweis — standardmäßig *„Sign in to see your groups, giving, and more.“* — neben einer Schaltfläche **Sign In**. Mit den Einstellungen **Home screen sign-in prompt** auf derselben Seite Member portal (`/mobile/b1-mobile`) können Sie dies ändern:
 
@@ -130,7 +130,7 @@ Mitglieder, die in der App **Request an Event** öffnen (siehe [Veranstaltungen 
 
 Klicken Sie auf **Save**, um die Änderungen zu übernehmen. Die Anfragen selbst werden unter [Kalenderfreigaben](../calendars/approvals.md) geprüft.
 
-### Kacheln auf dem Startbildschirm
+### Kacheln auf dem Startbildschirm {#home-screen-tiles}
 
 Tabs mit einem Foto (siehe **Image** unter [Einen neuen Tab hinzufügen](#adding-a-new-tab)) erscheinen auf dem [Startbildschirm](/docs/b1-church/getting-started/navigating#home) der App als Fotokacheln in einem Bereich mit der Überschrift Ihres Gemeindenamens. Dazu gehört auch ein Tab „Verse of the Day“, sofern Sie ihm ein Foto zuweisen. Tabs mit Fotos erscheinen zusätzlich weiterhin in der Tab-Leiste.
 
@@ -147,7 +147,7 @@ Bei beiden scrollenden Layouts erscheint unter den Kacheln, wenn mehr Kacheln vo
 
 Klicken Sie auf **Save**, um die Änderungen zu übernehmen.
 
-### Bereiche auf dem Startbildschirm
+### Bereiche auf dem Startbildschirm {#home-screen-sections}
 
 Angemeldete Mitglieder sehen ihre eigene Anwesenheitshistorie und eingereichte Formulare immer auf der [Me-Seite](/docs/b1-church/getting-started/me-page). Mit den Schaltern **Home screen sections** auf derselben Seite Member portal (`/mobile/b1-mobile`) können Sie diese Inhalte auch auf dem Startbildschirm anzeigen:
 
@@ -178,7 +178,7 @@ Die Seite listet **Scheduled**-Benachrichtigungen auf (jeweils mit **Edit**, **S
 
 Wenn B1 versucht, eine Benachrichtigung zu senden, die mehr als 30 Minuten zu spät ist, wird sie als *Missed* markiert und nicht gesendet; eine Benachrichtigung, die dreimal fehlschlägt, zeigt *Failed* mit der Fehlermeldung. Wenn Sie eine Benachrichtigung aus der Liste entfernen, wird sie nicht bei Personen zurückgenommen, die sie bereits erhalten haben. Enthält eine Push-Nachricht keinen Link, öffnet ein Tipp darauf bei gemeindeweiten Nachrichten die Benachrichtigungsliste der App, bei Gruppennachrichten die Seite der Gruppe. Mitglieder, die **Church Announcements** in ihren [Benachrichtigungseinstellungen](../../b1-church/getting-started/notification-preferences.md) deaktiviert haben, erhalten diese Nachrichten nicht — unabhängig davon, ob sie an alle oder an eine Gruppe gehen.
 
-## Wo diese Tabs erscheinen
+## Wo diese Tabs erscheinen {#where-these-tabs-appear}
 
 Die hier konfigurierten Tabs werden in der **B1.church-PWA** angezeigt, die Ihre Mitglieder von jeder Seite unter `https://yourchurchname.b1.church` installieren. Änderungen auf dieser Seite sind sichtbar, sobald ein Mitglied die App das nächste Mal öffnet.
 

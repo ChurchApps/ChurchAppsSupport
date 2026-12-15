@@ -35,7 +35,7 @@ As abas configuradas aqui aparecem no B1 App, que os membros podem [instalar com
 
 O menu Mobile também contém **Tema do App**, **Portal do membro**, **B1 CheckIn**, **Rótulos** e **Notificações Push**. Tema do App e Portal do membro são explicados abaixo; veja [Notificações Push](#push-notifications) para agendar notificações. **B1 CheckIn** reúne as configurações do totem: cadastro de visitantes por QR code, o [aviso de check-in](../attendance/check-in.md#check-in-announcement) que as famílias veem antes de escolher quem registrar, e o tema do totem. Veja [Check-In](../attendance/check-in.md).
 
-## Adicionando uma Nova Aba
+## Adicionando uma Nova Aba {#adding-a-new-tab}
 
 1. Clique no botão **Adicionar Aba** no topo da página.
 2. Preencha os dados da aba:
@@ -91,7 +91,7 @@ Quem ler o código cai na página de instalação do aplicativo da sua igreja.
 Coloque o QR code no boletim ou em um slide antes ou depois do culto, para que as pessoas possam instalar o aplicativo na hora.
 :::
 
-## Configurações do Diretório de Membros e Mensagens
+## Configurações do Diretório de Membros e Mensagens {#member-directory--messaging-settings}
 
 O item **Portal do membro**, na mesma seção Mobile (`/mobile/b1-mobile`, com o título **Configurações do portal**), reúne as configurações que regem o diretório de membros e as mensagens privadas na experiência do B1.church. Você precisa da permissão **Editar Configurações da Igreja**. Altere qualquer uma das configurações abaixo e clique em **Salvar** na parte inferior da página:
 
@@ -113,7 +113,7 @@ O item **Portal do membro**, na mesma seção Mobile (`/mobile/b1-mobile`, com o
 Como a verificação de idade mínima depende das datas de nascimento, certifique-se de que as datas de nascimento das crianças da sua congregação estejam preenchidas. Esta configuração pertence à mesma família de controles de segurança infantil dos [controles de segurança do check-in](../attendance/checkin-safety.md).
 :::
 
-### Prompt de Login na Tela Inicial
+### Prompt de Login na Tela Inicial {#home-screen-sign-in-prompt}
 
 Visitantes que abrem a [tela Início](/docs/b1-church/getting-started/navigating#home) do aplicativo sem fazer login veem um breve aviso -- por padrão, *"Entre para ver seus grupos, ofertas e muito mais."* -- ao lado de um botão **Entrar**. As configurações **Prompt de login na tela inicial**, na mesma página Portal do membro (`/mobile/b1-mobile`), permitem alterá-lo:
 
@@ -130,7 +130,7 @@ Membros que abrem **Solicitar um Evento** no aplicativo (veja [Solicitando Event
 
 Clique em **Salvar** para aplicar. As solicitações em si são analisadas em [Aprovações de Calendário](../calendars/approvals.md).
 
-### Blocos da Tela Inicial
+### Blocos da Tela Inicial {#home-screen-tiles}
 
 As abas que têm uma foto (veja **Imagem** em [Adicionando uma Nova Aba](#adding-a-new-tab)) aparecem na [tela Início](/docs/b1-church/getting-started/navigating#home) do aplicativo como blocos de foto, em uma seção com o nome da sua igreja. Isso inclui uma aba Versículo do Dia, se você lhe der uma foto. As abas com foto continuam aparecendo também na barra de abas.
 
@@ -147,7 +147,7 @@ Nos dois layouts com rolagem, quando há mais blocos do que cabem na largura da 
 
 Clique em **Salvar** para aplicar.
 
-### Seções da Tela Inicial
+### Seções da Tela Inicial {#home-screen-sections}
 
 Membros logados sempre veem seu próprio histórico de presença e os formulários enviados na [página Eu](/docs/b1-church/getting-started/me-page). As opções **Seções da tela inicial**, na mesma página Portal do membro (`/mobile/b1-mobile`), podem mostrá-los também na tela Início:
 

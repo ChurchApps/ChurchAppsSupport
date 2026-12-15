@@ -76,7 +76,7 @@ La barre latérale affiche, de haut en bas :
 
 Seuls les éléments qui concernent cette TV sont affichés. Une TV sans plan, sans dossier d'annonces et sans fournisseur connecté n'affiche que le logo et **Paramètres**. Un fournisseur dont l'interrupteur **Parcourir la bibliothèque** est désactivé dans ses [Paramètres du fournisseur](../content-providers/connecting-providers.md#provider-settings) est exclu de la liste **Parcourir**.
 
-## L'écran Paramètres
+## L'écran Paramètres {#the-settings-screen}
 
 Sélectionnez **Paramètres** en bas de la barre latérale pour l'ouvrir. Il comporte cinq lignes :
 

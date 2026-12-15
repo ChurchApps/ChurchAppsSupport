@@ -23,7 +23,7 @@ Una lista de reproducción es un bucle de imágenes y videos que coloca en el ca
 
 </div>
 
-## Conectar proveedores
+## Conectar proveedores {#connecting-providers}
 
 La página **Proveedores** muestra sus fuentes de contenido en secciones:
 

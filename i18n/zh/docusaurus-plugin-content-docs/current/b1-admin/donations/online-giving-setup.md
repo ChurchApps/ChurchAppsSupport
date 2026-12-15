@@ -37,7 +37,7 @@ B1 Admin 与 **Stripe**、**Kingdom Funding** 和 **Paystack**（适用于非洲
 您的 Stripe 私密密钥只会显示一次。请在离开 Stripe 控制台之前将其复制到安全的地方。如果您丢失了它，则需要重新生成一个新密钥。
 :::
 
-## 选择货币
+## 选择货币 {#choosing-your-currency}
 
 选择 Stripe 作为提供商后，**API 密钥**旁边会出现一个 **Currency**（货币）下拉菜单。请选择与您 Stripe 账户结算货币一致的货币，以确保奉献被正确扣款。
 
@@ -65,7 +65,7 @@ Google Pay 无需设置。Apple Pay 要求您的奉献页面域名已在 Stripe 
 
 在公开奉献页面上，捐赠者可以勾选 **Give anonymously**（匿名奉献）。匿名奉献会在没有关联捐赠者的情况下记录，但仍会计入捐赠者所选的基金，并在您的批次和报告中显示为 **Anonymous**。捐赠者的电子邮件仍为必填项，以便发送收据，但不会创建人员记录。匿名奉献仅限一次性捐赠，且不会出现在任何奉献对账单上。
 
-## 失败的定期奉献
+## 失败的定期奉献 {#failed-recurring-gifts}
 
 当 Stripe 或 Kingdom Funding 上的定期奉献失败（例如银行卡过期、付款被拒或账户余额不足），失败的扣款会出现在 **Donations > Failed Gifts** 下，并附有捐赠者、金额、日期以及网关给出的原因。待捐赠者更新付款方式后，点击 **Retry** 即可再次尝试扣款。
 
@@ -100,7 +100,7 @@ Google Pay 无需设置。Apple Pay 要求您的奉献页面域名已在 Stripe 
 
 您的奉献页面现已上线。会员可以访问 `yoursubdomain.b1.church/donate`。
 
-## 分享您的奉献链接
+## 分享您的奉献链接 {#sharing-your-giving-link}
 
 如需查找您的奉献网址，请前往 **B1 Admin** 并点击 **Settings** 图标，以查看您的子域名。您的奉献链接格式如下：
 
@@ -110,7 +110,7 @@ Google Pay 无需设置。Apple Pay 要求您的奉献页面域名已在 Stripe 
 
 您还可以点击 **Donations > Funds** 顶部的 **Giving Page Link**（奉献页面链接），复制此链接或将其下载为二维码（**Download PNG**）。
 
-### 带有预设基金和金额的链接
+### 带有预设基金和金额的链接 {#links-with-a-preset-fund-and-amount}
 
 如需将捐赠者直接带到特定基金，请前往 **Donations > Funds**，然后点击该基金上的 **Giving Link**（奉献链接）。您可以选择性地输入金额，然后复制链接。对话框中还会显示同一链接的二维码；点击 **Download PNG** 即可将其保存，用于周报、幻灯片或海报。当捐赠者打开链接或扫描二维码时，奉献页面上的基金和金额已被预先选定。链接格式如下：
 
@@ -118,7 +118,7 @@ Google Pay 无需设置。Apple Pay 要求您的奉献页面域名已在 Stripe 
 
 网站构建器中的 **Donate Link** 元素也支持相同的参数。
 
-### 以定期奉献开始的链接
+### 以定期奉献开始的链接 {#links-that-start-on-a-recurring-gift}
 
 **Giving Link** 和 **Giving Page Link** 对话框中都有一个 **Start as a recurring gift**（以定期奉献开始）复选框。勾选后，链接（及其二维码）会添加 `recurring=1` 参数，例如：
 

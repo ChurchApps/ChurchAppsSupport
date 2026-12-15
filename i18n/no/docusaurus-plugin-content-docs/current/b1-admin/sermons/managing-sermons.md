@@ -83,7 +83,7 @@ For å organisere biblioteket ditt på nytt i ett drag -- for eksempel etter en 
 
 En melding som "Flyttet 3 preker til Påskegudstjenester" bekrefter flyttingen, kolonnen **Spilleliste** oppdateres, og utvalget nullstilles. Hvis flyttingen mislykkes, vises "Noen preker kunne ikke flyttes. Prøv igjen." og prekene forblir valgt, slik at du kan prøve igjen. Permanente direktesendings-URL-er har ingen avmerkingsboks og kan ikke flyttes på denne måten.
 
-## Detaljer om preken
+## Detaljer om preken {#sermon-details}
 
 Hver prekeoppføring kan inneholde:
 
@@ -96,7 +96,7 @@ Hver prekeoppføring kan inneholde:
 - **Beskrivelse** -- Et sammendrag av innholdet i preken.
 - **Lydfil-URL (for podcast)** -- En direkte lenke til **én** MP3- eller M4A-fil for denne preken. Dette er ikke stedet for adressen til en podcast-feed; en feed som limes inn her, spilles ikke av. For å hente inn en hel podcast, bruk [Bulkimport](./bulk-import.md#importing-podcast-episodes). Enten lim inn en URL, eller, når preken er lagret, klikk **Last opp lyd** for å laste opp en MP3- eller M4A-fil (opptil 25 MB), som fyller inn boksen automatisk, og klikk deretter **Lagre**. Preker med dette feltet (eller en direkte videofillenke) satt, er med i [podcast-feeden din](./podcast-feed.md), og medlemmene ser **Lytt** og **Last ned lyd** på dem i appen.
 
-## Lenke til den nyeste preken
+## Lenke til den nyeste preken {#linking-to-the-latest-sermon}
 
 Menighetens nettside har en lenke som alltid åpner den nyeste preken din: `/sermons/latest` (for eksempel `https://yourchurch.b1.church/sermons/latest`). Den går til den offentlige preken med den nyeste **Publiseringsdatoen**, slik at du kan legge den i en navigasjonsmeny, et nyhetsbrev eller en e-postsignatur én gang og aldri oppdatere den. Hvis det ikke finnes noen preker, åpnes preke-siden. Se [Preker](../../b1-church/content/sermons.md#browsing-sermons-on-the-website) for hva besøkende ser.
 

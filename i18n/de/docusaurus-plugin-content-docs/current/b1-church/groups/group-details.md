@@ -30,7 +30,7 @@ Wenn Sie nicht angemeldet sind, sehen Sie Folgendes:
 - **Leitung** -- Die Namen der Gruppenleitung (ausgeblendet, wenn die Gruppe keine Leitung hat). Sie können auf den Namen einer Leitung tippen, um deren Profil anzusehen.
 - **Kommende Veranstaltungen** -- Bis zu drei kommende Veranstaltungen der Gruppe, jeweils mit Titel, Datum, Uhrzeit und Beschreibung sowie einem Link **Anmelden**, wenn die Veranstaltung Anmeldungen annimmt. Wenn die Gruppe keine kommenden Veranstaltungen hat, ist dieser Bereich ausgeblendet.
 
-## Mitgliederansicht (angemeldet)
+## Mitgliederansicht (angemeldet) {#member-view-logged-in}
 
 Wenn Sie angemeldet sind, aber nicht Mitglied der Gruppe, sehen Sie den Kopfbereich und den Bereich **Info** der Gruppe sowie die Option, der Gruppe beizutreten (siehe unten [Einer Gruppe beitreten](#joining-a-group)). Die nachfolgend beschriebenen Bereiche erscheinen, sobald Sie Mitglied sind.
 
@@ -165,7 +165,7 @@ Leitende können die Antworten außerdem lesen und drucken:
 
 Der Ausdruck zeigt das Logo Ihrer Gemeinde (das in B1 Admin hochgeladene **Logo für helle Hintergründe**, falls vorhanden) und den Namen zentriert oben, darunter den Formularnamen und dann die Antworten jeder Person, jeweils mit Name und Abgabedatum als Überschrift. Leitende können Antworten lesen, aber nicht ändern oder das Formular bearbeiten. Tippen Sie auf **Alle Formulare**, um zur Liste zurückzukehren.
 
-## Einer Gruppe beitreten
+## Einer Gruppe beitreten {#joining-a-group}
 
 Wenn Sie angemeldet sind und noch kein Mitglied, erscheint auf der Seite der Gruppe eine Beitrittsschaltfläche. Die Beschriftung hängt von der Beitrittsregel der Gruppe ab:
 
