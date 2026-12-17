@@ -66,13 +66,13 @@ Antes de que cualquier carga útil de `details` se almacene, `AuditLogHelper.cap
 
 ## Dónde viven los datos
 
-Una única tabla `auditLogs` en la base de datos de **membresía** respalda cada módulo. Columnas: `id, churchId, userId, category, action, entityType, entityId, details (MEDIUMTEXT JSON string), ipAddress, module, batchId, created`. La migración `tools/migrations/membership/2026-07-04_audit_universal.ts` agrega `module` + `batchId`, amplía `details` de `TEXT` a `MEDIUMTEXT`, agrega índices `ix_auditLogs_batch (batchId)` e `ix_auditLogs_entity (churchId, module, entityType, entityId, created)`, y crea la tabla `batches`. La columna `module` existe precisamente para que las colisiones `entityType` entre módulos (`note`, `setting` existen en varios) permanezcan filtrables, y el índice de entidad es lo que impulsa tanto el historial por entidad como la guardia de conflictos de deshacer.
+Una única tabla `auditLogs`, que pertenece al módulo **membership**, respalda cada módulo. Columnas: `id, churchId, userId, category, action, entityType, entityId, details (JSON string), ipAddress, module, batchId, created`. Está indexada por lote y por entidad, y la tabla `batches` está junto a ella. Como toda tabla de iglesia, ambas están en el archivo SQLite propio de la iglesia (consulte [Base de datos](../api/database.md)). La columna `module` existe precisamente para que las colisiones de `entityType` entre módulos (`note`, `setting` existen en varios) sigan siendo filtrables, y el índice de entidad es lo que impulsa tanto el historial por entidad como la guardia de conflictos de deshacer.
 
-Las escrituras entre módulos van a través de `RepoManager.getRepos("membership")` desde dentro del contenedor. El orden es deliberado: **la escritura principal se confirma en la base de datos del módulo primero, la inserción de auditoría en segundo lugar.** En modo normal, una falla de inserción de auditoría se rechaza (`console.error`, Sentry lo recoge) — la auditoría es consultiva y nunca debe fallar en la solicitud de un usuario. En **modo de lote es estricta** (ver abajo).
+Las escrituras entre módulos pasan por `RepoManager.getRepos("membership")` desde dentro del contenedor. El orden es deliberado: **la escritura principal se confirma primero, la inserción de auditoría en segundo lugar.** En modo normal, una falla de inserción de auditoría se descarta (`console.error`, Sentry lo recoge) — la auditoría es consultiva y nunca debe fallar la solicitud de un usuario. En **modo de lote es estricta** (ver abajo).
 
 :::info ¿Por qué no triggers, CDC, o tablas por módulo?
-- Los **triggers de MySQL** no conocen al usuario que actúa (la conexión no tiene `au`), y significarían mantener conjuntos de triggers en cada esquema.
-- **binlog / CDC** es un proyecto completo de infraestructura con el mismo problema de identidad del actor.
+- Los **triggers de la base de datos** no conocen al usuario que actúa (la conexión no tiene `au`), y significarían mantener conjuntos de triggers en el archivo de cada iglesia.
+- La **captura de cambios de datos** es un proyecto completo de infraestructura con el mismo problema de identidad del actor.
 - **Enhebrar `userId` a través de cada repositorio** requeriría tocar cientos de archivos para mover información que la capa de controlador ya tiene.
 - **Tablas de auditoría por módulo** significarían 7× el cableado y consultas de abanico para cualquier pregunta entre módulos. Una tabla en el punto de estrangulamiento del controlador es el diseño de código más pequeño que aún captura al actor.
 :::
@@ -118,7 +118,7 @@ Cuando `X-Batch-Id` está presente, `actionWrapper` aprieta cada guardia (`write
 
 La operación se elige del **marcador de crear** explícito, no se infiere de una imagen anterior faltante — una imagen anterior legítimamente vacía o una fila truncada no deben confundirse con una creación.
 
-El resultado de la carga útil es `{ restored, skippedConflicts: [...], failed: [...], status }`; el lote se mueve a `undone` (limpio) o `partial`. **No hay transacción entre bases de datos** — deshacer es lo mejor que puede hacer por fila, la misma limitación que Planning Center documenta para perfiles combinados.
+El resultado de la carga útil es `{ restored, skippedConflicts: [...], failed: [...], status }`; el lote pasa a `undone` (limpio) o `partial`. **No hay una transacción que abarque todo el proceso de deshacer** — deshacer es lo mejor que puede hacer por fila, la misma limitación que Planning Center documenta para perfiles combinados.
 
 :::warning Las entidades con efectos secundarios necesitan un gancho `onUndo`
 Revertir una creación de `groupMember` también debe escribir `groupMemberHistory` ("izquierda"), o los análisis de rotación se rompen silenciosamente — una invariante del espacio de trabajo permanente. Tales entidades registran una devolución de llamada `onUndo` en `AUDIT_REGISTRY` que devuelve `true` cuando ha manejado completamente la reversión, omitiendo la ruta genérica. `groupMembers` es el caso canónico (con clave por id de fila en la ruta explícita pero por `personId` en extremos masivos, e históricamente rastreado en cada agregar/eliminar).
@@ -151,7 +151,6 @@ Ambas superficies de administración son **en progreso**; la intención:
 | Ayudante Auditoría | `Api/src/modules/membership/helpers/AuditLogHelper.ts` (`log`, `capDetails`/`sanitizeValue`, `diffFields`, `getClientIp`) |
 | Controladores | `Api/src/modules/membership/controllers/AuditLogController.ts`, `BatchController.ts` |
 | Modelos / repositorios | `Api/src/modules/membership/models/AuditLog.ts`, `Batch.ts`; `repositories/AuditLogRepo.ts` (`loadFiltered`, `loadForBatch`, `hasLaterModification`, `deleteOld`), `BatchRepo.ts` |
-| Migración | `Api/tools/migrations/membership/2026-07-04_audit_universal.ts` |
 | Interfaz de usuario de administrador (en progreso) | Páginas de Registro de Auditoría + Lotes de B1Admin; encabezado de lote de importación de B1Transfer |
 
 ## Páginas Relacionadas

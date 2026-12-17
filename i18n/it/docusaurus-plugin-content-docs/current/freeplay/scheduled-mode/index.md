@@ -33,7 +33,7 @@ Quando non è pianificato nulla, gli schermi di un calendario riproducono il suo
 
 Una voce del calendario può comunque riprodurre un piano di servizio. Scegli il tipo di piano in **Piani di servizio** quando aggiungi un evento, e lo schermo riproduce il piano di quella settimana da B1 Admin. Questo include anche le lezioni GO! Curriculum, anche quelle che hai personalizzato nel piano. Lo schermo usa l'accesso a GO! Curriculum collegato al ministero del tipo di piano in B1 Admin, oppure la connessione GO! Curriculum della chiesa se il ministero non ne ha una.
 
-## Per iniziare
+## Per iniziare {#getting-started}
 
 Finché non avrai completato ciascuno di questi passaggi, la pagina **Schermi** mostra una checklist **Per iniziare** con un link per ogni passaggio:
 

@@ -24,12 +24,12 @@ ChurchApps состоит примерно из 20 независимых реп
 
 | Проект | Назначение | Порт разработки | База данных |
 |---------|---------|----------|----------|
-| **[Api](https://github.com/ChurchApps/Api)** | Основной модульный монолит, охватывающий членство, посещаемость, контент, пожертвования, сообщения и служение | 8084 | Отдельная база данных MySQL для каждого модуля (6 всего) |
-| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Бэкенд Lessons.church | -- | Единая база данных MySQL `lessons` |
+| **[Api](https://github.com/ChurchApps/Api)** | Основной модульный монолит, охватывающий членство, посещаемость, контент, пожертвования, сообщения и служение | 8084 | SQLite: один файл на церковь и общий справочник |
+| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Бэкенд Lessons.church | 8090 | Единая база данных SQLite |
 | **[AskApi](https://github.com/ChurchApps/AskApi)** | Инструмент AI-запросов на основе OpenAI | -- | -- |
 
 :::info
-Основной проект **Api** — это модульный монолит. Каждый модуль (membership, attendance, content, giving, messaging, doing) имеет собственную базу данных и доступен по подпути, например `/membership` или `/giving`. В производственной среде они открыты как отдельные функции Lambda за API Gateway.
+Основной проект **Api** — это модульный монолит. Каждый модуль (membership, attendance, content, giving, messaging, doing) владеет собственными таблицами и доступен по подпути, например `/membership` или `/giving`. В продакшне одна Lambda-функция за API Gateway обслуживает их все.
 :::
 
 ## Веб-приложения

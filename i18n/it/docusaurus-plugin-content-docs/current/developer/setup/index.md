@@ -1,6 +1,6 @@
 ---
 title: "Configurazione"
-description: "Scegliere come sviluppare in locale i progetti ChurchApps: frontend con le API demo condivise, oppure stack completo con MySQL per modifiche al backend."
+description: "Scegli un percorso di sviluppo locale per i progetti ChurchApps: lavoro sul frontend con le API demo condivise, oppure stack completo in locale per modifiche al backend."
 ---
 
 # Configurazione
@@ -41,13 +41,13 @@ Questo approccio ti permette di iniziare a fare modifiche al frontend in pochi m
 
 ### 2. Esegui tutto in locale
 
-Se devi modificare il codice delle API o lavorare offline, puoi eseguire l'intero stack in locale. Questo richiede MySQL 8.0+ e configurazione aggiuntiva. Consulta la guida [configurazione locale delle API](../api/local-setup.md) per istruzioni dettagliate.
+Se devi modificare il codice delle API o lavorare offline, puoi eseguire l'intero stack in locale. L'API crea il proprio database SQLite, quindi non c'è alcun server di database da installare. Consulta la guida [configurazione locale delle API](../api/local-setup.md) per istruzioni dettagliate.
 
 ## Per iniziare
 
 Segui queste pagine in ordine:
 
-1. **[Prerequisiti](./prerequisites.md)** -- Installa gli strumenti necessari (Node.js, Git, MySQL, ecc.)
+1. **[Prerequisiti](./prerequisites.md)** -- Installa gli strumenti necessari (Node.js, Git, ecc.)
 2. **[Panoramica dei progetti](./project-overview.md)** -- Scopri quali progetti esistono e cosa fanno
 3. **[Variabili d'ambiente](./environment-variables.md)** -- Configura i tuoi file `.env` per collegare tutto insieme
 

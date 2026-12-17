@@ -76,7 +76,7 @@ FreePlay는 TV 리모컨에 맞게 만들어졌습니다. 앱 전체에서 사�
 
 이 TV에 적용되는 항목만 표시됩니다. 플랜, 공지 폴더, 연결된 제공자가 없는 TV에는 로고와 **Settings**만 보입니다. [제공자 설정](../content-providers/connecting-providers.md#provider-settings)에서 **Browse Library** 스위치를 끈 제공자는 **Browse** 목록에서 빠집니다.
 
-## 설정 화면
+## 설정 화면 {#the-settings-screen}
 
 사이드바 하단의 **Settings**를 선택하면 설정 화면이 열립니다. 이 화면에는 다섯 개의 항목이 있습니다.
 

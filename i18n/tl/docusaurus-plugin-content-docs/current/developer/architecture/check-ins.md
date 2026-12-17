@@ -50,7 +50,7 @@ Lahat ng tatlo ay tumatawag sa parehong dalawang API module sa pamamagitan ng `A
 |----------------|-----------|---------|
 | `campuses` | name, address | Deprecated dito -- ang mga campus ay minamaster sa membership module (`/membership/campuses`); ang kopya sa attendance ay naka-freeze na read-only para sa mga legacy reader (`models/Campus.ts`) |
 | `services` | campusId, name | Isang paulit-ulit na pagtitipon, halimbawa "Sunday Morning" (`models/Service.ts`) |
-| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | Isang time slot sa loob ng serbisyo, halimbawa "9:00 AM" (`models/ServiceTime.ts`). Opsyonal ang mga schedule column (migration `tools/migrations/attendance/2026-10-10_service_time_schedule.ts`) at nagtutulak ng [check-in window](#scheduled-check-in-windows) |
+| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | Isang time slot sa loob ng serbisyo, halimbawa "9:00 AM" (`models/ServiceTime.ts`). Opsyonal ang mga schedule column at nagtutulak ang mga ito ng [check-in window](#scheduled-check-in-windows) |
 | `groupServiceTimes` | groupId, serviceTimeId | Join table: aling mga grupo (silid-aralan) ang nagpupulong sa aling oras ng serbisyo (`models/GroupServiceTime.ts`) |
 | `sessions` | groupId, serviceTimeId, sessionDate | Isang pagpupulong ng isang grupo sa isang petsa -- lazily na ginagawa sa oras ng check-in (`models/Session.ts`) |
 | `visits` | personId, serviceId, visitDate, checkinTime, securityCode, checkinType, checkedInById, checkoutTime, checkedOutBy, checkedOutById | Isang taong dumalo sa isang petsa (`models/Visit.ts`). Ang `checkinType` ay `member` / `guest` / `volunteer` (NULL = legacy member), itinakda ng kiosk at ginagamit ng capacity/ratio gate. Ang `checkedInById` ay ang membership person na nag-check in ng sambahayan (tingnan ang [Sino ang nag-check in](#who-checked-in)); ang pansamantalang display name na `checkedInBy` ay pinupunan sa pagbasa at hindi kailanman sine-save. Ang `checkoutTime` / `checkedOutBy` / `checkedOutById` ay itinatala ng check-out |
@@ -119,7 +119,7 @@ Dahil ang mga grupo ang iisang pinagmumulan ng katotohanan, ang parehong members
 
 ### Mga uri ng check-in {#check-in-types}
 
-Bawat visit ay may dalang `checkinType` -- `member`, `guest`, o `volunteer` (ang NULL ay nangangahulugang legacy/member; migration `tools/migrations/attendance/2026-07-03_checkin_type.ts`). Pinipili ang uri **sa panig ng kiosk**: ang mga chip na Member / Guest / Volunteer sa pinalawak na row ng miyembro (`B1Checkin/src/components/MemberServiceTimes.tsx`), ini-stamp sa bawat pending visit sa pagkumpleto (`app/checkinComplete.tsx`, default na `member`). Ginagamit ito ng server sa gate -- ang mga boluntaryo ay binibilang sa saklaw ng ratio sa halip na laban sa capacity, at ang mga guest ay binibilang laban sa `guestCapacity`.
+Bawat visit ay may dalang `checkinType` — `member`, `guest`, o `volunteer` (ang NULL ay nangangahulugang legacy/member). Pinipili ang uri **sa panig ng kiosk**: ang mga chip na Member / Guest / Volunteer sa pinalawak na row ng miyembro (`B1Checkin/src/components/MemberServiceTimes.tsx`), ini-stamp sa bawat pending visit sa pagkumpleto (`app/checkinComplete.tsx`, default na `member`). Ginagamit ito ng server sa gate — binibilang sa saklaw ng ratio ang mga boluntaryo sa halip na laban sa capacity, at binibilang laban sa `guestCapacity` ang mga guest.
 
 ### Capacity at volunteer-ratio gate {#capacity-and-volunteer-ratio-gates}
 

@@ -56,7 +56,7 @@ FreePlay scarica anche il piano attuale in background ogni volta che l'app si av
 - **Impossibile caricare il piano** con **Assicurati che un piano sia pianificato per questo tipo di piano** significa che B1 Admin non ha un piano attuale per quel tipo di piano. Pianificane uno, poi seleziona **Riprova**.
 - **Sei offline** (**L'accesso a internet non è attualmente disponibile**) significa che la TV non riesce a raggiungere internet. Se il piano era stato scaricato in precedenza, premi **Riproduci contenuti scaricati** per riprodurlo comunque. Vedi [Risoluzione dei problemi di FreePlay](../getting-started/troubleshooting.md#the-tv-says-youre-offline).
 
-## Collegare B1.Church come provider
+## Collegare B1.Church come provider {#connecting-b1church-as-a-provider}
 
 Il provider di contenuti B1.Church offre lo stesso piano attuale senza il flusso con codice di abbinamento:
 

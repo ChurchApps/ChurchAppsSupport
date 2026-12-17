@@ -11,6 +11,18 @@ ChurchApps stellt vorgefertigte Vorlagen für [Railway](https://railway.com) ber
 
 </div>
 
+:::danger Starten Sie gerade keine neue Railway-Installation
+Am 16. Dezember 2026 wechselte die API von MySQL zu SQLite. Die Railway-Vorlage richtet immer noch MySQL ein, und die aktuelle API verweigert mit diesen Einstellungen den Start. Verwenden Sie bis zur Aktualisierung der Vorlage stattdessen [Selbst-Hosting mit Docker](./docker.md).
+
+**Wenn Sie ChurchApps bereits auf Railway betreiben,** liegen Ihre Daten in MySQL, und die aktuelle API kann sie nicht lesen. Es gibt keine automatische Umwandlung. Schützen Sie Ihre Installation:
+
+1. Deaktivieren Sie in den Einstellungen des Dienstes **Api** die automatischen Deployments von GitHub.
+2. Wenn ein Deployment ab dem 16. Dezember 2026 fehlgeschlagen ist, lassen Sie das letzte funktionierende Deployment laufen oder setzen Sie es über den Tab **Deployments** zurück.
+3. Löschen Sie nicht den MySQL-Dienst, sein Volume oder die Verbindungsvariablen.
+
+Der Rest dieser Seite beschreibt die MySQL-Version.
+:::
+
 ## Schnellstart
 
 [![Auf Railway bereitstellen](https://railway.com/button.svg)](https://railway.com/deploy/b1-template)
@@ -204,7 +216,7 @@ Diese schalten bestimmte Funktionen frei und können jederzeit über das Railway
 
 ## Aktualisierung
 
-Jeder Dienst ist mit dem jeweiligen GitHub-Repository verknüpft. Pushes auf `main` in `ChurchApps/Api`, `ChurchApps/B1Admin` oder `ChurchApps/B1App` lösen automatische Neubereitstellungen aus.
+Jeder Dienst ist mit dem jeweiligen GitHub-Repository verknüpft. Pushes auf `main` in `ChurchApps/Api` oder `ChurchApps/B1Admin` bzw. auf `release` in `ChurchApps/B1App` lösen automatische Neubereitstellungen aus. Vorerst deaktivieren Sie dies für den Dienst **Api** (siehe die Warnung oben auf dieser Seite).
 
 Um eine bestimmte Version festzulegen, ändern Sie bei jedem Dienst die Einstellung **Branch** auf ein Tag oder einen Release-Branch. Dies ist die empfohlene Einrichtung für die Produktion — eine automatische Bereitstellung von `main` übernimmt jede laufende Arbeit, die dort gerade eingecheckt wird.
 

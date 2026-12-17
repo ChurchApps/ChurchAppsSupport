@@ -137,7 +137,7 @@ Idagdag ang token na `{answers}` sa body para isama ang kopya ng isinumite ng ta
 Lalabas lamang ang mga follow-up email pagkatapos maaprubahan ang simbahan mo na magpadala ng group email, at binibilang ang mga ito sa araw-araw na limitasyon ng email ng simbahan mo. Tingnan ang [Turning On Group Email for Your Church](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::
 
-## Pagkopya ng Form
+## Pagkopya ng Form {#duplicating-a-form}
 
 Para gamitin muli ang isang form bilang panimulang punto ng bago, i-click ang **Duplicate** sa tabi ng form sa Forms list at kumpirmahin. Lalabas ang mensaheng **Form duplicated**, at gagawa ang B1 ng eksaktong kopya ng form -- kasama ang lahat ng tanong -- na maaari mong palitan ng pangalan at i-edit nang hiwalay.
 

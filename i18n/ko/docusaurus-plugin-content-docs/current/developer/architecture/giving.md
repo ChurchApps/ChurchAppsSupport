@@ -36,7 +36,7 @@ ChurchApps는 게이트웨이 연동 모델로 헌금을 처리합니다. 교회
 └─────────────────────┬───────────────────────┘
                       │  donations + fundDonations 저장 -- eventLogs / transactionId로 중복 제거
                       ▼
-                MySQL (giving 스키마)
+        SQLite (giving tables, church file)
 ```
 
 스택 전체에 세 가지 원칙이 적용됩니다.
@@ -109,7 +109,7 @@ Paystack은 GivingApi가 관여하기 전에 돈이 먼저 움직인다는 점�
 
 ## 데이터 모델
 
-giving 스키마(`Api/src/modules/giving/db/DatabaseTypes.ts`, 모델은 `models/`에 있음)는 Kysely로 접근하는 MySQL 스키마입니다.
+giving 스키마(`Api/src/modules/giving/db/DatabaseTypes.ts`, 모델은 `models/`에 있음)는 각 교회의 SQLite 파일에 저장되며 Kysely로 접근합니다([데이터베이스](../api/database.md) 참조):
 
 | 테이블 | 역할 |
 |-------|------|

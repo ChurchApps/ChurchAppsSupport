@@ -23,7 +23,7 @@ Una playlist è un loop di immagini e video che inserisci nel calendario. In Fre
 
 </div>
 
-## Collegare i provider
+## Collegare i provider {#connecting-providers}
 
 La pagina **Provider** elenca le tue fonti di contenuti in sezioni:
 

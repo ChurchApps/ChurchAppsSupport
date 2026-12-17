@@ -35,7 +35,7 @@ Las pestañas configuradas aquí aparecen en la app de B1, que los miembros pued
 
 El menú Mobile también incluye **App Theme**, **Member portal**, **B1 CheckIn**, **Labels** y **Push Notifications**. App Theme y Member portal se explican más abajo; consulte [Notificaciones push](#push-notifications) para programar notificaciones. **B1 CheckIn** contiene la configuración del quiosco: el registro de invitados por código QR, el [anuncio de registro](../attendance/check-in.md#check-in-announcement) que ven las familias antes de elegir a quién registrar, y el tema del quiosco. Consulte [Registro de asistencia](../attendance/check-in.md).
 
-## Agregar una nueva pestaña
+## Agregar una nueva pestaña {#adding-a-new-tab}
 
 1. Haga clic en el botón **Add Tab** en la parte superior de la página.
 2. Complete los datos de la pestaña:
@@ -91,7 +91,7 @@ Cualquier persona que escanee el código llegará a la página de instalación d
 Coloque el código QR en el boletín o en una diapositiva antes o después del servicio para que las personas puedan instalar la app en el momento.
 :::
 
-## Configuración del directorio de miembros y de mensajería
+## Configuración del directorio de miembros y de mensajería {#member-directory--messaging-settings}
 
 El elemento **Member portal** de la misma sección Mobile (`/mobile/b1-mobile`, titulado **Portal settings**) contiene la configuración que rige el directorio de miembros y la mensajería privada en la experiencia de B1.church. Necesita el permiso **Editar configuración de la iglesia**. Cuando cambie cualquiera de los ajustes siguientes, haga clic en **Save** al final de la página:
 
@@ -113,7 +113,7 @@ El elemento **Member portal** de la misma sección Mobile (`/mobile/b1-mobile`, 
 Como la verificación de edad mínima depende de las fechas de nacimiento, asegúrese de que estén completas para los niños de su congregación. Esta configuración pertenece a la misma familia de controles de protección infantil que los [controles de seguridad del registro de asistencia](../attendance/checkin-safety.md).
 :::
 
-### Aviso de inicio de sesión en la pantalla de inicio
+### Aviso de inicio de sesión en la pantalla de inicio {#home-screen-sign-in-prompt}
 
 Los visitantes que abren la [pantalla de inicio](/docs/b1-church/getting-started/navigating#home) de la app sin iniciar sesión ven un breve aviso -- de forma predeterminada, *"Inicia sesión para ver tus grupos, donaciones y más."* -- junto a un botón **Sign In**. La configuración **Home screen sign-in prompt** de la misma página del Portal de miembros (`/mobile/b1-mobile`) le permite cambiarlo:
 
@@ -130,7 +130,7 @@ Los miembros que abren **Request an Event** en la app (vea [Solicitar eventos y 
 
 Haga clic en **Save** para aplicar los cambios. Las solicitudes en sí se revisan en [Aprobaciones de calendario](../calendars/approvals.md).
 
-### Mosaicos de la pantalla de inicio
+### Mosaicos de la pantalla de inicio {#home-screen-tiles}
 
 Las pestañas que tienen foto (vea **Image** en [Agregar una nueva pestaña](#adding-a-new-tab)) aparecen en la [pantalla de inicio](/docs/b1-church/getting-started/navigating#home) de la app como mosaicos de foto, en una sección con el nombre de su iglesia como encabezado. Esto incluye una pestaña Verse of the Day, si le asigna una foto. Las pestañas con foto también siguen apareciendo en la barra de pestañas.
 
@@ -147,7 +147,7 @@ En ambos diseños deslizables, cuando hay más mosaicos de los que caben en la p
 
 Haga clic en **Save** para aplicar los cambios.
 
-### Secciones de la pantalla de inicio
+### Secciones de la pantalla de inicio {#home-screen-sections}
 
 Los miembros con sesión iniciada siempre ven su propio historial de asistencia y los formularios enviados en la [página Me](/docs/b1-church/getting-started/me-page). Los interruptores **Home screen sections** de la misma página del Portal de miembros (`/mobile/b1-mobile`) pueden mostrarlos también en la pantalla de inicio:
 

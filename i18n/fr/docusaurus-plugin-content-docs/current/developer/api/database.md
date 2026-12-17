@@ -1,103 +1,100 @@
 ---
 title: "Base de données"
-description: "Découvrez comment l’API ChurchApps répartit les données entre six bases MySQL, une par module, et comment configurer et initialiser les connexions."
+description: "Découvrez comment l'API ChurchApps stocke les données dans SQLite : un répertoire partagé plus un fichier par église, comment les fichiers sont mis à niveau et comment les dépôts les interrogent."
 ---
 
 # Base de données
 
 <div class="article-intro">
 
-L'API ChurchApps utilise une architecture **base de données par module**. Chacun des six modules de données possède sa propre base de données MySQL avec un pool de connexions indépendant, ce qui offre des frontières de données claires tout en gardant l'ensemble au sein d'un déploiement unique.
+L'API ChurchApps stocke tout dans **SQLite**. Un répertoire partagé contient les comptes et la liste des églises, et chaque église possède son propre fichier de base de données. Le développement local, les installations auto-hébergées, le site de démonstration et la production fonctionnent tous ainsi. Aucun serveur de base de données n'est à installer.
 
 </div>
 
 <div class="prereqs">
 <h4>Avant de commencer</h4>
 
-- Installez **MySQL 8.0+** -- voir [Prérequis](../setup/prerequisites.md)
-- Configurez les chaînes de connexion à la base de données dans votre fichier `.env` -- voir [Variables d'environnement](../setup/environment-variables.md)
+- Installez **Node.js 24** -- voir [Prérequis](../setup/prerequisites.md). SQLite est intégré à Node, il n'y a donc rien d'autre à installer
+- Configurez l'API -- voir [Configuration locale de l'API](./local-setup.md)
 
 </div>
+
+:::info
+Avant décembre 2026, l'API utilisait une base MySQL par module. MySQL n'est plus pris en charge : les paramètres `*_CONNECTION_STRING`, `tools/migrations/` et les commandes `yarn migrate` ont disparu.
+:::
 
 ## Vue d'ensemble de l'architecture
 
 ```
-Api
-├── membership_db   ← People, groups, permissions
-├── attendance_db   ← Services, sessions, records
-├── content_db      ← Pages, sections, elements
-├── giving_db       ← Donations, funds, payments
-├── messaging_db    ← Conversations, notifications
-└── doing_db        ← Tasks, plans, assignments
+.storage/development/          (local development; /data in the Docker image)
+├── shared.sqlite              ← accounts, church list, public routes, shared catalogs
+├── churches/
+│   ├── <churchId>.sqlite      ← all of one church's data
+│   └── <churchId>.sqlite
+└── keys/                      ← generated JWT and encryption keys
+```
+
+Dans le fichier d'une église, le nom de chaque table commence par son module :
+
+```
+<churchId>.sqlite
+├── membership_people, membership_groups, …
+├── attendance_visits, attendance_sessions, …
+├── content_pages, content_events, …
+├── giving_donations, giving_funds, …
+├── messaging_messages, messaging_notifications, …
+└── doing_tasks, doing_plans, …
 ```
 
 ### Décisions de conception clés
 
-- **Une base de données par module** -- Chaque module gère sa propre base de données MySQL avec un pool de connexions dédié (géré par `KyselyPool`). Cela garde les modules découplés et permet une évolution indépendante des schémas.
-- **Propriété exclusive** -- Les tables d'un module ne sont lues et écrites que par le code de ce module. Lorsqu'un autre module a besoin de ces données, il appelle la passerelle du module propriétaire plutôt que d'interroger directement les tables -- voir [Communication inter-modules](./module-structure.md#cross-module-communication).
-- **Motif dépôt (repository) sans ORM** -- Tous les accès aux données passent par des classes de dépôt qui construisent du SQL typé avec le générateur de requêtes Kysely, contre le schéma du module. Cela offre un contrôle total sur la performance et le comportement des requêtes.
-- **Multi-tenant par conception** -- Chaque requête est délimitée par `churchId`. Toutes les tables incluent une colonne `churchId`, et la couche de dépôt applique automatiquement l'isolation des tenants.
+- **Un fichier par église** -- Les données d'une église sont placées dans un fichier nommé d'après son identifiant d'église. Chaque table possède aussi une colonne `churchId`, et le fichier refuse les lignes appartenant à une autre église.
+- **Un répertoire partagé** -- `shared.sqlite` contient ce qui doit être trouvé avant le choix d'une église, ou ce qui n'appartient à aucune église en particulier : utilisateurs et leurs liens avec les églises, églises, enregistrements de connexion et OAuth, routes de domaines et sous-domaines publics, catalogues bibliques et de cantiques, et le [Content Commons](../architecture/commons.md).
+- **Propriété exclusive par module** -- Les tables d'un module ne sont lues et écrites que par le code de ce module. Lorsqu'un autre module a besoin de ces données, il appelle la passerelle du module propriétaire plutôt que d'interroger directement les tables -- voir [Communication inter-modules](./module-structure.md#cross-module-communication).
+- **Motif dépôt (repository) sans ORM** -- Tous les accès aux données passent par des classes de dépôt qui construisent du SQL typé avec le générateur de requêtes Kysely.
 
-## Chaînes de connexion
+### Comment une requête atteint son fichier {#how-a-query-reaches-its-file}
 
-La connexion à la base de données de chaque module est configurée dans `.env` en utilisant le format standard de chaîne de connexion MySQL :
+Les dépôts utilisent le nom de table simple (`people`, et non `membership_people`). La méthode `getDb()` du module renvoie une instance Kysely de `KyselyPool`, qui envoie la requête soit au répertoire partagé, soit au fichier de l'église courante, et ajoute au passage le préfixe du module.
 
-```
-mysql://user:password@host:port/database
-```
+Les dépôts écrivent encore du SQL de style MySQL, que l'API traduit en SQLite avant de l'exécuter. Lancez `yarn test:sqlite` puis `yarn test` après avoir modifié une requête, en particulier une requête contenant du SQL brut.
 
-Par exemple, une configuration de développement locale pourrait ressembler à ceci :
+En production et en démonstration, l'API s'exécute sur AWS Lambda et un serveur de travail privé gère les fichiers. En local et sur un serveur auto-hébergé, un seul processus Node fait tout.
 
-Chaque module lit sa connexion depuis une variable d'environnement nommée `<MODULE>_CONNECTION_STRING` :
+## Configurer les données locales {#set-up-local-data}
 
-```env
-MEMBERSHIP_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_membership
-ATTENDANCE_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_attendance
-CONTENT_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_content
-GIVING_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_giving
-MESSAGING_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_messaging
-DOING_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_doing
-```
+`yarn dev` crée une base de données vide dans `.storage/development` la première fois qu'il est lancé. Ces commandes la gèrent. Arrêtez d'abord le serveur de développement :
 
-:::info
-En production, les chaînes de connexion sont stockées dans AWS SSM Parameter Store et lues par la classe `Environment` au démarrage.
+| Commande | Ce qu'elle fait |
+|---------|--------------|
+| `yarn initdb` | Crée les fichiers locaux, ou les met à niveau, sans démarrer le serveur |
+| `yarn populateDemo` | Ajoute des exemples de données à un répertoire de développement vide |
+| `yarn reset-demo` | Met les données actuelles de côté et repart à zéro avec de nouvelles données d'exemple |
+
+`yarn reset-demo` ne supprime rien. Il renomme l'ancien dossier en `.storage/development.previous-<timestamp>`.
+
+:::warning
+Gardez le dossier entier ensemble, y compris ses clés. Un seul processus de l'API peut l'ouvrir à la fois.
 :::
 
-## Scripts de schéma
+## Modifications du schéma {#schema-changes}
 
-Les schémas de table sont définis comme des migrations Kysely dans le répertoire `tools/migrations/`, organisés par module :
+Il n'existe aucune commande de migration à lancer. L'API met elle-même les fichiers à jour :
 
-```
-tools/migrations/
-├── membership/
-├── attendance/
-├── content/
-├── giving/
-├── messaging/
-└── doing/
-```
+- Le répertoire partagé est mis à niveau au démarrage de l'API.
+- Le fichier d'une église est mis à niveau avant que l'API ne serve cette église.
 
-Les migrations définissent la création des tables, les index et les changements de schéma. Le répertoire `tools/dbScripts/` contient les données de démo et d'amorçage (seed) qui peuvent être chargées par-dessus le schéma.
+Chaque mise à niveau s'exécute dans une transaction et est enregistrée dans le fichier ; l'API sauvegarde d'abord une copie du fichier d'une église. Si une mise à niveau échoue, les données d'origine restent en place.
 
-## Initialisation de la base de données
+Le changement à effectuer dépend de la table :
 
-### Initialiser toutes les bases de données
+| Modification | Fichier dans le dépôt Api |
+|--------|------|
+| Tables dans le fichier d'une église | Ajoutez une entrée à `schemaMigrations` dans `deploy/church-store/lifecycle.cjs` |
+| Tables dans le répertoire partagé | Ajoutez une étape dans `tools/shared-trial/schema.mjs` |
+| Types TypeScript | Le fichier `src/modules/<module>/db/DatabaseTypes.ts` du module |
 
-```bash
-npm run initdb
-```
-
-Cela crée les six bases de données et exécute les migrations pour chacune d'elles.
-
-### Initialiser un seul module
-
-```bash
-npm run initdb -- --module=membership
-```
-
-:::tip
-Lorsque vous travaillez sur un module spécifique, vous pouvez réinitialiser uniquement la base de données de ce module sans affecter les autres.
-:::
+Ne modifiez jamais une étape, ni une disposition de référence, déjà publiée. Lisez [Déployer une modification de schéma d'église](https://github.com/ChurchApps/Api/blob/main/deploy/church-store/MIGRATIONS.md) avant d'en écrire une. Ce document couvre le format des entrées, les tests, et la manière de renommer ou de convertir une colonne en toute sécurité.
 
 ## Motif d'accès aux données
 
@@ -124,11 +121,12 @@ Incluez toujours `churchId` dans vos requêtes pour maintenir l'isolation multi-
 
 ## Références inter-modules
 
-Comme les données de chaque module vivent dans une base de données séparée, il n'existe aucune clé étrangère ni jointure SQL au-delà des frontières de module. Un enregistrement lié aux données d'un autre module stocke l'id de cet enregistrement -- par exemple, un don dans la base de données giving porte le `personId` d'une personne dans la base de données membership -- et toute composition inter-modules se fait dans le code applicatif.
+Il n'existe aucune clé étrangère ni aucune jointure SQL entre les frontières des modules, même si les modules d'une église partagent un fichier. Un enregistrement lié aux données d'un autre module stocke l'id de cet enregistrement -- par exemple, un don dans le module giving porte le `personId` d'une personne du module membership -- et toute composition inter-modules se fait dans le code applicatif.
 
-Cette contrainte est ce qui rend les frontières de module réelles : chaque schéma peut évoluer indépendamment, la base de données d'un module peut être déplacée sur son propre serveur, et un module pourrait même être extrait en un service autonome sans avoir à démêler des tables partagées ou des requêtes inter-bases de données.
+Cette contrainte rend les frontières de module réelles : le schéma de chaque module peut évoluer sans avoir à démêler des tables partagées ni des requêtes inter-modules.
 
 ## Articles connexes
 
 - **[Structure des modules](./module-structure.md)** -- Comment les contrôleurs et les dépôts sont organisés au sein de chaque module
 - **[Configuration locale de l'API](./local-setup.md)** -- Guide de configuration complet, étape par étape
+- **[Auto-hébergement avec Docker](../deployment/docker.md#data-backups-and-file-storage)** -- Sauvegarder et restaurer les fichiers sur votre propre serveur

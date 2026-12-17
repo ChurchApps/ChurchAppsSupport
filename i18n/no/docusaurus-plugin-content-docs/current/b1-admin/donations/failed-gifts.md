@@ -46,7 +46,7 @@ Når giveren har løst problemet -- oppdatert kortet sitt i B1.church, eller du 
 
 Bare gaver som fortsatt har statusen **Failed** kan prøves på nytt, og bare via en gateway som støtter det. Du kan ikke endre beløpet eller betalingsmetoden fra denne siden; selve den gjentakende gaven til giveren redigeres fra personposten deres under **Recurring**.
 
-## Hva giveren mottar
+## Hva giveren mottar {#what-the-donor-receives}
 
 B1 sender giveren automatisk en e-post til e-postadressen på personposten deres, så du trenger vanligvis ikke å følge opp den første feilen selv:
 
@@ -64,7 +64,7 @@ Hvis Stripe gir opp etter sine egne forsøk og kansellerer den gjentakende gaven
 Utløseren for arbeidsflyt **Recurring gift · Created** [workflow trigger](../serving/workflows.md#triggers) kan legge en giver til en oppfølgingstavle når de setter opp en ny plan, noe som er et godt sted å bekrefte at en gave som ble kansellert etter gjentatte feil, har blitt erstattet.
 :::
 
-## Mislykkede gatewayhendelser på siden Batches
+## Mislykkede gatewayhendelser på siden Batches {#failed-gateway-events-on-the-batches-page}
 
 Adskilt fra mislykkede gaver fører B1 en logg over problemhendelser rapportert av betalingsgatewayen din. Når det finnes noen, vises en knapp **Failed events (2)** øverst på **Donations > Batches**; tallet teller hendelser som ikke er merket som løst. Klikk på den for å vise eller skjule panelet **Failed Donations** under batchlisten.
 

@@ -53,9 +53,13 @@ createNotifications(
 )
 ```
 
-Für jeden Empfänger speichert sie eine Zeile in `notifications` und ruft `attemptDeliveryWithEscalation` auf, das die unten stehende Kanalleiter durchläuft. Eine noch ungelesene Zeile für dasselbe `(contentType, contentId)` unterdrückt das erneute Anlegen -- diese Deduplizierung entfällt bei `emailImmediate`-Versänden (Erinnerungs-Offsets, "Allen E-Mail senden" des Personals, Workflow-Schritte, die ihre eigene Deduplizierung haben) und bei Direktnachrichten, die immer den Socket anstoßen.
+Für jeden Empfänger speichert sie eine Zeile in `notifications` und ruft `attemptDeliveryWithEscalation` auf, das die unten stehende Kanalleiter durchläuft. Eine noch ungelesene Zeile für dasselbe `(contentType, contentId)` unterdrückt das erneute Anlegen. Bei Aufgaben und Workflow-Karten werden eine Zuweisungsbenachrichtigung und eine Benachrichtigung „Neue Nachricht“ zu Notizen getrennt abgeglichen, sodass eine ungelesene Zuweisung keine spätere Notiz verbirgt. Die Deduplizierung entfällt bei `emailImmediate`-Versänden (Erinnerungs-Offsets, „Allen E-Mail senden“ des Personals, Workflow-Schritte, die ihre eigene Deduplizierung haben) und bei Direktnachrichten, die immer den Socket anstoßen.
 
 `shared/helpers/NotificationService.ts` spiegelt dieselbe Signatur (`NotificationServiceOptions`) für Aufrufer außerhalb des Messaging-Moduls und wird beim Start beim Messaging-Modul registriert.
+
+**Aufgaben- und Kartennotizen.** Eine neue Notiz zu einer Unterhaltung vom Typ `task` oder `workflowCard` geht an alle, die dem Thread folgen, sowie an die aktuell zuständige Person oder an jedes Mitglied der zugewiesenen Gruppe (`NotificationHelper.loadTaskNoteRecipients`). Wer den Thread abgeschaltet hat, und die Person, die die Notiz geschrieben hat, werden ausgelassen. Der Ersteller der Aufgabe wird nicht automatisch hinzugefügt, da manche Aufgaben (etwa Beitrittsanfragen) im Namen eines Mitglieds erstellt werden und Notizen des Personals dieses Mitglied nicht erreichen dürfen.
+
+**Kartenzuweisungen.** Wenn eine Workflow-Karte eine neue zuständige Person erhält, übergibt `WorkflowHelper` eine `emailImmediate`-Nachricht mit einer gerenderten E-Mail „Karte zugewiesen“, sodass nicht auf die Zusammenfassung gewartet wird. Die Einstellungen `tasks` der Person gelten weiterhin. Kann die E-Mail nicht erstellt werden, wird stattdessen die einfache Benachrichtigung verschickt.
 
 ## Kanalleiter bei der Eskalation {#channel-escalation-chain}
 

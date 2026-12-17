@@ -63,7 +63,7 @@ Kabilang sa mga available na field ng B1:
 - Email, Home Phone, Mobile Phone, Work Phone
 - Address Line 1, Address Line 2, City, State, Zip Code
 - Birth Date, Anniversary, Gender, Marital Status, Membership Status
-- Household/Family Name
+- Household/Family Name — ang mga taong may parehong value dito ay ilalagay sa iisang household. I-map ang column na ito kung gusto mong magkakasama ang mga pamilya; hindi sapat ang pagkakapareho ng apelyido, at ang sinumang walang value ay magkakaroon ng sariling household
 - Group Name — itinatalaga ang tao sa isang group ayon sa pangalan
 - **Custom Field (match by name)** — isinasave ang column sa isa sa mga [custom person field](../settings/custom-fields.md) ng iyong simbahan. Lumalabas ang kahon na **B1 field name**, na may laman na pangalan ng column header. Palitan ito ng pangalan ng field nang eksakto gaya ng nakalagay sa B1 (hindi mahalaga ang malaki/maliit na titik).
 - **Form Answer (custom field)** — isinasave ang halaga ng column bilang custom field na nakakabit sa tala ng tao. Kapag ginamit mo ang opsyong ito, hihilingin sa iyong bigyan ng pangalan ang form.
@@ -102,6 +102,9 @@ Piliin kung saan mo gustong mapunta ang datos:
 - **B1 Export Zip** — Dina-download ang iyong datos bilang zip file sa format ng B1 na maibabalik sa pamamagitan ng **B1 Import Zip** sa ibang pagkakataon. Maganda para sa backup.
 - **Breeze Export Zip** — Kinoconvert ang iyong datos sa format ng Breeze.
 - **Planning Center Zip** — Kinoconvert ang iyong datos sa format ng Planning Center.
+- **Tithe.ly Export** at **CCB / Pushpay Export** — I-convert ang iyong datos sa format na ginagamit ng mga sistemang iyon.
+
+Ang regalong hinati sa ilang pondo ay isinusulat bilang isang row bawat pondo sa mga file ng Breeze, Tithe.ly, at CCB / Pushpay, na may kani-kaniyang halaga ng pondong iyon.
 
 :::warning
 Hindi maaaring pareho ang source at destination na format. Kapag pareho sila, babalaan ka ng tool para maiwasan ang hindi sinasadyang pagdodoble.
@@ -128,6 +131,8 @@ Kapag ang destination ay **B1 Database**, pamagat ng progress card ay **Import P
 :::info
 Kapag nagre-restore ng **B1 Import Zip**, nilalaktawan ang mga tala na tumuturo sa bagay na wala na sa file sa halip na itigil ang import: mga membership ng group para sa mga tao o group na wala sa zip, attendance para sa mga tinanggal na group o tao, at mga ugnayan ng group at mga tinanggal na service time. Naibabalik pa rin ang mga attendance session na hindi kailanman naiugnay sa isang service time. Gayundin, kapag nag-e-export, hindi isinasama ang larawang hindi ma-download o mabasa para magpatuloy ang hakbang na **Photos**.
 :::
+
+Kapag pumalya ang isang hakbang, hihinto doon ang transfer. Para sa isang import, sinasabi ng mensahe na maaaring may ilang record na nai-save na at kung aling batch ang dapat suriin. Tingnan ang batch na iyon sa ilalim ng **Settings > Batches** sa B1 Admin, at i-undo ito kung kinakailangan, bago mo patakbuhin muli ang import. Kung hindi, maaaring mai-import nang dalawang beses ang mga tao o regalo.
 
 :::warning
 Huwag isara ang iyong browser habang tumatakbo ang transfer. Hintayin hanggang ipakita ng lahat ng hakbang na kumpleto na.
@@ -194,3 +199,5 @@ Kapag tapos na ang transfer, maglaan ng ilang minuto para i-verify ang iyong dat
 Kung makakita ka ng problema, maaari mong i-edit ang mga indibidwal na profile mula sa pahinang People. Maaari mo ring patakbuhin muli ang transfer tool para [i-export ang iyong datos](exporting-data.md) bilang backup.
 
 Kung pumalya mismo ang import -- maling file, maling na-map na column, o mga taong dalawang beses pumasok -- maaari mong i-undo ang buong import sa loob ng 30 araw. Bawat import sa **B1 Database** ay naitatala bilang batch na pinangalanang *Import from `<source>` `<date>`* sa ilalim ng **Settings > Batches** sa B1 Admin; i-click ang **Undo** dito para alisin ang lahat ng ginawa ng import, pagkatapos ayusin ang iyong file at patakbuhin muli ang import. Nananatili ang mga talaang na-edit ng sinuman mula nang mag-import. Tingnan ang [Batches](../settings/batches.md).
+
+Habang nakikita pa ang mga resulta ng import, mayroon ding button na **I-undo ang Import** ang B1 Transfer na nagbubura sa mga record na nagawa ng import, kasama ang anumang na-edit mo na mula noon. Kung hindi makumpirma ng B1 na nabura ang ilan sa mga ito, sasabihin ng tool kung ilan. I-click muli ang **I-undo ang Import** para subukang muli ang mga iyon lamang.

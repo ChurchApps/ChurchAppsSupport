@@ -37,7 +37,7 @@ B1 Admin s'intègre à **Stripe**, **Kingdom Funding** et **Paystack** (pour les
 Votre Clé secrète Stripe n'est affichée qu'une seule fois. Copiez-la dans un endroit sûr avant de quitter le tableau de bord Stripe. Si vous la perdez, vous devrez générer une nouvelle clé.
 :::
 
-## Choisir votre devise
+## Choisir votre devise {#choosing-your-currency}
 
 Après avoir sélectionné Stripe comme fournisseur, une liste déroulante **Devise** apparaît à côté de vos clés API. Choisissez la devise qui correspond à la devise de règlement de votre compte Stripe afin que les dons soient débités correctement.
 
@@ -65,7 +65,7 @@ Google Pay ne nécessite aucune configuration. Apple Pay exige que le domaine de
 
 Les donateurs sur la page de dons publique peuvent cocher **Donner anonymement**. Un don anonyme est enregistré sans donateur associé, il est tout de même affecté au fonds choisi par le donateur, et il apparaît comme **Anonyme** dans vos lots et vos rapports. L'adresse e-mail du donateur reste obligatoire afin que le reçu puisse être envoyé, mais aucune fiche de personne n'est créée. Les dons anonymes sont uniquement ponctuels et n'apparaissent sur aucun relevé de dons.
 
-## Dons récurrents échoués
+## Dons récurrents échoués {#failed-recurring-gifts}
 
 Lorsqu'un don récurrent sur Stripe ou Kingdom Funding échoue (par exemple, une carte expirée ou refusée), le paiement échoué apparaît sous **Dons > Dons échoués** avec le donateur, le montant, la date et la raison donnée par la passerelle. Cliquez sur **Réessayer** pour tenter à nouveau le prélèvement une fois que le donateur a mis à jour son moyen de paiement.
 
@@ -100,7 +100,7 @@ Cette vérification fonctionne pour Stripe, Kingdom Funding et Paystack. Pour Pa
 
 Votre page de dons est maintenant en ligne. Les membres peuvent la consulter à l'adresse `votresousdomaine.b1.church/donate`.
 
-## Partager votre lien de dons
+## Partager votre lien de dons {#sharing-your-giving-link}
 
 Pour trouver votre URL de dons, allez dans **B1 Admin** et cliquez sur l'icône **Paramètres** pour voir votre sous-domaine. Votre lien de dons suit ce format :
 
@@ -110,7 +110,7 @@ Partagez ce lien sur votre site web, dans vos e-mails ou dans votre bulletin afi
 
 Vous pouvez aussi cliquer sur **Lien de la page de dons** en haut de **Dons > Fonds** pour copier ce lien ou le télécharger sous forme de code QR (**Télécharger le PNG**).
 
-### Liens avec un fonds et un montant prédéfinis
+### Liens avec un fonds et un montant prédéfinis {#links-with-a-preset-fund-and-amount}
 
 Pour envoyer les donateurs directement vers un fonds précis, allez dans **Dons > Fonds** et cliquez sur **Lien de don** sur le fonds. Vous pouvez éventuellement saisir un montant, puis copier le lien. La boîte de dialogue affiche aussi un code QR pour le même lien ; cliquez sur **Télécharger le PNG** pour l'enregistrer pour un bulletin, une diapositive ou une affiche. Lorsqu'un donateur ouvre le lien ou scanne le code, le fonds et le montant sont déjà sélectionnés sur la page de dons. Le lien prend la forme suivante :
 
@@ -118,7 +118,7 @@ Pour envoyer les donateurs directement vers un fonds précis, allez dans **Dons 
 
 Les mêmes paramètres fonctionnent dans l'élément **Lien de don** du créateur de site web.
 
-### Liens qui démarrent sur un don récurrent
+### Liens qui démarrent sur un don récurrent {#links-that-start-on-a-recurring-gift}
 
 Les boîtes de dialogue **Lien de don** et **Lien de la page de dons** comportent une case **Démarrer en don récurrent**. Si vous la cochez, le lien (et son code QR) reçoit `recurring=1`, par exemple :
 

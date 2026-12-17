@@ -23,7 +23,7 @@ A ChurchApps tem cerca de 20 repositórios independentes (não é um monorepo). 
 │  B1App      portal do membro + │ ─────────▶ │   giving        messaging     doing          │
 │             sites das igrejas  │            │                                              │
 │  B1Checkin  quiosque de check-in│ ◀───WS───▶ │   um banco MySQL por módulo (6 no total)     │
-│                                │            └──────────────────────────────────────────────┘
+│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   SQLite: shared directory + file per church │
 │  FreePlay   player de conteúdo │            ┌──────────────────────────────────────────────┐
 │             para TV            │            │  LessonsApi — backend do Lessons.church      │
 └───────────────┬────────────────┘            └──────────────────────────────────────────────┘
@@ -35,7 +35,7 @@ A ChurchApps tem cerca de 20 repositórios independentes (não é um monorepo). 
 
 Duas regras estruturais definem tudo o que é documentado nesta seção:
 
-1. **Os módulos são isolados.** Cada módulo da Api é dono do seu banco de dados e das suas tabelas. Outros módulos e aplicativos acessam seus dados somente por meio dos endpoints REST. Veja [Estrutura de módulos](../api/module-structure.md).
+1. **Os módulos são isolados.** Cada módulo da Api é dono das suas tabelas; outros módulos e aplicativos acessam seus dados somente por meio dos endpoints REST. Veja [Estrutura de módulos](../api/module-structure.md).
 2. **O código compartilhado é distribuído como pacotes npm.** Os aplicativos nunca importam o código-fonte uns dos outros. Tudo o que é reutilizado atravessa os limites entre repositórios por meio de `@churchapps/helpers`, `@churchapps/apphelper` ou `@churchapps/apihelper`. Veja [Bibliotecas compartilhadas](../shared-libraries/index.md).
 
 ## Mapas do sistema

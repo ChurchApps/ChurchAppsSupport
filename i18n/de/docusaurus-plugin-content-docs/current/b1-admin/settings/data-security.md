@@ -1,6 +1,6 @@
 ---
 title: "Datensicherheit"
-description: "Erfahren Sie, wie ChurchApps die Daten Ihrer Gemeinde in B1 Admin schützt – von gehashten Passwörtern und HTTPS bis zu getrennten Datenbanken und DSGVO-Werkzeugen."
+description: "So schützt ChurchApps die Daten Ihrer Gemeinde in B1 Admin, von gehashten Passwörtern und HTTPS bis zu einer eigenen Datenbankdatei für jede Gemeinde und DSGVO-Werkzeugen."
 ---
 
 # Datensicherheit
@@ -38,10 +38,12 @@ Wir wenden die branchenüblichen bewährten Verfahren für Sicherheit an, einsch
 
 ## Trennung der Daten {#data-segregation}
 
-Die Daten werden je nach Zuständigkeit in verschiedene Datenbanken aufgeteilt. Jedes unserer Module (Mitgliederverwaltung, Spenden, Anwesenheit, Nachrichten, Dienste und Inhalte) ist ein eigenständiger Datenbereich mit eigenen Datenbanken. Wird einer davon kompromittiert, ist der Nutzen der Daten ohne Kompromittierung der anderen stark eingeschränkt. Wäre zum Beispiel die Spenden-API bzw. -Datenbank betroffen, könnte ein Angreifer möglicherweise eine Liste von Spenden und Daten einsehen (niemals aber Karten- oder Bankdaten). Er hätte jedoch keinen Zugriff darauf, welche Nutzer gespendet haben oder für welche Gemeinden die Spenden bestimmt waren, da diese Daten in der getrennten Mitgliederdatenbank gespeichert sind.
+Die Daten jeder Gemeinde werden in einer eigenen Datenbankdatei gespeichert. Ihre Personen, Gruppen, Spenden, Anwesenheiten, Nachrichten, Aufgaben und Website-Inhalte liegen in einer Datei, die nur Ihrer Gemeinde gehört; die Datei nimmt keine Datensätze einer anderen Gemeinde an. Innerhalb der Datei einer Gemeinde führt jeder Teil von B1 (Mitgliederverwaltung, Spenden, Anwesenheit, Nachrichten, Dienste und Inhalte) seine eigenen Tabellen.
+
+Eine separate, gemeinsame Datenbank enthält, was vor der Auswahl einer Gemeinde benötigt wird, etwa Anmeldekonten mit gehashten Passwörtern, die Liste der Gemeinden und welche Gemeinden zu welchem Konto gehören.
 
 :::info
-Die Datentrennung bedeutet, dass die Kompromittierung eines Systems nicht den Zugriff auf alle Daten einer Gemeinde ermöglicht. Jede API arbeitet unabhängig mit ihrer eigenen Datenbank, was die Auswirkungen einer möglichen Datenpanne begrenzt.
+Da jede Gemeinde eine eigene Datei hat, bleiben ihre Datensätze von denen jeder anderen Gemeinde getrennt. Ihre Rollen und Berechtigungen bestimmen, wer innerhalb Ihrer Gemeinde welche Art von Daten sehen darf.
 :::
 
 ## Eingeschränkter Zugriff {#limited-access}

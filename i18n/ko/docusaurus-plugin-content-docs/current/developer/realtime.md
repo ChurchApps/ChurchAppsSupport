@@ -31,14 +31,13 @@ ChurchApps는 그룹 채팅, 개인 메시지, 콘텐츠 노트, 라이브 스�
 2. `connections` 테이블에 기록되는 **연결 행**(`POST /messaging/connections`) -- `(socketId, churchId, conversationId)` 튜플을 어떤 방(room)의 구독자로 표시합니다.
 3. `DeliveryHelper.sendConversationMessages()`가 수행하는 **서버 측 팬아웃(fan-out)** -- 메시지가 저장되면(`POST /messaging/messages/send`) 서버가 일치하는 연결 행을 읽어 열려 있는 각 소켓으로 타입이 지정된 페이로드를 푸시합니다.
 
-Socket.IO도, 롱폴링 대체 수단도, 별도의 마이크로서비스도 없습니다. WebSocket은 REST API와 동일한 프로세스에서 실행됩니다(AWS에서는 HTTP용 `web` Lambda, WebSocket용 `socket` Lambda로 나뉘며, 로컬 및 Railway에서는 하나로 결합된 프로세스입니다).
+Socket.IO도, 롱폴링 대체 수단도, 별도의 마이크로서비스도 없습니다. WebSocket은 REST API와 같은 프로세스에서 실행됩니다(AWS에서는 HTTP용 `web` Lambda, WebSocket용 `socket` Lambda로 나뉘며, 로컬 및 자체 호스팅 서버에서는 하나로 결합된 프로세스입니다).
 
 ## 포트와 전송
 
 | 환경 | HTTP | WebSocket |
 |-------------|------|-----------|
-| 로컬 개발   | `8084` | `ws://localhost:8087`(별도의 `WebSocketServer`) |
-| Railway / Docker / 단일 포트 호스트(`RAILWAY_ENVIRONMENT` 또는 `SELF_HOSTED` 설정 시) | 공유 | 공유 HTTP 서버(`SocketHelper.attachToServer()`) |
+| 로컬 개발, Docker, 기타 자체 호스팅 서버(`SELF_HOSTED` 설정 시) | `8084` | 같은 포트, 공유 HTTP 서버 사용(`SocketHelper.attachToServer()`) |
 | AWS Lambda  | API Gateway HTTP | API Gateway WebSocket(`$connect` / `$disconnect` / `$default` 라우트) |
 
 전송 방식을 결정하는 것은 `deliveryProvider` 구성입니다.

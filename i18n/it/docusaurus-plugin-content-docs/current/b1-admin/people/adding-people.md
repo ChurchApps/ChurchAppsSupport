@@ -38,7 +38,7 @@ Si apre la scheda profilo della persona, pronta per l'aggiunta di altri dettagli
 Se stai passando da un altro sistema di gestione per chiese, la funzione [Importa dati](importing-data.md) ti permette di caricare l'intero elenco da un file CSV, molto più rapidamente che aggiungere le persone una alla volta.
 :::
 
-### Avvisi di duplicato
+### Avvisi di duplicato {#duplicate-warnings}
 
 Quando inserisci un indirizzo email nel modulo **Aggiungi una nuova persona**, B1 verifica la presenza di duplicati prima del salvataggio. Se l'indirizzo email (oppure, quando crei una persona dal modulo di modifica completo, il numero di telefono o la combinazione di nome, cognome e data di nascita) corrisponde a qualcuno già presente nel database, prima che il nuovo record venga salvato compare una finestra **Possibile duplicato**. Vengono elencate le persone corrispondenti con email, telefono e data di nascita, così puoi confrontarli.
 
@@ -47,7 +47,7 @@ Quando inserisci un indirizzo email nel modulo **Aggiungi una nuova persona**, B
 
 Il controllo dei duplicati avviene solo quando crei una persona nuova: la modifica di una scheda esistente non lo attiva mai. Serve a impedire nuovi duplicati, non unisce due record già esistenti. Per trovare e unire record già duplicati, usa [Possibili duplicati](./searching-people.md#possible-duplicates) nella pagina Persone.
 
-## Modificare i dettagli
+## Modificare i dettagli {#editing-details}
 
 1. Nella scheda profilo della persona, clicca sul pulsante **Modifica** a sinistra, sotto la sezione **Nucleo familiare**.
 2. Nel modulo **Dati personali**, inserisci altre informazioni come il **Titolo** (scegli tra Sig., Sig.ra, Sig.na, Ms, Dott., Prof., Rev. o Pastore dall'elenco, oppure digita il tuo, fino a 10 caratteri), il secondo nome, il soprannome, le **Note per il cartellino** (stampate sui cartellini del check-in e mostrate come etichetta di avviso nella scheda profilo), il **Numero donatore**, lo stato di membro (**Visitatore**, **Ospite**, **Frequentatore abituale**, **Membro**, **Personale**, **Inattivo** o **Deceduto**), il genere, lo stato civile, la data di nascita e di anniversario, il campus, l'indirizzo, i numeri di telefono con interni e, per bambini e studenti, la classe e la scuola. Seleziona **Nascondi me dall'elenco dei membri** per escludere la persona dall'[elenco stampato](./print-directory.md) e dall'elenco dei membri dell'app. Seleziona **Disattiva i messaggi privati** per impedire alla persona di avviare o ricevere nuove conversazioni private uno a uno nell'app B1; può comunque partecipare alle conversazioni di gruppo, le conversazioni private già esistenti non vengono toccate, e solo il personale può modificare questa impostazione. Funziona insieme all'impostazione della chiesa [Età minima per i messaggi privati](../settings/mobile-app.md). I [campi personalizzati](../settings/custom-fields.md) compaiono dove il pacchetto di personalizzazione della tua chiesa li colloca (i campi migrati dalla vecchia schermata Campi personalizzati si trovano in fondo al modulo).
@@ -88,7 +88,7 @@ Se la stessa persona ha due record, uniscili a partire da quello che vuoi conser
 
 Tutto ciò che appartiene al record rimosso passa su quello che conservi: i membri dell'altro nucleo entrano in questo nucleo, le appartenenze ai gruppi vengono aggiunte (un gruppo a cui erano iscritti entrambi i record viene mantenuto una sola volta), mentre presenze, donazioni, risposte ai moduli, note, documenti e valori dei [campi personalizzati](../settings/custom-fields.md) vengono tutti trasferiti, e il record rimosso viene eliminato. Non puoi unire via il tuo stesso record. Clicca su **Chiudi** nel pannello per annullare senza unire.
 
-## Inviare un'email a una persona
+## Inviare un'email a una persona {#emailing-a-person}
 
 Se la persona ha un indirizzo email registrato, compare un pulsante **Email** accanto a **Modifica**, sotto il nucleo familiare sulla sinistra della scheda.
 
@@ -139,7 +139,7 @@ Ogni file mostra il suo **Nome**, la **Dimensione** e la data di **Aggiunto**, c
 I documenti delle persone sono privati. Vengono sempre salvati nello spazio di archiviazione di ChurchApps, anche se la tua chiesa usa un proprio fornitore di [archiviazione file](../settings/church-settings.md), e ogni download usa un link che scade dopo pochi minuti. I documenti e i link di una persona sono inclusi quando esporti i suoi dati da **Gestione dati**.
 :::
 
-## Lavorare con i moduli
+## Lavorare con i moduli {#working-with-forms}
 
 Puoi compilare moduli personalizzati direttamente dalla scheda di una persona. Sono moduli definiti dall'utente, che puoi creare seguendo la guida [Creare moduli](../forms/creating-forms.md).
 

@@ -32,6 +32,8 @@ Ang pamagat ng item (o, para sa task na walang pamagat, ang taong tungkol dito, 
 
 Kapag may dumating na notification tungkol sa task o card -- bagong assignment, o bagong note sa isa -- ang pag-tap dito ay magbubukas sa **My tasks** na nakabukas na ang item na iyon, sa inbox man o bilang push notification. Kung ang notification ay tungkol sa task na wala sa iyong listahan, gaya ng ginawa mo para sa iba, bubukasin nito ang task na iyon sa B1 Admin.
 
+Kapag naitalaga sa iyo ang isang workflow card, makakatanggap ka rin ng email na may detalye ng card at button na **Buksan ang card** na magdadala sa iyo sa parehong lugar. Kung magbukas ka ng link sa card na naitalaga sa iba, bubukas dito ang card kapag may pahintulot kang tingnan ito.
+
 ## Pagtatrabaho sa Isang Card {#working-a-card}
 
 Nagmumula ang mga card sa mga workflow na inihanda ng staff sa B1 Admin (halimbawa, workflow ng follow-up sa bisita). I-tap ang card para buksan ito. Ipinapakita ng sheet ang:
@@ -40,10 +42,11 @@ Nagmumula ang mga card sa mga workflow na inihanda ng staff sa B1 Admin (halimba
 - **Due** -- ang due date nito.
 - **Snoozed until** -- kapag na-snooze mo ito, ang petsa kung kailan ito babalik.
 - **About** -- ang taong tungkol sa card. Kapag ibinahagi ng directory ang taong iyon sa iyo, ang pangalan nila ay link sa kanilang [directory profile](../community/member-directory.md).
+- **Itinalaga sa** -- kung sino ang itinalaga sa card.
 - **Call** at **Email** -- ang mobile number at email address ng tao, kapag nakatala at ibinahagi sa iyo. I-tap ang numero para tumawag, o ang address para magsimula ng email.
 - **Created** -- kailan ginawa ang card.
 
-Pagkatapos, gumawa ng aksyon:
+Pagkatapos, gumawa ng aksyon. Lalabas lamang ang **Kumpletuhin** at **I-snooze** kapag naitalaga sa iyo ang card o may pahintulot kang i-edit ang mga gawain:
 
 - **Complete** -- tinatapos ang card at isinasara ang sheet. Kung nagtakda ang iyong simbahan ng mga pinangalanang kinalabasan para sa hakbang na ito (halimbawa **Reached** at **No answer**), lalabas ang isang button para sa bawat kinalabasan sa halip na **Complete**; i-tap ang angkop at aayon ang card.
 - **Snooze** -- i-tap ang **1 day**, **3 days**, o **7 days** para itabi muna ang card. Nananatili ito sa iyong listahan na may markang **Snoozed** at ipinapakita ang **Snoozed until** kasama ang petsa ng pagbalik.

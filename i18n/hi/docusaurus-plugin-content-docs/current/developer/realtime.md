@@ -31,14 +31,13 @@ ChurchApps हर रियल-टाइम सुविधा के लिए 
 2. **कनेक्शन रो** (`POST /messaging/connections`) जो `connections` टेबल में दर्ज होती हैं। ये `(socketId, churchId, conversationId)` टपल को किसी रूम का सब्सक्राइबर चिह्नित करती हैं।
 3. **सर्वर-साइड फ़ैन-आउट** `DeliveryHelper.sendConversationMessages()` के ज़रिए। जब कोई संदेश सेव होता है (`POST /messaging/messages/send`), तो सर्वर मेल खाने वाली कनेक्शन रो पढ़ता है और हर खुले सॉकेट को एक टाइप्ड पेलोड भेजता है।
 
-इसमें न Socket.IO है, न long-polling फ़ॉलबैक, और न कोई अलग माइक्रोसर्विस। WebSocket उसी प्रोसेस में चलता है जिसमें REST API चलता है (AWS में HTTP के लिए `web` Lambda और WebSocket के लिए `socket` Lambda; लोकल और Railway पर एक ही संयुक्त प्रोसेस)।
+इसमें न Socket.IO है, न long-polling फ़ॉलबैक, और न कोई अलग माइक्रोसर्विस। WebSocket उसी प्रोसेस में चलता है जिसमें REST API चलता है (AWS में HTTP के लिए `web` Lambda और WebSocket के लिए `socket` Lambda; लोकल और एक स्व-होस्टेड सर्वर पर एक ही संयुक्त प्रोसेस)।
 
 ## पोर्ट और ट्रांसपोर्ट
 
 | वातावरण | HTTP | WebSocket |
 |-------------|------|-----------|
-| लोकल डेवलपमेंट | `8084` | `ws://localhost:8087` (अलग `WebSocketServer`) |
-| Railway / Docker / एकल-पोर्ट होस्ट (`RAILWAY_ENVIRONMENT` या `SELF_HOSTED` सेट) | साझा | साझा HTTP सर्वर (`SocketHelper.attachToServer()`) |
+| लोकल dev, Docker, और अन्य स्व-होस्टेड सर्वर (`SELF_HOSTED` सेट) | `8084` | वही पोर्ट, साझा HTTP सर्वर पर (`SocketHelper.attachToServer()`) |
 | AWS Lambda  | API Gateway HTTP | API Gateway WebSocket (`$connect` / `$disconnect` / `$default` रूट) |
 
 ट्रांसपोर्ट चुनने वाला कॉन्फ़िग `deliveryProvider` है:

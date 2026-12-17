@@ -63,7 +63,7 @@ Transfer 도구는 Source(원본), Preview(미리 보기), Destination(대상), 
 - Email, Home Phone, Mobile Phone, Work Phone
 - Address Line 1, Address Line 2, City, State, Zip Code
 - Birth Date, Anniversary, Gender, Marital Status, Membership Status
-- Household/Family Name
+- Household/Family Name — 값이 같은 사람들은 하나의 가구로 묶입니다. 가족을 함께 유지하려면 이 열을 매핑하세요. 성이 같은 것만으로는 충분하지 않으며, 값이 없는 사람은 각자 자신의 가구를 갖게 됩니다
 - Group Name — 이름으로 사람을 그룹에 배정합니다
 - **Custom Field (match by name)** — 열의 값을 교회의 [사용자 지정 사람 필드](../settings/custom-fields.md) 중 하나에 저장합니다. **B1 field name** 상자가 나타나며, 열 제목으로 채워져 있습니다. B1에 있는 필드 이름과 정확히 같도록 수정하세요(대소문자는 상관없습니다).
 - **Form Answer (custom field)** — 열의 값을 사람의 기록에 연결된 사용자 지정 필드로 저장합니다. 이 옵션을 사용하면 양식의 이름을 입력하라는 안내가 나타납니다.
@@ -102,6 +102,9 @@ Transfer 도구는 Source(원본), Preview(미리 보기), Destination(대상), 
 - **B1 Export Zip** — 데이터를 B1 형식의 zip 파일로 다운로드합니다. 나중에 **B1 Import Zip**으로 복원할 수 있습니다. 백업에 적합합니다.
 - **Breeze Export Zip** — 데이터를 Breeze 형식으로 변환합니다.
 - **Planning Center Zip** — 데이터를 Planning Center 형식으로 변환합니다.
+- **Tithe.ly Export** 및 **CCB / Pushpay Export** — 데이터를 해당 시스템이 사용하는 형식으로 변환합니다.
+
+Breeze, Tithe.ly, CCB / Pushpay 파일에서는 여러 기금에 나뉜 헌금이 기금마다 한 행씩 기록되며, 각 행에는 해당 기금의 금액이 담깁니다.
 
 :::warning
 원본과 대상의 형식은 같을 수 없습니다. 같은 형식이면 도구가 실수로 데이터가 중복되지 않도록 경고합니다.
@@ -128,6 +131,8 @@ Transfer 도구는 Source(원본), Preview(미리 보기), Destination(대상), 
 :::info
 **B1 Import Zip**을 복원할 때, 파일에 없는 항목을 가리키는 기록은 가져오기를 중단하지 않고 건너뜁니다. 여기에는 zip에 없는 사람이나 그룹의 그룹 구성원 정보, 삭제된 그룹이나 사람의 출석 기록, 삭제된 예배 시간과 그룹 간의 연결이 포함됩니다. 어떤 예배 시간에도 연결되지 않은 출석 세션은 그대로 복원됩니다. 마찬가지로 내보낼 때 다운로드하거나 읽을 수 없는 사진은 제외되므로 **Photos** 단계가 계속 진행됩니다.
 :::
+
+단계가 실패하면 전송은 그 지점에서 멈춥니다. 가져오기의 경우 메시지에 일부 레코드가 이미 저장되었을 수 있다는 내용과 확인해야 할 배치가 표시됩니다. 다시 가져오기를 실행하기 전에 B1 Admin의 **Settings > Batches**에서 해당 배치를 확인하고, 필요하면 실행 취소하세요. 그렇지 않으면 사람이나 헌금이 두 번 들어갈 수 있습니다.
 
 :::warning
 전송이 진행 중일 때는 브라우저를 닫지 마세요. 모든 단계가 완료로 표시될 때까지 기다리세요.
@@ -194,3 +199,5 @@ Tithe.ly 내보내기는 한 번에 한 파일씩 가져올 수 있습니다. �
 문제가 있다면 People 페이지에서 개별 프로필을 수정할 수 있습니다. 또한 전송 도구를 다시 실행하여 백업용으로 [데이터를 내보낼](exporting-data.md) 수도 있습니다.
 
 가져오기 자체가 잘못되었다면(잘못된 파일, 잘못 매핑된 열, 두 번 들어온 사람 등), 30일 이내에 가져오기 전체를 되돌릴 수 있습니다. **B1 Database**로 가져올 때마다 B1 Admin의 **Settings > Batches**에 *Import from `<source>` `<date>`*라는 이름의 배치가 기록됩니다. 여기에서 **Undo**를 클릭하면 가져오기로 만들어진 모든 항목이 제거되며, 그다음 파일을 고쳐서 다시 가져오면 됩니다. 가져온 후 누군가 수정한 기록은 그대로 남습니다. [배치](../settings/batches.md)를 참조하세요.
+
+가져오기 결과가 화면에 남아 있는 동안, B1 Transfer에는 **Undo Import** 버튼도 있습니다. 이 버튼은 가져오기로 만들어진 레코드를 삭제하며, 그 이후에 편집한 레코드도 포함됩니다. B1이 일부 레코드가 삭제되었는지 확인할 수 없으면 도구가 그 개수를 알려 줍니다. **Undo Import**를 다시 클릭하면 삭제되지 않은 레코드만 다시 시도합니다.

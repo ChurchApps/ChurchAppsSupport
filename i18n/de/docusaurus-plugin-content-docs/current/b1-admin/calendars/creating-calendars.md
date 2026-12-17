@@ -32,7 +32,7 @@ Wenn Sie in B1 Admin einen Kalender erstellen, können Sie eine übersichtliche 
 
 Um einen Kalender später umzubenennen oder zu löschen, bewegen Sie die Maus über seine Zeile auf der Seite Kalender und klicken Sie auf **Bearbeiten** (oder klicken Sie auf der Detailseite des Kalenders auf **Bearbeiten**).
 
-## Die Detailseite des Kalenders
+## Die Detailseite des Kalenders {#the-calendar-detail-page}
 
 Nachdem Sie einen Kalender erstellt haben, klicken Sie auf seinen Namen (oder bewegen Sie die Maus über seine Zeile und klicken Sie auf **Veranstaltungen verwalten**), um die Detailseite zu öffnen. Diese Seite hat zwei Hauptbereiche:
 

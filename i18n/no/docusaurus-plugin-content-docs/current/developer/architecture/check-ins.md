@@ -50,7 +50,7 @@ Alle tre kaller de samme to API-modulene gjennom `ApiHelper`: **MembershipApi** 
 |----------------|-----------|---------|
 | `campuses` | name, address | Foreldet her — kirkesteder styres i membership-modulen (`/membership/campuses`); attendance-kopien er frosset som skrivebeskyttet for eldre lesere (`models/Campus.ts`) |
 | `services` | campusId, name | En gjentakende samling, f.eks. «Søndag morgen» (`models/Service.ts`) |
-| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | Et tidsrom innenfor en gudstjeneste, f.eks. «09.00» (`models/ServiceTime.ts`). Tidsplankolonnene er valgfrie (migrering `tools/migrations/attendance/2026-10-10_service_time_schedule.ts`) og styrer [innsjekkingsvinduet](#scheduled-check-in-windows) |
+| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | Et tidsrom innenfor en gudstjeneste, f.eks. «09.00» (`models/ServiceTime.ts`). Tidsplankolonnene er valgfrie og styrer [innsjekkingsvinduet](#scheduled-check-in-windows) |
 | `groupServiceTimes` | groupId, serviceTimeId | Koblingstabell: hvilke grupper (klasserom) som samles på hvilke gudstjenestetider (`models/GroupServiceTime.ts`) |
 | `sessions` | groupId, serviceTimeId, sessionDate | Ett møte for én gruppe på én dato — opprettes lazy ved innsjekking (`models/Session.ts`) |
 | `visits` | personId, serviceId, visitDate, checkinTime, securityCode, checkinType, checkedInById, checkoutTime, checkedOutBy, checkedOutById | Ett menneske som deltar på én dato (`models/Visit.ts`). `checkinType` er `member` / `guest` / `volunteer` (NULL = eldre medlem), satt av kiosken og brukt av kapasitets-/forholdsportene. `checkedInById` er medlemspersonen som sjekket inn husstanden (se [Hvem sjekket inn](#who-checked-in)); et midlertidig visningsnavn `checkedInBy` fylles ved lesing og lagres aldri. `checkoutTime` / `checkedOutBy` / `checkedOutById` settes ved utsjekking |
@@ -120,7 +120,7 @@ Fordi grupper er den enkelte sannhetskilden, driver det samme gruppemedlemskapet
 
 ### Innsjekkingstyper {#check-in-types}
 
-Hvert besøk har en `checkinType` — `member`, `guest` eller `volunteer` (NULL betyr eldre/medlem; migrering `tools/migrations/attendance/2026-07-03_checkin_type.ts`). Typen velges **på kiosksiden**: Medlem / Gjest / Frivillig-brikker på den utvidede medlemsraden (`B1Checkin/src/components/MemberServiceTimes.tsx`), og settes på hvert ventende besøk ved fullføring (`app/checkinComplete.tsx`, standard `member`). Serveren bruker den i porten — frivillige teller mot bemanningsdekning i stedet for mot kapasitet, og gjester teller mot `guestCapacity`.
+Hvert besøk har en `checkinType` — `member`, `guest` eller `volunteer` (NULL betyr eldre/medlem). Typen velges **på kiosksiden**: Medlem / Gjest / Frivillig-brikker på den utvidede medlemsraden (`B1Checkin/src/components/MemberServiceTimes.tsx`), og settes på hvert ventende besøk ved fullføring (`app/checkinComplete.tsx`, standard `member`). Serveren bruker den i porten — frivillige teller mot bemanningsdekning i stedet for mot kapasitet, og gjester teller mot `guestCapacity`.
 
 ### Kapasitets- og bemanningsforholdsporter {#capacity-and-volunteer-ratio-gates}
 

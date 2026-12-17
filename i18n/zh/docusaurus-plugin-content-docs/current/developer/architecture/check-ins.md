@@ -50,7 +50,7 @@ POST /attendance/visits/checkin ──▶ { securityCode, streaks }
 |----------------|-----------|---------|
 | `campuses` | name, address | 此处已弃用——校区在会员模块（`/membership/campuses`）中维护；出勤模块中的副本已冻结为只读，供旧版读取器使用（`models/Campus.ts`） |
 | `services` | campusId, name | 定期举行的聚会，例如"周日早间"（`models/Service.ts`） |
-| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | 某场礼拜中的一个时段，例如"9:00 AM"（`models/ServiceTime.ts`）。排期相关列为可选项（迁移脚本 `tools/migrations/attendance/2026-10-10_service_time_schedule.ts`），并驱动[签到窗口](#scheduled-check-in-windows) |
+| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | 某场礼拜中的一个时段，例如 "9:00 AM"（`models/ServiceTime.ts`）。排期栏位为可选项，并驱动[签到窗口](#scheduled-check-in-windows) |
 | `groupServiceTimes` | groupId, serviceTimeId | 连接表：哪些小组（教室）在哪些礼拜时间聚会（`models/GroupServiceTime.ts`） |
 | `sessions` | groupId, serviceTimeId, sessionDate | 某小组在某一日期的一次聚会——在签到时惰性创建（`models/Session.ts`） |
 | `visits` | personId, serviceId, visitDate, checkinTime, securityCode, checkinType, checkedInById, checkoutTime, checkedOutBy, checkedOutById | 某人在某一日期的一次出席（`models/Visit.ts`）。`checkinType` 为 `member` / `guest` / `volunteer`（NULL 表示旧版成员），由自助机设置，并供容量/比例门控使用。`checkedInById` 为完成家庭签到的会员人员（参见[谁完成了签到](#who-checked-in)）；读取时会填入一个临时的 `checkedInBy` 显示名称，且从不保存。`checkoutTime` / `checkedOutBy` / `checkedOutById` 由签离操作盖章 |
@@ -119,7 +119,7 @@ B1Admin 通过一个列定义渲染这些字段：`B1Admin/src/attendance/checki
 
 ### 签到类型 {#check-in-types}
 
-每条到访记录都携带一个 `checkinType`——`member`、`guest` 或 `volunteer`（NULL 表示旧版/成员；迁移脚本 `tools/migrations/attendance/2026-07-03_checkin_type.ts`）。该类型由**自助机端**选择：在展开的成员行上通过 Member / Guest / Volunteer 标签进行选择（`B1Checkin/src/components/MemberServiceTimes.tsx`），并在完成时（`app/checkinComplete.tsx`）盖到每条待定的到访记录上，默认为 `member`。服务器在门控中使用该类型——志愿者计入比例覆盖，而非计入容量；访客则计入 `guestCapacity`。
+每条到访记录都携带一个 `checkinType`——`member`、`guest` 或 `volunteer`（NULL 表示旧版/成员）。该类型由**自助机端**选择：在展开的成员行上通过 Member / Guest / Volunteer 标签进行选择（`B1Checkin/src/components/MemberServiceTimes.tsx`），并在完成时（`app/checkinComplete.tsx`）盖到每条待定的到访记录上，默认为 `member`。服务器在门控中使用该类型——志愿者计入比例覆盖，而非计入容量；访客则计入 `guestCapacity`。
 
 ### 容量与志愿者比例门控 {#capacity-and-volunteer-ratio-gates}
 

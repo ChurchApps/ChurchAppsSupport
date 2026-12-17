@@ -23,7 +23,7 @@ Uma playlist é um loop de imagens e vídeos que você coloca no calendário. No
 
 </div>
 
-## Conectando provedores
+## Conectando provedores {#connecting-providers}
 
 A página **Provedores** lista suas fontes de conteúdo em seções:
 

@@ -35,7 +35,7 @@ Pessoas cujo status de membro é **Inativo** ou **Falecido** nunca aparecem no d
 
 Os membros são agrupados sob títulos de letras (A, B, C e assim por diante) pela primeira letra do sobrenome (ou da última palavra do nome de exibição, quando não há sobrenome cadastrado), e ordenados por sobrenome e depois por nome dentro de cada letra. Nomes que não começam com uma letra são listados em **Outros**, no final. Cada item mostra a foto do membro, o nome de exibição e o status de membro, o que facilita percorrer a lista. Se ninguém corresponder à sua pesquisa, você verá "Nenhum membro encontrado".
 
-## Visualizando o perfil de um membro
+## Visualizando o perfil de um membro {#viewing-a-member-profile}
 
 Toque em qualquer membro da lista para abrir o perfil dele. O perfil mostra o nome, a foto e o status de membro, com botões para **Enviar mensagem**, **Ligar** (para o celular, ou para o telefone fixo se não houver celular) ou enviar um **SMS** (somente celular), quando essas informações estiverem disponíveis. Abaixo, a seção **Informações de contato** mostra os dados que a sua igreja e o membro escolheram compartilhar, como e-mail, telefone e endereço, e **Membros da família** lista as outras pessoas da casa. Toque no e-mail para escrever para a pessoa, ou no endereço para abri-lo no Google Maps. Se a pessoa não tiver compartilhado nenhum dado de contato com você, aparece "Informações de contato não disponíveis"; quem se ocultou do diretório mostra essa mensagem sem nenhum botão de **Mensagem**, **Ligar** ou **SMS**. Um perfil que não existe mais mostra "Pessoa não encontrada" com um link **Voltar para Comunidade**.
 

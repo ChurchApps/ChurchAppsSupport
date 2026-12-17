@@ -49,7 +49,7 @@ Disse innstillingene i kortet **Registration Settings** styrer hvordan medlemmer
 - **Allow pay later (cash or check)** -- Er av som standard. Når den er på, tilbyr betalingssteget på et betalt arrangement en knapp **Register and Pay Later** under kortskjemaet, med teksten "Or register now and pay by cash or check at the event." Påmeldingen lagres som **pending** med hele beløpet som utestående saldo. Menigheter uten nettbasert giving tillater alltid betaling senere (se [Churches Without Online Giving](#churches-without-online-giving)).
 - **Confirmation Message** -- Valgfri ren tekst (opptil 2 000 tegn) som legges til i bekreftelses-e-posten for påmeldingen, for eksempel veibeskrivelse, hva man bør ta med, eller en møtelenke. Linjeskift beholdes. Personer som blir med på ventelisten får ikke meldingen, fordi de ikke har en plass ennå. Tøm boksen for å slutte å sende den.
 
-## Deltakertyper
+## Deltakertyper {#attendee-types}
 
 Deltakertyper lar deg ta ulike priser for ulike typer deltakere, og sette en egen grense for hver enkelt.
 
@@ -95,7 +95,7 @@ De påmeldte velger antall under påmeldingen, og totalene teller mot kapasitete
 
 Hver kode viser et antall **Uses**, slik at du ser hvor ofte den er innløst. De påmeldte får umiddelbar tilbakemelding når de bruker en kode, inkludert tydelige meldinger når en kode er utløpt, ikke har startet ennå, eller krever flere deltakere.
 
-## Venteliste
+## Venteliste {#waitlist}
 
 Slå på **Enable Waitlist** i kortet Registration Settings. Når arrangementet når kapasiteten:
 
@@ -107,7 +107,7 @@ Slå på **Enable Waitlist** i kortet Registration Settings. Når arrangementet 
 Oppflyttede påmeldinger forblir *pending* til eventuelt saldo er betalt. Når de betaler (eller det ikke er noe å betale), bekreftes de.
 :::
 
-## Deltakerlisten
+## Deltakerlisten {#the-registration-roster}
 
 Dette avsnittet dekker pengedelen av deltakerlisten. For listesiden, kolonnene i deltakerlisten, filtrene, **Add Attendee**, **Export CSV** og handlingene for å kansellere, gjenopprette, flytte opp og slette fullt ut, se [Managing Registrations](./managing-registrations.md).
 
@@ -129,7 +129,7 @@ Filterbrikker over tabellen avgrenser listen. Klikk på en brikke for å slå de
 
 Hvis ingenting passer, står det "No registrations match these filters." i listen.
 
-### Redigere en påmelding
+### Redigere en påmelding {#editing-a-registration}
 
 1. Klikk på detaljikonet i raden for å åpne **Registration Details**, og klikk deretter **Edit**. (Avbestilte påmeldinger kan ikke redigeres.)
 2. Endre hver persons fornavn, etternavn eller **Type** (hver type viser prisen sin; **No type** tilbys også). Klikk på fjernikonet for å ta noen av, eller klikk **Add Person** og søk etter noen i menigheten din for å legge til dem. Personer som allerede står på påmeldingen, utelates fra søket. Hver person må ha fornavn og etternavn.
@@ -195,7 +195,7 @@ Hver påmeldt som er pending eller confirmed og skylder penger, får en e-post s
 
 Betalinger går gjennom den samme givertjenesten menigheten din allerede bruker til gaver. Kortopplysninger går rett til leverandøren og berører aldri B1s servere. Priser beregnes alltid på serveren ut fra de konfigurerte typene, valgene og rabattkodene, slik at en påmeldt ikke kan manipulere totalen. Innloggede medlemmer kan betale med et lagret kort. Gjester legger inn et kort ved kassen og må krysse av for **I'm not a robot** før de betaler.
 
-### Menigheter uten nettbasert giving
+### Menigheter uten nettbasert giving {#churches-without-online-giving}
 
 Hvis menigheten din ikke har satt opp en givertjeneste, kan betalte arrangementer likevel ta imot påmeldinger. Betalingssteget forteller de påmeldte at nettbetaling ikke er tilgjengelig, og at de kan betale menigheten direkte. En knapp **Register and Pay Later** lagrer påmeldingen. Den lagres som **pending** med hele beløpet som utestående saldo, og den vises i deltakerlisten med en saldoadvarsel. Når de betaler, bruker du **Record Payment** i dialogen Registration Details (se [Recording Payments and Refunds](#recording-payments-and-refunds)). Når saldoet er betalt i sin helhet, bekreftes påmeldingen.
 

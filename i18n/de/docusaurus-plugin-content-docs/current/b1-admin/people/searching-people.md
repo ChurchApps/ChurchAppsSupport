@@ -81,7 +81,7 @@ Nicht jede Information muss gleichzeitig sichtbar sein. Sie können festlegen, w
    **Donor Number** ist standardmäßig deaktiviert. Aktivieren Sie es, wenn Ihre Gemeinde ihre Geber nummeriert, und klicken Sie auf die Überschrift, um danach zu sortieren.
 3. Die Tabelle aktualisiert sich sofort entsprechend Ihrer Auswahl. Klicken Sie auf **Done** (oder **Close**), um den Dialog **Select Columns** zu schließen. B1 merkt sich Ihre Spalten auf diesem Gerät.
 
-### Benutzerdefinierte Felder als Spalten anzeigen
+### Benutzerdefinierte Felder als Spalten anzeigen {#showing-custom-fields-as-columns}
 
 Die Spaltenauswahl hat zwei Reiter: **Standard** enthält die oben aufgeführten integrierten Spalten, und **Custom** enthält Ihre [benutzerdefinierten Felder](../settings/custom-fields.md) der Gemeinde sowie die Fragen aus allen Formularen für Personen. Aktivieren Sie auf dem Reiter **Custom** ein benutzerdefiniertes Feld, um es als Spalte hinzuzufügen; der Wert jeder Person für dieses Feld erscheint dann in der Tabelle. Werte werden genauso dargestellt wie im Profil der Person: Ja/Nein-Felder zeigen *Yes* oder *No*, Multiple-Choice-Felder zeigen die Bezeichnung der Option, und Datumswerte werden als Kurzdatum angezeigt. Personen ohne Wert für das Feld haben eine leere Zelle.
 
@@ -99,7 +99,7 @@ Weitere Details zum Exportieren finden Sie unter [Daten exportieren](./exporting
 Für komplexere Abfragen – etwa alle, die in den letzten drei Monaten nicht anwesend waren – probieren Sie die Funktion [AI Search](./ai-search.md), mit der Sie in einfacher Sprache suchen können.
 :::
 
-## Erweiterte Suche
+## Erweiterte Suche {#advanced-search}
 
 Die erweiterte Suche ermöglicht präzise Filter durch die Kombination mehrerer Bedingungen. Öffnen Sie sie, indem Sie auf der Seite People unterhalb des Suchfelds auf **Advanced** klicken, dann eine Kategorie aufklappen und die Felder aktivieren, nach denen Sie filtern möchten (Sie können auf den Feldnamen oder sein Kontrollkästchen klicken), und für jedes Feld einen Operator und einen Wert wählen. Zu den Kategorien gehören **Names**, **Demographics** (einschließlich **Grade** und **School**), **Contact Information**, **Membership & Groups** (Mitgliedschaftsstatus, Campus, Erfassungsdatum, Gruppenmitgliedschaft und Gruppenkategorie), **Activity** (Spenden und Anwesenheit) und **Custom Fields**.
 

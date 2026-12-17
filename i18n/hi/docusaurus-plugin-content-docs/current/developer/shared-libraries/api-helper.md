@@ -24,7 +24,7 @@ description: "@churchapps/apihelper पैकेज का संदर्भ, �
 
 - **CustomBaseController** -- API कंट्रोलर के लिए बेस क्लास, जो `inversify-express-utils` पर आधारित है
 - **Auth** -- `CustomAuthProvider`, `AuthenticatedUser`, और `Principal` के माध्यम से JWT प्रमाणीकरण
-- **डेटाबेस उपयोगिताएँ** -- MySQL कनेक्शन प्रबंधन के लिए `DB.query` / `DB.queryOne` और `Pool` क्लास, साथ ही स्कीमा सेटअप के लिए `MySqlHelper` और `DBCreator`
+- **Database utilities** -- `DB.query` / `DB.queryOne` और MySQL कनेक्शन प्रबंधन के लिए `Pool` क्लास, साथ ही स्कीमा सेटअप के लिए `MySqlHelper` और `DBCreator`। Api और LessonsApi अपना डेटा SQLite में रखते हैं और अब इनका उपयोग नहीं करते
 - **AWS एकीकरण** -- S3 फ़ाइल स्टोरेज और SSM Parameter Store से पढ़ने के लिए `AwsHelper`
 - **ईमेल** -- SES और SMTP ट्रांसपोर्ट को सपोर्ट करने वाला `EmailHelper`
 - **कॉन्फ़िग लोडिंग** -- `EnvironmentBase` कनेक्शन स्ट्रिंग और सीक्रेट्स को एनवायरनमेंट वेरिएबल या Parameter Store से पढ़ता है

@@ -50,7 +50,7 @@ POST /attendance/visits/checkin ──▶ { securityCode, streaks }
 |----------------|-----------|---------|
 | `campuses` | name, address | Устарело — кампусы ведутся в модуле membership (`/membership/campuses`); копия в attendance заморожена только для чтения для старых читателей (`models/Campus.ts`) |
 | `services` | campusId, name | Регулярное собрание, например «Sunday Morning» (`models/Service.ts`) |
-| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | Временной слот внутри службы, например «9:00 AM» (`models/ServiceTime.ts`). Столбцы расписания необязательны (миграция `tools/migrations/attendance/2026-10-10_service_time_schedule.ts`) и определяют [окно регистрации](#scheduled-check-in-windows) |
+| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | Временной слот внутри службы, например «9:00 AM» (`models/ServiceTime.ts`). Столбцы расписания необязательны и определяют [окно регистрации](#scheduled-check-in-windows) |
 | `groupServiceTimes` | groupId, serviceTimeId | Таблица связей: какие группы (классы) собираются в каких временах служений (`models/GroupServiceTime.ts`) |
 | `sessions` | groupId, serviceTimeId, sessionDate | Одно собрание одной группы в одну дату — создаётся лениво во время регистрации (`models/Session.ts`) |
 | `visits` | personId, serviceId, visitDate, checkinTime, securityCode, checkinType, checkedInById, checkoutTime, checkedOutBy, checkedOutById | Посещение одним человеком в одну дату (`models/Visit.ts`). `checkinType` — `member` / `guest` / `volunteer` (NULL = устаревший member), задаётся киоском и используется проверками вместимости и соотношения. `checkedInById` — человек из членства, который зарегистрировал семью (см. [Кто проставил регистрацию](#who-checked-in)); временное поле `checkedInBy` с именем заполняется при чтении и никогда не сохраняется. `checkoutTime` / `checkedOutBy` / `checkedOutById` проставляются при выдаче |
@@ -119,7 +119,7 @@ B1Admin выводит эти данные через одно описание 
 
 ### Типы регистрации {#check-in-types}
 
-У каждого визита есть `checkinType` — `member`, `guest` или `volunteer` (NULL означает устаревший/member; миграция `tools/migrations/attendance/2026-07-03_checkin_type.ts`). Тип выбирается **на стороне киоска**: чипы Member / Guest / Volunteer в развёрнутой строке участника (`B1Checkin/src/components/MemberServiceTimes.tsx`), и проставляются на каждый ожидающий визит при завершении (`app/checkinComplete.tsx`, по умолчанию `member`). Сервер учитывает его в проверках: волонтёры засчитываются в покрытие соотношения, а не в вместимость, а гости — в `guestCapacity`.
+У каждого визита есть `checkinType` — `member`, `guest` или `volunteer` (NULL означает устаревший/member). Тип выбирается **на стороне киоска**: чипы Member / Guest / Volunteer в развёрнутой строке участника (`B1Checkin/src/components/MemberServiceTimes.tsx`) и проставляются на каждый ожидающий визит при завершении (`app/checkinComplete.tsx`, по умолчанию `member`). Сервер учитывает его в проверках: волонтёры засчитываются в покрытие соотношения, а не в вместимость, а гости — в `guestCapacity`.
 
 ### Проверки вместимости и соотношения {#capacity-and-volunteer-ratio-gates}
 

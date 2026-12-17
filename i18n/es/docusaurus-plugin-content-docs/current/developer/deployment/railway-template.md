@@ -11,6 +11,18 @@ ChurchApps publica una [plantilla de Railway](https://railway.com) de un solo cl
 
 </div>
 
+:::danger No inicie una nueva instalación de Railway en este momento
+El 16 de diciembre de 2026 la API pasó de MySQL a SQLite. La plantilla de Railway todavía configura MySQL, y la API actual se niega a iniciarse con esa configuración. Hasta que se actualice la plantilla, use [Autohospedaje con Docker](./docker.md) en su lugar.
+
+**Si ya ejecuta ChurchApps en Railway,** sus datos están en MySQL y la API actual no puede leerlos. No hay conversión automática. Proteja su instalación:
+
+1. En la configuración del servicio **Api**, desactive los despliegues automáticos desde GitHub.
+2. Si un despliegue del 16 de diciembre de 2026 o posterior falló, deje en ejecución el último despliegue que funcionaba, o revierta a él desde la pestaña **Deployments**.
+3. No elimine el servicio MySQL, su volumen ni las variables de conexión.
+
+El resto de esta página describe la versión MySQL.
+:::
+
 ## Inicio rápido
 
 [![Desplegar en Railway](https://railway.com/button.svg)](https://railway.com/deploy/b1-template)
@@ -204,7 +216,7 @@ Estas activan funciones específicas y todas se pueden agregar más adelante des
 
 ## Actualizaciones
 
-Cada servicio está vinculado a su repositorio de GitHub correspondiente. Los envíos a `main` en `ChurchApps/Api`, `ChurchApps/B1Admin` o `ChurchApps/B1App` activan despliegues automáticos.
+Cada servicio está vinculado a su repositorio de GitHub correspondiente. Los envíos a `main` en `ChurchApps/Api` o `ChurchApps/B1Admin`, o a `release` en `ChurchApps/B1App`, activan despliegues automáticos. Por ahora, desactívelo para el servicio **Api** (consulte la advertencia al inicio de esta página).
 
 Para fijar una versión específica, cambie la configuración **Branch** de cada servicio a una etiqueta o rama de lanzamiento. Esta es la configuración recomendada para producción, ya que desplegar automáticamente desde `main` le hereda cualquier trabajo en curso.
 

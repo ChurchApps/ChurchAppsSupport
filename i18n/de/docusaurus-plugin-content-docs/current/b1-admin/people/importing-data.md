@@ -63,7 +63,7 @@ Verfügbare B1-Felder sind unter anderem:
 - E-Mail, Telefon (privat), Telefon (mobil), Telefon (geschäftlich)
 - Adresszeile 1, Adresszeile 2, Ort, Bundesland, Postleitzahl
 - Geburtsdatum, Hochzeitstag, Geschlecht, Familienstand, Mitgliedsstatus
-- Haushalts-/Familienname
+- Haushalts-/Familienname — Personen mit demselben Wert hier werden in einem Haushalt zusammengefasst. Ordnen Sie diese Spalte zu, wenn Familien zusammenbleiben sollen; ein gemeinsamer Nachname reicht nicht aus, und wer keinen Wert hat, bekommt einen eigenen Haushalt
 - Gruppenname -- ordnet die Person anhand des Namens einer Gruppe zu
 - **Benutzerdefiniertes Feld (Zuordnung nach Name)** -- speichert die Spalte in einem Ihrer [benutzerdefinierten Personenfelder](../settings/custom-fields.md) der Kirche. Ein Feld **Name des B1-Felds** erscheint, das mit der Spaltenüberschrift vorausgefüllt ist. Ändern Sie es auf den Namen des Feldes, genau so, wie er in B1 erscheint (Groß- und Kleinschreibung spielt keine Rolle).
 - **Formularantwort (benutzerdefiniertes Feld)** -- speichert den Wert dieser Spalte als benutzerdefiniertes Feld am Datensatz der Person. Wenn Sie diese Option verwenden, werden Sie aufgefordert, dem Formular einen Namen zu geben.
@@ -102,6 +102,9 @@ Wählen Sie, wohin die Daten sollen:
 - **B1-Export-ZIP** -- Lädt Ihre Daten als ZIP-Datei im B1-Format herunter, die sich später mit **B1-Import-ZIP** wiederherstellen lässt. Gut für Sicherungen.
 - **Breeze-Export-ZIP** -- Wandelt Ihre Daten in das Breeze-Format um.
 - **Planning-Center-ZIP** -- Wandelt Ihre Daten in das Planning-Center-Format um.
+- **Tithe.ly Export** und **CCB / Pushpay Export** — Konvertieren Sie Ihre Daten in das Format dieser Systeme.
+
+Eine Spende, die auf mehrere Fonds aufgeteilt ist, wird in den Dateien für Breeze, Tithe.ly sowie CCB / Pushpay als eine Zeile pro Fonds geschrieben, jeweils mit dem Betrag dieses Fonds.
 
 :::warning
 Quelle und Ziel dürfen nicht dasselbe Format haben. Wenn sie übereinstimmen, warnt das Werkzeug Sie, um eine versehentliche Doppelung zu verhindern.
@@ -128,6 +131,8 @@ Wenn das Ziel die **B1-Datenbank** ist, trägt die Fortschrittskarte den Titel *
 :::info
 Beim Wiederherstellen eines **B1-Import-ZIP** werden Datensätze, die auf etwas verweisen, das nicht mehr in der Datei enthalten ist, übersprungen, statt den Import zu stoppen: Gruppenmitgliedschaften von Personen oder Gruppen, die nicht in der ZIP-Datei enthalten sind, Anwesenheit bei gelöschten Gruppen oder Personen sowie Verknüpfungen zwischen Gruppen und gelöschten Gottesdienstzeiten. Anwesenheitssitzungen, die nie einer Gottesdienstzeit zugeordnet waren, werden trotzdem wiederhergestellt. Ebenso wird beim Exportieren ein Foto, das nicht heruntergeladen oder gelesen werden kann, ausgelassen, damit der Schritt **Fotos** weiterläuft.
 :::
+
+Schlägt ein Schritt fehl, bricht die Übertragung an dieser Stelle ab. Bei einem Import nennt die Meldung, dass einige Datensätze möglicherweise gespeichert wurden, und welchen Batch Sie prüfen sollten. Sehen Sie sich diesen Batch unter **Settings > Batches** in B1 Admin an und machen Sie ihn bei Bedarf rückgängig, bevor Sie den Import erneut ausführen. Andernfalls könnten Personen oder Spenden doppelt übernommen werden.
 
 :::warning
 Schließen Sie Ihren Browser nicht, während die Übertragung läuft. Warten Sie, bis alle Schritte als abgeschlossen angezeigt werden.
@@ -194,3 +199,5 @@ Nach Abschluss der Übertragung sollten Sie sich einige Minuten Zeit nehmen, Ihr
 Falls Ihnen Probleme auffallen, können Sie einzelne Profile auf der Seite Personen bearbeiten. Sie können das Transfer-Werkzeug auch erneut ausführen, um Ihre Daten [als Sicherung zu exportieren](exporting-data.md).
 
 Wenn der Import selbst schiefgegangen ist – die falsche Datei, eine falsch zugeordnete Spalte, Personen, die doppelt hinzugekommen sind –, können Sie den gesamten Import innerhalb von 30 Tagen rückgängig machen. Jeder Import in die **B1-Datenbank** wird als Stapel mit dem Namen *Import aus `<Quelle>` `<Datum>`* unter **Einstellungen > Stapel** in B1 Admin erfasst; klicken Sie dort auf **Rückgängig**, um alles zu entfernen, was der Import angelegt hat, korrigieren Sie dann Ihre Datei und führen Sie den Import erneut aus. Datensätze, die seit dem Import jemand bearbeitet hat, bleiben erhalten. Siehe [Stapel](../settings/batches.md).
+
+Solange die Ergebnisse eines Imports noch angezeigt werden, bietet B1 Transfer außerdem die Schaltfläche **Undo Import**. Sie löscht die Datensätze, die der Import angelegt hat, einschließlich aller, die Sie seitdem bearbeitet haben. Kann B1 nicht bestätigen, dass einige davon gelöscht wurden, zeigt das Werkzeug an, wie viele. Klicken Sie erneut auf **Undo Import**, um nur diese erneut zu versuchen.

@@ -1,6 +1,6 @@
 ---
 title: "Despliegue de la API"
-description: "Despliegue la API de ChurchApps en AWS Lambda con CloudFormation, incluidos los flujos de trabajo de demo y producción, las vistas previas de change set, las reversiones, las migraciones de base de datos y la configuración de SSM."
+description: "Despliegue la API de ChurchApps en AWS Lambda con CloudFormation, incluidos los flujos de trabajo de demo y producción, las vistas previas de change set, las reversiones, las actualizaciones del esquema de base de datos y la configuración de SSM."
 ---
 
 # Despliegue de la API
@@ -25,9 +25,10 @@ La API se despliega solo mediante GitHub Actions: **Deploy Demo** se ejecuta en 
 
 Cada flujo de trabajo:
 
-1. Compila el código (`yarn build`) y la capa Lambda de dependencias de ejecución (`yarn build-layer`).
-2. Ejecuta `node deploy/deploy.mjs deploy --stage <demo|Prod>`. Esto actualiza el stack de CloudFormation `api-<Stage>` a partir de `deploy/template.json` mediante un change set. Serverless Framework y `serverless.yml` ya no se usan.
-3. Invoca la función `migrate` (vea más abajo) y luego verifica que cada función esté ejecutando la nueva compilación.
+1. Comprueba si la versión cambia el esquema de la base de datos o el código de almacenamiento, y si lo hace, actualiza primero los workers de SQLite (consulte [Actualizaciones del esquema de la base de datos](#database-migrations)).
+2. Compila el código (`yarn build`) y la capa Lambda de dependencias de ejecución (`yarn build-layer`).
+3. Ejecuta `node deploy/deploy.mjs deploy --stage <demo|Prod>`. Esto actualiza el stack de CloudFormation `api-<Stage>` a partir de `deploy/template.json` mediante un change set. Serverless Framework y `serverless.yml` ya no se usan.
+4. Comprueba que todas las funciones estén en ejecución y que la API informe que está en buen estado.
 
 El change set se imprime y se revisa antes de ejecutarse. Cualquier cambio que no sea una actualización de código o configuración de Lambda (y la rotación habitual de la versión de Lambda, de la versión de la capa y del despliegue de API Gateway) detiene el trabajo antes de que cambie algo. Después de la actualización, el script compara la configuración en vivo de cada función con la plantilla.
 
@@ -41,9 +42,17 @@ Para agregar una función, un temporizador, una ruta REST o un ajuste de SSM, ed
 
 Como la compuerta del change set detiene cualquier elemento nuevo, pruebe el cambio ejecutando el flujo de trabajo del entorno con `plan` marcado desde su rama. El plan lista los recursos nuevos. Después de fusionar, despliegue con `allow_changes` configurado exactamente con esas entradas, separadas por comas, con el formato `[Add|Modify|Remove:]<ResourceType>:<LogicalId>` (por ejemplo `Add:AWS::Lambda::Function:FooLambdaFunction,Add:AWS::Logs::LogGroup:FooLogGroup`). Solo pasan los cambios enumerados, y una entrada que no coincide con nada hace fallar la ejecución. Demo se despliega al fusionar, así que el primer despliegue en demo de un cambio así se detiene en la compuerta sin cambiar nada: vuelva a ejecutar **Deploy Demo** manualmente desde `main` con `allow_changes`, y luego **Deploy Prod** de la misma forma.
 
-## Migraciones de base de datos
+## Actualizaciones del esquema de la base de datos {#database-migrations}
 
-**Deploy Prod** aplica las migraciones de base de datos pendientes como parte del despliegue. Las bases de datos de producción solo aceptan conexiones desde dentro de la VPC, así que justo después de la actualización del stack el flujo de trabajo invoca la Lambda `migrate` (`api-Prod-migrate`), que ejecuta las migraciones pendientes de cada módulo y devuelve `{ ok, environment, modules }`. Si algún módulo falla o es rechazado (por ejemplo, una base de datos sin historial de migraciones), el trabajo falla para que el esquema nunca quede detrás del código. **Rollback Prod** revierte solo el código de la Lambda; las migraciones quedan aplicadas, así que manténgalas aditivas. Vea [Administración del servidor — Migraciones de base de datos](../server-admin.md#database-migrations) para revisar el estado o ejecutar migraciones manualmente.
+Las bases de datos de producción y demostración guardan sus datos en archivos SQLite en servidores de trabajo privados (consulte [Base de datos](../api/database.md)). Los workers actualizan los archivos por sí mismos, así que un despliegue no tiene un paso de migración aparte que ejecutar:
+
+- El flujo de trabajo de despliegue compara el código de almacenamiento con la última versión verificada. Si cambió, el flujo actualiza y verifica los workers antes de desplegar la API. Las demás versiones no tocan los workers.
+- **Deploy Prod** solo despliega un cambio de almacenamiento después de que el mismo commit se haya desplegado correctamente en demo.
+- El archivo de cada iglesia recibe cualquier actualización necesaria antes de que la API atienda a esa iglesia.
+
+**Rollback Prod** revierte solo el código de la Lambda. Los archivos actualizados se mantienen actualizados, así que haga cambios de esquema con los que la versión anterior de la API aún pueda funcionar. Ejecutar un flujo de trabajo con `plan` marcado nunca toca el almacenamiento.
+
+Para operaciones alojadas como copias de seguridad, verificaciones y recuperación, consulte [Operaciones de SQLite alojadas](https://github.com/ChurchApps/Api/blob/main/deploy/sqlite/README.md) en el repositorio de la API.
 
 ## Qué se crea
 
@@ -58,7 +67,7 @@ Cada despliegue de la API crea o actualiza las siguientes funciones de AWS Lambd
 | `timerMidnight` | Resúmenes diarios por correo |
 | `timerScheduledTasks` | Tareas programadas diarias |
 | `timerWebhooks` | Entregas de webhooks y envíos programados, cada minuto |
-| `migrate` | Aplica las migraciones de base de datos pendientes; invocada por los flujos de trabajo de despliegue |
+| `migrate` | Confirma que el directorio de SQLite está configurado. Ya no cambia el esquema |
 | `sesFeedback` | Notificaciones de rebotes y quejas de SES desde SNS |
 
 ## Configuración del entorno

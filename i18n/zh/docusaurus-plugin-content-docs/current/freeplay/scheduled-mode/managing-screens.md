@@ -70,7 +70,7 @@ FreePlay Admin 中的 **Screens** 页面列出了与你教会配对的每台电�
 如果某个屏幕显示缺少文件，请确认它在线且有可用存储空间。电视会在下次签到时自行下载缺失的文件。
 :::
 
-## 编辑屏幕
+## 编辑屏幕 {#editing-a-screen}
 
 1. 点击屏幕旁边的 **Edit**，或在其页面上点击。
 2. 更改 **Label**、**Calendar** 或 **Mode**（**Scheduled** 或 **Manual**）。

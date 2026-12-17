@@ -7,7 +7,7 @@ description: "Explains the ChurchApps API's modular monolith design, its six dat
 
 <div class="article-intro">
 
-The ChurchApps API is a **modular monolith** -- a single codebase that serves six data modules, each with its own database. This architecture gives you the organizational benefits of microservices (clear boundaries, independent data stores) with the operational simplicity of a single deployment.
+The ChurchApps API is a **modular monolith** -- a single codebase that serves six data modules, each with its own tables. This architecture gives you the organizational benefits of microservices (clear boundaries, separate ownership of data) with the operational simplicity of a single deployment.
 
 </div>
 
@@ -27,7 +27,7 @@ The ChurchApps API is a **modular monolith** -- a single codebase that serves si
 - **Runtime:** Node.js 24.x with TypeScript (ES modules)
 - **Framework:** Express
 - **Dependency Injection:** Inversify (decorator-based routing)
-- **Database:** MySQL -- one database per module, each with its own connection pool
+- **Database:** SQLite -- one file per church, plus a shared directory database (see [Database](./database.md))
 - **Auth:** JWT-based authentication via `CustomAuthProvider`
 - **Deployment:** AWS Lambda via a CloudFormation template (`deploy/template.json`)
 
@@ -36,18 +36,21 @@ The ChurchApps API is a **modular monolith** -- a single codebase that serves si
 | Protocol | Port | Description |
 |----------|------|-------------|
 | HTTP | `8084` | Main REST API |
-| WebSocket | `8087` | Real-time socket connections |
+| WebSocket | `8084` | Real-time socket connections, on the same port as HTTP |
 
 ## Lambda Functions
 
-When deployed to AWS, the API runs as six Lambda functions:
+When deployed to AWS, the API runs as nine Lambda functions:
 
 - **`web`** -- Handles all HTTP requests
+- **`mcpAuthorizer`** -- Checks the token on `/mcp` requests
 - **`socket`** -- Manages WebSocket connections
 - **`timer15Min`** -- Runs every 30 minutes for email notifications (the name is historical)
 - **`timerMidnight`** -- Runs daily for digest emails and maintenance tasks
 - **`timerScheduledTasks`** -- Runs daily for due automations and overdue workflow processing
 - **`timerWebhooks`** -- Runs every minute to deliver queued outbound webhooks
+- **`migrate`** -- Confirms that the SQLite directory is configured
+- **`sesFeedback`** -- Handles email bounce and complaint notices
 
 ## Shared Libraries
 
@@ -63,7 +66,7 @@ The API uses ES modules (`"type": "module"` in `package.json`). Make sure your i
 ## In This Section
 
 - **[Local Setup](./local-setup.md)** -- Clone, configure, and run the API locally
-- **[Database](./database.md)** -- Database-per-module architecture, schema scripts, and data access patterns
+- **[Database](./database.md)** -- The shared directory, one file per church, schema changes, and data access patterns
 - **[Module Structure](./module-structure.md)** -- Controllers, repositories, models, and authentication
 - **[API Keys](./api-keys.md)** -- Personal access tokens for scripts and connectors
 - **[Connected Apps (OAuth)](./connected-apps.md)** -- Multi-tenant OAuth flow for third-party apps

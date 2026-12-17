@@ -50,13 +50,13 @@ Les modèles se trouvent dans `models/Registration.ts` ; les correspondances de 
 | `registrationPayments` | Le registre des paiements : une ligne par mouvement d'argent sur une inscription | registrationId, gatewayId, provider, transactionId, method, amount, currency, **kind** (`charge` en ligne / `payment` saisi par le personnel hors ligne / `refund`), **status** (`succeeded`, ou `pending` pendant qu'un remboursement par passerelle est en cours), personId |
 | `registrationCoupons` | Codes de réduction par événement | eventId, code, **discountType** (`percent` / `amount`), **value**, startDate, endDate, **minMembers**, **maxUses**, active |
 
-Les paramètres d'inscription se trouvent sur la ligne `events` : `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (bit, 1 par défaut), **`allowPayLater`** (bit, 0 par défaut) et **`confirmationMessage`** (nullable VARCHAR(2000), texte brut). Les trois derniers proviennent des migrations `content/2026-11-24_registration_payment_options` et `content/2026-11-24_event_confirmation_message`, ainsi que de `registrationTypes.depositAmount` (DECIMAL(10,2) NULL). Les événements ont aussi reçu un champ libre `location` (VARCHAR(255)) sans rapport, dans `content/2026-11-23_event_location`.
+Les paramètres d'inscription se trouvent sur la ligne `events` : `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (bit, 1 par défaut), **`allowPayLater`** (bit, 0 par défaut) et **`confirmationMessage`** (VARCHAR(2000) nullable, texte brut). Les trois derniers sont arrivés en novembre 2026, avec `registrationTypes.depositAmount` (décimal nullable) et un champ `location` libre, sans rapport, sur les événements.
 
 Remarques :
 
 - **Il n'existe pas de table de liste d'attente.** Les groupes en liste d'attente sont des lignes `registrations` avec `status = 'waitlisted'` ; tout le cycle de vie de la liste d'attente se réduit à des transitions de statut sur cette seule table.
 - **Aucun compteur stocké.** Les décomptes de places « vendues » / « utilisées » (capacité de l'événement, capacité par type, capacité par sélection, utilisations des coupons) sont calculés par des sous-requêtes corrélées sur les lignes dont le statut est dans `('pending','confirmed')` (`RegistrationTypeRepo.loadActiveWithUsage`, `RegistrationRepo.countActiveForEvent` / `countActiveForCoupon`). Annuler une inscription libère donc la capacité sans aucune comptabilité.
-- Les prix sont des colonnes DECIMAL de MySQL (chaînes sur le réseau) converties avec `Number()` dans l'aide de tarification.
+- Les prix sont des colonnes décimales converties avec `Number()` dans l'aide de tarification.
 - **`amountPaid` est le net du registre.** Les charges et les paiements hors ligne l'augmentent, les remboursements le diminuent, et le solde dû est toujours `totalAmount − amountPaid` (`RegistrationPaymentHelper.balanceDue`). Les remboursements ne modifient jamais `status`.
 
 ## Surface REST

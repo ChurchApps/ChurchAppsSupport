@@ -37,7 +37,7 @@ Kung nawala ng magulang ang pickup label o nag-check in nang hindi nagpi-print n
 
 Kung walang nasa sambahayan na naka-check in, sasabihin ng kiosk na **No one in this household is checked in right now.** I-tap ang **New search** para subukan muli, o ang **Enter code instead** para bumalik sa code keypad.
 
-Kung mali ang na-type na code, ipapakita ng kiosk ang **No active check-ins match that code. Please try again.** at buburahin ang field; ang problema sa koneksyon ay nagpapakita ng **Couldn't look up that code. Please try again.** Ang code keypad ay nag-aalok lamang ng mga karakter na maaaring nasa code (mga digit 2-9 at mga katinig), kaya hindi kailanman magkakaroon ng patinig o 0 o 1 ang code.
+Kung mali ang na-type na code, ipapakita ng kiosk ang **No active check-ins match that code. Please try again.** at buburahin ang field; ang problema sa koneksyon ay nagpapakita ng **Couldn't look up that code. Please try again.** Makikita mo ang parehong mensahe, sa pamamagitan man ng code o pangalan, kapag hindi mai-load ng kiosk ang pickup list ng sambahayan o ang isa sa mga bata. Hihinto ito roon para walang makaligtaang may markang **Not Authorized**. Subukang muli, at kung patuloy itong nangyayari, hanapin ang pamilya sa B1 Admin at sundin ang child-safety procedure ng simbahan mo. Ang code keypad ay nag-aalok lamang ng mga karakter na maaaring nasa code (mga digit 2-9 at mga katinig), kaya hindi kailanman magkakaroon ng patinig o 0 o 1 ang code.
 
 :::warning
 Nilalaktawan ng paghahanap ng pamilya sa pangalan ang pagtutugma ng security code, kaya sundin ang child-safety procedure ng iyong simbahan, gaya ng pagsuri ng ID o pagkumpirma sa tao laban sa listahan ng pinagkakatiwalaang sundo ng sambahayan, bago mag-check out ng mga bata sa ganitong paraan.
@@ -79,6 +79,8 @@ Kung walang texting provider ang simbahan, sasabihin ng kiosk ang **No SMS provi
 ## Muling Pag-print ng mga Label {#reprinting-labels}
 
 Kung nawala o nasira ang isang nametag o pickup label, maaaring i-reprint ng mga staff sa isang manned station ang mga label ng pamilya mula sa check-out screen: ilagay ang security code (o hanapin ang pamilya sa pangalan), pagkatapos i-tap ang **Reprint labels**. Ginagamit ng reprint ang parehong printer, label template, at security code tulad ng orihinal na check-in, at kukumpirmahin ito ng kiosk gamit ang **Labels sent to printer**. Kung hindi nagpi-print ng label ang mga grupo ng pamilya, sasabihin nitong **No labels to print.**
+
+Kapag hinanap mo ang pamilya sa pangalan at magkakaiba ang oras ng check-in ng mga bata, pinapanatili ng bawat label ang code mula sa sarili nitong check-in. Naka-off ang **Reprint labels** kapag may check-in sa screen na walang 4-character na security code.
 
 ## Emergency Broadcast {#emergency-broadcast}
 

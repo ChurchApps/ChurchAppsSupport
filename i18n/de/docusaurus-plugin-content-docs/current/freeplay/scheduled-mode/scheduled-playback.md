@@ -84,7 +84,7 @@ Ist ein Zeitplan auf **Teacher paced** eingestellt, rücken Bildfolien nicht von
 
 Eine vom Lehrenden getaktete Lektion bleibt über ihre geplante Endzeit hinaus auf dem Bildschirm, bis das letzte Video zu Ende ist — oder, wenn das letzte Element eine Bildfolie ist, bis die lehrende Person **Rechtspfeil** drückt, um sie abzuschließen. Danach geht der Bildschirm zum nächsten geplanten Inhalt über. So wird eine Klasse, die länger dauert, nicht mitten in der Lektion abgeschnitten.
 
-## Aus einem Browser präsentieren
+## Aus einem Browser präsentieren {#presenting-from-a-browser}
 
 Sie können den Kalender eines Bildschirms auch in einem Webbrowser abspielen. Öffnen Sie im FreePlay Admin den Bildschirm über die Seite **Screens** und klicken Sie auf **Present in browser**, oder klicken Sie in der Zeile des Bildschirms auf **Present**. Der Browser folgt dem Kalender dieses Bildschirms genauso wie der Fernseher: Er wechselt die Inhalte zu den geplanten Zeiten, läuft als Schleife oder einmal, je nach Zeitplan, und greift auf die Standard-Schleife des Kalenders zurück. Lektionen mit Lehrertakt warten auf die Taste **→** (oder die Schaltfläche Weiter), und die Leiste zeigt **Paused on last slide**, wenn die letzte Folie erreicht ist.
 

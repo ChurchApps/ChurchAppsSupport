@@ -137,7 +137,7 @@ Fügen Sie den Platzhalter `{answers}` in den Text ein, um eine Kopie der Einrei
 Nachfolge-E-Mails werden nur versendet, nachdem Ihre Gemeinde für den Versand von Gruppen-E-Mails freigegeben wurde, und sie zählen auf das tägliche E-Mail-Limit Ihrer Gemeinde. Siehe [Gruppen-E-Mail für Ihre Gemeinde aktivieren](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::
 
-## Ein Formular duplizieren
+## Ein Formular duplizieren {#duplicating-a-form}
 
 Um ein Formular als Ausgangspunkt für ein neues zu verwenden, klicken Sie in der Liste der Formulare neben dem Formular auf **Duplicate** und bestätigen Sie. Es erscheint die Meldung **Form duplicated**, und B1 erstellt eine exakte Kopie des Formulars — einschließlich aller Fragen —, die Sie anschließend umbenennen und unabhängig bearbeiten können.
 

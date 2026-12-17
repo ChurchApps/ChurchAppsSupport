@@ -37,7 +37,7 @@ Se il genitore ha perso l'etichetta di ritiro o ha fatto il check-in senza stamp
 
 Se nessuno del nucleo è controllato, il chiosco mostra **Nessuno in questo nucleo è controllato al momento.** Tocca **Nuova ricerca** per riprovare, oppure **Inserisci codice** per tornare al tastierino dei codici.
 
-Se un codice viene digitato male, il chiosco mostra **Nessun check-in attivo corrisponde a quel codice. Riprova.** e svuota il campo; un problema di connessione mostra **Impossibile cercare quel codice. Riprova.** Il tastierino dei codici propone solo i caratteri che un codice può contenere (cifre da 2 a 9 e consonanti), quindi un codice non potrà mai includere una vocale, uno 0 o un 1.
+Se un codice viene digitato male, il chiosco mostra **Nessun check-in attivo corrisponde a quel codice. Riprova.** e svuota il campo; un problema di connessione mostra **Impossibile cercare quel codice. Riprova.** Vedi lo stesso messaggio, per codice o per nome, quando il chiosco non riesce a caricare l'elenco dei ritiri del nucleo familiare o uno dei bambini. Si ferma lì, così che nessuno contrassegnato come **Non autorizzato** venga perso. Riprova e, se il problema continua, cerca la famiglia in B1 Admin e segui la procedura di sicurezza dei minori della tua chiesa. Il tastierino dei codici propone solo i caratteri che un codice può contenere (cifre da 2 a 9 e consonanti), quindi un codice non potrà mai includere una vocale, uno 0 o un 1.
 
 :::warning
 Cercare una famiglia per nome salta la corrispondenza del codice di sicurezza, quindi segui la procedura di sicurezza per i bambini della tua chiesa, ad esempio controllando un documento o confermando la persona con l'elenco dei ritiri affidabili del nucleo, prima di sottoporre i bambini a check-out in questo modo.
@@ -79,6 +79,8 @@ Se la chiesa non ha un fornitore di SMS, il chiosco mostra **Nessun fornitore SM
 ## Ristampa di Etichette {#reprinting-labels}
 
 Se un cartellino dei nomi o un'etichetta di ritiro è perso o danneggiato, il personale su una stazione gestita può ristampare le etichette della famiglia dalla schermata di check-out: inserisci il codice di sicurezza (oppure cerca la famiglia per nome), poi tocca **Ristampa etichette**. La ristampa utilizza la stessa stampante, gli stessi modelli di etichetta e lo stesso codice di sicurezza del check-in originale, e il chiosco conferma con **Etichette inviate alla stampante**. Se i gruppi della famiglia non stampano etichette, mostra **Nessuna etichetta da stampare.**
+
+Quando trovi una famiglia per nome e i bambini sono stati registrati in orari diversi, ogni etichetta mantiene il codice del proprio check-in. **Ristampa etichette** è disattivato se uno dei check-in visualizzati non ha un codice di sicurezza a 4 caratteri.
 
 ## Broadcast di Emergenza {#emergency-broadcast}
 

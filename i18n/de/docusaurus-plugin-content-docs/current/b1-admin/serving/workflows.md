@@ -48,7 +48,7 @@ Workflows bringen Personen auf einem visuellen Board durch eine Reihe von Schrit
 Verwenden Sie die Schaltfläche **Duplizieren** in der Workflow-Liste, um einen vorhandenen Workflow -- einschließlich seiner Schritte, automatischen Aktionen und Weiterleitungen -- als Ausgangspunkt für einen neuen zu kopieren.
 :::
 
-## Das Board mit Schritten aufbauen
+## Das Board mit Schritten aufbauen {#building-the-board-with-steps}
 
 Jedes Workflow-Board besteht aus **Schritten**, die von links nach rechts als Spalten angezeigt werden. Öffnen Sie einen Workflow und verwenden Sie **Schritt hinzufügen**, um jede Phase Ihres Prozesses anzulegen.
 
@@ -57,7 +57,7 @@ Wenn Sie einen Schritt hinzufügen oder bearbeiten, können Sie Folgendes konfig
 - **Schrittname** -- die Spaltenüberschrift (zum Beispiel „Willkommensanruf“ oder „Warten auf Anmeldung“).
 - **Anweisungen** -- optionale Hinweise für die Person, die die Karte bearbeitet, etwa ein Telefonskript oder eine Checkliste. Sie erscheinen oben auf jeder Karte in diesem Schritt (siehe [Mit dem Board arbeiten](#working-the-board)). Lassen Sie das Feld leer, wenn Sie keine benötigen. Beim Duplizieren eines Workflows werden die Anweisungen jedes Schritts mitkopiert.
 - **Fällig in (Tagen)** -- legt automatisch ein Fälligkeitsdatum fest, wenn eine Karte in diesen Schritt gelangt. Karten, deren Fälligkeitsdatum überschritten ist, werden als **Überfällig** markiert.
-- **Standardverantwortliche Person** -- die Person oder Gruppe, der neue Karten in diesem Schritt automatisch zugewiesen werden. Ist die Standardverantwortliche eine Person, erhält sie eine Benachrichtigung, dass ihr eine Karte zugewiesen wurde.
+- **Standardverantwortliche Person** -- die Person oder Gruppe, der neue Karten in diesem Schritt automatisch zugewiesen werden. Ist die Standardverantwortliche eine Person, erhält sie eine Benachrichtigung und eine [E-Mail](#assignment-emails), dass ihr eine Karte zugewiesen wurde.
 - **Automatische Aktionen** -- Dinge, die das System von selbst erledigt, sobald eine Karte ankommt (siehe unten).
 - **Weiterleitung** -- wohin die Karte gelangt, wenn sie den Schritt verlässt (siehe [Weiterleitung](#routing-cards-with-outcomes-and-conditions)).
 
@@ -96,7 +96,7 @@ Nachdem alle Aktionen eines Schritts abgeschlossen sind, **bleibt die Karte auf 
 Automatische Aktionen laufen nur, wenn eine Karte über den regulären Ablauf eintrifft -- wenn sie zum ersten Mal hinzugefügt wird, wenn ein Ergebnis oder eine automatische Weiterleitung sie hereinbringt oder nachdem eine Wartezeit abgelaufen ist. Sie werden **nicht** erneut ausgeführt, wenn eine Mitarbeiterin oder ein Mitarbeiter eine Karte manuell auf den Schritt zieht oder sie zurückschickt, sodass eine Person nicht dieselbe E-Mail doppelt erhält.
 :::
 
-### E-Mails senden
+### E-Mails senden {#sending-email}
 
 Wählen Sie **E-Mail senden**, wählen Sie eine Ihrer E-Mail-Vorlagen und geben Sie optional eine eigene Betreffzeile ein. Sobald eine Karte den Schritt betritt, erhält die Person diese E-Mail automatisch. (Wenn für die Person keine E-Mail-Adresse hinterlegt ist, überspringt der Schritt diese Aktion einfach, sofern Sie nicht die [Ersatzoption für das Haushaltsoberhaupt](#head-of-household-fallback) aktivieren.) [Seriendruckfelder](../settings/email-templates.md#merge-fields) in der Vorlage, etwa `{{firstName}}` oder `{{donorNumber}}`, werden mit den eigenen Daten der Person ausgefüllt. Wenn ein Auslöser **Spende · Erstellt** den Workflow gestartet hat, werden die Spendenfelder `{{amount}}`, `{{giftDate}}`, `{{fund}}` und `{{receipt}}` aus dieser Spende ausgefüllt -- auch in Schritten, die nach einer Wartezeit laufen. Siehe [Seriendruckfelder für Spenden](../settings/email-templates.md#gift-merge-fields).
 
@@ -216,7 +216,7 @@ Wenn der Schritt der Karte [Anweisungen](#building-the-board-with-steps) hat, er
 
 In der Kartenansicht können Sie:
 
-- Die Karte einer anderen Person oder Gruppe **zuweisen**. Die neue zugewiesene Person erhält eine Benachrichtigung, dass ihr eine Karte zugewiesen wurde, es sei denn, Sie weisen die Karte sich selbst zu.
+- Die Karte einer anderen Person oder Gruppe **zuweisen**. Ist die neue zuständige Person eine Einzelperson, erhält sie eine Benachrichtigung und eine [E-Mail](#assignment-emails), es sei denn, Sie weisen die Karte sich selbst zu.
 - Die Karte für 1 Tag, 3 Tage oder 1 Woche **zurückstellen**, um ihr Fälligkeitsdatum vorübergehend auszublenden, oder **Datum auswählen…** wählen und einen Tag im Fenster **Zurückstellen bis** auswählen (morgen oder später) und dann auf **Zurückstellen** klicken. Die Karte wird am Beginn dieses Tages wieder aktiv.
 - **Zurückschicken** in den vorherigen Schritt oder **Überspringen** in den nächsten Schritt.
 - **Zuweisung festhalten** -- behält dieselbe verantwortliche Person auf der Karte, selbst wenn sie zwischen Schritten wandert. Standardmäßig wird eine Karte beim Wechsel in einen neuen Schritt der Standardverantwortlichen dieses Schritts zugewiesen; das Festhalten behält die aktuelle Person durchgehend verantwortlich.
@@ -226,7 +226,13 @@ In der Kartenansicht können Sie:
 
 Bei einer Karte zu einer Person zeigt die Ansicht außerdem die Mobilnummer und E-Mail-Adresse dieser Person als Links, die Sie antippen können, um anzurufen oder eine E-Mail zu schreiben, sowie einen Link **Profil anzeigen**, wenn Sie die Berechtigung haben, Personen anzuzeigen. Die Person, der eine Karte zugewiesen ist, sieht Telefonnummer und E-Mail auch ohne Zugriff auf Personen. Wenn Sie Gruppenmitglieder bearbeiten dürfen, öffnet ein Klick auf die E-Mail-Adresse das Fenster **E-Mail**, in dem Sie eine gespeicherte Vorlage laden und direkt aus B1 senden können (siehe [Eine Person per E-Mail kontaktieren](../people/adding-people.md#emailing-a-person)); andernfalls öffnet sich Ihr eigenes E-Mail-Programm.
 
-Notizen werden mit der Karte gespeichert. Jede Person, die die Karte öffnen kann -- einschließlich der Person oder Gruppe, der sie zugewiesen ist -- kann die Notizen lesen und eigene hinzufügen. Personen, die die Karte nicht öffnen können, sehen ihre Notizen nicht.
+Notizen werden mit der Karte gespeichert. Jede Person, die die Karte öffnen kann -- einschließlich der Person oder Gruppe, der sie zugewiesen ist -- kann die Notizen lesen und eigene hinzufügen. Personen, die die Karte nicht öffnen können, sehen ihre Notizen nicht. Wenn jemand eine Notiz hinzufügt, werden die Person, der die Karte zugewiesen ist (oder alle in der zugewiesenen Gruppe), sowie alle benachrichtigt, die bereits eine Notiz zur Karte geschrieben haben. Die Person, die die Notiz geschrieben hat, wird nicht benachrichtigt.
+
+### Zuweisungs-E-Mails {#assignment-emails}
+
+Wenn eine Karte einer Person zugewiesen wird, sendet B1 ihr sofort eine E-Mail. Die E-Mail zeigt, um wen es bei der Karte geht, den Workflow und Schritt, das Erstellungs- und Fälligkeitsdatum sowie die zuständige Person. Die Schaltfläche **Open card** öffnet die Karte in der mobilen Web-App von B1. Siehe [Meine Aufgaben](../../b1-church/getting-started/my-tasks.md).
+
+Personen, die E-Mails für **Tasks & Follow-Ups** in ihren [Benachrichtigungseinstellungen](../../b1-church/getting-started/notification-preferences.md) deaktiviert haben, erhalten diese E-Mail nicht. Karten, die einer Gruppe zugewiesen sind, lösen keine E-Mail aus.
 
 ### Sammelaktionen
 
@@ -246,7 +252,7 @@ Ergebnisse sind Schaltflächen, die in der Kartenansicht erscheinen, wenn Sie ei
 
 So kann eine Entscheidung die Person auf unterschiedliche Wege lenken.
 
-### Automatische Weiterleitung (bedingt)
+### Automatische Weiterleitung (bedingt) {#automatic-routing-conditional}
 
 Automatische Weiterleitungen bewegen eine Karte weiter, **sobald sie einen Schritt betritt** (und nachdem ihre automatischen Aktionen abgeschlossen sind), ohne dass jemand klicken muss, sofern die Person einen festgelegten Satz von Bedingungen erfüllt. Fügen Sie eine Weiterleitung hinzu, wählen Sie den Zielschritt und legen Sie eine oder mehrere **Bedingungen** fest (zum Beispiel den Standort, das Alter oder den Mitgliedschaftsstatus einer Person). Textfelder können exakt oder mit **enthält**, **beginnt mit** oder **endet mit** abgeglichen werden. Eine Weiterleitung ohne Bedingungen trifft auf alle zu.
 

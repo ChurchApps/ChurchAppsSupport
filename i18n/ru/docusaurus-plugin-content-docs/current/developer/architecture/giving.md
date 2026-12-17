@@ -36,7 +36,7 @@ ChurchApps работает с пожертвованиями по модели 
 └─────────────────────┬───────────────────────┘
                       │  сохранение donations + fundDonations — дедупликация через eventLogs / transactionId
                       ▼
-                MySQL (схема giving)
+        SQLite (giving tables, church file)
 ```
 
 Три принципа действуют во всём стеке:
@@ -109,7 +109,7 @@ Paystack отличается от остальных тем, что деньг�
 
 ## Модель данных
 
-Схема giving (`Api/src/modules/giving/db/DatabaseTypes.ts`, модели в `models/`) — это схема MySQL, доступ к которой идёт через Kysely:
+Схема giving (`Api/src/modules/giving/db/DatabaseTypes.ts`, модели в `models/`) хранится в файле SQLite каждой церкви и доступна через Kysely (см. [База данных](../api/database.md)):
 
 | Таблица | Назначение |
 |-------|-------|

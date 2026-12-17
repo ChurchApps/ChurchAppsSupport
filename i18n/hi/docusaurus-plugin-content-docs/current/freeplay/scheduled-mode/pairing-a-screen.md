@@ -62,7 +62,7 @@ TV **Connected!** और फिर **Loading your schedule...** दिखात�
 
 **Pair this screen to a calendar** स्क्रीन का कोड B1 Admin में भी काम करता है। यदि आप उसे वहाँ दर्ज करते हैं और **Show Plans For** के अंतर्गत एक योजना प्रकार चुनते हैं, तो TV [Plan Mode](../plan-mode/index.md) में उस योजना प्रकार का अनुसरण करता है, कैलेंडर के बजाय। देखें [Pairing Your Device](../plan-mode/device-pairing.md)।
 
-## TV से बदलना या अनपेयर करना
+## TV से बदलना या अनपेयर करना {#changing-or-unpairing-from-the-tv}
 
 एक बार TV पेयर हो जाने पर, **Settings** में **Pair to a calendar** पंक्ति उस कैलेंडर का नाम दिखाती है जिसका वह अनुसरण करता है। **This screen follows** संवाद खोलने के लिए पंक्ति चुनें (उदाहरण के लिए **This screen follows Lobby**), जिसमें तीन विकल्प हैं:
 

@@ -63,6 +63,8 @@ Aceita um de três tipos de credenciais:
 
 Não há um token no nível superior. Cada entrada de `userChurches` traz um `jwt` com escopo para aquela igreja; envie-o como `Authorization: Bearer <jwt>` nas requisições seguintes. O `user.jwt` identifica somente o usuário (sem igreja e sem permissões), e cada entrada de `apis` tem um `jwt` próprio, com as mesmas declarações do token da igreja mais o `apiName`. Todos expiram após 2 dias; o `user.jwt` ainda pode ser enviado de volta a este endpoint como `jwt` por 30 dias depois disso, para obter uma resposta nova.
 
+Se os dados de uma igreja não puderem ser lidos durante o login, essa igreja fica de fora de `userChurches` e o seu ID aparece em `unavailableChurchIds`. Esse campo e `incompleteChurchRoleLookup` (`true` quando algumas consultas de função falharam) aparecem somente quando há algum problema.
+
 O exemplo é resumido. Cada `church` também traz `archivedDate`, os campos de endereço e um array `settings` com as configurações do logo; cada grupo também tem `tags`; cada permissão também tem `contentId`; e `apis` pode incluir uma entrada `ReportingApi` com uma lista `permissions` vazia. Um login com falha responde `401` com `{ "errors": ["Login failed"] }`, e tentativas com falha em excesso respondem `429`.
 
 ### Verificação em duas etapas {#two-factor-sign-in}
@@ -133,6 +135,17 @@ Um `jwt` de igreja codifica:
 
 Os usuários podem pertencer a várias igrejas. A resposta de login tem uma entrada de `userChurches` por igreja, cada uma com suas permissões e seu próprio `jwt`. Para trocar de igreja, o cliente envia o `jwt` da entrada dessa igreja; ele não gera tokens por conta própria.
 
+Um usuário com muitas igrejas tem um login mais rápido se o cliente pedir uma igreja por vez. Adicione estes campos opcionais ao corpo de `POST /membership/users/login` ou `POST /membership/users/loginWithCode`:
+
+| Campo | Descrição |
+|-------|-------------|
+| `churchMode` | `"selected"` carrega permissões e tokens somente para `churchId` |
+| `churchId` | A igreja para a qual entrar. Deixe de fora para obter apenas a lista, para um seletor de igrejas |
+
+As outras igrejas do usuário voltam com `deferred: true`, apenas o `id`, o `name` e o `subDomain` da igreja, uma lista `apis` vazia e nenhum `jwt`. Sempre verifique `deferred` antes de usar uma entrada. Quando o usuário escolher uma dessas igrejas, envie `user.jwt` de volta como `jwt` com `churchMode: "selected"` e o `churchId` dessa igreja. Pedir uma igreja da qual o usuário não faz parte nunca o adiciona a ela.
+
+Sem `churchMode`, todas as igrejas são carregadas como antes.
+
 ## Registro de usuários
 
 ### Registrar um novo usuário
@@ -153,7 +166,7 @@ POST /membership/users/register
 }
 ```
 
-Cria um usuário com uma senha temporária aleatória e envia por e-mail um código de verificação de 6 dígitos válido por 15 minutos. O cliente envia esse código para `POST /membership/users/verifyCode` a fim de obter um `authGuid` e, em seguida, define uma senha com `setPasswordGuid` (veja [Gerenciamento de senhas](#password-management)). A resposta é o novo usuário mais `mailConfigured`. Quando o servidor não tem e-mail configurado, nenhum código é enviado: a resposta traz `mailConfigured: false` e um `authGuid`, válido por 15 minutos, para ser usado diretamente. Um endereço que já tem conta retorna 400 `user already exists`. O primeiro usuário registrado em uma nova instância recebe automaticamente acesso de administrador do servidor.
+Cria um usuário com uma senha temporária aleatória e envia por e-mail um código de verificação de 6 dígitos válido por 15 minutos. O cliente envia esse código para `POST /membership/users/verifyCode` a fim de obter um `authGuid` e, em seguida, define uma senha com `setPasswordGuid` (veja [Gerenciamento de senhas](#password-management)). A resposta é o novo usuário mais `mailConfigured`. Quando o servidor não tem e-mail configurado, nenhum código é enviado: a resposta traz `mailConfigured: false` e um `authGuid`, válido por 15 minutos, para ser usado diretamente. Um endereço que já tem conta retorna 400 `user already exists`. O cadastro nunca concede acesso de administrador do servidor; em um servidor auto-hospedado, o proprietário [concede esse acesso a partir do host](../../deployment/docker.md#grant-server-admin-access).
 
 É aceito um campo opcional de armadilha para bots: `fillMs`, quanto tempo o formulário ficou aberto, em milissegundos. Se `fillMs` for um número menor que 2000, nenhuma conta é criada, mas o endpoint ainda retorna um `200` com aparência normal, para que bots não consigam perceber que foram rejeitados. Clientes que omitem o campo se registram normalmente. Não há campo honeypot; um valor em `website` é ignorado.
 
@@ -257,7 +270,7 @@ Não há uma camada CRUD genérica: cada handler chama `checkAccess` para a perm
 
 ### Administrador do servidor {#server-admin}
 
-A permissão `Server.Admin` concede acesso total a todas as igrejas. Ela é atribuída ao primeiro usuário registrado e pode ser concedida a outros pela função de administrador do servidor.
+A permissão `Server.Admin` concede acesso total a todas as igrejas. Ela vem da associação à função de administrador do servidor. Em um servidor auto-hospedado, o proprietário [a concede a partir do host](../../deployment/docker.md#grant-server-admin-access).
 
 ## Ferramentas de usuário para administradores do servidor
 

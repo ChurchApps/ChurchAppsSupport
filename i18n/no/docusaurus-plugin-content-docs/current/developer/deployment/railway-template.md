@@ -11,6 +11,18 @@ ChurchApps publiserer en ett-klikks [Railway](https://railway.com)-mal som gir k
 
 </div>
 
+:::danger Ikke start en ny Railway-installasjon akkurat nå
+Den 16. desember 2026 gikk API-et fra MySQL til SQLite. Railway-malen setter fortsatt opp MySQL, og det nåværende API-et nekter å starte med disse innstillingene. Før malen er oppdatert, bruk [Selvhosting med Docker](./docker.md) i stedet.
+
+**Hvis du allerede kjører ChurchApps på Railway,** ligger dataene dine i MySQL, og det nåværende API-et kan ikke lese dem. Det finnes ingen automatisk konvertering. Beskytt installasjonen din:
+
+1. I **Api**-tjenestens innstillinger, slå av automatiske distribusjoner fra GitHub.
+2. Hvis en distribusjon fra 16. desember 2026 eller senere mislyktes, la den siste fungerende distribusjonen kjøre, eller rull tilbake til den fra fanen **Deployments**.
+3. Ikke slett MySQL-tjenesten, volumet eller tilkoblingsvariablene.
+
+Resten av denne siden beskriver MySQL-versjonen.
+:::
+
 ## Hurtigstart
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/b1-template)
@@ -204,7 +216,7 @@ Disse låser opp bestemte funksjoner og kan alle legges til senere via Railway-d
 
 ## Oppdatering
 
-Hver tjeneste er koblet til sitt respektive GitHub-repo. Pushes til `main` på `ChurchApps/Api`, `ChurchApps/B1Admin` eller `ChurchApps/B1App` utløser automatiske nye distribusjoner.
+Hver tjeneste er koblet til sitt respektive GitHub-repo. Pushes til `main` på `ChurchApps/Api` eller `ChurchApps/B1Admin`, eller til `release` på `ChurchApps/B1App`, utløser automatiske nye distribusjoner. Foreløpig slår du dette av for **Api**-tjenesten (se advarselen øverst på denne siden).
 
 For å låse en bestemt versjon endrer du **Branch**-innstillingen på hver tjeneste til en tagg eller utgivelsesgren. Dette er det anbefalte oppsettet for produksjon — automatisk distribusjon fra `main` gir deg også pågående arbeid.
 

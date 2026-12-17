@@ -137,7 +137,7 @@ Stand Alone 表单有一个 **Form Members** 标签页，用于授予特定人�
 只有在您的教会获准发送群组电子邮件后，后续邮件才会发出，并且会计入您教会的每日邮件限额。请参阅[为您的教会开启群组电子邮件](../groups/group-members.md#turning-on-group-email-for-your-church)。
 :::
 
-## 复制表单
+## 复制表单 {#duplicating-a-form}
 
 如需将某个表单用作新表单的起点，请在表单列表中点击该表单旁边的 **Duplicate** 并确认。系统会显示 **Form duplicated** 消息，B1 会创建该表单的完整副本（包括所有问题），您可以随后重命名并独立编辑。
 

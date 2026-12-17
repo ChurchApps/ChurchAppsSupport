@@ -63,6 +63,8 @@ Akzeptiert einen von drei Anmeldedatentypen:
 
 Es gibt kein Token auf oberster Ebene. Jeder Eintrag in `userChurches` enthält ein `jwt`, das auf diese Gemeinde beschränkt ist; senden Sie es bei nachfolgenden Anfragen als `Authorization: Bearer <jwt>`. `user.jwt` identifiziert nur den Benutzer (keine Gemeinde, keine Berechtigungen), und jeder Eintrag in `apis` hat ein eigenes `jwt` mit denselben Angaben wie das Gemeinde-Token sowie `apiName`. Alle laufen nach 2 Tagen ab; `user.jwt` kann danach noch 30 Tage lang als `jwt` an diesen Endpunkt zurückgesendet werden, um eine neue Antwort zu erhalten.
 
+Kann ein Datenbestand einer Gemeinde beim Anmelden nicht gelesen werden, wird diese Gemeinde aus `userChurches` ausgelassen und ihre ID in `unavailableChurchIds` aufgeführt. Dieses Feld und `incompleteChurchRoleLookup` (`true`, wenn einige Rollenabfragen fehlschlugen) erscheinen nur, wenn ein Problem vorliegt.
+
 Das Beispiel ist gekürzt. Jede `church` enthält außerdem `archivedDate`, ihre Adressfelder und ein Array `settings` mit ihren Logo-Einstellungen; jede Gruppe hat außerdem `tags`; jede Berechtigung hat außerdem `contentId`; und `apis` kann einen Eintrag `ReportingApi` mit einer leeren Liste `permissions` enthalten. Eine fehlgeschlagene Anmeldung antwortet mit `401` und `{ "errors": ["Login failed"] }`, und zu viele Fehlversuche antworten mit `429`.
 
 ### Zwei-Faktor-Anmeldung {#two-factor-sign-in}
@@ -133,6 +135,17 @@ Ein Gemeinde-`jwt` kodiert:
 
 Benutzer können mehreren Gemeinden angehören. Die Anmeldeantwort enthält pro Gemeinde einen Eintrag in `userChurches` mit ihren Berechtigungen und einem eigenen `jwt`. Um die Gemeinde zu wechseln, sendet der Client das `jwt` aus dem Eintrag dieser Gemeinde; er erzeugt keine Token selbst.
 
+Ein Benutzer mit vielen Gemeinden meldet sich schneller an, wenn der Client jeweils nur eine Gemeinde anfordert. Fügen Sie dem Body von `POST /membership/users/login` oder `POST /membership/users/loginWithCode` diese optionalen Felder hinzu:
+
+| Feld | Beschreibung |
+|-------|-------------|
+| `churchMode` | `"selected"` lädt Berechtigungen und Token nur für `churchId` |
+| `churchId` | Die Gemeinde, bei der angemeldet werden soll. Lassen Sie es weg, um nur die Liste zu erhalten, etwa für eine Gemeindeauswahl |
+
+Die übrigen Gemeinden des Benutzers kommen mit `deferred: true` zurück, nur mit `id`, `name` und `subDomain` der Gemeinde, einer leeren Liste `apis` und ohne `jwt`. Prüfen Sie immer `deferred`, bevor Sie einen Eintrag verwenden. Wählt der Benutzer eine dieser Gemeinden, senden Sie `user.jwt` als `jwt` mit `churchMode: "selected"` und der `churchId` dieser Gemeinde zurück. Das Anfordern einer Gemeinde, der der Benutzer nicht angehört, fügt ihn niemals dieser Gemeinde hinzu.
+
+Ohne `churchMode` wird jede Gemeinde wie bisher geladen.
+
 ## Benutzerregistrierung
 
 ### Neuen Benutzer registrieren
@@ -153,7 +166,7 @@ POST /membership/users/register
 }
 ```
 
-Legt einen Benutzer mit einem zufälligen temporären Passwort an und sendet einen 6-stelligen Bestätigungscode, der 15 Minuten gültig ist. Der Client übergibt diesen Code an `POST /membership/users/verifyCode`, um eine `authGuid` zu erhalten, und setzt dann mit `setPasswordGuid` ein Passwort (siehe [Passwortverwaltung](#password-management)). Die Antwort enthält den neuen Benutzer und `mailConfigured`. Ist auf dem Server kein E-Mail-Versand konfiguriert, wird kein Code gesendet: Die Antwort hat `mailConfigured: false` und enthält eine `authGuid`, die 15 Minuten gültig ist und direkt verwendet werden kann. Eine Adresse, die bereits ein Konto hat, liefert 400 `user already exists`. Der erste Benutzer, der auf einer neuen Instanz registriert wird, erhält automatisch Server-Admin-Zugriff.
+Legt einen Benutzer mit einem zufälligen temporären Passwort an und sendet einen 6-stelligen Bestätigungscode, der 15 Minuten gültig ist. Der Client übergibt diesen Code an `POST /membership/users/verifyCode`, um eine `authGuid` zu erhalten, und setzt dann mit `setPasswordGuid` ein Passwort (siehe [Passwortverwaltung](#password-management)). Die Antwort enthält den neuen Benutzer und `mailConfigured`. Ist auf dem Server kein E-Mail-Versand konfiguriert, wird kein Code gesendet: Die Antwort hat `mailConfigured: false` und enthält eine `authGuid`, die 15 Minuten gültig ist und direkt verwendet werden kann. Eine Adresse, die bereits ein Konto hat, liefert 400 `user already exists`. Die Registrierung gewährt nie Server-Admin-Zugriff; auf einem selbst gehosteten Server erteilt ihn der Eigentümer [vom Host aus](../../deployment/docker.md#grant-server-admin-access).
 
 Ein optionales Bot-Fallen-Feld wird akzeptiert: `fillMs`, wie lange das Formular geöffnet war, in Millisekunden. Ist `fillMs` eine Zahl unter 2000, wird kein Konto angelegt, der Endpunkt gibt aber trotzdem eine normal aussehende `200` zurück, damit Bots nicht erkennen können, dass sie abgelehnt wurden. Clients, die es weglassen, registrieren sich wie gewohnt. Es gibt kein Honeypot-Feld; ein Wert für `website` wird ignoriert.
 
@@ -257,7 +270,7 @@ Es gibt keine generische CRUD-Schicht: Jeder Handler ruft `checkAccess` für die
 
 ### Server-Admin
 
-Die Berechtigung `Server.Admin` gewährt vollen Zugriff auf alle Gemeinden. Sie wird dem ersten registrierten Benutzer zugewiesen und kann über die Server-Admin-Rolle an andere vergeben werden.
+Die Berechtigung `Server.Admin` gewährt vollen Zugriff auf alle Gemeinden. Sie stammt aus der Mitgliedschaft in der Server-Admin-Rolle. Auf einem selbst gehosteten Server erteilt der Eigentümer sie [vom Host aus](../../deployment/docker.md#grant-server-admin-access).
 
 ## Werkzeuge für Server-Admins
 

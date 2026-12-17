@@ -96,7 +96,7 @@ Cada entrada de sermão pode incluir:
 - **Descrição** -- Um resumo do conteúdo do sermão.
 - **URL do arquivo de áudio (para podcast)** -- Um link direto para **um** arquivo MP3 ou M4A deste sermão. Este não é o lugar para o endereço de um feed de podcast; um feed colado aqui não será reproduzido. Para trazer um podcast inteiro, use a [Importação em massa](./bulk-import.md#importing-podcast-episodes). Você pode colar uma URL ou, depois que o sermão for salvo, clicar em **Enviar áudio** para enviar um arquivo MP3 ou M4A (até 25 MB), que preenche a caixa automaticamente, e então clicar em **Salvar**. Sermões com este campo (ou um link direto para um arquivo de vídeo) preenchido são incluídos no seu [feed de podcast](./podcast-feed.md), e os membros veem **Ouvir** e **Baixar áudio** neles no aplicativo.
 
-## Linkando para o sermão mais recente
+## Linkando para o sermão mais recente {#linking-to-the-latest-sermon}
 
 O site da sua igreja tem um link que sempre abre o seu sermão mais recente: `/sermons/latest` (por exemplo, `https://suaigreja.b1.church/sermons/latest`). Ele leva ao sermão público com a **Data de publicação** mais recente, então você pode colocá-lo em um menu de navegação, em um boletim informativo ou em uma assinatura de e-mail uma vez e nunca mais atualizá-lo. Se não houver sermões, ele abre a página de Sermões. Veja [Sermões](../../b1-church/content/sermons.md#browsing-sermons-on-the-website) para o que os visitantes veem.
 

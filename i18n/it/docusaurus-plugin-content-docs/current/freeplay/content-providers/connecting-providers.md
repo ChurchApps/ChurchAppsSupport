@@ -47,7 +47,7 @@ Il modo di collegarsi dipende dal provider:
 
 Lessons.church, Bible Project e Jesus Film Project non richiedono un accesso. Seleziona la scheda e FreePlay si collega immediatamente, aggiunge il provider all'elenco **Sfoglia** nella barra laterale e apre il suo browser dei contenuti.
 
-## Autenticazione con dispositivo (codice QR)
+## Autenticazione con dispositivo (codice QR) {#device-flow-authentication-qr-code}
 
 SignPresenter e B1.Church usano un flusso con dispositivo, simile a come accedi alle app di streaming su una TV:
 
@@ -65,7 +65,7 @@ Un indicatore pulsante **In attesa di conferma** e la riga **Controlla il telefo
 
 Quando colleghi **B1.Church**, l'approvazione in B1 Admin può anche assegnare un tipo di piano a questa TV. In quel caso FreePlay apre la schermata di download del piano invece del browser, e **Piano di oggi** compare nella barra laterale. Vedi [Riprodurre il piano di oggi](../plan-mode/playing-todays-plan.md).
 
-## Accesso con il telefono (solo codice QR)
+## Accesso con il telefono (solo codice QR) {#phone-sign-in-qr-code-only}
 
 **Dropbox**, **OneDrive** e **GO! Curriculum** usano un accesso tramite codice QR senza alcun codice da digitare:
 
@@ -80,7 +80,7 @@ Quando colleghi **B1.Church**, l'approvazione in B1 Admin può anche assegnare u
 GO! Curriculum mostra solo le fasce d'età e i video inclusi nel tuo abbonamento Go. Accedi con l'account che possiede l'abbonamento della tua chiesa.
 :::
 
-## Impostazioni provider
+## Impostazioni provider {#provider-settings}
 
 Selezionando una scheda provider che mostra il badge **Collegato** si apre la sua schermata **Impostazioni provider**, intestata con il logo e il nome del provider. Ogni riga è un interruttore che attivi con **Seleziona**:
 

@@ -121,7 +121,7 @@ Die neue Tabelle `membership.sites` ist bewusst klein gehalten:
 | `id` | `char(11)` PK | |
 | `churchId` | `char(11)` | Besitzende Gemeinde |
 | `name` | `varchar(255)` | Anzeigename (z. B. „Español“, „Youth“) |
-| `subDomain` | `varchar(45)` | **Eindeutiger Index** — globaler Namensraum (siehe unten) |
+| `subDomain` | `varchar(45)` | **Eindeutig** — globaler Namensraum (siehe unten) |
 
 Die Zuordnung zu einer Website ist dann eine einzige, nicht leere Spalte, die den Tabellen für Inhalte und Domains hinzugefügt wird:
 
@@ -130,9 +130,9 @@ Die Zuordnung zu einer Website ist dann eine einzige, nicht leere Spalte, die de
 | `domains` (membership) | `siteId char(11) NOT NULL DEFAULT ''` | Die Domain liefert die Hauptwebsite aus |
 | `pages`, `links`, `globalStyles`, `blocks` (content) | `siteId char(11) NOT NULL DEFAULT ''` | Hauptwebsite — und bei **`blocks`** bedeutet `''` zusätzlich *für alle Websites gemeinsam* |
 
-Zwei Migrationen fügen all dies hinzu (`tools/migrations/membership/2026-07-02_sites.ts`, `tools/migrations/content/2026-07-02_site_id.ts`). Da der Standardwert der Spalte `''` ist, verhält sich jede bestehende Zeile wie bisher, ohne Nachtragen von Daten.
+Die oben genannten Typen sind die logischen; die Daten werden in SQLite gespeichert (siehe [Datenbank](../api/database.md)). Da der Standardwert der Spalte `''` ist, verhält sich jede bestehende Zeile wie bisher, ohne Nachtragen von Daten.
 
-**Globaler Namensraum für Subdomains.** `sites.subDomain` teilt sich *einen* Namensraum mit `churches.subDomain` — eine Subdomain einer Website kann nie mit einer Subdomain einer Gemeinde oder einer anderen Website kollidieren. Dies wird auf **beiden** Speicherwegen erzwungen: `SiteController.save` lehnt einen Slug ab, der in `churches` oder `sites` vorkommt, und `ChurchController.validateSave` tut dasselbe in umgekehrter Richtung. Ein eindeutiger Index auf `sites.subDomain` sichert dies auf Datenbankebene ab.
+**Globaler Namensraum für Subdomains.** `sites.subDomain` teilt sich *einen* Namensraum mit `churches.subDomain` -- eine Subdomain einer Website kann nie mit einer Subdomain einer Gemeinde oder einer anderen Website kollidieren. Dies wird auf **beiden** Speicherwegen erzwungen: `SiteController.save` lehnt einen Slug ab, der in `churches` oder `sites` vorkommt, und `ChurchController.validateSave` tut dasselbe in umgekehrter Richtung. Die gemeinsame Verzeichnisdatenbank, die jede öffentliche Subdomain-Route enthält, lehnt außerdem ein Duplikat ab.
 
 **Eindeutigkeit der Seiten** wurde von `(churchId, url)` auf `(churchId, siteId, url)` erweitert, sodass zwei Websites einer Gemeinde jeweils ihr eigenes `/about` besitzen können.
 

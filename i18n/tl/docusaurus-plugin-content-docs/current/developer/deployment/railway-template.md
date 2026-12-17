@@ -11,6 +11,18 @@ Naglalathala ang ChurchApps ng one-click na [Railway](https://railway.com) templ
 
 </div>
 
+:::danger Huwag magsimula ng bagong Railway install sa ngayon
+Noong Disyembre 16, 2026, lumipat ang API mula MySQL patungong SQLite. Itinatakda pa rin ng Railway template ang MySQL, at tumatanggi nang magsimula ang kasalukuyang API gamit ang mga setting na iyon. Hangga't hindi pa na-update ang template, gamitin muna ang [Self-Hosting with Docker](./docker.md).
+
+**Kung tumatakbo ka na ng ChurchApps sa Railway,** nasa MySQL ang datos mo at hindi ito mabasa ng kasalukuyang API. Walang awtomatikong conversion. Protektahan ang install mo:
+
+1. Sa mga setting ng serbisyong **Api**, i-off ang awtomatikong deploy mula sa GitHub.
+2. Kung pumalya ang isang deploy noong Disyembre 16, 2026 o pagkatapos, iwanang tumatakbo ang huling gumaganang deployment, o mag-rollback dito mula sa tab na **Deployments**.
+3. Huwag burahin ang MySQL service, ang volume nito, o ang mga connection variable.
+
+Inilalarawan ng natitirang pahinang ito ang bersyong MySQL.
+:::
+
 ## Mabilisang Simula
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/b1-template)
@@ -204,7 +216,7 @@ Ina-unlock ng mga ito ang partikular na feature at maaaring idagdag sa bandang h
 
 ## Pag-update
 
-Naka-link ang bawat serbisyo sa kaukulang GitHub repo nito. Ang mga push sa `main` ng `ChurchApps/Api`, `ChurchApps/B1Admin`, o `ChurchApps/B1App` ay nagti-trigger ng awtomatikong redeploy.
+Bawat serbisyo ay naka-link sa kaukulang GitHub repo nito. Ang mga push sa `main` ng `ChurchApps/Api` o `ChurchApps/B1Admin`, o sa `release` ng `ChurchApps/B1App`, ay nagti-trigger ng awtomatikong redeploy. Sa ngayon, i-off ito para sa serbisyong **Api** (tingnan ang babala sa itaas ng pahinang ito).
 
 Para mag-pin ng partikular na bersyon, palitan ang setting na **Branch** ng bawat serbisyo sa isang tag o release branch. Ito ang inirerekomendang setup para sa production -- ang awtomatikong pag-deploy mula sa `main` ay nangangahulugang sasalo ka sa anumang gawaing nasa progreso pa.
 

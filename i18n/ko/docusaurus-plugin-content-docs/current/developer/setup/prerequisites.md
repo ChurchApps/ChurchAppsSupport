@@ -26,7 +26,8 @@ description: "ChurchApps 프로젝트(B1 Admin, Lessons.church, FreePlay, API �
 | 도구 | 버전 | 참고 |
 |------|---------|-------|
 | **Node.js** | 24+ | 모든 프로젝트의 `package.json`이 Node.js 24 이상을 요구하며(`engines`), CI는 Node 24에서 빌드합니다. B1App과 LessonsApp에는 `.nvmrc`가 포함되어 있습니다 |
-| **npm** | Node.js에 포함 | 모든 프로젝트에서 패키지 관리자로 사용됩니다 |
+| **npm** | Node.js에 포함 | Yarn 버전을 고정하지 않은 프로젝트에서 사용됩니다 |
+| **Yarn** | 각 프로젝트에서 고정 | API, 웹 앱, 모바일 앱, Packages는 Yarn을 사용합니다. `corepack enable`을 한 번 실행하면, 각 프로젝트가 `package.json`에 지정된 버전을 사용합니다 |
 | **Git** | 최신 버전 | 각 프로젝트는 별도의 저장소입니다 |
 
 :::tip
@@ -35,13 +36,7 @@ description: "ChurchApps 프로젝트(B1 Admin, Lessons.church, FreePlay, API �
 
 ## 백엔드 API 개발
 
-API를 로컬에서 실행하려는 경우(데모 API를 사용하지 않고 직접 실행하는 경우)에는 다음이 필요합니다:
-
-| 도구 | 버전 | 참고 |
-|------|---------|-------|
-| **MySQL** | 8.0+ | 각 API 모듈은 자체 데이터베이스를 사용합니다 |
-
-핵심 API에는 `membership`, `attendance`, `content`, `giving`, `messaging`, `doing` 등 여섯 개의 데이터베이스가 필요합니다. API에는 스키마를 초기화하는 스크립트가 포함되어 있습니다. 자세한 내용은 [API 로컬 설정](../api/local-setup.md) 가이드를 참고하세요.
+위의 도구만 있으면 API를 로컬에서 실행할 수 있습니다(데모 API를 가리키는 대신). API는 Node.js 24에 내장된 SQLite에 데이터를 저장하며, 처음 시작할 때 데이터베이스 파일을 만듭니다. 자세한 내용은 [API 로컬 설정](../api/local-setup.md) 가이드를 참고하세요.
 
 ## 모바일 앱 개발
 
@@ -103,10 +98,9 @@ xcode-select --install
 다음 명령을 실행하여 모든 도구가 제대로 설치되었는지 확인하세요:
 
 ```bash
-node --version    # v20.x.x 이상이 출력되어야 합니다
+node --version    # Should print v24.x.x or higher
 npm --version     # 10.x.x 이상이 출력되어야 합니다
 git --version     # git version 2.x.x가 출력되어야 합니다
-mysql --version   # 로컬 API 개발에만 필요합니다
 ```
 
 ## 다음 단계

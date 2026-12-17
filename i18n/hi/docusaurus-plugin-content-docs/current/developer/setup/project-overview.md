@@ -24,12 +24,12 @@ ChurchApps लगभग 20 स्वतंत्र रिपॉज़िटर�
 
 | प्रोजेक्ट | उद्देश्य | Dev पोर्ट | डेटाबेस |
 |---------|---------|----------|----------|
-| **[Api](https://github.com/ChurchApps/Api)** | मुख्य मॉड्यूलर मोनोलिथ, जो सदस्यता, उपस्थिति, कंटेंट, दान, मैसेजिंग और doing को कवर करता है | 8084 | हर module के लिए अलग MySQL डेटाबेस (कुल 6) |
-| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Lessons.church बैकएंड | -- | एक ही `lessons` MySQL डेटाबेस |
+| **[Api](https://github.com/ChurchApps/Api)** | मुख्य मॉड्यूलर मोनोलिथ, जो सदस्यता, उपस्थिति, कंटेंट, दान, मैसेजिंग और doing को कवर करता है | 8084 | SQLite: हर चर्च के लिए एक फ़ाइल, साथ में एक साझा डायरेक्टरी |
+| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Lessons.church बैकएंड | 8090 | एक ही SQLite डेटाबेस |
 | **[AskApi](https://github.com/ChurchApps/AskApi)** | OpenAI द्वारा संचालित AI क्वेरी टूल | -- | -- |
 
 :::info
-मुख्य **Api** प्रोजेक्ट एक मॉड्यूलर मोनोलिथ है। हर module (membership, attendance, content, giving, messaging, doing) का अपना डेटाबेस है और वह `/membership` या `/giving` जैसे सब-पाथ पर उपलब्ध है। Production में, ये API Gateway के पीछे अलग-अलग Lambda फ़ंक्शनों के रूप में उपलब्ध होते हैं।
+मुख्य **Api** प्रोजेक्ट एक मॉड्यूलर मोनोलिथ है। हर module (membership, attendance, content, giving, messaging, doing) की अपनी तालिकाएँ हैंं और वह `/membership` या `/giving` जैसे सब-पाथ पर उपलब्ध है। Production में, API Gateway के पीछे एक Lambda फ़ंक्शन उन सभी को सेवा देता है।
 :::
 
 ## Web Apps

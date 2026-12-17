@@ -35,7 +35,7 @@ Le persone con stato di appartenenza **Inattivo** o **Deceduto** non compaiono m
 
 I membri sono raggruppati sotto intestazioni alfabetiche (A, B, C e così via) in base alla prima lettera del cognome (o dell'ultima parola del nome visualizzato quando non è registrato un cognome), e ordinati per cognome e poi per nome all'interno di ogni lettera. I nomi che non iniziano con una lettera sono elencati sotto **Altri** alla fine. Ogni voce mostra la foto del membro, il nome visualizzato e lo stato di appartenenza, per rendere facile scorrere l'elenco. Se nessuno corrisponde alla tua ricerca, vedrai "Nessun membro trovato".
 
-## Visualizzare il profilo di un membro
+## Visualizzare il profilo di un membro {#viewing-a-member-profile}
 
 Tocca un membro nell'elenco per aprire il suo profilo. Il profilo mostra il nome, la foto e lo stato di appartenenza del membro, con i pulsanti per **Scrivi** (**Messaggio**), **Chiama** (il suo cellulare, oppure il telefono di casa se non ha un cellulare) o inviare un **SMS** (solo al cellulare) quando queste informazioni sono disponibili. Più sotto, la sezione **Informazioni di contatto** mostra i dettagli che la chiesa e il membro hanno scelto di condividere, come email, telefono e indirizzo, e **Membri della famiglia** elenca le altre persone della sua famiglia. Tocca l'indirizzo email per scrivergli un'email, oppure l'indirizzo per aprirlo in Google Maps. Se non hanno condiviso alcun dato di contatto con te, vedrai "Informazioni di contatto non disponibili"; chi si è nascosto dalla rubrica mostra questo messaggio senza alcun pulsante **Messaggio**, **Chiama** o **SMS**. Un profilo che non esiste più dice "Persona non trovata" con un link **Torna a Comunità**.
 

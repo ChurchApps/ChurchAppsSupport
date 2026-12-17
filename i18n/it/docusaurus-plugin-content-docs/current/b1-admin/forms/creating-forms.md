@@ -137,7 +137,7 @@ Aggiungi il segnaposto `{answers}` nel testo per includere una copia di ciò che
 Le email di follow-up vengono inviate solo dopo che la tua chiesa è stata approvata per inviare email di gruppo, e contano nel limite giornaliero di email della chiesa. Vedi [Attivare l'email di gruppo per la tua chiesa](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::
 
-## Duplicare un modulo
+## Duplicare un modulo {#duplicating-a-form}
 
 Per riutilizzare un modulo come punto di partenza per uno nuovo, clicca su **Duplica** accanto al modulo nell'elenco dei Moduli e conferma. Compare un messaggio **Modulo duplicato** e B1 crea una copia esatta del modulo -- incluse tutte le domande -- che puoi poi rinominare e modificare in modo indipendente.
 

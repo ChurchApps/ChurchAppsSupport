@@ -37,7 +37,7 @@ Se o responsável perdeu a etiqueta de retirada ou fez check-in sem imprimir uma
 
 Se ninguém do domicílio tiver check-in, o quiosque informa **Ninguém deste domicílio fez check-in no momento.** Toque em **Nova busca** para tentar novamente, ou em **Digitar código** para voltar ao teclado de código.
 
-Se um código for digitado errado, o quiosque mostra **Nenhum check-in ativo corresponde a esse código. Tente novamente.** e limpa o campo; um problema de conexão mostra **Não foi possível buscar esse código. Tente novamente.** O teclado de código oferece apenas os caracteres que um código pode conter (dígitos de 2 a 9 e consoantes), então um código nunca inclui vogal, 0 ou 1.
+Se um código for digitado errado, o quiosque mostra **Nenhum check-in ativo corresponde a esse código. Tente novamente.** e limpa o campo; um problema de conexão mostra **Não foi possível buscar esse código. Tente novamente.** Você vê essa mesma mensagem, seja por código ou por nome, quando o quiosque não consegue carregar a lista de retirada da família ou uma das crianças. Ele para nesse ponto para que ninguém marcado como **Não autorizado** seja perdido. Tente novamente e, se o problema continuar, procure a família no B1 Admin e siga o procedimento de segurança infantil da sua igreja. O teclado de código oferece apenas os caracteres que um código pode conter (dígitos de 2 a 9 e consoantes), então um código nunca inclui vogal, 0 ou 1.
 
 :::warning
 Buscar uma família pelo nome dispensa a conferência do código de segurança. Por isso, siga o procedimento de segurança infantil da sua igreja, como conferir um documento ou confirmar a pessoa na lista de retirada autorizada do domicílio, antes de fazer a saída das crianças dessa forma.
@@ -79,6 +79,8 @@ Se a igreja não tiver um provedor de mensagens de texto, o quiosque informa **N
 ## Reimprimindo etiquetas {#reprinting-labels}
 
 Se uma etiqueta de nome ou de retirada for perdida ou danificada, a equipe em uma estação com voluntários pode reimprimir as etiquetas da família na tela de saída: digite o código de segurança (ou busque a família pelo nome) e toque em **Reimprimir etiquetas**. A reimpressão usa a mesma impressora, os mesmos modelos de etiqueta e o mesmo código de segurança do check-in original, e o quiosque confirma com **Etiquetas enviadas para a impressora**. Se os grupos da família não imprimem etiquetas, ele informa **Não há etiquetas para imprimir.**
+
+Quando você encontra uma família pelo nome e as crianças foram registradas em horários diferentes, cada etiqueta mantém o código do seu próprio check-in. **Reimprimir etiquetas** fica desativado se algum dos check-ins na tela não tiver um código de segurança de 4 caracteres.
 
 ## Transmissão de emergência {#emergency-broadcast}
 

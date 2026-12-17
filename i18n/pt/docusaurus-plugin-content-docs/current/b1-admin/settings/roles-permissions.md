@@ -52,7 +52,7 @@ Clique no nome de uma função para abrir a página dela. Ela tem dois painéis:
 
 A linha **(Todos)** abre uma página de permissões que se aplicam a todos os usuários da sua igreja; ela não tem lista de membros.
 
-## Adicionar usuários a uma função
+## Adicionar usuários a uma função {#adding-users-to-a-role}
 
 1. Abra a função e clique em **Adicionar** no painel **Membros**. Abre-se um formulário **Adicionar a** para essa função.
 2. Digite um nome ou e-mail na caixa de pesquisa e clique no botão de pesquisa.
@@ -69,7 +69,7 @@ Para alterar o nome ou o e-mail de um membro, clique no ícone de edição na li
 
 A sua igreja precisa sempre ter pelo menos um Administrador de domínio, então o último membro de **Administradores de domínio** não pode ser removido. O B1 mostra "É necessário ao menos um Administrador de domínio. Adicione outro Administrador de domínio antes de remover este." O único Administrador de domínio também não pode sair da igreja nem excluir a própria conta até que alguém seja adicionado a **Administradores de domínio**.
 
-## Configurar permissões
+## Configurar permissões {#configuring-permissions}
 
 Cada função pode receber acesso a áreas específicas do B1 Admin. No painel **Editar permissões**, as permissões são agrupadas em seções que você pode expandir, como **Presença**, **Conteúdo**, **Doações**, **Formulários e planos**, **Lessons**, **Mensagens**, **Pessoas e grupos** e **Tarefas**. Digite na caixa **Filtrar permissões** para mostrar apenas as permissões que correspondem.
 
@@ -107,7 +107,7 @@ Várias seções deste site listam exatamente quais botões cada permissão libe
 - [Doações — quem pode ver o quê](../donations/index.md#who-can-see-what)
 - [Ministérios, equipes e tipos de plano](../serving/ministries-and-teams.md) para Atendimento, e os níveis de visualização/edição/administração em [Fluxos de trabalho](../serving/workflows.md)
 
-### Somente nomes de pessoas
+### Somente nomes de pessoas {#people-names-only}
 
 A seção **Pessoas e grupos** inclui **Ver somente nomes de pessoas**. Use-a para voluntários que precisam procurar pessoas pelo nome — por exemplo, para escolher alguém em uma caixa de pesquisa — sem acesso ao diretório completo. Somente com essa permissão, a pessoa:
 
@@ -118,7 +118,7 @@ Combine **Ver somente nomes de pessoas** com **Ver presença** ou **Editar prese
 
 O B1 Admin oculta links e botões que exigem permissões que a função não tem. Por exemplo, a lista **Todos os grupos** só está disponível para quem pode editar grupos, ver membros de grupos ou ver pessoas, ou para quem tem **Ver somente nomes de pessoas** junto com **Ver presença** ou **Editar presença** (os demais são enviados de volta ao Painel). A configuração de presença só aparece com **Editar cultos**; o botão **E-mail** de um grupo só aparece para quem tem **Editar membros de grupos** (a permissão necessária para enviar e-mails ao grupo); imprimir a lista de um grupo exige **Ver membros de grupos** ou ser líder desse grupo; e excluir um evento do calendário exige **Editar conteúdo** (ou retirar a sua própria solicitação pendente).
 
-### Contas de quiosque de check-in
+### Contas de quiosque de check-in {#check-in-kiosk-accounts}
 
 A conta que entra em um quiosque do [B1 Checkin](../../b1-checkin/getting-started/logging-in.md) precisa da permissão **Check-in** na seção **Presença** (ou **Editar presença**). Somente com **Check-in**, o quiosque pode buscar famílias por nome ou telefone, fazer check-in e check-out delas e mostrar quem pode buscar uma criança, sem acesso ao diretório de Pessoas.
 

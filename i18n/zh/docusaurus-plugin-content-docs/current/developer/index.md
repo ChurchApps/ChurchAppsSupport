@@ -21,7 +21,7 @@ ChurchApps 由大约 20 个开源项目组成，它们共同构成了一个完�
 - **后端：** Node.js / Express API，通过 CloudFormation 部署到 AWS Lambda
 - **Web：** React 19（Vite 和 Next.js）、Material-UI 7
 - **移动端：** React Native 与 Expo
-- **数据库：** MySQL 8.0，每个 API 模块对应一个数据库
+- **数据库：** SQLite，每间教会一个文件，另加一个共享目录
 
 ## 本节内容
 
@@ -29,7 +29,7 @@ ChurchApps 由大约 20 个开源项目组成，它们共同构成了一个完�
   - [前置条件](./setup/prerequisites.md)——所需的工具和软件
   - [项目概览](./setup/project-overview.md)——所有项目一览
   - [环境变量](./setup/environment-variables.md)——配置 `.env` 文件
-- **[API](./api/index.md)**——核心 API 的本地设置、数据库初始化和模块结构
+- **[API](./api/index.md)** -- 核心 API 的本地设置、数据库储存与模块结构
 - **[Web 应用](./web-apps/index.md)**——在本地运行 B1Admin、B1App 和 LessonsApp
 - **[移动应用](./mobile/index.md)**——构建 B1Checkin 及其他 Expo 应用
 - **[共享库](./shared-libraries/index.md)**——使用 Helpers、ApiHelper 和 AppHelper

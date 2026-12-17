@@ -11,6 +11,18 @@ ChurchApps는 한 번의 클릭으로 배포할 수 있는 [Railway](https://rai
 
 </div>
 
+:::danger 지금은 새 Railway 설치를 시작하지 마세요
+2026년 12월 16일에 API가 MySQL에서 SQLite로 옮겨졌습니다. Railway 템플릿은 여전히 MySQL을 설정하며, 현재 API는 해당 설정으로는 시작되지 않습니다. 템플릿이 업데이트될 때까지는 [Docker로 자체 호스팅하기](./docker.md)를 사용하세요.
+
+**이미 Railway에서 ChurchApps를 실행하고 있다면,** 데이터는 MySQL에 있으며 현재 API는 이를 읽을 수 없습니다. 자동 변환은 없습니다. 설치를 보호하려면:
+
+1. **Api** 서비스의 설정에서 GitHub의 자동 배포를 끄세요.
+2. 2026년 12월 16일 이후의 배포가 실패했다면, 마지막으로 정상 작동한 배포를 그대로 실행 중으로 두거나 **Deployments** 탭에서 그 배포로 롤백하세요.
+3. MySQL 서비스, 해당 볼륨, 연결 변수를 삭제하지 마세요.
+
+이 페이지의 나머지 부분은 MySQL 버전을 설명합니다.
+:::
+
 ## 빠른 시작
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/b1-template)
@@ -204,7 +216,7 @@ AWS_REGION=us-east-2
 
 ## 업데이트
 
-각 서비스는 해당 GitHub 저장소와 연결되어 있습니다. `ChurchApps/Api`, `ChurchApps/B1Admin`, `ChurchApps/B1App`의 `main`에 푸시하면 자동으로 다시 배포됩니다.
+각 서비스는 해당 GitHub 저장소와 연결되어 있습니다. `ChurchApps/Api` 또는 `ChurchApps/B1Admin`의 `main`에 푸시하거나, `ChurchApps/B1App`의 `release`에 푸시하면 자동으로 다시 배포됩니다. 지금은 **Api** 서비스에서 이 기능을 끄세요(이 페이지 상단의 경고 참고).
 
 특정 버전으로 고정하려면 각 서비스의 **Branch** 설정을 태그나 릴리스 브랜치로 바꾸세요. 운영 환경에는 이 설정을 권장합니다. `main`에서 자동 배포하면 진행 중인 작업이 그대로 반영되기 때문입니다.
 

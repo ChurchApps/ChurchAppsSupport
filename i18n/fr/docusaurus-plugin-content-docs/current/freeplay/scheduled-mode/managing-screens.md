@@ -70,7 +70,7 @@ Le reste de la page comporte les sections suivantes :
 Si un écran affiche des fichiers manquants, vérifiez qu'il est en ligne et qu'il dispose d'espace de stockage libre. Le téléviseur télécharge lui-même les fichiers manquants lors de sa prochaine vérification.
 :::
 
-## Modifier un écran
+## Modifier un écran {#editing-a-screen}
 
 1. Cliquez sur **Edit** à côté de l'écran, ou sur sa page.
 2. Modifiez le **Label**, le **Calendar** ou le **Mode** (**Scheduled** ou **Manual**).

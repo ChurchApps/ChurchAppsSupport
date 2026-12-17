@@ -76,7 +76,7 @@ Ito ang laman ng sidebar, mula itaas hanggang ibaba:
 
 Ipinapakita lamang ang mga item na may kinalaman sa TV na ito. Ang TV na walang plan, walang announcements folder, at walang nakakonektang provider ay magpapakita lamang ng logo at **Settings**. Hindi isinasama sa listahan ng **Browse** ang provider na naka-off ang **Browse Library** switch sa kanilang [Provider Settings](../content-providers/connecting-providers.md#provider-settings).
 
-## Ang Settings Screen
+## Ang Settings Screen {#the-settings-screen}
 
 Piliin ang **Settings** sa ibaba ng sidebar para buksan ito. May limang row ito:
 

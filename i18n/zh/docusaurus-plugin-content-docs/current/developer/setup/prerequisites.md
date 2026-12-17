@@ -26,7 +26,8 @@ description: "在本地开展 ChurchApps 项目（如 B1 Admin、Lessons.church�
 | 工具 | 版本 | 备注 |
 |------|---------|-------|
 | **Node.js** | 24+ | 每个项目的 `package.json` 都要求 Node.js 24 或更高版本（`engines`），CI 使用 Node 24 构建。B1App 和 LessonsApp 包含 `.nvmrc` 文件 |
-| **npm** | 随 Node.js 一同安装 | 所有项目统一使用的包管理器 |
+| **npm** | 随 Node.js 一同安装 | 供未固定 Yarn 版本的项目使用 |
+| **Yarn** | 由各项目固定 | API、网页应用、移动应用与 Packages 均使用 Yarn。执行一次 `corepack enable`，各项目便会采用其 `package.json` 中指定的版本 |
 | **Git** | 最新版 | 每个项目都是独立的代码仓库 |
 
 :::tip
@@ -35,13 +36,7 @@ description: "在本地开展 ChurchApps 项目（如 B1 Admin、Lessons.church�
 
 ## 后端 API 开发
 
-如果您计划在本地运行 API（而不是连接到演示 API）：
-
-| 工具 | 版本 | 备注 |
-|------|---------|-------|
-| **MySQL** | 8.0+ | 每个 API 模块使用各自的数据库 |
-
-核心 API 需要六个数据库：`membership`、`attendance`、`content`、`giving`、`messaging` 和 `doing`。API 包含用于初始化数据库结构的脚本——请参阅 [API 本地设置](../api/local-setup.md)指南。
+若要在本地运行 API（而非连接示范 API），以上工具即已足够。API 将数据储存在 SQLite 中，SQLite 已内置于 Node.js 24，并会在首次启动时建立数据库文件。请参阅 [API 本地设置](../api/local-setup.md)指南。
 
 ## 移动应用开发
 
@@ -103,10 +98,9 @@ xcode-select --install
 运行以下命令，确认所有软件均已正确安装：
 
 ```bash
-node --version    # 应显示 v20.x.x 或更高版本
+node --version    # Should print v24.x.x or higher
 npm --version     # 应显示 10.x.x 或更高版本
 git --version     # 应显示 git version 2.x.x
-mysql --version   # 仅在本地开发 API 时需要
 ```
 
 ## 后续步骤

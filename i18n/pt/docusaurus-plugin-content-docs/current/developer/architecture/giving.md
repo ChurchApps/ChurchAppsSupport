@@ -36,7 +36,7 @@ O ChurchApps executa as doações em um modelo de trilho de gateway: a igreja ma
 └─────────────────────┬───────────────────────┘
                       │  grava donations + fundDonations — deduplicação por eventLogs / transactionId
                       ▼
-                MySQL (esquema giving)
+        SQLite (giving tables, church file)
 ```
 
 Três princípios valem para toda a pilha:
@@ -109,7 +109,7 @@ Um administrador salva as credenciais do gateway por `POST /giving/gateways` (`G
 
 ## Modelo de dados
 
-O esquema de giving (`Api/src/modules/giving/db/DatabaseTypes.ts`, modelos em `models/`) é um esquema MySQL acessado pelo Kysely:
+O esquema de doações (`Api/src/modules/giving/db/DatabaseTypes.ts`, modelos em `models/`) é armazenado no arquivo SQLite de cada igreja e acessado pelo Kysely (veja [Banco de dados](../api/database.md)):
 
 | Tabela | Papel |
 |--------|-------|

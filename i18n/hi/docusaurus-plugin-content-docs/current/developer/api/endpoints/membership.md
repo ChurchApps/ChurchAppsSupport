@@ -576,16 +576,13 @@ Authorization: Bearer <token>
 
 बेस पाथ: `/membership/serverHealth`
 
-सर्वर चलाने वाले के लिए डायग्नोस्टिक्स, जो सर्वर एडमिन पृष्ठ उपयोग करता है। हर route को Server.Admin अनुमति चाहिए, जिसे कोई चर्च भूमिका या API key scope नहीं देता। `:module` `membership`, `attendance`, `content`, `giving`, `messaging`, `doing`, या `commons` में से एक है; कुछ और होने पर 400 लौटता है।
+सर्वर चलाने वाले के लिए डायग्नोस्टिक्स, जो सर्वर एडमिन पेज उपयोग करता है। हर route को Server.Admin अनुमति चाहिए, जिसे कोई चर्च भूमिका या API key scope नहीं देता।
 
 | विधि | पाथ | Auth | अनुमति | विवरण |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Server.Admin | कॉन्फ़िगरेशन चेकलिस्ट: `{ environment, groups }`, जहाँ हर समूह आइटमों को `{ key, label, configured, detail }` के रूप में सूचीबद्ध करता है। बताता है कि हर सेटिंग मौजूद है या नहीं (सीक्रेट, मेल, स्टोरेज, तृतीय-पक्ष keys, मॉड्यूल URLs, डेटाबेस कनेक्शन), और कभी किसी सीक्रेट का मान नहीं लौटाता। `detail` केवल गैर-गोपनीय नाम रखता है, जैसे environment, मेल सिस्टम, और फ़ाइल स्टोर |
 | GET | `/jobs` | JWT | Server.Admin | निर्धारित कार्य की स्थिति: `{ latest, recentFailures }`, हर कार्य का सबसे हाल का रन और 25 सबसे हाल के विफल रन |
-| GET | `/migrations` | JWT | Server.Admin | डेटाबेस माइग्रेशन की स्थिति: `{ environment, modules }`, हर मॉड्यूल के लिए एक प्रविष्टि के साथ `applied` (गिनती), `pending` (नाम), `lastApplied`, और `noHistory` |
-| GET | `/migrations/:module/detect?rerun=` | JWT | Server.Admin | केवल-पढ़ने योग्य। जिस मॉड्यूल का माइग्रेशन इतिहास नहीं है, उसके लिए पता लगाता है कि उसका लाइव स्कीमा किन माइग्रेशन को पहले से दर्शाता है, और `{ module, migrations, suggested, blocked }` लौटाता है। `rerun` आंशिक रूप से लागू माइग्रेशन की वैकल्पिक अल्पविराम-सूची है, जिन्हें दर्ज करने के बजाय फिर से चलाना है |
-| POST | `/migrations/:module/run` | JWT | Server.Admin | एक मॉड्यूल के लंबित माइग्रेशन, सबसे पुराने पहले, लागू करता है, पहली विफलता पर रुकता है। `{ module, applied, failed, error, status }` लौटाता है। जिस मॉड्यूल का माइग्रेशन इतिहास नहीं है उसे मना किया जाता है: कुछ नहीं चलता और `error` कारण बताता है |
-| POST | `/migrations/:module/baseline` | JWT | Server.Admin | माइग्रेशन को बिना चलाए पहले से लागू के रूप में दर्ज करें, उस मॉड्यूल के लिए जिसका माइग्रेशन इतिहास नहीं है। बॉडी: `{ names, rerun }`, जहाँ `names` वही होने चाहिए जो उसी `rerun` के लिए `detect` अभी सुझाता है। `{ module, recorded, error, status }` लौटाता है; मेल न खाने पर कुछ दर्ज नहीं होता और `error` कारण बताता है |
+| GET | `/migrations` | JWT | Server.Admin | पुरानी क्लाइंट के लिए रखा गया। `{ environment, storage: "sqlite", modules: [] }` लौटाता है। Api अपनी डेटाबेस फ़ाइलें स्वयं अपग्रेड करता है, इसलिए सूचीबद्ध या चलाने के लिए कुछ नहीं है |
 
 ## संबंधित पृष्ठ
 

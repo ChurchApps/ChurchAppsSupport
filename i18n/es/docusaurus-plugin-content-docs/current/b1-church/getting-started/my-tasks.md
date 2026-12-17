@@ -32,6 +32,8 @@ Cada fila muestra el título del elemento (o, en una tarea sin título, la perso
 
 Cuando llega una notificación sobre una tarea o tarjeta (una nueva asignación o una nueva nota en una), al tocarla se abre **Mis tareas** con ese elemento ya abierto, ya sea que la toque en su bandeja de entrada o como notificación push. Si la notificación trata sobre una tarea que no está en su lista, como una que creó para otra persona, abre esa tarea en B1 Admin en su lugar.
 
+Cuando se le asigna una tarjeta de flujo de trabajo, también recibe un correo con los detalles de la tarjeta y un botón **Abrir tarjeta** que lo lleva al mismo lugar. Si abre un enlace a una tarjeta asignada a otra persona, la tarjeta se abre aquí cuando tiene permiso para verla.
+
 ## Trabajar una tarjeta
 
 Las tarjetas provienen de los flujos de trabajo que el personal de la iglesia configura en B1 Admin (por ejemplo, un flujo de seguimiento de visitantes). Toque una tarjeta para abrirla. La hoja muestra:
@@ -40,10 +42,11 @@ Las tarjetas provienen de los flujos de trabajo que el personal de la iglesia co
 - **Vence**: su fecha límite.
 - **Pospuesta hasta**: cuando la ha pospuesto, la fecha en que volverá.
 - **Acerca de**: la persona a la que se refiere la tarjeta. Cuando el directorio comparte a esa persona con usted, su nombre es un enlace a su [perfil del directorio](../community/member-directory.md).
+- **Asignado a** -- a quién está asignada la tarjeta.
 - **Llamar** y **Correo**: el número de celular y la dirección de correo electrónico de la persona, cuando están registrados y compartidos con usted. Toque el número para llamar, o la dirección para empezar un correo.
 - **Creada**: cuándo se creó la tarjeta.
 
-Luego tome una acción:
+Luego realice una acción. **Completar** y **Posponer** solo aparecen cuando la tarjeta está asignada a usted o tiene permiso para editar tareas:
 
 - **Completar**: termina la tarjeta y cierra la hoja. Si su iglesia configuró resultados con nombre para este paso (por ejemplo, **Contactado** y **Sin respuesta**), aparece un botón para cada resultado en lugar de **Completar**; toque el que corresponda y la tarjeta avanzará en consecuencia.
 - **Posponer**: toque **1 día**, **3 días** o **7 días** para dejar la tarjeta a un lado. Permanece en su lista marcada como **Pospuesta** y muestra **Pospuesta hasta** con la fecha de regreso.

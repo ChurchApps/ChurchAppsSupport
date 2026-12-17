@@ -76,7 +76,7 @@ FreePlay 专为电视遥控器设计。以下是您在使用应用时会用到�
 
 侧边栏只显示适用于该电视的项目。如果一台电视既没有计划、也没有公告文件夹，也没有连接任何内容提供商，则只显示教会标志和 **Settings**。如果某个提供商在其[提供商设置](../content-providers/connecting-providers.md#provider-settings)中关闭了 **Browse Library**（浏览库）开关，则它不会出现在 **Browse** 列表中。
 
-## 设置屏幕
+## 设置屏幕 {#the-settings-screen}
 
 在侧边栏底部选择 **Settings** 即可打开它。它包含五个选项行：
 

@@ -48,7 +48,7 @@ Toppteksten har en meny med de fire hovedsidene:
 
 Søkefeltet i toppteksten viser hvor du er, for eksempel **Screens › Lobby left**. Klikk på FreePlay-logoen ved siden av for å gå tilbake til **Screens**.
 
-## Kommandopaletten
+## Kommandopaletten {#the-command-palette}
 
 Søkefeltet i toppteksten er en kommandopalett. Åpne den ved å klikke på den, trykke **Ctrl+K** (**⌘K** på en Mac), eller trykke **/** når du ikke skriver i et felt. Skriv deretter noen få bokstaver og trykk **Enter**, eller bruk piltastene:
 

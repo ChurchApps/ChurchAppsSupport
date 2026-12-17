@@ -11,6 +11,18 @@ ChurchApps 发布了一个一键式 [Railway](https://railway.com) 模板，可�
 
 </div>
 
+:::danger 目前请勿新建 Railway 安装
+2026 年 12 月 16 日，API 已由 MySQL 改为 SQLite。Railway 范本仍会设置 MySQL，而目前的 API 在使用这些设置时会拒绝启动。在该范本更新之前，请改用[使用 Docker 自托管](./docker.md)。
+
+**若您已在 Railway 上运行 ChurchApps，** 您的数据仍保存在 MySQL 中，而目前的 API 无法读取。系统不会自动转换。请按以下步骤保护您的安装：
+
+1. 在 **Api** 服务的设置中，关闭来自 GitHub 的自动部署。
+2. 若 2026 年 12 月 16 日或之后的部署失败，请保持最后一次正常运行的部署，或从 **Deployments** 标签页回滚至该部署。
+3. 请勿删除 MySQL 服务、其卷或连接变量。
+
+本页其余内容说明的是 MySQL 版本。
+:::
+
 ## 快速开始
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/b1-template)
@@ -204,7 +216,7 @@ AWS_REGION=us-east-2
 
 ## 更新
 
-每个服务都关联到其各自的 GitHub 仓库。推送到 `ChurchApps/Api`、`ChurchApps/B1Admin` 或 `ChurchApps/B1App` 的 `main` 分支会自动触发重新部署。
+每个服务都关联到其各自的 GitHub 仓库。推送到 `ChurchApps/Api` 或 `ChurchApps/B1Admin` 的 `main` 分支，或推送到 `ChurchApps/B1App` 的 `release` 分支，都会触发自动重新部署。目前请为 **Api** 服务关闭此功能（请参见本页顶部的警告）。
 
 要固定到特定版本，请将每个服务的 **Branch**（分支）设置更改为标签或发布分支。这是生产环境推荐的配置——从 `main` 自动部署意味着你会继承任何进行中的工作。
 

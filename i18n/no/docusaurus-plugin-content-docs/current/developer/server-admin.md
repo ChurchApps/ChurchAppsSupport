@@ -110,16 +110,9 @@ Kirkens personale ber om godkjenning med knappen **Request review** i B1 Admins 
 
 ## Databasemigreringer {#database-migrations}
 
-Arbeidsflyten **Deploy Prod** bruker ventende migreringer selv. De drevne databasene aksepterer bare tilkoblinger innenfra Api-ets nettverk, så en GitHub-runner kan ikke nå dem; i stedet kaller arbeidsflyten, rett etter `serverless deploy`, Api-ets `migrate`-Lambda (`api-Prod-migrate`), som kjører alle modulers ventende migreringer med samme runner som denne fanen, og feiler distribusjonen hvis en modul feiler eller avvises. **Rollback Prod** reverserer bare Lambda-koden; brukte migreringer forblir brukt. Fanen **Database Migrations** er til for å sjekke status, kjøre det en distribusjon ikke gjorde (for eksempel i demomiljøet, der distribusjonen ikke migrerer), og baselinjere moduler uten historikk. (Selvhostede Docker-installasjoner kjører fortsatt migreringer automatisk når Api-containeren starter.)
+Fanen **Database Migrations** har ikke lenger noe å administrere. API-et lagrer data i SQLite-filer og oppgraderer dem selv (se [Skjemaendringer](/docs/developer/api/database#schema-changes)). Fanen viser gjeldende miljø, en tom tabell og **Every module is up to date.**, og **Run Pending Migrations** er fortsatt deaktivert.
 
-Fanen viser gjeldende miljø og én rad per modul (membership, attendance, giving og så videre) med status, antall brukte og ventende migreringer, og den sist brukte.
-
-- **Run Pending Migrations** bruker alle ventende migreringer, én modul om gangen, i rekkefølge. Den stopper ved første feil og viser hva som ble brukt for hver modul.
-- En modul merket **No history** har en database som er eldre enn migreringssporingen. Den kjøres aldri automatisk, fordi det ville spilt gamle datamigreringer om igjen over levende tabeller. Klikk **Check Schema** på den modulen i stedet. Api-et sammenligner tabellene, kolonnene og indeksene hver migrering oppretter med den levende databasen, og merker hver migrering som **Already applied**, **Missing**, **Partly applied** eller **Data only**. Ingenting endres av sjekken.
-- I sjekkresultatene skriver **Record as Already Applied** de oppdagede migreringene inn i migreringshistorikken uten å kjøre dem (etter bekreftelse). Alt opp til den siste **Already applied**-migreringen registreres, inkludert **Data only**-migreringer i det intervallet; **Missing**-migreringer forblir ventende og kan deretter kjøres normalt med **Run Pending Migrations**.
-- En **Partly applied**-migrering blokkerer registrering. Hvis migreringen er trygg å kjøre på nytt (les den først), kryss av for **Re-run** slik at den forblir ventende og kjøres på nytt fra starten.
-
-Panelet for serveradministrasjon og CLI-en (`yarn migrate:up`) bruker den samme Kysely-migratoren og tabellen `kysely_migration`, så de er alltid enige om hva som er brukt. Endepunktene bak er `GET /membership/serverHealth/migrations`, `POST /membership/serverHealth/migrations/:module/run`, `GET .../:module/detect` og `POST .../:module/baseline`, alle kun for Server.Admin.
+Teksten øverst på fanen, som sier at migreringer skal kjøres her etter en utgivelse, gjelder ikke lenger. `GET /membership/serverHealth/migrations` svarer fortsatt, med en tom `modules`-liste. Rutene som kjørte, oppdaget eller registrerte migreringer, er fjernet.
 
 ## Relaterte sider
 

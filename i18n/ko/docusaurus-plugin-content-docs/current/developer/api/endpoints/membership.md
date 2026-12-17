@@ -576,16 +576,13 @@ Authorization: Bearer <token>
 
 기본 경로: `/membership/serverHealth`
 
-서버를 운영하는 사람을 위한 진단 정보이며, 서버 관리자 페이지에서 사용합니다. 모든 라우트에는 Server.Admin 권한이 필요하며, 이 권한은 교회 역할이나 API 키 범위로는 부여되지 않습니다. `:module`은 `membership`, `attendance`, `content`, `giving`, `messaging`, `doing`, `commons` 중 하나이며, 그 밖의 값은 400을 반환합니다.
+서버를 운영하는 사람을 위한 진단 정보이며, 서버 관리자 페이지에서 사용합니다. 모든 라우트에는 Server.Admin 권한이 필요하며, 이 권한은 교회 역할이나 API 키 범위로는 부여되지 않습니다.
 
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
 | GET | `/` | JWT | Server.Admin | 구성 체크리스트: `{ environment, groups }`. 각 그룹은 `{ key, label, configured, detail }` 형태의 항목을 나열함. 각 설정이 있는지(비밀 값, 메일, 저장소, 제3자 키, 모듈 URL, 데이터베이스 연결)를 알려 주며, 비밀 값은 절대 반환하지 않음. `detail`에는 환경, 메일 시스템, 파일 저장소 같은 비밀이 아닌 이름만 담김 |
 | GET | `/jobs` | JWT | Server.Admin | 예약 작업 상태: `{ latest, recentFailures }`. 각 작업의 가장 최근 실행과, 가장 최근 실패한 실행 25건을 반환 |
-| GET | `/migrations` | JWT | Server.Admin | 데이터베이스 마이그레이션 상태: `{ environment, modules }`. 모듈마다 `applied`(개수), `pending`(이름), `lastApplied`, `noHistory`를 담은 항목 하나가 있음 |
-| GET | `/migrations/:module/detect?rerun=` | JWT | Server.Admin | 읽기 전용. 마이그레이션 기록이 없는 모듈에 대해, 라이브 스키마가 이미 반영하고 있는 마이그레이션을 알아내 `{ module, migrations, suggested, blocked }`를 반환. `rerun`은 기록하는 대신 다시 실행할, 부분적으로 적용된 마이그레이션의 쉼표 구분 목록(선택 사항) |
-| POST | `/migrations/:module/run` | JWT | Server.Admin | 모듈의 대기 중인 마이그레이션을 오래된 순서로 적용하며, 처음 실패하면 멈춤. `{ module, applied, failed, error, status }`를 반환. 마이그레이션 기록이 없는 모듈은 거부되며, 아무것도 실행하지 않고 `error`에 이유를 설명 |
-| POST | `/migrations/:module/baseline` | JWT | Server.Admin | 마이그레이션 기록이 없는 모듈에 대해, 실행하지 않고 이미 적용된 것으로 기록. 본문: `{ names, rerun }`. `names`는 같은 `rerun`에 대해 지금 `detect`가 제안하는 것과 정확히 같아야 함. `{ module, recorded, error, status }`를 반환하며, 일치하지 않으면 아무것도 기록하지 않고 `error`에 이유를 설명 |
+| GET | `/migrations` | JWT | Server.Admin | 기존 클라이언트를 위해 유지됩니다. `{ environment, storage: "sqlite", modules: [] }`를 반환합니다. Api가 자체 데이터베이스 파일을 업그레이드하므로 나열하거나 실행할 것이 없습니다 |
 
 ## 관련 문서
 

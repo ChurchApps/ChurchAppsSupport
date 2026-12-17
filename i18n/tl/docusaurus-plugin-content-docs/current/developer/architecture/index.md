@@ -22,7 +22,7 @@ Ang ChurchApps ay may humigit-kumulang 20 magkakahiwalay na repository (hindi mo
 │  B1Admin    staff dashboard    │   HTTPS    │   membership    attendance    content        │
 │  B1App      member portal +    │ ─────────▶ │   giving        messaging     doing          │
 │             church websites    │            │                                              │
-│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   one MySQL database per module (6 total)    │
+│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   SQLite: shared directory + file per church │
 │                                │            └──────────────────────────────────────────────┘
 │  FreePlay   TV content player  │            ┌──────────────────────────────────────────────┐
 └───────────────┬────────────────┘            │  LessonsApi — Lessons.church backend         │
@@ -34,7 +34,7 @@ Ang ChurchApps ay may humigit-kumulang 20 magkakahiwalay na repository (hindi mo
 
 Dalawang estruktural na tuntunin ang humuhubog sa lahat ng nakadokumento sa seksyong ito:
 
-1. **Hiwalay ang mga module.** Bawat module ng Api ay may sariling database at mga talahanayan; ang ibang module at app ay naaabot lamang ang datos nito sa pamamagitan ng REST endpoint nito. Tingnan ang [Module Structure](../api/module-structure.md).
+1. **Hiwalay ang mga module.** Bawat module ng Api ay may sariling mga table; ang ibang module at app ay naaabot lamang ang datos nito sa pamamagitan ng REST endpoint nito. Tingnan ang [Module Structure](../api/module-structure.md).
 2. **Ang shared code ay ipinapamahagi bilang npm package.** Hindi kailanman ini-import ng mga app ang source code ng isa't isa; anumang muling ginagamit ay tumatawid sa hangganan ng repo sa pamamagitan ng `@churchapps/helpers`, `@churchapps/apphelper`, o `@churchapps/apihelper`. Tingnan ang [Shared Libraries](../shared-libraries/index.md).
 
 ## Mga mapa ng sistema

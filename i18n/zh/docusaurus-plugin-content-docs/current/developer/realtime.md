@@ -31,14 +31,13 @@ ChurchApps 使用单一的基于 WebSocket 的传递框架处理每个实时表�
 2. **连接行**（`POST /messaging/connections`）记录在 `connections` 表中——这些标记一个 `(socketId, churchId, conversationId)` 元组作为房间的订阅者。
 3. **服务器端扇出**由 `DeliveryHelper.sendConversationMessages()`——当消息被保存时（`POST /messaging/messages/send`），服务器读取匹配的连接行并向每个打开的套接字推送类型化有效负载。
 
-没有 Socket.IO、没有长轮询回退，也没有单独的微服务。WebSocket 在与 REST API 相同的进程中运行（AWS 中 HTTP 为 `web` Lambda，WebSocket 为 `socket` Lambda；本地和在 Railway 上是一个组合进程）。
+没有 Socket.IO、没有长轮询回退，也没有单独的微服务。WebSocket 与 REST API 在同一个进程中运行（AWS 中 HTTP 为 `web` Lambda，WebSocket 为 `socket` Lambda；本地及自托管服务器上则为一个组合进程）。
 
 ## 端口和传输
 
 | 环境 | HTTP | WebSocket |
 |-------------|------|-----------|
-| 本地开发 | `8084` | `ws://localhost:8087`（单独的 `WebSocketServer`） |
-| Railway / 单端口主机 | 共享 | 共享 HTTP 服务器（`SocketHelper.attachToServer()`） |
+| 本地开发、Docker 及其他自托管服务器（已设置 `SELF_HOSTED`） | `8084` | 同一端口，位于共享的 HTTP 服务器上（`SocketHelper.attachToServer()`） |
 | AWS Lambda | API Gateway HTTP | API Gateway WebSocket（`$connect` / `$disconnect` / `$default` 路由） |
 
 传输选择器是 `deliveryProvider` 配置：

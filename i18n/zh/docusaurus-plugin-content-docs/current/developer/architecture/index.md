@@ -22,7 +22,7 @@ ChurchApps 包含约 20 个独立的代码库（并非单一仓库）。客户�
 │  B1Admin    staff dashboard    │   HTTPS    │   membership    attendance    content        │
 │  B1App      member portal +    │ ─────────▶ │   giving        messaging     doing          │
 │             church websites    │            │                                              │
-│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   one MySQL database per module (6 total)    │
+│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   SQLite: shared directory + file per church │
 │                                │            └──────────────────────────────────────────────┘
 │  FreePlay   TV content player  │            ┌──────────────────────────────────────────────┐
 └───────────────┬────────────────┘            │  LessonsApi — Lessons.church backend         │
@@ -34,7 +34,7 @@ ChurchApps 包含约 20 个独立的代码库（并非单一仓库）。客户�
 
 有两条结构性规则决定了本节记录的所有内容：
 
-1. **模块彼此隔离。** 每个 Api 模块都拥有自己的数据库和数据表；其他模块和应用只能通过其 REST 端点访问其数据。参见[模块结构](../api/module-structure.md)。
+1. **模块彼此隔离。** 每个 Api 模块都拥有自己的数据表；其他模块和应用只能通过其 REST 端点访问其数据。参见[模块结构](../api/module-structure.md)。
 2. **共享代码以 npm 包的形式发布。** 应用之间不会直接导入彼此的源代码；任何可复用的内容都要通过 `@churchapps/helpers`、`@churchapps/apphelper` 或 `@churchapps/apihelper` 跨越代码库边界。参见[共享库](../shared-libraries/index.md)。
 
 ## 系统图

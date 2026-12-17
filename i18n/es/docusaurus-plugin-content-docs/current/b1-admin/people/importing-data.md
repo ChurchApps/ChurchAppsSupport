@@ -63,7 +63,7 @@ Los campos disponibles de B1 incluyen:
 - Correo electrónico, Teléfono de casa, Teléfono móvil, Teléfono del trabajo
 - Dirección línea 1, Dirección línea 2, Ciudad, Estado, Código postal
 - Fecha de nacimiento, Aniversario, Género, Estado civil, Estado de membresía
-- Nombre del hogar o de la familia
+- Nombre del hogar o de la familia — las personas con el mismo valor en este campo se agrupan en un mismo hogar. Asigne esta columna si desea mantener juntas a las familias; compartir un apellido no basta, y quien no tenga valor recibe un hogar propio
 - Nombre del grupo: asigna a la persona a un grupo por nombre
 - **Campo personalizado (coincidir por nombre)**: guarda la columna en uno de tus [campos personalizados de personas](../settings/custom-fields.md) de la iglesia. Aparece un cuadro de **Nombre del campo de B1**, con el encabezado de la columna ya escrito. Cámbialo por el nombre del campo exactamente como aparece en B1 (no importan las mayúsculas).
 - **Respuesta de formulario (campo personalizado)**: guarda el valor de esa columna como un campo personalizado asociado al registro de la persona. Si usas esta opción, se te pedirá que le pongas un nombre al formulario.
@@ -102,6 +102,9 @@ Selecciona a dónde quieres que vayan los datos:
 - **Archivo ZIP de exportación de B1**: descarga tus datos como un archivo zip en formato B1 que más adelante puedes restaurar con **Archivo ZIP de importación de B1**. Es útil para copias de seguridad.
 - **Exportación ZIP de Breeze**: convierte tus datos al formato de Breeze.
 - **Exportación ZIP de Planning Center**: convierte tus datos al formato de Planning Center.
+- **Tithe.ly Export** y **CCB / Pushpay Export** — Convierta sus datos al formato que usan esos sistemas.
+
+Una donación dividida entre varios fondos se escribe como una fila por fondo en los archivos de Breeze, Tithe.ly y CCB / Pushpay, cada una con el monto de ese fondo.
 
 :::warning
 El origen y el destino no pueden ser el mismo formato. Si coinciden, la herramienta te advertirá para evitar duplicar los datos por error.
@@ -128,6 +131,8 @@ Cuando el destino es **Base de datos de B1**, la tarjeta de progreso se titula *
 :::info
 Al restaurar un **Archivo ZIP de importación de B1**, los registros que apuntan a algo que ya no está en el archivo se omiten en lugar de detener la importación: membresías de grupo de personas o grupos que no están en el zip, asistencia de grupos o personas eliminados, y vínculos entre grupos y horarios de servicio eliminados. Las sesiones de asistencia que nunca estuvieron asociadas a un horario de servicio sí se restauran. Del mismo modo, al exportar, una foto que no se puede descargar o leer se omite para que el paso de **Fotos** continúe.
 :::
+
+Si un paso falla, la transferencia se detiene ahí. En una importación, el mensaje le indica que es posible que algunos registros se hayan guardado y qué lote debe revisar. Revise ese lote en **Configuración > Lotes** de B1 Admin, y deshágalo si es necesario, antes de volver a ejecutar la importación. De lo contrario, podría incorporar personas o donaciones dos veces.
 
 :::warning
 No cierres tu navegador mientras la transferencia está en curso. Espera hasta que todos los pasos aparezcan como completados.
@@ -194,3 +199,5 @@ Una vez completada la transferencia, tómate unos minutos para verificar tus dat
 Si notas problemas, puedes editar perfiles individuales desde la página de Personas. También puedes volver a ejecutar la herramienta de transferencia para [exportar tus datos](exporting-data.md) como respaldo.
 
 Si la importación en sí salió mal (el archivo equivocado, una columna mal asignada, personas que entraron dos veces), puedes deshacer toda la importación dentro de los 30 días. Cada importación a la **Base de datos de B1** queda registrada como un lote llamado *Importación desde `<origen>` `<fecha>`* en **Configuración > Lotes** de B1 Admin; haz clic en **Deshacer** en él para eliminar todo lo que creó la importación, luego corrige tu archivo y vuelve a ejecutar la importación. Los registros que alguien haya editado desde la importación se conservan. Consulta [Lotes](../settings/batches.md).
+
+Mientras los resultados de una importación siguen en pantalla, B1 Transfer también tiene un botón **Deshacer importación** que elimina los registros que creó la importación, incluidos los que haya editado desde entonces. Si B1 no puede confirmar que algunos se eliminaron, la herramienta indica cuántos son. Haga clic en **Deshacer importación** de nuevo para reintentar solo esos.

@@ -52,7 +52,7 @@ Cliquez sur le nom d'un rôle pour ouvrir sa page. Elle comporte deux panneaux :
 
 La ligne **(Everyone)** ouvre une page pour les autorisations qui s'appliquent à tous les utilisateurs de votre église ; elle ne comporte pas de liste de membres.
 
-## Ajouter des utilisateurs à un rôle
+## Ajouter des utilisateurs à un rôle {#adding-users-to-a-role}
 
 1. Ouvrez le rôle et cliquez sur **Add** dans le panneau **Members**. Un formulaire **Add To** pour ce rôle s'ouvre.
 2. Saisissez un nom ou une adresse e-mail dans la zone de recherche et cliquez sur le bouton de recherche.
@@ -69,7 +69,7 @@ Pour modifier le nom ou l'e-mail d'un membre, cliquez sur l'icône de modificati
 
 Votre église doit toujours compter au moins un Domain Admin : le dernier membre de **Domain Admins** ne peut donc pas être retiré. B1 affiche « At least one Domain Admin is required. Add another Domain Admin before removing this one. » Le seul Domain Admin ne peut pas non plus quitter l'église ni supprimer son propre compte tant qu'une autre personne n'a pas été ajoutée à **Domain Admins**.
 
-## Configurer les autorisations
+## Configurer les autorisations {#configuring-permissions}
 
 Chaque rôle peut recevoir l'accès à des domaines précis de B1 Admin. Dans le panneau **Edit Permissions**, les autorisations sont regroupées en sections que vous pouvez développer, comme **Attendance**, **Content**, **Donations**, **Forms and Plans**, **Lessons**, **Messaging**, **People and Groups** et **Tasks**. Saisissez du texte dans la zone **Filter permissions** pour n'afficher que les autorisations correspondantes.
 
@@ -107,7 +107,7 @@ Plusieurs sections de ce site indiquent précisément les boutons débloqués pa
 - [Dons -- Qui peut voir quoi](../donations/index.md#who-can-see-what)
 - [Ministères, équipes et types de planning](../serving/ministries-and-teams.md) pour Serving, ainsi que les niveaux view/edit/admin des [Workflows](../serving/workflows.md)
 
-### Noms des personnes uniquement
+### Noms des personnes uniquement {#people-names-only}
 
 La section **People and Groups** comprend **View People Names Only**. Utilisez-la pour les bénévoles qui doivent rechercher des personnes par nom -- par exemple pour en sélectionner une dans une zone de recherche -- sans accéder à l'annuaire complet. Avec cette seule autorisation, une personne :
 
@@ -118,7 +118,7 @@ Associez **View People Names Only** à **View Attendance** ou **Edit Attendance*
 
 B1 Admin masque les liens et les boutons qui exigent des autorisations qu'un rôle ne possède pas. Par exemple, la liste **All groups** n'est accessible qu'aux personnes pouvant modifier les groupes, consulter les membres des groupes ou consulter les personnes, ou disposant de **View People Names Only** avec **View Attendance** ou **Edit Attendance** (les autres sont renvoyées vers le tableau de bord) ; la configuration des présences n'apparaît qu'avec **Edit Services** ; le bouton **Email** d'un groupe n'apparaît que pour les personnes disposant de **Edit Group Members** (l'autorisation nécessaire pour envoyer des e-mails de groupe) ; l'impression de la liste d'un groupe exige **View Group Members** ou la direction de ce groupe ; et la suppression d'un événement du calendrier exige **Edit Content** (ou le retrait de votre propre demande en attente).
 
-### Comptes de borne de pointage
+### Comptes de borne de pointage {#check-in-kiosk-accounts}
 
 Le compte qui se connecte à une borne [B1 Checkin](../../b1-checkin/getting-started/logging-in.md) doit disposer de l'autorisation **Checkin** dans la section **Attendance** (ou **Edit Attendance**). Avec **Checkin** seul, la borne peut rechercher des familles par nom ou par téléphone, les pointer et les dépointer, et afficher les personnes autorisées à récupérer un enfant, sans accéder à l'annuaire People.
 

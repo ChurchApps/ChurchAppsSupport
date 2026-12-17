@@ -21,7 +21,7 @@ Mga pangunahing katangian:
 - **Backend:** Node.js / Express API na dine-deploy sa AWS Lambda sa pamamagitan ng CloudFormation
 - **Web:** React 19 (Vite at Next.js), Material-UI 7
 - **Mobile:** React Native gamit ang Expo
-- **Database:** MySQL 8.0, isang database bawat API module
+- **Database:** SQLite, isang file bawat simbahan kasama ang isang shared directory
 
 ## Ano ang Sakop ng Seksyong Ito
 
@@ -29,7 +29,7 @@ Mga pangunahing katangian:
   - [Prerequisites](./setup/prerequisites.md) -- Mga kailangang tool at software
   - [Project Overview](./setup/project-overview.md) -- Lahat ng proyekto sa isang sulyap
   - [Environment Variables](./setup/environment-variables.md) -- Pag-configure ng mga `.env` file
-- **[API](./api/index.md)** -- Lokal na setup ng core API, pag-initialize ng database, at istruktura ng module
+- **[API](./api/index.md)** -- Lokal na setup ng core API, pag-iimbak ng database, at istruktura ng module
 - **[Web Apps](./web-apps/index.md)** -- Pagpapatakbo ng B1Admin, B1App, at LessonsApp nang lokal
 - **[Mobile Apps](./mobile/index.md)** -- Pag-build ng B1Checkin at iba pang Expo app
 - **[Shared Libraries](./shared-libraries/index.md)** -- Pagtatrabaho sa Helpers, ApiHelper, at AppHelper

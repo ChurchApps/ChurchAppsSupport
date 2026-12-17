@@ -70,7 +70,7 @@ Il resto della pagina contiene queste sezioni:
 Se uno schermo mostra file mancanti, assicurati che sia online e abbia spazio libero. Il TV scarica da solo i file mancanti alla sua prossima connessione.
 :::
 
-## Modificare uno schermo
+## Modificare uno schermo {#editing-a-screen}
 
 1. Clicca su **Modifica** accanto allo schermo, oppure nella sua pagina.
 2. Cambia l'**Etichetta**, il **Calendario** o la **Modalità** (**Programmato** o **Manuale**).

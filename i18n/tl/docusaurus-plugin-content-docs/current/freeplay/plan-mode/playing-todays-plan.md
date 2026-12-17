@@ -56,7 +56,7 @@ Dina-download din ng FreePlay ang kasalukuyang plan sa background tuwing magsisi
 - **The plan could not be loaded** kasama ang **Make sure a plan is scheduled for this plan type** ay nangangahulugang walang kasalukuyang plan ang B1 Admin para sa uri ng plan na iyon. Mag-iskedyul ng isa, saka piliin ang **Try Again**.
 - **You're offline** (**Internet access is currently unavailable**) ay nangangahulugang hindi maabot ng TV ang internet. Kung na-download na ang plan dati, pindutin ang **Play Downloaded Content** para i-play pa rin ito. Tingnan ang [Troubleshooting FreePlay](../getting-started/troubleshooting.md#the-tv-says-youre-offline).
 
-## Pagkonekta ng B1.Church bilang Provider
+## Pagkonekta ng B1.Church bilang Provider {#connecting-b1church-as-a-provider}
 
 Ang provider ng content na B1.Church ay nag-aalok ng parehong kasalukuyang plan nang walang daloy ng pairing code:
 

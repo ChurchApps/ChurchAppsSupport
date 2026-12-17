@@ -48,7 +48,7 @@ Ouvrez le [menu de navigation rapide](../introduction.md#getting-around-with-the
 Utilisez le bouton **Dupliquer** dans la liste des flux de travail pour copier un flux de travail existant -- y compris ses étapes, ses actions automatisées et son acheminement -- comme point de départ d'un nouveau flux de travail.
 :::
 
-## Construire le tableau avec des étapes
+## Construire le tableau avec des étapes {#building-the-board-with-steps}
 
 Chaque tableau de flux de travail est composé d'**étapes**, affichées sous forme de colonnes de gauche à droite. Ouvrez un flux de travail et utilisez **Ajouter une étape** pour créer chaque phase de votre processus.
 
@@ -57,7 +57,7 @@ Lorsque vous ajoutez ou modifiez une étape, vous pouvez configurer :
 - **Nom de l'étape** -- l'en-tête de la colonne (par exemple « Appel de bienvenue » ou « En attente d'inscription »).
 - **Instructions** -- indications facultatives pour la personne qui traite la carte, comme un script téléphonique ou une liste de contrôle. Elles apparaissent en haut de chaque carte de cette étape (voir [Utiliser le tableau](#working-the-board)). Laissez vide si vous n'en voulez pas. La duplication d'un flux de travail copie les instructions de chaque étape.
 - **Échéance (en jours)** -- définit automatiquement une date d'échéance lorsqu'une carte entre dans cette étape. Les cartes dont la date d'échéance est dépassée sont signalées comme **En retard**.
-- **Responsable par défaut** -- la personne ou le groupe auquel les nouvelles cartes de cette étape sont automatiquement assignées. Lorsque le responsable par défaut est une personne, elle reçoit une notification indiquant qu'une carte lui a été assignée.
+- **Responsable par défaut** -- la personne ou le groupe auquel les nouvelles cartes de cette étape sont automatiquement assignées. Lorsque le responsable par défaut est une personne, elle reçoit une notification et un [courriel](#assignment-emails) indiquant qu'une carte lui a été assignée.
 - **Actions automatisées** -- ce que le système fait de lui-même lorsqu'une carte arrive (voir ci-dessous).
 - **Acheminement** -- la destination de la carte lorsqu'elle quitte l'étape (voir [Acheminement](#routing-cards-with-outcomes-and-conditions)).
 
@@ -96,7 +96,7 @@ Une fois toutes les actions d'une étape terminées, la carte **reste sur cette 
 Les actions automatisées ne s'exécutent que lorsqu'une carte arrive par le flux normal -- lorsqu'elle est ajoutée pour la première fois, lorsqu'un résultat ou un acheminement automatique la fait entrer, ou après la fin d'une attente. Elles **ne** se réexécutent **pas** lorsqu'un membre du personnel fait glisser manuellement une carte vers l'étape ou la renvoie, de sorte qu'une personne ne reçoit pas deux fois le même courriel.
 :::
 
-### Envoyer un courriel
+### Envoyer un courriel {#sending-email}
 
 Choisissez **Envoyer un courriel**, sélectionnez l'un de vos modèles de courriel et, si vous le souhaitez, saisissez un objet personnalisé. Lorsqu'une carte entre dans l'étape, la personne reçoit ce courriel automatiquement. (Si la personne n'a pas d'adresse courriel enregistrée, l'étape ignore simplement cette action, sauf si vous activez le [repli vers le chef de famille](#head-of-household-fallback).) Les [champs de fusion](../settings/email-templates.md#merge-fields) du modèle, comme `{{firstName}}` ou `{{donorNumber}}`, sont remplacés par les renseignements propres à la personne. Si un déclencheur **Don · Créé** a lancé le flux de travail, les champs de don `{{amount}}`, `{{giftDate}}`, `{{fund}}` et `{{receipt}}` sont remplis à partir de ce don, même dans les étapes exécutées après une attente. Voir [Champs de fusion des dons](../settings/email-templates.md#gift-merge-fields).
 
@@ -216,7 +216,7 @@ Si l'étape de la carte comporte des [instructions](#building-the-board-with-ste
 
 Depuis le tiroir de la carte, vous pouvez :
 
-- **Assigner** la carte à une autre personne ou un autre groupe. Le nouveau responsable reçoit une notification indiquant qu'une carte lui a été assignée, sauf si vous vous l'assignez à vous-même.
+- **Assigner** la carte à une autre personne ou un autre groupe. Lorsque le nouveau responsable est une personne, elle reçoit une notification et un [courriel](#assignment-emails), sauf si vous vous l'assignez à vous-même.
 - **Reporter** la carte de 1 jour, 3 jours ou 1 semaine pour masquer temporairement sa date d'échéance, ou choisir **Choisir une date…** et sélectionner un jour dans la fenêtre **Reporter jusqu'au** (demain ou plus tard), puis cliquer sur **Reporter**. La carte réapparaît au début de ce jour.
 - **Renvoyer** à l'étape précédente ou **Passer** à l'étape suivante.
 - **Épingler l'assignation** -- conserver le même responsable sur la carte même lorsqu'elle passe d'une étape à l'autre. Par défaut, déplacer une carte vers une nouvelle étape la réassigne au responsable par défaut de cette étape ; l'épingler garde la personne actuelle responsable tout au long du processus.
@@ -226,7 +226,13 @@ Depuis le tiroir de la carte, vous pouvez :
 
 Pour une carte concernant une personne, le tiroir affiche aussi le téléphone mobile et l'adresse courriel de cette personne sous forme de liens sur lesquels vous pouvez cliquer pour lui téléphoner ou lui écrire, ainsi qu'un lien **Voir le profil** si vous êtes autorisé à consulter les personnes. La personne à qui la carte est assignée voit le téléphone et le courriel même sans accès aux Personnes. Si vous pouvez modifier les membres d'un groupe, cliquer sur l'adresse courriel ouvre la fenêtre **Courriel**, où vous pouvez charger un modèle enregistré et envoyer depuis B1 (voir [Envoyer un courriel à une personne](../people/adding-people.md#emailing-a-person)) ; sinon, elle ouvre votre propre application de messagerie.
 
-Les notes sont enregistrées avec la carte. Toute personne qui peut ouvrir la carte -- y compris la personne ou le groupe auquel elle est assignée -- peut lire les notes et ajouter les siennes. Les personnes qui ne peuvent pas ouvrir la carte ne voient pas ses notes.
+Les notes sont enregistrées avec la carte. Toute personne qui peut ouvrir la carte -- y compris la personne ou le groupe auquel elle est assignée -- peut lire les notes et ajouter les siennes. Les personnes qui ne peuvent pas ouvrir la carte ne voient pas ses notes. Lorsqu'une personne ajoute une note, la personne à qui la carte est assignée (ou tous les membres du groupe assigné) est avertie, ainsi que toute personne ayant déjà écrit une note sur la carte. L'auteur de la note n'est pas averti.
+
+### Courriels d'assignation {#assignment-emails}
+
+Lorsqu'une carte est assignée à une personne, B1 lui envoie immédiatement un courriel. Ce courriel indique à qui concerne la carte, le flux de travail et l'étape, les dates de création et d'échéance, et la personne à qui elle est assignée. Son bouton **Ouvrir la carte** ouvre la carte dans l'application web mobile B1. Voir [Mes tâches](../../b1-church/getting-started/my-tasks.md).
+
+Les personnes qui ont désactivé les courriels pour **Tâches et suivis** dans leurs [préférences de notification](../../b1-church/getting-started/notification-preferences.md) ne reçoivent pas ce courriel. Les cartes assignées à un groupe n'en envoient pas.
 
 ### Actions groupées
 
@@ -246,7 +252,7 @@ Les résultats sont des boutons affichés dans le tiroir de la carte lorsque vou
 
 Cela permet à une seule décision d'orienter la personne vers différents chemins.
 
-### Acheminement automatique (conditionnel)
+### Acheminement automatique (conditionnel) {#automatic-routing-conditional}
 
 Les routes automatiques font avancer une carte **dès qu'elle entre dans une étape** (et après la fin de ses actions automatisées), sans que personne ne clique, si la personne correspond à un ensemble de conditions. Ajoutez une route, choisissez l'étape cible et définissez une ou plusieurs **conditions** (par exemple le campus, l'âge ou l'état d'adhésion d'une personne). Les champs texte peuvent être comparés de façon exacte ou avec **contient**, **commence par** ou **se termine par**. Une route sans condition correspond à tout le monde.
 

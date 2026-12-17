@@ -31,14 +31,13 @@ Il protocollo è composto da tre parti:
 2. **Righe di connessione** (`POST /messaging/connections`) registrate nella tabella `connections` — contrassegnano una tupla `(socketId, churchId, conversationId)` come sottoscrittore di una stanza.
 3. **Fan-out lato server** ad opera di `DeliveryHelper.sendConversationMessages()` — quando un messaggio viene salvato (`POST /messaging/messages/send`), il server legge le righe di connessione corrispondenti e invia un payload tipizzato a ogni socket aperto.
 
-Non esiste Socket.IO, nessun fallback di long-polling e nessun microservizio separato. Il WebSocket viene eseguito nello stesso processo dell'API REST (Lambda `web` per HTTP, Lambda `socket` per WebSocket in AWS; un unico processo combinato in locale e su Railway).
+Non esiste Socket.IO, nessun fallback di long-polling e nessun microservizio separato. Il WebSocket viene eseguito nello stesso processo dell'API REST (Lambda `web` per HTTP, Lambda `socket` per WebSocket in AWS; un unico processo combinato in locale e su server self-hosted).
 
 ## Porte e trasporto
 
 | Ambiente | HTTP | WebSocket |
 |-------------|------|-----------|
-| Sviluppo locale   | `8084` | `ws://localhost:8087` (`WebSocketServer` separato) |
-| Railway / Docker / host a porta singola (`RAILWAY_ENVIRONMENT` o `SELF_HOSTED` impostati) | condiviso | server HTTP condiviso (`SocketHelper.attachToServer()`) |
+| Sviluppo locale, Docker e altri server self-hosted (`SELF_HOSTED` impostato) | `8084` | stessa porta, sul server HTTP condiviso (`SocketHelper.attachToServer()`) |
 | AWS Lambda  | API Gateway HTTP | API Gateway WebSocket (rotte `$connect` / `$disconnect` / `$default`) |
 
 Il selettore di trasporto è la configurazione `deliveryProvider`:

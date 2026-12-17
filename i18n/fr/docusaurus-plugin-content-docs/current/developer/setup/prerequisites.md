@@ -26,7 +26,8 @@ Ces outils sont requis quel que soit le projet sur lequel vous travaillez :
 | Outil | Version | Remarques |
 |------|---------|-------|
 | **Node.js** | 24+ | Chaque `package.json` de projet exige Node.js 24 ou une version ultérieure (`engines`), et la CI compile avec Node 24. B1App et LessonsApp incluent un fichier `.nvmrc` |
-| **npm** | Fourni avec Node.js | Utilisé comme gestionnaire de paquets pour tous les projets |
+| **npm** | Fourni avec Node.js | Utilisé par les projets qui n'épinglent pas de version de Yarn |
+| **Yarn** | Épinglé par chaque projet | Les API, applications web, applications mobiles et Packages utilisent Yarn. Exécutez `corepack enable` une seule fois, et chaque projet prend la version indiquée dans son `package.json` |
 | **Git** | Dernière version | Chaque projet est un dépôt distinct |
 
 :::tip
@@ -35,13 +36,7 @@ Utilisez un gestionnaire de versions de Node comme [nvm](https://github.com/nvm-
 
 ## Développement de l'API backend
 
-Si vous prévoyez d'exécuter l'API localement (plutôt que de pointer vers les API de démonstration) :
-
-| Outil | Version | Remarques |
-|------|---------|-------|
-| **MySQL** | 8.0+ | Chaque module de l'API utilise sa propre base de données |
-
-Six bases de données sont nécessaires pour l'API principale : `membership`, `attendance`, `content`, `giving`, `messaging` et `doing`. L'API inclut des scripts d'initialisation du schéma -- consultez le guide [Configuration locale de l'API](../api/local-setup.md).
+Les outils ci-dessus suffisent pour exécuter l'API en local (plutôt que de pointer vers les API de démonstration). L'API stocke ses données dans SQLite, intégré à Node.js 24, et crée les fichiers de base de données au premier démarrage. Voir le guide [configuration locale de l'API](../api/local-setup.md).
 
 ## Développement de l'application mobile
 
@@ -103,10 +98,9 @@ xcode-select --install
 Exécutez ces commandes pour confirmer que tout est bien installé :
 
 ```bash
-node --version    # Devrait afficher v20.x.x ou supérieur
+node --version    # Should print v24.x.x or higher
 npm --version     # Devrait afficher 10.x.x ou supérieur
 git --version     # Devrait afficher git version 2.x.x
-mysql --version   # Nécessaire uniquement pour le développement local de l'API
 ```
 
 ## Étapes suivantes

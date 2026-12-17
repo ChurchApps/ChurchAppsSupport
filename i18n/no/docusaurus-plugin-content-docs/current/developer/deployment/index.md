@@ -1,6 +1,6 @@
 ---
 title: "Distribusjon"
-description: "Finn hvor hvert ChurchApps-prosjekt distribueres, fra AWS Lambda-API-er og S3-web-apper til Expo-mobilbygg og selvhostet B1 Admin på Railway eller Docker."
+description: "Finn hvor hvert ChurchApps-prosjekt distribueres, fra AWS Lambda-API-er og S3-web-apper til Expo-mobilbygg og selvhostet B1 Admin med Docker."
 ---
 
 # Distribusjon
@@ -18,8 +18,8 @@ ChurchApps bruker ulike distribusjonsstrategier avhengig av prosjekttype: API-er
 | [API-er](./apis.md) | AWS Lambda | CloudFormation-mal + `deploy/deploy.mjs` (Node.js 24.x-kjøretid) |
 | [Web-apper](./web-apps.md) | S3 + CloudFront | Statisk bygg, S3-synkronisering, CloudFront-invalidering |
 | [Mobilapper](./mobile.md) | Appbutikker | Expo EAS Build + OTA-oppdateringer |
-| [Selvhosting (Railway)](./railway-template.md) | Railway | Malen med ett klikk: MySQL + Api + B1Admin + B1App |
-| [Selvhosting (Docker)](./docker.md) | Enhver Docker-vert | Installasjonsprogram med én linje; ferdigbygde GHCR-images + Caddy, `./deploy/b1` for oppgradering/sikkerhetskopi/tilbakerulling |
+| [Selvhosting (Railway)](./railway-template.md) | Railway | Malen med ett klikk. Ikke brukbar for nye installasjoner før den er oppdatert for SQLite |
+| [Selvhosting (Docker)](./docker.md) | Enhver Docker-vert | Installasjonsprogram med én linje; Api (SQLite) + B1Admin + B1App + Caddy, `./deploy/b1` for oppgradering/sikkerhetskopi/tilbakerulling |
 | [Caddy-proxy for egendefinert domene](./caddy-proxy.md) | Windows EC2 (Elastic IP `3.23.251.61`) | Statisk Caddyfile + WinSW-tjeneste + planlagt kartsynkronisering |
 | FreeShow | Direkte nedlasting | Electron Builder (plattformuavhengige binærfiler) |
 
@@ -32,5 +32,5 @@ ChurchApps bruker ulike distribusjonsstrategier avhengig av prosjekttype: API-er
 | `prod` | Produksjon |
 
 :::info
-Hvert miljø har sitt eget sett med API-endepunkter, databaser og konfigurasjon. Miljøspesifikke innstillinger administreres gjennom `.env`-filer lokalt og AWS SSM Parameter Store i distribuerte miljøer.
+Hvert miljø har sitt eget sett med API-endepunkter, databaser og konfigurasjon. Miljøer som er distribuert, leser innstillingene sine fra AWS SSM Parameter Store.
 :::

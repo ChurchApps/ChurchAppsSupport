@@ -50,13 +50,13 @@ I modelli si trovano in `models/Registration.ts`; le mappature delle tabelle in 
 | `registrationPayments` | Il registro dei pagamenti: una riga per ogni movimento di denaro su un'iscrizione | registrationId, gatewayId, provider, transactionId, method, amount, currency, **kind** (`charge` online / `payment` registrato dallo staff offline / `refund`), **status** (`succeeded`, oppure `pending` mentre un rimborso del gateway è in corso), personId |
 | `registrationCoupons` | Codici sconto per evento | eventId, code, **discountType** (`percent` / `amount`), **value**, startDate, endDate, **minMembers**, **maxUses**, active |
 
-Le impostazioni dell'iscrizione si trovano sulla riga `events`: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (bit, predefinito 1), **`allowPayLater`** (bit, predefinito 0) e **`confirmationMessage`** (nullable VARCHAR(2000), testo semplice). Gli ultimi tre sono arrivati con le migrazioni `content/2026-11-24_registration_payment_options` e `content/2026-11-24_event_confirmation_message`, insieme a `registrationTypes.depositAmount` (DECIMAL(10,2) NULL). Gli eventi hanno anche ricevuto un campo di testo libero `location` (VARCHAR(255)), non correlato, nella migrazione `content/2026-11-23_event_location`.
+Le impostazioni dell'iscrizione si trovano sulla riga `events`: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (bit, predefinito 1), **`allowPayLater`** (bit, predefinito 0) e **`confirmationMessage`** (VARCHAR(2000) nullable, testo semplice). Gli ultimi tre sono arrivati a novembre 2026, insieme a `registrationTypes.depositAmount` (decimale nullable) e a un campo di testo libero `location` sugli eventi, non correlato.
 
 Note:
 
 - **Non esiste una tabella per la lista d'attesa.** I gruppi in lista d'attesa sono righe di `registrations` con `status = 'waitlisted'`; l'intero ciclo di vita della lista d'attesa consiste in transizioni di stato su quell'unica tabella.
 - **Nessun contatore memorizzato.** I conteggi di "venduti" / "usati" (capienza dell'evento, capienza per tipo, capienza per selezione, utilizzi dei coupon) vengono calcolati con sottoquery correlate su righe con stato in `('pending','confirmed')` (`RegistrationTypeRepo.loadActiveWithUsage`, `RegistrationRepo.countActiveForEvent` / `countActiveForCoupon`). Annullare un'iscrizione libera quindi la capienza senza alcuna contabilità aggiuntiva.
-- I prezzi sono colonne DECIMAL di MySQL (stringhe nella comunicazione) convertite con `Number()` all'interno dell'helper dei prezzi.
+- I prezzi sono colonne decimali convertite con `Number()` all'interno dell'helper dei prezzi.
 - **`amountPaid` è il netto del registro.** Addebiti e pagamenti offline lo aumentano, i rimborsi lo diminuiscono, e il saldo dovuto è sempre `totalAmount − amountPaid` (`RegistrationPaymentHelper.balanceDue`). I rimborsi non modificano mai `status`.
 
 ## Superficie REST

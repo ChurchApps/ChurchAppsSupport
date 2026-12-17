@@ -33,7 +33,7 @@ Wenn nichts geplant ist, spielen die Bildschirme eines Kalenders dessen **Standa
 
 Ein Kalendereintrag kann trotzdem einen Dienstplan abspielen. Wählen Sie den Planttyp unter **Dienstpläne**, wenn Sie ein Ereignis hinzufügen, und der Bildschirm spielt den Plan der jeweiligen Woche aus B1 Admin ab. Dazu gehören auch GO! Curriculum-Lektionen, selbst solche, die Sie im Plan angepasst haben. Der Bildschirm verwendet die GO! Curriculum-Anmeldung, die dem Dienstbereich des Planttyps in B1 Admin zugeordnet ist, oder die GO! Curriculum-Verbindung der Gemeinde, falls der Dienstbereich keine hat.
 
-## Erste Schritte
+## Erste Schritte {#getting-started}
 
 Bis Sie jeden dieser Schritte erledigt haben, zeigt die Seite **Bildschirme** eine Checkliste **Erste Schritte** mit einem Link für jeden Schritt:
 

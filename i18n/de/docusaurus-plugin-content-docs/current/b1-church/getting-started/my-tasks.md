@@ -32,6 +32,8 @@ Jede Zeile zeigt den Titel des Eintrags (bei einer Aufgabe ohne Titel die Person
 
 Wenn eine Benachrichtigung zu einer Aufgabe oder Karte eintrifft – eine neue Zuweisung oder eine neue Notiz dazu –, öffnet das Antippen davon **Meine Aufgaben** mit genau diesem Eintrag, egal ob du es im Posteingang oder als Push-Benachrichtigung antippst. Betrifft die Benachrichtigung eine Aufgabe, die nicht auf deiner Liste steht, etwa eine, die du für jemand anderen angelegt hast, öffnet sie stattdessen diese Aufgabe in B1 Admin.
 
+Wenn dir eine Workflow-Karte zugewiesen wird, erhältst du außerdem eine E-Mail mit den Details der Karte und einer Schaltfläche **Open card**, die dich an dieselbe Stelle bringt. Öffnest du einen Link zu einer Karte, die jemand anderem zugewiesen ist, wird die Karte hier geöffnet, sofern du sie ansehen darfst.
+
 ## Eine Karte bearbeiten {#working-a-card}
 
 Karten stammen aus den Workflows, die Mitarbeitende in B1 Admin eingerichtet haben (zum Beispiel ein Workflow für die Nachbetreuung von Besuchern). Tippe auf eine Karte, um sie zu öffnen. Das Blatt zeigt:
@@ -40,10 +42,11 @@ Karten stammen aus den Workflows, die Mitarbeitende in B1 Admin eingerichtet hab
 - **Fällig** – ihr Fälligkeitsdatum.
 - **Zurückgestellt bis** – wenn du die Karte zurückgestellt hast, das Datum, an dem sie wieder erscheint.
 - **Betrifft** – die Person, um die es bei der Karte geht. Wenn das Verzeichnis diese Person mit dir teilt, ist ihr Name ein Link zu ihrem [Verzeichnisprofil](../community/member-directory.md).
+- **Assigned to** -- die Person oder Gruppe, der die Karte zugewiesen ist.
 - **Anrufen** und **E-Mail** – die Mobilnummer und die E-Mail-Adresse der Person, sofern sie hinterlegt und mit dir geteilt sind. Tippe auf die Nummer, um anzurufen, oder auf die Adresse, um eine E-Mail zu beginnen.
 - **Erstellt** – wann die Karte erstellt wurde.
 
-Danach kannst du eine Aktion ausführen:
+Führe dann eine Aktion aus. **Complete** und **Snooze** erscheinen nur, wenn die Karte dir zugewiesen ist oder du die Berechtigung zum Bearbeiten von Aufgaben hast:
 
 - **Abschließen** – schließt die Karte ab und schließt das Blatt. Hat deine Gemeinde für diesen Schritt benannte Ergebnisse festgelegt (zum Beispiel **Erreicht** und **Keine Antwort**), erscheint anstelle von **Abschließen** für jedes Ergebnis eine Schaltfläche; tippe auf die passende, und die Karte geht entsprechend weiter.
 - **Zurückstellen** – tippe auf **1 Tag**, **3 Tage** oder **7 Tage**, um die Karte beiseitezulegen. Sie bleibt in deiner Liste, ist als **Zurückgestellt** markiert und zeigt **Zurückgestellt bis** mit dem Rückkehrdatum.

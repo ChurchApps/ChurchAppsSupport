@@ -576,16 +576,13 @@ Basispfad: `/membership/gdpr`
 
 Basispfad: `/membership/serverHealth`
 
-Diagnosen für alle, die den Server betreiben; sie werden von der Serveradministrationsseite verwendet. Jede Route benötigt die Berechtigung Server.Admin, die keine Gemeinderolle und kein API-Schlüssel-Bereich gewährt. `:module` ist eines von `membership`, `attendance`, `content`, `giving`, `messaging`, `doing` oder `commons`; alles andere liefert 400.
+Diagnosen für alle, die den Server betreiben; sie werden von der Serveradministrationsseite verwendet. Jede Route benötigt die Berechtigung Server.Admin, die keine Gemeinderolle und kein API-Schlüssel-Bereich gewährt.
 
 | Methode | Pfad | Auth | Berechtigung | Beschreibung |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Server.Admin | Konfigurationsliste: `{ environment, groups }`, wobei jede Gruppe Einträge als `{ key, label, configured, detail }` auflistet. Angegeben wird, ob jede Einstellung vorhanden ist (Geheimnisse, E-Mail, Speicher, Schlüssel von Drittanbietern, Modul-URLs, Datenbankverbindungen), und niemals der Wert eines Geheimnisses. `detail` enthält nur nicht geheime Namen wie die Umgebung, das E-Mail-System und den Dateispeicher |
 | GET | `/jobs` | JWT | Server.Admin | Status der geplanten Aufgaben: `{ latest, recentFailures }`, der letzte Lauf jeder Aufgabe und die 25 letzten fehlgeschlagenen Läufe |
-| GET | `/migrations` | JWT | Server.Admin | Status der Datenbankmigrationen: `{ environment, modules }`, mit einem Eintrag je Modul, das `applied` (eine Anzahl), `pending` (Namen), `lastApplied` und `noHistory` enthält |
-| GET | `/migrations/:module/detect?rerun=` | JWT | Server.Admin | Nur lesend. Für ein Modul ohne Migrationsverlauf wird ermittelt, welche Migrationen sein aktuelles Schema bereits widerspiegelt, und `{ module, migrations, suggested, blocked }` zurückgegeben. `rerun` ist eine optionale kommagetrennte Liste teilweise angewendeter Migrationen, die erneut ausgeführt statt erfasst werden |
-| POST | `/migrations/:module/run` | JWT | Server.Admin | Die ausstehenden Migrationen eines Moduls anwenden, die ältesten zuerst, und beim ersten Fehler anhalten. Gibt `{ module, applied, failed, error, status }` zurück. Ein Modul ohne Migrationsverlauf wird abgelehnt: Es läuft nichts, und `error` erklärt warum |
-| POST | `/migrations/:module/baseline` | JWT | Server.Admin | Migrationen als bereits angewendet erfassen, ohne sie auszuführen, für ein Modul ohne Migrationsverlauf. Body: `{ names, rerun }`, wobei `names` genau dem entsprechen muss, was `detect` für dasselbe `rerun` gerade vorschlägt. Gibt `{ module, recorded, error, status }` zurück; bei einer Abweichung wird nichts erfasst, und `error` erklärt warum |
+| GET | `/migrations` | JWT | Server.Admin | Aus Gründen der Kompatibilität für bestehende Clients beibehalten. Liefert `{ environment, storage: "sqlite", modules: [] }`. Die API aktualisiert ihre eigenen Datenbankdateien, daher gibt es nichts aufzulisten oder auszuführen |
 
 ## Verwandte Seiten
 

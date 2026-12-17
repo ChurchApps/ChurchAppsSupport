@@ -1,21 +1,20 @@
 ---
 title: "Local API Setup"
-description: "Set up the ChurchApps API locally: clone the repo, configure six MySQL module databases, initialize the schema, and start the hot-reload dev server."
+description: "Set up the ChurchApps API locally: clone the repo, install dependencies, start the hot-reload dev server with built-in SQLite storage, and load sample data."
 ---
 
 # Local API Setup
 
 <div class="article-intro">
 
-This guide walks you through setting up the ChurchApps API for local development. You will clone the repository, configure your database connections, initialize the schema, and start the dev server with hot reload.
+This guide walks you through setting up the ChurchApps API for local development. You will clone the repository, install its dependencies, and start the dev server with hot reload. The API creates its own SQLite database, so there is no database server to install.
 
 </div>
 
 <div class="prereqs">
 <h4>Before You Begin</h4>
 
-- Install **Node.js 24+**, **Git**, and **MySQL 8.0+** -- see [Prerequisites](../setup/prerequisites.md)
-- Create a MySQL user with database creation privileges
+- Install **Node.js 24+** and **Git** -- see [Prerequisites](../setup/prerequisites.md)
 - Review the [Environment Variables](../setup/environment-variables.md) reference for API configuration
 
 </div>
@@ -34,57 +33,57 @@ The project uses Yarn (a guard blocks `npm install`):
 
 ```bash
 cd Api
+corepack enable
 yarn install
 ```
 
-### 3. Configure environment variables
+### 3. Start the dev server
 
 ```bash
-cp .env.sample .env
+yarn dev
 ```
 
-Open `.env` and configure your MySQL connection strings. Each module needs its own database connection in the following format:
+The API starts with hot reload at [http://localhost:8084](http://localhost:8084). On the first run it creates empty SQLite files and its own keys under `.storage/development`. No `.env` file or AWS credentials are needed.
 
-```
-mysql://root:password@localhost:3306/dbname
-```
+### 4. Load sample data (optional)
 
-You will need connection strings for all six module databases (membership, attendance, content, giving, messaging, doing).
-
-### 4. Initialize the databases
+Stop the dev server, then run:
 
 ```bash
-npm run initdb
+yarn reset-demo
+yarn dev
 ```
 
-This creates all six databases and their tables automatically.
+This creates three sample churches. Sign in as `demo@b1.church` with the password `password`. Your previous local data is kept in a timestamped folder next to the new one.
 
-:::tip
-You can initialize a single module's database with `npm run initdb -- --module=membership` (or `attendance`, `content`, `giving`, `messaging`, `doing`).
+:::warning
+These accounts are for local use only. Never expose the development server to the internet.
 :::
 
-### 5. Start the dev server
+### 5. Add optional settings
 
-```bash
-npm run dev
-```
-
-The API starts with hot reload at [http://localhost:8084](http://localhost:8084).
+`yarn dev` does not read a `.env` file. To try a feature that needs a key (for example `YOUTUBE_API_KEY`), export the variable in your shell before you start the server. `.env.sample` lists the available settings. Database settings left over from an older setup, such as `MEMBERSHIP_CONNECTION_STRING`, `DATABASE_URL`, or anything starting with `MYSQL_`, stop the API from starting, so remove them from your shell.
 
 ## Key Commands
 
 | Command | Description |
 |---------|-------------|
-| `npm run dev` | Start dev server with hot reload (tsx watch) |
-| `npm run build` | Clean, compile TypeScript, and copy assets |
-| `npm run test` | Run tests with the built-in Node test runner (`node:test`) |
-| `npm run test:watch` | Run tests in watch mode |
-| `npm run test:coverage` | Run tests with coverage |
-| `npm run lint` | Run ESLint with auto-fix (ESLint is the sole formatter) |
+| `yarn dev` | Start dev server with hot reload (tsx watch) |
+| `yarn initdb` | Create or upgrade the local database files without starting the server |
+| `yarn populateDemo` | Add sample data to an empty development directory |
+| `yarn reset-demo` | Set the current data aside and start over with sample data |
+| `yarn build` | Clean, compile TypeScript, and copy assets |
+| `yarn test` | Run tests with the built-in Node test runner (`node:test`) |
+| `yarn test:sqlite` | Check the API routes against a temporary server and sample data |
+| `yarn test:watch` | Run tests in watch mode |
+| `yarn test:coverage` | Run tests with coverage |
+| `yarn lint` | Run ESLint with auto-fix (ESLint is the sole formatter) |
+
+Stop the dev server before running a command that opens the same data. Only one process can use it at a time.
 
 ## Deployment
 
-The staging environment has been retired. The Api deploys to the demo environment on every push to `main` and to production through the manual **Deploy Prod** workflow, which also applies pending database migrations. See [API Deployment](../deployment/apis.md) for details.
+The staging environment has been retired. The Api deploys to the demo environment on every push to `main` and to production through the manual **Deploy Prod** workflow. Both update the database workers first when a release changes the schema. See [API Deployment](../deployment/apis.md) for details.
 
 ## Local Library Development
 
@@ -104,6 +103,6 @@ This lets you test library changes against the API without publishing to npm. Se
 
 ## Related Articles
 
-- **[Database](./database.md)** -- Understanding the database-per-module architecture
+- **[Database](./database.md)** -- The shared directory, church files, and schema changes
 - **[Module Structure](./module-structure.md)** -- How controllers, repositories, and models are organized
 - **[Shared Libraries](../shared-libraries/index.md)** -- Working with `@churchapps/helpers` and `@churchapps/apihelper`

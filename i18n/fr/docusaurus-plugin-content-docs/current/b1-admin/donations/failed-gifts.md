@@ -46,7 +46,7 @@ Une fois que le donateur a réglé le problème -- il a mis à jour sa carte sur
 
 Seuls les dons dont le statut est toujours **Échoué** peuvent être relancés, et uniquement via une passerelle qui le permet. Vous ne pouvez pas modifier le montant ni le moyen de paiement depuis cette page ; le don récurrent du donateur lui-même se modifie depuis sa fiche de personne, sous **Récurrent**.
 
-## Ce que reçoit le donateur
+## Ce que reçoit le donateur {#what-the-donor-receives}
 
 B1 envoie automatiquement un e-mail au donateur, à l'adresse figurant sur sa fiche de personne, de sorte que vous n'avez généralement pas à relancer vous-même le premier échec :
 
@@ -64,7 +64,7 @@ Si Stripe abandonne après ses propres tentatives et annule le don récurrent, l
 Un [déclencheur de flux de travail](../serving/workflows.md#triggers) **Don récurrent · Créé** peut ajouter un donateur à un tableau de suivi lorsqu'il configure un nouveau calendrier, ce qui permet de vérifier facilement qu'un don annulé après plusieurs échecs a bien été remplacé.
 :::
 
-## Événements de passerelle en échec sur la page Lots
+## Événements de passerelle en échec sur la page Lots {#failed-gateway-events-on-the-batches-page}
 
 Indépendamment des dons échoués, B1 tient un journal des événements problématiques signalés par votre passerelle de paiement. Lorsqu'il en existe, un bouton **Événements en échec (2)** apparaît en haut de **Dons > Lots** ; le nombre compte les événements qui ne sont pas encore marqués comme résolus. Cliquez dessus pour afficher ou masquer le panneau **Dons en échec** sous la liste des lots.
 

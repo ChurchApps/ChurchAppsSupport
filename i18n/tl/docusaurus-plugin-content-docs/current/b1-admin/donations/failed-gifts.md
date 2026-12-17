@@ -46,7 +46,7 @@ Kapag naayos na ng donor ang problema -- na-update na nila ang kanilang card sa 
 
 Tanging ang mga handog na nananatiling **Failed** ang status ang maaaring i-retry, at sa gateway lamang na sumusuporta nito. Hindi mo mababago ang halaga o payment method mula sa page na ito; ang mismong recurring na handog ng donor ay ine-edit mula sa kanilang person record sa ilalim ng **Recurring**.
 
-## Ang Natatanggap ng Donor
+## Ang Natatanggap ng Donor {#what-the-donor-receives}
 
 Awtomatikong nagpapadala ng email ang B1 sa donor, gamit ang email address sa kanilang person record, kaya karaniwang hindi mo na kailangang habulin ang unang pagkabigo:
 
@@ -64,7 +64,7 @@ Kung susuko ang Stripe pagkatapos ng sarili nitong mga retry at kakanselahin ang
 Maaaring idagdag ng isang **Recurring gift · Created** [workflow trigger](../serving/workflows.md#triggers) ang donor sa follow-up board kapag nag-set up sila ng bagong iskedyul, na magandang paraan para kumpirmahing napalitan na ang handog na nakansela matapos ang paulit-ulit na pagkabigo.
 :::
 
-## Mga Pumalyang Gateway Event sa Batches Page
+## Mga Pumalyang Gateway Event sa Batches Page {#failed-gateway-events-on-the-batches-page}
 
 Hiwalay sa mga pumalyang handog, nagtatala ang B1 ng log ng mga problemang event na iniuulat ng iyong payment gateway. Kapag may ganito, lalabas ang isang button na **Failed events (2)** sa itaas ng **Donations > Batches**; binibilang ng numero ang mga event na hindi pa namarkahang nalutas. I-click ito para ipakita o itago ang **Failed Donations** panel sa ilalim ng listahan ng batch.
 

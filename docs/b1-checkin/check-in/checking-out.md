@@ -37,7 +37,7 @@ If the parent lost the pickup label or checked in without printing one, staff ca
 
 If no one in the household is checked in, the kiosk says **No one in this household is checked in right now.** Tap **New search** to try again, or **Enter code instead** to go back to the code keypad.
 
-If a code is typed wrong, the kiosk shows **No active check-ins match that code. Please try again.** and clears the field; a connection problem shows **Couldn't look up that code. Please try again.** The code keypad only offers the characters a code can contain (digits 2-9 and consonants), so a code can never include a vowel or a 0 or 1.
+If a code is typed wrong, the kiosk shows **No active check-ins match that code. Please try again.** and clears the field; a connection problem shows **Couldn't look up that code. Please try again.** You see that same message, by code or by name, when the kiosk can't load the household's pickup list or one of the children. It stops there so that no one marked **Not Authorized** is missed. Try again, and if it keeps happening, look the family up in B1 Admin and follow your church's child-safety procedure. The code keypad only offers the characters a code can contain (digits 2-9 and consonants), so a code can never include a vowel or a 0 or 1.
 
 :::warning
 Looking a family up by name skips the security-code match, so follow your church's child-safety procedure, such as checking ID or confirming the person against the household's trusted pickup list, before checking children out this way.
@@ -79,6 +79,8 @@ If the church has no texting provider, the kiosk says **No SMS provider configur
 ## Reprinting Labels
 
 If a nametag or pickup label is lost or damaged, staff on a manned station can reprint the family's labels from the check-out screen: enter the security code (or find the family by name), then tap **Reprint labels**. The reprint uses the same printer, label templates, and security code as the original check-in, and the kiosk confirms with **Labels sent to printer**. If the family's groups do not print labels, it says **No labels to print.**
+
+When you find a family by name and the children were checked in at different times, each label keeps the code from its own check-in. **Reprint labels** is turned off if any of the check-ins on screen has no 4-character security code.
 
 ## Emergency Broadcast
 

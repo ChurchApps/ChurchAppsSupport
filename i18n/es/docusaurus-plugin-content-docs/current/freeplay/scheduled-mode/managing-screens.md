@@ -70,7 +70,7 @@ El resto de la página tiene estas secciones:
 Si una pantalla muestra archivos faltantes, asegúrese de que esté en línea y tenga espacio de almacenamiento libre. El televisor descarga los archivos faltantes por sí solo la próxima vez que se conecte.
 :::
 
-## Editar una pantalla
+## Editar una pantalla {#editing-a-screen}
 
 1. Haga clic en **Edit** junto a la pantalla, o en su página.
 2. Cambie la **Label**, el **Calendar** o el **Mode** (**Scheduled** o **Manual**).

@@ -21,7 +21,7 @@ ChurchApps는 약 20개의 오픈소스 프로젝트 모음으로, 함께 완전
 - **백엔드:** Node.js / Express API, CloudFormation을 통해 AWS Lambda에 배포
 - **웹:** React 19(Vite 및 Next.js), Material-UI 7
 - **모바일:** Expo와 함께 쓰는 React Native
-- **데이터베이스:** MySQL 8.0, API 모듈마다 데이터베이스 하나
+- **데이터베이스:** SQLite, 교회마다 파일 하나와 공유 디렉터리
 
 ## 이 섹션의 내용
 
@@ -29,7 +29,7 @@ ChurchApps는 약 20개의 오픈소스 프로젝트 모음으로, 함께 완전
   - [사전 요구 사항](./setup/prerequisites.md) -- 필요한 도구와 소프트웨어
   - [프로젝트 개요](./setup/project-overview.md) -- 모든 프로젝트를 한눈에
   - [환경 변수](./setup/environment-variables.md) -- `.env` 파일 구성하기
-- **[API](./api/index.md)** -- 핵심 API 로컬 설정, 데이터베이스 초기화, 모듈 구조
+- **[API](./api/index.md)** -- 핵심 API 로컬 설정, 데이터베이스 저장, 모듈 구조
 - **[웹 앱](./web-apps/index.md)** -- B1Admin, B1App, LessonsApp을 로컬에서 실행하기
 - **[모바일 앱](./mobile/index.md)** -- B1Checkin 및 기타 Expo 앱 빌드하기
 - **[공유 라이브러리](./shared-libraries/index.md)** -- Helpers, ApiHelper, AppHelper 사용하기

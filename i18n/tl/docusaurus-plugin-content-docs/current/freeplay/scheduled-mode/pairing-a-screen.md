@@ -62,7 +62,7 @@ Maaari mong palitan ang mode ng screen mamaya mula sa **Edit** sa [pahinang Scre
 
 Gumagana rin ang code sa screen na **Pair this screen to a calendar** sa B1 Admin. Kung ilalagay mo ito roon at pipili ka ng plan type sa ilalim ng **Show Plans For**, susundan ng TV ang plan type na iyon sa [Plan Mode](../plan-mode/index.md) sa halip na kalendaryo. Tingnan ang [Pairing Your Device](../plan-mode/device-pairing.md).
 
-## Pagpapalit o Pag-alis ng Pares mula sa TV
+## Pagpapalit o Pag-alis ng Pares mula sa TV {#changing-or-unpairing-from-the-tv}
 
 Kapag naipares na ang TV, ipinapakita ng row na **Pair to a calendar** sa **Settings** ang pangalan ng kalendaryong sinusundan nito. Piliin ang row para buksan ang dialog na **This screen follows** (halimbawa **This screen follows Lobby**), na may tatlong opsyon:
 

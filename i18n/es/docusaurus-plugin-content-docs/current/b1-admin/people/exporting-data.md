@@ -64,7 +64,7 @@ El archivo B1 Export Zip es una copia de seguridad completa de los datos de su i
 - campos personalizados y sus valores
 - listas guardadas de personas
 
-Si la foto de una persona no se puede descargar o leer durante la exportación, esa foto se omite y la exportación continúa sin ella.
+Si la foto de una persona no se puede descargar o leer durante la exportación, esa foto se omite y la exportación continúa sin ella. Si cualquier otra parte de sus datos no se puede leer, B1 Transfer muestra un error en lugar de crear una copia de seguridad incompleta.
 
 Para restaurarla, elija **B1 Import Zip** como origen y **B1 Database** como destino (consulte [Importar datos](./importing-data.md)). Los hogares, los contactos de recogida y las listas guardadas se reconstruyen junto con las personas. Los filtros de las listas guardadas se apuntan a los grupos, fondos, campus y campos personalizados restaurados.
 :::

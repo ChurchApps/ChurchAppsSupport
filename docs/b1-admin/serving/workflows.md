@@ -57,7 +57,7 @@ When you add or edit a step, you can configure:
 - **Step Name** -- the column heading (for example, "Welcome Call" or "Awaiting Registration").
 - **Instructions** -- optional directions for whoever works the card, such as a phone script or a checklist. They appear at the top of every card on this step (see [Working the Board](#working-the-board)). Leave it blank for none. Duplicating a workflow copies each step's instructions.
 - **Due in (days)** -- automatically sets a due date when a card enters this step. Cards past their due date are flagged as **Overdue**.
-- **Default assignee** -- the person or group new cards on this step are assigned to automatically. When the default assignee is a person, they get a notification that a card has been assigned to them.
+- **Default assignee** -- the person or group new cards on this step are assigned to automatically. When the default assignee is a person, they get a notification and an [email](#assignment-emails) that a card has been assigned to them.
 - **Automated actions** -- things the system does on its own when a card arrives (see below).
 - **Routing** -- where the card goes when it leaves the step (see [Routing](#routing-cards-with-outcomes-and-conditions)).
 
@@ -216,7 +216,7 @@ If the card's step has [instructions](#building-the-board-with-steps), they appe
 
 From the card drawer you can:
 
-- **Assign** the card to a different person or group. The new assignee gets a notification that a card has been assigned to them, unless you assign the card to yourself.
+- **Assign** the card to a different person or group. When the new assignee is a person, they get a notification and an [email](#assignment-emails), unless you assign the card to yourself.
 - **Snooze** the card for 1 day, 3 days, or 1 week to temporarily hide its due date, or choose **Pick a date…** and pick a day in the **Snooze until** window (tomorrow or later), then click **Snooze**. The card wakes up at the start of that day.
 - **Send Back** to the previous step or **Skip** to the next step.
 - **Pin assignment** -- keep the same owner on the card even as it moves between steps. By default, moving a card to a new step reassigns it to that step's default assignee; pinning keeps the current person responsible throughout.
@@ -226,7 +226,13 @@ From the card drawer you can:
 
 For a card about a person, the drawer also shows that person's mobile phone and email as links you can tap to call or email them, plus a **View profile** link if you have permission to view people. The person a card is assigned to sees the phone and email even without access to People. If you can edit group members, clicking the email address opens the **Email** window, where you can load a saved template and send from B1 (see [Emailing a Person](../people/adding-people.md#emailing-a-person)); otherwise it opens your own email app.
 
-Notes are saved with the card. Anyone who can open the card -- including the person or group it's assigned to -- can read the notes and add their own. People who can't open the card can't see its notes.
+Notes are saved with the card. Anyone who can open the card -- including the person or group it's assigned to -- can read the notes and add their own. People who can't open the card can't see its notes. When someone adds a note, the person the card is assigned to (or everyone in the assigned group) is notified, along with anyone who has already written a note on the card. The person who wrote the note isn't notified.
+
+### Assignment emails {#assignment-emails}
+
+When a card is assigned to a person, B1 emails them right away. The email shows who the card is about, the workflow and step, the created and due dates, and who it's assigned to. Its **Open card** button opens the card in the B1 mobile web app. See [My Tasks](../../b1-church/getting-started/my-tasks.md).
+
+People who turned off email for **Tasks & Follow-Ups** in their [Notification Preferences](../../b1-church/getting-started/notification-preferences.md) don't get this email. Cards assigned to a group don't send one.
 
 ### Bulk actions
 

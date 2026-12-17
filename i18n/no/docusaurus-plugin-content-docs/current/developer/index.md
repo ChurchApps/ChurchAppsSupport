@@ -21,7 +21,7 @@ Viktige kjennetegn:
 - **Backend:** Node.js / Express-API-er rullet ut til AWS Lambda via CloudFormation
 - **Web:** React 19 (Vite og Next.js), Material-UI 7
 - **Mobil:** React Native med Expo
-- **Database:** MySQL 8.0, én database per API-modul
+- **Database:** SQLite, én fil per menighet pluss en felles katalog
 
 ## Hva denne delen dekker
 
@@ -29,7 +29,7 @@ Viktige kjennetegn:
   - [Prerequisites](./setup/prerequisites.md) -- Nødvendige verktøy og programvare
   - [Project Overview](./setup/project-overview.md) -- Alle prosjektene i oversikt
   - [Environment Variables](./setup/environment-variables.md) -- Konfigurering av `.env`-filer
-- **[API](./api/index.md)** -- Lokalt oppsett av kjerne-API, initialisering av databasen og modulstruktur
+- **[API](./api/index.md)** -- Kjerne-API: lokalt oppsett, databaselagring og modulstruktur
 - **[Web Apps](./web-apps/index.md)** -- Kjøre B1Admin, B1App og LessonsApp lokalt
 - **[Mobile Apps](./mobile/index.md)** -- Bygge B1Checkin og andre Expo-apper
 - **[Shared Libraries](./shared-libraries/index.md)** -- Arbeid med Helpers, ApiHelper og AppHelper

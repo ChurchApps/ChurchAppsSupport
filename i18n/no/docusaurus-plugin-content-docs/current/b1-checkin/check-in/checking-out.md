@@ -37,7 +37,7 @@ Hvis forelderen har mistet hentelappen eller sjekket inn uten å skrive den ut, 
 
 Hvis ingen i husstanden er sjekket inn, sier kiosken **No one in this household is checked in right now.** Trykk på **New search** for å prøve igjen, eller **Enter code instead** for å gå tilbake til kodetastaturet.
 
-Hvis en kode er skrevet feil, viser kiosken **No active check-ins match that code. Please try again.** og tømmer feltet. Et tilkoblingsproblem gir **Couldn't look up that code. Please try again.** Kodetastaturet tilbyr bare tegnene en kode kan inneholde (sifrene 2–9 og konsonanter), så en kode kan aldri inneholde en vokal eller et 0 eller 1.
+Hvis en kode er skrevet feil, viser kiosken **No active check-ins match that code. Please try again.** og tømmer feltet; et tilkoblingsproblem viser **Couldn't look up that code. Please try again.** Du ser den samme meldingen, enten du søker med kode eller navn, når kiosken ikke kan laste husstandens hentelliste eller ett av barna. Den stopper der, slik at ingen som er merket **Not Authorized** blir oversett. Prøv igjen, og hvis det fortsetter, slå opp familien i B1 Admin og følg menighetens prosedyre for barnesikkerhet. Kodetastaturet tilbyr bare tegnene en kode kan inneholde (sifrene 2–9 og konsonanter), så en kode kan aldri inneholde en vokal eller et 0 eller 1.
 
 :::warning
 Når du slår opp en familie på navn, hoppes kontrollen mot sikkerhetskoden over. Følg derfor menighetens prosedyre for barnesikkerhet, for eksempel å sjekke legitimasjon eller bekrefte personen mot husstandens liste over godkjente hentepersoner, før du sjekker ut barn på denne måten.
@@ -79,6 +79,8 @@ Hvis kirken ikke har en leverandør av tekstmeldinger, sier kiosken **No SMS pro
 ## Skrive ut etiketter på nytt {#reprinting-labels}
 
 Hvis en navnelapp eller hentelapp er mistet eller skadet, kan ansatte på en betjent stasjon skrive ut familiens etiketter på nytt fra utsjekkingsskjermen: skriv inn sikkerhetskoden (eller finn familien på navn), og trykk deretter på **Reprint labels**. Utskriften bruker samme skriver, etikettmaler og sikkerhetskode som den opprinnelige innsjekkingen, og kiosken bekrefter med **Labels sent to printer**. Hvis familiens grupper ikke skriver ut etiketter, står det **No labels to print.**
+
+Når du finner en familie etter navn og barna ble sjekket inn til forskjellige tider, beholder hver etikett koden fra sin egen innsjekking. **Skriv ut etiketter på nytt** er slått av hvis noen av innsjekkingene på skjermen mangler en sikkerhetskode på 4 tegn.
 
 ## Nødvarsling {#emergency-broadcast}
 

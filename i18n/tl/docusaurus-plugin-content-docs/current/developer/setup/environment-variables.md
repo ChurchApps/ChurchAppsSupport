@@ -65,7 +65,7 @@ Wala na ang staging environment (`api.staging.churchapps.org`, `api.staging.less
 
 ### Opsyon 2: Lokal na API
 
-Patakbuhin ang Api project sa iyong makina. Kailangan ang MySQL 8.0+ na may mga database na nagawa para sa bawat module. Tingnan ang gabay na [API local setup](../api/local-setup.md).
+Patakbuhin ang Api project sa makina mo. Gumagawa ito ng sarili nitong SQLite database, kaya walang kailangang i-install pa. Tingnan ang gabay na [API local setup](../api/local-setup.md).
 
 ```bash
 # Pattern ng base URL
@@ -84,37 +84,49 @@ http://localhost:8084/doing
 
 ## Mga Environment Variable ng API
 
-Ang pangunahing **Api** project (`.env.sample`) ang may pinakamaraming configuration. Narito ang mga pangunahing variable:
+Tumatakbo nang lokal ang core **Api** project nang walang configuration. Nakalista sa `.env.sample` ang mga opsyonal na setting. Hindi nagbabasa ng `.env` ang `yarn dev`, kaya i-export sa shell mo ang mga kailangan mo bago ito simulan. Narito ang mga pangunahing variable:
 
 ### Mga Shared na Setting
 
 | Variable | Paglalarawan | Halimbawa |
 |----------|-------------|-----------|
-| `ENVIRONMENT` | Runtime environment | `dev` |
 | `SERVER_PORT` | HTTP port para sa lokal na dev server | `8084` |
-| `ENCRYPTION_KEY` | 192-bit na encryption key para sa sensitibong data | `aSecretKeyOfExactly192BitsLength` |
-| `JWT_SECRET` | Secret para sa pagpirma ng JSON Web Token | `jwt-secret-dev` |
-| `FILE_STORE` | Saan iimbakin ang mga na-upload na file (`disk` o `s3`) | `disk` |
 | `CORS_ORIGIN` | Mga pinapayagang CORS origin (`*` para sa lokal na dev) | `*` |
 
-### Koneksyon sa Database
+Ginagawa ng API ang JWT secret at encryption key nito sa unang pagsisimula, at iniingatan ang mga ito kasama ng datos nito. Nakaimbak sa disk ang mga na-upload na file.
 
-Iisang base URL lang ang itinuturo ng API sa MySQL. Gumagawa ang API ng isang database para sa bawat module (`/membership`, `/attendance`, `/content`, `/giving`, `/messaging`, `/doing`, `/reporting`) mula sa base na ito.
+### Storage ng Database {#database-storage}
 
-| Variable | Halimbawa |
-|----------|-----------|
-| `API_DATABASE_URL` | `mysql://root:password@localhost:3306` |
+Hindi nangangailangan ng anumang setting ang database para sa lokal na development. Nasa `.storage/development` sa loob ng folder ng Api ang mga file (tingnan ang [Database](../api/database.md)).
 
-:::tip
-I-update ang `root:password` gamit ang totoong MySQL credentials mo. Dapat umiiral na ang bawat database ng module bago patakbuhin ang API. Gamitin ang `npm run initdb` para gawin ang schema ng lahat ng module, o `npm run initdb:membership` para sa isang module lang.
+Sa server na ikaw mismo ang nagho-host, dito pinipili kung saan pupunta ang datos:
+
+| Variable | Paglalarawan | Halimbawa |
+|----------|-------------|---------|
+| `API_SQLITE_HOME` | Folder para sa mga database file | `/data` |
+| `API_KEYS_DIR` | Folder para sa mga nabuong key | `/keys` |
+
+Huwag itakda ang dalawang ito para sa `yarn dev`, dahil tumatanggi itong magsimula kapag may mga ito.
+
+:::warning
+Hindi na suportado ang MySQL. Hindi magsisimula ang API habang nakatakda ang `DATABASE_URL`, alinmang `*_CONNECTION_STRING` variable, o variable na nagsisimula sa `MYSQL_`.
 :::
 
 ### Mga Setting ng WebSocket
 
 | Variable | Paglalarawan | Halimbawa |
 |----------|-------------|-----------|
-| `SOCKET_PORT` | Port para sa WebSocket server | `8087` |
-| `SOCKET_URL` | WebSocket URL na kokonektahan ng mga client | `ws://localhost:8087` |
+| `SOCKET_URL` | WebSocket URL na kokonektahan ng mga client | `ws://localhost:8084` |
+
+Nagbabahagi ng HTTP port ang mga koneksyon ng WebSocket. Naghahanap pa rin ang mga web app ng lokal na WebSocket sa port na `8087`, kaya kapag pinatakbo mo ang isa laban sa lokal na API, ituro ito sa `8084` o hindi kokonekta ang chat at iba pang live na feature:
+
+```bash
+# B1Admin (with REACT_APP_STAGE=dev)
+REACT_APP_MESSAGING_API_SOCKET=ws://localhost:8084
+
+# B1App
+NEXT_PUBLIC_MESSAGING_API_SOCKET=ws://localhost:8084
+```
 
 ---
 

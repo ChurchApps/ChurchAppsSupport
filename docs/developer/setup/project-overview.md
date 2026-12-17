@@ -24,12 +24,12 @@ All APIs are built with Node.js, Express, and TypeScript, and are deployed to AW
 
 | Project | Purpose | Dev Port | Database |
 |---------|---------|----------|----------|
-| **[Api](https://github.com/ChurchApps/Api)** | Core modular monolith covering membership, attendance, content, giving, messaging, and doing | 8084 | Separate MySQL database per module (6 total) |
-| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Lessons.church backend | -- | Single `lessons` MySQL database |
+| **[Api](https://github.com/ChurchApps/Api)** | Core modular monolith covering membership, attendance, content, giving, messaging, and doing | 8084 | SQLite: one file per church, plus a shared directory |
+| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Lessons.church backend | 8090 | Single SQLite database |
 | **[AskApi](https://github.com/ChurchApps/AskApi)** | AI query tool powered by OpenAI | -- | -- |
 
 :::info
-The core **Api** project is a modular monolith. Each module (membership, attendance, content, giving, messaging, doing) has its own database and is accessible at a subpath such as `/membership` or `/giving`. In production, these are exposed as separate Lambda functions behind API Gateway.
+The core **Api** project is a modular monolith. Each module (membership, attendance, content, giving, messaging, doing) owns its own tables and is accessible at a subpath such as `/membership` or `/giving`. In production, one Lambda function behind API Gateway serves them all.
 :::
 
 ## Web Apps

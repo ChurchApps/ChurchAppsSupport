@@ -62,7 +62,7 @@ Puoi cambiare la modalità di uno schermo in seguito da **Modifica** nella [pagi
 
 Il codice nella schermata **Abbina questo schermo a un calendario** funziona anche in B1 Admin. Se lo inserisci lì e scegli un tipo di piano sotto **Mostra piani per**, la TV segue quel tipo di piano nella [Modalità piano](../plan-mode/index.md) invece di un calendario. Vedi [Abbinare il tuo dispositivo](../plan-mode/device-pairing.md).
 
-## Cambiare o scollegare dalla TV
+## Cambiare o scollegare dalla TV {#changing-or-unpairing-from-the-tv}
 
 Una volta abbinata la TV, la riga **Abbina a un calendario** nelle **Impostazioni** mostra il nome del calendario che segue. Seleziona la riga per aprire la finestra **Questo schermo segue** (ad esempio **Questo schermo segue Ingresso**), che ha tre opzioni:
 

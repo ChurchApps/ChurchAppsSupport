@@ -62,7 +62,7 @@ Den Modus eines Bildschirms können Sie später unter **Bearbeiten** auf der Sei
 
 Der Code auf dem Bildschirm **Diesen Bildschirm mit einem Kalender koppeln** funktioniert auch in B1 Admin. Wenn Sie ihn dort eingeben und unter **Pläne anzeigen für** eine Planart wählen, folgt der Fernseher dieser Planart im [Planmodus](../plan-mode/index.md) statt einem Kalender. Siehe [Ihr Gerät koppeln](../plan-mode/device-pairing.md).
 
-## Am Fernseher ändern oder die Kopplung lösen
+## Am Fernseher ändern oder die Kopplung lösen {#changing-or-unpairing-from-the-tv}
 
 Sobald der Fernseher gekoppelt ist, zeigt die Zeile **Mit einem Kalender koppeln** unter **Einstellungen** den Namen des Kalenders, dem er folgt. Tippen Sie auf die Zeile, um das Dialogfeld **Dieser Bildschirm folgt** zu öffnen (zum Beispiel **Dieser Bildschirm folgt Foyer**). Es hat drei Optionen:
 

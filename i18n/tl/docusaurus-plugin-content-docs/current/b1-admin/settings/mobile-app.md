@@ -35,7 +35,7 @@ Lumalabas sa B1 App ang mga tab na naka-configure dito, na maaaring [i-install n
 
 Nasa Mobile menu rin ang **App Theme**, **Member portal**, **B1 CheckIn**, **Labels**, at **Push Notifications**. Tinatalakay sa ibaba ang App Theme at Member portal; tingnan ang [Push Notifications](#push-notifications) para sa pag-iskedyul ng notification. Nasa **B1 CheckIn** ang mga setting ng kiosk: QR guest registration, ang [check-in announcement](../attendance/check-in.md#check-in-announcement) na nakikita ng mga pamilya bago pumili kung sino ang ica-check in, at ang kiosk theme. Tingnan ang [Check-In](../attendance/check-in.md).
 
-## Pagdaragdag ng Bagong Tab
+## Pagdaragdag ng Bagong Tab {#adding-a-new-tab}
 
 1. I-click ang **Add Tab** button sa itaas ng page.
 2. Punan ang mga detalye ng tab:
@@ -91,7 +91,7 @@ Sinumang mag-scan ng code ay mapupunta sa install page ng app ng iyong simbahan.
 Ilagay ang QR code sa iyong bulletin o sa slide bago o pagkatapos ng serbisyo para agad na mai-install ng mga tao ang app.
 :::
 
-## Member Directory & Messaging Settings
+## Member Directory & Messaging Settings {#member-directory--messaging-settings}
 
 Ang **Member portal** item sa parehong Mobile section (`/mobile/b1-mobile`, may titulong **Portal settings**) ay naglalaman ng mga setting na namamahala sa member directory at pribadong messaging sa karanasan ng B1.church. Kailangan mo ng permission na **Edit Church Settings**. Kapag binago mo ang alinman sa mga setting sa ibaba, i-click ang **Save** sa ilalim ng page:
 
@@ -113,7 +113,7 @@ Ang **Member portal** item sa parehong Mobile section (`/mobile/b1-mobile`, may 
 Dahil umaasa ang minimum-age check sa mga birthdate, siguraduhing napunan ang mga birthdate ng mga bata sa iyong kongregasyon. Kabilang ang setting na ito sa parehong pamilya ng mga kontrol sa kaligtasan ng bata gaya ng [check-in safety controls](../attendance/checkin-safety.md).
 :::
 
-### Home Screen Sign-In Prompt
+### Home Screen Sign-In Prompt {#home-screen-sign-in-prompt}
 
 Ang mga bisitang magbubukas ng [Home screen](/docs/b1-church/getting-started/navigating#home) ng app nang hindi nag-sign in ay makakakita ng maikling prompt -- bilang default, *"Sign in to see your groups, giving, and more."* -- katabi ng **Sign In** button. Pinapayagan ka ng mga setting na **Home screen sign-in prompt** sa parehong Member portal page (`/mobile/b1-mobile`) na baguhin ito:
 
@@ -130,7 +130,7 @@ Ang mga miyembrong magbubukas ng **Request an Event** sa app (tingnan ang [Reque
 
 I-click ang **Save** para ilapat. Ang mga request mismo ay sinusuri sa ilalim ng [Calendar Approvals](../calendars/approvals.md).
 
-### Home Screen Tiles
+### Home Screen Tiles {#home-screen-tiles}
 
 Ang mga tab na may larawan (tingnan ang **Image** sa ilalim ng [Pagdaragdag ng Bagong Tab](#adding-a-new-tab)) ay lumalabas sa [Home screen](/docs/b1-church/getting-started/navigating#home) ng app bilang photo tile, sa seksyong may heading na pangalan ng iyong simbahan. Kasama rito ang Verse of the Day tab, kung bibigyan mo ito ng larawan. Lumalabas din sa tab bar ang mga photo tab.
 
@@ -147,7 +147,7 @@ Sa parehong scrolling layout, kapag mas maraming tile kaysa kasya sa screen, may
 
 I-click ang **Save** para ilapat.
 
-### Home Screen Sections
+### Home Screen Sections {#home-screen-sections}
 
 Palaging nakikita ng mga naka-sign in na miyembro ang sarili nilang kasaysayan ng attendance at mga naisumiteng form sa [Me page](/docs/b1-church/getting-started/me-page). Maaaring ipakita rin ng mga **Home screen sections** switch sa parehong Member portal page (`/mobile/b1-mobile`) ang mga ito sa Home screen:
 
@@ -178,7 +178,7 @@ Nakalista sa page ang mga **Scheduled** na notification (may **Edit**, **Send no
 
 Ang notification na mahigit 30 minuto nang huli nang subukan itong ipadala ng B1 ay mamarkahang *Missed* at hindi ipapadala; ang papalpak nang tatlong beses ay magpapakitang *Failed* kasama ang error. Ang pag-alis ng notification sa listahan ay hindi ito binabawi sa mga taong nakatanggap na nito. Kapag walang link ang push, ang pag-tap dito ay magbubukas sa notification list ng app para sa push ng buong simbahan, o sa page ng grupo para sa push ng grupo. Ang mga miyembrong nag-off ng **Church Announcements** sa kanilang [notification preferences](../../b1-church/getting-started/notification-preferences.md) ay hindi tumatanggap ng mga push na ito, kahit ipinadala sa lahat o sa isang grupo.
 
-## Saan Lumalabas ang mga Tab na Ito
+## Saan Lumalabas ang mga Tab na Ito {#where-these-tabs-appear}
 
 Ang mga tab na iyong kino-configure dito ay ipinapakita sa **B1.church PWA** na iniinstall ng iyong mga miyembro mula sa anumang page sa `https://yourchurchname.b1.church`. Makikita sa susunod na pagbubukas ng app ng isang miyembro ang mga pagbabagong gagawin mo sa page na ito.
 

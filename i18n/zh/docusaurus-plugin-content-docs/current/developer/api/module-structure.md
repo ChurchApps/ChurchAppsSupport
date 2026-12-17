@@ -132,7 +132,7 @@ const people = await repos.person.loadAll(churchId);
 
 ## 跨模块通信 {#cross-module-communication}
 
-每个模块拥有自己的数据库（参见 [数据库](./database.md)），模块永远不会直接查询另一个模块的表。当一个模块需要另一个模块拥有的数据时——例如，doing 模块从 membership 解析人员——它通过拥有模块的 **gateway** 在 `src/shared/modules/` 中进行：
+每个模块拥有自己的数据表（参见[数据库](./database.md)），且模块永远不会直接查询另一个模块的数据表。当一个模块需要另一个模块拥有的数据时——例如，doing 模块从 membership 解析人员——它会通过拥有该数据的模块在 `src/shared/modules/` 中的 **gateway** 进行：
 
 ```typescript
 import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
@@ -140,10 +140,10 @@ import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
 const people = await getMembershipModuleGateway().loadPeople(churchId, personIds);
 ```
 
-每个网关（`MembershipModuleGateway`、`GivingModuleGateway` 等）是一个 TypeScript 接口，定义拥有模块向 API 的其余部分公开的确切操作。接口是契约：当前实现在进程中读取拥有模块的数据库，但因为调用者只依赖接口，实现可以被交换——例如，用于进行 HTTP 调用的实现——如果模块曾经被提取到单独的服务。
+每个网关（`MembershipModuleGateway`、`GivingModuleGateway` 等）都是一个 TypeScript 接口，明确定义拥有模块向 API 其余部分公开的操作。该接口即是契约：目前的实现在进程内读取拥有模块的数据表，但因为调用者只依赖接口，若某模块将来被拆分为独立服务，实现便可以替换——例如改用发出 HTTP 调用的实现。
 
 :::info
-如果您需要的数据位于另一个模块中，而其网关没有为其公开操作，请扩展网关接口，而不是进入另一个模块的资源库或数据库。
+如果您所需的数据位于另一个模块，而其网关并未为此公开任何操作，请扩展网关接口，而不是直接访问另一个模块的存储库或数据表。
 :::
 
 ## 认证和授权
@@ -171,8 +171,8 @@ au.checkAccess(Permissions.people.edit);    // 写入访问
 
 `Environment` 类处理跨环境的配置：
 
-- **本地开发：** 从项目根目录的 `.env` 文件读取
-- **已部署环境：** 从 AWS SSM Parameter Store 读取
+- **本地开发与自托管：** 读取环境变量，并在首次启动时自动生成其自身的 JWT 与加密密钥
+- **已部署环境：** 读取部署脚本从 AWS SSM Parameter Store 填入的环境变量
 
 ```typescript
 // 访问环境变量
@@ -184,23 +184,26 @@ const corsOrigin = Environment.corsOrigin;
 
 ## Lambda 函数
 
-部署到 AWS 时，API 作为六个 Lambda 函数运行：
+部署到 AWS 时，API 以九个 Lambda 函数的形式运行：
 
 | 函数 | 用途 |
 |----------|---------|
 | `web` | 处理所有 HTTP REST API 请求 |
+| `mcpAuthorizer` | 检查 `/mcp` 请求中的令牌 |
 | `socket` | 管理实时功能的 WebSocket 连接 |
 | `timer15Min` | 每 30 分钟调度一次以处理电子邮件通知（名称是历史性的） |
 | `timerMidnight` | 每天调度一次以处理摘要电子邮件和维护 |
 | `timerScheduledTasks` | 每天调度一次以处理到期的自动化和逾期工作流处理 |
 | `timerWebhooks` | 每分钟调度一次以传递排队的出站 Webhook |
+| `migrate` | 确认 SQLite 目录已设置 |
+| `sesFeedback` | 处理电子邮件退回与投诉通知 |
 
 :::info
-在本地，`web` 函数在端口 8084 上运行，`socket` 函数在端口 8087 上运行。定时器函数可以在开发期间手动触发。
+在本地，一个进程会在端口 8084 上处理 HTTP 与 WebSocket 连接，并按正常排程执行定时器。若要立即执行某个定时器，请停止开发服务器，然后使用 `yarn timer:30min`、`yarn timer:midnight` 或 `yarn scheduled-tasks`。
 :::
 
 ## 相关文章
 
-- **[数据库](./database.md)** ——连接字符串、模式脚本和数据访问模式
+- **[数据库](./database.md)** -- 共享目录、每间教会一个文件、架构变更，以及数据访问模式
 - **[本地 API 设置](./local-setup.md)** ——完整的分步设置指南
 - **[ApiHelper](../shared-libraries/api-helper.md)** ——提供 `CustomBaseController` 和认证中间件的共享库

@@ -24,12 +24,12 @@ Alle APIs sind mit Node.js, Express und TypeScript gebaut und werden mit einer C
 
 | Projekt | Zweck | Entwicklungs-Port | Datenbank |
 |---------|---------|----------|----------|
-| **[Api](https://github.com/ChurchApps/Api)** | Zentraler modularer Monolith für Mitgliedschaft, Anwesenheit, Inhalte, Spenden, Nachrichten und Aufgaben | 8084 | Eine eigene MySQL-Datenbank pro Modul (6 insgesamt) |
-| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Backend von Lessons.church | -- | Eine einzelne MySQL-Datenbank `lessons` |
+| **[Api](https://github.com/ChurchApps/Api)** | Zentraler modularer Monolith für Mitgliedschaft, Anwesenheit, Inhalte, Spenden, Nachrichten und Aufgaben | 8084 | SQLite: eine Datei pro Gemeinde sowie ein gemeinsames Verzeichnis |
+| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Backend von Lessons.church | 8090 | Eine einzelne SQLite-Datenbank |
 | **[AskApi](https://github.com/ChurchApps/AskApi)** | KI-Abfragewerkzeug auf Basis von OpenAI | -- | -- |
 
 :::info
-Das Kernprojekt **Api** ist ein modularer Monolith. Jedes Modul (Mitgliedschaft, Anwesenheit, Inhalte, Spenden, Nachrichten, Aufgaben) hat seine eigene Datenbank und ist unter einem Unterpfad wie `/membership` oder `/giving` erreichbar. In der Produktivumgebung werden diese als separate Lambda-Funktionen hinter API Gateway bereitgestellt.
+Das Kernprojekt **Api** ist ein modularer Monolith. Jedes Modul (Mitgliedschaft, Anwesenheit, Inhalte, Spenden, Nachrichten, Aufgaben) besitzt seine eigenen Tabellen und ist unter einem Unterpfad wie `/membership` oder `/giving` erreichbar. In der Produktivumgebung stellt eine Lambda-Funktion hinter API Gateway alle bereit.
 :::
 
 ## Web-Apps

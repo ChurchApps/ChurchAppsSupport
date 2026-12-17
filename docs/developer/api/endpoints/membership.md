@@ -574,16 +574,13 @@ Base path: `/membership/gdpr`
 
 Base path: `/membership/serverHealth`
 
-Diagnostics for whoever runs the server, used by the server admin page. Every route needs the Server.Admin permission, which no church role or API key scope grants. `:module` is one of `membership`, `attendance`, `content`, `giving`, `messaging`, `doing`, or `commons`; anything else returns 400.
+Diagnostics for whoever runs the server, used by the server admin page. Every route needs the Server.Admin permission, which no church role or API key scope grants.
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Server.Admin | Configuration checklist: `{ environment, groups }`, where each group lists items as `{ key, label, configured, detail }`. It says whether each setting is present (secrets, mail, storage, third-party keys, module URLs, database connections) and never returns a secret's value. `detail` carries only non-secret names such as the environment, mail system, and file store |
 | GET | `/jobs` | JWT | Server.Admin | Scheduled job status: `{ latest, recentFailures }`, the most recent run of each job and the 25 most recent failed runs |
-| GET | `/migrations` | JWT | Server.Admin | Database migration status: `{ environment, modules }`, with one entry per module holding `applied` (a count), `pending` (names), `lastApplied`, and `noHistory` |
-| GET | `/migrations/:module/detect?rerun=` | JWT | Server.Admin | Read-only. For a module with no migration history, works out which migrations its live schema already reflects and returns `{ module, migrations, suggested, blocked }`. `rerun` is an optional comma-separated list of partly applied migrations to run again instead of recording them |
-| POST | `/migrations/:module/run` | JWT | Server.Admin | Apply one module's pending migrations, oldest first, stopping at the first failure. Returns `{ module, applied, failed, error, status }`. A module with no migration history is refused: nothing runs and `error` explains why |
-| POST | `/migrations/:module/baseline` | JWT | Server.Admin | Record migrations as already applied without running them, for a module with no migration history. Body: `{ names, rerun }`, where `names` must be exactly what `detect` suggests right now for the same `rerun`. Returns `{ module, recorded, error, status }`; on a mismatch nothing is recorded and `error` explains why |
+| GET | `/migrations` | JWT | Server.Admin | Kept for existing clients. Returns `{ environment, storage: "sqlite", modules: [] }`. The Api upgrades its own database files, so there is nothing to list or run |
 
 ## Related Pages
 

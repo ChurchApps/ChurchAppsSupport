@@ -22,7 +22,7 @@ ChurchApps is ~20 independent repositories (not a monorepo). Client apps talk to
 │  B1Admin    staff dashboard    │   HTTPS    │   membership    attendance    content        │
 │  B1App      member portal +    │ ─────────▶ │   giving        messaging     doing          │
 │             church websites    │            │                                              │
-│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   one MySQL database per module (6 total)    │
+│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   SQLite: shared directory + file per church │
 │                                │            └──────────────────────────────────────────────┘
 │  FreePlay   TV content player  │            ┌──────────────────────────────────────────────┐
 └───────────────┬────────────────┘            │  LessonsApi — Lessons.church backend         │
@@ -34,7 +34,7 @@ ChurchApps is ~20 independent repositories (not a monorepo). Client apps talk to
 
 Two structural rules shape everything documented in this section:
 
-1. **Modules are isolated.** Each Api module owns its database and its tables; other modules and apps reach its data only through its REST endpoints. See [Module Structure](../api/module-structure.md).
+1. **Modules are isolated.** Each Api module owns its tables; other modules and apps reach its data only through its REST endpoints. See [Module Structure](../api/module-structure.md).
 2. **Shared code ships as npm packages.** Apps never import each other's source; anything reused crosses repo boundaries through `@churchapps/helpers`, `@churchapps/apphelper`, or `@churchapps/apihelper`. See [Shared Libraries](../shared-libraries/index.md).
 
 ## System maps

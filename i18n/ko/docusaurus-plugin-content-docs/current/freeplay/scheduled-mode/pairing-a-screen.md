@@ -62,7 +62,7 @@ FreePlay Admin에 **That code didn't match a TV**(이 코드와 일치하는 TV�
 
 **Pair this screen to a calendar** 화면의 코드는 B1 Admin에서도 사용할 수 있습니다. 거기에 코드를 입력하고 **Show Plans For**(다음 계획 보기)에서 계획 유형을 선택하면, TV는 캘린더 대신 해당 계획 유형을 [계획 모드](../plan-mode/index.md)에서 따릅니다. [기기 페어링하기](../plan-mode/device-pairing.md)를 참고하세요.
 
-## TV에서 페어링 변경 또는 해제하기
+## TV에서 페어링 변경 또는 해제하기 {#changing-or-unpairing-from-the-tv}
 
 TV가 페어링되면 **Settings**의 **Pair to a calendar** 행에 이 TV가 따르는 캘린더 이름이 표시됩니다. 이 행을 선택하면 **This screen follows**(이 화면은 다음을 따릅니다) 대화상자가 열리며(예: **This screen follows Lobby**), 세 가지 옵션이 있습니다.
 

@@ -50,7 +50,7 @@ POST /attendance/visits/checkin ──▶ { securityCode, streaks }
 |----------------|-----------|---------|
 | `campuses` | name, address | 여기서는 더 이상 사용하지 않음. 캠퍼스는 membership 모듈(`/membership/campuses`)에서 관리되며, attendance 쪽 복사본은 레거시 읽기 전용으로 고정됨(`models/Campus.ts`) |
 | `services` | campusId, name | 반복되는 모임. 예: "Sunday Morning"(`models/Service.ts`) |
-| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | 예배 안의 시간대. 예: "9:00 AM"(`models/ServiceTime.ts`). 일정 열은 선택 사항이며(마이그레이션 `tools/migrations/attendance/2026-10-10_service_time_schedule.ts`), [체크인 시간대](#scheduled-check-in-windows)를 결정함 |
+| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | 예배 안의 시간대. 예: "9:00 AM"(`models/ServiceTime.ts`). 일정 열은 선택 사항이며, [체크인 시간대](#scheduled-check-in-windows)를 결정합니다 |
 | `groupServiceTimes` | groupId, serviceTimeId | 조인 테이블. 어떤 그룹(교실)이 어떤 예배 시간에 모이는지 정함(`models/GroupServiceTime.ts`) |
 | `sessions` | groupId, serviceTimeId, sessionDate | 하루에 한 그룹이 가지는 모임 1회. 체크인 시점에 지연 생성됨(`models/Session.ts`) |
 | `visits` | personId, serviceId, visitDate, checkinTime, securityCode, checkinType, checkedInById, checkoutTime, checkedOutBy, checkedOutById | 하루에 한 사람이 출석한 기록(`models/Visit.ts`). `checkinType`은 `member` / `guest` / `volunteer`(NULL = 레거시 교인). 키오스크가 설정하며 정원/비율 게이트가 사용함. `checkedInById`는 가구를 체크인한 교인 본인입니다([누가 체크인했는지](#who-checked-in) 참조). 읽을 때 임시 `checkedInBy` 표시 이름이 채워지며 저장되지는 않습니다. `checkoutTime` / `checkedOutBy` / `checkedOutById`는 체크아웃할 때 기록됩니다. |
@@ -119,7 +119,7 @@ B1Admin은 이 값을 `B1Admin/src/attendance/checkinDetails.ts`(`checkinDetailC
 
 ### 체크인 유형 {#check-in-types}
 
-모든 방문에는 `checkinType`이 있습니다. `member`, `guest`, `volunteer` 중 하나이며, NULL이면 레거시/교인입니다(마이그레이션 `tools/migrations/attendance/2026-07-03_checkin_type.ts`). 유형은 **키오스크 쪽에서** 선택합니다. 펼쳐진 교인 행의 Member / Guest / Volunteer 칩(`B1Checkin/src/components/MemberServiceTimes.tsx`)으로 고르며, 완료 시 대기 중인 각 방문에 찍힙니다(`app/checkinComplete.tsx`, 기본값 `member`). 서버는 게이트에서 이 값을 사용합니다. 봉사자는 정원에 더하지 않고 비율 충족에 포함되며, 손님은 `guestCapacity`에 포함됩니다.
+모든 방문에는 `checkinType`이 있습니다. `member`, `guest`, `volunteer` 중 하나이며, NULL이면 레거시/교인입니다. 유형은 **키오스크 쪽에서** 선택합니다. 펼쳐진 교인 행의 Member / Guest / Volunteer 칩(`B1Checkin/src/components/MemberServiceTimes.tsx`)으로 고르며, 완료 시 대기 중인 각 방문에 찍힙니다(`app/checkinComplete.tsx`, 기본값 `member`). 서버는 게이트에서 이 값을 사용합니다. 봉사자는 정원에 더하지 않고 비율 충족에 포함되며, 손님은 `guestCapacity`에 포함됩니다.
 
 ### 정원 및 봉사자 비율 게이트 {#capacity-and-volunteer-ratio-gates}
 

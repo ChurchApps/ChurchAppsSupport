@@ -26,6 +26,8 @@ A página Versículo do dia exibe um versículo bíblico diário como uma imagem
 2. A página exibe o versículo de hoje como uma imagem, com o texto do versículo, a sua referência e a data de hoje ao lado ou abaixo dele.
 3. Um novo versículo aparece automaticamente a cada dia.
 
+O texto dos versículos vem da World English Bible (WEB). Ele é carregado quando você abre um versículo; por isso, se estiver offline ou o texto não puder ser acessado, você verá apenas a referência.
+
 Não há nada que você precise fazer — basta visitar a página, e o versículo do dia atual será exibido.
 
 ## Versículos anteriores

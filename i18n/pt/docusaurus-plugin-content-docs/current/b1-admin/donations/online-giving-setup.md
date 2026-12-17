@@ -37,7 +37,7 @@ O B1 Admin integra-se com **Stripe**, **Kingdom Funding** e **Paystack** (para i
 A sua Chave Secreta do Stripe só é mostrada uma vez. Copie-a para um local seguro antes de sair do painel do Stripe. Se você perdê-la, será necessário gerar uma nova chave.
 :::
 
-## Escolhendo a Sua Moeda
+## Escolhendo a Sua Moeda {#choosing-your-currency}
 
 Depois de selecionar o Stripe como provedor, aparece uma lista suspensa **Moeda** ao lado das suas chaves de API. Escolha a moeda que corresponde à moeda de liquidação da sua conta no Stripe, para que as doações sejam cobradas corretamente.
 
@@ -65,7 +65,7 @@ O Google Pay não exige nenhuma configuração. O Apple Pay exige que o domínio
 
 Doadores na página pública de ofertas podem marcar **Ofertar anonimamente**. Uma oferta anônima é registrada sem nenhum doador vinculado, ainda vai para o fundo escolhido pelo doador e aparece como **Anônimo** nos seus lotes e relatórios. O e-mail do doador continua obrigatório para que o recibo possa ser enviado, mas nenhum registro de pessoa é criado. Ofertas anônimas são somente únicas e não aparecem em nenhum extrato de ofertas.
 
-## Ofertas Recorrentes Não Pagas
+## Ofertas Recorrentes Não Pagas {#failed-recurring-gifts}
 
 Quando uma oferta recorrente no Stripe ou no Kingdom Funding não é paga (por exemplo, por um cartão vencido ou recusado), a cobrança com falha aparece em **Doações > Ofertas Não Concluídas**, com o doador, o valor, a data e o motivo informado pelo gateway. Clique em **Tentar novamente** para tentar a cobrança outra vez, depois que o doador tiver atualizado a forma de pagamento.
 
@@ -100,7 +100,7 @@ Essa verificação funciona para Stripe, Kingdom Funding e Paystack. Para o PayP
 
 Sua página de doação já está no ar. Os membros podem acessá-la em `seusubdominio.b1.church/donate`.
 
-## Compartilhando o Seu Link de Ofertas
+## Compartilhando o Seu Link de Ofertas {#sharing-your-giving-link}
 
 Para encontrar o seu link de ofertas, acesse o **B1 Admin** e clique no ícone **Configurações** para ver o seu subdomínio. O link de doação segue o formato:
 
@@ -110,7 +110,7 @@ Compartilhe este link no seu site, em e-mails ou no boletim para que os membros 
 
 Você também pode clicar em **Link da Página de Ofertas** no topo de **Doações > Fundos** para copiar este link ou baixá-lo como QR code (**Baixar PNG**).
 
-### Links com Fundo e Valor Pré-definidos
+### Links com Fundo e Valor Pré-definidos {#links-with-a-preset-fund-and-amount}
 
 Para direcionar os doadores diretamente a um fundo específico, acesse **Doações > Fundos** e clique em **Link de Oferta** no fundo. Opcionalmente, digite um valor e copie o link. A janela também exibe um QR code para o mesmo link; clique em **Baixar PNG** para salvá-lo para um boletim, slide ou cartaz. Quando um doador abre o link ou lê o código, o fundo e o valor já estão selecionados na página de ofertas. O link tem o seguinte formato:
 
@@ -118,7 +118,7 @@ Para direcionar os doadores diretamente a um fundo específico, acesse **Doaçõ
 
 Os mesmos parâmetros funcionam no elemento **Link para Doação** do construtor de sites.
 
-### Links que Iniciam com uma Oferta Recorrente
+### Links que Iniciam com uma Oferta Recorrente {#links-that-start-on-a-recurring-gift}
 
 As janelas **Link de Oferta** e **Link da Página de Ofertas** têm uma caixa de seleção **Iniciar como oferta recorrente**. Marque-a e o link (e o seu QR code) passa a incluir `recurring=1`, por exemplo:
 

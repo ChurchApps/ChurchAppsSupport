@@ -63,7 +63,7 @@ Available B1 fields include:
 - Email, Home Phone, Mobile Phone, Work Phone
 - Address Line 1, Address Line 2, City, State, Zip Code
 - Birth Date, Anniversary, Gender, Marital Status, Membership Status
-- Household/Family Name
+- Household/Family Name — people with the same value here are put in one household. Map this column if you want families kept together; sharing a last name isn't enough, and anyone without a value gets a household of their own
 - Group Name — assigns the person to a group by name
 - **Custom Field (match by name)** — saves the column into one of your church's [custom person fields](../settings/custom-fields.md). A **B1 field name** box appears, filled in with the column header. Change it to the field's name exactly as it appears in B1 (capitalization doesn't matter).
 - **Form Answer (custom field)** — saves that column's value as a custom field attached to the person's record. If you use this option, you will be asked to give the form a name.
@@ -102,6 +102,9 @@ Select where you want the data to go:
 - **B1 Export Zip** — Downloads your data as a B1-format zip file that can be restored later with **B1 Import Zip**. Good for backups.
 - **Breeze Export Zip** — Converts your data to Breeze format.
 - **Planning Center Zip** — Converts your data to Planning Center format.
+- **Tithe.ly Export** and **CCB / Pushpay Export** — Convert your data to the format those systems use.
+
+A gift split across several funds is written as one row per fund in the Breeze, Tithe.ly, and CCB / Pushpay files, each with that fund's amount.
 
 :::warning
 The source and destination cannot be the same format. If they match, the tool will warn you to prevent accidental duplication.
@@ -128,6 +131,8 @@ When the destination is **B1 Database**, the progress card is titled **Import Pr
 :::info
 When restoring a **B1 Import Zip**, records that point at something no longer in the file are skipped rather than stopping the import: group memberships for people or groups that aren't in the zip, attendance for deleted groups or people, and links between groups and deleted service times. Attendance sessions that were never tied to a service time are still restored. Likewise, when exporting, a photo that can't be downloaded or read is left out so the **Photos** step keeps going.
 :::
+
+If a step fails, the transfer stops there. For an import, the message tells you that some records may have been saved and which batch to check. Look at that batch under **Settings > Batches** in B1 Admin, and undo it if needed, before you run the import again. Otherwise you could bring people or gifts in twice.
 
 :::warning
 Do not close your browser while the transfer is running. Wait until all steps show as complete.
@@ -194,3 +199,5 @@ Once the transfer is complete, take a few minutes to verify your data:
 If you notice issues, you can edit individual profiles from the People page. You can also run the transfer tool again to [export your data](exporting-data.md) as a backup.
 
 If the import itself went wrong -- the wrong file, a mis-mapped column, people who came in twice -- you can undo the whole import within 30 days. Each import into the **B1 Database** is recorded as a batch named *Import from `<source>` `<date>`* under **Settings > Batches** in B1 Admin; click **Undo** on it to remove everything the import created, then fix your file and run the import again. Records anyone has edited since the import are left in place. See [Batches](../settings/batches.md).
+
+While the results of an import are still on screen, B1 Transfer also has an **Undo Import** button that deletes the records the import created, including any you have edited since. If B1 can't confirm that some of them were deleted, the tool says how many. Click **Undo Import** again to retry only those.

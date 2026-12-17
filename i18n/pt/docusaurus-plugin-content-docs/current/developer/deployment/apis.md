@@ -1,6 +1,6 @@
 ---
 title: "Implantação da API"
-description: "Implante a API da ChurchApps no AWS Lambda com CloudFormation, abrangendo os fluxos de implantação de demo e produção, prévias por change set, reversões, migrações de banco de dados e configuração via SSM."
+description: "Implante a API da ChurchApps no AWS Lambda com CloudFormation, abrangendo os fluxos de implantação de demo e produção, prévias por change set, reversões, atualizações do esquema do banco de dados e configuração via SSM."
 ---
 
 # Implantação da API
@@ -25,9 +25,10 @@ A Api é implantada somente pelo GitHub Actions: **Deploy Demo** é executado a 
 
 Cada fluxo:
 
-1. Compila o código (`yarn build`) e a camada Lambda de dependências de execução (`yarn build-layer`).
-2. Executa `node deploy/deploy.mjs deploy --stage <demo|Prod>`. Isso atualiza a stack do CloudFormation `api-<Stage>` a partir de `deploy/template.json` por meio de um change set. O Serverless Framework e o `serverless.yml` não são mais usados.
-3. Invoca a função `migrate` (veja abaixo) e depois verifica se cada função está executando a nova build.
+1. Verifica se a versão altera o esquema do banco de dados ou o código de armazenamento e, se alterar, atualiza primeiro os workers do SQLite (veja [Atualizações do esquema do banco de dados](#database-migrations)).
+2. Compila o código (`yarn build`) e a camada Lambda de dependências de execução (`yarn build-layer`).
+3. Executa `node deploy/deploy.mjs deploy --stage <demo|Prod>`. Isso atualiza a stack do CloudFormation `api-<Stage>` a partir de `deploy/template.json` por meio de um change set. O Serverless Framework e o `serverless.yml` não são mais usados.
+4. Verifica se todas as funções estão em execução e se a API informa que está saudável.
 
 O change set é exibido e verificado antes de ser executado. Qualquer coisa que não seja atualização de código e configuração do Lambda (e a rotação habitual de versão do Lambda, de versão da camada e de implantação do API Gateway) interrompe o job antes que algo mude. Após a atualização, o script compara a configuração ativa de cada função com o template.
 
@@ -41,9 +42,17 @@ Para adicionar uma função, um temporizador, uma rota REST ou uma configuraçã
 
 Como o controle por change set bloqueia qualquer coisa nova, teste a alteração executando o fluxo do ambiente com `plan` marcado a partir do seu branch. O plano lista os novos recursos. Depois de fazer o merge, implante com `allow_changes` definido exatamente com essas entradas, separadas por vírgula, no formato `[Add|Modify|Remove:]<ResourceType>:<LogicalId>` (por exemplo `Add:AWS::Lambda::Function:FooLambdaFunction,Add:AWS::Logs::LogGroup:FooLogGroup`). Somente as alterações listadas passam, e uma entrada que não corresponda a nada faz a execução falhar. O Demo é implantado no merge, então a primeira implantação demo de uma alteração desse tipo para no controle sem alterar nada: execute **Deploy Demo** manualmente a partir de `main` com `allow_changes`, depois **Deploy Prod** da mesma forma.
 
-## Migrações de banco de dados
+## Atualizações do esquema do banco de dados {#database-migrations}
 
-**Deploy Prod** aplica as migrações de banco de dados pendentes como parte da implantação. Os bancos de produção só aceitam conexões de dentro da VPC, então logo após a atualização da stack o fluxo invoca a Lambda `migrate` (`api-Prod-migrate`), que executa as migrações pendentes de cada módulo e retorna `{ ok, environment, modules }`. Se algum módulo falhar ou for recusado (por exemplo, um banco sem histórico de migrações), o job falha para que o esquema nunca fique para trás do código. **Rollback Prod** reverte somente o código da Lambda; as migrações permanecem aplicadas, então mantenha-as aditivas. Veja [Administração do servidor -- Migrações de banco de dados](../server-admin.md#database-migrations) para verificar o status ou executar migrações manualmente.
+A produção e a demonstração armazenam seus dados em arquivos SQLite em servidores workers privados (veja [Banco de dados](../api/database.md)). Os workers atualizam os próprios arquivos, então uma implantação não tem uma etapa de migração separada para executar:
+
+- O fluxo de implantação compara o código de armazenamento com a última versão verificada. Se ele mudou, o fluxo atualiza e verifica os workers antes de implantar a API. As demais versões não alteram os workers.
+- **Deploy Prod** só publica uma alteração de armazenamento depois que o mesmo commit foi implantado com sucesso na demonstração.
+- O arquivo de uma igreja recebe qualquer atualização necessária antes de a API atender essa igreja.
+
+**Rollback Prod** reverte apenas o código da Lambda. Os arquivos atualizados permanecem atualizados, então faça alterações de esquema com as quais a versão anterior da API ainda consiga funcionar. Executar um fluxo de trabalho com `plan` marcado nunca toca no armazenamento.
+
+Para operações hospedadas, como backups, verificações e recuperação, veja [Operações do SQLite hospedado](https://github.com/ChurchApps/Api/blob/main/deploy/sqlite/README.md) no repositório da Api.
 
 ## O que é criado
 
@@ -58,7 +67,7 @@ Cada implantação da API cria ou atualiza as seguintes funções AWS Lambda:
 | `timerMidnight` | E-mails de resumo diário |
 | `timerScheduledTasks` | Tarefas agendadas diárias |
 | `timerWebhooks` | Entregas de webhooks e envios agendados, a cada minuto |
-| `migrate` | Aplica as migrações de banco de dados pendentes; invocada pelos fluxos de implantação |
+| `migrate` | Confirma que o diretório SQLite está configurado. Não altera mais o esquema |
 | `sesFeedback` | Notificações de bounce e reclamação do SES a partir do SNS |
 
 ## Configuração do ambiente

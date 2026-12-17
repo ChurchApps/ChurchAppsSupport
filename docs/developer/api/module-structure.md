@@ -132,7 +132,7 @@ const people = await repos.person.loadAll(churchId);
 
 ## Cross-Module Communication
 
-Each module owns its own database (see [Database](./database.md)), and a module never queries another module's tables directly. When one module needs data owned by another -- for example, the doing module resolving people from membership -- it goes through the owning module's **gateway** in `src/shared/modules/`:
+Each module owns its own tables (see [Database](./database.md)), and a module never queries another module's tables directly. When one module needs data owned by another -- for example, the doing module resolving people from membership -- it goes through the owning module's **gateway** in `src/shared/modules/`:
 
 ```typescript
 import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
@@ -140,10 +140,10 @@ import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
 const people = await getMembershipModuleGateway().loadPeople(churchId, personIds);
 ```
 
-Every gateway (`MembershipModuleGateway`, `GivingModuleGateway`, and so on) is a TypeScript interface defining exactly which operations the owning module exposes to the rest of the API. The interface is the contract: the current implementations read the owning module's database in-process, but because callers depend only on the interface, an implementation could be swapped -- for example, for one that makes HTTP calls -- if a module were ever extracted into a separate service.
+Every gateway (`MembershipModuleGateway`, `GivingModuleGateway`, and so on) is a TypeScript interface defining exactly which operations the owning module exposes to the rest of the API. The interface is the contract: the current implementations read the owning module's tables in-process, but because callers depend only on the interface, an implementation could be swapped -- for example, for one that makes HTTP calls -- if a module were ever extracted into a separate service.
 
 :::info
-If the data you need lives in another module and its gateway does not expose an operation for it, extend the gateway interface rather than reaching into the other module's repositories or database.
+If the data you need lives in another module and its gateway does not expose an operation for it, extend the gateway interface rather than reaching into the other module's repositories or tables.
 :::
 
 ## Authentication and Authorization
@@ -171,8 +171,8 @@ Always call `au.checkAccess()` before performing any data operations. Never skip
 
 The `Environment` class handles configuration across environments:
 
-- **Local development:** Reads from the `.env` file in the project root
-- **Deployed environments:** Reads from AWS SSM Parameter Store
+- **Local development and self-hosting:** Reads environment variables, and generates its own JWT and encryption keys on the first launch
+- **Deployed environments:** Reads environment variables that the deploy script fills in from AWS SSM Parameter Store
 
 ```typescript
 // Access environment variables
@@ -184,23 +184,26 @@ This abstraction means your code does not need to know where the configuration c
 
 ## Lambda Functions
 
-When deployed to AWS, the API runs as six Lambda functions:
+When deployed to AWS, the API runs as nine Lambda functions:
 
 | Function | Purpose |
 |----------|---------|
 | `web` | Handles all HTTP REST API requests |
+| `mcpAuthorizer` | Checks the token on `/mcp` requests |
 | `socket` | Manages WebSocket connections for real-time features |
 | `timer15Min` | Scheduled every 30 minutes for email notifications (the name is historical) |
 | `timerMidnight` | Scheduled daily for digest emails and maintenance |
 | `timerScheduledTasks` | Scheduled daily for due automations and overdue workflow processing |
 | `timerWebhooks` | Scheduled every minute to deliver queued outbound webhooks |
+| `migrate` | Confirms that the SQLite directory is configured |
+| `sesFeedback` | Handles email bounce and complaint notices |
 
 :::info
-Locally, the `web` function runs on port 8084 and the `socket` function runs on port 8087. The timer functions can be triggered manually during development.
+Locally, one process handles HTTP and WebSocket connections on port 8084 and runs the timers on their normal schedule. To run one right away, stop the dev server and use `yarn timer:30min`, `yarn timer:midnight`, or `yarn scheduled-tasks`.
 :::
 
 ## Related Articles
 
-- **[Database](./database.md)** -- Connection strings, schema scripts, and data access patterns
+- **[Database](./database.md)** -- The shared directory, one file per church, schema changes, and data access patterns
 - **[Local API Setup](./local-setup.md)** -- Full step-by-step setup guide
 - **[ApiHelper](../shared-libraries/api-helper.md)** -- The shared library that provides `CustomBaseController` and auth middleware

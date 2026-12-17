@@ -32,6 +32,8 @@ Chaque ligne affiche le titre de l'élément (ou, pour une tâche sans titre, la
 
 Lorsqu'une notification arrive au sujet d'une tâche ou d'une fiche -- une nouvelle assignation, ou une nouvelle note sur l'une d'elles --, un appui dessus ouvre **Mes tâches** avec cet élément déjà ouvert, que vous l'ayez touchée dans votre boîte de réception ou dans une notification push. Si la notification concerne une tâche qui ne figure pas dans votre liste, comme une tâche que vous avez créée pour quelqu'un d'autre, elle ouvre cette tâche dans B1 Admin à la place.
 
+Lorsqu'une carte de flux de travail vous est assignée, vous recevez aussi un courriel contenant les détails de la carte et un bouton **Ouvrir la carte** qui vous mène au même endroit. Si vous ouvrez un lien vers une carte assignée à quelqu'un d'autre, la carte s'ouvre ici lorsque vous êtes autorisé à la consulter.
+
 ## Traiter une fiche {#working-a-card}
 
 Les fiches proviennent des flux de travail que le personnel de l'église configure dans B1 Admin (par exemple, un flux de suivi des visiteurs). Appuyez sur une fiche pour l'ouvrir. La feuille affiche :
@@ -40,10 +42,11 @@ Les fiches proviennent des flux de travail que le personnel de l'église configu
 - **Échéance** -- sa date d'échéance.
 - **Reportée jusqu'au** -- lorsque vous l'avez reportée, la date à laquelle elle reviendra.
 - **Concerne** -- la personne concernée par la fiche. Lorsque le répertoire partage cette personne avec vous, son nom est un lien vers son [profil dans le répertoire](../community/member-directory.md).
+- **Assigné à** -- la personne ou le groupe à qui la carte est assignée.
 - **Appeler** et **Courriel** -- le numéro de cellulaire et l'adresse courriel de la personne, lorsqu'ils sont au dossier et partagés avec vous. Appuyez sur le numéro pour appeler, ou sur l'adresse pour commencer un courriel.
 - **Créée** -- la date de création de la fiche.
 
-Ensuite, choisissez une action :
+Choisissez ensuite une action. **Terminer** et **Reporter** n'apparaissent que lorsque la carte vous est assignée ou que vous avez l'autorisation de modifier les tâches :
 
 - **Terminer** -- termine la fiche et ferme la feuille. Si votre église a défini des résultats nommés pour cette étape (par exemple **Joint** et **Pas de réponse**), un bouton pour chaque résultat remplace **Terminer** ; appuyez sur celui qui convient et la fiche avance en conséquence.
 - **Reporter** -- appuyez sur **1 jour**, **3 jours** ou **7 jours** pour mettre la fiche de côté. Elle reste dans votre liste, marquée **Reportée**, et affiche **Reportée jusqu'au** avec la date de retour.

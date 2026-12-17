@@ -7,7 +7,7 @@ description: "Explica el diseño de monolito modular de la API de ChurchApps, su
 
 <div class="article-intro">
 
-La API de ChurchApps es un **monolito modular** -- una sola base de código que sirve seis módulos de datos, cada uno con su propia base de datos. Esta arquitectura le da los beneficios organizativos de los microservicios (límites claros, almacenes de datos independientes) con la simplicidad operativa de un solo despliegue.
+La API de ChurchApps es un **monolito modular** -- una sola base de código que sirve a seis módulos de datos, cada uno con sus propias tablas. Esta arquitectura le da los beneficios organizativos de los microservicios (límites claros, propiedad separada de los datos) con la simplicidad operativa de un solo despliegue.
 
 </div>
 
@@ -27,7 +27,7 @@ La API de ChurchApps es un **monolito modular** -- una sola base de código que 
 - **Entorno de ejecución:** Node.js 24.x con TypeScript (módulos ES)
 - **Framework:** Express
 - **Inyección de dependencias:** Inversify (enrutamiento basado en decoradores)
-- **Base de datos:** MySQL -- una base de datos por módulo, cada una con su propio pool de conexiones
+- **Base de datos:** SQLite -- un archivo por iglesia, más una base de datos de directorio compartida (consulte [Base de datos](./database.md))
 - **Autenticación:** autenticación basada en JWT mediante `CustomAuthProvider`
 - **Despliegue:** AWS Lambda mediante una plantilla de CloudFormation (`deploy/template.json`)
 
@@ -36,18 +36,21 @@ La API de ChurchApps es un **monolito modular** -- una sola base de código que 
 | Protocolo | Puerto | Descripción |
 |-----------|--------|-------------|
 | HTTP | `8084` | API REST principal |
-| WebSocket | `8087` | Conexiones de socket en tiempo real |
+| WebSocket | `8084` | Conexiones de socket en tiempo real, en el mismo puerto que HTTP |
 
 ## Funciones Lambda
 
-Cuando se despliega en AWS, la API se ejecuta como seis funciones Lambda:
+Cuando se despliega en AWS, la API se ejecuta como nueve funciones Lambda:
 
 - **`web`** -- Maneja todas las solicitudes HTTP
+- **`mcpAuthorizer`** -- Verifica el token en las solicitudes a `/mcp`
 - **`socket`** -- Gestiona las conexiones WebSocket
 - **`timer15Min`** -- Se ejecuta cada 30 minutos para los correos de notificación (el nombre es histórico)
 - **`timerMidnight`** -- Se ejecuta diariamente para los correos de resumen y las tareas de mantenimiento
 - **`timerScheduledTasks`** -- Se ejecuta diariamente para las automatizaciones pendientes y el procesamiento de flujos de trabajo vencidos
 - **`timerWebhooks`** -- Se ejecuta cada minuto para entregar los webhooks salientes en cola
+- **`migrate`** -- Confirma que el directorio de SQLite está configurado
+- **`sesFeedback`** -- Gestiona los avisos de rebote y de queja del correo electrónico
 
 ## Bibliotecas compartidas
 
@@ -63,7 +66,7 @@ La API usa módulos ES (`"type": "module"` en `package.json`). Asegúrese de que
 ## En esta sección
 
 - **[Configuración local](./local-setup.md)** -- Clonar, configurar y ejecutar la API localmente
-- **[Base de datos](./database.md)** -- Arquitectura de una base de datos por módulo, scripts de esquema y patrones de acceso a datos
+- **[Base de datos](./database.md)** -- El directorio compartido, un archivo por iglesia, cambios de esquema y patrones de acceso a datos
 - **[Estructura de módulos](./module-structure.md)** -- Controladores, repositorios, modelos y autenticación
 - **[Claves de API](./api-keys.md)** -- Tokens de acceso personal para scripts y conectores
 - **[Aplicaciones conectadas (OAuth)](./connected-apps.md)** -- Flujo OAuth multiinquilino para aplicaciones de terceros

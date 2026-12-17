@@ -1,6 +1,6 @@
 ---
 title: "Seguridad ng Datos"
-description: "Alamin kung paano pinoprotektahan ng ChurchApps ang datos ng simbahan mo sa B1 Admin, mula sa mga hashed na password at HTTPS hanggang sa mga hiwalay na database at GDPR data tool."
+description: "Alamin kung paano pinoprotektahan ng ChurchApps ang datos ng simbahan mo sa B1 Admin, mula sa mga hashed na password at HTTPS hanggang sa hiwalay na database file para sa bawat simbahan at mga GDPR data tool."
 ---
 
 # Seguridad ng Datos
@@ -38,10 +38,12 @@ Gumagamit kami ng mga industry-standard na best practice sa seguridad, kabilang 
 
 ## Paghihiwalay ng Datos {#data-segregation}
 
-Hinihiwalay ang datos sa iba't ibang database ayon sa saklaw. Ang bawat isa sa aming mga module (Membership, Giving, Attendance, Messaging, Doing, at Content) ay isang independenteng silo ng datos na may sarili nitong mga database. Kung makompromiso ang isa sa mga ito, limitado ang magagawa sa datos nang hindi rin nakokompromiso ang iba. Halimbawa, kung makompromiso ang Giving API/database, maaaring makakuha ang isang masamang aktor ng listahan ng mga donasyon at petsa (pero hindi kailanman ang datos ng card/bangko). Gayunpaman, wala silang access sa kung sinong user ang nagbigay ng donasyon o kung para sa aling simbahan ito, dahil nakaimbak ang datos na iyon sa hiwalay na Membership database.
+Ang datos ng bawat simbahan ay nakaimbak sa sarili nitong database file. Ang iyong mga tao, grupo, donasyon, attendance, mensahe, gawain, at nilalaman ng website ay nasa file na pag-aari lamang ng simbahan mo, at hindi tumatanggap ang file na iyon ng record mula sa ibang simbahan. Sa loob ng file ng isang simbahan, bawat bahagi ng B1 (Membership, Giving, Attendance, Messaging, Doing at Content) ay may sariling set ng table.
+
+Hiwalay na shared database ang naglalaman ng kailangan bago mapili ang simbahan, gaya ng mga login account na may hashed na password, ang listahan ng mga simbahan, at kung aling mga simbahan ang kabilang sa bawat login.
 
 :::info
-Ang paghihiwalay ng datos ay nangangahulugang ang pagkompromiso sa isang sistema ay hindi nagbibigay ng access sa lahat ng datos ng simbahan. Independyenteng gumagana ang bawat API na may sariling database, kaya nililimitahan ang epekto ng anumang posibleng breach.
+Dahil may sariling file ang bawat simbahan, nakahiwalay ang mga record nito sa lahat ng ibang simbahan. Kinokontrol ng iyong mga role at permiso kung sino sa loob ng simbahan mo ang makakakita ng bawat uri ng datos.
 :::
 
 ## Limitadong Access {#limited-access}

@@ -23,7 +23,7 @@ Eine Playlist ist eine Schleife aus Bildern und Videos, die Sie in den Kalender 
 
 </div>
 
-## Anbieter verbinden
+## Anbieter verbinden {#connecting-providers}
 
 Die Seite **Anbieter** listet Ihre Inhaltsquellen in Abschnitten auf:
 

@@ -36,7 +36,7 @@ ChurchApps gestisce le donazioni con un modello a binario di gateway: la chiesa 
 └─────────────────────┬───────────────────────┘
                       │  salva donations + fundDonations — deduplica tramite eventLogs / transactionId
                       ▼
-                MySQL (schema giving)
+        SQLite (giving tables, church file)
 ```
 
 Tre principi valgono per l'intero stack:
@@ -109,7 +109,7 @@ Un amministratore salva le credenziali del gateway tramite `POST /giving/gateway
 
 ## Modello dei dati
 
-Lo schema giving (`Api/src/modules/giving/db/DatabaseTypes.ts`, modelli in `models/`) è uno schema MySQL acceduto tramite Kysely:
+Lo schema giving (`Api/src/modules/giving/db/DatabaseTypes.ts`, modelli in `models/`) è archiviato nel file SQLite di ogni chiesa e acceduto tramite Kysely (vedi [Database](../api/database.md)):
 
 | Tabella | Ruolo |
 |-------|------|

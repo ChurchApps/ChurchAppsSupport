@@ -76,7 +76,7 @@ A barra lateral lista, de cima para baixo:
 
 Somente os itens que se aplicam a esta TV são exibidos. Uma TV sem plano, sem pasta de avisos e sem provedores conectados mostra apenas o logotipo e **Configurações**. Um provedor cuja chave **Mostrar na navegação** esteja desligada em suas [Configurações do Provedor](../content-providers/connecting-providers.md#provider-settings) fica de fora da lista **Navegar**.
 
-## A Tela de Configurações
+## A Tela de Configurações {#the-settings-screen}
 
 Selecione **Configurações** na parte inferior da barra lateral para abri-la. Ela tem cinco linhas:
 

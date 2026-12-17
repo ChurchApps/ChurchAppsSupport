@@ -110,16 +110,9 @@ Commons 검토는 직원만 사용할 수 있습니다. 개별 교회는 이 대
 
 ## 데이터베이스 마이그레이션 {#database-migrations}
 
-**Deploy Prod** 워크플로는 대기 중인 마이그레이션을 직접 적용합니다. 호스팅된 데이터베이스는 Api의 네트워크 내부에서만 연결을 받으므로 GitHub 러너가 접근할 수 없습니다. 대신 `serverless deploy` 직후 워크플로가 Api의 `migrate` Lambda(`api-Prod-migrate`)를 호출하며, 이 Lambda는 이 탭과 같은 실행기로 모든 모듈의 대기 중인 마이그레이션을 실행하고, 어느 모듈이든 오류가 나거나 거부되면 배포를 실패 처리합니다. **Rollback Prod**는 Lambda 코드만 되돌리며, 적용된 마이그레이션은 그대로 남습니다. **Database Migrations** 탭은 상태를 확인하고, 배포에서 실행되지 않은 작업(예: 배포 시 마이그레이션을 하지 않는 데모 환경)을 실행하고, 이력이 없는 모듈에 기준선을 설정하는 용도입니다. (자체 호스팅 Docker 설치는 Api 컨테이너가 시작될 때 여전히 마이그레이션을 자동으로 실행합니다.)
+**Database Migrations** 탭에는 이제 관리할 것이 없습니다. Api는 데이터를 SQLite 파일에 저장하고 스스로 업그레이드합니다([스키마 변경](/docs/developer/api/database#schema-changes) 참고). 이 탭에는 현재 환경과 빈 표가 표시되며, **Every module is up to date.**가 나타나고 **Run Pending Migrations**는 비활성화된 상태로 남습니다.
 
-이 탭에는 현재 환경과 모듈(membership, attendance, giving 등)마다 한 행이 표시되며, 상태, 적용된 마이그레이션과 대기 중인 마이그레이션의 수, 마지막으로 적용된 마이그레이션이 나타납니다.
-
-- **Run Pending Migrations**는 대기 중인 모든 마이그레이션을 모듈별로 순서대로 적용합니다. 첫 번째 실패에서 멈추고, 모듈마다 적용된 내용을 보여 줍니다.
-- **No history**로 표시된 모듈은 마이그레이션 추적이 도입되기 전에 만들어진 데이터베이스를 가진 모듈입니다. 이 모듈은 자동으로 실행되지 않습니다. 오래된 데이터 마이그레이션을 실제 테이블에 다시 실행하게 되기 때문입니다. 대신 이 모듈에서 **Check Schema**를 클릭하세요. Api는 각 마이그레이션이 만드는 테이블, 열, 인덱스를 실제 데이터베이스와 비교하고, 각 마이그레이션을 **Already applied**, **Missing**, **Partly applied**, **Data only** 중 하나로 표시합니다. 이 검사는 아무것도 바꾸지 않습니다.
-- 검사 결과에서 **Record as Already Applied**는 감지된 마이그레이션을 실행하지 않고 마이그레이션 이력에 기록합니다(확인 후). 마지막 **Already applied** 마이그레이션까지의 모든 항목이 기록되며, 그 범위의 **Data only** 항목도 포함됩니다. **Missing** 항목은 대기 상태로 남으며, 이후 **Run Pending Migrations**로 정상적으로 실행할 수 있습니다.
-- **Partly applied** 마이그레이션은 기록을 막습니다. 마이그레이션을 다시 실행해도 안전하다면(먼저 내용을 읽어 보세요) **Re-run**을 체크하세요. 그러면 대기 상태로 남아 처음부터 다시 실행됩니다.
-
-서버 관리 패널과 CLI(`yarn migrate:up`)는 같은 Kysely 마이그레이터와 `kysely_migration` 테이블을 사용하므로, 적용된 항목에 대해 항상 같은 결과를 보여 줍니다. 뒷받침하는 엔드포인트는 `GET /membership/serverHealth/migrations`, `POST /membership/serverHealth/migrations/:module/run`, `GET .../:module/detect`, `POST .../:module/baseline`이며, 모두 Server.Admin만 사용할 수 있습니다.
+릴리스 후 여기에서 마이그레이션을 실행하라는 탭 상단의 안내는 더 이상 적용되지 않습니다. `GET /membership/serverHealth/migrations`는 여전히 응답하며, `modules` 목록은 비어 있습니다. 마이그레이션을 실행, 감지, 기록하던 라우트는 제거되었습니다.
 
 ## 관련 문서
 

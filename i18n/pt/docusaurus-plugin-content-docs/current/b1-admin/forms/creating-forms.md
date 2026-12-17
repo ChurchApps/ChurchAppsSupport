@@ -137,7 +137,7 @@ Adicione o marcador `{answers}` ao corpo para incluir uma cópia do que a pessoa
 Os e-mails de acompanhamento só são enviados depois que sua igreja for aprovada para enviar e-mails de grupo, e contam para o limite diário de e-mails da igreja. Veja [Ativando o E-mail de Grupo para Sua Igreja](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::
 
-## Duplicando um Formulário
+## Duplicando um Formulário {#duplicating-a-form}
 
 Para reutilizar um formulário como ponto de partida para um novo, clique em **Duplicar** ao lado do formulário na lista de Formulários e confirme. Uma mensagem **Formulário duplicado** aparece, e o B1 cria uma cópia exata do formulário -- incluindo todas as perguntas -- que você pode então renomear e editar de forma independente.
 

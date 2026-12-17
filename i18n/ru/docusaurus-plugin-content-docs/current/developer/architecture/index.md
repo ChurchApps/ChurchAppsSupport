@@ -22,7 +22,7 @@ ChurchApps состоит примерно из 20 независимых реп
 │  B1Admin    staff dashboard    │   HTTPS    │   membership    attendance    content        │
 │  B1App      member portal +    │ ─────────▶ │   giving        messaging     doing          │
 │             church websites    │            │                                              │
-│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   one MySQL database per module (6 total)    │
+│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   SQLite: shared directory + file per church │
 │                                │            └──────────────────────────────────────────────┘
 │  FreePlay   TV content player  │            ┌──────────────────────────────────────────────┐
 └───────────────┬────────────────┘            │  LessonsApi — Lessons.church backend         │
@@ -34,7 +34,7 @@ ChurchApps состоит примерно из 20 независимых реп
 
 Два структурных правила определяют всё, что описано в этом разделе:
 
-1. **Модули изолированы.** Каждый модуль Api владеет своей базой данных и своими таблицами. Другие модули и приложения получают доступ к его данным только через его REST-эндпоинты. См. [Структура модуля](../api/module-structure.md).
+1. **Модули изолированы.** Каждый модуль Api владеет своими таблицами. Другие модули и приложения получают доступ к его данным только через его REST-эндпоинты. См. [Структура модуля](../api/module-structure.md).
 2. **Общий код поставляется как npm-пакеты.** Приложения не импортируют исходный код друг друга. Всё, что используется повторно, передаётся между репозиториями через `@churchapps/helpers`, `@churchapps/apphelper` или `@churchapps/apihelper`. См. [Общие библиотеки](../shared-libraries/index.md).
 
 ## Карты систем

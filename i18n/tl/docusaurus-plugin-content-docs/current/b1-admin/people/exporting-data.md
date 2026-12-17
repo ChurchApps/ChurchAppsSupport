@@ -64,7 +64,7 @@ Ang B1 Export Zip ay kumpletong backup ng datos ng iyong simbahan. Naglalaman it
 - mga custom field at ang kanilang mga halaga
 - mga naka-save na listahan ng tao
 
-Kung hindi ma-download o mabasa ang larawan ng isang tao habang nag-e-export, lalaktawan ang larawang iyon at magpapatuloy ang export nang wala ito.
+Kung hindi ma-download o mabasa ang larawan ng isang tao habang nag-e-export, lalaktawan ang larawang iyon at magpapatuloy ang export nang wala ito. Kung may iba pang bahagi ng iyong datos na hindi mabasa, magpapakita ang B1 Transfer ng error sa halip na gumawa ng hindi kumpletong backup.
 
 Para ibalik ito, piliin ang **B1 Import Zip** bilang source at ang **B1 Database** bilang destinasyon (tingnan ang [Importing Data](./importing-data.md)). Muling bubuuin ang mga household, pickup contact, at naka-save na listahan kasama ng mga tao. Ituturo sa mga naibalik na grupo, pondo, campus, at custom field ang mga filter ng naka-save na listahan.
 :::

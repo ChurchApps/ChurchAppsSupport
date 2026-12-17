@@ -50,13 +50,13 @@ Nasa `models/Registration.ts` ang mga model; nasa `db/DatabaseTypes.ts` ang mga 
 | `registrationPayments` | Ang payment ledger: isang row kada galaw ng pera sa isang registration | registrationId, gatewayId, provider, transactionId, method, amount, currency, **kind** (`charge` online / `payment` na inilagay ng staff offline / `refund`), **status** (`succeeded`, o `pending` habang may gateway refund na ginagawa), personId |
 | `registrationCoupons` | Mga discount code kada event | eventId, code, **discountType** (`percent` / `amount`), **value**, startDate, endDate, **minMembers**, **maxUses**, active |
 
-Nasa row ng `events` ang mga setting ng registration: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (bit, default 1), **`allowPayLater`** (bit, default 0), at **`confirmationMessage`** (nullable VARCHAR(2000), plain text). Dumating ang huling tatlo sa mga migration na `content/2026-11-24_registration_payment_options` at `content/2026-11-24_event_confirmation_message`, kasama ng `registrationTypes.depositAmount` (DECIMAL(10,2) NULL). Nakakuha rin ang mga event ng hindi kaugnay na free-text na `location` (VARCHAR(255)) sa `content/2026-11-23_event_location`.
+Nasa row ng `events` ang mga setting ng registration: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (bit, default 1), **`allowPayLater`** (bit, default 0), at **`confirmationMessage`** (nullable VARCHAR(2000), plain text). Dumating ang huling tatlo noong Nobyembre 2026, kasama ng `registrationTypes.depositAmount` (nullable na decimal) at ng hindi kaugnay na free-text na `location` sa mga event.
 
 Mga tala:
 
 - **Walang table para sa waitlist.** Ang mga waitlisted na party ay mga row ng `registrations` na may `status = 'waitlisted'`; ang buong lifecycle ng waitlist ay mga transisyon ng status sa iisang table na iyon.
 - **Walang nakaimbak na counter.** Ang mga bilang na "sold" / "used" (capacity ng event, capacity kada uri, capacity kada selection, paggamit ng coupon) ay kinukuwenta gamit ang correlated subquery sa mga row na ang status ay nasa `('pending','confirmed')` (`RegistrationTypeRepo.loadActiveWithUsage`, `RegistrationRepo.countActiveForEvent` / `countActiveForCoupon`). Kaya ang pagkansela ng registration ay nagpapalaya ng capacity nang walang anumang bookkeeping.
-- Ang mga presyo ay MySQL DECIMAL column (mga string sa wire) na kinokonberte gamit ang `Number()` sa loob ng pricing helper.
+- Ang mga presyo ay decimal na column na kinokonberte gamit ang `Number()` sa loob ng pricing helper.
 - **Ang `amountPaid` ay net ng ledger.** Dinadagdagan ito ng mga singil at offline na bayad, binabawasan ito ng mga refund, at ang balanseng dapat bayaran ay palaging `totalAmount − amountPaid` (`RegistrationPaymentHelper.balanceDue`). Hindi kailanman binabago ng mga refund ang `status`.
 
 ## REST surface

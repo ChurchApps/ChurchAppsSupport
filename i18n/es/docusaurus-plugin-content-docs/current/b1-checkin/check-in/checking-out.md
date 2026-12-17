@@ -37,7 +37,7 @@ Si el padre perdió la etiqueta de recogida o se registró sin imprimir una, el 
 
 Si nadie del hogar está registrado, el quiosco dice **No one in this household is checked in right now.** Toca **New search** para intentarlo de nuevo, o **Enter code instead** para volver al teclado del código.
 
-Si un código se escribe mal, el quiosco muestra **No active check-ins match that code. Please try again.** y borra el campo; un problema de conexión muestra **Couldn't look up that code. Please try again.** El teclado del código solo ofrece los caracteres que puede contener un código (dígitos 2-9 y consonantes), así que un código nunca puede incluir una vocal, un 0 o un 1.
+Si un código se escribe mal, el quiosco muestra **No active check-ins match that code. Please try again.** y borra el campo; un problema de conexión muestra **Couldn't look up that code. Please try again.** Verá ese mismo mensaje, al buscar por código o por nombre, cuando el quiosco no pueda cargar la lista de recogida del hogar o la de alguno de los niños. Se detiene ahí para que nadie marcado como **No autorizado** pase desapercibido. Inténtelo de nuevo y, si sigue ocurriendo, busque a la familia en B1 Admin y siga el procedimiento de seguridad infantil de su iglesia. El teclado del código solo ofrece los caracteres que puede contener un código (dígitos 2-9 y consonantes), así que un código nunca puede incluir una vocal, un 0 o un 1.
 
 :::warning
 Buscar a una familia por nombre omite la comprobación del código de seguridad, así que sigue el procedimiento de seguridad infantil de tu iglesia, como revisar una identificación o confirmar a la persona con la lista de recogida de confianza del hogar, antes de registrar la salida de los niños de esta forma.
@@ -79,6 +79,8 @@ Si la iglesia no tiene un proveedor de mensajes de texto, el quiosco dice **No S
 ## Reimprimir etiquetas {#reprinting-labels}
 
 Si una etiqueta de nombre o de recogida se pierde o se daña, el personal de una estación atendida puede reimprimir las etiquetas de la familia desde la pantalla de registro de salida: ingresa el código de seguridad (o busca a la familia por nombre) y luego toca **Reprint labels**. La reimpresión usa la misma impresora, las mismas plantillas de etiqueta y el mismo código de seguridad que el registro de entrada original, y el quiosco confirma con **Labels sent to printer**. Si los grupos de la familia no imprimen etiquetas, dice **No labels to print.**
+
+Cuando busca una familia por nombre y los niños se registraron en momentos diferentes, cada etiqueta conserva el código de su propio registro. **Volver a imprimir etiquetas** está desactivado si alguno de los registros en pantalla no tiene un código de seguridad de 4 caracteres.
 
 ## Difusión de emergencia {#emergency-broadcast}
 

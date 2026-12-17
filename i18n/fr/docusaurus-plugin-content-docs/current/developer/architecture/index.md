@@ -22,7 +22,7 @@ ChurchApps compte environ 20 dépôts indépendants (et non un monorepo). Les ap
 │  B1Admin    staff dashboard    │   HTTPS    │   membership    attendance    content        │
 │  B1App      member portal +    │ ─────────▶ │   giving        messaging     doing          │
 │             church websites    │            │                                              │
-│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   one MySQL database per module (6 total)    │
+│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   SQLite: shared directory + file per church │
 │                                │            └──────────────────────────────────────────────┘
 │  FreePlay   TV content player  │            ┌──────────────────────────────────────────────┐
 └───────────────┬────────────────┘            │  LessonsApi — Lessons.church backend         │
@@ -34,7 +34,7 @@ ChurchApps compte environ 20 dépôts indépendants (et non un monorepo). Les ap
 
 Deux règles structurelles déterminent tout ce qui est documenté dans cette section :
 
-1. **Les modules sont isolés.** Chaque module de l'Api possède sa propre base de données et ses tables ; les autres modules et applications n'accèdent à ses données que via ses points de terminaison REST. Voir [Structure des modules](../api/module-structure.md).
+1. **Les modules sont isolés.** Chaque module de l'Api possède ses propres tables ; les autres modules et applications n'accèdent à ses données que via ses points de terminaison REST. Voir [Structure des modules](../api/module-structure.md).
 2. **Le code partagé est livré sous forme de paquets npm.** Les applications n'importent jamais le code source des unes des autres ; tout élément réutilisé traverse les frontières des dépôts via `@churchapps/helpers`, `@churchapps/apphelper` ou `@churchapps/apihelper`. Voir [Bibliothèques partagées](../shared-libraries/index.md).
 
 ## Cartes systémiques

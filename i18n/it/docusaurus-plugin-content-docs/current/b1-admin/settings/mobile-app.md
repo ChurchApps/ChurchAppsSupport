@@ -35,7 +35,7 @@ Le schede configurate qui compaiono nell'app B1, che i membri possono [installar
 
 Il menu Mobile contiene anche **Tema dell'app**, **Portale membri**, **B1 CheckIn**, **Etichette** e **Notifiche push**. Tema dell'app e Portale membri sono trattati più avanti; vedi [Notifiche push](#push-notifications) per programmare le notifiche. **B1 CheckIn** contiene le impostazioni del chiosco: registrazione degli ospiti tramite QR, l'[annuncio di check-in](../attendance/check-in.md#check-in-announcement) che le famiglie vedono prima di scegliere chi registrare, e il tema del chiosco. Vedi [Check-In](../attendance/check-in.md).
 
-## Aggiungere una nuova scheda
+## Aggiungere una nuova scheda {#adding-a-new-tab}
 
 1. Clicca sul pulsante **Aggiungi scheda** in cima alla pagina.
 2. Compila i dettagli della scheda:
@@ -91,7 +91,7 @@ Chiunque scansioni il codice arriva alla pagina di installazione dell'app della 
 Metti il codice QR nel bollettino o su una diapositiva prima o dopo il culto, così le persone possono installare l'app sul momento.
 :::
 
-## Impostazioni elenco membri e messaggi
+## Impostazioni elenco membri e messaggi {#member-directory--messaging-settings}
 
 La voce **Portale membri** nella stessa sezione Mobile (`/mobile/b1-mobile`, intitolata **Impostazioni portale**) contiene le impostazioni che regolano l'elenco membri e i messaggi privati nell'esperienza B1.church. Ti serve il permesso **Modifica impostazioni chiesa**. Modifica una qualsiasi delle impostazioni sotto e clicca su **Salva** in fondo alla pagina:
 
@@ -113,7 +113,7 @@ La voce **Portale membri** nella stessa sezione Mobile (`/mobile/b1-mobile`, int
 Poiché il controllo sull'età minima si basa sulle date di nascita, assicurati che siano compilate per i bambini della tua comunità. Questa impostazione appartiene alla stessa famiglia di controlli di tutela dei minori dei [controlli di sicurezza del check-in](../attendance/checkin-safety.md).
 :::
 
-### Messaggio di accesso nella schermata Home
+### Messaggio di accesso nella schermata Home {#home-screen-sign-in-prompt}
 
 I visitatori che aprono la [schermata Home](/docs/b1-church/getting-started/navigating#home) dell'app senza accedere vedono un breve messaggio -- per impostazione predefinita, *"Accedi per vedere i tuoi gruppi, le donazioni e altro."* -- accanto a un pulsante **Accedi**. Le impostazioni **Messaggio di accesso nella schermata Home** nella stessa pagina Portale membri (`/mobile/b1-mobile`) ti permettono di cambiarlo:
 
@@ -130,7 +130,7 @@ I membri che aprono **Richiedi un evento** nell'app (vedi [Richiedere eventi e s
 
 Clicca su **Salva** per applicare. Le richieste stesse vengono esaminate in [Approvazioni del calendario](../calendars/approvals.md).
 
-### Riquadri della schermata Home
+### Riquadri della schermata Home {#home-screen-tiles}
 
 Le schede che hanno una foto (vedi **Immagine** in [Aggiungere una nuova scheda](#adding-a-new-tab)) compaiono nella [schermata Home](/docs/b1-church/getting-started/navigating#home) dell'app come riquadri fotografici, in una sezione intitolata con il nome della tua chiesa. Questo include anche una scheda Versetto del giorno, se le assegni una foto. Le schede con foto compaiono comunque anche nella barra delle schede.
 
@@ -147,7 +147,7 @@ In entrambi i layout a scorrimento, quando ci sono più riquadri di quanti ne en
 
 Clicca su **Salva** per applicare.
 
-### Sezioni della schermata Home
+### Sezioni della schermata Home {#home-screen-sections}
 
 I membri connessi vedono sempre la propria cronologia di presenze e i moduli inviati nella [pagina Me](/docs/b1-church/getting-started/me-page). Gli interruttori **Sezioni della schermata Home** nella stessa pagina Portale membri (`/mobile/b1-mobile`) possono mostrarle anche nella schermata Home:
 

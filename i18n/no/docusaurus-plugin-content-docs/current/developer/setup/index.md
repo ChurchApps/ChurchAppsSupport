@@ -1,6 +1,6 @@
 ---
 title: "Oppsett"
-description: "Velg en lokal utviklingsvei for ChurchApps-prosjekter: pek frontend-arbeid mot de delte demo-API-ene, eller kjør hele stacken lokalt med MySQL for backend-endringer."
+description: "Velg en lokal utviklingsvei for ChurchApps-prosjekter: pek frontend-arbeid mot de delte demo-API-ene, eller kjør hele stacken lokalt for backend-endringer."
 ---
 
 # Oppsett
@@ -41,13 +41,13 @@ Denne tilnærmingen lar deg begynne å gjøre frontend-endringer på få minutte
 
 ### 2. Kjør alt lokalt
 
-Hvis du må endre API-kode eller jobbe offline, kan du kjøre hele stacken lokalt. Dette krever MySQL 8.0+ og ekstra konfigurasjon. Se guiden [API-oppsett lokalt](../api/local-setup.md) for detaljerte instruksjoner.
+Hvis du må endre API-kode eller jobbe offline, kan du kjøre hele stacken lokalt. API-et oppretter sin egen SQLite-database, så det er ingen databasetjener å installere. Se guiden [API-oppsett lokalt](../api/local-setup.md) for detaljerte instruksjoner.
 
 ## Komme i gang
 
 Følg disse sidene i rekkefølge:
 
-1. **[Forutsetninger](./prerequisites.md)** – installer de nødvendige verktøyene (Node.js, Git, MySQL osv.)
+1. **[Forutsetninger](./prerequisites.md)** -- Installer de nødvendige verktøyene (Node.js, Git osv.)
 2. **[Prosjektoversikt](./project-overview.md)** – forstå hvilke prosjekter som finnes og hva de gjør
 3. **[Miljøvariabler](./environment-variables.md)** – konfigurer `.env`-filene dine for å koble alt sammen
 

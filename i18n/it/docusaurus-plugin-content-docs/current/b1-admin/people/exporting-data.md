@@ -64,7 +64,7 @@ Lo Zip di esportazione B1 è un backup completo dei dati della tua chiesa. Conti
 - campi personalizzati e relativi valori
 - liste di persone salvate
 
-Se la foto di una persona non può essere scaricata o letta durante l'esportazione, quella foto viene saltata e l'esportazione prosegue senza di essa.
+Se la foto di una persona non può essere scaricata o letta durante l'esportazione, quella foto viene saltata e l'esportazione prosegue senza di essa. Se un'altra parte dei tuoi dati non può essere letta, B1 Transfer mostra un errore invece di creare un backup incompleto.
 
 Per ripristinarlo, scegli **Zip di importazione B1** come origine e **Database B1** come destinazione (vedi [Importare dati](./importing-data.md)). Nuclei familiari, contatti per il ritiro e liste salvate vengono ricostruiti insieme alle persone. I filtri delle liste salvate vengono ricollegati ai gruppi, ai fondi, alle sedi e ai campi personalizzati ripristinati.
 :::
