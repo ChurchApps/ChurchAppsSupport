@@ -24,7 +24,7 @@ The `@churchapps/apihelper` package provides server-side utilities for all Churc
 
 - **CustomBaseController** -- base class for API controllers, built on `inversify-express-utils`
 - **Auth** -- JWT authentication via `CustomAuthProvider`, `AuthenticatedUser`, and `Principal`
-- **Database utilities** -- `DB.query` / `DB.queryOne` and the `Pool` class for MySQL connection management, plus `MySqlHelper` and `DBCreator` for schema setup
+- **Database utilities** -- `DB.query` / `DB.queryOne` and the `Pool` class for MySQL connection management, plus `MySqlHelper` and `DBCreator` for schema setup. Api and LessonsApi store their data in SQLite and no longer use these
 - **AWS integrations** -- `AwsHelper` for S3 file storage and SSM Parameter Store reads
 - **Email** -- `EmailHelper` supporting SES and SMTP transports
 - **Config loading** -- `EnvironmentBase` reads connection strings and secrets from environment variables or Parameter Store

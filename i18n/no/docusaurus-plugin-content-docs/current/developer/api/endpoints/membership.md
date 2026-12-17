@@ -574,16 +574,13 @@ Basissti: `/membership/gdpr`
 
 Basissti: `/membership/serverHealth`
 
-Diagnostikk for den som driver serveren, brukt av serveradministratorsiden. Alle ruter krever tillatelsen Server.Admin, som ingen kirkerolle eller API-nøkkelomfang gir. `:module` er en av `membership`, `attendance`, `content`, `giving`, `messaging`, `doing` eller `commons`; alt annet returnerer 400.
+Diagnostikk for den som driver serveren, brukt av serveradministratorsiden. Alle ruter krever tillatelsen Server.Admin, som ingen kirkerolle eller API-nøkkelomfang gir.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Server.Admin | Konfigurasjonssjekkliste: `{ environment, groups }`, der hver gruppe lister elementer som `{ key, label, configured, detail }`. Den sier om hver innstilling er til stede (hemmeligheter, e-post, lagring, nøkler til tredjeparter, modul-URL-er, databaseforbindelser), og returnerer aldri verdien til en hemmelighet. `detail` inneholder bare ikke-hemmelige navn, som miljø, e-postsystem og fillager |
 | GET | `/jobs` | JWT | Server.Admin | Status for planlagte jobber: `{ latest, recentFailures }`, siste kjøring av hver jobb og de 25 siste mislykkede kjøringene |
-| GET | `/migrations` | JWT | Server.Admin | Status for databasemigreringer: `{ environment, modules }`, med én oppføring per modul som holder `applied` (et antall), `pending` (navn), `lastApplied` og `noHistory` |
-| GET | `/migrations/:module/detect?rerun=` | JWT | Server.Admin | Skrivebeskyttet. For en modul uten migreringshistorikk finner den ut hvilke migreringer modulens live-skjema allerede gjenspeiler, og returnerer `{ module, migrations, suggested, blocked }`. `rerun` er en valgfri kommaseparert liste over delvis brukte migreringer som skal kjøres på nytt i stedet for å registreres |
-| POST | `/migrations/:module/run` | JWT | Server.Admin | Bruk en moduls ventende migreringer, eldste først, og stopp ved første feil. Returnerer `{ module, applied, failed, error, status }`. En modul uten migreringshistorikk avvises: ingenting kjøres, og `error` forklarer hvorfor |
-| POST | `/migrations/:module/baseline` | JWT | Server.Admin | Registrer migreringer som allerede er brukt, uten å kjøre dem, for en modul uten migreringshistorikk. Body: `{ names, rerun }`, der `names` må være nøyaktig det `detect` foreslår akkurat nå for samme `rerun`. Returnerer `{ module, recorded, error, status }`; ved avvik registreres ingenting, og `error` forklarer hvorfor |
+| GET | `/migrations` | JWT | Server.Admin | Beholdt for eksisterende klienter. Returnerer `{ environment, storage: "sqlite", modules: [] }`. API-et oppgraderer sine egne databasefiler, så det er ingenting å liste eller kjøre |
 
 ## Relaterte sider
 

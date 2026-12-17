@@ -51,7 +51,7 @@ I dati della carta di credito e del conto bancario vengono trasmessi direttament
 
 ### 3.3 Segregazione dei Dati
 
-I dati sono distribuiti su sei database indipendenti (Membership, Giving, Attendance, Messaging, Doing, Content). La compromissione di un database non espone dati degli altri. Ad esempio, il database Giving contiene importi di donazione e date ma non i nomi o le informazioni di contatto dei donatori (archiviati in Membership).
+I dati di ogni chiesa sono conservati in un proprio file di database, separato da quello di ogni altra chiesa. Un database condiviso contiene gli account di accesso (con password con hash), l'elenco delle chiese e le chiese a cui appartiene ciascun account. Il file di una chiesa contiene insieme i record di anagrafica, donazioni, presenze, messaggistica, attività e contenuti di quella chiesa.
 
 ### 3.4 Minimizzazione dei Dati
 
@@ -64,7 +64,7 @@ I dati sono distribuiti su sei database indipendenti (Membership, Giving, Attend
 ChurchApps fornisce strumenti tecnici che consentono alle chiese di adempiere alle richieste dei data subject:
 
 - **Accesso e Portabilità:** Esportazione completa dei dati in formato JSON leggibile da macchina.
-- **Erasure:** Anonimizzazione in tutti e sei i database, sostituendo i dati personali con valori generici preservando i record aggregati richiesti per la segnalazione finanziaria.
+- **Cancellazione:** Anonimizzazione in tutti i moduli, sostituendo i dati personali con valori generici e preservando i record aggregati richiesti per la rendicontazione finanziaria.
 - **Restrizione:** Lo stato di iscrizione inattivo esclude gli individui dalla ricerca, dalla directory, dai rapporti e dalla messaggistica mantenendo il loro record.
 - **Rettifica:** I membri e gli amministratori possono modificare le informazioni personali attraverso l'applicazione.
 
@@ -89,7 +89,7 @@ Il rischio per i data subject da questo trasferimento internazionale è valutato
 - Clausole Contrattuali Standard come meccanismo di trasferimento legale
 - Crittografia in transito e a riposo
 - Severi controlli di accesso con solo due individui autorizzati
-- Segregazione dei dati tra database indipendenti
+- Un file di database separato per ogni chiesa
 - Nessun archiviamento di dettagli di account finanziari
 - Bassa sensibilità e basso valore di intelligence dei dati elaborati
 - Strumenti tecnici per esercitare tutti i diritti dei data subject

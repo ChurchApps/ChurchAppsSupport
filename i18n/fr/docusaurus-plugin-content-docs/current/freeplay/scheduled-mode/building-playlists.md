@@ -23,7 +23,7 @@ Une liste de lecture est une boucle d'images et de vidéos que vous placez dans 
 
 </div>
 
-## Connecter les fournisseurs
+## Connecter les fournisseurs {#connecting-providers}
 
 La page **Fournisseurs** répertorie vos sources de contenu par sections :
 

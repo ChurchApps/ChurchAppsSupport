@@ -1,6 +1,6 @@
 ---
 title: "API-Bereitstellung"
-description: "Stellen Sie die ChurchApps-API mit CloudFormation auf AWS Lambda bereit. Behandelt werden die Demo- und Prod-Workflows, Vorschauen von Change-Sets, Rollbacks, Datenbankmigrationen und die SSM-Konfiguration."
+description: "Stellen Sie die ChurchApps-API mit CloudFormation auf AWS Lambda bereit. Behandelt werden die Demo- und Prod-Workflows, Vorschauen von Change-Sets, Rollbacks, Schema-Aktualisierungen der Datenbank und die SSM-Konfiguration."
 ---
 
 # API-Bereitstellung
@@ -25,9 +25,10 @@ Die Api wird ausschließlich durch GitHub Actions bereitgestellt: **Deploy Demo*
 
 Jeder Workflow:
 
-1. Erstellt den Code (`yarn build`) und die Lambda-Schicht mit den Laufzeitabhängigkeiten (`yarn build-layer`).
-2. Führt `node deploy/deploy.mjs deploy --stage <demo|Prod>` aus. Das aktualisiert den CloudFormation-Stack `api-<Stage>` aus `deploy/template.json` über ein Change-Set. Serverless Framework und `serverless.yml` werden nicht mehr verwendet.
-3. Ruft die Funktion `migrate` auf (siehe unten) und prüft dann, ob jede Funktion den neuen Build ausführt.
+1. Prüft, ob die Version das Datenbankschema oder den Speicher-Code ändert, und aktualisiert zuerst die SQLite-Worker, falls dies der Fall ist (siehe [Datenbank-Schema-Aktualisierungen](#database-migrations)).
+2. Erstellt den Code (`yarn build`) und die Lambda-Schicht mit den Laufzeitabhängigkeiten (`yarn build-layer`).
+3. Führt `node deploy/deploy.mjs deploy --stage <demo|Prod>` aus. Das aktualisiert den CloudFormation-Stack `api-<Stage>` aus `deploy/template.json` über ein Change-Set. Serverless Framework und `serverless.yml` werden nicht mehr verwendet.
+4. Prüft, ob jede Funktion läuft und ob die API meldet, dass sie gesund ist.
 
 Das Change-Set wird vor der Ausführung ausgegeben und geprüft. Alles außer Aktualisierungen des Lambda-Codes und der Konfiguration (sowie die üblichen Rotationen der Lambda-Version, der Schichtversion und der API-Gateway-Bereitstellung) stoppt den Auftrag, bevor irgendetwas geändert wird. Nach der Aktualisierung vergleicht das Skript die Live-Konfiguration jeder Funktion mit der Vorlage.
 
@@ -41,9 +42,17 @@ Um eine Funktion, einen Timer, eine REST-Route oder eine SSM-Einstellung hinzuzu
 
 Da das Change-Set-Gate alles Neue stoppt, testen Sie die Änderung, indem Sie den Workflow der Stage mit aktiviertem `plan` von Ihrem Branch aus ausführen. Der Plan listet die neuen Ressourcen auf. Nach dem Merge stellen Sie mit `allow_changes` bereit, das genau diese Einträge enthält, durch Kommas getrennt, im Format `[Add|Modify|Remove:]<ResourceType>:<LogicalId>` (zum Beispiel `Add:AWS::Lambda::Function:FooLambdaFunction,Add:AWS::Logs::LogGroup:FooLogGroup`). Nur die aufgeführten Änderungen werden durchgelassen, und ein Eintrag, der auf nichts passt, lässt den Lauf fehlschlagen. Demo wird beim Merge bereitgestellt, daher bleibt die erste Demo-Bereitstellung einer solchen Änderung am Gate hängen, ohne etwas zu ändern: Starten Sie **Deploy Demo** manuell von `main` aus mit `allow_changes` neu und führen Sie danach **Deploy Prod** auf die gleiche Weise aus.
 
-## Datenbankmigrationen
+## Datenbank-Schemaaktualisierungen {#database-migrations}
 
-**Deploy Prod** wendet ausstehende Datenbankmigrationen als Teil der Bereitstellung an. Die Produktivdatenbanken akzeptieren Verbindungen nur aus dem VPC heraus. Daher ruft der Workflow direkt nach der Aktualisierung des Stacks die Lambda-Funktion `migrate` (`api-Prod-migrate`) auf, die alle ausstehenden Migrationen jedes Moduls ausführt und `{ ok, environment, modules }` zurückgibt. Schlägt ein Modul fehl oder wird es abgelehnt (etwa bei einer Datenbank ohne Migrationsverlauf), schlägt der Auftrag fehl, damit das Schema nie hinter dem Code zurückbleibt. **Rollback Prod** setzt nur den Lambda-Code zurück; Migrationen bleiben angewendet. Halten Sie Migrationen daher additiv. Zum Prüfen des Status oder zum manuellen Ausführen von Migrationen siehe [Server-Administration -- Datenbankmigrationen](../server-admin.md#database-migrations).
+Produktions- und Demo-Daten werden in SQLite-Dateien auf privaten Worker-Servern gespeichert (siehe [Datenbank](../api/database.md)). Die Worker aktualisieren die Dateien selbst, daher gibt es beim Deployment keinen separaten Migrationsschritt:
+
+- Der Deploy-Workflow vergleicht den Speicher-Code mit der zuletzt verifizierten Version. Hat er sich geändert, aktualisiert und prüft der Workflow die Worker, bevor er die API deployt. Andere Versionen lassen die Worker unberührt.
+- **Deploy Prod** liefert eine Speicheränderung erst aus, nachdem derselbe Commit erfolgreich auf der Demo bereitgestellt wurde.
+- Die Datei einer Gemeinde erhält jede erforderliche Aktualisierung, bevor die API diese Gemeinde bedient.
+
+**Rollback Prod** setzt nur den Lambda-Code zurück. Aktualisierte Dateien bleiben aktualisiert; daher sollten Schemaänderungen so gewählt werden, dass die vorherige API-Version weiterhin funktioniert. Ein Workflow mit gesetztem Häkchen bei `plan` ändert den Speicher nie.
+
+Für gehostete Abläufe wie Sicherungen, Prüfungen und Wiederherstellung siehe [Hosted SQLite operations](https://github.com/ChurchApps/Api/blob/main/deploy/sqlite/README.md) im Api-Repository.
 
 ## Was erstellt wird
 
@@ -58,7 +67,7 @@ Jede API-Bereitstellung erstellt oder aktualisiert die folgenden AWS-Lambda-Funk
 | `timerMidnight` | Tägliche Übersichts-E-Mails |
 | `timerScheduledTasks` | Tägliche geplante Aufgaben |
 | `timerWebhooks` | Webhook-Zustellungen und geplante Übertragungen, jede Minute |
-| `migrate` | Wendet ausstehende Datenbankmigrationen an; wird von den Bereitstellungs-Workflows aufgerufen |
+| `migrate` | Bestätigt, dass das SQLite-Verzeichnis konfiguriert ist. Das Schema wird nicht mehr verändert |
 | `sesFeedback` | SES-Bounce- und Beschwerdemeldungen aus SNS |
 
 ## Umgebungskonfiguration

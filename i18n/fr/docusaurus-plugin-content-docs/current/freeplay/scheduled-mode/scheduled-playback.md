@@ -84,7 +84,7 @@ Lorsqu'un planning est défini sur **Rythme de l'enseignant**, les diapositives 
 
 Une leçon à rythme de l'enseignant reste à l'écran au-delà de son heure de fin prévue jusqu'à ce que la dernière vidéo se termine -- ou, si le dernier élément est une diapositive d'image, jusqu'à ce que l'enseignant appuie sur **flèche droite** pour la terminer. L'écran passe alors à ce qui est prévu ensuite. Cela évite qu'un cours qui dépasse soit coupé en plein milieu.
 
-## Présenter depuis un navigateur
+## Présenter depuis un navigateur {#presenting-from-a-browser}
 
 Vous pouvez aussi lire le calendrier d'un écran dans un navigateur web. Dans FreePlay Admin, ouvrez l'écran depuis la page **Écrans** et cliquez sur **Présenter dans le navigateur**, ou cliquez sur **Présenter** dans la ligne de l'écran. Le navigateur suit le calendrier de l'écran de la même façon que la TV : il change de contenu aux heures prévues, boucle ou joue une seule fois selon le planning, et revient à la boucle par défaut du calendrier. Les leçons à rythme de l'enseignant attendent la touche **→** (ou le bouton Suivant), et la barre affiche **En pause sur la dernière diapositive** lorsque la dernière est atteinte.
 

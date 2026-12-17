@@ -31,14 +31,13 @@ O protocolo tem três peças:
 2. **Linhas de conexão** (`POST /messaging/connections`) registradas na tabela `connections` -- estas marcam uma tupla `(socketId, churchId, conversationId)` como assinante de uma sala.
 3. **Fan-out do lado do servidor** por `DeliveryHelper.sendConversationMessages()` -- quando uma mensagem é salva (`POST /messaging/messages/send`), o servidor lê as linhas de conexão correspondentes e envia um payload tipado para cada socket aberto.
 
-Não há Socket.IO, sem fallback de long-polling e sem microsserviço separado. O WebSocket roda no mesmo processo que a API REST (`web` Lambda para HTTP, `socket` Lambda para WebSocket no AWS; um processo combinado localmente e no Railway).
+Não há Socket.IO, nenhum fallback de long-polling e nenhum microsserviço separado. O WebSocket roda no mesmo processo que a API REST (`web` Lambda para HTTP, `socket` Lambda para WebSocket na AWS; um processo combinado localmente e em servidores auto-hospedados).
 
 ## Portas e transporte
 
 | Ambiente | HTTP | WebSocket |
 |----------|------|-----------|
-| Dev local | `8084` | `ws://localhost:8087` (servidor `WebSocketServer` separado) |
-| Railway / hosts com porta única | compartilhado | servidor HTTP compartilhado (`SocketHelper.attachToServer()`) |
+| Dev local, Docker e outros servidores auto-hospedados (`SELF_HOSTED` definido) | `8084` | mesma porta, no servidor HTTP compartilhado (`SocketHelper.attachToServer()`) |
 | AWS Lambda | API Gateway HTTP | API Gateway WebSocket (rotas `$connect` / `$disconnect` / `$default`) |
 
 O seletor de transporte é a config `deliveryProvider`:

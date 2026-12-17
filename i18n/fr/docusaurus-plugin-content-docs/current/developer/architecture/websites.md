@@ -121,7 +121,7 @@ La nouvelle table `membership.sites` est volontairement minimale :
 | `id` | `char(11)` PK | |
 | `churchId` | `char(11)` | Église propriétaire |
 | `name` | `varchar(255)` | Nom affiché (par ex. « Español », « Jeunesse ») |
-| `subDomain` | `varchar(45)` | **Index unique** — espace de noms global (voir ci-dessous) |
+| `subDomain` | `varchar(45)` | **Unique** — espace de noms global (voir ci-dessous) |
 
 La délimitation par site se réduit alors à une seule colonne, non nulle, ajoutée aux tables de contenu et de domaines :
 
@@ -130,9 +130,9 @@ La délimitation par site se réduit alors à une seule colonne, non nulle, ajou
 | `domains` (membership) | `siteId char(11) NOT NULL DEFAULT ''` | Le domaine sert le site principal |
 | `pages`, `links`, `globalStyles`, `blocks` (content) | `siteId char(11) NOT NULL DEFAULT ''` | Site principal — et, sur **`blocks`**, `''` signifie en outre *partagé entre tous les sites* |
 
-Deux migrations ajoutent tout cela (`tools/migrations/membership/2026-07-02_sites.ts`, `tools/migrations/content/2026-07-02_site_id.ts`). Comme la colonne vaut `''` par défaut, chaque ligne existante conserve le comportement actuel sans aucun remplissage.
+Les types ci-dessus sont les types logiques ; les données sont stockées dans SQLite (voir [Base de données](../api/database.md)). Comme la colonne vaut `''` par défaut, chaque ligne existante conserve le comportement actuel sans aucun remplissage.
 
-**Espace de noms global des sous-domaines.** `sites.subDomain` partage *un seul* espace de noms avec `churches.subDomain` — le sous-domaine d'un site ne peut jamais entrer en collision avec un sous-domaine d'église ou avec celui d'un autre site. Cela est appliqué sur **les deux** chemins de sauvegarde : `SiteController.save` rejette un slug qui touche `churches` ou `sites`, et `ChurchController.validateSave` fait de même dans l'autre sens. Un index unique sur `sites.subDomain` le garantit au niveau de la base de données.
+**Espace de noms global des sous-domaines.** `sites.subDomain` partage *un seul* espace de noms avec `churches.subDomain` — le sous-domaine d'un site ne peut jamais entrer en collision avec un sous-domaine d'église ou avec celui d'un autre site. Cela est appliqué sur **les deux** chemins de sauvegarde : `SiteController.save` rejette un slug qui touche `churches` ou `sites`, et `ChurchController.validateSave` fait de même dans l'autre sens. Le répertoire de base de données partagé, qui contient toutes les routes de sous-domaines publics, refuse aussi un doublon.
 
 **L'unicité des pages** est élargie de `(churchId, url)` à `(churchId, siteId, url)`, de sorte que deux sites d'une même église peuvent chacun posséder leur propre `/about`.
 

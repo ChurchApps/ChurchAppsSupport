@@ -30,7 +30,7 @@ Kung hindi ka naka-log in, makikita mo ang mga sumusunod:
 - **Leaders** -- Ang mga pangalan ng mga lider ng grupo (nakatago kapag walang lider ang grupo). Maaari mong i-tap ang pangalan ng lider para makita ang kanilang profile.
 - **Upcoming Events** -- Hanggang tatlong paparating na event ng grupo, na nagpapakita ng pamagat, petsa, oras, at paglalarawan ng event, kasama ang link na **Register** kapag tumatanggap ng registration ang event. Kung walang paparating na event ang grupo, nakatago ang seksyong ito.
 
-## Member View (Naka-log In)
+## Member View (Naka-log In) {#member-view-logged-in}
 
 Kung naka-log in ka pero hindi miyembro ng grupo, makikita mo ang header at seksyong **About** ng grupo kasama ang opsyong sumali (tingnan ang [Pagsali sa Grupo](#joining-a-group) sa ibaba). Lilitaw ang mga seksyong susunod na ilalarawan kapag miyembro ka na.
 
@@ -165,7 +165,7 @@ Maaari ring basahin at i-print ng mga lider ang mga sagot:
 
 Ang printout ay may logo ng iyong simbahan (ang **Light Background Logo** na itinakda sa B1 Admin, kung may na-upload) at pangalan nito sa gitna sa itaas, sinusundan ng pangalan ng form, at ang sagot ng bawat tao na may nakasulat na pangalan at petsa ng pagsusumite. Mababasa ng mga lider ang mga sagot pero hindi nila ito mababago o mae-edit ang form. I-tap ang **All forms** para bumalik sa listahan.
 
-## Pagsali sa Grupo
+## Pagsali sa Grupo {#joining-a-group}
 
 Kapag naka-log in ka at hindi ka pa miyembro, lilitaw ang button na pagsali sa group detail page. Ang label ng button ay nakadepende sa join policy ng grupo:
 

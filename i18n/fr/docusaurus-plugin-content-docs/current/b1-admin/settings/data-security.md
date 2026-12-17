@@ -1,6 +1,6 @@
 ---
 title: "Sécurité des données"
-description: "Découvrez comment ChurchApps protège les données de votre église dans B1 Admin, des mots de passe hachés et du HTTPS aux bases de données séparées et aux outils de données RGPD."
+description: "Découvrez comment ChurchApps protège les données de votre église dans B1 Admin, des mots de passe hachés et du HTTPS à un fichier de base de données distinct pour chaque église et aux outils de données RGPD."
 ---
 
 # Sécurité des données
@@ -38,10 +38,12 @@ Nous appliquons les bonnes pratiques de sécurité reconnues par l'industrie, no
 
 ## Séparation des données {#data-segregation}
 
-Les données sont réparties dans différentes bases de données selon leur périmètre. Chacun de nos modules (Membres, Dons, Présences, Messagerie, Travail et Contenu) constitue un silo de données indépendant, avec ses propres bases de données. Si l'un d'eux était compromis, l'utilité des données serait limitée sans que les autres le soient aussi. Par exemple, si l'API ou la base de données des dons était compromise, un acteur malveillant pourrait avoir accès à une liste de dons et de dates (jamais aux données de carte ou de compte bancaire). En revanche, il n'aurait pas accès à l'identité des donateurs ni aux églises concernées, car ces données sont stockées dans la base de données distincte des membres.
+Les données de chaque église sont stockées dans son propre fichier de base de données. Vos personnes, groupes, dons, présences, messages, tâches et contenus de site web sont conservés dans un fichier qui n'appartient qu'à votre église, et ce fichier n'accepte aucun enregistrement provenant d'une autre église. Dans le fichier d'une église, chaque partie de B1 (Membres, Dons, Présences, Messagerie, Travail et Contenu) conserve son propre ensemble de tables.
+
+Une base de données partagée distincte contient ce qui est nécessaire avant le choix d'une église, comme les comptes de connexion avec mots de passe hachés, la liste des églises et les églises auxquelles appartient chaque compte.
 
 :::info
-La séparation des données signifie que la compromission d'un système ne donne pas accès à l'ensemble des données de l'église. Chaque API fonctionne indépendamment avec sa propre base de données, ce qui limite l'impact d'une éventuelle violation.
+Chaque église disposant de son propre fichier, ses enregistrements sont séparés de ceux de toutes les autres églises. Vos rôles et autorisations déterminent qui, au sein de votre église, peut voir chaque type de données.
 :::
 
 ## Accès limité {#limited-access}

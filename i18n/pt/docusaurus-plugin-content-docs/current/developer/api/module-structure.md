@@ -132,7 +132,7 @@ const people = await repos.person.loadAll(churchId);
 
 ## Comunicação Entre Módulos {#cross-module-communication}
 
-Cada módulo possui seu próprio banco de dados (veja [Banco de Dados](./database.md)), e um módulo nunca consulta as tabelas de outro módulo diretamente. Quando um módulo precisa de dados possuídos por outro -- por exemplo, o módulo doing resolvendo pessoas do membership -- ele vai através do **gateway** do módulo proprietário em `src/shared/modules/`:
+Cada módulo possui suas próprias tabelas (veja [Banco de Dados](./database.md)), e um módulo nunca consulta as tabelas de outro módulo diretamente. Quando um módulo precisa de dados possuídos por outro -- por exemplo, o módulo doing resolvendo pessoas do membership -- ele vai através do **gateway** do módulo proprietário em `src/shared/modules/`:
 
 ```typescript
 import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
@@ -140,10 +140,10 @@ import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
 const people = await getMembershipModuleGateway().loadPeople(churchId, personIds);
 ```
 
-Todo gateway (`MembershipModuleGateway`, `GivingModuleGateway`, e assim por diante) é uma interface TypeScript que define exatamente quais operações o módulo proprietário expõe para o resto da API. A interface é o contrato: as implementações atuais leem o banco de dados do módulo proprietário em processo, mas porque os chamadores dependem apenas da interface, uma implementação poderia ser trocada -- por exemplo, por uma que faz chamadas HTTP -- se um módulo fosse algum dia extraído para um serviço separado.
+Todo gateway (`MembershipModuleGateway`, `GivingModuleGateway`, e assim por diante) é uma interface TypeScript que define exatamente quais operações o módulo proprietário expõe para o resto da API. A interface é o contrato: as implementações atuais leem as tabelas do módulo proprietário em processo, mas porque os chamadores dependem apenas da interface, uma implementação poderia ser trocada -- por exemplo, por uma que faz chamadas HTTP -- se um módulo fosse algum dia extraído para um serviço separado.
 
 :::info
-Se os dados que você precisa vivem em outro módulo e seu gateway não expõe uma operação para isso, estenda a interface do gateway em vez de alcançar os repositórios do outro módulo ou banco de dados.
+Se os dados de que você precisa estão em outro módulo e o gateway dele não expõe uma operação para eles, estenda a interface do gateway em vez de acessar os repositórios ou as tabelas do outro módulo.
 :::
 
 ## Autenticação e Autorização
@@ -171,8 +171,8 @@ Sempre chame `au.checkAccess()` antes de realizar qualquer operação com dados.
 
 A classe `Environment` gerencia a configuração entre ambientes:
 
-- **Desenvolvimento local:** Lê do arquivo `.env` na raiz do projeto
-- **Ambientes implantados:** Lê do AWS SSM Parameter Store
+- **Desenvolvimento local e auto-hospedagem:** Lê variáveis de ambiente e gera suas próprias chaves JWT e de criptografia na primeira inicialização
+- **Ambientes implantados:** Lê as variáveis de ambiente que o script de implantação preenche a partir do AWS SSM Parameter Store
 
 ```typescript
 // Acessar variáveis de ambiente
@@ -184,23 +184,26 @@ Essa abstração significa que seu código não precisa saber de onde vem a conf
 
 ## Funções Lambda
 
-Quando implantada na AWS, a API é executada como seis funções Lambda:
+Quando implantada na AWS, a API roda como nove funções Lambda:
 
 | Função | Propósito |
 |--------|-----------|
 | `web` | Lida com todas as requisições HTTP da API REST |
+| `mcpAuthorizer` | Verifica o token nas requisições para `/mcp` |
 | `socket` | Gerencia conexões WebSocket para funcionalidades em tempo real |
 | `timer15Min` | Agendada a cada 30 minutos para notificações por email (o nome é histórico) |
 | `timerMidnight` | Agendada diariamente para emails resumidos e manutenção |
 | `timerScheduledTasks` | Agendada diariamente para automações vencidas e processamento de fluxo de trabalho atrasado |
 | `timerWebhooks` | Agendada a cada minuto para entregar webhooks de saída enfileirados |
+| `migrate` | Confirma que o diretório SQLite está configurado |
+| `sesFeedback` | Trata os avisos de devolução e de reclamação de e-mails |
 
 :::info
-Localmente, a função `web` roda na porta 8084 e a função `socket` roda na porta 8087. As funções de timer podem ser acionadas manualmente durante o desenvolvimento.
+Localmente, um processo trata as conexões HTTP e WebSocket na porta 8084 e executa os timers no seu agendamento normal. Para executar um imediatamente, pare o servidor de desenvolvimento e use `yarn timer:30min`, `yarn timer:midnight` ou `yarn scheduled-tasks`.
 :::
 
 ## Artigos Relacionados
 
-- **[Banco de Dados](./database.md)** -- Strings de conexão, scripts de esquema e padrões de acesso a dados
+- **[Banco de dados](./database.md)** -- O diretório compartilhado, um arquivo por igreja, alterações de esquema e padrões de acesso a dados
 - **[Configuração Local da API](./local-setup.md)** -- Guia completo de configuração passo a passo
 - **[ApiHelper](../shared-libraries/api-helper.md)** -- A biblioteca compartilhada que fornece `CustomBaseController` e middleware de autenticação

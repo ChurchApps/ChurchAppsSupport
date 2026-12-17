@@ -1,103 +1,100 @@
 ---
 title: "Database"
-description: "Learn how the ChurchApps API splits data across six MySQL databases, one per module, and how to configure connections and initialize them."
+description: "Learn how the ChurchApps API stores data in SQLite: a shared directory database plus one file per church, how the files are upgraded, and how repositories query them."
 ---
 
 # Database
 
 <div class="article-intro">
 
-The ChurchApps API uses a **database-per-module** architecture. Each of the six data modules has its own MySQL database with an independent connection pool, providing clear data boundaries while keeping everything within a single deployment.
+The ChurchApps API stores everything in **SQLite**. A shared directory database holds accounts and the list of churches, and every church has a database file of its own. Local development, self-hosted installs, the demo site, and production all work this way. There is no database server to install.
 
 </div>
 
 <div class="prereqs">
 <h4>Before You Begin</h4>
 
-- Install **MySQL 8.0+** -- see [Prerequisites](../setup/prerequisites.md)
-- Configure database connection strings in your `.env` file -- see [Environment Variables](../setup/environment-variables.md)
+- Install **Node.js 24** -- see [Prerequisites](../setup/prerequisites.md). SQLite is built into Node, so nothing else is needed
+- Set up the API -- see [Local API Setup](./local-setup.md)
 
 </div>
+
+:::info
+Before December 2026 the API used one MySQL database per module. MySQL is no longer supported, and the `*_CONNECTION_STRING` settings, `tools/migrations/`, and the `yarn migrate` commands are gone.
+:::
 
 ## Architecture Overview
 
 ```
-Api
-├── membership_db   ← People, groups, permissions
-├── attendance_db   ← Services, sessions, records
-├── content_db      ← Pages, sections, elements
-├── giving_db       ← Donations, funds, payments
-├── messaging_db    ← Conversations, notifications
-└── doing_db        ← Tasks, plans, assignments
+.storage/development/          (local development; /data in the Docker image)
+├── shared.sqlite              ← accounts, church list, public routes, shared catalogs
+├── churches/
+│   ├── <churchId>.sqlite      ← all of one church's data
+│   └── <churchId>.sqlite
+└── keys/                      ← generated JWT and encryption keys
+```
+
+Inside a church file, each table's name starts with its module:
+
+```
+<churchId>.sqlite
+├── membership_people, membership_groups, …
+├── attendance_visits, attendance_sessions, …
+├── content_pages, content_events, …
+├── giving_donations, giving_funds, …
+├── messaging_messages, messaging_notifications, …
+└── doing_tasks, doing_plans, …
 ```
 
 ### Key Design Decisions
 
-- **One database per module** -- Each module maintains its own MySQL database with a dedicated connection pool (managed by `KyselyPool`). This keeps modules decoupled and allows independent schema evolution.
-- **Exclusive ownership** -- A module's tables are read and written only by that module's own code. When another module needs the data, it calls the owning module's gateway rather than querying the tables itself -- see [Cross-Module Communication](./module-structure.md#cross-module-communication).
-- **Repository pattern without an ORM** -- All data access goes through repository classes that build typed SQL with the Kysely query builder against the module's schema. This gives full control over query performance and behavior.
-- **Multi-tenant by design** -- Every query is scoped by `churchId`. All tables include a `churchId` column, and the repository layer enforces tenant isolation automatically.
+- **One file per church** -- A church's data sits in a file named for its church ID. Every table also has a `churchId` column, and the file rejects rows that belong to another church.
+- **A shared directory** -- `shared.sqlite` holds what has to be found before a church is chosen, or that belongs to no single church: users and their church links, churches, sign-in and OAuth records, public domain and subdomain routes, Bible and song catalogs, and the [Content Commons](../architecture/commons.md).
+- **Exclusive ownership by module** -- A module's tables are read and written only by that module's own code. When another module needs the data, it calls the owning module's gateway rather than querying the tables itself -- see [Cross-Module Communication](./module-structure.md#cross-module-communication).
+- **Repository pattern without an ORM** -- All data access goes through repository classes that build typed SQL with the Kysely query builder.
 
-## Connection Strings
+### How a query reaches its file
 
-Each module's database connection is configured in `.env` using standard MySQL connection string format:
+Repositories use the plain table name (`people`, not `membership_people`). The module's `getDb()` returns a Kysely instance from `KyselyPool`, which sends the query to either the shared directory or the current church's file and adds the module prefix on the way.
 
-```
-mysql://user:password@host:port/database
-```
+Repositories still write MySQL-flavored SQL, which the API translates to SQLite before running it. Run `yarn test:sqlite` and `yarn test` after changing a query, especially one with raw SQL.
 
-For example, a local development setup might look like:
+In production and demo, the API runs on AWS Lambda and a private worker server owns the files. Locally and on a self-hosted server, one Node process does everything.
 
-Each module reads its connection from an environment variable named `<MODULE>_CONNECTION_STRING`:
+## Set Up Local Data
 
-```env
-MEMBERSHIP_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_membership
-ATTENDANCE_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_attendance
-CONTENT_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_content
-GIVING_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_giving
-MESSAGING_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_messaging
-DOING_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_doing
-```
+`yarn dev` creates an empty database under `.storage/development` the first time it runs. These commands manage it. Stop the dev server first:
 
-:::info
-In production, connection strings are stored in AWS SSM Parameter Store and read by the `Environment` class at startup.
+| Command | What it does |
+|---------|--------------|
+| `yarn initdb` | Create the local files, or upgrade existing ones, without starting the server |
+| `yarn populateDemo` | Add sample data to an empty development directory |
+| `yarn reset-demo` | Set the current data aside and start over with fresh sample data |
+
+`yarn reset-demo` doesn't delete anything. It renames the old folder to `.storage/development.previous-<timestamp>`.
+
+:::warning
+Keep the whole folder together, including its keys. Only one API process can open it at a time.
 :::
 
-## Schema Scripts
+## Schema Changes
 
-Table schemas are defined as Kysely migrations in the `tools/migrations/` directory, organized by module:
+There is no migration command to run. The API brings files up to date itself:
 
-```
-tools/migrations/
-├── membership/
-├── attendance/
-├── content/
-├── giving/
-├── messaging/
-└── doing/
-```
+- The shared directory is upgraded when the API starts.
+- A church's file is upgraded before the API serves that church.
 
-Migrations define table creation, indexes, and schema changes. The `tools/dbScripts/` directory holds demo and seed data that can be loaded on top of the schema.
+Each upgrade runs in a transaction and is recorded in the file, and the API saves a copy of a church's file first. If an upgrade fails, the original data stays in place.
 
-## Database Initialization
+Where a change goes depends on the table:
 
-### Initialize all databases
+| Change | File in the Api repo |
+|--------|------|
+| Tables in a church's file | Add an entry to `schemaMigrations` in `deploy/church-store/lifecycle.cjs` |
+| Tables in the shared directory | Add a step in `tools/shared-trial/schema.mjs` |
+| TypeScript types | The module's `src/modules/<module>/db/DatabaseTypes.ts` |
 
-```bash
-npm run initdb
-```
-
-This creates all six databases and runs the migrations for each one.
-
-### Initialize a single module
-
-```bash
-npm run initdb -- --module=membership
-```
-
-:::tip
-When working on a specific module, you can re-initialize just that module's database without affecting the others.
-:::
+Never edit a step, or a baseline layout, that has already been released. Read [Shipping a church schema change](https://github.com/ChurchApps/Api/blob/main/deploy/church-store/MIGRATIONS.md) before you write one. It covers the entry format, tests, and how to rename or convert a column safely.
 
 ## Data Access Pattern
 
@@ -124,11 +121,12 @@ Always include `churchId` in your queries to maintain multi-tenant isolation. Ne
 
 ## Cross-Module References
 
-Because each module's data lives in a separate database, there are no foreign keys or SQL joins across module boundaries. A record that relates to another module's data stores that record's id -- for example, a donation in the giving database carries the `personId` of a person in the membership database -- and any cross-module composition happens in application code.
+There are no foreign keys or SQL joins across module boundaries, even though a church's modules share a file. A record that relates to another module's data stores that record's id -- for example, a donation in the giving module carries the `personId` of a person in the membership module -- and any cross-module composition happens in application code.
 
-This constraint is what makes the module boundaries real: each schema can evolve independently, a module's database can be moved to its own server, and a module could even be extracted into a standalone service without untangling shared tables or cross-database queries.
+This constraint is what makes the module boundaries real: each module's schema can change without untangling shared tables or cross-module queries.
 
 ## Related Articles
 
 - **[Module Structure](./module-structure.md)** -- How controllers and repositories are organized within each module
 - **[Local API Setup](./local-setup.md)** -- Full step-by-step setup guide
+- **[Self-Hosting with Docker](../deployment/docker.md#data-backups-and-file-storage)** -- Backing up and restoring the files on your own server

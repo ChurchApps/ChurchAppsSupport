@@ -81,7 +81,7 @@ Nem toda informação precisa estar visível ao mesmo tempo. Você pode escolher
    O **Número de doador** vem desmarcado por padrão. Ative-o se a sua igreja numera seus contribuintes e clique no cabeçalho para ordenar por ele.
 3. A tabela é atualizada imediatamente de acordo com as suas escolhas. Clique em **Concluído** (ou **Fechar**) para fechar a caixa de diálogo **Selecionar colunas**. O B1 lembra suas colunas neste dispositivo.
 
-### Exibir campos personalizados como colunas
+### Exibir campos personalizados como colunas {#showing-custom-fields-as-columns}
 
 O seletor de colunas tem duas abas: **Padrão** reúne as colunas nativas listadas acima, e **Personalizadas** reúne os [Campos personalizados](../settings/custom-fields.md) da sua igreja, junto com as perguntas de quaisquer formulários de Pessoas. Marque um campo personalizado na aba **Personalizadas** para adicioná-lo como coluna, e o valor de cada pessoa para esse campo aparece na tabela. Os valores são exibidos da mesma forma que no perfil da pessoa — campos Sim/Não mostram *Sim* ou *Não*, campos de Múltipla escolha mostram o rótulo da opção, e datas são exibidas em formato curto. Pessoas sem valor para o campo mostram uma célula em branco.
 
@@ -99,7 +99,7 @@ Para mais detalhes sobre exportação, consulte [Exportar dados](./exporting-dat
 Para consultas mais avançadas — como encontrar todas as pessoas que não compareceram nos últimos três meses —, experimente o recurso [Pesquisa com IA](./ai-search.md), que permite pesquisar usando perguntas em linguagem natural.
 :::
 
-## Pesquisa avançada
+## Pesquisa avançada {#advanced-search}
 
 A Pesquisa avançada permite criar filtros precisos combinando condições. Abra-a clicando em **Avançado** abaixo da caixa de pesquisa na página Pessoas; em seguida, expanda uma categoria e marque os campos pelos quais deseja filtrar (você pode clicar no nome do campo ou na sua caixa de seleção), escolhendo um operador e um valor para cada um. As categorias incluem **Nomes**, **Dados demográficos** (incluindo **Série** e **Escola**), **Informações de contato**, **Membresia e grupos** (status de membresia, campus, data de cadastro, participação em grupos e categoria de grupo), **Atividade** (doações e presença) e **Campos personalizados**.
 

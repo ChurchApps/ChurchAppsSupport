@@ -36,7 +36,7 @@ Pinapatakbo ng ChurchApps ang mga donasyon sa modelong gateway-rail: pinapanatil
 └─────────────────────┬───────────────────────┘
                       │  save donations + fundDonations — dedup via eventLogs / transactionId
                       ▼
-                MySQL (giving schema)
+        SQLite (giving tables, church file)
 ```
 
 Tatlong prinsipyo ang nananatili sa buong stack:
@@ -109,7 +109,7 @@ Nagse-save ang admin ng credential ng gateway sa pamamagitan ng `POST /giving/ga
 
 ## Data model
 
-Ang giving schema (`Api/src/modules/giving/db/DatabaseTypes.ts`, mga model sa `models/`) ay isang MySQL schema na ina-access sa pamamagitan ng Kysely:
+Ang giving schema (`Api/src/modules/giving/db/DatabaseTypes.ts`, mga model sa `models/`) ay nakaimbak sa SQLite file ng bawat simbahan at ina-access sa pamamagitan ng Kysely (tingnan ang [Database](../api/database.md)):
 
 | Table | Papel |
 |-------|-------|

@@ -46,7 +46,7 @@ Depois que o doador resolver o problema -- atualizou o cartão no B1.church, ou 
 
 Somente ofertas cujo status ainda seja **Falhou** podem ser tentadas novamente, e somente por um gateway que suporte isso. Você não pode alterar o valor nem a forma de pagamento nesta página; a oferta recorrente do doador é editada no registro dele, em **Recorrente**.
 
-## O Que o Doador Recebe
+## O Que o Doador Recebe {#what-the-donor-receives}
 
 O B1 envia automaticamente um e-mail ao doador, usando o endereço de e-mail do registro dele, por isso normalmente você não precisa cobrar a primeira falha por conta própria:
 
@@ -64,7 +64,7 @@ Se o Stripe desistir após as próprias tentativas e cancelar a oferta recorrent
 Um [gatilho de fluxo de trabalho](../serving/workflows.md#triggers) de **Oferta recorrente · Criada** pode adicionar um doador a um quadro de acompanhamento quando ele configura uma nova programação, o que é um bom lugar para confirmar que uma oferta cancelada após repetidas falhas foi substituída.
 :::
 
-## Eventos de Gateway com Falha na Página de Lotes
+## Eventos de Gateway com Falha na Página de Lotes {#failed-gateway-events-on-the-batches-page}
 
 Separadamente das ofertas não pagas, o B1 mantém um registro de eventos com problemas informados pelo seu gateway de pagamento. Quando existem, um botão **Eventos com falha (2)** aparece no topo de **Doações > Lotes**; o número conta os eventos ainda não marcados como resolvidos. Clique nele para mostrar ou ocultar o painel **Doações com falha** abaixo da lista de lotes.
 

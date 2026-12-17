@@ -32,6 +32,8 @@ Hver rad viser elementets tittel (eller, for en oppgave uten tittel, personen de
 
 Når et varsel kommer om en oppgave eller et kort -- en ny tildeling, eller et nytt notat på et -- åpnes **My tasks** med det elementet allerede åpent når du trykker på det, enten i innboksen eller som pushvarsel. Hvis varselet gjelder en oppgave som ikke står på listen din, for eksempel en du har laget for noen andre, åpnes oppgaven i B1 Admin i stedet.
 
+Når et arbeidsflytkort er tilordnet deg, får du også en e-post med kortets detaljer og en knapp **Åpne kort** som tar deg til samme sted. Hvis du åpner en lenke til et kort som er tilordnet noen andre, åpnes kortet her når du har tillatelse til å se det.
+
 ## Arbeide med et kort
 
 Kort kommer fra arbeidsflytene menighetens ansatte har satt opp i B1 Admin (for eksempel en arbeidsflyt for oppfølging av besøkende). Trykk på et kort for å åpne det. Arket viser:
@@ -40,10 +42,11 @@ Kort kommer fra arbeidsflytene menighetens ansatte har satt opp i B1 Admin (for 
 - **Due** -- forfallsdatoen.
 - **Snoozed until** -- når du har utsatt det, datoen det kommer tilbake.
 - **About** -- personen kortet gjelder. Når katalogen deler den personen med deg, er navnet deres en lenke til [katalogprofilen](../community/member-directory.md).
+- **Tilordnet til** -- hvem kortet er tilordnet.
 - **Call** og **Email** -- personens mobilnummer og e-postadresse, når de er registrert og delt med deg. Trykk på nummeret for å ringe, eller på adressen for å starte en e-post.
 - **Created** -- når kortet ble laget.
 
-Ta deretter en handling:
+Velg deretter en handling. **Fullfør** og **Utsett** vises bare når kortet er tilordnet deg, eller du har tillatelse til å redigere oppgaver:
 
 - **Complete** -- fullfører kortet og lukker arket. Hvis menigheten din har satt opp navngitte utfall for dette steget (for eksempel **Reached** og **No answer**), vises en knapp for hvert utfall i stedet for **Complete**; trykk på den som passer, så går kortet videre deretter.
 - **Snooze** -- trykk på **1 day**, **3 days** eller **7 days** for å legge kortet til side. Det blir liggende i listen din merket **Snoozed** og viser **Snoozed until** med returdatoen.

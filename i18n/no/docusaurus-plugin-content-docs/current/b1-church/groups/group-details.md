@@ -30,7 +30,7 @@ Hvis du ikke er innlogget, ser du følgende:
 - **Ledere** -- Navnene på gruppens ledere (skjult når gruppen ikke har noen). Du kan trykke på en leders navn for å se profilen hans eller hennes.
 - **Kommende arrangementer** -- Opptil tre kommende arrangementer for gruppen, hver med tittel, dato, tid og beskrivelse, og en lenke **Meld deg på** når arrangementet har påmelding. Hvis gruppen ikke har kommende arrangementer, er denne seksjonen skjult.
 
-## Medlemsvisning (innlogget)
+## Medlemsvisning (innlogget) {#member-view-logged-in}
 
 Hvis du er innlogget, men ikke medlem av gruppen, ser du gruppens topptekst og seksjonen **Om**, sammen med alternativet for å bli med i gruppen (se [Bli med i en gruppe](#joining-a-group) nedenfor). Seksjonene som beskrives neste, vises når du er medlem.
 
@@ -165,7 +165,7 @@ Ledere kan også lese og skrive ut svarene:
 
 Utskriften har menighetens logo (**logoen for lys bakgrunn** angitt i B1 Admin, hvis en er lastet opp) og navn midtstilt øverst, deretter skjemanavnet, og så hver persons svar med navn og innsendingsdato som overskrift. Ledere kan lese svarene, men kan ikke endre dem eller redigere skjemaet. Trykk **Alle skjemaer** for å gå tilbake til listen.
 
-## Bli med i en gruppe
+## Bli med i en gruppe {#joining-a-group}
 
 Når du er innlogget og ikke er medlem ennå, vises en knapp for å bli med på gruppens detaljside. Knappens tekst avhenger av gruppens påmeldingsregler:
 

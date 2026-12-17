@@ -110,16 +110,9 @@ A equipe da igreja pede a aprovação com o botão **Solicitar análise** na jan
 
 ## Migrações do banco de dados {#database-migrations}
 
-O fluxo de trabalho **Deploy Prod** aplica as migrações pendentes por conta própria. Os bancos de dados hospedados só aceitam conexões de dentro da rede da Api, então um runner do GitHub não consegue alcançá-los; em vez disso, logo após o `serverless deploy`, o fluxo invoca a função Lambda `migrate` da Api (`api-Prod-migrate`), que executa as migrações pendentes de cada módulo com o mesmo runner desta aba e faz a implantação falhar se algum módulo der erro ou for recusado. **Rollback Prod** reverte apenas o código da Lambda; as migrações já aplicadas continuam aplicadas. A aba **Migrações do banco de dados** serve para verificar a situação, executar o que uma implantação não executou (por exemplo, no ambiente de demonstração, cuja implantação não migra) e fazer a linha de base de módulos sem histórico. (Instalações Docker auto-hospedadas ainda executam as migrações automaticamente quando o contêiner da Api inicia.)
+A aba **Migrações do banco de dados** não tem mais nada para gerenciar. A Api armazena seus dados em arquivos SQLite e os atualiza sozinha (veja [Alterações de esquema](/docs/developer/api/database#schema-changes)). A aba mostra o ambiente atual, uma tabela vazia e **Todos os módulos estão atualizados.**, e **Executar migrações pendentes** permanece desativado.
 
-A aba mostra o ambiente atual e uma linha por módulo (membership, attendance, giving etc.), com a situação, o número de migrações aplicadas e pendentes e a última aplicada.
-
-- **Executar migrações pendentes** aplica todas as migrações pendentes, um módulo por vez, em ordem. Ele para na primeira falha e mostra o que foi aplicado em cada módulo.
-- Um módulo marcado como **Sem histórico** tem um banco de dados anterior ao acompanhamento de migrações. Ele nunca é executado automaticamente, porque isso reexecutaria migrações antigas de dados sobre tabelas em produção. Clique em **Verificar esquema** nesse módulo. A Api compara as tabelas, colunas e índices que cada migração cria com o banco de dados ativo e marca cada migração como **Já aplicada**, **Ausente**, **Parcialmente aplicada** ou **Somente dados**. A verificação não altera nada.
-- Nos resultados da verificação, **Registrar como já aplicada** grava as migrações detectadas no histórico de migrações sem executá-las (após uma confirmação). Tudo até a última migração **Já aplicada** é registrado, incluindo as **Somente dados** nesse intervalo; as **Ausentes** continuam pendentes e podem então ser executadas normalmente com **Executar migrações pendentes**.
-- Uma migração **Parcialmente aplicada** bloqueia o registro. Se for seguro executá-la novamente (leia-a antes), marque **Executar novamente** para que ela fique pendente e rode de novo desde o início.
-
-O painel de Administração do servidor e a CLI (`yarn migrate:up`) usam o mesmo migrador Kysely e a mesma tabela `kysely_migration`, então sempre concordam sobre o que foi aplicado. Os endpoints de apoio são `GET /membership/serverHealth/migrations`, `POST /membership/serverHealth/migrations/:module/run`, `GET .../:module/detect` e `POST .../:module/baseline`, todos somente para Server.Admin.
+O texto no topo da aba, que manda executar migrações aqui depois de uma versão, não se aplica mais. `GET /membership/serverHealth/migrations` ainda responde, com uma lista `modules` vazia. As rotas que executavam, detectavam ou registravam migrações foram removidas.
 
 ## Páginas relacionadas
 

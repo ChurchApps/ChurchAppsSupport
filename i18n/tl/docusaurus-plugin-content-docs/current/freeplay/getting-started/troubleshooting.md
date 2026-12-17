@@ -22,7 +22,7 @@ Lumalabas ang screen na ito sa [Plan Mode](../plan-mode/index.md) kapag hindi ma
 I-download ang content ng linggo habang may magandang koneksyon ang gusali. Lahat ng na-download mo ay mapapatugtog nang walang internet sa Linggo. Tingnan ang [Downloads and Storage](./downloads-and-storage.md).
 :::
 
-## "Video failed to load" o "Image failed to load"
+## "Video failed to load" o "Image failed to load" {#video-failed-to-load-or-image-failed-to-load}
 
 Habang nagpe-playback, ang file na hindi mabuksan ay nagpapakita ng mensaheng ito kasunod ng **Skipping to next item...** sa loob ng ilang segundo, at pagkatapos ay kusang lumilipat ang FreePlay. Ang video na hindi nagsimula sa loob ng 15 segundo ay tinatrato sa parehong paraan.
 
@@ -81,7 +81,7 @@ May nag-unpair sa screen sa FreePlay Admin, o inalis ang pairing nito. I-pair it
 - Ang TV na naka-pair sa kalendaryo ay laging nagbubukas sa scheduled player, at bumabalik doon tuwing babalik ang FreePlay sa foreground. Para mag-browse ng content sa halip, pindutin ang **Select** sa player at piliin ang **Browse Content**. Tingnan ang [Scheduled Playback on the TV](../scheduled-mode/scheduled-playback.md)
 - Ang TV na hindi naka-pair ay nagbubukas sa library ng unang nakakonektang provider, o sa screen na **Providers** kapag walang nakakonekta
 
-## Paghahanap ng Bersyon ng FreePlay
+## Paghahanap ng Bersyon ng FreePlay {#finding-your-freeplay-version}
 
 Maaaring itanong ng support kung aling bersyon ng FreePlay ang pinapatakbo ng isang TV. Buksan ang **Settings > Providers**. Makikita ang bersyon sa kanang-itaas ng screen na **Providers**, halimbawa **v1.5.1**. Sa Plan Mode, ipinapakita rin ito ng screen ng pag-download ng plan. Para sa TV na naka-pair sa kalendaryo, inililista ng FreePlay Admin ang **App version** sa seksyong **Device** ng screen.
 

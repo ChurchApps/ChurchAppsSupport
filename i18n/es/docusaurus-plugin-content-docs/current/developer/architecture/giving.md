@@ -36,7 +36,7 @@ ChurchApps procesa las donaciones con un modelo de pasarela: la iglesia conserva
 └─────────────────────┬───────────────────────┘
                       │  guarda donations + fundDonations — deduplicación mediante eventLogs / transactionId
                       ▼
-                MySQL (esquema giving)
+        SQLite (giving tables, church file)
 ```
 
 Tres principios se cumplen en toda la pila:
@@ -109,7 +109,7 @@ Un administrador guarda las credenciales de la pasarela mediante `POST /giving/g
 
 ## Modelo de datos
 
-El esquema giving (`Api/src/modules/giving/db/DatabaseTypes.ts`, modelos en `models/`) es un esquema MySQL accedido mediante Kysely:
+El esquema de donaciones (`Api/src/modules/giving/db/DatabaseTypes.ts`, modelos en `models/`) se guarda en el archivo SQLite de cada iglesia y se accede a él mediante Kysely (consulte [Base de datos](../api/database.md)):
 
 | Tabla | Función |
 |-------|---------|

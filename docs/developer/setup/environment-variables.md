@@ -65,7 +65,7 @@ The staging environment (`api.staging.churchapps.org`, `api.staging.lessons.chur
 
 ### Option 2: Local API
 
-Run the Api project on your machine. Requires MySQL 8.0+ with databases created for each module. See the [API local setup](../api/local-setup.md) guide.
+Run the Api project on your machine. It creates its own SQLite database, so there is nothing else to install. See the [API local setup](../api/local-setup.md) guide.
 
 ```bash
 # Base URL pattern
@@ -84,37 +84,49 @@ http://localhost:8084/doing
 
 ## API Environment Variables
 
-The core **Api** project (`.env.sample`) has the most configuration. Here are the key variables:
+The core **Api** project runs locally with no configuration. `.env.sample` lists the optional settings. `yarn dev` does not read a `.env` file, so export the ones you need in your shell before you start it. Here are the key variables:
 
 ### Shared Settings
 
 | Variable | Description | Example |
 |----------|-------------|---------|
-| `ENVIRONMENT` | Runtime environment | `dev` |
 | `SERVER_PORT` | HTTP port for the local dev server | `8084` |
-| `ENCRYPTION_KEY` | 192-bit encryption key for sensitive data | `aSecretKeyOfExactly192BitsLength` |
-| `JWT_SECRET` | Secret for signing JSON Web Tokens | `jwt-secret-dev` |
-| `FILE_STORE` | Where to store uploaded files (`disk` or `s3`) | `disk` |
 | `CORS_ORIGIN` | Allowed CORS origins (`*` for local dev) | `*` |
 
-### Database Connection
+The API generates its JWT secret and encryption key the first time it starts and keeps them with its data. Uploaded files are stored on disk.
 
-A single base URL points the API at MySQL. The API derives one database per module (`/membership`, `/attendance`, `/content`, `/giving`, `/messaging`, `/doing`, `/reporting`) from this base.
+### Database Storage
 
-| Variable | Example |
-|----------|---------|
-| `API_DATABASE_URL` | `mysql://root:password@localhost:3306` |
+The database needs no settings for local development. The files are in `.storage/development` inside the Api folder (see [Database](../api/database.md)).
 
-:::tip
-Update `root:password` with your actual MySQL credentials. Each per-module database must exist before running the API. Use `npm run initdb` to create the schema for all modules, or `npm run initdb:membership` for a single module.
+On a server you host yourself, these choose where the data goes:
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `API_SQLITE_HOME` | Folder for the database files | `/data` |
+| `API_KEYS_DIR` | Folder for the generated keys | `/keys` |
+
+Don't set these two for `yarn dev`, which refuses to start with them.
+
+:::warning
+MySQL is no longer supported. The API won't start while `DATABASE_URL`, a `*_CONNECTION_STRING` variable, or a variable starting with `MYSQL_` is set.
 :::
 
 ### WebSocket Settings
 
 | Variable | Description | Example |
 |----------|-------------|---------|
-| `SOCKET_PORT` | Port for the WebSocket server | `8087` |
-| `SOCKET_URL` | WebSocket URL for clients to connect | `ws://localhost:8087` |
+| `SOCKET_URL` | WebSocket URL for clients to connect | `ws://localhost:8084` |
+
+WebSocket connections share the HTTP port. The web apps still look for a local WebSocket on port `8087`, so when you run one against a local API, point it at `8084` or chat and other live features won't connect:
+
+```bash
+# B1Admin (with REACT_APP_STAGE=dev)
+REACT_APP_MESSAGING_API_SOCKET=ws://localhost:8084
+
+# B1App
+NEXT_PUBLIC_MESSAGING_API_SOCKET=ws://localhost:8084
+```
 
 ---
 

@@ -63,7 +63,7 @@ Tilgjengelige B1-felt inkluderer:
 - Email, Home Phone, Mobile Phone, Work Phone
 - Address Line 1, Address Line 2, City, State, Zip Code
 - Birth Date, Anniversary, Gender, Marital Status, Membership Status
-- Household/Family Name
+- Household/Family Name — personer med samme verdi her plasseres i samme husstand. Koble denne kolonnen hvis du vil at familier skal holdes sammen; det er ikke nok at personer deler etternavn, og alle uten verdi får sin egen husstand
 - Group Name — tilordner personen til en gruppe etter navn
 - **Custom Field (match by name)** — lagrer kolonnen i et av menighetens [egendefinerte personfelt](../settings/custom-fields.md). En boks **B1 field name** vises, forhåndsutfylt med kolonneoverskriften. Endre den til feltets navn nøyaktig slik det står i B1 (store og små bokstaver har ingen betydning).
 - **Form Answer (custom field)** — lagrer kolonnens verdi som et egendefinert felt knyttet til personens post. Hvis du bruker dette alternativet, blir du bedt om å gi skjemaet et navn.
@@ -102,6 +102,9 @@ Velg hvor du vil at dataene skal havne:
 - **B1 Export Zip** — Laster ned dataene dine som en zip-fil i B1-format, som senere kan gjenopprettes med **B1 Import Zip**. Godt for sikkerhetskopier.
 - **Breeze Export Zip** — Konverterer dataene dine til Breeze-format.
 - **Planning Center Zip** — Konverterer dataene dine til Planning Center-format.
+- **Tithe.ly Export** og **CCB / Pushpay Export** — Konverter dataene dine til formatet disse systemene bruker.
+
+En gave som er fordelt på flere fond, skrives som én rad per fond i Breeze-, Tithe.ly- og CCB / Pushpay-filene, hver med beløpet for det fondet.
 
 :::warning
 Kilden og målet kan ikke være samme format. Hvis de er like, advarer verktøyet deg for å forhindre utilsiktet duplisering.
@@ -128,6 +131,8 @@ Når målet er **B1 Database**, har fremdriftskortet tittelen **Import Progress*
 :::info
 Ved gjenoppretting av en **B1 Import Zip** hoppes poster som peker på noe som ikke lenger finnes i filen over, i stedet for at importen stopper. Dette gjelder gruppemedlemskap for personer eller grupper som ikke finnes i zip-filen, oppmøte for slettede grupper eller personer, og koblinger mellom grupper og slettede gudstjenestetidspunkter. Oppmøtesamlinger som aldri var knyttet til et gudstjenestetidspunkt, gjenopprettes likevel. Tilsvarende, når du eksporterer, utelates et bilde som ikke kan lastes ned eller leses, slik at steget **Photos** fortsetter.
 :::
+
+Hvis et trinn mislykkes, stopper overføringen der. For en import forteller meldingen deg at noen poster kan være lagret, og hvilken batch du bør sjekke. Se på denne batchen under **Innstillinger > Batcher** i B1 Admin, og angre den hvis det er nødvendig, før du kjører importen på nytt. Ellers kan du få personer eller gaver inn to ganger.
 
 :::warning
 Lukk ikke nettleseren mens overføringen pågår. Vent til alle steg viser som fullført.
@@ -194,3 +199,5 @@ Når overføringen er ferdig, bruk noen minutter på å kontrollere dataene dine
 Hvis du oppdager problemer, kan du redigere enkeltprofiler fra People-siden. Du kan også kjøre overføringsverktøyet på nytt for å [eksportere dataene dine](exporting-data.md) som en sikkerhetskopi.
 
 Hvis selve importen gikk galt – feil fil, en kolonne som er koblet feil, eller personer som kom inn to ganger – kan du angre hele importen innen 30 dager. Hver import til **B1-databasen** blir lagret som en batch med navnet *Import from `<source>` `<date>`* under **Settings > Batches** i B1 Admin. Klikk **Undo** på den for å fjerne alt importen opprettet, rett deretter opp filen og kjør importen på nytt. Poster som noen har endret etter importen, blir værende. Se [Batcher](../settings/batches.md).
+
+Mens resultatene av en import fortsatt vises på skjermen, har B1 Transfer også en knapp **Angre import**, som sletter postene importen opprettet, inkludert alle du har redigert siden. Hvis B1 ikke kan bekrefte at noen av dem ble slettet, sier verktøyet hvor mange. Klikk **Angre import** igjen for å prøve på nytt bare for disse.

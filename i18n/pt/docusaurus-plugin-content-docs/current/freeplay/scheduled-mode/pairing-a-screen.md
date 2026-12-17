@@ -62,7 +62,7 @@ Você pode mudar o modo de uma tela depois, em **Editar** na [página Telas](./m
 
 O código da tela **Conectar esta tela a um calendário** também funciona no B1 Admin. Se você o digitar lá e escolher um tipo de plano em **Mostrar planos de**, a TV segue esse tipo de plano no [Modo Plano](../plan-mode/index.md) em vez de um calendário. Veja [Conectando seu dispositivo](../plan-mode/device-pairing.md).
 
-## Alterando ou desconectando pela TV
+## Alterando ou desconectando pela TV {#changing-or-unpairing-from-the-tv}
 
 Depois que a TV estiver conectada, a linha **Conectar a um calendário** em **Configurações** mostra o nome do calendário que ela segue. Selecione a linha para abrir a janela **Esta tela segue** (por exemplo **Esta tela segue Lobby**), que tem três opções:
 

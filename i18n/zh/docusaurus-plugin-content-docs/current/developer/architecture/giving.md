@@ -36,7 +36,7 @@ ChurchApps 的奉献功能采用网关通道（gateway-rail）模型：教会使
 └─────────────────────┬───────────────────────┘
                       │  保存 donations + fundDonations —— 通过 eventLogs / transactionId 去重
                       ▼
-                MySQL（giving 架构）
+        SQLite (giving tables, church file)
 ```
 
 整个技术栈遵循三项原则：
@@ -109,7 +109,7 @@ Paystack 与其他服务商的不同之处在于，资金在 GivingApi 介入之
 
 ## 数据模型
 
-giving 架构（`Api/src/modules/giving/db/DatabaseTypes.ts`，模型位于 `models/`）是通过 Kysely 访问的 MySQL 架构：
+giving 架构（`Api/src/modules/giving/db/DatabaseTypes.ts`，模型位于 `models/`）保存于每间教会的 SQLite 文件中，并通过 Kysely 访问（参见[数据库](../api/database.md)）：
 
 | 数据表 | 作用 |
 |-------|------|

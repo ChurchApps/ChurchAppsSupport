@@ -86,7 +86,7 @@ B1-eksport-zipen er en fullstendig sikkerhetskopi av kirkedataene dine. Den inne
 - egendefinerte felt og verdiene deres
 - lagrede personlister
 
-Hvis et personbilde ikke kan lastes ned eller leses under eksporten, hoppes bildet over, og eksporten fortsetter uten det.
+Hvis et personbilde ikke kan lastes ned eller leses under eksporten, hoppes bildet over, og eksporten fortsetter uten det. Hvis en annen del av dataene dine ikke kan leses, viser B1 Transfer en feilmelding i stedet for å lage en ufullstendig sikkerhetskopi.
 
 For å gjenopprette den velger du **B1-import-zip** som kilde og **B1-database** som mål (se [Importere data](./importing-data.md)). Husstander, kontakter for henting og lagrede lister gjenskapes sammen med personene. Filtrene for lagrede lister peker til de gjenopprettede gruppene, fondene, kampusene og egendefinerte feltene.
 :::

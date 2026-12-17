@@ -37,7 +37,7 @@ Si le parent a perdu l'étiquette de retrait ou s'est enregistré sans en imprim
 
 Si personne du foyer n'est enregistré, le kiosque affiche **Personne de ce foyer n'est enregistré pour le moment.** Tapez **Nouvelle recherche** pour réessayer, ou **Entrer un code** pour revenir au clavier de code.
 
-Si un code est mal saisi, le kiosque affiche **Aucun enregistrement actif ne correspond à ce code. Veuillez réessayer.** et vide le champ ; un problème de connexion affiche **Impossible de rechercher ce code. Veuillez réessayer.** Le clavier de code n'offre que les caractères qu'un code peut contenir (chiffres 2 à 9 et consonnes), de sorte qu'un code ne peut jamais comporter de voyelle, ni de 0 ou de 1.
+Si un code est mal saisi, le kiosque affiche **Aucun enregistrement actif ne correspond à ce code. Veuillez réessayer.** et vide le champ ; un problème de connexion affiche **Impossible de rechercher ce code. Veuillez réessayer.** Vous voyez ce même message, pour un code ou pour un nom, lorsque le kiosque ne peut pas charger la liste de retrait du foyer ou l'un des enfants. Il s'arrête là afin qu'aucun enfant marqué **Non autorisé** ne soit manqué. Réessayez et, si le problème persiste, recherchez la famille dans B1 Admin et suivez la procédure de sécurité des enfants de votre église. Le clavier de code n'offre que les caractères qu'un code peut contenir (chiffres 2 à 9 et consonnes), de sorte qu'un code ne peut jamais comporter de voyelle, ni de 0 ou de 1.
 
 :::warning
 La recherche d'une famille par nom contourne la correspondance du code de sécurité. Suivez donc la procédure de sécurité des enfants de votre église, comme vérifier une pièce d'identité ou confirmer la personne auprès de la liste de prise en charge de confiance du foyer, avant de faire partir des enfants de cette façon.
@@ -79,6 +79,8 @@ Si l'église n'a pas de fournisseur de texte, le kiosque affiche **Aucun fournis
 ## Réimprimer les étiquettes {#reprinting-labels}
 
 Si une étiquette de nom ou une étiquette de retrait est perdue ou endommagée, le personnel d'une station avec personnel peut réimprimer les étiquettes de la famille depuis l'écran de départ : entrez le code de sécurité (ou retrouvez la famille par nom), puis tapez **Réimprimer les étiquettes**. La réimpression utilise la même imprimante, les mêmes modèles d'étiquette et le même code de sécurité que l'enregistrement d'origine, et le kiosque confirme avec **Étiquettes envoyées à l'imprimante**. Si les groupes de la famille n'impriment pas d'étiquettes, il affiche **Aucune étiquette à imprimer.**
+
+Lorsque vous retrouvez une famille par son nom et que les enfants ont été enregistrés à des moments différents, chaque étiquette conserve le code de son propre enregistrement. **Réimprimer les étiquettes** est désactivé si l'un des enregistrements affichés n'a pas de code de sécurité à 4 caractères.
 
 ## Diffusion d'urgence {#emergency-broadcast}
 

@@ -33,7 +33,7 @@ Kapag walang nakaiskedyul, tumutugtog ang mga screen ng kalendaryo ng **default 
 
 Maaari pa ring mag-play ng service plan ang entry sa kalendaryo. Piliin ang uri ng plan sa ilalim ng **Service plans** kapag nagdagdag ka ng event, at ang screen ay magpe-play ng plan ng linggong iyon mula sa B1 Admin. Kasama rito ang mga aralin ng GO! Curriculum, kahit ang mga na-customize mo sa plan. Ginagamit ng screen ang login ng GO! Curriculum na naka-link sa ministry ng uri ng plan sa B1 Admin, o ang koneksyon ng GO! Curriculum ng simbahan kung walang nakalaan sa ministry.
 
-## Pagsisimula
+## Pagsisimula {#getting-started}
 
 Hangga't hindi mo nagagawa ang bawat isa sa mga ito, ipinapakita ng pahinang **Screens** ang checklist na **Get started** na may link para sa bawat hakbang:
 

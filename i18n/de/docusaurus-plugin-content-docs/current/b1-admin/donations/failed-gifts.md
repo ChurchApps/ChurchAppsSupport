@@ -46,7 +46,7 @@ Sobald der Spender das Problem behoben hat — er hat seine Karte in B1.church a
 
 Nur Gaben mit noch dem Status **Failed** lassen sich erneut versuchen, und nur über ein Gateway, das dies unterstützt. Betrag oder Zahlungsmethode können Sie auf dieser Seite nicht ändern; die wiederkehrende Gabe des Spenders selbst bearbeiten Sie in seinem Personendatensatz unter **Recurring**.
 
-## Was der Spender erhält
+## Was der Spender erhält {#what-the-donor-receives}
 
 B1 schreibt dem Spender automatisch an die E-Mail-Adresse seines Personendatensatzes, sodass Sie dem ersten Fehlschlag in der Regel nicht selbst nachgehen müssen:
 
@@ -64,7 +64,7 @@ Bricht Stripe nach seinen eigenen Wiederholungsversuchen die wiederkehrende Gabe
 Ein [Workflow-Auslöser](../serving/workflows.md#triggers) **Recurring gift · Created** kann einen Spender auf einer Nachfass-Liste ergänzen, sobald er einen neuen Zeitplan einrichtet. Das ist eine gute Möglichkeit zu prüfen, ob eine nach wiederholten Fehlschlägen abgebrochene Gabe ersetzt wurde.
 :::
 
-## Fehlgeschlagene Gateway-Ereignisse auf der Seite Batches
+## Fehlgeschlagene Gateway-Ereignisse auf der Seite Batches {#failed-gateway-events-on-the-batches-page}
 
 Getrennt von den fehlgeschlagenen Gaben führt B1 ein Protokoll von Problemereignissen, die Ihr Zahlungs-Gateway meldet. Sind welche vorhanden, erscheint oben auf **Donations > Batches** die Schaltfläche **Failed events (2)**; die Zahl zählt die Ereignisse, die noch nicht als gelöst markiert sind. Ein Klick blendet das Panel **Failed Donations** unter der Stapelliste ein oder aus.
 

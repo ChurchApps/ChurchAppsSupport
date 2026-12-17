@@ -51,7 +51,7 @@ Os dados de cartão de crédito e conta bancária são transmitidos diretamente 
 
 ### 3.3 Segregação de Dados
 
-Os dados são distribuídos entre seis bancos de dados independentes (Associação, Doações, Presença, Mensagens, Fazendo, Conteúdo). O comprometimento de um banco de dados não expõe dados dos outros. Por exemplo, o banco de dados de Doações contém valores e datas de doações, mas não os nomes ou informações de contato dos doadores (armazenados em Associação).
+Os dados de cada igreja são armazenados em seu próprio arquivo de banco de dados, separado do de todas as outras igrejas. Um banco de dados compartilhado guarda as contas de login (com senhas com hash), a lista de igrejas e a quais igrejas cada login pertence. O arquivo de uma igreja reúne os registros de membresia, doações, presença, mensagens, tarefas e conteúdo dessa igreja.
 
 ### 3.4 Minimização de Dados
 
@@ -64,7 +64,7 @@ Os dados são distribuídos entre seis bancos de dados independentes (Associaç�
 O ChurchApps fornece ferramentas técnicas que permitem às igrejas cumprir pedidos de titulares de dados:
 
 - **Acesso e Portabilidade:** Exportação completa de dados em formato JSON legível por máquina.
-- **Exclusão:** Anonimização em todos os seis bancos de dados, substituindo dados pessoais por valores genéricos enquanto preserva registros agregados necessários para relatórios financeiros.
+- **Exclusão:** Anonimização em todos os módulos, substituindo dados pessoais por valores genéricos enquanto preserva registros agregados necessários para relatórios financeiros.
 - **Restrição:** O status de associação inativa exclui indivíduos de pesquisa, diretório, relatórios e mensagens enquanto retém seu registro.
 - **Retificação:** Membros e administradores podem editar informações pessoais através da aplicação.
 
@@ -89,7 +89,7 @@ O risco aos titulares de dados desta transferência internacional é avaliado co
 - Cláusulas Contratuais Padrão como mecanismo legal de transferência
 - Criptografia em trânsito e em repouso
 - Controles de acesso rigorosos com apenas dois indivíduos autorizados
-- Segregação de dados em bancos de dados independentes
+- Um arquivo de banco de dados separado para cada igreja
 - Nenhum armazenamento de detalhes de contas financeiras
 - Baixa sensibilidade e baixo valor de inteligência dos dados processados
 - Ferramentas técnicas para exercer todos os direitos do titular de dados

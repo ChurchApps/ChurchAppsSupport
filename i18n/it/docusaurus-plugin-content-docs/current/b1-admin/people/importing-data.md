@@ -63,7 +63,7 @@ I campi di B1 disponibili includono:
 - Email, Telefono di casa, Cellulare, Telefono di lavoro
 - Indirizzo riga 1, Indirizzo riga 2, Città, Stato/Provincia, CAP
 - Data di nascita, Anniversario, Sesso, Stato civile, Stato di appartenenza
-- Nome della famiglia
+- Nome della famiglia — le persone con lo stesso valore qui vengono inserite nello stesso nucleo familiare. Mappa questa colonna se vuoi che le famiglie restino unite; condividere un cognome non basta, e chi non ha un valore ottiene un nucleo familiare proprio
 - Nome del gruppo — assegna la persona a un gruppo tramite il nome
 - **Campo personalizzato (corrispondenza per nome)** — salva la colonna in uno dei [campi personalizzati delle persone](../settings/custom-fields.md) della tua chiesa. Compare una casella **Nome del campo B1**, precompilata con l'intestazione della colonna. Modificala con il nome del campo esattamente come appare in B1 (le maiuscole non contano).
 - **Risposta a modulo (campo personalizzato)** — salva il valore di quella colonna come campo personalizzato collegato al record della persona. Se usi questa opzione, ti verrà chiesto di dare un nome al modulo.
@@ -102,6 +102,9 @@ Seleziona dove vuoi che vadano i dati:
 - **Zip di esportazione B1** — Scarica i tuoi dati come file zip nel formato B1, che potrà essere ripristinato in seguito con **Zip di importazione B1**. Ottimo per i backup.
 - **Zip di esportazione Breeze** — Converte i tuoi dati nel formato Breeze.
 - **Zip di Planning Center** — Converte i tuoi dati nel formato Planning Center.
+- **File di esportazione Tithe.ly** e **File di esportazione CCB / Pushpay** — Converti i tuoi dati nel formato usato da questi sistemi.
+
+Un'offerta suddivisa tra più fondi viene scritta come una riga per fondo nei file Breeze, Tithe.ly e CCB / Pushpay, ciascuna con l'importo di quel fondo.
 
 :::warning
 L'origine e la destinazione non possono essere dello stesso formato. Se coincidono, lo strumento ti avvisa per evitare duplicazioni accidentali.
@@ -128,6 +131,8 @@ Quando la destinazione è **Database B1**, la scheda di avanzamento si intitola 
 :::info
 Quando ripristini uno **Zip di importazione B1**, i record che puntano a qualcosa non più presente nel file vengono saltati invece di interrompere l'importazione: appartenenze ai gruppi di persone o gruppi che non sono nello zip, presenze per gruppi o persone eliminati, e collegamenti tra gruppi e orari di servizio eliminati. Le sessioni di presenza che non erano mai state collegate a un orario di servizio vengono comunque ripristinate. Allo stesso modo, durante l'esportazione una foto che non può essere scaricata o letta viene omessa, così il passaggio **Foto** prosegue.
 :::
+
+Se un passaggio fallisce, il trasferimento si interrompe lì. Per un'importazione, il messaggio ti indica che alcuni record potrebbero essere stati salvati e quale batch controllare. Controlla quel batch in **Impostazioni > Batch** in B1 Admin e, se necessario, annullalo prima di eseguire di nuovo l'importazione. Altrimenti potresti importare persone o donazioni due volte.
 
 :::warning
 Non chiudere il browser mentre il trasferimento è in corso. Attendi finché tutti i passaggi non risultano completati.
@@ -194,3 +199,5 @@ Al termine del trasferimento, dedica qualche minuto a verificare i dati:
 Se noti dei problemi, puoi modificare le singole schede dalla pagina Persone. Puoi anche eseguire di nuovo lo strumento di trasferimento per [esportare i tuoi dati](exporting-data.md) come backup.
 
 Se l'importazione stessa è andata storta -- il file sbagliato, una colonna associata male, persone registrate due volte -- puoi annullare l'intera importazione entro 30 giorni. Ogni importazione nel **Database B1** viene registrata come lotto dal nome *Importazione da `<origine>` `<data>`* in **Impostazioni > Lotti** di B1 Admin; fai clic su **Annulla** per rimuovere tutto ciò che l'importazione ha creato, poi correggi il file ed esegui di nuovo l'importazione. I record modificati da qualcuno dopo l'importazione vengono lasciati al loro posto. Vedi [Lotti](../settings/batches.md).
+
+Mentre i risultati di un'importazione sono ancora visualizzati, B1 Transfer offre anche un pulsante **Annulla importazione** che elimina i record creati dall'importazione, compresi quelli che nel frattempo hai modificato. Se B1 non riesce a confermare che alcuni di essi sono stati eliminati, lo strumento indica quanti sono. Fai clic di nuovo su **Annulla importazione** per riprovare solo su quelli.

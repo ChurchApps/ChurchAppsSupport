@@ -51,7 +51,7 @@ Kredittkort- og bankkontodata overføres direkte fra brukerens nettleser til Str
 
 ### 3.3 Dataaggregering
 
-Data distribueres over seks uavhengige databaser (medlemskap, giver, oppmøte, meldinger, gjøring, innhold). Kompromiss av en database utsetter ikke data fra de andre. For eksempel inneholder giverdatabasen donasjonbeløp og datoer, men ikke navn eller kontaktinformasjon for givere (lagret i medlemskap).
+Hver menighets data lagres i sin egen databasefil, adskilt fra alle andre menigheters. En felles database holder innloggingskontoer (med hashede passord), listen over menigheter og hvilke menigheter hver innlogging tilhører. En menighets fil holder menighetens medlemskap-, giving-, oppmøte-, meldings-, oppgave- og innholdsposter samlet.
 
 ### 3.4 Dataminimalisering
 
@@ -64,7 +64,7 @@ Data distribueres over seks uavhengige databaser (medlemskap, giver, oppmøte, m
 ChurchApps gir tekniske verktøy som gjør det mulig for kirker å oppfylle forespørsler fra datasubjekter:
 
 - **Tilgang og portabilitet:** Full dataeksport i maskinlesbart JSON-format.
-- **Sletting:** Anonymisering på tvers av alle seks databaser, og erstat personopplysninger med generiske verdier samtidig som du bevarer samleregister som kreves for finansiell rapportering.
+- **Sletting:** Anonymisering på tvers av alle moduler, og erstatt personopplysninger med generiske verdier samtidig som du bevarer samleregister som kreves for finansiell rapportering.
 - **Restriksjon:** Inaktiv medlemskapsstatus ekskluderer individer fra søk, katalog, rapporter og meldinger mens du beholder deres post.
 - **Retting:** Medlemmer og administratorer kan redigere personopplysninger gjennom applikasjonen.
 
@@ -89,7 +89,7 @@ Risikoen for datasubjekter fra denne internasjonale overføringen vurderes som *
 - Standardkontraktuelle klausuler som juridisk overføringsmekanisme
 - Kryptering under transport og i hvile
 - Strenge tilgangskontroller med bare to autoriserte individer
-- Dataaggregering på tvers av uavhengige databaser
+- Én egen databasefil for hver menighet
 - Ingen lagring av finansielle kontoopplysninger
 - Lav sensitivitet og lav etterretningsverdi av dataene som behandles
 - Tekniske verktøy for å utøve alle datasubjektsrettigheter

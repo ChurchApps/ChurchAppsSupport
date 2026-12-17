@@ -56,7 +56,7 @@ FreePlay हर बार ऐप शुरू होने पर बैकग�
 - **The plan could not be loaded** के साथ **Make sure a plan is scheduled for this plan type** का अर्थ है कि B1 Admin में उस plan type के लिए कोई वर्तमान प्लान नहीं है। एक प्लान शेड्यूल करें, फिर **Try Again** चुनें।
 - **You're offline** (**Internet access is currently unavailable**) का अर्थ है कि TV इंटरनेट तक नहीं पहुँच सकता। यदि प्लान पहले डाउनलोड हुआ था, तो उसे फिर भी चलाने के लिए **Play Downloaded Content** दबाएँ। देखें [Troubleshooting FreePlay](../getting-started/troubleshooting.md#the-tv-says-youre-offline)।
 
-## B1.Church को प्रदाता के रूप में कनेक्ट करना
+## B1.Church को प्रदाता के रूप में कनेक्ट करना {#connecting-b1church-as-a-provider}
 
 B1.Church कंटेंट प्रदाता वही वर्तमान प्लान बिना पेयरिंग-कोड प्रवाह के देता है:
 

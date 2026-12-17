@@ -50,13 +50,13 @@ description: "B1 Admin और B1App में कार्यक्रम पं
 | `registrationPayments` | भुगतान खाता: एक पंजीकरण पर हर धन-गति के लिए एक पंक्ति | registrationId, gatewayId, provider, transactionId, method, amount, currency, **kind** (`charge` ऑनलाइन / `payment` स्टाफ़-दर्ज ऑफ़लाइन / `refund`), **status** (`succeeded`, या gateway रिफ़ंड चलते समय `pending`), personId |
 | `registrationCoupons` | प्रति इवेंट डिस्काउंट कोड | eventId, code, **discountType** (`percent` / `amount`), **value**, startDate, endDate, **minMembers**, **maxUses**, active |
 
-पंजीकरण सेटिंग्स `events` पंक्ति पर रहती हैं: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (bit, डिफ़ॉल्ट 1), **`allowPayLater`** (bit, डिफ़ॉल्ट 0), और **`confirmationMessage`** (nullable VARCHAR(2000), सादा पाठ)। आखिरी तीन `content/2026-11-24_registration_payment_options` और `content/2026-11-24_event_confirmation_message` माइग्रेशन में आए, `registrationTypes.depositAmount` (DECIMAL(10,2) NULL) के साथ। इवेंट में एक असंबंधित मुक्त-पाठ `location` (VARCHAR(255)) भी `content/2026-11-23_event_location` में जुड़ा।
+पंजीकरण सेटिंग्स `events` पंक्ति पर रहती हैं: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (bit, डिफ़ॉल्ट 1), **`allowPayLater`** (bit, डिफ़ॉल्ट 0), और **`confirmationMessage`** (nullable VARCHAR(2000), सादा पाठ)। आखिरी तीन नवंबर 2026 में आए, `registrationTypes.depositAmount` (nullable decimal) के साथ, और इवेंट पर एक असंबंधित मुक्त-पाठ `location`।
 
 नोट्स:
 
 - **कोई प्रतीक्षा सूची तालिका नहीं है।** प्रतीक्षा सूची के पक्ष `registrations` पंक्तियाँ हैं जिनका `status = 'waitlisted'` है; पूरा प्रतीक्षा सूची जीवनचक्र उस एक तालिका पर स्थिति संक्रमण है।
 - **कोई संग्रहीत काउंटर नहीं।** "Sold" / "used" गिनतियाँ (इवेंट क्षमता, प्रति-प्रकार क्षमता, प्रति-selection क्षमता, कूपन उपयोग) उन पंक्तियों पर correlated subqueries से गणना की जाती हैं जिनकी स्थिति `('pending','confirmed')` में है (`RegistrationTypeRepo.loadActiveWithUsage`, `RegistrationRepo.countActiveForEvent` / `countActiveForCoupon`)। इसलिए पंजीकरण रद्द करने से बिना किसी bookkeeping के क्षमता मुक्त होती है।
-- कीमतें MySQL DECIMAL कॉलम हैं (wire पर strings) जिन्हें मूल्य helper के भीतर `Number()` से बदला जाता है।
+- कीमतें decimal कॉलम हैं जिन्हें मूल्य helper के भीतर `Number()` से बदला जाता है।
 - **`amountPaid` खाते का शुद्ध योग है।** charges और ऑफ़लाइन भुगतान इसमें जोड़ते हैं, रिफ़ंड घटाते हैं, और देय शेष हमेशा `totalAmount − amountPaid` होता है (`RegistrationPaymentHelper.balanceDue`)। रिफ़ंड कभी `status` नहीं बदलते।
 
 ## REST सतह

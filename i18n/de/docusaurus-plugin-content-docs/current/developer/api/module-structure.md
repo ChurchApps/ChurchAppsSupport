@@ -132,7 +132,7 @@ const people = await repos.person.loadAll(churchId);
 
 ## Modulübergreifende Kommunikation {#cross-module-communication}
 
-Jedes Modul besitzt seine eigene Datenbank (siehe [Datenbank](./database.md)), und ein Modul fragt niemals direkt die Tabellen eines anderen Moduls ab. Wenn ein Modul Daten benötigt, die einem anderen gehören -- zum Beispiel wenn das Doing-Modul Personen aus Membership auflöst -- geschieht dies über das **Gateway** des besitzenden Moduls in `src/shared/modules/`:
+Jedes Modul besitzt seine eigenen Tabellen (siehe [Datenbank](./database.md)), und ein Modul fragt niemals direkt die Tabellen eines anderen Moduls ab. Wenn ein Modul Daten benötigt, die einem anderen gehören -- zum Beispiel wenn das Doing-Modul Personen aus Membership auflöst -- geschieht dies über das **Gateway** des besitzenden Moduls in `src/shared/modules/`:
 
 ```typescript
 import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
@@ -140,10 +140,10 @@ import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
 const people = await getMembershipModuleGateway().loadPeople(churchId, personIds);
 ```
 
-Jedes Gateway (`MembershipModuleGateway`, `GivingModuleGateway` und so weiter) ist ein TypeScript-Interface, das genau definiert, welche Operationen das besitzende Modul dem Rest der API zur Verfügung stellt. Das Interface ist der Vertrag: Die aktuellen Implementierungen lesen die Datenbank des besitzenden Moduls in-process, aber da Aufrufer nur von dem Interface abhängen, könnte eine Implementierung ausgetauscht werden -- zum Beispiel gegen eine, die HTTP-Aufrufe durchführt -- falls ein Modul jemals in einen separaten Dienst ausgelagert würde.
+Jedes Gateway (`MembershipModuleGateway`, `GivingModuleGateway` und so weiter) ist ein TypeScript-Interface, das genau definiert, welche Operationen das besitzende Modul dem Rest der API zur Verfügung stellt. Das Interface ist der Vertrag: Die aktuellen Implementierungen lesen die Tabellen des besitzenden Moduls in-process, aber da Aufrufer nur von dem Interface abhängen, könnte eine Implementierung ausgetauscht werden -- zum Beispiel gegen eine, die HTTP-Aufrufe durchführt -- falls ein Modul jemals in einen separaten Dienst ausgelagert würde.
 
 :::info
-Wenn die benötigten Daten in einem anderen Modul liegen und dessen Gateway keine passende Operation dafür bereitstellt, erweitern Sie das Gateway-Interface, anstatt direkt auf die Repositories oder die Datenbank des anderen Moduls zuzugreifen.
+Wenn die benötigten Daten in einem anderen Modul liegen und dessen Gateway dafür keine Operation bereitstellt, erweitern Sie das Gateway-Interface, anstatt auf die Repositories oder Tabellen des anderen Moduls zuzugreifen.
 :::
 
 ## Authentifizierung und Autorisierung
@@ -171,8 +171,8 @@ Rufen Sie immer `au.checkAccess()` auf, bevor Sie Datenoperationen durchführen.
 
 Die Klasse `Environment` verwaltet die Konfiguration über verschiedene Umgebungen hinweg:
 
-- **Lokale Entwicklung:** Liest aus der Datei `.env` im Projektstamm
-- **Bereitgestellte Umgebungen:** Liest aus dem AWS SSM Parameter Store
+- **Lokale Entwicklung und Selbst-Hosting:** Liest Umgebungsvariablen und erzeugt beim ersten Start eigene JWT- und Verschlüsselungsschlüssel
+- **Bereitgestellte Umgebungen:** Liest Umgebungsvariablen, die das Deploy-Skript aus dem AWS SSM Parameter Store einträgt
 
 ```typescript
 // Zugriff auf Umgebungsvariablen
@@ -184,23 +184,26 @@ Diese Abstraktion bedeutet, dass Ihr Code nicht wissen muss, woher die Konfigura
 
 ## Lambda-Funktionen
 
-Im Deployment auf AWS läuft die API als sechs Lambda-Funktionen:
+Wenn die API in AWS bereitgestellt wird, läuft sie als neun Lambda-Funktionen:
 
 | Funktion | Zweck |
 |----------|---------|
 | `web` | Verarbeitet alle HTTP-REST-API-Anfragen |
+| `mcpAuthorizer` | Prüft das Token bei `/mcp`-Anfragen |
 | `socket` | Verwaltet WebSocket-Verbindungen für Echtzeit-Funktionen |
 | `timer15Min` | Alle 30 Minuten geplant für E-Mail-Benachrichtigungen (der Name ist historisch bedingt) |
 | `timerMidnight` | Täglich geplant für Digest-E-Mails und Wartung |
 | `timerScheduledTasks` | Täglich geplant für fällige Automatisierungen und die Verarbeitung überfälliger Workflows |
 | `timerWebhooks` | Jede Minute geplant, um wartende ausgehende Webhooks zuzustellen |
+| `migrate` | Bestätigt, dass das SQLite-Verzeichnis konfiguriert ist |
+| `sesFeedback` | Verarbeitet E-Mail-Bounce- und Beschwerdemeldungen |
 
 :::info
-Lokal läuft die Funktion `web` auf Port 8084 und die Funktion `socket` auf Port 8087. Die Timer-Funktionen können während der Entwicklung manuell ausgelöst werden.
+Lokal verarbeitet ein Prozess HTTP- und WebSocket-Verbindungen auf Port 8084 und führt die Timer nach ihrem normalen Zeitplan aus. Um einen sofort auszuführen, beenden Sie den Entwicklungsserver und verwenden `yarn timer:30min`, `yarn timer:midnight` oder `yarn scheduled-tasks`.
 :::
 
 ## Verwandte Artikel
 
-- **[Datenbank](./database.md)** -- Verbindungszeichenfolgen, Schema-Skripte und Datenzugriffsmuster
+- **[Datenbank](./database.md)** -- Das gemeinsame Verzeichnis, eine Datei pro Gemeinde, Schemaänderungen und Muster für den Datenzugriff
 - **[Lokale API-Einrichtung](./local-setup.md)** -- Vollständige schrittweise Einrichtungsanleitung
 - **[ApiHelper](../shared-libraries/api-helper.md)** -- Die gemeinsam genutzte Bibliothek, die `CustomBaseController` und Auth-Middleware bereitstellt

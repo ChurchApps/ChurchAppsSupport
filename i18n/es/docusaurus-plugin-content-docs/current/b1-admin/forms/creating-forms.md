@@ -137,7 +137,7 @@ Agregue el marcador `{answers}` al cuerpo para incluir una copia de lo que envi�
 Los correos de seguimiento solo se envían después de que su iglesia haya sido aprobada para enviar correos de grupo, y cuentan para el límite diario de correos de su iglesia. Vea [Activar el correo de grupo para su iglesia](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::
 
-## Duplicar un formulario
+## Duplicar un formulario {#duplicating-a-form}
 
 Para reutilizar un formulario como punto de partida de uno nuevo, haga clic en **Duplicate** junto al formulario en la lista de Forms y confirme. Aparece un mensaje **Form duplicated** y B1 crea una copia exacta del formulario -- con todas sus preguntas -- que puede renombrar y editar de forma independiente.
 

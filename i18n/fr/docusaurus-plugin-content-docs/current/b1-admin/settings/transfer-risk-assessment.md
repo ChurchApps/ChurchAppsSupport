@@ -51,7 +51,7 @@ Les données de carte de crédit et de compte bancaire sont transmises directeme
 
 ### 3.3 Séparation des Données
 
-Les données sont distribuées dans six bases de données indépendantes (Adhésion, Dons, Présence, Messagerie, Actions, Contenu). La compromission d'une base de données n'expose pas les données des autres. Par exemple, la base de données Dons contient les montants et les dates de dons, mais pas les noms ou les informations de contact des donateurs (stockés dans Adhésion).
+Les données de chaque église sont stockées dans son propre fichier de base de données, distinct de celui de toutes les autres églises. Une base partagée contient les comptes de connexion (avec mots de passe hachés), la liste des églises et les églises auxquelles appartient chaque compte. Le fichier d'une église regroupe les enregistrements de membres, de dons, de présences, de messagerie, de tâches et de contenu de cette église.
 
 ### 3.4 Minimisation des Données
 
@@ -64,7 +64,7 @@ Les données sont distribuées dans six bases de données indépendantes (Adhés
 ChurchApps fournit des outils techniques permettant aux églises de satisfaire les demandes des sujets de données :
 
 - **Accès et Portabilité :** Exportation de données complètes en format JSON lisible par machine.
-- **Suppression :** Anonymisation dans les six bases de données, remplacement des données personnelles par des valeurs génériques tout en préservant les enregistrements agrégés requis pour les rapports financiers.
+- **Suppression :** Anonymisation dans tous les modules, remplacement des données personnelles par des valeurs génériques tout en préservant les enregistrements agrégés requis pour les rapports financiers.
 - **Restriction :** Le statut d'adhésion inactif exclut les individus de la recherche, du répertoire, des rapports et de la messagerie tout en conservant leur enregistrement.
 - **Rectification :** Les membres et les administrateurs peuvent modifier les informations personnelles via l'application.
 
@@ -89,7 +89,7 @@ Le risque pour les sujets de données de ce transfert international est évalué
 - Clauses Contractuelles Types comme mécanisme de transfert juridique
 - Chiffrement en transit et au repos
 - Contrôles d'accès stricts avec seulement deux individus autorisés
-- Séparation des données dans des bases de données indépendantes
+- Un fichier de base de données distinct pour chaque église
 - Aucun stockage de détails de comptes financiers
 - Faible sensibilité et faible valeur de renseignement des données traitées
 - Outils techniques pour exercer tous les droits des sujets de données

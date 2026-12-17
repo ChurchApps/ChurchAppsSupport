@@ -56,7 +56,7 @@ FreePlay lädt den aktuellen Plan auch im Hintergrund jedes Mal, wenn die App st
 - **Der Plan konnte nicht geladen werden** mit **Stellen Sie sicher, dass für diesen Plantyp ein Plan geplant ist** bedeutet, dass B1 Admin für diesen Plantyp keinen aktuellen Plan hat. Planen Sie einen, und wählen Sie dann **Erneut versuchen**.
 - **Sie sind offline** (**Internetzugang ist derzeit nicht verfügbar**) bedeutet, dass der Fernseher das Internet nicht erreichen kann. Wenn der Plan zuvor heruntergeladen wurde, drücken Sie **Heruntergeladene Inhalte abspielen**, um ihn trotzdem abzuspielen. Siehe [FreePlay Fehlerbehebung](../getting-started/troubleshooting.md#the-tv-says-youre-offline).
 
-## B1.Church als Anbieter verbinden
+## B1.Church als Anbieter verbinden {#connecting-b1church-as-a-provider}
 
 Der Inhaltsanbieter B1.Church bietet denselben aktuellen Plan an, ohne den Ablauf mit dem Kopplungscode:
 

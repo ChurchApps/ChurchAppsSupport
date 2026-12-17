@@ -121,7 +121,7 @@ middleware के दो परिचालन विवरण:
 | `id` | `char(11)` PK | |
 | `churchId` | `char(11)` | स्वामी चर्च |
 | `name` | `varchar(255)` | प्रदर्शित नाम (जैसे "Español", "Youth") |
-| `subDomain` | `varchar(45)` | **Unique index** -- वैश्विक नेमस्पेस (नीचे) |
+| `subDomain` | `varchar(45)` | **Unique** — वैश्विक नेमस्पेस (नीचे) |
 
 साइट स्कोपिंग फिर कंटेंट और डोमेन तालिकाओं में एक एकल गैर-nullable कॉलम है:
 
@@ -130,9 +130,9 @@ middleware के दो परिचालन विवरण:
 | `domains` (membership) | `siteId char(11) NOT NULL DEFAULT ''` | डोमेन प्राथमिक साइट परोसता है |
 | `pages`, `links`, `globalStyles`, `blocks` (content) | `siteId char(11) NOT NULL DEFAULT ''` | प्राथमिक साइट -- और **`blocks`** पर, `''` का अतिरिक्त अर्थ है *सभी साइटों पर साझा* |
 
-दो माइग्रेशन यह सब जोड़ते हैं (`tools/migrations/membership/2026-07-02_sites.ts`, `tools/migrations/content/2026-07-02_site_id.ts`)। चूँकि कॉलम का डिफ़ॉल्ट `''` है, हर मौजूदा पंक्ति आज के व्यवहार को बिना backfill के रखती है।
+ऊपर दिए प्रकार तार्किक हैं; डेटा SQLite में संग्रहीत है (देखें [Database](../api/database.md))। चूँकि कॉलम का डिफ़ॉल्ट `''` है, हर मौजूदा पंक्ति आज के व्यवहार को बिना backfill के रखती है।
 
-**वैश्विक सबडोमेन नेमस्पेस।** `sites.subDomain` `churches.subDomain` के साथ *एक* नेमस्पेस साझा करता है -- एक साइट सबडोमेन कभी चर्च सबडोमेन या दूसरी साइट से टकरा नहीं सकता। यह **दोनों** save पथों पर लागू है: `SiteController.save` ऐसे slug को अस्वीकार करता है जो `churches` या `sites` से मेल खाए, और `ChurchController.validateSave` उलटे तरीके से यही करता है। `sites.subDomain` पर एक unique index डेटाबेस स्तर पर इसे समर्थन देता है।
+**वैश्विक सबडोमेन नेमस्पेस।** `sites.subDomain` `churches.subDomain` के साथ *एक* नेमस्पेस साझा करता है -- एक साइट सबडोमेन कभी चर्च सबडोमेन या दूसरी साइट से टकरा नहीं सकता। यह **दोनों** save पथों पर लागू है: `SiteController.save` ऐसे slug को अस्वीकार करता है जो `churches` या `sites` से मेल खाए, और `ChurchController.validateSave` उलटे तरीके से यही करता है। साझा डायरेक्टरी डेटाबेस, जिसमें हर सार्वजनिक subdomain route है, भी डुप्लिकेट को अस्वीकार करता है।
 
 **Pages की अनूठता** `(churchId, url)` से `(churchId, siteId, url)` तक चौड़ी की गई, ताकि एक चर्च की दो साइटें हर एक अपना `/about` रख सकें।
 

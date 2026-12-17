@@ -50,13 +50,13 @@ Modellene ligger i `models/Registration.ts`; tabellkartleggingene i `db/Database
 | `registrationPayments` | Betalingsjournalen: én rad per pengebevegelse på en påmelding | registrationId, gatewayId, provider, transactionId, method, amount, currency, **kind** (`charge` online / `payment` registrert manuelt av ansatte / `refund`), **status** (`succeeded`, eller `pending` mens en gateway-refusjon er underveis), personId |
 | `registrationCoupons` | Rabattkoder per arrangement | eventId, code, **discountType** (`percent` / `amount`), **value**, startDate, endDate, **minMembers**, **maxUses**, active |
 
-Innstillinger for påmelding ligger på `events`-raden: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (bit, standard 1), **`allowPayLater`** (bit, standard 0), og **`confirmationMessage`** (kan være null, VARCHAR(2000), ren tekst). De tre siste kom i migreringene `content/2026-11-24_registration_payment_options` og `content/2026-11-24_event_confirmation_message`, sammen med `registrationTypes.depositAmount` (DECIMAL(10,2) NULL). Arrangementer fikk også et uavhengig fritekstfelt `location` (VARCHAR(255)) i `content/2026-11-23_event_location`.
+Påmeldingsinnstillinger ligger på `events`-raden: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (bit, standard 1), **`allowPayLater`** (bit, standard 0), og **`confirmationMessage`** (kan være null, VARCHAR(2000), ren tekst). De tre siste kom i november 2026, sammen med `registrationTypes.depositAmount` (desimaltall som kan være null) og et uavhengig fritekstfelt `location` for arrangementer.
 
 Merknader:
 
 - **Det finnes ingen ventelistetabell.** Påmeldinger på venteliste er `registrations`-rader med `status = 'waitlisted'`; hele ventelistens livssyklus er statusoverganger på den ene tabellen.
 - **Ingen lagrede tellere.** «Solgt»- / «brukt»-tellinger (arrangementskapasitet, kapasitet per type, kapasitet per valg, kupongbruk) beregnes med korrelerte underspørringer over rader der status er i `('pending','confirmed')` (`RegistrationTypeRepo.loadActiveWithUsage`, `RegistrationRepo.countActiveForEvent` / `countActiveForCoupon`). Å avbestille en påmelding frigjør dermed kapasitet uten bokføring.
-- Priser er MySQL DECIMAL-kolonner (strenger over nettverket) som gjøres om med `Number()` inne i prishjelperen.
+- Priser er desimalkolonner som gjøres om med `Number()` inne i prishjelperen.
 - **`amountPaid` er nettoen av journalen.** Belastninger og manuelle betalinger legger til, refusjoner trekker fra, og restbeløpet er alltid `totalAmount − amountPaid` (`RegistrationPaymentHelper.balanceDue`). Refusjoner endrer aldri `status`.
 
 ## REST-flate

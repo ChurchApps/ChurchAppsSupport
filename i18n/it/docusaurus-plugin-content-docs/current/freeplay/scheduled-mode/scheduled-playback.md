@@ -84,7 +84,7 @@ Quando un programma è impostato su **Ritmo dell'insegnante**, le diapositive co
 
 Una lezione a ritmo dell'insegnante resta sullo schermo oltre l'orario di fine programmato finché non termina l'ultimo video -- oppure, se l'ultimo elemento è una diapositiva con immagine, finché l'insegnante non preme **Freccia destra** per concluderla. Solo allora lo schermo passa a ciò che è programmato dopo. Questo evita che una classe che si prolunga venga interrotta a metà lezione.
 
-## Presentare da un browser
+## Presentare da un browser {#presenting-from-a-browser}
 
 Puoi anche riprodurre il calendario di uno schermo in un browser web. In FreePlay Admin, apri lo schermo dalla pagina **Schermi** e clicca su **Presenta nel browser**, oppure clicca su **Presenta** nella riga dello schermo. Il browser segue il calendario di quello schermo nello stesso modo della TV: cambia i contenuti agli orari programmati, esegue in ciclo oppure una volta sola come indicato dal programma, e ricorre al ciclo predefinito del calendario. Le lezioni a ritmo dell'insegnante attendono il tasto **→** (o il pulsante Avanti), e la barra mostra **In pausa sull'ultima diapositiva** quando si raggiunge l'ultima.
 

@@ -63,7 +63,7 @@ Les champs B1 disponibles comprennent :
 - E-mail, Téléphone domicile, Téléphone portable, Téléphone professionnel
 - Adresse ligne 1, Adresse ligne 2, Ville, Région/État, Code postal
 - Date de naissance, Date d'anniversaire de mariage, Genre, Situation matrimoniale, Statut d'adhésion
-- Nom du foyer/de la famille
+- Nom du foyer/de la famille — les personnes ayant la même valeur ici sont regroupées dans un même foyer. Associez cette colonne si vous voulez garder les familles ensemble ; partager un même nom de famille ne suffit pas, et toute personne sans valeur reçoit son propre foyer
 - Nom du groupe : rattache la personne à un groupe selon son nom
 - **Champ personnalisé (correspondance par nom)** : enregistre la colonne dans l'un de vos [champs personnalisés de personne](../settings/custom-fields.md). Une zone **Nom du champ B1** apparaît, pré-remplie avec l'en-tête de la colonne. Modifiez-la pour saisir le nom exact du champ tel qu'il apparaît dans B1 (la casse n'a pas d'importance).
 - **Réponse de formulaire (champ personnalisé)** : enregistre la valeur de cette colonne comme champ personnalisé rattaché à la fiche de la personne. Si vous utilisez cette option, il vous sera demandé de donner un nom au formulaire.
@@ -102,6 +102,9 @@ Sélectionnez l'endroit où vous souhaitez envoyer les données :
 - **Archive ZIP d'exportation B1** : télécharge vos données sous forme de fichier zip au format B1, qui pourra être restauré plus tard avec **Archive ZIP B1**. Idéal pour les sauvegardes.
 - **Archive ZIP d'exportation Breeze** : convertit vos données au format Breeze.
 - **Archive ZIP Planning Center** : convertit vos données au format Planning Center.
+- **Tithe.ly Export** et **CCB / Pushpay Export** — Convertissez vos données au format utilisé par ces systèmes.
+
+Un don réparti sur plusieurs fonds est écrit sous forme d'une ligne par fonds dans les fichiers Breeze, Tithe.ly et CCB / Pushpay, chacune avec le montant de ce fonds.
 
 :::warning
 La source et la destination ne peuvent pas être du même format. S'ils sont identiques, l'outil vous en avertit pour éviter une duplication accidentelle.
@@ -128,6 +131,8 @@ Lorsque la destination est la **Base de données B1**, la carte de progression s
 :::info
 Lors de la restauration d'une **Archive ZIP B1**, les enregistrements qui renvoient à un élément absent du fichier sont ignorés au lieu d'interrompre l'importation : adhésions aux groupes de personnes ou de groupes absents du zip, présences pour des groupes ou des personnes supprimés, et liens entre des groupes et des horaires de service supprimés. Les sessions de présence qui n'étaient pas rattachées à un horaire de service sont tout de même restaurées. De même, lors d'une exportation, une photo qui ne peut pas être téléchargée ou lue est omise afin que l'étape **Photos** puisse se poursuivre.
 :::
+
+Si une étape échoue, le transfert s'arrête à cet endroit. Pour un import, le message indique que certains enregistrements ont peut-être été sauvegardés et quel lot vérifier. Consultez ce lot sous **Paramètres > Lots** dans B1 Admin, et annulez-le si nécessaire, avant de relancer l'import. Sinon, vous risqueriez d'importer des personnes ou des dons en double.
 
 :::warning
 Ne fermez pas votre navigateur pendant le transfert. Attendez que toutes les étapes affichent la mention terminée.
@@ -194,3 +199,5 @@ Une fois le transfert terminé, prenez quelques minutes pour vérifier vos donn�
 Si vous constatez des problèmes, vous pouvez modifier les fiches individuelles depuis la page Personnes. Vous pouvez aussi relancer l'outil de transfert pour [exporter vos données](exporting-data.md) à titre de sauvegarde.
 
 Si l'importation elle-même a mal tourné -- mauvais fichier, colonne mal associée, personnes entrées en double --, vous pouvez annuler l'ensemble de l'importation dans les 30 jours. Chaque importation vers la **base de données B1** est enregistrée comme un lot nommé *Import from `<source>` `<date>`* sous **Settings > Batches** dans B1 Admin ; cliquez sur **Undo** pour supprimer tout ce que l'importation a créé, puis corrigez votre fichier et relancez l'importation. Les enregistrements que quelqu'un a modifiés depuis l'importation sont conservés. Voir [Lots](../settings/batches.md).
+
+Tant que les résultats d'un import restent affichés à l'écran, B1 Transfer propose aussi un bouton **Annuler l'import**, qui supprime les enregistrements créés par l'import, y compris ceux que vous avez modifiés depuis. Si B1 ne peut pas confirmer la suppression de certains d'entre eux, l'outil indique leur nombre. Cliquez de nouveau sur **Annuler l'import** pour ne réessayer que ceux-là.

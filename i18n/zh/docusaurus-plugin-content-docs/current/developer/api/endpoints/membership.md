@@ -574,16 +574,13 @@ Authorization: Bearer <token>
 
 基础路径：`/membership/serverHealth`
 
-供服务器运维人员使用的诊断功能，由服务器管理页面调用。所有路由都需要 Server.Admin 权限，该权限不会授予任何教会角色或 API 密钥范围。`:module` 为 `membership`、`attendance`、`content`、`giving`、`messaging`、`doing` 或 `commons` 之一；其他值返回 400。
+供服务器运维人员使用的诊断功能，由服务器管理页面调用。每个路由都需要 Server.Admin 权限，该权限不会授予任何教会角色或 API 密钥范围。
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Server.Admin | 配置检查清单：`{ environment, groups }`，其中每个分组以 `{ key, label, configured, detail }` 的形式列出各项。说明各项设置是否已配置（密钥、邮件、存储、第三方密钥、模块 URL、数据库连接），且从不返回密钥的值。`detail` 仅包含非敏感的名称，例如环境、邮件系统和文件存储 |
 | GET | `/jobs` | JWT | Server.Admin | 计划任务状态：`{ latest, recentFailures }`，即每个任务的最近一次运行，以及最近 25 次失败的运行 |
-| GET | `/migrations` | JWT | Server.Admin | 数据库迁移状态：`{ environment, modules }`，每个模块一条记录，包含 `applied`（数量）、`pending`（名称）、`lastApplied` 和 `noHistory` |
-| GET | `/migrations/:module/detect?rerun=` | JWT | Server.Admin | 只读。对于没有迁移历史的模块，判断其在线数据库结构已反映了哪些迁移，并返回 `{ module, migrations, suggested, blocked }`。`rerun` 为可选参数，是以逗号分隔的、部分应用过的迁移列表，将重新运行这些迁移而非仅记录它们 |
-| POST | `/migrations/:module/run` | JWT | Server.Admin | 按从旧到新的顺序应用某模块的待执行迁移，遇到第一个失败即停止。返回 `{ module, applied, failed, error, status }`。没有迁移历史的模块会被拒绝：不执行任何操作，并在 `error` 中说明原因 |
-| POST | `/migrations/:module/baseline` | JWT | Server.Admin | 将迁移记录为已应用但不实际运行，适用于没有迁移历史的模块。请求体：`{ names, rerun }`，其中 `names` 必须与 `detect` 针对相同 `rerun` 当前给出的建议完全一致。返回 `{ module, recorded, error, status }`；若不一致，则不记录任何内容，并在 `error` 中说明原因 |
+| GET | `/migrations` | JWT | Server.Admin | 为兼容现有客户端而保留。返回 `{ environment, storage: "sqlite", modules: [] }`。API 会自行升级其数据库文件，因此没有任何需要列出或执行的内容。 |
 
 ## 相关页面
 

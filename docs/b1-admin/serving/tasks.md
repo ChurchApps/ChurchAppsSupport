@@ -57,7 +57,7 @@ From here you can:
 - **Reassign the task** -- Click **Assign** to choose a different person or group. The new assignee gets the same "New Assignment" notification a new task sends (for a group, every member of the group is notified). Nothing is sent if you pick the current assignee again.
 - **Change who it's about** -- Click **Associate** to pick a different person or group, or choose **No person or group** to clear it.
 - **Change the due date** -- Pick a date in the **Due** field; it saves when you click away. (Tasks created for a [serving assignment confirmation](./workflows.md#serving-assignment-confirmations) show their due date but can't be changed here.)
-- **Add notes** -- Post updates or details for the assignee in the task's notes.
+- **Add notes** -- Post updates or details for the assignee in the task's notes. Each new note notifies the assignee (or everyone in the assigned group) and anyone who has already written a note on the task, but not the person who wrote it.
 - **Set reminders** -- See [Task Reminders](#task-reminders) below.
 - **Rename the task** -- Click the pencil (**Edit title**) next to the title, type the new title, and click **Save** (or press **Enter**). Click **Cancel** (or press **Esc**) to keep the old title.
 - **Delete the task** -- Click **Delete task** and confirm "Delete this task? This cannot be undone." You return to **My Work**. To keep a record instead, close the task.

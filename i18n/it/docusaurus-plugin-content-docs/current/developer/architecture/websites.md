@@ -121,7 +121,7 @@ La nuova tabella `membership.sites` è volutamente minima:
 | `id` | `char(11)` PK | |
 | `churchId` | `char(11)` | Chiesa proprietaria |
 | `name` | `varchar(255)` | Nome visualizzato (ad es. "Español", "Youth") |
-| `subDomain` | `varchar(45)` | **Indice univoco** — spazio dei nomi globale (vedi sotto) |
+| `subDomain` | `varchar(45)` | **Univoco** — spazio dei nomi globale (vedi sotto) |
 
 Il limitare a un sito è poi una singola colonna non nullabile aggiunta alle tabelle dei contenuti e dei domini:
 
@@ -130,9 +130,9 @@ Il limitare a un sito è poi una singola colonna non nullabile aggiunta alle tab
 | `domains` (membership) | `siteId char(11) NOT NULL DEFAULT ''` | Il dominio serve il sito principale |
 | `pages`, `links`, `globalStyles`, `blocks` (content) | `siteId char(11) NOT NULL DEFAULT ''` | Sito principale — e su **`blocks`**, `''` significa inoltre *condiviso tra tutti i siti* |
 
-Due migrazioni aggiungono tutto questo (`tools/migrations/membership/2026-07-02_sites.ts`, `tools/migrations/content/2026-07-02_site_id.ts`). Poiché la colonna ha come predefinito `''`, ogni riga esistente mantiene il comportamento attuale senza alcun backfill.
+I tipi sopra indicati sono quelli logici; i dati sono archiviati in SQLite (vedi [Database](../api/database.md)). Poiché la colonna ha come predefinito `''`, ogni riga esistente mantiene il comportamento attuale senza alcun backfill.
 
-**Spazio dei nomi globale dei sottodomini.** `sites.subDomain` condivide *un unico* spazio dei nomi con `churches.subDomain` -- uno slug di sito secondario non può mai collidere con quello di una chiesa o di un altro sito. È applicato su **entrambi** i percorsi di salvataggio: `SiteController.save` rifiuta uno slug che corrisponde a `churches` oppure a `sites`, e `ChurchController.validateSave` fa lo stesso al contrario. Un indice univoco su `sites.subDomain` lo garantisce a livello di database.
+**Spazio dei nomi globale dei sottodomini.** `sites.subDomain` condivide *un unico* spazio dei nomi con `churches.subDomain` -- uno slug di sito secondario non può mai collidere con quello di una chiesa o di un altro sito. È applicato su **entrambi** i percorsi di salvataggio: `SiteController.save` rifiuta uno slug che corrisponde a `churches` oppure a `sites`, e `ChurchController.validateSave` fa lo stesso al contrario. Anche il database della directory condivisa, che contiene ogni route di sottodominio pubblico, rifiuta un duplicato.
 
 **Unicità delle pagine** allargata da `(churchId, url)` a `(churchId, siteId, url)`, così due siti di una stessa chiesa possono avere ciascuno il proprio `/about`.
 

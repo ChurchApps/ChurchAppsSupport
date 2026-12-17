@@ -32,7 +32,7 @@ Créer un calendrier dans B1 Admin vous permet de construire une vue organisée 
 
 Pour renommer ou supprimer un calendrier plus tard, survolez sa ligne sur la page Calendriers et cliquez sur **Modifier** (ou cliquez sur **Modifier** sur la page de détails du calendrier).
 
-## La page de détails du calendrier
+## La page de détails du calendrier {#the-calendar-detail-page}
 
 Après avoir créé un calendrier, cliquez sur son nom (ou survolez sa ligne et cliquez sur **Gérer les événements**) pour ouvrir la page de détails. Cette page comporte deux zones principales :
 

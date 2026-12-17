@@ -26,6 +26,8 @@ Die Seite Vers des Tages zeigt einen täglichen Bibelvers als ansprechend gestal
 2. Die Seite zeigt den heutigen Vers als Bild, mit dem Text des Verses, seiner Stellenangabe und dem heutigen Datum daneben oder darunter.
 3. Jeden Tag erscheint automatisch ein neuer Vers.
 
+Der Verstext stammt aus der World English Bible (WEB). Er wird geladen, wenn Sie einen Vers öffnen. Sind Sie offline oder ist der Text nicht erreichbar, sehen Sie nur die Stellenangabe.
+
 Sie müssen nichts tun – rufen Sie einfach die Seite auf, und der Vers des aktuellen Tages wird angezeigt.
 
 ## Frühere Verse

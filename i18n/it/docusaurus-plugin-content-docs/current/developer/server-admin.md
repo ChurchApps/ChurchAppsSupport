@@ -110,16 +110,9 @@ Lo staff delle chiese chiede l'approvazione con il pulsante **Richiedi revisione
 
 ## Migrazioni del database {#database-migrations}
 
-Il workflow **Deploy Prod** applica autonomamente le migrazioni in sospeso. I database ospitati accettano connessioni solo dalla rete dell'API, quindi un runner GitHub non può raggiungerli; invece, subito dopo `serverless deploy`, il workflow invoca la Lambda `migrate` dell'API (`api-Prod-migrate`), che esegue le migrazioni in sospeso di ogni modulo con lo stesso runner di questa scheda e fa fallire il deploy se un modulo genera un errore o viene rifiutato. **Rollback Prod** ripristina solo il codice della Lambda; le migrazioni già applicate restano applicate. La scheda **Migrazioni del database** serve a controllare lo stato, a eseguire ciò che un deploy non ha eseguito (ad esempio sull'ambiente demo, il cui deploy non esegue migrazioni) e a fissare la baseline dei moduli senza storico. (Le installazioni Docker self-hosted eseguono ancora le migrazioni automaticamente all'avvio del container dell'API.)
+La scheda **Migrazioni del database** non ha più nulla da gestire. L'Api conserva i propri dati in file SQLite e li aggiorna da sola (vedi [Modifiche allo schema](/docs/developer/api/database#schema-changes)). La scheda mostra l'ambiente attuale, una tabella vuota e **Ogni modulo è aggiornato.**, e **Esegui migrazioni in sospeso** resta disabilitato.
 
-La scheda mostra l'ambiente attuale e una riga per modulo (membership, presenze, donazioni e così via) con il suo stato, il numero di migrazioni applicate e in sospeso, e l'ultima applicata.
-
-- **Esegui migrazioni in sospeso** applica ogni migrazione in sospeso, un modulo alla volta, in ordine. Si ferma al primo errore e mostra cosa è stato applicato per ogni modulo.
-- Un modulo contrassegnato come **Nessuno storico** ha un database precedente al monitoraggio delle migrazioni. Non viene mai eseguito automaticamente, perché significherebbe riprodurre vecchie migrazioni dei dati sulle tabelle in produzione. Clicca invece su **Controlla lo schema** per quel modulo. L'API confronta tabelle, colonne e indici creati da ogni migrazione con il database attivo e contrassegna ogni migrazione come **Già applicata**, **Mancante**, **Parzialmente applicata** oppure **Solo dati**. Il controllo non modifica nulla.
-- Nei risultati del controllo, **Registra come già applicate** scrive le migrazioni rilevate nello storico delle migrazioni senza eseguirle (dopo conferma). Viene registrato tutto fino all'ultima migrazione **Già applicata**, incluse quelle **Solo dati** in quell'intervallo; quelle **Mancanti** restano in sospeso e possono poi essere eseguite normalmente con **Esegui migrazioni in sospeso**.
-- Una migrazione **Parzialmente applicata** blocca la registrazione. Se la migrazione può essere eseguita di nuovo in sicurezza (leggila prima), spunta **Riesegui** così resta in sospeso ed esegue di nuovo dall'inizio.
-
-Il pannello di amministrazione del server e la CLI (`yarn migrate:up`) usano lo stesso migratore Kysely e la stessa tabella `kysely_migration`, quindi concordano sempre su cosa è stato applicato. Gli endpoint di supporto sono `GET /membership/serverHealth/migrations`, `POST /membership/serverHealth/migrations/:module/run`, `GET .../:module/detect` e `POST .../:module/baseline`, tutti riservati a Server.Admin.
+Il testo in cima alla scheda, che indica di eseguire qui le migrazioni dopo una release, non è più valido. `GET /membership/serverHealth/migrations` risponde ancora, con un elenco `modules` vuoto. Le route che eseguivano, rilevavano o registravano le migrazioni sono state rimosse.
 
 ## Pagine correlate
 

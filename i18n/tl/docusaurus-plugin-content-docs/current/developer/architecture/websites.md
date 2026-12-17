@@ -121,7 +121,7 @@ Sadyang maliit ang bagong table na `membership.sites`:
 | `id` | `char(11)` PK | |
 | `churchId` | `char(11)` | Simbahang nagmamay-ari |
 | `name` | `varchar(255)` | Display name (hal. "Español", "Youth") |
-| `subDomain` | `varchar(45)` | **Unique index** -- global na namespace (sa ibaba) |
+| `subDomain` | `varchar(45)` | **Unique** — global na namespace (sa ibaba) |
 
 Ang pag-scope ng site ay isang column na idinagdag sa mga content at domain table, walang nullable:
 
@@ -130,9 +130,9 @@ Ang pag-scope ng site ay isang column na idinagdag sa mga content at domain tabl
 | `domains` (membership) | `siteId char(11) NOT NULL DEFAULT ''` | Pangunahing site ang inihahain ng domain |
 | `pages`, `links`, `globalStyles`, `blocks` (content) | `siteId char(11) NOT NULL DEFAULT ''` | Pangunahing site -- at sa **`blocks`**, ang `''` ay nangangahulugan pa ng *ibinabahagi sa lahat ng site* |
 
-Dalawang migration ang nagdaragdag ng lahat ng ito (`tools/migrations/membership/2026-07-02_sites.ts`, `tools/migrations/content/2026-07-02_site_id.ts`). Dahil ang default ng column ay `''`, pinapanatili ng bawat umiiral na row ang kasalukuyang kilos nang walang backfill.
+Ang mga uring nasa itaas ay ang mga lohikal; nakaimbak ang datos sa SQLite (tingnan ang [Database](../api/database.md)). Dahil ang default ng column ay `''`, pinapanatili ng bawat umiiral na row ang kasalukuyang kilos nang walang backfill.
 
-**Global na namespace ng subdomain.** Ang `sites.subDomain` ay nagbabahagi ng *isang* namespace sa `churches.subDomain` -- hindi kailanman magbabanggaan ang subdomain ng site sa subdomain ng simbahan o sa ibang site. Ipinapatupad ito sa **magkabilang** save path: tinatanggihan ng `SiteController.save` ang slug na tumatama sa `churches` o `sites`, at ginagawa rin ito ng `ChurchController.validateSave` sa kabaligtaran. Sinusuportahan ito ng unique index sa `sites.subDomain` sa antas ng database.
+**Global na namespace ng subdomain.** Ang `sites.subDomain` ay nagbabahagi ng *isang* namespace sa `churches.subDomain` — hindi kailanman magbabanggaan ang subdomain ng site sa subdomain ng simbahan o sa subdomain ng ibang site. Ipinapatupad ito sa **magkabilang** save path: tinatanggihan ng `SiteController.save` ang slug na tumatama sa `churches` o `sites`, at ginagawa rin ito ng `ChurchController.validateSave` sa kabaligtaran. Tinatanggihan din ng shared directory database, na naglalaman ng bawat public subdomain route, ang duplicate.
 
 **Lumawak ang uniqueness ng mga pahina** mula sa `(churchId, url)` patungong `(churchId, siteId, url)`, kaya ang dalawang site ng iisang simbahan ay maaaring may kanya-kanyang `/about`.
 

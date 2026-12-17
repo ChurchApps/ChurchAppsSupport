@@ -52,7 +52,7 @@ description: "在 B1 Admin 中设置角色，以控制员工和志愿者可以�
 
 **(Everyone)** 行会打开一个页面，用于设置适用于你教会所有用户的权限；该页面没有成员列表。
 
-## 将用户添加到角色
+## 将用户添加到角色 {#adding-users-to-a-role}
 
 1. 打开某个角色，然后在 **Members** 面板中点击 **Add**。随即会打开该角色的 **Add To** 表单。
 2. 在搜索框中输入姓名或电子邮件，然后点击搜索按钮。
@@ -69,7 +69,7 @@ description: "在 B1 Admin 中设置角色，以控制员工和志愿者可以�
 
 你的教会必须始终至少有一位 Domain Admin，因此 **Domain Admins** 中的最后一位成员无法被移除。B1 会显示“At least one Domain Admin is required. Add another Domain Admin before removing this one.”。唯一的 Domain Admin 也无法离开教会或删除自己的账户，直到有其他人被添加到 **Domain Admins** 中。
 
-## 配置权限
+## 配置权限 {#configuring-permissions}
 
 每个角色都可以被授予访问 B1 Admin 特定领域的权限。在 **Edit Permissions** 面板中，权限按部分分组，你可以展开查看，例如 **Attendance**、**Content**、**Donations**、**Forms and Plans**、**Lessons**、**Messaging**、**People and Groups** 和 **Tasks**。在 **Filter permissions** 框中输入文字，即可只显示匹配的权限。
 
@@ -107,7 +107,7 @@ description: "在 B1 Admin 中设置角色，以控制员工和志愿者可以�
 - [奉献——谁可以看到什么](../donations/index.md#who-can-see-what)
 - [事工、团队和服务类型](../serving/ministries-and-teams.md)（用于 Serving），以及 [工作流](../serving/workflows.md)上的查看/编辑/管理级别
 
-### 仅限人员姓名
+### 仅限人员姓名 {#people-names-only}
 
 **People and Groups** 部分包含 **View People Names Only**。它适用于需要按姓名查找人员的志愿者，例如在搜索框中选择某人，而无需访问完整通讯录。只拥有此权限时，该人员：
 
@@ -118,7 +118,7 @@ description: "在 B1 Admin 中设置角色，以控制员工和志愿者可以�
 
 B1 Admin 会隐藏角色没有相应权限时无法使用的链接和按钮。例如，**All groups** 列表只对有编辑小组、查看小组成员或查看人员权限的人可用，或者对同时拥有 **View People Names Only** 与 **View Attendance** 或 **Edit Attendance** 的人可用（其他人会被送回仪表板）；考勤设置只在拥有 **Edit Services** 时才会出现；小组的 **Email** 按钮只对拥有 **Edit Group Members**（发送小组邮件所需的权限）的人显示；打印小组名单需要 **View Group Members** 或是该小组的负责人；删除日历活动需要 **Edit Content**（或撤回你自己待审批的申请）。
 
-### 签到亭账户
+### 签到亭账户 {#check-in-kiosk-accounts}
 
 用于登录 [B1 Checkin](../../b1-checkin/getting-started/logging-in.md) 签到亭的账户需要 **Attendance** 部分中的 **Checkin** 权限（或 **Edit Attendance**）。仅拥有 **Checkin** 时，签到亭可以按姓名或电话查找家庭、为其办理签到和签出，并显示谁可以接走儿童，而无需访问人员通讯录。
 

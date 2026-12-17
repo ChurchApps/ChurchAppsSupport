@@ -50,7 +50,7 @@ POST /attendance/visits/checkin ──▶ { securityCode, streaks }
 |----------------|-----------|---------|
 | `campuses` | name, address | यहाँ अब अप्रचलित -- परिसर membership मॉड्यूल (`/membership/campuses`) में मास्टर किए जाते हैं; attendance की प्रति पुरानी पाठकों के लिए केवल-पढ़ने योग्य जमी हुई है (`models/Campus.ts`) |
 | `services` | campusId, name | एक आवर्ती सभा, जैसे "Sunday Morning" (`models/Service.ts`) |
-| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | एक सेवा के भीतर एक समय-स्लॉट, जैसे "9:00 AM" (`models/ServiceTime.ts`)। शेड्यूल कॉलम वैकल्पिक हैं (माइग्रेशन `tools/migrations/attendance/2026-10-10_service_time_schedule.ts`) और [चेक-इन विंडो](#scheduled-check-in-windows) को चलाते हैं |
+| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | एक सेवा के भीतर एक समय-स्लॉट, जैसे "9:00 AM" (`models/ServiceTime.ts`)। शेड्यूल कॉलम वैकल्पिक हैं और [चेक-इन विंडो](#scheduled-check-in-windows) को चलाते हैं |
 | `groupServiceTimes` | groupId, serviceTimeId | जॉइन तालिका: कौन से समूह (कक्षाएँ) किन सेवा समयों पर मिलते हैं (`models/GroupServiceTime.ts`) |
 | `sessions` | groupId, serviceTimeId, sessionDate | एक तारीख पर एक समूह की एक बैठक -- चेक-इन के समय आलसी रूप से बनती है (`models/Session.ts`) |
 | `visits` | personId, serviceId, visitDate, checkinTime, securityCode, checkinType, checkedInById, checkoutTime, checkedOutBy, checkedOutById | एक तिथि पर एक व्यक्ति की उपस्थिति (`models/Visit.ts`)। `checkinType` `member` / `guest` / `volunteer` है (NULL = पुराना member), किओस्क द्वारा सेट होता है और क्षमता/अनुपात गेट द्वारा उपयोग होता है। `checkedInById` वह सदस्यता व्यक्ति है जिसने परिवार को चेक इन किया (देखें [Who checked in](#who-checked-in)); एक अस्थायी `checkedInBy` प्रदर्शन नाम पढ़ते समय भरा जाता है और कभी सहेजा नहीं जाता। `checkoutTime` / `checkedOutBy` / `checkedOutById` चेक-आउट द्वारा अंकित होते हैं |
@@ -119,7 +119,7 @@ B1Admin इन्हें एक कॉलम परिभाषा से र�
 
 ### चेक-इन प्रकार {#check-in-types}
 
-हर विज़िट एक `checkinType` रखती है -- `member`, `guest`, या `volunteer` (NULL का अर्थ लेगेसी/सदस्य है; माइग्रेशन `tools/migrations/attendance/2026-07-03_checkin_type.ts`)। प्रकार **किओस्क-साइड** पर चुना जाता है: विस्तारित सदस्य पंक्ति पर Member / Guest / Volunteer चिप्स (`B1Checkin/src/components/MemberServiceTimes.tsx`), जो पूरा होने पर हर लंबित विज़िट पर अंकित होता है (`app/checkinComplete.tsx`, डिफ़ॉल्ट `member`)। सर्वर इसे गेट में उपयोग करता है -- स्वयंसेवक क्षमता के विरुद्ध गिनने के बजाय अनुपात कवरेज में गिने जाते हैं, और अतिथि `guestCapacity` के विरुद्ध गिने जाते हैं।
+हर विज़िट में एक `checkinType` होता है -- `member`, `guest`, या `volunteer` (NULL का अर्थ लेगेसी/सदस्य है)। प्रकार **किओस्क-साइड** पर चुना जाता है: विस्तारित सदस्य पंक्ति पर Member / Guest / Volunteer चिप्स (`B1Checkin/src/components/MemberServiceTimes.tsx`), जो पूरा होने पर हर लंबित विज़िट पर अंकित होता है (`app/checkinComplete.tsx`, डिफ़ॉल्ट `member`)। सर्वर इसे गेट में उपयोग करता है -- स्वयंसेवक क्षमता के विरुद्ध गिनने के बजाय अनुपात कवरेज में गिने जाते हैं, और अतिथि `guestCapacity` के विरुद्ध गिने जाते हैं।
 
 ### क्षमता और स्वयंसेवक-अनुपात गेट {#capacity-and-volunteer-ratio-gates}
 

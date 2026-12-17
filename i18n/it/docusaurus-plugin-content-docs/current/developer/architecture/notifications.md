@@ -53,9 +53,13 @@ createNotifications(
 )
 ```
 
-Per ogni destinatario salva una riga in `notifications` e chiama `attemptDeliveryWithEscalation`, che percorre la scala dei canali descritta sotto. Una riga ancora non letta per la stessa coppia `(contentType, contentId)` impedisce la ricreazione -- questo controllo di deduplicazione viene saltato per gli invii `emailImmediate` (scalini dei promemoria, "email a tutti" dello staff, i passi dei flussi di lavoro gestiscono la propria deduplicazione) e per i messaggi diretti, che fanno sempre squillare il socket.
+Per ogni destinatario salva una riga in `notifications` e chiama `attemptDeliveryWithEscalation`, che percorre la scala dei canali descritta sotto. Una riga ancora non letta per la stessa coppia `(contentType, contentId)` impedisce la ricreazione. Per attività e schede del flusso di lavoro, un avviso di assegnazione e un avviso di nota "Nuovo messaggio" vengono abbinati separatamente, così che un'assegnazione non letta non nasconda una nota successiva. Questo controllo di deduplicazione viene saltato per gli invii `emailImmediate` (scalini dei promemoria, "email a tutti" dello staff, i passi dei flussi di lavoro gestiscono la propria deduplicazione) e per i messaggi diretti, che fanno sempre squillare il socket.
 
 `shared/helpers/NotificationService.ts` replica la stessa firma (`NotificationServiceOptions`) per i chiamanti al di fuori del modulo messaging ed è registrato nel modulo messaging all'avvio.
+
+**Note su attività e schede.** Una nuova nota su una conversazione `task` o `workflowCard` va a tutti gli iscritti al thread più l'assegnatario attuale, oppure a ogni membro del gruppo assegnato (`NotificationHelper.loadTaskNoteRecipients`). Chi ha disattivato il thread e la persona che ha scritto la nota ne sono esclusi. Il creatore dell'attività non viene aggiunto automaticamente, perché alcune attività (come le richieste di adesione) vengono create a nome di un membro, e le note dello staff non devono raggiungere quel membro.
+
+**Assegnazioni di schede.** Quando una scheda del flusso di lavoro riceve un nuovo assegnatario che è una persona, `WorkflowHelper` passa `emailImmediate` con un'email "Scheda assegnata" generata, così non attende il riepilogo. Si applicano comunque le preferenze `tasks` della persona. Se non è possibile generare l'email, viene inviata la notifica semplice.
 
 ## Catena di escalation dei canali {#channel-escalation-chain}
 

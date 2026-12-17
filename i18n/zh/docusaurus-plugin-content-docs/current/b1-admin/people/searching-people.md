@@ -81,7 +81,7 @@ People 页面顶部的 **Find a household or person** 搜索框可让你实时�
    **Donor Number** 默认未勾选。如果你的教会为奉献者编号，请开启此列，并点击其标题按该编号排序。
 3. 表格会立即根据你的选择更新。点击 **Done**（或 **Close**）即可关闭 **Select Columns** 对话框。B1 会在该设备上记住你的列设置。
 
-### 将自定义字段显示为列
+### 将自定义字段显示为列 {#showing-custom-fields-as-columns}
 
 列选择器有两个选项卡：**Standard** 包含上面列出的内置列，**Custom** 则包含你教会的[自定义字段](../settings/custom-fields.md)，以及任何人员表单中的问题。在 **Custom** 选项卡中勾选某个自定义字段，即可将其添加为一列，每个人在该字段上的值都会显示在表格中。显示方式与人员档案上的相同：是/否字段显示 *Yes* 或 *No*，多项选择字段显示该选项的标签，日期则以简短日期格式显示。没有该字段值的人员，单元格会显示为空白。
 
@@ -100,7 +100,7 @@ People 页面顶部的 **Find a household or person** 搜索框可让你实时�
 对于更高级的查询，例如查找过去三个月内未到访的所有人，可以尝试 [AI 搜索](./ai-search.md)功能，它允许你使用自然语言提问进行搜索。
 :::
 
-## 高级搜索
+## 高级搜索 {#advanced-search}
 
 高级搜索允许你通过组合多个条件来构建精确的筛选器。点击 People 页面搜索框下方的 **Advanced** 即可打开它，然后展开一个类别，勾选你想要筛选的字段（点击字段名称或其复选框均可），并为每个字段选择运算符和值。类别包括 **Names**、**Demographics**（包括 **Grade** 和 **School**）、**Contact Information**、**Membership & Groups**（会籍状态、校区、添加日期、小组成员资格和小组类别）、**Activity**（奉献和考勤）以及 **Custom Fields**。
 

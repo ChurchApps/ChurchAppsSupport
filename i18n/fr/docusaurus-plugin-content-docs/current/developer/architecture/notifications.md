@@ -53,9 +53,13 @@ createNotifications(
 )
 ```
 
-Pour chaque destinataire, il enregistre une ligne dans `notifications` et appelle `attemptDeliveryWithEscalation`, qui parcourt l'échelle de canaux ci-dessous. Une ligne encore non lue pour le même `(contentType, contentId)` empêche sa recréation — ce garde-fou de déduplication est ignoré pour les envois `emailImmediate` (décalages de rappel, « courriel à tous » du staff, étapes de workflow qui gèrent leur propre déduplication) et pour les messages directs, qui envoient toujours un signal au socket.
+Pour chaque destinataire, il enregistre une ligne dans `notifications` et appelle `attemptDeliveryWithEscalation`, qui parcourt l'échelle de canaux ci-dessous. Une ligne encore non lue pour le même `(contentType, contentId)` empêche sa recréation. Pour les tâches et les cartes de flux de travail, une alerte d'assignation et une alerte de « nouveau message » de note sont vérifiées séparément, de sorte qu'une assignation non lue ne masque pas une note ultérieure. Ce garde-fou de déduplication est ignoré pour les envois `emailImmediate` (décalages de rappel, « courriel à tous » du staff, étapes de workflow qui gèrent leur propre déduplication) et pour les messages directs, qui envoient toujours un signal au socket.
 
 `shared/helpers/NotificationService.ts` reprend la même signature (`NotificationServiceOptions`) pour les appelants situés hors du module de messagerie, et est enregistré auprès du module de messagerie au démarrage.
+
+**Notes sur les tâches et les cartes.** Une nouvelle note sur une conversation `task` ou `workflowCard` est envoyée à toutes les personnes abonnées au fil ainsi qu'à la personne assignée actuelle, ou à chaque membre du groupe assigné (`NotificationHelper.loadTaskNoteRecipients`). Les personnes ayant désactivé le fil, ainsi que l'auteur de la note, sont exclues. Le créateur de la tâche n'est pas ajouté automatiquement, car certaines tâches (comme les demandes d'adhésion) sont créées au nom d'un membre, et les notes du staff ne doivent pas parvenir à ce membre.
+
+**Assignations de cartes.** Lorsqu'une carte de flux de travail reçoit un nouvel assigné qui est une personne, `WorkflowHelper` transmet `emailImmediate` avec un courriel « Carte assignée » généré, de sorte qu'il n'attend pas le récapitulatif. Les préférences `tasks` de la personne s'appliquent toujours. Si le courriel ne peut pas être créé, la notification simple est envoyée à la place.
 
 ## Chaîne d'escalade des canaux {#channel-escalation-chain}
 

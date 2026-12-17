@@ -121,7 +121,7 @@ The new `membership.sites` table is deliberately tiny:
 | `id` | `char(11)` PK | |
 | `churchId` | `char(11)` | Owning church |
 | `name` | `varchar(255)` | Display name (e.g. "Español", "Youth") |
-| `subDomain` | `varchar(45)` | **Unique index** — global namespace (below) |
+| `subDomain` | `varchar(45)` | **Unique** — global namespace (below) |
 
 Site scoping is then a single nullable-free column added to the content and domain tables:
 
@@ -130,9 +130,9 @@ Site scoping is then a single nullable-free column added to the content and doma
 | `domains` (membership) | `siteId char(11) NOT NULL DEFAULT ''` | Domain serves the primary site |
 | `pages`, `links`, `globalStyles`, `blocks` (content) | `siteId char(11) NOT NULL DEFAULT ''` | Primary site — and on **`blocks`**, `''` additionally means *shared across all sites* |
 
-Two migrations add all of this (`tools/migrations/membership/2026-07-02_sites.ts`, `tools/migrations/content/2026-07-02_site_id.ts`). Because the column defaults to `''`, every existing row keeps today's behavior with no backfill.
+The types above are the logical ones; the data is stored in SQLite (see [Database](../api/database.md)). Because the column defaults to `''`, every existing row keeps today's behavior with no backfill.
 
-**Global subdomain namespace.** `sites.subDomain` shares *one* namespace with `churches.subDomain` — a site subdomain can never collide with a church subdomain or another site's. This is enforced on **both** save paths: `SiteController.save` rejects a slug that hits either `churches` or `sites`, and `ChurchController.validateSave` does the same in reverse. A unique index on `sites.subDomain` backs it at the database level.
+**Global subdomain namespace.** `sites.subDomain` shares *one* namespace with `churches.subDomain` — a site subdomain can never collide with a church subdomain or another site's. This is enforced on **both** save paths: `SiteController.save` rejects a slug that hits either `churches` or `sites`, and `ChurchController.validateSave` does the same in reverse. The shared directory database, which holds every public subdomain route, also refuses a duplicate.
 
 **Pages uniqueness** widened from `(churchId, url)` to `(churchId, siteId, url)`, so two sites of one church can each own their own `/about`.
 

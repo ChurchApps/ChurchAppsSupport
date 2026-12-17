@@ -50,7 +50,7 @@ Tutti e tre chiamano gli stessi due moduli dell'API tramite `ApiHelper`: **Membe
 |----------------|-----------|---------|
 | `campuses` | name, address | Obsoleta qui -- le sedi sono gestite nel modulo membership (`/membership/campuses`); la copia del modulo presenze è congelata in sola lettura per i lettori legacy (`models/Campus.ts`) |
 | `services` | campusId, name | Un incontro ricorrente, ad esempio "Culto della domenica mattina" (`models/Service.ts`) |
-| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | Una fascia oraria all'interno di un culto, ad esempio "9:00" (`models/ServiceTime.ts`). Le colonne della pianificazione sono facoltative (migrazione `tools/migrations/attendance/2026-10-10_service_time_schedule.ts`) e determinano la [finestra di check-in](#scheduled-check-in-windows) |
+| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | Una fascia oraria all'interno di un culto, ad esempio "9:00 AM" (`models/ServiceTime.ts`). Le colonne della pianificazione sono facoltative e determinano la [finestra di check-in](#scheduled-check-in-windows) |
 | `groupServiceTimes` | groupId, serviceTimeId | Tabella di join: quali gruppi (aule) si incontrano in quali orari di culto (`models/GroupServiceTime.ts`) |
 | `sessions` | groupId, serviceTimeId, sessionDate | Un incontro di un gruppo in una data -- creato in modo pigro al momento del check-in (`models/Session.ts`) |
 | `visits` | personId, serviceId, visitDate, checkinTime, securityCode, checkinType, checkedInById, checkoutTime, checkedOutBy, checkedOutById | Una persona che partecipa in una data (`models/Visit.ts`). `checkinType` è `member` / `guest` / `volunteer` (NULL = membro legacy), impostato dal chiosco e usato dai controlli di capienza/rapporto `checkedInById` è la persona di membership che ha fatto il check-in del nucleo (vedi [Chi ha fatto il check-in](#who-checked-in)); un nome visualizzato transitorio `checkedInBy` viene compilato in lettura e non viene mai salvato. `checkoutTime` / `checkedOutBy` / `checkedOutById` vengono impostati dal check-out |
@@ -118,7 +118,7 @@ Poiché i gruppi sono l'unica fonte di verità, la stessa appartenenza ai gruppi
 
 ### Tipi di check-in {#check-in-types}
 
-Ogni visita porta un `checkinType` -- `member`, `guest` oppure `volunteer` (NULL significa legacy/membro; migrazione `tools/migrations/attendance/2026-07-03_checkin_type.ts`). Il tipo viene scelto **lato chiosco**: i chip Membro / Ospite / Volontario sulla riga espansa del membro (`B1Checkin/src/components/MemberServiceTimes.tsx`), applicati a ciascuna visita in attesa al completamento (`app/checkinComplete.tsx`, con valore predefinito `member`). Il server lo usa nel controllo -- i volontari contano per la copertura del rapporto invece che contro la capienza, e gli ospiti contano contro `guestCapacity`.
+Ogni visita porta un `checkinType` — `member`, `guest` oppure `volunteer` (NULL significa legacy/membro). Il tipo viene scelto **lato chiosco**: i chip Membro / Ospite / Volontario sulla riga espansa del membro (`B1Checkin/src/components/MemberServiceTimes.tsx`), applicati a ciascuna visita in attesa al completamento (`app/checkinComplete.tsx`, con valore predefinito `member`). Il server lo usa nel controllo -- i volontari contano per la copertura del rapporto invece che contro la capienza, e gli ospiti contano contro `guestCapacity`.
 
 ### Controlli di capienza e rapporto con i volontari {#capacity-and-volunteer-ratio-gates}
 

@@ -64,7 +64,7 @@ L'archive ZIP d'export B1 est une sauvegarde complète des données de votre ég
 - les champs personnalisés et leurs valeurs
 - les listes de personnes enregistrées
 
-Si la photo d'une personne ne peut pas être téléchargée ou lue pendant l'export, cette photo est ignorée et l'export se poursuit sans elle.
+Si la photo d'une personne ne peut pas être téléchargée ou lue pendant l'export, cette photo est ignorée et l'export se poursuit sans elle. Si une autre partie de vos données ne peut pas être lue, B1 Transfer affiche une erreur au lieu de produire une sauvegarde incomplète.
 
 Pour la restaurer, choisissez **Archive ZIP d'import B1** comme source et **Base de données B1** comme destination (voir [Importer des données](./importing-data.md)). Les foyers, les contacts de récupération et les listes enregistrées sont reconstruits avec les personnes. Les filtres des listes enregistrées sont redirigés vers les groupes, fonds, campus et champs personnalisés restaurés.
 :::

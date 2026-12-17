@@ -51,7 +51,7 @@ Credit card and bank account data is transmitted directly from the user's browse
 
 ### 3.3 Data Segregation
 
-Data is distributed across six independent databases (Membership, Giving, Attendance, Messaging, Doing, Content). Compromise of one database does not expose data from the others. For example, the Giving database contains donation amounts and dates but not the names or contact information of donors (stored in Membership).
+Each church's data is stored in its own database file, separate from every other church's. A shared database holds login accounts (with hashed passwords), the list of churches, and which churches each login belongs to. A church's file holds that church's membership, giving, attendance, messaging, task, and content records together.
 
 ### 3.4 Data Minimization
 
@@ -64,7 +64,7 @@ Data is distributed across six independent databases (Membership, Giving, Attend
 ChurchApps provides technical tools enabling churches to fulfill data subject requests:
 
 - **Access & Portability:** Full data export in machine-readable JSON format.
-- **Erasure:** Anonymization across all six databases, replacing personal data with generic values while preserving aggregate records required for financial reporting.
+- **Erasure:** Anonymization across all modules, replacing personal data with generic values while preserving aggregate records required for financial reporting.
 - **Restriction:** Inactive membership status excludes individuals from search, directory, reports, and messaging while retaining their record.
 - **Rectification:** Members and administrators can edit personal information through the application.
 
@@ -89,7 +89,7 @@ The risk to data subjects from this international transfer is assessed as **low*
 - Standard Contractual Clauses as the legal transfer mechanism
 - Encryption in transit and at rest
 - Strict access controls with only two authorized individuals
-- Data segregation across independent databases
+- A separate database file for each church
 - No storage of financial account details
 - Low sensitivity and low intelligence value of the data processed
 - Technical tools for exercising all data subject rights

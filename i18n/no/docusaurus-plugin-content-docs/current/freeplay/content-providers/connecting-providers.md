@@ -47,7 +47,7 @@ Hvordan du kobler til avhenger av leverandøren:
 
 Lessons.church, Bible Project og Jesus Film Project krever ingen innlogging. Velg kortet, og FreePlay kobler til med en gang, legger leverandøren til i listen **Bla** i sidemenyen, og åpner innholdsleseren.
 
-## Enhetsflyt-autentisering (QR-kode)
+## Enhetsflyt-autentisering (QR-kode) {#device-flow-authentication-qr-code}
 
 SignPresenter og B1.Church bruker en enhetsflyt, omtrent slik du logger inn i strømmetjenester på en TV:
 
@@ -65,7 +65,7 @@ En pulserende indikator **Venter på bekreftelse** og linjen **Sjekk telefonen d
 
 Når du kobler til **B1.Church**, kan godkjenningen i B1 Admin også tilordne en planstype til denne TV-en. I så fall åpner FreePlay skjermen for nedlasting av planen i stedet for leseren, og **Dagens plan** vises i sidemenyen. Se [Spille dagens plan](../plan-mode/playing-todays-plan.md).
 
-## Telefoninnlogging (kun QR-kode)
+## Telefoninnlogging (kun QR-kode) {#phone-sign-in-qr-code-only}
 
 **Dropbox**, **OneDrive** og **GO! Curriculum** bruker QR-kodeinnlogging uten kode å skrive inn:
 
@@ -80,7 +80,7 @@ Når du kobler til **B1.Church**, kan godkjenningen i B1 Admin også tilordne en
 GO! Curriculum viser bare aldersgruppene og videoene som ditt Go-medlemskap inkluderer. Logg inn med kontoen som har kirkens medlemskap.
 :::
 
-## Leverandørinnstillinger
+## Leverandørinnstillinger {#provider-settings}
 
 Når du velger et leverandørkort som viser merket **Tilkoblet**, åpnes skjermen **Leverandørinnstillinger** med leverandørens logo og navn øverst. Hver rad er en bryter du slår av og på med **Velg**:
 

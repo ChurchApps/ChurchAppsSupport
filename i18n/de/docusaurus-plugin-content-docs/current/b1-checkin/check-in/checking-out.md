@@ -37,7 +37,7 @@ Hat ein Elternteil das Abhol-Label verloren oder ohne Ausdruck eingecheckt, kann
 
 Ist niemand im Haushalt eingecheckt, zeigt das Kiosk **No one in this household is checked in right now.** Tippen Sie auf **New search**, um es erneut zu versuchen, oder auf **Enter code instead**, um zurück zum Code-Zahlenblock zu gehen.
 
-Wird ein Code falsch eingegeben, zeigt das Kiosk **No active check-ins match that code. Please try again.** und leert das Feld; ein Verbindungsproblem zeigt **Couldn't look up that code. Please try again.** Der Code-Zahlenblock bietet nur die Zeichen an, die ein Code enthalten kann (Ziffern 2-9 und Konsonanten), sodass ein Code nie einen Vokal, eine 0 oder eine 1 enthalten kann.
+Wird ein Code falsch eingegeben, zeigt der Kiosk **No active check-ins match that code. Please try again.** und leert das Feld; ein Verbindungsproblem zeigt **Couldn't look up that code. Please try again.** Dieselbe Meldung sehen Sie, egal ob nach Code oder Name, wenn der Kiosk die Abholliste des Haushalts oder eines der Kinder nicht laden kann. Dort wird abgebrochen, damit niemand übersehen wird, der als **Not Authorized** markiert ist. Versuchen Sie es erneut, und falls es weiterhin passiert, suchen Sie die Familie in B1 Admin nach und folgen Sie dem Kinderschutzverfahren Ihrer Gemeinde. Der Code-Zahlenblock bietet nur die Zeichen an, die ein Code enthalten kann (Ziffern 2-9 und Konsonanten), sodass ein Code nie einen Vokal, eine 0 oder eine 1 enthalten kann.
 
 :::warning
 Die Suche nach einer Familie über den Namen umgeht den Abgleich des Sicherheitscodes. Befolgen Sie daher das Verfahren Ihrer Gemeinde zur Kindersicherheit, etwa die Prüfung eines Ausweises oder den Abgleich der Person mit der Liste vertrauenswürdiger Abholpersonen des Haushalts, bevor Sie Kinder auf diesem Weg auschecken.
@@ -79,6 +79,8 @@ Hat die Kirche keinen Textnachrichten-Provider, zeigt das Kiosk **No SMS provide
 ## Etiketten nachdrucken {#reprinting-labels}
 
 Wenn ein Namensschild oder Abhol-Label verloren oder beschädigt wird, kann das Personal auf einer bemannten Station die Etiketten der Familie vom Auschecken-Bildschirm aus **nachdrucken**: Geben Sie den Sicherheitscode ein (oder suchen Sie die Familie über den Namen) und tippen Sie dann auf **Reprint labels**. Der Nachdruck verwendet denselben Drucker, dieselben Etikettenvorlagen und denselben Sicherheitscode wie das ursprüngliche Check-in, und das Kiosk bestätigt mit **Labels sent to printer**. Druckt keine der Gruppen der Familie Etiketten, lautet die Meldung **No labels to print.**
+
+Wenn Sie eine Familie nach Namen finden und die Kinder zu unterschiedlichen Zeiten eingecheckt wurden, behält jedes Etikett den Code aus seinem eigenen Check-in. **Reprint labels** ist deaktiviert, wenn einer der angezeigten Check-ins keinen 4-stelligen Sicherheitscode hat.
 
 ## Notfall-Rundfunk {#emergency-broadcast}
 

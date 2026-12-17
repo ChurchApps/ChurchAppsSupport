@@ -31,14 +31,13 @@ ChurchApps использует единую платформу доставки
 2. **Строки соединения** (`POST /messaging/connections`), записанные в таблицу `connections` — эти обозначают кортеж `(socketId, churchId, conversationId)` как подписчика комнаты.
 3. **Разброс на стороне сервера** через `DeliveryHelper.sendConversationMessages()` — когда сообщение сохраняется (`POST /messaging/messages/send`), сервер читает соответствующие строки соединения и отправляет типизированную полезную нагрузку на каждый открытый сокет.
 
-Нет Socket.IO, нет fallback дальнего опроса и нет отдельного микросервиса. WebSocket работает в том же процессе, что и REST API (Lambda `web` для HTTP, `socket` Lambda для WebSocket на AWS; один объединённый процесс локально и на Railway).
+Нет Socket.IO, нет fallback длинного опроса и нет отдельного микросервиса. WebSocket работает в том же процессе, что и REST API (Lambda `web` для HTTP, `socket` Lambda для WebSocket на AWS; один объединённый процесс локально и на самостоятельно развёрнутых серверах).
 
 ## Порты и транспорт
 
 | Окружение | HTTP | WebSocket |
 |-------------|------|-----------|
-| Локальная разработка   | `8084` | `ws://localhost:8087` (отдельный `WebSocketServer`) |
-| Railway / single-port хосты | общий | общий HTTP сервер (`SocketHelper.attachToServer()`) |
+| Локальная разработка, Docker и другие самостоятельно развёрнутые серверы (`SELF_HOSTED` задан) | `8084` | тот же порт, на общем HTTP-сервере (`SocketHelper.attachToServer()`) |
 | AWS Lambda  | API Gateway HTTP | API Gateway WebSocket (`$connect` / `$disconnect` / `$default` маршруты) |
 
 Селектор транспорта — это конфигурация `deliveryProvider`:

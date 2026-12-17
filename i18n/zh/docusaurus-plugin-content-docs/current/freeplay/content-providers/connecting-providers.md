@@ -47,7 +47,7 @@ description: "使用二维码、一次性代码，或完全无需登录，将 Fr
 
 Lessons.church、Bible Project 和 Jesus Film Project 不需要登录。选择卡片后，FreePlay 会立即连接，将该提供方添加到侧边栏的**浏览**列表中，并打开其内容浏览器。
 
-## 设备流程验证（二维码）
+## 设备流程验证（二维码） {#device-flow-authentication-qr-code}
 
 SignPresenter 与 B1.Church 使用设备流程，类似于您在电视上登录流媒体应用程序的方式：
 
@@ -65,7 +65,7 @@ SignPresenter 与 B1.Church 使用设备流程，类似于您在电视上登录�
 
 连接 **B1.Church** 时，在 B1 Admin 中的批准也可以为此电视指派一种计划类型。在这种情况下，FreePlay 会打开计划下载画面，而非浏览器，并且侧边栏会出现**今日计划**。请参阅[播放今日计划](../plan-mode/playing-todays-plan.md)。
 
-## 手机登录（仅限二维码）
+## 手机登录（仅限二维码） {#phone-sign-in-qr-code-only}
 
 **Dropbox**、**OneDrive** 与 **GO! Curriculum** 使用二维码登录，无需输入代码：
 
@@ -80,7 +80,7 @@ SignPresenter 与 B1.Church 使用设备流程，类似于您在电视上登录�
 GO! Curriculum 只会显示您的 Go 会员所包含的年龄组和视频。请使用持有您教会会员资格的账户登录。
 :::
 
-## 提供方设置
+## 提供方设置 {#provider-settings}
 
 选择显示**已连接**标记的提供方卡片，会打开其**提供方设置**页面，页面标题为提供方的标志与名称。每一行都是一个开关，使用**选择**键切换：
 

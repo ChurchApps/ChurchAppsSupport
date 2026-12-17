@@ -49,7 +49,7 @@ description: "在 B1 Admin 中设置付费活动报名：带价格的参与者�
 - **Allow pay later (cash or check)** -- 默认关闭。开启后，付费活动的付款步骤会在卡片表单下方提供 **Register and Pay Later** 按钮，并附有说明“Or register now and pay by cash or check at the event.”。报名会以**待定（pending）**状态保存，全额作为应付余额。没有在线奉献的教会始终允许稍后付款（参见[没有在线奉献的教会](#churches-without-online-giving)）。
 - **Confirmation Message** -- 可选的纯文本（最多 2,000 个字符），会添加到报名确认邮件中，例如交通指引、需要携带的物品或会议链接。换行会被保留。加入候补名单的人不会收到此消息，因为他们尚未获得名额。清空文本框即可停止发送。
 
-## 参与者类型
+## 参与者类型 {#attendee-types}
 
 参与者类型让你可以针对不同类别的参与者收取不同的价格，并分别限制每种类型的人数。
 
@@ -95,7 +95,7 @@ description: "在 B1 Admin 中设置付费活动报名：带价格的参与者�
 
 每个优惠码都会显示 **Uses** 计数，方便你了解其被兑换的频率。报名人在应用优惠码时会立即得到反馈，包括优惠码已过期、尚未开始或需要更多参与者等明确提示。
 
-## 候补名单
+## 候补名单 {#waitlist}
 
 在 **Registration Settings** 卡片中开启 **Enable Waitlist**。当活动达到名额上限时：
 
@@ -107,7 +107,7 @@ description: "在 B1 Admin 中设置付费活动报名：带价格的参与者�
 递补后的报名在付清余额之前会保持**待定（pending）**状态；付款（或无需付款）后即确认。
 :::
 
-## 报名名单
+## 报名名单 {#the-registration-roster}
 
 本节介绍名单中与费用相关的部分。若要了解名单页面、名单列、筛选器、**Add Attendee**、**Export CSV**，以及取消、恢复、递补和删除等操作的完整说明，请参阅[管理报名](./managing-registrations.md)。
 
@@ -129,7 +129,7 @@ description: "在 B1 Admin 中设置付费活动报名：带价格的参与者�
 
 如果没有符合条件的结果，名单会显示“No registrations match these filters.”。
 
-### 编辑报名
+### 编辑报名 {#editing-a-registration}
 
 1. 点击该行的详情图标，打开 **Registration Details**，然后点击 **Edit**。（已取消的报名无法编辑。）
 2. 更改每位参与者的名字、姓氏或 **Type**（每个类型都会显示其价格；也提供 **No type** 选项）。点击删除图标可移除某人，或点击 **Add Person** 并搜索教会中的人员将其添加进来——已在报名中的人员不会出现在搜索结果中。每位参与者都必须填写名字和姓氏。
@@ -195,7 +195,7 @@ description: "在 B1 Admin 中设置付费活动报名：带价格的参与者�
 
 付款通过你的教会已在用于奉献的同一个奉献网关进行。卡片信息直接发送给服务商，从不经过 B1 的服务器。价格始终由服务器根据你配置的类型、选项和优惠码计算，因此报名人无法篡改总额。已登录的成员可以使用已保存的信用卡付款。访客需要在结账时输入信用卡信息，并在付款前勾选 **I'm not a robot** 验证。
 
-### 没有在线奉献的教会
+### 没有在线奉献的教会 {#churches-without-online-giving}
 
 如果你的教会没有配置奉献服务商，付费活动仍然可以接受报名。付款步骤会告知报名人无法在线付款，并且可以直接向教会付款；**Register and Pay Later** 按钮会保存报名。报名会以**待定**状态保存，全额作为应付余额，并在名单中以余额警告的形式显示。当他们付款时，请在 **Registration Details** 对话框中使用 **Record Payment**（参见[记录付款和退款](#recording-payments-and-refunds)）；一旦余额全部付清，报名即变为已确认。
 

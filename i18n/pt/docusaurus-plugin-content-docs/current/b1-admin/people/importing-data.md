@@ -63,7 +63,7 @@ Os campos disponíveis do B1 incluem:
 - E-mail, Telefone residencial, Celular, Telefone comercial
 - Endereço linha 1, Endereço linha 2, Cidade, Estado, CEP
 - Data de nascimento, Aniversário de casamento, Gênero, Estado civil, Situação de membro
-- Nome do domicílio/família
+- Nome do domicílio/família — pessoas com o mesmo valor aqui são colocadas em um mesmo domicílio. Mapeie esta coluna se quiser manter as famílias juntas; compartilhar o sobrenome não basta, e quem não tiver valor recebe um domicílio próprio
 - Nome do grupo — atribui a pessoa a um grupo pelo nome
 - **Campo personalizado (correspondência pelo nome)** — salva a coluna em um dos [campos personalizados de pessoas](../settings/custom-fields.md) da sua igreja. Aparece uma caixa **Nome do campo no B1**, preenchida com o cabeçalho da coluna. Altere-a para o nome do campo exatamente como aparece no B1 (maiúsculas e minúsculas não importam).
 - **Resposta de formulário (campo personalizado)** — salva o valor dessa coluna como um campo personalizado vinculado ao registro da pessoa. Se você usar esta opção, será solicitado um nome para o formulário.
@@ -102,6 +102,9 @@ Selecione para onde você quer enviar os dados:
 - **Arquivo ZIP de exportação do B1** — Baixa os seus dados como um arquivo zip no formato do B1, que pode ser restaurado depois com o **Arquivo ZIP do B1**. Bom para backups.
 - **Arquivo ZIP de exportação do Breeze** — Converte os seus dados para o formato do Breeze.
 - **Arquivo ZIP de exportação do Planning Center** — Converte os seus dados para o formato do Planning Center.
+- **Tithe.ly Export** e **CCB / Pushpay Export** — Converta seus dados para o formato usado por esses sistemas.
+
+Uma doação dividida entre vários fundos é gravada como uma linha por fundo nos arquivos do Breeze, do Tithe.ly e do CCB / Pushpay, cada uma com o valor daquele fundo.
 
 :::warning
 A origem e o destino não podem ser o mesmo formato. Se forem iguais, a ferramenta avisará para evitar duplicação acidental.
@@ -128,6 +131,8 @@ Quando o destino é o **Banco de dados do B1**, o cartão de progresso se intitu
 :::info
 Ao restaurar um **Arquivo ZIP do B1**, registros que apontam para algo que não está mais no arquivo são ignorados em vez de interromper a importação: participações em grupos de pessoas ou grupos que não estão no zip, presenças de grupos ou pessoas excluídos, e vínculos entre grupos e horários de culto excluídos. Sessões de presença que nunca foram associadas a um horário de culto ainda são restauradas. Da mesma forma, ao exportar, uma foto que não puder ser baixada ou lida fica de fora para que a etapa **Fotos** continue.
 :::
+
+Se uma etapa falhar, a transferência para ali. Em uma importação, a mensagem informa que alguns registros podem ter sido salvos e qual lote verificar. Veja esse lote em **Configurações > Lotes** no B1 Admin e, se necessário, desfaça-o antes de executar a importação novamente. Caso contrário, você pode trazer pessoas ou doações duas vezes.
 
 :::warning
 Não feche o navegador enquanto a transferência estiver em andamento. Aguarde até que todas as etapas apareçam como concluídas.
@@ -194,3 +199,5 @@ Quando a transferência terminar, reserve alguns minutos para verificar os seus 
 Se você notar problemas, pode editar perfis individuais na página de Pessoas. Você também pode executar a ferramenta de transferência novamente para [exportar os seus dados](exporting-data.md) como backup.
 
 Se a própria importação tiver dado errado -- o arquivo errado, uma coluna mapeada incorretamente, pessoas que entraram duas vezes --, você pode desfazer a importação inteira em até 30 dias. Cada importação para o **Banco de dados do B1** é registrada como um lote chamado *Importação de `<origem>` `<data>`* em **Configurações > Lotes** no B1 Admin; clique em **Desfazer** nele para remover tudo o que a importação criou e, em seguida, corrija o arquivo e execute a importação novamente. Os registros que alguém editou desde a importação são mantidos. Veja [Lotes](../settings/batches.md).
+
+Enquanto os resultados de uma importação ainda estiverem na tela, o B1 Transfer também tem o botão **Desfazer importação**, que exclui os registros criados pela importação, inclusive os que você tiver editado depois. Se o B1 não conseguir confirmar que alguns deles foram excluídos, a ferramenta informa quantos. Clique em **Desfazer importação** novamente para tentar apenas esses.

@@ -48,7 +48,7 @@ Apri il [menu Jump](../introduction.md#getting-around-with-the-jump-menu) (la ba
 Usa il pulsante **Duplica** nell'elenco dei flussi di lavoro per copiare un flusso di lavoro esistente -- inclusi i suoi passaggi, le azioni automatiche e l'instradamento -- come punto di partenza per uno nuovo.
 :::
 
-## Costruire la bacheca con i passaggi
+## Costruire la bacheca con i passaggi {#building-the-board-with-steps}
 
 Ogni bacheca di flusso di lavoro è composta da **passaggi**, mostrati come colonne da sinistra a destra. Apri un flusso di lavoro e usa **Aggiungi passaggio** per creare ogni fase del tuo processo.
 
@@ -57,7 +57,7 @@ Quando aggiungi o modifichi un passaggio, puoi configurare:
 - **Nome passaggio** -- l'intestazione della colonna (per esempio "Chiamata di benvenuto" o "In attesa di iscrizione").
 - **Istruzioni** -- indicazioni facoltative per chi lavora la scheda, come uno script telefonico o una checklist. Compaiono in cima a ogni scheda di questo passaggio (vedi [Lavorare sulla bacheca](#working-the-board)). Lascia vuoto se non servono. Duplicare un flusso di lavoro copia le istruzioni di ogni passaggio.
 - **Scade tra (giorni)** -- imposta automaticamente una data di scadenza quando una scheda entra in questo passaggio. Le schede oltre la data di scadenza sono segnalate come **In ritardo**.
-- **Assegnatario predefinito** -- la persona o il gruppo a cui vengono assegnate automaticamente le nuove schede di questo passaggio. Quando l'assegnatario predefinito è una persona, riceve una notifica che una scheda le è stata assegnata.
+- **Assegnatario predefinito** -- la persona o il gruppo a cui vengono assegnate automaticamente le nuove schede di questo passaggio. Quando l'assegnatario predefinito è una persona, riceve una notifica e un'[email](#assignment-emails) che una scheda le è stata assegnata.
 - **Azioni automatiche** -- operazioni che il sistema esegue da solo quando una scheda arriva (vedi sotto).
 - **Instradamento** -- dove va la scheda quando lascia il passaggio (vedi [Instradamento](#routing-cards-with-outcomes-and-conditions)).
 
@@ -96,7 +96,7 @@ Dopo che tutte le azioni di un passaggio sono terminate, la scheda **resta su qu
 Le azioni automatiche vengono eseguite solo quando una scheda arriva attraverso il flusso normale -- quando viene aggiunta per la prima volta, quando un esito o un instradamento automatico la porta dentro, oppure dopo che un'Attesa è terminata. **Non** vengono rieseguite quando un membro dello staff trascina manualmente una scheda sul passaggio o la rimanda indietro, così una persona non riceve la stessa email due volte.
 :::
 
-### Invio di email
+### Invio di email {#sending-email}
 
 Scegli **Invia email**, seleziona uno dei tuoi modelli di email e, facoltativamente, scrivi un oggetto personalizzato. Quando una scheda entra nel passaggio, la persona riceve quell'email in automatico. (Se la persona non ha un indirizzo email registrato, il passaggio salta semplicemente questa azione, a meno che tu non attivi l'[alternativa al capofamiglia](#head-of-household-fallback).) I [campi unione](../settings/email-templates.md#merge-fields) nel modello, come `{{firstName}}` o `{{donorNumber}}`, vengono compilati con i dati della persona. Se un attivatore **Donazione · Creata** ha avviato il flusso di lavoro, i campi della donazione `{{amount}}`, `{{giftDate}}`, `{{fund}}` e `{{receipt}}` vengono compilati da quella donazione, anche nei passaggi che vengono eseguiti dopo un'Attesa. Vedi [Campi unione della donazione](../settings/email-templates.md#gift-merge-fields).
 
@@ -216,7 +216,7 @@ Se il passaggio della scheda ha delle [istruzioni](#building-the-board-with-step
 
 Dal pannello della scheda puoi:
 
-- **Assegnare** la scheda a un'altra persona o gruppo. Il nuovo assegnatario riceve una notifica che una scheda gli è stata assegnata, a meno che tu non assegni la scheda a te stesso.
+- **Assegnare** la scheda a un'altra persona o gruppo. Quando il nuovo assegnatario è una persona, riceve una notifica e un'[email](#assignment-emails), a meno che tu non assegni la scheda a te stesso.
 - **Posticipare** la scheda di 1 giorno, 3 giorni o 1 settimana per nascondere temporaneamente la sua scadenza, oppure scegliere **Scegli una data…** e selezionare un giorno nella finestra **Posticipa fino a** (domani o più avanti), poi fare clic su **Posticipa**. La scheda si riattiva all'inizio di quel giorno.
 - **Rimanda indietro** al passaggio precedente oppure **Salta** al passaggio successivo.
 - **Blocca assegnazione** -- mantiene lo stesso responsabile sulla scheda anche quando si sposta tra i passaggi. Per impostazione predefinita, spostare una scheda in un nuovo passaggio la riassegna all'assegnatario predefinito di quel passaggio; bloccare l'assegnazione mantiene la persona attuale responsabile per tutto il percorso.
@@ -226,7 +226,13 @@ Dal pannello della scheda puoi:
 
 Per una scheda relativa a una persona, il pannello mostra anche il cellulare e l'email di quella persona come link su cui toccare per chiamarla o inviarle un'email, più un link **Visualizza profilo** se hai il permesso di visualizzare le persone. La persona a cui la scheda è assegnata vede il telefono e l'email anche senza accesso a Persone. Se puoi modificare i membri del gruppo, fare clic sull'indirizzo email apre la finestra **Email**, dove puoi caricare un modello salvato e inviare da B1 (vedi [Inviare un'email a una persona](../people/adding-people.md#emailing-a-person)); altrimenti si apre la tua app di posta.
 
-Le note vengono salvate con la scheda. Chiunque possa aprire la scheda -- inclusa la persona o il gruppo a cui è assegnata -- può leggere le note e aggiungerne di proprie. Chi non può aprire la scheda non vede le sue note.
+Le note vengono salvate con la scheda. Chiunque possa aprire la scheda -- inclusa la persona o il gruppo a cui è assegnata -- può leggere le note e aggiungerne di proprie. Chi non può aprire la scheda non vede le sue note. Quando qualcuno aggiunge una nota, vengono avvisati la persona a cui è assegnata la scheda (o tutti nel gruppo assegnato), insieme a chiunque abbia già scritto una nota sulla scheda. La persona che ha scritto la nota non riceve alcun avviso.
+
+### Email di assegnazione {#assignment-emails}
+
+Quando una scheda viene assegnata a una persona, B1 le invia subito un'email. L'email indica di chi riguarda la scheda, il flusso di lavoro e il passaggio, le date di creazione e di scadenza, e a chi è assegnata. Il suo pulsante **Apri scheda** apre la scheda nell'app web mobile di B1. Vedi [Le mie attività](../../b1-church/getting-started/my-tasks.md).
+
+Chi ha disattivato le email per **Attività e follow-up** nelle proprie [Preferenze di notifica](../../b1-church/getting-started/notification-preferences.md) non riceve questa email. Le schede assegnate a un gruppo non ne inviano una.
 
 ### Azioni multiple
 
@@ -246,7 +252,7 @@ Gli esiti sono pulsanti mostrati nel pannello della scheda quando stai completan
 
 Questo permette a una sola decisione di indirizzare la persona su percorsi diversi.
 
-### Instradamento automatico (condizionale)
+### Instradamento automatico (condizionale) {#automatic-routing-conditional}
 
 Gli instradamenti automatici spostano una scheda in avanti **nel momento stesso in cui entra in un passaggio** (e dopo che le sue azioni automatiche sono terminate), senza che nessuno faccia clic, se la persona corrisponde a un insieme di condizioni. Aggiungi un instradamento, scegli il passaggio di destinazione e definisci una o più **condizioni** (per esempio il campus, l'età o lo stato di membro di una persona). I campi di testo possono essere confrontati esattamente oppure con **contiene**, **inizia con** o **finisce con**. Un instradamento senza condizioni corrisponde a tutti.
 

@@ -1,6 +1,6 @@
 ---
 title: "Pag-deploy ng API"
-description: "I-deploy ang ChurchApps API sa AWS Lambda gamit ang CloudFormation, na sumasaklaw sa demo at prod workflow, preview ng change set, rollback, database migration, at konpigurasyong SSM."
+description: "I-deploy ang ChurchApps API sa AWS Lambda gamit ang CloudFormation, na sumasaklaw sa demo at prod workflow, preview ng change set, rollback, pag-upgrade ng schema ng database, at konpigurasyong SSM."
 ---
 
 # Pag-deploy ng API
@@ -25,9 +25,10 @@ Ang Api ay dine-deploy ng GitHub Actions lamang: tumatakbo ang **Deploy Demo** s
 
 Bawat workflow ay:
 
-1. Nagbu-build ng code (`yarn build`) at ng Lambda layer ng mga runtime dependency (`yarn build-layer`).
-2. Nagpapatakbo ng `node deploy/deploy.mjs deploy --stage <demo|Prod>`. Ina-update nito ang CloudFormation stack na `api-<Stage>` mula sa `deploy/template.json` sa pamamagitan ng change set. Hindi na ginagamit ang Serverless Framework at `serverless.yml`.
-3. Tinatawag ang function na `migrate` (tingnan sa ibaba), saka tinitiyak na bawat function ay tumatakbo sa bagong build.
+1. Tinitingnan kung binabago ng release ang schema ng database o storage code, at ina-update muna ang mga SQLite worker kung oo (tingnan ang [Database Schema Upgrades](#database-migrations)).
+2. Nagbu-build ng code (`yarn build`) at ng Lambda layer ng mga runtime dependency (`yarn build-layer`).
+3. Nagpapatakbo ng `node deploy/deploy.mjs deploy --stage <demo|Prod>`. Ina-update nito ang CloudFormation stack na `api-<Stage>` mula sa `deploy/template.json` sa pamamagitan ng change set. Hindi na ginagamit ang Serverless Framework at `serverless.yml`.
+4. Tinitiyak na tumatakbo ang bawat function at malusog ang API.
 
 Ipinapakita at sinusuri ang change set bago ito tumakbo. Anumang bagay maliban sa mga update ng Lambda code at konpigurasyon (at ang karaniwang pag-ikot ng Lambda version, layer version, at API Gateway deployment) ay humihinto sa job bago may magbago. Pagkatapos ng update, ikinukumpara ng script ang live na konpigurasyon ng bawat function sa template.
 
@@ -41,9 +42,17 @@ Para magdagdag ng function, timer, REST route, o SSM setting, i-edit nang direkt
 
 Dahil hinaharangan ng change-set gate ang anumang bago, subukan ang pagbabago sa pamamagitan ng pagpapatakbo ng workflow ng stage na may naka-check na `plan` mula sa iyong branch. Nakalista sa plan ang mga bagong resource. Pagkatapos mag-merge, mag-deploy na may `allow_changes` na nakatakda sa eksaktong mga entry na iyon, pinaghihiwalay ng kuwit, sa anyong `[Add|Modify|Remove:]<ResourceType>:<LogicalId>` (halimbawa `Add:AWS::Lambda::Function:FooLambdaFunction,Add:AWS::Logs::LogGroup:FooLogGroup`). Tanging ang mga nakalistang pagbabago lamang ang papasa, at ang entry na walang tumutugma ay nagpapabigo sa run. Nagde-deploy ang demo sa merge, kaya ang unang demo deploy ng ganitong pagbabago ay hihinto sa gate nang hindi nagbabago ng anuman: patakbuhin muli nang manwal ang **Deploy Demo** mula sa `main` na may `allow_changes`, saka ang **Deploy Prod** sa parehong paraan.
 
-## Mga Database Migration
+## Pag-upgrade ng Schema ng Database {#database-migrations}
 
-Ina-apply ng **Deploy Prod** ang mga nakabinbing database migration bilang bahagi ng deploy. Tumatanggap lamang ng koneksyon mula sa loob ng VPC ang mga production database, kaya pagkatapos ng update ng stack, tinatawag ng workflow ang Lambda na `migrate` (`api-Prod-migrate`), na nagpapatakbo ng lahat ng nakabinbing migration ng bawat module at nagbabalik ng `{ ok, environment, modules }`. Kapag pumalya o tinanggihan ang alinmang module (halimbawa, database na walang kasaysayan ng migration), pumapalya ang job para hindi maiwan ng schema ang code. Binabawi ng **Rollback Prod** ang Lambda code lamang; nananatiling na-apply ang mga migration, kaya panatilihing additive ang mga ito. Tingnan ang [Server Admin -- Database Migrations](../server-admin.md#database-migrations) para sa pagsuri ng status o pagpapatakbo ng migration nang manwal.
+Nakaimbak ang datos ng production at demo sa mga SQLite file sa mga pribadong worker server (tingnan ang [Database](../api/database.md)). Ina-upgrade ng mga worker ang mga file mismo, kaya walang hiwalay na hakbang ng migration na kailangang patakbuhin sa deploy:
+
+- Ikinukumpara ng deploy workflow ang storage code sa huling na-verify na release. Kapag nagbago ito, ina-update at sinusuri muna ng workflow ang mga worker bago i-deploy ang API. Hindi ginagalaw ng ibang release ang mga worker.
+- Ipinapadala lamang ng **Deploy Prod** ang pagbabago sa storage pagkatapos maging matagumpay ang deploy ng parehong commit sa demo.
+- Tumatanggap ang file ng simbahan ng anumang kinakailangang upgrade bago pagsilbihan ng API ang simbahang iyon.
+
+Binabawi ng **Rollback Prod** ang Lambda code lamang. Nananatiling na-upgrade ang mga file, kaya gumawa ng mga pagbabago sa schema na maaari pa ring gumana ng nakaraang bersyon ng API. Hindi kailanman ginagalaw ng pagpapatakbo ng workflow na may naka-check na `plan` ang storage.
+
+Para sa hosted na operasyon gaya ng backup, pagsusuri, at recovery, tingnan ang [Hosted SQLite operations](https://github.com/ChurchApps/Api/blob/main/deploy/sqlite/README.md) sa Api repository.
 
 ## Ano ang Nalilikha
 
@@ -58,7 +67,7 @@ Bawat deployment ng API ay lumilikha o nag-a-update ng mga sumusunod na AWS Lamb
 | `timerMidnight` | Mga pang-araw-araw na digest email |
 | `timerScheduledTasks` | Mga pang-araw-araw na naka-iskedyul na gawain |
 | `timerWebhooks` | Mga webhook delivery at naka-iskedyul na push, kada minuto |
-| `migrate` | Nag-a-apply ng nakabinbing database migration; tinatawag ng mga deploy workflow |
+| `migrate` | Kinukumpirma na naka-configure ang SQLite directory. Hindi na nito binabago ang schema |
 | `sesFeedback` | Mga notification ng SES bounce at complaint mula sa SNS |
 
 ## Konpigurasyon ng Environment

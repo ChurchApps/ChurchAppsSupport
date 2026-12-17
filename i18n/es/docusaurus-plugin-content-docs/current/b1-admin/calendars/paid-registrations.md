@@ -49,7 +49,7 @@ Estas configuraciones en la tarjeta **Registration Settings** controlan cómo pa
 - **Allow pay later (cash or check)** -- Desactivado de forma predeterminada. Cuando está activado, el paso de pago de un evento de pago ofrece un botón **Register and Pay Later** debajo del formulario de la tarjeta, con la nota "Or register now and pay by cash or check at the event." La inscripción se guarda como **pending** con el monto total como saldo pendiente. Las iglesias sin donaciones en línea siempre permiten pagar después (consulte [Iglesias sin donaciones en línea](#churches-without-online-giving)).
 - **Confirmation Message** -- Texto plano opcional (hasta 2,000 caracteres) que se agrega al correo de confirmación de la inscripción, como indicaciones, qué traer o un enlace a una reunión. Se conservan los saltos de línea. Las personas que se unen a la lista de espera no reciben el mensaje, porque todavía no tienen un lugar. Borre el cuadro para dejar de enviarlo.
 
-## Tipos de asistente
+## Tipos de asistente {#attendee-types}
 
 Los tipos de asistente le permiten cobrar precios diferentes según el tipo de asistente, y limitar cada uno por separado.
 
@@ -95,7 +95,7 @@ Los inscritos eligen cantidades durante la inscripción, y los totales cuentan c
 
 Cada código muestra un conteo de **Uses** para que vea cuántas veces se ha canjeado. Los inscritos reciben respuesta inmediata al aplicar un código, incluidos mensajes claros cuando un código ha vencido, aún no ha comenzado o requiere más asistentes.
 
-## Lista de espera
+## Lista de espera {#waitlist}
 
 Active **Enable Waitlist** en la tarjeta Registration Settings. Cuando el evento alcanza su capacidad:
 
@@ -107,7 +107,7 @@ Active **Enable Waitlist** en la tarjeta Registration Settings. Cuando el evento
 Las inscripciones promovidas permanecen *pending* hasta que se pague cualquier saldo; al pagar (o si no hay nada que pagar), se confirman.
 :::
 
-## La lista de inscritos
+## La lista de inscritos {#the-registration-roster}
 
 Esta sección cubre el aspecto económico de la lista. Para la página de listado, las columnas, los filtros, **Add Attendee**, **Export CSV** y las acciones de cancelar, restaurar, promover y eliminar en detalle, consulte [Administrar inscripciones](./managing-registrations.md).
 
@@ -129,7 +129,7 @@ Las fichas de filtro encima de la tabla reducen la lista. Haga clic en una ficha
 
 Si nada coincide, la lista dice "No registrations match these filters."
 
-### Editar una inscripción
+### Editar una inscripción {#editing-a-registration}
 
 1. Haga clic en el icono de detalles de la fila para abrir **Registration Details** y luego haga clic en **Edit**. (Las inscripciones canceladas no se pueden editar).
 2. Cambie el nombre, el apellido o el **Type** de cada persona (cada tipo muestra su precio; también se ofrece **No type**). Haga clic en el icono de quitar para retirar a alguien, o haga clic en **Add Person** y busque a alguien de su iglesia para agregarlo; las personas ya inscritas no aparecen en la búsqueda. Cada persona necesita nombre y apellido.

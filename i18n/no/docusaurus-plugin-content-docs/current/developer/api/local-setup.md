@@ -1,21 +1,20 @@
 ---
 title: "Lokalt oppsett av API"
-description: "Sett opp ChurchApps API lokalt: klon repoet, konfigurer seks MySQL-moduldatabaser, initialiser skjemaet, og start utviklingsserveren med hot reload."
+description: "Sett opp ChurchApps API lokalt: klon repoet, installer avhengigheter, start utviklingsserveren med hot reload og innebygd SQLite-lagring, og last inn eksempeldata."
 ---
 
 # Lokalt oppsett av API
 
 <div class="article-intro">
 
-Denne veiledningen viser deg hvordan du setter opp ChurchApps API for lokal utvikling. Du kloner repoet, konfigurerer databasetilkoblingene, initialiserer skjemaet og starter utviklingsserveren med hot reload.
+Denne veiledningen viser deg hvordan du setter opp ChurchApps API for lokal utvikling. Du kloner repoet, installerer avhengighetene og starter utviklingsserveren med hot reload. API-et oppretter sin egen SQLite-database, så det er ingen databasetjener å installere.
 
 </div>
 
 <div class="prereqs">
 <h4>Før du begynner</h4>
 
-- Installer **Node.js 24+**, **Git** og **MySQL 8.0+** -- se [Prerequisites](../setup/prerequisites.md)
-- Opprett en MySQL-bruker med rettigheter til å lage databaser
+- Installer **Node.js 24+** og **Git** -- se [Forutsetninger](../setup/prerequisites.md)
 - Gå gjennom referansen [Environment Variables](../setup/environment-variables.md) for konfigurasjon av API
 
 </div>
@@ -34,57 +33,57 @@ Prosjektet bruker Yarn (en vakt blokkerer `npm install`):
 
 ```bash
 cd Api
+corepack enable
 yarn install
 ```
 
-### 3. Konfigurer miljøvariabler
+### 3. Start utviklingsserveren {#3-start-the-dev-server}
 
 ```bash
-cp .env.sample .env
+yarn dev
 ```
 
-Åpne `.env` og konfigurer MySQL-tilkoblingsstrengene dine. Hver modul trenger sin egen databasetilkobling i følgende format:
+API-et starter med hot reload på [http://localhost:8084](http://localhost:8084). Ved første kjøring oppretter det tomme SQLite-filer og sine egne nøkler under `.storage/development`. Ingen `.env`-fil eller AWS-legitimasjon trengs.
 
-```
-mysql://root:password@localhost:3306/dbname
-```
+### 4. Last inn eksempeldata (valgfritt) {#4-load-sample-data-optional}
 
-Du trenger tilkoblingsstrenger for alle seks moduldatabasene (membership, attendance, content, giving, messaging, doing).
-
-### 4. Initialiser databasene
+Stopp utviklingsserveren, og kjør deretter:
 
 ```bash
-npm run initdb
+yarn reset-demo
+yarn dev
 ```
 
-Dette oppretter alle seks databasene og tabellene deres automatisk.
+Dette oppretter tre eksempelmenigheter. Logg inn som `demo@b1.church` med passordet `password`. Dine tidligere lokale data beholdes i en mappe med tidsstempel ved siden av den nye.
 
-:::tip
-Du kan initialisere databasen for én enkelt modul med `npm run initdb -- --module=membership` (eller `attendance`, `content`, `giving`, `messaging`, `doing`).
+:::warning
+Disse kontoene er bare for lokal bruk. Eksponer aldri utviklingsserveren mot internett.
 :::
 
-### 5. Start utviklingsserveren
+### 5. Legg til valgfrie innstillinger {#5-add-optional-settings}
 
-```bash
-npm run dev
-```
-
-API-et starter med hot reload på [http://localhost:8084](http://localhost:8084).
+`yarn dev` leser ikke en `.env`-fil. For å prøve en funksjon som trenger en nøkkel (for eksempel `YOUTUBE_API_KEY`), eksporter variabelen i skallet ditt før du starter serveren. `.env.sample` lister de tilgjengelige innstillingene. Databaseinnstillinger fra et eldre oppsett, som `MEMBERSHIP_CONNECTION_STRING`, `DATABASE_URL`, eller alt som starter med `MYSQL_`, hindrer API-et i å starte, så fjern dem fra skallet ditt.
 
 ## Viktige kommandoer
 
 | Kommando | Beskrivelse |
 |---------|-------------|
-| `npm run dev` | Start utviklingsserveren med hot reload (tsx watch) |
-| `npm run build` | Rydd opp, kompiler TypeScript og kopier ressurser |
-| `npm run test` | Kjør tester med Node.js' innebygde testkjører (`node:test`) |
-| `npm run test:watch` | Kjør tester i watch-modus |
-| `npm run test:coverage` | Kjør tester med dekningsrapport |
-| `npm run lint` | Kjør ESLint med automatisk retting (ESLint er den eneste formateringsverktøyet) |
+| `yarn dev` | Start utviklingsserveren med hot reload (tsx watch) |
+| `yarn initdb` | Opprett eller oppgrader de lokale databasefilene uten å starte serveren |
+| `yarn populateDemo` | Legg til eksempeldata i en tom utviklingsmappe |
+| `yarn reset-demo` | Legg de gjeldende dataene til side og start på nytt med eksempeldata |
+| `yarn build` | Rydd opp, kompiler TypeScript og kopier ressurser |
+| `yarn test` | Kjør tester med Node.js' innebygde testkjører (`node:test`) |
+| `yarn test:sqlite` | Sjekk API-rutene mot en midlertidig server og eksempeldata |
+| `yarn test:watch` | Kjør tester i watch-modus |
+| `yarn test:coverage` | Kjør tester med dekningsrapport |
+| `yarn lint` | Kjør ESLint med automatisk retting (ESLint er den eneste formateringsverktøyet) |
+
+Stopp utviklingsserveren før du kjører en kommando som åpner de samme dataene. Bare én prosess kan bruke dem om gangen.
 
 ## Utrulling
 
-Staging-miljøet er faset ut. API-et rulles ut til demomiljøet ved hver push til `main`, og til produksjon via den manuelle arbeidsflyten **Deploy Prod**, som også kjører ventende databasemigreringer. Se [API Deployment](../deployment/apis.md) for detaljer.
+Staging-miljøet er faset ut. API-et rulles ut til demomiljøet ved hver push til `main`, og til produksjon via den manuelle arbeidsflyten **Deploy Prod**. Begge oppdaterer databasearbeiderne først når en utgivelse endrer skjemaet. Se [API Deployment](../deployment/apis.md) for detaljer.
 
 ## Lokal utvikling av biblioteker
 
@@ -104,6 +103,6 @@ Dette lar deg teste endringer i biblioteket mot API-et uten å publisere til npm
 
 ## Relaterte artikler
 
-- **[Database](./database.md)** -- Forståelse av arkitekturen med én database per modul
+- **[Database](./database.md)** -- Den felles katalogen, menighetsfiler og skjemaendringer
 - **[Module Structure](./module-structure.md)** -- Hvordan kontrollere, repositorier og modeller er organisert
 - **[Shared Libraries](../shared-libraries/index.md)** -- Arbeid med `@churchapps/helpers` og `@churchapps/apihelper`

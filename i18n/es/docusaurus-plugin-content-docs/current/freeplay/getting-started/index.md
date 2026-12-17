@@ -76,7 +76,7 @@ La barra lateral enumera, de arriba hacia abajo:
 
 Solo se muestran los elementos que aplican a este televisor. Un televisor sin plan, sin carpeta de anuncios y sin proveedores conectados solo muestra el logotipo y **Settings**. Un proveedor cuyo interruptor **Browse Library** esté desactivado en su [Configuración del proveedor](../content-providers/connecting-providers.md#provider-settings) se omite de la lista **Browse**.
 
-## La pantalla de configuración
+## La pantalla de configuración {#the-settings-screen}
 
 Seleccione **Settings** al final de la barra lateral para abrirla. Tiene cinco filas:
 

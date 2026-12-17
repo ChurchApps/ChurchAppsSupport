@@ -57,7 +57,7 @@ Mula rito, maaari kang:
 - **Ilipat ang pag-assign ng gawain** -- I-click ang **Assign** para pumili ng ibang tao o grupo. Ang bagong assignee ay makakatanggap ng parehong notification na "New Assignment" na ipinapadala ng bagong gawain (sa grupo, aabisuhan ang bawat miyembro ng grupo). Walang ipapadala kung piliin mo muli ang kasalukuyang assignee.
 - **Baguhin kung sino ang tungkol dito** -- I-click ang **Associate** para pumili ng ibang tao o grupo, o piliin ang **No person or group** para alisin ito.
 - **Baguhin ang due date** -- Pumili ng petsa sa field na **Due**; nagse-save ito kapag nag-click ka sa labas. (Ang mga gawaing ginawa para sa [serving assignment confirmation](./workflows.md#serving-assignment-confirmations) ay nagpapakita ng kanilang due date pero hindi ito mababago dito.)
-- **Magdagdag ng notes** -- Mag-post ng mga update o detalye para sa naitalagang tao sa notes ng gawain.
+- **Magdagdag ng notes** -- Mag-post ng mga update o detalye para sa naitalagang tao sa notes ng gawain. Bawat bagong note ay nagpapadala ng notification sa naitalagang tao (o sa lahat ng nasa itinalagang grupo) at sa sinumang nakasulat na ng note sa gawain, pero hindi sa taong sumulat nito.
 - **Mag-set ng paalala** -- Tingnan ang [Task Reminders](#task-reminders) sa ibaba.
 - **Palitan ang pangalan ng gawain** -- I-click ang lapis (**Edit title**) sa tabi ng pamagat, i-type ang bagong pamagat, at i-click ang **Save** (o pindutin ang **Enter**). I-click ang **Cancel** (o pindutin ang **Esc**) para panatilihin ang lumang pamagat.
 - **Burahin ang gawain** -- I-click ang **Delete task** at kumpirmahin ang "Delete this task? This cannot be undone." Babalik ka sa **My Work**. Kung gusto mong may maiwang talaan, isara na lang ang gawain.

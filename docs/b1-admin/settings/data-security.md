@@ -1,6 +1,6 @@
 ---
 title: "Data Security"
-description: "See how ChurchApps protects your church's data in B1 Admin, from hashed passwords and HTTPS to separated databases and GDPR data tools."
+description: "See how ChurchApps protects your church's data in B1 Admin, from hashed passwords and HTTPS to a separate database file for each church and GDPR data tools."
 ---
 
 # Data Security
@@ -38,10 +38,12 @@ We use the industry standard best practices for security, including encrypting a
 
 ## Data Segregation
 
-Data is separated into different databases based on scope. Each of our modules (Membership, Giving, Attendance, Messaging, Doing and Content) is an independent silo of data with their own databases. If one of them is compromised, the usefulness of the data is limited without others also being compromised. For example, if the Giving API/database was to be compromised, a bad actor could potentially gain access to a list of donations and dates (but never card/bank data). However, they would not have access to which users made the donations or which churches they were for as that data is stored in the separate Membership database.
+Each church's data is stored in its own database file. Your people, groups, giving, attendance, messages, tasks, and website content are kept in a file that belongs to your church only, and the file does not accept records from another church. Within a church's file, each part of B1 (Membership, Giving, Attendance, Messaging, Doing and Content) keeps its own set of tables.
+
+A separate shared database holds what is needed before a church is chosen, such as login accounts with hashed passwords, the list of churches, and which churches each login belongs to.
 
 :::info
-Data segregation means that compromising one system does not give access to all church data. Each API operates independently with its own database, limiting the impact of any potential breach.
+Because every church has its own file, its records are kept apart from every other church's. Your roles and permissions control who inside your church can see each kind of data.
 :::
 
 ## Limited Access

@@ -7,7 +7,7 @@ description: "Forklarer ChurchApps-APIets modulære monolittdesign, de seks data
 
 <div class="article-intro">
 
-ChurchApps-APIet er en **modulær monolitt** -- en enkelt kodebase som betjener seks datamoduler, der hver har sin egen database. Denne arkitekturen gir de organisatoriske fordelene med mikrotjenester (tydelige grenser, uavhengige datalagre) med den operasjonelle enkelheten til én enkelt utrulling.
+ChurchApps-API-et er en **modulær monolitt** -- en enkelt kodebase som betjener seks datamoduler, der hver har sine egne tabeller. Denne arkitekturen gir de organisatoriske fordelene med mikrotjenester (tydelige grenser, eget eierskap til data) med den operasjonelle enkelheten til én enkelt utrulling.
 
 </div>
 
@@ -27,7 +27,7 @@ ChurchApps-APIet er en **modulær monolitt** -- en enkelt kodebase som betjener 
 - **Kjøretid:** Node.js 24.x med TypeScript (ES-moduler)
 - **Rammeverk:** Express
 - **Avhengighetsinjeksjon:** Inversify (dekoratørbasert ruting)
-- **Database:** MySQL -- én database per modul, hver med sin egen tilkoblingspool
+- **Database:** SQLite -- én fil per menighet, pluss en felles katalogdatabase (se [Database](./database.md))
 - **Autentisering:** JWT-basert autentisering via `CustomAuthProvider`
 - **Utrulling:** AWS Lambda via en CloudFormation-mal (`deploy/template.json`)
 
@@ -36,18 +36,21 @@ ChurchApps-APIet er en **modulær monolitt** -- en enkelt kodebase som betjener 
 | Protokoll | Port | Beskrivelse |
 |----------|------|-------------|
 | HTTP | `8084` | Hoved-REST-API |
-| WebSocket | `8087` | Sanntids-socket-tilkoblinger |
+| WebSocket | `8084` | Sanntids-socket-tilkoblinger, på samme port som HTTP |
 
 ## Lambda-funksjoner
 
-Når API-et rulles ut til AWS, kjører det som seks Lambda-funksjoner:
+Når API-et rulles ut til AWS, kjører det som ni Lambda-funksjoner:
 
 - **`web`** -- Håndterer alle HTTP-forespørsler
+- **`mcpAuthorizer`** -- Sjekker tokenet på `/mcp`-forespørsler
 - **`socket`** -- Administrerer WebSocket-tilkoblinger
 - **`timer15Min`** -- Kjører hvert 30. minutt for e-postvarsler (navnet er historisk)
 - **`timerMidnight`** -- Kjører daglig for sammendragsepost og vedlikeholdsoppgaver
 - **`timerScheduledTasks`** -- Kjører daglig for forfalne automatiseringer og forfalt arbeidsflytbehandling
 - **`timerWebhooks`** -- Kjører hvert minutt for å levere køede utgående webhooks
+- **`migrate`** -- Bekrefter at SQLite-katalogen er konfigurert
+- **`sesFeedback`** -- Håndterer e-postbounce- og klagevarsler
 
 ## Delte biblioteker
 
@@ -63,7 +66,7 @@ API-et bruker ES-moduler (`"type": "module"` i `package.json`). Sørg for at imp
 ## I denne delen
 
 - **[Lokalt oppsett](./local-setup.md)** -- Klon, konfigurer og kjør API-et lokalt
-- **[Database](./database.md)** -- Arkitektur med én database per modul, skriptfiler for skjema og mønstre for datatilgang
+- **[Database](./database.md)** -- Den felles katalogen, én fil per menighet, skjemaendringer og datatilgangsmønstre
 - **[Modulstruktur](./module-structure.md)** -- Kontrollere, repositorier, modeller og autentisering
 - **[API-nøkler](./api-keys.md)** -- Personlige tilgangstokener for skript og koblinger
 - **[Tilkoblede apper (OAuth)](./connected-apps.md)** -- Flerleietakers OAuth-flyt for tredjepartsapper

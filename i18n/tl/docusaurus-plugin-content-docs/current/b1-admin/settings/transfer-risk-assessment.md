@@ -51,7 +51,7 @@ Ang credit card at bank account data ay direktang ipinapadala mula sa browser ng
 
 ### 3.3 Data Segregation
 
-Ang data ay ibinahagi sa anim na independent databases (Membership, Giving, Attendance, Messaging, Doing, Content). Ang compromise ng isang database ay hindi nagsasawalat ng data mula sa iba. Halimbawa, ang Giving database ay naglalaman ng donation amounts at dates ngunit hindi ang mga pangalan o contact information ng mga donors (nakaimbak sa Membership).
+Ang datos ng bawat simbahan ay nakaimbak sa sarili nitong database file, hiwalay sa lahat ng ibang simbahan. May hawak ang isang shared database ng mga login account (na may hashed na password), ang listahan ng mga simbahan, at kung aling mga simbahan ang kabilang sa bawat login. Ang file ng isang simbahan ay naglalaman ng membership, giving, attendance, messaging, task, at content record ng simbahang iyon nang magkakasama.
 
 ### 3.4 Data Minimization
 
@@ -64,7 +64,7 @@ Ang data ay ibinahagi sa anim na independent databases (Membership, Giving, Atte
 Ang ChurchApps ay nagbibigay ng mga technical tools na nagpapahintulot sa mga parokya na tuparin ang mga kahilingan ng data subject:
 
 - **Access & Portability:** Kabuuang data export sa machine-readable JSON format.
-- **Erasure:** Anonymization sa lahat ng anim na databases, na pinapalitan ang personal data ng generic values habang pinapanatili ang aggregate records na kinakailangan para sa financial reporting.
+- **Erasure:** Anonymization sa lahat ng module, na pinapalitan ang personal data ng generic values habang pinapanatili ang aggregate records na kinakailangan para sa financial reporting.
 - **Restriction:** Ang inactive membership status ay nagsasawalat sa mga indibidwal mula sa search, directory, reports, at messaging habang pinapanatili ang kanilang record.
 - **Rectification:** Ang mga miyembro at administrators ay maaaring mag-edit ng personal information sa pamamagit ng application.
 
@@ -89,7 +89,7 @@ Ang panganib sa mga data subjects mula sa international transfer na ito ay sinur
 - Standard Contractual Clauses bilang legal transfer mechanism
 - Encryption in transit at at rest
 - Mahigpit na access controls na may dalawang lamang na authorized individuals
-- Data segregation sa independent databases
+- Hiwalay na database file para sa bawat simbahan
 - Walang pag-iimbak ng financial account details
 - Mababang sensitivity at mababang intelligence value ng data na napoproseso
 - Mga technical tools para sa pagsasagawa ng lahat ng data subject rights

@@ -36,7 +36,7 @@ ChurchApps kjører gaver etter en gateway-modell: kirken beholder sin egen Strip
 └─────────────────────┬───────────────────────┘
                       │  lagre donations + fundDonations — dedup via eventLogs / transactionId
                       ▼
-                MySQL (giving-skjema)
+        SQLite (giving tables, church file)
 ```
 
 Tre prinsipper gjelder på tvers av stacken:
@@ -109,7 +109,7 @@ En admin lagrer gateway-legitimasjon via `POST /giving/gateways` (`GatewayContro
 
 ## Datamodell
 
-Giving-skjemaet (`Api/src/modules/giving/db/DatabaseTypes.ts`, modeller i `models/`) er et MySQL-skjema som nås gjennom Kysely:
+Giving-skjemaet (`Api/src/modules/giving/db/DatabaseTypes.ts`, modeller i `models/`) lagres i hver menighets SQLite-fil og nås gjennom Kysely (se [Database](../api/database.md)):
 
 | Tabell | Rolle |
 |-------|-------|

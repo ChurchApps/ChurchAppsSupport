@@ -35,7 +35,7 @@ description: "在 B1 Admin 中为 B1.church 会员应用配置导航标签页、
 
 移动菜单中还包括 **App Theme**、**Member portal**、**B1 CheckIn**、**Labels** 和 **Push Notifications**。App Theme 和 Member portal 将在下文介绍；有关安排推送通知的内容，请参阅[推送通知](#push-notifications)。**B1 CheckIn** 包含自助终端设置：二维码访客登记、家长在选择要办理签到的人员之前看到的[签到公告](../attendance/check-in.md#check-in-announcement)，以及自助终端主题。请参阅[签到](../attendance/check-in.md)。
 
-## 添加新标签页
+## 添加新标签页 {#adding-a-new-tab}
 
 1. 点击页面顶部的 **Add Tab** 按钮。
 2. 填写标签页详细信息：
@@ -91,7 +91,7 @@ description: "在 B1 Admin 中为 B1.church 会员应用配置导航标签页、
 可以在礼拜前后将二维码放在周报或幻灯片上，方便人们当场安装应用。
 :::
 
-## 会员目录与消息设置
+## 会员目录与消息设置 {#member-directory--messaging-settings}
 
 移动端同一部分中的 **Member portal** 项目（`/mobile/b1-mobile`，标题为 **Portal settings**）包含管理 B1.church 体验中会员目录和私人消息的设置。您需要 **Edit Church Settings** 权限。更改以下任何设置后，请点击页面底部的 **Save**：
 
@@ -113,7 +113,7 @@ description: "在 B1 Admin 中为 B1.church 会员应用配置导航标签页、
 由于最低年龄检查依赖出生日期，请确保您会众中儿童的出生日期已填写。此设置与[签到安全控制](../attendance/checkin-safety.md)属于同一类儿童安全功能。
 :::
 
-### 主屏幕登录提示
+### 主屏幕登录提示 {#home-screen-sign-in-prompt}
 
 访客在未登录的情况下打开应用的[主屏幕](/docs/b1-church/getting-started/navigating#home)时，会看到一段简短的提示 — 默认内容为 *“Sign in to see your groups, giving, and more.”*（登录即可查看您的小组、奉献等内容），旁边附有一个 **Sign In** 按钮。同一成员门户页面（`/mobile/b1-mobile`）上的 **Home screen sign-in prompt** 设置可让您更改此提示：
 
@@ -130,7 +130,7 @@ description: "在 B1 Admin 中为 B1.church 会员应用配置导航标签页、
 
 点击 **Save** 应用设置。申请本身将在[日历审批](../calendars/approvals.md)中进行审核。
 
-### 主屏幕图块
+### 主屏幕图块 {#home-screen-tiles}
 
 带有照片的标签页（请参阅[添加新标签页](#adding-a-new-tab)下的 **Image**）会在应用的[主屏幕](/docs/b1-church/getting-started/navigating#home)上以照片图块的形式显示，位于以您教会名称为标题的区域中。如果您为“每日经文”（Verse of the Day）标签页添加了照片，它也会包含在内。带照片的标签页同时也会显示在标签栏中。
 
@@ -147,7 +147,7 @@ description: "在 B1 Admin 中为 B1.church 会员应用配置导航标签页、
 
 点击 **Save** 应用设置。
 
-### 主屏幕分区
+### 主屏幕分区 {#home-screen-sections}
 
 已登录的会员始终可以在[我的页面](/docs/b1-church/getting-started/me-page)上看到自己的出勤记录和已提交的表单。同一成员门户页面（`/mobile/b1-mobile`）上的 **Home screen sections** 开关也可以将这些内容显示在主屏幕上：
 
@@ -178,7 +178,7 @@ description: "在 B1 Admin 中为 B1.church 会员应用配置导航标签页、
 
 如果 B1 在尝试发送时已超过 30 分钟，该通知会被标记为 *Missed* 且不会发送；失败三次的通知会显示 *Failed* 并附上错误信息。将通知从列表中移除不会收回已经收到该通知的人员所收到的内容。当推送没有附带链接时，点击它会对于全教会推送打开应用的通知列表，对于群组推送则打开该群组的页面。在[通知偏好设置](../../b1-church/getting-started/notification-preferences.md)中关闭了 **Church Announcements** 的会员，无论推送是发给所有人还是某个群组，都不会收到这些推送。
 
-## 这些标签页的显示位置
+## 这些标签页的显示位置 {#where-these-tabs-appear}
 
 您在此配置的标签页，会显示在会员从 `https://yourchurchname.b1.church` 任一页面安装的 **B1.church PWA** 中。您在此页面所做的更改，会在会员下次打开应用时生效。
 

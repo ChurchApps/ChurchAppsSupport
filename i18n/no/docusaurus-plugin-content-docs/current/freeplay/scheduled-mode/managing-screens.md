@@ -70,7 +70,7 @@ Resten av siden har disse seksjonene:
 Hvis en skjerm viser manglende filer, sjekk at den er online og har ledig lagringsplass. TV-en laster ned manglende filer selv neste gang den sjekker inn.
 :::
 
-## Redigere en skjerm
+## Redigere en skjerm {#editing-a-screen}
 
 1. Klikk på **Edit** ved siden av skjermen, eller på siden dens.
 2. Endre **Label**, **Calendar** eller **Mode** (**Scheduled** eller **Manual**).

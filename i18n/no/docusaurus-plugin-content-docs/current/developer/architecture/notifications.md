@@ -53,9 +53,13 @@ createNotifications(
 )
 ```
 
-For hver mottaker lagrer den en rad i `notifications` og kaller `attemptDeliveryWithEscalation`, som går gjennom kjeden av kanaler nedenfor. En fortsatt ulest rad for samme `(contentType, contentId)` hindrer ny oppretting. Denne dedupliseringsvakten hoppes over for `emailImmediate`-sendinger (påminnelsesforskyvninger, «send e-post til alle» fra ansatte, arbeidsflyttrinn som håndterer sin egen deduplisering) og for direktemeldinger, som alltid sender ping via socket.
+For hver mottaker lagrer den en rad i `notifications` og kaller `attemptDeliveryWithEscalation`, som går gjennom kjeden av kanaler nedenfor. En fortsatt ulest rad for samme `(contentType, contentId)` hindrer ny oppretting. For oppgaver og arbeidsflytkort matches et tildelingsvarsel og et «Ny melding»-notatvarsel hver for seg, så en ulest tildeling skjuler ikke et senere notat. Denne dedupliseringsvakten hoppes over for `emailImmediate`-sendinger (påminnelsesforskyvninger, «send e-post til alle» fra ansatte, arbeidsflyttrinn som håndterer sin egen deduplisering) og for direktemeldinger, som alltid sender ping via socket.
 
 `shared/helpers/NotificationService.ts` speiler den samme signaturen (`NotificationServiceOptions`) for kallere utenfor meldingsmodulen, og er registrert i meldingsmodulen ved oppstart.
+
+**Oppgave- og kortnotater.** Et nytt notat på en `task`- eller `workflowCard`-samtale går til alle som abonnerer på tråden, pluss den nåværende ansvarlige, eller alle medlemmer i den tildelte gruppen (`NotificationHelper.loadTaskNoteRecipients`). De som har slått av tråden, og personen som skrev notatet, utelates. Oppgavens opphavsperson legges ikke til automatisk, fordi noen oppgaver (for eksempel medlemsforespørsler) opprettes i et medlems navn, og ansattes notater skal ikke nå det medlemmet.
+
+**Kortoppgaver.** Når et arbeidsflytkort får en ny ansvarlig som er en person, sender `WorkflowHelper` `emailImmediate` med en ferdig e-post «Card assigned», så den venter ikke på sammendraget. Personens `tasks`-innstillinger gjelder fortsatt. Hvis e-posten ikke kan lages, sendes det vanlige varselet i stedet.
 
 ## Kjeden for eskalering av kanaler {#channel-escalation-chain}
 

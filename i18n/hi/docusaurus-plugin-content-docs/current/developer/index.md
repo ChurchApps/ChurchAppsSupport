@@ -21,7 +21,7 @@ ChurchApps लगभग 20 ओपन-सोर्स प्रोजेक्ट
 - **बैकएंड:** Node.js / Express APIs, CloudFormation के माध्यम से AWS Lambda पर डिप्लॉय
 - **वेब:** React 19 (Vite और Next.js), Material-UI 7
 - **मोबाइल:** Expo के साथ React Native
-- **डेटाबेस:** MySQL 8.0, हर API मॉड्यूल के लिए एक डेटाबेस
+- **Database:** SQLite, हर चर्च के लिए एक फ़ाइल के साथ एक साझा डायरेक्टरी
 
 ## इस खंड में क्या है
 
@@ -29,7 +29,7 @@ ChurchApps लगभग 20 ओपन-सोर्स प्रोजेक्ट
   - [Prerequisites](./setup/prerequisites.md) -- आवश्यक उपकरण और सॉफ़्टवेयर
   - [Project Overview](./setup/project-overview.md) -- सभी प्रोजेक्ट एक नज़र में
   - [Environment Variables](./setup/environment-variables.md) -- `.env` फ़ाइलें कॉन्फ़िगर करना
-- **[API](./api/index.md)** -- कोर API स्थानीय सेटअप, डेटाबेस initialization, और मॉड्यूल संरचना
+- **[API](./api/index.md)** -- कोर API स्थानीय सेटअप, डेटाबेस स्टोरेज, और मॉड्यूल संरचना
 - **[Web Apps](./web-apps/index.md)** -- B1Admin, B1App, और LessonsApp को स्थानीय रूप से चलाना
 - **[Mobile Apps](./mobile/index.md)** -- B1Checkin और अन्य Expo ऐप बनाना
 - **[Shared Libraries](./shared-libraries/index.md)** -- Helpers, ApiHelper, और AppHelper के साथ काम करना

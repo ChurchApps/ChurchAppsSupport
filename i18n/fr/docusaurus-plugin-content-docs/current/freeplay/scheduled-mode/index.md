@@ -33,7 +33,7 @@ Lorsque rien n'est planifié, les écrans d'un calendrier lisent sa **boucle par
 
 Une entrée de calendrier peut aussi lire un plan de service. Choisissez le type de plan sous **Plans de service** lorsque vous ajoutez un événement, et l'écran lit le plan de la semaine depuis B1 Admin. Cela inclut les leçons GO! Curriculum, même celles que vous avez personnalisées dans le plan. L'écran utilise l'identifiant GO! Curriculum lié au ministère du type de plan dans B1 Admin, ou la connexion GO! Curriculum de l'église si le ministère n'en a pas.
 
-## Démarrer
+## Démarrer {#getting-started}
 
 Tant que vous n'avez pas effectué chacune de ces étapes, la page **Écrans** affiche une liste de **Pour commencer** avec un lien pour chaque étape :
 

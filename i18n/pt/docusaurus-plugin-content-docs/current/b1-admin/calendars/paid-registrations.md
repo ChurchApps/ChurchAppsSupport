@@ -49,7 +49,7 @@ Estas configurações no cartão **Configurações de inscrição** controlam co
 - **Permitir pagamento posterior (dinheiro ou cheque)** -- Desativado por padrão. Quando ativado, a etapa de pagamento de um evento pago oferece um botão **Inscrever-se e pagar depois** abaixo do formulário do cartão, com a observação "Ou faça a inscrição agora e pague em dinheiro ou cheque no evento." A inscrição é salva como **pendente**, com o valor total como saldo devedor. Igrejas sem contribuições online sempre permitem o pagamento posterior (consulte [Igrejas sem contribuições online](#churches-without-online-giving)).
 - **Mensagem de confirmação** -- Texto simples opcional (até 2.000 caracteres) acrescentado ao e-mail de confirmação da inscrição, como instruções de chegada, o que levar ou um link de reunião. As quebras de linha são mantidas. Pessoas que entram na lista de espera não recebem a mensagem, pois ainda não têm uma vaga. Limpe a caixa para deixar de enviá-la.
 
-## Tipos de participante
+## Tipos de participante {#attendee-types}
 
 Os tipos de participante permitem cobrar preços diferentes para diferentes tipos de participantes — e limitar cada um separadamente.
 
@@ -95,7 +95,7 @@ Os inscritos escolhem as quantidades durante a inscrição, e os totais contam p
 
 Cada código mostra uma contagem de **Usos**, para que você veja quantas vezes ele foi utilizado. Os inscritos recebem retorno imediato ao aplicar um código — incluindo mensagens claras quando um código expirou, ainda não começou ou exige mais participantes.
 
-## Lista de espera
+## Lista de espera {#waitlist}
 
 Ative **Ativar lista de espera** no cartão Configurações de inscrição. Quando o evento atinge a capacidade:
 
@@ -107,7 +107,7 @@ Ative **Ativar lista de espera** no cartão Configurações de inscrição. Quan
 Inscrições promovidas permanecem *pendentes* até que qualquer saldo seja pago; o pagamento (ou a ausência de valor a pagar) as confirma.
 :::
 
-## A lista de participantes
+## A lista de participantes {#the-registration-roster}
 
 Esta seção trata do lado financeiro da lista de participantes. Para a página de listagem, as colunas da lista, os filtros, **Adicionar participante**, **Exportar CSV** e as ações de cancelar, restaurar, promover e excluir por completo, consulte [Gerenciar inscrições](./managing-registrations.md).
 
@@ -129,7 +129,7 @@ Os chips de filtro acima da tabela restringem a lista. Clique em um chip para at
 
 Se nada corresponder, a lista diz "Nenhuma inscrição corresponde a estes filtros."
 
-### Editar uma inscrição
+### Editar uma inscrição {#editing-a-registration}
 
 1. Clique no ícone de detalhes da linha para abrir **Detalhes da inscrição** e depois clique em **Editar**. (Inscrições canceladas não podem ser editadas.)
 2. Altere o nome, o sobrenome ou o **Tipo** de cada pessoa (cada tipo mostra seu preço; **Sem tipo** também é oferecido). Clique no ícone de remoção para retirar alguém, ou clique em **Adicionar pessoa** e pesquise alguém da sua igreja para incluí-lo — pessoas já presentes na inscrição ficam fora da pesquisa. Cada pessoa precisa de nome e sobrenome.
@@ -195,7 +195,7 @@ Cada inscrito pendente ou confirmado que deve dinheiro recebe um e-mail com o ev
 
 Os pagamentos passam pelo mesmo gateway de contribuições que a sua igreja já usa para as doações — os dados do cartão vão direto para o provedor e nunca passam pelos servidores do B1. Os preços são sempre calculados no servidor, a partir dos tipos, seleções e códigos de desconto configurados, então um inscrito não consegue alterar o total. Membros conectados podem pagar com um cartão salvo. Visitantes digitam o cartão no checkout e precisam marcar a caixa **Não sou um robô** antes de pagar.
 
-### Igrejas sem contribuições online
+### Igrejas sem contribuições online {#churches-without-online-giving}
 
 Se a sua igreja não tiver um provedor de contribuições configurado, eventos pagos ainda podem receber inscrições. A etapa de pagamento informa aos inscritos que o pagamento online não está disponível e que eles podem pagar diretamente à igreja, e um botão **Inscrever-se e pagar depois** salva a inscrição. Ela é salva como **pendente**, com o valor total como saldo devedor, e aparece na lista com um alerta de saldo. Quando a pessoa pagar, use **Registrar pagamento** na caixa de diálogo Detalhes da inscrição (consulte [Registrar pagamentos e reembolsos](#recording-payments-and-refunds)); quando o saldo for pago integralmente, a inscrição é confirmada.
 

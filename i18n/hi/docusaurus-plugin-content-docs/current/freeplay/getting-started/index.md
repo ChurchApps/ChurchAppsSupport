@@ -76,7 +76,7 @@ FreePlay TV रिमोट के लिए बनाया गया है।
 
 केवल वे आइटम दिखते हैं जो इस TV पर लागू होते हैं। जिस TV पर कोई plan, कोई announcements folder, और कोई जुड़ा प्रदाता नहीं है, उस पर केवल लोगो और **Settings** दिखते हैं। जिस प्रदाता का **Browse Library** स्विच उसकी [Provider Settings](../content-providers/connecting-providers.md#provider-settings) में बंद है, वह **Browse** सूची से बाहर रहता है।
 
-## Settings स्क्रीन
+## Settings स्क्रीन {#the-settings-screen}
 
 साइडबार के नीचे **Settings** चुनकर उसे खोलें। इसमें पाँच पंक्तियाँ हैं:
 

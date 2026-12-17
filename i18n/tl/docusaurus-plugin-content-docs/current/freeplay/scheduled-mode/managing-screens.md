@@ -70,7 +70,7 @@ Ang natitirang bahagi ng page ay may mga section na ito:
 Kung may ipinapakitang nawawalang file ang screen, tiyaking online ito at may libreng storage. Awtomatikong dina-download ng TV ang mga nawawalang file sa susunod nitong pag-check in.
 :::
 
-## Pag-edit ng Screen
+## Pag-edit ng Screen {#editing-a-screen}
 
 1. I-click ang **Edit** sa tabi ng screen, o sa page nito.
 2. Baguhin ang **Label**, **Calendar**, o **Mode** (**Scheduled** o **Manual**).

@@ -56,7 +56,7 @@ FreePlay는 앱을 시작할 때마다 현재 계획을 백그라운드에서도
 - **Make sure a plan is scheduled for this plan type**(이 계획 유형에 계획이 예약되어 있는지 확인하세요)과 함께 나타나는 **The plan could not be loaded**(계획을 불러올 수 없음)는 B1 Admin에 그 계획 유형의 현재 계획이 없다는 뜻입니다. 계획을 예약한 다음 **Try Again**(다시 시도)을 선택하세요.
 - **You're offline**(**Internet access is currently unavailable**(인터넷에 현재 접속할 수 없음))은 TV가 인터넷에 접속할 수 없다는 뜻입니다. 계획을 이전에 다운로드했다면 **Play Downloaded Content**를 눌러 그대로 재생할 수 있습니다. [FreePlay 문제 해결](../getting-started/troubleshooting.md#the-tv-says-youre-offline)을 참고하세요.
 
-## 제공자로서 B1.Church 연결하기
+## 제공자로서 B1.Church 연결하기 {#connecting-b1church-as-a-provider}
 
 B1.Church 콘텐츠 제공자는 페어링 코드 방식 없이도 같은 현재 계획을 제공합니다.
 

@@ -47,7 +47,7 @@ La forma de conectarse depende del proveedor:
 
 Lessons.church, Bible Project y Jesus Film Project no necesitan inicio de sesión. Seleccione la tarjeta y FreePlay se conecta de inmediato, agrega el proveedor a la lista **Explorar** de la barra lateral y abre su explorador de contenido.
 
-## Autenticación por flujo de dispositivo (código QR)
+## Autenticación por flujo de dispositivo (código QR) {#device-flow-authentication-qr-code}
 
 SignPresenter y B1.Church usan un flujo de dispositivo, similar a cómo inicia sesión en las aplicaciones de streaming de un TV:
 
@@ -65,7 +65,7 @@ Un indicador pulsante de **Esperando confirmación** y la línea **Revise su tel
 
 Cuando se conecta **B1.Church**, la aprobación en B1 Admin también puede asignar un tipo de plan a este TV. En ese caso, FreePlay abre la pantalla de descarga del plan en lugar del explorador, y **Plan de hoy** aparece en la barra lateral. Vea [Reproducir el plan de hoy](../plan-mode/playing-todays-plan.md).
 
-## Inicio de sesión con teléfono (solo código QR)
+## Inicio de sesión con teléfono (solo código QR) {#phone-sign-in-qr-code-only}
 
 **Dropbox**, **OneDrive** y **GO! Curriculum** usan un inicio de sesión con código QR, sin código que escribir:
 
@@ -80,7 +80,7 @@ Cuando se conecta **B1.Church**, la aprobación en B1 Admin también puede asign
 GO! Curriculum solo muestra los grupos de edad y los videos que incluye su membresía Go. Inicie sesión con la cuenta que tiene la membresía de su iglesia.
 :::
 
-## Configuración del proveedor
+## Configuración del proveedor {#provider-settings}
 
 Al seleccionar una tarjeta de proveedor que muestra la insignia **Conectado**, se abre su pantalla **Configuración del proveedor**, encabezada con el logotipo y el nombre del proveedor. Cada fila es un interruptor que se activa con **Seleccionar**:
 

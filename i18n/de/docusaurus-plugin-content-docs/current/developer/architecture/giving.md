@@ -36,7 +36,7 @@ ChurchApps betreibt Spenden nach einem Gateway-Modell: Die Gemeinde unterhält i
 └─────────────────────┬───────────────────────┘
                       │  save donations + fundDonations — dedup via eventLogs / transactionId
                       ▼
-                MySQL (giving schema)
+        SQLite (giving tables, church file)
 ```
 
 Drei Grundsätze gelten im gesamten Stack:
@@ -109,7 +109,7 @@ Ein Administrator speichert die Zugangsdaten eines Gateways über `POST /giving/
 
 ## Datenmodell
 
-Das Giving-Schema (`Api/src/modules/giving/db/DatabaseTypes.ts`, Modelle in `models/`) ist ein MySQL-Schema, auf das über Kysely zugegriffen wird:
+Das Giving-Schema (`Api/src/modules/giving/db/DatabaseTypes.ts`, Modelle in `models/`) wird in der SQLite-Datei jeder Gemeinde gespeichert und über Kysely angesprochen (siehe [Datenbank](../api/database.md)):
 
 | Tabelle | Funktion |
 |-------|------|

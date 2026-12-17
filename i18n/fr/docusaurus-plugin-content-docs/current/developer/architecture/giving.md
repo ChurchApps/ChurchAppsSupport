@@ -37,7 +37,7 @@ ChurchApps gère les dons selon un modèle de passerelle : l'église conserve so
 └─────────────────────┬───────────────────────┘
                       │  enregistrer donations + fundDonations — dédoublonnage via eventLogs / transactionId
                       ▼
-                MySQL (schéma giving)
+        SQLite (giving tables, church file)
 ```
 
 Trois principes tiennent dans toute la pile :
@@ -110,7 +110,7 @@ Un administrateur enregistre les identifiants de la passerelle par `POST /giving
 
 ## Modèle de données
 
-Le schéma giving (`Api/src/modules/giving/db/DatabaseTypes.ts`, modèles dans `models/`) est un schéma MySQL accédé via Kysely :
+Le schéma giving (`Api/src/modules/giving/db/DatabaseTypes.ts`, modèles dans `models/`) est stocké dans le fichier SQLite de chaque église et accédé via Kysely (voir [Base de données](../api/database.md)) :
 
 | Table | Rôle |
 |-------|------|

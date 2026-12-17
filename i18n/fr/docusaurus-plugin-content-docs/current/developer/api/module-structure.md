@@ -132,7 +132,7 @@ const people = await repos.person.loadAll(churchId);
 
 ## Communication entre modules {#cross-module-communication}
 
-Chaque module possède sa propre base de données (voir [Base de données](./database.md)), et un module ne requête jamais directement les tables d'un autre module. Quand un module a besoin de données possédées par un autre -- par exemple, le module doing résolvant les personnes de membership -- il passe par la **gateway** du module propriétaire dans `src/shared/modules/` :
+Chaque module possède ses propres tables (voir [Base de données](./database.md)), et un module n'interroge jamais directement les tables d'un autre module. Lorsqu'un module a besoin de données possédées par un autre -- par exemple, le module doing résolvant les personnes de membership -- il passe par la **gateway** du module propriétaire dans `src/shared/modules/` :
 
 ```typescript
 import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
@@ -140,10 +140,10 @@ import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
 const people = await getMembershipModuleGateway().loadPeople(churchId, personIds);
 ```
 
-Chaque gateway (`MembershipModuleGateway`, `GivingModuleGateway`, et ainsi de suite) est une interface TypeScript définissant exactement quelles opérations le module propriétaire expose au reste de l'API. L'interface est le contrat : les implémentations actuelles lisent la base de données du module propriétaire dans le processus, mais parce que les appelants ne dépendent que de l'interface, une implémentation pourrait être échangée -- par exemple, pour celle qui fait des appels HTTP -- si un module était jamais extrait en un service séparé.
+Chaque gateway (`MembershipModuleGateway`, `GivingModuleGateway`, et ainsi de suite) est une interface TypeScript définissant exactement quelles opérations le module propriétaire expose au reste de l'API. L'interface est le contrat : les implémentations actuelles lisent les tables du module propriétaire dans le processus, mais parce que les appelants ne dépendent que de l'interface, une implémentation pourrait être remplacée -- par exemple, par une implémentation qui fait des appels HTTP -- si un module était un jour extrait en service séparé.
 
 :::info
-Si les données que vous avez besoin vivent dans un autre module et sa gateway n'expose pas une opération pour cela, étendez l'interface gateway plutôt que d'atteindre les repositories ou la base de données du module pour ce qui n'existe pas encore.
+Si les données dont vous avez besoin se trouvent dans un autre module et que sa gateway n'expose pas d'opération pour cela, étendez l'interface de la gateway plutôt que d'accéder aux dépôts ou aux tables de l'autre module.
 :::
 
 ## Authentification et autorisation
@@ -171,8 +171,8 @@ Appelez toujours `au.checkAccess()` avant d'effectuer des opérations de donnée
 
 La classe `Environment` gère la configuration dans les environnements :
 
-- **Développement local :** Lit à partir du fichier `.env` à la racine du projet
-- **Environnements déployés :** Lit à partir d'AWS SSM Parameter Store
+- **Développement local et auto-hébergement :** Lit les variables d'environnement et génère lui-même ses clés JWT et de chiffrement au premier lancement
+- **Environnements déployés :** Lit les variables d'environnement que le script de déploiement renseigne à partir d'AWS SSM Parameter Store
 
 ```typescript
 // Accéder aux variables d'environnement
@@ -184,23 +184,26 @@ Cette abstraction signifie que votre code n'a pas besoin de savoir d'où provien
 
 ## Fonctions Lambda
 
-Lors du déploiement sur AWS, l'API s'exécute en tant que six fonctions Lambda :
+Lorsqu'elle est déployée sur AWS, l'API fonctionne sous forme de neuf fonctions Lambda :
 
 | Fonction | Objectif |
 |----------|---------|
 | `web` | Gère toutes les requêtes API REST HTTP |
+| `mcpAuthorizer` | Vérifie le jeton des requêtes `/mcp` |
 | `socket` | Gère les connexions WebSocket pour les fonctionnalités en temps réel |
 | `timer15Min` | Programmée toutes les 30 minutes pour les notifications par e-mail (le nom est historique) |
 | `timerMidnight` | Programmée quotidiennement pour les e-mails de résumé et la maintenance |
 | `timerScheduledTasks` | Programmée quotidiennement pour les automations dues et le traitement des flux de travail en retard |
 | `timerWebhooks` | Programmée chaque minute pour livrer les webhooks sortants en attente |
+| `migrate` | Confirme que le répertoire SQLite est configuré |
+| `sesFeedback` | Traite les notifications de rebond et de plainte des courriels |
 
 :::info
-Localement, la fonction `web` s'exécute sur le port 8084 et la fonction `socket` s'exécute sur le port 8087. Les fonctions de minuterie peuvent être déclenchées manuellement pendant le développement.
+En local, un seul processus gère les connexions HTTP et WebSocket sur le port 8084 et exécute les minuteries selon leur calendrier normal. Pour en lancer une immédiatement, arrêtez le serveur de développement et utilisez `yarn timer:30min`, `yarn timer:midnight` ou `yarn scheduled-tasks`.
 :::
 
 ## Articles connexes
 
-- **[Base de données](./database.md)** -- Chaînes de connexion, scripts de schéma et modèles d'accès aux données
+- **[Base de données](./database.md)** -- Le répertoire partagé, un fichier par église, les modifications de schéma et les modèles d'accès aux données
 - **[Configuration locale de l'API](./local-setup.md)** -- Guide de configuration complet étape par étape
 - **[ApiHelper](../shared-libraries/api-helper.md)** -- La bibliothèque partagée qui fournit `CustomBaseController` et les middleware d'authentification

@@ -110,16 +110,9 @@ El personal de la iglesia solicita la aprobación con el botón **Request review
 
 ## Migraciones de base de datos {#database-migrations}
 
-El flujo de trabajo **Deploy Prod** aplica por sí mismo las migraciones pendientes. Las bases de datos alojadas solo aceptan conexiones desde dentro de la red de la API, así que un runner de GitHub no puede alcanzarlas; en su lugar, justo después de `serverless deploy`, el flujo invoca la función Lambda `migrate` de la API (`api-Prod-migrate`), que ejecuta las migraciones pendientes de cada módulo con el mismo ejecutor que esta pestaña y hace fallar el despliegue si algún módulo da error o es rechazado. **Rollback Prod** revierte solo el código de la Lambda; las migraciones aplicadas permanecen aplicadas. La pestaña **Database Migrations** sirve para revisar el estado, ejecutar lo que un despliegue no haya ejecutado (por ejemplo, en el entorno de demostración, cuyo despliegue no migra) y establecer una línea base en módulos sin historial. (Las instalaciones Docker autoalojadas siguen ejecutando las migraciones automáticamente al arrancar el contenedor de la API).
+La pestaña **Database Migrations** ya no tiene nada que administrar. La API guarda sus datos en archivos SQLite y los actualiza por sí misma (consulte [Cambios de esquema](/docs/developer/api/database#schema-changes)). La pestaña muestra el entorno actual, una tabla vacía y **Every module is up to date.**, y **Run Pending Migrations** permanece deshabilitado.
 
-La pestaña muestra el entorno actual y una fila por módulo (membership, attendance, giving, etc.) con su estado, el número de migraciones aplicadas y pendientes, y la última aplicada.
-
-- **Run Pending Migrations** aplica cada migración pendiente, un módulo a la vez, en orden. Se detiene en la primera falla y muestra lo que se aplicó en cada módulo.
-- Un módulo marcado como **No history** tiene una base de datos anterior al seguimiento de migraciones. Nunca se ejecuta automáticamente, porque reproduciría migraciones de datos antiguas sobre tablas activas. En su lugar, haga clic en **Check Schema** en ese módulo. La API compara las tablas, columnas e índices que crea cada migración con la base de datos activa y marca cada migración como **Already applied**, **Missing**, **Partly applied** o **Data only**. La comprobación no cambia nada.
-- En los resultados de la comprobación, **Record as Already Applied** escribe las migraciones detectadas en el historial de migraciones sin ejecutarlas (previa confirmación). Se registra todo hasta la última migración **Already applied**, incluidas las **Data only** de ese rango; las **Missing** permanecen pendientes y después pueden ejecutarse normalmente con **Run Pending Migrations**.
-- Una migración **Partly applied** impide el registro. Si la migración es segura para volver a ejecutarla (léala primero), marque **Re-run** para que quede pendiente y se ejecute otra vez desde el inicio.
-
-El panel de Server Admin y la CLI (`yarn migrate:up`) usan el mismo migrador de Kysely y la misma tabla `kysely_migration`, así que siempre coinciden en lo que está aplicado. Los endpoints correspondientes son `GET /membership/serverHealth/migrations`, `POST /membership/serverHealth/migrations/:module/run`, `GET .../:module/detect` y `POST .../:module/baseline`, todos exclusivos de Server.Admin.
+El texto de la parte superior de la pestaña, que indica ejecutar aquí las migraciones tras una versión, ya no aplica. `GET /membership/serverHealth/migrations` sigue respondiendo, con una lista `modules` vacía. Las rutas que ejecutaban, detectaban o registraban migraciones se han eliminado.
 
 ## Páginas relacionadas
 

@@ -137,7 +137,7 @@ Stand Alone 양식에는 특정 양식에만 접근 권한을 주는 **Form Memb
 후속 이메일은 교회가 그룹 이메일 발송을 승인받은 뒤에만 나가며, 교회의 일일 이메일 한도에 포함됩니다. [교회의 그룹 이메일 켜기](../groups/group-members.md#turning-on-group-email-for-your-church)를 참고하세요.
 :::
 
-## 양식 복제하기
+## 양식 복제하기 {#duplicating-a-form}
 
 기존 양식을 새 양식의 출발점으로 쓰려면, 양식 목록에서 양식 옆의 **Duplicate**를 클릭하고 확인하세요. **Form duplicated** 메시지가 나타나며, B1은 모든 질문을 포함한 양식의 정확한 사본을 만듭니다. 이 사본은 이름을 바꾸고 독립적으로 편집할 수 있습니다.
 

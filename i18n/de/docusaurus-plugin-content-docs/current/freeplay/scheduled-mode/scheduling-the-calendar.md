@@ -112,7 +112,7 @@ Beim Löschen eines Kalenders werden auch seine Ereignisse gelöscht. Bildschirm
 
 Um einen Bildschirm in einen anderen Kalender zu verschieben, bearbeiten Sie den Bildschirm. Siehe [Einen Bildschirm bearbeiten](./managing-screens.md#editing-a-screen).
 
-## Wie Bildschirme Änderungen übernehmen
+## Wie Bildschirme Änderungen übernehmen {#how-screens-pick-up-changes}
 
 Gekoppelte Bildschirme laden alles herunter, was für die nächsten 7 Tage geplant ist. Sie prüfen etwa alle 5 Minuten in FreePlay Admin auf Änderungen an Kalendern, Playlists und Plänen. Inhalte verbundener Drittanbieter werden aktualisiert, wenn FreePlay startet oder aufwacht, alle 15 Minuten, während ein geplanter Anbieterordner abgespielt wird (etwa ein Dropbox- oder Google-Drive-Ordner für Beschilderung), und alle 4 Stunden, wenn es untätig ist oder Playlists oder Pläne abspielt.
 

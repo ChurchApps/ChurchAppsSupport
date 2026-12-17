@@ -38,7 +38,7 @@ Die Profilseite der Person wird geöffnet, sodass Sie weitere Details ergänzen 
 Wenn Sie von einem anderen Gemeindeverwaltungssystem migrieren, können Sie mit der Funktion [Import Data](importing-data.md) Ihr gesamtes Verzeichnis aus einer CSV-Datei übernehmen – das geht deutlich schneller, als Personen einzeln hinzuzufügen.
 :::
 
-### Warnungen bei Duplikaten
+### Warnungen bei Duplikaten {#duplicate-warnings}
 
 Wenn Sie im Formular **Add a New Person** eine E-Mail-Adresse eingeben, prüft B1 vor dem Speichern auf Duplikate. Stimmt die E-Mail-Adresse (oder, wenn Sie die Person über das vollständige Bearbeitungsformular anlegen, die Telefonnummer oder die Kombination aus Vorname, Nachname und Geburtsdatum) mit einer bereits vorhandenen Person in Ihrer Datenbank überein, erscheint der Dialog **Possible Duplicate**, bevor der neue Datensatz gespeichert wird. Er listet jede passende Person mit E-Mail-Adresse, Telefonnummer und Geburtsdatum auf, damit Sie einen Vergleich anstellen können.
 
@@ -47,7 +47,7 @@ Wenn Sie im Formular **Add a New Person** eine E-Mail-Adresse eingeben, prüft B
 
 Diese Prüfung findet nur statt, wenn Sie eine völlig neue Person anlegen – das Bearbeiten eines bestehenden Datensatzes löst sie nie aus. Sie verhindert nur neue Duplikate; sie führt keine bereits vorhandenen Datensätze zusammen. Um bereits doppelt vorhandene Datensätze zu finden und zusammenzuführen, verwenden Sie [Possible Duplicates](./searching-people.md#possible-duplicates) auf der Seite People.
 
-## Details bearbeiten
+## Details bearbeiten {#editing-details}
 
 1. Klicken Sie auf der Profilseite der Person links unterhalb des Abschnitts **Household** auf die Schaltfläche **Edit**.
 2. Ergänzen Sie im Formular **Personal Details** weitere Angaben wie einen **Title** (wählen Sie Mr, Mrs, Miss, Ms, Dr, Prof, Rev oder Pastor aus der Liste oder geben Sie einen eigenen Titel mit bis zu 10 Zeichen ein), zweiten Vornamen, Spitznamen, **Name Tag Notes** (werden auf Check-in-Namensschildern gedruckt und im Profil als Warnhinweis angezeigt), **Donor Number**, den Mitgliedschaftsstatus (**Visitor**, **Guest**, **Regular Attendee**, **Member**, **Staff**, **Inactive** oder **Deceased**), Geschlecht, Familienstand, Geburtsdatum und Hochzeitstag, Campus, Adresse, Telefonnummern mit Durchwahl und (für Kinder und Schüler) Klassenstufe und Schule. Aktivieren Sie **Hide me from the member directory**, um die Person aus dem [gedruckten Verzeichnis](./print-directory.md) und dem Mitgliederverzeichnis der App herauszuhalten. Aktivieren Sie **Disable private messages**, damit die Person in der B1-App keine neuen Einzelnachrichten mehr beginnen oder empfangen kann; sie kann weiterhin an Gruppenunterhaltungen teilnehmen, bestehende private Unterhaltungen bleiben unberührt, und nur Mitarbeitende können diese Einstellung ändern. Sie wirkt zusammen mit der gemeindeweiten Einstellung [Minimum Age for Private Messages](../settings/mobile-app.md). [Benutzerdefinierte Felder](../settings/custom-fields.md) erscheinen dort, wo das Anpassungspaket Ihrer Gemeinde sie platziert (die Felder, die aus der alten Seite Custom Fields übernommen wurden, stehen am Ende des Formulars).
@@ -88,7 +88,7 @@ Hat dieselbe Person zwei Datensätze, führen Sie sie über den Datensatz zusamm
 
 Alles aus dem entfernten Datensatz wird auf den behaltenen übertragen: Die Mitglieder des anderen Haushalts treten diesem Haushalt bei, Gruppenmitgliedschaften werden hinzugefügt (eine Gruppe, in der beide Datensätze waren, wird nur einmal behalten), Anwesenheit, Spenden, Formulareinreichungen, Notizen, Dokumente und Werte [benutzerdefinierter Felder](../settings/custom-fields.md) werden übernommen, und der entfernte Datensatz wird gelöscht. Ihren eigenen Datensatz können Sie auf diese Weise nicht entfernen. Klicken Sie auf **Close** im Panel, um ohne Zusammenführung abzubrechen.
 
-## Eine Person per E-Mail kontaktieren
+## Eine Person per E-Mail kontaktieren {#emailing-a-person}
 
 Ist für die Person eine E-Mail-Adresse hinterlegt, erscheint eine Schaltfläche **Email** neben **Edit**, unterhalb des Haushalts auf der linken Seite des Profils.
 
@@ -139,7 +139,7 @@ Jede Datei zeigt ihren **Name**, ihre **Size** und das Datum **Added** mit der A
 Dokumente von Personen sind privat. Sie werden immer im Speicher von ChurchApps abgelegt, auch wenn Ihre Gemeinde einen eigenen Anbieter für [Dateispeicher](../settings/church-settings.md) nutzt, und jeder Download verwendet einen Link, der nach wenigen Minuten abläuft. Die Dokumente und Links einer Person werden mit exportiert, wenn Sie deren Daten über **Data Management** exportieren.
 :::
 
-## Mit Formularen arbeiten
+## Mit Formularen arbeiten {#working-with-forms}
 
 Sie können benutzerdefinierte Formulare direkt im Profil einer Person ausfüllen. Dabei handelt es sich um benutzerdefinierte Formulare, die Sie gemäß der Anleitung [Formulare erstellen](../forms/creating-forms.md) anlegen können.
 

@@ -137,7 +137,7 @@ Legg til symbolet `{answers}` i teksten for å inkludere en kopi av det personen
 Oppfølgings-e-poster sendes først når menigheten din er godkjent for å sende gruppe-e-post, og de teller mot menighetens daglige grense for e-post. Se [Slå på gruppe-e-post for menigheten din](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::
 
-## Duplisere et skjema
+## Duplisere et skjema {#duplicating-a-form}
 
 For å bruke et skjema som utgangspunkt for et nytt, klikker du på **Duplicate** ved siden av skjemaet på listen over Forms og bekrefter. Meldingen **Form duplicated** vises, og B1 lager en nøyaktig kopi av skjemaet -- inkludert alle spørsmål -- som du deretter kan gi nytt navn og redigere uavhengig.
 

@@ -37,7 +37,7 @@ B1 Admin integreres med **Stripe**, **Kingdom Funding** og **Paystack** (for men
 Stripe-hemmeligheten din (Secret Key) vises bare én gang. Kopier den til et trygt sted før du forlater Stripe-dashbordet. Hvis du mister den, må du generere en ny nøkkel.
 :::
 
-## Velge valuta
+## Velge valuta {#choosing-your-currency}
 
 Etter at du har valgt Stripe som leverandør, vises en nedtrekksmeny **Currency** ved siden av API-nøklene dine. Velg valutaen som tilsvarer oppgjørsvalutaen til Stripe-kontoen din, slik at gaver belastes riktig.
 
@@ -65,7 +65,7 @@ Google Pay krever ingen oppsett. Apple Pay krever at domenet til givesiden din e
 
 Givere på den offentlige givesiden kan krysse av for **Give anonymously**. En anonym gave registreres uten giver, går fortsatt til fundet giveren valgte, og vises som **Anonymous** i batchene og rapportene dine. Giverens e-post er fortsatt påkrevd, slik at kvitteringen kan sendes, men det opprettes ingen personpost. Anonyme gaver er kun engangsgaver og vises ikke på noen givoppgave.
 
-## Mislykkede gjentakende gaver
+## Mislykkede gjentakende gaver {#failed-recurring-gifts}
 
 Når en gjentakende gave via Stripe eller Kingdom Funding mislykkes (for eksempel et utløpt eller avvist kort), vises den mislykkede belastningen under **Donations > Failed Gifts** med giveren, beløpet, datoen og årsaken gatewayen oppga. Klikk på **Retry** for å forsøke belastningen på nytt når giveren har oppdatert betalingsmetoden sin.
 
@@ -100,7 +100,7 @@ Denne kontrollen fungerer for Stripe, Kingdom Funding og Paystack. For PayPal ka
 
 Gavesiden din er nå aktiv. Medlemmene kan besøke den på `yoursubdomain.b1.church/donate`.
 
-## Dele giverlenken din
+## Dele giverlenken din {#sharing-your-giving-link}
 
 For å finne giver-nettadressen din, gå til **B1 Admin** og klikk på ikonet **Settings** for å se underdomenet ditt. Giverlenken din følger formatet:
 
@@ -110,7 +110,7 @@ Del denne lenken på nettstedet ditt, i e-poster eller i kirkebladet, slik at me
 
 Du kan også klikke på **Giving Page Link** øverst på **Donations > Funds** for å kopiere denne lenken eller laste den ned som en QR-kode (**Download PNG**).
 
-### Lenker med forhåndsvalgt fund og beløp
+### Lenker med forhåndsvalgt fund og beløp {#links-with-a-preset-fund-and-amount}
 
 For å sende givere rett til et bestemt fund, går du til **Donations > Funds** og klikker på **Giving Link** for fundet. Skriv eventuelt inn et beløp, og kopier lenken. Dialogen viser også en QR-kode for samme lenke; klikk på **Download PNG** for å lagre den til et kirkeblad, et lysbilde eller en plakat. Når en giver åpner lenken eller skanner koden, er fundet og beløpet allerede valgt på givesiden. Lenken har dette formatet:
 
@@ -118,7 +118,7 @@ For å sende givere rett til et bestemt fund, går du til **Donations > Funds** 
 
 De samme parameterne fungerer i elementet **Donate Link** i nettstedsbyggeren.
 
-### Lenker som starter med en gjentakende gave
+### Lenker som starter med en gjentakende gave {#links-that-start-on-a-recurring-gift}
 
 Både dialogene **Giving Link** og **Giving Page Link** har et avkrysningsfelt **Start as a recurring gift**. Krysser du av for det, får lenken (og QR-koden) `recurring=1` lagt til, for eksempel:
 

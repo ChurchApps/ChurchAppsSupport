@@ -52,7 +52,7 @@ Klicken Sie auf den Namen einer Rolle, um deren Seite zu öffnen. Sie hat zwei B
 
 Die Zeile **(Everyone)** öffnet eine Seite für Berechtigungen, die für jeden Benutzer Ihrer Gemeinde gelten; sie hat keine Mitgliederliste.
 
-## Benutzer einer Rolle hinzufügen
+## Benutzer einer Rolle hinzufügen {#adding-users-to-a-role}
 
 1. Öffnen Sie die Rolle und klicken Sie im Bereich **Members** auf **Add**. Es öffnet sich ein Formular **Add To** für diese Rolle.
 2. Geben Sie einen Namen oder eine E-Mail-Adresse in das Suchfeld ein und klicken Sie auf die Suchschaltfläche.
@@ -69,7 +69,7 @@ Um den Namen oder die E-Mail-Adresse eines Mitglieds zu ändern, klicken Sie auf
 
 Ihre Gemeinde muss immer mindestens einen Domain-Admin haben, daher kann das letzte Mitglied von **Domain Admins** nicht entfernt werden. B1 zeigt „At least one Domain Admin is required. Add another Domain Admin before removing this one.“ an. Der einzige Domain-Admin kann die Gemeinde außerdem nicht verlassen oder das eigene Konto nicht löschen, bis jemand anderes zu **Domain Admins** hinzugefügt wurde.
 
-## Berechtigungen konfigurieren
+## Berechtigungen konfigurieren {#configuring-permissions}
 
 Jede Rolle kann Zugriff auf bestimmte Bereiche von B1 Admin erhalten. Im Panel **Edit Permissions** sind Berechtigungen in Abschnitte gruppiert, die Sie aufklappen können, etwa **Attendance**, **Content**, **Donations**, **Forms and Plans**, **Lessons**, **Messaging**, **People and Groups** und **Tasks**. Geben Sie im Feld **Filter permissions** ein, um nur die passenden Berechtigungen anzuzeigen.
 
@@ -107,7 +107,7 @@ Mehrere Abschnitte dieser Website listen genau auf, welche Schaltflächen jede B
 - [Spenden – wer was sehen kann](../donations/index.md#who-can-see-what)
 - [Dienstbereiche, Teams und Planarten](../serving/ministries-and-teams.md) für Serving sowie die Stufen Ansehen/Bearbeiten/Verwalten bei [Workflows](../serving/workflows.md)
 
-### Nur Namen von Personen
+### Nur Namen von Personen {#people-names-only}
 
 Der Bereich **People and Groups** enthält **View People Names Only**. Nutzen Sie diese Berechtigung für Ehrenamtliche, die Personen nur über den Namen nachschlagen müssen – etwa um jemanden in einem Suchfeld auszuwählen –, ohne Zugriff auf das vollständige Verzeichnis. Nur mit dieser Berechtigung kann eine Person:
 
@@ -118,7 +118,7 @@ Kombinieren Sie **View People Names Only** mit **View Attendance** oder **Edit A
 
 B1 Admin blendet Links und Schaltflächen aus, für die eine Rolle keine Berechtigung hat. Zum Beispiel ist die Liste **All groups** nur für Personen verfügbar, die Gruppen bearbeiten, Gruppenmitglieder oder Personen anzeigen können, oder die **View People Names Only** zusammen mit **View Attendance** oder **Edit Attendance** haben (andere werden zum Dashboard zurückgeschickt). Die Anwesenheitseinrichtung erscheint nur mit **Edit Services**, die Schaltfläche **Email** einer Gruppe erscheint nur für Personen mit **Edit Group Members** (die Berechtigung zum Senden von Gruppen-E-Mails), das Drucken einer Gruppenliste erfordert **View Group Members** oder dass Sie diese Gruppe leiten, und das Löschen eines Kalendereintrags erfordert **Edit Content** (oder das Zurückziehen Ihrer eigenen ausstehenden Anfrage).
 
-### Konten für Check-in-Kioske
+### Konten für Check-in-Kioske {#check-in-kiosk-accounts}
 
 Das Konto, mit dem sich ein [B1 Checkin](../../b1-checkin/getting-started/logging-in.md)-Kiosk anmeldet, benötigt die Berechtigung **Checkin** im Bereich **Attendance** (oder **Edit Attendance**). Mit nur **Checkin** kann der Kiosk Familien über Name oder Telefonnummer suchen, sie ein- und auschecken und anzeigen, wer ein Kind abholen darf – ohne Zugriff auf das Personenverzeichnis.
 

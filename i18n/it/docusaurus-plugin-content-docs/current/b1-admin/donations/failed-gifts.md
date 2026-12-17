@@ -46,7 +46,7 @@ Una volta che il donatore ha risolto il problema -- ha aggiornato la carta in B1
 
 Solo le donazioni il cui stato è ancora **Non riuscita** possono essere ritentate, e solo tramite un gateway che lo supporta. Da questa pagina non puoi cambiare l'importo o il metodo di pagamento; la donazione ricorrente del donatore si modifica dal suo profilo persona alla voce **Ricorrenti**.
 
-## Cosa riceve il donatore
+## Cosa riceve il donatore {#what-the-donor-receives}
 
 B1 invia automaticamente un'email al donatore, usando l'indirizzo email del suo profilo, così di solito non devi inseguire tu il primo fallimento:
 
@@ -64,7 +64,7 @@ Se Stripe rinuncia dopo i propri tentativi e annulla la donazione ricorrente, il
 Un **trigger del flusso di lavoro** [Donazione ricorrente · Creata](../serving/workflows.md#triggers) può aggiungere un donatore a una lavagna di follow-up quando imposta una nuova pianificazione, ed è un buon modo per verificare che una donazione annullata dopo ripetuti fallimenti sia stata sostituita.
 :::
 
-## Eventi di gateway non riusciti nella pagina Lotti
+## Eventi di gateway non riusciti nella pagina Lotti {#failed-gateway-events-on-the-batches-page}
 
 Separatamente dalle donazioni non riuscite, B1 tiene un registro degli eventi problematici segnalati dal tuo gateway di pagamento. Quando ce ne sono, in cima a **Donazioni > Lotti** compare un pulsante **Eventi non riusciti (2)**; il numero conta gli eventi non ancora contrassegnati come risolti. Cliccalo per mostrare o nascondere il pannello **Donazioni non riuscite** sotto l'elenco dei lotti.
 

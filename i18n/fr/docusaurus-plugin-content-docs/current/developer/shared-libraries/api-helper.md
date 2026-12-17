@@ -24,7 +24,7 @@ Le paquet `@churchapps/apihelper` fournit les utilitaires côté serveur pour to
 
 - **CustomBaseController** -- classe de base pour les contrôleurs API, construite sur `inversify-express-utils`
 - **Auth** -- Authentification JWT via `CustomAuthProvider`, `AuthenticatedUser` et `Principal`
-- **Utilitaires de base de données** -- `DB.query` / `DB.queryOne` et la classe `Pool` pour la gestion des connexions MySQL, plus `MySqlHelper` et `DBCreator` pour la configuration du schéma
+- **Utilitaires de base de données** -- `DB.query` / `DB.queryOne` et la classe `Pool` pour la gestion des connexions MySQL, plus `MySqlHelper` et `DBCreator` pour la configuration du schéma. Les projets Api et LessonsApi stockent leurs données dans SQLite et n'utilisent plus ces éléments
 - **Intégrations AWS** -- `AwsHelper` pour le stockage de fichiers S3 et la lecture d'AWS SSM Parameter Store
 - **E-mail** -- `EmailHelper` supportant les transports SES et SMTP
 - **Chargement de configuration** -- `EnvironmentBase` lit les chaînes de connexion et les secrets à partir de variables d'environnement ou d'AWS SSM

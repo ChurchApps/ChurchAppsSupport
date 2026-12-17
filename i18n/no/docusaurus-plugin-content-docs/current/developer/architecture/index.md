@@ -22,7 +22,7 @@ ChurchApps består av rundt 20 uavhengige repositorier (ikke et monorepo). Klien
 │  B1Admin    staff dashboard    │   HTTPS    │   membership    attendance    content        │
 │  B1App      member portal +    │ ─────────▶ │   giving        messaging     doing          │
 │             church websites    │            │                                              │
-│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   one MySQL database per module (6 total)    │
+│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   SQLite: shared directory + file per church │
 │                                │            └──────────────────────────────────────────────┘
 │  FreePlay   TV content player  │            ┌──────────────────────────────────────────────┐
 └───────────────┬────────────────┘            │  LessonsApi — Lessons.church backend         │
@@ -34,7 +34,7 @@ ChurchApps består av rundt 20 uavhengige repositorier (ikke et monorepo). Klien
 
 To strukturelle regler former alt som dokumenteres i denne delen:
 
-1. **Moduler er isolert.** Hver Api-modul eier sin database og sine tabeller. Andre moduler og apper får bare tilgang til dataene via modulens REST-endepunkter. Se [Modulstruktur](../api/module-structure.md).
+1. **Moduler er isolert.** Hver Api-modul eier sine tabeller; andre moduler og apper får bare tilgang til dataene via modulens REST-endepunkter. Se [Modulstruktur](../api/module-structure.md).
 2. **Delt kode leveres som npm-pakker.** Apper importerer aldri hverandres kildekode. Alt som gjenbrukes, går på tvers av repositoriegrenser via `@churchapps/helpers`, `@churchapps/apphelper` eller `@churchapps/apihelper`. Se [Delte biblioteker](../shared-libraries/index.md).
 
 ## Systemkart

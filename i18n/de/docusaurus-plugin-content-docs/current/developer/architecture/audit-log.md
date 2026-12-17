@@ -66,13 +66,13 @@ Bevor irgendeine `details` Nutzlast gespeichert wird, führt `AuditLogHelper.cap
 
 ## Wo die Daten leben
 
-Eine einzige `auditLogs` Tabelle in der **Mitgliedschafts**-Datenbank stützt jedes Modul. Spalten: `id, churchId, userId, category, action, entityType, entityId, details (MEDIUMTEXT JSON-String), ipAddress, module, batchId, created`. Die Migration `tools/migrations/membership/2026-07-04_audit_universal.ts` fügt `module` + `batchId` hinzu, verbreitert `details` von `TEXT` zu `MEDIUMTEXT`, fügt Indizes `ix_auditLogs_batch (batchId)` und `ix_auditLogs_entity (churchId, module, entityType, entityId, created)` hinzu, und erstellt die Tabelle `batches`. Die Spalte `module` existiert genau deshalb, um `entityType` Kollisionen über Module (`note`, `setting` existieren in mehreren) filtermbar zu halten, und der Entität-Index ist, was beide Pro-Entität-Historie und den Undo-Konfliktschutz macht.
+Eine einzige Tabelle `auditLogs`, die dem Modul **membership** gehört, unterstützt jedes Modul. Spalten: `id, churchId, userId, category, action, entityType, entityId, details (JSON string), ipAddress, module, batchId, created`. Sie ist nach Batch und nach Entität indiziert, und die Tabelle `batches` liegt daneben. Wie jede Gemeindetabelle liegen beide in der SQLite-Datei der Gemeinde (siehe [Datenbank](../api/database.md)). Die Spalte `module` existiert genau deshalb, damit sich `entityType`-Kollisionen zwischen Modulen (`note`, `setting` kommen in mehreren vor) filtern lassen, und der Entitätsindex ermöglicht sowohl den Verlauf pro Entität als auch den Konfliktschutz beim Rückgängigmachen.
 
-Cross-Modul-Schriften gehen durch `RepoManager.getRepos("membership")` von innen der Wrapper. Die Reihenfolge ist absichtlich: **die Haupt-Schrift macht in der Modul-DB zuerst Commit, die Audit-Einfügung zweiten.** Im normalen Modus wird ein Audit-Einfügungsfehler geschluckt (`console.error`, Sentry nimmt es auf) – Audit ist beratend und muss eine Benutzeranfrage nie fehlschlagen. Im **Batch-Modus ist es streng** (siehe unten).
+Modulübergreifende Schreibvorgänge laufen innerhalb des Wrappers über `RepoManager.getRepos("membership")`. Die Reihenfolge ist bewusst gewählt: **Der Hauptschreibvorgang wird zuerst committet, die Audit-Einfügung danach.** Im Normalmodus wird ein Fehler bei der Audit-Einfügung verschluckt (`console.error`, Sentry erfasst ihn) -- Audit ist nur beratend und darf die Anfrage eines Benutzers nie fehlschlagen lassen. Im **Batch-Modus ist er streng** (siehe unten).
 
 :::info Warum nicht Trigger, CDC oder pro-Modul-Tabellen?
-- **MySQL-Trigger** kennen den handelnden Benutzer nicht (die Verbindung hat keinen `au`), und würden Trigger-Sets über jeden Schema warten.
-- **binlog / CDC** ist ein ganzes Infrastruktur-Projekt mit dem gleichen Akteur-Identitäts-Problem.
+- **Datenbank-Trigger** kennen den handelnden Benutzer nicht (die Verbindung hat kein `au`) und würden bedeuten, Trigger-Sätze in der Datei jeder Gemeinde zu pflegen.
+- **Change Data Capture** ist ein ganzes Infrastrukturprojekt mit demselben Problem der Akteursidentität.
 - **Threading `userId` durch jedes Repo** würde hunderte von Dateien berühren, um Informationen zu verschieben, die die Controller-Ebene bereits hat.
 - **Pro-Modul-Audit-Tabellen** würde 7× die Rohrleitungen bedeuten und Fan-out-Abfragen für jede Cross-Modul-Frage. Eine Tabelle am Controller Chokepoint ist das Least-Code-Design, das den Akteur immer noch erfasst.
 :::
@@ -118,7 +118,7 @@ Wenn `X-Batch-Id` vorhanden ist, straffen `actionWrapper` jeden Wächter (`write
 
 Der op wird aus der expliziten **Create-Markierung** gewählt, nicht aus einem fehlenden Vorher-Bild abgeleitet – ein legitimes leeres Vorher-Bild oder eine gekürzte Zeile darf nicht mit einem Create verwechselt werden.
 
-Das Ergebnis der Nutzlast ist `{ restored, skippedConflicts: [...], failed: [...], status }`; der Batch wechselt zu `undone` (sauber) oder `partial`. **Es gibt keine Cross-DB-Transaktion** – Undo ist Best-Effort pro Zeile, die gleiche Einschränkung, die Planning Center für zusammengeführte Profile dokumentiert.
+Das Ergebnis lautet `{ restored, skippedConflicts: [...], failed: [...], status }`; der Batch wechselt zu `undone` (sauber) oder `partial`. **Es gibt keine Transaktion um das gesamte Rückgängigmachen** -- das Rückgängigmachen erfolgt pro Zeile nach bestem Bemühen, dieselbe Einschränkung, die Planning Center für zusammengeführte Profile dokumentiert.
 
 :::warning Seite-Effekt-Entitäten benötigen einen `onUndo` Hook
 Eine `groupMember` Erstellen zu umzukehren muss auch `groupMemberHistory` schreiben ("links"), oder Churn Analytics stillschweigend brechen – ein permanenter Arbeitsbereich Invariante. Solche Entitäten registrieren einen `onUndo` Rückruf in `AUDIT_REGISTRY`, der `true` zurückgibt, wenn er die Umkehrung vollständig behandelt hat, umgeht den generischen Pfad. `groupMembers` ist der kanonische Fall (durch Zeilen-ID auf dem expliziten Pfad gekennzeichnet, aber durch `personId` auf Bulk-Endpunkten, und History-Nachverfolgung auf jedem hinzufügen/entfernen).
@@ -151,7 +151,6 @@ Beide Admin-Oberflächen sind **im Fortschritt**; die Absicht:
 | Audit-Helfer | `Api/src/modules/membership/helpers/AuditLogHelper.ts` (`log`, `capDetails`/`sanitizeValue`, `diffFields`, `getClientIp`) |
 | Controller | `Api/src/modules/membership/controllers/AuditLogController.ts`, `BatchController.ts` |
 | Modelle / Repos | `Api/src/modules/membership/models/AuditLog.ts`, `Batch.ts`; `repositories/AuditLogRepo.ts` (`loadFiltered`, `loadForBatch`, `hasLaterModification`, `deleteOld`), `BatchRepo.ts` |
-| Migration | `Api/tools/migrations/membership/2026-07-04_audit_universal.ts` |
 | Admin-UI (im Fortschritt) | B1Admin Audit-Protokoll + Batches-Seiten; B1Transfer Import-Batch-Kopfzeile |
 
 ## Verwandte Seiten

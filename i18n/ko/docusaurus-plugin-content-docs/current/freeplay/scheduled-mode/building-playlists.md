@@ -23,7 +23,7 @@ description: "FreePlay Admin에서 콘텐츠 제공자를 연결한 다음, 예�
 
 </div>
 
-## 제공자 연결하기
+## 제공자 연결하기 {#connecting-providers}
 
 **Providers**(제공자) 페이지는 콘텐츠 출처를 섹션별로 나열합니다.
 

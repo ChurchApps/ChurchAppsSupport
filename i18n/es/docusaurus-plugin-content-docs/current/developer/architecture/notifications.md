@@ -53,9 +53,13 @@ createNotifications(
 )
 ```
 
-Para cada destinatario guarda una fila en `notifications` y llama a `attemptDeliveryWithEscalation`, que recorre la escalera de canales descrita abajo. Una fila todavía no leída para el mismo `(contentType, contentId)` impide que se vuelva a crear; esta protección de deduplicación se omite en los envíos con `emailImmediate` (desfases de recordatorios, "enviar correo a todos" del personal, los pasos de flujo de trabajo gestionan su propia deduplicación) y en los mensajes directos, que siempre notifican al socket.
+Para cada destinatario guarda una fila en `notifications` y llama a `attemptDeliveryWithEscalation`, que recorre la escalera de canales descrita abajo. Una fila todavía no leída para el mismo `(contentType, contentId)` impide que se vuelva a crear. En tareas y tarjetas de flujo de trabajo, una alerta de asignación y una alerta de nota "New message" se comparan por separado, así que una asignación no leída no oculta una nota posterior. La protección de deduplicación se omite en los envíos con `emailImmediate` (desfases de recordatorios, "enviar correo a todos" del personal, los pasos de flujo de trabajo gestionan su propia deduplicación) y en los mensajes directos, que siempre notifican al socket.
 
 `shared/helpers/NotificationService.ts` replica la misma firma (`NotificationServiceOptions`) para quienes llaman desde fuera del módulo de mensajería, y se registra en el módulo de mensajería al arrancar.
+
+**Notas de tareas y tarjetas.** Una nueva nota en una conversación de `task` o `workflowCard` va a todos los suscritos al hilo más el responsable actual, o a todos los miembros del grupo asignado (`NotificationHelper.loadTaskNoteRecipients`). Quienes desactivaron el hilo, y la persona que escribió la nota, quedan excluidos. El creador de la tarea no se agrega automáticamente, porque algunas tareas (como las solicitudes de unirse) se crean en nombre de un miembro y las notas del personal no deben llegar a ese miembro.
+
+**Asignaciones de tarjetas.** Cuando una tarjeta de flujo de trabajo obtiene un nuevo responsable que es una persona, `WorkflowHelper` pasa `emailImmediate` con un correo renderizado de "Card assigned", para no esperar al resumen. Siguen aplicando las preferencias `tasks` de la persona. Si no se puede construir el correo, se envía la notificación simple.
 
 ## Escalera de canales de entrega {#channel-escalation-chain}
 

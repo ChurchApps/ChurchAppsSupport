@@ -48,7 +48,7 @@ Arbeidsflyter flytter mennesker gjennom en serie steg på en visuell tavle. Hver
 Bruk knappen **Dupliser** i listen over arbeidsflyter for å kopiere en eksisterende arbeidsflyt -- inkludert steg, automatiske handlinger og ruting -- som utgangspunkt for en ny.
 :::
 
-## Bygge tavlen med steg
+## Bygge tavlen med steg {#building-the-board-with-steps}
 
 Hver arbeidsflyt-tavle består av **steg**, vist som kolonner fra venstre til høyre. Åpne en arbeidsflyt og bruk **Legg til steg** for å opprette hvert stadium i prosessen din.
 
@@ -57,7 +57,7 @@ Når du legger til eller redigerer et steg, kan du konfigurere:
 - **Stegnavn** -- kolonneoverskriften (for eksempel "Velkomstsamtale" eller "Venter på registrering").
 - **Instruksjoner** -- valgfrie anvisninger til den som jobber med kortet, for eksempel et telefonmanus eller en sjekkliste. De vises øverst på hvert kort på dette steget (se [Arbeide med tavlen](#working-the-board)). La feltet stå tomt hvis du ikke trenger noen. Å duplisere en arbeidsflyt kopierer instruksjonene for hvert steg.
 - **Frist i dager** -- setter automatisk en forfallsdato når et kort kommer til dette steget. Kort som er over forfallsdatoen markeres som **Forfalt**.
-- **Standard ansvarlig** -- personen eller gruppen som nye kort på dette steget automatisk tilordnes til. Når den standard ansvarlige er en person, får de et varsel om at et kort er tilordnet dem.
+- **Standard ansvarlig** -- personen eller gruppen som nye kort på dette steget automatisk tilordnes til. Når den standard ansvarlige er en person, får de et varsel og en [e-post](#assignment-emails) om at et kort er tilordnet dem.
 - **Automatiske handlinger** -- ting systemet gjør av seg selv når et kort kommer (se nedenfor).
 - **Ruting** -- hvor kortet går når det forlater steget (se [Ruting](#routing-cards-with-outcomes-and-conditions)).
 
@@ -96,7 +96,7 @@ Etter at alle handlingene i et steg er ferdige, **blir kortet liggende på det s
 Automatiske handlinger kjøres bare når et kort kommer inn gjennom den vanlige flyten -- når det legges til første gang, når et utfall eller en automatisk rute fører det inn, eller etter at en Vent er ferdig. De kjøres **ikke** på nytt når et teammedlem manuelt drar et kort til steget eller sender det tilbake, slik at en person ikke får den samme e-posten to ganger.
 :::
 
-### Sende e-post
+### Sende e-post {#sending-email}
 
 Velg **Send e-post**, velg en av e-postmalene dine, og skriv eventuelt en egendefinert emnelinje. Når et kort kommer til steget, mottar personen e-posten automatisk. (Hvis personen ikke har en e-postadresse registrert, hopper steget over denne handlingen, med mindre du slår på [reserveløsningen for familieoverhode](#head-of-household-fallback).) [Flettefelt](../settings/email-templates.md#merge-fields) i malen, for eksempel `{{firstName}}` eller `{{donorNumber}}`, fylles ut med personens egne opplysninger. Hvis en utløser **Donasjon · Opprettet** startet arbeidsflyten, fylles gavefeltene `{{amount}}`, `{{giftDate}}`, `{{fund}}` og `{{receipt}}` ut fra den gaven, selv på steg som kjører etter en Vent. Se [Flettefelt for gaver](../settings/email-templates.md#gift-merge-fields).
 
@@ -216,7 +216,7 @@ Hvis kortets steg har [instruksjoner](#building-the-board-with-steps), vises de 
 
 Fra kortskuffen kan du:
 
-- **Tilordne** kortet til en annen person eller gruppe. Den nye ansvarlige får et varsel om at et kort er tilordnet dem, med mindre du tilordner kortet til deg selv.
+- **Tilordne** kortet til en annen person eller gruppe. Når den nye ansvarlige er en person, får de et varsel og en [e-post](#assignment-emails), med mindre du tilordner kortet til deg selv.
 - **Utsett** kortet i 1 dag, 3 dager eller 1 uke for å midlertidig skjule forfallsdatoen, eller velg **Velg en dato…** og velg en dag i vinduet **Utsett til** (i morgen eller senere), og klikk deretter på **Utsett**. Kortet våkner ved starten av den dagen.
 - **Send tilbake** til forrige steg eller **Hopp over** til neste steg.
 - **Lås tilordning** -- behold samme eier på kortet selv når det flytter mellom steg. Som standard tilordnes kortet på nytt til det nye stegets standard ansvarlige når det flyttes til et nytt steg; låsing beholder den nåværende personen ansvarlig gjennom hele prosessen.
@@ -226,7 +226,13 @@ Fra kortskuffen kan du:
 
 For et kort om en person viser skuffen også personens mobil og e-post som lenker du kan trykke på for å ringe eller sende e-post, pluss en lenke **Vis profil** hvis du har tillatelse til å se personer. Personen kortet er tilordnet ser telefonnummeret og e-posten selv uten tilgang til Personer. Hvis du kan redigere gruppemedlemmer, åpner et klikk på e-postadressen vinduet **E-post**, der du kan laste inn en lagret mal og sende fra B1 (se [Sende e-post til en person](../people/adding-people.md#emailing-a-person)); ellers åpnes din egen e-postapp.
 
-Notater lagres sammen med kortet. Alle som kan åpne kortet -- inkludert personen eller gruppen det er tilordnet -- kan lese notatene og legge til sine egne. Personer som ikke kan åpne kortet kan ikke se notatene.
+Notater lagres sammen med kortet. Alle som kan åpne kortet -- inkludert personen eller gruppen det er tilordnet -- kan lese notatene og legge til sine egne. Personer som ikke kan åpne kortet, kan ikke se notatene. Når noen legger til et notat, varsles personen kortet er tilordnet til (eller alle i den tildelte gruppen), sammen med alle som allerede har skrevet et notat på kortet. Personen som skrev notatet, varsles ikke.
+
+### E-post ved tilordning {#assignment-emails}
+
+Når et kort tilordnes en person, sender B1 dem en e-post med en gang. E-posten viser hvem kortet gjelder, arbeidsflyten og steget, opprettet- og forfallsdatoene, og hvem det er tilordnet. Knappen **Åpne kort** åpner kortet i B1-mobilnettappen. Se [Mine oppgaver](../../b1-church/getting-started/my-tasks.md).
+
+Personer som har slått av e-post for **Oppgaver og oppfølging** i sine [Varslingsinnstillinger](../../b1-church/getting-started/notification-preferences.md), får ikke denne e-posten. Kort som er tilordnet en gruppe, sender ingen e-post.
 
 ### Samlede handlinger
 
@@ -246,7 +252,7 @@ Utfall er knapper som vises i kortskuffen når du fullfører et kort på det ste
 
 Dette lar én beslutning dele personen inn i ulike veier.
 
-### Automatisk ruting (betinget)
+### Automatisk ruting (betinget) {#automatic-routing-conditional}
 
 Automatiske ruter flytter et kort videre **i det øyeblikket det kommer inn på et steg** (og etter at de automatiske handlingene er ferdige), uten at noen klikker, hvis personen oppfyller et sett med betingelser. Legg til en rute, velg målsteget, og definer én eller flere **betingelser** (for eksempel en persons campus, alder eller medlemsstatus). Tekstfelt kan matches eksakt eller med **inneholder**, **starter med** eller **slutter med**. En rute uten betingelser gjelder for alle.
 

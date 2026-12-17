@@ -48,7 +48,7 @@ L'intestazione contiene un menu con le quattro pagine principali:
 
 La casella di ricerca nell'intestazione mostra dove ti trovi, ad esempio **Schermi › Lobby sinistra**. Clicca sul logo di FreePlay accanto ad essa per tornare a **Schermi**.
 
-## La palette dei comandi
+## La palette dei comandi {#the-command-palette}
 
 La casella di ricerca nell'intestazione è una palette dei comandi. Aprila cliccandola, premendo **Ctrl+K** (**⌘K** su Mac), oppure premendo **/** quando non stai scrivendo in un campo. Poi digita alcune lettere e premi **Invio**, oppure usa i tasti freccia:
 

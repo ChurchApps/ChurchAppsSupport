@@ -50,7 +50,7 @@ All three call the same two API modules through `ApiHelper`: **MembershipApi** (
 |----------------|-----------|---------|
 | `campuses` | name, address | Deprecated here — campuses are mastered in the membership module (`/membership/campuses`); the attendance copy is frozen read-only for legacy readers (`models/Campus.ts`) |
 | `services` | campusId, name | A recurring gathering, e.g. "Sunday Morning" (`models/Service.ts`) |
-| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | A time slot within a service, e.g. "9:00 AM" (`models/ServiceTime.ts`). The schedule columns are optional (migration `tools/migrations/attendance/2026-10-10_service_time_schedule.ts`) and drive the [check-in window](#scheduled-check-in-windows) |
+| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | A time slot within a service, e.g. "9:00 AM" (`models/ServiceTime.ts`). The schedule columns are optional and drive the [check-in window](#scheduled-check-in-windows) |
 | `groupServiceTimes` | groupId, serviceTimeId | Join table: which groups (classrooms) meet at which service times (`models/GroupServiceTime.ts`) |
 | `sessions` | groupId, serviceTimeId, sessionDate | One meeting of one group on one date — created lazily at check-in time (`models/Session.ts`) |
 | `visits` | personId, serviceId, visitDate, checkinTime, securityCode, checkinType, checkedInById, checkoutTime, checkedOutBy, checkedOutById | One person attending on one date (`models/Visit.ts`). `checkinType` is `member` / `guest` / `volunteer` (NULL = legacy member), set by the kiosk and consumed by the capacity/ratio gates. `checkedInById` is the membership person who checked the household in (see [Who checked in](#who-checked-in)); a transient `checkedInBy` display name is filled on read and never saved. `checkoutTime` / `checkedOutBy` / `checkedOutById` are stamped by check-out |
@@ -119,7 +119,7 @@ Because groups are the single source of truth, the same group membership powers 
 
 ### Check-in types
 
-Every visit carries a `checkinType` — `member`, `guest`, or `volunteer` (NULL means legacy/member; migration `tools/migrations/attendance/2026-07-03_checkin_type.ts`). The type is chosen **kiosk-side**: Member / Guest / Volunteer chips on the expanded member row (`B1Checkin/src/components/MemberServiceTimes.tsx`), stamped onto each pending visit at completion (`app/checkinComplete.tsx`, defaulting to `member`). The server consumes it in the gate — volunteers count toward ratio coverage instead of against capacity, and guests count against `guestCapacity`.
+Every visit carries a `checkinType` — `member`, `guest`, or `volunteer` (NULL means legacy/member). The type is chosen **kiosk-side**: Member / Guest / Volunteer chips on the expanded member row (`B1Checkin/src/components/MemberServiceTimes.tsx`), stamped onto each pending visit at completion (`app/checkinComplete.tsx`, defaulting to `member`). The server consumes it in the gate — volunteers count toward ratio coverage instead of against capacity, and guests count against `guestCapacity`.
 
 ### Capacity and volunteer-ratio gates
 

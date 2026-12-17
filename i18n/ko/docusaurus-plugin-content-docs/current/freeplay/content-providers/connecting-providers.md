@@ -47,7 +47,7 @@ description: "QR 코드, 일회용 코드 또는 로그인 없이 FreePlay를 TV
 
 Lessons.church, Bible Project, Jesus Film Project는 로그인이 필요하지 않습니다. 카드를 선택하면 FreePlay가 즉시 연결하고, 사이드바의 **Browse**(찾아보기) 목록에 제공자를 추가한 다음 콘텐츠 탐색기를 엽니다.
 
-## 기기 흐름 인증(QR 코드)
+## 기기 흐름 인증(QR 코드) {#device-flow-authentication-qr-code}
 
 SignPresenter와 B1.Church는 스트리밍 앱에 TV에서 로그인할 때와 비슷한 기기 흐름을 사용합니다.
 
@@ -65,7 +65,7 @@ SignPresenter와 B1.Church는 스트리밍 앱에 TV에서 로그인할 때와 �
 
 **B1.Church**를 연결할 때, B1 Admin에서 승인하면 이 TV에 계획 유형을 함께 지정할 수 있습니다. 이 경우 FreePlay는 찾아보기 대신 계획 다운로드 화면을 열고, 사이드바에 **Today's Plan**(오늘의 계획)이 나타납니다. [오늘의 계획 재생하기](../plan-mode/playing-todays-plan.md)를 참고하세요.
 
-## 휴대폰 로그인(QR 코드만)
+## 휴대폰 로그인(QR 코드만) {#phone-sign-in-qr-code-only}
 
 **Dropbox**, **OneDrive**, **GO! Curriculum**은 입력할 코드 없이 QR 코드로 로그인합니다.
 
@@ -80,7 +80,7 @@ SignPresenter와 B1.Church는 스트리밍 앱에 TV에서 로그인할 때와 �
 GO! Curriculum은 Go 멤버십에 포함된 연령대와 동영상만 보여 줍니다. 교회의 멤버십을 가진 계정으로 로그인하세요.
 :::
 
-## 제공자 설정
+## 제공자 설정 {#provider-settings}
 
 **Connected** 배지가 있는 제공자 카드를 선택하면, 제공자 로고와 이름이 상단에 있는 **Provider Settings**(제공자 설정) 화면이 열립니다. 각 행은 **Select**(선택)로 켜고 끄는 스위치입니다.
 

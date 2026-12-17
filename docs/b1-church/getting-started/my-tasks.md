@@ -32,6 +32,8 @@ Each row shows the item's title (or, for a task without a title, the person it i
 
 When a notification arrives about a task or card -- a new assignment, or a new note on one -- tapping it opens **My tasks** with that item already open, whether you tap it in your inbox or as a push notification. If the notification is about a task that isn't on your list, such as one you created for someone else, it opens that task in B1 Admin instead.
 
+When a workflow card is assigned to you, you also get an email with the card's details and an **Open card** button that brings you to the same place. If you open a link to a card that is assigned to someone else, the card opens here when you're allowed to view it.
+
 ## Working a Card
 
 Cards come from the workflows church staff set up in B1 Admin (for example, a visitor follow-up workflow). Tap a card to open it. The sheet shows:
@@ -40,10 +42,11 @@ Cards come from the workflows church staff set up in B1 Admin (for example, a vi
 - **Due** -- its due date.
 - **Snoozed until** -- when you have snoozed it, the date it comes back.
 - **About** -- the person the card is about. When the directory shares that person with you, their name is a link to their [directory profile](../community/member-directory.md).
+- **Assigned to** -- who the card is assigned to.
 - **Call** and **Email** -- the person's mobile number and email address, when they are on file and shared with you. Tap the number to call, or the address to start an email.
 - **Created** -- when the card was created.
 
-Then take an action:
+Then take an action. **Complete** and **Snooze** appear only when the card is assigned to you or you have permission to edit tasks:
 
 - **Complete** -- finishes the card and closes the sheet. If your church set up named outcomes for this step (for example **Reached** and **No answer**), a button for each outcome appears in place of **Complete**; tap the one that fits and the card moves on accordingly.
 - **Snooze** -- tap **1 day**, **3 days**, or **7 days** to set the card aside. It stays in your list marked **Snoozed** and shows **Snoozed until** with the return date.

@@ -48,7 +48,7 @@ Das Menü in der Kopfzeile enthält die vier Hauptseiten:
 
 Das Suchfeld in der Kopfzeile zeigt an, wo Sie sich gerade befinden, zum Beispiel **Screens › Lobby left**. Klicken Sie auf das FreePlay-Logo daneben, um zu **Screens** zurückzukehren.
 
-## Die Befehlspalette
+## Die Befehlspalette {#the-command-palette}
 
 Das Suchfeld in der Kopfzeile ist eine Befehlspalette. Sie öffnen sie, indem Sie darauf klicken, **Strg+K** drücken (**⌘K** auf einem Mac) oder **/** drücken, solange Sie nicht in einem Feld schreiben. Geben Sie dann ein paar Buchstaben ein und drücken Sie **Enter** oder wählen Sie mit den Pfeiltasten:
 

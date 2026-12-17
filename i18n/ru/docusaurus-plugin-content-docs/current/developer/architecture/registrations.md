@@ -50,13 +50,13 @@ description: "Как работают регистрации на события
 | `registrationPayments` | Журнал платежей: одна строка на каждое движение денег по регистрации | registrationId, gatewayId, provider, transactionId, method, amount, currency, **kind** (`charge` — онлайн, `payment` — записано сотрудником офлайн, `refund`), **status** (`succeeded`, либо `pending`, пока возврат через шлюз в процессе), personId |
 | `registrationCoupons` | Промокоды для мероприятия | eventId, code, **discountType** (`percent` / `amount`), **value**, startDate, endDate, **minMembers**, **maxUses**, active |
 
-Настройки регистрации хранятся в строке `events`: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (бит, по умолчанию 1), **`allowPayLater`** (бит, по умолчанию 0) и **`confirmationMessage`** (может быть NULL, VARCHAR(2000), простой текст). Последние три появились в миграциях `content/2026-11-24_registration_payment_options` и `content/2026-11-24_event_confirmation_message` вместе с `registrationTypes.depositAmount` (DECIMAL(10,2) NULL). У мероприятий также появилось не связанное с этим свободное поле `location` (VARCHAR(255)) из миграции `content/2026-11-23_event_location`.
+Настройки регистрации хранятся в строке `events`: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (бит, по умолчанию 1), **`allowPayLater`** (бит, по умолчанию 0) и **`confirmationMessage`** (может быть NULL, VARCHAR(2000), простой текст). Последние три появились в ноябре 2026 года вместе с `registrationTypes.depositAmount` (десятичное число, может быть NULL) и с не связанным с ними свободным полем `location` у мероприятий.
 
 Примечания:
 
 - **Отдельной таблицы листа ожидания нет.** Группы в листе ожидания — это строки `registrations` со `status = 'waitlisted'`; весь жизненный цикл листа ожидания — это переходы статуса в одной таблице.
 - **Счётчиков не хранится.** Количество «проданных» / «использованных» мест (вместимость мероприятия, вместимость типа, вместимость дополнения, использования купона) вычисляется коррелированными подзапросами по строкам со статусом `('pending','confirmed')` (`RegistrationTypeRepo.loadActiveWithUsage`, `RegistrationRepo.countActiveForEvent` / `countActiveForCoupon`). Поэтому отмена регистрации освобождает место без какого-либо учёта.
-- Цены хранятся в столбцах MySQL DECIMAL (в передаче по сети — строки) и приводятся через `Number()` внутри помощника по ценообразованию.
+- Цены хранятся в десятичных столбцах и приводятся через `Number()` внутри помощника по ценообразованию.
 - **`amountPaid` — это нетто по журналу.** Платежи и офлайн-оплаты увеличивают его, возвраты уменьшают, а остаток к оплате всегда равен `totalAmount − amountPaid` (`RegistrationPaymentHelper.balanceDue`). Возвраты никогда не меняют `status`.
 
 ## REST-интерфейс

@@ -1,6 +1,6 @@
 ---
 title: "Sicurezza dei dati"
-description: "Scopri come ChurchApps protegge i dati della tua chiesa in B1 Admin, dalle password con hash e HTTPS fino a database separati e strumenti GDPR."
+description: "Scopri come ChurchApps protegge i dati della chiesa in B1 Admin, dalle password con hash e HTTPS fino a un file di database separato per ogni chiesa e agli strumenti GDPR."
 ---
 
 # Sicurezza dei dati
@@ -38,10 +38,12 @@ Adottiamo le buone pratiche standard del settore per la sicurezza, tra cui la ci
 
 ## Separazione dei dati {#data-segregation}
 
-I dati sono separati in database diversi in base all'ambito. Ciascuno dei nostri moduli (Anagrafica, Donazioni, Presenze, Messaggistica, Operatività e Contenuti) è un silo di dati indipendente con database propri. Se uno di essi venisse compromesso, l'utilità dei dati resterebbe limitata senza che anche gli altri vengano compromessi. Ad esempio, se l'API/database delle donazioni fosse compromessa, un malintenzionato potrebbe ottenere un elenco di donazioni e date (ma mai dati di carte o conti bancari). Non avrebbe però accesso a quali utenti hanno fatto le donazioni o a quali chiese fossero destinate, perché questi dati sono conservati nel database Anagrafica separato.
+I dati di ogni chiesa sono conservati in un proprio file di database. Persone, gruppi, donazioni, presenze, messaggi, attività e contenuti del sito web sono conservati in un file che appartiene esclusivamente alla tua chiesa, e il file non accetta record provenienti da un'altra chiesa. All'interno del file di una chiesa, ogni parte di B1 (Anagrafica, Donazioni, Presenze, Messaggistica, Operatività e Contenuti) mantiene il proprio insieme di tabelle.
+
+Un database condiviso separato contiene ciò che serve prima di scegliere una chiesa, come gli account di accesso con password con hash, l'elenco delle chiese e le chiese a cui appartiene ciascun account.
 
 :::info
-La separazione dei dati significa che la compromissione di un sistema non dà accesso a tutti i dati della chiesa. Ogni API opera in modo indipendente, con il proprio database, limitando l'impatto di un'eventuale violazione.
+Poiché ogni chiesa ha un proprio file, i suoi record sono tenuti separati da quelli di ogni altra chiesa. I tuoi ruoli e permessi controllano chi, all'interno della tua chiesa, può vedere ciascun tipo di dato.
 :::
 
 ## Accesso limitato {#limited-access}

@@ -7,7 +7,7 @@ description: "Présente la conception en monolithe modulaire de l'API ChurchApps
 
 <div class="article-intro">
 
-L'API ChurchApps est un **monolithe modulaire** -- une base de code unique qui sert six modules de données, chacun disposant de sa propre base de données. Cette architecture vous offre les avantages organisationnels des microservices (frontières claires, magasins de données indépendants) avec la simplicité opérationnelle d'un déploiement unique.
+L'API ChurchApps est un **monolithe modulaire** -- une base de code unique qui sert six modules de données, chacun avec ses propres tables. Cette architecture offre les avantages organisationnels des microservices (frontières claires, propriété distincte des données) avec la simplicité opérationnelle d'un déploiement unique.
 
 </div>
 
@@ -27,7 +27,7 @@ L'API ChurchApps est un **monolithe modulaire** -- une base de code unique qui s
 - **Environnement d'exécution :** Node.js 24.x avec TypeScript (modules ES)
 - **Framework :** Express
 - **Injection de dépendances :** Inversify (routage basé sur les décorateurs)
-- **Base de données :** MySQL -- une base par module, chacune avec son propre pool de connexions
+- **Base de données :** SQLite -- un fichier par église, plus un répertoire de base de données partagé (voir [Base de données](./database.md))
 - **Authentification :** authentification JWT via `CustomAuthProvider`
 - **Déploiement :** AWS Lambda via un modèle CloudFormation (`deploy/template.json`)
 
@@ -36,18 +36,21 @@ L'API ChurchApps est un **monolithe modulaire** -- une base de code unique qui s
 | Protocole | Port | Description |
 |----------|------|-------------|
 | HTTP | `8084` | API REST principale |
-| WebSocket | `8087` | Connexions socket en temps réel |
+| WebSocket | `8084` | Connexions socket en temps réel, sur le même port que HTTP |
 
 ## Fonctions Lambda
 
-Lorsqu'elle est déployée sur AWS, l'API fonctionne sous forme de six fonctions Lambda :
+Lorsqu'elle est déployée sur AWS, l'API fonctionne sous forme de neuf fonctions Lambda :
 
 - **`web`** -- Traite toutes les requêtes HTTP
+- **`mcpAuthorizer`** -- Vérifie le jeton des requêtes `/mcp`
 - **`socket`** -- Gère les connexions WebSocket
 - **`timer15Min`** -- S'exécute toutes les 30 minutes pour les notifications par courriel (le nom est historique)
 - **`timerMidnight`** -- S'exécute chaque jour pour les courriels récapitulatifs et les tâches de maintenance
 - **`timerScheduledTasks`** -- S'exécute chaque jour pour les automatisations arrivées à échéance et le traitement des workflows en retard
 - **`timerWebhooks`** -- S'exécute chaque minute pour livrer les webhooks sortants en file d'attente
+- **`migrate`** -- Confirme que le répertoire SQLite est configuré
+- **`sesFeedback`** -- Traite les notifications de rebond et de plainte des courriels
 
 ## Bibliothèques partagées
 
@@ -63,7 +66,7 @@ L'API utilise les modules ES (`"type": "module"` dans `package.json`). Assurez-v
 ## Dans cette section
 
 - **[Installation locale](./local-setup.md)** -- Cloner, configurer et exécuter l'API en local
-- **[Base de données](./database.md)** -- Architecture d'une base par module, scripts de schéma et modèles d'accès aux données
+- **[Base de données](./database.md)** -- Le répertoire partagé, un fichier par église, les modifications de schéma et les modèles d'accès aux données
 - **[Structure des modules](./module-structure.md)** -- Contrôleurs, dépôts, modèles et authentification
 - **[Clés API](./api-keys.md)** -- Jetons d'accès personnels pour les scripts et les connecteurs
 - **[Applications connectées (OAuth)](./connected-apps.md)** -- Flux OAuth multi-locataire pour les applications tierces

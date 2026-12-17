@@ -24,12 +24,12 @@ ChurchApps는 약 20개의 독립된 저장소로 이루어져 있으며, 각각
 
 | 프로젝트 | 목적 | 개발 포트 | 데이터베이스 |
 |---------|---------|----------|----------|
-| **[Api](https://github.com/ChurchApps/Api)** | 회원 관리, 출석, 콘텐츠, 헌금, 메시징, 사역(Doing)을 다루는 핵심 모듈형 모놀리스 | 8084 | 모듈마다 별도의 MySQL 데이터베이스(총 6개) |
-| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Lessons.church 백엔드 | -- | 단일 `lessons` MySQL 데이터베이스 |
+| **[Api](https://github.com/ChurchApps/Api)** | 회원 관리, 출석, 콘텐츠, 헌금, 메시징, 사역(Doing)을 다루는 핵심 모듈형 모놀리스 | 8084 | SQLite: 교회마다 파일 하나와 공유 디렉터리 |
+| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Lessons.church 백엔드 | 8090 | 단일 SQLite 데이터베이스 |
 | **[AskApi](https://github.com/ChurchApps/AskApi)** | OpenAI 기반 AI 질의 도구 | -- | -- |
 
 :::info
-핵심 **Api** 프로젝트는 모듈형 모놀리스입니다. 각 모듈(membership, attendance, content, giving, messaging, doing)은 자체 데이터베이스를 가지며, `/membership`이나 `/giving` 같은 하위 경로에서 접근할 수 있습니다. 프로덕션에서는 이들이 API Gateway 뒤에서 별도의 Lambda 함수로 노출됩니다.
+핵심 **Api** 프로젝트는 모듈형 모놀리스입니다. 각 모듈(membership, attendance, content, giving, messaging, doing)은 자체 테이블을 소유하며, `/membership`이나 `/giving` 같은 하위 경로에서 접근할 수 있습니다. 프로덕션에서는 API Gateway 뒤의 하나의 Lambda 함수가 이들을 모두 제공합니다.
 :::
 
 ## 웹 앱

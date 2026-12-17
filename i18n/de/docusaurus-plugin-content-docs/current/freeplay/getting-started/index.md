@@ -76,7 +76,7 @@ Die Seitenleiste listet von oben nach unten:
 
 Es werden nur die Punkte angezeigt, die für diesen Fernseher gelten. Ein Fernseher ohne Plan, ohne Ordner für Ankündigungen und ohne verbundene Anbieter zeigt nur das Logo und **Settings**. Ein Anbieter, dessen Schalter **Browse Library** in seinen [Anbieter-Einstellungen](../content-providers/connecting-providers.md#provider-settings) ausgeschaltet ist, fehlt in der Liste **Browse**.
 
-## Der Einstellungsbildschirm
+## Der Einstellungsbildschirm {#the-settings-screen}
 
 Wählen Sie unten in der Seitenleiste **Settings**, um ihn zu öffnen. Er hat fünf Zeilen:
 

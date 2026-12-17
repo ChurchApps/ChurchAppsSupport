@@ -81,7 +81,7 @@ Toutes les informations n'ont pas besoin d'être visibles en même temps. Vous p
    **Donor Number** est décochée par défaut. Activez-la si votre église numérote ses donateurs, puis cliquez sur son en-tête pour trier par cette colonne.
 3. Le tableau se met à jour immédiatement en fonction de vos choix. Cliquez sur **Done** (ou **Close**) pour fermer la boîte de dialogue **Select Columns**. B1 mémorise vos colonnes sur cet appareil.
 
-### Afficher des champs personnalisés en colonnes
+### Afficher des champs personnalisés en colonnes {#showing-custom-fields-as-columns}
 
 Le sélecteur de colonnes comporte deux onglets : **Standard** regroupe les colonnes intégrées énumérées ci-dessus, et **Custom** regroupe vos [champs personnalisés](../settings/custom-fields.md) ainsi que les questions des formulaires destinés aux personnes. Cochez un champ personnalisé dans l'onglet **Custom** pour l'ajouter comme colonne : la valeur de chaque personne pour ce champ apparaît alors dans le tableau. Les valeurs sont affichées de la même façon que sur la fiche de la personne : les champs Oui/Non affichent *Yes* ou *No*, les champs à choix multiple affichent le libellé de l'option, et les dates sont affichées au format court. Les personnes sans valeur pour le champ ont une cellule vide.
 
@@ -99,7 +99,7 @@ Pour plus de détails sur l'export, consultez [Exporter des données](./exportin
 Pour des requêtes plus avancées (par exemple retrouver toutes les personnes absentes depuis trois mois), essayez la fonctionnalité [AI Search](./ai-search.md), qui permet de rechercher à l'aide de questions formulées en langage courant.
 :::
 
-## Recherche avancée
+## Recherche avancée {#advanced-search}
 
 La recherche avancée vous permet de créer des filtres précis en combinant des conditions. Ouvrez-la en cliquant sur **Advanced** sous la zone de recherche de la page People, puis développez une catégorie et cochez les champs sur lesquels filtrer (vous pouvez cliquer sur le nom du champ ou sur sa case), en choisissant un opérateur et une valeur pour chacun. Les catégories comprennent **Names**, **Demographics** (y compris **Grade** et **School**), **Contact Information**, **Membership & Groups** (statut de membre, campus, date d'ajout, appartenance à un groupe et catégorie de groupe), **Activity** (dons et présences) et **Custom Fields**.
 

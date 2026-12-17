@@ -65,7 +65,7 @@ Die Staging-Umgebung (`api.staging.churchapps.org`, `api.staging.lessons.church`
 
 ### Option 2: Lokale API
 
-Starten Sie das Api-Projekt auf Ihrem Rechner. Dafür benötigen Sie MySQL 8.0 oder neuer mit für jedes Modul angelegten Datenbanken. Siehe die Anleitung [Lokale API-Einrichtung](../api/local-setup.md).
+Führen Sie das Api-Projekt auf Ihrem Rechner aus. Es legt seine eigene SQLite-Datenbank an, daher muss nichts weiter installiert werden. Siehe die Anleitung [Lokale API-Einrichtung](../api/local-setup.md).
 
 ```bash
 # Muster der Basis-URL
@@ -84,37 +84,49 @@ http://localhost:8084/doing
 
 ## API-Umgebungsvariablen
 
-Das zentrale **Api**-Projekt (`.env.sample`) hat die umfangreichste Konfiguration. Hier sind die wichtigsten Variablen:
+Das Kernprojekt **Api** läuft lokal ohne Konfiguration. `.env.sample` listet die optionalen Einstellungen auf. `yarn dev` liest keine `.env`-Datei, daher exportieren Sie die benötigten Einstellungen in Ihrer Shell, bevor Sie es starten. Hier sind die wichtigsten Variablen:
 
 ### Gemeinsame Einstellungen
 
 | Variable | Beschreibung | Beispiel |
 |----------|-------------|----------|
-| `ENVIRONMENT` | Laufzeitumgebung | `dev` |
 | `SERVER_PORT` | HTTP-Port für den lokalen Entwicklungsserver | `8084` |
-| `ENCRYPTION_KEY` | 192-Bit-Verschlüsselungsschlüssel für sensible Daten | `aSecretKeyOfExactly192BitsLength` |
-| `JWT_SECRET` | Secret zum Signieren von JSON Web Tokens | `jwt-secret-dev` |
-| `FILE_STORE` | Speicherort für hochgeladene Dateien (`disk` oder `s3`) | `disk` |
 | `CORS_ORIGIN` | Erlaubte CORS-Ursprünge (`*` für die lokale Entwicklung) | `*` |
 
-### Datenbankverbindung
+Die API erzeugt ihr JWT-Geheimnis und ihren Verschlüsselungsschlüssel beim ersten Start und bewahrt sie zusammen mit ihren Daten auf. Hochgeladene Dateien werden auf dem Datenträger gespeichert.
 
-Eine einzelne Basis-URL verbindet die API mit MySQL. Die API leitet daraus eine Datenbank pro Modul ab (`/membership`, `/attendance`, `/content`, `/giving`, `/messaging`, `/doing`, `/reporting`).
+### Datenbankspeicher {#database-storage}
 
-| Variable | Beispiel |
-|----------|----------|
-| `API_DATABASE_URL` | `mysql://root:password@localhost:3306` |
+Für die lokale Entwicklung sind keine Datenbankeinstellungen nötig. Die Dateien liegen in `.storage/development` im Api-Ordner (siehe [Datenbank](../api/database.md)).
 
-:::tip
-Ersetzen Sie `root:password` durch Ihre tatsächlichen MySQL-Zugangsdaten. Jede Modul-Datenbank muss vor dem Start der API existieren. Verwenden Sie `npm run initdb`, um das Schema für alle Module anzulegen, oder `npm run initdb:membership` für ein einzelnes Modul.
+Auf einem selbst gehosteten Server bestimmen diese Einstellungen, wo die Daten gespeichert werden:
+
+| Variable | Beschreibung | Beispiel |
+|----------|-------------|---------|
+| `API_SQLITE_HOME` | Ordner für die Datenbankdateien | `/data` |
+| `API_KEYS_DIR` | Ordner für die erzeugten Schlüssel | `/keys` |
+
+Setzen Sie diese beiden nicht für `yarn dev`, da der Start damit verweigert wird.
+
+:::warning
+MySQL wird nicht mehr unterstützt. Die API startet nicht, solange `DATABASE_URL`, eine Variable `*_CONNECTION_STRING` oder eine Variable, die mit `MYSQL_` beginnt, gesetzt ist.
 :::
 
 ### WebSocket-Einstellungen
 
 | Variable | Beschreibung | Beispiel |
 |----------|-------------|----------|
-| `SOCKET_PORT` | Port für den WebSocket-Server | `8087` |
-| `SOCKET_URL` | WebSocket-URL, mit der sich Clients verbinden | `ws://localhost:8087` |
+| `SOCKET_URL` | WebSocket-URL, mit der sich Clients verbinden | `ws://localhost:8084` |
+
+WebSocket-Verbindungen nutzen denselben HTTP-Port. Die Web-Apps suchen weiterhin einen lokalen WebSocket auf Port `8087`. Richten Sie sie daher bei einer lokalen API auf `8084` aus, sonst verbinden sich Chat und andere Live-Funktionen nicht:
+
+```bash
+# B1Admin (with REACT_APP_STAGE=dev)
+REACT_APP_MESSAGING_API_SOCKET=ws://localhost:8084
+
+# B1App
+NEXT_PUBLIC_MESSAGING_API_SOCKET=ws://localhost:8084
+```
 
 ---
 

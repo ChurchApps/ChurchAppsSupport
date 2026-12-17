@@ -21,7 +21,7 @@ Características clave:
 - **Backend:** APIs de Node.js / Express desplegadas en AWS Lambda mediante CloudFormation
 - **Web:** React 19 (Vite y Next.js), Material-UI 7
 - **Móvil:** React Native con Expo
-- **Base de datos:** MySQL 8.0, una base de datos por módulo de API
+- **Base de datos:** SQLite, un archivo por iglesia más un directorio compartido
 
 ## Qué cubre esta sección
 
@@ -29,7 +29,7 @@ Características clave:
   - [Requisitos previos](./setup/prerequisites.md) -- Herramientas y software necesarios
   - [Descripción general del proyecto](./setup/project-overview.md) -- Todos los proyectos de un vistazo
   - [Variables de entorno](./setup/environment-variables.md) -- Cómo configurar los archivos `.env`
-- **[API](./api/index.md)** -- Configuración local de la API principal, inicialización de la base de datos y estructura de módulos
+- **[API](./api/index.md)** -- Configuración local de la API principal, almacenamiento de la base de datos y estructura de módulos
 - **[Aplicaciones web](./web-apps/index.md)** -- Cómo ejecutar B1Admin, B1App y LessonsApp localmente
 - **[Aplicaciones móviles](./mobile/index.md)** -- Cómo compilar B1Checkin y otras aplicaciones de Expo
 - **[Librerías compartidas](./shared-libraries/index.md)** -- Cómo trabajar con Helpers, ApiHelper y AppHelper

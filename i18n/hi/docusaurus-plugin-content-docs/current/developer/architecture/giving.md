@@ -36,7 +36,7 @@ ChurchApps दान को एक gateway-rail मॉडल पर चलात
 └─────────────────────┬───────────────────────┘
                       │  save donations + fundDonations — dedup via eventLogs / transactionId
                       ▼
-                MySQL (giving schema)
+        SQLite (giving tables, church file)
 ```
 
 इस स्टैक में तीन सिद्धांत लागू होते हैं:
@@ -109,7 +109,7 @@ Paystack अन्य से इस मायने में अलग है �
 
 ## डेटा मॉडल
 
-giving स्कीमा (`Api/src/modules/giving/db/DatabaseTypes.ts`, `models/` में मॉडल) एक MySQL स्कीमा है जो Kysely के माध्यम से एक्सेस होता है:
+giving स्कीमा (`Api/src/modules/giving/db/DatabaseTypes.ts`, `models/` में मॉडल) हर चर्च की SQLite फ़ाइल में संग्रहीत है और Kysely के माध्यम से एक्सेस होता है (देखें [Database](../api/database.md)):
 
 | तालिका | भूमिका |
 |-------|------|

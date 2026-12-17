@@ -51,13 +51,13 @@ description: "B1 Admin과 B1App에서 행사 등록이 작동하는 방식: 참�
 | `registrationPayments` | 결제 원장: 등록에서 금전이 움직일 때마다 한 행 | registrationId, gatewayId, provider, transactionId, method, amount, currency, **kind**(`charge` 온라인 / `payment` 직원이 기록한 오프라인 / `refund`), **status**(`succeeded`, 또는 게이트웨이 환불이 진행 중일 때 `pending`), personId |
 | `registrationCoupons` | 행사별 할인 코드 | eventId, code, **discountType**(`percent` / `amount`), **value**, startDate, endDate, **minMembers**, **maxUses**, active |
 
-등록 설정은 `events` 행에 있습니다: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`**(비트, 기본값 1), **`allowPayLater`**(비트, 기본값 0), **`confirmationMessage`**(NULL 가능 VARCHAR(2000), 일반 텍스트). 마지막 세 항목은 `content/2026-11-24_registration_payment_options` 및 `content/2026-11-24_event_confirmation_message` 마이그레이션에서 `registrationTypes.depositAmount`(DECIMAL(10,2) NULL)와 함께 추가되었습니다. 행사에는 이와 별개로 자유 텍스트 `location`(VARCHAR(255))도 추가되었습니다(`content/2026-11-23_event_location`).
+등록 설정은 `events` 행에 있습니다: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`**(비트, 기본값 1), **`allowPayLater`**(비트, 기본값 0), **`confirmationMessage`**(NULL 가능 VARCHAR(2000), 일반 텍스트). 마지막 세 항목은 2026년 11월에 `registrationTypes.depositAmount`(NULL 가능 decimal)와 함께 추가되었습니다. 행사에는 이와 별개로 자유 텍스트 `location`도 추가되었습니다.
 
 참고 사항:
 
 - **대기자 명단 테이블은 없습니다.** 대기 중인 일행은 `status = 'waitlisted'`인 `registrations` 행입니다. 대기자 명단의 전체 수명 주기는 이 한 테이블의 상태 전환입니다.
 - **저장된 카운터는 없습니다.** "판매된" 수, "사용된" 수(행사 정원, 유형별 정원, 선택 항목별 정원, 쿠폰 사용 횟수)는 상태가 `('pending','confirmed')`인 행에 대한 상관 서브쿼리로 계산합니다(`RegistrationTypeRepo.loadActiveWithUsage`, `RegistrationRepo.countActiveForEvent` / `countActiveForCoupon`). 따라서 등록을 취소하면 별도의 장부 작업 없이 정원이 복구됩니다.
-- 가격은 MySQL DECIMAL 열(전송 시 문자열)이며, 가격 계산 헬퍼 안에서 `Number()`로 변환합니다.
+- 가격은 decimal 열이며, 가격 계산 헬퍼 안에서 `Number()`로 변환합니다.
 - **`amountPaid`는 원장의 순액입니다.** 결제와 오프라인 결제는 이 값을 늘리고, 환불은 줄이며, 미납 잔액은 항상 `totalAmount − amountPaid`입니다(`RegistrationPaymentHelper.balanceDue`). 환불은 `status`를 바꾸지 않습니다.
 
 ## REST 인터페이스

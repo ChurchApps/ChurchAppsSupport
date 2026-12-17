@@ -1,6 +1,6 @@
 ---
 title: "Datasikkerhet"
-description: "Se hvordan ChurchApps beskytter menighetens data i B1 Admin, fra hashede passord og HTTPS til separerte databaser og verktøy for GDPR-data."
+description: "Se hvordan ChurchApps beskytter menighetens data i B1 Admin, fra hashede passord og HTTPS til en egen databasefil for hver menighet og verktøy for GDPR-data."
 ---
 
 # Datasikkerhet
@@ -38,10 +38,12 @@ Vi bruker bransjestandarder for sikkerhet, blant annet kryptering av all data so
 
 ## Datasegregering {#data-segregation}
 
-Data er delt inn i ulike databaser etter omfang. Hver av modulene våre (Medlemskap, Giving, Oppmøte, Meldinger, Oppgaver og Innhold) er et uavhengig datasilo med egne databaser. Hvis én av dem kompromitteres, er nytten av dataene begrenset uten at andre også kompromitteres. For eksempel: Hvis giving-API-et/databasen ble kompromittert, kunne en angriper muligens få tilgang til en liste over gaver og datoer (men aldri kort- eller bankdata). De ville imidlertid ikke få tilgang til hvilke brukere som ga gavene eller hvilke menigheter de var for, siden disse dataene er lagret i den separate medlemsdatabasen.
+Hver menighets data lagres i sin egen databasefil. Medlemmene dine, grupper, gaver, oppmøte, meldinger, oppgaver og nettstedsinnhold holdes i en fil som bare tilhører din menighet, og filen godtar ikke poster fra en annen menighet. Innenfor en menighets fil har hver del av B1 (Medlemskap, Giving, Oppmøte, Meldinger, Oppgaver og Innhold) sitt eget sett med tabeller.
+
+En egen felles database holder det som trengs før en menighet er valgt, for eksempel innloggingskontoer med hashede passord, listen over menigheter og hvilke menigheter hver innlogging tilhører.
 
 :::info
-Datasegregering betyr at kompromittering av ett system ikke gir tilgang til alle menighetens data. Hvert API fungerer uavhengig med sin egen database, noe som begrenser konsekvensene av et eventuelt innbrudd.
+Fordi hver menighet har sin egen fil, holdes postene adskilt fra alle andre menigheters. Rollene og tillatelsene dine styrer hvem i din menighet som kan se hver type data.
 :::
 
 ## Begrenset tilgang {#limited-access}

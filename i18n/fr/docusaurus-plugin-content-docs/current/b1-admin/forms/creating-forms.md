@@ -137,7 +137,7 @@ Ajoutez le jeton `{answers}` au corps pour y inclure une copie de ce que la pers
 Les e-mails de suivi ne sont envoyés qu'une fois que votre église a été approuvée pour envoyer des e-mails de groupe, et ils comptent dans la limite quotidienne d'e-mails de votre église. Consultez [Activer les e-mails de groupe pour votre église](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::
 
-## Dupliquer un formulaire
+## Dupliquer un formulaire {#duplicating-a-form}
 
 Pour réutiliser un formulaire comme point de départ d'un nouveau, cliquez sur **Dupliquer** à côté du formulaire dans la liste des Formulaires et confirmez. Un message **Formulaire dupliqué** apparaît, et B1 crée une copie exacte du formulaire -- y compris toutes les questions -- que vous pouvez ensuite renommer et modifier indépendamment.
 

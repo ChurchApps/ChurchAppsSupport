@@ -26,7 +26,8 @@ These are required regardless of which project you work on:
 | Tool | Version | Notes |
 |------|---------|-------|
 | **Node.js** | 24+ | Every project's `package.json` requires Node.js 24 or later (`engines`), and CI builds on Node 24. B1App and LessonsApp include an `.nvmrc` |
-| **npm** | Comes with Node.js | Used as the package manager across all projects |
+| **npm** | Comes with Node.js | Used by projects that don't pin a Yarn version |
+| **Yarn** | Pinned by each project | The APIs, web apps, mobile apps, and Packages use Yarn. Run `corepack enable` once, and each project picks up the version in its `package.json` |
 | **Git** | Latest | Each project is a separate repository |
 
 :::tip
@@ -35,13 +36,7 @@ Use a Node version manager like [nvm](https://github.com/nvm-sh/nvm) (macOS/Linu
 
 ## Backend API Development
 
-If you plan to run the API locally (rather than pointing to the demo APIs):
-
-| Tool | Version | Notes |
-|------|---------|-------|
-| **MySQL** | 8.0+ | Each API module uses its own database |
-
-You will need six databases for the core API: `membership`, `attendance`, `content`, `giving`, `messaging`, and `doing`. The API includes scripts to initialize the schema -- see the [API local setup](../api/local-setup.md) guide.
+The tools above are all you need to run the API locally (rather than pointing to the demo APIs). The API stores its data in SQLite, which is built into Node.js 24, and creates the database files the first time it starts. See the [API local setup](../api/local-setup.md) guide.
 
 ## Mobile App Development
 
@@ -103,10 +98,9 @@ xcode-select --install
 Run these commands to confirm everything is installed:
 
 ```bash
-node --version    # Should print v20.x.x or higher
+node --version    # Should print v24.x.x or higher
 npm --version     # Should print 10.x.x or higher
 git --version     # Should print git version 2.x.x
-mysql --version   # Only needed for local API development
 ```
 
 ## Next Steps

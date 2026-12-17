@@ -26,7 +26,8 @@ Diese Anforderungen gelten unabhängig davon, an welchem Projekt Sie arbeiten:
 | Werkzeug | Version | Hinweise |
 |------|---------|-------|
 | **Node.js** | 24+ | Die `package.json` jedes Projekts erfordert Node.js 24 oder neuer (`engines`), und die CI baut mit Node 24. B1App und LessonsApp enthalten eine `.nvmrc` |
-| **npm** | Wird mit Node.js installiert | Wird in allen Projekten als Paketmanager verwendet |
+| **npm** | Wird mit Node.js installiert | Wird von Projekten verwendet, die keine Yarn-Version festlegen |
+| **Yarn** | Von jedem Projekt festgelegt | Die APIs, Web-Apps, mobilen Apps und Packages verwenden Yarn. Führen Sie einmal `corepack enable` aus, dann übernimmt jedes Projekt die Version aus seiner `package.json` |
 | **Git** | Neueste Version | Jedes Projekt ist ein eigenes Repository |
 
 :::tip
@@ -35,13 +36,7 @@ Verwenden Sie einen Node-Versionsmanager wie [nvm](https://github.com/nvm-sh/nvm
 
 ## Backend-API-Entwicklung
 
-Wenn Sie die API lokal ausführen möchten (anstatt auf die Demo-APIs zu verweisen):
-
-| Werkzeug | Version | Hinweise |
-|------|---------|-------|
-| **MySQL** | 8.0+ | Jedes API-Modul verwendet eine eigene Datenbank |
-
-Für die Kern-API benötigen Sie sechs Datenbanken: `membership`, `attendance`, `content`, `giving`, `messaging` und `doing`. Die API enthält Skripte zur Initialisierung des Schemas -- siehe die Anleitung [API lokale Einrichtung](../api/local-setup.md).
+Die oben genannten Werkzeuge reichen aus, um die API lokal auszuführen (statt auf die Demo-APIs zu verweisen). Die API speichert ihre Daten in SQLite, das in Node.js 24 integriert ist, und legt die Datenbankdateien beim ersten Start an. Siehe den Leitfaden zur [lokalen API-Einrichtung](../api/local-setup.md).
 
 ## Mobile-App-Entwicklung
 
@@ -103,10 +98,9 @@ xcode-select --install
 Führen Sie diese Befehle aus, um zu prüfen, ob alles installiert ist:
 
 ```bash
-node --version    # Sollte v20.x.x oder höher ausgeben
+node --version    # Should print v24.x.x or higher
 npm --version     # Sollte 10.x.x oder höher ausgeben
 git --version     # Sollte git version 2.x.x ausgeben
-mysql --version   # Nur für die lokale API-Entwicklung erforderlich
 ```
 
 ## Nächste Schritte
