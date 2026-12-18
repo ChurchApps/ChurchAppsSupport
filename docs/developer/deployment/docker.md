@@ -25,29 +25,53 @@ The installer needs outbound internet access to download the release and Docker 
 
 ### Grant Server Admin Access {#grant-server-admin-access}
 
-The private setup link grants server administrator access to the first account registered through it. For manual grants and recovery, follow the [B1Admin self-hosting guide](https://github.com/ChurchApps/B1Admin/blob/main/README.md).
+If you registered through the ordinary sign-up page, creating a church does not give you server access. To grant full access across all churches, confirm the account ID and sign-in address on the intended administrator’s Profile page. Replace both placeholders in the command below and have the administrator sign in again.
+
+```bash
+cd /opt/b1church
+sudo docker compose exec api node tools/selfhost/grant-admin.mjs USER_ID EMAIL
+```
 
 ## Use a domain
 
 You can start using the server on your local network. For access from the internet, give it a stable public IP address, create a DNS **A** record such as `church.example.org` pointing to that address, and allow TCP ports 80 and 443 through your router and firewall. Add an AAAA record only if IPv6 is configured and reachable. The bundled Caddy service obtains and renews HTTPS certificates automatically once DNS points to the server and the ports are reachable.
 
-After DNS is set up, install with your domain using the command below. For an existing installation, configure `DOMAIN`, `SITE_ADDRESS`, and `PUBLIC_URL` in the private `.env` file, then restart the stack. See the [B1Admin guide](https://github.com/ChurchApps/B1Admin/blob/main/README.md) for details. Do not share the `.env` file. It contains private settings and secrets.
+**For a new installation**, replace the example domain and use this command instead of the basic install command.
 
 ```bash
 curl -fsSL https://admin.b1.church/install | sudo bash -s -- --domain church.example.org
 ```
 
+**For an existing installation**, edit the following entries in `/opt/b1church/.env`. Keep the file private because it contains secrets.
+
+```ini
+DOMAIN=church.example.org
+SITE_ADDRESS=church.example.org
+PUBLIC_URL=https://church.example.org
+B1_BIND_ADDRESS=0.0.0.0
+```
+
+Run `sudo docker compose up -d --no-build` from `/opt/b1church` to apply the changes. Check the certificate and sign in at `https://church.example.org/admin/` from another device.
+
 ## Push notifications {#push-notifications}
 
-Push notifications require an optional VAPID public and private key pair. Other optional integrations include SMTP, Pexels, YouTube, Vimeo, OpenAI/OpenRouter, and reCAPTCHA. Bible lookup and Lessons use existing ChurchApps services and do not require a key. Follow the [B1Admin guide](https://github.com/ChurchApps/B1Admin/blob/main/README.md) to configure optional features.
+To enable web push, generate a VAPID key pair on the server.
+
+```bash
+sudo docker run --rm node:lts-alpine npx --yes web-push generate-vapid-keys
+```
+
+Save both keys in the Web Push settings and keep the private key secret. Clients must use the matching public key. Other integrations such as SMTP, Pexels, YouTube, Vimeo and reCAPTCHA are optional. Use HTTPS or localhost when entering credentials.
 
 ## Data, Backups, and File Storage {#data-backups-and-file-storage}
 
-The installation keeps application data, uploaded files, secrets, and backups in Docker volumes and the private installation directory. The `b1 backup` command creates a checksummed snapshot containing the databases, files, keys, and settings. Keep an encrypted copy away from the server. See the [B1Admin guide](https://github.com/ChurchApps/B1Admin/blob/main/README.md) for backup and restore instructions.
+The installation keeps application data, uploaded files, secrets, and backups in Docker volumes and the private installation directory. The `sudo b1 backup` command creates a checksummed snapshot containing the databases, files, keys, and settings. Keep an encrypted copy away from the server. See the [B1Admin guide](https://github.com/ChurchApps/B1Admin/blob/main/README.md) for backup and restore instructions.
 
 ## Manage the server
 
-The system installer provides the `b1` command. Run these commands on the server:
+In your own B1Admin site, open **Server Admin → Host management** to check status, configure integrations, schedule or take backups, restore a snapshot, upgrade or roll back. If Admin disconnects during maintenance, reconnect and check status before retrying. Restoring or rolling back discards changes made after the snapshot.
+
+You can also run these commands in a terminal on the server.
 
 | Task | Command |
 | --- | --- |
@@ -57,26 +81,38 @@ The system installer provides the `b1` command. Run these commands on the server
 | Restart services | `sudo b1 restart` |
 | Reset a password locally | `sudo b1 reset-password` |
 | Create a new setup link before anyone registers | `sudo b1 setup-link` |
+| Create a backup | `sudo b1 backup` |
+| Roll back to the latest snapshot | `sudo b1 rollback` |
 | Restore a backup | `sudo b1 restore` |
 | Uninstall ChurchApps and keep your data | `sudo b1 uninstall` |
 
-An upgrade takes a backup first. Nightly backups are scheduled automatically. Check their status with `sudo b1 doctor`. To make a separate encrypted copy, mount a private drive and configure a backup destination with `sudo b1 backup-target /path/to/backup`, then run `sudo b1 backup`. Keep a separate copy because backups on the server do not protect against disk failure or loss of the server.
+An upgrade takes a backup first. Nightly backups run at 3 a.m. server time by default. Check their status with `sudo b1 doctor`. For a second copy, mount an encrypted drive and create a private directory owned by root with permissions `700`. Run `sudo b1 backup-target /mnt/backup/churchapps` using your directory path, then `sudo b1 backup`. The destination provides the encryption.
 
 Uninstall asks `Continue with uninstall? [y/N]`. Press Enter to cancel, or type `y` or `yes` to continue. It stops ChurchApps and removes its containers and system services. Your data, uploaded files, settings, and backups are preserved.
 
-To restore a snapshot on the installed server, run `sudo b1 restore` and select it. The restore replaces current data, files, keys, and settings. For a new server, use `--recover` with the installer and a trusted managed snapshot. Follow the [B1Admin guide](https://github.com/ChurchApps/B1Admin/blob/main/README.md) for recovery steps.
+### Restore on a new server
 
-## Existing installations
+Mount a trusted backup on a fresh server with empty Docker storage. Replace the example path with the snapshot directory. Only use backups you trust because they include executable files and credentials.
 
-**MySQL installations:** Do not run the current installer over an older MySQL installation. The current release uses SQLite and does not convert MySQL data. Keep the old deployment, volumes, and backups intact while planning a separate migration.
+```bash
+curl -fsSL https://admin.b1.church/install | sudo bash -s -- --recover /mnt/backup/churchapps/SNAPSHOT
+```
 
-**Earlier SQLite installations:** Owners of an older standard SQLite installation in `/opt/b1church` can migrate it with:
+Reapply any custom backup schedule or external destination. Check sign-in and uploaded files before moving traffic to the new server.
+
+## Existing installations {#mysql-installations}
+
+**MySQL installations** require a separate migration. The current installer does not convert MySQL databases. Keep the old deployment, volumes and backups intact.
+
+For an **earlier standard SQLite installation** in `/opt/b1church`, make an independent backup before migrating. Custom Compose overlays require a separate plan.
 
 ```bash
 curl -fsSL https://admin.b1.church/install | sudo bash -s -- --migrate
 ```
 
-Make an independent backup first. MySQL and custom Compose overlays need a separate migration plan.
+## Building from local source {#building-from-source}
+
+For development builds, see the [B1Admin operator guide](https://github.com/ChurchApps/B1Admin/blob/main/README.md) and [optional client instructions](https://github.com/ChurchApps/B1Admin/blob/main/deploy/optional-clients.md). Record the source revisions you build so you can recreate the images during recovery.
 
 ## Troubleshooting
 
@@ -84,4 +120,3 @@ Make an independent backup first. MySQL and custom Compose overlays need a separ
 - If HTTPS does not start, confirm the DNS record points to the server and that TCP ports 80 and 443 can reach it. Check logs with `sudo b1 logs caddy`.
 - Check the service and backup status with `sudo b1 doctor`, and see recent logs with `sudo b1 logs`.
 - If an upgrade fails, inspect `sudo b1 status`. Restore the latest snapshot with `sudo b1 rollback` if needed.
-- For build-from-source installs, local code changes, or separate Checkin/Transfer sites, consult the [B1Admin guide](https://github.com/ChurchApps/B1Admin/blob/main/README.md).
