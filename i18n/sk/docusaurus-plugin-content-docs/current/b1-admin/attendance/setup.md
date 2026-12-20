@@ -38,7 +38,7 @@ Skôr ako začnete sledovať dochádzku, musíte aplikácii B1 Admin oznámiť, 
 3. Kliknite na **Manage Campuses** (vpravo hore v paneli **Štruktúra bohoslužieb**). Otvorí sa **Settings → Campuses**. Kliknite na **Add Campus**, zadajte názov vášho miesta (adresa a časové pásmo sú voliteľné) a kliknite na **Save**.
 4. Vráťte sa do **People → Attendance** a kliknite na **Setup**. Váš kampus sa teraz zobrazí v tabuľke nastavenia.
 5. Kliknite na tlačidlo **+** v stĺpci **Service** pod vaším kampusom. Zadajte názov bohoslužby, napríklad „Nedeľná bohoslužba“, a kliknite na **Save**.
-6. Kliknite na tlačidlo **+** v stĺpci **Time** pod bohoslužbou. Zadajte názov **času bohoslužby**, napríklad „9:00“, voliteľne vyplňte [rozvrh check-inu](#nastavenie-rozvrhu-check-inu) a kliknite na **Save**. Zopakujte pre každý čas bohoslužby.
+6. Kliknite na tlačidlo **+** v stĺpci **Time** pod bohoslužbou. Zadajte názov **času bohoslužby**, napríklad „9:00“, voliteľne vyplňte [rozvrh check-inu](#setting-a-check-in-schedule) a kliknite na **Save**. Zopakujte pre každý čas bohoslužby.
 7. Ak chcete skupinu prepojiť s časom bohoslužby, otvorte skupinu v **People > Groups**, kliknite na **Edit** a použite **Add Service Time** -- pozrite nasledujúcu časť.
 
 ### Zapnutie sledovania dochádzky pre skupinu
@@ -58,7 +58,7 @@ Ak ste skupinu v predchádzajúcom kroku priradili k času bohoslužby, na obraz
 Ak sa skupina stretáva mimo pravidelnej bohoslužby -- napríklad stredová malá skupina, ktorá eviduje dochádzku samostatne -- môžete ju ponechať ako neplánovanú skupinu. Aj tak sa zobrazí v prehľade **Group Attendance** pri vykazovaní dochádzky.
 :::
 
-## Nastavenie rozvrhu check-inu
+## Nastavenie rozvrhu check-inu {#setting-a-check-in-schedule}
 
 Každý čas bohoslužby môže mať voliteľný rozvrh check-inu, aby sa [samoobslužný check-in](check-in.md) každý týždeň otváral a zatváral automaticky. Bez rozvrhu zostáva check-in pre daný čas bohoslužby dostupný kedykoľvek (pokiaľ miestnosť nie je zatvorená z iných dôvodov, napríklad preto, že je plná).
 

@@ -35,7 +35,7 @@ yarn build
 
 Repozitorij uporablja Yarn Berry (merodajno je polje `packageManager` v korenu) z eno samo datoteko zaklepanja (lockfile). `yarn build` zgradi vse pakete v vrstnem redu odvisnosti; `yarn test` zažene teste vseh paketov.
 
-## Objava z Changesets
+## Objava z Changesets {#releasing-with-changesets}
 
 Vsaka sprememba paketa se objavi s changesetom:
 
@@ -47,7 +47,7 @@ Vsaka sprememba paketa se objavi s changesetom:
 Nikoli ne zaganjajte surovega `npm publish` znotraj posameznega paketa -- preskoči vrstni red gradnje in knjigovodstvo različic, ki ga upravlja skripta za objavo. Za objavo potrebujete račun na npm s pravicami objave v obsegu `@churchapps`.
 :::
 
-## Lokalni razvoj proti aplikaciji, ki uporablja paket
+## Lokalni razvoj proti aplikaciji, ki uporablja paket {#local-development-against-a-consuming-app}
 
 Znotraj delovnega prostora pakete gradimo neposredno proti njihovim sosednjim paketom -- povezovanje ni potrebno. Za preizkus neobjavljene gradnje paketa znotraj porabniške aplikacije (B1Admin, B1App itd.) v porabniku dodajte začasen Yarn portal:
 

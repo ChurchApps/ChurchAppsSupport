@@ -58,7 +58,7 @@ Pokud jste skupinu přiřadili k času bohoslužby v předchozím kroku, použij
 Pokud se skupina schází mimo běžnou bohoslužbu – například středeční malá skupina, která si vede vlastní docházku – můžete ji ponechat jako neplánovanou skupinu. I tak se bude zobrazovat v přehledu **Docházka skupin**.
 :::
 
-## Nastavení rozvrhu check-inu
+## Nastavení rozvrhu check-inu {#setting-a-check-in-schedule}
 
 Každý čas bohoslužby může mít volitelný rozvrh check-inu, aby se [samoobslužný check-in](check-in.md) každý týden otevíral a zavíral automaticky. Bez rozvrhu zůstává check-in pro daný čas bohoslužby dostupný kdykoli (pokud místnost není uzavřena z jiného důvodu, například kvůli naplnění).
 

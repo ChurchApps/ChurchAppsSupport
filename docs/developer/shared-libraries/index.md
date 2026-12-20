@@ -35,7 +35,7 @@ yarn build
 
 The repo uses Yarn Berry (the root `packageManager` field is authoritative) with a single lockfile. `yarn build` builds every package in dependency order; `yarn test` runs all package tests.
 
-## Releasing with Changesets
+## Releasing with Changesets {#releasing-with-changesets}
 
 Every change to a package ships with a changeset:
 
@@ -47,7 +47,7 @@ Every change to a package ships with a changeset:
 Never run a raw `npm publish` inside a single package -- it skips build ordering and the version bookkeeping the release script handles. Publishing requires an npm account with publish rights to the `@churchapps` scope.
 :::
 
-## Local Development Against a Consuming App
+## Local Development Against a Consuming App {#local-development-against-a-consuming-app}
 
 Inside the workspace, packages build directly against their siblings -- no linking needed. To test an unpublished package build inside a consuming app (B1Admin, B1App, etc.), add a temporary Yarn portal in the consumer:
 

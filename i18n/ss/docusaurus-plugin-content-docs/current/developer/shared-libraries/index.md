@@ -35,7 +35,7 @@ yarn build
 
 Le-repository isebentisa Yarn Berry (insimu ye-`packageManager` esekhundleni yekhulu ingumtsetfo losemtsetfweni) kanye ne-lockfile yinye. `yarn build` yakha wonkhe phakheji ngendlela yekutsembelana; `yarn test` isebentisa tonkhe tivivinyo temaphakheji.
 
-## Kukhipha Ngekusebentisa Changesets
+## Kukhipha Ngekusebentisa Changesets {#releasing-with-changesets}
 
 Nome nguluphi lushintjo kuphakheji luhamba ne-changeset:
 
@@ -47,7 +47,7 @@ Nome nguluphi lushintjo kuphakheji luhamba ne-changeset:
 Ungakaze usebentise `npm publish` lengakalungiswanga ngekhatsi kwephakheji linye -- loko kweqa kuhleleka kwekwakha kanye nekugcinwa kwetinombolo lokwentiwa yiscripthi sekushicilela. Kushicilela kudzinga i-akhawunti ye-npm lenemalungelo ekushicilela endzaweni ye-`@churchapps`.
 :::
 
-## Kulungiselela Endzaweni Yakho Uchamana Ne-App Leyitsembelako
+## Kulungiselela Endzaweni Yakho Uchamana Ne-App Leyitsembelako {#local-development-against-a-consuming-app}
 
 Ngekhatsi kwe-workspace, emaphakheji akhiwa ngco kuhlangana nawomakhelwane awo -- akudzingeki kuhlanganiswa. Kuhlola kwakhiwa kwephakheji lelingakashicilelwa ngekhatsi kwe-app leyitsembelako (B1Admin, B1App, njll.), faka i-Yarn portal yesikhashana ku-app leyitsembelako:
 

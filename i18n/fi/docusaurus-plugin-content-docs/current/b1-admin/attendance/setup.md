@@ -38,7 +38,7 @@ Ennen kuin voit seurata osallistumista, sinun on kerrottava B1 Adminille seuraku
 3. Valitse **Hallitse toimipisteitä** (**Palvelurakenne**-paneelin oikeassa yläkulmassa). Tämä vie sinut kohtaan **Asetukset → Toimipisteet**. Valitse **Lisää toimipiste**, kirjoita sijaintisi nimi (osoite ja aikavyöhyke ovat valinnaisia) ja valitse **Tallenna**.
 4. Palaa kohtaan **Henkilöt → Osallistuminen** ja valitse **Asetukset**. Toimipisteesi näkyy nyt asetustaulukossa.
 5. Valitse toimipisteesi alla olevan palvelun **+-painike** (sarakkeessa **Palvelu**). Kirjoita palvelun nimi, esimerkiksi "Sunnuntain jumalanpalvelus", ja valitse **Tallenna**.
-6. Valitse palvelun alla olevan **+-painike** (sarakkeessa **Aika**). Kirjoita **jumalanpalveluksen ajankohdan** nimi, esimerkiksi "9.00", täytä halutessasi [sisäänkirjautumisen aikataulu](#sisäänkirjautumisen-aikataulun-asettaminen) ja valitse **Tallenna**. Toista jokaiselle jumalanpalveluksen ajankohdalle.
+6. Valitse palvelun alla olevan **+-painike** (sarakkeessa **Aika**). Kirjoita **jumalanpalveluksen ajankohdan** nimi, esimerkiksi "9.00", täytä halutessasi [sisäänkirjautumisen aikataulu](#setting-a-check-in-schedule) ja valitse **Tallenna**. Toista jokaiselle jumalanpalveluksen ajankohdalle.
 7. Jos haluat liittää ryhmän jumalanpalveluksen ajankohtaan, avaa ryhmä kohdasta **Henkilöt > Ryhmät**, valitse **Muokkaa** ja käytä valintaa **Lisää jumalanpalveluksen ajankohta** -- katso seuraava osio.
 
 ### Osallistumisen seurannan käyttöönotto ryhmälle
@@ -58,7 +58,7 @@ Jos liitit ryhmän jumalanpalvelusajankohtaan edellisessä vaiheessa, käytä my
 Jos ryhmä kokoontuu säännöllisen jumalanpalveluksen ulkopuolella -- kuten keskiviikkoillan pienryhmä, joka seuraa osallistumistaan itsenäisesti -- voit jättää sen aikatauluttamattomaksi ryhmäksi. Se näkyy silti **Ryhmien osallistuminen** -raportissa.
 :::
 
-## Sisäänkirjautumisen aikataulun asettaminen
+## Sisäänkirjautumisen aikataulun asettaminen {#setting-a-check-in-schedule}
 
 Jokaiselle jumalanpalveluksen ajankohdalle voi asettaa valinnaisen sisäänkirjautumisen aikataulun, jotta [itsensä sisäänkirjaaminen](check-in.md) avautuu ja sulkeutuu joka viikko automaattisesti. Ilman aikataulua sisäänkirjautuminen kyseiselle ajankohdalle on koko ajan käytettävissä (kunhan huone ei ole suljettu muista syistä, kuten täydeksi tulemisen vuoksi).
 

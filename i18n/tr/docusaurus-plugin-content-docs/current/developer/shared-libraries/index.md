@@ -35,7 +35,7 @@ yarn build
 
 Depo, tek bir kilit dosyası olan Yarn Berry kullanır (kök dizindeki `packageManager` alanı yetkilidir). `yarn build` tüm paketleri bağımlılık sırasına göre derler; `yarn test` ise tüm paket testlerini çalıştırır.
 
-## Changesets ile Sürüm Yayımlama
+## Changesets ile Sürüm Yayımlama {#releasing-with-changesets}
 
 Bir paketteki her değişiklik bir changeset ile birlikte yayımlanır:
 
@@ -47,7 +47,7 @@ Bir paketteki her değişiklik bir changeset ile birlikte yayımlanır:
 Tek bir paketin içinde doğrudan `npm publish` çalıştırmayın. Bu, derleme sırasını ve sürüm yayımlama betiğinin yönettiği sürüm kayıtlarını atlar. Yayımlama için `@churchapps` kapsamında yayımlama yetkisi olan bir npm hesabı gerekir.
 :::
 
-## Bir Kullanan Uygulamayla Yerel Geliştirme
+## Bir Kullanan Uygulamayla Yerel Geliştirme {#local-development-against-a-consuming-app}
 
 Çalışma alanının içinde paketler, bağlantı kurmaya gerek kalmadan kardeş paketlere doğrudan karşı derlenir. Yayımlanmamış bir paket derlemesini bir kullanan uygulamada (B1Admin, B1App vb.) test etmek için kullanan projeye geçici bir Yarn portalı ekleyin:
 

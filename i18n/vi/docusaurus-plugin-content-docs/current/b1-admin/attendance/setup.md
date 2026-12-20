@@ -58,7 +58,7 @@ Nếu bạn đã gán nhóm vào một service time ở bước trước, hãy d
 Nếu một nhóm sinh hoạt ngoài buổi nhóm thông thường -- như nhóm nhỏ giữa tuần tự theo dõi điểm danh -- bạn có thể để nhóm đó ở dạng unscheduled group. Nhóm vẫn sẽ xuất hiện trong báo cáo **Group Attendance**.
 :::
 
-## Thiết lập lịch check-in
+## Thiết lập lịch check-in {#setting-a-check-in-schedule}
 
 Mỗi service time có thể có một lịch check-in tùy chọn để [tự check-in](check-in.md) mở và đóng tự động mỗi tuần. Nếu không có lịch, check-in cho service time đó luôn khả dụng bất cứ lúc nào (miễn là phòng không bị đóng vì lý do khác, chẳng hạn như đã đầy).
 

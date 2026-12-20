@@ -35,7 +35,7 @@ yarn build
 
 Kho mã dùng Yarn Berry (trường `packageManager` ở thư mục gốc là nguồn chuẩn) với một tệp lockfile duy nhất. `yarn build` xây dựng mọi gói theo thứ tự phụ thuộc; `yarn test` chạy kiểm thử của tất cả các gói.
 
-## Phát hành với Changesets
+## Phát hành với Changesets {#releasing-with-changesets}
 
 Mọi thay đổi trong một gói đều đi kèm một changeset:
 
@@ -47,7 +47,7 @@ Mọi thay đổi trong một gói đều đi kèm một changeset:
 Không bao giờ chạy `npm publish` trực tiếp bên trong một gói riêng lẻ -- lệnh đó bỏ qua thứ tự xây dựng và phần quản lý phiên bản mà script phát hành xử lý. Việc xuất bản yêu cầu một tài khoản npm có quyền xuất bản trong phạm vi `@churchapps`.
 :::
 
-## Phát triển cục bộ với một ứng dụng sử dụng gói
+## Phát triển cục bộ với một ứng dụng sử dụng gói {#local-development-against-a-consuming-app}
 
 Trong không gian làm việc, các gói được xây dựng trực tiếp dựa trên các gói anh em của chúng -- không cần liên kết thủ công. Để thử nghiệm một bản dựng gói chưa xuất bản bên trong một ứng dụng sử dụng (B1Admin, B1App, v.v.), thêm một Yarn portal tạm thời vào ứng dụng đó:
 

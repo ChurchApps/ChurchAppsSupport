@@ -58,7 +58,7 @@ Om du kopplade gruppen till en gudstjänsttid i föregående steg, använd ocks�
 Om en grupp träffas utanför de vanliga gudstjänsterna, till exempel en smågrupp mitt i veckan som registrerar sin egen närvaro, kan du låta den vara en schemalös grupp. Den visas fortfarande i rapporten **Gruppnärvaro** för närvarorapportering.
 :::
 
-## Ställa in ett incheckningsschema
+## Ställa in ett incheckningsschema {#setting-a-check-in-schedule}
 
 Varje gudstjänsttid kan ha ett valfritt incheckningsschema, så att [självincheckningen](check-in.md) öppnas och stängs automatiskt varje vecka. Utan schema är incheckningen för den gudstjänsttiden tillgänglig när som helst (så länge rummet inte är stängt av andra skäl, till exempel för att det är fullt).
 
