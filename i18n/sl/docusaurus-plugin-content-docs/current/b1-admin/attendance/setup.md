@@ -38,7 +38,7 @@ Preden lahko spremljate obiskanost, morate v aplikaciji B1 Admin navesti fizičn
 3. Kliknite **Upravljaj kampuse** (zgoraj desno na plošči **Struktura bogoslužij**). Odpre se **Nastavitve → Kampusi**. Kliknite **Dodaj kampus**, vnesite ime svoje lokacije (naslov in časovni pas sta neobvezna) in kliknite **Shrani**.
 4. Vrnite se na **Ljudje → Obiskanost** in kliknite **Nastavitev**. Vaš kampus se zdaj prikaže v tabeli nastavitev.
 5. Kliknite gumb **+ v stolpcu Bogoslužje** pod svojim kampusom. Vnesite ime bogoslužja, npr. »Nedeljsko bogoslužje«, in kliknite **Shrani**.
-6. Kliknite gumb **+ v stolpcu Čas** pod bogoslužjem. Vnesite ime **časa bogoslužja**, npr. »9:00«, po želji izpolnite [urnik prijave](#nastavitev-urnika-prijave) in kliknite **Shrani**. Ponovite za vsak čas bogoslužja.
+6. Kliknite gumb **+ v stolpcu Čas** pod bogoslužjem. Vnesite ime **časa bogoslužja**, npr. »9:00«, po želji izpolnite [urnik prijave](#setting-a-check-in-schedule) in kliknite **Shrani**. Ponovite za vsak čas bogoslužja.
 7. Če želite skupino povezati s časom bogoslužja, odprite skupino pod **Ljudje > Skupine**, kliknite **Uredi** in uporabite **Dodaj čas bogoslužja** -- glejte naslednji razdelek.
 
 ### Vklop spremljanja obiskanosti za skupino
@@ -58,7 +58,7 @@ Preden se za skupino lahko beleži obiskanost, mora biti za to skupino vklopljen
 Če se skupina srečuje zunaj rednega bogoslužja -- na primer sredi tedna kot manjša skupina, ki spremlja svojo obiskanost --, jo lahko pustite kot nerazporejeno skupino. Še vedno se bo prikazala v poročilu **Obiskanost skupin**.
 :::
 
-## Nastavitev urnika prijave
+## Nastavitev urnika prijave {#setting-a-check-in-schedule}
 
 Vsak čas bogoslužja lahko ima neobvezen urnik prijave, tako da se [samoprijava](check-in.md) vsak teden sama odpre in zapre. Brez urnika je prijava za ta čas bogoslužja na voljo kadarkoli (če soba iz drugih razlogov ni zaprta, na primer ker je polna).
 

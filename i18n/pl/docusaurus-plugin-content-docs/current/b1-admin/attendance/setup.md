@@ -38,7 +38,7 @@ Zanim zaczniesz śledzić frekwencję, musisz poinformować B1 Admin o fizycznyc
 3. Kliknij **Zarządzaj kampusami** (w prawym górnym rogu panelu **Struktura nabożeństw**). Przejdziesz do **Ustawienia → Kampusy**. Kliknij **Dodaj kampus**, wpisz nazwę swojej lokalizacji (adres i strefa czasowa są opcjonalne), a następnie kliknij **Zapisz**.
 4. Wróć do **Ludzie → Frekwencja** i kliknij **Konfiguracja**. Twój kampus pojawi się teraz w tabeli konfiguracji.
 5. Kliknij przycisk **+** w kolumnie **Nabożeństwo** pod swoim kampusem. Wpisz nazwę nabożeństwa, na przykład „Niedzielne nabożeństwo”, i kliknij **Zapisz**.
-6. Kliknij przycisk **+** w kolumnie **Godzina** pod nabożeństwem. Wpisz nazwę **godziny nabożeństwa**, na przykład „9:00”, opcjonalnie uzupełnij [harmonogram odprawy](#ustawianie-harmonogramu-odprawy), a następnie kliknij **Zapisz**. Powtórz te czynności dla każdej godziny nabożeństwa.
+6. Kliknij przycisk **+** w kolumnie **Godzina** pod nabożeństwem. Wpisz nazwę **godziny nabożeństwa**, na przykład „9:00”, opcjonalnie uzupełnij [harmonogram odprawy](#setting-a-check-in-schedule), a następnie kliknij **Zapisz**. Powtórz te czynności dla każdej godziny nabożeństwa.
 7. Aby połączyć grupę z godziną nabożeństwa, otwórz grupę z **Ludzie > Grupy**, kliknij **Edytuj** i użyj opcji **Dodaj godzinę nabożeństwa** — zobacz następną sekcję.
 
 ### Włączanie śledzenia frekwencji w grupie
@@ -58,7 +58,7 @@ Jeśli w poprzednim kroku przypisano grupę do godziny nabożeństwa, użyj tak�
 Jeśli grupa spotyka się poza regularnym nabożeństwem — na przykład mała grupa w środku tygodnia, która sama śledzi frekwencję — możesz pozostawić ją jako grupę niezaplanowaną. Nadal będzie się pojawiać w raporcie **Frekwencja grup**.
 :::
 
-## Ustawianie harmonogramu odprawy
+## Ustawianie harmonogramu odprawy {#setting-a-check-in-schedule}
 
 Każda godzina nabożeństwa może mieć opcjonalny harmonogram odprawy, dzięki czemu [samodzielna odprawa](check-in.md) otwiera się i zamyka automatycznie w każdym tygodniu. Bez harmonogramu odprawa dla danej godziny nabożeństwa jest dostępna w dowolnym czasie (o ile sala nie jest zamknięta z innych powodów, na przykład z powodu braku miejsc).
 

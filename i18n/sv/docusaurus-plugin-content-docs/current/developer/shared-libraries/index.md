@@ -35,7 +35,7 @@ yarn build
 
 Repot använder Yarn Berry (fältet `packageManager` i roten är avgörande) med en enda lockfil. `yarn build` bygger alla paket i beroendeordning; `yarn test` kör alla paketens tester.
 
-## Publicera med changesets
+## Publicera med changesets {#releasing-with-changesets}
 
 Varje ändring i ett paket levereras med en changeset:
 
@@ -47,7 +47,7 @@ Varje ändring i ett paket levereras med en changeset:
 Kör aldrig ett rått `npm publish` inuti ett enskilt paket -- det hoppar över byggordningen och den versionsbokföring som releaseskriptet sköter. Publicering kräver ett npm-konto med publiceringsrättigheter för scopet `@churchapps`.
 :::
 
-## Lokal utveckling mot en konsumerande app
+## Lokal utveckling mot en konsumerande app {#local-development-against-a-consuming-app}
 
 Inom arbetsytan byggs paketen direkt mot sina systerpaket -- ingen länkning behövs. För att testa en opublicerad paketbyggnad inuti en konsumerande app (B1Admin, B1App m.fl.) lägger du till en tillfällig Yarn-portal i konsumenten:
 

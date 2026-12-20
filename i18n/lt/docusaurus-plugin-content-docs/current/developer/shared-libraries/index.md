@@ -35,7 +35,7 @@ yarn build
 
 Saugykloje naudojamas Yarn Berry (autoritetinga yra šakninio `packageManager` laukelio reikšmė) su vienu užrakto failu. `yarn build` sukuria visus paketus priklausomybių tvarka; `yarn test` paleidžia visų paketų testus.
 
-## Leidimas su Changesets
+## Leidimas su Changesets {#releasing-with-changesets}
 
 Kiekvienas paketo pakeitimas išleidžiamas kartu su changeset:
 
@@ -47,7 +47,7 @@ Kiekvienas paketo pakeitimas išleidžiamas kartu su changeset:
 Niekada nepaleiskite tiesioginio `npm publish` viename pakete – taip praleidžiama sukūrimo tvarka ir versijų apskaita, kuria rūpinasi leidimo scenarijus. Publikavimui reikalinga npm paskyra, turinti `@churchapps` vardų erdvės publikavimo teises.
 :::
 
-## Vietinė kūrimo aplinka su vartojančia programa
+## Vietinė kūrimo aplinka su vartojančia programa {#local-development-against-a-consuming-app}
 
 Darbo srityje paketai kuriami tiesiogiai pagal savo kaimynus – jokio susiejimo nereikia. Norėdami išbandyti nepublikuoto paketo versiją vartojančioje programoje (B1Admin, B1App ir kt.), vartotojo projekte pridėkite laikiną Yarn portalą:
 

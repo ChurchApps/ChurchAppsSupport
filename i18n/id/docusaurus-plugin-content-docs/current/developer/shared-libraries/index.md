@@ -35,7 +35,7 @@ yarn build
 
 Repositori ini menggunakan Yarn Berry (field `packageManager` di root adalah acuan utama) dengan satu lockfile. `yarn build` membangun setiap paket sesuai urutan dependensi; `yarn test` menjalankan semua pengujian paket.
 
-## Merilis dengan Changesets
+## Merilis dengan Changesets {#releasing-with-changesets}
 
 Setiap perubahan pada paket dikirim bersama sebuah changeset:
 
@@ -47,7 +47,7 @@ Setiap perubahan pada paket dikirim bersama sebuah changeset:
 Jangan pernah menjalankan `npm publish` langsung di dalam satu paket. Cara itu melewati urutan build dan pencatatan versi yang ditangani skrip rilis. Penerbitan membutuhkan akun npm yang memiliki hak publikasi ke scope `@churchapps`.
 :::
 
-## Pengembangan Lokal Terhadap Aplikasi Pengguna
+## Pengembangan Lokal Terhadap Aplikasi Pengguna {#local-development-against-a-consuming-app}
 
 Di dalam workspace, paket dibangun langsung terhadap paket sejawatnya, sehingga tidak perlu melakukan linking. Untuk menguji hasil build paket yang belum diterbitkan di dalam aplikasi yang memakainya (B1Admin, B1App, dll.), tambahkan Yarn portal sementara di proyek konsumen:
 

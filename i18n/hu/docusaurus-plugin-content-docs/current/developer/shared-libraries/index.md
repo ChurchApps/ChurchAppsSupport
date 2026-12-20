@@ -35,7 +35,7 @@ yarn build
 
 A tároló Yarn Berry-t használ (a gyökér `packageManager` mezője az irányadó), egyetlen zárolófájllal (lockfile). A `yarn build` a függőségi sorrendnek megfelelően építi fel az összes csomagot; a `yarn test` az összes csomag tesztjeit futtatja.
 
-## Kiadás a changesets segítségével
+## Kiadás a changesets segítségével {#releasing-with-changesets}
 
 A csomagok minden változtatása egy changeset-tel együtt kerül kiadásra:
 
@@ -47,7 +47,7 @@ A csomagok minden változtatása egy changeset-tel együtt kerül kiadásra:
 Soha ne futtass nyers `npm publish` parancsot egy csomag könyvtárában – az kihagyja a build-sorrendet és a verziókezelést, amelyet a kiadó szkript elvégez. A publikáláshoz olyan npm-fiókra van szükség, amelynek van publikálási joga a `@churchapps` névtérhez.
 :::
 
-## Helyi fejlesztés egy csomagot használó alkalmazással
+## Helyi fejlesztés egy csomagot használó alkalmazással {#local-development-against-a-consuming-app}
 
 A munkaterületen belül a csomagok közvetlenül a testvércsomagjaikra épülnek – nincs szükség linkelésre. Egy még nem publikált csomag build-jének teszteléséhez egy használó alkalmazásban (B1Admin, B1App stb.) adj hozzá ideiglenes Yarn portalt a fogyasztó projektben:
 

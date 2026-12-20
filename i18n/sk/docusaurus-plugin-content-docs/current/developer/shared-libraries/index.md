@@ -35,7 +35,7 @@ yarn build
 
 Repozitár používa Yarn Berry (rozhodujúce je pole `packageManager` v koreňovom adresári) a jeden súbor so zámkami. `yarn build` zostaví každý balík v poradí podľa závislostí; `yarn test` spustí testy všetkých balíkov.
 
-## Vydávanie pomocou Changesets
+## Vydávanie pomocou Changesets {#releasing-with-changesets}
 
 Každá zmena balíka sa dodáva s changesetom:
 
@@ -47,7 +47,7 @@ Každá zmena balíka sa dodáva s changesetom:
 Nikdy nespúšťajte priamy príkaz `npm publish` v rámci jedného balíka. Preskočí sa tým poradie zostavovania a správa verzií, ktorú rieši vydávací skript. Na publikovanie je potrebný účet npm s oprávneniami na publikovanie v rozsahu `@churchapps`.
 :::
 
-## Lokálny vývoj voči aplikácii, ktorá balík používa
+## Lokálny vývoj voči aplikácii, ktorá balík používa {#local-development-against-a-consuming-app}
 
 V rámci pracovného priestoru balíky zostavujú priamo voči svojim susedným balíkom -- prepojenie nie je potrebné. Ak chcete otestovať nepublikovaný balík v používajúcej aplikácii (B1Admin, B1App a pod.), pridajte do tejto aplikácie dočasný portál Yarn:
 

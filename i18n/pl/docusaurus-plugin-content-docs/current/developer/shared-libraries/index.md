@@ -35,7 +35,7 @@ yarn build
 
 De repository gebruikt Yarn Berry (het veld `packageManager` in de root is bepalend) met één lockfile. `yarn build` bouwt alle pakketten in afhankelijkheidsvolgorde; `yarn test` voert de tests van alle pakketten uit.
 
-## Publiceren met Changesets
+## Publiceren met Changesets {#releasing-with-changesets}
 
 Elke wijziging in een pakket wordt uitgebracht met een changeset:
 
@@ -47,7 +47,7 @@ Elke wijziging in een pakket wordt uitgebracht met een changeset:
 Voer nooit een kale `npm publish` uit binnen één pakket -- dit slaat de bouwvolgorde en het versiebeheer over die het releasescript afhandelt. Publiceren vereist een npm-account met publicatierechten voor de `@churchapps`-scope.
 :::
 
-## Lokale ontwikkeling tegen een consumerende app
+## Lokale ontwikkeling tegen een consumerende app {#local-development-against-a-consuming-app}
 
 Binnen de werkruimte bouwen pakketten rechtstreeks tegen hun zusterpakketten -- er is geen koppeling nodig. Om een niet-gepubliceerde pakketbuild te testen binnen een consumerende app (B1Admin, B1App, enz.), voeg je tijdelijk een Yarn-portal toe in de consument:
 

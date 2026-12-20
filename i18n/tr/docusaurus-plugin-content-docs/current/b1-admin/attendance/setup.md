@@ -58,7 +58,7 @@ Grubu önceki adımda bir hizmet saatine atadıysanız, grubun düzenleme ekran�
 Grup düzenli bir hizmetin dışında toplanıyorsa -- kendi yoklamasını takip eden bir hafta ortası küçük grup gibi -- onu planlanmamış grup olarak bırakabilirsiniz. Yine de yoklama raporlaması için **Grup Yoklaması** raporunda görünmeye devam eder.
 :::
 
-## Check-in Programı Ayarlama
+## Check-in Programı Ayarlama {#setting-a-check-in-schedule}
 
 Her hizmet saati, [self check-in](check-in.md) işleminin her hafta kendiliğinden açılıp kapanması için isteğe bağlı bir check-in programına sahip olabilir. Program yoksa, o hizmet saati için check-in her zaman kullanılabilir kalır (oda dolu olması gibi başka nedenlerle kapatılmadığı sürece).
 

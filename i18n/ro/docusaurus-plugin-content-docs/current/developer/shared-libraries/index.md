@@ -35,7 +35,7 @@ yarn build
 
 Depozitul folosește Yarn Berry (câmpul `packageManager` din rădăcină este determinant) cu un singur fișier de blocare. `yarn build` construiește toate pachetele în ordinea dependențelor; `yarn test` rulează testele tuturor pachetelor.
 
-## Lansarea cu Changesets
+## Lansarea cu Changesets {#releasing-with-changesets}
 
 Fiecare modificare a unui pachet este livrată împreună cu un changeset:
 
@@ -47,7 +47,7 @@ Fiecare modificare a unui pachet este livrată împreună cu un changeset:
 Nu rulați niciodată un `npm publish` direct în interiorul unui singur pachet -- acesta ocolește ordinea de construire și evidența versiunilor gestionată de scriptul de lansare. Publicarea necesită un cont npm cu drepturi de publicare în domeniul `@churchapps`.
 :::
 
-## Dezvoltare locală împotriva unei aplicații consumatoare
+## Dezvoltare locală împotriva unei aplicații consumatoare {#local-development-against-a-consuming-app}
 
 În interiorul spațiului de lucru, pachetele se construiesc direct împotriva pachetelor-surori -- nu este nevoie de link. Pentru a testa un build al unui pachet nepublicat într-o aplicație consumatoare (B1Admin, B1App etc.), adăugați în consumator un portal Yarn temporar:
 
