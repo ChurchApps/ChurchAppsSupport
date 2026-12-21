@@ -68,6 +68,10 @@ Dieser Bericht bietet feine Details, die hilfreich sind, um Schwankungen von Woc
 Nutzen Sie den Bericht Anwesenheitstrend für einen Überblick und den Bericht Tägliche Gruppenanwesenheit, wenn Sie bestimmte Termine genauer untersuchen müssen.
 :::
 
+:::info
+Die Ansicht **All years** hat außerdem einen Tab **Engagement**, der einen Zeitraum mit dem davor vergleicht, einschließlich Erstbesucher, die zurückgekommen sind, und Personen, die nicht mehr teilnehmen. Siehe den [Engagement-Bericht](./engagement-report.md).
+:::
+
 ## Praktische Anwendungen {#practical-uses}
 
 - **Planung** – Nutzen Sie Anwesenheitstrends, um Sitzplätze, Personal und Ressourcen für kommende Gottesdienste zu planen.

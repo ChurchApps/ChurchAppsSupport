@@ -61,6 +61,8 @@ createNotifications(
 
 **Card असाइनमेंट।** जब किसी workflow card को कोई नया असाइनी मिलता है जो व्यक्ति है, तो `WorkflowHelper` एक तैयार "Card assigned" ईमेल के साथ `emailImmediate` पास करता है, ताकि वह digest की प्रतीक्षा न करे। व्यक्ति की `tasks` प्राथमिकताएँ तब भी लागू होती हैं। अगर ईमेल नहीं बन पाता, तो सादी सूचना भेजी जाती है।
 
+**स्वीकृति-समूह के अनुरोध।** `POST /doing/tasks?type=directoryUpdate` के माध्यम से सहेजा गया नया Open `directoryUpdate` कार्य `DirectoryUpdateHelper.notifyReviewers` को कॉल करता है, जो चर्च के `directoryApprovalGroupId` समूह के हर सदस्य को सूचित करता है, कार्य के निर्माता को छोड़कर, `emailImmediate` के साथ और निश्चित पाठ "A profile change request is waiting for your review." के साथ (सदस्य द्वारा दिया गया कार्य शीर्षक कभी नहीं, क्योंकि वह ईमेल विषय बन जाएगा), जो B1Admin में `/serving/tasks/:id` से जुड़ता है। हर सहेजने पर एक सूचना जाती है, और तब कोई नहीं जाती जब सबमिट करने वाले सदस्य के पास अपने बारे में पहले से Open `directoryUpdate` कार्य हो। SSO लॉगिन (`sso.photoSubmitted`) से बने फ़ोटो कार्य सूचित नहीं करते। खाता हटाने के अनुरोध `AccountDeletionHelper.notifyReviewers` के माध्यम से उसी समूह को सूचित करते हैं।
+
 ## चैनल एस्केलेशन क्रम {#channel-escalation-chain}
 
 डिलीवरी एक स्तर से शुरू होती है (डिफ़ॉल्ट रूप से 0, या रिमाइंडर/स्पष्ट भेजने के लिए उच्च स्तर से), और अगले चैनल पर तभी जाती है जब पिछला सफल न हो। हर स्तर पर कुछ भी प्रयास करने से पहले `PreferenceGateHelper` द्वारा गेट लगता है।

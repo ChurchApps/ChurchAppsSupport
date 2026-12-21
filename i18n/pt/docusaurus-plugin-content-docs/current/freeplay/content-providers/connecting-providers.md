@@ -41,7 +41,7 @@ A forma de conexão depende do provedor:
 |---|---|
 | **Lessons.church**, **Bible Project**, **Jesus Film Project** | Sem login. Conecta assim que você seleciona o cartão |
 | **SignPresenter**, **B1.Church** | Leia um QR code ou acesse um endereço web, depois digite um código curto exibido na TV |
-| **Dropbox**, **OneDrive**, **GO! Curriculum** | Leia um QR code e entre na sua conta pelo celular. Nenhum código para digitar |
+| **Dropbox**, **Google Drive**, **OneDrive**, **GO! Curriculum** | Leia um QR code e entre na sua conta pelo celular. Nenhum código para digitar |
 
 ## Conectando sem autenticação
 
@@ -67,11 +67,11 @@ Ao conectar o **B1.Church**, a aprovação no B1 Admin também pode atribuir um 
 
 ## Login pelo celular (somente QR Code) {#phone-sign-in-qr-code-only}
 
-**Dropbox**, **OneDrive** e **GO! Curriculum** usam login por QR code, sem código para digitar:
+**Dropbox**, **Google Drive**, **OneDrive** e **GO! Curriculum** usam login por QR code, sem código para digitar:
 
 1. Selecione o cartão do provedor na tela **Provedores**
 2. O FreePlay mostra uma tela **Conectar a** com o nome do provedor e um QR code: **Leia o QR code com seu celular para autorizar o acesso. Sua TV se conectará automaticamente assim que você aprovar.**
-3. Leia o QR code com o seu celular e entre na sua conta desse provedor (sua conta do Dropbox, sua conta Microsoft para o OneDrive, ou sua conta gocurriculum.com para o GO! Curriculum)
+3. Leia o QR code com o seu celular e entre na sua conta desse provedor (sua conta do Dropbox, sua conta do Google para o Google Drive, sua conta Microsoft para o OneDrive, ou sua conta gocurriculum.com para o GO! Curriculum)
 4. Aprove o acesso. A TV mostra **Conectando...**, depois **Conectado!**, e abre o navegador de conteúdo
 
 **O código expira em N minutos** mostra quanto tempo você tem para concluir o login. Se o login for recusado ou expirar, a tela explica o que aconteceu (por exemplo **A sessão de autorização expirou. Tente novamente.**) e oferece **Tentar novamente**. Selecione **Cancelar** para voltar à tela **Provedores**.

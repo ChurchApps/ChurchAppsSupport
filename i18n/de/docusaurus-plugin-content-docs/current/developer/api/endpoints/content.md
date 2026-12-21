@@ -133,12 +133,12 @@ Basispfad: `/content/pageHistory`
 
 Basispfad: `/content/posts`
 
-Blogbeiträge sind eigenständige Datensätze: `title`, `slug` (pro Kirche eindeutig), `excerpt`, `content` (Markdown-Text), `authorId`, `photoUrl`, `publishDate`, `category` und `tags`. Ein Beitrag ist veröffentlicht, sobald `publishDate` gesetzt und in der Vergangenheit ist. Lese-Endpunkte ergänzen jeden Beitrag um `authorName`, das aus `authorId` ermittelt wird. Siehe [Architektur des Website-Builders](../../architecture/website-builder.md#blog).
+Blogbeiträge sind eigenständige Datensätze: `title`, `slug` (pro Kirche eindeutig), `excerpt`, `content` (Markdown-Text), `authorId`, `photoUrl`, `publishDate`, `category` und `tags`. `category` wird beim Speichern eines Beitrags gekürzt. Ein Beitrag ist veröffentlicht, sobald `publishDate` gesetzt und in der Vergangenheit ist. Lese-Endpunkte ergänzen jeden Beitrag um `authorName`, das aus `authorId` ermittelt wird. Siehe [Architektur des Website-Builders](../../architecture/website-builder.md#blog).
 
 | Methode | Pfad | Authentifizierung | Berechtigung | Beschreibung |
 |--------|------|------|------------|-------------|
-| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | Veröffentlichte Beiträge seitenweise auflisten (maximal 50 pro Seite) |
-| GET | `/public/:churchId/categories` | Public | — | Verschiedene Kategorien veröffentlichter Beiträge |
+| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | Veröffentlichte Beiträge seitenweise auflisten (maximal 50 pro Seite). Wiederholen Sie `category` (`?category=A&category=B`, bis zu 50), um Beiträge aus einer der aufgeführten Kategorien zurückzugeben; der Abgleich ignoriert führende und nachgestellte Leerzeichen |
+| GET | `/public/:churchId/categories` | Public | — | Verschiedene Kategorien veröffentlichter Beiträge, gekürzt und alphabetisch sortiert |
 | GET | `/public/:churchId/slug/:slug` | Public | — | Einen veröffentlichten Beitrag anhand des Slugs abrufen |
 | GET | `/rss/:churchId?siteUrl=` | Public | — | RSS-2.0-Feed veröffentlichter Beiträge (Links werden als `{siteUrl}/blog/{slug}` erstellt) |
 | GET | `/:id` | JWT | — | Einen Beitrag anhand der ID abrufen |

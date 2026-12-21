@@ -26,7 +26,7 @@ Ang FreePlay Admin sa [admin.freeplay.church](https://admin.freeplay.church) ang
 ## Pag-sign In
 
 1. Pumunta sa [admin.freeplay.church](https://admin.freeplay.church).
-2. Mag-sign in gamit ang iyong ChurchApps email at password, ang parehong login na ginagamit mo sa B1 Admin. Walang hiwalay na FreePlay account.
+2. Mag-sign in gamit ang iyong ChurchApps email at password, ang parehong login na ginagamit mo sa B1 Admin. Maaari ka ring mag-click ng **Continue with Google** o **Continue with Microsoft** para mag-sign in gamit ang Google o Microsoft account na gumagamit ng parehong email address. Walang hiwalay na FreePlay account.
 3. Kung ang iyong login ay nabibilang sa higit sa isang simbahan, piliin ang simbahang gusto mong pamahalaan ang mga screen. Maaari kang magpalit ng simbahan sa ibang pagkakataon mula sa user menu sa kanang itaas; babalik ang FreePlay Admin sa **Screens** page kapag ginawa mo ito.
 
 Pagkatapos mag-sign in, mapupunta ka sa **Screens**. Kung nagbukas ka ng partikular na link, gaya ng pairing link mula sa QR code ng TV, dadalhin ka roon ng FreePlay Admin.

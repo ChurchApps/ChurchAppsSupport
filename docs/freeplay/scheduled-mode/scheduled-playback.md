@@ -39,7 +39,7 @@ Before the first files arrive, the screen shows **Loading schedule...** or **Dow
 
 ## The Info Panel
 
-Press **Select** on the remote to open the info panel. It closes on its own after about 8 seconds, or press **Back** to close it sooner. The panel shows:
+Press **Back** on the remote to open the info panel. It closes on its own after about 8 seconds, or press **Back** again to close it sooner. The panel shows:
 
 - **Top right** - **Ready through** followed by a date when everything up to that date is downloaded, or **Downloading** while files are still coming in. Below that, **N of M files downloaded** and a progress bar
 - **Bottom left** - The name of what's playing (or **Default loop**), **item X of Y**, and **next:** the title and time of what's coming up
@@ -61,7 +61,7 @@ To go back to the schedule after browsing, press **Back** on the remote from the
 
 | Remote Button | Action |
 |---|---|
-| **Select** | Open the info panel |
+| **Select** (center/OK) | Pause or resume, the same as **Play/Pause** |
 | **Play/Pause** (or **Pause** / **Play**) | Pause or resume (works with both combined and separate Play/Pause buttons on Google TV and HDMI-CEC remotes). A play icon shows while paused |
 | **Right arrow** | Next slide or video |
 | **Left arrow** | Previous slide or video |

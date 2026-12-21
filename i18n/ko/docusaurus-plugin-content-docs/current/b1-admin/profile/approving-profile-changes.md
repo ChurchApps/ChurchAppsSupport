@@ -33,6 +33,12 @@ description: "B1 Admin에서 성도의 프로필 변경 요청을 검토하고 �
 2. **My Work**를 클릭하세요.
 3. Tasks 아래의 **Assigned to My Groups** 탭을 클릭하세요.
 
+## 요청이 도착했을 때의 알림 {#request-notification}
+
+회원이 프로필 변경을 보내면, 보낸 사람을 제외한 Directory Approval Group의 모든 구성원은 [알림 설정](../../b1-church/getting-started/notification-preferences.md)에서 해당 이메일을 끄지 않은 한 즉시 B1 알림과 이메일을 받습니다. 두 알림 모두 "A profile change request is waiting for your review."라고 표시되며, 이메일의 **View Details** 링크는 B1 Admin에서 작업을 엽니다.
+
+회원이 저장할 때마다 검토자는 알림을 한 번씩 받으며, 저장에 여러 변경이 포함되어 있어도 마찬가지입니다. 회원이 자신에 대해 검토를 기다리는 열린 프로필 변경 요청을 이미 가지고 있다면 새 알림은 발송되지 않으며, 새 요청은 작업 목록에 그대로 나타납니다.
+
 ## 요청 검토 및 승인하기 {#reviewing-and-approving-a-request}
 
 1. 프로필 변경 업무를 클릭하여 엽니다. 업무 제목은 *Profile changes for* 뒤에 그 사람의 이름이 붙은 형태입니다.
@@ -71,7 +77,7 @@ B1은 다음 조건을 모두 만족할 때만 이런 요청을 받습니다.
 3. **Directory Approval Group** 아래에서 프로필 변경 요청을 검토할 구성원이 속한 그룹을 고르세요.
 4. **Save**를 클릭하세요.
 
-그 그룹의 구성원은 누구나 대시보드의 **Assigned to My Groups** 아래에서 들어오는 프로필 변경 요청을 볼 수 있습니다.
+그 그룹의 구성원은 누구나 대시보드의 **Assigned to My Groups** 아래에서 들어오는 프로필 변경 요청을 볼 수 있으며, 요청이 도착하면 알림을 받습니다([요청이 도착했을 때의 알림](#request-notification) 참조).
 
 같은 디렉터리 승인 그룹이 **계정 삭제 요청**도 검토합니다. [계정 삭제 요청 검토하기](./account-deletion.md)를 참고하세요.
 

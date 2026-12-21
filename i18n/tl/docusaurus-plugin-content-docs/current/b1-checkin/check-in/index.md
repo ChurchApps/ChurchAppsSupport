@@ -19,7 +19,7 @@ Sinusunod ng proseso ng check-in sa B1 Church Checkin ang isang simpleng, hakban
 4. **[Magtalaga ng mga grupo](./group-assignment.md)** -- Piliin kung aling klase o grupo ang dapat daluhan ng bawat miyembro ng pamilya para sa bawat oras ng serbisyo.
 5. **[Magdagdag ng mga bisita](./adding-guests.md)** (opsyonal) -- Magdagdag ng isang bisita sa iyong sambahayan kung kasali sila sa iyo.
 6. **[Kumpletuhin ang check-in](./completing-checkin.md)** -- I-tap ang pindutang check-in upang isumite ang attendance at mag-print ng mga label.
-7. **[Mag-check out](./checking-out.md)** (mga istasyong may tauhan) -- Sa oras ng pagkuha, i-verify ang security code at ang taong kukuha, na may mga listahan ng pinagkakatiwalaang tagakuha, page-a-parent, at muling pag-print ng label.
+7. **[Mag-check out](./checking-out.md)** (mga Assisted Check-in at Checkout station) -- Sa oras ng pagkuha, i-verify ang security code at ang taong kukuha, na may mga listahan ng pinagkakatiwalaang tagakuha, pagkumpirma ng pagkuha, at muling pag-print ng label.
 
 Matapos makumpleto ang check-in, ipinapakita ng app ang isang success screen at awtomatikong bumabalik sa screen ng lookup, handa para sa susunod na pamilya.
 
@@ -48,5 +48,5 @@ Tiyaking nakonpigura ang mga sumusunod sa B1 Admin bago gamitin ang kiosk ng che
 - Naidagdag ang **mga tao** sa sistema na may mga asosasyon sa sambahayan. Tingnan ang [pagdaragdag ng mga tao](../../b1-admin/people/adding-people.md).
 
 :::info
-Kung hindi mo pa nase-set up ang kiosk mismo, tingnan ang [Getting Started](../getting-started/index.md) para sa mga tagubilin sa pag-install, pag-log in, pagkonpigura ng printer, at [Admin Settings](../getting-started/admin-settings.md) tulad ng manned station mode at kiosk PIN.
+Kung hindi mo pa nase-set up ang kiosk mismo, tingnan ang [Getting Started](../getting-started/index.md) para sa mga tagubilin sa pag-install, pag-log in, pagkonpigura ng printer, at [Admin Settings](../getting-started/admin-settings.md) tulad ng station mode at kiosk PIN.
 :::

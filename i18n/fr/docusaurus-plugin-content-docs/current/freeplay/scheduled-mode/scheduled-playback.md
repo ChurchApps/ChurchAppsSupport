@@ -39,7 +39,7 @@ Avant l'arrivée des premiers fichiers, l'écran affiche **Chargement du plannin
 
 ## Le panneau d'informations
 
-Appuyez sur **Sélectionner** sur la télécommande pour ouvrir le panneau d'informations. Il se ferme automatiquement après environ 8 secondes, ou appuyez sur **Retour** pour le fermer plus tôt. Le panneau affiche :
+Appuyez sur **Retour** sur la télécommande pour ouvrir le panneau d'informations. Il se ferme automatiquement après environ 8 secondes, ou appuyez de nouveau sur **Retour** pour le fermer plus tôt. Le panneau affiche :
 
 - **En haut à droite** - **Prêt jusqu'au** suivi d'une date lorsque tout ce qui précède cette date est téléchargé, ou **Téléchargement en cours** tant que des fichiers arrivent encore. En dessous, **N fichiers sur M téléchargés** et une barre de progression
 - **En bas à gauche** - Le nom de ce qui est lu (ou **Boucle par défaut**), **élément X sur Y**, et **suivant :** le titre et l'heure de ce qui arrive ensuite
@@ -61,7 +61,7 @@ Pour revenir au planning après avoir parcouru le contenu, appuyez sur **Retour*
 
 | Bouton de la télécommande | Action |
 |---|---|
-| **Sélectionner** | Ouvrir le panneau d'informations |
+| **Sélectionner** (centre/OK) | Mettre en pause ou reprendre, comme **Lecture/Pause** |
 | **Lecture/Pause** (ou **Pause** / **Lecture**) | Mettre en pause ou reprendre (fonctionne avec les boutons Lecture/Pause combinés ou séparés sur Google TV et les télécommandes HDMI-CEC). Une icône de lecture s'affiche pendant la pause |
 | **Flèche droite** | Diapositive ou vidéo suivante |
 | **Flèche gauche** | Diapositive ou vidéo précédente |

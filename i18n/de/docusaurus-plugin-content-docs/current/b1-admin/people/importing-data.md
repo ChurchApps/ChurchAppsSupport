@@ -31,7 +31,7 @@ Das Werkzeug B1 Transfer macht es einfach, Ihre vorhandenen Daten in B1 zu über
 3. Klicken Sie im linken Einstellungsmenü unter dem Namen Ihrer Kirche auf den Link **Import/Export**.
 4. Dies öffnet das Werkzeug **B1 Transfer** in einem neuen Tab unter [transfer.b1.church](https://transfer.b1.church).
 
-Das Transfer-Werkzeug führt Sie durch vier Schritte: Quelle, Vorschau, Ziel und Ausführung.
+Das Transfer-Werkzeug führt Sie durch vier Schritte: Quelle, Vorschau, Ziel und Übertragung.
 
 ---
 
@@ -90,6 +90,19 @@ Nach dem Hochladen zeigt das Werkzeug eine Vorschau aller Daten, die importiert 
 - **Spenden** -- Stapel, Fonds, Spender und Beträge.
 - **Formulare** -- Formularnamen und Inhaltstypen.
 
+Über den Reitern zählt das Werkzeug die gelesenen **People**, **Households**, **Groups**, **Gifts**, **Attendance** und **Forms** und führt eine Reihe von Prüfungen aus. Ein grünes Feld bedeutet, dass nichts die Übertragung blockiert; ein gelbes Feld listet die Prüfungen auf, die Aufmerksamkeit brauchen (zum Beispiel Gaben, deren Spender nicht in der Datei ist), und wie viele Personen möglichen Dubletten voneinander ähneln. Enthält die Datei Gaben, zeigt **Giving summary** die Summen nach Währung, damit Sie sie mit Ihrem alten System vergleichen können.
+
+Öffnen Sie **Review and repair records**, um Probleme zu beheben, ohne Ihre Datei zu bearbeiten. Änderungen hier betreffen nur diese Übertragung:
+
+- **Find a person** sucht nach Name, E-Mail oder ID. Klicken Sie auf **Possible duplicates**, um nur Personen anzuzeigen, die jemandem in der Datei ähnlich sehen.
+- Bearbeiten Sie den **First name**, **Last name**, **Email** oder **Household key** einer Person (Personen mit demselben Schlüssel werden in einen Haushalt gelegt) oder klicken Sie auf **Exclude**, um sie auszulassen. Das Ausschließen einer Person lässt auch ihre Gaben, Anwesenheiten, Gruppenmitgliedschaften und Formulareinreichungen aus.
+- **Clean email and phone spacing** entfernt überflüssige Leerzeichen und schreibt E-Mail-Adressen klein.
+- Wenn die Datei Standorte enthält, wählen Sie einen **Campus** und klicken Sie auf **Keep only this campus's people and related records**, um nur einen Standort zu übertragen. Anonyme Gaben werden ausgelassen; gemeinsame Einstellungen wie Fonds bleiben erhalten.
+- Für Gaben, deren Spender nicht in der Datei ist, wählen Sie unter **Assign all gifts for missing donor** eine Person aus, um ihr diese Gaben zuzuordnen.
+- **Reset review edits** macht alle oben genannten Änderungen rückgängig.
+
+Um zu prüfen, dass die Daten die Übertragung unbeschadet überstehen, klicken Sie auf **Test B1 archive**. Das Werkzeug schreibt eine B1-ZIP-Datei in Ihren Browser, liest sie wieder ein und meldet jede Abweichung bei Anzahlen oder Gabensummen. Klicken Sie auf **Download test archive**, um diese ZIP-Datei zu behalten.
+
 Prüfen Sie dies sorgfältig, bevor Sie fortfahren. Wenn etwas nicht stimmt, klicken Sie auf **Neu beginnen** und korrigieren Sie Ihre Quelldatei.
 
 ---
@@ -98,7 +111,7 @@ Prüfen Sie dies sorgfältig, bevor Sie fortfahren. Wenn etwas nicht stimmt, kli
 
 Wählen Sie, wohin die Daten sollen:
 
-- **B1-Datenbank** -- Importiert direkt in die B1-Datenbank Ihrer Kirche. Nach dieser Auswahl zeigt das Werkzeug eine abschließende Anzahl der Datensätze, die hinzugefügt werden. Klicken Sie auf **Übertragung starten**, um zu bestätigen.
+- **B1 Database** — Importiert direkt in die B1-Datenbank Ihrer Kirche. Danach prüft das Werkzeug Ihre aktuellen B1-Datensätze und zeigt **Review changes to** mit dem Namen Ihrer Kirche (siehe [Abgleich mit vorhandenen Personen prüfen](#reviewing-matches)), dann eine abschließende Anzahl der Datensätze, die hinzugefügt werden. Klicken Sie auf **Start Transfer**, um zu bestätigen.
 - **B1-Export-ZIP** -- Lädt Ihre Daten als ZIP-Datei im B1-Format herunter, die sich später mit **B1-Import-ZIP** wiederherstellen lässt. Gut für Sicherungen.
 - **Breeze-Export-ZIP** -- Wandelt Ihre Daten in das Breeze-Format um.
 - **Planning-Center-ZIP** -- Wandelt Ihre Daten in das Planning-Center-Format um.
@@ -106,13 +119,24 @@ Wählen Sie, wohin die Daten sollen:
 
 Eine Spende, die auf mehrere Fonds aufgeteilt ist, wird in den Dateien für Breeze, Tithe.ly sowie CCB / Pushpay als eine Zeile pro Fonds geschrieben, jeweils mit dem Betrag dieses Fonds.
 
+### Abgleich mit vorhandenen Personen prüfen {#reviewing-matches}
+
+Wenn Sie in die **B1 Database** importieren, vergleicht das Werkzeug jede eingehende Person mit den Personen, die bereits in B1 sind, und listet wahrscheinliche Treffer unter **Review possible duplicates** auf. Jede Zeile zeigt die eingehende und die vorhandene Person nebeneinander (Name, E-Mail, Telefonnummern, Adresse, Geburtstag und Haushalt) sowie das, worüber sie übereinstimmen. Ein Geburtstag, der nicht übereinstimmt, wird orange markiert. Wählen Sie für jede eingehende Person:
+
+- **Keep both** (der Standard) — fügt die eingehende Person als neue Person hinzu.
+- **Link existing** — verwendet die vorhandene B1-Person und ihren Haushalt, statt eine neue anzulegen. Ihre Gaben, Anwesenheiten und anderen Datensätze werden dieser Person zugeordnet.
+- **Merge blank fields** — verknüpft wie **Link existing** und ergänzt außerdem Telefon, E-Mail oder Geburtstag der vorhandenen Person, wo B1 keine hat. Nichts, was bereits in B1 steht, wird überschrieben, und Werte benutzerdefinierter Felder werden nicht verändert.
+- **Skip and exclude related records** — lässt die Person zusammen mit ihren Gaben und anderen Datensätzen aus.
+
+**Link all unique name and contact matches** verknüpft jede Person, deren Name und Kontaktdaten genau einer B1-Person entsprechen. **Reset all** setzt alle wieder auf **Keep both**. Eine Zeile unter der Liste zeigt die Summen dessen, was verknüpft, aktualisiert und übersprungen wird, sowie wie viele Gaben ausgeschlossen werden. Wenn Personen zusammengeführt werden, aktivieren Sie **Apply the reviewed profile updates. Back up B1 first.**, bevor **Start Transfer** verfügbar wird.
+
 :::warning
 Quelle und Ziel dürfen nicht dasselbe Format haben. Wenn sie übereinstimmen, warnt das Werkzeug Sie, um eine versehentliche Doppelung zu verhindern.
 :::
 
 ---
 
-## Schritt 4 -- Ausführen
+## Schritt 4 -- Übertragung {#step-4---run}
 
 Das Werkzeug verarbeitet die Übertragung und zeigt den Fortschritt für jeden Schritt an:
 
@@ -131,6 +155,10 @@ Wenn das Ziel die **B1-Datenbank** ist, trägt die Fortschrittskarte den Titel *
 :::info
 Beim Wiederherstellen eines **B1-Import-ZIP** werden Datensätze, die auf etwas verweisen, das nicht mehr in der Datei enthalten ist, übersprungen, statt den Import zu stoppen: Gruppenmitgliedschaften von Personen oder Gruppen, die nicht in der ZIP-Datei enthalten sind, Anwesenheit bei gelöschten Gruppen oder Personen sowie Verknüpfungen zwischen Gruppen und gelöschten Gottesdienstzeiten. Anwesenheitssitzungen, die nie einer Gottesdienstzeit zugeordnet waren, werden trotzdem wiederhergestellt. Ebenso wird beim Exportieren ein Foto, das nicht heruntergeladen oder gelesen werden kann, ausgelassen, damit der Schritt **Fotos** weiterläuft.
 :::
+
+Nach einem Import in die **B1 Database** vergleicht **Verify the transfer** den jetzigen Stand in B1 mit dem vorherigen Stand und Ihrer Auswahl. Klicken Sie auf **Check database counts**, um für jede Art von Datensatz die erwartete und die aktuelle Anzahl sowie die Gabensummen nach Währung, Jahr, Spender, Fonds, Stapel und Status zu sehen. Ein grünes Ergebnis bedeutet, dass Anzahlen, Beziehungen und Gabensummen übereinstimmen; andernfalls prüfen Sie die Abweichungen, bevor Sie etwas anderes ändern. **Download count report** speichert den Vergleich als JSON-Datei; sie enthält Datensatz-IDs und Gabensummen und sollte daher privat bleiben.
+
+**Recent activity on this browser** listet bis zu 20 letzte Übertragungen auf (Format, Zeitpunkt und Ergebnis). Es ist nur ein Protokoll: Es kann einen Lauf nicht fortsetzen oder rückgängig machen.
 
 Schlägt ein Schritt fehl, bricht die Übertragung an dieser Stelle ab. Bei einem Import nennt die Meldung, dass einige Datensätze möglicherweise gespeichert wurden, und welchen Batch Sie prüfen sollten. Sehen Sie sich diesen Batch unter **Settings > Batches** in B1 Admin an und machen Sie ihn bei Bedarf rückgängig, bevor Sie den Import erneut ausführen. Andernfalls könnten Personen oder Spenden doppelt übernommen werden.
 
@@ -200,4 +228,4 @@ Falls Ihnen Probleme auffallen, können Sie einzelne Profile auf der Seite Perso
 
 Wenn der Import selbst schiefgegangen ist – die falsche Datei, eine falsch zugeordnete Spalte, Personen, die doppelt hinzugekommen sind –, können Sie den gesamten Import innerhalb von 30 Tagen rückgängig machen. Jeder Import in die **B1-Datenbank** wird als Stapel mit dem Namen *Import aus `<Quelle>` `<Datum>`* unter **Einstellungen > Stapel** in B1 Admin erfasst; klicken Sie dort auf **Rückgängig**, um alles zu entfernen, was der Import angelegt hat, korrigieren Sie dann Ihre Datei und führen Sie den Import erneut aus. Datensätze, die seit dem Import jemand bearbeitet hat, bleiben erhalten. Siehe [Stapel](../settings/batches.md).
 
-Solange die Ergebnisse eines Imports noch angezeigt werden, bietet B1 Transfer außerdem die Schaltfläche **Undo Import**. Sie löscht die Datensätze, die der Import angelegt hat, einschließlich aller, die Sie seitdem bearbeitet haben. Kann B1 nicht bestätigen, dass einige davon gelöscht wurden, zeigt das Werkzeug an, wie viele. Klicken Sie erneut auf **Undo Import**, um nur diese erneut zu versuchen.
+Solange die Ergebnisse eines Imports noch angezeigt werden, bietet B1 Transfer außerdem die Schaltfläche **Undo Import**. Sie löscht die Datensätze, die der Import angelegt hat, einschließlich aller, die Sie seitdem bearbeitet haben. Hat der Import Felder in vorhandene Personen zusammengeführt, lautet die Schaltfläche **Undo changes**; diese Felder gehen nur dann auf ihre alten Werte zurück, wenn sie seitdem niemand geändert hat. Machen Sie nicht zusätzlich den Stapel desselben Imports unter **Settings > Batches** rückgängig. Kann B1 nicht bestätigen, dass einige davon gelöscht wurden, zeigt das Werkzeug an, wie viele. Klicken Sie erneut auf **Undo Import**, um nur diese erneut zu versuchen.

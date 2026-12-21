@@ -22,6 +22,7 @@ B1 Admin le ofrece varias formas de obtener datos sobre su congregación, asiste
 
 ### Asistencia {#attendance}
 - **[Informes de asistencia](./attendance-reports.md)** -- Las tendencias de asistencia y los datos de asistencia por grupo se encuentran en la sección **Asistencia**.
+- **[Informe de participación](./engagement-report.md)** -- Compare un periodo con el anterior: visitantes nuevos que regresaron, personas que dejaron de asistir y participación de grupos y voluntarios. Se encuentra en la pestaña **Engagement** bajo **Asistencia > Todos los años**.
 
 ### Donaciones {#donations}
 - **[Resumen de donaciones](./donation-summary.md)** -- Los totales de donaciones y los desgloses por fondo se encuentran en la sección **Donaciones**.
@@ -44,7 +45,7 @@ Los informes integrados de B1 se abren en **admin.b1.church/reports/`<nombre>`**
 | `/reports/donationSummary` | [Resumen de donaciones](./donation-summary.md) -- totales de donaciones por fondo | Fondo, fechas | Ver resúmenes de donaciones |
 | `/reports/lapsedGivers` | [Donantes inactivos](../donations/donation-reports.md#lapsed-givers) -- personas que donaron en un periodo pero no desde entonces | Fechas del periodo | Ver donaciones |
 
-Los informes de asistencia y de donaciones también se pueden abrir desde sus propias secciones (**Asistencia > Todos los años** y **Donaciones > Resumen**), que es la forma habitual de ejecutarlos.
+El [Informe de participación](./engagement-report.md) no tiene dirección propia; ábralo desde **Asistencia > Todos los años > Engagement**. Los informes de asistencia y de donaciones también se pueden abrir desde sus propias secciones (**Asistencia > Todos los años** y **Donaciones > Resumen**), que es la forma habitual de ejecutarlos.
 
 :::info
 Los informes dependen de una captura de datos constante. Asegúrese de que su equipo [registre la asistencia](../attendance/tracking-attendance.md), [registre las donaciones](../donations/recording-donations.md) y mantenga actualizados los [registros de personas](../people/adding-people.md) para obtener los resultados más precisos.

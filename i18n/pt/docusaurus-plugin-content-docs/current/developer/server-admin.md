@@ -110,9 +110,13 @@ A equipe da igreja pede a aprovação com o botão **Solicitar análise** na jan
 
 ## Migrações do banco de dados {#database-migrations}
 
-A aba **Migrações do banco de dados** não tem mais nada para gerenciar. A Api armazena seus dados em arquivos SQLite e os atualiza sozinha (veja [Alterações de esquema](/docs/developer/api/database#schema-changes)). A aba mostra o ambiente atual, uma tabela vazia e **Todos os módulos estão atualizados.**, e **Executar migrações pendentes** permanece desativado.
+A aba **Migrações do banco de dados** não tem mais nada para gerenciar. A Api armazena seus dados em arquivos SQLite e os atualiza sozinha (veja [Alterações de esquema](/docs/developer/api/database#schema-changes)). A aba mostra apenas a nota: "Os bancos de dados SQLite são atualizados automaticamente quando o servidor os abre. Nenhuma migração manual é necessária."
 
-O texto no topo da aba, que manda executar migrações aqui depois de uma versão, não se aplica mais. `GET /membership/serverHealth/migrations` ainda responde, com uma lista `modules` vazia. As rotas que executavam, detectavam ou registravam migrações foram removidas.
+`GET /membership/serverHealth/migrations` ainda responde, com `storage: "sqlite"` e uma lista `modules` vazia. As rotas que executavam, detectavam ou registravam migrações foram removidas.
+
+## Delegar acesso de administrador do servidor a aplicativos conectados {#oauth-delegation}
+
+Aplicativos conectados por OAuth (como o [conector do Claude](/docs/b1-admin/integrations/claude)) nunca recebem sua permissão **Server.Admin** por padrão. Quando um administrador do servidor conecta um aplicativo cadastrado por conta própria, a página de consentimento do B1 Admin adiciona a caixa de seleção **Conceder acesso total de administrador do servidor**. Marcá-la concede ao aplicativo todas as suas permissões na igreja, mais os direitos de administrador em todo o servidor, incluindo alterações que afetam outras igrejas. Seus tokens de acesso duram no máximo 15 minutos, e a renovação falha assim que você perde **Server.Admin**. Ative essa opção somente para um aplicativo em que você confia. Veja [Delegação de administração do servidor](/docs/developer/api/connected-apps#server-admin-delegation) para as regras completas.
 
 ## Páginas relacionadas
 

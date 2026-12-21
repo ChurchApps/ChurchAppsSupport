@@ -110,9 +110,13 @@ Humihiling ng approval ang staff ng simbahan gamit ang butones na **Request revi
 
 ## Mga Database Migration {#database-migrations}
 
-Wala nang mapamamahalaan ang tab na **Database Migrations**. Sariling mga file ng database ang iniimbak at ina-upgrade ng Api (tingnan ang [Schema Changes](/docs/developer/api/database#schema-changes)). Ipinapakita ng tab ang kasalukuyang environment, walang laman na table, at **Every module is up to date.**, at nananatiling naka-disable ang **Run Pending Migrations**.
+Wala nang mapamamahalaan ang tab na **Database Migrations**. Sariling mga file ng database ang iniimbak at ina-upgrade ng Api (tingnan ang [Schema Changes](/docs/developer/api/database#schema-changes)). Ang tanging makikita sa tab ay ang tala na "SQLite databases are upgraded automatically when the server opens them. No manual migration is required."
 
-Hindi na totoo ang teksto sa itaas ng tab, na nagsasabing magpatakbo ng migration dito pagkatapos ng release. Sumasagot pa rin ang `GET /membership/serverHealth/migrations`, na may walang lamang listahan ng `modules`. Tinanggal na ang mga route na nagpapatakbo, nagde-detect, o nagtatala ng migration.
+Sumasagot pa rin ang `GET /membership/serverHealth/migrations`, na may `storage: "sqlite"` at walang lamang listahan ng `modules`. Tinanggal na ang mga route na nagpapatakbo, nagde-detect, o nagtatala ng migration.
+
+## Pagdelega ng Server Admin Access sa mga Konektadong App {#oauth-delegation}
+
+Ang mga app na nakakonekta sa pamamagitan ng OAuth (gaya ng [Claude connector](/docs/b1-admin/integrations/claude)) ay hindi tumatanggap ng iyong **Server.Admin** permission bilang default. Kapag nag-connect ang isang server admin ng self-registered na app, nagdadagdag ang consent page ng B1 Admin ng checkbox na **Grant full server admin access**. Kapag na-tsek ito, ibibigay ng app ang lahat ng iyong permission sa simbahan at mga server-wide admin right, kasama ang mga pagbabagong nakakaapekto sa ibang simbahan. Hanggang 15 minuto lamang ang tagal ng mga access token nito, at mabibigo ang pag-renew sa sandaling mawala sa iyo ang **Server.Admin**. I-enable lamang ito para sa app na pinagkakatiwalaan mo. Tingnan ang [Server Admin Delegation](/docs/developer/api/connected-apps#server-admin-delegation) para sa buong panuntunan.
 
 ## Mga Kaugnay na Pahina
 

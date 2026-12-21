@@ -38,6 +38,10 @@ Bruk dette under en gudstjeneste for å se med ett blikk hvem som fortsatt er i 
 
 I venstre kolonne finner du også sidens handlinger. Hver enkelt åpnes i hovedområdet; klikk på tilbakelenken **Attendance** for å gå tilbake til ukesammendraget.
 
+### Live Check-in {#live-check-in}
+
+Klikk på **Live Check-in** for å føre tilsyn med innsjekking under en gudstjeneste som pågår: antall i rommene, kapasitet og bemanning av frivillige oppdateres hvert 15. sekund, tilkalling av foreldre, flytting av et barn til et annet rom, dagens hentinger, en evakueringsliste du kan fryse og skrive ut, og nødvarslingen. Personer med **Edit Church Settings** får også fanen **Stations** for å administrere registrerte innsjekkingsnettbrett. Se [Live Check-in](live-check-in.md).
+
 ### Setup {#setup}
 
 Klikk **Setup** for å konfigurere byggeklossene i oppmøtesporingen (den vises bare for personer med tillatelsen **Edit Services** for oppmøte). Her definerer du menighetene dine, legger til gudstjenester og gudstjenestetidspunkter på hver menighet (inkludert en valgfri innsjekkingstidsplan for hvert gudstjenestetidspunkt), og ser hvilke [grupper](../groups/creating-groups.md) som er tilordnet disse gudstjenestetidspunktene. Antall menigheter, gudstjenestetidspunkter, grupper med og uten tidsplan, og totalt antall grupper vises øverst. Dette trenger du bare å gjøre én gang, men du kan oppdatere det når planen endrer seg. Se [oppmøteoppsett](setup.md) for en fullstendig gjennomgang.
@@ -62,6 +66,7 @@ Siden Attendance viser hver del bare til personer hvis rolle tillater det:
 |------------------|-------------------|
 | Ukens totale antall, **Rooms**, **Guests**, **Headcounts this week** og romlistene for **Today** | **View Attendance** |
 | Diagrammet **Last 13 weeks** og rapportene under **All years** | **View Attendance Summary** for diagrammet; **View Attendance** for **All years** |
+| **Live Check-in** | **View People** pluss **View Attendance** eller **Edit Attendance**. Tilkalling, flytting mellom rom, retting av typer og nødvarslingen krever **Edit Attendance**; fanen **Stations** krever **Edit Church Settings** |
 | **Enter headcount** | **Edit Attendance** |
 | **Setup** | **Edit Services** |
 | **Kiosk** | **Edit Attendance** eller **Edit Church Settings** |
@@ -75,6 +80,7 @@ Uten **View Attendance** viser siden bare tittelen og handlingene du har lov til
 - [Følge oppmøte](tracking-attendance.md) – se trender og filtrer rapporter
 - [Registrering av antall og trend](headcount-entry.md) – registrer og lag diagram over samlede antall uten navngitt deltakerliste
 - [Innsjekking](check-in.md) – sett opp selvinnsjekking til gudstjenester
+- [Live Check-in](live-check-in.md) -- tilsyn med rom, hentinger og stasjoner under en gudstjeneste
 - [Sikkerhet ved innsjekking](checkin-safety.md) – romkapasiteter, bemanningsforhold, hentepersoner og opprop
 - [Etikettdesigner for innsjekking](labels.md) – design navnelapper og hentelapper som skrives ut ved innsjekking
 

@@ -32,9 +32,10 @@ Wenn du die App zum ersten Mal startest, durchläufst du diese Schritte:
 
 1. **[Anmelden](./logging-in.md)** -- Gib deine E-Mail-Adresse und dein Passwort ein (und einen Zwei-Faktor-Code, falls dein Konto einen verwendet).
 2. **[Kirche auswählen](./logging-in.md#selecting-your-church)** -- Wähle aus, welche Kirche dieser Kiosk bedienen soll.
-3. **[Drucker einrichten](./printer-setup.md)** -- Öffne die versteckten Admin-Einstellungen, wähle einen Netzwerkdrucker und führe einen Testdruck aus. Überspringe diesen Schritt, wenn du keine Etiketten brauchst.
-4. **[Kiosk-PIN festlegen](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- Sperre die Admin-Einstellungen, damit Familien die Konfiguration des Kiosks nicht ändern können.
-5. **Stationstyp wählen** -- Lass den Kiosk im Selbstbedienungsmodus oder schalte den [Modus für besetzte Stationen](./admin-settings.md#self-service-and-manned-stations) für einen von Freiwilligen betreuten Tisch mit Werkzeugen zum Auschecken ein.
+3. **[Kiosk-PIN festlegen](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- Die App fragt nach einer 4- bis 6-stelligen PIN, die die Admin-Einstellungen sperrt, damit Familien die Konfiguration des Kiosks nicht ändern können.
+4. **[Drucker einrichten](./printer-setup.md)** -- Öffne die versteckten Admin-Einstellungen, wähle einen Netzwerkdrucker und führe einen Testdruck aus. Überspringe diesen Schritt, wenn du keine Etiketten brauchst.
+5. **Stationsmodus wählen** -- Lass den Kiosk auf **Selbst-Check-in** oder wechsle zu [Assistiertem Check-in oder Auschecken](./admin-settings.md#self-service-and-manned-stations) für einen von Freiwilligen betreuten Tisch. Optional [registriere ihn als verwaltete Station](./admin-settings.md#registering-a-managed-station), damit er nicht mehr mit einem Mitarbeiterkonto läuft.
+6. **[Stationsdiagnose ausführen](./admin-settings.md#station-diagnostics)** -- Prüfe die Verbindung, die Kamera und den Drucker vor dem ersten Gottesdienst.
 
 Nach der ersten Anmeldung speichert die App deine Anmeldung und die Kirchenauswahl. Bei künftigen Starts wird automatisch direkt der Gottesdienst-Bildschirm angezeigt.
 
@@ -50,7 +51,7 @@ Stelle sicher, dass dein Kirchenadministrator Gottesdienste, Gottesdienstzeiten 
 
 - [Anmelden](./logging-in.md) -- Anmeldung, Zwei-Faktor-Codes, Kirchenauswahl, automatische Anmeldung und die Datenschutzerklärung.
 - [Druckereinrichtung](./printer-setup.md) -- So findest, wählst und testest du deinen Etikettendrucker und liest das Diagnoseprotokoll des Druckers.
-- [Admin-Einstellungen und Kiosk-PIN](./admin-settings.md) -- Das versteckte Admin-Menü, die Kiosk-PIN, Selbstbedienung oder besetzte Stationen und Abmelden.
+- [Admin-Einstellungen und Kiosk-PIN](./admin-settings.md) -- Das versteckte Admin-Menü, die Kiosk-PIN, Stationsmodi, verwaltete Stationen, Diagnose und Abmelden.
 - [Kioskanzeige, Ruhebildschirm und Sprache](./kiosk-display.md) -- Das Branding, der Bildschirmschoner und die Spracheinstellungen, die der Kiosk berücksichtigt.
 - [Fehlerbehebung und Offline-Verhalten](./troubleshooting.md) -- Was jede Meldung bedeutet und was der Kiosk ohne Verbindung tut.
 

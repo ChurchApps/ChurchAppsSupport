@@ -1,6 +1,6 @@
 ---
 title: "Content Providers"
-description: "Browse and download lesson materials, videos, and images from Lessons.church, Dropbox, OneDrive, and other providers in the FreePlay TV app."
+description: "Browse and download lesson materials, videos, and images from Lessons.church, Dropbox, Google Drive, OneDrive, and other providers in the FreePlay TV app."
 ---
 
 # Content Providers
@@ -20,6 +20,7 @@ FreePlay currently includes the following providers:
 - **B1.Church** - The current service plan from your own B1 Admin setup. Connects with a QR code and a short code, and can supply **Today's Plan** -- see [Playing Today's Plan](../plan-mode/playing-todays-plan.md)
 - **Bible Project** - Videos and resources exploring the Bible. No sign-in needed
 - **Dropbox** - Browse and play images and videos from your own Dropbox. Sign in from your phone
+- **Google Drive** - Browse and play images, videos, and audio from your own Google Drive (Google Docs, Sheets, and Slides files aren't shown). Sign in with your Google account from your phone
 - **Jesus Film Project** - Films and video clips from the Jesus Film Project. No sign-in needed
 - **GO! Curriculum** - Curriculum from gocurriculum.com, organized by age group (**Elementary** and **Preschool**), then collection and lesson. You only see the age groups and videos your Go membership includes. Sign in from your phone
 - **OneDrive** - Browse and play images, videos, and audio from your own Microsoft OneDrive. Sign in with your Microsoft account from your phone
@@ -29,7 +30,7 @@ The cards appear in this order on the **Providers** screen. See [Connecting to P
 You can also add your own provider from a `.json` config file with the **Add Provider** card at the end of the list. See [Adding a Custom Provider](./connecting-providers.md#adding-a-custom-provider).
 
 :::note
-Google Drive and FreeShow are no longer shown in the FreePlay TV app. To use Google Drive content on your TVs, connect it in [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers), add the files to a playlist, and schedule that playlist.
+FreeShow is no longer shown in the FreePlay TV app.
 :::
 
 :::info

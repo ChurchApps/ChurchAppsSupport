@@ -7,7 +7,7 @@ description: "Consulta gli andamenti delle presenze, filtra i report per campus,
 
 <div class="article-intro">
 
-Una volta configurati campus, orari dei culti e gruppi, B1 Admin ti permette di consultare facilmente i dati sulle presenze e individuare gli andamenti. La pagina Presenze si apre con un riepilogo delle presenze di questa settimana, e i suoi report **Tutti gli anni** offrono due viste principali -- la scheda **Andamento presenze** per gli andamenti a livello di chiesa e la scheda **Presenze per gruppo** per il dettaglio a livello di gruppo -- oltre alla scheda **Andamento conteggi** per i [totali dei conteggi](headcount-entry.md). Usa questi strumenti per capire i modelli di crescita, individuare un calo di partecipazione e prendere decisioni basate sui dati per la tua chiesa.
+Una volta configurati campus, orari dei culti e gruppi, B1 Admin ti permette di consultare facilmente i dati sulle presenze e individuare gli andamenti. La pagina Presenze si apre con un riepilogo delle presenze di questa settimana, e i suoi report **Tutti gli anni** offrono due viste principali -- la scheda **Andamento presenze** per gli andamenti a livello di chiesa e la scheda **Presenze per gruppo** per il dettaglio a livello di gruppo -- oltre alla scheda **Andamento conteggi** per i [totali dei conteggi](headcount-entry.md) e, per le persone che possono anche visualizzare le persone, una scheda **Coinvolgimento** che confronta presenze, nuclei familiari che tornano e partecipazione dei volontari tra due periodi (vedi [Report sul coinvolgimento](../reports/engagement-report.md)). Usa questi strumenti per capire i modelli di crescita, individuare un calo di partecipazione e prendere decisioni basate sui dati per la tua chiesa.
 
 </div>
 

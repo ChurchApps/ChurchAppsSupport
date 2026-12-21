@@ -31,7 +31,7 @@ Lo strumento B1 Transfer rende semplice portare i tuoi dati esistenti in B1, che
 3. Clicca sul link **Importa/Esporta** sotto il nome della tua chiesa, in cima al menu Impostazioni a sinistra.
 4. Si aprirà lo strumento **B1 Transfer** in una nuova scheda all'indirizzo [transfer.b1.church](https://transfer.b1.church).
 
-Lo strumento di trasferimento ti guida attraverso quattro passaggi: Origine, Anteprima, Destinazione ed Esecuzione.
+Lo strumento di trasferimento ti guida attraverso quattro passaggi: Origine, Anteprima, Destinazione e Trasferimento.
 
 ---
 
@@ -90,6 +90,19 @@ Dopo il caricamento, lo strumento mostra un'anteprima di tutto ciò che verrà i
 - **Donazioni** — Lotti, fondi, donatori e importi.
 - **Moduli** — Nomi dei moduli e tipi di contenuto.
 
+Sopra le schede, lo strumento conta le **Persone**, i **Nuclei familiari**, i **Gruppi**, le **Donazioni**, le **Presenze** e i **Moduli** che ha letto, ed esegue una serie di controlli. Una casella verde significa che nulla blocca il trasferimento; una casella gialla elenca i controlli che richiedono attenzione (ad esempio, donazioni il cui donatore non è nel file) e quante persone sembrano possibili duplicati l'una dell'altra. Se il file contiene donazioni, **Riepilogo donazioni** mostra i totali per valuta così puoi confrontarli con il vecchio sistema.
+
+Apri **Verifica e correggi i record** per risolvere i problemi senza modificare il file. Le modifiche qui valgono solo per questo trasferimento:
+
+- **Trova una persona** cerca per nome, email o ID. Fai clic su **Possibili duplicati** per elencare solo le persone che sembrano essere qualcun altro nel file.
+- Modifica **Nome**, **Cognome**, **Email** o **Chiave del nucleo familiare** di una persona (le persone con la stessa chiave vengono messe in un unico nucleo familiare), oppure fai clic su **Escludi** per lasciarle fuori. Escludere una persona lascia fuori anche le sue donazioni, presenze, appartenenze ai gruppi e moduli inviati.
+- **Pulisci spaziatura di email e telefono** elimina gli spazi superflui e scrive in minuscolo gli indirizzi email.
+- Se il file contiene campus, scegli un **Campus** e fai clic su **Mantieni solo le persone e i record collegati di questo campus** per trasferire un solo campus. Le donazioni anonime vengono escluse; le impostazioni condivise come i fondi restano.
+- Per le donazioni il cui donatore non è nel file, scegli una persona sotto **Assegna tutte le donazioni per donatore mancante** per attribuire loro quelle donazioni.
+- **Ripristina le modifiche di revisione** annulla tutto quanto sopra.
+
+Per verificare che i dati sopravvivano al trasferimento, fai clic su **Testa l'archivio B1**. Lo strumento scrive nel browser uno zip B1, lo rilegge e segnala eventuali differenze nei conteggi o nei totali delle donazioni. Fai clic su **Scarica archivio di prova** per conservare quello zip.
+
 Controlla attentamente prima di proseguire. Se qualcosa non va, clicca su **Ricomincia** e correggi il file di origine.
 
 ---
@@ -98,7 +111,7 @@ Controlla attentamente prima di proseguire. Se qualcosa non va, clicca su **Rico
 
 Seleziona dove vuoi che vadano i dati:
 
-- **Database B1** — Importa direttamente nel database B1 della tua chiesa. Dopo aver selezionato questa opzione, lo strumento mostra il conteggio finale dei record da aggiungere. Clicca su **Avvia trasferimento** per confermare.
+- **Database B1** — Importa direttamente nel database B1 della tua chiesa. Dopo aver selezionato questa opzione, lo strumento controlla i record B1 attuali e mostra **Rivedi le modifiche a** il nome della tua chiesa (vedi [Rivedere le corrispondenze con persone esistenti](#reviewing-matches)), poi il conteggio finale dei record da aggiungere. Fai clic su **Avvia trasferimento** per confermare.
 - **Zip di esportazione B1** — Scarica i tuoi dati come file zip nel formato B1, che potrà essere ripristinato in seguito con **Zip di importazione B1**. Ottimo per i backup.
 - **Zip di esportazione Breeze** — Converte i tuoi dati nel formato Breeze.
 - **Zip di Planning Center** — Converte i tuoi dati nel formato Planning Center.
@@ -106,13 +119,24 @@ Seleziona dove vuoi che vadano i dati:
 
 Un'offerta suddivisa tra più fondi viene scritta come una riga per fondo nei file Breeze, Tithe.ly e CCB / Pushpay, ciascuna con l'importo di quel fondo.
 
+### Rivedere le corrispondenze con persone esistenti {#reviewing-matches}
+
+Quando importi nel **Database B1**, lo strumento confronta ogni persona in arrivo con le persone già presenti in B1 ed elenca le probabili corrispondenze in **Rivedi i possibili duplicati**. Ciascuna mostra la persona in arrivo e quella esistente affiancate (nome, email, telefoni, indirizzo, compleanno e nucleo familiare) e su cosa corrispondono. Un compleanno che non coincide è segnalato in arancione. Per ogni persona in arrivo, scegli:
+
+- **Mantieni entrambe** (predefinito) — aggiunge la persona in arrivo come nuova.
+- **Collega esistente** — usa la persona e il nucleo familiare B1 esistenti invece di crearne uno nuovo. Le sue donazioni, presenze e altri record vengono collegati a quella persona.
+- **Unisci i campi vuoti** — collega come **Collega esistente**, e inoltre compila il telefono, l'email o il compleanno della persona esistente dove B1 non ne ha. Nulla di già presente in B1 viene sovrascritto, e i valori dei campi personalizzati non vengono modificati.
+- **Salta ed escludi i record collegati** — lascia fuori la persona, insieme alle sue donazioni e agli altri record.
+
+**Collega tutte le corrispondenze univoche di nome e contatto** collega ogni persona il cui nome e recapiti coincidono con esattamente una persona B1. **Ripristina tutto** riporta **Mantieni entrambe** per tutti. Una riga sotto l'elenco riepiloga quante persone verranno collegate, aggiornate e saltate, e quante donazioni sono escluse. Se qualche persona verrà unita, seleziona **Applica gli aggiornamenti di profilo rivisti. Prima fai un backup di B1.** prima che **Avvia trasferimento** diventi disponibile.
+
 :::warning
 L'origine e la destinazione non possono essere dello stesso formato. Se coincidono, lo strumento ti avvisa per evitare duplicazioni accidentali.
 :::
 
 ---
 
-## Passo 4 - Esecuzione
+## Passo 4 - Trasferimento {#step-4---run}
 
 Lo strumento elabora il trasferimento e mostra l'avanzamento di ciascun passaggio:
 
@@ -131,6 +155,10 @@ Quando la destinazione è **Database B1**, la scheda di avanzamento si intitola 
 :::info
 Quando ripristini uno **Zip di importazione B1**, i record che puntano a qualcosa non più presente nel file vengono saltati invece di interrompere l'importazione: appartenenze ai gruppi di persone o gruppi che non sono nello zip, presenze per gruppi o persone eliminati, e collegamenti tra gruppi e orari di servizio eliminati. Le sessioni di presenza che non erano mai state collegate a un orario di servizio vengono comunque ripristinate. Allo stesso modo, durante l'esportazione una foto che non può essere scaricata o letta viene omessa, così il passaggio **Foto** prosegue.
 :::
+
+Dopo che un'importazione nel **Database B1** termina, **Verifica il trasferimento** confronta ciò che ora è in B1 con ciò che c'era prima e con ciò che hai selezionato. Fai clic su **Controlla i conteggi del database** per vedere il valore atteso e quello attuale per ogni tipo di record e i totali delle donazioni per valuta, anno, donatore, fondo, lotto e stato. Un risultato verde significa che conteggi, relazioni e totali delle donazioni coincidono; altrimenti controlla le differenze prima di modificare altro. **Scarica report dei conteggi** salva il confronto come file JSON; include gli ID dei record e i totali delle donazioni, quindi conservalo in modo riservato.
+
+**Attività recente su questo browser** elenca fino a 20 trasferimenti recenti (formato, orario ed esito). È solo un registro: non può riprendere né annullare un'esecuzione.
 
 Se un passaggio fallisce, il trasferimento si interrompe lì. Per un'importazione, il messaggio ti indica che alcuni record potrebbero essere stati salvati e quale batch controllare. Controlla quel batch in **Impostazioni > Batch** in B1 Admin e, se necessario, annullalo prima di eseguire di nuovo l'importazione. Altrimenti potresti importare persone o donazioni due volte.
 
@@ -200,4 +228,4 @@ Se noti dei problemi, puoi modificare le singole schede dalla pagina Persone. Pu
 
 Se l'importazione stessa è andata storta -- il file sbagliato, una colonna associata male, persone registrate due volte -- puoi annullare l'intera importazione entro 30 giorni. Ogni importazione nel **Database B1** viene registrata come lotto dal nome *Importazione da `<origine>` `<data>`* in **Impostazioni > Lotti** di B1 Admin; fai clic su **Annulla** per rimuovere tutto ciò che l'importazione ha creato, poi correggi il file ed esegui di nuovo l'importazione. I record modificati da qualcuno dopo l'importazione vengono lasciati al loro posto. Vedi [Lotti](../settings/batches.md).
 
-Mentre i risultati di un'importazione sono ancora visualizzati, B1 Transfer offre anche un pulsante **Annulla importazione** che elimina i record creati dall'importazione, compresi quelli che nel frattempo hai modificato. Se B1 non riesce a confermare che alcuni di essi sono stati eliminati, lo strumento indica quanti sono. Fai clic di nuovo su **Annulla importazione** per riprovare solo su quelli.
+Mentre i risultati di un'importazione sono ancora visualizzati, B1 Transfer offre anche un pulsante **Annulla importazione** che elimina i record creati dall'importazione, compresi quelli che nel frattempo hai modificato. Se l'importazione ha unito campi a persone esistenti, il pulsante dice **Annulla modifiche**; quei campi tornano ai valori precedenti solo se nessuno li ha cambiati da allora. Non annullare anche il lotto della stessa importazione in **Impostazioni > Lotti**. Se B1 non riesce a confermare che alcuni di essi sono stati eliminati, lo strumento indica quanti sono. Fai clic di nuovo su **Annulla importazione** per riprovare solo su quelli.

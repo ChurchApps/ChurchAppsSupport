@@ -62,7 +62,8 @@ Debajo del teclado puede ver hasta tres acciones más, según cómo estén confi
 
 - **Escanear código** -- para las familias que ya [registraron su entrada en el teléfono](./scanning-codes.md) y necesitan que se impriman las etiquetas.
 - **Registrarse como invitado** -- aparece cuando la iglesia activó el registro de invitados por código QR (vea más abajo).
-- **Registrar salida** -- aparece solo en las [estaciones atendidas](../getting-started/admin-settings.md#self-service-and-manned-stations); abre el [flujo de salida](./checking-out.md).
+- **Registrar salida** -- aparece solo en las [estaciones de registro asistido](../getting-started/admin-settings.md#self-service-and-manned-stations); abre el [flujo de salida](./checking-out.md). En una estación de solo salida, el kiosco se abre en el teclado de salida en lugar de esta pantalla.
+- **Lista de llegadas** -- aparece solo en las estaciones de registro asistido; es una lista de espera con los últimos dígitos del teléfono de las familias que llegan mientras el kiosco no tiene conexión. Consulte [Mantener una lista de espera durante una interrupción](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage).
 
 Si el kiosco se queda sin tocar en esta pantalla durante suficiente tiempo, empieza la presentación de la [pantalla de reposo](../getting-started/kiosk-display.md#idle-screen) de la iglesia (cuando hay una configurada). Toque en cualquier lugar para volver al teclado numérico.
 
@@ -73,7 +74,7 @@ Si su iglesia tiene activado el registro de invitados por código QR, aparece un
 1. Toque **Registrarse como invitado**. Se abre una ventana con un código QR y el mensaje **Escanee para registrarse como invitado**.
 2. Elija cómo completar el [formulario de registro de invitados](../../b1-church/checkin/guest-registration.md):
    - **En su teléfono** -- Escanee el código QR, complete el formulario en su teléfono y toque **OK** para cerrar la ventana.
-   - **En el kiosco** -- Toque **Registrarse aquí** para abrir el mismo formulario directamente en la tableta. Complételo y toque **Registrarse**, y luego toque **Listo** (o la flecha de regreso) para volver a la pantalla de búsqueda.
+   - **En el kiosco** -- Toque **Registrarse aquí** para abrir el mismo formulario directamente en la tableta. Complételo y toque **Registrarse**, y luego toque **Listo** (o la flecha de regreso) para volver a la pantalla de búsqueda. Cuando el kiosco se ejecuta en un navegador web, este botón dice **Mostrar código QR más grande** y abre un código QR a pantalla completa para escanear en lugar del formulario.
 3. Una vez registrado, busque a su familia por nombre o número de teléfono para registrar su entrada.
 
 :::info

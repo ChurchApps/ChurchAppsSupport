@@ -32,9 +32,10 @@ Kapag binuksan mo ang app sa unang pagkakataon, dadaan ka sa mga hakbang na ito:
 
 1. **[Mag-log in](./logging-in.md)** -- Ilagay ang iyong email at password (at two-factor code kung gumagamit nito ang account).
 2. **[Pumili ng simbahan](./logging-in.md#selecting-your-church)** -- Piliin kung aling simbahan ang dapat pagsilbihan ng kiosk na ito.
-3. **[Mag-setup ng printer](./printer-setup.md)** -- Buksan ang nakatagong Admin Settings, pumili ng network printer, at magpatakbo ng test print. Laktawan ito kung hindi mo kailangan ng mga label.
-4. **[Magtakda ng kiosk PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- I-lock ang Admin Settings para hindi mabago ng mga pamilya ang configuration ng kiosk.
-5. **Piliin ang uri ng station** -- Iwanan ang kiosk sa self-service mode, o i-on ang [Manned station mode](./admin-settings.md#self-service-and-manned-stations) para sa desk na pinapatakbo ng boluntaryo na may mga kasangkapan sa check-out.
+3. **[Magtakda ng kiosk PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- Hinihingi ng app ang 4-6 digit na PIN na nagla-lock sa Admin Settings para hindi mabago ng mga pamilya ang configuration ng kiosk.
+4. **[Mag-setup ng printer](./printer-setup.md)** -- Buksan ang nakatagong Admin Settings, pumili ng network printer, at magpatakbo ng test print. Laktawan ito kung hindi mo kailangan ng mga label.
+5. **Piliin ang station mode** -- Iwanan ang kiosk sa **Self Check-in**, o lumipat sa [Assisted Check-in o Checkout](./admin-settings.md#self-service-and-manned-stations) para sa desk na pinapatakbo ng boluntaryo. Opsyonal na [iparehistro ito bilang managed station](./admin-settings.md#registering-a-managed-station) para hindi na ito tumakbo gamit ang staff account.
+6. **[Magpatakbo ng station diagnostics](./admin-settings.md#station-diagnostics)** -- Suriin ang koneksyon, camera, at printer bago ang unang serbisyo.
 
 Pagkatapos ng unang login, sine-save ng app ang iyong sign-in at pagpili ng simbahan. Sa mga susunod na pagbukas, dumiretso na ito sa services screen nang awtomatiko.
 
@@ -50,7 +51,7 @@ Siguraduhing na-configure na ng administrator ng iyong simbahan ang mga serbisyo
 
 - [Pag-log In](./logging-in.md) -- Login, two-factor code, pagpili ng simbahan, auto-login, at privacy policy.
 - [Pag-setup ng Printer](./printer-setup.md) -- Paano tumuklas, pumili, at mag-test ng iyong label printer, at basahin ang printer diagnostics log.
-- [Admin Settings at Kiosk PIN](./admin-settings.md) -- Ang nakatagong admin menu, ang kiosk PIN, self-service vs. manned na station, at pag-log out.
+- [Admin Settings at Kiosk PIN](./admin-settings.md) -- Ang nakatagong admin menu, ang kiosk PIN, mga station mode, managed station, diagnostics, at pag-log out.
 - [Kiosk Display, Idle Screen, at Wika](./kiosk-display.md) -- Ang mga setting ng branding, screensaver, at wika na sinusunod ng kiosk.
 - [Troubleshooting at Offline Behavior](./troubleshooting.md) -- Ano ang ibig sabihin ng bawat mensahe at ang ginagawa ng kiosk kapag walang koneksyon.
 

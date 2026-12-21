@@ -50,7 +50,7 @@ Maaaring magpadala ang iyong simbahan ng **mga paalala** bago ang mga serbisyong
 
 ## Pagtanggap ng Maraming Kahilingan nang Sabay {#accepting-several-requests-at-once}
 
-Kapag higit sa isang takda ang naghihintay sa **Needs your reply**, may lalabas na link na **Accept all** sa itaas ng seksyong iyon. I-tap ito para tanggapin ang bawat kahilingang naghihintay sa isang hakbang. Kung may hindi matanggap, mananatili ang mga iyon sa listahan na may tala gaya ng "Accepted 2 of 3. The rest still need your reply; try again."
+Kapag higit sa isang takda ang naghihintay sa **Needs your reply**, may lalabas na link na **Accept all** sa itaas ng seksyong iyon. I-tap ito para tanggapin ang bawat kahilingang naghihintay sa isang hakbang. Bago tanggapin, sinusuri ng B1 ang bawat kahilingan laban sa iyong iskedyul at nilalaktawan ang mga nasa petsang na-block out mo, lampas na sa signup deadline ng plano, o sabay sa isang bagay na tinanggap mo na (kasama ang isa pang kahilingang tinanggap sa parehong hakbang). Ang mga nilaktawang kahilingan ay nananatili sa listahan na may tala gaya ng "Accepted 2 of 3. Review the remaining requests individually.", kasunod ng isang linya bawat kahilingan na nagsasabi kung bakit (**Blocked out**, **The signup deadline has passed.**, o **Overlaps another assignment**). Kung hindi masuri ng B1 ang iyong iskedyul, walang tatanggapin at makikita mo ang "Unable to check your schedule. Please try again."
 
 ## Mga Kagustuhan sa Pag-iskedyul {#scheduling-preferences}
 
@@ -108,7 +108,7 @@ Kung magbibigay ka ng dahilan, idinadagdag ito sa notification na natatanggap ng
 
 ## Pagtanggap ng Takdang Tinanggihan Na {#accepting-a-declined-assignment}
 
-Nagbago ang isip mo pagkatapos mong tumanggi? Buksan ang plano; sa ilalim ng iyong posisyon, na may badge na **Declined**, i-tap ang **Accept**. Babalik sa **Accepted** ang iyong status.
+Nagbago ang isip mo pagkatapos tumanggi? Buksan ang plano; sa ilalim ng iyong posisyon, na may badge na **Declined**, i-tap ang **Accept**. Babalik sa **Accepted** ang iyong status, basta may bakanteng puwesto pa ang posisyon. Kung napuno na ng team leader ang puwesto mo, makikita mo ang "This position is no longer available. Please contact the team leader." at mananatili kang **Declined**. Pareho ang nalalapat sa button na **Accept** sa email na paalala.
 
 Ang mga link na **Decline** at **Accept** ay available lamang hanggang matapos ang iyong oras ng serbisyo -- pagkatapos nito, hindi na mababago ang iyong takda mula sa pahina ng plano.
 

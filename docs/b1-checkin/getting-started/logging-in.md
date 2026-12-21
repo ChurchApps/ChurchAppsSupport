@@ -52,7 +52,7 @@ After a successful login, the **Select a Church** screen lists the churches wher
 - If your account is linked to **multiple churches**, tap the church you want this kiosk to serve. With more than eight churches, a **Search** box appears above the list to filter by name.
 - If **no church** qualifies, the screen shows **No check-in access** -- *Your account needs the Check-in permission to run this kiosk. Ask your church admin to add it to one of your roles.* Tap **Logout**, have the permission added, and sign in again.
 
-Once you select a church, the app loads that church's logo and appearance settings and opens the [services screen](../check-in/selecting-service.md). Your church logo appears in the header on all subsequent screens; see [Kiosk Display, Idle Screen, and Language](./kiosk-display.md).
+Once you select a church, the app loads that church's logo and appearance settings. If this tablet has no kiosk PIN yet, the **Set Admin PIN** screen asks you to create a 4-6 digit PIN (see [Protecting the Kiosk with a PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin)). The app then opens the [services screen](../check-in/selecting-service.md). Your church logo appears in the header on all subsequent screens; see [Kiosk Display, Idle Screen, and Language](./kiosk-display.md).
 
 If loading the church fails, a **Couldn't load services.** message appears; check the connection and tap the church again.
 
@@ -61,9 +61,11 @@ If loading the church fails, a **Couldn't load services.** message appears; chec
 After the first successful login, the app keeps a secure sign-in token and your selected church on the tablet. It does not store your password. On future launches the splash screen reports its progress -- **Checking for updates...**, **Logging in...**, **Loading church data...** -- and then:
 
 - Signs you back in with the saved token.
-- Restores the saved church and takes you directly to the **services screen**.
+- Restores the saved church and takes you directly to the **services screen** (or to **Set Admin PIN** first if the tablet has no PIN).
 - Returns to the **church selection** screen if you signed in before but never picked a church.
 - Returns to the **login screen** if the saved sign-in is no longer valid or the tablet has no connection. Once the connection is back, closing and reopening the app usually signs you in again without retyping anything.
+
+A tablet [registered as a managed station](./admin-settings.md#registering-a-managed-station) signs in with its station registration instead of a staff account. If the station has been revoked in B1 Admin, the app opens on the login screen; sign in with a staff account and register the tablet again if it should keep running as a station.
 
 :::tip
 Because the kiosk auto-logs in, you only need to enter credentials once during initial setup. After that, the tablet can be powered on and it will be ready to go.
@@ -71,7 +73,7 @@ Because the kiosk auto-logs in, you only need to enter credentials once during i
 
 ## Admin Settings
 
-Admin Settings are hidden behind the header logo: tap the **church logo seven times** in quick succession and enter the kiosk PIN if one is set. From there you can change the service or printer, set the PIN, switch to manned station mode, start on the scanner, send an emergency broadcast, or log out. See [Admin Settings and Kiosk PIN](./admin-settings.md) for every option.
+Admin Settings are hidden behind the header logo: tap the **church logo seven times** in quick succession and enter the kiosk PIN if one is set. From there you can choose the station mode (Self Check-in, Assisted Check-in, or Checkout), change the service or printer, run station diagnostics, change the PIN, pick the scanner camera, start on the scanner, register the tablet as a managed station, or log out. See [Admin Settings and Kiosk PIN](./admin-settings.md) for every option.
 
 :::warning
 Logging out clears the saved sign-in, church selection, and kiosk PIN. You will need to re-enter your email and password to use the kiosk again. Only log out when you need to switch accounts or reconfigure the kiosk.

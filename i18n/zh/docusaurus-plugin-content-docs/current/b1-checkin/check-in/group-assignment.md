@@ -51,7 +51,9 @@ description: "在 B1 Checkin 中为每个崇拜时段选择家庭成员参加的
 
 ## 已关闭的房间
 
-工作人员在 B1 Admin 中关闭的房间会显示红色的 **Closed**（已关闭）标记并被淡化显示。轻点后会询问 **Nursery is closed for check-in -- check in anyway?**（Nursery 已关闭签到 -- 仍要签到吗？）。只有在工作人员允许时才轻点 **Check In Anyway**;否则请点击 **Cancel** 并选择一个开放的房间。即使您继续操作,如果房间已满或已关闭,服务器仍可能拒绝签到;参见[房间已满与志愿者比例](./completing-checkin.md#full-rooms-and-volunteer-ratios)。
+在您选择时，自助服务终端大约每 30 秒向服务器查询一次各房间的状态。开放的房间会显示绿色的 **Open** 标记；一旦达到[容量](../../b1-admin/attendance/checkin-safety.md#room-capacity-and-closing-a-room)，则显示红色的 **Full** 标记。已满的房间仍可点击，但服务器会拒绝对其签到，因此请选择其他房间。
+
+工作人员在 B1 Admin 中关闭的房间会显示红色的 **Closed** 标记并变暗。在 B1 Admin 中关闭房间后，约 30 秒内即会在自助服务终端上显示，无需重新选择服务。点击该房间会询问 “Nursery 已关闭签到——仍要签到吗？” 只有在工作人员允许时才点击 **Check In Anyway**；否则点击 **Cancel** 并选择一个开放的房间。即使您选择继续，如果房间已满或已关闭，服务器仍可能拒绝签到；请参阅[满员房间与志愿者比例](./completing-checkin.md#full-rooms-and-volunteer-ratios)。
 
 ## 选择"无小组"
 

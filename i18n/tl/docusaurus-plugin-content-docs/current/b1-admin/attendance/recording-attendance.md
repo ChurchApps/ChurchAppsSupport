@@ -108,8 +108,8 @@ Kapag nag-check in ang mga tao sa [B1 Checkin kiosk](check-in.md) o sa pamamagit
 |--------|---------------|
 | **Checked In** | Ang oras na nag-check in ang tao. Laging nakikita. |
 | **Checked In By** | Ang adult na nag-check in sa pamilya. Sa kiosk, ito ang adult na hinanap ang pangalan o phone number; sa self check-in, ito ang miyembrong naka-sign in. Blangko kapag walang malinaw na adult ang gumawa ng paghahanap (halimbawa, kapag hinanap ang pangalan ng bata). |
-| **Checked Out** | Ang oras na na-check out ang bata sa isang manned kiosk station. |
-| **Picked Up By** | Ang pangalang pinili sa check-out screen ng kiosk. Ang override ng staff sa pickup na hindi awtorisado ay lumalabas bilang "OVERRIDE:" kasunod ng pangalan. |
+| **Checked Out** | Ang oras na na-check out ang bata sa isang Assisted Check-in o Checkout kiosk station. |
+| **Picked Up By** | Ang pangalang pinili sa check-out screen ng kiosk. Ang override ng staff sa pickup na hindi awtorisado ay lumalabas bilang "OVERRIDE:" kasunod ng pangalan at, sa loob ng bracket, ang ID ng station o staff account na nagtala nito. |
 
 **Checked In By**, **Checked Out**, at **Picked Up By** ay lumilitaw lamang kapag kahit isang tao sa session ang may halaga. Ang mga taong minarkahang present nang manual ay nagpapakita ng dash.
 

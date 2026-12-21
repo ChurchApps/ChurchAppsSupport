@@ -33,7 +33,7 @@ description: "在 B1 Admin 中为教会网站设置颜色、字体、间距、�
 ## 配色方案 {#color-palette}
 
 1. 在 Style Settings 面板中点击 **Color Palette**（配色方案）。
-2. 在 **Color Values**（颜色值）下，你将看到五个 **Base Colors**（基础颜色）——**Light**（浅色，最浅的色调，用于版块背景）、**Light Accent**（浅色强调，用于柔和的背景）、**Accent**（强调色，用于按钮和高亮）、**Dark Accent**（深色强调，用于标题和链接）以及 **Dark**（深色，最深的色调，用于正文）——以及 **Semantic Colors**（语义颜色）：**Primary**（主要，用于主要按钮和链接）、**Secondary**（次要）、**Success**（成功）、**Warning**（警告）和 **Error**（错误）。基础颜色是页面编辑器中随处可选的色板；语义颜色则决定 **Button Link** 元素的 **Color** 选项以及状态消息的颜色。
+2. 在 **Color Values**（颜色值）下，您会看到五种**基础颜色**——**Light**（最浅的色调，用于版块背景）、**Light Accent**（柔和的强调色，用于淡雅的背景）、**Accent**（主要强调色，用于按钮和高亮）、**Dark Accent**（深色强调色，用于标题和链接），以及 **Dark**（最深的色调，用于正文）——以及**语义颜色**：**Primary**（主要按钮和链接）、**Secondary**、**Success**、**Warning** 和 **Error**。基础颜色是页面编辑器中随处可选的色板；语义颜色则决定 **Button Link** 元素的 **Color** 选项以及状态消息的颜色。**Primary** 也会为您的公开网站和嵌入页面上的内置按钮着色（例如捐赠、报名和注册表单上的按钮）；若未保存 Primary，这些按钮将使用您的 **Accent** 颜色。
 3. 点击任意颜色色块即可打开颜色选择器。拖动选择器或输入十六进制值来选择颜色。
 4. **Color Combinations Preview**（配色组合预览）会以背景和文字的形式展示基础颜色的每一种组合，方便你查看哪些搭配更易阅读。
 5. 使用 **Suggested Palettes**（推荐配色方案）（十六个现成的配色方案，**Palette 1** 至 **Palette 16**）从预先设计好的配色方案开始。点击某个方案只会将其五个基础颜色载入编辑器；你的语义颜色会被保留。
@@ -88,7 +88,7 @@ description: "在 B1 Admin 中为教会网站设置颜色、字体、间距、�
 - **Launcher**（快捷启动器）-- 一个悬浮按钮，点击后会打开快速访问菜单，例如奉献、签到或查看周报的链接。
 
 1. 在 Style Settings 下方找到 **Announcement & widgets**（公告与小组件）卡片。
-2. 对于 **Announcement Bar**（公告栏），勾选 **Enabled**（启用），并填写 **Text**（文字）、可选的 **Link URL**（链接网址）和 **Link Text**（链接文字），以及 **Background Color**（背景颜色）和 **Text Color**（文字颜色）。设置 **Start Date**（开始日期）和 **End Date**（结束日期），使公告栏仅在该时间段内显示。
+2. 对于 **Announcement Bar**（公告栏），勾选 **Enabled**（启用），并填写 **Text**（文字）、可选的 **Link URL**（链接网址）和 **Link Text**（链接文字），以及 **Background Color**（背景颜色）和 **Text Color**（文字颜色）。设置 **Start Date**（开始日期）和 **End Date**（结束日期），使公告栏仅在该时间段内显示。勾选 **Scroll the text across the bar**（使文字在栏中滚动），可使公告栏保持单行，并让信息（及其链接）从右向左滚动。当访客将鼠标悬停在公告栏上、按住它或通过 Tab 键切换到其链接时，滚动会暂停；若访客设备设置了减少动态效果，则会改为显示常规的换行公告栏。
 3. 对于 **Launcher**（快捷启动器），勾选 **Enabled**，然后为每个链接点击 **Add Action**（添加操作）（最多五个），并填写 **Label**（标签）、**URL**（网址）和 **Icon**（图标）。选择其 **Position**（位置）（右下或左下）和 **Color**（颜色）。
 4. 点击 **Save**（保存）。
 
@@ -105,7 +105,7 @@ description: "在 B1 Admin 中为教会网站设置颜色、字体、间距、�
 
 1. 在 Style Settings 面板中点击 **CSS & Javascript**（CSS 与 JavaScript）。
 2. 添加 **Custom CSS**（自定义 CSS），以覆盖默认样式，实现高级自定义。
-3. 添加 **Custom HTML**（自定义 HTML），用于跟踪代码或其他脚本。
+3. 添加 **Custom HTML**（自定义 HTML），用于跟踪代码或其他脚本。这些脚本也会加载到您教会的会员应用中。例如，如果您在此添加 Logos RefTagger，则在应用中打开的[新闻](/docs/b1-church/content/news)文章中的圣经引用也会被标记。
 4. 使用 **Common CSS Examples**（常用 CSS 示例）和 **Common JavaScript Examples**（常用 JavaScript 示例）版块获取现成的代码片段，然后点击 **Save Changes**（保存更改）。
 
 :::warning

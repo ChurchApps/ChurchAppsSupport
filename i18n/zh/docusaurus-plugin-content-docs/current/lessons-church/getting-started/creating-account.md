@@ -21,10 +21,10 @@ Lessons.church 使用与 B1.church 相同的 ChurchApps 账号系统。如果您
 
 ## 注册新账号
 
-1. 在浏览器中访问 [Lessons.church](https://lessons.church)。
-2. 点击顶部导航栏中**登录**旁边的**注册**，或点击首页上的 **Join for FREE Curriculum**（免费加入课程）。
+1. 在浏览器中访问 [lessons.church/login](https://lessons.church/login)。公开页面已不再有 **Login** 或 **Register** 按钮，因此请使用此地址。
+2. 点击登录表单下方的 **Register**。
 3. 注册表单会打开。
-4. 输入您的**名字**、**姓氏**和**电子邮件地址**。
+4. 输入您的**名字**、**姓氏**和**电子邮件地址**——或者点击 **Continue with Google**（使用 Google 继续）或 **Continue with Microsoft**（使用 Microsoft 继续），改用该账户注册。
 5. 为您的账号创建**密码**。
 6. 提交注册表单。
 
@@ -52,11 +52,11 @@ Lessons.church 使用与 B1.church 相同的 ChurchApps 账号系统。如果您
 
 如果您已有来自 B1.church 或其他 ChurchApps 工具的 ChurchApps 账号：
 
-1. 访问 [Lessons.church](https://lessons.church) 并点击**登录**。
-2. 输入您现有的**电子邮件**和**密码**。
+1. 访问 [lessons.church/login](https://lessons.church/login)。在未登录的状态下打开门户或管理区域，也会将您带到此处。
+2. 输入您现有的**电子邮件**和**密码**，或点击 **Continue with Google**（使用 Google 继续）或 **Continue with Microsoft**（使用 Microsoft 继续），以使用电子邮件地址相同的 Google 或 Microsoft 账户登录。
 3. 您将被带到门户，在那里可以管理教室和日程。如果您属于多个教会，请在出现提示时选择要管理的教会。
 
-登录后，您的姓名会取代页眉中的**登录**和**注册**按钮。点击您的姓名即可看到 **Schedules**（日程）、**Admin**（管理，仅限内容编辑者）和 **Logout**（退出登录）链接。
+登录后，您的姓名会出现在页眉中。点击它即可看到 **Schedules**（日程）、**Admin**（管理，仅限内容编辑者）和 **Logout**（退出登录）链接。
 
 :::info
 您的 ChurchApps 账号适用于所有 ChurchApps 产品。一个账号即可访问 B1 Admin、B1.church、Lessons.church 等。

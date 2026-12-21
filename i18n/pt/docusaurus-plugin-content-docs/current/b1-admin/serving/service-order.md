@@ -57,7 +57,7 @@ Você pode adicionar músicas diretamente da sua biblioteca de [Músicas](./song
 
 ### Copiando de um plano anterior {#copying-from-a-previous-plan}
 
-Para reaproveitar uma ordem do culto que você já montou, clique em **Copiar do plano anterior** na página **Ordem do culto**, escolha um dos planos anteriores do mesmo ministério e clique em **Copiar**. Suas seções e itens são adicionados depois do que o plano já tem; o plano anterior não é alterado.
+Para reaproveitar uma ordem do culto que você já montou, clique em **Copiar do plano anterior** na página **Ordem do culto**, escolha um dos planos anteriores do mesmo ministério e clique em **Copiar**. Antes de copiar, a caixa lista as seções e itens do plano anterior para que você confira se escolheu o certo. Posições e horários de culto só são transferidos quando o nome corresponde exatamente a uma única posição ou horário de culto deste plano; os que não correspondem aparecem em laranja em **Não correspondidos**, e você precisará defini-los manualmente nos itens copiados. As seções e os itens são adicionados depois do que o plano já tem; o plano anterior não é alterado.
 
 ### Importando vários itens de um provedor externo {#importing-multiple-items-from-an-external-provider}
 
@@ -112,6 +112,19 @@ Clique em **Fechar** para voltar à ordem do culto. Esta é a mesma visão que s
 
 Arraste os itens pela alça à esquerda de cada linha para reorganizar a ordem — solte sobre a linha azul onde deseja que o item fique, ou sobre o cabeçalho de uma seção para movê-lo para dentro dela. A sequência exibida na tela é a ordem que sua equipe seguirá durante o culto.
 
+Se você mover ou alterar algo por engano, clique em **Desfazer** ao lado do título **Ordem do culto** para devolver a ordem ao que era antes da sua última alteração. Se outra pessoa tiver alterado o mesmo item enquanto você estava com a página aberta, o B1 mostra "Este item foi alterado. Revise a ordem atualizada antes de editar." e recarrega a ordem em vez de sobrescrever a alteração dela.
+
+### Edição rápida {#quick-edit}
+
+Para fazer pequenas alterações sem abrir a caixa de edição completa, clique na duração de um item (mostrada sublinhada com pontinhos à direita da linha). Abre-se uma barra abaixo do item com:
+
+- **Minutos** e **Segundos** -- a duração do item.
+- **Posição padrão** -- a [posição vinculada ao item](#linking-an-item-to-a-position), ou **—** para nenhuma.
+- **Tom** -- para uma música, troque para outro tom do mesmo arranjo.
+- **Inserir abaixo**, **Mover para cima** e **Mover para baixo** -- adicionam um item depois deste ou o movem uma posição sem arrastar (útil em celular).
+
+Clique em **Salvar** para manter as alterações, ou em **Cancelar** (ou pressione Esc) para fechar a barra.
+
 ## Editando uma seção de lição {#editing-a-lesson-section}
 
 As seções de lição e de material didático (por exemplo, "Grande grupo" ou "Engajar 1") contêm suas próprias linhas de roteiro, slides e vídeos. Para alterar o conteúdo de uma delas, clique na seção na ordem do culto. A seção abre mostrando tudo o que há nela: as falas e linhas de instrução aparecem como texto completo marcado com **Falar**, **Fazer** ou **Observação**, e slides ou vídeos aparecem com uma miniatura.
@@ -130,6 +143,7 @@ Os voluntários atribuídos a um item aparecem ao lado dele na ordem do culto, p
 
 Cada item e seção mostra quanto tempo dura e quando começa:
 
+- Ao lado do título **Ordem do culto**, o B1 mostra a duração total da ordem e, para o horário de culto selecionado, o horário em que ela **Termina às**. Quando o horário de culto tem um horário de término, você também vê quanto tempo **resta** ou, em vermelho, quanto a ordem **excede**.
 - Se o plano tiver horários de culto, uma lista **Visualizando como** aparece acima da ordem do culto. Com um horário de culto selecionado (o primeiro é selecionado para você), a barra lateral mostra o **horário real** em que cada item começa naquele culto (por exemplo, 9:14 AM). Escolha **Tempos de execução** para ver o tempo decorrido desde o início do culto, que também é o que a barra mostra quando o plano não tem horários de culto.
 - Os cabeçalhos das seções somam o tempo de execução de tudo o que há dentro deles.
 - Músicas e itens personalizados contam para essa programação assim que você informa **Minutos**/**Segundos** na tela de edição do item.
@@ -168,7 +182,7 @@ Se o seu plano tiver mais de um horário de culto (por exemplo, um culto às 8 h
 4. Desmarque qualquer culto em que o item deva ser ignorado.
 5. Clique em **Salvar**.
 
-Por padrão, todos os itens são incluídos em todos os cultos. Ao imprimir o plano, cada culto recebe a sua própria coluna de horário, e um item excluído de um culto mostra um traço nessa coluna em vez de um horário de início.
+Por padrão, todos os itens são incluídos em todos os cultos. Um item deixado de fora de alguns cultos mostra uma etiqueta na sua linha, como **Somente 9:00 AM**, ou **Excluído de todos os cultos** se todas as caixas estiverem desmarcadas, e os tempos de cada culto o ignoram. Ao imprimir o plano, cada culto recebe a sua própria coluna de horário, e um item deixado de fora de um culto mostra um traço nessa coluna em vez de um horário de início.
 
 :::tip
 A seção **Incluir nos cultos** só aparece quando o plano tem mais de um horário de culto. Se você vir apenas um culto, clique em **Adicionar horário** em **Horários** na página do plano para adicionar outros cultos primeiro.

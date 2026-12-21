@@ -71,8 +71,19 @@ Ginagamit ang mga rate na ito para kalkulahin ang fee na ipinapakita sa mga dono
 | Stripe, USD lamang | **Flat Rate [ ACH ]** (porsyento), **Hard limit [ ACH ]** (halaga) | 0.8 at 5 |
 | PayPal | **Flat Rate [ PayPal ]**, **Transaction Fee [ PayPal ]** | 0.30 at 2.9 |
 | Kingdom Funding | **Flat Rate [ Kingdom Funding ]**, **Transaction Fee [ Kingdom Funding ]** | 0.30 at 2.9 |
+| Kingdom Funding, bank gifts | **Flat Rate [ Kingdom Funding ACH ]**, **Transaction Fee [ Kingdom Funding ACH ]** | Walang laman (ginagamit ng bank gift ang mga card rate ng Kingdom Funding) |
 
-Kinukuwenta ang card fee para matanggap ng iyong simbahan ang buong regalo pagkatapos kunin ng processor ang bahagi nito: `(gift + flat rate) / (1 − percent) − gift`. Para sa 100.00 na card gift sa 0.30 at 2.9%, hihingi ng 3.30 sa donor. Ang ACH fee ay porsyento ng regalo, na may limitasyong **Hard limit**. Kung nakipag-negosasyon ka ng mga rate sa iyong provider, ilagay ang mga ito dito para tumugma ang halagang hinihingi mo sa mga donor sa sinisingil sa iyo. Ang pagbura ng laman ng field ay ibinabalik ang default.
+Kinukuwenta ang card fee para matanggap ng iyong simbahan ang buong regalo pagkatapos kunin ng processor ang bahagi nito: `(gift + flat rate) / (1 − percent) − gift`. Para sa 100.00 na card gift sa 0.30 at 2.9%, hihingi ng 3.30 sa donor. Kinukuwenta ang Stripe ACH fee sa parehong paraan mula sa ACH percentage (walang flat amount), at pagkatapos ay nilalimitahan sa **Hard limit**: ang 100.00 na bank gift sa 0.8% ay hihingian ng 0.81. Kung nakipag-negosasyon ka ng mga rate sa iyong provider, ilagay ang mga ito dito para tumugma ang halagang hinihingi mo sa mga donor sa sinisingil sa iyo. Ang pagbura ng laman ng field ay ibinabalik ang default.
+
+### Bayad sa Kingdom Funding Bank (ACH) {#kingdom-funding-ach-fees}
+
+Sa Kingdom Funding, ginagamit ng card gift ang **Flat Rate [ Kingdom Funding ]** at **Transaction Fee [ Kingdom Funding ]**, at ginagamit ng bank account (ACH) gift ang **Flat Rate [ Kingdom Funding ACH ]** at **Transaction Fee [ Kingdom Funding ACH ]**. Ibinubuod ito ng help text sa ilalim ng mga field: "Leave the ACH fields empty to charge the card fee, or enter 0 for no fee."
+
+- **Walang laman** (ang default) -- ginagamit ng bahaging iyon ng bank fee ang card value, na ipinapakitang kulay-abo sa walang lamang field. Bawat ACH field ay bumabalik sa sarili nitong default, kaya maaari mong itakda ang percentage lamang at panatilihin ang card flat rate.
+- **0** -- walang bayad para sa bahaging iyon. Maglagay ng 0 sa parehong ACH field para hindi singilin ng bayad ang bank gift.
+- **Anumang ibang value** -- ginagamit para sa bank gift sa halip na card value.
+
+Ginagamit ng bank fee ang parehong formula ng card fee, kaya natatanggap ng simbahan ang buong regalo. Halimbawa, kapag ang **Transaction Fee [ Kingdom Funding ACH ]** ay 3 at ang **Flat Rate [ Kingdom Funding ACH ]** ay 0, hihingian ng 3.09 ang 100.00 na bank gift. Sa giving form, sinusunod ng fee ang pagpili ng donor na **Card** / **Bank (ACH)** at muling kinukuwenta kapag pinalitan nila ito.
 
 :::info
 Kapag binago mo ang **Currency**, muling pinupunan ang mga card fee field ng karaniwang rate ng provider para sa currency na iyon, pero kung hindi mo pa kailanman na-save ang sarili mong halaga lamang. Nananatili ang mga rate na na-save mo.

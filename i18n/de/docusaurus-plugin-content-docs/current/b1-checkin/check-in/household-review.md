@@ -32,7 +32,7 @@ Der Bildschirm trägt den Titel **Wer checkt ein?** mit einer Schrittanzeige **S
 - Einer **Zusammenfassung der aktuellen Gruppenzuweisungen** (als kleine Chips unter dem Namen, wenn die Karte eingeklappt ist)
 - Einem Abzeichen **Bereits eingecheckt**, falls die Person heute bereits für diesen Gottesdienst eingecheckt wurde
 - Einem gelben **Warnabzeichen** mit ihren **Notizen für Namensschild** (Allergien oder andere Hinweise), sofern welche hinterlegt sind
-- Einem **Stiftsymbol** an [manuellen Stationen](../getting-started/admin-settings.md#self-service-and-manned-stations) für [das Bearbeiten des Profils der Person](#editing-a-profile-manned-stations)
+- Einem **Stiftsymbol** an [Stationen im Modus Assisted Check-in](../getting-started/admin-settings.md#self-service-and-manned-stations) für [das Bearbeiten des Profils der Person](#editing-a-profile-manned-stations)
 - Einem Pfeil zum **Ausklappen/Einklappen** auf der rechten Seite
 
 Eine Karte erhält einen farbigen Balken am linken Rand, sobald die Person mindestens eine Gruppe ausgewählt hat. Ist der Haushalt ohne Mitglieder geladen, zeigt der Bildschirm **Keine Haushaltsmitglieder gefunden**.
@@ -53,9 +53,9 @@ Die ausgeklappte Karte zeigt außerdem die Chips **Mitglied**, **Gast** und **Eh
 
 Tippen Sie erneut auf die Karte des Mitglieds, um sie einzuklappen.
 
-## Profil bearbeiten (manuelle Stationen) {#editing-a-profile-manned-stations}
+## Profil bearbeiten (Stationen im Modus Assisted Check-in) {#editing-a-profile-manned-stations}
 
-An einer Station im [Modus für manuelle Stationen](../getting-started/admin-settings.md#self-service-and-manned-stations) hat jede Mitgliedskarte ein **Stiftsymbol**. Ehrenamtliche können darauf tippen, um einen Datensatz direkt zu korrigieren, ohne B1 Admin zu öffnen:
+An einer Station im [Modus Assisted Check-in](../getting-started/admin-settings.md#self-service-and-manned-stations) hat jede Mitgliedskarte ein **Stiftsymbol** (außer an einer [registrierten Station](../getting-started/admin-settings.md#registering-a-managed-station), die keine Profile bearbeiten kann). Ehrenamtliche können darauf tippen, um einen Datensatz direkt zu korrigieren, ohne B1 Admin zu öffnen:
 
 1. Tippen Sie auf den **Stift** an der Karte des Mitglieds. Das Fenster **Profil bearbeiten** lädt die aktuellen Angaben der Person.
 2. Ändern Sie einen der Werte **Vorname**, **Nachname**, **Geburtsdatum** (im Format `JJJJ-MM-TT`), **Mobiltelefon**, **E-Mail** oder **Notizen für Namensschild**.

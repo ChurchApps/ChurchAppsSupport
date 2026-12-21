@@ -60,7 +60,8 @@ description: "B1 Checkin कियोस्क पर फ़ोन के अं
 
 - **Scan code** -- उन परिवारों के लिए जो पहले ही [अपने फ़ोन पर चेक इन](./scanning-codes.md) कर चुके हैं और जिन्हें लेबल प्रिंट करने हैं।
 - **Register as guest** -- तब दिखता है जब चर्च ने QR अतिथि पंजीकरण चालू किया हो (नीचे देखें)।
-- **Check out** -- केवल [manned स्टेशनों](../getting-started/admin-settings.md#self-service-and-manned-stations) पर दिखता है; [चेक-आउट प्रवाह](./checking-out.md) खोलता है।
+- **Check out** -- केवल [Assisted Check-in स्टेशनों](../getting-started/admin-settings.md#self-service-and-manned-stations) पर दिखता है; [चेक-आउट प्रवाह](./checking-out.md) खोलता है। Checkout स्टेशन इस स्क्रीन के बजाय चेक-आउट कीपैड पर खुलता है।
+- **Arrival list** -- केवल Assisted Check-in स्टेशनों पर दिखता है; उन परिवारों के लिए फ़ोन अंकों की प्रतीक्षा सूची, जो किओस्क ऑफ़लाइन रहने के दौरान पहुँचते हैं। देखें [आउटेज के दौरान प्रतीक्षा सूची रखना](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage)।
 
 यदि कियोस्क इस स्क्रीन पर बिना छुए पर्याप्त देर रहे, तो चर्च की [idle screen](../getting-started/kiosk-display.md#idle-screen) स्लाइडशो शुरू होता है (जब एक कॉन्फ़िगर हो)। कीपैड पर लौटने के लिए कहीं भी टैप करें।
 
@@ -71,7 +72,7 @@ description: "B1 Checkin कियोस्क पर फ़ोन के अं
 1. **Register as guest** टैप करें। एक विंडो खुलती है जिसमें एक QR कोड और संदेश **Scan to register as a guest** होता है।
 2. [अतिथि पंजीकरण फ़ॉर्म](../../b1-church/checkin/guest-registration.md) कैसे भरना है यह चुनें:
    - **अपने फ़ोन पर** -- QR कोड स्कैन करें, फ़ोन पर फ़ॉर्म भरें, और विंडो बंद करने के लिए **OK** टैप करें।
-   - **कियोस्क पर** -- उसी फ़ॉर्म को टैबलेट पर ही खोलने के लिए **Register here** टैप करें। उसे भरें और **Register** टैप करें, फिर खोज स्क्रीन पर लौटने के लिए **Done** (या बैक तीर) टैप करें।
+   - **On the kiosk** -- उसी फ़ॉर्म को टैबलेट पर ही खोलने के लिए **Register here** टैप करें। उसे भरें और **Register** टैप करें, फिर लुकअप स्क्रीन पर लौटने के लिए **Done** (या बैक तीर) टैप करें। जब किओस्क वेब ब्राउज़र में चलता है, तो यह बटन **Show larger QR code** दिखाता है और फ़ॉर्म के बजाय स्कैन करने के लिए पूरी स्क्रीन पर QR कोड खोलता है।
 3. पंजीकरण के बाद, चेक इन करने के लिए नाम या फ़ोन नंबर से अपना परिवार खोजें।
 
 चर्च के स्टाफ़ इसे B1 Admin में चालू करते हैं और फ़ॉर्म के फ़ील्ड चुनते हैं; देखें [QR कोड से अतिथि पंजीकरण](../../b1-admin/attendance/check-in.md#guest-registration-via-qr-code)।

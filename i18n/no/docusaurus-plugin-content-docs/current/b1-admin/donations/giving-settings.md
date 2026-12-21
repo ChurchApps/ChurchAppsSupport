@@ -71,8 +71,19 @@ Disse satsene brukes til å beregne gebyret som vises til givere (og til betalte
 | Stripe, kun USD | **Flat Rate [ ACH ]** (prosent), **Hard limit [ ACH ]** (beløp) | 0.8 og 5 |
 | PayPal | **Flat Rate [ PayPal ]**, **Transaction Fee [ PayPal ]** | 0.30 og 2.9 |
 | Kingdom Funding | **Flat Rate [ Kingdom Funding ]**, **Transaction Fee [ Kingdom Funding ]** | 0.30 og 2.9 |
+| Kingdom Funding, bankgaver | **Flat Rate [ Kingdom Funding ACH ]**, **Transaction Fee [ Kingdom Funding ACH ]** | Tomt (bankgaver bruker kortsatsene til Kingdom Funding) |
 
-Kortgebyret beregnes slik at menigheten din får hele gaven etter at behandleren har tatt sin andel: `(gift + flat rate) / (1 − percent) − gift`. For en kortgave på 100,00 med 0,30 og 2,9 % blir giveren bedt om 3,30. ACH-gebyret er prosenten av gaven, begrenset til **Hard limit**. Hvis du har forhandlet frem satser med leverandøren din, legger du dem inn her, slik at beløpet du ber givere om, stemmer med det du faktisk belastes. Hvis du tømmer et felt, settes standardverdien tilbake.
+Kortgebyret beregnes slik at menigheten din får hele gaven etter at behandleren har tatt sin andel: `(gift + flat rate) / (1 − percent) − gift`. For en kortgave på 100,00 med 0,30 og 2,9 % blir giveren bedt om 3,30. ACH-gebyret for Stripe beregnes på samme måte ut fra ACH-prosenten (uten fast beløp), og begrenses deretter av **Hard limit**: for en bankgave på 100,00 med 0,8 % blir giveren bedt om 0,81. Hvis du har forhandlet frem satser med leverandøren din, legger du dem inn her, slik at beløpet du ber givere om, stemmer med det du faktisk belastes. Hvis du tømmer et felt, settes standardverdien tilbake.
+
+### Bankgebyr for Kingdom Funding (ACH) {#kingdom-funding-ach-fees}
+
+Med Kingdom Funding bruker kortgaver **Flat Rate [ Kingdom Funding ]** og **Transaction Fee [ Kingdom Funding ]**, mens bankkontogaver (ACH) bruker **Flat Rate [ Kingdom Funding ACH ]** og **Transaction Fee [ Kingdom Funding ACH ]**. Hjelpeteksten under feltene oppsummerer det: «Leave the ACH fields empty to charge the card fee, or enter 0 for no fee.»
+
+- **Tomt** (standard) -- den delen av bankgebyret bruker kortverdien, vist i grått i det tomme feltet. Hvert ACH-felt faller tilbake på seg selv, så du kan bare angi prosenten og beholde den faste kortsatsen.
+- **0** -- ingen gebyr for den delen. Skriv 0 i begge ACH-feltene for å ta ingen gebyr for bankgaver.
+- **Annen verdi** -- brukes for bankgaver i stedet for kortverdien.
+
+Bankgebyret bruker samme formel som kortgebyret, slik at menigheten får hele gaven. For eksempel, med **Transaction Fee [ Kingdom Funding ACH ]** på 3 og **Flat Rate [ Kingdom Funding ACH ]** på 0, blir giveren bedt om 3,09 for en bankgave på 100,00. På gaveskjemaet følger gebyret giverens valg av **Card** / **Bank (ACH)**, og beregnes på nytt når de bytter.
 
 :::info
 Endrer du **Currency**, fylles kortgebyrfeltene på nytt med leverandørens standardsatser for den valutaen, men bare hvis du aldri har lagret egne verdier. Satser du har lagret, beholdes.

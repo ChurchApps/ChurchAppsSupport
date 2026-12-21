@@ -72,7 +72,9 @@ description: "在 B1 Admin 中设置儿童签到：关联家庭、创建按年�
 
 1. 安装 **B1 Checkin 应用**——下载链接请参见[签到](../attendance/check-in.md)文章
 2. 使用具有 **Checkin** 考勤权限（或 **Edit Attendance**）的账户登录——参见[签到亭账户](../settings/roles-permissions.md#check-in-kiosk-accounts)
-3. 选择你的堂区和聚会时间
+3. 应用要求时，设置自助服务终端的**管理员 PIN**
+4. 选择你的聚会服务
+5. 在自助服务终端的[管理员设置](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations)中选择站点模式：大堂的家庭自助终端使用**自助签到**，志愿者服务台使用**协助签到**，仅用于接送的站点使用**签出**
 
 完整的详细设置步骤，请参见[签到](../attendance/check-in.md)文章。
 
@@ -104,7 +106,8 @@ description: "在 B1 Admin 中设置儿童签到：关联家庭、创建按年�
    - 考勤记录会出现在 B1 Admin 的 **People > Attendance** 中
    - 如果使用了打印机，姓名牌能正常打印
    - 该儿童在 B1 Admin 中的场次显示 **Checked In** 时间和 **Checked In By**（参见[签到详情](../attendance/recording-attendance.md#check-in-details)）
-5. 在有人值班的站点，为该儿童办理签出，并确认场次现在显示 **Checked Out** 和 **Picked Up By**。参见[签出](../../b1-checkin/check-in/checking-out.md)。
+5. 在协助签到或签出站点，为该儿童办理签出，并确认场次现在显示 **Checked Out** 和 **Picked Up By**。参见[签出](../../b1-checkin/check-in/checking-out.md)。
+6. 在 B1 Admin 中，打开 **People > Attendance**，然后点击**实时签到**。选择服务，并确认该儿童所在房间的人数和**Pickup history**标签页显示正确。你的团队将在周日通过此处监督各房间、呼叫家长并打印疏散名单。请参阅[实时签到](../attendance/live-check-in.md)。
 
 :::tip
 在正式启用之前，请先对迎宾团队的志愿者进行签到流程培训。通常只需一次简短的 5 分钟讲解即可。
@@ -120,4 +123,5 @@ description: "在 B1 Admin 中设置儿童签到：关联家庭、创建按年�
 - [创建小组](../groups/creating-groups.md)——管理你的儿童小组
 - [考勤设置](../attendance/setup.md)——配置堂区和聚会
 - [签到](../attendance/check-in.md)——签到应用的详细设置和硬件
+- [实时签到](../attendance/live-check-in.md) — 在服务期间监督各房间和接送
 - [跟踪考勤](../attendance/tracking-attendance.md)——查看签到报表

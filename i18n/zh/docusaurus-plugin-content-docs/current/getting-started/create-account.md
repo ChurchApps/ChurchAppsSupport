@@ -27,7 +27,7 @@ description: "在 B1.church 注册 ChurchApps 账户，验证电子邮件，并�
 
 1. 在网页浏览器中访问 [B1.church](https://b1.church)。
 2. 点击 **Register**（注册）按钮。
-3. 输入你的 **名字**、**姓氏** 和 **电子邮件地址**——或者，如果你的教会已启用单点登录，可点击 **Continue with Google**（使用 Google 继续）或 **Continue with Microsoft**（使用 Microsoft 继续），直接使用你现有的账号跳至第 5 步。
+3. 输入您的 **名字**、**姓氏** 和 **电子邮件地址**——或者，当显示登录按钮时，点击 **Continue with Google**（使用 Google 继续）或 **Continue with Microsoft**（使用 Microsoft 继续），直接使用您现有的账号跳至第 5 步。
 4. 为你的账号设置密码。
 5. 提交注册表单。
 

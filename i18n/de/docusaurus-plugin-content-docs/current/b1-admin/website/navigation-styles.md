@@ -39,7 +39,7 @@ Der Editor **Navigationsgestaltung** hat zwei Karten: **Kopfzeile (fest)** und *
 
 ## Die feste Navigation konfigurieren {#configuring-solid-navigation}
 
-Die feste Navigation erscheint mit einer Hintergrundfarbe hinter der Navigationsleiste. Diese Einstellungen befinden sich auf der Karte **Kopfzeile (fest)**. Jede Farbe ist optional: Solange ihr Schalter **Überschreiben** ausgeschaltet ist, behält die Navigation die normalen Farben Ihrer Website. Sie können Folgendes anpassen:
+Die feste Navigation erscheint mit einer Hintergrundfarbe hinter der Navigationsleiste. Diese Einstellungen befinden sich auf der Karte **Kopfzeile (fest)**. Jede Farbe ist optional: Solange ihr Schalter **Überschreiben** ausgeschaltet ist, behält die Navigation die normalen Farben Ihrer Website. Eine Farbe, die Sie hier einschalten, hat Vorrang vor dem Menü-Styling, das eine [Website-Sammlung](./site-templates.md#website-collections) in Ihr Custom CSS einfügt, einschließlich Menüsymbol, Logotext und Anmeldelink. Sie können Folgendes anpassen:
 
 ### Hintergrundfarbe {#background-color}
 

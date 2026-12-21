@@ -37,7 +37,7 @@ Toque em uma pílula de tom para abrir a ficha da música. É a mesma ficha que 
 
 - O título da música, com o artista logo abaixo.
 - **Sequence** -- a ordem das partes do arranjo (por exemplo "Intro, Verse 1, Chorus, Verse 2, Chorus, Bridge, Chorus"), quando definida.
-- **Key Signature** -- uma linha de pílulas com os doze tons (C, C#, D, D#, E, F, F#, G, G#, A, A#, B), com o tom do próprio arranjo selecionado. Toque em outro tom para transpor todos os acordes da letra na hora -- útil quando seu instrumento ou sua voz precisa de um tom diferente do planejado. Aparece somente quando a música tem letra e um tom conhecido.
+- **Key Signature** -- uma linha de pílulas com os doze tons, escritos do jeito que os músicos costumam escrevê-los (C, Db, D, Eb, E, F, F#, G, Ab, A, Bb, B), com o tom do próprio arranjo selecionado. Para uma música em tom menor, as pílulas são tons menores (Cm, C#m, Dm ... Bbm, Bm). Toque em outro tom para transpor todos os acordes da letra na hora; tons com bemol mostram nomes de acordes com bemol (Bb, Eb) em vez de sustenidos, e acordes estendidos como **C6/9** também são transpostos -- útil quando seu instrumento ou sua voz precisa de um tom diferente do planejado. Aparece somente quando a música tem letra e um tom conhecido.
 - **Lyrics** -- as palavras com os acordes escritos acima delas.
 - **Files** -- PDFs de cifras que o líder de louvor enviou para este arranjo, links adicionados a este tom (um link para um arquivo de áudio toca dentro da própria ficha) e, quando a música está conectada ao PraiseCharts, os produtos do PraiseCharts disponíveis neste tom. Toque em um para abri-lo ou baixá-lo.
 - **Audio Tracks** -- gravações de ensaio enviadas para o arranjo, cada uma com o seu próprio player.

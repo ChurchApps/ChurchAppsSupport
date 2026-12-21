@@ -33,6 +33,12 @@ Quando um membro envia uma alteração de perfil, ela aparece como uma tarefa at
 2. Clique em **Meu trabalho**.
 3. Clique na aba **Atribuídas aos meus grupos**, em Tarefas.
 
+## Notificação quando uma solicitação chega {#request-notification}
+
+Quando um membro envia uma alteração de perfil, cada membro do Grupo de Aprovação do Diretório (exceto quem enviou) recebe imediatamente uma notificação no B1 e um e-mail, a menos que as suas [preferências de notificação](../../b1-church/getting-started/notification-preferences.md) desativem esse e-mail. Ambos dizem "Uma solicitação de alteração de perfil está aguardando a sua revisão." e o link **Ver detalhes** no e-mail abre a tarefa no B1 Admin.
+
+Os revisores recebem uma notificação cada vez que o membro salva, mesmo que o salvamento contenha várias alterações. Se o membro já tiver uma solicitação de alteração de perfil sobre si mesmo aguardando revisão, nenhuma nova notificação é enviada; a nova solicitação ainda aparece na lista de tarefas.
+
 ## Revisando e aprovando uma solicitação {#reviewing-and-approving-a-request}
 
 1. Clique na tarefa de alteração de perfil para abri-la. O título é *Alterações de perfil de* seguido do nome da pessoa.
@@ -71,7 +77,7 @@ Se a sua igreja quiser que as alterações de perfil exijam aprovação, é prec
 3. Em **Grupo de aprovação do diretório**, selecione o grupo cujos membros devem revisar as solicitações de alteração de perfil.
 4. Clique em **Salvar**.
 
-Qualquer membro desse grupo verá as solicitações de alteração de perfil recebidas em **Atribuídas aos meus grupos**, no Painel.
+Qualquer membro desse grupo verá as solicitações de alteração de perfil recebidas em **Atribuídas aos meus grupos** no seu Painel, e é notificado quando uma chega (veja [Notificação quando uma solicitação chega](#request-notification)).
 
 O mesmo Grupo de aprovação do diretório também revisa as **solicitações de exclusão de conta** -- veja [Revisando solicitações de exclusão de conta](./account-deletion.md).
 

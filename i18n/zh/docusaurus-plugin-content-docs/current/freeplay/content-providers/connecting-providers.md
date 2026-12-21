@@ -41,7 +41,7 @@ description: "使用二维码、一次性代码，或完全无需登录，将 Fr
 |---|---|
 | **Lessons.church**、**Bible Project**、**Jesus Film Project** | 无需登录。选择卡片后即可立即连接 |
 | **SignPresenter**、**B1.Church** | 扫描二维码或访问网址，然后输入电视上显示的短代码 |
-| **Dropbox**、**OneDrive**、**GO! Curriculum** | 扫描二维码，并在手机上登录您的账户。无需输入代码 |
+| **Dropbox**、**Google Drive**、**OneDrive**、**GO! Curriculum** | 扫描二维码，并在手机上登录您的账户。无需输入代码 |
 
 ## 无需验证即可连接
 
@@ -67,11 +67,11 @@ SignPresenter 与 B1.Church 使用设备流程，类似于您在电视上登录�
 
 ## 手机登录（仅限二维码） {#phone-sign-in-qr-code-only}
 
-**Dropbox**、**OneDrive** 与 **GO! Curriculum** 使用二维码登录，无需输入代码：
+**Dropbox**、**Google Drive**、**OneDrive** 与 **GO! Curriculum** 使用二维码登录，无需输入代码：
 
 1. 在**提供方**页面上选择提供方卡片
 2. FreePlay 会显示**连接到**页面，其中包含提供方名称与二维码：**用手机扫描二维码以授权访问。您批准后，电视将自动连接。**
-3. 用手机扫描二维码，并使用该提供方的账户登录（您的 Dropbox 账户、OneDrive 所用的 Microsoft 账户，或 GO! Curriculum 所用的 gocurriculum.com 账户）
+3. 用手机扫描二维码，并使用该提供方的账户登录（您的 Dropbox 账户、用于 Google Drive 的 Google 账户、OneDrive 所用的 Microsoft 账户，或 GO! Curriculum 所用的 gocurriculum.com 账户）
 4. 批准访问。电视会显示**正在连接...**，然后显示**已连接！**，并打开内容浏览器
 
 **代码将在 N 分钟后过期**显示您完成登录的剩余时间。若登录被拒绝或时间用完，页面会说明原因（例如**授权会话已过期，请重试。**），并提供**重试**选项。选择**取消**即可返回**提供方**页面。

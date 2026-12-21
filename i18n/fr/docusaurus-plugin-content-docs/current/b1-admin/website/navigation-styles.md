@@ -39,7 +39,7 @@ L'éditeur **Style de navigation** comporte deux cartes : **En-tête (plein)** e
 
 ## Configurer la navigation pleine {#configuring-solid-navigation}
 
-La navigation pleine apparaît avec une couleur d'arrière-plan derrière la barre de navigation. Ces réglages se trouvent dans la carte **En-tête (plein)**. Chaque couleur est facultative : tant que son commutateur **Remplacer** est désactivé, la navigation conserve les couleurs normales de votre site. Vous pouvez personnaliser :
+La navigation pleine apparaît avec une couleur d'arrière-plan derrière la barre de navigation. Ces réglages se trouvent dans la carte **En-tête (plein)**. Chaque couleur est facultative : tant que son commutateur **Remplacer** est désactivé, la navigation conserve les couleurs normales de votre site. Une couleur activée ici a priorité sur le style de menu qu'une [collection de site web](./site-templates.md#website-collections) ajoute à votre CSS personnalisé, y compris l'icône de menu, le texte du logo et le lien de connexion. Vous pouvez personnaliser :
 
 ### Couleur d'arrière-plan {#background-color}
 

@@ -16,7 +16,7 @@ description: "B1 Admin 페이지 편집기의 모든 요소와 각 설정: 레�
 
 - 편집기를 열려면 **Edit Content**(콘텐츠 편집)(content.edit) 권한이 필요합니다
 - 요소를 추가, 선택, 이동, 스타일 지정하는 방법은 먼저 [페이지 편집기 사용하기](./page-editor.md)를 읽으세요
-- 사용할 사진과 문서는 [파일](./files.md)에서 업로드하세요. 아래의 **Select Photo**(사진 선택) 버튼이 같은 갤러리를 엽니다
+- 사용할 사진과 문서는 [파일](./files.md)에서 업로드하세요. 아래의 **Select Photo**(사진 선택) 버튼이 같은 갤러리를 엽니다. **Stock Photos** 탭에서는 무료 Pexels 사진을 검색할 수 있고, **Website templates · AI-generated images** 아래에서는 [사이트 템플릿](./site-templates.md)이 사용하는 AI 생성 사진 12장을 볼 수 있습니다(검색어를 입력하면 이 목록도 좁혀집니다). 검색한 사진이나 템플릿 사진을 고르면 먼저 자를 수 있도록 자르기 도구가 열립니다.
 
 </div>
 

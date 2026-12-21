@@ -61,6 +61,8 @@ For each recipient it saves a row in `notifications` and calls `attemptDeliveryW
 
 **Card assignments.** When a workflow card gets a new assignee who is a person, `WorkflowHelper` passes `emailImmediate` with a rendered "Card assigned" email, so it doesn't wait for the digest. The person's `tasks` preferences still apply. If the email can't be built, the plain notification goes out instead.
 
+**Approval-group requests.** A new Open `directoryUpdate` task saved through `POST /doing/tasks?type=directoryUpdate` calls `DirectoryUpdateHelper.notifyReviewers`, which notifies every member of the church's `directoryApprovalGroupId` group except the task's creator, with `emailImmediate` and the fixed text "A profile change request is waiting for your review." (never the member-supplied task title, which would become the email subject) linking to `/serving/tasks/:id` in B1Admin. One notification goes out per save, and none when the submitting member already has an Open `directoryUpdate` task about themselves. Photo tasks created from an SSO login (`sso.photoSubmitted`) don't notify. Account deletion requests notify the same group through `AccountDeletionHelper.notifyReviewers`.
+
 ## Channel escalation chain
 
 Delivery starts at a level (0 by default, or higher for reminders/explicit sends) and only proceeds to the next channel if the previous one didn't succeed. Each level is gated by `PreferenceGateHelper` before anything is attempted.

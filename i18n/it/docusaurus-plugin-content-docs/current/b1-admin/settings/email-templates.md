@@ -29,8 +29,16 @@ I Modelli di email ti permettono di salvare contenuti di email riutilizzabili �
 1. Fai clic su **Nuovo modello**.
 2. Inserisci un **Nome modello** per identificarlo nell'elenco, e scegli una **Categoria** (Generale, Eventi, Gruppi, Donazioni, Benvenuto oppure Testo) per organizzare i modelli. Scegli **Testo** per creare invece un modello di messaggio di testo (vedi [Modelli di testo](#text-templates) più sotto).
 3. Inserisci la riga **Oggetto**.
-4. Scrivi il **Corpo** usando l'editor di testo formattato.
+4. Scrivi il **Corpo** usando l'editor di testo formattato. La casella del corpo è alta 400 pixel.
 5. Fai clic su **Salva**.
+
+## HTML personalizzato {#custom-html}
+
+Per incollare un'email progettata (ad esempio, una creata con un altro strumento di posta, con tabelle, immagini o sezioni colorate), fai clic sul pulsante **Sorgente HTML** (l'icona del codice alla fine della barra degli strumenti dell'editor), sostituisci il sorgente con il tuo HTML e fai clic di nuovo sul pulsante (**Editor visuale**) per tornare indietro. La vista sorgente usa i colori di B1 Admin, quindi è leggibile anche in modalità scura.
+
+Se l'HTML usa qualcosa che l'editor visuale non può modificare senza perdere parte del design -- tabelle, immagini, un foglio di stile o colori di sfondo e spaziature di intere sezioni -- B1 lo mantiene esattamente come è scritto. Invece del corpo modificabile vedi un'anteprima del design con la nota *Questa email usa HTML personalizzato. Usa Sorgente HTML per modificarla.*, e i pulsanti di formattazione sono disattivati. Apporta le modifiche in **Sorgente HTML**. I chip dei campi unione funzionano ancora lì: fai clic nel sorgente dove vuoi il campo, poi fai clic sul chip.
+
+L'HTML più semplice resta modificabile nell'editor visuale, e colori, dimensioni e font del testo vengono mantenuti quando riapri un modello salvato. La finestra Invia email per [inviare un'email a un gruppo](../groups/group-members.md#emailing-group-members) mantiene allo stesso modo i design HTML personalizzati.
 
 ## Campi unione {#merge-fields}
 

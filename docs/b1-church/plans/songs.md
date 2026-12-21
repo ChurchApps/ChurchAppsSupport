@@ -37,7 +37,7 @@ Tap a key pill to open the song sheet. It is the same sheet that opens when you 
 
 - The song's title, with the artist underneath.
 - **Sequence** -- the order of the arrangement's parts (for example "Intro, Verse 1, Chorus, Verse 2, Chorus, Bridge, Chorus"), when one is set.
-- **Key Signature** -- a row of pills for all twelve keys (C, C#, D, D#, E, F, F#, G, G#, A, A#, B), with the arrangement's own key selected. Tap another key to transpose every chord in the lyrics on the fly -- useful when your instrument or voice needs a different key than the one planned. Shown only when the song has lyrics and a known key.
+- **Key Signature** -- a row of pills for all twelve keys, written the way musicians usually write them (C, Db, D, Eb, E, F, F#, G, Ab, A, Bb, B), with the arrangement's own key selected. For a song in a minor key the pills are minor keys instead (Cm, C#m, Dm ... Bbm, Bm). Tap another key to transpose every chord in the lyrics on the fly; flat keys show flat chord names (Bb, Eb) rather than sharps, and extended chords such as **C6/9** move too -- useful when your instrument or voice needs a different key than the one planned. Shown only when the song has lyrics and a known key.
 - **Lyrics** -- the words with the chords written above them.
 - **Files** -- chord chart PDFs your worship leader uploaded for this arrangement, links added to this key (a link to an audio file plays right in the sheet), and, when the song is connected to PraiseCharts, the PraiseCharts products available in this key. Tap one to open or download it.
 - **Audio Tracks** -- rehearsal recordings uploaded for the arrangement, each with its own player.

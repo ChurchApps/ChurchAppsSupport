@@ -159,6 +159,8 @@ POST /membership/oauth/token
 | `GET /membership/oauth/connections` | JWT | 列出调用者自己的有效连接（关联客户端名称和权限范围） |
 | `DELETE /membership/oauth/connections/:id` | JWT | 通过 OAuth 令牌 ID 撤销连接——令牌将在下一次请求时失效 |
 
+这两个端点都需要 **Edit Church Settings** 或 **Server.Admin** 权限。
+
 列表会自动排除已过期的令牌。
 
 ## 权限范围与同意
@@ -201,6 +203,24 @@ Content-Type: application/json
 - 每个 IP 每小时最多允许 20 次注册。
 
 在 B1Admin 的同意页面上，自行注册的客户端会显示一条通知，说明其为自行注册，其权限永远不会超过用户自己的 B1 账户，并且可以在**设置 → 开发者 → 已连接应用**中断开连接。
+
+### 服务器管理员授权 {#server-admin-delegation}
+
+默认情况下，即使授权范围涵盖全部内容（同意页面标注为 "此教会中您的所有权限"），连接也从不携带用户的 **Server.Admin** 权限。服务器管理员可以明确选择授权。同意页面会显示一个 **Grant full server admin access**（授予完整服务器管理员权限）复选框，并附带警告：它 "覆盖上述权限"，并允许该应用 "执行服务器范围的操作，包括影响其他教会的更改"。只有同时满足以下全部条件时才会显示该选项：
+
+- 客户端是自行注册的（动态客户端注册），且请求使用 PKCE `S256`，
+- `redirect_uri` 是该客户端已注册的 URI 之一，并且
+- 已登录用户具有 **Server.Admin** 权限。
+
+勾选该选项会向 `POST /membership/oauth/authorize` 提交 `delegate_admin: true`。API 会重新检查相同条件，若不满足则返回 `403 access_denied`。客户端无法自行请求此权限：请求的 `scope` 中若包含 `admin:full` 值，将被以 `invalid_scope` 拒绝。
+
+已授权的授予：
+
+- 报告 `scope: "admin:full"`，并携带用户在该教会中的全部权限以及全局 **Server.Admin** 权限，不进行范围过滤；
+- 签发的访问令牌有效期最长为 15 分钟（`expires_in` ≤ 900），因此客户端需要频繁刷新；
+- 在每次授权码交换和刷新时都会重新读取用户的全局角色。一旦用户不再是服务器管理员，交换或刷新将以 `invalid_grant` 失败，用户必须重新连接。
+
+若授权调用因任何原因失败，同意页面会显示 "Authorization failed. Restart the connection and try again."（授权失败。请重新开始连接并重试。）
 
 ## SDK 支持 {#sdk-support}
 

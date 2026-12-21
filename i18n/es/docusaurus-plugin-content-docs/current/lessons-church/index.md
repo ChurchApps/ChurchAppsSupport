@@ -19,7 +19,7 @@ Con Lessons.church, tu iglesia puede:
 - **Configurar aulas** -- Crea aulas que coincidan con la estructura de tu ministerio (por ejemplo, preescolar, primaria, jóvenes o adultos) y vincúlalas con equipos y grupos de B1.
 - **Programar lecciones** -- Asigna lecciones específicas a tus aulas en las fechas que necesites, desde la biblioteca o desde un proveedor externo.
 - **Personalizar para tus necesidades** -- Quita o reordena secciones, roles y acciones para un aula o para todas.
-- **Presentar a las clases** -- Reproduce los videos y las diapositivas de una lección a pantalla completa con **Iniciar lección**, sigue el guion en la aplicación B1, o imprímelo.
+- **Presentar a las clases** -- Reproduce los videos y las diapositivas de una lección a pantalla completa con **Reproducir en el navegador**, sigue el guion en la aplicación B1, o imprímelo.
 - **Publicar currículo** -- Los proveedores de contenido administran programas, estudios, lecciones, lugares, archivos, complementos y planes anuales en el área de administración, o publican a través del Formato Abierto de Lección.
 
 ## Cómo se organiza el contenido {#how-content-is-organized}
@@ -37,7 +37,7 @@ Lessons.church funciona con otras herramientas de ChurchApps para ayudarte a ent
 
 - **B1.church** -- Los voluntarios abren la lección de su aula desde la pestaña **Lecciones** de la aplicación B1, y los padres ven el contenido para llevar a casa de los grupos vinculados. Las iglesias que usan planes de servicio programan lecciones en B1 Admin.
 - **FreeShow** -- Usa el software de presentación FreeShow para mostrar el contenido de las lecciones en pantalla.
-- **[FreePlay](https://freeplay.church)** -- Muestra lecciones directamente en un televisor con la aplicación FreePlay para Android TV, Fire TV y Apple TV.
+- **[FreePlay](https://freeplay.church)** -- Muestra lecciones directamente en un televisor con la aplicación FreePlay para Android TV, Fire TV y Apple TV. **Buscar en FreePlay** en cada página de estudio y de lección muestra qué seleccionar en el TV.
 - **Señalización digital** -- Cada aula tiene una URL de feed de lista de reproducción para software de señalización como SignPresenter.
 
 ## Secciones de documentación {#documentation-sections}

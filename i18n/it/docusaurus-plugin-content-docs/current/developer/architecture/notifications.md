@@ -61,6 +61,8 @@ Per ogni destinatario salva una riga in `notifications` e chiama `attemptDeliver
 
 **Assegnazioni di schede.** Quando una scheda del flusso di lavoro riceve un nuovo assegnatario che è una persona, `WorkflowHelper` passa `emailImmediate` con un'email "Scheda assegnata" generata, così non attende il riepilogo. Si applicano comunque le preferenze `tasks` della persona. Se non è possibile generare l'email, viene inviata la notifica semplice.
 
+**Richieste del gruppo di approvazione.** Una nuova attività `directoryUpdate` con stato Open salvata tramite `POST /doing/tasks?type=directoryUpdate` chiama `DirectoryUpdateHelper.notifyReviewers`, che notifica ogni membro del gruppo `directoryApprovalGroupId` della chiesa, eccetto il creatore dell'attività, con `emailImmediate` e il testo fisso "A profile change request is waiting for your review." (mai il titolo dell'attività fornito dal membro, che diventerebbe l'oggetto dell'email) con un link a `/serving/tasks/:id` in B1Admin. Si invia una notifica per ogni salvataggio, e nessuna quando il membro che invia ha già un'attività `directoryUpdate` aperta su se stesso. Le attività foto create da un accesso SSO (`sso.photoSubmitted`) non inviano notifiche. Le richieste di eliminazione dell'account notificano lo stesso gruppo tramite `AccountDeletionHelper.notifyReviewers`.
+
 ## Catena di escalation dei canali {#channel-escalation-chain}
 
 La consegna parte da un livello (0 di default, o più alto per i promemoria e per gli invii espliciti) e passa al canale successivo solo se il precedente non è riuscito. Ogni livello è filtrato da `PreferenceGateHelper` prima che venga tentato qualcosa.

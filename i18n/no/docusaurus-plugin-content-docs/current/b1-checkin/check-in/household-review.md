@@ -32,7 +32,7 @@ Skjermen har tittelen **Who's checking in?** med en fremdriftsindikator **Find /
 - Et **sammendrag av gjeldende gruppetilordninger** (vist som små brikker under navnet når kortet er skjult)
 - Et merke **Allerede innsjekket** hvis vedkommende allerede er sjekket inn for denne tjenesten i dag
 - Et gult **varselmerke** som viser vedkommendes **merknader for navnelapp** (allergier eller andre varsler) når det finnes noen
-- Et **blyantikon** på [betjente stasjoner](../getting-started/admin-settings.md#self-service-and-manned-stations) for å [redigere personens profil](#editing-a-profile-manned-stations)
+- En **blyantikon** på [Assisted Check-in-stasjoner](../getting-started/admin-settings.md#self-service-and-manned-stations) for å [redigere personens profil](#editing-a-profile-manned-stations)
 - En **pil for å utvide/skjule** på høyre side
 
 Et kort får en farget stripe langs venstre kant når personen har minst én gruppe valgt. Hvis husstanden lastes uten noen i den, viser skjermen **No household members found**.
@@ -53,9 +53,9 @@ Det utvidede kortet viser også brikkene **Medlem**, **Gjest** og **Frivillig**.
 
 Trykk på medlemmets kort igjen for å skjule det.
 
-## Redigere en profil (betjente stasjoner) {#editing-a-profile-manned-stations}
+## Redigere en profil (Assisted Check-in-stasjoner) {#editing-a-profile-manned-stations}
 
-På en stasjon i [modus for betjent stasjon](../getting-started/admin-settings.md#self-service-and-manned-stations) har hvert medlemskort et **blyantikon**. En frivillig kan trykke på det for å rette en post med en gang uten å åpne B1 Admin:
+På en stasjon i [Assisted Check-in-modus](../getting-started/admin-settings.md#self-service-and-manned-stations) har hvert medlemskort et **blyantikon** (unntatt på en [registrert stasjon](../getting-started/admin-settings.md#registering-a-managed-station), som ikke kan redigere profiler). En frivillig kan trykke på det for å rette en post med en gang uten å åpne B1 Admin:
 
 1. Trykk på **blyanten** på medlemmets kort. Vinduet **Edit Profile** laster personens gjeldende opplysninger.
 2. Endre et av feltene **First Name**, **Last Name**, **Birth Date** (angitt som `YYYY-MM-DD`), **Mobile Phone**, **Email** eller **Name Tag Notes**.

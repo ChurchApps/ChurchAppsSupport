@@ -33,24 +33,29 @@ Innhold er organisert fra bredest til mest spesifikt:
 For å utforske programmer:
 
 1. Besøk Lessons.church-hjemmesiden.
-2. Bla gjennom radene **Available Programs**, eller bruk aldersbildene i banneret for å hoppe til ett av dem.
+2. Bla ned til radene **Available Programs**. For å avgrense etter alder i stedet, klikk på en aldersgruppelenke under søkeboksen på forsiden.
 3. Klikk på **Learn More** for et program, eller på en av studieminiatyrene i det.
 
 Hver programside inkluderer:
 
-- **Navn og en beskrivelse på én linje** øverst, med programmets bilde.
+- **Aldersgruppe, navn og en beskrivelse på én linje** øverst, med programmets bilde.
 - **Watch Trailer** -- Programmer som har en forhåndsvisningsvideo, viser denne knappen. Klikk på den for å spille av traileren i et popup-vindu; klikk på **Close** for å gå tilbake.
-- **Studier** -- Den fullstendige beskrivelsen av programmet, etterfulgt av studiene. Programmer som organiserer studiene i kategorier, viser en rad med faner: **All** pluss én fane per kategori, i alfabetisk rekkefølge. Klikk på en fane for å filtrere; studiene i en kategori vises i den rekkefølgen leverandøren har satt.
+- **Beskrivelse** -- Programmets fullstendige beskrivelse, under banneret.
+- **Studier** -- Programmets studier. Programmer som organiserer studiene i kategorier, viser en rad med faner: **All** pluss én fane per kategori, i alfabetisk rekkefølge. Klikk på en fane for å filtrere; studiene i en kategori vises i den rekkefølgen leverandøren har satt.
 
-Hvert studiekort viser bildet, hvor lang tid det går (**1 Week**, **4 Weeks** og så videre, én uke per leksjon), navnet og starten på beskrivelsen. Klikk på kortet for å åpne studiet.
+Hvert studiekort viser bildet, navnet, hvor mange leksjoner det har (for eksempel **4 lessons**), og den korte beskrivelsen. Klikk på kortet for å åpne studiet.
 
 ## Bla gjennom studier
 
 Fra en programside:
 
-1. Klikk på et studiekort. Studiesiden viser programnavnet som en brødsmulelenke over studienavnet.
-2. Les studiebeskrivelsen under **Lessons**, og bla gjennom leksjonskortene. Leksjonene vises i undervisningsrekkefølge.
-3. Hvert leksjonskort viser leksjonens bilde, det korte navnet (for eksempel «Lesson 3»), tittelen og starten på beskrivelsen. Klikk på **SEE MORE** eller hvor som helst på kortet for å åpne leksjonen.
+1. Klikk på et studiekort. Studiesiden viser programnavnet som en brødsmulelenke over studienavnet, med studiets bilde.
+2. Under navnet finnes knapper for studiet:
+   - **Find in FreePlay** -- Veiledning for å finne dette studiet i FreePlay TV-appen. Se [Spille leksjoner på en TV](./index.md#playing-lessons-on-a-tv).
+   - **Plan in B1** -- Viser hvordan du planlegger denne læreplanen i B1 Admin. Se [Leksjonshodet](./viewing-lessons.md#the-lesson-header).
+   - **Copy link** -- Kopierer sidens adresse.
+3. Les studiebeskrivelsen, og bla deretter gjennom listen over leksjoner. Leksjonene vises i undervisningsrekkefølge.
+4. Hver leksjonsrad viser leksjonens bilde, det korte navnet (for eksempel «Lesson 3»), tittelen og beskrivelsen. Klikk på en rad for å åpne leksjonen.
 
 Herfra kan du klikke inn i en hvilken som helst leksjon for å se det fullstendige innholdet, inkludert seksjoner, roller og nedlastbart materiell. Se [Se leksjoner](./viewing-lessons.md) for en detaljert gjennomgang.
 

@@ -1,6 +1,6 @@
 ---
 title: "Innholdsleverandører"
-description: "Bla gjennom og last ned leksjonsmateriell, videoer og bilder fra Lessons.church, Dropbox, OneDrive og andre leverandører i FreePlay TV-appen."
+description: "Bla gjennom og last ned leksjonsmateriell, videoer og bilder fra Lessons.church, Dropbox, Google Drive, OneDrive og andre leverandører i FreePlay TV-appen."
 ---
 
 # Innholdsleverandører
@@ -20,6 +20,7 @@ FreePlay inkluderer for øyeblikket følgende leverandører:
 - **B1.Church** - Gjeldende gudstjenesteplan fra ditt eget B1 Admin-oppsett. Kobler til med en QR-kode og en kort kode, og kan levere **Dagens plan** -- se [Spille dagens plan](../plan-mode/playing-todays-plan.md)
 - **Bible Project** - Videoer og ressurser som utforsker Bibelen. Ingen innlogging nødvendig
 - **Dropbox** - Bla gjennom og spill bilder og videoer fra din egen Dropbox. Logg inn fra telefonen din
+- **Google Drive** - Bla gjennom og spill av bilder, videoer og lyd fra din egen Google Drive (Google Docs-, Sheets- og Slides-filer vises ikke). Logg inn med din Google-konto fra telefonen
 - **Jesus Film Project** - Filmer og videoklipp fra Jesus Film Project. Ingen innlogging nødvendig
 - **GO! Curriculum** - Læreplan fra gocurriculum.com, organisert etter aldersgruppe (**Barneskole** og **Førskole**), deretter samling og leksjon. Du ser bare aldersgruppene og videoene som Go-medlemskapet ditt inkluderer. Logg inn fra telefonen din
 - **OneDrive** - Bla gjennom og spill bilder, videoer og lyd fra din egen Microsoft OneDrive. Logg inn med Microsoft-kontoen din fra telefonen din
@@ -29,7 +30,7 @@ Kortene vises i denne rekkefølgen på skjermen **Leverandører**. Se [Koble til
 Du kan også legge til din egen leverandør fra en `.json`-konfigurasjonsfil med kortet **Legg til leverandør** på slutten av listen. Se [Legge til en egendefinert leverandør](./connecting-providers.md#adding-a-custom-provider).
 
 :::note
-Google Drive og FreeShow vises ikke lenger i FreePlay TV-appen. For å bruke Google Drive-innhold på TV-ene dine, koble det til i [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers), legg filene til i en spilleliste, og planlegg den spillelisten.
+FreeShow vises ikke lenger i FreePlay TV-appen.
 :::
 
 :::info

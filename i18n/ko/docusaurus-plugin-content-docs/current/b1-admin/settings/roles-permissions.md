@@ -124,6 +124,8 @@ B1 Admin은 역할에 없는 권한이 필요한 링크와 버튼을 숨깁니�
 
 **Checkin**은 이제 **(Everyone)** 행을 통해 부여되지 않습니다. 다른 권한이 있는 역할에 속해 있다고 해서 키오스크를 운영할 수 있는 것은 아닙니다. "체크인 봉사자" 같은 역할에 **Checkin**을 추가하고, 키오스크 계정을 그 역할에 넣으세요.
 
+[Live Check-in](../attendance/live-check-in.md)에서 체크인을 감독하는 직원은 **View People**과 **View Attendance** 또는 **Edit Attendance**가 필요합니다. 학부모 호출, 객실 이동, 체크인 유형 수정, 긴급 방송에는 **Edit Attendance**가 필요합니다. **Stations** 탭에서 체크인 스테이션을 등록하고 관리하려면 **Edit Church Settings**가 필요합니다.
+
 :::warning
 **Domain Admins**는 ChurchApps 계정의 모든 영역에 대해 전체 접근 권한을 가집니다. 이들의 권한은 수정하거나 제한할 수 없습니다. 가장 신뢰하는 관리자에게만 이 역할을 사용하세요.
 :::

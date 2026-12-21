@@ -32,7 +32,7 @@ A tela se chama **Quem está fazendo check-in?**, com um indicador de etapas **B
 - Um **resumo das atribuições de grupo atuais** (exibido como pequenas etiquetas abaixo do nome quando o cartão está recolhido)
 - Um distintivo **Já fez check-in** se a pessoa já tiver feito check-in neste culto hoje
 - Um **distintivo de alerta** amarelo com as **observações do crachá** (alergias ou outros avisos), quando houver alguma cadastrada
-- Um **ícone de lápis** nas [estações com atendente](../getting-started/admin-settings.md#self-service-and-manned-stations) para [editar o perfil da pessoa](#editing-a-profile-manned-stations)
+- Um **ícone de lápis** nas [estações de check-in assistido](../getting-started/admin-settings.md#self-service-and-manned-stations) para [editar o perfil da pessoa](#editing-a-profile-manned-stations)
 - Uma **seta de expandir/recolher** no lado direito
 
 Um cartão ganha uma barra colorida na borda esquerda assim que a pessoa tem pelo menos um grupo selecionado. Se a família carregar sem ninguém, a tela mostra **Nenhum membro da família encontrado**.
@@ -53,9 +53,9 @@ O cartão expandido também mostra as etiquetas **Membro**, **Visitante** e **Vo
 
 Toque novamente no cartão do membro para recolhê-lo.
 
-## Editando um perfil (estações com atendente) {#editing-a-profile-manned-stations}
+## Editando um perfil (estações de check-in assistido) {#editing-a-profile-manned-stations}
 
-Em uma estação no [modo de estação com atendente](../getting-started/admin-settings.md#self-service-and-manned-stations), cada cartão de membro tem um **ícone de lápis**. Um voluntário pode tocar nele para corrigir um registro na hora, sem abrir o B1 Admin:
+Em uma estação no [modo de check-in assistido](../getting-started/admin-settings.md#self-service-and-manned-stations), cada cartão de membro tem um **ícone de lápis** (exceto em uma [estação registrada](../getting-started/admin-settings.md#registering-a-managed-station), que não pode editar perfis). Um voluntário pode tocar nele para corrigir um registro na hora, sem abrir o B1 Admin:
 
 1. Toque no **lápis** no cartão do membro. A janela **Editar perfil** carrega os dados atuais da pessoa.
 2. Altere qualquer um dos campos **Nome**, **Sobrenome**, **Data de nascimento** (informada como `AAAA-MM-DD`), **Celular**, **E-mail** ou **Observações do crachá**.

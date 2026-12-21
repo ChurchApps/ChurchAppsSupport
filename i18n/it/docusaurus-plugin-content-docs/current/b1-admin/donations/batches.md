@@ -31,6 +31,8 @@ Quando vai su **Donazioni > Lotti**, vedrai un elenco dei tuoi lotti. Ogni riga 
 
 Sopra l'elenco, i pulsanti degli anni ti permettono di mostrare solo i lotti di un anno, oppure **Tutti** i lotti. Accanto ad essi, i pulsanti di stato **Tutti**, **Aperti** e **Chiusi** restringono l'elenco per stato. La pagina si apre su **Aperti**, così vedi i lotti ancora in lavorazione, mentre quelli conclusi sono a un clic sotto **Chiusi** o **Tutti**. Se ogni lotto è chiuso, l'elenco lo segnala e ti indirizza su **Tutti**. Un riepilogo di una riga mostra il numero di lotti, il numero di offerte e l'importo totale per i lotti visualizzati.
 
+Su un telefono, ogni lotto appare come una scheda impilata con i suoi campi etichettati (ad esempio **Donazioni** e **Totale**), e i controlli di ordinamento dell'elenco restano sopra le schede.
+
 ## Creare un nuovo lotto
 
 1. Clicca su **Aggiungi lotto** in cima alla pagina.

@@ -1,6 +1,6 @@
 ---
 title: "콘텐츠 제공자"
-description: "FreePlay TV 앱에서 Lessons.church, Dropbox, OneDrive 및 기타 제공자의 수업 자료, 동영상, 이미지를 찾아보고 다운로드하세요."
+description: "FreePlay TV 앱에서 Lessons.church, Dropbox, Google Drive, OneDrive 및 기타 제공자의 수업 자료, 동영상, 이미지를 찾아보고 다운로드하세요."
 ---
 
 # 콘텐츠 제공자
@@ -20,6 +20,7 @@ FreePlay에는 현재 다음 제공자가 포함되어 있습니다.
 - **B1.Church** - 교회의 B1 Admin 설정에 있는 현재 예배 계획. QR 코드와 짧은 코드로 연결하며, **Today's Plan**(오늘의 계획)을 제공할 수 있습니다. [오늘의 계획 재생하기](../plan-mode/playing-todays-plan.md)를 참고하세요.
 - **Bible Project** - 성경을 탐구하는 동영상과 자료. 로그인이 필요 없습니다.
 - **Dropbox** - 내 Dropbox의 이미지와 동영상을 찾아보고 재생합니다. 휴대폰에서 로그인하세요.
+- **Google Drive** - 본인의 Google Drive에 있는 이미지, 동영상, 오디오를 찾아보고 재생합니다(Google 문서, 스프레드시트, 슬라이드 파일은 표시되지 않습니다). 휴대폰에서 Google 계정으로 로그인하세요
 - **Jesus Film Project** - Jesus Film Project의 영화와 동영상 클립. 로그인이 필요 없습니다.
 - **GO! Curriculum** - gocurriculum.com의 교육 과정으로, 연령대(**Elementary**(초등)와 **Preschool**(유아))별, 그다음 컬렉션과 수업별로 정리되어 있습니다. Go 멤버십에 포함된 연령대와 동영상만 볼 수 있습니다. 휴대폰에서 로그인하세요.
 - **OneDrive** - 내 Microsoft OneDrive의 이미지, 동영상, 오디오를 찾아보고 재생합니다. 휴대폰에서 Microsoft 계정으로 로그인하세요.
@@ -29,7 +30,7 @@ FreePlay에는 현재 다음 제공자가 포함되어 있습니다.
 목록 끝의 **Add Provider**(제공자 추가) 카드에서 `.json` 설정 파일로 직접 제공자를 추가할 수도 있습니다. [사용자 지정 제공자 추가하기](./connecting-providers.md#adding-a-custom-provider)를 참고하세요.
 
 :::note
-Google Drive와 FreeShow는 더 이상 FreePlay TV 앱에 표시되지 않습니다. TV에서 Google Drive 콘텐츠를 사용하려면, [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers)에서 연결하고, 파일을 재생 목록에 추가한 다음, 그 재생 목록을 예약하세요.
+FreeShow는 더 이상 FreePlay TV 앱에 표시되지 않습니다.
 :::
 
 :::info

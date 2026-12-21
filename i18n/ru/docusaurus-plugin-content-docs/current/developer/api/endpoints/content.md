@@ -133,12 +133,12 @@ GET /content/pages/abc-church-id/tree?url=/about
 
 Базовый путь: `/content/posts`
 
-Записи блога — самостоятельные строки: `title`, `slug` (уникален в пределах церкви), `excerpt`, `content` (текст в Markdown), `authorId`, `photoUrl`, `publishDate`, `category` и `tags`. Запись считается опубликованной, когда задана дата `publishDate` и она уже наступила. Эндпоинты чтения дополняют каждую запись полем `authorName`, которое определяется по `authorId`. См. [Архитектура конструктора сайтов](../../architecture/website-builder.md#blog).
+Записи блога — самостоятельные строки: `title`, `slug` (уникален в пределах церкви), `excerpt`, `content` (текст в Markdown), `authorId`, `photoUrl`, `publishDate`, `category` и `tags`. `category` обрезается по краям при сохранении записи. Запись считается опубликованной, когда задана дата `publishDate` и она уже наступила. Эндпоинты чтения дополняют каждую запись полем `authorName`, которое определяется по `authorId`. См. [Архитектура конструктора сайтов](../../architecture/website-builder.md#blog).
 
 | Method | Path | Auth | Permission | Описание |
 |--------|------|------|------------|-------------|
-| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | Список опубликованных записей с постраничным выводом (не более 50 на страницу) |
-| GET | `/public/:churchId/categories` | Public | — | Уникальные категории среди опубликованных записей |
+| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | Список опубликованных записей с постраничным выводом (не более 50 на страницу). Повторите `category` (`?category=A&category=B`, до 50), чтобы получить записи из любой из перечисленных категорий; сравнение не учитывает пробелы в начале и в конце |
+| GET | `/public/:churchId/categories` | Public | — | Уникальные категории среди опубликованных записей, обрезанные по краям и отсортированные по алфавиту |
 | GET | `/public/:churchId/slug/:slug` | Public | — | Получить опубликованную запись по slug |
 | GET | `/rss/:churchId?siteUrl=` | Public | — | Лента RSS 2.0 опубликованных записей (ссылки формируются как `{siteUrl}/blog/{slug}`) |
 | GET | `/:id` | JWT | — | Получить запись по ID |

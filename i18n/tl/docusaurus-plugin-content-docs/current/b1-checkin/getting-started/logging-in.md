@@ -52,7 +52,7 @@ Pagkatapos ng matagumpay na login, inililista ng screen na **Select a Church** a
 - Kung ang account mo ay naka-link sa **maraming simbahan**, i-tap ang simbahang nais mong pagsilbihan ng kiosk na ito. Kapag mahigit walong simbahan, lumalabas ang kahong **Search** sa itaas ng listahan para i-filter ayon sa pangalan.
 - Kung **walang** simbahang kwalipikado, ipinapakita ng screen ang **No check-in access** -- *Your account needs the Check-in permission to run this kiosk. Ask your church admin to add it to one of your roles.* I-tap ang **Logout**, ipaidagdag ang permission, at mag-sign in muli.
 
-Kapag napili mo na ang simbahan, ilo-load ng app ang logo at mga setting ng hitsura ng simbahang iyon at bubuksan ang [services screen](../check-in/selecting-service.md). Lalabas ang logo ng iyong simbahan sa header ng lahat ng susunod na screen; tingnan ang [Kiosk Display, Idle Screen, at Wika](./kiosk-display.md).
+Kapag napili mo na ang simbahan, ilo-load ng app ang logo at mga setting ng hitsura ng simbahang iyon. Kung wala pang kiosk PIN ang tablet na ito, hihilingin ng screen na **Set Admin PIN** na gumawa ng 4-6 digit na PIN (tingnan ang [Protecting the Kiosk with a PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin)). Pagkatapos, bubuksan ng app ang [services screen](../check-in/selecting-service.md). Lalabas ang logo ng iyong simbahan sa header ng lahat ng susunod na screen; tingnan ang [Kiosk Display, Idle Screen, at Wika](./kiosk-display.md).
 
 Kung hindi ma-load ang simbahan, lalabas ang mensaheng **Couldn't load services.**; suriin ang koneksyon at i-tap muli ang simbahan.
 
@@ -61,9 +61,11 @@ Kung hindi ma-load ang simbahan, lalabas ang mensaheng **Couldn't load services.
 Pagkatapos ng unang matagumpay na login, iniimbak ng app sa tablet ang isang secure na sign-in token at ang napili mong simbahan. Hindi nito iniimbak ang iyong password. Sa mga susunod na pagbukas ng app, ipinapakita ng splash screen ang progreso nito -- **Checking for updates...**, **Logging in...**, **Loading church data...** -- at pagkatapos:
 
 - Awtomatikong ka nitong sine-sign in gamit ang naka-save na token.
-- Ibinabalik ang naka-save na simbahan at didiretso ka sa **services screen**.
+- Ibinabalik ang naka-save na simbahan at didiretso ka sa **services screen** (o sa **Set Admin PIN** muna kung walang PIN ang tablet).
 - Babalik sa screen ng **pagpili ng simbahan** kung dati kang nag-sign in pero hindi kailanman nakapili ng simbahan.
 - Babalik sa **login screen** kung hindi na valid ang naka-save na sign-in o walang koneksyon ang tablet. Kapag bumalik na ang koneksyon, kadalasang sapat na ang pagsara at muling pagbukas ng app para mag-sign in muli nang hindi nagta-type ulit.
+
+Ang tablet na [nairehistro bilang managed station](./admin-settings.md#registering-a-managed-station) ay nag-sa-sign in gamit ang pagrehistro nito bilang station sa halip na staff account. Kung nabawi na ang station sa B1 Admin, bubukas ang app sa login screen; mag-sign in gamit ang staff account at irehistro muli ang tablet kung dapat itong manatiling tumakbo bilang station.
 
 :::tip
 Dahil awtomatikong nag-lo-login ang kiosk, kailangan mo lang ilagay ang mga credential minsan sa paunang setup. Pagkatapos nito, puwede nang buksan ang tablet at handa na itong gamitin.
@@ -71,7 +73,7 @@ Dahil awtomatikong nag-lo-login ang kiosk, kailangan mo lang ilagay ang mga cred
 
 ## Admin Settings {#admin-settings}
 
-Nakatago sa likod ng logo ng header ang Admin Settings: i-tap ang **logo ng simbahan nang pitong beses** nang mabilisan at ilagay ang kiosk PIN kung may nakatakda. Mula roon, maaari mong palitan ang serbisyo o printer, itakda ang PIN, lumipat sa manned station mode, magsimula sa scanner, magpadala ng emergency broadcast, o mag-log out. Tingnan ang [Admin Settings at Kiosk PIN](./admin-settings.md) para sa bawat opsyon.
+Nakatago sa likod ng header logo ang Admin Settings: i-tap ang **church logo nang pitong beses** nang mabilisan at ilagay ang kiosk PIN kung may nakatakda. Mula roon, maaari mong piliin ang station mode (Self Check-in, Assisted Check-in, o Checkout), palitan ang serbisyo o printer, magpatakbo ng station diagnostics, palitan ang PIN, pumili ng scanner camera, magsimula sa scanner, iparehistro ang tablet bilang managed station, o mag-log out. Tingnan ang [Admin Settings at Kiosk PIN](./admin-settings.md) para sa bawat opsyon.
 
 :::warning
 Kapag nag-log out, mabubura ang naka-save na sign-in, ang napiling simbahan, at ang kiosk PIN. Kailangan mong ilagay muli ang iyong email at password para magamit ulit ang kiosk. Mag-log out lang kapag kailangan mong magpalit ng account o i-reconfigure ang kiosk.

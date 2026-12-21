@@ -108,8 +108,8 @@ Cuando las personas se registran en un [quiosco de B1 Checkin](check-in.md) o me
 |--------|---------------|
 | **Registrado** | La hora en que la persona se registró. Siempre se muestra. |
 | **Registrado por** | El adulto que registró a la familia. En el quiosco es el adulto cuyo nombre o teléfono se buscó; para el registro propio es el miembro que había iniciado sesión. En blanco cuando ningún adulto claro hizo la búsqueda (por ejemplo, cuando se buscó el nombre de un niño). |
-| **Salida registrada** | La hora en que el niño salió en una estación atendida del quiosco. |
-| **Recogido por** | El nombre elegido en la pantalla de salida del quiosco. Una anulación del personal de una recogida no autorizada aparece como "OVERRIDE:" seguido del nombre. |
+| **Salida registrada** | La hora en que el niño salió en una estación de Registro asistido o de Salida del quiosco. |
+| **Recogido por** | El nombre elegido en la pantalla de salida del quiosco. Una anulación del personal de una recogida no autorizada aparece como "OVERRIDE:" seguido del nombre y, entre corchetes, el ID de la estación o cuenta del personal que lo registró. |
 
 **Registrado por**, **Salida registrada** y **Recogido por** solo aparecen cuando al menos una persona de la sesión tiene un valor. Las personas marcadas como presentes a mano muestran un guion.
 

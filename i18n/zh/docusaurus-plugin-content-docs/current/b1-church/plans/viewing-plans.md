@@ -50,7 +50,7 @@ description: "在 B1.church 中查看您的服事计划安排，接受或拒绝�
 
 ## 一次接受多项请求 {#accepting-several-requests-at-once}
 
-当**需要您回复**中有多项安排等待时，该板块顶部会出现**全部接受**链接。点击即可一次接受所有等待中的请求。如果其中任何一项无法接受，这些项目会保留在列表中，并附带说明，例如"Accepted 2 of 3. The rest still need your reply; try again."（已接受 3 项中的 2 项。其余项目仍需您回复；请重试。）。
+当**需要您回复**中有多项安排等待时，该板块顶部会出现**全部接受**链接。点击即可一次接受所有等待中的请求。接受前，B1 会检查每个请求与您的日程，并跳过以下请求：日期落在您设定的不可服事日期内、超过该计划的报名截止时间，或与您已接受的安排（包括同一操作中接受的其他请求）时间冲突。被跳过的请求会保留在列表中，并附有说明，例如 "Accepted 2 of 3. Review the remaining requests individually."（已接受 3 项中的 2 项。请逐一查看其余请求。），随后每条请求单独一行说明原因（**Blocked out**（不可服事）、**The signup deadline has passed.**（报名截止时间已过。）或 **Overlaps another assignment**（与其他安排冲突））。如果 B1 无法检查您的日程，则不会接受任何请求，并显示 "Unable to check your schedule. Please try again."（无法检查您的日程，请重试。）
 
 ## 排班偏好 {#scheduling-preferences}
 
@@ -108,7 +108,7 @@ description: "在 B1.church 中查看您的服事计划安排，接受或拒绝�
 
 ## 接受已拒绝的安排 {#accepting-a-declined-assignment}
 
-拒绝后改变了主意？打开计划，在显示**已拒绝**标记的职位下，点击**接受**。您的状态将恢复为**已接受**。
+拒绝后改变了主意？打开计划，在显示**已拒绝**标记的职位下，点击**接受**。只要该职位仍有空缺，您的状态就会恢复为**已接受**。若队长已经安排了其他人填补您的位置，您会看到 "This position is no longer available. Please contact the team leader."（此职位已不再可用，请联系队长。），状态将保持为**已拒绝**。提醒邮件中的**接受**按钮同样适用此规则。
 
 **拒绝**和**接受**链接仅在您的礼拜时间结束之前可用 -- 此后，您无法再从计划页面更改该安排。
 

@@ -19,7 +19,7 @@ Avec Lessons.church, votre église peut :
 - **Configurer des salles de classe** -- Créez des salles de classe qui correspondent à votre structure ministérielle (par exemple, maternelle, primaire, jeunesse ou adultes) et reliez-les aux équipes et groupes de B1.
 - **Planifier les leçons** -- Attribuez des leçons spécifiques à vos salles de classe aux dates dont vous avez besoin, depuis la bibliothèque ou depuis un fournisseur externe.
 - **Personnaliser pour vos besoins** -- Retirez ou réordonnez les sections, les rôles et les actions pour une salle de classe ou pour toutes.
-- **Présenter aux classes** -- Lisez les vidéos et les diapositives d'une leçon en plein écran avec **Démarrer la leçon**, suivez le script dans l'application B1, ou imprimez-le.
+- **Présenter aux classes** -- Diffusez en plein écran les vidéos et diapositives d'une leçon avec **Lire dans le navigateur**, suivez le script dans l'application B1, ou imprimez-le.
 - **Publier le curriculum** -- Les fournisseurs de contenu gèrent les programmes, les études, les leçons, les lieux, les fichiers, les modules complémentaires et les plans annuels dans la zone d'administration, ou publient via le Format de leçon ouvert.
 
 ## Comment le contenu est organisé
@@ -37,7 +37,7 @@ Lessons.church fonctionne avec d'autres outils ChurchApps pour vous aider à liv
 
 - **B1.church** -- Les bénévoles ouvrent la leçon de leur salle de classe depuis l'onglet **Leçons** de l'application B1, et les parents voient le contenu à emporter des groupes reliés. Les églises qui utilisent des plans de service planifient les leçons dans B1 Admin.
 - **FreeShow** -- Utilisez le logiciel de présentation FreeShow pour afficher le contenu de la leçon sur l'écran.
-- **[FreePlay](https://freeplay.church)** -- Afficher les leçons directement sur une TV en utilisant l'application FreePlay pour Android TV, Fire TV et Apple TV.
+- **[FreePlay](https://freeplay.church)** -- Affichez les leçons directement sur une TV à l'aide de l'application FreePlay pour Android TV, Fire TV et Apple TV. **Trouver dans FreePlay** sur chaque page d'étude et de leçon indique ce qu'il faut sélectionner sur la TV.
 - **Affichage numérique** -- Chaque salle de classe dispose d'une URL de flux de liste de lecture pour un logiciel d'affichage comme SignPresenter.
 
 ## Sections de documentation

@@ -49,11 +49,17 @@ Hvilemodus er en skjermsparer som spilles på [oppslagsskjermen](../check-in/loo
 - Menighetens logo og en pulserende ledetekst **Tap to check in** vises nederst.
 - Trykk hvor som helst for å lukke lysbildene og gå tilbake til oppslagsskjermen.
 
-Hvilemodus vises ikke på andre skjermer, så en familie som går midt i en innsjekking, etterlater husstandsskjermen synlig. Kiosken tilbakestiller ikke en halvferdig innsjekking av seg selv; neste familie (eller en frivillig) kan trykke på tilbakepilen for å gå tilbake til oppslagsskjermen. [Skjemaet for gjesteregistrering](../check-in/looking-up-members.md#registering-as-a-guest) er unntaket: det lukker seg selv etter 2 minutter uten at det skrives eller berøres.
+Hvilemodus vises ikke på andre skjermer. I stedet beskytter kiosken en familie som går midt i en innsjekking med en tidsavbrytelse av hensyn til personvernet. Se [Fjerne en uferdig innsjekking](#clearing-an-unfinished-check-in) nedenfor. [Skjemaet for gjesteregistrering](../check-in/looking-up-members.md#registering-as-a-guest) er unntaket: det lukker seg selv etter 2 minutter uten at det skrives eller berøres.
 
 :::tip
 Bruk hvilemodus til kunstverk for en preken-serie, kommende arrangementer, eller et lysbilde med «Welcome -- tap to check in». Bilder vises i fullskjerm, så liggende bilder i nettbrettets bildeforhold ser best ut.
 :::
+
+## Fjerne en uferdig innsjekking {#clearing-an-unfinished-check-in}
+
+På oppslags-, husstands-, romvalg-, legg-til-gjest-, skanner-, innsjekking fullført- og utsjekkingsskjermene venter kiosken i to minutter uten berøring. De siste 15 sekundene vises **Still here?** -- *Clearing family details in 15 seconds.* -- og hvis du trykker hvor som helst (**Tap to continue**), forblir skjermen som den er. Hvis ingen trykker, fjerner kiosken familiens opplysninger og går tilbake til startskjermen for sin [stasjonsmodus](./admin-settings.md#self-service-and-manned-stations): oppslagsskjermen, eller utsjekkingstastaturet på en Checkout-stasjon. Ingen blir sjekket inn eller ut når tiden løper ut.
+
+Denne tidsavbrytelsen er innebygd og virker enten hvilemodus er slått på eller ikke.
 
 ## Når endringer i utseendet trer i kraft {#when-appearance-changes-take-effect}
 

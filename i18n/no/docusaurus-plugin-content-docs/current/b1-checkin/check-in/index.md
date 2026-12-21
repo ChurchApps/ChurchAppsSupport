@@ -19,7 +19,7 @@ Innsjekkingsprosessen i B1 Church Checkin følger en enkel, trinnvis flyt. Et ki
 4. **[Tildel grupper](./group-assignment.md)** -- Velg hvilken klasse eller gruppe hvert familiemedlem skal delta i for hvert gudstjenestetidspunkt.
 5. **[Legg til gjester](./adding-guests.md)** (valgfritt) -- Legg til en besøkende i husstanden din hvis de blir med deg.
 6. **[Fullfør innsjekking](./completing-checkin.md)** -- Trykk på innsjekkingsknappen for å sende inn oppmøte og skrive ut etiketter.
-7. **[Sjekk ut](./checking-out.md)** (bemannede stasjoner) -- Ved henting bekreftes sikkerhetskoden og hentepersonen, med lister over godkjente hentepersoner, tilkalling av foreldre og reutskrift av etiketter.
+7. **[Sjekk ut](./checking-out.md)** (Assisted Check-in- og Checkout-stasjoner) -- Ved henting bekreftes sikkerhetskoden og hentepersonen, med lister over godkjente hentepersoner, en bekreftelse på henting og reutskrift av etiketter.
 
 Når innsjekkingen er fullført, viser appen en suksesskjerm og returnerer automatisk til oppslagsskjermen, klar for neste familie.
 
@@ -48,5 +48,5 @@ Sørg for at følgende er konfigurert i B1 Admin før du bruker innsjekkingskios
 - **Personer** er lagt til i systemet med husstandstilknytninger. Se [legge til personer](../../b1-admin/people/adding-people.md).
 
 :::info
-Hvis du ikke har satt opp selve kiosken ennå, se [Komme i gang](../getting-started/index.md) for instruksjoner om installasjon, innlogging, skriverkonfigurasjon og [administratorinnstillinger](../getting-started/admin-settings.md), for eksempel bemannet stasjonsmodus og kiosk-PIN.
+Hvis du ikke har satt opp selve kiosken ennå, se [Komme i gang](../getting-started/index.md) for instruksjoner om installasjon, innlogging, skriverkonfigurasjon og [administratorinnstillinger](../getting-started/admin-settings.md), for eksempel stasjonsmodus og kiosk-PIN.
 :::

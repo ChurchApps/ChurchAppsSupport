@@ -7,7 +7,7 @@ description: "Gjennomgå trender for oppmøte, filtrer rapporter etter menighet,
 
 <div class="article-intro">
 
-Når menighetene, gudstjenestetidspunktene og gruppene dine er satt opp, gjør B1 Admin det enkelt å gjennomgå oppmøtedata og oppdage trender. Siden Attendance åpnes med et sammendrag av dette ukens oppmøte, og rapportene under **All years** gir to hovedvisninger – fanen **Attendance Trend** for trender i hele menigheten og fanen **Group Attendance** for detaljer per gruppe – pluss fanen **Headcount Trend** for [antallstotaler](headcount-entry.md). Bruk disse verktøyene til å forstå vekstmønstre, oppdage synkende engasjement og ta beslutninger basert på data for menigheten din.
+Når menighetene, gudstjenestetidspunktene og gruppene dine er satt opp, gjør B1 Admin det enkelt å gjennomgå oppmøtedata og oppdage trender. Siden Attendance åpnes med et sammendrag av dette ukens oppmøte, og rapportene under **All years** gir to hovedvisninger – fanen **Attendance Trend** for trender i hele menigheten og fanen **Group Attendance** for detaljer per gruppe – pluss fanen **Headcount Trend** for [antallstotaler](headcount-entry.md) og, for personer som også kan se personer, fanen **Engagement** som sammenligner oppmøte, tilbakevendende husstander og frivillig deltakelse mellom perioder (se [Engagement-rapport](../reports/engagement-report.md)). Bruk disse verktøyene til å forstå vekstmønstre, oppdage synkende engasjement og ta beslutninger basert på data for menigheten din.
 
 </div>
 

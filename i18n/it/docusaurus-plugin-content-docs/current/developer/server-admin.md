@@ -110,9 +110,13 @@ Lo staff delle chiese chiede l'approvazione con il pulsante **Richiedi revisione
 
 ## Migrazioni del database {#database-migrations}
 
-La scheda **Migrazioni del database** non ha più nulla da gestire. L'Api conserva i propri dati in file SQLite e li aggiorna da sola (vedi [Modifiche allo schema](/docs/developer/api/database#schema-changes)). La scheda mostra l'ambiente attuale, una tabella vuota e **Ogni modulo è aggiornato.**, e **Esegui migrazioni in sospeso** resta disabilitato.
+La scheda **Migrazioni del database** non ha più nulla da gestire. L'Api conserva i propri dati in file SQLite e li aggiorna da sola (vedi [Modifiche allo schema](/docs/developer/api/database#schema-changes)). La scheda mostra solo la nota "I database SQLite vengono aggiornati automaticamente quando il server li apre. Non è richiesta alcuna migrazione manuale."
 
-Il testo in cima alla scheda, che indica di eseguire qui le migrazioni dopo una release, non è più valido. `GET /membership/serverHealth/migrations` risponde ancora, con un elenco `modules` vuoto. Le route che eseguivano, rilevavano o registravano le migrazioni sono state rimosse.
+`GET /membership/serverHealth/migrations` continua a rispondere, con `storage: "sqlite"` e un elenco `modules` vuoto. Le route che eseguivano, rilevavano o registravano le migrazioni sono state rimosse.
+
+## Delega dell'accesso di amministratore del server alle app connesse {#oauth-delegation}
+
+Le app collegate tramite OAuth (come il [connettore Claude](/docs/b1-admin/integrations/claude)) non ricevono mai per impostazione predefinita il tuo permesso **Server.Admin**. Quando un amministratore del server collega un'app registrata autonomamente, la pagina di consenso di B1 Admin aggiunge la casella **Concedi accesso completo di amministratore del server**. Selezionandola, l'app ottiene tutti i tuoi permessi nella chiesa più i diritti di amministrazione a livello di server, incluse le modifiche che riguardano altre chiese. I suoi token di accesso durano al massimo 15 minuti, e il rinnovo non riesce non appena perdi **Server.Admin**. Abilitala solo per un'app di cui ti fidi. Per le regole complete, vedi [Delega dell'amministratore del server](/docs/developer/api/connected-apps#server-admin-delegation).
 
 ## Pagine correlate
 

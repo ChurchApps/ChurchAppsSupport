@@ -1,6 +1,6 @@
 ---
 title: "呈现者模式"
-description: "在 Lessons.church 中使用“开始课程”，在教室投影仪或电视上全屏播放课程的视频和幻灯片，并用方向键切换。"
+description: "在 Lessons.church 中使用 Play in browser，在教室投影仪或电视上全屏播放课程的视频和幻灯片，并用方向键切换。"
 ---
 
 # 呈现者模式
@@ -21,8 +21,8 @@ description: "在 Lessons.church 中使用“开始课程”，在教室投影�
 
 ## 开始演示
 
-1. 打开您想要呈现的课程，并在侧边栏中选择正确的 **Venue**（适用年龄段）。
-2. 点击页面顶部的 **Start Lesson**（开始课程）。
+1. 打开您想要呈现的课程，并在章节上方的工具栏中选择正确的教学形式（场景）。
+2. 点击页面顶部的 **Play in browser**（在浏览器中播放）。若是来自[外部提供商](../browsing/external-providers.md)的课程，请在侧边栏中选择 **Venue**，然后点击 **Start Lesson**。
 3. 浏览器会切换为全屏，并开始播放第一项内容。视频会自动开始播放；幻灯片会保持显示，直到您切换到下一项。
 
 ## 在各项内容之间切换
@@ -41,7 +41,7 @@ description: "在 Lessons.church 中使用“开始课程”，在教室投影�
 
 ## 与 FreePlay 一起使用
 
-**[FreePlay](https://freeplay.church)** 让您无需单独的计算机即可在电视上显示课程。在 Android TV、Fire TV 或 Apple TV 设备上安装应用，将其连接到您的教会，每个教室的已安排课程将自动播放，所播放的媒体与呈现者模式显示的相同。这对于拥有专用屏幕的教室来说是很好的免手动选项。设置请参阅 [FreePlay 文档](/docs/freeplay/)。
+**[FreePlay](https://freeplay.church)** 让您无需单独的计算机即可在电视上显示课程。在 Android TV、Fire TV 或 Apple TV 设备上安装应用，选择 **Lessons.church**，然后下载课程，即可使用遥控器播放，甚至可以离线播放，所播放的媒体与呈现者模式显示的相同。无需登录 Lessons.church。在任何学习单元或课程页面上点击 **Find in FreePlay**，即可查看在电视上需要选择的内容；请参阅[在电视上播放课程](../browsing/index.md#playing-lessons-on-a-tv)。若要让每个教室自动播放其已安排的课程，请改为将 FreePlay 连接到您教会的 B1 计划。设置请参阅 [FreePlay 文档](/docs/freeplay/)。
 
 ## 与 FreeShow 一起使用
 

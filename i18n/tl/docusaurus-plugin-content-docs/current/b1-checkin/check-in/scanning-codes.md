@@ -30,7 +30,7 @@ Mga QR code lamang ang binabasa ng lookup scanner. Maaaring i-scan ang barcode n
 ## Pag-scan ng Code {#scanning-a-code}
 
 1. Sa [lookup screen](./looking-up-members.md), i-tap ang **Scan code** (ang QR icon sa ilalim ng keypad).
-2. Bubukas ang screen na **Scan Code** na may view ng camera at ang paalalang **Hold the QR code from your phone up to the camera**. Ang **front** camera ang default para humarap sa tao ang nakasabit sa dingding na tablet; i-tap ang button na **flip camera** sa sulok ng view ng camera para lumipat sa back camera.
+2. Bubukas ang screen na **Scan Code** na may view ng camera at ang paalalang **Hold the QR code from your phone up to the camera**. Ang **front** camera ang default para humarap sa tao ang nakasabit sa dingding na tablet (baguhin ang default sa ilalim ng **Scanner camera** sa [Admin Settings](../getting-started/admin-settings.md#the-admin-settings-options)); i-tap ang button na **flip camera** sa sulok ng view ng camera para lumipat sa back camera.
 3. Hawakan nang matatag ang telepono ilang pulgada mula sa camera. Nag-vibrate ang tablet kapag nabasa nito ang code.
 4. Ipinapakita ng kiosk ang **Printing your labels...** kasama ang mga larawan at unang pangalan ng mga taong nahanap nito, saka ipinapadala ang mga label sa printer.
 5. Kapag natapos ang pag-print, lilitaw ang mensaheng **Labels sent to printer** at babalik ang kiosk sa lookup screen, handa para sa susunod na pamilya.

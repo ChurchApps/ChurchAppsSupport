@@ -16,7 +16,7 @@ The Website Pages view is your central hub for creating, editing, and organizing
 
 - Complete the [Initial Setup](./initial-setup.md) to configure your domain and basic site settings
 - Have your content and images ready. Use the [Files](./files.md) manager to upload media assets first.
-- Use a computer or tablet. The Website Pages view and the page editor need a screen at least about 880 pixels wide; on a phone you see a message asking you to switch to a larger screen.
+- A computer or tablet is easiest, but the Website Pages view and the [page editor](./page-editor.md) also work on a phone. On a narrow screen the pages list stacks each page's details and its **Edit Content** and **Page Settings** links.
 
 </div>
 
@@ -126,7 +126,7 @@ You can add [forms](../forms/creating-forms.md) to your pages to collect registr
 If you are building your site from scratch, you can bootstrap it using a **Site Template** instead of creating pages one at a time. A site template creates a set of pre-built pages -- home, about, visit, connect -- with placeholder content and navigation links already wired up.
 
 1. On the Pages screen, click the **Start From a Template** button (beside the **Add Page** button).
-2. Click a template (**Classic**, **Simple**, **Modern**, **Visitor Focused**, **Community**, **Media First**, or **Heritage**) to preview its pages and the navigation links it adds.
+2. Click a template (one of the six website collections -- **Harbor**, **Hearth**, **Grove**, **Signal**, **Commons**, or **Chapel** -- or **Classic**, **Simple**, **Modern**, **Visitor Focused**, **Community**, **Media First**, or **Heritage**) to preview its pages on a desktop or phone and see the navigation links it adds.
 3. Click **Create Site**. Pages that do not already exist are created and added to your navigation; pages you already have are marked **Already exists** and left as-is. The first new page then opens so you can look it over.
 
 See [Site Templates and AI Pages](./site-templates.md) for what each template creates and how templates treat your colors and fonts. After applying a template, open each page in the [page editor](./page-editor.md) to replace the placeholder text and images with your church's real content.

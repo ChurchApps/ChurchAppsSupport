@@ -1,238 +1,143 @@
 ---
 title: "Auto-hébergement avec Docker"
-description: "Installez une instance privée de B1 Admin, du portail des membres et de l'API sur votre propre machine avec Docker et un stockage SQLite intégré, puis mettez-la à jour et sauvegardez-la avec la commande b1."
+description: "Installez et gérez B1Admin, le portail des membres et l'API sur votre propre serveur Linux."
 ---
 
 # Auto-hébergement avec Docker
 
-<div class="article-intro">
+Exécutez B1Admin, le portail des membres et l'API sur un ordinateur Linux que vous administrez, comme un serveur domestique, un serveur de bureau ou un VPS. L'installateur configure Docker, les applications, le HTTPS automatique et les sauvegardes nocturnes. La pile utilise SQLite et n'a pas besoin de serveur de base de données distinct.
 
-Faites tourner votre propre instance privée de B1 Admin, du portail des membres et du site web B1, ainsi que de l'API, sur n'importe quelle machine dotée de Docker — un serveur domestique, un petit VPS ou un serveur sur place. Une seule commande l'installe, une seule commande la met à niveau, et chaque mise à niveau commence par une sauvegarde. Les données sont stockées dans des fichiers SQLite, il n'y a donc aucun serveur de base de données à faire tourner. L'auto-hébergement est en bêta.
+## Installation {#install}
 
-</div>
-
-## Démarrage rapide
-
-<div class="prereqs">
-<h4>Ce dont vous avez besoin</h4>
-
-- Une machine Linux (ou macOS / Windows avec WSL ou Git Bash — l'utilitaire `b1` est un script bash) avec [Docker Engine](https://docs.docker.com/engine/install/) et Compose v2.24.4 ou plus récent (inclus dans Docker Desktop)
-- Environ 2 Go de RAM et 5 Go d'espace disque pour l'exécuter, et davantage de l'un comme de l'autre pendant la compilation des images
-- Accès HTTPS sortant. La lecture et la recherche bibliques utilisent l'API ChurchApps
-- Pour un site public : un nom de domaine pointant vers la machine, avec les ports 80 et 443 accessibles
-
-</div>
+Le chemin d'installation simple prend en charge **Omarchy** et **Ubuntu 24.04**. Ouvrez un terminal sur le serveur et exécutez :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ChurchApps/B1Admin/main/deploy/install.sh | bash -s -- --domain church.example.org
+curl -fsSL https://admin.b1.church/install | sudo bash
 ```
 
-Omettez `--domain` pour fonctionner sur `http://localhost`. Le programme d'installation crée un dossier `b1church`, écrit un `.env`, compile les images de l'API, de B1 Admin et de B1App à partir des sources sur GitHub, et attend que l'API signale qu'elle est en bon état. Lancez-le depuis un répertoire qui ne contient pas déjà de dossier `b1church`. L'API crée ses fichiers de base de données et ses clés privées au premier démarrage.
+L'installateur détecte le système d'exploitation et installe Docker ainsi que les services ChurchApps. Sur tout autre système Linux, son exécution avec `sudo` s'arrête sur **Automatic setup supports Omarchy and Ubuntu.** Sur ces autres systèmes, installez vous-même Docker Engine avec Compose v2.24.4 ou plus récent et suivez les étapes manuelles du [guide B1Admin](https://github.com/ChurchApps/B1Admin/blob/main/README.md). Il place l'installation dans `/opt/b1church`. Les ports 80 et 443 sont ouverts sur toutes les interfaces IPv4 par défaut. Utilisez votre pare-feu pour contrôler les appareils qui peuvent atteindre le serveur.
 
-Une fois qu'une version SQLite correspondante est publiée, vous pouvez installer des images précompilées au lieu de les compiler en ajoutant `--version X.Y.Z`. Les anciennes images `stable` appartiennent à la version MySQL précédente et ne fonctionnent pas avec ce programme d'installation.
+Une fois l'installation terminée, elle affiche un lien de configuration privé. Ouvrez ce lien dans un navigateur sur le même ordinateur que celui où vous avez lancé l'installateur, puis inscrivez-vous dans les 30 minutes. Le premier compte créé via ce lien devient l'administrateur du serveur. Gardez le lien complet privé, y compris tout ce qui suit `#`. Si le lien expire avant l'inscription, exécutez `sudo b1 setup-link` sur le serveur pour en créer un autre.
 
-Une fois terminé :
+Vous pouvez vous inscrire avec une adresse courriel telle que `alex@gmail.com` sans configurer de serveur de messagerie. Cette adresse sert de nom de connexion. Sans courriel sortant, les courriels de réinitialisation de mot de passe, les invitations et la vérification d'adresse ne sont pas disponibles. Les alertes dans l'application fonctionnent toujours. Configurez plus tard votre propre service SMTP si vous avez besoin de l'envoi de courriels.
 
-1. Ouvrez **https://church.example.org/admin** (ou http://localhost/admin) et cliquez sur **S'inscrire**.
-2. Suivez les invites de l'application pour créer votre première église. Vous en êtes le propriétaire. Son site web et son portail des membres sont en ligne à **https://church.example.org/** dès qu'elle existe.
-3. Si vous avez besoin des outils **Administration du serveur**, [accordez-vous l'accès serveur](#grant-server-admin-access).
-
-:::warning
-Tant que vous n'avez pas configuré le [courriel](#configuration), toute personne pouvant atteindre le site peut s'inscrire avec n'importe quelle adresse, car le serveur ne peut pas envoyer de message pour la vérifier. Gardez un nouveau serveur derrière un pare-feu le temps de configurer la messagerie et les accès.
-:::
-
-Tout fonctionne derrière un seul domaine :
-
-| Chemin | Service |
-|------|---------|
-| `/` | B1App — site web de l'église et portail des membres |
-| `/admin` | B1Admin — tableau de bord du personnel |
-| `/api` | API, fichiers téléversés et websocket des mises à jour en direct |
-
-HTTPS est automatique : le proxy [Caddy](https://caddyserver.com/) inclus obtient et renouvelle un certificat Let's Encrypt pour le domaine indiqué dans `.env`. Seuls les ports 80 et 443 sont exposés. Une installation sur `localhost` n'accepte les connexions que depuis la même machine.
+L'installateur a besoin d'un accès Internet sortant pour télécharger la version et les images Docker. La lecture et la recherche bibliques utilisent l'API ChurchApps. Une clé API ou un compte n'est pas requis pour l'installation.
 
 ### Accorder l'accès d'administrateur du serveur {#grant-server-admin-access}
 
-L'inscription ne fait jamais de quelqu'un un administrateur du serveur, pas même le premier compte. Accordez-le depuis la machine qui exécute Docker, en utilisant l'identifiant utilisateur et l'adresse courriel de la personne. Listez d'abord les comptes pour trouver l'identifiant, et confirmez directement avec la personne que le compte lui appartient :
+Si vous vous êtes inscrit via la page d'inscription ordinaire, créer une église ne vous donne pas l'accès serveur. Pour accorder un accès complet à toutes les églises, confirmez l'identifiant du compte et l'adresse de connexion sur la page Profil de l'administrateur prévu. Remplacez les deux espaces réservés dans la commande ci-dessous, puis demandez-lui de se reconnecter.
 
 ```bash
-docker compose exec api node -e 'const {DatabaseSync}=require("node:sqlite"); console.table(new DatabaseSync("/data/shared.sqlite",{readOnly:true}).prepare("SELECT id, email FROM users").all())'
+cd /opt/b1church
+sudo docker compose exec api node tools/selfhost/grant-admin.mjs USER_ID EMAIL
 ```
 
-Accordez ensuite l'accès :
+## Utiliser un domaine {#use-a-domain}
+
+Vous pouvez commencer à utiliser le serveur sur votre réseau local. Pour un accès depuis Internet, attribuez-lui une adresse IP publique stable, créez un enregistrement DNS **A** tel que `church.example.org` pointant vers cette adresse, et autorisez les ports TCP 80 et 443 sur votre routeur et votre pare-feu. Ajoutez un enregistrement AAAA seulement si IPv6 est configuré et accessible. Le service Caddy inclus obtient et renouvelle automatiquement les certificats HTTPS une fois que le DNS pointe vers le serveur et que les ports sont accessibles.
+
+**Pour une nouvelle installation**, remplacez le domaine d'exemple et utilisez cette commande au lieu de la commande d'installation de base.
 
 ```bash
-docker compose exec api node tools/selfhost/grant-admin.mjs USER_ID EMAIL
+curl -fsSL https://admin.b1.church/install | sudo bash -s -- --domain church.example.org
 ```
 
-Demandez-lui de se déconnecter puis de se reconnecter. La page **Administration du serveur** apparaît alors pour elle.
+**Pour une installation existante**, modifiez les entrées suivantes dans `/opt/b1church/.env`. Gardez ce fichier privé, car il contient des secrets.
 
-## La commande `b1`
-
-Le programme d'installation laisse un script `deploy/b1` à côté de `docker-compose.yml`. C'est la seule chose dont vous avez besoin au quotidien :
-
-| Commande | Ce qu'elle fait |
-|---------|--------------|
-| `./deploy/b1 upgrade` | Prend une sauvegarde, compile la dernière source (ou télécharge la version configurée), redémarre et vérifie que l'API est en bon état |
-| `./deploy/b1 upgrade X.Y.Z` | Identique, pour une version publiée précise. Non valable pour les installations compilées à partir des sources |
-| `./deploy/b1 backup` | Enregistre les bases de données, les fichiers téléversés, les clés et `.env` dans `backups/<timestamp>-<id>/`. L'API s'arrête brièvement |
-| `./deploy/b1 restore backups/<timestamp>-<id>` | Remplace toutes les données, fichiers, clés et paramètres actuels par une sauvegarde |
-| `./deploy/b1 rollback` | Restaure la sauvegarde la plus récente, y compris la version sur laquelle elle a été prise |
-| `./deploy/b1 status` | Version installée et état de santé des conteneurs |
-| `./deploy/b1 logs api` | Suit les journaux d'un service |
-
-Les versions publiées forment un seul ensemble versionné, de sorte que les trois images correspondent toujours. Les notes de version se trouvent sous [Versions de B1Admin](https://github.com/ChurchApps/B1Admin/releases).
-
-## Configuration
-
-Tous les paramètres se trouvent dans `.env`, à côté de `docker-compose.yml`. Le programme d'installation remplit les paramètres obligatoires :
-
-```bash
-B1_VERSION=stable                        # which published release to use; ignored when you build from source
+```ini
 DOMAIN=church.example.org
-SITE_ADDRESS=church.example.org          # ce que Caddy sert ; http://localhost pour une installation locale
-B1_BIND_ADDRESS=0.0.0.0                  # 127.0.0.1 accepts connections from this machine only
-PUBLIC_URL=https://church.example.org    # comment les navigateurs et les courriels atteignent le site
-
-# Courriel — fortement recommandé ; sans lui, les membres ne peuvent pas réinitialiser leur mot de passe
-MAIL_SYSTEM=SMTP
-SMTP_HOST=smtp.resend.com
-SMTP_USER=resend
-SMTP_PASS=re_xxxxxxxxx
-SMTP_SECURE=false
-SUPPORT_EMAIL=noreply@church.example.org
+SITE_ADDRESS=church.example.org
+PUBLIC_URL=https://church.example.org
+B1_BIND_ADDRESS=0.0.0.0
 ```
 
-Après avoir modifié `.env`, appliquez-le avec `docker compose up -d --no-build`. Les applications web déterminent quelle API interroger à partir de l'adresse dans le navigateur ; changer de domaine ne demande donc que la mise à jour de `SITE_ADDRESS` et de `PUBLIC_URL`, puis un redémarrage — aucune recompilation.
-
-:::warning
-L'API conserve ses clés de connexion et de chiffrement sur le volume `api-keys`, et non dans `.env`. La clé de chiffrement protège les identifiants enregistrés de passerelle de paiement et de stockage, et personne ne peut les lire si elle est perdue. `./deploy/b1 backup` inclut les clés et votre `.env` ; traitez donc chaque sauvegarde comme un secret.
-:::
-
-### Passer plus tard à un domaine
-
-Si vous avez installé l'instance sur `localhost` et voulez la rendre publique ensuite : pointez le DNS vers la machine, définissez `DOMAIN`, `SITE_ADDRESS` (le domaine nu), `PUBLIC_URL` (`https://` + domaine) et `B1_BIND_ADDRESS=0.0.0.0` dans `.env`, puis lancez `docker compose up -d --no-build`. Caddy obtient un certificat à la première requête.
-
-## Courriel, dons, multi-sites et intégrations
-
-Ces éléments utilisent les mêmes variables d'environnement qu'une installation Railway, définies dans `.env` au lieu du tableau de bord Railway :
-
-- **[Courriel / SMTP](./railway-template.md#1-email-highly-recommended)** — guides des fournisseurs Resend, Brevo et Gmail
-- **[Multi-site](./railway-template.md#3-multi-site-multiple-churches-on-one-instance)** — un nombre illimité d'églises par instance. `/` sert l'église dont le slug est `DEFAULT_CHURCH_SLUG` (la première église est `church`) ; pointez les domaines supplémentaires vers la machine et associez-les sous **Paramètres → Domaines** dans B1Admin
-- **[Dons en ligne](./railway-template.md#4-online-giving-stripe--paypal)** — configurés par église dans l'interface d'administration
-- **[Intégrations facultatives](./railway-template.md#6-optional-feature-integrations)** — `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `YOUTUBE_API_KEY`, `PEXELS_KEY`, `VIMEO_TOKEN`, `GOOGLE_RECAPTCHA_SECRET_KEY`. Les recherches bibliques ne nécessitent aucune clé ; le serveur les lit depuis l'API ChurchApps
-- **[Notifications push](#push-notifications)** — `WEB_PUSH_*` ; le programme d'installation les laisse vides, donc le push est désactivé jusqu'à ce que vous les ajoutiez
-
-Les invitations et les autres courriels envoyés par l'église sont activés automatiquement sur une instance auto-hébergée (le service hébergé les soumet à un examen manuel pour protéger la réputation de son expéditeur).
+Exécutez `sudo docker compose up -d --no-build` depuis `/opt/b1church` pour appliquer les modifications. Vérifiez le certificat et connectez-vous à `https://church.example.org/admin/` depuis un autre appareil.
 
 ## Notifications push {#push-notifications}
 
-Les notifications push web (navigateur et mobile) restent désactivées tant que le serveur ne dispose pas d'une paire de clés VAPID. Le programme d'installation n'en crée pas. Tant que vous ne les ajoutez pas, la page Notifications de l'application web mobile indique que le push n'est pas activé pour le site.
+Pour activer le push web, générez une paire de clés VAPID sur le serveur.
 
-1. Générez une paire de clés. Cela ne nécessite que Docker :
+```bash
+sudo docker run --rm node:lts-alpine npx --yes web-push generate-vapid-keys
+```
 
-   ```bash
-   docker run --rm node:lts-alpine npx --yes web-push generate-vapid-keys
-   ```
-
-2. Ajoutez les deux valeurs dans `.env`. `WEB_PUSH_SUBJECT` est facultatif et correspond à l'adresse de contact que voient les services de push :
-
-   ```bash
-   WEB_PUSH_PUBLIC_KEY=…
-   WEB_PUSH_PRIVATE_KEY=…
-   WEB_PUSH_SUBJECT=mailto:admin@example.org
-   ```
-
-3. Appliquez-les :
-
-   ```bash
-   docker compose up -d --no-build
-   ```
-
-4. Pour vérifier, ouvrez **Administration du serveur → Santé du serveur** dans B1Admin (cela nécessite [l'accès administrateur du serveur](#grant-server-admin-access)). Les deux clés Web Push doivent apparaître comme configurées. Les membres peuvent alors activer les notifications depuis l'application web mobile.
-
-:::warning
-Gardez les mêmes clés une fois que les membres se sont inscrits. Les modifier invalide tous les abonnements existants, et chaque appareil doit s'enregistrer à nouveau.
-:::
+Enregistrez les deux clés dans les paramètres Web Push et gardez la clé privée secrète. Les clients doivent utiliser la clé publique correspondante. Les autres intégrations, comme SMTP, Pexels, YouTube, Vimeo et reCAPTCHA, sont facultatives. Utilisez HTTPS ou localhost pour saisir des identifiants.
 
 ## Données, sauvegardes et stockage des fichiers {#data-backups-and-file-storage}
 
-Quatre volumes Docker nommés contiennent tout l'état :
+L'installation conserve les données de l'application, les fichiers téléversés, les secrets et les sauvegardes dans des volumes Docker et dans le répertoire d'installation privé. La commande `sudo b1 backup` crée un instantané avec sommes de contrôle contenant les bases de données, les fichiers, les clés et les paramètres. Conservez une copie chiffrée à l'extérieur du serveur. Consultez le [guide B1Admin](https://github.com/ChurchApps/B1Admin/blob/main/README.md) pour les instructions de sauvegarde et de restauration.
 
-| Volume | Contenu |
-|--------|----------|
-| `b1church_api-data` | La base de données partagée, un fichier de base de données par église, et les instantanés locaux |
-| `b1church_api-keys` | Clés de connexion et de chiffrement générées |
-| `b1church_api-content` | Fichiers téléversés — photos, documents, images du site web |
-| `b1church_caddy-data` | Certificats TLS |
+## Gérer le serveur {#manage-the-server}
 
-`./deploy/b1 backup` écrit une copie cohérente des trois premiers ainsi que de `.env` dans un nouveau dossier sous `backups/`, avec des sommes de contrôle. L'API s'arrête un moment pendant l'opération. Planifiez-la avec cron :
+Dans votre propre site B1Admin, ouvrez **Administration du serveur → Gestion de l'hôte** pour vérifier l'état, configurer les intégrations, planifier ou effectuer des sauvegardes, restaurer un instantané, mettre à niveau ou revenir en arrière. Si Admin se déconnecte pendant une opération de maintenance, reconnectez-vous et vérifiez l'état avant de réessayer. La restauration ou le retour en arrière supprime les modifications effectuées après l'instantané.
 
-```
-0 3 * * * cd /opt/b1church && ./deploy/b1 backup >> backups/backup.log 2>&1
-```
+Vous pouvez aussi exécuter ces commandes dans un terminal sur le serveur.
 
-Copiez les dossiers de sauvegarde hors de la machine, et chiffrez-les d'abord. Ils contiennent les données de vos membres et les clés qui déverrouillent les identifiants enregistrés. Les anciennes sauvegardes ne sont pas supprimées automatiquement ; supprimez celles dont vous n'avez plus besoin.
+| Tâche | Commande |
+| --- | --- |
+| Vérifier l'état de santé, l'espace disque et les sauvegardes | `sudo b1 doctor` |
+| Vérifier la version et les services en cours d'exécution | `sudo b1 status` |
+| Mettre à niveau vers la version stable actuelle | `sudo b1 update` |
+| Redémarrer les services | `sudo b1 restart` |
+| Réinitialiser un mot de passe localement | `sudo b1 reset-password` |
+| Créer un nouveau lien de configuration avant que quiconque s'inscrive | `sudo b1 setup-link` |
+| Créer une sauvegarde | `sudo b1 backup` |
+| Revenir à l'instantané le plus récent | `sudo b1 rollback` |
+| Restaurer une sauvegarde | `sudo b1 restore` |
+| Désinstaller ChurchApps et conserver vos données | `sudo b1 uninstall` |
 
-Les fichiers téléversés sont toujours stockés sur le volume `api-content` ; assurez-vous donc que le disque a assez de place pour vos médias.
+Une mise à niveau commence par une sauvegarde. Les sauvegardes nocturnes s'exécutent à 3 h, heure du serveur, par défaut. Vérifiez leur état avec `sudo b1 doctor`. Pour une deuxième copie, montez un disque chiffré et créez un répertoire privé appartenant à root, avec les permissions `700`. Exécutez `sudo b1 backup-target /mnt/backup/churchapps` en utilisant le chemin de votre répertoire, puis `sudo b1 backup`. La destination assure le chiffrement.
 
-:::warning
-Ne lancez jamais `docker compose down -v` sur une installation en service. L'option `-v` supprime les volumes et tout ce qu'ils contiennent.
-:::
+La désinstallation demande `Continue with uninstall? [y/N]`. Appuyez sur Entrée pour annuler, ou tapez `y` ou `yes` pour continuer. Elle arrête ChurchApps et supprime ses conteneurs et services système. Vos données, fichiers téléversés, paramètres et sauvegardes sont conservés.
 
-### Restauration sur une nouvelle machine {#restoring-on-a-new-machine}
+### Restaurer sur un nouveau serveur {#restore-on-a-new-server}
 
-Copiez le dossier de déploiement et la sauvegarde sur la nouvelle machine, compilez ou téléchargez la même version des images, et exécutez `./deploy/b1 restore backups/<timestamp>-<id>` avec le même nom de projet Compose. Caddy demande ses propres certificats. Vérifiez ensuite que vous pouvez vous connecter, choisir votre église et ouvrir un fichier téléversé. Ne restaurez que des sauvegardes de confiance.
-
-## Mise à jour
+Montez une sauvegarde de confiance sur un nouveau serveur avec un stockage Docker vide. Remplacez le chemin d'exemple par le répertoire de l'instantané. Utilisez uniquement des sauvegardes de confiance, car elles incluent des fichiers exécutables et des identifiants.
 
 ```bash
-./deploy/b1 upgrade
+curl -fsSL https://admin.b1.church/install | sudo bash -s -- --recover /mnt/backup/churchapps/SNAPSHOT
 ```
 
-Dans l'ordre : prend une sauvegarde, compile ou télécharge les nouvelles images, redémarre les conteneurs et attend le contrôle de santé. En cas d'échec, il s'arrête et vous indique d'exécuter `./deploy/b1 rollback`, qui restaure cette sauvegarde. Tout ce qui a été saisi après la sauvegarde est perdu lors d'un retour en arrière.
+Réappliquez toute planification de sauvegarde personnalisée ou toute destination externe. Vérifiez la connexion et les fichiers téléversés avant de transférer le trafic vers le nouveau serveur.
 
-L'API met à niveau ses propres fichiers de base de données. La base partagée est mise à niveau au démarrage de l'API, et le fichier de chaque église est mis à niveau avant que cette église ne soit servie. Il n'y a aucune commande de base de données distincte à exécuter.
+## Installations existantes {#mysql-installations}
 
-Si vous compilez à partir des sources, un retour en arrière utilise les images actuellement présentes sur la machine. Notez les versions des sources que vous utilisiez afin de pouvoir les recompiler si vous devez revenir en arrière.
+**Les installations MySQL** nécessitent une migration distincte. L'installateur actuel ne convertit pas les bases MySQL. Conservez intacts l'ancien déploiement, les volumes et les sauvegardes.
 
-## Si vous avez installé la version MySQL {#mysql-installations}
+Pour une **installation SQLite standard antérieure** dans `/opt/b1church`, effectuez une sauvegarde indépendante avant de migrer. Les superpositions Compose personnalisées nécessitent un plan distinct.
 
-Les installations effectuées avant le 16 décembre 2026 conservent leurs données dans MySQL. La version actuelle ne peut pas les lire, et il n'existe aucune conversion automatique.
+```bash
+curl -fsSL https://admin.b1.church/install | sudo bash -s -- --migrate
+```
 
-- Conservez votre dossier existant, vos volumes Docker et vos sauvegardes tels quels. Ne remplacez pas `docker-compose.yml` ni le dossier `deploy` par les fichiers actuels.
-- Si vous le faites, la nouvelle commande `b1` s'arrête avec « Legacy MySQL installation detected » et ne modifie rien.
-- Pour essayer la version SQLite, installez-la sur une autre machine, en tant que nouveau serveur vide.
+## Sites facultatifs d'enregistrement et de transfert {#optional-clients}
+
+Une compilation à partir des sources peut aussi exécuter le kiosque web B1Checkin et l'outil d'importation et d'exportation B1Transfer comme sites distincts sur le même serveur. Ajoutez `--checkin`, `--transfer`, ou les deux à la commande d'installation. Ces options font passer l'installation à une compilation à partir des sources, qui demande davantage de temps et de mémoire (l'installateur avertit ci-dessous à partir d'environ 6 Go de RAM) et ne peut pas être combinée avec `--version`.
+
+```bash
+curl -fsSL https://admin.b1.church/install | sudo bash -s -- --domain church.example.org --checkin --transfer
+```
+
+| Option | Adresse locale | Avec `--domain church.example.org` |
+| --- | --- | --- |
+| `--checkin` | `http://checkin.localhost` | `https://checkin.church.example.org` |
+| `--transfer` | `http://transfer.localhost` | `https://transfer.church.example.org` |
+
+Créez des enregistrements DNS pour chaque sous-domaine que vous activez, pointant vers le même serveur. L'installateur affiche l'adresse de chaque site à la fin. Dans B1Admin, **Paramètres** affiche ensuite les liens **Import/Export** et **B1Checkin** vers les sites activés. Chaque site a sa propre connexion ; les liens ne transportent pas votre session B1Admin. Toutes les données restent dans les volumes API existants. Pour ajouter les sites à une installation existante, consultez les [instructions des clients facultatifs](https://github.com/ChurchApps/B1Admin/blob/main/deploy/optional-clients.md).
+
+B1Transfer peut aussi être compilé et hébergé seul, avec n'importe quelle API ChurchApps. Voir [Héberger B1Transfer vous-même](https://github.com/ChurchApps/B1Transfer/blob/main/deploy/self-host.md).
+
+## API Lessons.church {#lessons-api}
+
+L'installateur n'inclut pas Lessons.church. Pour exécuter votre propre LessonsApi, compilez son image Docker depuis le [dépôt LessonsApi](https://github.com/ChurchApps/LessonsApi) et donnez-lui les mêmes fichiers de clés `jwt` et `encryption` que votre API ChurchApps, afin que les connexions fonctionnent sur les deux. Elle stocke sa base de données SQLite et ses fichiers téléversés sur un seul volume persistant `/data` : elle crée une base vide au premier démarrage et la met à niveau aux démarrages suivants. Exécutez un conteneur par base de données, arrêtez-le avant de copier le volume pour une sauvegarde, et définissez `CONTENT_ROOT` sur l'adresse HTTPS publique de son chemin `/content` lorsqu'il se trouve derrière un proxy inverse. L'image ne contient aucun programme d'études ni texte biblique ; téléversez des fichiers vidéo prêts à être lus. Consultez le README du dépôt pour les commandes.
 
 ## Compiler à partir du code source local {#building-from-source}
 
-Pour compiler à partir de vos propres copies de travail au lieu de GitHub, clonez B1Admin, Api et B1App côte à côte, puis exécutez ceci depuis le dossier B1Admin :
-
-```bash
-API_CONTEXT=../Api B1APP_CONTEXT=../B1App ./deploy/b1 install --build
-```
-
-Ajoutez ensuite `API_CONTEXT` et `B1APP_CONTEXT` au `.env` généré afin que les mises à niveau ultérieures utilisent les mêmes dossiers. Chacun peut aussi être une référence git. Pour ne lancer que l'API, voir [Exécuter l'API sur votre propre serveur](https://github.com/ChurchApps/Api/blob/main/docs/selfhost.md).
+Pour les compilations de développement, consultez le [guide de l'opérateur B1Admin](https://github.com/ChurchApps/B1Admin/blob/main/README.md) et les [instructions des clients facultatifs](https://github.com/ChurchApps/B1Admin/blob/main/deploy/optional-clients.md). Notez les révisions des sources que vous compilez afin de pouvoir recréer les images lors d'une récupération.
 
 ## Dépannage
 
-| Symptôme | Cause probable | Correction |
-|---------|--------------|-----------|
-| Le conteneur `api` redémarre en boucle | Échec d'une mise à niveau de la base de données, fichiers de clés manquants, ou anciens paramètres de base de données dans l'environnement | `./deploy/b1 logs api` indique la cause. Conservez les fichiers d'origine et vos sauvegardes avant de modifier quoi que ce soit |
-| `api` journalise « does not match the persistent key » | `JWT_SECRET` ou `ENCRYPTION_KEY` a été ajouté à l'environnement avec une valeur différente | supprimez ce paramètre ; l'API utilise les clés qu'elle a générées |
-| Le navigateur affiche un avertissement de certificat | Le DNS ne pointe pas encore ici, ou les ports 80/443 sont bloqués | Corrigez le DNS ou le pare-feu ; Caddy réessaie automatiquement |
-| `/` affiche un tableau de bord au lieu du site web | Aucune église encore, ou `DEFAULT_CHURCH_SLUG` ne correspond pas | Créez l'église, ou définissez le slug dans **Paramètres → Église** |
-| « Vérifiez votre courriel » mais aucun courriel n'arrive | `MAIL_SYSTEM=SMTP` avec de mauvais identifiants | Corrigez les identifiants, ou retirez `MAIL_SYSTEM` pour désactiver le courriel |
-| L'application web mobile indique que les notifications push ne sont pas activées | Aucune clé VAPID sur le serveur | Ajoutez-les comme décrit dans [Notifications push](#push-notifications) |
-| Clavardage / fonctions en direct silencieuses | Websocket bloqué par un autre proxy placé devant | Le socket est sur `/api/` sur le même port ; autorisez les en-têtes `Upgrade` |
-| `install` refuse : « Existing SQLite data » | une installation antérieure a laissé son volume de données | remettez le `.env` correspondant et utilisez `./deploy/b1 upgrade`, ou choisissez un nouveau nom de projet |
-| `b1` refuse : « Legacy MySQL installation detected » | le dossier ou le projet appartient à une installation MySQL | voir [Si vous avez installé la version MySQL](#mysql-installations) |
-| La lecture ou la recherche biblique échoue | le serveur ne peut pas joindre `api.churchapps.org` | autorisez le HTTPS sortant |
-
-Vous êtes toujours bloqué ? Ouvrez un ticket sur [github.com/ChurchApps/ChurchAppsSupport/issues](https://github.com/ChurchApps/ChurchAppsSupport/issues) avec la sortie de `./deploy/b1 logs`.
-
-## Articles connexes
-
-- **[Auto-hébergement sur Railway](./railway-template.md)** — les guides partagés sur la messagerie, le domaine, les multisites et les dons
-- **[Configuration initiale](../../getting-started/initial-setup.md)** — premières étapes après la création de votre église
-- **[Configuration locale de l'API](../api/local-setup.md)** — faire tourner la pile directement pour le développement
+- Si l'installateur signale que des ports sont occupés, utilisez `sudo ss -ltnp` pour identifier le service qui utilise les ports 80 ou 443.
+- Si HTTPS ne démarre pas, vérifiez que l'enregistrement DNS pointe vers le serveur et que les ports TCP 80 et 443 peuvent l'atteindre. Consultez les journaux avec `sudo b1 logs caddy`.
+- Vérifiez l'état des services et des sauvegardes avec `sudo b1 doctor`, et consultez les journaux récents avec `sudo b1 logs`.
+- Si une mise à niveau échoue, inspectez `sudo b1 status`. Restaurez le dernier instantané avec `sudo b1 rollback` si nécessaire.

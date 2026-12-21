@@ -23,7 +23,7 @@ Une fois que vous avez vérifié votre foyer et effectué les affectations de gr
 ## Comment enregistrer
 
 1. Depuis l'**écran de vérification du foyer**, appuyez sur **Enregistrer** en bas de l'écran. Le bouton indique le nombre de personnes sélectionnées, par exemple **Enregistrer -- 3**.
-2. L'application envoie les données de présence au serveur et affiche l'étape **Terminé** : une coche verte, **Tout est prêt !**, **Bon service.**, ainsi que les photos et les prénoms de toutes les personnes enregistrées.
+2. L'application envoie les données de présence au serveur et affiche **Confirmation de l'enregistrement…** jusqu'à ce que le serveur le confirme. Elle affiche ensuite l'étape **Terminé** : une coche verte, **Tout est prêt !**, **Bon service.**, ainsi que les photos et les prénoms de toutes les personnes enregistrées.
 
 C'est tout ce qu'il faut faire. La présence de votre famille a été enregistrée.
 
@@ -43,7 +43,7 @@ Rien n'est enregistré tant qu'un enregistrement est refusé ; vous pouvez donc 
 
 ## Impression des étiquettes {#label-printing}
 
-Si une imprimante réseau est configurée, l'application imprime automatiquement les étiquettes après l'enregistrement. L'écran de confirmation affiche **Impression de vos badges...** pendant le travail, puis **Badges imprimés** lorsque les étiquettes ont été envoyées à l'imprimante.
+Si une imprimante réseau est configurée, l'application imprime automatiquement les étiquettes une fois que le serveur a confirmé l'enregistrement. L'écran de confirmation affiche **Impression de vos badges...** pendant le travail, puis **Badges imprimés** lorsque les étiquettes ont été envoyées à l'imprimante.
 
 - Les **étiquettes de nom** sont imprimées pour chaque personne affectée à un groupe dont le paramètre **Imprimer le badge** est activé. Elles comprennent le nom de la personne, son affectation de groupe et, s'il y en a, les informations sur les allergies ou les remarques.
 - Les **coupons de récupération parent** sont imprimés lorsqu'une personne enregistrée figure dans un groupe dont le paramètre **Récupération parent** est activé. Les personnes enregistrées comme **Bénévole** sont ignorées : un employé de garderie qui sert dans une salle de récupération parent ne reçoit donc pas de coupon. Le coupon répertorie les enfants, leurs affectations de groupe et un **code de sécurité unique de 4 caractères**.
@@ -64,9 +64,11 @@ Si les étiquettes ne s'impriment pas, ouvrez les paramètres d'administration e
 
 Le serveur compte le nombre de semaines consécutives pendant lesquelles chaque personne a assisté au service. Lorsqu'une personne atteint un multiple de cinq -- 5, 10, 15 semaines, et ainsi de suite -- l'écran de confirmation célèbre l'occasion avec des confettis et une bannière **Semaines consécutives !**, et reste affiché un peu plus longtemps pour que la famille le voie. Rien n'a besoin d'être configuré ; cela se fait automatiquement.
 
-## En cas de problème
+## En cas de problème {#if-something-goes-wrong}
 
-Si l'enregistrement ou l'impression des étiquettes échoue -- généralement parce que la tablette a perdu sa connexion -- l'écran de confirmation affiche **Quelque chose n'a pas abouti -- veuillez voir un bénévole.** et revient à l'écran de recherche. Rien n'est enregistré pour les personnes qui n'ont pas été sauvegardées ; recherchez donc à nouveau la famille et enregistrez-la une fois de plus. Les personnes qui ont bien été sauvegardées affichent **Déjà enregistré** sur l'écran du foyer. Consultez [Dépannage et fonctionnement hors ligne](../getting-started/troubleshooting.md).
+**L'enregistrement ne peut pas être confirmé.** Si la borne perd sa connexion ou si le serveur ne répond pas, elle affiche **Enregistrement non confirmé** -- *Gardez les enfants avec vous. Demandez au personnel de vérifier les présences avant de réessayer.* -- et aucune étiquette n'est imprimée. Tapez **Retour à la recherche** (la borne y revient aussi d'elle-même). L'enregistrement a peut-être été sauvegardé ou non, donc recherchez à nouveau la famille : toute personne sauvegardée affiche **Déjà enregistré** sur l'écran du ménage. N'enregistrez que les personnes qui manquent. Voir [Dépannage et fonctionnement hors ligne](../getting-started/troubleshooting.md).
+
+**Les étiquettes ne s'impriment pas.** Si l'enregistrement a été sauvegardé mais que les étiquettes ne peuvent pas être envoyées à l'imprimante, une fenêtre **Étiquettes à vérifier** apparaît : *Vérifiez l'imprimante avant de réessayer. Certaines étiquettes ont peut-être été imprimées. Réessayer renvoie tout le lot.* Tapez **Réessayer l'impression** après avoir réglé l'imprimante, ou **Continuer sans imprimer** pour terminer sans étiquettes -- l'enregistrement reste noté dans les deux cas. Suivez la procédure de votre église pour les étiquettes manquantes ou en double ; un bénévole peut [les réimprimer](./checking-out.md#reprinting-labels) plus tard depuis un poste d'enregistrement assisté ou de sortie. Lorsque la borne s'exécute dans un navigateur web, qui ne peut pas imprimer, la fenêtre indique que l'impression nécessite un poste natif.
 
 ## Ce qui se passe après l'enregistrement
 

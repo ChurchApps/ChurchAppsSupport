@@ -33,8 +33,10 @@ La app B1 Checkin se conecta con la configuración de asistencia de B1 Admin. Cu
    - **Tabletas Android/Samsung:** [Google Play Store](https://play.google.com/store/apps/details?id=church.b1.checkin)
    - **Tabletas Amazon Fire:** [Amazon App Store](https://www.amazon.com/Live-Church-Solutions-B1-Check-In/dp/B0FW5HKRB5/)
 3. **Inicie sesión en la app B1 Checkin** con una cuenta que tenga el permiso de asistencia **Checkin** (o **Editar asistencia**). Consulte [Cuentas de quiosco de registro de entrada](../settings/roles-permissions.md#check-in-kiosk-accounts).
-4. **Seleccione el campus y el horario de servicio** de la reunión actual.
-5. Ahora los miembros pueden buscar su nombre en el dispositivo y registrarse.
+4. **Establezca un PIN de administrador.** Después de elegir la iglesia, el quiosco pide un PIN de 4 a 6 dígitos que protege su configuración. Consulte [Configuración de administrador y PIN del quiosco](../../b1-checkin/getting-started/admin-settings.md#protecting-the-kiosk-with-a-pin).
+5. **Seleccione el servicio** de la reunión actual.
+6. **Elija el modo de estación** en la Configuración de administrador del quiosco: **Registro por autoservicio** para familias, **Registro asistido** para una mesa de voluntarios que también atiende las recogidas, o **Salida** para una estación solo de recogida. Consulte [Modos de estación](#station-modes) más abajo.
+7. Ahora los miembros pueden buscar su nombre en el dispositivo y registrarse.
 
 :::tip
 Coloque los dispositivos de registro en lugares visibles y de fácil acceso, como las entradas del vestíbulo o las mesas de bienvenida. Un breve anuncio durante los servicios ayuda a los miembros a saber que esta opción está disponible.
@@ -43,6 +45,20 @@ Coloque los dispositivos de registro en lugares visibles y de fácil acceso, com
 :::tip
 Si su iglesia tiene varios campus, deberá repetir la configuración para cada campus en [Configuración de asistencia](setup.md). Cada dispositivo de registro puede configurarse para un campus diferente.
 :::
+
+## Modos de estación y estaciones administradas {#station-modes}
+
+Cada tableta funciona en uno de tres modos, elegido en la [Configuración de administrador](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations) del quiosco:
+
+| Modo | Para qué se usa |
+|------|------------|
+| **Registro por autoservicio** | Las familias buscan o escanean, eligen salas e imprimen sus propias etiquetas. |
+| **Registro asistido** | Un voluntario ayuda a las familias a registrarse, lleva una lista de espera durante una interrupción y se encarga de las recogidas y de reimprimir etiquetas. |
+| **Salida** | Una mesa de recogida. Los voluntarios introducen o escanean el código de recogida, o buscan por nombre, y la estación vuelve al teclado de códigos después de cada recogida. |
+
+De forma predeterminada, una tableta permanece con la cuenta del personal que inició sesión. Alguien con **Edit Church Settings** puede, en cambio, **registrar** la tableta como estación administrada desde su Configuración de administrador. Una estación registrada reemplaza el inicio de sesión del personal por un inicio de sesión propio del dispositivo. Ese inicio de sesión no tiene los permisos del miembro del personal: solo puede realizar las tareas de quiosco que permite su modo (buscar familias, registrar entradas, agregar invitados y recogidas), pero no editar perfiles, enviar mensajes de texto ni abrir la pantalla de Live Check-in. Su nombre y modo se administran, y su acceso se revoca, desde la pestaña **Stations** de [Live Check-in](live-check-in.md#stations). Consulte [Registro de una estación administrada](../../b1-checkin/getting-started/admin-settings.md#registering-a-managed-station).
+
+Durante un servicio, el personal supervisa las salas, avisa a los padres y envía la transmisión de emergencia desde [Live Check-in](live-check-in.md) en B1 Admin.
 
 ## Hardware recomendado {#recommended-hardware}
 

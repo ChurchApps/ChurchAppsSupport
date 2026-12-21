@@ -124,6 +124,8 @@ Le compte qui se connecte à une borne [B1 Checkin](../../b1-checkin/getting-sta
 
 L'autorisation Checkin n'est plus accordée via la ligne **(Everyone)**. Le fait d'appartenir à un rôle disposant d'autres autorisations ne permet pas de faire fonctionner la borne ; ajoutez **Checkin** à un rôle tel que « Check-In Volunteers » et placez-y les comptes des bornes.
 
+Le personnel qui supervise l'enregistrement depuis [Pointage en direct](../attendance/live-check-in.md) a besoin de **Voir les personnes** plus **Voir les présences** ou **Modifier les présences** ; l'appel des parents, le changement de salle, la correction des types d'enregistrement et la diffusion d'urgence nécessitent **Modifier les présences**. L'enregistrement et la gestion des postes d'enregistrement dans l'onglet **Postes** nécessitent **Modifier les paramètres de l'église**.
+
 :::warning
 Les **Domain Admins** disposent d'un accès complet à tous les domaines de votre compte ChurchApps. Leurs autorisations ne peuvent être ni modifiées ni restreintes. Réservez ce rôle à vos administrateurs les plus fiables.
 :::

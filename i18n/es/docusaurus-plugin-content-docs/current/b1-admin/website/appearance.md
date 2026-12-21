@@ -31,7 +31,7 @@ Si su iglesia tiene más de un sitio web, use el selector de sitios del encabeza
 ## Paleta de colores {#color-palette}
 
 1. Haga clic en **Paleta de colores** en el panel Configuración de estilos.
-2. En **Valores de color** verá los cinco **Colores base** -- **Claro** (el tono más claro, para fondos de sección), **Acento claro** (acento suave para fondos discretos), **Acento** (acento principal para botones y destacados), **Acento oscuro** (acento profundo para encabezados y enlaces) y **Oscuro** (el tono más oscuro, para el texto del cuerpo) -- y los **Colores semánticos**: **Primario** (botones y enlaces principales), **Secundario**, **Éxito**, **Advertencia** y **Error**. Los colores base son las muestras que se ofrecen en todas partes en el editor de páginas; los colores semánticos determinan las opciones de **Color** del elemento **Botón enlace** y los mensajes de estado.
+2. En **Color Values** verá los cinco **Colores base** -- **Claro** (el tono más claro, para fondos de sección), **Acento claro** (acento suave para fondos discretos), **Acento** (acento principal para botones y destacados), **Acento oscuro** (acento profundo para encabezados y enlaces) y **Oscuro** (el tono más oscuro, para el texto del cuerpo) -- y los **Colores semánticos**: **Primario** (botones y enlaces principales), **Secundario**, **Éxito**, **Advertencia** y **Error**. Los colores base son las muestras que se ofrecen en todas partes en el editor de páginas; los colores semánticos determinan las opciones de **Color** del elemento **Botón enlace** y los mensajes de estado. **Primario** también colorea los botones integrados de su sitio público y de las páginas incrustadas (por ejemplo, los botones de los formularios de donación, registro e inscripción); si no hay un Primario guardado, usan su color **Acento**.
 3. Haga clic en cualquier muestra de color para abrir el selector de color. Arrastre el selector o escriba un valor hexadecimal para elegir su color.
 4. La **Vista previa de combinaciones de color** muestra cada par de sus colores base como fondo y texto, para que vea cuáles se leen bien juntos.
 5. Use las **Paletas sugeridas** (dieciséis esquemas prediseñados, de **Paleta 1** a **Paleta 16**) para empezar con un esquema de color ya diseñado. Al hacer clic en una paleta, solo se cargan sus cinco colores base en el editor; sus colores semánticos se conservan.
@@ -86,7 +86,7 @@ Los widgets del sitio aparecen en todas las páginas, flotando sobre el contenid
 - **Lanzador** -- Un botón flotante que abre un menú de acceso rápido, por ejemplo, enlaces para dar una ofrenda, registrarse o ver el boletín.
 
 1. Busque la tarjeta **Anuncio y widgets** debajo de la Configuración de estilos.
-2. Para la **Barra de anuncios**, marque **Habilitado** y complete el **Texto**, una **URL del enlace** y el **Texto del enlace** opcionales, y el **Color de fondo** y el **Color del texto**. Establezca una **Fecha de inicio** y una **Fecha de fin** para mostrar la barra solo durante ese período.
+2. Para la **Barra de anuncios**, marque **Habilitado** y complete el **Texto**, una **URL del enlace** y el **Texto del enlace** opcionales, y el **Color de fondo** y el **Color del texto**. Establezca una **Fecha de inicio** y una **Fecha de fin** para mostrar la barra solo durante ese período. Marque **Scroll the text across the bar** para mantener la barra en una línea y mover el mensaje (y su enlace) de derecha a izquierda. El desplazamiento se pausa mientras un visitante pasa el cursor sobre la barra, la presiona o navega con el tabulador hasta su enlace, y los visitantes cuyo dispositivo está configurado para reducir el movimiento ven la barra normal con el texto ajustado.
 3. Para el **Lanzador**, marque **Habilitado**, luego haga clic en **Agregar acción** por cada enlace (hasta cinco) y asigne una **Etiqueta**, una **URL** y un **Icono**. Elija su **Posición** (abajo a la derecha o abajo a la izquierda) y su **Color**.
 4. Haga clic en **Guardar**.
 
@@ -103,7 +103,7 @@ La tarjeta **Redirecciones y analítica** (debajo de la Configuración de estilo
 
 1. Haga clic en **CSS y JavaScript** en el panel Configuración de estilos.
 2. Agregue **CSS personalizado** para reemplazar los estilos predeterminados en una personalización avanzada.
-3. Agregue **HTML personalizado** para códigos de seguimiento u otros scripts.
+3. Agregue **Custom HTML** para códigos de seguimiento u otros scripts. Estos scripts también se cargan en la app de miembros de su iglesia. Por ejemplo, si agrega Logos RefTagger aquí, las referencias bíblicas de las publicaciones de [Noticias](/docs/b1-church/content/news) abiertas en la app también se etiquetan.
 4. Use las secciones **Ejemplos comunes de CSS** y **Ejemplos comunes de JavaScript** para fragmentos ya preparados, y luego haga clic en **Guardar cambios**.
 
 :::warning

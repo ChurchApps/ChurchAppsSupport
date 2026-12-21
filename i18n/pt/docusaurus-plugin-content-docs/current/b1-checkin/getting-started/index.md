@@ -32,9 +32,10 @@ Ao abrir o aplicativo pela primeira vez, você passará pelas seguintes etapas:
 
 1. **[Fazer login](./logging-in.md)** -- Insira seu e-mail e senha (e um código de dois fatores, se a conta usar).
 2. **[Selecionar sua igreja](./logging-in.md#selecting-your-church)** -- Escolha qual igreja este quiosque deve atender.
-3. **[Configurar uma impressora](./printer-setup.md)** -- Abra as Configurações de Administrador ocultas, escolha uma impressora de rede e faça uma impressão de teste. Pule esta etapa se você não precisar de etiquetas.
-4. **[Definir um PIN do quiosque](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- Bloqueie as Configurações de Administrador para que as famílias não possam alterar a configuração do quiosque.
-5. **Escolher o tipo de estação** -- Deixe o quiosque no modo de autoatendimento ou ative o [modo de estação com voluntários](./admin-settings.md#self-service-and-manned-stations) para uma mesa operada por voluntários, com ferramentas de check-out.
+3. **[Defina um PIN do quiosque](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- O aplicativo pede um PIN de 4 a 6 dígitos que bloqueia as Configurações de administrador para que as famílias não possam alterar a configuração do quiosque.
+4. **[Configurar uma impressora](./printer-setup.md)** -- Abra as Configurações de Administrador ocultas, escolha uma impressora de rede e faça uma impressão de teste. Pule esta etapa se você não precisar de etiquetas.
+5. **Escolher o modo da estação** -- Deixe o quiosque em **Autoatendimento**, ou mude para [Check-in assistido ou Check-out](./admin-settings.md#self-service-and-manned-stations) para uma mesa operada por voluntários. Opcionalmente, [registre-o como uma estação gerenciada](./admin-settings.md#registering-a-managed-station) para que ele deixe de usar uma conta da equipe.
+6. **[Execute o diagnóstico da estação](./admin-settings.md#station-diagnostics)** -- Verifique a conexão, a câmera e a impressora antes do primeiro culto.
 
 Após o primeiro login, o aplicativo salva seu acesso e a seleção da igreja. Nos próximos acessos, ele irá direto para a tela de cultos automaticamente.
 
@@ -50,7 +51,7 @@ Certifique-se de que o administrador da sua igreja configurou cultos, horários 
 
 - [Fazer Login](./logging-in.md) -- Login, códigos de dois fatores, seleção de igreja, login automático e a política de privacidade.
 - [Configuração da Impressora](./printer-setup.md) -- Como descobrir, selecionar e testar sua impressora de etiquetas, e ler o registro de diagnóstico da impressora.
-- [Configurações de Administrador e PIN do Quiosque](./admin-settings.md) -- O menu administrativo oculto, o PIN do quiosque, estações de autoatendimento ou com voluntários, e como sair.
+- [Configurações de Administrador e PIN do Quiosque](./admin-settings.md) -- O menu administrativo oculto, o PIN do quiosque, os modos de estação, estações gerenciadas, diagnósticos e como sair.
 - [Tela do Quiosque, Tela de Espera e Idioma](./kiosk-display.md) -- A identidade visual, o protetor de tela e as configurações de idioma que o quiosque respeita.
 - [Solução de problemas e comportamento offline](./troubleshooting.md) -- O que cada mensagem significa e o que o quiosque faz sem conexão.
 

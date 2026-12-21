@@ -72,7 +72,9 @@ description: "B1 Admin में बच्चों का चेक-इन स�
 
 1. **B1 Checkin ऐप** इंस्टॉल करें -- डाउनलोड लिंक के लिए [Check-In](../attendance/check-in.md) लेख देखें
 2. ऐसे खाते से साइन इन करें जिसके पास **Checkin** attendance अनुमति (या **Edit Attendance**) हो -- देखें [Check-In Kiosk Accounts](../settings/roles-permissions.md#check-in-kiosk-accounts)
-3. अपना परिसर और सेवा समय चुनें
+3. जब ऐप पूछे तो किओस्क का **Admin PIN** सेट करें
+4. अपनी सेवा चुनें
+5. किओस्क की [Admin Settings](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations) में एक स्टेशन मोड चुनें: लॉबी में परिवार के किओस्क के लिए **Self Check-in**, किसी स्वयंसेवक डेस्क के लिए **Assisted Check-in**, या केवल पिकअप वाले स्टेशन के लिए **Checkout**
 
 विस्तृत सेटअप चरणों के लिए पूरा [Check-In](../attendance/check-in.md) लेख देखें।
 
@@ -104,7 +106,8 @@ description: "B1 Admin में बच्चों का चेक-इन स�
    - उपस्थिति B1 Admin में **People > Attendance** के अंतर्गत दिखती है
    - यदि प्रिंटर उपयोग कर रहे हैं, तो नेम टैग सही तरीके से प्रिंट होता है
    - बच्चे का सत्र B1 Admin में **Checked In** समय और **Checked In By** दिखाता है (देखें [Check-In Details](../attendance/recording-attendance.md#check-in-details))
-5. मैनड स्टेशन पर, बच्चे को चेक आउट करें और पुष्टि करें कि सत्र अब **Checked Out** और **Picked Up By** दिखाता है। देखें [Checking Out](../../b1-checkin/check-in/checking-out.md)।
+5. एक Assisted Check-in या Checkout स्टेशन पर, बच्चे को चेक आउट करें और पुष्टि करें कि सत्र अब **Checked Out** और **Picked Up By** दिखाता है। देखें [Checking Out](../../b1-checkin/check-in/checking-out.md)।
+6. B1 Admin में **People > Attendance** खोलें और **Live Check-in** पर क्लिक करें। सेवा चुनें और पुष्टि करें कि बच्चे की कमरे की गिनती और **Pickup history** टैब सही दिखते हैं। रविवार को आपकी टीम यहीं कमरों पर नज़र रखेगी, माता-पिता को पेज करेगी, और इवैकुएशन सूची प्रिंट करेगी। देखें [Live Check-in](../attendance/live-check-in.md)।
 
 :::tip
 लॉन्च से पहले अपने स्वागत दल के स्वयंसेवकों को चेक-इन प्रक्रिया का प्रशिक्षण दें। आमतौर पर एक त्वरित 5 मिनट का वॉकथ्रू ही काफ़ी होता है।
@@ -120,4 +123,5 @@ description: "B1 Admin में बच्चों का चेक-इन स�
 - [Creating Groups](../groups/creating-groups.md) — अपने बच्चों के समूह प्रबंधित करें
 - [Attendance Setup](../attendance/setup.md) — परिसर और सेवाएं कॉन्फ़िगर करें
 - [Check-In](../attendance/check-in.md) — विस्तृत चेक-इन ऐप सेटअप और हार्डवेयर
+- [Live Check-in](../attendance/live-check-in.md) — सेवा के दौरान कमरों और पिकअप की निगरानी करें
 - [Tracking Attendance](../attendance/tracking-attendance.md) — चेक-इन रिपोर्ट देखें

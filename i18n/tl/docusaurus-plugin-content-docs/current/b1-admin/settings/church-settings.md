@@ -46,7 +46,9 @@ Makakakuha ang iyong simbahan ng libreng subdomain sa **yourchurch.b1.church**. 
 3. I-save ang iyong mga pagbabago.
 
 :::info
-Dapat natatangi ang iyong subdomain sa lahat ng simbahan ng ChurchApps. Kung kinuha na ang gusto mong pangalan, subukang idagdag ang iyong lungsod o estado (halimbawa, "gracechurch-dallas").
+Dapat natatangi ang iyong subdomain sa lahat ng simbahan ng ChurchApps, at maaari lamang maglaman ng maliliit na titik at numero -- walang espasyo, gitling, o malalaking titik. Kung kinuha na ang gusto mong pangalan, subukang idagdag ang iyong lungsod o estado (halimbawa, "gracechurchdallas").
+
+Kung hindi ma-save ng B1 ang subdomain, lalabas ang dahilan sa ilalim ng field na **Subdomain** at mananatiling bukas ang form para maitama mo ito -- halimbawa, **Subdomain unavailable** kapag kinuha na ang pangalan, o "Please enter only lower case letters and numbers for the subdomain. Example: firstchurch".
 :::
 
 Kung gusto mong maabot ng mga bisita ang iyong site sa sarili mong domain (halimbawa, **`www.gracechurch.org`**), tingnan ang [Custom Domain](./custom-domain.md).

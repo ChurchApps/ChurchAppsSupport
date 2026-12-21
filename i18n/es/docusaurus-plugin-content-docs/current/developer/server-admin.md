@@ -110,9 +110,13 @@ El personal de la iglesia solicita la aprobación con el botón **Request review
 
 ## Migraciones de base de datos {#database-migrations}
 
-La pestaña **Database Migrations** ya no tiene nada que administrar. La API guarda sus datos en archivos SQLite y los actualiza por sí misma (consulte [Cambios de esquema](/docs/developer/api/database#schema-changes)). La pestaña muestra el entorno actual, una tabla vacía y **Every module is up to date.**, y **Run Pending Migrations** permanece deshabilitado.
+La pestaña **Database Migrations** ya no tiene nada que administrar. La API guarda sus datos en archivos SQLite y los actualiza por sí misma (consulte [Cambios de esquema](/docs/developer/api/database#schema-changes)). La pestaña muestra solo la nota "SQLite databases are upgraded automatically when the server opens them. No manual migration is required."
 
-El texto de la parte superior de la pestaña, que indica ejecutar aquí las migraciones tras una versión, ya no aplica. `GET /membership/serverHealth/migrations` sigue respondiendo, con una lista `modules` vacía. Las rutas que ejecutaban, detectaban o registraban migraciones se han eliminado.
+`GET /membership/serverHealth/migrations` sigue respondiendo, con `storage: "sqlite"` y una lista `modules` vacía. Las rutas que ejecutaban, detectaban o registraban migraciones se han eliminado.
+
+## Delegar el acceso de Server Admin a aplicaciones conectadas {#oauth-delegation}
+
+Las aplicaciones conectadas mediante OAuth (como el [conector de Claude](/docs/b1-admin/integrations/claude)) nunca reciben su permiso **Server.Admin** de forma predeterminada. Cuando un administrador del servidor conecta una aplicación registrada por sí misma, la página de consentimiento de B1 Admin agrega una casilla **Grant full server admin access**. Al marcarla, la aplicación recibe todos sus permisos en la iglesia, más derechos de administrador de todo el servidor, incluidos los cambios que afectan a otras iglesias. Sus tokens de acceso duran como máximo 15 minutos, y la renovación falla en cuanto usted pierde **Server.Admin**. Active esta opción solo para una aplicación en la que confíe. Consulte [Delegación de Server Admin](/docs/developer/api/connected-apps#server-admin-delegation) para ver todas las reglas.
 
 ## Páginas relacionadas
 

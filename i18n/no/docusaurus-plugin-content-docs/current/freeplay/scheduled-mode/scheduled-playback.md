@@ -39,7 +39,7 @@ Før de første filene kommer, viser skjermen **Loading schedule...** eller **Do
 
 ## Infopanelet
 
-Trykk på **Select** på fjernkontrollen for å åpne infopanelet. Det lukkes av seg selv etter omtrent 8 sekunder, eller du trykker på **Back** for å lukke det tidligere. Panelet viser:
+Trykk på **Back** på fjernkontrollen for å åpne infopanelet. Det lukkes av seg selv etter omtrent 8 sekunder, eller trykk **Back** igjen for å lukke det tidligere. Panelet viser:
 
 - **Øverst til høyre** - **Ready through** etterfulgt av en dato når alt til og med den datoen er lastet ned, eller **Downloading** mens filer fortsatt kommer inn. Under det vises **N of M files downloaded** og en fremdriftslinje
 - **Nederst til venstre** - Navnet på det som spilles (eller **Default loop**), **item X of Y**, og **next:** tittelen og tidspunktet for det som kommer
@@ -61,7 +61,7 @@ For å gå tilbake til programmet etter å ha bladd, trykker du på **Back** på
 
 | Fjernkontrollknapp | Handling |
 |---|---|
-| **Select** | Åpne infopanelet |
+| **Select** (center/OK) | Pause eller fortsett, samme som **Play/Pause** |
 | **Play/Pause** (eller **Pause** / **Play**) | Pause eller fortsett (fungerer med både kombinerte og separate Play/Pause-knapper på Google TV og HDMI-CEC-fjernkontroller). Et play-ikon vises mens den er pauset |
 | **Høyrepil** | Neste lysbilde eller video |
 | **Venstrepil** | Forrige lysbilde eller video |

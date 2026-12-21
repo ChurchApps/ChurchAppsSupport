@@ -52,7 +52,7 @@ Após um login bem-sucedido, a tela **Selecione uma igreja** lista as igrejas em
 - Se a sua conta estiver vinculada a **várias igrejas**, toque na igreja que este quiosque deve atender. Com mais de oito igrejas, uma caixa **Pesquisar** aparece acima da lista para filtrar pelo nome.
 - Se **nenhuma igreja** se qualificar, a tela mostra **Sem acesso ao check-in** -- *Sua conta precisa da permissão de Check-in para executar este quiosque. Peça ao administrador da sua igreja para adicioná-la a uma das suas funções.* Toque em **Sair**, peça que a permissão seja adicionada e entre novamente.
 
-Depois que você seleciona uma igreja, o aplicativo carrega o logotipo e as configurações de aparência dessa igreja e abre a [tela de cultos](../check-in/selecting-service.md). O logotipo da sua igreja aparece no cabeçalho de todas as telas seguintes; veja [Tela do Quiosque, Tela de Espera e Idioma](./kiosk-display.md).
+Depois que você seleciona uma igreja, o aplicativo carrega o logotipo e as configurações de aparência dessa igreja. Se este tablet ainda não tiver PIN do quiosque, a tela **Definir PIN de administrador** pede que você crie um PIN de 4 a 6 dígitos (veja [Protegendo o quiosque com um PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin)). Depois, o aplicativo abre a [tela de cultos](../check-in/selecting-service.md). O logotipo da sua igreja aparece no cabeçalho de todas as telas seguintes; veja [Tela do Quiosque, Tela de Espera e Idioma](./kiosk-display.md).
 
 Se o carregamento da igreja falhar, aparece a mensagem **Não foi possível carregar os cultos.**; verifique a conexão e toque na igreja novamente.
 
@@ -61,9 +61,11 @@ Se o carregamento da igreja falhar, aparece a mensagem **Não foi possível carr
 Após o primeiro login bem-sucedido, o aplicativo mantém um token de acesso seguro e a sua igreja selecionada no tablet. Ele não armazena a sua senha. Nos próximos acessos, a tela de apresentação mostra o andamento -- **Verificando atualizações...**, **Entrando...**, **Carregando dados da igreja...** -- e depois:
 
 - Faz o login novamente com o token salvo.
-- Restaura a igreja salva e leva você diretamente à **tela de cultos**.
+- Restaura a igreja salva e leva você diretamente à **tela de cultos** (ou primeiro à **Definir PIN de administrador**, se o tablet não tiver PIN).
 - Volta para a tela de **seleção de igreja** se você já tiver entrado antes, mas nunca tiver escolhido uma igreja.
 - Volta para a **tela de login** se o acesso salvo não for mais válido ou se o tablet não tiver conexão. Quando a conexão voltar, fechar e reabrir o aplicativo normalmente faz o login sem que você precise digitar nada novamente.
+
+Um tablet [registrado como estação gerenciada](./admin-settings.md#registering-a-managed-station) entra com o registro da estação em vez de uma conta da equipe. Se a estação tiver sido revogada no B1 Admin, o aplicativo abre na tela de login; entre com uma conta da equipe e registre o tablet de novo se ele deve continuar funcionando como estação.
 
 :::tip
 Como o quiosque entra automaticamente, você só precisa digitar as credenciais uma vez durante a configuração inicial. Depois disso, o tablet pode ser ligado e já estará pronto para uso.
@@ -71,7 +73,7 @@ Como o quiosque entra automaticamente, você só precisa digitar as credenciais 
 
 ## Configurações de Administrador
 
-As Configurações de Administrador ficam ocultas atrás do logotipo do cabeçalho: toque no **logotipo da igreja sete vezes** em sequência rápida e digite o PIN do quiosque, se houver um. A partir dali você pode alterar o culto ou a impressora, definir o PIN, ativar o modo de estação com voluntários, iniciar pelo leitor, enviar um aviso de emergência ou sair. Veja [Configurações de Administrador e PIN do Quiosque](./admin-settings.md) para todas as opções.
+As Configurações de administrador ficam ocultas atrás do logotipo do cabeçalho: toque no **logotipo da igreja sete vezes** em sequência rápida e digite o PIN do quiosque, se houver um. A partir dali você pode escolher o modo da estação (Autoatendimento, Check-in assistido ou Check-out), alterar o culto ou a impressora, executar o diagnóstico da estação, trocar o PIN, escolher a câmera do escâner, iniciar pelo leitor, registrar o tablet como estação gerenciada ou sair. Veja [Configurações de Administrador e PIN do Quiosque](./admin-settings.md) para todas as opções.
 
 :::warning
 Sair apaga o acesso salvo, a igreja selecionada e o PIN do quiosque. Você precisará digitar novamente o seu e-mail e senha para usar o quiosque. Saia somente quando precisar trocar de conta ou reconfigurar o quiosque.

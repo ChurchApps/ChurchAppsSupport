@@ -22,6 +22,7 @@ Maraming paraan ang B1 Admin para kumuha ng datos tungkol sa iyong kongregasyon,
 
 ### Attendance {#attendance}
 - **[Mga Ulat ng Attendance](./attendance-reports.md)** -- Makikita sa seksyong **Attendance** ang attendance trend at datos ng attendance ng grupo.
+- **[Engagement Report](./engagement-report.md)** -- Ihambing ang isang panahon sa nauna rito: mga unang beses na bisitang bumalik, mga taong huminto sa pagdalo, at partisipasyon ng grupo at volunteer. Makikita ito sa tab na **Engagement** sa ilalim ng **Attendance > All years**.
 
 ### Donations {#donations}
 - **[Donation Summary](./donation-summary.md)** -- Makikita sa seksyong **Donations** ang kabuuan ng giving at breakdown ayon sa fund.
@@ -44,7 +45,7 @@ Nagbubukas ang mga built-in na report ng B1 sa **admin.b1.church/reports/`<panga
 | `/reports/donationSummary` | [Donation Summary](./donation-summary.md) -- kabuuang giving ayon sa fund | Fund, mga petsa | View Donation Summaries |
 | `/reports/lapsedGivers` | [Lapsed Givers](../donations/donation-reports.md#lapsed-givers) -- mga nagbigay sa isang panahon pero hindi na mula noon | Mga petsa ng panahon | View Donations |
 
-Mabubuksan din ang mga attendance at giving report mula sa sarili nilang seksyon (**Attendance > All years** at **Donations > Summary**), na karaniwang paraan ng pagpapatakbo sa mga ito.
+Walang sariling address ang [Engagement Report](./engagement-report.md); buksan ito mula sa **Attendance > All years > Engagement**. Maaari ring maabot ang mga attendance at giving report mula sa sarili nilang seksyon (**Attendance > All years** at **Donations > Summary**), na karaniwang paraan ng pagpapatakbo sa mga ito.
 
 :::info
 Nakadepende ang datos ng report sa tuloy-tuloy na pag-encode. Siguraduhing [sinusubaybayan ng iyong team ang attendance](../attendance/tracking-attendance.md), [nire-record ang mga donasyon](../donations/recording-donations.md), at napapanatiling updated ang [mga talaan ng tao](../people/adding-people.md) para sa pinakatumpak na resulta.

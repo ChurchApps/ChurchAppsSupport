@@ -19,7 +19,7 @@ Com Lessons.church, sua igreja pode:
 - **Configurar salas de aula** -- Crie salas de aula que correspondam à estrutura de ministério da sua igreja (por exemplo, pré-escolar, elementar, adolescente ou adulto) e vincule-as às equipes e grupos do B1.
 - **Agendar lições** -- Atribua lições específicas às suas salas de aula nas datas que você precisa, a partir da biblioteca ou de um provedor externo.
 - **Personalizar para suas necessidades** -- Remova ou reordene seções, funções e ações de uma sala de aula ou de todas elas.
-- **Apresentar às classes** -- Reproduza os vídeos e slides de uma lição em tela cheia com **Iniciar lição**, siga o roteiro no aplicativo B1 ou imprima-o.
+- **Apresentar às classes** -- Reproduza os vídeos e slides de uma lição em tela cheia com **Reproduzir no navegador**, siga o roteiro no aplicativo B1 ou imprima-o.
 - **Publicar currículo** -- Provedores de conteúdo gerenciam programas, estudos, lições, locais, arquivos, complementos e planos anuais na área de administração, ou publicam pelo Open Lesson Format.
 
 ## Como o Conteúdo É Organizado
@@ -37,7 +37,7 @@ Lessons.church funciona com outras ferramentas ChurchApps para ajudá-lo a entre
 
 - **B1.church** -- Voluntários abrem a lição da sua sala na aba **Lições** do aplicativo B1, e pais veem o material para levar para casa dos grupos vinculados. Igrejas que usam planos de culto agendam lições no B1 Admin.
 - **Sinalização digital** -- Cada sala de aula tem uma URL de feed de playlist para softwares de sinalização como o SignPresenter.
-- **FreeShow** -- Use software de apresentação FreeShow para exibir conteúdo de lição na tela.
+- **[FreePlay](https://freeplay.church)** -- Exiba lições diretamente em uma TV usando o aplicativo FreePlay para Android TV, Fire TV e Apple TV. **Encontrar no FreePlay** em cada página de estudo e de lição mostra o que selecionar na TV.
 - **[FreePlay](https://freeplay.church)** -- Exiba lições direto em uma TV usando o aplicativo FreePlay para Android TV, Fire TV e Apple TV.
 
 ## Seções de Documentação

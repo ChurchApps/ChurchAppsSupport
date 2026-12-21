@@ -32,7 +32,7 @@ description: "在 B1 Checkin 中选择人员后查看家庭成员，为每个礼
 - **当前小组分配的摘要**（卡片收起时，显示在名称下方的小标签）
 - 如果他们今天已经为此服务签到，会显示**已签到**徽章
 - 如果有**名牌备注**（过敏或其他提醒），会显示黄色**警告徽章**
-- 在[人工站点](../getting-started/admin-settings.md#self-service-and-manned-stations)上会有**铅笔图标**，用于[编辑此人的个人资料](#editing-a-profile-manned-stations)
+- 在[协助签到站点](../getting-started/admin-settings.md#self-service-and-manned-stations)上会有**铅笔图标**，用于[编辑此人的个人资料](#editing-a-profile-manned-stations)
 - 卡片右侧的**展开/收起箭头**
 
 当此人至少选择了一个小组后，卡片左侧边缘会出现彩色条。如果家庭加载后没有成员，屏幕会显示 **No household members found**（未找到家庭成员）。
@@ -53,9 +53,9 @@ description: "在 B1 Checkin 中选择人员后查看家庭成员，为每个礼
 
 再次点击成员卡片即可收起。
 
-## 编辑个人资料（人工站点） {#editing-a-profile-manned-stations}
+## 编辑个人资料（协助签到站点） {#editing-a-profile-manned-stations}
 
-在[人工站点模式](../getting-started/admin-settings.md#self-service-and-manned-stations)下的站点上，每张成员卡片都有一个**铅笔图标**。志愿者可以点击它，无需打开 B1 Admin 即可当场修正记录：
+在[协助签到模式](../getting-started/admin-settings.md#self-service-and-manned-stations)下的站点上，每张成员卡片都有一个**铅笔图标**（但[已注册站点](../getting-started/admin-settings.md#registering-a-managed-station)上不可编辑资料）。志愿者可以点击它，无需打开 B1 Admin 即可当场修正记录：
 
 1. 点击成员卡片上的**铅笔**。**Edit Profile**（编辑个人资料）窗口会加载此人当前的详细信息。
 2. 更改 **First Name**（名字）、**Last Name**（姓氏）、**Birth Date**（出生日期，按 `YYYY-MM-DD` 格式输入）、**Mobile Phone**（手机）、**Email**（电子邮件）或 **Name Tag Notes**（名牌备注）中的任意项。

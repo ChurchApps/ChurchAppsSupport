@@ -39,7 +39,7 @@ L'editor **Stile di navigazione** ha due schede: **Intestazione (piena)** e **In
 
 ## Configurare la navigazione piena {#configuring-solid-navigation}
 
-La navigazione piena appare con un colore di sfondo dietro la barra di navigazione. Queste impostazioni si trovano nella scheda **Intestazione (piena)**. Ogni colore è facoltativo: finché il suo interruttore **Sostituisci** è spento, la navigazione mantiene i colori normali del sito. Puoi personalizzare:
+La navigazione piena appare con un colore di sfondo dietro la barra di navigazione. Queste impostazioni si trovano nella scheda **Intestazione (piena)**. Ogni colore è facoltativo: finché il suo interruttore **Sostituisci** è spento, la navigazione mantiene i colori normali del sito. Un colore che attivi qui ha la precedenza sullo stile del menu che una [raccolta di siti web](./site-templates.md#website-collections) aggiunge al tuo CSS personalizzato, incluse l'icona del menu, il testo del logo e il link di accesso. Puoi personalizzare:
 
 ### Colore di sfondo {#background-color}
 

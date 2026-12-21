@@ -68,6 +68,10 @@ Denne rapporten gir detaljert innsikt, og er nyttig for å forstå variasjon fra
 Bruk rapporten Oppmøtetrend for en overordnet oversikt, og rapporten Daglig gruppeoppmøte når du trenger å gå i dybden på bestemte datoer.
 :::
 
+:::info
+Visningen **All years** har også en fane **Engagement** som sammenligner en periode med den foregående, inkludert førstegangsbesøkende som kom tilbake og personer som sluttet å komme. Se [Engagement-rapporten](./engagement-report.md).
+:::
+
 ## Praktisk bruk {#practical-uses}
 
 - **Planlegging** -- Bruk oppmøtetrender til å planlegge plassering, bemanning og ressurser til kommende gudstjenester.

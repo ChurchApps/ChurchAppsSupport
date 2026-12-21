@@ -159,6 +159,8 @@ In B1Admin: **Impostazioni → Sviluppatore → App connesse** mostra:
 | `GET /membership/oauth/connections` | JWT | Elenca le connessioni attive dell'utente chiamante (unite al nome del client e agli scope) |
 | `DELETE /membership/oauth/connections/:id` | JWT | Revoca una connessione tramite l'id del token OAuth — il token smette di funzionare alla richiesta successiva |
 
+Entrambi gli endpoint richiedono **Modifica impostazioni chiesa** oppure **Server.Admin**.
+
 L'elenco esclude automaticamente i token scaduti.
 
 ## Scope e consenso
@@ -201,6 +203,24 @@ Restituisce 201 con `client_id`, `client_id_issued_at`, `client_name`, `redirect
 - Limitato a 20 registrazioni all'ora per IP.
 
 Nella pagina di consenso di B1Admin, un client registrato da sé riceve un avviso che indica che si è registrato da solo, che non può mai fare più di quanto possa fare l'account B1 dell'utente stesso, e che può essere disconnesso da **Impostazioni → Sviluppatore → App connesse**.
+
+### Delega di amministratore del server {#server-admin-delegation}
+
+Per impostazione predefinita una connessione non porta mai con sé il permesso **Server.Admin** dell'utente, anche quando l'ambito copre tutto (la pagina di consenso lo indica come "Tutti i tuoi permessi in questa chiesa"). Un amministratore del server può attivarlo esplicitamente. La pagina di consenso mostra una casella **Concedi accesso completo da amministratore del server**, con l'avviso che "sovrascrive i permessi sopra" e consente all'app di "eseguire azioni a livello di server, incluse modifiche che riguardano altre chiese", solo quando valgono tutte queste condizioni:
+
+- il client è registrato automaticamente (registrazione dinamica del client) e la richiesta usa PKCE `S256`,
+- il `redirect_uri` è uno degli URI registrati del client, e
+- l'utente connesso ha **Server.Admin**.
+
+Selezionandola viene inviato `delegate_admin: true` a `POST /membership/oauth/authorize`. L'API ricontrolla le stesse condizioni e altrimenti restituisce `403 access_denied`. Un client non può chiederlo da solo: un valore `admin:full` nel `scope` richiesto viene rifiutato con `invalid_scope`.
+
+Una concessione delegata:
+
+- riporta `scope: "admin:full"` e porta con sé tutti i permessi dell'utente nella chiesa più il permesso globale **Server.Admin**, senza filtro sull'ambito;
+- emette token di accesso che durano al massimo 15 minuti (`expires_in` ≤ 900), quindi il client li rinnova spesso;
+- rilegge il ruolo globale dell'utente a ogni scambio di codice e a ogni rinnovo. Quando l'utente non è più amministratore del server, lo scambio o il rinnovo fallisce con `invalid_grant` e l'utente deve connettersi di nuovo.
+
+Se la chiamata di autorizzazione fallisce per qualsiasi motivo, la pagina di consenso mostra "Autorizzazione non riuscita. Riavvia la connessione e riprova."
 
 ## Supporto SDK {#sdk-support}
 

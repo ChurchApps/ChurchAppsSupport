@@ -110,9 +110,13 @@ Commons 审核仅限工作人员使用——各个教会永远看不到这个队
 
 ## 数据库迁移 {#database-migrations}
 
-**Database Migrations** 标签页已无需管理任何内容。API 将数据储存在 SQLite 文件中，并会自行升级（参见[架构变更](/docs/developer/api/database#schema-changes)）。该标签页会显示当前环境、一个空表格，以及 **Every module is up to date.**，且 **Run Pending Migrations** 保持停用。
+**Database Migrations** 标签页已无需管理任何内容。API 将数据存储在 SQLite 文件中，并会自行升级（参见[架构变更](/docs/developer/api/database#schema-changes)）。该标签页仅显示以下说明："SQLite databases are upgraded automatically when the server opens them. No manual migration is required."
 
-标签页顶部说明应在发布后在此执行迁移的文字已不再适用。`GET /membership/serverHealth/migrations` 仍会回应，但 `modules` 列表为空。执行、检测或记录迁移的路由已被移除。
+`GET /membership/serverHealth/migrations` 仍会回应，返回 `storage: "sqlite"` 和空的 `modules` 列表。执行、检测或记录迁移的路由已被移除。
+
+## 向已连接的应用委派服务器管理权限 {#oauth-delegation}
+
+通过 OAuth 连接的应用（例如 [Claude 连接器](/docs/b1-admin/integrations/claude)）默认绝不会获得您的 **Server.Admin** 权限。当服务器管理员连接一个自行注册的应用时，B1 Admin 授权页面会新增一个 **Grant full server admin access** 复选框。勾选后，该应用将获得您在教会中的全部权限，以及服务器范围的管理权限，包括影响其他教会的更改。其访问令牌最多有效 15 分钟，而一旦您失去 **Server.Admin** 权限，续期便会失败。请仅为您信任的应用启用此选项。完整规则请参阅[服务器管理员委派](/docs/developer/api/connected-apps#server-admin-delegation)。
 
 ## 相关页面
 

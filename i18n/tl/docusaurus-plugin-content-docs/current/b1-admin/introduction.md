@@ -38,6 +38,15 @@ Para sa karagdagang suporta, mangyaring mag-email sa [support@churchapps.org](ma
 Magsimula sa pahinang [Settings](./settings/index.md) para i-configure ang pangalan ng iyong simbahan, branding, at mga pahintulot ng team. Tinitiyak nito na lalabas nang tama ang lahat ng iba pang iyong i-set up.
 :::
 
+## I-install ang B1 Admin bilang App {#installing-b1-admin}
+
+Maaari mong i-install ang B1 Admin sa iyong telepono, tablet, o computer para magbukas ito mula sa home screen o listahan ng app sa sarili nitong window, nang walang browser tab. Kung sinusuportahan ito ng iyong browser, lalabas ang isang button na **Install B1Admin** sa menu sa ilalim ng iyong profile picture at sa iyong [Profile page](./profile/managing-profile.md):
+
+- **Chrome, Edge, at Android** -- i-click ang **Install B1Admin** at kumpirmahin ang install prompt ng browser. Kung hindi mabuksan ang prompt, sasabihin sa iyo ng B1 Admin na "Open your browser menu and choose Install B1Admin if available."
+- **iPhone at iPad** -- i-tap ang **Install B1Admin** para sa mga hakbang: "Open B1Admin in Safari, tap Share, choose Add to Home Screen, then tap Add."
+
+Nawawala ang button kapag naka-install na ang B1 Admin at kapag gumagamit ka na ng naka-install na app. Ang naka-install na app ay ang parehong B1 Admin, naka-sign in gamit ang parehong account.
+
 <a id="finding-anything-quickly-with-the-command-palette"></a>
 
 ## Pag-navigate Gamit ang Jump Menu {#getting-around-with-the-jump-menu}

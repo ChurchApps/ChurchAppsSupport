@@ -32,9 +32,10 @@ Cuando abras la aplicación por primera vez, seguirás estos pasos:
 
 1. **[Inicia sesión](./logging-in.md)** -- Introduce tu correo electrónico y contraseña (y un código de dos factores si tu cuenta lo usa).
 2. **[Selecciona tu iglesia](./logging-in.md#selecting-your-church)** -- Elige qué iglesia debe atender este quiosco.
-3. **[Configura una impresora](./printer-setup.md)** -- Abre la Configuración de administrador oculta, elige una impresora de red y haz una impresión de prueba. Omite este paso si no necesitas etiquetas.
-4. **[Establece un PIN del quiosco](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- Bloquea la Configuración de administrador para que las familias no puedan cambiar la configuración del quiosco.
-5. **Elige el tipo de estación** -- Deja el quiosco en modo de autoservicio, o activa el [modo de estación atendida](./admin-settings.md#self-service-and-manned-stations) para un mostrador atendido por voluntarios con herramientas de salida.
+3. **[Establece un PIN del kiosco](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- La aplicación pide un PIN de 4 a 6 dígitos que bloquea la Configuración de administrador para que las familias no puedan cambiar la configuración del kiosco.
+4. **[Configura una impresora](./printer-setup.md)** -- Abre la Configuración de administrador oculta, elige una impresora de red y haz una impresión de prueba. Omite este paso si no necesitas etiquetas.
+5. **Elige el modo de estación** -- Deja el kiosco en **Autoregistro**, o cámbialo a [Registro asistido o Solo salida](./admin-settings.md#self-service-and-manned-stations) para un mostrador atendido por voluntarios. Opcionalmente, [regístralo como estación administrada](./admin-settings.md#registering-a-managed-station) para que deje de usar una cuenta del personal.
+6. **[Ejecuta el diagnóstico de la estación](./admin-settings.md#station-diagnostics)** -- Comprueba la conexión, la cámara y la impresora antes del primer servicio.
 
 Después del primer inicio de sesión, la aplicación guarda tu inicio de sesión y la selección de iglesia. En los siguientes inicios, pasará directamente a la pantalla de servicios automáticamente.
 
@@ -50,7 +51,7 @@ Asegúrate de que el administrador de tu iglesia haya configurado los servicios,
 
 - [Iniciar sesión](./logging-in.md) -- Inicio de sesión, códigos de dos factores, selección de iglesia, inicio automático y política de privacidad.
 - [Configuración de la impresora](./printer-setup.md) -- Cómo encontrar, seleccionar y probar tu impresora de etiquetas, y leer el registro de diagnóstico de la impresora.
-- [Configuración de administrador y PIN del quiosco](./admin-settings.md) -- El menú de administración oculto, el PIN del quiosco, estaciones de autoservicio vs. atendidas, y cerrar sesión.
+- [Configuración de administrador y PIN del kiosco](./admin-settings.md) -- El menú de administración oculto, el PIN del kiosco, los modos de estación, las estaciones administradas, los diagnósticos y cerrar sesión.
 - [Pantalla, reposo e idioma del quiosco](./kiosk-display.md) -- La marca, el protector de pantalla y la configuración de idioma que respeta el quiosco.
 - [Solución de problemas y funcionamiento sin conexión](./troubleshooting.md) -- Qué significa cada mensaje y qué hace el quiosco sin conexión.
 

@@ -28,7 +28,7 @@ Når Nyheter er på og det finnes minst ett innlegg, vises en seksjon **News** �
 - Trykk på et kort for å lese hele innlegget i et ark som glir opp over Hjem -- bildet, forfatteren og datoen, og hele teksten. Lukk arket for å komme tilbake dit du var.
 - Trykk på **All news** i seksjonens overskrift for å åpne skjermen Nyheter.
 
-Hvis menigheten din valgte én enkelt bloggkategori for Nyheter, vises bare innlegg fra den kategorien her og på skjermen Nyheter; resten forblir på bloggen på nettstedet.
+Hvis menigheten din valgte bestemte bloggkategorier for Nyheter, vises bare innlegg fra disse kategoriene her og på skjermen Nyheter; resten forblir på bloggen på nettstedet.
 
 ## Skjermen Nyheter
 
@@ -50,4 +50,4 @@ Nyheter er det samme innholdet som menighetens blogg, bare levert inne i appen. 
 
 - [Blogg](./blog.md) -- De samme innleggene på menighetens nettsted, med kategorier, merkelapper og RSS
 - [Navigere i B1App](../getting-started/navigating.md#home) -- Alle seksjonene på dashbordet Hjem
-- [Innstillinger for mobilappen (B1 Admin)](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- Hvordan menigheten din slår på Nyheter og velger kategori
+- [Mobile App Settings (B1 Admin)](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- Hvordan menigheten din slår på Nyheter og velger sine kategorier

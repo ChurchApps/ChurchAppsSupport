@@ -21,10 +21,10 @@ Lessons.church nutzt dasselbe ChurchApps-Kontosystem wie B1.church. Wenn Sie ber
 
 ## Ein neues Konto registrieren
 
-1. Gehen Sie in Ihrem Webbrowser zu [Lessons.church](https://lessons.church).
-2. Klicken Sie auf **Register** in der oberen Navigationsleiste (neben **Login**) oder auf **Kostenlos für den Lehrplan anmelden** auf der Startseite.
+1. Gehen Sie in Ihrem Webbrowser zu [lessons.church/login](https://lessons.church/login). Die öffentlichen Seiten haben keine Schaltflächen **Login** oder **Register** mehr, nutzen Sie daher diese Adresse.
+2. Klicken Sie unter dem Anmeldeformular auf **Register**.
 3. Das Registrierungsformular öffnet sich.
-4. Geben Sie Ihren **Vornamen**, **Nachnamen** und Ihre **E-Mail-Adresse** ein.
+4. Geben Sie Ihren **Vornamen**, Ihren **Nachnamen** und Ihre **E-Mail-Adresse** ein — oder klicken Sie stattdessen auf **Mit Google fortfahren** oder **Mit Microsoft fortfahren**, um sich mit diesem Konto zu registrieren.
 5. Erstellen Sie ein **Passwort** für Ihr Konto.
 6. Senden Sie das Registrierungsformular ab.
 
@@ -52,11 +52,11 @@ Wenn jemand in Ihrer Gemeinde bereits Lessons.church eingerichtet hat, bitten Si
 
 Wenn Sie bereits ein ChurchApps-Konto von B1.church oder einem anderen ChurchApps-Werkzeug haben:
 
-1. Gehen Sie zu [Lessons.church](https://lessons.church) und klicken Sie auf **Login**.
-2. Geben Sie Ihre bestehende **E-Mail-Adresse** und Ihr **Passwort** ein.
+1. Gehen Sie zu [lessons.church/login](https://lessons.church/login). Wenn Sie das Portal oder den Admin-Bereich öffnen, während Sie abgemeldet sind, gelangen Sie ebenfalls hierher.
+2. Geben Sie Ihre bestehende **E-Mail-Adresse** und Ihr **Passwort** ein oder klicken Sie auf **Mit Google fortfahren** oder **Mit Microsoft fortfahren**, um sich mit einem Google- oder Microsoft-Konto anzumelden, das dieselbe E-Mail-Adresse verwendet.
 3. Sie werden zum Portal weitergeleitet, wo Sie Ihre Klassenzimmer und Zeitpläne verwalten können. Wenn Sie mehr als einer Gemeinde angehören, wählen Sie bei Aufforderung die Gemeinde aus, in der Sie arbeiten möchten.
 
-Nach der Anmeldung ersetzt Ihr Name die Schaltflächen **Login** und **Register** in der Kopfzeile. Klicken Sie darauf, um die Links **Zeitpläne**, **Admin** (nur für Inhaltsredakteure) und **Abmelden** zu sehen.
+Nach der Anmeldung erscheint Ihr Name in der Kopfzeile. Klicken Sie darauf, um die Links **Zeitpläne**, **Admin** (nur für Inhaltsredakteure) und **Abmelden** zu sehen.
 
 :::info
 Ihr ChurchApps-Konto funktioniert über alle ChurchApps-Produkte hinweg. Ein Konto gibt Ihnen Zugang zu B1 Admin, B1.church, Lessons.church und mehr.

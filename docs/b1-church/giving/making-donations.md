@@ -80,7 +80,7 @@ If donations you've given were recorded in more than one currency, your year-to-
 Donations are processed securely by the payment provider your church has connected. What you can pay with depends on that provider:
 
 - **Stripe** -- credit or debit card (including Apple Pay and Google Pay for one-time gifts), or a bank account (ACH in the US, pre-authorized debit in Canada).
-- **Kingdom Funding** -- credit or debit card, or a bank account (ACH), chosen with the **Card** / **Bank (ACH)** toggle.
+- **Kingdom Funding** -- credit or debit card, or a bank account (ACH), chosen with the **Card** / **Bank (ACH)** toggle. Your church may set a different processing fee for bank gifts, so the fee you're offered to cover updates when you switch between **Card** and **Bank (ACH)**.
 - **Paystack** (churches in Africa) -- local cards, mobile money, and bank transfer, in your local currency; payment finishes in a secure Paystack window.
 - **PayPal and Venmo** -- churches that already had PayPal set up show **PayPal** and **Venmo** buttons above the card fields for one-time gifts. Recurring gifts use the card fields.
 

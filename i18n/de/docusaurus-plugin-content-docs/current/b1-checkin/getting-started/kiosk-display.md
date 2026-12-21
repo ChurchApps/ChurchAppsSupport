@@ -49,11 +49,17 @@ Der Ruhebildschirm ist ein Bildschirmschoner, der auf dem [Suchbildschirm](../ch
 - Das Logo der Gemeinde und ein pulsierender Hinweis **Zum Einchecken tippen** erscheinen unten.
 - Tippen Sie irgendwo, um die Folien zu schließen und zum Suchbildschirm zurückzukehren.
 
-Der Ruhebildschirm erscheint auf keinem anderen Bildschirm; eine Familie, die mitten im Check-in weggeht, lässt daher ihren Haushaltsbildschirm sichtbar. Der Kiosk setzt einen halbfertigen Check-in nicht selbst zurück; die nächste Familie (oder eine Freiwillige oder ein Freiwilliger) kann auf den Zurück-Pfeil tippen, um zum Suchbildschirm zurückzukehren. Das [Formular zur Gastregistrierung](../check-in/looking-up-members.md#registering-as-a-guest) ist die Ausnahme: Es schließt sich selbst nach 2 Minuten ohne Eingabe oder Berührung.
+Der Ruhebildschirm erscheint auf anderen Bildschirmen nicht. Stattdessen schützt der Kiosk eine Familie, die mitten im Check-in weggeht, mit einem Datenschutz-Timeout. Siehe unten [Einen unvollständigen Check-in verwerfen](#clearing-an-unfinished-check-in). Das [Formular zur Gastregistrierung](../check-in/looking-up-members.md#registering-as-a-guest) ist die Ausnahme: Es schließt sich selbst nach 2 Minuten ohne Eingabe oder Berührung.
 
 :::tip
 Nutzen Sie den Ruhebildschirm für Grafiken zu einer Predigtreihe, kommende Veranstaltungen oder eine Folie „Willkommen – tippen Sie zum Einchecken“. Bilder werden vollbildschirmfüllend gezeigt, daher wirken Querformatbilder im Seitenverhältnis des Tablets am besten.
 :::
+
+## Einen unvollständigen Check-in verwerfen {#clearing-an-unfinished-check-in}
+
+Auf den Bildschirmen Suche, Familie, Raumauswahl, Gast hinzufügen, Scanner, Check-in abgeschlossen und Auscheck-Bildschirmen beobachtet der Kiosk zwei Minuten ohne Berührung. In den letzten 15 Sekunden zeigt er **Noch da?** -- *Familiendaten werden in 15 Sekunden gelöscht.* -- und ein Tippen irgendwo (**Zum Fortfahren tippen**) belässt den Bildschirm, wie er ist. Tippt niemand, löscht der Kiosk die Daten der Familie und kehrt zum Startbildschirm seines [Stationsmodus](./admin-settings.md#self-service-and-manned-stations) zurück: zum Suchbildschirm bzw. an einer Auscheck-Station zum Auscheck-Tastenfeld. Beim Ablauf des Timers wird nichts ein- oder ausgecheckt.
+
+Dieser Timeout ist fest eingebaut und funktioniert unabhängig davon, ob der Ruhebildschirm aktiviert ist.
 
 ## Wann Änderungen am Erscheinungsbild wirksam werden {#when-appearance-changes-take-effect}
 

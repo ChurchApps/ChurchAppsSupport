@@ -32,9 +32,10 @@ When you launch the app for the first time, you will go through these steps:
 
 1. **[Log in](./logging-in.md)** -- Enter your email and password (and a two-factor code if the account uses one).
 2. **[Select your church](./logging-in.md#selecting-your-church)** -- Choose which church this kiosk should serve.
-3. **[Set up a printer](./printer-setup.md)** -- Open the hidden Admin Settings, choose a network printer, and run a test print. Skip this if you do not need labels.
-4. **[Set a kiosk PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- Lock the Admin Settings so families cannot change the kiosk's configuration.
-5. **Choose the station type** -- Leave the kiosk in self-service mode, or turn on [Manned station mode](./admin-settings.md#self-service-and-manned-stations) for a volunteer-run desk with check-out tools.
+3. **[Set a kiosk PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- The app asks for a 4-6 digit PIN that locks the Admin Settings so families cannot change the kiosk's configuration.
+4. **[Set up a printer](./printer-setup.md)** -- Open the hidden Admin Settings, choose a network printer, and run a test print. Skip this if you do not need labels.
+5. **Choose the station mode** -- Leave the kiosk on **Self Check-in**, or switch to [Assisted Check-in or Checkout](./admin-settings.md#self-service-and-manned-stations) for a volunteer-run desk. Optionally [register it as a managed station](./admin-settings.md#registering-a-managed-station) so it no longer runs on a staff account.
+6. **[Run station diagnostics](./admin-settings.md#station-diagnostics)** -- Check the connection, camera, and printer before the first service.
 
 After the first login, the app saves your sign-in and church selection. On future launches, it will skip straight to the services screen automatically.
 
@@ -50,7 +51,7 @@ Make sure your church administrator has configured services, service times, and 
 
 - [Logging In](./logging-in.md) -- Login, two-factor codes, church selection, auto-login, and the privacy policy.
 - [Printer Setup](./printer-setup.md) -- How to discover, select, and test your label printer, and read the printer diagnostics log.
-- [Admin Settings and Kiosk PIN](./admin-settings.md) -- The hidden admin menu, the kiosk PIN, self-service vs. manned stations, and logging out.
+- [Admin Settings and Kiosk PIN](./admin-settings.md) -- The hidden admin menu, the kiosk PIN, station modes, managed stations, diagnostics, and logging out.
 - [Kiosk Display, Idle Screen, and Language](./kiosk-display.md) -- The branding, screensaver, and language settings the kiosk honors.
 - [Troubleshooting and Offline Behavior](./troubleshooting.md) -- What each message means and what the kiosk does without a connection.
 

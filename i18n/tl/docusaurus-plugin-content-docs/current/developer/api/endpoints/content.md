@@ -133,12 +133,12 @@ Batayang path: `/content/pageHistory`
 
 Batayang path: `/content/posts`
 
-Ang mga blog post ay hiwalay na row: `title`, `slug` (natatangi bawat simbahan), `excerpt`, `content` (markdown na katawan), `authorId`, `photoUrl`, `publishDate`, `category`, at `tags`. Nai-publish ang post kapag nakatakda na ang `publishDate` at nasa nakaraan na. Dinadagdagan ng `authorName` na kinuha mula sa `authorId` ang bawat post sa mga read endpoint. Tingnan ang [Website Builder Architecture](../../architecture/website-builder.md#blog).
+Ang mga blog post ay hiwalay na row: `title`, `slug` (natatangi bawat simbahan), `excerpt`, `content` (markdown na katawan), `authorId`, `photoUrl`, `publishDate`, `category`, at `tags`. Tinatrim ang `category` kapag na-save ang post. Nai-publish ang post kapag nakatakda na ang `publishDate` at nasa nakaraan na. Dinadagdagan ng `authorName` na kinuha mula sa `authorId` ang bawat post sa mga read endpoint. Tingnan ang [Website Builder Architecture](../../architecture/website-builder.md#blog).
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | Ilista ang mga nai-publish na post, may pagination (hanggang 50 bawat pahina) |
-| GET | `/public/:churchId/categories` | Public | — | Mga natatanging kategorya sa mga nai-publish na post |
+| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | Ilista ang mga nai-publish na post, may pagination (hanggang 50 bawat pahina). Ulitin ang `category` (`?category=A&category=B`, hanggang 50) para magbalik ng mga post sa alinman sa mga nakalistang kategorya; hindi pinapansin ng pagtutugma ang mga nangungunang at sumusunod na espasyo |
+| GET | `/public/:churchId/categories` | Public | — | Mga natatanging kategorya sa mga nai-publish na post, tinrim at inayos ayon sa alpabeto |
 | GET | `/public/:churchId/slug/:slug` | Public | — | Kunin ang nai-publish na post ayon sa slug |
 | GET | `/rss/:churchId?siteUrl=` | Public | — | RSS 2.0 feed ng mga nai-publish na post (ang mga link ay binubuo bilang `{siteUrl}/blog/{slug}`) |
 | GET | `/:id` | JWT | — | Kunin ang post ayon sa ID |

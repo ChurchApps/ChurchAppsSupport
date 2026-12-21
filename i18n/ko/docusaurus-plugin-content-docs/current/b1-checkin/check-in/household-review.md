@@ -32,7 +32,7 @@ description: "검색 결과에서 사람을 선택한 후 B1 Checkin에서 가�
 - **현재 그룹 배정 요약** (카드가 접혀 있을 때 이름 아래에 작은 칩으로 표시)
 - 오늘 이 예배에 이미 체크인했다면 **이미 체크인됨** 배지
 - 이름 표시 메모(알레르기나 기타 경고)가 있으면 노란색 **경고 배지**로 표시되는 **이름표 메모**
-- [직접 응대하는 창구](../getting-started/admin-settings.md#self-service-and-manned-stations)에서 [사람의 프로필 편집](#editing-a-profile-manned-stations)을 위한 **연필 아이콘**
+- [직원 응대 체크인 스테이션](../getting-started/admin-settings.md#self-service-and-manned-stations)에서 [사람의 프로필 편집](#editing-a-profile-manned-stations)을 위한 **연필 아이콘**
 - 오른쪽의 **펼치기/접기 화살표**
 
 구성원이 최소 한 개의 그룹을 선택하면 카드 왼쪽 가장자리에 색깔 막대가 나타납니다. 가구에 아무도 없이 불러와지면 화면에 **No household members found**(가족 구성원을 찾을 수 없음)가 표시됩니다.
@@ -53,9 +53,9 @@ description: "검색 결과에서 사람을 선택한 후 B1 Checkin에서 가�
 
 카드를 다시 탭하면 접힙니다.
 
-## 프로필 편집하기 (직접 응대 창구) {#editing-a-profile-manned-stations}
+## 프로필 편집하기 (직원 응대 체크인 스테이션) {#editing-a-profile-manned-stations}
 
-[직접 응대 창구 모드](../getting-started/admin-settings.md#self-service-and-manned-stations)의 창구에서는 각 구성원 카드에 **연필 아이콘**이 있습니다. 자원봉사자는 이를 탭하여 B1 Admin을 열지 않고도 기록을 즉시 바로잡을 수 있습니다.
+[직원 응대 체크인 모드](../getting-started/admin-settings.md#self-service-and-manned-stations)의 스테이션에서는 각 구성원 카드에 **연필 아이콘**이 있습니다([등록된 스테이션](../getting-started/admin-settings.md#registering-a-managed-station)에서는 프로필을 편집할 수 없으므로 연필 아이콘이 없습니다). 자원봉사자는 이를 탭하여 B1 Admin을 열지 않고도 기록을 즉시 바로잡을 수 있습니다.
 
 1. 구성원 카드의 **연필**을 탭합니다. **Edit Profile**(프로필 편집) 창이 그 사람의 현재 정보를 불러옵니다.
 2. **First Name**(이름), **Last Name**(성), **Birth Date**(생년월일, `YYYY-MM-DD` 형식으로 입력), **Mobile Phone**(휴대폰), **Email**(이메일), **Name Tag Notes**(이름표 메모) 중 원하는 것을 바꿉니다.

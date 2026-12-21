@@ -26,7 +26,7 @@ FreePlay Admin su [admin.freeplay.church](https://admin.freeplay.church) è dove
 ## Accesso
 
 1. Vai su [admin.freeplay.church](https://admin.freeplay.church).
-2. Accedi con la tua email e password ChurchApps, lo stesso login che usi per B1 Admin. Non esiste un account FreePlay separato.
+2. Accedi con la tua email e password ChurchApps, lo stesso login che usi per B1 Admin. Puoi anche cliccare su **Continua con Google** o **Continua con Microsoft** per accedere con un account Google o Microsoft che usa lo stesso indirizzo email. Non esiste un account FreePlay separato.
 3. Se il tuo login appartiene a più di una chiesa, scegli la chiesa di cui vuoi gestire gli schermi. Puoi cambiare chiesa in seguito dal menu utente in alto a destra; FreePlay Admin torna alla pagina **Schermi** quando lo fai.
 
 Dopo l'accesso arrivi su **Schermi**. Se hai aperto un link specifico, come un link di abbinamento dal codice QR di una TV, FreePlay Admin ti porta lì.

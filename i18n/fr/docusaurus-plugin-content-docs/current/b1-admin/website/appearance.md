@@ -31,7 +31,7 @@ Si votre église dispose de plusieurs sites web, utilisez le sélecteur de site 
 ## Palette de couleurs {#color-palette}
 
 1. Cliquez sur **Palette de couleurs** dans le panneau Paramètres de style.
-2. Sous **Valeurs de couleur**, vous verrez les cinq **couleurs de base** -- **Claire** (la nuance la plus claire, pour les arrière-plans de section), **Accent clair** (accent doux pour les arrière-plans discrets), **Accent** (accent principal pour les boutons et les mises en évidence), **Accent foncé** (accent profond pour les titres et les liens) et **Foncée** (la nuance la plus sombre, pour le texte) -- ainsi que les **couleurs sémantiques** : **Principale** (boutons et liens principaux), **Secondaire**, **Succès**, **Avertissement** et **Erreur**. Les couleurs de base sont les pastilles proposées partout dans l'éditeur de pages ; les couleurs sémantiques régissent les choix de **Couleur** de l'élément **Bouton lien** et les messages d'état.
+2. Sous **Valeurs de couleur**, vous verrez les cinq **couleurs de base** -- **Claire** (la nuance la plus claire, pour les arrière-plans de section), **Accent clair** (accent doux pour les arrière-plans discrets), **Accent** (accent principal pour les boutons et les mises en évidence), **Accent foncé** (accent profond pour les titres et les liens) et **Foncée** (la nuance la plus sombre, pour le texte) -- ainsi que les **couleurs sémantiques** : **Principale** (boutons et liens principaux), **Secondaire**, **Succès**, **Avertissement** et **Erreur**. Les couleurs de base sont les pastilles proposées partout dans l'éditeur de pages ; les couleurs sémantiques régissent les choix de **Couleur** de l'élément **Bouton lien** et les messages d'état. **Principale** colore aussi les boutons intégrés de votre site public et des pages intégrées (par exemple les boutons des formulaires de don, d'inscription et d'inscription aux activités) ; si aucune couleur Principale n'est enregistrée, ils utilisent votre couleur **Accent**.
 3. Cliquez sur n'importe quelle pastille de couleur pour ouvrir le sélecteur de couleurs. Faites glisser le curseur ou saisissez une valeur hexadécimale pour choisir votre couleur.
 4. L'**aperçu des combinaisons de couleurs** montre chaque association de vos couleurs de base en arrière-plan et en texte, afin de voir lesquelles se lisent bien ensemble.
 5. Utilisez les **palettes suggérées** (seize schémas prêts à l'emploi, de **Palette 1** à **Palette 16**) pour partir d'un schéma de couleurs prédéfini. Cliquer sur une palette charge simplement ses cinq couleurs de base dans l'éditeur ; vos couleurs sémantiques sont conservées.
@@ -86,7 +86,7 @@ Les widgets du site apparaissent sur chaque page de votre site, flottant au-dess
 - **Lanceur** -- Un bouton flottant qui ouvre un menu d'accès rapide, par exemple des liens vers les dons, le pointage ou le bulletin.
 
 1. Repérez la carte **Annonce et widgets** sous les Paramètres de style.
-2. Pour le **Bandeau d'annonce**, cochez **Activé** et renseignez le **texte**, un **URL du lien** et un **texte du lien** facultatifs, ainsi que la **couleur d'arrière-plan** et la **couleur du texte**. Définissez une **date de début** et une **date de fin** pour n'afficher le bandeau que pendant cette période.
+2. Pour le **Bandeau d'annonce**, cochez **Activé** et renseignez le **texte**, un **URL du lien** et un **texte du lien** facultatifs, ainsi que la **couleur d'arrière-plan** et la **couleur du texte**. Définissez une **date de début** et une **date de fin** pour n'afficher le bandeau que pendant cette période. Cochez **Faire défiler le texte sur le bandeau** pour garder le bandeau sur une seule ligne et faire défiler le message (et son lien) de droite à gauche. Le défilement se met en pause lorsqu'un visiteur survole le bandeau, appuie dessus ou passe au lien avec la touche Tab ; les visiteurs dont l'appareil est configuré pour réduire les animations voient le bandeau habituel, sur plusieurs lignes.
 3. Pour le **Lanceur**, cochez **Activé**, puis cliquez sur **Ajouter une action** pour chaque lien (jusqu'à cinq) et donnez-lui un **libellé**, une **URL** et une **icône**. Choisissez sa **position** (en bas à droite ou en bas à gauche) et sa **couleur**.
 4. Cliquez sur **Enregistrer**.
 
@@ -103,7 +103,7 @@ La carte **Redirections et analytique** (sous les Paramètres de style) regroupe
 
 1. Cliquez sur **CSS et JavaScript** dans le panneau Paramètres de style.
 2. Ajoutez du **CSS personnalisé** pour remplacer les styles par défaut dans le cadre d'une personnalisation avancée.
-3. Ajoutez du **HTML personnalisé** pour les codes de suivi ou d'autres scripts.
+3. Ajoutez du **HTML personnalisé** pour les codes de suivi ou d'autres scripts. Ces scripts se chargent aussi dans l'application mobile de votre église. Par exemple, si vous ajoutez Logos RefTagger ici, les références bibliques des articles [Actualités](/docs/b1-church/content/news) ouverts dans l'application sont également balisées.
 4. Utilisez les sections **Exemples de CSS courants** et **Exemples de JavaScript courants** pour des extraits prêts à l'emploi, puis cliquez sur **Enregistrer les modifications**.
 
 :::warning

@@ -46,7 +46,9 @@ La tua chiesa riceve un sottodominio gratuito su **yourchurch.b1.church**. È l'
 3. Salva le modifiche.
 
 :::info
-Il tuo sottodominio deve essere unico tra tutte le chiese ChurchApps. Se il nome che preferisci è già preso, prova ad aggiungere la tua città o la provincia (ad esempio, "gracechurch-dallas").
+Il tuo sottodominio deve essere unico tra tutte le chiese ChurchApps e può contenere solo lettere minuscole e numeri -- niente spazi, trattini o maiuscole. Se il nome che preferisci è già preso, prova ad aggiungere la tua città o la provincia (ad esempio, "gracechurchdallas").
+
+Se B1 non riesce a salvare il sottodominio, il motivo compare sotto il campo **Sottodominio** e il modulo resta aperto per permetterti di correggerlo -- ad esempio **Sottodominio non disponibile** quando il nome è già preso, oppure "Inserisci solo lettere minuscole e numeri per il sottodominio. Esempio: primachiesa."
 :::
 
 Se vuoi che i visitatori raggiungano il tuo sito con un dominio tuo (ad esempio, **`www.gracechurch.org`**), vedi [Dominio personalizzato](./custom-domain.md).

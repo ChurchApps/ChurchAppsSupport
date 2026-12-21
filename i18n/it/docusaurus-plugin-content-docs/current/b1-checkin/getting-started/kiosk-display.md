@@ -49,11 +49,17 @@ La schermata di inattività è uno screensaver che si attiva nella [schermata di
 - Il logo della chiesa e un invito pulsante **Tocca per fare il check-in** compaiono in basso.
 - Tocca in un punto qualsiasi per chiudere le diapositive e tornare alla schermata di ricerca.
 
-La schermata di inattività non compare nelle altre schermate, quindi una famiglia che si allontana a metà del check-in lascia visibile la propria schermata del nucleo familiare. Il kiosk non annulla da solo un check-in non terminato; la famiglia successiva (o un volontario) può toccare la freccia indietro per tornare alla schermata di ricerca. Il [modulo di registrazione ospiti](../check-in/looking-up-members.md#registering-as-a-guest) fa eccezione: si chiude da solo dopo 2 minuti senza digitare né toccare.
+La schermata di inattività non compare nelle altre schermate. Invece, il chiosco protegge una famiglia che si allontana a metà del check-in con un timeout di privacy. Vedi [Cancellare un check-in non terminato](#clearing-an-unfinished-check-in) più sotto. Il [modulo di registrazione ospiti](../check-in/looking-up-members.md#registering-as-a-guest) fa eccezione: si chiude da solo dopo 2 minuti senza digitare né toccare.
 
 :::tip
 Usa la schermata di inattività per le immagini della serie di predicazioni, gli eventi imminenti o una diapositiva "Benvenuto -- tocca per fare il check-in". Le immagini vengono mostrate a tutto schermo, quindi le immagini in orizzontale nel rapporto d'aspetto del tablet rendono meglio.
 :::
+
+## Cancellare un check-in non terminato {#clearing-an-unfinished-check-in}
+
+Sulle schermate di ricerca, nucleo familiare, selezione aula, aggiunta ospite, scanner, check-in completato e check-out, il chiosco controlla due minuti senza tocchi. Per gli ultimi 15 secondi mostra **Ancora qui?** -- *Cancellazione dei dati della famiglia tra 15 secondi.* -- e toccare ovunque (**Tocca per continuare**) mantiene la schermata com'è. Se nessuno tocca, il chiosco cancella i dati della famiglia e torna alla schermata iniziale della sua [modalità postazione](./admin-settings.md#self-service-and-manned-stations): la schermata di ricerca, o il tastierino di check-out su una postazione Check-out. Quando il timer scade, non viene fatto alcun check-in né check-out.
+
+Questo timeout è integrato e funziona indipendentemente dal fatto che la schermata di inattività sia attiva o meno.
 
 ## Quando le modifiche all'aspetto hanno effetto {#when-appearance-changes-take-effect}
 

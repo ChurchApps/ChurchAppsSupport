@@ -31,7 +31,7 @@ Se la tua chiesa ha più di un sito web, usa il selettore dei siti nell'intestaz
 ## Tavolozza dei colori {#color-palette}
 
 1. Fai clic su **Tavolozza dei colori** nel pannello Impostazioni di stile.
-2. Sotto **Valori dei colori** vedrai i cinque **Colori di base** -- **Chiaro** (la tonalità più chiara, per gli sfondi delle sezioni), **Accento chiaro** (accento morbido per sfondi discreti), **Accento** (accento principale per pulsanti ed evidenziazioni), **Accento scuro** (accento intenso per titoli e link) e **Scuro** (la tonalità più scura, per il testo) -- e i **Colori semantici**: **Primario** (pulsanti e link principali), **Secondario**, **Successo**, **Avviso** ed **Errore**. I colori di base sono i campioni offerti ovunque nell'editor delle pagine; i colori semantici determinano le scelte di **Colore** dell'elemento **Link pulsante** e i messaggi di stato.
+2. In **Valori dei colori** vedrai i cinque **Colori di base** -- **Chiaro** (la tonalità più chiara, per gli sfondi delle sezioni), **Accento chiaro** (accento morbido per sfondi discreti), **Accento** (accento principale per pulsanti ed evidenziazioni), **Accento scuro** (accento intenso per titoli e link) e **Scuro** (la tonalità più scura, per il testo) -- e i **Colori semantici**: **Primario** (pulsanti e link principali), **Secondario**, **Successo**, **Avviso** ed **Errore**. I colori di base sono i campioni offerti ovunque nell'editor delle pagine; i colori semantici determinano le scelte di **Colore** dell'elemento **Link pulsante** e i messaggi di stato. **Primario** colora anche i pulsanti integrati del tuo sito pubblico e delle pagine incorporate (ad esempio i pulsanti dei moduli di donazione, iscrizione e registrazione); se non è salvato alcun Primario, usano il tuo colore **Accento**.
 3. Fai clic su un campione di colore qualsiasi per aprire il selettore dei colori. Trascina il cursore oppure inserisci un valore esadecimale per scegliere il colore.
 4. L'**Anteprima delle combinazioni di colori** mostra ogni abbinamento dei tuoi colori di base come sfondo e testo, così puoi vedere quali si leggono bene insieme.
 5. Usa le **Tavolozze suggerite** (sedici schemi già pronti, da **Tavolozza 1** a **Tavolozza 16**) per partire da uno schema di colori già pronto. Facendo clic su una tavolozza si caricano nell'editor solo i suoi cinque colori di base; i tuoi colori semantici restano invariati.
@@ -86,7 +86,7 @@ I widget del sito compaiono su ogni pagina del sito, sovrapposti al contenuto de
 - **Lanciatore** -- Un pulsante flottante che apre un menu di accesso rapido, ad esempio collegamenti per le donazioni, il check-in o il bollettino.
 
 1. Trova la scheda **Annuncio e widget** sotto le Impostazioni di stile.
-2. Per la **Barra degli annunci**, seleziona **Attivato** e compila il **Testo**, un **URL del collegamento** e un **Testo del collegamento** facoltativi, oltre al **Colore di sfondo** e al **Colore del testo**. Imposta una **Data di inizio** e una **Data di fine** per mostrare la barra solo in quel periodo.
+2. Per la **Barra degli annunci**, seleziona **Attivato** e compila il **Testo**, un **URL del collegamento** e un **Testo del collegamento** facoltativi, oltre al **Colore di sfondo** e al **Colore del testo**. Imposta una **Data di inizio** e una **Data di fine** per mostrare la barra solo in quel periodo. Seleziona **Fai scorrere il testo lungo la barra** per tenere la barra su una sola riga e far scorrere il messaggio (e il suo link) da destra a sinistra. Lo scorrimento si ferma quando un visitatore passa sopra la barra, la preme o vi si sposta con Tab fino al suo link, e i visitatori il cui dispositivo è impostato per ridurre il movimento vedono invece la barra normale a capo.
 3. Per il **Lanciatore**, seleziona **Attivato**, poi fai clic su **Aggiungi azione** per ogni collegamento (fino a cinque) e assegnagli un'**Etichetta**, un **URL** e un'**Icona**. Scegli la sua **Posizione** (in basso a destra o in basso a sinistra) e il suo **Colore**.
 4. Fai clic su **Salva**.
 
@@ -103,7 +103,7 @@ La scheda **Reindirizzamenti e statistiche** (sotto le Impostazioni di stile) co
 
 1. Fai clic su **CSS e Javascript** nel pannello Impostazioni di stile.
 2. Aggiungi **CSS personalizzato** per sovrascrivere gli stili predefiniti per personalizzazioni avanzate.
-3. Aggiungi **HTML personalizzato** per codici di tracciamento o altri script.
+3. Aggiungi **HTML personalizzato** per codici di tracciamento o altri script. Questi script vengono caricati anche nell'app mobile della tua chiesa. Ad esempio, se aggiungi qui Logos RefTagger, anche i riferimenti biblici negli articoli di [Notizie](/docs/b1-church/content/news) aperti nell'app vengono taggati.
 4. Usa le sezioni **Esempi comuni di CSS** ed **Esempi comuni di JavaScript** per frammenti già pronti, poi fai clic su **Salva modifiche**.
 
 :::warning

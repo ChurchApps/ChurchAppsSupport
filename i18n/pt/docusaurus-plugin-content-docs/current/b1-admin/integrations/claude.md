@@ -45,7 +45,8 @@ Funciona no site do Claude, no aplicativo de desktop do Claude e no aplicativo d
 
 1. Clique em **Conectar**. Abre-se uma página de login do B1.
 2. Entre com sua conta do B1. Se você fizer parte de mais de uma igreja, confira se a página indica a igreja certa ("Você gostaria de acessar os seguintes dados de *sua igreja*…").
-3. O B1 lista o que o Claude está pedindo (**Tudo o que a sua conta do B1 pode acessar**), informa que o aplicativo se registrou no B1 e confirma que você será enviado de volta para o **claude.ai**. Clique em **Permitir**.
+3. O B1 lista o que o Claude está pedindo (**Todas as suas permissões nesta igreja**), informa que o aplicativo se registrou no B1 e confirma que você será enviado de volta para o **claude.ai**. Clique em **Permitir**.
+   Se você for administrador de servidor da ChurchApps, também verá uma caixa **Conceder acesso total de administrador do servidor**. Deixe-a desmarcada, a menos que queira que o Claude execute ações em todo o servidor, inclusive mudanças que afetem outras igrejas. Quando ela estiver marcada, o acesso do Claude é renovado a cada 15 minutos e termina assim que você deixar de ser administrador do servidor.
 
 Você volta ao Claude, e o B1 aparece como conectado.
 
@@ -160,7 +161,7 @@ Reinicie o Claude Desktop. O menu de conectores na caixa de mensagens do chat mo
 
 #### Claude.ai (web) -- conector personalizado
 
-Veja a **Opção 1** acima. O conector usa OAuth 2.1: o Claude descobre o servidor de autorização do B1 a partir de `https://api.churchapps.org/.well-known/oauth-protected-resource`, registra-se com Dynamic Client Registration e entra com PKCE. Nos planos Team e Enterprise, um proprietário pode precisar adicionar o conector para a organização primeiro. O Claude não solicita escopos específicos, então a página de consentimento oferece tudo o que a conta do B1 conectada pode acessar. Revogue-o em **Configurações → Desenvolvedor → Aplicativos conectados** no B1 Admin.
+Veja a **Opção 1** acima. O conector usa OAuth 2.1: o Claude descobre o servidor de autorização do B1 a partir de `https://api.churchapps.org/.well-known/oauth-protected-resource`, registra-se com Dynamic Client Registration e entra com PKCE. Nos planos Team e Enterprise, um proprietário pode precisar adicionar o conector para a organização primeiro. O Claude não solicita escopos específicos, então a página de consentimento oferece todas as permissões do usuário conectado naquela igreja. O acesso em todo o servidor (**Server.Admin**) nunca é incluído, a menos que um administrador do servidor marque **Conceder acesso total de administrador do servidor** na página de consentimento -- veja [Delegação de administrador do servidor](/docs/developer/api/connected-apps#server-admin-delegation). Revogue-o em **Configurações → Desenvolvedor → Aplicativos conectados** no B1 Admin.
 
 ### Como funciona
 

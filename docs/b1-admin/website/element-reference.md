@@ -16,7 +16,7 @@ Elements are the building blocks you drop into a section in the [page editor](./
 
 - You need the **Edit Content** (content.edit) permission to open the editor
 - Read [Using the Page Editor](./page-editor.md) first for how to add, select, move, and style elements
-- Upload the photos and documents you plan to use under [Files](./files.md); the **Select Photo** buttons below open the same gallery
+- Upload the photos and documents you plan to use under [Files](./files.md); the **Select Photo** buttons below open the same gallery. Its **Stock Photos** tab also lets you search free Pexels photos and, under **Website templates · AI-generated images**, the twelve AI-generated pictures the [site templates](./site-templates.md) use (typing a search term narrows them too). Picking a searched or template photo opens the crop tool so you can frame it first.
 
 </div>
 

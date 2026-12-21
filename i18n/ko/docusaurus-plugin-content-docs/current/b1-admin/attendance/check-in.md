@@ -33,8 +33,10 @@ B1 Checkin 앱은 B1 Admin의 출석 설정과 연결됩니다. 성도가 체크
    - **Android/Samsung 태블릿:** [Google Play Store](https://play.google.com/store/apps/details?id=church.b1.checkin)
    - **Amazon Fire 태블릿:** [Amazon App Store](https://www.amazon.com/Live-Church-Solutions-B1-Check-In/dp/B0FW5HKRB5/)
 3. **B1 Checkin 앱에 로그인합니다.** **Checkin** 출석 권한(또는 **Edit Attendance**)이 있는 계정을 사용하세요. [체크인 키오스크 계정](../settings/roles-permissions.md#check-in-kiosk-accounts)을 참조하세요.
-4. 현재 모임의 **캠퍼스와 예배 시간을 선택합니다.**
-5. 이제 성도가 기기에서 자신의 이름을 검색하여 체크인할 수 있습니다.
+4. **관리자 PIN을 설정합니다.** 교회를 선택하면 키오스크가 설정을 보호하는 4~6자리 PIN을 묻습니다. 자세한 내용은 [관리 설정 및 키오스크 PIN](../../b1-checkin/getting-started/admin-settings.md#protecting-the-kiosk-with-a-pin)을 참조하세요.
+5. 현재 모임의 **예배를 선택합니다.**
+6. 키오스크의 관리 설정에서 **스테이션 모드**를 선택합니다. 가족용은 **Self Check-in**, 픽업도 처리하는 봉사자 데스크는 **Assisted Check-in**, 픽업 전용 스테이션은 **Checkout**을 고릅니다. 아래의 [스테이션 모드](#station-modes)를 참조하세요.
+7. 이제 성도가 기기에서 자신의 이름을 검색하여 체크인할 수 있습니다.
 
 :::tip
 체크인 기기는 로비 입구나 안내 데스크처럼 눈에 잘 띄고 쉽게 찾을 수 있는 곳에 두세요. 예배 중에 간단히 안내하면 성도들이 이 기능을 알아보는 데 도움이 됩니다.
@@ -43,6 +45,20 @@ B1 Checkin 앱은 B1 Admin의 출석 설정과 연결됩니다. 성도가 체크
 :::tip
 교회에 여러 캠퍼스가 있다면 [출석 설정](setup.md)에서 캠퍼스마다 설정을 반복해야 합니다. 각 체크인 기기는 서로 다른 캠퍼스로 설정할 수 있습니다.
 :::
+
+## 스테이션 모드와 관리 스테이션 {#station-modes}
+
+각 태블릿은 세 가지 모드 중 하나로 실행되며, 모드는 키오스크의 [관리 설정](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations)에서 고릅니다:
+
+| 모드 | 사용 목적 |
+|------|------------|
+| **Self Check-in** | 가족이 검색하거나 스캔하여 객실을 고르고, 직접 이름표를 인쇄합니다. |
+| **Assisted Check-in** | 봉사자가 가족의 체크인을 도우며, 장애가 생기면 대기 명단을 관리하고, 픽업과 라벨 재인쇄를 처리합니다. |
+| **Checkout** | 픽업 데스크입니다. 봉사자가 픽업 코드를 입력하거나 스캔하고, 또는 이름으로 검색하며, 픽업이 끝날 때마다 스테이션은 코드 키패드 화면으로 돌아갑니다. |
+
+기본적으로 태블릿은 로그인한 직원 계정으로 계속 로그인된 상태를 유지합니다. **Edit Church Settings** 권한이 있는 사람은 대신 태블릿의 관리 설정에서 태블릿을 관리 스테이션으로 **등록**할 수 있습니다. 등록된 스테이션은 직원 로그인을 자체 기기 로그인으로 대체합니다. 이 로그인에는 직원의 권한이 따르지 않으며, 해당 모드에서 허용된 키오스크 작업(가족 조회, 체크인, 손님 추가, 픽업)만 할 수 있고, 프로필 편집, 문자 발송, Live Check-in 데스크 열기는 할 수 없습니다. 이후 스테이션의 이름과 모드는 [Live Check-in](live-check-in.md#stations)의 **Stations** 탭에서 관리되며, 접근 권한도 그곳에서 취소합니다. [관리 스테이션 등록](../../b1-checkin/getting-started/admin-settings.md#registering-a-managed-station)을 참조하세요.
+
+예배 중에는 직원이 [Live Check-in](live-check-in.md)에서 B1 Admin으로 객실을 감독하고, 부모를 호출하며, 긴급 방송을 보냅니다.
 
 ## 권장 하드웨어 {#recommended-hardware}
 

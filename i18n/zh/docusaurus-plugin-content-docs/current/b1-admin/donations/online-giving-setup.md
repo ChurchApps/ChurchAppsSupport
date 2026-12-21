@@ -149,7 +149,7 @@ B1 会以您教会的名义向捐赠者发送自己的邮件，邮件顶部带�
 
 捐赠者在奉献表单上始终会看到一个复选框，可选择承担手续费，以便您的教会收到全额款项：“I'll generously add ... to cover the transaction fees so you can keep 100% of my donation.”（我愿意额外支付……以覆盖交易手续费，使您能够保留我奉献的 100%。）如果要将承担手续费设为**必须**而非可选，请前往 **Settings > Giving**，点击编辑，然后打开密钥旁边的 **Transaction Fee** 开关（其帮助文字为“Automatically forces users to cover the transaction fees”，即“自动强制用户承担交易手续费”）。此时表单会显示“Transaction fees of ... are applied.”（已收取……的交易手续费。），并且手续费始终会加入总额。
 
-计算手续费所用的费率位于 **Fees & statements** 下：**Flat Rate [ Credit Card ]**（固定费率 [信用卡]）和 **Transaction Fee [ Credit Card ]**（交易手续费 [信用卡]）适用于银行卡；对于以美元计价的 Stripe 银行（ACH）奉献，则为 **Flat Rate [ ACH ]**（固定费率 [ACH]，为百分比）和 **Hard limit [ ACH ]**（硬性上限 [ACH]）。这些费率默认为您的服务商的标准费率；如果您的协商费率有所不同，请进行修改，然后点击 **Save**。每个字段的说明请参阅[奉献设置参考](giving-settings.md#processing-fee-rates)。
+计算手续费所用的费率位于 **Fees & statements** 下：银行卡使用 **Flat Rate [ Credit Card ]** 和 **Transaction Fee [ Credit Card ]**；以美元计价的 Stripe 银行（ACH）奉献使用 **Flat Rate [ ACH ]**（百分比）和 **Hard limit [ ACH ]**；Kingdom Funding 银行奉献使用 **Flat Rate [ Kingdom Funding ACH ]** 和 **Transaction Fee [ Kingdom Funding ACH ]**（留空时，银行奉献使用银行卡费率）。这些费率默认为您的服务商的标准费率；如果您的协商费率有所不同，请进行修改，然后点击 **Save**。每个字段的说明请参阅[奉献设置参考](giving-settings.md#processing-fee-rates)。
 
 :::tip
 完成设置后，请先进行一笔小额测试捐赠，确认一切正常，然后再向会众宣布开通在线奉献。
@@ -171,7 +171,7 @@ Kingdom Funding 集成目前处于测试版。请联系您的 B1 客户代表，
 6. 输入 **Webhook Key**（Kingdom Funding 控制面板中的 Webhook 签名密钥），并将提供商下方显示的 Webhook 网址复制到您的 Kingdom Funding 设置中，以便 Kingdom Funding 能够通知 B1 已完成的交易。请同时开启成功和失败的交易事件，以便被拒绝的定期奉献显示在[失败的奉献](failed-gifts.md)中。
 7. 点击 **Save**。
 
-连接成功后，会员将在奉献页面上看到银行卡/银行账户切换按钮，并可以通过信用卡或 ACH 转账进行奉献。如果某笔奉献在 Kingdom Funding 中显示，但在 B1 中没有显示，请使用[导入缺失的奉献](stripe-import.md)将其导入。
+连接成功后，会员将在奉献页面上看到银行卡/银行账户切换按钮，并可以通过信用卡或 ACH 转账进行奉献。银行奉献的手续费可能与银行卡奉献不同，请参阅 [Kingdom Funding 银行（ACH）手续费](giving-settings.md#kingdom-funding-ach-fees)。如果某笔奉献在 Kingdom Funding 中显示，但在 B1 中没有显示，请使用[导入缺失的奉献](stripe-import.md)将其导入。
 
 ## PayPal 和 Venmo 按钮
 

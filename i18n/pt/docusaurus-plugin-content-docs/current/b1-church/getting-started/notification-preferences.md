@@ -41,7 +41,7 @@ Abaixo dos controles gerais, **Categorias de notificação** ("Escolha quais can
 - **No aplicativo** -- O sino/selo dentro do aplicativo.
 - **Texto** -- Uma mensagem de texto para o seu celular. Esta opção só aparece se sua igreja tiver o envio de SMS configurado, e apenas **Lembretes de eventos**, **Serviço e escala**, **Tarefas e acompanhamentos** e **Avisos da igreja** podem ser enviados por texto. As mensagens só chegam quando **Mensagens de texto** também estiver ativado.
 
-Os tipos são **Mensagens diretas**, **Lembretes de eventos**, **Serviço e escala**, **Tarefas e acompanhamentos**, **Chat do grupo**, **Avisos da igreja** e **Atividade do grupo** (como pedidos para entrar em um grupo que você lidera). Cada canal aparece como um chip que você toca para ativar ou desativar. Por exemplo, você pode manter as notificações push ativadas para Mensagens diretas, mas desativá-las para Avisos da igreja.
+Os tipos são **Mensagens diretas**, **Lembretes de eventos**, **Serviço e escala**, **Tarefas e acompanhamentos**, **Chat do grupo**, **Avisos da igreja** e **Atividade do grupo** (como pedidos para entrar em um grupo que você lidera). Cada canal aparece como um botão que você toca para ativar ou desativar; um canal ativado fica preenchido com a cor da sua igreja e mostra uma marca de seleção. Por exemplo, você pode manter as notificações push ativadas para Mensagens diretas, mas desativá-las para Avisos da igreja.
 
 Todo tipo começa com push, e-mail e no aplicativo ativados. Os textos começam ativados para lembretes, serviço e tarefas, e desativados para avisos. Uma categoria que a sua igreja bloqueou mostra um cadeado ("Obrigatório por motivos de segurança/legais.") e os seus chips não podem ser alterados.
 

@@ -1,6 +1,6 @@
 ---
 title: "内容提供方"
-description: "在 FreePlay 电视应用程序中，从 Lessons.church、Dropbox、OneDrive 与其他提供方浏览并下载课程教材、视频和图片。"
+description: "在 FreePlay TV 应用中，从 Lessons.church、Dropbox、Google Drive、OneDrive 及其他提供方浏览并下载课程教材、视频和图片。"
 ---
 
 # 内容提供方
@@ -20,6 +20,7 @@ FreePlay 目前包含以下提供方：
 - **B1.Church**——来自您自己 B1 Admin 设置的当前服事计划。使用二维码与短代码连接，并可提供**今日计划**——请参阅[播放今日计划](../plan-mode/playing-todays-plan.md)
 - **Bible Project**——探索圣经的视频与资源。无需登录
 - **Dropbox**——浏览并播放您自己 Dropbox 中的图片与视频。使用手机登录
+- **Google Drive** - 浏览并播放您自己的 Google Drive 中的图片、视频和音频（不会显示 Google 文档、表格和幻灯片文件）。请用手机登录您的 Google 账户
 - **Jesus Film Project**——来自 Jesus Film Project 的电影与视频片段。无需登录
 - **GO! Curriculum**——来自 gocurriculum.com 的课程，依年龄组（**Elementary** 与 **Preschool**）、合集与课程进行组织。您只会看到 Go 会员所包含的年龄组与视频。使用手机登录
 - **OneDrive**——浏览并播放您自己 Microsoft OneDrive 中的图片、视频与音频。使用手机以您的 Microsoft 账户登录
@@ -29,7 +30,7 @@ FreePlay 目前包含以下提供方：
 您也可以使用列表末尾的**新增提供方**卡片，从 `.json` 配置文件新增自己的提供方。请参阅[新增自订提供方](./connecting-providers.md#adding-a-custom-provider)。
 
 :::note
-Google Drive 与 FreeShow 已不再显示在 FreePlay 电视应用程序中。若要在电视上使用 Google Drive 的内容，请在 [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers) 中连接它，将文件添加到播放列表，然后排定该播放列表。
+FreeShow 已不再显示在 FreePlay TV 应用中。
 :::
 
 :::info

@@ -61,6 +61,8 @@ For hver mottaker lagrer den en rad i `notifications` og kaller `attemptDelivery
 
 **Kortoppgaver.** Når et arbeidsflytkort får en ny ansvarlig som er en person, sender `WorkflowHelper` `emailImmediate` med en ferdig e-post «Card assigned», så den venter ikke på sammendraget. Personens `tasks`-innstillinger gjelder fortsatt. Hvis e-posten ikke kan lages, sendes det vanlige varselet i stedet.
 
+**Forespørsler til godkjenningsgruppen.** En ny åpen `directoryUpdate`-oppgave lagret via `POST /doing/tasks?type=directoryUpdate` kaller `DirectoryUpdateHelper.notifyReviewers`, som varsler alle medlemmer i kirkens `directoryApprovalGroupId`-gruppe unntatt oppgavens oppretter, med `emailImmediate` og den faste teksten "A profile change request is waiting for your review." (aldri oppgavetittelen som medlemmet har oppgitt, siden den ville blitt e-postemnet), med lenke til `/serving/tasks/:id` i B1Admin. Ett varsel sendes per lagring, og ingen når det innsendende medlemmet allerede har en åpen `directoryUpdate`-oppgave om seg selv. Bildeoppgaver opprettet fra en SSO-innlogging (`sso.photoSubmitted`) varsler ikke. Forespørsler om sletting av konto varsler den samme gruppen gjennom `AccountDeletionHelper.notifyReviewers`.
+
 ## Kjeden for eskalering av kanaler {#channel-escalation-chain}
 
 Levering starter på et nivå (0 som standard, eller høyere for påminnelser og eksplisitte sendinger), og går bare videre til neste kanal hvis den forrige ikke lyktes. Hvert nivå styres av `PreferenceGateHelper` før noe forsøkes.

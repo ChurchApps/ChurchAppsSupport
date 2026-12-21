@@ -30,7 +30,7 @@ Am Suchscanner werden nur QR-Codes gelesen. Den Strichcode auf dem gedruckten Et
 ## Einen Code scannen {#scanning-a-code}
 
 1. Tippen Sie auf dem [Suchbildschirm](./looking-up-members.md) auf **Code scannen** (das QR-Symbol unter dem Tastenfeld).
-2. Der Bildschirm **Code scannen** öffnet sich mit der Kameraansicht und dem Hinweis **Halten Sie den QR-Code von Ihrem Telefon vor die Kamera**. Standardmäßig wird die **Frontkamera** verwendet, damit ein wandmontiertes Tablet der Person zugewandt ist; tippen Sie auf die Schaltfläche **Kamera wechseln** in der Ecke der Kameraansicht, um zur Rückkamera zu wechseln.
+2. Der Bildschirm **Code scannen** öffnet sich mit der Kameraansicht und dem Hinweis **Halten Sie den QR-Code von Ihrem Telefon vor die Kamera**. Standardmäßig wird die **Frontkamera** verwendet, damit ein wandmontiertes Tablet der Person zugewandt ist (den Standard ändern Sie unter **Scanner-Kamera** in den [Admin-Einstellungen](../getting-started/admin-settings.md#the-admin-settings-options)); tippen Sie auf die Schaltfläche **Kamera wechseln** in der Ecke der Kameraansicht, um zur Rückkamera zu wechseln.
 3. Halten Sie das Telefon ruhig einige Zentimeter vor die Kamera. Das Tablet vibriert, sobald es den Code gelesen hat.
 4. Der Kiosk zeigt **Ihre Etiketten werden gedruckt ...** mit den Fotos und Vornamen der gefundenen Personen und sendet die Etiketten dann an den Drucker.
 5. Wenn der Druck abgeschlossen ist, erscheint die Meldung **Etiketten an Drucker gesendet**, und der Kiosk kehrt zum Suchbildschirm zurück, bereit für die nächste Familie.

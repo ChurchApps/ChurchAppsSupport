@@ -41,7 +41,7 @@ Below the global controls, **Notification Categories** ("Choose which channels t
 - **In-App** -- The bell/badge inside the app.
 - **Text** -- A text message to your mobile phone. This option only appears if your church has texting set up, and only **Event Reminders**, **Serving & Schedule**, **Tasks & Follow-Ups**, and **Church Announcements** can be texted. Texts only arrive when **Text messages** is also turned on.
 
-The types are **Direct Messages**, **Event Reminders**, **Serving & Schedule**, **Tasks & Follow-Ups**, **Group Chat**, **Church Announcements**, and **Group Activity** (such as requests to join a group you lead). Each channel shows as a chip you tap to turn on or off. For example, you might keep push notifications on for Direct Messages but turn them off for Church Announcements.
+The types are **Direct Messages**, **Event Reminders**, **Serving & Schedule**, **Tasks & Follow-Ups**, **Group Chat**, **Church Announcements**, and **Group Activity** (such as requests to join a group you lead). Each channel shows as a button you tap to turn on or off; a channel that is on is filled in with your church's color and shows a checkmark. For example, you might keep push notifications on for Direct Messages but turn them off for Church Announcements.
 
 Every type starts with push, email, and in-app turned on. Texts start on for reminders, serving, and tasks, and off for announcements. A category your church has locked shows a padlock ("Required for safety/legal reasons.") and its chips can't be changed.
 

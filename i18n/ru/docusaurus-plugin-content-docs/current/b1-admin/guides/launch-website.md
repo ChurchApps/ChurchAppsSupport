@@ -13,7 +13,7 @@ B1.church включает полноценный конструктор сай�
 
 ## Обучающее видео {#training-video}
 
-<YouTube id="aA4UahZpmXg" title="Запуск сайта вашей общины в B1" next="Редактирование страниц и навигации в B1" nextUrl="/docs/b1-admin/website/page-editor" />
+<YouTube id="E_9w7NNcp5A" title="Запуск сайта вашей общины в B1" next="Редактирование страниц и навигации в B1" nextUrl="/docs/b1-admin/website/page-editor" />
 
 <div class="prereqs">
 <h4>Перед началом</h4>

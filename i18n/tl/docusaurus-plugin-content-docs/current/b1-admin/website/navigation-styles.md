@@ -39,7 +39,7 @@ May dalawang card ang editor na **Navigation Styling**: ang **Header (solid)** a
 
 ## Pag-configure ng Solid Navigation {#configuring-solid-navigation}
 
-Lumilitaw ang solid navigation na may kulay ng background sa likod ng navigation bar. Nasa card na **Header (solid)** ang mga setting na ito. Opsyonal ang bawat kulay: habang naka-off ang switch na **Override** nito, pinananatili ng navigation ang normal na kulay ng iyong site. Maaari mong i-customize ang:
+Lumilitaw ang solid navigation na may kulay ng background sa likod ng navigation bar. Nasa card na **Header (solid)** ang mga setting na ito. Opsyonal ang bawat kulay: habang naka-off ang switch na **Override** nito, pinananatili ng navigation ang normal na kulay ng iyong site. Ang kulay na i-on mo rito ay mas nangingibabaw kaysa sa estilong idinadagdag ng isang [website collection](./site-templates.md#website-collections) sa iyong Custom CSS, kabilang ang menu icon, ang logo text, at ang sign-in link. Maaari mong i-customize ang:
 
 ### Background Color {#background-color}
 

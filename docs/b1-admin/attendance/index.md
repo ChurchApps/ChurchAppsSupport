@@ -38,6 +38,10 @@ Use this during a service to answer "who is still in the nursery?" at a glance: 
 
 The left column also holds the page's actions. Each one opens in the main area; click the **Attendance** back link to return to the weekly summary.
 
+### Live Check-in
+
+Click **Live Check-in** to supervise check-in for a service that is underway: room counts, capacity and volunteer staffing refreshed every 15 seconds, paging a parent, moving a child to another room, today's pickups, an evacuation roster you can freeze and print, and the emergency broadcast. People with **Edit Church Settings** also get a **Stations** tab for managing registered check-in tablets. See [Live Check-in](live-check-in.md).
+
 ### Setup
 
 Click **Setup** to configure the building blocks of attendance tracking (it appears only for people with the **Edit Services** attendance permission). Here you define your campuses, add services and service times to each campus (including an optional check-in schedule for each service time), and see which [groups](../groups/creating-groups.md) are assigned to those service times. Counts of campuses, service times, scheduled and unscheduled groups, and total groups appear across the top. You only need to do this once, though you can update it whenever your schedule changes. See [Attendance Setup](setup.md) for a full walkthrough.
@@ -62,6 +66,7 @@ The Attendance page shows each part only to people whose role allows it:
 |------------------|-------------------|
 | This week's total, **Rooms**, **Guests**, **Headcounts this week**, and the **Today** room lists | **View Attendance** |
 | The **Last 13 weeks** chart and the **All years** reports | **View Attendance Summary** for the chart; **View Attendance** for **All years** |
+| **Live Check-in** | **View People** plus **View Attendance** or **Edit Attendance**. Paging, moving rooms, correcting types, and the emergency broadcast need **Edit Attendance**; the **Stations** tab needs **Edit Church Settings** |
 | **Enter headcount** | **Edit Attendance** |
 | **Setup** | **Edit Services** |
 | **Kiosk** | **Edit Attendance** or **Edit Church Settings** |
@@ -75,6 +80,7 @@ Without **View Attendance**, the page shows only its title and the actions you a
 - [Tracking Attendance](tracking-attendance.md) -- view trends and filter reports
 - [Headcount Entry & Trend](headcount-entry.md) -- record and chart total counts without a named roster
 - [Check-In](check-in.md) -- set up self check-in for services
+- [Live Check-in](live-check-in.md) -- supervise rooms, pickups, and stations during a service
 - [Check-In Safety](checkin-safety.md) -- room capacities, volunteer ratios, pickup people, and paging
 - [Check-In Label Designer](labels.md) -- design the nametags and pickup slips printed at check-in
 

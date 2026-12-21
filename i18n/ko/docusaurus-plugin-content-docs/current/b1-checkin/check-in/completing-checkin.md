@@ -23,7 +23,7 @@ description: "B1 Checkin에서 가족의 키오스크 체크인을 마무리합�
 ## 체크인 방법
 
 1. **가구 검토 화면**에서 화면 하단의 **Check In** 버튼을 누릅니다. 버튼에는 선택된 인원 수가 표시되며, 예를 들어 **Check In -- 3**처럼 나타납니다.
-2. 앱이 출석 데이터를 서버에 제출하고, **Done**(완료) 단계를 보여 줍니다. 녹색 체크 표시, **You're all set!**(준비 완료!), **Have a great service.**(좋은 예배 되세요.), 그리고 체크인한 모든 사람의 사진과 이름이 표시됩니다.
+2. 앱이 출석 데이터를 서버에 제출하고, 서버가 확인할 때까지 **Confirming check-in…**을 표시합니다. 그다음 **Done**(완료) 단계를 보여 줍니다. 녹색 체크 표시, **You're all set!**(준비 완료!), **Have a great service.**(좋은 예배 되세요.), 그리고 체크인한 모든 사람의 사진과 이름이 표시됩니다.
 
 이것으로 끝입니다. 가족의 출석이 기록되었습니다.
 
@@ -43,7 +43,7 @@ description: "B1 Checkin에서 가족의 키오스크 체크인을 마무리합�
 
 ## 라벨 인쇄 {#label-printing}
 
-네트워크 프린터가 설정되어 있다면, 체크인 후 앱이 자동으로 라벨을 인쇄합니다. 성공 화면에는 작업하는 동안 **Printing your name tags...**(이름표 인쇄 중...)가 표시되고, 라벨이 프린터로 전송되면 **Name tags printed**(이름표 인쇄됨)가 표시됩니다.
+네트워크 프린터가 설정되어 있다면, 서버가 체크인을 확인한 후 앱이 자동으로 라벨을 인쇄합니다. 성공 화면에는 작업하는 동안 **Printing your name tags...**(이름표 인쇄 중...)가 표시되고, 라벨이 프린터로 전송되면 **Name tags printed**(이름표 인쇄됨)가 표시됩니다.
 
 - **이름표**는 **Print Nametag** 설정이 켜진 그룹에 배정된 각 사람에 대해 인쇄됩니다. 이름표에는 사람의 이름, 그룹 배정, 그리고 기록된 알레르기나 메모 정보가 있다면 그것도 포함됩니다.
 - **부모 픽업 전표**는 체크인한 사람 중 한 명이라도 **Parent Pickup** 설정이 켜진 그룹에 속해 있으면 인쇄됩니다. **Volunteer**로 체크인한 사람은 제외되므로, 부모 픽업 방에서 봉사하는 보육 봉사자는 픽업 전표를 받지 않습니다. 픽업 전표에는 자녀들, 그룹 배정, 그리고 고유한 **4자리 보안 코드**가 표시됩니다.
@@ -64,9 +64,11 @@ description: "B1 Checkin에서 가족의 키오스크 체크인을 마무리합�
 
 서버는 각 사람이 예배에 연속으로 몇 주 출석했는지 셉니다. 사람이 5의 배수(5, 10, 15주 등)에 도달하면, 성공 화면에 색종이 효과와 **Weeks in a Row!**(연속 몇 주 출석!) 배너가 나타나 축하하며, 가족이 볼 수 있도록 조금 더 오래 유지됩니다. 따로 설정할 것은 없으며 자동으로 진행됩니다.
 
-## 문제가 생겼을 때
+## 문제가 생겼을 때 {#if-something-goes-wrong}
 
-체크인이나 라벨 인쇄가 실패하면(보통 태블릿의 연결이 끊어졌기 때문입니다), 성공 화면에 **Something didn't go through -- please see a volunteer.**(문제가 생겨 완료되지 않았습니다. 봉사자에게 문의하세요.)가 표시되고 조회 화면으로 돌아갑니다. 저장되지 않은 사람에 대해서는 아무것도 기록되지 않았으므로, 가족을 다시 조회하여 한 번 더 체크인하세요. 이미 저장된 사람은 가구 화면에 **Already checked in**(이미 체크인됨)이 표시됩니다. [문제 해결 및 오프라인 동작](../getting-started/troubleshooting.md)을 참고하세요.
+**체크인을 확인할 수 없습니다.** 키오스크의 연결이 끊기거나 서버가 응답하지 않으면 **Check-in unconfirmed** 창이 표시되며, 라벨은 인쇄되지 않습니다. 창에는 *Keep children with you. Ask staff to verify attendance before trying again.*라는 안내가 나옵니다. **Back to lookup**을 탭하세요(키오스크는 자동으로도 그곳으로 돌아갑니다). 체크인이 저장되었을 수도 있고 아닐 수도 있으므로 가족을 다시 조회하세요. 저장된 사람은 가구 화면에 **Already checked in**이 표시됩니다. 빠진 사람만 체크인하세요. 자세한 내용은 [문제 해결 및 오프라인 동작](../getting-started/troubleshooting.md)을 참조하세요.
+
+**라벨이 인쇄되지 않습니다.** 체크인은 저장되었지만 라벨을 프린터로 보낼 수 없으면 **Labels need attention** 창이 나타납니다: *Check the printer before retrying. Some labels may have printed. Retrying sends the entire set again.* 프린터를 고친 뒤 **Retry printing**을 탭하거나, 라벨 없이 끝내려면 **Continue without printing**을 탭하세요. 어느 쪽이든 체크인 기록은 남습니다. 라벨이 없거나 중복된 경우의 교회 절차를 따르세요. 봉사자는 나중에 Assisted Check-in 또는 Checkout 스테이션에서 [라벨을 다시 인쇄](./checking-out.md#reprinting-labels)할 수 있습니다. 키오스크가 인쇄할 수 없는 웹 브라우저에서 실행되는 경우, 창에는 인쇄에 네이티브 스테이션이 필요하다는 안내가 표시됩니다.
 
 ## 체크인 후 일어나는 일
 

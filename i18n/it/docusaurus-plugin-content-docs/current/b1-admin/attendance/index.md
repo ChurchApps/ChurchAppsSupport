@@ -38,6 +38,10 @@ Usalo durante un culto per rispondere a colpo d'occhio alla domanda "chi è anco
 
 La colonna di sinistra contiene anche le azioni della pagina. Ognuna si apre nell'area principale; fai clic sul collegamento **Presenze** per tornare al riepilogo settimanale.
 
+### Live Check-in {#live-check-in}
+
+Fai clic su **Live Check-in** per supervisionare il check-in durante un servizio in corso: conteggi delle sale, capienza e personale dei volontari aggiornati ogni 15 secondi, avviso di un genitore, spostamento di un bambino in un'altra sala, ritiri di oggi, un elenco di evacuazione che puoi bloccare e stampare, e il broadcast di emergenza. Chi ha **Modifica impostazioni chiesa** ottiene anche una scheda **Postazioni** per gestire i tablet di check-in registrati. Vedi [Live Check-in](live-check-in.md).
+
 ### Configurazione {#setup}
 
 Fai clic su **Configurazione** per impostare gli elementi di base del monitoraggio delle presenze (compare solo per le persone con il permesso presenze **Modifica culti**). Qui definisci i tuoi campus, aggiungi culti e orari dei culti a ciascun campus (incluso un programma di check-in facoltativo per ogni orario del culto) e vedi quali [gruppi](../groups/creating-groups.md) sono assegnati a quegli orari. In alto compaiono i conteggi di campus, orari dei culti, gruppi con e senza programma e gruppi totali. Ti basta farlo una volta, anche se puoi aggiornarlo ogni volta che cambia il tuo calendario. Consulta [Configurazione Presenze](setup.md) per una guida completa.
@@ -62,6 +66,7 @@ La pagina Presenze mostra ogni parte solo alle persone il cui ruolo lo consente:
 |------------------|-------------------|
 | Totale di questa settimana, **Sale**, **Ospiti**, **Conteggi di questa settimana** e gli elenchi delle sale **Oggi** | **Visualizza presenze** |
 | Il grafico **Ultime 13 settimane** e i report **Tutti gli anni** | **Visualizza riepilogo presenze** per il grafico; **Visualizza presenze** per **Tutti gli anni** |
+| **Live Check-in** | **Visualizza persone** più **Visualizza presenze** o **Modifica presenze**. Avvisi, spostamento di sala, correzione dei tipi e broadcast di emergenza richiedono **Modifica presenze**; la scheda **Postazioni** richiede **Modifica impostazioni chiesa** |
 | **Inserisci conteggio** | **Modifica presenze** |
 | **Configurazione** | **Modifica culti** |
 | **Kiosk** | **Modifica presenze** o **Modifica impostazioni chiesa** |
@@ -75,6 +80,7 @@ Senza **Visualizza presenze**, la pagina mostra solo il titolo e le azioni che t
 - [Monitorare le presenze](tracking-attendance.md) -- consulta gli andamenti e filtra i report
 - [Conteggio presenze e andamento](headcount-entry.md) -- registra e rappresenta graficamente i totali senza un elenco nominativo
 - [Check-In](check-in.md) -- configura il check-in self-service per i culti
+- [Live Check-in](live-check-in.md) -- supervisione delle sale, dei ritiri e delle postazioni durante un servizio
 - [Sicurezza del check-in](checkin-safety.md) -- capienza delle sale, rapporti con i volontari, persone autorizzate al ritiro e chiamate
 - [Editor delle etichette di check-in](labels.md) -- progetta i cartellini con il nome e i tagliandi di ritiro stampati al check-in
 

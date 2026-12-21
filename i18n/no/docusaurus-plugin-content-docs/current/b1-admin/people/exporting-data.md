@@ -67,9 +67,9 @@ For en fullstendig eksport av alle B1-dataene dine (ikke bare personer), bruk ek
 
 1. I Hurtigmenyen velger du **Innstillinger > Innstillinger**.
 2. Klikk på lenken **Import/eksport** under kirkens navn øverst i den venstre innstillingsmenyen.
-3. Velg **B1-database** i nedtrekksmenyen **Datakilde**.
+3. Under **Choose a data source**, klikk på kortet **B1 Database**.
 4. Gå gjennom forhåndsvisningen av dataene og klikk på **Fortsett til mål**.
-5. Velg **B1-eksport-zip** som eksportmål.
+5. Under **Send it to**, klikk på **B1 Export Zip**, og klikk deretter på **Start Export**.
 6. Følg fremdriften til alle elementer viser grønne haker.
 7. Eksportfilen lastes ned automatisk. Se etter filen `B1Export` i nedlastingsmappen din.
 8. Pakk ut filen for å få tilgang til de enkelte CSV-filene (for eksempel `people.csv`), som du kan åpne i Excel, Google Sheets eller Numbers.

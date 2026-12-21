@@ -45,9 +45,9 @@ Para sa kumpletong export ng lahat ng datos mo sa B1 (hindi lang ng mga tao), ga
 
 1. Sa Jump menu, piliin ang **Settings > Settings**.
 2. I-click ang link na **Import/Export** sa ilalim ng pangalan ng iyong simbahan sa itaas ng kaliwang settings menu.
-3. Piliin ang **B1 Database** mula sa dropdown na **Data Source**.
+3. Sa ilalim ng **Choose a data source**, i-click ang card na **B1 Database**.
 4. Suriin ang preview ng datos at i-click ang **Continue to Destination**.
-5. Piliin ang **B1 Export Zip** bilang destinasyon ng export.
+5. Sa ilalim ng **Send it to**, i-click ang **B1 Export Zip**, pagkatapos i-click ang **Start Export**.
 6. Bantayan ang progreso ng export hanggang lumitaw ang berdeng checkmark sa lahat ng item.
 7. Awtomatikong made-download ang export file. Hanapin ang file na `B1Export` sa iyong downloads folder.
 8. I-unzip ang file para ma-access ang mga indibidwal na CSV file (gaya ng `people.csv`) na mabubuksan mo sa Excel, Google Sheets, o Numbers.

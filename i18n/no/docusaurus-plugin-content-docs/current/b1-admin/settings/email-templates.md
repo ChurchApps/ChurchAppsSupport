@@ -29,8 +29,16 @@ E-postmaler lar deg lagre gjenbrukbart e-postinnhold -- en velkomstmelding, en p
 1. Klikk på **Ny mal**.
 2. Skriv inn et **malnavn** for å identifisere den i listen, og velg en **kategori** (Generelt, Arrangementer, Grupper, Giving, Velkomst eller Tekst) for å organisere malene dine. Velg **Tekst** for å lage en tekstmeldingsmal i stedet (se [Tekstmaler](#text-templates) nedenfor).
 3. Skriv inn **emnelinjen**.
-4. Skriv **innholdet** med tekstredigeringsverktøyet.
+4. Skriv **Body** med tekstredigeringsverktøyet. Innholdsboksen er 400 piksler høy.
 5. Klikk på **Lagre**.
+
+## Egendefinerte HTML-design {#custom-html}
+
+For å lime inn en designet e-post (for eksempel en laget i et annet e-postverktøy, med tabeller, bilder eller fargede seksjoner), klikk på knappen **HTML Source** (kodeikonet på slutten av redigeringsverktøyets verktøylinje), erstatt kilden med HTML-en din, og klikk på knappen igjen (**Visual Editor**) for å gå tilbake. Kildevisningen bruker B1 Admins farger, så den er lesbar også i mørk modus.
+
+Hvis HTML-en bruker noe den visuelle redigeringen ikke kan redigere uten å miste deler av designet – tabeller, bilder, et stilark, eller bakgrunnsfarger og avstand på hele seksjoner – beholder B1 den nøyaktig slik den er skrevet. I stedet for den redigerbare teksten ser du en forhåndsvisning av designet med merknaden *This email uses custom HTML. Use HTML Source to edit it.*, og formateringsknappene er nedtonet. Gjør endringer i **HTML Source**. Flettefeltbrikker fungerer fortsatt der: klikk i kilden der du vil ha feltet, og klikk deretter på brikken.
+
+Enklere HTML forblir redigerbar i den visuelle redigeringen, og tekstfarger, størrelser og skrifttyper beholdes når du åpner en lagret mal på nytt. Dialogen Send Email for [å sende e-post til en gruppe](../groups/group-members.md#emailing-group-members) beholder egendefinerte HTML-design på samme måte.
 
 ## Flettefelt {#merge-fields}
 

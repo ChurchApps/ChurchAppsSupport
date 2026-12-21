@@ -21,7 +21,7 @@ La page Profil vous permet de modifier les paramètres de votre compte personnel
 
 ## Ouvrir votre profil {#opening-your-profile}
 
-Cliquez sur votre photo de profil en haut à droite de B1 Admin, puis choisissez **Modifier le profil**. La page Profil affiche votre nom et votre courriel à gauche, et les sections **Comptes liés**, **Connexion en deux étapes** et **Suppression du compte** à droite.
+Cliquez sur votre photo de profil en haut à droite de B1 Admin et choisissez **Modifier le profil**. La page Profil affiche votre nom et votre courriel à gauche, et les sections **Comptes liés**, **Connexion en deux étapes** et **Suppression du compte** à droite. Lorsque votre navigateur peut installer B1 Admin comme application, un bouton **Installer B1Admin** apparaît au-dessus de **Comptes liés** (voir [Installer B1 Admin comme application](../introduction.md#installing-b1-admin)).
 
 ## Informations de profil {#profile-information}
 

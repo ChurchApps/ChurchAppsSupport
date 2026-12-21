@@ -71,8 +71,19 @@ These rates are used to calculate the fee shown to donors (and to paid event reg
 | Stripe, USD only | **Flat Rate [ ACH ]** (percent), **Hard limit [ ACH ]** (amount) | 0.8 and 5 |
 | PayPal | **Flat Rate [ PayPal ]**, **Transaction Fee [ PayPal ]** | 0.30 and 2.9 |
 | Kingdom Funding | **Flat Rate [ Kingdom Funding ]**, **Transaction Fee [ Kingdom Funding ]** | 0.30 and 2.9 |
+| Kingdom Funding, bank gifts | **Flat Rate [ Kingdom Funding ACH ]**, **Transaction Fee [ Kingdom Funding ACH ]** | Empty (bank gifts use the Kingdom Funding card rates) |
 
-The card fee is calculated so your church receives the full gift after the processor takes its cut: `(gift + flat rate) / (1 − percent) − gift`. For a 100.00 card gift at 0.30 and 2.9%, the donor is asked for 3.30. The ACH fee is the percentage of the gift, capped at the **Hard limit**. If you have negotiated rates with your provider, enter them here so the amount you ask donors for matches what you are charged. Clearing a field puts the default back.
+The card fee is calculated so your church receives the full gift after the processor takes its cut: `(gift + flat rate) / (1 − percent) − gift`. For a 100.00 card gift at 0.30 and 2.9%, the donor is asked for 3.30. The Stripe ACH fee is worked out the same way from the ACH percentage (with no flat amount), then capped at the **Hard limit**: a 100.00 bank gift at 0.8% is asked for 0.81. If you have negotiated rates with your provider, enter them here so the amount you ask donors for matches what you are charged. Clearing a field puts the default back.
+
+### Kingdom Funding Bank (ACH) Fees {#kingdom-funding-ach-fees}
+
+With Kingdom Funding, card gifts use **Flat Rate [ Kingdom Funding ]** and **Transaction Fee [ Kingdom Funding ]**, and bank account (ACH) gifts use **Flat Rate [ Kingdom Funding ACH ]** and **Transaction Fee [ Kingdom Funding ACH ]**. The help text under the fields sums it up: "Leave the ACH fields empty to charge the card fee, or enter 0 for no fee."
+
+- **Empty** (the default) -- that part of the bank fee uses the card value, shown greyed out in the empty field. Each ACH field falls back on its own, so you can set only the percentage and keep the card flat rate.
+- **0** -- no fee for that part. Enter 0 in both ACH fields to charge bank gifts no fee at all.
+- **Any other value** -- used for bank gifts instead of the card value.
+
+The bank fee uses the same formula as the card fee, so the church receives the full gift. For example, with **Transaction Fee [ Kingdom Funding ACH ]** at 3 and **Flat Rate [ Kingdom Funding ACH ]** at 0, a 100.00 bank gift is asked for 3.09. On the giving form, the fee follows the donor's **Card** / **Bank (ACH)** choice and is recalculated when they switch.
 
 :::info
 Changing the **Currency** re-fills the card fee fields with the provider's standard rates for that currency, but only if you have never saved your own values. Rates you have saved are kept.

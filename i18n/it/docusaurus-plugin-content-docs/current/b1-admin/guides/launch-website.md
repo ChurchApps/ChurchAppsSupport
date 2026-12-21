@@ -13,7 +13,7 @@ B1.church include un completo costruttore di siti web senza costi aggiuntivi. Qu
 
 ## Video di formazione {#training-video}
 
-<YouTube id="aA4UahZpmXg" title="Lanciare il sito web della tua chiesa in B1" next="Modificare pagine e navigazione in B1" nextUrl="/docs/b1-admin/website/page-editor" />
+<YouTube id="E_9w7NNcp5A" title="Lanciare il sito web della tua chiesa in B1" next="Modificare pagine e navigazione in B1" nextUrl="/docs/b1-admin/website/page-editor" />
 
 <div class="prereqs">
 <h4>Prima di iniziare</h4>

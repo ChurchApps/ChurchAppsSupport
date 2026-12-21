@@ -26,7 +26,7 @@ FreePlay Admin på [admin.freeplay.church](https://admin.freeplay.church) er ste
 ## Logge inn
 
 1. Gå til [admin.freeplay.church](https://admin.freeplay.church).
-2. Logg inn med din ChurchApps-e-post og ditt passord, den samme innloggingen du bruker i B1 Admin. Det finnes ingen egen FreePlay-konto.
+2. Logg inn med din ChurchApps-e-post og ditt passord, den samme innloggingen du bruker i B1 Admin. Du kan også klikke **Continue with Google** eller **Continue with Microsoft** for å logge inn med en Google- eller Microsoft-konto som bruker samme e-postadresse. Det finnes ingen egen FreePlay-konto.
 3. Hvis innloggingen din tilhører mer enn én menighet, velger du menigheten du vil administrere skjermene for. Du kan bytte menighet senere fra brukermenyen øverst til høyre; FreePlay Admin går tilbake til siden **Screens** når du gjør det.
 
 Etter innlogging havner du på **Screens**. Hvis du åpnet en bestemt lenke, for eksempel en paringslenke fra en TV-QR-kode, tar FreePlay Admin deg dit i stedet.

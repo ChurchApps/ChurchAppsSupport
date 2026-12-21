@@ -95,6 +95,7 @@ Authorization: Bearer <token>
 | GET | `/groups?serviceId=&week=` | JWT | Attendance.View | 특정 주의 예배에 대한 그룹 출석 조회 |
 | GET | `/groupsummary?weeks=` | JWT | Attendance.View Summary | 최근 `weeks`주 안에 날짜가 있는 세션을 기준으로 한 그룹별 출석 요약: `[{ groupId, sessionCount, totalVisits, averageAttendance, lastSessionDate }]`. `averageAttendance`는 세션당 방문 수이며 소수점 한 자리로 반올림. 기간 안에 세션이 없는 그룹은 제외(기본값 13주, 최소 1주) |
 | GET | `/sessionStatus?serviceTimeId=&date=` | JWT | Attendance.View | 예배 시간에 배정된 모든 그룹에 대해 해당 날짜의 `{ groupId, sessionId, attendanceCount }`를 반환(`date`는 `YYYY-MM-DD` 형식, 그룹에 세션이 없으면 `sessionId`는 null). B1Admin의 **아직 출석이 필요한 그룹** 대화상자에 데이터를 제공 |
+| GET | `/engagement?start=&end=` | JWT | Attendance.View and People.View | 날짜 범위에 대한 참여 요약(`start`/`end`는 `YYYY-MM-DD`이며, 둘 다 포함)으로, 바로 앞의 같은 길이 기간과 비교합니다. `{ dates, people, groups, ministries, hasServing, households: { first, returned }, weeks }`를 반환합니다. 자원봉사 데이터(`ministries`, 각 사람의 `volunteer` 플래그)는 호출자가 Plans.Edit도 가진 경우에만 채워지며, 그렇지 않으면 `hasServing`은 `false`, `volunteer`는 `null`입니다. 날짜가 없거나 잘못되었거나, 범위가 1~366일 밖이면 `400`을 반환합니다. 권한이 없으면 `403`을 반환합니다. B1Admin의 **Engagement**(참여) 탭을 지원합니다 |
 | GET | `/search?campusId=&serviceId=&serviceTimeId=&groupId=&startDate=&endDate=` | JWT | Attendance.View | 필터(캠퍼스, 예배, 예배 시간, 그룹, 날짜 범위)로 출석 기록 검색 |
 
 ### 예제: 출석 추세
@@ -131,6 +132,8 @@ Authorization: Bearer <token>
 
 개별 방문 기록(특정 날짜에 한 사람이 참석한 기록)을 관리하고 체크인 워크플로를 제공합니다.
 
+등록된 관리되는 스테이션인 B1Checkin 태블릿은 사용자 JWT 대신 `b1s_` 스테이션 키로 인증합니다([관리되는 체크인 스테이션](../../architecture/check-ins.md#managed-check-in-stations) 참고). 스테이션 키는 그 모드가 허용하는 키오스크 경로에서만 수락됩니다: `GET /checkin`, `/active`, `/code/:code`, `/availability`, 그리고 `POST /checkin`과 `/checkout`. `/station`, `/move`, `/correct`, `/attendance/checkin/page`와 `/broadcast` 경로는 항상 이를 거부합니다.
+
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Attendance.View | 모든 방문 목록 조회. `?personId=`로 필터링 |
@@ -141,7 +144,11 @@ Authorization: Bearer <token>
 | GET | `/:id/guardians` | JWT | Attendance.Checkin or Attendance.Edit | 방문 대상 사람의 가족 중 성인(역할이 `Child`가 아닌 가족 구성원): `[{ personId, name, mobilePhone }]`. 방문을 찾을 수 없으면 `[]` 반환 |
 | POST | `/` | JWT | Attendance.Edit | 방문 생성 또는 수정 |
 | POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit or Attendance.Checkin | 체크인 데이터 제출. 방문과 방문 세션을 생성 또는 수정하고 오래된 기록은 제거. `{ streaks, securityCode }`를 반환: `streaks`는 `peopleIds`의 각 사람 ID를 이번 주까지 연속으로 참석한 주 수에 매핑하고, `securityCode`는 이 배치의 4자리 코드입니다(같은 날 재체크인하는 사람은 요청에 그 코드를 다시 보내면 이미 가진 코드를 유지) |
-| POST | `/checkout` | JWT | Attendance.Edit or Attendance.Checkin | 방문 체크아웃. 본문: `{ visitIds, checkedOutBy?, checkedOutById? }`. 각 방문의 `checkoutTime`을 현재 시각으로 설정하고 누가 데려갔는지 저장하며, 방문마다 `attendance.checkout` 웹훅을 보내고 갱신된 방문을 반환. 빈 `visitIds`는 `[]`를 반환 |
+| GET | `/availability?serviceId=` | JWT 또는 스테이션 키 | Attendance.Checkin 또는 Attendance.Edit | 예배 시간에 배정된 모든 그룹의 방 상태: `[{ id, closed, full }]`. 그룹에 정원이 있고 모든 예배에 걸친 오늘의 활성 체크인이 그 정원에 이르면 `full`이 true입니다. 키오스크의 방 선택 도구는 30초마다 이를 조회합니다. `serviceId`가 없으면 `400`을 반환합니다 |
+| GET | `/station?serviceId=&date=` | JWT | Attendance.View 또는 Attendance.Edit | 하루 동안 한 예배의 실시간 감독 데이터(`date`는 `YYYY-MM-DD`이며 기본값은 오늘): `{ rooms, times, visits, date, today }`. 각 방은 `{ id, name, times, closed, capacity, total, volunteers, minVolunteers, volunteerRatio }`이며, `total`과 `volunteers`는 모든 예배에 걸쳐 그 그룹의 오늘 활성 체크인 수를 셉니다. `visits`에는 그날 그 예배의 모든 방문이 체크아웃 여부와 관계없이 최신순으로 `id, personId, checkinTime, checkoutTime, checkedOutBy, checkinType`과 `visitSessions`와 함께 담깁니다. 보안 코드는 포함되지 않습니다. B1Admin의 **Live Check-in**(실시간 체크인)을 지원합니다. `serviceId`가 없거나 날짜 형식이 잘못되면 `400`을 반환합니다 |
+| POST | `/correct` | JWT | Attendance.Edit | 오늘의 활성 방문의 체크인 유형을 변경합니다. 본문: `{ visitId, personId, from, to }`, 여기서 `from`과 `to`는 `member`, `guest`, `volunteer` 중 서로 다른 값입니다(유형이 없는 방문은 `member`로 계산합니다). `{ corrected: true }`를 반환합니다. 방문이 더 이상 활성 상태가 아니거나 유형이 `from`이 아니면 `409`를 반환합니다 |
+| POST | `/move` | JWT | Attendance.Edit | 활성 방문의 세션을 같은 예배 시간의 다른 그룹으로 옮깁니다. 본문: `{ personId, visitId, linkId, sessionId, groupId }`(`linkId`는 visitSession ID). 목적지에 대해서만 정원과 비율 게이트를 실행하며(경고 모드의 비율 경고는 확인되지 않으므로 이동을 거부합니다), 그다음 visitSession을 목적지 그룹의 오늘 세션으로 다시 연결합니다(필요하면 새로 만듭니다). 방문과 그 보안 코드는 변경되지 않습니다. `{ moved: true }`를 반환합니다. 목적지 그룹이 그 예배 시간에 예정되어 있지 않으면 `400`, 방문이 없거나, 사람이 이미 그 그룹에 있거나, 게이트가 거부하면 `409`를 반환합니다 |
+| POST | `/checkout` | JWT | Attendance.Edit 또는 Attendance.Checkin | 방문 체크아웃. 본문: `{ visitIds, checkedOutBy?, checkedOutById? }`. 각 방문의 `checkoutTime`을 현재 시각으로 설정하고 누가 데려갔는지 저장합니다(`OVERRIDE: `로 시작하는 `checkedOutBy`는 처음 210자까지 잘리고, ` [station <apiKeyId>]` 또는 ` [staff <userId>]`가 뒤에 붙습니다). 방문마다 `attendance.checkout` 웹훅을 보내고, 갱신된 방문을 반환합니다. 빈 `visitIds`는 `[]`를 반환합니다 |
 | DELETE | `/:id` | JWT | Attendance.Edit | 방문 삭제 |
 
 ### 예제: 체크인 흐름
@@ -208,9 +215,9 @@ Authorization: Bearer <token>
 | GET | `/:id` | JWT | Attendance.View | ID로 방문 세션 조회 |
 | GET | `/download/:sessionId` | JWT | Attendance.View | 세션의 출석 다운로드(출석/결석 상태가 포함된 사람 이름 반환) |
 | POST | `/` | JWT | Attendance.Edit | 방문 세션 생성 또는 수정 |
-| POST | `/log` | JWT | Attendance.Edit or Group Leader | 한 사람의 출석을 세션에 빠르게 기록. 필요하면 방문을 자동으로 생성. 그룹 리더는 자신이 맡은 그룹의 출석을 기록할 수 있음 |
+| POST | `/log` | JWT | Attendance.Edit 또는 Group Leader | 사람의 출석을 세션에 빠르게 기록합니다. 그 사람이 그날 어느 방문에서든 해당 세션의 기록이 이미 있으면 아무것도 추가하지 않습니다. 그렇지 않으면 필요하면 방문을 만듭니다. 그룹 리더는 자신이 맡은 그룹의 출석을 기록할 수 있습니다 |
 | DELETE | `/:id` | JWT | Attendance.Edit | ID로 방문 세션 삭제 |
-| DELETE | `/?personId=&sessionId=` | JWT | Attendance.Edit or Group Leader | 세션에서 한 사람을 제거. 방문 세션을 삭제하고, 남은 세션이 없으면 상위 방문도 삭제. 그룹 리더는 자신이 맡은 그룹의 출석을 제거할 수 있음 |
+| DELETE | `/?personId=&sessionId=` | JWT | Attendance.Edit 또는 Group Leader | 세션에서 사람을 제거합니다. 그 사람이 해당 세션에 가진 모든 방문 세션(중복 포함)과, 세션이 남지 않은 방문을 삭제합니다. 그룹 리더는 자신이 맡은 그룹의 출석을 제거할 수 있습니다 |
 
 ### 예제: 출석 빠른 기록
 
@@ -262,7 +269,7 @@ Authorization: Bearer <token>
 
 기본 경로: `/attendance/checkin`
 
-체크인 키오스크를 위한 지원 라우트입니다. 키오스크에 필요한 교회 설정과, 체크인한 사람들의 성인 가족에게 보내는 문자를 다룹니다. 문자는 교회의 문자 제공업체를 통해, 사람의 가족 중 각 성인의 휴대폰으로 전송됩니다(역할이 `Child`가 아닌 가족 구성원). 휴대폰 번호가 없거나 문자 수신을 거부한 성인은 건너뛰며, 여러 성인이 공유하는 번호에는 한 번만 보내고, 요청 한 번으로는 최대 500개 번호까지 도달합니다. 각 발송은 수신자별 전달 기록과 함께 보낸 문자로 저장됩니다. 체크인이 어떻게 함께 작동하는지는 [체크인](../../architecture/check-ins.md)을 참고하세요.
+체크인 키오스크를 위한 지원 라우트입니다. 키오스크에 필요한 교회 설정과, 체크인한 사람들의 성인 가족에게 보내는 문자를 다룹니다. 문자 라우트는 B1Admin의 **Live Check-in**(실시간 체크인)에서 호출됩니다(보호자 호출, 긴급 알림). B1Checkin 키오스크는 더 이상 문자를 보내지 않으며, 스테이션 키는 `GET /settings`만 호출할 수 있습니다. 문자는 교회의 문자 제공업체를 통해, 사람의 가족 중 각 성인의 휴대폰으로 전송됩니다(역할이 `Child`가 아닌 가족 구성원). 휴대폰 번호가 없거나 문자 수신을 거부한 성인은 건너뛰며, 여러 성인이 공유하는 번호에는 한 번만 보내고, 요청 한 번으로는 최대 500개 번호까지 도달합니다. 각 발송은 수신자별 전달 기록과 함께 보낸 문자로 저장됩니다. 체크인이 어떻게 함께 작동하는지는 [체크인](../../architecture/check-ins.md)을 참고하세요.
 
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------------|-------------|

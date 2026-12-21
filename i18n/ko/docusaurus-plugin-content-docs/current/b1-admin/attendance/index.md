@@ -38,6 +38,10 @@ B1 Admin의 출석 섹션에서는 교회에 누가 나오고 있는지, 그룹�
 
 왼쪽 열에는 페이지의 작업도 있습니다. 각 작업은 주 영역에서 열리며, 주간 요약으로 돌아가려면 **Attendance** 뒤로 가기 링크를 클릭하세요.
 
+### Live Check-in {#live-check-in}
+
+**Live Check-in**을 클릭하면 진행 중인 예배의 체크인을 감독할 수 있습니다. 객실 인원, 정원, 봉사자 배치가 15초마다 갱신되며, 학부모 호출, 어린이를 다른 객실로 옮기기, 오늘의 픽업, 얼려서 인쇄할 수 있는 대피 명단, 긴급 방송 기능이 있습니다. **Edit Church Settings** 권한이 있는 사람은 등록된 체크인 태블릿을 관리하는 **Stations** 탭도 사용할 수 있습니다. 자세한 내용은 [Live Check-in](live-check-in.md)을 참조하세요.
+
 ### 설정(Setup) {#setup}
 
 **Setup**을 클릭하면 출석 추적의 기본 구성 요소를 설정할 수 있습니다(**Edit Services** 출석 권한이 있는 사용자에게만 표시됩니다). 여기에서 캠퍼스를 정의하고, 각 캠퍼스에 예배와 예배 시간을 추가하며(예배 시간마다 선택 사항인 체크인 일정도 설정할 수 있습니다), 어떤 [그룹](../groups/creating-groups.md)이 각 예배 시간에 배정되었는지 확인할 수 있습니다. 상단에는 캠퍼스, 예배 시간, 일정이 있는 그룹과 없는 그룹, 전체 그룹의 수가 표시됩니다. 이 설정은 한 번만 하면 되며, 일정이 바뀌면 언제든지 수정할 수 있습니다. 자세한 안내는 [출석 설정](setup.md)을 참조하세요.
@@ -62,6 +66,7 @@ B1 Admin의 출석 섹션에서는 교회에 누가 나오고 있는지, 그룹�
 |------------------|-------------------|
 | 이번 주 총계, **Rooms**, **Guests**, **Headcounts this week**, 그리고 **Today** 객실 목록 | **View Attendance** |
 | **Last 13 weeks** 차트와 **All years** 보고서 | 차트는 **View Attendance Summary**; **All years**는 **View Attendance** |
+| **Live Check-in** | **View People** 및 **View Attendance** 또는 **Edit Attendance**. 학부모 호출, 객실 이동, 유형 수정, 긴급 방송에는 **Edit Attendance**가 필요하며, **Stations** 탭에는 **Edit Church Settings**가 필요합니다 |
 | **Enter headcount** | **Edit Attendance** |
 | **Setup** | **Edit Services** |
 | **Kiosk** | **Edit Attendance** 또는 **Edit Church Settings** |
@@ -75,6 +80,7 @@ B1 Admin의 출석 섹션에서는 교회에 누가 나오고 있는지, 그룹�
 - [출석 추적하기](tracking-attendance.md) -- 추이 확인 및 보고서 필터링
 - [인원수 입력 및 추이](headcount-entry.md) -- 명단 없이 총 인원수를 기록하고 차트로 보기
 - [체크인](check-in.md) -- 예배의 셀프 체크인 설정
+- [Live Check-in](live-check-in.md) -- 예배 중 객실, 픽업, 스테이션 감독
 - [체크인 안전](checkin-safety.md) -- 방 정원, 봉사자 비율, 픽업 담당자, 호출
 - [체크인 라벨 디자이너](labels.md) -- 체크인 때 출력되는 이름표와 픽업 슬립 디자인
 

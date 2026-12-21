@@ -15,7 +15,7 @@ Blöcke sind Teile von Website-Inhalten, die Sie einmal erstellen und auf belieb
 <h4>Bevor Sie beginnen</h4>
 
 - Sie benötigen die Berechtigung, Website-Inhalte zu bearbeiten
-- Verwenden Sie einen Computer oder ein Tablet; der Blockeditor ist derselbe Vollbild-Editor, der auch für Seiten verwendet wird
+- Der Blockeditor ist derselbe Vollbild-Editor, der auch für Seiten verwendet wird; ein Computer oder Tablet ist daher am einfachsten, er funktioniert aber auch auf einem Telefon
 
 </div>
 

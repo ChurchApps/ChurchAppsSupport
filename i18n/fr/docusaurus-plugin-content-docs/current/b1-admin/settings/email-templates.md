@@ -29,8 +29,16 @@ Les modèles de courriel vous permettent d'enregistrer du contenu de courriel r�
 1. Cliquez sur **Nouveau modèle**.
 2. Saisissez un **nom de modèle** pour l'identifier dans la liste, et choisissez une **catégorie** (Général, Événements, Groupes, Dons, Bienvenue ou Texte) pour mieux organiser vos modèles. Choisissez **Texte** pour créer plutôt un modèle de message texte (voir [Modèles de texte](#text-templates) ci-dessous).
 3. Saisissez la ligne **Objet**.
-4. Rédigez le **corps** du message à l'aide de l'éditeur de texte enrichi.
+4. Rédigez le **corps** du message à l'aide de l'éditeur de texte enrichi. La zone du corps mesure 400 pixels de haut.
 5. Cliquez sur **Enregistrer**.
+
+## Conceptions HTML personnalisées {#custom-html}
+
+Pour coller un courriel conçu (par exemple, un courriel créé dans un autre outil, avec des tableaux, des images ou des sections colorées), cliquez sur le bouton **Source HTML** (l'icône de code à la fin de la barre d'outils de l'éditeur), remplacez la source par votre HTML, puis cliquez de nouveau sur le bouton (**Éditeur visuel**) pour revenir. La vue source utilise les couleurs de votre B1 Admin, elle est donc lisible aussi en mode sombre.
+
+Si le HTML utilise quelque chose que l'éditeur visuel ne peut pas modifier sans perdre une partie de la conception -- tableaux, images, feuille de style, ou couleurs d'arrière-plan et espacements de sections entières --, B1 le conserve exactement tel quel. Au lieu du corps modifiable, vous voyez un aperçu de la conception avec la note *Ce courriel utilise du HTML personnalisé. Utilisez Source HTML pour le modifier.*, et les boutons de mise en forme sont grisés. Faites les modifications dans **Source HTML**. Les jetons de champs de fusion fonctionnent toujours là : cliquez dans la source à l'endroit voulu, puis cliquez sur le jeton.
+
+Le HTML plus simple reste modifiable dans l'éditeur visuel, et les couleurs, tailles et polices du texte sont conservées lorsque vous rouvrez un modèle enregistré. La boîte d'envoi de courriel pour [envoyer un courriel à un groupe](../groups/group-members.md#emailing-group-members) conserve les conceptions HTML personnalisées de la même façon.
 
 ## Champs de fusion {#merge-fields}
 

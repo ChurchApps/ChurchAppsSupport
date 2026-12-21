@@ -39,7 +39,7 @@ O editor **Estilos da navegação** tem dois cartões: **Cabeçalho (sólido)** 
 
 ## Configurando a navegação sólida {#configuring-solid-navigation}
 
-A navegação sólida aparece com uma cor de fundo atrás da barra de navegação. Essas configurações ficam no cartão **Cabeçalho (sólido)**. Cada cor é opcional: enquanto o seu botão **Substituir** estiver desligado, a navegação mantém as cores normais do seu site. Você pode personalizar:
+A navegação sólida aparece com uma cor de fundo atrás da barra de navegação. Essas configurações ficam no cartão **Cabeçalho (sólido)**. Cada cor é opcional: enquanto o seu botão **Substituir** estiver desligado, a navegação mantém as cores normais do seu site. Uma cor que você ativar aqui tem prioridade sobre o estilo do menu que uma [coleção de sites](./site-templates.md#website-collections) adiciona ao seu CSS personalizado, incluindo o ícone do menu, o texto do logotipo e o link de login. Você pode personalizar:
 
 ### Cor de fundo {#background-color}
 

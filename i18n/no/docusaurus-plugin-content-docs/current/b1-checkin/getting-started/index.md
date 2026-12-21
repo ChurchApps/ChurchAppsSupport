@@ -32,9 +32,10 @@ Når du starter appen for første gang, går du gjennom disse trinnene:
 
 1. **[Logg inn](./logging-in.md)** -- Skriv inn e-posten og passordet ditt (og en tofaktorkode hvis kontoen bruker det).
 2. **[Velg kirken din](./logging-in.md#selecting-your-church)** -- Velg hvilken menighet denne kiosken skal betjene.
-3. **[Sett opp en skriver](./printer-setup.md)** -- Åpne de skjulte administratorinnstillingene, velg en nettverksskriver og kjør en testutskrift. Hopp over dette hvis du ikke trenger etiketter.
-4. **[Sett en kiosk-PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- Lås administratorinnstillingene slik at familier ikke kan endre kioskens konfigurasjon.
-5. **Velg stasjonstype** -- La kiosken være i selvbetjeningsmodus, eller slå på [bemannet stasjonsmodus](./admin-settings.md#self-service-and-manned-stations) for et skrivebord som bemannes av frivillige, med verktøy for utsjekking.
+3. **[Sett en kiosk-PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- Appen ber om en PIN med 4-6 sifre som låser Admin Settings slik at familier ikke kan endre kioskens konfigurasjon.
+4. **[Sett opp en skriver](./printer-setup.md)** -- Åpne de skjulte administratorinnstillingene, velg en nettverksskriver og kjør en testutskrift. Hopp over dette hvis du ikke trenger etiketter.
+5. **Velg stasjonsmodus** -- La kiosken stå på **Self Check-in**, eller bytt til [Assisted Check-in eller Checkout](./admin-settings.md#self-service-and-manned-stations) for en skranke som drives av frivillige. Du kan også [registrere den som en administrert stasjon](./admin-settings.md#registering-a-managed-station), så den ikke lenger kjører på en ansattkonto.
+6. **[Kjør stasjonsdiagnostikk](./admin-settings.md#station-diagnostics)** -- Sjekk tilkoblingen, kameraet og skriveren før den første gudstjenesten.
 
 Etter første innlogging lagrer appen innloggingen og valget av menighet. Ved fremtidige oppstarter hopper den rett til gudstjenesteskjermen automatisk.
 
@@ -50,7 +51,7 @@ Sørg for at kirkens administrator har konfigurert gudstjenester, gudstjenesteti
 
 - [Logge inn](./logging-in.md) -- Innlogging, tofaktorkoder, valg av menighet, automatisk innlogging og personvernerklæringen.
 - [Skriveroppsett](./printer-setup.md) -- Hvordan du finner, velger og tester etikettskriveren, og leser diagnoseloggen for skriveren.
-- [Administratorinnstillinger og kiosk-PIN](./admin-settings.md) -- Den skjulte administratormenyen, kiosk-PIN, selvbetjente stasjoner kontra bemannede stasjoner, og utlogging.
+- [Admin Settings og kiosk-PIN](./admin-settings.md) -- den skjulte administratormenyen, kiosk-PIN, stasjonsmodi, administrerte stasjoner, diagnostikk og utlogging.
 - [Kioskvisning, hvileskjerm og språk](./kiosk-display.md) -- Merkevare-, skjermspare- og språkinnstillingene som kiosken følger.
 - [Feilsøking og oppførsel uten nett](./troubleshooting.md) -- Hva hver melding betyr, og hva kiosken gjør uten forbindelse.
 

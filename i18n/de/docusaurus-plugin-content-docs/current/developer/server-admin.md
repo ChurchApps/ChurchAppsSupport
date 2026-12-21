@@ -110,9 +110,13 @@ Mitarbeitende einer Gemeinde beantragen die Genehmigung über die Schaltfläche 
 
 ## Datenbank-Migrationen {#database-migrations}
 
-Der Tab **Database Migrations** hat nichts mehr zu verwalten. Die API speichert ihre Daten in SQLite-Dateien und aktualisiert sie selbst (siehe [Schemaänderungen](/docs/developer/api/database#schema-changes)). Der Tab zeigt die aktuelle Umgebung, eine leere Tabelle und **Every module is up to date.**, und **Run Pending Migrations** bleibt deaktiviert.
+Der Tab **Database Migrations** hat nichts mehr zu verwalten. Die API speichert ihre Daten in SQLite-Dateien und aktualisiert sie selbst (siehe [Schemaänderungen](/docs/developer/api/database#schema-changes)). Der Tab zeigt nur den Hinweis „SQLite databases are upgraded automatically when the server opens them. No manual migration is required.“
 
-Der Text oben auf dem Tab, der dazu auffordert, nach einer Version hier Migrationen auszuführen, gilt nicht mehr. `GET /membership/serverHealth/migrations` antwortet weiterhin, mit einer leeren Liste `modules`. Die Routen, die Migrationen ausgeführt, erkannt oder erfasst haben, wurden entfernt.
+`GET /membership/serverHealth/migrations` antwortet weiterhin mit `storage: "sqlite"` und einer leeren Liste `modules`. Die Routen, die Migrationen ausgeführt, erkannt oder erfasst haben, wurden entfernt.
+
+## Serveradministrator-Zugriff an verbundene Apps delegieren {#oauth-delegation}
+
+Über OAuth verbundene Apps (etwa der [Claude-Connector](/docs/b1-admin/integrations/claude)) erhalten Ihre Berechtigung **Server.Admin** standardmäßig nie. Wenn ein Serveradministrator eine selbst registrierte App verbindet, fügt die Einwilligungsseite von B1 Admin das Kontrollkästchen **Vollen Serveradministrator-Zugriff gewähren** hinzu. Wenn Sie es aktivieren, erhält die App alle Ihre Berechtigungen in der Gemeinde sowie serverweite Administratorrechte, einschließlich Änderungen, die andere Gemeinden betreffen. Ihre Zugriffstoken gelten höchstens 15 Minuten, und die Erneuerung schlägt fehl, sobald Sie **Server.Admin** verlieren. Aktivieren Sie dies nur für eine App, der Sie vertrauen. Die vollständigen Regeln finden Sie unter [Server-Admin-Delegation](/docs/developer/api/connected-apps#server-admin-delegation).
 
 ## Verwandte Seiten
 

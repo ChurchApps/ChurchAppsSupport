@@ -159,6 +159,8 @@ In B1Admin: **Settings → Developer → Connected Apps** shows:
 | `GET /membership/oauth/connections` | JWT | List the caller's own active connections (joined with the client name + scopes) |
 | `DELETE /membership/oauth/connections/:id` | JWT | Revoke a connection by its OAuth-token id — the token stops working on the next request |
 
+Both endpoints need **Edit Church Settings** or **Server.Admin**.
+
 The list excludes expired tokens automatically.
 
 ## Scopes & Consent
@@ -201,6 +203,24 @@ Returns 201 with `client_id`, `client_id_issued_at`, `client_name`, `redirect_ur
 - Limited to 20 registrations per hour per IP.
 
 On the B1Admin consent page, a self-registered client gets a notice that it registered itself, can never do more than the user's own B1 account, and can be disconnected under **Settings → Developer → Connected Apps**.
+
+### Server Admin Delegation {#server-admin-delegation}
+
+By default a connection never carries the user's **Server.Admin** permission, even when the scope covers everything (the consent page labels that "All your permissions in this church"). A server admin can opt in explicitly. The consent page shows a **Grant full server admin access** checkbox, with the warning that it "overrides the permissions above" and lets the app "perform server-wide actions, including changes affecting other churches", only when all of these hold:
+
+- the client is self-registered (dynamic client registration) and the request uses PKCE `S256`,
+- the `redirect_uri` is one of the client's registered URIs, and
+- the signed-in user has **Server.Admin**.
+
+Ticking it posts `delegate_admin: true` to `POST /membership/oauth/authorize`. The API re-checks the same conditions and returns `403 access_denied` otherwise. A client can't ask for this itself: an `admin:full` value in the requested `scope` is rejected with `invalid_scope`.
+
+A delegated grant:
+
+- reports `scope: "admin:full"` and carries all of the user's permissions in the church plus the global **Server.Admin** permission, with no scope filtering;
+- issues access tokens that last at most 15 minutes (`expires_in` ≤ 900), so the client refreshes often;
+- re-reads the user's global role on every code exchange and refresh. Once the user is no longer a server admin, the exchange or refresh fails with `invalid_grant` and the user has to connect again.
+
+If the authorize call fails for any reason, the consent page shows "Authorization failed. Restart the connection and try again."
 
 ## SDK Support
 

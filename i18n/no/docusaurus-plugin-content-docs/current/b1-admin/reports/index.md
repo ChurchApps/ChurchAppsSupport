@@ -22,6 +22,7 @@ B1 Admin gir deg flere måter å hente data om menigheten, oppmøte og giving. R
 
 ### Oppmøte {#attendance}
 - **[Oppmøterapporter](./attendance-reports.md)** -- Oppmøtetrender og oppmøtedata for grupper finner du i delen **Oppmøte**.
+- **[Engagement-rapporten](./engagement-report.md)** -- Sammenlign en periode med den foregående: førstegangsbesøkende som kom tilbake, personer som sluttet å komme, og deltakelse i grupper og blant frivillige. Finnes på fanen **Engagement** under **Attendance > All years**.
 
 ### Gaver {#donations}
 - **[Gavesammendrag](./donation-summary.md)** -- Gavesummer og fordeling per fond finner du i delen **Gaver**.
@@ -44,7 +45,7 @@ Den innebygde rapportene i B1 åpnes på **admin.b1.church/reports/`<name>`**. D
 | `/reports/donationSummary` | [Donation Summary](./donation-summary.md) -- givertotaler per fond | Fund, datoer | View Donation Summaries |
 | `/reports/lapsedGivers` | [Lapsed Givers](../donations/donation-reports.md#lapsed-givers) -- personer som ga i én periode, men ikke siden | Datoer for periode | View Donations |
 
-Oppmøte- og giverapportene er også tilgjengelige fra sine egne seksjoner (**Attendance > All years** og **Donations > Summary**), og det er vanligvis den måten du kjører dem på.
+[Engagement-rapporten](./engagement-report.md) har ingen egen adresse; åpne den fra **Attendance > All years > Engagement**. Oppmøte- og giverapportene er også tilgjengelige fra sine egne seksjoner (**Attendance > All years** og **Donations > Summary**), og det er vanligvis den måten du kjører dem på.
 
 :::info
 Rapportdata avhenger av konsekvent registrering. Sørg for at teamet ditt [registrerer oppmøte](../attendance/tracking-attendance.md), [registrerer gaver](../donations/recording-donations.md) og holder [personregistreringene](../people/adding-people.md) oppdatert for de mest nøyaktige resultatene.

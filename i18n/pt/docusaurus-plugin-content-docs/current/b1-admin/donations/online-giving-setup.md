@@ -149,7 +149,7 @@ Ofertas que você registra manualmente em um lote não enviam e-mail; imprima um
 
 Os doadores sempre veem, no formulário de ofertas, uma caixa de seleção para cobrir a taxa de processamento, de modo que a sua igreja receba o valor integral: "Eu gentilmente acrescento ... para cobrir as taxas de transação para que você possa ficar com 100% da minha oferta." Para tornar a cobertura da taxa *obrigatória* em vez de opcional, acesse **Configurações > Ofertas**, clique em editar e ative o botão **Taxa de Transação** ao lado das suas chaves (o texto de ajuda diz "Obriga automaticamente os usuários a cobrir as taxas de transação"). O formulário então exibe "Taxas de transação de ... são aplicadas." e a taxa é sempre somada ao total.
 
-As taxas usadas para calcular a taxa estão em **Taxas e extratos**: **Taxa Fixa [ Cartão de Crédito ]** e **Taxa de Transação [ Cartão de Crédito ]** para cartões e, para ofertas por transferência bancária (ACH) do Stripe em dólares americanos, **Taxa Fixa [ ACH ]** (um percentual) e **Limite máximo [ ACH ]**. Elas começam com as taxas padrão do seu provedor; altere-as se as suas taxas negociadas forem diferentes, depois clique em **Salvar**. Cada campo é descrito na [Referência de Configurações de Ofertas](giving-settings.md#processing-fee-rates).
+As taxas usadas para calcular a taxa estão em **Taxas e extratos**: **Taxa Fixa [ Cartão de Crédito ]** e **Taxa de Transação [ Cartão de Crédito ]** para cartões; para ofertas por transferência bancária (ACH) do Stripe em dólares americanos, **Taxa Fixa [ ACH ]** (um percentual) e **Limite máximo [ ACH ]**; e, para ofertas bancárias do Kingdom Funding, **Taxa Fixa [ Kingdom Funding ACH ]** e **Taxa de Transação [ Kingdom Funding ACH ]** (deixadas vazias, as ofertas bancárias usam as taxas de cartão). Elas começam com as taxas padrão do seu provedor; altere-as se as suas taxas negociadas forem diferentes, depois clique em **Salvar**. Cada campo é descrito na [Referência de Configurações de Ofertas](giving-settings.md#processing-fee-rates).
 
 :::tip
 Depois da configuração, faça uma pequena doação de teste para confirmar que tudo está funcionando antes de anunciar as ofertas online à sua congregação.
@@ -171,7 +171,7 @@ A integração com o Kingdom Funding está atualmente em beta. Entre em contato 
 6. Informe a **Chave do Webhook** (o segredo de assinatura do webhook no painel de controle do Kingdom Funding) e copie a URL do webhook exibida abaixo do provedor para as configurações do Kingdom Funding, para que ele possa notificar o B1 sobre as transações concluídas. Ative os eventos de transações bem-sucedidas e com falha, para que as ofertas recorrentes recusadas apareçam em [Ofertas com Falha](failed-gifts.md).
 7. Clique em **Salvar**.
 
-Depois de conectado, os membros verão na página de doação uma alternância entre cartão e conta bancária, e poderão ofertar por cartão de crédito ou transferência ACH. Se alguma oferta aparecer no Kingdom Funding mas não no B1, use [Importar Ofertas Faltantes](stripe-import.md) para trazê-la.
+Depois de conectado, os membros verão na página de doação uma alternância entre cartão e conta bancária, e poderão ofertar por cartão de crédito ou transferência ACH. Ofertas bancárias podem ter uma taxa de processamento diferente das ofertas de cartão; veja [Taxas de ACH (conta bancária) do Kingdom Funding](giving-settings.md#kingdom-funding-ach-fees). Se alguma oferta aparecer no Kingdom Funding mas não no B1, use [Importar Ofertas Faltantes](stripe-import.md) para trazê-la.
 
 ## Botões do PayPal e do Venmo
 

@@ -1,6 +1,6 @@
 ---
 title: "Seguridad del Registro de Entrada"
-description: "Configura la seguridad infantil en B1 Admin: aforo de salas, ratio de voluntarios, listas de personas autorizadas a recoger y SMS para avisar a los padres."
+description: "Configura la seguridad infantil en B1 Admin: aforo de salas, ratio de voluntarios, listas de personas autorizadas a recoger, SMS para avisar a los padres y transmisiones de emergencia para el registro."
 ---
 
 # Seguridad del Registro de Entrada
@@ -24,7 +24,7 @@ B1 incluye un conjunto de controles de seguridad infantil para el registro de en
 
 Cada sala de registro (grupo) puede aplicar sus propios límites. Abra el grupo, haga clic en **Edit** para editar su configuración, y encuentre la sección **Check-In Capacity**:
 
-- **Capacity** -- El número máximo de personas que pueden registrarse en esta sala a la vez. Cuando la sala está llena, el registro se bloquea y el quiosco nombra la sala llena.
+- **Capacity** -- El número máximo de personas que pueden registrarse en esta sala a la vez. Cuando la sala está llena, el registro se bloquea y el quiosco nombra la sala llena. El selector de salas del quiosco también marca cada sala como **Open** o **Full**, y se actualiza cada 30 segundos.
 - **Guest Capacity** -- Un límite opcional separado sobre cuántos huéspedes puede contener la sala.
 - **Closed for Check-In** -- Configure como **Yes** para detener todos los registros en esta sala inmediatamente (por ejemplo, cuando se cancela una clase o una sala no está disponible). Las salidas aún funcionan.
 
@@ -52,7 +52,7 @@ La capacidad y el cierre del registro son límites fijos -- la opción advertenc
 
 ## Tipos de Registro {#check-in-types}
 
-Cada registro registra si la persona es un **Member**, **Guest** o **Volunteer**. El tipo se elige con fichas en la pantalla del hogar del quiosco (Member es el predeterminado); en una [estación atendida](../../b1-checkin/getting-started/admin-settings.md), el voluntario que maneja el quiosco lo elige. Los tipos alimentan las reglas de seguridad — los voluntarios proporcionan cobertura de ratio, y los huéspedes cuentan contra la capacidad de huéspedes de la sala.
+Cada registro indica si la persona es **Member**, **Guest** o **Volunteer**. El tipo se elige con fichas en la pantalla del hogar del quiosco (Member es el predeterminado); en una [estación de Registro asistido](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations), el voluntario que maneja el quiosco lo elige. Si se eligió mal un tipo, el personal puede corregirlo durante el servicio desde [Live Check-in](live-check-in.md#correcting-a-check-in-type). Los tipos alimentan las reglas de seguridad: los voluntarios proporcionan cobertura de ratio, y los invitados cuentan contra la capacidad de invitados de la sala.
 
 ## Orientación de Sala por Edad y Grado {#age-and-grade-room-guidance}
 
@@ -88,24 +88,28 @@ Agregue fotos a las personas de recogida confiables siempre que sea posible — 
 
 Ambas funciones envían mensajes de texto a través del proveedor de mensajes de texto conectado de su iglesia — no hay servicio SMS incorporado, por lo que debe configurarse primero uno de los proveedores compatibles.
 
-- **Página a padre** -- Desde la pantalla de salida de un quiosco tripulado, el personal puede enviar un mensaje de texto a los padres/guardianes del hijo registrado (por ejemplo, "Por favor, venga a la guardería").
-- **Transmisión de emergencia** -- Desde la configuración de administrador del quiosco, el personal puede enviar un mensaje de texto a todos los guardianes del hogar registrado del servicio seleccionado a la vez. El envío requiere escribir **EMERGENCY** para confirmar.
+- **Página a padre** -- Desde [Live Check-in](live-check-in.md#paging-a-parent) en B1 Admin, el personal hace clic en **Page parent** en la fila de un niño registrado para enviar un mensaje de texto a los adultos del hogar del niño (por ejemplo, "Por favor, venga a la guardería").
+- **Transmisión de emergencia** -- Desde [Live Check-in](live-check-in.md#emergency-broadcast), el personal puede enviar un mensaje de texto a los adultos de cada hogar registrado para el servicio seleccionado a la vez. Para enviarlo hay que escribir **SEND** para confirmar.
 
-Las personas que han optado por no recibir textos, o que no tienen un número móvil registrado, se omiten automáticamente — el quiosco reporta cuántos mensajes se enviaron y cuántos se omitieron.
+Ambas acciones requieren el permiso **Edit Attendance**. Las personas que han optado por no recibir textos, o que no tienen número de móvil registrado, se omiten automáticamente -- B1 Admin informa cuántos mensajes se enviaron, cuántos fallaron y cuántos se omitieron.
 
-Ver el tutorial del lado del quiosco en [Salida y Seguridad Infantil](../../b1-checkin/check-in/checking-out.md).
+:::info
+La página y la transmisión de emergencia ya no están en el quiosco de B1 Checkin. El personal las envía desde Live Check-in en un teléfono, tableta o computadora con sesión iniciada en B1 Admin.
+:::
 
 ## Revisar las salidas
 
-En una estación atendida del quiosco, el personal busca a la familia por código de seguridad, o por apellido o número de teléfono cuando falta la etiqueta de recogida, y puede registrar la salida de algunos de los niños mientras otros se quedan. Cada salida registra la hora y quién recogió al niño. El personal puede revisarlo en B1 Admin:
+En una estación de Registro asistido o de Salida del quiosco, el personal busca a la familia por código de seguridad, o por apellido o número de teléfono cuando falta la etiqueta de recogida, y puede registrar la salida de algunos de los niños mientras otros se quedan. Cada salida registra la hora y quién recogió al niño. El personal puede revisarlo en B1 Admin:
 
+- **Durante el servicio** -- [Live Check-in](live-check-in.md) muestra la lista de cada sala, y su pestaña **Pickup history** enumera quién fue recogido, por quién y cuándo, para cualquier fecha.
 - **Hoy, por sala** -- En la página de Asistencia, haga clic en **Hoy** junto a una sala para ver quién sigue ahí y quién ya fue recogido. Consulte [Ver quién está en una sala hoy](index.md#seeing-who-is-in-a-room-today).
 - **Por sesión o persona** -- La lista de asistencia de la sesión y el historial de asistencia de cada persona muestran **Registrado por**, **Salida registrada** y **Recogido por**. Consulte [Detalles del registro](recording-attendance.md#check-in-details).
 
 ## Artículos Relacionados
 
 - [Registro de Entrada](check-in.md) — configuración del quiosco y hardware
-- [Salida y Seguridad Infantil](../../b1-checkin/check-in/checking-out.md) — la salida del quiosco, verificación de recogida y flujos de paging
+- [Live Check-in](live-check-in.md) -- supervisar salas, avisar a padres y la transmisión de emergencia durante un servicio
+- [Salida y Seguridad Infantil](../../b1-checkin/check-in/checking-out.md) -- el flujo de salida en el quiosco y la verificación de recogida
 - [Creación de Grupos](../groups/creating-groups.md) — donde se encuentran los parámetros de la sala
 - [Configuración de Asistencia](setup.md) — servicios, horarios de servicios y asignaciones de sala
 - [Edad Mínima para Mensajes Privados](../settings/mobile-app.md#member-directory--messaging-settings) — bloquea nuevas conversaciones de mensajes privados con niños mientras los mantiene en el directorio

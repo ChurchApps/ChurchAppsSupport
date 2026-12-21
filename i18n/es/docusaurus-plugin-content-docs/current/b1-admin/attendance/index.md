@@ -38,6 +38,10 @@ Use esto durante un servicio para responder "¿quién sigue en la guardería?" d
 
 La columna izquierda también contiene las acciones de la página. Cada una se abre en el área principal; haga clic en el enlace de regreso **Asistencia** para volver al resumen semanal.
 
+### Live Check-in {#live-check-in}
+
+Haga clic en **Live Check-in** para supervisar el registro de un servicio en curso: conteos por sala, capacidad y personal de voluntarios, actualizados cada 15 segundos; avisar a un padre; mover a un niño a otra sala; las recogidas de hoy; una lista de evacuación que puede congelar e imprimir; y la transmisión de emergencia. Las personas con **Edit Church Settings** también tienen una pestaña **Stations** para administrar las tabletas de registro registradas. Consulte [Live Check-in](live-check-in.md).
+
 ### Configuración {#setup}
 
 Haga clic en **Configuración** para configurar los elementos básicos del seguimiento de asistencia (solo aparece para las personas con el permiso de asistencia **Editar servicios**). Aquí define sus campus, añade servicios y horarios de servicio a cada campus (incluido un horario de registro opcional para cada horario de servicio) y ve qué [grupos](../groups/creating-groups.md) están asignados a esos horarios de servicio. En la parte superior aparecen los totales de campus, horarios de servicio, grupos con y sin horario, y grupos en total. Solo necesita hacer esto una vez, aunque puede actualizarlo cada vez que cambie su horario. Consulte [Configuración de asistencia](setup.md) para una guía completa.
@@ -62,6 +66,7 @@ La página de Asistencia muestra cada parte solo a las personas cuyo rol lo perm
 |------------------|-------------------|
 | El total de esta semana, **Salas**, **Invitados**, **Conteos totales de esta semana** y las listas de salas de **Hoy** | **Ver asistencia** |
 | El gráfico de **Últimas 13 semanas** y los informes de **Todos los años** | **Ver resumen de asistencia** para el gráfico; **Ver asistencia** para **Todos los años** |
+| **Live Check-in** | **View People** más **View Attendance** o **Edit Attendance**. Avisar, mover salas, corregir tipos y la transmisión de emergencia requieren **Edit Attendance**; la pestaña **Stations** requiere **Edit Church Settings** |
 | **Introducir conteo total** | **Editar asistencia** |
 | **Configuración** | **Editar servicios** |
 | **Quiosco** | **Editar asistencia** o **Editar configuración de la iglesia** |
@@ -75,6 +80,7 @@ Sin **Ver asistencia**, la página solo muestra su título y las acciones que pu
 - [Seguimiento de asistencia](tracking-attendance.md): vea tendencias y filtre informes
 - [Registro de conteo total y tendencia](headcount-entry.md): registre y grafique totales sin una lista nominal
 - [Registro de entrada](check-in.md): configure el autoservicio de registro de entrada para los servicios
+- [Live Check-in](live-check-in.md) -- supervisar salas, recogidas y estaciones durante un servicio
 - [Seguridad en el registro de entrada](checkin-safety.md): capacidades de salas, proporciones de voluntarios, personas autorizadas para recoger y avisos
 - [Diseñador de etiquetas de registro de entrada](labels.md): diseñe las credenciales y los comprobantes de recogida impresos en el registro
 

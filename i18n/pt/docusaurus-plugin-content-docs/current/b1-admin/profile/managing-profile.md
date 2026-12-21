@@ -21,7 +21,7 @@ A página Perfil permite editar as configurações pessoais da sua conta. Seu pe
 
 ## Abrindo seu perfil {#opening-your-profile}
 
-Clique na sua foto de perfil, no canto superior direito do B1 Admin, e escolha **Editar perfil**. A página Perfil mostra seu nome e e-mail à esquerda, e as seções **Contas vinculadas**, **Verificação em duas etapas** e **Exclusão de conta** à direita.
+Clique na sua foto de perfil no canto superior direito do B1 Admin e escolha **Editar perfil**. A página Perfil mostra seu nome e e-mail à esquerda, e as seções **Contas vinculadas**, **Verificação em duas etapas** e **Exclusão de conta** à direita. Quando o seu navegador puder instalar o B1 Admin como aplicativo, um botão **Instalar B1Admin** aparece acima de **Contas vinculadas** (veja [Instalando o B1 Admin como aplicativo](../introduction.md#installing-b1-admin)).
 
 ## Informações do perfil {#profile-information}
 

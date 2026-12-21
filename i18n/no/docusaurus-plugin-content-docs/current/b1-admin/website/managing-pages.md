@@ -16,7 +16,7 @@ Visningen Nettsidesider er din sentrale plass for å lage, redigere og organiser
 
 - Fullfør [førstegangsoppsettet](./initial-setup.md) for å konfigurere domenet og de grunnleggende innstillingene for nettstedet
 - Ha innholdet og bildene dine klare. Bruk [Filer](./files.md) til å laste opp mediefiler først.
-- Bruk en datamaskin eller et nettbrett. Visningen Nettsidesider og sideeditoren trenger en skjerm som er minst rundt 880 piksler bred; på telefon ser du en melding som ber deg bytte til en større skjerm.
+- En datamaskin eller et nettbrett er enklest, men visningen Website Pages og [sideeditoren](./page-editor.md) fungerer også på telefon. På en smal skjerm stables detaljene for hver side i sidelisten, og lenkene **Edit Content** og **Page Settings** kommer under dem.
 
 </div>
 
@@ -126,7 +126,7 @@ Du kan legge til [skjemaer](../forms/creating-forms.md) på sidene dine for å s
 Hvis du bygger nettstedet ditt fra bunnen av, kan du komme i gang med en **nettstedmal** i stedet for å lage sider én og én. En nettstedmal lager et sett ferdiglagde sider -- hjem, om oss, besøk og kontakt -- med plassholderinnhold og navigasjonslenker allerede koblet opp.
 
 1. På siden Sider klikker du på knappen **Start fra en mal** (ved siden av knappen **Legg til side**).
-2. Klikk på en mal (**Classic**, **Simple**, **Modern**, **Visitor Focused**, **Community**, **Media First** eller **Heritage**) for å forhåndsvise sidene og navigasjonslenkene den legger til.
+2. Klikk på en mal (en av de seks nettsidesamlingene -- **Harbor**, **Hearth**, **Grove**, **Signal**, **Commons** eller **Chapel** -- eller **Classic**, **Simple**, **Modern**, **Visitor Focused**, **Community**, **Media First** eller **Heritage**) for å forhåndsvise sidene på datamaskin eller telefon, og se navigasjonslenkene den legger til.
 3. Klikk **Opprett nettsted**. Sider som ikke finnes fra før, opprettes og legges til i navigasjonen din; sider du allerede har, merkes **Finnes allerede** og lates være urørt. Den første nye siden åpnes så du kan se over den.
 
 Se [Nettstedsmaler og KI-sider](./site-templates.md) for hva hver mal lager, og hvordan malene behandler fargene og skriftene dine. Etter at du har brukt en mal, åpner du hver side i [sideeditoren](./page-editor.md) for å erstatte plassholdertekst og bilder med menighetens faktiske innhold.

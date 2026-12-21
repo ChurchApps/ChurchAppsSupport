@@ -22,6 +22,7 @@ O B1 Admin oferece várias formas de extrair dados sobre sua congregação, pres
 
 ### Presença {#attendance}
 - **[Relatórios de presença](./attendance-reports.md)** -- As tendências de presença e os dados de presença por grupo ficam na seção **Presença**.
+- **[Relatório de engajamento](./engagement-report.md)** -- Compare um período com o anterior: visitantes de primeira vez que voltaram, pessoas que deixaram de frequentar e participação de grupos e voluntários. Encontrado na aba **Engajamento** em **Presença > Todos os anos**.
 
 ### Doações {#donations}
 - **[Resumo de doações](./donation-summary.md)** -- Os totais de contribuições e a divisão por fundo ficam na seção **Doações**.
@@ -44,7 +45,7 @@ Os relatórios integrados do B1 abrem em **admin.b1.church/reports/`<nome>`**. E
 | `/reports/donationSummary` | [Resumo de doações](./donation-summary.md) -- totais de doações por fundo | Fundo, datas | Ver Resumos de Doações |
 | `/reports/lapsedGivers` | [Doadores Inativos](../donations/donation-reports.md#lapsed-givers) -- pessoas que doaram em um período, mas não desde então | Datas do período | Ver Doações |
 
-Os relatórios de presença e de doações também podem ser acessados pelas suas próprias seções (**Presença > Todos os anos** e **Doações > Resumo**), que é a forma usual de executá-los.
+O [Relatório de engajamento](./engagement-report.md) não tem endereço próprio; abra-o em **Presença > Todos os anos > Engajamento**. Os relatórios de presença e de doações também podem ser acessados pelas suas próprias seções (**Presença > Todos os anos** e **Doações > Resumo**), que é a forma usual de executá-los.
 
 :::info
 Os dados dos relatórios dependem de lançamentos consistentes. Certifique-se de que sua equipe está [registrando a presença](../attendance/tracking-attendance.md), [registrando as doações](../donations/recording-donations.md) e mantendo os [registros de pessoas](../people/adding-people.md) atualizados para obter os resultados mais precisos.

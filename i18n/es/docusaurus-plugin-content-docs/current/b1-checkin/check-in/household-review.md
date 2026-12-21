@@ -32,7 +32,7 @@ La pantalla se titula **¿Quién se registra?** con un indicador de pasos **Busc
 - Un **resumen de sus asignaciones de grupo actuales** (se muestra como pequeñas etiquetas debajo del nombre cuando la tarjeta está contraída)
 - Una insignia **Ya registrado** si ya ha registrado su entrada para este servicio hoy
 - Un **distintivo de advertencia** amarillo con sus **notas de la credencial** (alergias u otras alertas) cuando hay alguna registrada
-- Un **icono de lápiz** en las [estaciones atendidas](../getting-started/admin-settings.md#self-service-and-manned-stations) para [editar el perfil de la persona](#editing-a-profile-manned-stations)
+- Un **icono de lápiz** en las [estaciones de Registro asistido](../getting-started/admin-settings.md#self-service-and-manned-stations) para [editar el perfil de la persona](#editing-a-profile-manned-stations)
 - Una flecha de **expandir/contraer** en el lado derecho
 
 Una tarjeta obtiene una barra de color en su borde izquierdo cuando la persona tiene al menos un grupo seleccionado. Si el hogar se carga sin miembros, la pantalla muestra **No se encontraron miembros del hogar**.
@@ -53,9 +53,9 @@ La tarjeta expandida también muestra las etiquetas **Miembro**, **Invitado** y 
 
 Toque la tarjeta del miembro nuevamente para contraerla.
 
-## Editar un perfil (estaciones atendidas) {#editing-a-profile-manned-stations}
+## Editar un perfil (estaciones de Registro asistido) {#editing-a-profile-manned-stations}
 
-En una estación en [modo de estación atendida](../getting-started/admin-settings.md#self-service-and-manned-stations), cada tarjeta de miembro tiene un **icono de lápiz**. Un voluntario puede tocarlo para corregir un registro en el momento, sin abrir B1 Admin:
+En una estación en [modo Registro asistido](../getting-started/admin-settings.md#self-service-and-manned-stations), cada tarjeta de miembro tiene un **icono de lápiz** (excepto en una [estación registrada](../getting-started/admin-settings.md#registering-a-managed-station), que no puede editar perfiles). Un voluntario puede tocarlo para corregir un registro en el momento, sin abrir B1 Admin:
 
 1. Toque el **lápiz** en la tarjeta del miembro. La ventana **Editar perfil** carga los datos actuales de la persona.
 2. Cambie cualquiera de **Nombre**, **Apellido**, **Fecha de nacimiento** (introducida como `AAAA-MM-DD`), **Teléfono móvil**, **Correo electrónico** o **Notas de la credencial**.

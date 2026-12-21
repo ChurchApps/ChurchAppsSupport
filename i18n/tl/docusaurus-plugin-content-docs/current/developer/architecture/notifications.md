@@ -61,6 +61,8 @@ Ginagaya ng `shared/helpers/NotificationService.ts` ang parehong signature (`Not
 
 **Mga pagtatalaga ng card.** Kapag ang bagong assignee ng workflow card ay isang tao, ipinapasa ng `WorkflowHelper` ang `emailImmediate` na may nabuong "Card assigned" email, kaya hindi ito naghihintay sa digest. Nalalapat pa rin ang mga kagustuhan ng `tasks` ng tao. Kung hindi mabuo ang email, ang payak na notification ang ipinapadala.
 
+**Mga kahilingan ng approval group.** Ang bagong Open na `directoryUpdate` task na sine-save sa pamamagitan ng `POST /doing/tasks?type=directoryUpdate` ay tumatawag sa `DirectoryUpdateHelper.notifyReviewers`, na nagpapaalam sa bawat miyembro ng `directoryApprovalGroupId` group ng simbahan maliban sa gumawa ng task, gamit ang `emailImmediate` at ang nakapirming teksto na "A profile change request is waiting for your review." (hindi kailanman ang titulo ng task na ibinigay ng miyembro, dahil magiging subject ng email iyon) na nagli-link sa `/serving/tasks/:id` sa B1Admin. Isang notification ang ipinapadala sa bawat save, at wala kapag ang nagsumiteng miyembro ay mayroon nang Open na `directoryUpdate` task tungkol sa sarili niya. Ang mga photo task na ginawa mula sa SSO login (`sso.photoSubmitted`) ay hindi nagpapadala ng notification. Ang mga kahilingan sa pagbura ng account ay nagpapaalam sa parehong grupo sa pamamagitan ng `AccountDeletionHelper.notifyReviewers`.
+
 ## Channel escalation chain {#channel-escalation-chain}
 
 Nagsisimula ang paghahatid sa isang level (0 bilang default, o mas mataas para sa mga paalala/tahasang send), at lumilipat lamang sa susunod na channel kung hindi nagtagumpay ang nauna. Bawat level ay sinusuri ng `PreferenceGateHelper` bago may subukan.

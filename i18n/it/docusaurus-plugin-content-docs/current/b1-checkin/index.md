@@ -7,7 +7,7 @@ description: "Configura l'app chiosco B1 Church Checkin su iPad o tablet Android
 
 <div class="article-intro">
 
-B1 Church Checkin è un'app self-service a chiosco per iPad e tablet Android. Permette ai membri di cercare la propria famiglia, assegnare i bambini a gruppi o classi e stampare i cartellini con il nome e le ricevute per il ritiro dei figli — tutto senza bisogno di un volontario alla postazione. Impostando un tablet in modalità postazione presidiata, gestisce anche il check-out, la verifica del ritiro, le chiamate ai genitori e la ristampa delle etichette.
+B1 Church Checkin è un'app self-service a chiosco per iPad e tablet Android. Permette ai membri di cercare la propria famiglia, assegnare i bambini a gruppi o classi e stampare i cartellini con il nome e le ricevute per il ritiro dei figli -- tutto senza bisogno di un volontario alla postazione. Imposta un tablet sulla modalità **Check-in assistito** e gestisce anche il check-out, la verifica del ritiro e la ristampa delle etichette, oppure usa la modalità **Check-out** per un banco solo per i ritiri. Il personale supervisiona le aule, chiama i genitori e invia avvisi di emergenza da [Check-in in tempo reale](../b1-admin/attendance/live-check-in.md) in B1 Admin.
 
 </div>
 
@@ -31,7 +31,8 @@ Colloca un iPad o un tablet Android nella hall o nell'area di accoglienza. I mem
 - **Stampa delle etichette** — Stampa cartellini con il nome per i bambini e ricevute per il ritiro con codici di sicurezza unici, usando il layout predefinito oppure le etichette progettate in B1 Admin.
 - **Limiti di sicurezza delle sale** — Capienza, rapporti con i volontari e finestre di check-in impostati in B1 Admin vengono applicati al momento del check-in.
 - **Traguardi di presenza** — Dei coriandoli celebrano la 5ª, 10ª, 15ª... settimana consecutiva di una persona.
-- **Check-out e sicurezza dei minori** — Le postazioni presidiate verificano il codice di sicurezza o trovano una famiglia per nome, mostrano le persone di fiducia e quelle non autorizzate al ritiro, avvisano i genitori via SMS, ristampano le etichette e inviano un avviso di emergenza.
+- **Check-out e sicurezza dei bambini** -- le postazioni di check-in assistito e Check-out verificano il codice di sicurezza o trovano una famiglia per nome, mostrano le persone di fiducia e quelle non autorizzate al ritiro, confermano ogni ritiro e ristampano le etichette. I check-in non completati si cancellano da soli dopo due minuti senza tocchi.
+- **Postazioni gestite** -- Registra un tablet perché usi un accesso di dispositivo limitato proprio invece di un account dello staff, e gestisci la sua modalità da B1 Admin. Vedi [Registrare una postazione gestita](./getting-started/admin-settings.md#registering-a-managed-station).
 - **Supporto alle stampanti di rete** — Individua le stampanti per etichette Brother QL e Zebra sulla tua rete Wi-Fi direttamente dall'app, oppure inseriscine una tramite indirizzo IP, poi esegui una stampa di prova.
 - **PIN del chiosco** — Proteggi le Impostazioni amministratore nascoste con un PIN da 4 a 6 cifre.
 - **Accesso automatico** — Dopo il primo accesso, l'app ricorda le tue credenziali e va direttamente alla schermata dei culti nelle aperture successive.

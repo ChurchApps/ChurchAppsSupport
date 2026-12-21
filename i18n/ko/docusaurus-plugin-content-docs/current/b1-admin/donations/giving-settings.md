@@ -71,8 +71,19 @@ Kingdom Funding과 Paystack은 제공업체 문장 아래에 **webhook URL**(웹
 | Stripe, USD 전용 | **Flat Rate [ ACH ]**(정액 요율[ ACH ], 퍼센트), **Hard limit [ ACH ]**(상한[ ACH ], 금액) | 0.8과 5 |
 | PayPal | **Flat Rate [ PayPal ]**, **Transaction Fee [ PayPal ]** | 0.30과 2.9 |
 | Kingdom Funding | **Flat Rate [ Kingdom Funding ]**, **Transaction Fee [ Kingdom Funding ]** | 0.30과 2.9 |
+| Kingdom Funding, 은행 헌금 | **Flat Rate [ Kingdom Funding ACH ]**, **Transaction Fee [ Kingdom Funding ACH ]** | 비어 있음(은행 헌금은 Kingdom Funding 카드 요율을 사용) |
 
-카드 수수료는 처리업체가 수수료를 떼고 나서도 교회가 헌금 전액을 받도록 계산됩니다. 공식은 `(헌금 + 정액 요율) / (1 − 퍼센트) − 헌금`입니다. 요율이 0.30과 2.9%인 100.00 카드 헌금의 경우, 헌금자에게 3.30을 요청합니다. ACH 수수료는 헌금의 퍼센트이며 **Hard limit**(상한)을 넘지 않습니다. 제공업체와 요율을 협상했다면 여기에 입력해, 헌금자에게 요청하는 금액이 실제로 교회가 부담하는 금액과 맞도록 하세요. 항목을 비우면 기본값이 다시 적용됩니다.
+카드 수수료는 처리업체가 수수료를 떼고 나서도 교회가 헌금 전액을 받도록 `(gift + flat rate) / (1 − percent) − gift`로 계산됩니다. 요율이 0.30과 2.9%인 100.00 카드 헌금의 경우, 헌금자에게 3.30을 요청합니다. Stripe ACH 수수료도 같은 방식으로 ACH 퍼센트에서 계산되며(정액은 없음), 그다음 **Hard limit**(상한)을 넘지 않도록 제한됩니다. 요율이 0.8%인 100.00 은행 헌금의 경우 0.81을 요청합니다. 제공업체와 요율을 협상했다면 여기에 입력해, 헌금자에게 요청하는 금액이 실제로 교회가 부담하는 금액과 맞도록 하세요. 항목을 비우면 기본값이 다시 적용됩니다.
+
+### Kingdom Funding 은행(ACH) 수수료 {#kingdom-funding-ach-fees}
+
+Kingdom Funding을 사용하면 카드 헌금에는 **Flat Rate [ Kingdom Funding ]**와 **Transaction Fee [ Kingdom Funding ]**가, 은행 계좌(ACH) 헌금에는 **Flat Rate [ Kingdom Funding ACH ]**와 **Transaction Fee [ Kingdom Funding ACH ]**가 적용됩니다. 필드 아래의 도움말 문구가 이를 요약합니다: "Leave the ACH fields empty to charge the card fee, or enter 0 for no fee."
+
+- **비움** (기본값) -- 은행 수수료의 해당 부분은 카드 값을 사용하며, 빈 필드에 회색으로 표시됩니다. 각 ACH 필드는 개별적으로 대체되므로, 퍼센트만 설정하고 카드 정액 요율은 그대로 둘 수 있습니다.
+- **0** -- 해당 부분에 수수료가 없습니다. 은행 헌금에 수수료를 전혀 부과하지 않으려면 두 ACH 필드에 모두 0을 입력하세요.
+- **그 밖의 값** -- 카드 값 대신 은행 헌금에 사용됩니다.
+
+은행 수수료는 카드 수수료와 같은 공식을 사용하므로 교회가 헌금 전액을 받습니다. 예를 들어 **Transaction Fee [ Kingdom Funding ACH ]**가 3, **Flat Rate [ Kingdom Funding ACH ]**가 0이면, 100.00 은행 헌금에 3.09를 요청합니다. 헌금 양식에서는 수수료가 헌금자가 선택한 **Card** / **Bank (ACH)**에 따라 달라지며, 전환하면 다시 계산됩니다.
 
 :::info
 **Currency**(통화)를 바꾸면 카드 수수료 항목이 그 통화의 제공업체 표준 요율로 다시 채워지지만, 교회가 직접 입력한 값을 한 번도 저장한 적이 없을 때만 그렇습니다. 저장해 둔 요율은 유지됩니다.

@@ -45,7 +45,8 @@ Claude 웹사이트, Claude 데스크톱 앱, Claude 휴대폰 앱에서 모두 
 
 1. **Connect**를 클릭하세요. B1 로그인 페이지가 열립니다.
 2. B1 계정으로 로그인하세요. 여러 교회에 속해 있다면 페이지에 올바른 교회 이름이 표시되는지 확인하세요("다음 데이터에 접근하시겠습니까? *우리 교회*…").
-3. B1은 Claude가 요청하는 권한(**내 B1 계정이 접근할 수 있는 모든 항목**)을 보여 주고, 앱이 B1에 자신을 등록했다는 사실을 알리며, 작업이 끝나면 **claude.ai**로 돌아간다고 확인해 줍니다. **Allow**를 클릭하세요.
+3. B1은 Claude가 요청하는 항목(**이 교회에서 내가 가진 모든 권한**)을 보여 주고, 앱이 B1에 자신을 등록했다는 사실을 알리며, 작업이 끝나면 **claude.ai**로 돌아간다고 확인해 줍니다. **Allow**를 클릭하세요.
+   ChurchApps 서버 관리자라면 **Grant full server admin access** 체크박스도 보입니다. 서버 전체에 영향을 주는 작업(다른 교회에 영향을 주는 변경 포함)을 Claude에 허용하려는 것이 아니라면 체크를 해제해 두세요. 체크하면 Claude의 접근 권한은 15분마다 갱신되며, 서버 관리자가 아니게 되는 즉시 중단됩니다.
 
 Claude로 돌아오면 B1이 연결된 것으로 표시됩니다.
 
@@ -160,7 +161,7 @@ Claude 데스크톱을 다시 시작하세요. 채팅 입력창의 커넥터 메
 
 #### Claude.ai(웹) - 사용자 지정 커넥터
 
-**옵션 1**을 참고하세요. 이 커넥터는 OAuth 2.1을 사용합니다. Claude는 `https://api.churchapps.org/.well-known/oauth-protected-resource`에서 B1의 인증 서버를 찾고, Dynamic Client Registration으로 자신을 등록하며, PKCE로 로그인합니다. Team 및 Enterprise 요금제에서는 조직의 소유자가 먼저 커넥터를 추가해야 할 수 있습니다. Claude는 특정 scope를 요청하지 않으므로, 동의 페이지에는 로그인한 B1 계정이 접근할 수 있는 모든 항목이 표시됩니다. B1 Admin의 **Settings → Developer → Connected Apps**에서 취소할 수 있습니다.
+앞의 **옵션 1**을 참고하세요. 이 커넥터는 OAuth 2.1을 사용합니다. Claude는 `https://api.churchapps.org/.well-known/oauth-protected-resource`에서 B1의 인증 서버를 찾고, Dynamic Client Registration으로 자신을 등록하며, PKCE로 로그인합니다. Team 및 Enterprise 요금제에서는 조직의 소유자가 먼저 조직용 커넥터를 추가해야 할 수 있습니다. Claude는 특정 scope를 요청하지 않으므로, 동의 페이지에는 그 교회에서 로그인한 사용자가 가진 모든 권한이 표시됩니다. 서버 전체(**Server.Admin**) 접근 권한은 서버 관리자가 동의 페이지에서 **Grant full server admin access**를 체크하지 않는 한 절대 포함되지 않습니다 — [서버 관리자 위임](/docs/developer/api/connected-apps#server-admin-delegation)을 참조하세요. B1 Admin의 **Settings → Developer → Connected Apps**에서 취소할 수 있습니다.
 
 ### 작동 원리
 

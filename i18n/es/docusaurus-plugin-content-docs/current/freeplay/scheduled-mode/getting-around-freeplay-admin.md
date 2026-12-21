@@ -26,7 +26,7 @@ FreePlay Admin en [admin.freeplay.church](https://admin.freeplay.church) es dond
 ## Iniciar sesión
 
 1. Vaya a [admin.freeplay.church](https://admin.freeplay.church).
-2. Inicie sesión con su correo y contraseña de ChurchApps, la misma que usa en B1 Admin. No existe una cuenta separada de FreePlay.
+2. Inicie sesión con su correo y contraseña de ChurchApps, la misma que usa en B1 Admin. También puede hacer clic en **Continuar con Google** o **Continuar con Microsoft** para iniciar sesión con una cuenta de Google o de Microsoft que use la misma dirección de correo. No existe una cuenta separada de FreePlay.
 3. Si su cuenta pertenece a más de una iglesia, elija la iglesia cuyas pantallas quiere administrar. Puede cambiar de iglesia más tarde desde el menú de usuario en la parte superior derecha; FreePlay Admin vuelve a la página **Screens** cuando lo hace.
 
 Después de iniciar sesión, llega a **Screens**. Si abrió un enlace específico, como un enlace de emparejamiento desde el código QR de un televisor, FreePlay Admin lo lleva allí.

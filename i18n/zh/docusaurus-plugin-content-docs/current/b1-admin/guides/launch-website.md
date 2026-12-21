@@ -13,7 +13,7 @@ B1.church 内置完整的网站构建工具，无需额外付费。本指南将�
 
 ## 培训视频 {#training-video}
 
-<YouTube id="aA4UahZpmXg" title="在 B1 中上线你的教会网站" next="在 B1 中编辑页面和导航" nextUrl="/docs/b1-admin/website/page-editor" />
+<YouTube id="E_9w7NNcp5A" title="在 B1 中上线你的教会网站" next="在 B1 中编辑页面和导航" nextUrl="/docs/b1-admin/website/page-editor" />
 
 <div class="prereqs">
 <h4>开始之前</h4>

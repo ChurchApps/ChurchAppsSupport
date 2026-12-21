@@ -13,7 +13,7 @@ Lessons.church proporciona herramientas para ayudar a tus voluntarios a enseñar
 
 ## Modo de Presentador
 
-Cuando llegue el momento de enseñar, haz clic en **Iniciar lección** en cualquier lección. El Modo de Presentador reproduce los videos y las diapositivas de la lección a pantalla completa, uno a la vez, en el orden de la lección. Te desplazas por ellos con las flechas del teclado o con las flechas en pantalla. Para un TV del aula sin manos, la app [FreePlay](https://freeplay.church) reproduce automáticamente la lección programada.
+Cuando llegue el momento de enseñar, haz clic en **Reproducir en el navegador** en cualquier lección. El Modo de Presentador reproduce los videos y las diapositivas de la lección a pantalla completa, uno a la vez, en el orden de la lección. Te desplazas por ellos con las flechas del teclado o con las flechas en pantalla. Para un TV del aula sin manos, la app [FreePlay](https://freeplay.church) reproduce automáticamente la lección programada.
 
 ## Enseñar desde la app B1
 
@@ -33,7 +33,7 @@ Un flujo de trabajo típico de un domingo por la mañana podría verse así:
 
 1. Descarga el paquete e imprime cualquier hoja de actividad o página para colorear con anticipación durante la semana.
 2. Comparte el enlace de la lección, o la página de próximas lecciones del aula, con tu equipo para que revise sus roles.
-3. Abre la lección en la computadora o TV del aula y haz clic en **Iniciar lección** cuando toque el primer video.
+3. Abre la lección en la computadora o TV del aula y haz clic en **Reproducir en el navegador** cuando toque el primer video.
 4. Recorre la lección mientras los voluntarios siguen en la app B1 o en un guion impreso.
 
 :::tip

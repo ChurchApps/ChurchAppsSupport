@@ -1,6 +1,6 @@
 ---
 title: "कंटेंट प्रदाता"
-description: "FreePlay TV ऐप में Lessons.church, Dropbox, OneDrive और अन्य प्रदाताओं से पाठ सामग्री, वीडियो और चित्र ब्राउज़ और डाउनलोड करें।"
+description: "FreePlay TV ऐप में Lessons.church, Dropbox, Google Drive, OneDrive और अन्य प्रदाताओं से पाठ सामग्री, वीडियो और चित्र ब्राउज़ और डाउनलोड करें।"
 ---
 
 # कंटेंट प्रदाता
@@ -20,6 +20,7 @@ FreePlay में वर्तमान में ये प्रदाता 
 - **B1.Church** - आपके अपने B1 Admin सेटअप से वर्तमान सेवा प्लान। QR कोड और एक छोटे कोड से कनेक्ट होता है, और **Today's Plan** दे सकता है -- देखें [Playing Today's Plan](../plan-mode/playing-todays-plan.md)
 - **Bible Project** - बाइबल की खोज करते वीडियो और संसाधन। किसी साइन-इन की ज़रूरत नहीं
 - **Dropbox** - अपने Dropbox से चित्र और वीडियो ब्राउज़ करें और चलाएँ। अपने फ़ोन से साइन इन करें
+- **Google Drive** - आपके अपने Google Drive से चित्र, वीडियो और ऑडियो ब्राउज़ करें और चलाएँ (Google Docs, Sheets और Slides फ़ाइलें नहीं दिखाई जातीं)। अपने फ़ोन से अपने Google खाते से साइन इन करें
 - **Jesus Film Project** - Jesus Film Project की फ़िल्में और वीडियो क्लिप। किसी साइन-इन की ज़रूरत नहीं
 - **GO! Curriculum** - gocurriculum.com से पाठ्यक्रम, आयु-समूह के अनुसार व्यवस्थित (**Elementary** और **Preschool**), फिर संग्रह और पाठ के अनुसार। आप केवल वही आयु-समूह और वीडियो देखते हैं जो आपकी Go सदस्यता में हैं। अपने फ़ोन से साइन इन करें
 - **OneDrive** - अपने Microsoft OneDrive से चित्र, वीडियो और ऑडियो ब्राउज़ करें और चलाएँ। अपने Microsoft खाते से अपने फ़ोन से साइन इन करें
@@ -29,7 +30,7 @@ FreePlay में वर्तमान में ये प्रदाता 
 आप सूची के अंत में **Add Provider** कार्ड से `.json` कॉन्फ़िग फ़ाइल द्वारा अपना प्रदाता भी जोड़ सकते हैं। देखें [Adding a Custom Provider](./connecting-providers.md#adding-a-custom-provider)।
 
 :::note
-Google Drive और FreeShow अब FreePlay TV ऐप में नहीं दिखाए जाते। अपने TVs पर Google Drive का कंटेंट उपयोग करने के लिए, उसे [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers) में कनेक्ट करें, फ़ाइलों को एक प्लेलिस्ट में जोड़ें, और वह प्लेलिस्ट शेड्यूल करें।
+FreeShow अब FreePlay TV ऐप में नहीं दिखाया जाता।
 :::
 
 :::info

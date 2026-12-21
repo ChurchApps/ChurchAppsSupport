@@ -62,7 +62,8 @@ Below the keypad you may see up to three more actions, depending on how the chur
 
 - **Scan code** -- for families who already [checked in on their phone](./scanning-codes.md) and need labels printed.
 - **Register as guest** -- shown when the church has turned on QR guest registration (see below).
-- **Check out** -- shown only on [manned stations](../getting-started/admin-settings.md#self-service-and-manned-stations); opens the [check-out flow](./checking-out.md).
+- **Check out** -- shown only on [Assisted Check-in stations](../getting-started/admin-settings.md#self-service-and-manned-stations); opens the [check-out flow](./checking-out.md). A Checkout station opens on the check-out keypad instead of this screen.
+- **Arrival list** -- shown only on Assisted Check-in stations; a waiting list of phone digits for families who arrive while the kiosk is offline. See [Keeping a Waiting List During an Outage](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage).
 
 If the kiosk sits untouched on this screen long enough, the church's [idle screen](../getting-started/kiosk-display.md#idle-screen) slideshow starts (when one is configured). Tap anywhere to return to the keypad.
 
@@ -73,7 +74,7 @@ If your church has QR guest registration turned on, a **Register as guest** link
 1. Tap **Register as guest**. A window opens with a QR code and the message **Scan to register as a guest**.
 2. Choose how to fill in the [guest registration form](../../b1-church/checkin/guest-registration.md):
    - **On your phone** -- Scan the QR code, fill in the form on your phone, and tap **OK** to close the window.
-   - **On the kiosk** -- Tap **Register here** to open the same form right on the tablet. Fill it in and tap **Register**, then tap **Done** (or the back arrow) to return to the lookup screen.
+   - **On the kiosk** -- Tap **Register here** to open the same form right on the tablet. Fill it in and tap **Register**, then tap **Done** (or the back arrow) to return to the lookup screen. When the kiosk runs in a web browser, this button reads **Show larger QR code** and opens a full-screen QR code to scan instead of the form.
 3. Once registered, search for your family by name or phone number to check in.
 
 :::info

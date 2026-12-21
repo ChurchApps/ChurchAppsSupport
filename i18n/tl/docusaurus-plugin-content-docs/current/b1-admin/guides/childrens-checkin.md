@@ -72,7 +72,9 @@ Ngayon, pagdugtungin ang lahat sa pamamagitan ng pag-install ng check-in app sa 
 
 1. I-install ang **B1 Checkin app** -- tingnan ang artikulong [Check-In](../attendance/check-in.md) para sa mga download link
 2. Mag-sign in gamit ang account na may **Checkin** attendance permission (o **Edit Attendance**) -- tingnan ang [Check-In Kiosk Accounts](../settings/roles-permissions.md#check-in-kiosk-accounts)
-3. Piliin ang iyong campus at oras ng serbisyo
+3. Itakda ang **Admin PIN** ng kiosk kapag hinihingi ito ng app
+4. Piliin ang iyong serbisyo
+5. Pumili ng station mode sa [Admin Settings](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations) ng kiosk: **Self Check-in** para sa family kiosk sa lobby, **Assisted Check-in** para sa desk ng boluntaryo, o **Checkout** para sa station na sundo lamang
 
 Tingnan ang buong artikulong [Check-In](../attendance/check-in.md) para sa detalyadong hakbang sa pag-set up.
 
@@ -104,7 +106,8 @@ Bago ang Linggo ng umaga, gumawa ng test run:
    - Lumalabas ang attendance sa B1 Admin sa ilalim ng **People > Attendance**
    - Kung gumagamit ng printer, tama ang pag-print ng name tag
    - Ipinapakita ng session ng bata sa B1 Admin ang oras na **Checked In** at **Checked In By** (tingnan ang [Check-In Details](../attendance/recording-attendance.md#check-in-details))
-5. Sa isang manned station, i-check out ang bata at tiyakin na ipinapakita na ng session ang **Checked Out** at **Picked Up By**. Tingnan ang [Checking Out](../../b1-checkin/check-in/checking-out.md).
+5. Sa isang Assisted Check-in o Checkout station, i-check out ang bata at tiyakin na ipinapakita na ng session ang **Checked Out** at **Picked Up By**. Tingnan ang [Checking Out](../../b1-checkin/check-in/checking-out.md).
+6. Sa B1 Admin, buksan ang **People > Attendance** at i-click ang **Live Check-in**. Piliin ang serbisyo at tiyakin na tama ang room count ng bata at ang tab na **Pickup history**. Dito babantayan ng iyong team ang mga kuwarto, tatawagan ang mga magulang, at magpi-print ng roster ng evacuation tuwing Linggo. Tingnan ang [Live Check-in](../attendance/live-check-in.md).
 
 :::tip
 Sanayin ang mga boluntaryo ng iyong welcome team sa proseso ng check-in bago ilunsad. Kadalasan, sapat na ang mabilis na 5 minutong walkthrough.
@@ -120,4 +123,5 @@ Handa na ang check-in ng iyong children's ministry. Maaaring hanapin ng mga magu
 - [Creating Groups](../groups/creating-groups.md) -- pamahalaan ang mga grupo ng iyong mga bata
 - [Attendance Setup](../attendance/setup.md) -- i-configure ang mga campus at serbisyo
 - [Check-In](../attendance/check-in.md) -- detalyadong setup ng check-in app at hardware
+- [Live Check-in](../attendance/live-check-in.md) — pagbabantay sa mga kuwarto at sundo habang may serbisyo
 - [Tracking Attendance](../attendance/tracking-attendance.md) -- tingnan ang mga ulat ng check-in

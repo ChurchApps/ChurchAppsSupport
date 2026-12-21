@@ -110,9 +110,13 @@ Le personnel des églises demande l'approbation avec le bouton **Demander un exa
 
 ## Migrations de base de données {#database-migrations}
 
-L'onglet **Migrations de base de données** n'a plus rien à gérer. L'API stocke ses données dans des fichiers SQLite et les met elle-même à niveau (voir [Modifications du schéma](/docs/developer/api/database#schema-changes)). L'onglet affiche l'environnement actuel, un tableau vide et **Tous les modules sont à jour.**, et **Exécuter les migrations en attente** reste désactivé.
+L'onglet **Migrations de base de données** n'a plus rien à gérer. L'API stocke ses données dans des fichiers SQLite et les met elle-même à niveau (voir [Modifications du schéma](/docs/developer/api/database#schema-changes)). L'onglet n'affiche que la note « Les bases SQLite sont mises à niveau automatiquement lorsque le serveur les ouvre. Aucune migration manuelle n'est requise. »
 
-Le texte en haut de l'onglet, qui indique d'exécuter les migrations ici après une version, ne s'applique plus. `GET /membership/serverHealth/migrations` répond toujours, avec une liste `modules` vide. Les routes qui exécutaient, détectaient ou enregistraient des migrations ont été supprimées.
+`GET /membership/serverHealth/migrations` répond toujours, avec `storage: "sqlite"` et une liste `modules` vide. Les routes qui exécutaient, détectaient ou enregistraient des migrations ont été supprimées.
+
+## Déléguer l'accès administrateur du serveur aux applications connectées {#oauth-delegation}
+
+Les applications connectées via OAuth (comme le [connecteur Claude](/docs/b1-admin/integrations/claude)) ne reçoivent jamais votre permission **Server.Admin** par défaut. Lorsqu'un administrateur du serveur connecte une application autoenregistrée, la page de consentement de B1 Admin ajoute une case **Grant full server admin access**. La cocher donne à l'application toutes vos permissions dans l'église, ainsi que les droits d'administration à l'échelle du serveur, y compris les modifications qui touchent d'autres églises. Ses jetons d'accès durent au plus 15 minutes, et le renouvellement échoue dès que vous perdez **Server.Admin**. N'activez cette option que pour une application de confiance. Voir [Délégation de l'administration du serveur](/docs/developer/api/connected-apps#server-admin-delegation) pour les règles complètes.
 
 ## Pages connexes
 

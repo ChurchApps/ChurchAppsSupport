@@ -22,6 +22,7 @@ B1 Admin은 교인, 출석, 헌금에 관한 데이터를 가져올 수 있는 �
 
 ### 출석 {#attendance}
 - **[출석 보고서](./attendance-reports.md)** -- 출석 추이와 그룹 출석 데이터는 **Attendance**(출석) 섹션에서 찾을 수 있습니다.
+- **[Engagement Report](./engagement-report.md)** -- 기간을 바로 앞 기간과 비교합니다: 돌아온 첫 방문자, 출석을 멈춘 사람, 그룹과 자원봉사 참여. **Attendance > All years** 아래의 **Engagement** 탭에서 찾을 수 있습니다.
 
 ### 헌금 {#donations}
 - **[헌금 요약](./donation-summary.md)** -- 헌금 총액과 헌금 항목별 내역은 **Donations**(헌금) 섹션에서 찾을 수 있습니다.
@@ -44,7 +45,7 @@ B1의 내장 보고서는 **admin.b1.church/reports/`<name>`** 주소에서 열�
 | `/reports/donationSummary` | [헌금 요약](./donation-summary.md) -- 기금별 헌금 합계 | Fund, 날짜 | View Donation Summaries |
 | `/reports/lapsedGivers` | [이탈 헌금자](../donations/donation-reports.md#lapsed-givers) -- 한 기간에는 헌금했지만 그 이후로는 헌금하지 않은 사람 | 기간 날짜 | View Donations |
 
-출석 보고서와 헌금 보고서는 각 섹션(**Attendance > All years**, **Donations > Summary**)에서도 열 수 있으며, 보통은 이 방법으로 실행합니다.
+[Engagement Report](./engagement-report.md)에는 자체 주소가 없으므로 **Attendance > All years > Engagement**에서 여세요. 출석 및 헌금 보고서는 각 섹션(**Attendance > All years**, **Donations > Summary**)에서도 열 수 있으며, 보통은 이 방법으로 실행합니다.
 
 :::info
 보고서 데이터는 일관된 데이터 입력에 달려 있습니다. 가장 정확한 결과를 얻으려면 팀이 [출석을 기록](../attendance/tracking-attendance.md)하고, [헌금을 기록](../donations/recording-donations.md)하며, [사람 기록](../people/adding-people.md)을 최신 상태로 유지하고 있는지 확인하세요.

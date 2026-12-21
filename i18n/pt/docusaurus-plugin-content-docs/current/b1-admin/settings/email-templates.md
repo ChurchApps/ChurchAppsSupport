@@ -29,8 +29,16 @@ Os Modelos de e-mail permitem salvar conteúdos de e-mail reutilizáveis — uma
 1. Clique em **Novo modelo**.
 2. Digite um **Nome do modelo** para identificá-lo na lista e escolha uma **Categoria** (Geral, Eventos, Grupos, Doações, Boas-vindas ou SMS) para organizar seus modelos. Escolha **SMS** para criar um modelo de mensagem de texto (veja [Modelos de SMS](#text-templates) abaixo).
 3. Digite a linha de **Assunto**.
-4. Escreva o **Corpo** usando o editor de texto formatado.
+4. Escreva o **Corpo** usando o editor de texto formatado. A caixa do corpo tem 400 pixels de altura.
 5. Clique em **Salvar**.
+
+## Designs de HTML personalizado {#custom-html}
+
+Para colar um e-mail desenhado (por exemplo, um criado em outra ferramenta de e-mail, com tabelas, imagens ou seções coloridas), clique no botão **Código HTML** (o ícone de código no fim da barra de ferramentas do editor), substitua o código pelo seu HTML e clique novamente no botão (**Editor visual**) para voltar. A visualização do código usa as cores do seu B1 Admin, então também é legível no Modo escuro.
+
+Se o HTML usar algo que o editor visual não consegue editar sem perder parte do design -- tabelas, imagens, uma folha de estilos ou cores de fundo e espaçamento de seções inteiras --, o B1 o mantém exatamente como foi escrito. Em vez do corpo editável, você vê uma prévia do design com a observação *Este e-mail usa HTML personalizado. Use o Código HTML para editá-lo.*, e os botões de formatação ficam desabilitados. Faça as alterações em **Código HTML**. As etiquetas de campos de mesclagem continuam funcionando ali: clique no código onde quer o campo e depois clique na etiqueta.
+
+HTML mais simples continua editável no editor visual, e as cores, os tamanhos e as fontes do texto são mantidos quando você reabre um modelo salvo. A caixa Enviar e-mail para [enviar e-mail a um grupo](../groups/group-members.md#emailing-group-members) mantém os designs de HTML personalizado da mesma forma.
 
 ## Campos de mesclagem {#merge-fields}
 

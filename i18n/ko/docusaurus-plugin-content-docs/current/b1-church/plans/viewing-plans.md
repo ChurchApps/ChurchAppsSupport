@@ -50,7 +50,7 @@ description: "B1.church에서 섬김 계획 배정을 확인하고, 요청을 �
 
 ## 여러 요청 한 번에 수락하기
 
-**응답 필요**에 응답을 기다리는 배정이 여럿이면, 그 섹션 상단에 **Accept all**(모두 수락) 링크가 나타납니다. 이를 탭하면 기다리는 모든 요청을 한 번에 수락합니다. 그중 수락할 수 없는 항목이 있으면, "Accepted 2 of 3. The rest still need your reply; try again."(3개 중 2개 수락. 나머지는 아직 응답이 필요합니다. 다시 시도하세요.)와 같은 안내와 함께 그 항목들이 목록에 남습니다.
+**Needs your reply**(응답 필요)에 응답을 기다리는 배정이 여럿이면, 그 섹션 상단에 **Accept all**(모두 수락) 링크가 나타납니다. 이를 탭하면 기다리는 모든 요청을 한 번에 수락합니다. 수락하기 전에 B1은 각 요청을 내 일정과 대조하여, 차단해 둔 날짜에 있거나, 계획의 신청 마감이 지났거나, 이미 수락한 배정(같은 작업에서 함께 수락하는 다른 요청 포함)과 같은 시간이면 건너뜁니다. 건너뛴 요청은 "Accepted 2 of 3. Review the remaining requests individually."(3개 중 2개 수락. 나머지 요청은 개별적으로 확인하세요.)와 같은 안내와 함께 목록에 남고, 요청마다 이유를 알려 주는 줄이 이어집니다(**Blocked out**(차단됨), **The signup deadline has passed.**(신청 마감이 지났습니다.), 또는 **Overlaps another assignment**(다른 배정과 겹침)). B1이 일정을 확인할 수 없으면 아무것도 수락되지 않으며 "Unable to check your schedule. Please try again."(일정을 확인할 수 없습니다. 다시 시도하세요.)이 표시됩니다.
 
 ## 일정 선호 {#scheduling-preferences}
 
@@ -108,7 +108,7 @@ description: "B1.church에서 섬김 계획 배정을 확인하고, 요청을 �
 
 ## 거절한 배정 수락하기 {#accepting-a-declined-assignment}
 
-거절한 뒤에 마음이 바뀌었나요? 계획을 열고, **거절됨** 배지가 표시된 내 자리 아래의 **수락**을 탭하세요. 상태가 다시 **수락됨**으로 바뀝니다.
+거절한 뒤에 마음이 바뀌었나요? 계획을 열고, **Declined**(거절됨) 배지가 표시된 내 자리 아래의 **Accept**(수락)를 탭하세요. 자리에 아직 빈자리가 있으면 상태가 다시 **Accepted**(수락됨)로 바뀝니다. 팀 리더가 이미 내 자리를 채웠다면 "This position is no longer available. Please contact the team leader."(이 자리는 더 이상 가능하지 않습니다. 팀 리더에게 문의하세요.)가 표시되고 상태는 **Declined**로 남습니다. 알림 이메일의 **Accept** 버튼도 같은 방식으로 적용됩니다.
 
 **거절**과 **수락** 링크는 예배 시간이 끝나기 전까지만 사용할 수 있습니다. 그 이후에는 계획 페이지에서 배정을 바꿀 수 없습니다.
 

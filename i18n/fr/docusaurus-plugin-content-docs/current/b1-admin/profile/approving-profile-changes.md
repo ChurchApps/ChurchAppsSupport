@@ -33,6 +33,12 @@ Lorsqu'un membre soumet une modification de profil, celle-ci apparaît sous form
 2. Cliquez sur **Mon travail**.
 3. Cliquez sur l'onglet **Assignées à mes groupes** sous Tâches.
 
+## Notification à la réception d'une demande {#request-notification}
+
+Lorsqu'un membre envoie une modification de profil, chaque membre du groupe d'approbation des répertoires (sauf la personne qui l'a envoyée) reçoit immédiatement une notification B1 et un courriel, sauf si ses [préférences de notification](../../b1-church/getting-started/notification-preferences.md) désactivent ce courriel. Les deux indiquent « Une demande de modification de profil attend votre examen. », et le lien **Voir les détails** du courriel ouvre la tâche dans B1 Admin.
+
+Les examinateurs reçoivent une notification chaque fois que le membre enregistre, même si l'enregistrement contient plusieurs modifications. Si le membre a déjà une demande de modification de profil le concernant en attente d'examen, aucune nouvelle notification n'est envoyée ; la nouvelle demande apparaît tout de même dans la liste des tâches.
+
 ## Examiner et approuver une demande {#reviewing-and-approving-a-request}
 
 1. Cliquez sur la tâche de modification du profil pour l'ouvrir. Son titre commence par *Modifications du profil de* suivi du nom de la personne.
@@ -71,7 +77,7 @@ Si votre église souhaite que les modifications de profil soient soumises à app
 3. Sous **Groupe d'approbation de l'annuaire**, sélectionnez le groupe dont les membres doivent examiner les demandes de modification de profil.
 4. Cliquez sur **Enregistrer**.
 
-Tout membre de ce groupe verra les demandes de modification de profil entrantes sous **Assignées à mes groupes** sur son Tableau de bord.
+Tout membre de ce groupe verra les demandes de modification de profil entrantes sous **Assignées à mes groupes** sur son Tableau de bord, et sera averti lorsqu'une demande arrive (voir [Notification à la réception d'une demande](#request-notification)).
 
 Le même groupe d'approbation de l'annuaire examine aussi les **demandes de suppression de compte** -- voir [Examiner les demandes de suppression de compte](./account-deletion.md).
 

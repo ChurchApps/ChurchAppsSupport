@@ -45,9 +45,9 @@ B1 Admin आपको अपने चर्च का डेटा निर्
 
 1. Jump menu में **Settings > Settings** चुनें।
 2. settings के बाईं ओर के मेनू में सबसे ऊपर अपने चर्च के नाम के नीचे **Import/Export** link पर क्लिक करें।
-3. **Data Source** dropdown से **B1 Database** चुनें।
+3. **Choose a data source** के अंतर्गत, **B1 Database** कार्ड पर क्लिक करें।
 4. डेटा पूर्वावलोकन की समीक्षा करें और **Continue to Destination** पर क्लिक करें।
-5. निर्यात गंतव्य के रूप में **B1 Export Zip** चुनें।
+5. **Send it to** के अंतर्गत **B1 Export Zip** पर क्लिक करें, फिर **Start Export** पर क्लिक करें।
 6. जब तक सभी आइटम हरे checkmarks न दिखाएँ, निर्यात की प्रगति देखें।
 7. निर्यात फ़ाइल अपने-आप डाउनलोड होगी। अपने downloads फ़ोल्डर में `B1Export` फ़ाइल खोजें।
 8. अलग-अलग CSV फ़ाइलें (जैसे `people.csv`) पाने के लिए फ़ाइल को unzip करें, जिन्हें आप Excel, Google Sheets, या Numbers में खोल सकते हैं।

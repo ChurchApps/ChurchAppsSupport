@@ -61,6 +61,8 @@ Pour chaque destinataire, il enregistre une ligne dans `notifications` et appell
 
 **Assignations de cartes.** Lorsqu'une carte de flux de travail reçoit un nouvel assigné qui est une personne, `WorkflowHelper` transmet `emailImmediate` avec un courriel « Carte assignée » généré, de sorte qu'il n'attend pas le récapitulatif. Les préférences `tasks` de la personne s'appliquent toujours. Si le courriel ne peut pas être créé, la notification simple est envoyée à la place.
 
+**Demandes du groupe d'approbation.** Une nouvelle tâche `directoryUpdate` ouverte, enregistrée via `POST /doing/tasks?type=directoryUpdate`, appelle `DirectoryUpdateHelper.notifyReviewers`, qui notifie chaque membre du groupe `directoryApprovalGroupId` de l'église, à l'exception du créateur de la tâche, avec `emailImmediate` et le texte fixe "A profile change request is waiting for your review." (jamais le titre de la tâche fourni par le membre, qui deviendrait l'objet du courriel), avec un lien vers `/serving/tasks/:id` dans B1Admin. Une notification est envoyée par enregistrement, et aucune lorsque le membre qui soumet a déjà une tâche `directoryUpdate` ouverte le concernant. Les tâches de photo créées à partir d'une connexion SSO (`sso.photoSubmitted`) n'envoient pas de notification. Les demandes de suppression de compte notifient le même groupe via `AccountDeletionHelper.notifyReviewers`.
+
 ## Chaîne d'escalade des canaux {#channel-escalation-chain}
 
 La livraison commence à un niveau (0 par défaut, ou plus haut pour les rappels et les envois explicites) et ne passe au canal suivant que si le précédent n'a pas réussi. Chaque niveau est filtré par `PreferenceGateHelper` avant toute tentative.

@@ -62,7 +62,8 @@ Sotto il tastierino possono comparire fino a tre azioni in più, a seconda di co
 
 - **Scansiona codice** -- per le famiglie che hanno già [fatto il check-in dal telefono](./scanning-codes.md) e hanno bisogno delle etichette stampate.
 - **Registrati come ospite** -- mostrato quando la chiesa ha attivato la registrazione degli ospiti tramite codice QR (vedi sotto).
-- **Check out** -- mostrato solo sulle [postazioni con personale](../getting-started/admin-settings.md#self-service-and-manned-stations); apre il [flusso di check-out](./checking-out.md).
+- **Check out** -- mostrato solo sulle [postazioni di check-in assistito](../getting-started/admin-settings.md#self-service-and-manned-stations); apre il [flusso di check-out](./checking-out.md). Una postazione Check-out si apre sul tastierino di check-out invece che su questa schermata.
+- **Elenco arrivi** -- mostrato solo sulle postazioni di check-in assistito; una lista d'attesa con le ultime cifre del telefono per le famiglie che arrivano mentre il chiosco è offline. Vedi [Tenere una lista d'attesa durante un'interruzione](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage).
 
 Se il chiosco resta fermo su questa schermata abbastanza a lungo, parte la presentazione della [schermata di inattività](../getting-started/kiosk-display.md#idle-screen) della chiesa (quando ne è configurata una). Tocca un punto qualsiasi per tornare al tastierino.
 
@@ -73,7 +74,7 @@ Se la tua chiesa ha attivato la registrazione degli ospiti tramite codice QR, so
 1. Tocca **Registrati come ospite**. Si apre una finestra con un codice QR e il messaggio **Scansiona per registrarti come ospite**.
 2. Scegli come compilare il [modulo di registrazione ospiti](../../b1-church/checkin/guest-registration.md):
    - **Sul tuo telefono** -- Scansiona il codice QR, compila il modulo sul telefono e tocca **OK** per chiudere la finestra.
-   - **Sul chiosco** -- Tocca **Registra qui** per aprire lo stesso modulo direttamente sul tablet. Compilalo e tocca **Registra**, poi tocca **Fine** (oppure la freccia indietro) per tornare alla schermata di ricerca.
+   - **Sul chiosco** -- Tocca **Registra qui** per aprire lo stesso modulo direttamente sul tablet. Compilalo e tocca **Registra**, poi tocca **Fine** (oppure la freccia indietro) per tornare alla schermata di ricerca. Quando il chiosco funziona in un browser web, questo pulsante riporta **Mostra codice QR più grande** e apre a schermo intero un codice QR da scansionare al posto del modulo.
 3. Una volta registrato, cerca la tua famiglia per nome o numero di telefono per fare il check-in.
 
 La chiesa attiva questa funzione e sceglie i campi del modulo in B1 Admin; vedi [Registrazione ospiti tramite codice QR](../../b1-admin/attendance/check-in.md#guest-registration-via-qr-code).

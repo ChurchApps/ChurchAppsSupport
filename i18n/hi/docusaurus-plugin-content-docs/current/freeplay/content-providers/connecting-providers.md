@@ -41,7 +41,7 @@ description: "QR कोड, एक बार के कोड, या बिन�
 |---|---|
 | **Lessons.church**, **Bible Project**, **Jesus Film Project** | कोई साइन-इन नहीं। कार्ड चुनते ही कनेक्ट हो जाता है |
 | **SignPresenter**, **B1.Church** | QR कोड स्कैन करें या कोई वेब पता खोलें, फिर TV पर दिखाया गया छोटा कोड दर्ज करें |
-| **Dropbox**, **OneDrive**, **GO! Curriculum** | QR कोड स्कैन करें और अपने फ़ोन पर अपने खाते में साइन इन करें। कोई कोड टाइप नहीं करना |
+| **Dropbox**, **Google Drive**, **OneDrive**, **GO! Curriculum** | QR कोड स्कैन करें और अपने फ़ोन पर अपने खाते में साइन इन करें। कोई कोड टाइप नहीं करना |
 
 ## बिना प्रमाणीकरण के कनेक्ट करना
 
@@ -67,11 +67,11 @@ SignPresenter और B1.Church एक device flow का उपयोग कर�
 
 ## फ़ोन साइन-इन (केवल QR कोड) {#phone-sign-in-qr-code-only}
 
-**Dropbox**, **OneDrive**, और **GO! Curriculum** QR-कोड साइन-इन का उपयोग करते हैं, जिसमें टाइप करने के लिए कोई कोड नहीं होता:
+**Dropbox**, **Google Drive**, **OneDrive**, और **GO! Curriculum** बिना कोड टाइप किए QR-कोड साइन-इन का उपयोग करते हैं:
 
 1. **Providers** स्क्रीन पर प्रदाता कार्ड चुनें
 2. FreePlay एक **Connect to** स्क्रीन दिखाता है, जिसमें प्रदाता का नाम और एक QR कोड होता है: **Scan the QR code with your phone to authorize access. Your TV will connect automatically once you approve.**
-3. अपने फ़ोन से QR कोड स्कैन करें और उस प्रदाता के साथ अपने खाते में साइन इन करें (आपका Dropbox खाता, OneDrive के लिए आपका Microsoft खाता, या GO! Curriculum के लिए आपका gocurriculum.com खाता)
+3. अपने फ़ोन से QR कोड स्कैन करें और उस प्रदाता के साथ अपने खाते में साइन इन करें (आपका Dropbox खाता, Google Drive के लिए आपका Google खाता, OneDrive के लिए आपका Microsoft खाता, या GO! Curriculum के लिए आपका gocurriculum.com खाता)
 4. पहुँच की स्वीकृति दें। TV **Connecting...** और फिर **Connected!** दिखाता है, और कंटेंट ब्राउज़र खोलता है
 
 **Code expires in N minutes** बताता है कि साइन-इन पूरा करने के लिए आपके पास कितना समय है। यदि साइन-इन अस्वीकार हो जाए या समय समाप्त हो जाए, तो स्क्रीन बताती है कि क्या हुआ (उदाहरण के लिए **Authorization session expired. Please try again.**) और **Try Again** देती है। वापस **Providers** स्क्रीन पर जाने के लिए **Cancel** चुनें।

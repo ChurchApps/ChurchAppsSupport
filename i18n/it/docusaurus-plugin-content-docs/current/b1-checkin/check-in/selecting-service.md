@@ -25,13 +25,15 @@ Il primo passo di ogni check-in è scegliere a quale servizio partecipi. La sche
 2. Vedrai un elenco di tutti i servizi configurati per la tua chiesa. Ogni servizio compare come una riga con il nome del servizio (ad esempio "Culto della domenica mattina" o "Mercoledì sera") e, sotto, la **sede** a cui appartiene il servizio.
 3. Tocca il servizio a cui partecipi. La riga mostra un indicatore di caricamento mentre il servizio si carica.
 
-L'app carica gli orari di culto e i gruppi associati a quel servizio, poi ti porta alla [schermata di ricerca dei membri](./looking-up-members.md).
+L'app carica gli orari di culto e i gruppi associati a quel servizio, poi ti porta alla [schermata di ricerca dei membri](./looking-up-members.md), oppure al [tastierino di check-out](./checking-out.md) su una postazione Check-out.
+
+Su una postazione di check-in assistito, un servizio la cui [lista d'attesa](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage) contiene ancora voci mostra **Riprendi lista d'attesa** e il conteggio sotto il suo nome.
 
 ## Quando il check-in non è aperto
 
 Se l'amministratore ha assegnato a un orario di culto una [pianificazione del check-in](../../b1-admin/attendance/setup.md#setting-a-check-in-schedule), l'app permette alle famiglie di scegliere quell'orario di culto solo mentre la sua finestra di check-in è aperta (ad esempio, da 30 minuti prima del culto fino a poco dopo la sua fine). Al di fuori di quella finestra, l'orario di culto viene elencato come **Chiuso**, con l'indicazione di quando riapre, se nota, ad esempio **Chiuso · apre dom 9:30**. Questi orari compaiono comunque nella [schermata della famiglia](./household-review.md) ma, invece di offrire un pulsante per il gruppo, sono contrassegnati come **Chiuso**.
 
-Se tutti gli orari di culto del servizio che hai toccato sono chiusi, l'app ti dice quando apre il check-in, ad esempio **"Il check-in per questo servizio apre dom 9:30."** (Se non è possibile indicare un orario di apertura, il messaggio dice **"Il check-in per questo servizio non è aperto in questo momento."**) Tocca **Indietro** per tornare all'elenco dei servizi e scegliere un servizio diverso, oppure attendi l'apertura della finestra e riprova.
+Se tutti gli orari di culto del servizio che hai toccato sono chiusi, l'app ti dice quando apre il check-in, ad esempio **"Il check-in per questo servizio apre dom 9:30."** (Se non è possibile indicare un orario di apertura, il messaggio dice **"Il check-in per questo servizio non è aperto in questo momento."**) Tocca **Indietro** per tornare all'elenco dei servizi e scegliere un servizio diverso, oppure attendi l'apertura della finestra e riprova. Una postazione [Check-out](../getting-started/admin-settings.md#self-service-and-manned-stations) ignora il calendario, perché si limita a registrare le uscite.
 
 :::info
 Le finestre di check-in seguono il fuso orario della sede del servizio. Se quella sede non ha un fuso orario impostato, viene usato il fuso orario della chiesa. Se un orario di culto sembra aprirsi all'ora sbagliata, chiedi all'amministratore di controllare il fuso orario nelle impostazioni della sede o della chiesa. Nella schermata della famiglia, il chiosco usa anche l'orologio del tablet per aprire e chiudere gli orari di culto, quindi assicurati che il tablet sia impostato sull'ora e sul fuso orario corretti.

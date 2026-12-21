@@ -16,7 +16,7 @@ La vista Páginas del sitio web es su centro para crear, editar y organizar toda
 
 - Complete la [configuración inicial](./initial-setup.md) para configurar su dominio y los ajustes básicos del sitio
 - Tenga listos su contenido y sus imágenes. Use primero el administrador de [Archivos](./files.md) para subir los recursos multimedia.
-- Use una computadora o una tableta. La vista Páginas del sitio web y el editor de páginas necesitan una pantalla de al menos unos 880 píxeles de ancho; en un teléfono verá un mensaje que le pide cambiar a una pantalla más grande.
+- Una computadora o tableta es lo más cómodo, pero la vista Páginas del sitio web y el [editor de páginas](./page-editor.md) también funcionan en un teléfono. En una pantalla estrecha, la lista de páginas apila los detalles de cada página y sus enlaces **Edit Content** y **Page Settings**.
 
 </div>
 
@@ -126,7 +126,7 @@ Puede agregar [formularios](../forms/creating-forms.md) a sus páginas para reco
 Si construye su sitio desde cero, puede crearlo a partir de una **Plantilla de sitio** en lugar de crear las páginas una por una. Una plantilla de sitio crea un conjunto de páginas prediseñadas (inicio, acerca de, visita, conectar) con contenido de marcador de posición y los enlaces de navegación ya conectados.
 
 1. En la pantalla Páginas, haga clic en el botón **Empezar desde una plantilla** (junto al botón **Agregar página**).
-2. Haga clic en una plantilla (**Clásica**, **Simple**, **Moderna**, **Enfocada en visitantes**, **Comunidad**, **Prioridad a medios** o **Herencia**) para ver sus páginas y los enlaces de navegación que agrega.
+2. Haga clic en una plantilla (una de las seis colecciones de sitios web -- **Harbor**, **Hearth**, **Grove**, **Signal**, **Commons** o **Chapel** -- o **Clásica**, **Simple**, **Moderna**, **Enfocada en visitantes**, **Comunidad**, **Prioridad a medios** o **Herencia**) para ver sus páginas en computadora o teléfono y los enlaces de navegación que agrega.
 3. Haga clic en **Crear sitio**. Las páginas que todavía no existen se crean y se agregan a su navegación; las páginas que ya tiene se marcan como **Ya existe** y se dejan como están. Luego se abre la primera página nueva para que la revise.
 
 Consulte [Plantillas de sitio y páginas con IA](./site-templates.md) para saber qué crea cada plantilla y cómo tratan sus colores y fuentes. Después de aplicar una plantilla, abra cada página en el [editor de páginas](./page-editor.md) para reemplazar el texto de marcador de posición y las imágenes por el contenido real de su iglesia.

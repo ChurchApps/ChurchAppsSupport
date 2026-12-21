@@ -108,8 +108,8 @@ Quando le persone si registrano a un [kiosk B1 Checkin](check-in.md) o tramite [
 |--------|---------------|
 | **Registrato alle** | L'orario in cui la persona si è registrata. Sempre visibile. |
 | **Registrato da** | L'adulto che ha registrato la famiglia. Al kiosk è l'adulto il cui nome o numero di telefono è stato cercato; per il self check-in è il membro che aveva effettuato l'accesso. Vuoto quando nessun adulto chiaro ha effettuato la ricerca (ad esempio quando è stato cercato il nome di un bambino). |
-| **Check-out alle** | L'orario in cui il bambino è stato sottoposto al check-out a una postazione del kiosk presidiata. |
-| **Ritirato da** | Il nome scelto nella schermata di check-out del kiosk. Un ritiro non autorizzato sbloccato da un membro dello staff compare come "OVERRIDE:" seguito dal nome. |
+| **Check-out alle** | L'orario in cui il bambino è stato sottoposto al check-out a una postazione Check-in assistito o Check-out. |
+| **Ritirato da** | Il nome scelto nella schermata di check-out del kiosk. Un ritiro non autorizzato sbloccato da un membro dello staff compare come "OVERRIDE:" seguito dal nome e, tra parentesi, dall'ID della postazione o dell'account dello staff che lo ha registrato. |
 
 **Registrato da**, **Check-out alle** e **Ritirato da** compaiono solo quando almeno una persona della sessione ha un valore. Le persone segnate come presenti a mano mostrano un trattino.
 

@@ -1,6 +1,6 @@
 ---
 title: "Presenter Mode"
-description: "Play a Lessons.church lesson's videos and slides full screen on a classroom projector or TV with Start Lesson, and move between them with the arrow keys."
+description: "Play a Lessons.church lesson's videos and slides full screen on a classroom projector or TV with Play in browser, and move between them with the arrow keys."
 ---
 
 # Presenter Mode
@@ -21,8 +21,8 @@ Presenter Mode turns a lesson's media into a full-screen slideshow. Every video 
 
 ## Starting the Presentation
 
-1. Open the lesson you want to present and choose the right **Venue** in the sidebar.
-2. Click **Start Lesson** at the top of the page.
+1. Open the lesson you want to present and choose the right venue (teaching format) in the toolbar above the sections.
+2. Click **Play in browser** at the top of the page. On a lesson from an [external provider](../browsing/external-providers.md), choose the **Venue** in the sidebar and click **Start Lesson** instead.
 3. The browser switches to full screen and the first item plays. Videos start automatically; slides stay until you move on.
 
 ## Moving Between Items
@@ -41,7 +41,7 @@ Vimeo videos the provider marked as looping (for example, a countdown or backgro
 
 ## Using with FreePlay
 
-**[FreePlay](https://freeplay.church)** lets you display lessons on a TV without a separate computer. Install the app on an Android TV, Fire TV, or Apple TV device, connect it to your church, and the scheduled lesson for each classroom plays automatically with the same media Presenter Mode shows. This is a great hands-free option for classrooms that have a dedicated screen. See the [FreePlay docs](/docs/freeplay/) for setup.
+**[FreePlay](https://freeplay.church)** lets you display lessons on a TV without a separate computer. Install the app on an Android TV, Fire TV, or Apple TV device, choose **Lessons.church**, and download the lesson to play it with the remote, even offline, with the same media Presenter Mode shows. No Lessons.church sign-in is needed. Click **Find in FreePlay** on any study or lesson page to see what to select on the TV; see [Playing Lessons on a TV](../browsing/index.md#playing-lessons-on-a-tv). To have each classroom play its scheduled lesson automatically, connect FreePlay to your church's B1 plans instead. See the [FreePlay docs](/docs/freeplay/) for setup.
 
 ## Using with FreeShow
 

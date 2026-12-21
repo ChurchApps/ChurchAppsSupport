@@ -159,6 +159,8 @@ B1Admin에서 **설정 → 개발자 → 연결된 앱**에는 다음이 표시�
 | `GET /membership/oauth/connections` | JWT | 호출자 본인의 활성 연결 목록 조회(클라이언트 이름 및 범위와 결합) |
 | `DELETE /membership/oauth/connections/:id` | JWT | OAuth 토큰 ID로 연결 해지. 토큰은 다음 요청부터 작동하지 않습니다 |
 
+두 엔드포인트 모두 **Edit Church Settings**(교회 설정 편집) 또는 **Server.Admin**(서버 관리자) 권한이 필요합니다.
+
 목록에서는 만료된 토큰이 자동으로 제외됩니다.
 
 ## 범위와 동의
@@ -201,6 +203,24 @@ Content-Type: application/json
 - IP당 시간당 20회 등록으로 제한됩니다.
 
 B1Admin 동의 페이지에서 자체 등록된 클라이언트에는 스스로 등록했다는 안내가 표시됩니다. 이 클라이언트는 사용자의 B1 계정이 할 수 있는 것 이상은 할 수 없으며, **설정 → 개발자 → 연결된 앱**에서 연결을 끊을 수 있습니다.
+
+### 서버 관리자 위임 {#server-admin-delegation}
+
+기본적으로 연결은 범위가 모든 권한을 포함하더라도 사용자의 **Server.Admin**(서버 관리자) 권한을 전달하지 않습니다(동의 페이지는 이를 "All your permissions in this church"(이 교회의 모든 권한)로 표시합니다). 서버 관리자는 명시적으로 허용할 수 있습니다. 동의 페이지에는 **Grant full server admin access**(전체 서버 관리자 액세스 허용) 체크박스가 표시됩니다. 체크박스에는 "overrides the permissions above"(위의 권한을 재정의함)라는 경고와, 앱이 "perform server-wide actions, including changes affecting other churches"(다른 교회에 영향을 주는 변경을 포함한 서버 전체 작업 수행)를 할 수 있다는 문구가 함께 표시되며, 다음 조건이 모두 충족될 때에만 나타납니다:
+
+- 클라이언트가 자체 등록(동적 클라이언트 등록)된 것이고, 요청이 PKCE `S256`을 사용하며,
+- `redirect_uri`가 클라이언트의 등록된 URI 중 하나이고,
+- 로그인한 사용자가 **Server.Admin**(서버 관리자) 권한을 가지고 있습니다.
+
+체크하면 `delegate_admin: true`가 `POST /membership/oauth/authorize`로 전송됩니다. API는 같은 조건을 다시 확인하며, 충족되지 않으면 `403 access_denied`를 반환합니다. 클라이언트가 스스로 이를 요청할 수는 없습니다. 요청한 `scope`에 `admin:full` 값이 있으면 `invalid_scope`로 거부됩니다.
+
+위임된 권한 부여는 다음과 같습니다:
+
+- `scope: "admin:full"`을 보고하며, 범위 필터링 없이 교회에서 사용자가 가진 모든 권한과 전역 **Server.Admin** 권한을 포함합니다.
+- 최대 15분(`expires_in` ≤ 900)까지 유효한 액세스 토큰을 발급하므로, 클라이언트는 자주 갱신해야 합니다.
+- 코드 교환과 갱신할 때마다 사용자의 전역 역할을 다시 읽습니다. 사용자가 더 이상 서버 관리자가 아니면, 교환이나 갱신은 `invalid_grant`로 실패하며 사용자는 다시 연결해야 합니다.
+
+authorize 호출이 어떤 이유로든 실패하면, 동의 페이지에 "Authorization failed. Restart the connection and try again."(인증 실패. 연결을 다시 시작하고 다시 시도하세요.)가 표시됩니다.
 
 ## SDK 지원 {#sdk-support}
 

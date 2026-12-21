@@ -50,7 +50,7 @@ Votre église peut vous envoyer des **rappels** avant les cultes auxquels vous �
 
 ## Accepter plusieurs demandes à la fois {#accepting-several-requests-at-once}
 
-Lorsque plusieurs affectations attendent dans **Votre réponse est attendue**, un lien **Tout accepter** apparaît en haut de cette section. Appuyez dessus pour accepter toutes les demandes en attente d'un coup. Si certaines ne peuvent pas être acceptées, elles restent dans la liste avec une note telle que « 2 acceptées sur 3. Les autres attendent encore votre réponse ; réessayez. »
+Lorsque plusieurs affectations attendent dans **Votre réponse est attendue**, un lien **Tout accepter** apparaît en haut de cette section. Appuyez dessus pour accepter toutes les demandes en attente d'un coup. Avant d'accepter, B1 vérifie chaque demande par rapport à votre horaire et ignore celles qui tombent à une date que vous avez bloquée, après la date limite d'inscription du plan, ou en même temps qu'une affectation que vous avez déjà acceptée (y compris une autre demande acceptée au cours de la même opération). Les demandes ignorées restent dans la liste avec une note telle que « 2 acceptées sur 3. Examinez les demandes restantes une à une. », suivie d'une ligne par demande indiquant la raison (**Indisponible**, **La date limite d'inscription est passée.** ou **Chevauche une autre affectation**). Si B1 ne peut pas vérifier votre horaire, rien n'est accepté et vous voyez « Impossible de vérifier votre horaire. Veuillez réessayer. »
 
 ## Préférences de planification {#scheduling-preferences}
 
@@ -108,7 +108,7 @@ Si vous indiquez un motif, il est ajouté à la notification que vos responsable
 
 ## Accepter une affectation refusée {#accepting-a-declined-assignment}
 
-Vous avez changé d'avis après avoir refusé ? Ouvrez le plan ; sous votre poste, qui affiche un badge **Refusée**, appuyez sur **Accepter**. Votre statut repasse à **Acceptée**.
+Vous avez changé d'avis après avoir refusé ? Ouvrez le plan ; sous votre poste, qui affiche un badge **Refusée**, appuyez sur **Accepter**. Votre statut repasse à **Acceptée**, tant que le poste a encore une place libre. Si le responsable d'équipe a déjà pourvu votre place, vous voyez « Ce poste n'est plus disponible. Veuillez contacter le responsable d'équipe. » et vous restez **Refusée**. Il en va de même pour le bouton **Accepter** dans un courriel de rappel.
 
 Les liens **Refuser** et **Accepter** ne sont disponibles que jusqu'à la fin de votre horaire de service -- après, votre affectation ne peut plus être modifiée depuis la page du plan.
 

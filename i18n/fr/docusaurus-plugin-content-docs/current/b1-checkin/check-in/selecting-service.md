@@ -25,13 +25,15 @@ La première étape de tout enregistrement consiste à choisir le service auquel
 2. Vous voyez la liste de tous les services configurés pour votre église. Chaque service apparaît sous forme de ligne affichant son nom (par exemple « Culte du dimanche matin » ou « Soirée du mercredi ») et, en dessous, le **campus** auquel il appartient.
 3. Appuyez sur le service auquel vous participez. La ligne affiche un indicateur de chargement pendant le chargement du service.
 
-L'application charge les créneaux de culte et les groupes associés à ce service, puis vous mène à l'[écran de recherche des membres](./looking-up-members.md).
+L'application charge les créneaux de culte et les groupes associés à ce service, puis vous mène à l'[écran de recherche des membres](./looking-up-members.md), ou au [clavier de codes de sortie](./checking-out.md) sur un poste de sortie.
+
+Sur un poste d'enregistrement assisté, un service dont la [liste d'attente](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage) contient encore des entrées affiche **Reprendre la liste d'attente** ainsi que le nombre sous son nom.
 
 ## Lorsque l'enregistrement n'est pas ouvert
 
 Si votre administrateur a attribué à un créneau de culte un [calendrier d'enregistrement](../../b1-admin/attendance/setup.md#setting-a-check-in-schedule), l'application ne permet aux familles de choisir ce créneau que lorsque sa fenêtre d'enregistrement est ouverte. Les créneaux dont la fenêtre est fermée actuellement restent visibles sur [l'écran du foyer](./household-review.md), mais sont marqués **Fermé** (par exemple **Fermé · ouvre dim. 9:30**) au lieu de proposer un bouton de groupe.
 
-Si tous les créneaux de culte du service que vous avez touché sont fermés, l'application vous indique quand l'enregistrement ouvre, par exemple **« L'enregistrement pour ce service ouvre dim. 9:30. »** (Si aucune heure d'ouverture ne peut être affichée, le message indique **« L'enregistrement n'est pas ouvert pour ce service actuellement. »**) Appuyez sur **Retour** pour revenir à la liste des services et en choisir un autre, ou attendez l'ouverture de la fenêtre et réessayez.
+Si tous les créneaux de culte du service que vous avez touché sont fermés, l'application vous indique quand l'enregistrement ouvre, par exemple **« L'enregistrement pour ce service ouvre dim. 9:30. »** (Si aucune heure d'ouverture ne peut être affichée, le message indique **« L'enregistrement n'est pas ouvert pour ce service actuellement. »**) Appuyez sur **Retour** pour revenir à la liste des services et en choisir un autre, ou attendez l'ouverture de la fenêtre et réessayez. Un [poste de sortie](../getting-started/admin-settings.md#self-service-and-manned-stations) ignore l'horaire, puisqu'il ne fait que des sorties.
 
 :::info
 Les fenêtres d'enregistrement suivent le fuseau horaire du site du service. Si ce site n'a pas de fuseau horaire défini, c'est celui de votre église qui est utilisé. Si un créneau de culte semble s'ouvrir à la mauvaise heure, demandez à votre administrateur de vérifier le fuseau horaire dans les paramètres du site ou de l'église. Sur l'écran du foyer, la borne utilise également l'horloge de la tablette pour ouvrir et fermer les créneaux : assurez-vous donc que la tablette est réglée sur la bonne heure et le bon fuseau horaire.

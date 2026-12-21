@@ -28,7 +28,7 @@ Quando as Notícias estão ativadas e há pelo menos uma postagem, uma seção *
 - Toque em um cartão para ler a postagem inteira em uma folha que sobe sobre a página inicial -- a foto, o autor e a data, e o texto completo. Feche a folha para voltar ao ponto em que estava.
 - Toque em **Todas as notícias** no cabeçalho da seção para abrir a tela de Notícias.
 
-Se a sua igreja escolheu uma única categoria do blog para as Notícias, somente as postagens dessa categoria aparecem aqui e na tela de Notícias; as demais continuam apenas no blog do site.
+Se a sua igreja escolheu certas categorias do blog para as Notícias, somente as postagens dessas categorias aparecem aqui e na tela de Notícias; as demais continuam apenas no blog do site.
 
 ## A tela de Notícias
 
@@ -50,4 +50,4 @@ As Notícias são o mesmo conteúdo do blog da sua igreja, apenas entregue dentr
 
 - [Blog](./blog.md) -- As mesmas postagens no site da sua igreja, com categorias, tags e RSS
 - [Navegando pelo B1App](../getting-started/navigating.md#home) -- Cada seção do painel da página inicial
-- [Configurações do aplicativo móvel (B1 Admin)](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- Como a sua igreja ativa as Notícias e escolhe uma categoria
+- [Configurações do aplicativo móvel (B1 Admin)](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- Como a sua igreja ativa as Notícias e escolhe suas categorias

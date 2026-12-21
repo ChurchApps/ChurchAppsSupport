@@ -19,7 +19,7 @@ Il processo di check-in in B1 Church Checkin segue un flusso semplice, passo dop
 4. **[Assegna i gruppi](./group-assignment.md)** -- Scegli quale classe o gruppo deve frequentare ogni membro della famiglia per ciascun orario di servizio.
 5. **[Aggiungi ospiti](./adding-guests.md)** (facoltativo) -- Aggiungi un visitatore alla tua famiglia se sta partecipando insieme a te.
 6. **[Completa il check-in](./completing-checkin.md)** -- Tocca il pulsante di check-in per inviare le presenze e stampare le etichette.
-7. **[Uscita](./checking-out.md)** (postazioni presidiate) -- Al momento del ritiro, verifica il codice di sicurezza e la persona che ritira, con elenchi di persone autorizzate al ritiro, chiamata del genitore e ristampa delle etichette.
+7. **[Check out](./checking-out.md)** (postazioni di check-in assistito e Check-out) -- Al momento del ritiro, verifica il codice di sicurezza e la persona che ritira, con elenchi di persone autorizzate al ritiro, una conferma del ritiro e ristampa delle etichette.
 
 Una volta completato il check-in, l'app mostra una schermata di successo e torna automaticamente alla schermata di ricerca, pronta per la famiglia successiva.
 
@@ -48,5 +48,5 @@ Assicurati che quanto segue sia configurato in B1 Admin prima di usare il chiosc
 - Le **persone** sono aggiunte al sistema con le associazioni di famiglia. Vedi [aggiunta delle persone](../../b1-admin/people/adding-people.md).
 
 :::info
-Se non hai ancora configurato il chiosco stesso, vedi [Guida Introduttiva](../getting-started/index.md) per le istruzioni su installazione, accesso, configurazione della stampante e [Impostazioni di amministrazione](../getting-started/admin-settings.md), come la modalità stazione presidiata e il PIN del chiosco.
+Se non hai ancora configurato il chiosco stesso, vedi [Guida Introduttiva](../getting-started/index.md) per le istruzioni su installazione, accesso, configurazione della stampante e [Impostazioni di amministrazione](../getting-started/admin-settings.md), come la modalità della postazione e il PIN del chiosco.
 :::

@@ -33,8 +33,10 @@ B1 Checkin 应用与你的 B1 Admin 考勤设置相连接。成员签到时，�
    - **Android/三星平板：** [Google Play Store](https://play.google.com/store/apps/details?id=church.b1.checkin)
    - **亚马逊 Fire 平板：** [Amazon App Store](https://www.amazon.com/Live-Church-Solutions-B1-Check-In/dp/B0FW5HKRB5/)
 3. **登录 B1 Checkin 应用**，使用具有 **Checkin** 考勤权限（或 **Edit Attendance**）的账户。参见[签到亭账户](../settings/roles-permissions.md#check-in-kiosk-accounts)。
-4. **为当前聚会选择堂区和聚会时间。**
-5. 成员现在可以在设备上搜索自己的姓名并进行签到。
+4. **设置管理员 PIN。**选择教会后，自助服务终端会要求输入一个 4-6 位的 PIN，用于保护其设置。请参阅[管理员设置与自助终端 PIN](../../b1-checkin/getting-started/admin-settings.md#protecting-the-kiosk-with-a-pin)。
+5. **为当前聚会选择服务。**
+6. **在自助服务终端的管理员设置中选择站点模式**：家庭使用**自助签到**，负责接待与接送的志愿者服务台使用**协助签到**，仅用于接送的站点使用**签出**。请参阅下方的[站点模式](#station-modes)。
+7. 成员现在可以在设备上搜索自己的姓名并进行签到。
 
 :::tip
 将签到设备放置在醒目且易于到达的位置，例如大堂入口或迎宾台。在聚会期间简短宣布一下，有助于成员了解这一选项。
@@ -43,6 +45,20 @@ B1 Checkin 应用与你的 B1 Admin 考勤设置相连接。成员签到时，�
 :::tip
 如果你的教会有多个堂区，则需要在[考勤设置](setup.md)中为每个堂区重复设置。每台签到设备可以配置为不同的堂区。
 :::
+
+## 站点模式与受管理站点 {#station-modes}
+
+每台平板电脑以以下三种模式之一运行，可在自助服务终端的[管理员设置](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations)中选择：
+
+| 模式 | 用途 |
+|------|------------|
+| **自助签到** | 家庭通过搜索或扫描进行签到、选择房间，并自行打印标签。 |
+| **协助签到** | 志愿者协助家庭签到，在停电期间维护等候名单，并处理接送与标签重新打印。 |
+| **签出** | 接送服务台。志愿者输入或扫描接送代码，或按姓名搜索；每次接送后，站点都会返回代码键盘。 |
+
+默认情况下，平板电脑会保持登录状态，使用登录该设备的工作人员账户。拥有**编辑教会设置**权限的人员可以在其管理员设置中将平板电脑**注册**为受管理站点。注册后，该站点会以自己的设备登录取代工作人员登录。此登录方式不具备工作人员本人的权限：它只能执行其模式允许的自助终端任务（查找家庭、签到、添加访客和接送），不能编辑个人资料、发送短信或打开实时签到服务台。其名称和模式随后由[实时签到](live-check-in.md#stations)中的**Stations**标签页管理，访问权限也在该处撤销。请参阅[注册受管理站点](../../b1-checkin/getting-started/admin-settings.md#registering-a-managed-station)。
+
+服务期间，工作人员可以通过 B1 Admin 中的[实时签到](live-check-in.md)监督各房间、呼叫家长，并发送紧急广播。
 
 ## 推荐硬件 {#recommended-hardware}
 

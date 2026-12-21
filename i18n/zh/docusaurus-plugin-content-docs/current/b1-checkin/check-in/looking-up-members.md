@@ -62,7 +62,8 @@ description: "在 B1 Checkin 登记机上通过输入电话号码末几位或姓
 
 - **Scan code**（扫描代码）——供已[在手机上签到](./scanning-codes.md)且需要打印标签的家庭使用。
 - **Register as guest**（注册为来宾）——在教会开启了二维码来宾登记功能时显示（见下文）。
-- **Check out**（签出）——仅在[人工站点](../getting-started/admin-settings.md#self-service-and-manned-stations)上显示；会打开[签出流程](./checking-out.md)。
+- **Check out**（签出）-- 仅在[协助签到站点](../getting-started/admin-settings.md#self-service-and-manned-stations)上显示；会打开[签出流程](./checking-out.md)。签出站点会直接打开签出数字键盘，而不是此界面。
+- **Arrival list**（到达名单）-- 仅在协助签到站点上显示；这是为在签到亭离线时到达的家庭保留的一份电话号码后几位的等候名单。参见[断网期间保留等候名单](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage)。
 
 如果登记机在此界面上长时间无人操作，且已配置教会的[待机屏幕](../getting-started/kiosk-display.md#idle-screen)幻灯片，则会开始播放。点击屏幕任意位置即可返回键盘。
 
@@ -73,7 +74,7 @@ description: "在 B1 Checkin 登记机上通过输入电话号码末几位或姓
 1. 点击 **Register as guest**。随即打开一个窗口，显示二维码以及 **Scan to register as a guest**（扫描二维码以注册为来宾）的提示信息。
 2. 选择填写[来宾登记表](../../b1-church/checkin/guest-registration.md)的方式：
    - **On your phone**（在您的手机上）-- 扫描二维码，在手机上填写表格，然后点击 **OK**（确定）关闭窗口。
-   - **On the kiosk**（在登记机上）-- 点击 **Register here**（在此登记），即可在平板上直接打开同一表格。填写完毕后点击 **Register**（登记），再点击 **Done**（完成）（或返回箭头）返回查询界面。
+   - **On the kiosk**（在签到亭上）-- 点击 **Register here**（在此登记），即可在平板上直接打开同一表格。填写完毕后点击 **Register**（登记），再点击 **Done**（完成）（或返回箭头）返回查询界面。当签到亭在网页浏览器中运行时，此按钮显示为 **Show larger QR code**（显示更大的二维码），并会打开全屏二维码供扫描，而不是表格。
 3. 登记完成后，通过姓名或电话号码搜索您的家庭，即可办理签到。
 
 :::info

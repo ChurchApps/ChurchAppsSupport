@@ -71,8 +71,19 @@ description: "逐项说明 B1 Admin 中“设置 > 奉献”版块的每个字�
 | Stripe，仅限 USD | **Flat Rate [ ACH ]**（固定费率 [ACH]）（百分比）、**Hard limit [ ACH ]**（[ACH] 上限）（金额） | 0.8 与 5 |
 | PayPal | **Flat Rate [ PayPal ]**、**Transaction Fee [ PayPal ]** | 0.30 与 2.9 |
 | Kingdom Funding | **Flat Rate [ Kingdom Funding ]**、**Transaction Fee [ Kingdom Funding ]** | 0.30 与 2.9 |
+| Kingdom Funding，银行奉献 | **Flat Rate [ Kingdom Funding ACH ]**、**Transaction Fee [ Kingdom Funding ACH ]** | 留空（银行奉献使用 Kingdom Funding 的银行卡费率） |
 
-信用卡手续费的计算方式，是让您的教会在处理商抽成后，能收到完整的奉献金额：`(奉献 + 固定费率) / (1 − 百分比) − 奉献`。以 100.00 的信用卡奉献、费率为 0.30 及 2.9% 为例，奉献者需支付 3.30。ACH 手续费为奉献金额的百分比，以**上限**为限。若您已与服务商协商费率，请在此输入，以使您向奉献者收取的金额与您实际被收取的费用一致。清空字段即可恢复默认值。
+信用卡手续费的计算方式，是让您的教会在处理商抽成后能收到完整的奉献金额：`(gift + flat rate) / (1 − percent) − gift`。以 100.00 的信用卡奉献、费率为 0.30 及 2.9% 为例，奉献者需支付 3.30。Stripe ACH 手续费依据 ACH 百分比以相同方式计算（不含固定金额），然后以**上限**为限：100.00 的银行奉献、费率为 0.8% 时，需支付 0.81。如果您已与服务商协商费率，请在此输入，以使您向奉献者收取的金额与您实际被收取的费用一致。清空字段即可恢复默认值。
+
+### Kingdom Funding 银行（ACH）手续费 {#kingdom-funding-ach-fees}
+
+使用 Kingdom Funding 时，银行卡奉献使用 **Flat Rate [ Kingdom Funding ]** 和 **Transaction Fee [ Kingdom Funding ]**，银行账户（ACH）奉献使用 **Flat Rate [ Kingdom Funding ACH ]** 和 **Transaction Fee [ Kingdom Funding ACH ]**。字段下方的帮助文字概括为：“留空 ACH 字段则收取银行卡手续费，或输入 0 表示不收取手续费。”
+
+- **留空**（默认）-- 银行手续费的该部分使用银行卡数值，并以灰色显示在空字段中。每个 ACH 字段各自回退，因此您可以只设置百分比，同时保留银行卡的固定费率。
+- **0** -- 该部分不收取手续费。在两个 ACH 字段中都输入 0，即表示银行奉献不收取任何手续费。
+- **任何其他值** -- 用于银行奉献，代替银行卡数值。
+
+银行手续费与银行卡手续费采用相同的计算公式，使教会能收到完整的奉献金额。例如，**Transaction Fee [ Kingdom Funding ACH ]** 设为 3、**Flat Rate [ Kingdom Funding ACH ]** 设为 0 时，100.00 的银行奉献需支付 3.09。在奉献表单上，手续费会随奉献者选择 **Card** 或 **Bank (ACH)** 而变化，并在切换时重新计算。
 
 :::info
 更改**货币**时，只有在您从未储存过自己的数值时，信用卡手续费字段才会重新填入该货币的服务商标准费率。您已储存的费率会被保留。

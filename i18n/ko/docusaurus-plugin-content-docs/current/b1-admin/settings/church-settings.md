@@ -46,7 +46,9 @@ description: "B1 Admin 교회 설정 페이지에서 교회의 이름, 주소, �
 3. 변경 사항을 저장하세요.
 
 :::info
-하위 도메인은 모든 ChurchApps 교회에서 고유해야 합니다. 원하는 이름이 이미 사용 중이라면 도시나 주 이름을 붙여 보세요(예: "gracechurch-dallas").
+하위 도메인은 모든 ChurchApps 교회에서 고유해야 하며, 소문자와 숫자만 포함할 수 있습니다 -- 공백, 하이픈, 대문자는 쓸 수 없습니다. 원하는 이름이 이미 사용 중이라면 도시나 주 이름을 붙여 보세요(예: "gracechurchdallas").
+
+B1이 하위 도메인을 저장하지 못하면 이유가 **Subdomain** 필드 아래에 표시되고 양식이 열린 상태로 남아 수정할 수 있습니다. 예를 들어 이름이 사용 중이면 **Subdomain unavailable**이, "Please enter only lower case letters and numbers for the subdomain. Example: firstchurch"가 표시됩니다.
 :::
 
 방문자가 자체 도메인(예: **`www.gracechurch.org`**)으로 사이트에 접속하기를 원한다면 [사용자 지정 도메인](./custom-domain.md)을 참고하세요.

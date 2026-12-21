@@ -45,7 +45,8 @@ Gumagana sa website ng Claude, sa desktop app ng Claude, at sa phone app ng Clau
 
 1. I-click ang **Connect**. Magbubukas ang pahina ng B1 sign-in.
 2. Mag-log in gamit ang iyong B1 account. Kung kabilang ka sa higit sa isang simbahan, tiyaking pinangalanan ng pahina ang tamang simbahan ("Would you like to access the following data from *your church*…").
-3. Ililista ng B1 ang hinihingi ng Claude (**Everything your B1 account can access**), sasabihing nairehistro ng app ang sarili nito sa B1, at kukumpirmahing ibabalik ka sa **claude.ai**. I-click ang **Allow**.
+3. Ililista ng B1 ang hinihingi ng Claude (**All your permissions in this church**), sasabihing nairehistro ng app ang sarili nito sa B1, at kukumpirmahing ibabalik ka sa **claude.ai**. I-click ang **Allow**.
+   Kung ikaw ay ChurchApps server admin, makikita mo rin ang checkbox na **Grant full server admin access**. Iwanan itong hindi naka-check maliban kung gusto mong magsagawa ang Claude ng mga aksyong sakop ng buong server, kabilang ang mga pagbabagong nakakaapekto sa ibang simbahan. Kapag naka-check ito, ni-renew ang access ng Claude tuwing 15 minuto at humihinto ito sa sandaling hindi ka na server admin.
 
 Babalik ka sa Claude, at ipapakita ng B1 na konektado na ito.
 
@@ -160,7 +161,7 @@ I-restart ang Claude Desktop. Ipapakita ng connector menu sa chat composer ang `
 
 #### Claude.ai (web) — Custom Connector
 
-Tingnan ang **Option 1** sa itaas. Gumagamit ang connector ng OAuth 2.1: nadidiskubre ng Claude ang authorization server ng B1 mula sa `https://api.churchapps.org/.well-known/oauth-protected-resource`, nagrerehistro ang sarili gamit ang Dynamic Client Registration, at nag-si-sign in gamit ang PKCE. Sa Team at Enterprise plan, maaaring kailangang idagdag muna ng may-ari ang connector para sa organisasyon. Hindi humihingi ng partikular na scope ang Claude, kaya ang consent page ay nag-aalok ng lahat ng maaaring i-access ng naka-sign in na B1 account. I-revoke ito sa ilalim ng **Settings → Developer → Connected Apps** sa B1 Admin.
+Tingnan ang **Option 1** sa itaas. Gumagamit ang connector ng OAuth 2.1: nadidiskubre ng Claude ang authorization server ng B1 mula sa `https://api.churchapps.org/.well-known/oauth-protected-resource`, nagrerehistro ang sarili gamit ang Dynamic Client Registration, at nag-si-sign in gamit ang PKCE. Sa Team at Enterprise plan, maaaring kailangang idagdag muna ng may-ari ang connector para sa organisasyon. Hindi humihingi ng partikular na scope ang Claude, kaya ang consent page ay nag-aalok ng lahat ng permiso ng naka-sign in na user sa simbahang iyon. Hindi kailanman kasama ang access sa buong server (**Server.Admin**) maliban kung lagyan ng check ng server admin ang **Grant full server admin access** sa consent page -- tingnan ang [Server Admin Delegation](/docs/developer/api/connected-apps#server-admin-delegation). Bawiin ito sa ilalim ng **Settings → Developer → Connected Apps** sa B1 Admin.
 
 ### Paano ito gumagana
 

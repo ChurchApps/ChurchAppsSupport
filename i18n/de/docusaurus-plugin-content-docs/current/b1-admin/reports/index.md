@@ -22,6 +22,7 @@ B1 Admin bietet mehrere Möglichkeiten, Daten zu Ihrer Gemeinde, zur Anwesenheit
 
 ### Anwesenheit {#attendance}
 - **[Anwesenheitsberichte](./attendance-reports.md)** -- Anwesenheitstrends und Daten zur Gruppenanwesenheit finden Sie im Bereich **Anwesenheit**.
+- **[Engagement-Bericht](./engagement-report.md)** – Vergleicht einen Zeitraum mit dem davor: Erstbesucher, die zurückgekommen sind, Personen, die nicht mehr teilnehmen, sowie Teilnahme an Gruppen und Mitarbeit von Freiwilligen. Zu finden im Tab **Engagement** unter **Anwesenheit > Alle Jahre**.
 
 ### Spenden {#donations}
 - **[Spendenübersicht](./donation-summary.md)** -- Spendensummen und Aufschlüsselungen nach Fonds finden Sie im Bereich **Spenden**.
@@ -44,7 +45,7 @@ Die eingebauten Berichte von B1 öffnen sich unter **admin.b1.church/reports/`<n
 | `/reports/donationSummary` | [Spendenübersicht](./donation-summary.md) -- Gabensummen nach Fonds | Fonds, Daten | Spendenübersichten anzeigen |
 | `/reports/lapsedGivers` | [Inaktive Spendende](../donations/donation-reports.md#lapsed-givers) -- Personen, die in einem Zeitraum gegeben, seitdem aber nicht mehr | Zeitraumdaten | Spenden anzeigen |
 
-Die Berichte zu Anwesenheit und Spenden sind auch über ihre eigenen Bereiche erreichbar (**Anwesenheit > Alle Jahre** und **Spenden > Übersicht**), was der übliche Weg ist, sie auszuführen.
+Der [Engagement-Bericht](./engagement-report.md) hat keine eigene Adresse; öffnen Sie ihn unter **Anwesenheit > Alle Jahre > Engagement**. Die Berichte zu Anwesenheit und Spenden sind auch über ihre eigenen Bereiche erreichbar (**Anwesenheit > Alle Jahre** und **Spenden > Übersicht**), was der übliche Weg ist, sie auszuführen.
 
 :::info
 Die Aussagekraft der Berichte hängt von einer durchgehend sorgfältigen Datenerfassung ab. Achten Sie darauf, dass Ihr Team die [Anwesenheit erfasst](../attendance/tracking-attendance.md), [Spenden einträgt](../donations/recording-donations.md) und die [Personendatensätze](../people/adding-people.md) aktuell hält, damit die Ergebnisse möglichst genau sind.

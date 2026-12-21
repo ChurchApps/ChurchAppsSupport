@@ -103,7 +103,7 @@ Authorization: Bearer <token>
 | POST | `/retry/:donationId` | JWT | Donations.Edit | 重试失败的网关付款。奉献状态必须为 `failed` 且有 `transactionId`，并且教会需要配置支持重试的网关（Stripe，且仅适用于失败的订阅账单，其交易 ID 以 `in_` 开头）。请求网关再次支付该账单，这会向捐款人扣款；付款成功后，奉献状态设为 `complete`，响应为 `{ success: true }`。奉献不存在时返回 `404`；其他拒绝情况或重试未成功时返回 `400` 及 `{ error }` |
 | POST | `/refund/:donationId` | JWT | Donations.Edit | 全额退款一笔网关奉献（不支持部分退款）。奉献状态必须为 `complete`（或未设置）且有 `transactionId`，并且教会需要配置支持退款的网关（Stripe，适用于以 `ch_` 或 `pi_` 开头的交易 ID）。在网关创建退款，款项退还给捐款人，然后将奉献状态设为 `refunded`，并返回 `{ success: true, refundId }`。奉献不存在时返回 `404`；其他拒绝情况或退款失败时返回 `400` 及 `{ error }` |
 | POST | `/replay-stripe-events` | JWT | Donations.Edit | 重放某日期范围内的 Stripe 事件。请求体：`{ startDate, endDate, dryRun }` |
-| POST | `/fee` | Public | — | 计算交易手续费。请求体：`{ type, provider, gatewayId, amount, currency }`。需要 `?churchId=` |
+| POST | `/fee` | 公开 | — | 计算交易手续费。请求体：`{ type, provider, gatewayId, amount, currency }`。需要 `?churchId=`。若提供 `provider` 或 `gatewayId`，则 `type: "ach"` 返回银行（ACH）手续费，其他或缺失的 `type` 返回信用卡手续费；两者均未提供时，`type` 必须为 `creditCard` 或 `ach` |
 | POST | `/captcha-verify` | Public | — | 验证 reCAPTCHA 令牌。请求体：`{ token, churchId? }`。通过人机验证时返回 `{ response: "human", pass }`，其中 `pass` 是一个有效期为 10 分钟的已签名访客奉献通行证（若发送了 `churchId`，则仅对该教会有效） |
 | POST | `/register-domain` | Public | — | 将网站域名注册为教会 Stripe 网关的付款方式域名，Apple Pay 等钱包付款需要在该主机上完成此注册。请求体：`{ churchId, domain }`。域名必须是教会自己的 `b1.church` 子域名，或属于该教会的自定义域名，否则返回 `400`。返回 `{ registered: true, created }`，或 `{ registered: false, reason }`，其中 `reason` 为 `local`（localhost）或 `unsupported`。同一教会和域名在一小时内重复调用时，返回 `{ registered: true, created: false }`，且不会联系网关。教会没有 Stripe 网关时返回 `404`；网关调用失败时返回 `502` |
 

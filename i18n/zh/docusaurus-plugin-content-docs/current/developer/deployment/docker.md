@@ -1,238 +1,143 @@
 ---
 title: "使用 Docker 自托管"
-description: "使用 Docker 与内置 SQLite 存储，在您自己的机器上安装私有的 B1 Admin、会员门户和 API，然后使用 b1 命令进行升级与备份。"
+description: "在您自己的 Linux 服务器上安装并管理 B1Admin、会员门户和 API。"
 ---
 
 # 使用 Docker 自托管
 
-<div class="article-intro">
+在您管理的 Linux 计算机上运行 B1Admin、会员门户和 API，例如家用服务器、办公室服务器或 VPS。安装程序会设置 Docker、应用程序、自动 HTTPS 以及每晚备份。该部署栈使用 SQLite，无需单独的数据库服务器。
 
-在任何安装了 Docker 的机器上运行您自己的私有 B1 Admin、B1 会员门户与网站，以及 API——无论是家用服务器、小型 VPS 还是本地部署的机器。一条命令即可安装，一条命令即可升级，并且每次升级前都会先进行备份。数据储存于 SQLite 文件中，因此无需运行数据库服务器。自托管目前处于测试版阶段。
+## 安装 {#install}
 
-</div>
-
-## 快速开始
-
-<div class="prereqs">
-<h4>你需要准备</h4>
-
-- 一台 Linux 机器（或安装了 WSL 或 Git Bash 的 macOS / Windows——`b1` 辅助工具是一个 bash 脚本），并安装 [Docker Engine](https://docs.docker.com/engine/install/) 及 Compose v2.24.4 或更新版本（已包含在 Docker Desktop 中）
-- 约 2 GB 内存与 5 GB 磁盘空间用于运行，执行映像建置时需要更多的内存与磁盘空间
-- 对外的 HTTPS 访问权限。圣经阅读与搜索使用 ChurchApps API
-- 如需公开网站：一个指向该机器的域名，并且 80 和 443 端口可以访问
-
-</div>
+简易安装方式支持 **Omarchy** 和 **Ubuntu 24.04**。请在服务器上打开终端并运行：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ChurchApps/B1Admin/main/deploy/install.sh | bash -s -- --domain church.example.org
+curl -fsSL https://admin.b1.church/install | sudo bash
 ```
 
-省略 `--domain` 即可在 `http://localhost` 上运行。安装程序会创建一个 `b1church` 文件夹，写入 `.env` 文件，从 GitHub 上的源代码建置 API、B1 Admin 与 B1App 映像，并等待 API 报告健康状态。请在尚无 `b1church` 文件夹的目录中执行此操作。API 会在首次启动时建立其数据库文件与私有密钥。
+安装程序会检测操作系统，并安装 Docker 和 ChurchApps 服务。在任何其他 Linux 系统上，若使用 `sudo` 运行，将会停止并显示 **Automatic setup supports Omarchy and Ubuntu.**（自动设置仅支持 Omarchy 和 Ubuntu。）在这些系统上，请自行安装 Docker Engine 及 Compose v2.24.4 或更新版本，并按照 [B1Admin 指南](https://github.com/ChurchApps/B1Admin/blob/main/README.md) 中的手动步骤操作。安装文件会放置在 `/opt/b1church`。默认情况下，所有 IPv4 接口上的 80 和 443 端口都是开放的。请使用防火墙控制哪些设备可以访问服务器。
 
-当相符的 SQLite 版本发布后，您可以加上 `--version X.Y.Z` 来安装预先建置的映像，而无需自行建置。较旧的 `stable` 映像属于先前的 MySQL 版本，无法与此安装程序搭配使用。
+安装完成后，会打印一个私密的设置链接。请在运行安装程序的同一台计算机上的浏览器中打开该链接，然后在 30 分钟内完成注册。通过此链接创建的第一个账户将成为服务器管理员。请妥善保管完整链接，包括 `#` 之后的所有内容。如果链接在注册前过期，请在服务器上运行 `sudo b1 setup-link` 以创建新链接。
 
-完成后：
+您无需配置邮件服务器，即可使用 `alex@gmail.com` 之类的电子邮件地址注册。该地址将用作登录名。若没有外发邮件功能，密码重置邮件、邀请函和地址验证将无法使用。应用内提醒仍可正常使用。如果您之后需要邮件发送功能，可以再设置自己的 SMTP 服务。
 
-1. 打开 `https://church.example.org/admin`（或 http://localhost/admin），然后点击 **Register**（注册）。
-2. 依照应用内的提示建立您的第一间教会。您即是该教会的拥有者。该教会的网站与会员门户会在建立后立即于 **https://church.example.org/** 上线。
-3. 若您需要 **Server Admin** 工具，请[为自己授予服务器权限](#grant-server-admin-access)。
-
-:::warning
-在您设置[电子邮件](#configuration)之前，任何能访问该网站的人都可以使用任何电子邮件地址注册，因为服务器无法发送邮件进行验证。在设置邮件与访问权限期间，请将新服务器置于防火墙之后。
-:::
-
-所有内容都运行在同一个域名之后：
-
-| 路径 | 服务 |
-|------|------|
-| `/` | B1App —— 教会网站和成员门户 |
-| `/admin` | B1Admin —— 工作人员仪表板 |
-| `/api` | API、上传的文件以及实时更新的 websocket |
-
-HTTPS 为自动设置：内置的 [Caddy](https://caddyserver.com/) 代理会为 `.env` 中的网域获取并续订 Let's Encrypt 证书。仅开放 80 与 443 端口。`localhost` 安装仅接受来自同一台机器的连接。
+安装程序需要对外的互联网访问权限，以下载发行版和 Docker 映像。圣经阅读与搜索使用 ChurchApps API。安装时不需要 API 密钥或账户。
 
 ### 授予服务器管理员权限 {#grant-server-admin-access}
 
-注册永远不会使某人成为服务器管理员，即使是第一个账号也不例外。请在运行 Docker 的机器上，使用该人员的使用者 ID 与电子邮件地址授予权限。请先列出账号以找到 ID，并直接与该人员确认该账号确属其本人：
+如果您是通过一般注册页面注册的，创建教会并不会赋予您服务器权限。若要授予所有教会的完整权限，请在预定管理员的 Profile 页面上确认其账户 ID 和登录邮箱地址。请替换下方命令中的两个占位符，并让该管理员重新登录。
 
 ```bash
-docker compose exec api node -e 'const {DatabaseSync}=require("node:sqlite"); console.table(new DatabaseSync("/data/shared.sqlite",{readOnly:true}).prepare("SELECT id, email FROM users").all())'
+cd /opt/b1church
+sudo docker compose exec api node tools/selfhost/grant-admin.mjs USER_ID EMAIL
 ```
 
-然后授予权限：
+## 使用域名 {#use-a-domain}
+
+您可以先在本地网络上使用该服务器。若要从互联网访问，请为其分配一个稳定的公网 IP 地址，创建一条指向该地址的 DNS **A** 记录（例如 `church.example.org`），并在路由器和防火墙中允许 TCP 80 和 443 端口。只有在已配置并可访问 IPv6 时才添加 AAAA 记录。一旦 DNS 指向服务器且端口可以访问，内置的 Caddy 服务就会自动获取并续订 HTTPS 证书。
+
+**对于新安装**，请替换示例域名，并使用此命令代替基本安装命令。
 
 ```bash
-docker compose exec api node tools/selfhost/grant-admin.mjs USER_ID EMAIL
+curl -fsSL https://admin.b1.church/install | sudo bash -s -- --domain church.example.org
 ```
 
-请其登出并重新登录。此后 **Server Admin** 页面便会出现在其画面上。
+**对于现有安装**，请编辑 `/opt/b1church/.env` 中的以下条目。由于该文件包含机密信息，请妥善保管。
 
-## `b1` 命令
-
-安装程序会在 `docker-compose.yml` 旁边留下一个 `deploy/b1` 脚本。这是日常使用中你唯一需要的东西：
-
-| 命令 | 作用 |
-|---------|--------------|
-| `./deploy/b1 upgrade` | 进行备份，建置最新的源代码（或拉取已设置的版本），重启，并验证 API 健康状态 |
-| `./deploy/b1 upgrade X.Y.Z` | 同上，但针对特定已发布的版本。不适用于从源代码建置的安装 |
-| `./deploy/b1 backup` | 将数据库、上传的文件、密钥与 `.env` 保存至 `backups/<timestamp>-<id>/`。API 会短暂停止 |
-| `./deploy/b1 restore backups/<timestamp>-<id>` | 以备份替换所有现有数据、文件、密钥与设置 |
-| `./deploy/b1 rollback` | 恢复最新的备份，包括备份时所在的版本 |
-| `./deploy/b1 status` | 已安装的版本和容器健康状态 |
-| `./deploy/b1 logs api` | 实时跟踪某个服务的日志 |
-
-已发布的版本为单一带版本号的套件，因此三个映像始终保持匹配。发布说明位于 [B1Admin 版本发布](https://github.com/ChurchApps/B1Admin/releases)。
-
-## 配置 {#configuration}
-
-所有设置都位于 `docker-compose.yml` 旁边的 `.env` 中。安装程序会填写必填项：
-
-```bash
-B1_VERSION=stable                        # which published release to use; ignored when you build from source
+```ini
 DOMAIN=church.example.org
-SITE_ADDRESS=church.example.org          # Caddy 提供服务的地址；本地安装则为 http://localhost
-B1_BIND_ADDRESS=0.0.0.0                  # 127.0.0.1 accepts connections from this machine only
-PUBLIC_URL=https://church.example.org    # 浏览器和电子邮件访问网站的地址
-
-# 电子邮件——强烈推荐；没有它，成员将无法自行重置密码
-MAIL_SYSTEM=SMTP
-SMTP_HOST=smtp.resend.com
-SMTP_USER=resend
-SMTP_PASS=re_xxxxxxxxx
-SMTP_SECURE=false
-SUPPORT_EMAIL=noreply@church.example.org
+SITE_ADDRESS=church.example.org
+PUBLIC_URL=https://church.example.org
+B1_BIND_ADDRESS=0.0.0.0
 ```
 
-编辑 `.env` 后，请使用 `docker compose up -d --no-build` 使其生效。网页应用会根据浏览器中的地址判断应与哪个 API 通信，因此更改网域只需更新 `SITE_ADDRESS` 和 `PUBLIC_URL` 并重启，无需重新建置。
-
-:::warning
-API 将其登录与加密密钥保存在 `api-keys` 卷中，而非 `.env` 中。加密密钥用于保护已储存的支付网关与存储凭据；若遗失，则无法解读这些凭据。`./deploy/b1 backup` 会同时包含密钥与您的 `.env`，因此请将每份备份都视为机密。
-:::
-
-### 以后迁移到域名
-
-若您最初安装在 `localhost` 上，之后希望将其公开：请将 DNS 指向该机器，并在 `.env` 中设置 `DOMAIN`、`SITE_ADDRESS`（裸网域）、`PUBLIC_URL`（`https://` + 网域）以及 `B1_BIND_ADDRESS=0.0.0.0`，然后执行 `docker compose up -d --no-build`。Caddy 会在首次请求时获取证书。
-
-## 电子邮件、奉献、多站点与集成
-
-这些功能所使用的环境变量与 Railway 安装相同，只是在 `.env` 中设置，而非在 Railway 控制台中设置：
-
-- **[电子邮件 / SMTP](./railway-template.md#1-email-highly-recommended)** —— Resend、Brevo 和 Gmail 的服务商配置指南
-- **[多站点](./railway-template.md#3-multi-site-multiple-churches-on-one-instance)** —— 每个实例可以托管无限数量的教会。`/` 会提供 slug 为 `DEFAULT_CHURCH_SLUG` 的教会服务（第一个教会的 slug 为 `church`）；将额外的域名指向该主机，并在 B1Admin 的 **设置 → 域名** 中进行映射
-- **[在线奉献](./railway-template.md#4-online-giving-stripe--paypal)** —— 在管理界面中为每个教会单独配置
-- **[可选集成](./railway-template.md#6-optional-feature-integrations)** —— `OPENAI_API_KEY`、`OPENROUTER_API_KEY`、`YOUTUBE_API_KEY`、`PEXELS_KEY`、`VIMEO_TOKEN`、`GOOGLE_RECAPTCHA_SECRET_KEY`。圣经查询不需要密钥；服务器会从 ChurchApps API 读取。
-- **[推送通知](#push-notifications)** —— `WEB_PUSH_*`；安装程序会将其留空，因此在你添加之前推送功能处于关闭状态
-
-在自托管实例上，邀请函和教会发送的其他电子邮件会自动启用（托管服务则会将这些功能置于人工审核之后，以保护其发信信誉）。
+在 `/opt/b1church` 中运行 `sudo docker compose up -d --no-build` 以应用更改。然后在另一台设备上检查证书，并在 `https://church.example.org/admin/` 登录。
 
 ## 推送通知 {#push-notifications}
 
-在服务器拥有 VAPID 密钥对之前，浏览器和移动网页推送保持关闭状态。安装程序不会生成密钥对。在你添加之前，移动网页应用的通知页面会提示站点尚未开启推送功能。
+若要启用网页推送，请在服务器上生成一对 VAPID 密钥。
 
-1. 生成密钥对。这只需要 Docker：
+```bash
+sudo docker run --rm node:lts-alpine npx --yes web-push generate-vapid-keys
+```
 
-   ```bash
-   docker run --rm node:lts-alpine npx --yes web-push generate-vapid-keys
-   ```
-
-2. 将这两个值添加到 `.env`。`WEB_PUSH_SUBJECT` 是可选的，它是推送服务所看到的联系地址：
-
-   ```bash
-   WEB_PUSH_PUBLIC_KEY=…
-   WEB_PUSH_PRIVATE_KEY=…
-   WEB_PUSH_SUBJECT=mailto:admin@example.org
-   ```
-
-3. 应用这些设置：
-
-   ```bash
-   docker compose up -d --no-build
-   ```
-
-4. 要确认，请在 B1Admin 中打开 **Server Admin → Server Health**（此操作需要[服务器管理员权限](#grant-server-admin-access)）。两个 Web Push 密钥都应显示为已配置。之后，成员即可在移动网页应用中开启通知。
-
-:::warning
-成员注册之后，请保持使用相同的密钥。更改密钥会使所有现有订阅失效，并且每台设备都必须重新注册。
-:::
+请将两个密钥都保存在 Web Push 设置中，并妥善保管私钥。客户端必须使用与之匹配的公钥。SMTP、Pexels、YouTube、Vimeo 和 reCAPTCHA 等其他集成均为可选。输入凭据时请使用 HTTPS 或 localhost。
 
 ## 数据、备份与文件存储 {#data-backups-and-file-storage}
 
-四个具名的 Docker 卷保存了全部状态：
+安装程序会将应用数据、上传的文件、机密信息和备份保存在 Docker 卷与私有安装目录中。`sudo b1 backup` 命令会创建一个带校验和的快照，其中包含数据库、文件、密钥和设置。请将加密副本保存在服务器之外。备份与还原的说明请参见 [B1Admin 指南](https://github.com/ChurchApps/B1Admin/blob/main/README.md)。
 
-| 卷 | 内容 |
-|--------|----------|
-| `b1church_api-data` | 共享数据库、每间教会的数据库文件，以及本地快照 |
-| `b1church_api-keys` | 生成的登录与加密密钥 |
-| `b1church_api-content` | 上传的文件——照片、文档、网站图片 |
-| `b1church_caddy-data` | TLS 证书 |
+## 管理服务器 {#manage-the-server}
 
-`./deploy/b1 backup` 会将前三者以及 `.env` 的一致性副本写入 `backups/` 下的新文件夹，并附上校验和。执行期间 API 会暂停片刻。请使用 cron 排程：
+在您自己的 B1Admin 站点中，打开 **Server Admin → Host management** 以检查状态、配置集成、安排或执行备份、还原快照、升级或回滚。如果在维护期间 Admin 断开连接，请重新连接并先检查状态，然后再重试。还原或回滚会丢弃快照之后所做的更改。
 
-```
-0 3 * * * cd /opt/b1church && ./deploy/b1 backup >> backups/backup.log 2>&1
-```
+您也可以在服务器的终端中运行这些命令。
 
-请将备份文件夹复制到机器之外，并先加密。其中包含成员的数据，以及可解开已储存凭据的密钥。旧备份不会自动删除，因此请删除您不再需要的备份。
+| 任务 | 命令 |
+| --- | --- |
+| 检查运行状况、磁盘空间和备份 | `sudo b1 doctor` |
+| 检查版本与正在运行的服务 | `sudo b1 status` |
+| 升级到当前稳定版本 | `sudo b1 update` |
+| 重启服务 | `sudo b1 restart` |
+| 在本地重置密码 | `sudo b1 reset-password` |
+| 在任何人注册之前创建新的设置链接 | `sudo b1 setup-link` |
+| 创建备份 | `sudo b1 backup` |
+| 回滚到最新快照 | `sudo b1 rollback` |
+| 还原备份 | `sudo b1 restore` |
+| 卸载 ChurchApps 并保留数据 | `sudo b1 uninstall` |
 
-上传的文件一律储存在 `api-content` 卷中，因此请确保磁盘有足够空间存放媒体。
+升级前会先进行备份。默认情况下，每晚备份会在服务器时间凌晨 3 点运行。您可以使用 `sudo b1 doctor` 检查其状态。如需第二份副本，请挂载加密磁盘，并创建一个由 root 拥有、权限为 `700` 的私有目录。使用您的目录路径运行 `sudo b1 backup-target /mnt/backup/churchapps`，然后执行 `sudo b1 backup`。加密由目标位置提供。
 
-:::warning
-切勿在正在运行的安装上执行 `docker compose down -v`。`-v` 会删除卷及其中的所有内容。
-:::
+卸载时会询问 `Continue with uninstall? [y/N]`。按 Enter 可取消，或输入 `y` 或 `yes` 以继续。它会停止 ChurchApps 并移除其容器与系统服务。您的数据、上传的文件、设置和备份都会保留。
 
-### 在新机器上还原 {#restoring-on-a-new-machine}
+### 在新服务器上还原 {#restore-on-a-new-server}
 
-将部署文件夹与备份复制到新机器，建置或拉取相同版本的映像，并使用相同的 Compose 项目名称执行 `./deploy/b1 restore backups/<timestamp>-<id>`。Caddy 会请求其自有的证书。然后确认您可以登录、选择教会，并开启一个上传的文件。请只还原您信任的备份。
-
-## 更新
+将可信的备份挂载到一台 Docker 存储为空的新服务器上。将示例路径替换为快照目录。请仅使用您信任的备份，因为它们包含可执行文件和凭据。
 
 ```bash
-./deploy/b1 upgrade
+curl -fsSL https://admin.b1.church/install | sudo bash -s -- --recover /mnt/backup/churchapps/SNAPSHOT
 ```
 
-执行顺序如下：建立备份、建置或拉取新映像、重新启动容器，并等待健康检查通过。若任何步骤失败，它会停止并提示您执行 `./deploy/b1 rollback`，该命令会还原该备份。回滚时，备份之后输入的所有内容都会遗失。
+重新应用任何自定义的备份计划或外部目标。在将流量迁移到新服务器之前，请检查登录和上传的文件。
 
-API 会自行升级其数据库文件。共享数据库会在 API 启动时升级，而每间教会的文件则会在为该教会提供服务之前升级。无需另行执行数据库指令。
+## 现有安装 {#mysql-installations}
 
-若您从源代码建置，回滚时会使用机器上目前的映像。请记下您当时执行的源代码版本，以便在需要回退时重新建置。
+**MySQL 安装**需要单独迁移。当前安装程序不会转换 MySQL 数据库。请保持旧的部署、卷与备份完好无损。
 
-## 若您安装的是 MySQL 版本 {#mysql-installations}
+对于 `/opt/b1church` 中**较早的标准 SQLite 安装**，请在迁移之前先进行独立备份。自定义的 Compose 覆盖文件（overlay）需要单独的计划。
 
-在 2026 年 12 月 16 日之前所做的安装，其数据仍保存在 MySQL 中。目前的版本无法读取，且没有自动转换功能。
+```bash
+curl -fsSL https://admin.b1.church/install | sudo bash -s -- --migrate
+```
 
-- 请保留您现有的文件夹、Docker 卷与备份，维持原状。请勿以目前的文件替换 `docker-compose.yml` 或 `deploy` 文件夹。
-- 若您这么做，新的 `b1` 指令会显示 "Legacy MySQL installation detected" 并停止，且不会做任何变更。
-- 若要试用 SQLite 版本，请在另一台机器上以全新的空服务器安装。
+## 可选的签到与转移站点 {#optional-clients}
+
+源代码构建还可以在同一台服务器上，将 B1Checkin 网页自助机和 B1Transfer 导入/导出工具作为各自的站点运行。请在安装命令中添加 `--checkin`、`--transfer` 或两者。这些选项会将安装切换为源代码构建，这需要更多时间与内存（安装程序会在下方提醒内存低于约 6 GB），且不能与 `--version` 同时使用。
+
+```bash
+curl -fsSL https://admin.b1.church/install | sudo bash -s -- --domain church.example.org --checkin --transfer
+```
+
+| 选项 | 本地地址 | 使用 `--domain church.example.org` |
+| --- | --- | --- |
+| `--checkin` | `http://checkin.localhost` | `https://checkin.church.example.org` |
+| `--transfer` | `http://transfer.localhost` | `https://transfer.church.example.org` |
+
+请为您启用的每个子域名创建 DNS 记录，并指向同一台服务器。安装程序会在完成时打印每个站点的地址。在 B1Admin 中，**Settings** 随后会显示指向已启用站点的 **Import/Export** 和 **B1Checkin** 链接。每个站点都有各自的登录方式；链接不会携带您的 B1Admin 会话。所有数据都保留在现有的 API 卷中。若要将这些站点添加到现有安装，请参阅[可选客户端说明](https://github.com/ChurchApps/B1Admin/blob/main/deploy/optional-clients.md)。
+
+B1Transfer 也可以独立构建，并部署在任何 ChurchApps API 上。请参阅[自行托管 B1Transfer](https://github.com/ChurchApps/B1Transfer/blob/main/deploy/self-host.md)。
+
+## Lessons.church API {#lessons-api}
+
+安装程序不包含 Lessons.church。若要运行您自己的 LessonsApi，请从 [LessonsApi 仓库](https://github.com/ChurchApps/LessonsApi)构建其 Docker 映像，并为其提供与 ChurchApps API 使用的相同的 `jwt` 和 `encryption` 密钥文件，以便两者之间的登录可以互通。它将 SQLite 数据库和上传的文件存储在一个持久化的 `/data` 卷中：首次启动时会创建空数据库，之后启动时会进行升级。每个数据库运行一个容器，在复制卷进行备份之前先停止该容器；当它位于反向代理之后时，请将 `CONTENT_ROOT` 设置为其 `/content` 路径的公共 HTTPS 地址。该映像不包含课程或圣经数据；请上传已可播放的视频文件。命令说明请参阅该仓库的 README。
 
 ## 从本地源代码建置 {#building-from-source}
 
-若要从您自己的检出副本建置，而非从 GitHub 建置，请并排复制 B1Admin、Api 与 B1App，然后在 B1Admin 文件夹中执行：
-
-```bash
-API_CONTEXT=../Api B1APP_CONTEXT=../B1App ./deploy/b1 install --build
-```
-
-随后请将 `API_CONTEXT` 和 `B1APP_CONTEXT` 加入生成的 `.env`，以便之后的升级使用相同的文件夹。两者也可以是 git 引用。若只想执行 API，请参见 [在您自己的服务器上运行 API](https://github.com/ChurchApps/Api/blob/main/docs/selfhost.md)。
+有关开发版本的构建，请参阅 [B1Admin 运维指南](https://github.com/ChurchApps/B1Admin/blob/main/README.md)和[可选客户端说明](https://github.com/ChurchApps/B1Admin/blob/main/deploy/optional-clients.md)。请记录您所构建的源代码修订版本，以便在恢复时重新创建映像。
 
 ## 故障排除
 
-| 症状 | 可能原因 | 解决方法 |
-|---------|--------------|--------------|
-| `api` 容器不断重启 | 数据库升级失败、缺少密钥文件，或环境中存在旧的数据库设置 | `./deploy/b1 logs api` 会显示原因。在进行任何变更之前，请先保留原始文件与备份 |
-| `api` 日志显示 "does not match the persistent key" | `JWT_SECRET` 或 `ENCRYPTION_KEY` 被以不同的值加入环境中 | 移除该设置；API 会使用其自行生成的密钥 |
-| 浏览器显示证书警告 | DNS 尚未指向此处，或 80/443 端口被阻止 | 修复 DNS 或防火墙；Caddy 会自动重试 |
-| `/` 显示仪表板而非网站 | 尚未创建教会，或 `DEFAULT_CHURCH_SLUG` 不匹配 | 创建教会，或在 **Settings → Church**（设置 → 教会）中设置 slug |
-| 显示"请检查您的电子邮件"，但没有邮件到达 | `MAIL_SYSTEM=SMTP` 但凭据错误 | 修复凭据，或取消设置 `MAIL_SYSTEM` 以禁用电子邮件 |
-| 移动网页应用提示推送通知未开启 | 服务器上没有 VAPID 密钥 | 按照[推送通知](#push-notifications)中的说明添加它们 |
-| 聊天/实时功能无声 | 前面的其他代理阻止了 websocket | websocket 位于同一端口的 `/api/` 上；请允许 `Upgrade` 请求头 |
-| `install` 拒绝执行："Existing SQLite data" | 先前的安装留下了其数据卷 | 放回相符的 `.env` 并使用 `./deploy/b1 upgrade`，或选择新的项目名称 |
-| `b1` 拒绝执行："Legacy MySQL installation detected" | 该文件夹或项目属于 MySQL 安装 | 请参见[若您安装的是 MySQL 版本](#mysql-installations) |
-| 圣经阅读或搜索失败 | 服务器无法连接 `api.churchapps.org` | 允许对外的 HTTPS |
-
-仍然无法解决？请在 [github.com/ChurchApps/ChurchAppsSupport/issues](https://github.com/ChurchApps/ChurchAppsSupport/issues) 提交 issue，并附上 `./deploy/b1 logs` 的输出。
-
-## 相关文章
-
-- **[在 Railway 上自托管](./railway-template.md)** — 共享的电子邮件、网域、多网站与奉献指南
-- **[初始设置](../../getting-started/initial-setup.md)** —— 创建教会之后的第一步
-- **[本地 API 设置](../api/local-setup.md)** —— 直接运行整套环境以进行开发
+- 如果安装程序报告端口已被占用，请使用 `sudo ss -ltnp` 找出占用 80 或 443 端口的服务。
+- 如果 HTTPS 无法启动，请确认 DNS 记录指向服务器，并且 TCP 80 和 443 端口可以访问服务器。使用 `sudo b1 logs caddy` 查看日志。
+- 使用 `sudo b1 doctor` 检查服务和备份状态，并使用 `sudo b1 logs` 查看最近的日志。
+- 如果升级失败，请检查 `sudo b1 status`。如有需要，请使用 `sudo b1 rollback` 还原最新快照。

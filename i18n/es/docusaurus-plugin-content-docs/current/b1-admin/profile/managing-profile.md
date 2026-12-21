@@ -21,7 +21,7 @@ La página Profile le permite editar la configuración personal de su cuenta. Su
 
 ## Cómo abrir su perfil {#opening-your-profile}
 
-Haga clic en su foto de perfil en la esquina superior derecha de B1 Admin y elija **Edit Profile**. La página Profile tiene su nombre y correo electrónico a la izquierda, y las secciones **Linked Accounts**, **Two-Factor Sign-In** y **Account Deletion** a la derecha.
+Haga clic en su foto de perfil en la esquina superior derecha de B1 Admin y elija **Edit Profile**. La página Profile tiene su nombre y correo electrónico a la izquierda, y las secciones **Linked Accounts**, **Two-Factor Sign-In** y **Account Deletion** a la derecha. Cuando su navegador puede instalar B1 Admin como aplicación, aparece un botón **Install B1Admin** encima de **Linked Accounts** (consulte [Instalar B1 Admin como aplicación](../introduction.md#installing-b1-admin)).
 
 ## Información del perfil {#profile-information}
 

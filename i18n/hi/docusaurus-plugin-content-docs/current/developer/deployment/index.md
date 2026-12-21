@@ -19,7 +19,7 @@ ChurchApps प्रोजेक्ट के प्रकार के अन�
 | [Web Apps](./web-apps.md) | S3 + CloudFront | Static build, S3 sync, CloudFront invalidation |
 | [Mobile Apps](./mobile.md) | ऐप स्टोर | Expo EAS Build + OTA Updates |
 | [Self-Hosting (Railway)](./railway-template.md) | Railway | एक-क्लिक टेम्पलेट। SQLite के लिए अपडेट होने तक नए इंस्टॉल के लिए उपयोगी नहीं |
-| [Self-Hosting (Docker)](./docker.md) | कोई भी Docker होस्ट | एक-लाइन इंस्टॉलर; Api (SQLite) + B1Admin + B1App + Caddy, `./deploy/b1` अपग्रेड/बैकअप/रोलबैक |
+| [Self-Hosting (Docker)](./docker.md) | Omarchy या Ubuntu 24.04 | SQLite के साथ एक-कमांड इंस्टॉल, स्वचालित बैकअप और `sudo b1 update` |
 | [Caddy Custom-Domain Proxy](./caddy-proxy.md) | Windows EC2 (Elastic IP `3.23.251.61`) | स्टैटिक Caddyfile + WinSW सेवा + शेड्यूल्ड मैप सिंक |
 | FreeShow | सीधा डाउनलोड | Electron Builder (क्रॉस-प्लेटफ़ॉर्म बाइनरी) |
 

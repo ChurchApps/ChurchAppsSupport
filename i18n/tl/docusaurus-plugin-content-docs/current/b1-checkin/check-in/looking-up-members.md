@@ -62,7 +62,8 @@ Sa ilalim ng keypad, maaaring makakita ka ng hanggang tatlo pang aksyon, depende
 
 - **Scan code** -- para sa mga pamilyang nakapag-[check in sa telepono nila](./scanning-codes.md) at kailangan ng naka-print na label.
 - **Register as guest** -- lumalabas kapag in-on ng simbahan ang QR guest registration (tingnan sa ibaba).
-- **Check out** -- lumalabas lamang sa [manned stations](../getting-started/admin-settings.md#self-service-and-manned-stations); binubuksan ang [check-out flow](./checking-out.md).
+- **Check out** -- lumalabas lamang sa [Assisted Check-in stations](../getting-started/admin-settings.md#self-service-and-manned-stations); binubuksan ang [check-out flow](./checking-out.md). Ang Checkout station ay bumubukas sa check-out keypad sa halip na sa screen na ito.
+- **Arrival list** -- lumalabas lamang sa Assisted Check-in stations; isang listahan ng huling mga digit ng telepono para sa mga pamilyang dumating habang offline ang kiosk. Tingnan ang [Pagpapanatili ng Waiting List Habang May Outage](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage).
 
 Kung matagal na nakatengga ang kiosk sa screen na ito, magsisimula ang slideshow ng [idle screen](../getting-started/kiosk-display.md#idle-screen) ng simbahan (kapag may naka-configure). I-tap kahit saan para bumalik sa keypad.
 
@@ -73,7 +74,7 @@ Kung naka-on sa simbahan mo ang QR guest registration, may lalabas na link na **
 1. I-tap ang **Register as guest**. Magbubukas ang isang window na may QR code at ang mensaheng **Scan to register as a guest**.
 2. Piliin kung paano punan ang [guest registration form](../../b1-church/checkin/guest-registration.md):
    - **Sa iyong telepono** -- I-scan ang QR code, punan ang form sa iyong telepono, at i-tap ang **OK** para isara ang window.
-   - **Sa kiosk** -- I-tap ang **Register here** para buksan ang parehong form mismo sa tablet. Punan ito at i-tap ang **Register**, pagkatapos i-tap ang **Done** (o ang back arrow) para bumalik sa lookup screen.
+   - **Sa kiosk** -- I-tap ang **Register here** para buksan ang parehong form mismo sa tablet. Punan ito at i-tap ang **Register**, pagkatapos i-tap ang **Done** (o ang back arrow) para bumalik sa lookup screen. Kapag tumatakbo ang kiosk sa web browser, ang button na ito ay nagbabasang **Show larger QR code** at nagbubukas ng full-screen na QR code na i-scan sa halip na ang form.
 3. Kapag nakarehistro na, hanapin ang iyong pamilya gamit ang pangalan o numero ng telepono para mag-check in.
 
 :::info

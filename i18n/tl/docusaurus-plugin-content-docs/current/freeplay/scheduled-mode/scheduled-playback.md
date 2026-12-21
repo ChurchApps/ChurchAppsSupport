@@ -39,7 +39,7 @@ Bago dumating ang mga unang file, ipinapakita ng screen ang **Loading schedule..
 
 ## Ang Info Panel
 
-Pindutin ang **Select** sa remote para buksan ang info panel. Kusa itong nagsasara pagkalipas ng humigit-kumulang 8 segundo, o pindutin ang **Back** para isara ito nang mas maaga. Ipinapakita ng panel ang:
+Pindutin ang **Back** sa remote para buksan ang info panel. Kusa itong nagsasara pagkalipas ng humigit-kumulang 8 segundo, o pindutin muli ang **Back** para isara ito nang mas maaga. Ipinapakita ng panel ang:
 
 - **Kanang itaas** - **Ready through** na sinusundan ng petsa kapag na-download na ang lahat hanggang sa petsang iyon, o **Downloading** habang may pumapasok pang mga file. Sa ilalim nito, **N of M files downloaded** at progress bar
 - **Kaliwang ibaba** - Ang pangalan ng tumutugtog (o **Default loop**), **item X of Y**, at **next:** ang pamagat at oras ng paparating
@@ -61,7 +61,7 @@ Para bumalik sa iskedyul pagkatapos mag-browse, pindutin ang **Back** sa remote 
 
 | Button ng Remote | Aksyon |
 |---|---|
-| **Select** | Buksan ang info panel |
+| **Select** (center/OK) | I-pause o ituloy, gaya ng **Play/Pause** |
 | **Play/Pause** (o **Pause** / **Play**) | I-pause o ituloy (gumagana sa pinagsamang Play/Pause at hiwalay na Play/Pause button sa Google TV at HDMI-CEC remote). Lumalabas ang play icon habang naka-pause |
 | **Right arrow** | Susunod na slide o video |
 | **Left arrow** | Naunang slide o video |

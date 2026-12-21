@@ -61,6 +61,8 @@ createNotifications(
 
 **카드 배정.** 워크플로 카드에 사람인 새 담당자가 배정되면, `WorkflowHelper`가 렌더링된 "Card assigned" 이메일과 함께 `emailImmediate`를 전달하므로 다이제스트를 기다리지 않습니다. 해당 사람의 `tasks` 설정은 그대로 적용됩니다. 이메일을 만들 수 없으면 일반 알림이 대신 발송됩니다.
 
+**승인 그룹 요청.** `POST /doing/tasks?type=directoryUpdate`로 저장되는 새 Open `directoryUpdate` 작업은 `DirectoryUpdateHelper.notifyReviewers`를 호출합니다. 이 함수는 교회의 `directoryApprovalGroupId` 그룹에 속한 모든 구성원에게 작업 생성자를 제외하고 알립니다. 알림은 `emailImmediate`로 발송되며, 고정 문구 "A profile change request is waiting for your review."를 사용합니다(회원이 입력한 작업 제목은 이메일 제목이 되므로 절대 사용하지 않습니다). 알림 링크는 B1Admin의 `/serving/tasks/:id`를 가리킵니다. 저장할 때마다 알림이 한 번 발송되며, 제출한 회원에게 자신에 관한 Open `directoryUpdate` 작업이 이미 있으면 발송되지 않습니다. SSO 로그인으로 만든 사진 작업(`sso.photoSubmitted`)은 알리지 않습니다. 계정 삭제 요청은 `AccountDeletionHelper.notifyReviewers`를 통해 같은 그룹에 알립니다.
+
 ## 채널 에스컬레이션 사슬 {#channel-escalation-chain}
 
 전달은 레벨에서 시작하며(기본값은 0, 알림이나 명시적 발송의 경우 더 높음), 이전 채널이 성공하지 못했을 때만 다음 채널로 넘어갑니다. 각 레벨은 무언가를 시도하기 전에 `PreferenceGateHelper`로 게이트됩니다.

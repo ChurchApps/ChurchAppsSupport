@@ -159,6 +159,8 @@ No B1Admin: **Configurações → Desenvolvedor → Aplicativos conectados** mos
 | `GET /membership/oauth/connections` | JWT | Lista as conexões ativas do próprio chamador (com o nome do cliente e os escopos) |
 | `DELETE /membership/oauth/connections/:id` | JWT | Revoga uma conexão pelo id do token OAuth -- o token deixa de funcionar na próxima requisição |
 
+Ambos os endpoints exigem **Editar configurações da igreja** ou **Server.Admin**.
+
 A lista exclui automaticamente os tokens expirados.
 
 ## Escopos e consentimento
@@ -201,6 +203,24 @@ Retorna 201 com `client_id`, `client_id_issued_at`, `client_name`, `redirect_uri
 - Limitado a 20 registros por hora por IP.
 
 Na página de consentimento do B1Admin, um cliente que se registrou sozinho recebe um aviso de que se registrou por conta própria, nunca pode fazer mais do que a conta B1 do próprio usuário e pode ser desconectado em **Configurações → Desenvolvedor → Aplicativos conectados**.
+
+### Delegação de administrador do servidor {#server-admin-delegation}
+
+Por padrão, uma conexão nunca carrega a permissão **Server.Admin** do usuário, mesmo quando o escopo cobre tudo (a página de consentimento rotula isso como "Todas as suas permissões nesta igreja"). Um administrador do servidor pode optar explicitamente. A página de consentimento mostra uma caixa **Conceder acesso total de administrador do servidor**, com o aviso de que isso "substitui as permissões acima" e permite que o app "execute ações em todo o servidor, incluindo alterações que afetam outras igrejas", somente quando todas estas condições são atendidas:
+
+- o cliente é auto-registrado (registro dinâmico de cliente) e a requisição usa PKCE `S256`,
+- o `redirect_uri` é um dos URIs registrados do cliente, e
+- o usuário autenticado tem **Server.Admin**.
+
+Marcar a caixa envia `delegate_admin: true` para `POST /membership/oauth/authorize`. A API verifica novamente as mesmas condições e retorna `403 access_denied` caso contrário. Um cliente não pode pedir isso por conta própria: um valor `admin:full` no `scope` solicitado é rejeitado com `invalid_scope`.
+
+Uma concessão delegada:
+
+- informa `scope: "admin:full"` e carrega todas as permissões do usuário na igreja mais a permissão global **Server.Admin**, sem filtragem de escopo;
+- emite tokens de acesso que duram no máximo 15 minutos (`expires_in` ≤ 900), então o cliente os renova com frequência;
+- relê o papel global do usuário a cada troca de código e a cada renovação. Quando o usuário deixa de ser administrador do servidor, a troca ou a renovação falha com `invalid_grant` e o usuário precisa se conectar de novo.
+
+Se a chamada de autorização falhar por qualquer motivo, a página de consentimento mostra "Falha na autorização. Reinicie a conexão e tente novamente."
 
 ## Suporte a SDK {#sdk-support}
 

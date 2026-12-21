@@ -19,7 +19,7 @@ Gamit ang Lessons.church, ang iyong simbahan ay maaaring:
 - **I-setup ang mga classroom** -- Lumikha ng mga classroom na tumutugma sa iyong ministry structure (halimbawa, preschool, elementary, youth, o adult) at i-link ang mga ito sa mga team at grupo ng B1.
 - **I-schedule ang mga leksyon** -- Mag-assign ng mga specific na leksyon sa iyong mga classroom sa mga petang kailangan mo, mula sa library o mula sa external provider.
 - **Mag-customize para sa iyong mga pangangailangan** -- Mag-alis o mag-ayos muli ng mga section, role, at aksyon para sa isang classroom o sa lahat ng ito.
-- **Ipresenta sa mga klase** -- I-play ang mga video at slide ng isang lesson nang full screen gamit ang **Start Lesson**, sundan ang script sa B1 app, o i-print ito.
+- **Present to classes** -- I-play ang mga video at slide ng isang aralin nang full screen gamit ang **Play in browser**, sundan ang script sa B1 app, o i-print ito.
 - **Maglathala ng curriculum** -- Pinamamahalaan ng mga content provider ang mga program, pag-aaral, lesson, venue, file, add-on, at year plan sa admin area, o naglalathala sa pamamagitan ng Open Lesson Format.
 
 ## Kung Paano Inorganisa ang Content
@@ -37,7 +37,7 @@ Ang Lessons.church ay gumagana sa ibang mga ChurchApps tools upang tulungan kang
 
 - **B1.church** -- Binubuksan ng mga volunteer ang lesson ng kanilang classroom mula sa tab na **Lessons** ng B1 app, at nakikita ng mga magulang ang take-home content para sa mga naka-link na grupo. Ang mga simbahang gumagamit ng serving plan ay nag-iiskedyul ng mga lesson sa B1 Admin.
 - **FreeShow** -- Gamitin ang FreeShow presentation software upang ipakita ang lesson content sa screen.
-- **[FreePlay](https://freeplay.church)** -- Ipakita ang mga leksyon direkta sa isang TV gamit ang FreePlay app para sa Android TV, Fire TV, at Apple TV.
+- **[FreePlay](https://freeplay.church)** -- Ipakita ang mga aralin nang direkta sa TV gamit ang FreePlay app para sa Android TV, Fire TV, at Apple TV. Ipinapakita ng **Find in FreePlay** sa bawat pahina ng study at aralin kung ano ang pipiliin sa TV.
 - **Digital signage** -- Bawat classroom ay may playlist feed URL para sa signage software gaya ng SignPresenter.
 
 ## Documentation Sections

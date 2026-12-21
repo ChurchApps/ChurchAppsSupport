@@ -52,7 +52,7 @@ Etter vellykket innlogging viser skjermen **Select a Church** menighetene der ko
 - Hvis kontoen din er knyttet til **flere menigheter**, trykk på menigheten du vil at denne kiosken skal betjene. Med mer enn åtte menigheter vises et felt **Search** over listen for å filtrere etter navn.
 - Hvis **ingen menighet** kvalifiserer, viser skjermen **No check-in access** -- *Your account needs the Check-in permission to run this kiosk. Ask your church admin to add it to one of your roles.* Trykk på **Logout**, få tillatelsen lagt til, og logg inn igjen.
 
-Når du har valgt en menighet, laster appen menighetens logo og utseendeinnstillinger, og åpner [gudstjenesteskjermen](../check-in/selecting-service.md). Menighetslogoen din vises i toppteksten på alle påfølgende skjermer; se [Kioskvisning, hvileskjerm og språk](./kiosk-display.md).
+Når du har valgt en menighet, laster appen menighetens logo og utseendeinnstillinger. Hvis dette nettbrettet ennå ikke har en kiosk-PIN, ber skjermen **Set Admin PIN** deg om å opprette en PIN med 4-6 sifre (se [Beskytte kiosken med en PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin)). Deretter åpnes [gudstjenesteskjermen](../check-in/selecting-service.md). Menighetslogoen din vises i toppteksten på alle påfølgende skjermer; se [Kioskvisning, hvileskjerm og språk](./kiosk-display.md).
 
 Hvis det mislykkes å laste menigheten, vises meldingen **Couldn't load services.**; sjekk tilkoblingen og trykk på menigheten igjen.
 
@@ -61,9 +61,11 @@ Hvis det mislykkes å laste menigheten, vises meldingen **Couldn't load services
 Etter den første vellykkede innloggingen lagrer appen et sikkert innloggingstoken og den valgte menigheten din på nettbrettet. Den lagrer ikke passordet ditt. Ved fremtidige oppstarter viser startskjermen fremdriften — **Checking for updates...**, **Logging in...**, **Loading church data...** — og deretter:
 
 - Logger deg automatisk inn igjen med det lagrede tokenet.
-- Gjenoppretter den lagrede menigheten og fører deg direkte til **gudstjenesteskjermen**.
+- Gjenoppretter den lagrede menigheten og fører deg direkte til **gudstjenesteskjermen** (eller til **Set Admin PIN** først hvis nettbrettet ikke har en PIN).
 - Går tilbake til skjermen for **valg av menighet** hvis du logget inn tidligere, men aldri valgte en menighet.
 - Går tilbake til **innloggingsskjermen** hvis den lagrede innloggingen ikke lenger er gyldig, eller nettbrettet ikke har tilkobling. Når tilkoblingen er tilbake, er det vanligvis nok å lukke og åpne appen på nytt for å bli innlogget igjen uten å skrive inn noe.
+
+Et nettbrett [registrert som administrert stasjon](./admin-settings.md#registering-a-managed-station) logger inn med sin stasjonsregistrering i stedet for en ansattkonto. Hvis stasjonen er trukket tilbake i B1 Admin, åpnes appen på innloggingsskjermen; logg inn med en ansattkonto og registrer nettbrettet på nytt hvis det skal fortsette å kjøre som stasjon.
 
 :::tip
 Fordi kiosken logger inn automatisk, trenger du bare å skrive inn påloggingsopplysningene én gang under førstegangsoppsettet. Deretter kan nettbrettet slås på, og det er klart til bruk.
@@ -71,7 +73,7 @@ Fordi kiosken logger inn automatisk, trenger du bare å skrive inn påloggingsop
 
 ## Administratorinnstillinger
 
-Administratorinnstillingene er skjult bak logoen i toppteksten: trykk på **menighetslogoen sju ganger** raskt etter hverandre og skriv inn kiosk-PIN-koden hvis en er satt. Derfra kan du endre tjeneste eller skriver, sette PIN-koden, slå på bemannet stasjonsmodus, starte skanneren, sende en nødkringkasting eller logge ut. Se [Administratorinnstillinger og kiosk-PIN](./admin-settings.md) for alle alternativene.
+Administratorinnstillingene er skjult bak logoen i toppteksten: trykk på **menighetslogoen sju ganger** raskt etter hverandre, og skriv inn kiosk-PIN-koden hvis en er satt. Derfra kan du velge stasjonsmodus (Self Check-in, Assisted Check-in eller Checkout), endre tjeneste eller skriver, kjøre stasjonsdiagnostikk, endre PIN-koden, velge skannerkameraet, starte på skanneren, registrere nettbrettet som administrert stasjon, eller logge ut. Se [Administratorinnstillinger og kiosk-PIN](./admin-settings.md) for alle alternativene.
 
 :::warning
 Utlogging fjerner den lagrede innloggingen, valget av menighet og kiosk-PIN-koden. Du må skrive inn e-postadressen og passordet ditt på nytt for å bruke kiosken igjen. Logg bare ut når du må bytte konto eller konfigurere kiosken på nytt.

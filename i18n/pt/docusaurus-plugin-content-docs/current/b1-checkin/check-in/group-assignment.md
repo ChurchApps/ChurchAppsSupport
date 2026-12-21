@@ -51,7 +51,9 @@ Uma sala esmaecida ainda pode ser escolhida: ao tocar nela, aparece a pergunta *
 
 ## Salas Fechadas
 
-Uma sala que a equipe fechou no B1 Admin mostra um selo vermelho **Fechada** e fica esmaecida. Ao tocar nela, aparece a pergunta **Berçário está fechado para check-in -- fazer o check-in mesmo assim?** Toque em **Fazer check-in mesmo assim** somente se um membro da equipe disser para fazê-lo; caso contrário, toque em **Cancelar** e escolha uma sala aberta. Mesmo que você prossiga, o servidor pode recusar o check-in se a sala estiver cheia ou fechada; veja [Salas lotadas e proporção de voluntários](./completing-checkin.md#full-rooms-and-volunteer-ratios).
+Enquanto você escolhe, o quiosque verifica o status de cada sala com o servidor a cada 30 segundos aproximadamente. Uma sala aberta mostra um selo verde **Aberta**, ou um selo vermelho **Cheia** quando atingiu a sua [capacidade](../../b1-admin/attendance/checkin-safety.md#room-capacity-and-closing-a-room). Uma sala cheia ainda pode ser tocada, mas o servidor recusa o check-in nela, então escolha outra sala.
+
+Uma sala que a equipe fechou no B1 Admin mostra um selo vermelho **Fechada** e fica esmaecida. Fechar uma sala no B1 Admin aparece no quiosque em cerca de 30 segundos, sem precisar escolher o culto novamente. Ao tocar nela, aparece a pergunta **Berçário está fechado para check-in -- fazer o check-in mesmo assim?** Toque em **Fazer check-in mesmo assim** somente se um membro da equipe disser para fazê-lo; caso contrário, toque em **Cancelar** e escolha uma sala aberta. Mesmo que você prossiga, o servidor pode recusar o check-in se a sala estiver cheia ou fechada; veja [Salas lotadas e proporção de voluntários](./completing-checkin.md#full-rooms-and-volunteer-ratios).
 
 ## Escolhendo Nenhum grupo
 

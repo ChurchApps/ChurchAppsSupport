@@ -49,11 +49,17 @@ La pantalla de reposo es un protector de pantalla que se reproduce en la [pantal
 - El logotipo de la iglesia y una indicación pulsante **Toque para registrar entrada** aparecen en la parte inferior.
 - Toque en cualquier lugar para cerrar las diapositivas y volver a la pantalla de búsqueda.
 
-La pantalla de reposo no aparece en otras pantallas, así que si una familia se aleja a mitad de un registro, su pantalla del hogar queda visible. El quiosco no reinicia por sí solo un registro a medio terminar; la siguiente familia (o un voluntario) puede tocar la flecha de regreso para volver a la pantalla de búsqueda. El [formulario de registro de invitados](../check-in/looking-up-members.md#registering-as-a-guest) es la excepción: se cierra solo tras 2 minutos sin escribir ni tocar.
+La pantalla de reposo no aparece en otras pantallas. En su lugar, el kiosco protege a una familia que se aleja a mitad de un registro con un tiempo de espera de privacidad. Consulte [Limpiar un registro sin terminar](#clearing-an-unfinished-check-in) más abajo. El [formulario de registro de invitados](../check-in/looking-up-members.md#registering-as-a-guest) es la excepción: se cierra solo después de 2 minutos sin escribir ni tocar.
 
 :::tip
 Use la pantalla de reposo para el arte de una serie de sermones, los próximos eventos o una diapositiva de "Bienvenido -- toque para registrar entrada". Las imágenes se muestran a pantalla completa, así que las imágenes horizontales con la proporción de la tableta se ven mejor.
 :::
+
+## Limpiar un registro sin terminar {#clearing-an-unfinished-check-in}
+
+En las pantallas de búsqueda, hogar, selección de salón, agregar invitado, escáner, registro completado y salida, el kiosco vigila dos minutos sin toques. Durante los últimos 15 segundos muestra **¿Sigue ahí?** -- *Borrando los datos de la familia en 15 segundos.* -- y tocar en cualquier lugar (**Toque para continuar**) mantiene la pantalla como está. Si nadie toca, el kiosco borra los datos de la familia y regresa a la pantalla de inicio de su [modo de estación](./admin-settings.md#self-service-and-manned-stations): la pantalla de búsqueda, o el teclado de salida en una estación de Solo salida. No se registra ni se registra la salida de nadie cuando el temporizador se agota.
+
+Este tiempo de espera viene integrado y funciona esté o no activada la pantalla de reposo.
 
 ## Cuándo se aplican los cambios de apariencia {#when-appearance-changes-take-effect}
 

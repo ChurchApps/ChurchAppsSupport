@@ -51,7 +51,9 @@ description: "B1 Checkin में श्रेणियों, आयु और
 
 ## बंद कमरे {#closed-rooms}
 
-जो कमरा स्टाफ ने B1 Admin में बंद किया है, उस पर लाल **Closed** बैज होता है और वह धुंधला होता है। उस पर टैप करने पर पूछा जाता है **Nursery is closed for check-in -- check in anyway?**। **Check In Anyway** पर केवल तभी टैप करें जब कोई स्टाफ सदस्य ऐसा कहे; अन्यथा **Cancel** करें और कोई खुला कमरा चुनें। यदि आप आगे बढ़ते हैं, तब भी सर्वर चेक-इन को मना कर सकता है यदि कमरा भरा हो या बंद हो; देखें [Full Rooms and Volunteer Ratios](./completing-checkin.md#full-rooms-and-volunteer-ratios)।
+चुनते समय, किओस्क सर्वर से हर कमरे की स्थिति लगभग हर 30 सेकंड में जाँचता है। खुला कमरा हरा **Open** बैज दिखाता है, या जब वह अपनी [क्षमता](../../b1-admin/attendance/checkin-safety.md#room-capacity-and-closing-a-room) तक पहुँच जाए तो लाल **Full** बैज। भरे हुए कमरे पर अब भी टैप किया जा सकता है, लेकिन सर्वर उसमें चेक-इन मना कर देता है, इसलिए कोई दूसरा कमरा चुनें।
+
+लाल **Closed** बैज वाला और धुंधला दिखने वाला कमरा वह है जिसे स्टाफ़ ने B1 Admin में बंद किया है। B1 Admin में कमरा बंद करने का असर लगभग 30 सेकंड में किओस्क पर दिखता है, बिना सेवा को फिर से चुने। उस पर टैप करने पर पूछा जाता है **Nursery is closed for check-in -- check in anyway?** **Check In Anyway** पर केवल तभी टैप करें जब कोई स्टाफ सदस्य ऐसा कहे; अन्यथा **Cancel** करें और कोई खुला कमरा चुनें। यदि आप आगे बढ़ते हैं, तब भी सर्वर चेक-इन को मना कर सकता है यदि कमरा भरा हो या बंद हो; देखें [Full Rooms and Volunteer Ratios](./completing-checkin.md#full-rooms-and-volunteer-ratios)।
 
 ## "No group" चुनना {#choosing-no-group}
 

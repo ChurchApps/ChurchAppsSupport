@@ -13,7 +13,7 @@ Lessons.church provides tools to help your volunteers confidently teach each les
 
 ## Presenter Mode
 
-When it is time to teach, click **Start Lesson** on any lesson. Presenter Mode plays the lesson's videos and slides full screen, one at a time, in lesson order. You step through them with the arrow keys or the on-screen arrows. For a hands-free classroom TV, the [FreePlay](https://freeplay.church) app plays the scheduled lesson automatically.
+When it is time to teach, click **Play in browser** on any lesson. Presenter Mode plays the lesson's videos and slides full screen, one at a time, in lesson order. You step through them with the arrow keys or the on-screen arrows. For a hands-free classroom TV, the [FreePlay](https://freeplay.church) app plays the scheduled lesson automatically.
 
 ## Teaching from the B1 App
 
@@ -33,7 +33,7 @@ A typical Sunday morning workflow might look like this:
 
 1. Download the bundle and print any activity sheets or coloring pages earlier in the week.
 2. Share the lesson link, or the classroom's upcoming-lessons page, with your team so they can review their roles.
-3. Open the lesson on the classroom computer or TV and click **Start Lesson** when the first video is due.
+3. Open the lesson on the classroom computer or TV and click **Play in browser** when the first video is due.
 4. Walk through the lesson while volunteers follow along in the B1 app or on a printed script.
 
 :::tip

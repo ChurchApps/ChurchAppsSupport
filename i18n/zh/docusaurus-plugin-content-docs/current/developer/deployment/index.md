@@ -19,7 +19,7 @@ ChurchApps 会依项目类型采用不同的部署策略：API 部署到 AWS Lam
 | [Web 应用程序](./web-apps.md) | S3 + CloudFront | 静态构建、S3 同步、CloudFront 失效 |
 | [移动应用程序](./mobile.md) | 应用商店 | Expo EAS Build + OTA 更新 |
 | [自托管（Railway）](./railway-template.md) | Railway | 一键模板。在针对 SQLite 更新之前，无法用于新的安装 |
-| [自托管（Docker）](./docker.md) | 任何 Docker 主机 | 一行安装指令；Api（SQLite）+ B1Admin + B1App + Caddy，`./deploy/b1` 升级/备份/回滚 |
+| [自托管（Docker）](./docker.md) | Omarchy 或 Ubuntu 24.04 | 一条命令即可使用 SQLite 安装，附带自动备份，并支持 `sudo b1 update` |
 | [Caddy 自订网域代理](./caddy-proxy.md) | Windows EC2（Elastic IP `3.23.251.61`） | 静态 Caddyfile + WinSW 服务 + 定期映射同步 |
 | FreeShow | 直接下载 | Electron Builder（跨平台二进制文件） |
 

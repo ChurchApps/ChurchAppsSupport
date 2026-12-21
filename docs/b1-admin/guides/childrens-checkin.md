@@ -72,7 +72,9 @@ Now connect everything by installing the check-in app on a tablet.
 
 1. Install the **B1 Checkin app** — see the [Check-In](../attendance/check-in.md) article for download links
 2. Sign in with an account that has the **Checkin** attendance permission (or **Edit Attendance**) — see [Check-In Kiosk Accounts](../settings/roles-permissions.md#check-in-kiosk-accounts)
-3. Select your campus and service time
+3. Set the kiosk's **Admin PIN** when the app asks for it
+4. Select your service
+5. Choose a station mode in the kiosk's [Admin Settings](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations): **Self Check-in** for family kiosks in the lobby, **Assisted Check-in** for a volunteer desk, or **Checkout** for a pickup-only station
 
 See the full [Check-In](../attendance/check-in.md) article for detailed setup steps.
 
@@ -104,7 +106,8 @@ Before Sunday morning, do a test run:
    - The attendance shows up in B1 Admin under **People > Attendance**
    - If using a printer, a name tag prints correctly
    - The child's session in B1 Admin shows the **Checked In** time and **Checked In By** (see [Check-In Details](../attendance/recording-attendance.md#check-in-details))
-5. On a manned station, check the child out and confirm the session now shows **Checked Out** and **Picked Up By**. See [Checking Out](../../b1-checkin/check-in/checking-out.md).
+5. On an Assisted Check-in or Checkout station, check the child out and confirm the session now shows **Checked Out** and **Picked Up By**. See [Checking Out](../../b1-checkin/check-in/checking-out.md).
+6. In B1 Admin, open **People > Attendance** and click **Live Check-in**. Pick the service and confirm the child's room count and the **Pickup history** tab look right. This is where your team will watch rooms, page parents, and print an evacuation roster on Sunday. See [Live Check-in](../attendance/live-check-in.md).
 
 :::tip
 Train your welcome team volunteers on the check-in process before launching. A quick 5-minute walkthrough is usually all that's needed.
@@ -120,4 +123,5 @@ Your children's ministry check-in is ready. Parents can search for their family,
 - [Creating Groups](../groups/creating-groups.md) — manage your children's groups
 - [Attendance Setup](../attendance/setup.md) — configure campuses and services
 - [Check-In](../attendance/check-in.md) — detailed check-in app setup and hardware
+- [Live Check-in](../attendance/live-check-in.md) — supervise rooms and pickups during the service
 - [Tracking Attendance](../attendance/tracking-attendance.md) — view check-in reports

@@ -31,6 +31,8 @@ Wenn Sie zu **Donations > Batches** navigieren, sehen Sie eine Liste Ihrer Stape
 
 Oberhalb der Liste können Sie mit den Jahresschaltflächen nur die Stapel eines Jahres anzeigen oder mit **All** alle. Daneben grenzen die Statusschaltflächen **All**, **Open** und **Closed** die Liste nach Status ein. Die Seite öffnet sich auf **Open**, sodass Sie die Stapel sehen, an denen noch gearbeitet wird; abgeschlossene Stapel erreichen Sie mit einem Klick unter **Closed** oder **All**. Sind alle Stapel geschlossen, weist die Liste darauf hin und verweist auf **All**. Eine Übersichtszeile nennt die Anzahl der Stapel, die Anzahl der Gaben und den Gesamtbetrag der angezeigten Stapel.
 
+Auf einem Telefon wird jeder Stapel als Karte mit beschrifteten Feldern angezeigt (zum Beispiel **Donations** und **Total**), und die Sortierfunktionen der Liste bleiben über den Karten.
+
 ## Einen neuen Stapel anlegen
 
 1. Klicken Sie oben auf der Seite auf **Add Batch**.

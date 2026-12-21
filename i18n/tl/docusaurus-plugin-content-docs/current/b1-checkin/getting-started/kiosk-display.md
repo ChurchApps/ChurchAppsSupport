@@ -49,11 +49,17 @@ Ang idle screen ay isang screensaver na tumatakbo sa [lookup screen](../check-in
 - Lumilitaw sa ibaba ang logo ng simbahan at isang kumikislap na prompt na **Tap to check in**.
 - I-tap kahit saan para alisin ang mga slide at bumalik sa lookup screen.
 
-Hindi lumalabas ang idle screen sa ibang screen, kaya kung may pamilyang umalis habang nag-check in, mananatiling nakikita ang household screen nila. Hindi awtomatikong nire-reset ng kiosk ang check-in na hindi pa tapos; maaaring i-tap ng susunod na pamilya (o ng isang volunteer) ang back arrow para bumalik sa lookup screen. Ang [form ng pagpaparehistro ng bisita](../check-in/looking-up-members.md#registering-as-a-guest) ang eksepsyon: nagsasara ito mismo pagkatapos ng 2 minuto na walang type o tap.
+Hindi lumalabas ang idle screen sa ibang screen. Sa halip, pinoprotektahan ng kiosk ang pamilyang umalis habang nasa proseso ng check-in gamit ang privacy timeout. Tingnan ang [Pag-clear ng Hindi Natapos na Check-In](#clearing-an-unfinished-check-in) sa ibaba. Ang [guest registration form](../check-in/looking-up-members.md#registering-as-a-guest) ang eksepsyon: nagsasara ito mismo pagkatapos ng 2 minuto na walang type o tap.
 
 :::tip
 Gamitin ang idle screen para sa sining ng sermon series, mga paparating na event, o slide na "Welcome -- tap to check in". Ipinapakita ang mga larawan nang full screen, kaya pinakamaganda ang mga landscape na larawang akma sa aspect ratio ng tablet.
 :::
+
+## Pag-clear ng Hindi Natapos na Check-In {#clearing-an-unfinished-check-in}
+
+Sa mga screen ng lookup, household, pagpili ng silid, add guest, scanner, check-in complete, at check-out, binabantayan ng kiosk ang dalawang minutong walang hawak. Sa huling 15 segundo, ipinapakita nito ang **Still here?** -- *Clearing family details in 15 seconds.* -- at ang pag-tap kahit saan (**Tap to continue**) ay nagpapanatili sa screen. Kung walang mag-tap, binubura ng kiosk ang detalye ng pamilya at bumabalik sa start screen para sa [station mode](./admin-settings.md#self-service-and-manned-stations) nito: ang lookup screen, o ang check-out keypad sa isang Checkout station. Walang na-check in o na-check out kapag natapos ang timer.
+
+Built in ang timeout na ito at gumagana kahit naka-on o naka-off ang idle screen.
 
 ## Kailan Nagkakabisa ang mga Pagbabago sa Itsura {#when-appearance-changes-take-effect}
 

@@ -68,6 +68,10 @@ Nagbibigay ang report na ito ng detalyadong impormasyon, na kapaki-pakinabang pa
 Gamitin ang Attendance Trend report para sa pangkalahatang overview, at ang Daily Group Attendance report kapag kailangan mong tingnan nang mas malalim ang mga partikular na petsa.
 :::
 
+:::info
+Mayroon ding tab na **Engagement** ang view na **All years** na naghahambing ng isang panahon sa nauna rito, kabilang ang mga unang beses na bisitang bumalik at mga taong huminto sa pagdalo. Tingnan ang [Engagement Report](./engagement-report.md).
+:::
+
 ## Mga Praktikal na Gamit {#practical-uses}
 
 - **Pagpaplano** -- Gamitin ang mga attendance trend para planuhin ang upuan, staffing, at mga resources para sa mga darating na serbisyo.
