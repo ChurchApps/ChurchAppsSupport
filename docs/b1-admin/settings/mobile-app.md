@@ -162,6 +162,8 @@ Both are off by default. A section only appears for members who are signed in an
 
 ### Verse of the Day {#verse-of-the-day}
 
+Turn on **Show the Verse of the Day over a picture on Home** to put a picture behind the verse on the app's [Home screen](/docs/b1-church/getting-started/navigating#home), with the verse in white on top. The picture changes every day to go with the verse. It is off by default, which shows the verse as plain text, and it only matters if your app has a Verse of the Day tab. If the picture can't load, members see the plain text.
+
 Turn on **Add church name to shared Verse of the Day images** to put your church's name along the bottom of the [Verse of the Day](/docs/b1-church/content/verse-of-the-day) picture whenever someone shares or downloads it from the app or your website. It is off by default.
 
 Click **Save** to apply.
