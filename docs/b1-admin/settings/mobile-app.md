@@ -77,6 +77,8 @@ Keep your tab count manageable. Three to five tabs works well for most churches.
 
 Click **Reset to Defaults** to put the standard colors back in the form, then click **Save** to keep them. B1 Admin's own **Custom** theme also uses the light-mode **Primary** color -- see [Managing Your Profile](../profile/managing-profile.md). The B1 Checkin kiosk always uses the **Light Mode** colors -- see [Kiosk Display](../../b1-checkin/getting-started/kiosk-display.md#colors).
 
+To style the member app beyond these colors, expand **App CSS**, type your CSS, and click **Save**. It applies only inside the member app, not on your website or the check-in kiosk. Your website's **Custom CSS** (under **Website > Appearance**) does not apply in the app, so app styles belong here. Start each rule with `.mobileAppRoot` (for example `.mobileAppRoot h1 { font-family: Georgia, serif; }`). Clear the box and click **Save** to remove it. **Reset to Defaults** does not clear it.
+
 ## Sharing the Install Link {#sharing-the-install-link}
 
 The **Member portal** page (`/mobile/b1-mobile`) opens with an **Install link** box that holds your church's app install page link. Members open it on their phone to get the app.
