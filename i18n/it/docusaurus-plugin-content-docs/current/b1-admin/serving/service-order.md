@@ -57,7 +57,7 @@ Puoi aggiungere i canti direttamente dalla tua libreria [Canti](./songs.md). Que
 
 ### Copiare da un piano precedente {#copying-from-a-previous-plan}
 
-Per riutilizzare un ordine del servizio già costruito, fai clic su **Copia dal piano precedente** nella pagina **Ordine del servizio**, scegli uno dei piani precedenti dello stesso ministero e fai clic su **Copia**. Le sue sezioni e i suoi elementi vengono aggiunti dopo quelli che questo piano ha già; il piano precedente non viene modificato.
+Per riutilizzare un ordine del servizio già costruito, fai clic su **Copia dal piano precedente** nella pagina **Ordine del servizio**, scegli uno dei piani precedenti dello stesso ministero e fai clic su **Copia**. Prima di copiare, la finestra elenca le sezioni e gli elementi del piano precedente così puoi verificare di aver scelto quello giusto. Posizioni e orari di culto vengono riportati solo quando il loro nome corrisponde esattamente a una posizione o a un orario di culto di questo piano; quelli che non corrispondono sono elencati in arancione sotto **Non corrispondenti**, e dovrai impostarli tu sugli elementi copiati. Le sue sezioni e i suoi elementi vengono aggiunti dopo quelli che questo piano ha già; il piano precedente non viene modificato.
 
 ### Importare più elementi da un fornitore esterno {#importing-multiple-items-from-an-external-provider}
 
@@ -112,6 +112,19 @@ Fai clic su **Chiudi** per tornare all'ordine del servizio. È la stessa vista c
 
 Trascina gli elementi dalla maniglia a sinistra di ogni riga per cambiarne l'ordine: rilascia sulla linea blu nel punto in cui vuoi che l'elemento venga collocato, oppure sull'intestazione di una sezione per spostarlo dentro quella sezione. La sequenza mostrata sullo schermo è l'ordine che il tuo team seguirà durante il servizio.
 
+Se sposti o modifichi qualcosa per sbaglio, fai clic su **Annulla** accanto all'intestazione **Ordine del servizio** per riportare l'ordine com'era prima della tua ultima modifica. Se qualcun altro ha modificato lo stesso elemento mentre avevi aperta la pagina, B1 mostra "Questo elemento è cambiato. Controlla l'ordine aggiornato prima di modificarlo." e ricarica l'ordine invece di sovrascrivere la sua modifica.
+
+### Modifica rapida {#quick-edit}
+
+Per apportare piccole modifiche senza aprire la finestra di modifica completa, fai clic sulla durata di un elemento (sottolineata con dei puntini sulla destra della riga). Si apre una barra sotto l'elemento con:
+
+- **Minuti** e **Secondi** -- la durata dell'elemento.
+- **Posizione predefinita** -- la [posizione collegata all'elemento](#linking-an-item-to-a-position), oppure **—** per nessuna.
+- **Tonalità** -- per un canto, passa a un'altra tonalità dello stesso arrangiamento.
+- **Inserisci sotto**, **Sposta su** e **Sposta giù** -- aggiungono un elemento dopo questo, o lo spostano di un posto senza trascinare (comodo su un telefono).
+
+Fai clic su **Salva** per conservare le modifiche, oppure **Annulla** (o premi Esc) per chiudere la barra.
+
 ## Modificare una sezione di lezione {#editing-a-lesson-section}
 
 Le sezioni di lezione e di curriculum (ad esempio "Gruppo grande" o "Coinvolgimento 1") contengono le proprie righe di copione, diapositive e video. Per cambiare ciò che contengono, fai clic sulla sezione nell'ordine del servizio. La sezione si apre mostrando tutto ciò che contiene: le righe parlate e di istruzione compaiono come testo completo contrassegnato con **Dire**, **Fare** o **Nota**, mentre diapositive e video compaiono con una miniatura.
@@ -130,6 +143,7 @@ I volontari assegnati a un elemento compaiono accanto ad esso nell'ordine del se
 
 Ogni elemento e ogni sezione mostra quanto dura e quando inizia:
 
+- Accanto all'intestazione **Ordine del servizio**, B1 mostra la durata totale dell'ordine e, per l'orario di culto selezionato, l'ora di **Fine prevista**. Quando l'orario di culto ha un orario di fine, vedi anche quanto tempo **rimane** o, in rosso, di quanto l'ordine **sfora**.
 - Se il piano ha degli orari del servizio, sopra l'ordine del servizio compare un elenco **Visualizza come**. Con un orario del servizio selezionato (il primo viene selezionato per te), la colonna a sinistra mostra l'**orario effettivo** in cui ciascun elemento inizia in quel servizio (ad esempio, 9:14). Scegli **Tempi di esecuzione** per vedere invece il tempo trascorso dall'inizio del servizio, che è anche ciò che la colonna mostra quando il piano non ha orari del servizio.
 - Le intestazioni delle sezioni sommano la durata di tutto ciò che contengono.
 - I canti e gli elementi personalizzati contribuiscono a questa scaletta una volta che inserisci **Minuti**/**Secondi** nella schermata di modifica dell'elemento.
@@ -168,7 +182,7 @@ Se il tuo piano ha più di un orario del servizio (ad esempio, un servizio alle 
 4. Deseleziona i servizi in cui l'elemento deve essere saltato.
 5. Fai clic su **Salva**.
 
-Per impostazione predefinita, ogni elemento è incluso in ogni servizio. Quando stampi il piano, ogni servizio ha la sua colonna degli orari, e un elemento escluso da un servizio mostra un trattino in quella colonna al posto dell'orario di inizio.
+Per impostazione predefinita, ogni elemento è incluso in ogni servizio. Un elemento escluso da alcuni servizi mostra un'etichetta sulla sua riga, come **Solo 9:00 AM**, oppure **Escluso da tutti i servizi** se tutte le caselle sono deselezionate, e i tempi di ciascun servizio lo saltano. Quando stampi il piano, ogni servizio ha la sua colonna degli orari, e un elemento escluso da un servizio mostra un trattino in quella colonna al posto dell'orario di inizio.
 
 :::tip
 La sezione **Includi nei servizi** compare solo quando il piano ha più di un orario del servizio. Se vedi un solo servizio, fai clic su **Aggiungi orario** sotto **Orari** nella pagina del piano per aggiungere prima gli altri servizi.

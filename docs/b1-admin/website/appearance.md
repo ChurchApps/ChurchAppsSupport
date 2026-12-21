@@ -31,7 +31,7 @@ If your church has more than one website, use the site switcher in the header to
 ## Color Palette {#color-palette}
 
 1. Click **Color Palette** in the Style Settings panel.
-2. Under **Color Values** you will see the five **Base Colors** -- **Light** (lightest shade, for section backgrounds), **Light Accent** (soft accent for subtle backgrounds), **Accent** (main accent for buttons and highlights), **Dark Accent** (deep accent for headings and links), and **Dark** (darkest shade, for body text) -- and the **Semantic Colors**: **Primary** (primary buttons and links), **Secondary**, **Success**, **Warning**, and **Error**. The base colors are the swatches offered everywhere in the page editor; the semantic colors drive the **Button Link** element's **Color** choices and status messages.
+2. Under **Color Values** you will see the five **Base Colors** -- **Light** (lightest shade, for section backgrounds), **Light Accent** (soft accent for subtle backgrounds), **Accent** (main accent for buttons and highlights), **Dark Accent** (deep accent for headings and links), and **Dark** (darkest shade, for body text) -- and the **Semantic Colors**: **Primary** (primary buttons and links), **Secondary**, **Success**, **Warning**, and **Error**. The base colors are the swatches offered everywhere in the page editor; the semantic colors drive the **Button Link** element's **Color** choices and status messages. **Primary** also colors the built-in buttons on your public site and embedded pages (for example the buttons on donation, registration, and sign-up forms); with no Primary saved, they use your **Accent** color.
 3. Click any color swatch to open the color picker. Drag the selector or enter a hex value to choose your color.
 4. The **Color Combinations Preview** shows every pairing of your base colors as background and text, so you can see which ones read well together.
 5. Use **Suggested Palettes** (sixteen ready-made schemes, **Palette 1** through **Palette 16**) to start from a pre-designed color scheme. Clicking a palette only loads its five base colors into the editor; your semantic colors are kept.
@@ -86,7 +86,7 @@ Site widgets appear on every page of your site, floating above the page content:
 - **Launcher** -- A floating button that opens a quick-access menu, for example links to give, check in, or view the bulletin.
 
 1. Find the **Announcement & widgets** card below the Style Settings.
-2. For the **Announcement Bar**, check **Enabled** and fill in the **Text**, an optional **Link URL** and **Link Text**, and the **Background Color** and **Text Color**. Set a **Start Date** and **End Date** to show the bar only during that window.
+2. For the **Announcement Bar**, check **Enabled** and fill in the **Text**, an optional **Link URL** and **Link Text**, and the **Background Color** and **Text Color**. Set a **Start Date** and **End Date** to show the bar only during that window. Check **Scroll the text across the bar** to keep the bar to one line and move the message (and its link) across it from right to left. The scrolling pauses while a visitor hovers over the bar, presses on it, or tabs to its link, and visitors whose device is set to reduce motion see the regular wrapped bar instead.
 3. For the **Launcher**, check **Enabled**, then click **Add Action** for each link (up to five) and give it a **Label**, a **URL**, and an **Icon**. Choose its **Position** (bottom right or bottom left) and its **Color**.
 4. Click **Save**.
 
@@ -103,7 +103,7 @@ The **Redirects & analytics** card (below the Style Settings) holds two unrelate
 
 1. Click **CSS & Javascript** in the Style Settings panel.
 2. Add **Custom CSS** to override default styles for advanced customization.
-3. Add **Custom HTML** for tracking codes or other scripts.
+3. Add **Custom HTML** for tracking codes or other scripts. These scripts also load in your church's member app. For example, if you add Logos RefTagger here, Bible references in [News](/docs/b1-church/content/news) posts opened in the app are tagged too.
 4. Use the **Common CSS Examples** and **Common JavaScript Examples** sections for ready-made snippets, then click **Save Changes**.
 
 :::warning

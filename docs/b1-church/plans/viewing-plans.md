@@ -50,7 +50,7 @@ Your church may send **reminders** before the services you are scheduled for, by
 
 ## Accepting Several Requests at Once
 
-When more than one assignment is waiting in **Needs your reply**, an **Accept all** link appears at the top of that section. Tap it to accept every waiting request in one step. If any of them can't be accepted, those stay in the list with a note such as "Accepted 2 of 3. The rest still need your reply; try again."
+When more than one assignment is waiting in **Needs your reply**, an **Accept all** link appears at the top of that section. Tap it to accept every waiting request in one step. Before accepting, B1 checks each request against your schedule and skips any that are on a date you've blocked out, past the plan's signup deadline, or at the same time as something you've already accepted (including another request accepted in the same step). Skipped requests stay in the list with a note such as "Accepted 2 of 3. Review the remaining requests individually.", followed by one line per request saying why (**Blocked out**, **The signup deadline has passed.**, or **Overlaps another assignment**). If B1 can't check your schedule, nothing is accepted and you see "Unable to check your schedule. Please try again."
 
 ## Scheduling Preferences {#scheduling-preferences}
 
@@ -108,7 +108,7 @@ If you give a reason, it is added to the notification your ministry leaders get 
 
 ## Accepting a Declined Assignment {#accepting-a-declined-assignment}
 
-Changed your mind after declining? Open the plan; under your position, which shows a **Declined** badge, tap **Accept**. Your status changes back to **Accepted**.
+Changed your mind after declining? Open the plan; under your position, which shows a **Declined** badge, tap **Accept**. Your status changes back to **Accepted**, as long as the position still has an open spot. If the team leader has already filled your place, you see "This position is no longer available. Please contact the team leader." and stay **Declined**. The same applies to the **Accept** button in a reminder email.
 
 The **Decline** and **Accept** links are only available until your service time is over -- after that, your assignment can no longer be changed from the plan page.
 

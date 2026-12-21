@@ -13,7 +13,7 @@ A página **Pessoas** exibe o diretório da sua igreja como uma lista pesquisáv
 
 ## Vídeo de treinamento
 
-<YouTube id="7Y-tN9RmnDQ" title="Searching People and Building Lists in B1" next="Custom Fields, Bulk Editing, and Exporting in B1" nextUrl="/docs/b1-admin/settings/custom-fields" />
+<YouTube id="-hl-gpqbYLk" title="Searching People and Building Lists in B1" next="Custom Fields, Bulk Editing, and Exporting in B1" nextUrl="/docs/b1-admin/settings/custom-fields" />
 
 <div class="prereqs">
 <h4>Antes de começar</h4>

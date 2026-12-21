@@ -108,8 +108,8 @@ When people check in at a [B1 Checkin kiosk](check-in.md) or through [self check
 |--------|---------------|
 | **Checked In** | The time the person checked in. Always shown. |
 | **Checked In By** | The adult who checked the family in. At the kiosk this is the adult whose name or phone number was looked up; for self check-in it is the member who was signed in. Blank when no clear adult did the lookup (for example, when a child's name was searched). |
-| **Checked Out** | The time the child was checked out at a manned kiosk station. |
-| **Picked Up By** | The name chosen on the kiosk's check-out screen. A staff override of a not-authorized pickup shows as "OVERRIDE:" followed by the name. |
+| **Checked Out** | The time the child was checked out at an Assisted Check-in or Checkout kiosk station. |
+| **Picked Up By** | The name chosen on the kiosk's check-out screen. A staff override of a not-authorized pickup shows as "OVERRIDE:" followed by the name and, in brackets, the station or staff account ID that recorded it. |
 
 **Checked In By**, **Checked Out**, and **Picked Up By** only appear once at least one person in the session has a value. People marked present by hand show a dash.
 

@@ -27,7 +27,7 @@ ChurchApps 시작은 계정을 만드는 것부터입니다. 과정은 몇 분�
 
 1. 웹 브라우저에서 [B1.church](https://b1.church)에 접속하세요.
 2. **Register** 버튼을 클릭하세요.
-3. **이름**, **성**, **이메일 주소**를 입력하세요. 교회에서 단일 로그인(SSO)을 사용한다면 **Continue with Google** 또는 **Continue with Microsoft**를 클릭해 기존 계정으로 5단계로 바로 넘어갈 수 있습니다.
+3. **이름**, **성**, **이메일 주소**를 입력하세요. 또는 로그인 버튼이 표시되면 **Continue with Google** 또는 **Continue with Microsoft**를 클릭해 기존 계정으로 5단계로 바로 넘어갈 수 있습니다.
 4. 계정의 비밀번호를 만드세요.
 5. 가입 양식을 제출하세요.
 

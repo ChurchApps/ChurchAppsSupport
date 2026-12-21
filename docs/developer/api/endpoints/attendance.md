@@ -95,6 +95,7 @@ Provides read-only aggregate views of attendance data for reporting and display.
 | GET | `/groups?serviceId=&week=` | JWT | Attendance.View | Load group attendance for a service on a given week |
 | GET | `/groupsummary?weeks=` | JWT | Attendance.View Summary | Per-group attendance summary over sessions dated in the last `weeks` weeks (default 13, minimum 1): `[{ groupId, sessionCount, totalVisits, averageAttendance, lastSessionDate }]`. `averageAttendance` is visits per session, rounded to one decimal. Groups with no session in the window are left out |
 | GET | `/sessionStatus?serviceTimeId=&date=` | JWT | Attendance.View | For every group assigned to the service time, return `{ groupId, sessionId, attendanceCount }` for that date (`date` is `YYYY-MM-DD`; `sessionId` is null when the group has no session). Backs B1Admin's **Who Still Needs Attendance** dialog |
+| GET | `/engagement?start=&end=` | JWT | Attendance.View and People.View | Engagement summary for a date range (`start`/`end` are `YYYY-MM-DD`, both inclusive), compared with the equal-length period just before it. Returns `{ dates, people, groups, ministries, hasServing, households: { first, returned }, weeks }`. Volunteer data (`ministries`, each person's `volunteer` flag) is only filled when the caller also has Plans.Edit; otherwise `hasServing` is `false` and `volunteer` is `null`. A missing or invalid date, or a range outside 1–366 days, returns `400`; missing permissions return `403`. Backs B1Admin's **Engagement** tab |
 | GET | `/search?campusId=&serviceId=&serviceTimeId=&groupId=&startDate=&endDate=` | JWT | Attendance.View | Search attendance records with filters (campus, service, service time, group, date range) |
 
 ### Example: Attendance Trend
@@ -131,6 +132,8 @@ Base path: `/attendance/visits`
 
 Manages individual visit records (a person attending on a specific date) and provides the check-in workflow.
 
+A B1Checkin tablet registered as a managed station authenticates with a `b1s_` station key instead of a user JWT (see [Managed check-in stations](../../architecture/check-ins.md#managed-check-in-stations)). A station key is accepted only on the kiosk routes its mode allows: `GET /checkin`, `/active`, `/code/:code`, and `/availability`, and `POST /checkin` and `/checkout`. `/station`, `/move`, `/correct`, and the `/attendance/checkin/page` and `/broadcast` routes always reject it.
+
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Attendance.View | List all visits. Filter by `?personId=` |
@@ -141,7 +144,11 @@ Manages individual visit records (a person attending on a specific date) and pro
 | GET | `/:id/guardians` | JWT | Attendance.Checkin or Attendance.Edit | The adults in the household of the visit's person (household members whose role is not `Child`): `[{ personId, name, mobilePhone }]`. Returns `[]` when the visit is not found |
 | POST | `/` | JWT | Attendance.Edit | Create or update visits |
 | POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit or Attendance.Checkin | Submit check-in data. Creates/updates visits and visit sessions, removes stale records. Returns `{ streaks, securityCode }`: `streaks` maps each person ID in `peopleIds` to their number of consecutive weeks attended, up to and including this week, and `securityCode` is the 4-character code for this batch (a re-check-in keeps the code those people already hold today when the request sends it back) |
-| POST | `/checkout` | JWT | Attendance.Edit or Attendance.Checkin | Check out visits. Body: `{ visitIds, checkedOutBy?, checkedOutById? }`. Sets `checkoutTime` to now on each visit and stores who collected them, emits an `attendance.checkout` webhook per visit, and returns the updated visits. An empty `visitIds` returns `[]` |
+| GET | `/availability?serviceId=` | JWT or station key | Attendance.Checkin or Attendance.Edit | Room status for every group scheduled at the service's times: `[{ id, closed, full }]`. `full` is true when the group has a capacity and today's active check-ins across all services reach it. The kiosk room picker polls it every 30 seconds. `400` without `serviceId` |
+| GET | `/station?serviceId=&date=` | JWT | Attendance.View or Attendance.Edit | Live supervision data for one service on one day (`date` is `YYYY-MM-DD`, default today): `{ rooms, times, visits, date, today }`. Each room is `{ id, name, times, closed, capacity, total, volunteers, minVolunteers, volunteerRatio }`, where `total` and `volunteers` count today's active check-ins in that group across all services. `visits` holds every visit for the service that day, checked out or not, newest first, with `id, personId, checkinTime, checkoutTime, checkedOutBy, checkinType` and their `visitSessions`; security codes are never included. Backs B1Admin's **Live Check-in**. `400` without `serviceId` or with a malformed date |
+| POST | `/correct` | JWT | Attendance.Edit | Change the check-in type of an active visit from today. Body: `{ visitId, personId, from, to }`, where `from` and `to` are different values of `member`, `guest`, or `volunteer` (a visit with no type counts as `member`). Returns `{ corrected: true }`. `409` when the visit is no longer active or its type is not `from` |
+| POST | `/move` | JWT | Attendance.Edit | Move an active visit's session to another group at the same service time. Body: `{ personId, visitId, linkId, sessionId, groupId }` (`linkId` is the visitSession id). Runs the capacity and ratio gate for the destination only (warn-mode ratio warnings are not acknowledged, so they refuse the move), then re-points the visitSession at the destination group's session for today, creating it if needed. The visit and its security code are unchanged. Returns `{ moved: true }`. `400` when the destination group is not scheduled at that service time; `409` when the visit is gone, the person is already in that group, or the gate refuses |
+| POST | `/checkout` | JWT | Attendance.Edit or Attendance.Checkin | Check out visits. Body: `{ visitIds, checkedOutBy?, checkedOutById? }`. Sets `checkoutTime` to now on each visit and stores who collected them (a `checkedOutBy` that starts with `OVERRIDE: ` is cut to its first 210 characters and suffixed with ` [station <apiKeyId>]` or ` [staff <userId>]`), emits an `attendance.checkout` webhook per visit, and returns the updated visits. An empty `visitIds` returns `[]` |
 | DELETE | `/:id` | JWT | Attendance.Edit | Delete a visit |
 
 ### Example: Check-in Flow
@@ -208,9 +215,9 @@ Manages the association between visits and sessions (which specific session a pe
 | GET | `/:id` | JWT | Attendance.View | Get a visit session by ID |
 | GET | `/download/:sessionId` | JWT | Attendance.View | Download attendance for a session (returns person names with present/absent status) |
 | POST | `/` | JWT | Attendance.Edit | Create or update visit sessions |
-| POST | `/log` | JWT | Attendance.Edit or Group Leader | Quick-log a person's attendance to a session. Automatically creates visit if needed. Group leaders can log attendance for their own groups |
+| POST | `/log` | JWT | Attendance.Edit or Group Leader | Quick-log a person's attendance to a session. Adds nothing when the person already has a record for that session on any of their visits that day; otherwise creates the visit if needed. Group leaders can log attendance for their own groups |
 | DELETE | `/:id` | JWT | Attendance.Edit | Delete a visit session by ID |
-| DELETE | `/?personId=&sessionId=` | JWT | Attendance.Edit or Group Leader | Remove a person from a session. Deletes the visit session and the parent visit if no sessions remain. Group leaders can remove attendance for their own groups |
+| DELETE | `/?personId=&sessionId=` | JWT | Attendance.Edit or Group Leader | Remove a person from a session. Deletes every visit session the person has for that session (duplicates included) and any of their visits left with no sessions. Group leaders can remove attendance for their own groups |
 
 ### Example: Quick-Log Attendance
 
@@ -262,7 +269,7 @@ Authorization: Bearer <token>
 
 Base path: `/attendance/checkin`
 
-Support routes for check-in stations: the church settings a kiosk needs, and text messages to the adults of checked-in people. Texts are sent through the church's texting provider to the mobile phone of each adult in the person's household (household members whose role is not `Child`). Adults with no mobile phone or who have opted out of texts are skipped, a number shared by several adults is texted once, and one request reaches at most 500 numbers. Each send is saved as a sent text with per-recipient delivery logs. See [Check-Ins](../../architecture/check-ins.md) for how check-in fits together.
+Support routes for check-in: the church settings a kiosk needs, and text messages to the adults of checked-in people. The texting routes are called from B1Admin's **Live Check-in** (page parent, emergency broadcast); the B1Checkin kiosk no longer sends texts, and station keys can only call `GET /settings`. Texts are sent through the church's texting provider to the mobile phone of each adult in the person's household (household members whose role is not `Child`). Adults with no mobile phone or who have opted out of texts are skipped, a number shared by several adults is texted once, and one request reaches at most 500 numbers. Each send is saved as a sent text with per-recipient delivery logs. See [Check-Ins](../../architecture/check-ins.md) for how check-in fits together.
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|

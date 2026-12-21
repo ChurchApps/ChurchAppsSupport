@@ -133,12 +133,12 @@ Caminho base: `/content/pageHistory`
 
 Caminho base: `/content/posts`
 
-Os posts do blog são linhas independentes: `title`, `slug` (único por igreja), `excerpt`, `content` (corpo em markdown), `authorId`, `photoUrl`, `publishDate`, `category` e `tags`. Um post é publicado assim que `publishDate` está definido e no passado. Os endpoints de leitura enriquecem cada post com `authorName`, resolvido a partir de `authorId`. Veja [Arquitetura do construtor de sites](../../architecture/website-builder.md#blog).
+Os posts do blog são linhas independentes: `title`, `slug` (único por igreja), `excerpt`, `content` (corpo em markdown), `authorId`, `photoUrl`, `publishDate`, `category` e `tags`. `category` é ajustado removendo espaços do início e do fim quando um post é salvo. Um post é publicado assim que `publishDate` está definido e no passado. Os endpoints de leitura enriquecem cada post com `authorName`, resolvido a partir de `authorId`. Veja [Arquitetura do construtor de sites](../../architecture/website-builder.md#blog).
 
 | Método | Caminho | Autenticação | Permissão | Descrição |
 |--------|---------|--------------|-----------|-----------|
-| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | Lista os posts publicados, paginados (máximo de 50 por página) |
-| GET | `/public/:churchId/categories` | Public | — | Categorias distintas entre os posts publicados |
+| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | Lista os posts publicados, paginados (máximo de 50 por página). Repita `category` (`?category=A&category=B`, até 50) para retornar posts em qualquer uma das categorias listadas; a correspondência ignora espaços no início e no fim |
+| GET | `/public/:churchId/categories` | Public | — | Categorias distintas entre os posts publicados, sem espaços extras e em ordem alfabética |
 | GET | `/public/:churchId/slug/:slug` | Public | — | Obtém um post publicado pelo slug |
 | GET | `/rss/:churchId?siteUrl=` | Public | — | Feed RSS 2.0 dos posts publicados (os links são montados como `{siteUrl}/blog/{slug}`) |
 | GET | `/:id` | JWT | — | Obtém um post pelo ID |

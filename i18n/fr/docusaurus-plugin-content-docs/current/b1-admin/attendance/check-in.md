@@ -33,8 +33,10 @@ L'application B1 Checkin se connecte à votre configuration de présences dans B
    - **Tablettes Android/Samsung :** [Google Play Store](https://play.google.com/store/apps/details?id=church.b1.checkin)
    - **Tablettes Amazon Fire :** [Amazon App Store](https://www.amazon.com/Live-Church-Solutions-B1-Check-In/dp/B0FW5HKRB5/)
 3. **Connectez-vous à l'application B1 Checkin** avec un compte disposant de l'autorisation de présence **Checkin** (ou **Modifier les présences**). Voir [Comptes kiosque d'enregistrement](../settings/roles-permissions.md#check-in-kiosk-accounts).
-4. **Sélectionnez le campus et l'horaire de service** pour le rassemblement en cours.
-5. Les membres peuvent maintenant rechercher leur nom sur l'appareil et s'enregistrer.
+4. **Définissez un NIP d'administration.** Après avoir choisi l'église, la borne demande un NIP de 4 à 6 chiffres qui protège ses paramètres. Voir [Paramètres d'administration et NIP de la borne](../../b1-checkin/getting-started/admin-settings.md#protecting-the-kiosk-with-a-pin).
+5. **Sélectionnez le service** pour le rassemblement en cours.
+6. **Choisissez le mode de poste** dans les paramètres d'administration de la borne : **Enregistrement autonome** pour les familles, **Enregistrement assisté** pour un poste de bénévole qui gère aussi les récupérations, ou **Sortie** pour un poste de récupération seulement. Voir [Modes de poste](#station-modes) ci-dessous.
+7. Les membres peuvent maintenant rechercher leur nom sur l'appareil et s'enregistrer.
 
 :::tip
 Placez les appareils d'enregistrement dans des endroits visibles et faciles d'accès, comme les entrées du hall ou les bureaux d'accueil. Une brève annonce pendant les services aide les membres à savoir que cette option est disponible.
@@ -43,6 +45,20 @@ Placez les appareils d'enregistrement dans des endroits visibles et faciles d'ac
 :::tip
 Si votre église compte plusieurs campus, vous devrez répéter la configuration pour chaque campus dans [Configuration des présences](setup.md). Chaque appareil d'enregistrement peut être configuré pour un campus différent.
 :::
+
+## Modes de poste et postes gérés {#station-modes}
+
+Chaque tablette fonctionne selon l'un de trois modes, choisis dans les [paramètres d'administration](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations) de la borne :
+
+| Mode | Utilisation |
+|------|------------|
+| **Enregistrement autonome** | Les familles recherchent ou numérisent leur nom, choisissent les salles et impriment leurs propres étiquettes. |
+| **Enregistrement assisté** | Un bénévole aide les familles à s'enregistrer, tient une liste d'attente pendant une panne, et gère les récupérations et les réimpressions d'étiquettes. |
+| **Sortie** | Un poste de récupération. Les bénévoles saisissent ou numérisent le code de récupération, ou recherchent par nom, et le poste revient au clavier de codes après chaque récupération. |
+
+Par défaut, une tablette reste connectée avec le compte du membre du personnel qui s'est connecté. Une personne ayant **Modifier les paramètres de l'église** peut plutôt **enregistrer** la tablette comme poste géré depuis ses paramètres d'administration. Un poste enregistré remplace la connexion du membre du personnel par sa propre connexion d'appareil. Cette connexion ne porte pas les autorisations du membre du personnel : elle ne peut effectuer que les tâches de la borne permises par son mode (recherche de familles, enregistrement, ajout d'invités et récupérations), et non modifier des profils, envoyer des textos ou ouvrir la page Pointage en direct. Son nom et son mode sont alors gérés, et son accès révoqué, depuis l'onglet **Postes** de [Pointage en direct](live-check-in.md#stations). Voir [Enregistrer un poste géré](../../b1-checkin/getting-started/admin-settings.md#registering-a-managed-station).
+
+Pendant un service, le personnel supervise les salles, appelle les parents et envoie la diffusion d'urgence depuis [Pointage en direct](live-check-in.md) dans B1 Admin.
 
 ## Matériel recommandé {#recommended-hardware}
 

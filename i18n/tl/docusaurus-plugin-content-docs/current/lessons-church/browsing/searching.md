@@ -20,19 +20,32 @@ Kapag alam mo kung anong paksa ang gusto mong ituro ngunit hindi ka sigurado kun
 
 ## Paano Maghanap
 
-1. I-click ang kahon na **Search...** sa header sa itaas ng anumang pahina ng Lessons.church. Sa telepono, i-tap ang search icon.
-2. Mag-type ng kahit dalawang karakter ng keyword o parirala (halimbawa, "forgiveness," "David and Goliath," o "prayer"). Hanggang walong tumutugmang resulta ang lalabas sa listahan sa ilalim ng box habang nagta-type ka -- i-click ang isa para direktang pumunta rito.
-3. Pindutin ang **Enter**, o i-click ang **View all results**, para buksan ang buong pahina ng resulta ng paghahanap. Ipinapakita nito kung ilan ang nahanap na resulta at inaayos ang mga ito bilang mga card.
+1. Ilagay sa home page ang **Search lessons and studies** box at i-click ang **Search**. Sa ibang pahina, i-click ang search icon sa header para buksan ang kahong **Search...**.
+2. I-type ang keyword o parirala (halimbawa, "forgiveness," "David and Goliath," o "prayer"). Sa header box, hanggang walong tumutugmang resulta ang lalabas sa listahan sa ilalim ng box habang nagta-type ka -- i-click ang isa para direktang pumunta rito.
+3. Pindutin ang **Enter** (o i-click ang **View all results** sa header box) para buksan ang buong pahina ng resulta ng paghahanap.
 
-I-click ang **X** sa loob ng box para burahin ang iyong paghahanap.
+Para mag-browse ng isang age group nang walang keyword, i-click ang link ng edad sa ilalim ng search box ng home page.
 
 ## Paano Gumagana ang Paghahanap
 
 Hinahanap ng paghahanap ang mga pangalan, paglalarawan, kategorya, at age group ng bawat programa, pag-aaral, at aralin sa library ng Lessons.church. Tumutugma rin ito sa simula ng isang salita, kaya ang "bapt" ay makakahanap ng "baptism." Mas mataas ang bigat ng mga tugma sa pangalan, at bahagyang nauuna sa mga aralin ang mga programa at pag-aaral. Hindi kasama sa mga resulta ng paghahanap ang nilalaman mula sa mga external na provider.
 
+Kung kasama sa iyong paghahanap ang pangalan ng isang age group (halimbawa, "preschool prayer"), tanging ang mga resulta ng age group na iyon ang ipinapakita.
+
+## Pag-filter ng Resulta {#filtering-results}
+
+Ang pahina ng resulta ng paghahanap ay may sariling search box, na nagmumungkahi ng tugma habang nagta-type ka, at dalawang filter:
+
+- **Age group** -- **All ages**, o isang age group
+- **Resource type** -- **All resources**, **Programs**, **Studies**, o **Lessons**
+
+Pumili ng filter at i-click ang **Search**. Maaari kang maghanap gamit lamang ang filter, nang walang keyword, para ilista ang lahat ng nasa age group o uri na iyon.
+
 ## Pag-navigate ng mga Resulta
 
-Bawat resulta ay may label na **program**, **study**, o **lesson**, kasama ang age group nito kung may nakatakda. Ipinapakita ng mga pag-aaral kung aling programa ang kinabibilangan nila, at ipinapakita ng mga aralin ang kanilang programa at pag-aaral. Ipinapakita rin ng mga pag-aaral at programa kung ilang aralin ang nilalaman nila, at ang anumang kategorya na kinabibilangan ng pag-aaral ay lumilitaw bilang maliliit na tag. Mag-click sa anumang resulta para direktang pumunta sa pahinang iyon. Ipinapakita ng pahina ng aralin ang buong nilalaman, mga seksyon, tungkulin, at mga nada-download na materyal.
+Ipinapakita ng pahina ang bilang ng nahanap na resulta (halimbawa, **1–20 of 45 results**) at inililista ang mga ito tig-20. Gamitin ang **Next page** at **Previous page** sa ibaba para lumipat sa mga ito.
+
+Ang bawat resulta ay nagpapakita ng larawan, linya ng label na may age group nito, uri nito (**program**, **study**, o **lesson**), at ang program at study na kinabibilangan nito, pagkatapos ay ang pangalan at paglalarawan nito. I-click ang anumang resulta para direktang pumunta sa pahinang iyon. Ipinapakita ng pahina ng aralin ang buong nilalaman, mga seksyon, tungkulin, at mga nada-download na materyal.
 
 ## Kailan Gamitin ang Paghahanap
 

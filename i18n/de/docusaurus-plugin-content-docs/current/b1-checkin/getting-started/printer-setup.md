@@ -42,7 +42,7 @@ Sie können den Bildschirm **Drucker auswählen** jederzeit über das Menü **Ad
 2. Ist eine Kiosk-PIN festgelegt, geben Sie die PIN ein, wenn Sie dazu aufgefordert werden.
 3. Tippen Sie auf dem Bildschirm Admin-Einstellungen auf **Drucker wechseln**.
 
-Sobald ein Drucker ausgewählt ist, können Sie auch auf den kleinen **Statuspunkt des Druckers** am rechten Rand der Kopfzeile tippen (PIN erforderlich, falls festgelegt), um direkt zu diesem Bildschirm zu gelangen.
+Sobald ein Gottesdienst ausgewählt ist, können Sie auch auf den kleinen **Druckerstatus** am rechten Rand der Kopfzeile tippen (PIN erforderlich, falls festgelegt), um direkt zu diesem Bildschirm zu gelangen.
 
 :::info
 Auf einem iPad fragt der erste Suchlauf nach der Berechtigung, Geräte im **lokalen Netzwerk** zu finden. Tippen Sie auf **Erlauben**; ohne diese Berechtigung kann der Suchlauf keine Drucker sehen.
@@ -91,7 +91,9 @@ Prüfen Sie vor dem Speichern Ihrer Auswahl, ob die Verbindung funktioniert:
 
 1. Wählen Sie einen Drucker aus der Liste.
 2. Tippen Sie unten auf dem Bildschirm auf **Testdruck**.
-3. Die App speichert die Auswahl und sendet ein kleines Test-Etikett. Ist der Drucker richtig angeschlossen, druckt er innerhalb weniger Sekunden.
+3. Die App speichert die Auswahl und sendet ein Test-Etikett mit der Aufschrift **B1 Check-in · Test label**. Ist der Drucker richtig angeschlossen, druckt er innerhalb weniger Sekunden. Prüfen Sie, ob der Text auf dem Etikett ausgerichtet und lesbar ist.
+
+Kann das Etikett nicht gesendet werden, erscheint ein Fenster **Etiketten benötigen Aufmerksamkeit**. Prüfen Sie den Drucker und tippen Sie dann auf **Drucken erneut versuchen**, oder tippen Sie auf **Ohne Drucken fortfahren**, um es zu schließen.
 
 Tippen Sie auf **Testdruck**, während **Kein Drucker** ausgewählt ist, zeigt die App den Hinweis **Kein Drucker ausgewählt**.
 
@@ -112,15 +114,21 @@ Wenn Sie mit Ihrer Druckerauswahl zufrieden sind:
 
 Ihre Druckerauswahl bleibt über Neustarts der App erhalten und übersteht das Abmelden. Sie müssen sie nur erneut einrichten, wenn Sie den Drucker wechseln möchten.
 
-## Der Statuspunkt des Druckers
+## Druckerstatus in der Kopfzeile {#the-printer-status-dot}
 
-Sobald ein Drucker ausgewählt ist, sitzt auf jedem Bildschirm des Kiosks ein kleiner Punkt am rechten Rand der Kopfzeile:
+Sobald ein Gottesdienst ausgewählt ist, sitzt auf den Kiosk-Bildschirmen am rechten Rand der Kopfzeile ein kleiner Punkt mit einem kurzen Status:
 
-- **Grün** -- der Drucker meldet, dass er betriebsbereit ist.
-- **Rot** -- der Drucker meldet einen Fehler oder eine fehlgeschlagene Verbindung.
-- **Gelb** -- noch kein Status (etwa weil der Drucker seit dem Start der App nicht geantwortet hat).
+| Status | Punkt | Bedeutung |
+|---|---|---|
+| **Letzter Druck OK** | Grün | Der letzte Etikettendruckauftrag wurde erfolgreich gedruckt. |
+| **Erkannt** | Grün | Der Kiosk hat den ausgewählten Drucker im Netzwerk gefunden. Solange der Suchbildschirm (bzw. an einer Auscheck-Station das Auscheck-Tastenfeld) angezeigt wird, sucht der Kiosk etwa einmal pro Minute nach dem Drucker. |
+| **Nicht erkannt** | Gelb | Die letzte Netzwerkprüfung hat den Drucker unter seiner IP-Adresse nicht gefunden. |
+| **Druckfehler** / **Scan fehlgeschlagen** | Rot | Der Drucker meldete einen Fehler oder die Netzwerkprüfung ist fehlgeschlagen. |
+| **Konfiguriert** | Gelb | Ein Drucker ist ausgewählt, wurde aber noch nicht geprüft oder verwendet. |
+| **Kein Drucker** | Gelb | Auf diesem Tablet ist **Kein Drucker** ausgewählt. |
+| **Web · kein Druck** | Gelb | Der Kiosk läuft in einem Webbrowser, der keine Etiketten drucken kann. |
 
-Tippen Sie auf den Punkt, um die Druckereinstellungen zu öffnen. Wenn keine Etiketten mehr gedruckt werden, beginnen Sie dort; siehe [Etiketten werden nicht gedruckt](./troubleshooting.md#labels-are-not-printing).
+Tippen Sie auf die Anzeige, um die Druckereinstellungen zu öffnen. Sie können den Drucker auch unter [Stationsdiagnose](./admin-settings.md#station-diagnostics) testen. Wenn keine Etiketten mehr gedruckt werden, beginnen Sie dort; siehe [Etiketten werden nicht gedruckt](./troubleshooting.md#labels-are-not-printing).
 
 :::info
 Wenn Sie den Kiosk an einen anderen Ort bringen oder Ihre Netzwerkeinrichtung ändern, öffnen Sie die Druckereinstellungen, um erneut nach Druckern zu suchen und Ihre Auswahl zu aktualisieren.

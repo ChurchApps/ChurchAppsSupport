@@ -95,6 +95,7 @@ Base path: `/attendance/attendancerecords`
 | GET | `/groups?serviceId=&week=` | JWT | Attendance.View | किसी दिए गए सप्ताह में किसी सेवा के लिए समूह उपस्थिति लोड करें |
 | GET | `/groupsummary?weeks=` | JWT | Attendance.View Summary | पिछले `weeks` हफ़्तों में तारीख वाले सत्रों पर हर समूह का उपस्थिति सारांश (डिफ़ॉल्ट 13, न्यूनतम 1): `[{ groupId, sessionCount, totalVisits, averageAttendance, lastSessionDate }]`। `averageAttendance` प्रति सत्र विज़िट है, जो एक दशमलव तक गोल किया जाता है। जिन समूहों का इस अवधि में कोई सत्र नहीं है, वे छोड़ दिए जाते हैं |
 | GET | `/sessionStatus?serviceTimeId=&date=` | JWT | Attendance.View | सेवा समय पर असाइन हर समूह के लिए, उस तारीख का `{ groupId, sessionId, attendanceCount }` लौटाएँ (`date` का प्रारूप `YYYY-MM-DD` है; यदि समूह का कोई सत्र नहीं है तो `sessionId` null होता है)। B1Admin के **Who Still Needs Attendance** डायलॉग को डेटा देता है |
+| GET | `/engagement?start=&end=` | JWT | Attendance.View और People.View | दी गई तारीख सीमा के लिए सहभागिता सारांश (`start`/`end` `YYYY-MM-DD` हैं, दोनों समावेशी), ठीक उतनी ही लंबी पिछली अवधि से तुलना करते हुए। लौटाता है `{ dates, people, groups, ministries, hasServing, households: { first, returned }, weeks }`। स्वयंसेवक डेटा (`ministries`, हर व्यक्ति का `volunteer` फ़्लैग) तभी भरा जाता है जब कॉलर के पास Plans.Edit भी हो; अन्यथा `hasServing` `false` और `volunteer` `null` होता है। गायब या अमान्य तारीख, या 1–366 दिनों के बाहर की सीमा, `400` लौटाती है; अनुमतियाँ न होने पर `403`। B1Admin के **Engagement** टैब को सहायता देता है |
 | GET | `/search?campusId=&serviceId=&serviceTimeId=&groupId=&startDate=&endDate=` | JWT | Attendance.View | फ़िल्टर (कैंपस, सेवा, सेवा समय, समूह, तारीख सीमा) के साथ उपस्थिति रिकॉर्ड खोजें |
 
 ### उदाहरण: उपस्थिति रुझान
@@ -131,6 +132,8 @@ Base path: `/attendance/visits`
 
 व्यक्तिगत विज़िट रिकॉर्ड (किसी विशिष्ट तारीख को उपस्थित व्यक्ति) प्रबंधित करता है और चेक-इन कार्यप्रवाह प्रदान करता है।
 
+`b1s_` स्टेशन कुंजी से प्रमाणित होता है (उपयोगकर्ता JWT से नहीं), वह B1Checkin टैबलेट जो प्रबंधित स्टेशन के रूप में पंजीकृत है (देखें [प्रबंधित चेक-इन स्टेशन](../../architecture/check-ins.md#managed-check-in-stations))। स्टेशन कुंजी केवल उन किओस्क रूट पर स्वीकार होती है जो उसके मोड द्वारा अनुमत हैं: `GET /checkin`, `/active`, `/code/:code`, और `/availability`, और `POST /checkin` तथा `/checkout`। `/station`, `/move`, `/correct`, और `/attendance/checkin/page` तथा `/broadcast` रूट इसे हमेशा अस्वीकार करते हैं।
+
 | विधि | पथ | प्रमाणीकरण | अनुमति | विवरण |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Attendance.View | सभी विज़िट सूचीबद्ध करें। `?personId=` से फ़िल्टर करें |
@@ -141,7 +144,11 @@ Base path: `/attendance/visits`
 | GET | `/:id/guardians` | JWT | Attendance.Checkin or Attendance.Edit | विज़िट के व्यक्ति के परिवार के वयस्क (वे परिवार के सदस्य जिनकी भूमिका `Child` नहीं है): `[{ personId, name, mobilePhone }]`। विज़िट न मिलने पर `[]` लौटता है |
 | POST | `/` | JWT | Attendance.Edit | विज़िट बनाएँ या अपडेट करें |
 | POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit or Attendance.Checkin | चेक-इन डेटा सबमिट करें। विज़िट और विज़िट सत्र बनाता/अपडेट करता है, और पुराने रिकॉर्ड हटाता है। `{ streaks, securityCode }` लौटाता है: `streaks` `peopleIds` में हर व्यक्ति ID को उनके लगातार उपस्थित हफ़्तों की संख्या से मैप करता है, इस हफ़्ते तक और इसमें शामिल; `securityCode` इस बैच का 4-अक्षर का कोड है (जो लोग आज पहले से कोड रखते हैं और अनुरोध उसे वापस भेजता है तो दोबारा चेक-इन उसी कोड को रखता है) |
-| POST | `/checkout` | JWT | Attendance.Edit or Attendance.Checkin | विज़िट चेक-आउट करें। बॉडी: `{ visitIds, checkedOutBy?, checkedOutById? }`। हर विज़िट पर `checkoutTime` अभी का समय सेट करता है और यह दर्ज करता है कि उन्हें किसने लिया, हर विज़िट के लिए `attendance.checkout` webhook भेजता है, और अपडेट की गई विज़िट लौटाता है। खाली `visitIds` पर `[]` लौटता है |
+| GET | `/availability?serviceId=` | JWT या स्टेशन कुंजी | Attendance.Checkin या Attendance.Edit | सेवा के समय पर निर्धारित हर समूह के लिए कमरे की स्थिति: `[{ id, closed, full }]`। `full` तब true होता है जब समूह की क्षमता हो और सभी सेवाओं में आज के सक्रिय चेक-इन उसे पहुँच जाएँ। किओस्क का कमरा चयनकर्ता हर 30 सेकंड में इसे पोल करता है। `serviceId` के बिना `400` |
+| GET | `/station?serviceId=&date=` | JWT | Attendance.View या Attendance.Edit | एक दिन पर एक सेवा के लिए लाइव निगरानी डेटा (`date` `YYYY-MM-DD` है, डिफ़ॉल्ट आज): `{ rooms, times, visits, date, today }`। हर कमरा `{ id, name, times, closed, capacity, total, volunteers, minVolunteers, volunteerRatio }` है, जहाँ `total` और `volunteers` सभी सेवाओं में उस समूह के आज के सक्रिय चेक-इन गिनते हैं। `visits` में उस दिन की सेवा की हर विज़िट होती है, चेक-आउट हुई हो या नहीं, सबसे नई पहले, `id, personId, checkinTime, checkoutTime, checkedOutBy, checkinType` और उनके `visitSessions` के साथ; सुरक्षा कोड कभी शामिल नहीं होते। B1Admin के **Live Check-in** को सहायता देता है। `serviceId` के बिना या गलत तारीख के साथ `400` |
+| POST | `/correct` | JWT | Attendance.Edit | आज की एक सक्रिय विज़िट का चेक-इन प्रकार बदलें। बॉडी: `{ visitId, personId, from, to }`, जहाँ `from` और `to`, `member`, `guest`, या `volunteer` के अलग-अलग मान हैं (बिना प्रकार की विज़िट `member` मानी जाती है)। `{ corrected: true }` लौटाता है। विज़िट सक्रिय न रहने या उसका प्रकार `from` न होने पर `409` |
+| POST | `/move` | JWT | Attendance.Edit | एक सक्रिय विज़िट के सत्र को उसी सेवा समय पर दूसरे समूह में ले जाएँ। बॉडी: `{ personId, visitId, linkId, sessionId, groupId }` (`linkId` visitSession का id है)। केवल गंतव्य के लिए क्षमता और अनुपात गेट चलाता है (चेतावनी-मोड के अनुपात की चेतावनियाँ स्वीकार नहीं होतीं, इसलिए वे स्थानांतरण रोक देती हैं), फिर visitSession को आज के गंतव्य समूह के सत्र पर फिर से इंगित करता है, ज़रूरत हो तो उसे बनाकर। विज़िट और उसका सुरक्षा कोड नहीं बदलते। `{ moved: true }` लौटाता है। गंतव्य समूह उस सेवा समय पर निर्धारित न हो तो `400`; विज़िट गायब हो, व्यक्ति पहले से उस समूह में हो, या गेट रोक दे तो `409` |
+| POST | `/checkout` | JWT | Attendance.Edit या Attendance.Checkin | विज़िट चेक-आउट करें। बॉडी: `{ visitIds, checkedOutBy?, checkedOutById? }`। हर विज़िट पर `checkoutTime` अभी के समय पर सेट होता है और दर्ज होता है कि उन्हें किसने लिया (`OVERRIDE: ` से शुरू होने वाला `checkedOutBy` अपने पहले 210 अक्षरों तक काटा जाता है और उसके बाद ` [station <apiKeyId>]` या ` [staff <userId>]` जोड़ा जाता है), हर विज़िट के लिए `attendance.checkout` webhook भेजा जाता है, और अपडेट की गई विज़िट लौटाई जाती हैं। खाली `visitIds` पर `[]` लौटता है |
 | DELETE | `/:id` | JWT | Attendance.Edit | विज़िट हटाएँ |
 
 ### उदाहरण: चेक-इन प्रवाह
@@ -208,9 +215,9 @@ Base path: `/attendance/visitsessions`
 | GET | `/:id` | JWT | Attendance.View | ID के आधार पर विज़िट सत्र प्राप्त करें |
 | GET | `/download/:sessionId` | JWT | Attendance.View | किसी सत्र की उपस्थिति डाउनलोड करें (उपस्थित/अनुपस्थित स्थिति के साथ व्यक्तियों के नाम लौटाता है) |
 | POST | `/` | JWT | Attendance.Edit | विज़िट सत्र बनाएँ या अपडेट करें |
-| POST | `/log` | JWT | Attendance.Edit or Group Leader | किसी व्यक्ति की उपस्थिति एक सत्र में त्वरित रूप से लॉग करें। आवश्यकता होने पर स्वचालित रूप से विज़िट बनाता है। समूह लीडर अपने समूहों के लिए उपस्थिति लॉग कर सकते हैं |
+| POST | `/log` | JWT | Attendance.Edit या Group Leader | किसी व्यक्ति की उपस्थिति एक सत्र में त्वरित रूप से लॉग करें। यदि उस दिन उसकी किसी भी विज़िट पर उस सत्र का रिकॉर्ड पहले से है, तो कुछ नहीं जोड़ता; अन्यथा ज़रूरत हो तो विज़िट बनाता है। समूह लीडर अपने समूहों के लिए उपस्थिति लॉग कर सकते हैं |
 | DELETE | `/:id` | JWT | Attendance.Edit | ID के आधार पर विज़िट सत्र हटाएँ |
-| DELETE | `/?personId=&sessionId=` | JWT | Attendance.Edit or Group Leader | किसी व्यक्ति को सत्र से हटाएँ। विज़िट सत्र हटाता है, और यदि कोई सत्र शेष न रहे तो मूल विज़िट भी हटाता है। समूह लीडर अपने समूहों की उपस्थिति हटा सकते हैं |
+| DELETE | `/?personId=&sessionId=` | JWT | Attendance.Edit या Group Leader | किसी व्यक्ति को सत्र से हटाएँ। उस सत्र के लिए व्यक्ति की हर विज़िट सत्र को हटाता है (डुप्लिकेट सहित), और उसकी कोई भी विज़िट जिसमें कोई सत्र न बचे। समूह लीडर अपने समूहों की उपस्थिति हटा सकते हैं |
 
 ### उदाहरण: उपस्थिति त्वरित लॉग करें
 
@@ -262,7 +269,7 @@ Authorization: Bearer <token>
 
 Base path: `/attendance/checkin`
 
-चेक-इन स्टेशनों के लिए सहायक रूट: वे चर्च सेटिंग्स जिनकी किओस्क को ज़रूरत है, और चेक-इन किए गए लोगों के वयस्कों को टेक्स्ट संदेश। टेक्स्ट चर्च के टेक्स्टिंग प्रदाता के माध्यम से, व्यक्ति के परिवार के हर वयस्क (जिनकी भूमिका `Child` नहीं है) के मोबाइल फ़ोन पर भेजे जाते हैं। जिन वयस्कों के पास मोबाइल फ़ोन नहीं है या जिन्होंने टेक्स्ट से opt-out किया है उन्हें छोड़ दिया जाता है, कई वयस्कों द्वारा साझा किया गया नंबर एक बार ही टेक्स्ट होता है, और एक अनुरोध अधिकतम 500 नंबरों तक पहुँचता है। हर भेजा गया संदेश प्रति प्राप्तकर्ता डिलीवरी लॉग के साथ भेजे गए टेक्स्ट के रूप में सहेजा जाता है। देखें कि चेक-इन एक साथ कैसे फ़िट होते हैं: [Check-Ins](../../architecture/check-ins.md)।
+चेक-इन के लिए सहायक रूट: वे चर्च सेटिंग्स जिनकी किओस्क को ज़रूरत है, और चेक-इन किए गए लोगों के वयस्कों को टेक्स्ट संदेश। टेक्स्टिंग रूट B1Admin के **Live Check-in** से बुलाए जाते हैं (page parent, emergency broadcast); B1Checkin किओस्क अब टेक्स्ट नहीं भेजता, और स्टेशन कुंजियाँ केवल `GET /settings` बुला सकती हैं। टेक्स्ट चर्च के टेक्स्टिंग प्रदाता के माध्यम से, व्यक्ति के परिवार के हर वयस्क (जिनकी भूमिका `Child` नहीं है) के मोबाइल फ़ोन पर भेजे जाते हैं। जिन वयस्कों के पास मोबाइल फ़ोन नहीं है या जिन्होंने टेक्स्ट से opt-out किया है उन्हें छोड़ दिया जाता है, कई वयस्कों द्वारा साझा किया गया नंबर एक बार ही टेक्स्ट होता है, और एक अनुरोध अधिकतम 500 नंबरों तक पहुँचता है। हर भेजा गया संदेश प्रति प्राप्तकर्ता डिलीवरी लॉग के साथ भेजे गए टेक्स्ट के रूप में सहेजा जाता है। देखें कि चेक-इन एक साथ कैसे फ़िट होते हैं: [Check-Ins](../../architecture/check-ins.md)।
 
 | विधि | पथ | प्रमाणीकरण | अनुमति | विवरण |
 |--------|------|------|------------|-------------|

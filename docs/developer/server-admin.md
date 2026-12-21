@@ -110,9 +110,13 @@ Church staff ask for approval with the **Request review** button in B1 Admin's S
 
 ## Database Migrations {#database-migrations}
 
-The **Database Migrations** tab has nothing to manage any more. The Api stores its data in SQLite files and upgrades them itself (see [Schema Changes](/docs/developer/api/database#schema-changes)). The tab shows the current environment, an empty table, and **Every module is up to date.**, and **Run Pending Migrations** stays disabled.
+The **Database Migrations** tab has nothing to manage any more. The Api stores its data in SQLite files and upgrades them itself (see [Schema Changes](/docs/developer/api/database#schema-changes)). The tab shows only the note "SQLite databases are upgraded automatically when the server opens them. No manual migration is required."
 
-The text at the top of the tab, which says to run migrations here after a release, no longer applies. `GET /membership/serverHealth/migrations` still answers, with an empty `modules` list. The routes that ran, detected, or recorded migrations have been removed.
+`GET /membership/serverHealth/migrations` still answers, with `storage: "sqlite"` and an empty `modules` list. The routes that ran, detected, or recorded migrations have been removed.
+
+## Delegating Server Admin Access to Connected Apps {#oauth-delegation}
+
+Apps connected through OAuth (such as the [Claude connector](/docs/b1-admin/integrations/claude)) never receive your **Server.Admin** permission by default. When a server admin connects a self-registered app, the B1 Admin consent page adds a **Grant full server admin access** checkbox. Ticking it gives the app all of your permissions in the church plus server-wide admin rights, including changes that affect other churches. Its access tokens last at most 15 minutes, and renewal fails as soon as you lose **Server.Admin**. Only enable it for an app you trust. See [Server Admin Delegation](/docs/developer/api/connected-apps#server-admin-delegation) for the full rules.
 
 ## Related Pages
 

@@ -27,7 +27,7 @@ Der Einstieg in ChurchApps beginnt mit der Erstellung Ihres Kontos. Der Vorgang 
 
 1. Öffnen Sie [B1.church](https://b1.church) in Ihrem Webbrowser.
 2. Klicken Sie auf die Schaltfläche **Registrieren**.
-3. Geben Sie Ihren **Vornamen**, Ihren **Nachnamen** und Ihre **E-Mail-Adresse** ein — oder klicken Sie, falls in Ihrer Kirche Single Sign-on aktiviert ist, auf **Mit Google fortfahren** oder **Mit Microsoft fortfahren**, um direkt zu Schritt 5 zu springen und Ihr bestehendes Konto zu verwenden.
+3. Geben Sie Ihren **Vornamen**, Ihren **Nachnamen** und Ihre **E-Mail-Adresse** ein — oder klicken Sie, wenn die Anmeldeschaltflächen angezeigt werden, auf **Mit Google fortfahren** oder **Mit Microsoft fortfahren**, um direkt zu Schritt 5 zu springen und Ihr bestehendes Konto zu verwenden.
 4. Erstellen Sie ein Passwort für Ihr Konto.
 5. Senden Sie das Registrierungsformular ab.
 

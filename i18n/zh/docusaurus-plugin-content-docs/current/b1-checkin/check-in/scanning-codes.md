@@ -30,7 +30,7 @@ description: "对于已通过 B1 Church 应用在手机上签到的家庭，在 
 ## 扫描签到码
 
 1. 在[查找界面](./looking-up-members.md)上，点击 **Scan code**（扫描代码）（键盘下方的二维码图标）。
-2. 随即打开 **Scan Code**（扫描代码）界面，显示摄像头画面和提示 **Hold the QR code from your phone up to the camera**（将手机上的二维码举到摄像头前）。默认使用**前置**摄像头，以便壁挂式平板正对着使用者；如需切换到后置摄像头，请点击摄像头画面角落的 **flip camera**（切换摄像头）按钮。
+2. 随即打开 **Scan Code**（扫描代码）界面，显示摄像头画面和提示 **Hold the QR code from your phone up to the camera**（将手机上的二维码举到摄像头前）。默认使用**前置**摄像头，以便壁挂式平板正对着使用者（可在[管理员设置](../getting-started/admin-settings.md#the-admin-settings-options)中的 **Scanner camera** 下更改默认值）；如需切换到后置摄像头，请点击摄像头画面角落的 **flip camera**（切换摄像头）按钮。
 3. 将手机稳定地放在距离摄像头几英寸处。平板读取到代码时会振动。
 4. 自助机会显示 **Printing your labels...**（正在打印您的标签……），并列出找到的人员的照片和名字，然后将标签发送到打印机。
 5. 打印完成后，会出现 **Labels sent to printer**（标签已发送到打印机）的消息，自助机返回查找界面，准备为下一个家庭服务。

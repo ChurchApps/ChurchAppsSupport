@@ -80,7 +80,7 @@ Si les dons que vous avez faits ont été enregistrés dans plus d'une devise, v
 Les dons sont traités en toute sécurité par le fournisseur de paiement connecté par votre église. Les moyens de paiement disponibles dépendent de ce fournisseur :
 
 - **Stripe** -- carte de crédit ou de débit (y compris Apple Pay et Google Pay pour les dons ponctuels), ou compte bancaire (ACH aux États-Unis, débit pré-autorisé au Canada).
-- **Kingdom Funding** -- carte de crédit ou de débit, ou compte bancaire (ACH), au choix avec le commutateur **Carte** / **Banque (ACH)**.
+- **Kingdom Funding** -- carte de crédit ou de débit, ou compte bancaire (ACH), au choix avec le commutateur **Carte** / **Banque (ACH)**. Votre église peut appliquer des frais de traitement différents pour les dons bancaires ; les frais proposés à couvrir sont donc mis à jour lorsque vous passez de **Carte** à **Banque (ACH)**.
 - **Paystack** (églises d'Afrique) -- cartes locales, argent mobile et virement bancaire, dans votre devise locale ; le paiement se termine dans une fenêtre Paystack sécurisée.
 - **PayPal et Venmo** -- les églises qui avaient déjà configuré PayPal affichent ici des boutons **PayPal** et **Venmo** au-dessus des champs de carte pour les dons ponctuels. Les dons récurrents utilisent les champs de carte.
 

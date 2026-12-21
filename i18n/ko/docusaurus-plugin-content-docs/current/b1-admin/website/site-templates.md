@@ -24,16 +24,23 @@ description: "B1 교회 웹사이트를 빠르게 만드세요. 사이트 템플
 
 1. [점프 메뉴](../introduction.md#getting-around-with-the-jump-menu)(왼쪽 상단의 검색창)를 열고 **Website**(웹사이트)를 펼친 다음 **Pages**(페이지)를 클릭하세요.
 2. **Start From a Template**(템플릿으로 시작)을 클릭하세요(**Add Page**(페이지 추가) 옆에 있습니다). **Start From a Template** 대화상자에는 각 템플릿이 템플릿 색상으로 된 홈 페이지 미리 보기, 한 줄 설명, 만들어질 페이지 수와 함께 나열됩니다.
-3. 템플릿을 클릭하면 세부 보기가 열립니다. 이 템플릿이 만들 모든 페이지의 미리 보기가 나타납니다. 같은 경로(예: 기존 `/about`)에 이미 페이지가 있다면 **Already exists**(이미 있음)로 표시되며, *Pages you already have are left untouched.*(이미 있는 페이지는 그대로 둡니다.)라는 문구가 나타납니다. 미리 보기 아래에는 *These links will be added to your navigation menu.*(다음 링크가 탐색 메뉴에 추가됩니다.)와 함께 사이트에 새로 추가될 탐색 링크가 나열됩니다.
-4. **Create Site**(사이트 만들기)를 클릭하세요. 작업하는 동안 대화상자에 **Creating Home...**(홈 만드는 중...), **Creating About Us...**(About Us 만드는 중...) 등이 표시됩니다. 다른 템플릿을 고르려면 **Back**(뒤로)을, 아무것도 만들지 않고 나가려면 **Cancel**(취소)을 클릭하세요.
-5. 끝나면 가장 먼저 만들어진 페이지가 미리 보기 화면으로 열립니다. **Edit Content**(콘텐츠 편집)를 클릭하여 자리 표시자 문구와 사진을 바꾸기 시작하세요.
+3. 템플릿을 클릭하면 세부 보기가 열립니다. 그 템플릿의 페이지 버튼(**Home**, **About Us** 등)을 클릭하여 해당 페이지를 미리 보고, **Desktop** 또는 **Phone**을 클릭하여 넓은 화면에서 어떻게 보이는지, 또는 휴대폰에서 열이 어떻게 쌓이는지 확인하세요. 템플릿의 제목 글꼴과 본문 글꼴은 이 버튼들 옆에 표시됩니다. 미리 보기는 예시 콘텐츠를 사용하며(*Preview uses sample content. Review times, address, events and photos before sharing your pages.*), 사이트에 이미 저장된 색상 팔레트가 있으면 *Your current site colors and fonts will be kept.*라는 안내가 나타납니다. 같은 경로(예: 기존 `/about`)에 이미 페이지가 있다면 **Already exists**로 표시되고 *Pages you already have are left untouched.*라는 안내가 나타납니다. 미리 보기 아래에는 *These links will be added to your navigation menu.*와 함께 사이트에 새로 추가될 탐색 링크가 나열됩니다.
+4. 여섯 가지 [웹사이트 컬렉션](#website-collections) 중 하나를 고르는 경우, 사이트를 만들기 전에 **Events calendar**를 고를 수도 있습니다(아래 참조).
+5. **Create Site**를 클릭하세요. 작업하는 동안 대화상자에 **Creating Home...**, **Creating About Us...** 등이 표시됩니다. 다른 템플릿을 고르려면 **Back**을, 아무것도 만들지 않고 나가려면 **Cancel**을 클릭하세요.
+6. 끝나면 가장 먼저 만들어진 페이지가 미리 보기 화면으로 열립니다. **Edit Content**를 클릭하여 자리 표시자 문구와 사진을 바꾸기 시작하세요.
 
 ### 각 템플릿이 만드는 것
 
-모든 템플릿은 같은 [섹션 템플릿](./page-editor.md#adding-a-section) 라이브러리(히어로, 환영 인사, 예배 시간, 찾아오는 길, 팀 소개 등)로 페이지를 만들지만, 배치와 색상 구성이 다릅니다. "link only"(링크만)로 표시된 탐색 링크는 B1의 내장 페이지를 가리키며, 사용자 지정 페이지를 만들지는 않습니다.
+처음 여섯 개의 템플릿은 아래에 설명된 웹사이트 컬렉션입니다. 나머지 템플릿은 같은 [섹션 템플릿](./page-editor.md#adding-a-section) 라이브러리(히어로, 환영 인사, 예배 시간, 찾아오는 길, 팀 소개 등)로 페이지를 만들지만, 배치와 색상 구성이 다릅니다. "link only"(링크만)로 표시된 탐색 링크는 B1의 내장 페이지를 가리키며, 사용자 지정 페이지를 만들지는 않습니다.
 
 | 템플릿 | 설명 | 만들어지는 페이지 | 탐색 링크 |
 |---|---|---|---|
+| **Harbor** | 바다 유리색과 짙은 청록색, 첫 방문자를 위한 주일 안내. | Home, Plan Your Visit, Connect, Events, Messages | Home, Visit, Connect, Events, Sermons |
+| **Hearth** | 함께 식사하는 것을 중심으로 한 교회를 위한 따뜻한 점토색과 크림색. | Home, Plan Your Visit, Connect, Events, Messages | Home, Visit, Connect, Events, Sermons |
+| **Grove** | 가족 사역을 위한 푸른 잎 색과 둥근 카드. | Home, Plan Your Visit, Connect, Events, Messages | Home, Visit, Connect, Events, Sermons |
+| **Signal** | 메시지 중심 홈페이지를 위한 콘서트 조명 느낌의 색과 굵은 글씨. | Home, Plan Your Visit, Connect, Events, Messages | Home, Visit, Connect, Events, Sermons |
+| **Commons** | 직접 참여하는 이웃 봉사를 위한 코발트색과 햇살 노란색. | Home, Plan Your Visit, Connect, Events, Messages | Home, Visit, Connect, Events, Sermons |
+| **Chapel** | 차분한 예배를 위한 스테인드글라스, 올리브 색조, 조용한 세리프 글씨. | Home, Plan Your Visit, Connect, Events, Messages | Home, Visit, Connect, Events, Sermons |
 | **Classic**(클래식) | 전통적인 세리프 서체와 짙은 남색 팔레트. | Home, About Us, Plan Your Visit | Home, About, Visit, Sermons(링크만), Give(링크만) |
 | **Simple**(심플) | 깔끔하고 단순해서 빠르게 로드되는 페이지. | Home, About Us | Home, About, Give(링크만) |
 | **Modern**(모던) | 둥근 카드와 밝은 인디고 팔레트. | Home, About Us, Connect | Home, About, Connect, Sermons(링크만), Give(링크만) |
@@ -42,7 +49,16 @@ description: "B1 교회 웹사이트를 빠르게 만드세요. 사이트 템플
 | **Media First**(미디어 우선) | 굵고 어두운 디자인이며 설교와 스트리밍 중심. | Home, About Us | Home, About, Sermons, Live, Give(셋 모두 링크만) |
 | **Heritage**(헤리티지) | 오래된 교회를 위한 따뜻한 중립색과 클래식 서체. | Home, About Us | Home, About, Sermons(링크만), Give(링크만) |
 
-페이지는 `/`, `/about`, `/visit`, `/connect` 경로에 만들어집니다. 링크만 있는 항목은 `/sermons`, `/donate`, `/stream`을 가리키며, B1이 [설교 라이브러리](../sermons/managing-sermons.md), [온라인 헌금](../donations/online-giving-setup.md), [라이브 스트림](../sermons/live-streaming.md)을 바탕으로 생성합니다.
+페이지는 `/`, `/about`, `/visit`, `/connect`, `/gather`(Events), `/messages`(컬렉션의 Messages 페이지이며, 컬렉션의 **Sermons** 링크가 가리키는 곳)에 만들어집니다. 링크만 있는 항목은 `/sermons`, `/donate`, `/stream`을 가리키며, B1이 [설교 라이브러리](../sermons/managing-sermons.md), [온라인 헌금](../donations/online-giving-setup.md), [라이브 스트림](../sermons/live-streaming.md)을 바탕으로 생성합니다.
+
+### 웹사이트 컬렉션 {#website-collections}
+
+**Harbor**, **Hearth**, **Grove**, **Signal**, **Commons**, **Chapel**은 각각 고유한 레이아웃, 글꼴, 사진, 휴대폰 표현 방식을 가지며, 각각 같은 다섯 페이지(Home, Plan Your Visit, Connect, Events, Messages)를 만듭니다. 모든 구획은 페이지 편집기에서 편집할 수 있는 일반 구획입니다.
+
+- Messages 페이지(및 Harbor, Hearth, Signal, Chapel 홈페이지의 메시지 구획)는 여러분의 [설교](../sermons/managing-sermons.md)를 보여 주며, Connect 페이지는 [그룹](../groups/creating-groups.md)을 검색 및 카테고리와 함께 나열합니다.
+- Events 페이지와 행사 구획은 편집할 수 있는 예시 행사로 시작합니다. 교회에 [큐레이션된 캘린더](../calendars/curated-calendar.md)가 있다면 **Events calendar** 메뉴에서 하나를 고르세요(기본값은 **Editable examples**). 그러면 새 페이지의 해당 구획이 그 캘린더의 예정 행사를 대신 보여 줍니다.
+- 각 컬렉션의 사진은 가상의 교회 신도를 그린 AI 생성 일러스트입니다. 사이트를 공유하기 전에 여러분의 사진으로 바꾸세요. 사진을 고를 때 **Stock Photos** 탭에서도 사용할 수 있습니다([요소 참고 자료](./element-reference.md) 참조).
+- 컬렉션 고유의 스타일은 페이지를 만들 때 [Appearance](./appearance.md#custom-css-and-javascript)의 **Custom CSS**에 추가됩니다. 기존 사용자 지정 CSS는 유지되며, 스타일은 그 컬렉션으로 만든 페이지에만 적용됩니다. 미리 보기는 컬렉션 고유의 팔레트와 글꼴을 보여 주므로, 저장된 색이 없는 사이트로 시작해야 가장 가깝게 맞습니다.
 
 :::info
 템플릿은 색 팔레트를 저장한 적이 없는 사이트에만 색상과 글꼴을 적용합니다. [모양](./appearance.md)에서 직접 팔레트를 저장했다면, 템플릿을 적용해도 색상과 글꼴은 그대로 유지됩니다. 템플릿은 이미 있는 페이지를 절대 덮어쓰지 않으며, 같은 경로나 같은 텍스트의 탐색 링크가 이미 있다면 그 링크는 건너뜁니다.

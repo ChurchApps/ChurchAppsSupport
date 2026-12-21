@@ -68,6 +68,10 @@ Questo report offre un dettaglio granulare, utile per capire le variazioni da un
 Usa il report Andamento presenze per una panoramica generale e il report Presenze giornaliere gruppo quando hai bisogno di approfondire date specifiche.
 :::
 
+:::info
+La vista **Tutti gli anni** ha anche una scheda **Coinvolgimento** che confronta un periodo con quello precedente, includendo i primi visitatori tornati e le persone che hanno smesso di partecipare. Vedi il [Report sul coinvolgimento](./engagement-report.md).
+:::
+
 ## Usi pratici {#practical-uses}
 
 - **Pianificazione** -- Usa gli andamenti delle presenze per pianificare posti a sedere, personale e risorse per i prossimi servizi.

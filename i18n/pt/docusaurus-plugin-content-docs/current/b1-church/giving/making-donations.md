@@ -80,7 +80,7 @@ Se as doações que você fez foram registradas em mais de uma moeda, seu total 
 As doações são processadas com segurança pelo provedor de pagamentos conectado pela sua igreja. Com o que você pode pagar depende desse provedor:
 
 - **Stripe** -- cartão de crédito ou débito (incluindo Apple Pay e Google Pay para contribuições únicas), ou conta bancária (ACH nos EUA, débito pré-autorizado no Canadá).
-- **Kingdom Funding** -- cartão de crédito ou débito, ou conta bancária (ACH), escolhido com o botão **Cartão** / **Banco (ACH)**.
+- **Kingdom Funding** -- cartão de crédito ou débito, ou conta bancária (ACH), escolhido com o botão **Cartão** / **Banco (ACH)**. Sua igreja pode definir uma taxa de processamento diferente para doações bancárias, então a taxa oferecida para cobrir os custos é atualizada quando você alterna entre **Cartão** e **Banco (ACH)**.
 - **Paystack** (igrejas na África) -- cartões locais, dinheiro móvel e transferência bancária, na sua moeda local; o pagamento é concluído em uma janela segura do Paystack.
 - **PayPal e Venmo** -- igrejas que já tinham o PayPal configurado exibem os botões **PayPal** e **Venmo** acima dos campos de cartão para contribuições únicas. As contribuições recorrentes usam os campos de cartão.
 

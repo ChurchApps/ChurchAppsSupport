@@ -19,7 +19,7 @@ O processo de check-in no B1 Church Checkin segue um fluxo simples, passo a pass
 4. **[Designe grupos](./group-assignment.md)** -- Escolha qual classe ou grupo cada membro da família deve frequentar em cada horário de culto.
 5. **[Adicione convidados](./adding-guests.md)** (opcional) -- Adicione um visitante à sua família, se ele estiver com você.
 6. **[Conclua o check-in](./completing-checkin.md)** -- Toque no botão de check-in para enviar a presença e imprimir as etiquetas.
-7. **[Faça o checkout](./checking-out.md)** (estações com atendente) -- No momento da retirada, verifique o código de segurança e a pessoa responsável pela retirada, com listas de retirada confiáveis, chamada de pais e reimpressão de etiquetas.
+7. **[Check out](./checking-out.md)** (estações de check-in assistido e de check-out) -- No momento da retirada, verifique o código de segurança e a pessoa responsável pela retirada, com listas de retirada confiáveis, uma confirmação de retirada e reimpressão de etiquetas.
 
 Depois que o check-in é concluído, o aplicativo exibe uma tela de sucesso e retorna automaticamente à tela de busca, pronto para a próxima família.
 
@@ -48,5 +48,5 @@ Certifique-se de que o seguinte esteja configurado no B1 Admin antes de usar o q
 - **Pessoas** foram adicionadas ao sistema com associações de família. Veja [adicionando pessoas](../../b1-admin/people/adding-people.md).
 
 :::info
-Se você ainda não configurou o quiosque em si, veja [Primeiros Passos](../getting-started/index.md) para instruções de instalação, login, configuração de impressora e [Configurações de Administrador](../getting-started/admin-settings.md), como o modo de estação com voluntários e o PIN do quiosque.
+Se você ainda não configurou o quiosque em si, veja [Primeiros Passos](../getting-started/index.md) para instruções de instalação, login, configuração de impressora e [Configurações de Administrador](../getting-started/admin-settings.md), como o modo de estação e o PIN do quiosque.
 :::

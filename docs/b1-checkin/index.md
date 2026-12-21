@@ -7,7 +7,7 @@ description: "Set up the B1 Church Checkin kiosk app on iPad or Android tablets 
 
 <div class="article-intro">
 
-B1 Church Checkin is a self-service kiosk app for iPads and Android tablets. It lets church members look up their family, assign children to groups or classes, and print name labels and parent pickup slips -- all without needing a volunteer at the desk. Switch a tablet to manned station mode and it also handles check-out, pickup verification, paging, and label reprints.
+B1 Church Checkin is a self-service kiosk app for iPads and Android tablets. It lets church members look up their family, assign children to groups or classes, and print name labels and parent pickup slips -- all without needing a volunteer at the desk. Switch a tablet to **Assisted Check-in** mode and it also handles check-out, pickup verification, and label reprints, or use **Checkout** mode for a pickup-only desk. Staff supervise rooms, page parents, and send emergency broadcasts from [Live Check-in](../b1-admin/attendance/live-check-in.md) in B1 Admin.
 
 </div>
 
@@ -31,7 +31,8 @@ Place an iPad or Android tablet in your lobby or welcome area. Members walk up, 
 - **Label printing** -- Print name labels for children and parent pickup slips with unique security codes, using the default layout or labels designed in B1 Admin.
 - **Room safety limits** -- Capacity, volunteer ratios, and check-in windows set in B1 Admin are enforced at check-in time.
 - **Attendance milestones** -- Confetti celebrates a person's 5th, 10th, 15th... week in a row.
-- **Check-out and child safety** -- Manned stations verify the security code or find a family by name, show trusted and not-authorized pickup people, page parents by text, reprint labels, and send an emergency broadcast.
+- **Check-out and child safety** -- Assisted Check-in and Checkout stations verify the security code or find a family by name, show trusted and not-authorized pickup people, confirm each pickup, and reprint labels. Unfinished check-ins clear themselves after two minutes without a touch.
+- **Managed stations** -- Register a tablet so it runs on its own limited device sign-in instead of a staff account, and manage its mode from B1 Admin. See [Registering a Managed Station](./getting-started/admin-settings.md#registering-a-managed-station).
 - **Network printer support** -- Discover Brother QL and Zebra label printers on your Wi-Fi directly from the app, or enter one by IP address, then run a test print.
 - **Kiosk PIN** -- Protect the hidden Admin Settings with a 4-6 digit PIN.
 - **Auto-login** -- After the first login, the app remembers your sign-in and goes straight to the services screen on future launches.

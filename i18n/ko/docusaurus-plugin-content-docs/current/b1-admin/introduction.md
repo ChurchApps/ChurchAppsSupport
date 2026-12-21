@@ -38,6 +38,15 @@ B1.church를 선택해 주셔서 감사합니다! 이 소개는 B1.church Admin 
 교회 이름, 브랜딩, 팀 권한을 설정하려면 [설정](./settings/index.md) 페이지부터 시작하세요. 이렇게 하면 이후에 설정하는 모든 내용이 올바르게 표시됩니다.
 :::
 
+## B1 Admin을 앱으로 설치하기 {#installing-b1-admin}
+
+B1 Admin을 휴대폰, 태블릿, 컴퓨터에 설치하면 브라우저 탭 없이 자체 창으로 홈 화면이나 앱 목록에서 열 수 있습니다. 브라우저가 지원하는 경우, 프로필 사진 아래 메뉴와 [프로필 페이지](./profile/managing-profile.md)에 **Install B1Admin** 버튼이 나타납니다:
+
+- **Chrome, Edge, Android** -- **Install B1Admin**을 클릭하고 브라우저의 설치 안내를 확인합니다. 안내 창을 열 수 없으면 B1 Admin이 "Open your browser menu and choose Install B1Admin if available."라고 알려 줍니다.
+- **iPhone 및 iPad** -- 단계를 보려면 **Install B1Admin**을 탭합니다: "Open B1Admin in Safari, tap Share, choose Add to Home Screen, then tap Add."
+
+버튼은 B1 Admin이 설치되었을 때와 설치된 앱을 이미 사용 중일 때는 숨겨집니다. 설치된 앱은 같은 B1 Admin이며, 같은 계정으로 로그인됩니다.
+
 <a id="finding-anything-quickly-with-the-command-palette"></a>
 
 ## 점프 메뉴로 이동하기 {#getting-around-with-the-jump-menu}

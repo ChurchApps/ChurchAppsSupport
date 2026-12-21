@@ -33,8 +33,10 @@ Appen B1 Checkin kobles til oppsettet ditt for oppmøte i B1 Admin. Når et medl
    - **Android/Samsung-nettbrett:** [Google Play Store](https://play.google.com/store/apps/details?id=church.b1.checkin)
    - **Amazon Fire-nettbrett:** [Amazon App Store](https://www.amazon.com/Live-Church-Solutions-B1-Check-In/dp/B0FW5HKRB5/)
 3. **Logg inn i appen B1 Checkin** med en konto som har tillatelsen **Checkin** for oppmøte (eller **Edit Attendance**). Se [kioskkontoer for innsjekking](../settings/roles-permissions.md#check-in-kiosk-accounts).
-4. **Velg menighet og gudstjenestetidspunkt** for den aktuelle samlingen.
-5. Medlemmer kan nå søke etter navnet sitt på enheten og sjekke seg inn.
+4. **Angi en admin-PIN.** Etter at du har valgt menigheten, ber kiosken om en PIN-kode på 4–6 siffer som beskytter innstillingene. Se [Administratorinnstillinger og kiosk-PIN](../../b1-checkin/getting-started/admin-settings.md#protecting-the-kiosk-with-a-pin).
+5. **Velg tjenesten** for den aktuelle samlingen.
+6. **Velg stasjonsmodus** i kioskens administratorinnstillinger: **Self Check-in** for familier, **Assisted Check-in** for et frivilligbord som også håndterer henting, eller **Checkout** for en stasjon som bare er til henting. Se [Stasjonsmoduser](#station-modes) nedenfor.
+7. Medlemmer kan nå søke etter navnet sitt på enheten og sjekke seg inn.
 
 :::tip
 Plasser innsjekkingsenheter på synlige, lett tilgjengelige steder, for eksempel ved inngangen i foajeen eller ved velkomstdisken. En kort kunngjøring under gudstjenesten hjelper medlemmene å vite at dette finnes.
@@ -43,6 +45,20 @@ Plasser innsjekkingsenheter på synlige, lett tilgjengelige steder, for eksempel
 :::tip
 Hvis menigheten din har flere menigheter, må du gjenta oppsettet for hver menighet i [oppmøteoppsett](setup.md). Hver innsjekkingsenhet kan settes opp for en ulik menighet.
 :::
+
+## Stasjonsmoduser og administrerte stasjoner {#station-modes}
+
+Hvert nettbrett kjører i én av tre moduser, valgt i kioskens [Administratorinnstillinger](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations):
+
+| Modus | Brukes til |
+|------|------------|
+| **Self Check-in** | Familier søker eller skanner, velger rom og skriver ut egne etiketter. |
+| **Assisted Check-in** | En frivillig hjelper familier med innsjekking, fører venteliste under et avbrudd og håndterer henting og utskrift av nye etiketter. |
+| **Checkout** | En hentedisk. Frivillige skriver inn eller skanner hentekoden, eller søker etter navn, og stasjonen går tilbake til kodetastaturet etter hver henting. |
+
+Som standard forblir et nettbrett innlogget med ansattkontoen som logget inn. Den som har **Edit Church Settings** kan i stedet **registrere** nettbrettet som en administrert stasjon fra Administratorinnstillingene. En registrert stasjon erstatter ansattinnloggingen med en egen enhetsinnlogging. Denne innloggingen har ikke den ansattes tillatelser: den kan bare utføre kioskoppgavene som modusen tillater (slå opp familier, sjekke inn, legge til gjester og hentinger), ikke redigere profiler, sende tekstmeldinger eller åpne Live Check-in-skjermen. Navnet og modusen administreres, og tilgangen tilbakekalles, fra fanen **Stations** i [Live Check-in](live-check-in.md#stations). Se [Registrere en administrert stasjon](../../b1-checkin/getting-started/admin-settings.md#registering-a-managed-station).
+
+Under en gudstjeneste fører ansatte tilsyn med rommene, tilkaller foreldre og sender nødvarslingen fra [Live Check-in](live-check-in.md) i B1 Admin.
 
 ## Anbefalt maskinvare {#recommended-hardware}
 

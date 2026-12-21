@@ -51,7 +51,9 @@ Una stanza sfumata può comunque essere scelta: toccandola compare la domanda **
 
 ## Stanze Chiuse
 
-Una stanza che lo staff ha chiuso in B1 Admin mostra un distintivo rosso **Chiusa** ed è sfumata. Toccandola compare la domanda **Il Nido è chiuso per il check-in -- effettuare comunque il check-in?** Tocca **Effettua comunque il check-in** solo se un membro dello staff te lo dice; altrimenti **Annulla** e scegli una stanza aperta. Anche se procedi, il server può comunque rifiutare il check-in se la stanza è piena o chiusa; vedi [Stanze piene e rapporto con i volontari](./completing-checkin.md#full-rooms-and-volunteer-ratios).
+Mentre scegli, il chiosco controlla lo stato di ogni sala con il server circa ogni 30 secondi. Una sala aperta mostra un distintivo verde **Aperta**, oppure un distintivo rosso **Piena** una volta raggiunta la sua [capienza](../../b1-admin/attendance/checkin-safety.md#room-capacity-and-closing-a-room). Una sala piena può essere toccata, ma il server rifiuta il check-in, quindi scegline un'altra.
+
+Una sala che lo staff ha chiuso in B1 Admin mostra un distintivo rosso **Chiusa** ed è sfumata. Chiudere una sala in B1 Admin appare sul chiosco entro circa 30 secondi, senza scegliere di nuovo il servizio. Toccandola compare la domanda **Il Nido è chiuso per il check-in -- effettuare comunque il check-in?** Tocca **Effettua comunque il check-in** solo se un membro dello staff te lo dice; altrimenti **Annulla** e scegli una sala aperta. Anche se procedi, il server può comunque rifiutare il check-in se la sala è piena o chiusa; vedi [Sale piene e rapporto con i volontari](./completing-checkin.md#full-rooms-and-volunteer-ratios).
 
 ## Scegliere Nessun Gruppo
 

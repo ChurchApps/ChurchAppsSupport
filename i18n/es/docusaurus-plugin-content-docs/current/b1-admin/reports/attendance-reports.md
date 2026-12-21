@@ -68,6 +68,10 @@ Este informe ofrece un detalle muy específico, útil para entender las variacio
 Use el informe de Tendencia de asistencia para obtener una visión general y el informe de Asistencia diaria por grupo cuando necesite profundizar en fechas específicas.
 :::
 
+:::info
+La vista **All years** también tiene una pestaña **Engagement** que compara un periodo con el anterior, incluidos los visitantes nuevos que regresaron y las personas que dejaron de asistir. Consulte el [Informe de participación](./engagement-report.md).
+:::
+
 ## Usos prácticos {#practical-uses}
 
 - **Planificación** -- Use las tendencias de asistencia para planificar la distribución de asientos, el personal y los recursos de los próximos servicios.

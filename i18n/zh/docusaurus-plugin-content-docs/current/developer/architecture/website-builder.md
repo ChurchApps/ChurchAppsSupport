@@ -117,7 +117,7 @@ description: "B1 网站构建器的开发者概览：内容树、共享元素目
 
 ## 全站小组件
 
-有两个小组件会出现在每个公开页面上，而不是在树内部渲染：**AnnouncementBanner**（可关闭的页面顶部横幅）和 **Launcher**（用于奉献/来访/观看等链接的浮动操作中心）。两个组件及其 `parse*Config()` 辅助函数都随 apphelper 提供。其配置存储在两行公开设置中——键名分别为 `announcementBanner` 和 `launcher`——由 B1Admin 的 `SiteWidgetsEdit`（位于外观页面）写入，并由 B1App 的公开布局通过 `GET /content/settings/public/:churchId` 读取。API 将它们视为不透明的键值对；键名是两个应用之间的约定。
+有两个小组件会出现在每个公开页面上，而不是在页面组件树内部渲染：**AnnouncementBanner**（可关闭的页面顶部横幅）和 **Launcher**（用于奉献、来访、观看等链接的浮动操作中心）。两个组件及其 `parse*Config()` 辅助函数都随 apphelper 提供。配置存储在两行公开设置中——键名分别为 `announcementBanner` 和 `launcher`——由 B1Admin 的 `SiteWidgetsEdit`（位于外观页面）写入，并由 B1App 的公开布局通过 `GET /content/settings/public/:churchId` 读取。API 将它们视为不透明的键值对；键名是两个应用之间的约定。横幅配置中可选的 `scroll: true` 会渲染 `announcement-banner--scroll` 变体（单行显示，文字与链接在一条从右向左循环滚动的轨道中重复出现，在悬停、聚焦或激活时暂停；在 `prefers-reduced-motion` 下则回退为换行的横幅）。B1App 的 `MobileAnnouncementBar` 为应用首页卡片重复了这些规则，因为应用页面不会加载网站的 `pages.css`。
 
 ## 博客 {#blog}
 

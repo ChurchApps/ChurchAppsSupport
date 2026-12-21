@@ -133,12 +133,12 @@ GET /content/pages/abc-church-id/tree?url=/about
 
 बेस पाथ: `/content/posts`
 
-ब्लॉग पोस्ट स्वतंत्र पंक्तियाँ हैं: `title`, `slug` (हर चर्च में अद्वितीय), `excerpt`, `content` (markdown बॉडी), `authorId`, `photoUrl`, `publishDate`, `category`, और `tags`। `publishDate` सेट होने और अतीत में होने पर ही पोस्ट प्रकाशित मानी जाती है। पढ़ने वाले एंडपॉइंट हर पोस्ट में `authorId` से हल किया गया `authorName` जोड़ते हैं। देखें [वेबसाइट बिल्डर आर्किटेक्चर](../../architecture/website-builder.md#blog)।
+ब्लॉग पोस्ट स्वतंत्र पंक्तियाँ हैं: `title`, `slug` (हर चर्च में अद्वितीय), `excerpt`, `content` (markdown बॉडी), `authorId`, `photoUrl`, `publishDate`, `category`, और `tags`। पोस्ट सहेजते समय `category` से आगे-पीछे के स्पेस हटा दिए जाते हैं। `publishDate` सेट होने और अतीत में होने पर ही पोस्ट प्रकाशित मानी जाती है। पढ़ने वाले एंडपॉइंट हर पोस्ट में `authorId` से हल किया गया `authorName` जोड़ते हैं। देखें [वेबसाइट बिल्डर आर्किटेक्चर](../../architecture/website-builder.md#blog)।
 
 | विधि | पाथ | Auth | अनुमति | विवरण |
 |--------|------|------|------|------|
-| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | प्रकाशित पोस्ट सूचीबद्ध करें, पेजिनेटेड (प्रति पेज अधिकतम 50) |
-| GET | `/public/:churchId/categories` | Public | — | प्रकाशित पोस्ट की अलग-अलग श्रेणियाँ |
+| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | प्रकाशित पोस्ट सूचीबद्ध करें, पेजिनेटेड (प्रति पेज अधिकतम 50)। किसी भी सूचीबद्ध श्रेणी की पोस्ट लौटाने के लिए `category` दोहराएँ (`?category=A&category=B`, अधिकतम 50); मिलान में आगे-पीछे के स्पेस अनदेखे होते हैं |
+| GET | `/public/:churchId/categories` | Public | — | प्रकाशित पोस्ट में अलग-अलग श्रेणियाँ, काटी गई और वर्णानुक्रम में क्रमबद्ध |
 | GET | `/public/:churchId/slug/:slug` | Public | — | slug द्वारा प्रकाशित पोस्ट प्राप्त करें |
 | GET | `/rss/:churchId?siteUrl=` | Public | — | प्रकाशित पोस्ट का RSS 2.0 फ़ीड (लिंक `{siteUrl}/blog/{slug}` के रूप में बनते हैं) |
 | GET | `/:id` | JWT | — | ID द्वारा पोस्ट प्राप्त करें |

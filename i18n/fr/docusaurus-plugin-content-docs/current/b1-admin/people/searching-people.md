@@ -13,7 +13,7 @@ La page **People** affiche l'annuaire de votre église sous la forme d'une liste
 
 ## Vidéo de formation
 
-<YouTube id="7Y-tN9RmnDQ" title="Searching People and Building Lists in B1" next="Custom Fields, Bulk Editing, and Exporting in B1" nextUrl="/docs/b1-admin/settings/custom-fields" />
+<YouTube id="-hl-gpqbYLk" title="Rechercher des personnes et créer des listes dans B1" next="Champs personnalisés, modification en lot et exportation dans B1" nextUrl="/docs/b1-admin/settings/custom-fields" />
 
 <div class="prereqs">
 <h4>Avant de commencer</h4>

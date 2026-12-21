@@ -19,7 +19,7 @@ The check-in process in B1 Church Checkin follows a simple, step-by-step flow. A
 4. **[Assign groups](./group-assignment.md)** -- Choose which class or group each family member should attend for each service time.
 5. **[Add guests](./adding-guests.md)** (optional) -- Add a visitor to your household if they are joining you.
 6. **[Complete check-in](./completing-checkin.md)** -- Tap the check-in button to submit attendance and print labels.
-7. **[Check out](./checking-out.md)** (manned stations) -- At pickup time, verify the security code and pickup person, with trusted-pickup lists, page-a-parent, and label reprints.
+7. **[Check out](./checking-out.md)** (Assisted Check-in and Checkout stations) -- At pickup time, verify the security code and pickup person, with trusted-pickup lists, a pickup confirmation, and label reprints.
 
 After check-in is complete, the app displays a success screen and automatically returns to the lookup screen, ready for the next family.
 
@@ -48,5 +48,5 @@ Make sure the following are configured in B1 Admin before using the check-in kio
 - **People** are added to the system with household associations. See [adding people](../../b1-admin/people/adding-people.md).
 
 :::info
-If you have not yet set up the kiosk itself, see [Getting Started](../getting-started/index.md) for installation, login, printer configuration, and [Admin Settings](../getting-started/admin-settings.md) such as manned station mode and the kiosk PIN.
+If you have not yet set up the kiosk itself, see [Getting Started](../getting-started/index.md) for installation, login, printer configuration, and [Admin Settings](../getting-started/admin-settings.md) such as the station mode and the kiosk PIN.
 :::

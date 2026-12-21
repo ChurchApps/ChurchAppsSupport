@@ -26,7 +26,7 @@ description: "使用您的 ChurchApps 登录信息登录 admin.freeplay.church�
 ## 登录
 
 1. 前往 [admin.freeplay.church](https://admin.freeplay.church)。
-2. 使用您的 ChurchApps 电子邮件和密码登录，即您用于 B1 Admin 的同一账户。FreePlay 没有单独的账户。
+2. 使用您的 ChurchApps 电子邮件和密码登录，即您用于 B1 Admin 的同一账户。您也可以点击 **Continue with Google**（使用 Google 继续）或 **Continue with Microsoft**（使用 Microsoft 继续），以使用电子邮件地址相同的 Google 或 Microsoft 账户登录。FreePlay 没有单独的账户。
 3. 如果您的登录账户属于多个教会，请选择您想要管理其屏幕的教会。之后您可以在右上角的用户菜单中切换教会；切换后，FreePlay Admin 会返回 **Screens** 页面。
 
 登录后，您会进入 **Screens**（屏幕）页面。如果您打开的是特定链接，例如电视二维码中的配对链接，FreePlay Admin 会直接带您到该页面。

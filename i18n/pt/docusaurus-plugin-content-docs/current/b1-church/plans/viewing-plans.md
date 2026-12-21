@@ -50,7 +50,7 @@ Sua igreja pode enviar **lembretes** antes dos cultos para os quais você foi es
 
 ## Aceitando várias solicitações de uma vez {#accepting-several-requests-at-once}
 
-Quando mais de uma atribuição está aguardando em **Precisa da sua resposta**, um link **Aceitar todas** aparece no topo dessa seção. Toque nele para aceitar todas as solicitações pendentes de uma vez. Se alguma delas não puder ser aceita, ela continua na lista com uma nota como "Aceitas 2 de 3. As demais ainda precisam da sua resposta; tente de novo."
+Quando mais de uma atribuição está aguardando em **Precisa da sua resposta**, um link **Aceitar todas** aparece no topo dessa seção. Toque nele para aceitar todas as solicitações pendentes de uma vez. Antes de aceitar, o B1 verifica cada solicitação com a sua agenda e pula qualquer uma que caia em uma data que você bloqueou, depois do prazo de inscrição do plano, ou no mesmo horário de algo que você já aceitou (incluindo outra solicitação aceita na mesma etapa). As solicitações puladas continuam na lista com uma nota como "Aceitas 2 de 3. Analise as solicitações restantes individualmente.", seguida de uma linha por solicitação explicando o motivo (**Indisponível**, **O prazo de inscrição já passou.** ou **Sobrepõe outra atribuição**). Se o B1 não conseguir verificar a sua agenda, nada é aceito e você vê "Não foi possível verificar sua agenda. Tente novamente."
 
 ## Preferências de escala {#scheduling-preferences}
 
@@ -108,7 +108,7 @@ Se você informar um motivo, ele é acrescentado à notificação que os lídere
 
 ## Aceitando uma atribuição recusada {#accepting-a-declined-assignment}
 
-Mudou de ideia depois de recusar? Abra o plano; na sua posição, que mostra um selo **Recusado**, toque em **Aceitar**. Seu status volta para **Aceito**.
+Mudou de ideia depois de recusar? Abra o plano; na sua posição, que mostra um selo **Recusado**, toque em **Aceitar**. Seu status volta para **Aceito**, desde que a posição ainda tenha uma vaga aberta. Se o líder da equipe já tiver preenchido o seu lugar, você vê "Esta posição não está mais disponível. Entre em contato com o líder da equipe." e continua como **Recusado**. O mesmo vale para o botão **Aceitar** em um e-mail de lembrete.
 
 Os links **Recusar** e **Aceitar** só ficam disponíveis até o fim do seu horário de culto -- depois disso, sua atribuição não pode mais ser alterada pela página do plano.
 

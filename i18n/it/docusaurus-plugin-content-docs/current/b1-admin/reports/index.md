@@ -22,6 +22,7 @@ B1 Admin ti offre diversi modi per estrarre dati sulla tua comunità, sulle pres
 
 ### Presenze {#attendance}
 - **[Report sulle presenze](./attendance-reports.md)** -- Le tendenze delle presenze e i dati sulle presenze per gruppo si trovano nella sezione **Presenze**.
+- **[Report sul coinvolgimento](./engagement-report.md)** -- Confronta un periodo con quello precedente: i primi visitatori tornati, le persone che hanno smesso di partecipare e la partecipazione di gruppi e volontari. Si trova nella scheda **Coinvolgimento** sotto **Presenze > Tutti gli anni**.
 
 ### Donazioni {#donations}
 - **[Riepilogo delle donazioni](./donation-summary.md)** -- I totali delle offerte e la suddivisione per fondo si trovano nella sezione **Donazioni**.
@@ -44,7 +45,7 @@ I report integrati di B1 si aprono all'indirizzo **admin.b1.church/reports/`<nom
 | `/reports/donationSummary` | [Riepilogo delle donazioni](./donation-summary.md) -- totali delle offerte per fondo | Fondo, date | Visualizza riepiloghi donazioni |
 | `/reports/lapsedGivers` | [Donatori inattivi](../donations/donation-reports.md#lapsed-givers) -- persone che hanno donato in un periodo ma non da allora | Date del periodo | Visualizza donazioni |
 
-I report su presenze e donazioni sono raggiungibili anche dalle rispettive sezioni (**Presenze > Tutti gli anni** e **Donazioni > Riepilogo**), che è il modo più comune di eseguirli.
+Il [Report sul coinvolgimento](./engagement-report.md) non ha un indirizzo proprio; aprilo da **Presenze > Tutti gli anni > Coinvolgimento**. I report su presenze e donazioni sono raggiungibili anche dalle rispettive sezioni (**Presenze > Tutti gli anni** e **Donazioni > Riepilogo**), che è il modo più comune di eseguirli.
 
 :::info
 I dati dei report dipendono da un inserimento costante. Assicurati che il tuo team [registri le presenze](../attendance/tracking-attendance.md), [registri le donazioni](../donations/recording-donations.md) e mantenga aggiornate le [schede delle persone](../people/adding-people.md) per ottenere risultati il più accurati possibile.

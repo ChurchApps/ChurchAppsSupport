@@ -16,7 +16,7 @@ Lessons.church es completamente gratuito. No hay suscripciones, no hay períodos
 
 Para comenzar con Lessons.church, deberá:
 
-1. **Crear una cuenta** -- Regístrese en [Lessons.church](https://lessons.church) con su nombre, correo electrónico y una contraseña. Esto utiliza la misma cuenta de ChurchApps que puede que ya tenga de B1.church.
+1. **Crear una cuenta** -- Regístrese en [lessons.church/login](https://lessons.church/login) con su nombre, correo electrónico y una contraseña, o con una cuenta de Google o de Microsoft. Esto utiliza la misma cuenta de ChurchApps que puede que ya tenga de B1.church.
 2. **Conectar su iglesia** -- Después de registrarse, conéctese a un perfil de iglesia existente o cree uno nuevo. Esto vincula sus aulas y horarios a su iglesia.
 3. **Configurar aulas** -- Cree aulas que coincidan con su ministerio (por ejemplo, "Preescolar", "1.°-3.° Grado" o "Jóvenes"). Las aulas son donde programa y organiza las lecciones.
 4. **Comenzar a programar lecciones** -- Explore la biblioteca de contenido, encuentre un estudio que se adapte a sus necesidades y programe lecciones en sus aulas.

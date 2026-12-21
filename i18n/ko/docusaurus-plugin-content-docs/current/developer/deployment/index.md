@@ -19,7 +19,7 @@ ChurchApps는 프로젝트 유형에 따라 다른 배포 전략을 사용합니
 | [웹 앱](./web-apps.md) | S3 + CloudFront | 정적 빌드, S3 동기화, CloudFront 무효화 |
 | [모바일 앱](./mobile.md) | 앱 스토어 | Expo EAS Build + OTA 업데이트 |
 | [직접 호스팅(Railway)](./railway-template.md) | Railway | 원클릭 템플릿. SQLite용으로 업데이트되기 전까지는 새 설치에 사용할 수 없습니다 |
-| [직접 호스팅(Docker)](./docker.md) | 모든 Docker 호스트 | 한 줄 설치 프로그램. Api(SQLite) + B1Admin + B1App + Caddy, `./deploy/b1`로 업그레이드/백업/롤백 |
+| [직접 호스팅(Docker)](./docker.md) | Omarchy 또는 Ubuntu 24.04 | SQLite, 자동 백업, `sudo b1 update`를 포함한 한 명령 설치 |
 | [Caddy 커스텀 도메인 프록시](./caddy-proxy.md) | Windows EC2(Elastic IP `3.23.251.61`) | 정적 Caddyfile + WinSW 서비스 + 예약된 맵 동기화 |
 | FreeShow | 직접 다운로드 | Electron Builder(플랫폼별 바이너리) |
 

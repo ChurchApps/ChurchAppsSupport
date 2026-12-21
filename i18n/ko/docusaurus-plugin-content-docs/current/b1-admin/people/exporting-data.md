@@ -45,9 +45,9 @@ B1 Admin에서는 교회 데이터를 내보내 스프레드시트에서 사용�
 
 1. 점프 메뉴에서 **Settings > Settings**를 선택하세요.
 2. 왼쪽 설정 메뉴 상단의 교회 이름 아래에 있는 **Import/Export** 링크를 클릭하세요.
-3. **Data Source** 드롭다운에서 **B1 Database**를 선택하세요.
+3. **Choose a data source** 아래에서 **B1 Database** 카드를 클릭합니다.
 4. 데이터 미리 보기를 검토하고 **Continue to Destination**을 클릭하세요.
-5. 내보내기 대상으로 **B1 Export Zip**을 선택하세요.
+5. **Send it to** 아래에서 **B1 Export Zip**을 클릭한 다음 **Start Export**를 클릭합니다.
 6. 모든 항목에 초록색 체크 표시가 나타날 때까지 내보내기 진행 상황을 확인하세요.
 7. 내보내기 파일이 자동으로 다운로드됩니다. 다운로드 폴더에서 `B1Export` 파일을 찾으세요.
 8. 파일의 압축을 풀면 Excel, Google 시트, Numbers에서 열 수 있는 개별 CSV 파일(예: `people.csv`)을 사용할 수 있습니다.

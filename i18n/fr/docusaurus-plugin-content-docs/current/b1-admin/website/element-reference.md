@@ -16,7 +16,7 @@ Les éléments sont les blocs de construction que vous déposez dans une section
 
 - Vous avez besoin de l'autorisation **Modifier le contenu** (content.edit) pour ouvrir l'éditeur
 - Lisez d'abord [Utiliser l'éditeur de pages](./page-editor.md) pour apprendre à ajouter, sélectionner, déplacer et mettre en forme les éléments
-- Téléversez les photos et documents que vous prévoyez utiliser dans [Fichiers](./files.md) ; les boutons **Sélectionner une photo** ci-dessous ouvrent la même galerie
+- Téléversez les photos et documents que vous prévoyez utiliser dans [Fichiers](./files.md) ; les boutons **Sélectionner une photo** ci-dessous ouvrent la même galerie. Son onglet **Banque de photos** vous permet aussi de rechercher des photos Pexels gratuites et, sous **Modèles de site · images générées par IA**, les douze images générées par IA qu'utilisent les [modèles de site](./site-templates.md) (taper un terme de recherche les filtre aussi). Choisir une photo recherchée ou de modèle ouvre l'outil de recadrage pour que vous la cadriez d'abord.
 
 </div>
 

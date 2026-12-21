@@ -16,7 +16,7 @@ Lessons.church er helt gratis å bruke. Det er ingen abonnementer, ingen prøvep
 
 For å komme i gang med Lessons.church vil du:
 
-1. **Opprette en konto** -- Registrer deg på [Lessons.church](https://lessons.church) med navnet ditt, e-post og et passord. Dette bruker den samme ChurchApps-kontoen du kanskje allerede har fra B1.church.
+1. **Opprette en konto** -- Registrer deg på [lessons.church/login](https://lessons.church/login) med navnet ditt, e-post og et passord, eller med en Google- eller Microsoft-konto. Dette bruker den samme ChurchApps-kontoen du kanskje allerede har fra B1.church.
 2. **Koble til menigheten din** -- Etter registrering, koble til din eksisterende menighetsprofil eller opprett en ny. Dette kobler klasserommene og timeplanene dine til menigheten din.
 3. **Sette opp klasserom** -- Opprett klasserom som samsvarer med tjenestene dine (for eksempel «Småbarn», «1.-3. klasse» eller «Ungdom»). Klasserom er der du planlegger og organiserer leksjoner.
 4. **Begynne å planlegge leksjoner** -- Bla gjennom innholdsbiblioteket, finn en studie som passer dine behov, og planlegg leksjoner til klasserommene dine.

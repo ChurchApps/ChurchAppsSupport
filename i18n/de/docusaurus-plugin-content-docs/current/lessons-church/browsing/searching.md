@@ -20,19 +20,32 @@ Wenn Sie wissen, welches Thema Sie unterrichten möchten, aber nicht sicher sind
 
 ## So suchen Sie
 
-1. Klicken Sie im Kopfbereich jeder Lessons.church-Seite auf das Feld **Suche...**. Auf dem Telefon tippen Sie auf das Suchsymbol.
-2. Geben Sie mindestens zwei Zeichen eines Stichworts oder einer Phrase ein (zum Beispiel „Vergebung“, „David und Goliath“ oder „Gebet“). Bis zu acht passende Ergebnisse erscheinen während der Eingabe in einer Liste unter dem Feld -- klicken Sie auf eines, um direkt dorthin zu gelangen.
-3. Drücken Sie **Enter** oder klicken Sie auf **Alle Ergebnisse anzeigen**, um die vollständige Ergebnisseite zu öffnen. Sie zeigt, wie viele Ergebnisse gefunden wurden, und ordnet sie als Karten an.
+1. Geben Sie auf der Startseite im Feld **Lektionen und Studienreihen suchen** ein und klicken Sie auf **Suchen**. Auf anderen Seiten klicken Sie auf das Suchsymbol in der Kopfzeile, um das Feld **Suche...** zu öffnen.
+2. Geben Sie ein Stichwort oder eine Phrase ein (zum Beispiel „Vergebung“, „David und Goliath“ oder „Gebet“). Im Kopffeld erscheinen während der Eingabe bis zu acht passende Ergebnisse in einer Liste unter dem Feld -- klicken Sie auf eines, um direkt dorthin zu gelangen.
+3. Drücken Sie **Enter** (oder klicken Sie im Kopffeld auf **Alle Ergebnisse anzeigen**), um die vollständige Ergebnisseite zu öffnen.
 
-Klicken Sie auf das **X** im Feld, um Ihre Suche zu löschen.
+Um eine Altersgruppe ohne Stichwort zu durchsuchen, klicken Sie auf einen Link zur Altersgruppe unter dem Suchfeld der Startseite.
 
 ## Wie die Suche funktioniert
 
 Die Suche durchsucht die Namen, Beschreibungen, Kategorien und Altersgruppen jedes Programms, jeder Studienreihe und jeder Lektion der Lessons.church-Bibliothek. Sie findet auch den Anfang eines Wortes, sodass „bapt“ „baptism“ findet. Übereinstimmungen im Namen zählen am meisten, und Programme und Studienreihen stehen etwas vor einzelnen Lektionen. Inhalte externer Anbieter sind nicht in den Suchergebnissen enthalten.
 
+Wenn Ihre Suche den Namen einer Altersgruppe enthält (zum Beispiel „Vorschule Gebet“), werden nur die Ergebnisse dieser Altersgruppe angezeigt.
+
+## Ergebnisse filtern {#filtering-results}
+
+Die Ergebnisseite hat ein eigenes Suchfeld, das beim Tippen Treffer vorschlägt, und zwei Filter:
+
+- **Altersgruppe** -- **Alle Altersgruppen** oder eine bestimmte Altersgruppe
+- **Ressourcentyp** -- **Alle Ressourcen**, **Programme**, **Studienreihen** oder **Lektionen**
+
+Wählen Sie einen Filter und klicken Sie auf **Suchen**. Sie können auch nur mit einem Filter suchen, ohne Stichwort, um alles in dieser Altersgruppe oder von diesem Typ aufzulisten.
+
 ## Ergebnisse navigieren
 
-Jedes Ergebnis ist als **Programm**, **Studienreihe** oder **Lektion** gekennzeichnet, zusammen mit seiner Altersgruppe, falls eine festgelegt ist. Studienreihen zeigen, zu welchem Programm sie gehören, und Lektionen zeigen ihr Programm und ihre Studienreihe. Studienreihen und Programme zeigen außerdem, wie viele Lektionen sie enthalten, und alle Kategorien, zu denen eine Studienreihe gehört, erscheinen als kleine Schlagwörter. Klicken Sie auf ein beliebiges Ergebnis, um direkt zu dieser Seite zu gelangen. Eine Lektionsseite zeigt den vollständigen Inhalt, Abschnitte, Rollen und herunterladbare Materialien.
+Die Seite zeigt an, wie viele Ergebnisse gefunden wurden (zum Beispiel **1–20 von 45 Ergebnissen**), und listet sie jeweils 20 auf einmal auf. Verwenden Sie unten **Nächste Seite** und **Vorherige Seite**, um durch sie zu blättern.
+
+Jedes Ergebnis zeigt sein Bild, eine Kennzeichnungszeile mit seiner Altersgruppe, seinem Typ (**Programm**, **Studienreihe** oder **Lektion**) sowie dem Programm und der Studienreihe, zu der es gehört, dann seinen Namen und seine Beschreibung. Klicken Sie auf ein beliebiges Ergebnis, um direkt zu dieser Seite zu gelangen. Eine Lektionsseite zeigt den vollständigen Inhalt, Abschnitte, Rollen und herunterladbare Materialien.
 
 ## Wann die Suche sinnvoll ist
 

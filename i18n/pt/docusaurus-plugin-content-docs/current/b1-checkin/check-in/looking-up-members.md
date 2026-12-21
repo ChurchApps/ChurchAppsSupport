@@ -62,7 +62,8 @@ Abaixo do teclado, você pode ver até três outras ações, dependendo de como 
 
 - **Escanear código** -- para famílias que já [fizeram check-in pelo celular](./scanning-codes.md) e precisam que as etiquetas sejam impressas.
 - **Cadastrar-se como visitante** -- aparece quando a igreja ativou o cadastro de visitantes por QR code (veja abaixo).
-- **Fazer check-out** -- aparece somente em [estações com voluntário](../getting-started/admin-settings.md#self-service-and-manned-stations); abre o [fluxo de check-out](./checking-out.md).
+- **Fazer check-out** -- aparece somente em [estações de check-in assistido](../getting-started/admin-settings.md#self-service-and-manned-stations); abre o [fluxo de check-out](./checking-out.md). Uma estação de Check-out abre no teclado de check-out em vez desta tela.
+- **Lista de chegadas** -- aparece somente em estações de check-in assistido; uma lista de espera com os dígitos do telefone de famílias que chegam enquanto o quiosque está offline. Veja [Manter uma lista de espera durante uma interrupção](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage).
 
 Se o quiosque ficar parado nesta tela por tempo suficiente, a apresentação de [tela de espera](../getting-started/kiosk-display.md#idle-screen) da igreja começa (quando houver uma configurada). Toque em qualquer lugar para voltar ao teclado numérico.
 
@@ -73,7 +74,7 @@ Se a sua igreja tiver o cadastro de visitantes por QR code ativado, um link **Ca
 1. Toque em **Cadastrar-se como visitante**. Abre-se uma janela com um QR code e a mensagem **Escaneie para se cadastrar como visitante**.
 2. Escolha como preencher o [formulário de cadastro de visitantes](../../b1-church/checkin/guest-registration.md):
    - **No seu celular** -- Escaneie o QR code, preencha o formulário no seu celular e toque em **OK** para fechar a janela.
-   - **No quiosque** -- Toque em **Cadastrar aqui** para abrir o mesmo formulário diretamente no tablet. Preencha-o e toque em **Cadastrar**, depois toque em **Concluído** (ou na seta de voltar) para retornar à tela de busca.
+   - **No quiosque** -- Toque em **Cadastrar aqui** para abrir o mesmo formulário diretamente no tablet. Preencha-o e toque em **Cadastrar**, depois toque em **Concluído** (ou na seta de voltar) para retornar à tela de busca. Quando o quiosque roda em um navegador web, este botão aparece como **Mostrar QR code maior** e abre um QR code em tela cheia para escanear, em vez do formulário.
 3. Depois de se cadastrar, pesquise a sua família pelo nome ou pelo número de telefone para fazer o check-in.
 
 :::info

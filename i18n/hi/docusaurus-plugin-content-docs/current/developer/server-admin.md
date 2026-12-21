@@ -110,9 +110,13 @@ Commons मॉडरेशन केवल स्टाफ़ के लिए �
 
 ## डेटाबेस माइग्रेशन {#database-migrations}
 
-**Database Migrations** टैब में अब प्रबंधित करने के लिए कुछ नहीं है। Api अपना डेटा SQLite फ़ाइलों में रखता है और उन्हें स्वयं अपग्रेड करता है (देखें [स्कीमा में बदलाव](/docs/developer/api/database#schema-changes))। टैब वर्तमान एनवायरनमेंट, एक खाली तालिका, और **Every module is up to date.**, दिखाता है, और **Run Pending Migrations** निष्क्रिय रहता है।
+**Database Migrations** टैब के पास अब प्रबंधित करने के लिए कुछ नहीं है। Api अपना डेटा SQLite फ़ाइलों में रखता है और उन्हें स्वयं अपग्रेड करता है (देखें [स्कीमा में बदलाव](/docs/developer/api/database#schema-changes))। टैब केवल यह नोट दिखाता है: "SQLite databases are upgraded automatically when the server opens them. No manual migration is required."
 
-रिलीज़ के बाद यहाँ माइग्रेशन चलाने की बात करने वाला टैब के शीर्ष का पाठ अब लागू नहीं होता। `GET /membership/serverHealth/migrations` अब भी उत्तर देता है, जिसमें खाली `modules` सूची होती है। माइग्रेशन चलाने, जाँचने या दर्ज करने वाले routes हटा दिए गए हैं।
+`GET /membership/serverHealth/migrations` अब भी `storage: "sqlite"` और खाली `modules` सूची के साथ उत्तर देता है। माइग्रेशन चलाने, जाँचने या दर्ज करने वाले routes हटा दिए गए हैं।
+
+## Connected apps को Server Admin पहुँच सौंपना {#oauth-delegation}
+
+OAuth के माध्यम से जुड़े ऐप (जैसे [Claude connector](/docs/b1-admin/integrations/claude)) डिफ़ॉल्ट रूप से आपकी **Server.Admin** अनुमति कभी प्राप्त नहीं करते। जब कोई सर्वर एडमिन स्व-पंजीकृत ऐप को कनेक्ट करता है, तो B1 Admin consent पेज पर **Grant full server admin access** चेकबॉक्स जुड़ जाता है। इसे चुनने पर ऐप को चर्च में आपकी सभी अनुमतियाँ और सर्वर-व्यापी एडमिन अधिकार मिल जाते हैं, जिनमें अन्य चर्चों को प्रभावित करने वाले परिवर्तन भी शामिल हैं। इसके access tokens अधिकतम 15 मिनट चलते हैं, और **Server.Admin** खोते ही renewal विफल हो जाता है। केवल भरोसेमंद ऐप के लिए इसे सक्षम करें। पूरे नियमों के लिए [Server Admin Delegation](/docs/developer/api/connected-apps#server-admin-delegation) देखें।
 
 ## संबंधित पृष्ठ
 

@@ -149,7 +149,7 @@ B1은 교회 이름으로, 상단에 **Light Background Logo**를 넣어 헌금�
 
 헌금 양식에는 처리 수수료를 부담하겠느냐는 확인란이 항상 표시됩니다. 이는 교회가 헌금 전액을 받을 수 있도록 하는 옵션입니다: "I'll generously add ... to cover the transaction fees so you can keep 100% of my donation."(헌금의 100%를 교회가 받으실 수 있도록 거래 수수료 ...를 기꺼이 더하겠습니다.) 수수료 부담을 *필수*로 만들려면 **Settings > Giving**으로 가서 edit를 클릭하고, 키 옆의 **Transaction Fee** 스위치를 켜세요(도움말 문구는 "Automatically forces users to cover the transaction fees"(사용자가 거래 수수료를 부담하도록 자동으로 강제함)입니다). 그러면 양식에 "Transaction fees of ... are applied."(...의 거래 수수료가 적용됩니다.)라고 표시되며, 수수료는 항상 합계에 더해집니다.
 
-수수료 계산에 쓰이는 요율은 **Fees & statements**에 있습니다. 카드의 경우 **Flat Rate [ Credit Card ]**와 **Transaction Fee [ Credit Card ]**가 있으며, 미국 달러로 받는 Stripe 은행(ACH) 헌금의 경우 **Flat Rate [ ACH ]**(백분율)와 **Hard limit [ ACH ]**가 있습니다. 기본값은 제공자의 표준 요율로 설정되어 있습니다. 협상된 요율이 다르다면 바꾼 뒤 **Save**를 클릭하세요. 각 항목은 [Giving 설정 참고 자료](giving-settings.md#processing-fee-rates)에 설명되어 있습니다.
+수수료 계산에 쓰이는 요율은 **Fees & statements**에 있습니다. 카드의 경우 **Flat Rate [ Credit Card ]**와 **Transaction Fee [ Credit Card ]**가 있고, 미국 달러로 받는 Stripe 은행(ACH) 헌금의 경우 **Flat Rate [ ACH ]**(백분율)와 **Hard limit [ ACH ]**가 있으며, Kingdom Funding 은행 헌금의 경우 **Flat Rate [ Kingdom Funding ACH ]**와 **Transaction Fee [ Kingdom Funding ACH ]**가 있습니다(비워 두면 은행 헌금은 카드 요율을 사용합니다). 기본값은 제공자의 표준 요율로 설정되어 있습니다. 협상된 요율이 다르다면 바꾼 뒤 **Save**를 클릭하세요. 각 항목은 [Giving 설정 참고 자료](giving-settings.md#processing-fee-rates)에 설명되어 있습니다.
 
 :::tip
 설정이 끝나면, 온라인 헌금을 교인들에게 알리기 전에 소액으로 테스트 헌금을 해서 모든 것이 작동하는지 확인하세요.
@@ -171,7 +171,7 @@ Kingdom Funding 연동은 현재 베타 버전입니다. 교회에서 이를 사
 6. **Webhook Key**(Kingdom Funding 관리 패널의 웹훅 서명 비밀)를 입력하고, 제공자 아래에 표시된 웹훅 URL을 복사해 Kingdom Funding 설정에 넣으세요. 그래야 Kingdom Funding이 완료된 거래를 B1에 알릴 수 있습니다. 성공한 거래와 실패한 거래 이벤트를 모두 켜세요. 그래야 거절된 정기 헌금이 [실패한 헌금](failed-gifts.md)에 표시됩니다.
 7. **Save**를 클릭하세요.
 
-연결이 끝나면 회원은 헌금 페이지에서 카드/은행 전환 옵션을 보게 되며, 신용카드나 ACH 이체로 헌금할 수 있습니다. Kingdom Funding에는 헌금이 보이는데 B1에는 없다면, [누락된 헌금 가져오기](stripe-import.md)를 사용해 가져오세요.
+연결이 끝나면 회원은 헌금 페이지에서 카드/은행 전환 옵션을 보게 되며, 신용카드나 ACH 이체로 헌금할 수 있습니다. 은행 헌금은 카드 헌금과 다른 처리 수수료가 적용될 수 있습니다. [Kingdom Funding 은행(ACH) 수수료](giving-settings.md#kingdom-funding-ach-fees)를 참조하세요. Kingdom Funding에는 헌금이 보이는데 B1에는 없다면, [누락된 헌금 가져오기](stripe-import.md)를 사용해 가져오세요.
 
 ## PayPal 및 Venmo 버튼
 

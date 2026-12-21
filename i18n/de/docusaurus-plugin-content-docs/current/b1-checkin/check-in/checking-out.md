@@ -1,30 +1,29 @@
 ---
 title: "Auschecken & Kindersicherheit"
-description: "Kinder an einer besetzten B1-Checkin-Station abmelden: mit Sicherheitscodes, geprüften Abholpersonen, Elternausruf, Etikettenneudruck und Notfallmeldungen."
+description: "Kinder an einer B1-Checkin-Station im Modus Assisted Check-in oder Checkout abmelden: mit Sicherheitscodes, geprüften Abholpersonen, Abholbestätigung und Etikettenneudruck."
 ---
 
 # Auschecken & Kindersicherheit
 
 <div class="article-intro">
 
-Auschecken schließt die Schleife beim Kinder-Check-In: Ein Elternteil zeigt den Sicherheitscode von seinem Abhol-Label vor (oder das Personal sucht die Familie über Name oder Telefonnummer), das Kiosk überprüft, wer abholt, und die Kinder werden ausgecheckt. Besetzte Stationen erhalten auch Sicherheits-Tools -- Überprüfung vertrauenswürdiger Abholpersonen, Textnachrichten zum Auffinden von Eltern, Sicherheits-Label-Nachdrucke und einen Notfall-Rundfunk.
+Auschecken schließt die Schleife beim Kinder-Check-In: Ein Elternteil zeigt den Sicherheitscode von seinem Abhol-Label vor (oder das Personal sucht die Familie über Name oder Telefonnummer), das Kiosk überprüft, wer abholt, und die Kinder werden nach einer abschließenden Bestätigung ausgecheckt. Stationen zum Auschecken prüfen außerdem vertrauenswürdige Abholpersonen und drucken Sicherheitsetiketten neu. Das Anpiepsen von Eltern und der Notfall-Broadcast werden über [Live Check-in](../../b1-admin/attendance/live-check-in.md) in B1 Admin gesendet.
 
 </div>
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>
 
-- Auschecken ist auf Stationen verfügbar, die in den Kiosk-Admin-Einstellungen auf **manned**-Modus eingestellt sind
+- Auschecken ist an Stationen verfügbar, die in den Kiosk-[Admin-Einstellungen](../getting-started/admin-settings.md#self-service-and-manned-stations) auf den Modus **Assisted Check-in** oder **Checkout** eingestellt sind
 - Kinder müssen heute [eingecheckt](./completing-checkin.md) worden sein. Ein gedrucktes Abhol-Label mit dem Sicherheitscode ist der übliche Weg, aber das Personal kann die Familie auch über Name oder Telefonnummer finden
-- Paging und Notfall-Rundfunk erfordern, dass Ihre Kirche einen Textnachrichten-Provider in B1 Admin verbunden hat
 
 </div>
 
 ## Einen Auschecken starten
 
-1. Auf einer bemannten Station tippen Sie auf **Check Out** auf dem Lookup-Bildschirm.
+1. An einer Station im Modus Assisted Check-in tippen Sie auf **Check Out** auf dem Lookup-Bildschirm. Eine Checkout-Station öffnet sich bereits auf dem **Check Out**-Tastenfeld.
 2. Geben Sie den 4-stelligen **Sicherheitscode** vom Abhol-Label der Familie ein. Sie können ihn eingeben, den On-Screen-Zahlenblock verwenden oder den Barcode des Labels mit einem USB- oder Bluetooth-Scanner scannen -- der Code wird automatisch gesendet, sobald alle 4 Ziffern eingegeben sind.
-   - Kein Scanner? Tippen Sie auf **Scan** unterhalb des Code-Feldes, um stattdessen die Tablet-Kamera zu verwenden. Halten Sie den QR-Code oder Barcode des Abhol-Labels im Fenster **Scan pickup code** vor die Kamera, dann wird der Code für Sie eingegeben. Standardmäßig wird die Rückkamera verwendet; tippen Sie auf die Wechseltaste, um die Kamera zu wechseln, oder auf **Cancel**, um zur Eingabe zurückzukehren.
+   - Kein Scanner? Tippen Sie unterhalb des Code-Feldes auf **Scan**, um stattdessen die Kamera des Tablets zu verwenden. Halten Sie den QR-Code oder Barcode des Abhol-Labels im Fenster **Scan pickup code** vor die Kamera, dann wird der Code für Sie eingegeben. Verwendet wird die Kamera, die unter **Scanner camera** in den Admin-Einstellungen gewählt ist (standardmäßig die Frontkamera, sofern Sie sie nicht geändert haben); tippen Sie auf die Wechseltaste, um die Kamera zu wechseln, oder auf **Cancel**, um zur Eingabe zurückzukehren.
 3. Das Kiosk zeigt die unter diesem Code eingecheckten Kinder an.
 
 ### Eine Familie ohne Code finden
@@ -47,9 +46,9 @@ Die Suche nach einer Familie über den Namen umgeht den Abgleich des Sicherheits
 
 Unter **Checking out** erscheint jedes Kind mit einem Kontrollkästchen, und zu Beginn sind alle Kinder markiert. Entfernen Sie die Markierung bei jedem Kind, das bleibt, etwa wenn ein Elternteil ein Kleinkind abholt, während ein älteres Geschwisterkind für einen späteren Gottesdienst bleibt. Nur die markierten Kinder werden ausgecheckt; die übrigen bleiben eingecheckt und können später mit demselben Code ausgecheckt werden.
 
-Entfernen Sie die Markierung bei allen, zeigt das Kiosk „Select at least one child to check out.“, und die Abholschaltflächen sind deaktiviert, bis Sie mindestens ein Kind markieren.
+Entfernen Sie die Markierung bei allen, zeigt das Kiosk „Select at least one child to check out.“, und die Abholschaltflächen sowie **Reprint labels** sind deaktiviert, bis Sie mindestens ein Kind markieren.
 
-## Überprüfung, wer abholt
+## Überprüfung, wer abholt {#verifying-who-is-picking-up}
 
 Der Auschecken-Bildschirm fragt, wer die Kinder abholt:
 
@@ -57,48 +56,36 @@ Der Auschecken-Bildschirm fragt, wer die Kinder abholt:
 - **Haushalts-Erwachsene** erscheinen auch in einem Foto-Raster.
 - **Other** ermöglicht es Ihnen, einen Namen (mindestens 2 Zeichen) für jemanden einzugeben, der nicht auf der Liste steht, und dann auf **Check Out** zu tippen.
 
-Stimmt ein eingegebener Name mit jemandem überein, der für diesen Haushalt als **Not Authorized** gekennzeichnet ist – der Abgleich ist nachsichtig bei Groß- und Kleinschreibung, Wortreihenfolge und kleinen Tippfehlern –, blockiert das Kiosk das Auschecken mit der Warnung **Not authorized for pickup**: *Rick Sanders is flagged as not authorized for pickup. Follow your child-safety procedure.* Ein Mitarbeiter kann **Override** wählen, um trotzdem fortzufahren; die Anwesenheitsaufzeichnung zeigt die abholende Person dann als „OVERRIDE: “ gefolgt vom eingegebenen Namen, sodass die Ausnahme später sichtbar bleibt.
+Stimmt ein eingegebener Name mit jemandem überein, der für diesen Haushalt als **Not Authorized** gekennzeichnet ist – der Abgleich ist nachsichtig bei Groß- und Kleinschreibung, Wortreihenfolge und kleinen Tippfehlern –, blockiert das Kiosk das Auschecken mit der Warnung **Not authorized for pickup**: *Rick Sanders is flagged as not authorized for pickup. Follow your child-safety procedure.* Ein Mitarbeiter kann **Override** wählen, um trotzdem fortzufahren. Die Anwesenheitsaufzeichnung zeigt die abholende Person dann als „OVERRIDE: “ gefolgt vom eingegebenen Namen und der ID der Station oder des Mitarbeiterkontos, die oder das sie erfasst hat, sodass die Ausnahme später sichtbar bleibt. Eine gemeinsam genutzte Station kann nicht erkennen, welcher Helfer sie gerade bedient hat; folgen Sie daher dem Verfahren Ihrer Kirche, um festzuhalten, wer eine Überschreibung genehmigt hat.
 
-Tippen Sie auf eine abholende Person (oder geben Sie unter **Other** einen Namen ein und tippen Sie auf **Check Out**), werden die ausgewählten Kinder ausgecheckt. Die Auscheckzeit und der Name der abholenden Person werden bei der Anwesenheitsaufzeichnung jedes Kindes gespeichert; Mitarbeitende sehen sie in B1 Admin als **Ausgecheckt** und **Abgeholt von**. Siehe [Check-in-Details](../../b1-admin/attendance/recording-attendance.md#check-in-details).
+Wenn Sie eine abholende Person antippen (oder unter **Other** einen Namen eingeben und auf **Check Out** tippen), öffnet sich **Confirm pickup**. Dieses Fenster listet die ausgewählten Kinder und *Picking up — Name* auf (*Override • Picking up — Name* nach einer Überschreibung). Gleichen Sie die Namen mit der Person vor Ihnen ab und tippen Sie dann auf **Confirm checkout**, oder auf **Cancel**, um zurückzugehen. Das Kiosk zeigt **Checked out successfully** an und kehrt zu seinem Startbildschirm zurück: dem Suchbildschirm an einer Station im Modus Assisted Check-in oder dem Code-Tastenfeld an einer Checkout-Station. Die Auscheckzeit und der Name der abholenden Person werden bei der Anwesenheitsaufzeichnung jedes Kindes gespeichert; Mitarbeitende sehen sie in B1 Admin als **Ausgecheckt** und **Abgeholt von**. Siehe [Check-in-Details](../../b1-admin/attendance/recording-attendance.md#check-in-details).
 
 :::info
 Vertrauenswürdige und nicht autorisierte Abholpersonen werden vom Kirchenpersonal auf der Seite jeder Person in B1 Admin verwaltet -- siehe [Check-In Safety](../../b1-admin/attendance/checkin-safety.md#trusted-and-not-authorized-pickup-people).
 :::
 
-## Eltern anpiepsen
+## Eltern anpiepsen {#paging-a-parent}
 
-Benötigen Sie einen Elternteil während des Gottesdienstes -- ein Windelwechsel, ein weinendes Kind? Vom Auschecken-Bildschirm einer besetzten Station aus kann das Personal eine **Seite** senden: eine Textnachricht an die Eltern oder Erziehungsberechtigten des Kindes über den Textnachrichten-Provider der Kirche.
-
-1. Geben Sie den Sicherheitscode des Kindes ein (oder suchen Sie die Familie über den Namen), damit dessen Check-in auf dem Bildschirm erscheint.
-2. Tippen Sie auf **Page parent**.
-3. Tippen Sie auf die voreingestellte Nachricht – **Please come to Nursery.** (mit dem Raum des Kindes zur Abholung) oder **Please come to check-in.**, wenn kein Raum zutrifft –, oder geben Sie eine **Custom message** ein und tippen Sie auf **Send custom message**.
-4. Das Kiosk meldet **Sent to 2 phone(s). 0 skipped.** Eltern, die sich von Textnachrichten abgemeldet haben oder keine Handynummer hinterlegt haben, werden übersprungen. Tippen Sie auf **OK**, um zu schließen.
-
-Hat die Kirche keinen Textnachrichten-Provider, zeigt das Kiosk **No SMS provider configured -- set one up in B1Admin Texting settings.**
+Benötigen Sie einen Elternteil während des Gottesdienstes – für einen Windelwechsel, ein weinendes Kind? Das Anpiepsen ist am Kiosk nicht mehr verfügbar. Mitarbeiter mit **Edit Attendance** senden Seiten über [Live Check-in](../../b1-admin/attendance/live-check-in.md#paging-a-parent) in B1 Admin: Finden Sie das Kind in einem Raum oder unter **Recent families**, klicken Sie auf **Page parent**, geben Sie die Nachricht ein und klicken Sie auf **Send page**.
 
 ## Etiketten nachdrucken {#reprinting-labels}
 
-Wenn ein Namensschild oder Abhol-Label verloren oder beschädigt wird, kann das Personal auf einer bemannten Station die Etiketten der Familie vom Auschecken-Bildschirm aus **nachdrucken**: Geben Sie den Sicherheitscode ein (oder suchen Sie die Familie über den Namen) und tippen Sie dann auf **Reprint labels**. Der Nachdruck verwendet denselben Drucker, dieselben Etikettenvorlagen und denselben Sicherheitscode wie das ursprüngliche Check-in, und das Kiosk bestätigt mit **Labels sent to printer**. Druckt keine der Gruppen der Familie Etiketten, lautet die Meldung **No labels to print.**
+Wenn ein Namensschild oder Abhol-Label verloren oder beschädigt wird, kann das Personal an einer Station im Modus Assisted Check-in oder Checkout die Etiketten der Familie vom Auschecken-Bildschirm aus **nachdrucken**: Geben Sie den Sicherheitscode ein (oder suchen Sie die Familie über den Namen), stellen Sie sicher, dass die Kinder, deren Etiketten Sie benötigen, markiert sind, und tippen Sie dann auf **Reprint labels**. Nur die Etiketten der markierten Kinder werden neu gedruckt. Der Nachdruck verwendet denselben Drucker, dieselben Etikettenvorlagen und denselben Sicherheitscode wie das ursprüngliche Check-in, und das Kiosk bestätigt mit **Labels sent to printer**. Der Nachdruck checkt niemanden aus.
 
-Wenn Sie eine Familie nach Namen finden und die Kinder zu unterschiedlichen Zeiten eingecheckt wurden, behält jedes Etikett den Code aus seinem eigenen Check-in. **Reprint labels** ist deaktiviert, wenn einer der angezeigten Check-ins keinen 4-stelligen Sicherheitscode hat.
+Nachdem Mitarbeiter ein Kind in Live Check-in [in einen anderen Raum verschoben](../../b1-admin/attendance/live-check-in.md#moving-a-child-to-another-room) haben, drucken Sie die Etiketten des Kindes auf diesem Weg neu, damit das Namensschild den neuen Raum zeigt. Druckt keine der Gruppen der Familie Etiketten, lautet die Meldung **No labels to print.**
 
-## Notfall-Rundfunk {#emergency-broadcast}
+Wenn Sie eine Familie über den Namen finden und die Kinder zu unterschiedlichen Zeiten eingecheckt wurden, behält jedes Etikett den Code aus seinem eigenen Check-in. **Reprint labels** ist deaktiviert, wenn einer der ausgewählten Check-ins keinen 4-stelligen Sicherheitscode hat.
 
-Im Notfall kann das Personal die Erziehungsberechtigten von **jedem eingecheckten Kind** des aktuellen Gottesdienstes auf einmal benachrichtigen:
+Können die Etiketten nicht gesendet werden, bieten Ihnen das Fenster **Labels need attention** die Optionen **Retry printing** oder **Continue without printing**.
 
-1. Öffnen Sie die [Admin-Einstellungen](../getting-started/admin-settings.md) des Kiosks (7 schnelle Taps auf das Header-Logo, plus die PIN, falls gesetzt).
-2. Tippen Sie auf **Emergency broadcast**. Diese Option funktioniert auf jeder Station, nicht nur auf besetzten.
-3. Tippen Sie auf den **Gottesdienst**, an den gesendet werden soll. Der aktuelle Gottesdienst des Kiosks ist vorausgewählt; die Nachricht geht an die Erziehungsberechtigten aller, die heute für diesen Gottesdienst eingecheckt sind.
-4. Geben Sie die **Message** ein (mindestens 2 Zeichen) und dann **EMERGENCY** in das Feld **Type EMERGENCY to confirm** -- die Schaltfläche **Send broadcast** bleibt deaktiviert, bis Sie es tun.
-5. Das Kiosk meldet **Sent to 42 phone(s). 3 skipped.** – „übersprungen“ bedeutet, dass die Person sich von Textnachrichten abgemeldet hat oder keine Handynummer hinterlegt ist. Tippen Sie auf **OK**, um zu schließen.
+## Notfall-Broadcast {#emergency-broadcast}
 
-:::warning
-Der Rundfunk geht an jeden eingecheckten Haushalt für den ausgewählten Gottesdienst. Verwenden Sie ihn nur für echte Notfälle -- Evakuierungen, Sperrungen, extreme Wetterbedingungen.
-:::
+Der Notfall-Broadcast, der die Erwachsenen jedes für einen Gottesdienst eingecheckten Haushalts per Textnachricht erreicht, wurde von den Admin-Einstellungen des Kiosks zu [Live Check-in](../../b1-admin/attendance/live-check-in.md#emergency-broadcast) in B1 Admin verschoben. Lassen Sie B1 Admin am Check-in-Tisch auf einem Telefon oder Computer geöffnet, damit Mitarbeiter schnell darauf zugreifen können. Dieselbe Seite enthält eine [Evakuierungsliste](../../b1-admin/attendance/live-check-in.md#evacuation-roster), die Sie einfrieren und drucken können.
 
 ## Verwandte Artikel
 
 - [Check-In abschließen](./completing-checkin.md) -- wo Sicherheitscodes und Abhol-Labels herkommen
 - [Check-In Safety](../../b1-admin/attendance/checkin-safety.md) -- Konfiguration von Kapazitäten, Verhältnissen, Abholpersonen und der Anforderung an den Textnachrichten-Provider
+- [Live Check-in](../../b1-admin/attendance/live-check-in.md) — Eltern anpiepsen, den Notfall-Broadcast und den Abholverlauf in B1 Admin
 - [Printer Setup](../getting-started/printer-setup.md) -- Konfiguration des Label-Druckers
-- [Admin-Einstellungen und Kiosk-PIN](../getting-started/admin-settings.md) -- Aktivieren des Modus für besetzte Stationen
+- [Admin-Einstellungen und Kiosk-PIN](../getting-started/admin-settings.md) — Auswahl des Stationsmodus Assisted Check-in oder Checkout

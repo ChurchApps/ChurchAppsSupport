@@ -62,7 +62,8 @@ Sous le pavé, vous pouvez voir jusqu'à trois autres actions, selon la configur
 
 - **Scanner un code** -- pour les familles qui ont déjà [pointé leur arrivée sur leur téléphone](./scanning-codes.md) et ont besoin que leurs étiquettes soient imprimées.
 - **S'inscrire comme invité** -- affiché lorsque l'église a activé l'inscription des invités par code QR (voir plus bas).
-- **Enregistrer la sortie** -- affiché uniquement sur les [postes avec personnel](../getting-started/admin-settings.md#self-service-and-manned-stations) ; ouvre le [parcours de sortie](./checking-out.md).
+- **Enregistrer la sortie** -- affiché uniquement sur les [postes d'enregistrement assisté](../getting-started/admin-settings.md#self-service-and-manned-stations) ; ouvre le [parcours de sortie](./checking-out.md). Sur un poste de sortie, le parcours s'ouvre sur le clavier de codes de sortie au lieu de cet écran.
+- **Liste d'arrivée** -- affichée uniquement sur les postes d'enregistrement assisté ; une liste d'attente des quatre derniers chiffres de téléphone, pour les familles qui arrivent pendant que le kiosque est hors ligne. Voir [Tenir une liste d'attente pendant une panne](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage).
 
 Si la borne reste inutilisée sur cet écran assez longtemps, le diaporama de l'[écran de veille](../getting-started/kiosk-display.md#idle-screen) de l'église démarre (lorsqu'un écran de veille est configuré). Touchez n'importe où pour revenir au pavé.
 
@@ -73,7 +74,7 @@ Si votre église a activé l'inscription des invités par code QR, un lien **S'i
 1. Touchez **S'inscrire comme invité**. Une fenêtre s'ouvre avec un code QR et le message **Numérisez pour vous inscrire comme invité.**
 2. Choisissez comment remplir le [formulaire d'inscription des invités](../../b1-church/checkin/guest-registration.md) :
    - **Sur votre téléphone** -- Numérisez le code QR, remplissez le formulaire sur votre téléphone, puis touchez **OK** pour fermer la fenêtre.
-   - **Sur la borne** -- Touchez **S'inscrire ici** pour ouvrir le même formulaire directement sur la tablette. Remplissez-le et touchez **S'inscrire**, puis touchez **Terminé** (ou la flèche de retour) pour revenir à l'écran de recherche.
+   - **Sur la borne** -- Touchez **S'inscrire ici** pour ouvrir le même formulaire directement sur la tablette. Remplissez-le et touchez **S'inscrire**, puis touchez **Terminé** (ou la flèche de retour) pour revenir à l'écran de recherche. Lorsque le kiosque fonctionne dans un navigateur web, ce bouton affiche **Afficher le code QR en grand** et ouvre un code QR plein écran à scanner à la place du formulaire.
 3. Une fois inscrit, recherchez votre famille par nom ou par numéro de téléphone pour pointer votre arrivée.
 
 :::info

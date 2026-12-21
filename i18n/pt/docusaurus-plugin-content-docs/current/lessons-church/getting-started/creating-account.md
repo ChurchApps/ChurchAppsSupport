@@ -21,10 +21,10 @@ O Lessons.church usa o mesmo sistema de contas ChurchApps que o B1.church. Se vo
 
 ## Registrando uma Nova Conta
 
-1. Acesse [Lessons.church](https://lessons.church) no seu navegador.
-2. Clique em **Registrar** na barra de navegação superior (ao lado de **Login**), ou em **Cadastre-se GRATUITAMENTE no Currículo** na página inicial.
+1. Acesse [lessons.church/login](https://lessons.church/login) no seu navegador. As páginas públicas não têm mais os botões **Login** ou **Registrar**, então use este endereço.
+2. Clique em **Registrar** abaixo do formulário de login.
 3. O formulário de registro se abre.
-4. Insira seu **nome**, **sobrenome** e **endereço de e-mail**.
+4. Insira seu **nome**, **sobrenome** e **endereço de e-mail** -- ou clique em **Continuar com o Google** ou **Continuar com a Microsoft** para se registrar com essa conta.
 5. Crie uma **senha** para sua conta.
 6. Envie o formulário de registro.
 
@@ -52,11 +52,11 @@ Se alguém na sua igreja já configurou o Lessons.church, peça para garantir qu
 
 Se você já tem uma conta ChurchApps do B1.church ou outra ferramenta ChurchApps:
 
-1. Acesse [Lessons.church](https://lessons.church) e clique em **Login**.
-2. Insira seu **e-mail** e **senha** existentes.
+1. Acesse [lessons.church/login](https://lessons.church/login). Abrir o portal ou a área administrativa sem estar conectado também leva você até aqui.
+2. Insira seu **e-mail** e **senha** existentes, ou clique em **Continuar com o Google** ou **Continuar com a Microsoft** para entrar com uma conta Google ou Microsoft que use o mesmo endereço de e-mail.
 3. Você será levado ao portal onde pode gerenciar suas salas de aula e cronogramas. Se você fizer parte de mais de uma igreja, escolha a igreja com a qual deseja trabalhar quando for solicitado.
 
-Depois de entrar, seu nome substitui os botões **Login** e **Registrar** no cabeçalho. Clique nele para acessar os links **Cronogramas**, **Admin** (somente editores de conteúdo) e **Sair**.
+Depois de entrar, seu nome aparece no cabeçalho. Clique nele para acessar os links **Cronogramas**, **Admin** (somente editores de conteúdo) e **Sair**.
 
 :::info
 Sua conta ChurchApps funciona em todos os produtos ChurchApps. Uma única conta dá acesso ao B1 Admin, B1.church, Lessons.church e mais.

@@ -62,7 +62,8 @@ Under tastaturet kan du se opptil tre flere handlinger, avhengig av hvordan meni
 
 - **Scan code** -- for familier som allerede [har sjekket inn på telefonen sin](./scanning-codes.md) og trenger at etiketter skrives ut.
 - **Register as guest** -- vises når menigheten har slått på QR-registrering for gjester (se nedenfor).
-- **Check out** -- vises bare på [bemannede stasjoner](../getting-started/admin-settings.md#self-service-and-manned-stations); åpner [utsjekkingsflyten](./checking-out.md).
+- **Check out** -- vises bare på [Assisted Check-in-stasjoner](../getting-started/admin-settings.md#self-service-and-manned-stations); åpner [utsjekkingsflyten](./checking-out.md). En Checkout-stasjon åpner på utsjekkingstastaturet i stedet for denne skjermen.
+- **Arrival list** -- vises bare på Assisted Check-in-stasjoner; en venteliste med telefonsifre for familier som ankommer mens kiosken er frakoblet. Se [Holde en venteliste under et avbrudd](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage).
 
 Hvis kiosken står urørt på denne skjermen lenge nok, starter menighetens [hvileskjerm](../getting-started/kiosk-display.md#idle-screen) med lysbildefremvisning (når en er satt opp). Trykk hvor som helst for å gå tilbake til tastaturet.
 
@@ -73,7 +74,7 @@ Hvis menigheten din har QR-registrering for gjester slått på, vises en lenke *
 1. Trykk på **Register as guest**. Et vindu åpnes med en QR-kode og meldingen **Scan to register as a guest**.
 2. Velg hvordan du vil fylle ut [registreringsskjemaet for gjester](../../b1-church/checkin/guest-registration.md):
    - **På telefonen din** -- Skann QR-koden, fyll ut skjemaet på telefonen, og trykk på **OK** for å lukke vinduet.
-   - **På kiosken** -- Trykk på **Register here** for å åpne det samme skjemaet direkte på nettbrettet. Fyll det ut og trykk på **Register**, og trykk deretter på **Done** (eller tilbakepilen) for å gå tilbake til oppslagsskjermen.
+   - **På kiosken** -- Trykk på **Register here** for å åpne det samme skjemaet direkte på nettbrettet. Fyll det ut og trykk på **Register**, og trykk deretter på **Done** (eller tilbakepilen) for å gå tilbake til oppslagsskjermen. Når kiosken kjører i en nettleser, står det på denne knappen **Show larger QR code**, og den åpner en QR-kode i fullskjerm å skanne i stedet for skjemaet.
 3. Når du er registrert, søker du etter familien din med navn eller telefonnummer for å sjekke inn.
 
 :::info

@@ -28,7 +28,7 @@ description: "在 B1.church 成员门户中以新闻形式阅读教会的最新�
 - 点击卡片即可在覆盖首页的弹出面板中阅读全文——包括图片、作者和日期以及完整正文。关闭面板即可返回原来的位置。
 - 点击板块标题中的 **All news**（全部新闻）即可打开新闻屏幕。
 
-如果教会为新闻选择了单一的博客分类，则只有该分类的文章会显示在这里和新闻屏幕上；其他文章仅保留在网站博客中。
+如果教会为新闻选择了特定的博客分类，则只有这些分类的文章会显示在这里和新闻屏幕上；其他文章仅保留在网站博客中。
 
 ## 新闻屏幕
 
@@ -50,4 +50,4 @@ description: "在 B1.church 成员门户中以新闻形式阅读教会的最新�
 
 - [博客](./blog.md) -- 教会网站上的相同文章，包含分类、标签和 RSS
 - [浏览 B1App](../getting-started/navigating.md#home) -- 首页仪表板的每个板块
-- [移动应用设置（B1 Admin）](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- 教会如何开启新闻并选择分类
+- [移动应用设置（B1 Admin）](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- 教会如何开启新闻并选择其分类

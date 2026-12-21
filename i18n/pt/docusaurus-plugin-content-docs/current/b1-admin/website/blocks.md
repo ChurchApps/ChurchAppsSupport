@@ -15,7 +15,7 @@ Blocos são trechos de conteúdo do site que você cria uma vez e reutiliza em q
 <h4>Antes de começar</h4>
 
 - Você precisa de permissão para editar o conteúdo do site
-- Use um computador ou tablet; o editor de blocos é o mesmo editor em tela cheia usado para as páginas
+- O editor de blocos é o mesmo editor em tela cheia usado para as páginas, então um computador ou tablet é mais fácil, embora ele também funcione em celular
 
 </div>
 

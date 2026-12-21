@@ -32,7 +32,7 @@ L'écran est intitulé **Qui s'enregistre ?** avec un indicateur d'étapes **Rec
 - Un **résumé de ses attributions de groupes actuelles** (affiché sous forme de petites puces sous le nom lorsque la carte est réduite)
 - Un badge **Déjà enregistré** s'il ou elle s'est déjà enregistré(e) pour ce service aujourd'hui
 - Un **badge d'avertissement** jaune affichant ses **notes de badge** (allergies ou autres alertes) lorsqu'il en existe
-- Une **icône crayon** sur les [postes avec personnel](../getting-started/admin-settings.md#self-service-and-manned-stations) pour [modifier la fiche de la personne](#editing-a-profile-manned-stations)
+- Une **icône crayon** sur les [postes d'enregistrement assisté](../getting-started/admin-settings.md#self-service-and-manned-stations) pour [modifier la fiche de la personne](#editing-a-profile-manned-stations)
 - Une **flèche d'expansion/réduction** à droite
 
 Une carte reçoit une bande colorée sur son bord gauche dès que la personne a au moins un groupe sélectionné. Si le foyer se charge sans aucun membre, l'écran affiche **Aucun membre du foyer trouvé**.
@@ -53,9 +53,9 @@ La carte développée affiche également les puces **Membre**, **Invité** et **
 
 Touchez de nouveau la carte du membre pour la réduire.
 
-## Modifier une fiche (postes avec personnel) {#editing-a-profile-manned-stations}
+## Modifier une fiche (postes d'enregistrement assisté) {#editing-a-profile-manned-stations}
 
-Sur un poste en [mode poste avec personnel](../getting-started/admin-settings.md#self-service-and-manned-stations), chaque carte de membre comporte une **icône crayon**. Un bénévole peut la toucher pour corriger une fiche sur-le-champ, sans ouvrir B1 Admin :
+Sur un poste en [mode enregistrement assisté](../getting-started/admin-settings.md#self-service-and-manned-stations), chaque carte de membre comporte une **icône crayon** (sauf sur un [poste enregistré](../getting-started/admin-settings.md#registering-a-managed-station), qui ne peut pas modifier les fiches). Un bénévole peut la toucher pour corriger une fiche sur-le-champ, sans ouvrir B1 Admin :
 
 1. Touchez le **crayon** sur la carte du membre. La fenêtre **Modifier la fiche** charge les informations actuelles de la personne.
 2. Modifiez l'un des champs **Prénom**, **Nom**, **Date de naissance** (saisie au format `AAAA-MM-JJ`), **Téléphone mobile**, **Courriel** ou **Notes de badge**.

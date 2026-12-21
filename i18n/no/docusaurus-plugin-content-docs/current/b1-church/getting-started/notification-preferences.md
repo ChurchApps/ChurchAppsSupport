@@ -41,7 +41,7 @@ Under de globale innstillingene lister **Notification Categories** («Choose whi
 - **I appen** -- Klokken/merket inne i appen.
 - **Tekst** -- En tekstmelding til mobiltelefonen din. Dette alternativet vises bare hvis menigheten din har satt opp tekstmeldinger, og bare **Arrangementspåminnelser**, **Tjeneste og plan**, **Oppgaver og oppfølginger** og **Kunngjøringer fra menigheten** kan sendes som tekst. Tekstmeldinger kommer bare når **Tekstmeldinger** også er slått på.
 
-Typene er **Direktemeldinger**, **Arrangementspåminnelser**, **Tjeneste og plan**, **Oppgaver og oppfølginger**, **Gruppechat**, **Kunngjøringer fra menigheten** og **Gruppeaktivitet** (for eksempel forespørsler om å bli med i en gruppe du leder). Hver kanal vises som en brikke du trykker på for å slå den av eller på. Du kan for eksempel ha push-varsler på for Direktemeldinger, men av for Kunngjøringer fra menigheten.
+Typene er **Direktemeldinger**, **Arrangementspåminnelser**, **Tjeneste og plan**, **Oppgaver og oppfølginger**, **Gruppechat**, **Kunngjøringer fra menigheten** og **Gruppeaktivitet** (for eksempel forespørsler om å bli med i en gruppe du leder). Hver kanal vises som en knapp du trykker på for å slå den av eller på; en kanal som er på, er fylt med menighetens farge og viser en hake. Du kan for eksempel ha push-varsler på for Direktemeldinger, men av for Kunngjøringer fra menigheten.
 
 Alle typer starter med push, e-post og varsler i appen slått på. Tekstmeldinger starter på for påminnelser, tjeneste og oppgaver, og av for kunngjøringer. En kategori menigheten din har låst, viser et hengelås («Required for safety/legal reasons.»), og brikkene kan ikke endres.
 

@@ -21,7 +21,7 @@ Profile पेज आपको अपनी व्यक्तिगत खा�
 
 ## अपनी Profile खोलना {#opening-your-profile}
 
-B1 Admin में ऊपर-दाईं ओर अपनी प्रोफ़ाइल फ़ोटो पर क्लिक करें और **Edit Profile** चुनें। Profile पेज पर बाईं ओर आपका नाम और email होता है, और दाईं ओर **Linked Accounts**, **Two-Factor Sign-In**, और **Account Deletion** सेक्शन होते हैं।
+आपकी प्रोफ़ाइल फ़ोटो पर B1 Admin के ऊपर-दाएँ कोने में क्लिक करें और **Edit Profile** चुनें। Profile पेज पर बाईं ओर आपका नाम और ईमेल होता है, और दाईं ओर **Linked Accounts**, **Two-Factor Sign-In**, और **Account Deletion** सेक्शन होते हैं। जब आपका ब्राउज़र B1 Admin को ऐप के रूप में इंस्टॉल कर सकता है, तो **Linked Accounts** के ऊपर एक **Install B1Admin** बटन दिखता है (देखें [B1 Admin को एक ऐप के रूप में इंस्टॉल करना](../introduction.md#installing-b1-admin))।
 
 ## Profile की जानकारी {#profile-information}
 

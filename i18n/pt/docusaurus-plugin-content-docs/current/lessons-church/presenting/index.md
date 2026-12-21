@@ -13,7 +13,7 @@ O Lessons.church fornece ferramentas para ajudar seus voluntários a ensinar cad
 
 ## Modo Apresentador
 
-Na hora de ensinar, clique em **Iniciar Lição** em qualquer lição. O Modo Apresentador reproduz os vídeos e slides da lição em tela cheia, um de cada vez, na ordem da lição. Você avança com as setas do teclado ou as setas na tela. Para uma TV de sala sem mãos, o aplicativo [FreePlay](https://freeplay.church) reproduz a lição agendada automaticamente.
+Na hora de ensinar, clique em **Reproduzir no navegador** em qualquer lição. O Modo Apresentador reproduz os vídeos e slides da lição em tela cheia, um de cada vez, na ordem da lição. Você avança com as setas do teclado ou as setas na tela. Para uma TV de sala sem mãos, o aplicativo [FreePlay](https://freeplay.church) reproduz a lição agendada automaticamente.
 
 ## Ensinando pelo app B1
 
@@ -33,7 +33,7 @@ Uma manhã de domingo típica pode seguir este fluxo:
 
 1. Baixe o pacote e imprima as folhas de atividade ou as páginas para colorir no início da semana.
 2. Compartilhe o link da lição, ou a página de próximas lições da sala, com a equipe para que ela revise as funções.
-3. Abra a lição no computador ou na TV da sala e clique em **Iniciar Lição** quando o primeiro vídeo estiver na hora.
+3. Abra a lição no computador ou na TV da sala e clique em **Reproduzir no navegador** quando o primeiro vídeo estiver na hora.
 4. Conduza a lição enquanto os voluntários acompanham pelo app B1 ou em um roteiro impresso.
 
 :::tip

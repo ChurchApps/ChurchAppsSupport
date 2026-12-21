@@ -1,6 +1,6 @@
 ---
 title: "Kaligtasan sa Check-In"
-description: "I-configure sa B1 Admin ang kaligtasan ng bata: kapasidad ng kuwarto, ratio ng volunteer, listahan ng sumusundo, at text sa magulang sa check-in."
+description: "I-configure sa B1 Admin ang kaligtasan ng bata: kapasidad ng silid, ratio ng volunteer, listahan ng sumusundo, text sa magulang, at emergency broadcast para sa check-in."
 ---
 
 # Kaligtasan sa Check-In
@@ -24,7 +24,7 @@ May kasamang mga kontrol sa kaligtasan ng mga bata ang B1 para sa check-in: limi
 
 Maaaring magpatupad ng sariling limitasyon ang bawat check-in room (grupo). Buksan ang grupo, i-click ang **Edit** para i-edit ang mga setting nito, at hanapin ang seksyong **Check-In Capacity**:
 
-- **Capacity** -- Ang pinakamaraming taong maaaring naka-check in sa silid na ito nang sabay-sabay. Kapag puno na ang silid, hinaharangan ang check-in dito at pinangangalanan ng kiosk ang punong silid.
+- **Capacity** -- Ang pinakamaraming taong maaaring naka-check in sa silid na ito nang sabay-sabay. Kapag puno na ang silid, hinaharangan ang check-in dito at pinangangalanan ng kiosk ang punong silid. Minamarkahan din ng room picker ng kiosk ang bawat silid bilang **Open** o **Full**, at nire-refresh ito tuwing 30 segundo.
 - **Guest Capacity** -- Opsyonal na hiwalay na limitasyon sa dami ng bisitang kayang tanggapin ng silid.
 - **Closed for Check-In** -- Itakda sa **Yes** para agad na ihinto ang lahat ng check-in sa silid na ito (halimbawa, kapag kanselado ang klase o hindi magagamit ang silid). Gumagana pa rin ang mga check-out.
 
@@ -52,7 +52,7 @@ Ang Capacity at Closed for Check-In ay palaging mahigpit na limitasyon — ang p
 
 ## Mga Uri ng Check-In {#check-in-types}
 
-Itinatala ng bawat check-in kung ang tao ay **Member**, **Guest**, o **Volunteer**. Pinipili ang uri gamit ang mga chip sa household screen ng kiosk (ang Member ang default); sa isang [manned station](../../b1-checkin/getting-started/admin-settings.md), ang volunteer na nagpapatakbo ng kiosk ang pumipili nito. Nakakaapekto ang mga uri sa mga patakarang pangkaligtasan — ang mga volunteer ang nagbibigay ng saklaw sa ratio, at ang mga bisita ay nabibilang sa Guest Capacity ng silid.
+Itinatala ng bawat check-in kung ang tao ay **Member**, **Guest**, o **Volunteer**. Pinipili ang uri gamit ang mga chip sa household screen ng kiosk (ang Member ang default); sa isang [Assisted Check-in station](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations), ang volunteer na nagpapatakbo ng kiosk ang pumipili nito. Kung mali ang napiling uri, maaaring itama ito ng staff habang may serbisyo mula sa [Live Check-in](live-check-in.md#correcting-a-check-in-type). Nakakaapekto ang mga uri sa mga patakarang pangkaligtasan — ang mga volunteer ang nagbibigay ng saklaw sa ratio, at ang mga bisita ay nabibilang sa Guest Capacity ng silid.
 
 ## Gabay sa Edad at Grade ng Silid {#age-and-grade-room-guidance}
 
@@ -88,24 +88,28 @@ Magdagdag ng mga larawan sa mga mapagkakatiwalaang sumusundo hangga't maaari —
 
 Parehong nagpapadala ng text message ang dalawang tampok sa pamamagitan ng nakakonektang texting provider ng inyong simbahan — walang built-in na SMS service, kaya dapat munang i-configure ang isa sa mga sinusuportahang provider.
 
-- **Page a parent** -- Mula sa check-out screen ng kiosk na may nagbabantay, maaaring i-text ng staff ang mga magulang/guardian ng isang naka-check in na bata (halimbawa, "Pakipuntahan po ang nursery").
-- **Emergency broadcast** -- Mula sa admin settings ng kiosk, maaaring i-text ng staff nang sabay-sabay ang mga guardian ng bawat naka-check in na sambahayan para sa napiling serbisyo. Kailangang i-type ang **EMERGENCY** para makumpirma ang pagpapadala.
+- **Page a parent** -- Mula sa [Live Check-in](live-check-in.md#paging-a-parent) sa B1 Admin, ini-click ng staff ang **Page parent** sa row ng batang naka-check in para i-text ang mga adult sa sambahayan ng bata (halimbawa, "Pakipuntahan po ang nursery").
+- **Emergency broadcast** -- Mula sa [Live Check-in](live-check-in.md#emergency-broadcast), maaaring i-text ng staff nang sabay-sabay ang mga adult ng bawat naka-check in na sambahayan para sa napiling serbisyo. Kailangang i-type ang **SEND** para makumpirma ang pagpapadala.
 
-Awtomatikong nilalaktawan ang mga taong nag-opt out sa mga text, o walang mobile number na nakatala — iuulat ng kiosk kung ilang mensahe ang naipadala at ilan ang nalaktawan.
+Kailangan ng dalawa ang permiso na **Edit Attendance**. Awtomatikong nilalaktawan ang mga taong nag-opt out sa mga text, o walang mobile number na nakatala -- iuulat ng B1 Admin kung ilang mensahe ang naipadala, ilan ang pumalya, at ilan ang nalaktawan.
 
-Tingnan ang gabay sa panig ng kiosk sa [Check-Out at Kaligtasan ng Bata](../../b1-checkin/check-in/checking-out.md).
+:::info
+Wala na sa B1 Checkin kiosk ang paging at ang emergency broadcast. Ipinapadala ito ng staff mula sa Live Check-in sa telepono, tablet, o computer na naka-sign in sa B1 Admin.
+:::
 
 ## Pagrepaso ng mga Check-Out {#reviewing-check-outs}
 
-Sa istasyong may bantay na kiosk, hinahanap ng staff ang pamilya sa pamamagitan ng security code, o sa apelyido o phone number kapag nawawala ang pickup label, at maaaring i-check out ang ilan sa mga bata habang nananatili ang iba. Itinatala ng bawat check-out ang oras at kung sino ang sumundo sa bata. Maaaring suriin ito ng staff sa B1 Admin:
+Sa isang Assisted Check-in o Checkout kiosk station, hinahanap ng staff ang pamilya sa pamamagitan ng security code, o sa apelyido o phone number kapag nawawala ang pickup label, at maaaring i-check out ang ilan sa mga bata habang nananatili ang iba. Itinatala ng bawat check-out ang oras at kung sino ang sumundo sa bata. Maaaring suriin ito ng staff sa B1 Admin:
 
+- **Habang may serbisyo** -- Ipinapakita ng [Live Check-in](live-check-in.md) ang roster ng bawat kuwarto, at inililista ng tab nitong **Pickup history** kung sino ang sinundo, ng sino, at kailan, para sa anumang petsa.
 - **Today, by room** -- Sa pahina ng Attendance, i-click ang **Today** sa tabi ng kuwarto para makita kung sino ang naroon pa at sino na ang nasundo. Tingnan ang [Seeing Who Is in a Room Today](index.md#seeing-who-is-in-a-room-today).
 - **By session or person** -- Ipinapakita ng attendance list ng session at ng attendance history ng bawat tao ang **Checked In By**, **Checked Out**, at **Picked Up By**. Tingnan ang [Check-In Details](recording-attendance.md#check-in-details).
 
 ## Mga Kaugnay na Artikulo
 
 - [Check-In](check-in.md) — setup ng kiosk at hardware
-- [Check-Out at Kaligtasan ng Bata](../../b1-checkin/check-in/checking-out.md) — ang check-out sa kiosk, pag-verify ng sumusundo, at mga paraan ng paging
+- [Live Check-in](live-check-in.md) — pagbabantay sa mga kuwarto, pagtawag sa mga magulang, at emergency broadcast habang may serbisyo
+- [Check-Out at Kaligtasan ng Bata](../../b1-checkin/check-in/checking-out.md) — ang check-out sa kiosk at ang mga daloy ng pag-verify ng sumusundo
 - [Paglikha ng mga Grupo](../groups/creating-groups.md) — kung nasaan ang mga setting ng silid
 - [Attendance Setup](setup.md) — mga serbisyo, oras ng serbisyo, at pagtatalaga ng silid
 - [Minimum na Edad para sa Private Message](../settings/mobile-app.md#member-directory--messaging-settings) — hinaharangan ang bagong private-message na usapan sa mga bata habang nananatili sila sa directory

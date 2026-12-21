@@ -1,6 +1,6 @@
 ---
 title: "Presenter Mode"
-description: "I-play ang mga video at slide ng aralin sa Lessons.church nang full screen sa projector o TV ng classroom gamit ang Start Lesson, at lumipat sa pagitan ng mga ito gamit ang arrow keys."
+description: "I-play ang mga video at slide ng aralin sa Lessons.church nang full screen sa projector o TV ng classroom gamit ang Play in browser, at lumipat sa pagitan ng mga ito gamit ang arrow keys."
 ---
 
 # Presenter Mode
@@ -21,8 +21,8 @@ Ginagawang full-screen na slideshow ng Presenter Mode ang media ng aralin. Bawat
 
 ## Pagsisimula ng Presentasyon {#starting-the-presentation}
 
-1. Buksan ang aralin na gusto mong ipresenta at piliin ang tamang **Venue** sa sidebar.
-2. I-click ang **Start Lesson** sa itaas ng pahina.
+1. Buksan ang aralin na nais mong ipresenta at piliin ang tamang venue (teaching format) sa toolbar sa itaas ng mga seksyon.
+2. I-click ang **Play in browser** sa itaas ng pahina. Sa aralin mula sa [external provider](../browsing/external-providers.md), piliin ang **Venue** sa sidebar at i-click ang **Start Lesson** sa halip.
 3. Lilipat ang browser sa full screen at ipapatugtog ang unang item. Awtomatikong nagpe-play ang mga video; nananatili ang mga slide hanggang lumipat ka.
 
 ## Paglipat sa Pagitan ng mga Item {#moving-between-items}
@@ -41,7 +41,7 @@ Ang mga Vimeo video na minarkahan ng provider bilang looping (halimbawa, countdo
 
 ## Paggamit sa FreePlay {#using-with-freeplay}
 
-Hinahayaan ka ng **[FreePlay](https://freeplay.church)** na ipakita ang mga aralin sa TV nang walang hiwalay na computer. I-install ang app sa Android TV, Fire TV, o Apple TV device, ikonekta ito sa iyong simbahan, at awtomatikong lalabas ang nakaiskedyul na aralin para sa bawat classroom gamit ang parehong media na ipinapakita ng Presenter Mode. Magandang opsyong walang kamay ito para sa mga classroom na may nakalaang screen. Tingnan ang [FreePlay docs](/docs/freeplay/) para sa setup.
+**[FreePlay](https://freeplay.church)** ay nagbibigay-daan na ipakita ang mga aralin sa TV nang hindi nangangailangan ng hiwalay na computer. I-install ang app sa Apple TV, Fire TV, o Android TV device, piliin ang **Lessons.church**, at i-download ang aralin para ma-play ito gamit ang remote, kahit offline, kasama ang parehong media na ipinapakita ng Presenter Mode. Hindi kailangan ng sign-in sa Lessons.church. I-click ang **Find in FreePlay** sa anumang pahina ng study o aralin para makita kung ano ang pipiliin sa TV; tingnan ang [Playing Lessons on a TV](../browsing/index.md#playing-lessons-on-a-tv). Para awtomatikong i-play ng bawat classroom ang nakaiskedyul nitong aralin, ikonekta na lang ang FreePlay sa mga plano ng B1 ng iyong simbahan. Tingnan ang [FreePlay docs](/docs/freeplay/) para sa setup.
 
 ## Paggamit sa FreeShow {#using-with-freeshow}
 

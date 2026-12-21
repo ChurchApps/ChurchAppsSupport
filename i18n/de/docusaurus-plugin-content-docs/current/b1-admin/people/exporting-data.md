@@ -45,9 +45,9 @@ Für einen vollständigen Export aller Ihrer B1-Daten (nicht nur der Personen) n
 
 1. Wählen Sie im Sprungmenü **Einstellungen > Einstellungen**.
 2. Klicken Sie im linken Einstellungsmenü oben unter dem Namen Ihrer Gemeinde auf den Link **Import/Export**.
-3. Wählen Sie im Dropdown **Datenquelle** die Option **B1-Datenbank**.
+3. Klicken Sie unter **Choose a data source** auf die Karte **B1 Database**.
 4. Prüfen Sie die Vorschau der Daten und klicken Sie auf **Weiter zum Ziel**.
-5. Wählen Sie **B1-Export-ZIP** als Exportziel.
+5. Klicken Sie unter **Send it to** auf **B1 Export Zip** und dann auf **Start Export**.
 6. Verfolgen Sie den Fortschritt des Exports, bis alle Einträge grüne Häkchen zeigen.
 7. Die Exportdatei wird automatisch heruntergeladen. Suchen Sie die Datei `B1Export` in Ihrem Downloadordner.
 8. Entpacken Sie die Datei, um auf einzelne CSV-Dateien zuzugreifen (etwa `people.csv`), die Sie in Excel, Google Tabellen oder Numbers öffnen können.

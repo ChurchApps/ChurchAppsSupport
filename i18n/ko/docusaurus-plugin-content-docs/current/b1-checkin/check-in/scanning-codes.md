@@ -30,7 +30,7 @@ description: "B1 Church 앱에서 휴대폰으로 이미 체크인한 가족을 
 ## 코드 스캔하기
 
 1. [조회 화면](./looking-up-members.md)에서 **Scan code**(코드 스캔)를 탭합니다(키패드 아래의 QR 아이콘).
-2. 카메라 화면과 함께 **Scan Code**(코드 스캔) 화면이 열리며, "Hold the QR code from your phone up to the camera"(휴대폰의 QR 코드를 카메라에 가까이 대세요) 안내가 나타납니다. 벽에 걸린 태블릿이 사람을 바라보도록 기본적으로 **전면** 카메라를 사용합니다. 후면 카메라로 바꾸려면 카메라 화면 모서리의 **flip camera**(카메라 전환) 버튼을 탭하세요.
+2. 카메라 화면과 함께 **Scan Code**(코드 스캔) 화면이 열리며, "Hold the QR code from your phone up to the camera"(휴대폰의 QR 코드를 카메라에 가까이 대세요) 안내가 나타납니다. 벽에 걸린 태블릿이 사람을 바라보도록 기본적으로 **전면** 카메라를 사용합니다(기본값은 [관리 설정](../getting-started/admin-settings.md#the-admin-settings-options)의 **Scanner camera**(스캐너 카메라)에서 바꿀 수 있습니다). 후면 카메라로 바꾸려면 카메라 화면 모서리의 **flip camera**(카메라 전환) 버튼을 탭하세요.
 3. 휴대폰을 카메라에서 몇 인치 떨어뜨려 고정합니다. 태블릿이 코드를 읽으면 진동합니다.
 4. 키오스크는 찾은 사람들의 사진과 이름을 표시하며 **Printing your labels...**(라벨을 인쇄하는 중...)을 보여 준 뒤, 라벨을 프린터로 보냅니다.
 5. 인쇄가 끝나면 **Labels sent to printer**(라벨을 프린터로 보냄) 메시지가 나타나고, 키오스크는 다음 가족을 위해 조회 화면으로 돌아갑니다.

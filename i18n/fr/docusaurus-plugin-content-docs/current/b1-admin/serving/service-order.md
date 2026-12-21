@@ -57,7 +57,7 @@ Vous pouvez ajouter des chansons directement depuis votre bibliothèque de [Chan
 
 ### Copier depuis un plan précédent {#copying-from-a-previous-plan}
 
-Pour réutiliser un ordre de service déjà construit, cliquez sur **Copier depuis le plan précédent** sur la page **Ordre de service**, choisissez l'un des plans antérieurs du même ministère, puis cliquez sur **Copier**. Ses sections et ses éléments sont ajoutés après ceux que ce plan contient déjà ; le plan antérieur n'est pas modifié.
+Pour réutiliser un ordre de service déjà construit, cliquez sur **Copier depuis le plan précédent** sur la page **Ordre de service**, choisissez l'un des plans antérieurs du même ministère, puis cliquez sur **Copier**. Avant de copier, la boîte de dialogue liste les sections et éléments du plan antérieur afin que vous vérifiiez avoir choisi le bon. Les positions et horaires de service ne sont reportés que lorsque leur nom correspond exactement à une seule position ou un seul horaire de ce plan ; ceux qui ne correspondent pas sont listés en orange sous **Non associés**, et vous devrez les définir vous-même sur les éléments copiés. Ses sections et éléments sont ajoutés après ceux que ce plan contient déjà ; le plan antérieur n'est pas modifié.
 
 ### Importer plusieurs éléments depuis un fournisseur externe {#importing-multiple-items-from-an-external-provider}
 
@@ -112,6 +112,19 @@ Cliquez sur **Fermer** pour revenir à l'ordre de service. C'est la même vue qu
 
 Faites glisser les éléments par la poignée à gauche de chaque ligne pour les réorganiser : déposez-les sur la ligne bleue à l'endroit souhaité, ou sur l'en-tête d'une section pour les placer dans cette section. La séquence affichée à l'écran est l'ordre que votre équipe suivra pendant le service.
 
+Si vous déplacez ou modifiez quelque chose par erreur, cliquez sur **Annuler** à côté du titre **Ordre de service** pour remettre l'ordre tel qu'il était avant votre dernière modification. Si quelqu'un d'autre a modifié le même élément pendant que vous aviez la page ouverte, B1 affiche « Cet élément a changé. Examinez l'ordre actualisé avant de le modifier. » et recharge l'ordre au lieu d'écraser sa modification.
+
+### Modification rapide {#quick-edit}
+
+Pour faire de petites modifications sans ouvrir la boîte de dialogue complète, cliquez sur la durée d'un élément (affichée soulignée de points à droite de la ligne). Une barre s'ouvre sous l'élément avec :
+
+- **Minutes** et **Secondes** -- la durée de l'élément.
+- **Position par défaut** -- la [position liée à l'élément](#linking-an-item-to-a-position), ou **—** pour aucune.
+- **Tonalité** -- pour un chant, passez à une autre tonalité du même arrangement.
+- **Insérer en dessous**, **Monter** et **Descendre** -- ajoutent un élément après celui-ci, ou le déplacent d'une place sans glisser (pratique sur un téléphone).
+
+Cliquez sur **Enregistrer** pour conserver vos modifications, ou sur **Annuler** (ou appuyez sur Échap) pour fermer la barre.
+
 ## Modifier une section de leçon {#editing-a-lesson-section}
 
 Les sections de leçon et de programme (par exemple « Grand groupe » ou « Engagement 1 ») contiennent leurs propres lignes de script, diapositives et vidéos. Pour modifier leur contenu, cliquez sur la section dans l'ordre de service. La section s'ouvre et affiche tout ce qu'elle contient : les lignes parlées et les consignes apparaissent en texte complet marqué **Dire**, **Faire** ou **Note**, et les diapositives ou vidéos apparaissent avec une vignette.
@@ -130,6 +143,7 @@ Les bénévoles affectés à un élément apparaissent à côté de celui-ci dan
 
 Chaque élément et chaque section indique sa durée et son heure de début :
 
+- À côté du titre **Ordre de service**, B1 affiche la durée totale de l'ordre et, pour l'horaire de service sélectionné, l'heure à laquelle il **Se termine**. Lorsque l'horaire de service a une heure de fin, vous voyez aussi le temps **restant** ou, en rouge, de combien l'ordre **dépasse**.
 - Si le plan comporte des horaires de service, une liste **Affichage pour** apparaît au-dessus de l'ordre de service. Lorsqu'un horaire de service est sélectionné (le premier est sélectionné pour vous), la colonne de gauche affiche l'**heure réelle** à laquelle chaque élément commence pendant ce service (par exemple, 9 h 14). Choisissez **Durées écoulées** pour voir plutôt le temps écoulé depuis le début du service, ce qui est aussi affiché dans la colonne lorsque le plan ne comporte aucun horaire de service.
 - Les en-têtes de section totalisent la durée de tout ce qu'elles contiennent.
 - Les chansons et les éléments personnalisés comptent dans ce calendrier une fois que vous saisissez les **minutes** et les **secondes** dans l'écran de modification de l'élément.
@@ -168,7 +182,7 @@ Si votre plan comporte plusieurs horaires de service (par exemple, un service à
 4. Décochez tout service où l'élément doit être ignoré.
 5. Cliquez sur **Enregistrer**.
 
-Par défaut, chaque élément est inclus dans chaque service. Lorsque vous imprimez le plan, chaque service a sa propre colonne d'heure, et un élément exclu d'un service affiche un tiret dans cette colonne au lieu d'une heure de début.
+Par défaut, chaque élément est inclus dans chaque service. Un élément exclu de certains services affiche une puce sur sa ligne, comme **9:00 AM seulement**, ou **Exclu de tous les services** si toutes les cases sont décochées, et les durées de chaque service l'omettent. Lorsque vous imprimez le plan, chaque service a sa propre colonne d'heure, et un élément exclu d'un service affiche un tiret dans cette colonne au lieu d'une heure de début.
 
 :::tip
 La section **Inclure dans les services** n'apparaît que lorsque le plan comporte plusieurs horaires de service. Si vous ne voyez qu'un seul service, cliquez d'abord sur **Ajouter un horaire** sous **Horaires** sur la page du plan pour ajouter les services supplémentaires.

@@ -49,11 +49,17 @@ L'écran de veille est un économiseur d'écran qui se lance sur l'[écran de re
 - Le logo de l'église et une invite pulsante **Touchez pour pointer** apparaissent en bas de l'écran.
 - Touchez n'importe où pour masquer les diapositives et revenir à l'écran de recherche.
 
-L'écran de veille n'apparaît pas sur les autres écrans ; une famille qui s'éloigne en cours d'enregistrement laisse donc son écran de foyer visible. La borne ne réinitialise pas d'elle-même un enregistrement inachevé ; la famille suivante (ou un bénévole) peut toucher la flèche de retour pour revenir à l'écran de recherche. Le [formulaire d'inscription d'invité](../check-in/looking-up-members.md#registering-as-a-guest) fait exception : il se ferme automatiquement après 2 minutes sans saisie ni contact.
+L'écran de veille n'apparaît pas sur les autres écrans. À la place, la borne protège une famille qui s'éloigne en cours d'enregistrement par un délai de confidentialité. Voir [Effacer un enregistrement inachevé](#clearing-an-unfinished-check-in) ci-dessous. Le [formulaire d'inscription d'invité](../check-in/looking-up-members.md#registering-as-a-guest) fait exception : il se ferme automatiquement après 2 minutes sans saisie ni contact.
 
 :::tip
 Utilisez l'écran de veille pour les visuels d'une série de prédications, les événements à venir, ou une diapositive « Bienvenue -- touchez pour pointer ». Les images s'affichent en plein écran ; les images en format paysage, adaptées au format de la tablette, rendent le mieux.
 :::
+
+## Effacer un enregistrement inachevé {#clearing-an-unfinished-check-in}
+
+Sur les écrans de recherche, de foyer, de sélection de salle, d'ajout d'invité, de scannage, d'enregistrement terminé et de sortie, la borne surveille l'absence de contact pendant deux minutes. Pendant les 15 dernières secondes, elle affiche **Toujours là ?** -- *Effacement des coordonnées de la famille dans 15 secondes.* -- et toucher n'importe où (**Touchez pour continuer**) garde l'écran tel quel. Si personne ne touche l'écran, la borne efface les coordonnées de la famille et revient à l'écran de démarrage de son [mode de poste](./admin-settings.md#self-service-and-manned-stations) : l'écran de recherche, ou le clavier de codes de sortie sur un poste de sortie. Rien n'est enregistré ni récupéré lorsque la minuterie arrive à zéro.
+
+Ce délai est intégré et fonctionne que l'écran de veille soit activé ou non.
 
 ## Quand les modifications d'apparence prennent effet {#when-appearance-changes-take-effect}
 

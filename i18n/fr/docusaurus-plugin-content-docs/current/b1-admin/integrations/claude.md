@@ -45,7 +45,8 @@ Fonctionne sur le site web de Claude, l'application de bureau Claude et l'applic
 
 1. Cliquez sur **Connecter**. Une page de connexion B1 s'ouvre.
 2. Connectez-vous avec votre compte B1. Si vous appartenez à plusieurs églises, vérifiez que la page indique la bonne église (« Souhaitez-vous accéder aux données suivantes de *votre église*… »).
-3. B1 indique ce que Claude demande (**Tout ce à quoi votre compte B1 peut accéder**), précise que l'application s'est enregistrée auprès de B1, et confirme que vous serez renvoyé vers **claude.ai**. Cliquez sur **Autoriser**.
+3. B1 indique ce que Claude demande (**Toutes vos autorisations dans cette église**), précise que l'application s'est enregistrée auprès de B1, et confirme que vous serez renvoyé vers **claude.ai**. Cliquez sur **Autoriser**.
+   Si vous êtes administrateur de serveur ChurchApps, vous voyez aussi une case **Accorder un accès complet d'administrateur serveur**. Laissez-la décochée, sauf si vous voulez que Claude effectue des actions à l'échelle du serveur, y compris des modifications qui touchent d'autres églises. Lorsqu'elle est cochée, l'accès de Claude est renouvelé toutes les 15 minutes et s'arrête dès que vous n'êtes plus administrateur de serveur.
 
 Vous revenez dans Claude, et B1 s'affiche comme connecté.
 
@@ -160,7 +161,7 @@ Redémarrez Claude Desktop. Le menu des connecteurs dans la zone de saisie du ch
 
 #### Claude.ai (web) -- connecteur personnalisé
 
-Voir **Option 1** ci-dessus. Le connecteur utilise OAuth 2.1 : Claude découvre le serveur d'autorisation de B1 à partir de `https://api.churchapps.org/.well-known/oauth-protected-resource`, s'enregistre lui-même par Dynamic Client Registration, et se connecte avec PKCE. Sur les forfaits Team et Enterprise, un propriétaire peut devoir d'abord ajouter le connecteur pour l'organisation. Claude ne demande pas de portées spécifiques : la page de consentement propose donc tout ce à quoi le compte B1 connecté peut accéder. Révoquez-le sous **Paramètres → Développeur → Applications connectées** dans B1 Admin.
+Voir **Option 1** ci-dessus. Le connecteur utilise OAuth 2.1 : Claude découvre le serveur d'autorisation de B1 à partir de `https://api.churchapps.org/.well-known/oauth-protected-resource`, s'enregistre lui-même par Dynamic Client Registration, et se connecte avec PKCE. Sur les forfaits Team et Enterprise, un propriétaire peut devoir d'abord ajouter le connecteur pour l'organisation. Claude ne demande pas de portées spécifiques : la page de consentement propose donc toutes les autorisations de l'utilisateur connecté dans cette église. L'accès à l'échelle du serveur (**Server.Admin**) n'est jamais inclus, sauf si un administrateur de serveur coche **Accorder un accès complet d'administrateur serveur** sur la page de consentement — voir [Délégation de l'administration du serveur](/docs/developer/api/connected-apps#server-admin-delegation). Révoquez-le sous **Paramètres → Développeur → Applications connectées** dans B1 Admin.
 
 ### Fonctionnement
 

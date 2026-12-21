@@ -1,6 +1,6 @@
 ---
 title: "Segurança no Check-In"
-description: "Configure a segurança infantil no B1 Admin: capacidade das salas, voluntários por criança, lista de retirada autorizada e textos aos pais no check-in."
+description: "Configure a segurança infantil no B1 Admin: capacidade das salas, voluntários por criança, lista de retirada autorizada, textos para chamar os pais e transmissões de emergência no check-in."
 ---
 
 # Segurança no Check-In
@@ -24,7 +24,7 @@ O B1 inclui um conjunto de controles de segurança infantil para check-in: limit
 
 Cada sala de check-in (grupo) pode aplicar seus próprios limites. Abra o grupo, clique em **Editar** para editar suas configurações, e encontre a seção **Capacidade de Check-In**:
 
-- **Capacidade** -- O número máximo de pessoas que podem fazer check-in nesta sala de uma vez. Quando a sala está cheia, o check-in para ela é bloqueado e o quiosque nomeia a sala cheia.
+- **Capacidade** -- O número máximo de pessoas que podem fazer check-in nesta sala de uma vez. Quando a sala está cheia, o check-in para ela é bloqueado e o quiosque nomeia a sala cheia. O seletor de salas do quiosque também marca cada sala como **Aberta** ou **Cheia**, atualizado a cada 30 segundos.
 - **Capacidade de Hóspedes** -- Um limite opcional separado sobre quantos hóspedes a sala pode acomodar.
 - **Fechado para Check-In** -- Defina como **Sim** para parar todos os check-ins para esta sala imediatamente (por exemplo, quando uma classe é cancelada ou uma sala não está disponível). Check-outs ainda funcionam.
 
@@ -52,7 +52,7 @@ Capacidade e Fechado para Check-In são sempre limites rígidos — a escolha de
 
 ## Tipos de Check-In {#check-in-types}
 
-Cada check-in registra se a pessoa é um **Membro**, **Hóspede** ou **Voluntário**. O tipo é escolhido com fichas na tela do quiosque da família (Membro é o padrão); em uma [estação com atendente](../../b1-checkin/getting-started/admin-settings.md), o voluntário que opera o quiosque escolhe o tipo. Os tipos alimentam as regras de segurança — voluntários fornecem cobertura de proporção, e hóspedes contam contra a Capacidade de Hóspedes da sala.
+Cada check-in registra se a pessoa é um **Membro**, **Hóspede** ou **Voluntário**. O tipo é escolhido com fichas na tela do quiosque da família (Membro é o padrão); em uma [estação Check-in assistido](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations), o voluntário que opera o quiosque escolhe o tipo. Se um tipo foi escolhido de forma errada, a equipe pode corrigi-lo durante o culto no [Live Check-in](live-check-in.md#correcting-a-check-in-type). Os tipos alimentam as regras de segurança — voluntários fornecem cobertura de proporção, e hóspedes contam contra a Capacidade para Hóspedes da sala.
 
 ## Orientação de Sala de Idade e Série {#age-and-grade-room-guidance}
 
@@ -88,24 +88,28 @@ Adicione fotos a pessoas autorizadas para buscar sempre que possível — a tela
 
 Ambos os recursos enviam mensagens de texto através do provedor de mensagens de texto conectado da sua igreja — não há serviço SMS incorporado, portanto um dos provedores suportados deve ser configurado primeiro.
 
-- **Chamar um pai/mãe** -- De tela de checkout de um quiosque tripulado, a equipe pode enviar uma mensagem de texto para os pais/responsáveis de uma criança verificada (por exemplo, "Por favor, venha para a creche").
-- **Difusão de emergência** -- Das configurações de administrador do quiosque, a equipe pode enviar uma mensagem de texto para todos os responsáveis de núcleos familiares verificados para o serviço selecionado de uma vez. Enviar requer digitar **EMERGÊNCIA** para confirmar.
+- **Chamar um pai/mãe** -- No [Live Check-in](live-check-in.md#paging-a-parent) do B1 Admin, a equipe clica em **Chamar responsável** na linha de uma criança com check-in para enviar uma mensagem de texto aos adultos do núcleo familiar da criança (por exemplo, "Por favor, venha para a creche").
+- **Difusão de emergência** -- No [Live Check-in](live-check-in.md#emergency-broadcast), a equipe pode enviar uma mensagem de texto a todos os adultos de cada núcleo familiar com check-in no culto selecionado de uma vez. O envio exige digitar **SEND** para confirmar.
 
-Pessoas que optaram por não receber mensagens de texto, ou que não têm número móvel no arquivo, são ignoradas automaticamente — o quiosque relata quantas mensagens foram enviadas e quantas foram ignoradas.
+Ambas exigem a permissão **Editar presença**. Pessoas que optaram por não receber mensagens de texto, ou que não têm número de celular cadastrado, são ignoradas automaticamente -- o B1 Admin informa quantas mensagens foram enviadas, quantas falharam e quantas foram ignoradas.
 
-Veja o guia passo a passo do lado do quiosque em [Check-Out & Segurança Infantil](../../b1-checkin/check-in/checking-out.md).
+:::info
+As chamadas e a transmissão de emergência não estão mais no quiosque do B1 Checkin. A equipe as envia pelo Live Check-in, em um celular, tablet ou computador com login no B1 Admin.
+:::
 
 ## Revisando Check-Outs {#reviewing-check-outs}
 
-Em uma estação com atendente, a equipe encontra a família pelo código de segurança ou, quando a etiqueta de busca está faltando, pelo sobrenome ou número de telefone, e pode fazer check-out de algumas crianças enquanto outras permanecem. Cada check-out registra o horário e quem buscou a criança. A equipe pode revisar isso no B1 Admin:
+Em uma estação de quiosque **Check-in assistido** ou **Checkout**, a equipe encontra a família pelo código de segurança ou, quando a etiqueta de busca está faltando, pelo sobrenome ou número de telefone, e pode fazer check-out de algumas crianças enquanto outras permanecem. Cada check-out registra o horário e quem buscou a criança. A equipe pode revisar isso no B1 Admin:
 
+- **Durante o culto** -- O [Live Check-in](live-check-in.md) mostra a lista de cada sala, e a sua aba **Histórico de retiradas** lista quem foi retirado, por quem e quando, para qualquer data.
 - **Hoje, por sala** -- Na página de Presença, clique em **Hoje** ao lado de uma sala para ver quem ainda está lá e quem já foi buscado. Veja [Vendo Quem Está em uma Sala Hoje](index.md#seeing-who-is-in-a-room-today).
 - **Por sessão ou pessoa** -- A lista de presença da sessão e o histórico de presença de cada pessoa mostram **Check-in feito por**, **Check-out às** e **Retirado por**. Veja [Detalhes do check-in](recording-attendance.md#check-in-details).
 
 ## Artigos Relacionados
 
 - [Check-In](check-in.md) — configuração de quiosque e hardware
-- [Check-Out & Segurança Infantil](../../b1-checkin/check-in/checking-out.md) — checkout do quiosque, verificação de busca e fluxos de chamada
+- [Live Check-in](live-check-in.md) — supervisão das salas, chamadas aos pais e transmissão de emergência durante o culto
+- [Check-Out & Segurança Infantil](../../b1-checkin/check-in/checking-out.md) — o fluxo de check-out no quiosque e a verificação de retirada
 - [Criando Grupos](../groups/creating-groups.md) — onde as configurações de sala vivem
 - [Configuração de Presença](setup.md) — serviços, horários de serviço e atribuições de sala
 - [Idade Mínima para Mensagens Privadas](../settings/mobile-app.md#member-directory--messaging-settings) — bloqueia novas conversas de mensagens privadas com crianças enquanto as mantém no diretório

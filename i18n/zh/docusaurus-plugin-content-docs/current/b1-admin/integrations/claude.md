@@ -45,7 +45,8 @@ Claude 是将 B1 连接到 AI 最简单的方式，并且支持 Claude 的**免�
 
 1. 点击**连接**。将打开一个 B1 登录页面。
 2. 使用您的 B1 账户登录。如果您属于多个教会，请确认页面上显示的是正确的教会（"您是否要允许访问以下来自*您的教会*的数据？"）。
-3. B1 会列出 Claude 所请求的内容（**您的 B1 账户可以访问的全部内容**），说明该应用已向 B1 注册了自己，并确认您将被送回 **claude.ai**。点击**允许**。
+3. B1 会列出 Claude 所请求的内容（**您在该教会中的全部权限**），说明该应用已向 B1 注册了自己，并确认您将被送回 **claude.ai**。点击**允许**。
+   如果您是 ChurchApps 服务器管理员，还会看到一个**授予完整服务器管理员权限**复选框。除非您希望 Claude 执行服务器范围的操作（包括影响其他教会的更改），否则请保持未勾选。勾选后，Claude 的权限每 15 分钟更新一次，一旦您不再是服务器管理员，权限即会停止。
 
 您将返回 Claude，并且 B1 会显示为已连接。
 
@@ -160,7 +161,7 @@ claude mcp add --scope user --transport http b1 https://api.churchapps.org/mcp \
 
 #### Claude.ai（网页版）— 自定义连接器
 
-请参见上方的**方式 1**。该连接器使用 OAuth 2.1：Claude 会从 `https://api.churchapps.org/.well-known/oauth-protected-resource` 发现 B1 的授权服务器，通过动态客户端注册（Dynamic Client Registration）自行注册，并使用 PKCE 登录。在 Team 和 Enterprise 方案中，组织所有者可能需要先为组织添加该连接器。Claude 不会请求特定的权限范围，因此授权页面会提供已登录 B1 账户可以访问的全部内容。如需撤销，请在 B1 Admin 中前往**设置 → 开发者 → 已连接的应用**。
+请参见上方的**方式 1**。该连接器使用 OAuth 2.1：Claude 会从 `https://api.churchapps.org/.well-known/oauth-protected-resource` 发现 B1 的授权服务器，通过动态客户端注册（Dynamic Client Registration）自行注册，并使用 PKCE 登录。在 Team 和 Enterprise 方案中，组织所有者可能需要先为组织添加该连接器。Claude 不会请求特定的权限范围，因此授权页面会提供该教会中已登录用户的全部权限。除非服务器管理员在授权页面上勾选**授予完整服务器管理员权限**，否则绝不会包含服务器范围（**Server.Admin**）的访问权限——请参阅[服务器管理员授权](/docs/developer/api/connected-apps#server-admin-delegation)。如需撤销，请在 B1 Admin 中前往**设置 → 开发者 → 已连接的应用**。
 
 ### 工作原理
 

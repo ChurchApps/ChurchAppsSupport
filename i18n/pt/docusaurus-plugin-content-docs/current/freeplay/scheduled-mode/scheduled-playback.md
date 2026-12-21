@@ -39,7 +39,7 @@ Antes que os primeiros arquivos cheguem, a tela mostra **Carregando programaçã
 
 ## O Painel de Informações
 
-Pressione **Selecionar** no controle remoto para abrir o painel de informações. Ele se fecha sozinho após cerca de 8 segundos, ou pressione **Voltar** para fechá-lo mais cedo. O painel mostra:
+Pressione **Voltar** no controle remoto para abrir o painel de informações. Ele se fecha sozinho após cerca de 8 segundos, ou pressione **Voltar** novamente para fechá-lo mais cedo. O painel mostra:
 
 - **Canto superior direito** - **Pronto até** seguido de uma data, quando tudo até essa data já foi baixado, ou **Baixando** enquanto arquivos ainda estão chegando. Abaixo, **N de M arquivos baixados** e uma barra de progresso
 - **Canto inferior esquerdo** - O nome do que está sendo reproduzido (ou **Repetição padrão**), **item X de Y** e **próximo:** o título e o horário do que vem a seguir
@@ -61,7 +61,7 @@ Para voltar à programação depois de navegar, pressione **Voltar** no controle
 
 | Botão do controle | Ação |
 |---|---|
-| **Selecionar** | Abre o painel de informações |
+| **Selecionar** (centro/OK) | Pausa ou retoma, igual a **Reproduzir/Pausar** |
 | **Play/Pause** (ou **Pausar** / **Reproduzir**) | Pausa ou retoma (funciona tanto com botões combinados quanto separados de Play/Pause em controles do Google TV e HDMI-CEC). Um ícone de play aparece enquanto está pausado |
 | **Seta para a direita** | Próximo slide ou vídeo |
 | **Seta para a esquerda** | Slide ou vídeo anterior |

@@ -159,6 +159,8 @@ In B1Admin zeigt **Einstellungen → Entwickler → Verbundene Apps**:
 | `GET /membership/oauth/connections` | JWT | Die eigenen aktiven Verbindungen des Aufrufers auflisten (zusammen mit dem Namen des Clients und den Bereichen) |
 | `DELETE /membership/oauth/connections/:id` | JWT | Eine Verbindung anhand ihrer OAuth-Token-ID widerrufen – das Token funktioniert ab der nächsten Anfrage nicht mehr |
 
+Beide Endpunkte benötigen **Kircheneinstellungen bearbeiten** oder **Server.Admin**.
+
 Die Liste schließt abgelaufene Token automatisch aus.
 
 ## Bereiche und Zustimmung
@@ -201,6 +203,24 @@ Liefert 201 mit `client_id`, `client_id_issued_at`, `client_name`, `redirect_uri
 - Begrenzt auf 20 Registrierungen pro Stunde und IP-Adresse.
 
 Auf der Zustimmungsseite von B1Admin erhält ein selbst registrierter Client einen Hinweis, dass er sich selbst registriert hat, dass er niemals mehr tun kann als das eigene B1-Konto des Benutzers, und dass er unter **Einstellungen → Entwickler → Verbundene Apps** getrennt werden kann.
+
+### Delegierung der Server-Admin-Rechte {#server-admin-delegation}
+
+Standardmäßig trägt eine Verbindung nie das **Server.Admin**-Recht des Benutzers, selbst wenn der Geltungsbereich alles abdeckt (die Einwilligungsseite kennzeichnet das als „Alle Ihre Berechtigungen in dieser Kirche“). Ein Server-Admin kann dies ausdrücklich aktivieren. Die Einwilligungsseite zeigt ein Kontrollkästchen **Vollen Server-Admin-Zugriff gewähren** mit der Warnung, dass es „die oben genannten Berechtigungen überschreibt“ und der App erlaubt, „serverweite Aktionen auszuführen, einschließlich Änderungen, die andere Kirchen betreffen“, aber nur, wenn alle folgenden Bedingungen erfüllt sind:
+
+- der Client ist selbst registriert (dynamische Client-Registrierung) und die Anfrage verwendet PKCE `S256`,
+- der `redirect_uri` ist eine der registrierten URIs des Clients, und
+- der angemeldete Benutzer hat das **Server.Admin**-Recht.
+
+Das Ankreuzen sendet `delegate_admin: true` an `POST /membership/oauth/authorize`. Die API prüft dieselben Bedingungen erneut und gibt andernfalls `403 access_denied` zurück. Ein Client kann dies nicht selbst anfordern: Ein Wert `admin:full` im angefragten `scope` wird mit `invalid_scope` abgelehnt.
+
+Eine delegierte Berechtigung:
+
+- meldet `scope: "admin:full"` und trägt alle Berechtigungen des Benutzers in der Kirche sowie das globale **Server.Admin**-Recht, ohne Filterung des Geltungsbereichs;
+- stellt Zugriffstoken aus, die höchstens 15 Minuten gültig sind (`expires_in` ≤ 900), sodass der Client häufig erneuert;
+- liest die globale Rolle des Benutzers bei jedem Code-Austausch und jeder Erneuerung neu aus. Sobald der Benutzer kein Server-Admin mehr ist, schlägt der Austausch oder die Erneuerung mit `invalid_grant` fehl, und der Benutzer muss die Verbindung erneut herstellen.
+
+Schlägt der Authorize-Aufruf aus irgendeinem Grund fehl, zeigt die Einwilligungsseite „Autorisierung fehlgeschlagen. Starten Sie die Verbindung neu und versuchen Sie es erneut.“
 
 ## SDK-Unterstützung {#sdk-support}
 

@@ -31,7 +31,7 @@ description: "B1 Admin에서 교회 웹사이트의 색상, 글꼴, 간격, 로�
 ## 색상 팔레트 {#color-palette}
 
 1. Style Settings 패널에서 **Color Palette**(색상 팔레트)를 클릭하세요.
-2. **Color Values**(색상 값) 아래에 다섯 가지 **Base Colors**(기본 색상)가 표시됩니다. **Light**(밝은 색, 섹션 배경용), **Light Accent**(밝은 강조 색, 은은한 배경용), **Accent**(강조 색, 버튼과 강조용), **Dark Accent**(진한 강조 색, 제목과 링크용), **Dark**(어두운 색, 본문 글자용)입니다. 또한 **Semantic Colors**(의미 색상)가 있습니다. **Primary**(기본, 기본 버튼과 링크), **Secondary**(보조), **Success**(성공), **Warning**(경고), **Error**(오류)입니다. 기본 색상은 페이지 편집기 어디에서나 선택할 수 있는 색 견본이며, 의미 색상은 **Button Link** 요소의 **Color** 선택지와 상태 메시지에 쓰입니다.
+2. **Color Values** 아래에 다섯 가지 **Base Colors**(기본 색상)가 표시됩니다. **Light**(밝은 색, 섹션 배경용), **Light Accent**(밝은 강조 색, 은은한 배경용), **Accent**(강조 색, 버튼과 강조용), **Dark Accent**(진한 강조 색, 제목과 링크용), **Dark**(어두운 색, 본문 글자용)입니다. 또한 **Semantic Colors**(의미 색상)가 있습니다. **Primary**(기본, 기본 버튼과 링크), **Secondary**(보조), **Success**(성공), **Warning**(경고), **Error**(오류)입니다. 기본 색상은 페이지 편집기 어디에서나 선택할 수 있는 색 견본이며, 의미 색상은 **Button Link** 요소의 **Color** 선택지와 상태 메시지에 쓰입니다. **Primary**는 공개 웹사이트와 내장 페이지의 기본 버튼(예: 헌금, 등록, 가입 양식의 버튼)의 색도 정합니다. Primary가 저장되어 있지 않으면 **Accent** 색을 사용합니다.
 3. 색상 견본을 클릭하여 색상 선택기를 여세요. 선택기를 드래그하거나 16진수 값을 입력하여 색을 고르세요.
 4. **Color Combinations Preview**(색상 조합 미리 보기)에서 기본 색상들을 배경과 글자색으로 짝지은 모든 조합을 볼 수 있으므로, 어떤 조합이 잘 읽히는지 확인할 수 있습니다.
 5. **Suggested Palettes**(추천 팔레트)(**Palette 1**부터 **Palette 16**까지 열여섯 가지 준비된 구성)를 사용하면 미리 디자인된 색상 구성에서 시작할 수 있습니다. 팔레트를 클릭하면 다섯 개의 기본 색상만 편집기에 불러와지며, 의미 색상은 그대로 유지됩니다.
@@ -86,7 +86,7 @@ Style Settings 패널에서 **Site Footer**(사이트 바닥글)를 클릭하면
 - **Launcher**(런처) -- 빠른 메뉴를 여는 떠 있는 버튼으로, 예를 들어 헌금, 체크인, 주보 보기 링크를 제공합니다.
 
 1. Style Settings 아래의 **Announcement & widgets**(공지 및 위젯) 카드를 찾으세요.
-2. **Announcement Bar**(공지 배너)에서 **Enabled**(사용)를 체크하고 **Text**(텍스트), 선택 사항인 **Link URL**(링크 URL)과 **Link Text**(링크 텍스트), **Background Color**(배경 색상)와 **Text Color**(텍스트 색상)를 입력하세요. **Start Date**(시작일)와 **End Date**(종료일)를 설정하면 그 기간에만 배너가 표시됩니다.
+2. **Announcement Bar**(공지 배너)에서 **Enabled**(사용)를 체크하고 **Text**(텍스트), 선택 사항인 **Link URL**(링크 URL)과 **Link Text**(링크 텍스트), **Background Color**(배경 색상)와 **Text Color**(텍스트 색상)를 입력하세요. **Start Date**(시작일)와 **End Date**(종료일)를 설정하면 그 기간에만 배너가 표시됩니다. **Scroll the text across the bar**를 체크하면 배너가 한 줄로 유지되고, 메시지(와 그 링크)가 오른쪽에서 왼쪽으로 배너를 가로질러 움직입니다. 방문자가 배너 위에 마우스를 올리거나 누르거나 링크로 탭 이동하면 스크롤이 멈추며, 기기에서 동작 줄이기가 설정된 방문자에게는 일반적인 줄바꿈 배너가 표시됩니다.
 3. **Launcher**에서 **Enabled**를 체크한 다음, 링크마다 **Add Action**(작업 추가)을 클릭하고(최대 다섯 개) **Label**(레이블), **URL**, **Icon**(아이콘)을 입력하세요. **Position**(위치)(오른쪽 아래 또는 왼쪽 아래)과 **Color**(색상)를 선택하세요.
 4. **Save**를 클릭하세요.
 
@@ -103,7 +103,7 @@ Style Settings 패널에서 **Site Footer**(사이트 바닥글)를 클릭하면
 
 1. Style Settings 패널에서 **CSS & Javascript**(CSS 및 자바스크립트)를 클릭하세요.
 2. 고급 맞춤 설정을 위해 기본 스타일을 덮어쓰는 **Custom CSS**(사용자 지정 CSS)를 추가하세요.
-3. 추적 코드나 기타 스크립트를 위해 **Custom HTML**(사용자 지정 HTML)을 추가하세요.
+3. 추적 코드나 기타 스크립트를 위해 **Custom HTML**(사용자 지정 HTML)을 추가하세요. 이 스크립트는 교회의 회원 앱에서도 로드됩니다. 예를 들어 여기에 Logos RefTagger를 추가하면, 앱에서 열리는 [뉴스](/docs/b1-church/content/news) 글의 성경 구절에도 태그가 붙습니다.
 4. 바로 쓸 수 있는 코드 조각은 **Common CSS Examples**(일반 CSS 예시)와 **Common JavaScript Examples**(일반 자바스크립트 예시) 섹션을 활용한 다음 **Save Changes**(변경 사항 저장)를 클릭하세요.
 
 :::warning

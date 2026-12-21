@@ -57,7 +57,7 @@ You can add songs directly from your [Songs](./songs.md) library. This links the
 
 ### Copying from a Previous Plan
 
-To reuse an order of service you already built, click **Copy from Previous Plan** on the **Order of Service** page, pick one of the earlier plans in the same ministry, and click **Copy**. Its sections and items are added after whatever this plan already has; the earlier plan is not changed.
+To reuse an order of service you already built, click **Copy from Previous Plan** on the **Order of Service** page, pick one of the earlier plans in the same ministry, and click **Copy**. Before you copy, the dialog lists the earlier plan's sections and items so you can check you picked the right one. Positions and service times carry over only when their names match exactly one position or service time in this plan; any that don't are listed in orange under **Unmatched**, and you'll need to set those on the copied items yourself. Its sections and items are added after whatever this plan already has; the earlier plan is not changed.
 
 ### Importing Multiple Items from an External Provider
 
@@ -112,6 +112,19 @@ Click **Close** to return to the order of service. This is the same view your te
 
 Drag items by the handle on the left of each row to rearrange the order — drop onto the blue line where you want the item to land, or onto a section header to move it into that section. The sequence shown on screen is the order your team will follow during the service.
 
+If you move or change something by mistake, click **Undo** next to the **Order of Service** heading to put the order back the way it was before your last change. If someone else changed the same item while you had the page open, B1 shows "This item changed. Review the refreshed order before editing." and reloads the order instead of overwriting their change.
+
+### Quick Edit {#quick-edit}
+
+To make small changes without opening the full edit dialog, click an item's length (shown underlined with dots on the right of the row). A bar opens under the item with:
+
+- **Minutes** and **Seconds** -- the item's length.
+- **Default position** -- the [position linked to the item](#linking-an-item-to-a-position), or **—** for none.
+- **Key** -- for a song, switch to another key of the same arrangement.
+- **Insert below**, **Move up**, and **Move down** -- add an item after this one, or move it one place without dragging (handy on a phone).
+
+Click **Save** to keep your changes, or **Cancel** (or press Esc) to close the bar.
+
 ## Editing a Lesson Section
 
 Lesson and curriculum sections (for example, "Large Group" or "Engage 1") hold their own script lines, slides and videos. To change what is inside one, click the section in the service order. The section opens showing everything in it: spoken and instruction lines appear as full text marked **Say**, **Do** or **Note**, and slides or videos appear with a thumbnail.
@@ -130,6 +143,7 @@ Volunteers assigned to an item show up next to it in the service order, so anyon
 
 Each item and section shows how long it runs and when it starts:
 
+- Next to the **Order of Service** heading, B1 shows the total length of the order and, for the selected service time, the clock time it **Ends at**. When the service time has an end time, you also see how much time is **remaining** or, in red, how far the order runs **over**.
 - If the plan has service times, a **Viewing as** list appears above the order of service. With a service time selected (the first one is selected for you), the left rail shows the actual **clock time** each item starts in that service (for example, 9:14 AM). Choose **Run Times** to see the elapsed time from the start of the service instead, which is also what the rail shows when the plan has no service times.
 - Section headers total up the running time of everything inside them.
 - Songs and custom items count toward this schedule once you enter **Minutes**/**Seconds** on the item's edit screen.
@@ -168,7 +182,7 @@ If your plan has more than one service time (for example, an 8 a.m. and 10 a.m. 
 4. Uncheck any service where the item should be skipped.
 5. Click **Save**.
 
-By default, every item is included in every service. When you print the plan, each service gets its own time column, and an item left out of a service shows a dash in that column instead of a start time.
+By default, every item is included in every service. An item left out of some services shows a chip on its row, such as **9:00 AM only**, or **Excluded from all services** if every box is unchecked, and the running times for each service skip it. When you print the plan, each service gets its own time column, and an item left out of a service shows a dash in that column instead of a start time.
 
 :::tip
 The **Include in Services** section only appears when the plan has more than one service time. If you only see one service, click **Add time** under **Times** on the plan page to add additional services first.

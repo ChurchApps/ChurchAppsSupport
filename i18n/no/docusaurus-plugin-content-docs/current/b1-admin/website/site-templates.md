@@ -24,16 +24,23 @@ Du må ikke starte hver side fra en tom seksjon. En **nettstedsmal** lager et he
 
 1. Åpne [hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu) (søkefeltet øverst til venstre), utvid **Website**, og klikk på **Pages**.
 2. Klikk på **Start From a Template** (ved siden av **Add Page**). Dialogen **Start From a Template** lister hver mal med en liten forhåndsvisning av forsiden i malens farger, en beskrivelse på én linje og hvor mange sider den lager.
-3. Klikk på en mal for å åpne detaljvisningen. Den viser en forhåndsvisning av hver side den vil bygge. En side du allerede har på samme sti (for eksempel en eksisterende `/about`) merkes **Already exists**, og merknaden *Pages you already have are left untouched.* vises. Under forhåndsvisningene lister *These links will be added to your navigation menu.* navigasjonslenkene som er nye for nettstedet ditt.
-4. Klikk på **Create Site**. Dialogen viser **Creating Home...**, **Creating About Us...** og så videre mens den jobber; klikk på **Back** for å velge en annen mal, eller **Cancel** for å gå ut uten å lage noe.
-5. Når den er ferdig, åpnes den første siden som ble laget, på forhåndsvisningsskjermen. Klikk på **Edit Content** for å begynne å erstatte plassholdertekst og bilder.
+3. Klikk på en mal for å åpne detaljvisningen. Klikk på en sides knapp (**Home**, **About Us** og så videre) for å forhåndsvise den siden, og klikk på **Desktop** eller **Phone** for å se hvordan den ser ut på en bred skjerm, eller hvordan kolonnene stables på en telefon. Malens overskrifts- og brødtekstskrifter står ved siden av disse knappene. Forhåndsvisningen bruker eksempelinnhold (*Preview uses sample content. Review times, address, events and photos before sharing your pages.*), og hvis nettstedet ditt allerede har en lagret fargepalett, vises merknaden *Your current site colors and fonts will be kept.* En side du allerede har på samme sti (for eksempel en eksisterende `/about`) merkes **Already exists**, og merknaden *Pages you already have are left untouched.* vises. Under forhåndsvisningene lister *These links will be added to your navigation menu.* navigasjonslenkene som er nye for nettstedet ditt.
+4. For en av de seks [nettsidesamlingene](#website-collections) kan du også velge en **Events calendar** før du oppretter nettstedet (se nedenfor).
+5. Klikk på **Create Site**. Dialogen viser **Creating Home...**, **Creating About Us...** og så videre mens den jobber; klikk på **Back** for å velge en annen mal, eller **Cancel** for å gå ut uten å lage noe.
+6. Når den er ferdig, åpnes den første siden som ble laget, på forhåndsvisningsskjermen. Klikk på **Edit Content** for å begynne å erstatte plassholdertekst og bilder.
 
 ### Hva hver mal lager
 
-Hver mal bygger sidene sine fra det samme biblioteket med [seksjonsmaler](./page-editor.md#adding-a-section) (hero, velkommen, gudstjenestetider, finn oss, møt teamet og så videre), ordnet ulikt og med et annet fargeskjema. Navigasjonslenker merket «link only» peker til B1s innebygde sider og lager ingen egen side.
+De seks første malene er nettsidesamlingene som beskrives nedenfor. De andre bygger sidene sine fra det samme biblioteket med [seksjonsmaler](./page-editor.md#adding-a-section) (hero, velkommen, gudstjenestetider, finn oss, møt teamet og så videre), ordnet ulikt og med et annet fargeskjema. Navigasjonslenker merket «link only» peker til B1s innebygde sider og lager ingen egen side.
 
 | Mal | Beskrivelse | Sider som lages | Navigasjonslenker |
 |---|---|---|---|
+| **Harbor** | Havglass og dyp turkis, med søndagsdetaljer for førstegangsbesøkende. | Home, Plan Your Visit, Connect, Events, Messages | Home, Visit, Connect, Events, Sermons |
+| **Hearth** | Varm leire og kremfarger for en menighet bygget rundt felles måltider. | Home, Plan Your Visit, Connect, Events, Messages | Home, Visit, Connect, Events, Sermons |
+| **Grove** | Bladgrønt og avrundede kort for familieministeriene. | Home, Plan Your Visit, Connect, Events, Messages | Home, Visit, Connect, Events, Sermons |
+| **Signal** | Konsertbelysning og fet typografi for en forside der budskapet står først. | Home, Plan Your Visit, Connect, Events, Messages | Home, Visit, Connect, Events, Sermons |
+| **Commons** | Kobolt og solgul for praktisk tjeneste i nabolaget. | Home, Plan Your Visit, Connect, Events, Messages | Home, Visit, Connect, Events, Sermons |
+| **Chapel** | Glassmaleri, oliventoner og rolige serifskrifter for stille tilbedelse. | Home, Plan Your Visit, Connect, Events, Messages | Home, Visit, Connect, Events, Sermons |
 | **Classic** | Tradisjonell skrift med en dyp marineblå palett. | Home, About Us, Plan Your Visit | Home, About, Visit, Sermons (link only), Give (link only) |
 | **Simple** | Rene, ryddige sider som laster raskt. | Home, About Us | Home, About, Give (link only) |
 | **Modern** | Avrundede kort og en lys indigofarge. | Home, About Us, Connect | Home, About, Connect, Sermons (link only), Give (link only) |
@@ -42,7 +49,16 @@ Hver mal bygger sidene sine fra det samme biblioteket med [seksjonsmaler](./page
 | **Media First** | Dristig og mørk, bygget rundt preken og strømming. | Home, About Us | Home, About, Sermons, Live, Give (alle tre link only) |
 | **Heritage** | Varme nøytrale farger og klassisk skrift for en etablert menighet. | Home, About Us | Home, About, Sermons (link only), Give (link only) |
 
-Sidene lages på `/`, `/about`, `/visit` og `/connect`. Oppføringene som bare er lenker, peker til `/sermons`, `/donate` og `/stream`, som B1 genererer fra [preken-biblioteket](../sermons/managing-sermons.md), [nettbasert giving](../donations/online-giving-setup.md) og [direktesending](../sermons/live-streaming.md).
+Sidene opprettes på `/`, `/about`, `/visit`, `/connect`, `/gather` (Events) og `/messages` (samlingenes Messages-side, som lenken **Sermons** peker til). Oppføringene som bare er lenker, peker til `/sermons`, `/donate` og `/stream`, som B1 genererer fra [preken-biblioteket](../sermons/managing-sermons.md), [nettbasert giving](../donations/online-giving-setup.md) og [direktesending](../sermons/live-streaming.md).
+
+### Nettsidesamlinger {#website-collections}
+
+**Harbor**, **Hearth**, **Grove**, **Signal**, **Commons** og **Chapel** har hver sin layout, typografi, bildestil og mobilvisning, og hver bygger de samme fem sidene: Home, Plan Your Visit, Connect, Events og Messages. Hver seksjon er en vanlig seksjon som du kan redigere i sideeditoren.
+
+- Messages-siden (og meldingsseksjonen på forsidene til Harbor, Hearth, Signal og Chapel) viser dine egne [prekener](../sermons/managing-sermons.md), og Connect-siden lister [gruppene](../groups/creating-groups.md) dine med søk og kategorier.
+- Events-siden og arrangementsseksjonene starter med redigerbare eksempelarrangementer. Hvis menigheten din har [kuraterte kalendere](../calendars/curated-calendar.md), velger du en i menyen **Events calendar** (standarden er **Editable examples**), og seksjonene på de nye sidene viser da kommende arrangementer fra den kalenderen i stedet.
+- Bildene til hver samling er AI-genererte illustrasjoner av en fiktiv menighet. Bytt dem ut med egne bilder før du deler nettstedet ditt. De er også tilgjengelige på fanen **Stock Photos** når du velger et bilde (se [Elementreferanse](./element-reference.md)).
+- Den distinkte stilen til en samling legges til i **Custom CSS** under [Appearance](./appearance.md#custom-css-and-javascript) når den oppretter sider. Eksisterende custom CSS beholdes, og stilen gjelder bare for sider laget fra den samlingen. Fordi forhåndsvisningen viser samlingens egen palett og skrifter, gir det nærmeste resultatet å starte med et nettsted uten lagrede farger.
 
 :::info
 En mal bruker bare sine farger og skrifttyper på et nettsted som aldri har hatt en fargepalett lagret. Når du har lagret din egen palett under [Utseende](./appearance.md), lar bruk av en mal fargene og skriftene dine være. Maler overskriver aldri sider du allerede har, og en navigasjonslenke hoppes over når du allerede har en med samme sti eller samme tekst.

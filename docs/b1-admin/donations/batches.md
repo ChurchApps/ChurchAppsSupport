@@ -31,6 +31,8 @@ When you navigate to **Donations > Batches**, you will see a list of your batche
 
 Above the list, year buttons let you show only the batches from one year, or **All** batches. Beside them, the **All**, **Open**, and **Closed** status buttons narrow the list by status. The page opens on **Open**, so you see the batches still being worked on, and finished batches are one click away under **Closed** or **All**. If every batch is closed, the list says so and points you to **All**. A one-line summary shows the number of batches, the number of gifts, and the total amount for the batches shown.
 
+On a phone, each batch shows as a stacked card with its fields labelled (for example, **Donations** and **Total**), and the sort controls for the list stay above the cards.
+
 ## Creating a New Batch
 
 1. Click **Add Batch** at the top of the page.

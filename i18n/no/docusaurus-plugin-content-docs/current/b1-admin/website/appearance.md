@@ -31,7 +31,7 @@ Hvis menigheten din har mer enn ett nettsted, bruker du nettstedsvelgeren i topp
 ## Fargepalett {#color-palette}
 
 1. Klikk på **Fargepalett** i panelet Stilinnstillinger.
-2. Du ser **Color Values** med de fem **grunnfargene** -- **Light** (lyseste nyanse, for seksjonsbakgrunner), **Light Accent** (myk aksent for svake bakgrunner), **Accent** (hovedaksent for knapper og uthevinger), **Dark Accent** (dyp aksent for overskrifter og lenker) og **Dark** (mørkeste nyanse, for brødtekst) -- og de **semantiske fargene**: **Primary** (primærknapper og lenker), **Secondary**, **Success**, **Warning** og **Error**. Grunnfargene er fargeprøvene som tilbys overalt i sideredigeringsverktøyet; de semantiske fargene styrer valgene for **Color** på elementet **Button Link** og statusmeldinger.
+2. Under **Color Values** ser du de fem **grunnfargene** -- **Light** (lyseste nyanse, for seksjonsbakgrunner), **Light Accent** (myk aksent for svake bakgrunner), **Accent** (hovedaksent for knapper og uthevinger), **Dark Accent** (dyp aksent for overskrifter og lenker) og **Dark** (mørkeste nyanse, for brødtekst) -- og de **semantiske fargene**: **Primary** (primærknapper og lenker), **Secondary**, **Success**, **Warning** og **Error**. Grunnfargene er fargeprøvene som tilbys overalt i sideredigeringsverktøyet; de semantiske fargene styrer valgene for **Color** på elementet **Button Link** og statusmeldinger. **Primary** farger også de innebygde knappene på det offentlige nettstedet ditt og innebygde sider (for eksempel knappene på gave-, registrerings- og påmeldingsskjemaer); uten lagret Primary bruker de fargen **Accent**.
 3. Klikk på en fargeprøve for å åpne fargevelgeren. Dra velgeren eller skriv inn en heksadesimal verdi for å velge fargen din.
 4. **Forhåndsvisningen av fargekombinasjoner** viser hvert par av grunnfargene dine som bakgrunn og tekst, slik at du ser hvilke som fungerer godt sammen.
 5. Bruk **Foreslåtte paletter** (seksten ferdige skjemaer, **Palette 1** til **Palette 16**) for å starte fra et ferdig fargeskjema. Når du klikker på en palett, lastes bare de fem grunnfargene inn i redigeringsverktøyet; de semantiske fargene dine beholdes.
@@ -86,7 +86,7 @@ Nettstedwidgets vises på alle sider på nettstedet ditt, svevende over sidens i
 - **Launcher** -- En svevende knapp som åpner en hurtigmeny, for eksempel lenker til gave, innsjekking eller menighetsbladet.
 
 1. Finn kortet **Kunngjøring og widgets** under panelet Stilinnstillinger.
-2. For **kunngjøringsbanneret** krysser du av for **Aktivert** og fyller inn **tekst**, en valgfri **lenke-URL** og **lenketekst**, samt **bakgrunnsfarge** og **tekstfarge**. Sett en **startdato** og **sluttdato** for å vise banneret bare i det tidsrommet.
+2. For **kunngjøringsbanneret** krysser du av for **Aktivert** og fyller inn **tekst**, en valgfri **lenke-URL** og **lenketekst**, samt **bakgrunnsfarge** og **tekstfarge**. Sett en **startdato** og **sluttdato** for å vise banneret bare i det tidsrommet. Kryss av for **Scroll the text across the bar** for å holde banneret på én linje og flytte meldingen (og lenken) over det fra høyre mot venstre. Rullingen stanser mens en besøkende holder musepekeren over banneret, trykker på det, eller tabulerer til lenken, og besøkende med enheter som er satt til å redusere bevegelse ser det vanlige innpakkede banneret i stedet.
 3. For **Launcheren** krysser du av for **Aktivert**, og klikker deretter på **Legg til handling** for hver lenke (opptil fem) og gir den en **etikett**, en **URL** og et **ikon**. Velg **plassering** (nederst til høyre eller nederst til venstre) og **farge**.
 4. Klikk på **Lagre**.
 
@@ -103,7 +103,7 @@ Kortet **Omdirigeringer og analyse** (under panelet Stilinnstillinger) inneholde
 
 1. Klikk på **CSS og JavaScript** i panelet Stilinnstillinger.
 2. Legg til **egendefinert CSS** for å overstyre standardstiler til avansert tilpasning.
-3. Legg til **egendefinert HTML** for sporingskoder eller andre skript.
+3. Legg til **Custom HTML** for sporingskoder eller andre skript. Disse skriptene lastes også i menighetens medlemsapp. For eksempel, hvis du legger til Logos RefTagger her, blir bibelhenvisninger i [Nyheter](/docs/b1-church/content/news)-innlegg som åpnes i appen, også merket.
 4. Bruk seksjonene **Vanlige CSS-eksempler** og **Vanlige JavaScript-eksempler** for ferdige utdrag, og klikk deretter på **Lagre endringer**.
 
 :::warning

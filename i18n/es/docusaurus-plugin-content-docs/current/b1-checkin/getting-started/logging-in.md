@@ -52,7 +52,7 @@ Después de un inicio de sesión correcto, la pantalla **Select a Church** enume
 - Si su cuenta está vinculada a **varias iglesias**, toque la iglesia que quiere que atienda este quiosco. Con más de ocho iglesias, aparece un cuadro **Search** encima de la lista para filtrar por nombre.
 - Si **ninguna iglesia** cumple los requisitos, la pantalla muestra **No check-in access** -- *Su cuenta necesita el permiso Check-in para ejecutar este quiosco. Pida al administrador de su iglesia que lo añada a uno de sus roles.* Toque **Logout**, pida que se añada el permiso e inicie sesión de nuevo.
 
-Una vez que selecciona una iglesia, la aplicación carga el logotipo y la configuración de apariencia de esa iglesia, y abre la [pantalla de servicios](../check-in/selecting-service.md). El logotipo de su iglesia aparece en el encabezado de todas las pantallas siguientes; consulte [Pantalla, reposo e idioma del quiosco](./kiosk-display.md).
+Una vez que selecciona una iglesia, la aplicación carga el logotipo y la configuración de apariencia de esa iglesia. Si esta tableta todavía no tiene PIN de kiosco, la pantalla **Establecer PIN de administrador** le pide que cree un PIN de 4 a 6 dígitos (consulte [Proteger el kiosco con un PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin)). Después, la aplicación abre la [pantalla de servicios](../check-in/selecting-service.md). El logotipo de su iglesia aparece en el encabezado de todas las pantallas siguientes; consulte [Pantalla, reposo e idioma del kiosco](./kiosk-display.md).
 
 Si la carga de la iglesia falla, aparece el mensaje **No se pudieron cargar los servicios.**; revise la conexión y toque la iglesia de nuevo.
 
@@ -61,9 +61,11 @@ Si la carga de la iglesia falla, aparece el mensaje **No se pudieron cargar los 
 Después del primer inicio de sesión correcto, la aplicación guarda en la tableta un token de inicio de sesión seguro y la iglesia seleccionada. No almacena su contraseña. En los siguientes inicios, la pantalla de presentación muestra su progreso -- **Buscando actualizaciones...**, **Iniciando sesión...**, **Cargando datos de la iglesia...** -- y luego:
 
 - Le vuelve a iniciar sesión con el token guardado.
-- Restaura la iglesia guardada y le lleva directamente a la **pantalla de servicios**.
+- Restaura la iglesia guardada y le lleva directamente a la **pantalla de servicios** (o primero a **Establecer PIN de administrador** si la tableta no tiene PIN).
 - Vuelve a la pantalla de **selección de iglesia** si inició sesión antes pero nunca eligió una iglesia.
 - Vuelve a la **pantalla de inicio de sesión** si el inicio de sesión guardado ya no es válido o la tableta no tiene conexión. Cuando vuelva la conexión, cerrar y reabrir la aplicación suele volver a iniciar sesión sin que tenga que escribir nada.
+
+Una tableta [registrada como estación administrada](./admin-settings.md#registering-a-managed-station) inicia sesión con su registro de estación en lugar de una cuenta del personal. Si la estación se ha revocado en B1 Admin, la aplicación abre la pantalla de inicio de sesión; inicie sesión con una cuenta del personal y registre la tableta de nuevo si debe seguir funcionando como estación.
 
 :::tip
 Como el quiosco inicia sesión automáticamente, solo necesita introducir las credenciales una vez durante la configuración inicial. Después, basta con encender la tableta y estará lista para usarse.
@@ -71,7 +73,7 @@ Como el quiosco inicia sesión automáticamente, solo necesita introducir las cr
 
 ## Configuración de administrador {#admin-settings}
 
-La Configuración de administrador está oculta detrás del logotipo del encabezado: toque el **logotipo de la iglesia siete veces** seguidas y, si hay un PIN de quiosco configurado, introdúzcalo. Desde ahí puede cambiar el servicio o la impresora, establecer el PIN, activar el modo de estación atendida, iniciar en el escáner, enviar una difusión de emergencia o cerrar sesión. Consulte [Configuración de administrador y PIN del quiosco](./admin-settings.md) para ver todas las opciones.
+La Configuración de administrador está oculta detrás del logotipo del encabezado: toque el **logotipo de la iglesia siete veces** seguidas e introduzca el PIN del kiosco si hay uno configurado. Desde ahí puede elegir el modo de estación (Autoregistro, Registro asistido o Solo salida), cambiar el servicio o la impresora, ejecutar el diagnóstico de la estación, cambiar el PIN, elegir la cámara del escáner, iniciar en el escáner, registrar la tableta como estación administrada o cerrar sesión. Consulte [Configuración de administrador y PIN del kiosco](./admin-settings.md) para ver todas las opciones.
 
 :::warning
 Cerrar sesión borra el inicio de sesión guardado, la selección de iglesia y el PIN del quiosco. Tendrá que volver a introducir su correo electrónico y su contraseña para usar el quiosco de nuevo. Cierre sesión solo cuando necesite cambiar de cuenta o reconfigurar el quiosco.

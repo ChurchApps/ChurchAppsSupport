@@ -39,7 +39,7 @@ The **Navigation Styling** editor has two cards: **Header (solid)** and **Header
 
 ## Configuring Solid Navigation
 
-Solid navigation appears with a background color behind the navigation bar. These settings are in the **Header (solid)** card. Each color is optional: while its **Override** switch is off, the navigation keeps your site's normal colors. You can customize:
+Solid navigation appears with a background color behind the navigation bar. These settings are in the **Header (solid)** card. Each color is optional: while its **Override** switch is off, the navigation keeps your site's normal colors. A color you turn on here takes priority over the menu styling a [website collection](./site-templates.md#website-collections) adds to your Custom CSS, including the menu icon, the logo text, and the sign-in link. You can customize:
 
 ### Background Color
 

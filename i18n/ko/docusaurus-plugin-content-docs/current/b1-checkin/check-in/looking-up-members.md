@@ -62,7 +62,8 @@ description: "전화번호 뒷자리나 성으로 입력하며 결과를 보고,
 
 - **Scan code**(코드 스캔) -- 이미 [휴대폰으로 체크인](./scanning-codes.md)했고 라벨 인쇄만 필요한 가족용입니다.
 - **Register as guest**(손님으로 등록) -- 교회가 QR 손님 등록을 켜 두었을 때 표시됩니다(아래 참조).
-- **Check out**(체크아웃) -- [담당자 스테이션](../getting-started/admin-settings.md#self-service-and-manned-stations)에서만 표시되며, [체크아웃 흐름](./checking-out.md)을 엽니다.
+- **Check out**(체크아웃) -- [직원 응대 체크인 스테이션](../getting-started/admin-settings.md#self-service-and-manned-stations)에서만 표시되며, [체크아웃 흐름](./checking-out.md)을 엽니다. 체크아웃 스테이션에서는 이 화면 대신 체크아웃 키패드가 열립니다.
+- **Arrival list**(도착 목록) -- 직원 응대 체크인 스테이션에서만 표시되며, 키오스크가 오프라인일 때 도착한 가족을 위해 전화번호 끝자리를 기록하는 대기 목록입니다. [오프라인 중 대기 목록 유지하기](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage)를 참고하세요.
 
 이 화면을 일정 시간 동안 아무도 만지지 않으면, 교회의 [대기 화면](../getting-started/kiosk-display.md#idle-screen) 슬라이드쇼가 시작됩니다(설정된 경우). 아무 곳이나 누르면 키패드로 돌아갑니다.
 
@@ -73,7 +74,7 @@ description: "전화번호 뒷자리나 성으로 입력하며 결과를 보고,
 1. **Register as guest**를 누르세요. **Scan to register as a guest**(손님으로 등록하려면 스캔하세요)라는 메시지와 QR 코드가 있는 창이 열립니다.
 2. [손님 등록 양식](../../b1-church/checkin/guest-registration.md)을 작성하는 방법을 고르세요.
    - **휴대폰에서** -- QR 코드를 스캔하고 휴대폰에서 양식을 작성한 다음 **OK**를 눌러 창을 닫으세요.
-   - **키오스크에서** -- **Register here**(여기에서 등록)를 누르면 같은 양식이 태블릿에서 바로 열립니다. 작성한 다음 **Register**(등록)를 누르고, **Done**(완료)(또는 뒤로 화살표)을 눌러 찾기 화면으로 돌아가세요.
+   - **On the kiosk**(키오스크에서) -- **Register here**(여기에서 등록)를 누르면 태블릿에서 같은 양식이 바로 열립니다. 작성한 다음 **Register**(등록)를 누르고, **Done**(완료)(또는 뒤로 화살표)을 눌러 찾기 화면으로 돌아가세요. 키오스크가 웹 브라우저에서 실행되는 경우 이 버튼에는 **Show larger QR code**(QR 코드 크게 보기)라고 표시되며, 양식 대신 전체 화면 QR 코드를 열어 스캔할 수 있게 합니다.
 3. 등록이 끝나면 이름이나 전화번호로 가족을 검색하여 체크인하세요.
 
 :::info

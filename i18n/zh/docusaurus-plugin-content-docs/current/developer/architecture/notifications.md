@@ -61,6 +61,8 @@ createNotifications(
 
 **卡片指派。** 当工作流程卡片指派给新的个人负责人时，`WorkflowHelper` 会以 `emailImmediate` 方式发送一封已渲染的“卡片已指派”电子邮件，因此不必等待摘要。该人员的 `tasks` 偏好设置仍然适用。若无法建立该电子邮件，则改为发送一般通知。
 
+**审批组请求。** 通过 `POST /doing/tasks?type=directoryUpdate` 保存一个新的 Open 状态 `directoryUpdate` 任务时，会调用 `DirectoryUpdateHelper.notifyReviewers`，该函数会通知教会 `directoryApprovalGroupId` 组中除任务创建者以外的每位成员，使用 `emailImmediate` 发送，正文为固定文字"A profile change request is waiting for your review."（绝不使用会员提供的任务标题，否则它会成为邮件主题），并附上 B1Admin 中 `/serving/tasks/:id` 的链接。每次保存发送一条通知；如果提交的会员已有一个关于其本人的 Open 状态 `directoryUpdate` 任务，则不会发送通知。通过 SSO 登录创建的照片任务（`sso.photoSubmitted`）不会发送通知。账户删除请求会通过 `AccountDeletionHelper.notifyReviewers` 通知同一组成员。
+
 ## 渠道升级链 {#channel-escalation-chain}
 
 投递从某一级别开始（默认为 0，提醒或显式发送可以更高），且只有在前一渠道未成功时才会进入下一渠道。每一级在尝试之前都会先经过 `PreferenceGateHelper` 的检查。

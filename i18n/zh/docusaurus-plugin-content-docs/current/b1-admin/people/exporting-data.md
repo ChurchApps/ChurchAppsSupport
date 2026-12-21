@@ -45,9 +45,9 @@ B1 Admin 让你可以汇出教会资料，以便在试算表中使用、与团�
 
 1. 在快速菜单中，选择 **Settings > Settings**。
 2. 点击左侧设置菜单顶端、教会名称下方的 **Import/Export** 链接。
-3. 从 **Data Source** 下拉菜单中选择 **B1 Database**。
+3. 在**Choose a data source**下，点击 **B1 Database** 卡片。
 4. 检视资料预览，然后点击 **Continue to Destination**。
-5. 选择 **B1 Export Zip** 作为汇出目的地。
+5. 在**Send it to**下，点击 **B1 Export Zip**，然后点击**开始导出**。
 6. 监看汇出进度，直到所有项目都显示绿色勾选标记。
 7. 汇出的文件会自动下载。请在你的下载文件夹中寻找 `B1Export` 文件。
 8. 解压缩该文件，即可取得个别的 CSV 文件（例如 `people.csv`），并以 Excel、Google Sheets 或 Numbers 打开。

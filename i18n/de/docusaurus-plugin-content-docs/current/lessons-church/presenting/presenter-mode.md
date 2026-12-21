@@ -1,6 +1,6 @@
 ---
 title: "Presenter-Modus"
-description: "Spielen Sie die Videos und Folien einer Lessons.church-Lektion mit „Lektion starten“ im Vollbild auf dem Projektor oder Fernseher im Gruppenraum ab und wechseln Sie mit den Pfeiltasten zwischen ihnen."
+description: "Spielen Sie die Videos und Folien einer Lessons.church-Lektion mit „Im Browser abspielen“ im Vollbild auf dem Projektor oder Fernseher im Gruppenraum ab und wechseln Sie mit den Pfeiltasten zwischen ihnen."
 ---
 
 # Presenter-Modus
@@ -21,8 +21,8 @@ Der Presenter-Modus verwandelt die Medien einer Lektion in eine Vollbild-Diashow
 
 ## Die Präsentation starten
 
-1. Öffnen Sie die Lektion, die Sie präsentieren möchten, und wählen Sie in der Seitenleiste das richtige **Venue** aus.
-2. Klicken Sie oben auf der Seite auf **Lektion starten**.
+1. Öffnen Sie die Lektion, die Sie präsentieren möchten, und wählen Sie in der Werkzeugleiste über den Abschnitten das richtige Venue (Unterrichtsformat).
+2. Klicken Sie oben auf der Seite auf **Im Browser abspielen**. Bei einer Lektion von einem [externen Anbieter](../browsing/external-providers.md) wählen Sie in der Seitenleiste das **Venue** und klicken stattdessen auf **Lektion starten**.
 3. Der Browser wechselt in den Vollbildmodus, und das erste Element wird abgespielt. Videos starten automatisch; Folien bleiben stehen, bis Sie weiterschalten.
 
 ## Zwischen Elementen wechseln
@@ -41,7 +41,7 @@ Vimeo-Videos, die der Anbieter als wiederholend markiert hat (zum Beispiel ein C
 
 ## Verwendung mit FreePlay
 
-**[FreePlay](https://freeplay.church)** ermöglicht es, Lektionen auf einem Fernseher anzuzeigen, ohne einen separaten Computer zu brauchen. Installieren Sie die App auf einem Android TV, Fire TV oder Apple TV, verbinden Sie sie mit Ihrer Gemeinde, und die geplante Lektion für jeden Gruppenraum wird automatisch mit denselben Medien abgespielt, die der Presenter-Modus zeigt. Das ist eine hervorragende freihändige Option für Gruppenräume mit einem eigenen Bildschirm. Einrichtungsanleitung: [FreePlay-Dokumentation](/docs/freeplay/).
+**[FreePlay](https://freeplay.church)** ermöglicht es, Lektionen auf einem Fernseher anzuzeigen, ohne einen separaten Computer zu brauchen. Installieren Sie die App auf einem Android TV, Fire TV oder Apple TV, wählen Sie **Lessons.church** und laden Sie die Lektion herunter, um sie mit der Fernbedienung abzuspielen, auch offline, mit denselben Medien, die der Presenter-Modus zeigt. Eine Anmeldung bei Lessons.church ist nicht erforderlich. Klicken Sie auf jeder Studienreihen- oder Lektionsseite auf **In FreePlay finden**, um zu sehen, was auf dem TV ausgewählt werden muss; siehe [Lektionen auf einem TV abspielen](../browsing/index.md#playing-lessons-on-a-tv). Damit jeder Gruppenraum seine geplante Lektion automatisch abspielt, verbinden Sie FreePlay stattdessen mit den B1-Plänen Ihrer Gemeinde. Anleitungen zur Einrichtung finden Sie in der [FreePlay-Dokumentation](/docs/freeplay/).
 
 ## Verwendung mit FreeShow
 

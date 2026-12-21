@@ -32,7 +32,7 @@ La schermata è intitolata **Chi si registra?** con un indicatore dei passaggi *
 - Un **riepilogo delle assegnazioni ai gruppi attuali** (mostrato come piccole etichette sotto il nome quando la scheda è chiusa)
 - Un badge **Già registrato** se si è già registrato per questo culto oggi
 - Un **badge di avviso** giallo con le sue **note del cartellino** (allergie o altri avvisi), quando ce ne sono di registrate
-- Un'**icona a matita** nelle [postazioni presidiate](../getting-started/admin-settings.md#self-service-and-manned-stations) per [modificare la scheda della persona](#editing-a-profile-manned-stations)
+- Un'**icona a matita** nelle [postazioni di check-in assistito](../getting-started/admin-settings.md#self-service-and-manned-stations) per [modificare la scheda della persona](#editing-a-profile-manned-stations)
 - Una **freccia di espansione/chiusura** sul lato destro
 
 Una scheda ottiene una barra colorata sul bordo sinistro una volta che alla persona è stato selezionato almeno un gruppo. Se il nucleo familiare viene caricato senza membri, la schermata mostra **Nessun membro del nucleo familiare trovato**.
@@ -53,9 +53,9 @@ La scheda espansa mostra anche le etichette **Membro**, **Ospite** e **Volontari
 
 Tocca di nuovo la scheda del membro per chiuderla.
 
-## Modificare un profilo (postazioni presidiate) {#editing-a-profile-manned-stations}
+## Modificare un profilo (postazioni di check-in assistito) {#editing-a-profile-manned-stations}
 
-In una postazione in [modalità postazione presidiata](../getting-started/admin-settings.md#self-service-and-manned-stations), ogni scheda membro ha un'**icona a matita**. Un volontario può toccarla per correggere una scheda sul momento senza aprire B1 Admin:
+In una postazione in [modalità Check-in assistito](../getting-started/admin-settings.md#self-service-and-manned-stations), ogni scheda membro ha un'**icona a matita** (tranne su una [postazione registrata](../getting-started/admin-settings.md#registering-a-managed-station), che non può modificare i profili). Un volontario può toccarla per correggere una scheda sul momento senza aprire B1 Admin:
 
 1. Tocca la **matita** sulla scheda del membro. La finestra **Modifica profilo** carica i dati attuali della persona.
 2. Cambia uno qualsiasi tra **Nome**, **Cognome**, **Data di nascita** (inserita come `AAAA-MM-GG`), **Telefono cellulare**, **Email** o **Note del cartellino**.

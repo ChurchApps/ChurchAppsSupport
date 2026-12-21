@@ -15,7 +15,7 @@ I blocchi sono porzioni di contenuto del sito che crei una volta sola e riusi in
 <h4>Prima di iniziare</h4>
 
 - Ti serve l'autorizzazione a modificare i contenuti del sito
-- Usa un computer o un tablet: l'editor dei blocchi è lo stesso editor a schermo intero usato per le pagine
+- La modalità di modifica dei blocchi è lo stesso editor a schermo intero usato per le pagine, quindi un computer o un tablet è più comodo, anche se funziona anche su un telefono
 
 </div>
 

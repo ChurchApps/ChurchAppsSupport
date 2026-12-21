@@ -25,13 +25,15 @@ The first step of every check-in is choosing which service you are attending. Th
 2. You will see a list of all services that have been configured for your church. Each service appears as a row showing the service name (for example, "Sunday Morning" or "Wednesday Evening") and, below it, the **campus** the service belongs to.
 3. Tap the service you are attending. The row shows a spinner while the service loads.
 
-The app loads the service times and groups associated with that service, then takes you to the [member lookup screen](./looking-up-members.md).
+The app loads the service times and groups associated with that service, then takes you to the [member lookup screen](./looking-up-members.md), or to the [check-out keypad](./checking-out.md) on a Checkout station.
+
+On an Assisted Check-in station, a service whose [waiting list](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage) still has entries shows **Resume waiting list** and the count under its name.
 
 ## When Check-In Isn't Open
 
 If your administrator gave a service time a [check-in schedule](../../b1-admin/attendance/setup.md#setting-a-check-in-schedule), the app only lets families pick that service time while its check-in window is open. Service times whose window is closed right now still appear on the [household screen](./household-review.md), but they are marked **Closed** (for example, **Closed · opens Sun 9:30 AM**) instead of offering a group button.
 
-If every service time for the service you tapped is closed, the app tells you when check-in opens -- for example, **"Check-in for this service opens Sun 9:30 AM."** (If no opening time can be shown, it says **"Check-in isn't open for this service right now."**) Tap **Back** to return to the services list and choose a different service, or wait until the window opens and try again.
+If every service time for the service you tapped is closed, the app tells you when check-in opens -- for example, **"Check-in for this service opens Sun 9:30 AM."** (If no opening time can be shown, it says **"Check-in isn't open for this service right now."**) Tap **Back** to return to the services list and choose a different service, or wait until the window opens and try again. A [Checkout station](../getting-started/admin-settings.md#self-service-and-manned-stations) ignores the schedule, since it only checks people out.
 
 :::info
 Check-in windows follow the time zone of the service's campus. If that campus doesn't have a time zone set, your church's time zone is used instead. If a service time seems to open at the wrong hour, ask your administrator to check the time zone in the campus or church settings. On the household screen the kiosk also uses the tablet's own clock to open and close service times, so make sure the tablet is set to the correct time and time zone.

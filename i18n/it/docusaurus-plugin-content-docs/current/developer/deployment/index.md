@@ -19,7 +19,7 @@ ChurchApps usa strategie di distribuzione diverse a seconda del tipo di progetto
 | [App web](./web-apps.md) | S3 + CloudFront | Build statica, sincronizzazione S3, invalidazione CloudFront |
 | [App mobili](./mobile.md) | Store delle app | Expo EAS Build + aggiornamenti OTA |
 | [Self-Hosting (Railway)](./railway-template.md) | Railway | Template con un clic. Non utilizzabile per nuove installazioni finché non viene aggiornato per SQLite |
-| [Self-Hosting (Docker)](./docker.md) | Qualsiasi host Docker | Installer con una riga; Api (SQLite) + B1Admin + B1App + Caddy, `./deploy/b1` per aggiornamento/backup/rollback |
+| [Self-Hosting (Docker)](./docker.md) | Omarchy o Ubuntu 24.04 | Installazione con un solo comando con SQLite, backup automatici e `sudo b1 update` |
 | [Proxy Caddy per dominio personalizzato](./caddy-proxy.md) | EC2 Windows (Elastic IP `3.23.251.61`) | Caddyfile statico + servizio WinSW + sincronizzazione pianificata delle mappe |
 | FreeShow | Download diretto | Electron Builder (binari multipiattaforma) |
 

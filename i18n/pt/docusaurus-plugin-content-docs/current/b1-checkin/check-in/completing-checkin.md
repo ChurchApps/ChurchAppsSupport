@@ -23,7 +23,7 @@ Depois de revisar sua família e fazer as atribuições de grupo necessárias, v
 ## Como Fazer o Check-in
 
 1. Na **tela de revisão da família**, toque em **Check-in** na parte inferior da tela. O botão mostra quantas pessoas estão selecionadas, por exemplo **Check-in -- 3**.
-2. O aplicativo envia os dados de presença ao servidor e exibe a etapa **Concluído**: uma marca de verificação verde, **Tudo certo!**, **Tenha um ótimo culto.** e as fotos e os primeiros nomes de todos que fizeram check-in.
+2. O aplicativo envia os dados de presença ao servidor e mostra **Confirmando check-in…** até que o servidor confirme. Depois exibe a etapa **Concluído**: uma marca de verificação verde, **Tudo certo!**, **Tenha um ótimo culto.** e as fotos e os primeiros nomes de todos que fizeram check-in.
 
 É só isso. A presença da sua família foi registrada.
 
@@ -43,7 +43,7 @@ Nada é registrado enquanto um check-in é recusado, então você pode trocar de
 
 ## Impressão de Etiquetas {#label-printing}
 
-Se houver uma impressora de rede configurada, o aplicativo imprime as etiquetas automaticamente após o check-in. A tela de sucesso mostra **Imprimindo suas etiquetas de nome...** enquanto trabalha e **Etiquetas de nome impressas** quando as etiquetas tiverem sido enviadas à impressora.
+Se uma impressora de rede estiver configurada, o aplicativo imprime as etiquetas automaticamente assim que o servidor confirmar o check-in. A tela de sucesso mostra **Imprimindo suas etiquetas de nome...** enquanto trabalha e **Etiquetas de nome impressas** quando as etiquetas tiverem sido enviadas à impressora.
 
 - **Etiquetas com nome** são impressas para cada pessoa atribuída a um grupo que tenha a opção **Imprimir Crachá** ativada. As etiquetas incluem o nome da pessoa, a atribuição de grupo e as informações de alergias ou observações, se houver algum registro.
 - **Comprovantes de retirada pelos pais** são impressos quando qualquer pessoa com check-in estiver em um grupo que tenha a opção **Retirada pelos Pais** ativada. Pessoas com check-in como **Voluntário** são ignoradas; assim, um cuidador que atua em uma sala com Retirada pelos Pais não recebe um comprovante. O comprovante lista as crianças, suas atribuições de grupo e um **código de segurança de 4 caracteres** exclusivo.
@@ -64,9 +64,11 @@ Se as etiquetas não forem impressas, abra as Configurações de Administrador t
 
 O servidor conta quantas semanas seguidas cada pessoa frequentou o culto. Quando alguém chega a um múltiplo de cinco -- 5, 10, 15 semanas e assim por diante --, a tela de sucesso comemora com confete e um banner **Semanas seguidas!**, e permanece um pouco mais para que a família veja. Não é preciso configurar nada; isso acontece automaticamente.
 
-## Se Algo Der Errado
+## Se Algo Der Errado {#if-something-goes-wrong}
 
-Se o check-in ou a impressão da etiqueta falhar -- geralmente porque o tablet perdeu a conexão --, a tela de sucesso mostra **Algo não deu certo -- por favor, procure um voluntário.** e volta para a tela de busca. Ninguém que não foi salvo teve a presença registrada, então busque a família novamente e faça o check-in mais uma vez; quem já foi salvo mostra **Já fez check-in** na tela da família. Veja [Solução de problemas e comportamento offline](../getting-started/troubleshooting.md).
+**O check-in não pôde ser confirmado.** Se o quiosque perder a conexão ou o servidor não responder, ele mostra **Check-in não confirmado** -- *Mantenha as crianças com você. Peça à equipe que verifique a presença antes de tentar novamente.* -- e nenhuma etiqueta é impressa. Toque em **Voltar à busca** (o quiosque também volta para lá sozinho). O check-in pode ou não ter sido salvo, então busque a família novamente: quem foi salvo mostra **Já fez check-in** na tela do núcleo familiar. Faça check-in apenas das pessoas que estão faltando. Veja [Solução de problemas e comportamento offline](../getting-started/troubleshooting.md).
+
+**As etiquetas não são impressas.** Se o check-in foi salvo, mas as etiquetas não puderem ser enviadas à impressora, aparece uma janela **Etiquetas precisam de atenção**: *Verifique a impressora antes de tentar novamente. Algumas etiquetas podem ter sido impressas. Tentar novamente envia o conjunto inteiro outra vez.* Toque em **Tentar impressão novamente** depois de resolver o problema da impressora, ou em **Continuar sem imprimir** para terminar sem etiquetas -- o check-in continua registrado de qualquer forma. Siga o procedimento da sua igreja para etiquetas ausentes ou duplicadas; um voluntário pode [reimprimi-las](./checking-out.md#reprinting-labels) depois em uma estação Check-in assistido ou Checkout. Quando o quiosque roda em um navegador da web, que não consegue imprimir, a janela informa que a impressão precisa de uma estação nativa.
 
 ## O Que Acontece Depois do Check-in
 

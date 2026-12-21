@@ -27,7 +27,7 @@ Ang pagsisimula sa ChurchApps ay nagsisimula sa paggawa ng iyong account. Ilang 
 
 1. Pumunta sa [B1.church](https://b1.church) sa iyong web browser.
 2. I-click ang butones na **Register**.
-3. Ilagay ang iyong **first name**, **last name**, at **email address** -- o, kung naka-enable ang single sign-on ng iyong simbahan, i-click ang **Continue with Google** o **Continue with Microsoft** para dumiretso sa hakbang 5 gamit ang umiiral mong account.
+3. Ilagay ang iyong **first name**, **last name**, at **email address** -- o, kapag ipinapakita ang mga sign-in button, i-click ang **Continue with Google** o **Continue with Microsoft** para dumiretso sa hakbang 5 gamit ang umiiral mong account.
 4. Gumawa ng password para sa iyong account.
 5. Isumite ang registration form.
 

@@ -28,7 +28,7 @@ Kapag naka-on ang News at may kahit isang post, may lalabas na seksyong **News**
 - I-tap ang isang card para basahin ang buong post sa isang sheet na umaakyat sa ibabaw ng Home -- ang larawan, ang author at petsa, at ang buong teksto. Isara ang sheet para bumalik sa kinaroroonan mo.
 - I-tap ang **All news** sa header ng seksyon para buksan ang screen ng News.
 
-Kung pumili ang iyong simbahan ng iisang kategorya ng blog para sa News, tanging ang mga post mula sa kategoryang iyon ang lalabas dito at sa screen ng News; ang iba ay mananatili sa blog ng website.
+Kung pumili ang iyong simbahan ng ilang kategorya ng blog para sa News, tanging ang mga post mula sa mga kategoryang iyon ang lalabas dito at sa screen ng News; ang iba ay mananatili sa blog ng website.
 
 ## Ang Screen ng News
 
@@ -50,4 +50,4 @@ Pareho ang nilalaman ng News sa blog ng iyong simbahan, inihahatid lamang sa loo
 
 - [Blog](./blog.md) -- Ang parehong mga post sa website ng iyong simbahan, kasama ang mga kategorya, tag, at RSS
 - [Navigating B1App](../getting-started/navigating.md#home) -- Bawat seksyon ng Home dashboard
-- [Mobile App Settings (B1 Admin)](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- Paano in-on ng iyong simbahan ang News at pumipili ng kategorya
+- [Mobile App Settings (B1 Admin)](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- Paano in-on ng iyong simbahan ang News at pumipili ng mga kategorya nito

@@ -46,7 +46,9 @@ Votre église reçoit un sous-domaine gratuit à l'adresse **yourchurch.b1.churc
 3. Enregistrez vos modifications.
 
 :::info
-Votre sous-domaine doit être unique parmi toutes les églises ChurchApps. Si le nom souhaité est déjà pris, essayez d'ajouter votre ville ou votre province (par exemple, « gracechurch-dallas »).
+Votre sous-domaine doit être unique parmi toutes les églises ChurchApps et ne peut contenir que des lettres minuscules et des chiffres -- sans espaces, traits d'union ni majuscules. Si le nom souhaité est déjà pris, essayez d'ajouter votre ville ou votre province (par exemple, « gracechurchdallas »).
+
+Si B1 ne peut pas enregistrer le sous-domaine, la raison apparaît sous le champ **Sous-domaine** et le formulaire reste ouvert pour que vous la corrigiez -- par exemple **Sous-domaine indisponible** lorsque le nom est pris, ou « Veuillez saisir uniquement des lettres minuscules et des chiffres pour le sous-domaine. Exemple : firstchurch ».
 :::
 
 Si vous voulez que les visiteurs accèdent à votre site par votre propre domaine (par exemple, **`www.gracechurch.org`**), voir [Domaine personnalisé](./custom-domain.md).

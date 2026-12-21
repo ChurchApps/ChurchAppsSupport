@@ -20,19 +20,32 @@ Når du vet hvilket emne du vil undervise i, men ikke er sikker på hvilket prog
 
 ## Slik søker du
 
-1. Klikk på feltet **Search...** i toppteksten på en hvilken som helst side på Lessons.church. På telefon trykker du på søkeikonet.
-2. Skriv inn minst to tegn av et nøkkelord eller en setning (for eksempel «tilgivelse», «David og Goliat» eller «bønn»). Inntil åtte treff vises i en liste under feltet mens du skriver -- klikk på ett for å gå rett dit.
-3. Trykk **Enter**, eller klikk på **View all results**, for å åpne den fullstendige resultatsiden. Den viser hvor mange treff som ble funnet, og legger dem ut som kort.
+1. På forsiden, skriv inn i boksen **Search lessons and studies** og klikk **Search**. På andre sider klikker du søkeikonet i toppteksten for å åpne boksen **Search...**.
+2. Skriv inn et nøkkelord eller en setning (for eksempel «tilgivelse», «David og Goliat» eller «bønn»). I toppboksen vises inntil åtte treff i en liste under boksen mens du skriver -- klikk på ett for å gå rett dit.
+3. Trykk **Enter** (eller klikk **View all results** i toppboksen) for å åpne den fullstendige resultatsiden.
 
-Klikk på **X** i feltet for å tømme søket.
+For å bla gjennom én aldersgruppe uten nøkkelord, klikk på en aldersgruppelenke under søkeboksen på forsiden.
 
 ## Hvordan søk fungerer
 
 Søket ser gjennom navnene, beskrivelsene, kategoriene og aldersgruppene til alle programmer, studier og leksjoner i Lessons.church-biblioteket. Det matcher også starten på et ord, slik at «bapt» finner «dåp». Treff i et navn teller mest, og programmer og studier rangeres litt høyere enn enkeltleksjoner. Innhold fra eksterne leverandører er ikke med i søkeresultatene.
 
+Hvis søket ditt inkluderer navnet på en aldersgruppe (for eksempel «preschool prayer»), vises bare resultatene for den aldersgruppen.
+
+## Filtrering av resultater {#filtering-results}
+
+Resultatsiden har sin egen søkeboks, som foreslår treff mens du skriver, og to filtre:
+
+- **Age group** -- **All ages**, eller én aldersgruppe
+- **Resource type** -- **All resources**, **Programs**, **Studies**, eller **Lessons**
+
+Velg et filter og klikk **Search**. Du kan søke med bare et filter, uten nøkkelord, for å liste alt i den aldersgruppen eller av den typen.
+
 ## Navigere i resultater
 
-Hvert resultat er merket som et **program**, **studie** eller **leksjon**, sammen med aldersgruppen når en er satt. Studier viser hvilket program de tilhører, og leksjoner viser programmet og studiet sitt. Studier og programmer viser også hvor mange leksjoner de inneholder, og eventuelle kategorier studiet tilhører vises som små merkelapper. Klikk på et resultat for å gå direkte til siden. En leksjonsside viser det fullstendige innholdet, seksjonene, rollene og nedlastbart materiell.
+Siden viser hvor mange resultater som ble funnet (for eksempel **1–20 of 45 results**) og lister dem 20 om gangen. Bruk **Next page** og **Previous page** nederst for å bla gjennom dem.
+
+Hvert resultat viser bildet, en merkelinje med aldersgruppen, typen (**program**, **studie** eller **leksjon**), og programmet og studiet det tilhører, deretter navnet og beskrivelsen. Klikk på et resultat for å gå direkte til siden. En leksjonsside viser hele innholdet, seksjonene, rollene og nedlastbart materiell.
 
 ## Når du bør bruke søk
 

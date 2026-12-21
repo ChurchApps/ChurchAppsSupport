@@ -25,13 +25,15 @@ El primer paso de cada registro de entrada es elegir a qué servicio asiste. La 
 2. Verá una lista de todos los servicios configurados para su iglesia. Cada servicio aparece como una fila con el nombre del servicio (por ejemplo, "Domingo por la mañana" o "Miércoles por la noche") y, debajo, el **campus** al que pertenece el servicio.
 3. Toque el servicio al que asiste. La fila muestra un indicador de carga mientras el servicio se carga.
 
-La aplicación carga los horarios de servicio y los grupos asociados a ese servicio, y luego lo lleva a la [pantalla de búsqueda de miembros](./looking-up-members.md).
+La aplicación carga los horarios de servicio y los grupos asociados a ese servicio, y luego lo lleva a la [pantalla de búsqueda de miembros](./looking-up-members.md), o al [teclado de salida](./checking-out.md) en una estación de solo salida.
+
+En una estación de registro asistido, un servicio cuya [lista de espera](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage) todavía tiene entradas muestra **Reanudar lista de espera** y el número debajo de su nombre.
 
 ## Cuando el registro de entrada no está abierto
 
 Si su administrador asignó a un horario de servicio un [calendario de registro](../../b1-admin/attendance/setup.md#setting-a-check-in-schedule), la aplicación solo permite a las familias elegir ese horario de servicio mientras su ventana de registro esté abierta. Los horarios de servicio cuya ventana está cerrada en este momento siguen apareciendo en la [pantalla del hogar](./household-review.md), pero se marcan como **Cerrado** (por ejemplo, **Cerrado · abre dom 9:30 AM**) en lugar de ofrecer un botón de grupo.
 
-Si todos los horarios de servicio del servicio que tocó están cerrados, la aplicación le indica cuándo abre el registro; por ejemplo, **"El registro para este servicio abre dom 9:30 AM."** (Si no se puede mostrar una hora de apertura, dice **"El registro no está abierto para este servicio en este momento."**) Toque **Atrás** para volver a la lista de servicios y elegir otro servicio, o espere hasta que la ventana se abra e intente de nuevo.
+Si todos los horarios del servicio que tocó están cerrados, la aplicación le indica cuándo abre el registro -- por ejemplo, **"El registro para este servicio abre dom 9:30 AM."** (Si no se puede mostrar una hora de apertura, dice **"El registro no está abierto para este servicio en este momento."**) Toque **Atrás** para volver a la lista de servicios y elegir otro servicio, o espere hasta que la ventana se abra e intente de nuevo. Una [estación de solo salida](../getting-started/admin-settings.md#self-service-and-manned-stations) ignora el horario, ya que solo registra salidas.
 
 :::info
 Las ventanas de registro siguen la zona horaria de la sede del servicio. Si esa sede no tiene una zona horaria configurada, se usa la zona horaria de su iglesia. Si un horario de servicio parece abrir a una hora incorrecta, pida a su administrador que revise la zona horaria en la configuración de la sede o de la iglesia. En la pantalla del hogar, el quiosco también usa el reloj de la tableta para abrir y cerrar los horarios de servicio, así que asegúrese de que la tableta tenga la hora y la zona horaria correctas.

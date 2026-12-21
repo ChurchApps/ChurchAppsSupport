@@ -124,6 +124,8 @@ The account that signs in to a [B1 Checkin](../../b1-checkin/getting-started/log
 
 Checkin is no longer granted through the **(Everyone)** row. Being in a role with other permissions does not let someone run the kiosk; add **Checkin** to a role such as "Check-In Volunteers" and put the kiosk accounts in it.
 
+Staff who supervise check-in from [Live Check-in](../attendance/live-check-in.md) need **View People** plus **View Attendance** or **Edit Attendance**; paging parents, moving rooms, correcting check-in types, and the emergency broadcast need **Edit Attendance**. Registering and managing check-in stations on the **Stations** tab needs **Edit Church Settings**.
+
 :::warning
 **Domain Admins** have full access to all areas of your ChurchApps account. Their permissions cannot be modified or restricted. Use this role only for your most trusted administrators.
 :::

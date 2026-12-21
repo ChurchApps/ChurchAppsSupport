@@ -15,7 +15,7 @@ The simple installation path supports **Omarchy** and **Ubuntu 24.04**. Open a t
 curl -fsSL https://admin.b1.church/install | sudo bash
 ```
 
-The installer detects the operating system and installs Docker and the ChurchApps services. It places the installation in `/opt/b1church`. Ports 80 and 443 are open on all IPv4 interfaces by default. Use your firewall to control which devices can reach the server.
+The installer detects the operating system and installs Docker and the ChurchApps services. On any other Linux system, running it with `sudo` stops with **Automatic setup supports Omarchy and Ubuntu.** On those systems, install Docker Engine with Compose v2.24.4 or newer yourself and follow the manual steps in the [B1Admin guide](https://github.com/ChurchApps/B1Admin/blob/main/README.md). It places the installation in `/opt/b1church`. Ports 80 and 443 are open on all IPv4 interfaces by default. Use your firewall to control which devices can reach the server.
 
 When installation finishes, it prints a private setup link. Open that link in a browser on the same computer where you ran the installer, then register within 30 minutes. The first account created through this link becomes the server administrator. Keep the full link private, including anything after `#`. If the link expires before registration, run `sudo b1 setup-link` on the server to create another.
 
@@ -109,6 +109,27 @@ For an **earlier standard SQLite installation** in `/opt/b1church`, make an inde
 ```bash
 curl -fsSL https://admin.b1.church/install | sudo bash -s -- --migrate
 ```
+
+## Optional check-in and transfer sites {#optional-clients}
+
+A source build can also run the B1Checkin web kiosk and the B1Transfer import/export tool as their own sites on the same server. Add `--checkin`, `--transfer`, or both to the install command. These options switch the install to a source build, which needs more time and memory (the installer warns below about 6 GB of RAM) and can't be combined with `--version`.
+
+```bash
+curl -fsSL https://admin.b1.church/install | sudo bash -s -- --domain church.example.org --checkin --transfer
+```
+
+| Option | Local address | With `--domain church.example.org` |
+| --- | --- | --- |
+| `--checkin` | `http://checkin.localhost` | `https://checkin.church.example.org` |
+| `--transfer` | `http://transfer.localhost` | `https://transfer.church.example.org` |
+
+Create DNS records for each subdomain you enable, pointing to the same server. The installer prints each site's address when it finishes. In B1Admin, **Settings** then shows **Import/Export** and **B1Checkin** links to the enabled sites. Each site has its own sign-in; links don't carry your B1Admin session. All data stays in the existing API volumes. To add the sites to an existing installation, see the [optional client instructions](https://github.com/ChurchApps/B1Admin/blob/main/deploy/optional-clients.md).
+
+B1Transfer can also be built and hosted on its own against any ChurchApps API. See [Host B1Transfer yourself](https://github.com/ChurchApps/B1Transfer/blob/main/deploy/self-host.md).
+
+## Lessons.church API {#lessons-api}
+
+The installer doesn't include Lessons.church. To run your own LessonsApi, build its Docker image from the [LessonsApi repository](https://github.com/ChurchApps/LessonsApi) and give it the same `jwt` and `encryption` key files your ChurchApps API uses, so sign-ins work across both. It stores its SQLite database and uploaded files on one persistent `/data` volume, creating an empty database on first start and upgrading it on later starts. Run one container per database, stop it before copying the volume for a backup, and set `CONTENT_ROOT` to the public HTTPS address of its `/content` path when it sits behind a reverse proxy. The image has no curriculum or Scripture data; upload ready-to-play video files. See the repository's README for the commands.
 
 ## Building from local source {#building-from-source}
 

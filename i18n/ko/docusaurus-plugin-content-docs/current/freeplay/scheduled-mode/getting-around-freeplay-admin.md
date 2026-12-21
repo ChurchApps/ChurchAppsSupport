@@ -26,7 +26,7 @@ description: "ChurchApps 로그인으로 admin.freeplay.church에 로그인하�
 ## 로그인하기
 
 1. [admin.freeplay.church](https://admin.freeplay.church)로 이동하세요.
-2. ChurchApps 이메일과 비밀번호로 로그인하세요. B1 Admin에서 사용하는 것과 같은 로그인입니다. 별도의 FreePlay 계정은 없습니다.
+2. ChurchApps 이메일과 비밀번호로 로그인하세요. B1 Admin에서 사용하는 것과 같은 로그인입니다. 같은 이메일 주소를 사용하는 Google 또는 Microsoft 계정으로 로그인하려면 **Continue with Google** 또는 **Continue with Microsoft**를 클릭해도 됩니다. 별도의 FreePlay 계정은 없습니다.
 3. 로그인 정보가 둘 이상의 교회에 속해 있다면, 화면을 관리할 교회를 고르세요. 나중에 오른쪽 위의 사용자 메뉴에서 교회를 바꿀 수 있습니다. 교회를 바꾸면 FreePlay Admin은 **Screens** 페이지로 돌아갑니다.
 
 로그인하면 **Screens** 페이지로 이동합니다. TV의 QR 코드에 있는 페어링 링크처럼 특정 링크를 열었다면, FreePlay Admin은 그 링크로 이동합니다.

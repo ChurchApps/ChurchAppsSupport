@@ -20,19 +20,32 @@ Quando você sabe qual tema quer ensinar, mas não tem certeza qual programa ou 
 
 ## Como Pesquisar
 
-1. Clique na caixa **Pesquisar...** no cabeçalho de qualquer página do Lessons.church. No celular, toque no ícone de pesquisa.
-2. Digite pelo menos dois caracteres de uma palavra-chave ou frase (por exemplo, "perdão", "Davi e Golias" ou "oração"). Até oito resultados correspondentes aparecem em uma lista abaixo da caixa conforme você digita -- clique em um para ir direto a ele.
-3. Pressione **Enter**, ou clique em **Ver todos os resultados**, para abrir a página completa de resultados da pesquisa. Ela mostra quantos resultados foram encontrados e os organiza em cartões.
+1. Na página inicial, digite na caixa **Pesquisar lições e estudos** e clique em **Pesquisar**. Nas outras páginas, clique no ícone de pesquisa no cabeçalho para abrir a caixa **Pesquisar...**.
+2. Digite uma palavra-chave ou frase (por exemplo, "perdão", "Davi e Golias" ou "oração"). Na caixa do cabeçalho, até oito resultados correspondentes aparecem em uma lista abaixo da caixa conforme você digita -- clique em um para ir direto a ele.
+3. Pressione **Enter** (ou clique em **Ver todos os resultados** na caixa do cabeçalho) para abrir a página completa de resultados da pesquisa.
 
-Clique no **X** da caixa para limpar a pesquisa.
+Para navegar por uma faixa etária sem palavra-chave, clique em um link de idade abaixo da caixa de busca da página inicial.
 
 ## Como a Pesquisa Funciona
 
 A pesquisa analisa os nomes, descrições, categorias e faixas etárias de cada programa, estudo e lição da biblioteca do Lessons.church. Ela também encontra o início de uma palavra, então "batis" encontra "batismo". Correspondências no nome têm mais peso, e programas e estudos aparecem um pouco à frente das lições individuais. Conteúdo de provedores externos não está incluído nos resultados da pesquisa.
 
+Se a sua pesquisa incluir o nome de uma faixa etária (por exemplo, "preschool oração"), somente os resultados dessa faixa etária são exibidos.
+
+## Filtrar resultados {#filtering-results}
+
+A página de resultados da pesquisa tem sua própria caixa de busca, que sugere correspondências conforme você digita, e dois filtros:
+
+- **Faixa etária** -- **Todas as faixas etárias**, ou uma faixa etária
+- **Tipo de recurso** -- **Todos os recursos**, **Programas**, **Estudos** ou **Lições**
+
+Escolha um filtro e clique em **Pesquisar**. Você pode pesquisar só com um filtro, sem palavra-chave, para listar tudo daquela faixa etária ou de determinado tipo.
+
 ## Navegando pelos Resultados
 
-Cada resultado é rotulado como **programa**, **estudo** ou **lição**, junto com sua faixa etária quando definida. Estudos mostram a qual programa pertencem, e lições mostram seu programa e estudo. Estudos e programas também mostram quantas lições contêm, e as categorias às quais o estudo pertence aparecem como pequenas etiquetas. Clique em qualquer resultado para ir diretamente a essa página. Uma página de lição mostra o conteúdo completo, seções, funções e materiais para download.
+A página mostra quantos resultados foram encontrados (por exemplo, **1–20 de 45 resultados**) e os lista 20 por vez. Use **Próxima página** e **Página anterior** na parte inferior para navegar entre eles.
+
+Cada resultado mostra a imagem, uma linha de rótulo com a faixa etária, o tipo (**programa**, **estudo** ou **lição**) e o programa e o estudo a que pertence, depois o nome e a descrição. Clique em qualquer resultado para ir diretamente a essa página. Uma página de lição mostra o conteúdo completo, seções, funções e materiais para download.
 
 ## Quando Usar a Pesquisa
 

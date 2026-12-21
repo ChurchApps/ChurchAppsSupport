@@ -21,10 +21,10 @@ Lessons.church utiliza el mismo sistema de cuentas de ChurchApps que B1.church. 
 
 ## Registrar una cuenta nueva
 
-1. Vaya a [Lessons.church](https://lessons.church) en su navegador web.
-2. Haga clic en **Register** en la barra de navegación superior (junto a **Login**), o en **Join for FREE Curriculum** en la página de inicio.
+1. Vaya a [lessons.church/login](https://lessons.church/login) en su navegador web. Las páginas públicas ya no tienen botones de **Login** ni **Register**, así que use esta dirección.
+2. Haga clic en **Register** debajo del formulario de inicio de sesión.
 3. Se abre el formulario de registro.
-4. Ingrese su **nombre**, **apellido** y **dirección de correo electrónico**.
+4. Ingrese su **nombre**, su **apellido** y su **correo electrónico** -- o haga clic en **Continuar con Google** o **Continuar con Microsoft** para registrarse con esa cuenta.
 5. Cree una **contraseña** para su cuenta.
 6. Envíe el formulario de registro.
 
@@ -52,11 +52,11 @@ Si alguien en su iglesia ya ha configurado Lessons.church, pídale que se asegur
 
 Si ya tiene una cuenta de ChurchApps de B1.church u otra herramienta de ChurchApps:
 
-1. Vaya a [Lessons.church](https://lessons.church) y haga clic en **Login**.
-2. Ingrese su **correo electrónico** y **contraseña** existentes.
+1. Vaya a [lessons.church/login](https://lessons.church/login). Si abre el portal o el área de administración sin haber iniciado sesión, también se le llevará aquí.
+2. Ingrese su **correo electrónico** y **contraseña** existentes, o haga clic en **Continuar con Google** o **Continuar con Microsoft** para iniciar sesión con una cuenta de Google o de Microsoft que use la misma dirección de correo.
 3. Será dirigido al portal donde puede gestionar sus aulas y horarios. Si pertenece a más de una iglesia, elija la iglesia con la que trabajará cuando se le pida.
 
-Una vez que haya iniciado sesión, su nombre reemplaza los botones **Login** y **Register** del encabezado. Haga clic en él para ver los enlaces **Schedules**, **Admin** (solo para editores de contenido) y **Logout**.
+Una vez que haya iniciado sesión, su nombre aparece en el encabezado. Haga clic en él para ver los enlaces **Schedules**, **Admin** (solo para editores de contenido) y **Logout**.
 
 :::info
 Su cuenta de ChurchApps funciona en todos los productos de ChurchApps. Una sola cuenta le da acceso a B1 Admin, B1.church, Lessons.church y más.

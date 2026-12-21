@@ -50,7 +50,7 @@ La tua chiesa potrebbe inviarti **promemoria** prima dei servizi per cui sei in 
 
 ## Accettare più richieste insieme
 
-Quando in **Richiede la tua risposta** sono in attesa più incarichi, compare un link **Accetta tutti** in cima a quella sezione. Tocca per accettare in un solo passaggio ogni richiesta in attesa. Se una di esse non può essere accettata, resta nell'elenco con una nota come "Accettate 2 su 3. Le restanti richiedono ancora la tua risposta; riprova."
+Quando in **Richiede la tua risposta** sono in attesa più incarichi, compare un link **Accetta tutti** in cima a quella sezione. Tocca per accettare in un solo passaggio ogni richiesta in attesa. Prima di accettare, B1 controlla ogni richiesta con il tuo calendario e salta quelle che cadono in una data che hai bloccato, oltre la scadenza di iscrizione del piano, o nello stesso orario di qualcosa che hai già accettato (compresa un'altra richiesta accettata nello stesso passaggio). Le richieste saltate restano nell'elenco con una nota come "Accettate 2 su 3. Esamina le richieste rimanenti una per una.", seguita da una riga per richiesta che spiega il motivo (**Bloccato**, **La scadenza di iscrizione è passata.** oppure **Si sovrappone a un altro incarico**). Se B1 non riesce a controllare il tuo calendario, non viene accettato nulla e vedi "Impossibile controllare il tuo calendario. Riprova."
 
 ## Preferenze di pianificazione {#scheduling-preferences}
 
@@ -109,7 +109,7 @@ Se indichi un motivo, viene aggiunto alla notifica che i responsabili del tuo mi
 
 ## Accettare un incarico rifiutato {#accepting-a-declined-assignment}
 
-Hai cambiato idea dopo aver rifiutato? Apri il piano; sotto la tua posizione, che mostra un badge **Rifiutato**, tocca **Accetta**. Il tuo stato torna a **Accettato**.
+Hai cambiato idea dopo aver rifiutato? Apri il piano; sotto la tua posizione, che mostra un badge **Rifiutato**, tocca **Accetta**. Il tuo stato torna a **Accettato**, purché la posizione abbia ancora un posto libero. Se il responsabile del team ha già coperto il tuo posto, vedi "Questa posizione non è più disponibile. Contatta il responsabile del team." e resti **Rifiutato**. Lo stesso vale per il pulsante **Accetta** in un'email di promemoria.
 
 I link **Rifiuta** e **Accetta** sono disponibili solo fino alla fine del tuo orario di servizio -- dopo, il tuo incarico non può più essere modificato dalla pagina del piano.
 

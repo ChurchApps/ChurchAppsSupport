@@ -119,7 +119,7 @@ Google과 Microsoft 로그인은 브라우저 리디렉션 흐름으로 동작�
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
 | GET | `/providers` | Public | — | 설정된 제공자 목록(예: `["google", "microsoft"]`) |
-| GET | `/authorize/:provider?returnUrl=` | Public | — | 로그인을 시작. 10분짜리 `sso_state` 쿠키를 설정하고, 제공자의 계정 선택 화면으로 리디렉션(302)함. `returnUrl`은 이후 브라우저가 도착할 곳. `b1.church` 또는 그 서브도메인의 `https` URL이거나, 서버가 `SSO_ALLOWED_ORIGINS`에 나열한 출처 또는 호스트여야 함. `localhost`는 개발 서버에서만 허용. 알 수 없거나 설정되지 않은 제공자이거나, 허용되지 않은 `returnUrl`이면 400 |
+| GET | `/authorize/:provider?returnUrl=` | Public | — | 로그인을 시작합니다. 10분짜리 `sso_state` 쿠키를 설정하고, 제공자의 계정 선택 화면으로 리디렉션(302)합니다. `returnUrl`은 이후 브라우저가 도착할 곳입니다. `b1.church` 또는 그 서브도메인의 `https` URL이거나, 정확히 `https://admin.freeplay.church` 또는 `https://lessons.church`인 URL(FreePlay Admin과 Lessons.church, 이들의 서브도메인은 허용되지 않음), 또는 서버가 `SSO_ALLOWED_ORIGINS`에 나열한 출처 또는 호스트여야 합니다. `localhost`는 개발 서버에서만 허용됩니다. 알 수 없거나 설정되지 않은 제공자이거나, 허용되지 않은 `returnUrl`이면 400 |
 | GET | `/callback/:provider?code=&state=` | Public | — | 제공자가 브라우저를 되돌려 보내는 곳이며, 클라이언트가 직접 호출하지는 않음. 서명된 `state`(10분 동안 유효)를 쿠키와 대조하고, 제공자의 ID 토큰을 검증하며, 제공자가 확인한 이메일 주소가 있어야 함. 그 이메일의 사용자를 찾거나 새로 만듦. 결과를 URL 프래그먼트에 담아 `returnUrl`로 리디렉션(302): `#jwt=`(10분 동안 유효한 사용자 토큰. `jwt`로서 `/membership/users/login`에 보냄), `#mfaToken=`(사용자가 2단계 로그인을 켰을 때의 질문), 또는 `#loginError=`(메시지). `state`가 잘못되었거나 만료되었으면 400 |
 
 ### 토큰 내용

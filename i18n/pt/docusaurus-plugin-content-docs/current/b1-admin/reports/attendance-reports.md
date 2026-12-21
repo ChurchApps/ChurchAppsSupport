@@ -68,6 +68,10 @@ Este relatório oferece um detalhamento fino, útil para entender variações de
 Use o relatório de Tendência de presença para uma visão geral e o relatório de Presença diária por grupo quando precisar detalhar datas específicas.
 :::
 
+:::info
+A visão **Todos os anos** também tem uma aba **Engajamento** que compara um período com o anterior, incluindo visitantes de primeira vez que voltaram e pessoas que deixaram de frequentar. Veja o [Relatório de engajamento](./engagement-report.md).
+:::
+
 ## Usos práticos {#practical-uses}
 
 - **Planejamento** -- Use as tendências de presença para planejar a disposição dos assentos, a escala de equipe e os recursos dos próximos cultos.

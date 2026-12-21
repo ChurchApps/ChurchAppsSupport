@@ -110,9 +110,13 @@ Kirkens personale ber om godkjenning med knappen **Request review** i B1 Admins 
 
 ## Databasemigreringer {#database-migrations}
 
-Fanen **Database Migrations** har ikke lenger noe å administrere. API-et lagrer data i SQLite-filer og oppgraderer dem selv (se [Skjemaendringer](/docs/developer/api/database#schema-changes)). Fanen viser gjeldende miljø, en tom tabell og **Every module is up to date.**, og **Run Pending Migrations** er fortsatt deaktivert.
+Fanen **Database Migrations** har ikke lenger noe å administrere. API-et lagrer data i SQLite-filer og oppgraderer dem selv (se [Skjemaendringer](/docs/developer/api/database#schema-changes)). Fanen viser bare notatet «SQLite databases are upgraded automatically when the server opens them. No manual migration is required.»
 
-Teksten øverst på fanen, som sier at migreringer skal kjøres her etter en utgivelse, gjelder ikke lenger. `GET /membership/serverHealth/migrations` svarer fortsatt, med en tom `modules`-liste. Rutene som kjørte, oppdaget eller registrerte migreringer, er fjernet.
+`GET /membership/serverHealth/migrations` svarer fortsatt, med `storage: "sqlite"` og en tom `modules`-liste. Rutene som kjørte, oppdaget eller registrerte migreringer, er fjernet.
+
+## Delegering av Server Admin-tilgang til tilkoblede apper {#oauth-delegation}
+
+Apper som er koblet til via OAuth (for eksempel [Claude-konnektoren](/docs/b1-admin/integrations/claude)) får aldri **Server.Admin**-tillatelsen din som standard. Når en serveradministrator kobler til en selvregistrert app, legger samtykkesiden i B1 Admin til avkrysningsboksen **Grant full server admin access**. Å krysse den av gir appen alle tillatelsene dine i kirken pluss serveromfattende administratorrettigheter, inkludert endringer som påvirker andre kirker. Tilgangstokenene varer høyst 15 minutter, og fornyelse feiler så snart du mister **Server.Admin**. Aktiver det bare for en app du stoler på. Se [Server Admin-delegering](/docs/developer/api/connected-apps#server-admin-delegation) for fullstendige regler.
 
 ## Relaterte sider
 

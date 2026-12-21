@@ -7,7 +7,7 @@ description: "B1-Church-Checkin-Kiosk-App auf iPad oder Android-Tablets einricht
 
 <div class="article-intro">
 
-B1 Church Checkin ist eine Selbstbedienungs-Kioskapp für iPads und Android-Tablets. Gemeindemitglieder können damit ihre Familie suchen, Kinder Gruppen oder Klassen zuweisen sowie Namensschilder und Abholzettel für Eltern drucken — und das alles ohne Freiwilligen am Empfangstisch. Schalten Sie ein Tablet in den Modus für besetzte Stationen, übernimmt es außerdem den Check-out, die Überprüfung der Abholung, das Rufen von Eltern und das erneute Drucken von Etiketten.
+B1 Church Checkin ist eine Selbstbedienungs-Kioskapp für iPads und Android-Tablets. Gemeindemitglieder können damit ihre Familie suchen, Kinder Gruppen oder Klassen zuweisen sowie Namensschilder und Abholzettel für Eltern drucken – und das alles ohne Freiwilligen am Empfangstisch. Schalten Sie ein Tablet in den Modus **Assistierter Check-in**, übernimmt es außerdem den Check-out, die Überprüfung der Abholung und das erneute Drucken von Etiketten, oder verwenden Sie den Modus **Auschecken** für einen reinen Abholtisch. Mitarbeitende beaufsichtigen Räume, rufen Eltern und senden Notfall-Rundnachrichten über [Live Check-in](../b1-admin/attendance/live-check-in.md) in B1 Admin.
 
 </div>
 
@@ -31,7 +31,8 @@ Stellen Sie ein iPad oder Android-Tablet in Ihrem Foyer oder Empfangsbereich auf
 - **Etikettendruck** — Namensschilder für Kinder und Abholzettel für Eltern mit eindeutigen Sicherheitscodes drucken, mit dem Standardlayout oder mit Etiketten aus B1 Admin.
 - **Raumsicherheitsgrenzen** — Kapazität, Betreuungsschlüssel und Check-in-Fenster aus B1 Admin werden beim Check-in durchgesetzt.
 - **Anwesenheits-Meilensteine** — Konfetti feiert die 5., 10., 15. … Woche in Folge einer Person.
-- **Check-out und Kindersicherheit** — Besetzte Stationen prüfen den Sicherheitscode oder finden eine Familie über den Namen, zeigen vertrauenswürdige und nicht autorisierte Abholpersonen, rufen Eltern per Textnachricht, drucken Etiketten erneut und senden eine Notfallmeldung.
+- **Check-out und Kindersicherheit** — Stationen mit assistiertem Check-in und Auscheck-Stationen prüfen den Sicherheitscode oder finden eine Familie über den Namen, zeigen vertrauenswürdige und nicht autorisierte Abholpersonen, bestätigen jede Abholung und drucken Etiketten erneut. Nicht abgeschlossene Check-ins werden nach zwei Minuten ohne Berührung automatisch gelöscht.
+- **Verwaltete Stationen** — Registrieren Sie ein Tablet, damit es mit einer eigenen, eingeschränkten Geräteanmeldung statt mit einem Mitarbeiterkonto läuft, und verwalten Sie seinen Modus in B1 Admin. Siehe [Eine verwaltete Station registrieren](./getting-started/admin-settings.md#registering-a-managed-station).
 - **Unterstützung für Netzwerkdrucker** — Brother-QL- und Zebra-Etikettendrucker in Ihrem WLAN direkt aus der App finden oder eine IP-Adresse eingeben und anschließend einen Testdruck ausführen.
 - **Kiosk-PIN** — Schützen Sie die versteckten Admin-Einstellungen mit einer PIN aus 4 bis 6 Ziffern.
 - **Automatische Anmeldung** — Nach der ersten Anmeldung merkt sich die App Ihre Anmeldung und öffnet bei späteren Starts direkt den Gottesdienst-Bildschirm.

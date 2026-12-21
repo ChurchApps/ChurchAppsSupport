@@ -61,6 +61,8 @@ Para cada destinatário, ele salva uma linha em `notifications` e chama `attempt
 
 **Atribuições de cartões.** Quando um cartão de fluxo de trabalho ganha um novo responsável que é uma pessoa, o `WorkflowHelper` passa `emailImmediate` com um e-mail "Cartão atribuído" renderizado, para que não espere o resumo. As preferências de `tasks` da pessoa ainda se aplicam. Se o e-mail não puder ser montado, a notificação simples é enviada.
 
+**Solicitações de grupo de aprovação.** Uma nova tarefa `directoryUpdate` Aberta, salva por meio de `POST /doing/tasks?type=directoryUpdate`, chama `DirectoryUpdateHelper.notifyReviewers`, que notifica todos os membros do grupo `directoryApprovalGroupId` da igreja, exceto o criador da tarefa, com `emailImmediate` e o texto fixo "A profile change request is waiting for your review." (nunca o título da tarefa informado pelo membro, que se tornaria o assunto do e-mail), com link para `/serving/tasks/:id` no B1Admin. Uma notificação é enviada a cada salvamento, e nenhuma quando o membro que enviou já tem uma tarefa `directoryUpdate` aberta sobre si mesmo. Tarefas de foto criadas a partir de um login SSO (`sso.photoSubmitted`) não notificam. Solicitações de exclusão de conta notificam o mesmo grupo por meio de `AccountDeletionHelper.notifyReviewers`.
+
 ## Escada de escalonamento de canais {#channel-escalation-chain}
 
 A entrega começa em um nível (0 por padrão, ou mais alto para lembretes e envios explícitos) e só avança para o canal seguinte se o anterior não tiver sido bem-sucedido. Cada nível é controlado por `PreferenceGateHelper` antes de qualquer tentativa.

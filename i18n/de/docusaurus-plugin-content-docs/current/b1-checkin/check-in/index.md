@@ -19,7 +19,7 @@ Der Check-In-Prozess in B1 Church Checkin folgt einem einfachen, schrittweisen A
 4. **[Weisen Sie Gruppen zu](./group-assignment.md)** – Wählen Sie, welche Klasse oder Gruppe jedes Familienmitglied für jede Service-Zeit besuchen soll.
 5. **[Fügen Sie Gäste hinzu](./adding-guests.md)** (optional) – Fügen Sie einen Besucher zu Ihrem Haushalt hinzu, wenn er sich Ihnen anschließt.
 6. **[Schließen Sie das Check-In ab](./completing-checkin.md)** – Tippen Sie auf die Check-In-Schaltfläche, um die Anwesenheit zu senden und Etiketten zu drucken.
-7. **[Melden Sie sich ab](./checking-out.md)** (bemannte Stationen) – Zur Abholvzeit überprüfen Sie den Sicherheitscode und die Abholperson mit vertrauenswürdigen Abholer-Listen, Eltern-Rufseite und Etiketten-Nachdrucke.
+7. **[Melden Sie sich ab](./checking-out.md)** (Stationen mit assistiertem Check-in und Auscheck-Stationen) – Überprüfen Sie zur Abholzeit den Sicherheitscode und die abholende Person anhand vertrauenswürdiger Abholer-Listen, mit einer Abholbestätigung und Etiketten-Nachdrucken.
 
 Nach Abschluss des Check-Ins zeigt die App einen Erfolgsbildschirm an und kehrt automatisch zum Suchbildschirm zurück, bereit für die nächste Familie.
 
@@ -48,5 +48,5 @@ Stellen Sie sicher, dass folgende Punkte in B1 Admin konfiguriert sind, bevor Si
 - **Personen** sind mit Haushaltszuordnungen zum System hinzugefügt. Siehe [Personen hinzufügen](../../b1-admin/people/adding-people.md).
 
 :::info
-Wenn Sie den Kiosk selbst noch nicht eingerichtet haben, siehe [Erste Schritte](../getting-started/index.md) für Installations-, Login- und Druckerkonfigurationsanweisungen sowie [Admin-Einstellungen](../getting-started/admin-settings.md), etwa den Modus für besetzte Stationen und die Kiosk-PIN.
+Wenn Sie den Kiosk selbst noch nicht eingerichtet haben, siehe [Erste Schritte](../getting-started/index.md) für Installations-, Login- und Druckerkonfigurationsanweisungen sowie [Admin-Einstellungen](../getting-started/admin-settings.md), etwa den Stationsmodus und die Kiosk-PIN.
 :::

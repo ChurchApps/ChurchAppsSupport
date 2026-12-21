@@ -29,8 +29,16 @@ Las Plantillas de correo le permiten guardar contenido de correo reutilizable (u
 1. Haga clic en **Nueva plantilla**.
 2. Escriba un **Nombre de plantilla** para identificarla en la lista, y elija una **Categoría** (General, Eventos, Grupos, Donaciones, Bienvenida o Texto) para organizar sus plantillas. Elija **Texto** para crear una plantilla de mensaje de texto (consulte [Plantillas de texto](#text-templates) más abajo).
 3. Escriba la línea de **Asunto**.
-4. Escriba el **Cuerpo** con el editor de texto enriquecido.
+4. Escriba el **Body** con el editor de texto enriquecido. El cuadro del cuerpo mide 400 píxeles de alto.
 5. Haga clic en **Guardar**.
+
+## Diseños HTML personalizados {#custom-html}
+
+Para pegar un correo diseñado (por ejemplo, uno creado en otra herramienta de correo, con tablas, imágenes o secciones de color), haga clic en el botón **HTML Source** (el icono de código al final de la barra del editor), reemplace el código fuente con su HTML y haga clic de nuevo en el botón (**Visual Editor**) para volver. La vista de código usa los colores de B1 Admin, así que también se lee bien en el modo oscuro.
+
+Si el HTML usa algo que el editor visual no puede editar sin perder parte del diseño -- tablas, imágenes, una hoja de estilos, o colores de fondo y espaciado en secciones completas --, B1 lo conserva exactamente como está escrito. En lugar del cuerpo editable verá una vista previa del diseño con la nota *This email uses custom HTML. Use HTML Source to edit it.*, y los botones de formato aparecen en gris. Haga los cambios en **HTML Source**. Los chips de campos de combinación siguen funcionando ahí: haga clic en el código donde quiere el campo y luego en el chip.
+
+El HTML más sencillo sigue siendo editable en el editor visual, y los colores, tamaños y fuentes del texto se conservan cuando vuelve a abrir una plantilla guardada. El cuadro Send Email para [enviar un correo a un grupo](../groups/group-members.md#emailing-group-members) también conserva los diseños HTML personalizados de la misma forma.
 
 ## Campos de combinación {#merge-fields}
 

@@ -41,7 +41,7 @@ Hvordan du kobler til avhenger av leverandøren:
 |---|---|
 | **Lessons.church**, **Bible Project**, **Jesus Film Project** | Ingen innlogging. Kobler til så snart du velger kortet |
 | **SignPresenter**, **B1.Church** | Skann en QR-kode eller besøk en nettadresse, og skriv inn en kort kode som vises på TV-en |
-| **Dropbox**, **OneDrive**, **GO! Curriculum** | Skann en QR-kode og logg inn på kontoen din på telefonen. Ingen kode å skrive inn |
+| **Dropbox**, **Google Drive**, **OneDrive**, **GO! Curriculum** | Skann en QR-kode og logg inn på kontoen din på telefonen. Ingen kode å skrive inn |
 
 ## Koble til uten autentisering
 
@@ -67,11 +67,11 @@ Når du kobler til **B1.Church**, kan godkjenningen i B1 Admin også tilordne en
 
 ## Telefoninnlogging (kun QR-kode) {#phone-sign-in-qr-code-only}
 
-**Dropbox**, **OneDrive** og **GO! Curriculum** bruker QR-kodeinnlogging uten kode å skrive inn:
+**Dropbox**, **Google Drive**, **OneDrive** og **GO! Curriculum** bruker QR-kodeinnlogging uten kode å skrive inn:
 
 1. Velg leverandørkortet på skjermen **Leverandører**
 2. FreePlay viser en skjerm **Koble til** med leverandørens navn og en QR-kode: **Skann QR-koden med telefonen din for å gi tilgang. TV-en kobler seg til automatisk når du har godkjent.**
-3. Skann QR-koden med telefonen din og logg inn på kontoen din hos leverandøren (Dropbox-kontoen din, Microsoft-kontoen din for OneDrive, eller gocurriculum.com-kontoen din for GO! Curriculum)
+3. Skann QR-koden med telefonen din og logg inn på kontoen din hos leverandøren (Dropbox-kontoen din, Google-kontoen din for Google Drive, Microsoft-kontoen din for OneDrive, eller gocurriculum.com-kontoen din for GO! Curriculum)
 4. Godkjenn tilgangen. TV-en viser **Kobler til...**, deretter **Tilkoblet!**, og åpner innholdsleseren
 
 **Koden utløper om N minutter** viser hvor lang tid du har på deg til å fullføre innloggingen. Hvis innloggingen avvises eller går ut, forklarer skjermen hva som skjedde (for eksempel **Autorisasjonsøkten er utløpt. Prøv igjen.**) og tilbyr **Prøv igjen**. Velg **Avbryt** for å gå tilbake til skjermen **Leverandører**.

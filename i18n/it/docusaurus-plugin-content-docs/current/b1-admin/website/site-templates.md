@@ -24,16 +24,23 @@ Non devi partire da una sezione vuota per ogni pagina. Un **modello di sito** cr
 
 1. Apri il [menu Jump](../introduction.md#getting-around-with-the-jump-menu) (la barra di ricerca in alto a sinistra), espandi **Sito web** e fai clic su **Pagine**.
 2. Fai clic su **Parti da un modello** (accanto ad **Aggiungi pagina**). La finestra **Parti da un modello** elenca ogni modello con una piccola anteprima della sua home page nei colori del modello, una descrizione di una riga e il numero di pagine che crea.
-3. Fai clic su un modello per aprire la sua vista di dettaglio. Mostra un'anteprima di ogni pagina che costruirà. Una pagina che hai già con lo stesso percorso (ad esempio un `/about` esistente) viene contrassegnata come **Già esistente** e compare la nota *Le pagine che hai già restano intatte.* Sotto le anteprime, *Questi link verranno aggiunti al menu di navigazione.* elenca i collegamenti di navigazione nuovi per il tuo sito.
-4. Fai clic su **Crea sito**. La finestra mostra **Creazione di Home...**, **Creazione di Chi siamo...** e così via mentre lavora; fai clic su **Indietro** per scegliere un altro modello oppure su **Annulla** per uscire senza creare nulla.
-5. Al termine, la prima pagina creata si apre sulla sua schermata di anteprima. Fai clic su **Modifica contenuti** per iniziare a sostituire il testo segnaposto e le immagini.
+3. Fai clic su un modello per aprire la sua vista di dettaglio. Fai clic sul pulsante di una pagina (**Home**, **Chi siamo**, e così via) per visualizzarla in anteprima, e fai clic su **Desktop** o **Telefono** per vedere come appare su uno schermo largo o come si dispongono le colonne su un telefono. I font del titolo e del testo del modello sono indicati accanto a questi pulsanti. L'anteprima usa contenuti di esempio (*L'anteprima usa contenuti di esempio. Controlla orari, indirizzo, eventi e foto prima di condividere le tue pagine.*), e se il tuo sito ha già una tavolozza di colori salvata compare la nota *I colori e i font attuali del tuo sito verranno mantenuti.* Una pagina che hai già con lo stesso percorso (ad esempio un `/about` esistente) viene contrassegnata come **Già esistente** e compare la nota *Le pagine che hai già restano intatte.* Sotto le anteprime, *Questi link verranno aggiunti al menu di navigazione.* elenca i collegamenti di navigazione nuovi per il tuo sito.
+4. Per una delle sei [raccolte di siti web](#website-collections), puoi anche scegliere un **Calendario eventi** prima di creare il sito (vedi sotto).
+5. Fai clic su **Crea sito**. La finestra mostra **Creazione di Home...**, **Creazione di Chi siamo...** e così via mentre lavora; fai clic su **Indietro** per scegliere un altro modello oppure su **Annulla** per uscire senza creare nulla.
+6. Al termine, la prima pagina creata si apre sulla sua schermata di anteprima. Fai clic su **Modifica contenuti** per iniziare a sostituire il testo segnaposto e le immagini.
 
 ### Cosa crea ogni modello
 
-Ogni modello costruisce le sue pagine a partire dalla stessa libreria di [modelli di sezione](./page-editor.md#adding-a-section) (intestazione, benvenuto, orari dei culti, dove siamo, conosci il team e così via), disposti in modo diverso e con uno schema di colori diverso. I collegamenti di navigazione contrassegnati come "solo link" puntano alle pagine integrate di B1 e non creano una pagina personalizzata.
+I primi sei modelli sono le raccolte di siti web descritte di seguito. Gli altri costruiscono le loro pagine a partire dalla stessa libreria di [modelli di sezione](./page-editor.md#adding-a-section) (intestazione, benvenuto, orari dei culti, dove siamo, conosci il team e così via), disposti in modo diverso e con uno schema di colori diverso. I collegamenti di navigazione contrassegnati come "solo link" puntano alle pagine integrate di B1 e non creano una pagina personalizzata.
 
 | Modello | Descrizione | Pagine create | Collegamenti di navigazione |
 |---|---|---|---|
+| **Harbor** | Verde mare e petrolio intenso, con i dettagli della domenica per i visitatori alla prima volta. | Home, Pianifica la visita, Connettiti, Eventi, Messaggi | Home, Visita, Connettiti, Eventi, Predicazioni |
+| **Hearth** | Argilla calda e crema per una chiesa costruita attorno ai pasti condivisi. | Home, Pianifica la visita, Connettiti, Eventi, Messaggi | Home, Visita, Connettiti, Eventi, Predicazioni |
+| **Grove** | Verdi frondosi e schede arrotondate per i ministeri familiari. | Home, Pianifica la visita, Connettiti, Eventi, Messaggi | Home, Visita, Connettiti, Eventi, Predicazioni |
+| **Signal** | Luci da concerto e caratteri marcati per una home page incentrata sul messaggio. | Home, Pianifica la visita, Connettiti, Eventi, Messaggi | Home, Visita, Connettiti, Eventi, Predicazioni |
+| **Commons** | Cobalto e giallo sole per un servizio pratico nel quartiere. | Home, Pianifica la visita, Connettiti, Eventi, Messaggi | Home, Visita, Connettiti, Eventi, Predicazioni |
+| **Chapel** | Vetrate colorate, toni oliva e caratteri con grazie sobri per un culto raccolto. | Home, Pianifica la visita, Connettiti, Eventi, Messaggi | Home, Visita, Connettiti, Eventi, Predicazioni |
 | **Classico** | Caratteri con grazie tradizionali e una tavolozza blu notte intensa. | Home, Chi siamo, Pianifica la tua visita | Home, Chi siamo, Visita, Sermoni (solo link), Dona (solo link) |
 | **Semplice** | Pagine pulite e sgombre che si caricano rapidamente. | Home, Chi siamo | Home, Chi siamo, Dona (solo link) |
 | **Moderno** | Schede arrotondate e una tavolozza indaco vivace. | Home, Chi siamo, Connettiti | Home, Chi siamo, Connettiti, Sermoni (solo link), Dona (solo link) |
@@ -42,7 +49,16 @@ Ogni modello costruisce le sue pagine a partire dalla stessa libreria di [modell
 | **Media First** | Audace e scuro, costruito attorno a sermoni e streaming. | Home, Chi siamo | Home, Chi siamo, Sermoni, Diretta, Dona (tutti e tre solo link) |
 | **Tradizionale** | Neutri caldi e caratteri classici per una chiesa consolidata. | Home, Chi siamo | Home, Chi siamo, Sermoni (solo link), Dona (solo link) |
 
-Le pagine vengono create su `/`, `/about`, `/visit` e `/connect`. Le voci solo link puntano a `/sermons`, `/donate` e `/stream`, che B1 genera dalla tua [libreria dei sermoni](../sermons/managing-sermons.md), dalle [donazioni online](../donations/online-giving-setup.md) e dalla [diretta streaming](../sermons/live-streaming.md).
+Le pagine vengono create su `/`, `/about`, `/visit`, `/connect`, `/gather` (Eventi) e `/messages` (la pagina Messaggi delle raccolte, a cui punta il loro link **Predicazioni**). Le voci solo link puntano a `/sermons`, `/donate` e `/stream`, che B1 genera dalla tua [libreria dei sermoni](../sermons/managing-sermons.md), dalle [donazioni online](../donations/online-giving-setup.md) e dalla [diretta streaming](../sermons/live-streaming.md).
+
+### Raccolte di siti web {#website-collections}
+
+**Harbor**, **Hearth**, **Grove**, **Signal**, **Commons** e **Chapel** hanno ciascuna layout, tipografia, fotografie e gestione per telefono proprie, e ognuna costruisce le stesse cinque pagine: Home, Pianifica la visita, Connettiti, Eventi e Messaggi. Ogni sezione è una normale sezione che puoi modificare nell'editor di pagina.
+
+- La pagina Messaggi (e la sezione dei messaggi nelle home page di Harbor, Hearth, Signal e Chapel) mostra le tue [predicazioni](../sermons/managing-sermons.md), e la pagina Connettiti elenca i tuoi [gruppi](../groups/creating-groups.md) con ricerca e categorie.
+- La pagina Eventi e le sezioni degli eventi iniziano con eventi di esempio modificabili. Se la tua chiesa ha [calendari curati](../calendars/curated-calendar.md), sceglilo nel menu **Calendario eventi** (il predefinito è **Esempi modificabili**) e le sezioni delle nuove pagine mostreranno invece i prossimi eventi di quel calendario.
+- Le foto di ogni raccolta sono illustrazioni generate con IA di una congregazione immaginaria. Sostituiscile con le tue foto prima di condividere il tuo sito. Sono disponibili anche nella scheda **Foto stock** quando scegli una foto (vedi [Riferimento degli elementi](./element-reference.md)).
+- Lo stile distintivo di una raccolta viene aggiunto al **CSS personalizzato** sotto [Aspetto](./appearance.md#custom-css-and-javascript) quando crea le pagine. Il tuo CSS personalizzato esistente viene mantenuto, e lo stile si applica solo alle pagine create da quella raccolta. Poiché l'anteprima mostra la tavolozza e i font propri della raccolta, la corrispondenza più fedele si ottiene partendo da un sito senza colori salvati.
 
 :::info
 Un modello applica i suoi colori e caratteri solo a un sito che non ha mai avuto una tavolozza di colori salvata. Una volta salvata una tua tavolozza in [Aspetto](./appearance.md), applicare un modello lascia intatti i tuoi colori e caratteri. I modelli non sovrascrivono mai le pagine che hai già, e un collegamento di navigazione viene saltato se ne hai già uno con lo stesso percorso o lo stesso testo.

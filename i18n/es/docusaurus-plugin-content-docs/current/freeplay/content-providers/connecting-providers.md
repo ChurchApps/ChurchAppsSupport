@@ -41,7 +41,7 @@ La forma de conectarse depende del proveedor:
 |---|---|
 | **Lessons.church**, **Bible Project**, **Jesus Film Project** | Sin inicio de sesión. Se conecta en cuanto selecciona la tarjeta |
 | **SignPresenter**, **B1.Church** | Escanee un código QR o visite una dirección web, y luego ingrese un código corto que aparece en el TV |
-| **Dropbox**, **OneDrive**, **GO! Curriculum** | Escanee un código QR e inicie sesión en su cuenta desde su teléfono. No hay código que escribir |
+| **Dropbox**, **Google Drive**, **OneDrive**, **GO! Curriculum** | Escanee un código QR e inicie sesión en su cuenta desde su teléfono. No hay código que escribir |
 
 ## Conectarse sin autenticación
 
@@ -67,11 +67,11 @@ Cuando se conecta **B1.Church**, la aprobación en B1 Admin también puede asign
 
 ## Inicio de sesión con teléfono (solo código QR) {#phone-sign-in-qr-code-only}
 
-**Dropbox**, **OneDrive** y **GO! Curriculum** usan un inicio de sesión con código QR, sin código que escribir:
+**Dropbox**, **Google Drive**, **OneDrive** y **GO! Curriculum** usan un inicio de sesión con código QR, sin código que escribir:
 
 1. Seleccione la tarjeta del proveedor en la pantalla **Proveedores**
 2. FreePlay muestra una pantalla **Conectar a** con el nombre del proveedor y un código QR: **Escanee el código QR con su teléfono para autorizar el acceso. Su TV se conectará automáticamente cuando lo apruebe.**
-3. Escanee el código QR con su teléfono e inicie sesión en su cuenta de ese proveedor (su cuenta de Dropbox, su cuenta de Microsoft para OneDrive, o su cuenta de gocurriculum.com para GO! Curriculum)
+3. Escanee el código QR con su teléfono e inicie sesión en su cuenta de ese proveedor (su cuenta de Dropbox, su cuenta de Google para Google Drive, su cuenta de Microsoft para OneDrive, o su cuenta de gocurriculum.com para GO! Curriculum)
 4. Apruebe el acceso. El TV muestra **Conectando...**, luego **¡Conectado!**, y abre el explorador de contenido
 
 **El código vence en N minutos** indica cuánto tiempo tiene para terminar de iniciar sesión. Si el inicio de sesión se rechaza o se agota, la pantalla explica lo que pasó (por ejemplo **La sesión de autorización venció. Inténtelo de nuevo.**) y ofrece **Intentar de nuevo**. Seleccione **Cancelar** para volver a la pantalla **Proveedores**.

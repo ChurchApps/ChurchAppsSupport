@@ -108,8 +108,8 @@ Når personer sjekker inn på en [B1 Checkin-kiosk](check-in.md) eller gjennom [
 |--------|---------------|
 | **Checked In** | Tidspunktet personen sjekket inn. Vises alltid. |
 | **Checked In By** | Voksenpersonen som sjekket familien inn. På kiosken er dette den voksne hvis navn eller telefonnummer ble søkt opp; ved selvinnsjekking er det medlemmet som var innlogget. Tomt når ingen tydelig voksen gjorde oppslaget (for eksempel når et barns navn ble søkt opp). |
-| **Checked Out** | Tidspunktet barnet ble sjekket ut ved en bemannet kioskstasjon. |
-| **Picked Up By** | Navnet som ble valgt på kioskens utsjekkingsskjerm. En overstyring av en henting som ikke er godkjent, vises som «OVERRIDE:» etterfulgt av navnet. |
+| **Checked Out** | Tidspunktet barnet ble sjekket ut ved en Assisted Check-in- eller Checkout-stasjon. |
+| **Picked Up By** | Navnet som ble valgt på kioskens utsjekkingsskjerm. En overstyring av en henting som ikke er godkjent, vises som «OVERRIDE:» etterfulgt av navnet og, i klammer, ID-en til stasjonen eller ansattkontoen som registrerte den. |
 
 **Checked In By**, **Checked Out** og **Picked Up By** vises først når minst én person i økten har en verdi. Personer som er merket til stede manuelt, viser en strek.
 

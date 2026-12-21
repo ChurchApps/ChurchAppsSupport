@@ -38,6 +38,10 @@ Nutzen Sie dies während eines Gottesdienstes, um auf einen Blick zu beantworten
 
 Die linke Spalte enthält außerdem die Aktionen der Seite. Jede öffnet sich im Hauptbereich; klicken Sie auf den Rücklink **Anwesenheit**, um zur wöchentlichen Übersicht zurückzukehren.
 
+### Live Check-in {#live-check-in}
+
+Klicken Sie auf **Live Check-in**, um den Check-in für einen laufenden Gottesdienst zu beaufsichtigen: Raumbelegungen, Kapazität und Helferbesetzung, alle 15 Sekunden aktualisiert, Eltern anpiepsen, ein Kind in einen anderen Raum verschieben, die heutigen Abholungen, eine Evakuierungsliste, die Sie einfrieren und drucken können, sowie den Notfall-Broadcast. Personen mit **Edit Church Settings** erhalten außerdem einen Tab **Stations** zur Verwaltung registrierter Check-in-Tablets. Siehe [Live Check-in](live-check-in.md).
+
 ### Einrichtung {#setup}
 
 Klicken Sie auf **Einrichtung**, um die Grundbausteine der Anwesenheitserfassung zu konfigurieren. Diese Schaltfläche erscheint nur für Personen mit der Anwesenheitsberechtigung **Gottesdienste bearbeiten**. Hier legen Sie Ihre Standorte fest, fügen jedem Standort Gottesdienste und Gottesdienstzeiten hinzu (einschließlich eines optionalen Check-in-Zeitplans für jede Gottesdienstzeit) und sehen, welche [Gruppen](../groups/creating-groups.md) diesen Gottesdienstzeiten zugeordnet sind. Oben werden die Anzahl der Standorte, Gottesdienstzeiten, Gruppen mit und ohne Zeitplan sowie die Gesamtzahl der Gruppen angezeigt. Sie müssen dies nur einmal tun, können es aber jederzeit aktualisieren, wenn sich Ihr Zeitplan ändert. Eine vollständige Anleitung finden Sie unter [Anwesenheitseinrichtung](setup.md).
@@ -62,6 +66,7 @@ Die Seite Anwesenheit zeigt jeden Teil nur Personen, deren Rolle dies erlaubt:
 |------------------|-------------------|
 | Gesamtzahl dieser Woche, **Räume**, **Gäste**, **Personenzahlen diese Woche** und die Raumlisten **Heute** | **Anwesenheit anzeigen** |
 | Das Diagramm **Letzte 13 Wochen** und die Berichte **Alle Jahre** | **Anwesenheitsübersicht anzeigen** für das Diagramm; **Anwesenheit anzeigen** für **Alle Jahre** |
+| **Live Check-in** | **View People** sowie **View Attendance** oder **Edit Attendance**. Anpiepsen, Raumwechsel, Korrektur von Typen und der Notfall-Broadcast erfordern **Edit Attendance**; der Tab **Stations** erfordert **Edit Church Settings** |
 | **Personenzahl erfassen** | **Anwesenheit bearbeiten** |
 | **Einrichtung** | **Gottesdienste bearbeiten** |
 | **Kiosk** | **Anwesenheit bearbeiten** oder **Kirchen-Einstellungen bearbeiten** |
@@ -75,6 +80,7 @@ Ohne **Anwesenheit anzeigen** zeigt die Seite nur ihren Titel und die Aktionen, 
 - [Anwesenheit verfolgen](tracking-attendance.md) – Verläufe ansehen und Berichte filtern
 - [Personenzahl erfassen & Verlauf](headcount-entry.md) – Gesamtzahlen ohne namentliche Liste erfassen und grafisch darstellen
 - [Check-In](check-in.md) – Selbst-Check-in für Gottesdienste einrichten
+- [Live Check-in](live-check-in.md) – Räume, Abholungen und Stationen während eines Gottesdienstes beaufsichtigen
 - [Check-In-Sicherheit](checkin-safety.md) – Raumkapazitäten, Betreuerschlüssel, Abholpersonen und Ausrufe
 - [Check-In-Etikettengestalter](labels.md) – die Namensschilder und Abholzettel gestalten, die beim Check-in gedruckt werden
 

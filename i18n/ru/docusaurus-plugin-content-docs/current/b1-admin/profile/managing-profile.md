@@ -21,7 +21,7 @@ description: "Обновляйте учётную запись ChurchApps в B1 
 
 ## Открытие вашего профиля {#opening-your-profile}
 
-Нажмите на фото профиля в правом верхнем углу B1 Admin и выберите **Edit Profile**. На странице «Профиль» слева указаны ваши имя и адрес электронной почты, справа — разделы **Linked Accounts**, **Two-Factor Sign-In** и **Account Deletion**.
+Нажмите на фото профиля в правом верхнем углу B1 Admin и выберите **Edit Profile**. На странице «Профиль» слева указаны ваши имя и адрес электронной почты, справа — разделы **Linked Accounts**, **Two-Factor Sign-In** и **Account Deletion**. Если ваш браузер может установить B1 Admin как приложение, над **Linked Accounts** появляется кнопка **Install B1Admin** (см. [Установка B1 Admin как приложения](../introduction.md#installing-b1-admin)).
 
 ## Сведения профиля {#profile-information}
 

@@ -124,6 +124,8 @@ A conta que entra em um quiosque do [B1 Checkin](../../b1-checkin/getting-starte
 
 O **Check-in** não é mais concedido pela linha **(Todos)**. Estar em uma função com outras permissões não permite operar o quiosque; adicione **Check-in** a uma função como "Voluntários de check-in" e coloque as contas dos quiosques nela.
 
+Os funcionários que supervisionam o check-in pelo [Live Check-in](../attendance/live-check-in.md) precisam de **Ver pessoas** mais **Ver presença** ou **Editar presença**; chamar os pais, mudar as crianças de sala, corrigir os tipos de check-in e a transmissão de emergência exigem **Editar presença**. Registrar e gerenciar as estações de check-in na aba **Estações** exige **Editar configurações da igreja**.
+
 :::warning
 Os **Administradores de domínio** têm acesso total a todas as áreas da sua conta do ChurchApps. As permissões deles não podem ser alteradas nem restringidas. Use esta função apenas para os administradores de maior confiança.
 :::

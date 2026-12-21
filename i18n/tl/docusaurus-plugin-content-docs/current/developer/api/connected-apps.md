@@ -159,6 +159,8 @@ Sa B1Admin: **Settings → Developer → Connected Apps** ay nagpapakita ng:
 | `GET /membership/oauth/connections` | JWT | Ilista ang sariling aktibong koneksyon ng tumatawag (kasama ang pangalan ng client at mga scope) |
 | `DELETE /membership/oauth/connections/:id` | JWT | Bawiin ang koneksyon ayon sa id ng OAuth token nito -- hihinto sa paggana ang token sa susunod na request |
 
+Parehong kailangan ng endpoint ang **Edit Church Settings** o **Server.Admin**.
+
 Awtomatikong inaalis sa listahan ang mga nag-expire nang token.
 
 ## Mga Scope at Pagpayag
@@ -201,6 +203,24 @@ Nagbabalik ng 201 kasama ang `client_id`, `client_id_issued_at`, `client_name`, 
 - Limitado sa 20 rehistro bawat oras bawat IP.
 
 Sa consent page ng B1Admin, ang client na nagrehistro ng sarili ay makakakita ng paalalang nagrehistro ito ng sarili, hindi kailanman makakagawa ng higit pa sa sariling B1 account ng user, at maaaring idiskonekta sa ilalim ng **Settings → Developer → Connected Apps**.
+
+### Pagpapahintulot sa Server Admin {#server-admin-delegation}
+
+Bilang default, hindi kailanman dala ng koneksyon ang permiso ng user na **Server.Admin**, kahit saklaw ng scope ang lahat (ang consent page ay may label nito na "All your permissions in this church"). Maaaring tahasang mag-opt in ang isang server admin. Ipinapakita ng consent page ang checkbox na **Grant full server admin access**, kasama ang babala na "overrides the permissions above" at nagpapahintulot sa app na "perform server-wide actions, including changes affecting other churches", kapag natugunan ang lahat ng ito:
+
+- ang client ay self-registered (dynamic client registration) at gumagamit ang request ng PKCE `S256`,
+- ang `redirect_uri` ay isa sa mga rehistradong URI ng client, at
+- ang naka-sign in na user ay may **Server.Admin**.
+
+Kapag minarkahan ang checkbox, ipinapadala nito ang `delegate_admin: true` sa `POST /membership/oauth/authorize`. Muling sinusuri ng API ang parehong kondisyon at nagbabalik ng `403 access_denied` kung hindi natutugunan. Hindi ito maaaring hilingin ng client para sa sarili nito: ang value na `admin:full` sa hiniling na `scope` ay tinatanggihan ng `invalid_scope`.
+
+Ang delegated grant ay:
+
+- nag-uulat ng `scope: "admin:full"` at dala ang lahat ng permiso ng user sa simbahan kasama ang global na **Server.Admin** na permiso, nang walang pag-filter ng scope;
+- naglalabas ng access token na tumatagal nang hanggang 15 minuto (`expires_in` ≤ 900), kaya madalas nagre-refresh ang client;
+- muling binabasa ang global role ng user sa bawat code exchange at refresh. Kapag hindi na server admin ang user, mabibigo ang exchange o refresh sa `invalid_grant` at kailangang kumonekta muli ang user.
+
+Kung mabigo ang authorize call sa anumang dahilan, ipinapakita ng consent page ang "Authorization failed. Restart the connection and try again."
 
 ## Suporta sa SDK {#sdk-support}
 

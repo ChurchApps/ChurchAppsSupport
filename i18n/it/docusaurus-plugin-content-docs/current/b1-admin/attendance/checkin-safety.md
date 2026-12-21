@@ -1,6 +1,6 @@
 ---
 title: "Sicurezza del Check-In"
-description: "Configura in B1 Admin i controlli di sicurezza per i minori: capienza delle sale, rapporto volontari, elenchi di ritiro autorizzati e SMS ai genitori."
+description: "Configura in B1 Admin i controlli di sicurezza per i minori: capienza delle sale, rapporto volontari, elenchi di ritiro autorizzati, SMS ai genitori e comunicazioni di emergenza per il check-in."
 ---
 
 # Sicurezza del Check-In
@@ -24,7 +24,7 @@ B1 include una serie di controlli di sicurezza per i bambini per il check-in: li
 
 Ogni stanza di check-in (gruppo) può applicare i propri limiti. Aprite il gruppo, fate clic su **Modifica** per modificare le sue impostazioni, e trovate la sezione **Capacità del Check-In**:
 
-- **Capacità** -- Il numero massimo di persone che possono essere registrate in questa stanza contemporaneamente. Quando la stanza è piena, il check-in è bloccato e il chiosco identifica la stanza piena.
+- **Capacità** -- Il numero massimo di persone che possono essere registrate in questa stanza contemporaneamente. Quando la stanza è piena, il check-in è bloccato e il chiosco identifica la stanza piena. Il selettore delle stanze del chiosco indica anche se ogni stanza è **Aperta** o **Piena**, aggiornato ogni 30 secondi.
 - **Capacità ospiti** -- Un limite opzionale separato su quanti ospiti la stanza può contenere.
 - **Chiusa per Check-In** -- Impostate su **Sì** per interrompere immediatamente tutti i check-in in questa stanza (ad esempio, quando una lezione viene cancellata o una stanza non è disponibile). I check-out continuano a funzionare.
 
@@ -52,7 +52,7 @@ La capacità e la chiusura per check-in sono sempre limiti vincolanti -- la scel
 
 ## Tipi di Check-In {#check-in-types}
 
-Ogni check-in registra se la persona è un **Membro**, un **Ospite**, o un **Volontario**. Il tipo viene scelto con chip sulla schermata del nucleo familiare del chiosco (Membro è il valore predefinito); in una [postazione presidiata](../../b1-checkin/getting-started/admin-settings.md) il volontario che gestisce il chiosco lo sceglie. I tipi alimentano le regole di sicurezza -- i volontari forniscono copertura della proporzione, e gli ospiti contano contro la Capacità ospiti della stanza.
+Ogni check-in registra se la persona è un **Membro**, un **Ospite** o un **Volontario**. Il tipo viene scelto con i chip nella schermata del nucleo familiare del chiosco (Membro è il valore predefinito); in una [postazione Check-in assistito](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations) il volontario che gestisce il chiosco lo sceglie. Se un tipo è stato scelto per errore, lo staff può correggerlo durante il servizio da [Live Check-in](live-check-in.md#correcting-a-check-in-type). I tipi alimentano le regole di sicurezza -- i volontari forniscono copertura della proporzione, e gli ospiti contano contro la Capacità ospiti della stanza.
 
 ## Indicazioni su età e grado della stanza {#age-and-grade-room-guidance}
 
@@ -88,24 +88,28 @@ Aggiungete foto alle persone autorizzate al ritiro ogni volta che è possibile -
 
 Entrambe le funzioni inviano messaggi di testo attraverso il provider di messaggistica connesso della vostra chiesa -- non c'è alcun servizio SMS integrato, quindi uno dei provider supportati deve essere configurato prima.
 
-- **Page a parent** -- Dalla schermata di check-out di un chiosco con personale, lo staff può inviare un messaggio di testo ai genitori/tutori di un bambino registrato (ad esempio, "Per favore venite alla nursery").
-- **Emergency broadcast** -- Dalle impostazioni di amministrazione del chiosco, lo staff può inviare un messaggio di testo ai tutori di ogni nucleo familiare registrato per il servizio selezionato contemporaneamente. L'invio richiede di digitare **EMERGENZA** per confermare.
+- **Avvisa genitore** -- Da [Live Check-in](live-check-in.md#paging-a-parent) in B1 Admin, lo staff fa clic su **Avvisa genitore** nella riga di un bambino registrato per inviare un SMS agli adulti del suo nucleo familiare (ad esempio, "Per favore venite in nursery").
+- **Broadcast di emergenza** -- Da [Live Check-in](live-check-in.md#emergency-broadcast), lo staff può inviare un SMS a tutti gli adulti di ogni nucleo familiare registrato per il servizio selezionato in una volta sola. L'invio richiede di digitare **SEND** per confermare.
 
-Le persone che hanno rinunciato ai messaggi di testo, o che non hanno un numero di cellulare in archivio, vengono saltate automaticamente -- il chiosco segnala quanti messaggi sono stati inviati e quanti sono stati saltati.
+Entrambe richiedono il permesso **Modifica presenze**. Le persone che hanno rinunciato agli SMS, o che non hanno un numero di cellulare in archivio, vengono saltate automaticamente -- B1 Admin segnala quanti messaggi sono stati inviati, quanti non sono riusciti e quanti sono stati saltati.
 
-Vedere la procedura dettagliata dal lato del chiosco in [Check-Out e sicurezza dei bambini](../../b1-checkin/check-in/checking-out.md).
+:::info
+Gli avvisi e il broadcast di emergenza non sono più nel chiosco B1 Checkin. Lo staff li invia da Live Check-in su un telefono, un tablet o un computer con accesso a B1 Admin.
+:::
 
 ## Revisione dei check-out
 
-In una postazione presidiata, il personale trova la famiglia tramite il codice di sicurezza, oppure tramite cognome o numero di telefono quando manca l'etichetta del ritiro, e può far uscire alcuni bambini mentre altri restano. Ogni check-out registra l'orario e chi ha ritirato il bambino. Il personale può consultare questi dati in B1 Admin:
+In una postazione Check-in assistito o Check-out, lo staff trova la famiglia tramite il codice di sicurezza, oppure tramite cognome o numero di telefono quando manca l'etichetta del ritiro, e può far uscire alcuni bambini mentre altri restano. Ogni check-out registra l'orario e chi ha ritirato il bambino. Il personale può consultare questi dati in B1 Admin:
 
+- **Durante il servizio** -- [Live Check-in](live-check-in.md) mostra l'elenco di ogni sala, e la sua scheda **Storico ritiri** elenca chi è stato ritirato, da chi e quando, per qualsiasi data.
 - **Oggi, per stanza** -- Nella pagina Presenze, fate clic su **Oggi** accanto a una stanza per vedere chi è ancora presente e chi è stato ritirato. Vedere [Vedere chi è in una stanza oggi](index.md#seeing-who-is-in-a-room-today).
 - **Per sessione o persona** -- L'elenco presenze della sessione e la cronologia presenze di ogni persona mostrano **Registrato da**, **Check-out** e **Ritirato da**. Vedere [Dettagli del check-in](recording-attendance.md#check-in-details).
 
 ## Articoli correlati
 
 - [Check-In](check-in.md) — configurazione del chiosco e hardware
-- [Check-Out e sicurezza dei bambini](../../b1-checkin/check-in/checking-out.md) — il check-out del chiosco, verifica del ritiro, e flussi di paging
+- [Live Check-in](live-check-in.md) — supervisione delle sale, avvisi ai genitori e broadcast di emergenza durante un servizio
+- [Check-out e sicurezza dei bambini](../../b1-checkin/check-in/checking-out.md) — i flussi di check-out e di verifica del ritiro del chiosco
 - [Creazione di gruppi](../groups/creating-groups.md) — dove si trovano le impostazioni della stanza
 - [Configurazione delle presenze](setup.md) — servizi, orari dei servizi, e assegnazioni della stanza
 - [Età minima per messaggi privati](../settings/mobile-app.md#member-directory--messaging-settings) — blocca le nuove conversazioni di messaggi privati con i bambini mantenendoli nella directory

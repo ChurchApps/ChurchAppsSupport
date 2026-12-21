@@ -33,6 +33,12 @@ Quando un membro invia una modifica al profilo, questa compare come compito asse
 2. Clicca su **Il mio lavoro**.
 3. Clicca sulla scheda **Assegnati ai miei gruppi** sotto Compiti.
 
+## Notifica all'arrivo di una richiesta {#request-notification}
+
+Quando un membro invia una modifica del profilo, ogni membro del Gruppo di approvazione dell'elenco (eccetto chi l'ha inviata) riceve subito una notifica B1 e un'email, a meno che le sue [preferenze di notifica](../../b1-church/getting-started/notification-preferences.md) non disattivino quell'email. Entrambe dicono "Una richiesta di modifica del profilo è in attesa di revisione." e il link **Visualizza dettagli** nell'email apre l'attività in B1 Admin.
+
+Ogni revisore riceve una notifica ogni volta che il membro salva, anche se il salvataggio contiene più modifiche. Se il membro ha già una richiesta aperta di modifica del proprio profilo in attesa di revisione, non parte alcuna nuova notifica; la nuova richiesta compare comunque nell'elenco delle attività.
+
 ## Verificare e approvare una richiesta {#reviewing-and-approving-a-request}
 
 1. Clicca sul compito di modifica del profilo per aprirlo. Il titolo è *Modifiche al profilo di* seguito dal nome della persona.
@@ -71,7 +77,7 @@ Se la tua chiesa vuole che le modifiche ai profili richiedano un'approvazione, �
 3. Sotto **Gruppo di approvazione dell'anagrafe**, seleziona il gruppo i cui membri devono verificare le richieste di modifica dei profili.
 4. Clicca su **Salva**.
 
-Ogni membro di quel gruppo vedrà le richieste di modifica dei profili in arrivo sotto **Assegnati ai miei gruppi** nella propria Dashboard.
+Ogni membro di quel gruppo vedrà le richieste di modifica dei profili in arrivo sotto **Assegnati ai miei gruppi** nella propria Dashboard, e riceve una notifica quando ne arriva una (vedi [Notifica all'arrivo di una richiesta](#request-notification)).
 
 Lo stesso Gruppo di approvazione dell'anagrafe verifica anche le **richieste di eliminazione dell'account**: vedi [Verificare le richieste di eliminazione dell'account](./account-deletion.md).
 

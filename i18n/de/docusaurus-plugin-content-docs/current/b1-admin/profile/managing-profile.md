@@ -21,7 +21,7 @@ Auf der Profilseite bearbeiten Sie Ihre persönlichen Kontoeinstellungen. Ihr Pr
 
 ## Ihr Profil öffnen {#opening-your-profile}
 
-Klicken Sie oben rechts in B1 Admin auf Ihr Profilbild und wählen Sie **Profil bearbeiten**. Die Profilseite zeigt links Ihren Namen und Ihre E-Mail-Adresse, rechts die Abschnitte **Verknüpfte Konten**, **Zweistufige Anmeldung** und **Kontolöschung**.
+Klicken Sie oben rechts in B1 Admin auf Ihr Profilbild und wählen Sie **Profil bearbeiten**. Die Profilseite zeigt links Ihren Namen und Ihre E-Mail-Adresse, rechts die Abschnitte **Verknüpfte Konten**, **Zweistufige Anmeldung** und **Kontolöschung**. Kann Ihr Browser B1 Admin als App installieren, erscheint oberhalb von **Verknüpfte Konten** eine Schaltfläche **Install B1Admin** (siehe [B1 Admin als App installieren](../introduction.md#installing-b1-admin)).
 
 ## Profilangaben {#profile-information}
 

@@ -117,7 +117,7 @@ URL 하나에 대한 전체 트리는 익명 호출 한 번, 즉 `GET /content/p
 
 ## 사이트 전체 위젯
 
-트리 안이 아니라 모든 공개 페이지에 렌더링되는 위젯이 두 개 있습니다. **AnnouncementBanner**(닫을 수 있는 페이지 상단 막대)와 **Launcher**(후원/방문/시청 같은 링크를 위한 떠 있는 작업 허브)입니다. 두 컴포넌트와 `parse*Config()` 도우미는 모두 apphelper에서 제공됩니다. 설정은 공개 설정 행 두 개이며, 키는 `announcementBanner`와 `launcher`입니다. B1Admin의 `SiteWidgetsEdit`(외관 페이지)가 작성하고, B1App의 공개 레이아웃이 `GET /content/settings/public/:churchId`로 읽습니다. API는 이것을 불투명한 키-값 쌍으로 다루며, 키 이름은 두 앱 사이의 약속입니다.
+두 위젯은 트리 안이 아니라 모든 공개 페이지에 렌더링됩니다: **AnnouncementBanner**(닫을 수 있는 페이지 상단 막대)와 **Launcher**(후원/방문/시청 같은 링크를 위한 떠 있는 작업 허브)입니다. 두 컴포넌트와 `parse*Config()` 도우미는 모두 apphelper에서 제공됩니다. 설정은 공개 설정 행 두 개이며, 키는 `announcementBanner`와 `launcher`입니다. B1Admin의 `SiteWidgetsEdit`(외관 페이지)가 작성하고, B1App의 공개 레이아웃이 `GET /content/settings/public/:churchId`로 읽습니다. API는 이것을 불투명한 키-값 쌍으로 다루며, 키 이름은 두 앱 사이의 약속입니다. 배너 설정의 선택 항목인 `scroll: true`는 `announcement-banner--scroll` 변형을 렌더링합니다(한 줄에 텍스트와 링크가 복제되어 오른쪽에서 왼쪽으로 반복 이동하는 트랙에 놓이며, 마우스를 올리거나 포커스/활성 상태일 때 멈추고, `prefers-reduced-motion` 설정에서는 줄바꿈된 막대로 대체됩니다). B1App의 `MobileAnnouncementBar`는 앱 페이지가 웹사이트의 `pages.css`를 불러오지 않으므로, 앱 홈 카드에 대해 이 규칙들을 반복합니다.
 
 ## 블로그 {#blog}
 

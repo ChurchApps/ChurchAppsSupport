@@ -45,6 +45,7 @@ description: "在 B1 Admin 中为 B1.church 会员应用配置导航标签页、
    - **Tab Type** -- **Bible**、**Live Stream**、**Verse of the Day**、**Sermons**、**Check-in**、**Donation**、**Member Directory**、**My Groups**、**Volunteer Opportunities**、**Serving Plans**、**Songs**、**Registrations**、**Requests**、**External URL**、**Internal Page** 或 **Folder**。**Songs** 会打开一个可搜索的列表，其中包含您曲库中的所有歌曲（来自 **Serving > Songs**）；点击某首歌曲会显示其歌词和和弦、文件及音频，与计划打开后的视图相同（会员看到的内容请参阅[曲库](/docs/b1-church/plans/songs)）。**Registrations** 会打开会员的活动报名记录；**Requests** 会打开“我的申请”页面，会员可以在此申请活动并查看过往申请的状态。对于这些标签页，请将可见性设置为 Logged-in Users 或 Members & Staff，因为它们需要会员已登录。对于 **Songs**，可以选择 Serving Team Members 或 Specific Groups（例如您的敬拜团队），以限制可查看曲库的人员。
    - **URL** -- 仅在 **External URL** 标签页中显示：标签页打开的网页地址。
    - **Page** -- 仅在 **Internal Page** 标签页中显示：从您网站的页面中选择一个。
+   - **导航短标签（可选）** -- 用于手机标签栏和电脑页眉的较短名称，最多 24 个字符，适用于会被截断的长**标签名称**（例如，将“My Small Groups”简写为“Groups”）。输入框会以手机标签的宽度显示预览。应用中的 **More** 页面以及屏幕阅读器仍使用完整的**标签名称**。此选项适用于内置标签类型和文件夹，但不适用于 **External URL**、**Internal Page** 或 **Verse of the Day** 标签，也不适用于文件夹内的标签。
    - **Parent tab** -- 将标签页放入某个 **Folder** 标签页中，或保留为 **None (top level)**。请参阅[这些标签页的显示位置](#where-these-tabs-appear)。
    - **Visibility** -- 谁可以看到此标签页：**Everyone (including anonymous)**、**Logged-in Users**、**Members & Staff**、**Staff Only**、**Serving Team Members**，或 **Specific Groups...**（然后在 **Select Groups:** 下勾选相应的群组）。对于 **Member Directory** 标签页，此设置仅控制谁能看到该标签页本身；谁可以打开通讯录，由成员门户页面上的 **Show in Directory** 设置决定（请参阅[会员目录与消息设置](#member-directory--messaging-settings)）。
 3. 点击 **Save Tab** 将标签页添加到您的应用中（保存过程中按钮会显示为 **Saving...**），或点击 **Cancel** 放弃更改。从文件夹中移入或移出的标签页，会排在其新列表的末尾。
@@ -72,10 +73,12 @@ description: "在 B1 Admin 中为 B1.church 会员应用配置导航标签页、
 **Mobile > App Theme**（`/mobile/theme`）用于设置 B1 应用、成员门户和签到自助终端所使用的颜色。您需要 **Edit Church Settings** 权限。
 
 1. 展开 **Light Mode** 或 **Dark Mode**。
-2. 对于每种颜色 — **Background**、**Surface**、**Primary**、**Primary Contrast**（主色按钮和页眉上的文字颜色）、**Secondary** 和 **Text Color** — 点击色块选择颜色，或在 **Hex** 框中输入颜色代码。下方的 **Preview** 会以您设定的颜色显示一个页眉、一张卡片和一个按钮。
+2. 对于每种颜色——**Background**、**Surface**、**Primary**、**Primary Contrast**（主色按钮和页眉上的文字）、**Secondary**，以及**Text Color**——点击色块选择颜色，或在 **Hex** 框中输入。下方的 **Preview** 会显示一个页眉、一张带有次要文字的卡片、一个按钮（旁边是 **Disabled** 按钮），以及应用标签栏中显示的 **Selected tab**。如果某种颜色与其背景对比度不足（低于 4.5:1），预览上方会提示该颜色名称，例如 *Adjust Text Color or its background to reach a text contrast ratio of 4.5 to 1.* 应用本身也会在保存的颜色与背景过于难以辨认时，自动替换为易读的颜色（白色、黑色或较深、较浅的色调）。
 3. 点击 **Save**。
 
 点击 **Reset to Defaults** 可将表单恢复为标准颜色，然后点击 **Save** 保存。B1 Admin 自身的 **Custom** 主题也会使用浅色模式下的 **Primary** 颜色 — 请参阅[管理您的个人资料](../profile/managing-profile.md)。B1 Checkin 自助终端始终使用 **Light Mode** 颜色 — 请参阅[自助终端显示](../../b1-checkin/getting-started/kiosk-display.md#colors)。
+
+如需在这些颜色之外进一步设计会员应用的样式，请展开 **App CSS**，输入 CSS，然后点击**保存**。它仅在会员应用内生效，不会影响您的网站或签到自助终端。您网站的 **Custom CSS**（位于 **Website > Appearance** 下）不会在应用中生效，因此应用样式应在此处设置。每条规则都应以 `.mobileAppRoot` 开头（例如 `.mobileAppRoot h1 { font-family: Georgia, serif; }`）。清空输入框并点击**保存**即可移除样式。**Reset to Defaults** 不会清除该内容。
 
 ## 分享安装链接 {#sharing-the-install-link}
 
@@ -156,9 +159,11 @@ description: "在 B1 Admin 中为 B1.church 会员应用配置导航标签页、
 
 这两项默认均为关闭。仅当会员已登录且至少有一条记录可显示时，该分区才会出现。
 
-- **Show News on Home** -- 在问候语正下方添加 **News** 分区，以可自动滚动的照片卡片横排形式显示您最新的五篇已发布[博客文章](../website/blog.md)。点击卡片会在应用内打开完整文章，**All news** 链接则会列出您最近的文章（会员视角请参阅[新闻](/docs/b1-church/content/news)）。开启后，**Only this category** 可让您选择一个博客分类（例如 *Announcements*），使其中只显示该分类的文章；将其保留为 **All posts** 则显示所有文章。无论是否登录，所有打开应用的人都能看到新闻，因为博客文章在您的网站上是公开的。此选项默认关闭，并且仅当至少有一篇已发布的文章时才会显示。
+- **Show News on Home** -- 在问候语正下方添加 **News** 分区，以照片卡片横排的形式显示您最新的五篇已发布[博客文章](../website/blog.md)，卡片会自动滚动。点击卡片可在应用内打开完整文章；**All news** 链接会列出您最近的文章（会员视角请参阅[新闻](/docs/b1-church/content/news)）。开启后，**Only these categories** 可让您勾选一个或多个博客分类（例如 *Announcements* 和 *Events*），使其中只显示这些分类的文章；选择 **All posts** 可清除勾选并显示所有文章。无论是否登录，所有打开应用的人都能看到新闻，因为博客文章在您的网站上是公开的。此选项默认关闭，并且仅当至少有一篇已发布的文章时才会显示。
 
 ### 每日经文 {#verse-of-the-day}
+
+开启 **Show the Verse of the Day over a picture on Home**，可在应用的[主屏幕](/docs/b1-church/getting-started/navigating#home)上在经文后显示一张图片，经文以白色文字叠加在图片上。图片每天会根据经文更换。此选项默认关闭，此时经文以纯文本形式显示；它仅在应用设有 **Verse of the Day** 标签时才有效。如果图片无法加载，会员将看到纯文本。
 
 开启 **Add church name to shared Verse of the Day images**，可在用户通过应用或您的网站分享或下载[每日经文](/docs/b1-church/content/verse-of-the-day)图片时，在图片底部加上您教会的名称。此选项默认关闭。
 
@@ -182,7 +187,7 @@ description: "在 B1 Admin 中为 B1.church 会员应用配置导航标签页、
 
 您在此配置的标签页，会显示在会员从 `https://yourchurchname.b1.church` 任一页面安装的 **B1.church PWA** 中。您在此页面所做的更改，会在会员下次打开应用时生效。
 
-在手机上，底部标签栏会显示 **Home**、最多三个您的标签页，以及 **More**；在电脑上，页眉最多显示五个标签页。内置页面（如 Sermons、Giving 或 Groups）会优先占用这些位置，剩余的位置则由 **Internal Page** 标签页填充。**External URL** 和 **Verse of the Day** 标签页不会占用这些位置。所有标签页（包括未能显示在标签栏中的）都会列在应用的 **More** 页面上。
+在手机上，底部标签栏显示 **Home**、最多三个您的标签页，以及 **More**；在电脑上，页眉最多显示五个标签页，视窗宽度允许时可显示更多。设有**导航短标签**的标签页，在两处都会使用该短标签。内置页面（如 Sermons、Giving 或 Groups）会优先占用这些位置，剩余的位置则由 **Internal Page** 标签页填充。**External URL** 和 **Verse of the Day** 标签页永远不会占用这些位置。所有标签页（包括未能显示在标签栏中的）都会列在应用的 **More** 页面上。
 
 放在 **Folder** 标签页中的标签页是例外：它们只会显示在该文件夹自己的页面上，会员点击文件夹即可打开。该页面会将带有图片的每个标签页显示为全宽的照片横幅，没有图片的标签页则列在其下方。如果文件夹中没有会员可以看到的标签页，则该文件夹对该会员隐藏。请参阅[文件夹标签页](../../b1-church/getting-started/navigating.md#folder-tabs)。会员所看到的内容，请参阅[浏览 B1App](../../b1-church/getting-started/navigating.md)。
 

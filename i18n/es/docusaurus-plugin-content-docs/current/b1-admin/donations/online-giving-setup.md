@@ -149,7 +149,7 @@ Las ofrendas que registre a mano en un lote no envían correo; imprima un [recib
 
 Los donantes siempre ven en el formulario de donación una casilla para cubrir la comisión de procesamiento, para que su iglesia reciba el monto completo: "I'll generously add ... to cover the transaction fees so you can keep 100% of my donation." Para que cubrir la comisión sea *obligatorio* en lugar de opcional, vaya a **Settings > Giving**, haga clic en editar y active el interruptor **Transaction Fee** junto a sus claves (su texto de ayuda dice "Automatically forces users to cover the transaction fees"). El formulario mostrará entonces "Transaction fees of ... are applied." y la comisión siempre se añade al total.
 
-Las tarifas usadas para calcular la comisión están en **Fees & statements**: **Flat Rate [ Credit Card ]** y **Transaction Fee [ Credit Card ]** para tarjetas, y para las donaciones por transferencia bancaria (ACH) de Stripe en dólares estadounidenses, **Flat Rate [ ACH ]** (un porcentaje) y **Hard limit [ ACH ]**. Empiezan con las tarifas estándar de su proveedor; cámbielas si sus tarifas negociadas son diferentes y luego haga clic en **Save**. Cada campo se describe en la [Referencia de configuración de donaciones](giving-settings.md#processing-fee-rates).
+Las tarifas usadas para calcular la comisión están en **Fees & statements**: **Flat Rate [ Credit Card ]** y **Transaction Fee [ Credit Card ]** para tarjetas; para regalos bancarios (ACH) de Stripe en dólares estadounidenses, **Flat Rate [ ACH ]** (un porcentaje) y **Hard limit [ ACH ]**; y para regalos bancarios de Kingdom Funding, **Flat Rate [ Kingdom Funding ACH ]** y **Transaction Fee [ Kingdom Funding ACH ]** (vacíos, los regalos bancarios usan las tarifas de tarjeta). Empiezan con las tarifas estándar de su proveedor; cámbielas si sus tarifas negociadas son diferentes y luego haga clic en **Save**. Cada campo se describe en la [Referencia de configuración de donaciones](giving-settings.md#processing-fee-rates).
 
 :::tip
 Después de la configuración, haga una pequeña donación de prueba para confirmar que todo funciona antes de anunciar las donaciones en línea a su congregación.
@@ -171,7 +171,7 @@ La integración con Kingdom Funding está actualmente en beta. Comuníquese con 
 6. Escriba la **Webhook Key** (el secreto de firma del webhook desde el panel de control de Kingdom Funding), y copie la URL del webhook que se muestra debajo del proveedor en su configuración de Kingdom Funding para que Kingdom Funding pueda notificar a B1 las transacciones completadas. Active los eventos de transacciones exitosas y fallidas, para que las ofrendas recurrentes rechazadas aparezcan en [Failed Gifts](failed-gifts.md).
 7. Haga clic en **Save**.
 
-Una vez conectado, los miembros verán un interruptor de tarjeta/cuenta bancaria en la página de donaciones y podrán dar con tarjeta de crédito o por ACH. Si alguna vez una ofrenda aparece en Kingdom Funding pero no en B1, use [Import Missing Gifts](stripe-import.md) para incorporarla.
+Una vez conectado, los miembros verán un interruptor de tarjeta/cuenta bancaria en la página de donaciones y podrán dar con tarjeta de crédito o por ACH. Los regalos bancarios pueden tener una comisión de procesamiento distinta a la de los regalos con tarjeta; consulte [Tarifas de banco (ACH) de Kingdom Funding](giving-settings.md#kingdom-funding-ach-fees). Si alguna vez una ofrenda aparece en Kingdom Funding pero no en B1, use [Import Missing Gifts](stripe-import.md) para incorporarla.
 
 ## Botones de PayPal y Venmo
 

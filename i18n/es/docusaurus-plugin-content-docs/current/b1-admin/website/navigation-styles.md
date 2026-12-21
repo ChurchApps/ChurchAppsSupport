@@ -39,7 +39,7 @@ El editor de **Estilos de navegación** tiene dos tarjetas: **Encabezado (sólid
 
 ## Configurar la navegación sólida {#configuring-solid-navigation}
 
-La navegación sólida aparece con un color de fondo detrás de la barra de navegación. Estas configuraciones están en la tarjeta **Encabezado (sólido)**. Cada color es opcional: mientras su interruptor **Anular** esté desactivado, la navegación mantiene los colores normales de su sitio. Puede personalizar:
+La navegación sólida aparece con un color de fondo detrás de la barra de navegación. Estas configuraciones están en la tarjeta **Encabezado (sólido)**. Cada color es opcional: mientras su interruptor **Anular** esté desactivado, la navegación mantiene los colores normales de su sitio. Un color que active aquí tiene prioridad sobre el estilo del menú que una [colección de sitios web](./site-templates.md#website-collections) agrega a su CSS personalizado, incluidos el icono del menú, el texto del logotipo y el enlace de inicio de sesión. Puede personalizar:
 
 ### Color de fondo {#background-color}
 

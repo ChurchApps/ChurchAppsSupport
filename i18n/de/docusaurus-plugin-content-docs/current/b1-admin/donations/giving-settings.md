@@ -71,8 +71,19 @@ Diese Sätze dienen zur Berechnung der Gebühr, die Spendern angezeigt wird (und
 | Stripe, nur USD | **Fixbetrag [ ACH ]** (Prozent), **Obergrenze [ ACH ]** (Betrag) | 0,8 und 5 |
 | PayPal | **Fixbetrag [ PayPal ]**, **Transaktionsgebühr [ PayPal ]** | 0,30 und 2,9 |
 | Kingdom Funding | **Fixbetrag [ Kingdom Funding ]**, **Transaktionsgebühr [ Kingdom Funding ]** | 0,30 und 2,9 |
+| Kingdom Funding, Bankgaben | **Flat Rate [ Kingdom Funding ACH ]**, **Transaction Fee [ Kingdom Funding ACH ]** | Leer (Bankgaben verwenden die Kartensätze von Kingdom Funding) |
 
-Die Kartengebühr wird so berechnet, dass Ihre Kirche die volle Gabe erhält, nachdem der Zahlungsdienst seinen Anteil abgezogen hat: `(Gabe + Fixbetrag) / (1 − Prozent) − Gabe`. Bei einer Kartenspende von 100,00 mit 0,30 und 2,9 % wird der Spender um 3,30 gebeten. Die ACH-Gebühr ist der Prozentsatz der Gabe, begrenzt auf die **Obergrenze**. Haben Sie mit Ihrem Anbieter andere Sätze ausgehandelt, tragen Sie diese hier ein, damit der Betrag, den Sie von Spendern verlangen, dem entspricht, was Ihnen berechnet wird. Ein geleertes Feld stellt den Standardwert wieder her.
+Die Kartengebühr wird so berechnet, dass Ihre Kirche die volle Gabe erhält, nachdem der Zahlungsdienst seinen Anteil abgezogen hat: `(gift + flat rate) / (1 − percent) − gift`. Bei einer Kartenspende von 100,00 mit 0,30 und 2,9 % wird der Spender um 3,30 gebeten. Die Stripe-ACH-Gebühr wird auf die gleiche Weise aus dem ACH-Prozentsatz berechnet (ohne Fixbetrag) und dann auf die **Obergrenze** begrenzt: Bei einer Banküberweisung von 100,00 mit 0,8 % wird ein Betrag von 0,81 verlangt. Haben Sie mit Ihrem Anbieter andere Sätze ausgehandelt, tragen Sie diese hier ein, damit der Betrag, den Sie von Spendern verlangen, dem entspricht, was Ihnen berechnet wird. Ein geleertes Feld stellt den Standardwert wieder her.
+
+### Gebühren für Kingdom Funding Bank (ACH) {#kingdom-funding-ach-fees}
+
+Bei Kingdom Funding verwenden Kartengaben **Flat Rate [ Kingdom Funding ]** und **Transaction Fee [ Kingdom Funding ]**, und Banküberweisungen (ACH) verwenden **Flat Rate [ Kingdom Funding ACH ]** und **Transaction Fee [ Kingdom Funding ACH ]**. Der Hilfetext unter den Feldern fasst es zusammen: "Leave the ACH fields empty to charge the card fee, or enter 0 for no fee."
+
+- **Leer** (der Standard) – dieser Teil der Bankgebühr verwendet den Kartenwert, der im leeren Feld abgeblendet angezeigt wird. Jedes ACH-Feld greift für sich auf den Kartenwert zurück, sodass Sie nur den Prozentsatz festlegen und den Fixbetrag der Karte beibehalten können.
+- **0** – kein Entgelt für diesen Teil. Geben Sie in beiden ACH-Feldern 0 ein, damit für Banküberweisungen gar keine Gebühr erhoben wird.
+- **Anderer Wert** – wird für Banküberweisungen anstelle des Kartenwerts verwendet.
+
+Die Bankgebühr verwendet dieselbe Formel wie die Kartengebühr, damit die Kirche die volle Gabe erhält. Beispiel: Bei **Transaction Fee [ Kingdom Funding ACH ]** von 3 und **Flat Rate [ Kingdom Funding ACH ]** von 0 wird bei einer Banküberweisung von 100,00 ein Betrag von 3,09 verlangt. Auf dem Gabenformular folgt die Gebühr der Auswahl des Spenders **Card** / **Bank (ACH)** und wird neu berechnet, wenn er umschaltet.
 
 :::info
 Wenn Sie die **Währung** ändern, werden die Kartengebühr-Felder mit den Standardsätzen des Anbieters für diese Währung neu befüllt, aber nur, wenn Sie nie eigene Werte gespeichert haben. Gespeicherte Sätze bleiben erhalten.

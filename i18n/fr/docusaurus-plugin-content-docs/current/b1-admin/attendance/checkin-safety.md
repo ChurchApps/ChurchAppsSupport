@@ -1,6 +1,6 @@
 ---
 title: "Sécurité du Pointage"
-description: "Configurez les contrôles de sécurité des enfants dans B1 Admin : capacité des salles, ratios de bénévoles, listes de personnes autorisées à récupérer les enfants et SMS d'appel aux parents."
+description: "Configurez les contrôles de sécurité des enfants dans B1 Admin : capacité des salles, ratios de bénévoles, listes de personnes autorisées à récupérer les enfants, SMS d'appel aux parents et diffusions d'urgence pour l'enregistrement."
 ---
 
 # Sécurité du Pointage
@@ -24,7 +24,7 @@ B1 comprend un ensemble de contrôles de sécurité pour enfants lors du pointag
 
 Chaque salle de pointage (groupe) peut imposer ses propres limites. Ouvrez le groupe, cliquez sur **Modifier** pour modifier ses paramètres, et trouvez la section **Capacité de Pointage** :
 
-- **Capacité** -- Le nombre maximal de personnes qui peuvent être pointées dans cette salle à la fois. Lorsque la salle est pleine, le pointage y est bloqué et la borne nomme la salle pleine.
+- **Capacité** -- Le nombre maximal de personnes qui peuvent être pointées dans cette salle à la fois. Lorsque la salle est pleine, le pointage y est bloqué et la borne nomme la salle pleine. Le sélecteur de salles de la borne indique aussi chaque salle **Ouverte** ou **Pleine**, actualisé toutes les 30 secondes.
 - **Capacité des Invités** -- Un plafond facultatif séparé sur le nombre d'invités que la salle peut accueillir.
 - **Fermée pour le Pointage** -- Réglez sur **Oui** pour arrêter immédiatement tous les pointages dans cette salle (par exemple, lorsqu'un cours est annulé ou qu'une salle n'est pas disponible). Les départs continuent à fonctionner.
 
@@ -52,7 +52,7 @@ La capacité et la fermeture pour le pointage sont toujours des limites strictes
 
 ## Types de Pointage {#check-in-types}
 
-Chaque pointage enregistre si la personne est un **Membre**, un **Invité**, ou un **Bénévole**. Le type est choisi avec des jetons sur l'écran du ménage de la borne (Membre est la valeur par défaut) ; à une [borne tenue par du personnel](../../b1-checkin/getting-started/admin-settings.md), c'est le bénévole qui fait fonctionner la borne qui le choisit. Les types alimentent les règles de sécurité — les bénévoles fournissent une couverture de ratio, et les invités comptent pour la capacité des invités de la salle.
+Chaque pointage enregistre si la personne est un **Membre**, un **Invité** ou un **Bénévole**. Le type est choisi avec des jetons sur l'écran du ménage de la borne (Membre est la valeur par défaut) ; sur un [poste d'enregistrement assisté](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations), c'est le bénévole qui fait fonctionner la borne qui le choisit. Si un type a été mal choisi, le personnel peut le corriger pendant le service depuis [Pointage en direct](live-check-in.md#correcting-a-check-in-type). Les types alimentent les règles de sécurité — les bénévoles fournissent une couverture de ratio, et les invités comptent pour la capacité des invités de la salle.
 
 ## Conseils d'Âge et de Niveau pour les Salles {#age-and-grade-room-guidance}
 
@@ -88,24 +88,28 @@ Ajoutez des photos aux personnes autorisées à récupérer autant que possible 
 
 Ces deux fonctions envoient des messages texte via le fournisseur de textos connecté de votre église — il n'y a pas de service SMS intégré, donc l'un des fournisseurs pris en charge doit être configuré en premier.
 
-- **Appeler un parent** -- Depuis l'écran de sortie d'une borne mannequin, le personnel peut envoyer un texto aux parents/tuteurs d'un enfant pointé (par exemple, "Veuillez venir à la pouponnière").
-- **Diffusion d'urgence** -- Depuis les paramètres d'administration de la borne, le personnel peut envoyer un texto à tous les tuteurs des ménages pointés pour le service sélectionné à la fois. L'envoi nécessite de taper **URGENCE** pour confirmer.
+- **Appeler un parent** -- Depuis [Pointage en direct](live-check-in.md#paging-a-parent) dans B1 Admin, le personnel clique sur **Appeler un parent** sur la ligne d'un enfant pointé pour envoyer un texto aux adultes du ménage de l'enfant (par exemple, « Veuillez venir à la pouponnière »).
+- **Diffusion d'urgence** -- Depuis [Pointage en direct](live-check-in.md#emergency-broadcast), le personnel peut envoyer un texto aux adultes de tous les ménages pointés pour le service sélectionné en une seule fois. L'envoi nécessite de taper **SEND** pour confirmer.
 
-Les personnes qui se sont désinscrites des textos, ou qui n'ont pas de numéro mobile en dossier, sont automatiquement ignorées — la borne rapporte combien de messages ont été envoyés et combien ont été ignorés.
+Ces deux fonctions nécessitent l'autorisation **Modifier les présences**. Les personnes qui se sont désinscrites des textos, ou qui n'ont pas de numéro mobile au dossier, sont ignorées automatiquement -- B1 Admin indique combien de messages ont été envoyés, combien ont échoué et combien ont été ignorés.
 
-Voir la présentation du côté de la borne dans [Sortie et Sécurité des Enfants](../../b1-checkin/check-in/checking-out.md).
+:::info
+L'appel aux parents et la diffusion d'urgence ne sont plus sur la borne B1 Checkin. Le personnel les envoie depuis Pointage en direct sur un téléphone, une tablette ou un ordinateur connecté à B1 Admin.
+:::
 
 ## Consultation des Sorties {#reviewing-check-outs}
 
-À une borne tenue par du personnel, le personnel retrouve la famille grâce au code de sécurité, ou par le nom de famille ou le numéro de téléphone lorsque l'étiquette de récupération est manquante, et peut sortir certains enfants pendant que d'autres restent. Chaque sortie enregistre l'heure et la personne qui a récupéré l'enfant. Le personnel peut consulter ces informations dans B1 Admin :
+Sur une borne de poste d'enregistrement assisté ou de sortie, le personnel retrouve la famille grâce au code de sécurité, ou par le nom de famille ou le numéro de téléphone lorsque l'étiquette de récupération est manquante, et peut faire sortir certains enfants pendant que d'autres restent. Chaque sortie enregistre l'heure et la personne qui a récupéré l'enfant. Le personnel peut consulter ces informations dans B1 Admin :
 
+- **Pendant le service** -- [Pointage en direct](live-check-in.md) affiche la liste de chaque salle, et son onglet **Historique des récupérations** indique qui a été récupéré, par qui et à quelle heure, pour une date quelconque.
 - **Aujourd'hui, par salle** -- Sur la page Participation, cliquez sur **Aujourd'hui** à côté d'une salle pour voir qui est toujours présent et qui a été récupéré. Voir [Voir qui est dans une salle aujourd'hui](index.md#seeing-who-is-in-a-room-today).
 - **Par séance ou personne** -- La liste de participation de la séance et l'historique de participation de chaque personne affichent **Pointé par**, **Sorti** et **Récupéré par**. Voir [Détails du pointage](recording-attendance.md#check-in-details).
 
 ## Articles Connexes
 
 - [Pointage](check-in.md) — configuration et matériel de la borne
-- [Sortie et Sécurité des Enfants](../../b1-checkin/check-in/checking-out.md) — la sortie de la borne, la vérification de récupération et les flux d'appel
+- [Pointage en direct](live-check-in.md) — supervision des salles, appel des parents et diffusion d'urgence pendant un service
+- [Sortie et Sécurité des Enfants](../../b1-checkin/check-in/checking-out.md) — les flux de sortie à la borne et de vérification de récupération
 - [Création de Groupes](../groups/creating-groups.md) — où vivent les paramètres de salle
 - [Configuration de la Participation](setup.md) — services, heures de service et affectations de salles
 - [Âge Minimum pour les Messages Privés](../settings/mobile-app.md#member-directory--messaging-settings) — bloque les nouvelles conversations de messages privés avec les enfants tout en les gardant dans le répertoire

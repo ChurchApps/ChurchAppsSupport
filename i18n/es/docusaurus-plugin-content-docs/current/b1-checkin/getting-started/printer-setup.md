@@ -42,7 +42,7 @@ Puedes abrir la pantalla **Seleccionar una impresora** en cualquier momento desd
 2. Si hay un PIN de quiosco configurado, introdúcelo cuando se te pida.
 3. En la pantalla de Configuración de administrador, toca **Cambiar impresora**.
 
-Una vez seleccionada una impresora, también puedes tocar el pequeño **indicador de estado de la impresora** en el extremo derecho del encabezado (se pide el PIN si está configurado) para ir directamente a esta pantalla.
+Una vez seleccionado un servicio, también puede tocar el pequeño indicador de **estado de la impresora** en el borde derecho del encabezado (se pide el PIN si está configurado) para ir directamente a esta pantalla.
 
 :::info
 En un iPad, el primer escaneo pide permiso para buscar dispositivos en la **red local**. Toca **Permitir**; sin este permiso, el escaneo no puede ver ninguna impresora.
@@ -91,7 +91,9 @@ Antes de guardar tu selección, verifica que la conexión funcione:
 
 1. Selecciona una impresora de la lista.
 2. Toca **Imprimir prueba** en la parte inferior de la pantalla.
-3. La app guarda la selección y envía una pequeña etiqueta de prueba. Si la impresora está bien conectada, imprimirá en pocos segundos.
+3. La aplicación guarda la selección y envía una etiqueta de prueba que dice **B1 Check-in · Etiqueta de prueba**. Si la impresora está bien conectada, imprime en pocos segundos. Compruebe que el texto esté alineado y se lea bien en la etiqueta.
+
+Si no se puede enviar la etiqueta, aparece una ventana **Las etiquetas necesitan atención**. Revise la impresora y toque **Reintentar impresión**, o toque **Continuar sin imprimir** para cerrarla.
 
 Si tocas **Imprimir prueba** con **Sin impresora** seleccionada, la app muestra una alerta **No hay ninguna impresora seleccionada**.
 
@@ -112,15 +114,21 @@ Cuando estés conforme con tu elección de impresora:
 
 Tu selección de impresora se recuerda entre reinicios de la app y se mantiene aunque cierres sesión. No necesitas configurarla de nuevo a menos que quieras cambiar de impresora.
 
-## El indicador de estado de la impresora
+## Estado de la impresora en el encabezado {#the-printer-status-dot}
 
-Siempre que hay una impresora seleccionada, aparece un pequeño punto en el extremo derecho del encabezado de cada pantalla del quiosco:
+Una vez seleccionado un servicio, aparece en el borde derecho del encabezado de las pantallas del kiosco un pequeño punto con un estado breve:
 
-- **Verde**: la impresora informó que está lista.
-- **Rojo**: la impresora informó de un error o de una conexión fallida.
-- **Ámbar**: aún no hay estado (por ejemplo, la impresora no ha respondido desde que se inició la app).
+| Estado | Punto | Significado |
+|---|---|---|
+| **Última impresión correcta** | Verde | La última tarea de etiquetas se imprimió correctamente. |
+| **Detectada** | Verde | El kiosco encontró la impresora seleccionada en la red. Mientras se muestra la pantalla de búsqueda (o el teclado de salida en una estación de Solo salida), el kiosco busca la impresora aproximadamente una vez por minuto. |
+| **No detectada** | Ámbar | La última comprobación de red no encontró la impresora en su dirección IP. |
+| **Error de impresión** / **Falló el escaneo** | Rojo | La impresora informó un error, o la comprobación de red falló. |
+| **Configurada** | Ámbar | Hay una impresora seleccionada, pero todavía no se ha comprobado ni usado. |
+| **Sin impresora** | Ámbar | **Sin impresora** está seleccionada en esta tableta. |
+| **Web · sin impresión** | Ámbar | El kiosco se ejecuta en un navegador web, que no puede imprimir etiquetas. |
 
-Toca el punto para abrir la configuración de la impresora. Si las etiquetas dejan de imprimirse, empieza ahí; consulta [Las etiquetas no se imprimen](./troubleshooting.md#labels-are-not-printing).
+Toque el indicador para abrir la configuración de la impresora. También puede probar la impresora desde el [Diagnóstico de la estación](./admin-settings.md#station-diagnostics). Si las etiquetas dejan de imprimirse, empiece ahí; consulte [Las etiquetas no se imprimen](./troubleshooting.md#labels-are-not-printing).
 
 :::info
 Si cambias el quiosco de ubicación o modificas tu configuración de red, vuelve a la configuración de la impresora para buscar impresoras de nuevo y actualizar tu selección.

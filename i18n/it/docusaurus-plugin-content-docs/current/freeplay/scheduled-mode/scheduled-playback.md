@@ -39,7 +39,7 @@ Prima che arrivino i primi file, lo schermo mostra **Caricamento del programma..
 
 ## Il pannello informativo
 
-Premi **Seleziona** sul telecomando per aprire il pannello informativo. Si chiude da solo dopo circa 8 secondi, oppure premi **Indietro** per chiuderlo prima. Il pannello mostra:
+Premi **Indietro** sul telecomando per aprire il pannello informativo. Si chiude da solo dopo circa 8 secondi, oppure premi di nuovo **Indietro** per chiuderlo prima. Il pannello mostra:
 
 - **In alto a destra** - **Pronto fino a** seguito da una data quando tutto fino a quella data è scaricato, oppure **Download in corso** mentre i file stanno ancora arrivando. Sotto, **N di M file scaricati** e una barra di avanzamento
 - **In basso a sinistra** - Il nome di ciò che sta riproducendo (oppure **Ciclo predefinito**), **elemento X di Y**, e **prossimo:** il titolo e l'orario di ciò che sta per arrivare
@@ -61,7 +61,7 @@ Per tornare al programma dopo aver sfogliato, premi **Indietro** sul telecomando
 
 | Pulsante del telecomando | Azione |
 |---|---|
-| **Seleziona** | Apre il pannello informativo |
+| **Seleziona** (centro/OK) | Mette in pausa o riprende, come **Riproduci/Pausa** |
 | **Riproduci/Pausa** (oppure **Pausa** / **Riproduci**) | Mette in pausa o riprende (funziona sia con i pulsanti Riproduci/Pausa combinati sia con quelli separati su Google TV e telecomandi HDMI-CEC). Un'icona di riproduzione compare durante la pausa |
 | **Freccia destra** | Diapositiva o video successivo |
 | **Freccia sinistra** | Diapositiva o video precedente |

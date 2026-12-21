@@ -133,12 +133,12 @@ Basissti: `/content/pageHistory`
 
 Basissti: `/content/posts`
 
-Blogginnlegg er frittstående rader: `title`, `slug` (unik per kirke), `excerpt`, `content` (markdown-innhold), `authorId`, `photoUrl`, `publishDate`, `category` og `tags`. Et innlegg er publisert når `publishDate` er satt og ligger i fortiden. Leseendepunktene beriker hvert innlegg med `authorName`, hentet fra `authorId`. Se [Arkitektur for nettstedsbyggeren](../../architecture/website-builder.md#blog).
+Blogginnlegg er frittstående rader: `title`, `slug` (unik per kirke), `excerpt`, `content` (markdown-innhold), `authorId`, `photoUrl`, `publishDate`, `category` og `tags`. `category` trimmes når et innlegg lagres. Et innlegg er publisert når `publishDate` er satt og ligger i fortiden. Leseendepunktene beriker hvert innlegg med `authorName`, hentet fra `authorId`. Se [Arkitektur for nettstedsbyggeren](../../architecture/website-builder.md#blog).
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
-| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | List publiserte innlegg, med paginering (maks 50 per side) |
-| GET | `/public/:churchId/categories` | Public | — | Ulike kategorier på tvers av publiserte innlegg |
+| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | List publiserte innlegg, med paginering (maks 50 per side). Gjenta `category` (`?category=A&category=B`, opptil 50) for å returnere innlegg i en av de oppgitte kategoriene; samsvar ignorerer innledende og avsluttende mellomrom |
+| GET | `/public/:churchId/categories` | Public | — | Ulike kategorier på tvers av publiserte innlegg, trimmet og sortert alfabetisk |
 | GET | `/public/:churchId/slug/:slug` | Public | — | Hent et publisert innlegg etter slug |
 | GET | `/rss/:churchId?siteUrl=` | Public | — | RSS 2.0-strøm med publiserte innlegg (lenker bygges som `{siteUrl}/blog/{slug}`) |
 | GET | `/:id` | JWT | — | Hent et innlegg etter ID |

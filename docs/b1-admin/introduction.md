@@ -38,6 +38,15 @@ For further support, please email [support@churchapps.org](mailto:support@church
 Start with the [Settings](./settings/index.md) page to configure your church name, branding, and team permissions. This ensures everything else you set up will display correctly.
 :::
 
+## Installing B1 Admin as an App {#installing-b1-admin}
+
+You can install B1 Admin on your phone, tablet, or computer so it opens from your home screen or app list in its own window, without browser tabs. Where your browser supports this, an **Install B1Admin** button appears in the menu under your profile picture and on your [Profile page](./profile/managing-profile.md):
+
+- **Chrome, Edge, and Android** -- click **Install B1Admin** and confirm the browser's install prompt. If the prompt can't open, B1 Admin tells you to "Open your browser menu and choose Install B1Admin if available."
+- **iPhone and iPad** -- tap **Install B1Admin** for the steps: "Open B1Admin in Safari, tap Share, choose Add to Home Screen, then tap Add."
+
+The button is hidden once B1 Admin is installed and when you are already using the installed app. The installed app is the same B1 Admin, signed in with the same account.
+
 <a id="finding-anything-quickly-with-the-command-palette"></a>
 
 ## Getting Around with the Jump Menu {#getting-around-with-the-jump-menu}

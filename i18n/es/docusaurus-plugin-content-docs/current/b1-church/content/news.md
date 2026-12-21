@@ -28,7 +28,7 @@ Cuando Noticias está activado y hay al menos una publicación, aparece una secc
 - Toca una tarjeta para leer la publicación completa en una hoja que sube sobre Inicio: la foto, el autor y la fecha, y el texto completo. Cierra la hoja para volver a donde estabas.
 - Toca **Todas las noticias** en el encabezado de la sección para abrir la pantalla de Noticias.
 
-Si tu iglesia eligió una sola categoría del blog para Noticias, solo aparecen aquí y en la pantalla de Noticias las publicaciones de esa categoría; las demás permanecen solo en el blog del sitio web.
+Si su iglesia eligió ciertas categorías del blog para Noticias, solo aparecen aquí y en la pantalla de Noticias las publicaciones de esas categorías; las demás permanecen solo en el blog del sitio web.
 
 ## La pantalla de Noticias
 
@@ -50,4 +50,4 @@ Las Noticias son el mismo contenido que el blog de tu iglesia, solo que se muest
 
 - [Blog](./blog.md) -- Las mismas publicaciones en el sitio web de tu iglesia, con categorías, etiquetas y RSS
 - [Navegar por B1App](../getting-started/navigating.md#home) -- Cada sección del panel de Inicio
-- [Configuración de la app móvil (B1 Admin)](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- Cómo tu iglesia activa Noticias y elige una categoría
+- [Configuración de la app móvil (B1 Admin)](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- Cómo tu iglesia activa Noticias y elige sus categorías

@@ -20,19 +20,32 @@ Cuando sabe qué tema desea enseñar pero no está seguro de qué programa o est
 
 ## Cómo buscar
 
-1. Haga clic en el cuadro **Search...** en el encabezado de cualquier página de Lessons.church. En un teléfono, toque el icono de búsqueda.
-2. Escriba al menos dos caracteres de una palabra clave o frase (por ejemplo, "perdón", "David y Goliat" o "oración"). Hasta ocho resultados coincidentes aparecen en una lista debajo del cuadro mientras escribe; haga clic en uno para ir directamente a él.
-3. Presione **Enter**, o haga clic en **View all results**, para abrir la página completa de resultados de búsqueda. Muestra cuántos resultados se encontraron y los organiza como tarjetas.
+1. En la página de inicio, escriba en el cuadro **Buscar lecciones y estudios** y haga clic en **Buscar**. En las demás páginas, haga clic en el icono de búsqueda del encabezado para abrir el cuadro **Search...**.
+2. Escriba una palabra clave o frase (por ejemplo, "perdón", "David y Goliat" o "oración"). En el cuadro del encabezado, hasta ocho resultados coincidentes aparecen en una lista debajo del cuadro mientras escribe; haga clic en uno para ir directamente a él.
+3. Presione **Enter** (o haga clic en **View all results** en el cuadro del encabezado) para abrir la página completa de resultados de búsqueda.
 
-Haga clic en la **X** del cuadro para borrar su búsqueda.
+Para explorar un grupo de edad sin palabra clave, haga clic en un enlace de edad debajo del cuadro de búsqueda de la página de inicio.
 
 ## Cómo funciona la búsqueda
 
 La búsqueda revisa los nombres, descripciones, categorías y grupos de edad de cada programa, estudio y lección de la biblioteca de Lessons.church. También coincide con el inicio de una palabra, así que "bapt" encuentra "baptism". Las coincidencias en un nombre cuentan más, y los programas y estudios aparecen un poco antes que las lecciones individuales. El contenido de proveedores externos no se incluye en los resultados de búsqueda.
 
+Si su búsqueda incluye el nombre de un grupo de edad (por ejemplo, "preschool prayer"), solo se muestran los resultados de ese grupo de edad.
+
+## Filtrar resultados {#filtering-results}
+
+La página de resultados de búsqueda tiene su propio cuadro de búsqueda, que sugiere coincidencias mientras escribe, y dos filtros:
+
+- **Grupo de edad** -- **Todas las edades**, o un grupo de edad
+- **Tipo de recurso** -- **Todos los recursos**, **Programas**, **Estudios** o **Lecciones**
+
+Elija un filtro y haga clic en **Buscar**. Puede buscar solo con un filtro, sin palabra clave, para listar todo lo que hay en ese grupo de edad o de ese tipo.
+
 ## Navegar por los resultados
 
-Cada resultado se identifica como **programa**, **estudio** o **lección**, junto con su grupo de edad cuando está definido. Los estudios muestran a qué programa pertenecen, y las lecciones muestran su programa y estudio. Los estudios y programas también muestran cuántas lecciones contienen, y las categorías a las que pertenece el estudio aparecen como pequeñas etiquetas. Haga clic en cualquier resultado para ir directamente a esa página. La página de una lección muestra el contenido completo, secciones, roles y materiales descargables.
+La página muestra cuántos resultados se encontraron (por ejemplo, **1–20 de 45 resultados**) y los enumera de 20 en 20. Use **Siguiente página** y **Página anterior** en la parte inferior para desplazarse entre ellos.
+
+Cada resultado muestra su imagen, una línea de etiqueta con su grupo de edad, su tipo (**programa**, **estudio** o **lección**), y el programa y el estudio al que pertenece, luego su nombre y su descripción. Haga clic en cualquier resultado para ir directamente a esa página. La página de una lección muestra el contenido completo, las secciones, los roles y los materiales descargables.
 
 ## Cuándo usar la búsqueda
 

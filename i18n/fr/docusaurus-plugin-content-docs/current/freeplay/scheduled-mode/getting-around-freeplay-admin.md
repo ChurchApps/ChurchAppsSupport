@@ -26,7 +26,7 @@ FreePlay Admin, sur [admin.freeplay.church](https://admin.freeplay.church), est 
 ## Se connecter
 
 1. Rendez-vous sur [admin.freeplay.church](https://admin.freeplay.church).
-2. Connectez-vous avec votre adresse e-mail et votre mot de passe ChurchApps, les mêmes que pour B1 Admin. Il n'existe pas de compte FreePlay séparé.
+2. Connectez-vous avec votre adresse courriel et votre mot de passe ChurchApps, les mêmes que pour B1 Admin. Vous pouvez aussi cliquer sur **Continuer avec Google** ou **Continuer avec Microsoft** pour vous connecter avec un compte Google ou Microsoft utilisant la même adresse courriel. Il n'existe pas de compte FreePlay séparé.
 3. Si votre identifiant appartient à plusieurs églises, choisissez celle dont vous voulez gérer les écrans. Vous pouvez changer d'église plus tard depuis le menu utilisateur en haut à droite ; FreePlay Admin revient alors à la page **Écrans**.
 
 Après la connexion, vous arrivez sur **Écrans**. Si vous avez ouvert un lien précis, comme un lien de jumelage issu du QR code d'une TV, FreePlay Admin vous y emmène à la place.

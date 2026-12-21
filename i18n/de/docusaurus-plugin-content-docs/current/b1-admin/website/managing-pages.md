@@ -16,7 +16,7 @@ Die Ansicht Website-Seiten ist Ihre zentrale Stelle, um alle Seiten Ihrer Gemein
 
 - Schließen Sie die [Ersteinrichtung](./initial-setup.md) ab, um Domain und grundlegende Website-Einstellungen zu konfigurieren
 - Halten Sie Ihre Inhalte und Bilder bereit. Laden Sie Medien zuerst über den Dateiverwalter [Dateien](./files.md) hoch.
-- Verwenden Sie einen Computer oder ein Tablet. Die Ansicht Website-Seiten und der Seiteneditor benötigen einen Bildschirm, der mindestens etwa 880 Pixel breit ist. Auf einem Telefon sehen Sie eine Meldung, die Sie bittet, zu einem größeren Bildschirm zu wechseln.
+- Ein Computer oder Tablet ist am einfachsten, aber die Ansicht Website-Seiten und der [Seiteneditor](./page-editor.md) funktionieren auch auf einem Telefon. Auf einem schmalen Bildschirm stapelt die Seitenliste die Details jeder Seite und ihre Links **Edit Content** und **Page Settings** untereinander.
 
 </div>
 
@@ -126,7 +126,7 @@ Sie können Ihren Seiten [Formulare](../forms/creating-forms.md) hinzufügen, um
 Wenn Sie Ihre Website von Grund auf aufbauen, können Sie sie mit einer **Site-Vorlage** starten, statt Seiten einzeln anzulegen. Eine Site-Vorlage erstellt eine Reihe vorgefertigter Seiten – Startseite, Über uns, Besuch, Kontakt – mit Platzhalterinhalt und bereits verknüpften Navigationslinks.
 
 1. Klicken Sie auf der Seite Seiten auf die Schaltfläche **Mit einer Vorlage starten** (neben der Schaltfläche **Seite hinzufügen**).
-2. Klicken Sie auf eine Vorlage (**Klassisch**, **Schlicht**, **Modern**, **Besucherorientiert**, **Gemeinschaft**, **Medien zuerst** oder **Erbe**), um ihre Seiten und die Navigationslinks, die sie hinzufügt, in der Vorschau zu sehen.
+2. Klicken Sie auf eine Vorlage (eine der sechs Website-Sammlungen – **Harbor**, **Hearth**, **Grove**, **Signal**, **Commons** oder **Chapel** – oder **Klassisch**, **Schlicht**, **Modern**, **Besucherorientiert**, **Gemeinschaft**, **Medien zuerst** oder **Erbe**), um ihre Seiten auf dem Computer oder Telefon in der Vorschau zu sehen und die Navigationslinks, die sie hinzufügt, zu sehen.
 3. Klicken Sie auf **Website erstellen**. Seiten, die noch nicht existieren, werden angelegt und Ihrer Navigation hinzugefügt; Seiten, die Sie bereits haben, werden mit **Existiert bereits** markiert und unverändert gelassen. Die erste neue Seite öffnet sich danach, damit Sie sie durchsehen können.
 
 Welche Inhalte jede Vorlage erstellt und wie Vorlagen Ihre Farben und Schriften behandeln, steht unter [Site-Vorlagen und KI-Seiten](./site-templates.md).

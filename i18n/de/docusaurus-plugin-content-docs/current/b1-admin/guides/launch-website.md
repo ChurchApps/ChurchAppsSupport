@@ -13,7 +13,7 @@ B1.church enthält einen vollständigen Website-Baukasten ohne Mehrkosten. Diese
 
 ## Schulungsvideo {#training-video}
 
-<YouTube id="aA4UahZpmXg" title="Ihre Kirchenwebsite in B1 starten" next="Seiten und Navigation in B1 bearbeiten" nextUrl="/docs/b1-admin/website/page-editor" />
+<YouTube id="E_9w7NNcp5A" title="Ihre Kirchenwebsite in B1 starten" next="Seiten und Navigation in B1 bearbeiten" nextUrl="/docs/b1-admin/website/page-editor" />
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>

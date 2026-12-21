@@ -133,12 +133,12 @@ GET /content/pages/abc-church-id/tree?url=/about
 
 기본 경로: `/content/posts`
 
-블로그 게시물은 독립된 행입니다. `title`, `slug`(교회마다 고유), `excerpt`, `content`(마크다운 본문), `authorId`, `photoUrl`, `publishDate`, `category`, `tags`로 구성됩니다. `publishDate`가 설정되고 과거 시점이면 게시물이 공개됩니다. 조회 엔드포인트는 각 게시물에 `authorId`로부터 확인한 `authorName`을 추가합니다. [웹사이트 빌더 아키텍처](../../architecture/website-builder.md#blog)를 참고하세요.
+블로그 게시물은 독립된 행입니다. `title`, `slug`(교회마다 고유), `excerpt`, `content`(마크다운 본문), `authorId`, `photoUrl`, `publishDate`, `category`, `tags`로 구성됩니다. `category`는 게시물을 저장할 때 앞뒤 공백이 제거됩니다. `publishDate`가 설정되고 과거 시점이면 게시물이 공개됩니다. 조회 엔드포인트는 각 게시물에 `authorId`로부터 확인한 `authorName`을 추가합니다. [웹사이트 빌더 아키텍처](../../architecture/website-builder.md#blog)를 참고하세요.
 
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
-| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | 공개된 게시물을 페이지 단위로 나열(페이지당 최대 50개) |
-| GET | `/public/:churchId/categories` | Public | — | 공개된 게시물 전체의 고유 카테고리 |
+| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | 공개된 게시물을 페이지 단위로 나열(페이지당 최대 50개). `category`를 반복하면(`?category=A&category=B`, 최대 50개) 나열된 카테고리 중 하나에 속한 게시물을 반환합니다. 일치 검사는 앞뒤 공백을 무시합니다 |
+| GET | `/public/:churchId/categories` | Public | — | 공개된 게시물 전체의 고유 카테고리로, 앞뒤 공백이 제거되고 알파벳순으로 정렬됩니다 |
 | GET | `/public/:churchId/slug/:slug` | Public | — | slug로 공개된 게시물 가져오기 |
 | GET | `/rss/:churchId?siteUrl=` | Public | — | 공개된 게시물의 RSS 2.0 피드(링크는 `{siteUrl}/blog/{slug}` 형식으로 만듦) |
 | GET | `/:id` | JWT | — | ID로 게시물 가져오기 |

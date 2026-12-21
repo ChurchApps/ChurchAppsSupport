@@ -68,6 +68,10 @@ Ce rapport donne un détail précis, utile pour comprendre les variations d'une 
 Utilisez le rapport Tendance de présence pour une vue d'ensemble, et le rapport Présences quotidiennes par groupe lorsque vous devez examiner des dates précises.
 :::
 
+:::info
+La vue **Toutes les années** comporte aussi un onglet **Engagement** qui compare une période à la précédente, y compris les premiers visiteurs revenus et les personnes qui ont cessé de venir. Voir le [Rapport d'engagement](./engagement-report.md).
+:::
+
 ## Utilisations pratiques {#practical-uses}
 
 - **Planification** -- Utilisez les tendances de présence pour planifier les places assises, le personnel et les ressources des prochains services.

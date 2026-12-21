@@ -7,7 +7,7 @@ description: "B1 Admin의 출석 페이지에서 출석 추이를 확인하고, 
 
 <div class="article-intro">
 
-캠퍼스, 예배 시간, 그룹을 설정하고 나면 B1 Admin에서 출석 데이터를 쉽게 검토하고 추이를 파악할 수 있습니다. 출석 페이지는 이번 주 출석의 요약으로 열리며, **All years** 보고서에는 두 가지 주요 화면이 있습니다. 교회 전체 추이를 보는 **Attendance Trend** 탭과 그룹 단위 상세를 보는 **Group Attendance** 탭입니다. 여기에 [인원수 합계](headcount-entry.md)를 보는 **Headcount Trend** 탭도 있습니다. 이 도구들로 성장 패턴을 이해하고, 참여가 줄어드는 부분을 찾아내며, 데이터에 근거한 결정을 내릴 수 있습니다.
+캠퍼스, 예배 시간, 그룹을 설정하고 나면 B1 Admin에서 출석 데이터를 쉽게 검토하고 추이를 파악할 수 있습니다. 출석 페이지는 이번 주 출석의 요약으로 열리며, **All years** 보고서에는 두 가지 주요 화면이 있습니다. 교회 전체 추이를 보는 **Attendance Trend** 탭과 그룹 단위 상세를 보는 **Group Attendance** 탭입니다. [인원수 합계](headcount-entry.md)를 보는 **Headcount Trend** 탭도 있으며, 상세 정보를 볼 수 있는 사람에게는 기간별로 출석, 재방문 가구, 자원봉사 참여를 비교하는 **Engagement** 탭도 있습니다([Engagement Report](../reports/engagement-report.md) 참조). 이 도구들로 성장 패턴을 이해하고, 참여가 줄어드는 부분을 찾아내며, 데이터에 근거한 결정을 내릴 수 있습니다.
 
 </div>
 

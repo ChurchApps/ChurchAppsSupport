@@ -7,7 +7,7 @@ description: "Analise as tendências de presença, filtre os relatórios por uni
 
 <div class="article-intro">
 
-Depois que suas unidades, horários de culto e grupos estiverem configurados, o B1 Admin facilita a análise dos dados de presença e a identificação de tendências. A página de Presença abre com um resumo da presença desta semana, e os seus relatórios **Todos os anos** oferecem duas visões principais -- a aba **Tendência de Presença** para as tendências de toda a igreja e a aba **Presença por Grupo** para o detalhe por grupo -- além de uma aba **Tendência de Contagem Total** para os [totais de contagem](headcount-entry.md). Use essas ferramentas para entender padrões de crescimento, identificar queda de engajamento e tomar decisões baseadas em dados para a sua igreja.
+Depois que suas unidades, horários de culto e grupos estiverem configurados, o B1 Admin facilita a análise dos dados de presença e a identificação de tendências. A página de Presença abre com um resumo da presença desta semana, e os seus relatórios **Todos os anos** oferecem duas visões principais -- a aba **Tendência de Presença** para as tendências de toda a igreja e a aba **Presença por Grupo** para o detalhe por grupo -- além de uma aba **Tendência de Contagem Total** para os [totais de contagem](headcount-entry.md) e, para pessoas que também podem ver pessoas, uma aba **Engajamento** que compara presença, núcleos familiares que retornam e participação de voluntários entre períodos (veja [Relatório de engajamento](../reports/engagement-report.md)). Use essas ferramentas para entender padrões de crescimento, identificar queda de engajamento e tomar decisões baseadas em dados para a sua igreja.
 
 </div>
 

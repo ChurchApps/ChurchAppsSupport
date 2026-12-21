@@ -45,9 +45,9 @@ Per un'esportazione completa di tutti i dati di B1 (non solo delle persone), usa
 
 1. Nel menu Jump, scegli **Impostazioni > Impostazioni**.
 2. Clicca sul link **Importa/Esporta** sotto il nome della tua chiesa, in cima al menu delle impostazioni a sinistra.
-3. Seleziona **Database B1** dal menu a tendina **Origine dati**.
+3. Nel campo **Scegli un'origine dati**, fai clic sulla scheda **Database B1**.
 4. Controlla l'anteprima dei dati e clicca su **Continua verso la destinazione**.
-5. Seleziona **Zip di esportazione B1** come destinazione dell'esportazione.
+5. In **Invia a**, fai clic su **Zip di esportazione B1**, poi fai clic su **Avvia esportazione**.
 6. Segui l'avanzamento dell'esportazione finché tutti gli elementi mostrano un segno di spunta verde.
 7. Il file di esportazione viene scaricato automaticamente. Cerca il file `B1Export` nella cartella dei download.
 8. Decomprimi il file per accedere ai singoli file CSV (come `people.csv`) che puoi aprire con Excel, Google Sheets o Numbers.

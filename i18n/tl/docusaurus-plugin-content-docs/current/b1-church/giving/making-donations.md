@@ -80,7 +80,7 @@ Kung ang mga donasyong ibinigay mo ay naitala sa higit sa isang currency, iko-co
 Ligtas na pinoproseso ang mga donasyon ng payment provider na ikinonekta ng iyong simbahan. Ang maaari mong bayaran ay nakadepende sa provider na iyon:
 
 - **Stripe** -- credit o debit card (kasama ang Apple Pay at Google Pay para sa isahang regalo), o bank account (ACH sa US, pre-authorized debit sa Canada).
-- **Kingdom Funding** -- credit o debit card, o bank account (ACH), pinipili gamit ang toggle na **Card** / **Bank (ACH)**.
+- **Kingdom Funding** -- credit o debit card, o bank account (ACH), pinipili gamit ang toggle na **Card** / **Bank (ACH)**. Maaaring magtakda ang iyong simbahan ng ibang processing fee para sa bank gift, kaya nag-iiba ang fee na iniaalok na saklawin sa tuwing lumilipat ka sa pagitan ng **Card** at **Bank (ACH)**.
 - **Paystack** (mga simbahan sa Africa) -- lokal na card, mobile money, at bank transfer, sa lokal mong currency; natatapos ang bayad sa isang ligtas na window ng Paystack.
 - **PayPal at Venmo** -- ipinapakita ng mga simbahang dati nang may PayPal setup ang mga button na **PayPal** at **Venmo** sa itaas ng mga field ng card para sa isahang regalo. Gumagamit ng mga field ng card ang paulit-ulit na regalo.
 

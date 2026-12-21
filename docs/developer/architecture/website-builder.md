@@ -117,7 +117,7 @@ Curated events link by `realEventId` (`eventPageId()`), so the URL always names 
 
 ## Site-wide widgets
 
-Two widgets render on every public page rather than inside the tree: **AnnouncementBanner** (dismissible top-of-page bar) and **Launcher** (floating action hub for give/visit/watch-style links). Both components and their `parse*Config()` helpers ship in apphelper. Configuration is two public settings rows — keys `announcementBanner` and `launcher` — written by B1Admin's `SiteWidgetsEdit` (on the Appearance page) and read by B1App's public layout via `GET /content/settings/public/:churchId`. The API treats these as opaque key-value pairs; the key names are a convention between the two apps.
+Two widgets render on every public page rather than inside the tree: **AnnouncementBanner** (dismissible top-of-page bar) and **Launcher** (floating action hub for give/visit/watch-style links). Both components and their `parse*Config()` helpers ship in apphelper. Configuration is two public settings rows — keys `announcementBanner` and `launcher` — written by B1Admin's `SiteWidgetsEdit` (on the Appearance page) and read by B1App's public layout via `GET /content/settings/public/:churchId`. The API treats these as opaque key-value pairs; the key names are a convention between the two apps. The banner config's optional `scroll: true` renders the `announcement-banner--scroll` variant (one line, the text and link duplicated in a track that loops right to left, paused on hover/focus/active, and falling back to the wrapped bar under `prefers-reduced-motion`); B1App's `MobileAnnouncementBar` repeats those rules for the app Home card because app pages don't load the website's `pages.css`.
 
 ## Blog {#blog}
 

@@ -110,9 +110,13 @@ Commons 검토는 직원만 사용할 수 있습니다. 개별 교회는 이 대
 
 ## 데이터베이스 마이그레이션 {#database-migrations}
 
-**Database Migrations** 탭에는 이제 관리할 것이 없습니다. Api는 데이터를 SQLite 파일에 저장하고 스스로 업그레이드합니다([스키마 변경](/docs/developer/api/database#schema-changes) 참고). 이 탭에는 현재 환경과 빈 표가 표시되며, **Every module is up to date.**가 나타나고 **Run Pending Migrations**는 비활성화된 상태로 남습니다.
+**Database Migrations** 탭에는 이제 관리할 것이 없습니다. Api는 데이터를 SQLite 파일에 저장하고 스스로 업그레이드합니다([스키마 변경](/docs/developer/api/database#schema-changes) 참고). 이 탭에는 "SQLite databases are upgraded automatically when the server opens them. No manual migration is required." 메모만 표시됩니다.
 
-릴리스 후 여기에서 마이그레이션을 실행하라는 탭 상단의 안내는 더 이상 적용되지 않습니다. `GET /membership/serverHealth/migrations`는 여전히 응답하며, `modules` 목록은 비어 있습니다. 마이그레이션을 실행, 감지, 기록하던 라우트는 제거되었습니다.
+`GET /membership/serverHealth/migrations`는 여전히 응답하며, `storage: "sqlite"`와 빈 `modules` 목록을 반환합니다. 마이그레이션을 실행, 감지, 기록하던 라우트는 제거되었습니다.
+
+## 연결된 앱에 서버 관리자 권한 위임하기 {#oauth-delegation}
+
+OAuth로 연결된 앱([Claude 커넥터](/docs/b1-admin/integrations/claude) 등)은 기본적으로 **Server.Admin** 권한을 절대 받지 않습니다. 서버 관리자가 직접 등록한 앱을 연결하면, B1 Admin 동의 페이지에 **Grant full server admin access** 체크박스가 나타납니다. 이를 선택하면 앱은 교회 내 모든 권한과 함께, 다른 교회에 영향을 주는 변경을 포함한 서버 전체 관리자 권한을 얻습니다. 액세스 토큰은 최대 15분 동안 유효하며, **Server.Admin**을 잃는 즉시 갱신이 실패합니다. 신뢰하는 앱에만 활성화하세요. 전체 규칙은 [서버 관리자 위임](/docs/developer/api/connected-apps#server-admin-delegation)을 참고하세요.
 
 ## 관련 문서
 

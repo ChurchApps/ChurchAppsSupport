@@ -49,11 +49,17 @@ A tela de espera é um protetor de tela que roda na [tela de pesquisa](../check-
 - O logotipo da igreja e uma chamada pulsante **Toque para fazer check-in** aparecem na parte inferior.
 - Toque em qualquer lugar para dispensar os slides e voltar à tela de pesquisa.
 
-A tela de espera não aparece nas outras telas, então uma família que se afasta no meio do check-in deixa a tela da família visível. O quiosque não reinicia sozinho um check-in pela metade; a próxima família (ou um voluntário) pode tocar na seta de voltar para retornar à tela de pesquisa. O [formulário de cadastro de visitante](../check-in/looking-up-members.md#registering-as-a-guest) é a exceção: ele se fecha sozinho depois de 2 minutos sem digitação ou toque.
+A tela de espera não aparece nas outras telas. Em vez disso, o quiosque protege uma família que se afasta no meio do check-in com um tempo limite de privacidade. Veja [Limpando um check-in não concluído](#clearing-an-unfinished-check-in) abaixo. O [formulário de cadastro de visitante](../check-in/looking-up-members.md#registering-as-a-guest) é a exceção: ele se fecha sozinho depois de 2 minutos sem digitação ou toque.
 
 :::tip
 Use a tela de espera para a arte da série de sermões, os próximos eventos ou um slide de "Bem-vindo -- toque para fazer check-in". As imagens são mostradas em tela cheia, então imagens na horizontal, na proporção do tablet, ficam melhores.
 :::
+
+## Limpando um check-in não concluído {#clearing-an-unfinished-check-in}
+
+Nas telas de busca, família, seleção de sala, adicionar visitante, escaneamento, check-in concluído e check-out, o quiosque observa dois minutos sem toque. Nos últimos 15 segundos ele mostra **Ainda está aí?** -- *Limpando os dados da família em 15 segundos.* -- e tocar em qualquer lugar (**Toque para continuar**) mantém a tela como está. Se ninguém tocar, o quiosque limpa os dados da família e volta à tela inicial do seu [modo de estação](./admin-settings.md#self-service-and-manned-stations): a tela de busca, ou o teclado de check-out em uma estação de Check-out. Nada é registrado como check-in ou check-out quando o tempo acaba.
+
+Esse tempo limite é embutido e funciona estando ou não a tela de espera ativada.
 
 ## Quando as mudanças de aparência entram em vigor {#when-appearance-changes-take-effect}
 

@@ -52,7 +52,7 @@ Nach einer erfolgreichen Anmeldung listet der Bildschirm **Kirche auswählen** d
 - Wenn Ihr Konto mit **mehreren Kirchen** verknüpft ist, tippen Sie auf die Kirche, die dieser Kiosk bedienen soll. Bei mehr als acht Kirchen erscheint über der Liste ein Suchfeld **Suchen**, mit dem Sie nach Namen filtern können.
 - Qualifiziert sich **keine Kirche**, zeigt der Bildschirm **Kein Check-in-Zugriff** – *Ihr Konto benötigt die Berechtigung Check-in, um diesen Kiosk zu betreiben. Bitten Sie Ihren Kirchenadministrator, sie einer Ihrer Rollen hinzuzufügen.* Tippen Sie auf **Logout**, lassen Sie die Berechtigung hinzufügen und melden Sie sich erneut an.
 
-Sobald Sie eine Kirche auswählen, lädt die App das Logo und die Erscheinungsbild-Einstellungen dieser Kirche und öffnet die [Gottesdienst-Auswahl](../check-in/selecting-service.md). Das Logo Ihrer Kirche erscheint danach in der Kopfzeile aller weiteren Bildschirme; siehe [Kioskanzeige, Ruhebildschirm und Sprache](./kiosk-display.md).
+Sobald Sie eine Gemeinde auswählen, lädt die App das Logo und die Erscheinungsbild-Einstellungen dieser Gemeinde. Hat dieses Tablet noch keine Kiosk-PIN, fragt der Bildschirm **Admin-PIN festlegen** nach einer 4- bis 6-stelligen PIN (siehe [Das Terminal mit einer PIN schützen](./admin-settings.md#protecting-the-kiosk-with-a-pin)). Danach öffnet die App die [Gottesdienst-Auswahl](../check-in/selecting-service.md). Das Logo Ihrer Gemeinde erscheint danach in der Kopfzeile aller weiteren Bildschirme; siehe [Kioskanzeige, Ruhebildschirm und Sprache](./kiosk-display.md).
 
 Schlägt das Laden der Kirche fehl, erscheint die Meldung **Gottesdienste konnten nicht geladen werden.**; prüfen Sie die Verbindung und tippen Sie erneut auf die Kirche.
 
@@ -61,9 +61,11 @@ Schlägt das Laden der Kirche fehl, erscheint die Meldung **Gottesdienste konnte
 Nach der ersten erfolgreichen Anmeldung speichert die App ein sicheres Anmeldetoken und Ihre gewählte Kirche auf dem Tablet. Ihr Passwort wird nicht gespeichert. Beim Start zeigt der Startbildschirm seinen Fortschritt an – **Suche nach Updates...**, **Anmeldung...**, **Kirchendaten werden geladen...** –, danach gilt Folgendes:
 
 - Die App meldet Sie mit dem gespeicherten Token wieder an.
-- Die gespeicherte Kirche wird wiederhergestellt und Sie gelangen direkt zum **Gottesdienst-Bildschirm**.
+- Die gespeicherte Kirche wird wiederhergestellt und Sie gelangen direkt zum **Gottesdienst-Bildschirm** (oder zuerst zu **Admin-PIN festlegen**, wenn das Tablet keine PIN hat).
 - Haben Sie sich früher angemeldet, aber nie eine Kirche gewählt, kehrt die App zum Bildschirm **Kirche auswählen** zurück.
 - Ist die gespeicherte Anmeldung nicht mehr gültig oder hat das Tablet keine Verbindung, kehrt die App zur **Anmeldeseite** zurück. Sobald die Verbindung wieder steht, meldet Sie das Schließen und erneute Öffnen der App in der Regel ohne erneute Eingabe an.
+
+Ein Tablet, das [als verwaltete Station registriert](./admin-settings.md#registering-a-managed-station) ist, meldet sich mit seiner Stationsregistrierung an statt mit einem Mitarbeiterkonto. Wurde die Station in B1 Admin widerrufen, öffnet die App den Anmeldebildschirm; melden Sie sich mit einem Mitarbeiterkonto an und registrieren Sie das Tablet erneut, wenn es weiter als Station laufen soll.
 
 :::tip
 Da sich der Kiosk automatisch anmeldet, müssen Sie Ihre Zugangsdaten nur einmal bei der Ersteinrichtung eingeben. Danach können Sie das Tablet einschalten und es ist sofort einsatzbereit.
@@ -71,7 +73,7 @@ Da sich der Kiosk automatisch anmeldet, müssen Sie Ihre Zugangsdaten nur einmal
 
 ## Administratoreinstellungen
 
-Die Administratoreinstellungen sind hinter dem Kopfzeilen-Logo verborgen: Tippen Sie **siebenmal** hintereinander schnell auf das **Kirchenlogo** und geben Sie die Kiosk-PIN ein, falls eine festgelegt ist. Von dort aus können Sie den Gottesdienst oder den Drucker ändern, die PIN festlegen, in den Modus für besetzte Stationen wechseln, mit dem Scanner beginnen, eine Notfallnachricht senden oder sich abmelden. Alle Optionen finden Sie unter [Admin-Einstellungen und Kiosk-PIN](./admin-settings.md).
+Die Administratoreinstellungen sind hinter dem Kirchenlogo verborgen: Tippen Sie **siebenmal** schnell hintereinander auf das **Kirchenlogo** und geben Sie die Kiosk-PIN ein, falls eine festgelegt ist. Von dort aus können Sie den Stationsmodus wählen (Selbst-Check-in, Assistierter Check-in oder Auschecken), den Gottesdienst oder den Drucker ändern, Stationsdiagnosen ausführen, die PIN ändern, die Scanner-Kamera wählen, mit dem Scanner beginnen, das Tablet als verwaltete Station registrieren oder sich abmelden. Alle Optionen finden Sie unter [Admin-Einstellungen und Kiosk-PIN](./admin-settings.md).
 
 :::warning
 Beim Abmelden werden die gespeicherte Anmeldung, die Kirchenauswahl und die Kiosk-PIN gelöscht. Um den Kiosk erneut zu nutzen, müssen Sie E-Mail-Adresse und Passwort erneut eingeben. Melden Sie sich nur ab, wenn Sie das Konto wechseln oder den Kiosk neu konfigurieren möchten.

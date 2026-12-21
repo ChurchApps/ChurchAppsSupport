@@ -30,7 +30,7 @@ Al lettore di ricerca vengono letti solo i codici QR. Il codice a barre stampato
 ## Scansionare un codice {#scanning-a-code}
 
 1. Nella [schermata di ricerca](./looking-up-members.md), tocca **Scansiona codice** (l'icona QR sotto il tastierino).
-2. Si apre la schermata **Scansiona codice** con la vista della fotocamera e il suggerimento **Tieni il codice QR del telefono davanti alla fotocamera**. Di default viene usata la fotocamera **anteriore**, così un tablet montato a parete è rivolto verso la persona; tocca il pulsante **inverti fotocamera** nell'angolo della vista per passare alla fotocamera posteriore.
+2. Si apre la schermata **Scansiona codice** con la vista della fotocamera e il suggerimento **Tieni il codice QR del telefono davanti alla fotocamera**. Di default viene usata la fotocamera **anteriore**, così un tablet montato a parete è rivolto verso la persona (puoi cambiare il default in **Fotocamera scanner** in [Impostazioni amministratore](../getting-started/admin-settings.md#the-admin-settings-options)); tocca il pulsante **inverti fotocamera** nell'angolo della vista per passare alla fotocamera posteriore.
 3. Tieni il telefono fermo a qualche centimetro dalla fotocamera. Il tablet vibra quando legge il codice.
 4. Il chiosco mostra **Stampa delle tue etichette...** con le foto e i nomi di battesimo delle persone trovate, poi invia le etichette alla stampante.
 5. Quando la stampa è terminata compare il messaggio **Etichette inviate alla stampante** e il chiosco torna alla schermata di ricerca, pronto per la famiglia successiva.

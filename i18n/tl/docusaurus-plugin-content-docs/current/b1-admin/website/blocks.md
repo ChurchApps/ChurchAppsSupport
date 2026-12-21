@@ -15,7 +15,7 @@ Ang mga block ay mga bahagi ng nilalaman ng website na ginagawa mo nang isang be
 <h4>Bago Ka Magsimula</h4>
 
 - Kailangan mo ng permiso na mag-edit ng nilalaman ng website
-- Gumamit ng computer o tablet; pareho ang block editor sa full-screen editor na ginagamit para sa mga pahina
+- Ang block editor ay kapareho ng full-screen editor na ginagamit para sa mga pahina, kaya pinakamadali ang computer o tablet, bagaman gumagana rin ito sa telepono
 
 </div>
 

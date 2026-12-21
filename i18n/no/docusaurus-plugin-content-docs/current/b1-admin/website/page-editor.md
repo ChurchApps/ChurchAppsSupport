@@ -42,7 +42,7 @@ Klikk på **Legg til innhold** for å åpne panelet **Legg til elementer** til v
 
 **Help** åpner **Page editor basics**, et kort kort med tips for å legge til, redigere og flytte innhold, angre og historikk, og hurtigtastene, pluss en lenke **Full documentation** til dette nettstedet.
 
-Editoren krever en skjerm som er minst rundt 880 piksler bred. På telefon ser du en melding som ber deg åpne siden på et nettbrett eller en datamaskin.
+Du kan også redigere på telefon eller annen smal skjerm (omtrent 900 piksler bred eller smalere). Der vises siden alltid i telefonoppsettet (bryteren **Desktop**/**Mobile** for forhåndsvisning er skjult), verktøylinjen bryter over flere linjer, og verktøylinjen for hver seksjon vises hele tiden i stedet for å dukke opp ved pekeren. Panelet **Add Elements** og innstillingspanelet fyller hver sin skjerm mens de er åpne; når du velger et element i **Add Elements**, lukkes panelet slik at du ser siden igjen, og **Esc** lukker det også.
 
 :::info
 Editoren vises alltid i lys modus, uavhengig av temainnstillingen i B1 Admin, og bruker overskrifts- og brødtekstskriftene du valgte i [Utseende](./appearance.md). Dette sikrer at forhåndsvisningen stemmer med hvordan siden din vil se ut for besøkende.

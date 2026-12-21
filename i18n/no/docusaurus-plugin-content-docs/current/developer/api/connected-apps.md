@@ -159,6 +159,8 @@ I B1Admin viser **Innstillinger → Utvikler → Tilkoblede apper**:
 | `GET /membership/oauth/connections` | JWT | Lister den innloggedes egne aktive tilkoblinger (sammen med klientnavnet og omfangene) |
 | `DELETE /membership/oauth/connections/:id` | JWT | Tilbakekaller en tilkobling etter OAuth-token-id. Tokenet slutter å fungere på neste forespørsel. |
 
+Begge endepunktene krever **Edit Church Settings** eller **Server.Admin**.
+
 Listen ekskluderer utløpte tokener automatisk.
 
 ## Omfang og samtykke
@@ -201,6 +203,24 @@ Returnerer 201 med `client_id`, `client_id_issued_at`, `client_name`, `redirect_
 - Begrenset til 20 registreringer per time per IP.
 
 På samtykkesiden i B1Admin får en selvregistrert klient en melding om at den registrerte seg selv. Den kan aldri gjøre mer enn brukerens egen B1-konto, og den kan kobles fra under **Innstillinger → Utvikler → Tilkoblede apper**.
+
+### Delegering av serveradministrator {#server-admin-delegation}
+
+Som standard bærer en tilkobling aldri brukerens **Server.Admin**-tillatelse, selv når omfanget dekker alt (samtykkesiden merker det «All your permissions in this church»). En serveradministrator kan velge å gi det eksplisitt. Samtykkesiden viser en avkrysningsboks **Grant full server admin access** med advarselen om at den «overrides the permissions above» og lar appen «perform server-wide actions, including changes affecting other churches», bare når alle disse gjelder:
+
+- klienten er selvregistrert (dynamisk klientregistrering), og forespørselen bruker PKCE `S256`,
+- `redirect_uri` er en av klientens registrerte URI-er, og
+- brukeren som er logget inn, har **Server.Admin**.
+
+Når du krysser av, sender den `delegate_admin: true` til `POST /membership/oauth/authorize`. API-et sjekker de samme betingelsene på nytt og returnerer `403 access_denied` ellers. En klient kan ikke be om dette selv: en `admin:full`-verdi i den forespurte `scope` avvises med `invalid_scope`.
+
+En delegert tillatelse:
+
+- melder `scope: "admin:full"` og bærer alle brukerens tillatelser i menigheten pluss den globale **Server.Admin**-tillatelsen, uten omfangsfiltrering;
+- utsteder tilgangstokener som varer høyst 15 minutter (`expires_in` ≤ 900), så klienten fornyer ofte;
+- leser brukerens globale rolle på nytt ved hver kodeutveksling og fornyelse. Når brukeren ikke lenger er serveradministrator, mislykkes utvekslingen eller fornyelsen med `invalid_grant`, og brukeren må koble til på nytt.
+
+Hvis autorisasjonskallet mislykkes av en hvilken som helst grunn, viser samtykkesiden «Authorization failed. Restart the connection and try again.»
 
 ## SDK-støtte {#sdk-support}
 

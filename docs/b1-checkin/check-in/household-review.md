@@ -32,7 +32,7 @@ The screen is titled **Who's checking in?** with a **Find / Select / Done** step
 - A **summary of their current group assignments** (shown as small chips below the name when the card is collapsed)
 - An **Already checked in** badge if they have already checked in for this service today
 - A yellow **warning badge** showing their **name tag notes** (allergies or other alerts) when any are on file
-- A **pencil icon** on [manned stations](../getting-started/admin-settings.md#self-service-and-manned-stations) for [editing the person's profile](#editing-a-profile-manned-stations)
+- A **pencil icon** on [Assisted Check-in stations](../getting-started/admin-settings.md#self-service-and-manned-stations) for [editing the person's profile](#editing-a-profile-manned-stations)
 - An **expand/collapse arrow** on the right side
 
 A card gets a colored bar along its left edge once the person has at least one group selected. If the household loads with nobody in it, the screen shows **No household members found**.
@@ -53,9 +53,9 @@ The expanded card also shows **Member**, **Guest**, and **Volunteer** chips. Tap
 
 Tap the member's card again to collapse it.
 
-## Editing a Profile (Manned Stations) {#editing-a-profile-manned-stations}
+## Editing a Profile (Assisted Check-in Stations) {#editing-a-profile-manned-stations}
 
-On a station in [manned station mode](../getting-started/admin-settings.md#self-service-and-manned-stations), each member card has a **pencil icon**. A volunteer can tap it to fix a record on the spot without opening B1 Admin:
+On a station in [Assisted Check-in mode](../getting-started/admin-settings.md#self-service-and-manned-stations), each member card has a **pencil icon** (except on a [registered station](../getting-started/admin-settings.md#registering-a-managed-station), which can't edit profiles). A volunteer can tap it to fix a record on the spot without opening B1 Admin:
 
 1. Tap the **pencil** on the member's card. The **Edit Profile** window loads the person's current details.
 2. Change any of **First Name**, **Last Name**, **Birth Date** (entered as `YYYY-MM-DD`), **Mobile Phone**, **Email**, or **Name Tag Notes**.

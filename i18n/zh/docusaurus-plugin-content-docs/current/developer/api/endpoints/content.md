@@ -133,12 +133,12 @@ GET /content/pages/abc-church-id/tree?url=/about
 
 基础路径：`/content/posts`
 
-博客文章是独立的记录：`title`、`slug`（每个教会内唯一）、`excerpt`、`content`（Markdown 正文）、`authorId`、`photoUrl`、`publishDate`、`category` 和 `tags`。设置了 `publishDate` 且已过该时间后，文章即为已发布。读取接口会根据 `authorId` 为每篇文章补充 `authorName`。参见[网站构建器架构](../../architecture/website-builder.md#blog)。
+博客文章是独立的记录：`title`、`slug`（每个教会内唯一）、`excerpt`、`content`（Markdown 正文）、`authorId`、`photoUrl`、`publishDate`、`category` 和 `tags`。保存文章时会去除 `category` 首尾的空白。设置了 `publishDate` 且已过该时间后，文章即为已发布。读取接口会根据 `authorId` 为每篇文章补充 `authorName`。参见[网站构建器架构](../../architecture/website-builder.md#blog)。
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | 分页列出已发布的文章（每页最多 50 篇） |
-| GET | `/public/:churchId/categories` | Public | — | 已发布文章中所有不重复的分类 |
+| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | 公开 | — | 分页列出已发布的文章（每页最多 50 篇）。可重复 `category` 参数（`?category=A&category=B`，最多 50 个），以返回属于所列任一分类的文章；匹配时忽略首尾空格 |
+| GET | `/public/:churchId/categories` | 公开 | — | 已发布文章中所有不重复的分类，已去除空白并按字母顺序排序 |
 | GET | `/public/:churchId/slug/:slug` | Public | — | 按 slug 获取已发布的文章 |
 | GET | `/rss/:churchId?siteUrl=` | Public | — | 已发布文章的 RSS 2.0 订阅源（链接格式为 `{siteUrl}/blog/{slug}`） |
 | GET | `/:id` | JWT | — | 根据 ID 获取文章 |

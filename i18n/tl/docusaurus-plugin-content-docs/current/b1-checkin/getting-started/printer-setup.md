@@ -42,7 +42,7 @@ Maaari mong buksan ang screen na **Select a Printer** anumang oras sa pamamagita
 2. Kung may nakatakdang kiosk PIN, ilagay ang PIN kapag hiniling.
 3. Sa Admin Settings screen, i-tap ang **Change Printer**.
 
-Kapag napili na ang printer, maaari mo ring i-tap ang maliit na **printer status dot** sa kanang gilid ng header (kailangan ang PIN kung may nakatakda) para dumiretso sa screen na ito.
+Kapag napili na ang serbisyo, maaari mo ring i-tap ang maliit na **printer status** indicator sa kanang gilid ng header (kailangan ang PIN kung may nakatakda) para dumiretso sa screen na ito.
 
 :::info
 Sa iPad, hihingi ang unang scan ng pahintulot na makita ang mga device sa **local network**. I-tap ang **Allow**; kung wala ito, walang printer na makikita ng scan.
@@ -91,7 +91,9 @@ Bago i-save ang iyong pagpili, i-verify na gumagana ang koneksyon:
 
 1. Pumili ng printer mula sa listahan.
 2. I-tap ang **Test Print** sa ibaba ng screen.
-3. Sine-save ng app ang pagpili at nagpapadala ng maliit na test label. Kung maayos ang koneksyon ng printer, magpi-print ito sa loob ng ilang segundo.
+3. Sine-save ng app ang pagpili at nagpapadala ng test label na may nakasulat na **B1 Check-in · Test label**. Kung maayos ang koneksyon ng printer, magpi-print ito sa loob ng ilang segundo. Tiyakin na nakaayos at nababasa ang teksto sa label.
+
+Kung hindi maipadala ang label, lalabas ang window na **Labels need attention**. Suriin ang printer, pagkatapos i-tap ang **Retry printing**, o i-tap ang **Continue without printing** para isara ito.
 
 Kung ita-tap mo ang **Test Print** habang **No Printer** ang napili, magpapakita ang app ng alert na **No printer selected**.
 
@@ -112,15 +114,21 @@ Kapag satisfied ka na sa iyong pagpili ng printer:
 
 Ang iyong pagpili ng printer ay naaalala sa pagitan ng mga app restart at nananatili kahit mag-log out. Hindi mo na kailangang i-setup ito ulit maliban kung gusto mong magpalit ng printer.
 
-## Ang Printer Status Dot {#the-printer-status-dot}
+## Printer Status sa Header {#the-printer-status-dot}
 
-Kapag may napiling printer, may maliit na dot sa kanang gilid ng header sa bawat screen ng kiosk:
+Kapag napili na ang serbisyo, may maliit na dot na may maikling status sa kanang gilid ng header sa mga screen ng kiosk:
 
-- **Berde** -- iniulat ng printer na handa na ito.
-- **Pula** -- nag-ulat ang printer ng error o nabigong koneksyon.
-- **Amber** -- wala pang status (halimbawa, hindi pa sumasagot ang printer mula nang bumukas ang app).
+| Status | Dot | Kahulugan |
+|---|---|---|
+| **Last print OK** | Berde | Matagumpay na na-print ang huling label job. |
+| **Detected** | Berde | Nakita ng kiosk ang napiling printer sa network. Habang ipinapakita ang lookup screen (o ang check-out keypad sa isang Checkout station), hinahanap ng kiosk ang printer humigit-kumulang bawat minuto. |
+| **Not detected** | Amber | Hindi nakita ng huling network check ang printer sa IP address nito. |
+| **Print error** / **Scan failed** | Pula | Nag-ulat ang printer ng error, o pumalya ang network check. |
+| **Configured** | Amber | May napiling printer pero hindi pa ito nasusuri o nagamit. |
+| **No printer** | Amber | Ang **No Printer** ang napili sa tablet na ito. |
+| **Web · no print** | Amber | Tumatakbo ang kiosk sa web browser, na hindi makapag-print ng label. |
 
-I-tap ang dot para buksan ang printer settings. Kung huminto sa pag-print ang mga label, doon magsimula; tingnan ang [Labels Are Not Printing](./troubleshooting.md#labels-are-not-printing).
+I-tap ang indicator para buksan ang printer settings. Maaari mo ring subukan ang printer mula sa [Diagnostics ng Station](./admin-settings.md#station-diagnostics). Kung huminto sa pag-print ang mga label, doon magsimula; tingnan ang [Labels Are Not Printing](./troubleshooting.md#labels-are-not-printing).
 
 :::info
 Kung inilipat mo ang kiosk sa ibang lokasyon o binago ang iyong network setup, bumalik sa printer settings para mag-scan ulit ng mga printer at i-update ang iyong pagpili.

@@ -62,7 +62,8 @@ Unterhalb des Tastenfelds sehen Sie je nach Einrichtung der Gemeinde und dieses 
 
 - **Code scannen** -- für Familien, die sich bereits [auf ihrem Telefon eingecheckt](./scanning-codes.md) haben und Etiketten benötigen.
 - **Als Gast registrieren** -- erscheint, wenn die Gemeinde die QR-Gastregistrierung aktiviert hat (siehe unten).
-- **Auschecken** -- nur an [besetzten Stationen](../getting-started/admin-settings.md#self-service-and-manned-stations) sichtbar; öffnet den [Ablauf zum Auschecken](./checking-out.md).
+- **Auschecken** -- nur an [Stationen mit assistiertem Check-in](../getting-started/admin-settings.md#self-service-and-manned-stations) sichtbar; öffnet den [Ablauf zum Auschecken](./checking-out.md). Eine Auscheck-Station öffnet stattdessen das Auscheck-Tastenfeld statt dieses Bildschirms.
+- **Ankunftsliste** -- nur auf Stationen mit assistiertem Check-in sichtbar; eine Warteliste mit Telefonziffern für Familien, die ankommen, während der Kiosk offline ist. Siehe [Warteliste während eines Ausfalls führen](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage).
 
 Bleibt das Terminal auf diesem Bildschirm lange genug unberührt, startet die Diashow des [Leerlaufbildschirms](../getting-started/kiosk-display.md#idle-screen) der Gemeinde (sofern eine eingerichtet ist). Tippen Sie irgendwo, um zum Tastenfeld zurückzukehren.
 
@@ -73,7 +74,7 @@ Hat Ihre Gemeinde die QR-Gastregistrierung aktiviert, erscheint unter dem Tasten
 1. Tippen Sie auf **Als Gast registrieren**. Ein Fenster öffnet sich mit einem QR-Code und dem Hinweis **Scannen, um sich als Gast zu registrieren**.
 2. Wählen Sie, wie Sie das [Gastregistrierungsformular](../../b1-church/checkin/guest-registration.md) ausfüllen möchten:
    - **Auf Ihrem Telefon** -- Scannen Sie den QR-Code, füllen Sie das Formular auf Ihrem Telefon aus und tippen Sie auf **OK**, um das Fenster zu schließen.
-   - **Am Terminal** -- Tippen Sie auf **Hier registrieren**, um dasselbe Formular direkt auf dem Tablet zu öffnen. Füllen Sie es aus und tippen Sie auf **Registrieren**, dann auf **Fertig** (oder den Zurück-Pfeil), um zum Suchbildschirm zurückzukehren.
+   - **Am Terminal** -- Tippen Sie auf **Hier registrieren**, um dasselbe Formular direkt auf dem Tablet zu öffnen. Füllen Sie es aus und tippen Sie auf **Registrieren**, dann auf **Fertig** (oder den Zurück-Pfeil), um zum Suchbildschirm zurückzukehren. Läuft der Kiosk in einem Webbrowser, lautet diese Schaltfläche **QR-Code groß anzeigen** und öffnet einen Vollbild-QR-Code zum Scannen anstelle des Formulars.
 3. Nach der Registrierung suchen Sie Ihre Familie über Name oder Telefonnummer, um sich einzuchecken.
 
 :::info

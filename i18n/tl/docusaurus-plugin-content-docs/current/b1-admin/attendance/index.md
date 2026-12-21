@@ -38,6 +38,10 @@ Gamitin ito habang may serbisyo para sagutin ang "sino pa ang nasa nursery?" sa 
 
 Nasa kaliwang column din ang mga aksyon ng pahina. Bawat isa ay bumubukas sa pangunahing bahagi; i-click ang back link na **Attendance** para bumalik sa lingguhang buod.
 
+### Live Check-in {#live-check-in}
+
+I-click ang **Live Check-in** para bantayan ang check-in ng serbisyong kasalukuyang nagaganap: bilang ng tao sa bawat kuwarto, kapasidad at staffing ng mga boluntaryo na nire-refresh tuwing 15 segundo, pagtawag sa magulang, paglipat ng bata sa ibang kuwarto, mga sundo ngayong araw, roster ng evacuation na maaari mong i-freeze at i-print, at ang emergency broadcast. Ang mga may **Edit Church Settings** ay mayroon ding tab na **Stations** para pamahalaan ang mga nakarehistrong check-in tablet. Tingnan ang [Live Check-in](live-check-in.md).
+
 ### Setup {#setup}
 
 I-click ang **Setup** para i-configure ang mga pundasyon ng pagsubaybay ng attendance (lumalabas lamang ito para sa mga taong may **Edit Services** attendance permission). Dito mo binibigyang-kahulugan ang iyong mga campus, nagdaragdag ng mga serbisyo at oras ng serbisyo sa bawat campus (kasama ang opsyonal na iskedyul ng check-in para sa bawat oras ng serbisyo), at nakikita kung aling [mga grupo](../groups/creating-groups.md) ang nakatalaga sa mga oras ng serbisyong iyon. Lumalabas sa itaas ang bilang ng mga campus, oras ng serbisyo, mga grupong may at walang iskedyul, at kabuuang grupo. Kailangan mo lamang itong gawin nang minsan, bagaman maaari mo itong i-update kapag nagbago ang iyong iskedyul. Tingnan ang [Attendance Setup](setup.md) para sa kumpletong gabay.
@@ -62,6 +66,7 @@ Ipinapakita ng pahina ng Attendance ang bawat bahagi lamang sa mga taong pinapay
 |------------------|-------------------|
 | Kabuuan ngayong linggo, **Rooms**, **Guests**, **Headcounts this week**, at ang listahan ng kuwarto sa **Today** | **View Attendance** |
 | Ang chart na **Last 13 weeks** at ang mga report ng **All years** | **View Attendance Summary** para sa chart; **View Attendance** para sa **All years** |
+| **Live Check-in** | **View People** kasama ang **View Attendance** o **Edit Attendance**. Kailangan ng **Edit Attendance** para sa paging, paglipat ng kuwarto, pagwawasto ng uri, at emergency broadcast; kailangan ng **Edit Church Settings** ang tab na **Stations** |
 | **Enter headcount** | **Edit Attendance** |
 | **Setup** | **Edit Services** |
 | **Kiosk** | **Edit Attendance** o **Edit Church Settings** |
@@ -75,6 +80,7 @@ Kung walang **View Attendance**, ang pahina ay nagpapakita lamang ng title nito 
 - [Tracking Attendance](tracking-attendance.md) -- tingnan ang mga trend at i-filter ang mga report
 - [Headcount Entry & Trend](headcount-entry.md) -- magtala at mag-chart ng kabuuang bilang nang walang pinangalanang roster
 - [Check-In](check-in.md) -- mag-set up ng self check-in para sa mga serbisyo
+- [Live Check-in](live-check-in.md) -- pagbabantay sa mga kuwarto, sundo, at station habang may serbisyo
 - [Check-In Safety](checkin-safety.md) -- kapasidad ng kuwarto, ratio ng boluntaryo, mga taong susundo, at paging
 - [Check-In Label Designer](labels.md) -- idisenyo ang mga nametag at pickup slip na iniimprenta sa check-in
 

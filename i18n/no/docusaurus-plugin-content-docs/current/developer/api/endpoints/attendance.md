@@ -95,6 +95,7 @@ Tilbyr skrivebeskyttede aggregerte visninger av oppmøtedata for rapportering og
 | GET | `/groups?serviceId=&week=` | JWT | Attendance.View | Last inn gruppeoppmøte for en tjeneste i en gitt uke |
 | GET | `/groupsummary?weeks=` | JWT | Attendance.View Summary | Oppsummering av oppmøte per gruppe for økter datert i de siste `weeks` ukene (standard 13, minimum 1): `[{ groupId, sessionCount, totalVisits, averageAttendance, lastSessionDate }]`. `averageAttendance` er besøk per økt, avrundet til én desimal. Grupper uten økt i perioden utelates |
 | GET | `/sessionStatus?serviceTimeId=&date=` | JWT | Attendance.View | For hver gruppe tildelt tjenestetiden, returner `{ groupId, sessionId, attendanceCount }` for den datoen (`date` er `YYYY-MM-DD`; `sessionId` er null når gruppen ikke har en økt). Driver B1Admin sin **Hvem mangler fortsatt oppmøte**-dialog |
+| GET | `/engagement?start=&end=` | JWT | Attendance.View og People.View | Engasjementsoppsummering for et datointervall (`start`/`end` er `YYYY-MM-DD`, begge inkludert), sammenlignet med en like lang periode rett før. Returnerer `{ dates, people, groups, ministries, hasServing, households: { first, returned }, weeks }`. Frivilligdata (`ministries`, og hver persons `volunteer`-flagg) fylles bare ut når den som kaller også har Plans.Edit; ellers er `hasServing` `false` og `volunteer` `null`. En manglende eller ugyldig dato, eller et intervall utenfor 1–366 dager, gir `400`; manglende tillatelser gir `403`. Støtter B1Admins fane **Engagement** |
 | GET | `/search?campusId=&serviceId=&serviceTimeId=&groupId=&startDate=&endDate=` | JWT | Attendance.View | Søk i oppmøteposter med filtre (campus, tjeneste, tjenestetid, gruppe, datoområde) |
 
 ### Eksempel: Oppmøtetrend
@@ -131,6 +132,8 @@ Basissti: `/attendance/visits`
 
 Administrerer individuelle besøksposter (en person som deltar på en bestemt dato) og tilbyr innsjekkingsarbeidsflyten.
 
+En B1Checkin-nettbrett registrert som administrert stasjon autentiserer med en `b1s_`-stasjonsnøkkel i stedet for en bruker-JWT (se [Administrerte innsjekkingsstasjoner](../../architecture/check-ins.md#managed-check-in-stations)). En stasjonsnøkkel godtas bare på kioskrutene som modusen tillater: `GET /checkin`, `/active`, `/code/:code` og `/availability`, og `POST /checkin` og `/checkout`. `/station`, `/move`, `/correct`, og rutene `/attendance/checkin/page` og `/broadcast` avviser den alltid.
+
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Attendance.View | List alle besøk. Filtrer med `?personId=` |
@@ -141,7 +144,11 @@ Administrerer individuelle besøksposter (en person som deltar på en bestemt da
 | GET | `/:id/guardians` | JWT | Attendance.Checkin or Attendance.Edit | De voksne i husstanden til besøkets person (husstandsmedlemmer hvis rolle ikke er `Child`): `[{ personId, name, mobilePhone }]`. Returnerer `[]` når besøket ikke finnes |
 | POST | `/` | JWT | Attendance.Edit | Opprett eller oppdater besøk |
 | POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit or Attendance.Checkin | Send inn innsjekkingsdata. Oppretter/oppdaterer besøk og besøksøkter, og fjerner utdaterte poster. Returnerer `{ streaks, securityCode }`: `streaks` kobler hver person-ID i `peopleIds` til antall sammenhengende uker vedkommende har deltatt, t.o.m. denne uken, og `securityCode` er den 4-tegns koden for denne batchen (en ny innsjekking beholder koden disse personene allerede har i dag, når forespørselen sender den tilbake) |
-| POST | `/checkout` | JWT | Attendance.Edit or Attendance.Checkin | Sjekk ut besøk. Body: `{ visitIds, checkedOutBy?, checkedOutById? }`. Setter `checkoutTime` til nå på hvert besøk og lagrer hvem som hentet dem, sender et `attendance.checkout`-webhook per besøk, og returnerer de oppdaterte besøkene. En tom `visitIds` returnerer `[]` |
+| GET | `/availability?serviceId=` | JWT eller stasjonsnøkkel | Attendance.Checkin eller Attendance.Edit | Rommenes status for hver gruppe planlagt til gudstjenestens tider: `[{ id, closed, full }]`. `full` er sann når gruppen har en kapasitet og dagens aktive innsjekkinger på tvers av alle gudstjenester når den. Romvelgeren på kiosken henter den hvert 30. sekund. `400` uten `serviceId` |
+| GET | `/station?serviceId=&date=` | JWT | Attendance.View eller Attendance.Edit | Live-tilsynsdata for én gudstjeneste på én dag (`date` er `YYYY-MM-DD`, standard i dag): `{ rooms, times, visits, date, today }`. Hvert rom er `{ id, name, times, closed, capacity, total, volunteers, minVolunteers, volunteerRatio }`, der `total` og `volunteers` teller dagens aktive innsjekkinger i gruppen på tvers av alle gudstjenester. `visits` inneholder hvert besøk for gudstjenesten den dagen, utsjekket eller ikke, nyeste først, med `id, personId, checkinTime, checkoutTime, checkedOutBy, checkinType` og deres `visitSessions`; sikkerhetskoder tas aldri med. Støtter B1Admins **Live Check-in**. `400` uten `serviceId` eller med en feilformet dato |
+| POST | `/correct` | JWT | Attendance.Edit | Endre innsjekkingstypen for et aktivt besøk fra i dag. Body: `{ visitId, personId, from, to }`, der `from` og `to` er ulike verdier av `member`, `guest` eller `volunteer` (et besøk uten type regnes som `member`). Returnerer `{ corrected: true }`. `409` når besøket ikke lenger er aktivt, eller typen ikke er `from` |
+| POST | `/move` | JWT | Attendance.Edit | Flytt et aktivt besøks økt til en annen gruppe på samme gudstjenestetid. Body: `{ personId, visitId, linkId, sessionId, groupId }` (`linkId` er visitSession-id-en). Kjører kapasitets- og forholdstallskontrollen bare for målet (advarsler om forholdstall i varselmodus blir ikke bekreftet, så de avviser flyttingen), og peker deretter visitSession-en om til målgruppens økt for i dag, og oppretter den om nødvendig. Besøket og dets sikkerhetskode endres ikke. Returnerer `{ moved: true }`. `400` når målgruppen ikke er planlagt til gudstjenestetiden; `409` når besøket er borte, personen allerede er i gruppen, eller kontrollen avviser |
+| POST | `/checkout` | JWT | Attendance.Edit eller Attendance.Checkin | Sjekk ut besøk. Body: `{ visitIds, checkedOutBy?, checkedOutById? }`. Setter `checkoutTime` til nå på hvert besøk og lagrer hvem som hentet dem (en `checkedOutBy` som starter med `OVERRIDE: ` kuttes til de første 210 tegnene og får tillegget ` [station <apiKeyId>]` eller ` [staff <userId>]`), sender et `attendance.checkout`-webhook per besøk, og returnerer de oppdaterte besøkene. En tom `visitIds` returnerer `[]` |
 | DELETE | `/:id` | JWT | Attendance.Edit | Slett et besøk |
 
 ### Eksempel: Innsjekkingsflyt
@@ -208,9 +215,9 @@ Administrerer forbindelsen mellom besøk og økter (hvilken spesifikk økt en pe
 | GET | `/:id` | JWT | Attendance.View | Hent en besøksøkt etter ID |
 | GET | `/download/:sessionId` | JWT | Attendance.View | Last ned oppmøte for en økt (returnerer personnavn med status tilstede/fraværende) |
 | POST | `/` | JWT | Attendance.Edit | Opprett eller oppdater besøksøkter |
-| POST | `/log` | JWT | Attendance.Edit or Group Leader | Hurtiglogg en persons oppmøte til en økt. Oppretter besøk automatisk ved behov. Gruppeledere kan logge oppmøte for sine egne grupper |
+| POST | `/log` | JWT | Attendance.Edit eller Group Leader | Hurtiglogg en persons oppmøte til en økt. Legger ikke til noe når personen allerede har en post for økten på noen av besøkene den dagen; ellers oppretter den besøk ved behov. Gruppeledere kan logge oppmøte for sine egne grupper |
 | DELETE | `/:id` | JWT | Attendance.Edit | Slett en besøksøkt etter ID |
-| DELETE | `/?personId=&sessionId=` | JWT | Attendance.Edit or Group Leader | Fjern en person fra en økt. Sletter besøksøkten og det overordnede besøket hvis ingen økter gjenstår. Gruppeledere kan fjerne oppmøte for sine egne grupper |
+| DELETE | `/?personId=&sessionId=` | JWT | Attendance.Edit eller Group Leader | Fjern en person fra en økt. Sletter alle besøksøkter personen har for den økten (duplikater inkludert) og alle besøk som står igjen uten økter. Gruppeledere kan fjerne oppmøte for sine egne grupper |
 
 ### Eksempel: Hurtiglogg oppmøte
 
@@ -262,7 +269,7 @@ Authorization: Bearer <token>
 
 Basissti: `/attendance/checkin`
 
-Støtterutiner for innsjekkingsstasjoner: kirkeinnstillingene en kiosk trenger, og tekstmeldinger til de voksne i innsjekkede personers husstander. Tekstmeldinger sendes via menighetens leverandør for tekstmeldinger til mobilnummeret til hver voksen i personens husstand (husstandsmedlemmer hvis rolle ikke er `Child`). Voksne uten mobilnummer, eller som har meldt seg av tekstmeldinger, hoppes over; et nummer som deles av flere voksne, får én melding, og én forespørsel når høyst 500 numre. Hver utsending lagres som en sendt tekstmelding med leveringslogg per mottaker. Se [Innsjekkinger](../../architecture/check-ins.md) for hvordan innsjekking henger sammen.
+Støtteruter for innsjekking: kirkeinnstillingene en kiosk trenger, og tekstmeldinger til de voksne i innsjekkede personers husstander. Tekstmeldinger kalles fra B1Admins **Live Check-in** (personsøk til forelder, nødkunngjøring); B1Checkin-kiosken sender ikke lenger tekstmeldinger, og stasjonsnøkler kan bare kalle `GET /settings`. Tekstmeldinger sendes via menighetens leverandør for tekstmeldinger til mobilnummeret til hver voksen i personens husstand (husstandsmedlemmer hvis rolle ikke er `Child`). Voksne uten mobilnummer, eller som har meldt seg av tekstmeldinger, hoppes over; et nummer som deles av flere voksne, får én melding, og én forespørsel når høyst 500 numre. Hver utsending lagres som en sendt tekstmelding med leveringslogg per mottaker. Se [Innsjekkinger](../../architecture/check-ins.md) for hvordan innsjekking henger sammen.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|

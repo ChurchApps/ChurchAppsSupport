@@ -22,6 +22,7 @@ B1 Admin आपके congregation, उपस्थिति और दान �
 
 ### उपस्थिति {#attendance}
 - **[उपस्थिति रिपोर्ट](./attendance-reports.md)** -- उपस्थिति रुझान और समूह उपस्थिति डेटा **Attendance** अनुभाग में मिलते हैं।
+- **[Engagement Report](./engagement-report.md)** -- एक अवधि की तुलना उससे पहले की अवधि से करें: पहली बार आए आगंतुक जो लौट आए, वे लोग जो उपस्थित होना बंद कर चुके हैं, और समूह व स्वयंसेवक भागीदारी। यह **Attendance > All years** के अंतर्गत **Engagement** टैब पर मिलती है।
 
 ### दान {#donations}
 - **[दान सारांश](./donation-summary.md)** -- दान के कुल योग और फ़ंड विवरण **Donations** अनुभाग में मिलते हैं।
@@ -44,7 +45,7 @@ B1 की अंतर्निहित रिपोर्ट **admin.b1.church
 | `/reports/donationSummary` | [Donation Summary](./donation-summary.md) -- fund के अनुसार giving कुल | Fund, तारीखें | View Donation Summaries |
 | `/reports/lapsedGivers` | [Lapsed Givers](../donations/donation-reports.md#lapsed-givers) -- जिन लोगों ने एक अवधि में दिया पर उसके बाद नहीं दिया | Period तारीखें | View Donations |
 
-उपस्थिति और giving रिपोर्ट उनके अपने अनुभागों (**Attendance > All years** और **Donations > Summary**) से भी पहुँची जा सकती हैं, और उन्हें चलाने का आम तरीका यही है।
+[Engagement Report](./engagement-report.md) की कोई अपनी पता-पंक्ति नहीं है; इसे **Attendance > All years > Engagement** से खोलें। उपस्थिति और दान रिपोर्ट उनके अपने अनुभागों (**Attendance > All years** और **Donations > Summary**) से भी पहुँची जा सकती हैं, और उन्हें चलाने का आम तरीका यही है।
 
 :::info
 रिपोर्ट का डेटा लगातार डेटा प्रविष्टि पर निर्भर करता है। सबसे सटीक परिणामों के लिए सुनिश्चित करें कि आपकी टीम [उपस्थिति ट्रैक कर रही है](../attendance/tracking-attendance.md), [दान दर्ज कर रही है](../donations/recording-donations.md), और [लोगों के रिकॉर्ड](../people/adding-people.md) अद्यतन रख रही है।

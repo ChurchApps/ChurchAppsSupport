@@ -39,7 +39,7 @@ Bevor die ersten Dateien ankommen, zeigt der Bildschirm **Loading schedule...** 
 
 ## Das Info-Panel
 
-Drücken Sie auf der Fernbedienung **Select**, um das Info-Panel zu öffnen. Es schließt sich nach etwa 8 Sekunden von selbst, oder Sie drücken **Back**, um es früher zu schließen. Das Panel zeigt:
+Drücken Sie auf der Fernbedienung **Back**, um das Info-Panel zu öffnen. Es schließt sich nach etwa 8 Sekunden von selbst, oder drücken Sie erneut **Back**, um es früher zu schließen. Das Panel zeigt:
 
 - **Oben rechts** - **Ready through** gefolgt von einem Datum, bis zu dem alles heruntergeladen ist, oder **Downloading**, solange noch Dateien eintreffen. Darunter **N of M files downloaded** und ein Fortschrittsbalken
 - **Unten links** - Der Name dessen, was gerade läuft (oder **Default loop**), **item X of Y** und **next:** der Titel und die Uhrzeit des nächsten Elements
@@ -61,7 +61,7 @@ Um nach dem Durchsuchen zum Zeitplan zurückzukehren, drücken Sie auf der Fernb
 
 | Fernbedienungstaste | Aktion |
 |---|---|
-| **Select** | Info-Panel öffnen |
+| **Select** (Mitte/OK) | Pausieren oder fortsetzen, wie **Play/Pause** |
 | **Play/Pause** (oder **Pause** / **Play**) | Pausieren oder fortsetzen (funktioniert sowohl mit kombinierten als auch mit getrennten Tasten Play/Pause auf Google-TV- und HDMI-CEC-Fernbedienungen). Während der Pause wird ein Play-Symbol angezeigt |
 | **Rechtspfeil** | Nächste Folie oder nächstes Video |
 | **Linkspfeil** | Vorherige Folie oder vorheriges Video |

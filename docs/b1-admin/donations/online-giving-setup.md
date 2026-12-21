@@ -149,7 +149,7 @@ Gifts you record by hand in a batch send no email; print a [receipt](recording-d
 
 Donors always see a checkbox on the giving form offering to cover the processing fee so your church receives the full amount: "I'll generously add ... to cover the transaction fees so you can keep 100% of my donation." To make covering the fee *required* instead of optional, go to **Settings > Giving**, click edit, and turn on the **Transaction Fee** switch next to your keys (its help text reads "Automatically forces users to cover the transaction fees"). The form then shows "Transaction fees of ... are applied." and the fee is always added to the total.
 
-The rates used to work out the fee are under **Fees & statements**: **Flat Rate [ Credit Card ]** and **Transaction Fee [ Credit Card ]** for cards, and for Stripe bank (ACH) gifts in US dollars **Flat Rate [ ACH ]** (a percentage) and **Hard limit [ ACH ]**. They start on your provider's standard rates; change them if your negotiated rates differ, then click **Save**. Every field is described in the [Giving Settings Reference](giving-settings.md#processing-fee-rates).
+The rates used to work out the fee are under **Fees & statements**: **Flat Rate [ Credit Card ]** and **Transaction Fee [ Credit Card ]** for cards, for Stripe bank (ACH) gifts in US dollars **Flat Rate [ ACH ]** (a percentage) and **Hard limit [ ACH ]**, and for Kingdom Funding bank gifts **Flat Rate [ Kingdom Funding ACH ]** and **Transaction Fee [ Kingdom Funding ACH ]** (left empty, bank gifts use the card rates). They start on your provider's standard rates; change them if your negotiated rates differ, then click **Save**. Every field is described in the [Giving Settings Reference](giving-settings.md#processing-fee-rates).
 
 :::tip
 After setup, make a small test donation to confirm everything is working before announcing online giving to your congregation.
@@ -171,7 +171,7 @@ Kingdom Funding integration is currently in beta. Contact your B1 account repres
 6. Enter the **Webhook Key** (the webhook signing secret from the Kingdom Funding control panel), and copy the webhook URL shown under the provider into your Kingdom Funding settings so Kingdom Funding can notify B1 of completed transactions. Turn on both successful and failed transaction events, so declined recurring gifts show up under [Failed Gifts](failed-gifts.md).
 7. Click **Save**.
 
-Once connected, members will see a card/bank toggle on the donation page and can give by credit card or ACH transfer. If a gift ever shows in Kingdom Funding but not in B1, use [Import Missing Gifts](stripe-import.md) to bring it in.
+Once connected, members will see a card/bank toggle on the donation page and can give by credit card or ACH transfer. Bank gifts can carry a different processing fee than card gifts; see [Kingdom Funding Bank (ACH) Fees](giving-settings.md#kingdom-funding-ach-fees). If a gift ever shows in Kingdom Funding but not in B1, use [Import Missing Gifts](stripe-import.md) to bring it in.
 
 ## PayPal and Venmo Buttons
 

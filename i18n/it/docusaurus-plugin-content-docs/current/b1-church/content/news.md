@@ -28,7 +28,7 @@ Quando Notizie è attiva e c'è almeno un articolo, in cima alla [Dashboard Home
 - Tocca una scheda per leggere l'intero articolo in un foglio che scorre sopra la Home -- la foto, l'autore e la data, e il testo completo. Chiudi il foglio per tornare dov'eri.
 - Tocca **Tutte le notizie** nell'intestazione della sezione per aprire la schermata Notizie.
 
-Se la tua chiesa ha scelto una sola categoria del blog per Notizie, qui e nella schermata Notizie compaiono solo gli articoli di quella categoria; gli altri restano sul blog del sito web.
+Se la tua chiesa ha scelto alcune categorie del blog per Notizie, qui e nella schermata Notizie compaiono solo gli articoli di quelle categorie; gli altri restano sul blog del sito web.
 
 ## La schermata Notizie {#the-news-screen}
 
@@ -50,4 +50,4 @@ Notizie è lo stesso contenuto del blog della tua chiesa, solo consegnato dentro
 
 - [Blog](./blog.md) -- Gli stessi articoli sul sito web della chiesa, con categorie, tag e RSS
 - [Navigare in B1App](../getting-started/navigating.md#home) -- Ogni sezione della Dashboard Home
-- [Impostazioni dell'app mobile (B1 Admin)](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- Come la tua chiesa attiva Notizie e sceglie una categoria
+- [Impostazioni dell'app mobile (B1 Admin)](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- Come la tua chiesa attiva Notizie e sceglie le sue categorie

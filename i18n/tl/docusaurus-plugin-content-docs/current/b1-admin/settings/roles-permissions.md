@@ -124,6 +124,8 @@ Ang account na nag-sign in sa isang [B1 Checkin](../../b1-checkin/getting-starte
 
 Hindi na ibinibigay ang Checkin sa pamamagitan ng row na **(Everyone)**. Ang pagiging nasa tungkuling may ibang pahintulot ay hindi nagbibigay ng karapatang magpatakbo ng kiosk; idagdag ang **Checkin** sa tungkulin gaya ng "Check-In Volunteers" at ilagay doon ang mga kiosk account.
 
+Ang staff na nagbabantay ng check-in mula sa [Live Check-in](../attendance/live-check-in.md) ay nangangailangan ng **View People** kasama ang **View Attendance** o **Edit Attendance**; ang pagtawag sa magulang, paglipat ng kuwarto, pagwawasto ng uri ng check-in, at emergency broadcast ay nangangailangan ng **Edit Attendance**. Ang pagrerehistro at pamamahala ng check-in station sa tab na **Stations** ay nangangailangan ng **Edit Church Settings**.
+
 :::warning
 May buong access ang **Domain Admins** sa lahat ng bahagi ng ChurchApps account mo. Hindi mababago o mapaghihigpitan ang kanilang mga pahintulot. Gamitin lamang ang tungkuling ito para sa pinakapinagkakatiwalaan mong administrador.
 :::

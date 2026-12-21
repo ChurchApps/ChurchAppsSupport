@@ -51,7 +51,9 @@ Una sala atenuada aún se puede elegir: al tocarla, la aplicación pregunta **¿
 
 ## Salas Cerradas
 
-Una sala que el personal ha cerrado en B1 Admin muestra una insignia roja **Cerrada** y se atenúa. Al tocarla, la aplicación pregunta **¿Nursery está cerrada para el registro de entrada? ¿Registrar de todos modos?** Toca **Registrar de todos modos** solo si un miembro del personal te lo indica; de lo contrario, toca **Cancelar** y elige una sala abierta. Incluso si continúas, el servidor puede rechazar el registro si la sala está llena o cerrada; consulta [Salas llenas y proporciones de voluntarios](./completing-checkin.md#full-rooms-and-volunteer-ratios).
+Mientras eliges, el quiosco consulta el estado de cada sala con el servidor cada 30 segundos aproximadamente. Una sala abierta muestra una insignia verde **Open**, o una insignia roja **Full** cuando ha alcanzado su [aforo](../../b1-admin/attendance/checkin-safety.md#room-capacity-and-closing-a-room). Puedes tocar una sala llena, pero el servidor rechaza el registro en ella, así que elige otra.
+
+Una sala que el personal ha cerrado en B1 Admin muestra una insignia roja **Closed** y se atenúa. Cerrar una sala en B1 Admin se refleja en el quiosco en unos 30 segundos, sin volver a elegir el servicio. Al tocarla, la aplicación pregunta **Nursery is closed for check-in -- check in anyway?** Toca **Check In Anyway** solo si un miembro del personal te lo indica; si no, toca **Cancel** y elige una sala abierta. Aunque continúes, el servidor puede rechazar el registro si la sala está llena o cerrada; consulta [Salas llenas y proporciones de voluntarios](./completing-checkin.md#full-rooms-and-volunteer-ratios).
 
 ## Elegir Ningún Grupo
 

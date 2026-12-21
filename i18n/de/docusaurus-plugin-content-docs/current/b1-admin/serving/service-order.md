@@ -57,7 +57,7 @@ Sie können Lieder direkt aus Ihrer Bibliothek [Lieder](./songs.md) hinzufügen.
 
 ### Aus einem früheren Plan kopieren
 
-Um eine bereits erstellte Gottesdienstordnung wiederzuverwenden, klicken Sie auf der Seite **Gottesdienstordnung** auf **Aus vorherigem Plan kopieren**, wählen Sie einen früheren Plan im selben Dienstbereich und klicken Sie auf **Kopieren**. Dessen Abschnitte und Punkte werden nach den bereits vorhandenen Punkten dieses Plans eingefügt; der frühere Plan bleibt unverändert.
+Um eine bereits erstellte Gottesdienstordnung wiederzuverwenden, klicken Sie auf der Seite **Gottesdienstordnung** auf **Aus vorherigem Plan kopieren**, wählen Sie einen früheren Plan im selben Dienstbereich und klicken Sie auf **Kopieren**. Vor dem Kopieren listet der Dialog die Abschnitte und Punkte des früheren Plans auf, damit Sie prüfen können, ob Sie den richtigen gewählt haben. Positionen und Gottesdienstzeiten werden nur übernommen, wenn ihr Name genau einer Position oder Gottesdienstzeit in diesem Plan entspricht; alle anderen stehen orange unter **Unmatched**, und Sie müssen sie bei den kopierten Punkten selbst festlegen. Dessen Abschnitte und Punkte werden nach den bereits vorhandenen Punkten dieses Plans eingefügt; der frühere Plan bleibt unverändert.
 
 ### Mehrere Punkte von einem externen Anbieter importieren {#importing-multiple-items-from-an-external-provider}
 
@@ -113,6 +113,19 @@ Klicken Sie auf **Schließen**, um zur Gottesdienstordnung zurückzukehren. Dies
 
 Ziehen Sie Punkte am Griff links neben jeder Zeile, um die Reihenfolge zu ändern – legen Sie sie auf die blaue Linie, wo der Punkt landen soll, oder auf eine Abschnittsüberschrift, um ihn in diesen Abschnitt zu verschieben. Die Abfolge auf dem Bildschirm ist die Reihenfolge, der Ihr Team im Gottesdienst folgt.
 
+Wenn Sie versehentlich etwas verschieben oder ändern, klicken Sie neben der Überschrift **Order of Service** auf **Undo**, um die Reihenfolge in den Zustand vor Ihrer letzten Änderung zurückzusetzen. Hat jemand anders denselben Punkt geändert, während Sie die Seite geöffnet hatten, zeigt B1 „This item changed. Review the refreshed order before editing.“ an und lädt die Reihenfolge neu, statt seine Änderung zu überschreiben.
+
+### Schnellbearbeitung {#quick-edit}
+
+Um kleine Änderungen vorzunehmen, ohne den vollständigen Bearbeitungsdialog zu öffnen, klicken Sie auf die Länge eines Punktes (rechts in der Zeile unterstrichen mit Punkten dargestellt). Unter dem Punkt öffnet sich eine Leiste mit:
+
+- **Minutes** und **Seconds** – die Länge des Punktes.
+- **Default position** – die [Position, die mit dem Punkt verknüpft ist](#linking-an-item-to-a-position), oder **—** für keine.
+- **Key** – bei einem Lied zu einer anderen Tonart desselben Arrangements wechseln.
+- **Insert below**, **Move up** und **Move down** – fügen Sie einen Punkt nach diesem ein oder verschieben Sie ihn um eine Position, ohne zu ziehen (praktisch auf einem Telefon).
+
+Klicken Sie auf **Save**, um Ihre Änderungen zu behalten, oder auf **Cancel** (oder drücken Sie Esc), um die Leiste zu schließen.
+
 ## Einen Lektionsabschnitt bearbeiten {#editing-a-lesson-section}
 
 Lektions- und Lehrplanabschnitte (zum Beispiel „Große Gruppe“ oder „Engage 1“) enthalten eigene Skriptzeilen, Folien und Videos. Um deren Inhalt zu ändern, klicken Sie in der Gottesdienstordnung auf den Abschnitt. Der Abschnitt öffnet sich und zeigt alles darin: Gesprochene und Anleitungszeilen erscheinen als vollständiger Text mit der Kennzeichnung **Sagen**, **Tun** oder **Hinweis**, Folien und Videos erscheinen mit einer Vorschau.
@@ -131,6 +144,7 @@ Freiwillige, die einem Punkt zugewiesen sind, erscheinen neben ihm in der Gottes
 
 Jeder Punkt und jeder Abschnitt zeigt an, wie lange er dauert und wann er beginnt:
 
+- Neben der Überschrift **Order of Service** zeigt B1 die Gesamtlänge der Ordnung und für die gewählte Gottesdienstzeit die Uhrzeit, zu der sie **Ends at** endet. Hat die Gottesdienstzeit eine Endzeit, sehen Sie außerdem, wie viel Zeit **remaining** übrig ist oder, in Rot, wie weit die Ordnung **over** die Zeit läuft.
 - Hat der Plan Gottesdienstzeiten, erscheint oberhalb der Gottesdienstordnung eine Liste **Ansicht für**. Ist eine Gottesdienstzeit ausgewählt (die erste wird automatisch gewählt), zeigt die linke Leiste die tatsächliche **Uhrzeit**, zu der jeder Punkt in diesem Gottesdienst beginnt (zum Beispiel 9:14 Uhr). Wählen Sie **Laufzeiten**, um stattdessen die verstrichene Zeit ab Beginn des Gottesdienstes zu sehen; das zeigt die Leiste auch dann, wenn der Plan keine Gottesdienstzeiten hat.
 - Abschnittskopfzeilen summieren die Laufzeit aller darin enthaltenen Punkte.
 - Lieder und eigene Punkte fließen in diesen Zeitplan ein, sobald Sie im Bearbeitungsbildschirm des Punkts **Minuten**/**Sekunden** eingeben.
@@ -169,7 +183,7 @@ Hat Ihr Plan mehr als eine Gottesdienstzeit (zum Beispiel einen Gottesdienst um 
 4. Entfernen Sie den Haken bei jedem Gottesdienst, in dem der Punkt übersprungen werden soll.
 5. Klicken Sie auf **Speichern**.
 
-Standardmäßig ist jeder Punkt in jedem Gottesdienst enthalten. Beim Drucken des Plans erhält jeder Gottesdienst eine eigene Zeitspalte, und ein Punkt, der aus einem Gottesdienst ausgelassen wurde, zeigt in dieser Spalte einen Strich statt einer Startzeit.
+Standardmäßig ist jeder Punkt in jedem Gottesdienst enthalten. Ein Punkt, der in einigen Gottesdiensten fehlt, zeigt in seiner Zeile einen Chip, etwa **9:00 AM only**, oder **Excluded from all services**, wenn alle Kästchen leer sind, und die Laufzeiten für jeden Gottesdienst überspringen ihn. Beim Drucken des Plans erhält jeder Gottesdienst eine eigene Zeitspalte, und ein Punkt, der aus einem Gottesdienst ausgelassen wurde, zeigt in dieser Spalte einen Strich statt einer Startzeit.
 
 :::tip
 Der Bereich **In Gottesdienste aufnehmen** erscheint nur, wenn der Plan mehr als eine Gottesdienstzeit hat. Sehen Sie nur einen Gottesdienst, klicken Sie zuerst auf der Planseite unter **Zeiten** auf **Zeit hinzufügen**, um weitere Gottesdienste anzulegen.

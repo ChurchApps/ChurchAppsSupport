@@ -52,7 +52,7 @@ Après une connexion réussie, l'écran **Sélectionner une église** répertori
 - Si votre compte est lié à **plusieurs églises**, touchez l'église que ce kiosque doit desservir. Lorsqu'il y a plus de huit églises, une zone **Rechercher** apparaît au-dessus de la liste pour filtrer par nom.
 - Si **aucune église** ne convient, l'écran affiche **Aucun accès à l'enregistrement** -- *Votre compte a besoin de l'autorisation Checkin pour utiliser ce kiosque. Demandez à l'administrateur de votre église de l'ajouter à l'un de vos rôles.* Touchez **Déconnexion**, faites ajouter l'autorisation, puis reconnectez-vous.
 
-Une fois l'église sélectionnée, l'application charge le logo et les paramètres d'apparence de cette église et ouvre l'[écran des services](../check-in/selecting-service.md). Le logo de votre église apparaît dans l'en-tête de tous les écrans suivants ; voir [Affichage du kiosque, écran de veille et langue](./kiosk-display.md).
+Une fois l'église sélectionnée, l'application charge le logo et les paramètres d'apparence de cette église. Si cette tablette n'a pas encore de NIP de borne, l'écran **Définir le NIP d'administration** vous demande de créer un NIP de 4 à 6 chiffres (voir [Protéger la borne par un NIP](./admin-settings.md#protecting-the-kiosk-with-a-pin)). L'application ouvre ensuite l'[écran des services](../check-in/selecting-service.md). Le logo de votre église apparaît dans l'en-tête de tous les écrans suivants ; voir [Affichage du kiosque, écran de veille et langue](./kiosk-display.md).
 
 Si le chargement de l'église échoue, le message **Impossible de charger les services.** apparaît ; vérifiez la connexion et touchez de nouveau l'église.
 
@@ -61,9 +61,11 @@ Si le chargement de l'église échoue, le message **Impossible de charger les se
 Après la première connexion réussie, l'application conserve sur la tablette un jeton de connexion sécurisé ainsi que l'église sélectionnée. Elle ne stocke pas votre mot de passe. Lors des lancements suivants, l'écran de démarrage affiche sa progression -- **Recherche de mises à jour...**, **Connexion...**, **Chargement des données de l'église...** -- puis :
 
 - Vous reconnecte avec le jeton enregistré.
-- Restaure l'église enregistrée et vous mène directement à l'**écran des services**.
+- Restaure l'église enregistrée et vous mène directement à l'**écran des services** (ou d'abord à **Définir le NIP d'administration** si la tablette n'a pas de NIP).
 - Revient à l'écran de **sélection de l'église** si vous vous êtes déjà connecté sans jamais choisir d'église.
 - Revient à l'**écran de connexion** si la connexion enregistrée n'est plus valide ou si la tablette n'a pas de connexion. Une fois la connexion rétablie, fermer et rouvrir l'application vous reconnecte généralement sans rien ressaisir.
+
+Une tablette [enregistrée comme poste géré](./admin-settings.md#registering-a-managed-station) se connecte avec l'enregistrement de son poste au lieu d'un compte du personnel. Si le poste a été révoqué dans B1 Admin, l'application s'ouvre sur l'écran de connexion ; connectez-vous avec un compte du personnel et enregistrez de nouveau la tablette si elle doit continuer à fonctionner comme poste.
 
 :::tip
 Comme le kiosque se connecte automatiquement, vous n'avez besoin de saisir vos identifiants qu'une seule fois lors de la configuration initiale. Ensuite, il suffit d'allumer la tablette pour qu'elle soit prête à l'emploi.
@@ -71,7 +73,7 @@ Comme le kiosque se connecte automatiquement, vous n'avez besoin de saisir vos i
 
 ## Paramètres d'administration
 
-Les paramètres d'administration sont cachés derrière le logo d'en-tête : touchez le **logo de l'église sept fois** de suite, rapidement, et saisissez le NIP du kiosque s'il est défini. Vous pouvez alors changer de service ou d'imprimante, définir le NIP, passer en mode station avec personnel, commencer par le scanner, envoyer une diffusion d'urgence ou vous déconnecter. Consultez [Paramètres d'administration et NIP du kiosque](./admin-settings.md) pour toutes les options.
+Les paramètres d'administration sont cachés derrière le logo de l'en-tête : touchez le **logo de l'église sept fois** de suite, rapidement, et saisissez le NIP du kiosque s'il est défini. Vous pouvez alors choisir le mode de poste (Enregistrement libre-service, Enregistrement assisté ou Sortie), changer le service ou l'imprimante, lancer les diagnostics du poste, modifier le NIP, choisir la caméra du scanneur, commencer par le scanneur, enregistrer la tablette comme poste géré ou vous déconnecter. Consultez [Paramètres d'administration et NIP du kiosque](./admin-settings.md) pour toutes les options.
 
 :::warning
 La déconnexion efface la connexion enregistrée, la sélection de l'église et le NIP du kiosque. Vous devrez ressaisir votre courriel et votre mot de passe pour utiliser de nouveau le kiosque. Ne vous déconnectez que lorsque vous devez changer de compte ou reconfigurer le kiosque.

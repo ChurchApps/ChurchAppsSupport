@@ -16,7 +16,7 @@ Ang Website Pages view ang sentro mo para gumawa, mag-edit, at mag-ayos ng lahat
 
 - Kumpletuhin ang [Initial Setup](./initial-setup.md) para ma-configure ang iyong domain at mga pangunahing setting ng site
 - Ihanda ang iyong nilalaman at mga larawan. Gamitin muna ang [Files](./files.md) manager para mag-upload ng mga media asset.
-- Gumamit ng computer o tablet. Kailangan ng Website Pages view at ng page editor ng screen na hindi bababa sa humigit-kumulang 880 pixels ang lapad; sa telepono, makakakita ka ng mensaheng nagsasabing lumipat sa mas malaking screen.
+- Ang computer o tablet ang pinakamadali, pero gumagana rin ang Website Pages view at ang [page editor](./page-editor.md) sa telepono. Sa makitid na screen, nagiging patong-patong ang listahan ng pahina para sa detalye ng bawat pahina at sa mga link nitong **Edit Content** at **Page Settings**.
 
 </div>
 
@@ -126,7 +126,7 @@ Maaari kang magdagdag ng [forms](../forms/creating-forms.md) sa iyong mga pahina
 Kung binubuo mo ang iyong site mula sa simula, maaari mo itong simulan gamit ang **Site Template** sa halip na gumawa ng mga pahina nang isa-isa. Ang site template ay lumilikha ng hanay ng mga paunang-gawang pahina -- home, about, visit, connect -- na may placeholder na nilalaman at mga navigation link na nakakabit na.
 
 1. Sa Pages screen, i-click ang button na **Start From a Template** (katabi ng button na **Add Page**).
-2. I-click ang isang template (**Classic**, **Simple**, **Modern**, **Visitor Focused**, **Community**, **Media First**, o **Heritage**) para makita ang preview ng mga pahina nito at ng mga navigation link na idinadagdag nito.
+2. I-click ang isang template (isa sa anim na website collection -- **Harbor**, **Hearth**, **Grove**, **Signal**, **Commons**, o **Chapel** -- o **Classic**, **Simple**, **Modern**, **Visitor Focused**, **Community**, **Media First**, o **Heritage**) para makita ang preview ng mga pahina nito sa desktop o telepono at ang mga navigation link na idinadagdag nito.
 3. I-click ang **Create Site**. Ang mga pahinang wala pa ay malilikha at idadagdag sa iyong navigation; ang mga pahinang mayroon ka na ay mamarkahang **Already exists** at iiwang gaya ng mga ito. Bubukas ang unang bagong pahina para masuri mo ito.
 
 Tingnan ang [Site Templates and AI Pages](./site-templates.md) para sa ginagawa ng bawat template at kung paano nito tinatrato ang iyong mga kulay at font. Pagkatapos maglapat ng template, buksan ang bawat pahina sa [page editor](./page-editor.md) para palitan ang placeholder na teksto at mga larawan ng tunay na nilalaman ng iyong simbahan.

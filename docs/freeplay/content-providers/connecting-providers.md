@@ -41,7 +41,7 @@ How you connect depends on the provider:
 |---|---|
 | **Lessons.church**, **Bible Project**, **Jesus Film Project** | No sign-in. Connects as soon as you select the card |
 | **SignPresenter**, **B1.Church** | Scan a QR code or visit a web address, then enter a short code shown on the TV |
-| **Dropbox**, **OneDrive**, **GO! Curriculum** | Scan a QR code and sign in to your account on your phone. No code to type |
+| **Dropbox**, **Google Drive**, **OneDrive**, **GO! Curriculum** | Scan a QR code and sign in to your account on your phone. No code to type |
 
 ## Connecting Without Authentication
 
@@ -67,11 +67,11 @@ When you connect **B1.Church**, the approval in B1 Admin can also assign a plan 
 
 ## Phone Sign-In (QR Code Only) {#phone-sign-in-qr-code-only}
 
-**Dropbox**, **OneDrive**, and **GO! Curriculum** use a QR-code sign-in with no code to type:
+**Dropbox**, **Google Drive**, **OneDrive**, and **GO! Curriculum** use a QR-code sign-in with no code to type:
 
 1. Select the provider card on the **Providers** screen
 2. FreePlay shows a **Connect to** screen with the provider's name and a QR code: **Scan the QR code with your phone to authorize access. Your TV will connect automatically once you approve.**
-3. Scan the QR code with your phone and sign in to your account with that provider (your Dropbox account, your Microsoft account for OneDrive, or your gocurriculum.com account for GO! Curriculum)
+3. Scan the QR code with your phone and sign in to your account with that provider (your Dropbox account, your Google account for Google Drive, your Microsoft account for OneDrive, or your gocurriculum.com account for GO! Curriculum)
 4. Approve access. The TV shows **Connecting...**, then **Connected!**, and opens the content browser
 
 **Code expires in N minutes** shows how long you have to finish signing in. If the sign-in is rejected or runs out, the screen explains what happened (for example **Authorization session expired. Please try again.**) and offers **Try Again**. Select **Cancel** to go back to the **Providers** screen.

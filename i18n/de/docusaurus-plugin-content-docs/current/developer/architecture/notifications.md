@@ -61,6 +61,8 @@ Für jeden Empfänger speichert sie eine Zeile in `notifications` und ruft `atte
 
 **Kartenzuweisungen.** Wenn eine Workflow-Karte eine neue zuständige Person erhält, übergibt `WorkflowHelper` eine `emailImmediate`-Nachricht mit einer gerenderten E-Mail „Karte zugewiesen“, sodass nicht auf die Zusammenfassung gewartet wird. Die Einstellungen `tasks` der Person gelten weiterhin. Kann die E-Mail nicht erstellt werden, wird stattdessen die einfache Benachrichtigung verschickt.
 
+**Anfragen an Genehmigungsgruppen.** Eine neue offene Aufgabe `directoryUpdate`, die über `POST /doing/tasks?type=directoryUpdate` gespeichert wird, ruft `DirectoryUpdateHelper.notifyReviewers` auf. Diese benachrichtigt alle Mitglieder der Gruppe `directoryApprovalGroupId` der Gemeinde außer dem Ersteller der Aufgabe, mit `emailImmediate` und dem festen Text „Eine Profiländerung wartet auf Ihre Prüfung.“ (niemals der vom Mitglied angegebene Aufgabentitel, sonst würde dieser zum E-Mail-Betreff) und einem Link zu `/serving/tasks/:id` in B1Admin. Pro Speichervorgang wird eine Benachrichtigung versendet, und keine, wenn das einreichende Mitglied bereits eine offene Aufgabe `directoryUpdate` über sich selbst hat. Fotoaufgaben, die aus einer SSO-Anmeldung entstehen (`sso.photoSubmitted`), benachrichtigen nicht. Anträge auf Kontolöschung benachrichtigen dieselbe Gruppe über `AccountDeletionHelper.notifyReviewers`.
+
 ## Kanalleiter bei der Eskalation {#channel-escalation-chain}
 
 Die Zustellung beginnt auf einer Stufe (standardmäßig 0, bei Erinnerungen oder expliziten Versänden höher) und geht nur dann zum nächsten Kanal weiter, wenn der vorherige nicht erfolgreich war. Jede Stufe wird von `PreferenceGateHelper` geprüft, bevor etwas versucht wird.

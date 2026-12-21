@@ -15,7 +15,7 @@ Les blocs sont des éléments de contenu de site web que vous créez une fois et
 <h4>Avant de commencer</h4>
 
 - Vous avez besoin de l'autorisation de modifier le contenu du site web
-- Utilisez un ordinateur ou une tablette ; l'éditeur de blocs est le même éditeur plein écran que celui des pages
+- L'éditeur de blocs est le même éditeur plein écran que pour les pages, donc un ordinateur ou une tablette est le plus pratique, bien qu'il fonctionne aussi sur un téléphone
 
 </div>
 

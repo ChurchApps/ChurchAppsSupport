@@ -80,7 +80,7 @@ Hvis gavene du har gitt er registrert i mer enn én valuta, omregnes totalen for
 Gaver behandles trygt av betalingsleverandøren menigheten din er koblet til. Hva du kan betale med, avhenger av leverandøren:
 
 - **Stripe** -- kreditt- eller debetkort (inkludert Apple Pay og Google Pay for engangsgaver), eller bankkonto (ACH i USA, forhåndsautorisert debet i Canada).
-- **Kingdom Funding** -- kreditt- eller debetkort, eller bankkonto (ACH), valgt med bryteren **Card** / **Bank (ACH)**.
+- **Kingdom Funding** -- kreditt- eller debetkort, eller bankkonto (ACH), valgt med bryteren **Card** / **Bank (ACH)**. Menigheten din kan sette et annet behandlingsgebyr for banktransaksjoner, så gebyret du tilbys å dekke, oppdateres når du bytter mellom **Card** og **Bank (ACH)**.
 - **Paystack** (menigheter i Afrika) -- lokale kort, mobilbetaling og banktransfer, i din lokale valuta; betalingen fullføres i et sikkert Paystack-vindu.
 - **PayPal og Venmo** -- menigheter som allerede hadde PayPal satt opp, viser knapper for **PayPal** og **Venmo** over kortfeltene for engangsgaver. Faste gaver bruker kortfeltene.
 

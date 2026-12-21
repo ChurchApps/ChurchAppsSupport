@@ -1,6 +1,6 @@
 ---
 title: "Viewing Lessons"
-description: "Walk through a Lessons.church lesson page: the Start Lesson button, the venue picker, section links, role actions, media previews, downloads, print, and OLF export."
+description: "Walk through a Lessons.church lesson page: Play in browser, Find in FreePlay, Plan in B1, the venue picker, section links, role actions, media previews, downloads, print, and OLF export."
 ---
 
 # Viewing Lessons
@@ -31,28 +31,37 @@ You can also land on a lesson from [search](./searching.md), from a classroom's 
 
 ## The Lesson Header
 
-The top of the page shows the program and study as breadcrumb links, the lesson title, its description, and the lesson image. The **Start Lesson** button opens [Presenter Mode](../presenting/presenter-mode.md), a full-screen slideshow of the lesson's videos and slides for the classroom screen.
+The top of the page shows the program and study as breadcrumb links, the lesson title, and the lesson image, with the lesson's description below. Under the title is a row of buttons:
 
-## The Sidebar
+- **Find in FreePlay** -- Lists the names to select, in order, to find this lesson and teaching format in the FreePlay TV app. See [Playing Lessons on a TV](./index.md#playing-lessons-on-a-tv).
+- **Play in browser** -- Opens [Presenter Mode](../presenting/presenter-mode.md), a full-screen slideshow of the lesson's videos and slides for the classroom screen.
+- **Plan in B1** -- Opens a **Plan in B1 Admin** dialog with the program, study, lesson, and teaching format, and a reminder to pick this curriculum from Lessons.church under **Serving** in B1 Admin. **Copy details** copies that selection, **Open B1 Admin** opens your service plans, and **Scheduling instructions** links to [Scheduling Lessons](../../b1-admin/serving/scheduling-lessons.md).
+- **Copy link** -- Copies the lesson's address. If you've picked a teaching format other than the first, the link opens that format.
+- **Share to B1 Group** -- Builds a short message with the lesson's program, study, title, and format plus its link. Click **Copy message** and paste it into your group's chat in B1.
 
-The left column stays on screen as you scroll. From top to bottom:
+## The Toolbar and Sidebar
 
-- **Venue** -- A dropdown listing the lesson's venues (for example, **Preschool** and **Elementary**). Choosing one swaps the whole page, including the sections and downloads, to that age group's version.
-- **Share** and **Print** icons -- **Share** opens a menu whose **Export to OLF** item opens the lesson in the [Open Lesson Format Builder](../admin/open-lesson-tools.md) so you can save it as a JSON file. **Print** opens the [Print Preview](../presenting/volunteer-guides.md#printing-a-lesson) dialog.
-- **Sections** -- Links to each section of the venue. Click one to jump to it; the link for the section you are reading is highlighted.
+Above the sections, a toolbar shows the teaching format (venue). When the lesson has more than one, such as **Preschool** and **Elementary**, it's a dropdown; choosing one swaps the whole page, including the sections and downloads, to that version. The **Print** button opens the [Print Preview](../presenting/volunteer-guides.md#printing-a-lesson) dialog.
+
+The column on the right side of the page has, from top to bottom:
+
+- **Sections** -- Links to each section of the venue, shown when it has more than one. Click one to jump to it; the link for the section you are reading is highlighted.
 - **Downloads** -- The zip bundles and videos available for this venue. See [Downloads and Materials](../presenting/downloads.md).
 - **About** -- Information about the curriculum provider, when they supply it.
+- **Export to OLF** -- Opens the lesson in the [Open Lesson Format Builder](../admin/open-lesson-tools.md) so you can save it as a JSON file.
 
 ## Sections and Roles
 
-The main column shows the venue's **sections** in order (for example, "Opening," "Bible Story," "Activity," "Closing"). Each section card has the section name and, when the provider lists supplies, a **Materials:** line.
+The main column shows the venue's **sections** in order (for example, "Opening," "Bible Story," "Activity," "Closing"). Each section has its name and, when the provider lists supplies, a **Materials** line.
 
-Within a section the **actions** run in order. The provider assigns each action to a **role** (the leader, a helper, a small-group leader, or whatever the curriculum defines) and keeps one role's actions together, although the role names themselves are not printed on the page. Actions come in four styles:
+Within a section the **actions** run in order. The provider assigns each action to a **role** (the leader, a helper, a small-group leader, or whatever the curriculum defines), and the role's name appears above its actions. Actions come in four styles:
 
 - **Say** -- Script or talking points to read aloud, shown as speech bubbles.
 - **Do** -- Physical instructions or activities to perform, shown as a checklist.
 - **Note** -- Background information or tips for the volunteer, not read aloud.
-- **Play** -- A video or slide. It shows a thumbnail, the running time when known, and a title. Click it to preview: videos open in a **Preview Video** window, and images open in a **Slide Preview** window. Click **Close** to return to the lesson.
+- **Play** -- A video or slide. It shows a thumbnail, the running time when known, and a title. Click it to preview: videos open in a **Preview Video** window, and images open in a **Slide Preview** window. Click **Close** to return to the lesson. Other kinds of files open directly in the browser, and a play action whose file is missing shows its title as plain text.
+
+A lesson with a single section that is just one video or slide (plus any notes or script) shows that media larger, so it stands out.
 
 :::info
 Play actions use the same files that [Presenter Mode](../presenting/presenter-mode.md) shows full screen. Previewing them here is the quickest way to check a video before class.
@@ -62,9 +71,9 @@ Play actions use the same files that [Presenter Mode](../presenting/presenter-mo
 
 Many lessons support multiple **venues**, which represent different age groups such as Preschool, Elementary, or Pre-Teen. To switch:
 
-1. Open the **Venue** dropdown at the top of the sidebar.
+1. Open the teaching format dropdown in the toolbar above the sections.
 2. Choose a different venue name.
-3. The page updates to show the sections, scripts, media, and downloads for that age group.
+3. The page updates to show the sections, scripts, media, and downloads for that age group. The page's address changes too, so a copied link opens the same venue.
 
 :::tip
 If you teach multiple age groups, review each venue before your session so you can see how the content is adapted for different levels.
@@ -72,7 +81,7 @@ If you teach multiple age groups, review each venue before your session so you c
 
 ## Lessons from External Providers
 
-Lessons your church scheduled from an [external provider](./external-providers.md) open at an address starting with `lessons.church/external/` and use this same layout: header with **Start Lesson**, sidebar, and sections. Their Share and Print tools work the same way.
+Lessons your church scheduled from an [external provider](./external-providers.md) open at an address starting with `lessons.church/external/`. They still use the older lesson layout: a header with a **Start Lesson** button (the same Presenter Mode), and a left sidebar with a **Venue** dropdown, **Share** (with **Export to OLF**) and **Print** icons, section links, and downloads. They don't have the **Find in FreePlay**, **Plan in B1**, or copy buttons.
 
 ## Related Articles
 

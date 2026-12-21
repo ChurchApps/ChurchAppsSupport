@@ -133,12 +133,12 @@ Base path: `/content/pageHistory`
 
 Base path: `/content/posts`
 
-Blog posts are standalone rows: `title`, `slug` (unique per church), `excerpt`, `content` (markdown body), `authorId`, `photoUrl`, `publishDate`, `category`, and `tags`. A post is published once `publishDate` is set and in the past. Read endpoints enrich each post with `authorName` resolved from `authorId`. See [Website Builder Architecture](../../architecture/website-builder.md#blog).
+Blog posts are standalone rows: `title`, `slug` (unique per church), `excerpt`, `content` (markdown body), `authorId`, `photoUrl`, `publishDate`, `category`, and `tags`. `category` is trimmed when a post is saved. A post is published once `publishDate` is set and in the past. Read endpoints enrich each post with `authorName` resolved from `authorId`. See [Website Builder Architecture](../../architecture/website-builder.md#blog).
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | List published posts, paginated (max 50 per page) |
-| GET | `/public/:churchId/categories` | Public | — | Distinct categories across published posts |
+| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | List published posts, paginated (max 50 per page). Repeat `category` (`?category=A&category=B`, up to 50) to return posts in any of the listed categories; matching ignores leading and trailing spaces |
+| GET | `/public/:churchId/categories` | Public | — | Distinct categories across published posts, trimmed and sorted alphabetically |
 | GET | `/public/:churchId/slug/:slug` | Public | — | Get a published post by slug |
 | GET | `/rss/:churchId?siteUrl=` | Public | — | RSS 2.0 feed of published posts (links built as `{siteUrl}/blog/{slug}`) |
 | GET | `/:id` | JWT | — | Get a post by ID |

@@ -133,12 +133,12 @@ Percorso base: `/content/pageHistory`
 
 Percorso base: `/content/posts`
 
-Gli articoli del blog sono righe autonome: `title`, `slug` (univoco per chiesa), `excerpt`, `content` (corpo in markdown), `authorId`, `photoUrl`, `publishDate`, `category` e `tags`. Un articolo è pubblicato una volta impostato `publishDate` con una data passata. Gli endpoint di lettura arricchiscono ogni articolo con `authorName`, ricavato da `authorId`. Vedi [Architettura del website builder](../../architecture/website-builder.md#blog).
+Gli articoli del blog sono righe autonome: `title`, `slug` (univoco per chiesa), `excerpt`, `content` (corpo in markdown), `authorId`, `photoUrl`, `publishDate`, `category` e `tags`. `category` viene ripulito dagli spazi quando un articolo viene salvato. Un articolo è pubblicato una volta impostato `publishDate` con una data passata. Gli endpoint di lettura arricchiscono ogni articolo con `authorName`, ricavato da `authorId`. Vedi [Architettura del website builder](../../architecture/website-builder.md#blog).
 
 | Metodo | Percorso | Autenticazione | Permesso | Descrizione |
 |--------|----------|----------------|----------|-------------|
-| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | Elenca gli articoli pubblicati, con paginazione (massimo 50 per pagina) |
-| GET | `/public/:churchId/categories` | Public | — | Categorie distinte tra gli articoli pubblicati |
+| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Pubblico | — | Elenca gli articoli pubblicati, con paginazione (massimo 50 per pagina). Ripeti `category` (`?category=A&category=B`, fino a 50) per restituire gli articoli in una qualsiasi delle categorie elencate; la corrispondenza ignora gli spazi iniziali e finali |
+| GET | `/public/:churchId/categories` | Pubblico | — | Categorie distinte tra gli articoli pubblicati, ripulite dagli spazi e in ordine alfabetico |
 | GET | `/public/:churchId/slug/:slug` | Public | — | Ottiene un articolo pubblicato tramite slug |
 | GET | `/rss/:churchId?siteUrl=` | Public | — | Feed RSS 2.0 degli articoli pubblicati (i link sono costruiti come `{siteUrl}/blog/{slug}`) |
 | GET | `/:id` | JWT | — | Ottiene un articolo tramite ID |

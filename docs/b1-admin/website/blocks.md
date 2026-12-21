@@ -15,7 +15,7 @@ Blocks are pieces of website content you build once and reuse on as many pages a
 <h4>Before You Begin</h4>
 
 - You need permission to edit website content
-- Use a computer or tablet; the block editor is the same full-screen editor used for pages
+- The block editor is the same full-screen editor used for pages, so a computer or tablet is easiest, though it also works on a phone
 
 </div>
 

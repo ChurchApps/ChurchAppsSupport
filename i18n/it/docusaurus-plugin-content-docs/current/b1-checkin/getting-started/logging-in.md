@@ -52,7 +52,7 @@ Dopo un accesso riuscito, la schermata **Seleziona una chiesa** elenca le chiese
 - Se il tuo account è collegato a **più chiese**, tocca quella che vuoi che questo kiosk serva. Con più di otto chiese compare una casella **Cerca** sopra l'elenco per filtrare per nome.
 - Se **nessuna chiesa** è idonea, la schermata mostra **Nessun accesso al check-in** -- *Il tuo account ha bisogno dell'autorizzazione Check-in per usare questo kiosk. Chiedi all'amministratore della chiesa di aggiungerla a uno dei tuoi ruoli.* Tocca **Esci**, fai aggiungere l'autorizzazione e accedi di nuovo.
 
-Una volta selezionata la chiesa, l'app carica il logo e le impostazioni di aspetto di quella chiesa e apre la [schermata dei servizi](../check-in/selecting-service.md). Il logo della tua chiesa compare nell'intestazione in tutte le schermate successive; vedi [Schermo del kiosk, schermata di inattività e lingua](./kiosk-display.md).
+Una volta selezionata la chiesa, l'app carica il logo e le impostazioni di aspetto di quella chiesa. Se questo tablet non ha ancora un PIN del chiosco, la schermata **Imposta PIN amministratore** ti chiede di crearne uno di 4-6 cifre (vedi [Proteggere il chiosco con un PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin)). Poi l'app apre la [schermata dei servizi](../check-in/selecting-service.md). Il logo della tua chiesa compare nell'intestazione in tutte le schermate successive; vedi [Schermo del kiosk, schermata di inattività e lingua](./kiosk-display.md).
 
 Se il caricamento della chiesa non riesce, compare il messaggio **Impossibile caricare i servizi.**; controlla la connessione e tocca di nuovo la chiesa.
 
@@ -61,9 +61,11 @@ Se il caricamento della chiesa non riesce, compare il messaggio **Impossibile ca
 Dopo il primo accesso riuscito, l'app conserva sul tablet un token di accesso sicuro e la chiesa selezionata. Non memorizza la tua password. Alle aperture successive la schermata di avvio mostra l'avanzamento -- **Controllo degli aggiornamenti...**, **Accesso in corso...**, **Caricamento dei dati della chiesa...** -- e poi:
 
 - Ti riconnette automaticamente con il token salvato.
-- Ripristina la chiesa salvata e ti porta direttamente alla **schermata dei servizi**.
+- Ripristina la chiesa salvata e ti porta direttamente alla **schermata dei servizi** (oppure a **Imposta PIN amministratore** prima, se il tablet non ha un PIN).
 - Torna alla schermata di **selezione della chiesa** se avevi già effettuato l'accesso ma non avevi mai scelto una chiesa.
 - Torna alla **schermata di accesso** se l'accesso salvato non è più valido o il tablet non ha connessione. Quando la connessione torna, chiudere e riaprire l'app di solito ti riconnette senza doverti riscrivere nulla.
+
+Un tablet [registrato come postazione gestita](./admin-settings.md#registering-a-managed-station) accede con la propria registrazione di postazione invece che con un account dello staff. Se la postazione è stata revocata in B1 Admin, l'app si apre sulla schermata di accesso; accedi con un account dello staff e registra di nuovo il tablet se deve continuare a funzionare come postazione.
 
 :::tip
 Poiché il kiosk accede automaticamente, ti basta inserire le credenziali una sola volta durante la configurazione iniziale. Dopodiché, il tablet può essere acceso e sarà subito pronto all'uso.
@@ -71,7 +73,7 @@ Poiché il kiosk accede automaticamente, ti basta inserire le credenziali una so
 
 ## Impostazioni amministrative
 
-Le Impostazioni amministrative sono nascoste dietro il logo dell'intestazione: tocca il **logo della chiesa sette volte** in rapida successione e inserisci il PIN del kiosk se ne è stato impostato. Da lì puoi cambiare il servizio o la stampante, impostare il PIN, passare alla modalità postazione presidiata, avviare lo scanner, inviare una comunicazione di emergenza o disconnetterti. Vedi [Impostazioni di amministrazione e PIN del kiosk](./admin-settings.md) per ogni opzione.
+Le Impostazioni amministratore sono nascoste dietro il logo dell'intestazione: tocca il **logo della chiesa sette volte** in rapida successione e inserisci il PIN del chiosco se ne è stato impostato. Da lì puoi scegliere la modalità della postazione (Self Check-in, Check-in assistito o Check-out), cambiare il culto o la stampante, eseguire la diagnostica della postazione, cambiare il PIN, scegliere la fotocamera dello scanner, avviare lo scanner, registrare il tablet come postazione gestita o disconnetterti. Vedi [Impostazioni amministratore e PIN del kiosk](./admin-settings.md) per ogni opzione.
 
 :::warning
 Uscire cancella l'accesso salvato, la selezione della chiesa e il PIN del kiosk. Dovrai inserire di nuovo email e password per usare di nuovo il kiosk. Esci solo quando devi cambiare account o riconfigurare il kiosk.

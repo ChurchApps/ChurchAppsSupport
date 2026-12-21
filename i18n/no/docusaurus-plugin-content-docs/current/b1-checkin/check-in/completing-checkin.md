@@ -23,7 +23,7 @@ Når du har gjennomgått husstanden din og gjort nødvendige gruppetildelinger, 
 ## Slik sjekker du inn
 
 1. Fra **skjermbildet for gjennomgang av husstanden** trykker du på knappen **Check In** nederst på skjermen. Knappen viser hvor mange som er valgt, for eksempel **Check In -- 3**.
-2. Appen sender oppmøtedataene til serveren og viser trinnet **Done**: en grønn hake, **You're all set!**, **Have a great service.**, og bildene og fornavnene til alle som er sjekket inn.
+2. Appen sender oppmøtedataene til serveren og viser **Confirming check-in…** til serveren bekrefter dem. Deretter viser den trinnet **Done**: en grønn hake, **You're all set!**, **Have a great service.**, og bildene og fornavnene til alle som er sjekket inn.
 
 Det er alt som skal til. Familiens oppmøte er nå registrert.
 
@@ -43,7 +43,7 @@ Ingenting registreres mens en innsjekking avvises, så du kan bytte rom og prøv
 
 ## Utskrift av etiketter {#label-printing}
 
-Hvis en nettverksskriver er konfigurert, skriver appen automatisk ut etiketter etter innsjekking. Suksessskjermbildet viser **Printing your name tags...** mens det jobbes, og **Name tags printed** når etikettene er sendt til skriveren.
+Hvis en nettverksskriver er konfigurert, skriver appen automatisk ut etiketter når serveren har bekreftet innsjekkingen. Suksessskjermbildet viser **Printing your name tags...** mens det jobbes, og **Name tags printed** når etikettene er sendt til skriveren.
 
 - **Navneetiketter** skrives ut for hver person som er tildelt en gruppe der innstillingen **Print Nametag** er aktivert. Navneetiketter inneholder personens navn, gruppetildelingen og eventuell allergi- eller merknadsinformasjon som er registrert.
 - **Hentelapper for foreldre** skrives ut når en innsjekket person er i en gruppe der innstillingen **Parent Pickup** er aktivert. Personer som er innsjekket som **Volunteer**, hoppes over, så en barnepasser som tjenestegjør i et rom med henting av foreldre, får ikke en hentelapp. Hentelappen viser barna, gruppetildelingene deres og en unik **sikkerhetskode på 4 tegn**.
@@ -64,9 +64,11 @@ Hvis etikettene ikke skrives ut, åpner du administratorinnstillingene ved å tr
 
 Serveren teller hvor mange uker på rad hver person har deltatt i gudstjenesten. Når noen når et multiplum av fem -- 5, 10, 15 uker og så videre -- feirer suksessskjermbildet med konfetti og et banner **Weeks in a Row!**, og det står oppe litt lenger slik at familien ser det. Det trenger ingen oppsett; det skjer automatisk.
 
-## Hvis noe går galt
+## Hvis noe går galt {#if-something-goes-wrong}
 
-Hvis innsjekkingen eller utskriften av etiketter mislykkes – vanligvis fordi nettbrettet mistet tilkoblingen – viser suksessskjermbildet **Something didn't go through -- please see a volunteer.** og går tilbake til oppslagsskjermbildet. Ingenting er registrert for noen som ikke ble lagret, så slå opp familien igjen og sjekk dem inn en gang til; de som ble lagret, viser **Already checked in** på husstandsskjermbildet. Se [Feilsøking og oppførsel uten nett](../getting-started/troubleshooting.md).
+**Innsjekkingen kan ikke bekreftes.** Hvis kiosken mister tilkoblingen, eller serveren ikke svarer, viser den **Check-in unconfirmed** -- *Keep children with you. Ask staff to verify attendance before trying again.* -- og ingen etiketter skrives ut. Trykk på **Back to lookup** (kiosken går også dit av seg selv). Innsjekkingen kan være lagret eller ikke, så slå opp familien på nytt: de som ble lagret, viser **Already checked in** på husstandsskjermbildet. Sjekk bare inn de som mangler. Se [Feilsøking og oppførsel uten nett](../getting-started/troubleshooting.md).
+
+**Etikettene skrives ikke ut.** Hvis innsjekkingen ble lagret, men etikettene ikke kan sendes til skriveren, vises et vindu **Labels need attention**: *Check the printer before retrying. Some labels may have printed. Retrying sends the entire set again.* Trykk på **Retry printing** etter at du har fikset skriveren, eller **Continue without printing** for å fullføre uten etiketter – innsjekkingen forblir registrert uansett. Følg menighetens prosedyre for manglende eller doble etiketter; en frivillig kan [skrive dem ut på nytt](./checking-out.md#reprinting-labels) senere fra en Assisted Check-in- eller Checkout-stasjon. Når kiosken kjører i en nettleser, som ikke kan skrive ut, sier vinduet at utskrift krever en native-stasjon.
 
 ## Hva skjer etter innsjekking
 

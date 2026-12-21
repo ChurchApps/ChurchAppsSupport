@@ -37,7 +37,7 @@ Trykk på en tonartbrikke for å åpne sangarket. Det er det samme arket som åp
 
 - Sangens tittel, med artisten under.
 - **Sequence** -- rekkefølgen på arrangementets deler (for eksempel «Intro, Verse 1, Chorus, Verse 2, Chorus, Bridge, Chorus»), når en er satt.
-- **Key Signature** -- en rad med brikker for alle tolv tonene (C, C#, D, D#, E, F, F#, G, G#, A, A#, B), med arrangementets egen tonart valgt. Trykk på en annen tone for å transponere alle akkordene i teksten med en gang -- nyttig når instrumentet eller stemmen din trenger en annen tonart enn den planlagte. Vises bare når sangen har tekst og en kjent tonart.
+- **Key Signature** -- en rad med brikker for alle tolv tonearter, skrevet slik musikere vanligvis skriver dem (C, Db, D, Eb, E, F, F#, G, Ab, A, Bb, B), med arrangementets egen tonart valgt. For en sang i moll er brikkene mollarter i stedet (Cm, C#m, Dm ... Bbm, Bm). Trykk på en annen tone for å transponere alle akkordene i teksten med en gang; tonearter med b viser b-akkorder (Bb, Eb) i stedet for kryss, og utvidede akkorder som **C6/9** flyttes også -- nyttig når instrumentet eller stemmen din trenger en annen tonart enn den planlagte. Vises bare når sangen har tekst og en kjent tonart.
 - **Lyrics** -- ordene med akkordene skrevet over dem.
 - **Files** -- PDF-er med akkordnoter som lovsangslederen lastet opp for dette arrangementet, lenker lagt til for denne tonarten (en lenke til en lydfil spilles direkte i arket), og, når sangen er koblet til PraiseCharts, PraiseCharts-produktene som finnes i denne tonarten. Trykk på ett for å åpne eller laste det ned.
 - **Audio Tracks** -- øvingsopptak lastet opp for arrangementet, hver med sin egen spiller.

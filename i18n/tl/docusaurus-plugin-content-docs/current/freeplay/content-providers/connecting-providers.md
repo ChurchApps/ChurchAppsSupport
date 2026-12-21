@@ -41,7 +41,7 @@ Nakadepende sa provider kung paano ka kumokonekta:
 |---|---|
 | **Lessons.church**, **Bible Project**, **Jesus Film Project** | Walang sign-in. Kumokonekta agad pagkapili ng card |
 | **SignPresenter**, **B1.Church** | I-scan ang QR code o bisitahin ang web address, saka ilagay ang maikling code na ipinapakita sa TV |
-| **Dropbox**, **OneDrive**, **GO! Curriculum** | I-scan ang QR code at mag-sign in sa account mo sa telepono. Walang code na ita-type |
+| **Dropbox**, **Google Drive**, **OneDrive**, **GO! Curriculum** | I-scan ang QR code at mag-sign in sa account mo sa telepono. Walang code na ita-type |
 
 ## Pagkonekta nang Walang Authentication
 
@@ -67,11 +67,11 @@ Kapag kumonekta ka sa **B1.Church**, maaaring magtalaga rin ang pag-apruba sa B1
 
 ## Pag-sign In gamit ang Telepono (QR Code Lamang) {#phone-sign-in-qr-code-only}
 
-Gumagamit ng QR-code sign-in na walang kailangang i-type na code ang **Dropbox**, **OneDrive**, at **GO! Curriculum**:
+Gumagamit ng QR-code sign-in na walang kailangang i-type na code ang **Dropbox**, **Google Drive**, **OneDrive**, at **GO! Curriculum**:
 
 1. Piliin ang card ng provider sa screen na **Providers**
 2. Magpapakita ang FreePlay ng screen na **Connect to** na may pangalan ng provider at QR code: **Scan the QR code with your phone to authorize access. Your TV will connect automatically once you approve.**
-3. I-scan ang QR code gamit ang telepono at mag-sign in sa account mo sa provider na iyon (ang Dropbox account mo, ang Microsoft account mo para sa OneDrive, o ang gocurriculum.com account mo para sa GO! Curriculum)
+3. I-scan ang QR code gamit ang telepono at mag-sign in sa account mo sa provider na iyon (ang Dropbox account mo, ang Google account mo para sa Google Drive, ang Microsoft account mo para sa OneDrive, o ang gocurriculum.com account mo para sa GO! Curriculum)
 4. Aprubahan ang access. Ipapakita ng TV ang **Connecting...**, saka ang **Connected!**, at bubuksan ang content browser
 
 Ipinapakita ng **Code expires in N minutes** kung gaano ka pa katagal para tapusin ang pag-sign in. Kung tinanggihan o naubos ang sign-in, ipapaliwanag ng screen kung ano ang nangyari (halimbawa **Authorization session expired. Please try again.**) at mag-aalok ng **Try Again**. Piliin ang **Cancel** para bumalik sa screen na **Providers**.

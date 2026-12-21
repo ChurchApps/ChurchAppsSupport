@@ -57,7 +57,7 @@ Du kan legge til sanger direkte fra [Sanger](./songs.md)-biblioteket ditt. Dette
 
 ### Kopiere fra en tidligere plan {#copying-from-a-previous-plan}
 
-For å gjenbruke en gudstjenesterekkefølge du allerede har laget, klikk på **Copy from Previous Plan** på siden **Gudstjenesterekkefølge**, velg en av de tidligere planene i samme tjeneste, og klikk **Copy**. Seksjonene og elementene legges til etter det denne planen allerede har; den tidligere planen endres ikke.
+For å gjenbruke en gudstjenesterekkefølge du allerede har laget, klikk på **Copy from Previous Plan** på siden **Gudstjenesterekkefølge**, velg en av de tidligere planene i samme tjeneste, og klikk **Copy**. Før du kopierer, lister dialogen seksjonene og elementene i den tidligere planen, slik at du kan kontrollere at du valgte riktig. Posisjoner og gudstjenestetidspunkter tas med bare når navnene deres stemmer nøyaktig med én posisjon eller ett gudstjenestetidspunkt i denne planen; de som ikke gjør det, listes i oransje under **Unmatched**, og du må selv angi dem på de kopierte elementene. Seksjonene og elementene legges til etter det denne planen allerede har; den tidligere planen endres ikke.
 
 ### Importere flere elementer fra en ekstern leverandør {#importing-multiple-items-from-an-external-provider}
 
@@ -112,6 +112,19 @@ Klikk på **Close** for å gå tilbake til gudstjenesterekkefølgen. Dette er de
 
 Dra elementer etter håndtaket til venstre på hver rad for å endre rekkefølgen — slipp på den blå linjen der du vil at elementet skal havne, eller på en seksjonsoverskrift for å flytte det inn i den seksjonen. Rekkefølgen på skjermen er den rekkefølgen teamet ditt følger under gudstjenesten.
 
+Hvis du flytter eller endrer noe ved en feil, klikker du på **Undo** ved siden av overskriften **Order of Service** for å sette rekkefølgen tilbake slik den var før den siste endringen. Hvis noen andre endret det samme elementet mens du hadde siden åpen, viser B1 «This item changed. Review the refreshed order before editing.» og laster inn rekkefølgen på nytt i stedet for å overskrive endringen deres.
+
+### Hurtigredigering {#quick-edit}
+
+For å gjøre små endringer uten å åpne hele redigeringsdialogen, klikk på lengden til et element (vist understreket med prikker på høyre side av raden). Det åpnes en linje under elementet med:
+
+- **Minutes** og **Seconds** -- lengden på elementet.
+- **Default position** -- [posisjonen knyttet til elementet](#linking-an-item-to-a-position), eller **—** for ingen.
+- **Key** -- for en sang, bytt til en annen tonart for samme arrangement.
+- **Insert below**, **Move up** og **Move down** -- legg til et element etter dette, eller flytt det ett hakk uten å dra (praktisk på telefon).
+
+Klikk **Lagre** for å beholde endringene, eller **Avbryt** (eller trykk Esc) for å lukke linjen.
+
 ## Redigere en leksjonsseksjon {#editing-a-lesson-section}
 
 Leksjons- og læreplanseksjoner (for eksempel «Stor gruppe» eller «Engasjer 1») inneholder sine egne manusrader, lysbilder og videoer. For å endre innholdet, klikk på seksjonen i gudstjenesterekkefølgen. Seksjonen åpnes og viser alt i den: talte og instruerende linjer vises som full tekst merket **Si**, **Gjør** eller **Merk**, og lysbilder eller videoer vises med et miniatyrbilde.
@@ -130,6 +143,7 @@ Frivillige som er tilordnet et element, vises ved siden av det i gudstjenesterek
 
 Hvert element og hver seksjon viser hvor lenge det varer og når det starter:
 
+- Ved siden av overskriften **Order of Service** viser B1 den samlede lengden på rekkefølgen og, for det valgte gudstjenestetidspunktet, klokkeslettet den **Ends at**. Når gudstjenestetidspunktet har et sluttidspunkt, ser du også hvor mye tid som er **remaining** eller, i rødt, hvor mye rekkefølgen går **over**.
 - Hvis planen har gudstjenestetider, vises en liste **Vises som** over gudstjenesterekkefølgen. Med en gudstjenestetid valgt (den første er valgt for deg), viser venstre kolonne det faktiske **klokkeslettet** hvert element starter i den gudstjenesten (for eksempel 9:14). Velg **Kjøretider** for å se den forløpte tiden fra starten av gudstjenesten i stedet, som også er det kolonnen viser når planen ikke har gudstjenestetider.
 - Seksjonsoverskrifter summerer kjøretiden for alt inni dem.
 - Sanger og egendefinerte elementer teller med i denne planen når du har angitt **minutter**/**sekunder** på elementets redigeringsside.
@@ -168,7 +182,7 @@ Hvis planen har mer enn én gudstjenestetid (for eksempel en gudstjeneste kl. 08
 4. Fjern avkrysningen for alle gudstjenester der elementet skal hoppes over.
 5. Klikk på **Lagre**.
 
-Som standard er hvert element med i hver gudstjeneste. Når du skriver ut planen, får hver gudstjeneste sin egen tidskolonne, og et element som er utelatt fra en gudstjeneste, viser en strek i den kolonnen i stedet for et starttidspunkt.
+Som standard er hvert element med i hver gudstjeneste. Et element som er utelatt fra noen gudstjenester, viser en brikke på raden, for eksempel **9:00 AM only**, eller **Excluded from all services** hvis alle avmerkingene er tomme, og løpende tider for hver gudstjeneste hopper over det. Når du skriver ut planen, får hver gudstjeneste sin egen tidskolonne, og et element som er utelatt fra en gudstjeneste, viser en strek i den kolonnen i stedet for et starttidspunkt.
 
 :::tip
 Seksjonen **Inkluder i gudstjenester** vises bare når planen har mer enn én gudstjenestetid. Hvis du bare ser én gudstjeneste, klikker du på **Legg til tid** under **Tider** på planssiden for å legge til flere gudstjenester først.

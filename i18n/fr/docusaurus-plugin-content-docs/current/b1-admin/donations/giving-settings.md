@@ -71,8 +71,19 @@ Ces taux servent à calculer les frais affichés aux donateurs (et aux inscripti
 | Stripe, USD seulement | **Taux fixe [ ACH ]** (pourcentage), **Plafond [ ACH ]** (montant) | 0,8 et 5 |
 | PayPal | **Taux fixe [ PayPal ]**, **Frais de transaction [ PayPal ]** | 0,30 et 2,9 |
 | Kingdom Funding | **Taux fixe [ Kingdom Funding ]**, **Frais de transaction [ Kingdom Funding ]** | 0,30 et 2,9 |
+| Kingdom Funding, dons bancaires | **Taux forfaitaire [ Kingdom Funding ACH ]**, **Frais de transaction [ Kingdom Funding ACH ]** | Vide (les dons bancaires utilisent les taux carte de Kingdom Funding) |
 
-Les frais sur carte sont calculés de façon que votre église reçoive le don complet après la part prélevée par le processeur : `(don + taux fixe) / (1 − pourcentage) − don`. Pour un don de 100,00 par carte à 0,30 et 2,9 %, on demande 3,30 au donateur. Les frais ACH correspondent au pourcentage du don, plafonnés au **Plafond**. Si vous avez négocié des taux avec votre fournisseur, saisissez-les ici afin que le montant demandé aux donateurs corresponde à ce qui vous est facturé. Vider un champ rétablit la valeur par défaut.
+Les frais sur carte sont calculés de façon que votre église reçoive le don complet après la part prélevée par le processeur : `(gift + flat rate) / (1 − percent) − gift`. Pour un don de 100,00 par carte à 0,30 et 2,9 %, on demande 3,30 au donateur. Les frais ACH Stripe se calculent de la même façon à partir du pourcentage ACH (sans montant fixe), puis sont plafonnés au **Plafond** : un don bancaire de 100,00 à 0,8 % est facturé 0,81 au donateur. Si vous avez négocié des taux avec votre fournisseur, saisissez-les ici afin que le montant demandé aux donateurs corresponde à ce qui vous est facturé. Vider un champ rétablit la valeur par défaut.
+
+### Frais de virement bancaire (ACH) Kingdom Funding {#kingdom-funding-ach-fees}
+
+Avec Kingdom Funding, les dons par carte utilisent **Taux forfaitaire [ Kingdom Funding ]** et **Frais de transaction [ Kingdom Funding ]**, et les dons par compte bancaire (ACH) utilisent **Taux forfaitaire [ Kingdom Funding ACH ]** et **Frais de transaction [ Kingdom Funding ACH ]**. Le texte d'aide sous les champs résume la règle : « Laissez les champs ACH vides pour appliquer les frais sur carte, ou saisissez 0 pour aucun frais. »
+
+- **Vide** (la valeur par défaut) -- cette partie des frais bancaires utilise la valeur carte, affichée en grisé dans le champ vide. Chaque champ ACH reprend sa propre valeur, de sorte que vous pouvez ne définir que le pourcentage et conserver le taux forfaitaire de la carte.
+- **0** -- aucun frais pour cette partie. Saisissez 0 dans les deux champs ACH pour ne pas facturer de frais aux dons bancaires.
+- **Toute autre valeur** -- utilisée pour les dons bancaires à la place de la valeur carte.
+
+Les frais bancaires suivent la même formule que les frais sur carte, afin que l'église reçoive le don complet. Par exemple, avec **Frais de transaction [ Kingdom Funding ACH ]** à 3 et **Taux forfaitaire [ Kingdom Funding ACH ]** à 0, un don bancaire de 100,00 est facturé 3,09. Sur le formulaire de don, les frais suivent le choix **Carte** / **Compte bancaire (ACH)** du donateur et sont recalculés lorsqu'il change de choix.
 
 :::info
 Modifier la **Devise** remplit à nouveau les champs de frais sur carte avec les taux standard du fournisseur pour cette devise, mais seulement si vous n'avez jamais enregistré vos propres valeurs. Les taux que vous avez enregistrés sont conservés.

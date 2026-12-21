@@ -7,7 +7,7 @@ description: "I-set up ang B1 Church Checkin kiosk app sa iPad o Android tablet 
 
 <div class="article-intro">
 
-Ang B1 Church Checkin ay isang self-service na kiosk app para sa iPad at Android tablet. Hinahayaan nito ang mga miyembro na hanapin ang kanilang pamilya, italaga ang mga bata sa mga grupo o klase, at mag-print ng name label at parent pickup slip -- lahat nang hindi kailangan ng boluntaryo sa desk. Kapag inilipat mo ang isang tablet sa manned station mode, kaya rin nitong hawakan ang check-out, pag-verify ng pickup, paging, at muling pag-print ng label.
+Ang B1 Church Checkin ay isang self-service kiosk app para sa iPad at Android tablet. Hinahayaan nito ang mga miyembro na hanapin ang kanilang pamilya, italaga ang mga bata sa mga grupo o klase, at mag-print ng name label at parent pickup slip -- lahat nang hindi kailangan ng boluntaryo sa desk. Ilipat ang tablet sa **Assisted Check-in** mode at hahawakan din nito ang check-out, pag-verify ng pickup, at muling pag-print ng label, o gamitin ang **Checkout** mode para sa desk na pickup lamang. Pinapamahalaan ng staff ang mga silid, pinupuntahan ang mga magulang, at nagpapadala ng emergency broadcast mula sa [Live Check-in](../b1-admin/attendance/live-check-in.md) sa B1 Admin.
 
 </div>
 
@@ -31,7 +31,8 @@ Maglagay ng iPad o Android tablet sa iyong lobby o welcome area. Lalapit ang mga
 - **Pag-print ng label** -- Mag-print ng name label para sa mga bata at parent pickup slip na may natatanging security code, gamit ang default na layout o mga label na dinisenyo sa B1 Admin.
 - **Mga limitasyon sa kaligtasan ng kuwarto** -- Ang capacity, volunteer ratio, at check-in window na itinakda sa B1 Admin ay ipinapatupad sa oras ng check-in.
 - **Attendance milestone** -- Nagpapakita ng confetti ang pagdiriwang sa ika-5, ika-10, ika-15... sunod-sunod na linggo ng isang tao.
-- **Check-out at child safety** -- Sa manned station, bini-verify ang security code o hinahanap ang pamilya sa pangalan, ipinapakita ang mga pinagkakatiwalaan at hindi awtorisadong sumundo, pinupuntahan ang mga magulang sa pamamagitan ng text, muling nag-p-print ng label, at nagpapadala ng emergency broadcast.
+- **Check-out at child safety** -- Ang Assisted Check-in at Checkout station ay nagve-verify ng security code o naghahanap ng pamilya sa pangalan, nagpapakita ng pinagkakatiwalaan at hindi awtorisadong sumundo, kinukumpirma ang bawat pickup, at muling nag-p-print ng label. Kusang nalilinis ang hindi natapos na check-in pagkalipas ng dalawang minuto na walang hawak.
+- **Managed stations** -- Irehistro ang tablet para tumakbo ito gamit ang sarili nitong limitadong device sign-in sa halip na staff account, at pamahalaan ang mode nito mula sa B1 Admin. Tingnan ang [Pagrehistro ng Managed Station](./getting-started/admin-settings.md#registering-a-managed-station).
 - **Network printer support** -- Hanapin ang mga Brother QL at Zebra label printer sa iyong Wi-Fi nang direkta mula sa app, o maglagay ng isa sa pamamagitan ng IP address, pagkatapos magpatakbo ng test print.
 - **Kiosk PIN** -- Protektahan ang nakatagong Admin Settings gamit ang 4-6 digit na PIN.
 - **Auto-login** -- Pagkatapos ng unang pag-log in, naaalala ng app ang iyong sign-in at dumidiretso sa services screen sa mga susunod na pagbukas.

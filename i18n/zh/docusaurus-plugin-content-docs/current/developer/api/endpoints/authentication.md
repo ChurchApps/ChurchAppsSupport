@@ -119,7 +119,7 @@ Google 和 Microsoft 登录以浏览器重定向流程运行。只有当服务�
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------|-------------|
 | GET | `/providers` | Public | — | 列出已配置的服务商，例如 `["google", "microsoft"]` |
-| GET | `/authorize/:provider?returnUrl=` | Public | — | 开始登录：设置一个有效期为 10 分钟的 `sso_state` Cookie，并重定向（302）到服务商的账号选择页面。`returnUrl` 为浏览器之后最终到达的地址。它必须是 `b1.church` 或其子域名上的 `https` URL，或服务器在 `SSO_ALLOWED_ORIGINS` 中列出的来源或主机；`localhost` 仅在开发服务器上被接受。对于未知或未配置的服务商，或不被允许的 `returnUrl`，返回 400 |
+| GET | `/authorize/:provider?returnUrl=` | 公开 | — | 开始登录：设置一个有效期为 10 分钟的 `sso_state` Cookie，并重定向（302）到服务商的账号选择页面。`returnUrl` 为浏览器之后最终到达的地址。它必须是 `b1.church` 或其子域名上的 `https` URL，或恰好为 `https://admin.freeplay.church` 或 `https://lessons.church` 上的 URL（FreePlay Admin 和 Lessons.church；不接受其子域名），或服务器在 `SSO_ALLOWED_ORIGINS` 中列出的来源或主机；`localhost` 仅在开发服务器上被接受。对于未知或未配置的服务商，或不被允许的 `returnUrl`，返回 400 |
 | GET | `/callback/:provider?code=&state=` | Public | — | 服务商将浏览器送回的地址；客户端不会直接调用它。根据 Cookie 校验已签名的 `state`（有效期为 10 分钟），验证服务商的 ID 令牌，并要求服务商已验证的电子邮件地址，然后查找具有该邮箱的用户或创建新用户。重定向（302）至 `returnUrl`，并将结果放在 URL 片段中：`#jwt=`（有效期为 10 分钟的用户令牌；可作为 `jwt` 回传至 `/membership/users/login`）、`#mfaToken=`（用户开启了两步验证时的挑战），或 `#loginError=`（错误信息）。`state` 无效或已过期时返回 400 |
 
 ### 令牌内容

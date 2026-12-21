@@ -7,7 +7,7 @@ description: "Sett opp B1 Church Checkin-kioskappen på iPad eller Android-nettb
 
 <div class="article-intro">
 
-B1 Church Checkin er en selvbetjent kioskapp for iPad og Android-nettbrett. Den lar kirkemedlemmer slå opp familien sin, tilordne barn til grupper eller klasser, og skrive ut navnelapper og utleveringsslipper for foreldre -- alt uten at en frivillig må sitte ved disken. Bytter du et nettbrett til bemannet stasjonsmodus, håndterer det også utsjekking, verifisering av henting, opprop, og utskrift av etiketter på nytt.
+B1 Church Checkin er en selvbetjent kioskapp for iPad og Android-nettbrett. Den lar kirkemedlemmer slå opp familien sin, tilordne barn til grupper eller klasser, og skrive ut navnelapper og utleveringsslipper for foreldre -- alt uten at en frivillig må sitte ved disken. Bytt et nettbrett til modusen **Assisted Check-in**, så håndterer det også utsjekking, bekreftelse av henting og utskrift av etiketter på nytt, eller bruk modusen **Checkout** for en skranke kun for henting. Ansatte følger med på rommene, sender personsøk til foreldre og nødkunngjøringer fra [Live Check-in](../b1-admin/attendance/live-check-in.md) i B1 Admin.
 
 </div>
 
@@ -31,7 +31,8 @@ Plasser et iPad- eller Android-nettbrett i lobbyen eller velkomstområdet. Medle
 - **Utskrift av etiketter** -- Skriv ut navnelapper for barn og utleveringsslipper for foreldre med unike sikkerhetskoder, med standardoppsettet eller etiketter laget i B1 Admin.
 - **Sikkerhetsgrenser for rom** -- Kapasitet, forholdstall for frivillige og innsjekkingsvinduer satt i B1 Admin håndheves når innsjekkingen skjer.
 - **Oppmøtemilepæler** -- Konfetti feirer en persons 5., 10., 15. ... uke på rad.
-- **Utsjekking og barnesikkerhet** -- Bemannede stasjoner verifiserer sikkerhetskoden eller finner en familie etter navn, viser betrodde og ikke-autoriserte hentepersoner, pager foreldre med tekstmelding, skriver ut etiketter på nytt, og kan sende en nødkringkasting.
+- **Utsjekking og barnesikkerhet** -- Assisted Check-in- og Checkout-stasjoner verifiserer sikkerhetskoden eller finner en familie etter navn, viser betrodde og ikke-autoriserte hentepersoner, bekrefter hver henting og skriver ut etiketter på nytt. Ufullførte innsjekkinger tømmes av seg selv etter to minutter uten berøring.
+- **Administrerte stasjoner** -- Registrer et nettbrett slik at det kjører med sin egen begrensede enhetsinnlogging i stedet for en ansattkonto, og administrer modusen fra B1 Admin. Se [Registrere en administrert stasjon](./getting-started/admin-settings.md#registering-a-managed-station).
 - **Støtte for nettverksskrivere** -- Finn Brother QL- og Zebra-etikettskrivere på Wi-Fi-et ditt direkte fra appen, eller legg inn en IP-adresse, og kjør deretter en testutskrift.
 - **Kiosk-PIN** -- Beskytt de skjulte Admin-innstillingene med en PIN på 4-6 siffer.
 - **Automatisk innlogging** -- Etter første innlogging husker appen påloggingen din og går rett til gudstjenesteskjermen ved senere oppstarter.

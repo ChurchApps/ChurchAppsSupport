@@ -72,7 +72,9 @@ Ahora conecte todo instalando la app de registro de entrada en una tableta.
 
 1. Instale la **app B1 Checkin**; consulte el artículo de [Registro de entrada](../attendance/check-in.md) para los enlaces de descarga
 2. Inicie sesión con una cuenta que tenga el permiso de asistencia **Checkin** (o **Editar asistencia**); consulte [Cuentas de quiosco de registro de entrada](../settings/roles-permissions.md#check-in-kiosk-accounts)
-3. Seleccione su campus y su horario de servicio
+3. Configure el **Admin PIN** del quiosco cuando la aplicación lo pida
+4. Seleccione su servicio
+5. Elija un modo de estación en la [Configuración de administrador](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations) del quiosco: **Registro por autoservicio** para los quioscos de familias en el vestíbulo, **Registro asistido** para una mesa de voluntarios, o **Salida** para una estación solo de recogida
 
 Consulte el artículo completo de [Registro de entrada](../attendance/check-in.md) para los pasos detallados de configuración.
 
@@ -104,7 +106,8 @@ Antes del domingo por la mañana, haga una prueba:
    - Que la asistencia aparezca en B1 Admin en **Personas > Asistencia**
    - Si usa una impresora, que la credencial se imprima correctamente
    - La sesión del niño en B1 Admin muestra la hora de **Registrado** y **Registrado por** (consulte [Detalles del registro](../attendance/recording-attendance.md#check-in-details))
-5. En una estación atendida, registre la salida del niño y confirme que la sesión ahora muestra **Salida registrada** y **Recogido por**. Consulte [Registro de salida](../../b1-checkin/check-in/checking-out.md).
+5. En una estación de Registro asistido o de Salida, registre la salida del niño y confirme que la sesión ahora muestra **Salida registrada** y **Recogido por**. Consulte [Registro de salida](../../b1-checkin/check-in/checking-out.md).
+6. En B1 Admin, abra **People > Attendance** y haga clic en **Live Check-in**. Elija el servicio y confirme que el conteo de niños de la sala y la pestaña **Pickup history** se ven bien. Aquí su equipo vigilará las salas, avisará a los padres e imprimirá una lista de evacuación el domingo. Consulte [Live Check-in](../attendance/live-check-in.md).
 
 :::tip
 Capacite a los voluntarios de su equipo de bienvenida sobre el proceso de registro de entrada antes del lanzamiento. Por lo general, basta con una presentación rápida de 5 minutos.
@@ -120,4 +123,5 @@ El registro de entrada de su ministerio infantil ya está listo. Los padres pued
 - [Crear grupos](../groups/creating-groups.md): administre los grupos infantiles
 - [Configuración de asistencia](../attendance/setup.md): configure campus y servicios
 - [Registro de entrada](../attendance/check-in.md): configuración detallada de la app de registro y del equipo
+- [Live Check-in](../attendance/live-check-in.md) — supervisar salas y recogidas durante el servicio
 - [Seguimiento de asistencia](../attendance/tracking-attendance.md): vea los informes de registro de entrada

@@ -28,7 +28,7 @@ Ist News eingeschaltet und gibt es mindestens einen Beitrag, erscheint oben auf 
 - Tippe auf eine Karte, um den ganzen Beitrag in einem Blatt zu lesen, das über den Startbildschirm nach oben gleitet -- mit Foto, Autor und Datum sowie dem vollständigen Text. Schließe das Blatt, um dorthin zurückzukehren, wo du warst.
 - Tippe in der Abschnittskopfzeile auf **Alle News**, um den Bildschirm News zu öffnen.
 
-Hat deine Gemeinde für News eine einzelne Blogkategorie gewählt, erscheinen hier und auf dem Bildschirm News nur Beiträge aus dieser Kategorie; die übrigen bleiben im Website-Blog.
+Hat deine Gemeinde für News bestimmte Blogkategorien gewählt, erscheinen hier und auf dem Bildschirm News nur Beiträge aus diesen Kategorien; die übrigen bleiben im Website-Blog.
 
 ## Der Bildschirm News
 
@@ -50,4 +50,4 @@ News ist derselbe Inhalt wie der Blog deiner Gemeinde, nur innerhalb der App aus
 
 - [Blog](./blog.md) -- Dieselben Beiträge auf der Webseite deiner Gemeinde, mit Kategorien, Schlagwörtern und RSS
 - [B1App navigieren](../getting-started/navigating.md#home) -- Jeder Abschnitt des Startbildschirms
-- [Einstellungen der mobilen App (B1 Admin)](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- Wie deine Gemeinde News einschaltet und eine Kategorie auswählt
+- [Einstellungen der mobilen App (B1 Admin)](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- Wie deine Gemeinde News einschaltet und ihre Kategorien auswählt

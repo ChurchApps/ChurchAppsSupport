@@ -7,7 +7,7 @@ description: "Review attendance trends, filter reports by campus, service, or gr
 
 <div class="article-intro">
 
-Once your campuses, service times, and groups are configured, B1 Admin makes it easy to review attendance data and spot trends. The Attendance page opens on a summary of this week's attendance, and its **All years** reports provide two main views -- the **Attendance Trend** tab for church-wide trends and the **Group Attendance** tab for group-level detail -- plus a **Headcount Trend** tab for [headcount totals](headcount-entry.md). Use these tools to understand growth patterns, identify declining engagement, and make data-driven decisions for your church.
+Once your campuses, service times, and groups are configured, B1 Admin makes it easy to review attendance data and spot trends. The Attendance page opens on a summary of this week's attendance, and its **All years** reports provide two main views -- the **Attendance Trend** tab for church-wide trends and the **Group Attendance** tab for group-level detail -- plus a **Headcount Trend** tab for [headcount totals](headcount-entry.md) and, for people who can also view people, an **Engagement** tab that compares attendance, returning households, and volunteer participation between periods (see [Engagement Report](../reports/engagement-report.md)). Use these tools to understand growth patterns, identify declining engagement, and make data-driven decisions for your church.
 
 </div>
 

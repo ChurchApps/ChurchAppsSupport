@@ -39,7 +39,7 @@ description: "在 B1 Admin 中自定义实心和透明网站导航栏的颜色�
 
 ## 配置实心导航 {#configuring-solid-navigation}
 
-实心导航会在导航栏后方显示背景颜色。这些设置位于 **Header (solid)** 卡片中。每种颜色都是可选的：在其 **Override**（覆盖）开关关闭时，导航会沿用你网站的常规颜色。你可以自定义以下项目：
+实心导航会在导航栏后方显示背景颜色。这些设置位于 **Header (solid)** 卡片中。每种颜色都是可选的：在其 **Override** 开关关闭时，导航会沿用您网站的常规颜色。在此开启的颜色优先于[网站合集](./site-templates.md#website-collections)添加到自定义 CSS 中的菜单样式，包括菜单图标、徽标文字和登录链接。您可以自定义以下项目：
 
 ### 背景颜色 {#background-color}
 
