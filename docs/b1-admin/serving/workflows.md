@@ -296,6 +296,12 @@ Fire as soon as a record changes in B1. Under **When this happens**, choose the 
 
 Some examples: add anyone whose status becomes *Visitor* or *Guest* (the status given to people who register themselves) with **Person · Updated**; add a first-time or large gift to a thank-you workflow with **Donation · Created**; thank a donor who commits to regular giving with **Recurring gift · Created** (it fires once, when the recurring gift is first set up, not when it is changed later); or turn an "I'm New" form into follow-up with **Form · Submitted**.
 
+A **Donation · Created** trigger starts for a gift that has a donor and a completed payment:
+
+- An **Anonymous** gift starts nothing. If you later edit it and choose the donor, the trigger starts then.
+- An online gift that is still pending (a bank payment waiting to settle) or was declined starts nothing. It starts the trigger when the payment completes, including a declined gift that is retried successfully.
+- For a gift split across several funds, **Fund** *is* (or *is one of*) matches when any fund on the gift matches, **Fund** *is not* (or *is not one of*) matches only when none of its funds does, and **Amount** compares the gift's total, not one fund's share.
+
 Under **Only if**, add conditions so only matching records start a card. Each condition row is a **Field**, an **Operator**, and a **Value**: text fields offer *is*, *is not*, *contains*, *is one of*, and *is not one of*; numbers offer *is*, *is not*, *greater than*, *less than*, *at least*, and *at most*; and choice fields such as Fund, Group, or Membership Status offer *is*, *is not*, *is one of*, and *is not one of* with a dropdown of your church's values. Choose **Match ALL conditions** or **Match ANY condition** to decide how several rows combine. With no rows the trigger *"Runs for every matching event."*
 
 ### Schedule triggers {#schedule-triggers}
@@ -309,7 +315,7 @@ Schedule triggers run early in each day in your church's [time zone](../settings
 ### Settings for every trigger
 
 - The **Starting step** the new card lands on (defaults to **First step**).
-- **Only once per person** -- so the same person isn't added to the workflow twice by the trigger. With this on (the default), anyone who already has a card on this workflow is skipped.
+- **Only once per person** -- so the same person isn't added to the workflow twice by the trigger. With this on, anyone who already has a card on this workflow is skipped. It starts on for every new trigger except **Donation · Created**, where it starts off so a donor is thanked for every gift; switch it on there for a one-time workflow such as a first-gift welcome.
   - **Add again after their card is closed** -- appears when **Only once per person** is on. Check it to let the trigger add someone again once their earlier card on this workflow is closed. A person still never has two open cards on the workflow at the same time. Use this for things that can happen more than once, like a returning guest or a yearly process.
 - **Active** -- turn the trigger on or off without deleting it.
 

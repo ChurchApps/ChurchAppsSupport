@@ -80,7 +80,7 @@ If your donations are already in a spreadsheet -- for example, an export from an
 4. Click **Import** (the button shows how many rows will be imported). The donations are added to the batch.
 
 :::tip
-After importing, use **Edit** on any anonymous donation to pick the right person. The "Imported as:" note tells you who the file said it was from.
+After importing, use **Edit** on any anonymous donation to pick the right person. The "Imported as:" note tells you who the file said it was from. Choosing the person also starts any **Donation · Created** [workflow trigger](../serving/workflows.md#triggers) for that gift, which an anonymous gift cannot do.
 :::
 
 ## Logging a Gift from a Person's Record
@@ -97,7 +97,7 @@ The gift is saved to the batch for that date. If no batch exists for that date y
 
 Sometimes a single donor gives to more than one fund in one transaction. To handle this:
 
-1. Below the entry panel, click the **full donation editor** link (or click **Edit** on an existing donation row). A new gift starts on the batch date, or on the date of the last gift you entered if you changed it.
+1. Below the entry panel, click the **full donation editor** link (or click **Edit** on an existing donation row). The donor you chose and anything you already typed in the entry panel (amount, fund, method, check number, memo, and notes) carry over to the editor. A new gift starts on the batch date, or on the date of the last gift you entered if you changed it.
 2. In the full editor, enter an amount and fund, then click **Add More** to add another fund and amount. The total is calculated from the individual fund amounts.
 3. Click **Save**. A gift with no amount in any fund is not saved; the editor asks for an amount greater than zero.
 
