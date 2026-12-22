@@ -10,48 +10,27 @@ permissions:
 
 jobs:
   notify:
-    name: "Trigger Production Deploys"
+    name: "Deploy ${{ matrix.repo }}"
     runs-on: ubuntu-latest
+    strategy:
+      # One repo failing to dispatch shouldn't skip the others.
+      fail-fast: false
+      matrix:
+        repo: [Api, LessonsApi, B1Admin]
 
-    # Use the Bash shell regardless whether the GitHub Actions runner is ubuntu-latest, macos-latest, or windows-latest
     defaults:
       run:
         shell: bash
 
     steps:
-      - name: Notify Api
+      # Dispatch by workflow file name, not numeric ID, so recreated workflows don't break this.
+      - name: Dispatch Deploy Prod
         env:
           CI_TOKEN: ${{ secrets.CI_TOKEN }}
-          PARENT_REPO: LiveChurchSolutions/Api
-          PARENT_BRANCH: main
-          WORKFLOW_ID: 5393792
-        run:
-          |
-          curl -fL --retry 3 -X POST -H "Accept: application/vnd.github.v3+json" -H "Authorization: token ${{ env.CI_TOKEN }}" https://api.github.com/repos/${{ env.PARENT_REPO }}/actions/workflows/${{ env.WORKFLOW_ID }}/dispatches -d '{"ref":"${{ env.PARENT_BRANCH }}"}'
-      - name: Notify LessonsApi
-        env:
-          CI_TOKEN: ${{ secrets.CI_TOKEN }}
-          PARENT_REPO: LiveChurchSolutions/LessonsApi
-          PARENT_BRANCH: main
-          WORKFLOW_ID: 12009770
-        run:
-          |
-          curl -fL --retry 3 -X POST -H "Accept: application/vnd.github.v3+json" -H "Authorization: token ${{ env.CI_TOKEN }}" https://api.github.com/repos/${{ env.PARENT_REPO }}/actions/workflows/${{ env.WORKFLOW_ID }}/dispatches -d '{"ref":"${{ env.PARENT_BRANCH }}"}'
-      - name: Notify B1Admin
-        env:
-          CI_TOKEN: ${{ secrets.CI_TOKEN }}
-          PARENT_REPO: LiveChurchSolutions/B1Admin
-          PARENT_BRANCH: main
-          WORKFLOW_ID: 5436869
-        run:
-          |
-          curl -fL --retry 3 -X POST -H "Accept: application/vnd.github.v3+json" -H "Authorization: token ${{ env.CI_TOKEN }}" https://api.github.com/repos/${{ env.PARENT_REPO }}/actions/workflows/${{ env.WORKFLOW_ID }}/dispatches -d '{"ref":"${{ env.PARENT_BRANCH }}"}'
-      - name: Notify ChurchAppsWeb
-        env:
-          CI_TOKEN: ${{ secrets.CI_TOKEN }}
-          PARENT_REPO: LiveChurchSolutions/ChurchAppsWeb
-          PARENT_BRANCH: main
-          WORKFLOW_ID: 5551204
-        run:
-          |
-          curl -fL --retry 3 -X POST -H "Accept: application/vnd.github.v3+json" -H "Authorization: token ${{ env.CI_TOKEN }}" https://api.github.com/repos/${{ env.PARENT_REPO }}/actions/workflows/${{ env.WORKFLOW_ID }}/dispatches -d '{"ref":"${{ env.PARENT_BRANCH }}"}'
+          TARGET_REPO: ChurchApps/${{ matrix.repo }}
+        run: |
+          curl -fsSL --retry 3 -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $CI_TOKEN" \
+            "https://api.github.com/repos/$TARGET_REPO/actions/workflows/deploy-prod.yml/dispatches" \
+            -d '{"ref":"main"}'
