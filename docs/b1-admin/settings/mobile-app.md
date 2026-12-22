@@ -80,6 +80,8 @@ Click **Reset to Defaults** to put the standard colors back in the form, then cl
 
 To style the member app beyond these colors, expand **App CSS**, type your CSS, and click **Save**. It applies only inside the member app, not on your website or the check-in kiosk. Your website's **Custom CSS** (under **Website > Appearance**) does not apply in the app, so app styles belong here. Start each rule with `.mobileAppRoot` (for example `.mobileAppRoot h1 { font-family: Georgia, serif; }`). Clear the box and click **Save** to remove it. **Reset to Defaults** does not clear it.
 
+To run your own scripts in the member app, expand **App JavaScript**. Until you change this box and save it, it shows your website's **Custom HTML** (under **Website > Appearance**) and the app keeps running it, as it always has. Once you change the box and click **Save**, the app runs only what is in this box and no longer runs the website's Custom HTML, so the two can differ. Use the same format as Custom HTML, with code inside `<script>` tags. It runs only inside the member app, not on your website. Saving the box empty means no scripts run in the app. Scripts that change app screens depend on how those screens are built, which can change as the app improves, so write them to do nothing when an element is missing.
+
 ## Sharing the Install Link {#sharing-the-install-link}
 
 The **Member portal** page (`/mobile/b1-mobile`) opens with an **Install link** box that holds your church's app install page link. Members open it on their phone to get the app.
