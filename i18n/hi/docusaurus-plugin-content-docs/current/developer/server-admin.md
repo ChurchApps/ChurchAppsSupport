@@ -110,16 +110,13 @@ Commons मॉडरेशन केवल स्टाफ़ के लिए �
 
 ## डेटाबेस माइग्रेशन {#database-migrations}
 
-**Deploy Prod** workflow लंबित माइग्रेशन स्वयं लागू करता है। होस्टेड डेटाबेस केवल Api के नेटवर्क के भीतर से कनेक्शन स्वीकार करते हैं, इसलिए GitHub runner उन तक नहीं पहुँच सकता; इसके बजाय `serverless deploy` के ठीक बाद workflow Api का `migrate` Lambda (`api-Prod-migrate`) चलाता है, जो हर मॉड्यूल के लंबित माइग्रेशन इस tab के समान runner से चलाता है और यदि कोई मॉड्यूल त्रुटि करे या मना किया जाए तो डिप्लॉय विफल कर देता है। **Rollback Prod** केवल Lambda कोड को वापस करता है; लागू किए गए माइग्रेशन लागू ही रहते हैं। **Database Migrations** टैब स्थिति जाँचने, वह चलाने के लिए जो डिप्लॉय ने नहीं चलाया (जैसे demo वातावरण पर, जिसका डिप्लॉय माइग्रेट नहीं करता), और बिना इतिहास वाले मॉड्यूलों को baseline करने के लिए है। (स्व-होस्टेड Docker इंस्टॉल अब भी Api कंटेनर शुरू होने पर माइग्रेशन स्वचालित रूप से चलाते हैं।)
+**Database Migrations** टैब के पास अब प्रबंधित करने के लिए कुछ नहीं है। Api अपना डेटा SQLite फ़ाइलों में रखता है और उन्हें स्वयं अपग्रेड करता है (देखें [स्कीमा में बदलाव](/docs/developer/api/database#schema-changes))। टैब केवल यह नोट दिखाता है: "SQLite databases are upgraded automatically when the server opens them. No manual migration is required."
 
-टैब वर्तमान वातावरण और हर मॉड्यूल (membership, attendance, giving, आदि) के लिए एक पंक्ति दिखाता है, उसकी स्थिति, लागू और लंबित माइग्रेशन की संख्या, और अंतिम लागू माइग्रेशन के साथ।
+`GET /membership/serverHealth/migrations` अब भी `storage: "sqlite"` और खाली `modules` सूची के साथ उत्तर देता है। माइग्रेशन चलाने, जाँचने या दर्ज करने वाले routes हटा दिए गए हैं।
 
-- **Run Pending Migrations** हर लंबित माइग्रेशन लागू करता है, एक समय में एक मॉड्यूल, क्रम से। पहली विफलता पर रुकता है और हर मॉड्यूल के लिए क्या लागू हुआ यह दिखाता है।
-- **No history** चिह्नित मॉड्यूल का डेटाबेस माइग्रेशन ट्रैकिंग से पहले का है। उसे स्वचालित रूप से कभी नहीं चलाया जाता, क्योंकि इससे पुराने डेटा माइग्रेशन लाइव तालिकाओं पर फिर चल जाते। इसके बजाय उस मॉड्यूल पर **Check Schema** पर क्लिक करें। Api हर माइग्रेशन द्वारा बनाई गई तालिकाओं, कॉलमों और indexes की तुलना लाइव डेटाबेस से करता है और हर माइग्रेशन को **Already applied**, **Missing**, **Partly applied**, या **Data only** चिह्नित करता है। जाँच कुछ नहीं बदलती।
-- जाँच परिणामों में, **Record as Already Applied** पता लगाए गए माइग्रेशन को उन्हें चलाए बिना माइग्रेशन इतिहास में लिखता है (पुष्टि के बाद)। आखिरी **Already applied** माइग्रेशन तक सब कुछ दर्ज होता है, उस सीमा के **Data only** वाले सहित; **Missing** वाले लंबित रहते हैं और फिर **Run Pending Migrations** से सामान्य रूप से चलाए जा सकते हैं।
-- **Partly applied** माइग्रेशन दर्ज करने से रोका जाता है। यदि माइग्रेशन फिर से चलाना सुरक्षित है (पहले उसे पढ़ें), तो **Re-run** टिक करें ताकि वह लंबित रहे और ऊपर से फिर चले।
+## Connected apps को Server Admin पहुँच सौंपना {#oauth-delegation}
 
-सर्वर एडमिन पैनल और CLI (`yarn migrate:up`) एक ही Kysely migrator और `kysely_migration` तालिका उपयोग करते हैं, इसलिए वे हमेशा इस पर सहमत रहते हैं कि क्या लागू हुआ है। सहायक endpoints हैं `GET /membership/serverHealth/migrations`, `POST /membership/serverHealth/migrations/:module/run`, `GET .../:module/detect`, और `POST .../:module/baseline`, सभी केवल Server.Admin के लिए।
+OAuth के माध्यम से जुड़े ऐप (जैसे [Claude connector](/docs/b1-admin/integrations/claude)) डिफ़ॉल्ट रूप से आपकी **Server.Admin** अनुमति कभी प्राप्त नहीं करते। जब कोई सर्वर एडमिन स्व-पंजीकृत ऐप को कनेक्ट करता है, तो B1 Admin consent पेज पर **Grant full server admin access** चेकबॉक्स जुड़ जाता है। इसे चुनने पर ऐप को चर्च में आपकी सभी अनुमतियाँ और सर्वर-व्यापी एडमिन अधिकार मिल जाते हैं, जिनमें अन्य चर्चों को प्रभावित करने वाले परिवर्तन भी शामिल हैं। इसके access tokens अधिकतम 15 मिनट चलते हैं, और **Server.Admin** खोते ही renewal विफल हो जाता है। केवल भरोसेमंद ऐप के लिए इसे सक्षम करें। पूरे नियमों के लिए [Server Admin Delegation](/docs/developer/api/connected-apps#server-admin-delegation) देखें।
 
 ## संबंधित पृष्ठ
 

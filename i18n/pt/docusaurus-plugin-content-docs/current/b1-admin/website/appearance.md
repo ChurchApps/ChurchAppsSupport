@@ -31,7 +31,7 @@ Se a sua igreja tiver mais de um site, use o seletor de sites no cabeçalho para
 ## Paleta de cores {#color-palette}
 
 1. Clique em **Paleta de cores** no painel Configurações de estilo.
-2. Em **Valores de cor**, você verá as cinco **Cores base** -- **Clara** (o tom mais claro, para fundos de seção), **Destaque claro** (destaque suave para fundos discretos), **Destaque** (o destaque principal para botões e realces), **Destaque escuro** (destaque profundo para títulos e links) e **Escura** (o tom mais escuro, para o texto do corpo) -- e as **Cores semânticas**: **Primária** (botões e links principais), **Secundária**, **Sucesso**, **Alerta** e **Erro**. As cores base são as amostras oferecidas em todo o editor de páginas; as cores semânticas definem as opções de **Cor** do elemento **Botão link** e as mensagens de status.
+2. Em **Valores de cor**, você verá as cinco **Cores base** -- **Clara** (o tom mais claro, para fundos de seção), **Destaque claro** (destaque suave para fundos discretos), **Destaque** (o destaque principal para botões e realces), **Destaque escuro** (destaque profundo para títulos e links) e **Escura** (o tom mais escuro, para o texto do corpo) -- e as **Cores semânticas**: **Primária** (botões e links principais), **Secundária**, **Sucesso**, **Alerta** e **Erro**. As cores base são as amostras oferecidas em todo o editor de páginas; as cores semânticas definem as opções de **Cor** do elemento **Botão link** e as mensagens de status. A **Primária** também colore os botões integrados do seu site público e das páginas incorporadas (por exemplo, os botões dos formulários de doação, inscrição e cadastro); sem uma Primária salva, eles usam a sua cor **Destaque**.
 3. Clique em qualquer amostra de cor para abrir o seletor de cores. Arraste o seletor ou digite um valor hexadecimal para escolher a sua cor.
 4. A **Prévia de combinações de cores** mostra cada par das suas cores base como fundo e texto, para que você veja quais combinações se leem bem juntas.
 5. Use as **Paletas sugeridas** (dezesseis esquemas prontos, de **Paleta 1** a **Paleta 16**) para começar com um esquema de cores já pronto. Clicar em uma paleta apenas carrega as suas cinco cores base no editor; suas cores semânticas são mantidas.
@@ -86,7 +86,7 @@ Os widgets do site aparecem em todas as páginas, flutuando acima do conteúdo d
 - **Lançador** -- Um botão flutuante que abre um menu de acesso rápido, por exemplo com links para contribuir, fazer check-in ou ver o boletim.
 
 1. Localize o cartão **Anúncio e widgets** abaixo das Configurações de estilo.
-2. Para a **Faixa de anúncio**, marque **Ativada** e preencha o **Texto**, um **URL do link** e o **Texto do link** (opcionais), além da **Cor de fundo** e da **Cor do texto**. Defina uma **Data inicial** e uma **Data final** para exibir a faixa somente durante esse período.
+2. Para a **Faixa de anúncio**, marque **Ativada** e preencha o **Texto**, um **URL do link** e o **Texto do link** (opcionais), além da **Cor de fundo** e da **Cor do texto**. Defina uma **Data inicial** e uma **Data final** para exibir a faixa somente durante esse período. Marque **Rolar o texto pela faixa** para manter a faixa em uma linha e mover a mensagem (e o seu link) da direita para a esquerda. A rolagem pausa enquanto o visitante passa o mouse sobre a faixa, pressiona sobre ela ou navega até o seu link com a tecla Tab, e os visitantes cujo dispositivo está configurado para reduzir movimento veem a faixa normal com quebra de linha.
 3. Para o **Lançador**, marque **Ativado**, depois clique em **Adicionar ação** para cada link (até cinco) e informe um **Rótulo**, um **URL** e um **Ícone**. Escolha a sua **Posição** (inferior direita ou inferior esquerda) e a sua **Cor**.
 4. Clique em **Salvar**.
 
@@ -103,7 +103,7 @@ O cartão **Redirecionamentos e análises** (abaixo das Configurações de estil
 
 1. Clique em **CSS e JavaScript** no painel Configurações de estilo.
 2. Adicione **CSS personalizado** para sobrescrever os estilos padrão em personalizações avançadas. Para direcionar uma seção ou elemento, dê a ele uma **Classe CSS** no [editor de páginas](./page-editor.md#section-styles) e escreva uma regra para essa classe aqui.
-3. Adicione **HTML personalizado** para códigos de rastreamento ou outros scripts.
+3. Adicione **HTML personalizado** para códigos de rastreamento ou outros scripts. Esses scripts também são carregados no aplicativo do membro da sua igreja. Por exemplo, se você adicionar o Logos RefTagger aqui, as referências bíblicas nas publicações de [Notícias](/docs/b1-church/content/news) abertas no aplicativo também serão marcadas.
 4. Use as seções **Exemplos comuns de CSS** e **Exemplos comuns de JavaScript** para trechos prontos, depois clique em **Salvar alterações**.
 
 :::warning

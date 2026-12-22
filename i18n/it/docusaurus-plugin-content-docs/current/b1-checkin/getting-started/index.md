@@ -32,9 +32,10 @@ Quando avvii l'app per la prima volta, passerai da questi passaggi:
 
 1. **[Accedi](./logging-in.md)** -- Inserisci la tua email e password (e un codice di verifica in due passaggi, se l'account ne usa uno).
 2. **[Seleziona la tua chiesa](./logging-in.md#selecting-your-church)** -- Scegli quale chiesa deve servire questo kiosk.
-3. **[Configura una stampante](./printer-setup.md)** -- Apri le Impostazioni di amministrazione nascoste, scegli una stampante di rete ed esegui una stampa di prova. Salta questo passaggio se non ti servono etichette.
-4. **[Imposta un PIN del kiosk](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- Blocca le Impostazioni di amministrazione così le famiglie non possono cambiare la configurazione del kiosk.
-5. **Scegli il tipo di postazione** -- Lascia il kiosk in modalità self-service, oppure attiva la [modalità postazione presidiata](./admin-settings.md#self-service-and-manned-stations) per una postazione gestita da volontari, con gli strumenti per il check-out.
+3. **[Imposta un PIN del kiosk](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- L'app chiede un PIN di 4-6 cifre che blocca le Impostazioni amministratore, così le famiglie non possono cambiare la configurazione del chiosco.
+4. **[Configura una stampante](./printer-setup.md)** -- Apri le Impostazioni di amministrazione nascoste, scegli una stampante di rete ed esegui una stampa di prova. Salta questo passaggio se non ti servono etichette.
+5. **Scegli la modalità della postazione** -- Lascia il chiosco su **Self Check-in**, oppure passa a [Check-in assistito o Check-out](./admin-settings.md#self-service-and-manned-stations) per un banco gestito da volontari. Facoltativamente, [registralo come postazione gestita](./admin-settings.md#registering-a-managed-station) così non funziona più con un account dello staff.
+6. **[Esegui la diagnostica della postazione](./admin-settings.md#station-diagnostics)** -- Verifica connessione, fotocamera e stampante prima del primo culto.
 
 Dopo il primo accesso, l'app salva il tuo accesso e la selezione della chiesa. Nei lanci successivi passerà direttamente alla schermata dei servizi.
 
@@ -50,7 +51,7 @@ Assicurati che l'amministratore della tua chiesa abbia configurato i servizi, gl
 
 - [Accesso](./logging-in.md) -- Accesso, codici di verifica, selezione della chiesa, accesso automatico e informativa sulla privacy.
 - [Configurazione della stampante](./printer-setup.md) -- Come trovare, selezionare e testare la stampante di etichette, e leggere il registro diagnostico della stampante.
-- [Impostazioni di amministrazione e PIN del kiosk](./admin-settings.md) -- Il menu amministrativo nascosto, il PIN del kiosk, postazioni self-service e presidiate, e la disconnessione.
+- [Impostazioni amministratore e PIN del kiosk](./admin-settings.md) -- il menu amministrativo nascosto, il PIN del kiosk, le modalità della postazione, le postazioni gestite, la diagnostica e la disconnessione.
 - [Schermo del kiosk, schermata di inattività e lingua](./kiosk-display.md) -- Il branding, lo screensaver e le impostazioni della lingua rispettate dal kiosk.
 - [Risoluzione dei problemi e funzionamento offline](./troubleshooting.md) -- Il significato di ogni messaggio e cosa fa il kiosk senza connessione.
 

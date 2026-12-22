@@ -45,7 +45,8 @@ Works on the Claude website, the Claude desktop app, and the Claude phone app �
 
 1. Click **Connect**. A B1 sign-in page opens.
 2. Log in with your B1 account. If you belong to more than one church, check that the page names the right church ("Would you like to access the following data from *your church*…").
-3. B1 lists what Claude is asking for (**Everything your B1 account can access**), notes that the app registered itself with B1, and confirms you'll be sent back to **claude.ai**. Click **Allow**.
+3. B1 lists what Claude is asking for (**All your permissions in this church**), notes that the app registered itself with B1, and confirms you'll be sent back to **claude.ai**. Click **Allow**.
+   If you are a ChurchApps server admin, you also see a **Grant full server admin access** checkbox. Leave it unchecked unless you want Claude to perform server-wide actions, including changes that affect other churches. When it is checked, Claude's access is renewed every 15 minutes and stops as soon as you are no longer a server admin.
 
 You're back in Claude, and B1 shows as connected.
 
@@ -160,7 +161,7 @@ Restart Claude Desktop. The connector menu in the chat composer will show `b1` w
 
 #### Claude.ai (web) — Custom Connector
 
-See **Option 1** above. The connector uses OAuth 2.1: Claude discovers B1's authorization server from `https://api.churchapps.org/.well-known/oauth-protected-resource`, registers itself with Dynamic Client Registration, and signs in with PKCE. On Team and Enterprise plans an owner may need to add the connector for the organization first. Claude doesn't request specific scopes, so the consent page offers everything the signed-in B1 account can access. Revoke it under **Settings → Developer → Connected Apps** in B1 Admin.
+See **Option 1** above. The connector uses OAuth 2.1: Claude discovers B1's authorization server from `https://api.churchapps.org/.well-known/oauth-protected-resource`, registers itself with Dynamic Client Registration, and signs in with PKCE. On Team and Enterprise plans an owner may need to add the connector for the organization first. Claude doesn't request specific scopes, so the consent page offers all of the signed-in user's permissions in that church. Server-wide (**Server.Admin**) access is never included unless a server admin ticks **Grant full server admin access** on the consent page — see [Server Admin Delegation](/docs/developer/api/connected-apps#server-admin-delegation). Revoke it under **Settings → Developer → Connected Apps** in B1 Admin.
 
 ### How it works
 

@@ -26,6 +26,8 @@ The Verse of the Day page displays a daily Bible verse as a beautifully formatte
 2. The page displays today's verse as an image, with the verse text, its reference, and today's date beside or below it.
 3. A new verse appears automatically each day.
 
+The verse text is from the World English Bible (WEB). It loads when you open a verse, so if you're offline or the text can't be reached, you see only the reference.
+
 There is nothing you need to do -- just visit the page and the current day's verse will be shown.
 
 ## Earlier Verses

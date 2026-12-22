@@ -31,14 +31,13 @@ Protokollen har tre deler:
 2. **Tilkoblingsrader** (`POST /messaging/connections`) registrert i `connections`-tabellen — disse markerer en `(socketId, churchId, conversationId)`-tuppel som abonnent på et rom.
 3. **Server-side fan-out** av `DeliveryHelper.sendConversationMessages()` — når en melding lagres (`POST /messaging/messages/send`), leser serveren de tilhørende tilkoblingsradene og sender en typet nyttelast til hver åpne socket.
 
-Det finnes ingen Socket.IO, ingen long-polling-fallback, og ingen egen mikrotjeneste. WebSocket-en kjører i samme prosess som REST-API-et (`web`-Lambda for HTTP, `socket`-Lambda for WebSocket i AWS; én kombinert prosess lokalt og på Railway).
+Det finnes ingen Socket.IO, ingen long-polling-fallback, og ingen egen mikrotjeneste. WebSocket-en kjører i samme prosess som REST-API-et (`web`-Lambda for HTTP, `socket`-Lambda for WebSocket i AWS; én kombinert prosess lokalt og på egenhostede servere).
 
 ## Porter og transport
 
 | Miljø | HTTP | WebSocket |
 |-------------|------|-----------|
-| Lokal utvikling   | `8084` | `ws://localhost:8087` (separat `WebSocketServer`) |
-| Railway / Docker / verter med én port (`RAILWAY_ENVIRONMENT` eller `SELF_HOSTED` satt) | delt | delt HTTP-server (`SocketHelper.attachToServer()`) |
+| Lokal utvikling, Docker og andre egenhostede servere (`SELF_HOSTED` satt) | `8084` | samme port, på den delte HTTP-serveren (`SocketHelper.attachToServer()`) |
 | AWS Lambda  | API Gateway HTTP | API Gateway WebSocket (ruter `$connect` / `$disconnect` / `$default`) |
 
 Transportvelgeren er `deliveryProvider`-konfigurasjonen:

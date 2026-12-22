@@ -57,7 +57,7 @@ Kapag nagdagdag o nag-edit ka ng hakbang, maaari mong i-configure ang:
 - **Step Name** -- ang heading ng column (halimbawa, "Welcome Call" o "Awaiting Registration").
 - **Instructions** -- opsyonal na tagubilin para sa sinumang gagawa sa card, tulad ng script sa tawag o checklist. Lumalabas ang mga ito sa itaas ng bawat card sa hakbang na ito (tingnan ang [Working the Board](#working-the-board)). Iwanang walang laman kung wala. Kinokopya ng pag-duplicate ng workflow ang instructions ng bawat hakbang.
 - **Due in (days)** -- awtomatikong nagtatakda ng due date kapag pumasok ang card sa hakbang na ito. Ang mga card na lampas na sa due date ay minamarkahang **Overdue**.
-- **Default assignee** -- ang taong o grupong awtomatikong itinatalaga sa mga bagong card sa hakbang na ito. Kapag tao ang default assignee, makakatanggap sila ng notification na may itinalagang card sa kanila, at agad ding email (tingnan ang [Mga email sa pagtatalaga](#assignment-emails)).
+- **Default assignee** -- ang taong o grupong awtomatikong itinatalaga sa mga bagong card sa hakbang na ito. Kapag tao ang default assignee, makakatanggap sila ng notification at [email](#assignment-emails) na may itinalagang card sa kanila.
 - **Automated actions** -- mga bagay na awtomatikong ginagawa ng sistema kapag dumating ang card (tingnan sa ibaba).
 - **Routing** -- kung saan pupunta ang card kapag umalis ito sa hakbang (tingnan ang [Routing](#routing-cards-with-outcomes-and-conditions)).
 
@@ -216,7 +216,7 @@ Kung may [instructions](#building-the-board-with-steps) ang hakbang ng card, lal
 
 Mula sa card drawer, maaari mong:
 
-- **I-assign** ang card sa ibang tao o grupo. Makakatanggap ng notification ang bagong assignee na may itinalaga sa kanilang card, maliban kung itatalaga mo ang card sa sarili mo. Ang taong (hindi grupo) ay makakatanggap din agad ng email (tingnan ang [Mga email sa pagtatalaga](#assignment-emails)).
+- **I-assign** ang card sa ibang tao o grupo. Kapag tao ang bagong assignee, makakatanggap sila ng notification at [email](#assignment-emails), maliban kung itatalaga mo ang card sa sarili mo.
 - **I-snooze** ang card nang 1 araw, 3 araw, o 1 linggo para pansamantalang itago ang due date nito, o piliin ang **Pick a date…** at pumili ng araw sa **Snooze until** window (bukas o mas huli pa), saka i-click ang **Snooze**. Gigising ang card sa simula ng araw na iyon.
 - **Send Back** sa nakaraang hakbang o **Skip** papunta sa susunod na hakbang.
 - **Pin assignment** -- panatilihin ang parehong may-ari ng card kahit gumagalaw ito sa pagitan ng mga hakbang. Bilang default, kapag inilipat ang card sa bagong hakbang, muling itinatalaga ito sa default assignee ng hakbang na iyon; pinapanatili ng pin ang kasalukuyang taong responsable sa buong proseso.
@@ -226,15 +226,17 @@ Mula sa card drawer, maaari mong:
 
 Para sa card na tungkol sa isang tao, ipinapakita rin ng drawer ang mobile phone at email ng taong iyon bilang mga link na maaari mong i-tap para tawagan o i-email, kasama ang link na **View profile** kung may pahintulot kang tingnan ang mga tao. Nakikita ng taong itinalaga sa card ang telepono at email kahit walang access sa People. Kung may karapatan kang mag-edit ng group members, ang pag-click sa email address ay magbubukas ng **Email** window, kung saan maaari kang mag-load ng naka-save na template at magpadala mula sa B1 (tingnan ang [Emailing a Person](../people/adding-people.md#emailing-a-person)); kung hindi, bubuksan nito ang sarili mong email app.
 
-Naka-save kasama ng card ang mga note. Mababasa at makakapagdagdag ng sarili nilang note ang sinumang makakabukas ng card -- kasama ang taong o grupong itinalaga rito. Ang mga hindi makabukas ng card ay hindi makikita ang mga note nito.
+Naka-save kasama ng card ang mga note. Mababasa at makakapagdagdag ng sarili nilang note ang sinumang makakabukas ng card -- kasama ang taong o grupong itinalaga rito. Ang mga hindi makabukas ng card ay hindi makikita ang mga note nito. Kapag may nagdagdag ng note, nakakatanggap ng notification ang taong itinalaga sa card (o ang lahat ng nasa itinalagang grupo), kasama ang sinumang sumulat na ng note sa card. Hindi nakakatanggap ng notification ang taong sumulat ng note.
+
+### Mga email ng pagtatalaga {#assignment-emails}
+
+Kapag naitalaga ang card sa isang tao, agad siyang padadalhan ng email ng B1. Ipinapakita ng email kung sino ang tungkol sa card, ang workflow at hakbang, ang petsa ng paggawa at due date, at kung sino ang itinalaga rito. Binubuksan ng button nitong **Buksan ang card** ang card sa B1 mobile web app. Tingnan ang [Aking mga Gawain](../../b1-church/getting-started/my-tasks.md).
+
+Hindi nakakatanggap ng email na ito ang mga taong pinatay ang email para sa **Tasks & Follow-Ups** sa kanilang [Mga Kagustuhan sa Notification](../../b1-church/getting-started/notification-preferences.md). Ang mga card na itinalaga sa grupo ay hindi nagpapadala ng ganitong email.
 
 ### Bulk actions
 
 Piliin ang mga checkbox ng maraming card para sabay-sabay silang aksyunan. Para piliin ang bawat card sa isang hakbang nang sabay, lagyan ng check ang kahon na **Select all** sa header ng column ng hakbang na iyon; lagyan ulit ng check para alisin ang pagkakapili. Lalabas ang isang toolbar na nagpapahintulot sa iyong **Complete**, **Snooze** (kasama ang **Pick a date…**), **Assign** (muling pagtatalaga), o **Move to…** sa ibang hakbang para sa lahat ng napiling card nang sabay.
-
-### Mga email sa pagtatalaga {#assignment-emails}
-
-Kapag naitalaga ang card sa isang tao -- sa pamamagitan ng **Default assignee** ng hakbang o ng taong pumili ng **Assign** -- agad na makakatanggap ng email ang taong iyon sa halip na maghintay sa araw-araw na digest. Ang subject ay **Card assigned:** na sinusundan ng tao o pamagat sa card, at nakalista sa email ang mga petsang **Workflow**, **Step**, **Created** at **Due**, pati kung sino ang **Assigned to**, kasama ang button na **Open card** na nagbubukas ng card sa kanilang listahan ng [My Tasks](../../b1-church/getting-started/my-tasks.md) sa app. Ang mga card na itinalaga sa grupo, o sa sarili mo, ay hindi nagpapadala ng email na ito. Maaaring i-off ng tao ang mga email na ito sa pamamagitan ng pag-off ng email para sa **Tasks & Follow-Ups** sa kanilang [Notification Preferences](../../b1-church/getting-started/notification-preferences.md).
 
 ## Pagruruta ng Card gamit ang mga Outcome at Kondisyon {#routing-cards-with-outcomes-and-conditions}
 

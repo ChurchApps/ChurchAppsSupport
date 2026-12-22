@@ -13,7 +13,7 @@ Ang Lessons.church ay nagbibigay ng mga tool upang tulungan ang iyong mga volunt
 
 ## Presenter Mode
 
-Kapag panahon na ang magturo, i-click ang **Start Lesson** sa anumang aralin. Ipinapatugtog ng Presenter Mode ang mga video at slide ng aralin nang full screen, isa-isa, ayon sa pagkakasunod-sunod ng aralin. Pinapalipat-lipat mo ang mga ito gamit ang arrow keys o ang mga arrow sa screen. Para sa classroom TV na walang kamay, awtomatikong ipinapatugtog ng app na [FreePlay](https://freeplay.church) ang nakaiskedyul na aralin.
+Kapag oras na para magturo, i-click ang **Play in browser** sa anumang aralin. Ipinapatugtog ng Presenter Mode ang mga video at slide ng aralin nang full screen, isa-isa, ayon sa pagkakasunod-sunod ng aralin. Pinapalipat-lipat mo ang mga ito gamit ang arrow keys o ang mga arrow sa screen. Para sa classroom TV na walang kamay, awtomatikong ipinapatugtog ng app na [FreePlay](https://freeplay.church) ang nakaiskedyul na aralin.
 
 ## Pagtuturo mula sa B1 App
 
@@ -33,7 +33,7 @@ Ang isang karaniwang Sunday morning workflow ay maaaring ganito:
 
 1. I-download ang bundle at i-print ang anumang activity sheets o coloring pages nang mas maaga sa linggo.
 2. Ibahagi ang link ng aralin, o ang pahina ng paparating na aralin ng classroom, sa iyong team para masuri nila ang kanilang mga papel.
-3. Buksan ang aralin sa classroom computer o TV at i-click ang **Start Lesson** kapag due na ang unang video.
+3. Buksan ang aralin sa classroom computer o TV at i-click ang **Play in browser** kapag dapat nang mag-umpisa ang unang video.
 4. Dumaan sa aralin habang sumusunod ang mga volunteer sa B1 app o sa printed script.
 
 :::tip

@@ -28,11 +28,11 @@ Dine åpne kort og oppgaver vises på tre steder, alltid nyeste først:
 - **Me** -- en seksjon **My cards** og en seksjon **My tasks**, hver med sine tre nyeste elementer og en lenke **All cards** / **All tasks**.
 - **My tasks** (`/mobile/myTasks`) -- hele listen, med en seksjon **Cards** og en seksjon **Tasks**. Trykk på **Back to Me** for å gå tilbake.
 
-Når et arbeidsflytkort tildeles deg, får du også en e-post med overskriften **Card assigned:** og kortets arbeidsflyt, steg og forfallsdato. Knappen **Open card** åpner kortet her. Du kan slå av disse e-postene under **Tasks & Follow-Ups** i [Varselinnstillinger](./notification-preferences.md).
-
 Hver rad viser elementets tittel (eller, for en oppgave uten tittel, personen den gjelder, eller gruppen for en oppgave som er tildelt en gruppe). En kortrad viser forfallsdatoen («Due» og datoen) og et merke når den er **Overdue** eller **Snoozed**; en oppgaverad viser hvem den gjelder.
 
 Når et varsel kommer om en oppgave eller et kort -- en ny tildeling, eller et nytt notat på et -- åpnes **My tasks** med det elementet allerede åpent når du trykker på det, enten i innboksen eller som pushvarsel. Hvis varselet gjelder en oppgave som ikke står på listen din, for eksempel en du har laget for noen andre, åpnes oppgaven i B1 Admin i stedet.
+
+Når et arbeidsflytkort er tilordnet deg, får du også en e-post med kortets detaljer og en knapp **Åpne kort** som tar deg til samme sted. Hvis du åpner en lenke til et kort som er tilordnet noen andre, åpnes kortet her når du har tillatelse til å se det.
 
 ## Arbeide med et kort
 
@@ -42,10 +42,11 @@ Kort kommer fra arbeidsflytene menighetens ansatte har satt opp i B1 Admin (for 
 - **Due** -- forfallsdatoen.
 - **Snoozed until** -- når du har utsatt det, datoen det kommer tilbake.
 - **About** -- personen kortet gjelder. Når katalogen deler den personen med deg, er navnet deres en lenke til [katalogprofilen](../community/member-directory.md).
+- **Tilordnet til** -- hvem kortet er tilordnet.
 - **Call** og **Email** -- personens mobilnummer og e-postadresse, når de er registrert og delt med deg. Trykk på nummeret for å ringe, eller på adressen for å starte en e-post.
 - **Created** -- når kortet ble laget.
 
-Ta deretter en handling:
+Velg deretter en handling. **Fullfør** og **Utsett** vises bare når kortet er tilordnet deg, eller du har tillatelse til å redigere oppgaver:
 
 - **Complete** -- fullfører kortet og lukker arket. Hvis menigheten din har satt opp navngitte utfall for dette steget (for eksempel **Reached** og **No answer**), vises en knapp for hvert utfall i stedet for **Complete**; trykk på den som passer, så går kortet videre deretter.
 - **Snooze** -- trykk på **1 day**, **3 days** eller **7 days** for å legge kortet til side. Det blir liggende i listen din merket **Snoozed** og viser **Snoozed until** med returdatoen.

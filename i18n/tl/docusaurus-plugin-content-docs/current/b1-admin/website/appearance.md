@@ -31,7 +31,7 @@ Kung may higit sa isang website ang iyong simbahan, gamitin ang site switcher sa
 ## Color Palette {#color-palette}
 
 1. I-click ang **Color Palette** sa panel na Style Settings.
-2. Sa ilalim ng **Color Values**, makikita mo ang limang **Base Colors** -- **Light** (pinakamaputing shade, para sa background ng seksyon), **Light Accent** (malambot na accent para sa banayad na background), **Accent** (pangunahing accent para sa mga button at highlight), **Dark Accent** (malalim na accent para sa heading at link), at **Dark** (pinakamadilim na shade, para sa body text) -- at ang **Semantic Colors**: **Primary** (mga pangunahing button at link), **Secondary**, **Success**, **Warning**, at **Error**. Ang base colors ang mga swatch na inaalok saanman sa page editor; ang semantic colors ang nagpapaandar sa mga pagpipilian ng **Color** ng elementong **Button Link** at sa mga mensahe ng status.
+2. Sa ilalim ng **Color Values**, makikita mo ang limang **Base Colors** -- **Light** (pinakamaputing shade, para sa background ng seksyon), **Light Accent** (malambot na accent para sa banayad na background), **Accent** (pangunahing accent para sa mga button at highlight), **Dark Accent** (malalim na accent para sa heading at link), at **Dark** (pinakamadilim na shade, para sa body text) -- at ang **Semantic Colors**: **Primary** (mga pangunahing button at link), **Secondary**, **Success**, **Warning**, at **Error**. Ang base colors ang mga swatch na inaalok saanman sa page editor; ang semantic colors ang nagpapagana sa mga pagpipilian ng **Color** ng elementong **Button Link** at sa mga mensahe ng status. Ginagamit din ng **Primary** ang kulay ng mga built-in na button sa iyong public site at mga naka-embed na pahina (halimbawa ang mga button sa donation, registration, at sign-up form); kapag walang naka-save na Primary, ginagamit ng mga ito ang iyong kulay na **Accent**.
 3. I-click ang alinmang color swatch para buksan ang color picker. I-drag ang selector o maglagay ng hex value para piliin ang kulay mo.
 4. Ipinapakita ng **Color Combinations Preview** ang bawat pares ng iyong base colors bilang background at teksto, para makita mo kung alin ang maganda sa mata kapag magkasama.
 5. Gamitin ang **Suggested Palettes** (labing-anim na handang scheme, **Palette 1** hanggang **Palette 16**) para magsimula sa paunang-dinisenyong color scheme. Ang pag-click sa isang palette ay naglo-load lamang ng limang base colors nito sa editor; nananatili ang iyong semantic colors.
@@ -86,7 +86,7 @@ Lumalabas ang mga site widget sa bawat pahina ng iyong site, lumulutang sa ibaba
 - **Launcher** -- Isang lumulutang na button na nagbubukas ng menu ng mabilisang access, halimbawa mga link para sa mag-give, mag-check in, o tingnan ang bulletin.
 
 1. Hanapin ang card na **Announcement & widgets** sa ibaba ng Style Settings.
-2. Para sa **Announcement Bar**, lagyan ng check ang **Enabled** at punan ang **Text**, opsyonal na **Link URL** at **Link Text**, at ang **Background Color** at **Text Color**. Magtakda ng **Start Date** at **End Date** para ipakita ang bar sa loob lamang ng panahong iyon.
+2. Para sa **Announcement Bar**, lagyan ng check ang **Enabled** at punan ang **Text**, opsyonal na **Link URL** at **Link Text**, at ang **Background Color** at **Text Color**. Magtakda ng **Start Date** at **End Date** para ipakita ang bar sa loob lamang ng panahong iyon. Lagyan ng check ang **Scroll the text across the bar** para panatilihing isang linya ang bar at gumalaw ang mensahe (at ang link nito) mula kanan papuntang kaliwa sa ibabaw nito. Humihinto ang pag-scroll habang itinuturo ng bisita ang bar, pinipindot ito, o nagta-tab papunta sa link nito, at ang mga bisitang naka-set ang device sa reduce motion ay makakakita ng karaniwang nakabalot na bar sa halip.
 3. Para sa **Launcher**, lagyan ng check ang **Enabled**, pagkatapos i-click ang **Add Action** para sa bawat link (hanggang lima) at bigyan ito ng **Label**, **URL**, at **Icon**. Piliin ang **Position** nito (kanan sa ibaba o kaliwa sa ibaba) at ang **Color** nito.
 4. I-click ang **Save**.
 
@@ -103,7 +103,7 @@ Ang card na **Redirects & analytics** (sa ibaba ng Style Settings) ay naglalaman
 
 1. I-click ang **CSS & Javascript** sa panel na Style Settings.
 2. Magdagdag ng **Custom CSS** para i-override ang mga karaniwang style para sa advanced na pag-customize. Para i-target ang isang section o element, bigyan ito ng **CSS class** sa [page editor](./page-editor.md#section-styles) at isulat dito ang rule para sa class na iyon.
-3. Magdagdag ng **Custom HTML** para sa mga tracking code o iba pang script.
+3. Magdagdag ng **Custom HTML** para sa mga tracking code o iba pang script. Tumatakbo rin ang mga script na ito sa member app ng iyong simbahan. Halimbawa, kung idaragdag mo rito ang Logos RefTagger, mamarkahan din ang mga Bible reference sa mga post ng [News](/docs/b1-church/content/news) na binubuksan sa app.
 4. Gamitin ang mga seksyong **Common CSS Examples** at **Common JavaScript Examples** para sa mga handang snippet, pagkatapos i-click ang **Save Changes**.
 
 :::warning

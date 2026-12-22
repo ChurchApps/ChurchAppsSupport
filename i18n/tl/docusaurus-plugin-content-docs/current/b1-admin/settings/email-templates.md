@@ -29,8 +29,16 @@ Hinahayaan ka ng Email Templates na mag-save ng reusable na content ng email -- 
 1. I-click ang **New Template**.
 2. Maglagay ng **Template Name** para makilala ito sa listahan, at pumili ng **Category** (General, Events, Groups, Giving, Welcome, o Text) para makatulong sa pag-aayos ng iyong mga template. Piliin ang **Text** para gumawa ng template ng text message sa halip (tingnan ang [Text Templates](#text-templates) sa ibaba).
 3. Ilagay ang linya ng **Subject**.
-4. Isulat ang **Body** gamit ang rich text editor.
+4. Isulat ang **Body** gamit ang rich text editor. Ang body box ay 400 pixels ang taas.
 5. I-click ang **Save**.
+
+## Custom HTML Design {#custom-html}
+
+Para mag-paste ng designed na email (halimbawa, isa na ginawa sa ibang email tool, na may table, larawan, o kulay na seksyon), i-click ang button na **HTML Source** (ang code icon sa dulo ng toolbar ng editor), palitan ang source ng iyong HTML, at i-click muli ang button (**Visual Editor**) para bumalik. Ginagamit ng source view ang mga kulay ng iyong B1 Admin, kaya nababasa rin ito sa Dark Mode.
+
+Kung may ginagamit ang HTML na hindi kayang i-edit ng visual editor nang hindi nawawala ang bahagi ng disenyo -- table, larawan, style sheet, o background color at spacing ng buong seksyon -- itinatago ito ng B1 nang eksakto gaya ng pagkakasulat. Sa halip na editable na body, makikita mo ang preview ng disenyo na may tala na *This email uses custom HTML. Use HTML Source to edit it.*, at naka-gray out ang mga formatting button. Gumawa ng mga pagbabago sa **HTML Source**. Gumagana pa rin doon ang mga merge field chip: i-click ang lugar sa source kung saan mo gustong ilagay ang field, pagkatapos i-click ang chip.
+
+Nananatiling editable sa visual editor ang mas simpleng HTML, at napapanatili ang kulay, laki, at font ng teksto kapag binuksan mo muli ang na-save na template. Pareho ring pinapanatili ng Send Email dialog para sa [pagpapadala ng email sa grupo](../groups/group-members.md#emailing-group-members) ang mga custom HTML design.
 
 ## Mga Merge Field {#merge-fields}
 

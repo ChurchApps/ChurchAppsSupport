@@ -13,7 +13,7 @@ B1.church에는 추가 비용 없이 쓸 수 있는 완전한 웹사이트 빌�
 
 ## 교육 영상 {#training-video}
 
-<YouTube id="aA4UahZpmXg" title="B1에서 교회 웹사이트 출시하기" next="B1에서 페이지와 내비게이션 편집하기" nextUrl="/docs/b1-admin/website/page-editor" />
+<YouTube id="E_9w7NNcp5A" title="B1에서 교회 웹사이트 출시하기" next="B1에서 페이지와 내비게이션 편집하기" nextUrl="/docs/b1-admin/website/page-editor" />
 
 <div class="prereqs">
 <h4>시작하기 전에</h4>

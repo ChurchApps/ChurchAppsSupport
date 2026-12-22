@@ -159,6 +159,8 @@ Dans B1Admin : **Paramètres → Développeur → Applications connectées** aff
 | `GET /membership/oauth/connections` | JWT | Lister les connexions actives de l'appelant (avec le nom du client et les portées) |
 | `DELETE /membership/oauth/connections/:id` | JWT | Révoquer une connexion par son identifiant de jeton OAuth -- le jeton cesse de fonctionner dès la requête suivante |
 
+Les deux points de terminaison nécessitent l'autorisation **Modifier les paramètres de l'église** ou **Server.Admin**.
+
 La liste exclut automatiquement les jetons expirés.
 
 ## Portées et consentement
@@ -201,6 +203,24 @@ Renvoie 201 avec `client_id`, `client_id_issued_at`, `client_name`, `redirect_ur
 - Limité à 20 enregistrements par heure et par adresse IP.
 
 Sur la page de consentement de B1Admin, un client qui s'est enregistré lui-même affiche un avertissement indiquant qu'il s'est enregistré seul ; il ne peut jamais faire plus que le compte B1 de l'utilisateur, et il peut être déconnecté dans **Paramètres → Développeur → Applications connectées**.
+
+### Délégation de l'administration du serveur {#server-admin-delegation}
+
+Par défaut, une connexion ne transporte jamais l'autorisation **Server.Admin** de l'utilisateur, même lorsque l'étendue couvre tout (la page de consentement l'indique par « Toutes vos autorisations dans cette église »). Un administrateur du serveur peut y consentir explicitement. La page de consentement affiche une case **Accorder un accès administrateur complet au serveur**, avec l'avertissement qu'elle « remplace les autorisations ci-dessus » et permet à l'application d'« effectuer des actions à l'échelle du serveur, y compris des modifications affectant d'autres églises », uniquement lorsque toutes les conditions suivantes sont réunies :
+
+- le client est enregistré lui-même (enregistrement dynamique du client) et la requête utilise PKCE `S256`,
+- le `redirect_uri` fait partie des URI enregistrées du client, et
+- l'utilisateur connecté dispose de **Server.Admin**.
+
+Cocher la case envoie `delegate_admin: true` à `POST /membership/oauth/authorize`. L'API revérifie les mêmes conditions et renvoie `403 access_denied` sinon. Un client ne peut pas le demander lui-même : une valeur `admin:full` dans le `scope` demandé est rejetée avec `invalid_scope`.
+
+Une autorisation déléguée :
+
+- indique `scope: "admin:full"` et transporte toutes les autorisations de l'utilisateur dans l'église ainsi que l'autorisation globale **Server.Admin**, sans filtrage de l'étendue ;
+- émet des jetons d'accès valables 15 minutes au maximum (`expires_in` ≤ 900), afin que le client les renouvelle souvent ;
+- relit le rôle global de l'utilisateur à chaque échange de code et à chaque renouvellement. Dès que l'utilisateur n'est plus administrateur du serveur, l'échange ou le renouvellement échoue avec `invalid_grant` et l'utilisateur doit se reconnecter.
+
+Si l'appel d'autorisation échoue, quelle qu'en soit la raison, la page de consentement affiche « Échec de l'autorisation. Relancez la connexion et réessayez. »
 
 ## Prise en charge par le SDK {#sdk-support}
 

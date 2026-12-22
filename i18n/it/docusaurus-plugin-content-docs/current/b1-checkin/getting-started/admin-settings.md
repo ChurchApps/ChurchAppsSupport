@@ -1,14 +1,14 @@
 ---
 title: "Impostazioni amministratore e PIN del chiosco"
 sidebar_label: "Impostazioni amministratore"
-description: "Apri le Impostazioni amministratore nascoste di un chiosco B1 Checkin, proteggile con un PIN, passa tra le modalità self-service e postazione con personale, e disconnetti il tablet."
+description: "Apri le Impostazioni amministratore nascoste di un chiosco B1 Checkin, proteggile con un PIN, scegli le modalità Self Check-in, Check-in assistito o Check-out, registra una postazione gestita, esegui la diagnostica della postazione e disconnetti il tablet."
 ---
 
 # Impostazioni amministratore e PIN del chiosco
 
 <div class="article-intro">
 
-Ogni tablet di B1 Church Checkin ha una schermata nascosta **Impostazioni amministratore** per il volontario o il membro dello staff che se ne occupa. Da lì puoi cambiare il culto o la stampante, proteggere il chiosco con un PIN, attivare gli strumenti per le postazioni con personale, far partire il tablet dallo scanner con la fotocamera, inviare un avviso di emergenza o disconnetterti. Queste impostazioni risiedono sul tablet stesso, quindi ogni chiosco può essere configurato in modo diverso.
+Ogni tablet di B1 Church Checkin ha una schermata nascosta **Impostazioni amministratore** per il volontario o il membro dello staff che se ne occupa. Da lì scegli la modalità della postazione, cambi il culto o la stampante, testi la postazione, proteggi il chiosco con un PIN, scegli la fotocamera dello scanner, fai partire il tablet dallo scanner con la fotocamera, registri il tablet come postazione gestita o esci. Queste impostazioni risiedono sul tablet stesso, quindi ogni chiosco può essere configurato in modo diverso.
 
 </div>
 
@@ -16,7 +16,7 @@ Ogni tablet di B1 Church Checkin ha una schermata nascosta **Impostazioni ammini
 <h4>Prima di iniziare</h4>
 
 - [Accedi](./logging-in.md) al chiosco e seleziona la tua chiesa
-- Se è già stato impostato un PIN del chiosco, conoscilo -- non c'è modo di reimpostarlo dall'interno dell'app
+- Conosci il PIN del chiosco -- non c'è modo di reimpostarlo dall'interno dell'app
 
 </div>
 
@@ -24,41 +24,48 @@ Ogni tablet di B1 Church Checkin ha una schermata nascosta **Impostazioni ammini
 
 Le Impostazioni amministratore sono volutamente nascoste, così le famiglie che usano il chiosco non possono cambiarne la configurazione.
 
-1. Tocca il **logo della chiesa** nell'intestazione **sette volte** in rapida successione. Fai una pausa di più di due secondi e il conteggio ricomincia da capo.
+1. Tocca il **logo della chiesa** nell'intestazione **sette volte** in rapida successione. Fai una pausa di più di due secondi e il conteggio ricomincia da capo. Il gesto funziona solo dopo che è stata selezionata una chiesa.
 2. Se è impostato un PIN del chiosco, compare la finestra **Inserisci PIN amministratore**. Digita il PIN sul tastierino numerico e tocca **OK**.
 3. Si apre la schermata **Impostazioni amministratore**.
 
-Tocca **Torna al chiosco** in basso per tornare alla schermata da cui sei partito.
+Tocca **Torna al chiosco** in basso per uscire. Il chiosco cancella eventuali famiglie in corso e torna alla schermata iniziale della sua modalità (la schermata di ricerca, o il tastierino di check-out su una postazione Check-out), oppure alla schermata dei servizi se non è ancora selezionato alcun servizio.
 
 :::tip
-Quando è selezionata una stampante, sul bordo destro dell'intestazione compare un piccolo punto di stato. Toccandolo si apre direttamente le [impostazioni della stampante](./printer-setup.md); se è impostato un PIN, prima compare la richiesta del PIN.
+Una volta selezionato un servizio, un piccolo indicatore di stato della stampante compare sul bordo destro dell'intestazione. Toccandolo si apre direttamente le [impostazioni della stampante](./printer-setup.md); se è impostato un PIN, prima compare la richiesta del PIN. Vedi [Stato della stampante nell'intestazione](./printer-setup.md#the-printer-status-dot).
 :::
 
 ## Le opzioni delle impostazioni amministratore {#the-admin-settings-options}
 
+La schermata ha due parti: **Modalità postazione** in alto e **Impostazioni dispositivo** sotto.
+
 | Opzione | Cosa fa |
 |---|---|
+| **Modalità postazione** | Scegli **Self Check-in**, **Check-in assistito** o **Check-out**. Vedi [Modalità postazione](#self-service-and-manned-stations). |
 | **Cambia culto** | Torna alla [schermata dei culti](../check-in/selecting-service.md) per scegliere un culto diverso per questo chiosco. |
 | **Cambia stampante** | Apre le [impostazioni della stampante](./printer-setup.md) per cercare, selezionare e provare una stampante di etichette. |
-| **Imposta PIN amministratore** / **Cambia PIN amministratore** | Crea o cambia il PIN che protegge le Impostazioni amministratore. L'etichetta dice **Imposta PIN amministratore** finché non esiste un PIN. Vedi [Proteggere il chiosco con un PIN](#protecting-the-kiosk-with-a-pin). |
-| **Avviso di emergenza** | Invia un SMS ai tutori di ogni famiglia registrata a un culto. Vedi [Avviso di emergenza](../check-in/checking-out.md#emergency-broadcast). |
-| **Modalità postazione con personale** | Interruttore. Aggiunge a questa postazione il check-out, la chiamata, la ristampa e la modifica dei profili. Vedi [Self-service e postazioni con personale](#self-service-and-manned-stations). |
-| **Avvia con lo scanner** | Interruttore. Apre lo scanner con la fotocamera invece del tastierino, e vi torna dopo ogni check-in. Vedi [Avviare con lo scanner](../check-in/scanning-codes.md#starting-on-the-scanner). |
-| **Esci** | Disconnette il tablet dall'account del chiosco. Vedi [Uscire](#logging-out). |
+| **Diagnostica postazione** | Verifica la connessione, il culto, la fotocamera e la stampante. Vedi [Diagnostica della postazione](#station-diagnostics). |
+| **Imposta PIN amministratore** / **Cambia PIN amministratore** | Crea o cambia il PIN che protegge le Impostazioni amministratore. Vedi [Proteggere il chiosco con un PIN](#protecting-the-kiosk-with-a-pin). |
+| **Fotocamera scanner** | Mostra **Anteriore** o **Posteriore**. Tocca per cambiare quale fotocamera aprono gli scanner di codici. La fotocamera anteriore è quella predefinita, per un tablet rivolto verso la famiglia. |
+| **Avvia con lo scanner** | Interruttore. Apre lo scanner con la fotocamera invece del tastierino, e vi torna dopo ogni check-in. Non mostrato in modalità Check-out. Vedi [Avviare con lo scanner](../check-in/scanning-codes.md#starting-on-the-scanner). |
+| **Registra postazione** | Trasforma questo tablet in una postazione gestita con un proprio accesso al dispositivo. Mostrato solo finché il tablet non è registrato. Vedi [Registrare una postazione gestita](#registering-a-managed-station). |
+| **Esci** | Disconnette il tablet. Vedi [Uscire](#logging-out). |
 
 Il numero di versione dell'app è mostrato in fondo alla schermata. Tienilo a portata di mano se contatti il supporto.
 
+:::info
+L'opzione **Avviso di emergenza** non è più sul chiosco. Il personale ora invia avvisi di emergenza e chiamate ai genitori da [Check-in in tempo reale](../../b1-admin/attendance/live-check-in.md) in B1 Admin.
+:::
+
 ## Proteggere il chiosco con un PIN {#protecting-the-kiosk-with-a-pin}
 
-Senza un PIN, chiunque conosca il gesto dei sette tocchi può aprire le Impostazioni amministratore. Un PIN è fortemente consigliato su qualsiasi tablet lasciato in un atrio.
+Il chiosco chiede un PIN durante la configurazione: subito dopo che [selezioni la tua chiesa](./logging-in.md#selecting-your-church), e ogni volta che l'app si avvia su un tablet senza PIN, la schermata **Imposta PIN amministratore** chiede di *Creare un PIN di 4-6 cifre per proteggere le impostazioni amministratore* prima che si apra la schermata dei servizi.
 
 ### Impostare un PIN {#setting-a-pin}
 
-1. Apri le Impostazioni amministratore e tocca **Imposta PIN amministratore**.
-2. Sotto **Inserisci un PIN**, digita **da 4 a 6 cifre** sul tastierino numerico. I sei cerchi sopra il tastierino si riempiono mentre digiti; gli ultimi due sono tratteggiati perché sono facoltativi. Tocca **Continua**. Un PIN più corto di quattro cifre mostra **Il PIN deve avere almeno 4 cifre**.
-3. Sotto **Conferma il tuo PIN**, digita di nuovo le stesse cifre e tocca **Conferma il tuo PIN**. Se i due inserimenti non coincidono, l'app mostra **I PIN non corrispondono. Riprova.** e cancella il secondo inserimento.
+1. Nella schermata **Imposta PIN amministratore** (oppure in Impostazioni amministratore, **Imposta PIN amministratore**), digita **da 4 a 6 cifre** sul tastierino numerico sotto **Inserisci un PIN**. I sei cerchi sopra il tastierino si riempiono mentre digiti; gli ultimi due sono tratteggiati perché sono facoltativi. Tocca **Continua**. Un PIN più corto di quattro cifre mostra **Il PIN deve avere almeno 4 cifre**.
+2. Sotto **Conferma il tuo PIN**, digita di nuovo le stesse cifre e tocca **Conferma il tuo PIN**. Se i due inserimenti non coincidono, l'app mostra **I PIN non corrispondono. Riprova.** e cancella il secondo inserimento.
 
-Il PIN entra in vigore subito. Da ora in poi il gesto dei sette tocchi e il punto di stato della stampante nell'intestazione chiederanno il PIN.
+Il PIN entra in vigore subito. Da ora in poi il gesto dei sette tocchi e l'indicatore della stampante nell'intestazione chiederanno il PIN.
 
 ### Cambiare il PIN {#changing-the-pin}
 
@@ -76,20 +83,64 @@ Non esiste un'opzione "PIN dimenticato". Il PIN è memorizzato solo sul tablet, 
 
 ### Rimuovere il PIN {#removing-the-pin}
 
-Il PIN non può essere rimosso da solo. [Uscire](#logging-out) cancella il PIN insieme alla selezione della chiesa; dopo aver effettuato di nuovo l'accesso, il chiosco è sbloccato finché non imposti un nuovo PIN.
+Il PIN non può essere rimosso da solo. [Uscire](#logging-out) cancella il PIN insieme alla selezione della chiesa; dopo aver effettuato di nuovo l'accesso e scelto la chiesa, il chiosco chiede un nuovo PIN.
 
-## Self-service e postazioni con personale {#self-service-and-manned-stations}
+## Modalità postazione {#self-service-and-manned-stations}
 
-Ogni chiosco parte in modalità **self-service**, in cui le famiglie fanno tutto il check-in da sole. Attivando la **Modalità postazione con personale** si aggiungono strumenti pensati per una postazione presidiata da un volontario:
+Sotto **Modalità postazione**, tocca una delle tre modalità. La scelta vale solo per questo tablet e viene ricordata dopo i riavvii.
+
+| Modalità | Mostrata sul tablet come | Cosa fa la postazione |
+|---|---|---|
+| **Self Check-in** | *Le famiglie fanno il check-in da sole e stampano le etichette.* | Il default. Le famiglie cercano o scansionano, scelgono le aule e stampano le proprie etichette. Su questa postazione non c'è check-out. |
+| **Check-in assistito** | *Aiuta le famiglie, gestisce gli arrivi in attesa e gestisce i ritiri.* | Per un banco presidiato da un volontario. Aggiunge gli strumenti di check-out, la modifica dei profili e la lista d'attesa (vedi sotto). |
+| **Check-out** | *Verifica i ritiri e torna al tastierino del codice.* | Un banco solo per i ritiri. La postazione si apre sul tastierino del codice di [check-out](../check-in/checking-out.md) invece che sulla schermata di ricerca e vi torna dopo ogni ritiro. Non può fare il check-in di nessuno. |
+
+**Check-in assistito** aggiunge questi strumenti:
 
 - Un pulsante **Check out** nella [schermata di ricerca](../check-in/looking-up-members.md), che apre il [flusso di check-out](../check-in/checking-out.md) con inserimento del codice di sicurezza, scansione e ricerca per nome o telefono.
-- Un'**icona matita** su ogni scheda dei membri del nucleo familiare, per [modificare il profilo della persona](../check-in/household-review.md#editing-a-profile-manned-stations) -- nome, data di nascita, cellulare, email e note del cartellino.
-- I pulsanti **Chiama il genitore** e **Ristampa etichette** nella schermata di check-out.
+- Un'**icona a matita** su ogni scheda dei membri del nucleo familiare per [modificare il profilo della persona](../check-in/household-review.md#editing-a-profile-manned-stations) -- nome, data di nascita, cellulare, email e note del cartellino. Le postazioni registrate non mostrano la matita.
+- **Ristampa etichette** nella schermata di check-out.
+- **Elenco arrivi**, una lista d'attesa per le famiglie che arrivano mentre il chiosco non riesce a raggiungere il server. Vedi [Tenere una lista d'attesa durante un'interruzione](./troubleshooting.md#keeping-a-waiting-list-during-an-outage).
 
-L'interruttore vale solo per questo tablet ed è ricordato anche dopo i riavvii. Tocca la riga o l'interruttore per cambiarlo; la modifica ha effetto la volta successiva in cui viene mostrata la schermata di ricerca.
+Una postazione **Check-out** ha anche check-out, ristampa, scansione e ricerca per nome. Poiché non fa mai il check-in di nessuno, ignora la finestra di check-in del culto e si apre anche quando tutte le finestre di check-in degli orari di culto sono chiuse.
 
 :::tip
-Una configurazione comune prevede uno o due chioschi self-service nell'atrio più una postazione con personale alla postazione di check-in dei bambini, per check-out, domande ed etichette smarrite.
+Una configurazione comune prevede uno o due chioschi Self Check-in nell'atrio, una postazione di check-in assistito al banco dei bambini per domande ed etichette smarrite, e una postazione Check-out vicino alle porte delle aule al momento del ritiro.
+:::
+
+Una volta che un tablet è [registrato](#registering-a-managed-station), la sua modalità è gestita da B1 Admin e le opzioni di modalità sul tablet sono disattivate (in grigio). La schermata mostra **Gestito in B1Admin** e il nome della postazione.
+
+## Diagnostica della postazione {#station-diagnostics}
+
+Tocca **Diagnostica postazione** per verificare la postazione prima di aprire il check-in. La schermata controlla:
+
+- **API Membership** e **API Attendance** -- **Connesso**, oppure **Controlla connessione o permessi** se il tablet non riesce a raggiungere il server o l'account non ha accesso. Tocca **Esegui di nuovo i controlli** per ripeterli.
+- **Culto** -- i nomi degli orari del culto selezionato, oppure **Seleziona un culto**.
+- **Fotocamera** -- tocca **Prova fotocamera** per aprire un'anteprima con la fotocamera dello scanner selezionata. Riporta **Anteprima aperta**, **Permesso negato** oppure **Fotocamera non disponibile**.
+- **Stampante etichette** -- il modello di stampante selezionato, oppure **Nessuna stampante selezionata**. Tocca **Stampa etichetta di prova** per stampare una breve etichetta di prova, poi controlla l'etichetta stessa: **Driver confermato · controlla l'etichetta** significa che la stampante l'ha accettata. In un browser web questa riga riporta **Richiede l'app nativa**.
+
+## Registrare una postazione gestita {#registering-a-managed-station}
+
+Per impostazione predefinita un chiosco resta connesso con l'account dello staff che ha effettuato l'accesso, e può fare tutto ciò che i permessi di quell'account consentono. Registrare il tablet sostituisce quell'accesso con un accesso di dispositivo proprio, che può svolgere solo le attività del chiosco consentite dalla sua modalità. Le postazioni registrate si elencano, si rinominano, cambiano modalità e si revocano dalla scheda **Postazioni** di [Check-in in tempo reale](../../b1-admin/attendance/live-check-in.md#stations) in B1 Admin.
+
+L'account con cui si accede al chiosco deve avere il permesso **Modifica impostazioni chiesa** per registrare una postazione.
+
+1. Termina eventuali check-in in corso e svuota la lista d'attesa.
+2. In **Modalità postazione**, scegli la modalità che questa postazione deve usare.
+3. Tocca **Registra postazione**.
+4. Digita un **Nome postazione** (fino a 60 caratteri), ad esempio "Check-out nido", e tocca **Registra dispositivo**.
+
+Il chiosco sostituisce l'accesso dello staff con quello della postazione e torna alla sua schermata iniziale. Se la registrazione non riesce, mostra **Registrazione non riuscita. Controlla la connessione e il permesso Modifica impostazioni.**
+
+Dopo la registrazione:
+
+- L'app nativa mantiene la registrazione tra i riavvii e accede automaticamente con essa. In un browser web la registrazione dura solo fino al ricaricamento della pagina.
+- La postazione verifica con il server circa ogni 15 secondi. Quando qualcuno cambia la sua modalità in B1 Admin, la postazione cancella la famiglia sullo schermo e passa alla schermata iniziale della nuova modalità. Quando la postazione viene revocata, si disconnette e torna alla schermata di accesso.
+- La postazione può comunque cercare famiglie, farne il check-in, aggiungere ospiti e registrare i ritiri secondo la sua modalità, ma non può modificare i profili.
+- Se si accede di nuovo sul tablet con un account dello staff, la registrazione della postazione viene rimossa dal tablet. Revoca la vecchia registrazione in B1 Admin perché non resti elencata.
+
+:::warning
+Disconnettersi da un tablet registrato non revoca la sua registrazione sul server. Quando dismetti o sostituisci un tablet, revocalo dalla scheda **Postazioni** di Check-in in tempo reale.
 :::
 
 ## Avviare con lo scanner {#starting-on-the-scanner}
@@ -99,9 +150,9 @@ Attiva **Avvia con lo scanner** su una postazione dove la maggior parte delle fa
 ## Uscire {#logging-out}
 
 1. Apri le Impostazioni amministratore e tocca **Esci**.
-2. Una finestra **Menu segreto** chiede **Sei sicuro di voler uscire?** Tocca **Esci** per confermare oppure **Annulla** per restare connesso.
+2. Una finestra chiede **Sei sicuro di voler uscire?** e avvisa: *Uscendo cancelli le liste d'attesa di questa postazione per tutti i culti. Completa prima eventuali check-in in sospeso.* Tocca **Esci** per confermare oppure **Annulla** per restare connesso.
 
-Uscire rimuove l'accesso salvato, la selezione della chiesa e il PIN del chiosco, e riporta alla [schermata di accesso](./logging-in.md). Le impostazioni della stampante, **Modalità postazione con personale** e **Avvia con lo scanner** restano sul tablet, quindi dopo il nuovo accesso non devi configurare di nuovo la stampante.
+Uscire rimuove l'accesso salvato (o la registrazione della postazione), la selezione della chiesa, il PIN del chiosco e qualsiasi lista d'attesa, reimposta la modalità della postazione su **Self Check-in** e riporta alla [schermata di accesso](./logging-in.md). Le impostazioni della stampante, **Fotocamera scanner** e **Avvia con lo scanner** restano sul tablet, quindi dopo il nuovo accesso non devi configurare di nuovo la stampante.
 
 :::warning
 Esci solo quando devi cambiare account o chiesa. Un chiosco disconnesso richiede l'email dell'account, la password e l'eventuale codice a due fattori prima di poter registrare qualcuno.
@@ -111,16 +162,19 @@ Esci solo quando devi cambiare account o chiesa. Un chiosco disconnesso richiede
 
 | Elemento | Dove viene impostato | Cancellato da |
 |---|---|---|
-| Token di accesso (non la tua password) | [Accesso](./logging-in.md) | Uscire |
+| Token di accesso (non la tua password), o la registrazione della postazione | [Accesso](./logging-in.md) o **Registra postazione** | Uscire |
 | Chiesa selezionata e il suo logo | Selezione della chiesa | Uscire |
 | PIN del chiosco e blocco | Impostazioni amministratore | Uscire |
+| Modalità postazione | Impostazioni amministratore (o B1 Admin per una postazione registrata) | Uscire, che la reimposta a Self Check-in |
+| Lista d'attesa (solo le ultime quattro cifre del telefono, per un massimo di due ore) | Elenco arrivi su una postazione di check-in assistito | Rimozione di ogni voce, scadenza o Uscire |
 | Stampante selezionata | [Impostazioni della stampante](./printer-setup.md) | Scegliere **Nessuna stampante** |
-| Modalità postazione con personale, Avvia con lo scanner | Impostazioni amministratore | Disattivare l'interruttore |
+| Fotocamera scanner, Avvia con lo scanner | Impostazioni amministratore | Cambiare l'impostazione |
 | Modelli di etichetta in cache e tema del chiosco | Scaricati automaticamente | Aggiornati a ogni caricamento |
 
 ## Articoli correlati {#related-articles}
 
 - [Accedere](./logging-in.md) -- accedere e selezionare una chiesa
 - [Configurazione della stampante](./printer-setup.md) -- scegliere e provare una stampante di etichette
-- [Check-out e sicurezza dei bambini](../check-in/checking-out.md) -- gli strumenti della postazione con personale
+- [Check-out e sicurezza dei bambini](../check-in/checking-out.md) -- gli strumenti delle postazioni di check-in assistito e Check-out
+- [Check-in in tempo reale](../../b1-admin/attendance/live-check-in.md) -- supervisione delle aule e gestione delle postazioni registrate in B1 Admin
 - [Schermo del kiosk, schermata di inattività e lingua](./kiosk-display.md) -- le impostazioni valide per tutta la chiesa che questo chiosco rispetta

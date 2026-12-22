@@ -51,7 +51,9 @@ A dimmed room can still be chosen: tapping it asks **Emma Smith is outside Nurse
 
 ## Closed Rooms
 
-A room that staff have closed in B1 Admin shows a red **Closed** badge and is dimmed. Tapping it asks **Nursery is closed for check-in -- check in anyway?** Tap **Check In Anyway** only if a staff member says so; otherwise **Cancel** and choose an open room. Even if you proceed, the server may still refuse the check-in if the room is full or closed; see [Full Rooms and Volunteer Ratios](./completing-checkin.md#full-rooms-and-volunteer-ratios).
+While you choose, the kiosk checks each room's status with the server about every 30 seconds. An open room shows a green **Open** badge, or a red **Full** badge once it has reached its [capacity](../../b1-admin/attendance/checkin-safety.md#room-capacity-and-closing-a-room). A full room can still be tapped, but the server refuses check-in to it, so pick another room.
+
+A room that staff have closed in B1 Admin shows a red **Closed** badge and is dimmed. Closing a room in B1 Admin shows up on the kiosk within about 30 seconds, without choosing the service again. Tapping it asks **Nursery is closed for check-in -- check in anyway?** Tap **Check In Anyway** only if a staff member says so; otherwise **Cancel** and choose an open room. Even if you proceed, the server may still refuse the check-in if the room is full or closed; see [Full Rooms and Volunteer Ratios](./completing-checkin.md#full-rooms-and-volunteer-ratios).
 
 ## Choosing No Group
 

@@ -51,7 +51,9 @@ Ein abgeblendeter Raum kann trotzdem gewählt werden: Beim Antippen fragt die Ap
 
 ## Geschlossene Räume {#closed-rooms}
 
-Ein Raum, den Mitarbeitende in B1 Admin geschlossen haben, zeigt ein rotes Abzeichen **Geschlossen** und ist abgeblendet. Beim Antippen fragt die App **Krippe ist für den Check-in geschlossen – trotzdem einchecken?** Tippen Sie nur dann auf **Trotzdem einchecken**, wenn eine mitarbeitende Person dies sagt; andernfalls auf **Abbrechen** und einen offenen Raum wählen. Selbst wenn Sie fortfahren, kann der Server den Check-in noch ablehnen, falls der Raum voll oder geschlossen ist; siehe [Volle Räume und Betreuungsschlüssel](./completing-checkin.md#full-rooms-and-volunteer-ratios).
+Während Sie wählen, prüft das Kiosk etwa alle 30 Sekunden den Status jedes Raums beim Server. Ein offener Raum zeigt ein grünes Abzeichen **Offen**, oder ein rotes Abzeichen **Voll**, sobald er seine [Kapazität](../../b1-admin/attendance/checkin-safety.md#room-capacity-and-closing-a-room) erreicht hat. Ein voller Raum kann noch angetippt werden, aber der Server lehnt den Check-in dort ab; wählen Sie daher einen anderen Raum.
+
+Ein Raum, den Mitarbeiter in B1 Admin geschlossen haben, zeigt ein rotes Abzeichen **Geschlossen** und ist abgeblendet. Wenn Mitarbeiter einen Raum in B1 Admin schließen, erscheint das innerhalb von etwa 30 Sekunden auf dem Kiosk, ohne dass Sie den Gottesdienst erneut wählen müssen. Beim Antippen fragt die App **Krippe ist für den Check-in geschlossen – trotzdem einchecken?** Tippen Sie nur dann auf **Trotzdem einchecken**, wenn eine mitarbeitende Person dies sagt; andernfalls auf **Abbrechen** und einen offenen Raum wählen. Selbst wenn Sie fortfahren, kann der Server den Check-in noch ablehnen, falls der Raum voll oder geschlossen ist; siehe [Volle Räume und Betreuungsschlüssel](./completing-checkin.md#full-rooms-and-volunteer-ratios).
 
 ## Keine Gruppe wählen {#choosing-no-group}
 

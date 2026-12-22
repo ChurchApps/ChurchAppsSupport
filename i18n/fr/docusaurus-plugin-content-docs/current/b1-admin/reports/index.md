@@ -22,6 +22,7 @@ B1 Admin vous offre plusieurs façons d'extraire des données sur votre communau
 
 ### Présences {#attendance}
 - **[Rapports de présence](./attendance-reports.md)** -- Les tendances de présence et les données de présence par groupe se trouvent dans la section **Présences**.
+- **[Rapport d'engagement](./engagement-report.md)** -- Comparez une période à la précédente : premiers visiteurs revenus, personnes qui ont cessé de venir, et participation aux groupes et au bénévolat. Se trouve sous l'onglet **Engagement**, dans **Présences > Toutes les années**.
 
 ### Dons {#donations}
 - **[Sommaire des dons](./donation-summary.md)** -- Les totaux de dons et la ventilation par fonds se trouvent dans la section **Dons**.
@@ -44,7 +45,7 @@ Les rapports intégrés de B1 s'ouvrent à l'adresse **admin.b1.church/reports/`
 | `/reports/donationSummary` | [Sommaire des dons](./donation-summary.md) -- totaux des dons par fonds | Fonds, dates | Voir les sommaires de dons |
 | `/reports/lapsedGivers` | [Donateurs inactifs](../donations/donation-reports.md#lapsed-givers) -- personnes qui ont donné pendant une période mais plus depuis | Dates de la période | Voir les dons |
 
-Les rapports sur les présences et les dons sont aussi accessibles depuis leur propre section (**Présences > Toutes les années** et **Dons > Sommaire**), ce qui est la façon habituelle de les lancer.
+Le [Rapport d'engagement](./engagement-report.md) n'a pas d'adresse propre ; ouvrez-le depuis **Présences > Toutes les années > Engagement**. Les rapports sur les présences et les dons sont aussi accessibles depuis leur propre section (**Présences > Toutes les années** et **Dons > Sommaire**), ce qui est la façon habituelle de les lancer.
 
 :::info
 La qualité des rapports dépend de la régularité de la saisie des données. Assurez-vous que votre équipe [suit les présences](../attendance/tracking-attendance.md), [enregistre les dons](../donations/recording-donations.md) et tient les [fiches des personnes](../people/adding-people.md) à jour pour obtenir les résultats les plus exacts.

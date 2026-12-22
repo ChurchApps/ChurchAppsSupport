@@ -25,13 +25,15 @@ Det første trinnet i hver innsjekking er å velge hvilken gudstjeneste du delta
 2. Du ser en liste over alle gudstjenestene som er konfigurert for menigheten din. Hver gudstjeneste vises som en rad med gudstjenestens navn (for eksempel «Søndag formiddag» eller «Onsdag kveld») og, under den, **campus** gudstjenesten hører til.
 3. Trykk på gudstjenesten du deltar på. Raden viser en spinner mens gudstjenesten lastes.
 
-Appen laster gudstjenestetidene og gruppene som hører til den gudstjenesten, og tar deg deretter til [oppslagsskjermbildet for medlemmer](./looking-up-members.md).
+Appen laster gudstjenestetidene og gruppene som hører til den gudstjenesten, og tar deg deretter til [oppslagsskjermbildet for medlemmer](./looking-up-members.md), eller til [utsjekkingstastaturet](./checking-out.md) på en Checkout-stasjon.
+
+På en Assisted Check-in-stasjon viser en gudstjeneste som fortsatt har oppføringer på [ventelisten](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage), **Resume waiting list** og antallet under navnet.
 
 ## Når innsjekking ikke er åpen
 
 Hvis administratoren din har gitt en gudstjenestetid en [innsjekkingsplan](../../b1-admin/attendance/setup.md#setting-a-check-in-schedule), lar appen familier velge den gudstjenestetiden bare mens innsjekkingsvinduet er åpent. Gudstjenestetider der vinduet er stengt akkurat nå, vises fortsatt på [husstandsskjermbildet](./household-review.md), men er merket **Stengt** (for eksempel **Stengt · åpner søn 9:30**) i stedet for å tilby en gruppeknapp.
 
-Hvis alle gudstjenestetidene for gudstjenesten du trykket på er stengt, forteller appen deg når innsjekkingen åpner -- for eksempel **«Innsjekking for denne gudstjenesten åpner søn 9:30.»** (Hvis ingen åpningstid kan vises, står det **«Innsjekking er ikke åpen for denne gudstjenesten akkurat nå.»**) Trykk på **Tilbake** for å gå tilbake til gudstjenestelisten og velge en annen gudstjeneste, eller vent til vinduet åpner og prøv igjen.
+Hvis alle gudstjenestetidene for gudstjenesten du trykket på er stengt, forteller appen deg når innsjekkingen åpner -- for eksempel **«Innsjekking for denne gudstjenesten åpner søn 9:30 AM.»** (Hvis ingen åpningstid kan vises, står det **«Innsjekking er ikke åpen for denne gudstjenesten akkurat nå.»**) Trykk på **Tilbake** for å gå tilbake til gudstjenestelisten og velge en annen gudstjeneste, eller vent til vinduet åpner og prøv igjen. En [Checkout-stasjon](../getting-started/admin-settings.md#self-service-and-manned-stations) ignorerer tidsplanen, siden den bare sjekker folk ut.
 
 :::info
 Innsjekkingsvinduene følger tidssonen for gudstjenestens campus. Hvis campusen ikke har en tidssone satt, brukes menighetens tidssone i stedet. Hvis en gudstjenestetid ser ut til å åpne på feil klokkeslett, be administratoren din om å sjekke tidssonen i campus- eller menighetsinnstillingene. På husstandsskjermbildet bruker kiosken også nettbrettets egen klokke for å åpne og stenge gudstjenestetider, så pass på at nettbrettet er satt til riktig klokkeslett og tidssone.

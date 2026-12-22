@@ -50,13 +50,13 @@ Os modelos ficam em `models/Registration.ts`; os mapeamentos de tabelas em `db/D
 | `registrationPayments` | O livro-razão de pagamentos: uma linha por movimentação de dinheiro em uma inscrição | registrationId, gatewayId, provider, transactionId, method, amount, currency, **kind** (`charge` online / `payment` registrado pela equipe offline / `refund`), **status** (`succeeded`, ou `pending` enquanto um reembolso pelo gateway está em andamento), personId |
 | `registrationCoupons` | Códigos de desconto por evento | eventId, code, **discountType** (`percent` / `amount`), **value**, startDate, endDate, **minMembers**, **maxUses**, active |
 
-As configurações de inscrição ficam na linha de `events`: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (bit, padrão 1), **`allowPayLater`** (bit, padrão 0) e **`confirmationMessage`** (VARCHAR(2000) anulável, texto simples). As três últimas vieram nas migrações `content/2026-11-24_registration_payment_options` e `content/2026-11-24_event_confirmation_message`, junto com `registrationTypes.depositAmount` (DECIMAL(10,2) NULL). Os eventos também ganharam um campo de texto livre `location` (VARCHAR(255)), sem relação com o restante, na migração `content/2026-11-23_event_location`.
+As configurações de inscrição ficam na linha de `events`: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (bit, padrão 1), **`allowPayLater`** (bit, padrão 0) e **`confirmationMessage`** (VARCHAR(2000) anulável, texto simples). As três últimas chegaram em novembro de 2026, junto com `registrationTypes.depositAmount` (decimal anulável) e um campo de texto livre `location` em eventos, sem relação com o restante.
 
 Observações:
 
 - **Não existe tabela de lista de espera.** As inscrições em lista de espera são linhas de `registrations` com `status = 'waitlisted'`; todo o ciclo de vida da lista de espera são transições de status nessa única tabela.
 - **Sem contadores armazenados.** Os totais "vendidos" / "usados" (capacidade do evento, capacidade por tipo, capacidade por opção, usos de cupons) são calculados com subconsultas correlacionadas sobre linhas cujo status está em `('pending','confirmed')` (`RegistrationTypeRepo.loadActiveWithUsage`, `RegistrationRepo.countActiveForEvent` / `countActiveForCoupon`). Cancelar uma inscrição, portanto, libera a capacidade sem nenhuma contabilidade.
-- Os preços são colunas DECIMAL do MySQL (strings na transmissão), convertidas com `Number()` dentro do auxiliar de preços.
+- Os preços são colunas decimais convertidas com `Number()` dentro do auxiliar de preços.
 - **`amountPaid` é o líquido do livro-razão.** Cobranças e pagamentos offline somam a ele, reembolsos subtraem, e o saldo devido é sempre `totalAmount − amountPaid` (`RegistrationPaymentHelper.balanceDue`). Reembolsos nunca alteram o `status`.
 
 ## Superfície REST

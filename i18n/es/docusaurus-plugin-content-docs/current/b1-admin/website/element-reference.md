@@ -16,7 +16,7 @@ Los elementos son los bloques de construcción que coloca en una sección del [e
 
 - Necesita el permiso **Editar contenido** (content.edit) para abrir el editor
 - Lea primero [Uso del editor de páginas](./page-editor.md) para saber cómo agregar, seleccionar, mover y dar estilo a los elementos
-- Suba las fotos y documentos que planea usar en [Archivos](./files.md); los botones **Seleccionar foto** de abajo abren la misma galería
+- Suba las fotos y documentos que planea usar en [Archivos](./files.md); los botones **Seleccionar foto** de abajo abren la misma galería. Su pestaña **Stock Photos** también le permite buscar fotos gratuitas de Pexels y, bajo **Website templates · AI-generated images**, las doce imágenes generadas por IA que usan las [plantillas de sitio](./site-templates.md) (escribir un término de búsqueda también las filtra). Al elegir una foto buscada o de plantilla se abre la herramienta de recorte para que la encuadre primero.
 
 </div>
 

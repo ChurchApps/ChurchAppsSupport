@@ -66,13 +66,13 @@ BaseController.actionWrapper ──▶ derive {module, entityType, category, act
 
 ## डेटा कहाँ रहता है
 
-एक `auditLogs` तालिका **membership** डेटाबेस में हर मॉड्यूल को सहारा देती है। Columns: `id, churchId, userId, category, action, entityType, entityId, details (MEDIUMTEXT JSON string), ipAddress, module, batchId, created`। Migration `tools/migrations/membership/2026-07-04_audit_universal.ts` `module` और `batchId` जोड़ता है, `details` को `TEXT` से `MEDIUMTEXT` तक चौड़ा करता है, indexes `ix_auditLogs_batch (batchId)` और `ix_auditLogs_entity (churchId, module, entityType, entityId, created)` जोड़ता है, और `batches` तालिका बनाता है। `module` column ठीक इसलिए है ताकि कई मॉड्यूल में मौजूद `entityType` के टकराव (`note`, `setting` कई जगह हैं) फ़िल्टर योग्य रहें। Entity index वही है जो प्रति-entity इतिहास और undo conflict guard, दोनों को चलाता है।
+एक ही `auditLogs` तालिका, जिसका स्वामी **membership** मॉड्यूल है, हर मॉड्यूल को सहारा देती है। Columns: `id, churchId, userId, category, action, entityType, entityId, details (JSON string), ipAddress, module, batchId, created`। यह batch और entity के अनुसार indexed है, और `batches` तालिका उसके साथ रहती है। हर चर्च की तालिका की तरह, ये दोनों उस चर्च की अपनी SQLite फ़ाइल में रहती हैं (देखें [Database](../api/database.md))। `module` column ठीक इसलिए है ताकि कई मॉड्यूल में मौजूद `entityType` के टकराव (`note`, `setting` कई जगह हैं) फ़िल्टर योग्य रहें। Entity index वही है जो प्रति-entity इतिहास और undo conflict guard, दोनों को चलाता है।
 
-रैपर के भीतर से cross-module लेखन `RepoManager.getRepos("membership")` के माध्यम से होते हैं। क्रम जानबूझकर है: **मुख्य लेखन पहले module DB में commit होता है, ऑडिट insert दूसरे नंबर पर।** Normal mode में ऑडिट-insert की विफलता निगल ली जाती है (`console.error`, Sentry उसे उठा लेता है)। ऑडिट सलाहकार है और उपयोगकर्ता के request को कभी विफल नहीं करना चाहिए। **बैच mode में यह सख़्त है** (नीचे देखें)।
+रैपर के भीतर से cross-module लेखन `RepoManager.getRepos("membership")` के माध्यम से होते हैं। क्रम जानबूझकर है: **मुख्य लेखन पहले commit होता है, ऑडिट insert दूसरे नंबर पर।** Normal mode में ऑडिट-insert की विफलता निगल ली जाती है (`console.error`, Sentry उसे उठा लेता है)। ऑडिट सलाहकार है और उपयोगकर्ता के request को कभी विफल नहीं करना चाहिए। **बैच mode में यह सख़्त है** (नीचे देखें)।
 
 :::info ट्रिगर, CDC, या प्रति-मॉड्यूल तालिकाएँ क्यों नहीं?
-- **MySQL triggers** को acting user का पता नहीं होता (connection के पास `au` नहीं है), और इसके लिए हर schema में trigger sets रखने पड़ते।
-- **binlog / CDC** एक पूरा infrastructure प्रोजेक्ट है, उसी actor-पहचान की समस्या के साथ।
+- **Database triggers** को acting user का पता नहीं होता (connection के पास `au` नहीं है), और इसके लिए हर चर्च की फ़ाइल में trigger sets रखने पड़ते।
+- **Change data capture** एक पूरा infrastructure प्रोजेक्ट है, उसी actor-पहचान की समस्या के साथ।
 - **हर repo में `userId` पास करना** सैकड़ों फ़ाइलों को छूता, केवल वह जानकारी ले जाने के लिए जो नियंत्रक परत के पास पहले से है।
 - **प्रति-मॉड्यूल ऑडिट तालिकाओं** का मतलब 7× plumbing और किसी भी cross-module प्रश्न के लिए fan-out queries होते। एक तालिका, controller चोकपॉइंट पर, सबसे कम कोड वाला डिज़ाइन है जो फिर भी actor को कैप्चर करता है।
 :::
@@ -118,7 +118,7 @@ Hot path जानबूझकर सस्ता रखा गया है। 
 
 Op स्पष्ट **create marker** से चुना जाता है, न कि गायब before-image से अनुमान लगाकर। एक वैध रूप से खाली before-image या truncated रो को create समझ लेना नहीं चाहिए।
 
-Result payload है `{ restored, skippedConflicts: [...], failed: [...], status }`। बैच या तो `undone` (साफ़) या `partial` में चला जाता है। **कोई cross-DB ट्रांज़ैक्शन नहीं है।** Undo प्रति-रो सर्वोत्तम-प्रयास है, वही सीमा जो Planning Center merged profiles के लिए दस्तावेज़ करता है।
+Result payload है `{ restored, skippedConflicts: [...], failed: [...], status }`; बैच `undone` (साफ़) या `partial` में चला जाता है। **पूरे undo के चारों ओर कोई ट्रांज़ैक्शन नहीं है** -- Undo प्रति-रो सर्वोत्तम-प्रयास है, वही सीमा जो Planning Center merged profiles के लिए दस्तावेज़ करता है।
 
 :::warning Side-effect entities को `onUndo` hook चाहिए
 `groupMember` create को पूर्ववत करते समय `groupMemberHistory` ("left") भी लिखना ज़रूरी है, वरना churn analytics चुपचाप टूट जाते हैं। यह एक स्थायी workspace invariant है। ऐसी entities `AUDIT_REGISTRY` में एक `onUndo` callback पंजीकृत करती हैं जो `true` लौटाता है जब वह उलटाव को पूरी तरह संभाल चुका हो, जिससे सामान्य पथ बायपास हो जाता है। `groupMembers` इसका मानक उदाहरण है (explicit पथ पर row id से, पर बल्क एंडपॉइंट पर `personId` से कुंजीबद्ध, और हर add/remove पर इतिहास-ट्रैक किया जाता है)।
@@ -151,7 +151,6 @@ Result payload है `{ restored, skippedConflicts: [...], failed: [...], statu
 | Audit helper | `Api/src/modules/membership/helpers/AuditLogHelper.ts` (`log`, `capDetails`/`sanitizeValue`, `diffFields`, `getClientIp`) |
 | Controllers | `Api/src/modules/membership/controllers/AuditLogController.ts`, `BatchController.ts` |
 | Models / repos | `Api/src/modules/membership/models/AuditLog.ts`, `Batch.ts`; `repositories/AuditLogRepo.ts` (`loadFiltered`, `loadForBatch`, `hasLaterModification`, `deleteOld`), `BatchRepo.ts` |
-| Migration | `Api/tools/migrations/membership/2026-07-04_audit_universal.ts` |
 | Admin UI (प्रगति में) | B1Admin Audit Log + Batches पृष्ठ; B1Transfer इंपोर्ट-बैच हेडर |
 
 ## संबंधित पृष्ठ

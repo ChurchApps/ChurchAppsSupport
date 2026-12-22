@@ -46,7 +46,9 @@ Su iglesia recibe un subdominio gratuito en **yourchurch.b1.church**. Es la dire
 3. Guarde sus cambios.
 
 :::info
-Su subdominio debe ser único entre todas las iglesias de ChurchApps. Si el nombre que prefiere ya está en uso, pruebe agregando su ciudad o su estado (por ejemplo, "gracechurch-dallas").
+Su subdominio debe ser único entre todas las iglesias de ChurchApps y solo puede contener letras minúsculas y números: sin espacios, guiones ni mayúsculas. Si el nombre que prefiere ya está en uso, pruebe agregando su ciudad o su estado (por ejemplo, "gracechurchdallas").
+
+Si B1 no puede guardar el subdominio, el motivo aparece debajo del campo **Subdomain** y el formulario queda abierto para que lo corrija; por ejemplo, **Subdomain unavailable** cuando el nombre ya está en uso, o "Please enter only lower case letters and numbers for the subdomain. Example: firstchurch".
 :::
 
 Si desea que los visitantes lleguen a su sitio en su propio dominio (por ejemplo, **`www.gracechurch.org`**), consulte [Dominio personalizado](./custom-domain.md).

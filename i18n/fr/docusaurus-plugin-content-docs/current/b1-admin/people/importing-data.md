@@ -31,7 +31,7 @@ L'outil B1 Transfer facilite l'intégration de vos données existantes dans B1, 
 3. Cliquez sur le lien **Import/Export** sous le nom de votre église, en haut du menu des paramètres à gauche.
 4. L'outil **B1 Transfer** s'ouvre dans un nouvel onglet, à l'adresse [transfer.b1.church](https://transfer.b1.church).
 
-L'outil de transfert vous guide en quatre étapes : Source, Aperçu, Destination et Exécution.
+L'outil de transfert vous guide en quatre étapes : Source, Aperçu, Destination et Transfert.
 
 ---
 
@@ -63,7 +63,7 @@ Les champs B1 disponibles comprennent :
 - E-mail, Téléphone domicile, Téléphone portable, Téléphone professionnel
 - Adresse ligne 1, Adresse ligne 2, Ville, Région/État, Code postal
 - Date de naissance, Date d'anniversaire de mariage, Genre, Situation matrimoniale, Statut d'adhésion
-- Nom du foyer/de la famille
+- Nom du foyer/de la famille — les personnes ayant la même valeur ici sont regroupées dans un même foyer. Associez cette colonne si vous voulez garder les familles ensemble ; partager un même nom de famille ne suffit pas, et toute personne sans valeur reçoit son propre foyer
 - Nom du groupe : rattache la personne à un groupe selon son nom
 - **Champ personnalisé (correspondance par nom)** : enregistre la colonne dans l'un de vos [champs personnalisés de personne](../settings/custom-fields.md). Une zone **Nom du champ B1** apparaît, pré-remplie avec l'en-tête de la colonne. Modifiez-la pour saisir le nom exact du champ tel qu'il apparaît dans B1 (la casse n'a pas d'importance).
 - **Réponse de formulaire (champ personnalisé)** : enregistre la valeur de cette colonne comme champ personnalisé rattaché à la fiche de la personne. Si vous utilisez cette option, il vous sera demandé de donner un nom au formulaire.
@@ -90,6 +90,19 @@ Après le téléversement, l'outil affiche un aperçu de tout ce qui sera import
 - **Dons** : lots, fonds, donateurs et montants.
 - **Formulaires** : noms des formulaires et types de contenu.
 
+Au-dessus des onglets, l'outil compte les **Personnes**, **Ménages**, **Groupes**, **Dons**, **Présences** et **Formulaires** qu'il a lus, et exécute une série de vérifications. Une case verte signifie que rien n'empêche le transfert ; une case jaune liste les vérifications qui demandent votre attention (par exemple, des dons dont le donateur n'est pas dans le fichier) et le nombre de personnes qui ressemblent à des doublons possibles. Si le fichier contient des dons, **Sommaire des dons** affiche les totaux par devise afin que vous puissiez les comparer avec votre ancien système.
+
+Ouvrez **Vérifier et corriger les fiches** pour corriger les problèmes sans modifier votre fichier. Les modifications ici ne concernent que ce transfert :
+
+- **Rechercher une personne** recherche par nom, courriel ou identifiant. Cliquez sur **Doublons possibles** pour ne lister que les personnes qui ressemblent à quelqu'un d'autre du fichier.
+- Modifiez le **Prénom**, le **Nom**, le **Courriel** ou la **Clé de ménage** d'une personne (les personnes ayant la même clé sont regroupées dans un même ménage), ou cliquez sur **Exclure** pour les laisser de côté. Exclure une personne laisse aussi de côté ses dons, présences, appartenances aux groupes et soumissions de formulaires.
+- **Nettoyer les espaces des courriels et téléphones** supprime les espaces superflus et met les adresses courriel en minuscules.
+- Si le fichier contient des campus, choisissez un **Campus** et cliquez sur **Garder uniquement les personnes et fiches liées de ce campus** pour transférer un seul campus. Les dons anonymes sont laissés de côté ; les paramètres partagés, comme les fonds, sont conservés.
+- Pour les dons dont le donateur n'est pas dans le fichier, choisissez une personne sous **Attribuer tous les dons du donateur manquant** pour lui attribuer ces dons.
+- **Réinitialiser les modifications de vérification** annule tout ce qui précède.
+
+Pour vérifier que les données survivront au transfert, cliquez sur **Tester l'archive B1**. L'outil écrit une archive zip B1 dans votre navigateur, la relit et signale toute différence de nombres ou de totaux de dons. Cliquez sur **Télécharger l'archive de test** pour conserver ce zip.
+
 Vérifiez attentivement avant de poursuivre. Si quelque chose semble incorrect, cliquez sur **Recommencer** et corrigez votre fichier source.
 
 ---
@@ -98,10 +111,24 @@ Vérifiez attentivement avant de poursuivre. Si quelque chose semble incorrect, 
 
 Sélectionnez l'endroit où vous souhaitez envoyer les données :
 
-- **Base de données B1** : importe directement dans la base de données B1 de votre église. Après avoir sélectionné cette option, l'outil affiche le nombre final d'enregistrements à ajouter. Cliquez sur **Démarrer le transfert** pour confirmer.
+- **Base de données B1** — Importe directement dans la base de données B1 de votre église. Après avoir sélectionné cette option, l'outil vérifie vos dossiers B1 actuels et affiche **Vérifier les modifications apportées à** le nom de votre église (voir [Vérifier les correspondances avec les personnes existantes](#reviewing-matches)), puis le nombre final d'enregistrements à ajouter. Cliquez sur **Démarrer le transfert** pour confirmer.
 - **Archive ZIP d'exportation B1** : télécharge vos données sous forme de fichier zip au format B1, qui pourra être restauré plus tard avec **Archive ZIP B1**. Idéal pour les sauvegardes.
 - **Archive ZIP d'exportation Breeze** : convertit vos données au format Breeze.
 - **Archive ZIP Planning Center** : convertit vos données au format Planning Center.
+- **Tithe.ly Export** et **CCB / Pushpay Export** — Convertissez vos données au format utilisé par ces systèmes.
+
+Un don réparti sur plusieurs fonds est écrit sous forme d'une ligne par fonds dans les fichiers Breeze, Tithe.ly et CCB / Pushpay, chacune avec le montant de ce fonds.
+
+### Vérifier les correspondances avec les personnes existantes {#reviewing-matches}
+
+Lorsque vous importez dans la **Base de données B1**, l'outil compare chaque personne entrante avec les personnes déjà présentes dans B1 et liste les correspondances probables sous **Examiner les doublons possibles**. Chacune affiche la personne entrante et la personne existante côte à côte (nom, courriel, téléphones, adresse, anniversaire et ménage), ainsi que les critères de correspondance. Un anniversaire qui ne concorde pas est signalé en orange. Pour chaque personne entrante, choisissez :
+
+- **Garder les deux** (par défaut) — ajoute la personne entrante comme nouvelle personne.
+- **Lier la personne existante** — utilise la personne et le ménage existants dans B1 au lieu d'en créer un nouveau. Ses dons, présences et autres dossiers sont rattachés à cette personne.
+- **Fusionner les champs vides** — lie comme **Lier la personne existante**, et complète aussi le téléphone, le courriel ou l'anniversaire de la personne existante lorsque B1 n'en a pas. Rien de déjà présent dans B1 n'est écrasé, et les valeurs des champs personnalisés ne sont pas modifiées.
+- **Ignorer et exclure les dossiers liés** — laisse la personne de côté, ainsi que ses dons et autres dossiers.
+
+**Lier toutes les correspondances uniques de nom et de coordonnées** lie chaque personne dont le nom et les coordonnées correspondent exactement à une seule personne de B1. **Tout réinitialiser** revient à **Garder les deux** pour tout le monde. Une ligne sous la liste totalise ce qui sera lié, mis à jour et ignoré, ainsi que le nombre de dons exclus. Si des personnes doivent être fusionnées, cochez **Appliquer les mises à jour de profil vérifiées. Sauvegardez B1 d'abord.** avant que **Démarrer le transfert** ne devienne disponible.
 
 :::warning
 La source et la destination ne peuvent pas être du même format. S'ils sont identiques, l'outil vous en avertit pour éviter une duplication accidentelle.
@@ -109,7 +136,7 @@ La source et la destination ne peuvent pas être du même format. S'ils sont ide
 
 ---
 
-## Étape 4 - Exécution
+## Étape 4 - Transfert {#step-4---run}
 
 L'outil traite le transfert et affiche la progression de chaque étape :
 
@@ -128,6 +155,12 @@ Lorsque la destination est la **Base de données B1**, la carte de progression s
 :::info
 Lors de la restauration d'une **Archive ZIP B1**, les enregistrements qui renvoient à un élément absent du fichier sont ignorés au lieu d'interrompre l'importation : adhésions aux groupes de personnes ou de groupes absents du zip, présences pour des groupes ou des personnes supprimés, et liens entre des groupes et des horaires de service supprimés. Les sessions de présence qui n'étaient pas rattachées à un horaire de service sont tout de même restaurées. De même, lors d'une exportation, une photo qui ne peut pas être téléchargée ou lue est omise afin que l'étape **Photos** puisse se poursuivre.
 :::
+
+Une fois un import dans la **Base de données B1** terminé, **Vérifier le transfert** compare ce qui se trouve maintenant dans B1 avec ce qui s'y trouvait auparavant et avec ce que vous avez sélectionné. Cliquez sur **Vérifier les nombres de la base de données** pour voir le nombre attendu et actuel pour chaque type d'enregistrement, ainsi que les totaux de dons par devise, année, donateur, fonds, lot et statut. Un résultat vert signifie que les nombres, les relations et les totaux de dons concordent ; sinon, examinez les différences avant de modifier autre chose. **Télécharger le rapport de comptage** enregistre la comparaison dans un fichier JSON ; il contient des identifiants d'enregistrements et des totaux de dons, gardez-le donc privé.
+
+**Activité récente sur ce navigateur** liste jusqu'à 20 transferts récents (format, heure et résultat). Ce n'est qu'un historique : il ne peut ni reprendre ni annuler un transfert.
+
+Si une étape échoue, le transfert s'arrête à cet endroit. Pour un import, le message indique que certains enregistrements ont peut-être été sauvegardés et quel lot vérifier. Consultez ce lot sous **Paramètres > Lots** dans B1 Admin, et annulez-le si nécessaire, avant de relancer l'import. Sinon, vous risqueriez d'importer des personnes ou des dons en double.
 
 :::warning
 Ne fermez pas votre navigateur pendant le transfert. Attendez que toutes les étapes affichent la mention terminée.
@@ -194,3 +227,5 @@ Une fois le transfert terminé, prenez quelques minutes pour vérifier vos donn�
 Si vous constatez des problèmes, vous pouvez modifier les fiches individuelles depuis la page Personnes. Vous pouvez aussi relancer l'outil de transfert pour [exporter vos données](exporting-data.md) à titre de sauvegarde.
 
 Si l'importation elle-même a mal tourné -- mauvais fichier, colonne mal associée, personnes entrées en double --, vous pouvez annuler l'ensemble de l'importation dans les 30 jours. Chaque importation vers la **base de données B1** est enregistrée comme un lot nommé *Import from `<source>` `<date>`* sous **Settings > Batches** dans B1 Admin ; cliquez sur **Undo** pour supprimer tout ce que l'importation a créé, puis corrigez votre fichier et relancez l'importation. Les enregistrements que quelqu'un a modifiés depuis l'importation sont conservés. Voir [Lots](../settings/batches.md).
+
+Tant que les résultats d'un import restent affichés à l'écran, B1 Transfer propose aussi un bouton **Annuler l'import**, qui supprime les enregistrements créés par l'import, y compris ceux que vous avez modifiés depuis. Si l'import a fusionné des champs dans des personnes existantes, le bouton indique **Annuler les modifications** ; ces champs ne reprennent leurs anciennes valeurs que si personne ne les a modifiés depuis. N'annulez pas aussi le lot de ce même import sous **Paramètres > Lots**. Si B1 ne peut pas confirmer la suppression de certains d'entre eux, l'outil indique leur nombre. Cliquez de nouveau sur **Annuler l'import** pour ne réessayer que ceux-là.

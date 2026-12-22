@@ -31,6 +31,8 @@ Cuando vaya a **Donations > Batches**, verá una lista de sus lotes. Cada fila m
 
 Encima de la lista, los botones de año le permiten mostrar solo los lotes de un año, o **All** los lotes. Junto a ellos, los botones de estado **All**, **Open** y **Closed** filtran la lista por estado. La página se abre en **Open**, para que vea los lotes en los que todavía se trabaja, y los lotes terminados están a un clic bajo **Closed** o **All**. Si todos los lotes están cerrados, la lista lo indica y le sugiere **All**. Un resumen de una línea muestra la cantidad de lotes, la cantidad de ofrendas y el monto total de los lotes mostrados.
 
+En un teléfono, cada lote aparece como una tarjeta apilada con sus campos etiquetados (por ejemplo, **Donations** y **Total**), y los controles de orden de la lista permanecen encima de las tarjetas.
+
 ## Crear un lote nuevo
 
 1. Haga clic en **Add Batch** en la parte superior de la página.

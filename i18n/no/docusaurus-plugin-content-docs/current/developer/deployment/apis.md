@@ -1,6 +1,6 @@
 ---
 title: "Distribusjon av API-er"
-description: "Distribuer ChurchApps API-et til AWS Lambda med CloudFormation, og dekk demo- og prod-arbeidsflytene, forhåndsvisning av endringssett, tilbakerullinger, databasemigreringer og SSM-konfigurasjon."
+description: "Distribuer ChurchApps API-et til AWS Lambda med CloudFormation, og dekk demo- og prod-arbeidsflytene, forhåndsvisning av endringssett, tilbakerullinger, oppgraderinger av databaseskjema og SSM-konfigurasjon."
 ---
 
 # Distribusjon av API-er
@@ -25,9 +25,10 @@ Api-et distribueres kun av GitHub Actions: **Deploy Demo** kjører ved hver push
 
 Hver arbeidsflyt:
 
-1. Bygger koden (`yarn build`) og Lambda-laget med kjøretidsavhengigheter (`yarn build-layer`).
-2. Kjører `node deploy/deploy.mjs deploy --stage <demo|Prod>`. Dette oppdaterer CloudFormation-stakken `api-<Stage>` fra `deploy/template.json` gjennom et endringssett. Serverless Framework og `serverless.yml` brukes ikke lenger.
-3. Kaller funksjonen `migrate` (se nedenfor), og sjekker deretter at hver funksjon kjører den nye bygget.
+1. Sjekker om utgivelsen endrer databaseskjemaet eller lagringskoden, og oppdaterer SQLite-arbeiderne først hvis den gjør det (se [Oppgradering av databaseskjema](#database-migrations)).
+2. Bygger koden (`yarn build`) og Lambda-laget med kjøretidsavhengigheter (`yarn build-layer`).
+3. Kjører `node deploy/deploy.mjs deploy --stage <demo|Prod>`. Dette oppdaterer CloudFormation-stakken `api-<Stage>` fra `deploy/template.json` gjennom et endringssett. Serverless Framework og `serverless.yml` brukes ikke lenger.
+4. Sjekker at hver funksjon kjører og at API-et rapporterer som friskt.
 
 Endringssettet skrives ut og kontrolleres før det kjøres. Alt annet enn oppdateringer av Lambda-kode og -konfigurasjon (og den vanlige rotasjonen av Lambda-versjon, layer-versjon og API Gateway-distribusjon) stopper jobben før noe endres. Etter oppdateringen sammenligner skriptet hver funksjons konfigurasjon i drift med malen.
 
@@ -41,9 +42,17 @@ For å legge til en funksjon, en timer, en REST-rute eller en SSM-innstilling, r
 
 Fordi endringssettgaten stopper alt nytt, test endringen ved å kjøre miljøets arbeidsflyt med `plan` avkrysset fra grenen din. Planen lister de nye ressursene. Etter sammenslåing distribuerer du med `allow_changes` satt til nøyaktig disse oppføringene, kommaseparert, som `[Add|Modify|Remove:]<ResourceType>:<LogicalId>` (for eksempel `Add:AWS::Lambda::Function:FooLambdaFunction,Add:AWS::Logs::LogGroup:FooLogGroup`). Bare de oppførte endringene slipper gjennom, og en oppføring som ikke matcher noe får kjøringen til å feile. Demo distribueres ved sammenslåing, så den første demo-distribusjonen av en slik endring stopper ved gaten uten å endre noe: kjør **Deploy Demo** manuelt fra `main` med `allow_changes`, og deretter **Deploy Prod** på samme måte.
 
-## Databasemigreringer
+## Oppgradering av databaseskjema {#database-migrations}
 
-**Deploy Prod** kjører ventende databasemigreringer som en del av distribusjonen. Produksjonsdatabasene aksepterer bare tilkoblinger fra innsiden av VPC-en, så rett etter stakkoppdateringen kaller arbeidsflyten Lambda-funksjonen `migrate` (`api-Prod-migrate`), som kjører alle modulers ventende migreringer og returnerer `{ ok, environment, modules }`. Hvis en modul feiler eller blir avvist (for eksempel en database uten migreringshistorikk), feiler jobben slik at skjemaet aldri blir liggende etter koden. **Rollback Prod** reverserer bare Lambda-koden; migreringer forblir kjørt, så hold dem additive. Se [Serveradministrasjon -- Databasemigreringer](../server-admin.md#database-migrations) for å sjekke status eller kjøre migreringer for hånd.
+Produksjon og demo lagrer data i SQLite-filer på private arbeidertjenere (se [Database](../api/database.md)). Arbeiderne oppgraderer filene selv, så en distribusjon har ikke et eget migreringstrinn å kjøre:
+
+- Distribusjonsarbeidsflyten sammenligner lagringskoden med den sist verifiserte utgivelsen. Hvis den har endret seg, oppdaterer og sjekker arbeidsflyten arbeiderne før den distribuerer API-et. Andre utgivelser lar arbeiderne være i fred.
+- **Deploy Prod** sender bare en lagringsendring etter at samme commit er distribuert til demo uten feil.
+- En menighets fil får eventuelle påkrevde oppgraderinger før API-et betjener den menigheten.
+
+**Rollback Prod** reverserer bare Lambda-koden. Oppgraderte filer forblir oppgraderte, så lag skjemaendringer som den forrige API-versjonen fortsatt kan jobbe med. Å kjøre en arbeidsflyt med `plan` avkrysset berører aldri lagringen.
+
+For driftsoppgaver som sikkerhetskopier, kontroller og gjenoppretting, se [Hosted SQLite operations](https://github.com/ChurchApps/Api/blob/main/deploy/sqlite/README.md) i Api-repoet.
 
 ## Hva som opprettes
 
@@ -58,7 +67,7 @@ Hver API-distribusjon oppretter eller oppdaterer følgende AWS Lambda-funksjoner
 | `timerMidnight` | Daglige sammendragsepost |
 | `timerScheduledTasks` | Daglige planlagte oppgaver |
 | `timerWebhooks` | Webhook-leveranser og planlagte pushes, hvert minutt |
-| `migrate` | Kjører ventende databasemigreringer; kalles av distribusjonsarbeidsflytene |
+| `migrate` | Bekrefter at SQLite-katalogen er konfigurert. Den endrer ikke skjemaet lenger |
 | `sesFeedback` | SES-varsler om studs og klager fra SNS |
 
 ## Miljøkonfigurasjon

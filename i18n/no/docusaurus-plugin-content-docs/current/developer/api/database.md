@@ -1,103 +1,100 @@
 ---
 title: "Database"
-description: "Lær hvordan ChurchApps API fordeler data på seks MySQL-databaser, én per modul, og hvordan du konfigurerer tilkoblinger og initialiserer dem."
+description: "Lær hvordan ChurchApps API lagrer data i SQLite: en felles katalogdatabase pluss én fil per menighet, hvordan filene oppgraderes, og hvordan repositories spør dem."
 ---
 
 # Database
 
 <div class="article-intro">
 
-ChurchApps API-et bruker en **database-per-modul**-arkitektur. Hver av de seks datamodulene har sin egen MySQL-database med en uavhengig tilkoblingspool, noe som gir tydelige datagrenser samtidig som alt holdes innenfor én enkelt distribusjon.
+ChurchApps API lagrer alt i **SQLite**. En felles katalogdatabase holder kontoer og listen over menigheter, og hver menighet har sin egen databasefil. Lokal utvikling, egenhostede installasjoner, demosiden og produksjon fungerer alle slik. Det er ingen databasetjener å installere.
 
 </div>
 
 <div class="prereqs">
 <h4>Før du begynner</h4>
 
-- Installer **MySQL 8.0+** -- se [Forutsetninger](../setup/prerequisites.md)
-- Konfigurer databasetilkoblingsstrenger i `.env`-filen din -- se [Miljøvariabler](../setup/environment-variables.md)
+- Installer **Node.js 24** -- se [Forutsetninger](../setup/prerequisites.md). SQLite er innebygd i Node, så ingenting annet trengs
+- Sett opp API-et -- se [Lokalt API-oppsett](./local-setup.md)
 
 </div>
+
+:::info
+Før desember 2026 brukte API-et én MySQL-database per modul. MySQL støttes ikke lenger, og innstillingene `*_CONNECTION_STRING`, `tools/migrations/` og kommandoene `yarn migrate` er fjernet.
+:::
 
 ## Arkitekturoversikt
 
 ```
-Api
-├── membership_db   ← Personer, grupper, tillatelser
-├── attendance_db   ← Gudstjenester, sesjoner, oppføringer
-├── content_db      ← Sider, seksjoner, elementer
-├── giving_db       ← Donasjoner, fond, betalinger
-├── messaging_db    ← Samtaler, varsler
-└── doing_db        ← Oppgaver, planer, tildelinger
+.storage/development/          (local development; /data in the Docker image)
+├── shared.sqlite              ← accounts, church list, public routes, shared catalogs
+├── churches/
+│   ├── <churchId>.sqlite      ← all of one church's data
+│   └── <churchId>.sqlite
+└── keys/                      ← generated JWT and encryption keys
+```
+
+Inne i en menighets fil starter navnet på hver tabell med modulen:
+
+```
+<churchId>.sqlite
+├── membership_people, membership_groups, …
+├── attendance_visits, attendance_sessions, …
+├── content_pages, content_events, …
+├── giving_donations, giving_funds, …
+├── messaging_messages, messaging_notifications, …
+└── doing_tasks, doing_plans, …
 ```
 
 ### Sentrale designvalg
 
-- **Én database per modul** -- Hver modul opprettholder sin egen MySQL-database med en dedikert tilkoblingspool (administrert av `KyselyPool`). Dette holder modulene frikoblet og muliggjør uavhengig skjemautvikling.
-- **Eksklusivt eierskap** -- En moduls tabeller leses og skrives kun av modulens egen kode. Når en annen modul trenger dataene, kaller den den eiende modulens gateway i stedet for å spørre tabellene direkte -- se [Kommunikasjon på tvers av moduler](./module-structure.md#cross-module-communication).
-- **Repository-mønster uten ORM** -- All datatilgang går gjennom repository-klasser som bygger typet SQL med Kysely-spørringsbyggeren mot modulens skjema. Dette gir full kontroll over spørringsytelse og -atferd.
-- **Multi-tenant per design** -- Hver spørring er avgrenset av `churchId`. Alle tabeller inkluderer en `churchId`-kolonne, og repository-laget håndhever tenant-isolasjon automatisk.
+- **En fil per menighet** -- En menighets data ligger i en fil som er oppkalt etter menighetens ID. Hver tabell har også en `churchId`-kolonne, og filen avviser rader som tilhører en annen menighet.
+- **En felles katalog** -- `shared.sqlite` holder det som må finnes før en menighet velges, eller som ikke tilhører en enkelt menighet: brukere og deres menighetskoblinger, menigheter, innlogging- og OAuth-poster, offentlige domene- og underdomeneruter, bibel- og sangkataloger, og [Content Commons](../architecture/commons.md).
+- **Eksklusivt eierskap per modul** -- En moduls tabeller leses og skrives kun av modulens egen kode. Når en annen modul trenger dataene, kaller den den eiende modulens gateway i stedet for å spørre tabellene direkte -- se [Kommunikasjon på tvers av moduler](./module-structure.md#cross-module-communication).
+- **Repository-mønster uten ORM** -- All datatilgang går gjennom repository-klasser som bygger typet SQL med Kysely-spørringsbyggeren.
 
-## Tilkoblingsstrenger
+### Slik finner en spørring filen sin {#how-a-query-reaches-its-file}
 
-Hver moduls databasetilkobling konfigureres i `.env` ved hjelp av standard MySQL-tilkoblingsstrengformat:
+Repositories bruker det vanlige tabellnavnet (`people`, ikke `membership_people`). Modulens `getDb()` returnerer en Kysely-instans fra `KyselyPool`, som sender spørringen til enten den felles katalogen eller den gjeldende menighetens fil, og legger til modulprefikset underveis.
 
-```
-mysql://user:password@host:port/database
-```
+Repositories skriver fortsatt MySQL-lignende SQL, som API-et oversetter til SQLite før det kjøres. Kjør `yarn test:sqlite` og `yarn test` etter at du har endret en spørring, særlig en med rå SQL.
 
-For eksempel kan et lokalt utviklingsoppsett se slik ut:
+I produksjon og demo kjører API-et på AWS Lambda, og en privat arbeidertjener eier filene. Lokalt og på en egen server kjører én Node-prosess alt.
 
-Hver modul leser tilkoblingen sin fra en miljøvariabel kalt `<MODULE>_CONNECTION_STRING`:
+## Sett opp lokale data {#set-up-local-data}
 
-```env
-MEMBERSHIP_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_membership
-ATTENDANCE_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_attendance
-CONTENT_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_content
-GIVING_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_giving
-MESSAGING_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_messaging
-DOING_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_doing
-```
+`yarn dev` oppretter en tom database under `.storage/development` første gang den kjøres. Disse kommandoene administrerer den. Stopp utviklingsserveren først:
 
-:::info
-I produksjon lagres tilkoblingsstrenger i AWS SSM Parameter Store og leses av `Environment`-klassen ved oppstart.
+| Kommando | Hva den gjør |
+|---------|--------------|
+| `yarn initdb` | Oppretter de lokale filene, eller oppgraderer eksisterende, uten å starte serveren |
+| `yarn populateDemo` | Legger til eksempeldata i en tom utviklingsmappe |
+| `yarn reset-demo` | Legger de gjeldende dataene til side og starter på nytt med ferske eksempeldata |
+
+`yarn reset-demo` sletter ingenting. Den gir den gamle mappen nytt navn til `.storage/development.previous-<timestamp>`.
+
+:::warning
+Hold hele mappen samlet, inkludert nøklene. Bare én API-prosess kan åpne den om gangen.
 :::
 
-## Skjemaskript
+## Skjemaendringer {#schema-changes}
 
-Tabellskjemaer defineres som Kysely-migrasjoner i `tools/migrations/`-katalogen, organisert etter modul:
+Det finnes ingen migreringskommando å kjøre. API-et oppdaterer filene selv:
 
-```
-tools/migrations/
-├── membership/
-├── attendance/
-├── content/
-├── giving/
-├── messaging/
-└── doing/
-```
+- Den felles katalogen oppgraderes når API-et starter.
+- En menighets fil oppgraderes før API-et betjener den menigheten.
 
-Migrasjoner definerer tabellopprettelse, indekser og skjemaendringer. `tools/dbScripts/`-katalogen inneholder demo- og frødata som kan lastes oppå skjemaet.
+Hver oppgradering kjøres i en transaksjon og registreres i filen, og API-et lagrer en kopi av menighetens fil først. Hvis en oppgradering mislykkes, forblir de opprinnelige dataene på plass.
 
-## Databaseinitialisering
+Hvor en endring skal gjøres, avhenger av tabellen:
 
-### Initialiser alle databaser
+| Endring | Fil i Api-repoet |
+|--------|------|
+| Tabeller i en menighets fil | Legg til en oppføring i `schemaMigrations` i `deploy/church-store/lifecycle.cjs` |
+| Tabeller i den felles katalogen | Legg til et trinn i `tools/shared-trial/schema.mjs` |
+| TypeScript-typer | Modulens `src/modules/<module>/db/DatabaseTypes.ts` |
 
-```bash
-npm run initdb
-```
-
-Dette oppretter alle seks databasene og kjører migrasjonene for hver av dem.
-
-### Initialiser en enkelt modul
-
-```bash
-npm run initdb -- --module=membership
-```
-
-:::tip
-Når du jobber med en spesifikk modul, kan du re-initialisere bare den modulens database uten å påvirke de andre.
-:::
+Rediger aldri et trinn, eller et grunnoppsett, som allerede er utgitt. Les [Utgi en skjemaendring for menighet](https://github.com/ChurchApps/Api/blob/main/deploy/church-store/MIGRATIONS.md) før du skriver en. Den dekker oppføringsformatet, tester, og hvordan du trygt gir nytt navn til eller konverterer en kolonne.
 
 ## Datatilgangsmønster
 
@@ -124,11 +121,12 @@ Inkluder alltid `churchId` i spørringene dine for å opprettholde multi-tenant-
 
 ## Referanser på tvers av moduler
 
-Fordi hver moduls data ligger i en separat database, finnes det ingen fremmednøkler eller SQL-joins på tvers av modulgrenser. En oppføring som relaterer seg til en annen moduls data, lagrer den oppføringens id -- for eksempel har en donasjon i giving-databasen `personId` til en person i membership-databasen -- og all sammensetning på tvers av moduler skjer i applikasjonskoden.
+Det finnes ingen fremmednøkler eller SQL-joins på tvers av modulgrenser, selv om en menighets moduler deler en fil. En oppføring som relaterer seg til en annen moduls data, lagrer den oppføringens id -- for eksempel har en gave i giving-modulen `personId` til en person i membership-modulen -- og all sammensetning på tvers av moduler skjer i applikasjonskoden.
 
-Denne begrensningen er det som gjør modulgrensene reelle: hvert skjema kan utvikle seg uavhengig, en moduls database kan flyttes til sin egen server, og en modul kan til og med skilles ut som en frittstående tjeneste uten å måtte løse opp delte tabeller eller spørringer på tvers av databaser.
+Denne begrensningen er det som gjør modulgrensene reelle: hvert moduls skjema kan endres uten å løse opp delte tabeller eller spørringer på tvers av moduler.
 
 ## Relaterte artikler
 
 - **[Modulstruktur](./module-structure.md)** -- Hvordan kontrollere og repositories er organisert innenfor hver modul
 - **[Lokalt API-oppsett](./local-setup.md)** -- Full trinnvis oppsettsveiledning
+- **[Selvhosting med Docker](../deployment/docker.md#data-backups-and-file-storage)** -- Sikkerhetskopiering og gjenoppretting av filene på din egen server

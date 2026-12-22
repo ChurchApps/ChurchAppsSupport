@@ -30,7 +30,7 @@ Somente QR codes são lidos no leitor de busca. O código de barras da etiqueta 
 ## Lendo um código
 
 1. Na [tela de busca](./looking-up-members.md), toque em **Ler código** (o ícone de QR abaixo do teclado numérico).
-2. A tela **Ler código** abre com a visão da câmera e a dica **Segure o QR code do seu celular em direção à câmera**. A câmera **frontal** é usada por padrão, para que um tablet fixado na parede fique virado para a pessoa; toque no botão **inverter câmera** no canto da visão da câmera para alternar para a câmera traseira.
+2. A tela **Ler código** abre com a visão da câmera e a dica **Segure o QR code do seu celular em direção à câmera**. A câmera **frontal** é usada por padrão, para que um tablet fixado na parede fique virado para a pessoa (altere o padrão em **Câmera do escâner** nas [Configurações de administrador](../getting-started/admin-settings.md#the-admin-settings-options)); toque no botão **inverter câmera** no canto da visão da câmera para alternar para a câmera traseira.
 3. Segure o celular firme, a alguns centímetros da câmera. O tablet vibra quando lê o código.
 4. O quiosco mostra **Imprimindo suas etiquetas...** com as fotos e os primeiros nomes das pessoas encontradas, e depois envia as etiquetas para a impressora.
 5. Quando a impressão termina, aparece a mensagem **Etiquetas enviadas para a impressora** e o quiosco volta à tela de busca, pronto para a próxima família.

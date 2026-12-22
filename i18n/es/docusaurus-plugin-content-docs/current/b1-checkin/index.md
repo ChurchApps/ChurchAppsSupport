@@ -7,7 +7,7 @@ description: "Configura la app del quiosco de B1 Church Checkin en tabletas iPad
 
 <div class="article-intro">
 
-B1 Church Checkin es una aplicación de quiosco de autoservicio para iPad y tabletas Android. Permite que los miembros busquen a su familia, asignen a los niños a grupos o clases e impriman etiquetas con nombre y comprobantes de recogida para padres, todo sin necesidad de un voluntario en el mostrador. Si pone una tableta en modo de estación atendida, también se encarga del registro de salida, la verificación de recogida, los avisos por busca, y la reimpresión de etiquetas.
+B1 Church Checkin es una aplicación de quiosco de autoservicio para iPad y tabletas Android. Permite que los miembros busquen a su familia, asignen a los niños a grupos o clases e impriman etiquetas con nombre y comprobantes de recogida para padres, todo sin necesidad de un voluntario en el mostrador. Si pone una tableta en modo **Registro asistido**, también se encarga del registro de salida, la verificación de recogida y la reimpresión de etiquetas, o use el modo **Solo salida** para un mostrador solo de recogidas. El personal supervisa los salones, avisa a los padres y envía difusiones de emergencia desde [Registro en vivo](../b1-admin/attendance/live-check-in.md) en B1 Admin.
 
 </div>
 
@@ -31,7 +31,8 @@ Coloque un iPad o una tableta Android en el vestíbulo o en el área de bienveni
 - **Impresión de etiquetas**: imprima etiquetas con nombre para los niños y comprobantes de recogida para padres con códigos de seguridad únicos, con el diseño predeterminado o con etiquetas diseñadas en B1 Admin.
 - **Límites de seguridad de las salas**: la capacidad, las proporciones de voluntarios y las ventanas de registro configuradas en B1 Admin se aplican en el momento del registro.
 - **Hitos de asistencia**: el confeti celebra la 5.ª, 10.ª, 15.ª... semana seguida de una persona.
-- **Registro de salida y seguridad infantil**: las estaciones atendidas verifican el código de seguridad o buscan una familia por nombre, muestran a las personas de confianza y a las no autorizadas para recoger, avisan a los padres por mensaje de texto, reimprimen etiquetas y envían una alerta de emergencia.
+- **Registro de salida y seguridad infantil** -- las estaciones de Registro asistido y Solo salida verifican el código de seguridad o buscan una familia por nombre, muestran a las personas de confianza y a las no autorizadas para recoger, confirman cada recogida y reimprimen etiquetas. Los registros sin terminar se borran solos después de dos minutos sin tocar.
+- **Estaciones administradas** -- registre una tableta para que funcione con su propio inicio de sesión de dispositivo limitado en lugar de una cuenta del personal, y administre su modo desde B1 Admin. Consulte [Registrar una estación administrada](./getting-started/admin-settings.md#registering-a-managed-station).
 - **Compatibilidad con impresoras de red**: detecte impresoras de etiquetas Brother QL y Zebra en su Wi-Fi directamente desde la aplicación, o introduzca una por dirección IP, y luego haga una impresión de prueba.
 - **PIN del quiosco**: proteja la Configuración de administrador oculta con un PIN de 4 a 6 dígitos.
 - **Inicio de sesión automático**: después del primer inicio de sesión, la aplicación recuerda su inicio de sesión y va directamente a la pantalla de servicios en los siguientes inicios.

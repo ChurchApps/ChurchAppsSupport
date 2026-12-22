@@ -108,18 +108,15 @@ Churches cannot send church-written email (group email, form follow-ups, workflo
 
 Church staff ask for approval with the **Request review** button in B1 Admin's Send Email dialog. The request is emailed to the support address and lists the church's name, ID, registration date, location, and who asked. A church can send one request per week. See [Church-authored email limits](/docs/developer/architecture/notifications#church-authored-email-limits) for the daily allowance and the automatic pause on bounces and complaints.
 
-## Database Migrations
+## Database Migrations {#database-migrations}
 
-The **Deploy Prod** workflow applies pending migrations itself. The hosted databases only accept connections from inside the Api's network, so a GitHub runner can't reach them; instead, right after `serverless deploy` the workflow invokes the Api's `migrate` Lambda (`api-Prod-migrate`), which runs every module's pending migrations with the same runner as this tab and fails the deploy if any module errors or is refused. **Rollback Prod** reverts only the Lambda code; applied migrations stay applied. The **Database Migrations** tab is for checking status, running anything a deploy didn't (for example on the demo environment, whose deploy does not migrate), and baselining modules with no history. (Self-hosted Docker installs still run migrations automatically when the Api container starts.)
+The **Database Migrations** tab has nothing to manage any more. The Api stores its data in SQLite files and upgrades them itself (see [Schema Changes](/docs/developer/api/database#schema-changes)). The tab shows only the note "SQLite databases are upgraded automatically when the server opens them. No manual migration is required."
 
-The tab shows the current environment and one row per module (membership, attendance, giving, and so on) with its status, the number of applied and pending migrations, and the last one applied.
+`GET /membership/serverHealth/migrations` still answers, with `storage: "sqlite"` and an empty `modules` list. The routes that ran, detected, or recorded migrations have been removed.
 
-- **Run Pending Migrations** applies every pending migration, one module at a time, in order. It stops at the first failure and shows what was applied for each module.
-- A module marked **No history** has a database that predates migration tracking. It is never run automatically, because that would replay old data migrations over live tables. Click **Check Schema** on that module instead. The Api compares the tables, columns, and indexes each migration creates with the live database and marks each migration **Already applied**, **Missing**, **Partly applied**, or **Data only**. Nothing is changed by the check.
-- In the check results, **Record as Already Applied** writes the detected migrations into the migration history without running them (after a confirmation). Everything up to the last **Already applied** migration is recorded, including **Data only** ones in that range; **Missing** ones stay pending and can then be run normally with **Run Pending Migrations**.
-- A **Partly applied** migration blocks recording. If the migration is safe to run again (read it first), tick **Re-run** so it stays pending and runs again from the top.
+## Delegating Server Admin Access to Connected Apps {#oauth-delegation}
 
-The Server Admin panel and the CLI (`yarn migrate:up`) use the same Kysely migrator and `kysely_migration` table, so they always agree on what has been applied. The backing endpoints are `GET /membership/serverHealth/migrations`, `POST /membership/serverHealth/migrations/:module/run`, `GET .../:module/detect`, and `POST .../:module/baseline`, all Server.Admin only.
+Apps connected through OAuth (such as the [Claude connector](/docs/b1-admin/integrations/claude)) never receive your **Server.Admin** permission by default. When a server admin connects a self-registered app, the B1 Admin consent page adds a **Grant full server admin access** checkbox. Ticking it gives the app all of your permissions in the church plus server-wide admin rights, including changes that affect other churches. Its access tokens last at most 15 minutes, and renewal fails as soon as you lose **Server.Admin**. Only enable it for an app you trust. See [Server Admin Delegation](/docs/developer/api/connected-apps#server-admin-delegation) for the full rules.
 
 ## Related Pages
 

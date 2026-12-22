@@ -16,7 +16,7 @@ Elementer er byggeklossene du legger inn i en seksjon i [sideeditoren](./page-ed
 
 - Du trenger tillatelsen **Edit Content** (content.edit) for å åpne editoren
 - Les [Bruke sideeditoren](./page-editor.md) først for hvordan du legger til, velger, flytter og stiler elementer
-- Last opp bildene og dokumentene du planlegger å bruke under [Filer](./files.md); knappene **Select Photo** nedenfor åpner det samme galleriet
+- Last opp bildene og dokumentene du planlegger å bruke under [Filer](./files.md); knappene **Select Photo** nedenfor åpner det samme galleriet. Fanen **Stock Photos** lar deg også søke etter gratis Pexels-bilder, og under **Website templates · AI-generated images** de tolv AI-genererte bildene som [nettstedsmalene](./site-templates.md) bruker (skriver du et søkeord, innsnevres også disse). Når du velger et søkt bilde eller et malbilde, åpnes beskjæringsverktøyet slik at du kan ramme det inn først.
 
 </div>
 

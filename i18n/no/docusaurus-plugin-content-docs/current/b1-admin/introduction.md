@@ -38,6 +38,15 @@ For videre støtte, send e-post til [support@churchapps.org](mailto:support@chur
 Start med siden [Innstillinger](./settings/index.md) for å konfigurere kirkens navn, profil og teamtillatelser. Da blir alt du setter opp senere vist riktig.
 :::
 
+## Installere B1 Admin som app {#installing-b1-admin}
+
+Du kan installere B1 Admin på telefonen, nettbrettet eller datamaskinen din, slik at den åpnes fra startskjermen eller appoversikten i sitt eget vindu, uten nettleserfaner. Der nettleseren din støtter dette, vises en knapp **Install B1Admin** i menyen under profilbildet ditt og på [profilsiden din](./profile/managing-profile.md):
+
+- **Chrome, Edge og Android** -- klikk **Install B1Admin** og bekreft installasjonsforespørselen fra nettleseren. Hvis forespørselen ikke kan åpnes, sier B1 Admin at du skal «Open your browser menu and choose Install B1Admin if available.»
+- **iPhone og iPad** -- trykk på **Install B1Admin** for stegene: «Open B1Admin in Safari, tap Share, choose Add to Home Screen, then tap Add.»
+
+Knappen skjules når B1 Admin er installert, og når du allerede bruker den installerte appen. Den installerte appen er den samme B1 Admin, innlogget med samme konto.
+
 <a id="finding-anything-quickly-with-the-command-palette"></a>
 
 ## Navigere med Hurtigmenyen {#getting-around-with-the-jump-menu}

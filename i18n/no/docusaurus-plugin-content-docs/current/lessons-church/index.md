@@ -19,7 +19,7 @@ Med Lessons.church kan kirken din:
 - **Sett opp klasserom** -- Opprett klasserom som samsvarer med ministreringsstrukturen din (for eksempel førskolealder, barneskole, ungdom eller voksne), og koble dem til B1-team og -grupper.
 - **Planlegg leksjoner** -- Tilordne spesifikke leksjoner til klassene dine på datoene du trenger dem, fra biblioteket eller fra en ekstern leverandør.
 - **Tilpass for dine behov** -- Fjern eller endre rekkefølgen på seksjoner, roller og handlinger, for ett klasserom eller alle.
-- **Presentér til klasser** -- Spill av leksjonens videoer og lysbilder i fullskjerm med **Start Lesson**, følg manuset i B1-appen, eller skriv det ut.
+- **Presentér til klasser** -- Spill av leksjonens videoer og lysbilder i fullskjerm med **Play in browser**, følg manuset i B1-appen, eller skriv det ut.
 - **Publiser læreplan** -- Innholdsleverandører administrerer programmer, studier, leksjoner, steder, filer, tilleggsvalg og årsplaner i administrasjonsområdet, eller publiserer via det åpne leksjonsformatet.
 
 ## Hvordan innhold er organisert
@@ -37,7 +37,7 @@ Lessons.church fungerer med andre ChurchApps-verktøy for å hjelpe deg med å l
 
 - **B1.church** -- Frivillige åpner klasserommets leksjon fra fanen **Lessons** i B1-appen, og foreldre ser innhold til hjemmet for tilknyttede grupper. Menigheter som bruker tjenesteplaner, planlegger leksjoner i B1 Admin.
 - **FreeShow** -- Bruk FreeShow-presentasjonsprogramvare for å vise lesjoninnhold på skjermen.
-- **[FreePlay](https://freeplay.church)** -- Vis leksjoner direkte på en TV ved hjelp av FreePlay-appen for Android TV, Fire TV og Apple TV.
+- **[FreePlay](https://freeplay.church)** -- Vis leksjoner direkte på en TV ved hjelp av FreePlay-appen for Android TV, Fire TV og Apple TV. **Find in FreePlay** på hver studie- og leksjonsside viser hva du skal velge på TV-en.
 - **Digital skilting** -- Hvert klasserom har en feed-URL for spilleliste som kan brukes i skiltprogramvare, for eksempel SignPresenter.
 
 ## Dokumentasjonsdeler

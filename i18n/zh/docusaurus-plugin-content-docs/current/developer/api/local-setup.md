@@ -1,21 +1,20 @@
 ---
 title: "本地 API 设置"
-description: "在本地设置 ChurchApps API：克隆仓库，配置六个 MySQL 模块数据库，初始化架构，并启动支持热重载的开发服务器。"
+description: "了解如何在本地设置 ChurchApps API：克隆仓库、安装依赖项、以内置 SQLite 存储启动支持热重载的开发服务器，并载入范例数据。"
 ---
 
 # 本地 API 设置
 
 <div class="article-intro">
 
-本指南将引导你完成 ChurchApps API 的本地开发环境设置。你将克隆仓库、配置数据库连接、初始化架构，并以热重载模式启动开发服务器。
+本指南将引导您完成 ChurchApps API 的本地开发环境设置。您将克隆仓库、安装其依赖项，并以热重载模式启动开发服务器。API 会自行建立 SQLite 数据库，因此无需安装数据库服务器。
 
 </div>
 
 <div class="prereqs">
 <h4>开始之前</h4>
 
-- 安装 **Node.js 24+**、**Git** 和 **MySQL 8.0+**——参见[前置条件](../setup/prerequisites.md)
-- 创建一个具有创建数据库权限的 MySQL 用户
+- 安装 **Node.js 24+** 与 **Git** -- 参见[前置条件](../setup/prerequisites.md)
 - 查阅 [环境变量](../setup/environment-variables.md) 参考文档，了解 API 的配置方法
 
 </div>
@@ -34,57 +33,57 @@ git clone https://github.com/ChurchApps/Api.git
 
 ```bash
 cd Api
+corepack enable
 yarn install
 ```
 
-### 3. 配置环境变量
+### 3. 启动开发服务器 {#3-start-the-dev-server}
 
 ```bash
-cp .env.sample .env
+yarn dev
 ```
 
-打开 `.env`，配置你的 MySQL 连接字符串。每个模块都需要使用以下格式配置各自的数据库连接：
+API 将以热重载模式启动，地址为 [http://localhost:8084](http://localhost:8084)。首次运行时，它会在 `.storage/development` 下建立空的 SQLite 文件及其自身的密钥。无需 `.env` 文件或 AWS 凭证。
 
-```
-mysql://root:password@localhost:3306/dbname
-```
+### 4. 载入范例数据（可选） {#4-load-sample-data-optional}
 
-你需要为全部六个模块数据库（membership、attendance、content、giving、messaging、doing）提供连接字符串。
-
-### 4. 初始化数据库
+停止开发服务器，然后执行：
 
 ```bash
-npm run initdb
+yarn reset-demo
+yarn dev
 ```
 
-该命令会自动创建全部六个数据库及其数据表。
+此操作会建立三个范例教会。以 `demo@b1.church` 登录，密码为 `password`。您先前的本地数据会保留在新数据旁一个带有时间戳的文件夹中。
 
-:::tip
-你可以使用 `npm run initdb -- --module=membership` 初始化单个模块的数据库（或将 `membership` 替换为 `attendance`、`content`、`giving`、`messaging`、`doing`）。
+:::warning
+这些帐户仅供本地使用。切勿将开发服务器暴露于互联网。
 :::
 
-### 5. 启动开发服务器
+### 5. 添加可选设置 {#5-add-optional-settings}
 
-```bash
-npm run dev
-```
-
-API 将以热重载模式启动，地址为 [http://localhost:8084](http://localhost:8084)。
+`yarn dev` 不会读取 `.env` 文件。若要试用需要密钥的功能（例如 `YOUTUBE_API_KEY`），请在启动服务器之前，于 shell 中导出该变量。`.env.sample` 列出了可用的设置。若残留旧版设置中的数据库设置，例如 `MEMBERSHIP_CONNECTION_STRING`、`DATABASE_URL`，或任何以 `MYSQL_` 开头的变量，会导致 API 无法启动，因此请将其从 shell 中移除。
 
 ## 常用命令
 
 | 命令 | 说明 |
 |---------|-------------|
-| `npm run dev` | 以热重载模式启动开发服务器（tsx watch） |
-| `npm run build` | 清理、编译 TypeScript 并复制资源文件 |
-| `npm run test` | 使用内置的 Node 测试运行器（`node:test`）运行测试 |
-| `npm run test:watch` | 以监视模式运行测试 |
-| `npm run test:coverage` | 运行测试并生成覆盖率报告 |
-| `npm run lint` | 运行 ESLint 并自动修复（ESLint 是唯一的格式化工具） |
+| `yarn dev` | 以热重载模式启动开发服务器（tsx watch） |
+| `yarn initdb` | 在不启动服务器的情况下建立或升级本地数据库文件 |
+| `yarn populateDemo` | 将范例数据加入空的开发目录 |
+| `yarn reset-demo` | 将当前数据保留一旁，并以范例数据重新开始 |
+| `yarn build` | 清理、编译 TypeScript 并复制资源 |
+| `yarn test` | 使用内置的 Node 测试运行器（`node:test`）运行测试 |
+| `yarn test:sqlite` | 针对临时服务器与范例数据检查 API 路由 |
+| `yarn test:watch` | 以监视模式运行测试 |
+| `yarn test:coverage` | 运行测试并生成覆盖率报告 |
+| `yarn lint` | 运行 ESLint 并自动修复（ESLint 是唯一的格式化工具） |
+
+在执行会开启相同数据的指令之前，请先停止开发服务器。同一时间只有一个进程可以使用它。
 
 ## 部署
 
-staging 环境已经停用。API 会在每次推送到 `main` 分支时部署到演示环境，并通过手动触发的 **Deploy Prod** 工作流部署到生产环境；该工作流还会应用待执行的数据库迁移。详情请参阅 [API 部署](../deployment/apis.md)。
+staging 环境已停用。API 会在每次推送到 `main` 分支时部署到演示环境，并通过手动触发的 **Deploy Prod** 工作流部署到正式环境。当版本变更涉及架构时，两者都会先更新数据库工作节点。详情请参阅 [API 部署](../deployment/apis.md)。
 
 ## 本地库开发
 
@@ -104,6 +103,6 @@ yarn unlink ../Packages/helpers && yarn install
 
 ## 相关文章
 
-- **[数据库](./database.md)**——了解每个模块一个数据库的架构
+- **[数据库](./database.md)** -- 共享目录、教会文件及架构变更
 - **[模块结构](./module-structure.md)**——了解控制器、仓储和模型的组织方式
 - **[共享库](../shared-libraries/index.md)**——使用 `@churchapps/helpers` 和 `@churchapps/apihelper`

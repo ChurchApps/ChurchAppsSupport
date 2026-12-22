@@ -1,6 +1,6 @@
 ---
 title: "Modalità presentatore"
-description: "Riproduci a schermo intero i video e le diapositive di una lezione di Lessons.church su proiettore o TV dell'aula con Inizia lezione, e spostati tra di essi con i tasti freccia."
+description: "Riproduci a schermo intero i video e le diapositive di una lezione di Lessons.church su proiettore o TV dell'aula con Riproduci nel browser, e spostati tra di essi con i tasti freccia."
 ---
 
 # Modalità presentatore
@@ -21,8 +21,8 @@ La Modalità presentatore trasforma i contenuti multimediali di una lezione in u
 
 ## Avviare la presentazione
 
-1. Apri la lezione che desideri presentare e scegli la **Sede** corretta nella barra laterale.
-2. Clicca su **Inizia lezione** in cima alla pagina.
+1. Apri la lezione che desideri presentare e scegli il formato corretto (sede) nella barra degli strumenti sopra le sezioni.
+2. Clicca su **Riproduci nel browser** in cima alla pagina. Per una lezione di un [fornitore esterno](../browsing/external-providers.md), scegli la **Sede** nella barra laterale e clicca invece su **Inizia lezione**.
 3. Il browser passa a schermo intero e viene riprodotto il primo elemento. I video partono automaticamente; le diapositive restano finché non passi oltre.
 
 ## Spostarsi tra gli elementi
@@ -41,7 +41,7 @@ I video Vimeo che il fornitore ha contrassegnato come in ripetizione (ad esempio
 
 ## Uso con FreePlay
 
-**[FreePlay](https://freeplay.church)** ti permette di visualizzare le lezioni su una TV senza un computer separato. Installa l'app su un dispositivo Android TV, Fire TV o Apple TV, collegalo alla tua chiesa, e la lezione programmata per ogni aula viene riprodotta automaticamente con gli stessi contenuti multimediali che mostra la Modalità presentatore. Questa è un'opzione pratica senza interventi per le aule che hanno uno schermo dedicato. Vedi la [documentazione di FreePlay](/docs/freeplay/) per la configurazione.
+**[FreePlay](https://freeplay.church)** ti permette di visualizzare le lezioni su una TV senza un computer separato. Installa l'app su un dispositivo Android TV, Fire TV o Apple TV, scegli **Lessons.church** e scarica la lezione per riprodurla con il telecomando, anche offline, con gli stessi contenuti multimediali che mostra la Modalità presentatore. Non è richiesto alcun accesso a Lessons.church. Clicca su **Trova in FreePlay** in qualsiasi pagina di studio o lezione per vedere cosa selezionare sulla TV; vedi [Riprodurre le lezioni su una TV](../browsing/index.md#playing-lessons-on-a-tv). Per far riprodurre automaticamente a ogni aula la lezione programmata, collega invece FreePlay ai piani B1 della chiesa. Vedi la [documentazione di FreePlay](/docs/freeplay/) per la configurazione.
 
 ## Uso con FreeShow
 

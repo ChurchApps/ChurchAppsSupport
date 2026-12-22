@@ -20,19 +20,32 @@ Lorsque vous savez quel sujet vous souhaitez enseigner mais que vous n'êtes pas
 
 ## Comment effectuer une recherche
 
-1. Cliquez sur la zone **Rechercher...** dans l'en-tête de n'importe quelle page de Lessons.church. Sur téléphone, touchez l'icône de recherche.
-2. Saisissez au moins deux caractères d'un mot-clé ou d'une expression (par exemple, « pardon », « David et Goliath » ou « prière »). Jusqu'à huit résultats correspondants apparaissent dans une liste sous la zone pendant que vous tapez -- cliquez sur l'un d'eux pour y accéder directement.
-3. Appuyez sur **Entrée**, ou cliquez sur **Voir tous les résultats**, pour ouvrir la page complète des résultats de recherche. Elle indique le nombre de résultats trouvés et les présente sous forme de cartes.
+1. Sur la page d'accueil, saisissez un terme dans la zone **Rechercher des leçons et des études** et cliquez sur **Rechercher**. Sur les autres pages, cliquez sur l'icône de recherche dans l'en-tête pour ouvrir la zone **Rechercher...**.
+2. Saisissez un mot-clé ou une expression (par exemple, « pardon », « David et Goliath » ou « prière »). Dans la zone de l'en-tête, jusqu'à huit résultats correspondants apparaissent dans une liste sous la zone pendant que vous tapez -- cliquez sur l'un d'eux pour y accéder directement.
+3. Appuyez sur **Entrée** (ou cliquez sur **Voir tous les résultats** dans la zone de l'en-tête) pour ouvrir la page complète des résultats de recherche.
 
-Cliquez sur le **X** dans la zone pour effacer votre recherche.
+Pour parcourir un groupe d'âge sans mot-clé, cliquez sur un lien d'âge sous la zone de recherche de la page d'accueil.
 
 ## Fonctionnement de la recherche
 
 La recherche examine les noms, les descriptions, les catégories et les tranches d'âge de chaque programme, étude et leçon de la bibliothèque Lessons.church. Elle trouve aussi le début d'un mot, ainsi « bapt » trouve « baptême ». Les correspondances dans un nom comptent le plus, et les programmes et études sont classés légèrement au-dessus des leçons individuelles. Le contenu des fournisseurs externes n'est pas inclus dans les résultats de recherche.
 
+Si votre recherche contient le nom d'un groupe d'âge (par exemple, « prière préscolaire »), seuls les résultats de ce groupe d'âge sont affichés.
+
+## Filtrer les résultats {#filtering-results}
+
+La page des résultats de recherche a sa propre zone de recherche, qui suggère des correspondances pendant que vous tapez, ainsi que deux filtres :
+
+- **Groupe d'âge** -- **Tous les âges**, ou un groupe d'âge
+- **Type de ressource** -- **Toutes les ressources**, **Programmes**, **Études** ou **Leçons**
+
+Choisissez un filtre et cliquez sur **Rechercher**. Vous pouvez rechercher avec un filtre seul, sans mot-clé, pour lister tout ce qui appartient à ce groupe d'âge ou à ce type.
+
 ## Naviguer dans les résultats
 
-Chaque résultat est étiqueté comme **programme**, **étude** ou **leçon**, accompagné de sa tranche d'âge lorsqu'elle est définie. Les études indiquent le programme auquel elles appartiennent, et les leçons indiquent leur programme et leur étude. Les études et les programmes indiquent aussi le nombre de leçons qu'ils contiennent, et les catégories auxquelles appartient une étude apparaissent sous forme de petites étiquettes. Cliquez sur n'importe quel résultat pour accéder directement à cette page. La page d'une leçon affiche le contenu complet, les sections, les rôles et les documents téléchargeables.
+La page indique le nombre de résultats trouvés (par exemple, **1–20 sur 45 résultats**) et les affiche 20 à la fois. Utilisez **Page suivante** et **Page précédente** en bas pour vous déplacer.
+
+Chaque résultat affiche son image, une ligne d'étiquette avec son groupe d'âge, son type (**programme**, **étude** ou **leçon**), ainsi que le programme et l'étude auxquels il appartient, puis son nom et sa description. Cliquez sur un résultat pour accéder directement à sa page. La page d'une leçon affiche le contenu complet, les sections, les rôles et les documents téléchargeables.
 
 ## Quand utiliser la recherche
 

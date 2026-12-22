@@ -53,9 +53,15 @@ createNotifications(
 )
 ```
 
-For each recipient it saves a row in `notifications` and calls `attemptDeliveryWithEscalation`, which walks the channel ladder below. A still-unread row for the same `(contentType, contentId)` suppresses re-creation — this dedup guard is skipped for `emailImmediate` sends (reminder offsets, staff "email all", workflow steps own their own dedup) and for direct messages, which always ping the socket.
+For each recipient it saves a row in `notifications` and calls `attemptDeliveryWithEscalation`, which walks the channel ladder below. A still-unread row for the same `(contentType, contentId)` suppresses re-creation. For tasks and workflow cards, an assignment alert and a "New message" note alert are matched separately, so an unread assignment doesn't hide a later note. The dedup guard is skipped for `emailImmediate` sends (reminder offsets, staff "email all", workflow steps own their own dedup) and for direct messages, which always ping the socket.
 
 `shared/helpers/NotificationService.ts` mirrors the same signature (`NotificationServiceOptions`) for callers outside the messaging module and is registered with the messaging module at boot.
+
+**Task and card notes.** A new note on a `task` or `workflowCard` conversation goes to everyone subscribed to the thread plus the current assignee, or every member of the assigned group (`NotificationHelper.loadTaskNoteRecipients`). Anyone who turned the thread off, and the person who wrote the note, are left out. The task's creator is not added automatically, because some tasks (such as join requests) are created in a member's name and staff notes must not reach that member.
+
+**Card assignments.** When a workflow card gets a new assignee who is a person, `WorkflowHelper` passes `emailImmediate` with a rendered "Card assigned" email, so it doesn't wait for the digest. The person's `tasks` preferences still apply. If the email can't be built, the plain notification goes out instead.
+
+**Approval-group requests.** A new Open `directoryUpdate` task saved through `POST /doing/tasks?type=directoryUpdate` calls `DirectoryUpdateHelper.notifyReviewers`, which notifies every member of the church's `directoryApprovalGroupId` group except the task's creator, with `emailImmediate` and the fixed text "A profile change request is waiting for your review." (never the member-supplied task title, which would become the email subject) linking to `/serving/tasks/:id` in B1Admin. One notification goes out per save, and none when the submitting member already has an Open `directoryUpdate` task about themselves. Photo tasks created from an SSO login (`sso.photoSubmitted`) don't notify. Account deletion requests notify the same group through `AccountDeletionHelper.notifyReviewers`.
 
 ## Channel escalation chain
 

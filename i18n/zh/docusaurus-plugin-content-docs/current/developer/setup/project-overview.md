@@ -24,12 +24,12 @@ ChurchApps 由大约 20 个独立的代码库组成，每个代码库都发布�
 
 | 项目 | 用途 | 开发端口 | 数据库 |
 |---------|---------|----------|----------|
-| **[Api](https://github.com/ChurchApps/Api)** | 核心模块化单体，涵盖会员、出席、内容、奉献、讯息与服事 | 8084 | 每个模块各有独立的 MySQL 数据库（共 6 个） |
-| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Lessons.church 的后端 | -- | 单一的 `lessons` MySQL 数据库 |
+| **[Api](https://github.com/ChurchApps/Api)** | 核心模块化单体，涵盖会员、出席、内容、奉献、讯息与事工 | 8084 | SQLite：每间教会一个文件，另加一个共享目录 |
+| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Lessons.church 后端 | 8090 | 单一 SQLite 数据库 |
 | **[AskApi](https://github.com/ChurchApps/AskApi)** | 由 OpenAI 驱动的 AI 查询工具 | -- | -- |
 
 :::info
-核心 **Api** 项目是一个模块化单体。每个模块（会员、出席、内容、奉献、讯息、服事）都有自己的数据库，并可通过子路径存取，例如 `/membership` 或 `/giving`。在正式环境中，这些模块会以独立的 Lambda 函数形式，置于 API Gateway 之后对外提供。
+核心 **Api** 项目是一个模块化单体。每个模块（会员、出席、内容、奉献、讯息、事工）都拥有自己的数据表，并可通过子路径存取，例如 `/membership` 或 `/giving`。在正式环境中，由 API Gateway 之后的单一 Lambda 函数统一提供服务。
 :::
 
 ## Web 应用程序

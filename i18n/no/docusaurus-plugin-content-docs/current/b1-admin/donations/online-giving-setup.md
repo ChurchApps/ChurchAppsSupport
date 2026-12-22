@@ -149,7 +149,7 @@ Gaver du registrerer for hånd i en batch sender ingen e-post; skriv ut en [kvit
 
 Givere ser alltid et avkrysningsfelt på gaveskjemaet der de kan dekke behandlingsgebyret, slik at menigheten får hele beløpet: «I'll generously add ... to cover the transaction fees so you can keep 100% of my donation.» For å gjøre det *påkrevd* at giveren dekker gebyret i stedet for valgfritt, går du til **Settings > Giving**, klikker på edit og slår på bryteren **Transaction Fee** ved siden av nøklene dine (hjelpeteksten lyder «Automatically forces users to cover the transaction fees»). Skjemaet viser da «Transaction fees of ... are applied.», og gebyret legges alltid til totalen.
 
-Satsene som brukes til å beregne gebyret, finner du under **Fees & statements**: **Flat Rate [ Credit Card ]** og **Transaction Fee [ Credit Card ]** for kort, og for Stripe-bankgaver (ACH) i amerikanske dollar **Flat Rate [ ACH ]** (en prosentsats) og **Hard limit [ ACH ]**. De starter på leverandørens standardsatser; endre dem hvis dine avtalte satser er annerledes, og klikk deretter på **Save**. Hvert felt er beskrevet i [Referanse for giverinnstillinger](giving-settings.md#processing-fee-rates).
+Satsene som brukes til å beregne gebyret, finner du under **Fees & statements**: **Flat Rate [ Credit Card ]** og **Transaction Fee [ Credit Card ]** for kort, for Stripe-bankgaver (ACH) i amerikanske dollar **Flat Rate [ ACH ]** (en prosentsats) og **Hard limit [ ACH ]**, og for bankgaver via Kingdom Funding **Flat Rate [ Kingdom Funding ACH ]** og **Transaction Fee [ Kingdom Funding ACH ]** (tomme, bankgaver bruker kortsatsene). De starter på leverandørens standardsatser; endre dem hvis dine avtalte satser er annerledes, og klikk deretter på **Save**. Hvert felt er beskrevet i [Referanse for giverinnstillinger](giving-settings.md#processing-fee-rates).
 
 :::tip
 Etter oppsettet bør du gjøre en liten testgave for å bekrefte at alt fungerer, før du kunngjør nettgivning for menigheten.
@@ -171,7 +171,7 @@ Integreringen med Kingdom Funding er for øyeblikket i beta. Kontakt din B1-kont
 6. Skriv inn **Webhook Key** (signeringshemmeligheten for webhooken fra kontrollpanelet til Kingdom Funding), og kopier webhook-adressen som vises under leverandøren, inn i innstillingene dine hos Kingdom Funding, slik at Kingdom Funding kan melde fullførte transaksjoner til B1. Slå på både hendelser for vellykkede og mislykkede transaksjoner, slik at avviste gjentakende gaver vises under [Failed Gifts](failed-gifts.md).
 7. Klikk på **Save**.
 
-Når den er koblet til, ser medlemmene en bryter for kort/bank på gaveskjemaet, og kan gi med kredittkort eller ACH-overføring. Hvis en gave noen gang vises i Kingdom Funding, men ikke i B1, bruker du [Importer manglende gaver](stripe-import.md) for å hente den inn.
+Når den er koblet til, ser medlemmene en bryter for kort/bank på gaveskjemaet, og kan gi med kredittkort eller ACH-overføring. Bankgaver kan ha et annet behandlingsgebyr enn kortgaver; se [Bankgebyr for Kingdom Funding (ACH)](giving-settings.md#kingdom-funding-ach-fees). Hvis en gave noen gang vises i Kingdom Funding, men ikke i B1, bruker du [Importer manglende gaver](stripe-import.md) for å hente den inn.
 
 ## PayPal- og Venmo-knapper
 

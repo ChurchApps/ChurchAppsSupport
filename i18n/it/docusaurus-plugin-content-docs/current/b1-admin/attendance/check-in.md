@@ -33,8 +33,10 @@ L'app B1 Checkin si collega alla configurazione delle presenze di B1 Admin. Quan
    - **Tablet Android/Samsung:** [Google Play Store](https://play.google.com/store/apps/details?id=church.b1.checkin)
    - **Tablet Amazon Fire:** [Amazon App Store](https://www.amazon.com/Live-Church-Solutions-B1-Check-In/dp/B0FW5HKRB5/)
 3. **Accedi all'app B1 Checkin** usando un account che abbia il permesso di presenze **Checkin** (o **Modifica presenze**). Consulta [Account kiosk per il check-in](../settings/roles-permissions.md#check-in-kiosk-accounts).
-4. **Seleziona il campus e l'orario del culto** per il raduno in corso.
-5. I membri possono ora cercare il proprio nome sul dispositivo e registrarsi.
+4. **Imposta un PIN amministratore.** Dopo aver scelto la chiesa, il chiosco chiede un PIN di 4-6 cifre che protegge le sue impostazioni. Vedi [Impostazioni di amministrazione e PIN del chiosco](../../b1-checkin/getting-started/admin-settings.md#protecting-the-kiosk-with-a-pin).
+5. **Seleziona il servizio** per il raduno in corso.
+6. **Scegli la modalità della postazione** nelle Impostazioni di amministrazione del chiosco: **Self check-in** per le famiglie, **Check-in assistito** per un tavolo dei volontari che gestisce anche i ritiri, oppure **Check-out** per una postazione solo per i ritiri. Vedi [Modalità della postazione](#station-modes) più sotto.
+7. I membri possono ora cercare il proprio nome sul dispositivo e registrarsi.
 
 :::tip
 Posiziona i dispositivi di check-in in punti visibili e facilmente raggiungibili, come gli ingressi della hall o le postazioni di accoglienza. Un breve annuncio durante i culti aiuta i membri a sapere che questa opzione è disponibile.
@@ -43,6 +45,20 @@ Posiziona i dispositivi di check-in in punti visibili e facilmente raggiungibili
 :::tip
 Se la tua chiesa ha più campus, dovrai ripetere la configurazione per ciascun campus in [Configurazione Presenze](setup.md). Ogni dispositivo di check-in può essere configurato per un campus diverso.
 :::
+
+## Modalità della postazione e postazioni gestite {#station-modes}
+
+Ogni tablet funziona in una di tre modalità, scelta nelle [Impostazioni di amministrazione](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations) del chiosco:
+
+| Modalità | Da usare per |
+|------|------------|
+| **Self check-in** | Le famiglie cercano o scansionano il codice, scelgono le sale e stampano le proprie etichette. |
+| **Check-in assistito** | Un volontario aiuta le famiglie a registrarsi, tiene una lista d'attesa durante un'interruzione e gestisce i ritiri e le ristampe delle etichette. |
+| **Check-out** | Una postazione per i ritiri. I volontari inseriscono o scansionano il codice di ritiro, oppure cercano per nome, e la postazione torna alla tastiera dei codici dopo ogni ritiro. |
+
+Per impostazione predefinita, un tablet resta connesso con l'account del membro dello staff che ha effettuato l'accesso. Chi ha **Modifica impostazioni chiesa** può invece **registrare** il tablet come postazione gestita dalle proprie Impostazioni di amministrazione. Una postazione registrata sostituisce l'accesso dello staff con un accesso proprio del dispositivo. Questo accesso non ha i permessi del membro dello staff: può svolgere solo le attività del chiosco consentite dalla sua modalità (cercare famiglie, registrare, aggiungere ospiti e ritiri), ma non modificare profili, inviare SMS o aprire la postazione Live Check-in. Il suo nome e la sua modalità vengono poi gestiti, e il suo accesso revocato, dalla scheda **Postazioni** di [Live Check-in](live-check-in.md#stations). Vedi [Registrare una postazione gestita](../../b1-checkin/getting-started/admin-settings.md#registering-a-managed-station).
+
+Durante un servizio, lo staff supervisiona le sale, avvisa i genitori e invia il broadcast di emergenza da [Live Check-in](live-check-in.md) in B1 Admin.
 
 ## Hardware consigliato {#recommended-hardware}
 

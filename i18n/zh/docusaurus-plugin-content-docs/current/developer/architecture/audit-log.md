@@ -66,13 +66,13 @@ BaseController.actionWrapper ──▶ derive {module, entityType, category, act
 
 ## 数据存放在哪里
 
-membership 数据库中的一张 `auditLogs` 表支撑着所有模块。列：`id、churchId、userId、category、action、entityType、entityId、details（MEDIUMTEXT JSON 字符串）、ipAddress、module、batchId、created`。迁移脚本 `tools/migrations/membership/2026-07-04_audit_universal.ts` 新增了 `module` + `batchId` 两列，将 `details` 从 `TEXT` 扩展为 `MEDIUMTEXT`，新增索引 `ix_auditLogs_batch (batchId)` 和 `ix_auditLogs_entity (churchId, module, entityType, entityId, created)`，并创建了 `batches` 表。`module` 列的存在正是为了让跨模块的 `entityType` 重名（多个模块中都存在 `note`、`setting`）保持可过滤，而实体索引正是支撑按实体查历史和撤销冲突检测的关键。
+单一的 `auditLogs` 表由 **membership** 模块拥有，并支撑所有模块。栏位：`id, churchId, userId, category, action, entityType, entityId, details (JSON string), ipAddress, module, batchId, created`。该表依批次与实体建立索引，`batches` 表则与其并存。与所有教会数据表一样，两者都位于教会自己的 SQLite 文件中（参见[数据库](../api/database.md)）。`module` 栏位的存在，正是为了让跨模块的 `entityType` 重名（`note`、`setting` 等在多个模块中都存在）仍可过滤，而实体索引则同时支撑按实体查看历史记录以及撤销冲突检查。
 
-跨模块写入是从包装器内部通过 `RepoManager.getRepos("membership")` 完成的。顺序是刻意设计的：**主写入先在对应模块的数据库中提交，审计写入随后进行。**在正常模式下，审计写入失败会被吞掉（`console.error`，由 Sentry 捕获）——审计只是辅助性的，绝不能导致用户请求失败。而在**批次模式下审计写入是严格的**（见下文）。
+跨模块写入会在包装器内部通过 `RepoManager.getRepos("membership")` 进行。顺序是刻意设计的：**主写入先提交，审计写入随后进行。**在正常模式下，审计写入失败会被吞掉（`console.error`，由 Sentry 捕获）——审计只是辅助性的，绝不能导致用户请求失败。而在**批次模式下，审计写入是严格的**（见下文）。
 
 :::info 为什么不用触发器、CDC 或按模块建表？
-- **MySQL 触发器**无法知道操作者是谁（数据库连接本身没有 `au` 信息），并且意味着需要在每一套架构里都维护一整套触发器。
-- **binlog / CDC** 是一个体量堪比整个基础设施的项目，且同样存在操作者身份未知的问题。
+- **数据库触发器**无法知道操作者是谁（连接中没有 `au`），并且意味着需要在每间教会的文件中维护一整套触发器。
+- **变更数据捕获**本身是一个庞大的基础设施项目，同样存在操作者身份未知的问题。
 - **把 `userId` 一路穿透到每个仓储方法**意味着要改动数百个文件，只为搬运控制器层本就已经掌握的信息。
 - **按模块各建一张审计表**意味着任何跨模块问题都要承受 7 倍的管道搭建成本和扇出查询。在控制器这个统一入口处放一张表，是代价最小、又仍能捕获操作者信息的设计。
 :::
@@ -118,7 +118,7 @@ membership 数据库中的一张 `auditLogs` 表支撑着所有模块。列：`i
 
 要执行的操作类型是根据明确的**创建标记**来判定的，而不是从“缺少 before 镜像”这一现象去推断——因为一个合法的空 before 镜像，或者一条被截断的记录，都绝不能被误判为“创建”。
 
-结果负载的形式是 `{ restored, skippedConflicts: [...], failed: [...], status }`；批次的状态会转为 `undone`（干净完成）或 `partial`（部分完成）。**这里不存在跨数据库事务**——撤销是按行尽力而为完成的，这与 Planning Center 在其文档中针对“已合并档案”所说明的限制是同一类限制。
+结果负载的形式是 `{ restored, skippedConflicts: [...], failed: [...], status }`；批次的状态会转为 `undone`（干净完成）或 `partial`（部分完成）。**整个撤销过程没有事务包裹**——撤销是按行尽力而为完成的，这与 Planning Center 在其文档中针对“已合并档案”所说明的限制相同。
 
 :::warning 带副作用的实体需要一个 `onUndo` 钩子
 反转一次 `groupMember` 的创建操作时，也必须同步写入一条 `groupMemberHistory`（“left”）记录，否则流失率分析会悄无声息地出错——这是一条固定的工作区不变量。此类实体会在 `AUDIT_REGISTRY` 中注册一个 `onUndo` 回调，当它已经完整处理了反转逻辑时返回 `true`，从而绕过通用处理路径。`groupMembers` 就是这方面的典型案例（在显式路径上以行 ID 为键，而在批量端点上则以 `personId` 为键，且每一次新增/移除都会被写入历史记录）。
@@ -151,7 +151,6 @@ membership 数据库中的一张 `auditLogs` 表支撑着所有模块。列：`i
 | 审计辅助类 | `Api/src/modules/membership/helpers/AuditLogHelper.ts`（`log`、`capDetails`/`sanitizeValue`、`diffFields`、`getClientIp`） |
 | 控制器 | `Api/src/modules/membership/controllers/AuditLogController.ts`、`BatchController.ts` |
 | 模型/仓储 | `Api/src/modules/membership/models/AuditLog.ts`、`Batch.ts`；`repositories/AuditLogRepo.ts`（`loadFiltered`、`loadForBatch`、`hasLaterModification`、`deleteOld`）、`BatchRepo.ts` |
-| 迁移脚本 | `Api/tools/migrations/membership/2026-07-04_audit_universal.ts` |
 | 管理端界面（进行中） | B1Admin 的审计日志与批次页面；B1Transfer 的导入批次请求头 |
 
 ## 相关页面

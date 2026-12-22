@@ -132,7 +132,7 @@ const people = await repos.person.loadAll(churchId);
 
 ## Comunicazione Cross-Modulo {#cross-module-communication}
 
-Ogni modulo possiede il proprio database (vedi [Database](./database.md)), e un modulo non interroga mai direttamente le tabelle di un altro modulo. Quando un modulo ha bisogno di dati posseduti da un altro -- ad esempio, il modulo doing che risolve le persone da membership -- passa attraverso il **gateway** del modulo proprietario in `src/shared/modules/`:
+Ogni modulo possiede le proprie tabelle (vedi [Database](./database.md)), e un modulo non interroga mai direttamente le tabelle di un altro modulo. Quando un modulo ha bisogno di dati posseduti da un altro -- ad esempio, il modulo doing che risolve le persone da membership -- passa attraverso il **gateway** del modulo proprietario in `src/shared/modules/`:
 
 ```typescript
 import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
@@ -140,10 +140,10 @@ import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
 const people = await getMembershipModuleGateway().loadPeople(churchId, personIds);
 ```
 
-Ogni gateway (`MembershipModuleGateway`, `GivingModuleGateway`, e così via) è un'interfaccia TypeScript che definisce esattamente quali operazioni il modulo proprietario espone al resto dell'API. L'interfaccia è il contratto: le implementazioni attuali leggono il database del modulo proprietario in-process, ma poiché i chiamanti dipendono solo dall'interfaccia, un'implementazione potrebbe essere sostituita -- ad esempio, con una che effettua chiamate HTTP -- se un modulo venisse mai estratto in un servizio separato.
+Ogni gateway (`MembershipModuleGateway`, `GivingModuleGateway`, e così via) è un'interfaccia TypeScript che definisce esattamente quali operazioni il modulo proprietario espone al resto dell'API. L'interfaccia è il contratto: le implementazioni attuali leggono le tabelle del modulo proprietario in-process, ma poiché i chiamanti dipendono solo dall'interfaccia, un'implementazione potrebbe essere sostituita -- ad esempio, con una che effettua chiamate HTTP -- se un modulo venisse mai estratto in un servizio separato.
 
 :::info
-Se i dati di cui hai bisogno risiedono in un altro modulo e il suo gateway non espone un'operazione per essi, estendi l'interfaccia del gateway piuttosto che accedere direttamente ai repository o al database dell'altro modulo.
+Se i dati di cui hai bisogno risiedono in un altro modulo e il suo gateway non espone un'operazione per essi, estendi l'interfaccia del gateway piuttosto che accedere direttamente ai repository o alle tabelle dell'altro modulo.
 :::
 
 ## Autenticazione e Autorizzazione
@@ -171,8 +171,8 @@ Chiama sempre `au.checkAccess()` prima di eseguire qualsiasi operazione sui dati
 
 La classe `Environment` gestisce la configurazione tra gli ambienti:
 
-- **Sviluppo locale:** Legge dal file `.env` nella root del progetto
-- **Ambienti distribuiti:** Legge da AWS SSM Parameter Store
+- **Sviluppo locale e self-hosting:** Legge le variabili d'ambiente e genera da sé le chiavi JWT e di crittografia al primo avvio
+- **Ambienti distribuiti:** Legge le variabili d'ambiente che lo script di deploy compila da AWS SSM Parameter Store
 
 ```typescript
 // Accesso alle variabili d'ambiente
@@ -184,23 +184,26 @@ Questa astrazione significa che il tuo codice non ha bisogno di sapere da dove p
 
 ## Funzioni Lambda
 
-Quando distribuita su AWS, l'API viene eseguita come sei funzioni Lambda:
+Quando distribuita su AWS, l'API viene eseguita come nove funzioni Lambda:
 
 | Funzione | Scopo |
 |----------|-------|
 | `web` | Gestisce tutte le richieste dell'API REST HTTP |
+| `mcpAuthorizer` | Verifica il token sulle richieste a `/mcp` |
 | `socket` | Gestisce le connessioni WebSocket per le funzionalità in tempo reale |
 | `timer15Min` | Pianificata ogni 30 minuti per le notifiche email (il nome è storico) |
 | `timerMidnight` | Pianificata quotidianamente per email di riepilogo e manutenzione |
 | `timerScheduledTasks` | Pianificata quotidianamente per le automazioni in scadenza e l'elaborazione dei flussi di lavoro in ritardo |
 | `timerWebhooks` | Pianificata ogni minuto per consegnare i webhook in uscita accodati |
+| `migrate` | Conferma che la directory SQLite è configurata |
+| `sesFeedback` | Gestisce le notifiche di rimbalzo e di reclamo delle email |
 
 :::info
-Localmente, la funzione `web` viene eseguita sulla porta 8084 e la funzione `socket` sulla porta 8087. Le funzioni timer possono essere attivate manualmente durante lo sviluppo.
+Localmente, un unico processo gestisce le connessioni HTTP e WebSocket sulla porta 8084 ed esegue i timer secondo la loro pianificazione normale. Per eseguirne uno subito, arresta il server di sviluppo e usa `yarn timer:30min`, `yarn timer:midnight` o `yarn scheduled-tasks`.
 :::
 
 ## Articoli Correlati
 
-- **[Database](./database.md)** -- Stringhe di connessione, script di schema e pattern di accesso ai dati
+- **[Database](./database.md)** -- La directory condivisa, un file per chiesa, modifiche allo schema e pattern di accesso ai dati
 - **[Configurazione Locale dell'API](./local-setup.md)** -- Guida completa passo per passo
 - **[ApiHelper](../shared-libraries/api-helper.md)** -- La libreria condivisa che fornisce `CustomBaseController` e il middleware di autenticazione

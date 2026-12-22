@@ -72,7 +72,9 @@ Connectez maintenant le tout en installant l'application d'enregistrement sur un
 
 1. Installez l'**application B1 Checkin** -- consultez l'article [Enregistrement](../attendance/check-in.md) pour les liens de téléchargement
 2. Connectez-vous avec un compte disposant de l'autorisation de présence **Checkin** (ou **Modifier les présences**) -- voir [Comptes kiosque d'enregistrement](../settings/roles-permissions.md#check-in-kiosk-accounts)
-3. Sélectionnez votre campus et votre horaire de service
+3. Définissez le **NIP d'administration** de la borne lorsque l'application le demande
+4. Sélectionnez votre service
+5. Choisissez un mode de poste dans les [paramètres d'administration](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations) de la borne : **Enregistrement autonome** pour les bornes familiales du hall, **Enregistrement assisté** pour un poste de bénévole, ou **Sortie** pour un poste de récupération seulement
 
 Consultez l'article complet [Enregistrement](../attendance/check-in.md) pour les étapes de configuration détaillées.
 
@@ -104,7 +106,8 @@ Avant le dimanche matin, faites un essai :
    - que la présence apparaît dans B1 Admin sous **Personnes > Présences**
    - si vous utilisez une imprimante, qu'un badge s'imprime correctement
    - la séance de l'enfant dans B1 Admin affiche l'heure de **Pointé** et **Pointé par** (voir [Détails du pointage](../attendance/recording-attendance.md#check-in-details))
-5. Sur une borne tenue par du personnel, sortez l'enfant et vérifiez que la séance affiche maintenant **Sorti** et **Récupéré par**. Voir [Sortie](../../b1-checkin/check-in/checking-out.md).
+5. Sur un poste d'enregistrement assisté ou de sortie, sortez l'enfant et vérifiez que la séance affiche maintenant **Sorti à** et **Récupéré par**. Voir [Sortie](../../b1-checkin/check-in/checking-out.md).
+6. Dans B1 Admin, ouvrez **Personnes > Présences** et cliquez sur **Pointage en direct**. Choisissez le service et vérifiez que l'effectif de l'enfant et l'onglet **Historique des récupérations** sont corrects. C'est là que votre équipe suivra les salles, appellera les parents et imprimera une liste d'évacuation le dimanche. Voir [Pointage en direct](../attendance/live-check-in.md).
 
 :::tip
 Formez vos bénévoles de l'accueil au processus d'enregistrement avant le lancement. Une présentation rapide de 5 minutes suffit généralement.
@@ -120,4 +123,5 @@ Votre enregistrement du ministère des enfants est prêt. Les parents peuvent re
 - [Créer des groupes](../groups/creating-groups.md) — gérez les groupes de vos enfants
 - [Configuration des présences](../attendance/setup.md) — configurez les campus et les services
 - [Enregistrement](../attendance/check-in.md) — configuration détaillée de l'application d'enregistrement et du matériel
+- [Pointage en direct](../attendance/live-check-in.md) — superviser les salles et les récupérations pendant le service
 - [Suivi des présences](../attendance/tracking-attendance.md) — consultez les rapports d'enregistrement

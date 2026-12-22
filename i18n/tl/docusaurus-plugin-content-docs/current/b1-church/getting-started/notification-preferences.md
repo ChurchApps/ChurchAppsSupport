@@ -41,7 +41,7 @@ Sa ilalim ng pangkalahatang kontrol, ang **Notification Categories** ("Choose wh
 - **In-App** -- Ang kampana/badge sa loob ng app.
 - **Text** -- Text message sa iyong mobile phone. Lumalabas lamang ang opsyong ito kung nakapag-set up ng texting ang iyong simbahan, at tanging ang **Event Reminders**, **Serving & Schedule**, **Tasks & Follow-Ups**, at **Church Announcements** lamang ang maaaring i-text. Dumarating lamang ang mga text kapag naka-on rin ang **Text messages**.
 
-Ang mga uri ay **Direct Messages**, **Event Reminders**, **Serving & Schedule**, **Tasks & Follow-Ups**, **Group Chat**, **Church Announcements**, at **Group Activity** (gaya ng mga kahilingang sumali sa grupong pinamumunuan mo). Bawat channel ay ipinapakita bilang chip na i-tap mo para i-on o i-off. Halimbawa, maaari mong panatilihing naka-on ang push notifications para sa Direct Messages ngunit i-off ang mga ito para sa Church Announcements.
+Ang mga uri ay **Direct Messages**, **Event Reminders**, **Serving & Schedule**, **Tasks & Follow-Ups**, **Group Chat**, **Church Announcements**, at **Group Activity** (gaya ng mga kahilingang sumali sa grupong pinamumunuan mo). Bawat channel ay ipinapakita bilang button na i-tap mo para i-on o i-off; ang channel na naka-on ay puno ng kulay ng simbahan mo at may checkmark. Halimbawa, maaari mong panatilihing naka-on ang push notifications para sa Direct Messages ngunit i-off ang mga ito para sa Church Announcements.
 
 Nagsisimula ang bawat uri na naka-on ang push, email, at in-app. Naka-on sa simula ang text para sa mga paalala, serving, at task, at naka-off para sa mga anunsyo. Ang kategoryang na-lock ng iyong simbahan ay may padlock ("Required for safety/legal reasons.") at hindi mababago ang mga chip nito.
 

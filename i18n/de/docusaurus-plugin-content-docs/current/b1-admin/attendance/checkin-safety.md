@@ -1,6 +1,6 @@
 ---
 title: "Anmeldungssicherheit"
-description: "Konfigurieren Sie Kindersicherheit in B1 Admin: Raumkapazität, Betreuungsschlüssel, Listen vertrauenswürdiger Abholpersonen und Eltern-Benachrichtigungen per SMS."
+description: "Konfigurieren Sie Kindersicherheit in B1 Admin: Raumkapazität, Betreuungsschlüssel, Listen vertrauenswürdiger Abholpersonen, Eltern-Benachrichtigungen per SMS und Notfall-Broadcasts für den Check-in."
 ---
 
 # Anmeldungssicherheit
@@ -24,7 +24,7 @@ B1 enthält eine Reihe von Kindsicherheitsmaßnahmen für die Anmeldung: Raumkap
 
 Jeder Anmeldungsraum (Gruppe) kann seine eigenen Limits durchsetzen. Öffnen Sie die Gruppe, klicken Sie auf **Bearbeiten**, um ihre Einstellungen zu bearbeiten, und finden Sie den Abschnitt **Anmeldungskapazität**:
 
-- **Kapazität** – Die maximale Anzahl von Personen, die gleichzeitig in diesem Raum angemeldet sein können. Wenn der Raum voll ist, wird die Anmeldung darin blockiert und der Kiosk zeigt den vollen Raum an.
+- **Kapazität** – Die maximale Anzahl von Personen, die gleichzeitig in diesem Raum angemeldet sein können. Wenn der Raum voll ist, wird die Anmeldung darin blockiert und der Kiosk zeigt den vollen Raum an. Die Raumauswahl des Kiosks markiert außerdem jeden Raum als **Offen** oder **Voll**, aktualisiert alle 30 Sekunden.
 - **Gastkapazität** – Eine optionale separate Obergrenze für die Anzahl der Gäste, die der Raum aufnehmen kann.
 - **Für Anmeldung geschlossen** – Setzen Sie auf **Ja**, um alle Anmeldungen in diesem Raum sofort zu stoppen (z.B. wenn eine Klasse abgesagt ist oder ein Raum nicht verfügbar ist). Abmeldungen funktionieren weiterhin.
 
@@ -52,7 +52,7 @@ Kapazität und Für Anmeldung geschlossen sind immer harte Grenzen – die Wahl 
 
 ## Anmeldungstypen {#check-in-types}
 
-Jede Anmeldung erfasst, ob die Person ein **Mitglied**, ein **Gast** oder ein **Freiwilliger** ist. Der Typ wird am Kiosk über Chips auf dem Haushaltsbildschirm ausgewählt (Mitglied ist die Standardeinstellung); an einer [bemannten Station](../../b1-checkin/getting-started/admin-settings.md) wählt ihn der Freiwillige aus, der den Kiosk betreut. Typen werden in den Sicherheitsregeln verwendet – Freiwillige bieten Abdeckung der Verhältnisse, und Gäste zählen gegen die Gastkapazität des Raums.
+Jede Anmeldung erfasst, ob die Person ein **Mitglied**, ein **Gast** oder ein **Freiwilliger** ist. Der Typ wird am Kiosk über Chips auf dem Haushaltsbildschirm ausgewählt (Mitglied ist die Standardeinstellung); an einer [Station im Modus Assisted Check-in](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations) wählt ihn der Freiwillige aus, der den Kiosk betreut. Wurde ein Typ falsch gewählt, können Mitarbeiter ihn während des Gottesdienstes in [Live Check-in](live-check-in.md#correcting-a-check-in-type) korrigieren. Typen werden in den Sicherheitsregeln verwendet – Freiwillige bieten Abdeckung der Verhältnisse, und Gäste zählen gegen die Gastkapazität des Raums.
 
 ## Alter und Klassenstufe Raumanleitung {#age-and-grade-room-guidance}
 
@@ -88,24 +88,28 @@ Fügen Sie nach Möglichkeit Fotos zu vertrauenswürdigen Abholpersonen hinzu �
 
 Beide Funktionen senden Textnachrichten über den verbundenen SMS-Anbieter Ihrer Kirche – es gibt keinen integrierten SMS-Service, daher muss zunächst einer der unterstützten Anbieter konfiguriert werden.
 
-- **Page a Parent** – Vom Auschecken-Bildschirm eines bemannten Kiosks können Mitarbeiter eine Textnachricht an die Eltern/Erziehungsberechtigten eines angemeldeten Kindes senden (z.B. "Bitte kommen Sie zur Krabbelstubestube").
-- **Notfall-Broadcast** – Vom Verwaltungsbereich des Kiosks können Mitarbeiter alle angemeldeten Haushalts-Erziehungsberechtigten für den ausgewählten Gottesdienst auf einmal anrufen. Das Senden erfordert das Tippen von **NOTFALL**, um zu bestätigen.
+- **Page a parent** – Über [Live Check-in](live-check-in.md#paging-a-parent) in B1 Admin klicken Mitarbeiter in der Zeile eines eingecheckten Kindes auf **Page parent**, um eine Textnachricht an die Erwachsenen aus dessen Haushalt zu senden (zum Beispiel „Bitte kommen Sie zur Krabbelstube“).
+- **Notfall-Broadcast** – Über [Live Check-in](live-check-in.md#emergency-broadcast) können Mitarbeiter alle Erwachsenen aller eingecheckten Haushalte für den ausgewählten Gottesdienst auf einmal per Textnachricht erreichen. Zum Senden muss **SEND** eingetippt werden, um zu bestätigen.
 
-Personen, die sich von Texten abgemeldet haben, oder die keine Mobilnummer gespeichert haben, werden automatisch übersprungen – der Kiosk meldet, wie viele Nachrichten gesendet wurden und wie viele übersprungen wurden.
+Beide erfordern die Berechtigung **Edit Attendance**. Personen, die sich von Textnachrichten abgemeldet haben oder keine Mobilnummer gespeichert haben, werden automatisch übersprungen – B1 Admin meldet, wie viele Nachrichten gesendet, wie viele fehlgeschlagen und wie viele übersprungen wurden.
 
-Siehe die Kiosk-seitige Anleitung unter [Auschecken & Kindsicherheit](../../b1-checkin/check-in/checking-out.md).
+:::info
+Das Anpiepsen von Eltern und der Notfall-Broadcast sind nicht mehr am B1-Checkin-Kiosk verfügbar. Mitarbeiter senden sie über Live Check-in auf einem Telefon, Tablet oder Computer, auf dem sie in B1 Admin angemeldet sind.
+:::
 
 ## Abholungen überprüfen {#reviewing-check-outs}
 
-An einem bemannten Kiosk-Stand finden Mitarbeiter die Familie über den Sicherheitscode oder, wenn das Abholetikett fehlt, über Nachnamen oder Telefonnummer, und können einige Kinder auschecken, während andere bleiben. Jede Abmeldung hält den Zeitpunkt und die Person fest, die das Kind abgeholt hat. Mitarbeiter können dies in B1 Admin einsehen:
+An einem Kiosk-Stand im Modus Assisted Check-in oder Checkout finden Mitarbeiter die Familie über den Sicherheitscode oder, wenn das Abholetikett fehlt, über Nachnamen oder Telefonnummer und können einige Kinder auschecken, während andere bleiben. Jede Abmeldung hält den Zeitpunkt und die Person fest, die das Kind abgeholt hat. Mitarbeiter können dies in B1 Admin einsehen:
 
+- **Während des Gottesdienstes** – [Live Check-in](live-check-in.md) zeigt die Teilnehmerliste jedes Raums, und dessen Tab **Pickup history** listet für ein beliebiges Datum auf, wer abgeholt wurde, von wem und wann.
 - **Heute, nach Raum** -- Klicken Sie auf der Seite Anwesenheit neben einem Raum auf **Heute**, um zu sehen, wer noch dort ist und wer abgeholt wurde. Siehe [Wer ist heute in einem Raum?](index.md#seeing-who-is-in-a-room-today).
 - **Nach Sitzung oder Person** -- Die Teilnehmerliste der Sitzung und der Anwesenheitsverlauf jeder Person zeigen **Eingecheckt von**, **Ausgecheckt** und **Abgeholt von**. Siehe [Check-in-Details](recording-attendance.md#check-in-details).
 
 ## Verwandte Artikel
 
 - [Anmeldung](check-in.md) – Kiosk-Setup und Hardware
-- [Auschecken & Kindsicherheit](../../b1-checkin/check-in/checking-out.md) – der Kiosk-Auschecken, Abholüberprüfung und Anrufen-Abläufe
+- [Live Check-in](live-check-in.md) — Räume beaufsichtigen, Eltern anpiepsen und den Notfall-Broadcast während eines Gottesdienstes
+- [Auschecken & Kindsicherheit](../../b1-checkin/check-in/checking-out.md) — der Kiosk-Ablauf für das Auschecken und die Abholüberprüfung
 - [Gruppen erstellen](../groups/creating-groups.md) – wo Raumeinstellungen gespeichert sind
 - [Anwesenheitseinrichtung](setup.md) – Gottesdienste, Gottesdienstzeiten und Raumzuweisungen
 - [Mindestalter für private Nachrichten](../settings/mobile-app.md#member-directory--messaging-settings) – blockiert neue private Nachrichtenkonversationen mit Kindern, während sie weiterhin im Verzeichnis angezeigt werden

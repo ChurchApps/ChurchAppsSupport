@@ -31,14 +31,13 @@ Ang protocol ay may tatlong piraso:
 2. **Connection rows** (`POST /messaging/connections`) na naka-record sa `connections` table — ang mga ito ay nagtutukoy ng `(socketId, churchId, conversationId)` tuple bilang isang subscriber sa isang room.
 3. **Server-side fan-out** ng `DeliveryHelper.sendConversationMessages()` — kapag ang isang message ay saved (`POST /messaging/messages/send`), ang server ay nagsasaad ng matching connection rows at nag-push ng isang typed payload sa bawat open socket.
 
-Walang Socket.IO, walang long-polling fallback, at walang separate microservice. Ang WebSocket ay tumatakbo sa parehong process tulad ng REST API (`web` Lambda para sa HTTP, `socket` Lambda para sa WebSocket sa AWS; isang combined process nang lokal at sa Railway).
+Walang Socket.IO, walang long-polling fallback, at walang hiwalay na microservice. Ang WebSocket ay tumatakbo sa parehong process ng REST API (`web` Lambda para sa HTTP, `socket` Lambda para sa WebSocket sa AWS; iisang combined process nang lokal at sa mga self-hosted na server).
 
 ## Ports at transport
 
 | Environment | HTTP | WebSocket |
 |-------------|------|-----------|
-| Local dev   | `8084` | `ws://localhost:8087` (separate `WebSocketServer`) |
-| Railway / single-port hosts | shared | shared HTTP server (`SocketHelper.attachToServer()`) |
+| Lokal na dev, Docker, at iba pang self-hosted na server (may `SELF_HOSTED`) | `8084` | parehong port, sa shared HTTP server (`SocketHelper.attachToServer()`) |
 | AWS Lambda  | API Gateway HTTP | API Gateway WebSocket (`$connect` / `$disconnect` / `$default` routes) |
 
 Ang transport selector ay ang `deliveryProvider` config:

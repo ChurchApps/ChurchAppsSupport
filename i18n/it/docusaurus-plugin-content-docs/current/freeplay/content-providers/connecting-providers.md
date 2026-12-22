@@ -41,7 +41,7 @@ Il modo di collegarsi dipende dal provider:
 |---|---|
 | **Lessons.church**, **Bible Project**, **Jesus Film Project** | Nessun accesso. Si collega non appena selezioni la scheda |
 | **SignPresenter**, **B1.Church** | Scansiona un codice QR o visita un indirizzo web, poi inserisci il codice breve mostrato sulla TV |
-| **Dropbox**, **OneDrive**, **GO! Curriculum** | Scansiona un codice QR e accedi al tuo account sul telefono. Nessun codice da digitare |
+| **Dropbox**, **Google Drive**, **OneDrive**, **GO! Curriculum** | Scansiona un codice QR e accedi al tuo account sul telefono. Nessun codice da digitare |
 
 ## Collegarsi senza autenticazione
 
@@ -67,11 +67,11 @@ Quando colleghi **B1.Church**, l'approvazione in B1 Admin può anche assegnare u
 
 ## Accesso con il telefono (solo codice QR) {#phone-sign-in-qr-code-only}
 
-**Dropbox**, **OneDrive** e **GO! Curriculum** usano un accesso tramite codice QR senza alcun codice da digitare:
+**Dropbox**, **Google Drive**, **OneDrive** e **GO! Curriculum** usano un accesso tramite codice QR senza alcun codice da digitare:
 
 1. Seleziona la scheda del provider nella schermata **Provider**
 2. FreePlay mostra una schermata **Collega a** con il nome del provider e un codice QR: **Scansiona il codice QR con il telefono per autorizzare l'accesso. La TV si collegherà automaticamente quando approverai.**
-3. Scansiona il codice QR con il telefono e accedi al tuo account con quel provider (il tuo account Dropbox, il tuo account Microsoft per OneDrive, oppure il tuo account gocurriculum.com per GO! Curriculum)
+3. Scansiona il codice QR con il telefono e accedi al tuo account con quel provider (il tuo account Dropbox, il tuo account Google per Google Drive, il tuo account Microsoft per OneDrive, oppure il tuo account gocurriculum.com per GO! Curriculum)
 4. Approva l'accesso. La TV mostra **Connessione in corso...**, poi **Collegato!**, e apre il browser dei contenuti
 
 **Il codice scade tra N minuti** mostra quanto tempo hai per completare l'accesso. Se l'accesso viene rifiutato o scade, la schermata spiega cos'è successo (per esempio **Sessione di autorizzazione scaduta. Riprova.**) e offre **Riprova**. Seleziona **Annulla** per tornare alla schermata **Provider**.

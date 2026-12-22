@@ -43,7 +43,7 @@ Vous pouvez ouvrir l'écran **Sélectionner une imprimante** à tout moment via 
 2. Si un code PIN de kiosque est défini, entrez le code PIN quand vous y êtes invité.
 3. Sur l'écran Paramètres d'administration, appuyez sur **Changer l'imprimante**.
 
-Une fois une imprimante sélectionnée, vous pouvez aussi appuyer sur le petit **voyant d'état de l'imprimante** à droite de l'en-tête (code PIN requis s'il est défini) pour accéder directement à cet écran.
+Une fois un service sélectionné, vous pouvez aussi toucher le petit **indicateur d'état de l'imprimante** à droite de l'en-tête (code PIN requis s'il est défini) pour accéder directement à cet écran.
 
 :::info
 Sur un iPad, la première analyse demande l'autorisation de trouver les appareils sur le **réseau local**. Appuyez sur **Autoriser** ; sans cela, l'analyse ne peut voir aucune imprimante.
@@ -92,7 +92,9 @@ Avant d'enregistrer votre sélection, vérifiez que la connexion fonctionne :
 
 1. Sélectionnez une imprimante dans la liste.
 2. Appuyez sur **Impression de test** au bas de l'écran.
-3. L'application enregistre la sélection et envoie une petite étiquette de test. Si l'imprimante est correctement connectée, elle imprime en quelques secondes.
+3. L'application enregistre la sélection et envoie une étiquette de test portant la mention **B1 Check-in · Étiquette de test**. Si l'imprimante est correctement connectée, elle imprime en quelques secondes. Vérifiez que le texte est aligné et lisible sur l'étiquette.
+
+Si l'étiquette ne peut pas être envoyée, une fenêtre **Des étiquettes demandent une attention** apparaît. Vérifiez l'imprimante, puis touchez **Réessayer l'impression**, ou touchez **Continuer sans imprimer** pour la fermer.
 
 Si vous appuyez sur **Impression de test** avec **Aucune imprimante** sélectionnée, l'application affiche une alerte **Aucune imprimante sélectionnée**.
 
@@ -113,15 +115,21 @@ Quand vous êtes satisfait de votre choix d'imprimante :
 
 Votre sélection d'imprimante est mémorisée lors des redémarrages de l'application et survit à la déconnexion. Vous n'avez pas besoin de la configurer à nouveau sauf si vous souhaitez changer d'imprimantes.
 
-## Le voyant d'état de l'imprimante {#the-printer-status-dot}
+## État de l'imprimante dans l'en-tête {#the-printer-status-dot}
 
-Dès qu'une imprimante est sélectionnée, un petit voyant se trouve à droite de l'en-tête de chaque écran du kiosque :
+Une fois un service sélectionné, un petit voyant accompagné d'un bref état se trouve à droite de l'en-tête sur les écrans de la borne :
 
-- **Vert** -- l'imprimante signale qu'elle est prête.
-- **Rouge** -- l'imprimante signale une erreur ou une connexion échouée.
-- **Orange** -- pas encore d'état (par exemple, l'imprimante n'a pas répondu depuis le démarrage de l'application).
+| État | Voyant | Signification |
+|---|---|---|
+| **Dernière impression OK** | Vert | La dernière tâche d'étiquettes a été imprimée avec succès. |
+| **Détectée** | Vert | La borne a trouvé l'imprimante sélectionnée sur le réseau. Pendant l'affichage de l'écran de recherche (ou du clavier de codes de sortie sur un poste de sortie), la borne cherche l'imprimante environ une fois par minute. |
+| **Non détectée** | Orange | La dernière vérification réseau n'a pas trouvé l'imprimante à son adresse IP. |
+| **Erreur d'impression** / **Échec de l'analyse** | Rouge | L'imprimante a signalé une erreur, ou la vérification réseau a échoué. |
+| **Configurée** | Orange | Une imprimante est sélectionnée mais n'a pas encore été vérifiée ni utilisée. |
+| **Aucune imprimante** | Orange | **Aucune imprimante** est sélectionnée sur cette tablette. |
+| **Web · pas d'impression** | Orange | La borne fonctionne dans un navigateur web, qui ne peut pas imprimer d'étiquettes. |
 
-Appuyez sur le voyant pour ouvrir les paramètres de l'imprimante. Si les étiquettes cessent de s'imprimer, commencez par là ; voir [Les étiquettes ne s'impriment pas](./troubleshooting.md#labels-are-not-printing).
+Touchez le voyant pour ouvrir les paramètres de l'imprimante. Vous pouvez aussi tester l'imprimante depuis les [diagnostics du poste](./admin-settings.md#station-diagnostics). Si les étiquettes cessent de s'imprimer, commencez par là ; voir [Les étiquettes ne s'impriment pas](./troubleshooting.md#labels-are-not-printing).
 
 :::info
 Si vous déplacez le kiosque à un autre endroit ou changez votre configuration réseau, retournez aux paramètres de l'imprimante pour analyser les imprimantes à nouveau et mettre à jour votre sélection.

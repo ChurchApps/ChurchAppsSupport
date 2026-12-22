@@ -132,7 +132,7 @@ const people = await repos.person.loadAll(churchId);
 
 ## Cross-Module Communication {#cross-module-communication}
 
-Bawat module ay may-ari ng sarili nitong database (tingnan ang [Database](./database.md)), at isang module ay hindi kailanman nag-query ng iba pang module's tables nang direkta. Kapag isang module ay kailangan ng data na-own ng iba -- halimbawa, ang doing module na nag-resolve ng people mula sa membership -- ito ay napupunta sa pamamagitan ng owning module's **gateway** sa `src/shared/modules/`:
+Bawat module ay nagmamay-ari ng sarili nitong mga table (tingnan ang [Database](./database.md)), at hindi kailanman nag-q-query ang isang module ng mga table ng ibang module nang direkta. Kapag kailangan ng isang module ang datos na pag-aari ng iba -- halimbawa, ang doing module na nag-re-resolve ng mga tao mula sa membership -- dumadaan ito sa **gateway** ng module na may-ari sa `src/shared/modules/`:
 
 ```typescript
 import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
@@ -140,10 +140,10 @@ import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
 const people = await getMembershipModuleGateway().loadPeople(churchId, personIds);
 ```
 
-Bawat gateway (`MembershipModuleGateway`, `GivingModuleGateway`, at iba pa) ay isang TypeScript interface na tumutukoy kung aling operations ang nag-expose ng owning module sa natitirang API. Ang interface ay ang contract: ang current implementations ay nagsasaad ng owning module's database in-process, ngunit dahil ang callers ay nakadepende lamang sa interface, isang implementation ay maaaring baguhin -- halimbawa, para sa isa na gumagawa ng HTTP calls -- kung isang module ay kailanman mai-extract sa isang separate service.
+Bawat gateway (`MembershipModuleGateway`, `GivingModuleGateway`, at iba pa) ay isang TypeScript interface na tumutukoy kung aling operation ang inilalantad ng module na may-ari sa natitirang bahagi ng API. Ang interface ang kontrata: ang kasalukuyang implementation ay bumabasa ng mga table ng module na may-ari sa loob ng proseso, pero dahil nakadepende lamang ang mga caller sa interface, maaaring palitan ang implementation -- halimbawa, ng isang gumagawa ng HTTP calls -- kung sakaling ma-extract ang isang module bilang hiwalay na serbisyo.
 
 :::info
-Kung ang data na kailangan mo ay nakatira sa iba pang module at ang gateway nito ay hindi nag-expose ng operation para dito, palawakin ang gateway interface sa halip na umaabot sa iba pang module's repositories o database.
+Kung nasa ibang module ang datos na kailangan mo at walang operation para dito ang gateway nito, palawakin ang gateway interface sa halip na pumasok sa mga repository o table ng ibang module.
 :::
 
 ## Authentication at Authorization
@@ -171,8 +171,8 @@ Laging tawakin ang `au.checkAccess()` bago magsagawa ng anumang data operations.
 
 Ang `Environment` class ay humawak ng configuration sa buong environments:
 
-- **Local development:** Nagsasaad mula sa `.env` file sa project root
-- **Deployed environments:** Nagsasaad mula sa AWS SSM Parameter Store
+- **Lokal na development at self-hosting:** Nagbabasa ng mga environment variable, at gumagawa ng sarili nitong JWT at encryption key sa unang paglunsad
+- **Mga naka-deploy na environment:** Nagbabasa ng mga environment variable na pinupunan ng deploy script mula sa AWS SSM Parameter Store
 
 ```typescript
 // Access environment variables
@@ -184,23 +184,26 @@ Ang abstraction na ito ay nangangahulugan na ang iyong code ay hindi kailangang 
 
 ## Lambda Functions
 
-Kapag na-deploy sa AWS, ang API ay tumatakbo bilang anim na Lambda functions:
+Kapag na-deploy sa AWS, tumatakbo ang API bilang siyam na Lambda function:
 
 | Function | Purpose |
 |----------|---------|
 | `web` | Humawak ng lahat ng HTTP REST API requests |
+| `mcpAuthorizer` | Sinusuri ang token sa mga request sa `/mcp` |
 | `socket` | Namamahala sa WebSocket connections para sa real-time features |
 | `timer15Min` | Scheduled bawat 30 minuto para sa email notifications (ang pangalan ay historical) |
 | `timerMidnight` | Scheduled araw-araw para sa digest emails at maintenance |
 | `timerScheduledTasks` | Scheduled araw-araw para sa due automations at overdue workflow processing |
 | `timerWebhooks` | Scheduled bawat minuto upang maghatid ng queued outbound webhooks |
+| `migrate` | Kinukumpirma na naka-configure ang SQLite directory |
+| `sesFeedback` | Humahawak sa mga abiso ng bounce at reklamo sa email |
 
 :::info
-Nang lokal, ang `web` function ay tumatakbo sa port 8084 at ang `socket` function ay tumatakbo sa port 8087. Ang timer functions ay maaaring i-trigger nang manu-mano sa development.
+Lokal, iisang process ang humahawak sa mga koneksyon ng HTTP at WebSocket sa port 8084 at pinapatakbo ang mga timer ayon sa karaniwan nilang iskedyul. Para patakbuhin agad ang isa, ihinto ang dev server at gamitin ang `yarn timer:30min`, `yarn timer:midnight`, o `yarn scheduled-tasks`.
 :::
 
 ## Related Articles
 
-- **[Database](./database.md)** -- Connection strings, schema scripts, at data access patterns
+- **[Database](./database.md)** -- Ang shared directory, isang file bawat simbahan, mga pagbabago sa schema, at mga pattern ng pag-access ng datos
 - **[Local API Setup](./local-setup.md)** -- Full step-by-step setup guide
 - **[ApiHelper](../shared-libraries/api-helper.md)** -- Ang shared library na nagbibigay ng `CustomBaseController` at auth middleware

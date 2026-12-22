@@ -16,7 +16,7 @@ La vista Pagine del sito è il tuo centro di controllo per creare, modificare e 
 
 - Completa la [configurazione iniziale](./initial-setup.md) per configurare il dominio e le impostazioni di base del sito
 - Tieni pronti contenuti e immagini. Usa prima il gestore dei [File](./files.md) per caricare i contenuti multimediali
-- Usa un computer o un tablet. La vista Pagine del sito e l'editor di pagina richiedono uno schermo largo almeno circa 880 pixel; su telefono vedrai un messaggio che ti invita a passare a uno schermo più grande.
+- Un computer o un tablet è più comodo, ma la vista Pagine del sito e l'[editor di pagina](./page-editor.md) funzionano anche su un telefono. Su uno schermo stretto l'elenco delle pagine mostra i dettagli di ogni pagina e i link **Modifica contenuto** e **Impostazioni pagina** uno sotto l'altro.
 
 </div>
 
@@ -126,7 +126,7 @@ Puoi aggiungere dei [moduli](../forms/creating-forms.md) alle pagine per raccogl
 Se stai costruendo il sito da zero, puoi avviarlo usando un **Modello di sito** invece di creare le pagine una alla volta. Un modello di sito crea un insieme di pagine già pronte -- home, chi siamo, visita, connettiti -- con contenuti segnaposto e collegamenti di navigazione già configurati.
 
 1. Nella schermata Pagine, fai clic sul pulsante **Parti da un modello** (accanto al pulsante **Aggiungi pagina**).
-2. Fai clic su un modello (**Classico**, **Semplice**, **Moderno**, **Orientato ai visitatori**, **Comunità**, **Media First** o **Tradizionale**) per visualizzare in anteprima le sue pagine e i collegamenti di navigazione che aggiunge.
+2. Fai clic su un modello (una delle sei raccolte di siti web -- **Harbor**, **Hearth**, **Grove**, **Signal**, **Commons** o **Chapel** -- oppure **Classico**, **Semplice**, **Moderno**, **Orientato ai visitatori**, **Comunità**, **Media First** o **Tradizionale**) per visualizzare in anteprima le sue pagine su desktop o telefono e vedere i collegamenti di navigazione che aggiunge.
 3. Fai clic su **Crea sito**. Le pagine che non esistono ancora vengono create e aggiunte alla navigazione; le pagine che hai già sono contrassegnate come **Già esistente** e restano invariate. Si apre poi la prima nuova pagina così puoi darle un'occhiata.
 
 Per i dettagli su ciò che crea ogni modello e su come i modelli trattano colori e caratteri, vedi [Modelli di sito e pagine AI](./site-templates.md). Dopo aver applicato un modello, apri ciascuna pagina nell'[editor di pagina](./page-editor.md) per sostituire il testo segnaposto e le immagini con i contenuti reali della tua chiesa.

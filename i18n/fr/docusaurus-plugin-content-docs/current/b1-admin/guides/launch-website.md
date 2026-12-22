@@ -13,7 +13,7 @@ B1.church comprend un générateur de site web complet, sans frais supplémentai
 
 ## Vidéo de formation {#training-video}
 
-<YouTube id="aA4UahZpmXg" title="Lancer le site web de votre église dans B1" next="Modifier les pages et la navigation dans B1" nextUrl="/docs/b1-admin/website/page-editor" />
+<YouTube id="E_9w7NNcp5A" title="Lancer le site web de votre église dans B1" next="Modifier les pages et la navigation dans B1" nextUrl="/docs/b1-admin/website/page-editor" />
 
 <div class="prereqs">
 <h4>Avant de commencer</h4>

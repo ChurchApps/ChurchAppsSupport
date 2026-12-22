@@ -65,7 +65,7 @@ Staging-miljøet (`api.staging.churchapps.org`, `api.staging.lessons.church` og 
 
 ### Alternativ 2: Lokal API
 
-Kjør Api-prosjektet på maskinen din. Krever MySQL 8.0+ med databaser opprettet for hver modul. Se veiledningen [lokalt API-oppsett](../api/local-setup.md).
+Kjør Api-prosjektet på maskinen din. Det oppretter sin egen SQLite-database, så det er ingenting annet å installere. Se veiledningen [lokalt API-oppsett](../api/local-setup.md).
 
 ```bash
 # Base-URL-mønster
@@ -84,37 +84,49 @@ http://localhost:8084/doing
 
 ## API-miljøvariabler
 
-Kjerneprosjektet **Api** (`.env.sample`) har mest konfigurasjon. Her er de viktigste variablene:
+Kjerneprosjektet **Api** kjører lokalt uten konfigurasjon. `.env.sample` lister de valgfrie innstillingene. `yarn dev` leser ikke en `.env`-fil, så eksporter dem du trenger i skallet ditt før du starter den. Her er de viktigste variablene:
 
 ### Felles innstillinger
 
 | Variabel | Beskrivelse | Eksempel |
 |----------|-------------|----------|
-| `ENVIRONMENT` | Kjøremiljø | `dev` |
 | `SERVER_PORT` | HTTP-port for den lokale utviklingsserveren | `8084` |
-| `ENCRYPTION_KEY` | 192-bits krypteringsnøkkel for sensitive data | `aSecretKeyOfExactly192BitsLength` |
-| `JWT_SECRET` | Hemmelighet for signering av JSON Web Tokens | `jwt-secret-dev` |
-| `FILE_STORE` | Hvor opplastede filer skal lagres (`disk` eller `s3`) | `disk` |
 | `CORS_ORIGIN` | Tillatte CORS-opprinnelser (`*` for lokal utvikling) | `*` |
 
-### Databasetilkobling
+API-et genererer JWT-hemmeligheten og krypteringsnøkkelen første gang det starter, og beholder dem sammen med dataene sine. Opplastede filer lagres på disk.
 
-En enkelt base-URL peker API-et mot MySQL. API-et utleder én database per modul (`/membership`, `/attendance`, `/content`, `/giving`, `/messaging`, `/doing`, `/reporting`) fra denne basen.
+### Databaselagring {#database-storage}
 
-| Variabel | Eksempel |
-|----------|----------|
-| `API_DATABASE_URL` | `mysql://root:password@localhost:3306` |
+Databasen trenger ingen innstillinger for lokal utvikling. Filene ligger i `.storage/development` i Api-mappen (se [Database](../api/database.md)).
 
-:::tip
-Oppdater `root:password` med dine faktiske MySQL-legitimasjoner. Hver database per modul må finnes før API-et kjøres. Bruk `npm run initdb` for å opprette skjemaet for alle moduler, eller `npm run initdb:membership` for én enkelt modul.
+På en server du selv driver, velger disse hvor dataene havner:
+
+| Variabel | Beskrivelse | Eksempel |
+|----------|-------------|---------|
+| `API_SQLITE_HOME` | Mappe for databasefilene | `/data` |
+| `API_KEYS_DIR` | Mappe for de genererte nøklene | `/keys` |
+
+Ikke sett disse to for `yarn dev`, som nekter å starte med dem.
+
+:::warning
+MySQL støttes ikke lenger. API-et starter ikke mens `DATABASE_URL`, en `*_CONNECTION_STRING`-variabel eller en variabel som starter med `MYSQL_` er satt.
 :::
 
 ### WebSocket-innstillinger
 
 | Variabel | Beskrivelse | Eksempel |
 |----------|-------------|----------|
-| `SOCKET_PORT` | Port for WebSocket-serveren | `8087` |
-| `SOCKET_URL` | WebSocket-URL som klienter kobler til | `ws://localhost:8087` |
+| `SOCKET_URL` | WebSocket-URL som klienter kobler til | `ws://localhost:8084` |
+
+WebSocket-tilkoblinger deler HTTP-porten. Web-appene leter fortsatt etter en lokal WebSocket på port `8087`, så når du kjører en mot et lokalt API, pek den mot `8084`, ellers kobler ikke chat og andre live-funksjoner til:
+
+```bash
+# B1Admin (with REACT_APP_STAGE=dev)
+REACT_APP_MESSAGING_API_SOCKET=ws://localhost:8084
+
+# B1App
+NEXT_PUBLIC_MESSAGING_API_SOCKET=ws://localhost:8084
+```
 
 ---
 

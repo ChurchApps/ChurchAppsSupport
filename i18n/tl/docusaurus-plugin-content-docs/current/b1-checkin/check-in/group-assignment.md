@@ -51,7 +51,9 @@ Maaari pa ring piliin ang isang dimmed na kuwarto: kapag na-tap ito, magtatanong
 
 ## Mga Sarado na Kuwarto {#closed-rooms}
 
-Ang kuwartong isinara ng staff sa B1 Admin ay nagpapakita ng pulang badge na **Closed** at dimmed. Kapag na-tap ito, magtatanong ang app ng **Nursery is closed for check-in -- check in anyway?** I-tap ang **Check In Anyway** kung sinabi lamang ito ng isang staff member; kung hindi, i-tap ang **Cancel** at pumili ng bukas na kuwarto. Kahit magpatuloy ka, maaaring tanggihan pa rin ng server ang check-in kung puno o sarado ang kuwarto; tingnan ang [Full Rooms and Volunteer Ratios](./completing-checkin.md#full-rooms-and-volunteer-ratios).
+Habang pumipili ka, tinitingnan ng kiosk ang status ng bawat kuwarto sa server humigit-kumulang bawat 30 segundo. Ang bukas na kuwarto ay nagpapakita ng berdeng badge na **Open**, o pulang badge na **Full** kapag naabot na nito ang [kapasidad](../../b1-admin/attendance/checkin-safety.md#room-capacity-and-closing-a-room). Maaari pa ring i-tap ang punong kuwarto, pero tumatanggi ang server sa check-in dito, kaya pumili ng iba.
+
+Ang kuwartong isinara ng staff sa B1 Admin ay nagpapakita ng pulang badge na **Closed** at dimmed. Lumalabas sa kiosk ang pagsasara ng kuwarto sa B1 Admin sa loob ng mga 30 segundo, nang hindi pumipili muli ng serbisyo. Kapag na-tap ito, magtatanong ang app ng **Nursery is closed for check-in -- check in anyway?** I-tap ang **Check In Anyway** kung sinabi lamang ito ng isang staff member; kung hindi, i-tap ang **Cancel** at pumili ng bukas na kuwarto. Kahit magpatuloy ka, maaaring tanggihan pa rin ng server ang check-in kung puno o sarado ang kuwarto; tingnan ang [Full Rooms and Volunteer Ratios](./completing-checkin.md#full-rooms-and-volunteer-ratios).
 
 ## Pagpili ng No Group {#choosing-no-group}
 

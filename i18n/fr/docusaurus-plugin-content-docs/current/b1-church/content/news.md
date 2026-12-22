@@ -28,7 +28,7 @@ Lorsque Actualités est activé et qu'il existe au moins un billet, une section 
 - Appuyez sur une carte pour lire le billet complet dans une feuille qui remonte par-dessus l'accueil -- la photo, l'auteur et la date, et le texte intégral. Fermez la feuille pour revenir à l'endroit où vous étiez.
 - Appuyez sur **Toutes les actualités** dans l'en-tête de la section pour ouvrir l'écran Actualités.
 
-Si votre église a choisi une seule catégorie de blog pour les Actualités, seuls les billets de cette catégorie apparaissent ici et sur l'écran Actualités ; les autres restent sur le blog du site web.
+Si votre église a choisi certaines catégories de blog pour les Actualités, seuls les billets de ces catégories apparaissent ici et sur l'écran Actualités ; les autres restent sur le blog du site web.
 
 ## L'écran Actualités
 
@@ -50,4 +50,4 @@ Les Actualités reprennent le même contenu que le blog de votre église, simple
 
 - [Blog](./blog.md) -- Les mêmes billets sur le site web de votre église, avec catégories, étiquettes et RSS
 - [Naviguer dans B1App](../getting-started/navigating.md#home) -- Chaque section du tableau de bord de l'accueil
-- [Paramètres de l'application mobile (B1 Admin)](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- Comment votre église active les Actualités et choisit une catégorie
+- [Paramètres de l'application mobile (B1 Admin)](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- Comment votre église active les Actualités et choisit ses catégories

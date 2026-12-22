@@ -1,6 +1,6 @@
 ---
 title: "발표자 모드"
-description: "Lessons.church 레슨의 영상과 슬라이드를 **Start Lesson**으로 교실 프로젝터나 TV에 전체 화면으로 재생하고, 화살표 키로 이동합니다."
+description: "Lessons.church 레슨의 영상과 슬라이드를 Play in browser로 교실 프로젝터나 TV에 전체 화면으로 재생하고, 화살표 키로 이동합니다."
 ---
 
 # 발표자 모드
@@ -21,8 +21,8 @@ description: "Lessons.church 레슨의 영상과 슬라이드를 **Start Lesson*
 
 ## 발표 시작하기
 
-1. 발표할 레슨을 열고 사이드바에서 올바른 **Venue**(장소)를 고르세요.
-2. 페이지 상단의 **Start Lesson**(수업 시작)을 클릭하세요.
+1. 발표할 레슨을 열고 섹션 위 툴바에서 올바른 장소(수업 형식)를 고르세요.
+2. 페이지 상단의 **Play in browser**를 클릭하세요. [외부 제공자](../browsing/external-providers.md)의 레슨에서는 사이드바에서 **Venue**를 고른 다음 대신 **Start Lesson**을 클릭하세요.
 3. 브라우저가 전체 화면으로 바뀌고 첫 항목이 재생됩니다. 영상은 자동으로 시작하며, 슬라이드는 다음으로 넘길 때까지 머무릅니다.
 
 ## 항목 사이 이동하기
@@ -41,7 +41,7 @@ description: "Lessons.church 레슨의 영상과 슬라이드를 **Start Lesson*
 
 ## FreePlay로 사용하기
 
-**[FreePlay](https://freeplay.church)**를 사용하면 별도의 컴퓨터 없이 TV에서 레슨을 표시할 수 있습니다. Android TV, Fire TV 또는 Apple TV 장치에 앱을 설치하고 교회에 연결하면, 각 교실의 예정된 수업이 발표자 모드가 보여 주는 것과 같은 미디어로 자동 재생됩니다. 전용 화면이 있는 교실을 위한 훌륭한 핸즈프리 옵션입니다. 설정은 [FreePlay 문서](/docs/freeplay/)를 참조하세요.
+**[FreePlay](https://freeplay.church)**를 사용하면 별도의 컴퓨터 없이 TV에서 레슨을 표시할 수 있습니다. Android TV, Fire TV 또는 Apple TV 장치에 앱을 설치하고 **Lessons.church**를 선택한 다음 레슨을 다운로드하면, 발표자 모드가 보여 주는 것과 같은 미디어를 리모컨으로, 오프라인에서도 재생할 수 있습니다. Lessons.church 로그인은 필요하지 않습니다. 학습 과정이나 레슨 페이지에서 **Find in FreePlay**를 클릭하면 TV에서 무엇을 선택해야 하는지 볼 수 있습니다. [TV에서 레슨 재생하기](../browsing/index.md#playing-lessons-on-a-tv)를 참고하세요. 각 교실이 예약된 레슨을 자동으로 재생하도록 하려면, FreePlay를 교회의 B1 계획에 연결하세요. 설정은 [FreePlay 문서](/docs/freeplay/)를 참고하세요.
 
 ## FreeShow와 함께 사용하기
 

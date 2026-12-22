@@ -33,6 +33,12 @@ Når et medlem sender inn en profilendring, vises den som en oppgave tildelt god
 2. Klikk på **Mitt arbeid**.
 3. Klikk på fanen **Tildelt mine grupper** under Oppgaver.
 
+## Varsel når en forespørsel kommer {#request-notification}
+
+Når et medlem sender en endring i profilen, får hvert medlem i Directory Approval Group (unntatt personen som sendte den) et B1-varsel og en e-post med en gang, med mindre [varslingsinnstillingene](../../b1-church/getting-started/notification-preferences.md) deres slår av e-posten. Begge sier «A profile change request is waiting for your review.», og lenken **View Details** i e-posten åpner oppgaven i B1 Admin.
+
+De som gjennomgår forespørselen får ett varsel hver gang medlemmet lagrer, selv om lagringen inneholder flere endringer. Hvis medlemmet allerede har en åpen endringsforespørsel om seg selv som venter på gjennomgang, sendes ingen nytt varsel; den nye forespørselen vises likevel i oppgavelisten.
+
 ## Gjennomgå og godkjenne en forespørsel {#reviewing-and-approving-a-request}
 
 1. Klikk på profilendringsoppgaven for å åpne den. Den har tittelen *Profile changes for* etterfulgt av personens navn.
@@ -71,7 +77,7 @@ Hvis kirken din vil at profilendringer skal kreve godkjenning, må en godkjennin
 3. Under **Godkjenningsgruppe for katalogen** velger du gruppen der medlemmene skal gjennomgå forespørsler om profilendringer.
 4. Klikk på **Lagre**.
 
-Alle medlemmer av den gruppen ser innkommende forespørsler om profilendringer under **Tildelt mine grupper** på dashbordet sitt.
+Alle medlemmer av den gruppen ser innkommende forespørsler om profilendringer under **Assigned to My Groups** på dashbordet sitt, og får varsel når en kommer (se [Varsel når en forespørsel kommer](#request-notification)).
 
 Den samme godkjenningsgruppen for katalogen gjennomgår også **forespørsler om sletting av konto**. Se [Gjennomgå forespørsler om sletting av konto](./account-deletion.md).
 

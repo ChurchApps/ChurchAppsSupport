@@ -23,7 +23,7 @@ Kapag na-review mo na ang iyong sambahayan at nagawa mo na ang anumang kinakaila
 ## Paano Mag-Check In
 
 1. Mula sa **screen ng pagsusuri ng sambahayan**, i-tap ang **Check In** sa ibaba ng screen. Ipinapakita ng button kung ilan ang napili, halimbawa **Check In -- 3**.
-2. Ipinapadala ng app ang datos ng attendance sa server at ipinapakita ang hakbang na **Done**: berdeng checkmark, **You're all set!**, **Have a great service.**, at ang mga larawan at unang pangalan ng lahat ng nag-check in.
+2. Ipinapadala ng app ang datos ng attendance sa server at ipinapakita ang **Confirming check-in…** hanggang kumpirmahin ito ng server. Pagkatapos, ipinapakita nito ang hakbang na **Done**: berdeng checkmark, **You're all set!**, **Have a great service.**, at ang mga larawan at unang pangalan ng lahat ng nag-check in.
 
 Ayun lang ang kailangan. Naitala na ang attendance ng iyong pamilya.
 
@@ -43,7 +43,7 @@ Walang naitatala habang tinatanggihan ang check-in, kaya maaari kang magpalit ng
 
 ## Pag-print ng Label {#label-printing}
 
-Kung may naka-configure na network printer, awtomatikong nagpi-print ang app ng mga label pagkatapos ng check-in. Ipinapakita ng success screen ang **Printing your name tags...** habang ginagawa ito, at **Name tags printed** kapag naipadala na ang mga label sa printer:
+Kung may naka-configure na network printer, awtomatikong nagpi-print ang app ng mga label kapag nakumpirma na ng server ang check-in. Ipinapakita ng success screen ang **Printing your name tags...** habang ginagawa ito, at **Name tags printed** kapag naipadala na ang mga label sa printer.
 
 - **Name label** ang ipinpi-print para sa bawat taong nakatalaga sa grupong may naka-enable na **Print Nametag** na setting. Kasama sa name label ang pangalan ng tao, ang kanilang pagtatalaga sa grupo, at impormasyon tungkol sa allergy o mga tala, kung mayroon sa rekord.
 - **Parent pickup slip** ang ipinpi-print kapag may sinumang nag-check in na nasa grupong may naka-enable na **Parent Pickup** na setting. Nilalaktawan ang mga nag-check in bilang **Volunteer**, kaya hindi makakatanggap ng pickup slip ang isang childcare worker na naglilingkod sa kuwartong may Parent Pickup. Nakalista sa pickup slip ang mga bata, ang kanilang pagtatalaga sa grupo, at isang natatanging **4-character na security code**.
@@ -64,9 +64,11 @@ Kung hindi nagpi-print ang mga label, buksan ang Admin Settings sa pamamagitan n
 
 Binibilang ng server kung ilang sunod-sunod na linggo nang dumadalo ang bawat tao sa serbisyo. Kapag umabot ang isang tao sa multiple ng lima -- 5, 10, 15 linggo at iba pa -- nagdiriwang ang success screen gamit ang confetti at banner na **Weeks in a Row!**, at nananatili nang kaunti pa para makita ito ng pamilya. Walang kailangang i-configure; awtomatiko itong nangyayari.
 
-## Kung May Magkamali
+## Kung May Magkamali {#if-something-goes-wrong}
 
-Kung pumalya ang check-in o ang pag-print ng label -- kadalasan dahil nawalan ng koneksyon ang tablet -- ipinapakita ng success screen ang **Something didn't go through -- please see a volunteer.** at bumabalik sa lookup screen. Walang naitala para sa sinumang hindi nai-save, kaya hanapin muli ang pamilya at i-check in sila ulit; ang sinumang na-save na ay magpapakita ng **Already checked in** sa screen ng sambahayan. Tingnan ang [Troubleshooting and Offline Behavior](../getting-started/troubleshooting.md).
+**Hindi makumpirma ang check-in.** Kung mawalan ng koneksyon ang kiosk o hindi sumagot ang server, ipinapakita nito ang **Check-in unconfirmed** -- *Keep children with you. Ask staff to verify attendance before trying again.* -- at walang magpi-print na label. I-tap ang **Back to lookup** (bumabalik din doon ang kiosk nang kusa). Maaaring na-save o hindi ang check-in, kaya hanapin muli ang pamilya: ang sinumang na-save na ay magpapakita ng **Already checked in** sa household screen. I-check in lamang ang mga nawawala. Tingnan ang [Troubleshooting and Offline Behavior](../getting-started/troubleshooting.md).
+
+**Hindi nagpi-print ang mga label.** Kung na-save ang check-in pero hindi maipadala ang mga label sa printer, lilitaw ang isang window na **Labels need attention**: *Check the printer before retrying. Some labels may have printed. Retrying sends the entire set again.* I-tap ang **Retry printing** pagkatapos ayusin ang printer, o ang **Continue without printing** para tapusin nang walang label -- nananatiling naitala ang check-in sa alinmang paraan. Sundin ang pamamaraan ng iyong simbahan para sa nawawala o dobleng label; maaaring [i-reprint ng boluntaryo ang mga ito](./checking-out.md#reprinting-labels) sa ibang pagkakataon mula sa Assisted Check-in o Checkout station. Kapag tumatakbo ang kiosk sa web browser, na hindi kayang mag-print, sasabihin ng window na kailangan ng native station ang pag-print.
 
 ## Ano ang Mangyayari Pagkatapos ng Check-In
 

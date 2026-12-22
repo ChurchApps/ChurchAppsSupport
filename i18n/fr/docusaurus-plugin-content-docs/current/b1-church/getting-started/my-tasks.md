@@ -28,11 +28,11 @@ Vos fiches et tâches ouvertes s'affichent à trois endroits, toujours du plus r
 - **Moi** -- une section **Mes fiches** et une section **Mes tâches**, chacune avec ses trois éléments les plus récents et un lien **Toutes les fiches** / **Toutes les tâches**.
 - **Mes tâches** (`/mobile/myTasks`) -- la liste complète, avec une section **Fiches** et une section **Tâches**. Appuyez sur **Retour à Moi** pour revenir.
 
-Lorsqu'une fiche de flux de travail vous est assignée, vous recevez aussi un courriel intitulé **Fiche assignée :** avec le flux de travail, l'étape et la date d'échéance de la fiche. Son bouton **Ouvrir la fiche** ouvre cette fiche ici. Vous pouvez désactiver ces courriels sous **Tâches et suivis** dans les [Préférences de notification](./notification-preferences.md).
-
 Chaque ligne affiche le titre de l'élément (ou, pour une tâche sans titre, la personne concernée, ou le groupe pour une tâche assignée à un groupe). La ligne d'une fiche affiche sa date d'échéance (« Échéance » suivi de la date) et une étiquette lorsqu'elle est **En retard** ou **Reportée** ; la ligne d'une tâche indique la personne concernée.
 
 Lorsqu'une notification arrive au sujet d'une tâche ou d'une fiche -- une nouvelle assignation, ou une nouvelle note sur l'une d'elles --, un appui dessus ouvre **Mes tâches** avec cet élément déjà ouvert, que vous l'ayez touchée dans votre boîte de réception ou dans une notification push. Si la notification concerne une tâche qui ne figure pas dans votre liste, comme une tâche que vous avez créée pour quelqu'un d'autre, elle ouvre cette tâche dans B1 Admin à la place.
+
+Lorsqu'une carte de flux de travail vous est assignée, vous recevez aussi un courriel contenant les détails de la carte et un bouton **Ouvrir la carte** qui vous mène au même endroit. Si vous ouvrez un lien vers une carte assignée à quelqu'un d'autre, la carte s'ouvre ici lorsque vous êtes autorisé à la consulter.
 
 ## Traiter une fiche {#working-a-card}
 
@@ -42,10 +42,11 @@ Les fiches proviennent des flux de travail que le personnel de l'église configu
 - **Échéance** -- sa date d'échéance.
 - **Reportée jusqu'au** -- lorsque vous l'avez reportée, la date à laquelle elle reviendra.
 - **Concerne** -- la personne concernée par la fiche. Lorsque le répertoire partage cette personne avec vous, son nom est un lien vers son [profil dans le répertoire](../community/member-directory.md).
+- **Assigné à** -- la personne ou le groupe à qui la carte est assignée.
 - **Appeler** et **Courriel** -- le numéro de cellulaire et l'adresse courriel de la personne, lorsqu'ils sont au dossier et partagés avec vous. Appuyez sur le numéro pour appeler, ou sur l'adresse pour commencer un courriel.
 - **Créée** -- la date de création de la fiche.
 
-Ensuite, choisissez une action :
+Choisissez ensuite une action. **Terminer** et **Reporter** n'apparaissent que lorsque la carte vous est assignée ou que vous avez l'autorisation de modifier les tâches :
 
 - **Terminer** -- termine la fiche et ferme la feuille. Si votre église a défini des résultats nommés pour cette étape (par exemple **Joint** et **Pas de réponse**), un bouton pour chaque résultat remplace **Terminer** ; appuyez sur celui qui convient et la fiche avance en conséquence.
 - **Reporter** -- appuyez sur **1 jour**, **3 jours** ou **7 jours** pour mettre la fiche de côté. Elle reste dans votre liste, marquée **Reportée**, et affiche **Reportée jusqu'au** avec la date de retour.

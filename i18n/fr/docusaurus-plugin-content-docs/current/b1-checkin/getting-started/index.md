@@ -32,9 +32,10 @@ Lorsque vous lancez l'application pour la première fois, vous passerez par ces 
 
 1. **[Connexion](./logging-in.md)** -- Saisissez votre adresse courriel et votre mot de passe (et un code de vérification en deux étapes si le compte en utilise un).
 2. **[Sélection de votre église](./logging-in.md#selecting-your-church)** -- Choisissez l'église que ce kiosque doit desservir.
-3. **[Configuration d'une imprimante](./printer-setup.md)** -- Ouvrez les paramètres d'administration cachés, choisissez une imprimante réseau et faites une impression test. Ignorez cette étape si vous n'avez pas besoin d'étiquettes.
-4. **[Définir un NIP pour le kiosque](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- Verrouillez les paramètres d'administration pour que les familles ne puissent pas modifier la configuration du kiosque.
-5. **Choisir le type de station** -- Laissez le kiosque en mode libre-service, ou activez le [mode station avec personnel](./admin-settings.md#self-service-and-manned-stations) pour un poste tenu par des bénévoles, avec les outils de départ.
+3. **[Définir un NIP pour le kiosque](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- L'application demande un NIP de 4 à 6 chiffres qui verrouille les paramètres d'administration pour que les familles ne puissent pas modifier la configuration du kiosque.
+4. **[Configuration d'une imprimante](./printer-setup.md)** -- Ouvrez les paramètres d'administration cachés, choisissez une imprimante réseau et faites une impression test. Ignorez cette étape si vous n'avez pas besoin d'étiquettes.
+5. **Choisir le mode de poste** -- Laissez le kiosque sur **Enregistrement libre-service**, ou passez à l'[enregistrement assisté ou à la sortie](./admin-settings.md#self-service-and-manned-stations) pour un bureau tenu par des bénévoles. Vous pouvez aussi l'[enregistrer comme poste géré](./admin-settings.md#registering-a-managed-station) pour qu'il ne fonctionne plus avec un compte du personnel.
+6. **[Lancer les diagnostics du poste](./admin-settings.md#station-diagnostics)** -- Vérifiez la connexion, la caméra et l'imprimante avant le premier service.
 
 Après la première connexion, l'application enregistre votre connexion et la sélection de votre église. Lors des prochains lancements, elle accédera directement à l'écran des cultes.
 
@@ -50,7 +51,7 @@ Assurez-vous que l'administrateur de votre église a configuré les cultes, les 
 
 - [Connexion](./logging-in.md) -- Connexion, codes de vérification en deux étapes, sélection de l'église, connexion automatique et politique de confidentialité.
 - [Configuration de l'imprimante](./printer-setup.md) -- Comment découvrir, sélectionner et tester votre imprimante d'étiquettes, et lire le journal de diagnostic de l'imprimante.
-- [Paramètres d'administration et NIP du kiosque](./admin-settings.md) -- Le menu d'administration caché, le NIP du kiosque, les stations libre-service ou avec personnel, et la déconnexion.
+- [Paramètres d'administration et NIP du kiosque](./admin-settings.md) -- Le menu d'administration caché, le NIP du kiosque, les modes de poste, les postes gérés, les diagnostics et la déconnexion.
 - [Affichage du kiosque, écran de veille et langue](./kiosk-display.md) -- Les paramètres de marque, d'économiseur d'écran et de langue que le kiosque respecte.
 - [Dépannage et fonctionnement hors ligne](./troubleshooting.md) -- Ce que signifie chaque message et ce que fait le kiosque sans connexion.
 

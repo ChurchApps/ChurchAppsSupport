@@ -21,10 +21,10 @@ Lessons.church uses the same ChurchApps account system as B1.church. If you alre
 
 ## Registering a New Account
 
-1. Go to [Lessons.church](https://lessons.church) in your web browser.
-2. Click **Register** in the top navigation bar (next to **Login**), or **Join for FREE Curriculum** on the home page.
+1. Go to [lessons.church/login](https://lessons.church/login) in your web browser. The public pages no longer have **Login** or **Register** buttons, so use this address.
+2. Click **Register** below the sign-in form.
 3. The registration form opens.
-4. Enter your **first name**, **last name**, and **email address**.
+4. Enter your **first name**, **last name**, and **email address** -- or click **Continue with Google** or **Continue with Microsoft** to register with that account instead.
 5. Create a **password** for your account.
 6. Submit the registration form.
 
@@ -52,11 +52,11 @@ If someone at your church has already set up Lessons.church, ask them to make su
 
 If you already have a ChurchApps account from B1.church or another ChurchApps tool:
 
-1. Go to [Lessons.church](https://lessons.church) and click **Login**.
-2. Enter your existing **email** and **password**.
+1. Go to [lessons.church/login](https://lessons.church/login). Opening the portal or admin area while signed out also brings you here.
+2. Enter your existing **email** and **password**, or click **Continue with Google** or **Continue with Microsoft** to sign in with a Google or Microsoft account that uses the same email address.
 3. You will be taken to the portal where you can manage your classrooms and schedules. If you belong to more than one church, pick the church to work in when prompted.
 
-Once logged in, your name replaces the **Login** and **Register** buttons in the header. Click it for the **Schedules**, **Admin** (content editors only), and **Logout** links.
+Once logged in, your name appears in the header. Click it for the **Schedules**, **Admin** (content editors only), and **Logout** links.
 
 :::info
 Your ChurchApps account works across all ChurchApps products. One account gives you access to B1 Admin, B1.church, Lessons.church, and more.

@@ -19,7 +19,7 @@ Mit Lessons.church kann Ihre Kirche:
 - **Klassenzimmer einrichten** – Erstellen Sie Klassenzimmer, die Ihrer Ministeriumsstruktur entsprechen (z. B. Vorschule, Grundschule, Jugendliche oder Erwachsene), und verknüpfen Sie sie mit B1-Teams und -Gruppen.
 - **Lektionen planen** – Weisen Sie bestimmte Lektionen Ihren Klassenzimmern an den Daten zu, an denen Sie sie brauchen, aus der Bibliothek oder von einem externen Provider.
 - **Für Ihre Bedürfnisse anpassen** – Entfernen oder ordnen Sie Abschnitte, Rollen und Aktionen für ein Klassenzimmer oder alle neu an.
-- **Unterrichten in Klassen** – Spielen Sie die Videos und Folien einer Lektion mit **Lektion starten** im Vollbild ab, folgen Sie dem Skript in der B1-App oder drucken Sie es aus.
+- **Vor Klassen präsentieren** -- Spielen Sie die Videos und Folien einer Lektion mit **Im Browser abspielen** im Vollbild ab, folgen Sie dem Skript in der B1-App oder drucken Sie es aus.
 - **Lehrplan veröffentlichen** – Content-Provider verwalten Programme, Studien, Lektionen, Venues, Dateien, Add-ons und Jahrespläne im Admin-Bereich oder veröffentlichen über das Open Lesson Format.
 
 ## Wie Inhalte organisiert sind
@@ -37,7 +37,7 @@ Lessons.church funktioniert mit anderen ChurchApps-Tools, um Ihnen bei der Liefe
 
 - **B1.church** – Freiwillige öffnen die Lektion ihres Klassenzimmers über den Reiter **Lektionen** der B1-App, und Eltern sehen Inhalte für nach Hause für verknüpfte Gruppen. Kirchen, die Dienstpläne nutzen, planen Lektionen in B1 Admin.
 - **FreeShow** – Verwenden Sie FreeShow-Präsentationssoftware, um Lektionsinhalte auf dem Bildschirm anzuzeigen.
-- **[FreePlay](https://freeplay.church)** – Zeigen Sie Lektionen direkt auf einem Fernseher mit der FreePlay-App für Android TV, Fire TV und Apple TV an.
+- **[FreePlay](https://freeplay.church)** -- Zeigen Sie Lektionen direkt auf einem Fernseher mit der FreePlay-App für Android TV, Fire TV und Apple TV an. **In FreePlay finden** auf jeder Studienreihen- und Lektionsseite zeigt, was auf dem TV ausgewählt werden muss.
 - **Digitale Beschilderung** – Jedes Klassenzimmer hat eine Playlist-Feed-URL für Beschilderungssoftware wie SignPresenter.
 
 ## Dokumentationsabschnitte

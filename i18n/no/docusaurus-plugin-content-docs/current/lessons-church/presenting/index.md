@@ -13,7 +13,7 @@ Lessons.church gir verktøy for å hjelpe frivillige dine med å undervise hver 
 
 ## Presentasjonsmodus
 
-Når det er tid for undervisning, klikker du på **Start Lesson** på en hvilken som helst leksjon. Presentasjonsmodus spiller leksjonens videoer og lysbilder i fullskjerm, ett om gangen, i leksjonsrekkefølge. Du går gjennom dem med piltastene eller pilene på skjermen. For en TV i klasserommet som kan styres uten hendene, spiller [FreePlay](https://freeplay.church)-appen den planlagte leksjonen automatisk.
+Når det er tid for undervisning, klikker du på **Play in browser** på en hvilken som helst leksjon. Presentasjonsmodus spiller leksjonens videoer og lysbilder i fullskjerm, ett om gangen, i leksjonsrekkefølge. Du går gjennom dem med piltastene eller pilene på skjermen. For en TV i klasserommet som kan styres uten hendene, spiller [FreePlay](https://freeplay.church)-appen den planlagte leksjonen automatisk.
 
 ## Undervise fra B1-appen
 
@@ -33,7 +33,7 @@ En typisk søndagsmorgen kan se slik ut:
 
 1. Last ned pakken og skriv ut eventuelle aktivitetsark eller fargeleggingsark tidligere i uken.
 2. Del leksjonslenken, eller siden med kommende leksjoner for klasserommet, med teamet ditt slik at de kan gjennomgå rollene sine.
-3. Åpne leksjonen på klasseromsmaskinen eller TV-en og klikk på **Start Lesson** når den første videoen skal spilles.
+3. Åpne leksjonen på klasseromsmaskinen eller TV-en og klikk på **Play in browser** når den første videoen skal spilles.
 4. Gå gjennom leksjonen mens de frivillige følger med i B1-appen eller på et trykt manuskript.
 
 :::tip

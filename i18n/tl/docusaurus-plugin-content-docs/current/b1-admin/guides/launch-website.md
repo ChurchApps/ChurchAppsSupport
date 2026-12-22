@@ -13,7 +13,7 @@ Kasama sa B1.church ang kumpletong website builder nang walang dagdag na bayad. 
 
 ## Training Video {#training-video}
 
-<YouTube id="aA4UahZpmXg" title="Launching Your Church Website in B1" next="Editing Pages and Navigation in B1" nextUrl="/docs/b1-admin/website/page-editor" />
+<YouTube id="E_9w7NNcp5A" title="Launching Your Church Website in B1" next="Editing Pages and Navigation in B1" nextUrl="/docs/b1-admin/website/page-editor" />
 
 <div class="prereqs">
 <h4>Bago Ka Magsimula</h4>

@@ -24,12 +24,12 @@ Toutes les API sont construites avec Node.js, Express et TypeScript, et sont dé
 
 | Projet | Rôle | Port de développement | Base de données |
 |---------|---------|----------|----------|
-| **[Api](https://github.com/ChurchApps/Api)** | Monolithe modulaire principal couvrant l'adhésion, la présence, le contenu, les dons, la messagerie et les tâches | 8084 | Une base MySQL distincte par module (6 au total) |
-| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Backend de Lessons.church | -- | Une seule base MySQL `lessons` |
+| **[Api](https://github.com/ChurchApps/Api)** | Monolithe modulaire principal couvrant l'adhésion, la présence, le contenu, les dons, la messagerie et les tâches | 8084 | SQLite : un fichier par église, plus un répertoire partagé |
+| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Backend de Lessons.church | 8090 | Une seule base SQLite |
 | **[AskApi](https://github.com/ChurchApps/AskApi)** | Outil de requêtes IA propulsé par OpenAI | -- | -- |
 
 :::info
-Le projet principal **Api** est un monolithe modulaire. Chaque module (adhésion, présence, contenu, dons, messagerie, tâches) possède sa propre base de données et est accessible à un sous-chemin comme `/membership` ou `/giving`. En production, ils sont exposés comme des fonctions Lambda distinctes derrière API Gateway.
+Le projet principal **Api** est un monolithe modulaire. Chaque module (adhésion, présence, contenu, dons, messagerie, tâches) possède ses propres tables et est accessible à un sous-chemin comme `/membership` ou `/giving`. En production, une seule fonction Lambda derrière API Gateway les sert tous.
 :::
 
 ## Applications web

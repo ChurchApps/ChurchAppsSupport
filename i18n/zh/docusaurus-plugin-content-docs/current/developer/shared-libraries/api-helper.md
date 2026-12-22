@@ -24,7 +24,7 @@ description: "@churchapps/apihelper 包的参考文档。Packages 工作区中�
 
 - **CustomBaseController** ——API 控制器的基类，构建在 `inversify-express-utils` 之上
 - **认证** ——通过 `CustomAuthProvider`、`AuthenticatedUser` 和 `Principal` 的 JWT 认证
-- **数据库工具** —— `DB.query` / `DB.queryOne` 和用于 MySQL 连接管理的 `Pool` 类，加上用于模式设置的 `MySqlHelper` 和 `DBCreator`
+- **数据库工具** —— `DB.query` / `DB.queryOne` 和用于 MySQL 连接管理的 `Pool` 类，加上用于模式设置的 `MySqlHelper` 和 `DBCreator`。Api 与 LessonsApi 将数据储存在 SQLite 中，不再使用这些工具
 - **AWS 集成** —— 用于 S3 文件存储和 SSM Parameter Store 读取的 `AwsHelper`
 - **电子邮件** —— `EmailHelper` 支持 SES 和 SMTP 传输
 - **配置加载** —— `EnvironmentBase` 从环境变量或 Parameter Store 读取连接字符串和机密

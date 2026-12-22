@@ -51,7 +51,9 @@ Et nedtonet rom kan fortsatt velges: når du trykker på det, spør appen **Emma
 
 ## Stengte rom
 
-Et rom som ansatte har stengt i B1 Admin, viser en rød merkelapp **Closed** og er nedtonet. Når du trykker på det, spør appen **Nursery is closed for check-in -- check in anyway?** Trykk på **Check In Anyway** bare hvis en ansatt sier det; ellers **Cancel** og velg et åpent rom. Selv om du går videre, kan serveren fortsatt avvise innsjekkingen hvis rommet er fullt eller stengt; se [Fulle rom og frivilligforhold](./completing-checkin.md#full-rooms-and-volunteer-ratios).
+Mens du velger, sjekker kiosken statusen til hvert rom med serveren omtrent hvert 30. sekund. Et åpent rom viser et grønt merke **Open**, eller et rødt merke **Full** når det har nådd sin [kapasitet](../../b1-admin/attendance/checkin-safety.md#room-capacity-and-closing-a-room). Et fullt rom kan fortsatt trykkes på, men serveren avviser innsjekking dit, så velg et annet rom.
+
+Et rom som ansatte har stengt i B1 Admin, viser et rødt merke **Closed** og er nedtonet. Når et rom stenges i B1 Admin, vises det på kiosken i løpet av omtrent 30 sekunder, uten at du må velge tjenesten på nytt. Når du trykker på det, spør appen **Nursery is closed for check-in -- check in anyway?** Trykk på **Check In Anyway** bare hvis en ansatt sier det; ellers **Cancel** og velg et åpent rom. Selv om du går videre, kan serveren fortsatt avvise innsjekkingen hvis rommet er fullt eller stengt; se [Fulle rom og frivilligforhold](./completing-checkin.md#full-rooms-and-volunteer-ratios).
 
 ## Velge «No group»
 

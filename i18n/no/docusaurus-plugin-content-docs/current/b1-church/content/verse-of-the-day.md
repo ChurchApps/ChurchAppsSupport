@@ -26,6 +26,8 @@ Siden Verse of the Day viser et daglig bibelvers som et vakkert formatert bilde.
 2. Siden viser dagens vers som et bilde, med versteksten, referansen og dagens dato ved siden av eller under.
 3. Et nytt vers vises automatisk hver dag.
 
+Versteksten er fra World English Bible (WEB). Den lastes når du åpner et vers, så hvis du er frakoblet eller teksten ikke kan nås, ser du bare referansen.
+
 Du trenger ikke å gjøre noe -- bare besøk siden, så vises dagens vers.
 
 ## Tidligere vers

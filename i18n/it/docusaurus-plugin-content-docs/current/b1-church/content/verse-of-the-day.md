@@ -26,6 +26,8 @@ La pagina Versetto del giorno mostra un versetto biblico quotidiano come un'imma
 2. La pagina mostra il versetto di oggi come immagine, con il testo del versetto, il suo riferimento e la data di oggi accanto o sotto di essa.
 3. Un nuovo versetto compare automaticamente ogni giorno.
 
+Il testo del versetto è tratto dalla World English Bible (WEB). Viene caricato quando apri un versetto, quindi se sei offline o il testo non può essere raggiunto, vedi solo il riferimento.
+
 Non devi fare nulla: basta visitare la pagina e verrà mostrato il versetto del giorno.
 
 ## Versetti precedenti

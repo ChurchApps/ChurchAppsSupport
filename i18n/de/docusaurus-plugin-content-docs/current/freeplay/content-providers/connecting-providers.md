@@ -41,7 +41,7 @@ Wie Sie sich verbinden, hängt vom Anbieter ab:
 |---|---|
 | **Lessons.church**, **Bible Project**, **Jesus Film Project** | Keine Anmeldung. Die Verbindung wird hergestellt, sobald Sie die Karte auswählen |
 | **SignPresenter**, **B1.Church** | QR-Code scannen oder eine Webadresse aufrufen und dann einen kurzen Code eingeben, der auf dem Fernseher angezeigt wird |
-| **Dropbox**, **OneDrive**, **GO! Curriculum** | QR-Code scannen und auf Ihrem Telefon im Konto anmelden. Kein Code zum Eingeben |
+| **Dropbox**, **Google Drive**, **OneDrive**, **GO! Curriculum** | QR-Code scannen und auf Ihrem Telefon im Konto anmelden. Kein Code zum Eingeben |
 
 ## Verbindung ohne Authentifizierung
 
@@ -67,11 +67,11 @@ Wenn Sie **B1.Church** verbinden, kann die Freigabe in B1 Admin diesem Fernseher
 
 ## Anmeldung per Telefon (nur QR-Code) {#phone-sign-in-qr-code-only}
 
-**Dropbox**, **OneDrive** und **GO! Curriculum** verwenden eine Anmeldung per QR-Code ohne Code zum Eingeben:
+**Dropbox**, **Google Drive**, **OneDrive** und **GO! Curriculum** verwenden eine Anmeldung per QR-Code ohne Code zum Eingeben:
 
 1. Wählen Sie die Anbieterkarte auf dem Bildschirm **Anbieter** aus
 2. FreePlay zeigt einen Bildschirm **Verbinden mit** mit dem Namen des Anbieters und einem QR-Code: **Scannen Sie den QR-Code mit Ihrem Telefon, um den Zugriff zu autorisieren. Ihr Fernseher verbindet sich automatisch, sobald Sie zustimmen.**
-3. Scannen Sie den QR-Code mit Ihrem Telefon und melden Sie sich mit Ihrem Konto bei diesem Anbieter an (Ihr Dropbox-Konto, Ihr Microsoft-Konto für OneDrive oder Ihr gocurriculum.com-Konto für GO! Curriculum)
+3. Scannen Sie den QR-Code mit Ihrem Telefon und melden Sie sich mit Ihrem Konto bei diesem Anbieter an (Ihr Dropbox-Konto, Ihr Google-Konto für Google Drive, Ihr Microsoft-Konto für OneDrive oder Ihr gocurriculum.com-Konto für GO! Curriculum)
 4. Stimmen Sie dem Zugriff zu. Der Fernseher zeigt **Verbindung wird hergestellt...** und dann **Verbunden!** und öffnet den Inhaltsbrowser
 
 **Code läuft in N Minuten ab** zeigt, wie viel Zeit Sie haben, um die Anmeldung abzuschließen. Wird die Anmeldung abgelehnt oder läuft sie ab, erklärt der Bildschirm, was passiert ist (zum Beispiel **Autorisierungssitzung abgelaufen. Bitte versuchen Sie es erneut.**), und bietet **Erneut versuchen** an. Wählen Sie **Abbrechen**, um zum Bildschirm **Anbieter** zurückzukehren.

@@ -41,7 +41,7 @@ description: "QR 코드, 일회용 코드 또는 로그인 없이 FreePlay를 TV
 |---|---|
 | **Lessons.church**, **Bible Project**, **Jesus Film Project** | 로그인 없음. 카드를 선택하면 바로 연결됩니다 |
 | **SignPresenter**, **B1.Church** | QR 코드를 스캔하거나 웹 주소를 방문한 다음, TV에 표시된 짧은 코드를 입력합니다 |
-| **Dropbox**, **OneDrive**, **GO! Curriculum** | QR 코드를 스캔하고 휴대폰에서 계정에 로그인합니다. 입력할 코드는 없습니다 |
+| **Dropbox**, **Google Drive**, **OneDrive**, **GO! Curriculum** | QR 코드를 스캔하고 휴대폰에서 계정에 로그인합니다. 입력할 코드는 없습니다 |
 
 ## 인증 없이 연결하기
 
@@ -67,11 +67,11 @@ SignPresenter와 B1.Church는 스트리밍 앱에 TV에서 로그인할 때와 �
 
 ## 휴대폰 로그인(QR 코드만) {#phone-sign-in-qr-code-only}
 
-**Dropbox**, **OneDrive**, **GO! Curriculum**은 입력할 코드 없이 QR 코드로 로그인합니다.
+**Dropbox**, **Google Drive**, **OneDrive**, **GO! Curriculum**은 입력할 코드 없이 QR 코드로 로그인합니다:
 
 1. **Providers** 화면에서 제공자 카드를 선택합니다.
 2. FreePlay가 제공자 이름과 QR 코드가 있는 **Connect to** 화면을 표시합니다. 안내 문구는 **Scan the QR code with your phone to authorize access. Your TV will connect automatically once you approve.**(휴대폰으로 QR 코드를 스캔하여 접근을 허용하세요. 승인하면 TV가 자동으로 연결됩니다.)입니다.
-3. 휴대폰으로 QR 코드를 스캔하고, 해당 제공자의 계정으로 로그인합니다(Dropbox 계정, OneDrive의 Microsoft 계정, 또는 GO! Curriculum의 gocurriculum.com 계정).
+3. 휴대폰으로 QR 코드를 스캔하고, 해당 제공자의 계정으로 로그인합니다(Dropbox 계정, Google Drive의 Google 계정, OneDrive의 Microsoft 계정, 또는 GO! Curriculum의 gocurriculum.com 계정).
 4. 접근을 승인합니다. TV에 **Connecting...**(연결 중...)이 나타난 다음 **Connected!**가 표시되고 콘텐츠 탐색기가 열립니다.
 
 **Code expires in N minutes**는 로그인을 완료할 시간이 얼마나 남았는지 보여 줍니다. 로그인이 거부되었거나 시간이 다 되면, 화면에 무슨 일이 있었는지 설명이 나타나며(예: **Authorization session expired. Please try again.**(인증 세션이 만료되었습니다. 다시 시도하세요.)), **Try Again**(다시 시도)을 제안합니다. **Providers** 화면으로 돌아가려면 **Cancel**을 선택하세요.

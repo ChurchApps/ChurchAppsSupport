@@ -57,7 +57,7 @@ Al agregar o editar un paso, puede configurar:
 - **Nombre del paso**: el encabezado de la columna (por ejemplo, "Llamada de bienvenida" o "Esperando inscripción").
 - **Instrucciones**: indicaciones opcionales para quien trabaja la tarjeta, como un guion telefónico o una lista de verificación. Aparecen en la parte superior de cada tarjeta de este paso (vea [Trabajar el tablero](#working-the-board)). Déjelo en blanco si no necesita ninguna. Al duplicar un flujo de trabajo, se copian las instrucciones de cada paso.
 - **Vence en (días)**: establece automáticamente una fecha de vencimiento cuando una tarjeta entra en este paso. Las tarjetas que superan su fecha de vencimiento se marcan como **Vencida**.
-- **Responsable predeterminado**: la persona o grupo al que se asignan automáticamente las nuevas tarjetas de este paso. Cuando el responsable predeterminado es una persona, recibe una notificación de que se le ha asignado una tarjeta, y un correo electrónico de inmediato (vea [Correos de asignación](#assignment-emails)).
+- **Responsable predeterminado** -- la persona o grupo al que se asignan automáticamente las nuevas tarjetas de este paso. Cuando el responsable predeterminado es una persona, recibe una notificación y un [correo electrónico](#assignment-emails) de que se le ha asignado una tarjeta.
 - **Acciones automatizadas**: cosas que el sistema hace por su cuenta cuando llega una tarjeta (vea más abajo).
 - **Enrutamiento**: adónde va la tarjeta cuando sale del paso (vea [Enrutamiento](#routing-cards-with-outcomes-and-conditions)).
 
@@ -216,7 +216,7 @@ Si el paso de la tarjeta tiene [instrucciones](#building-the-board-with-steps), 
 
 Desde el panel de la tarjeta puede:
 
-- **Asignar** la tarjeta a otra persona o grupo. El nuevo responsable recibe una notificación de que se le asignó una tarjeta, a menos que la asigne a usted mismo. Una persona (no un grupo) también recibe un correo electrónico de inmediato (vea [Correos de asignación](#assignment-emails)).
+- **Asignar** la tarjeta a otra persona o grupo. Cuando el nuevo responsable es una persona, recibe una notificación y un [correo electrónico](#assignment-emails), a menos que asigne la tarjeta a usted mismo.
 - **Posponer** la tarjeta 1 día, 3 días o 1 semana para ocultar temporalmente su fecha de vencimiento, o elija **Elegir una fecha…** y seleccione un día en la ventana **Posponer hasta** (mañana o después), y luego haga clic en **Posponer**. La tarjeta reaparece al inicio de ese día.
 - **Devolver** al paso anterior o **Omitir** al siguiente paso.
 - **Fijar asignación**: mantiene al mismo responsable en la tarjeta aunque se mueva entre pasos. Por defecto, al mover una tarjeta a un nuevo paso se reasigna al responsable predeterminado de ese paso; fijar la asignación mantiene a la persona actual como responsable en todo momento.
@@ -226,15 +226,17 @@ Desde el panel de la tarjeta puede:
 
 Para una tarjeta sobre una persona, el panel también muestra el teléfono móvil y el correo de esa persona como enlaces en los que puede hacer clic para llamarla o escribirle, además de un enlace **Ver perfil** si tiene permiso para ver personas. La persona a la que está asignada la tarjeta ve el teléfono y el correo incluso sin acceso a Personas. Si puede editar miembros de grupos, al hacer clic en la dirección de correo se abre la ventana **Correo electrónico**, donde puede cargar una plantilla guardada y enviar desde B1 (vea [Enviar correo a una persona](../people/adding-people.md#emailing-a-person)); de lo contrario, se abre su propia aplicación de correo.
 
-Las notas se guardan con la tarjeta. Cualquier persona que pueda abrir la tarjeta, incluida la persona o el grupo al que está asignada, puede leer las notas y agregar las suyas. Quienes no pueden abrir la tarjeta no ven sus notas.
+Las notas se guardan con la tarjeta. Cualquier persona que pueda abrir la tarjeta, incluida la persona o el grupo al que está asignada, puede leer las notas y agregar las suyas. Quienes no pueden abrir la tarjeta no ven sus notas. Cuando alguien agrega una nota, se notifica a la persona a la que está asignada la tarjeta (o a todos los integrantes del grupo asignado), junto con quienes ya hayan escrito una nota en la tarjeta. La persona que escribió la nota no recibe notificación.
+
+### Correos de asignación {#assignment-emails}
+
+Cuando una tarjeta se asigna a una persona, B1 le envía un correo de inmediato. El correo indica de quién es la tarjeta, el flujo de trabajo y el paso, las fechas de creación y vencimiento, y a quién está asignada. Su botón **Abrir tarjeta** abre la tarjeta en la aplicación web móvil de B1. Consulte [Mis tareas](../../b1-church/getting-started/my-tasks.md).
+
+Las personas que desactivaron el correo electrónico de **Tareas y seguimientos** en sus [Preferencias de notificación](../../b1-church/getting-started/notification-preferences.md) no reciben este correo. Las tarjetas asignadas a un grupo no envían ninguno.
 
 ### Acciones masivas
 
 Seleccione las casillas de varias tarjetas para actuar sobre ellas en conjunto. Para elegir todas las tarjetas de un paso a la vez, marque la casilla **Seleccionar todo** en el encabezado de la columna de ese paso; márquela de nuevo para quitar la selección. Aparece una barra de herramientas que le permite **Completar**, **Posponer** (incluido **Elegir una fecha…**), **Asignar** (reasignar) o **Mover a…** otro paso para todas las tarjetas seleccionadas a la vez.
-
-### Correos de asignación {#assignment-emails}
-
-Cuando se asigna una tarjeta a una persona —por el **Responsable predeterminado** de un paso o porque alguien elige **Asignar**— esa persona recibe un correo electrónico de inmediato, en lugar de esperar al resumen diario. El asunto es **Card assigned:** seguido de la persona o el título de la tarjeta, y el correo muestra el **Workflow**, el **Step**, las fechas **Created** y **Due**, y a quién está **Assigned to**, con un botón **Open card** que abre la tarjeta en su lista de [Mis tareas](../../b1-church/getting-started/my-tasks.md) dentro de la aplicación. Las tarjetas asignadas a un grupo, o a usted mismo, no envían este correo. La persona puede desactivar estos correos desactivando el correo de **Tareas y seguimientos** en sus [Preferencias de notificación](../../b1-church/getting-started/notification-preferences.md).
 
 ## Enrutar tarjetas con resultados y condiciones {#routing-cards-with-outcomes-and-conditions}
 

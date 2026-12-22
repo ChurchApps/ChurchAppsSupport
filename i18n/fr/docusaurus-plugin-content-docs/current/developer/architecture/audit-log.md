@@ -66,13 +66,13 @@ Avant que toute charge utile `details` ne soit stockée, `AuditLogHelper.capDeta
 
 ## Où résident les données
 
-Une seule table `auditLogs` dans la base de données **membership** soutient tous les modules. Colonnes : `id, churchId, userId, category, action, entityType, entityId, details (chaîne JSON MEDIUMTEXT), ipAddress, module, batchId, created`. La migration `tools/migrations/membership/2026-07-04_audit_universal.ts` ajoute `module` + `batchId`, élargit `details` de `TEXT` à `MEDIUMTEXT`, ajoute les index `ix_auditLogs_batch (batchId)` et `ix_auditLogs_entity (churchId, module, entityType, entityId, created)`, et crée la table `batches`. La colonne `module` existe précisément pour que les collisions d'`entityType` entre modules (`note`, `setting` existent dans plusieurs) restent filtrables, et l'index d'entité est ce qui alimente à la fois l'historique par entité et le garde-fou de conflit de l'annulation.
+Une table `auditLogs` unique, possédée par le module **membership**, sert à tous les modules. Colonnes : `id, churchId, userId, category, action, entityType, entityId, details (JSON string), ipAddress, module, batchId, created`. Elle est indexée par lot et par entité, et la table `batches` se trouve à côté. Comme toutes les tables d'église, les deux se trouvent dans le fichier SQLite propre à l'église (voir [Base de données](../api/database.md)). La colonne `module` existe précisément pour que les collisions d'`entityType` entre modules (`note`, `setting` existent dans plusieurs) restent filtrables, et l'index d'entité alimente à la fois l'historique par entité et le garde-fou de conflit de l'annulation.
 
-Les écritures inter-modules passent par `RepoManager.getRepos("membership")` depuis l'intérieur du wrapper. L'ordre est délibéré : **l'écriture principale se valide d'abord dans la BD du module, l'insertion d'audit ensuite.** En mode normal, un échec d'insertion d'audit est avalé (`console.error`, Sentry le récupère) — l'audit est consultatif et ne doit jamais faire échouer la requête d'un utilisateur. En **mode lot, c'est strict** (voir ci-dessous).
+Les écritures inter-modules passent par `RepoManager.getRepos("membership")` depuis l'intérieur du wrapper. L'ordre est délibéré : **l'écriture principale se valide en premier, l'insertion d'audit ensuite.** En mode normal, un échec d'insertion d'audit est avalé (`console.error`, Sentry le récupère) — l'audit est consultatif et ne doit jamais faire échouer la requête d'un utilisateur. En **mode lot, il est strict** (voir ci-dessous).
 
 :::info Pourquoi pas des déclencheurs, du CDC, ou des tables par module ?
-- **Les déclencheurs MySQL** ne connaissent pas l'utilisateur agissant (la connexion n'a pas `au`), et signifieraient la maintenance de jeux de déclencheurs dans chaque schéma.
-- **binlog / CDC** est tout un projet d'infrastructure avec le même problème d'identité de l'acteur.
+- **Les déclencheurs de base de données** ne connaissent pas l'utilisateur agissant (la connexion n'a pas `au`), et impliqueraient de maintenir des ensembles de déclencheurs dans le fichier de chaque église.
+- **La capture de données de modification (CDC)** est tout un projet d'infrastructure, avec le même problème d'identité de l'acteur.
 - **Enfiler `userId` à travers chaque référentiel** toucherait des centaines de fichiers pour déplacer une information que la couche contrôleur détient déjà.
 - **Des tables d'audit par module** signifieraient 7× le câblage et des requêtes de dispersion pour toute question inter-module. Une table au point de passage du contrôleur est la conception la moins coûteuse en code qui capture quand même l'acteur.
 :::
@@ -118,7 +118,7 @@ Quand `X-Batch-Id` est présent, `actionWrapper` renforce chaque garde-fou (`wri
 
 L'opération est choisie à partir du **marqueur de création** explicite, jamais déduite d'une image d'avant manquante — une image d'avant légitimement vide ou une ligne tronquée ne doivent pas être confondues avec une création.
 
-La charge utile de résultat est `{ restored, skippedConflicts: [...], failed: [...], status }` ; le lot passe à `undone` (propre) ou `partial`. **Il n'y a pas de transaction inter-BD** — l'annulation fait de son mieux ligne par ligne, la même limitation que Planning Center documente pour les profils fusionnés.
+La charge utile de résultat est `{ restored, skippedConflicts: [...], failed: [...], status }` ; le lot passe à `undone` (propre) ou `partial`. **Il n'existe aucune transaction autour de l'annulation complète** — l'annulation se fait au mieux ligne par ligne, la même limitation que Planning Center documente pour les profils fusionnés.
 
 :::warning Les entités à effet de bord ont besoin d'un crochet `onUndo`
 Inverser une création `groupMember` doit aussi écrire `groupMemberHistory` (« left »), sinon les analyses d'attrition se cassent silencieusement — un invariant permanent du workspace. De telles entités enregistrent un rappel `onUndo` dans `AUDIT_REGISTRY` qui renvoie `true` quand il a entièrement pris en charge l'inversion, contournant le chemin générique. `groupMembers` en est le cas canonique (indexé par id de ligne sur le chemin explicite mais par `personId` sur les points de terminaison en masse, et suivi dans l'historique à chaque ajout/suppression).
@@ -151,7 +151,6 @@ Les deux surfaces d'administration sont **en cours de réalisation** ; l'intenti
 | Aide d'audit | `Api/src/modules/membership/helpers/AuditLogHelper.ts` (`log`, `capDetails`/`sanitizeValue`, `diffFields`, `getClientIp`) |
 | Contrôleurs | `Api/src/modules/membership/controllers/AuditLogController.ts`, `BatchController.ts` |
 | Modèles / référentiels | `Api/src/modules/membership/models/AuditLog.ts`, `Batch.ts`; `repositories/AuditLogRepo.ts` (`loadFiltered`, `loadForBatch`, `hasLaterModification`, `deleteOld`), `BatchRepo.ts` |
-| Migration | `Api/tools/migrations/membership/2026-07-04_audit_universal.ts` |
 | Interface d'administration (en cours) | Pages Journal d'audit + Lots de B1Admin ; en-tête de lot d'importation de B1Transfer |
 
 ## Pages connexes

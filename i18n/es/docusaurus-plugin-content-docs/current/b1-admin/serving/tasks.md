@@ -57,7 +57,7 @@ Desde aquí puede:
 - **Reasignar la tarea** -- Haga clic en **Asignar** para elegir otra persona o grupo. La nueva persona asignada recibe la misma notificación "New Assignment" que envía una tarea nueva (en el caso de un grupo, se notifica a cada miembro del grupo). No se envía nada si vuelve a elegir a la persona asignada actual.
 - **Cambiar a quién se refiere** -- Haga clic en **Asociar** para elegir otra persona o grupo, o elija **Ninguna persona ni grupo** para quitarla.
 - **Cambiar la fecha límite** -- Elija una fecha en el campo **Vence**; se guarda al hacer clic fuera. (Las tareas creadas para una [confirmación de asignación de servicio](./workflows.md#serving-assignment-confirmations) muestran su fecha límite, pero no pueden cambiarse aquí).
-- **Agregar notas** -- Publique actualizaciones o detalles para la persona asignada en las notas de la tarea.
+- **Agregar notas** -- Publique actualizaciones o detalles para la persona asignada en las notas de la tarea. Cada nota nueva notifica a la persona asignada (o a todos en el grupo asignado) y a quienes ya hayan escrito una nota en la tarea, pero no a quien la escribió.
 - **Configurar recordatorios** -- Consulte [Recordatorios de tareas](#task-reminders) más abajo.
 - **Cambiar el nombre de la tarea** -- Haga clic en el lápiz (**Editar título**) junto al título, escriba el nuevo título y haga clic en **Guardar** (o presione **Enter**). Haga clic en **Cancelar** (o presione **Esc**) para conservar el título anterior.
 - **Eliminar la tarea** -- Haga clic en **Eliminar tarea** y confirme "¿Eliminar esta tarea? Esta acción no se puede deshacer." Volverá a **Mi trabajo**. Para conservar un registro, cierre la tarea en su lugar.

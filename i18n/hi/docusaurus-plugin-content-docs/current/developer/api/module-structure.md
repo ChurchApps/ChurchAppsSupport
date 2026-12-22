@@ -132,7 +132,7 @@ const people = await repos.person.loadAll(churchId);
 
 ## क्रॉस-मॉड्यूल संचार {#cross-module-communication}
 
-हर मॉड्यूल अपने डेटाबेस का स्वामी है (देखें [Database](./database.md)), और कोई मॉड्यूल किसी दूसरे मॉड्यूल की tables को सीधे query नहीं करता। जब एक मॉड्यूल को किसी दूसरे के स्वामित्व वाला डेटा चाहिए -- उदाहरण के लिए, doing मॉड्यूल का membership से लोगों को resolve करना -- तो वह `src/shared/modules/` में स्थित स्वामी मॉड्यूल के **gateway** के माध्यम से जाता है:
+हर मॉड्यूल अपनी तालिकाओं का स्वामी है (देखें [Database](./database.md)), और कोई मॉड्यूल किसी दूसरे मॉड्यूल की तालिकाओं को सीधे क्वेरी नहीं करता। जब एक मॉड्यूल को किसी दूसरे के स्वामित्व वाला डेटा चाहिए -- उदाहरण के लिए, doing मॉड्यूल का membership से लोगों को resolve करना -- तो वह `src/shared/modules/` में स्थित स्वामी मॉड्यूल के **gateway** के माध्यम से जाता है:
 
 ```typescript
 import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
@@ -140,10 +140,10 @@ import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
 const people = await getMembershipModuleGateway().loadPeople(churchId, personIds);
 ```
 
-हर gateway (`MembershipModuleGateway`, `GivingModuleGateway`, आदि) एक TypeScript interface है, जो स्पष्ट रूप से परिभाषित करता है कि स्वामी मॉड्यूल API के बाकी हिस्से को कौन-से operations उपलब्ध कराता है। यह interface अनुबंध है: वर्तमान implementations स्वामी मॉड्यूल के डेटाबेस को उसी प्रक्रिया में पढ़ती हैं, लेकिन चूँकि callers केवल interface पर निर्भर करते हैं, इसलिए implementation को बदला जा सकता है -- उदाहरण के लिए, HTTP calls करने वाली implementation से -- यदि कभी कोई मॉड्यूल अलग सेवा के रूप में निकाला जाए।
+हर gateway (`MembershipModuleGateway`, `GivingModuleGateway`, आदि) एक TypeScript interface है, जो स्पष्ट रूप से परिभाषित करता है कि स्वामी मॉड्यूल API के बाकी हिस्से को कौन-से operations उपलब्ध कराता है। यह interface अनुबंध है: वर्तमान implementations स्वामी मॉड्यूल की तालिकाओं को उसी प्रक्रिया में पढ़ती हैं, लेकिन चूँकि callers केवल interface पर निर्भर करते हैं, इसलिए implementation को बदला जा सकता है -- उदाहरण के लिए, HTTP calls करने वाली implementation से -- यदि कभी कोई मॉड्यूल अलग सेवा के रूप में निकाला जाए।
 
 :::info
-यदि आपको जो डेटा चाहिए वह किसी दूसरे मॉड्यूल में है और उसके gateway में उसके लिए कोई operation उपलब्ध नहीं है, तो दूसरे मॉड्यूल के repositories या डेटाबेस में घुसने के बजाय gateway interface का विस्तार करें।
+अगर आपको जो डेटा चाहिए वह किसी दूसरे मॉड्यूल में है और उसके gateway में उसके लिए कोई operation उपलब्ध नहीं है, तो दूसरे मॉड्यूल के repositories या तालिकाओं में घुसने के बजाय gateway interface का विस्तार करें।
 :::
 
 ## प्रमाणीकरण और प्राधिकरण
@@ -171,8 +171,8 @@ au.checkAccess(Permissions.people.edit);    // Write access
 
 `Environment` class विभिन्न एनवायरनमेंट में कॉन्फ़िगरेशन संभालती है:
 
-- **स्थानीय विकास:** प्रोजेक्ट root में स्थित `.env` फ़ाइल से पढ़ती है
-- **Deployed एनवायरनमेंट:** AWS SSM Parameter Store से पढ़ती है
+- **स्थानीय विकास और स्व-होस्टिंग:** environment variables पढ़ती है, और पहली बार शुरू होने पर अपनी JWT और encryption keys स्वयं बनाती है
+- **Deployed एनवायरनमेंट:** वे environment variables पढ़ती है जिन्हें deploy script AWS SSM Parameter Store से भरती है
 
 ```typescript
 // Access environment variables
@@ -184,23 +184,26 @@ const corsOrigin = Environment.corsOrigin;
 
 ## Lambda फ़ंक्शन
 
-AWS पर deploy होने पर, API छह Lambda फ़ंक्शन के रूप में चलता है:
+जब AWS पर deploy होता है, तो API नौ Lambda फ़ंक्शन के रूप में चलता है:
 
 | Function | उद्देश्य |
 |----------|---------|
 | `web` | सभी HTTP REST API अनुरोधों को संभालता है |
+| `mcpAuthorizer` | `/mcp` अनुरोधों पर टोकन जाँचता है |
 | `socket` | रीयल-टाइम सुविधाओं के लिए WebSocket connections प्रबंधित करता है |
 | `timer15Min` | ईमेल सूचनाओं के लिए हर 30 मिनट पर निर्धारित (नाम ऐतिहासिक कारणों से पुराना है) |
 | `timerMidnight` | डाइजेस्ट ईमेल और रखरखाव के लिए रोज़ाना निर्धारित |
 | `timerScheduledTasks` | देय automations और अतिदेय workflow प्रसंस्करण के लिए रोज़ाना निर्धारित |
 | `timerWebhooks` | कतारबद्ध outbound webhooks भेजने के लिए हर मिनट निर्धारित |
+| `migrate` | पुष्टि करता है कि SQLite डायरेक्टरी कॉन्फ़िगर है |
+| `sesFeedback` | ईमेल बाउंस और शिकायत सूचनाएँ संभालता है |
 
 :::info
-स्थानीय रूप से, `web` फ़ंक्शन पोर्ट 8084 पर और `socket` फ़ंक्शन पोर्ट 8087 पर चलता है। विकास के दौरान timer फ़ंक्शन मैन्युअल रूप से ट्रिगर किए जा सकते हैं।
+स्थानीय रूप से, एक ही प्रक्रिया पोर्ट 8084 पर HTTP और WebSocket कनेक्शन संभालती है और timers को उनके सामान्य शेड्यूल पर चलाती है। कोई timer तुरंत चलाने के लिए dev server बंद करें और `yarn timer:30min`, `yarn timer:midnight`, या `yarn scheduled-tasks` उपयोग करें।
 :::
 
 ## संबंधित लेख
 
-- **[Database](./database.md)** -- Connection strings, schema scripts और डेटा एक्सेस पैटर्न
+- **[Database](./database.md)** -- साझा डायरेक्टरी, हर चर्च की एक फ़ाइल, स्कीमा में बदलाव, और डेटा एक्सेस पैटर्न
 - **[स्थानीय API सेटअप](./local-setup.md)** -- पूरी चरण-दर-चरण सेटअप गाइड
 - **[ApiHelper](../shared-libraries/api-helper.md)** -- साझा library जो `CustomBaseController` और auth middleware प्रदान करती है

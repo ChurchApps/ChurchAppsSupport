@@ -1,6 +1,6 @@
 ---
 title: "Implantação"
-description: "Descubra onde cada projeto da ChurchApps é implantado, desde APIs no AWS Lambda e aplicações web no S3 até builds móveis com Expo e o B1 Admin auto-hospedado no Railway ou Docker."
+description: "Descubra onde cada projeto da ChurchApps é implantado, desde APIs no AWS Lambda e aplicações web no S3 até builds móveis com Expo e o B1 Admin auto-hospedado com Docker."
 ---
 
 # Implantação
@@ -18,8 +18,8 @@ A ChurchApps usa diferentes estratégias de implantação conforme o tipo de pro
 | [APIs](./apis.md) | AWS Lambda | Template do CloudFormation + `deploy/deploy.mjs` (runtime Node.js 24.x) |
 | [Aplicações web](./web-apps.md) | S3 + CloudFront | Build estático, sincronização com S3, invalidação do CloudFront |
 | [Aplicativos móveis](./mobile.md) | Lojas de aplicativos | Expo EAS Build + atualizações OTA |
-| [Auto-hospedagem (Railway)](./railway-template.md) | Railway | Template de um clique: MySQL + Api + B1Admin + B1App |
-| [Auto-hospedagem (Docker)](./docker.md) | Qualquer host Docker | Instalador de uma linha; imagens GHCR pré-compiladas + Caddy, `./deploy/b1` para atualização/backup/reversão |
+| [Auto-hospedagem (Railway)](./railway-template.md) | Railway | Template de um clique. Ainda não utilizável para novas instalações até ser atualizado para SQLite |
+| [Auto-hospedagem (Docker)](./docker.md) | Omarchy ou Ubuntu 24.04 | Instalação com um comando, com SQLite, backups automáticos e `sudo b1 update` |
 | [Proxy Caddy para domínio personalizado](./caddy-proxy.md) | EC2 Windows (IP elástico `3.23.251.61`) | Caddyfile estático + serviço WinSW + sincronização agendada do mapa |
 | FreeShow | Download direto | Electron Builder (binários para várias plataformas) |
 
@@ -32,5 +32,5 @@ A ChurchApps usa diferentes estratégias de implantação conforme o tipo de pro
 | `prod` | Produção |
 
 :::info
-Cada ambiente tem seu próprio conjunto de endpoints de API, bancos de dados e configurações. As configurações específicas de cada ambiente são gerenciadas por arquivos `.env` localmente e pelo AWS SSM Parameter Store nos ambientes implantados.
+Cada ambiente tem seu próprio conjunto de endpoints de API, bancos de dados e configurações. Os ambientes implantados leem suas configurações do AWS SSM Parameter Store.
 :::

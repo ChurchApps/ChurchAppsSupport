@@ -63,6 +63,8 @@ POST /membership/users/login
 
 최상위 토큰은 없습니다. `userChurches`의 각 항목에는 그 교회 범위의 `jwt`가 들어 있으며, 이후 요청에 `Authorization: Bearer <jwt>`로 보냅니다. `user.jwt`는 사용자만 식별하며(교회와 권한 없음), `apis`의 각 항목은 교회 토큰과 같은 클레임에 `apiName`을 더한 자체 `jwt`를 가집니다. 모든 토큰은 2일 뒤에 만료됩니다. `user.jwt`는 만료 후에도 30일 동안 이 엔드포인트에 `jwt`로 다시 보내 새 응답을 받을 수 있습니다.
 
+로그인 중에 교회의 데이터를 읽을 수 없으면, 그 교회는 `userChurches`에서 제외되고 해당 ID는 `unavailableChurchIds`에 표시됩니다. 이 필드와 `incompleteChurchRoleLookup`(일부 역할 조회가 실패한 경우 `true`)은 문제가 있을 때만 나타납니다.
+
 이 예시는 간략화된 것입니다. 각 `church`에는 `archivedDate`, 주소 필드, 로고 설정을 담은 `settings` 배열도 있으며, 각 그룹에는 `tags`가, 각 권한에는 `contentId`가 있고, `apis`에는 빈 `permissions` 목록을 가진 `ReportingApi` 항목이 포함될 수 있습니다. 로그인에 실패하면 `401`과 `{ "errors": ["Login failed"] }`를 반환하며, 실패 시도가 너무 많으면 `429`를 반환합니다.
 
 ### 2단계 로그인 {#two-factor-sign-in}
@@ -117,7 +119,7 @@ Google과 Microsoft 로그인은 브라우저 리디렉션 흐름으로 동작�
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
 | GET | `/providers` | Public | — | 설정된 제공자 목록(예: `["google", "microsoft"]`) |
-| GET | `/authorize/:provider?returnUrl=` | Public | — | 로그인을 시작. 10분짜리 `sso_state` 쿠키를 설정하고, 제공자의 계정 선택 화면으로 리디렉션(302)함. `returnUrl`은 이후 브라우저가 도착할 곳. `b1.church` 또는 그 서브도메인의 `https` URL이거나, 서버가 `SSO_ALLOWED_ORIGINS`에 나열한 출처 또는 호스트여야 함. `localhost`는 개발 서버에서만 허용. 알 수 없거나 설정되지 않은 제공자이거나, 허용되지 않은 `returnUrl`이면 400 |
+| GET | `/authorize/:provider?returnUrl=` | Public | — | 로그인을 시작합니다. 10분짜리 `sso_state` 쿠키를 설정하고, 제공자의 계정 선택 화면으로 리디렉션(302)합니다. `returnUrl`은 이후 브라우저가 도착할 곳입니다. `b1.church` 또는 그 서브도메인의 `https` URL이거나, 정확히 `https://admin.freeplay.church` 또는 `https://lessons.church`인 URL(FreePlay Admin과 Lessons.church, 이들의 서브도메인은 허용되지 않음), 또는 서버가 `SSO_ALLOWED_ORIGINS`에 나열한 출처 또는 호스트여야 합니다. `localhost`는 개발 서버에서만 허용됩니다. 알 수 없거나 설정되지 않은 제공자이거나, 허용되지 않은 `returnUrl`이면 400 |
 | GET | `/callback/:provider?code=&state=` | Public | — | 제공자가 브라우저를 되돌려 보내는 곳이며, 클라이언트가 직접 호출하지는 않음. 서명된 `state`(10분 동안 유효)를 쿠키와 대조하고, 제공자의 ID 토큰을 검증하며, 제공자가 확인한 이메일 주소가 있어야 함. 그 이메일의 사용자를 찾거나 새로 만듦. 결과를 URL 프래그먼트에 담아 `returnUrl`로 리디렉션(302): `#jwt=`(10분 동안 유효한 사용자 토큰. `jwt`로서 `/membership/users/login`에 보냄), `#mfaToken=`(사용자가 2단계 로그인을 켰을 때의 질문), 또는 `#loginError=`(메시지). `state`가 잘못되었거나 만료되었으면 400 |
 
 ### 토큰 내용
@@ -132,6 +134,17 @@ Google과 Microsoft 로그인은 브라우저 리디렉션 흐름으로 동작�
 ### 교회 선택
 
 사용자는 여러 교회에 속할 수 있습니다. 로그인 응답에는 교회마다 `userChurches` 항목이 하나씩 있으며, 각 항목에는 그 교회의 권한과 자체 `jwt`가 있습니다. 교회를 바꾸려면 클라이언트가 그 교회 항목의 `jwt`를 보냅니다. 클라이언트가 직접 토큰을 만들지는 않습니다.
+
+교회가 많은 사용자는 클라이언트가 교회를 한 번에 하나씩 요청하면 로그인이 더 빨라집니다. `POST /membership/users/login` 또는 `POST /membership/users/loginWithCode`의 본문에 다음 선택 필드를 추가하세요:
+
+| 필드 | 설명 |
+|-------|-------------|
+| `churchMode` | `"selected"`이면 `churchId`에 대해서만 권한과 토큰을 불러옵니다 |
+| `churchId` | 로그인할 교회입니다. 교회 선택 목록만 받으려면 생략하세요 |
+
+사용자의 다른 교회는 `deferred: true`와 함께 돌아오며, 교회의 `id`, `name`, `subDomain`만 포함되고, `apis` 목록은 비어 있으며, `jwt`는 없습니다. 항목을 사용하기 전에 항상 `deferred`를 확인하세요. 사용자가 그런 교회 중 하나를 선택하면, `user.jwt`를 `jwt`로, `churchMode: "selected"`와 해당 교회의 `churchId`와 함께 다시 보내세요. 사용자가 속하지 않은 교회를 요청해도 사용자가 그 교회에 추가되지는 않습니다.
+
+`churchMode`를 보내지 않으면 모든 교회가 이전과 같이 불러와집니다.
 
 ## 사용자 등록 {#user-registration}
 
@@ -153,7 +166,7 @@ POST /membership/users/register
 }
 ```
 
-무작위로 만든 임시 비밀번호로 사용자를 만들고, 15분 동안 유효한 6자리 인증 코드를 이메일로 보냅니다. 클라이언트는 그 코드를 `POST /membership/users/verifyCode`에 보내 `authGuid`를 받은 뒤, `setPasswordGuid`로 비밀번호를 설정합니다([비밀번호 관리](#password-management) 참고). 응답은 새 사용자와 `mailConfigured`입니다. 서버에 이메일이 설정되지 않았으면 코드가 보내지지 않습니다. 응답에는 `mailConfigured: false`가 담기며, 바로 쓸 수 있는 15분짜리 `authGuid`가 포함됩니다. 이미 계정이 있는 주소는 400 `user already exists`를 반환합니다. 새 인스턴스에서 처음 등록된 사용자에게는 서버 관리자 권한이 자동으로 부여됩니다.
+무작위 임시 비밀번호로 사용자를 만들고, 15분 동안 유효한 6자리 인증 코드를 이메일로 보냅니다. 클라이언트는 그 코드를 `POST /membership/users/verifyCode`에 전달해 `authGuid`를 받고, `setPasswordGuid`로 비밀번호를 설정합니다([비밀번호 관리](#password-management) 참고). 응답은 새 사용자와 `mailConfigured`입니다. 서버에 이메일이 설정되지 않았으면 코드가 보내지지 않으며, 응답에는 `mailConfigured: false`가 담기고 바로 쓸 수 있는 15분짜리 `authGuid`가 포함됩니다. 이미 계정이 있는 주소는 400 `user already exists`를 반환합니다. 등록은 서버 관리자 권한을 부여하지 않습니다. 자체 호스팅 서버라면 소유자가 [호스트에서 직접 부여](../../deployment/docker.md#grant-server-admin-access)합니다.
 
 선택 사항인 봇 차단 필드 하나를 받습니다. `fillMs`는 양식이 열려 있었던 시간(밀리초)입니다. `fillMs`가 숫자이고 2,000 미만이면 계정은 만들어지지 않지만, 엔드포인트는 봇이 거부되었음을 알 수 없도록 평소와 같은 `200`을 여전히 반환합니다. 이 필드를 보내지 않는 클라이언트는 평소처럼 등록됩니다. 허니팟 필드는 없으며, `website` 값은 무시됩니다.
 
@@ -257,7 +270,7 @@ public async save(req: express.Request<{}, {}, Campus[]>, res: express.Response)
 
 ### 서버 관리자 {#server-admin}
 
-`Server.Admin` 권한은 모든 교회에 대한 전체 접근 권한을 부여합니다. 이 권한은 처음 등록된 사용자에게 할당되며, 서버 관리자 역할을 통해 다른 사용자에게도 부여할 수 있습니다.
+`Server.Admin` 권한은 모든 교회에 대한 전체 접근 권한을 부여합니다. 이 권한은 서버 관리자 역할의 구성원 자격에서 나옵니다. 자체 호스팅 서버에서는 소유자가 [호스트에서 직접 부여](../../deployment/docker.md#grant-server-admin-access)합니다.
 
 ## 서버 관리자 사용자 도구 {#server-admin-user-tools}
 

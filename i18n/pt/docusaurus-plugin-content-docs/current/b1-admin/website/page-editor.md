@@ -42,7 +42,7 @@ Clique em **Adicionar conteúdo** para abrir o painel **Adicionar elementos** à
 
 **Ajuda** abre **Noções básicas do editor de páginas**, um cartão curto com dicas para adicionar, editar e reorganizar conteúdo, desfazer e histórico, e os atalhos de teclado, além de um link **Documentação completa** para este site.
 
-O editor precisa de uma tela com pelo menos cerca de 880 pixels de largura. Em um celular, você verá uma mensagem pedindo que abra a página em um tablet ou computador.
+Você também pode editar em um celular ou outra tela estreita (com cerca de 900 pixels de largura ou menos). Ali a página sempre aparece no layout de celular (a alternância de visualização **Desktop**/**Mobile** fica oculta), a barra de ferramentas quebra em mais de uma linha, e a barra de cada seção permanece visível em vez de aparecer ao passar o mouse. O painel **Adicionar elementos** e o painel de configurações ocupam a tela inteira enquanto estão abertos; escolher um item em **Adicionar elementos** fecha o painel para que você veja a página de novo, e **Esc** também o fecha.
 
 :::info
 O editor sempre é exibido no modo claro, independentemente da configuração de tema do seu B1 Admin, e usa as fontes de títulos e do corpo que você escolheu em [Aparência](./appearance.md). Isso garante que a prévia corresponda exatamente a como a sua página aparecerá para os visitantes do site.

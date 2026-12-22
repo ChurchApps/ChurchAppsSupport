@@ -38,7 +38,7 @@ Prieš pradedant sekti lankomumą, B1 Admin reikia nurodyti jūsų bažnyčios f
 3. Spustelėkite **Tvarkyti filialus** (viršutiniame dešiniajame **Pamaldų struktūros** skydelio kampe). Tai nukreips jus į **Nustatymai → Filialai**. Spustelėkite **Pridėti filialą**, įveskite savo vietos pavadinimą (adresas ir laiko juosta neprivalomi) ir spustelėkite **Išsaugoti**.
 4. Grįžkite į **Žmonės → Lankomumas** ir spustelėkite **Sąranka**. Jūsų filialas dabar rodomas sąrankos lentelėje.
 5. Spustelėkite **+ mygtuką stulpelyje Pamaldos** po savo filialu. Įveskite pamaldų pavadinimą, pavyzdžiui, „Sekmadienio pamaldos“, ir spustelėkite **Išsaugoti**.
-6. Spustelėkite **+ mygtuką stulpelyje Laikas** po pamaldomis. Įveskite **pamaldų laiko** pavadinimą, pavyzdžiui, „9:00“, neprivalomai užpildykite [registracijos tvarkaraštį](#registracijos-tvarkaraščio-nustatymas) ir spustelėkite **Išsaugoti**. Pakartokite kiekvienam pamaldų laikui.
+6. Spustelėkite **+ mygtuką stulpelyje Laikas** po pamaldomis. Įveskite **pamaldų laiko** pavadinimą, pavyzdžiui, „9:00“, neprivalomai užpildykite [registracijos tvarkaraštį](#setting-a-check-in-schedule) ir spustelėkite **Išsaugoti**. Pakartokite kiekvienam pamaldų laikui.
 7. Norėdami susieti grupę su pamaldų laiku, atidarykite grupę iš **Žmonės > Grupės**, spustelėkite **Redaguoti** ir naudokite **Pridėti pamaldų laiką** -- žr. kitą skyrių.
 
 ### Lankomumo sekimo įjungimas grupei
@@ -58,7 +58,7 @@ Jei ankstesniame žingsnyje grupę priskyrėte pamaldų laikui, grupės redagavi
 Jei grupė renkasi ne per įprastas pamaldas -- pavyzdžiui, vidursavaitės mažoji grupė, kuri seka savo lankomumą --, galite palikti ją kaip neplanuotą grupę. Ji vis tiek bus rodoma **Grupių lankomumo** ataskaitoje.
 :::
 
-## Registracijos tvarkaraščio nustatymas
+## Registracijos tvarkaraščio nustatymas {#setting-a-check-in-schedule}
 
 Kiekvienam pamaldų laikui galima nustatyti neprivalomą registracijos tvarkaraštį, kad [savarankiška registracija](check-in.md) kiekvieną savaitę atsidarytų ir užsidarytų automatiškai. Be tvarkaraščio registracija tam pamaldų laikui visada prieinama (jei kambarys nėra uždarytas dėl kitų priežasčių, pavyzdžiui, yra pilnas).
 

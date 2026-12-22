@@ -39,7 +39,7 @@ Redigeringsverktøyet **Navigasjonsstil** har to kort: **Topptekst (solid)** og 
 
 ## Konfigurere solid navigasjon {#configuring-solid-navigation}
 
-Solid navigasjon vises med en bakgrunnsfarge bak navigasjonslinjen. Disse innstillingene finnes i kortet **Topptekst (solid)**. Hver farge er valgfri: så lenge bryteren **Overstyr** er av, beholder navigasjonen nettstedets vanlige farger. Du kan tilpasse:
+Solid navigasjon vises med en bakgrunnsfarge bak navigasjonslinjen. Disse innstillingene finnes i kortet **Topptekst (solid)**. Hver farge er valgfri: så lenge bryteren **Overstyr** er av, beholder navigasjonen nettstedets vanlige farger. En farge du slår på her, har prioritet over menystilen som en [nettsidesamling](./site-templates.md#website-collections) legger til i Custom CSS, inkludert menyikonet, logoteksten og innloggingslenken. Du kan tilpasse:
 
 ### Bakgrunnsfarge {#background-color}
 

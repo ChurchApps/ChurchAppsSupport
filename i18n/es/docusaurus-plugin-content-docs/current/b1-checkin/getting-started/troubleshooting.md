@@ -14,7 +14,9 @@ La mayoría de los problemas del kiosco se deben a una de tres cosas: la tableta
 
 ## El kiosco necesita una conexión a internet
 
-B1 Church Checkin se comunica con los servidores de ChurchApps en cada paso: cargar los servicios, buscar familias, guardar los registros de entrada y enviar mensajes de texto a los padres. **No** pone en cola los registros de entrada cuando no hay conexión. Si el Wi-Fi se cae durante el servicio, las familias no pueden registrarse hasta que vuelva, y nada de lo que tocaron durante la interrupción se registra.
+B1 Church Checkin se comunica con los servidores de ChurchApps en cada paso: cargar los servicios, buscar familias, guardar los registros de entrada y registrar las recogidas. **No** pone en cola los registros de entrada cuando no hay conexión. Si el Wi-Fi se cae durante el servicio, las familias no pueden registrarse hasta que vuelva, y nada de lo que tocaron durante la interrupción se registra. Una estación de Registro asistido puede llevar una [lista de espera](#keeping-a-waiting-list-during-an-outage) para que el personal sepa a quién registrar cuando vuelva la conexión.
+
+El kiosco solo muestra **¡Todo listo!** e imprime etiquetas después de que el servidor confirma el registro, así que una familia nunca se va con etiquetas de un registro que no se guardó.
 
 Lo que el kiosco guarda en la tableta para poder recuperarse con elegancia:
 
@@ -23,6 +25,20 @@ Lo que el kiosco guarda en la tableta para poder recuperarse con elegancia:
 - Las **plantillas de etiquetas** descargadas más recientemente, para que las etiquetas sigan imprimiéndose con su diseño si la descarga de la plantilla falla en una carga determinada.
 
 Si la tableta arranca sin conexión, la pantalla de inicio no puede iniciar sesión y recurre a la pantalla de inicio de sesión. Restaure la conexión y vuelva a abrir la aplicación en lugar de escribir la contraseña otra vez; el inicio de sesión guardado sigue en la tableta.
+
+### Mantener una lista de espera durante una interrupción {#keeping-a-waiting-list-during-an-outage}
+
+En una estación de [Registro asistido](./admin-settings.md#self-service-and-manned-stations), la pantalla de búsqueda tiene un botón **Lista de llegadas** que también muestra si el kiosco puede comunicarse con el servidor. Cuando el kiosco no puede comunicarse con el servidor, el botón dice **Sin conexión**; cuando el servidor vuelve a responder, dice **Conectado**. Cuando hay familias esperando, muestra el número, por ejemplo **Sin conexión · 3 en espera**.
+
+1. Mantenga la tableta con sesión iniciada abierta y los niños con sus tutores.
+2. Toque **Lista de llegadas**. Se abre la ventana **Esperando registro**.
+3. Escriba los **últimos cuatro dígitos del teléfono** de cada familia que llega y toque **Agregar a la lista de espera**. La lista muestra la hora de cada entrada y la hora en que vence.
+4. Cuando el kiosco muestre **Conectado**, toque **Buscar** en una entrada. El kiosco hace una búsqueda por teléfono con esos dígitos. Compruebe que tiene el hogar correcto y si alguien ya está registrado, y luego registre a esas personas como de costumbre.
+5. Toque **Quitar** en la entrada cuando la familia esté registrada.
+
+La lista de espera es solo un recordatorio. No registra a nadie, no imprime etiquetas ni códigos de recogida, y no permite registrar salidas. Solo guarda los últimos cuatro dígitos del teléfono, en esta tableta, durante hasta dos horas, y admite hasta 50 entradas. Varias familias pueden compartir los mismos últimos cuatro dígitos, así que confirme siempre el hogar. Si la lista no se puede guardar, la ventana dice **No se pudo actualizar la lista. Revise el almacenamiento del dispositivo o use una lista en papel.**
+
+Si la estación se reinicia, vuelva a conectarse, inicie sesión en la misma tableta con la misma cuenta del personal y seleccione la iglesia. En la pantalla de servicios, un servicio con entradas muestra **Reanudar lista de espera** con el número; elíjalo y abra de nuevo la **Lista de llegadas**. Cerrar sesión borra la lista de espera de todos los servicios, así que termínela antes. Cambiar la estación a Autoregistro oculta la lista.
 
 ## Mensajes de arranque
 
@@ -44,15 +60,16 @@ La pantalla de inicio informa lo que está haciendo: **Inicializando...**, **Bus
 | **No se encontraron miembros del hogar** | Hogar | El hogar de la persona se cargó vacío. Revise el hogar de la persona en B1 Admin. |
 | **No hay grupos disponibles para este horario** | Seleccionar grupo | No hay grupos vinculados a ese horario de servicio. Consulte [configuración de asistencia](../../b1-admin/attendance/setup.md). |
 | **Todavía no se puede registrar la entrada** | Registro completado | Un salón está lleno, cerrado, con pocos voluntarios, o su ventana se cerró. Toque **Cambiar salones** y elija otro. Consulte [Salones llenos y proporciones de voluntarios](../check-in/completing-checkin.md#full-rooms-and-volunteer-ratios). |
-| **Algo no se completó: por favor consulte a un voluntario.** | Registro completado | El registro de entrada o la impresión de la etiqueta falló, normalmente porque se cayó la conexión. El kiosco regresa a la pantalla de búsqueda; busque a la familia de nuevo y registre su entrada una vez más. Quien sí quedó guardado ve **Ya registrado**. |
+| **Registro no confirmado** | Registro completado | El kiosco no pudo confirmar el registro con el servidor, normalmente porque se cayó la conexión. No se imprime ninguna etiqueta. Mantenga a los niños con la familia, toque **Volver a la búsqueda**, busque de nuevo a la familia y compruebe si alguien ya aparece como **Ya registrado** antes de registrarlo otra vez. Consulte [Si algo sale mal](../check-in/completing-checkin.md#if-something-goes-wrong). |
+| **Las etiquetas necesitan atención** | Después del registro, reimpresión o impresión de prueba | El registro se guardó, pero no se pudieron enviar las etiquetas a la impresora. Revise la impresora y toque **Reintentar impresión** (esto envía el juego completo de nuevo, así que algunas etiquetas pueden imprimirse dos veces) o **Continuar sin imprimir**. En un navegador web dice que la impresión requiere una estación nativa. |
 | **No se pudo agregar al invitado. Por favor intente de nuevo.** | Agregar invitado | No se pudo guardar el registro de la persona. Revise la conexión y toque **Agregar invitado** de nuevo. |
 | **No hay registros de entrada activos que coincidan con ese código.** | Escanear / Registrar salida | El código no se encontró entre los registros de entrada activos de hoy. Consulte [Escanear un código de registro de entrada desde el teléfono](../check-in/scanning-codes.md). |
-| **No hay proveedor de SMS configurado** | Llamar a un padre / Difusión de emergencia | La iglesia no tiene conectado ningún proveedor de mensajes de texto. Consulte [Llamar a un padre y difusión de emergencia](../../b1-admin/attendance/checkin-safety.md#page-a-parent-and-emergency-broadcast). |
+| **Falló el registro. Revise la conexión y el permiso Editar configuración.** | Registrar estación | El kiosco no pudo registrarse como estación administrada. La cuenta con sesión iniciada necesita **Editar configuración de la iglesia**. Consulte [Registrar una estación administrada](./admin-settings.md#registering-a-managed-station). |
 
 ## Las etiquetas no se imprimen {#labels-are-not-printing}
 
-1. Mire el **punto de estado de la impresora** en el borde derecho del encabezado. Verde significa que la impresora informó que está lista, rojo significa que informó un error, y ámbar significa que todavía no ha respondido. Si no hay ningún punto, significa que en esta tableta está seleccionada **Sin impresora**.
-2. Abra la [configuración de la impresora](./printer-setup.md) (toque el punto, o **Cambiar impresora** en la [Configuración de administrador](./admin-settings.md)) y toque **Imprimir prueba**. Una etiqueta de prueba debería imprimirse en unos segundos.
+1. Mire el **estado de la impresora** en el borde derecho del encabezado, por ejemplo **Última impresión correcta**, **No detectada** o **Error de impresión**. **Sin impresora** significa que en esta tableta no hay ninguna impresora seleccionada. Consulte [Estado de la impresora en el encabezado](./printer-setup.md#the-printer-status-dot).
+2. Abra la [configuración de la impresora](./printer-setup.md) (toque el estado de la impresora, o **Cambiar impresora** en la [Configuración de administrador](./admin-settings.md)) y toque **Imprimir prueba**, o use **Imprimir etiqueta de prueba** en el [Diagnóstico de la estación](./admin-settings.md#station-diagnostics). Una etiqueta de prueba debería imprimirse en unos segundos.
 3. Si la prueba falla:
    - Confirme que la impresora esté encendida y en la **misma red Wi-Fi** que la tableta. El kiosco imprime por red, no por USB ni Bluetooth.
    - Toque **Buscar de nuevo**. Si no se encuentra la impresora, [ingrésela por dirección IP](./printer-setup.md#entering-a-printer-by-ip-address). Las impresoras que reciben una dirección nueva del router cada vez que se encienden dejarán de imprimir hasta que se vuelvan a seleccionar, así que asígnele a la impresora una dirección reservada.
@@ -60,7 +77,7 @@ La pantalla de inicio informa lo que está haciendo: **Inicializando...**, **Bus
    - Después de cambiar la selección, toque **Guardar y reiniciar**.
 4. Expanda **Diagnóstico** en la parte inferior de la configuración de la impresora para ver el registro de la impresora. Registra cada trabajo de impresión, cuántas etiquetas se produjeron y cualquier error que devolvió el controlador de la impresora. Toque **Compartir** para enviar el registro a su contacto de soporte, o **Borrar** para empezar de nuevo.
 
-Si el registro de entrada terminó pero no salió ninguna etiqueta y la familia ya se fue, una [estación atendida](../check-in/checking-out.md#reprinting-labels) puede reimprimir sus etiquetas desde la pantalla de salida usando el código de seguridad.
+Si el registro terminó pero no salió ninguna etiqueta y la familia ya se fue, una [estación de Registro asistido o de Solo salida](../check-in/checking-out.md#reprinting-labels) puede reimprimir sus etiquetas desde la pantalla de salida usando el código de seguridad.
 
 Si un registro de entrada no produjo **ninguna etiqueta** pero la impresora funciona, probablemente los grupos elegidos no tienen activado **Imprimir gafete** ni **Recogida de padres**. En ese caso, un escaneo de registro desde el teléfono dice **¡Registro completado! No se necesitan etiquetas.** Consulte [Impresión de etiquetas](../check-in/completing-checkin.md#label-printing).
 
@@ -68,11 +85,15 @@ Si un registro de entrada no produjo **ninguna etiqueta** pero la impresora func
 
 El escáner necesita acceso a la cámara. La primera vez que se abre, la tableta pide permiso; toque **Permitir**. Si el kiosco muestra **Se necesita acceso a la cámara para escanear códigos de registro de entrada.**, toque **Permitir cámara**. Si ese botón no aparece, el permiso se denegó de forma permanente: abra la configuración del sistema de la tableta, busque la aplicación B1 Checkin y permita la cámara allí.
 
-Si la cámara apunta en la dirección equivocada, toque el botón de **girar** en la esquina de la vista de la cámara. El escáner de búsqueda empieza con la cámara **frontal** (para una tableta que mira a la familia); el escáner de salida empieza con la cámara **trasera**.
+Si la cámara apunta en la dirección equivocada, toque el botón **girar** en la esquina de la vista de la cámara. Tanto el escáner de búsqueda como el de salida empiezan con la cámara elegida en **Cámara del escáner** en la [Configuración de administrador](./admin-settings.md#the-admin-settings-options) -- **Frontal** por defecto, para una tableta que mira a la familia. Para comprobar la cámara antes de un servicio, use **Probar cámara** en el [Diagnóstico de la estación](./admin-settings.md#station-diagnostics).
 
 ## PIN del kiosco olvidado
 
 No hay forma de restablecer el PIN dentro de la aplicación. Borre los datos de la aplicación o desinstálela y vuelva a instalarla, luego [inicie sesión](./logging-in.md) y configúrela de nuevo. Consulte [Proteger el kiosco con un PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin).
+
+## Una estación registrada cerró su sesión sola {#a-registered-station-signed-itself-out}
+
+Una [estación administrada](./admin-settings.md#registering-a-managed-station) regresa a la pantalla de inicio de sesión cuando su registro se ha revocado en B1 Admin, en **Registro en vivo > Estaciones**. Inicie sesión con una cuenta del personal y registre la tableta de nuevo si debe seguir funcionando. Si su modo cambió por sí solo, alguien lo cambió en la pestaña **Estaciones**; la estación cambia en unos 15 segundos.
 
 ## El kiosco muestra el servicio, la iglesia o la marca equivocados
 

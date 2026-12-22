@@ -13,7 +13,7 @@ Lessons.church bietet Tools, um Ihren Freiwilligen zu helfen, jede Lektion mit Z
 
 ## Presenter-Modus
 
-Wenn es Zeit zum Unterrichten ist, klicken Sie bei einer beliebigen Lektion auf **Lektion starten**. Der Presenter-Modus spielt die Videos und Folien der Lektion im Vollbild ab, nacheinander und in der Reihenfolge der Lektion. Sie blättern mit den Pfeiltasten oder den Pfeilen auf dem Bildschirm. Für einen freihändig betriebenen Fernseher im Gruppenraum spielt die App [FreePlay](https://freeplay.church) die geplante Lektion automatisch ab.
+Wenn es Zeit zum Unterrichten ist, klicken Sie bei einer beliebigen Lektion auf **Im Browser abspielen**. Der Presenter-Modus spielt die Videos und Folien der Lektion im Vollbild ab, nacheinander und in der Reihenfolge der Lektion. Sie blättern mit den Pfeiltasten oder den Pfeilen auf dem Bildschirm. Für einen freihändig betriebenen Fernseher im Gruppenraum spielt die App [FreePlay](https://freeplay.church) die geplante Lektion automatisch ab.
 
 ## Unterricht über die B1-App
 
@@ -33,7 +33,7 @@ Ein typischer Ablauf am Sonntagmorgen könnte so aussehen:
 
 1. Laden Sie das Paket herunter und drucken Sie Arbeitsblätter oder Malvorlagen früher in der Woche aus.
 2. Teilen Sie den Link zur Lektion oder die Seite mit den kommenden Lektionen des Gruppenraums mit Ihrem Team, damit es die Rollen prüfen kann.
-3. Öffnen Sie die Lektion am Computer oder Fernseher des Gruppenraums und klicken Sie auf **Lektion starten**, wenn das erste Video an der Reihe ist.
+3. Öffnen Sie die Lektion am Computer oder Fernseher des Gruppenraums und klicken Sie auf **Im Browser abspielen**, wenn das erste Video an der Reihe ist.
 4. Gehen Sie die Lektion durch, während die Helfenden in der B1-App oder auf einem gedruckten Skript mitlesen.
 
 :::tip

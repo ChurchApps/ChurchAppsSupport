@@ -31,14 +31,13 @@ The protocol has three pieces:
 2. **Connection rows** (`POST /messaging/connections`) recorded in the `connections` table — these mark a `(socketId, churchId, conversationId)` tuple as a subscriber to a room.
 3. **Server-side fan-out** by `DeliveryHelper.sendConversationMessages()` — when a message is saved (`POST /messaging/messages/send`), the server reads the matching connection rows and pushes a typed payload to each open socket.
 
-There is no Socket.IO, no long-polling fallback, and no separate microservice. The WebSocket runs in the same process as the REST API (`web` Lambda for HTTP, `socket` Lambda for WebSocket in AWS; one combined process locally and on Railway).
+There is no Socket.IO, no long-polling fallback, and no separate microservice. The WebSocket runs in the same process as the REST API (`web` Lambda for HTTP, `socket` Lambda for WebSocket in AWS; one combined process locally and on self-hosted servers).
 
 ## Ports and transport
 
 | Environment | HTTP | WebSocket |
 |-------------|------|-----------|
-| Local dev   | `8084` | `ws://localhost:8087` (separate `WebSocketServer`) |
-| Railway / Docker / single-port hosts (`RAILWAY_ENVIRONMENT` or `SELF_HOSTED` set) | shared | shared HTTP server (`SocketHelper.attachToServer()`) |
+| Local dev, Docker, and other self-hosted servers (`SELF_HOSTED` set) | `8084` | same port, on the shared HTTP server (`SocketHelper.attachToServer()`) |
 | AWS Lambda  | API Gateway HTTP | API Gateway WebSocket (`$connect` / `$disconnect` / `$default` routes) |
 
 The transport selector is the `deliveryProvider` config:

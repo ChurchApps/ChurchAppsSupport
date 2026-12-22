@@ -33,10 +33,18 @@ Recording donations in B1 Admin is done through the Batches system. You create a
 
 1. On the batch detail page, the donation entry panel appears beside the donations list. Under **Select Person or Anonymous**, type the donor's name in the search field to find them, or click **Anonymous**. (Clicking **Add Donation** at the top of the page jumps to this panel.)
 2. After selecting a person, the entry form shows fields for **Date** (starting on the batch date), **Method** (Check, Cash, Card, or In-Kind), **Fund** (shown when your church has more than one fund), **Memo (prints on statement)**, **Notes (internal)**, **Amount**, and **Check #** (or **Last 4 digits** for card gifts, or **Item** to describe an in-kind gift; cash gifts have no detail field). Click **Change** next to the donor's name to pick someone else.
-3. Fill in the details and click **Add Donation** (or press Enter). If the amount is empty or zero, the form asks you to enter an amount greater than zero instead of saving.
+3. Fill in the details and click **Add Donation** (or press Enter). If the amount is empty or zero, the form asks you to enter an amount greater than zero instead of saving. The one exception is an [in-kind gift](#in-kind-gifts), which can be saved without an amount.
 4. The donation is added to the donations list, and the form resets so you can enter the next one. The date, method, fund, memo, and notes stay as you set them, so a stack of similar checks only needs the donor, amount, and check number.
 
 The first gift you enter starts on the batch date. If you change the date, the next gift starts on the date you used, whether you enter it in the quick entry panel or the full donation editor, until you leave the batch.
+
+### In-Kind Gifts Without an Amount {#in-kind-gifts}
+
+When someone gives an item instead of money, such as a piano or a car, you don't have to put a value on it. Set the **Method** to **In-Kind**, describe the gift in the **Item** box, and leave the amount empty. This works in the entry panel, the full donation editor, and **Log a gift**. If both the item and the amount are empty, the form asks you to "Describe the item, or enter an amount."
+
+On the donor's [giving statement](giving-statements.md#in-kind-gifts) the gift prints as "In-Kind - Upright piano" with an empty amount, and it adds nothing to their totals. Your own batch and gift lists show it as $0.00. If you do enter an amount, the gift is recorded and totaled like any other.
+
+To take an estimate off a gift you already entered, click **Edit** on the gift, make sure the **Item** box is filled in, clear the amount, and click **Save**.
 
 ### Adding a Donor Who Isn't in the Database Yet
 
@@ -66,7 +74,7 @@ If your donations are already in a spreadsheet -- for example, an export from an
 
 1. Open the batch and click **Import CSV** at the top of the page. (The button appears when you can change the batch and your church has at least one [fund](funds.md).)
 2. Click **Choose CSV File** and pick your file. The file needs a header row, and the columns can be in any order:
-   - **Amount** (required; `Total` also works) -- Currency symbols and commas are ignored, so `$1,250.00` is fine. The amount must be greater than zero.
+   - **Amount** (required; `Total` also works) -- Currency symbols and commas are ignored, so `$1,250.00` is fine. The amount must be greater than zero, including for in-kind gifts.
    - **Date** -- Use a format like `2026-10-25` or `10/25/2026`. If it is blank, the batch date is used.
    - **Fund** -- The fund's name, matched without regard to capitalization. If it is blank, your first fund is used.
    - **Method** -- **Check**, **Cash**, **Card**, or **In-Kind**. If it is blank, **Check** is used.
@@ -80,14 +88,14 @@ If your donations are already in a spreadsheet -- for example, an export from an
 4. Click **Import** (the button shows how many rows will be imported). The donations are added to the batch.
 
 :::tip
-After importing, use **Edit** on any anonymous donation to pick the right person. The "Imported as:" note tells you who the file said it was from.
+After importing, use **Edit** on any anonymous donation to pick the right person. The "Imported as:" note tells you who the file said it was from. Choosing the person also starts any **Donation · Created** [workflow trigger](../serving/workflows.md#triggers) for that gift, which an anonymous gift cannot do.
 :::
 
 ## Logging a Gift from a Person's Record
 
 To record a single gift without opening a batch, open the donor's record in **People** and click **Log a gift** (in the giving summary, or on the person's giving view).
 
-1. Set the **Date** and **Amount**.
+1. Set the **Date** and **Amount**. (An [in-kind gift](#in-kind-gifts) can be saved without an amount.)
 2. Choose the **Fund** and **Method** (Check, Cash, Card, or In-Kind), and enter the **Check #**, **Last 4 digits**, or **Item** (for in-kind gifts) if needed.
 3. Optionally add **Notes**, then click **Save**.
 
@@ -97,9 +105,9 @@ The gift is saved to the batch for that date. If no batch exists for that date y
 
 Sometimes a single donor gives to more than one fund in one transaction. To handle this:
 
-1. Below the entry panel, click the **full donation editor** link (or click **Edit** on an existing donation row). A new gift starts on the batch date, or on the date of the last gift you entered if you changed it.
+1. Below the entry panel, click the **full donation editor** link (or click **Edit** on an existing donation row). The donor you chose and anything you already typed in the entry panel (amount, fund, method, check number, memo, and notes) carry over to the editor. A new gift starts on the batch date, or on the date of the last gift you entered if you changed it.
 2. In the full editor, enter an amount and fund, then click **Add More** to add another fund and amount. The total is calculated from the individual fund amounts.
-3. Click **Save**. A gift with no amount in any fund is not saved; the editor asks for an amount greater than zero.
+3. Click **Save**. A gift with no amount in any fund is not saved, unless it is an [in-kind gift](#in-kind-gifts); the editor asks for an amount greater than zero.
 
 :::info
 Splitting donations across funds is common when a donor writes a single check designated for multiple purposes, such as General Fund and Missions.

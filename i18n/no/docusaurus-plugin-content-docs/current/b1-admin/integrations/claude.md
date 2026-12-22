@@ -45,7 +45,8 @@ Fungerer på Claude-nettstedet, Claude-skrivebordsappen og Claude-appen for tele
 
 1. Klikk **Koble til**. En påloggingsside for B1 åpnes.
 2. Logg inn med B1-kontoen din. Hvis du tilhører mer enn én menighet, kontroller at siden nevner riktig menighet ("Vil du gi tilgang til følgende data fra *din menighet*…").
-3. B1 viser hva Claude ber om (**Alt B1-kontoen din har tilgang til**), melder at appen registrerte seg selv i B1, og bekrefter at du sendes tilbake til **claude.ai**. Klikk **Tillat**.
+3. B1 viser hva Claude ber om (**Alle tillatelsene dine i denne menigheten**), melder at appen registrerte seg selv i B1, og bekrefter at du sendes tilbake til **claude.ai**. Klikk **Tillat**.
+   Hvis du er server-administrator i ChurchApps, ser du også et avkrysningsfelt **Grant full server admin access**. La det stå umerket med mindre du vil at Claude skal utføre handlinger for hele serveren, inkludert endringer som påvirker andre menigheter. Når det er krysset av, fornyes Claudes tilgang hvert 15. minutt, og den stopper så snart du ikke lenger er server-administrator.
 
 Du er tilbake i Claude, og B1 vises som tilkoblet.
 
@@ -160,7 +161,7 @@ Start Claude Desktop på nytt. Koblingsmenyen i chat-feltet viser `b1` med verkt
 
 #### Claude.ai (web) -- egendefinert kobling
 
-Se **Alternativ 1** ovenfor. Koblingen bruker OAuth 2.1: Claude finner B1s autorisasjonsserver fra `https://api.churchapps.org/.well-known/oauth-protected-resource`, registrerer seg selv med Dynamic Client Registration, og logger inn med PKCE. På Team- og Enterprise-planer må kanskje en eier legge til koblingen for organisasjonen først. Claude ber ikke om bestemte omfang, så samtykkesiden tilbyr alt den innloggede B1-kontoen har tilgang til. Trekk tilbake under **Innstillinger → Utvikler → Tilkoblede apper** i B1 Admin.
+Se **Alternativ 1** ovenfor. Koblingen bruker OAuth 2.1: Claude finner B1s autorisasjonsserver fra `https://api.churchapps.org/.well-known/oauth-protected-resource`, registrerer seg selv med Dynamic Client Registration, og logger inn med PKCE. På Team- og Enterprise-planer må kanskje en eier legge til koblingen for organisasjonen først. Claude ber ikke om bestemte omfang, så samtykkesiden viser alle tillatelsene til den innloggede brukeren i den menigheten. Tilgang for hele serveren (**Server.Admin**) inkluderes aldri med mindre en server-administrator krysser av for **Grant full server admin access** på samtykkesiden – se [Delegering av server-administrator](/docs/developer/api/connected-apps#server-admin-delegation). Trekk tilbake under **Innstillinger → Utvikler → Tilkoblede apper** i B1 Admin.
 
 ### Slik fungerer det
 

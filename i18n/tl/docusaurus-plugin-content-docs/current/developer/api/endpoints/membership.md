@@ -576,16 +576,13 @@ Batayang path: `/membership/gdpr`
 
 Batayang path: `/membership/serverHealth`
 
-Diagnostics para sa nagpapatakbo ng server, ginagamit ng server admin page. Kailangan ng bawat route ang Server.Admin permission, na hindi ibinibigay ng alinmang church role o API key scope. Ang `:module` ay isa sa `membership`, `attendance`, `content`, `giving`, `messaging`, `doing`, o `commons`; ang iba ay nagbabalik ng 400.
+Diagnostics para sa nagpapatakbo ng server, ginagamit ng server admin page. Kailangan ng bawat route ang Server.Admin permission, na hindi ibinibigay ng alinmang church role o API key scope.
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Server.Admin | Checklist ng configuration: `{ environment, groups }`, kung saan ang bawat grupo ay naglilista ng mga item bilang `{ key, label, configured, detail }`. Sinasabi nito kung naroon ang bawat setting (mga secret, mail, storage, third-party key, module URL, database connection) at hindi kailanman ibinabalik ang value ng secret. Ang `detail` ay naglalaman lamang ng mga pangalang hindi secret, gaya ng environment, mail system, at file store |
 | GET | `/jobs` | JWT | Server.Admin | Estado ng scheduled job: `{ latest, recentFailures }`, ang pinakabagong takbo ng bawat job at ang 25 pinakabagong nabigong takbo |
-| GET | `/migrations` | JWT | Server.Admin | Estado ng database migration: `{ environment, modules }`, na may isang entry bawat module na naglalaman ng `applied` (bilang), `pending` (mga pangalan), `lastApplied`, at `noHistory` |
-| GET | `/migrations/:module/detect?rerun=` | JWT | Server.Admin | Read-only. Para sa module na walang kasaysayan ng migration, tinutukoy kung aling mga migration ang naipakita na ng live schema nito at nagbabalik ng `{ module, migrations, suggested, blocked }`. Ang `rerun` ay opsyonal na listahang pinaghihiwalay ng kuwit ng mga bahagyang naipatupad na migration na ipapatakbo muli sa halip na itala |
-| POST | `/migrations/:module/run` | JWT | Server.Admin | Ipatupad ang mga nakabinbing migration ng isang module, pinakamatanda muna, at huminto sa unang pagkabigo. Nagbabalik ng `{ module, applied, failed, error, status }`. Tinatanggihan ang module na walang kasaysayan ng migration: walang tatakbo at ipapaliwanag ng `error` kung bakit |
-| POST | `/migrations/:module/baseline` | JWT | Server.Admin | Itala ang mga migration bilang naipatupad na nang hindi pinapatakbo, para sa module na walang kasaysayan ng migration. Body: `{ names, rerun }`, kung saan ang `names` ay dapat eksaktong kung ano ang iminumungkahi ng `detect` ngayon para sa parehong `rerun`. Nagbabalik ng `{ module, recorded, error, status }`; kapag hindi tumugma, walang naitala at ipinapaliwanag ng `error` kung bakit |
+| GET | `/migrations` | JWT | Server.Admin | Itinatago para sa mga kliyenteng umiiral na. Nagbabalik ng `{ environment, storage: "sqlite", modules: [] }`. Ina-upgrade ng Api ang sarili nitong database file, kaya walang dapat ilista o patakbuhin |
 
 ## Related Pages
 

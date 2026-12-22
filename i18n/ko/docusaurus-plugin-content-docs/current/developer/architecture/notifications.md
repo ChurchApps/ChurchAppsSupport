@@ -53,9 +53,15 @@ createNotifications(
 )
 ```
 
-수신자마다 `notifications`에 행을 저장하고 `attemptDeliveryWithEscalation`을 호출하며, 이 함수는 아래의 채널 사다리를 따라갑니다. 같은 `(contentType, contentId)`에 대해 아직 읽지 않은 행이 있으면 재생성을 막습니다. 이 중복 방지 장치는 `emailImmediate` 발송(알림 오프셋, 직원의 "모두에게 이메일", 워크플로 단계는 자체 중복 방지를 가짐)과, 항상 소켓을 울리는 직접 메시지에는 적용되지 않습니다.
+수신자마다 `notifications`에 행을 저장하고 `attemptDeliveryWithEscalation`을 호출하며, 이 함수는 아래의 채널 사다리를 따라갑니다. 같은 `(contentType, contentId)`에 대해 아직 읽지 않은 행이 있으면 재생성을 막습니다. 작업과 워크플로 카드의 경우 배정 알림과 "New message" 메모 알림을 따로 확인하므로, 읽지 않은 배정 알림이 나중의 메모를 가리지 않습니다. 이 중복 방지 장치는 `emailImmediate` 발송(알림 오프셋, 직원의 "모두에게 이메일", 워크플로 단계는 자체 중복 방지를 가짐)과, 항상 소켓을 울리는 직접 메시지에는 적용되지 않습니다.
 
 `shared/helpers/NotificationService.ts`는 메시징 모듈 외부의 호출자를 위해 같은 시그니처(`NotificationServiceOptions`)를 제공하며, 부팅 시 메시징 모듈에 등록됩니다.
+
+**작업 및 카드 메모.** `task` 또는 `workflowCard` 대화에 새 메모가 달리면, 해당 스레드를 구독하는 모든 사람과 현재 담당자, 또는 배정된 그룹의 모든 구성원에게 전달됩니다(`NotificationHelper.loadTaskNoteRecipients`). 스레드 알림을 끈 사람과 메모를 작성한 사람은 제외됩니다. 작업을 만든 사람은 자동으로 추가되지 않는데, 일부 작업(예: 가입 요청)은 교인의 이름으로 생성되며 직원 메모가 그 교인에게 전달되어서는 안 되기 때문입니다.
+
+**카드 배정.** 워크플로 카드에 사람인 새 담당자가 배정되면, `WorkflowHelper`가 렌더링된 "Card assigned" 이메일과 함께 `emailImmediate`를 전달하므로 다이제스트를 기다리지 않습니다. 해당 사람의 `tasks` 설정은 그대로 적용됩니다. 이메일을 만들 수 없으면 일반 알림이 대신 발송됩니다.
+
+**승인 그룹 요청.** `POST /doing/tasks?type=directoryUpdate`로 저장되는 새 Open `directoryUpdate` 작업은 `DirectoryUpdateHelper.notifyReviewers`를 호출합니다. 이 함수는 교회의 `directoryApprovalGroupId` 그룹에 속한 모든 구성원에게 작업 생성자를 제외하고 알립니다. 알림은 `emailImmediate`로 발송되며, 고정 문구 "A profile change request is waiting for your review."를 사용합니다(회원이 입력한 작업 제목은 이메일 제목이 되므로 절대 사용하지 않습니다). 알림 링크는 B1Admin의 `/serving/tasks/:id`를 가리킵니다. 저장할 때마다 알림이 한 번 발송되며, 제출한 회원에게 자신에 관한 Open `directoryUpdate` 작업이 이미 있으면 발송되지 않습니다. SSO 로그인으로 만든 사진 작업(`sso.photoSubmitted`)은 알리지 않습니다. 계정 삭제 요청은 `AccountDeletionHelper.notifyReviewers`를 통해 같은 그룹에 알립니다.
 
 ## 채널 에스컬레이션 사슬 {#channel-escalation-chain}
 

@@ -16,7 +16,7 @@ Elementos são os blocos de construção que você coloca em uma seção no [edi
 
 - Você precisa da permissão **Editar conteúdo** (content.edit) para abrir o editor
 - Leia primeiro [Usando o editor de páginas](./page-editor.md) para saber como adicionar, selecionar, mover e estilizar elementos
-- Envie as fotos e os documentos que pretende usar em [Arquivos](./files.md); os botões **Selecionar foto** abaixo abrem a mesma galeria
+- Envie as fotos e os documentos que pretende usar em [Arquivos](./files.md); os botões **Selecionar foto** abaixo abrem a mesma galeria. A aba **Fotos de estoque** também permite pesquisar fotos gratuitas do Pexels e, em **Modelos do site · imagens geradas por IA**, as doze imagens geradas por IA que os [modelos de site](./site-templates.md) usam (digitar um termo de busca também as filtra). Escolher uma foto pesquisada ou de modelo abre a ferramenta de recorte para que você a enquadre primeiro.
 
 </div>
 

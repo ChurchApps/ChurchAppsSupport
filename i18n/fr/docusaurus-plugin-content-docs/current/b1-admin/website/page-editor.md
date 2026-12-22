@@ -42,7 +42,7 @@ Cliquez sur **Ajouter du contenu** pour ouvrir le panneau **Ajouter des élémen
 
 **Aide** ouvre **Bases de l'éditeur de pages**, une courte fiche avec des conseils pour ajouter, modifier et réorganiser le contenu, pour l'annulation et l'historique, et pour les raccourcis clavier, ainsi qu'un lien **Documentation complète** vers ce site.
 
-L'éditeur nécessite un écran d'au moins environ 880 pixels de large. Sur un téléphone, un message vous invite à ouvrir la page sur une tablette ou un ordinateur.
+Vous pouvez aussi modifier sur un téléphone ou un autre écran étroit (environ 900 pixels de large ou moins). L'affichage y reste toujours en disposition téléphone (le commutateur d'aperçu **Bureau**/**Mobile** est masqué), la barre d'outils passe sur plusieurs lignes, et la barre d'outils de chaque section reste visible au lieu d'apparaître au survol. Le panneau **Ajouter des éléments** et le panneau de réglages occupent chacun tout l'écran lorsqu'ils sont ouverts ; choisir un élément dans **Ajouter des éléments** ferme le panneau pour que vous puissiez revoir la page, et **Échap** le ferme aussi.
 
 :::info
 L'éditeur s'affiche toujours en mode clair, quel que soit le réglage de thème de B1 Admin, et utilise les polices de titres et de texte que vous avez choisies dans [Apparence](./appearance.md). Cela garantit que l'aperçu correspond fidèlement à l'apparence de votre page pour les visiteurs du site.

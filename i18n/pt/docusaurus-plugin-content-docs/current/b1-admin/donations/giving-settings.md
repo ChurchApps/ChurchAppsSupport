@@ -71,8 +71,19 @@ Essas alíquotas são usadas para calcular a taxa mostrada aos doadores (e às i
 | Stripe, somente USD | **Taxa fixa [ ACH ]** (percentual), **Limite máximo [ ACH ]** (valor) | 0,8 e 5 |
 | PayPal | **Taxa fixa [ PayPal ]**, **Taxa de transação [ PayPal ]** | 0,30 e 2,9 |
 | Kingdom Funding | **Taxa fixa [ Kingdom Funding ]**, **Taxa de transação [ Kingdom Funding ]** | 0,30 e 2,9 |
+| Kingdom Funding, ofertas bancárias | **Taxa Fixa [ Kingdom Funding ACH ]**, **Taxa de Transação [ Kingdom Funding ACH ]** | Vazio (ofertas bancárias usam as taxas de cartão do Kingdom Funding) |
 
-A taxa do cartão é calculada para que a sua igreja receba a doação inteira depois que o processador retira a parte dele: `(doação + taxa fixa) / (1 − percentual) − doação`. Para uma doação de cartão de 100,00 com 0,30 e 2,9%, o doador é cobrado 3,30. A taxa de ACH é o percentual da doação, limitado ao **Limite máximo**. Se você negociou alíquotas com o seu provedor, informe-as aqui para que o valor pedido aos doadores corresponda ao que você paga. Deixar um campo em branco restaura o padrão.
+O cálculo da taxa do cartão é feito para que a sua igreja receba a oferta inteira depois que o processador retira a parte dele: `(gift + flat rate) / (1 − percent) − gift`. Para uma oferta de cartão de 100,00 com 0,30 e 2,9%, o doador é cobrado 3,30. A taxa de ACH do Stripe é calculada da mesma forma a partir do percentual de ACH (sem valor fixo) e depois limitada ao **Limite máximo**: uma oferta bancária de 100,00 com 0,8% é cobrada 0,81. Se você negociou alíquotas com o seu provedor, informe-as aqui para que o valor pedido aos doadores corresponda ao que você paga. Deixar um campo em branco restaura o padrão.
+
+### Taxas de ACH (conta bancária) do Kingdom Funding {#kingdom-funding-ach-fees}
+
+Com o Kingdom Funding, ofertas de cartão usam **Taxa Fixa [ Kingdom Funding ]** e **Taxa de Transação [ Kingdom Funding ]**, e ofertas de conta bancária (ACH) usam **Taxa Fixa [ Kingdom Funding ACH ]** e **Taxa de Transação [ Kingdom Funding ACH ]**. O texto de ajuda sob os campos resume: "Deixe os campos de ACH vazios para cobrar a taxa do cartão, ou informe 0 para não cobrar taxa."
+
+- **Vazio** (o padrão) -- aquela parte da taxa bancária usa o valor do cartão, exibido em cinza no campo vazio. Cada campo de ACH usa o seu próprio valor de reserva, então você pode definir apenas o percentual e manter a taxa fixa do cartão.
+- **0** -- nenhuma taxa para aquela parte. Informe 0 nos dois campos de ACH para não cobrar taxa nenhuma das ofertas bancárias.
+- **Qualquer outro valor** -- usado nas ofertas bancárias no lugar do valor do cartão.
+
+A taxa bancária usa a mesma fórmula da taxa do cartão, para que a igreja receba a oferta inteira. Por exemplo, com **Taxa de Transação [ Kingdom Funding ACH ]** em 3 e **Taxa Fixa [ Kingdom Funding ACH ]** em 0, uma oferta bancária de 100,00 é cobrada em 3,09. No formulário de ofertas, a taxa acompanha a escolha **Cartão** / **Conta bancária (ACH)** do doador e é recalculada quando ele troca a opção.
 
 :::info
 Alterar a **Moeda** preenche de novo os campos de taxa de cartão com as alíquotas padrão do provedor para essa moeda, mas somente se você nunca salvou valores próprios. As alíquotas que você salvou são mantidas.

@@ -1,6 +1,6 @@
 ---
 title: "Seguridad de datos"
-description: "Conozca cómo ChurchApps protege los datos de su iglesia en B1 Admin, desde contraseñas con hash y HTTPS hasta bases de datos separadas y herramientas de datos conforme al RGPD."
+description: "Conozca cómo ChurchApps protege los datos de su iglesia en B1 Admin, desde contraseñas con hash y HTTPS hasta un archivo de base de datos separado para cada iglesia y herramientas de datos conforme al RGPD."
 ---
 
 # Seguridad de datos
@@ -38,10 +38,12 @@ Usamos las mejores prácticas estándar de la industria en seguridad, incluido e
 
 ## Separación de datos {#data-segregation}
 
-Los datos se separan en distintas bases de datos según su alcance. Cada uno de nuestros módulos (Membresía, Donaciones, Asistencia, Mensajería, Operaciones y Contenido) es un silo de datos independiente, con sus propias bases de datos. Si uno de ellos se viera comprometido, la utilidad de los datos sería limitada sin que también se vieran comprometidos los demás. Por ejemplo, si se comprometiera la API o la base de datos de Donaciones, un actor malintencionado podría obtener acceso a una lista de donaciones y fechas (pero nunca a datos de tarjetas o cuentas bancarias). Sin embargo, no tendría acceso a qué usuarios hicieron las donaciones ni para qué iglesias eran, porque esa información se guarda en la base de datos de Membresía, separada.
+Los datos de cada iglesia se guardan en su propio archivo de base de datos. Sus personas, grupos, donaciones, asistencia, mensajes, tareas y contenido del sitio web se guardan en un archivo que pertenece solo a su iglesia, y ese archivo no acepta registros de otra iglesia. Dentro del archivo de una iglesia, cada parte de B1 (Membresía, Donaciones, Asistencia, Mensajería, Operaciones y Contenido) mantiene su propio conjunto de tablas.
+
+Una base de datos compartida separada guarda lo necesario antes de elegir una iglesia, como las cuentas de inicio de sesión con contraseñas con hash, la lista de iglesias y a qué iglesias pertenece cada cuenta.
 
 :::info
-La separación de datos significa que comprometer un sistema no da acceso a todos los datos de la iglesia. Cada API funciona de forma independiente con su propia base de datos, lo que limita el impacto de una posible filtración.
+Como cada iglesia tiene su propio archivo, sus registros se mantienen separados de los de cualquier otra iglesia. Sus roles y permisos controlan quién dentro de su iglesia puede ver cada tipo de dato.
 :::
 
 ## Acceso limitado {#limited-access}

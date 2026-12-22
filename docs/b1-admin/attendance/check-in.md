@@ -33,8 +33,10 @@ The B1 Checkin app connects to your B1 Admin attendance setup. When a member che
    - **Android/Samsung Tablets:** [Google Play Store](https://play.google.com/store/apps/details?id=church.b1.checkin)
    - **Amazon Fire Tablets:** [Amazon App Store](https://www.amazon.com/Live-Church-Solutions-B1-Check-In/dp/B0FW5HKRB5/)
 3. **Sign in to the B1 Checkin app** using an account that has the **Checkin** attendance permission (or **Edit Attendance**). See [Check-In Kiosk Accounts](../settings/roles-permissions.md#check-in-kiosk-accounts).
-4. **Select the campus and service time** for the current gathering.
-5. Members can now search for their name on the device and check in.
+4. **Set an Admin PIN.** After you pick the church, the kiosk asks for a 4-6 digit PIN that protects its settings. See [Admin Settings and Kiosk PIN](../../b1-checkin/getting-started/admin-settings.md#protecting-the-kiosk-with-a-pin).
+5. **Select the service** for the current gathering.
+6. **Choose the station mode** in the kiosk's Admin Settings: **Self Check-in** for families, **Assisted Check-in** for a volunteer desk that also handles pickups, or **Checkout** for a pickup-only station. See [Station Modes](#station-modes) below.
+7. Members can now search for their name on the device and check in.
 
 :::tip
 Place check-in devices in visible, easy-to-reach locations such as lobby entrances or welcome desks. A brief announcement during services helps members know the option is available.
@@ -43,6 +45,20 @@ Place check-in devices in visible, easy-to-reach locations such as lobby entranc
 :::tip
 If your church has multiple campuses, you'll need to repeat the setup for each campus in [Attendance Setup](setup.md). Each check-in device can be configured for a different campus.
 :::
+
+## Station Modes and Managed Stations {#station-modes}
+
+Each tablet runs in one of three modes, chosen in the kiosk's [Admin Settings](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations):
+
+| Mode | Use it for |
+|------|------------|
+| **Self Check-in** | Families search or scan, choose rooms, and print their own labels. |
+| **Assisted Check-in** | A volunteer helps families check in, keeps a waiting list during an outage, and handles pickups and label reprints. |
+| **Checkout** | A pickup desk. Volunteers enter or scan the pickup code, or search by name, and the station returns to the code keypad after each pickup. |
+
+By default a tablet stays signed in with the staff account that logged in. Someone with **Edit Church Settings** can instead **register** the tablet as a managed station from its Admin Settings. A registered station replaces the staff sign-in with its own device sign-in. That sign-in doesn't carry the staff member's permissions: it can only do the kiosk tasks its mode allows (looking up families, checking in, adding guests, and pickups), not edit profiles, send texts, or open the Live Check-in desk. Its name and mode are then managed, and its access revoked, from the **Stations** tab of [Live Check-in](live-check-in.md#stations). See [Registering a Managed Station](../../b1-checkin/getting-started/admin-settings.md#registering-a-managed-station).
+
+During a service, staff supervise rooms, page parents, and send the emergency broadcast from [Live Check-in](live-check-in.md) in B1 Admin.
 
 ## Recommended Hardware {#recommended-hardware}
 

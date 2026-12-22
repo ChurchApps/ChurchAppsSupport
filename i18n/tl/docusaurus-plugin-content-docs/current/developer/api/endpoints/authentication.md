@@ -63,6 +63,8 @@ Tumatanggap ng isa sa tatlong uri ng kredensyal:
 
 Walang top-level na token. Ang bawat entry ng `userChurches` ay may dalang `jwt` na nakasakop sa simbahang iyon; ipadala ito bilang `Authorization: Bearer <jwt>` sa mga susunod na request. Tinutukoy ng `user.jwt` ang user lamang (walang simbahan, walang permiso), at ang bawat entry ng `apis` ay may sariling `jwt` na may parehong claim ng church token kasama ang `apiName`. Lahat ng ito ay nag-e-expire pagkalipas ng 2 araw; maaari pa ring ibalik ang `user.jwt` sa endpoint na ito bilang `jwt` sa loob ng 30 araw pagkatapos noon para makakuha ng bagong response.
 
+Kung hindi mabasa ang datos ng isang simbahan habang nag-l-login, iiwanan ang simbahang iyon sa `userChurches` at ililista ang ID nito sa `unavailableChurchIds`. Lalabas lamang ang field na iyon at ang `incompleteChurchRoleLookup` (`true` kapag may ilang role lookup na pumalya) kapag may problema.
+
 Pinaikli ang halimbawa. Kasama rin sa bawat `church` ang `archivedDate`, mga field ng address, at isang `settings` array na naglalaman ng logo settings nito; may `tags` din ang bawat grupo; may `contentId` din ang bawat permiso; at maaaring magsama ang `apis` ng `ReportingApi` entry na may walang lamang listahan ng `permissions`. Ang sablay na login ay sumasagot ng `401` na may `{ "errors": ["Login failed"] }`, at ang sobrang dami ng sablay na pagsubok ay sumasagot ng `429`.
 
 ### Two-Factor Sign-In {#two-factor-sign-in}
@@ -117,7 +119,7 @@ Batayang path: `/membership/users/sso`
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
 | GET | `/providers` | Public | — | Ilista ang mga naka-configure na provider, halimbawa `["google", "microsoft"]` |
-| GET | `/authorize/:provider?returnUrl=` | Public | — | Simulan ang sign-in: nagtatakda ng 10 minutong `sso_state` cookie at nagre-redirect (302) sa account chooser ng provider. Ang `returnUrl` ay kung saan mapupunta ang browser pagkatapos. Dapat itong `https` URL sa `b1.church` o isa sa mga subdomain nito, o isang origin o host na nakalista ng server sa `SSO_ALLOWED_ORIGINS`; tinatanggap ang `localhost` sa mga development server lamang. 400 para sa hindi kilala o hindi naka-configure na provider, o para sa `returnUrl` na hindi pinapayagan |
+| GET | `/authorize/:provider?returnUrl=` | Public | — | Simulan ang sign-in: nagtatakda ng 10 minutong `sso_state` cookie at nagre-redirect (302) sa account chooser ng provider. Ang `returnUrl` ay kung saan mapupunta ang browser pagkatapos. Dapat itong `https` URL sa `b1.church` o isa sa mga subdomain nito, isang URL na eksaktong nasa `https://admin.freeplay.church` o `https://lessons.church` (FreePlay Admin at Lessons.church; hindi tinatanggap ang mga subdomain ng mga ito), o isang origin o host na nakalista ng server sa `SSO_ALLOWED_ORIGINS`; tinatanggap ang `localhost` sa mga development server lamang. 400 para sa hindi kilala o hindi naka-configure na provider, o para sa `returnUrl` na hindi pinapayagan |
 | GET | `/callback/:provider?code=&state=` | Public | — | Kung saan ibinabalik ng provider ang browser; hindi ito direktang tinatawag ng mga client. Sinusuri ang naka-sign na `state` (valid nang 10 minuto) laban sa cookie, bine-verify ang ID token ng provider, at humihingi ng email address na na-verify ng provider, pagkatapos ay hinahanap ang user gamit ang email na iyon o gumagawa ng bago. Nagre-redirect (302) sa `returnUrl` na may resulta sa URL fragment: `#jwt=` (user token na valid nang 10 minuto; ipadala ito sa `/membership/users/login` bilang `jwt`), `#mfaToken=` (ang two-factor challenge, kapag naka-on ito sa user), o `#loginError=` (isang mensahe). 400 kapag hindi wasto o expired ang `state` |
 
 ### Token Contents
@@ -132,6 +134,17 @@ Ang `jwt` ng simbahan ay naglalaman ng:
 ### Church Selection
 
 Maaaring kabilang ang mga user sa maraming simbahan. May isang entry ng `userChurches` ang login response para sa bawat simbahan, bawat isa ay may sariling permiso at `jwt`. Para lumipat ng simbahan, ipinapadala ng client ang `jwt` mula sa entry ng simbahang iyon; hindi ito gumagawa ng sariling token.
+
+Mas mabilis mag-login ang user na maraming simbahan kung isa-isang hihingin ng client ang simbahan. Idagdag ang mga opsyonal na field na ito sa body ng `POST /membership/users/login` o `POST /membership/users/loginWithCode`:
+
+| Field | Paglalarawan |
+|-------|-------------|
+| `churchMode` | Ang `"selected"` ay naglo-load ng permiso at token para lamang sa `churchId` |
+| `churchId` | Ang simbahang papasukan. Iwanan itong wala para makuha lamang ang listahan, para sa pagpili ng simbahan |
+
+Ibinabalik ang iba pang simbahan ng user na may `deferred: true`, kasama ang `id`, `name`, at `subDomain` lamang ng simbahan, walang laman na listahan ng `apis`, at walang `jwt`. Palaging tingnan ang `deferred` bago gamitin ang isang entry. Kapag pumili ang user ng isa sa mga simbahang iyon, ipadala pabalik ang `user.jwt` bilang `jwt` na may `churchMode: "selected"` at ang `churchId` ng simbahang iyon. Ang paghiling ng simbahang hindi kabilang ang user ay hindi siya dinadagdag doon kailanman.
+
+Kapag walang `churchMode`, lahat ng simbahan ay naglo-load gaya ng dati.
 
 ## User Registration
 
@@ -153,7 +166,7 @@ POST /membership/users/register
 }
 ```
 
-Gumagawa ng user na may random na pansamantalang password at nagpapadala ng 6-digit na verification code na valid nang 15 minuto. Ipinapasa ng client ang code na iyon sa `POST /membership/users/verifyCode` para makakuha ng `authGuid`, pagkatapos ay nagtatakda ng password gamit ang `setPasswordGuid` (tingnan ang [Password Management](#password-management)). Ang response ay ang bagong user kasama ang `mailConfigured`. Kapag walang naka-configure na email ang server, walang code na ipinapadala: ang response ay may `mailConfigured: false` at may dalang `authGuid`, valid nang 15 minuto, na magagamit kaagad. Ang address na may account na ay nagbabalik ng 400 `user already exists`. Ang unang user na nairehistro sa bagong instance ay awtomatikong binibigyan ng server admin access.
+Gumagawa ng user na may random na pansamantalang password at nagpapadala ng 6-digit na verification code na valid nang 15 minuto. Ipinapasa ng client ang code na iyon sa `POST /membership/users/verifyCode` para makakuha ng `authGuid`, pagkatapos ay nagtatakda ng password gamit ang `setPasswordGuid` (tingnan ang [Password Management](#password-management)). Ang response ay ang bagong user kasama ang `mailConfigured`. Kapag walang naka-configure na email ang server, walang code na ipinapadala: ang response ay may `mailConfigured: false` at may dalang `authGuid`, valid nang 15 minuto, na magagamit kaagad. Ang address na may account na ay nagbabalik ng 400 `user already exists`. Hindi kailanman nagbibigay ng server admin access ang pagpaparehistro; sa self-hosted na server, [ibinibigay ito ng may-ari mula sa host](../../deployment/docker.md#grant-server-admin-access).
 
 Isang opsyonal na bot-trap field ang tinatanggap: `fillMs`, kung gaano katagal bukas ang form, sa millisecond. Kapag ang `fillMs` ay numerong mas mababa sa 2000, walang gagawing account, pero nagbabalik pa rin ang endpoint ng normal na mukhang `200` para hindi malaman ng mga bot na tinanggihan sila. Ang mga client na hindi ito isinasama ay nagre-register nang karaniwan. Walang honeypot field; hindi pinapansin ang value ng `website`.
 
@@ -257,7 +270,7 @@ Walang generic na CRUD layer: tinatawag ng bawat handler ang `checkAccess` para 
 
 ### Server Admin
 
-Ang permiso na `Server.Admin` ay nagbibigay ng buong access sa lahat ng simbahan. Itinatalaga ito sa unang nairehistrong user at maaaring ibigay sa iba sa pamamagitan ng server admin role.
+Ang permiso na `Server.Admin` ay nagbibigay ng buong access sa lahat ng simbahan. Nagmumula ito sa pagiging miyembro sa server admin role. Sa self-hosted na server, [ibinibigay ito ng may-ari mula sa host](../../deployment/docker.md#grant-server-admin-access).
 
 ## Server Admin User Tools
 

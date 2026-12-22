@@ -50,13 +50,13 @@ Models are in `models/Registration.ts`; table mappings in `db/DatabaseTypes.ts`;
 | `registrationPayments` | The payment ledger: one row per money movement on a registration | registrationId, gatewayId, provider, transactionId, method, amount, currency, **kind** (`charge` online / `payment` staff-recorded offline / `refund`), **status** (`succeeded`, or `pending` while a gateway refund is in flight), personId |
 | `registrationCoupons` | Discount codes per event | eventId, code, **discountType** (`percent` / `amount`), **value**, startDate, endDate, **minMembers**, **maxUses**, active |
 
-Registration settings live on the `events` row: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (bit, default 1), **`allowPayLater`** (bit, default 0), and **`confirmationMessage`** (nullable VARCHAR(2000), plain text). The last three came in the `content/2026-11-24_registration_payment_options` and `content/2026-11-24_event_confirmation_message` migrations, alongside `registrationTypes.depositAmount` (DECIMAL(10,2) NULL). Events also gained an unrelated free-text `location` (VARCHAR(255)) in `content/2026-11-23_event_location`.
+Registration settings live on the `events` row: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (bit, default 1), **`allowPayLater`** (bit, default 0), and **`confirmationMessage`** (nullable VARCHAR(2000), plain text). The last three arrived in November 2026, alongside `registrationTypes.depositAmount` (nullable decimal) and an unrelated free-text `location` on events.
 
 Notes:
 
 - **There is no waitlist table.** Waitlisted parties are `registrations` rows with `status = 'waitlisted'`; the whole waitlist lifecycle is status transitions on that one table.
 - **No stored counters.** "Sold" / "used" counts (event capacity, per-type capacity, per-selection capacity, coupon uses) are computed with correlated subqueries over rows whose status is in `('pending','confirmed')` (`RegistrationTypeRepo.loadActiveWithUsage`, `RegistrationRepo.countActiveForEvent` / `countActiveForCoupon`). Cancelling a registration therefore frees capacity with no bookkeeping.
-- Prices are MySQL DECIMAL columns (strings over the wire) coerced with `Number()` inside the pricing helper.
+- Prices are decimal columns coerced with `Number()` inside the pricing helper.
 - **`amountPaid` is the net of the ledger.** Charges and offline payments add to it, refunds subtract from it, and the balance due is always `totalAmount − amountPaid` (`RegistrationPaymentHelper.balanceDue`). Refunds never change `status`.
 
 ## REST surface

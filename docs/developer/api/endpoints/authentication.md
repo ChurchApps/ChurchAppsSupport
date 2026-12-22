@@ -63,6 +63,8 @@ Accepts one of three credential types:
 
 There is no top-level token. Each `userChurches` entry carries a `jwt` scoped to that church; send it as `Authorization: Bearer <jwt>` on subsequent requests. `user.jwt` identifies the user only (no church, no permissions), and each `apis` entry has a `jwt` of its own with the same claims as the church token plus `apiName`. All of them expire after 2 days; `user.jwt` can still be posted back to this endpoint as `jwt` for 30 days after that to get a fresh response.
 
+If a church's data can't be read during the login, that church is left out of `userChurches` and its ID is listed in `unavailableChurchIds`. Both that field and `incompleteChurchRoleLookup` (`true` when some role lookups failed) appear only when there is a problem.
+
 The example is abbreviated. Each `church` also carries `archivedDate`, its address fields, and a `settings` array holding its logo settings; each group also has `tags`; each permission also has `contentId`; and `apis` can include a `ReportingApi` entry with an empty `permissions` list. A failed login answers `401` with `{ "errors": ["Login failed"] }`, and too many failed attempts answer `429`.
 
 ### Two-Factor Sign-In
@@ -117,7 +119,7 @@ Base path: `/membership/users/sso`
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
 | GET | `/providers` | Public | — | List the configured providers, for example `["google", "microsoft"]` |
-| GET | `/authorize/:provider?returnUrl=` | Public | — | Start sign-in: sets a 10-minute `sso_state` cookie and redirects (302) to the provider's account chooser. `returnUrl` is where the browser ends up afterwards. It must be an `https` URL on `b1.church` or one of its subdomains, or an origin or host the server lists in `SSO_ALLOWED_ORIGINS`; `localhost` is accepted on development servers only. 400 for an unknown or unconfigured provider, or a `returnUrl` that is not allowed |
+| GET | `/authorize/:provider?returnUrl=` | Public | — | Start sign-in: sets a 10-minute `sso_state` cookie and redirects (302) to the provider's account chooser. `returnUrl` is where the browser ends up afterwards. It must be an `https` URL on `b1.church` or one of its subdomains, a URL on exactly `https://admin.freeplay.church` or `https://lessons.church` (FreePlay Admin and Lessons.church; subdomains of those are not accepted), or an origin or host the server lists in `SSO_ALLOWED_ORIGINS`; `localhost` is accepted on development servers only. 400 for an unknown or unconfigured provider, or a `returnUrl` that is not allowed |
 | GET | `/callback/:provider?code=&state=` | Public | — | Where the provider sends the browser back; clients do not call it directly. Checks the signed `state` (good for 10 minutes) against the cookie, verifies the provider's ID token, and requires an email address the provider has verified, then finds the user with that email or creates one. Redirects (302) to `returnUrl` with the result in the URL fragment: `#jwt=` (a user token good for 10 minutes; post it to `/membership/users/login` as `jwt`), `#mfaToken=` (the two-factor challenge, when the user has it on), or `#loginError=` (a message). 400 when `state` is invalid or expired |
 
 ### Token Contents
@@ -132,6 +134,17 @@ A church `jwt` encodes:
 ### Church Selection
 
 Users may belong to multiple churches. The login response has one `userChurches` entry per church, each with its permissions and its own `jwt`. To switch churches, the client sends the `jwt` from that church's entry; it does not generate tokens itself.
+
+A user with many churches gets a faster login if the client asks for one church at a time. Add these optional fields to the body of `POST /membership/users/login` or `POST /membership/users/loginWithCode`:
+
+| Field | Description |
+|-------|-------------|
+| `churchMode` | `"selected"` loads permissions and tokens only for `churchId` |
+| `churchId` | The church to sign in to. Leave it out to get just the list, for a church picker |
+
+The user's other churches come back with `deferred: true`, only the church's `id`, `name`, and `subDomain`, an empty `apis` list, and no `jwt`. Always check `deferred` before using an entry. When the user picks one of those churches, post `user.jwt` back as `jwt` with `churchMode: "selected"` and that church's `churchId`. Asking for a church the user doesn't belong to never adds them to it.
+
+Without `churchMode`, every church is loaded as before.
 
 ## User Registration
 
@@ -153,7 +166,7 @@ POST /membership/users/register
 }
 ```
 
-Creates a user with a random temporary password and emails a 6-digit verification code that is good for 15 minutes. The client passes that code to `POST /membership/users/verifyCode` to get an `authGuid`, then sets a password with `setPasswordGuid` (see [Password Management](#password-management)). The response is the new user plus `mailConfigured`. When the server has no email configured, no code is sent: the response has `mailConfigured: false` and carries an `authGuid`, good for 15 minutes, to use directly. An address that already has an account returns 400 `user already exists`. The first user registered on a new instance is automatically granted server admin access.
+Creates a user with a random temporary password and emails a 6-digit verification code that is good for 15 minutes. The client passes that code to `POST /membership/users/verifyCode` to get an `authGuid`, then sets a password with `setPasswordGuid` (see [Password Management](#password-management)). The response is the new user plus `mailConfigured`. When the server has no email configured, no code is sent: the response has `mailConfigured: false` and carries an `authGuid`, good for 15 minutes, to use directly. An address that already has an account returns 400 `user already exists`. Registering never grants server admin access; on a self-hosted server the owner [grants it from the host](../../deployment/docker.md#grant-server-admin-access).
 
 One optional bot-trap field is accepted: `fillMs`, how long the form was open, in milliseconds. If `fillMs` is a number under 2000, no account is created, but the endpoint still returns a normal-looking `200` so bots can't tell they were rejected. Clients that omit it register as usual. There is no honeypot field; a `website` value is ignored.
 
@@ -257,7 +270,7 @@ There is no generic CRUD layer: each handler calls `checkAccess` for the permiss
 
 ### Server Admin
 
-The `Server.Admin` permission grants full access across all churches. This is assigned to the first registered user and can be granted to others through the server admin role.
+The `Server.Admin` permission grants full access across all churches. It comes from membership in the server admin role. On a self-hosted server, the owner [grants it from the host](../../deployment/docker.md#grant-server-admin-access).
 
 ## Server Admin User Tools
 

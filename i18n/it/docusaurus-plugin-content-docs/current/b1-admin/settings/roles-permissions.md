@@ -124,6 +124,8 @@ L'account che accede a un chiosco [B1 Checkin](../../b1-checkin/getting-started/
 
 Il check-in non viene più concesso tramite la riga **(Tutti)**. Far parte di un ruolo con altri permessi non permette a qualcuno di usare il chiosco; aggiungi **Check-in** a un ruolo come "Volontari del check-in" e inserisci lì gli account dei chioschi.
 
+Il personale che supervisiona il check-in da [Live Check-in](../attendance/live-check-in.md) ha bisogno di **Visualizza persone** più **Visualizza presenze** o **Modifica presenze**; avvisare i genitori, spostare le sale, correggere i tipi di check-in e il broadcast di emergenza richiedono **Modifica presenze**. Registrare e gestire le postazioni di check-in dalla scheda **Postazioni** richiede **Modifica impostazioni chiesa**.
+
 :::warning
 Gli **Amministratori di dominio** hanno accesso completo a tutte le aree del tuo account ChurchApps. I loro permessi non possono essere modificati né limitati. Usa questo ruolo solo per i tuoi amministratori più fidati.
 :::

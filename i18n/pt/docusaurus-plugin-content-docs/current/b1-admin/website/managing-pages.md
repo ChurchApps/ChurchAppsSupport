@@ -16,7 +16,7 @@ A visualização Páginas do site é o seu centro de controle para criar, editar
 
 - Conclua a [Configuração inicial](./initial-setup.md) para configurar seu domínio e as configurações básicas do site
 - Tenha o seu conteúdo e as suas imagens prontos. Use primeiro o gerenciador de [Arquivos](./files.md) para enviar os recursos de mídia.
-- Use um computador ou tablet. A visualização Páginas do site e o editor de páginas precisam de uma tela com pelo menos cerca de 880 pixels de largura; em um celular, você verá uma mensagem pedindo que use uma tela maior.
+- Um computador ou tablet é o mais fácil, mas a visualização Páginas do site e o [editor de páginas](./page-editor.md) também funcionam em celular. Em uma tela estreita, a lista de páginas empilha os detalhes de cada página e seus links **Editar conteúdo** e **Configurações da página**.
 
 </div>
 
@@ -126,7 +126,7 @@ Você pode adicionar [formulários](../forms/creating-forms.md) às suas página
 Se você estiver criando o seu site do zero, pode começar usando um **Modelo de site**, em vez de criar as páginas uma a uma. Um modelo de site cria um conjunto de páginas prontas -- início, sobre, visite e conecte-se -- com conteúdo de exemplo e links de navegação já configurados.
 
 1. Na tela Páginas, clique no botão **Começar a partir de um modelo** (ao lado do botão **Adicionar página**).
-2. Clique em um modelo (**Clássico**, **Simples**, **Moderno**, **Focado em visitantes**, **Comunidade**, **Mídia em primeiro lugar** ou **Herança**) para visualizar as páginas e os links de navegação que ele adiciona.
+2. Clique em um modelo (uma das seis coleções de sites -- **Harbor**, **Hearth**, **Grove**, **Signal**, **Commons** ou **Chapel** -- ou **Clássico**, **Simples**, **Moderno**, **Foco em visitantes**, **Comunidade**, **Mídia em primeiro lugar** ou **Herança**) para visualizar as páginas dele no computador ou no celular e ver os links de navegação que ele adiciona.
 3. Clique em **Criar site**. As páginas que ainda não existem são criadas e adicionadas à sua navegação; as páginas que você já tem são marcadas como **Já existe** e mantidas como estão. A primeira página nova é então aberta para que você a revise.
 
 Veja [Modelos de site e páginas com IA](./site-templates.md) para saber o que cada modelo cria e como os modelos tratam as suas cores e fontes. Depois de aplicar um modelo, abra cada página no [editor de páginas](./page-editor.md) para substituir o texto e as imagens de exemplo pelo conteúdo real da sua igreja.

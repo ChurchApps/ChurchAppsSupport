@@ -46,7 +46,9 @@ description: "在 B1 Admin 的教会设置页面中设置教会的名称、地�
 3. 保存更改。
 
 :::info
-子域名在所有 ChurchApps 教会中必须是唯一的。如果你偏好的名称已被占用，可以尝试添加城市或州名（例如 "gracechurch-dallas"）。
+您的子域名在所有 ChurchApps 教会中必须唯一，并且只能包含小写字母和数字——不能有空格、连字符或大写字母。如果您偏好的名称已被占用，可以尝试添加城市或州名（例如 "gracechurchdallas"）。
+
+如果 B1 无法保存子域名，原因会显示在 **Subdomain** 字段下方，表单保持打开，以便您进行修正——例如，名称已被占用时显示 **Subdomain unavailable**，或显示“请仅为子域名输入小写字母和数字。示例：firstchurch”。
 :::
 
 如果你希望访客通过你自己的域名访问网站（例如 **`www.gracechurch.org`**），请参阅[自定义域名](./custom-domain.md)。

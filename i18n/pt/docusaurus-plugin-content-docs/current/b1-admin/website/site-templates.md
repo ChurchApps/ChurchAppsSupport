@@ -24,16 +24,23 @@ Você não precisa começar cada página a partir de uma seção em branco. Um *
 
 1. Abra o [menu Jump](../introduction.md#getting-around-with-the-jump-menu) (a barra de busca no canto superior esquerdo), expanda **Site** e clique em **Páginas**.
 2. Clique em **Começar a partir de um modelo** (ao lado de **Adicionar página**). A caixa **Começar a partir de um modelo** lista cada modelo com uma pequena prévia da página inicial nas cores do modelo, uma descrição de uma linha e quantas páginas ele cria.
-3. Clique em um modelo para abrir a sua visão de detalhes. Ela mostra uma prévia de cada página que será criada. Uma página que você já tenha no mesmo caminho (por exemplo, um `/about` existente) é marcada como **Já existe**, e aparece a nota *Páginas que você já tem não são alteradas.* Abaixo das prévias, *Estes links serão adicionados ao seu menu de navegação.* lista os links de navegação que são novos para o seu site.
-4. Clique em **Criar site**. A caixa mostra **Criando Início...**, **Criando Sobre nós...** e assim por diante enquanto trabalha; clique em **Voltar** para escolher outro modelo ou em **Cancelar** para sair sem criar nada.
-5. Quando terminar, a primeira página criada abre na sua tela de prévia. Clique em **Editar conteúdo** para começar a substituir o texto e as imagens de exemplo.
+3. Clique em um modelo para abrir a sua visão de detalhes. Clique no botão de uma página (**Início**, **Sobre nós** e assim por diante) para visualizá-la, e clique em **Desktop** ou **Celular** para ver como ela fica em uma tela larga ou como as colunas se empilham em um celular. As fontes de título e de texto do modelo são indicadas ao lado desses botões. A prévia usa conteúdo de exemplo (*A prévia usa conteúdo de exemplo. Revise horários, endereço, eventos e fotos antes de compartilhar as suas páginas.*), e se o seu site já tiver uma paleta de cores salva, aparece a nota *As cores e fontes atuais do seu site serão mantidas.* Uma página que você já tenha no mesmo caminho (por exemplo, um `/about` existente) é marcada como **Já existe**, e aparece a nota *Páginas que você já tem não são alteradas.* Abaixo das prévias, *Estes links serão adicionados ao seu menu de navegação.* lista os links de navegação que são novos para o seu site.
+4. Para uma das [seis coleções de sites](#website-collections), você também pode escolher um **Calendário de eventos** antes de criar o site (veja abaixo).
+5. Clique em **Criar site**. A caixa mostra **Criando Início...**, **Criando Sobre nós...** e assim por diante enquanto trabalha; clique em **Voltar** para escolher outro modelo ou em **Cancelar** para sair sem criar nada.
+6. Quando terminar, a primeira página criada abre na sua tela de prévia. Clique em **Editar conteúdo** para começar a substituir o texto e as imagens de exemplo.
 
 ### O que cada modelo cria
 
-Cada modelo monta as suas páginas a partir da mesma biblioteca de [modelos de seção](./page-editor.md#adding-a-section) (destaque, boas-vindas, horários de culto, onde nos encontrar, conheça a equipe e assim por diante), organizados de forma diferente e com um esquema de cores diferente. Os links de navegação marcados como "apenas link" apontam para as páginas internas do B1 e não criam uma página personalizada.
+Os seis primeiros modelos são as coleções de sites descritas abaixo. Os demais montam suas páginas a partir da mesma biblioteca de [modelos de seção](./page-editor.md#adding-a-section) (destaque, boas-vindas, horários de culto, onde nos encontrar, conheça a equipe e assim por diante), organizados de forma diferente e com um esquema de cores diferente. Os links de navegação marcados como "apenas link" apontam para as páginas internas do B1 e não criam uma página personalizada.
 
 | Modelo | Descrição | Páginas criadas | Links de navegação |
 |---|---|---|---|
+| **Harbor** | Verde-mar e azul-petróleo profundo, com detalhes de domingo para visitantes de primeira vez. | Início, Planeje sua visita, Conecte-se, Eventos, Mensagens | Início, Visita, Conecte-se, Eventos, Sermões |
+| **Hearth** | Argila quente e creme para uma igreja construída em torno de refeições compartilhadas. | Início, Planeje sua visita, Conecte-se, Eventos, Mensagens | Início, Visita, Conecte-se, Eventos, Sermões |
+| **Grove** | Verdes de folhagem e cartões arredondados para ministérios familiares. | Início, Planeje sua visita, Conecte-se, Eventos, Mensagens | Início, Visita, Conecte-se, Eventos, Sermões |
+| **Signal** | Iluminação de show e tipografia marcante para uma página inicial centrada na mensagem. | Início, Planeje sua visita, Conecte-se, Eventos, Mensagens | Início, Visita, Conecte-se, Eventos, Sermões |
+| **Commons** | Azul cobalto e amarelo-sol para um serviço prático na vizinhança. | Início, Planeje sua visita, Conecte-se, Eventos, Mensagens | Início, Visita, Conecte-se, Eventos, Sermões |
+| **Chapel** | Vitral, tons de oliva e tipografia serifada discreta para um culto reflexivo. | Início, Planeje sua visita, Conecte-se, Eventos, Mensagens | Início, Visita, Conecte-se, Eventos, Sermões |
 | **Clássico** | Tipografia serifada tradicional e uma paleta azul-marinho profunda. | Início, Sobre nós, Planeje sua visita | Início, Sobre, Visite, Pregações (apenas link), Contribua (apenas link) |
 | **Simples** | Páginas limpas e sem excesso de elementos, que carregam rápido. | Início, Sobre nós | Início, Sobre, Contribua (apenas link) |
 | **Moderno** | Cartões arredondados e uma paleta índigo vibrante. | Início, Sobre nós, Conecte-se | Início, Sobre, Conecte-se, Pregações (apenas link), Contribua (apenas link) |
@@ -42,7 +49,16 @@ Cada modelo monta as suas páginas a partir da mesma biblioteca de [modelos de s
 | **Mídia em primeiro lugar** | Ousado e escuro, construído em torno de pregações e transmissões. | Início, Sobre nós | Início, Sobre, Pregações, Ao vivo, Contribua (os três apenas link) |
 | **Herança** | Tons neutros quentes e tipografia clássica para uma igreja consolidada. | Início, Sobre nós | Início, Sobre, Pregações (apenas link), Contribua (apenas link) |
 
-As páginas são criadas em `/`, `/about`, `/visit` e `/connect`. As entradas apenas de link apontam para `/sermons`, `/donate` e `/stream`, que o B1 gera a partir da sua [biblioteca de pregações](../sermons/managing-sermons.md), das [doações online](../donations/online-giving-setup.md) e da sua [transmissão ao vivo](../sermons/live-streaming.md).
+As páginas são criadas em `/`, `/about`, `/visit`, `/connect`, `/gather` (Eventos) e `/messages` (a página Mensagens das coleções, para a qual aponta o link **Sermões** delas). As entradas apenas de link apontam para `/sermons`, `/donate` e `/stream`, que o B1 gera a partir da sua [biblioteca de pregações](../sermons/managing-sermons.md), das [doações online](../donations/online-giving-setup.md) e da sua [transmissão ao vivo](../sermons/live-streaming.md).
+
+### Coleções de sites {#website-collections}
+
+**Harbor**, **Hearth**, **Grove**, **Signal**, **Commons** e **Chapel** têm cada um o seu próprio layout, tipografia, fotografia e tratamento para celular, e cada um monta as mesmas cinco páginas: Início, Planeje sua visita, Conecte-se, Eventos e Mensagens. Cada seção é uma seção comum que você pode editar no editor de páginas.
+
+- A página Mensagens (e a seção de mensagem nas páginas iniciais de Harbor, Hearth, Signal e Chapel) mostra as suas próprias [sermões](../sermons/managing-sermons.md), e a página Conecte-se lista os seus [grupos](../groups/creating-groups.md) com busca e categorias.
+- A página Eventos e as seções de eventos começam com exemplos de eventos editáveis. Se a sua igreja tiver [calendários curados](../calendars/curated-calendar.md), escolha um deles no menu **Calendário de eventos** (o padrão é **Exemplos editáveis**) e essas seções nas novas páginas passam a mostrar os próximos eventos desse calendário.
+- As fotos de cada coleção são ilustrações geradas por IA de uma congregação fictícia. Substitua-as pelas suas próprias fotos antes de compartilhar o seu site. Elas também estão disponíveis na aba **Fotos de estoque** ao escolher uma foto (veja [Referência de elementos](./element-reference.md)).
+- O estilo característico de uma coleção é adicionado ao **CSS personalizado** em [Aparência](./appearance.md#custom-css-and-javascript) quando ela cria as páginas. O seu CSS personalizado existente é mantido, e o estilo se aplica somente às páginas criadas a partir dessa coleção. Como a prévia mostra a paleta e as fontes da própria coleção, a correspondência mais próxima vem de começar com um site que não tenha cores salvas.
 
 :::info
 Um modelo aplica as suas cores e fontes somente a um site que nunca teve uma paleta de cores salva. Depois que você salva a sua própria paleta em [Aparência](./appearance.md), aplicar um modelo deixa as suas cores e fontes intactas. Os modelos nunca sobrescrevem páginas que você já tem, e um link de navegação é ignorado quando você já tem um com o mesmo caminho ou o mesmo texto.

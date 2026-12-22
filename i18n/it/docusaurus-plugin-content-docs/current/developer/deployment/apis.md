@@ -1,6 +1,6 @@
 ---
 title: "Distribuzione delle API"
-description: "Distribuisci le API di ChurchApps su AWS Lambda con CloudFormation, coprendo i flussi di distribuzione demo e produzione, l'anteprima dei change set, i rollback, le migrazioni del database e la configurazione SSM."
+description: "Distribuisci l'API ChurchApps su AWS Lambda con CloudFormation, coprendo i flussi di lavoro demo e prod, l'anteprima dei change set, i rollback, gli aggiornamenti dello schema del database e la configurazione SSM."
 ---
 
 # Distribuzione delle API
@@ -25,9 +25,10 @@ L'Api viene distribuita solo da GitHub Actions: **Deploy Demo** viene eseguito a
 
 Ogni flusso di lavoro:
 
-1. Compila il codice (`yarn build`) e il layer Lambda delle dipendenze di runtime (`yarn build-layer`).
-2. Esegue `node deploy/deploy.mjs deploy --stage <demo|Prod>`. Questo aggiorna lo stack CloudFormation `api-<Stage>` da `deploy/template.json` tramite un change set. Il Serverless Framework e `serverless.yml` non vengono più usati.
-3. Invoca la funzione `migrate` (vedi sotto), poi verifica che ogni funzione stia eseguendo la nuova build.
+1. Verifica se la release modifica lo schema del database o il codice di archiviazione, e se lo fa aggiorna prima i worker SQLite (vedi [Aggiornamenti dello schema del database](#database-migrations)).
+2. Compila il codice (`yarn build`) e il layer Lambda delle dipendenze di runtime (`yarn build-layer`).
+3. Esegue `node deploy/deploy.mjs deploy --stage <demo|Prod>`. Questo aggiorna lo stack CloudFormation `api-<Stage>` da `deploy/template.json` tramite un change set. Il Serverless Framework e `serverless.yml` non vengono più usati.
+4. Verifica che ogni funzione sia in esecuzione e che l'API risulti in salute.
 
 Il change set viene stampato e controllato prima di essere eseguito. Qualsiasi cosa diversa dagli aggiornamenti del codice e della configurazione Lambda (e dalla consueta rotazione della versione Lambda, della versione del layer e della distribuzione di API Gateway) interrompe il job prima che cambi qualcosa. Dopo l'aggiornamento, lo script confronta la configurazione in esecuzione di ogni funzione con il template.
 
@@ -41,9 +42,17 @@ Per aggiungere una funzione, un timer, una rotta REST o un'impostazione SSM, mod
 
 Poiché il controllo del change set blocca tutto ciò che è nuovo, prova la modifica eseguendo il flusso di lavoro dell'ambiente con `plan` selezionato dal tuo branch. Il piano elenca le nuove risorse. Dopo il merge, distribuisci con `allow_changes` impostato esattamente su quelle voci, separate da virgole, nel formato `[Add|Modify|Remove:]<ResourceType>:<LogicalId>` (per esempio `Add:AWS::Lambda::Function:FooLambdaFunction,Add:AWS::Logs::LogGroup:FooLogGroup`). Passano solo le modifiche elencate, e una voce che non corrisponde a nulla fa fallire l'esecuzione. Demo si distribuisce al merge, quindi la prima distribuzione demo di una modifica del genere si ferma al controllo senza cambiare nulla: riesegui **Deploy Demo** manualmente da `main` con `allow_changes`, poi **Deploy Prod** nello stesso modo.
 
-## Migrazioni del database
+## Aggiornamenti dello schema del database {#database-migrations}
 
-**Deploy Prod** applica le migrazioni del database in sospeso come parte della distribuzione. I database di produzione accettano connessioni solo dall'interno della VPC, quindi subito dopo l'aggiornamento dello stack il flusso di lavoro invoca la funzione Lambda `migrate` (`api-Prod-migrate`), che esegue le migrazioni in sospeso di ogni modulo e restituisce `{ ok, environment, modules }`. Se un modulo fallisce o viene rifiutato (per esempio un database senza storico delle migrazioni), il job fallisce, così lo schema non resta mai indietro rispetto al codice. **Rollback Prod** ripristina solo il codice Lambda; le migrazioni restano applicate, quindi mantienile additive. Vedi [Amministrazione del server -- Migrazioni del database](../server-admin.md#database-migrations) per controllarne lo stato o eseguire le migrazioni a mano.
+Gli ambienti di produzione e demo conservano i propri dati in file SQLite su server worker privati (vedi [Database](../api/database.md)). I worker aggiornano i file da soli, quindi un deploy non ha un passaggio di migrazione separato da eseguire:
+
+- Il workflow di deploy confronta il codice di archiviazione con l'ultima release verificata. Se è cambiato, il workflow aggiorna e verifica i worker prima di distribuire l'API. Le altre release lasciano i worker invariati.
+- **Deploy Prod** distribuisce una modifica dell'archiviazione solo dopo che lo stesso commit è stato distribuito con successo sul demo.
+- Il file di una chiesa riceve qualsiasi aggiornamento richiesto prima che l'API serva quella chiesa.
+
+**Rollback Prod** ripristina solo il codice Lambda. I file aggiornati restano aggiornati, quindi scrivi modifiche allo schema con cui la versione precedente dell'API può ancora funzionare. Eseguire un workflow con `plan` selezionato non tocca mai l'archiviazione.
+
+Per le operazioni gestite come backup, controlli e ripristino, vedi [Operazioni SQLite gestite](https://github.com/ChurchApps/Api/blob/main/deploy/sqlite/README.md) nel repository Api.
 
 ## Cosa viene creato
 
@@ -58,7 +67,7 @@ Ogni distribuzione dell'API crea o aggiorna le seguenti funzioni AWS Lambda:
 | `timerMidnight` | Riepiloghi giornalieri via email |
 | `timerScheduledTasks` | Attività pianificate giornaliere |
 | `timerWebhooks` | Consegne dei webhook e invii pianificati, ogni minuto |
-| `migrate` | Applica le migrazioni del database in sospeso; invocata dai flussi di distribuzione |
+| `migrate` | Conferma che la directory SQLite è configurata. Non modifica più lo schema |
 | `sesFeedback` | Notifiche di rimbalzo e reclamo di SES tramite SNS |
 
 ## Configurazione dell'ambiente

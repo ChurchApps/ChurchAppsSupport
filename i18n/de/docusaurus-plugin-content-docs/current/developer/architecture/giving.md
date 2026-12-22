@@ -36,7 +36,7 @@ ChurchApps betreibt Spenden nach einem Gateway-Modell: Die Gemeinde unterhält i
 └─────────────────────┬───────────────────────┘
                       │  save donations + fundDonations — dedup via eventLogs / transactionId
                       ▼
-                MySQL (giving schema)
+        SQLite (giving tables, church file)
 ```
 
 Drei Grundsätze gelten im gesamten Stack:
@@ -109,7 +109,7 @@ Ein Administrator speichert die Zugangsdaten eines Gateways über `POST /giving/
 
 ## Datenmodell
 
-Das Giving-Schema (`Api/src/modules/giving/db/DatabaseTypes.ts`, Modelle in `models/`) ist ein MySQL-Schema, auf das über Kysely zugegriffen wird:
+Das Giving-Schema (`Api/src/modules/giving/db/DatabaseTypes.ts`, Modelle in `models/`) wird in der SQLite-Datei jeder Gemeinde gespeichert und über Kysely angesprochen (siehe [Datenbank](../api/database.md)):
 
 | Tabelle | Funktion |
 |-------|------|
@@ -185,7 +185,7 @@ Abgeschlossene Zahlungen und Änderungen am Status von Abonnements gehen unter `
 
 Eine Spende mit dem Status `failed` ist die Arbeitseinheit für die Wiederherstellung. `GET /giving/donations/failed` listet sie mit der neuesten Fehlermeldung des Gateways aus `eventLogs` und einem Flag `canRetry` aus den Fähigkeiten des Gateways auf; `POST /giving/donate/retry/:donationId` ruft `retryFailedPayment` des Anbieters auf (Stripe begleicht die offene Rechnung), und der daraus entstehende Webhook hebt die Zeile über den normalen Duplikatpfad auf `complete`. Mahn-E-Mails gehen am Tag 0 aus dem Webhook-Handler an den Spender, danach am 3. und 7. Tag aus `DunningHelper.run` im Mitternachts-Timer (verdrahtet in `lambda/timer-handler.ts` und `RailwayCron.ts`). Jeder Versand wird in `eventLogs` als `provider: "dunning"`, `providerId: "<donationId>:<day>"` protokolliert, damit ein erneuter Lauf nie doppelt mailt. Gibt Stripe auf und kündigt das Abonnement (`customer.subscription.deleted` mit `cancellation_details.reason: "payment_failed"`), schickt `DunningHelper.notifyCanceled` dem Spender genau eine E-Mail (`providerId: "<subscriptionId>:canceled"`); Kündigungen durch Spender oder Administration bleiben still. Stripe fügt einem bestehenden Endpunkt nie neue Ereignisse hinzu: Nach einer Änderung an `StripeHelper.webhookEvents` muss man das Gateway erneut speichern oder `tools/manual/stripe-webhook-events.ts` ausführen (standardmäßig Probelauf, mit `--apply` schreibend) gegen die Produktionsumgebung.
 
-Anbieter mit `logsDonationsImmediately` (PayPal, Kingdom Funding, Paystack) werden über die Antwort auf `/charge` erfasst (kein Webhook-Umweg für den Normalfall nötig), während Stripe auf `payment_intent.succeeded` / `invoice.paid` und ACH-`payment_intent.processing` setzt. Die Gebührenbehandlung (`POST /giving/donate/fee`, das Gateway-Flag `payFees` und `calculateFees` jedes Anbieters) berechnet die Aufrechnung „Gebühren übernehmen“ auf Seiten des Spenders — B1 erhebt keinen eigenen Anteil, daher wird nie eine Anwendungsgebühr hinzugefügt.
+Anbieter mit `logsDonationsImmediately` (PayPal, Kingdom Funding, Paystack) werden über die Antwort auf `/charge` erfasst (kein Webhook-Umweg für den Normalfall nötig), während Stripe auf `payment_intent.succeeded` / `invoice.paid` und ACH-`payment_intent.processing` setzt. Die Gebührenbehandlung (`POST /giving/donate/fee`, das Gateway-Flag `payFees` und `calculateFees` jedes Anbieters) berechnet die Aufrechnung „Gebühren übernehmen“ auf Seiten des Spenders — B1 erhebt keinen eigenen Anteil, daher wird nie eine Anwendungsgebühr hinzugefügt. Der `type` der Gebührenanfrage bestimmt den Satz: `type: "ach"` bewirkt, dass `DonateController.calculateFee` `paymentType: "bank"` an `GatewayService.calculateFees` übergibt, jeder andere Wert übergibt `"card"`. Stripes Bankpfad verwendet `flatRateACH` (ein Prozentsatz), begrenzt durch `hardLimitACH`; Kingdom Fundings Pfad verwendet `flatRateKFACH` / `transFeeKFACH`, wobei jeweils auf `flatRateKF` / `transFeeKF` zurückgegriffen wird, wenn der Wert nicht gesetzt oder leer ist (`0` ist ein gültiger Wert). Die Formulare von Stripe, Kingdom Funding und Mitgliedern (`MultiGatewayDonationForm`) senden `type: "ach"` bei Banküberweisungen, und das Gastformular von Kingdom Funding fordert die Gebühr erneut an, wenn der Spender zwischen Karte und Bank umschaltet.
 
 :::info
 Der Belastungs- und der Webhook-Pfad schreiben dieselben Zeilen `donations` / `fundDonations`. Die `transactionId` ist der Verbindungsschlüssel, der verhindert, dass eine optimistische Erfassung der Belastung und der spätere Webhook zwei Spenden für eine einzige Gabe erzeugen.

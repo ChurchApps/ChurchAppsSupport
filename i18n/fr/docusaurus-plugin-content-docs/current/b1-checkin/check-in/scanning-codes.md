@@ -30,7 +30,7 @@ Seuls les codes QR sont lus par le lecteur de recherche. Le code-barres de l'ét
 ## Analyser un code {#scanning-a-code}
 
 1. Sur l'[écran de recherche](./looking-up-members.md), appuyez sur **Analyser le code** (l'icône QR sous le clavier).
-2. L'écran **Analyser le code** s'ouvre avec la vue de la caméra et l'indication **Tenez le code QR de votre téléphone devant la caméra**. La caméra **avant** est utilisée par défaut, de sorte qu'une tablette fixée au mur fait face à la personne ; appuyez sur le bouton **inverser la caméra** dans le coin de la vue de la caméra pour passer à la caméra arrière.
+2. L'écran **Analyser le code** s'ouvre avec la vue de la caméra et l'indication **Tenez le code QR de votre téléphone devant la caméra**. La caméra **avant** est utilisée par défaut, de sorte qu'une tablette fixée au mur fait face à la personne (vous pouvez modifier cette valeur par défaut sous **Caméra du scanneur** dans les [paramètres d'administration](../getting-started/admin-settings.md#the-admin-settings-options)) ; appuyez sur le bouton **inverser la caméra** dans le coin de la vue de la caméra pour passer à la caméra arrière.
 3. Tenez le téléphone immobile à quelques centimètres de la caméra. La tablette vibre lorsqu'elle lit le code.
 4. La borne affiche **Impression de vos étiquettes...** avec les photos et les prénoms des personnes trouvées, puis envoie les étiquettes à l'imprimante.
 5. Une fois l'impression terminée, le message **Étiquettes envoyées à l'imprimante** apparaît et la borne revient à l'écran de recherche, prête pour la famille suivante.

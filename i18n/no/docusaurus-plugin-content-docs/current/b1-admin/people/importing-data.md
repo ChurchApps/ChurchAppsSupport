@@ -31,7 +31,7 @@ B1 Transfer-verktøyet gjør det enkelt å hente eksisterende data inn i B1, ent
 3. Klikk på lenken **Import/Export** under menighetens navn øverst i den venstre innstillingsmenyen.
 4. Dette åpner **B1 Transfer**-verktøyet i en ny fane på [transfer.b1.church](https://transfer.b1.church).
 
-Transfer-verktøyet leder deg gjennom fire steg: Source, Preview, Destination og Run.
+Transfer-verktøyet leder deg gjennom fire steg: Source, Preview, Destination og Transfer.
 
 ---
 
@@ -63,7 +63,7 @@ Tilgjengelige B1-felt inkluderer:
 - Email, Home Phone, Mobile Phone, Work Phone
 - Address Line 1, Address Line 2, City, State, Zip Code
 - Birth Date, Anniversary, Gender, Marital Status, Membership Status
-- Household/Family Name
+- Household/Family Name — personer med samme verdi her plasseres i samme husstand. Koble denne kolonnen hvis du vil at familier skal holdes sammen; det er ikke nok at personer deler etternavn, og alle uten verdi får sin egen husstand
 - Group Name — tilordner personen til en gruppe etter navn
 - **Custom Field (match by name)** — lagrer kolonnen i et av menighetens [egendefinerte personfelt](../settings/custom-fields.md). En boks **B1 field name** vises, forhåndsutfylt med kolonneoverskriften. Endre den til feltets navn nøyaktig slik det står i B1 (store og små bokstaver har ingen betydning).
 - **Form Answer (custom field)** — lagrer kolonnens verdi som et egendefinert felt knyttet til personens post. Hvis du bruker dette alternativet, blir du bedt om å gi skjemaet et navn.
@@ -90,6 +90,19 @@ Etter opplasting viser verktøyet en forhåndsvisning av alt som skal importeres
 - **Donations** — Batcher, fond, givere og beløp.
 - **Forms** — Skjemanavn og innholdstyper.
 
+Over fanene teller verktøyet **People**, **Households**, **Groups**, **Gifts**, **Attendance** og **Forms** det har lest, og kjører en rekke kontroller. En grønn boks betyr at ingenting hindrer overføringen; en gul boks viser kontrollene som må sjekkes (for eksempel gaver der giveren ikke står i filen) og hvor mange personer som ser ut til å være mulige duplikater av hverandre. Hvis filen har gaver, viser **Giving summary** totalene etter valuta, slik at du kan sammenligne dem med det gamle systemet.
+
+Åpne **Review and repair records** for å rette opp problemer uten å redigere filen. Endringer her gjelder bare for denne overføringen:
+
+- **Find a person** søker etter navn, e-post eller ID. Klikk på **Possible duplicates** for å liste bare personer som ser ut som noen andre i filen.
+- Rediger en persons **First name**, **Last name**, **Email** eller **Household key** (personer med samme nøkkel legges i én husstand), eller klikk **Exclude** for å utelate dem. Å utelate en person utelater også gavene, oppmøtet, gruppemedlemskapene og skjemainnsendingene deres.
+- **Clean email and phone spacing** fjerner unødvendige mellomrom og gjør e-postadresser små bokstaver.
+- Hvis filen har menigheter, velg en **Campus** og klikk **Keep only this campus's people and related records** for å overføre én menighet. Anonyme gaver utelates; felles innstillinger som fond beholdes.
+- For gaver der giveren ikke står i filen, velg en person under **Assign all gifts for missing donor** for å gi disse gavene til vedkommende.
+- **Reset review edits** angrer alt det ovenfor.
+
+For å kontrollere at dataene overlever overføringen, klikk på **Test B1 archive**. Verktøyet skriver en B1-zip i nettleseren din, leser den tilbake og rapporterer eventuelle forskjeller i antall eller givertotaler. Klikk på **Download test archive** for å beholde zip-filen.
+
 Gå gjennom dette nøye før du fortsetter. Hvis noe ser feil ut, klikk på **Start Over** og rett opp kildefilen.
 
 ---
@@ -98,10 +111,24 @@ Gå gjennom dette nøye før du fortsetter. Hvis noe ser feil ut, klikk på **St
 
 Velg hvor du vil at dataene skal havne:
 
-- **B1 Database** — Importerer direkte inn i menighetens B1-database. Etter at du har valgt dette, viser verktøyet et endelig antall poster som skal legges til. Klikk på **Start Transfer** for å bekrefte.
+- **B1 Database** — Importerer direkte inn i menighetens B1-database. Etter at du har valgt dette, sjekker verktøyet de nåværende B1-postene og viser **Review changes to** med menighetens navn (se [Gjennomgå treff med eksisterende personer](#reviewing-matches)), deretter et endelig antall poster som skal legges til. Klikk på **Start Transfer** for å bekrefte.
 - **B1 Export Zip** — Laster ned dataene dine som en zip-fil i B1-format, som senere kan gjenopprettes med **B1 Import Zip**. Godt for sikkerhetskopier.
 - **Breeze Export Zip** — Konverterer dataene dine til Breeze-format.
 - **Planning Center Zip** — Konverterer dataene dine til Planning Center-format.
+- **Tithe.ly Export** og **CCB / Pushpay Export** — Konverter dataene dine til formatet disse systemene bruker.
+
+En gave som er fordelt på flere fond, skrives som én rad per fond i Breeze-, Tithe.ly- og CCB / Pushpay-filene, hver med beløpet for det fondet.
+
+### Gjennomgå treff med eksisterende personer {#reviewing-matches}
+
+Når du importerer til **B1 Database**, sammenligner verktøyet hver innkommende person med personene som allerede finnes i B1, og lister sannsynlige treff under **Review possible duplicates**. Hver av dem viser den innkommende og den eksisterende personen side om side (navn, e-post, telefonnumre, adresse, fødselsdag og husstand) og hva de traff på. En fødselsdag som ikke stemmer, merkes i oransje. For hver innkommende person velger du:
+
+- **Keep both** (standard) — legger til den innkommende personen som en ny person.
+- **Link existing** — bruker den eksisterende B1-personen og husstanden i stedet for å opprette en ny. Gavene, oppmøtet og andre poster deres knyttes til den personen.
+- **Merge blank fields** — kobler som **Link existing**, og fyller i tillegg inn telefon, e-post eller fødselsdag der B1 mangler dem hos den eksisterende personen. Ingenting som allerede står i B1 overskrives, og verdier for egendefinerte felt endres ikke.
+- **Skip and exclude related records** — utelater personen, sammen med gavene og andre poster.
+
+**Link all unique name and contact matches** kobler alle personer hvis navn og kontaktopplysninger stemmer nøyaktig med én B1-person. **Reset all** går tilbake til **Keep both** for alle. En linje under listen summerer hva som vil bli koblet, oppdatert, hoppet over, og hvor mange gaver som utelates. Hvis noen personer skal slås sammen, må du krysse av for **Apply the reviewed profile updates. Back up B1 first.** før **Start Transfer** blir tilgjengelig.
 
 :::warning
 Kilden og målet kan ikke være samme format. Hvis de er like, advarer verktøyet deg for å forhindre utilsiktet duplisering.
@@ -109,7 +136,7 @@ Kilden og målet kan ikke være samme format. Hvis de er like, advarer verktøye
 
 ---
 
-## Steg 4 - Kjør
+## Steg 4 - Overfør {#step-4---run}
 
 Verktøyet behandler overføringen og viser fremdrift for hvert steg:
 
@@ -128,6 +155,12 @@ Når målet er **B1 Database**, har fremdriftskortet tittelen **Import Progress*
 :::info
 Ved gjenoppretting av en **B1 Import Zip** hoppes poster som peker på noe som ikke lenger finnes i filen over, i stedet for at importen stopper. Dette gjelder gruppemedlemskap for personer eller grupper som ikke finnes i zip-filen, oppmøte for slettede grupper eller personer, og koblinger mellom grupper og slettede gudstjenestetidspunkter. Oppmøtesamlinger som aldri var knyttet til et gudstjenestetidspunkt, gjenopprettes likevel. Tilsvarende, når du eksporterer, utelates et bilde som ikke kan lastes ned eller leses, slik at steget **Photos** fortsetter.
 :::
+
+Etter at en import til **B1 Database** er ferdig, sammenligner **Verify the transfer** det som nå står i B1 med det som var der før, og det du valgte. Klikk på **Check database counts** for å se forventet og nåværende antall for hver type post, og givertotalene etter valuta, år, giver, fond, batch og status. Et grønt resultat betyr at antall, relasjoner og givertotaler stemmer; ellers bør du gå gjennom forskjellene før du endrer noe annet. **Download count report** lagrer sammenligningen som en JSON-fil; den inkluderer post-ID-er og givertotaler, så hold den privat.
+
+**Recent activity on this browser** lister opptil 20 nylige overføringer (format, tidspunkt og resultat). Det er bare en logg: den kan ikke gjenoppta eller angre en kjøring.
+
+Hvis et trinn mislykkes, stopper overføringen der. For en import forteller meldingen deg at noen poster kan være lagret, og hvilken batch du bør sjekke. Se på denne batchen under **Innstillinger > Batcher** i B1 Admin, og angre den hvis det er nødvendig, før du kjører importen på nytt. Ellers kan du få personer eller gaver inn to ganger.
 
 :::warning
 Lukk ikke nettleseren mens overføringen pågår. Vent til alle steg viser som fullført.
@@ -194,3 +227,5 @@ Når overføringen er ferdig, bruk noen minutter på å kontrollere dataene dine
 Hvis du oppdager problemer, kan du redigere enkeltprofiler fra People-siden. Du kan også kjøre overføringsverktøyet på nytt for å [eksportere dataene dine](exporting-data.md) som en sikkerhetskopi.
 
 Hvis selve importen gikk galt – feil fil, en kolonne som er koblet feil, eller personer som kom inn to ganger – kan du angre hele importen innen 30 dager. Hver import til **B1-databasen** blir lagret som en batch med navnet *Import from `<source>` `<date>`* under **Settings > Batches** i B1 Admin. Klikk **Undo** på den for å fjerne alt importen opprettet, rett deretter opp filen og kjør importen på nytt. Poster som noen har endret etter importen, blir værende. Se [Batcher](../settings/batches.md).
+
+Mens resultatene av en import fortsatt vises på skjermen, har B1 Transfer også en knapp **Angre import** som sletter postene importen opprettet, inkludert alle du har redigert siden. Hvis importen slo sammen felt inn i eksisterende personer, står det **Angre endringer** på knappen; disse feltene går tilbake til de gamle verdiene bare hvis ingen har endret dem siden. Ikke angre også den samme importens batch under **Settings > Batches**. Hvis B1 ikke kan bekrefte at noen av dem ble slettet, sier verktøyet hvor mange. Klikk **Angre import** igjen for å prøve på nytt bare for disse.

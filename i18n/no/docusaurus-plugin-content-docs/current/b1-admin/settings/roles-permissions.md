@@ -124,6 +124,8 @@ Kontoen som logger inn på en [B1 Checkin](../../b1-checkin/getting-started/logg
 
 Checkin gis ikke lenger gjennom raden **(Everyone)**. Å være i en rolle med andre tillatelser gir ikke noen rett til å drive kiosken. Legg til **Checkin** i en rolle som "Check-In Volunteers", og legg kioskkontoene i den.
 
+Ansatte som fører tilsyn med innsjekking fra [Live Check-in](../attendance/live-check-in.md) trenger **View People** pluss **View Attendance** eller **Edit Attendance**; tilkalling av foreldre, flytting av rom, retting av innsjekkingstyper og nødvarslingen krever **Edit Attendance**. Registrering og administrasjon av innsjekkingsstasjoner på fanen **Stations** krever **Edit Church Settings**.
+
 :::warning
 **Domain Admins** har full tilgang til alle områder i ChurchApps-kontoen din. Tillatelsene deres kan ikke endres eller begrenses. Bruk denne rollen bare for dine mest betrodde administratorer.
 :::

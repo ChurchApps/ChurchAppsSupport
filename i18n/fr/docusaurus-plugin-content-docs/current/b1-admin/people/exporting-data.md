@@ -45,9 +45,9 @@ Pour un export complet de toutes vos données B1 (pas seulement les personnes), 
 
 1. Dans le menu Accès rapide, choisissez **Paramètres > Paramètres**.
 2. Cliquez sur le lien **Importer/Exporter** sous le nom de votre église, en haut du menu de paramètres à gauche.
-3. Sélectionnez **Base de données B1** dans la liste déroulante **Source des données**.
+3. Sous **Choisir une source de données**, cliquez sur la carte **Base de données B1**.
 4. Vérifiez l'aperçu des données, puis cliquez sur **Continuer vers la destination**.
-5. Sélectionnez **Archive ZIP d'export B1** comme destination de l'export.
+5. Sous **Envoyer vers**, cliquez sur **Archive ZIP d'export B1**, puis cliquez sur **Démarrer l'export**.
 6. Suivez la progression de l'export jusqu'à ce que tous les éléments affichent une coche verte.
 7. Le fichier d'export se téléchargera automatiquement. Recherchez le fichier `B1Export` dans votre dossier de téléchargements.
 8. Décompressez le fichier pour accéder aux fichiers CSV individuels (comme `people.csv`) que vous pouvez ouvrir dans Excel, Google Sheets ou Numbers.
@@ -64,7 +64,7 @@ L'archive ZIP d'export B1 est une sauvegarde complète des données de votre ég
 - les champs personnalisés et leurs valeurs
 - les listes de personnes enregistrées
 
-Si la photo d'une personne ne peut pas être téléchargée ou lue pendant l'export, cette photo est ignorée et l'export se poursuit sans elle.
+Si la photo d'une personne ne peut pas être téléchargée ou lue pendant l'export, cette photo est ignorée et l'export se poursuit sans elle. Si une autre partie de vos données ne peut pas être lue, B1 Transfer affiche une erreur au lieu de produire une sauvegarde incomplète.
 
 Pour la restaurer, choisissez **Archive ZIP d'import B1** comme source et **Base de données B1** comme destination (voir [Importer des données](./importing-data.md)). Les foyers, les contacts de récupération et les listes enregistrées sont reconstruits avec les personnes. Les filtres des listes enregistrées sont redirigés vers les groupes, fonds, campus et champs personnalisés restaurés.
 :::

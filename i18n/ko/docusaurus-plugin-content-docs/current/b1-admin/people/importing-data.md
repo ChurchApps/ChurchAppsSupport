@@ -31,7 +31,7 @@ B1 Transfer 도구를 사용하면 기존 데이터를 B1으로 쉽게 가져올
 3. 왼쪽 설정 메뉴 상단의 교회 이름 아래에 있는 **Import/Export** 링크를 클릭합니다.
 4. 그러면 [transfer.b1.church](https://transfer.b1.church)에서 **B1 Transfer** 도구가 새 탭으로 열립니다.
 
-Transfer 도구는 Source(원본), Preview(미리 보기), Destination(대상), Run(실행)의 네 단계로 진행됩니다.
+Transfer 도구는 Source(원본), Preview(미리 보기), Destination(대상), Transfer(이전)의 네 단계로 진행됩니다.
 
 ---
 
@@ -63,7 +63,7 @@ Transfer 도구는 Source(원본), Preview(미리 보기), Destination(대상), 
 - Email, Home Phone, Mobile Phone, Work Phone
 - Address Line 1, Address Line 2, City, State, Zip Code
 - Birth Date, Anniversary, Gender, Marital Status, Membership Status
-- Household/Family Name
+- Household/Family Name — 값이 같은 사람들은 하나의 가구로 묶입니다. 가족을 함께 유지하려면 이 열을 매핑하세요. 성이 같은 것만으로는 충분하지 않으며, 값이 없는 사람은 각자 자신의 가구를 갖게 됩니다
 - Group Name — 이름으로 사람을 그룹에 배정합니다
 - **Custom Field (match by name)** — 열의 값을 교회의 [사용자 지정 사람 필드](../settings/custom-fields.md) 중 하나에 저장합니다. **B1 field name** 상자가 나타나며, 열 제목으로 채워져 있습니다. B1에 있는 필드 이름과 정확히 같도록 수정하세요(대소문자는 상관없습니다).
 - **Form Answer (custom field)** — 열의 값을 사람의 기록에 연결된 사용자 지정 필드로 저장합니다. 이 옵션을 사용하면 양식의 이름을 입력하라는 안내가 나타납니다.
@@ -90,6 +90,19 @@ Transfer 도구는 Source(원본), Preview(미리 보기), Destination(대상), 
 - **Donations** — 배치, 펀드, 기부자, 금액을 보여 줍니다.
 - **Forms** — 양식 이름과 내용 유형을 보여 줍니다.
 
+탭 위에는 도구가 읽은 **People**, **Households**, **Groups**, **Gifts**, **Attendance**, **Forms** 개수가 표시되며, 일련의 검사를 실행합니다. 초록색 상자는 이전을 막는 항목이 없다는 뜻이며, 노란색 상자는 주의가 필요한 검사 항목(예: 파일에 헌금자가 없는 헌금)과 중복으로 보이는 사람의 수를 나열합니다. 파일에 헌금이 있다면 **Giving summary**에 통화별 합계가 표시되어 기존 시스템과 비교할 수 있습니다.
+
+파일을 수정하지 않고 문제를 고치려면 **Review and repair records**를 여세요. 여기서 하는 변경은 이번 이전에만 적용됩니다:
+
+- **Find a person**은 이름, 이메일 또는 ID로 검색합니다. **Possible duplicates**를 클릭하면 파일의 다른 사람과 비슷해 보이는 사람만 나열합니다.
+- 사람의 **First name**, **Last name**, **Email**, **Household key**(같은 키를 가진 사람은 한 가구로 묶입니다)를 편집하거나, **Exclude**를 클릭하여 제외할 수 있습니다. 사람을 제외하면 그 사람의 헌금, 출석, 그룹 구성원, 양식 제출 내용도 함께 빠집니다.
+- **Clean email and phone spacing**은 불필요한 공백을 제거하고 이메일 주소를 소문자로 바꿉니다.
+- 파일에 캠퍼스가 있다면 **Campus**를 고르고 **Keep only this campus's people and related records**를 클릭하여 한 캠퍼스만 이전할 수 있습니다. 익명 헌금은 제외되며, 펀드 같은 공유 설정은 유지됩니다.
+- 헌금자가 파일에 없는 헌금은 **Assign all gifts for missing donor** 아래에서 사람을 골라 그 헌금을 그 사람에게 배정할 수 있습니다.
+- **Reset review edits**는 위의 모든 변경을 되돌립니다.
+
+데이터가 이전 과정에서 손실되지 않는지 확인하려면 **Test B1 archive**를 클릭하세요. 도구가 브라우저에서 B1 zip 파일을 만들고 다시 읽어 들인 뒤, 개수나 헌금 합계의 차이를 보고합니다. 그 zip을 보관하려면 **Download test archive**를 클릭하세요.
+
 계속하기 전에 주의 깊게 확인하세요. 잘못된 부분이 있다면 **Start Over**를 클릭하고 원본 파일을 수정하세요.
 
 ---
@@ -98,10 +111,24 @@ Transfer 도구는 Source(원본), Preview(미리 보기), Destination(대상), 
 
 데이터를 보낼 위치를 선택합니다.
 
-- **B1 Database** — 교회의 B1 데이터베이스로 직접 가져옵니다. 이 옵션을 선택하면 추가될 기록의 최종 개수가 표시됩니다. **Start Transfer**를 클릭하여 확인하세요.
+- **B1 Database** — 교회의 B1 데이터베이스로 직접 가져옵니다. 이 옵션을 선택하면 도구가 현재 B1 기록을 확인한 뒤 교회 이름에 대한 **Review changes to**를 보여 주고([기존 사람과 일치 항목 검토](#reviewing-matches) 참조), 이어서 추가될 기록의 최종 개수를 보여 줍니다. **Start Transfer**를 클릭하여 확인하세요.
 - **B1 Export Zip** — 데이터를 B1 형식의 zip 파일로 다운로드합니다. 나중에 **B1 Import Zip**으로 복원할 수 있습니다. 백업에 적합합니다.
 - **Breeze Export Zip** — 데이터를 Breeze 형식으로 변환합니다.
 - **Planning Center Zip** — 데이터를 Planning Center 형식으로 변환합니다.
+- **Tithe.ly Export** 및 **CCB / Pushpay Export** — 데이터를 해당 시스템이 사용하는 형식으로 변환합니다.
+
+Breeze, Tithe.ly, CCB / Pushpay 파일에서는 여러 기금에 나뉜 헌금이 기금마다 한 행씩 기록되며, 각 행에는 해당 기금의 금액이 담깁니다.
+
+### 기존 사람과 일치 항목 검토 {#reviewing-matches}
+
+**B1 Database**로 가져오면 도구는 들어오는 사람 각각을 B1에 이미 있는 사람과 비교하고, 가능성이 높은 일치 항목을 **Review possible duplicates** 아래에 나열합니다. 각 항목은 들어오는 사람과 기존 사람을 나란히 보여 주며(이름, 이메일, 전화번호, 주소, 생일, 가구), 어떤 항목이 일치했는지도 표시합니다. 일치하지 않는 생일은 주황색으로 표시됩니다. 들어오는 사람마다 다음 중 하나를 선택하세요:
+
+- **Keep both**(기본값) — 들어오는 사람을 새 사람으로 추가합니다.
+- **Link existing** — 새로 만드는 대신 기존 B1 사람과 가구를 사용합니다. 그 사람의 헌금, 출석 및 기타 기록이 그 사람에게 연결됩니다.
+- **Merge blank fields** — **Link existing**과 같이 연결하되, B1에 전화번호, 이메일 또는 생일이 없는 경우 기존 사람의 해당 정보를 채웁니다. B1에 이미 있는 값은 덮어쓰지 않으며, 사용자 지정 필드 값도 바뀌지 않습니다.
+- **Skip and exclude related records** — 그 사람을 제외하고, 그 사람의 헌금 및 기타 기록도 함께 제외합니다.
+
+**Link all unique name and contact matches**는 이름과 연락처가 B1의 한 사람과 정확히 일치하는 모든 사람을 연결합니다. **Reset all**은 모든 사람을 다시 **Keep both**로 되돌립니다. 목록 아래 줄에는 연결, 업데이트, 건너뛰기될 항목과 제외될 헌금 수가 합계로 표시됩니다. 병합될 사람이 있으면 **Start Transfer**를 사용하기 전에 **Apply the reviewed profile updates. Back up B1 first.**를 체크해야 합니다.
 
 :::warning
 원본과 대상의 형식은 같을 수 없습니다. 같은 형식이면 도구가 실수로 데이터가 중복되지 않도록 경고합니다.
@@ -109,7 +136,7 @@ Transfer 도구는 Source(원본), Preview(미리 보기), Destination(대상), 
 
 ---
 
-## 4단계 - 실행
+## 4단계 - 이전 {#step-4---run}
 
 도구가 전송을 처리하며 각 단계의 진행 상황을 표시합니다.
 
@@ -128,6 +155,12 @@ Transfer 도구는 Source(원본), Preview(미리 보기), Destination(대상), 
 :::info
 **B1 Import Zip**을 복원할 때, 파일에 없는 항목을 가리키는 기록은 가져오기를 중단하지 않고 건너뜁니다. 여기에는 zip에 없는 사람이나 그룹의 그룹 구성원 정보, 삭제된 그룹이나 사람의 출석 기록, 삭제된 예배 시간과 그룹 간의 연결이 포함됩니다. 어떤 예배 시간에도 연결되지 않은 출석 세션은 그대로 복원됩니다. 마찬가지로 내보낼 때 다운로드하거나 읽을 수 없는 사진은 제외되므로 **Photos** 단계가 계속 진행됩니다.
 :::
+
+**B1 Database**로 가져오기가 끝나면 **Verify the transfer**가 지금 B1에 있는 내용을 이전 상태 및 선택한 내용과 비교합니다. **Check database counts**를 클릭하면 기록 종류별 예상 개수와 현재 개수, 그리고 통화, 연도, 헌금자, 펀드, 배치, 상태별 헌금 합계를 볼 수 있습니다. 녹색 결과는 개수, 관계, 헌금 합계가 일치한다는 뜻이며, 그렇지 않다면 다른 것을 바꾸기 전에 차이를 검토하세요. **Download count report**는 비교 결과를 JSON 파일로 저장합니다. 여기에는 기록 ID와 헌금 합계가 포함되므로 비공개로 보관하세요.
+
+**Recent activity on this browser**에는 최근 이전 20건까지(형식, 시각, 결과)가 나열됩니다. 기록일 뿐이며, 실행을 재개하거나 되돌릴 수는 없습니다.
+
+단계가 실패하면 전송은 그 지점에서 멈춥니다. 가져오기의 경우 메시지에 일부 레코드가 이미 저장되었을 수 있다는 내용과 확인해야 할 배치가 표시됩니다. 다시 가져오기를 실행하기 전에 B1 Admin의 **Settings > Batches**에서 해당 배치를 확인하고, 필요하면 실행 취소하세요. 그렇지 않으면 사람이나 헌금이 두 번 들어갈 수 있습니다.
 
 :::warning
 전송이 진행 중일 때는 브라우저를 닫지 마세요. 모든 단계가 완료로 표시될 때까지 기다리세요.
@@ -194,3 +227,5 @@ Tithe.ly 내보내기는 한 번에 한 파일씩 가져올 수 있습니다. �
 문제가 있다면 People 페이지에서 개별 프로필을 수정할 수 있습니다. 또한 전송 도구를 다시 실행하여 백업용으로 [데이터를 내보낼](exporting-data.md) 수도 있습니다.
 
 가져오기 자체가 잘못되었다면(잘못된 파일, 잘못 매핑된 열, 두 번 들어온 사람 등), 30일 이내에 가져오기 전체를 되돌릴 수 있습니다. **B1 Database**로 가져올 때마다 B1 Admin의 **Settings > Batches**에 *Import from `<source>` `<date>`*라는 이름의 배치가 기록됩니다. 여기에서 **Undo**를 클릭하면 가져오기로 만들어진 모든 항목이 제거되며, 그다음 파일을 고쳐서 다시 가져오면 됩니다. 가져온 후 누군가 수정한 기록은 그대로 남습니다. [배치](../settings/batches.md)를 참조하세요.
+
+가져오기 결과가 화면에 남아 있는 동안 B1 Transfer에는 **Undo Import** 버튼도 있습니다. 이 버튼은 가져오기로 만들어진 기록을 삭제하며, 그 이후 편집한 기록도 포함됩니다. 가져오기가 기존 사람의 필드를 병합했다면 버튼은 **Undo changes**라고 표시되며, 그 필드는 이후 아무도 바꾸지 않은 경우에만 원래 값으로 돌아갑니다. 같은 가져오기의 배치를 **Settings > Batches**에서 따로 되돌리지 마세요. B1이 일부 기록이 삭제되었는지 확인할 수 없으면 도구가 그 개수를 알려 줍니다. **Undo Import**를 다시 클릭하면 삭제되지 않은 기록만 다시 시도합니다.

@@ -33,24 +33,29 @@ Le contenu est organisé du plus général au plus spécifique :
 Pour explorer les programmes :
 
 1. Visitez la page d'accueil de Lessons.church.
-2. Faites défiler les bandeaux **Programmes disponibles**, ou utilisez les images de tranche d'âge de la bannière pour accéder directement à l'un d'eux.
+2. Faites défiler jusqu'aux bandeaux **Programmes disponibles**. Pour filtrer par âge, cliquez sur un lien d'âge sous la zone de recherche de la page d'accueil.
 3. Cliquez sur **En savoir plus** pour un programme, ou sur l'une des vignettes d'étude.
 
 Chaque page de programme comprend :
 
-- **Nom et description en une ligne** en haut, avec l'image du programme.
+- **Groupe d'âge, nom et description en une ligne** en haut, avec l'image du programme.
 - **Voir la bande-annonce** -- Les programmes qui comportent une vidéo de présentation affichent ce bouton. Cliquez dessus pour lire la bande-annonce dans une fenêtre contextuelle ; cliquez sur **Fermer** pour revenir.
-- **Études** -- La description complète du programme, suivie de ses études. Les programmes qui organisent leurs études en catégories affichent une rangée d'onglets : **Toutes** plus un onglet par catégorie, par ordre alphabétique. Cliquez sur un onglet pour filtrer ; les études d'une catégorie apparaissent dans l'ordre défini par le fournisseur.
+- **Description** -- La description complète du programme, sous la bannière.
+- **Études** -- Les études du programme. Les programmes qui organisent leurs études en catégories affichent une rangée d'onglets : **Toutes** plus un onglet par catégorie, par ordre alphabétique. Cliquez sur un onglet pour filtrer ; les études d'une catégorie apparaissent dans l'ordre défini par le fournisseur.
 
-Chaque carte d'étude affiche son image, sa durée (**1 semaine**, **4 semaines**, etc., une semaine par leçon), son nom et le début de sa description. Cliquez sur la carte pour ouvrir l'étude.
+Chaque carte d'étude affiche son image, son nom, le nombre de leçons qu'elle contient (par exemple, **4 leçons**) et sa courte description. Cliquez sur la carte pour ouvrir l'étude.
 
 ## Parcourir les études
 
 Depuis une page de programme :
 
-1. Cliquez sur une carte d'étude. La page de l'étude affiche le nom du programme sous forme de lien de fil d'Ariane au-dessus du nom de l'étude.
-2. Lisez la description de l'étude sous **Leçons**, puis parcourez les cartes de leçons. Les leçons apparaissent dans l'ordre d'enseignement.
-3. Chaque carte de leçon affiche son image, son nom court (par exemple, « Leçon 3 »), son titre et le début de sa description. Cliquez sur **VOIR PLUS** ou n'importe où sur la carte pour ouvrir la leçon.
+1. Cliquez sur une carte d'étude. La page de l'étude affiche le nom du programme sous forme de lien de fil d'Ariane au-dessus du nom de l'étude, avec l'image de l'étude.
+2. Sous le nom se trouvent les boutons de l'étude :
+   - **Trouver dans FreePlay** -- Indications pour trouver cette étude dans l'application TV FreePlay. Voir [Diffuser des leçons sur une TV](./index.md#playing-lessons-on-a-tv).
+   - **Planifier dans B1** -- Explique comment planifier ce programme d'études dans B1 Admin. Voir [L'en-tête de la leçon](./viewing-lessons.md#the-lesson-header).
+   - **Copier le lien** -- Copie l'adresse de la page.
+3. Lisez la description de l'étude, puis parcourez la liste des leçons. Les leçons apparaissent dans l'ordre d'enseignement.
+4. Chaque ligne de leçon affiche l'image de la leçon, son nom court (par exemple, « Leçon 3 »), son titre et sa description. Cliquez sur une ligne pour ouvrir la leçon.
 
 De là, vous pouvez cliquer sur n'importe quelle leçon pour voir son contenu complet, y compris les sections, les rôles et le matériel téléchargeable. Voir [Consulter les leçons](./viewing-lessons.md) pour une présentation détaillée.
 

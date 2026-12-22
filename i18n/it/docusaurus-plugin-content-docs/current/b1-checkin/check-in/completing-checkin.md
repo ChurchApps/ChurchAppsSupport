@@ -23,7 +23,7 @@ Dopo aver verificato il tuo nucleo familiare e aver effettuato eventuali assegna
 ## Come effettuare il check-in
 
 1. Dalla **schermata di verifica del nucleo familiare**, tocca **Check In** in fondo alla schermata. Il pulsante mostra quante persone sono selezionate, ad esempio **Check In -- 3**.
-2. L'app invia i dati di presenza al server e mostra la schermata **Fatto**: un segno di spunta verde, **Sei a posto!**, **Buon servizio.** e le foto e i nomi di tutti i registrati.
+2. L'app invia i dati di presenza al server e mostra **Conferma del check-in…** finché il server non lo conferma. Poi mostra la schermata **Fatto**: un segno di spunta verde, **Sei a posto!**, **Buon servizio.** e le foto e i nomi di tutti i registrati.
 
 Non c'è altro da fare. La presenza della tua famiglia è stata registrata.
 
@@ -43,7 +43,7 @@ Nulla viene registrato mentre un check-in è rifiutato, quindi puoi cambiare sta
 
 ## Stampa delle etichette {#label-printing}
 
-Se è configurata una stampante di rete, l'app stampa automaticamente le etichette dopo il check-in. La schermata di conferma mostra **Stampa dei tuoi cartellini in corso...** mentre lavora e **Cartellini stampati** quando le etichette sono state inviate alla stampante.
+Se è configurata una stampante di rete, l'app stampa automaticamente le etichette una volta che il server ha confermato il check-in. La schermata di conferma mostra **Stampa dei tuoi cartellini in corso...** mentre lavora e **Cartellini stampati** quando le etichette sono state inviate alla stampante.
 
 - Le **etichette con il nome** vengono stampate per ogni persona assegnata a un gruppo con l'impostazione **Stampa cartellino** attiva. Le etichette contengono il nome della persona, l'assegnazione al gruppo e le informazioni su allergie o note, se presenti.
 - I **tagliandi per il ritiro dei genitori** vengono stampati quando una persona registrata appartiene a un gruppo con l'impostazione **Ritiro dei genitori** attiva. Le persone registrate come **Volontario** vengono escluse, quindi un addetto all'infanzia che presta servizio in una stanza con Ritiro dei genitori non riceve un tagliando. Il tagliando elenca i bambini, le loro assegnazioni ai gruppi e un **codice di sicurezza univoco di 4 caratteri**.
@@ -64,9 +64,11 @@ Se le etichette non vengono stampate, apri le Impostazioni amministratore toccan
 
 Il server tiene il conto di quante settimane consecutive ha frequentato il servizio ciascuna persona. Quando qualcuno raggiunge un multiplo di cinque -- 5, 10, 15 settimane e così via -- la schermata di conferma festeggia con coriandoli e un banner **Settimane di fila!**, e resta visibile un po' più a lungo, così la famiglia lo vede. Non c'è nulla da configurare: avviene automaticamente.
 
-## Se qualcosa va storto
+## Se qualcosa va storto {#if-something-goes-wrong}
 
-Se il check-in o la stampa delle etichette non riesce -- di solito perché il tablet ha perso la connessione -- la schermata di conferma mostra **Qualcosa non ha funzionato -- rivolgiti a un volontario.** e torna alla schermata di ricerca. Non viene registrato nulla per chi non è stato salvato, quindi cerca di nuovo la famiglia ed effettua il check-in una seconda volta; chi è stato salvato mostra **Già registrato** nella schermata del nucleo familiare. Vedi [Risoluzione dei problemi e funzionamento offline](../getting-started/troubleshooting.md).
+**Il check-in non può essere confermato.** Se il chiosco perde la connessione o il server non risponde, mostra **Check-in non confermato** -- *Tieni i bambini con te. Chiedi allo staff di verificare le presenze prima di riprovare.* -- e nessuna etichetta viene stampata. Tocca **Torna alla ricerca** (il chiosco torna lì anche da solo). Il check-in potrebbe essere stato salvato oppure no, quindi cerca di nuovo la famiglia: chi è stato salvato mostra **Già registrato** nella schermata del nucleo familiare. Registra solo le persone che mancano. Vedi [Risoluzione dei problemi e funzionamento offline](../getting-started/troubleshooting.md).
+
+**Le etichette non vengono stampate.** Se il check-in è stato salvato ma le etichette non possono essere inviate alla stampante, compare una finestra **Le etichette richiedono attenzione**: *Controlla la stampante prima di riprovare. Alcune etichette potrebbero essere state stampate. Riprovando viene inviato di nuovo l'intero set.* Tocca **Riprova la stampa** dopo aver sistemato la stampante, oppure **Continua senza stampare** per concludere senza etichette -- il check-in resta registrato in entrambi i casi. Segui la procedura della tua chiesa per etichette mancanti o duplicate; un volontario può [ristamparle](./checking-out.md#reprinting-labels) in seguito da una postazione Check-in assistito o Check-out. Quando il chiosco gira in un browser web, che non può stampare, la finestra dice che la stampa richiede una postazione nativa.
 
 ## Cosa succede dopo il check-in
 

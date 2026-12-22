@@ -20,19 +20,32 @@ Quando sai quale argomento vuoi insegnare ma non sei sicuro di quale programma o
 
 ## Come cercare
 
-1. Clicca sulla casella **Cerca...** nell'intestazione in cima a qualsiasi pagina di Lessons.church. Da telefono, tocca l'icona di ricerca.
-2. Digita almeno due caratteri di una parola chiave o una frase (ad esempio, "perdono", "Davide e Golia" o "preghiera"). Fino a otto risultati corrispondenti compaiono in un elenco sotto la casella mentre digiti -- clicca su uno per andare direttamente ad esso.
-3. Premi **Invio**, oppure clicca su **Vedi tutti i risultati**, per aprire la pagina completa dei risultati di ricerca. Mostra quanti risultati sono stati trovati e li dispone in schede.
+1. Nella home page, digita nella casella **Cerca lezioni e studi** e clicca su **Cerca**. Nelle altre pagine, clicca sull'icona di ricerca nell'intestazione per aprire la casella **Cerca...**.
+2. Digita una parola chiave o una frase (ad esempio "perdono", "Davide e Golia" o "preghiera"). Nella casella dell'intestazione, fino a otto risultati corrispondenti compaiono in un elenco sotto la casella mentre digiti -- clicca su uno per andare direttamente ad esso.
+3. Premi **Invio** (oppure clicca su **Vedi tutti i risultati** nella casella dell'intestazione) per aprire la pagina completa dei risultati di ricerca.
 
-Clicca sulla **X** nella casella per cancellare la ricerca.
+Per sfogliare una sola fascia d'età senza una parola chiave, clicca su un link per età sotto la casella di ricerca della home page.
 
 ## Come funziona la ricerca
 
 La ricerca esamina i nomi, le descrizioni, le categorie e le fasce d'età di ogni programma, studio e lezione della libreria di Lessons.church. Trova anche l'inizio di una parola, quindi "bapt" trova "baptism" (battesimo). Le corrispondenze nel nome pesano di più, e programmi e studi compaiono leggermente prima delle singole lezioni. I contenuti dei fornitori esterni non sono inclusi nei risultati di ricerca.
 
+Se la ricerca include il nome di una fascia d'età (ad esempio "preghiera prescolare"), vengono mostrati solo i risultati di quella fascia.
+
+## Filtrare i risultati {#filtering-results}
+
+La pagina dei risultati di ricerca ha una propria casella di ricerca, che suggerisce corrispondenze mentre digiti, e due filtri:
+
+- **Fascia d'età** -- **Tutte le età**, oppure una fascia d'età
+- **Tipo di risorsa** -- **Tutte le risorse**, **Programmi**, **Studi** o **Lezioni**
+
+Scegli un filtro e clicca su **Cerca**. Puoi cercare anche solo con un filtro, senza parola chiave, per elencare tutto ciò che appartiene a quella fascia d'età o a quel tipo.
+
 ## Navigazione dei risultati
 
-Ogni risultato è etichettato come **programma**, **studio** o **lezione**, insieme alla sua fascia d'età quando è impostata. Gli studi indicano a quale programma appartengono e le lezioni mostrano il loro programma e studio. Studi e programmi mostrano anche quante lezioni contengono, e le eventuali categorie a cui lo studio appartiene compaiono come piccole etichette. Clicca su qualsiasi risultato per andare direttamente a quella pagina. La pagina di una lezione mostra il contenuto completo, le sezioni, i ruoli e i materiali scaricabili.
+La pagina mostra quanti risultati sono stati trovati (ad esempio **1–20 di 45 risultati**) e li elenca 20 alla volta. Usa **Pagina successiva** e **Pagina precedente** in fondo per scorrerli.
+
+Ogni risultato mostra la sua immagine, una riga di etichetta con la fascia d'età, il suo tipo (**programma**, **studio** o **lezione**) e il programma e lo studio a cui appartiene, poi il nome e la descrizione. Clicca su un risultato per andare direttamente a quella pagina. La pagina di una lezione mostra il contenuto completo, le sezioni, i ruoli e i materiali scaricabili.
 
 ## Quando usare la ricerca
 

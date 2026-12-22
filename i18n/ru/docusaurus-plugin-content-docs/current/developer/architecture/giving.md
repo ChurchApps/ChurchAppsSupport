@@ -36,7 +36,7 @@ ChurchApps работает с пожертвованиями по модели 
 └─────────────────────┬───────────────────────┘
                       │  сохранение donations + fundDonations — дедупликация через eventLogs / transactionId
                       ▼
-                MySQL (схема giving)
+        SQLite (giving tables, church file)
 ```
 
 Три принципа действуют во всём стеке:
@@ -109,7 +109,7 @@ Paystack отличается от остальных тем, что деньг�
 
 ## Модель данных
 
-Схема giving (`Api/src/modules/giving/db/DatabaseTypes.ts`, модели в `models/`) — это схема MySQL, доступ к которой идёт через Kysely:
+Схема giving (`Api/src/modules/giving/db/DatabaseTypes.ts`, модели в `models/`) хранится в файле SQLite каждой церкви и доступна через Kysely (см. [База данных](../api/database.md)):
 
 | Таблица | Назначение |
 |-------|-------|
@@ -184,7 +184,7 @@ Paystack отличается от остальных тем, что деньг�
 
 Пожертвование со статусом `failed` — это единица работы для восстановления. `GET /giving/donations/failed` перечисляет их с последним сообщением о сбое от шлюза из `eventLogs` и флагом `canRetry` из возможностей шлюза; `POST /giving/donate/retry/:donationId` вызывает `retryFailedPayment` провайдера (Stripe оплачивает открытый счёт), а получившийся вебхук переводит строку в `complete` через обычный путь дедупликации. Письма с напоминанием об оплате отправляются донору из обработчика вебхука в день 0, затем `DunningHelper.run` из полуночного таймера (подключён и в `lambda/timer-handler.ts`, и в `RailwayCron.ts`) на 3-й и 7-й день; каждая отправка записывается в `eventLogs` как `provider: "dunning"`, `providerId: "<donationId>:<day>"`, поэтому повторный запуск никогда не отправит письмо дважды. Когда Stripe сдаётся и отменяет подписку (`customer.subscription.deleted` с `cancellation_details.reason: "payment_failed"`), `DunningHelper.notifyCanceled` отправляет донору одно письмо (`providerId: "<subscriptionId>:canceled"`); отмены, инициированные донором или администратором, остаются без уведомления. Stripe никогда не добавляет события в уже существующий эндпоинт: после изменения `StripeHelper.webhookEvents` либо пересохраните шлюз, либо запустите `tools/manual/stripe-webhook-events.ts` (по умолчанию сухой прогон, `--apply` для записи) против продакшена.
 
-Провайдеры с `logsDonationsImmediately` (PayPal, Kingdom Funding, Paystack) записывают списания из ответа на `/charge` (для успешного сценария вебхук не нужен), а Stripe опирается на `payment_intent.succeeded` / `invoice.paid` и ACH `payment_intent.processing`. Обработка комиссий (`POST /giving/donate/fee`, флаг шлюза `payFees` и `calculateFees` каждого провайдера) вычисляет наценку «покрыть комиссии» на стороне донора — B1 не берёт платформенной доли, поэтому никакой комиссии приложения не добавляется.
+Провайдеры с `logsDonationsImmediately` (PayPal, Kingdom Funding, Paystack) записывают списания из ответа на `/charge` (для успешного сценария вебхук не нужен), а Stripe опирается на `payment_intent.succeeded` / `invoice.paid` и ACH `payment_intent.processing`. Обработка комиссий (`POST /giving/donate/fee`, флаг шлюза `payFees` и `calculateFees` каждого провайдера) вычисляет наценку «покрыть комиссии» на стороне донора — B1 не берёт платформенной доли, поэтому никакой комиссии приложения не добавляется. Тип в запросе комиссии (`type`) определяет набор ставок: `type: "ach"` заставляет `DonateController.calculateFee` передавать `paymentType: "bank"` в `GatewayService.calculateFees`, любое другое значение передаёт `"card"`. Банковый путь Stripe использует `flatRateACH` (процент), ограниченный `hardLimitACH`; банковый путь Kingdom Funding использует `flatRateKFACH` / `transFeeKFACH`, и каждый из них откатывается к `flatRateKF` / `transFeeKF`, если значение не задано или пусто (`0` — это реальное значение). Формы Stripe, Kingdom Funding и участника (`MultiGatewayDonationForm`) отправляют `type: "ach"` для банковских пожертвований, а гостевая форма Kingdom Funding повторно запрашивает комиссию, когда донор переключает Card / Bank.
 
 :::info
 Пути списания и вебхуков записывают одни и те же строки `donations` / `fundDonations`. `transactionId` — ключ соединения, который не даёт оптимистичной записи списания и последующему вебхуку создать два пожертвования за одно подношение.

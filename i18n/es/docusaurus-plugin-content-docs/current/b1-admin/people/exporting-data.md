@@ -45,9 +45,9 @@ Para una exportación completa de todos sus datos de B1 (no solo de personas), u
 
 1. En el menú Jump, elija **Settings > Settings**.
 2. Haga clic en el enlace **Import/Export** bajo el nombre de su iglesia, en la parte superior del menú de configuración de la izquierda.
-3. Seleccione **B1 Database** en el menú desplegable **Data Source**.
+3. En **Choose a data source**, haga clic en la tarjeta **B1 Database**.
 4. Revise la vista previa de los datos y haga clic en **Continue to Destination**.
-5. Seleccione **B1 Export Zip** como destino de la exportación.
+5. En **Send it to**, haga clic en **B1 Export Zip** y luego en **Start Export**.
 6. Supervise el progreso de la exportación hasta que todos los elementos muestren una marca verde.
 7. El archivo de exportación se descargará automáticamente. Busque el archivo `B1Export` en su carpeta de descargas.
 8. Descomprima el archivo para acceder a los archivos CSV individuales (como `people.csv`) que puede abrir en Excel, Google Sheets o Numbers.
@@ -64,7 +64,7 @@ El archivo B1 Export Zip es una copia de seguridad completa de los datos de su i
 - campos personalizados y sus valores
 - listas guardadas de personas
 
-Si la foto de una persona no se puede descargar o leer durante la exportación, esa foto se omite y la exportación continúa sin ella.
+Si la foto de una persona no se puede descargar o leer durante la exportación, esa foto se omite y la exportación continúa sin ella. Si cualquier otra parte de sus datos no se puede leer, B1 Transfer muestra un error en lugar de crear una copia de seguridad incompleta.
 
 Para restaurarla, elija **B1 Import Zip** como origen y **B1 Database** como destino (consulte [Importar datos](./importing-data.md)). Los hogares, los contactos de recogida y las listas guardadas se reconstruyen junto con las personas. Los filtros de las listas guardadas se apuntan a los grupos, fondos, campus y campos personalizados restaurados.
 :::

@@ -33,6 +33,12 @@ description: "在 B1 Admin 中审查并批准会员的个人资料变更请求�
 2. 点击 **My Work**。
 3. 在 Tasks 下点击 **Assigned to My Groups** 标签。
 
+## 请求到达时的通知 {#request-notification}
+
+当成员发送个人资料变更时，除发送者本人外，目录审批小组的每位成员都会立即收到一条 B1 通知和一封电子邮件，除非其[通知偏好设置](../../b1-church/getting-started/notification-preferences.md)关闭了该电子邮件。两者均显示“个人资料变更请求正在等待您的审核。”，电子邮件中的 **View Details** 链接会在 B1 Admin 中打开该任务。
+
+每次成员保存时，审核人员都会收到一条通知，即使该次保存包含多项更改。如果该成员已有一条关于其本人、正在等待审核的未结个人资料变更请求，则不会再发出新通知；新请求仍会出现在任务列表中。
+
 ## 审查并批准请求 {#reviewing-and-approving-a-request}
 
 1. 点击个人资料变更任务将其打开。任务标题为 *Profile changes for* 加上该人员的姓名。
@@ -71,7 +77,7 @@ description: "在 B1 Admin 中审查并批准会员的个人资料变更请求�
 3. 在 **Directory Approval Group** 下，选择应审查个人资料变更请求的小组。
 4. 点击 **Save**。
 
-该小组的任何成员，都会在仪表板的 **Assigned to My Groups** 下看到新进来的个人资料变更请求。
+该小组的任何成员都会在仪表板的 **Assigned to My Groups** 下看到新进来的个人资料变更请求，并会在请求到达时收到通知（请参阅[请求到达时的通知](#request-notification)）。
 
 同一个通讯录审批小组也会审查**账户删除请求**——请参阅[审查账户删除请求](./account-deletion.md)。
 

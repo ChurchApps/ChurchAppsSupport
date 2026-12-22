@@ -15,7 +15,7 @@ Los bloques son piezas de contenido de su sitio web que crea una vez y reutiliza
 <h4>Antes de empezar</h4>
 
 - Necesita permiso para editar el contenido del sitio web
-- Use una computadora o una tableta; el editor de bloques es el mismo editor de pantalla completa que se usa para las páginas
+- El editor de bloques es el mismo editor de pantalla completa que se usa para las páginas, así que una computadora o una tableta es lo más cómodo, aunque también funciona en un teléfono.
 
 </div>
 

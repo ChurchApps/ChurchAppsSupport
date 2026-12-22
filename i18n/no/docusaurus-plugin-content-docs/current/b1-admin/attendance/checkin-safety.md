@@ -1,6 +1,6 @@
 ---
 title: "Sikkerhet ved innsjekking"
-description: "Konfigurer barnesikkerhet i B1 Admin: romkapasitet, bemanningsforhold, liste over godkjente hentepersoner og SMS til foreldre ved innsjekk."
+description: "Konfigurer barnesikkerhet i B1 Admin: romkapasitet, bemanningsforhold, liste over godkjente hentepersoner, tekstmeldinger for å tilkalle foreldre og nødvarslinger ved innsjekk."
 ---
 
 # Sikkerhet ved innsjekking
@@ -24,7 +24,7 @@ B1 har en rekke sikkerhetsfunksjoner for barn ved innsjekking: kapasitetsgrenser
 
 Hvert innsjekkingsrom (gruppe) kan ha sine egne grenser. Åpne gruppen, klikk på **Rediger** for å redigere innstillingene og finn seksjonen **Innsjekkingskapasitet**:
 
-- **Kapasitet** -- Det høyeste antallet personer som kan være sjekket inn i rommet samtidig. Når rommet er fullt, blokkeres innsjekking dit, og kiosken viser navnet på det fulle rommet.
+- **Capacity** -- Det høyeste antallet personer som kan være sjekket inn i dette rommet samtidig. Når rommet er fullt, blokkeres innsjekking dit, og kiosken viser navnet på det fulle rommet. Romvelgeren på kiosken merker også hvert rom **Open** eller **Full**, oppdatert hvert 30. sekund.
 - **Gjestekapasitet** -- En valgfri, egen grense for hvor mange gjester rommet kan romme.
 - **Stengt for innsjekking** -- Sett til **Ja** for å stoppe all innsjekking til rommet umiddelbart (for eksempel når en klasse er avlyst eller et rom ikke er tilgjengelig). Utsjekking fungerer fortsatt.
 
@@ -52,7 +52,7 @@ Kapasitet og Stengt for innsjekking er alltid harde grenser – valget mellom ad
 
 ## Innsjekkingstyper {#check-in-types}
 
-Hver innsjekking registrerer om personen er **Medlem**, **Gjest** eller **Frivillig**. Typen velges med knapper på kioskens husstandsskjerm (Medlem er standard); på en [bemannet stasjon](../../b1-checkin/getting-started/admin-settings.md) er det den frivillige som betjener kiosken som velger typen. Typene inngår i sikkerhetsreglene – frivillige gir dekning for forholdstallene, og gjester teller mot rommets gjestekapasitet.
+Hver innsjekking registrerer om personen er et **Medlem**, en **Gjest** eller en **Frivillig**. Typen velges med knapper på kioskens husstandsskjerm (Medlem er standard); på en [Assisted Check-in-stasjon](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations) er det den frivillige som betjener kiosken som velger typen. Hvis en type er valgt feil, kan ansatte rette den under gudstjenesten fra [Live Check-in](live-check-in.md#correcting-a-check-in-type). Typene inngår i sikkerhetsreglene – frivillige gir dekning for forholdstallene, og gjester teller mot rommets gjestekapasitet.
 
 ## Veiledning om alder og klassetrinn for rom {#age-and-grade-room-guidance}
 
@@ -88,24 +88,28 @@ Legg til bilder av betrodde hentepersoner når det er mulig – utsjekkingsskjer
 
 Begge funksjonene sender tekstmeldinger via menighetens tilkoblede tekstmeldingstjeneste – det finnes ingen innebygd SMS-tjeneste, så en av de støttede tjenestene må settes opp først.
 
-- **Tilkalling av foresatte** -- Fra utsjekkingsskjermen på en bemannet kiosk kan medarbeidere sende tekstmelding til foreldrene/de foresatte til et innsjekket barn (for eksempel «Kom til barnehagen, takk»).
-- **Nødvarsling** -- Fra kioskens administratorinnstillinger kan medarbeidere sende tekstmelding til de foresatte i alle innsjekkede husstander for den valgte samlingen på én gang. For å sende må du skrive **EMERGENCY** som bekreftelse.
+- **Tilkalle en forelder** -- Fra [Live Check-in](live-check-in.md#paging-a-parent) i B1 Admin klikker ansatte på **Page parent** på et innsjekket barns rad for å sende tekstmelding til de voksne i barnets husstand (for eksempel «Kom til barnehagen, takk»).
+- **Nødvarsling** -- Fra [Live Check-in](live-check-in.md#emergency-broadcast) kan ansatte sende tekstmelding til de voksne i alle innsjekkede husstander for den valgte gudstjenesten på én gang. For å sende må du skrive **SEND** som bekreftelse.
 
-Personer som har reservert seg mot tekstmeldinger, eller som ikke har registrert mobilnummer, hoppes automatisk over – kiosken viser hvor mange meldinger som ble sendt og hvor mange som ble hoppet over.
+Begge krever tillatelsen **Edit Attendance**. Personer som har reservert seg mot tekstmeldinger, eller som ikke har registrert mobilnummer, hoppes automatisk over – B1 Admin viser hvor mange meldinger som ble sendt, hvor mange som feilet, og hvor mange som ble hoppet over.
 
-Se gjennomgangen fra kioskens side i [Utsjekking og barnesikkerhet](../../b1-checkin/check-in/checking-out.md).
+:::info
+Tilkalling og nødvarsling finnes ikke lenger på B1 Checkin-kiosken. Ansatte sender dem fra Live Check-in på en telefon, et nettbrett eller en datamaskin som er innlogget i B1 Admin.
+:::
 
 ## Gjennomgang av utsjekkinger
 
-Ved en bemannet kioskstasjon finner medarbeiderne familien via sikkerhetskoden, eller etter etternavn eller telefonnummer når hentelappen mangler, og kan sjekke ut noen av barna mens andre blir værende. Hver utsjekking registrerer tidspunktet og hvem som hentet barnet. Medarbeidere kan se dette i B1 Admin:
+På en Assisted Check-in- eller Checkout-stasjon finner ansatte familien via sikkerhetskoden, eller etter etternavn eller telefonnummer når hentelappen mangler, og kan sjekke ut noen av barna mens andre blir værende. Hver utsjekking registrerer tidspunktet og hvem som hentet barnet. Medarbeidere kan se dette i B1 Admin:
 
+- **Under gudstjenesten** -- [Live Check-in](live-check-in.md) viser deltakerlisten for hvert rom, og fanen **Pickup history** lister hvem som ble hentet, av hvem og når, for en valgt dato.
 - **I dag, per rom** -- På siden Attendance klikker du på **Today** ved siden av et rom for å se hvem som fortsatt er der, og hvem som er hentet. Se [Se hvem som er i et rom i dag](index.md#seeing-who-is-in-a-room-today).
 - **Per økt eller person** -- Oppmøtelisten for økten og hver persons oppmøtehistorikk viser **Checked In By**, **Checked Out** og **Picked Up By**. Se [Detaljer om innsjekking](recording-attendance.md#check-in-details).
 
 ## Relaterte artikler
 
 - [Innsjekking](check-in.md) — oppsett av kiosk og utstyr
-- [Utsjekking og barnesikkerhet](../../b1-checkin/check-in/checking-out.md) — utsjekking på kiosken, kontroll av henting og tilkalling
+- [Live Check-in](live-check-in.md) — tilsyn med rom, tilkalling av foreldre og nødvarsling under gudstjenesten
+- [Utsjekking og barnesikkerhet](../../b1-checkin/check-in/checking-out.md) — utsjekking på kiosken og flyten for kontroll av henting
 - [Opprette grupper](../groups/creating-groups.md) — her ligger rominnstillingene
 - [Oppsett av oppmøte](setup.md) — gudstjenester, samlingstidspunkter og romtildeling
 - [Minimumsalder for private meldinger](../settings/mobile-app.md#member-directory--messaging-settings) — blokkerer nye private samtaler med barn, samtidig som de forblir i medlemsregisteret

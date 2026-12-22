@@ -46,7 +46,9 @@ Ihre Gemeinde erhält eine kostenlose Subdomain unter **yourchurch.b1.church**. 
 3. Speichern Sie Ihre Änderungen.
 
 :::info
-Ihre Subdomain muss unter allen ChurchApps-Gemeinden eindeutig sein. Ist Ihr Wunschname bereits vergeben, versuchen Sie, Ihre Stadt oder Ihr Bundesland anzuhängen (zum Beispiel „gracechurch-dallas“).
+Ihre Subdomain muss unter allen ChurchApps-Gemeinden eindeutig sein und darf nur Kleinbuchstaben und Ziffern enthalten – keine Leerzeichen, Bindestriche oder Großbuchstaben. Ist Ihr Wunschname bereits vergeben, versuchen Sie, Ihre Stadt oder Ihr Bundesland anzuhängen (zum Beispiel „gracechurchdallas“).
+
+Kann B1 die Subdomain nicht speichern, erscheint der Grund unter dem Feld **Subdomain**, und das Formular bleibt geöffnet, damit Sie ihn beheben können – zum Beispiel **Subdomain unavailable**, wenn der Name vergeben ist, oder „Please enter only lower case letters and numbers for the subdomain. Example: firstchurch“.
 :::
 
 Möchten Sie, dass Besucher Ihre Seite unter einer eigenen Domain erreichen (zum Beispiel **`www.gracechurch.org`**), lesen Sie [Eigene Domain](./custom-domain.md).

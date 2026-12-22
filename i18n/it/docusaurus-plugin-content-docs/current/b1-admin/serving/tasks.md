@@ -57,7 +57,7 @@ Da qui puoi:
 - **Riassegnare l'attività** -- Fai clic su **Assegna** per scegliere un'altra persona o un altro gruppo. Il nuovo assegnatario riceve la stessa notifica "Nuova assegnazione" che riceve una nuova attività (per un gruppo, ogni membro del gruppo viene avvisato). Non viene inviato nulla se scegli di nuovo l'assegnatario attuale.
 - **Cambiare a chi si riferisce** -- Fai clic su **Associa** per scegliere un'altra persona o un altro gruppo, oppure scegli **Nessuna persona o gruppo** per cancellare l'associazione.
 - **Cambiare la data di scadenza** -- Scegli una data nel campo **Scadenza**; viene salvata quando clicchi altrove. (Le attività create per una [conferma di un'assegnazione di servizio](./workflows.md#serving-assignment-confirmations) mostrano la loro data di scadenza ma non possono essere modificate da qui.)
-- **Aggiungere note** -- Pubblica aggiornamenti o dettagli per l'assegnatario nelle note dell'attività.
+- **Aggiungere note** -- Pubblica aggiornamenti o dettagli per l'assegnatario nelle note dell'attività. Ogni nuova nota avvisa l'assegnatario (o tutti nel gruppo assegnato) e chiunque abbia già scritto una nota sull'attività, ma non la persona che l'ha scritta.
 - **Impostare promemoria** -- Vedi [Promemoria delle attività](#task-reminders) più sotto.
 - **Rinominare l'attività** -- Fai clic sulla matita (**Modifica titolo**) accanto al titolo, digita il nuovo titolo e fai clic su **Salva** (oppure premi **Invio**). Fai clic su **Annulla** (oppure premi **Esc**) per mantenere il vecchio titolo.
 - **Eliminare l'attività** -- Fai clic su **Elimina attività** e conferma "Eliminare questa attività? Non si può annullare." Torni a **Il mio lavoro**. Per conservarne una traccia, chiudi invece l'attività.

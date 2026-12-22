@@ -38,7 +38,7 @@ description: "Configurați în B1 Admin campusuri, servicii, ore și grupuri, pe
 3. Fă clic pe **Gestionează campusurile** (în dreapta sus, în panoul **Structura serviciilor**). Aceasta te duce la **Setări → Campusuri**. Fă clic pe **Adaugă campus**, introdu numele locației (adresa și fusul orar sunt opționale) și fă clic pe **Salvează**.
 4. Revino la **Persoane → Prezență** și fă clic pe **Configurare**. Campusul tău apare acum în tabelul de configurare.
 5. Fă clic pe butonul **+ din coloana Serviciu**, sub campusul tău. Introdu un nume de serviciu, cum ar fi „Serviciul de duminică", și fă clic pe **Salvează**.
-6. Fă clic pe butonul **+ din coloana Oră**, sub serviciu. Introdu un nume pentru **ora de serviciu**, cum ar fi „9:00", completează opțional [programul de check-in](#setarea-programului-de-check-in) și fă clic pe **Salvează**. Repetă pentru fiecare oră de serviciu.
+6. Fă clic pe butonul **+ din coloana Oră**, sub serviciu. Introdu un nume pentru **ora de serviciu**, cum ar fi „9:00", completează opțional [programul de check-in](#setting-a-check-in-schedule) și fă clic pe **Salvează**. Repetă pentru fiecare oră de serviciu.
 7. Pentru a lega un grup de o oră de serviciu, deschide grupul din **Persoane > Grupuri**, fă clic pe **Editare** și folosește **Adaugă oră de serviciu** — vezi secțiunea următoare.
 
 ### Activarea urmăririi prezenței pentru un grup
@@ -58,7 +58,7 @@ Dacă ai atribuit grupul unei ore de serviciu la pasul anterior, folosește și 
 Dacă un grup se întâlnește în afara unui serviciu obișnuit -- de exemplu, un grup mic de miercuri care își urmărește propria prezență -- îl poți lăsa ca grup neprogramat. Va apărea în continuare în raportul **Prezența grupurilor** pentru raportarea prezenței.
 :::
 
-## Setarea programului de check-in
+## Setarea programului de check-in {#setting-a-check-in-schedule}
 
 Fiecare oră de serviciu poate avea un program opțional de check-in, astfel încât [auto-check-in-ul](check-in.md) să se deschidă și să se închidă singur în fiecare săptămână. Fără un program, check-in-ul pentru acea oră de serviciu rămâne disponibil oricând (atât timp cât sala nu este închisă din alte motive, de exemplu pentru că este plină).
 

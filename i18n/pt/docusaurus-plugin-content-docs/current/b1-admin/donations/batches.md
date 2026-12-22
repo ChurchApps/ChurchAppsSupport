@@ -31,6 +31,8 @@ Ao acessar **Doações > Lotes**, você verá a lista dos seus lotes. Cada linha
 
 Acima da lista, botões de ano permitem exibir somente os lotes de um ano, ou **Todos** os lotes. Ao lado deles, os botões de status **Todos**, **Abertos** e **Fechados** filtram a lista por status. A página abre em **Abertos**, para que você veja os lotes ainda em andamento, e os lotes concluídos ficam a um clique em **Fechados** ou **Todos**. Se todos os lotes estiverem fechados, a lista informa isso e aponta para **Todos**. Um resumo em uma linha mostra o número de lotes, o número de ofertas e o valor total dos lotes exibidos.
 
+Em um celular, cada lote aparece como um cartão empilhado com os campos identificados (por exemplo, **Doações** e **Total**), e os controles de ordenação da lista ficam acima dos cartões.
+
 ## Criando um Novo Lote
 
 1. Clique em **Adicionar Lote** no topo da página.

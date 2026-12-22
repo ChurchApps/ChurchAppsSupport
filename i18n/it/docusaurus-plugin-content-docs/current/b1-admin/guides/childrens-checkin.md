@@ -72,7 +72,9 @@ Ora collega tutto installando l'app di check-in su un tablet.
 
 1. Installa l'**app B1 Checkin** -- vedi l'articolo [Check-In](../attendance/check-in.md) per i link di download
 2. Accedi con un account che abbia il permesso di presenze **Checkin** (oppure **Modifica presenze**) -- vedi [Account kiosk per il check-in](../settings/roles-permissions.md#check-in-kiosk-accounts)
-3. Seleziona il tuo campus e l'orario del culto
+3. Imposta il **PIN amministratore** della postazione quando l'app lo chiede
+4. Seleziona il servizio
+5. Scegli una modalità della postazione nelle [Impostazioni di amministrazione](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations) del chiosco: **Self check-in** per i chioschi della hall delle famiglie, **Check-in assistito** per un tavolo dei volontari, oppure **Check-out** per una postazione solo per i ritiri
 
 Vedi l'articolo completo [Check-In](../attendance/check-in.md) per i passaggi dettagliati di configurazione.
 
@@ -104,7 +106,8 @@ Prima della domenica mattina, fai una prova:
    - La presenza compaia in B1 Admin, in **Persone > Presenze**
    - Se usi una stampante, un cartellino venga stampato correttamente
    - La registrazione del bambino in B1 Admin mostri l'orario **Registrato** e **Registrato da** (vedi [Dettagli del check-in](../attendance/recording-attendance.md#check-in-details))
-5. Su una postazione presidiata, registra l'uscita del bambino e verifica che la registrazione mostri ora **Check-out** e **Ritirato da**. Vedi [Check-out](../../b1-checkin/check-in/checking-out.md).
+5. Su una postazione Check-in assistito o Check-out, registra l'uscita del bambino e verifica che la registrazione mostri ora **Check-out** e **Ritirato da**. Vedi [Check-out](../../b1-checkin/check-in/checking-out.md).
+6. In B1 Admin, apri **Persone > Presenze** e fai clic su **Live Check-in**. Scegli il servizio e verifica che il conteggio dei bambini della sala e la scheda **Storico ritiri** siano corretti. È qui che il tuo team seguirà le sale, avviserà i genitori e stamperà un elenco di evacuazione la domenica. Vedi [Live Check-in](../attendance/live-check-in.md).
 
 :::tip
 Prima del lancio, forma i volontari dell'accoglienza sulla procedura di check-in. Di solito basta una breve dimostrazione di 5 minuti.
@@ -120,4 +123,5 @@ Il check-in del tuo ministero dei bambini è pronto. I genitori possono cercare 
 - [Creare gruppi](../groups/creating-groups.md) -- gestisci i gruppi dei bambini
 - [Configurazione Presenze](../attendance/setup.md) -- configura campus e culti
 - [Check-In](../attendance/check-in.md) -- configurazione dettagliata dell'app di check-in e dell'hardware
+- [Live Check-in](../attendance/live-check-in.md) — supervisione delle sale e dei ritiri durante il servizio
 - [Monitorare le presenze](../attendance/tracking-attendance.md) -- consulta i report sui check-in

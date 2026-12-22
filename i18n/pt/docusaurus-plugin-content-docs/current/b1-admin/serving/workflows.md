@@ -57,7 +57,7 @@ Ao adicionar ou editar uma etapa, você pode configurar:
 - **Nome da etapa** -- o título da coluna (por exemplo, "Ligação de boas-vindas" ou "Aguardando inscrição").
 - **Instruções** -- orientações opcionais para quem trabalha no cartão, como um roteiro de ligação ou uma lista de verificação. Elas aparecem no topo de todos os cartões desta etapa (veja [Trabalhando no quadro](#working-the-board)). Deixe em branco se não houver. Duplicar um fluxo de trabalho copia as instruções de cada etapa.
 - **Vence em (dias)** -- define automaticamente uma data de vencimento quando um cartão entra nesta etapa. Cartões que passam da data de vencimento são sinalizados como **Atrasado**.
-- **Responsável padrão** -- a pessoa ou grupo ao qual os novos cartões desta etapa são atribuídos automaticamente. Quando o responsável padrão é uma pessoa, ela recebe uma notificação de que um cartão foi atribuído a ela, e um e-mail imediatamente (veja [E-mails de atribuição](#assignment-emails)).
+- **Responsável padrão** -- a pessoa ou grupo ao qual os novos cartões desta etapa são atribuídos automaticamente. Quando o responsável padrão é uma pessoa, ela recebe uma notificação e um [e-mail](#assignment-emails) informando que um cartão foi atribuído a ela.
 - **Ações automáticas** -- ações que o sistema executa por conta própria quando um cartão chega (veja abaixo).
 - **Roteamento** -- para onde o cartão vai quando sai da etapa (veja [Roteamento](#routing-cards-with-outcomes-and-conditions)).
 
@@ -216,7 +216,7 @@ Se a etapa do cartão tiver [instruções](#building-the-board-with-steps), elas
 
 A partir da gaveta do cartão, você pode:
 
-- **Atribuir** o cartão a outra pessoa ou grupo. O novo responsável recebe uma notificação de que um cartão foi atribuído a ele, a menos que você atribua o cartão a si mesmo. Uma pessoa (não um grupo) também recebe um e-mail imediatamente (veja [E-mails de atribuição](#assignment-emails)).
+- **Atribuir** o cartão a outra pessoa ou grupo. Quando o novo responsável é uma pessoa, ela recebe uma notificação e um [e-mail](#assignment-emails), a menos que você atribua o cartão a si mesmo.
 - **Adiar** o cartão por 1 dia, 3 dias ou 1 semana para ocultar temporariamente sua data de vencimento, ou escolher **Escolher uma data…** e selecionar um dia na janela **Adiar até** (amanhã ou depois), depois clicar em **Adiar**. O cartão volta no início desse dia.
 - **Devolver** para a etapa anterior ou **Pular** para a próxima etapa.
 - **Fixar responsável** -- mantém o mesmo responsável no cartão mesmo quando ele se move entre etapas. Por padrão, ao mover um cartão para uma nova etapa, ele é reatribuído ao responsável padrão daquela etapa; fixar mantém a pessoa atual responsável do início ao fim.
@@ -226,15 +226,17 @@ A partir da gaveta do cartão, você pode:
 
 Para um cartão sobre uma pessoa, a gaveta também mostra o celular e o e-mail dessa pessoa como links que você pode tocar para ligar ou enviar e-mail, além de um link **Ver perfil** se você tiver permissão para visualizar pessoas. A pessoa a quem o cartão está atribuído vê o telefone e o e-mail mesmo sem acesso a Pessoas. Se você puder editar membros de grupos, clicar no endereço de e-mail abre a janela **E-mail**, onde você pode carregar um modelo salvo e enviar pelo B1 (veja [Enviando e-mail para uma pessoa](../people/adding-people.md#emailing-a-person)); caso contrário, ele abre o seu próprio aplicativo de e-mail.
 
-As notas são salvas com o cartão. Qualquer pessoa que possa abrir o cartão -- incluindo a pessoa ou o grupo a quem ele está atribuído -- pode ler as notas e adicionar as suas. Quem não pode abrir o cartão não vê as notas.
+As notas são salvas com o cartão. Qualquer pessoa que possa abrir o cartão -- incluindo a pessoa ou o grupo a quem ele está atribuído -- pode ler as notas e adicionar as suas. Quem não pode abrir o cartão não vê as notas. Quando alguém adiciona uma nota, a pessoa a quem o cartão está atribuído (ou todos no grupo atribuído) é notificada, junto com quem já tiver escrito uma nota no cartão. A pessoa que escreveu a nota não é notificada.
+
+### E-mails de atribuição {#assignment-emails}
+
+Quando um cartão é atribuído a uma pessoa, o B1 envia um e-mail para ela imediatamente. O e-mail mostra de quem é o cartão, o fluxo de trabalho e a etapa, as datas de criação e de vencimento, e a quem ele está atribuído. Seu botão **Abrir cartão** abre o cartão no aplicativo web móvel do B1. Veja [Minhas tarefas](../../b1-church/getting-started/my-tasks.md).
+
+Pessoas que desativaram o e-mail de **Tarefas e acompanhamentos** em suas [Preferências de notificação](../../b1-church/getting-started/notification-preferences.md) não recebem este e-mail. Cartões atribuídos a um grupo não enviam nenhum.
 
 ### Ações em massa
 
 Marque as caixas de seleção de vários cartões para agir sobre eles em conjunto. Para selecionar todos os cartões de uma etapa de uma vez, marque a caixa **Selecionar tudo** no cabeçalho da coluna da etapa; marque-a novamente para desmarcar. Uma barra de ferramentas aparece permitindo **Concluir**, **Adiar** (incluindo **Escolher uma data…**), **Atribuir** (reatribuir) ou **Mover para…** outra etapa para todos os cartões selecionados de uma só vez.
-
-### E-mails de atribuição {#assignment-emails}
-
-Quando um cartão é atribuído a uma pessoa -- pelo **Responsável padrão** de uma etapa ou por alguém que escolhe **Atribuir** -- essa pessoa recebe um e-mail imediatamente, em vez de esperar pelo resumo diário. O assunto é **Cartão atribuído:** seguido da pessoa ou do título no cartão, e o e-mail lista as datas de **Fluxo de trabalho**, **Etapa**, **Criado** e **Vencimento**, e para quem ele está **Atribuído a**, com um botão **Abrir cartão** que abre o cartão na lista [Minhas tarefas](../../b1-church/getting-started/my-tasks.md) do aplicativo. Cartões atribuídos a um grupo, ou a você mesmo, não enviam este e-mail. A pessoa pode desativar esses e-mails desligando o e-mail de **Tarefas e acompanhamentos** em suas [Preferências de notificação](../../b1-church/getting-started/notification-preferences.md).
 
 ## Roteando cartões com resultados e condições {#routing-cards-with-outcomes-and-conditions}
 

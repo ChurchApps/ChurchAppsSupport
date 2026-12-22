@@ -42,7 +42,7 @@ Haga clic en **Agregar contenido** para abrir el panel **Agregar elementos** a l
 
 **Ayuda** abre **Conceptos básicos del editor de páginas**, una tarjeta breve con consejos para agregar, editar y reorganizar contenido, deshacer y el historial, y los atajos de teclado, además de un enlace **Documentación completa** a este sitio.
 
-El editor necesita una pantalla de al menos unos 880 píxeles de ancho. En un teléfono verá un mensaje que le pide abrir la página en una tableta o computadora.
+También puede editar en un teléfono u otra pantalla estrecha (de unos 900 píxeles de ancho o menos). Allí la página siempre se muestra en su diseño de teléfono (el selector de vista previa **Desktop**/**Mobile** está oculto), la barra de herramientas se divide en más de una línea, y la barra de cada sección permanece visible en lugar de aparecer al pasar el cursor. El panel **Add Elements** y el panel de configuración ocupan toda la pantalla mientras están abiertos; al elegir un elemento en **Add Elements** se cierra el panel para que vuelva a ver la página, y **Esc** también lo cierra.
 
 :::info
 El editor siempre se muestra en modo claro, sin importar la configuración de tema de B1 Admin, y usa las fuentes de encabezado y de cuerpo que eligió en [Apariencia](./appearance.md). Así la vista previa coincide exactamente con el aspecto que tendrá la página para los visitantes del sitio web.

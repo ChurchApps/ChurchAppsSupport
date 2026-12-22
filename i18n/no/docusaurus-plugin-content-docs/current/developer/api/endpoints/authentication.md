@@ -63,6 +63,8 @@ Godtar en av tre typer legitimasjon:
 
 Det finnes ikke noe token på toppnivå. Hver `userChurches`-oppføring inneholder et `jwt` avgrenset til den kirken; send det som `Authorization: Bearer <jwt>` i påfølgende forespørsler. `user.jwt` identifiserer bare brukeren (ingen kirke, ingen tillatelser), og hver `apis`-oppføring har et eget `jwt` med de samme påstandene som kirke-tokenet, pluss `apiName`. Alle utløper etter 2 dager; `user.jwt` kan fortsatt sendes tilbake til dette endepunktet som `jwt` i 30 dager etter det, for å få en ny respons.
 
+Hvis en menighets data ikke kan leses under innloggingen, utelates den menigheten fra `userChurches`, og IDen står i `unavailableChurchIds`. Både det feltet og `incompleteChurchRoleLookup` (`true` når noen rolleoppslag mislyktes) vises bare når det er et problem.
+
 Eksempelet er forkortet. Hver `church` har også `archivedDate`, adressefeltene og en `settings`-matrise med logoinnstillingene; hver gruppe har `tags`; hver tillatelse har `contentId`; og `apis` kan inkludere en `ReportingApi`-oppføring med en tom `permissions`-liste. En mislykket innlogging svarer `401` med `{ "errors": ["Login failed"] }`, og for mange mislykkede forsøk svarer `429`.
 
 ### Tofaktorinnlogging {#two-factor-sign-in}
@@ -117,7 +119,7 @@ Basissti: `/membership/users/sso`
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
 | GET | `/providers` | Public | — | Lister de konfigurerte leverandørene, for eksempel `["google", "microsoft"]` |
-| GET | `/authorize/:provider?returnUrl=` | Public | — | Starter innlogging: setter en `sso_state`-cookie som gjelder i 10 minutter, og omdirigerer (302) til leverandørens kontovelger. `returnUrl` er stedet nettleseren havner etterpå. Den må være en `https`-URL på `b1.church` eller et underdomene av den, eller en opprinnelse eller vert serveren lister i `SSO_ALLOWED_ORIGINS`; `localhost` godtas bare på utviklingsservere. 400 for en ukjent eller ukonfigurert leverandør, eller en `returnUrl` som ikke er tillatt |
+| GET | `/authorize/:provider?returnUrl=` | Public | — | Start innlogging: setter en `sso_state`-cookie som gjelder i 10 minutter, og omdirigerer (302) til leverandørens kontovelger. `returnUrl` er stedet nettleseren havner etterpå. Den må være en `https`-URL på `b1.church` eller et underdomene av den, en URL på nøyaktig `https://admin.freeplay.church` eller `https://lessons.church` (FreePlay Admin og Lessons.church; underdomener av disse godtas ikke), eller en opprinnelse eller vert serveren lister i `SSO_ALLOWED_ORIGINS`; `localhost` godtas bare på utviklingsservere. 400 for en ukjent eller ukonfigurert leverandør, eller en `returnUrl` som ikke er tillatt |
 | GET | `/callback/:provider?code=&state=` | Public | — | Der leverandøren sender nettleseren tilbake; klienter kaller det ikke direkte. Sjekker den signerte `state` (gyldig i 10 minutter) mot cookien, verifiserer leverandørens ID-token, og krever en e-postadresse som leverandøren har verifisert, og finner deretter brukeren med den e-posten eller oppretter en. Omdirigerer (302) til `returnUrl` med resultatet i URL-fragmentet: `#jwt=` (et brukertoken som gjelder i 10 minutter; send det til `/membership/users/login` som `jwt`), `#mfaToken=` (tofaktorutfordringen, når brukeren har den på), eller `#loginError=` (en melding). 400 når `state` er ugyldig eller utløpt |
 
 ### Tokeninnhold
@@ -132,6 +134,17 @@ Et kirke-`jwt` koder:
 ### Valg av kirke
 
 Brukere kan tilhøre flere kirker. Innloggingsresponsen har én `userChurches`-oppføring per kirke, hver med sine tillatelser og sitt eget `jwt`. For å bytte kirke sender klienten `jwt` fra den kirkens oppføring; den genererer ikke token selv.
+
+En bruker med mange menigheter får raskere innlogging hvis klienten ber om én menighet om gangen. Legg til disse valgfrie feltene i body til `POST /membership/users/login` eller `POST /membership/users/loginWithCode`:
+
+| Felt | Beskrivelse |
+|-------|-------------|
+| `churchMode` | `"selected"` laster bare tillatelser og tokens for `churchId` |
+| `churchId` | Menigheten å logge inn i. Utelat det for å bare få listen, for en menighetsvelger |
+
+Brukerens andre menigheter kommer tilbake med `deferred: true`, bare menighetens `id`, `name` og `subDomain`, en tom `apis`-liste og ingen `jwt`. Sjekk alltid `deferred` før du bruker en oppføring. Når brukeren velger en av disse menighetene, send `user.jwt` tilbake som `jwt` med `churchMode: "selected"` og menighetens `churchId`. Å be om en menighet brukeren ikke tilhører, legger aldri til brukeren i den.
+
+Uten `churchMode` lastes alle menigheter som før.
 
 ## Brukerregistrering
 
@@ -153,7 +166,7 @@ POST /membership/users/register
 }
 ```
 
-Oppretter en bruker med et tilfeldig midlertidig passord og sender en 6-sifret bekreftelseskode på e-post som gjelder i 15 minutter. Klienten sender den koden til `POST /membership/users/verifyCode` for å få en `authGuid`, og setter deretter et passord med `setPasswordGuid` (se [Passordhåndtering](#password-management)). Responsen er den nye brukeren pluss `mailConfigured`. Når serveren ikke har e-post konfigurert, sendes ingen kode: responsen har `mailConfigured: false` og inneholder en `authGuid`, gyldig i 15 minutter, som kan brukes direkte. En adresse som allerede har en konto, returnerer 400 `user already exists`. Den første brukeren som registreres på en ny instans, får automatisk serveradministrator-tilgang.
+Oppretter en bruker med et tilfeldig midlertidig passord og sender en 6-sifret bekreftelseskode på e-post som gjelder i 15 minutter. Klienten sender den koden til `POST /membership/users/verifyCode` for å få en `authGuid`, og setter deretter et passord med `setPasswordGuid` (se [Passordhåndtering](#password-management)). Responsen er den nye brukeren pluss `mailConfigured`. Når serveren ikke har e-post konfigurert, sendes ingen kode: responsen har `mailConfigured: false` og inneholder en `authGuid`, gyldig i 15 minutter, som kan brukes direkte. En adresse som allerede har en konto, returnerer 400 `user already exists`. Registrering gir aldri serveradministrator-tilgang; på en egenhostet server gir eieren den [fra verten](../../deployment/docker.md#grant-server-admin-access).
 
 Ett valgfritt felt for bottfelle godtas: `fillMs`, hvor lenge skjemaet var åpent, i millisekunder. Hvis `fillMs` er et tall under 2000, opprettes ingen konto, men endepunktet returnerer likevel en vanlig `200`-respons, slik at bots ikke kan se at de ble avvist. Klienter som utelater feltet, registrerer seg som vanlig. Det finnes ikke noe honeypot-felt; en `website`-verdi ignoreres.
 
@@ -257,7 +270,7 @@ Det finnes ikke noe generisk CRUD-lag: hver behandler kaller `checkAccess` for t
 
 ### Serveradministrator {#server-admin}
 
-Tillatelsen `Server.Admin` gir full tilgang på tvers av alle kirker. Den tilordnes den første registrerte brukeren og kan gis til andre gjennom serveradministratorrollen.
+Tillatelsen `Server.Admin` gir full tilgang på tvers av alle menigheter. Den kommer fra medlemskap i serveradministratorrollen. På en egenhostet server gir eieren den [fra verten](../../deployment/docker.md#grant-server-admin-access).
 
 ## Verktøy for serveradministrator
 

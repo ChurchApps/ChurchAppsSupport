@@ -50,7 +50,7 @@ Es posible que tu iglesia te envíe **recordatorios** antes de los servicios par
 
 ## Aceptar varias solicitudes a la vez {#accepting-several-requests-at-once}
 
-Cuando hay más de una asignación en espera en **Necesita tu respuesta**, aparece un enlace **Aceptar todas** en la parte superior de esa sección. Tócalo para aceptar todas las solicitudes en espera en un solo paso. Si alguna no se puede aceptar, se queda en la lista con una nota como "Aceptadas 2 de 3. Las demás todavía necesitan tu respuesta; inténtalo de nuevo."
+Cuando hay más de una asignación en espera en **Necesita tu respuesta**, aparece un enlace **Aceptar todas** en la parte superior de esa sección. Tócalo para aceptar todas las solicitudes en espera en un solo paso. Antes de aceptar, B1 revisa cada solicitud con tu calendario y omite cualquiera que caiga en una fecha que hayas bloqueado, después de la fecha límite de inscripción del plan, o a la misma hora que algo que ya hayas aceptado (incluida otra solicitud aceptada en el mismo paso). Las solicitudes omitidas permanecen en la lista con una nota como "Aceptadas 2 de 3. Revisa las solicitudes restantes una por una.", seguida de una línea por solicitud que indica el motivo (**Fuera de disponibilidad**, **La fecha límite de inscripción ya pasó.** o **Se superpone con otra asignación**). Si B1 no puede revisar tu calendario, no se acepta nada y ves "No se pudo revisar tu calendario. Inténtalo de nuevo."
 
 ## Preferencias de programación {#scheduling-preferences}
 
@@ -108,7 +108,7 @@ Si indicas un motivo, se añade a la notificación que reciben los líderes de t
 
 ## Aceptar una asignación rechazada {#accepting-a-declined-assignment}
 
-¿Cambiaste de opinión después de rechazar? Abre el plan; debajo de tu posición, que muestra una insignia **Rechazada**, toca **Aceptar**. Tu estado vuelve a **Aceptada**.
+¿Cambiaste de opinión después de rechazar? Abre el plan; debajo de tu posición, que muestra una insignia **Rechazada**, toca **Aceptar**. Tu estado vuelve a **Aceptada**, siempre que la posición todavía tenga un lugar disponible. Si el líder del equipo ya ocupó tu lugar, verás "Esta posición ya no está disponible. Comunícate con el líder del equipo." y seguirás como **Rechazada**. Lo mismo se aplica al botón **Aceptar** en un correo de recordatorio.
 
 Los enlaces **Rechazar** y **Aceptar** solo están disponibles hasta que termine tu horario de servicio; después de eso, tu asignación ya no se puede cambiar desde la página del plan.
 

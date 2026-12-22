@@ -22,6 +22,7 @@ B1 Admin 提供多种方式让你提取会众、出勤和奉献的相关数据�
 
 ### 出勤 {#attendance}
 - **[出勤报表](./attendance-reports.md)** -- 出勤趋势和小组出勤数据位于 **Attendance**（出勤）版块中。
+- **[参与度报告](./engagement-report.md)** -- 将某一时期与前一时期进行比较：回访的首次访客、已停止参加的人员，以及小组和志愿者的参与情况。可在 **Attendance > All years** 下的 **Engagement** 标签页中找到。
 
 ### 奉献 {#donations}
 - **[奉献汇总](./donation-summary.md)** -- 奉献总额和基金明细位于 **Donations**（奉献）版块中。
@@ -44,7 +45,7 @@ B1 的内置报表会在 **admin.b1.church/reports/`<name>`** 下打开。它们
 | `/reports/donationSummary` | [奉献汇总](./donation-summary.md)——按基金统计的奉献总额 | Fund（基金）、日期 | View Donation Summaries（查看奉献汇总） |
 | `/reports/lapsedGivers` | [流失奉献者](../donations/donation-reports.md#lapsed-givers)——在某一时段曾奉献、但之后未再奉献的人员 | 时段日期 | View Donations（查看奉献） |
 
-出勤与奉献报表也可以从各自的版块进入（**Attendance > All years** 与 **Donations > Summary**），这通常是运行它们的方式。
+[参与度报告](./engagement-report.md)没有独立的地址；请从 **Attendance > All years > Engagement** 中打开。出勤与奉献报表也可以从各自的版块进入（**Attendance > All years** 和 **Donations > Summary**），这通常是运行它们的方式。
 
 :::info
 报表数据依赖于持续、准确的数据录入。请确保你的团队[持续追踪出勤](../attendance/tracking-attendance.md)、[录入奉献](../donations/recording-donations.md)，并及时更新[人员记录](../people/adding-people.md)，以获得最准确的结果。

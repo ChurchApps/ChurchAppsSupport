@@ -29,8 +29,16 @@ Mit E-Mail-Vorlagen speichern Sie wiederverwendbare E-Mail-Inhalte – eine Will
 1. Klicken Sie auf **Neue Vorlage**.
 2. Geben Sie einen **Vorlagennamen** ein, unter dem sie in der Liste erscheint, und wählen Sie eine **Kategorie** (Allgemein, Veranstaltungen, Gruppen, Spenden, Willkommen oder SMS), um Ihre Vorlagen zu ordnen. Wählen Sie **SMS**, um stattdessen eine SMS-Vorlage zu erstellen (siehe unten [SMS-Vorlagen](#text-templates)).
 3. Geben Sie die Betreffzeile ein.
-4. Schreiben Sie den **Text** im Rich-Text-Editor.
+4. Schreiben Sie den **Text** im Rich-Text-Editor. Das Textfeld ist 400 Pixel hoch.
 5. Klicken Sie auf **Speichern**.
+
+## Eigene HTML-Designs {#custom-html}
+
+Um ein gestaltetes E-Mail-Design einzufügen (zum Beispiel eines, das mit einem anderen E-Mail-Werkzeug erstellt wurde, mit Tabellen, Bildern oder farbigen Abschnitten), klicken Sie auf die Schaltfläche **HTML Source** (das Code-Symbol am Ende der Editor-Werkzeugleiste), ersetzen Sie den Quelltext durch Ihr HTML und klicken Sie erneut auf die Schaltfläche (**Visual Editor**), um zurückzuwechseln. Die Quelltextansicht verwendet Ihre B1-Admin-Farben und ist daher auch im Dunkelmodus lesbar.
+
+Verwendet das HTML etwas, das der visuelle Editor nicht bearbeiten kann, ohne einen Teil des Designs zu verlieren – Tabellen, Bilder, ein Stylesheet oder Hintergrundfarben und Abstände ganzer Abschnitte –, behält B1 es genau so, wie es geschrieben ist. Statt des bearbeitbaren Textes sehen Sie eine Vorschau des Designs mit dem Hinweis *This email uses custom HTML. Use HTML Source to edit it.*, und die Formatierungsschaltflächen sind ausgegraut. Nehmen Sie Änderungen in **HTML Source** vor. Seriendruckfelder funktionieren dort weiterhin: Klicken Sie in den Quelltext an die gewünschte Stelle und dann auf den Chip des Feldes.
+
+Einfacheres HTML bleibt im visuellen Editor bearbeitbar, und Textfarben, Schriftgrößen und Schriftarten bleiben erhalten, wenn Sie eine gespeicherte Vorlage erneut öffnen. Das Dialogfeld Send Email für [das Versenden an eine Gruppe](../groups/group-members.md#emailing-group-members) behält eigene HTML-Designs ebenso bei.
 
 ## Platzhalter {#merge-fields}
 

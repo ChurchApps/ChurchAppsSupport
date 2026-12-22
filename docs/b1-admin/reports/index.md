@@ -13,7 +13,7 @@ B1 Admin gives you several ways to pull data about your congregation, attendance
 
 ## Training Video
 
-<YouTube id="vn5SonVe94Q" title="Running Reports in B1" next="Connecting Integrations in B1" nextUrl="/docs/b1-admin/integrations" />
+<YouTube id="WGhXBPTf_Ac" title="Running Reports in B1" next="Connecting Integrations in B1" nextUrl="/docs/b1-admin/integrations" />
 
 ## Where to Find Reports
 
@@ -22,6 +22,7 @@ B1 Admin gives you several ways to pull data about your congregation, attendance
 
 ### Attendance
 - **[Attendance Reports](./attendance-reports.md)** -- Attendance trends and group attendance data are found in the **Attendance** section.
+- **[Engagement Report](./engagement-report.md)** -- Compare a period with the one before it: first-time visitors who came back, people who stopped attending, and group and volunteer participation. Found on the **Engagement** tab under **Attendance > All years**.
 
 ### Donations
 - **[Donation Summary](./donation-summary.md)** -- Giving totals and fund breakdowns are found in the **Donations** section.
@@ -44,7 +45,7 @@ B1's built-in reports open at **admin.b1.church/reports/`<name>`**. They have no
 | `/reports/donationSummary` | [Donation Summary](./donation-summary.md) -- giving totals by fund | Fund, dates | View Donation Summaries |
 | `/reports/lapsedGivers` | [Lapsed Givers](../donations/donation-reports.md#lapsed-givers) -- people who gave in one period but not since | Period dates | View Donations |
 
-The attendance and giving reports are also reachable from their own sections (**Attendance > All years** and **Donations > Summary**), which is the usual way to run them.
+The [Engagement Report](./engagement-report.md) has no address of its own; open it from **Attendance > All years > Engagement**. The attendance and giving reports are also reachable from their own sections (**Attendance > All years** and **Donations > Summary**), which is the usual way to run them.
 
 :::info
 Report data depends on consistent data entry. Make sure your team is [tracking attendance](../attendance/tracking-attendance.md), [recording donations](../donations/recording-donations.md), and keeping [people records](../people/adding-people.md) up to date for the most accurate results.

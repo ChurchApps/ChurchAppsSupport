@@ -7,7 +7,7 @@ description: "Werten Sie Anwesenheitsverläufe aus, filtern Sie Berichte nach St
 
 <div class="article-intro">
 
-Sobald Ihre Standorte, Gottesdienstzeiten und Gruppen konfiguriert sind, macht es B1 Admin einfach, Anwesenheitsdaten auszuwerten und Trends zu erkennen. Die Seite Anwesenheit öffnet sich mit einer Übersicht über die Anwesenheit dieser Woche, und ihre Berichte unter **Alle Jahre** bieten zwei Hauptansichten: den Reiter **Verlauf der Anwesenheit** für kirchenweite Trends und den Reiter **Anwesenheit in Gruppen** für Details auf Gruppenebene. Dazu kommt der Reiter **Verlauf der Personenzahl** für [Summen der Personenzahlen](headcount-entry.md). Mit diesen Werkzeugen erkennen Sie Wachstumsmuster und nachlassendes Engagement und können datenbasierte Entscheidungen für Ihre Kirche treffen.
+Sobald Ihre Standorte, Gottesdienstzeiten und Gruppen konfiguriert sind, macht es B1 Admin einfach, Anwesenheitsdaten auszuwerten und Trends zu erkennen. Die Seite Anwesenheit öffnet sich mit einer Übersicht über die Anwesenheit dieser Woche, und ihre Berichte unter **Alle Jahre** bieten zwei Hauptansichten: den Reiter **Verlauf der Anwesenheit** für kirchenweite Trends und den Reiter **Anwesenheit in Gruppen** für Details auf Gruppenebene. Dazu kommt der Reiter **Verlauf der Personenzahl** für [Summen der Personenzahlen](headcount-entry.md) und – für Personen, die auch Personen einsehen dürfen – der Reiter **Engagement**, der Anwesenheit, zurückkehrende Haushalte und die Mitarbeit von Freiwilligen zwischen zwei Zeiträumen vergleicht (siehe [Engagement-Bericht](../reports/engagement-report.md)). Mit diesen Werkzeugen erkennen Sie Wachstumsmuster und nachlassendes Engagement und können datenbasierte Entscheidungen für Ihre Kirche treffen.
 
 </div>
 

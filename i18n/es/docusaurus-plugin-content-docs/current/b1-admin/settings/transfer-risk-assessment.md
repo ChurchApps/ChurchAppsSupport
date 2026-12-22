@@ -51,7 +51,7 @@ Los datos de tarjetas de crédito y cuentas bancarias se transmiten directamente
 
 ### 3.3 Segregación de datos
 
-Los datos se distribuyen en seis bases de datos independientes (Membresía, Donaciones, Asistencia, Mensajería, Hacer, Contenido). La compensación de una base de datos no expone datos de las otras. Por ejemplo, la base de datos de Donaciones contiene montos de donaciones y fechas pero no los nombres o información de contacto de los donantes (almacenados en Membresía).
+Los datos de cada iglesia se guardan en su propio archivo de base de datos, separado del de cualquier otra iglesia. Una base de datos compartida guarda las cuentas de inicio de sesión (con contraseñas con hash), la lista de iglesias y a qué iglesias pertenece cada cuenta. El archivo de una iglesia contiene juntos sus registros de membresía, donaciones, asistencia, mensajería, tareas y contenido.
 
 ### 3.4 Minimización de datos
 
@@ -64,7 +64,7 @@ Los datos se distribuyen en seis bases de datos independientes (Membresía, Dona
 ChurchApps proporciona herramientas técnicas que permiten a las iglesias cumplir con solicitudes de sujetos de datos:
 
 - **Acceso y portabilidad:** Exportación completa de datos en formato JSON legible por máquina.
-- **Eliminación:** Anonimización en las seis bases de datos, reemplazando datos personales con valores genéricos mientras se conservan registros agregados requeridos para reportes financieros.
+- **Eliminación:** Anonimización en todos los módulos, reemplazando datos personales con valores genéricos mientras se conservan registros agregados requeridos para reportes financieros.
 - **Restricción:** El estado de membresía inactivo excluye individuos de búsqueda, directorio, reportes y mensajería mientras retiene su registro.
 - **Rectificación:** Los miembros y administradores pueden editar información personal a través de la aplicación.
 
@@ -89,7 +89,7 @@ El riesgo para los sujetos de datos de esta transferencia internacional se eval�
 - Cláusulas contractuales estándar como mecanismo de transferencia legal
 - Encriptación en tránsito y en reposo
 - Controles de acceso estricto con solo dos individuos autorizados
-- Segregación de datos en bases de datos independientes
+- Un archivo de base de datos separado para cada iglesia
 - Sin almacenamiento de detalles de cuentas financieras
 - Baja sensibilidad y bajo valor de inteligencia de los datos procesados
 - Herramientas técnicas para ejercer todos los derechos del sujeto de datos

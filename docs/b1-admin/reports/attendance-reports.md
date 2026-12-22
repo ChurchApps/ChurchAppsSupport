@@ -68,6 +68,10 @@ This report gives you granular detail, which is helpful for understanding week-t
 Use the Attendance Trend report for a high-level overview and the Daily Group Attendance report when you need to drill into specific dates.
 :::
 
+:::info
+The **All years** view also has an **Engagement** tab that compares a period with the one before it, including first-time visitors who came back and people who stopped attending. See the [Engagement Report](./engagement-report.md).
+:::
+
 ## Practical Uses
 
 - **Planning** -- Use attendance trends to plan seating, staffing, and resources for upcoming services.

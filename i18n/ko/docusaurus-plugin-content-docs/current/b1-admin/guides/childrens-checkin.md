@@ -72,7 +72,9 @@ description: "B1 Admin에서 어린이 체크인을 설정하세요. 가족을 �
 
 1. **B1 Checkin 앱**을 설치합니다. 다운로드 링크는 [체크인](../attendance/check-in.md) 문서를 참조하세요.
 2. **Checkin** 출석 권한(또는 **Edit Attendance**)이 있는 계정으로 로그인합니다. [체크인 키오스크 계정](../settings/roles-permissions.md#check-in-kiosk-accounts)을 참조하세요.
-3. 캠퍼스와 예배 시간을 고릅니다.
+3. 앱이 요청하면 키오스크의 **Admin PIN**을 설정합니다
+4. 예배를 선택합니다
+5. 키오스크의 [관리 설정](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations)에서 스테이션 모드를 선택합니다. 로비의 가족용 키오스크는 **Self Check-in**, 봉사자 데스크는 **Assisted Check-in**, 픽업 전용 스테이션은 **Checkout**을 선택합니다
 
 자세한 설정 단계는 전체 [체크인](../attendance/check-in.md) 문서를 참조하세요.
 
@@ -104,7 +106,8 @@ B1 Checkin 앱과 호환되는 것은 Brother 라벨 프린터뿐입니다. 다�
    - B1 Admin의 **People > Attendance**에 출석이 나타나는지 확인합니다.
    - 프린터를 사용한다면 이름표가 올바르게 인쇄되는지 확인합니다.
    - B1 Admin에서 자녀의 세션에 **Checked In** 시간과 **Checked In By**가 표시되는지 확인합니다([체크인 세부 정보](../attendance/recording-attendance.md#check-in-details) 참조).
-5. 수동 운영 스테이션이라면 자녀를 체크아웃하고 세션에 **Checked Out**과 **Picked Up By**가 표시되는지 확인합니다. [체크아웃](../../b1-checkin/check-in/checking-out.md)을 참조하세요.
+5. Assisted Check-in 또는 Checkout 스테이션이라면 자녀를 체크아웃하고 세션에 **Checked Out**과 **Picked Up By**가 표시되는지 확인합니다. [체크아웃](../../b1-checkin/check-in/checking-out.md)을 참조하세요.
+6. B1 Admin에서 **People > Attendance**를 열고 **Live Check-in**을 클릭합니다. 예배를 선택하고 자녀의 객실 인원과 **Pickup history** 탭이 맞는지 확인합니다. 일요일에 팀이 객실을 감독하고, 학부모를 호출하며, 대피 명단을 인쇄하는 곳이 바로 여기입니다. [Live Check-in](../attendance/live-check-in.md)을 참조하세요.
 
 :::tip
 출시 전에 안내 데스크 봉사자에게 체크인 절차를 교육하세요. 보통 5분짜리 간단한 시연이면 충분합니다.
@@ -120,4 +123,5 @@ B1 Checkin 앱과 호환되는 것은 Brother 라벨 프린터뿐입니다. 다�
 - [그룹 만들기](../groups/creating-groups.md) — 어린이 그룹 관리
 - [출석 설정](../attendance/setup.md) — 캠퍼스와 예배 구성
 - [체크인](../attendance/check-in.md) — 체크인 앱과 하드웨어 상세 설정
+- [Live Check-in](../attendance/live-check-in.md) — 예배 중 객실과 픽업 감독
 - [출석 추적하기](../attendance/tracking-attendance.md) — 체크인 보고서 확인

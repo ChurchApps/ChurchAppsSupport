@@ -16,7 +16,7 @@ Ang Lessons.church ay ganap na libre. Walang mga subscription, walang mga trial 
 
 Upang magsimula sa Lessons.church, ikaw ay:
 
-1. **Gagawa ng account** -- Magparehistro sa [Lessons.church](https://lessons.church) gamit ang iyong pangalan, email, at password. Ginagamit nito ang parehong ChurchApps account na maaaring mayroon ka na mula sa B1.church.
+1. **Gagawa ng account** -- Magparehistro sa [lessons.church/login](https://lessons.church/login) gamit ang iyong pangalan, email, at password, o gamit ang Google o Microsoft account. Ginagamit nito ang parehong ChurchApps account na maaaring mayroon ka na mula sa B1.church.
 2. **Ikokonekta ang iyong simbahan** -- Pagkatapos magparehistro, kumonekta sa iyong umiiral na church profile o gumawa ng bago. Ini-link nito ang iyong mga silid-aralan at iskedyul sa iyong simbahan.
 3. **Magse-set up ng mga silid-aralan** -- Gumawa ng mga silid-aralan na tumutugma sa iyong ministeryo (halimbawa, "Preschool", "1st-3rd Grade", o "Youth"). Ang mga silid-aralan ang lugar kung saan ka mag-iskedyul at mag-ayos ng mga aralin.
 4. **Magsisimulang mag-iskedyul ng mga aralin** -- Mag-browse ng library ng nilalaman, maghanap ng pag-aaral na angkop sa iyong mga pangangailangan, at mag-iskedyul ng mga aralin sa iyong mga silid-aralan.

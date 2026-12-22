@@ -16,7 +16,7 @@ Ang mga elemento ang mga bloke na inilalagay mo sa isang seksyon sa [page editor
 
 - Kailangan mo ang permiso na **Edit Content** (content.edit) para buksan ang editor
 - Basahin muna ang [Using the Page Editor](./page-editor.md) para malaman kung paano magdagdag, pumili, mag-ilipat, at mag-istilo ng mga elemento
-- I-upload muna sa [Files](./files.md) ang mga larawan at dokumentong gagamitin mo; ang mga button na **Select Photo** sa ibaba ay nagbubukas ng parehong gallery
+- I-upload muna ang mga larawan at dokumentong gagamitin mo sa ilalim ng [Files](./files.md); ang mga button na **Select Photo** sa ibaba ay nagbubukas ng parehong gallery. Ang tab nitong **Stock Photos** ay nagbibigay-daan ding maghanap ng mga libreng larawan mula sa Pexels at, sa ilalim ng **Website templates · AI-generated images**, ang labindalawang larawang gawa ng AI na ginagamit ng [site templates](./site-templates.md) (pinapaliit din ng pag-type ng search term ang mga ito). Kapag pumili ka ng hinanap o template na larawan, magbubukas ang crop tool para maiayos mo muna ang frame nito.
 
 </div>
 

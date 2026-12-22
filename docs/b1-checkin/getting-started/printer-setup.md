@@ -42,7 +42,7 @@ You can open the **Select a Printer** screen at any time through the **Admin Set
 2. If a kiosk PIN is set, enter the PIN when prompted.
 3. On the Admin Settings screen, tap **Change Printer**.
 
-Once a printer is selected, you can also tap the small **printer status dot** at the right edge of the header (PIN required if set) to jump straight to this screen.
+Once a service is selected, you can also tap the small **printer status** indicator at the right edge of the header (PIN required if set) to jump straight to this screen.
 
 :::info
 On an iPad, the first scan asks for permission to find devices on the **local network**. Tap **Allow**; without it the scan cannot see any printers.
@@ -91,7 +91,9 @@ Before saving your selection, verify the connection works:
 
 1. Select a printer from the list.
 2. Tap **Test Print** at the bottom of the screen.
-3. The app saves the selection and sends a small test label. If the printer is connected properly, it prints within a few seconds.
+3. The app saves the selection and sends a test label that reads **B1 Check-in · Test label**. If the printer is connected properly, it prints within a few seconds. Check that the text is aligned and readable on the label.
+
+If the label can't be sent, a **Labels need attention** window appears. Check the printer, then tap **Retry printing**, or tap **Continue without printing** to close it.
 
 If you tap **Test Print** with **No Printer** selected, the app shows a **No printer selected** alert.
 
@@ -112,15 +114,21 @@ When you are satisfied with your printer choice:
 
 Your printer selection is remembered across app restarts and survives logging out. You do not need to set it up again unless you want to change printers.
 
-## The Printer Status Dot
+## Printer Status in the Header {#the-printer-status-dot}
 
-Whenever a printer is selected, a small dot sits at the right edge of the header on every kiosk screen:
+Once a service is selected, a small dot with a short status sits at the right edge of the header on the kiosk screens:
 
-- **Green** -- the printer reported that it is ready.
-- **Red** -- the printer reported an error or a failed connection.
-- **Amber** -- no status yet (for example, the printer has not responded since the app started).
+| Status | Dot | Meaning |
+|---|---|---|
+| **Last print OK** | Green | The last label job printed successfully. |
+| **Detected** | Green | The kiosk found the selected printer on the network. While the lookup screen (or the check-out keypad on a Checkout station) is showing, the kiosk looks for the printer about once a minute. |
+| **Not detected** | Amber | The last network check did not find the printer at its IP address. |
+| **Print error** / **Scan failed** | Red | The printer reported an error, or the network check failed. |
+| **Configured** | Amber | A printer is selected but has not been checked or used yet. |
+| **No printer** | Amber | **No Printer** is selected on this tablet. |
+| **Web · no print** | Amber | The kiosk is running in a web browser, which can't print labels. |
 
-Tap the dot to open printer settings. If labels stop printing, start there; see [Labels Are Not Printing](./troubleshooting.md#labels-are-not-printing).
+Tap the indicator to open printer settings. You can also test the printer from [Station Diagnostics](./admin-settings.md#station-diagnostics). If labels stop printing, start there; see [Labels Are Not Printing](./troubleshooting.md#labels-are-not-printing).
 
 :::info
 If you move the kiosk to a different location or change your network setup, return to the printer settings to scan for printers again and update your selection.

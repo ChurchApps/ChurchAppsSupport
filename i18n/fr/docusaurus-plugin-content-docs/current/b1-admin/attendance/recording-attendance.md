@@ -108,8 +108,8 @@ Lorsque des personnes s'enregistrent sur une [borne B1 Checkin](check-in.md) ou 
 |---------|--------------------|
 | **Enregistré à** | L'heure à laquelle la personne s'est enregistrée. Toujours affichée. |
 | **Enregistré par** | L'adulte qui a enregistré la famille. Sur la borne, il s'agit de l'adulte dont le nom ou le numéro de téléphone a été recherché ; pour l'enregistrement en libre-service, il s'agit du membre connecté. Vide lorsqu'aucun adulte clairement identifié n'a fait la recherche (par exemple, lorsque le nom d'un enfant a été recherché). |
-| **Sorti à** | L'heure à laquelle l'enfant a été sorti à un poste de borne avec personnel. |
-| **Récupéré par** | Le nom choisi sur l'écran de sortie de la borne. Une récupération non autorisée validée par le personnel s'affiche sous la forme « OVERRIDE: » suivi du nom. |
+| **Sorti à** | L'heure à laquelle l'enfant a été sorti à un poste d'enregistrement assisté ou de sortie. |
+| **Récupéré par** | Le nom choisi sur l'écran de sortie de la borne. Une récupération non autorisée validée par le personnel s'affiche sous la forme « OVERRIDE: » suivi du nom et, entre crochets, de l'identifiant du poste ou du compte du personnel qui l'a enregistrée. |
 
 Les colonnes **Enregistré par**, **Sorti à** et **Récupéré par** n'apparaissent qu'une fois qu'au moins une personne de la séance a une valeur. Les personnes marquées présentes à la main affichent un tiret.
 

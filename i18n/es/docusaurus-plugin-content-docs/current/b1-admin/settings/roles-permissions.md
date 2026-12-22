@@ -124,6 +124,8 @@ La cuenta que inicia sesión en un kiosco de [B1 Checkin](../../b1-checkin/getti
 
 Checkin ya no se otorga a través de la fila **(Everyone)**. Estar en un rol con otros permisos no permite a alguien operar el kiosco; agregue **Checkin** a un rol como "Check-In Volunteers" y coloque en él las cuentas de los kioscos.
 
+El personal que supervisa el registro desde [Live Check-in](../attendance/live-check-in.md) necesita **View People** más **View Attendance** o **Edit Attendance**; avisar a los padres, mover salas, corregir tipos de registro y la transmisión de emergencia requieren **Edit Attendance**. Registrar y administrar las estaciones de registro en la pestaña **Stations** requiere **Edit Church Settings**.
+
 :::warning
 Los **Domain Admins** tienen acceso completo a todas las áreas de su cuenta de ChurchApps. Sus permisos no se pueden modificar ni restringir. Use este rol solo para sus administradores de mayor confianza.
 :::

@@ -42,7 +42,7 @@ I-click ang **Add Content** para buksan ang panel na **Add Elements** sa kaliwa;
 
 Binubuksan ng **Help** ang **Page editor basics**, isang maikling card na may mga tip sa pagdaragdag, pag-edit, at pag-aayos muli ng nilalaman, sa undo at history, at sa mga keyboard shortcut, kasama ang link na **Full documentation** patungo sa site na ito.
 
-Kailangan ng editor ng screen na hindi bababa sa humigit-kumulang 880 pixels ang lapad. Sa telepono, makakakita ka ng mensaheng humihiling na buksan ang pahina sa tablet o computer.
+Maaari ka ring mag-edit sa telepono o sa iba pang makitid na screen (mga 900 pixels ang lapad o mas kaunti). Doon, laging ipinapakita ng pahina ang layout nito para sa telepono (nakatago ang switch ng preview na **Desktop**/**Mobile**), nagbabalot ang toolbar sa higit sa isang linya, at nananatiling nakikita ang toolbar ng bawat seksyon sa halip na lumitaw kapag itinuro. Pinupuno ng screen ang **Add Elements** panel at ang settings panel habang bukas ang mga ito; kapag pumili ka ng item sa **Add Elements**, sumasara ang panel para makita mo muli ang pahina, at isinasara rin ito ng **Esc**.
 
 :::info
 Palaging nasa light mode ang editor, anuman ang theme setting ng iyong B1 Admin, at ginagamit nito ang heading at body font na pinili mo sa [Appearance](./appearance.md). Tinitiyak nito na tumutugma nang tama ang preview sa itsura ng pahina sa mga bisita ng website.

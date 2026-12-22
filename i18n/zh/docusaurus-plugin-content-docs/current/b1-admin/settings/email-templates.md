@@ -29,8 +29,16 @@ description: "在 B1 Admin 中设置电子邮件和短信模板，包括合并�
 1. 点击 **New Template**（新建模板）。
 2. 输入 **Template Name**（模板名称）以便在列表中识别，并选择 **Category**（类别）（General（通用）、Events（活动）、Groups（小组）、Giving（奉献）、Welcome（欢迎）或 Text（短信））以帮助整理模板。若要创建短信模板，请选择 **Text**（参见下文的[短信模板](#text-templates)）。
 3. 输入 **Subject**（主题）行。
-4. 使用富文本编辑器撰写 **Body**（正文）。
+4. 使用富文本编辑器撰写 **Body**（正文）。正文框高 400 像素。
 5. 点击 **Save**（保存）。
+
+## 自定义 HTML 设计 {#custom-html}
+
+若要粘贴已设计好的电子邮件（例如在其他电子邮件工具中制作的、包含表格、图片或彩色区块的邮件），请点击 **HTML Source** 按钮（编辑器工具栏末尾的代码图标），将源代码替换为您的 HTML，然后再次点击该按钮（**Visual Editor**）切换回来。源代码视图使用您的 B1 Admin 配色，因此在深色模式下也便于阅读。
+
+如果 HTML 使用了可视化编辑器无法编辑、否则会丢失部分设计的内容——例如表格、图片、样式表，或整个区块的背景颜色和间距——B1 会按原样保留。此时，您将看到设计的预览，而非可编辑的正文，并附有提示 *This email uses custom HTML. Use HTML Source to edit it.*，格式按钮会变为灰色。请在 **HTML Source** 中进行更改。合并字段标签在该处仍然可用：在源代码中点击您希望插入字段的位置，然后点击该标签。
+
+较简单的 HTML 仍可在可视化编辑器中编辑，重新打开已保存的模板时，文字颜色、大小和字体均会保留。[按群组发送电子邮件](../groups/group-members.md#emailing-group-members)时使用的发送电子邮件对话框，同样会保留自定义 HTML 设计。
 
 ## 合并字段 {#merge-fields}
 

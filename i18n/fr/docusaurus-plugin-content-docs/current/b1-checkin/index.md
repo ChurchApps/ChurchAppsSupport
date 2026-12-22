@@ -7,7 +7,7 @@ description: "Configurez l'app B1 Church Checkin sur iPad ou tablette Android : 
 
 <div class="article-intro">
 
-B1 Church Checkin est une application de borne en libre-service pour iPad et tablettes Android. Elle permet aux membres de l'église de rechercher leur famille, d'attribuer les enfants à des groupes ou à des classes, et d'imprimer des étiquettes de nom et des fiches de remise aux parents -- le tout sans qu'un bénévole soit nécessaire au comptoir. Passez une tablette en mode poste tenu par un bénévole, et elle gère aussi le départ, la vérification de la remise, l'appel par haut-parleur et la réimpression des étiquettes.
+B1 Church Checkin est une application de borne en libre-service pour iPad et tablettes Android. Elle permet aux membres de l'église de rechercher leur famille, d'attribuer les enfants à des groupes ou à des classes, et d'imprimer des étiquettes de nom et des fiches de remise aux parents -- le tout sans qu'un bénévole soit nécessaire au comptoir. Passez une tablette en mode **Enregistrement assisté** pour qu'elle gère aussi la sortie, la vérification de la remise et la réimpression des étiquettes, ou utilisez le mode **Sortie** pour un bureau de remise seulement. Les responsables supervisent les salles, appellent les parents et envoient des diffusions d'urgence depuis [Enregistrement en direct](../b1-admin/attendance/live-check-in.md) dans B1 Admin.
 
 </div>
 
@@ -31,7 +31,8 @@ Placez une tablette iPad ou Android dans le hall ou le coin d'accueil de votre �
 - **Impression d'étiquettes** -- Imprimez des étiquettes de nom pour les enfants et des fiches de remise aux parents, avec des codes de sécurité uniques, en utilisant la mise en page par défaut ou des étiquettes conçues dans B1 Admin.
 - **Limites de sécurité des salles** -- La capacité, les ratios de bénévoles et les fenêtres de pointage définis dans B1 Admin sont appliqués au moment du pointage.
 - **Jalons de présence** -- Des confettis célèbrent la 5e, la 10e, la 15e... semaine consécutive d'une personne.
-- **Départ et sécurité des enfants** -- Les postes tenus vérifient le code de sécurité ou retrouvent une famille par son nom, affichent les personnes de confiance et celles non autorisées à récupérer un enfant, avisent les parents par texto, réimpriment les étiquettes et envoient une diffusion d'urgence.
+- **Sortie et sécurité des enfants** -- les postes d'enregistrement assisté et de sortie vérifient le code de sécurité ou retrouvent une famille par son nom, affichent les personnes de confiance et celles non autorisées à récupérer un enfant, confirment chaque récupération et réimpriment les étiquettes. Les enregistrements inachevés se nettoient d'eux-mêmes après deux minutes sans contact.
+- **Postes gérés** -- Enregistrez une tablette pour qu'elle fonctionne avec sa propre connexion d'appareil limitée au lieu d'un compte du personnel, et gérez son mode depuis B1 Admin. Voir [Enregistrer un poste géré](./getting-started/admin-settings.md#registering-a-managed-station).
 - **Prise en charge des imprimantes réseau** -- Découvrez les imprimantes d'étiquettes Brother QL et Zebra sur votre Wi-Fi directement depuis l'application, ou saisissez-en une par adresse IP, puis lancez une impression test.
 - **NIP de la borne** -- Protégez les paramètres d'administration cachés par un NIP de 4 à 6 chiffres.
 - **Connexion automatique** -- Après la première connexion, l'application se souvient de votre connexion et va directement à l'écran des services lors des lancements suivants.

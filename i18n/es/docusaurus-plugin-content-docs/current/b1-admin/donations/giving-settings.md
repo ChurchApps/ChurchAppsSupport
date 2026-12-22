@@ -71,8 +71,19 @@ Estas tarifas se usan para calcular la comisión que se muestra a los donantes (
 | Stripe, solo USD | **Tarifa fija [ ACH ]** (porcentaje), **Límite máximo [ ACH ]** (monto) | 0.8 y 5 |
 | PayPal | **Tarifa fija [ PayPal ]**, **Comisión por transacción [ PayPal ]** | 0.30 y 2.9 |
 | Kingdom Funding | **Tarifa fija [ Kingdom Funding ]**, **Comisión por transacción [ Kingdom Funding ]** | 0.30 y 2.9 |
+| Kingdom Funding, ofrendas bancarias | **Flat Rate [ Kingdom Funding ACH ]**, **Transaction Fee [ Kingdom Funding ACH ]** | Vacío (las ofrendas bancarias usan las tarifas de tarjeta de Kingdom Funding) |
 
-La comisión con tarjeta se calcula de modo que su iglesia reciba el regalo completo después de que el procesador tome su parte: `(regalo + tarifa fija) / (1 − porcentaje) − regalo`. Para un regalo con tarjeta de 100.00 con 0.30 y 2.9%, se le pide al donante 3.30. La comisión ACH es el porcentaje del regalo, limitada por el **Límite máximo**. Si ha negociado tarifas con su proveedor, introdúzcalas aquí para que el monto que pide a los donantes coincida con lo que se le cobra. Al borrar un campo se restaura el valor predeterminado.
+La comisión con tarjeta se calcula de modo que su iglesia reciba el regalo completo después de que el procesador tome su parte: `(gift + flat rate) / (1 − percent) − gift`. Para un regalo con tarjeta de 100.00 con 0.30 y 2.9%, se le pide al donante 3.30. La comisión ACH de Stripe se calcula de la misma forma a partir del porcentaje ACH (sin monto fijo) y luego se limita al **Límite máximo**: un regalo bancario de 100.00 con 0.8% se le pide como 0.81. Si ha negociado tarifas con su proveedor, introdúzcalas aquí para que el monto que pide a los donantes coincida con lo que se le cobra. Al borrar un campo se restaura el valor predeterminado.
+
+### Tarifas de banco (ACH) de Kingdom Funding {#kingdom-funding-ach-fees}
+
+Con Kingdom Funding, los regalos con tarjeta usan **Flat Rate [ Kingdom Funding ]** y **Transaction Fee [ Kingdom Funding ]**, y los regalos con cuenta bancaria (ACH) usan **Flat Rate [ Kingdom Funding ACH ]** y **Transaction Fee [ Kingdom Funding ACH ]**. El texto de ayuda bajo los campos lo resume: "Deje los campos ACH vacíos para cobrar la comisión de tarjeta, o escriba 0 para no cobrar comisión."
+
+- **Vacío** (predeterminado) -- esa parte de la comisión bancaria usa el valor de tarjeta, que aparece en gris dentro del campo vacío. Cada campo ACH se rige por sí mismo, así que puede definir solo el porcentaje y conservar la tarifa fija de tarjeta.
+- **0** -- sin comisión para esa parte. Escriba 0 en ambos campos ACH para no cobrar ninguna comisión a los regalos bancarios.
+- **Cualquier otro valor** -- se usa para los regalos bancarios en lugar del valor de tarjeta.
+
+La comisión bancaria usa la misma fórmula que la comisión de tarjeta, de modo que la iglesia reciba el regalo completo. Por ejemplo, con **Transaction Fee [ Kingdom Funding ACH ]** en 3 y **Flat Rate [ Kingdom Funding ACH ]** en 0, a un regalo bancario de 100.00 se le pide 3.09. En el formulario de ofrendas, la comisión sigue la elección **Card** / **Bank (ACH)** del donante y se recalcula cuando cambia.
 
 :::info
 Cambiar la **Moneda** vuelve a llenar los campos de tarifa con tarjeta con las tarifas estándar del proveedor para esa moneda, pero solo si nunca ha guardado sus propios valores. Las tarifas que ya guardó se conservan.

@@ -33,8 +33,10 @@ Kumokonekta ang B1 Checkin app sa iyong attendance setup sa B1 Admin. Kapag nag-
    - **Android/Samsung Tablets:** [Google Play Store](https://play.google.com/store/apps/details?id=church.b1.checkin)
    - **Amazon Fire Tablets:** [Amazon App Store](https://www.amazon.com/Live-Church-Solutions-B1-Check-In/dp/B0FW5HKRB5/)
 3. **Mag-sign in sa B1 Checkin app** gamit ang account na may **Checkin** attendance permission (o **Edit Attendance**). Tingnan ang [Check-In Kiosk Accounts](../settings/roles-permissions.md#check-in-kiosk-accounts).
-4. **Piliin ang campus at oras ng serbisyo** para sa kasalukuyang pagtitipon.
-5. Maaari nang hanapin ng mga miyembro ang kanilang pangalan sa device at mag-check in.
+4. **Magtakda ng Admin PIN.** Pagkatapos mong piliin ang simbahan, hihingi ang kiosk ng 4-6 na digit na PIN na nagpoprotekta sa mga setting nito. Tingnan ang [Admin Settings at Kiosk PIN](../../b1-checkin/getting-started/admin-settings.md#protecting-the-kiosk-with-a-pin).
+5. **Piliin ang serbisyo** para sa kasalukuyang pagtitipon.
+6. **Piliin ang station mode** sa Admin Settings ng kiosk: **Self Check-in** para sa mga pamilya, **Assisted Check-in** para sa desk ng boluntaryo na humahawak din ng mga sundo, o **Checkout** para sa station na sundo lamang. Tingnan ang [Station Modes](#station-modes) sa ibaba.
+7. Maaari nang hanapin ng mga miyembro ang kanilang pangalan sa device at mag-check in.
 
 :::tip
 Ilagay ang mga check-in device sa mga lugar na madaling makita at mapuntahan, gaya ng mga pasukan ng lobby o welcome desk. Nakakatulong ang maikling anunsiyo sa panahon ng serbisyo para malaman ng mga miyembro na may ganitong opsyon.
@@ -43,6 +45,20 @@ Ilagay ang mga check-in device sa mga lugar na madaling makita at mapuntahan, ga
 :::tip
 Kung may maraming campus ang iyong simbahan, kailangan mong ulitin ang setup para sa bawat campus sa [Attendance Setup](setup.md). Maaaring i-configure ang bawat check-in device para sa ibang campus.
 :::
+
+## Station Modes at Mga Pinamamahalaang Station {#station-modes}
+
+Ang bawat tablet ay tumatakbo sa isa sa tatlong mode, na pinipili sa [Admin Settings](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations) ng kiosk:
+
+| Mode | Gamitin para sa |
+|------|------------|
+| **Self Check-in** | Hinahanap o ini-scan ng mga pamilya ang kanilang pangalan, pumipili ng mga kuwarto, at sila mismo ang nagpi-print ng sarili nilang label. |
+| **Assisted Check-in** | Tinutulungan ng boluntaryo ang mga pamilya na mag-check in, nagpapanatili ng waiting list habang may outage, at humahawak ng mga sundo at reprint ng label. |
+| **Checkout** | Isang pickup desk. Ina-enter o ini-scan ng mga boluntaryo ang pickup code, o naghahanap ayon sa pangalan, at bumabalik ang station sa code keypad pagkatapos ng bawat sundo. |
+
+Bilang default, nananatiling naka-sign in ang tablet gamit ang staff account na nag-log in. Maaaring **i-register** ng sinumang may **Edit Church Settings** ang tablet bilang pinamamahalaang station mula sa sarili nitong Admin Settings. Pinapalitan ng nakarehistrong station ang staff sign-in ng sarili nitong device sign-in. Hindi dala ng sign-in na iyon ang mga permiso ng staff member: kaya lamang nitong gawin ang mga gawain ng kiosk na pinapayagan ng mode nito (paghahanap ng pamilya, pag-check in, pagdaragdag ng bisita, at mga sundo), hindi ang pag-edit ng profile, pagpapadala ng text, o pagbubukas ng Live Check-in desk. Ang pangalan at mode nito ay pinamamahalaan, at ang access nito ay binabawi, mula sa tab na **Stations** ng [Live Check-in](live-check-in.md#stations). Tingnan ang [Registering a Managed Station](../../b1-checkin/getting-started/admin-settings.md#registering-a-managed-station).
+
+Habang may serbisyo, binabantayan ng staff ang mga kuwarto, tinatawagan ang mga magulang, at nagpapadala ng emergency broadcast mula sa [Live Check-in](live-check-in.md) sa B1 Admin.
 
 ## Mga Inirerekomendang Hardware {#recommended-hardware}
 

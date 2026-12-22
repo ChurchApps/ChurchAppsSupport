@@ -58,7 +58,7 @@ Ha az előző lépésben istentiszteleti időponthoz rendelte a csoportot, haszn
 Ha egy csoport rendes istentisztelet után találkozik -- például egy közepesheti kiscsoport, amely saját jelenlétet vezet --, meghagyhatja nem ütemezett csoportként. A **Csoportjelenlét** jelentésben így is megjelenik majd.
 :::
 
-## Check-in ütemezés beállítása
+## Check-in ütemezés beállítása {#setting-a-check-in-schedule}
 
 Minden istentiszteleti időponthoz beállítható egy opcionális check-in ütemezés, hogy az [önálló check-in](check-in.md) minden héten automatikusan nyíljon és záródjon. Ütemezés nélkül az adott istentiszteleti időpont check-in lehetősége bármikor elérhető marad (feltéve, hogy a terem más okból nincs lezárva, például mert betelt).
 

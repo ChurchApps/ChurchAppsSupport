@@ -121,7 +121,7 @@ A nova tabela `membership.sites` é propositalmente pequena:
 | `id` | `char(11)` PK | |
 | `churchId` | `char(11)` | Igreja dona |
 | `name` | `varchar(255)` | Nome de exibição (por exemplo, "Español", "Jovens") |
-| `subDomain` | `varchar(45)` | **Índice único** — namespace global (abaixo) |
+| `subDomain` | `varchar(45)` | **Único** — namespace global (abaixo) |
 
 O escopo por site é então uma única coluna, sem nulos, acrescentada às tabelas de conteúdo e de domínios:
 
@@ -130,9 +130,9 @@ O escopo por site é então uma única coluna, sem nulos, acrescentada às tabel
 | `domains` (membership) | `siteId char(11) NOT NULL DEFAULT ''` | O domínio serve o site principal |
 | `pages`, `links`, `globalStyles`, `blocks` (content) | `siteId char(11) NOT NULL DEFAULT ''` | Site principal — e, em **`blocks`**, `''` significa também *compartilhado entre todos os sites* |
 
-Duas migrações acrescentam tudo isso (`tools/migrations/membership/2026-07-02_sites.ts`, `tools/migrations/content/2026-07-02_site_id.ts`). Como a coluna tem padrão `''`, cada linha existente mantém o comportamento de hoje, sem preenchimento retroativo.
+Os tipos acima são os lógicos; os dados são armazenados em SQLite (veja [Banco de dados](../api/database.md)). Como a coluna tem padrão `''`, cada linha existente mantém o comportamento de hoje, sem preenchimento retroativo.
 
-**Namespace global de subdomínios.** `sites.subDomain` compartilha *um* namespace com `churches.subDomain` — um subdomínio de site nunca pode colidir com um subdomínio de igreja ou com o de outro site. Isso é aplicado nos **dois** caminhos de salvamento: `SiteController.save` rejeita um slug que bata em `churches` ou em `sites`, e `ChurchController.validateSave` faz o mesmo no sentido inverso. Um índice único em `sites.subDomain` sustenta isso no nível do banco de dados.
+**Namespace global de subdomínios.** `sites.subDomain` compartilha *um* namespace com `churches.subDomain` — um subdomínio de site nunca pode colidir com um subdomínio de igreja ou com o de outro site. Isso é aplicado nos **dois** caminhos de salvamento: `SiteController.save` rejeita um slug que bata em `churches` ou em `sites`, e `ChurchController.validateSave` faz o mesmo no sentido inverso. O banco de dados de diretório compartilhado, que guarda todas as rotas públicas de subdomínio, também recusa duplicatas.
 
 **A unicidade de páginas** foi ampliada de `(churchId, url)` para `(churchId, siteId, url)`, para que dois sites de uma mesma igreja possam ter cada um o seu próprio `/about`.
 

@@ -16,7 +16,7 @@ description: "B1 Admin 页面编辑器中的每个元素及其各项设置：布
 
 - 你需要拥有 **Edit Content**（content.edit）权限才能打开编辑器
 - 请先阅读[使用页面编辑器](./page-editor.md)，了解如何添加、选择、移动和设置元素的样式
-- 请先在[文件](./files.md)中上传你计划使用的照片和文档；下方的 **Select Photo**（选择照片）按钮会打开同一个图库
+- 请先在[文件](./files.md)中上传您计划使用的照片和文档；下方的 **Select Photo** 按钮会打开同一个图库。其 **Stock Photos** 标签页还可以搜索免费的 Pexels 照片；在 **Website templates · AI-generated images** 下，还可以找到[网站模板](./site-templates.md)所使用的十二张 AI 生成图片（输入搜索词也可以缩小范围）。选择搜索到的或模板中的照片后，会先打开裁剪工具，方便您先调整取景。
 
 </div>
 

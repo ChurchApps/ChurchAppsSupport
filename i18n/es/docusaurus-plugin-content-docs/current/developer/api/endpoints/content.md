@@ -133,12 +133,12 @@ Ruta base: `/content/pageHistory`
 
 Ruta base: `/content/posts`
 
-Las publicaciones del blog son filas independientes: `title`, `slug` (único por iglesia), `excerpt`, `content` (cuerpo en markdown), `authorId`, `photoUrl`, `publishDate`, `category` y `tags`. Una publicación se publica cuando `publishDate` tiene un valor y es una fecha pasada. Los endpoints de lectura añaden a cada publicación un `authorName` obtenido de `authorId`. Consulte [Arquitectura del creador de sitios web](../../architecture/website-builder.md#blog).
+Las publicaciones del blog son filas independientes: `title`, `slug` (único por iglesia), `excerpt`, `content` (cuerpo en markdown), `authorId`, `photoUrl`, `publishDate`, `category` y `tags`. `category` se recorta al guardar una publicación. Una publicación se publica cuando `publishDate` tiene un valor y es una fecha pasada. Los endpoints de lectura añaden a cada publicación un `authorName` obtenido de `authorId`. Consulte [Arquitectura del creador de sitios web](../../architecture/website-builder.md#blog).
 
 | Método | Ruta | Autenticación | Permiso | Descripción |
 |--------|------|---------------|---------|-------------|
-| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | Enumera las publicaciones publicadas, paginadas (máximo 50 por página) |
-| GET | `/public/:churchId/categories` | Public | — | Categorías distintas de las publicaciones publicadas |
+| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | Enumera las publicaciones publicadas, paginadas (máximo 50 por página). Repita `category` (`?category=A&category=B`, hasta 50) para devolver publicaciones en cualquiera de las categorías listadas; la comparación ignora los espacios al inicio y al final |
+| GET | `/public/:churchId/categories` | Public | — | Categorías distintas de las publicaciones publicadas, recortadas y ordenadas alfabéticamente |
 | GET | `/public/:churchId/slug/:slug` | Public | — | Obtiene una publicación publicada por slug |
 | GET | `/rss/:churchId?siteUrl=` | Public | — | Fuente RSS 2.0 de las publicaciones publicadas (los enlaces se construyen como `{siteUrl}/blog/{slug}`) |
 | GET | `/:id` | JWT | — | Obtiene una publicación por ID |

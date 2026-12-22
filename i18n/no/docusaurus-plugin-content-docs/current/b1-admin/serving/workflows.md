@@ -57,7 +57,7 @@ Når du legger til eller redigerer et steg, kan du konfigurere:
 - **Stegnavn** -- kolonneoverskriften (for eksempel "Velkomstsamtale" eller "Venter på registrering").
 - **Instruksjoner** -- valgfrie anvisninger til den som jobber med kortet, for eksempel et telefonmanus eller en sjekkliste. De vises øverst på hvert kort på dette steget (se [Arbeide med tavlen](#working-the-board)). La feltet stå tomt hvis du ikke trenger noen. Å duplisere en arbeidsflyt kopierer instruksjonene for hvert steg.
 - **Frist i dager** -- setter automatisk en forfallsdato når et kort kommer til dette steget. Kort som er over forfallsdatoen markeres som **Forfalt**.
-- **Standard ansvarlig** -- personen eller gruppen som nye kort på dette steget automatisk tilordnes til. Når den standard ansvarlige er en person, får de et varsel om at et kort er tilordnet dem, og en e-post med én gang (se [E-post ved tilordning](#assignment-emails)).
+- **Standard ansvarlig** -- personen eller gruppen som nye kort på dette steget automatisk tilordnes til. Når den standard ansvarlige er en person, får de et varsel og en [e-post](#assignment-emails) om at et kort er tilordnet dem.
 - **Automatiske handlinger** -- ting systemet gjør av seg selv når et kort kommer (se nedenfor).
 - **Ruting** -- hvor kortet går når det forlater steget (se [Ruting](#routing-cards-with-outcomes-and-conditions)).
 
@@ -216,7 +216,7 @@ Hvis kortets steg har [instruksjoner](#building-the-board-with-steps), vises de 
 
 Fra kortskuffen kan du:
 
-- **Tilordne** kortet til en annen person eller gruppe. Den nye ansvarlige får et varsel om at et kort er tilordnet dem, med mindre du tilordner kortet til deg selv. En person (ikke en gruppe) får i tillegg en e-post med én gang (se [E-post ved tilordning](#assignment-emails)).
+- **Tilordne** kortet til en annen person eller gruppe. Når den nye ansvarlige er en person, får de et varsel og en [e-post](#assignment-emails), med mindre du tilordner kortet til deg selv.
 - **Utsett** kortet i 1 dag, 3 dager eller 1 uke for å midlertidig skjule forfallsdatoen, eller velg **Velg en dato…** og velg en dag i vinduet **Utsett til** (i morgen eller senere), og klikk deretter på **Utsett**. Kortet våkner ved starten av den dagen.
 - **Send tilbake** til forrige steg eller **Hopp over** til neste steg.
 - **Lås tilordning** -- behold samme eier på kortet selv når det flytter mellom steg. Som standard tilordnes kortet på nytt til det nye stegets standard ansvarlige når det flyttes til et nytt steg; låsing beholder den nåværende personen ansvarlig gjennom hele prosessen.
@@ -226,15 +226,17 @@ Fra kortskuffen kan du:
 
 For et kort om en person viser skuffen også personens mobil og e-post som lenker du kan trykke på for å ringe eller sende e-post, pluss en lenke **Vis profil** hvis du har tillatelse til å se personer. Personen kortet er tilordnet ser telefonnummeret og e-posten selv uten tilgang til Personer. Hvis du kan redigere gruppemedlemmer, åpner et klikk på e-postadressen vinduet **E-post**, der du kan laste inn en lagret mal og sende fra B1 (se [Sende e-post til en person](../people/adding-people.md#emailing-a-person)); ellers åpnes din egen e-postapp.
 
-Notater lagres sammen med kortet. Alle som kan åpne kortet -- inkludert personen eller gruppen det er tilordnet -- kan lese notatene og legge til sine egne. Personer som ikke kan åpne kortet kan ikke se notatene.
+Notater lagres sammen med kortet. Alle som kan åpne kortet -- inkludert personen eller gruppen det er tilordnet -- kan lese notatene og legge til sine egne. Personer som ikke kan åpne kortet, kan ikke se notatene. Når noen legger til et notat, varsles personen kortet er tilordnet til (eller alle i den tildelte gruppen), sammen med alle som allerede har skrevet et notat på kortet. Personen som skrev notatet, varsles ikke.
+
+### E-post ved tilordning {#assignment-emails}
+
+Når et kort tilordnes en person, sender B1 dem en e-post med en gang. E-posten viser hvem kortet gjelder, arbeidsflyten og steget, opprettet- og forfallsdatoene, og hvem det er tilordnet. Knappen **Åpne kort** åpner kortet i B1-mobilnettappen. Se [Mine oppgaver](../../b1-church/getting-started/my-tasks.md).
+
+Personer som har slått av e-post for **Oppgaver og oppfølging** i sine [Varslingsinnstillinger](../../b1-church/getting-started/notification-preferences.md), får ikke denne e-posten. Kort som er tilordnet en gruppe, sender ingen e-post.
 
 ### Samlede handlinger
 
 Kryss av i flere kort for å handle på dem samlet. For å velge alle kortene på et steg på én gang, kryss av i boksen **Velg alle** i kolonneoverskriften for steget; kryss av igjen for å fjerne markeringen. En verktøylinje vises som lar deg **Fullfør**, **Utsett** (inkludert **Velg en dato…**), **Tilordne** (tilordne på nytt) eller **Flytt til…** et annet steg for alle valgte kort samtidig.
-
-### E-post ved tilordning {#assignment-emails}
-
-Når et kort tilordnes en person -- enten av et steg sin **Standard ansvarlig** eller fordi noen velger **Tilordne** -- får personen en e-post med én gang i stedet for å vente på det daglige sammendraget. Emnet er **Card assigned:** etterfulgt av personen eller tittelen på kortet, og e-posten viser **Workflow**, **Step**, **Created** og **Due** (datoene) samt hvem kortet er **Assigned to**, med en knapp **Open card** som åpner kortet i deres liste [Mine oppgaver](../../b1-church/getting-started/my-tasks.md) i appen. Kort som er tilordnet en gruppe, eller til deg selv, sender ikke denne e-posten. Personen kan slå av disse e-postene ved å skru av e-post for **Tasks & Follow-Ups** i sine [varslingsinnstillinger](../../b1-church/getting-started/notification-preferences.md).
 
 ## Ruting av kort med utfall og betingelser {#routing-cards-with-outcomes-and-conditions}
 

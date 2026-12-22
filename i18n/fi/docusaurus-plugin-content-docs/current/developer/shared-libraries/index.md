@@ -35,7 +35,7 @@ yarn build
 
 Repo käyttää Yarn Berryä (juuritason `packageManager`-kenttä on ratkaiseva) ja yhtä lukitustiedostoa. `yarn build` rakentaa kaikki paketit riippuvuusjärjestyksessä, ja `yarn test` ajaa kaikkien pakettien testit.
 
-## Julkaiseminen changesetsillä
+## Julkaiseminen changesetsillä {#releasing-with-changesets}
 
 Jokainen pakettiin tehty muutos julkaistaan changesetin kanssa:
 
@@ -47,7 +47,7 @@ Jokainen pakettiin tehty muutos julkaistaan changesetin kanssa:
 Älä koskaan aja suoraa `npm publish` -komentoa yksittäisen paketin kansiossa. Se ohittaa rakennusjärjestyksen ja versiokirjanpidon, jonka julkaisuskripti hoitaa. Julkaiseminen vaatii npm-tilin, jolla on julkaisuoikeudet `@churchapps`-scopeen.
 :::
 
-## Paikallinen kehitys kuluttavaa sovellusta vastaan
+## Paikallinen kehitys kuluttavaa sovellusta vastaan {#local-development-against-a-consuming-app}
 
 Työtilan sisällä paketit rakentuvat suoraan toisiinsa, joten linkitystä ei tarvita. Kun haluat testata julkaisematonta pakettiversiota kuluttavassa sovelluksessa (B1Admin, B1App jne.), lisää kuluttajaan väliaikainen Yarn-portaali:
 

@@ -21,10 +21,10 @@ Lessons.church utilizza lo stesso sistema di account ChurchApps di B1.church. Se
 
 ## Registrazione di un nuovo account
 
-1. Vai su [Lessons.church](https://lessons.church) nel tuo browser web.
-2. Clicca su **Registrati** nella barra di navigazione superiore (accanto ad **Accedi**), oppure su **Iscriviti gratis al curriculum** nella home page.
+1. Vai su [lessons.church/login](https://lessons.church/login) nel tuo browser web. Le pagine pubbliche non hanno più i pulsanti **Accedi** o **Registrati**, quindi usa questo indirizzo.
+2. Clicca su **Registrati** sotto il modulo di accesso.
 3. Si apre il modulo di registrazione.
-4. Inserisci il tuo **nome**, **cognome** e **indirizzo email**.
+4. Inserisci il tuo **nome**, **cognome** e **indirizzo email** -- oppure clicca su **Continua con Google** o **Continua con Microsoft** per registrarti con quell'account.
 5. Crea una **password** per il tuo account.
 6. Invia il modulo di registrazione.
 
@@ -52,11 +52,11 @@ Se qualcuno nella tua chiesa ha già configurato Lessons.church, chiedigli di as
 
 Se hai già un account ChurchApps da B1.church o da un altro strumento ChurchApps:
 
-1. Vai su [Lessons.church](https://lessons.church) e clicca su **Accedi**.
-2. Inserisci il tuo **email** e la tua **password** esistenti.
+1. Vai su [lessons.church/login](https://lessons.church/login). Anche aprire il portale o l'area di amministrazione senza aver effettuato l'accesso ti porta qui.
+2. Inserisci la tua **email** e la tua **password** esistenti, oppure clicca su **Continua con Google** o **Continua con Microsoft** per accedere con un account Google o Microsoft che usa lo stesso indirizzo email.
 3. Verrai portato al portale dove potrai gestire le tue classi e programmazioni. Se fai parte di più di una chiesa, scegli la chiesa in cui lavorare quando ti viene chiesto.
 
-Una volta effettuato l'accesso, il tuo nome sostituisce i pulsanti **Accedi** e **Registrati** nell'intestazione. Cliccalo per i collegamenti **Programmazioni**, **Admin** (solo per gli editor dei contenuti) e **Esci**.
+Una volta effettuato l'accesso, il tuo nome compare nell'intestazione. Cliccalo per i collegamenti **Programmazioni**, **Admin** (solo per gli editor dei contenuti) e **Esci**.
 
 :::info
 Il tuo account ChurchApps funziona su tutti i prodotti ChurchApps. Un unico account ti dà accesso a B1 Admin, B1.church, Lessons.church e altro ancora.

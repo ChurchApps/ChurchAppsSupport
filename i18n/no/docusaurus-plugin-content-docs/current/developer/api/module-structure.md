@@ -132,7 +132,7 @@ const people = await repos.person.loadAll(churchId);
 
 ## Kommunikasjon på tvers av moduler {#cross-module-communication}
 
-Hver modul eier sin egen database (se [Database](./database.md)), og en modul spør aldri direkte mot en annen moduls tabeller. Når én modul trenger data eid av en annen -- for eksempel når doing-modulen slår opp personer fra membership -- går den gjennom den eiende modulens **gateway** i `src/shared/modules/`:
+Hver modul eier sine egne tabeller (se [Database](./database.md)), og en modul spør aldri direkte mot en annen moduls tabeller. Når én modul trenger data eid av en annen -- for eksempel når doing-modulen slår opp personer fra membership -- går den gjennom den eiende modulens **gateway** i `src/shared/modules/`:
 
 ```typescript
 import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
@@ -140,10 +140,10 @@ import { getMembershipModuleGateway } from "../../../shared/modules/index.js";
 const people = await getMembershipModuleGateway().loadPeople(churchId, personIds);
 ```
 
-Hver gateway (`MembershipModuleGateway`, `GivingModuleGateway`, og så videre) er et TypeScript-grensesnitt som definerer nøyaktig hvilke operasjoner den eiende modulen eksponerer for resten av API-et. Grensesnittet er kontrakten: de nåværende implementasjonene leser den eiende modulens database in-process, men fordi kallere bare avhenger av grensesnittet, kunne en implementasjon byttes ut -- for eksempel med én som gjør HTTP-kall -- hvis en modul noen gang ble skilt ut som en egen tjeneste.
+Hver gateway (`MembershipModuleGateway`, `GivingModuleGateway`, og så videre) er et TypeScript-grensesnitt som definerer nøyaktig hvilke operasjoner den eiende modulen eksponerer for resten av API-et. Grensesnittet er kontrakten: de nåværende implementasjonene leser den eiende modulens tabeller in-process, men fordi kallere bare avhenger av grensesnittet, kunne en implementasjon byttes ut -- for eksempel med én som gjør HTTP-kall -- hvis en modul noen gang ble skilt ut som en egen tjeneste.
 
 :::info
-Hvis dataene du trenger befinner seg i en annen modul, og modulens gateway ikke eksponerer en operasjon for det, utvid gateway-grensesnittet i stedet for å gå direkte inn i den andre modulens repositorier eller database.
+Hvis dataene du trenger befinner seg i en annen modul, og gatewayen ikke eksponerer en operasjon for det, utvid gateway-grensesnittet i stedet for å gå direkte inn i den andre modulens repositorier eller tabeller.
 :::
 
 ## Autentisering og autorisasjon
@@ -171,8 +171,8 @@ Kall alltid `au.checkAccess()` før du utfører noen dataoperasjoner. Hopp aldri
 
 `Environment`-klassen håndterer konfigurasjon på tvers av miljøer:
 
-- **Lokal utvikling:** Leser fra `.env`-filen i prosjektroten
-- **Distribuerte miljøer:** Leser fra AWS SSM Parameter Store
+- **Lokal utvikling og egenhosting:** Leser miljøvariabler, og genererer sine egne JWT- og krypteringsnøkler ved første oppstart
+- **Distribuerte miljøer:** Leser miljøvariabler som distribusjonsskriptet fyller inn fra AWS SSM Parameter Store
 
 ```typescript
 // Access environment variables
@@ -184,23 +184,26 @@ Denne abstraksjonen betyr at koden din ikke trenger å vite hvor konfigurasjonen
 
 ## Lambda-funksjoner
 
-Når det distribueres til AWS, kjører API-et som seks Lambda-funksjoner:
+Når det distribueres til AWS, kjører API-et som ni Lambda-funksjoner:
 
 | Funksjon | Formål |
 |----------|---------|
 | `web` | Håndterer alle HTTP REST API-forespørsler |
+| `mcpAuthorizer` | Sjekker tokenet på `/mcp`-forespørsler |
 | `socket` | Administrerer WebSocket-tilkoblinger for sanntidsfunksjoner |
 | `timer15Min` | Planlagt hvert 30. minutt for e-postvarsler (navnet er historisk) |
 | `timerMidnight` | Planlagt daglig for sammendrags-e-poster og vedlikehold |
 | `timerScheduledTasks` | Planlagt daglig for forfalte automatiseringer og behandling av forsinkede arbeidsflyter |
 | `timerWebhooks` | Planlagt hvert minutt for å levere utgående webhooks i kø |
+| `migrate` | Bekrefter at SQLite-katalogen er konfigurert |
+| `sesFeedback` | Håndterer e-postbounce- og klagevarsler |
 
 :::info
-Lokalt kjører `web`-funksjonen på port 8084, og `socket`-funksjonen kjører på port 8087. Timer-funksjonene kan utløses manuelt under utvikling.
+Lokalt håndterer én prosess HTTP- og WebSocket-tilkoblinger på port 8084 og kjører tidsstyrte oppgaver etter den vanlige planen. For å kjøre en med en gang, stopp utviklingsserveren og bruk `yarn timer:30min`, `yarn timer:midnight` eller `yarn scheduled-tasks`.
 :::
 
 ## Relaterte artikler
 
-- **[Database](./database.md)** -- Tilkoblingsstrenger, skjemaskript og datatilgangsmønstre
+- **[Database](./database.md)** -- Den felles katalogen, én fil per menighet, skjemaendringer og datatilgangsmønstre
 - **[Lokalt API-oppsett](./local-setup.md)** -- Fullstendig trinnvis oppsettguide
 - **[ApiHelper](../shared-libraries/api-helper.md)** -- Det delte biblioteket som tilbyr `CustomBaseController` og autentiseringsmellomvare

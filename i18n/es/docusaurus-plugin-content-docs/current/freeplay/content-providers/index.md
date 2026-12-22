@@ -1,6 +1,6 @@
 ---
 title: "Proveedores de contenido"
-description: "Explore y descargue materiales de lección, videos e imágenes de Lessons.church, Dropbox, OneDrive y otros proveedores en la aplicación de TV FreePlay."
+description: "Explore y descargue materiales de lección, videos e imágenes de Lessons.church, Dropbox, Google Drive, OneDrive y otros proveedores en la aplicación de TV FreePlay."
 ---
 
 # Proveedores de contenido
@@ -20,6 +20,7 @@ FreePlay incluye actualmente los siguientes proveedores:
 - **B1.Church**: el plan de servicio actual de su propia configuración de B1 Admin. Se conecta con un código QR y un código corto, y puede suministrar **Plan de hoy**; vea [Reproducir el plan de hoy](../plan-mode/playing-todays-plan.md)
 - **Bible Project**: videos y recursos que exploran la Biblia. No requiere inicio de sesión
 - **Dropbox**: explore y reproduzca imágenes y videos de su propio Dropbox. Inicie sesión desde su teléfono
+- **Google Drive** - Explore y reproduzca imágenes, videos y audio de su propio Google Drive (los archivos de Google Docs, Sheets y Slides no se muestran). Inicie sesión con su cuenta de Google desde su teléfono
 - **Jesus Film Project**: películas y clips de video de Jesus Film Project. No requiere inicio de sesión
 - **GO! Curriculum**: currículo de gocurriculum.com, organizado por grupo de edad (**Elementary** y **Preschool**), luego por colección y lección. Solo ve los grupos de edad y los videos que incluye su membresía Go. Inicie sesión desde su teléfono
 - **OneDrive**: explore y reproduzca imágenes, videos y audio de su propio Microsoft OneDrive. Inicie sesión con su cuenta de Microsoft desde su teléfono
@@ -29,7 +30,7 @@ Las tarjetas aparecen en este orden en la pantalla **Proveedores**. Vea [Conecta
 También puede agregar su propio proveedor desde un archivo de configuración `.json` con la tarjeta **Agregar proveedor** al final de la lista. Vea [Agregar un proveedor personalizado](./connecting-providers.md#adding-a-custom-provider).
 
 :::note
-Google Drive y FreeShow ya no se muestran en la aplicación de TV FreePlay. Para usar contenido de Google Drive en sus TV, conéctelo en [FreePlay Admin](../scheduled-mode/building-playlists.md#connecting-providers), agregue los archivos a una lista de reproducción y programe esa lista.
+FreeShow ya no se muestra en la aplicación de TV FreePlay.
 :::
 
 :::info

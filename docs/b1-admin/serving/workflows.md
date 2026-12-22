@@ -57,7 +57,7 @@ When you add or edit a step, you can configure:
 - **Step Name** -- the column heading (for example, "Welcome Call" or "Awaiting Registration").
 - **Instructions** -- optional directions for whoever works the card, such as a phone script or a checklist. They appear at the top of every card on this step (see [Working the Board](#working-the-board)). Leave it blank for none. Duplicating a workflow copies each step's instructions.
 - **Due in (days)** -- automatically sets a due date when a card enters this step. Cards past their due date are flagged as **Overdue**.
-- **Default assignee** -- the person or group new cards on this step are assigned to automatically. When the default assignee is a person, they get a notification that a card has been assigned to them, and an email right away (see [Assignment emails](#assignment-emails)).
+- **Default assignee** -- the person or group new cards on this step are assigned to automatically. When the default assignee is a person, they get a notification and an [email](#assignment-emails) that a card has been assigned to them.
 - **Automated actions** -- things the system does on its own when a card arrives (see below).
 - **Routing** -- where the card goes when it leaves the step (see [Routing](#routing-cards-with-outcomes-and-conditions)).
 
@@ -216,7 +216,7 @@ If the card's step has [instructions](#building-the-board-with-steps), they appe
 
 From the card drawer you can:
 
-- **Assign** the card to a different person or group. The new assignee gets a notification that a card has been assigned to them, unless you assign the card to yourself. A person (not a group) also gets an email right away (see [Assignment emails](#assignment-emails)).
+- **Assign** the card to a different person or group. When the new assignee is a person, they get a notification and an [email](#assignment-emails), unless you assign the card to yourself.
 - **Snooze** the card for 1 day, 3 days, or 1 week to temporarily hide its due date, or choose **Pick a date…** and pick a day in the **Snooze until** window (tomorrow or later), then click **Snooze**. The card wakes up at the start of that day.
 - **Send Back** to the previous step or **Skip** to the next step.
 - **Pin assignment** -- keep the same owner on the card even as it moves between steps. By default, moving a card to a new step reassigns it to that step's default assignee; pinning keeps the current person responsible throughout.
@@ -226,15 +226,17 @@ From the card drawer you can:
 
 For a card about a person, the drawer also shows that person's mobile phone and email as links you can tap to call or email them, plus a **View profile** link if you have permission to view people. The person a card is assigned to sees the phone and email even without access to People. If you can edit group members, clicking the email address opens the **Email** window, where you can load a saved template and send from B1 (see [Emailing a Person](../people/adding-people.md#emailing-a-person)); otherwise it opens your own email app.
 
-Notes are saved with the card. Anyone who can open the card -- including the person or group it's assigned to -- can read the notes and add their own. People who can't open the card can't see its notes.
+Notes are saved with the card. Anyone who can open the card -- including the person or group it's assigned to -- can read the notes and add their own. People who can't open the card can't see its notes. When someone adds a note, the person the card is assigned to (or everyone in the assigned group) is notified, along with anyone who has already written a note on the card. The person who wrote the note isn't notified.
+
+### Assignment emails {#assignment-emails}
+
+When a card is assigned to a person, B1 emails them right away. The email shows who the card is about, the workflow and step, the created and due dates, and who it's assigned to. Its **Open card** button opens the card in the B1 mobile web app. See [My Tasks](../../b1-church/getting-started/my-tasks.md).
+
+People who turned off email for **Tasks & Follow-Ups** in their [Notification Preferences](../../b1-church/getting-started/notification-preferences.md) don't get this email. Cards assigned to a group don't send one.
 
 ### Bulk actions
 
 Select the checkboxes on multiple cards to act on them together. To pick every card in a step at once, check the **Select all** box in that step's column header; check it again to clear them. A toolbar appears letting you **Complete**, **Snooze** (including **Pick a date…**), **Assign** (reassign), or **Move to…** another step for all selected cards at once.
-
-### Assignment emails {#assignment-emails}
-
-When a card is assigned to a person -- by a step's **Default assignee** or by someone choosing **Assign** -- that person gets an email right away instead of waiting for the daily digest. The subject is **Card assigned:** followed by the person or title on the card, and the email lists the **Workflow**, **Step**, **Created** and **Due** dates, and who it is **Assigned to**, with an **Open card** button that opens the card in their [My Tasks](../../b1-church/getting-started/my-tasks.md) list in the app. Cards assigned to a group, or to yourself, do not send this email. The person can turn these emails off by switching off email for **Tasks & Follow-Ups** in their [Notification Preferences](../../b1-church/getting-started/notification-preferences.md).
 
 ## Routing Cards with Outcomes and Conditions {#routing-cards-with-outcomes-and-conditions}
 
@@ -294,6 +296,12 @@ Fire as soon as a record changes in B1. Under **When this happens**, choose the 
 
 Some examples: add anyone whose status becomes *Visitor* or *Guest* (the status given to people who register themselves) with **Person · Updated**; add a first-time or large gift to a thank-you workflow with **Donation · Created**; thank a donor who commits to regular giving with **Recurring gift · Created** (it fires once, when the recurring gift is first set up, not when it is changed later); or turn an "I'm New" form into follow-up with **Form · Submitted**.
 
+A **Donation · Created** trigger starts for a gift that has a donor and a completed payment:
+
+- An **Anonymous** gift starts nothing. If you later edit it and choose the donor, the trigger starts then.
+- An online gift that is still pending (a bank payment waiting to settle) or was declined starts nothing. It starts the trigger when the payment completes, including a declined gift that is retried successfully.
+- For a gift split across several funds, **Fund** *is* (or *is one of*) matches when any fund on the gift matches, **Fund** *is not* (or *is not one of*) matches only when none of its funds does, and **Amount** compares the gift's total, not one fund's share.
+
 Under **Only if**, add conditions so only matching records start a card. Each condition row is a **Field**, an **Operator**, and a **Value**: text fields offer *is*, *is not*, *contains*, *is one of*, and *is not one of*; numbers offer *is*, *is not*, *greater than*, *less than*, *at least*, and *at most*; and choice fields such as Fund, Group, or Membership Status offer *is*, *is not*, *is one of*, and *is not one of* with a dropdown of your church's values. Choose **Match ALL conditions** or **Match ANY condition** to decide how several rows combine. With no rows the trigger *"Runs for every matching event."*
 
 ### Schedule triggers {#schedule-triggers}
@@ -307,7 +315,7 @@ Schedule triggers run early in each day in your church's [time zone](../settings
 ### Settings for every trigger
 
 - The **Starting step** the new card lands on (defaults to **First step**).
-- **Only once per person** -- so the same person isn't added to the workflow twice by the trigger. With this on (the default), anyone who already has a card on this workflow is skipped.
+- **Only once per person** -- so the same person isn't added to the workflow twice by the trigger. With this on, anyone who already has a card on this workflow is skipped. It starts on for every new trigger except **Donation · Created**, where it starts off so a donor is thanked for every gift; switch it on there for a one-time workflow such as a first-gift welcome.
   - **Add again after their card is closed** -- appears when **Only once per person** is on. Check it to let the trigger add someone again once their earlier card on this workflow is closed. A person still never has two open cards on the workflow at the same time. Use this for things that can happen more than once, like a returning guest or a yearly process.
 - **Active** -- turn the trigger on or off without deleting it.
 

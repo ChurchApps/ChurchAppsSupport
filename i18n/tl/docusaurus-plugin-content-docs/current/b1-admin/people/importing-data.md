@@ -31,7 +31,7 @@ Pinapadali ng B1 Transfer tool ang pagdadala ng iyong umiiral na datos sa B1, ka
 3. I-click ang link na **Import/Export** sa ilalim ng pangalan ng iyong simbahan sa itaas ng kaliwang menu ng settings.
 4. Magbubukas ang **B1 Transfer** tool sa bagong tab sa [transfer.b1.church](https://transfer.b1.church).
 
-Ginagabayan ka ng transfer tool sa apat na hakbang: Source, Preview, Destination, at Run.
+Ginagabayan ka ng transfer tool sa apat na hakbang: Source, Preview, Destination, at Transfer.
 
 ---
 
@@ -63,7 +63,7 @@ Kabilang sa mga available na field ng B1:
 - Email, Home Phone, Mobile Phone, Work Phone
 - Address Line 1, Address Line 2, City, State, Zip Code
 - Birth Date, Anniversary, Gender, Marital Status, Membership Status
-- Household/Family Name
+- Household/Family Name — ang mga taong may parehong value dito ay ilalagay sa iisang household. I-map ang column na ito kung gusto mong magkakasama ang mga pamilya; hindi sapat ang pagkakapareho ng apelyido, at ang sinumang walang value ay magkakaroon ng sariling household
 - Group Name — itinatalaga ang tao sa isang group ayon sa pangalan
 - **Custom Field (match by name)** — isinasave ang column sa isa sa mga [custom person field](../settings/custom-fields.md) ng iyong simbahan. Lumalabas ang kahon na **B1 field name**, na may laman na pangalan ng column header. Palitan ito ng pangalan ng field nang eksakto gaya ng nakalagay sa B1 (hindi mahalaga ang malaki/maliit na titik).
 - **Form Answer (custom field)** — isinasave ang halaga ng column bilang custom field na nakakabit sa tala ng tao. Kapag ginamit mo ang opsyong ito, hihilingin sa iyong bigyan ng pangalan ang form.
@@ -90,6 +90,19 @@ Pagkatapos mag-upload, ipinapakita ng tool ang preview ng lahat ng ii-import. Ga
 - **Donations** — Mga batch, fund, donor, at halaga.
 - **Forms** — Mga pangalan ng form at uri ng nilalaman.
 
+Sa itaas ng mga tab, binibilang ng tool ang mga **People**, **Households**, **Groups**, **Gifts**, **Attendance**, at **Forms** na nabasa nito, at nagpapatakbo ng hanay ng mga pagsusuri. Ang berdeng box ay nangangahulugang walang humahadlang sa transfer; ang dilaw na box ay naglilista ng mga pagsusuring nangangailangan ng pansin (halimbawa, mga gift na ang donor ay wala sa file) at kung ilang tao ang mukhang posibleng duplicate ng isa't isa. Kung may gift ang file, ipinapakita ng **Giving summary** ang mga kabuuan ayon sa currency para maihambing mo ang mga ito sa dati mong sistema.
+
+Buksan ang **Review and repair records** para ayusin ang mga problema nang hindi ine-edit ang iyong file. Tanging sa transfer na ito nakakaapekto ang mga pagbabago rito:
+
+- Ang **Find a person** ay naghahanap ayon sa pangalan, email, o ID. I-click ang **Possible duplicates** para ilista lamang ang mga taong mukhang kapareho ng iba sa file.
+- I-edit ang **First name**, **Last name**, **Email**, o **Household key** ng isang tao (ang mga may parehong key ay inilalagay sa iisang household), o i-click ang **Exclude** para iwan sila sa labas. Kapag na-exclude ang isang tao, kasama rin sa naiiwan sa labas ang kanilang mga gift, attendance, group membership, at form submission.
+- Ang **Clean email and phone spacing** ay nag-aalis ng mga sobrang espasyo at ginagawang lower case ang mga email address.
+- Kung may mga campus ang file, pumili ng **Campus** at i-click ang **Keep only this campus's people and related records** para i-transfer ang isang campus lamang. Hindi isinasama ang mga anonymous gift; nananatili ang mga shared setting gaya ng mga fund.
+- Para sa mga gift na ang donor ay wala sa file, pumili ng tao sa ilalim ng **Assign all gifts for missing donor** para maibigay sa kanila ang mga gift na iyon.
+- Binabawi ng **Reset review edits** ang lahat ng nasa itaas.
+
+Para tiyaking mananatiling buo ang datos sa paglalakbay nito, i-click ang **Test B1 archive**. Gumagawa ang tool ng B1 zip sa iyong browser, binabasa ito pabalik, at iniuulat ang anumang pagkakaiba sa mga bilang o sa kabuuan ng giving. I-click ang **Download test archive** para itago ang zip na iyon.
+
 Suriin ito nang mabuti bago magpatuloy. Kung may mali, i-click ang **Start Over** at itama ang iyong source file.
 
 ---
@@ -98,10 +111,24 @@ Suriin ito nang mabuti bago magpatuloy. Kung may mali, i-click ang **Start Over*
 
 Piliin kung saan mo gustong mapunta ang datos:
 
-- **B1 Database** — Direktang nag-i-import sa database ng B1 ng iyong simbahan. Pagkatapos piliin ito, ipapakita ng tool ang panghuling bilang ng mga tala na idaragdag. I-click ang **Start Transfer** para kumpirmahin.
+- **B1 Database** — Direktang nag-i-import sa database ng B1 ng iyong simbahan. Pagkatapos piliin ito, sinusuri ng tool ang kasalukuyang mga record mo sa B1 at ipinapakita ang **Review changes to** ng pangalan ng iyong simbahan (tingnan ang [Pagrepaso sa mga Tugma sa Umiiral nang Tao](#reviewing-matches)), pagkatapos ang panghuling bilang ng mga record na idaragdag. I-click ang **Start Transfer** para kumpirmahin.
 - **B1 Export Zip** — Dina-download ang iyong datos bilang zip file sa format ng B1 na maibabalik sa pamamagitan ng **B1 Import Zip** sa ibang pagkakataon. Maganda para sa backup.
 - **Breeze Export Zip** — Kinoconvert ang iyong datos sa format ng Breeze.
 - **Planning Center Zip** — Kinoconvert ang iyong datos sa format ng Planning Center.
+- **Tithe.ly Export** at **CCB / Pushpay Export** — I-convert ang iyong datos sa format na ginagamit ng mga sistemang iyon.
+
+Ang regalong hinati sa ilang pondo ay isinusulat bilang isang row bawat pondo sa mga file ng Breeze, Tithe.ly, at CCB / Pushpay, na may kani-kaniyang halaga ng pondong iyon.
+
+### Pagrepaso sa mga Tugma sa Umiiral nang Tao {#reviewing-matches}
+
+Kapag nag-import ka sa **B1 Database**, inihahambing ng tool ang bawat papasok na tao sa mga taong nasa B1 na, at inililista ang mga malamang na tugma sa ilalim ng **Review possible duplicates**. Ipinapakita ng bawat isa ang papasok at umiiral na tao nang magkatabi (pangalan, email, telepono, address, kaarawan, at household) at kung ano ang itinugma nito. Minamarkahan sa kulay kahel ang kaarawang hindi nagtutugma. Para sa bawat papasok na tao, pumili ng:
+
+- **Keep both** (ang default) — idinadagdag ang papasok na tao bilang bago.
+- **Link existing** — ginagamit ang umiiral nang tao at household sa B1 sa halip na gumawa ng bago. Ikakabit sa taong iyon ang kanilang mga gift, attendance, at iba pang record.
+- **Merge blank fields** — nagli-link tulad ng **Link existing**, at pinupunan din ang telepono, email, o kaarawan ng umiiral na tao kung walang laman ang mga ito sa B1. Walang napapalitan sa mga nasa B1 na, at hindi binabago ang mga value ng custom field.
+- **Skip and exclude related records** — iniiwan sa labas ang tao, kasama ang kanilang mga gift at iba pang record.
+
+Ang **Link all unique name and contact matches** ay nagli-link sa bawat taong ang pangalan at contact details ay eksaktong tumutugma sa isang tao sa B1. Ibinabalik ng **Reset all** ang lahat sa **Keep both**. Ang linya sa ilalim ng listahan ay nagbubuod ng ili-link, ia-update, lalaktawan, at kung ilang gift ang ie-exclude. Kung may taong pagsasamahin, lagyan ng check ang **Apply the reviewed profile updates. Back up B1 first.** bago maging available ang **Start Transfer**.
 
 :::warning
 Hindi maaaring pareho ang source at destination na format. Kapag pareho sila, babalaan ka ng tool para maiwasan ang hindi sinasadyang pagdodoble.
@@ -109,7 +136,7 @@ Hindi maaaring pareho ang source at destination na format. Kapag pareho sila, ba
 
 ---
 
-## Hakbang 4 - Run {#step-4---run}
+## Hakbang 4 - Transfer {#step-4---run}
 
 Pinoproseso ng tool ang transfer at ipinapakita ang progreso ng bawat hakbang:
 
@@ -128,6 +155,12 @@ Kapag ang destination ay **B1 Database**, pamagat ng progress card ay **Import P
 :::info
 Kapag nagre-restore ng **B1 Import Zip**, nilalaktawan ang mga tala na tumuturo sa bagay na wala na sa file sa halip na itigil ang import: mga membership ng group para sa mga tao o group na wala sa zip, attendance para sa mga tinanggal na group o tao, at mga ugnayan ng group at mga tinanggal na service time. Naibabalik pa rin ang mga attendance session na hindi kailanman naiugnay sa isang service time. Gayundin, kapag nag-e-export, hindi isinasama ang larawang hindi ma-download o mabasa para magpatuloy ang hakbang na **Photos**.
 :::
+
+Pagkatapos matapos ang import sa **B1 Database**, ikinukumpara ng **Verify the transfer** ang nasa B1 ngayon sa kung ano ang naroon noon at sa mga pinili mo. I-click ang **Check database counts** para makita ang inaasahan at kasalukuyang bilang para sa bawat uri ng record, at ang mga kabuuan ng giving ayon sa currency, taon, donor, fund, batch, at status. Ang berdeng resulta ay nangangahulugang nagtutugma ang mga bilang, relasyon, at kabuuan ng giving; kung hindi, suriin muna ang mga pagkakaiba bago baguhin ang anupaman. Sine-save ng **Download count report** ang paghahambing bilang JSON file; kasama rito ang record IDs at giving totals, kaya panatilihin itong pribado.
+
+Ang **Recent activity on this browser** ay naglilista ng hanggang 20 kamakailang transfer (format, oras, at resulta). Talaan lamang ito: hindi nito maipagpapatuloy o maibabalik ang isang run.
+
+Kapag pumalya ang isang hakbang, hihinto doon ang transfer. Para sa isang import, sinasabi ng mensahe na maaaring may ilang record na nai-save na at kung aling batch ang dapat suriin. Tingnan ang batch na iyon sa ilalim ng **Settings > Batches** sa B1 Admin, at i-undo ito kung kinakailangan, bago mo patakbuhin muli ang import. Kung hindi, maaaring mai-import nang dalawang beses ang mga tao o regalo.
 
 :::warning
 Huwag isara ang iyong browser habang tumatakbo ang transfer. Hintayin hanggang ipakita ng lahat ng hakbang na kumpleto na.
@@ -194,3 +227,5 @@ Kapag tapos na ang transfer, maglaan ng ilang minuto para i-verify ang iyong dat
 Kung makakita ka ng problema, maaari mong i-edit ang mga indibidwal na profile mula sa pahinang People. Maaari mo ring patakbuhin muli ang transfer tool para [i-export ang iyong datos](exporting-data.md) bilang backup.
 
 Kung pumalya mismo ang import -- maling file, maling na-map na column, o mga taong dalawang beses pumasok -- maaari mong i-undo ang buong import sa loob ng 30 araw. Bawat import sa **B1 Database** ay naitatala bilang batch na pinangalanang *Import from `<source>` `<date>`* sa ilalim ng **Settings > Batches** sa B1 Admin; i-click ang **Undo** dito para alisin ang lahat ng ginawa ng import, pagkatapos ayusin ang iyong file at patakbuhin muli ang import. Nananatili ang mga talaang na-edit ng sinuman mula nang mag-import. Tingnan ang [Batches](../settings/batches.md).
+
+Habang nakikita pa ang mga resulta ng import, mayroon ding button na **Undo Import** ang B1 Transfer na nagbubura sa mga record na nagawa ng import, kasama ang anumang na-edit mo na mula noon. Kung pinagsama ng import ang mga field sa mga umiiral nang tao, ang button ay nagsasabing **Undo changes**; babalik lamang sa dating value ang mga field na iyon kung walang nagbago sa mga ito mula noon. Huwag ding i-undo ang batch ng parehong import sa ilalim ng **Settings > Batches**. Kung hindi makumpirma ng B1 na nabura ang ilan sa mga ito, sasabihin ng tool kung ilan. I-click muli ang **Undo Import** para subukang muli ang mga iyon lamang.

@@ -66,13 +66,13 @@ Before any `details` payload is stored, `AuditLogHelper.capDetails()` runs `sani
 
 ## Where the data lives
 
-A single `auditLogs` table in the **membership** database backs every module. Columns: `id, churchId, userId, category, action, entityType, entityId, details (MEDIUMTEXT JSON string), ipAddress, module, batchId, created`. The migration `tools/migrations/membership/2026-07-04_audit_universal.ts` adds `module` + `batchId`, widens `details` from `TEXT` to `MEDIUMTEXT`, adds indexes `ix_auditLogs_batch (batchId)` and `ix_auditLogs_entity (churchId, module, entityType, entityId, created)`, and creates the `batches` table. The `module` column exists precisely so `entityType` collisions across modules (`note`, `setting` exist in several) stay filterable, and the entity index is what powers both per-entity history and the undo conflict guard.
+A single `auditLogs` table, owned by the **membership** module, backs every module. Columns: `id, churchId, userId, category, action, entityType, entityId, details (JSON string), ipAddress, module, batchId, created`. It is indexed by batch and by entity, and the `batches` table sits beside it. Like every church table, both are in the church's own SQLite file (see [Database](../api/database.md)). The `module` column exists precisely so `entityType` collisions across modules (`note`, `setting` exist in several) stay filterable, and the entity index is what powers both per-entity history and the undo conflict guard.
 
-Cross-module writes go through `RepoManager.getRepos("membership")` from inside the wrapper. Ordering is deliberate: **the main write commits in the module DB first, the audit insert second.** In normal mode an audit-insert failure is swallowed (`console.error`, Sentry picks it up) — audit is advisory and must never fail a user's request. In **batch mode it is strict** (see below).
+Cross-module writes go through `RepoManager.getRepos("membership")` from inside the wrapper. Ordering is deliberate: **the main write commits first, the audit insert second.** In normal mode an audit-insert failure is swallowed (`console.error`, Sentry picks it up) — audit is advisory and must never fail a user's request. In **batch mode it is strict** (see below).
 
 :::info Why not triggers, CDC, or per-module tables?
-- **MySQL triggers** don't know the acting user (the connection has no `au`), and would mean maintaining trigger sets across every schema.
-- **binlog / CDC** is a whole infrastructure project with the same actor-identity problem.
+- **Database triggers** don't know the acting user (the connection has no `au`), and would mean maintaining trigger sets in every church's file.
+- **Change data capture** is a whole infrastructure project with the same actor-identity problem.
 - **Threading `userId` through every repo** would touch hundreds of files to move information the controller layer already has.
 - **Per-module audit tables** would mean 7× the plumbing and fan-out queries for any cross-module question. One table at the controller choke point is the least-code design that still captures the actor.
 :::
@@ -118,7 +118,7 @@ When `X-Batch-Id` is present, `actionWrapper` tightens every guard (`writeBatchA
 
 The op is chosen from the explicit **create marker**, not inferred from a missing before-image — a legitimately empty before-image or a truncated row must not be mistaken for a create.
 
-The result payload is `{ restored, skippedConflicts: [...], failed: [...], status }`; the batch moves to `undone` (clean) or `partial`. **There is no cross-DB transaction** — undo is best-effort per row, the same limitation Planning Center documents for merged profiles.
+The result payload is `{ restored, skippedConflicts: [...], failed: [...], status }`; the batch moves to `undone` (clean) or `partial`. **There is no transaction around the whole undo** — undo is best-effort per row, the same limitation Planning Center documents for merged profiles.
 
 :::warning Side-effect entities need an `onUndo` hook
 Reversing a `groupMember` create must also write `groupMemberHistory` ("left"), or churn analytics silently break — a standing workspace invariant. Such entities register an `onUndo` callback in `AUDIT_REGISTRY` that returns `true` when it has fully handled the reversal, bypassing the generic path. `groupMembers` is the canonical case (keyed by row id on the explicit path but by `personId` on bulk endpoints, and history-tracked on every add/remove).
@@ -151,7 +151,6 @@ Both admin surfaces are **in progress**; the intent:
 | Audit helper | `Api/src/modules/membership/helpers/AuditLogHelper.ts` (`log`, `capDetails`/`sanitizeValue`, `diffFields`, `getClientIp`) |
 | Controllers | `Api/src/modules/membership/controllers/AuditLogController.ts`, `BatchController.ts` |
 | Models / repos | `Api/src/modules/membership/models/AuditLog.ts`, `Batch.ts`; `repositories/AuditLogRepo.ts` (`loadFiltered`, `loadForBatch`, `hasLaterModification`, `deleteOld`), `BatchRepo.ts` |
-| Migration | `Api/tools/migrations/membership/2026-07-04_audit_universal.ts` |
 | Admin UI (in progress) | B1Admin Audit Log + Batches pages; B1Transfer import-batch header |
 
 ## Related Pages

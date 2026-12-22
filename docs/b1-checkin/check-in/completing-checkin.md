@@ -23,7 +23,7 @@ Once you have reviewed your household and made any needed group assignments, you
 ## How to Check In
 
 1. From the **household review screen**, tap **Check In** at the bottom of the screen. The button shows how many people are selected, for example **Check In -- 3**.
-2. The app submits the attendance data to the server and shows the **Done** step: a green checkmark, **You're all set!**, **Have a great service.**, and the photos and first names of everyone checked in.
+2. The app submits the attendance data to the server and shows **Confirming check-in…** until the server confirms it. Then it shows the **Done** step: a green checkmark, **You're all set!**, **Have a great service.**, and the photos and first names of everyone checked in.
 
 That is all it takes. Your family's attendance has been recorded.
 
@@ -43,7 +43,7 @@ Nothing is recorded while a check-in is refused, so you can change rooms and try
 
 ## Label Printing
 
-If a network printer is configured, the app automatically prints labels after check-in. The success screen shows **Printing your name tags...** while it works and **Name tags printed** when the labels have been sent to the printer.
+If a network printer is configured, the app automatically prints labels once the server has confirmed the check-in. The success screen shows **Printing your name tags...** while it works and **Name tags printed** when the labels have been sent to the printer.
 
 - **Name labels** are printed for each person who is assigned to a group that has the **Print Nametag** setting enabled. Name labels include the person's name, their group assignment, and allergy/notes information if any is on file.
 - **Parent pickup slips** are printed when any checked-in person is in a group that has the **Parent Pickup** setting enabled. People checked in as a **Volunteer** are skipped, so a childcare worker serving in a Parent Pickup room does not get a pickup slip. The pickup slip lists the children, their group assignments, and a unique **4-character security code**.
@@ -66,7 +66,9 @@ The server keeps count of how many weeks in a row each person has attended the s
 
 ## If Something Goes Wrong
 
-If the check-in or the label print fails -- usually because the tablet lost its connection -- the success screen shows **Something didn't go through -- please see a volunteer.** and returns to the lookup screen. Nothing was recorded for anyone who was not saved, so look the family up again and check them in once more; anyone who did get saved shows **Already checked in** on the household screen. See [Troubleshooting and Offline Behavior](../getting-started/troubleshooting.md).
+**The check-in can't be confirmed.** If the kiosk loses its connection or the server doesn't answer, it shows **Check-in unconfirmed** -- *Keep children with you. Ask staff to verify attendance before trying again.* -- and no labels print. Tap **Back to lookup** (the kiosk also returns there on its own). The check-in may or may not have been saved, so look the family up again: anyone who was saved shows **Already checked in** on the household screen. Check in only the people who are missing. See [Troubleshooting and Offline Behavior](../getting-started/troubleshooting.md).
+
+**The labels don't print.** If the check-in was saved but the labels can't be sent to the printer, a **Labels need attention** window appears: *Check the printer before retrying. Some labels may have printed. Retrying sends the entire set again.* Tap **Retry printing** after fixing the printer, or **Continue without printing** to finish without labels -- the check-in stays recorded either way. Follow your church's procedure for missing or duplicate labels; a volunteer can [reprint them](./checking-out.md#reprinting-labels) later from an Assisted Check-in or Checkout station. When the kiosk runs in a web browser, which can't print, the window says printing needs a native station.
 
 ## What Happens After Check-In
 

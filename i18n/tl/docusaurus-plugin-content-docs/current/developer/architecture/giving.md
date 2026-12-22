@@ -36,7 +36,7 @@ Pinapatakbo ng ChurchApps ang mga donasyon sa modelong gateway-rail: pinapanatil
 └─────────────────────┬───────────────────────┘
                       │  save donations + fundDonations — dedup via eventLogs / transactionId
                       ▼
-                MySQL (giving schema)
+        SQLite (giving tables, church file)
 ```
 
 Tatlong prinsipyo ang nananatili sa buong stack:
@@ -109,7 +109,7 @@ Nagse-save ang admin ng credential ng gateway sa pamamagitan ng `POST /giving/ga
 
 ## Data model
 
-Ang giving schema (`Api/src/modules/giving/db/DatabaseTypes.ts`, mga model sa `models/`) ay isang MySQL schema na ina-access sa pamamagitan ng Kysely:
+Ang giving schema (`Api/src/modules/giving/db/DatabaseTypes.ts`, mga model sa `models/`) ay nakaimbak sa SQLite file ng bawat simbahan at ina-access sa pamamagitan ng Kysely (tingnan ang [Database](../api/database.md)):
 
 | Table | Papel |
 |-------|-------|
@@ -184,7 +184,7 @@ Ang mga settled na bayad at pagbabago ng estado ng subscription ay dumarating sa
 
 Ang donasyong `failed` ang yunit ng trabaho para sa pagbawi. Inililista ng `GET /giving/donations/failed` ang mga ito kasama ang pinakabagong mensahe ng pagkabigo ng gateway mula sa `eventLogs` at isang flag na `canRetry` mula sa mga capability ng gateway; tinatawag ng `POST /giving/donate/retry/:donationId` ang `retryFailedPayment` ng provider (binabayaran ng Stripe ang bukas na invoice), at ang resultang webhook ay nagpo-promote ng row sa `complete` sa pamamagitan ng normal na dedup path. Ang mga dunning email ay ipinapadala sa donor mula sa webhook handler sa day 0, pagkatapos mula sa `DunningHelper.run` sa midnight timer (naka-wire sa `lambda/timer-handler.ts` at `RailwayCron.ts`) sa 3 at 7 araw; bawat pagpapadala ay naitatala sa `eventLogs` bilang `provider: "dunning"`, `providerId: "<donationId>:<day>"`, kaya hindi kailanman magpapadala ng email nang dalawang beses ang muling pagtakbo. Kapag sumuko ang Stripe at kinansela ang subscription (`customer.subscription.deleted` na may `cancellation_details.reason: "payment_failed"`), minsang nag-e-email sa donor ang `DunningHelper.notifyCanceled` (`providerId: "<subscriptionId>:canceled"`); tahimik ang mga pagkansela na sinimulan ng donor o admin. Hindi kailanman nagdaragdag ang Stripe ng event sa umiiral na endpoint: pagkatapos baguhin ang `StripeHelper.webhookEvents`, alinman i-save muli ang gateway o patakbuhin ang `tools/manual/stripe-webhook-events.ts` (dry run bilang default, `--apply` para magsulat) laban sa prod.
 
-Ang mga provider na may `logsDonationsImmediately` (PayPal, Kingdom Funding, Paystack) ay nilo-log ang kanilang singil mula sa tugon ng `/charge` (hindi kailangan ng round-trip ng webhook para sa happy path), habang umaasa ang Stripe sa `payment_intent.succeeded` / `invoice.paid` at ACH na `payment_intent.processing`. Ang paghawak ng bayarin (`POST /giving/donate/fee`, ang flag ng gateway na `payFees`, at ang `calculateFees` ng bawat provider) ay kinukuwenta ang "cover the fees" gross-up sa panig ng donor -- walang platform cut ang B1, kaya walang application fee na idinadagdag kailanman.
+Ang mga provider na may `logsDonationsImmediately` (PayPal, Kingdom Funding, Paystack) ay nilo-log ang kanilang singil mula sa tugon ng `/charge` (walang kailangang webhook round-trip para sa happy path), habang umaasa ang Stripe sa `payment_intent.succeeded` / `invoice.paid` at sa ACH na `payment_intent.processing`. Ang paghawak ng bayarin (`POST /giving/donate/fee`, ang flag ng gateway na `payFees`, at ang `calculateFees` ng bawat provider) ang kumukuwenta ng "cover the fees" gross-up sa panig ng donor -- walang platform cut ang B1, kaya walang application fee na idinadagdag kailanman. Ang `type` ng fee request ang pumipili ng hanay ng rate: ang `type: "ach"` ay nagpapadala ng `paymentType: "bank"` mula sa `DonateController.calculateFee` papunta sa `GatewayService.calculateFees`, at ang iba ay nagpapadala ng `"card"`. Ginagamit ng bank path ng Stripe ang `flatRateACH` (isang porsyento) na nililimitahan ng `hardLimitACH`; ginagamit naman ng Kingdom Funding ang `flatRateKFACH` / `transFeeKFACH`, at bumabalik sa `flatRateKF` / `transFeeKF` kapag hindi naka-set o walang laman ang mga ito (tunay na halaga ang `0`). Ipinapadala ng Stripe, Kingdom Funding, at member na (`MultiGatewayDonationForm`) mga form ang `type: "ach"` para sa bank na kaloob, at muling humihiling ng fee ang guest form ng Kingdom Funding kapag pinalitan ng donor ang Card / Bank.
 
 :::info
 Parehong row na `donations` / `fundDonations` ang isinusulat ng charge at webhook path. Ang `transactionId` ang join key na pumipigil sa optimistic charge log at sa kasunod na webhook nito na lumikha ng dalawang donasyon para sa iisang regalo.

@@ -1,6 +1,6 @@
 ---
 title: "Distribuzione"
-description: "Scopri dove viene distribuito ogni progetto ChurchApps, dalle API AWS Lambda e le app web S3 alle build mobili Expo e al B1 Admin self-hosted su Railway o Docker."
+description: "Scopri dove viene distribuito ogni progetto ChurchApps, dalle API AWS Lambda e le app web S3 alle build mobili Expo e al B1 Admin self-hosted con Docker."
 ---
 
 # Distribuzione
@@ -18,8 +18,8 @@ ChurchApps usa strategie di distribuzione diverse a seconda del tipo di progetto
 | [API](./apis.md) | AWS Lambda | Template CloudFormation + `deploy/deploy.mjs` (runtime Node.js 24.x) |
 | [App web](./web-apps.md) | S3 + CloudFront | Build statica, sincronizzazione S3, invalidazione CloudFront |
 | [App mobili](./mobile.md) | Store delle app | Expo EAS Build + aggiornamenti OTA |
-| [Self-hosting (Railway)](./railway-template.md) | Railway | Template con un clic: MySQL + Api + B1Admin + B1App |
-| [Self-hosting (Docker)](./docker.md) | Qualsiasi host Docker | Installer con una riga; immagini GHCR precompilate + Caddy, `./deploy/b1` per aggiornamento/backup/rollback |
+| [Self-Hosting (Railway)](./railway-template.md) | Railway | Template con un clic. Non utilizzabile per nuove installazioni finché non viene aggiornato per SQLite |
+| [Self-Hosting (Docker)](./docker.md) | Omarchy o Ubuntu 24.04 | Installazione con un solo comando con SQLite, backup automatici e `sudo b1 update` |
 | [Proxy Caddy per dominio personalizzato](./caddy-proxy.md) | EC2 Windows (Elastic IP `3.23.251.61`) | Caddyfile statico + servizio WinSW + sincronizzazione pianificata delle mappe |
 | FreeShow | Download diretto | Electron Builder (binari multipiattaforma) |
 
@@ -32,5 +32,5 @@ ChurchApps usa strategie di distribuzione diverse a seconda del tipo di progetto
 | `prod` | Produzione |
 
 :::info
-Ogni ambiente ha il proprio insieme di endpoint API, database e configurazione. Le impostazioni specifiche dell'ambiente sono gestite tramite file `.env` in locale e AWS SSM Parameter Store negli ambienti distribuiti.
+Ogni ambiente ha il proprio insieme di endpoint API, database e configurazione. Gli ambienti distribuiti leggono le proprie impostazioni da AWS SSM Parameter Store.
 :::

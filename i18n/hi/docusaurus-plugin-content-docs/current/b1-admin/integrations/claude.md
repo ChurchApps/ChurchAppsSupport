@@ -45,7 +45,8 @@ Claude वेबसाइट, Claude डेस्कटॉप ऐप और Clau
 
 1. **Connect** पर क्लिक करें। एक B1 साइन-इन पेज खुलता है।
 2. अपने B1 खाते से लॉग इन करें। यदि आप एक से अधिक चर्चों के सदस्य हैं, तो जाँच लें कि पेज सही चर्च का नाम दिखाता है ("Would you like to access the following data from *your church*…")।
-3. B1 बताता है कि Claude क्या माँग रहा है (**Everything your B1 account can access**), नोट करता है कि ऐप ने खुद को B1 में पंजीकृत किया है, और पुष्टि करता है कि आपको **claude.ai** पर वापस भेजा जाएगा। **Allow** पर क्लिक करें।
+3. B1 बताता है कि Claude क्या माँग रहा है (**All your permissions in this church**), नोट करता है कि ऐप ने खुद को B1 में पंजीकृत किया है, और पुष्टि करता है कि आपको **claude.ai** पर वापस भेजा जाएगा। **Allow** पर क्लिक करें।
+   यदि आप ChurchApps सर्वर एडमिन हैं, तो आपको **Grant full server admin access** चेकबॉक्स भी दिखता है। इसे अनचेक रखें, जब तक आप Claude को सर्वर-व्यापी कार्य करने देना न चाहें, जिनमें अन्य चर्चों को प्रभावित करने वाले बदलाव भी शामिल हैं। चेक होने पर, Claude की पहुँच हर 15 मिनट में नवीनीकृत होती है और जैसे ही आप सर्वर एडमिन नहीं रहते, बंद हो जाती है।
 
 आप Claude में वापस आ जाते हैं, और B1 जुड़ा हुआ दिखता है।
 
@@ -160,7 +161,7 @@ Claude Desktop को फिर से शुरू करें। चैट �
 
 #### Claude.ai (वेब) -- कस्टम कनेक्टर
 
-ऊपर **विकल्प 1** देखें। यह कनेक्टर OAuth 2.1 का उपयोग करता है: Claude `https://api.churchapps.org/.well-known/oauth-protected-resource` से B1 का authorization server खोजता है, Dynamic Client Registration के माध्यम से खुद को पंजीकृत करता है, और PKCE के साथ साइन इन करता है। Team और Enterprise प्लान पर, किसी संगठन के लिए पहले मालिक को कनेक्टर जोड़ना पड़ सकता है। Claude कोई विशिष्ट स्कोप नहीं माँगता, इसलिए सहमति पेज वह सब कुछ दिखाता है जो साइन-इन किया हुआ B1 खाता एक्सेस कर सकता है। इसे B1 Admin में **Settings → Developer → Connected Apps** के अंतर्गत रद्द करें।
+ऊपर **विकल्प 1** देखें। यह कनेक्टर OAuth 2.1 का उपयोग करता है: Claude `https://api.churchapps.org/.well-known/oauth-protected-resource` से B1 का authorization server खोजता है, Dynamic Client Registration के माध्यम से खुद को पंजीकृत करता है, और PKCE के साथ साइन इन करता है। Team और Enterprise प्लान पर, किसी संगठन के लिए पहले मालिक को कनेक्टर जोड़ना पड़ सकता है। Claude कोई विशिष्ट स्कोप नहीं माँगता, इसलिए सहमति पेज उस चर्च में साइन-इन किए गए उपयोगकर्ता की सभी अनुमतियाँ दिखाता है। सर्वर-व्यापी (**Server.Admin**) एक्सेस कभी शामिल नहीं होता, जब तक कोई सर्वर एडमिन सहमति पेज पर **Grant full server admin access** चेक न करे -- देखें [Server Admin Delegation](/docs/developer/api/connected-apps#server-admin-delegation)। इसे B1 Admin में **Settings → Developer → Connected Apps** के अंतर्गत रद्द करें।
 
 ### यह कैसे काम करता है
 

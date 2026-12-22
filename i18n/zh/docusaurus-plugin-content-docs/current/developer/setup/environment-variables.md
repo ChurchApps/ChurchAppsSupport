@@ -65,7 +65,7 @@ https://api.demo.churchapps.org/doing
 
 ### 选项二：本地 API
 
-在您的计算机上运行 Api 项目。需要 MySQL 8.0+，并为每个模块创建数据库。请参阅 [API 本地设置](../api/local-setup.md)指南。
+在您的计算机上运行 Api 项目。它会自行建立 SQLite 数据库，因此无需安装其他任何组件。请参阅 [API 本地设置](../api/local-setup.md)指南。
 
 ```bash
 # Base URL pattern
@@ -84,37 +84,49 @@ http://localhost:8084/doing
 
 ## API 环境变量
 
-核心 **Api** 项目（`.env.sample`）的配置项最多。以下是关键变量：
+核心 **Api** 项目无需任何设置即可在本地运行。`.env.sample` 列出了可选设置。`yarn dev` 不会读取 `.env` 文件，因此请在启动前，于 shell 中导出所需的变量。以下是关键变量：
 
 ### 共享设置
 
 | 变量 | 说明 | 示例 |
 |----------|-------------|---------|
-| `ENVIRONMENT` | 运行环境 | `dev` |
 | `SERVER_PORT` | 本地开发服务器的 HTTP 端口 | `8084` |
-| `ENCRYPTION_KEY` | 用于敏感数据的 192 位加密密钥 | `aSecretKeyOfExactly192BitsLength` |
-| `JWT_SECRET` | 用于签署 JSON Web Token 的密钥 | `jwt-secret-dev` |
-| `FILE_STORE` | 上传文件的存储位置（`disk` 或 `s3`） | `disk` |
 | `CORS_ORIGIN` | 允许的 CORS 来源（本地开发使用 `*`） | `*` |
 
-### 数据库连接
+API 会在首次启动时生成其 JWT 密钥与加密密钥，并与其数据一同保存。上传的文件则存放在磁盘上。
 
-单个基础 URL 将 API 指向 MySQL。API 会根据此基础 URL 为每个模块（`/membership`、`/attendance`、`/content`、`/giving`、`/messaging`、`/doing`、`/reporting`）派生一个数据库。
+### 数据库储存 {#database-storage}
 
-| 变量 | 示例 |
-|----------|---------|
-| `API_DATABASE_URL` | `mysql://root:password@localhost:3306` |
+本地开发不需要任何数据库设置。文件位于 Api 文件夹内的 `.storage/development` 中（参见[数据库](../api/database.md)）。
 
-:::tip
-将 `root:password` 替换为您实际的 MySQL 凭据。运行 API 前，每个模块的数据库都必须已存在。使用 `npm run initdb` 为所有模块创建架构，或使用 `npm run initdb:membership` 仅为单个模块创建。
+在您自行托管的服务器上，以下设置决定数据的存放位置：
+
+| 变量 | 说明 | 示例 |
+|----------|-------------|---------|
+| `API_SQLITE_HOME` | 数据库文件的文件夹 | `/data` |
+| `API_KEYS_DIR` | 生成的密钥的文件夹 | `/keys` |
+
+请勿为 `yarn dev` 设置这两项，否则它会拒绝启动。
+
+:::warning
+不再支持 MySQL。只要设置了 `DATABASE_URL`、任何 `*_CONNECTION_STRING` 变量，或任何以 `MYSQL_` 开头的变量，API 便无法启动。
 :::
 
 ### WebSocket 设置
 
 | 变量 | 说明 | 示例 |
 |----------|-------------|---------|
-| `SOCKET_PORT` | WebSocket 服务器的端口 | `8087` |
-| `SOCKET_URL` | 客户端连接的 WebSocket 地址 | `ws://localhost:8087` |
+| `SOCKET_URL` | 客户端连接的 WebSocket 地址 | `ws://localhost:8084` |
+
+WebSocket 连接与 HTTP 共用同一个端口。网页应用仍会在端口 `8087` 上寻找本地 WebSocket，因此当您针对本地 API 运行它们时，请将其指向 `8084`，否则聊天及其他实时功能将无法连接：
+
+```bash
+# B1Admin (with REACT_APP_STAGE=dev)
+REACT_APP_MESSAGING_API_SOCKET=ws://localhost:8084
+
+# B1App
+NEXT_PUBLIC_MESSAGING_API_SOCKET=ws://localhost:8084
+```
 
 ---
 

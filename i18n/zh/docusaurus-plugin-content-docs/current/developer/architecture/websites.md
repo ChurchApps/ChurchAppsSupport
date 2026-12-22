@@ -121,7 +121,7 @@ description: "B1.church 如何将子域名和自定义域名映射到对应的�
 | `id` | `char(11)` 主键 | |
 | `churchId` | `char(11)` | 所属教会 |
 | `name` | `varchar(255)` | 显示名称（例如"Español"、"Youth"） |
-| `subDomain` | `varchar(45)` | **唯一索引**——全局命名空间（见下文） |
+| `subDomain` | `varchar(45)` | **唯一** —— 全局命名空间（见下文） |
 
 站点范围的界定随后只需在内容表和域名表中添加一个非空列：
 
@@ -130,9 +130,9 @@ description: "B1.church 如何将子域名和自定义域名映射到对应的�
 | `domains`（membership） | `siteId char(11) NOT NULL DEFAULT ''` | 该域名提供主站点服务 |
 | `pages`、`links`、`globalStyles`、`blocks`（content） | `siteId char(11) NOT NULL DEFAULT ''` | 主站点——而在 **`blocks`** 上，`''` 还额外表示*在所有站点之间共享* |
 
-两个迁移脚本添加了上述所有内容（`tools/migrations/membership/2026-07-02_sites.ts`、`tools/migrations/content/2026-07-02_site_id.ts`）。由于该列默认为 `''`，所有既有行都保持当前的行为，无需回填数据。
+上述类型为逻辑类型；数据则储存于 SQLite 中（参见[数据库](../api/database.md)）。由于该栏位默认为 `''`，所有既有记录都会保持当前的行为，无需回填。
 
-**全局子域名命名空间。** `sites.subDomain` 与 `churches.subDomain` 共享*同一个*命名空间——辅助站点的子域名永远不会与某个教会的子域名或另一个站点的子域名发生冲突。这一点在**两条**保存路径上都会强制执行：`SiteController.save` 会拒绝命中 `churches` 或 `sites` 的 slug，而 `ChurchController.validateSave` 则反向执行相同的检查。在数据库层面，`sites.subDomain` 上的唯一索引为其提供保障。
+**全局子域名命名空间。** `sites.subDomain` 与 `churches.subDomain` 共享*同一个*命名空间——辅助站点的子域名永远不会与某个教会的子域名或另一个站点的子域名发生冲突。这一点在**两条**保存路径上都会强制执行：`SiteController.save` 会拒绝命中 `churches` 或 `sites` 的 slug，而 `ChurchController.validateSave` 则反向执行相同的检查。保存所有公开子域名路由的共享目录数据库同样会拒绝重复项。
 
 **页面的唯一性**从 `(churchId, url)` 扩展为 `(churchId, siteId, url)`，因此同一教会的两个站点各自都可以拥有自己的 `/about`。
 

@@ -33,24 +33,29 @@ Content is organized from broadest to most specific:
 To explore programs:
 
 1. Visit the Lessons.church home page.
-2. Scroll through the **Available Programs** bands, or use the age pictures in the banner to jump to one.
+2. Scroll down to the **Available Programs** bands. To narrow by age instead, click an age link under the home page search box.
 3. Click **Learn More** on a program, or one of its study thumbnails.
 
 Each program page includes:
 
-- **Name and one-line description** at the top, with the program's image.
+- **Age group, name, and one-line description** at the top, with the program's image.
 - **Watch Trailer** -- Programs that include a preview video show this button. Click it to play the trailer in a pop-up; click **Close** to return.
-- **Studies** -- The full description of the program, followed by its studies. Programs that organize studies into categories show a row of tabs: **All** plus one tab per category, in alphabetical order. Click a tab to filter; the studies inside a category appear in the order the provider set.
+- **Description** -- The program's full description, below the banner.
+- **Studies** -- The program's studies. Programs that organize studies into categories show a row of tabs: **All** plus one tab per category, in alphabetical order. Click a tab to filter; the studies inside a category appear in the order the provider set.
 
-Each study card shows its image, how long it runs (**1 Week**, **4 Weeks**, and so on, one week per lesson), its name, and the start of its description. Click the card to open the study.
+Each study card shows its image, its name, how many lessons it has (for example, **4 lessons**), and its short description. Click the card to open the study.
 
 ## Browsing Studies
 
 From a program page:
 
-1. Click a study card. The study page shows the program name as a breadcrumb link above the study name.
-2. Read the study description under **Lessons**, then scroll through the lesson cards. Lessons appear in teaching order.
-3. Each lesson card shows the lesson's image, its short name (for example, "Lesson 3"), its title, and the start of its description. Click **SEE MORE** or anywhere on the card to open the lesson.
+1. Click a study card. The study page shows the program name as a breadcrumb link above the study name, with the study's image.
+2. Below the name are buttons for the study:
+   - **Find in FreePlay** -- Directions for finding this study in the FreePlay TV app. See [Playing Lessons on a TV](./index.md#playing-lessons-on-a-tv).
+   - **Plan in B1** -- Shows how to schedule this curriculum in B1 Admin. See [The Lesson Header](./viewing-lessons.md#the-lesson-header).
+   - **Copy link** -- Copies the page's address.
+3. Read the study description, then scroll through the list of lessons. Lessons appear in teaching order.
+4. Each lesson row shows the lesson's image, its short name (for example, "Lesson 3"), its title, and its description. Click a row to open the lesson.
 
 From here, you can click into any lesson to see its full content, including sections, roles, and downloadable materials. See [Viewing Lessons](./viewing-lessons.md) for a detailed walkthrough.
 

@@ -16,7 +16,7 @@ Gli elementi sono i blocchi da costruzione che inserisci in una sezione nell'[ed
 
 - Ti serve il permesso **Modifica contenuti** (content.edit) per aprire l'editor
 - Leggi prima [Usare l'editor di pagina](./page-editor.md) per sapere come aggiungere, selezionare, spostare e formattare gli elementi
-- Carica le foto e i documenti che pensi di usare in [File](./files.md); i pulsanti **Seleziona foto** qui sotto aprono la stessa galleria
+- Carica le foto e i documenti che pensi di usare in [File](./files.md); i pulsanti **Seleziona foto** qui sotto aprono la stessa galleria. La sua scheda **Foto stock** ti permette anche di cercare foto gratuite di Pexels e, sotto **Modelli del sito web · Immagini generate con IA**, le dodici immagini generate con IA usate dai [modelli del sito](./site-templates.md) (digitando un termine di ricerca le restringi anche). Scegliendo una foto cercata o di un modello si apre lo strumento di ritaglio, così puoi inquadrarla prima.
 
 </div>
 

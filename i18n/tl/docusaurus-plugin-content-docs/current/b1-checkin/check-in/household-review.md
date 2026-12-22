@@ -32,7 +32,7 @@ Ang screen ay may pamagat na **Who's checking in?** na may step indicator na **F
 - Isang **buod ng kasalukuyang mga takdang grupo** (ipinapakita bilang maliliit na chip sa ilalim ng pangalan kapag nakatiklop ang card)
 - Isang badge na **Naka-check in na** kung na-check in na sila para sa serbisyong ito ngayong araw
 - Isang dilaw na **warning badge** na nagpapakita ng kanilang **name tag notes** (allergies o ibang alerto) kapag may nakatala
-- Isang **pencil icon** sa [manned stations](../getting-started/admin-settings.md#self-service-and-manned-stations) para sa [pag-edit ng profile ng tao](#editing-a-profile-manned-stations)
+- Isang **pencil icon** sa [Assisted Check-in stations](../getting-started/admin-settings.md#self-service-and-manned-stations) para sa [pag-edit ng profile ng tao](#editing-a-profile-manned-stations)
 - Isang **arrow para sa pagpapalawak/pagtiklop** sa kanang bahagi
 
 Nagkakaroon ng kulay na guhit sa kaliwang gilid ng card kapag may napiling kahit isang grupo ang tao. Kapag walang laman ang sambahayan sa pag-load, ipinapakita ng screen ang **No household members found**.
@@ -53,9 +53,9 @@ Ang pinalawak na card ay nagpapakita rin ng mga chip na **Member**, **Guest**, a
 
 I-tap muli ang card ng miyembro para itiklop ito.
 
-## Pag-edit ng Profile (Manned Stations) {#editing-a-profile-manned-stations}
+## Pag-edit ng Profile (Assisted Check-in Stations) {#editing-a-profile-manned-stations}
 
-Sa isang station sa [manned station mode](../getting-started/admin-settings.md#self-service-and-manned-stations), may **pencil icon** ang bawat card ng miyembro. Maaaring i-tap ito ng boluntaryo para maayos agad ang isang record nang hindi binubuksan ang B1 Admin:
+Sa isang station sa [Assisted Check-in mode](../getting-started/admin-settings.md#self-service-and-manned-stations), may **pencil icon** ang bawat member card (maliban sa [nakarehistrong station](../getting-started/admin-settings.md#registering-a-managed-station), na hindi makapag-e-edit ng profile). Maaaring i-tap ito ng boluntaryo para maayos agad ang isang record nang hindi binubuksan ang B1 Admin:
 
 1. I-tap ang **pencil** sa card ng miyembro. Ilo-load ng window na **Edit Profile** ang kasalukuyang detalye ng tao.
 2. Baguhin ang alinman sa **First Name**, **Last Name**, **Birth Date** (inilalagay bilang `YYYY-MM-DD`), **Mobile Phone**, **Email**, o **Name Tag Notes**.

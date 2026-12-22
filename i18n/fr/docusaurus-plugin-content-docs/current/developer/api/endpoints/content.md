@@ -133,12 +133,12 @@ Chemin de base : `/content/pageHistory`
 
 Chemin de base : `/content/posts`
 
-Les articles de blog sont des lignes autonomes : `title`, `slug` (unique par église), `excerpt`, `content` (corps en markdown), `authorId`, `photoUrl`, `publishDate`, `category` et `tags`. Un article est publié dès que `publishDate` est définie et se situe dans le passé. Les points de terminaison de lecture enrichissent chaque article avec `authorName`, résolu à partir de `authorId`. Voir [Architecture du générateur de site web](../../architecture/website-builder.md#blog).
+Les articles de blog sont des lignes autonomes : `title`, `slug` (unique par église), `excerpt`, `content` (corps en markdown), `authorId`, `photoUrl`, `publishDate`, `category` et `tags`. `category` est nettoyé des espaces en début et en fin lors de l'enregistrement d'un article. Un article est publié dès que `publishDate` est définie et se situe dans le passé. Les points de terminaison de lecture enrichissent chaque article avec `authorName`, résolu à partir de `authorId`. Voir [Architecture du générateur de site web](../../architecture/website-builder.md#blog).
 
 | Méthode | Chemin | Auth | Autorisation | Description |
 |--------|------|------|------------|-------------|
-| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | Lister les articles publiés, avec pagination (50 au maximum par page) |
-| GET | `/public/:churchId/categories` | Public | — | Catégories distinctes des articles publiés |
+| GET | `/public/:churchId?category=&tag=&page=&pageSize=` | Public | — | Lister les articles publiés, avec pagination (50 au maximum par page). Répétez `category` (`?category=A&category=B`, jusqu'à 50) pour renvoyer les articles de l'une quelconque des catégories listées ; la correspondance ignore les espaces en début et en fin |
+| GET | `/public/:churchId/categories` | Public | — | Catégories distinctes des articles publiés, nettoyées des espaces et triées par ordre alphabétique |
 | GET | `/public/:churchId/slug/:slug` | Public | — | Obtenir un article publié par son slug |
 | GET | `/rss/:churchId?siteUrl=` | Public | — | Flux RSS 2.0 des articles publiés (liens construits sous la forme `{siteUrl}/blog/{slug}`) |
 | GET | `/:id` | JWT | — | Obtenir un article par son ID |

@@ -31,7 +31,7 @@ B1 Transfer 工具可以轻松地将您现有的数据导入 B1，无论您是�
 3. 点击设置左侧菜单顶部、教会名称下方的 **Import/Export** 链接。
 4. 这将在新标签页中打开 **B1 Transfer** 工具，网址为 [transfer.b1.church](https://transfer.b1.church)。
 
-Transfer 工具会引导您完成四个步骤：Source（来源）、Preview（预览）、Destination（目标）和 Run（运行）。
+转移工具会引导您完成四个步骤：Source（来源）、Preview（预览）、Destination（目标）和 Transfer（转移）。
 
 ---
 
@@ -63,7 +63,7 @@ Transfer 工具会引导您完成四个步骤：Source（来源）、Preview（�
 - Email（电子邮件）、Home Phone（家庭电话）、Mobile Phone（手机）、Work Phone（工作电话）
 - Address Line 1（地址第 1 行）、Address Line 2（地址第 2 行）、City（城市）、State（州/省）、Zip Code（邮政编码）
 - Birth Date（出生日期）、Anniversary（纪念日）、Gender（性别）、Marital Status（婚姻状况）、Membership Status（会员状态）
-- Household/Family Name（家庭名称）
+- 家庭/家族名称 —— 此栏位值相同的人员会被归入同一个家庭。如果希望家人归在一起，请对应此栏位；仅姓氏相同并不足够，未填写此值的人员则各自单独成为一个家庭。
 - Group Name（小组名称）：按名称将人员分配到小组
 - **Custom Field (match by name)**（自定义字段（按名称匹配））：将该列保存到您教会的某个[自定义人员字段](../settings/custom-fields.md)中。会出现一个 **B1 field name**（B1 字段名称）输入框，并自动填入列标题。请将其更改为 B1 中完全一致的字段名称（大小写不影响匹配）。
 - **Form Answer (custom field)**（表单回答（自定义字段））：将该列的值保存为附加到人员记录上的自定义字段。如果您使用此选项，系统会要求您为该表单命名。
@@ -90,6 +90,19 @@ Transfer 工具会引导您完成四个步骤：Source（来源）、Preview（�
 - **Donations**（奉献）：奉献批次、基金、捐赠者和金额。
 - **Forms**（表单）：表单名称和内容类型。
 
+在标签页上方，工具会统计已读取的 **People**、**Households**、**Groups**、**Gifts**、**Attendance** 和 **Forms** 数量，并运行一组检查。绿色框表示没有任何内容阻碍转移；黄色框列出需要注意的检查项（例如，捐赠者不在文件中的奉献），以及可能彼此重复的人员数量。如果文件中包含奉献记录，**Giving summary** 会按货币显示总额，方便您与旧系统进行比较。
+
+若要在不编辑文件的情况下修复问题，请打开**Review and repair records**。此处的更改仅影响本次转移：
+
+- **Find a person** 可按姓名、电子邮件或 ID 搜索。点击**Possible duplicates**，即可仅列出与文件中其他人员相似的人员。
+- 编辑人员的**First name**、**Last name**、**Email**或**Household key**（具有相同家庭键的人员会归入同一家庭），或点击**Exclude**将其排除在外。排除某人员时，其奉献、考勤、小组成员身份和表单提交记录也会一并排除。
+- **Clean email and phone spacing** 会去除多余空格，并将电子邮件地址转为小写。
+- 如果文件中包含堂区，请选择一个**Campus**，然后点击**Keep only this campus's people and related records**，以仅转移一个堂区的数据。匿名奉献将被排除；基金等共享设置则保留。
+- 对于捐赠者不在文件中的奉献，请在**Assign all gifts for missing donor**下选择一名人员，将这些奉献归属于其名下。
+- **Reset review edits** 可撤销以上所有操作。
+
+要确认数据在转移过程中不会丢失，请点击**Test B1 archive**。工具会在浏览器中生成一个 B1 zip 文件，将其读回，并报告数量或奉献总额的任何差异。点击**Download test archive**即可保留该 zip 文件。
+
 请仔细检查这些内容后再继续。如果某些地方看起来有误，请点击 **Start Over**（重新开始），并修正您的源文件。
 
 ---
@@ -98,10 +111,24 @@ Transfer 工具会引导您完成四个步骤：Source（来源）、Preview（�
 
 选择您希望数据前往的位置：
 
-- **B1 Database**：直接导入您教会的 B1 数据库。选择此项后，工具会显示即将添加的记录的最终数量。点击 **Start Transfer**（开始转移）以确认。
+- **B1 Database** — 直接汇入您教会的 B1 数据库。选择此项后，工具会检查您当前的 B1 记录，并显示提示 **Review changes to**（审查对以下对象的更改）加上您教会的名称（请参阅[与现有人员的匹配审查](#reviewing-matches)），然后显示即将添加的记录的最终数量。点击 **Start Transfer**（开始转移）以确认。
 - **B1 Export Zip**：将您的数据下载为 B1 格式的 zip 文件，之后可以使用 **B1 Import Zip** 恢复。适用于备份。
 - **Breeze Export Zip**：将您的数据转换为 Breeze 格式。
 - **Planning Center Zip**：将您的数据转换为 Planning Center 格式。
+- **Tithe.ly 汇出**和 **CCB / Pushpay 汇出** —— 将您的数据转换为这些系统所使用的格式。
+
+在 Breeze、Tithe.ly 和 CCB / Pushpay 文件中，分配到多个基金的奉献会按每个基金各写一行，每行注明该基金的金额。
+
+### 与现有人员的匹配审查 {#reviewing-matches}
+
+汇入 **B1 Database** 时，工具会将每位汇入人员与 B1 中已有的人员进行比较，并在**Review possible duplicates**下列出可能的匹配项。每项会并排显示汇入人员和现有人员（姓名、电子邮件、电话、地址、生日和家庭），以及匹配依据。生日不一致时会以橙色标示。对于每位汇入人员，请选择：
+
+- **Keep both**（默认）-- 将汇入人员作为新人员添加。
+- **Link existing** -- 使用 B1 中现有的人员和家庭，而不是新建。其奉献、考勤和其他记录将关联到该人员。
+- **Merge blank fields** -- 与 **Link existing** 相同，同时在 B1 中没有电话、电子邮件或生日的情况下，为现有人员补充这些信息。B1 中已有的内容不会被覆盖，自定义字段的值也不会更改。
+- **Skip and exclude related records** -- 不汇入该人员，同时排除其奉献和其他记录。
+
+**Link all unique name and contact matches** 会关联每位与唯一一位 B1 人员的姓名和联系方式完全匹配的人员。**Reset all** 会将所有人员恢复为 **Keep both**。列表下方的一行文字会汇总将要关联、更新、跳过的人员数量，以及被排除的奉献数量。如果有人员将被合并，请先勾选 **Apply the reviewed profile updates. Back up B1 first.**，然后才能使用 **Start Transfer**。
 
 :::warning
 来源和目标不能是相同的格式。如果二者相同，工具会发出警告，以防止意外重复。
@@ -109,7 +136,7 @@ Transfer 工具会引导您完成四个步骤：Source（来源）、Preview（�
 
 ---
 
-## 第 4 步：运行
+## 第 4 步 - 转移 {#step-4---run}
 
 工具会处理转移，并显示每个步骤的进度：
 
@@ -128,6 +155,12 @@ Transfer 工具会引导您完成四个步骤：Source（来源）、Preview（�
 :::info
 恢复 **B1 Import Zip** 时，如果记录指向文件中已不存在的内容，这些记录会被跳过，而不会中止导入。例如：文件中不存在的人员或小组的小组成员关系、已删除的小组或人员的考勤记录，以及小组与已删除礼拜时间之间的关联。从未关联到某个礼拜时间的考勤记录仍会被恢复。同样，在导出时，如果某张照片无法下载或读取，则会将其排除在外，以便**照片**步骤能够继续进行。
 :::
+
+汇入 **B1 Database** 完成后，**Verify the transfer** 会将 B1 中现在的内容与汇入前的内容以及您选择的内容进行比较。点击 **Check database counts**，可查看每类记录的预期数量和当前数量，以及按货币、年份、捐赠者、基金、批次和状态划分的奉献总额。若结果为绿色，表示数量、关系和奉献总额一致；否则，请在进行其他更改之前先检查差异。**Download count report** 会将比较结果保存为 JSON 文件；该文件包含记录 ID 和奉献总额，请妥善保管。
+
+**Recent activity on this browser** 最多列出 20 条近期转移记录（格式、时间和结果）。它仅作为记录，无法恢复或撤销运行。
+
+若某个步骤失败，汇入会在该处停止。对于汇入，讯息会告知您部分记录可能已被储存，以及需要检查哪一个批次。请在 B1 Admin 的**设置 > 批次**中检查该批次，如有需要请先将其撤销，然后再重新执行汇入。否则您可能会重复汇入人员或奉献记录。
 
 :::warning
 转移进行期间请勿关闭浏览器。请等待所有步骤都显示为已完成。
@@ -194,3 +227,5 @@ Tithe.ly 导出文件需要逐个导入。如果您需要分别导入人员和�
 如果您发现问题，可以在 People 页面中编辑单个个人资料。您也可以再次运行转移工具，将[导出您的数据](exporting-data.md)作为备份。
 
 如果导入本身出了问题——例如文件错误、列映射错误，或有人员被重复导入——您可以在 30 天内撤销整次导入。每次导入到 **B1 Database** 都会在 B1 Admin 的 **Settings > Batches** 下记录为一个名为 *Import from `<source>` `<date>`* 的批次；点击其上的 **Undo**（撤销），即可移除该次导入创建的所有内容，然后修正文件并重新导入。导入之后有人编辑过的记录会保留。参见[批次](../settings/batches.md)。
+
+在汇入结果仍显示在屏幕上时，B1 Transfer 还提供**Undo Import**（撤销汇入）按钮，可删除汇入时建立的记录，包括之后您编辑过的记录。如果汇入将字段合并到了现有人员中，该按钮会显示**Undo changes**（撤销更改）；只有在这些字段此后未被任何人更改的情况下，才会恢复为旧值。请勿同时在 **Settings > Batches** 下撤销同一次汇入的批次。若 B1 无法确认其中部分记录已被删除，该工具会告知数量。再次点击**撤销汇入**即可仅重试那些记录。

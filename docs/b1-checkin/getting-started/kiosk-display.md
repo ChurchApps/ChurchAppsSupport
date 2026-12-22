@@ -49,11 +49,17 @@ The idle screen is a screensaver that plays on the [lookup screen](../check-in/l
 - The church logo and a pulsing **Tap to check in** prompt appear along the bottom.
 - Tap anywhere to dismiss the slides and return to the lookup screen.
 
-The idle screen does not appear on other screens, so a family who walks away mid-check-in leaves their household screen visible. The kiosk does not reset a half-finished check-in on its own; the next family (or a volunteer) can tap the back arrow to return to the lookup screen. The [guest registration form](../check-in/looking-up-members.md#registering-as-a-guest) is the exception: it closes itself after 2 minutes without typing or touching.
+The idle screen does not appear on other screens. Instead, the kiosk protects a family who walks away mid-check-in with a privacy timeout. See [Clearing an Unfinished Check-In](#clearing-an-unfinished-check-in) below. The [guest registration form](../check-in/looking-up-members.md#registering-as-a-guest) is the exception: it closes itself after 2 minutes without typing or touching.
 
 :::tip
 Use the idle screen for sermon series art, upcoming events, or a "Welcome -- tap to check in" slide. Images are shown full-screen, so landscape images in the tablet's aspect ratio look best.
 :::
+
+## Clearing an Unfinished Check-In {#clearing-an-unfinished-check-in}
+
+On the lookup, household, room selection, add guest, scanner, check-in complete, and check-out screens, the kiosk watches for two minutes without a touch. For the last 15 seconds it shows **Still here?** -- *Clearing family details in 15 seconds.* -- and tapping anywhere (**Tap to continue**) keeps the screen as it is. If nobody taps, the kiosk clears the family's details and returns to the start screen for its [station mode](./admin-settings.md#self-service-and-manned-stations): the lookup screen, or the check-out keypad on a Checkout station. Nothing is checked in or out when the timer runs out.
+
+This timeout is built in and works whether or not the idle screen is turned on.
 
 ## When Appearance Changes Take Effect
 

@@ -50,13 +50,13 @@ description: "活动报名在 B1 Admin 和 B1App 中的工作方式：参与者�
 | `registrationPayments` | 付款明细账：某条报名上每一笔资金变动对应一行 | registrationId、gatewayId、provider、transactionId、method、amount、currency、**kind**（`charge` 在线 / `payment` 工作人员记录的线下付款 / `refund` 退款）、**status**（`succeeded`，或在网关退款处理中为 `pending`）、personId |
 | `registrationCoupons` | 每个活动的折扣码 | eventId、code、**discountType**（`percent` / `amount`）、**value**、startDate、endDate、**minMembers**、**maxUses**、active |
 
-报名设置保存在 `events` 表中：`registrationEnabled`、`capacity`、`registrationOpenDate` / `registrationCloseDate`、`formId`、`waitlistEnabled`、**`allowSelfCancel`**（bit，默认 1）、**`allowPayLater`**（bit，默认 0），以及 **`confirmationMessage`**（可为空的 VARCHAR(2000)，纯文本）。后三项随 `content/2026-11-24_registration_payment_options` 和 `content/2026-11-24_event_confirmation_message` 迁移一同加入，同时还有 `registrationTypes.depositAmount`（DECIMAL(10,2) NULL）。活动还新增了一个无关的自由文本字段 `location`（VARCHAR(255)），见 `content/2026-11-23_event_location` 迁移。
+报名设置保存在 `events` 记录中：`registrationEnabled`、`capacity`、`registrationOpenDate` / `registrationCloseDate`、`formId`、`waitlistEnabled`、**`allowSelfCancel`**（bit，默认 1）、**`allowPayLater`**（bit，默认 0），以及 **`confirmationMessage`**（可为空的 VARCHAR(2000)，纯文本）。后三项于 2026 年 11 月加入，同时还有 `registrationTypes.depositAmount`（可为空的 decimal），以及活动上一个无关的自由文本 `location` 字段。
 
 说明：
 
 - **没有候补名单表。** 候补的团体就是 `status = 'waitlisted'` 的 `registrations` 行；整个候补生命周期就是该表上的状态转换。
 - **没有存储计数器。** "已售"/"已使用"的数量（活动容量、各类型容量、各选项容量、优惠券使用次数）都通过对状态属于 `('pending','confirmed')` 的记录进行相关子查询计算得出（`RegistrationTypeRepo.loadActiveWithUsage`、`RegistrationRepo.countActiveForEvent` / `countActiveForCoupon`）。因此，取消一条报名会释放容量，无需任何额外的记账操作。
-- 价格为 MySQL 的 DECIMAL 列（在传输中为字符串），在定价辅助函数内部通过 `Number()` 转换。
+- 价格为 decimal 栏位，在定价辅助函数内部通过 `Number()` 转换。
 - **`amountPaid` 是账本的净额。** 扣款和线下付款会增加它，退款会减少它，应付余额始终为 `totalAmount − amountPaid`（`RegistrationPaymentHelper.balanceDue`）。退款从不改变 `status`。
 
 ## REST 接口

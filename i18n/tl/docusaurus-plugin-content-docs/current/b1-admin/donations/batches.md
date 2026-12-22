@@ -31,6 +31,8 @@ Kapag pumunta ka sa **Donations > Batches**, makikita mo ang listahan ng iyong m
 
 Sa itaas ng listahan, hinahayaan ka ng mga year button na ipakita lamang ang mga batch ng isang taon, o lahat ng batch sa **All**. Sa tabi nila, ang mga status button na **All**, **Open**, at **Closed** ay nagpapaliit ng listahan ayon sa status. Nagbubukas ang page sa **Open**, kaya nakikita mo ang mga batch na ginagawa pa, at isang click na lang ang mga tapos na batch sa ilalim ng **Closed** o **All**. Kapag sarado na ang lahat ng batch, sinasabi ito ng listahan at tinuturo ka sa **All**. Ipinapakita ng isang linyang buod ang bilang ng mga batch, bilang ng mga handog, at kabuuang halaga para sa mga batch na nakikita.
 
+Sa telepono, ipinapakita ang bawat batch bilang stacked card na may label ang mga field nito (halimbawa, **Donations** at **Total**), at nananatili sa itaas ng mga card ang mga sort control ng listahan.
+
 ## Paggawa ng Bagong Batch
 
 1. I-click ang **Add Batch** sa itaas ng page.

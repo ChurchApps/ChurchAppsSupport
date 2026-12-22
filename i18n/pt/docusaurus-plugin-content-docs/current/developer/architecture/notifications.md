@@ -53,9 +53,15 @@ createNotifications(
 )
 ```
 
-Para cada destinatário, ele salva uma linha em `notifications` e chama `attemptDeliveryWithEscalation`, que percorre a escada de canais abaixo. Uma linha ainda não lida para o mesmo `(contentType, contentId)` impede a recriação — essa proteção de deduplicação é ignorada para envios com `emailImmediate` (lembretes de antecedência, envios de "e-mail para todos" da equipe, etapas de fluxo de trabalho que cuidam da própria deduplicação) e para mensagens diretas, que sempre disparam o socket.
+Para cada destinatário, ele salva uma linha em `notifications` e chama `attemptDeliveryWithEscalation`, que percorre a escada de canais abaixo. Uma linha ainda não lida para o mesmo `(contentType, contentId)` impede a recriação. Para tarefas e cartões de fluxo de trabalho, um alerta de atribuição e um alerta de "Nova mensagem" de observação são tratados separadamente, então uma atribuição não lida não oculta uma observação posterior. A proteção de deduplicação é ignorada para envios com `emailImmediate` (lembretes de antecedência, envios de "e-mail para todos" da equipe, etapas de fluxo de trabalho que cuidam da própria deduplicação) e para mensagens diretas, que sempre disparam o socket.
 
 `shared/helpers/NotificationService.ts` espelha a mesma assinatura (`NotificationServiceOptions`) para chamadores fora do módulo de mensagens, e é registrado no módulo de mensagens na inicialização.
+
+**Observações em tarefas e cartões.** Uma nova observação em uma conversa de `task` ou `workflowCard` vai para todos inscritos na thread mais o responsável atual, ou para cada membro do grupo atribuído (`NotificationHelper.loadTaskNoteRecipients`). Quem desativou a thread e a pessoa que escreveu a observação ficam de fora. O criador da tarefa não é adicionado automaticamente, porque algumas tarefas (como solicitações de inscrição) são criadas em nome de um membro, e as observações da equipe não podem chegar a esse membro.
+
+**Atribuições de cartões.** Quando um cartão de fluxo de trabalho ganha um novo responsável que é uma pessoa, o `WorkflowHelper` passa `emailImmediate` com um e-mail "Cartão atribuído" renderizado, para que não espere o resumo. As preferências de `tasks` da pessoa ainda se aplicam. Se o e-mail não puder ser montado, a notificação simples é enviada.
+
+**Solicitações de grupo de aprovação.** Uma nova tarefa `directoryUpdate` Aberta, salva por meio de `POST /doing/tasks?type=directoryUpdate`, chama `DirectoryUpdateHelper.notifyReviewers`, que notifica todos os membros do grupo `directoryApprovalGroupId` da igreja, exceto o criador da tarefa, com `emailImmediate` e o texto fixo "A profile change request is waiting for your review." (nunca o título da tarefa informado pelo membro, que se tornaria o assunto do e-mail), com link para `/serving/tasks/:id` no B1Admin. Uma notificação é enviada a cada salvamento, e nenhuma quando o membro que enviou já tem uma tarefa `directoryUpdate` aberta sobre si mesmo. Tarefas de foto criadas a partir de um login SSO (`sso.photoSubmitted`) não notificam. Solicitações de exclusão de conta notificam o mesmo grupo por meio de `AccountDeletionHelper.notifyReviewers`.
 
 ## Escada de escalonamento de canais {#channel-escalation-chain}
 

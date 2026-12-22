@@ -72,7 +72,9 @@ Nå kobler du alt sammen ved å installere innsjekkingsappen på et nettbrett.
 
 1. Installer **B1 Checkin-appen** – se artikkelen [Innsjekking](../attendance/check-in.md) for nedlastingslenker
 2. Logg inn med en konto som har tillatelsen **Checkin** for oppmøte (eller **Edit Attendance**) – se [Kioskkontoer for innsjekking](../settings/roles-permissions.md#check-in-kiosk-accounts)
-3. Velg menigheten og gudstjenestetidspunktet ditt
+3. Angi kioskens **Admin PIN** når appen ber om det
+4. Velg tjenesten din
+5. Velg en stasjonsmodus i kioskens [Administratorinnstillinger](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations): **Self Check-in** for familiekiosker i lobbyen, **Assisted Check-in** for et frivilligbord, eller **Checkout** for en stasjon som bare er til henting
 
 Se hele artikkelen [Innsjekking](../attendance/check-in.md) for detaljerte oppsettstrinn.
 
@@ -104,7 +106,8 @@ Gjør en testkjøring før søndag morgen:
    - Oppmøtet vises i B1 Admin under **People > Attendance**
    - Hvis du bruker en skriver, skrives navnelappen ut riktig
    - Oppmøtet for barnets økt i B1 Admin viser tidspunktet for **Checked In** og **Checked In By** (se [Detaljer om innsjekking](../attendance/recording-attendance.md#check-in-details))
-5. Ved en bemannet stasjon sjekker du barnet ut og bekrefter at økten nå viser **Checked Out** og **Picked Up By**. Se [Utsjekking](../../b1-checkin/check-in/checking-out.md).
+5. På en Assisted Check-in- eller Checkout-stasjon sjekker du barnet ut og bekrefter at økten nå viser **Checked Out** og **Picked Up By**. Se [Utsjekking](../../b1-checkin/check-in/checking-out.md).
+6. I B1 Admin åpner du **People > Attendance** og klikker på **Live Check-in**. Velg tjenesten og kontroller at barnets romtall og fanen **Pickup history** ser riktige ut. Dette er stedet teamet ditt følger rommene, tilkaller foreldre og skriver ut en evakueringsliste på søndag. Se [Live Check-in](../attendance/live-check-in.md).
 
 :::tip
 Lær opp frivillige i velkomstteamet i innsjekkingsprosessen før dere starter. En rask gjennomgang på 5 minutter er vanligvis alt som trengs.
@@ -120,4 +123,5 @@ Innsjekkingen for barnearbeidet er klar. Foreldre kan søke etter familien sin, 
 - [Opprette grupper](../groups/creating-groups.md) — administrer barnegruppene dine
 - [Oppmøteoppsett](../attendance/setup.md) — konfigurer menigheter og gudstjenester
 - [Innsjekking](../attendance/check-in.md) — detaljert oppsett av innsjekkingsappen og maskinvare
+- [Live Check-in](../attendance/live-check-in.md) — tilsyn med rom og hentinger under gudstjenesten
 - [Følge oppmøte](../attendance/tracking-attendance.md) — se rapporter for innsjekking

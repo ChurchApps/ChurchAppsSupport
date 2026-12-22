@@ -51,7 +51,7 @@ Kreditkarten- und Bankkontodetails werden direkt vom Browser des Benutzers an St
 
 ### 3.3 Datentrennung
 
-Daten werden auf sechs unabhängige Datenbanken (Mitgliedschaft, Spenden, Anwesenheit, Nachrichten, Dienste, Inhalte) verteilt. Ein Kompromiss einer Datenbank legt keine Daten von den anderen Datenbanken offen. Beispielsweise enthält die Spenden-Datenbank Spendenbeträge und Daten, aber nicht die Namen oder Kontaktinformationen der Spender (in Mitgliedschaft gespeichert).
+Die Daten jeder Gemeinde werden in einer eigenen Datenbankdatei gespeichert, getrennt von allen anderen Gemeinden. Eine gemeinsame Datenbank enthält Anmeldekonten (mit gehashten Passwörtern), die Liste der Gemeinden und welche Gemeinden zu welchem Konto gehören. Die Datei einer Gemeinde enthält die Datensätze dieser Gemeinde zu Mitgliedschaft, Spenden, Anwesenheit, Nachrichten, Aufgaben und Inhalten gemeinsam.
 
 ### 3.4 Datenminimierung
 
@@ -64,7 +64,7 @@ Daten werden auf sechs unabhängige Datenbanken (Mitgliedschaft, Spenden, Anwese
 ChurchApps bietet technische Werkzeuge, um Kirchengemeinden bei der Erfüllung von Anfragen von Betroffenen zu unterstützen:
 
 - **Zugang & Übertragbarkeit:** Vollständiger Datenexport in maschinenlesbarem JSON-Format.
-- **Löschung:** Anonymisierung über alle sechs Datenbanken, Austausch personenbezogener Daten durch generische Werte, während Aggregatrecord, die für die Finanzberichterstattung erforderlich sind, beibehalten werden.
+- **Löschung:** Anonymisierung über alle Module, Austausch personenbezogener Daten durch generische Werte, während Aggregatdatensätze erhalten bleiben, die für die Finanzberichterstattung erforderlich sind.
 - **Einschränkung:** Der Status "Inaktive Mitgliedschaft" schließt Personen von Suche, Verzeichnis, Berichten und Nachrichten aus, während ihr Datensatz beibehalten wird.
 - **Berichtigung:** Mitglieder und Administratoren können personenbezogene Informationen über die Anwendung bearbeiten.
 
@@ -89,7 +89,7 @@ Das Risiko für Datensubjekte aus dieser internationalen Übertragung wird als *
 - Standardvertragsklauseln als Rechtsmechanismus für die Übertragung
 - Verschlüsselung in Transit und im Ruhezustand
 - Strikte Zugriffskontrollen mit nur zwei autorisierten Personen
-- Datentrennung über unabhängige Datenbanken
+- Eine eigene Datenbankdatei für jede Gemeinde
 - Keine Speicherung von Finanzkontodetails
 - Niedrige Sensibilität und niedriger Nachrichtenwert der verarbeiteten Daten
 - Technische Werkzeuge zum Ausüben aller Datenschutzrechte

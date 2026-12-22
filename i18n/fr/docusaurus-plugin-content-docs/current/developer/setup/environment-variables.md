@@ -65,7 +65,7 @@ L'environnement de préproduction (`api.staging.churchapps.org`, `api.staging.le
 
 ### Option 2 : API locale
 
-Exécutez le projet Api sur votre machine. Cela nécessite MySQL 8.0 ou une version ultérieure, avec une base de données créée pour chaque module. Consultez le guide [configuration locale de l'API](../api/local-setup.md).
+Exécutez le projet Api sur votre machine. Il crée sa propre base de données SQLite, il n'y a donc rien d'autre à installer. Consultez le guide [configuration locale de l'API](../api/local-setup.md).
 
 ```bash
 # Modèle d'URL de base
@@ -84,37 +84,49 @@ http://localhost:8084/doing
 
 ## Variables d'environnement de l'API
 
-Le projet principal **Api** (`.env.sample`) comporte le plus grand nombre de paramètres. Voici les variables clés :
+Le projet principal **Api** fonctionne en local sans aucune configuration. `.env.sample` liste les paramètres facultatifs. `yarn dev` ne lit pas de fichier `.env` ; exportez donc ceux dont vous avez besoin dans votre shell avant de le démarrer. Voici les variables clés :
 
 ### Paramètres communs
 
 | Variable | Description | Exemple |
 |----------|-------------|---------|
-| `ENVIRONMENT` | Environnement d'exécution | `dev` |
 | `SERVER_PORT` | Port HTTP du serveur de développement local | `8084` |
-| `ENCRYPTION_KEY` | Clé de chiffrement de 192 bits pour les données sensibles | `aSecretKeyOfExactly192BitsLength` |
-| `JWT_SECRET` | Secret utilisé pour signer les JSON Web Tokens | `jwt-secret-dev` |
-| `FILE_STORE` | Emplacement de stockage des fichiers envoyés (`disk` ou `s3`) | `disk` |
 | `CORS_ORIGIN` | Origines CORS autorisées (`*` pour le développement local) | `*` |
 
-### Connexion à la base de données
+L'API génère sa clé secrète JWT et sa clé de chiffrement au premier démarrage, et les conserve avec ses données. Les fichiers téléversés sont stockés sur le disque.
 
-Une seule URL de base indique à l'API l'adresse de MySQL. L'API déduit de cette base une base de données par module (`/membership`, `/attendance`, `/content`, `/giving`, `/messaging`, `/doing`, `/reporting`).
+### Stockage de la base de données {#database-storage}
 
-| Variable | Exemple |
-|----------|---------|
-| `API_DATABASE_URL` | `mysql://root:password@localhost:3306` |
+La base de données ne nécessite aucun paramètre pour le développement local. Les fichiers se trouvent dans `.storage/development` à l'intérieur du dossier Api (voir [Base de données](../api/database.md)).
 
-:::tip
-Remplacez `root:password` par vos identifiants MySQL réels. Chaque base de données par module doit exister avant de lancer l'API. Utilisez `npm run initdb` pour créer le schéma de tous les modules, ou `npm run initdb:membership` pour un seul module.
+Sur un serveur que vous hébergez vous-même, ces variables déterminent l'emplacement des données :
+
+| Variable | Description | Exemple |
+|----------|-------------|---------|
+| `API_SQLITE_HOME` | Dossier des fichiers de base de données | `/data` |
+| `API_KEYS_DIR` | Dossier des clés générées | `/keys` |
+
+Ne définissez pas ces deux variables pour `yarn dev`, qui refuse de démarrer avec elles.
+
+:::warning
+MySQL n'est plus pris en charge. L'API ne démarre pas tant que `DATABASE_URL`, une variable `*_CONNECTION_STRING` ou une variable commençant par `MYSQL_` est définie.
 :::
 
 ### Paramètres WebSocket
 
 | Variable | Description | Exemple |
 |----------|-------------|---------|
-| `SOCKET_PORT` | Port du serveur WebSocket | `8087` |
-| `SOCKET_URL` | URL WebSocket à laquelle les clients se connectent | `ws://localhost:8087` |
+| `SOCKET_URL` | URL WebSocket à laquelle les clients se connectent | `ws://localhost:8084` |
+
+Les connexions WebSocket partagent le port HTTP. Les applications web recherchent encore un WebSocket local sur le port `8087` ; donc, lorsque vous en lancez une sur une API locale, pointez-la vers `8084`, sinon le chat et les autres fonctionnalités en direct ne se connecteront pas :
+
+```bash
+# B1Admin (with REACT_APP_STAGE=dev)
+REACT_APP_MESSAGING_API_SOCKET=ws://localhost:8084
+
+# B1App
+NEXT_PUBLIC_MESSAGING_API_SOCKET=ws://localhost:8084
+```
 
 ---
 

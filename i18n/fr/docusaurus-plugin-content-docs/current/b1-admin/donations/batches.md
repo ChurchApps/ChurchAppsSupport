@@ -31,6 +31,8 @@ Lorsque vous accédez à **Dons > Lots**, vous voyez la liste de vos lots. Chaqu
 
 Au-dessus de la liste, des boutons d'année vous permettent d'afficher uniquement les lots d'une année, ou **Tous** les lots. À côté, les boutons de statut **Tous**, **Ouverts** et **Fermés** filtrent la liste par statut. La page s'ouvre sur **Ouverts**, pour voir les lots encore en cours de traitement, et les lots terminés sont accessibles en un clic sous **Fermés** ou **Tous**. Si tous les lots sont fermés, la liste l'indique et vous oriente vers **Tous**. Un résumé d'une ligne indique le nombre de lots, le nombre de dons et le montant total des lots affichés.
 
+Sur un téléphone, chaque lot apparaît sous forme de carte empilée dont les champs sont étiquetés (par exemple **Dons** et **Total**), et les commandes de tri de la liste restent au-dessus des cartes.
+
 ## Créer un nouveau lot
 
 1. Cliquez sur **Ajouter un lot** en haut de la page.

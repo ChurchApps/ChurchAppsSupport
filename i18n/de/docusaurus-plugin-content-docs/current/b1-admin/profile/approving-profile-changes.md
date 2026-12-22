@@ -33,6 +33,12 @@ Reicht ein Mitglied eine Profiländerung ein, erscheint sie als Aufgabe, die Ihr
 2. Klicken Sie auf **Meine Arbeit**.
 3. Klicken Sie unter Aufgaben auf den Reiter **Meinen Gruppen zugewiesen**.
 
+## Benachrichtigung bei eingehender Anfrage {#request-notification}
+
+Wenn ein Mitglied eine Profiländerung sendet, erhält jedes Mitglied der Verzeichnis-Genehmigungsgruppe (außer der Person, die sie gesendet hat), sofort eine B1-Benachrichtigung und eine E-Mail, es sei denn, seine [Benachrichtigungseinstellungen](../../b1-church/getting-started/notification-preferences.md) schalten diese E-Mail aus. Beide lauten: „A profile change request is waiting for your review.“ und der Link **View Details** in der E-Mail öffnet die Aufgabe in B1 Admin.
+
+Prüfer erhalten bei jedem Speichern des Mitglieds eine Benachrichtigung, auch wenn das Speichern mehrere Änderungen enthält. Hat das Mitglied bereits eine offene Anfrage zu einer Profiländerung über sich selbst, die auf Prüfung wartet, geht keine neue Benachrichtigung hinaus; die neue Anfrage erscheint trotzdem in der Aufgabenliste.
+
 ## Eine Anfrage prüfen und genehmigen {#reviewing-and-approving-a-request}
 
 1. Klicken Sie auf die Profiländerungs-Aufgabe, um sie zu öffnen. Sie trägt den Titel *Profiländerungen für* gefolgt vom Namen der Person.
@@ -71,7 +77,7 @@ Soll eine Profiländerung eine Genehmigung erfordern, muss zuerst eine Verzeichn
 3. Wählen Sie unter **Verzeichnis-Genehmigungsgruppe** die Gruppe aus, deren Mitglieder Anfragen zu Profiländerungen prüfen sollen.
 4. Klicken Sie auf **Speichern**.
 
-Jedes Mitglied dieser Gruppe sieht eingehende Anfragen zu Profiländerungen auf seinem Dashboard unter **Meinen Gruppen zugewiesen**.
+Jedes Mitglied dieser Gruppe sieht eingehende Anfragen zu Profiländerungen unter **Meinen Gruppen zugewiesen** auf seinem Dashboard und wird benachrichtigt, sobald eine eingeht (siehe [Benachrichtigung bei eingehender Anfrage](#request-notification)).
 
 Dieselbe Verzeichnis-Genehmigungsgruppe prüft auch **Anfragen zur Kontolöschung** -- siehe [Anfragen zur Kontolöschung prüfen](./account-deletion.md).
 

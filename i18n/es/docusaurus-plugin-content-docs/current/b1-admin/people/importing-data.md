@@ -31,7 +31,7 @@ La herramienta B1 Transfer facilita traer tus datos existentes a B1, ya sea que 
 3. Haz clic en el enlace **Importar/Exportar** debajo del nombre de tu iglesia, en la parte superior del menú de configuración de la izquierda.
 4. Esto abrirá la herramienta **B1 Transfer** en una nueva pestaña, en [transfer.b1.church](https://transfer.b1.church).
 
-La herramienta de transferencia te guía por cuatro pasos: Origen, Vista previa, Destino y Ejecutar.
+La herramienta de transferencia le guía por cuatro pasos: Origen, Vista previa, Destino y Transferir.
 
 ---
 
@@ -63,7 +63,7 @@ Los campos disponibles de B1 incluyen:
 - Correo electrónico, Teléfono de casa, Teléfono móvil, Teléfono del trabajo
 - Dirección línea 1, Dirección línea 2, Ciudad, Estado, Código postal
 - Fecha de nacimiento, Aniversario, Género, Estado civil, Estado de membresía
-- Nombre del hogar o de la familia
+- Nombre del hogar o de la familia — las personas con el mismo valor en este campo se agrupan en un mismo hogar. Asigne esta columna si desea mantener juntas a las familias; compartir un apellido no basta, y quien no tenga valor recibe un hogar propio
 - Nombre del grupo: asigna a la persona a un grupo por nombre
 - **Campo personalizado (coincidir por nombre)**: guarda la columna en uno de tus [campos personalizados de personas](../settings/custom-fields.md) de la iglesia. Aparece un cuadro de **Nombre del campo de B1**, con el encabezado de la columna ya escrito. Cámbialo por el nombre del campo exactamente como aparece en B1 (no importan las mayúsculas).
 - **Respuesta de formulario (campo personalizado)**: guarda el valor de esa columna como un campo personalizado asociado al registro de la persona. Si usas esta opción, se te pedirá que le pongas un nombre al formulario.
@@ -90,6 +90,19 @@ Después de cargar el archivo, la herramienta muestra una vista previa de todo l
 - **Donaciones**: lotes, fondos, donantes y montos.
 - **Formularios**: nombres de formularios y tipos de contenido.
 
+Encima de las pestañas, la herramienta cuenta las **People**, **Households**, **Groups**, **Gifts**, **Attendance** y **Forms** que leyó, y ejecuta un conjunto de comprobaciones. Un cuadro verde significa que nada bloquea la transferencia; un cuadro amarillo enumera las comprobaciones que requieren atención (por ejemplo, regalos cuyo donante no está en el archivo) y cuántas personas parecen posibles duplicados entre sí. Si el archivo tiene regalos, **Giving summary** muestra los totales por moneda para que pueda compararlos con su sistema anterior.
+
+Abra **Review and repair records** para corregir problemas sin editar su archivo. Los cambios aquí afectan solo a esta transferencia:
+
+- **Find a person** busca por nombre, correo electrónico o ID. Haga clic en **Possible duplicates** para listar solo las personas que parecen alguien más del archivo.
+- Edite el **First name**, **Last name**, **Email** o **Household key** de una persona (las personas con la misma clave se agrupan en un mismo hogar), o haga clic en **Exclude** para dejarla fuera. Excluir a una persona también deja fuera sus regalos, asistencia, membresías de grupos y envíos de formularios.
+- **Clean email and phone spacing** quita los espacios sobrantes y pasa los correos electrónicos a minúsculas.
+- Si el archivo tiene campus, elija un **Campus** y haga clic en **Keep only this campus's people and related records** para transferir solo un campus. Los regalos anónimos se dejan fuera; las configuraciones compartidas, como los fondos, se mantienen.
+- Para los regalos cuyo donante no está en el archivo, elija una persona en **Assign all gifts for missing donor** para asignarle esos regalos.
+- **Reset review edits** deshace todo lo anterior.
+
+Para comprobar que los datos sobrevivirán al traslado, haga clic en **Test B1 archive**. La herramienta escribe un zip de B1 en su navegador, lo vuelve a leer e informa cualquier diferencia en los conteos o en los totales de donaciones. Haga clic en **Download test archive** para conservar ese zip.
+
 Revisa esto con cuidado antes de continuar. Si algo no se ve bien, haz clic en **Empezar de nuevo** y corrige tu archivo de origen.
 
 ---
@@ -98,10 +111,24 @@ Revisa esto con cuidado antes de continuar. Si algo no se ve bien, haz clic en *
 
 Selecciona a dónde quieres que vayan los datos:
 
-- **Base de datos de B1**: importa directamente a la base de datos de B1 de tu iglesia. Después de seleccionar esta opción, la herramienta mostrará el conteo final de registros que se agregarán. Haz clic en **Iniciar transferencia** para confirmar.
+- **B1 Database** — Importa directamente a la base de datos B1 de su iglesia. Después de seleccionar esta opción, la herramienta revisa sus registros actuales de B1 y muestra **Review changes to** el nombre de su iglesia (consulte [Revisar coincidencias con personas existentes](#reviewing-matches)), y luego un conteo final de los registros que se agregarán. Haga clic en **Iniciar transferencia** para confirmar.
 - **Archivo ZIP de exportación de B1**: descarga tus datos como un archivo zip en formato B1 que más adelante puedes restaurar con **Archivo ZIP de importación de B1**. Es útil para copias de seguridad.
 - **Exportación ZIP de Breeze**: convierte tus datos al formato de Breeze.
 - **Exportación ZIP de Planning Center**: convierte tus datos al formato de Planning Center.
+- **Tithe.ly Export** y **CCB / Pushpay Export** — Convierta sus datos al formato que usan esos sistemas.
+
+Una donación dividida entre varios fondos se escribe como una fila por fondo en los archivos de Breeze, Tithe.ly y CCB / Pushpay, cada una con el monto de ese fondo.
+
+### Revisar coincidencias con personas existentes {#reviewing-matches}
+
+Cuando importa a la **B1 Database**, la herramienta compara cada persona entrante con las personas que ya están en B1 y enumera las coincidencias probables en **Review possible duplicates**. Cada una muestra a la persona entrante y a la existente lado a lado (nombre, correo electrónico, teléfonos, dirección, cumpleaños y hogar) y en qué coincidieron. Un cumpleaños que no coincide se marca en naranja. Para cada persona entrante, elija:
+
+- **Keep both** (el predeterminado) — agrega a la persona entrante como alguien nuevo.
+- **Link existing** — usa la persona y el hogar existentes en B1 en lugar de crear uno nuevo. Sus regalos, asistencia y demás registros se asocian a esa persona.
+- **Merge blank fields** — vincula como **Link existing** y además completa el teléfono, correo electrónico o cumpleaños de la persona existente donde B1 no tenga dato. No se sobrescribe nada que ya esté en B1, y los valores de campos personalizados no cambian.
+- **Skip and exclude related records** — deja fuera a la persona, junto con sus regalos y demás registros.
+
+**Link all unique name and contact matches** vincula a cada persona cuyo nombre y datos de contacto coinciden exactamente con una sola persona de B1. **Reset all** vuelve a **Keep both** para todos. Una línea debajo de la lista suma lo que se vinculará, actualizará y omitirá, y cuántos regalos se excluyen. Si alguna persona se fusionará, marque **Apply the reviewed profile updates. Back up B1 first.** antes de que **Iniciar transferencia** esté disponible.
 
 :::warning
 El origen y el destino no pueden ser el mismo formato. Si coinciden, la herramienta te advertirá para evitar duplicar los datos por error.
@@ -109,7 +136,7 @@ El origen y el destino no pueden ser el mismo formato. Si coinciden, la herramie
 
 ---
 
-## Paso 4: Ejecutar
+## Paso 4 - Transferir {#step-4---run}
 
 La herramienta procesa la transferencia y muestra el progreso de cada paso:
 
@@ -128,6 +155,12 @@ Cuando el destino es **Base de datos de B1**, la tarjeta de progreso se titula *
 :::info
 Al restaurar un **Archivo ZIP de importación de B1**, los registros que apuntan a algo que ya no está en el archivo se omiten en lugar de detener la importación: membresías de grupo de personas o grupos que no están en el zip, asistencia de grupos o personas eliminados, y vínculos entre grupos y horarios de servicio eliminados. Las sesiones de asistencia que nunca estuvieron asociadas a un horario de servicio sí se restauran. Del mismo modo, al exportar, una foto que no se puede descargar o leer se omite para que el paso de **Fotos** continúe.
 :::
+
+Después de que termine una importación a la **B1 Database**, **Verify the transfer** compara lo que ahora está en B1 con lo que había antes y con lo que seleccionó. Haga clic en **Check database counts** para ver el conteo esperado y el actual de cada tipo de registro, y los totales de donaciones por moneda, año, donante, fondo, lote y estado. Un resultado verde indica que los conteos, las relaciones y los totales de donaciones coinciden; de lo contrario, revise las diferencias antes de cambiar nada más. **Download count report** guarda la comparación como archivo JSON; incluye IDs de registros y totales de donaciones, así que manténgalo en privado.
+
+**Recent activity on this browser** enumera hasta 20 transferencias recientes (formato, hora y resultado). Es solo un registro: no puede reanudar ni deshacer una ejecución.
+
+Si un paso falla, la transferencia se detiene ahí. En una importación, el mensaje le indica que es posible que algunos registros se hayan guardado y qué lote debe revisar. Revise ese lote en **Configuración > Lotes** de B1 Admin, y deshágalo si es necesario, antes de volver a ejecutar la importación. De lo contrario, podría incorporar personas o donaciones dos veces.
 
 :::warning
 No cierres tu navegador mientras la transferencia está en curso. Espera hasta que todos los pasos aparezcan como completados.
@@ -194,3 +227,5 @@ Una vez completada la transferencia, tómate unos minutos para verificar tus dat
 Si notas problemas, puedes editar perfiles individuales desde la página de Personas. También puedes volver a ejecutar la herramienta de transferencia para [exportar tus datos](exporting-data.md) como respaldo.
 
 Si la importación en sí salió mal (el archivo equivocado, una columna mal asignada, personas que entraron dos veces), puedes deshacer toda la importación dentro de los 30 días. Cada importación a la **Base de datos de B1** queda registrada como un lote llamado *Importación desde `<origen>` `<fecha>`* en **Configuración > Lotes** de B1 Admin; haz clic en **Deshacer** en él para eliminar todo lo que creó la importación, luego corrige tu archivo y vuelve a ejecutar la importación. Los registros que alguien haya editado desde la importación se conservan. Consulta [Lotes](../settings/batches.md).
+
+Mientras los resultados de una importación siguen en pantalla, B1 Transfer también tiene un botón **Deshacer importación** que elimina los registros que creó la importación, incluidos los que haya editado desde entonces. Si la importación fusionó campos en personas existentes, el botón dice **Undo changes**; esos campos vuelven a sus valores anteriores solo si nadie los ha cambiado desde entonces. No deshaga también el mismo lote de la importación en **Settings > Batches**. Si B1 no puede confirmar que algunos se eliminaron, la herramienta indica cuántos son. Haga clic en **Deshacer importación** de nuevo para reintentar solo esos.

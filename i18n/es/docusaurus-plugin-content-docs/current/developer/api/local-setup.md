@@ -1,21 +1,20 @@
 ---
 title: "Configuración local de la API"
-description: "Configure la API de ChurchApps localmente: clone el repositorio, configure seis bases de datos MySQL de módulos, inicialice el esquema e inicie el servidor de desarrollo con recarga en caliente."
+description: "Configure la API de ChurchApps localmente: clone el repositorio, instale las dependencias, inicie el servidor de desarrollo con recarga en caliente y almacenamiento SQLite integrado, y cargue datos de ejemplo."
 ---
 
 # Configuración local de la API
 
 <div class="article-intro">
 
-Esta guía le explica cómo configurar la API de ChurchApps para desarrollo local. Clonará el repositorio, configurará las conexiones a la base de datos, inicializará el esquema e iniciará el servidor de desarrollo con recarga en caliente.
+Esta guía le explica cómo configurar la API de ChurchApps para desarrollo local. Clonará el repositorio, instalará sus dependencias e iniciará el servidor de desarrollo con recarga en caliente. La API crea su propia base de datos SQLite, así que no hay que instalar ningún servidor de base de datos.
 
 </div>
 
 <div class="prereqs">
 <h4>Antes de comenzar</h4>
 
-- Instale **Node.js 24+**, **Git** y **MySQL 8.0+**; consulte [Requisitos previos](../setup/prerequisites.md)
-- Cree un usuario de MySQL con privilegios para crear bases de datos
+- Instale **Node.js 24+** y **Git** -- consulte [Requisitos previos](../setup/prerequisites.md)
 - Revise la referencia de [Variables de entorno](../setup/environment-variables.md) para la configuración de la API
 
 </div>
@@ -34,57 +33,57 @@ El proyecto usa Yarn (una protección bloquea `npm install`):
 
 ```bash
 cd Api
+corepack enable
 yarn install
 ```
 
-### 3. Configurar las variables de entorno
+### 3. Iniciar el servidor de desarrollo {#3-start-the-dev-server}
 
 ```bash
-cp .env.sample .env
+yarn dev
 ```
 
-Abra `.env` y configure sus cadenas de conexión a MySQL. Cada módulo necesita su propia conexión a la base de datos en el siguiente formato:
+La API se inicia con recarga en caliente en [http://localhost:8084](http://localhost:8084). En la primera ejecución crea archivos SQLite vacíos y sus propias claves en `.storage/development`. No se necesitan archivo `.env` ni credenciales de AWS.
 
-```
-mysql://root:password@localhost:3306/dbname
-```
+### 4. Cargar datos de ejemplo (opcional) {#4-load-sample-data-optional}
 
-Necesitará cadenas de conexión para las seis bases de datos de módulos (membership, attendance, content, giving, messaging, doing).
-
-### 4. Inicializar las bases de datos
+Detenga el servidor de desarrollo y, luego, ejecute:
 
 ```bash
-npm run initdb
+yarn reset-demo
+yarn dev
 ```
 
-Esto crea automáticamente las seis bases de datos y sus tablas.
+Esto crea tres iglesias de ejemplo. Inicie sesión como `demo@b1.church` con la contraseña `password`. Sus datos locales anteriores se conservan en una carpeta con marca de tiempo junto a la nueva.
 
-:::tip
-Puede inicializar la base de datos de un solo módulo con `npm run initdb -- --module=membership` (o `attendance`, `content`, `giving`, `messaging`, `doing`).
+:::warning
+Estas cuentas son solo para uso local. Nunca exponga el servidor de desarrollo a internet.
 :::
 
-### 5. Iniciar el servidor de desarrollo
+### 5. Agregar ajustes opcionales {#5-add-optional-settings}
 
-```bash
-npm run dev
-```
-
-La API se inicia con recarga en caliente en [http://localhost:8084](http://localhost:8084).
+`yarn dev` no lee un archivo `.env`. Para probar una función que necesita una clave (por ejemplo `YOUTUBE_API_KEY`), exporte la variable en su shell antes de iniciar el servidor. `.env.sample` enumera los ajustes disponibles. Los ajustes de base de datos heredados de una configuración anterior, como `MEMBERSHIP_CONNECTION_STRING`, `DATABASE_URL` o cualquiera que empiece con `MYSQL_`, impiden que la API se inicie, así que elimínelos de su shell.
 
 ## Comandos principales
 
 | Comando | Descripción |
 |---------|-------------|
-| `npm run dev` | Inicia el servidor de desarrollo con recarga en caliente (tsx watch) |
-| `npm run build` | Limpia, compila TypeScript y copia los recursos |
-| `npm run test` | Ejecuta las pruebas con el ejecutor de pruebas integrado de Node (`node:test`) |
-| `npm run test:watch` | Ejecuta las pruebas en modo de vigilancia |
-| `npm run test:coverage` | Ejecuta las pruebas con cobertura |
-| `npm run lint` | Ejecuta ESLint con corrección automática (ESLint es el único formateador) |
+| `yarn dev` | Inicia el servidor de desarrollo con recarga en caliente (tsx watch) |
+| `yarn initdb` | Crea o actualiza los archivos de base de datos locales sin iniciar el servidor |
+| `yarn populateDemo` | Agrega datos de ejemplo a un directorio de desarrollo vacío |
+| `yarn reset-demo` | Guarda los datos actuales a un lado y empieza de nuevo con datos de ejemplo |
+| `yarn build` | Limpia, compila TypeScript y copia los recursos |
+| `yarn test` | Ejecuta las pruebas con el ejecutor de pruebas integrado de Node (`node:test`) |
+| `yarn test:sqlite` | Comprueba las rutas de la API contra un servidor temporal y datos de ejemplo |
+| `yarn test:watch` | Ejecuta las pruebas en modo de vigilancia |
+| `yarn test:coverage` | Ejecuta las pruebas con cobertura |
+| `yarn lint` | Ejecuta ESLint con corrección automática (ESLint es el único formateador) |
+
+Detenga el servidor de desarrollo antes de ejecutar un comando que abra los mismos datos. Solo un proceso puede usarlos a la vez.
 
 ## Despliegue
 
-El entorno de staging se ha retirado. La API se despliega al entorno de demostración en cada push a `main` y a producción mediante el flujo de trabajo manual **Deploy Prod**, que también aplica las migraciones de base de datos pendientes. Consulte [Despliegue de APIs](../deployment/apis.md) para más detalles.
+El entorno de staging se ha retirado. La API se despliega al entorno de demostración en cada push a `main` y a producción mediante el flujo de trabajo manual **Deploy Prod**. Ambos actualizan primero los workers de base de datos cuando una versión cambia el esquema. Consulte [Despliegue de APIs](../deployment/apis.md) para más detalles.
 
 ## Desarrollo de librerías locales
 
@@ -104,6 +103,6 @@ Esto le permite probar los cambios de la librería con la API sin publicarlos en
 
 ## Artículos relacionados
 
-- **[Base de datos](./database.md)**: cómo funciona la arquitectura de una base de datos por módulo
+- **[Database](./database.md)** -- El directorio compartido, los archivos de cada iglesia y los cambios de esquema
 - **[Estructura de módulos](./module-structure.md)**: cómo se organizan los controladores, repositorios y modelos
 - **[Librerías compartidas](../shared-libraries/index.md)**: cómo trabajar con `@churchapps/helpers` y `@churchapps/apihelper`

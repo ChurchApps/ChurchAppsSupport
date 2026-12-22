@@ -31,7 +31,7 @@ Hat Ihre Gemeinde mehr als eine Website, verwenden Sie den Website-Umschalter in
 ## Farbpalette {#color-palette}
 
 1. Klicken Sie im Bereich Stileinstellungen auf **Farbpalette**.
-2. Unter **Farbwerte** sehen Sie die fünf **Grundfarben** – **Hell** (hellster Ton, für Abschnittshintergründe), **Helles Akzent** (sanfter Akzent für dezente Hintergründe), **Akzent** (Hauptakzent für Schaltflächen und Hervorhebungen), **Dunkles Akzent** (tiefer Akzent für Überschriften und Links) und **Dunkel** (dunkelster Ton, für den Fließtext) – sowie die **Semantischen Farben**: **Primär** (Primärschaltflächen und Links), **Sekundär**, **Erfolg**, **Warnung** und **Fehler**. Die Grundfarben sind die Farbfelder, die überall im Seiteneditor angeboten werden; die semantischen Farben steuern die Auswahl **Farbe** des Elements **Schaltflächen-Link** und die Statusmeldungen.
+2. Unter **Farbwerte** sehen Sie die fünf **Grundfarben** – **Hell** (hellster Ton, für Abschnittshintergründe), **Helles Akzent** (sanfter Akzent für dezente Hintergründe), **Akzent** (Hauptakzent für Schaltflächen und Hervorhebungen), **Dunkles Akzent** (tiefer Akzent für Überschriften und Links) und **Dunkel** (dunkelster Ton, für den Fließtext) – sowie die **Semantischen Farben**: **Primär** (Primärschaltflächen und Links), **Sekundär**, **Erfolg**, **Warnung** und **Fehler**. Die Grundfarben sind die Farbfelder, die überall im Seiteneditor angeboten werden; die semantischen Farben steuern die Auswahl **Farbe** des Elements **Schaltflächen-Link** und die Statusmeldungen. **Primär** färbt außerdem die eingebauten Schaltflächen Ihrer öffentlichen Website und eingebetteten Seiten (zum Beispiel die Schaltflächen auf Spenden-, Anmelde- und Registrierungsformularen); ist kein Primär-Wert gespeichert, verwenden sie Ihre Farbe **Akzent**.
 3. Klicken Sie auf ein beliebiges Farbfeld, um den Farbwähler zu öffnen. Ziehen Sie den Auswahlpunkt oder geben Sie einen Hexadezimalwert ein, um Ihre Farbe zu wählen.
 4. Die **Vorschau der Farbkombinationen** zeigt jede Paarung Ihrer Grundfarben als Hintergrund und Text, damit Sie sehen, welche gut zusammen lesbar sind.
 5. Nutzen Sie **Vorgeschlagene Paletten** (sechzehn fertige Schemata, **Palette 1** bis **Palette 16**), um von einem vorgefertigten Farbschema aus zu starten. Ein Klick auf eine Palette lädt nur deren fünf Grundfarben in den Editor; Ihre semantischen Farben bleiben erhalten.
@@ -86,7 +86,7 @@ Website-Widgets erscheinen auf jeder Seite Ihrer Website und schweben über dem 
 - **Schnellzugriff** -- Eine schwebende Schaltfläche, die ein Schnellzugriffsmenü öffnet, zum Beispiel mit Links zum Spenden, zum Check-in oder zum Gemeindebrief.
 
 1. Suchen Sie die Karte **Ankündigung und Widgets** unterhalb der Stileinstellungen.
-2. Aktivieren Sie für die **Ankündigungsleiste** das Kästchen **Aktiviert** und füllen Sie den **Text**, optional eine **Link-URL** und einen **Linktext** sowie die **Hintergrundfarbe** und **Textfarbe** aus. Legen Sie ein **Startdatum** und ein **Enddatum** fest, damit die Leiste nur in diesem Zeitraum angezeigt wird.
+2. Für die **Ankündigungsleiste** aktivieren Sie das Kästchen **Aktiviert** und füllen den **Text**, optional eine **Link-URL** und einen **Linktext** sowie die **Hintergrundfarbe** und **Textfarbe** aus. Legen Sie ein **Startdatum** und ein **Enddatum** fest, damit die Leiste nur in diesem Zeitraum angezeigt wird. Aktivieren Sie **Scroll the text across the bar**, damit die Leiste einzeilig bleibt und die Nachricht (und ihr Link) von rechts nach links über sie läuft. Das Laufen pausiert, wenn ein Besucher mit dem Mauszeiger über die Leiste fährt, sie antippt oder mit der Tab-Taste zu ihrem Link springt; Besucher, deren Gerät auf reduzierte Bewegung eingestellt ist, sehen stattdessen die normale, umbrochene Leiste.
 3. Aktivieren Sie für den **Schnellzugriff** das Kästchen **Aktiviert**, klicken Sie dann für jeden Link auf **Aktion hinzufügen** (bis zu fünf) und geben Sie eine **Bezeichnung**, eine **URL** und ein **Symbol** an. Wählen Sie die **Position** (unten rechts oder unten links) und die **Farbe**.
 4. Klicken Sie auf **Speichern**.
 
@@ -103,7 +103,7 @@ Die Karte **Weiterleitungen und Analyse** (unterhalb der Stileinstellungen) enth
 
 1. Klicken Sie im Bereich Stileinstellungen auf **CSS und JavaScript**.
 2. Fügen Sie **Eigenes CSS** hinzu, um Standardstile für fortgeschrittene Anpassungen zu überschreiben. Um einen Abschnitt oder ein Element gezielt anzusprechen, vergeben Sie ihm im [Seiteneditor](./page-editor.md#section-styles) eine **CSS-Klasse** und schreiben Sie hier eine Regel für diese Klasse.
-3. Fügen Sie **Eigenes HTML** für Tracking-Codes oder andere Skripte hinzu.
+3. Fügen Sie **Custom HTML** für Tracking-Codes oder andere Skripte hinzu. Diese Skripte werden auch in der Mitglieder-App Ihrer Kirche geladen. Wenn Sie hier zum Beispiel Logos RefTagger hinzufügen, werden Bibelstellen in [Neuigkeiten](/docs/b1-church/content/news)-Beiträgen, die in der App geöffnet werden, ebenfalls markiert.
 4. Nutzen Sie die Abschnitte **Gängige CSS-Beispiele** und **Gängige JavaScript-Beispiele** für fertige Codeschnipsel und klicken Sie dann auf **Änderungen speichern**.
 
 :::warning

@@ -15,7 +15,7 @@ Blokker er deler av nettstedinnhold du lager én gang og gjenbruker på så mang
 <h4>Før du begynner</h4>
 
 - Du trenger tillatelse til å redigere innhold på nettstedet
-- Bruk en datamaskin eller et nettbrett; blokkeditoren er den samme helskjermseditoren som brukes for sider
+- Blokkeditoren er den samme fullskjermseditoren som brukes for sider, så en datamaskin eller et nettbrett er enklest, selv om den også fungerer på telefon
 
 </div>
 

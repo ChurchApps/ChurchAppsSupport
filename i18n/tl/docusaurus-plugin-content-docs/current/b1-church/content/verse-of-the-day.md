@@ -26,6 +26,8 @@ Ipinapakita ng Verse of the Day page ang pang-araw-araw na Bible verse bilang ma
 2. Ipinapakita ng page ang verse ngayong araw bilang larawan, kasama ang teksto ng verse, sanggunian nito, at petsa ngayon sa tabi o sa ilalim nito.
 3. Awtomatikong lumalabas ang bagong verse tuwing araw.
 
+Galing ang teksto ng talata sa World English Bible (WEB). Nilo-load ito kapag binuksan mo ang talata, kaya kung offline ka o hindi maabot ang teksto, makikita mo lamang ang reference.
+
 Wala kang kailangang gawin — bisitahin lamang ang page at ipapakita ang verse ng kasalukuyang araw.
 
 ## Mga Nakaraang Verse

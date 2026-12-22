@@ -30,7 +30,7 @@ Bare QR-koder leses av oppslagsskanneren. Strekkoden på den trykte etiketten ka
 ## Skanne en kode
 
 1. På [oppslagsskjermen](./looking-up-members.md) trykker du på **Scan code** (QR-ikonet under tastaturet).
-2. Skjermen **Scan Code** åpnes med kameravisningen og hintet **Hold the QR code from your phone up to the camera**. Som standard brukes **frontkameraet**, slik at et veggmontert nettbrett vender mot personen; trykk på knappen **flip camera** i hjørnet av kameravisningen for å bytte til bakkameraet.
+2. Skjermen **Scan Code** åpnes med kameravisningen og hintet **Hold the QR code from your phone up to the camera**. Som standard brukes **frontkameraet**, slik at et veggmontert nettbrett vender mot personen (endre standarden under **Scanner camera** i [Admin Settings](../getting-started/admin-settings.md#the-admin-settings-options)); trykk på knappen **flip camera** i hjørnet av kameravisningen for å bytte til bakkameraet.
 3. Hold telefonen stødig noen centimeter fra kameraet. Nettbrettet vibrerer når det har lest koden.
 4. Kiosken viser **Printing your labels...** med bildene og fornavnene til personene den fant, og sender deretter etikettene til skriveren.
 5. Når utskriften er ferdig, vises meldingen **Labels sent to printer**, og kiosken går tilbake til oppslagsskjermen, klar for neste familie.

@@ -22,6 +22,7 @@ B1 Admin предоставляет несколько способов полу
 
 ### Attendance {#attendance}
 - **[Отчёты о посещаемости](./attendance-reports.md)** — тенденции посещаемости и данные по группам находятся в разделе **Attendance**.
+- **[Engagement Report](./engagement-report.md)** -- Сравнение периода с предыдущим: первые посетители, вернувшиеся обратно, люди, которые перестали приходить, а также участие групп и волонтёров. Находится на вкладке **Engagement** в разделе **Attendance > All years**.
 
 ### Donations {#donations}
 - **[Сводка пожертвований](./donation-summary.md)** — итоги пожертвований и разбивка по фондам находятся в разделе **Donations**.
@@ -44,7 +45,7 @@ B1 Admin предоставляет несколько способов полу
 | `/reports/donationSummary` | [Donation Summary](./donation-summary.md) — итоги пожертвований по фондам | Fund, даты | View Donation Summaries |
 | `/reports/lapsedGivers` | [Lapsed Givers](../donations/donation-reports.md#lapsed-givers) — люди, которые жертвовали в один период, но не жертвовали с тех пор | Даты периода | View Donations |
 
-Отчеты о посещаемости и пожертвованиях также доступны из их собственных разделов (**Attendance > All years** и **Donations > Summary**), это обычный способ их запускать.
+У [Engagement Report](./engagement-report.md) нет собственного адреса; откройте его через **Attendance > All years > Engagement**. Отчёты о посещаемости и пожертвованиях также доступны из их собственных разделов (**Attendance > All years** и **Donations > Summary**), это обычный способ их запускать.
 
 :::info
 Качество отчётов зависит от регулярного ввода данных. Чтобы результаты были максимально точными, убедитесь, что ваша команда [учитывает посещаемость](../attendance/tracking-attendance.md), [записывает пожертвования](../donations/recording-donations.md) и поддерживает в актуальном состоянии [записи о людях](../people/adding-people.md).

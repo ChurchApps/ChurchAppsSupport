@@ -24,7 +24,7 @@ Das Paket `@churchapps/apihelper` bietet Server-seitige Dienstprogramme für all
 
 - **CustomBaseController** -- Basis-Klasse für API-Controller, auf `inversify-express-utils` gebaut
 - **Auth** -- JWT-Authentifizierung über `CustomAuthProvider`, `AuthenticatedUser` und `Principal`
-- **Datenbankdienstprogramme** -- `DB.query` / `DB.queryOne` und die Klasse `Pool` für MySQL-Verbindungsverwaltung, plus `MySqlHelper` und `DBCreator` für Schema-Setup
+- **Datenbankdienstprogramme** -- `DB.query` / `DB.queryOne` und die Klasse `Pool` für die MySQL-Verbindungsverwaltung, plus `MySqlHelper` und `DBCreator` für das Schema-Setup. Api und LessonsApi speichern ihre Daten in SQLite und verwenden diese nicht mehr
 - **AWS-Integrationen** -- `AwsHelper` für S3-Dateispeicherung und SSM-Parameter Store-Lesevorgänge
 - **E-Mail** -- `EmailHelper` unterstützt SES und SMTP-Transporte
 - **Konfiguration laden** -- `EnvironmentBase` liest Verbindungszeichenfolgen und Geheimnisse aus Umgebungsvariablen oder Parameter Store

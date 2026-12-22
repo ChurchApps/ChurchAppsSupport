@@ -44,7 +44,7 @@ Se nada estiver agendado, você verá "Nada previsto" -- seus horários de servi
 A página **Todos os próximos** (exibida quando você tem mais de três itens futuros) tem um seletor **Lista** / **Calendário** ao lado do título:
 
 - **Lista** (o padrão) -- Seus próximos itens em ordem de data, como descrito acima.
-- **Calendário** -- Uma grade mensal com tudo na sua agenda: escalas, inscrições e eventos dos seus grupos e dos calendários da igreja. Os dias com itens são marcados, o dia de hoje tem contorno, e a semana começa no dia escolhido pela sua igreja. Use as setas para mudar de mês e toque em um dia para ver os itens listados abaixo da grade ("Nenhum evento neste dia." se não houver nenhum). Os dias passados do mês também são incluídos, então você pode olhar para trás e para a frente. Um evento que dura vários dias, ou que passa da meia-noite, aparece em todos os dias que abrange, e o horário mostra as datas de início e de fim.
+- **Calendário** -- Uma grade mensal com tudo na sua agenda: escalas, inscrições e eventos dos seus grupos e dos calendários da igreja. Os dias com itens são marcados, o dia de hoje tem contorno, e a semana começa no dia escolhido pela sua igreja. Use as setas para mudar de mês e toque em um dia para ver os itens listados abaixo da grade ("Nenhum evento neste dia." se não houver nenhum). Os dias passados do mês também são incluídos, então você pode olhar para trás e para a frente. Um evento que dura vários dias, ou que passa da meia-noite, aparece em todos os dias que abrange.
 
 O aplicativo lembra qual visão você escolheu da próxima vez que abrir a página.
 

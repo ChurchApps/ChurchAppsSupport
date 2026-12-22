@@ -14,7 +14,9 @@ A maioria dos problemas do quiosque se resume a uma destas três coisas: o table
 
 ## O Quiosque Precisa de uma Conexão com a Internet
 
-O B1 Church Checkin se comunica com os servidores da ChurchApps em cada etapa: carregar os cultos, buscar famílias, salvar os check-ins e enviar mensagens de texto aos pais. Ele **não** enfileira check-ins quando está offline. Se o Wi-Fi cair durante um culto, as famílias não conseguem fazer check-in até que ele volte, e nada do que foi tocado durante a queda é registrado.
+O B1 Church Checkin se comunica com os servidores da ChurchApps em cada etapa: carregar os cultos, buscar famílias, salvar os check-ins e registrar as retiradas. Ele **não** enfileira check-ins quando está offline. Se o Wi-Fi cair durante um culto, as famílias não conseguem fazer check-in até que ele volte, e nada do que foi tocado durante a queda é registrado. Uma estação de Check-in assistido pode manter uma [lista de espera](#keeping-a-waiting-list-during-an-outage) para que a equipe saiba quem fazer check-in quando a conexão voltar.
+
+O quiosque só mostra **Tudo certo!** e imprime etiquetas depois que o servidor confirma o check-in, então uma família nunca sai com etiquetas de um check-in que não foi salvo.
 
 O que o quiosque mantém no tablet para se recuperar sem problemas:
 
@@ -23,6 +25,20 @@ O que o quiosque mantém no tablet para se recuperar sem problemas:
 - Os **modelos de etiqueta** baixados mais recentemente, para que as etiquetas continuem sendo impressas com o seu layout se o download do modelo falhar em determinada carga.
 
 Se o tablet iniciar sem conexão, a tela de abertura não consegue entrar e volta para a tela de login. Restabeleça a conexão e reabra o aplicativo, em vez de digitar a senha novamente; o acesso salvo continua no tablet.
+
+### Mantendo uma lista de espera durante uma interrupção {#keeping-a-waiting-list-during-an-outage}
+
+Em uma estação de [Check-in assistido](./admin-settings.md#self-service-and-manned-stations), a tela de busca tem um botão **Lista de chegadas** que também mostra se o quiosque consegue acessar o servidor. Quando o quiosque não consegue acessar o servidor, o botão mostra **Offline**; quando o servidor responde de novo, ele mostra **Conectado**. Quando há famílias esperando, ele mostra a quantidade, por exemplo **Offline · 3 esperando**.
+
+1. Mantenha o tablet conectado aberto e as crianças com os responsáveis.
+2. Toque em **Lista de chegadas**. A janela **Aguardando check-in** abre.
+3. Digite os **Últimos quatro dígitos do telefone** de cada família que chega e toque em **Adicionar à lista de espera**. A lista mostra o horário de cada entrada e o horário em que ela expira.
+4. Quando o quiosque mostrar **Conectado**, toque em **Consultar** em uma entrada. O quiosque faz uma busca por telefone com esses dígitos. Confira se é a família certa e se alguém já tem check-in feito, e então faça o check-in como de costume.
+5. Toque em **Remover** na entrada assim que a família tiver feito o check-in.
+
+A lista de espera é apenas um lembrete. Ela não faz check-in de ninguém, não imprime etiquetas ou códigos de retirada, nem permite check-out. Ela guarda somente os últimos quatro dígitos do telefone, neste tablet, por até duas horas, e comporta até 50 entradas. Várias famílias podem ter os mesmos últimos quatro dígitos, então sempre confirme a família. Se a lista não puder ser salva, a janela mostra **Não foi possível atualizar a lista. Verifique o armazenamento do dispositivo ou use uma lista em papel.**
+
+Se a estação reiniciar, reconecte, entre no mesmo tablet com a mesma conta da equipe e selecione a igreja. Na tela de cultos, um serviço com entradas mostra **Retomar lista de espera** com a quantidade; escolha-o e abra a **Lista de chegadas** de novo. Sair limpa a lista de espera de todos os serviços, então conclua-a antes. Mudar a estação para Autoatendimento oculta a lista.
 
 ## Mensagens de Inicialização
 
@@ -44,15 +60,16 @@ A tela de abertura informa o que está fazendo: **Inicializando...**, **Verifica
 | **Nenhum membro da família encontrado** | Família | A família da pessoa carregou vazia. Confira a família da pessoa no B1 Admin. |
 | **Nenhum grupo disponível para este horário** | Selecionar grupo | Nenhum grupo está vinculado a esse horário de culto. Veja a [configuração de presença](../../b1-admin/attendance/setup.md). |
 | **Ainda não é possível fazer o check-in** | Check-in concluído | Uma sala está cheia, fechada, com pouca quantidade de voluntários, ou sua janela foi fechada. Toque em **Trocar salas** e escolha outra. Veja [Salas lotadas e proporção de voluntários](../check-in/completing-checkin.md#full-rooms-and-volunteer-ratios). |
-| **Algo não deu certo -- por favor, procure um voluntário.** | Check-in concluído | O check-in ou a impressão da etiqueta falhou, geralmente porque a conexão caiu. O quiosque volta para a tela de busca; procure a família de novo e faça o check-in mais uma vez. Quem foi salvo com sucesso aparece como **Já fez check-in**. |
+| **Check-in não confirmado** | Check-in concluído | O quiosque não conseguiu confirmar o check-in com o servidor, geralmente porque a conexão caiu. Nenhuma etiqueta é impressa. Mantenha as crianças com a família, toque em **Voltar à busca**, procure a família de novo e verifique se alguém já aparece como **Já fez check-in** antes de fazer o check-in novamente. Veja [Se algo der errado](../check-in/completing-checkin.md#if-something-goes-wrong). |
+| **Etiquetas precisam de atenção** | Depois do check-in, da reimpressão ou da impressão de teste | O check-in foi salvo, mas as etiquetas não puderam ser enviadas para a impressora. Verifique a impressora e toque em **Tentar imprimir novamente** (isso envia o conjunto inteiro de novo, então algumas etiquetas podem sair duas vezes) ou em **Continuar sem imprimir**. Em um navegador web, a mensagem diz que a impressão exige uma estação nativa. |
 | **Não foi possível adicionar o visitante. Tente novamente.** | Adicionar visitante | O cadastro da pessoa não pôde ser salvo. Verifique a conexão e toque em **Adicionar visitante** novamente. |
 | **Nenhum check-in ativo corresponde a esse código.** | Escanear / Check-out | O código não foi encontrado entre os check-ins ativos de hoje. Veja [Escaneando um código de check-in pelo celular](../check-in/scanning-codes.md). |
-| **Nenhum provedor de SMS configurado** | Chamar um pai / Transmissão de emergência | A igreja não tem nenhum provedor de mensagens de texto conectado. Veja [Chamar um pai e transmissão de emergência](../../b1-admin/attendance/checkin-safety.md#page-a-parent-and-emergency-broadcast). |
+| **Falha no registro. Verifique a conexão e a permissão de Editar configurações.** | Registrar estação | O quiosque não conseguiu se registrar como estação gerenciada. A conta conectada precisa da permissão **Editar configurações da igreja**. Veja [Registrando uma estação gerenciada](./admin-settings.md#registering-a-managed-station). |
 
 ## As Etiquetas Não Estão Sendo Impressas {#labels-are-not-printing}
 
-1. Observe o **indicador de status da impressora** na borda direita do cabeçalho. Verde significa que a impressora informou que está pronta, vermelho significa que ela informou um erro, e âmbar significa que ainda não respondeu. Se não houver indicador algum, **Sem impressora** está selecionada neste tablet.
-2. Abra as [configurações da impressora](./printer-setup.md) (toque no indicador ou em **Trocar impressora** em [Configurações de administrador](./admin-settings.md)) e toque em **Impressão de teste**. Uma etiqueta de teste deve sair em poucos segundos.
+1. Observe o **status da impressora** na borda direita do cabeçalho, por exemplo **Último envio OK**, **Não detectada** ou **Erro de impressão**. **Sem impressora** significa que **Nenhuma impressora** está selecionada neste tablet. Veja [Status da impressora no cabeçalho](./printer-setup.md#the-printer-status-dot).
+2. Abra as [configurações da impressora](./printer-setup.md) (toque no status da impressora, ou em **Trocar impressora** em [Configurações de administrador](./admin-settings.md)) e toque em **Impressão de teste**, ou use **Imprimir etiqueta de teste** no [Diagnóstico da estação](./admin-settings.md#station-diagnostics). Uma etiqueta de teste deve sair em poucos segundos.
 3. Se o teste falhar:
    - Confirme que a impressora está ligada e na **mesma rede Wi-Fi** que o tablet. O quiosque imprime pela rede, não por USB ou Bluetooth.
    - Toque em **Buscar novamente**. Se a impressora não for encontrada, [informe-a pelo endereço IP](./printer-setup.md#entering-a-printer-by-ip-address). Impressoras que recebem um novo endereço do roteador toda vez que são ligadas deixarão de imprimir até serem selecionadas de novo, então dê à impressora um endereço reservado.
@@ -60,7 +77,7 @@ A tela de abertura informa o que está fazendo: **Inicializando...**, **Verifica
    - Depois de mudar a seleção, toque em **Salvar e reiniciar**.
 4. Expanda **Diagnóstico** na parte inferior das configurações da impressora para ver o registro dela. Ele registra cada trabalho de impressão, quantas etiquetas foram produzidas e qualquer erro que o driver da impressora tenha retornado. Toque em **Compartilhar** para enviar o registro ao seu contato de suporte, ou em **Limpar** para começar do zero.
 
-Se o check-in terminou, mas nenhuma etiqueta saiu e a família já foi embora, uma [estação com voluntário](../check-in/checking-out.md#reprinting-labels) pode reimprimir as etiquetas da família pela tela de check-out, usando o código de segurança.
+Se o check-in terminou, mas nenhuma etiqueta saiu e a família já foi embora, uma [estação de Check-in assistido ou de Check-out](../check-in/checking-out.md#reprinting-labels) pode reimprimir as etiquetas da família pela tela de check-out, usando o código de segurança.
 
 Se um check-in não gerou **nenhuma etiqueta**, mas a impressora funciona, é provável que os grupos escolhidos não tenham **Imprimir crachá** ou **Retirada pelos pais** ativados. Um escaneamento de check-in pelo celular então diz **Você fez check-in! Não são necessárias etiquetas.** Veja [Impressão de etiquetas](../check-in/completing-checkin.md#label-printing).
 
@@ -68,11 +85,15 @@ Se um check-in não gerou **nenhuma etiqueta**, mas a impressora funciona, é pr
 
 O escâner precisa de acesso à câmera. Na primeira vez em que ele abre, o tablet pede permissão; toque em **Permitir**. Se o quiosque mostrar **O acesso à câmera é necessário para escanear códigos de check-in.**, toque em **Permitir câmera**. Se esse botão não aparecer, a permissão foi negada definitivamente -- abra as configurações do sistema do tablet, encontre o aplicativo B1 Checkin e permita a câmera ali.
 
-Se a câmera estiver apontando para o lado errado, toque no botão de **inverter** no canto da visualização da câmera. O escâner de busca começa com a câmera **frontal** (para um tablet voltado para a família); o escâner de check-out começa com a câmera **traseira**.
+Se a câmera estiver apontando para o lado errado, toque no botão de **inverter** no canto da visualização da câmera. Tanto o escâner de busca quanto o de check-out começam com a câmera escolhida em **Câmera do escâner** nas [Configurações de administrador](./admin-settings.md#the-admin-settings-options) -- **Frontal** por padrão, para um tablet voltado para a família. Para verificar a câmera antes de um culto, use **Testar câmera** no [Diagnóstico da estação](./admin-settings.md#station-diagnostics).
 
 ## PIN do Quiosque Esquecido
 
 Não há redefinição de PIN dentro do aplicativo. Limpe os dados do aplicativo ou desinstale e reinstale-o, depois [faça login](./logging-in.md) e configure-o novamente. Veja [Protegendo o quiosque com um PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin).
+
+## Uma estação registrada saiu sozinha da conta {#a-registered-station-signed-itself-out}
+
+Uma [estação gerenciada](./admin-settings.md#registering-a-managed-station) volta para a tela de login quando o registro dela foi revogado no B1 Admin, em **Check-in ao vivo > Estações**. Entre com uma conta da equipe e registre o tablet de novo se ele deve continuar funcionando. Se o modo dela mudou sozinho, alguém o alterou na aba **Estações**; a estação muda em cerca de 15 segundos.
 
 ## O Quiosque Mostra o Culto, a Igreja ou a Identidade Visual Errados
 

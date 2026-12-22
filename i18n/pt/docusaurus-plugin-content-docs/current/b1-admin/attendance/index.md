@@ -38,6 +38,10 @@ Use isto durante um culto para responder "quem ainda está na creche?" de relanc
 
 A coluna da esquerda também concentra as ações da página. Cada uma delas abre na área principal; clique no link de retorno **Presença** para voltar ao resumo semanal.
 
+### Live Check-in {#live-check-in}
+
+Clique em **Live Check-in** para supervisionar o check-in de um culto em andamento: contagens das salas, capacidade e equipe de voluntários atualizadas a cada 15 segundos, chamadas a um responsável, transferência de uma criança para outra sala, retiradas de hoje, uma lista de evacuação que você pode congelar e imprimir, e a transmissão de emergência. Quem tem **Editar configurações da igreja** também tem a aba **Estações** para gerenciar os tablets de check-in registrados. Veja [Live Check-in](live-check-in.md).
+
 ### Configuração {#setup}
 
 Clique em **Configuração** para configurar os elementos básicos do acompanhamento de presença (ela aparece somente para pessoas com a permissão de presença **Editar Cultos**). Aqui você define suas unidades, adiciona cultos e horários de culto a cada unidade (incluindo um horário de check-in opcional para cada horário de culto) e vê quais [grupos](../groups/creating-groups.md) estão atribuídos a esses horários de culto. Os totais de unidades, horários de culto, grupos com e sem agenda e total de grupos aparecem no topo. Você só precisa fazer isso uma vez, mas pode atualizar sempre que sua agenda mudar. Veja [Configuração de Presença](setup.md) para um passo a passo completo.
@@ -62,6 +66,7 @@ A página de Presença mostra cada parte apenas para as pessoas cuja função pe
 |-----------------|----------------------|
 | Total desta semana, **Salas**, **Visitantes**, **Contagens totais desta semana** e as listas de salas de **Hoje** | **Ver Presença** |
 | Gráfico **Últimas 13 semanas** | **Ver Resumo de Presença**; **Todos os anos** exige **Ver Presença** |
+| **Live Check-in** | **Ver pessoas** mais **Ver presença** ou **Editar presença**. Chamadas, mudanças de sala, correção de tipos e a transmissão de emergência exigem **Editar presença**; a aba **Estações** exige **Editar configurações da igreja** |
 | **Lançar contagem total** | **Editar Presença** |
 | **Configuração** | **Editar Cultos** |
 | **Quiosque** | **Editar Presença** ou **Editar Configurações da Igreja** |
@@ -75,6 +80,7 @@ Sem **Ver Presença**, a página mostra apenas o seu título e as ações que vo
 - [Acompanhamento de Presença](tracking-attendance.md) -- visualizar tendências e filtrar relatórios
 - [Lançamento de Contagem Total e Tendência](headcount-entry.md) -- registrar e exibir em gráfico totais de pessoas sem lista nominal
 - [Check-In](check-in.md) -- configurar o autoatendimento nos cultos
+- [Live Check-in](live-check-in.md) -- supervisione salas, retiradas e estações durante o culto
 - [Segurança no Check-In](checkin-safety.md) -- capacidade das salas, proporção de voluntários, pessoas autorizadas a buscar crianças e chamadas
 - [Editor de Etiquetas do Check-In](labels.md) -- criar os crachás e os comprovantes de retirada impressos no check-in
 

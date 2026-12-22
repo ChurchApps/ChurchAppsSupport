@@ -33,6 +33,12 @@ When a member submits a profile change, it appears as a task assigned to your ap
 2. Click **My Work**.
 3. Click the **Assigned to My Groups** tab under Tasks.
 
+## Notification When a Request Arrives {#request-notification}
+
+When a member sends a profile change, every member of the Directory Approval Group (except the person who sent it) gets a B1 notification and an email right away, unless their [notification preferences](../../b1-church/getting-started/notification-preferences.md) turn that email off. Both say "A profile change request is waiting for your review." and the email's **View Details** link opens the task in B1 Admin.
+
+Reviewers get one notification each time the member saves, even if the save holds several changes. If the member already has an open profile change request about themselves waiting for review, no new notification goes out; the new request still appears in the task list.
+
 ## Reviewing and Approving a Request
 
 1. Click the profile change task to open it. It is titled *Profile changes for* followed by the person's name.
@@ -71,7 +77,7 @@ If your church wants profile changes to require approval, a Directory Approval G
 3. Under **Directory Approval Group**, select the group whose members should review profile change requests.
 4. Click **Save**.
 
-Any member of that group will see incoming profile change requests under **Assigned to My Groups** on their Dashboard.
+Any member of that group will see incoming profile change requests under **Assigned to My Groups** on their Dashboard, and is notified when one arrives (see [Notification When a Request Arrives](#request-notification)).
 
 The same Directory Approval Group also reviews **account deletion requests** — see [Reviewing Account Deletion Requests](./account-deletion.md).
 

@@ -19,7 +19,7 @@ With Lessons.church, your church can:
 - **Set up classrooms** -- Create classrooms that match your ministry structure (for example, preschool, elementary, youth, or adult) and link them to B1 teams and groups.
 - **Schedule lessons** -- Assign specific lessons to your classrooms on the dates you need them, from the library or from an external provider.
 - **Customize for your needs** -- Remove or reorder sections, roles, and actions for one classroom or all of them.
-- **Present to classes** -- Play a lesson's videos and slides full screen with **Start Lesson**, follow the script in the B1 app, or print it.
+- **Present to classes** -- Play a lesson's videos and slides full screen with **Play in browser**, follow the script in the B1 app, or print it.
 - **Publish curriculum** -- Content providers manage programs, studies, lessons, venues, files, add-ons, and year plans in the admin area, or publish through the Open Lesson Format.
 
 ## How Content Is Organized
@@ -37,7 +37,7 @@ Lessons.church works with other ChurchApps tools to help you deliver content:
 
 - **B1.church** -- Volunteers open their classroom's lesson from the **Lessons** tab of the B1 app, and parents see take-home content for linked groups. Churches running serving plans schedule lessons in B1 Admin.
 - **FreeShow** -- Use FreeShow presentation software to display lesson content on screen.
-- **[FreePlay](https://freeplay.church)** -- Display lessons directly on a TV using the FreePlay app for Android TV, Fire TV, and Apple TV.
+- **[FreePlay](https://freeplay.church)** -- Display lessons directly on a TV using the FreePlay app for Android TV, Fire TV, and Apple TV. **Find in FreePlay** on each study and lesson page shows what to select on the TV.
 - **Digital signage** -- Each classroom has a playlist feed URL for signage software such as SignPresenter.
 
 ## Documentation Sections

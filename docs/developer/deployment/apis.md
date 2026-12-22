@@ -1,6 +1,6 @@
 ---
 title: "API Deployment"
-description: "Deploy the ChurchApps API to AWS Lambda with CloudFormation, covering the demo and prod workflows, change-set previews, rollbacks, database migrations, and SSM configuration."
+description: "Deploy the ChurchApps API to AWS Lambda with CloudFormation, covering the demo and prod workflows, change-set previews, rollbacks, database schema upgrades, and SSM configuration."
 ---
 
 # API Deployment
@@ -25,9 +25,10 @@ The Api is deployed by GitHub Actions only: **Deploy Demo** runs on every push t
 
 Each workflow:
 
-1. Builds the code (`yarn build`) and the Lambda layer of runtime dependencies (`yarn build-layer`).
-2. Runs `node deploy/deploy.mjs deploy --stage <demo|Prod>`. This updates the CloudFormation stack `api-<Stage>` from `deploy/template.json` through a change set. The Serverless Framework and `serverless.yml` are no longer used.
-3. Invokes the `migrate` function (see below), then checks that every function is running the new build.
+1. Checks whether the release changes the database schema or storage code, and updates the SQLite workers first if it does (see [Database Schema Upgrades](#database-migrations)).
+2. Builds the code (`yarn build`) and the Lambda layer of runtime dependencies (`yarn build-layer`).
+3. Runs `node deploy/deploy.mjs deploy --stage <demo|Prod>`. This updates the CloudFormation stack `api-<Stage>` from `deploy/template.json` through a change set. The Serverless Framework and `serverless.yml` are no longer used.
+4. Checks that every function is running and that the API reports healthy.
 
 The change set is printed and checked before it runs. Anything other than Lambda code and configuration updates (and the usual Lambda version, layer version, and API Gateway deployment rotation) stops the job before anything changes. After the update, the script compares each function's live configuration with the template.
 
@@ -41,9 +42,17 @@ To add a function, a timer, a REST route, or an SSM setting, edit `deploy/templa
 
 Because the change-set gate stops anything new, test the change by running the stage's workflow with `plan` checked from your branch. The plan lists the new resources. After merging, deploy with `allow_changes` set to exactly those entries, comma-separated, as `[Add|Modify|Remove:]<ResourceType>:<LogicalId>` (for example `Add:AWS::Lambda::Function:FooLambdaFunction,Add:AWS::Logs::LogGroup:FooLogGroup`). Only the listed changes pass, and an entry that matches nothing fails the run. Demo deploys on merge, so the first demo deploy of such a change stops at the gate without changing anything: rerun **Deploy Demo** manually from `main` with `allow_changes`, then **Deploy Prod** the same way.
 
-## Database Migrations
+## Database Schema Upgrades {#database-migrations}
 
-**Deploy Prod** applies pending database migrations as part of the deploy. The production databases only accept connections from inside the VPC, so right after the stack update the workflow invokes the `migrate` Lambda (`api-Prod-migrate`), which runs every module's pending migrations and returns `{ ok, environment, modules }`. If any module fails or is refused (for example a database with no migration history), the job fails so the schema is never left behind the code. **Rollback Prod** reverts the Lambda code only; migrations stay applied, so keep them additive. See [Server Admin -- Database Migrations](../server-admin.md#database-migrations) for checking status or running migrations by hand.
+Production and demo store their data in SQLite files on private worker servers (see [Database](../api/database.md)). The workers upgrade the files themselves, so a deploy has no separate migration step to run:
+
+- The deploy workflow compares the storage code with the last verified release. If it changed, the workflow updates and checks the workers before it deploys the API. Other releases leave the workers alone.
+- **Deploy Prod** only ships a storage change after the same commit has been deployed to demo successfully.
+- A church's file gets any required upgrade before the API serves that church.
+
+**Rollback Prod** reverts the Lambda code only. Upgraded files stay upgraded, so make schema changes that the previous API version can still work with. Running a workflow with `plan` checked never touches storage.
+
+For hosted operations such as backups, checks, and recovery, see [Hosted SQLite operations](https://github.com/ChurchApps/Api/blob/main/deploy/sqlite/README.md) in the Api repository.
 
 ## What Gets Created
 
@@ -58,7 +67,7 @@ Each API deployment creates or updates the following AWS Lambda functions:
 | `timerMidnight` | Daily digest emails |
 | `timerScheduledTasks` | Daily scheduled tasks |
 | `timerWebhooks` | Webhook deliveries and scheduled pushes, every minute |
-| `migrate` | Applies pending database migrations; invoked by the deploy workflows |
+| `migrate` | Confirms that the SQLite directory is configured. It no longer changes the schema |
 | `sesFeedback` | SES bounce and complaint notifications from SNS |
 
 ## Environment Configuration

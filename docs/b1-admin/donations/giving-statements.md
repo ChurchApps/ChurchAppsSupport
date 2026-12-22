@@ -112,6 +112,10 @@ Each statement lists every gift with its date, method, fund, and amount. When at
 
 To put a purpose on the statement, enter it as the gift's **Memo** when [recording the donation](recording-donations.md), or give it its own [fund](funds.md) if you want it totaled separately.
 
+## In-Kind Gifts on Statements {#in-kind-gifts}
+
+An in-kind gift [recorded without an amount](recording-donations.md#in-kind-gifts) is listed with its item in the **Method** column ("In-Kind - Upright piano") and an empty **Amount**. It adds nothing to **Total Contributions**, and a fund that received only such gifts is left out of the **Fund Breakdown**. One-gift receipts and the statement a member prints in B1.church work the same way. In the CSV files in the ZIP, the amount is 0 and the item is in the `methodDetails` column. An in-kind gift recorded with an amount prints that amount and counts in the totals.
+
 ## Receipt Formats for Canada, Australia and New Zealand
 
 Churches outside the United States can switch the statement to their country's official receipt layout. Open the [statement settings](#statement-settings) and set **Statement Format** (which starts on **Standard**) to **Canada - CRA official receipt**, **Australia** or **New Zealand**, then fill in the fields for that format: your registration number (**CRA Registration Number**, **ABN**, or **NZ Charity Registration Number**), **Organization Address**, **Authorized Signatory Name**, and for Canada the **City of Issue**. Click **Save**.

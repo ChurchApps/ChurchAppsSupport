@@ -50,7 +50,7 @@ POST /attendance/visits/checkin ──▶ { securityCode, streaks }
 |----------------|-----------|---------|
 | `campuses` | name, address | 此处已弃用——校区在会员模块（`/membership/campuses`）中维护；出勤模块中的副本已冻结为只读，供旧版读取器使用（`models/Campus.ts`） |
 | `services` | campusId, name | 定期举行的聚会，例如"周日早间"（`models/Service.ts`） |
-| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | 某场礼拜中的一个时段，例如"9:00 AM"（`models/ServiceTime.ts`）。排期相关列为可选项（迁移脚本 `tools/migrations/attendance/2026-10-10_service_time_schedule.ts`），并驱动[签到窗口](#scheduled-check-in-windows) |
+| `serviceTimes` | serviceId, name, dayOfWeek, startTime, endTime, checkinOpenMinutes, checkinCloseMinutes | 某场礼拜中的一个时段，例如 "9:00 AM"（`models/ServiceTime.ts`）。排期栏位为可选项，并驱动[签到窗口](#scheduled-check-in-windows) |
 | `groupServiceTimes` | groupId, serviceTimeId | 连接表：哪些小组（教室）在哪些礼拜时间聚会（`models/GroupServiceTime.ts`） |
 | `sessions` | groupId, serviceTimeId, sessionDate | 某小组在某一日期的一次聚会——在签到时惰性创建（`models/Session.ts`） |
 | `visits` | personId, serviceId, visitDate, checkinTime, securityCode, checkinType, checkedInById, checkoutTime, checkedOutBy, checkedOutById | 某人在某一日期的一次出席（`models/Visit.ts`）。`checkinType` 为 `member` / `guest` / `volunteer`（NULL 表示旧版成员），由自助机设置，并供容量/比例门控使用。`checkedInById` 为完成家庭签到的会员人员（参见[谁完成了签到](#who-checked-in)）；读取时会填入一个临时的 `checkedInBy` 显示名称，且从不保存。`checkoutTime` / `checkedOutBy` / `checkedOutById` 由签离操作盖章 |
@@ -94,6 +94,16 @@ B1Admin 通过一个列定义渲染这些字段：`B1Admin/src/attendance/checki
 
 权限：自助机使用 `attendance.checkin` 进行身份验证，该权限恰好授予签到/签离/标签模板相关的接口，外加自助机所需的、无需 `people.view` 的家庭查询（电话/姓名搜索、签到模型中的家庭成员，以及家庭接送人名单）。B1Checkin 的 `SessionHelper.filterChurches` 只会提供账号拥有 `Attendance/Checkin` 或 `Attendance/Edit` 权限的教会。`Checkin` 已不再属于 Everyone（null 角色）的权限（`RoleHelper` 以及迁移脚本 `2026-11-01_remove_everyone_checkin`），因此必须通过真正的角色授予；`attendance.view`/`attendance.edit` 涵盖报表和手动录入；礼拜结构（礼拜、礼拜时间、小组分配）则需要 `services.edit`。成员自助签到（B1App）无需任何权限：任何在本教会拥有已关联人员的已登录用户，都可以调用 `GET`/`POST /attendance/visits/checkin`，服务器会将提交的 `personId` 限制在调用者自己的家庭范围内（否则返回 403——正是这一限制防止了其他家庭的 `securityCode` 被读取）。成员资格即是授权；成员是否能看到该功能，则由教会的 B1App 导航标签页控制。其他签到端点（`code/:code`、`checkout`、`guardians`、`CheckinController`）仍仅限自助机/工作人员使用。
 
+### 受管签到站点 {#managed-check-in-stations}
+
+签到亭通常使用已登录工作人员用户的 JWT 运行。注册后，它将变为**站点**：即 `scopes` 恰好为 `station:self`、`station:manned` 或 `station:checkout`（`Api/src/shared/auth/station.ts`）的 `apiKeys` 记录，以 `b1s_<prefix>.<secret>` 形式的 Bearer 令牌呈现。
+
+- `POST /membership/apiKeys/stations`（`settings.edit`）——`{ name, mode }`（名称 1–60 个字符）创建密钥，并一次性返回 `{ id, name, mode, key }`，同时带有 `Cache-Control: no-store`；若附带 `id`，则重命名或重新设置现有站点密钥的模式。`GET /membership/apiKeys/stations`（`settings.edit`）列出 `{ id, name, mode, lastUsedAt }`；撤销使用常规的 `DELETE /membership/apiKeys/:id`。站点密钥会从 `GET /membership/apiKeys` 中过滤掉，因此不会出现在集成密钥中。
+- `GET /membership/apiKeys/station`——仅可由站点身份调用；返回 `{ id, name, mode, churchId }`。
+- `CustomAuthProvider` 会将 `b1s_` 令牌解析为 `Principal`（`station:` 作用域仅在带有 `b1s_` 前缀时生效，反之亦然），其 `apiName: "B1Station"`，`id` 为密钥 ID，无 `personId`，且仅拥有 `Attendance__Checkin` 权限，同时更新 `lastUsedAt`。登记用户的角色永远不会被继承。随后，`stationAccess(mode, method, path)` 会对精确路由进行允许列表检查，其他请求则以匿名身份通过认证：各模式下均允许的 GET 路由为 `membership/{apiKeys/station, campuses, groups, people/search, people/search/phone, people/ids, people/household/:id}` 以及 `attendance/{services, servicetimes, groupservicetimes, labeltemplates, checkin/settings, visits/availability, visits/code/:code}`；`GET`/`POST attendance/visits/checkin` 和 `POST membership/people/stationGuest` 在签出模式之外允许；`GET attendance/visits/active`、`GET membership/householdPickup/:id` 和 `POST attendance/visits/checkout` 在自助模式之外允许。实时监督台、房间调动、类型更正、发送短信以及其他人员路由始终被拒绝。
+
+在签到亭上，`SessionHelper.enroll()`（管理设置 → **Register station**）会提交当前模式，删除工作人员 JWT，并将 `{ api, church, key, id }` 存入 SecureStore 的 `stationCredentials` 中（从不存入 AsyncStorage；网页版本将其保存在内存中，因此页面重新加载后会丢失）。启动时 `restore()` 优先使用站点凭据，并在收到 401/403 时将其丢弃。注册站点在任何屏幕上运行时，`usePrivacyTimer` 每 15 秒调用一次 `SessionHelper.refreshDevice()`：若模式更改，则清除家庭信息并重置到新的 `home`；收到 401/403（已撤销）则清除会话并返回登录界面。工作人员登录（`SessionHelper.save`）会删除所有已保存的站点凭据。B1Admin 通过 Live Check-in 的 **Stations** 选项卡管理站点。
+
 ## 小组驱动房间路由
 
 系统中的任何地方都没有房间或教室实体。"房间"就是启用了 `trackAttendance` 的会员**小组**，并通过 `groupServiceTimes` 关联到一个或多个礼拜时间。影响自助机行为的小组字段（位于 `Api/src/modules/membership/models/Group.ts`）如下：
@@ -119,7 +129,7 @@ B1Admin 通过一个列定义渲染这些字段：`B1Admin/src/attendance/checki
 
 ### 签到类型 {#check-in-types}
 
-每条到访记录都携带一个 `checkinType`——`member`、`guest` 或 `volunteer`（NULL 表示旧版/成员；迁移脚本 `tools/migrations/attendance/2026-07-03_checkin_type.ts`）。该类型由**自助机端**选择：在展开的成员行上通过 Member / Guest / Volunteer 标签进行选择（`B1Checkin/src/components/MemberServiceTimes.tsx`），并在完成时（`app/checkinComplete.tsx`）盖到每条待定的到访记录上，默认为 `member`。服务器在门控中使用该类型——志愿者计入比例覆盖，而非计入容量；访客则计入 `guestCapacity`。
+每条到访记录都携带一个 `checkinType`——`member`、`guest` 或 `volunteer`（NULL 表示旧版/成员）。该类型由**自助机端**选择：在展开的成员行上通过 Member / Guest / Volunteer 标签进行选择（`B1Checkin/src/components/MemberServiceTimes.tsx`），并在完成时（`app/checkinComplete.tsx`）盖到每条待定的到访记录上，默认为 `member`。服务器在门控中使用该类型——志愿者计入比例覆盖，而非计入容量；访客则计入 `guestCapacity`。
 
 ### 容量与志愿者比例门控 {#capacity-and-volunteer-ratio-gates}
 
@@ -145,37 +155,41 @@ B1Admin 通过一个列定义渲染这些字段：`B1Admin/src/attendance/checki
 
 接送人员是会员实体，按家庭划分：`householdPickupPeople`（`Api/src/modules/membership/models/HouseholdPickupPerson.ts`——householdId、可选的 personId、name、photoUrl、relationship、`status` 为 `trusted` / `notAuthorized`，以及 notes）。其 CRUD 操作包括 `GET /membership/householdpickup/:householdId`（任何已通过身份验证的教会用户均可访问，以便自助机读取），以及受 `people.edit` 控制的 `POST` / `DELETE`。工作人员在人员页面的 **Pickup**（接送）卡片上管理该名单（`B1Admin/src/people/components/PickupPeople.tsx`）——包括照片、关系，以及可信/未授权状态标签。带有 `personId` 的条目还会以 `tel:` 链接形式显示该人员的电话（依次为手机、家庭电话、工作电话，通过 `GET /membership/people/ids` 获取）。
 
-在离场（`B1Checkin/app/checkout.tsx`）时，自助机会加载该家庭的接送人名单：`trusted` 的条目会显示为可点击的接送卡片，与家庭成年人的照片网格并列显示；自由输入的"其他"姓名会与 `notAuthorized` 条目进行模糊匹配（Levenshtein 距离，`src/helpers/PickupMatchHelper.ts`）——一旦匹配，离场将被阻止，并弹出警告面板，同时提供工作人员的 **Override**（覆盖）按钮。覆盖操作会记录在到访记录本身上：它通过常规的 `POST /attendance/visits/checkout` 提交 `checkedOutBy` 为 `"OVERRIDE: {name}"`，因此它会出现在出勤记录和 `attendance.checkout` webhook 中，而不是单独的审计表。
+在签出（`B1Checkin/app/checkout.tsx`）时，签到亭会加载该家庭的接送人名单：`trusted` 条目显示为可点击的接送卡片，与家庭成年人的照片网格并列；自由输入的 "Other" 姓名会与 `notAuthorized` 条目进行模糊匹配（Levenshtein，`src/helpers/PickupMatchHelper.ts`）——一旦匹配，签出将被阻止，并弹出警告面板及工作人员的 **Override** 按钮。覆盖操作会记录在到访记录本身上：它通过常规的 `POST /attendance/visits/checkout` 提交 `checkedOutBy` 为 `"OVERRIDE: {name}"`，服务器会将该值截取为 210 个字符，并附加 ` [station <apiKeyId>]`（站点密钥身份）或 ` [staff <userId>]`，因此它会出现在出勤记录和 `attendance.checkout` webhook 中，而不是单独的审计表。共用站点记录的是站点，而非志愿者。
 
-### 呼叫家长与紧急广播
+### 呼叫家长与紧急广播 {#page-a-parent-and-emergency-broadcast}
 
 `CheckinController`（`Api/src/modules/attendance/controllers/CheckinController.ts`，路由 `/attendance/checkin`）提供两个短信端点：
 
-- `POST /page` —— `{ visitId, message }`：呼叫某个已签到儿童的监护人（自助机离场屏幕，有人值守模式）。
-- `POST /broadcast` —— `{ serviceId, message }`：向某场礼拜所有已签到家庭的成年人发送短信（自助机管理员设置，位于 `B1Checkin/app/adminSettings.tsx` 中一个需要输入 `EMERGENCY` 确认的表单之后）。
+- `POST /page` —— `{ visitId, message }`：呼叫某个已签到儿童的家庭成年人。由 B1Admin 的 **Live Check-in** 调用（名册行上的 **Page parent**，`B1Admin/src/attendance/components/LiveAction.tsx`）。
+- `POST /broadcast` —— `{ serviceId, message }`：向该礼拜有效签到的每个家庭的成年人发送短信。由 Live Check-in 的 **Emergency broadcast** 对话框调用，该对话框要求输入 `SEND` 以确认。两个 B1Admin 按钮在客户端都需要 `attendance.edit`；接口本身仍接受 `attendance.checkin` 用户 JWT，但会拒绝站点密钥。B1Checkin 已不再提供呼叫家长或紧急广播功能。
 
 两者都会通过会员网关解析家庭成年人，然后将投递交给 **`MessagingModuleGateway.sendBulkText`**（`Api/src/shared/modules/MessagingModuleGateway.ts`）——这是通往教会已配置短信服务商（`@churchapps/texting`：TextInChurch、Clearstream 或 MutualMinistry；系统中没有内置的短信发送器）的跨模块入口。网关会记录一行 `sentText` 以及每位收件人的 `deliveryLog` 条目，并将单批次限制为 500 名收件人；如果未配置任何服务商，则返回 `no_provider`，自助机会将其显示为"No SMS provider configured"（未配置短信服务商）。控制器的 `dispatch()` 会对电话号码去重，并跳过没有手机号码或已设置 `optedOut` 的人员，返回 `{ sent, failed, skippedOptedOut, skippedNoPhone }`，以便自助机显示被跳过的内容。
 
 ## 自助机（B1Checkin）
 
-各屏幕是 `B1Checkin/app/` 下的 expo-router 文件；跨屏幕的状态保存在静态的 `CachedData` 类（`src/helpers/CachedData.ts`）中，而非 React 状态。
+各屏幕是 `B1Checkin/app/` 下的 expo-router 文件；跨屏幕的状态保存在静态的 `CachedData` 类（`src/helpers/CachedData.ts`）中，而非 React 状态。除原生平板版本外，签到亭还可导出为静态网页签到亭，用于自托管 API（`B1Checkin/SELFHOST.md`、`scripts/selfhost.sh` + `scripts/serve-selfhost.mjs`，端点从 `EXPO_PUBLIC_API_ROOT` 等变量中写入）。网页版本无法驱动标签打印机，会以二维码而非嵌入页面显示访客登记，并且只将已注册站点的密钥保存在内存中。
 
 ```
 index（启动/自动登录）→ selectChurch → services ──▶ lookup ──▶ household ──▶ checkinComplete
                                           │             │  ▲         │ │            │
              加载 serviceTimes、groups、  │             │  └─────────┘ └▶ addGuest  └▶ 打印标签，
-             groupServiceTimes、          │             └▶ checkout（有人值守）          自动返回
+             groupServiceTimes,           │             └▶ checkout (manned/checkout) auto-return
              labelTemplates               │                                            至 lookup
 ```
 
 1. **查找**（`app/lookup.tsx`）—— 按电话（`GET /membership/people/search/phone?number=`，后四位或完整号码）或按姓名（`GET /membership/people/search?term=`）搜索。同一搜索还会实时运行：在满足搜索按钮的最低要求（4 位数字 / 2 个字母）后，于最后一次按键 400 毫秒后触发，并通过序号计数器丢弃过期的响应。选中某个匹配项后，会加载家庭（`GET /membership/people/household/{householdId}`），剔除 `membershipStatus` 为 `Deceased`（已故）的成员（未活跃的成员会保留），计算 `checkedInById`（参见[谁完成了签到](#who-checked-in)），并加载已有的到访记录（`GET /attendance/visits/checkin`），以上周的选择预填 `pendingVisits`。B1App 自助签到在 `CheckinPage.tsx` 中应用相同的 `Deceased` 过滤。
 2. **家庭核对**（`app/household.tsx`、`src/components/MemberList.tsx`）—— 首先，`src/components/CheckinAnnouncement.tsx` 会在不可关闭的面板中显示教会的签到公告，面板带有 OK 按钮（仅当文字非空白时）。该文字是私密的 `checkinAnnouncement` 设置（最多 500 个字符，在 B1Admin 的 Mobile > B1 CheckIn 页面中由 `src/mobile/CheckinAnnouncementEdit.tsx` 编辑，并通过 `POST /membership/settings` 保存），自助机在选择礼拜时（`app/services.tsx`）从 `GET /attendance/checkin/settings` 读取，并缓存于 `CachedData.checkinAnnouncement`。`AnnouncementHelper` 会记住已确认的家庭数组；由于查询每次都会为一个家庭加载新的数组，因此从添加访客或更换房间返回时不会重新显示，但下一个家庭会显示。它以普通的 `<Text>` 渲染，且不记录任何内容。其下方，每个成员行会显示已签到标记、过敏/`nametagNotes` 标记，以及其当前的房间标签。展开某个成员即可列出每个礼拜时间，并提供房间按钮以及 Member / Guest / Volunteer 签到类型标签（`MemberServiceTimes.tsx`）。签到类型标签的默认值来自 `VisitHelper.getDefaultCheckinType()`：刚添加的访客为 `guest`；若该人员在此礼拜的上一次到访（来自 `GET /visits/checkin`）是志愿者到访，则为 `volunteer`；否则为 `member`。访客身份绝不会被沿用。`checkinComplete.tsx` 在盖章时使用相同的默认值。在每个礼拜时间名称下方，`ServiceTimeHelper.getGroupSummary()` 会显示该时间提供的小组（`serviceTime.groups` 的名称，去除空白、不区分大小写去重，并以逗号连接）；如果该礼拜时间没有任何小组，则不显示任何内容。
-3. **小组分配**（`app/selectGroup.tsx`）—— 根据 `serviceTime.groups` 构建的分类树，符合年龄/年级的房间会被高亮显示，不符合的房间会被淡化，并需要工作人员确认（参见[年龄/年级资格](#agegrade-eligibility-kiosk-side)）；选择房间会在该人员的待定到访记录中写入一条 `{ session: { serviceTimeId, groupId } }` 形式的 visitSession（`src/helpers/VisitSessionHelper.ts`）。选择"None"（无）则会清除。
+3. **小组分配**（`app/selectGroup.tsx`）—— 根据 `serviceTime.groups` 构建的分类树。每个房间会根据 `GET /attendance/visits/availability?serviceId=` 显示 **Open**（开放）/**Full**（已满）或 **Closed**（已关闭）标签，每 30 秒轮询一次，并覆盖缓存的 `checkinClosed`；符合年龄/年级的房间会被高亮显示，不符合的房间会被淡化，并需要工作人员确认（参见[年龄/年级资格](#agegrade-eligibility-kiosk-side)）；选择房间会在该人员的待定到访记录中写入一条 `{ session: { serviceTimeId, groupId } }` 形式的 visitSession（`src/helpers/VisitSessionHelper.ts`）。选择 "None"（无）则会清除。
 4. **完成**（`app/checkinComplete.tsx`）—— 以 `pendingVisits`（每条都盖有其 `checkinType` 和 `checkedInById`）调用 `POST /attendance/visits/checkin`，如果配置了打印机则打印标签，然后自动返回 lookup。若返回 `409` 的容量或 `notOpen` 响应，会显示相关房间及原因（已满/已关闭，或签到未开放）；比例警告则会提供工作人员确认选项，确认后携带 `acknowledgeWarnings=true` 重新提交。
 
-**离场**屏幕（`app/checkout.tsx`）通过一个自动聚焦的输入框接受 4 位安全码——因此 USB/蓝牙键盘模拟的条码扫描枪无需摄像头即可使用——或使用同一字符集的屏幕键盘，输入满 4 位后自动提交。**扫描**按钮会打开一个面板，其中包含共享的 `src/components/CodeScanner.tsx` 摄像头（默认使用后置摄像头，支持 QR、Code 128 和 Code 39），因此没有键盘扫描枪的站点也能读取接送标签；扫描到的安全码会进入与手动输入相同的 `handleCode()` 处理路径。它会查询安全码，并将家庭的**可信接送人**以可点击卡片的形式展示，同时还有家庭成年人的照片网格（以及一个"其他"自由文本选项，该选项会与未授权姓名进行模糊检查——参见[可信接送与未授权接送](#trusted-and-not-authorized-pickup)），然后以选择人员的姓名/ID 调用 `POST /attendance/visits/checkout`。**按姓名搜索**按钮会将键盘替换为 `src/components/HouseholdSearch.tsx`（默认按姓氏，可通过 **Use phone number**（使用电话号码）切换为电话）；选中某人后会加载家庭，并以该家庭所有成员的 ID 调用 `GET /attendance/visits/active?peopleIds=`，进入同样的接送视图。无论哪种方式，都会以复选框形式显示正在被接走的儿童（默认全选；`selectedPersonIds` 会过滤提交的 `visitIds`，未选中任何人时接送按钮会被禁用）。在有人值守模式下，该屏幕还提供 **Page a parent**（呼叫家长，`POST /attendance/checkin/page`）以及**安全标签重新打印**功能——`reprint()` 会使用 `LabelHelper.getAllLabelsFor(...)` 重建该家庭的标签，并将其交给与签到相同的 `PrintUI` 流程。
+**离场**屏幕（`app/checkout.tsx`）通过一个自动聚焦的输入框接受 4 位安全码——因此 USB/蓝牙键盘模拟的条码扫描枪无需摄像头即可使用——或使用同一字符集的屏幕键盘，输入满 4 位后自动提交。**扫描**按钮会打开一个面板，其中包含共享的 `src/components/CodeScanner.tsx` 摄像头（朝向 `CachedData.camera`，支持 QR、Code 128 和 Code 39），因此没有键盘扫描枪的站点也能读取接送标签；扫描到的安全码会进入与手动输入相同的 `handleCode()` 处理路径。**按姓名搜索**按钮会将键盘替换为 `src/components/HouseholdSearch.tsx`（默认按姓氏，可通过 **Use phone number**（使用电话号码）切换为电话）；选中某人后会加载家庭，并以该家庭所有成员的 ID 调用 `GET /attendance/visits/active?peopleIds=`，进入同样的接送视图。无论哪种方式，都会以复选框形式显示正在被接走的儿童（默认全选；`selectedPersonIds` 会过滤提交的 `visitIds`，未选中任何人时接送按钮会被禁用），并将家庭的**可信接送人**以可点击卡片的形式展示，同时还有家庭成年人的照片网格（以及一个 "Other" 自由文本选项，该选项会与未授权姓名进行模糊检查——参见[可信接送与未授权接送](#trusted-and-not-authorized-pickup)），然后以选择人员的姓名/ID 调用 `POST /attendance/visits/checkout`。点击某位接送人会打开 **Confirm pickup**（确认接送）面板（`src/hooks/usePickupReview.ts`），列出所选儿童和接送人；只有点击 **Confirm checkout**（确认签出）才会提交，提交受锁定引用保护，成功后导航重置到 `CachedData.home`。该屏幕还可为**所选**儿童重新打印安全标签——`src/hooks/useReprint.ts` 会使用 `LabelHelper.getAllLabelsFor(...)` 重建其标签，并交给与签到相同的 `PrintUI` 流程。自助签到站点在 `/checkout` 上不显示任何内容。呼叫家长功能已移至 B1Admin（参见[呼叫家长与紧急广播](#page-a-parent-and-emergency-broadcast)）。
 
-站点模式通过 AsyncStorage 标志 `@StationMode`（`"self"` 或 `"manned"`，在 `app/adminSettings.tsx` 中切换）设置。第二个按平板保存的标志 `@StartOnScanner`（`CachedData.startOnScanner`）会使查询屏幕挂载时导航至 `/scan`，之后 `scan.tsx` 在每次打印后会停留在摄像头画面，而不是返回查询界面。有人值守模式会在 lookup 屏幕上增加离场入口，并在家庭屏幕中增加逐个成员的资料编辑功能（`POST /membership/people`）。自助机内置了安全加固措施：可选的 PIN 码（`app/setPin.tsx`、`src/components/PinEntryModal.tsx`）用于保护管理员和打印机屏幕；管理员屏幕仅能通过快速连续点击标题栏标志 7 次打开；另外，空闲时的吸引屏幕（`src/hooks/useInactivityTimer.ts`）会在家庭之间接管屏幕。
+站点性质为 `CachedData.stationMode`——`"self"`（**Self Check-in**，自助签到）、`"manned"`（**Assisted Check-in**，协助签到）或 `"checkout"`（**Checkout**，签出）——通过 `app/adminSettings.tsx` 中的单选行选择，并保存到 AsyncStorage 的 `@StationMode` 中（在已注册站点上则从 `GET /membership/apiKeys/station` 获取；参见[受管签到站点](#managed-check-in-stations)）。在签出模式下，`CachedData.home` 为 `/checkout`，否则为 `/lookup`；`app/services.tsx`、签出后、**Back to Kiosk** 以及隐私计时器都会将导航重置到该页面。签出模式会跳过服务界面上"所有礼拜时间均已关闭"的拦截，并且从不自动打开扫描器。协助模式在查询界面上增加签出入口，在家庭界面上增加逐个成员的资料编辑（`POST /membership/people`，在已注册站点上隐藏），以及离线**到达名单**（见下文）。`src/hooks/usePrivacyTimer.ts` 由共享的 `Screen` 组件挂载，会将不属于当前模式的路由退回到 `home`；在家庭相关屏幕（`/lookup`、`/household`、`/checkout`、`/selectGroup`、`/addGuest`、`/guestRegister`、`/scan`、`/checkinComplete`）上，若 120 秒内无触摸，则清除 `CachedData.clearFamily()` 并重置到 `home`，并在最后 15 秒显示 "Still here?" 倒计时。`clearFamily()` 还会递增 `CachedData.familyVersion`，查询和签出在每次 await 之后都会对其进行比较，因此迟到的响应无法重新填充已清除的家庭信息。第二个按平板保存的标志 `@StartOnScanner`（`CachedData.startOnScanner`）会使查询界面挂载时导航至 `/scan`，之后 `scan.tsx` 在每次打印后会停留在摄像头画面，而不是返回查询界面；`@Camera`（`CachedData.camera`，默认为 `front`）设置每个 `CodeScanner` 的初始朝向。内置的签到亭加固措施：只要未存储 PIN 码，服务界面之前就必须先设置 PIN（`app/setPin.tsx`、`src/components/PinEntryModal.tsx`）（教会选择和启动都会路由到 `/setPin`），并用于保护管理员和打印机界面；选择教会后，管理员界面仅能通过快速连续点击标题栏标志 7 次打开；空闲的吸引屏幕（`src/hooks/useInactivityTimer.ts`）会在家庭之间接管查询界面。`app/diagnostics.tsx`（**Station diagnostics**）会探测 `GET /membership/settings/public/:churchId` 和 `GET /attendance/services`，预览摄像头，并打印测试标签。
+
+**服务器确认与打印恢复。** `app/checkinComplete.tsx` 会显示 "Confirming check-in…"（正在确认签到…），直到 `POST /attendance/visits/checkin` 返回非空的 `securityCode`；只有这时才会显示成功并开始打印。非门禁失败会显示 "Check-in unconfirmed"（签到未确认）并返回查询界面，且不打印；防重入引用可阻止重复提交。若标签批次打印失败（`PrintUI` 报告错误或 15 秒渲染超时），则会打开 `PrintRecovery`（"Labels need attention"，标签需要处理），提供 **Retry printing**（重新打印，重新发送整个批次）或 **Continue without printing**（不打印并继续）；网页版本因无法打印，会直接进入该面板。页眉显示状态指示（`src/components/Header.tsx`）：上次打印结果，或在主屏幕上每 60 秒执行一次 `PrinterHelper.scan()`，检查已保存的 IP 是否仍可被发现。
+
+**离线到达。** 在协助模式下，查询界面会显示 `src/components/WaitingList.tsx`（**Arrival list**，到达名单），它每 30 秒探测一次 `GET /membership/settings/public/:churchId`，以显示离线/已连接状态。工作人员保存到达家庭电话号码的后四位；`src/helpers/Arrivals.ts` 最多保留 50 条记录，保留两小时，并按 `[api url, staff/station id, church, service]` 划分范围（`SessionHelper.arrivalScope`，仅当站点处于协助模式且 JWT 未过期时才非空），通过 Promise 链以及网页端的 `navigator.locks` 进行串行化；`ArrivalStore` 将其保存在 SecureStore（原生端），或在浏览器中（`ArrivalStore.web.ts`）以 AES 加密存入 IndexedDB，密钥不可导出。**Look up** 会重新运行一次普通的电话搜索；任何内容都不会重新回放到服务器。`app/services.tsx` 会为每场服务显示 "Resume waiting list (n)"（继续等候名单，附数量，通过 `arrivalCounts`）；`SessionHelper.clear()` 在该账户退出登录时调用 `forgetArrivals`。
 
 ## 自助签到（B1App）
 
@@ -187,6 +201,7 @@ index（启动/自动登录）→ selectChurch → services ──▶ lookup ─
 
 ## 管理端出勤（B1Admin）
 
+- **Live Check-in**（实时签到）— `AttendancePage.tsx` 的 `live` 视图（`src/attendance/components/LiveCheckin.tsx`，数据来自 `src/attendance/live.ts`）每 15 秒轮询一次 `GET /attendance/visits/station?serviceId=`，并通过 `GET /membership/people/ids` 每批 100 个解析姓名。标签页包括：**Rooms**（房间，每个房间的 `total`/`capacity`、志愿者，以及根据 `minVolunteers`/`volunteerRatio` 计算的 `staffNeeded()` 缺口）、**Recent families**（最近家庭，按 `householdId` 分组的有效到访）、**Pickup history**（接送历史，已签出的到访，任意 `date`）、**Evacuation roster**（疏散名册，有效人员，可冻结且仅供打印的 CSS），以及 **Stations**（站点，`StationManager.tsx`，仅 `settings.edit` 可见）。`LiveAction.tsx` 中的行操作会调用 `POST /attendance/checkin/page`、`/attendance/visits/move` 和 `/attendance/visits/correct`；页眉按钮则调用 `/attendance/checkin/broadcast`。该视图需要 `people.view` 以及 `attendance.view` 或 `attendance.edit`；操作需要 `attendance.edit`。
 - **设置** —— `/attendance`（`B1Admin/src/attendance/AttendancePage.tsx`）渲染结构树，并创建礼拜（`ServiceEdit.tsx`）和礼拜时间（`ServiceTimeEdit.tsx`）。校区数据通过 `useCampuses()` 钩子从会员模块获取。
 - **手动出勤**位于小组一侧，而非出勤板块：`B1Admin/src/groups/components/GroupSessionsTab.tsx` 创建场次（`POST /attendance/sessions`；添加时，`SessionEdit.tsx` 可以为与所选礼拜时间共享的每个其他小组各创建一个场次，并跳过在该日期已有场次的小组），并通过 `POST /attendance/visitsessions/log` 标记人员出席，该接口会为该人员和场次查找或创建到访记录。小组负责人无需 `attendance.edit` 权限即可为自己的小组录入出勤——控制器会检查 `au.leaderGroupIds`。
 - **报表**——出勤趋势和小组出勤是服务器端定义的报表（`B1Admin/src/components/reporting/ReportWithFilter.tsx` 对接 ReportingApi；定义位于 `Api/reports/*.json`）。两者都接受 `startDate`/`endDate`（结束日期包含在内）；趋势报表默认为一年前至今，并增加一个每周的 `sessionDates` 列；屏幕上的小组出勤树包含每条到访记录的 `checkinTime` 以及人员的 `membershipStatus`。小组出勤的 CSV 来自配套的 `groupAttendanceDownload` 报表，由 `GroupAttendanceDownloadHelper` 透视为每位小组成员或已签到参与者一行（`groupMembers` 与到访记录中 `personId` 的并集，每个小组每人一次），每个带日期的场次一列（标记出席/缺席），并为重复的场次名称编号（` #2`），以免一列覆盖另一列；个人历史记录则通过 `GET /attendance/attendancerecords?personId=` 获取（`B1Admin/src/people/components/PersonAttendance.tsx`）。
@@ -210,13 +225,13 @@ index（启动/自动登录）→ selectChurch → services ──▶ lookup ─
 | Brother | `BrotherProvider.kt`（Brother 打印 SDK） | `BrotherProvider.swift`（`BRLMPrinterKit.xcframework`） | QL 系列网络打印机（QL-800/810W/820NWB/1100/1110NWB 等），模切 29×90 标签，为推荐的默认选项 |
 | Zebra | `ZebraProvider.kt`（Link-OS SDK） | `ZebraProvider.swift` + `ZebraBridge` | 网络发现 + 通过 TCP 进行 ZPL 图像打印 |
 
-打印机选择位于 `app/printers.tsx`（网络扫描返回 `brand~model~ip` 格式的条目；**Enter IP address**（输入 IP 地址）面板可从固定的 `MANUAL_MODELS` 列表中手动添加一台打印机（带有 IPv4 验证），已保存的手动打印机会在每次扫描后重新加入列表；所选项持久化到 AsyncStorage），`src/helpers/PrinterLog.ts` 保存一份设备端诊断日志，并通过自助机页眉中的实时状态指示点展示。
+打印机选择位于 `app/printers.tsx`（网络扫描返回 `brand~model~ip` 格式的条目；**Enter IP address**（输入 IP 地址）面板可从固定的 `MANUAL_MODELS` 列表中手动添加一台打印机，并带有 IPv4 验证；已保存的手动打印机会在每次扫描后重新加入列表；所选项持久化到 AsyncStorage），`src/helpers/PrinterLog.ts` 保存一份设备端诊断日志，并在打印机设置中展示；签到亭页眉另有独立的打印机状态标签（见上文）。
 
 ## 访客登记
 
 有两种途径可以在签到过程中创建人员：
 
-- **在自助机上** —— 家庭屏幕上的"Add guest"（添加访客）会打开 `B1Checkin/app/addGuest.tsx`，它首先通过 `GET /membership/people/search?term=` 搜索是否有现存的非会员匹配项，若没有，则通过 `POST /membership/people` 创建一个人员，并关联到当前家庭（若填写了可选的电子邮件字段，则一并保存 `contactInfo.email`；匹配到的记录不会被更新）。之后，该访客会像普通成员一样进行小组分配。
+- **在签到亭上** —— 家庭界面上的 "Add guest"（添加访客）会打开 `B1Checkin/app/addGuest.tsx`，它首先通过 `GET /membership/people/search?term=` 搜索是否有现存的非会员匹配项；若没有，则通过 `POST /membership/people` 创建一个人员（在已注册站点上则使用 `POST /membership/people/stationGuest`，它只能在现有家庭中创建人员），并关联到当前家庭（若填写了可选的电子邮件字段，则一并保存 `contactInfo.email`；匹配到的记录不会被更新）。之后，该访客会像普通成员一样进行小组分配。
 - **通过二维码自助登记** —— 当教会设置 `enableQRGuestRegistration` 开启时（在 B1Admin 的签到设置中配置，并通过 `GET /membership/settings/public/{churchId}` 读取），自助机的 lookup 屏幕会显示一个二维码，链接到 `https://{subdomain}.b1.church/guest-register?serviceId=`。该 B1App 页面（`src/app/[sdSlug]/(public)/guest-register/page.tsx`）允许前来的家庭通过匿名的 `POST /membership/people/guest-register` 端点，在自己的手机上完成登记，从而保持自助机队伍的顺畅。二维码面板上还有一个 **Register here**（在此登记）按钮，它会在自助机上以无痕模式、禁用缓存的 `WebView` 打开同一页面（`app/guestRegister.tsx`）；`src/helpers/GuestRegisterHelper.ts` 为二维码和 WebView 构建 URL，并阻止导航至 `https://{subdomain}.b1.church/guest-register` 之外的地址。点击 **Done**（完成）、返回，或 120 秒无操作（表单输入会从 WebView 中转发为活动信号）后，屏幕会返回 lookup，并卸载 WebView，以确保一个家庭的输入内容不会泄露给下一个家庭。
 
 二维码登记由 B1Admin 的 **QR Guest Registration**（二维码访客登记）卡片（`src/mobile/CheckInPage.tsx`）保存的教会设置驱动：

@@ -57,7 +57,7 @@ Maaari kang magdagdag ng mga kanta nang direkta mula sa iyong [Songs](./songs.md
 
 ### Pagkopya mula sa Nakaraang Plan
 
-Para gamitin muli ang order of service na nagawa mo na, i-click ang **Copy from Previous Plan** sa pahinang **Order of Service**, pumili ng isa sa mga naunang plan sa parehong ministry, at i-click ang **Copy**. Ang mga seksyon at item nito ay idinadagdag pagkatapos ng anumang mayroon na ang plan na ito; hindi nagbabago ang naunang plan.
+Para gamitin muli ang order of service na nagawa mo na, i-click ang **Copy from Previous Plan** sa pahinang **Order of Service**, pumili ng isa sa mga naunang plan sa parehong ministry, at i-click ang **Copy**. Bago ka mag-copy, inililista ng dialog ang mga seksyon at item ng naunang plan para masuri mo kung tama ang napili mo. Ang position at service time ay dinadala lamang kapag eksaktong tumutugma ang pangalan nito sa isang position o service time sa planong ito; ang mga hindi tumutugma ay nakalista sa kulay kahel sa ilalim ng **Unmatched**, at kailangan mo itong itakda nang mano-mano sa mga kinopyang item. Idinadagdag ang mga seksyon at item nito pagkatapos ng anumang mayroon na ang planong ito; hindi nagbabago ang naunang plan.
 
 ### Pag-import ng Maraming Item mula sa External Provider {#importing-multiple-items-from-an-external-provider}
 
@@ -112,6 +112,19 @@ I-click ang **Close** para bumalik sa order of service. Ito rin ang view na maku
 
 I-drag ang mga item sa handle sa kaliwa ng bawat row para baguhin ang pagkakasunod-sunod -- i-drop sa asul na linya kung saan mo gustong pumunta ang item, o sa header ng seksyon para ilipat ito sa loob ng seksyong iyon. Ang pagkakasunod-sunod na nakikita sa screen ang siyang susundin ng iyong team habang nagseserbisyo.
 
+Kung may nailipat o nabago kang hindi sinasadya, i-click ang **Undo** sa tabi ng heading na **Order of Service** para ibalik ang order sa dating ayos bago ang huli mong pagbabago. Kung may ibang nagbago sa parehong item habang bukas ang pahina mo, ipinapakita ng B1 ang "This item changed. Review the refreshed order before editing." at nire-reload ang order sa halip na i-overwrite ang pagbabago nila.
+
+### Mabilis na Pag-edit {#quick-edit}
+
+Para gumawa ng maliliit na pagbabago nang hindi binubuksan ang buong edit dialog, i-click ang haba ng item (nakasalungguhit na may tuldok sa kanan ng row). May magbubukas na bar sa ilalim ng item na may:
+
+- **Minutes** at **Seconds** -- ang haba ng item.
+- **Default position** -- ang [position na naka-link sa item](#linking-an-item-to-a-position), o **—** kung wala.
+- **Key** -- para sa kanta, lumipat sa ibang key ng parehong arrangement.
+- **Insert below**, **Move up**, at **Move down** -- magdagdag ng item sa ilalim nito, o ilipat ito nang isang puwesto nang hindi dina-drag (kapaki-pakinabang sa telepono).
+
+I-click ang **Save** para panatilihin ang mga pagbabago, o **Cancel** (o pindutin ang Esc) para isara ang bar.
+
 ## Pag-edit ng Seksyon ng Aralin {#editing-a-lesson-section}
 
 Ang mga seksyon ng aralin at curriculum (halimbawa, "Large Group" o "Engage 1") ay naglalaman ng sarili nilang linya ng script, slide, at video. Para baguhin ang laman nito, i-click ang seksyon sa service order. Bubukas ang seksyon at ipapakita ang lahat ng nasa loob nito: ang mga linyang binibigkas at mga tagubilin ay lalabas bilang buong teksto na may markang **Say**, **Do**, o **Note**, at ang mga slide o video ay lalabas na may thumbnail.
@@ -130,6 +143,7 @@ Ang mga volunteer na naitalaga sa isang item ay lumalabas sa tabi nito sa servic
 
 Ipinapakita ng bawat item at seksyon kung gaano katagal ito at kung kailan ito magsisimula:
 
+- Sa tabi ng heading na **Order of Service**, ipinapakita ng B1 ang kabuuang haba ng order at, para sa piniling service time, ang oras na **Ends at**. Kapag may end time ang service time, makikita mo rin kung gaano pa karaming oras ang **remaining** o, sa pula, kung gaano kalayo ang lampas ng order (**over**).
 - Kung may service times ang plan, may lalabas na listahang **Viewing as** sa itaas ng order of service. Kapag may napiling service time (ang una ang awtomatikong napili para sa iyo), ipinapakita ng kaliwang rail ang aktwal na **clock time** kung kailan magsisimula ang bawat item sa serbisyong iyon (halimbawa, 9:14 AM). Piliin ang **Run Times** para makita ang lumipas na oras mula sa simula ng serbisyo, na siya ring ipinapakita ng rail kapag walang service times ang plan.
 - Ang mga header ng seksyon ay nagbubuod ng kabuuang oras ng lahat ng nasa loob nito.
 - Ang mga kanta at custom na item ay nabibilang sa iskedyul na ito kapag inilagay mo ang **Minutes**/**Seconds** sa edit screen ng item.
@@ -168,7 +182,7 @@ Kung may higit sa isang service time ang iyong plan (halimbawa, serbisyong 8 a.m
 4. Alisan ng check ang anumang serbisyo kung saan dapat laktawan ang item.
 5. I-click ang **Save**.
 
-Bilang default, kasama ang bawat item sa bawat serbisyo. Kapag nag-print ka ng plan, may sariling time column ang bawat serbisyo, at ang item na hindi kasama sa isang serbisyo ay nagpapakita ng dash sa column na iyon sa halip na oras ng simula.
+Bilang default, kasama ang bawat item sa bawat serbisyo. Ang item na hindi kasama sa ilang serbisyo ay nagpapakita ng chip sa row nito, gaya ng **9:00 AM only**, o **Excluded from all services** kung walang naka-check na box, at nilalaktawan ito ng running time ng bawat serbisyo. Kapag nag-print ka ng plan, may sariling time column ang bawat serbisyo, at ang item na hindi kasama sa isang serbisyo ay nagpapakita ng dash sa column na iyon sa halip na oras ng simula.
 
 :::tip
 Lalabas lamang ang seksyong **Include in Services** kapag may higit sa isang service time ang plan. Kung isa lang ang nakikita mong serbisyo, i-click muna ang **Add time** sa ilalim ng **Times** sa plan page para magdagdag ng karagdagang serbisyo.

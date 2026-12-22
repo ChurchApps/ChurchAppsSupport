@@ -36,7 +36,7 @@ ChurchApps gestisce le donazioni con un modello a binario di gateway: la chiesa 
 └─────────────────────┬───────────────────────┘
                       │  salva donations + fundDonations — deduplica tramite eventLogs / transactionId
                       ▼
-                MySQL (schema giving)
+        SQLite (giving tables, church file)
 ```
 
 Tre principi valgono per l'intero stack:
@@ -109,7 +109,7 @@ Un amministratore salva le credenziali del gateway tramite `POST /giving/gateway
 
 ## Modello dei dati
 
-Lo schema giving (`Api/src/modules/giving/db/DatabaseTypes.ts`, modelli in `models/`) è uno schema MySQL acceduto tramite Kysely:
+Lo schema giving (`Api/src/modules/giving/db/DatabaseTypes.ts`, modelli in `models/`) è archiviato nel file SQLite di ogni chiesa e acceduto tramite Kysely (vedi [Database](../api/database.md)):
 
 | Tabella | Ruolo |
 |-------|------|
@@ -184,7 +184,7 @@ I pagamenti regolati e le variazioni di stato degli abbonamenti arrivano su `POS
 
 Una donazione `failed` è l'unità di lavoro per il recupero. `GET /giving/donations/failed` le elenca con il messaggio di errore più recente del gateway da `eventLogs` e un flag `canRetry` dalle capacità del gateway; `POST /giving/donate/retry/:donationId` chiama il `retryFailedPayment` del provider (Stripe salda la fattura aperta), e il webhook risultante promuove la riga a `complete` attraverso il normale percorso di deduplica. Le email di sollecito vanno al donatore dal gestore del webhook il giorno 0, poi da `DunningHelper.run` nel timer di mezzanotte (collegato sia in `lambda/timer-handler.ts` sia in `RailwayCron.ts`) a 3 e 7 giorni; ogni invio viene registrato in `eventLogs` come `provider: "dunning"`, `providerId: "<donationId>:<day>"`, così una nuova esecuzione non invia mai due volte la stessa email. Quando Stripe rinuncia e annulla l'abbonamento (`customer.subscription.deleted` con `cancellation_details.reason: "payment_failed"`), `DunningHelper.notifyCanceled` invia al donatore una sola email (`providerId: "<subscriptionId>:canceled"`); le disdette avviate dal donatore o dall'amministratore restano silenziose. Stripe non aggiunge mai eventi a un endpoint esistente: dopo aver modificato `StripeHelper.webhookEvents`, è necessario salvare di nuovo il gateway oppure eseguire `tools/manual/stripe-webhook-events.ts` (simulazione per impostazione predefinita, `--apply` per scrivere) in produzione.
 
-I provider con `logsDonationsImmediately` (PayPal, Kingdom Funding, Paystack) hanno gli addebiti registrati dalla risposta di `/charge` (non serve un giro di webhook nel percorso felice), mentre Stripe si basa su `payment_intent.succeeded` / `invoice.paid` e su `payment_intent.processing` per l'ACH. La gestione delle commissioni (`POST /giving/donate/fee`, il flag del gateway `payFees` e il `calculateFees` di ciascun provider) calcola il ricarico "copri le commissioni" dal lato del donatore -- B1 non prende alcuna quota della piattaforma, quindi non viene mai aggiunta alcuna commissione applicativa.
+I provider con `logsDonationsImmediately` (PayPal, Kingdom Funding, Paystack) hanno gli addebiti registrati dalla risposta di `/charge` (non serve un giro di webhook nel percorso felice), mentre Stripe si basa su `payment_intent.succeeded` / `invoice.paid` e su `payment_intent.processing` per l'ACH. La gestione delle commissioni (`POST /giving/donate/fee`, il flag del gateway `payFees` e il `calculateFees` di ciascun provider) calcola il ricarico "copri le commissioni" dal lato del donatore -- B1 non prende alcuna quota della piattaforma, quindi non viene mai aggiunta alcuna commissione applicativa. Il `type` della richiesta di commissione sceglie il set di tariffe: `type: "ach"` fa passare `paymentType: "bank"` da `DonateController.calculateFee` a `GatewayService.calculateFees`, mentre qualsiasi altro valore passa `"card"`. Il percorso bancario di Stripe usa `flatRateACH` (una percentuale) limitata da `hardLimitACH`; quello di Kingdom Funding usa `flatRateKFACH` / `transFeeKFACH`, ciascuno dei quali ricade su `flatRateKF` / `transFeeKF` quando non è impostato o è vuoto (`0` è un valore reale). I moduli di Stripe, Kingdom Funding e dei membri (`MultiGatewayDonationForm`) inviano `type: "ach"` per le donazioni bancarie, e il modulo ospite di Kingdom Funding richiede di nuovo la commissione quando il donatore passa da Carta a Banca o viceversa.
 
 :::info
 I percorsi di addebito e di webhook scrivono le stesse righe `donations` / `fundDonations`. Il `transactionId` è la chiave di unione che evita che un log di addebito ottimistico e il suo webhook successivo producano due donazioni per la stessa offerta.

@@ -22,7 +22,7 @@ ChurchApps लगभग 20 स्वतंत्र रिपॉज़िटर�
 │  B1Admin    staff dashboard    │   HTTPS    │   membership    attendance    content        │
 │  B1App      member portal +    │ ─────────▶ │   giving        messaging     doing          │
 │             church websites    │            │                                              │
-│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   one MySQL database per module (6 total)    │
+│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   SQLite: shared directory + file per church │
 │                                │            └──────────────────────────────────────────────┘
 │  FreePlay   TV content player  │            ┌──────────────────────────────────────────────┐
 └───────────────┬────────────────┘            │  LessonsApi — Lessons.church backend         │
@@ -34,7 +34,7 @@ ChurchApps लगभग 20 स्वतंत्र रिपॉज़िटर�
 
 इस सेक्शन में दस्तावेज़ीकृत हर चीज़ को आकार देने वाले दो संरचनात्मक नियम:
 
-1. **मॉड्यूल अलग-थलग हैं।** हर Api मॉड्यूल अपना डेटाबेस और अपनी टेबल रखता है। अन्य मॉड्यूल और ऐप्स उसके डेटा तक केवल उसके REST एंडपॉइंट्स के ज़रिए पहुँचते हैं। देखें [मॉड्यूल संरचना](../api/module-structure.md)।
+1. **मॉड्यूल अलग-थलग हैं।** हर Api मॉड्यूल अपनी तालिकाओं का स्वामी है; अन्य मॉड्यूल और ऐप्स उसके डेटा तक केवल उसके REST एंडपॉइंट्स के ज़रिए पहुँचते हैं। देखें [मॉड्यूल संरचना](../api/module-structure.md)।
 2. **साझा कोड npm पैकेज के रूप में आता है।** ऐप्स एक-दूसरे का सोर्स कोड इम्पोर्ट नहीं करते। जो भी दोबारा उपयोग होता है, वह `@churchapps/helpers`, `@churchapps/apphelper` या `@churchapps/apihelper` के ज़रिए रिपो की सीमाएँ पार करता है। देखें [साझा लाइब्रेरी](../shared-libraries/index.md)।
 
 ## सिस्टम मैप

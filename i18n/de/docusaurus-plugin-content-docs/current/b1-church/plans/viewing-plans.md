@@ -50,7 +50,7 @@ Deine Gemeinde kann dir **Erinnerungen** vor den Gottesdiensten schicken, für d
 
 ## Mehrere Anfragen auf einmal annehmen
 
-Wartet mehr als eine Einteilung unter **Braucht deine Antwort**, erscheint oben in diesem Abschnitt ein Link **Alle annehmen**. Tippe darauf, um jede wartende Anfrage in einem Schritt anzunehmen. Kann eine davon nicht angenommen werden, bleibt sie mit einem Hinweis wie „2 von 3 angenommen. Die übrigen brauchen noch deine Antwort; versuche es erneut.“ in der Liste.
+Wartet mehr als eine Einteilung unter **Braucht deine Antwort**, erscheint oben in diesem Abschnitt ein Link **Alle annehmen**. Tippe darauf, um jede wartende Anfrage in einem Schritt anzunehmen. Vor dem Annehmen prüft B1 jede Anfrage anhand deines Terminkalenders und überspringt alle, die an einem Tag liegen, den du gesperrt hast, nach der Anmeldefrist des Plans liegen oder zur selben Zeit wie etwas stattfinden, das du bereits angenommen hast (einschließlich einer anderen Anfrage, die im selben Schritt angenommen wurde). Übersprungene Anfragen bleiben mit einem Hinweis wie „2 von 3 angenommen. Prüfe die übrigen Anfragen einzeln.“ in der Liste, gefolgt von einer Zeile pro Anfrage mit dem Grund (**Gesperrt**, **Die Anmeldefrist ist abgelaufen.** oder **Überschneidet sich mit einer anderen Einteilung**). Kann B1 deinen Terminkalender nicht prüfen, wird nichts angenommen, und du siehst „Terminkalender kann nicht geprüft werden. Bitte versuche es erneut.“
 
 ## Planungspräferenzen {#scheduling-preferences}
 
@@ -108,7 +108,7 @@ Gibst du einen Grund an, wird er in die Benachrichtigung aufgenommen, die deine 
 
 ## Einen abgelehnten Einsatz annehmen {#accepting-a-declined-assignment}
 
-Deine Meinung nach dem Ablehnen geändert? Öffne den Plan; unter deiner Position, die das Abzeichen **Abgelehnt** zeigt, tippe auf **Annehmen**. Dein Status wechselt wieder zu **Angenommen**.
+Deine Meinung nach dem Ablehnen geändert? Öffne den Plan; unter deiner Position, die das Abzeichen **Abgelehnt** zeigt, tippe auf **Annehmen**. Dein Status wechselt wieder zu **Angenommen**, solange die Position noch einen freien Platz hat. Hat die Teamleitung deinen Platz bereits besetzt, siehst du „Diese Position ist nicht mehr verfügbar. Bitte wende dich an die Teamleitung.“ und bleibst auf **Abgelehnt**. Dasselbe gilt für die Schaltfläche **Annehmen** in einer Erinnerungs-E-Mail.
 
 Die Links **Ablehnen** und **Annehmen** sind nur bis zum Ende deines Gottesdienstes verfügbar -- danach kann deine Einteilung auf der Planseite nicht mehr geändert werden.
 

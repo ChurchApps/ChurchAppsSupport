@@ -28,7 +28,7 @@ When News is on and there is at least one post, a **News** section appears at th
 - Tap a card to read the whole post in a sheet that slides up over Home -- the photo, the author and date, and the full text. Close the sheet to return to where you were.
 - Tap **All news** in the section header to open the News screen.
 
-If your church picked a single blog category for News, only posts from that category appear here and on the News screen; the rest stay on the website blog.
+If your church picked certain blog categories for News, only posts from those categories appear here and on the News screen; the rest stay on the website blog.
 
 ## The News Screen
 
@@ -50,4 +50,4 @@ News is the same content as your church's blog, just delivered inside the app. I
 
 - [Blog](./blog.md) -- The same posts on your church's website, with categories, tags, and RSS
 - [Navigating B1App](../getting-started/navigating.md#home) -- Every section of the Home dashboard
-- [Mobile App Settings (B1 Admin)](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- How your church turns News on and picks a category
+- [Mobile App Settings (B1 Admin)](../../b1-admin/settings/mobile-app.md#home-screen-sections) -- How your church turns News on and picks its categories

@@ -53,9 +53,15 @@ createNotifications(
 )
 ```
 
-हर प्राप्तकर्ता के लिए यह `notifications` में एक पंक्ति सहेजता है और `attemptDeliveryWithEscalation` को बुलाता है, जो नीचे दिए चैनल क्रम पर चलता है। उसी `(contentType, contentId)` के लिए एक अभी भी बिना पढ़ी पंक्ति नई सूचना बनने से रोकती है -- यह डुप्लिकेट रोकने का नियम `emailImmediate` भेजने (रिमाइंडर ऑफ़सेट, स्टाफ़ का "email all", वर्कफ़्लो चरण अपना डुप्लिकेट नियंत्रण स्वयं रखते हैं) और सीधे संदेशों के लिए छोड़ दिया जाता है, जो हमेशा socket को पिंग करते हैं।
+हर प्राप्तकर्ता के लिए यह `notifications` में एक पंक्ति सहेजता है और `attemptDeliveryWithEscalation` को बुलाता है, जो नीचे दिए चैनल क्रम पर चलता है। उसी `(contentType, contentId)` के लिए एक अभी भी बिना पढ़ी पंक्ति नई सूचना बनने से रोकती है। Tasks और workflow cards के लिए, असाइनमेंट की चेतावनी और "New message" नोट की चेतावनी अलग-अलग मिलाई जाती हैं, ताकि एक बिना पढ़ी असाइनमेंट बाद के नोट को न छिपाए। यह डुप्लिकेट रोकने का नियम `emailImmediate` भेजने (रिमाइंडर ऑफ़सेट, स्टाफ़ का "email all", वर्कफ़्लो चरण अपना डुप्लिकेट नियंत्रण स्वयं रखते हैं) और सीधे संदेशों के लिए छोड़ दिया जाता है, जो हमेशा socket को पिंग करते हैं।
 
 `shared/helpers/NotificationService.ts` messaging मॉड्यूल के बाहर के callers के लिए वही सिग्नेचर (`NotificationServiceOptions`) दर्शाता है और बूट के समय messaging मॉड्यूल में पंजीकृत होता है।
+
+**Task और card नोट्स।** `task` या `workflowCard` वार्तालाप पर नया नोट उस थ्रेड के सभी सदस्यों और वर्तमान असाइनी को, या असाइन किए गए समूह के हर सदस्य को जाता है (`NotificationHelper.loadTaskNoteRecipients`)। जिसने थ्रेड बंद किया है, और जिस व्यक्ति ने नोट लिखा है, वे बाहर रहते हैं। कार्य का creator अपने आप नहीं जोड़ा जाता, क्योंकि कुछ कार्य (जैसे join requests) किसी सदस्य के नाम पर बनाए जाते हैं, और स्टाफ़ के नोट उस सदस्य तक नहीं पहुँचने चाहिए।
+
+**Card असाइनमेंट।** जब किसी workflow card को कोई नया असाइनी मिलता है जो व्यक्ति है, तो `WorkflowHelper` एक तैयार "Card assigned" ईमेल के साथ `emailImmediate` पास करता है, ताकि वह digest की प्रतीक्षा न करे। व्यक्ति की `tasks` प्राथमिकताएँ तब भी लागू होती हैं। अगर ईमेल नहीं बन पाता, तो सादी सूचना भेजी जाती है।
+
+**स्वीकृति-समूह के अनुरोध।** `POST /doing/tasks?type=directoryUpdate` के माध्यम से सहेजा गया नया Open `directoryUpdate` कार्य `DirectoryUpdateHelper.notifyReviewers` को कॉल करता है, जो चर्च के `directoryApprovalGroupId` समूह के हर सदस्य को सूचित करता है, कार्य के निर्माता को छोड़कर, `emailImmediate` के साथ और निश्चित पाठ "A profile change request is waiting for your review." के साथ (सदस्य द्वारा दिया गया कार्य शीर्षक कभी नहीं, क्योंकि वह ईमेल विषय बन जाएगा), जो B1Admin में `/serving/tasks/:id` से जुड़ता है। हर सहेजने पर एक सूचना जाती है, और तब कोई नहीं जाती जब सबमिट करने वाले सदस्य के पास अपने बारे में पहले से Open `directoryUpdate` कार्य हो। SSO लॉगिन (`sso.photoSubmitted`) से बने फ़ोटो कार्य सूचित नहीं करते। खाता हटाने के अनुरोध `AccountDeletionHelper.notifyReviewers` के माध्यम से उसी समूह को सूचित करते हैं।
 
 ## चैनल एस्केलेशन क्रम {#channel-escalation-chain}
 

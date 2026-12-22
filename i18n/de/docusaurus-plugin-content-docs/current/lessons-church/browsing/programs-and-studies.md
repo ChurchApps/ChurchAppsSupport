@@ -33,24 +33,29 @@ Inhalte sind vom Allgemeinsten zum Spezifischsten organisiert:
 So erkunden Sie Programme:
 
 1. Besuchen Sie die Lessons.church-Startseite.
-2. Scrollen Sie durch die Bereiche **Verfügbare Programme** oder nutzen Sie die Altersbilder im Banner, um zu einem Programm zu springen.
+2. Scrollen Sie zu den Bereichen **Verfügbare Programme**. Um stattdessen nach Alter einzugrenzen, klicken Sie auf einen Altersgruppen-Link unter dem Suchfeld der Startseite.
 3. Klicken Sie bei einem Programm oder einer seiner Studienreihen-Miniaturansichten auf **Mehr erfahren**.
 
 Jede Programmseite enthält:
 
-- **Name und einzeilige Beschreibung** oben, mit dem Bild des Programms.
+- **Altersgruppe, Name und einzeilige Beschreibung** oben, mit dem Bild des Programms.
 - **Trailer ansehen** -- Programme mit einem Vorschauvideo zeigen diese Schaltfläche. Klicken Sie darauf, um den Trailer in einem Fenster abzuspielen; klicken Sie auf **Schließen**, um zurückzukehren.
-- **Studienreihen** -- Die vollständige Beschreibung des Programms, gefolgt von seinen Studienreihen. Programme, die Studienreihen in Kategorien ordnen, zeigen eine Reihe von Reitern: **Alle** und je einen Reiter pro Kategorie in alphabetischer Reihenfolge. Klicken Sie auf einen Reiter, um zu filtern; die Studienreihen innerhalb einer Kategorie erscheinen in der vom Anbieter festgelegten Reihenfolge.
+- **Beschreibung** -- Die vollständige Beschreibung des Programms unterhalb des Banners.
+- **Studienreihen** -- Die Studienreihen des Programms. Programme, die Studienreihen in Kategorien ordnen, zeigen eine Reihe von Reitern: **Alle** und je einen Reiter pro Kategorie in alphabetischer Reihenfolge. Klicken Sie auf einen Reiter, um zu filtern; die Studienreihen innerhalb einer Kategorie erscheinen in der vom Anbieter festgelegten Reihenfolge.
 
-Jede Studienkarte zeigt ihr Bild, ihre Laufzeit (**1 Woche**, **4 Wochen** usw., eine Woche pro Lektion), ihren Namen und den Anfang ihrer Beschreibung. Klicken Sie auf die Karte, um die Studienreihe zu öffnen.
+Jede Studienkarte zeigt ihr Bild, ihren Namen, wie viele Lektionen sie hat (zum Beispiel **4 Lektionen**), und ihre Kurzbeschreibung. Klicken Sie auf die Karte, um die Studienreihe zu öffnen.
 
 ## Studienreihen durchsuchen
 
 Von einer Programmseite aus:
 
-1. Klicken Sie auf eine Studienkarte. Die Studienseite zeigt den Programmnamen als Breadcrumb-Link über dem Namen der Studienreihe.
-2. Lesen Sie die Beschreibung der Studienreihe unter **Lektionen** und scrollen Sie dann durch die Lektionskarten. Lektionen erscheinen in Unterrichtsreihenfolge.
-3. Jede Lektionskarte zeigt das Bild der Lektion, ihren Kurznamen (zum Beispiel „Lektion 3“), ihren Titel und den Anfang ihrer Beschreibung. Klicken Sie auf **MEHR ANZEIGEN** oder irgendwo auf die Karte, um die Lektion zu öffnen.
+1. Klicken Sie auf eine Studienkarte. Die Studienseite zeigt den Programmnamen als Breadcrumb-Link über dem Namen der Studienreihe sowie das Bild der Studienreihe.
+2. Unter dem Namen stehen Schaltflächen für die Studienreihe:
+   - **In FreePlay finden** -- Anleitung, um diese Studienreihe in der FreePlay-TV-App zu finden. Siehe [Lektionen auf einem TV abspielen](./index.md#playing-lessons-on-a-tv).
+   - **In B1 planen** -- Zeigt, wie dieser Lehrplan in B1 Admin geplant wird. Siehe [Der Lektionskopf](./viewing-lessons.md#the-lesson-header).
+   - **Link kopieren** -- Kopiert die Adresse der Seite.
+3. Lesen Sie die Beschreibung der Studienreihe und scrollen Sie dann durch die Liste der Lektionen. Lektionen erscheinen in Unterrichtsreihenfolge.
+4. Jede Lektionszeile zeigt das Bild der Lektion, ihren Kurznamen (zum Beispiel „Lektion 3“), ihren Titel und ihre Beschreibung. Klicken Sie auf eine Zeile, um die Lektion zu öffnen.
 
 Von hier aus können Sie in jede Lektion klicken, um deren vollständigen Inhalt zu sehen, einschließlich Abschnitten, Rollen und herunterladbaren Materialien. Siehe [Lektionen ansehen](./viewing-lessons.md) für eine detaillierte Anleitung.
 

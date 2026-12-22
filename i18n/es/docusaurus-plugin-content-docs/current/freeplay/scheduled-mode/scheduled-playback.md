@@ -39,7 +39,7 @@ Antes de que lleguen los primeros archivos, la pantalla muestra **Loading schedu
 
 ## El panel de información
 
-Presione **Select** en el control remoto para abrir el panel de información. Se cierra solo después de unos 8 segundos, o presione **Back** para cerrarlo antes. El panel muestra:
+Presione **Back** en el control remoto para abrir el panel de información. Se cierra solo después de unos 8 segundos, o presione **Back** de nuevo para cerrarlo antes. El panel muestra:
 
 - **Arriba a la derecha** - **Ready through** seguido de una fecha cuando todo hasta esa fecha está descargado, o **Downloading** mientras siguen llegando archivos. Debajo, **N of M files downloaded** y una barra de progreso
 - **Abajo a la izquierda** - El nombre de lo que se reproduce (o **Default loop**), **item X of Y**, y **next:** el título y la hora de lo que viene
@@ -61,7 +61,7 @@ Para volver al horario después de explorar, presione **Back** en el control rem
 
 | Botón del control remoto | Acción |
 |---|---|
-| **Select** | Abre el panel de información |
+| **Select** (center/OK) | Pausa o reanuda, igual que **Play/Pause** |
 | **Play/Pause** (o **Pause** / **Play**) | Pausa o reanuda (funciona con botones de Play/Pause combinados y separados en Google TV y controles remotos HDMI-CEC). Aparece un icono de reproducción mientras está en pausa |
 | **Flecha derecha** | Siguiente diapositiva o video |
 | **Flecha izquierda** | Diapositiva o video anterior |

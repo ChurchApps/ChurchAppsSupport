@@ -28,11 +28,11 @@ Os seus cartões e tarefas abertos aparecem em três lugares, sempre do mais rec
 - **Eu** -- uma seção **Meus cartões** e uma seção **Minhas tarefas**, cada uma com os três itens mais recentes e um link **Todos os cartões** / **Todas as tarefas**.
 - **Minhas tarefas** (`/mobile/myTasks`) -- a lista completa, com uma seção **Cartões** e uma seção **Tarefas**. Toque em **Voltar para Eu** para retornar.
 
-Quando um cartão de fluxo de trabalho é atribuído a você, você também recebe um e-mail com o título **Cartão atribuído:** e a informação do fluxo de trabalho, da etapa e da data de vencimento. O botão **Abrir cartão** abre esse cartão aqui. Você pode desativar esses e-mails em **Tarefas e acompanhamentos**, em [Preferências de notificação](./notification-preferences.md).
-
 Cada linha mostra o título do item (ou, para uma tarefa sem título, a pessoa a quem ela se refere, ou o grupo, no caso de uma tarefa atribuída a um grupo). A linha de um cartão mostra a data de vencimento ("Vence em" e a data) e um selo quando ele está **Atrasado** ou **Adiado**; a linha de uma tarefa mostra a quem ela se refere.
 
 Quando chega uma notificação sobre uma tarefa ou cartão -- uma nova atribuição ou uma nova nota em um deles --, tocar nela abre **Minhas tarefas** com esse item já aberto, seja ao tocar na sua caixa de entrada, seja em uma notificação push. Se a notificação for sobre uma tarefa que não está na sua lista, como uma que você criou para outra pessoa, ela abre essa tarefa no B1 Admin.
+
+Quando um cartão de fluxo de trabalho é atribuído a você, também recebe um e-mail com os detalhes do cartão e um botão **Abrir cartão** que leva ao mesmo lugar. Se você abrir um link para um cartão atribuído a outra pessoa, o cartão é aberto aqui quando você tiver permissão para vê-lo.
 
 ## Trabalhando um cartão
 
@@ -42,10 +42,11 @@ Os cartões vêm dos fluxos de trabalho que a equipe da igreja configura no B1 A
 - **Vencimento** -- a data de vencimento.
 - **Adiado até** -- quando você o adiou, a data em que ele volta.
 - **Sobre** -- a pessoa a quem o cartão se refere. Quando o diretório compartilha essa pessoa com você, o nome dela é um link para o [perfil dela no diretório](../community/member-directory.md).
+- **Atribuído a** -- a quem o cartão está atribuído.
 - **Ligar** e **E-mail** -- o celular e o endereço de e-mail da pessoa, quando estão cadastrados e compartilhados com você. Toque no número para ligar, ou no endereço para começar um e-mail.
 - **Criado** -- quando o cartão foi criado.
 
-Em seguida, faça uma ação:
+Em seguida, execute uma ação. **Concluir** e **Adiar** aparecem somente quando o cartão está atribuído a você ou quando você tem permissão para editar tarefas:
 
 - **Concluir** -- finaliza o cartão e fecha a folha. Se a sua igreja configurou resultados nomeados para esta etapa (por exemplo **Contatado** e **Sem resposta**), um botão para cada resultado aparece no lugar de **Concluir**; toque no que se encaixa e o cartão avança de acordo.
 - **Adiar** -- toque em **1 dia**, **3 dias** ou **7 dias** para deixar o cartão de lado. Ele continua na sua lista marcado como **Adiado** e mostra **Adiado até** com a data de retorno.

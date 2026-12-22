@@ -33,6 +33,12 @@ Kapag nagsumite ang isang miyembro ng pagbabago sa profile, lalabas ito bilang t
 2. I-click ang **My Work**.
 3. I-click ang tab na **Assigned to My Groups** sa ilalim ng Tasks.
 
+## Notification Kapag May Dumating na Kahilingan {#request-notification}
+
+Kapag nagpadala ng pagbabago sa profile ang isang miyembro, ang bawat miyembro ng Directory Approval Group (maliban sa nagpadala) ay agad na makakatanggap ng B1 notification at email, maliban kung i-off ng kanilang [notification preferences](../../b1-church/getting-started/notification-preferences.md) ang email na iyon. Pareho ang sinasabi ng dalawa: "A profile change request is waiting for your review." at binubuksan ng link na **View Details** sa email ang gawain sa B1 Admin.
+
+Isang notification ang natatanggap ng bawat reviewer sa tuwing sine-save ng miyembro, kahit na may ilang pagbabago ang save. Kung may bukas nang kahilingan sa pagbabago ng profile tungkol sa sarili ang miyembro na naghihintay ng review, walang bagong notification na ipinapadala; lalabas pa rin ang bagong kahilingan sa task list.
+
 ## Pagsusuri at Pag-aprubah ng Kahilingan {#reviewing-and-approving-a-request}
 
 1. I-click ang task ng pagbabago sa profile para buksan ito. Ang pamagat nito ay *Profile changes for* na sinusundan ng pangalan ng tao.
@@ -71,7 +77,7 @@ Kung gusto ng iyong simbahan na nangangailangan ng pag-apruba ang mga pagbabago 
 3. Sa ilalim ng **Directory Approval Group**, piliin ang grupong ang mga miyembro ay dapat magsuri ng mga kahilingan sa pagbabago ng profile.
 4. I-click ang **Save**.
 
-Makikita ng sinumang miyembro ng grupong iyon ang mga papasok na kahilingan sa pagbabago ng profile sa ilalim ng **Assigned to My Groups** sa kanilang Dashboard.
+Makikita ng sinumang miyembro ng grupong iyon ang mga papasok na kahilingan sa pagbabago ng profile sa ilalim ng **Assigned to My Groups** sa kanilang Dashboard, at nakakatanggap sila ng notification kapag may dumating (tingnan ang [Notification Kapag May Dumating na Kahilingan](#request-notification)).
 
 Ang parehong Directory Approval Group ay sumusuri rin ng **mga kahilingan sa pagbura ng account** -- tingnan ang [Reviewing Account Deletion Requests](./account-deletion.md).
 

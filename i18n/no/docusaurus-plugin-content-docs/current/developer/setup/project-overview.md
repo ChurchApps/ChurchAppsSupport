@@ -24,12 +24,12 @@ Alle API-er er bygget med Node.js, Express og TypeScript, og distribueres til AW
 
 | Prosjekt | Formål | Utviklingsport | Database |
 |---------|---------|----------|----------|
-| **[Api](https://github.com/ChurchApps/Api)** | Kjernen, en modulær monolitt som dekker medlemskap, oppmøte, innhold, giving, meldinger og gjøremål | 8084 | Egen MySQL-database per modul (6 totalt) |
-| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Backend for Lessons.church | -- | Én `lessons` MySQL-database |
+| **[Api](https://github.com/ChurchApps/Api)** | Kjerne-modulær monolitt som dekker medlemskap, oppmøte, innhold, giving, meldinger og gjøremål | 8084 | SQLite: én fil per menighet, pluss en felles katalog |
+| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Backend for Lessons.church | 8090 | Én enkelt SQLite-database |
 | **[AskApi](https://github.com/ChurchApps/AskApi)** | KI-spørringsverktøy drevet av OpenAI | -- | -- |
 
 :::info
-Kjerneprosjektet **Api** er en modulær monolitt. Hver modul (medlemskap, oppmøte, innhold, giving, meldinger, gjøremål) har sin egen database og er tilgjengelig på en underbane som `/membership` eller `/giving`. I produksjon eksponeres disse som separate Lambda-funksjoner bak API Gateway.
+Kjerneprosjektet **Api** er en modulær monolitt. Hver modul (medlemskap, oppmøte, innhold, giving, meldinger, gjøremål) eier sine egne tabeller og er tilgjengelig på en underbane som `/membership` eller `/giving`. I produksjon betjener én Lambda-funksjon bak API Gateway dem alle.
 :::
 
 ## Web-apper

@@ -50,7 +50,7 @@ Menigheten din kan sende **påminnelser** før gudstjenestene du er satt opp på
 
 ## Akseptere flere forespørsler samtidig
 
-Når mer enn ett oppdrag venter i **Trenger ditt svar**, vises en lenke **Aksepter alle** øverst i seksjonen. Trykk på den for å akseptere alle ventende forespørsler i ett steg. Hvis noen av dem ikke kan aksepteres, blir de stående i listen med en merknad som «Accepted 2 of 3. The rest still need your reply; try again.»
+Når mer enn ett oppdrag venter i **Trenger ditt svar**, vises en lenke **Aksepter alle** øverst i seksjonen. Trykk på den for å akseptere alle ventende forespørsler i ett steg. Før du aksepterer, sjekker B1 hver forespørsel mot kalenderen din og hopper over alle som er på en dato du har reservert, etter planens påmeldingsfrist, eller samtidig med noe du allerede har akseptert (også en annen forespørsel akseptert i samme steg). Hoppede forespørsler blir stående i listen med en merknad som «Accepted 2 of 3. Review the remaining requests individually.», etterfulgt av én linje per forespørsel som sier hvorfor (**Blocked out**, **The signup deadline has passed.** eller **Overlaps another assignment**). Hvis B1 ikke kan sjekke kalenderen din, blir ingenting akseptert, og du ser «Unable to check your schedule. Please try again.»
 
 ## Planleggingspreferanser {#scheduling-preferences}
 
@@ -108,7 +108,7 @@ Hvis du oppgir en grunn, legges den til i varselet som lederne for tjenesten din
 
 ## Akseptere et avslått oppdrag {#accepting-a-declined-assignment}
 
-Ombestemt deg etter å ha avslått? Åpne planen. Under posisjonen din, som viser et merke for **Avslått**, trykker du på **Aksepter**. Statusen din endres tilbake til **Akseptert**.
+Ombestemt deg etter å ha avslått? Åpne planen; under posisjonen din, som viser et merke for **Avslått**, trykker du på **Aksepter**. Statusen din endres tilbake til **Akseptert**, så lenge posisjonen fortsatt har en ledig plass. Hvis teamlederen allerede har fylt plassen din, ser du «This position is no longer available. Please contact the team leader.» og blir stående som **Avslått**. Det samme gjelder knappen **Aksepter** i en påminnelses-e-post.
 
 Knappene **Avslå** og **Aksepter** er bare tilgjengelige til tjenestetidspunktet ditt er over. Etter det kan oppdraget ikke endres fra planssiden.
 

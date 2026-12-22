@@ -121,7 +121,7 @@ description: "B1.church가 서브도메인과 커스텀 도메인을 올바른 �
 | `id` | `char(11)` PK | |
 | `churchId` | `char(11)` | 소유 교회 |
 | `name` | `varchar(255)` | 표시 이름(예: "Español", "Youth") |
-| `subDomain` | `varchar(45)` | **고유 인덱스** -- 전역 네임스페이스(아래 참고) |
+| `subDomain` | `varchar(45)` | **고유** -- 전역 네임스페이스(아래 참고) |
 
 사이트 범위 지정은 콘텐츠 및 도메인 테이블에 추가된 널이 아닌 열 하나로 이루어집니다.
 
@@ -130,9 +130,9 @@ description: "B1.church가 서브도메인과 커스텀 도메인을 올바른 �
 | `domains`(membership) | `siteId char(11) NOT NULL DEFAULT ''` | 도메인이 기본 사이트를 제공함 |
 | `pages`, `links`, `globalStyles`, `blocks`(content) | `siteId char(11) NOT NULL DEFAULT ''` | 기본 사이트 -- 그리고 **`blocks`**에서 `''`는 추가로 *모든 사이트에서 공유*를 뜻함 |
 
-이 모든 것은 두 개의 마이그레이션으로 추가됩니다(`tools/migrations/membership/2026-07-02_sites.ts`, `tools/migrations/content/2026-07-02_site_id.ts`). 열의 기본값이 `''`이므로, 기존의 모든 행은 백필 없이 지금의 동작을 그대로 유지합니다.
+위의 유형은 논리적 유형이며, 데이터는 SQLite에 저장됩니다([데이터베이스](../api/database.md) 참조). 열의 기본값이 `''`이므로, 기존의 모든 행은 백필 없이 지금의 동작을 그대로 유지합니다.
 
-**전역 서브도메인 네임스페이스.** `sites.subDomain`은 `churches.subDomain`과 *하나의* 네임스페이스를 공유합니다. 따라서 사이트 서브도메인이 교회 서브도메인이나 다른 사이트의 서브도메인과 충돌할 수 없습니다. 이는 **두 저장 경로 모두**에서 강제됩니다. `SiteController.save`는 `churches` 또는 `sites`에 있는 슬러그를 거부하며, `ChurchController.validateSave`는 반대 방향으로 같은 검사를 합니다. `sites.subDomain`의 고유 인덱스가 데이터베이스 수준에서 이를 뒷받침합니다.
+**전역 서브도메인 네임스페이스.** `sites.subDomain`은 `churches.subDomain`과 *하나의* 네임스페이스를 공유합니다. 따라서 사이트 서브도메인이 교회 서브도메인이나 다른 사이트의 서브도메인과 충돌할 수 없습니다. 이는 **두 저장 경로 모두**에서 강제됩니다. `SiteController.save`는 `churches` 또는 `sites`에 있는 슬러그를 거부하며, `ChurchController.validateSave`는 반대 방향으로 같은 검사를 합니다. 모든 공개 서브도메인 경로를 보관하는 공유 디렉터리 데이터베이스도 중복을 거부합니다.
 
 **페이지 고유성**은 `(churchId, url)`에서 `(churchId, siteId, url)`로 넓어졌으므로, 한 교회의 두 사이트가 각자 자신의 `/about`을 가질 수 있습니다.
 

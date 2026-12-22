@@ -51,7 +51,9 @@ Une salle estompée peut tout de même être choisie : l'appui affiche alors **E
 
 ## Salles fermées
 
-Une salle que le personnel a fermée dans B1 Admin affiche un badge rouge **Fermée** et est estompée. L'appui affiche alors **La pouponnière est fermée pour l'enregistrement -- enregistrer quand même ?** Appuyez sur **Enregistrer quand même** seulement si un membre du personnel vous le demande ; sinon, appuyez sur **Annuler** et choisissez une salle ouverte. Même si vous poursuivez, le serveur peut tout de même refuser l'enregistrement si la salle est pleine ou fermée ; voir [Salles pleines et ratios de bénévoles](./completing-checkin.md#full-rooms-and-volunteer-ratios).
+Pendant que vous choisissez, la borne vérifie le statut de chaque salle auprès du serveur environ toutes les 30 secondes. Une salle ouverte affiche un badge vert **Ouverte**, ou un badge rouge **Pleine** lorsqu'elle a atteint sa [capacité](../../b1-admin/attendance/checkin-safety.md#room-capacity-and-closing-a-room). Une salle pleine peut toujours être touchée, mais le serveur refuse l'enregistrement dans cette salle ; choisissez donc une autre salle.
+
+Une salle que le personnel a fermée dans B1 Admin affiche un badge rouge **Fermée** et est estompée. La fermeture d'une salle dans B1 Admin apparaît sur la borne en environ 30 secondes, sans avoir à choisir de nouveau le service. Lorsque vous la touchez, la borne demande **La pouponnière est fermée pour l'enregistrement -- enregistrer quand même ?** Appuyez sur **Enregistrer quand même** seulement si un membre du personnel vous le demande ; sinon, appuyez sur **Annuler** et choisissez une salle ouverte. Même si vous poursuivez, le serveur peut tout de même refuser l'enregistrement si la salle est pleine ou fermée ; voir [Salles pleines et ratios de bénévoles](./completing-checkin.md#full-rooms-and-volunteer-ratios).
 
 ## Choisir « Aucun groupe »
 

@@ -42,7 +42,7 @@ Fai clic su **Aggiungi contenuto** per aprire il pannello **Aggiungi elementi** 
 
 **Aiuto** apre **Nozioni base dell'editor di pagina**, una breve scheda con suggerimenti per aggiungere, modificare e riordinare i contenuti, per annullare e consultare la cronologia e per le scorciatoie da tastiera, oltre a un collegamento **Documentazione completa** a questo sito.
 
-L'editor richiede uno schermo largo almeno circa 880 pixel. Da telefono vedrai un messaggio che ti invita ad aprire la pagina su un tablet o un computer.
+Puoi modificare anche da telefono o da altro schermo stretto (circa 900 pixel di larghezza o meno). Lì la pagina mostra sempre il suo layout da telefono (l'interruttore di anteprima **Desktop**/**Mobile** è nascosto), la barra degli strumenti va a capo su più righe e la barra di ogni sezione resta visibile invece di comparire al passaggio del mouse. I pannelli **Aggiungi elementi** e delle impostazioni occupano ciascuno tutto lo schermo mentre sono aperti; scegliendo un elemento in **Aggiungi elementi** il pannello si chiude così puoi rivedere la pagina, e **Esc** lo chiude anche.
 
 :::info
 L'editor viene sempre mostrato in modalità chiara, indipendentemente dal tema impostato in B1 Admin, e usa i caratteri dei titoli e del testo che hai scelto in [Aspetto](./appearance.md). Questo garantisce che l'anteprima corrisponda fedelmente a come apparirà la pagina ai visitatori del sito.

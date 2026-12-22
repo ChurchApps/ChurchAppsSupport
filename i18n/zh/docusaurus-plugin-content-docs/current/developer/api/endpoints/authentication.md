@@ -63,6 +63,8 @@ POST /membership/users/login
 
 响应中没有顶层令牌。每个 `userChurches` 条目都带有一个限定于该教会的 `jwt`；后续请求中应以 `Authorization: Bearer <jwt>` 的形式发送。`user.jwt` 仅标识用户（不包含教会和权限），每个 `apis` 条目都有自己的 `jwt`，其声明与教会令牌相同，另外还包含 `apiName`。以上所有令牌都会在 2 天后过期；此后 `user.jwt` 仍可在 30 天内作为 `jwt` 回传至该端点，以获取新的响应。
 
+若教会的数据在登录过程中无法读取，该教会会被排除在 `userChurches` 之外，其 ID 会列于 `unavailableChurchIds` 中。该字段与 `incompleteChurchRoleLookup`（当部分角色查询失败时为 `true`）仅在出现问题时才会出现。
+
 该示例做了简化。每个 `church` 还包含 `archivedDate`、地址字段以及保存其标志设置的 `settings` 数组；每个小组还包含 `tags`；每项权限还包含 `contentId`；`apis` 中可能包含一个 `ReportingApi` 条目，其 `permissions` 列表为空。登录失败时返回 `401` 及 `{ "errors": ["Login failed"] }`；失败次数过多时返回 `429`。
 
 ### 两步登录 {#two-factor-sign-in}
@@ -117,7 +119,7 @@ Google 和 Microsoft 登录以浏览器重定向流程运行。只有当服务�
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------|-------------|
 | GET | `/providers` | Public | — | 列出已配置的服务商，例如 `["google", "microsoft"]` |
-| GET | `/authorize/:provider?returnUrl=` | Public | — | 开始登录：设置一个有效期为 10 分钟的 `sso_state` Cookie，并重定向（302）到服务商的账号选择页面。`returnUrl` 为浏览器之后最终到达的地址。它必须是 `b1.church` 或其子域名上的 `https` URL，或服务器在 `SSO_ALLOWED_ORIGINS` 中列出的来源或主机；`localhost` 仅在开发服务器上被接受。对于未知或未配置的服务商，或不被允许的 `returnUrl`，返回 400 |
+| GET | `/authorize/:provider?returnUrl=` | 公开 | — | 开始登录：设置一个有效期为 10 分钟的 `sso_state` Cookie，并重定向（302）到服务商的账号选择页面。`returnUrl` 为浏览器之后最终到达的地址。它必须是 `b1.church` 或其子域名上的 `https` URL，或恰好为 `https://admin.freeplay.church` 或 `https://lessons.church` 上的 URL（FreePlay Admin 和 Lessons.church；不接受其子域名），或服务器在 `SSO_ALLOWED_ORIGINS` 中列出的来源或主机；`localhost` 仅在开发服务器上被接受。对于未知或未配置的服务商，或不被允许的 `returnUrl`，返回 400 |
 | GET | `/callback/:provider?code=&state=` | Public | — | 服务商将浏览器送回的地址；客户端不会直接调用它。根据 Cookie 校验已签名的 `state`（有效期为 10 分钟），验证服务商的 ID 令牌，并要求服务商已验证的电子邮件地址，然后查找具有该邮箱的用户或创建新用户。重定向（302）至 `returnUrl`，并将结果放在 URL 片段中：`#jwt=`（有效期为 10 分钟的用户令牌；可作为 `jwt` 回传至 `/membership/users/login`）、`#mfaToken=`（用户开启了两步验证时的挑战），或 `#loginError=`（错误信息）。`state` 无效或已过期时返回 400 |
 
 ### 令牌内容
@@ -132,6 +134,17 @@ Google 和 Microsoft 登录以浏览器重定向流程运行。只有当服务�
 ### 教会选择
 
 用户可以同时属于多个教会。登录响应中每个教会对应一个 `userChurches` 条目，每个条目都包含其权限及其自身的 `jwt`。要切换教会，客户端需发送该教会条目中的 `jwt`；客户端不会自行生成令牌。
+
+若客户端一次只请求一个教会，拥有多个教会的使用者登录速度会更快。请在 `POST /membership/users/login` 或 `POST /membership/users/loginWithCode` 的请求体中加入以下可选字段：
+
+| 字段 | 说明 |
+|-------|-------------|
+| `churchMode` | `"selected"` 仅为 `churchId` 载入权限与令牌 |
+| `churchId` | 要登录的教会。若省略，则仅返回列表，供教会选择器使用 |
+
+使用者的其他教会会以 `deferred: true` 返回，仅包含教会的 `id`、`name` 和 `subDomain`，`apis` 列表为空，且没有 `jwt`。使用某个条目前，请务必先检查 `deferred`。当使用者选择其中某个教会时，请以 `churchMode: "selected"` 及该教会的 `churchId` 将 `user.jwt` 作为 `jwt` 回传。请求使用者并不隶属的教会，不会将其加入该教会。
+
+若不提供 `churchMode`，则会如以往一样载入每间教会。
 
 ## 用户注册
 
@@ -153,7 +166,7 @@ POST /membership/users/register
 }
 ```
 
-该接口会创建一个带有随机临时密码的用户，并发送一个有效期为 15 分钟的 6 位验证码邮件。客户端将该验证码传给 `POST /membership/users/verifyCode` 以获取 `authGuid`，然后使用 `setPasswordGuid` 设置密码（参见[密码管理](#password-management)）。响应包含新用户以及 `mailConfigured`。当服务器未配置邮件时，不会发送验证码：响应中 `mailConfigured: false`，并附带一个有效期为 15 分钟、可直接使用的 `authGuid`。邮箱已有账号时返回 400 `user already exists`。新实例上注册的第一个用户将自动被授予服务器管理员权限。
+此接口会建立一个带有随机临时密码的使用者，并发送一封有效期为 15 分钟的 6 位验证码邮件。客户端将该验证码传给 `POST /membership/users/verifyCode` 以获取 `authGuid`，然后使用 `setPasswordGuid` 设置密码（参见[密码管理](#password-management)）。响应包含新使用者以及 `mailConfigured`。当服务器未配置邮件时，不会发送验证码：响应中会有 `mailConfigured: false`，并附带一个有效期为 15 分钟、可直接使用的 `authGuid`。邮箱已有账号时返回 400 `user already exists`。注册永远不会授予服务器管理员权限；在自托管服务器上，拥有者需[从主机授予](../../deployment/docker.md#grant-server-admin-access)。
 
 接口接受一个可选的机器人陷阱字段：`fillMs`，即表单打开的时长（毫秒）。如果 `fillMs` 为小于 2000 的数字，则不会创建账号，但接口仍会返回一个看似正常的 `200`，使机器人无法判断自己已被拒绝。省略该字段的客户端会正常注册。此接口没有蜜罐字段；`website` 值会被忽略。
 
@@ -257,7 +270,7 @@ public async save(req: express.Request<{}, {}, Campus[]>, res: express.Response)
 
 ### 服务器管理员 {#server-admin}
 
-`Server.Admin` 权限授予跨所有教会的完整访问权限。它会分配给第一个注册的用户，也可以通过服务器管理员角色授予其他用户。
+`Server.Admin` 权限会授予跨所有教会的完整访问权限。该权限来自服务器管理员角色的成员资格。在自托管服务器上，拥有者需[从主机授予](../../deployment/docker.md#grant-server-admin-access)。
 
 ## 服务器管理员用户工具
 

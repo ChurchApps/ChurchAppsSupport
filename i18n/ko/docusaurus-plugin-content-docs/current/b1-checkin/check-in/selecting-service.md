@@ -25,13 +25,15 @@ description: "B1 Checkin의 예배 화면에서 참석하는 예배를 선택하
 2. 교회에 설정된 모든 예배 목록이 나타납니다. 각 예배는 "Sunday Morning" 또는 "Wednesday Evening"처럼 예배 이름이 적힌 행으로 표시되며, 그 아래에 예배가 속한 **캠퍼스**가 나타납니다.
 3. 참석하는 예배를 누릅니다. 예배를 불러오는 동안 행에 스피너가 표시됩니다.
 
-앱은 그 예배와 연결된 예배 시간과 그룹을 불러온 뒤, [구성원 조회 화면](./looking-up-members.md)으로 이동합니다.
+앱은 그 예배와 연결된 예배 시간과 그룹을 불러온 뒤, [구성원 조회 화면](./looking-up-members.md)으로 이동하거나, 체크아웃 스테이션이라면 [체크아웃 키패드](./checking-out.md)로 이동합니다.
+
+직원 응대 체크인 스테이션에서는, [대기 목록](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage)에 아직 항목이 남아 있는 예배의 이름 아래에 **Resume waiting list**(대기 목록 이어서)와 항목 수가 표시됩니다.
 
 ## 체크인이 열려 있지 않을 때
 
 관리자가 예배 시간에 [체크인 일정](../../b1-admin/attendance/setup.md#setting-a-check-in-schedule)을 설정했다면, 앱은 체크인 시간대가 열려 있을 때만 그 예배 시간을 선택하게 합니다. 지금 체크인 시간대가 닫혀 있는 예배 시간도 [가족 화면](./household-review.md)에는 계속 나타나지만, **Closed**로 표시되며(예: **Closed · opens Sun 9:30 AM**), 그룹 버튼은 제공되지 않습니다.
 
-누른 예배의 모든 예배 시간이 닫혀 있다면, 앱이 체크인이 언제 열리는지 알려 줍니다. 예를 들어 **"Check-in for this service opens Sun 9:30 AM."**처럼 표시됩니다. (열리는 시각을 표시할 수 없으면 **"Check-in isn't open for this service right now."**라고 표시됩니다.) **Back**을 눌러 예배 목록으로 돌아가 다른 예배를 고르거나, 체크인이 열릴 때까지 기다렸다가 다시 시도하세요.
+누른 예배의 모든 예배 시간이 닫혀 있다면, 앱이 체크인이 언제 열리는지 알려 줍니다. 예를 들어 **"Check-in for this service opens Sun 9:30 AM."**처럼 표시됩니다. (열리는 시각을 표시할 수 없으면 **"Check-in isn't open for this service right now."**라고 표시됩니다.) **Back**을 눌러 예배 목록으로 돌아가 다른 예배를 고르거나, 체크인이 열릴 때까지 기다렸다가 다시 시도하세요. [체크아웃 스테이션](../getting-started/admin-settings.md#self-service-and-manned-stations)은 사람을 체크아웃만 하므로 일정을 무시합니다.
 
 :::info
 체크인 시간대는 예배가 속한 캠퍼스의 시간대를 따릅니다. 캠퍼스에 시간대가 설정되어 있지 않으면 교회의 시간대를 사용합니다. 예배 시간이 잘못된 시각에 열리는 것 같다면, 관리자에게 캠퍼스나 교회 설정의 시간대를 확인해 달라고 요청하세요. 가족 화면에서 키오스크는 예배 시간을 열고 닫을 때 태블릿 자체의 시계도 사용하므로, 태블릿의 시간과 시간대가 올바른지 확인하세요.

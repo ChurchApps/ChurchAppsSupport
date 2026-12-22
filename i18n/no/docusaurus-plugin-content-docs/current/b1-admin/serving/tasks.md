@@ -57,7 +57,7 @@ Herfra kan du:
 - **Tildele oppgaven på nytt** -- Klikk på **Tildel** for å velge en annen person eller gruppe. Den nye mottakeren får samme varsel «New Assignment» som en ny oppgave sender (for en gruppe får alle medlemmene av gruppen varsel). Ingenting sendes hvis du velger den nåværende mottakeren igjen.
 - **Endre hvem den gjelder** -- Klikk på **Knytt til** for å velge en annen person eller gruppe, eller velg **Ingen person eller gruppe** for å fjerne det.
 - **Endre forfallsdato** -- Velg en dato i feltet **Forfall**; den lagres når du klikker utenfor feltet. (Oppgaver opprettet for en [bekreftelse av tjenesteoppdrag](./workflows.md#serving-assignment-confirmations) viser forfallsdatoen sin, men den kan ikke endres her.)
-- **Legge til notater** -- Skriv oppdateringer eller detaljer til mottakeren i oppgavens notater.
+- **Legge til notater** -- Skriv oppdateringer eller detaljer til mottakeren i oppgavens notater. Hvert nytt notat varsler mottakeren (eller alle i den tildelte gruppen) og alle som allerede har skrevet et notat på oppgaven, men ikke personen som skrev det.
 - **Sette påminnelser** -- Se [Påminnelser for oppgaver](#task-reminders) nedenfor.
 - **Gi nytt navn til oppgaven** -- Klikk på blyanten (**Edit title**) ved siden av tittelen, skriv inn den nye tittelen, og klikk **Save** (eller trykk **Enter**). Klikk **Cancel** (eller trykk **Esc**) for å beholde den gamle tittelen.
 - **Slette oppgaven** -- Klikk **Delete task** og bekreft «Delete this task? This cannot be undone.». Du kommer tilbake til **Mitt arbeid**. For å beholde en oversikt i stedet lukker du oppgaven.

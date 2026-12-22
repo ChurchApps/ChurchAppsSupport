@@ -53,9 +53,15 @@ createNotifications(
 )
 ```
 
-Per ogni destinatario salva una riga in `notifications` e chiama `attemptDeliveryWithEscalation`, che percorre la scala dei canali descritta sotto. Una riga ancora non letta per la stessa coppia `(contentType, contentId)` impedisce la ricreazione -- questo controllo di deduplicazione viene saltato per gli invii `emailImmediate` (scalini dei promemoria, "email a tutti" dello staff, i passi dei flussi di lavoro gestiscono la propria deduplicazione) e per i messaggi diretti, che fanno sempre squillare il socket.
+Per ogni destinatario salva una riga in `notifications` e chiama `attemptDeliveryWithEscalation`, che percorre la scala dei canali descritta sotto. Una riga ancora non letta per la stessa coppia `(contentType, contentId)` impedisce la ricreazione. Per attività e schede del flusso di lavoro, un avviso di assegnazione e un avviso di nota "Nuovo messaggio" vengono abbinati separatamente, così che un'assegnazione non letta non nasconda una nota successiva. Questo controllo di deduplicazione viene saltato per gli invii `emailImmediate` (scalini dei promemoria, "email a tutti" dello staff, i passi dei flussi di lavoro gestiscono la propria deduplicazione) e per i messaggi diretti, che fanno sempre squillare il socket.
 
 `shared/helpers/NotificationService.ts` replica la stessa firma (`NotificationServiceOptions`) per i chiamanti al di fuori del modulo messaging ed è registrato nel modulo messaging all'avvio.
+
+**Note su attività e schede.** Una nuova nota su una conversazione `task` o `workflowCard` va a tutti gli iscritti al thread più l'assegnatario attuale, oppure a ogni membro del gruppo assegnato (`NotificationHelper.loadTaskNoteRecipients`). Chi ha disattivato il thread e la persona che ha scritto la nota ne sono esclusi. Il creatore dell'attività non viene aggiunto automaticamente, perché alcune attività (come le richieste di adesione) vengono create a nome di un membro, e le note dello staff non devono raggiungere quel membro.
+
+**Assegnazioni di schede.** Quando una scheda del flusso di lavoro riceve un nuovo assegnatario che è una persona, `WorkflowHelper` passa `emailImmediate` con un'email "Scheda assegnata" generata, così non attende il riepilogo. Si applicano comunque le preferenze `tasks` della persona. Se non è possibile generare l'email, viene inviata la notifica semplice.
+
+**Richieste del gruppo di approvazione.** Una nuova attività `directoryUpdate` con stato Open salvata tramite `POST /doing/tasks?type=directoryUpdate` chiama `DirectoryUpdateHelper.notifyReviewers`, che notifica ogni membro del gruppo `directoryApprovalGroupId` della chiesa, eccetto il creatore dell'attività, con `emailImmediate` e il testo fisso "A profile change request is waiting for your review." (mai il titolo dell'attività fornito dal membro, che diventerebbe l'oggetto dell'email) con un link a `/serving/tasks/:id` in B1Admin. Si invia una notifica per ogni salvataggio, e nessuna quando il membro che invia ha già un'attività `directoryUpdate` aperta su se stesso. Le attività foto create da un accesso SSO (`sso.photoSubmitted`) non inviano notifiche. Le richieste di eliminazione dell'account notificano lo stesso gruppo tramite `AccountDeletionHelper.notifyReviewers`.
 
 ## Catena di escalation dei canali {#channel-escalation-chain}
 

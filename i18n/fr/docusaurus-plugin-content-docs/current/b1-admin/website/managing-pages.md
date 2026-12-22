@@ -16,7 +16,7 @@ La vue Pages du site web est votre centre de contrôle pour créer, modifier et 
 
 - Terminez la [configuration initiale](./initial-setup.md) pour configurer votre domaine et les paramètres de base du site
 - Ayez votre contenu et vos images prêts. Utilisez d'abord le gestionnaire de [Fichiers](./files.md) pour téléverser les ressources médias.
-- Utilisez un ordinateur ou une tablette. La vue Pages du site web et l'éditeur de pages ont besoin d'un écran d'au moins environ 880 pixels de large ; sur un téléphone, un message vous invite à passer à un écran plus grand.
+- Un ordinateur ou une tablette est plus pratique, mais la vue Pages du site web et l'[éditeur de pages](./page-editor.md) fonctionnent aussi sur un téléphone. Sur un écran étroit, la liste des pages empile les détails de chaque page ainsi que ses liens **Modifier le contenu** et **Paramètres de page**.
 
 </div>
 
@@ -126,7 +126,7 @@ Vous pouvez ajouter des [formulaires](../forms/creating-forms.md) à vos pages p
 Si vous construisez votre site à partir de zéro, vous pouvez l'amorcer à l'aide d'un **modèle de site** au lieu de créer les pages une à une. Un modèle de site crée un ensemble de pages prédéfinies -- accueil, à propos, visite et rejoindre -- avec un contenu provisoire et des liens de navigation déjà reliés.
 
 1. Sur l'écran Pages, cliquez sur le bouton **Démarrer à partir d'un modèle** (à côté du bouton **Ajouter une page**).
-2. Cliquez sur un modèle (**Classique**, **Simple**, **Moderne**, **Orienté visiteurs**, **Communauté**, **Médias d'abord** ou **Patrimoine**) pour prévisualiser ses pages et les liens de navigation qu'il ajoute.
+2. Cliquez sur un modèle (l'une des six collections de sites web -- **Harbor**, **Hearth**, **Grove**, **Signal**, **Commons** ou **Chapel** -- ou **Classique**, **Simple**, **Moderne**, **Orienté visiteurs**, **Communauté**, **Médias d'abord** ou **Patrimoine**) pour prévisualiser ses pages sur ordinateur ou téléphone et voir les liens de navigation qu'il ajoute.
 3. Cliquez sur **Créer le site**. Les pages qui n'existent pas encore sont créées et ajoutées à votre navigation ; les pages que vous avez déjà sont marquées **Existe déjà** et laissées telles quelles. La première nouvelle page s'ouvre ensuite pour que vous puissiez la parcourir.
 
 Voir [Modèles de site et pages IA](./site-templates.md) pour le contenu de chaque modèle et la façon dont les modèles traitent vos couleurs et vos polices. Après avoir appliqué un modèle, ouvrez chaque page dans l'[éditeur de pages](./page-editor.md) pour remplacer le texte et les images provisoires par le contenu réel de votre église.

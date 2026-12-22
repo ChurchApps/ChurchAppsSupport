@@ -1,103 +1,100 @@
 ---
 title: "数据库"
-description: "了解 ChurchApps API 如何将数据分布在六个 MySQL 数据库中（每个模块一个），以及如何配置连接和初始化数据库。"
+description: "了解 ChurchApps API 如何将数据储存在 SQLite 中：一个共享目录数据库加上每间教会一个文件，文件如何升级，以及存储库如何查询这些文件。"
 ---
 
 # 数据库
 
 <div class="article-intro">
 
-ChurchApps API 采用**每模块一库**的架构。六个数据模块中的每一个都拥有自己独立的 MySQL 数据库和独立的连接池，在保持单一部署的同时提供清晰的数据边界。
+ChurchApps API 将所有数据都储存在 **SQLite** 中。共享目录数据库保存帐户及教会列表，每间教会则拥有自己的数据库文件。本地开发、自托管安装、示范网站以及正式环境均采用此方式运作。无需安装任何数据库服务器。
 
 </div>
 
 <div class="prereqs">
 <h4>开始之前</h4>
 
-- 安装 **MySQL 8.0+** -- 请参见[前置条件](../setup/prerequisites.md)
-- 在 `.env` 文件中配置数据库连接字符串 -- 请参见[环境变量](../setup/environment-variables.md)
+- 安装 **Node.js 24** -- 请参见[前置条件](../setup/prerequisites.md)。SQLite 已内置于 Node 中，因此无需其他任何组件
+- 设置 API -- 请参见[本地 API 设置](./local-setup.md)
 
 </div>
+
+:::info
+2026 年 12 月之前，API 为每个模块使用一个 MySQL 数据库。现已不再支持 MySQL，`*_CONNECTION_STRING` 设置、`tools/migrations/` 以及 `yarn migrate` 指令均已移除。
+:::
 
 ## 架构概览
 
 ```
-Api
-├── membership_db   ← People, groups, permissions
-├── attendance_db   ← Services, sessions, records
-├── content_db      ← Pages, sections, elements
-├── giving_db       ← Donations, funds, payments
-├── messaging_db    ← Conversations, notifications
-└── doing_db        ← Tasks, plans, assignments
+.storage/development/          (local development; /data in the Docker image)
+├── shared.sqlite              ← accounts, church list, public routes, shared catalogs
+├── churches/
+│   ├── <churchId>.sqlite      ← all of one church's data
+│   └── <churchId>.sqlite
+└── keys/                      ← generated JWT and encryption keys
+```
+
+在教会的文件中，每个数据表的名称都以其所属模块开头：
+
+```
+<churchId>.sqlite
+├── membership_people, membership_groups, …
+├── attendance_visits, attendance_sessions, …
+├── content_pages, content_events, …
+├── giving_donations, giving_funds, …
+├── messaging_messages, messaging_notifications, …
+└── doing_tasks, doing_plans, …
 ```
 
 ### 关键设计决策
 
-- **每模块一库** -- 每个模块维护自己的 MySQL 数据库，并配有专属连接池（由 `KyselyPool` 管理）。这使模块之间保持解耦，并支持各自独立的模式演进。
-- **独占所有权** -- 某个模块的数据表只能由该模块自身的代码进行读写。当另一个模块需要这些数据时，它会调用所属模块的网关，而不是直接查询这些表——参见[跨模块通信](./module-structure.md#cross-module-communication)。
-- **不使用 ORM 的仓储模式** -- 所有数据访问都通过仓储类完成，这些类使用 Kysely 查询构建器针对模块的模式构建带类型的 SQL。这让开发者能够完全掌控查询性能和行为。
-- **原生多租户设计** -- 每个查询都以 `churchId` 为作用域限定。所有数据表都包含 `churchId` 列，仓储层会自动强制执行租户隔离。
+- **每间教会一个文件** -- 教会的数据存放在以其教会 ID 命名的文件中。每个数据表也都包含 `churchId` 栏位，文件会拒绝属于其他教会的记录。
+- **共享目录** -- `shared.sqlite` 保存须在选定教会之前即可查得的资料，或不属于任何单一教会的资料：使用者及其教会关联、教会、登录与 OAuth 记录、公开网域与子网域路由、圣经与诗歌目录，以及[内容共享库](../architecture/commons.md)。
+- **模块独占所有权** -- 某模块的数据表只能由该模块自身的代码读取与写入。当其他模块需要这些数据时，应调用拥有该数据的模块的网关，而不是直接查询这些数据表——请参见[跨模块通信](./module-structure.md#cross-module-communication)。
+- **不使用 ORM 的存储库模式** -- 所有数据访问都通过存储库类完成，这些类使用 Kysely 查询构建器构建带类型的 SQL。
 
-## 连接字符串
+### 查询如何到达其文件 {#how-a-query-reaches-its-file}
 
-每个模块的数据库连接都在 `.env` 中使用标准的 MySQL 连接字符串格式进行配置：
+存储库使用纯数据表名称（`people`，而非 `membership_people`）。模块的 `getDb()` 会从 `KyselyPool` 返回一个 Kysely 实例，它会将查询发送至共享目录或当前教会的文件，并在过程中加上模块前缀。
 
-```
-mysql://user:password@host:port/database
-```
+存储库仍会编写 MySQL 风格的 SQL，API 会在执行前将其转换为 SQLite。修改查询后，请执行 `yarn test:sqlite` 与 `yarn test`，特别是包含原生 SQL 的查询。
 
-例如，一个本地开发环境的配置可能是这样：
+在正式环境与示范环境中，API 运行于 AWS Lambda，由一台私有的工作服务器负责管理文件。在本地及自托管服务器上，则由单一 Node 进程处理所有工作。
 
-每个模块会从名为 `<MODULE>_CONNECTION_STRING` 的环境变量中读取自己的连接信息：
+## 设置本地数据 {#set-up-local-data}
 
-```env
-MEMBERSHIP_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_membership
-ATTENDANCE_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_attendance
-CONTENT_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_content
-GIVING_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_giving
-MESSAGING_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_messaging
-DOING_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_doing
-```
+`yarn dev` 首次运行时会在 `.storage/development` 下建立一个空的数据库。以下指令用于管理该数据库。请先停止开发服务器：
 
-:::info
-在生产环境中，连接字符串存储在 AWS SSM 参数存储中，并由 `Environment` 类在启动时读取。
+| 指令 | 作用 |
+|---------|--------------|
+| `yarn initdb` | 在不启动服务器的情况下建立本地文件，或升级既有文件 |
+| `yarn populateDemo` | 将范例数据加入空的开发目录 |
+| `yarn reset-demo` | 将现有数据保留一旁，并以全新的范例数据重新开始 |
+
+`yarn reset-demo` 不会删除任何内容。它会将旧文件夹重新命名为 `.storage/development.previous-<timestamp>`。
+
+:::warning
+请将整个文件夹（包括其密钥）保持在一起。同一时间只有一个 API 进程可以开启它。
 :::
 
-## 模式脚本
+## 模式变更 {#schema-changes}
 
-数据表的模式以 Kysely 迁移的形式定义在 `tools/migrations/` 目录中，并按模块组织：
+无需执行任何迁移指令。API 会自行将文件更新至最新状态：
 
-```
-tools/migrations/
-├── membership/
-├── attendance/
-├── content/
-├── giving/
-├── messaging/
-└── doing/
-```
+- 共享目录会在 API 启动时升级。
+- 教会的文件会在 API 为该教会提供服务之前升级。
 
-迁移脚本定义了表的创建、索引以及模式变更。`tools/dbScripts/` 目录中保存了可在模式之上加载的演示和种子数据。
+每次升级都会在事务中执行并记录在文件中，且 API 会先为教会的文件保存一份副本。若升级失败，原始数据将保持不变。
 
-## 数据库初始化
+变更应放在哪里取决于数据表：
 
-### 初始化所有数据库
+| 变更 | API 仓库中的文件 |
+|--------|------|
+| 教会文件中的数据表 | 在 `deploy/church-store/lifecycle.cjs` 的 `schemaMigrations` 中新增一项 |
+| 共享目录中的数据表 | 在 `tools/shared-trial/schema.mjs` 中新增一个步骤 |
+| TypeScript 类型 | 该模块的 `src/modules/<module>/db/DatabaseTypes.ts` |
 
-```bash
-npm run initdb
-```
-
-此命令会创建全部六个数据库，并为每个数据库运行迁移。
-
-### 初始化单个模块
-
-```bash
-npm run initdb -- --module=membership
-```
-
-:::tip
-在处理某个特定模块时，您可以只重新初始化该模块的数据库，而不影响其他模块。
-:::
+切勿修改已发布的步骤或基线结构。编写之前，请先阅读[发布教会架构变更](https://github.com/ChurchApps/Api/blob/main/deploy/church-store/MIGRATIONS.md)。该文档涵盖条目格式、测试，以及如何安全地重命名或转换栏位。
 
 ## 数据访问模式
 
@@ -124,11 +121,12 @@ const people = await repos.person.loadAll(churchId);
 
 ## 跨模块引用
 
-由于每个模块的数据都存放在各自独立的数据库中，因此模块边界之间不存在外键或 SQL 联接。当某条记录与另一个模块的数据相关联时，它只会存储该记录的 id——例如，giving 数据库中的一条捐款记录会携带 membership 数据库中某个人的 `personId`——任何跨模块的数据组合都在应用程序代码中完成。
+即使教会的各个模块共享同一个文件，模块边界之间仍不存在外键或 SQL 联接。与其他模块数据相关的记录只会储存该记录的 id——例如，giving 模块中的一笔奉献会带有 membership 模块中某个人员的 `personId`——任何跨模块的数据组合都在应用程序代码中完成。
 
-正是这一约束让模块边界真正具有意义：每个模式都可以独立演进，某个模块的数据库可以迁移到自己的服务器上，甚至某个模块还可以被拆分为独立的服务，而无需理清共享数据表或跨数据库查询的纠葛。
+正是这一约束让模块边界真正具有意义：每个模块的架构都可以在不理清共享数据表或跨模块查询的情况下独立变更。
 
 ## 相关文章
 
 - **[模块结构](./module-structure.md)** -- 每个模块内部控制器和仓储的组织方式
 - **[本地 API 环境搭建](./local-setup.md)** -- 完整的分步搭建指南
+- **[使用 Docker 自托管](../deployment/docker.md#data-backups-and-file-storage)** -- 在您自己的服务器上备份与还原文件

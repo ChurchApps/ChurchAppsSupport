@@ -26,7 +26,7 @@ Das FreePlay Admin unter [admin.freeplay.church](https://admin.freeplay.church) 
 ## Anmelden
 
 1. Rufen Sie [admin.freeplay.church](https://admin.freeplay.church) auf.
-2. Melden Sie sich mit Ihrer ChurchApps-E-Mail-Adresse und Ihrem Passwort an — dasselbe Login, das Sie für B1 Admin verwenden. Ein eigenes FreePlay-Konto gibt es nicht.
+2. Melden Sie sich mit Ihrer ChurchApps-E-Mail-Adresse und Ihrem Passwort an — dasselbe Login, das Sie für B1 Admin verwenden. Sie können auch auf **Mit Google fortfahren** oder **Mit Microsoft fortfahren** klicken, um sich mit einem Google- oder Microsoft-Konto anzumelden, das dieselbe E-Mail-Adresse verwendet. Ein eigenes FreePlay-Konto gibt es nicht.
 3. Gehört Ihr Login zu mehr als einer Gemeinde, wählen Sie die Gemeinde, deren Bildschirme Sie verwalten möchten. Sie können später über das Benutzermenü oben rechts die Gemeinde wechseln; das FreePlay Admin kehrt dann zur Seite **Screens** zurück.
 
 Nach der Anmeldung landen Sie auf **Screens**. Wenn Sie einen bestimmten Link geöffnet haben, etwa einen Kopplungslink aus dem QR-Code eines Fernsehers, führt Sie das FreePlay Admin stattdessen dorthin.

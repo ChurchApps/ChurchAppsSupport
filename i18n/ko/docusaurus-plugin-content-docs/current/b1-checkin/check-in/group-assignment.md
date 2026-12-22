@@ -51,7 +51,9 @@ description: "B1 Checkin에서 각 예배 시간마다 가족 구성원이 참�
 
 ## 닫힌 방
 
-스태프가 B1 Admin에서 닫아 둔 방에는 빨간색 **Closed**(닫힘) 배지가 붙고 흐리게 표시됩니다. 탭하면 **Nursery is closed for check-in -- check in anyway?**(Nursery는 체크인이 닫혀 있습니다 -- 그래도 체크인할까요?)라고 묻습니다. 스태프가 허락한 경우에만 **Check In Anyway**를 탭하고, 그렇지 않다면 **Cancel**을 탭하고 열려 있는 방을 고르세요. 진행하더라도 방이 가득 찼거나 닫혀 있으면 서버가 체크인을 거부할 수 있습니다. [가득 찬 방과 봉사자 비율](./completing-checkin.md#full-rooms-and-volunteer-ratios)을 참조하세요.
+선택하는 동안 키오스크는 약 30초마다 서버와 함께 각 객실의 상태를 확인합니다. 열려 있는 객실에는 녹색 **Open** 배지가 표시되며, [정원](../../b1-admin/attendance/checkin-safety.md#room-capacity-and-closing-a-room)에 도달하면 빨간색 **Full** 배지가 표시됩니다. 가득 찬 객실도 탭할 수 있지만 서버가 그곳의 체크인을 거부하므로 다른 객실을 고르세요.
+
+직원이 B1 Admin에서 닫은 객실에는 빨간색 **Closed** 배지가 붙고 흐리게 표시됩니다. B1 Admin에서 객실을 닫으면 예배를 다시 고르지 않아도 약 30초 안에 키오스크에 반영됩니다. 탭하면 **Nursery is closed for check-in -- check in anyway?**라고 묻습니다. 직원이 허락한 경우에만 **Check In Anyway**를 탭하고, 그렇지 않다면 **Cancel**을 탭하고 열려 있는 객실을 고르세요. 진행하더라도 객실이 가득 찼거나 닫혀 있으면 서버가 체크인을 거부할 수 있습니다. [가득 찬 객실과 봉사자 비율](./completing-checkin.md#full-rooms-and-volunteer-ratios)을 참조하세요.
 
 ## 그룹 없음 선택하기
 

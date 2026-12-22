@@ -1,6 +1,6 @@
 ---
 title: "Segurança de dados"
-description: "Veja como a ChurchApps protege os dados da sua igreja no B1 Admin, desde senhas com hash e HTTPS até bancos de dados separados e ferramentas de dados do GDPR."
+description: "Veja como a ChurchApps protege os dados da sua igreja no B1 Admin, desde senhas com hash e HTTPS até um arquivo de banco de dados separado para cada igreja e ferramentas de dados do GDPR."
 ---
 
 # Segurança de dados
@@ -38,10 +38,12 @@ Usamos as boas práticas de segurança do setor, incluindo a criptografia de tod
 
 ## Segregação de dados {#data-segregation}
 
-Os dados são separados em bancos de dados diferentes conforme o escopo. Cada um dos nossos módulos (Membresia, Doações, Presença, Mensagens, Atividades e Conteúdo) é um silo independente de dados, com seus próprios bancos de dados. Se um deles for comprometido, a utilidade dos dados fica limitada sem que os outros também sejam comprometidos. Por exemplo, se a API/banco de dados de Doações fosse comprometida, um agente mal-intencionado poderia obter acesso a uma lista de doações e datas (mas nunca dados de cartão ou de conta bancária). No entanto, não teria acesso a quais usuários fizeram as doações nem a quais igrejas elas se destinavam, pois esses dados ficam no banco de dados de Membresia, separado.
+Os dados de cada igreja são armazenados em seu próprio arquivo de banco de dados. Seus membros, grupos, doações, presença, mensagens, tarefas e conteúdo do site ficam em um arquivo que pertence somente à sua igreja, e o arquivo não aceita registros de outra igreja. Dentro do arquivo de uma igreja, cada parte do B1 (Membresia, Doações, Presença, Mensagens, Atividades e Conteúdo) mantém seu próprio conjunto de tabelas.
+
+Um banco de dados compartilhado separado guarda o que é necessário antes de uma igreja ser escolhida, como contas de login com senhas com hash, a lista de igrejas e a quais igrejas cada login pertence.
 
 :::info
-A segregação de dados significa que comprometer um sistema não dá acesso a todos os dados da igreja. Cada API opera de forma independente, com seu próprio banco de dados, limitando o impacto de qualquer possível vazamento.
+Como cada igreja tem seu próprio arquivo, os registros dela ficam separados dos de todas as outras igrejas. Suas funções e permissões controlam quem dentro da sua igreja pode ver cada tipo de dado.
 :::
 
 ## Acesso limitado {#limited-access}

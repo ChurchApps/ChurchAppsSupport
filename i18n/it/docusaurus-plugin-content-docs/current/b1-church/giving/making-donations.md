@@ -80,7 +80,7 @@ Se le donazioni effettuate sono state registrate in più di una valuta, il total
 Le donazioni vengono elaborate in modo sicuro dal fornitore di pagamenti collegato dalla tua chiesa. Con cosa puoi pagare dipende da quel fornitore:
 
 - **Stripe** -- carta di credito o di debito (inclusi Apple Pay e Google Pay per le donazioni una tantum), oppure conto bancario (ACH negli Stati Uniti, addebito diretto pre-autorizzato in Canada).
-- **Kingdom Funding** -- carta di credito o di debito, oppure conto bancario (ACH), scelto con l'interruttore **Carta** / **Conto bancario (ACH)**.
+- **Kingdom Funding** -- carta di credito o di debito, oppure conto bancario (ACH), scelto con l'interruttore **Carta** / **Conto bancario (ACH)**. La tua chiesa può applicare una commissione di elaborazione diversa per le donazioni da conto bancario, quindi la commissione proposta per coprire le spese si aggiorna quando passi da **Carta** a **Conto bancario (ACH)**.
 - **Paystack** (chiese in Africa) -- carte locali, denaro mobile e bonifico bancario, nella tua valuta locale; il pagamento si completa in una finestra Paystack sicura.
 - **PayPal e Venmo** -- le chiese che hanno già attivato PayPal mostrano i pulsanti **PayPal** e **Venmo** sopra i campi della carta per le offerte una tantum. Le donazioni ricorrenti usano i campi della carta.
 

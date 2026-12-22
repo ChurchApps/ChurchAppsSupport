@@ -38,6 +38,15 @@ description: "带你登录 B1 Admin、熟悉仪表板与快速菜单，并在探
 请先前往[设置](./settings/index.md)页面，配置教会名称、品牌形象以及团队权限。这样你之后设置的其他内容才能正确显示。
 :::
 
+## 将 B1 Admin 安装为应用 {#installing-b1-admin}
+
+您可以将 B1 Admin 安装到手机、平板或电脑上，使其从主屏幕或应用列表中打开，并以独立窗口运行，无需浏览器标签页。如果您的浏览器支持此功能，菜单中（位于个人头像下方）以及您的[个人资料页面](./profile/managing-profile.md)上会显示**安装 B1Admin**按钮：
+
+- **Chrome、Edge 和 Android** -- 点击**安装 B1Admin**，然后确认浏览器的安装提示。如果无法打开该提示，B1 Admin 会告诉您：“打开浏览器菜单，如可用，请选择安装 B1Admin。”
+- **iPhone 和 iPad** -- 点击**安装 B1Admin**查看步骤：“在 Safari 中打开 B1Admin，点击分享，选择添加到主屏幕，然后点击添加。”
+
+安装后的 B1 Admin 以及您已在使用已安装的应用时，该按钮会隐藏。已安装的应用与 B1 Admin 相同，使用同一账户登录。
+
 <a id="finding-anything-quickly-with-the-command-palette"></a>
 
 ## 使用快速菜单 {#getting-around-with-the-jump-menu}

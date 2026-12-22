@@ -26,7 +26,8 @@ Kinakailangan ang mga ito anuman ang proyektong pagtatrabahuhan mo:
 | Tool | Bersyon | Mga Tala |
 |------|---------|-------|
 | **Node.js** | 24+ | Kailangan ng bawat `package.json` ng proyekto ang Node.js 24 o mas bago (`engines`), at nagbi-build ang CI sa Node 24. May `.nvmrc` ang B1App at LessonsApp |
-| **npm** | Kasama ng Node.js | Ginagamit na package manager sa lahat ng proyekto |
+| **npm** | Kasama ng Node.js | Ginagamit ng mga proyektong hindi nagpi-pin ng bersyon ng Yarn |
+| **Yarn** | Pinipin ng bawat proyekto | Ginagamit ng mga APIs, web app, mobile app, at Packages ang Yarn. Patakbuhin ang `corepack enable` nang isang beses, at kukunin ng bawat proyekto ang bersyon sa `package.json` nito |
 | **Git** | Pinakabago | Magkakahiwalay na repository ang bawat proyekto |
 
 :::tip
@@ -35,13 +36,7 @@ Gumamit ng Node version manager tulad ng [nvm](https://github.com/nvm-sh/nvm) (m
 
 ## Backend API Development
 
-Kung balak mong patakbuhin ang API nang lokal (sa halip na gamitin ang mga demo API):
-
-| Tool | Bersyon | Mga Tala |
-|------|---------|-------|
-| **MySQL** | 8.0+ | Gumagamit ang bawat API module ng sarili nitong database |
-
-Kakailanganin mo ng anim na database para sa core API: `membership`, `attendance`, `content`, `giving`, `messaging`, at `doing`. May mga script ang API para i-initialize ang schema -- tingnan ang gabay na [API local setup](../api/local-setup.md).
+Ang mga tool sa itaas ang kailangan mo para patakbuhin ang API nang lokal (sa halip na ituro sa mga demo API). Nakaimbak ang datos ng API sa SQLite, na built-in sa Node.js 24, at gumagawa ito ng mga database file sa unang pagsisimula nito. Tingnan ang gabay na [API local setup](../api/local-setup.md).
 
 ## Mobile App Development
 
@@ -103,10 +98,9 @@ xcode-select --install
 Patakbuhin ang mga command na ito para makumpirmang tama ang lahat ng naka-install:
 
 ```bash
-node --version    # Dapat mag-print ng v20.x.x o mas mataas
+node --version    # Should print v24.x.x or higher
 npm --version     # Dapat mag-print ng 10.x.x o mas mataas
 git --version     # Dapat mag-print ng git version 2.x.x
-mysql --version   # Kailangan lang para sa lokal na API development
 ```
 
 ## Susunod na Hakbang

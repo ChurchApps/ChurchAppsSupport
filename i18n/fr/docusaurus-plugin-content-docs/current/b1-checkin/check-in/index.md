@@ -19,7 +19,7 @@ Le processus d'enregistrement dans B1 Church Checkin suit un déroulement simple
 4. **[Affecter des groupes](./group-assignment.md)** -- Choisissez la classe ou le groupe que chaque membre de la famille doit fréquenter pour chaque heure de service.
 5. **[Ajouter des invités](./adding-guests.md)** (facultatif) -- Ajoutez un visiteur à votre foyer s'il vous accompagne.
 6. **[Finaliser l'enregistrement](./completing-checkin.md)** -- Appuyez sur le bouton d'enregistrement pour soumettre la présence et imprimer les étiquettes.
-7. **[Récupération](./checking-out.md)** (postes surveillés) -- Au moment de la récupération, vérifiez le code de sécurité et la personne venant chercher l'enfant, avec les listes de personnes autorisées, l'appel des parents et la réimpression des étiquettes.
+7. **[Récupération](./checking-out.md)** (postes d'enregistrement assisté et de sortie) -- Au moment de la récupération, vérifiez le code de sécurité et la personne venant chercher l'enfant, avec les listes de personnes autorisées, une confirmation de la récupération et la réimpression des étiquettes.
 
 Une fois l'enregistrement terminé, l'application affiche un écran de réussite et retourne automatiquement à l'écran de recherche, prête pour la famille suivante.
 
@@ -48,5 +48,5 @@ Assurez-vous que les éléments suivants sont configurés dans B1 Admin avant d'
 - Les **personnes** sont ajoutées au système avec leurs associations de foyer. Consultez [ajouter des personnes](../../b1-admin/people/adding-people.md).
 
 :::info
-Si vous n'avez pas encore configuré le kiosque lui-même, consultez [Prise en main](../getting-started/index.md) pour les instructions d'installation, de connexion, de configuration de l'imprimante et des [paramètres d'administration](../getting-started/admin-settings.md), comme le mode station avec personnel et le NIP du kiosque.
+Si vous n'avez pas encore configuré le kiosque lui-même, consultez [Prise en main](../getting-started/index.md) pour les instructions d'installation, de connexion, de configuration de l'imprimante et des [paramètres d'administration](../getting-started/admin-settings.md), comme le mode de poste et le NIP du kiosque.
 :::

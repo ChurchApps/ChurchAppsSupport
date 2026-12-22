@@ -30,7 +30,7 @@ Only QR codes are read on the lookup scanner. The printed label barcode can be s
 ## Scanning a Code
 
 1. On the [lookup screen](./looking-up-members.md), tap **Scan code** (the QR icon below the keypad).
-2. The **Scan Code** screen opens with the camera view and the hint **Hold the QR code from your phone up to the camera**. The **front** camera is used by default so a wall-mounted tablet faces the person; tap the **flip camera** button in the corner of the camera view to switch to the back camera.
+2. The **Scan Code** screen opens with the camera view and the hint **Hold the QR code from your phone up to the camera**. The **front** camera is used by default so a wall-mounted tablet faces the person (change the default under **Scanner camera** in [Admin Settings](../getting-started/admin-settings.md#the-admin-settings-options)); tap the **flip camera** button in the corner of the camera view to switch to the back camera.
 3. Hold the phone steady a few inches from the camera. The tablet vibrates when it reads the code.
 4. The kiosk shows **Printing your labels...** with the photos and first names of the people it found, then sends the labels to the printer.
 5. When printing finishes, a **Labels sent to printer** message appears and the kiosk returns to the lookup screen, ready for the next family.

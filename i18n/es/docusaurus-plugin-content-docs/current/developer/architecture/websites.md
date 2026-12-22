@@ -122,7 +122,7 @@ La nueva tabla `membership.sites` es deliberadamente pequeña:
 | `id` | `char(11)` PK | |
 | `churchId` | `char(11)` | Iglesia propietaria |
 | `name` | `varchar(255)` | Nombre visible (por ejemplo, "Español", "Youth") |
-| `subDomain` | `varchar(45)` | **Índice único**: espacio de nombres global (abajo) |
+| `subDomain` | `varchar(45)` | **Único** — espacio de nombres global (abajo) |
 
 El alcance por sitio es entonces una única columna, no nullable, agregada a las tablas de contenido y de dominios:
 
@@ -131,9 +131,9 @@ El alcance por sitio es entonces una única columna, no nullable, agregada a las
 | `domains` (membership) | `siteId char(11) NOT NULL DEFAULT ''` | El dominio sirve el sitio principal |
 | `pages`, `links`, `globalStyles`, `blocks` (content) | `siteId char(11) NOT NULL DEFAULT ''` | Sitio principal; y en **`blocks`**, `''` además significa *compartido entre todos los sitios* |
 
-Dos migraciones agregan todo esto (`tools/migrations/membership/2026-07-02_sites.ts`, `tools/migrations/content/2026-07-02_site_id.ts`). Como la columna tiene `''` por defecto, cada fila existente conserva el comportamiento actual sin necesidad de rellenar datos.
+Los tipos anteriores son los lógicos; los datos se guardan en SQLite (consulte [Base de datos](../api/database.md)). Como la columna tiene `''` por defecto, cada fila existente conserva el comportamiento actual sin necesidad de rellenar datos.
 
-**Espacio de nombres global de subdominios.** `sites.subDomain` comparte *un único* espacio de nombres con `churches.subDomain`: un subdominio de sitio nunca puede chocar con un subdominio de iglesia ni con el de otro sitio. Esto se aplica en **ambas** rutas de guardado: `SiteController.save` rechaza un slug que coincida con `churches` o con `sites`, y `ChurchController.validateSave` hace lo mismo en sentido inverso. Un índice único en `sites.subDomain` lo respalda a nivel de base de datos.
+**Espacio de nombres global de subdominios.** `sites.subDomain` comparte *un único* espacio de nombres con `churches.subDomain`: un subdominio de sitio nunca puede chocar con un subdominio de iglesia ni con el de otro sitio. Esto se aplica en **ambas** rutas de guardado: `SiteController.save` rechaza un slug que coincida con `churches` o con `sites`, y `ChurchController.validateSave` hace lo mismo en sentido inverso. La base de datos de directorio compartida, que contiene todas las rutas de subdominio público, también rechaza un duplicado.
 
 **La unicidad de páginas** se amplió de `(churchId, url)` a `(churchId, siteId, url)`, de modo que dos sitios de una misma iglesia pueden tener cada uno su propio `/about`.
 

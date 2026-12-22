@@ -110,16 +110,13 @@ Commons 审核仅限工作人员使用——各个教会永远看不到这个队
 
 ## 数据库迁移 {#database-migrations}
 
-**Deploy Prod** 工作流会自行应用待执行的迁移。托管的数据库只接受来自 API 网络内部的连接，因此 GitHub 运行器无法访问它们；取而代之的是，在 `serverless deploy` 完成后，该工作流会调用 API 的 `migrate` Lambda（`api-Prod-migrate`），由它以与本标签页相同的运行器执行每个模块的待执行迁移，并且如果任何模块出错或被拒绝，部署即告失败。**Rollback Prod** 只会回滚 Lambda 代码；已应用的迁移会保持已应用状态。**Database Migrations** 标签页用于检查状态、执行部署未涵盖的任何迁移（例如演示环境，其部署不会执行迁移），以及为没有迁移历史的模块建立基线。（自托管的 Docker 安装在 API 容器启动时仍会自动运行迁移。）
+**Database Migrations** 标签页已无需管理任何内容。API 将数据存储在 SQLite 文件中，并会自行升级（参见[架构变更](/docs/developer/api/database#schema-changes)）。该标签页仅显示以下说明："SQLite databases are upgraded automatically when the server opens them. No manual migration is required."
 
-该标签页显示当前环境，以及每个模块（membership、attendance、giving 等）一行，包括其状态、已应用和待执行迁移的数量，以及最近一次应用的迁移。
+`GET /membership/serverHealth/migrations` 仍会回应，返回 `storage: "sqlite"` 和空的 `modules` 列表。执行、检测或记录迁移的路由已被移除。
 
-- **Run Pending Migrations**（运行待执行迁移）会按顺序逐个模块应用所有待执行的迁移。遇到第一个失败即停止，并显示每个模块已应用的内容。
-- 标记为 **No history**（无历史记录）的模块，其数据库早于迁移追踪功能。这类模块永远不会被自动运行，因为那样会将旧的数据迁移重新应用到实时表上。请改为对该模块点击 **Check Schema**（检查架构）。API 会将每个迁移创建的表、列和索引与实时数据库进行比对，并将每个迁移标记为 **Already applied**（已应用）、**Missing**（缺失）、**Partly applied**（部分应用）或 **Data only**（仅数据）。检查操作不会更改任何内容。
-- 在检查结果中，**Record as Already Applied**（记录为已应用）会将检测到的迁移写入迁移历史，但不会实际运行它们（需要确认）。直到最后一个 **Already applied** 迁移为止的所有内容都会被记录，包括该范围内的 **Data only** 迁移；**Missing** 迁移则保持待执行状态，之后可以通过 **Run Pending Migrations** 正常运行。
-- **Partly applied**（部分应用）的迁移会阻止记录。如果该迁移可以安全地再次运行（请先阅读其内容），请勾选 **Re-run**（重新运行），使其保持待执行状态，并从头再次运行。
+## 向已连接的应用委派服务器管理权限 {#oauth-delegation}
 
-服务器管理面板与 CLI（`yarn migrate:up`）使用相同的 Kysely 迁移器和 `kysely_migration` 表，因此两者对已应用内容的判断始终一致。后端端点包括 `GET /membership/serverHealth/migrations`、`POST /membership/serverHealth/migrations/:module/run`、`GET .../:module/detect` 和 `POST .../:module/baseline`，均仅限 Server.Admin 访问。
+通过 OAuth 连接的应用（例如 [Claude 连接器](/docs/b1-admin/integrations/claude)）默认绝不会获得您的 **Server.Admin** 权限。当服务器管理员连接一个自行注册的应用时，B1 Admin 授权页面会新增一个 **Grant full server admin access** 复选框。勾选后，该应用将获得您在教会中的全部权限，以及服务器范围的管理权限，包括影响其他教会的更改。其访问令牌最多有效 15 分钟，而一旦您失去 **Server.Admin** 权限，续期便会失败。请仅为您信任的应用启用此选项。完整规则请参阅[服务器管理员委派](/docs/developer/api/connected-apps#server-admin-delegation)。
 
 ## 相关页面
 

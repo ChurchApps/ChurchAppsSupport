@@ -26,7 +26,8 @@ Disse kreves uavhengig av hvilket prosjekt du jobber med:
 | Verktøy | Versjon | Merknader |
 |------|---------|-------|
 | **Node.js** | 24+ | Hvert prosjekts `package.json` krever Node.js 24 eller nyere (`engines`), og CI bygger på Node 24. B1App og LessonsApp inkluderer en `.nvmrc` |
-| **npm** | Følger med Node.js | Brukes som pakkehåndterer på tvers av alle prosjekter |
+| **npm** | Følger med Node.js | Brukes av prosjekter som ikke fester en Yarn-versjon |
+| **Yarn** | Festet av hvert prosjekt | API-ene, webappene, mobilappene og Packages bruker Yarn. Kjør `corepack enable` én gang, så plukker hvert prosjekt opp versjonen i sin `package.json` |
 | **Git** | Nyeste | Hvert prosjekt er et eget repositorium |
 
 :::tip
@@ -35,13 +36,7 @@ Bruk en Node-versjonshåndterer som [nvm](https://github.com/nvm-sh/nvm) (macOS/
 
 ## Utvikling av backend-API
 
-Hvis du planlegger å kjøre API-et lokalt (i stedet for å peke mot demo-API-ene):
-
-| Verktøy | Versjon | Merknader |
-|------|---------|-------|
-| **MySQL** | 8.0+ | Hver API-modul bruker sin egen database |
-
-Du trenger seks databaser for kjerne-API-et: `membership`, `attendance`, `content`, `giving`, `messaging` og `doing`. API-et inneholder skript for å initialisere skjemaet -- se veiledningen [lokalt oppsett av API](../api/local-setup.md).
+Verktøyene over er alt du trenger for å kjøre API-et lokalt (i stedet for å peke mot demo-API-ene). API-et lagrer dataene sine i SQLite, som er innebygd i Node.js 24, og oppretter databasefilene første gang det starter. Se veiledningen [lokalt API-oppsett](../api/local-setup.md).
 
 ## Utvikling av mobilapp
 
@@ -103,10 +98,9 @@ xcode-select --install
 Kjør disse kommandoene for å bekrefte at alt er installert:
 
 ```bash
-node --version    # Skal skrive ut v20.x.x eller høyere
+node --version    # Should print v24.x.x or higher
 npm --version     # Skal skrive ut 10.x.x eller høyere
 git --version     # Skal skrive ut git version 2.x.x
-mysql --version   # Kun nødvendig for lokal API-utvikling
 ```
 
 ## Neste steg

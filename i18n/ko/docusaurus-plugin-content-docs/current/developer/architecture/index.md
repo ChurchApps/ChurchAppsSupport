@@ -22,7 +22,7 @@ ChurchApps는 약 20개의 독립된 저장소로 구성되어 있으며, 모노
 │  B1Admin    staff dashboard    │   HTTPS    │   membership    attendance    content        │
 │  B1App      member portal +    │ ─────────▶ │   giving        messaging     doing          │
 │             church websites    │            │                                              │
-│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   one MySQL database per module (6 total)    │
+│  B1Checkin  check-in kiosk     │ ◀───WS───▶ │   SQLite: shared directory + file per church │
 │                                │            └──────────────────────────────────────────────┘
 │  FreePlay   TV content player  │            ┌──────────────────────────────────────────────┐
 └───────────────┬────────────────┘            │  LessonsApi — Lessons.church backend         │
@@ -34,7 +34,7 @@ ChurchApps는 약 20개의 독립된 저장소로 구성되어 있으며, 모노
 
 이 섹션에서 설명하는 모든 내용은 다음 두 가지 구조 규칙을 바탕으로 합니다.
 
-1. **모듈은 서로 격리되어 있습니다.** 각 Api 모듈은 자체 데이터베이스와 테이블을 소유하며, 다른 모듈과 앱은 해당 모듈의 REST 엔드포인트를 통해서만 데이터에 접근할 수 있습니다. [모듈 구조](../api/module-structure.md)를 참고하세요.
+1. **모듈은 서로 격리되어 있습니다.** 각 Api 모듈은 자체 테이블을 소유하며, 다른 모듈과 앱은 해당 모듈의 REST 엔드포인트를 통해서만 데이터에 접근할 수 있습니다. [모듈 구조](../api/module-structure.md)를 참고하세요.
 2. **공유 코드는 npm 패키지로 배포됩니다.** 앱은 서로의 소스 코드를 가져오지 않으며, 재사용되는 모든 코드는 `@churchapps/helpers`, `@churchapps/apphelper`, `@churchapps/apihelper`를 통해 저장소 경계를 넘습니다. [공유 라이브러리](../shared-libraries/index.md)를 참고하세요.
 
 ## 시스템 맵

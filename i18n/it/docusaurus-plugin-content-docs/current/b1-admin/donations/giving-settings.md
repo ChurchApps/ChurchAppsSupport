@@ -71,8 +71,19 @@ Queste tariffe servono a calcolare la commissione mostrata ai donatori (e alle i
 | Stripe, solo USD | **Tariffa fissa [ ACH ]** (percentuale), **Limite massimo [ ACH ]** (importo) | 0,8 e 5 |
 | PayPal | **Tariffa fissa [ PayPal ]**, **Commissione di transazione [ PayPal ]** | 0,30 e 2,9 |
 | Kingdom Funding | **Tariffa fissa [ Kingdom Funding ]**, **Commissione di transazione [ Kingdom Funding ]** | 0,30 e 2,9 |
+| Kingdom Funding, offerte bancarie | **Tariffa fissa [ Kingdom Funding ACH ]**, **Commissione di transazione [ Kingdom Funding ACH ]** | Vuoti (le offerte bancarie usano le tariffe delle carte Kingdom Funding) |
 
-La commissione sulla carta è calcolata in modo che la tua chiesa riceva l'intera donazione dopo la quota trattenuta dal processore: `(donazione + tariffa fissa) / (1 − percentuale) − donazione`. Per una donazione con carta di 100,00 con 0,30 e 2,9%, al donatore vengono chiesti 3,30. La commissione ACH è la percentuale della donazione, limitata dal **Limite massimo**. Se hai concordato tariffe particolari con il tuo fornitore, inseriscile qui così l'importo chiesto ai donatori corrisponde a quanto ti viene addebitato. Svuotare un campo ripristina il valore predefinito.
+La commissione sulla carta è calcolata in modo che la tua chiesa riceva l'intera donazione dopo la quota trattenuta dal processore: `(gift + flat rate) / (1 − percent) − gift`. Per una donazione con carta di 100,00 con 0,30 e 2,9%, al donatore vengono chiesti 3,30. La commissione ACH di Stripe si calcola allo stesso modo dalla percentuale ACH (senza importo fisso), poi viene limitata dal **Limite massimo**: per un'offerta bancaria di 100,00 con lo 0,8% vengono chiesti 0,81. Se hai concordato tariffe particolari con il tuo fornitore, inseriscile qui così l'importo chiesto ai donatori corrisponde a quanto ti viene addebitato. Svuotare un campo ripristina il valore predefinito.
+
+### Commissioni bancarie (ACH) di Kingdom Funding {#kingdom-funding-ach-fees}
+
+Con Kingdom Funding, le donazioni con carta usano **Tariffa fissa [ Kingdom Funding ]** e **Commissione di transazione [ Kingdom Funding ]**, e le donazioni da conto bancario (ACH) usano **Tariffa fissa [ Kingdom Funding ACH ]** e **Commissione di transazione [ Kingdom Funding ACH ]**. Il testo di aiuto sotto i campi lo riassume così: "Lascia vuoti i campi ACH per applicare la commissione della carta, oppure inserisci 0 per nessuna commissione."
+
+- **Vuoto** (il valore predefinito) -- quella parte della commissione bancaria usa il valore della carta, mostrato in grigio nel campo vuoto. Ciascun campo ACH usa il proprio valore di ripiego, quindi puoi impostare solo la percentuale e mantenere la tariffa fissa della carta.
+- **0** -- nessuna commissione per quella parte. Inserisci 0 in entrambi i campi ACH per non applicare alcuna commissione alle donazioni bancarie.
+- **Qualsiasi altro valore** -- usato per le donazioni bancarie al posto del valore della carta.
+
+La commissione bancaria usa la stessa formula della commissione sulla carta, così la chiesa riceve l'intera donazione. Ad esempio, con **Commissione di transazione [ Kingdom Funding ACH ]** a 3 e **Tariffa fissa [ Kingdom Funding ACH ]** a 0, a un'offerta bancaria di 100,00 vengono chiesti 3,09. Nel modulo di donazione, la commissione segue la scelta del donatore **Carta** / **Conto bancario (ACH)** e viene ricalcolata quando la cambia.
 
 :::info
 Cambiare la **Valuta** riempie di nuovo i campi delle commissioni sulla carta con le tariffe standard del fornitore per quella valuta, ma solo se non hai mai salvato valori tuoi. Le tariffe che hai salvato restano invariate.

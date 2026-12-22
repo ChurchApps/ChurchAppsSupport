@@ -23,7 +23,7 @@ Sobald Sie Ihren Haushalt überprüft und gegebenenfalls Gruppenzuweisungen vorg
 ## So checken Sie ein
 
 1. Tippen Sie auf dem **Bildschirm zur Haushaltsprüfung** unten auf die Schaltfläche **Check In**. Die Schaltfläche zeigt, wie viele Personen ausgewählt sind, zum Beispiel **Check In -- 3**.
-2. Die App übermittelt die Anwesenheitsdaten an den Server und zeigt den Schritt **Fertig** mit einem grünen Häkchen, **Alles erledigt!**, **Wir wünschen Ihnen einen schönen Gottesdienst.** sowie den Fotos und Vornamen aller Eingecheckten.
+2. Die App übermittelt die Anwesenheitsdaten an den Server und zeigt **Confirming check-in…**, bis der Server sie bestätigt. Danach zeigt sie den Schritt **Fertig** mit einem grünen Häkchen, **Alles erledigt!**, **Wir wünschen Ihnen einen schönen Gottesdienst.** sowie den Fotos und Vornamen aller Eingecheckten.
 
 Mehr ist nicht nötig. Die Anwesenheit Ihrer Familie wurde erfasst.
 
@@ -43,7 +43,7 @@ Solange ein Check-in abgelehnt wird, wird nichts gespeichert. Sie können die R�
 
 ## Etikettendruck {#label-printing}
 
-Wenn ein Netzwerkdrucker eingerichtet ist, druckt die App nach dem Check-in automatisch Etiketten. Der Erfolgsbildschirm zeigt **Namensschilder werden gedruckt...**, während es läuft, und **Namensschilder gedruckt**, sobald die Etiketten an den Drucker gesendet wurden.
+Wenn ein Netzwerkdrucker eingerichtet ist, druckt die App nach dem Check-in automatisch Etiketten, sobald der Server den Check-in bestätigt hat. Der Erfolgsbildschirm zeigt **Namensschilder werden gedruckt...**, während es läuft, und **Namensschilder gedruckt**, sobald die Etiketten an den Drucker gesendet wurden.
 
 - **Namensetiketten** werden für jede Person gedruckt, die einer Gruppe zugewiesen ist, für die die Einstellung **Namensschild drucken** aktiviert ist. Namensetiketten enthalten den Namen der Person, ihre Gruppenzuweisung sowie Allergie- und Hinweisangaben, sofern vorhanden.
 - **Abholzettel** werden gedruckt, sobald eine eingecheckte Person einer Gruppe angehört, für die die Einstellung **Abholung durch Eltern** aktiviert ist. Personen, die als **Volunteer** eingecheckt wurden, werden übersprungen. Eine Betreuungsperson, die in einem Raum mit Abholung durch Eltern eingesetzt ist, erhält daher keinen Abholzettel. Der Abholzettel listet die Kinder, ihre Gruppenzuweisungen und einen eindeutigen **vierstelligen Sicherheitscode** auf.
@@ -64,9 +64,11 @@ Wenn keine Etiketten gedruckt werden, öffnen Sie die Administratoreinstellungen
 
 Der Server zählt, wie viele Wochen in Folge jede Person den Gottesdienst besucht hat. Erreicht jemand ein Vielfaches von fünf – 5, 10, 15 Wochen und so weiter –, feiert der Erfolgsbildschirm mit Konfetti und einem Banner **Wochen in Folge!** und bleibt etwas länger stehen, damit die Familie es sieht. Es muss nichts eingerichtet werden; es geschieht automatisch.
 
-## Wenn etwas schiefgeht
+## Wenn etwas schiefgeht {#if-something-goes-wrong}
 
-Schlägt der Check-in oder der Etikettendruck fehl – meist weil das Tablet die Verbindung verloren hat –, zeigt der Erfolgsbildschirm **Etwas hat nicht geklappt -- bitte wenden Sie sich an eine Betreuungsperson.** und kehrt zum Suchbildschirm zurück. Für niemanden, der nicht gespeichert wurde, wurde etwas erfasst; suchen Sie die Familie daher erneut und checken Sie sie noch einmal ein. Wer bereits gespeichert wurde, sieht auf dem Haushaltsbildschirm **Bereits eingecheckt**. Siehe [Fehlerbehebung und Offline-Verhalten](../getting-started/troubleshooting.md).
+**Der Check-in kann nicht bestätigt werden.** Verliert das Kiosk die Verbindung oder antwortet der Server nicht, zeigt es **Check-in unconfirmed** – *Keep children with you. Ask staff to verify attendance before trying again.* –, und es werden keine Etiketten gedruckt. Tippen Sie auf **Back to lookup** (das Kiosk kehrt auch von selbst dorthin zurück). Der Check-in wurde möglicherweise gespeichert oder auch nicht, daher suchen Sie die Familie erneut: Wer gespeichert wurde, sieht auf dem Haushaltsbildschirm **Already checked in**. Checken Sie nur die Personen ein, die fehlen. Siehe [Fehlerbehebung und Offline-Verhalten](../getting-started/troubleshooting.md).
+
+**Die Etiketten werden nicht gedruckt.** Wurde der Check-in gespeichert, die Etiketten können aber nicht an den Drucker gesendet werden, erscheint das Fenster **Labels need attention**: *Check the printer before retrying. Some labels may have printed. Retrying sends the entire set again.* Tippen Sie nach der Behebung des Druckerproblems auf **Retry printing** oder auf **Continue without printing**, um ohne Etiketten abzuschließen – der Check-in bleibt in jedem Fall erfasst. Befolgen Sie das Verfahren Ihrer Kirche für fehlende oder doppelte Etiketten; ein Helfer kann sie später an einer Station im Modus Assisted Check-in oder Checkout [neu drucken](./checking-out.md#reprinting-labels). Läuft das Kiosk in einem Webbrowser, der nicht drucken kann, weist das Fenster darauf hin, dass zum Drucken eine native Station nötig ist.
 
 ## Was nach dem Check-in passiert
 

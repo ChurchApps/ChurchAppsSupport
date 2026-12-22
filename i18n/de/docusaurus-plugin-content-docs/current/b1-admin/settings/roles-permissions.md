@@ -124,6 +124,8 @@ Das Konto, mit dem sich ein [B1 Checkin](../../b1-checkin/getting-started/loggin
 
 Checkin wird nicht mehr über die Zeile **(Everyone)** erteilt. Die Mitgliedschaft in einer Rolle mit anderen Berechtigungen erlaubt es niemandem, den Kiosk zu betreiben; fügen Sie **Checkin** einer Rolle wie „Check-In Volunteers“ hinzu und nehmen Sie die Kiosk-Konten in diese Rolle auf.
 
+Mitarbeiter, die den Check-in über [Live Check-in](../attendance/live-check-in.md) beaufsichtigen, benötigen **View People** sowie **View Attendance** oder **Edit Attendance**; Eltern anpiepsen, Räume verschieben, Check-in-Typen korrigieren und den Notfall-Broadcast erfordern **Edit Attendance**. Das Registrieren und Verwalten von Check-in-Stationen auf dem Tab **Stations** erfordert **Edit Church Settings**.
+
 :::warning
 **Domain Admins** haben vollen Zugriff auf alle Bereiche Ihres ChurchApps-Kontos. Ihre Berechtigungen können nicht geändert oder eingeschränkt werden. Verwenden Sie diese Rolle nur für Ihre vertrauenswürdigsten Administratoren.
 :::

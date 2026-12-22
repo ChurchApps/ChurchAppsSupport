@@ -16,7 +16,7 @@ Elemente sind die Bausteine, die Sie in einen Abschnitt im [Seiteneditor](./page
 
 - Sie benötigen die Berechtigung **Inhalt bearbeiten** (content.edit), um den Editor zu öffnen
 - Lesen Sie zuerst [Den Seiteneditor verwenden](./page-editor.md), um zu erfahren, wie Sie Elemente hinzufügen, auswählen, verschieben und gestalten
-- Laden Sie die Fotos und Dokumente, die Sie verwenden möchten, unter [Dateien](./files.md) hoch; die Schaltflächen **Foto auswählen** unten öffnen dieselbe Galerie
+- Laden Sie die Fotos und Dokumente, die Sie verwenden möchten, unter [Dateien](./files.md) hoch; die Schaltflächen **Foto auswählen** unten öffnen dieselbe Galerie. Ihr Tab **Stock Photos** erlaubt außerdem, kostenlose Pexels-Fotos zu suchen, und unter **Website templates · AI-generated images** die zwölf KI-generierten Bilder, die die [Website-Vorlagen](./site-templates.md) verwenden (auch die Eingabe eines Suchbegriffs grenzt sie ein). Wählen Sie ein gesuchtes Foto oder ein Vorlagenfoto aus, öffnet sich das Zuschneidewerkzeug, damit Sie den Ausschnitt zuerst festlegen können.
 
 </div>
 

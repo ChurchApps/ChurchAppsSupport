@@ -28,11 +28,11 @@ Le tue schede e i tuoi compiti aperti compaiono in tre punti, sempre dal più re
 - **Io** -- una sezione **Le mie schede** e una sezione **I miei compiti**, ciascuna con i tre elementi più recenti e un link **Tutte le schede** / **Tutti i compiti**.
 - **I miei compiti** (`/mobile/myTasks`) -- l'elenco completo, con una sezione **Schede** e una sezione **Compiti**. Tocca **Torna a Io** per tornare indietro.
 
-Quando a te viene assegnata una scheda di flusso di lavoro, ricevi anche un'email con intestazione **Scheda assegnata:** con il flusso di lavoro, il passaggio e la scadenza della scheda. Il suo pulsante **Apri scheda** apre quella scheda qui. Puoi disattivare queste email da **Compiti e follow-up** in [Preferenze di notifica](./notification-preferences.md).
-
 Ogni riga mostra il titolo dell'elemento (oppure, per un compito senza titolo, la persona a cui si riferisce o il gruppo, per un compito assegnato a un gruppo). La riga di una scheda mostra la sua scadenza ("Scadenza" e la data) e un distintivo quando è **Scaduta** o **Posticipata**; la riga di un compito mostra di chi si tratta.
 
 Quando arriva una notifica su un compito o una scheda -- una nuova assegnazione, oppure una nuova nota su uno di essi -- toccarla apre **I miei compiti** con quell'elemento già aperto, sia che tu la tocchi nella tua casella di posta sia che arrivi come notifica push. Se la notifica riguarda un compito che non è nella tua lista, come uno che hai creato per qualcun altro, si apre quel compito in B1 Admin.
+
+Quando una scheda di flusso di lavoro ti viene assegnata, ricevi anche un'email con i dettagli della scheda e un pulsante **Apri scheda** che ti porta allo stesso punto. Se apri un link a una scheda assegnata a qualcun altro, la scheda si apre qui se hai il permesso di visualizzarla.
 
 ## Lavorare una scheda {#working-a-card}
 
@@ -42,10 +42,11 @@ Le schede arrivano dai flussi di lavoro che lo staff configura in B1 Admin (ad e
 - **Scadenza** -- la sua data di scadenza.
 - **Posticipata fino al** -- quando l'hai posticipata, la data in cui tornerà.
 - **Riguarda** -- la persona a cui si riferisce la scheda. Quando la rubrica condivide quella persona con te, il suo nome è un link al suo [profilo nella rubrica](../community/member-directory.md).
+- **Assegnata a** -- a chi è assegnata la scheda.
 - **Chiama** e **Scrivi** -- il numero di cellulare e l'indirizzo email della persona, quando sono registrati e condivisi con te. Tocca il numero per chiamare, oppure l'indirizzo per iniziare un'email.
 - **Creata** -- quando è stata creata la scheda.
 
-Poi scegli un'azione:
+Poi scegli un'azione. **Completa** e **Posticipa** compaiono solo quando la scheda è assegnata a te o hai il permesso di modificare le attività:
 
 - **Completa** -- conclude la scheda e chiude il pannello. Se la chiesa ha impostato degli esiti con nome per questo passaggio (ad esempio **Contattato** e **Nessuna risposta**), al posto di **Completa** compare un pulsante per ciascun esito; tocca quello giusto e la scheda prosegue di conseguenza.
 - **Posticipa** -- tocca **1 giorno**, **3 giorni** o **7 giorni** per mettere da parte la scheda. Resta nell'elenco contrassegnata come **Posticipata** e mostra **Posticipata fino al** con la data di ritorno.

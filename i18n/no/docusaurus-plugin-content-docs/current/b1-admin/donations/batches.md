@@ -31,6 +31,8 @@ Når du går til **Donations > Batches**, ser du en liste over batchene dine. Hv
 
 Over listen lar årsknappene deg vise bare batcher fra ett år, eller **All** batcher. Ved siden av dem filtrerer knappene **All**, **Open** og **Closed** listen etter status. Siden åpnes på **Open**, slik at du ser batcher som fortsatt arbeides med, og ferdige batcher er ett klikk unna under **Closed** eller **All**. Hvis alle batcher er lukket, sier listen det og viser deg til **All**. En oppsummering på én linje viser antall batcher, antall gaver og totalbeløpet for batchene som vises.
 
+På telefon vises hver batch som et stablet kort med feltene merket (for eksempel **Donations** og **Total**), og sorteringskontrollene for listen står over kortene.
+
 ## Opprette en ny batch
 
 1. Klikk på **Add Batch** øverst på siden.

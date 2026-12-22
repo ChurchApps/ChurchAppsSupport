@@ -25,13 +25,15 @@ Ang unang hakbang sa bawat check-in ay ang pagpili kung aling serbisyo ang iyong
 2. Makikita mo ang listahan ng lahat ng serbisyong na-configure para sa iyong simbahan. Bawat serbisyo ay lumalabas bilang row na nagpapakita ng pangalan ng serbisyo (halimbawa, "Sunday Morning" o "Wednesday Evening") at, sa ibaba nito, ang **campus** kung saan kabilang ang serbisyo.
 3. I-tap ang serbisyong dinadaluhan mo. Nagpapakita ng spinner ang row habang nilo-load ang serbisyo.
 
-Kinukuha ng app ang mga service time at grupong nauugnay sa serbisyong iyon, at dinadala ka sa [member lookup screen](./looking-up-members.md).
+Kinukuha ng app ang mga service time at grupong nauugnay sa serbisyong iyon, at dinadala ka sa [member lookup screen](./looking-up-members.md), o sa [check-out keypad](./checking-out.md) sa isang Checkout station.
+
+Sa isang Assisted Check-in station, ang serbisyong may laman pa ang [waiting list](../getting-started/troubleshooting.md#keeping-a-waiting-list-during-an-outage) ay nagpapakita ng **Resume waiting list** at ang bilang sa ilalim ng pangalan nito.
 
 ## Kapag Hindi Bukas ang Check-In
 
 Kung binigyan ng iyong administrator ng service time ng [check-in schedule](../../b1-admin/attendance/setup.md#setting-a-check-in-schedule), papayagan lamang ng app ang mga pamilyang pumili ng service time na iyon habang bukas ang check-in window nito. Ang mga service time na sarado ang window sa ngayon ay lumalabas pa rin sa [household screen](./household-review.md), ngunit may markang **Closed** (halimbawa, **Closed · opens Sun 9:30 AM**) sa halip na nag-aalok ng group button.
 
-Kung sarado ang lahat ng service time ng serbisyong na-tap mo, sasabihin sa iyo ng app kung kailan magbubukas ang check-in -- halimbawa, **"Check-in for this service opens Sun 9:30 AM."** (Kung walang maipapakitang oras ng pagbubukas, sasabihin nito ang **"Check-in isn't open for this service right now."**) I-tap ang **Back** para bumalik sa listahan ng mga serbisyo at pumili ng ibang serbisyo, o maghintay hanggang magbukas ang window at subukang muli.
+Kung sarado ang lahat ng service time ng serbisyong na-tap mo, sasabihin sa iyo ng app kung kailan magbubukas ang check-in -- halimbawa, **"Check-in for this service opens Sun 9:30 AM."** (Kung walang maipapakitang oras ng pagbubukas, sasabihin nito ang **"Check-in isn't open for this service right now."**) I-tap ang **Back** para bumalik sa listahan ng mga serbisyo at pumili ng ibang serbisyo, o maghintay hanggang magbukas ang window at subukang muli. Hindi pinapansin ng [Checkout station](../getting-started/admin-settings.md#self-service-and-manned-stations) ang iskedyul, dahil check-out lamang ang ginagawa nito.
 
 :::info
 Sumusunod ang mga check-in window sa time zone ng campus ng serbisyo. Kung walang naka-set na time zone ang campus na iyon, ginagamit ang time zone ng iyong simbahan. Kung tila nagbubukas ang isang service time sa maling oras, hilingin sa iyong administrator na suriin ang time zone sa mga setting ng campus o simbahan. Sa household screen, ginagamit din ng kiosk ang sariling orasan ng tablet para buksan at isara ang mga service time, kaya siguraduhing tama ang oras at time zone ng tablet.

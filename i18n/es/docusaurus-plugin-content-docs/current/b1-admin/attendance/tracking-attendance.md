@@ -7,7 +7,7 @@ description: "Revise las tendencias de asistencia, filtre los informes por campu
 
 <div class="article-intro">
 
-Una vez configurados sus campus, horarios de servicio y grupos, B1 Admin le facilita revisar los datos de asistencia y detectar tendencias. La página de Asistencia se abre con un resumen de la asistencia de esta semana, y sus informes de **Todos los años** ofrecen dos vistas principales: la pestaña **Tendencia de asistencia** para las tendencias de toda la iglesia y la pestaña **Asistencia por grupo** para el detalle por grupo, además de una pestaña de **Tendencia de conteo total** para los [totales de conteo](headcount-entry.md). Use estas herramientas para entender los patrones de crecimiento, identificar una participación en descenso y tomar decisiones basadas en datos para su iglesia.
+Una vez configurados sus campus, horarios de servicio y grupos, B1 Admin le facilita revisar los datos de asistencia y detectar tendencias. La página de Asistencia se abre con un resumen de la asistencia de esta semana, y sus informes de **Todos los años** ofrecen dos vistas principales: la pestaña **Tendencia de asistencia** para las tendencias de toda la iglesia y la pestaña **Asistencia por grupo** para el detalle por grupo, además de una pestaña **Tendencia de conteo total** para los [totales de conteo](headcount-entry.md) y, para las personas que también pueden ver personas, una pestaña **Engagement** que compara asistencia, hogares que regresan y participación de voluntarios entre periodos (consulte [Informe de participación](../reports/engagement-report.md)). Use estas herramientas para entender los patrones de crecimiento, identificar una participación en descenso y tomar decisiones basadas en datos para su iglesia.
 
 </div>
 

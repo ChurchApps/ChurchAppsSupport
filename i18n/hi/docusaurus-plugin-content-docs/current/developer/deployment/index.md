@@ -1,6 +1,6 @@
 ---
 title: "डिप्लॉयमेंट"
-description: "पता करें कि हर ChurchApps प्रोजेक्ट कहाँ डिप्लॉय होता है, AWS Lambda APIs और S3 web apps से लेकर Expo mobile builds और Railway या Docker पर self-hosted B1 Admin तक।"
+description: "जानें कि हर ChurchApps प्रोजेक्ट कहाँ डिप्लॉय होता है, AWS Lambda APIs और S3 वेब ऐप्स से लेकर Expo मोबाइल बिल्ड और Docker के साथ सेल्फ़-होस्टेड B1 Admin तक।"
 ---
 
 # डिप्लॉयमेंट
@@ -18,8 +18,8 @@ ChurchApps प्रोजेक्ट के प्रकार के अन�
 | [APIs](./apis.md) | AWS Lambda | CloudFormation टेम्पलेट + `deploy/deploy.mjs` (Node.js 24.x रनटाइम) |
 | [Web Apps](./web-apps.md) | S3 + CloudFront | Static build, S3 sync, CloudFront invalidation |
 | [Mobile Apps](./mobile.md) | ऐप स्टोर | Expo EAS Build + OTA Updates |
-| [Self-Hosting (Railway)](./railway-template.md) | Railway | एक-क्लिक टेम्पलेट: MySQL + Api + B1Admin + B1App |
-| [Self-Hosting (Docker)](./docker.md) | कोई भी Docker होस्ट | एक-लाइन इंस्टॉलर; पूर्व-निर्मित GHCR images + Caddy, `./deploy/b1` अपग्रेड/बैकअप/रोलबैक |
+| [Self-Hosting (Railway)](./railway-template.md) | Railway | एक-क्लिक टेम्पलेट। SQLite के लिए अपडेट होने तक नए इंस्टॉल के लिए उपयोगी नहीं |
+| [Self-Hosting (Docker)](./docker.md) | Omarchy या Ubuntu 24.04 | SQLite के साथ एक-कमांड इंस्टॉल, स्वचालित बैकअप और `sudo b1 update` |
 | [Caddy Custom-Domain Proxy](./caddy-proxy.md) | Windows EC2 (Elastic IP `3.23.251.61`) | स्टैटिक Caddyfile + WinSW सेवा + शेड्यूल्ड मैप सिंक |
 | FreeShow | सीधा डाउनलोड | Electron Builder (क्रॉस-प्लेटफ़ॉर्म बाइनरी) |
 
@@ -32,5 +32,5 @@ ChurchApps प्रोजेक्ट के प्रकार के अन�
 | `prod` | उत्पादन (Production) |
 
 :::info
-हर वातावरण के अपने API endpoints, डेटाबेस और कॉन्फ़िगरेशन होते हैं। वातावरण-विशिष्ट सेटिंग्स स्थानीय रूप से `.env` फ़ाइलों से और डिप्लॉय किए गए वातावरणों में AWS SSM Parameter Store से प्रबंधित होती हैं।
+हर वातावरण के अपने API endpoints, डेटाबेस और कॉन्फ़िगरेशन होते हैं। डिप्लॉय किए गए वातावरण अपनी सेटिंग्स AWS SSM Parameter Store से पढ़ते हैं।
 :::

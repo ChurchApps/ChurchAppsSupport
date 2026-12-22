@@ -23,7 +23,7 @@ Una vez que haya revisado su hogar y realizado las asignaciones de grupo necesar
 ## Cómo registrar la entrada
 
 1. Desde la **pantalla de revisión del hogar**, toque **Registrar entrada** en la parte inferior de la pantalla. El botón muestra cuántas personas están seleccionadas, por ejemplo **Registrar entrada -- 3**.
-2. La aplicación envía los datos de asistencia al servidor y muestra el paso **Listo**: una marca de verificación verde, **¡Todo listo!**, **Que tenga un gran servicio.** y las fotos y los nombres de pila de todas las personas registradas.
+2. La aplicación envía los datos de asistencia al servidor y muestra **Confirming check-in…** hasta que el servidor lo confirme. Luego muestra el paso **Listo**: una marca de verificación verde, **¡Todo listo!**, **Que tenga un gran servicio.** y las fotos y los nombres de pila de todas las personas registradas.
 
 Eso es todo. La asistencia de su familia ha quedado registrada.
 
@@ -43,7 +43,7 @@ Nada se registra mientras un registro es rechazado, así que puede cambiar de sa
 
 ## Impresión de etiquetas {#label-printing}
 
-Si hay una impresora de red configurada, la aplicación imprime automáticamente las etiquetas después del registro. La pantalla de éxito muestra **Imprimiendo sus etiquetas con nombre...** mientras trabaja y **Etiquetas con nombre impresas** cuando las etiquetas se han enviado a la impresora:
+Si hay una impresora de red configurada, la aplicación imprime automáticamente las etiquetas una vez que el servidor confirma el registro. La pantalla de éxito muestra **Imprimiendo sus etiquetas con nombre...** mientras trabaja y **Etiquetas con nombre impresas** cuando las etiquetas se han enviado a la impresora:
 
 - Se imprimen **etiquetas con nombre** para cada persona asignada a un grupo que tenga activada la opción **Imprimir etiqueta con nombre**. Las etiquetas incluyen el nombre de la persona, su asignación de grupo y la información de alergias o notas si existe alguna registrada.
 - Se imprimen **comprobantes de recogida para padres** cuando alguna persona registrada pertenece a un grupo que tiene activada la opción **Recogida de padres**. Las personas registradas como **Voluntario** se omiten, por lo que un trabajador de guardería que sirve en una sala de recogida de padres no recibe un comprobante. El comprobante enumera a los niños, sus asignaciones de grupo y un **código de seguridad de 4 caracteres** único.
@@ -64,9 +64,11 @@ Si las etiquetas no se imprimen, abra la Configuración de administrador tocando
 
 El servidor lleva la cuenta de cuántas semanas seguidas ha asistido cada persona al servicio. Cuando alguien alcanza un múltiplo de cinco -- 5, 10, 15 semanas y así sucesivamente -- la pantalla de éxito celebra con confeti y un cartel de **¡Semanas seguidas!**, y permanece un poco más para que la familia lo vea. No hay que configurar nada; ocurre automáticamente.
 
-## Si algo sale mal
+## Si algo sale mal {#if-something-goes-wrong}
 
-Si el registro o la impresión de la etiqueta fallan -- normalmente porque la tableta perdió la conexión -- la pantalla de éxito muestra **Algo no salió bien -- por favor, consulte a un voluntario.** y regresa a la pantalla de búsqueda. No se registró nada para quien no se guardó, así que busque a la familia de nuevo y regístrela otra vez; quien sí se guardó muestra **Ya registrado** en la pantalla del hogar. Consulte [Solución de problemas y funcionamiento sin conexión](../getting-started/troubleshooting.md).
+**No se puede confirmar el registro.** Si el quiosco pierde la conexión o el servidor no responde, muestra **Check-in unconfirmed** -- *Mantenga a los niños con usted. Pida al personal que verifique la asistencia antes de intentarlo de nuevo.* -- y no se imprimen etiquetas. Toque **Back to lookup** (el quiosco también regresa allí por sí solo). Es posible que el registro se haya guardado o no, así que busque a la familia de nuevo: quien se haya guardado muestra **Already checked in** en la pantalla del hogar. Registre solo a las personas que faltan. Consulte [Solución de problemas y funcionamiento sin conexión](../getting-started/troubleshooting.md).
+
+**Las etiquetas no se imprimen.** Si el registro se guardó pero las etiquetas no pueden enviarse a la impresora, aparece una ventana **Labels need attention**: *Revise la impresora antes de volver a intentarlo. Es posible que algunas etiquetas se hayan impreso. Reintentar envía el conjunto completo otra vez.* Toque **Retry printing** después de arreglar la impresora, o **Continue without printing** para terminar sin etiquetas; el registro queda guardado en cualquier caso. Siga el procedimiento de su iglesia para etiquetas faltantes o duplicadas; un voluntario puede [reimprimirlas](./checking-out.md#reprinting-labels) más tarde desde una estación de Registro asistido o de Salida. Cuando el quiosco funciona en un navegador web, que no puede imprimir, la ventana indica que la impresión requiere una estación nativa.
 
 ## Qué ocurre después del registro
 

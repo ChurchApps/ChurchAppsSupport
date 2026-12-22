@@ -45,9 +45,9 @@ For a complete export of all your B1 data (not just people), use the export tool
 
 1. In the Jump menu, choose **Settings > Settings**.
 2. Click the **Import/Export** link under your church's name at the top of the left-hand settings menu.
-3. Select **B1 Database** from the **Data Source** dropdown.
+3. Under **Choose a data source**, click the **B1 Database** card.
 4. Review the data preview and click **Continue to Destination**.
-5. Select **B1 Export Zip** as the export destination.
+5. Under **Send it to**, click **B1 Export Zip**, then click **Start Export**.
 6. Monitor the export progress until all items show green checkmarks.
 7. The export file will download automatically. Look for the `B1Export` file in your downloads folder.
 8. Unzip the file to access individual CSV files (such as `people.csv`) that you can open in Excel, Google Sheets, or Numbers.
@@ -64,7 +64,7 @@ The B1 Export Zip is a full backup of your church data. It holds:
 - custom fields and their values
 - saved people lists
 
-If a person's photo can't be downloaded or read during the export, that photo is skipped and the export continues without it.
+If a person's photo can't be downloaded or read during the export, that photo is skipped and the export continues without it. If any other part of your data can't be read, B1 Transfer shows an error instead of making an incomplete backup.
 
 To restore it, choose **B1 Import Zip** as the source and **B1 Database** as the destination (see [Importing Data](./importing-data.md)). Households, pickup contacts, and saved lists are rebuilt along with the people. Saved list filters are pointed at the restored groups, funds, campuses, and custom fields.
 :::

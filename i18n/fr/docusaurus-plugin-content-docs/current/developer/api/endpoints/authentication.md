@@ -63,6 +63,8 @@ Accepte l'un de trois types d'identifiants :
 
 Il n'y a pas de champ `token` au niveau supérieur. Chaque entrée de `userChurches` contient un `jwt` limité à cette église ; envoyez-le sous la forme `Authorization: Bearer <jwt>` dans les requêtes suivantes. `user.jwt` n'identifie que l'utilisateur (sans église ni autorisations), et chaque entrée de `apis` a son propre `jwt`, avec les mêmes revendications que le jeton de l'église plus `apiName`. Tous expirent après 2 jours ; `user.jwt` peut toutefois être renvoyé à ce point de terminaison sous la forme `jwt` pendant 30 jours après cette échéance pour obtenir une nouvelle réponse.
 
+Si les données d'une église ne peuvent pas être lues pendant la connexion, cette église est exclue de `userChurches` et son identifiant figure dans `unavailableChurchIds`. Ce champ et `incompleteChurchRoleLookup` (`true` lorsque certaines recherches de rôles ont échoué) n'apparaissent que lorsqu'il y a un problème.
+
 L'exemple est abrégé. Chaque `church` contient aussi `archivedDate`, ses champs d'adresse et un tableau `settings` contenant les paramètres de son logo ; chaque groupe a aussi `tags` ; chaque autorisation a aussi `contentId` ; et `apis` peut inclure une entrée `ReportingApi` avec une liste `permissions` vide. Une connexion échouée répond `401` avec `{ "errors": ["Login failed"] }`, et un trop grand nombre de tentatives échouées répond `429`.
 
 ### Connexion à deux facteurs {#two-factor-sign-in}
@@ -117,7 +119,7 @@ Chemin de base : `/membership/users/sso`
 | Méthode | Chemin | Auth | Autorisation | Description |
 |--------|------|------|------------|-------------|
 | GET | `/providers` | Public | — | Liste les fournisseurs configurés, par exemple `["google", "microsoft"]` |
-| GET | `/authorize/:provider?returnUrl=` | Public | — | Démarre la connexion : définit un cookie `sso_state` valide 10 minutes et redirige (302) vers le sélecteur de compte du fournisseur. `returnUrl` est l'adresse où le navigateur arrive ensuite. Elle doit être une URL `https` sur `b1.church` ou l'un de ses sous-domaines, ou une origine ou un hôte que le serveur liste dans `SSO_ALLOWED_ORIGINS` ; `localhost` n'est accepté que sur les serveurs de développement. 400 pour un fournisseur inconnu ou non configuré, ou pour un `returnUrl` non autorisé |
+| GET | `/authorize/:provider?returnUrl=` | Public | — | Démarre la connexion : définit un cookie `sso_state` valide 10 minutes et redirige (302) vers le sélecteur de compte du fournisseur. `returnUrl` est l'adresse où le navigateur arrive ensuite. Elle doit être une URL `https` sur `b1.church` ou l'un de ses sous-domaines, une URL située exactement sur `https://admin.freeplay.church` ou `https://lessons.church` (FreePlay Admin et Lessons.church ; les sous-domaines de ces adresses ne sont pas acceptés), ou une origine ou un hôte que le serveur liste dans `SSO_ALLOWED_ORIGINS` ; `localhost` n'est accepté que sur les serveurs de développement. 400 pour un fournisseur inconnu ou non configuré, ou pour un `returnUrl` non autorisé |
 | GET | `/callback/:provider?code=&state=` | Public | — | Point de retour du navigateur vers le fournisseur ; les clients ne l'appellent pas directement. Vérifie le `state` signé (valide 10 minutes) par rapport au cookie, vérifie le jeton d'identité du fournisseur et exige une adresse courriel que le fournisseur a vérifiée, puis trouve l'utilisateur avec cette adresse ou en crée un. Redirige (302) vers `returnUrl` avec le résultat dans le fragment de l'URL : `#jwt=` (un jeton utilisateur valide 10 minutes ; envoyez-le à `/membership/users/login` sous la forme `jwt`), `#mfaToken=` (le défi de double authentification, lorsque l'utilisateur l'a activée) ou `#loginError=` (un message). 400 lorsque `state` est invalide ou expiré |
 
 ### Contenu du jeton
@@ -132,6 +134,17 @@ Un `jwt` d'église encode :
 ### Sélection de l'église
 
 Les utilisateurs peuvent appartenir à plusieurs églises. La réponse de connexion contient une entrée `userChurches` par église, chacune avec ses autorisations et son propre `jwt`. Pour changer d'église, le client envoie le `jwt` de l'entrée de cette église ; il ne génère pas lui-même de jetons.
+
+Un utilisateur qui appartient à de nombreuses églises obtient une connexion plus rapide si le client demande une église à la fois. Ajoutez ces champs facultatifs au corps de `POST /membership/users/login` ou `POST /membership/users/loginWithCode` :
+
+| Champ | Description |
+|-------|-------------|
+| `churchMode` | `"selected"` charge les autorisations et les jetons uniquement pour `churchId` |
+| `churchId` | L'église à laquelle se connecter. Omettez-le pour obtenir seulement la liste, par exemple pour un sélecteur d'église |
+
+Les autres églises de l'utilisateur sont renvoyées avec `deferred: true`, avec seulement les champs `id`, `name` et `subDomain` de l'église, une liste `apis` vide et aucun `jwt`. Vérifiez toujours `deferred` avant d'utiliser une entrée. Lorsque l'utilisateur choisit l'une de ces églises, renvoyez `user.jwt` sous la forme `jwt` avec `churchMode: "selected"` et le `churchId` de cette église. Demander une église à laquelle l'utilisateur n'appartient pas ne l'y ajoute jamais.
+
+Sans `churchMode`, chaque église est chargée comme auparavant.
 
 ## Inscription des utilisateurs
 
@@ -153,7 +166,7 @@ POST /membership/users/register
 }
 ```
 
-Crée un utilisateur avec un mot de passe temporaire aléatoire et envoie par courriel un code de vérification à 6 chiffres valide 15 minutes. Le client transmet ce code à `POST /membership/users/verifyCode` pour obtenir un `authGuid`, puis définit un mot de passe avec `setPasswordGuid` (voir [Gestion des mots de passe](#password-management)). La réponse contient le nouvel utilisateur et `mailConfigured`. Lorsque le serveur n'a pas de courriel configuré, aucun code n'est envoyé : la réponse contient `mailConfigured: false` et un `authGuid`, valide 15 minutes, à utiliser directement. Une adresse qui possède déjà un compte renvoie 400 `user already exists`. Le premier utilisateur inscrit sur une nouvelle instance reçoit automatiquement l'accès d'administrateur du serveur.
+Crée un utilisateur avec un mot de passe temporaire aléatoire et envoie par courriel un code de vérification à 6 chiffres valable 15 minutes. Le client transmet ce code à `POST /membership/users/verifyCode` pour obtenir un `authGuid`, puis définit un mot de passe avec `setPasswordGuid` (voir [Gestion des mots de passe](#password-management)). La réponse contient le nouvel utilisateur et `mailConfigured`. Lorsque le serveur n'a pas de courriel configuré, aucun code n'est envoyé : la réponse contient `mailConfigured: false` et un `authGuid`, valable 15 minutes, à utiliser directement. Une adresse qui possède déjà un compte renvoie 400 `user already exists`. L'inscription n'accorde jamais l'accès d'administrateur du serveur ; sur un serveur auto-hébergé, le propriétaire [l'accorde depuis l'hôte](../../deployment/docker.md#grant-server-admin-access).
 
 Un champ facultatif de piégeage de robots est accepté : `fillMs`, la durée d'ouverture du formulaire, en millisecondes. Si `fillMs` est un nombre inférieur à 2000, aucun compte n'est créé, mais le point de terminaison renvoie tout de même un `200` d'apparence normale afin que les robots ne puissent pas savoir qu'ils ont été rejetés. Les clients qui omettent ce champ s'inscrivent normalement. Il n'y a pas de champ pot de miel ; une valeur `website` est ignorée.
 
@@ -257,7 +270,7 @@ Il n'existe pas de couche CRUD générique : chaque gestionnaire appelle `checkA
 
 ### Administrateur du serveur {#server-admin}
 
-L'autorisation `Server.Admin` donne un accès complet à toutes les églises. Elle est attribuée au premier utilisateur inscrit et peut être accordée à d'autres par le rôle d'administrateur du serveur.
+L'autorisation `Server.Admin` donne un accès complet à toutes les églises. Elle découle de l'appartenance au rôle d'administrateur du serveur. Sur un serveur auto-hébergé, le propriétaire [l'accorde depuis l'hôte](../../deployment/docker.md#grant-server-admin-access).
 
 ## Outils d'administration du serveur pour les utilisateurs
 

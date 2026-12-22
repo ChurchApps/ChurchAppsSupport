@@ -65,7 +65,7 @@ https://api.demo.churchapps.org/doing
 
 ### 옵션 2: 로컬 API
 
-자신의 컴퓨터에서 Api 프로젝트를 실행합니다. MySQL 8.0 이상이 필요하며, 모듈별 데이터베이스를 미리 만들어 두어야 합니다. 자세한 내용은 [API 로컬 설정](../api/local-setup.md) 가이드를 참고하세요.
+자신의 컴퓨터에서 Api 프로젝트를 실행합니다. 자체 SQLite 데이터베이스를 만들므로 따로 설치할 것은 없습니다. 자세한 내용은 [API 로컬 설정](../api/local-setup.md) 가이드를 참고하세요.
 
 ```bash
 # 기본 URL 형식
@@ -84,37 +84,49 @@ http://localhost:8084/doing
 
 ## API 환경 변수
 
-핵심 **Api** 프로젝트(`.env.sample`)에 가장 많은 설정이 있습니다. 주요 변수는 다음과 같습니다.
+핵심 **Api** 프로젝트는 구성 없이 로컬에서 실행됩니다. `.env.sample`에 선택 설정이 나열되어 있습니다. `yarn dev`는 `.env` 파일을 읽지 않으므로, 시작하기 전에 필요한 값을 셸에서 export하세요. 주요 변수는 다음과 같습니다.
 
 ### 공통 설정
 
 | 변수 | 설명 | 예시 |
 |----------|-------------|---------|
-| `ENVIRONMENT` | 실행 환경 | `dev` |
 | `SERVER_PORT` | 로컬 개발 서버의 HTTP 포트 | `8084` |
-| `ENCRYPTION_KEY` | 민감한 데이터를 위한 192비트 암호화 키 | `aSecretKeyOfExactly192BitsLength` |
-| `JWT_SECRET` | JSON Web Token 서명에 사용하는 시크릿 | `jwt-secret-dev` |
-| `FILE_STORE` | 업로드된 파일을 저장할 위치 (`disk` 또는 `s3`) | `disk` |
 | `CORS_ORIGIN` | 허용할 CORS 출처 (로컬 개발에서는 `*`) | `*` |
 
-### 데이터베이스 연결
+API는 처음 시작할 때 JWT 시크릿과 암호화 키를 생성하고 데이터와 함께 보관합니다. 업로드된 파일은 디스크에 저장됩니다.
 
-하나의 기본 URL로 API가 MySQL에 연결됩니다. API는 이 기본 URL을 바탕으로 모듈마다 데이터베이스 하나(`/membership`, `/attendance`, `/content`, `/giving`, `/messaging`, `/doing`, `/reporting`)를 자동으로 결정합니다.
+### 데이터베이스 저장소 {#database-storage}
 
-| 변수 | 예시 |
-|----------|---------|
-| `API_DATABASE_URL` | `mysql://root:password@localhost:3306` |
+로컬 개발에는 데이터베이스 설정이 필요하지 않습니다. 파일은 Api 폴더 안의 `.storage/development`에 있습니다([데이터베이스](../api/database.md) 참조).
 
-:::tip
-`root:password` 부분을 실제 MySQL 자격 증명으로 바꾸세요. API를 실행하기 전에 모듈별 데이터베이스가 모두 있어야 합니다. 모든 모듈의 스키마를 만들려면 `npm run initdb`를, 모듈 하나만 만들려면 `npm run initdb:membership`을 사용하세요.
+직접 호스팅하는 서버에서는 다음 설정으로 데이터가 저장되는 위치를 정합니다:
+
+| 변수 | 설명 | 예시 |
+|----------|-------------|---------|
+| `API_SQLITE_HOME` | 데이터베이스 파일 폴더 | `/data` |
+| `API_KEYS_DIR` | 생성된 키 폴더 | `/keys` |
+
+이 두 설정은 `yarn dev`에 지정하지 마세요. 이 설정이 있으면 시작을 거부합니다.
+
+:::warning
+MySQL은 더 이상 지원되지 않습니다. `DATABASE_URL`, `*_CONNECTION_STRING` 변수, 또는 `MYSQL_`로 시작하는 변수가 설정되어 있으면 API가 시작되지 않습니다.
 :::
 
 ### WebSocket 설정
 
 | 변수 | 설명 | 예시 |
 |----------|-------------|---------|
-| `SOCKET_PORT` | WebSocket 서버의 포트 | `8087` |
-| `SOCKET_URL` | 클라이언트가 연결할 WebSocket URL | `ws://localhost:8087` |
+| `SOCKET_URL` | 클라이언트가 연결할 WebSocket URL | `ws://localhost:8084` |
+
+WebSocket 연결은 HTTP 포트를 공유합니다. 웹 앱은 여전히 포트 `8087`에서 로컬 WebSocket을 찾으므로, 로컬 API에 대해 실행할 때는 `8084`로 지정하세요. 그렇지 않으면 채팅 및 기타 실시간 기능이 연결되지 않습니다:
+
+```bash
+# B1Admin (with REACT_APP_STAGE=dev)
+REACT_APP_MESSAGING_API_SOCKET=ws://localhost:8084
+
+# B1App
+NEXT_PUBLIC_MESSAGING_API_SOCKET=ws://localhost:8084
+```
 
 ---
 

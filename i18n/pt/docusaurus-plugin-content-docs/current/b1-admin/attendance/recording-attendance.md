@@ -108,8 +108,8 @@ Quando as pessoas fazem check-in em um [quiosque do B1 Checkin](check-in.md) ou 
 |--------|---------------|
 | **Check-in às** | O horário em que a pessoa fez check-in. Sempre exibida. |
 | **Check-in feito por** | O adulto que fez o check-in da família. No quiosque, é o adulto cujo nome ou telefone foi pesquisado; no autoatendimento, é o membro que estava conectado. Fica em branco quando nenhum adulto claro fez a pesquisa (por exemplo, quando o nome de uma criança foi pesquisado). |
-| **Check-out às** | O horário em que a criança teve o check-out em uma estação de quiosque com atendente. |
-| **Retirado por** | O nome escolhido na tela de check-out do quiosque. A substituição de retirada não autorizada feita por um funcionário aparece como "OVERRIDE:" seguido do nome. |
+| **Check-out às** | O horário em que a criança teve o check-out em uma estação **Check-in assistido** ou **Checkout** do quiosque. |
+| **Retirado por** | O nome escolhido na tela de check-out do quiosque. A substituição de retirada não autorizada feita por um funcionário aparece como "OVERRIDE:" seguido do nome e, entre colchetes, o ID da estação ou da conta de funcionário que a registrou. |
 
 **Check-in feito por**, **Check-out às** e **Retirado por** só aparecem quando pelo menos uma pessoa da sessão tem um valor. Pessoas marcadas como presentes manualmente exibem um traço.
 

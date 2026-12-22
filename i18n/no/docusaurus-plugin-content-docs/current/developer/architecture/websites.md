@@ -121,7 +121,7 @@ Den nye tabellen `membership.sites` er bevisst liten:
 | `id` | `char(11)` PK | |
 | `churchId` | `char(11)` | Eiende kirke |
 | `name` | `varchar(255)` | Visningsnavn (f.eks. «Español», «Youth») |
-| `subDomain` | `varchar(45)` | **Unik indeks** — globalt navnerom (under) |
+| `subDomain` | `varchar(45)` | **Unik** — globalt navnerom (under) |
 
 Nettstedsavgrensning er da én enkelt ikke-nullbar kolonne lagt til innholds- og domenetabellene:
 
@@ -130,9 +130,9 @@ Nettstedsavgrensning er da én enkelt ikke-nullbar kolonne lagt til innholds- og
 | `domains` (membership) | `siteId char(11) NOT NULL DEFAULT ''` | Domenet serverer hovednettstedet |
 | `pages`, `links`, `globalStyles`, `blocks` (content) | `siteId char(11) NOT NULL DEFAULT ''` | Hovednettstedet — og på **`blocks`** betyr `''` i tillegg *delt på tvers av alle nettsteder* |
 
-To migreringer legger til alt dette (`tools/migrations/membership/2026-07-02_sites.ts`, `tools/migrations/content/2026-07-02_site_id.ts`). Fordi kolonnen har standarden `''`, beholder hver eksisterende rad dagens oppførsel uten noen backfill.
+Typene ovenfor er de logiske; dataene lagres i SQLite (se [Database](../api/database.md)). Fordi kolonnen har standarden `''`, beholder hver eksisterende rad dagens oppførsel uten noen backfill.
 
-**Globalt underdomenenavnerom.** `sites.subDomain` deler *ett* navnerom med `churches.subDomain` — et nettstedsunderdomene kan aldri kollidere med et kirkeunderdomene eller et annet nettsteds. Dette håndheves på **begge** lagringsveier: `SiteController.save` avviser en slug som treffer enten `churches` eller `sites`, og `ChurchController.validateSave` gjør det samme den andre veien. En unik indeks på `sites.subDomain` støtter det på databasenivå.
+**Globalt underdomenenavnerom.** `sites.subDomain` deler *ett* navnerom med `churches.subDomain` — et nettstedsunderdomene kan aldri kollidere med et kirkeunderdomene eller et annet nettsteds. Dette håndheves på **begge** lagringsveier: `SiteController.save` avviser en slug som treffer enten `churches` eller `sites`, og `ChurchController.validateSave` gjør det samme den andre veien. Den felles katalogdatabasen, som holder alle offentlige underdomeneruter, avviser også et duplikat.
 
 **Sideunikhet** utvidet fra `(churchId, url)` til `(churchId, siteId, url)`, slik at to nettsteder i én kirke hver kan eie sin egen `/about`.
 

@@ -149,7 +149,7 @@ B1 दाता को अपने स्वयं के ईमेल भे�
 
 दाताओं को giving फ़ॉर्म पर हमेशा एक चेकबॉक्स दिखता है जो प्रोसेसिंग शुल्क वहन करने की पेशकश करता है, ताकि आपके चर्च को पूरी राशि मिले: "I'll generously add ... to cover the transaction fees so you can keep 100% of my donation." शुल्क वहन करना *अनिवार्य* बनाने के लिए, **Settings > Giving** पर जाएँ, edit पर क्लिक करें, और अपनी keys के पास **Transaction Fee** स्विच चालू करें (उसका सहायक टेक्स्ट कहता है "Automatically forces users to cover the transaction fees")। तब फ़ॉर्म दिखाता है "Transaction fees of ... are applied." और शुल्क हमेशा कुल में जुड़ जाता है।
 
-शुल्क निकालने के लिए उपयोग होने वाली दरें **Fees & statements** के अंतर्गत हैं: कार्ड के लिए **Flat Rate [ Credit Card ]** और **Transaction Fee [ Credit Card ]**, और US dollars में Stripe bank (ACH) उपहारों के लिए **Flat Rate [ ACH ]** (एक प्रतिशत) और **Hard limit [ ACH ]**। ये आपके provider की मानक दरों से शुरू होती हैं; यदि आपकी तय दरें अलग हैं तो उन्हें बदलें, फिर **Save** पर क्लिक करें। हर फ़ील्ड का विवरण [Giving Settings Reference](giving-settings.md#processing-fee-rates) में है।
+दरें जिनसे शुल्क निकाला जाता है, **Fees & statements** के अंतर्गत हैं: कार्ड के लिए **Flat Rate [ Credit Card ]** और **Transaction Fee [ Credit Card ]**, US dollars में Stripe bank (ACH) उपहारों के लिए **Flat Rate [ ACH ]** (एक प्रतिशत) और **Hard limit [ ACH ]**, और Kingdom Funding बैंक उपहारों के लिए **Flat Rate [ Kingdom Funding ACH ]** और **Transaction Fee [ Kingdom Funding ACH ]** (खाली छोड़ने पर बैंक उपहार कार्ड दरें उपयोग करते हैं)। ये आपके provider की मानक दरों से शुरू होती हैं; यदि आपकी तय दरें अलग हैं तो उन्हें बदलें, फिर **Save** पर क्लिक करें। हर फ़ील्ड का विवरण [Giving Settings Reference](giving-settings.md#processing-fee-rates) में है।
 
 :::tip
 सेटअप के बाद, ऑनलाइन giving की घोषणा करने से पहले एक छोटा परीक्षण दान करके पुष्टि करें कि सब कुछ काम कर रहा है।
@@ -171,7 +171,7 @@ Kingdom Funding एकीकरण अभी बीटा में है। �
 6. **Webhook Key** दर्ज करें (Kingdom Funding control panel का webhook signing secret), और provider के नीचे दिखाए गए webhook URL को अपनी Kingdom Funding सेटिंग्स में कॉपी करें ताकि Kingdom Funding पूरे हुए लेनदेन की सूचना B1 को दे सके। सफल और विफल, दोनों लेनदेन इवेंट चालू करें, ताकि अस्वीकृत आवर्ती उपहार [Failed Gifts](failed-gifts.md) के अंतर्गत दिखें।
 7. **Save** पर क्लिक करें।
 
-एक बार जुड़ने के बाद, सदस्य दान पेज पर card/bank टॉगल देखेंगे और क्रेडिट कार्ड या ACH ट्रांसफ़र से दे सकेंगे। यदि कोई उपहार Kingdom Funding में दिखता है पर B1 में नहीं, तो उसे लाने के लिए [Import Missing Gifts](stripe-import.md) उपयोग करें।
+एक बार जुड़ने के बाद, सदस्य दान पेज पर card/bank टॉगल देखेंगे और क्रेडिट कार्ड या ACH ट्रांसफ़र से दे सकेंगे। बैंक उपहारों पर कार्ड उपहारों से अलग प्रोसेसिंग शुल्क लग सकता है; देखें [Kingdom Funding बैंक (ACH) शुल्क](giving-settings.md#kingdom-funding-ach-fees)। यदि कोई उपहार Kingdom Funding में दिखता है पर B1 में नहीं, तो उसे लाने के लिए [Import Missing Gifts](stripe-import.md) उपयोग करें।
 
 ## PayPal और Venmo बटन
 

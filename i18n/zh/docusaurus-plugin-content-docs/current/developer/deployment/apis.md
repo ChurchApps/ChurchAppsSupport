@@ -1,6 +1,6 @@
 ---
 title: "API 部署"
-description: "通过 CloudFormation 将 ChurchApps API 部署到 AWS Lambda，涵盖演示与正式环境的工作流、变更集预览、回滚、数据库迁移，以及 SSM 配置。"
+description: "通过 CloudFormation 将 ChurchApps API 部署到 AWS Lambda，涵盖演示与正式环境的工作流、变更集预览、回滚、数据库架构升级，以及 SSM 配置。"
 ---
 
 # API 部署
@@ -25,9 +25,10 @@ Api 仅通过 GitHub Actions 部署：**Deploy Demo** 会在每次推送到 `mai
 
 每个工作流会执行以下步骤：
 
-1. 构建代码（`yarn build`）以及运行时依赖的 Lambda 层（`yarn build-layer`）。
-2. 执行 `node deploy/deploy.mjs deploy --stage <demo|Prod>`。这会通过变更集，根据 `deploy/template.json` 更新 CloudFormation 堆栈 `api-<Stage>`。Serverless Framework 与 `serverless.yml` 已不再使用。
-3. 调用 `migrate` 函数（见下文），然后检查每个函数是否都在运行新的构建。
+1. 检查该版本是否变更数据库架构或存储代码；若有变更，则先更新 SQLite 工作节点（参见[数据库架构升级](#database-migrations)）。
+2. 构建代码（`yarn build`）以及运行时依赖的 Lambda 层（`yarn build-layer`）。
+3. 执行 `node deploy/deploy.mjs deploy --stage <demo|Prod>`。这会通过变更集，根据 `deploy/template.json` 更新 CloudFormation 堆栈 `api-<Stage>`。Serverless Framework 与 `serverless.yml` 已不再使用。
+4. 检查每个函数是否都在运行，并且 API 报告为健康状态。
 
 变更集会在执行前打印并检查。除 Lambda 代码与配置更新（以及通常的 Lambda 版本、层版本和 API Gateway 部署轮换）之外的任何变更，都会在任何内容改变之前停止作业。更新后，脚本会将每个函数的线上配置与模板进行比对。
 
@@ -41,9 +42,17 @@ Api 仅通过 GitHub Actions 部署：**Deploy Demo** 会在每次推送到 `mai
 
 由于变更集闸门会阻止任何新增内容，请在您的分支上勾选 `plan` 运行该环境的工作流来测试变更。计划会列出新资源。合并后，部署时请将 `allow_changes` 设为恰好这些项目（以逗号分隔），格式为 `[Add|Modify|Remove:]<ResourceType>:<LogicalId>`（例如 `Add:AWS::Lambda::Function:FooLambdaFunction,Add:AWS::Logs::LogGroup:FooLogGroup`）。只有列出的变更会通过，而与任何变更都不相符的项目会导致运行失败。演示环境会在合并时部署，因此此类变更的第一次演示部署会在闸门处停止，且不会改变任何内容：请从 `main` 手动重新运行 **Deploy Demo**，并带上 `allow_changes`，然后以相同方式运行 **Deploy Prod**。
 
-## 数据库迁移
+## 数据库架构升级 {#database-migrations}
 
-**Deploy Prod** 会在部署过程中执行待处理的数据库迁移。正式环境的数据库只接受来自 VPC 内部的连接，因此在堆栈更新后，工作流会调用 `migrate` Lambda（`api-Prod-migrate`），它会执行每个模块的待处理迁移，并返回 `{ ok, environment, modules }`。若任何模块失败或被拒绝（例如数据库没有迁移历史记录），作业就会失败，以确保结构永远不会落后于代码。**Rollback Prod** 只会还原 Lambda 代码；迁移仍会保持已套用的状态，因此请让迁移保持为累加式。若要检查状态或手动执行迁移，请参阅[服务器管理 -- 数据库迁移](../server-admin.md#database-migrations)。
+正式环境与示范环境的数据存储在私有工作服务器上的 SQLite 文件中（参见[数据库](../api/database.md)）。工作节点会自行升级文件，因此部署时无需单独执行迁移步骤：
+
+- 部署工作流会将存储代码与最后一个已验证的版本进行比较。若有变更，工作流会先更新并检查工作节点，然后再部署 API。其他版本则不会影响工作节点。
+- **Deploy Prod** 只有在同一个提交已成功部署到示范环境后，才会发布存储变更。
+- 在 API 为某教会提供服务之前，该教会的文件会先完成任何所需的升级。
+
+**Rollback Prod** 只会还原 Lambda 代码。已升级的文件会保持升级状态，因此请进行先前 API 版本仍能正常运作的架构变更。使用勾选了 `plan` 的方式执行工作流，绝不会触及存储。
+
+有关备份、检查与恢复等托管操作，请参见 Api 仓库中的[托管 SQLite 操作](https://github.com/ChurchApps/Api/blob/main/deploy/sqlite/README.md)。
 
 ## 会建立哪些资源
 
@@ -58,7 +67,7 @@ Api 仅通过 GitHub Actions 部署：**Deploy Demo** 会在每次推送到 `mai
 | `timerMidnight` | 每日摘要电子邮件 |
 | `timerScheduledTasks` | 每日排程任务 |
 | `timerWebhooks` | Webhook 传送与排程推送，每分钟一次 |
-| `migrate` | 执行待处理的数据库迁移；由部署工作流调用 |
+| `migrate` | 确认 SQLite 目录已设置。它不再变更架构 |
 | `sesFeedback` | 来自 SNS 的 SES 退信与投诉通知 |
 
 ## 环境配置

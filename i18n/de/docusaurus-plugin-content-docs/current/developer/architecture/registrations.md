@@ -50,13 +50,13 @@ Die Modelle liegen in `models/Registration.ts`, die Tabellenzuordnungen in `db/D
 | `registrationPayments` | Das Zahlungsbuch: eine Zeile pro Geldbewegung einer Anmeldung | registrationId, gatewayId, provider, transactionId, method, amount, currency, **kind** (`charge` online / `payment` vom Personal offline erfasst / `refund`), **status** (`succeeded`, oder `pending`, während eine Gateway-Rückerstattung läuft), personId |
 | `registrationCoupons` | Rabattcodes je Veranstaltung | eventId, code, **discountType** (`percent` / `amount`), **value**, startDate, endDate, **minMembers**, **maxUses**, active |
 
-Die Einstellungen der Anmeldung liegen in der Zeile `events`: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (Bit, Standard 1), **`allowPayLater`** (Bit, Standard 0) und **`confirmationMessage`** (nullable VARCHAR(2000), reiner Text). Die letzten drei kamen mit den Migrationen `content/2026-11-24_registration_payment_options` und `content/2026-11-24_event_confirmation_message` zusammen mit `registrationTypes.depositAmount` (DECIMAL(10,2) NULL). Veranstaltungen erhielten außerdem ein nicht zusammenhängendes Freitextfeld `location` (VARCHAR(255)) in der Migration `content/2026-11-23_event_location`.
+Die Einstellungen der Anmeldung liegen in der Zeile `events`: `registrationEnabled`, `capacity`, `registrationOpenDate` / `registrationCloseDate`, `formId`, `waitlistEnabled`, **`allowSelfCancel`** (Bit, Standard 1), **`allowPayLater`** (Bit, Standard 0) und **`confirmationMessage`** (nullable VARCHAR(2000), reiner Text). Die letzten drei kamen im November 2026 hinzu, zusammen mit `registrationTypes.depositAmount` (nullable Dezimalzahl) und einem nicht zusammenhängenden Freitextfeld `location` bei Veranstaltungen.
 
 Hinweise:
 
 - **Es gibt keine Warteliste als eigene Tabelle.** Wartende Gruppen sind Zeilen in `registrations` mit `status = 'waitlisted'`; der gesamte Lebenszyklus der Warteliste besteht aus Statusübergängen in dieser einen Tabelle.
 - **Keine gespeicherten Zähler.** Die Zahlen für „verkauft“ bzw. „genutzt“ (Kapazität der Veranstaltung, Kapazität je Typ, Kapazität je Option, Nutzungen eines Gutscheins) werden mit korrelierten Unterabfragen über Zeilen berechnet, deren Status in `('pending','confirmed')` liegt (`RegistrationTypeRepo.loadActiveWithUsage`, `RegistrationRepo.countActiveForEvent` / `countActiveForCoupon`). Eine Stornierung gibt die Kapazität daher ohne jede Buchführung frei.
-- Preise sind DECIMAL-Spalten in MySQL (über die Leitung als Zeichenketten übertragen) und werden im Preishelfer mit `Number()` umgewandelt.
+- Preise sind Dezimalspalten, die im Preishelfer mit `Number()` umgewandelt werden.
 - **`amountPaid` ist der Nettobetrag des Buchs.** Belastungen und Offline-Zahlungen erhöhen ihn, Rückerstattungen verringern ihn, und der offene Betrag ist immer `totalAmount − amountPaid` (`RegistrationPaymentHelper.balanceDue`). Rückerstattungen ändern nie `status`.
 
 ## REST-Schnittstelle

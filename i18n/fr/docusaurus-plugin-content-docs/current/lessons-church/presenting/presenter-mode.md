@@ -1,6 +1,6 @@
 ---
 title: "Mode présentateur"
-description: "Lire les vidéos et diapositives d'une leçon Lessons.church en plein écran sur le projecteur ou la TV de classe avec Démarrer la leçon, puis passer de l'une à l'autre avec les touches fléchées."
+description: "Lire les vidéos et diapositives d'une leçon Lessons.church en plein écran sur le projecteur ou la TV de classe avec Lire dans le navigateur, puis passer de l'une à l'autre avec les touches fléchées."
 ---
 
 # Mode présentateur
@@ -21,8 +21,8 @@ Le mode présentateur transforme les médias d'une leçon en diaporama plein éc
 
 ## Lancer la présentation
 
-1. Ouvrez la leçon que vous souhaitez présenter et choisissez le bon **Lieu** dans la barre latérale.
-2. Cliquez sur **Démarrer la leçon** en haut de la page.
+1. Ouvrez la leçon que vous souhaitez présenter et choisissez le bon format d'enseignement (lieu) dans la barre d'outils au-dessus des sections.
+2. Cliquez sur **Lire dans le navigateur** en haut de la page. Pour une leçon provenant d'un [fournisseur externe](../browsing/external-providers.md), choisissez le **Lieu** dans la barre latérale et cliquez plutôt sur **Démarrer la leçon**.
 3. Le navigateur passe en plein écran et le premier élément se lance. Les vidéos démarrent automatiquement ; les diapositives restent affichées jusqu'à ce que vous passiez à la suite.
 
 ## Passer d'un élément à l'autre
@@ -41,7 +41,7 @@ Les vidéos Vimeo marquées en boucle par le fournisseur (par exemple un compte 
 
 ## Utilisation avec FreePlay
 
-**[FreePlay](https://freeplay.church)** vous permet d'afficher les leçons sur une TV sans ordinateur séparé. Installez l'application sur un appareil Android TV, Fire TV ou Apple TV, connectez-la à votre église, et la leçon planifiée de chaque salle de classe se joue automatiquement avec les mêmes médias que ceux affichés par le mode présentateur. C'est une excellente option pratique pour les salles de classe qui ont un écran dédié. Consultez la [documentation FreePlay](/docs/freeplay/) pour la configuration.
+**[FreePlay](https://freeplay.church)** vous permet d'afficher les leçons sur une TV sans ordinateur séparé. Installez l'application sur un appareil Android TV, Fire TV ou Apple TV, choisissez **Lessons.church**, puis téléchargez la leçon pour la lire avec la télécommande, même hors ligne, avec les mêmes médias que ceux affichés par le mode présentateur. Aucune connexion à Lessons.church n'est nécessaire. Cliquez sur **Trouver dans FreePlay** sur n'importe quelle page d'étude ou de leçon pour voir ce qu'il faut sélectionner sur la TV ; voir [Diffuser des leçons sur une TV](../browsing/index.md#playing-lessons-on-a-tv). Pour que chaque classe lise automatiquement sa leçon planifiée, connectez plutôt FreePlay aux plans B1 de votre église. Consultez la [documentation FreePlay](/docs/freeplay/) pour la configuration.
 
 ## Utilisation avec FreeShow
 

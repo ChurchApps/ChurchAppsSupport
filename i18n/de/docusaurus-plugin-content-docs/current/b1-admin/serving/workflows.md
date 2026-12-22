@@ -57,7 +57,7 @@ Wenn Sie einen Schritt hinzufügen oder bearbeiten, können Sie Folgendes konfig
 - **Schrittname** -- die Spaltenüberschrift (zum Beispiel „Willkommensanruf“ oder „Warten auf Anmeldung“).
 - **Anweisungen** -- optionale Hinweise für die Person, die die Karte bearbeitet, etwa ein Telefonskript oder eine Checkliste. Sie erscheinen oben auf jeder Karte in diesem Schritt (siehe [Mit dem Board arbeiten](#working-the-board)). Lassen Sie das Feld leer, wenn Sie keine benötigen. Beim Duplizieren eines Workflows werden die Anweisungen jedes Schritts mitkopiert.
 - **Fällig in (Tagen)** -- legt automatisch ein Fälligkeitsdatum fest, wenn eine Karte in diesen Schritt gelangt. Karten, deren Fälligkeitsdatum überschritten ist, werden als **Überfällig** markiert.
-- **Standardverantwortliche Person** -- die Person oder Gruppe, der neue Karten in diesem Schritt automatisch zugewiesen werden. Ist die Standardverantwortliche eine Person, erhält sie eine Benachrichtigung, dass ihr eine Karte zugewiesen wurde, und sofort außerdem eine E-Mail (siehe [Zuweisungs-E-Mails](#assignment-emails)).
+- **Standardverantwortliche Person** -- die Person oder Gruppe, der neue Karten in diesem Schritt automatisch zugewiesen werden. Ist die Standardverantwortliche eine Person, erhält sie eine Benachrichtigung und eine [E-Mail](#assignment-emails), dass ihr eine Karte zugewiesen wurde.
 - **Automatische Aktionen** -- Dinge, die das System von selbst erledigt, sobald eine Karte ankommt (siehe unten).
 - **Weiterleitung** -- wohin die Karte gelangt, wenn sie den Schritt verlässt (siehe [Weiterleitung](#routing-cards-with-outcomes-and-conditions)).
 
@@ -216,7 +216,7 @@ Wenn der Schritt der Karte [Anweisungen](#building-the-board-with-steps) hat, er
 
 In der Kartenansicht können Sie:
 
-- Die Karte einer anderen Person oder Gruppe **zuweisen**. Die neue zugewiesene Person erhält eine Benachrichtigung, dass ihr eine Karte zugewiesen wurde, es sei denn, Sie weisen die Karte sich selbst zu. Eine Person (nicht eine Gruppe) erhält außerdem sofort eine E-Mail (siehe [Zuweisungs-E-Mails](#assignment-emails)).
+- Die Karte einer anderen Person oder Gruppe **zuweisen**. Ist die neue zuständige Person eine Einzelperson, erhält sie eine Benachrichtigung und eine [E-Mail](#assignment-emails), es sei denn, Sie weisen die Karte sich selbst zu.
 - Die Karte für 1 Tag, 3 Tage oder 1 Woche **zurückstellen**, um ihr Fälligkeitsdatum vorübergehend auszublenden, oder **Datum auswählen…** wählen und einen Tag im Fenster **Zurückstellen bis** auswählen (morgen oder später) und dann auf **Zurückstellen** klicken. Die Karte wird am Beginn dieses Tages wieder aktiv.
 - **Zurückschicken** in den vorherigen Schritt oder **Überspringen** in den nächsten Schritt.
 - **Zuweisung festhalten** -- behält dieselbe verantwortliche Person auf der Karte, selbst wenn sie zwischen Schritten wandert. Standardmäßig wird eine Karte beim Wechsel in einen neuen Schritt der Standardverantwortlichen dieses Schritts zugewiesen; das Festhalten behält die aktuelle Person durchgehend verantwortlich.
@@ -226,15 +226,17 @@ In der Kartenansicht können Sie:
 
 Bei einer Karte zu einer Person zeigt die Ansicht außerdem die Mobilnummer und E-Mail-Adresse dieser Person als Links, die Sie antippen können, um anzurufen oder eine E-Mail zu schreiben, sowie einen Link **Profil anzeigen**, wenn Sie die Berechtigung haben, Personen anzuzeigen. Die Person, der eine Karte zugewiesen ist, sieht Telefonnummer und E-Mail auch ohne Zugriff auf Personen. Wenn Sie Gruppenmitglieder bearbeiten dürfen, öffnet ein Klick auf die E-Mail-Adresse das Fenster **E-Mail**, in dem Sie eine gespeicherte Vorlage laden und direkt aus B1 senden können (siehe [Eine Person per E-Mail kontaktieren](../people/adding-people.md#emailing-a-person)); andernfalls öffnet sich Ihr eigenes E-Mail-Programm.
 
-Notizen werden mit der Karte gespeichert. Jede Person, die die Karte öffnen kann -- einschließlich der Person oder Gruppe, der sie zugewiesen ist -- kann die Notizen lesen und eigene hinzufügen. Personen, die die Karte nicht öffnen können, sehen ihre Notizen nicht.
+Notizen werden mit der Karte gespeichert. Jede Person, die die Karte öffnen kann -- einschließlich der Person oder Gruppe, der sie zugewiesen ist -- kann die Notizen lesen und eigene hinzufügen. Personen, die die Karte nicht öffnen können, sehen ihre Notizen nicht. Wenn jemand eine Notiz hinzufügt, werden die Person, der die Karte zugewiesen ist (oder alle in der zugewiesenen Gruppe), sowie alle benachrichtigt, die bereits eine Notiz zur Karte geschrieben haben. Die Person, die die Notiz geschrieben hat, wird nicht benachrichtigt.
+
+### Zuweisungs-E-Mails {#assignment-emails}
+
+Wenn eine Karte einer Person zugewiesen wird, sendet B1 ihr sofort eine E-Mail. Die E-Mail zeigt, um wen es bei der Karte geht, den Workflow und Schritt, das Erstellungs- und Fälligkeitsdatum sowie die zuständige Person. Die Schaltfläche **Open card** öffnet die Karte in der mobilen Web-App von B1. Siehe [Meine Aufgaben](../../b1-church/getting-started/my-tasks.md).
+
+Personen, die E-Mails für **Tasks & Follow-Ups** in ihren [Benachrichtigungseinstellungen](../../b1-church/getting-started/notification-preferences.md) deaktiviert haben, erhalten diese E-Mail nicht. Karten, die einer Gruppe zugewiesen sind, lösen keine E-Mail aus.
 
 ### Sammelaktionen
 
 Wählen Sie die Kontrollkästchen mehrerer Karten aus, um sie gemeinsam zu bearbeiten. Um alle Karten eines Schritts auf einmal auszuwählen, aktivieren Sie das Kontrollkästchen **Alle auswählen** in der Spaltenüberschrift dieses Schritts; aktivieren Sie es erneut, um die Auswahl aufzuheben. Eine Werkzeugleiste erscheint, mit der Sie für alle ausgewählten Karten gleichzeitig **Abschließen**, **Zurückstellen** (einschließlich **Datum auswählen…**), **Zuweisen** (neu zuweisen) oder **Verschieben nach…** einen anderen Schritt wählen können.
-
-### Zuweisungs-E-Mails {#assignment-emails}
-
-Wenn einer Person eine Karte zugewiesen wird -- durch die **Standardverantwortliche Person** eines Schritts oder durch eine Person, die **Zuweisen** wählt --, erhält sie sofort eine E-Mail statt erst im täglichen Überblick. Der Betreff lautet **Card assigned:** gefolgt von der Person oder dem Titel auf der Karte. Die E-Mail nennt den **Workflow**, den **Schritt**, das Datum **Created** und das Datum **Due** sowie die Angabe **Assigned to**. Sie enthält außerdem die Schaltfläche **Open card**, die die Karte in der Liste [Meine Aufgaben](../../b1-church/getting-started/my-tasks.md) in der App öffnet. Karten, die einer Gruppe oder Ihnen selbst zugewiesen werden, lösen diese E-Mail nicht aus. Die Person kann diese E-Mails abschalten, indem sie die E-Mails für **Tasks & Follow-Ups** in ihren [Benachrichtigungseinstellungen](../../b1-church/getting-started/notification-preferences.md) deaktiviert.
 
 ## Weiterleitung mit Ergebnissen und Bedingungen {#routing-cards-with-outcomes-and-conditions}
 

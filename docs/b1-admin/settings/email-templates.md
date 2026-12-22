@@ -29,8 +29,16 @@ Email Templates let you save reusable email content -- a welcome message, an eve
 1. Click **New Template**.
 2. Enter a **Template Name** to identify it in the list, and choose a **Category** (General, Events, Groups, Giving, Welcome, or Text) to help organize your templates. Choose **Text** to make a text message template instead (see [Text Templates](#text-templates) below).
 3. Enter the **Subject** line.
-4. Write the **Body** using the rich text editor.
+4. Write the **Body** using the rich text editor. The body box is 400 pixels tall.
 5. Click **Save**.
+
+## Custom HTML Designs {#custom-html}
+
+To paste in a designed email (for example, one built in another email tool, with tables, images, or colored sections), click the **HTML Source** button (the code icon at the end of the editor's toolbar), replace the source with your HTML, and click the button again (**Visual Editor**) to switch back. The source view uses your B1 Admin colors, so it is readable in Dark Mode too.
+
+If the HTML uses anything the visual editor can't edit without losing part of the design -- tables, images, a style sheet, or background colors and spacing on whole sections -- B1 keeps it exactly as written. Instead of the editable body you see a preview of the design with the note *This email uses custom HTML. Use HTML Source to edit it.*, and the formatting buttons are grayed out. Make changes in **HTML Source**. Merge field chips still work there: click into the source where you want the field, then click the chip.
+
+Simpler HTML stays editable in the visual editor, and text colors, sizes, and fonts are kept when you reopen a saved template. The Send Email dialog for [emailing a group](../groups/group-members.md#emailing-group-members) keeps custom HTML designs the same way.
 
 ## Merge Fields {#merge-fields}
 

@@ -1,103 +1,100 @@
 ---
 title: "Database"
-description: "Alamin kung paano hinahati ng ChurchApps API ang datos sa anim na MySQL database (isa bawat module), at paano i-configure at i-initialize ang mga ito."
+description: "Alamin kung paano iniimbak ng ChurchApps API ang datos sa SQLite: isang shared directory database kasama ang isang file para sa bawat simbahan, kung paano ina-upgrade ang mga file, at kung paano nagqu-query ang mga repository sa mga ito."
 ---
 
 # Database
 
 <div class="article-intro">
 
-Gumagamit ang ChurchApps API ng arkitekturang **database-per-module**. Ang bawat isa sa anim na data module ay may sariling MySQL database na may independiyenteng connection pool, na nagbibigay ng malinaw na hangganan ng data habang pinapanatili ang lahat sa loob ng iisang deployment.
+Iniimbak ng ChurchApps API ang lahat sa **SQLite**. May hawak ang isang shared directory database ng mga account at listahan ng mga simbahan, at bawat simbahan ay may sariling database file. Gumagana sa ganitong paraan ang lokal na development, mga self-hosted na install, ang demo site, at ang production. Walang database server na kailangang i-install.
 
 </div>
 
 <div class="prereqs">
 <h4>Bago Ka Magsimula</h4>
 
-- I-install ang **MySQL 8.0+** -- tingnan ang [Prerequisites](../setup/prerequisites.md)
-- I-configure ang mga connection string ng database sa iyong `.env` file -- tingnan ang [Environment Variables](../setup/environment-variables.md)
+- I-install ang **Node.js 24** -- tingnan ang [Prerequisites](../setup/prerequisites.md). Built-in sa Node ang SQLite, kaya wala nang kailangan pa
+- I-set up ang API -- tingnan ang [Local API Setup](./local-setup.md)
 
 </div>
+
+:::info
+Bago ang Disyembre 2026, gumagamit ang API ng isang MySQL database bawat module. Hindi na suportado ang MySQL, at wala na ang mga setting na `*_CONNECTION_STRING`, ang `tools/migrations/`, at ang mga command na `yarn migrate`.
+:::
 
 ## Pangkalahatang-ideya ng Arkitektura
 
 ```
-Api
-├── membership_db   ← People, groups, permissions
-├── attendance_db   ← Services, sessions, records
-├── content_db      ← Pages, sections, elements
-├── giving_db       ← Donations, funds, payments
-├── messaging_db    ← Conversations, notifications
-└── doing_db        ← Tasks, plans, assignments
+.storage/development/          (local development; /data in the Docker image)
+├── shared.sqlite              ← accounts, church list, public routes, shared catalogs
+├── churches/
+│   ├── <churchId>.sqlite      ← all of one church's data
+│   └── <churchId>.sqlite
+└── keys/                      ← generated JWT and encryption keys
+```
+
+Sa loob ng file ng simbahan, ang pangalan ng bawat table ay nagsisimula sa module nito:
+
+```
+<churchId>.sqlite
+├── membership_people, membership_groups, …
+├── attendance_visits, attendance_sessions, …
+├── content_pages, content_events, …
+├── giving_donations, giving_funds, …
+├── messaging_messages, messaging_notifications, …
+└── doing_tasks, doing_plans, …
 ```
 
 ### Mga Pangunahing Desisyon sa Disenyo
 
-- **Isang database bawat module** -- Nagpapanatili ang bawat module ng sarili nitong MySQL database na may dedicated na connection pool (pinamamahalaan ng `KyselyPool`). Pinapanatili nitong hiwalay ang mga module at pinapayagan ang independiyenteng ebolusyon ng schema.
-- **Eksklusibong pagmamay-ari** -- Binabasa at isinusulat lamang ang mga table ng isang module ng sariling code ng module na iyon. Kapag kailangan ng ibang module ang data, tinatawagan nito ang gateway ng module na may-ari sa halip na direktang mag-query sa mga table nito -- tingnan ang [Cross-Module Communication](./module-structure.md#cross-module-communication).
-- **Repository pattern nang walang ORM** -- Dumadaan ang lahat ng data access sa mga repository class na bumubuo ng typed SQL gamit ang Kysely query builder laban sa schema ng module. Nagbibigay ito ng buong kontrol sa performance at asal ng query.
-- **Multi-tenant sa disenyo** -- Naka-scope ang bawat query sa pamamagitan ng `churchId`. May kasamang column na `churchId` ang lahat ng table, at awtomatikong ipinapatupad ng repository layer ang tenant isolation.
+- **Isang file bawat simbahan** -- Nasa file na pinangalanan ayon sa church ID ang datos ng isang simbahan. May column na `churchId` ang bawat table, at tinatanggihan ng file ang mga row na kabilang sa ibang simbahan.
+- **Isang shared directory** -- Nasa `shared.sqlite` ang mga bagay na kailangang mahanap bago mapili ang simbahan, o hindi kabilang sa iisang simbahan lamang: mga user at ang kanilang koneksyon sa simbahan, mga simbahan, sign-in at OAuth record, mga public domain at subdomain route, mga catalog ng Bible at awit, at ang [Content Commons](../architecture/commons.md).
+- **Eksklusibong pagmamay-ari ng module** -- Binabasa at isinusulat lamang ang mga table ng isang module ng sariling code ng module na iyon. Kapag kailangan ng ibang module ang datos, tinatawagan nito ang gateway ng module na may-ari sa halip na direktang mag-query sa mga table nito -- tingnan ang [Cross-Module Communication](./module-structure.md#cross-module-communication).
+- **Repository pattern nang walang ORM** -- Dumadaan ang lahat ng data access sa mga repository class na bumubuo ng typed SQL gamit ang Kysely query builder.
 
-## Mga Connection String
+### Paano naaabot ng query ang file nito {#how-a-query-reaches-its-file}
 
-Naka-configure ang koneksyon ng database ng bawat module sa `.env` gamit ang standard na format ng MySQL connection string:
+Gumagamit ang mga repository ng plain na pangalan ng table (`people`, hindi `membership_people`). Ibinabalik ng `getDb()` ng module ang isang Kysely instance mula sa `KyselyPool`, na nagpapadala ng query sa shared directory o sa file ng kasalukuyang simbahan, at dinaragdagan ang module prefix sa daan.
 
-```
-mysql://user:password@host:port/database
-```
+Sumusulat pa rin ang mga repository ng SQL na nakaayon sa MySQL, at isinasalin ito ng API sa SQLite bago patakbuhin. Patakbuhin ang `yarn test:sqlite` at `yarn test` pagkatapos baguhin ang isang query, lalo na kung may raw SQL ito.
 
-Halimbawa, maaaring ganito ang itsura ng isang local development setup:
+Sa production at demo, tumatakbo ang API sa AWS Lambda at ang isang pribadong worker server ang may hawak ng mga file. Sa lokal at sa self-hosted na server, iisang Node process ang gumagawa ng lahat.
 
-Binabasa ng bawat module ang koneksyon nito mula sa isang environment variable na pinangalanang `<MODULE>_CONNECTION_STRING`:
+## I-set up ang Lokal na Datos {#set-up-local-data}
 
-```env
-MEMBERSHIP_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_membership
-ATTENDANCE_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_attendance
-CONTENT_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_content
-GIVING_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_giving
-MESSAGING_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_messaging
-DOING_CONNECTION_STRING=mysql://root:password@localhost:3306/churchapps_doing
-```
+Gumagawa ang `yarn dev` ng walang lamang database sa ilalim ng `.storage/development` sa unang pagtakbo nito. Pinamamahalaan ng mga sumusunod na command ang datos na ito. Ihinto muna ang dev server:
 
-:::info
-Sa production, iniimbak ang mga connection string sa AWS SSM Parameter Store at binabasa ng `Environment` class sa startup.
+| Command | Ano ang ginagawa nito |
+|---------|--------------|
+| `yarn initdb` | Gumawa ng mga lokal na file, o i-upgrade ang mga umiiral na, nang hindi sinisimulan ang server |
+| `yarn populateDemo` | Magdagdag ng sample data sa walang lamang development directory |
+| `yarn reset-demo` | Itabi ang kasalukuyang datos at magsimulang muli gamit ang bagong sample data |
+
+Hindi nagbubura ng anuman ang `yarn reset-demo`. Pinapalitan lamang nito ang pangalan ng lumang folder bilang `.storage/development.previous-<timestamp>`.
+
+:::warning
+Panatilihing magkakasama ang buong folder, kasama ang mga key nito. Isang API process lamang ang maaaring magbukas nito sa isang pagkakataon.
 :::
 
-## Mga Schema Script
+## Mga Pagbabago sa Schema {#schema-changes}
 
-Ang mga schema ng table ay tinutukoy bilang mga Kysely migration sa `tools/migrations/` directory, na naayos ayon sa module:
+Walang migration command na kailangang patakbuhin. Ina-upgrade ng API ang mga file nang mag-isa:
 
-```
-tools/migrations/
-├── membership/
-├── attendance/
-├── content/
-├── giving/
-├── messaging/
-└── doing/
-```
+- Ina-upgrade ang shared directory kapag nagsimula ang API.
+- Ina-upgrade ang file ng isang simbahan bago ito pagsilbihan ng API.
 
-Tinutukoy ng mga migration ang paglikha ng table, mga index, at pagbabago sa schema. Naglalaman ang `tools/dbScripts/` directory ng demo at seed data na maaaring i-load sa ibabaw ng schema.
+Tumatakbo ang bawat upgrade sa isang transaction at naitatala sa file, at nagse-save muna ang API ng kopya ng file ng simbahan. Kung pumalya ang isang upgrade, mananatili sa lugar ang orihinal na datos.
 
-## Pag-initialize ng Database
+Nakadepende sa table kung saan napupunta ang isang pagbabago:
 
-### I-initialize ang lahat ng database
+| Pagbabago | File sa Api repo |
+|--------|------|
+| Mga table sa file ng isang simbahan | Magdagdag ng entry sa `schemaMigrations` sa `deploy/church-store/lifecycle.cjs` |
+| Mga table sa shared directory | Magdagdag ng hakbang sa `tools/shared-trial/schema.mjs` |
+| TypeScript types | Ang `src/modules/<module>/db/DatabaseTypes.ts` ng module |
 
-```bash
-npm run initdb
-```
-
-Lumilikha ito ng lahat ng anim na database at nagpapatakbo ng mga migration para sa bawat isa.
-
-### I-initialize ang iisang module
-
-```bash
-npm run initdb -- --module=membership
-```
-
-:::tip
-Kapag nagtatrabaho sa isang partikular na module, maaari mong i-reinitialize ang database lamang ng module na iyon nang hindi naaapektuhan ang iba.
-:::
+Huwag kailanman i-edit ang isang hakbang, o baseline layout, na nailabas na. Basahin ang [Shipping a church schema change](https://github.com/ChurchApps/Api/blob/main/deploy/church-store/MIGRATIONS.md) bago ka magsulat ng isa. Sakop nito ang format ng entry, mga test, at kung paano ligtas na palitan ang pangalan o i-convert ang isang column.
 
 ## Pattern ng Data Access
 
@@ -124,11 +121,12 @@ Palaging isama ang `churchId` sa iyong mga query upang mapanatili ang multi-tena
 
 ## Mga Cross-Module Reference
 
-Dahil ang data ng bawat module ay nasa hiwalay na database, walang foreign key o SQL join sa kabuuan ng mga hangganan ng module. Ang isang record na may kaugnayan sa data ng ibang module ay nag-iimbak ng id ng record na iyon -- halimbawa, may dalang `personId` ng isang tao sa membership database ang isang donasyon sa giving database -- at ang anumang cross-module na komposisyon ay nangyayari sa application code.
+Walang foreign key o SQL join sa kabuuan ng mga hangganan ng module, kahit na nasa iisang file ang mga module ng simbahan. Ang isang record na may kaugnayan sa datos ng ibang module ay nag-iimbak ng id ng record na iyon -- halimbawa, may dalang `personId` ng isang tao sa membership module ang isang donasyon sa giving module -- at ang anumang cross-module na komposisyon ay nangyayari sa application code.
 
-Ito ang constraint na gumagawa sa mga hangganan ng module na totoo: maaaring mag-evolve ang bawat schema nang independiyente, maaaring ilipat ang database ng isang module sa sarili nitong server, at maaari pang ma-extract ang isang module bilang standalone na serbisyo nang hindi kinakailangang tanggalin ang mga shared table o cross-database query.
+Ito ang constraint na gumagawa sa mga hangganan ng module na totoo: maaaring mag-evolve ang schema ng bawat module nang hindi kinakailangang tanggalin ang mga shared table o cross-module query.
 
 ## Mga Kaugnay na Artikulo
 
 - **[Module Structure](./module-structure.md)** -- Kung paano nakaayos ang mga controller at repository sa loob ng bawat module
 - **[Local API Setup](./local-setup.md)** -- Kumpletong hakbang-hakbang na gabay sa setup
+- **[Self-Hosting with Docker](../deployment/docker.md#data-backups-and-file-storage)** -- Pag-back up at pag-restore ng mga file sa sarili mong server

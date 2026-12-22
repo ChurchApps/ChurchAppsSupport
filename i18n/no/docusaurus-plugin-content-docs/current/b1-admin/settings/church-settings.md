@@ -46,7 +46,9 @@ Menigheten din får et gratis subdomene på **yourchurch.b1.church**. Dette er w
 3. Lagre endringene.
 
 :::info
-Subdomenet ditt må være unikt blant alle ChurchApps-menigheter. Hvis ønsket navn er tatt, kan du prøve å legge til by eller stat (for eksempel «gracechurch-dallas»).
+Subdomenet ditt må være unikt blant alle ChurchApps-menigheter, og kan bare inneholde små bokstaver og tall – ingen mellomrom, bindestreker eller store bokstaver. Hvis ønsket navn er tatt, kan du prøve å legge til by eller stat (for eksempel «gracechurchdallas»).
+
+Hvis B1 ikke kan lagre subdomenet, vises årsaken under feltet **Subdomain**, og skjemaet forblir åpent slik at du kan rette det – for eksempel **Subdomain unavailable** når navnet er tatt, eller «Please enter only lower case letters and numbers for the subdomain. Example: firstchurch».
 :::
 
 Hvis du vil at besøkende skal nå nettstedet ditt på ditt eget domene (for eksempel **`www.gracechurch.org`**), se [Eget domene](./custom-domain.md).

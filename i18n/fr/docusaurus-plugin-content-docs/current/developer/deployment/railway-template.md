@@ -11,6 +11,18 @@ ChurchApps publie un [modèle Railway](https://railway.com) en un clic qui offre
 
 </div>
 
+:::danger Ne démarrez pas une nouvelle installation Railway pour le moment
+Le 16 décembre 2026, l'API est passée de MySQL à SQLite. Le modèle Railway configure toujours MySQL, et l'API actuelle refuse de démarrer avec ces paramètres. Tant que le modèle n'est pas mis à jour, utilisez plutôt [l'auto-hébergement avec Docker](./docker.md).
+
+**Si vous exécutez déjà ChurchApps sur Railway,** vos données sont dans MySQL et l'API actuelle ne peut pas les lire. Il n'existe aucune conversion automatique. Protégez votre installation :
+
+1. Dans les paramètres du service **Api**, désactivez les déploiements automatiques depuis GitHub.
+2. Si un déploiement du 16 décembre 2026 ou ultérieur a échoué, laissez en service le dernier déploiement qui fonctionnait, ou revenez-y depuis l'onglet **Deployments**.
+3. Ne supprimez pas le service MySQL, son volume ni les variables de connexion.
+
+La suite de cette page décrit la version MySQL.
+:::
+
 ## Démarrage rapide
 
 [![Déployer sur Railway](https://railway.com/button.svg)](https://railway.com/deploy/b1-template)
@@ -204,7 +216,7 @@ Elles débloquent des fonctions précises et peuvent toutes être ajoutées plus
 
 ## Mise à jour
 
-Chaque service est lié à son dépôt GitHub. Les envois vers `main` dans `ChurchApps/Api`, `ChurchApps/B1Admin` ou `ChurchApps/B1App` déclenchent un redéploiement automatique.
+Chaque service est lié à son dépôt GitHub respectif. Les envois vers `main` sur `ChurchApps/Api` ou `ChurchApps/B1Admin`, ou vers `release` sur `ChurchApps/B1App`, déclenchent des redéploiements automatiques. Pour l'instant, désactivez cette option pour le service **Api** (voir l'avertissement en haut de cette page).
 
 Pour épingler une version précise, changez le paramètre **Branch** de chaque service pour qu'il pointe vers une étiquette ou une branche de version. C'est la configuration recommandée en production — le déploiement automatique depuis `main` vous fait hériter de tout travail en cours.
 

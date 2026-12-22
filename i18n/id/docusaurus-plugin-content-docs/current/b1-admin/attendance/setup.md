@@ -58,7 +58,7 @@ Jika Anda menetapkan kelompok ke waktu ibadah pada langkah sebelumnya, gunakan j
 Jika sebuah kelompok bertemu di luar ibadah reguler -- seperti kelompok kecil tengah minggu yang mencatat kehadirannya sendiri -- Anda dapat membiarkannya sebagai kelompok tidak terjadwal. Kelompok tersebut tetap muncul di laporan **Group Attendance** untuk pelaporan kehadiran.
 :::
 
-## Mengatur Jadwal Check-in
+## Mengatur Jadwal Check-in {#setting-a-check-in-schedule}
 
 Setiap waktu ibadah dapat memiliki jadwal check-in opsional agar [self check-in](check-in.md) terbuka dan tertutup sendiri setiap minggu. Tanpa jadwal, check-in untuk waktu ibadah tersebut tetap tersedia kapan saja (selama ruangan tidak ditutup karena alasan lain, seperti sudah penuh).
 

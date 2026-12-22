@@ -57,7 +57,7 @@ A partir daqui você pode:
 - **Reatribuir a tarefa** -- Clique em **Atribuir** para escolher outra pessoa ou grupo. O novo responsável recebe a mesma notificação de "Nova atribuição" que uma nova tarefa envia (no caso de um grupo, todos os membros do grupo são notificados). Nada é enviado se você escolher novamente o responsável atual.
 - **Alterar a quem ela se refere** -- Clique em **Associar** para escolher outra pessoa ou grupo, ou escolha **Nenhuma pessoa ou grupo** para removê-la.
 - **Alterar a data de vencimento** -- Escolha uma data no campo **Vencimento**; ela é salva quando você clica em outro lugar. (Tarefas criadas para uma [confirmação de escala de serviço](./workflows.md#serving-assignment-confirmations) mostram a data de vencimento, mas não podem ser alteradas aqui.)
-- **Adicionar observações** -- Publique atualizações ou detalhes para o responsável nas observações da tarefa.
+- **Adicionar observações** -- Publique atualizações ou detalhes para o responsável nas observações da tarefa. Cada nova observação notifica o responsável (ou todos no grupo atribuído) e quem já tiver escrito uma observação na tarefa, mas não a pessoa que a escreveu.
 - **Configurar lembretes** -- Veja [Lembretes de tarefas](#task-reminders) abaixo.
 - **Renomear a tarefa** -- Clique no lápis (**Editar título**) ao lado do título, digite o novo título e clique em **Salvar** (ou pressione **Enter**). Clique em **Cancelar** (ou pressione **Esc**) para manter o título antigo.
 - **Excluir a tarefa** -- Clique em **Excluir tarefa** e confirme "Excluir esta tarefa? Isso não pode ser desfeito." Você volta para **Meu trabalho**. Para manter um registro, conclua a tarefa.

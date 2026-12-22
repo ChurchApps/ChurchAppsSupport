@@ -30,7 +30,7 @@ En el escáner de búsqueda solo se leen códigos QR. El código de barras de la
 ## Escanear un código {#scanning-a-code}
 
 1. En la [pantalla de búsqueda](./looking-up-members.md), toque **Escanear código** (el icono de QR debajo del teclado numérico).
-2. Se abre la pantalla **Escanear código** con la vista de la cámara y la indicación **Sostenga el código QR de su teléfono frente a la cámara**. La cámara **frontal** se usa de forma predeterminada para que una tableta montada en la pared mire a la persona; toque el botón **voltear cámara** en la esquina de la vista de la cámara para cambiar a la cámara trasera.
+2. Se abre la pantalla **Escanear código** con la vista de la cámara y la indicación **Sostenga el código QR de su teléfono frente a la cámara**. La cámara **frontal** se usa de forma predeterminada para que una tableta montada en la pared mire a la persona (puede cambiar el valor predeterminado en **Cámara del escáner** en la [Configuración de administrador](../getting-started/admin-settings.md#the-admin-settings-options)); toque el botón **voltear cámara** en la esquina de la vista de la cámara para cambiar a la cámara trasera.
 3. Sostenga el teléfono firme a unos centímetros de la cámara. La tableta vibra cuando lee el código.
 4. El kiosco muestra **Imprimiendo sus etiquetas...** con las fotos y los nombres de pila de las personas que encontró, y luego envía las etiquetas a la impresora.
 5. Cuando termina la impresión, aparece el mensaje **Etiquetas enviadas a la impresora** y el kiosco vuelve a la pantalla de búsqueda, lista para la siguiente familia.

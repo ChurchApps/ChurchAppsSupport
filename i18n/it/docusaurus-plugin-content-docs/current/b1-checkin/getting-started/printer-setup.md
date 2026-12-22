@@ -42,7 +42,7 @@ Puoi aprire la schermata **Seleziona una stampante** in qualsiasi momento tramit
 2. Se è stato impostato un PIN del chiosco, inseriscilo quando richiesto.
 3. Nella schermata Impostazioni amministratore, tocca **Cambia stampante**.
 
-Una volta selezionata una stampante, puoi anche toccare il piccolo **indicatore di stato della stampante** sul bordo destro dell'intestazione (se è impostato un PIN, va inserito) per andare direttamente a questa schermata.
+Una volta selezionato un culto, puoi anche toccare il piccolo **indicatore di stato della stampante** sul bordo destro dell'intestazione (se è impostato un PIN, va inserito) per andare direttamente a questa schermata.
 
 :::info
 Su un iPad, la prima ricerca chiede il permesso di trovare dispositivi sulla **rete locale**. Tocca **Consenti**; senza questo permesso la ricerca non può vedere alcuna stampante.
@@ -91,7 +91,9 @@ Prima di salvare la selezione, verifica che la connessione funzioni:
 
 1. Seleziona una stampante dall'elenco.
 2. Tocca **Stampa di prova** in fondo alla schermata.
-3. L'app salva la selezione e invia una piccola etichetta di prova. Se la stampante è collegata correttamente, stampa entro pochi secondi.
+3. L'app salva la selezione e invia un'etichetta di prova con la scritta **B1 Check-in · Etichetta di prova**. Se la stampante è collegata correttamente, stampa entro pochi secondi. Controlla che il testo sia allineato e leggibile sull'etichetta.
+
+Se l'etichetta non può essere inviata, compare una finestra **Etichette da controllare**. Controlla la stampante, poi tocca **Riprova stampa**, oppure tocca **Continua senza stampare** per chiuderla.
 
 Se tocchi **Stampa di prova** con **Nessuna stampante** selezionata, l'app mostra un avviso **Nessuna stampante selezionata**.
 
@@ -112,15 +114,21 @@ Quando sei soddisfatto della stampante scelta:
 
 La selezione della stampante viene ricordata anche dopo i riavvii dell'app e resta anche dopo il logout. Non devi configurarla di nuovo, a meno che tu non voglia cambiare stampante.
 
-## L'indicatore di stato della stampante {#the-printer-status-dot}
+## Stato della stampante nell'intestazione {#the-printer-status-dot}
 
-Ogni volta che una stampante è selezionata, su ogni schermata del chiosco compare un piccolo indicatore sul bordo destro dell'intestazione:
+Una volta selezionato un culto, un piccolo punto con uno stato breve compare sul bordo destro dell'intestazione delle schermate del chiosco:
 
-- **Verde** -- la stampante ha segnalato di essere pronta.
-- **Rosso** -- la stampante ha segnalato un errore o una connessione non riuscita.
-- **Ambra** -- nessuno stato ancora (ad esempio, la stampante non ha risposto dall'avvio dell'app).
+| Stato | Punto | Significato |
+|---|---|---|
+| **Ultima stampa OK** | Verde | L'ultima stampa di etichette è riuscita. |
+| **Rilevata** | Verde | Il chiosco ha trovato la stampante selezionata sulla rete. Mentre è visualizzata la schermata di ricerca (o il tastierino di check-out su una postazione Check-out), il chiosco cerca la stampante circa una volta al minuto. |
+| **Non rilevata** | Ambra | L'ultima verifica di rete non ha trovato la stampante al suo indirizzo IP. |
+| **Errore di stampa** / **Scansione non riuscita** | Rosso | La stampante ha segnalato un errore, oppure la verifica di rete non è riuscita. |
+| **Configurata** | Ambra | È selezionata una stampante ma non è ancora stata verificata o usata. |
+| **Nessuna stampante** | Ambra | **Nessuna stampante** è selezionata su questo tablet. |
+| **Web · nessuna stampa** | Ambra | Il chiosco è in esecuzione in un browser web, che non può stampare etichette. |
 
-Tocca l'indicatore per aprire le impostazioni della stampante. Se le etichette smettono di essere stampate, inizia da lì; vedi [Le etichette non vengono stampate](./troubleshooting.md#labels-are-not-printing).
+Tocca l'indicatore per aprire le impostazioni della stampante. Puoi anche provare la stampante dalla [Diagnostica della postazione](./admin-settings.md#station-diagnostics). Se le etichette smettono di essere stampate, inizia da lì; vedi [Le etichette non vengono stampate](./troubleshooting.md#labels-are-not-printing).
 
 :::info
 Se sposti il chiosco in un'altra posizione o modifichi la configurazione della rete, torna alle impostazioni della stampante per cercare di nuovo le stampanti e aggiornare la selezione.

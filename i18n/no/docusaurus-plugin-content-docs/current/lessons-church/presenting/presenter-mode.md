@@ -1,6 +1,6 @@
 ---
 title: "Presentasjonsmodus"
-description: "Spill av en Lessons.church-leksjons videoer og lysbilder i fullskjerm på en klasseromsprojektor eller TV med Start Lesson, og gå mellom dem med piltastene."
+description: "Spill av en Lessons.church-leksjons videoer og lysbilder i fullskjerm på en klasseromsprojektor eller TV med Play in browser, og gå mellom dem med piltastene."
 ---
 
 # Presentasjonsmodus
@@ -21,8 +21,8 @@ Presentasjonsmodus gjør en leksjons medieinnhold om til et lysbildeshow i fulls
 
 ## Starte presentasjonen
 
-1. Åpne leksjonen du vil presentere, og velg riktig **Venue** i sidemenyen.
-2. Klikk på **Start Lesson** øverst på siden.
+1. Åpne leksjonen du vil presentere, og velg riktig undervisningsformat (arena) i verktøylinjen over seksjonene.
+2. Klikk **Play in browser** øverst på siden. For en leksjon fra en [ekstern leverandør](../browsing/external-providers.md) velger du **Venue** i sidemenyen og klikker **Start Lesson** i stedet.
 3. Nettleseren går over til fullskjerm, og det første elementet spilles av. Videoer starter automatisk; lysbilder blir stående til du går videre.
 
 ## Gå mellom elementene
@@ -41,7 +41,7 @@ Vimeo-videoer som leverandøren har merket som loop (for eksempel en nedtelling 
 
 ## Bruke med FreePlay
 
-**[FreePlay](https://freeplay.church)** lar deg vise leksjoner på en TV uten en egen datamaskin. Installer appen på en Android TV, Fire TV eller Apple TV, koble den til menigheten din, så spilles den planlagte leksjonen for hvert klasserom av seg selv med samme medieinnhold som presentasjonsmodus viser. Dette er et godt alternativ uten hendene for klasserom som har en egen skjerm. Se [FreePlay-dokumentasjonen](/docs/freeplay/) for oppsett.
+**[FreePlay](https://freeplay.church)** lar deg vise leksjoner på en TV uten en egen datamaskin. Installer appen på en Android TV-, Fire TV- eller Apple TV-enhet, velg **Lessons.church**, og last ned leksjonen for å spille den med fjernkontrollen, også frakoblet, med samme medieinnhold som presentasjonsmodus viser. Ingen Lessons.church-innlogging er nødvendig. Klikk **Find in FreePlay** på en hvilken som helst studie- eller leksjonsside for å se hva du skal velge på TV-en; se [Spille leksjoner på en TV](../browsing/index.md#playing-lessons-on-a-tv). For at hver klasse skal spille sin planlagte leksjon automatisk, koble FreePlay til menighetens B1-planer i stedet. Se [FreePlay-dokumentasjonen](/docs/freeplay/) for oppsett.
 
 ## Bruke med FreeShow
 

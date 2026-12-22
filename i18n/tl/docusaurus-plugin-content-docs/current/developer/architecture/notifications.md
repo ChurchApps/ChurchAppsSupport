@@ -53,9 +53,15 @@ createNotifications(
 )
 ```
 
-Para sa bawat tatanggap, nagsa-save ito ng row sa `notifications` at tinatawag ang `attemptDeliveryWithEscalation`, na dumaraan sa channel ladder sa ibaba. Pinipigilan ng umiiral pang hindi nababasang row para sa parehong `(contentType, contentId)` ang muling paggawa -- nilalaktawan ang dedup guard na ito para sa mga `emailImmediate` na send (mga offset ng paalala, "email all" ng staff, mga hakbang ng workflow na sariling dedup ang pinamamahalaan) at para sa direct message, na palaging nagpi-ping sa socket.
+Para sa bawat tatanggap, nagsa-save ito ng row sa `notifications` at tinatawag ang `attemptDeliveryWithEscalation`, na dumaraan sa channel ladder sa ibaba. Pinipigilan ng umiiral pang hindi nababasang row para sa parehong `(contentType, contentId)` ang muling paggawa. Para sa mga task at workflow card, magkahiwalay na tinutugma ang assignment alert at ang "New message" note alert, kaya hindi natatago ng hindi pa nababasang assignment ang kasunod na note. Nilalaktawan ang dedup guard para sa mga `emailImmediate` na send (mga offset ng paalala, "email all" ng staff, mga hakbang ng workflow na sariling dedup ang pinamamahalaan) at para sa direct message, na palaging nagpi-ping sa socket.
 
 Ginagaya ng `shared/helpers/NotificationService.ts` ang parehong signature (`NotificationServiceOptions`) para sa mga caller sa labas ng messaging module at nakarehistro sa messaging module sa boot.
+
+**Mga note sa task at card.** Ang bagong note sa `task` o `workflowCard` na conversation ay napupunta sa lahat ng nakasubaybay sa thread at sa kasalukuyang assignee, o sa bawat miyembro ng itinalagang grupo (`NotificationHelper.loadTaskNoteRecipients`). Ang sinumang pinatay ang thread, at ang taong sumulat ng note, ay hindi kasama. Hindi awtomatikong idinadagdag ang tagalikha ng task, dahil may ilang task (gaya ng join request) na ginagawa sa pangalan ng isang miyembro, at hindi dapat umabot sa miyembrong iyon ang mga note ng staff.
+
+**Mga pagtatalaga ng card.** Kapag ang bagong assignee ng workflow card ay isang tao, ipinapasa ng `WorkflowHelper` ang `emailImmediate` na may nabuong "Card assigned" email, kaya hindi ito naghihintay sa digest. Nalalapat pa rin ang mga kagustuhan ng `tasks` ng tao. Kung hindi mabuo ang email, ang payak na notification ang ipinapadala.
+
+**Mga kahilingan ng approval group.** Ang bagong Open na `directoryUpdate` task na sine-save sa pamamagitan ng `POST /doing/tasks?type=directoryUpdate` ay tumatawag sa `DirectoryUpdateHelper.notifyReviewers`, na nagpapaalam sa bawat miyembro ng `directoryApprovalGroupId` group ng simbahan maliban sa gumawa ng task, gamit ang `emailImmediate` at ang nakapirming teksto na "A profile change request is waiting for your review." (hindi kailanman ang titulo ng task na ibinigay ng miyembro, dahil magiging subject ng email iyon) na nagli-link sa `/serving/tasks/:id` sa B1Admin. Isang notification ang ipinapadala sa bawat save, at wala kapag ang nagsumiteng miyembro ay mayroon nang Open na `directoryUpdate` task tungkol sa sarili niya. Ang mga photo task na ginawa mula sa SSO login (`sso.photoSubmitted`) ay hindi nagpapadala ng notification. Ang mga kahilingan sa pagbura ng account ay nagpapaalam sa parehong grupo sa pamamagitan ng `AccountDeletionHelper.notifyReviewers`.
 
 ## Channel escalation chain {#channel-escalation-chain}
 

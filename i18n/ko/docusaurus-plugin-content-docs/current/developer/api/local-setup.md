@@ -1,21 +1,20 @@
 ---
 title: "로컬 API 설정"
-description: "ChurchApps API를 로컬에 설정하세요. 저장소를 복제하고, MySQL 모듈 데이터베이스 6개를 구성하고, 스키마를 초기화한 뒤 핫 리로드 개발 서버를 시작합니다."
+description: "ChurchApps API를 로컬에 설정하세요. 저장소를 복제하고, 의존성을 설치한 뒤, 내장 SQLite 저장소와 함께 핫 리로드 개발 서버를 시작하고, 샘플 데이터를 불러옵니다."
 ---
 
 # 로컬 API 설정
 
 <div class="article-intro">
 
-이 가이드는 로컬 개발을 위해 ChurchApps API를 설정하는 과정을 안내합니다. 저장소를 복제하고, 데이터베이스 연결을 구성하고, 스키마를 초기화한 뒤, 핫 리로드가 되는 개발 서버를 시작하게 됩니다.
+이 가이드는 로컬 개발을 위해 ChurchApps API를 설정하는 과정을 안내합니다. 저장소를 복제하고, 의존성을 설치한 뒤, 핫 리로드가 되는 개발 서버를 시작하게 됩니다. API가 자체 SQLite 데이터베이스를 만들므로 설치해야 하는 데이터베이스 서버는 없습니다.
 
 </div>
 
 <div class="prereqs">
 <h4>시작하기 전에</h4>
 
-- **Node.js 24+**, **Git**, **MySQL 8.0+**를 설치합니다 -- [사전 요구 사항](../setup/prerequisites.md)을 참고하세요.
-- 데이터베이스를 만들 권한이 있는 MySQL 사용자를 만듭니다.
+- **Node.js 24+**와 **Git**을 설치합니다 -- [사전 요구 사항](../setup/prerequisites.md)을 참고하세요
 - API 구성을 위해 [환경 변수](../setup/environment-variables.md) 참조를 확인합니다.
 
 </div>
@@ -34,57 +33,57 @@ git clone https://github.com/ChurchApps/Api.git
 
 ```bash
 cd Api
+corepack enable
 yarn install
 ```
 
-### 3. 환경 변수 구성하기
+### 3. 개발 서버 시작하기 {#3-start-the-dev-server}
 
 ```bash
-cp .env.sample .env
+yarn dev
 ```
 
-`.env`를 열고 MySQL 연결 문자열을 구성하세요. 각 모듈은 다음 형식으로 자체 데이터베이스 연결이 필요합니다.
+API가 핫 리로드와 함께 [http://localhost:8084](http://localhost:8084)에서 시작됩니다. 처음 실행하면 `.storage/development` 아래에 빈 SQLite 파일과 API 자체 키를 만듭니다. `.env` 파일이나 AWS 자격 증명은 필요하지 않습니다.
 
-```
-mysql://root:password@localhost:3306/dbname
-```
+### 4. 샘플 데이터 불러오기 (선택 사항) {#4-load-sample-data-optional}
 
-모듈 데이터베이스 여섯 개(membership, attendance, content, giving, messaging, doing) 모두에 대한 연결 문자열이 필요합니다.
-
-### 4. 데이터베이스 초기화하기
+개발 서버를 중지한 다음 실행하세요:
 
 ```bash
-npm run initdb
+yarn reset-demo
+yarn dev
 ```
 
-이 명령은 데이터베이스 여섯 개와 그 테이블을 자동으로 만듭니다.
+샘플 교회 세 개가 만들어집니다. 비밀번호 `password`로 `demo@b1.church`에 로그인하세요. 이전 로컬 데이터는 새 데이터 옆의 타임스탬프가 붙은 폴더에 보관됩니다.
 
-:::tip
-`npm run initdb -- --module=membership`(또는 `attendance`, `content`, `giving`, `messaging`, `doing`)으로 모듈 하나의 데이터베이스만 초기화할 수도 있습니다.
+:::warning
+이 계정은 로컬 사용 전용입니다. 개발 서버를 인터넷에 절대 노출하지 마세요.
 :::
 
-### 5. 개발 서버 시작하기
+### 5. 선택 설정 추가하기 {#5-add-optional-settings}
 
-```bash
-npm run dev
-```
-
-API가 핫 리로드와 함께 [http://localhost:8084](http://localhost:8084)에서 시작됩니다.
+`yarn dev`는 `.env` 파일을 읽지 않습니다. 키가 필요한 기능(예: `YOUTUBE_API_KEY`)을 사용하려면 서버를 시작하기 전에 셸에서 해당 변수를 export하세요. 사용 가능한 설정은 `.env.sample`에 나열되어 있습니다. `MEMBERSHIP_CONNECTION_STRING`, `DATABASE_URL`, `MYSQL_`로 시작하는 값처럼 이전 설정에서 남은 데이터베이스 설정이 있으면 API가 시작되지 않으므로 셸에서 제거하세요.
 
 ## 주요 명령어
 
 | 명령어 | 설명 |
 |---------|-------------|
-| `npm run dev` | 핫 리로드 개발 서버 시작(tsx watch) |
-| `npm run build` | 정리, TypeScript 컴파일, 자산 복사 |
-| `npm run test` | 내장 Node 테스트 러너(`node:test`)로 테스트 실행 |
-| `npm run test:watch` | 감시 모드로 테스트 실행 |
-| `npm run test:coverage` | 커버리지와 함께 테스트 실행 |
-| `npm run lint` | 자동 수정 옵션과 함께 ESLint 실행(ESLint가 유일한 포매터) |
+| `yarn dev` | 핫 리로드 개발 서버 시작(tsx watch) |
+| `yarn initdb` | 서버를 시작하지 않고 로컬 데이터베이스 파일을 만들거나 업그레이드 |
+| `yarn populateDemo` | 빈 개발 디렉터리에 샘플 데이터 추가 |
+| `yarn reset-demo` | 현재 데이터를 따로 치워 두고 샘플 데이터로 다시 시작 |
+| `yarn build` | 정리, TypeScript 컴파일, 자산 복사 |
+| `yarn test` | 내장 Node 테스트 러너(`node:test`)로 테스트 실행 |
+| `yarn test:sqlite` | 임시 서버와 샘플 데이터로 API 라우트 검사 |
+| `yarn test:watch` | 감시 모드로 테스트 실행 |
+| `yarn test:coverage` | 커버리지와 함께 테스트 실행 |
+| `yarn lint` | 자동 수정 옵션과 함께 ESLint 실행(ESLint가 유일한 포매터) |
+
+같은 데이터를 여는 명령을 실행하기 전에 개발 서버를 중지하세요. 한 번에 하나의 프로세스만 사용할 수 있습니다.
 
 ## 배포
 
-스테이징 환경은 폐지되었습니다. Api는 `main`에 푸시될 때마다 데모 환경에 배포되며, 수동 **Deploy Prod** 워크플로를 통해 프로덕션에 배포되고, 이 과정에서 대기 중인 데이터베이스 마이그레이션도 적용됩니다. 자세한 내용은 [API 배포](../deployment/apis.md)를 참고하세요.
+스테이징 환경은 폐지되었습니다. Api는 `main`에 푸시될 때마다 데모 환경에 배포되며, 수동 **Deploy Prod** 워크플로를 통해 프로덕션에 배포됩니다. 릴리스에서 스키마가 바뀌면 두 경우 모두 먼저 데이터베이스 워커를 업데이트합니다. 자세한 내용은 [API 배포](../deployment/apis.md)를 참고하세요.
 
 ## 로컬 라이브러리 개발
 
@@ -104,6 +103,6 @@ yarn unlink ../Packages/helpers && yarn install
 
 ## 관련 문서
 
-- **[데이터베이스](./database.md)** -- 모듈별 데이터베이스 구조 이해하기
+- **[데이터베이스](./database.md)** -- 공유 디렉터리, 교회 파일, 스키마 변경
 - **[모듈 구조](./module-structure.md)** -- 컨트롤러, 리포지토리, 모델이 구성되는 방식
 - **[공유 라이브러리](../shared-libraries/index.md)** -- `@churchapps/helpers`와 `@churchapps/apihelper` 사용하기

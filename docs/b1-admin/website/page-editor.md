@@ -42,7 +42,7 @@ Click **Add Content** to open the **Add Elements** panel on the left; click a se
 
 **Help** opens **Page editor basics**, a short card with tips for adding, editing, and rearranging content, undo and history, and the keyboard shortcuts, plus a **Full documentation** link to this site.
 
-The editor needs a screen at least about 880 pixels wide. On a phone you see a message asking you to open the page on a tablet or computer.
+You can also edit on a phone or other narrow screen (about 900 pixels wide or less). There the page always shows in its phone layout (the **Desktop**/**Mobile** preview switch is hidden), the toolbar wraps onto more than one line, and each section's toolbar stays visible instead of appearing on hover. The **Add Elements** panel and the settings panel each fill the screen while they are open; picking an item in **Add Elements** closes the panel so you can see the page again, and **Esc** also closes it.
 
 :::info
 The editor always displays in light mode, regardless of your B1 Admin theme setting, and uses the heading and body fonts you chose in [Appearance](./appearance.md). This ensures the preview accurately matches how your page will look to website visitors.

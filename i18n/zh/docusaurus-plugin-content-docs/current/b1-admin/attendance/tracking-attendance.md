@@ -7,7 +7,7 @@ description: "查看考勤趋势，按堂区、聚会或小组筛选报表，并
 
 <div class="article-intro">
 
-在配置好堂区、聚会时间和小组之后，B1 Admin 可以让你轻松查看考勤数据并发现趋势。考勤页面默认显示本周考勤的摘要，其 **All years** 报表提供两种主要视图——用于教会整体趋势的 **Attendance Trend** 标签，以及用于小组层面细节的 **Group Attendance** 标签——此外还有一个 **Headcount Trend** 标签，用于查看[人数总计](headcount-entry.md)。利用这些工具，你可以了解增长模式、发现参与度下降的情况，并为教会做出基于数据的决策。
+配置好堂区、聚会时间和小组之后，B1 Admin 可以让你轻松查看考勤数据并发现趋势。考勤页面默认显示本周考勤的摘要，其 **All years** 报表提供两种主要视图——用于教会整体趋势的 **Attendance Trend** 标签，以及用于小组层面细节的 **Group Attendance** 标签——此外还有用于查看[人数总计](headcount-entry.md)的 **Headcount Trend** 标签，以及面向有权查看人员信息的用户的 **Engagement** 标签，用于比较两个时期之间的考勤、回访家庭和志愿者参与情况（参见[参与度报告](../reports/engagement-report.md)）。利用这些工具，你可以了解增长模式、发现参与度下降的情况，并为教会做出基于数据的决策。
 
 </div>
 

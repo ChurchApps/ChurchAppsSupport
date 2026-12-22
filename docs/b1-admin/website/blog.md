@@ -76,6 +76,12 @@ B1 doesn't host blog comments itself, but you can add a comments service. You ca
 
 The code appears below the content of every published post. Your comments service handles moderation and spam filtering, so check its dashboard regularly.
 
+### Showing It in the App
+
+By default the code shows on your website only. To show it in your church's app too, check **Also show in the app** under the code box and click **Save**. It then appears under each post a member opens from **All news** in the app. The post preview that opens from the Home screen does not show it; that preview ends with **View on website**.
+
+Code written for a website page does not always fit a phone screen, so open a post in the app after you turn this on.
+
 :::tip
 Clear the box and click **Save** to remove the code from every post. Only people who can edit church settings see this box.
 :::

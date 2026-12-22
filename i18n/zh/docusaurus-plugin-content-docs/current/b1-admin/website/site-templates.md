@@ -24,16 +24,23 @@ description: "快速建立 B1 教会网站：从网站模板一次建立一组�
 
 1. 打开[跳转菜单](../introduction.md#getting-around-with-the-jump-menu)（左上角的搜索栏），展开 **Website**（网站），然后点击 **Pages**（页面）。
 2. 点击 **Add Page**（添加页面）旁边的 **Start From a Template**（从模板开始）。**Start From a Template** 对话框会列出每个模板，并附上以该模板配色显示的首页小预览、一行说明，以及它会建立的页面数量。
-3. 点击某个模板，打开其详细视图。它会显示将要建立的每个页面的预览。若你已在相同路径上有页面（例如现有的 `/about`），该页面会标示为 **Already exists**（已存在），并出现 *Pages you already have are left untouched.*（你已有的页面将保持不变。）的说明。在预览下方，*These links will be added to your navigation menu.*（以下链接将加入你的导航菜单。）会列出对你的网站而言是新增的导航链接。
-4. 点击 **Create Site**（建立网站）。对话框在处理期间会显示 **Creating Home...**（正在建立首页...）、**Creating About Us...**（正在建立关于我们...）等进度；点击 **Back**（返回）可选择其他模板，或点击 **Cancel**（取消）离开，不建立任何内容。
-5. 完成后，它建立的第一个页面会在预览画面中打开。点击 **Edit Content**（编辑内容），开始替换占位文字与图片。
+3. 点击某个模板以打开其详细视图。点击某个页面的按钮（**Home**、**About Us** 等）可预览该页面，点击 **Desktop** 或 **Phone** 可查看其在宽屏上的效果，或在手机上各列的堆叠方式。模板的标题字体和正文字体名称显示在这些按钮旁边。预览使用示例内容（*Preview uses sample content. Review times, address, events and photos before sharing your pages.*），如果您的网站已保存配色方案，还会出现提示 *Your current site colors and fonts will be kept.* 您已有的同一路径页面（例如现有的 `/about`）会标记为 **Already exists**，并出现提示 *Pages you already have are left untouched.* 在预览下方，*These links will be added to your navigation menu.* 会列出对您的网站而言新增的导航链接。
+4. 对于六个[网站合集](#website-collections)之一，您还可以在创建网站之前选择 **Events calendar**（活动日历）（见下文）。
+5. 点击 **Create Site**（建立网站）。对话框会在处理期间显示 **Creating Home...**、**Creating About Us...** 等进度；点击 **Back**（返回）可选择其他模板，或点击 **Cancel**（取消）离开，而不建立任何内容。
+6. 完成后，它建立的第一个页面会在预览画面中打开。点击 **Edit Content**（编辑内容），开始替换占位文字和图片。
 
 ### 每个模板会建立什么
 
-每个模板都以相同的[版块范本](./page-editor.md#adding-a-section)库（首图、欢迎、礼拜时间、找到我们、认识团队等）建立其页面，但排列方式与配色方案各不相同。标示为 "link only"（仅链接）的导航链接会指向 B1 内置的页面，不会建立自定义页面。
+前六个模板即为下文所述的网站合集。其他模板则使用相同的[版块范本](./page-editor.md#adding-a-section)库（首图、欢迎、礼拜时间、找到我们、认识团队等）建立页面，但排列方式与配色方案各不相同。标示为 "link only"（仅链接）的导航链接会指向 B1 内置的页面，不会建立自定义页面。
 
 | 模板 | 说明 | 建立的页面 | 导航链接 |
 |---|---|---|---|
+| **Harbor** | 海蓝绿与深青色，为初次到访者提供主日细节。 | 首页、规划你的到访、连接、活动、讯息 | 首页、到访、连接、活动、讲道 |
+| **Hearth** | 温暖的陶土色与奶油色，适合以共享餐食为核心的教会。 | 首页、规划你的到访、连接、活动、讯息 | 首页、到访、连接、活动、讲道 |
+| **Grove** | 绿叶色与圆角卡片，适合家庭事工。 | 首页、规划你的到访、连接、活动、讯息 | 首页、到访、连接、活动、讲道 |
+| **Signal** | 演唱会式灯光与醒目字体，以讯息为主的首页。 | 首页、规划你的到访、连接、活动、讯息 | 首页、到访、连接、活动、讲道 |
+| **Commons** | 钴蓝与阳光黄，适合动手参与的社区服事。 | 首页、规划你的到访、连接、活动、讯息 | 首页、到访、连接、活动、讲道 |
+| **Chapel** | 彩色玻璃、橄榄色调与安静的衬线字体，适合沉思式敬拜。 | 首页、规划你的到访、连接、活动、讯息 | 首页、到访、连接、活动、讲道 |
 | **Classic**（经典） | 传统的衬线字体与深海军蓝配色。 | Home（首页）、About Us（关于我们）、Plan Your Visit（规划您的造访） | Home、About、Visit、Sermons（仅链接）、Give（仅链接） |
 | **Simple**（简约） | 简洁、不杂乱的页面，载入快速。 | Home、About Us | Home、About、Give（仅链接） |
 | **Modern**（现代） | 圆角卡片与明亮的靛蓝配色。 | Home、About Us、Connect（连结） | Home、About、Connect、Sermons（仅链接）、Give（仅链接） |
@@ -42,7 +49,16 @@ description: "快速建立 B1 教会网站：从网站模板一次建立一组�
 | **Media First**（媒体优先） | 大胆的深色调，围绕讲道与直播设计。 | Home、About Us | Home、About、Sermons、Live（直播）、Give（三者皆为仅链接） |
 | **Heritage**（传承） | 温暖的中性色与经典字体，适合历史悠久的教会。 | Home、About Us | Home、About、Sermons（仅链接）、Give（仅链接） |
 
-页面会建立于 `/`、`/about`、`/visit` 与 `/connect`。仅链接的项目则指向 `/sermons`、`/donate` 与 `/stream`，这些页面由 B1 根据你的[讲道资料库](../sermons/managing-sermons.md)、[线上奉献](../donations/online-giving-setup.md)与[直播](../sermons/live-streaming.md)自动产生。
+页面将建立于 `/`、`/about`、`/visit`、`/connect`、`/gather`（活动）以及 `/messages`（合集的讯息页面，其 **Sermons** 链接指向该页面）。仅链接的条目指向 `/sermons`、`/donate` 和 `/stream`，这些页面由 B1 根据您的[讲道资料库](../sermons/managing-sermons.md)、[线上奉献](../donations/online-giving-setup.md)和[直播](../sermons/live-streaming.md)自动生成。
+
+### 网站合集 {#website-collections}
+
+**Harbor**、**Hearth**、**Grove**、**Signal**、**Commons** 和 **Chapel** 各自拥有独特的版式、字体、摄影风格和手机端呈现方式，并且每个合集都会建立相同的五个页面：首页、规划你的到访、连接、活动和讯息。每个版块都是普通版块，您可以在页面编辑器中进行编辑。
+
+- 讯息页面（以及 Harbor、Hearth、Signal 和 Chapel 首页上的讯息版块）会显示您自己的[讲道](../sermons/managing-sermons.md)，而连接页面会列出您的[小组](../groups/creating-groups.md)，并支持搜索和分类。
+- 活动页面和活动版块以可编辑的示例活动开始。如果您的教会有[精选日历](../calendars/curated-calendar.md)，请在 **Events calendar** 菜单中选择一个（默认为 **Editable examples**），新页面上的这些版块将改为显示该日历的即将举行的活动。
+- 每个合集的照片都是虚构会众的 AI 生成插图。分享网站前，请替换为您自己的照片。在选择照片时，它们也可在 **Stock Photos** 标签页中找到（请参阅[元素参考](./element-reference.md)）。
+- 创建页面时，合集独特的样式会添加到[外观](./appearance.md#custom-css-and-javascript)下的 **Custom CSS** 中。您现有的自定义 CSS 会保留，且样式仅适用于由该合集创建的页面。由于预览显示的是合集自身的配色方案和字体，若要最接近预览效果，请从未保存任何颜色的网站开始。
 
 :::info
 模板只会对从未储存过配色方案的网站套用颜色与字体。一旦你在[外观](./appearance.md)中储存了自己的配色方案，套用模板时便会保留你的颜色与字体。模板绝不会覆盖你已有的页面；若导航中已有相同路径或相同文字的链接，则会略过该导航链接。

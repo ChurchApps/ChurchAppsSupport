@@ -33,6 +33,12 @@ Cuando un miembro envía un cambio de perfil, aparece como una tarea asignada a 
 2. Haga clic en **My Work**.
 3. Haga clic en la pestaña **Assigned to My Groups** en Tasks.
 
+## Notificación al llegar una solicitud {#request-notification}
+
+Cuando un miembro envía un cambio de perfil, cada miembro del Directory Approval Group (excepto quien lo envió) recibe de inmediato una notificación de B1 y un correo electrónico, a menos que sus [preferencias de notificación](../../b1-church/getting-started/notification-preferences.md) desactiven ese correo. Ambos dicen "A profile change request is waiting for your review." y el enlace **View Details** del correo abre la tarea en B1 Admin.
+
+Los revisores reciben una notificación cada vez que el miembro guarda, aunque el guardado contenga varios cambios. Si el miembro ya tiene una solicitud de cambio de perfil abierta sobre sí mismo esperando revisión, no se envía una nueva notificación; la nueva solicitud sigue apareciendo en la lista de tareas.
+
 ## Cómo revisar y aprobar una solicitud {#reviewing-and-approving-a-request}
 
 1. Haga clic en la tarea de cambios de perfil para abrirla. Se titula *Profile changes for* seguido del nombre de la persona.
@@ -71,7 +77,7 @@ Si su iglesia quiere que los cambios de perfil requieran aprobación, primero de
 3. En **Directory Approval Group**, seleccione el grupo cuyos miembros deben revisar las solicitudes de cambio de perfil.
 4. Haga clic en **Save**.
 
-Cualquier miembro de ese grupo verá las solicitudes de cambio de perfil entrantes en **Assigned to My Groups** de su Dashboard.
+Cualquier miembro de ese grupo verá las solicitudes de cambio de perfil entrantes en **Assigned to My Groups** en su Dashboard, y recibirá una notificación cuando llegue una (consulte [Notificación al llegar una solicitud](#request-notification)).
 
 El mismo Directory Approval Group también revisa las **solicitudes de eliminación de cuenta**: consulte [Revisión de solicitudes de eliminación de cuenta](./account-deletion.md).
 

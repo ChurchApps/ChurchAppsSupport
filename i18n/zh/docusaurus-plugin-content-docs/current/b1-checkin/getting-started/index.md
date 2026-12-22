@@ -32,9 +32,10 @@ description: "在 iPad 或 Android 平板上设置 B1 Checkin 登记机应用：
 
 1. **[登录](./logging-in.md)** -- 输入您的电子邮件和密码（若帐户使用两步验证，还需输入验证码）。
 2. **[选择您的教会](./logging-in.md#selecting-your-church)** -- 选择此终端应服务的教会。
-3. **[设置打印机](./printer-setup.md)** -- 打开隐藏的管理员设置，选择网络打印机，并进行测试打印。若不需要标签，可跳过此步骤。
-4. **[设置终端 PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- 锁定管理员设置，避免家庭更改终端的配置。
-5. **选择站点类型** -- 让终端保持自助模式，或为由志工负责、备有签出工具的服务台开启[有人值守站点模式](./admin-settings.md#self-service-and-manned-stations)。
+3. **[设置终端 PIN](./admin-settings.md#protecting-the-kiosk-with-a-pin)** -- 应用会要求输入 4 至 6 位数字的 PIN 码，用于锁定管理员设置，避免家庭更改终端的配置。
+4. **[设置打印机](./printer-setup.md)** -- 打开隐藏的管理员设置，选择网络打印机，并进行测试打印。若不需要标签，可跳过此步骤。
+5. **选择站点类型** -- 让终端保持**自助签到**，或切换为[协助签到或签出](./admin-settings.md#self-service-and-manned-stations)，用于由志工负责的服务台。也可以选择[将其注册为受管站点](./admin-settings.md#registering-a-managed-station)，使其不再使用工作人员账户运行。
+6. **[运行站点诊断](./admin-settings.md#station-diagnostics)** -- 在第一场礼拜前检查连接、摄像头和打印机。
 
 首次登录后，应用会保存您的登录信息与教会选择。后续启动时，它将自动直接进入聚会界面。
 
@@ -50,7 +51,7 @@ description: "在 iPad 或 Android 平板上设置 B1 Checkin 登记机应用：
 
 - [登录](./logging-in.md) -- 登录、两步验证码、教会选择、自动登录与隐私政策。
 - [打印机设置](./printer-setup.md) -- 如何发现、选择和测试您的标签打印机，以及阅读打印机诊断日志。
-- [管理员设置与终端 PIN](./admin-settings.md) -- 隐藏的管理员菜单、终端 PIN、自助与有人值守站点，以及退出登录。
+- [管理员设置与终端 PIN](./admin-settings.md) -- 隐藏的管理菜单、终端 PIN、站点模式、受管站点、诊断以及退出登录。
 - [终端显示、待机画面与语言](./kiosk-display.md) -- 终端所遵循的品牌、屏保与语言设置。
 - [故障排除与离线行为](./troubleshooting.md) -- 每条消息的含义，以及终端在无网络连接时的行为。
 

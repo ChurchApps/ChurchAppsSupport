@@ -33,8 +33,10 @@ Die App B1 Checkin ist mit Ihrer Anwesenheitseinrichtung in B1 Admin verbunden. 
    - **Android/Samsung-Tablets:** [Google Play Store](https://play.google.com/store/apps/details?id=church.b1.checkin)
    - **Amazon-Fire-Tablets:** [Amazon App Store](https://www.amazon.com/Live-Church-Solutions-B1-Check-In/dp/B0FW5HKRB5/)
 3. **Melden Sie sich in der App B1 Checkin an** und verwenden Sie dafür ein Konto mit der Anwesenheitsberechtigung **Checkin** (oder **Anwesenheit bearbeiten**). Siehe [Check-In-Kiosk-Konten](../settings/roles-permissions.md#check-in-kiosk-accounts).
-4. **Wählen Sie den Standort und die Gottesdienstzeit** für die aktuelle Zusammenkunft aus.
-5. Mitglieder können jetzt auf dem Gerät nach ihrem Namen suchen und sich einchecken.
+4. **Legen Sie eine Admin-PIN fest.** Nachdem Sie die Kirche ausgewählt haben, fragt der Kiosk nach einer 4- bis 6-stelligen PIN, die seine Einstellungen schützt. Siehe [Admin-Einstellungen und Kiosk-PIN](../../b1-checkin/getting-started/admin-settings.md#protecting-the-kiosk-with-a-pin).
+5. **Wählen Sie den Gottesdienst** für die aktuelle Zusammenkunft aus.
+6. **Wählen Sie den Stationsmodus** in den Admin-Einstellungen des Kiosks: **Self Check-in** für Familien, **Assisted Check-in** für einen Helferstand, der auch Abholungen übernimmt, oder **Checkout** für eine reine Abholstation. Siehe [Stationsmodi](#station-modes) unten.
+7. Mitglieder können jetzt auf dem Gerät nach ihrem Namen suchen und sich einchecken.
 
 :::tip
 Stellen Sie die Check-in-Geräte an gut sichtbaren, leicht erreichbaren Orten auf, etwa am Eingang der Lobby oder am Empfangstisch. Eine kurze Ankündigung während der Gottesdienste hilft Mitgliedern zu wissen, dass diese Möglichkeit besteht.
@@ -43,6 +45,20 @@ Stellen Sie die Check-in-Geräte an gut sichtbaren, leicht erreichbaren Orten au
 :::tip
 Wenn Ihre Kirche mehrere Standorte hat, müssen Sie die Einrichtung für jeden Standort in der [Anwesenheitseinrichtung](setup.md) wiederholen. Jedes Check-in-Gerät kann für einen anderen Standort konfiguriert werden.
 :::
+
+## Stationsmodi und verwaltete Stationen {#station-modes}
+
+Jedes Tablet läuft in einem von drei Modi, die in den [Admin-Einstellungen](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations) des Kiosks gewählt werden:
+
+| Modus | Verwendung für |
+|------|------------|
+| **Self Check-in** | Familien suchen oder scannen, wählen Räume aus und drucken ihre eigenen Etiketten. |
+| **Assisted Check-in** | Ein Helfer unterstützt Familien beim Check-in, führt während eines Ausfalls eine Warteliste und übernimmt Abholungen und Etikettenneudrucke. |
+| **Checkout** | Ein Abholstand. Helfer geben den Abholcode ein, scannen ihn oder suchen nach dem Namen, und die Station kehrt nach jeder Abholung zum Code-Tastenfeld zurück. |
+
+Standardmäßig bleibt ein Tablet mit dem Mitarbeiterkonto angemeldet, mit dem sich jemand eingeloggt hat. Wer **Edit Church Settings** hat, kann das Tablet stattdessen in seinen Admin-Einstellungen als verwaltete Station **registrieren**. Eine registrierte Station ersetzt die Mitarbeiteranmeldung durch eine eigene Geräteanmeldung. Diese Anmeldung hat nicht die Berechtigungen des Mitarbeiters: Sie kann nur die Kiosk-Aufgaben ausführen, die ihr Modus erlaubt (Familien suchen, einchecken, Gäste hinzufügen und Abholungen), aber keine Profile bearbeiten, keine Textnachrichten senden und das Live-Check-in-Center nicht öffnen. Name und Modus der Station werden dann im Tab **Stations** von [Live Check-in](live-check-in.md#stations) verwaltet, und der Zugang wird dort widerrufen. Siehe [Registrieren einer verwalteten Station](../../b1-checkin/getting-started/admin-settings.md#registering-a-managed-station).
+
+Während eines Gottesdienstes beaufsichtigen Mitarbeiter die Räume, können Eltern anpiepsen und den Notfall-Broadcast über [Live Check-in](live-check-in.md) in B1 Admin senden.
 
 ## Empfohlene Hardware {#recommended-hardware}
 

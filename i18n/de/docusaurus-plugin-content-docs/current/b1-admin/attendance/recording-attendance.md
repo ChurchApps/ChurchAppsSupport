@@ -108,8 +108,8 @@ Wenn sich Personen an einem [Check-in-Kiosk von B1 Checkin](check-in.md) oder ü
 |--------|---------------|
 | **Eingecheckt** | Die Uhrzeit, zu der die Person eingecheckt wurde. Immer sichtbar. |
 | **Eingecheckt von** | Der Erwachsene, der die Familie eingecheckt hat. Am Kiosk ist das der Erwachsene, dessen Name oder Telefonnummer gesucht wurde; beim Selbst-Check-in das Mitglied, das angemeldet war. Leer, wenn keine eindeutig erwachsene Person die Suche durchgeführt hat (etwa wenn nach dem Namen eines Kindes gesucht wurde). |
-| **Ausgecheckt** | Die Uhrzeit, zu der das Kind an einer besetzten Kiosk-Station ausgecheckt wurde. |
-| **Abgeholt von** | Der Name, der auf dem Check-out-Bildschirm des Kiosks gewählt wurde. Eine Überschreibung durch Mitarbeitende bei einer nicht autorisierten Abholung wird als „OVERRIDE:“ gefolgt vom Namen angezeigt. |
+| **Checked Out** | Die Uhrzeit, zu der das Kind an einer Station im Modus Assisted Check-in oder Checkout ausgecheckt wurde. |
+| **Picked Up By** | Der Name, der auf dem Check-out-Bildschirm des Kiosks gewählt wurde. Eine Überschreibung durch Mitarbeitende bei einer nicht autorisierten Abholung wird als „OVERRIDE:“ gefolgt vom Namen und in eckigen Klammern der ID der Station oder des Mitarbeiterkontos angezeigt, die sie erfasst haben. |
 
 **Eingecheckt von**, **Ausgecheckt** und **Abgeholt von** erscheinen erst, wenn mindestens eine Person in der Sitzung einen Wert hat. Von Hand als anwesend markierte Personen zeigen einen Strich.
 

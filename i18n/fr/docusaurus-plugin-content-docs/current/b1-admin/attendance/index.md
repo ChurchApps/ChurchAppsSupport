@@ -38,6 +38,10 @@ Utilisez cette vue pendant un service pour savoir d'un coup d'œil « qui est en
 
 La colonne de gauche contient aussi les actions de la page. Chacune s'ouvre dans la zone principale ; cliquez sur le lien de retour **Présences** pour revenir au résumé hebdomadaire.
 
+### Pointage en direct {#live-check-in}
+
+Cliquez sur **Pointage en direct** pour superviser l'enregistrement pendant un service en cours : effectifs des salles, capacité et dotation en bénévoles actualisés toutes les 15 secondes, appel d'un parent, déplacement d'un enfant vers une autre salle, récupérations du jour, une liste d'évacuation que vous pouvez figer et imprimer, et la diffusion d'urgence. Les personnes ayant **Modifier les paramètres de l'église** disposent aussi d'un onglet **Postes** pour gérer les tablettes d'enregistrement enregistrées. Voir [Pointage en direct](live-check-in.md).
+
 ### Configuration {#setup}
 
 Cliquez sur **Configuration** pour paramétrer les éléments de base du suivi des présences (ce bouton n'apparaît que pour les personnes disposant de l'autorisation **Modifier les services** pour les présences). Vous y définissez vos campus, ajoutez des services et des horaires de service à chaque campus (y compris un calendrier d'enregistrement facultatif pour chaque horaire de service), et voyez quels [groupes](../groups/creating-groups.md) sont affectés à ces horaires de service. Le nombre de campus, d'horaires de service, de groupes programmés et non programmés, et de groupes au total apparaît en haut de la page. Vous n'avez besoin de le faire qu'une fois, même si vous pouvez le mettre à jour chaque fois que votre calendrier change. Voir [Configuration des présences](setup.md) pour un guide complet.
@@ -62,6 +66,7 @@ La page Présences n'affiche chaque partie qu'aux personnes dont le rôle le per
 |------------------|-------------------|
 | Le total de cette semaine, **Salles**, **Visiteurs**, **Nombres de participants cette semaine** et les listes de salles **Aujourd'hui** | **Voir les présences** |
 | Le graphique **13 dernières semaines** et les rapports **Toutes les années** | **Voir le résumé des présences** pour le graphique ; **Voir les présences** pour **Toutes les années** |
+| **Pointage en direct** | **Voir les personnes** plus **Voir les présences** ou **Modifier les présences** ; l'appel, le changement de salle, la correction des types et la diffusion d'urgence nécessitent **Modifier les présences** ; l'onglet **Postes** nécessite **Modifier les paramètres de l'église** |
 | **Saisir un nombre de participants** | **Modifier les présences** |
 | **Configuration** | **Modifier les services** |
 | **Borne** | **Modifier les présences** ou **Modifier les paramètres de l'église** |
@@ -75,6 +80,7 @@ Sans l'autorisation **Voir les présences**, la page n'affiche que son titre et 
 - [Suivi des présences](tracking-attendance.md) — consulter les tendances et filtrer les rapports
 - [Saisie du nombre de participants et tendance](headcount-entry.md) — enregistrer et représenter graphiquement les totaux sans liste nominative
 - [Enregistrement](check-in.md) — configurer l'enregistrement en libre-service pour les services
+- [Pointage en direct](live-check-in.md) -- superviser les salles, les récupérations et les postes pendant un service
 - [Sécurité de l'enregistrement](checkin-safety.md) — capacités des salles, ratios de bénévoles, personnes autorisées à récupérer les enfants et appels
 - [Concepteur d'étiquettes d'enregistrement](labels.md) — concevoir les badges et les coupons de récupération imprimés lors de l'enregistrement
 

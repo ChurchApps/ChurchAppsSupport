@@ -13,7 +13,7 @@ Lessons.church fournit des outils pour aider vos bénévoles à enseigner avec c
 
 ## Mode présentateur
 
-Au moment d'enseigner, cliquez sur **Démarrer la leçon** sur n'importe quelle leçon. Le mode présentateur joue les vidéos et diapositives de la leçon en plein écran, une à la fois, dans l'ordre de la leçon. Vous les parcourez avec les touches fléchées ou les flèches à l'écran. Pour une TV de classe sans intervention, l'application [FreePlay](https://freeplay.church) joue automatiquement la leçon planifiée.
+Au moment d'enseigner, cliquez sur **Lire dans le navigateur** sur n'importe quelle leçon. Le mode présentateur diffuse les vidéos et diapositives de la leçon en plein écran, une à la fois, dans l'ordre de la leçon. Vous les parcourez avec les touches fléchées ou les flèches à l'écran. Pour une TV de classe sans intervention, l'application [FreePlay](https://freeplay.church) joue automatiquement la leçon planifiée.
 
 ## Enseigner depuis l'application B1 {#teaching-from-the-b1-app}
 
@@ -33,7 +33,7 @@ Un flux de travail typique du dimanche matin pourrait ressembler à ceci :
 
 1. Téléchargez l'archive et imprimez les feuilles d'activités ou les pages à colorier plus tôt dans la semaine.
 2. Partagez le lien de la leçon, ou la page des prochaines leçons de la salle, avec votre équipe pour qu'elle puisse revoir ses rôles.
-3. Ouvrez la leçon sur l'ordinateur ou la TV de la salle et cliquez sur **Démarrer la leçon** au moment où la première vidéo doit passer.
+3. Ouvrez la leçon sur l'ordinateur ou la TV de la salle et cliquez sur **Lire dans le navigateur** au moment où la première vidéo doit passer.
 4. Déroulez la leçon pendant que les bénévoles suivent dans l'application B1 ou sur un script imprimé.
 
 :::tip

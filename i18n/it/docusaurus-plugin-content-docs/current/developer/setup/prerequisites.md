@@ -26,7 +26,8 @@ Questi strumenti sono richiesti indipendentemente dal progetto su cui lavori:
 | Strumento | Versione | Note |
 |------|---------|-------|
 | **Node.js** | 24+ | Il `package.json` di ogni progetto richiede Node.js 24 o successivo (`engines`), e la CI esegue le build con Node 24. B1App e LessonsApp includono un `.nvmrc` |
-| **npm** | Incluso con Node.js | Utilizzato come gestore di pacchetti in tutti i progetti |
+| **npm** | Incluso con Node.js | Usato dai progetti che non fissano una versione di Yarn |
+| **Yarn** | Fissato da ciascun progetto | Le API, le app web, le app mobili e Packages usano Yarn. Esegui `corepack enable` una volta, e ogni progetto recupera la versione indicata nel proprio `package.json` |
 | **Git** | Ultima versione | Ogni progetto è un repository separato |
 
 :::tip
@@ -35,13 +36,7 @@ Usa un gestore di versioni di Node come [nvm](https://github.com/nvm-sh/nvm) (ma
 
 ## Sviluppo del backend API
 
-Se prevedi di eseguire l'API localmente (anziché puntare alle API di demo):
-
-| Strumento | Versione | Note |
-|------|---------|-------|
-| **MySQL** | 8.0+ | Ogni modulo dell'API utilizza il proprio database |
-
-Per l'API principale ti serviranno sei database: `membership`, `attendance`, `content`, `giving`, `messaging` e `doing`. L'API include degli script per inizializzare lo schema -- consulta la guida [configurazione locale dell'API](../api/local-setup.md).
+Gli strumenti sopra indicati sono tutto ciò che serve per eseguire l'API in locale (anziché puntare alle API demo). L'API archivia i propri dati in SQLite, integrato in Node.js 24, e crea i file di database al primo avvio. Consulta la guida [configurazione locale dell'API](../api/local-setup.md).
 
 ## Sviluppo delle app mobili
 
@@ -103,10 +98,9 @@ xcode-select --install
 Esegui questi comandi per confermare che tutto sia installato:
 
 ```bash
-node --version    # Dovrebbe stampare v20.x.x o superiore
+node --version    # Should print v24.x.x or higher
 npm --version     # Dovrebbe stampare 10.x.x o superiore
 git --version     # Dovrebbe stampare git version 2.x.x
-mysql --version   # Necessario solo per lo sviluppo locale dell'API
 ```
 
 ## Passaggi successivi

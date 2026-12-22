@@ -72,7 +72,9 @@ Verbinden Sie nun alles, indem Sie die Check-in-App auf einem Tablet installiere
 
 1. Installieren Sie die **App B1 Checkin** – die Download-Links finden Sie im Artikel [Check-In](../attendance/check-in.md)
 2. Melden Sie sich mit einem Konto an, das die Anwesenheitsberechtigung **Checkin** (oder **Anwesenheit bearbeiten**) hat – siehe [Check-In-Kiosk-Konten](../settings/roles-permissions.md#check-in-kiosk-accounts)
-3. Wählen Sie Ihren Standort und Ihre Gottesdienstzeit
+3. Legen Sie die **Admin-PIN** des Kiosks fest, wenn die App danach fragt
+4. Wählen Sie Ihren Gottesdienst aus
+5. Wählen Sie einen Stationsmodus in den [Admin-Einstellungen](../../b1-checkin/getting-started/admin-settings.md#self-service-and-manned-stations) des Kiosks: **Self Check-in** für Familien-Kiosks im Foyer, **Assisted Check-in** für einen Helfertisch oder **Checkout** für eine reine Abholstation
 
 Ausführliche Einrichtungsschritte finden Sie im vollständigen Artikel [Check-In](../attendance/check-in.md).
 
@@ -104,7 +106,8 @@ Führen Sie vor dem Sonntagmorgen einen Testdurchlauf durch:
    - Die Anwesenheit erscheint in B1 Admin unter **Personen > Anwesenheit**
    - Falls Sie einen Drucker verwenden, wird ein Namensschild korrekt gedruckt
    - Der Eintrag des Kindes in B1 Admin zeigt die Zeit **Eingecheckt** und **Eingecheckt von** (siehe [Check-in-Details](../attendance/recording-attendance.md#check-in-details))
-5. Checken Sie an einer bemannten Station das Kind aus und bestätigen Sie, dass der Eintrag nun **Ausgecheckt** und **Abgeholt von** zeigt. Siehe [Auschecken](../../b1-checkin/check-in/checking-out.md).
+5. An einer Station im Modus Assisted Check-in oder Checkout checken Sie das Kind aus und bestätigen, dass der Eintrag nun **Ausgecheckt** und **Abgeholt von** zeigt. Siehe [Auschecken](../../b1-checkin/check-in/checking-out.md).
+6. Öffnen Sie in B1 Admin **Personen > Anwesenheit** und klicken Sie auf **Live Check-in**. Wählen Sie den Gottesdienst aus und prüfen Sie, ob die Raumbelegung des Kindes und der Tab **Pickup history** richtig aussehen. Hier beobachtet Ihr Team die Räume, kann Eltern anpiepsen und am Sonntag eine Evakuierungsliste drucken. Siehe [Live Check-in](../attendance/live-check-in.md).
 
 :::tip
 Schulen Sie Ihre ehrenamtlichen Teams am Empfang im Check-in-Ablauf, bevor Sie starten. Meist genügt eine kurze Einweisung von fünf Minuten.
@@ -120,4 +123,5 @@ Ihr Check-in für die Kinderarbeit ist bereit. Eltern können ihre Familie suche
 - [Gruppen erstellen](../groups/creating-groups.md) – Ihre Kindergruppen verwalten
 - [Anwesenheitseinrichtung](../attendance/setup.md) – Standorte und Gottesdienste konfigurieren
 - [Check-In](../attendance/check-in.md) – ausführliche Einrichtung der Check-in-App und Hardware
+- [Live Check-in](../attendance/live-check-in.md) — Räume und Abholungen während des Gottesdienstes beaufsichtigen
 - [Anwesenheit verfolgen](../attendance/tracking-attendance.md) – Check-in-Berichte ansehen

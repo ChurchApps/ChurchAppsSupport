@@ -81,7 +81,7 @@ Wurden deine Spenden in mehr als einer Währung erfasst, werden deine Jahressumm
 Spenden werden sicher über den Zahlungsanbieter abgewickelt, den deine Gemeinde angebunden hat. Womit du bezahlen kannst, hängt von diesem Anbieter ab:
 
 - **Stripe** -- Kredit- oder Debitkarte (einschließlich Apple Pay und Google Pay für einmalige Gaben) oder Bankkonto (ACH in den USA, vorab genehmigte Lastschrift in Kanada).
-- **Kingdom Funding** -- Kredit- oder Debitkarte oder Bankkonto (ACH), gewählt über den Schalter **Karte** / **Bank (ACH)**.
+- **Kingdom Funding** -- Kredit- oder Debitkarte oder Bankkonto (ACH), gewählt über den Schalter **Karte** / **Bank (ACH)**. Deine Gemeinde legt möglicherweise eine andere Bearbeitungsgebühr für Banküberweisungen fest, daher wird die Gebühr, die dir angeboten wird, um sie zu decken, beim Wechsel zwischen **Karte** und **Bank (ACH)** aktualisiert.
 - **Paystack** (Gemeinden in Afrika) -- lokale Karten, Mobile Money und Banküberweisung in deiner Landeswährung; die Zahlung wird in einem sicheren Paystack-Fenster abgeschlossen.
 - **PayPal und Venmo** -- Gemeinden, die PayPal bereits eingerichtet haben, zeigen für einmalige Gaben Schaltflächen **PayPal** und **Venmo** über den Kartenfeldern. Wiederkehrende Gaben nutzen die Kartenfelder.
 

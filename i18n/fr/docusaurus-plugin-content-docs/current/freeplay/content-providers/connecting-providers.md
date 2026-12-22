@@ -41,7 +41,7 @@ La méthode de connexion dépend du fournisseur :
 |---|---|
 | **Lessons.church**, **Bible Project**, **Jesus Film Project** | Aucune connexion. Connexion dès que vous sélectionnez la carte |
 | **SignPresenter**, **B1.Church** | Scannez un code QR ou visitez une adresse web, puis saisissez un code court affiché sur le téléviseur |
-| **Dropbox**, **OneDrive**, **GO! Curriculum** | Scannez un code QR et connectez-vous à votre compte sur votre téléphone. Aucun code à saisir |
+| **Dropbox**, **Google Drive**, **OneDrive**, **GO! Curriculum** | Scannez un code QR et connectez-vous à votre compte sur votre téléphone. Aucun code à saisir |
 
 ## Connexion sans authentification
 
@@ -67,11 +67,11 @@ Lorsque vous connectez **B1.Church**, l'approbation dans B1 Admin peut aussi att
 
 ## Connexion par téléphone (code QR uniquement) {#phone-sign-in-qr-code-only}
 
-**Dropbox**, **OneDrive** et **GO! Curriculum** utilisent une connexion par code QR sans code à saisir :
+**Dropbox**, **Google Drive**, **OneDrive** et **GO! Curriculum** utilisent une connexion par code QR sans code à saisir :
 
 1. Sélectionnez la carte du fournisseur sur l'écran **Fournisseurs**
 2. FreePlay affiche un écran **Se connecter à** avec le nom du fournisseur et un code QR : **Scannez le code QR avec votre téléphone pour autoriser l'accès. Votre téléviseur se connectera automatiquement dès que vous aurez approuvé.**
-3. Scannez le code QR avec votre téléphone et connectez-vous à votre compte auprès de ce fournisseur (votre compte Dropbox, votre compte Microsoft pour OneDrive, ou votre compte gocurriculum.com pour GO! Curriculum)
+3. Scannez le code QR avec votre téléphone et connectez-vous à votre compte auprès de ce fournisseur (votre compte Dropbox, votre compte Google pour Google Drive, votre compte Microsoft pour OneDrive, ou votre compte gocurriculum.com pour GO! Curriculum)
 4. Approuvez l'accès. Le téléviseur affiche **Connexion...**, puis **Connecté !**, et ouvre le navigateur de contenu
 
 **Le code expire dans N minutes** indique le temps dont vous disposez pour terminer la connexion. Si la connexion est refusée ou expire, l'écran explique ce qui s'est passé (par exemple **Session d'autorisation expirée. Veuillez réessayer.**) et propose **Réessayer**. Sélectionnez **Annuler** pour revenir à l'écran **Fournisseurs**.

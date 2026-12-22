@@ -42,7 +42,7 @@ Du kan åpne skjermen **Select a Printer** når som helst via menyen **Admin Set
 2. Hvis en PIN for kiosken er satt, skriver du inn PIN-koden når du blir bedt om det.
 3. På skjermen Admin Settings trykker du på **Change Printer**.
 
-Når en skriver er valgt, kan du også trykke på den lille **statusprikken for skriveren** til høyre i toppteksten (PIN kreves hvis den er satt) for å gå rett til denne skjermen.
+Når en gudstjeneste er valgt, kan du også trykke på den lille **skriverstatus**-indikatoren til høyre i toppteksten (PIN kreves hvis den er satt) for å gå rett til denne skjermen.
 
 :::info
 På en iPad ber det første søket om tillatelse til å finne enheter på det **lokale nettverket**. Trykk på **Allow**; uten den kan søket ikke se noen skrivere.
@@ -91,7 +91,9 @@ Før du lagrer valget ditt, kontrollerer du at forbindelsen fungerer:
 
 1. Velg en skriver fra listen.
 2. Trykk på **Test Print** nederst på skjermen.
-3. Appen lagrer valget og sender en liten testetikett. Hvis skriveren er riktig tilkoblet, skrives den ut i løpet av noen sekunder.
+3. Appen lagrer valget og sender en testetikett med teksten **B1 Check-in · Test label**. Hvis skriveren er riktig tilkoblet, skrives den ut i løpet av noen sekunder. Kontroller at teksten er rettet ut og lesbar på etiketten.
+
+Hvis etiketten ikke kan sendes, vises et vindu **Labels need attention**. Sjekk skriveren, og trykk deretter på **Retry printing**, eller **Continue without printing** for å lukke det.
 
 Hvis du trykker på **Test Print** med **No Printer** valgt, viser appen et varsel om **No printer selected**.
 
@@ -112,15 +114,21 @@ Når du er fornøyd med valget av skriver:
 
 Valget av skriver huskes mellom omstarter av appen og består etter utlogging. Du trenger ikke sette det opp på nytt med mindre du vil bytte skriver.
 
-## Statusprikken for skriveren {#the-printer-status-dot}
+## Skriverstatus i toppteksten {#the-printer-status-dot}
 
-Når en skriver er valgt, sitter en liten prikk til høyre i toppteksten på hver kioskskjerm:
+Når en gudstjeneste er valgt, vises en liten prikk med en kort status til høyre i toppteksten på kioskskjermene:
 
-- **Grønn** – skriveren rapporterte at den er klar.
-- **Rød** – skriveren rapporterte en feil eller en mislykket forbindelse.
-- **Gul** – ingen status ennå (for eksempel at skriveren ikke har svart siden appen startet).
+| Status | Prikk | Betydning |
+|---|---|---|
+| **Last print OK** | Grønn | Den siste etikettjobben ble skrevet ut. |
+| **Detected** | Grønn | Kiosken fant den valgte skriveren på nettverket. Mens oppslagsskjermen (eller utsjekkingstastaturet på en Checkout-stasjon) vises, leter kiosken etter skriveren omtrent én gang i minuttet. |
+| **Not detected** | Gul | Den siste nettverkssjekken fant ikke skriveren på IP-adressen. |
+| **Print error** / **Scan failed** | Rød | Skriveren meldte en feil, eller nettverkssjekken mislyktes. |
+| **Configured** | Gul | En skriver er valgt, men er ikke sjekket eller brukt ennå. |
+| **No printer** | Gul | **No Printer** er valgt på dette nettbrettet. |
+| **Web · no print** | Gul | Kiosken kjører i en nettleser, som ikke kan skrive ut etiketter. |
 
-Trykk på prikken for å åpne printerinnstillingene. Hvis etiketter slutter å skrives ut, start der; se [Etiketter skrives ikke ut](./troubleshooting.md#labels-are-not-printing).
+Trykk på indikatoren for å åpne skriverinnstillingene. Du kan også teste skriveren fra [Stasjonsdiagnostikk](./admin-settings.md#station-diagnostics). Hvis etiketter slutter å skrives ut, start der; se [Etiketter skrives ikke ut](./troubleshooting.md#labels-are-not-printing).
 
 :::info
 Hvis du flytter kiosken til et annet sted eller endrer nettverksoppsettet, går du tilbake til printerinnstillingene for å søke etter skrivere på nytt og oppdatere valget ditt.

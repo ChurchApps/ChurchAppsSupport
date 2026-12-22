@@ -42,7 +42,7 @@ Klicken Sie auf **Inhalt hinzufügen**, um den Bereich **Elemente hinzufügen** 
 
 **Hilfe** öffnet **Grundlagen des Seiteneditors**, eine kurze Karte mit Tipps zum Hinzufügen, Bearbeiten und Anordnen von Inhalten, zum Rückgängigmachen und Verlauf sowie zu den Tastenkombinationen, außerdem einen Link **Vollständige Dokumentation** zu dieser Website.
 
-Der Editor benötigt einen Bildschirm, der mindestens etwa 880 Pixel breit ist. Auf einem Telefon sehen Sie eine Meldung, die Sie bittet, die Seite auf einem Tablet oder Computer zu öffnen.
+Sie können auch auf einem Telefon oder einem anderen schmalen Bildschirm (etwa 900 Pixel breit oder weniger) bearbeiten. Dort zeigt die Seite immer ihr Telefon-Layout (der Umschalter **Desktop**/**Mobile** für die Vorschau ist ausgeblendet), die Werkzeugleiste umbricht sich auf mehrere Zeilen, und die Werkzeugleiste jedes Abschnitts bleibt sichtbar, statt nur beim Darüberfahren zu erscheinen. Das Panel **Add Elements** und das Einstellungspanel füllen jeweils den Bildschirm, solange sie geöffnet sind; ein Klick auf ein Element in **Add Elements** schließt das Panel, damit Sie die Seite wieder sehen, und **Esc** schließt es ebenfalls.
 
 :::info
 Der Editor wird immer im Hellmodus angezeigt, unabhängig von der Designeinstellung Ihres B1 Admin, und verwendet die Überschriften- und Fließtextschriften, die Sie unter [Erscheinungsbild](./appearance.md) gewählt haben. So entspricht die Vorschau genau dem, wie Ihre Seite für Besucher aussehen wird.

@@ -45,9 +45,9 @@ Für einen vollständigen Export aller Ihrer B1-Daten (nicht nur der Personen) n
 
 1. Wählen Sie im Sprungmenü **Einstellungen > Einstellungen**.
 2. Klicken Sie im linken Einstellungsmenü oben unter dem Namen Ihrer Gemeinde auf den Link **Import/Export**.
-3. Wählen Sie im Dropdown **Datenquelle** die Option **B1-Datenbank**.
+3. Klicken Sie unter **Choose a data source** auf die Karte **B1 Database**.
 4. Prüfen Sie die Vorschau der Daten und klicken Sie auf **Weiter zum Ziel**.
-5. Wählen Sie **B1-Export-ZIP** als Exportziel.
+5. Klicken Sie unter **Send it to** auf **B1 Export Zip** und dann auf **Start Export**.
 6. Verfolgen Sie den Fortschritt des Exports, bis alle Einträge grüne Häkchen zeigen.
 7. Die Exportdatei wird automatisch heruntergeladen. Suchen Sie die Datei `B1Export` in Ihrem Downloadordner.
 8. Entpacken Sie die Datei, um auf einzelne CSV-Dateien zuzugreifen (etwa `people.csv`), die Sie in Excel, Google Tabellen oder Numbers öffnen können.
@@ -64,7 +64,7 @@ Die B1-Export-ZIP-Datei ist ein vollständiges Backup Ihrer Gemeindedaten. Sie e
 - Eigene Felder und deren Werte
 - Gespeicherte Personenlisten
 
-Lässt sich das Foto einer Person während des Exports nicht herunterladen oder lesen, wird dieses Foto übersprungen und der Export läuft ohne es weiter.
+Wenn ein Foto einer Person während des Exports nicht heruntergeladen oder gelesen werden kann, wird dieses Foto übersprungen und der Export läuft ohne es weiter. Lassen sich andere Teile Ihrer Daten nicht lesen, zeigt B1 Transfer einen Fehler an, statt eine unvollständige Sicherung zu erstellen.
 
 Zur Wiederherstellung wählen Sie **B1-Import-ZIP** als Quelle und **B1-Datenbank** als Ziel (siehe [Daten importieren](./importing-data.md)). Haushalte, Abholkontakte und gespeicherte Listen werden zusammen mit den Personen wiederhergestellt. Die Filter gespeicherter Listen verweisen anschließend auf die wiederhergestellten Gruppen, Fonds, Standorte und Eigenfelder.
 :::

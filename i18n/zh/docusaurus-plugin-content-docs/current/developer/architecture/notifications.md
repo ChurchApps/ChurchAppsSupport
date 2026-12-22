@@ -53,9 +53,15 @@ createNotifications(
 )
 ```
 
-对于每位收件人，它会在 `notifications` 中保存一行记录，并调用 `attemptDeliveryWithEscalation`，该函数会依次经过下面的渠道阶梯。对于相同 `(contentType, contentId)` 且仍未读的记录，会阻止重复创建 -- 对于 `emailImmediate` 发送（提醒偏移、员工"向所有人发送邮件"、工作流步骤拥有各自的去重机制）以及直接消息，会跳过此去重保护，因为直接消息总是会触发 socket 通知。
+对于每位收件人，它会在 `notifications` 中保存一行记录，并调用 `attemptDeliveryWithEscalation`，该函数会依次经过下面的渠道阶梯。对于相同 `(contentType, contentId)` 且仍未读的记录，会阻止重复创建。对于任务与工作流卡片，指派提醒与“新讯息”备注提醒会分别匹配，因此未读的指派不会隐藏之后的备注。对于 `emailImmediate` 发送（提醒偏移、员工“向所有人发送邮件”、工作流步骤拥有各自的去重机制）以及直接消息（它们总是会触发 socket 通知），会跳过此去重保护。
 
 `shared/helpers/NotificationService.ts` 为消息模块以外的调用方提供了相同的签名（`NotificationServiceOptions`），并在启动时注册到消息模块中。
+
+**任务与卡片备注。** 在 `task` 或 `workflowCard` 对话中新增的备注，会发送给所有订阅该讨论串的人，以及当前负责人；若指派给小组，则发送给该小组的每位成员（`NotificationHelper.loadTaskNoteRecipients`）。已关闭该讨论串通知的人，以及撰写该备注的人，都会被排除在外。任务的建立者不会被自动加入，因为某些任务（例如入会申请）是以某位成员的名义建立的，而员工备注不得传送给该成员。
+
+**卡片指派。** 当工作流程卡片指派给新的个人负责人时，`WorkflowHelper` 会以 `emailImmediate` 方式发送一封已渲染的“卡片已指派”电子邮件，因此不必等待摘要。该人员的 `tasks` 偏好设置仍然适用。若无法建立该电子邮件，则改为发送一般通知。
+
+**审批组请求。** 通过 `POST /doing/tasks?type=directoryUpdate` 保存一个新的 Open 状态 `directoryUpdate` 任务时，会调用 `DirectoryUpdateHelper.notifyReviewers`，该函数会通知教会 `directoryApprovalGroupId` 组中除任务创建者以外的每位成员，使用 `emailImmediate` 发送，正文为固定文字"A profile change request is waiting for your review."（绝不使用会员提供的任务标题，否则它会成为邮件主题），并附上 B1Admin 中 `/serving/tasks/:id` 的链接。每次保存发送一条通知；如果提交的会员已有一个关于其本人的 Open 状态 `directoryUpdate` 任务，则不会发送通知。通过 SSO 登录创建的照片任务（`sso.photoSubmitted`）不会发送通知。账户删除请求会通过 `AccountDeletionHelper.notifyReviewers` 通知同一组成员。
 
 ## 渠道升级链 {#channel-escalation-chain}
 

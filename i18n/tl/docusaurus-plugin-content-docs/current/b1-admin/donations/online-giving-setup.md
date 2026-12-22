@@ -149,7 +149,7 @@ Ang mga handog na manwal mong itinala sa batch ay hindi nagpapadala ng email; ma
 
 Laging nakakakita ang mga donor ng checkbox sa giving form na nag-aalok na sagutin ang processing fee para makuha ng simbahan ang buong halaga: "I'll generously add ... to cover the transaction fees so you can keep 100% of my donation." Para gawing *kinakailangan* ang pagsagot sa fee sa halip na opsyonal, pumunta sa **Settings > Giving**, i-click ang edit, at i-on ang **Transaction Fee** switch sa tabi ng iyong mga key (ang help text nito ay nagsasabing "Automatically forces users to cover the transaction fees"). Ipapakita ng form ang "Transaction fees of ... are applied." at palaging idinaragdag ang fee sa kabuuan.
 
-Ang mga rate na ginagamit sa pagkuwenta ng fee ay nasa ilalim ng **Fees & statements**: ang **Flat Rate [ Credit Card ]** at **Transaction Fee [ Credit Card ]** para sa card, at para sa Stripe bank (ACH) na handog sa US dollars, ang **Flat Rate [ ACH ]** (isang porsyento) at **Hard limit [ ACH ]**. Nagsisimula ang mga ito sa karaniwang rate ng iyong provider; baguhin ang mga ito kung iba ang napagkasunduan mong rate, saka i-click ang **Save**. Inilalarawan ang bawat field sa [Giving Settings Reference](giving-settings.md#processing-fee-rates).
+Ang mga rate na ginagamit sa pagkuwenta ng fee ay nasa ilalim ng **Fees & statements**: ang **Flat Rate [ Credit Card ]** at **Transaction Fee [ Credit Card ]** para sa card; para sa Stripe bank (ACH) na handog sa US dollars, ang **Flat Rate [ ACH ]** (isang porsyento) at **Hard limit [ ACH ]**; at para sa Kingdom Funding bank gift, ang **Flat Rate [ Kingdom Funding ACH ]** at **Transaction Fee [ Kingdom Funding ACH ]** (kapag walang laman, ginagamit ng bank gift ang mga card rate). Nagsisimula ang mga ito sa karaniwang rate ng iyong provider; baguhin ang mga ito kung iba ang napagkasunduan mong rate, saka i-click ang **Save**. Inilalarawan ang bawat field sa [Giving Settings Reference](giving-settings.md#processing-fee-rates).
 
 :::tip
 Pagkatapos ng setup, gumawa ng maliit na test na donasyon para makumpirmang gumagana ang lahat bago ianunsyo ang online giving sa iyong kongregasyon.
@@ -171,7 +171,7 @@ Kasalukuyang beta ang integrasyon sa Kingdom Funding. Makipag-ugnayan sa iyong B
 6. Ilagay ang **Webhook Key** (ang webhook signing secret mula sa Kingdom Funding control panel), at kopyahin ang webhook URL na nakalagay sa ilalim ng provider papunta sa iyong Kingdom Funding settings para maabisuhan ng Kingdom Funding ang B1 tungkol sa mga natapos na transaksyon. I-on ang parehong successful at failed transaction events, para lumabas sa [Failed Gifts](failed-gifts.md) ang mga recurring na handog na tinanggihan.
 7. I-click ang **Save**.
 
-Kapag nakakonekta na, makikita ng mga miyembro ang card/bank toggle sa donation page at makakapagbigay sila sa pamamagitan ng credit card o ACH transfer. Kung may handog na lumabas sa Kingdom Funding pero hindi sa B1, gamitin ang [Import Missing Gifts](stripe-import.md) para maidala ito.
+Kapag nakakonekta na, makikita ng mga miyembro ang card/bank toggle sa donation page at makakapagbigay sila sa pamamagitan ng credit card o ACH transfer. Maaaring iba ang processing fee ng bank gift kaysa sa card gift; tingnan ang [Bayad sa Kingdom Funding Bank (ACH)](giving-settings.md#kingdom-funding-ach-fees). Kung may handog na lumabas sa Kingdom Funding pero hindi sa B1, gamitin ang [Import Missing Gifts](stripe-import.md) para maidala ito.
 
 ## PayPal at Venmo Buttons
 

@@ -27,7 +27,7 @@ description: "Registrer en ChurchApps-konto på B1.church, bekreft e-posten din,
 
 1. Gå til [B1.church](https://b1.church) i nettleseren din.
 2. Klikk på knappen **Register**.
-3. Skriv inn **fornavn**, **etternavn** og **e-postadresse** — eller, hvis kirken din har single sign-on aktivert, klikk **Fortsett med Google** eller **Fortsett med Microsoft** for å hoppe rett til trinn 5 med den eksisterende kontoen din.
+3. Skriv inn **fornavn**, **etternavn** og **e-postadresse** -- eller, når innloggingsknappene vises, klikk **Continue with Google** eller **Continue with Microsoft** for å hoppe rett til trinn 5 med den eksisterende kontoen din.
 4. Opprett et passord for kontoen din.
 5. Send inn registreringsskjemaet.
 

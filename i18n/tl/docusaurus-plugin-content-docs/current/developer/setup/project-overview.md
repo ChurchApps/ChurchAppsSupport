@@ -24,12 +24,12 @@ Lahat ng API ay binuo gamit ang Node.js, Express, at TypeScript, at dine-deploy 
 
 | Proyekto | Layunin | Dev Port | Database |
 |---------|---------|----------|----------|
-| **[Api](https://github.com/ChurchApps/Api)** | Pangunahing modular monolith na sumasaklaw sa membership, attendance, content, giving, messaging, at doing | 8084 | Hiwalay na MySQL database bawat module (6 sa kabuuan) |
-| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Backend ng Lessons.church | -- | Iisang `lessons` MySQL database |
+| **[Api](https://github.com/ChurchApps/Api)** | Core modular monolith na sumasaklaw sa membership, attendance, content, giving, messaging, at doing | 8084 | SQLite: isang file bawat simbahan, kasama ang isang shared directory |
+| **[LessonsApi](https://github.com/ChurchApps/LessonsApi)** | Backend ng Lessons.church | 8090 | Iisang SQLite database |
 | **[AskApi](https://github.com/ChurchApps/AskApi)** | AI query tool na pinapatakbo ng OpenAI | -- | -- |
 
 :::info
-Ang pangunahing proyektong **Api** ay isang modular monolith. Bawat module (membership, attendance, content, giving, messaging, doing) ay may sariling database at naaabot sa isang subpath gaya ng `/membership` o `/giving`. Sa production, inilalantad ang mga ito bilang magkakahiwalay na Lambda function sa likod ng API Gateway.
+Ang pangunahing proyektong **Api** ay isang modular monolith. Bawat module (membership, attendance, content, giving, messaging, doing) ay may sariling mga table at naaabot sa isang subpath gaya ng `/membership` o `/giving`. Sa production, iisang Lambda function sa likod ng API Gateway ang naglilingkod sa lahat ng ito.
 :::
 
 ## Web Apps

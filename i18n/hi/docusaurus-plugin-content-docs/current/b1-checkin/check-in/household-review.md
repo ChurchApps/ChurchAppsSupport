@@ -32,7 +32,7 @@ description: "व्यक्ति चुनने के बाद B1 Checkin 
 - उनके वर्तमान समूह असाइनमेंट का **सारांश** (कार्ड बंद होने पर नाम के नीचे छोटे चिप्स के रूप में दिखाया जाता है)
 - यदि वे आज इस सेवा के लिए पहले ही चेक इन कर चुके हैं, तो **पहले से चेक इन** बैज
 - जब कोई दर्ज हो, तो उनके **नेम टैग नोट्स** (एलर्जी या अन्य चेतावनियाँ) दिखाने वाला पीला **चेतावनी बैज**
-- [मैन्ड स्टेशनों](../getting-started/admin-settings.md#self-service-and-manned-stations) पर एक **पेंसिल आइकन**, [व्यक्ति की प्रोफ़ाइल संपादित करने](#editing-a-profile-manned-stations) के लिए
+- [Assisted Check-in स्टेशनों](../getting-started/admin-settings.md#self-service-and-manned-stations) पर एक **पेंसिल आइकन**, [व्यक्ति की प्रोफ़ाइल संपादित करने](#editing-a-profile-manned-stations) के लिए
 - दाईं ओर एक **विस्तार/संक्षिप्त करने वाला तीर**
 
 किसी व्यक्ति के कम से कम एक समूह चुने जाने के बाद कार्ड के बाएँ किनारे पर एक रंगीन पट्टी दिखती है। यदि परिवार बिना किसी सदस्य के लोड होता है, तो स्क्रीन **No household members found** दिखाती है।
@@ -53,9 +53,9 @@ description: "व्यक्ति चुनने के बाद B1 Checkin 
 
 कार्ड को संक्षिप्त करने के लिए सदस्य के कार्ड पर फिर से टैप करें।
 
-## प्रोफ़ाइल संपादित करना (मैन्ड स्टेशन) {#editing-a-profile-manned-stations}
+## प्रोफ़ाइल संपादित करना (Assisted Check-in स्टेशन) {#editing-a-profile-manned-stations}
 
-[मैन्ड स्टेशन मोड](../getting-started/admin-settings.md#self-service-and-manned-stations) वाले स्टेशन पर, हर सदस्य कार्ड में एक **पेंसिल आइकन** होता है। स्वयंसेवक B1 Admin खोले बिना तुरंत रिकॉर्ड ठीक करने के लिए इसे टैप कर सकता है:
+[Assisted Check-in मोड](../getting-started/admin-settings.md#self-service-and-manned-stations) वाले स्टेशन पर, हर सदस्य कार्ड में एक **पेंसिल आइकन** होता है ([पंजीकृत स्टेशन](../getting-started/admin-settings.md#registering-a-managed-station) को छोड़कर, जो प्रोफ़ाइल संपादित नहीं कर सकता)। स्वयंसेवक B1 Admin खोले बिना तुरंत रिकॉर्ड ठीक करने के लिए इसे टैप कर सकता है:
 
 1. सदस्य के कार्ड पर **पेंसिल** टैप करें। **Edit Profile** विंडो व्यक्ति का वर्तमान विवरण लोड करती है।
 2. **First Name**, **Last Name**, **Birth Date** (`YYYY-MM-DD` के रूप में दर्ज), **Mobile Phone**, **Email**, या **Name Tag Notes** में से कोई भी बदलें।
