@@ -44,7 +44,7 @@ Se non c'è nulla in programma, vedrai il messaggio "Nessun impegno in arrivo" �
 La pagina **Tutti gli elementi in arrivo** (mostrata quando hai più di tre elementi in arrivo) ha un interruttore **Elenco** / **Calendario** accanto al titolo:
 
 - **Elenco** (predefinito) -- I tuoi elementi in arrivo in ordine di data, come descritto sopra.
-- **Calendario** -- Una griglia mensile di tutto ciò che è nel tuo programma: servizi, iscrizioni ed eventi dei tuoi gruppi e dei calendari della chiesa. I giorni con elementi sono contrassegnati, il giorno di oggi è evidenziato, e la settimana inizia nel giorno scelto dalla tua chiesa. Usa le frecce per spostarti tra i mesi e tocca un giorno per vedere i suoi elementi elencati sotto la griglia ("Nessun evento in questo giorno." se non ce ne sono). Sono inclusi anche i giorni passati del mese, così puoi guardare indietro oltre che avanti.
+- **Calendario** -- Una griglia mensile di tutto ciò che è nel tuo programma: servizi, iscrizioni ed eventi dei tuoi gruppi e dei calendari della chiesa. I giorni con elementi sono contrassegnati, il giorno di oggi è evidenziato, e la settimana inizia nel giorno scelto dalla tua chiesa. Usa le frecce per spostarti tra i mesi e tocca un giorno per vedere i suoi elementi elencati sotto la griglia ("Nessun evento in questo giorno." se non ce ne sono). Sono inclusi anche i giorni passati del mese, così puoi guardare indietro oltre che avanti. Un evento che dura più giorni, o oltre la mezzanotte, compare in ogni giorno che copre.
 
 L'app ricorda quale vista hai scelto la prossima volta che apri la pagina.
 

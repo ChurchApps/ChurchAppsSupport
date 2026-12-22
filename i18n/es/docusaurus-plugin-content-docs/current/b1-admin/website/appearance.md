@@ -102,7 +102,7 @@ La tarjeta **Redirecciones y analítica** (debajo de la Configuración de estilo
 ## CSS y JavaScript personalizados {#custom-css-and-javascript}
 
 1. Haga clic en **CSS y JavaScript** en el panel Configuración de estilos.
-2. Agregue **CSS personalizado** para reemplazar los estilos predeterminados en una personalización avanzada.
+2. Agregue **CSS personalizado** para reemplazar los estilos predeterminados en una personalización avanzada. Para elegir una sección o elemento, asígnele una **CSS class** en el [editor de páginas](./page-editor.md#section-styles) y escriba aquí una regla para esa clase.
 3. Agregue **Custom HTML** para códigos de seguimiento u otros scripts. Estos scripts también se cargan en la app de miembros de su iglesia. Por ejemplo, si agrega Logos RefTagger aquí, las referencias bíblicas de las publicaciones de [Noticias](/docs/b1-church/content/news) abiertas en la app también se etiquetan.
 4. Use las secciones **Ejemplos comunes de CSS** y **Ejemplos comunes de JavaScript** para fragmentos ya preparados, y luego haga clic en **Guardar cambios**.
 

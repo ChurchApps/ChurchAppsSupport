@@ -173,11 +173,12 @@ JavaScript 상자에 웹 주소(예: 이미지 링크)만 붙여 넣으면, 상�
 섹션을 클릭하거나 섹션의 **Section settings**(섹션 설정) 버튼을 누르면 **Edit Section**(섹션 편집) 패널이 열립니다. 다음을 설정할 수 있습니다.
 
 - **ID** -- 섹션의 선택적 앵커 이름입니다(예: `staff`). 그러면 방문자는 `/about#staff` 같은 링크로 바로 그 위치로 이동할 수 있으며, 탐색 링크도 같은 방식으로 가리킬 수 있습니다.
+- **CSS class**(CSS 클래스) -- 섹션에 붙는 선택적 클래스 이름입니다(공백으로 구분). [모양](./appearance.md#custom-css-and-javascript)의 **Custom CSS**에서 이 클래스로 스타일을 지정할 수 있습니다.
 - **Current Colors**(현재 색상) -- 샘플에 섹션의 현재 배경색과 글자색이 표시됩니다. **Suggested**(추천) 탭에서는 [팔레트](./appearance.md#color-palette)로 만든 색 조합 중 하나를 클릭하세요. 대비가 충분한 조합만 제공되며, 어울리는 링크 색도 자동으로 고릅니다. **Custom**(사용자 지정) 탭에서는 **Background Type**(배경 유형)을 설정합니다. **Color**(색)(색 선택기, 회색 줄, 팔레트 색 견본, 또는 **Background**에 직접 입력한 값), **Image**(이미지)(갤러리에서 **Select photo**(사진 선택)), **Youtube Video**(YouTube 영상)(**Youtube ID** 입력) 중 하나입니다. 그리고 팔레트 색 견본에서 **Heading Color**(제목 색), **Text Color**(텍스트 색), **Link Color**(링크 색)를 고르세요. 이미지 배경을 쓸 때는 사진을 클릭하여 **Focal Point**(초점)(이미지를 자를 때 계속 보이는 부분)를 설정하고, **Background Opacity**(배경 불투명도)(0~1)와 **Overlay Color**(오버레이 색)로 이미지에 색조를 입혀 텍스트가 잘 읽히게 하세요.
 - **Visibility**(표시 여부) -- **Hide on desktop**(데스크톱에서 숨기기) 또는 **Hide on mobile**(모바일에서 숨기기)
 - **Styles**(스타일) -- **All**(전체), **Desktop Only**(데스크톱 전용), **Mobile Only**(모바일 전용)별로 테두리, 색, 글꼴, 높이, 줄 간격, 여백, 안쪽 여백, 너비를 개별 재정의합니다([하나의 섹션이나 요소에만 적용하는 스타일](#styles-for-one-section-or-element) 참조).
 - **Animations**(애니메이션) -- 섹션이 화면에 들어올 때의 **On Show Animation**(표시 시 애니메이션)과 **On Show Speed**(표시 시 속도)입니다(요소와 같은 선택지이며, [애니메이션 그룹](./element-reference.md#animation-group)을 참조하세요).
-- **Shape Dividers**(모양 구분선) -- **Top Divider**(위쪽 구분선)와 **Bottom Divider**(아래쪽 구분선)입니다. **Shape**(모양)(**None**(없음), **Wave**(물결), **Waves**(여러 물결), **Slant**(기울기), **Curve**(곡선), **Triangle**(삼각형), **Peaks**(봉우리) 중 하나)를 고른 뒤, **Color**(색), 픽셀 단위 **Height**(높이)(기본값 60), 좌우를 뒤집는 **Flip Horizontally**(좌우 뒤집기)를 설정하세요.
+- **Shape Dividers**(모양 구분선) -- **Top Divider**(위쪽 구분선)와 **Bottom Divider**(아래쪽 구분선)입니다. **Shape**(모양)(**None**(없음), **Wave**(물결), **Waves**(여러 물결), **Slant**(기울기), **Curve**(곡선), **Triangle**(삼각형), **Peaks**(봉우리) 중 하나)를 고른 뒤, **Color**(색), **Style**(스타일)(**Filled shape**(채워진 모양, 기본값인 단색 띠) 또는 **Lines**(모양의 가장자리를 가는 선으로 그림, 마지막 선의 색은 **Accent line color**(강조 선 색)로 정함)), 픽셀 단위 **Height**(높이)(기본값 60), 좌우를 뒤집는 **Flip Horizontally**(좌우 뒤집기)를 설정하세요.
 
 **Save**(저장)를 클릭하면 변경 사항이 적용되고, **Cancel**(취소)을 클릭하면 버려집니다. 패널 머리글에는 **Duplicate**(복제)(바로 아래에 섹션 사본을 만듭니다)와 **Convert To**(변환)도 있습니다. **Convert To**는 블록에 이름을 붙인 뒤 섹션을 새 [재사용 섹션 블록](./blocks.md)으로 복사합니다. **Delete**(삭제)는 섹션과 그 안의 모든 내용을 제거합니다.
 
@@ -185,7 +186,7 @@ JavaScript 상자에 웹 주소(예: 이미지 링크)만 붙여 넣으면, 상�
 
 ### 요소 설정 {#element-settings}
 
-요소를 클릭하면 **Edit Element**(요소 편집) 패널이 열립니다. 대부분의 요소에는 세 그룹이 있습니다. **Content**(내용)(요소 고유의 항목), **Style**(스타일)(여백, 크기, 테두리, 색, 글꼴 재정의), **Animation**(애니메이션)입니다. 패널 위쪽에는 **Hide on desktop**과 **Hide on mobile** 스위치도 있습니다. 변경 사항을 유지하려면 **Save**를 클릭하세요. 각 요소의 **Content** 항목은 모두 [요소 참조](./element-reference.md)에 나와 있습니다.
+요소를 클릭하면 **Edit Element**(요소 편집) 패널이 열립니다. 대부분의 요소에는 세 그룹이 있습니다. **Content**(내용)(요소 고유의 항목), **Style**(스타일)(여백, 크기, 테두리, 색, 글꼴 재정의), **Animation**(애니메이션)입니다. 여기에 **CSS class**(CSS 클래스) 입력란이 있는 **Advanced**(고급) 그룹이 더 있으며, 패널 위쪽에는 **Hide on desktop**과 **Hide on mobile** 스위치도 있습니다. 변경 사항을 유지하려면 **Save**를 클릭하세요. 각 요소의 **Content** 항목은 모두 [요소 참조](./element-reference.md)에 나와 있습니다.
 
 ### 하나의 섹션이나 요소에만 적용하는 스타일 {#styles-for-one-section-or-element}
 

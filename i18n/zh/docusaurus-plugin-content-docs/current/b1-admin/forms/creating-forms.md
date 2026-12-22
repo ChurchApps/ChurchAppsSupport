@@ -82,7 +82,7 @@ Stand Alone 表单在主表单列表中旁边有一个 **QR Code** 链接（已�
 
 ### 收集文件 {#collecting-files}
 
-**File Upload** 问题允许填写表单的人附加一个 **PDF**、**JPG** 或 **PNG** 文件，大小不超过 10 MB，例如驾照的副本，或志愿者申请时所需的儿童工作证明。此功能仅在您的教会已在[设置 > 文件存储](../settings/church-settings.md#file-storage)中连接了自有的 **Google Drive**、**Dropbox** 或 **OneDrive** 时才可用；连接存储后，**File Upload** 类型才会出现在 **Field Type** 列表中。文件会被私密地保存在该存储中，绝不会公开分享。未登录的访客也可以上传，但需要先通过表单已有的 **I'm not a robot** 验证。
+**File Upload** 问题允许填写表单的人附加一个 **PDF**、**JPG** 或 **PNG** 文件，大小不超过 10 MB，例如驾照的副本，或志愿者申请时所需的儿童工作证明。此功能仅在您的教会已在[设置 > 文件存储](../settings/church-settings.md#file-storage)中连接了自有的 **Google Drive**、**Dropbox** 或 **OneDrive** 时才可用；连接存储后，**File Upload** 类型才会出现在 **Field Type** 列表中。文件会被私密地保存在该存储中，绝不会公开分享。未登录的访客也可以上传，但需要先通过表单已有的 **I'm not a robot** 验证。点击 **Submit** 后，按钮会显示加载动画并变为 **Submitting…**，每个 File Upload 问题都会显示上传进度条，直到其文件上传完成为止。
 
 在提交记录表格和单条提交记录中，回答会以链接形式显示文件名。负责管理表单的工作人员可以点击该链接打开文件：使用 Dropbox 或 OneDrive 时，会通过一个短期有效的链接打开；使用 Google Drive 时，会在 Drive 中打开，因此请使用连接存储的 Google 账户登录（或使用已与其共享 **B1 Files** 文件夹的账户）。CSV 导出会显示文件名，并且 **File Upload** 问题不会出现在[打印的表单](#printing-a-blank-form)上。文件会一直保存在您的存储中，直到提交记录被删除。如果您的教会之后断开了存储连接，人们在提交包含 File Upload 问题的表单时，会看到“File uploads are not available for this form right now.”（此表单目前无法上传文件。）的提示。
 

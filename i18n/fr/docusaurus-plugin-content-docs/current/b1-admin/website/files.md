@@ -23,8 +23,8 @@ La page Fichiers est le dépôt central de tous les médias et documents utilis�
 ## Téléverser des fichiers {#uploading-files}
 
 1. Dans B1 Admin, ouvrez le [menu de navigation rapide](../introduction.md#getting-around-with-the-jump-menu) (la barre de recherche en haut à gauche), développez **Site web**, puis cliquez sur **Fichiers**.
-2. Cliquez sur **Téléverser des fichiers** en haut de la page, ou sur **Choisir un fichier** dans le panneau **Téléverser des fichiers** à droite, puis sélectionnez un fichier sur votre ordinateur.
-3. Le fichier est téléversé dès que vous le sélectionnez (une barre de progression s'affiche pour les envois plus volumineux) et apparaît dans le tableau des fichiers. Un fichier peut atteindre 25 Mo ; un fichier plus volumineux est refusé avec une erreur de téléversement.
+2. Cliquez sur **Téléverser des fichiers** en haut de la page, ou sur **Choisir un fichier** dans le panneau **Téléverser des fichiers** à droite, puis sélectionnez un ou plusieurs fichiers sur votre ordinateur.
+3. Les fichiers sont téléversés dès que vous les sélectionnez, l'un après l'autre (une barre de progression indique le fichier en cours d'envoi), et apparaissent dans le tableau des fichiers. En cas d'échec, par exemple si le stockage est plein, le téléversement s'arrête à ce fichier et indique son nom ainsi que la raison ; les fichiers déjà envoyés restent dans le tableau, et les autres restent en attente pour que vous puissiez réessayer. Un fichier peut atteindre 25 Mo ; un fichier plus volumineux est refusé avec une erreur de téléversement.
 
 Le panneau Téléverser des fichiers indique aussi l'espace de stockage utilisé. 100 Mo sont fournis gratuitement ; une fois ce quota atteint, les boutons de téléversement sont masqués jusqu'à ce que vous supprimiez des fichiers ou ajoutiez de l'espace. Pour en obtenir davantage, reliez votre propre Google Drive, Dropbox ou compartiment compatible S3 dans **Paramètres**, à la section **Stockage des fichiers**. Les fichiers sont alors stockés dans votre compte relié, et le panneau affiche **Stocké dans votre compte relié**.
 

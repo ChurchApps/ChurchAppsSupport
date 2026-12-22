@@ -44,7 +44,7 @@ If nothing is scheduled, you'll see "Nothing coming up" — your serving times, 
 The **All upcoming** page (shown when you have more than three upcoming items) has a **List** / **Calendar** switch next to its heading:
 
 - **List** (the default) -- Your upcoming items in date order, as described above.
-- **Calendar** -- A month grid of everything on your schedule: serving, registrations, and events from your groups and church calendars. Days with items are marked, today is outlined, and the week starts on the day your church has chosen. Use the arrows to move between months, and tap a day to see its items listed below the grid ("No events on this day." if there are none). Past days of the month are included, so you can look back as well as ahead.
+- **Calendar** -- A month grid of everything on your schedule: serving, registrations, and events from your groups and church calendars. Days with items are marked, today is outlined, and the week starts on the day your church has chosen. Use the arrows to move between months, and tap a day to see its items listed below the grid ("No events on this day." if there are none). Past days of the month are included, so you can look back as well as ahead. An event that runs over several days, or past midnight, appears on every day it covers.
 
 The app remembers which view you picked the next time you open the page.
 

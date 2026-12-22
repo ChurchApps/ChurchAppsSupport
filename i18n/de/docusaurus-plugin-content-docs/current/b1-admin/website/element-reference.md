@@ -28,6 +28,7 @@ Klicken Sie auf ein Element, um es auszuwählen: Darüber erscheint eine schwebe
 - **Inhalt** – die eigenen Felder des Elements, die unten für jedes Element aufgeführt sind.
 - **Stil** – elementspezifische Überschreibungen für Abstände, Größe, Rahmen, Farbe und Schrift (siehe [Gruppe Stil](#style-group)).
 - **Animation** – ein Effekt, der abläuft, wenn das Element beim Scrollen ins Bild kommt (siehe [Gruppe Animation](#animation-group)).
+- **Erweitert** – ein Feld **CSS-Klasse** (siehe [Gruppe Erweitert](#advanced-group)).
 
 Klicken Sie unten im Bereich auf **Speichern**, um Ihre Änderungen zu behalten, oder auf **Abbrechen**, um sie zu verwerfen. **Löschen** entfernt das Element; der Link **Duplizieren** in der Kopfzeile des Bereichs erstellt direkt danach eine Kopie. Wenn Sie ein anderes Element anklicken, während der Bereich ungespeicherte Änderungen hat, fragt der Editor **Änderungen verwerfen?** – wählen Sie **Weiter bearbeiten** oder **Verwerfen**.
 
@@ -43,8 +44,9 @@ Der Bereich **Elemente hinzufügen** ordnet die Elemente in Reiter: **Gemeinsam*
 
 Teilt einen Abschnitt in nebeneinanderliegende Spalten. Legen Sie in jede Spalte weitere Elemente.
 
-- **Allgemeine Optionen** – **Hälften** (zwei gleich breite Spalten), **Drittel**, **Viertel** oder **Benutzerdefiniert**.
+- **Allgemeine Optionen** – **Hälften** (zwei gleich breite Spalten), **Drittel**, **Viertel**, **Fünftel** (fünf gleich breite Spalten) oder **Benutzerdefiniert**.
 - **Benutzerdefiniert** – eine Tabelle mit einer Zeile pro Spalte. Die **Breite** jeder Spalte wird in Zwölfteln der Seite angegeben (**1 - 1/12** bis **12 - ganze Breite**). Klicken Sie auf **Spalte hinzufügen** oder **Entfernen**, um die Anzahl der Spalten zu ändern. Die Breiten müssen zusammen 12 ergeben; die Tabelle zeigt **Gesamt: 12/12** grün an, wenn dies zutrifft, und die Zeile kann erst gespeichert werden, wenn es so ist.
+- **Alle Spalten gleich breit machen** – wird bei **Benutzerdefiniert** angezeigt. Aktivieren Sie das Kästchen, damit auf dem Computer alle Spalten gleich breit gezeichnet werden, unabhängig von den gewählten Breiten. Das ist praktisch bei fünf oder sieben Spalten, die sich mit Zwölfteln nicht gleichmäßig aufteilen lassen.
 - **Vorschau** – ein farbiger Balken, der die resultierenden Spaltenbreiten zeigt.
 - **Mobile Größen anzeigen** – öffnet die Tabelle **Mobiles Layout anpassen** mit einer **Mobilen Breite** für jede Spalte (standardmäßig **12 - ganze Breite**, sodass die Spalten auf Telefonen untereinander stehen). Die mobilen Breiten müssen nicht 12 ergeben; zwei Spalten mit je 6 stehen zum Beispiel auf einem Telefon nebeneinander.
 - **Mobile Reihenfolge anzeigen** – öffnet die Tabelle **Mobile Reihenfolge anpassen**, in der Sie jeder Spalte eine **Mobile Reihenfolge**-Position geben. So erscheint etwa eine Fotospalte auf Telefonen oberhalb ihres Textes, obwohl sie am Computer rechts steht.
@@ -172,10 +174,14 @@ Eine Schaltfläche, die zu einer Handlung auffordert.
 
 - **Text** – die Beschriftung der Schaltfläche. Die Barrierefreiheitsprüfung warnt, wenn die Schaltfläche eine URL, aber keinen Text hat.
 - **URL** – wohin sie führt (ein Seitenpfad wie `/besuch` oder eine vollständige Adresse).
-- **Variante** – **Gefüllt** (massiv) oder **Umrandet**.
+- **Variante** – **Gefüllt** (massiv), **Umrandet** oder **Nur Text** (ohne Hintergrund und Rahmen).
 - **Farbe** – **Primär**, **Sekundär**, **Fehler**, **Warnung**, **Information** oder **Erfolg**, entnommen aus den semantischen Farben Ihrer [Palette](./appearance.md#color-palette).
+- **Form** – **Designstandard**, **Eckig**, **Abgerundet** oder **Pille**.
+- **Ausrichtung** – **Standard**, **Links**, **Mitte** oder **Rechts** innerhalb der Spalte.
+- **Symbol wählen** – fügt neben der Beschriftung ein Symbol aus der Symbolauswahl hinzu; **Kein Symbol** entfernt es.
 - **In neuem Tab öffnen**.
 - **Volle Breite** – dehnt die Schaltfläche über ihre Spalte aus.
+- **Zweite Schaltfläche (optional)** – ein **Text** und eine **URL** für eine zweite Schaltfläche, die neben der ersten angezeigt wird, mit derselben Farbe und Form. Sobald Sie eines der beiden Felder ausfüllen, können Sie außerdem deren eigene **Variante** (standardmäßig **Umrandet**), **Symbol wählen** und **In neuem Tab öffnen** festlegen. Lassen Sie beide Felder leer für eine einzelne Schaltfläche.
 
 ## Medien {#media}
 
@@ -372,6 +378,10 @@ Sie können Außen- und Innenabstände eines Elements auch direkt auf der Seite 
 - **Geschwindigkeit beim Erscheinen** – **Langsam**, **Normal** oder **Schnell**.
 
 Klicken Sie im Animationsformular auf **Aktualisieren**, um sie anzuwenden, und dann auf **Speichern** für das Element.
+
+## Gruppe Erweitert {#advanced-group}
+
+Jedes Element hat eine Gruppe **Erweitert** mit einem Feld, **CSS-Klasse**: durch Leerzeichen getrennte Klassennamen, die dem Element auf Ihrer Website hinzugefügt werden. Schreiben Sie die passenden Regeln unter **Eigenes CSS** im Bereich [Erscheinungsbild](./appearance.md#custom-css-and-javascript), um dieses Element oder mehrere Elemente mit derselben Klasse so zu gestalten, wie es die Gruppe **Stil** nicht erlaubt. Abschnitte haben dasselbe Feld **CSS-Klasse** (siehe [Abschnittsstile](./page-editor.md#section-styles)).
 
 ## Verwandte Artikel {#related-articles}
 

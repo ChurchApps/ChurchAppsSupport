@@ -99,10 +99,10 @@ The **Redirects & analytics** card (below the Style Settings) holds two unrelate
 - **Analytics** -- Add your **GA4 Measurement ID** (format `G-XXXXXXXXXX`) and click **Save** to track visitor traffic on your website. The same ID also tracks page views in your church's B1 app (the member portal at `/mobile`, including the installed app), tagged with a `display_mode` of `installed` or `browser` so you can tell installed-app visits from browser visits in Google Analytics.
 - **Redirects** -- Map an old URL path to a new one, so links to a page you moved or renamed keep working instead of 404ing. Enter the old **From Path** and the new **To Path**, then click **Add**. The redirect is saved right away and listed above the fields; click its delete icon to remove it. Paths are saved in lowercase, with a leading slash and no trailing slash. Both paths are required, they cannot be the same, and a church can have up to 200 redirects. A redirect also takes priority over B1's built-in pages (`/sermons`, `/stream`, `/donate`, `/bible`, and `/votd`), so you can send that address somewhere else (for example, to your own sermons page or a YouTube channel). It doesn't override a page you built yourself at the same address. Delete that page first if you want the redirect to apply.
 
-## Custom CSS and JavaScript
+## Custom CSS and JavaScript {#custom-css-and-javascript}
 
 1. Click **CSS & Javascript** in the Style Settings panel.
-2. Add **Custom CSS** to override default styles for advanced customization.
+2. Add **Custom CSS** to override default styles for advanced customization. To target one section or element, give it a **CSS class** in the [page editor](./page-editor.md#section-styles) and write a rule for that class here.
 3. Add **Custom HTML** for tracking codes or other scripts. These scripts also load in your church's member app, unless you have saved separate scripts for the app under [App JavaScript](../settings/mobile-app.md#app-theme). For example, if you add Logos RefTagger here, Bible references in [News](/docs/b1-church/content/news) posts opened in the app are tagged too.
 4. Use the **Common CSS Examples** and **Common JavaScript Examples** sections for ready-made snippets, then click **Save Changes**.
 

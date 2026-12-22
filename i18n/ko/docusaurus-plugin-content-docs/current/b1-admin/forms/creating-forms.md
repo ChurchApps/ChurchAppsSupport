@@ -82,7 +82,7 @@ B1 밖에서 운영하는 웹사이트에 Stand Alone 양식을 넣고 싶다면
 
 ### 파일 수집하기 {#collecting-files}
 
-**File Upload** 질문에서는 양식을 작성하는 사람이 최대 10MB의 **PDF**, **JPG**, **PNG** 파일 하나를 첨부할 수 있습니다. 예를 들어 자원봉사 신청을 위해 운전면허증 사본이나 아동 관련 업무 자격증 사본을 첨부할 수 있습니다. 이 기능은 교회가 [설정 > File Storage](../settings/church-settings.md#file-storage)에서 자체 **Google Drive**, **Dropbox**, **OneDrive**를 연결한 경우에만 작동합니다. 그래서 저장소를 연결해야 **Field Type** 목록에 **File Upload** 유형이 나타납니다. 파일은 그 저장소에 비공개로 저장되며 공개되지 않습니다. 로그인하지 않은 방문자도 양식에서 이미 요구하는 **I'm not a robot** 확인을 거친 뒤 업로드할 수 있습니다.
+**File Upload** 질문에서는 양식을 작성하는 사람이 최대 10MB의 **PDF**, **JPG**, **PNG** 파일 하나를 첨부할 수 있습니다. 예를 들어 자원봉사 신청을 위해 운전면허증 사본이나 아동 관련 업무 자격증 사본을 첨부할 수 있습니다. 이 기능은 교회가 [설정 > File Storage](../settings/church-settings.md#file-storage)에서 자체 **Google Drive**, **Dropbox**, **OneDrive**를 연결한 경우에만 작동합니다. 그래서 저장소를 연결해야 **Field Type** 목록에 **File Upload** 유형이 나타납니다. 파일은 그 저장소에 비공개로 저장되며 공개되지 않습니다. 로그인하지 않은 방문자도 양식에서 이미 요구하는 **I'm not a robot** 확인을 거친 뒤 업로드할 수 있습니다. **Submit**(제출)을 누르면 버튼에 회전 표시가 나타나고 **Submitting…**(제출 중…)으로 바뀌며, 각 File Upload 질문에는 파일이 업로드될 때까지 전송된 비율을 보여 주는 진행률 표시줄이 나타납니다.
 
 제출 표와 개별 제출 내용에서는 답변이 파일 이름으로 된 링크로 표시됩니다. 양식을 관리하는 직원은 이 링크를 클릭해 파일을 열 수 있습니다. Dropbox나 OneDrive에서는 짧은 기간만 유효한 링크를 통해 열리며, Google Drive에서는 Drive에서 열리므로 저장소를 연결한 Google 계정(또는 **B1 Files** 폴더를 공유받은 계정)으로 로그인해야 합니다. CSV 내보내기에는 파일 이름이 표시되며, **File Upload** 질문은 [인쇄된 양식](#printing-a-blank-form)에서 제외됩니다. 파일은 제출 내용이 삭제될 때까지 저장소에 남아 있습니다. 교회가 나중에 저장소 연결을 끊으면, File Upload 질문이 있는 양식을 제출하려는 사람에게 "File uploads are not available for this form right now."라는 메시지가 표시됩니다.
 

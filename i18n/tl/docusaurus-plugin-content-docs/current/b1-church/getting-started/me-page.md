@@ -44,7 +44,7 @@ Kung walang nakaiskedyul, makikita mo ang "Nothing coming up" -- lalabas dito an
 Ang pahinang **All upcoming** (lumalabas kapag higit sa tatlo ang paparating mong item) ay may switch na **List** / **Calendar** sa tabi ng heading nito:
 
 - **List** (ang default) -- Ang mga paparating mong item ayon sa petsa, gaya ng nakalarawan sa itaas.
-- **Calendar** -- Isang month grid ng lahat ng nasa iskedyul mo: serving, registration, at mga event mula sa mga grupo at calendar ng simbahan mo. Namarkahan ang mga araw na may item, naka-outline ang ngayon, at nagsisimula ang linggo sa araw na pinili ng simbahan mo. Gamitin ang mga arrow para lumipat ng buwan, at i-tap ang isang araw para makita ang mga item nito sa ilalim ng grid ("No events on this day." kung wala). Kasama ang mga nakalipas na araw ng buwan, kaya makakabalik ka rin sa nakaraan.
+- **Calendar** -- Isang month grid ng lahat ng nasa iskedyul mo: serving, registration, at mga event mula sa mga grupo at calendar ng simbahan mo. Namarkahan ang mga araw na may item, naka-outline ang ngayon, at nagsisimula ang linggo sa araw na pinili ng simbahan mo. Gamitin ang mga arrow para lumipat ng buwan, at i-tap ang isang araw para makita ang mga item nito sa ilalim ng grid ("No events on this day." kung wala). Kasama ang mga nakalipas na araw ng buwan, kaya makakabalik ka rin sa nakaraan. Ang event na tumatagal ng ilang araw, o lampas hatinggabi, ay lumilitaw sa bawat araw na sakop nito.
 
 Naaalala ng app kung aling view ang pinili mo sa susunod na buksan mo ang pahina.
 

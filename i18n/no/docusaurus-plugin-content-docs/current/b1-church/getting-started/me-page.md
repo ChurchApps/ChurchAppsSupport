@@ -44,7 +44,7 @@ Hvis ingenting er planlagt, ser du «Ingenting kommer opp». Tjenestetidene, arr
 Siden **Alle kommende** (som vises når du har mer enn tre kommende elementer) har en bryter **List** / **Calendar** ved siden av overskriften:
 
 - **List** (standard) -- Kommende elementer i datorekkefølge, som beskrevet over.
-- **Calendar** -- Et månedsrutenett med alt i timeplanen din: tjeneste, påmeldinger og arrangementer fra gruppene og kirkekalenderne dine. Dager med elementer er merket, i dag er uthevet, og uken starter på dagen menigheten har valgt. Bruk pilene for å bla mellom månedene, og trykk på en dag for å se elementene under rutenettet («No events on this day.» hvis det ikke finnes noen). Tidligere dager i måneden er med, så du kan se tilbake så vel som fremover.
+- **Calendar** -- Et månedsrutenett med alt i timeplanen din: tjeneste, påmeldinger og arrangementer fra gruppene og kirkekalenderne dine. Dager med elementer er merket, i dag er uthevet, og uken starter på dagen menigheten har valgt. Bruk pilene for å bla mellom månedene, og trykk på en dag for å se elementene under rutenettet («No events on this day.» hvis det ikke finnes noen). Tidligere dager i måneden er med, så du kan se tilbake så vel som fremover. Et arrangement som varer over flere dager, eller over midnatt, vises på hver dag det dekker.
 
 Appen husker hvilken visning du valgte neste gang du åpner siden.
 

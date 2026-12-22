@@ -28,6 +28,7 @@ Clique em um elemento para selecioná-lo: uma barra de ferramentas flutuante apa
 - **Conteúdo** -- os campos próprios do elemento, listados abaixo para cada um.
 - **Estilo** -- ajustes por elemento de espaçamento, tamanho, borda, cor e fonte (veja [Grupo Estilo](#style-group)).
 - **Animação** -- um efeito que é executado quando o elemento rola para a tela (veja [Grupo Animação](#animation-group)).
+- **Avançado** -- uma caixa **Classe CSS** (veja [Grupo Avançado](#advanced-group)).
 
 Clique em **Salvar** na parte inferior do painel para manter as alterações, ou em **Cancelar** para descartá-las. **Excluir** remove o elemento; o link **Duplicar** no cabeçalho do painel cria uma cópia logo depois dele. Se você clicar em outro elemento enquanto o painel tiver alterações não salvas, o editor pergunta **Descartar alterações?** -- escolha **Continuar editando** ou **Descartar**.
 
@@ -43,8 +44,9 @@ O painel **Adicionar elementos** organiza os elementos em abas: **Comuns** (elem
 
 Divide uma seção em colunas lado a lado. Coloque outros elementos em cada coluna.
 
-- **Opções comuns** -- **Metades** (duas colunas iguais), **Terços**, **Quartos** ou **Personalizado**.
+- **Opções comuns** -- **Metades** (duas colunas iguais), **Terços**, **Quartos**, **Quintos** (cinco colunas iguais) ou **Personalizado**.
 - **Personalizado** -- uma tabela com uma linha por coluna. A **Largura** de cada coluna é em doze avos da página (**1 - 1/12** até **12 - Inteiro**). Clique em **Adicionar coluna** ou **Remover** para mudar a quantidade de colunas. As larguras precisam somar 12; a tabela mostra **Total: 12/12** em verde quando somam, e a linha não pode ser salva enquanto não somarem.
+- **Fazer todas as colunas com a mesma largura** -- exibido com **Personalizado**. Marque para desenhar todas as colunas com a mesma largura no computador, independentemente das larguras escolhidas, o que é útil para cinco ou sete colunas, que os doze avos não dividem igualmente.
 - **Prévia** -- uma barra colorida mostrando a largura resultante das colunas.
 - **Mostrar tamanhos para celular** -- abre a tabela **Personalizar layout do celular**, com uma **Largura no celular** para cada coluna (**12 - inteira** por padrão, para que as colunas se empilhem no celular). As larguras no celular não precisam somar 12; por exemplo, duas colunas definidas com 6 ficam lado a lado em um celular.
 - **Mostrar ordem para celular** -- abre a tabela **Personalizar ordem no celular**, onde você dá a cada coluna a sua posição de **Ordem no celular**; assim, por exemplo, uma coluna de foto aparece acima do texto no celular, mesmo estando à direita no computador.
@@ -172,10 +174,14 @@ Um botão de chamada para ação.
 
 - **Texto** -- o rótulo do botão. O verificador de acessibilidade avisa se o botão tem uma URL mas não tem texto.
 - **URL** -- para onde ele leva (um caminho de página como `/visite` ou um endereço completo).
-- **Variante** -- **Preenchido** (sólido) ou **Contorno**.
+- **Variante** -- **Preenchido** (sólido), **Contorno** ou **Somente texto** (sem fundo nem borda).
 - **Cor** -- **Primária**, **Secundária**, **Erro**, **Aviso**, **Informação** ou **Sucesso**, tiradas das [cores semânticas da sua paleta](./appearance.md#color-palette).
+- **Forma** -- **Padrão do tema**, **Quadrada**, **Arredondada** ou **Pílula**.
+- **Alinhamento** -- **Padrão**, **Esquerda**, **Centro** ou **Direita** dentro da coluna.
+- **Escolher ícone** -- adiciona um ícone ao lado do rótulo, pelo seletor de ícones; **Sem ícone** o remove.
 - **Abrir em nova aba**.
 - **Largura total** -- estica o botão por toda a sua coluna.
+- **Segundo botão (opcional)** -- um **Texto** e uma **URL** para um segundo botão exibido ao lado do primeiro, com a mesma cor e forma. Assim que você preencher um dos dois, também pode escolher a **Variante** própria dele (**Contorno** por padrão), o **Escolher ícone** e **Abrir em nova aba**. Deixe os dois em branco para um único botão.
 
 ## Mídia
 
@@ -372,6 +378,10 @@ Você também pode arrastar as margens e os preenchimentos de um elemento direta
 - **Velocidade ao aparecer** -- **Lenta**, **Normal** ou **Rápida**.
 
 Clique em **Atualizar** no formulário de animação para aplicá-la, depois em **Salvar** o elemento.
+
+## Grupo Avançado {#advanced-group}
+
+Cada elemento tem um grupo **Avançado** com um único campo, **Classe CSS**: nomes de classe separados por espaço, adicionados ao elemento no seu site. Escreva as regras correspondentes em **CSS personalizado**, em [Aparência](./appearance.md#custom-css-and-javascript), para estilizar esse elemento, ou vários elementos que compartilham uma classe, de maneiras que o grupo **Estilo** não oferece. Seções têm o mesmo campo **Classe CSS** (veja [Estilos de seção](./page-editor.md#section-styles)).
 
 ## Artigos relacionados
 

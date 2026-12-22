@@ -28,6 +28,7 @@ I-click ang isang elemento para piliin ito: may lilitaw na floating toolbar sa i
 - **Content** -- ang sarili ng mga field ng elemento, nakalista sa ibaba para sa bawat elemento.
 - **Style** -- mga override ng espasyo, laki, border, kulay, at font para sa elemento (tingnan ang [Style group](#style-group)).
 - **Animation** -- isang epektong tumatakbo kapag pumasok ang elemento sa view habang nag-i-scroll (tingnan ang [Animation group](#animation-group)).
+- **Advanced** -- isang kahon na **CSS class** (tingnan ang [Advanced group](#advanced-group)).
 
 I-click ang **Save** sa ibaba ng panel para panatilihin ang mga pagbabago, o **Cancel** para itapon ang mga ito. Inaalis ng **Delete** ang elemento; ang link na **Duplicate** sa header ng panel ay gumagawa ng kopya nito kaagad pagkatapos nito. Kung pipili ka ng ibang elemento habang may hindi pa nase-save na pagbabago ang panel, magtatanong ang editor ng **Discard changes?** -- piliin ang **Keep editing** o **Discard**.
 
@@ -43,8 +44,9 @@ Inaayos ng panel na **Add Elements** ang mga elemento sa mga tab: **Common** (mg
 
 Hinahati ang seksyon sa magkatabing column. Maglagay ng ibang elemento sa bawat column.
 
-- **Common Options** -- **Halves** (dalawang pantay na column), **Thirds**, **Quarters**, o **Custom**.
+- **Common Options** -- **Halves** (dalawang pantay na column), **Thirds**, **Quarters**, **Fifths** (limang pantay na column), o **Custom**.
 - **Custom** -- isang talahanayan na may isang row para sa bawat column. Ang **Width** ng bawat column ay nasa ikalabindalawang bahagi ng pahina (**1 - 1/12th** hanggang **12 - Full**). I-click ang **Add Column** o **Remove** para baguhin ang bilang ng column. Dapat kabuuang 12 ang mga lapad; ipinapakita ng talahanayan ang **Total: 12/12** sa berde kapag tama ang mga ito, at hindi mai-save ang row hangga't hindi ito tama.
+- **Make all columns the same width** -- makikita kapag **Custom**. Lagyan ng check ito para gawing pantay ang lapad ng bawat column sa desktop anuman ang lapad na pinili mo, na kapaki-pakinabang para sa lima o pitong column na hindi mahahati nang pantay ng twelfths.
 - **Preview** -- isang kulay na bar na nagpapakita ng magiging lapad ng mga column.
 - **Show Mobile Sizes** -- binubuksan ang talahanayang **Customize Mobile Layout**, na may **Mobile Width** para sa bawat column (**12 - whole** bilang default, kaya nagsasalansan ang mga column sa telepono). Hindi kailangang maging 12 ang kabuuan ng mga mobile width; halimbawa, ang dalawang column na itinakda sa 6 ay magkatabi sa telepono.
 - **Show Mobile Order** -- binubuksan ang talahanayang **Customize Mobile Order**, kung saan binibigyan mo ang bawat column ng posisyong **Mobile Order**, kaya halimbawa ay nasa itaas ng teksto nito ang column ng larawan sa telepono kahit nasa kanan ito sa desktop.
@@ -172,10 +174,14 @@ Isang call-to-action button.
 
 - **Text** -- ang label ng button. Nagbababala ang accessibility checker kapag may URL ang button pero walang teksto.
 - **URL** -- kung saan ito pupunta (isang path ng pahina gaya ng `/visit` o isang buong address).
-- **Variant** -- **Contained** (solid) o **Outlined**.
+- **Variant** -- **Contained** (solid), **Outlined**, o **Text only** (walang background o border).
 - **Color** -- **Primary**, **Secondary**, **Error**, **Warning**, **Info**, o **Success**, mula sa [semantic colors ng iyong palette](./appearance.md#color-palette).
+- **Shape** -- **Theme default**, **Square**, **Rounded**, o **Pill**.
+- **Alignment** -- **Default**, **Left**, **Center**, o **Right** sa loob ng column.
+- **Choose icon** -- magdagdag ng icon sa tabi ng label mula sa icon picker; inaalis ito ng **No icon**.
 - **Open in new tab**.
 - **Full Width** -- iunat ang button sa buong column nito.
+- **Second button (optional)** -- isang **Text** at **URL** para sa pangalawang button na ipinapakita sa tabi ng una, na may parehong kulay at shape. Kapag napunan mo ang alinman sa dalawa, maaari mo na ring piliin ang sarili nitong **Variant** (**Outlined** bilang default), **Choose icon**, at **Open in new tab**. Iwanang blangko ang dalawa para sa iisang button.
 
 ## Media {#media}
 
@@ -372,6 +378,10 @@ Maaari mo ring i-drag nang direkta sa pahina ang margin at padding ng isang elem
 - **On Show Speed** -- **Slow**, **Normal**, o **Fast**.
 
 I-click ang **Update** sa form ng animation para ilapat ito, pagkatapos **Save** ang elemento.
+
+## Advanced Group {#advanced-group}
+
+Bawat elemento ay may grupong **Advanced** na may isang field, ang **CSS class**: mga pangalan ng class na pinaghihiwalay ng espasyo at idinadagdag sa elemento sa iyong site. Isulat ang mga kaukulang rule sa **Custom CSS** sa ilalim ng [Appearance](./appearance.md#custom-css-and-javascript) para i-istilo ang elementong iyon, o ilang elementong may parehong class, sa mga paraang hindi iniaalok ng grupong **Style**. May parehong field na **CSS class** ang mga seksyon (tingnan ang [Section Styles](./page-editor.md#section-styles)).
 
 ## Mga Kaugnay na Artikulo {#related-articles}
 

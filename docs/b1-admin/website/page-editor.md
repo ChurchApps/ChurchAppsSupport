@@ -173,11 +173,12 @@ The shortcuts are ignored while you are typing in a text box, so they will not i
 Click a section (or its **Section settings** button) to open the **Edit Section** panel. You can set:
 
 - **ID** -- an optional anchor name for the section, such as `staff`. Visitors can then jump straight to it with a link like `/about#staff`, and a navigation link can point at it the same way.
+- **CSS class** -- optional space-separated class names for the section, which you can style in **Custom CSS** under [Appearance](./appearance.md#custom-css-and-javascript).
 - **Current Colors** -- a sample shows the section's current background and text colors. On the **Suggested** tab, click one of the combinations built from your [palette](./appearance.md#color-palette); only pairings with enough contrast are offered, and a matching link color is chosen for you. On the **Custom** tab, set the **Background Type** -- **Color** (a color picker, a row of grays, your palette swatches, or a typed value in **Background**), **Image** (**Select photo** from your gallery), or **Youtube Video** (enter the **Youtube ID**) -- and pick the **Heading Color**, **Text Color**, and **Link Color** from your palette swatches. With an image background, click the picture to set its **Focal Point** (the part kept in view when the image is cropped), and use **Background Opacity** (0 to 1) and **Overlay Color** to tint the image so text stays readable.
 - **Visibility** -- **Hide on desktop** or **Hide on mobile**.
 - **Styles** -- per-section border, color, font, height, line height, margin, padding, and width overrides for **All**, **Desktop Only**, or **Mobile Only** (see [Styles for One Section or Element](#styles-for-one-section-or-element)).
 - **Animations** -- an **On Show Animation** and **On Show Speed** for when the section scrolls into view (the same choices as for elements; see the [Animation group](./element-reference.md#animation-group)).
-- **Shape Dividers** -- a **Top Divider** and **Bottom Divider**. Choose a **Shape** (**None**, **Wave**, **Waves**, **Slant**, **Curve**, **Triangle**, or **Peaks**), then its **Color**, **Height** in pixels (default 60), and **Flip Horizontally** to mirror it.
+- **Shape Dividers** -- a **Top Divider** and **Bottom Divider**. Choose a **Shape** (**None**, **Wave**, **Waves**, **Slant**, **Curve**, **Triangle**, or **Peaks**), then its **Color**, a **Style** of **Filled shape** (the default, a solid band) or **Lines** (the shape's edge drawn as thin lines, with an **Accent line color** for the last line), its **Height** in pixels (default 60), and **Flip Horizontally** to mirror it.
 
 Click **Save** to apply your changes, or **Cancel** to discard them. The panel header also has **Duplicate** (makes a copy of the section below it) and **Convert To**, which copies the section into a new [reusable section block](./blocks.md) after you give the block a name. **Delete** removes the section and everything in it.
 
@@ -185,7 +186,7 @@ A section that is a placed [section block](./blocks.md) shows only a **Block** l
 
 ### Element Settings
 
-Click any element to open its **Edit Element** panel. Most elements have three groups -- **Content** (the element's own fields), **Style** (spacing, size, border, color, and font overrides), and **Animation** -- plus **Hide on desktop** and **Hide on mobile** switches at the top. Click **Save** to keep your changes. Every element's **Content** fields are listed in the [Element Reference](./element-reference.md).
+Click any element to open its **Edit Element** panel. Most elements have three groups -- **Content** (the element's own fields), **Style** (spacing, size, border, color, and font overrides), and **Animation** -- plus an **Advanced** group with a **CSS class** box, and **Hide on desktop** and **Hide on mobile** switches at the top. Click **Save** to keep your changes. Every element's **Content** fields are listed in the [Element Reference](./element-reference.md).
 
 ### Styles for One Section or Element {#styles-for-one-section-or-element}
 

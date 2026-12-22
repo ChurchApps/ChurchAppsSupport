@@ -102,7 +102,7 @@ Style Settings 패널에서 **Site Footer**(사이트 바닥글)를 클릭하면
 ## 사용자 지정 CSS와 JavaScript {#custom-css-and-javascript}
 
 1. Style Settings 패널에서 **CSS & Javascript**(CSS 및 자바스크립트)를 클릭하세요.
-2. 고급 맞춤 설정을 위해 기본 스타일을 덮어쓰는 **Custom CSS**(사용자 지정 CSS)를 추가하세요.
+2. 고급 맞춤 설정을 위해 기본 스타일을 덮어쓰는 **Custom CSS**(사용자 지정 CSS)를 추가하세요. 특정 섹션이나 요소만 바꾸려면 [페이지 편집기](./page-editor.md#section-styles)에서 해당 섹션이나 요소에 **CSS class**(CSS 클래스)를 지정하고, 여기에 그 클래스에 대한 규칙을 작성하세요.
 3. 추적 코드나 기타 스크립트를 위해 **Custom HTML**(사용자 지정 HTML)을 추가하세요. 이 스크립트는 교회의 회원 앱에서도 로드됩니다. 예를 들어 여기에 Logos RefTagger를 추가하면, 앱에서 열리는 [뉴스](/docs/b1-church/content/news) 글의 성경 구절에도 태그가 붙습니다.
 4. 바로 쓸 수 있는 코드 조각은 **Common CSS Examples**(일반 CSS 예시)와 **Common JavaScript Examples**(일반 자바스크립트 예시) 섹션을 활용한 다음 **Save Changes**(변경 사항 저장)를 클릭하세요.
 

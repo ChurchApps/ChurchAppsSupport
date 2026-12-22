@@ -28,6 +28,7 @@ Fai clic su un elemento per selezionarlo: sopra di esso compare una barra degli 
 - **Contenuto** -- i campi propri dell'elemento, elencati qui sotto per ciascuno.
 - **Stile** -- sostituzioni per l'elemento di spaziatura, dimensione, bordo, colore e carattere (vedi [Gruppo Stile](#style-group)).
 - **Animazione** -- un effetto che si attiva quando l'elemento scorre nella vista (vedi [Gruppo Animazione](#animation-group)).
+- **Avanzate** -- una casella **Classe CSS** (vedi [Gruppo Avanzate](#advanced-group)).
 
 Fai clic su **Salva** in fondo al pannello per mantenere le modifiche, oppure su **Annulla** per scartarle. **Elimina** rimuove l'elemento; il collegamento **Duplica** nell'intestazione del pannello ne crea una copia subito dopo. Se fai clic su un altro elemento mentre il pannello ha modifiche non salvate, l'editor chiede **Scartare le modifiche?** -- scegli **Continua a modificare** oppure **Scarta**.
 
@@ -43,8 +44,9 @@ Il pannello **Aggiungi elementi** raggruppa gli elementi in schede: **Comuni** (
 
 Divide una sezione in colonne affiancate. Inserisci altri elementi in ciascuna colonna.
 
-- **Opzioni comuni** -- **Metà** (due colonne uguali), **Terzi**, **Quarti** oppure **Personalizzato**.
+- **Opzioni comuni** -- **Metà** (due colonne uguali), **Terzi**, **Quarti**, **Quinti** (cinque colonne uguali) oppure **Personalizzato**.
 - **Personalizzato** -- una tabella con una riga per colonna. La **Larghezza** di ogni colonna è in dodicesimi della pagina (da **1 - 1/12** a **12 - Intera**). Fai clic su **Aggiungi colonna** o **Rimuovi** per cambiare il numero di colonne. Le larghezze devono sommare 12; la tabella mostra **Totale: 12/12** in verde quando è così, e la riga non può essere salvata finché non lo è.
+- **Rendi uguali tutte le colonne** -- visibile con **Personalizzato**. Spuntala per disegnare ogni colonna alla stessa larghezza su desktop, qualunque larghezza tu abbia scelto; è utile per cinque o sette colonne che i dodicesimi non riescono a dividere in parti uguali.
 - **Anteprima** -- una barra colorata che mostra le larghezze risultanti delle colonne.
 - **Mostra dimensioni mobile** -- apre la tabella **Personalizza layout mobile**, con una **Larghezza mobile** per ogni colonna (**12 - Intera** per impostazione predefinita, così le colonne si impilano sui telefoni). Le larghezze mobile non devono sommare 12; ad esempio due colonne impostate a 6 stanno affiancate anche su un telefono.
 - **Mostra ordine mobile** -- apre la tabella **Personalizza ordine mobile**, dove assegni a ogni colonna la posizione **Ordine mobile**, così ad esempio una colonna con una foto compare sopra il suo testo sui telefoni anche se a destra su desktop.
@@ -172,10 +174,14 @@ Un pulsante di invito all'azione.
 
 - **Testo** -- l'etichetta del pulsante. Il controllo di accessibilità avvisa se il pulsante ha un URL ma nessun testo.
 - **URL** -- dove porta (un percorso della pagina come `/visit` oppure un indirizzo completo).
-- **Variante** -- **Pieno** (a tinta unita) oppure **Contorno**.
+- **Variante** -- **Pieno** (a tinta unita), **Contorno** oppure **Solo testo** (senza sfondo né bordo).
 - **Colore** -- **Primario**, **Secondario**, **Errore**, **Avviso**, **Info** oppure **Successo**, scelti dai [colori semantici della tua tavolozza](./appearance.md#color-palette).
+- **Forma** -- **Predefinita del tema**, **Quadrata**, **Arrotondata** oppure **Pillola**.
+- **Allineamento** -- **Predefinito**, **Sinistra**, **Centro** oppure **Destra** all'interno della colonna.
+- **Scegli icona** -- aggiungi un'icona accanto all'etichetta dal selettore icone; **Nessuna icona** la rimuove.
 - **Apri in una nuova scheda**.
 - **Larghezza piena** -- estende il pulsante su tutta la sua colonna.
+- **Secondo pulsante (facoltativo)** -- un **Testo** e un **URL** per un secondo pulsante mostrato accanto al primo, con lo stesso colore e la stessa forma. Appena compili uno dei due, puoi scegliere anche la sua **Variante** (**Contorno** per impostazione predefinita), **Scegli icona** e **Apri in una nuova scheda**. Lascia entrambi vuoti per un pulsante singolo.
 
 ## Multimediale {#media}
 
@@ -372,6 +378,10 @@ Puoi anche trascinare direttamente nella pagina i margini e i padding di un elem
 - **Velocità alla comparsa** -- **Lenta**, **Normale** oppure **Veloce**.
 
 Fai clic su **Aggiorna** nel modulo dell'animazione per applicarla, poi su **Salva** l'elemento.
+
+## Gruppo Avanzate {#advanced-group}
+
+Ogni elemento ha un gruppo **Avanzate** con un solo campo, **Classe CSS**: nomi di classe separati da spazi aggiunti all'elemento sul tuo sito. Scrivi le regole corrispondenti in **CSS personalizzato** nella sezione [Aspetto](./appearance.md#custom-css-and-javascript) per dare uno stile a quell'elemento, o a più elementi che condividono una classe, in modi che il gruppo **Stile** non offre. Anche le sezioni hanno il campo **Classe CSS** (vedi [Stili delle sezioni](./page-editor.md#section-styles)).
 
 ## Articoli correlati {#related-articles}
 

@@ -173,11 +173,12 @@ Os atalhos são ignorados enquanto você digita em uma caixa de texto, então n�
 Clique em uma seção (ou no botão **Configurações da seção**) para abrir o painel **Editar seção**. Você pode definir:
 
 - **ID** -- um nome de âncora opcional para a seção, como `equipe`. Os visitantes podem então ir diretamente até ela com um link como `/sobre#equipe`, e um link de navegação pode apontar para ela da mesma forma.
+- **Classe CSS** -- nomes de classe opcionais separados por espaço para a seção, que você pode estilizar em **CSS personalizado**, em [Aparência](./appearance.md#custom-css-and-javascript).
 - **Cores atuais** -- uma amostra mostra as cores de fundo e de texto atuais da seção. Na aba **Sugeridas**, clique em uma das combinações criadas a partir da sua [paleta](./appearance.md#color-palette); só são oferecidos pares com contraste suficiente, e uma cor de link correspondente é escolhida para você. Na aba **Personalizada**, defina o **Tipo de fundo** -- **Cor** (um seletor de cor, uma linha de cinzas, as amostras da sua paleta ou um valor digitado em **Fundo**), **Imagem** (**Selecionar foto** da sua galeria) ou **Vídeo do YouTube** (informe o **ID do YouTube**) -- e escolha a **Cor do título**, a **Cor do texto** e a **Cor do link** nas amostras da sua paleta. Com fundo de imagem, clique na figura para definir o **Ponto focal** (a parte mantida à vista quando a imagem é recortada), e use a **Opacidade do fundo** (de 0 a 1) e a **Cor da sobreposição** para tingir a imagem, de modo que o texto continue legível.
 - **Visibilidade** -- **Ocultar no computador** ou **Ocultar no celular**.
 - **Estilos** -- ajustes por seção de borda, cor, fonte, altura, altura da linha, margem, preenchimento e largura, para **Todos**, **Somente computador** ou **Somente celular** (veja [Estilos de uma seção ou elemento](#styles-for-one-section-or-element)).
 - **Animações** -- um **Animação ao aparecer** e uma **Velocidade ao aparecer** para quando a seção rola para a tela (as mesmas opções dos elementos; veja o [grupo Animação](./element-reference.md#animation-group)).
-- **Divisores de forma** -- um **Divisor superior** e um **Divisor inferior**. Escolha uma **Forma** (**Nenhuma**, **Onda**, **Ondas**, **Inclinada**, **Curva**, **Triângulo** ou **Picos**), depois a **Cor**, a **Altura** em pixels (padrão 60) e **Inverter horizontalmente** para espelhá-la.
+- **Divisores de forma** -- um **Divisor superior** e um **Divisor inferior**. Escolha uma **Forma** (**Nenhuma**, **Onda**, **Ondas**, **Inclinada**, **Curva**, **Triângulo** ou **Picos**), depois a **Cor**, um **Estilo** de **Forma preenchida** (o padrão, uma faixa sólida) ou **Linhas** (a borda da forma desenhada como linhas finas, com uma **Cor da linha de destaque** para a última linha), a **Altura** em pixels (padrão 60) e **Inverter horizontalmente** para espelhá-la.
 
 Clique em **Salvar** para aplicar as alterações, ou em **Cancelar** para descartá-las. O cabeçalho do painel também tem **Duplicar** (cria uma cópia da seção abaixo dela) e **Converter em**, que copia a seção para um novo [bloco de seção reutilizável](./blocks.md) depois que você dá um nome ao bloco. **Excluir** remove a seção e tudo o que há nela.
 
@@ -185,7 +186,7 @@ Uma seção que é um [bloco de seção](./blocks.md) colocado na página mostra
 
 ### Configurações do elemento {#element-settings}
 
-Clique em qualquer elemento para abrir o painel **Editar elemento**. A maioria dos elementos tem três grupos -- **Conteúdo** (os campos próprios do elemento), **Estilo** (ajustes de espaçamento, tamanho, borda, cor e fonte) e **Animação** -- além das chaves **Ocultar no computador** e **Ocultar no celular** no topo. Clique em **Salvar** para manter as alterações. Os campos de **Conteúdo** de cada elemento estão listados na [Referência de elementos](./element-reference.md).
+Clique em qualquer elemento para abrir o painel **Editar elemento**. A maioria dos elementos tem três grupos -- **Conteúdo** (os campos próprios do elemento), **Estilo** (ajustes de espaçamento, tamanho, borda, cor e fonte) e **Animação** -- além de um grupo **Avançado**, com uma caixa **Classe CSS**, e das chaves **Ocultar no computador** e **Ocultar no celular** no topo. Clique em **Salvar** para manter as alterações. Os campos de **Conteúdo** de cada elemento estão listados na [Referência de elementos](./element-reference.md).
 
 ### Estilos de uma seção ou elemento {#styles-for-one-section-or-element}
 
