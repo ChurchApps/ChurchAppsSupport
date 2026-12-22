@@ -41,7 +41,7 @@ The Mobile menu also holds **App Theme**, **Member portal**, **B1 CheckIn**, **L
 2. Fill in the tab details:
    - **Tab Name** -- The label that appears on the tab (for example, "Sermons" or "Give").
    - **Icon** -- Click the icon button at the end of the **Tab Name** box (labelled **Change**) to open the icon picker and choose an icon. A new tab starts with a link icon; pick a different one if you like.
-   - **Image** -- Click **Select Image** (or **Change Image**) to give the tab a photo. Tabs with a photo appear as photo tiles on the app's Home screen -- see [Home Screen Tiles](#home-screen-tiles). To take a photo off, click **Remove Image** and save; the tab then appears as a plain tab, not a Home tile.
+   - **Image** -- Click **Select Image** (or **Change Image**) to give the tab a photo. The photo is cropped to 16:9 when you pick it and saved at up to 1280 × 720 pixels, so start with a picture at least that size and keep words and logos away from the edges. Tabs with a photo appear as photo tiles on the app's Home screen -- see [Home Screen Tiles](#home-screen-tiles). To take a photo off, click **Remove Image** and save; the tab then appears as a plain tab, not a Home tile.
    - **Tab Type** -- **Bible**, **Live Stream**, **Verse of the Day**, **Sermons**, **Check-in**, **Donation**, **Member Directory**, **My Groups**, **Volunteer Opportunities**, **Serving Plans**, **Songs**, **Registrations**, **Requests**, **External URL**, **Internal Page**, or **Folder**. **Songs** opens a searchable list of every song in your library (from **Serving > Songs**); tapping a key shows its lyrics and chords, files and audio, the same view a plan opens (see [Song Library](/docs/b1-church/plans/songs) for what members see). **Registrations** opens the member's event registrations; **Requests** opens My Requests, where a member can request an event and see the status of past requests. Set Visibility to Logged-in Users or Members & Staff for these, since they need a signed-in member. For **Songs**, choose Serving Team Members or Specific Groups (such as your worship team) to limit who sees the song library.
    - **URL** -- Shown for **External URL** tabs: the web address the tab opens.
    - **Page** -- Shown for **Internal Page** tabs: pick one of your website's pages.
@@ -138,6 +138,8 @@ Click **Save** to apply. Requests themselves are reviewed under [Calendar Approv
 ### Home Screen Tiles {#home-screen-tiles}
 
 Tabs that have a photo (see **Image** under [Adding a New Tab](#adding-a-new-tab)) appear on the app's [Home screen](/docs/b1-church/getting-started/navigating#home) as photo tiles, in a section headed with your church's name. This includes a Verse of the Day tab, if you give it a photo. Photo tabs still appear in the tab bar as well.
+
+On phones, the grid layouts and the photo tabs inside a folder show the whole 16:9 photo, just as the preview in B1 Admin does. The scrolling layouts use slightly narrower tiles, so a little is trimmed from the left and right. Tabs shown in a list have a small square thumbnail from the middle of the photo.
 
 The **Home screen tiles** setting on the same Member portal page (`/mobile/b1-mobile`) controls how those tiles are laid out. Pick a **Layout**:
 
