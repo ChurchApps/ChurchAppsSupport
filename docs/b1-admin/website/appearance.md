@@ -103,7 +103,7 @@ The **Redirects & analytics** card (below the Style Settings) holds two unrelate
 
 1. Click **CSS & Javascript** in the Style Settings panel.
 2. Add **Custom CSS** to override default styles for advanced customization.
-3. Add **Custom HTML** for tracking codes or other scripts. These scripts also load in your church's member app. For example, if you add Logos RefTagger here, Bible references in [News](/docs/b1-church/content/news) posts opened in the app are tagged too.
+3. Add **Custom HTML** for tracking codes or other scripts. These scripts also load in your church's member app, unless you have saved separate scripts for the app under [App JavaScript](../settings/mobile-app.md). For example, if you add Logos RefTagger here, Bible references in [News](/docs/b1-church/content/news) posts opened in the app are tagged too.
 4. Use the **Common CSS Examples** and **Common JavaScript Examples** sections for ready-made snippets, then click **Save Changes**.
 
 :::warning
