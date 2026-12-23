@@ -59,7 +59,7 @@ Within a section the **actions** run in order. The provider assigns each action 
 - **Say** -- Script or talking points to read aloud, shown as speech bubbles.
 - **Do** -- Physical instructions or activities to perform, shown as a checklist.
 - **Note** -- Background information or tips for the volunteer, not read aloud.
-- **Play** -- A video or slide. It shows a thumbnail, the running time when known, and a title. Click it to preview: videos open in a **Preview Video** window, and images open in a **Slide Preview** window. Click **Close** to return to the lesson. Other kinds of files open directly in the browser, and a play action whose file is missing shows its title as plain text.
+- **Play** -- A video or slide. It shows a thumbnail, the running time when known, and a title. Click it to preview: videos open in a **Preview Video** window, and images open in a **Slide Preview** window. A set of slides shows how many it has, and its preview steps through all of them. Click **Close** to return to the lesson. Other kinds of files open directly in the browser, and a play action whose file is missing shows its title as plain text.
 
 A lesson with a single section that is just one video or slide (plus any notes or script) shows that media larger, so it stands out.
 

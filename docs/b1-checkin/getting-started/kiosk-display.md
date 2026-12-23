@@ -69,7 +69,7 @@ The kiosk downloads the logo, colors, background, and idle screen settings when 
 
 The kiosk displays its screens in the **tablet's language**. There is no language setting inside the app; change it in the tablet's system settings and reopen the app.
 
-Supported languages are Chinese, English, Filipino (Tagalog), French, German, Hindi, Italian, Korean, Norwegian, Portuguese, Russian, and Spanish. A tablet set to any other language shows English.
+Supported languages are Chinese, Czech, Dutch, English, Filipino (Tagalog), French, German, Hindi, Italian, Korean, Norwegian, Portuguese, Russian, Spanish, Swazi, and Swedish. A tablet set to any other language shows English.
 
 A few things to know:
 

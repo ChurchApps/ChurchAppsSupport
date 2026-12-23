@@ -79,7 +79,7 @@ Exports from the song page use the song's original key and default section order
 
 ## Adding WorshipCommons Songs to B1
 
-If your church plans services in B1 Admin, you don't need to download anything. Sunday-ready songs from WorshipCommons appear in B1 Admin's song search under **WorshipCommons — free**. Click one to add it to your song library, linked back to its WorshipCommons page.
+If your church plans services in B1 Admin, you don't need to download anything. Published WorshipCommons songs appear in B1 Admin's song search under **WorshipCommons — free**. Click one to add it to your song library with its words and chords, linked back to its WorshipCommons page.
 
 See [Songs in B1 Admin](../b1-admin/serving/songs.md#free-songs-from-worshipcommons) for the steps.
 

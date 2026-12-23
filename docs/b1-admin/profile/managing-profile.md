@@ -21,7 +21,7 @@ The Profile page lets you edit your personal account settings. Your profile is s
 
 ## Opening Your Profile
 
-Click your profile picture in the top right corner of B1 Admin and choose **Edit Profile**. The Profile page has your name and email on the left and the **Linked Accounts**, **Two-Factor Sign-In**, and **Account Deletion** sections on the right. When your browser can install B1 Admin as an app, an **Install B1Admin** button appears above **Linked Accounts** (see [Installing B1 Admin as an App](../introduction.md#installing-b1-admin)).
+Click your profile picture in the top right corner of B1 Admin and choose **Edit Profile**. The Profile page has your name and email on the left and the **Linked Accounts**, **Two-Factor Sign-In**, and **Account Deletion** sections on the right. When your browser can install B1 Admin as an app, an **Install B1Admin** button appears above **Linked Accounts** (see [Installing B1 Admin as an App](../introduction.md#installing-b1-admin)). Where your device supports it, a **Notifications on this device** section has a **Push notifications** switch (see [Push Notifications on This Device](../notifications.md#push-notifications)).
 
 ## Profile Information
 

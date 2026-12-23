@@ -31,7 +31,7 @@ If someone is visiting your family and needs to check in with your household, yo
 The guest is added to your household and you are returned to the household review screen. The new guest appears in your member list alongside your other family members, with their check-in type already set to **Guest** so they count toward any guest capacity on the room and print as a guest on labels designed to show the check-in type. If saving fails, the form shows **Couldn't add the guest. Please try again.**
 
 :::info
-If the guest's name matches someone already in the system who is not a member, the app will link to that existing record instead of creating a duplicate. This helps keep your church database clean. The email is only saved on a new record; an existing record is not changed.
+If the guest's full name matches someone who is already in the household you are checking in and is not a member, the app uses that existing record instead of creating a duplicate. Otherwise it creates a new guest, even if someone in another family has the same name. The email is only saved on a new record; an existing record is not changed.
 :::
 
 ## After Adding a Guest

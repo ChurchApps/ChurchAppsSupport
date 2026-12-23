@@ -38,7 +38,7 @@ When your church enables registration for an event, you can sign up through a si
 6. Click **Continue**. If you are logged in and already registered for this event, you'll see "You're already registered for this event." instead; check [My Registrations](./my-registrations.md) to see or change your registration.
 
 :::info
-If the event has a capacity limit, a progress bar shows how many spots remain. If the event is full and your church has enabled a waitlist, you can still complete the signup to join the waitlist — see [Joining a Waitlist](#joining-a-waitlist) below.
+If the event has a capacity limit, a progress bar shows how many spots remain. Each person takes one spot. If your group is bigger than the spots left, remove someone to continue; when the event has a waitlist, your whole group joins it together. If the event is full and your church has enabled a waitlist, you can still complete the signup to join the waitlist — see [Joining a Waitlist](#joining-a-waitlist) below.
 :::
 
 ## Step 2: Add Family Members

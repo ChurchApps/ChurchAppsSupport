@@ -88,12 +88,16 @@ Your message is delivered as an app notification to every other member of the gr
 You can send formatted emails to all members of a group:
 
 1. From the group detail page, click the **Email** button on the left side of the page.
-2. The Send Email dialog opens, showing how many members will receive the email and how many have no email address on file.
+2. The Send Email dialog opens, showing how many members will receive the email, how many have no email address on file, and how many have unsubscribed from group email and will be skipped.
 3. Optionally pick a saved email from **Load Template (optional)**, or compose a message from scratch. Click **Manage Templates** to create or edit templates.
 4. Enter a **Subject**. You can insert merge fields by clicking the field chips: **First Name** (`{{firstName}}`), **Last Name** (`{{lastName}}`), **Display Name** (`{{displayName}}`), **Email** (`{{email}}`), **Church Name** (`{{churchName}}`), and **Group Name** (`{{groupName}}`), which is filled in with the group's name.
 5. Compose the **email body** using the formatting editor. The same merge fields are available here. Click the **Preview** tab to check the message before sending.
 6. Click **Send Email**.
-7. A summary shows how many emails were sent successfully and how many members were skipped (no email on file).
+7. A summary shows how many emails were sent successfully and how many members were skipped (no email on file or unsubscribed).
+
+:::info
+Messages to a large group are sent in the background. The window shows how many are left, and you can close it; the rest go out on their own.
+:::
 
 :::tip
 Create reusable email templates for recurring communications like weekly updates, event announcements, or prayer requests. Templates save time and ensure consistent messaging.

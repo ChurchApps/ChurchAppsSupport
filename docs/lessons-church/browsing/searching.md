@@ -21,14 +21,14 @@ When you know what topic you want to teach but are not sure which program or stu
 ## How to Search
 
 1. On the home page, type in the **Search lessons and studies** box and click **Search**. On other pages, click the search icon in the header to open the **Search...** box.
-2. Type a keyword or phrase (for example, "forgiveness," "David and Goliath," or "prayer"). In the header box, up to eight matching results appear in a list below the box as you type -- click one to go straight to it.
-3. Press **Enter** (or click **View all results** in the header box) to open the full search results page.
+2. Type a keyword or phrase (for example, "forgiveness," "David and Goliath," or "prayer"). In the header box, up to eight matching results appear in a list below the box as you type -- click one, or use the arrow keys and **Enter**, to go straight to it.
+3. Press **Enter** without choosing a suggestion to open the full search results page.
 
 To browse one age group without a keyword, click an age link under the home page search box.
 
 ## How Search Works
 
-Search looks through the names, descriptions, categories, and age groups of every program, study, and lesson in the Lessons.church library. It also matches the start of a word, so "bapt" finds "baptism." Matches in a name count the most, and programs and studies rank slightly ahead of individual lessons. Content from external providers is not included in search results.
+Search looks through the names, descriptions, categories, and age groups of every program, study, and lesson in the Lessons.church library. Every word you type has to match, apart from small words such as "the" and "of." You can search for a verse, such as "John 3:16." It also matches the start of a word, so "bapt" finds "baptism." Exact phrases come first and whole words rank above partial ones. Matches in a name count the most, and programs and studies rank slightly ahead of individual lessons. Content from external providers is not included in search results.
 
 If your search includes an age group's name (for example, "preschool prayer"), only that age group's results are shown.
 
@@ -56,7 +56,7 @@ Search is most useful when:
 - You are not yet familiar with the available programs and want a quick way to explore what is offered.
 
 :::tip
-Results that match more of your words rank higher. If the result you want is buried, add another specific word. For example, "Good Samaritan" moves the lessons about that parable to the top.
+If you get too many results, add another specific word. If you get none, take one away. For example, "Good Samaritan" puts the lessons about that parable at the top.
 :::
 
 If you already know which program you want, browsing by program is usually faster. See [Programs and Studies](./programs-and-studies.md) for details on navigating the content hierarchy.

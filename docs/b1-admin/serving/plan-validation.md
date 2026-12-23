@@ -17,6 +17,7 @@ B1 Admin automatically checks your plans for problems before Sunday — unfilled
 - Create a [service plan](./plans.md) and assign volunteers to positions
 - Add [service times](./plans.md) to the plan so conflict detection can check for overlaps
 - Make sure volunteers have the [B1 App installed](../../b1-church/getting-started/installing-pwa.md) to receive push notifications
+- To send notifications, your role needs the **Messaging** > **Admin** permission (see [Roles & Permissions](../settings/roles-permissions.md))
 
 </div>
 
@@ -61,7 +62,7 @@ Once your plan is set, you can notify all assigned volunteers at once directly f
 4. Volunteers receive a notification on their phone letting them know they have been scheduled and prompting them to confirm their assignment
 
 :::info
-Only volunteers who have not yet been notified will be included. If you add someone to the plan later, the link will reappear so you can notify the new addition without re-notifying the rest of the team.
+Only volunteers who have not yet been notified will be included. If you add someone to the plan later, the link will reappear so you can notify the new addition without re-notifying the rest of the team. If B1 can't send to someone, the panel names them ("Could not notify...") and they stay on the list so you can try again.
 :::
 
 ### Publishing a Penciled-In Plan

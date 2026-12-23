@@ -28,7 +28,7 @@ A study is a series of related lessons within a program. For example, a four-wee
    - **Live** -- **No** hides the study from the public site; **Yes** publishes it.
    - **Order** -- A number controlling where the study appears among the program's studies on the public page.
    - **Study Name** -- Required (e.g., "The Good Samaritan").
-   - **URL Slug** -- Type a slug (e.g., "the-good-samaritan") and click **Check**. The slug is cleaned up and the full study address is shown. You must check the slug before saving; to change it later click the pencil icon beside it.
+   - **URL Slug** -- Type a slug (e.g., "the-good-samaritan") and click **Check**. The slug is cleaned up and the full study address is shown. You must check the slug before saving; to change it later click the pencil icon beside it. If another study already uses the slug, a warning names it; change the slug, or press **Save** again to keep it.
    - **One-Line Description** -- The short summary shown on study cards.
    - **Description** -- The full description shown above the lessons on the study page. Markdown is supported.
    - **Video Embed URL** -- Optional trailer embed address.

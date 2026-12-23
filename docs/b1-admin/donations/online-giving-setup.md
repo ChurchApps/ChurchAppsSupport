@@ -69,7 +69,7 @@ Donors on the public giving page can check **Give anonymously**. An anonymous gi
 
 When a recurring gift on Stripe or Kingdom Funding fails (an expired or declined card, for example), the failed charge appears under **Donations > Failed Gifts** with the donor, amount, date and the reason the gateway gave. Click **Retry** to attempt the charge again once the donor has updated their payment method.
 
-B1 also emails the donor when the charge fails, and again three and seven days later if it has still not gone through, with a link to update their payment method in B1.church. See [Failed Recurring Gifts](failed-gifts.md) for the page, the emails, and the **Failed events** panel on the Batches page.
+B1 also emails the donor when the charge fails, and again three and seven days later if it has still not gone through, with a link to update their payment method in B1.church. See [Failed Gifts](failed-gifts.md) for the page, the emails, and the **Failed events** panel on the Batches page.
 
 :::info
 If your church set up Stripe before this feature existed, open **Settings** > **Giving**, click edit, and click **Save** once. That refreshes the Stripe webhook so failed charges are reported to B1. On Kingdom Funding, check that the webhook in the Kingdom Funding control panel sends failed transactions too, not only successful ones.
@@ -141,7 +141,7 @@ Stripe sends an email notification each time a donation is received. To change t
 B1 sends its own emails to the donor, from your church's name and with your **Light Background Logo** at the top, so you do not need a separate receipt process for online gifts:
 
 - **Thank You For Donating** -- sent to the email address on the gift as soon as a one-time gift succeeds or a recurring gift is set up. It lists each **Fund** and **Amount**; when the donor covered the processing fee it adds a **Transaction Fee** line and the **Total**. For a recurring gift it also shows the **Interval** and start date and has a "Modify your subscription here!" link to the donor's Giving page in B1.church. Anonymous donors get it too, since they still enter an email.
-- **Your Recurring Donation Needs Attention** and **Your Recurring Donation Was Canceled** -- sent when a recurring charge fails and if Stripe eventually cancels the schedule. See [Failed Recurring Gifts](failed-gifts.md#what-the-donor-receives).
+- **Your Recurring Donation Needs Attention** and **Your Recurring Donation Was Canceled** -- sent when a recurring charge fails and if Stripe eventually cancels the schedule. See [Failed Gifts](failed-gifts.md#what-the-donor-receives).
 
 Gifts you record by hand in a batch send no email; print a [receipt](recording-donations.md#printing-a-receipt-for-one-gift) for those if the donor wants one. To thank donors in your own words, use a **Donation · Created** [workflow](../serving/workflows.md#triggers) with an email template.
 

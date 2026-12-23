@@ -29,7 +29,7 @@ Lessons are the individual teaching sessions within a study. Each lesson represe
    - **Order** -- Position within the study.
    - **Lesson Name** -- Required. The short label, usually "Lesson 1", "Lesson 2", and so on.
    - **Title** -- The descriptive title, such as "Jesus Feeds 5,000". Lesson cards show both.
-   - **URL Slug** -- Type a slug and click **Check** before saving. The full lesson address is shown once checked.
+   - **URL Slug** -- Type a slug and click **Check** before saving. The full lesson address is shown once checked. If another lesson already uses the slug, a warning names it; change the slug, or press **Save** again to keep it.
    - **Description** -- Catalog copy for teachers browsing lessons.church. Shown on the lesson card and under the title on the lesson page.
    - **Parent take-home** -- See below.
    - **Video Embed URL** -- Optional trailer embed address.

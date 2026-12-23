@@ -27,7 +27,7 @@ Programs are the top-level containers for curriculum in Lessons.church. A progra
    - **Program Image** -- Click the image box, click **Upload**, choose a picture, adjust the 16:9 crop, and click **Update**. The cropped image is saved at 1280x720 when you save the program.
    - **Live** -- **No** keeps the program hidden from the public site while you build it; switch to **Yes** to publish.
    - **Program Name** -- Required. The display name (e.g., "Ark Kids").
-   - **URL Slug** -- A URL-friendly identifier (e.g., "ark-kids"). The **Program URL** preview below shows the resulting address.
+   - **URL Slug** -- A URL-friendly identifier (e.g., "ark-kids"). The **Program URL** preview below shows the resulting address. If another program already uses the slug, a warning names it; change the slug, or press **Save** again to keep it.
    - **One-Line Description** -- The short summary shown in listings and on the home page band.
    - **Description** -- The full description shown above the studies on the program page. Markdown is supported.
    - **About Section** -- Information about the provider. It appears under **About** in the sidebar of every lesson in the program.

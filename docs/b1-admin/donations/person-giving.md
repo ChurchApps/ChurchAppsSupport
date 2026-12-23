@@ -80,7 +80,7 @@ The icons on each row depend on your provider:
 - **Pause** / **Resume** -- Stripe only. Pausing stops the charges until you resume; a paused gift is marked **Paused**. Both ask you to confirm.
 - **Cancel** (trash can) -- available for every provider. Confirm "Are you sure you want to cancel this recurring donation?" and the schedule is cancelled at the provider and removed from the list.
 
-Changing, pausing, or cancelling someone else's recurring gift needs **Edit Donations**. Kingdom Funding and Paystack schedules can be cancelled but not edited or paused. A Stripe schedule that Stripe itself cancels after repeated failed charges disappears from this list too; see [Failed Recurring Gifts](failed-gifts.md).
+Changing, pausing, or cancelling someone else's recurring gift needs **Edit Donations**. Kingdom Funding and Paystack schedules can be cancelled but not edited or paused. A Stripe schedule that Stripe itself cancels after repeated failed charges disappears from this list too; see [Failed Gifts](failed-gifts.md).
 
 ## Managing a Donor's Payment Methods
 
@@ -100,6 +100,6 @@ A card or bank account that one of the donor's active recurring gifts is charged
 
 - [Recording Donations](recording-donations.md) -- log cash, check, and in-kind gifts, including **Log a gift** from the person record
 - [Giving Statements](giving-statements.md) -- year-end statements for every donor, and what a statement contains
-- [Failed Recurring Gifts](failed-gifts.md) -- recurring charges the gateway could not collect
+- [Failed Gifts](failed-gifts.md) -- recurring charges the gateway could not collect
 - [Online Giving Setup](online-giving-setup.md) -- connect a provider so members can give online
 - [Donation History in B1.church](../../b1-church/giving/donation-history.md) -- what the donor sees on their own Giving page
