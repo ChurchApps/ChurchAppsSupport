@@ -58,7 +58,7 @@ Az élő közvetítés mellett megjelenő fülek és hivatkozások testreszabás
 ### Fülek hozzáadása
 
 1. Kattintson a **Hozzáadás** gombra, hogy új fület adjon az élő közvetítési oldalhoz.
-2. Válasszon **Hivatkozás típusát**: **Külső URL** egyéni hivatkozáshoz, vagy az előre elkészített **Csevegés** vagy **Imádság** fülek egyikét.
+2. Válasszon **Hivatkozás típusát**: **Külső URL** egyéni hivatkozáshoz, vagy az előre elkészített **Csevegés** fület.
 3. A Csevegés fülnél csak adjon nevet a **Fül szövege** mezőben, és a beállítás kész.
 4. Hivatkozásos fülnél adja meg a fül nevét, válasszon ikont az ikongombra kattintva, majd írja be az URL-t.
 5. A beállított fülek megjelennek az élő közvetítési oldalon, hogy a nézők elérhessék a további forrásokat és interaktív funkciókat.

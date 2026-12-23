@@ -38,7 +38,7 @@ Richten Sie den Livestream-Zeitplan Ihrer Gemeinde ein. Legen Sie wiederkehrende
 
 ### Stream-Einstellungen {#stream-settings}
 
-Die Seite **Einstellungen** unter **Predigten** steuert die **Inhaltsreiter** – die integrierten Reiter **Chat** und **Gebet** sowie Ihre eigenen Links **Externe URL** –, die neben Ihrem Livestream angezeigt werden. Siehe [Stream-Einstellungen](./stream-settings.md).
+Die Seite **Einstellungen** unter **Predigten** steuert die **Inhaltsreiter** – den integrierten Reiter **Chat** sowie Ihre eigenen Links **Externe URL** –, die neben Ihrem Livestream angezeigt werden. Siehe [Stream-Einstellungen](./stream-settings.md).
 
 ### Massenimport {#bulk-import}
 

@@ -68,7 +68,7 @@ Segui la guida [Diretta streaming](../sermons/live-streaming.md) per:
 
 1. Nella pagina **Sermoni**, clicca su **Aggiungi sermone**, scegli **Aggiungi URL permanente per la diretta**, inserisci il tuo **ID canale YouTube** e clicca su **Salva**
 2. Nel menu Jump, scegli **Sermoni > Orari delle dirette**, clicca su **Aggiungi culto**, imposta l'**Orario del culto** (ad esempio, la domenica alle 10:00) con **Ripeti settimanalmente** attivo, e seleziona il tuo URL permanente per la diretta nel menu a tendina **Sermone**
-3. Personalizza le schede della pagina di streaming (Chat, Preghiera e link esterni) nella pagina **Sermoni > Impostazioni**
+3. Personalizza le schede della pagina di streaming (Chat e link esterni) nella pagina **Sermoni > Impostazioni**
 
 :::info
 Quando vai in diretta su YouTube, la pagina di streaming di B1 la riprende automaticamente. Non serve nessun passaggio aggiuntivo la domenica mattina.

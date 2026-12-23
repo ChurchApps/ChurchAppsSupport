@@ -65,7 +65,7 @@ Landzela umhlahlandlela [Sitfombe Lesiphilako](../sermons/live-streaming.md) uku
 
 1. Faka i-YouTube Channel ID kutilungiselelo tesitfombe
 2. Lungisa sikhatsi lesiphindwayo semisebenti yesonto (njengo-Sonto ngehora le-10:00 ekuseni)
-3. Lungisa emathebhu wekhasi lesitfombe (i-Chat, Ticelo Temthandazo, netixhumanisi letikhetsiwe) ekhasini le-**Sermons > Settings**
+3. Lungisa emathebhu wekhasi lesitfombe (i-Chat netixhumanisi letikhetsiwe) ekhasini le-**Sermons > Settings**
 
 :::info
 Nawuvele uphume ku-YouTube, ikhasi lesitfombe le-B1 litfola sitfombe kuzenzekelako. Akudzingeki tinyatelo letengeziwe ngeSonto ekuseni.

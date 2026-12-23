@@ -65,7 +65,7 @@ Sigue la guía de [Transmisión en vivo](../sermons/live-streaming.md) para:
 
 1. Ingresar el ID de tu canal de YouTube en la configuración de transmisión
 2. Configurar el horario de tus servicios recurrentes (por ejemplo, los domingos a las 10:00 a. m.)
-3. Personalizar las pestañas de la página de transmisión (Chat, Peticiones de oración y enlaces personalizados) en la página **Sermones > Configuración**
+3. Personalizar las pestañas de la página de transmisión (Chat y enlaces personalizados) en la página **Sermones > Configuración**
 
 :::info
 Cuando inicies la transmisión en YouTube, la página de transmisión de B1 la detectará automáticamente. No necesitas hacer nada más el domingo por la mañana.

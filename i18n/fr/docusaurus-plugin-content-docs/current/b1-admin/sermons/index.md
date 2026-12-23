@@ -38,7 +38,7 @@ Configurez le calendrier de diffusion en direct de votre église. Définissez de
 
 ### Paramètres de diffusion {#stream-settings}
 
-La page **Paramètres** sous **Prédications** contrôle les **onglets de contenu** -- les onglets intégrés **Clavardage** et **Prière** et vos propres liens **URL externe** -- affichés à côté de votre diffusion en direct. Voir [Paramètres de diffusion](./stream-settings.md).
+La page **Paramètres** sous **Prédications** contrôle les **onglets de contenu** -- l'onglet intégré **Clavardage** et vos propres liens **URL externe** -- affichés à côté de votre diffusion en direct. Voir [Paramètres de diffusion](./stream-settings.md).
 
 ### Importation en masse {#bulk-import}
 

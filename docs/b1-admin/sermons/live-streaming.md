@@ -64,7 +64,7 @@ If the specific sermon a service points to is later deleted, the service falls b
 
 ## Streaming Page Settings {#streaming-page-settings}
 
-The tabs shown beside your live stream -- the built-in **Chat** and **Prayer** tabs and your own **External URL** links -- are managed on the **Settings** page under **Sermons**. See [Stream Settings](./stream-settings.md) for adding, reordering, and deleting tabs.
+The tabs shown beside your live stream -- the built-in **Chat** tab and your own **External URL** links -- are managed on the **Settings** page under **Sermons**. See [Stream Settings](./stream-settings.md) for adding, reordering, and deleting tabs.
 
 ### Previewing Your Stream
 

@@ -65,7 +65,7 @@ Vadovaukitės [Tiesioginė transliacija](../sermons/live-streaming.md) vadovu, k
 
 1. Transliacijos nustatymuose įvestumėte savo YouTube kanalo ID
 2. Sukonfigūruotumėte pasikartojantį pamaldų tvarkaraštį (pvz., sekmadieniais 10:00)
-3. Pritaikytumėte transliacijos puslapio skirtukus (Pokalbis, Maldos prašymai ir pasirinktinės nuorodos) **Sermons > Settings** puslapyje
+3. Pritaikytumėte transliacijos puslapio skirtukus (Pokalbis ir pasirinktinės nuorodos) **Sermons > Settings** puslapyje
 
 :::info
 Kai pradedate tiesioginę transliaciją YouTube, B1 transliacijos puslapis automatiškai ją perima. Sekmadienio rytą jokių papildomų veiksmų nereikia.

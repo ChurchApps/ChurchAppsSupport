@@ -58,7 +58,7 @@ För att anpassa flikarna och länkarna som visas bredvid din livestream, öppna
 ### Lägga till flikar
 
 1. Klicka på knappen **Add** för att lägga till en ny flik på din livestreamsida.
-2. Välj en **Link Type**: **External URL** för en egen länk, eller en av de färdigdesignade flikarna **Chat** eller **Prayer**.
+2. Välj en **Link Type**: **External URL** för en egen länk, eller den färdigdesignade fliken **Chat**.
 3. För chattfliken räcker det att ge den ett namn i rutan **Tab Text** så är konfigurationen klar.
 4. För en länkad flik anger du flikens namn, väljer en ikon genom att klicka på ikonknappen och anger URL:en.
 5. Dina konfigurerade flikar visas på livestreamsidan så att tittarna kan komma åt ytterligare resurser och interaktiva funktioner.

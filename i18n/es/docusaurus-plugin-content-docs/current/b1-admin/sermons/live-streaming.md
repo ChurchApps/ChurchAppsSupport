@@ -64,7 +64,7 @@ Si el sermón específico al que apunta un servicio se elimina después, el serv
 
 ## Configuración de la página de transmisión {#streaming-page-settings}
 
-Las pestañas que aparecen junto a su transmisión en vivo -- las pestañas integradas de **Chat** y **Oración**, y sus propios enlaces de **URL externa** -- se administran en la página **Configuración** de **Sermones**. Consulte [Configuración de transmisión](./stream-settings.md) para agregar, reordenar y eliminar pestañas.
+Las pestañas que aparecen junto a su transmisión en vivo -- la pestaña integrada de **Chat** y sus propios enlaces de **URL externa** -- se administran en la página **Configuración** de **Sermones**. Consulte [Configuración de transmisión](./stream-settings.md) para agregar, reordenar y eliminar pestañas.
 
 ### Previsualizar su transmisión {#previewing-your-stream}
 

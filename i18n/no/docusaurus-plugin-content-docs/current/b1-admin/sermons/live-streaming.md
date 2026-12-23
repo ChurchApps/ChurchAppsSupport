@@ -64,7 +64,7 @@ Hvis den bestemte prekenen en gudstjeneste peker på senere slettes, går gudstj
 
 ## Innstillinger for strømmesiden {#streaming-page-settings}
 
-Fanene og lenkene som vises ved siden av direktesendingen din -- de innebygde fanene **Chat** og **Bønn** og dine egne lenker av typen **Ekstern URL** -- administreres på siden **Innstillinger** under **Preken**. Se [Innstillinger for direktesending](./stream-settings.md) for hvordan du legger til, endrer rekkefølge på og sletter faner.
+Fanene og lenkene som vises ved siden av direktesendingen din -- den innebygde fanen **Chat** og dine egne lenker av typen **Ekstern URL** -- administreres på siden **Innstillinger** under **Preken**. Se [Innstillinger for direktesending](./stream-settings.md) for hvordan du legger til, endrer rekkefølge på og sletter faner.
 
 ### Forhåndsvise strømmen din {#previewing-your-stream}
 

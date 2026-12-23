@@ -38,7 +38,7 @@ B1 Admin의 설교 섹션에서는 교회의 설교 라이브러리와 실시간
 
 ### 스트림 설정 {#stream-settings}
 
-**Sermons** 아래의 **Settings** 페이지(제목은 **Stream Settings**(스트림 설정))에서는 실시간 스트림 옆에 표시되는 **Content Tabs**(콘텐츠 탭)를 설정합니다. 기본 제공 **Chat**(채팅)과 **Prayer**(기도) 탭, 그리고 직접 추가하는 **External URL**(외부 URL) 링크를 관리합니다. 자세한 내용은 [스트림 설정](./stream-settings.md)을 참고하세요.
+**Sermons** 아래의 **Settings** 페이지(제목은 **Stream Settings**(스트림 설정))에서는 실시간 스트림 옆에 표시되는 **Content Tabs**(콘텐츠 탭)를 설정합니다. 기본 제공 **Chat**(채팅) 탭, 그리고 직접 추가하는 **External URL**(외부 URL) 링크를 관리합니다. 자세한 내용은 [스트림 설정](./stream-settings.md)을 참고하세요.
 
 ### 일괄 가져오기 {#bulk-import}
 

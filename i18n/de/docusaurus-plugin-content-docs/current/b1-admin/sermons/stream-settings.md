@@ -1,13 +1,13 @@
 ---
 title: "Stream-Einstellungen"
-description: "Wählen Sie die Inhaltsreiter, die neben Ihrem Livestream in B1 Admin erscheinen: die integrierten Reiter Chat und Gebet sowie Reiter mit externer URL, mit Symbolen, Reihenfolge und Löschen."
+description: "Wählen Sie die Inhaltsreiter, die neben Ihrem Livestream in B1 Admin erscheinen: den integrierten Reiter Chat sowie Reiter mit externer URL, mit Symbolen, Reihenfolge und Löschen."
 ---
 
 # Stream-Einstellungen
 
 <div class="article-intro">
 
-Auf der Seite Stream-Einstellungen legen Sie die **Inhaltsreiter** fest, die neben dem Video auf der Livestream-Seite Ihrer Gemeinde erscheinen. Damit schalten Sie die integrierten Reiter **Chat** und **Gebet** ein und fügen Reiter mit **Externer URL** hinzu, die Zuschauer zu einem Gemeindebrief, Predigtnotizen, einer Gebeseite oder einem anderen Link führen. Die Reiter erscheinen für Zuschauer in der Reihenfolge, die Sie hier festlegen.
+Auf der Seite Stream-Einstellungen legen Sie die **Inhaltsreiter** fest, die neben dem Video auf der Livestream-Seite Ihrer Gemeinde erscheinen. Damit schalten Sie den integrierten Reiter **Chat** ein und fügen Reiter mit **Externer URL** hinzu, die Zuschauer zu einem Gemeindebrief, Predigtnotizen, einer Gebeseite oder einem anderen Link führen. Die Reiter erscheinen für Zuschauer in der Reihenfolge, die Sie hier festlegen.
 
 </div>
 
@@ -33,15 +33,14 @@ Jeder Reiter hat einen **Linktyp**:
 
 - **Externe URL** -- Öffnet eine Webadresse, die Sie eingeben. Der Dialog erklärt „External URL will open in a new tab“, sodass Zuschauer den Stream geöffnet lassen, während sie den Link ansehen. Dies ist die Standardeinstellung für einen neuen Reiter.
 - **Chat** -- Der integrierte Live-Chat. Der Chat öffnet und schließt sich rund um jeden Gottesdienst gemäß den Einstellungen **Chat aktivieren – Minuten vorher** und **Chat aktivieren – Minuten nachher** des Gottesdienstes unter [Livestream-Zeiten](./live-streaming.md#configuring-chat-and-video-settings). Hosts mit der Berechtigung **Host-Chat** erhalten außerdem einen privaten Reiter **Host-Chat**; siehe [Streaming-Hosts hinzufügen](./live-streaming.md#adding-streaming-hosts).
-- **Gebet** -- Die integrierte Funktion für Gebetsanliegen.
 
-Chat- und Gebetsreiter brauchen keine URL; eine Adresse, die Sie dafür eingeben, wird beim Speichern gelöscht.
+Ein Chat-Reiter braucht keine URL; eine Adresse, die Sie dafür eingeben, wird beim Speichern gelöscht.
 
 ## Einen Reiter hinzufügen
 
 1. Klicken Sie im Kasten **Inhaltsreiter** auf **Hinzufügen**. Der Dialog **Neuen Reiter erstellen** öffnet sich („Seitenleistenreiter für den Stream konfigurieren“).
 2. Geben Sie unter **Reiteranzeige** im Feld **Reitertext** die Bezeichnung ein, die Zuschauer sehen (zum Beispiel „Gemeindebrief“ oder „Chat“). Klicken Sie auf das Feld **Symbol**, um die Symbolauswahl zu öffnen, und wählen Sie ein Symbol; ein neuer Reiter beginnt mit dem Link-Symbol.
-3. Wählen Sie unter **Linkkonfiguration** den **Linktyp**: **Externe URL**, **Chat** oder **Gebet**.
+3. Wählen Sie unter **Linkkonfiguration** den **Linktyp**: **Externe URL** oder **Chat**.
 4. Bei einem Reiter mit **Externer URL** geben Sie die vollständige Adresse (etwa `https://example.com`) in das Feld **Externe URL** ein, das dann erscheint.
 5. Klicken Sie auf **Reiter speichern**. Die Schaltfläche zeigt **Wird gespeichert ...**, während der Reiter gespeichert wird; danach schließt sich der Dialog, und der neue Reiter erscheint am Ende der Liste.
 
@@ -68,7 +67,7 @@ Zuschauer sehen die Reiter in der Reihenfolge der Liste. Fahren Sie mit der Maus
 3. Klicken Sie zur Bestätigung auf **Löschen** (die Schaltfläche zeigt **Wird gelöscht ...**, während der Vorgang läuft), oder auf **Abbrechen**, um den Reiter zu behalten.
 
 :::info
-Das Löschen eines Reiters Chat oder Gebet entfernt ihn nur aus der Seitenleiste; es löscht keinen Chatverlauf und ändert keine Chat-Einstellungen eines Gottesdienstes. Sie können den Reiter jederzeit erneut hinzufügen.
+Das Löschen eines Chat-Reiters entfernt ihn nur aus der Seitenleiste; es löscht keinen Chatverlauf und ändert keine Chat-Einstellungen eines Gottesdienstes. Sie können den Reiter jederzeit erneut hinzufügen.
 :::
 
 ## Das Ergebnis prüfen

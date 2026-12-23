@@ -68,7 +68,7 @@ Follow the [Live Streaming](../sermons/live-streaming.md) guide to:
 
 1. On the **Sermons** page, click **Add Sermon**, choose **Add Permanent Live URL**, enter your **YouTube Channel ID**, and click **Save**
 2. In the Jump menu, choose **Sermons > Live Stream Times**, click **Add Service**, set the **Service Time** (e.g., Sundays at 10:00 AM) with **Recurs Weekly** on, and pick your permanent live URL in the **Sermon** dropdown
-3. Customize the streaming page tabs (Chat, Prayer, and external links) on the **Sermons > Settings** page
+3. Customize the streaming page tabs (Chat and external links) on the **Sermons > Settings** page
 
 :::info
 When you go live on YouTube, the B1 streaming page automatically picks up the stream. No extra steps needed on Sunday morning.

@@ -38,7 +38,7 @@ Configura il calendario delle trasmissioni in diretta della chiesa. Imposta serv
 
 ### Impostazioni di trasmissione {#stream-settings}
 
-La pagina **Impostazioni** sotto **Prediche** controlla le **Schede dei contenuti** -- le schede integrate **Chat** e **Preghiera** e i tuoi collegamenti **URL esterno** -- mostrate accanto alla tua diretta. Vedi [Impostazioni di trasmissione](./stream-settings.md).
+La pagina **Impostazioni** sotto **Prediche** controlla le **Schede dei contenuti** -- la scheda integrata **Chat** e i tuoi collegamenti **URL esterno** -- mostrate accanto alla tua diretta. Vedi [Impostazioni di trasmissione](./stream-settings.md).
 
 ### Importazione in blocco {#bulk-import}
 

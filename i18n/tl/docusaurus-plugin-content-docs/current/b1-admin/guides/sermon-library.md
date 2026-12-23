@@ -68,7 +68,7 @@ Sundin ang gabay na [Live Streaming](../sermons/live-streaming.md) para:
 
 1. Sa pahinang **Sermons**, i-click ang **Add Sermon**, piliin ang **Add Permanent Live URL**, ilagay ang iyong **YouTube Channel ID**, at i-click ang **Save**
 2. Sa Jump menu, piliin ang **Sermons > Live Stream Times**, i-click ang **Add Service**, itakda ang **Service Time** (hal., Linggo nang 10:00 AM) na naka-on ang **Recurs Weekly**, at piliin ang iyong permanent live URL sa dropdown na **Sermon**
-3. I-customize ang mga tab ng streaming page (Chat, Prayer, at mga external link) sa pahinang **Sermons > Settings**
+3. I-customize ang mga tab ng streaming page (Chat at mga external link) sa pahinang **Sermons > Settings**
 
 :::info
 Kapag nag-live ka sa YouTube, awtomatikong makukuha ng B1 streaming page ang stream. Walang kailangang karagdagang hakbang tuwing Linggo ng umaga.

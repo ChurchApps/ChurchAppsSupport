@@ -38,7 +38,7 @@ Configure your church's live streaming schedule. Set up recurring weekly service
 
 ### Stream Settings
 
-The **Settings** page under **Sermons** controls the **Content Tabs** -- the built-in **Chat** and **Prayer** tabs and your own **External URL** links -- shown beside your live stream. See [Stream Settings](./stream-settings.md).
+The **Settings** page under **Sermons** controls the **Content Tabs** -- the built-in **Chat** tab and your own **External URL** links -- shown beside your live stream. See [Stream Settings](./stream-settings.md).
 
 ### Bulk Import
 

@@ -30,7 +30,7 @@ Pridige razvrstite v serije ali zbirke. Seznami predvajanja omogočajo, da si zb
 
 ### Časi prenosov v živo
 
-Nastavite urnik prenosov v živo za svojo cerkev. Določite ponavljajoče se tedenske bogoslužne ali enkratne dogodke, upravljate nastavitve klepeta in videa ter nadzorujete, kdaj se prenos začne. Obiskovalci bodo na vaši strani za prenose vidjeli naslednji načrtovani čas bogoslužja. Ločena stran **Nastavitve** pod **Pridige** nadzoruje zavihke (klepet, molitev in ročne povezave), ki so prikazani ob vašem prenosu v živo. Navodila za nastavitev najdete v razdelku [Prenosi v živo](./live-streaming.md).
+Nastavite urnik prenosov v živo za svojo cerkev. Določite ponavljajoče se tedenske bogoslužne ali enkratne dogodke, upravljate nastavitve klepeta in videa ter nadzorujete, kdaj se prenos začne. Obiskovalci bodo na vaši strani za prenose vidjeli naslednji načrtovani čas bogoslužja. Ločena stran **Nastavitve** pod **Pridige** nadzoruje zavihke (klepet in ročne povezave), ki so prikazani ob vašem prenosu v živo. Navodila za nastavitev najdete v razdelku [Prenosi v živo](./live-streaming.md).
 
 ### Množični uvoz
 

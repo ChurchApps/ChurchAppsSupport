@@ -58,7 +58,7 @@ Aby dostosować zakładki i linki wyświetlane obok transmisji na żywo, otwórz
 ### Dodawanie zakładek
 
 1. Kliknij przycisk **Dodaj**, aby dodać nową zakładkę na stronie transmisji na żywo.
-2. Wybierz **Typ linku**: **Zewnętrzny adres URL**, aby dodać własny link, albo jedną z gotowych zakładek **Czat** lub **Modlitwa**.
+2. Wybierz **Typ linku**: **Zewnętrzny adres URL**, aby dodać własny link, albo gotową zakładkę **Czat**.
 3. W przypadku zakładki Czat wystarczy wpisać nazwę w polu **Tekst zakładki** i konfiguracja jest gotowa.
 4. W przypadku zakładki z linkiem wpisz nazwę zakładki, wybierz ikonę, klikając przycisk ikony, i wpisz adres URL.
 5. Skonfigurowane zakładki pojawią się na stronie transmisji na żywo, aby widzowie mogli korzystać z dodatkowych materiałów i interaktywnych funkcji.

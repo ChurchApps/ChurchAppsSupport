@@ -68,7 +68,7 @@ Folgen Sie der Anleitung [Livestreaming](../sermons/live-streaming.md), um:
 
 1. auf der Seite **Predigten** auf **Predigt hinzufügen** zu klicken, **Dauerhafte Live-URL hinzufügen** zu wählen, Ihre **YouTube-Kanal-ID** einzugeben und auf **Speichern** zu klicken
 2. im Sprungmenü **Predigten > Live-Stream-Zeiten** zu wählen, auf **Gottesdienst hinzufügen** zu klicken, die **Gottesdienstzeit** festzulegen (z. B. sonntags um 10:00 Uhr) mit aktiviertem **Wöchentlich wiederholen** und im Dropdown **Predigt** Ihre dauerhafte Live-URL auszuwählen
-3. die Registerkarten der Streaming-Seite (Chat, Gebet und externe Links) auf der Seite **Predigten > Einstellungen** anzupassen
+3. die Registerkarten der Streaming-Seite (Chat und externe Links) auf der Seite **Predigten > Einstellungen** anzupassen
 
 :::info
 Sobald Sie auf YouTube live gehen, übernimmt die B1-Streaming-Seite den Stream automatisch. Am Sonntagmorgen sind keine weiteren Schritte nötig.

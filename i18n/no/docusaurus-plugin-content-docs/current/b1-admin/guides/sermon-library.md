@@ -68,7 +68,7 @@ Følg veiledningen [Direktesending](../sermons/live-streaming.md) for å:
 
 1. På siden **Prekener**, klikk på **Legg til preken**, velg **Legg til permanent direktesendings-URL**, skriv inn din **YouTube-kanal-ID**, og klikk på **Lagre**
 2. I hurtigmenyen, velg **Prekener > Direktesendingstider**, klikk på **Legg til gudstjeneste**, sett **Gudstjenestetid** (f.eks. søndager kl. 10:00) med **Gjentas ukentlig** slått på, og velg din permanente direktesendings-URL i nedtrekksmenyen **Preken**
-3. Tilpass fanene på direktesendingssiden (Chat, Bønn og eksterne lenker) på siden **Prekener > Innstillinger**
+3. Tilpass fanene på direktesendingssiden (Chat og eksterne lenker) på siden **Prekener > Innstillinger**
 
 :::info
 Når du starter en direktesending på YouTube, henter B1-direktesendingssiden automatisk opp strømmen. Ingen ekstra steg er nødvendige søndag morgen.

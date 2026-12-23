@@ -58,7 +58,7 @@ Stran Live Stream Times vam omogoča, da nastavite urnik pretakanja vaše cerkve
 ### Dodajanje zavihkov
 
 1. Kliknite gumb **Add**, da na stran za živo pretakanje dodate nov zavihek.
-2. Izberite **Link Type**: **External URL** za lastno povezavo ali enega od vnaprej oblikovanih zavihkov **Chat** ali **Prayer**.
+2. Izberite **Link Type**: **External URL** za lastno povezavo ali vnaprej oblikovani zavihek **Chat**.
 3. Za zavihek Chat mu v polju **Tab Text** samo dajte ime in nastavitev je končana.
 4. Za povezan zavihek vnesite ime zavihka, izberite ikono s klikom na gumb za ikono in vnesite URL.
 5. Nastavljeni zavihki se bodo prikazali na strani za živo pretakanje, da bodo gledalci lahko dostopali do dodatnih virov in interaktivnih funkcij.

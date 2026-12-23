@@ -1,13 +1,13 @@
 ---
 title: "Stream Settings"
-description: "Piliin ang mga Content Tab na lumalabas sa tabi ng iyong live stream sa B1 Admin: ang built-in na Chat at Prayer tab at mga External URL tab, kasama ang mga icon, pagkakasunod-sunod, at pagbura."
+description: "Piliin ang mga Content Tab na lumalabas sa tabi ng iyong live stream sa B1 Admin: ang built-in na Chat tab at mga External URL tab, kasama ang mga icon, pagkakasunod-sunod, at pagbura."
 ---
 
 # Stream Settings
 
 <div class="article-intro">
 
-Kinokontrol ng pahinang Stream Settings ang mga **Content Tab** na lumalabas sa tabi ng video sa live stream page ng iyong simbahan. Gamitin ito para i-on ang built-in na tab na **Chat** at **Prayer**, at magdagdag ng mga tab na **External URL** na nagtuturo sa mga manonood sa bulletin, sermon notes, giving page, o anumang ibang link. Lumalabas ang mga tab sa mga manonood ayon sa pagkakasunod-sunod na itinakda mo rito.
+Kinokontrol ng pahinang Stream Settings ang mga **Content Tab** na lumalabas sa tabi ng video sa live stream page ng iyong simbahan. Gamitin ito para i-on ang built-in na tab na **Chat**, at magdagdag ng mga tab na **External URL** na nagtuturo sa mga manonood sa bulletin, sermon notes, giving page, o anumang ibang link. Lumalabas ang mga tab sa mga manonood ayon sa pagkakasunod-sunod na itinakda mo rito.
 
 </div>
 
@@ -33,15 +33,14 @@ Bawat tab ay may **Link Type**:
 
 - **External URL** -- Nagbubukas ng web address na iyong ilalagay. Ipinapaliwanag ng dialog na "External URL will open in a new tab", kaya nananatiling bukas ang stream habang tinitingnan ng mga manonood ang link. Ito ang default para sa bagong tab.
 - **Chat** -- Ang built-in na live chat. Nagbubukas at nagsasara ang chat sa paligid ng bawat serbisyo ayon sa mga setting na **Enable Chat - Minutes Before** at **Enable Chat - Minutes After** ng serbisyo sa [Live Stream Times](./live-streaming.md#configuring-chat-and-video-settings). Ang mga host na may permiso na **Host Chat** ay nakakakuha rin ng pribadong tab na **Host Chat**; tingnan ang [Pagdaragdag ng Streaming Hosts](./live-streaming.md#adding-streaming-hosts).
-- **Prayer** -- Ang built-in na feature ng prayer request.
 
-Hindi kailangan ng URL ng mga Chat at Prayer tab; anumang address na na-type para sa mga ito ay nabubura kapag nag-save ka.
+Hindi kailangan ng URL ng Chat tab; anumang address na na-type para rito ay nabubura kapag nag-save ka.
 
 ## Pagdaragdag ng Tab
 
 1. Sa kahon na **Content Tabs**, i-click ang **Add**. Magbubukas ang dialog na **Create New Tab** ("Configure streaming sidebar tab settings").
 2. Sa ilalim ng **Tab Display**, i-type ang label na makikita ng mga manonood sa **Tab Text** (halimbawa, "Bulletin" o "Chat"). I-click ang kahon ng **Icon** para buksan ang icon picker at pumili ng icon; ang bagong tab ay nagsisimula sa link icon.
-3. Sa ilalim ng **Link Configuration**, piliin ang **Link Type**: **External URL**, **Chat**, o **Prayer**.
+3. Sa ilalim ng **Link Configuration**, piliin ang **Link Type**: **External URL** o **Chat**.
 4. Para sa **External URL** na tab, ilagay ang buong address (gaya ng `https://example.com`) sa kahon na **External URL** na lalabas.
 5. I-click ang **Save Tab**. Magiging **Saving...** ang button habang sine-save ang tab, pagkatapos magsasara ang dialog at lalabas ang bagong tab sa dulo ng listahan.
 
@@ -68,7 +67,7 @@ Ipinapakita sa mga manonood ang mga tab ayon sa pagkakasunod-sunod ng listahan. 
 3. I-click ang **Delete** para kumpirmahin (ang button ay magiging **Deleting...** habang ginagawa ito), o ang **Cancel** para itago ang tab.
 
 :::info
-Ang pagbura ng Chat o Prayer tab ay inaalis lamang ito sa sidebar; hindi nito binubura ang kasaysayan ng chat o binabago ang mga setting ng chat ng anumang serbisyo. Maaari mong idagdag ulit ang tab anumang oras.
+Ang pagbura ng Chat tab ay inaalis lamang ito sa sidebar; hindi nito binubura ang kasaysayan ng chat o binabago ang mga setting ng chat ng anumang serbisyo. Maaari mong idagdag ulit ang tab anumang oras.
 :::
 
 ## Pagsuri ng Resulta

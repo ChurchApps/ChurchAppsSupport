@@ -65,7 +65,7 @@ Postupujte podľa sprievodcu [Živé vysielanie](../sermons/live-streaming.md) a
 
 1. Zadajte ID kanála YouTube do nastavení vysielania
 2. Nakonfigurujte opakovaný rozvrh bohoslužieb (napríklad nedele o 10:00)
-3. Prispôsobte karty stránky vysielania (Chat, Modlitebné prosby a vlastné odkazy) na stránke **Sermons > Settings**
+3. Prispôsobte karty stránky vysielania (Chat a vlastné odkazy) na stránke **Sermons > Settings**
 
 :::info
 Keď začnete vysielať na YouTube, stránka živého vysielania v B1 prenos automaticky načíta. V nedeľu ráno nie sú potrebné žiadne ďalšie kroky.

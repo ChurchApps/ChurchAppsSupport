@@ -65,7 +65,7 @@ YouTube kanalınızı bağlayın, böylece B1 siteniz canlı yayınınızı otom
 
 1. Yayın ayarlarına YouTube Kanal Kimliğinizi girin
 2. Yinelenen ibadet programınızı yapılandırın (ör. Pazar günleri saat 10:00)
-3. **Vaazlar > Ayarlar** sayfasında yayın sayfası sekmelerini (Sohbet, Dua talepleri ve özel bağlantılar) özelleştirin
+3. **Vaazlar > Ayarlar** sayfasında yayın sayfası sekmelerini (Sohbet ve özel bağlantılar) özelleştirin
 
 :::info
 YouTube'da canlı yayına geçtiğinizde, B1 yayın sayfası yayını otomatik olarak algılar. Pazar sabahı ek bir adım gerekmez.

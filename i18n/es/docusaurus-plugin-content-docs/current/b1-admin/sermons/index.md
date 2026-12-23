@@ -38,7 +38,7 @@ Configure el calendario de transmisión en vivo de su iglesia. Establezca servic
 
 ### Configuración de transmisión {#stream-settings}
 
-La página **Configuración** dentro de **Sermones** controla las **Pestañas de contenido** -- las pestañas integradas **Chat** y **Oración** y sus propios enlaces **URL externa** -- que se muestran junto a su transmisión en vivo. Consulte [Configuración de transmisión](./stream-settings.md).
+La página **Configuración** dentro de **Sermones** controla las **Pestañas de contenido** -- la pestaña integrada **Chat** y sus propios enlaces **URL externa** -- que se muestran junto a su transmisión en vivo. Consulte [Configuración de transmisión](./stream-settings.md).
 
 ### Importación masiva {#bulk-import}
 

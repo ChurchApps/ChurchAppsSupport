@@ -38,7 +38,7 @@ description: "Настройте и управляйте библиотекой 
 
 ### Stream Settings {#stream-settings}
 
-Страница **Settings** в разделе **Sermons** управляет **Content Tabs** -- встроенными вкладками **Chat** и **Prayer** и вашими собственными ссылками **External URL**, которые отображаются рядом с прямой трансляцией. См. [Настройки трансляции](./stream-settings.md).
+Страница **Settings** в разделе **Sermons** управляет **Content Tabs** -- встроенной вкладкой **Chat** и вашими собственными ссылками **External URL**, которые отображаются рядом с прямой трансляцией. См. [Настройки трансляции](./stream-settings.md).
 
 ### Bulk Import {#bulk-import}
 

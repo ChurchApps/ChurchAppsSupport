@@ -65,7 +65,7 @@ Følg vejledningen [Live-streaming](../sermons/live-streaming.md) for at:
 
 1. Indtaste dit YouTube-kanal-ID i streamingindstillingerne
 2. Konfigurere din tilbagevendende gudstjenesteplan (f.eks. søndage kl. 10:00)
-3. Tilpasse fanerne på streamingsiden (Chat, Bønneanmodninger og brugerdefinerede links) på siden **Prædikener > Indstillinger**
+3. Tilpasse fanerne på streamingsiden (Chat og brugerdefinerede links) på siden **Prædikener > Indstillinger**
 
 :::info
 Når du går live på YouTube, henter B1-streamingsiden automatisk streamen. Der er ingen ekstra trin om søndagsmorgenen.

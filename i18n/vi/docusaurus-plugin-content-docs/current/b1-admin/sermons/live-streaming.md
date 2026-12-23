@@ -58,7 +58,7 @@ Buổi lễ của bạn sẽ tự động cập nhật mỗi tuần nếu đư�
 ### Thêm tab
 
 1. Nhấp nút **Add** để thêm tab mới vào trang phát trực tiếp.
-2. Chọn **Link Type**: **External URL** cho liên kết tùy chỉnh, hoặc một trong các tab **Chat** hoặc **Prayer** được thiết kế sẵn.
+2. Chọn **Link Type**: **External URL** cho liên kết tùy chỉnh, hoặc tab **Chat** được thiết kế sẵn.
 3. Với tab Chat, chỉ cần đặt tên trong ô **Tab Text** là hoàn tất thiết lập.
 4. Với tab có liên kết, nhập tên tab, chọn biểu tượng bằng cách nhấp nút biểu tượng, rồi nhập URL.
 5. Các tab bạn đã cấu hình sẽ xuất hiện trên trang phát trực tiếp để người xem truy cập thêm tài nguyên và các tính năng tương tác.

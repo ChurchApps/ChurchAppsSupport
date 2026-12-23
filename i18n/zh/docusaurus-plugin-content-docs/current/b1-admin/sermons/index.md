@@ -38,7 +38,7 @@ B1 Admin 中的讲道版块让你管理教会的讲道库和直播。你可以�
 
 ### 直播设置 {#stream-settings}
 
-**Sermons** 下的 **Settings** 页面用于控制直播旁边显示的 **Content Tabs**（内容标签页）——即内置的 **Chat**（聊天）与 **Prayer**（祷告）标签页，以及你自己的 **External URL**（外部网址）链接。请参阅[直播设置](./stream-settings.md)。
+**Sermons** 下的 **Settings** 页面用于控制直播旁边显示的 **Content Tabs**（内容标签页）——即内置的 **Chat**（聊天）标签页，以及你自己的 **External URL**（外部网址）链接。请参阅[直播设置](./stream-settings.md)。
 
 ### 批量导入 {#bulk-import}
 

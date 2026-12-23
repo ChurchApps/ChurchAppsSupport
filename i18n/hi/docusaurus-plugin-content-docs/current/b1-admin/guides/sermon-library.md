@@ -68,7 +68,7 @@ sermons जोड़ने से पहले playlists बनाएँ। इ�
 
 1. **Sermons** पेज पर **Add Sermon** पर क्लिक करें, **Add Permanent Live URL** चुनें, अपनी **YouTube Channel ID** दर्ज करें, और **Save** पर क्लिक करें
 2. Jump menu में **Sermons > Live Stream Times** चुनें, **Add Service** पर क्लिक करें, **Service Time** सेट करें (जैसे रविवार सुबह 10:00 बजे) जिसमें **Recurs Weekly** चालू हो, और **Sermon** dropdown में अपना permanent live URL चुनें
-3. **Sermons > Settings** पेज पर streaming पेज के tabs (Chat, Prayer, और बाहरी links) को अपनी पसंद के अनुसार बदलें
+3. **Sermons > Settings** पेज पर streaming पेज के tabs (Chat और बाहरी links) को अपनी पसंद के अनुसार बदलें
 
 :::info
 जब आप YouTube पर live जाते हैं, तो B1 streaming पेज stream को अपने-आप पहचान लेता है। रविवार सुबह कोई अतिरिक्त कदम ज़रूरी नहीं है।

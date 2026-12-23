@@ -30,7 +30,7 @@ Rendezze igehirdetéseit sorozatokba vagy gyűjteményekbe. A lejátszási list�
 
 ### Élő közvetítési időpontok
 
-Állítsa be gyülekezete élő közvetítési menetrendjét. Beállíthat ismétlődő heti istentiszteleteket vagy egyszeri eseményeket, kezelheti a csevegés és a videó beállításait, és szabályozhatja, mikor indul el a közvetítés. A látogatók a közvetítési oldalukon látni fogják a következő tervezett istentisztelet időpontját. Az **Igehirdetések** alatti külön **Beállítások** oldalon szabályozhatja, hogy az élő közvetítés mellett milyen fülek (csevegés, imakérés és egyéni hivatkozások) jelenjenek meg. A beállítás lépéseiért lásd: [Élő közvetítés](./live-streaming.md).
+Állítsa be gyülekezete élő közvetítési menetrendjét. Beállíthat ismétlődő heti istentiszteleteket vagy egyszeri eseményeket, kezelheti a csevegés és a videó beállításait, és szabályozhatja, mikor indul el a közvetítés. A látogatók a közvetítési oldalukon látni fogják a következő tervezett istentisztelet időpontját. Az **Igehirdetések** alatti külön **Beállítások** oldalon szabályozhatja, hogy az élő közvetítés mellett milyen fülek (csevegés és egyéni hivatkozások) jelenjenek meg. A beállítás lépéseiért lásd: [Élő közvetítés](./live-streaming.md).
 
 ### Tömeges importálás
 

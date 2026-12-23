@@ -38,7 +38,7 @@ Configure a agenda de transmissões ao vivo da sua igreja. Defina cultos semanai
 
 ### Configurações de transmissão {#stream-settings}
 
-A página **Configurações** em **Sermões** controla as **Abas de conteúdo** -- as abas integradas **Chat** e **Oração** e os seus próprios links **URL externa** -- exibidas ao lado da sua transmissão ao vivo. Veja [Configurações de transmissão](./stream-settings.md).
+A página **Configurações** em **Sermões** controla as **Abas de conteúdo** -- a aba integrada **Chat** e os seus próprios links **URL externa** -- exibidas ao lado da sua transmissão ao vivo. Veja [Configurações de transmissão](./stream-settings.md).
 
 ### Importação em massa {#bulk-import}
 

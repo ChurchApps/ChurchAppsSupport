@@ -58,7 +58,7 @@ Norėdami pritaikyti skirtukus ir nuorodas, rodomas šalia tiesioginės translia
 ### Skirtukų pridėjimas
 
 1. Spustelėkite mygtuką **Pridėti**, kad pridėtumėte naują skirtuką prie tiesioginės transliacijos puslapio.
-2. Pasirinkite **Nuorodos tipą**: **Išorinis URL**, jei norite pasirinktinės nuorodos, arba vieną iš iš anksto sukurtų skirtukų **Pokalbis** ar **Malda**.
+2. Pasirinkite **Nuorodos tipą**: **Išorinis URL**, jei norite pasirinktinės nuorodos, arba iš anksto sukurtą skirtuką **Pokalbis**.
 3. Pokalbio skirtukui tiesiog suteikite pavadinimą laukelyje **Skirtuko tekstas** – sąranka baigta.
 4. Nuorodos skirtukui įveskite skirtuko pavadinimą, pasirinkite piktogramą spustelėdami piktogramos mygtuką ir įveskite URL.
 5. Jūsų sukonfigūruoti skirtukai bus rodomi tiesioginės transliacijos puslapyje, kad žiūrovai galėtų pasiekti papildomus išteklius ir interaktyvias funkcijas.

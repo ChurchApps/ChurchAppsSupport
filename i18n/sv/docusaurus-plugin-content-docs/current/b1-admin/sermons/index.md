@@ -30,7 +30,7 @@ Organisera dina predikningar i serier eller samlingar. Spellistor gör det enkel
 
 ### Tider för liveström
 
-Konfigurera din kyrkas schema för liveströmning. Ställ in återkommande veckogudstjänster eller engångsevenemang, hantera inställningar för chatt och video och styr när din ström startar. Besökare ser nästa schemalagda gudstjänsttid på din streamingsida. En separat sida **Inställningar** under **Predikningar** styr flikarna (chatt, bön och egna länkar) som visas bredvid din liveström. Se [Liveströmning](./live-streaming.md) för installationsanvisningar.
+Konfigurera din kyrkas schema för liveströmning. Ställ in återkommande veckogudstjänster eller engångsevenemang, hantera inställningar för chatt och video och styr när din ström startar. Besökare ser nästa schemalagda gudstjänsttid på din streamingsida. En separat sida **Inställningar** under **Predikningar** styr flikarna (chatt och egna länkar) som visas bredvid din liveström. Se [Liveströmning](./live-streaming.md) för installationsanvisningar.
 
 ### Bulkimport
 

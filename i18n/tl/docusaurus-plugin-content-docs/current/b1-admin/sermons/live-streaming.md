@@ -64,7 +64,7 @@ Kapag binura ang partikular na sermon na tinuturo ng isang serbisyo, babalik ang
 
 ## Mga Setting ng Streaming Page {#streaming-page-settings}
 
-Ang mga tab na lumalabas sa tabi ng iyong live stream -- ang built-in na tab na **Chat** at **Prayer**, at ang sarili mong mga link na **External URL** -- ay pinamamahalaan sa pahinang **Settings** sa ilalim ng **Sermons**. Tingnan ang [Stream Settings](./stream-settings.md) para sa pagdaragdag, pagsasaayos ng pagkakasunod-sunod, at pagbura ng mga tab.
+Ang mga tab na lumalabas sa tabi ng iyong live stream -- ang built-in na tab na **Chat**, at ang sarili mong mga link na **External URL** -- ay pinamamahalaan sa pahinang **Settings** sa ilalim ng **Sermons**. Tingnan ang [Stream Settings](./stream-settings.md) para sa pagdaragdag, pagsasaayos ng pagkakasunod-sunod, at pagbura ng mga tab.
 
 ### Pag-preview ng Iyong Stream
 

@@ -38,7 +38,7 @@ Sermons अनुभाग तक पहुँचने के लिए आप�
 
 ### स्ट्रीम सेटिंग्स {#stream-settings}
 
-**Sermons** के अंतर्गत **Settings** पेज आपकी लाइव स्ट्रीम के साथ दिखने वाले **Content Tabs** को नियंत्रित करता है -- अंतर्निहित **Chat** और **Prayer** टैब, और आपके अपने **External URL** लिंक। देखें [Stream Settings](./stream-settings.md)।
+**Sermons** के अंतर्गत **Settings** पेज आपकी लाइव स्ट्रीम के साथ दिखने वाले **Content Tabs** को नियंत्रित करता है -- अंतर्निहित **Chat** टैब, और आपके अपने **External URL** लिंक। देखें [Stream Settings](./stream-settings.md)।
 
 ### बल्क इम्पोर्ट {#bulk-import}
 

@@ -65,7 +65,7 @@ Kövesse az [Élő közvetítés](../sermons/live-streaming.md) útmutatót, és
 
 1. Adja meg YouTube-csatorna azonosítóját a közvetítés beállításai között
 2. Állítsa be az ismétlődő istentiszteleti ütemezést (például vasárnap 10:00-kor)
-3. Testreszabhatja a közvetítési oldal füleit (Csevegés, Imakérések és egyedi hivatkozások) az **Igehirdetések > Beállítások** oldalon
+3. Testreszabhatja a közvetítési oldal füleit (Csevegés és egyedi hivatkozások) az **Igehirdetések > Beállítások** oldalon
 
 :::info
 Amikor élőben közvetít a YouTube-on, a B1 közvetítési oldala automatikusan átveszi az adást. Vasárnap reggel nincs szükség további lépésekre.

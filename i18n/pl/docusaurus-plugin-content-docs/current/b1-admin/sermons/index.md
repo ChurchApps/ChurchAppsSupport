@@ -30,7 +30,7 @@ Organizuj swoje kazania w serie lub zbiory. Playlisty ułatwiają zborownikom pr
 
 ### Godziny transmisji na żywo
 
-Skonfiguruj harmonogram transmisji na żywo swojego kościoła. Ustaw cykliczne cotygodniowe nabożeństwa lub jednorazowe wydarzenia, zarządzaj ustawieniami czatu i wideo oraz kontroluj moment rozpoczęcia transmisji. Odwiedzający zobaczą na Twojej stronie transmisji termin następnego zaplanowanego nabożeństwa. Osobna strona **Ustawienia** w sekcji **Kazania** steruje zakładkami (czat, modlitwa i własne linki) wyświetlanymi obok transmisji na żywo. Instrukcje konfiguracji znajdziesz w artykule [Transmisje na żywo](./live-streaming.md).
+Skonfiguruj harmonogram transmisji na żywo swojego kościoła. Ustaw cykliczne cotygodniowe nabożeństwa lub jednorazowe wydarzenia, zarządzaj ustawieniami czatu i wideo oraz kontroluj moment rozpoczęcia transmisji. Odwiedzający zobaczą na Twojej stronie transmisji termin następnego zaplanowanego nabożeństwa. Osobna strona **Ustawienia** w sekcji **Kazania** steruje zakładkami (czat i własne linki) wyświetlanymi obok transmisji na żywo. Instrukcje konfiguracji znajdziesz w artykule [Transmisje na żywo](./live-streaming.md).
 
 ### Import zbiorczy
 

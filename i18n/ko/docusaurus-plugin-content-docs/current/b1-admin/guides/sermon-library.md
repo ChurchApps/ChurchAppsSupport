@@ -68,7 +68,7 @@ YouTube 채널을 연결하면 B1 웹사이트가 라이브 스트림을 자동�
 
 1. **Sermons** 페이지에서 **Add Sermon**을 클릭하고 **Add Permanent Live URL**을 선택한 다음 **YouTube Channel ID**를 입력하고 **Save**를 클릭하세요
 2. 점프 메뉴에서 **Sermons > Live Stream Times**를 선택하고 **Add Service**를 클릭하세요. **Service Time**을 설정하세요(예: 일요일 오전 10:00). **Recurs Weekly**를 켜고 **Sermon** 드롭다운에서 영구 라이브 URL을 선택하세요
-3. **Sermons > Settings** 페이지에서 스트리밍 페이지의 탭(Chat, Prayer 및 외부 링크)을 맞춤 설정하세요
+3. **Sermons > Settings** 페이지에서 스트리밍 페이지의 탭(Chat 및 외부 링크)을 맞춤 설정하세요
 
 :::info
 YouTube에서 라이브를 시작하면 B1 스트리밍 페이지가 스트림을 자동으로 가져옵니다. 주일 아침에 별도로 할 일은 없습니다.

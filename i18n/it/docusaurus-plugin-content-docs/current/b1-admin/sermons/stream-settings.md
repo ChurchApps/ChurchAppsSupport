@@ -1,13 +1,13 @@
 ---
 title: "Impostazioni trasmissione"
-description: "Scegli le Schede dei contenuti mostrate accanto alla tua diretta in B1 Admin: le schede integrate Chat e Preghiera e le schede URL esterno, con icone, ordinamento ed eliminazione."
+description: "Scegli le Schede dei contenuti mostrate accanto alla tua diretta in B1 Admin: la scheda integrata Chat e le schede URL esterno, con icone, ordinamento ed eliminazione."
 ---
 
 # Impostazioni trasmissione
 
 <div class="article-intro">
 
-La pagina Impostazioni trasmissione controlla le **Schede dei contenuti** che compaiono accanto al video sulla pagina della diretta della tua chiesa. Usala per attivare le schede integrate **Chat** e **Preghiera** e per aggiungere schede **URL esterno** che portano gli spettatori a un bollettino, alle note della predica, a una pagina delle donazioni o a qualsiasi altro collegamento. Le schede compaiono agli spettatori nell'ordine che imposti qui.
+La pagina Impostazioni trasmissione controlla le **Schede dei contenuti** che compaiono accanto al video sulla pagina della diretta della tua chiesa. Usala per attivare la scheda integrata **Chat** e per aggiungere schede **URL esterno** che portano gli spettatori a un bollettino, alle note della predica, a una pagina delle donazioni o a qualsiasi altro collegamento. Le schede compaiono agli spettatori nell'ordine che imposti qui.
 
 </div>
 
@@ -33,15 +33,14 @@ Ogni scheda ha un **Tipo di collegamento**:
 
 - **URL esterno** -- Apre un indirizzo web che inserisci. La finestra spiega "L'URL esterno si aprirà in una nuova scheda", così gli spettatori mantengono aperta la diretta mentre guardano il collegamento. È il valore predefinito per una nuova scheda.
 - **Chat** -- La chat dal vivo integrata. La chat si apre e si chiude attorno a ciascun servizio secondo le impostazioni **Abilita chat - Minuti prima** e **Abilita chat - Minuti dopo** del servizio in [Orari trasmissioni in diretta](./live-streaming.md#configuring-chat-and-video-settings). Gli host con l'autorizzazione **Chat degli host** ricevono anche una scheda privata **Chat degli host**; vedi [Aggiungere conduttori della diretta](./live-streaming.md#adding-streaming-hosts).
-- **Preghiera** -- La funzione integrata per le richieste di preghiera.
 
-Le schede Chat e Preghiera non richiedono un URL; un eventuale indirizzo digitato per una di esse viene cancellato al salvataggio.
+Una scheda Chat non richiede un URL; un eventuale indirizzo digitato viene cancellato al salvataggio.
 
 ## Aggiungere una scheda
 
 1. Nel riquadro **Schede dei contenuti**, fai clic su **Aggiungi**. Si apre la finestra **Crea nuova scheda** ("Configura le impostazioni della scheda della barra laterale della diretta").
 2. In **Visualizzazione scheda**, digita l'etichetta che vedranno gli spettatori in **Testo scheda** (ad esempio "Bollettino" o "Chat"). Fai clic sulla casella **Icona** per aprire il selettore delle icone e scegline una; una nuova scheda parte con l'icona di collegamento.
-3. In **Configurazione del collegamento**, scegli il **Tipo di collegamento**: **URL esterno**, **Chat** oppure **Preghiera**.
+3. In **Configurazione del collegamento**, scegli il **Tipo di collegamento**: **URL esterno** oppure **Chat**.
 4. Per una scheda **URL esterno**, inserisci l'indirizzo completo (come `https://example.com`) nella casella **URL esterno** che compare.
 5. Fai clic su **Salva scheda**. Il pulsante mostra **Salvataggio...** mentre la scheda viene memorizzata, poi la finestra si chiude e la nuova scheda compare in fondo all'elenco.
 
@@ -68,7 +67,7 @@ Le schede vengono mostrate agli spettatori nell'ordine in cui compaiono nell'ele
 3. Fai clic su **Elimina** per confermare (il pulsante mostra **Eliminazione...** mentre lavora), oppure su **Annulla** per mantenere la scheda.
 
 :::info
-Eliminare una scheda Chat o Preghiera la rimuove solo dalla barra laterale; non elimina la cronologia della chat né modifica le impostazioni della chat di alcun servizio. Puoi aggiungere di nuovo la scheda in qualsiasi momento.
+Eliminare una scheda Chat la rimuove solo dalla barra laterale; non elimina la cronologia della chat né modifica le impostazioni della chat di alcun servizio. Puoi aggiungere di nuovo la scheda in qualsiasi momento.
 :::
 
 ## Verificare il risultato

@@ -64,7 +64,7 @@ Se la predica specifica a cui punta un servizio viene eliminata in seguito, il s
 
 ## Impostazioni della pagina di trasmissione {#streaming-page-settings}
 
-Le schede mostrate accanto alla tua diretta -- le schede integrate **Chat** e **Preghiera** e i tuoi collegamenti personalizzati **URL esterno** -- si gestiscono nella pagina **Impostazioni** sotto **Prediche**. Vedi [Impostazioni trasmissione](./stream-settings.md) per aggiungere, riordinare ed eliminare le schede.
+Le schede mostrate accanto alla tua diretta -- la scheda integrata **Chat** e i tuoi collegamenti personalizzati **URL esterno** -- si gestiscono nella pagina **Impostazioni** sotto **Prediche**. Vedi [Impostazioni trasmissione](./stream-settings.md) per aggiungere, riordinare ed eliminare le schede.
 
 ### Visualizzare in anteprima la diretta {#previewing-your-stream}
 

@@ -30,7 +30,7 @@ Järjestä saarnat sarjoiksi tai kokoelmiksi. Soittolistojen avulla seurakuntala
 
 ### Suoratoiston ajat
 
-Määritä seurakuntasi suoratoiston aikataulu. Voit asettaa toistuvia viikoittaisia jumalanpalveluksia tai kertaluonteisia tapahtumia, hallita chatin ja videon asetuksia sekä päättää, milloin suora lähetys alkaa. Vierailijat näkevät suoratoistosivullasi seuraavan ajastetun jumalanpalveluksen ajankohdan. Saarnat-kohdan alla oleva erillinen **Asetukset**-sivu hallitsee suoran lähetyksen vieressä näkyviä välilehtiä (chat, rukous ja mukautetut linkit). Käyttöönoton ohjeet löytyvät kohdasta [Suoratoisto](./live-streaming.md).
+Määritä seurakuntasi suoratoiston aikataulu. Voit asettaa toistuvia viikoittaisia jumalanpalveluksia tai kertaluonteisia tapahtumia, hallita chatin ja videon asetuksia sekä päättää, milloin suora lähetys alkaa. Vierailijat näkevät suoratoistosivullasi seuraavan ajastetun jumalanpalveluksen ajankohdan. Saarnat-kohdan alla oleva erillinen **Asetukset**-sivu hallitsee suoran lähetyksen vieressä näkyviä välilehtiä (chat ja mukautetut linkit). Käyttöönoton ohjeet löytyvät kohdasta [Suoratoisto](./live-streaming.md).
 
 ### Massatuonti
 

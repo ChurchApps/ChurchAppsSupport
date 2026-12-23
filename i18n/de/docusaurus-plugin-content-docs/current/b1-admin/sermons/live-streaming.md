@@ -64,7 +64,7 @@ Wird die bestimmte Predigt, auf die ein Gottesdienst verweist, später gelöscht
 
 ## Einstellungen der Streaming-Seite {#streaming-page-settings}
 
-Die Reiter neben Ihrem Livestream – die integrierten Reiter **Chat** und **Gebet** sowie Ihre eigenen Links mit **Externer URL** – werden auf der Seite **Einstellungen** unter **Predigten** verwaltet. Siehe [Stream-Einstellungen](./stream-settings.md) zum Hinzufügen, Neuordnen und Löschen von Reitern.
+Die Reiter neben Ihrem Livestream – der integrierte Reiter **Chat** sowie Ihre eigenen Links mit **Externer URL** – werden auf der Seite **Einstellungen** unter **Predigten** verwaltet. Siehe [Stream-Einstellungen](./stream-settings.md) zum Hinzufügen, Neuordnen und Löschen von Reitern.
 
 ### Vorschau Ihres Streams {#previewing-your-stream}
 
