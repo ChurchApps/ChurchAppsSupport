@@ -15,14 +15,14 @@ Once registration is turned on for an event, the **Registrations** pages in B1 A
 <h4>Before You Begin</h4>
 
 - Turn on registration for at least one event -- see [Enabling Event Registration](./creating-calendars.md#enabling-event-registration)
-- You need the **Edit Content** permission to open the Registrations pages. To see the roster you also need **View Registrations**, and to change anything on it (add attendees, cancel, restore, promote, delete, record payments, send balance reminders, or edit attendee types, selections, and discount codes) you need **Edit Registrations**. All three are in the **Content** section of [Roles & Permissions](../settings/roles-permissions.md). A leader of the event's group can read the roster without **View Registrations**.
+- You need **View Registrations** to open the Registrations pages and see the roster. To change anything on it (add attendees, cancel, restore, promote, delete, record payments, send balance reminders, or edit attendee types, selections, and discount codes) you need **Edit Registrations** as well. **Edit Content** opens the pages too, and is what lets you change an event's registration settings, but does not show the roster by itself. All three are in the **Content** section of [Roles & Permissions](../settings/roles-permissions.md). A leader of the event's group can read the roster without **View Registrations**.
 
 </div>
 
 ## The Registrations List
 
 1. In B1 Admin, open the [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (the search bar at the top-left), expand **Calendars**, and click **Registrations** (or go to **/registrations**).
-2. The **Event Registrations** page lists every event with registration enabled in a table with **Event**, **Date**, **Registrations**, and **Tags** columns. The **Registrations** column shows the count of registrations, or a `count / capacity` bar when the event has a **Capacity**; the bar turns red at or over capacity.
+2. The **Event Registrations** page lists every event with registration enabled in a table with **Event**, **Date**, **Registrations**, and **Tags** columns. The **Registrations** column shows how many people are registered, or a `people / capacity` bar when the event has a **Capacity**; the bar turns red at or over capacity.
 3. Click **Upcoming** (the default, soonest first) or **Past** (most recent first) to switch lists. An event moves to **Past** once it has ended; a repeating event stays upcoming while it has another date ahead. The line above the table says how many events are shown.
 4. Type in **Search events** to filter by title or tag, and click **Clear** to reset it.
 5. Click an event's name to open its registration page.
@@ -37,11 +37,11 @@ The **left column** shows the event's title and date and these controls:
 
 - **Edit settings** -- Opens the **Registration Settings** card in place of the roster. This is where you turn registration on or off and set capacity, dates, questions, and prices; see [Enabling Event Registration](./creating-calendars.md#enabling-event-registration) and [Paid Registrations](./paid-registrations.md). Click **Registrations** (or the back link) to return to the roster.
 - **Event Registrations** -- Goes back to the list page.
-- A **registered** tally that counts **people**: the registrant plus everyone on each pending or confirmed registration, so a family of four counts as four. With a **Capacity** it reads `people / capacity` with a progress bar that turns red when full. If anyone is waitlisted, a line shows the count, for example *3 waitlisted*.
+- A **people registered** tally: the registrant plus everyone on each pending or confirmed registration, so a family of four counts as four. With a **Capacity** it reads `people / capacity` with a progress bar that turns red when full. If anyone is waitlisted, a line shows the count, for example *3 waitlisted*.
 - The event's **Tags**, when it has any.
 - The event's **Reminders** section, where you can set up and send [event reminders](./event-reminders.md) without opening the event editor.
 
-The **main area** is the **Registrations** card. Its title counts **registrations** against the capacity, for example *Registrations (18 / 20)*, because capacity limits registrations rather than people. Only pending and confirmed registrations count; when people are waitlisted the title adds *· 3 waitlisted*.
+The **main area** is the **Registrations** card. Its title counts **registrations**, for example *Registrations (18)*. One registration can hold several people, so compare the **people registered** tally with the capacity instead. Only pending and confirmed registrations count; when registrations are waitlisted the title adds *· 3 waitlisted*.
 
 ## Reading the Roster
 
@@ -74,7 +74,7 @@ If nothing matches, the roster says "No registrations match these filters."
 The buttons at the top of the **Registrations** card:
 
 - **Send Balance Reminder** -- Appears when anyone owes money. Emails every pending or confirmed registrant with a balance. See [Sending Balance Reminders](./paid-registrations.md#sending-balance-reminders).
-- **Add Attendee** -- Registers someone who signed up offline or over the phone. On an event with attendee types, pick the **Type** first (the page says "Select an attendee type to continue." until you do), then search for the person and click them. Their registration is saved right away: free events as **Confirmed**, paid events as **Pending** with the full amount as a balance due (nothing is charged). If the event is full, the person is **Waitlisted** when the event has a waitlist (and emailed about it); otherwise you see "This event is at capacity." A person who is already on another active registration for the event cannot be added again.
+- **Add Attendee** -- Registers someone who signed up offline or over the phone. On an event with attendee types, pick the **Type** first (the page says "Select an attendee type to continue." until you do), then search for the person and click them. Their registration is saved right away: free events as **Confirmed**, paid events as **Pending** with the full amount as a balance due (nothing is charged). If the event is full, the person is **Waitlisted** when the event has a waitlist (and emailed about it); otherwise you see "This event is at capacity. There is no room for everyone on this registration." A person who is already on another active registration for the event cannot be added again.
 - **Share** -- Opens the event's public link and QR code so people outside your database can register. See [Sharing an Event's Link](./creating-calendars.md#sharing-an-event-link).
 - **Export CSV** -- Downloads a file named `registrations-` plus the event title. Each row has **Name**, **Members**, **Attendee Types**, **Selections** (with quantities), **Paid**, **Total**, **Balance**, **Status**, **Date**, and one column per registration question. Only the registrations currently shown are exported, so set your filters first. Guests who registered without a person record are listed as **Guest**.
 
@@ -82,9 +82,9 @@ The icons at the end of each row (hover to see their names):
 
 - **Registration Details** -- Opens a dialog with the people on the registration and their types, the selections with quantities and prices, **Paid** and **Balance**, a **Payments** table, and the registrant's answers when the event has questions. From here you can **Edit** the registration, **Record Payment**, **Record Refund**, or **Refund** an online payment -- see [Editing a Registration](./paid-registrations.md#editing-a-registration) and [Recording Payments and Refunds](./paid-registrations.md#recording-payments-and-refunds).
 - **View Answers** -- Shown when the event has **Registration Questions** and this registration answered them. Opens the submitted form.
-- **Promote** -- Shown on waitlisted rows. Confirm "Promote this waitlisted registrant to confirmed?" to give them a spot. The person is emailed that a spot opened; if they owe money they stay **Pending** until it is paid. If the event is still full you see "No spot available to promote" -- raise the **Capacity** first.
-- **Cancel Registration** -- Asks "Cancel this registration?" and marks it **Cancelled**. The registrant gets a cancellation email, the spot is released, and if the event has a waitlist the next person in line is promoted automatically. Payments stay on record.
-- **Restore** -- Shown instead of Cancel on a cancelled row. The registration becomes **Pending** if it still owes money or **Confirmed** if it does not. B1 refuses, with a message, when the event is now at capacity, an attendee type on it is full, its discount code has no uses left, or the person has registered again on another registration since.
+- **Promote** -- Shown on waitlisted rows. Confirm "Promote this waitlisted registrant to confirmed?" to give them a spot. The person is emailed that a spot opened; if they owe money they stay **Pending** until it is paid. If there is not room for everyone on the registration you see "No spot available to promote" -- raise the **Capacity** first.
+- **Cancel Registration** -- Asks "Cancel this registration?" and marks it **Cancelled**. The registrant gets a cancellation email, the places are released, and if the event has a waitlist the next registrations that fit are promoted automatically. Payments stay on record.
+- **Restore** -- Shown instead of Cancel on a cancelled row. The registration becomes **Pending** if it still owes money or **Confirmed** if it does not. B1 refuses, with a message, when the event no longer has room for everyone on it, an attendee type on it is full, its discount code has no uses left, or the person has registered again on another registration since.
 - **Delete** -- Asks "Permanently delete this registration?" and removes it for good. A registration with any payments cannot be deleted: B1 shows "This registration has payments, so it can't be deleted. Cancel it instead to keep the payment records." Deleting also frees a spot for the waitlist.
 
 :::tip

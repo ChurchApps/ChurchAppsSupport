@@ -97,10 +97,10 @@ Each code shows a **Uses** count so you can see how often it has been redeemed. 
 
 ## Waitlist {#waitlist}
 
-Turn on **Enable Waitlist** in the Registration Settings card. When the event reaches capacity:
+Turn on **Enable Waitlist** in the Registration Settings card. When the event does not have room for everyone on a new registration:
 
 - New registrants are offered a waitlist spot instead of being turned away. They complete the same signup (payment is skipped while waitlisted).
-- When someone cancels, the oldest waitlisted registration is **promoted automatically** and receives an email that a spot opened. If they owe a balance, the email links them to [My Registrations](../../b1-church/events/my-registrations.md) on your church's B1 site, where they can complete payment.
+- When someone cancels, the longest-waiting registration that fits in the open places is **promoted automatically** and receives an email that a spot opened. If they owe a balance, the email links them to [My Registrations](../../b1-church/events/my-registrations.md) on your church's B1 site, where they can complete payment.
 - You can promote someone manually at any time with the **Promote** action on a waitlisted row — useful after raising the event capacity.
 
 :::info
@@ -111,7 +111,7 @@ Promoted registrations stay *pending* until any balance is paid; paying (or havi
 
 This section covers the money side of the roster. For the list page, the roster columns, filters, **Add Attendee**, **Export CSV**, and the cancel, restore, promote, and delete actions in full, see [Managing Registrations](./managing-registrations.md).
 
-Open an event from the Registrations page to see every registration. The card title shows how many registrations hold a spot against the capacity (for example, *Registrations (18 / 20)*). Only pending and confirmed registrations count; when people are waitlisted, the title adds the count (for example, *· 3 waitlisted*), and the same count appears under the capacity bar. The larger number above the capacity bar counts **people** instead of registrations -- everyone on each pending or confirmed registration -- so a family of four counts as four. The capacity limit itself still counts registrations. The table shows **Name**, **Members**, **Type** (each attendee's type), **Paid / Total** (with a balance warning when money is still owed), **Status**, and **Date**, plus per-type count chips above the table.
+Open an event from the Registrations page to see every registration. The card title shows how many registrations hold a spot (for example, *Registrations (18)*). Only pending and confirmed registrations count; when people are waitlisted, the title adds the count (for example, *· 3 waitlisted*), and the same count appears under the capacity bar. The larger number above the capacity bar counts **people** -- everyone on each pending or confirmed registration -- so a family of four counts as four. The capacity limits people, so this is the number to compare with it. The table shows **Name**, **Members**, **Type** (each attendee's type), **Paid / Total** (with a balance warning when money is still owed), **Status**, and **Date**, plus per-type count chips above the table.
 
 - Click a row's details icon to open the **Registration Details** dialog — members with their types, selections with quantities and prices, paid/balance, a **Payments** table listing every payment and refund (**Amount**, **Method**, **Kind**, **Date**), and the registrant's answers when the event has questions. Refunds show as negative amounts, and "No payments recorded." appears until there is one.
 - **Export CSV** downloads the roster with columns for members, attendee types, selections, paid/total/balance, status, and one column per registration question. If you have filters turned on, only the registrations you can see are exported.

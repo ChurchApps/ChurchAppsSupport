@@ -152,7 +152,7 @@ You can enable registration for any calendar event so members can sign up throug
 1. Click an existing event on the calendar (create it first if needed) and click **Manage Registrations**. The event's registration page opens. (The **Turn on registration** button on the **Registrations** page takes you to your calendars to pick an event.)
 2. Click **Edit settings**, then turn on **Enable Registration** in the **Registration Settings** card.
 3. Configure the registration settings:
-   - **Capacity** (optional) -- Set a maximum number of registrations. Leave blank for unlimited.
+   - **Capacity** (optional) -- Set the maximum number of people. Everyone on a registration counts, so a family of four takes four places. Leave blank for unlimited.
    - **Registration Opens** -- The date and time when registration becomes available.
    - **Registration Closes** -- The date and time when registration closes.
    - **Tags** -- Comma-separated labels (e.g., "youth, retreat, vbs") to help categorize registerable events.
