@@ -133,8 +133,10 @@ Most gifts have no badge: they are complete and count everywhere. Online gifts c
 
 - **Pending** -- a bank (ACH) gift that Stripe is still settling. The amount shows in orange and is already included in the batch total. It becomes complete on its own when the payment clears.
 - **Refunded** -- the gift was refunded through the gateway (see below) or the donor won a card dispute. The amount is crossed out and left out of the batch total, fund totals, reports, and statements.
+- **Partly refunded** -- part of the gift was refunded online. The amount shown is what remains, and that is what totals and statements count.
+- **Failed** -- the gateway could not collect the gift. It is left out of batch totals, fund subtotals, the QuickBooks export, and the printed batch.
 
-A recurring charge that the gateway could not collect is not shown in a batch at all; it goes to [Failed Gifts](failed-gifts.md).
+Failed gifts are also listed on [Failed Gifts](failed-gifts.md), where you can retry them.
 
 ## Refunding a Donation
 

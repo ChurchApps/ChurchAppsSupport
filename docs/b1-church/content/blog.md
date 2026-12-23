@@ -15,7 +15,7 @@ The Blog page shares news, updates, and devotionals from your church. Posts are 
 <div class="prereqs">
 <h4>Before You Begin</h4>
 
-- No login is required to read blog posts. The Blog page is publicly accessible.
+- No login is required to read public blog posts. Your church can limit a post to members or staff; [log in](../getting-started/logging-in.md) to see those.
 - Your church must have published at least one post. Until then, the Blog page shows "No posts yet".
 
 </div>

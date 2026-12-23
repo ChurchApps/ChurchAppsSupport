@@ -38,7 +38,7 @@ Place an iPad or Android tablet in your lobby or welcome area. Members walk up, 
 - **Auto-login** -- After the first login, the app remembers your sign-in and goes straight to the services screen on future launches.
 - **Multi-church support** -- If your account is linked to more than one church, you can choose which one to check into.
 - **Church branding and idle screen** -- The app shows your church logo and app colors, an optional background image, and a slideshow screensaver when the kiosk is idle.
-- **Twelve languages** -- The kiosk follows the tablet's language setting.
+- **Sixteen languages** -- The kiosk follows the tablet's language setting.
 
 ## Documentation Sections
 

@@ -45,6 +45,7 @@ If the station restarts, reconnect, sign in on the same tablet with the same sta
 The splash screen reports what it is doing: **Initializing...**, **Checking for updates...**, **Downloading update...**, **Logging in...**, and **Loading church data...**.
 
 - The app checks for an over-the-air update each time it starts and installs it before continuing. If the check fails (for example, no connection), it carries on with the version already installed.
+- If the tablet starts before Wi-Fi is ready, it shows **Can't connect. Retrying...** and tries again every 5 seconds. It keeps its sign-in and station setup, so you don't need to do anything but wait.
 - If the saved sign-in is no longer valid, the kiosk returns to the [login screen](./logging-in.md).
 
 ## Messages on the Kiosk and What to Do

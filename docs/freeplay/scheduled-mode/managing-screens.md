@@ -29,7 +29,7 @@ Across the top, three numbers give you a quick health check:
 
 - **Online now** - Screens that have checked in during the last 15 minutes
 - **Ready for Sunday** - How many scheduled screens have everything downloaded through this coming Sunday
-- **Needs attention** - Screens that are offline or missing files
+- **Needs attention** - Screens that are offline, missing files, or playing older content because a provider couldn't be reached. Those last ones show how many events **couldn't be updated**
 
 The subtitle under the page title sums it up, for example **4 screens · 2 calendars · First Church**.
 
@@ -45,6 +45,17 @@ Each screen shows its:
 - **Last seen** - When the screen last checked in, for example **3 min ago**. A screen that hasn't checked in for 15 minutes shows **Offline · 3 hr ago**, and one that never connected shows **Never seen**
 
 Use **Present** (scheduled screens only) to play the screen's calendar in your browser, or **Edit** to change its settings. Click the label to open the screen's own page.
+
+## The Saturday Email
+
+FreePlay can email you on Saturday when a screen on a calendar isn't ready for Sunday. It is off until you turn it on:
+
+1. On the **Screens** page, click **Saturday email**.
+2. Turn on **Send the email**.
+3. Under **Who gets it**, choose the people. Only people who can manage screens are listed.
+4. Click **Save**.
+
+Nothing is sent when every screen is ready.
 
 ## Viewing a Screen
 

@@ -85,7 +85,7 @@ If you are new to donations in B1 Admin, start by [setting up your funds](funds.
 - [Giving Statements](giving-statements.md) -- generate tax statements for donors
 - [Online Giving Setup](online-giving-setup.md) -- connect Stripe, Kingdom Funding or Paystack
 - [Giving Settings Reference](giving-settings.md) -- every field under Settings > Giving
-- [Failed Recurring Gifts](failed-gifts.md) -- retry declined recurring charges and follow up with donors
+- [Failed Gifts](failed-gifts.md) -- retry declined recurring charges and follow up with donors
 - [Multi-Currency Support](multi-currency.md) -- gifts and totals in more than one currency
 - [Import Missing Gifts](stripe-import.md) -- import online transactions
 - [Donation Reports](donation-reports.md) -- view and filter donation summaries

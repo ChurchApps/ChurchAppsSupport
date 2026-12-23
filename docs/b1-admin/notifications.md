@@ -26,6 +26,7 @@ Click your profile picture (or the arrow next to it) at the top-right. The menu 
 - **Messages** and **Notifications**, each with its own unread count
 - **Edit Profile** -- **Edit Account** opens your [profile](./profile/managing-profile.md), and **Edit Church Profile** opens your directory profile on your church's B1 site
 - **Theme Preferences** -- **Default**, **Classic** or **Custom** colors, and **Light Mode** or **Dark Mode**
+- **Open member app** -- opens your church's B1 member app, already signed in
 - **Logout**, **Switch App** (B1.Church or Lessons.church) and **Switch Church** (lists the churches your account belongs to)
 
 ## Notifications
@@ -49,6 +50,14 @@ To read them:
 4. Click the trash icon to delete one notification, or **Clear All** (and confirm) to delete them all.
 
 When there is nothing left, the list reads **No notifications -- You're all caught up!**
+
+### Push Notifications on This Device {#push-notifications}
+
+B1 Admin can alert your phone, tablet, or computer about tasks assigned to you, form submissions, and event requests, even when it is closed. Open **Edit Profile** > **Edit Account** and turn on **Push notifications** under **Notifications on this device**.
+
+- The switch covers only the device you are using, and signing out turns it off.
+- On an iPhone or iPad, [install B1 Admin](./introduction.md#installing-b1-admin) on your Home Screen first and turn the switch on from there.
+- If the page says notifications are blocked, allow them for B1 Admin in your browser or device settings, then reload.
 
 :::tip
 How you are notified (push, email, the in-app bell or text) and quiet hours are set in your [Notification Preferences](../b1-church/getting-started/notification-preferences.md) on your church's B1 site or in the B1 app.

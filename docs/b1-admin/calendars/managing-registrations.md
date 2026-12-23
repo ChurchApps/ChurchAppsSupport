@@ -56,11 +56,13 @@ Each row is one registration:
 | **Status** | **Confirmed**, **Pending** (holds a spot but still owes money), **Waitlisted**, or **Cancelled**. A waitlisted registration also shows its place in line, for example *#2*. |
 | **Date** | The day the registration was made. |
 
+If you see "You do not have permission to see who has registered.", ask an administrator for permission to view registrations; see [Roles & Permissions](../settings/roles-permissions.md).
+
 When the event has attendee types, chips above the table show how many active attendees have each type, for example *Adult: 14* and *Child: 9*.
 
 ### Filtering
 
-Filter chips above the table narrow the list. Click a chip to turn it on and click it again to turn it off; you can combine them.
+Type in **Search names** to find a person on the roster. Filter chips above the table narrow the list. Click a chip to turn it on and click it again to turn it off; you can combine them.
 
 - **Confirmed**, **Pending**, **Waitlisted**, and **Cancelled** -- Show one status. A chip appears only when at least one registration has that status.
 - One chip per attendee type -- Shown when the event has more than one type. Shows registrations with at least one attendee of that type.

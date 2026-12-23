@@ -94,7 +94,8 @@ If something is missing, the form tells you what to fix, for example **Pick at l
 ## Editing or Deleting an Event
 
 1. Click the event's block on the calendar. The **Edit event** form opens.
-2. Change any field and click **Save**, or click **Delete** to remove the event. Deleting a weekly event removes every week of it.
+2. Change any field and click **Save**, or click **Delete** to remove the event.
+3. For an event that repeats, FreePlay Admin asks whether to delete it, or change what plays, its times, or how it plays, for **This week only** or **Every week**. Changes to its days or dates always apply to the whole event.
 
 ## Overlapping Events
 

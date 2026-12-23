@@ -66,7 +66,7 @@ The card is hidden when there is nothing to do.
 
 At the bottom of the page:
 
-- **My tasks** lists up to four open [tasks](./serving/tasks.md) assigned to you; click one to open it. Click **Add Task** to create a task right here (choose who it is about and who it is assigned to, then enter a title, due date and notes), or **All tasks** to open **Serving > My Work**.
+- **My tasks** lists up to four open [tasks](./serving/tasks.md) assigned to you or your groups, soonest due first, with each due date; click one to open it. Click **Add Task** to create a task right here (choose who it is about and who it is assigned to, then enter a title, due date and notes), or **All tasks** to open **Serving > My Work**.
 - **My Groups** lists the groups you belong to; click one to open it. If you can manage groups or view people, **All groups** opens the full [Groups](./groups/index.md) list.
 
 ## Quick Actions

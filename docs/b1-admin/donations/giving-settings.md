@@ -44,7 +44,7 @@ The fields depend on the provider:
 
 Secret fields are never shown again after saving; they display as `********`. Leave a secret field blank to keep the saved value, or paste a new key to replace it. The first time you choose a provider, and whenever you switch from one provider to another, the secret key is required, and B1 refuses to save with "Please enter the secret/private key for this provider before saving."
 
-For Kingdom Funding and Paystack a **webhook URL** is shown under the provider sentence with a copy button; paste it into your provider's dashboard so B1 is told about completed and recurring payments. Stripe needs no manual webhook step: B1 registers its own webhook with Stripe when you save, which is also why re-saving refreshes the events Stripe sends (see [Failed Recurring Gifts](failed-gifts.md)).
+For Kingdom Funding and Paystack a **webhook URL** is shown under the provider sentence with a copy button; paste it into your provider's dashboard so B1 is told about completed and recurring payments. If the Kingdom Funding **Webhook Key** is missing, a warning says payment updates are being rejected: enter the key and save, then use **Import Missing Gifts** to bring in anything B1 was not told about. Stripe needs no manual webhook step: B1 registers its own webhook with Stripe when you save, which is also why re-saving refreshes the events Stripe sends (see [Failed Gifts](failed-gifts.md)).
 
 ### Transaction Fee Switch {#transaction-fee-switch}
 

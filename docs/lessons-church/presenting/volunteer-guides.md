@@ -28,15 +28,15 @@ Lessons are broken into **sections** (for example, "Welcome", "Bible Story", "Sm
 - **Note** -- Background information or reminders for the volunteer (not spoken aloud).
 - **Play** -- A video or slide to show the class.
 
-The curriculum provider assigns every action to a role (for example, "Leader" or "Small Group Leader"), and the actions for one role are kept together within the section. The lesson page, the B1 app, and the print formats show the actions in that order but do not print the role names, so the whole venue reads as one continuous guide. The **Sections** list in the sidebar jumps between sections. Coordinators can see which role owns each action on the **Customize Lesson** page, which lists sections, roles, and actions as a tree.
+The curriculum provider assigns every action to a role (for example, "Leader" or "Small Group Leader"), and the actions for one role are kept together within the section. The lesson page and the **Color Coded** and **Script** print formats show the role name with its actions. The **Sections** list in the sidebar jumps between sections. Coordinators can see which role owns each action on the **Customize Lesson** page, which lists sections, roles, and actions as a tree.
 
 ## Printing a Lesson
 
 1. Open the lesson and choose the **Venue** for the room.
 2. Click the **Print** icon in the sidebar. The **Print Preview** dialog opens.
 3. Pick a **Format** tab:
-   - **Color Coded** (the default) -- Each section lists its actions grouped by type, with a SAY, DO, NOTE, or PLAY label beside each group. The lesson image, study and lesson names, venue, and description print at the top.
-   - **Script** -- A compact script with the lesson header centered and each section's actions in order, styled by type.
+   - **Color Coded** (the default) -- Each section lists its actions grouped by type, with a SAY, DO, NOTE, or PLAY label beside each group. The lesson image, study and lesson names, venue, and description print at the top, followed by one supply list for the whole lesson.
+   - **Script** -- A compact script with the lesson header centered one supply list, and each section's materials, roles, and actions in order, styled by type.
    - **Lessons.church** -- The section cards exactly as they appear on the website.
 4. Click **Print** to send it to your printer or save it as a PDF, then **Close**.
 

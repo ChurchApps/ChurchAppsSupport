@@ -51,13 +51,13 @@ After adding a song, click on it to review and update its details, add arrangeme
 
 ### Free Songs from WorshipCommons
 
-Your search results may also include a **WorshipCommons — free** section alongside the regular results. These are Sunday-ready songs from [WorshipCommons](https://worshipcommons.org) that have been reviewed and licensed for worship use. Each result shows a review badge such as **Sunday-ready** and a license badge -- **Free for worship** or **Public domain** -- so you know the terms before you add it.
+Your search results may also include a **WorshipCommons — free** section alongside the regular results. These are published songs from [WorshipCommons](https://worshipcommons.org), licensed for worship use. Up to 20 are listed, with title matches first. Each result shows a review badge such as **Sunday-ready** and a license badge -- **Free for worship** or **Public domain** -- so you know the terms before you add it.
 
-- Click a WorshipCommons result to add it to your library, just like a regular search result. The song gets a **WorshipCommons** external link back to its listing.
+- Click a WorshipCommons result to add it to your library, just like a regular search result. Its words, chords, and credits are copied into the arrangement, and the song gets a **WorshipCommons** external link back to its listing. If the chart can't be read, nothing is added and you see "This song could not be added. Please try again."
 - Click **View on WorshipCommons** to open the original listing in a new tab.
-- If you follow a link from WorshipCommons into B1 Admin to add a song, the **Songs** page opens the search dialog with just that song in it. When the link names a key, the result shows that key, so you can check it before you click the song to add it. Nothing is added until you click it.
+- If you follow a link from WorshipCommons into B1 Admin to add a song, the **Songs** page opens the search dialog with just that song in it. When the link names a key, the result shows that key, so you can check it before you click the song to add it, and the arrangement is added in that key. Nothing is added until you click it.
 
-Only songs that have passed WorshipCommons' review process appear here, so the selection may be smaller than the main song database.
+The badge tells you how complete a song's materials are. Not every song is **Sunday-ready**, so check the words and chords of the others before you use them.
 
 To browse the full WorshipCommons library, print charts, or export slides, see the [WorshipCommons docs](../../worship-commons/index.md).
 

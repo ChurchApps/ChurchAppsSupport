@@ -35,8 +35,9 @@ The Blog page lets you publish news, updates, and devotionals to your church web
 5. Choose a **Category** (pick an existing one or type a new one) and optional comma-separated **Tags**.
 6. Click **Select Image** to choose a photo from your [Files](./files.md) gallery, or upload a new one. Uploaded photos open in a built-in crop tool locked to a 16:9 ratio, so you can frame any photo to fit the post header and listing cards.
 7. Set the **Author** -- it defaults to you, but you can search for and select any person in your database.
-8. Turn on **Published** when you are ready to make the post public. A **Publish Date** field appears, set to today; change it if you want a different date. Leave the switch on **Draft** to save the post as a draft.
-9. Click **Save**. A post needs a title and a web address that no other post uses.
+8. Under **Who can read this**, choose **Everyone** (the default), **Members**, or **Staff**. Posts limited to members or staff need a sign-in, show a lock label in the post list, and are left out of the RSS feed.
+9. Turn on **Published** when you are ready for people to read the post. A **Publish Date** field appears, set to today; change it if you want a different date. Leave the switch on **Draft** to save the post as a draft.
+10. Click **Save**. A post needs a title and a web address that no other post uses.
 
 :::tip
 Set a **Publish Date** in the future to schedule a post. It stays hidden from visitors and shows a **Scheduled** chip in the Blog list until that date arrives.
@@ -48,7 +49,7 @@ Each post in the list shows one of three states:
 
 - **Draft** -- Not published. Only visible in the admin.
 - **Scheduled** -- Published is on, but the publish date is in the future.
-- **Published** -- Live on your website and included in the RSS feed.
+- **Published** -- Live on your website, and included in the RSS feed if everyone can read it.
 
 ## Editing, Previewing, and Deleting Posts
 

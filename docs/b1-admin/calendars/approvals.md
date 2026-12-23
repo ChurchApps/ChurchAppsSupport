@@ -15,7 +15,7 @@ The Approvals page is where administrators review and act on pending room and re
 <h4>Before You Begin</h4>
 
 - Configure rooms or resources with an **Approval Group** in [Rooms & Resources](./rooms-resources.md)
-- You need the **Edit Content** permission, or **Resolve Calendar Conflicts & Approvals** (both in the **Content** section of [Roles & Permissions](../settings/roles-permissions.md)). Without **Edit Content**, the **Calendars** menu isn't shown -- open Approvals from the **Dashboard**'s pending-approvals link or the approval email instead.
+- You need the **Edit Content** permission, or **Resolve Calendar Conflicts & Approvals** (both in the **Content** section of [Roles & Permissions](../settings/roles-permissions.md)). Without **Edit Content**, the **Calendars** menu shows only the pages your role can open, such as **Approvals**.
 
 </div>
 

@@ -22,12 +22,21 @@ This screen appears in [Plan Mode](../plan-mode/index.md) when FreePlay can't re
 Download the week's content while the building has a good connection. Everything you download plays without internet on Sunday. See [Downloads and Storage](./downloads-and-storage.md).
 :::
 
+## "Couldn't check for a newer plan" {#couldnt-check-for-a-newer-plan}
+
+The TV couldn't reach the plan, so it offers the one already saved on it. You can play that plan as usual. It may be missing changes made since the TV last checked.
+
+## Some Files Didn't Download
+
+When files fail to download, the plan or content screen says how many. Choose **Retry Download** to try them again, or **Play Anyway** to start now. The missing files are streamed, so they need a connection.
+
 ## "Video failed to load" or "Image failed to load" {#video-failed-to-load-or-image-failed-to-load}
 
 During playback, a file that won't open shows this message with **Skipping to next item...** for a few seconds, then FreePlay moves on by itself. A video that hasn't started within 15 seconds is treated the same way.
 
 - **A downloaded image that fails** is deleted from storage so the next download fetches a fresh copy. Download the lesson again from its provider.
-- **A streamed video that fails** usually means a slow connection. Download the content instead of streaming it.
+- **A streamed video that loses its connection** shows **Reconnecting...** and picks up where it left off. FreePlay keeps trying for a minute or two before it moves on.
+- **A streamed video that never starts** usually means a slow connection. Download the content instead of streaming it.
 - **On a TV paired to a calendar**, FreePlay takes the bad file out of rotation and downloads it again on its own.
 
 ## "Playback failed - Press back to return"

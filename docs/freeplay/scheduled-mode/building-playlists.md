@@ -47,6 +47,8 @@ Connected providers have up to three actions:
 - **Refresh** - Renew the provider's sign-in and confirm with a status message. Only shown for linked accounts
 - **Unlink** - Disconnect the account after you confirm. Playlists that use its files stay as they are, but screens can't fetch those files until you connect it again
 
+If a provider shows **Sign-in expired · reconnect so screens can keep updating**, click **Reconnect** and sign in again. Screens keep playing what they already downloaded in the meantime.
+
 Public providers only have **Browse**, since there's nothing to sign in to.
 
 :::info

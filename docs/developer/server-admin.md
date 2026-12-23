@@ -90,11 +90,15 @@ The Reports tab handles copyright and policy/quality reports filed against alrea
 
 The Assets tab is a searchable browser of published content with actions to **Feature** an asset (highlights it on the product's home page), **Unpublish**/**Republish** it, or **Remove** it (with a copyright or policy reason).
 
-For songs specifically, this is also where a song becomes **Sunday-ready** and eligible to appear in a church's B1 Admin song search: a reviewer opens the asset and marks each published key as **Listened** once they've listened through it and confirmed the score, chords, and slides are all present. A song only becomes Sunday-ready once every key is checked off.
+For songs specifically, this is also where a song becomes **Sunday-ready**, the badge churches see on it in B1 Admin's song search: a reviewer opens the asset and marks each published key as **Listened** once they've listened through it and confirmed the score, chords, and slides are all present. A song only becomes Sunday-ready once every key is checked off.
 
 :::info
-Commons moderation is staff-only — individual churches never see this queue. The one place an individual church's B1 Admin touches Commons data is the "WorshipCommons — free" section of the [song search](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons), which only surfaces songs that have already been through this review process.
+Commons moderation is staff-only — individual churches never see this queue. The one place an individual church's B1 Admin touches Commons data is the "WorshipCommons — free" section of the [song search](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons), which only surfaces published songs.
 :::
+
+### Writers
+
+The Writers tab connects a songwriter's ChurchApps account to their WorshipCommons writer page. Search for the writer, then click **Link account** and choose the account, or **Unlink** to remove the connection. The linked account can edit the writer page's bio, links, and support links. Use this for co-writers: one who has no writer record yet can be linked by their full credit name.
 
 See the [Content Commons architecture](/docs/developer/architecture/commons) page for the underlying data model and submission lifecycle.
 

@@ -102,6 +102,7 @@ The **Member portal** item in the same Mobile section (`/mobile/b1-mobile`, titl
 
 - **Directory Approval Group** -- The group that reviews member directory updates, and [account deletion requests](../profile/account-deletion.md), before they take effect.
 - **Show in Directory** -- Who can open the member directory and who is listed in it: **Admins Only**, **Members and Above** (the default), **Regular Attendees and Above**, or **Visitors and Above**. People whose membership status is below the level you pick don't see the directory and aren't listed in it. **Admins Only** closes the directory to everyone except staff with the People &gt; View permission (a Staff membership status alone isn't enough), who can always open the directory and see everyone, whatever this is set to. Guests are never included, since anyone who self-registers online starts out as a guest.
+- **Directory Opens To** -- Whether the directory first lists **People** (the default) or **Households**. Members can switch between the two.
 - **Visibility Preference** -- Sets the church-wide default for members who haven't chosen their own setting yet. **Address**, **Phone Number**, and **Email** each have their own dropdown (each starts at **Members**), with the same five levels available everywhere visibility is configured:
   - **Everyone** -- visible to anyone, including anonymous visitors
   - **Members** -- visible only to people with a Member or Staff record

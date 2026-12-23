@@ -63,6 +63,8 @@ Available B1 fields include:
 - Email, Home Phone, Mobile Phone, Work Phone
 - Address Line 1, Address Line 2, City, State, Zip Code
 - Birth Date, Anniversary, Gender, Marital Status, Membership Status
+- Household Role (Head, Spouse, Child), Grade
+- Name Tag Notes — allergies and other short notes printed on name tags, up to 20 characters. Longer notes are cut, and the preview warns you and shows what will be left
 - Household/Family Name — people with the same value here are put in one household. Map this column if you want families kept together; sharing a last name isn't enough, and anyone without a value gets a household of their own
 - Group Name — assigns the person to a group by name
 - **Custom Field (match by name)** — saves the column into one of your church's [custom person fields](../settings/custom-fields.md). A **B1 field name** box appears, filled in with the column header. Change it to the field's name exactly as it appears in B1 (capitalization doesn't matter).
@@ -90,7 +92,7 @@ After uploading, the tool displays a preview of everything that will be imported
 - **Donations** — Batches, funds, donors, and amounts.
 - **Forms** — Form names and content types.
 
-Above the tabs, the tool counts the **People**, **Households**, **Groups**, **Gifts**, **Attendance**, and **Forms** it read, and runs a set of checks. A green box means nothing is blocking the transfer; a yellow box lists the checks that need attention (for example, gifts whose donor isn't in the file) and how many people look like possible duplicates of each other. If the file has gifts, **Giving summary** shows the totals by currency so you can compare them with your old system.
+Above the tabs, the tool counts the **People**, **Households**, **Groups**, **Gifts**, **Attendance**, and **Forms** it read, and runs a set of checks. A green box means nothing is blocking the transfer; a yellow box lists the checks that need attention (for example, gifts whose donor isn't in the file) and how many people look like possible duplicates of each other. It also names any columns that hold data B1 will not save, so keep your original file. If the file has gifts, **Giving summary** shows the totals by currency so you can compare them with your old system.
 
 Open **Review and repair records** to fix problems without editing your file. Changes here affect this transfer only:
 
@@ -124,7 +126,7 @@ A gift split across several funds is written as one row per fund in the Breeze, 
 When you import into the **B1 Database**, the tool compares each incoming person with the people already in B1 and lists likely matches under **Review possible duplicates**. Each one shows the incoming and existing person side by side (name, email, phones, address, birthday, and household) and what they matched on. A birthday that doesn't agree is flagged in orange. For each incoming person, choose:
 
 - **Keep both** (the default) — adds the incoming person as someone new.
-- **Link existing** — uses the existing B1 person and household instead of creating a new one. Their gifts, attendance, and other records attach to that person.
+- **Link existing** — uses the existing B1 person and household instead of creating a new one. Their gifts, attendance, and other records attach to that person, and any new relatives and pickup contacts in the file join that person's household. If linked relatives are in different B1 households, choose which one to use.
 - **Merge blank fields** — links like **Link existing**, and also fills in the existing person's phone, email, or birthday where B1 has none. Nothing already in B1 is overwritten, and custom field values aren't changed.
 - **Skip and exclude related records** — leaves the person out, along with their gifts and other records.
 
@@ -160,7 +162,7 @@ After an import into the **B1 Database** finishes, **Verify the transfer** compa
 
 **Recent activity on this browser** lists up to 20 recent transfers (format, time, and outcome). It is only a record: it can't resume or undo a run.
 
-If a step fails, the transfer stops there. For an import, the message tells you that some records may have been saved and which batch to check. Look at that batch under **Settings > Batches** in B1 Admin, and undo it if needed, before you run the import again. Otherwise you could bring people or gifts in twice.
+If a step fails, the transfer stops there. For an import, the message tells you that some records may have been saved and which batch to check. Look at that batch under **Settings > Batches** in B1 Admin, and undo it if needed, before you run the import again. Otherwise you could bring people or gifts in twice. **Undo Import** is also offered on screen for the records B1 confirmed before the failure.
 
 :::warning
 Do not close your browser while the transfer is running. Wait until all steps show as complete.
@@ -221,7 +223,7 @@ Once the transfer is complete, take a few minutes to verify your data:
 
 1. Browse the [People](../people/adding-people.md) page and spot-check a few profiles.
 2. Confirm that names, emails, phone numbers, and addresses came through correctly.
-3. Check that household connections are intact. Each person's household role (Head, Spouse, Child, or Other) is carried over when the source has one: the **householdRole** column in a B1 Import Zip, **Family Role** in Breeze or Tithe.ly, and **Family Position** in CCB / Pushpay. Roles such as "Head of Household", "Primary", "Wife", or "Son" are converted to the matching B1 role. Planning Center and Custom CSV / Excel imports have no role column, so those people are set to **Other**; you can change a role from the person's household on the [People](../people/adding-people.md#managing-households) page.
+3. Check that household connections are intact. Each person's household role (Head, Spouse, Child, or Other) is carried over when the source has one: the **householdRole** column in a B1 Import Zip, **Family Role** in Breeze or Tithe.ly, **Family Position** in CCB / Pushpay, and the column you map to **Household Role** in a Custom CSV / Excel file. Roles such as "Head of Household", "Primary", "Wife", or "Son" are converted to the matching B1 role. People without a role in the file are set to **Other**, except that a child marked as one in the export stays a child; you can change a role from the person's household on the [People](../people/adding-people.md#managing-households) page.
 4. Review any imported groups and giving records.
 
 If you notice issues, you can edit individual profiles from the People page. You can also run the transfer tool again to [export your data](exporting-data.md) as a backup.

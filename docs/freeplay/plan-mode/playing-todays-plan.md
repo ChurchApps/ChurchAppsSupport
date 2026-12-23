@@ -53,6 +53,7 @@ FreePlay also downloads the current plan in the background each time the app sta
 
 ## If the Plan Won't Load
 
+- If the TV already has a saved plan, it offers that one with the note **Couldn't check for a newer plan. This is the one saved on this TV.**
 - **The plan could not be loaded** with **Make sure a plan is scheduled for this plan type** means B1 Admin has no current plan for that plan type. Schedule one, then select **Try Again**.
 - **You're offline** (**Internet access is currently unavailable**) means the TV can't reach the internet. If the plan was downloaded earlier, press **Play Downloaded Content** to play it anyway. See [Troubleshooting FreePlay](../getting-started/troubleshooting.md#the-tv-says-youre-offline).
 

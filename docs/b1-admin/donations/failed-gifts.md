@@ -1,13 +1,13 @@
 ---
-title: "Failed Recurring Gifts"
-description: "Find recurring gifts the payment gateway could not collect in B1 Admin, retry them, follow the reminder emails donors receive, and clear failed gateway events."
+title: "Failed Gifts"
+description: "Find recurring and one-time bank gifts the payment gateway could not collect in B1 Admin, retry them, follow the reminder emails donors receive, and clear failed gateway events."
 ---
 
-# Failed Recurring Gifts
+# Failed Gifts
 
 <div class="article-intro">
 
-When a donor's scheduled gift cannot be charged -- an expired card, a declined payment, an empty account -- B1 records it as a failed gift instead of quietly dropping it. The **Failed Gifts** page gathers these in one place so you can retry the charge or follow up with the donor, and B1 emails the donor on your behalf while the gift is unpaid.
+When a donor's scheduled gift cannot be charged, or a one-time bank gift is returned -- an expired card, a declined payment, an empty account -- B1 records it as a failed gift instead of quietly dropping it. The **Failed Gifts** page gathers these in one place so you can retry the charge or follow up with the donor, and B1 emails the donor on your behalf while the gift is unpaid.
 
 </div>
 
@@ -21,11 +21,11 @@ When a donor's scheduled gift cannot be charged -- an expired card, a declined p
 
 ## How a Gift Ends Up Here
 
-Each time Stripe or Kingdom Funding tries to collect a recurring gift and the payment fails, it tells B1, and B1 saves a donation with the status **Failed** for that attempt. Failed gifts are kept out of batch totals, the Summary dashboard, fund totals, campaign progress, and giving statements, so your reports only count money that arrived. Only Stripe and Kingdom Funding report failed recurring charges to B1; one-time gifts that are declined at checkout never become a record. On Kingdom Funding, a failed charge is recorded only when B1 can tell which donor's saved payment method it was, since without a donor there is no one to email and nothing to retry.
+Each time Stripe or Kingdom Funding tries to collect a recurring gift and the payment fails, it tells B1, and B1 saves a donation with the status **Failed** for that attempt. Failed gifts are kept out of batch totals, the Summary dashboard, fund totals, campaign progress, and giving statements, so your reports only count money that arrived. Only Stripe and Kingdom Funding report failed recurring charges to B1. A one-time gift from a bank account is listed here too if the bank rejects it after checkout; one-time gifts that are declined at checkout never become a record. On Kingdom Funding, a failed charge is recorded only when B1 can tell which donor's saved payment method it was, since without a donor there is no one to email and nothing to retry.
 
 ## The Failed Gifts Page
 
-Open the [Jump menu](../introduction.md#getting-around-with-the-jump-menu), expand **Donations**, and click **Failed Gifts** (or go to **/donations/failed**). The page is titled **Failed Recurring Gifts** and its subtitle sums up the list: "3 failed · $275 at risk". The amount is converted to your church currency if the gifts were made in another one.
+Open the [Jump menu](../introduction.md#getting-around-with-the-jump-menu), expand **Donations**, and click **Failed Gifts** (or go to **/donations/failed**). The subtitle under the page title sums up the list: "3 failed · $275 at risk". The amount is converted to your church currency if the gifts were made in another one.
 
 Each row shows:
 
@@ -35,7 +35,7 @@ Each row shows:
 - **Gateway Message** -- the reason the gateway gave, such as the card issuer's decline message. Long messages are shortened; hover to read the whole text
 - **Retry** -- a button for people with **Edit Donations**, shown when your gateway can retry (Stripe or Kingdom Funding)
 
-When nothing is outstanding the page says "No failed recurring gifts."
+When nothing is outstanding the page says "No failed gifts."
 
 ## Retrying a Charge
 

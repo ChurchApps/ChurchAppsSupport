@@ -45,7 +45,7 @@ You can install B1 Admin on your phone, tablet, or computer so it opens from you
 - **Chrome, Edge, and Android** -- click **Install B1Admin** and confirm the browser's install prompt. If the prompt can't open, B1 Admin tells you to "Open your browser menu and choose Install B1Admin if available."
 - **iPhone and iPad** -- tap **Install B1Admin** for the steps: "Open B1Admin in Safari, tap Share, choose Add to Home Screen, then tap Add."
 
-The button is hidden once B1 Admin is installed and when you are already using the installed app. The installed app is the same B1 Admin, signed in with the same account.
+The button is hidden once B1 Admin is installed and when you are already using the installed app. The installed app is the same B1 Admin, signed in with the same account. It needs an internet connection; without one it shows "You're offline." You can also turn on [push notifications](./notifications.md#push-notifications) for the device.
 
 <a id="finding-anything-quickly-with-the-command-palette"></a>
 

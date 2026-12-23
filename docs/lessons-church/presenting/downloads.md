@@ -33,7 +33,7 @@ Not every lesson includes all of these. The available materials depend on what t
 ## Where to Find Downloads
 
 1. Open the lesson and choose the **Venue** for your room.
-2. In the sidebar, find the **Downloads** heading. Each entry is a bundle (a zip file such as "Lesson 1 Media" or "Printables") or a video, with a download icon.
+2. In the sidebar, find the **Downloads** heading. Each entry is a bundle (a zip file such as "Lesson 1 Media" or "Printables") or a video, with a download icon. Bundles show their file size.
 3. Click an entry to download it. Unzip bundles to get at the individual files.
 
 The list covers the files that lesson actually uses. Providers attach some bundles to a whole study or program, and those appear under each lesson that draws on them, so you will not find a separate downloads area on program or study pages.

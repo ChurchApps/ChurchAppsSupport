@@ -27,8 +27,9 @@ Presenter Mode turns a lesson's media into a full-screen slideshow. Every video 
 
 ## Moving Between Items
 
-- Press the **right arrow** key, or click the arrow button on the right edge of the screen, to go to the next video or slide.
-- Press the **left arrow** key, or click the arrow button on the left edge, to go back.
+- Press the **right arrow**, **Page Down**, or **Space** key, or click the arrow button on the right edge of the screen, to go to the next video or slide.
+- Press the **left arrow** or **Page Up** key, or click the arrow button on the left edge, to go back.
+- Your place in the lesson and the section name show briefly when you move. Move the mouse to bring them back.
 - The order follows the lesson: every **Play** action from the first section to the last, including each slide of a slideshow and any add-on worship videos. Nothing else from the lesson (scripts, notes, instructions) is shown, so keep your script open on another device or on paper.
 
 ## Ending the Presentation
@@ -36,7 +37,7 @@ Presenter Mode turns a lesson's media into a full-screen slideshow. Every video 
 Click the **X** button in the top-right corner, or press **Escape** to leave full screen. Either returns you to the lesson page.
 
 :::info
-Vimeo videos the provider marked as looping (for example, a countdown or background loop) repeat until you press the arrow key. Everything else plays once and then waits.
+Videos the provider marked as looping (for example, a countdown or background loop) repeat until you press the arrow key. Everything else plays once and then waits.
 :::
 
 ## Using with FreePlay

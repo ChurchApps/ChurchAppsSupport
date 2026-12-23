@@ -31,7 +31,7 @@ If you are signed out, you'll see "Sign in to see your week" and a **Sign In** b
 
 The **Upcoming** section lists your next three items in date order, each tagged with a type badge. If you have more, tap **All upcoming** to see the full list (up to twelve items; switch to **Calendar** to see everything), and **Back to Me** to return.
 
-- **Serving** -- Your volunteer positions on upcoming service plans, with the date and start time of the service you're serving in (the time your team is needed when the plan has several service times, or just the date if the plan has no times). Tap one to open the plan.
+- **Serving** -- Your volunteer positions on upcoming service plans, with the date and start time of the service you're serving in (the time your team is needed when the plan has several service times, or just the date if the plan has no times). Positions you declined are left out; they still show on your Serving page. Tap one to open the plan.
 - **Registration** -- Events you have [registered for](../events/registering.md). Tap through to your [registrations](../events/my-registrations.md).
 - **Event** -- Upcoming events from groups you belong to. Tap one to open the group's events.
 

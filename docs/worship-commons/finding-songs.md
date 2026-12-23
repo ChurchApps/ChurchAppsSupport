@@ -23,6 +23,8 @@ The home page at [worshipcommons.org](https://worshipcommons.org) is a shortcut 
 
 Each album card has a play button (a demo recording when the writer shared one, otherwise a piano preview of the melody) and a bookmark that saves the song to your account. You'll be asked to sign in the first time you save.
 
+To read through the whole library instead, click **Songs A–Z** in the footer. It has a page for each letter and one for each language with at least five songs.
+
 ## Searching the Library
 
 1. Click **Discover** (or **Browse Songs**) at the top of any page.

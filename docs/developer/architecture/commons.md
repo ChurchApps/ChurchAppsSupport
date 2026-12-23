@@ -23,7 +23,7 @@ Approving a submission runs a product-specific **publish hook** (`Api/src/module
 
 ## Church-facing consumption
 
-Beyond moderation, B1Admin also reads from the commons spine directly: its Serving → Songs "Add Song" search queries `GET /songs?sundayReady=true` alongside the existing external song database, surfacing published WorshipCommons songs that staff have marked Sunday-ready (see the listen gate below) with a license badge. Selecting one links the new `SongDetail` back to its source via `songDetailLinks`. This is the one path where an individual church's B1Admin touches commons data directly, rather than through the staff-only Server Admin tools. See the support doc's [Free Songs from WorshipCommons](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons) section for the church-facing description.
+Beyond moderation, B1Admin also reads from the commons spine directly: its Serving → Songs "Add Song" search covers every published WorshipCommons song alongside the existing external song database, showing each with a confidence badge (Sunday-ready songs have passed the listen gate below) and a license badge. Selecting one copies the chart into the new arrangement and links the new `SongDetail` back to its source via `songDetailLinks`. This is the one path where an individual church's B1Admin touches commons data directly, rather than through the staff-only Server Admin tools. See the support doc's [Free Songs from WorshipCommons](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons) section for the church-facing description.
 
 ## Moderation queue
 
