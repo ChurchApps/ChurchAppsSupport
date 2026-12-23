@@ -33,7 +33,7 @@ Native event registration lives in the content module and, since the paid-regist
 Three rules hold across the stack:
 
 1. **The server owns the price.** Clients submit type ids, selection ids, and quantities; `RegistrationPricingHelper.computeTotal()` computes the total server-side and coupons are re-validated at charge time. A client-supplied amount is never trusted.
-2. **Capacity is enforced atomically at insert time.** Every capacity-limited insert uses an `INSERT … SELECT … FROM dual WHERE (count of active rows) < capacity` statement, so two simultaneous registrations can't both take the last spot. Counts are derived from status (`pending`/`confirmed`), never stored.
+2. **Capacity is enforced atomically at insert time.** Every capacity-limited insert puts the count in the `INSERT … SELECT … FROM dual WHERE …` statement itself, so two simultaneous registrations can't both take the last spot. Event capacity counts **people**, not registrations. Counts are derived from status (`pending`/`confirmed`), never stored.
 3. **Payments ride the giving rails.** `RegistrationController` calls the shared `GatewayService.processCharge` with the church's configured gateway — the same provider abstraction, tokenization model, and SCA handling as donations.
 
 ## Data model (`Api/src/modules/content`)
@@ -70,11 +70,11 @@ Everything is under `/content/registrations` (`controllers/RegistrationControlle
 | `POST /types`, `DELETE /types/:id` (same for `/selections`, `/coupons`) | `registrations.edit` | Staff settings CRUD |
 | `POST /coupons/validate` | public | Inline discount-code validation during the wizard |
 | `GET /coupons/event/:eventId` | staff | Coupons with uses counts |
-| `GET /event/:eventId` · `GET /event/:eventId/count` | staff · public | Roster; active-count for capacity display |
+| `GET /event/:eventId` · `GET /event/:eventId/count` | staff · public | Roster; `{ count }`, the number of people on active registrations, for capacity display |
 | `GET /event/:eventId/household` | authed | `{ personIds }`: which of the caller's own household members are already on an active registration for the event (drives the wizard's **Already registered** marks) |
 | `POST /event/:eventId/balance-reminders` | `registrations.edit` | Emails every active registrant who owes money; returns `{ sent }` |
 | `GET /person/:personId` · `GET /:id` · `GET /payments/:registrationId` | authed | My Registrations, detail, payment history |
-| `PUT /:id` | owner/staff | Post-submission edit — replaces members and selection choices with fresh atomic capacity checks, recomputes `totalAmount`; never auto-charges or refunds. A body with only `formSubmissionId` or `notes` doesn't reprice (used by **Answer questions**) |
+| `PUT /:id` | owner/staff | Post-submission edit — replaces members and selection choices with fresh atomic capacity checks (409 `status: "full"` when the edit adds people past the event capacity), recomputes `totalAmount`; never auto-charges or refunds. A body with only `formSubmissionId` or `notes` doesn't reprice (used by **Answer questions**) |
 | `POST /:id/pay` | owner/staff | "Complete payment": charges `totalAmount − amountPaid` (409 while `waitlisted`), confirms a `pending` registration once paid in full |
 | `POST /:id/payments` | `registrations.edit` | Record an offline payment (`cash` / `check` / `other`) |
 | `POST /:id/refunds` | `registrations.edit` | Record an offline refund (no gateway call) |
@@ -99,17 +99,16 @@ The wizard calls `POST /coupons/validate` for inline feedback, but `register` re
 
 ## The atomic capacity idiom
 
-Every capacity-limited insert races safely without transactions or locks by making the capacity check part of the `INSERT` itself. Event-level (`RegistrationRepo.atomicInsertWithCapacityCheck`):
+Every capacity-limited insert makes the capacity check part of the `INSERT` itself. Event capacity counts people: every attendee row, plus the registrant when no row could be them (`helpers/registrationPeople.ts`, with the same rule in SQL in `RegistrationRepo`). The attendee rows are saved in the same `withChurchTransaction` as the registration, because they make up the count the next sign-up is checked against. Event-level (`RegistrationRepo.atomicInsertWithCapacityCheck`):
 
 ```sql
 INSERT INTO registrations (id, churchId, eventId, ...)
   SELECT ?, ?, ?, ...
   FROM dual
-  WHERE (SELECT COUNT(*) FROM registrations
-         WHERE eventId=? AND churchId=? AND status IN ('pending','confirmed')) < ?
+  WHERE (…people on the event's pending and confirmed registrations…) + ? <= ?  -- party size, capacity
 ```
 
-Zero affected rows means "at capacity". The same idiom guards per-type inserts (`RegistrationMemberRepo.atomicInsertWithTypeCapacity`, counting members joined to active registrations) and per-selection quantities (`RegistrationSelectionChoiceRepo.atomicInsertWithCapacityCheck`, using `COALESCE(SUM(quantity),0) + ? <= capacity`). When any member or selection insert fails mid-registration, the controller rolls the partial registration back with `deleteCascade()` and reports which type or selection sold out.
+Zero affected rows means the whole party does not fit. An event that is already over capacity keeps everyone on it and admits no one new until the count drops. The same idiom guards per-type inserts (`RegistrationMemberRepo.atomicInsertWithTypeCapacity`, counting members joined to active registrations) and per-selection quantities (`RegistrationSelectionChoiceRepo.atomicInsertWithCapacityCheck`, using `COALESCE(SUM(quantity),0) + ? <= capacity`). When any member or selection insert fails mid-registration, the controller rolls the partial registration back with `deleteCascade()` and reports which type or selection sold out.
 
 ## Payment flow
 
@@ -154,18 +153,18 @@ All three reject an identical row keyed in again within 60 seconds as a double s
 
 ## Cancellation, restore, and delete {#cancellation-restore-and-delete}
 
-- **Cancel** (`POST /:id/cancel`). The registrant or `registrations.edit` staff; a registrant is refused with 403 when the event's `allowSelfCancel` is `false`. Already-cancelled rows return 400, so the transition happens once: status becomes `cancelled`, `cancelledDate` is set, `registration.cancelled` is emitted via `WebhookDispatcher` with the same shape as `registration.created` (also exposed as the workflow trigger "Event · Registration Cancelled" in `EventTriggerHelper`), the cancellation email goes out, and the oldest waitlisted registration is promoted. Payment rows are kept.
+- **Cancel** (`POST /:id/cancel`). The registrant or `registrations.edit` staff; a registrant is refused with 403 when the event's `allowSelfCancel` is `false`. Already-cancelled rows return 400, so the transition happens once: status becomes `cancelled`, `cancelledDate` is set, `registration.cancelled` is emitted via `WebhookDispatcher` with the same shape as `registration.created` (also exposed as the workflow trigger "Event · Registration Cancelled" in `EventTriggerHelper`), the cancellation email goes out, and waitlisted registrations are promoted into the freed places. Payment rows are kept.
 - **Restore** (`POST /:id/restore`, `registrations.edit`). Only from `cancelled`. Checks, in order: nobody on the registration is on another active registration (409 `already-registered`); event capacity via `RegistrationRepo.restoreWithCapacityCheck`, an atomic update in the same style as the insert idiom (409 `event-full`); then per-type capacity and coupon `maxUses`, undoing the restore with 409 `type-full` or `coupon-max-uses` if either is now over. The restored status is `pending` when a balance is owed and `confirmed` otherwise, and `cancelledDate` is cleared. Restore doesn't promote or send email.
 - **Delete** (`DELETE /:id`, `registrations.edit`). Refused with 409 `registration-has-payments` when the registration has any `registrationPayments` rows, so the ledger is never erased; staff cancel instead. Otherwise `deleteCascade()` and waitlist promotion.
 
 ## Waitlist lifecycle
 
-When the event is full and the event's `waitlistEnabled` flag is on, `register` saves the party as `waitlisted` (skipping capacity checks) and sends the normal confirmation email marked as a waitlist spot. Promotion happens three ways — `cancel`, `delete`, and the staff `promote` endpoint — all funneling into `RegistrationRepo.promoteFromWaitlist`, which picks the oldest waitlisted row and flips it atomically:
+When the event has no room for the whole party and the event's `waitlistEnabled` flag is on, `register` saves the party as `waitlisted` (skipping capacity checks) and sends the normal confirmation email marked as a waitlist spot. Promotion happens on `cancel`, `delete`, an edit that removes people, and the staff `promote` endpoint, all funneling into `RegistrationRepo.promoteFromWaitlist`, which takes the longest-waiting registration that fits and flips it atomically. Cancels, deletes, and edits that remove people keep promoting until as many people have come in as left:
 
 ```sql
 UPDATE registrations SET status='pending', waitlistNotifiedDate=NOW()
   WHERE id=? AND status='waitlisted'
-    AND (…active count for the event…) < ?
+    AND (…people on active registrations, plus this one…) <= ?
 ```
 
 The `status='waitlisted'` guard means concurrent promotions can't double-promote a row, and the capacity subquery means a promotion can't oversell. Promoted rows land on `pending` — not `confirmed` — because a balance may still be owed; `RegistrationHelper.sendWaitlistAvailabilityEmail` tells the registrant their spot opened and, when `totalAmount − amountPaid > 0`, links to the church's B1 `/mobile/registrations` page (My Registrations), built from `B1AppRoot` and the church subdomain. Paying (or having no balance) confirms them.
