@@ -104,7 +104,8 @@ The events are grouped by the record they describe:
 | Groups | `group.created`, `group.updated`, `group.destroyed` |
 | Group members | `group.member.added`, `group.member.removed`, `group.member.requested` (someone asks to join a group) |
 | Households | `household.created`, `household.updated`, `household.destroyed` |
-| Donations | `donation.created`, `donation.updated` |
+| Donations | `donation.created`, `donation.updated`, `donation.completed` (a pending gift clears), `donation.refunded` |
+| Recurring gifts | `subscription.created`, `subscription.cancelled` |
 | Attendance | `attendance.recorded`, `attendance.checkout` |
 | Sessions | `session.created` |
 | Forms | `form.submission.created` |

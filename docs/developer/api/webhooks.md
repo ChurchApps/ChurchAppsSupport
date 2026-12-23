@@ -93,8 +93,12 @@ Event names follow the pattern `{entity}.{action}`. Fetch the live list from `GE
 | `group.member.added` | A person is added to a group |
 | `group.member.removed` | A person is removed from a group |
 | `group.member.requested` | A member asks to join a group that requires approval (payload carries `groupName` and `personName`) |
-| `donation.created` | A gift is recorded, by manual entry or online. A gift that starts out pending fires once, when it is first recorded with `status` `pending` |
-| `donation.updated` | A donation record is edited and saved. A status change on its own (pending to complete, failed, refunded) does not fire an event |
+| `donation.created` | A gift is recorded, by manual entry or online. A gift that starts out pending fires once, when it is first recorded with `status` `pending`; `donation.completed` follows if it clears |
+| `donation.updated` | A donation record is edited and saved. A status change reported by the payment gateway does not fire this event |
+| `donation.completed` | A pending gift clears, or a failed gift is paid by a retry. Fires once per gift. A gift that is already complete when it is recorded only fires `donation.created` |
+| `donation.refunded` | All or part of a gift is refunded, in B1 or at a gateway that reports it (Stripe, PayPal, Paystack; Kingdom Funding reports voids only). Fires once per refund. `refundAmount` is what this refund sent back. After a partial refund `status` stays `complete` and `amount` is what is left; after a full refund `status` is `refunded` and `amount` is what was given |
+| `subscription.created` | A donor starts a recurring gift (payload carries `amount`, `interval`, and `subscriptionFunds`) |
+| `subscription.cancelled` | A recurring gift stops: canceled by the donor or staff in B1, or ended at a gateway that reports it (Stripe, PayPal, Paystack). The payload carries `subscriptionFunds`. Pausing does not fire it |
 | `attendance.recorded` | A visit is logged (manual entry or check-in) |
 | `attendance.checkout` | A checked-in person is checked out at a kiosk (payload carries `checkoutTime` and `checkedOutBy`) |
 | `session.created` | A new attendance session is created (manually or auto on first check-in) |
@@ -138,7 +142,7 @@ The body wraps the changed resource in a small envelope:
 
 For `*.destroyed` events, `data` contains only the `id` and `churchId` of the deleted record. `person.destroyed` also carries the deleted person's `email` when they had one.
 
-Events whose payloads reference other records by id also carry human-readable names, looked up when the event fires: `personName` and `groupName` on the group membership events, `personName` on attendance, donation, and list membership events, `groupName` on `session.created`, and `formName` (plus `personName` when the submission is tied to a person) on `form.submission.created`. Wherever `personName` is added, `personEmail` is added as well when the person has an email address on file. `form.submission.created` also carries `submitterName`, the name (or, failing that, the email) entered on the form.
+Events whose payloads reference other records by id also carry human-readable names, looked up when the event fires: `personName` and `groupName` on the group membership events, `personName` on attendance, donation, recurring gift, and list membership events, `groupName` on `session.created`, and `formName` (plus `personName` when the submission is tied to a person) on `form.submission.created`. Wherever `personName` is added, `personEmail` is added as well when the person has an email address on file. `form.submission.created` also carries `submitterName`, the name (or, failing that, the email) entered on the form.
 
 ## Connector Types
 
