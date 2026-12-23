@@ -38,7 +38,7 @@ Sett opp menighetens plan for direktesending. Opprett gjentakende ukentlige guds
 
 ### Innstillinger for strømming {#stream-settings}
 
-Siden **Innstillinger** under **Preken** styrer **innholdsfanene** – de innebygde fanene **Chat** og **Prayer** og dine egne **External URL**-lenker – som vises ved siden av direktesendingen din. Se [Innstillinger for strømming](./stream-settings.md).
+Siden **Innstillinger** under **Preken** styrer **innholdsfanene** – den innebygde fanen **Chat** og dine egne **External URL**-lenker – som vises ved siden av direktesendingen din. Se [Innstillinger for strømming](./stream-settings.md).
 
 ### Masseimport {#bulk-import}
 

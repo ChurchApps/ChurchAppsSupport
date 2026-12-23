@@ -1,13 +1,13 @@
 ---
 title: "Innstillinger for direktesending"
-description: "Velg fanene for innhold som vises ved siden av direktesendingen i B1 Admin: de innebygde fanene Chat og Bønn, samt eksterne URL-faner, med ikoner, rekkefølge og sletting."
+description: "Velg fanene for innhold som vises ved siden av direktesendingen i B1 Admin: den innebygde fanen Chat, samt eksterne URL-faner, med ikoner, rekkefølge og sletting."
 ---
 
 # Innstillinger for direktesending
 
 <div class="article-intro">
 
-Siden for innstillinger for direktesending styrer **fanene for innhold** som vises ved siden av videoen på menighetens side for direktesending. Bruk den til å slå på de innebygde fanene **Chat** og **Bønn**, og til å legge til faner for **ekstern URL** som viser seerne til en menighetsbrosjyre, preknotater, en giveside eller en annen lenke. Fanene vises for seerne i den rekkefølgen du angir her.
+Siden for innstillinger for direktesending styrer **fanene for innhold** som vises ved siden av videoen på menighetens side for direktesending. Bruk den til å slå på den innebygde fanen **Chat**, og til å legge til faner for **ekstern URL** som viser seerne til en menighetsbrosjyre, preknotater, en giveside eller en annen lenke. Fanene vises for seerne i den rekkefølgen du angir her.
 
 </div>
 
@@ -33,15 +33,14 @@ Hver fane har en **Lenketype**:
 
 - **Ekstern URL** -- Åpner en nettadresse du skriver inn. Dialogen forklarer at «Ekstern URL åpnes i en ny fane», slik at seerne kan se på lenken uten å miste strømmen. Dette er standard for en ny fane.
 - **Chat** -- Den innebygde livechatten. Chatten åpnes og lukkes rundt hver gudstjeneste etter innstillingene **Aktiver chat - minutter før** og **Aktiver chat - minutter etter** på gudstjenesten i [Tidspunkt for direktesending](./live-streaming.md#configuring-chat-and-video-settings). Verter med tillatelsen **Vertschat** får også en privat fane **Vertschat**; se [Legge til verter for strømmingen](./live-streaming.md#adding-streaming-hosts).
-- **Bønn** -- Den innebygde funksjonen for bønneforespørsler.
 
-Faner for Chat og Bønn trenger ingen URL. Eventuell adresse du skriver inn for dem, blir fjernet når du lagrer.
+En fane for Chat trenger ingen URL. Eventuell adresse du skriver inn for den, blir fjernet når du lagrer.
 
 ## Legge til en fane
 
 1. I boksen **Innholdsfaner** klikker du på **Legg til**. Dialogen **Opprett ny fane** åpnes («Konfigurer innstillinger for fanen i strømmesidepanelet»).
 2. Under **Fanevisning** skriver du inn teksten seerne skal se i **Fanetekst** (for eksempel «Brosjyre» eller «Chat»). Klikk i boksen **Ikon** for å åpne ikonvelgeren og velg et ikon. En ny fane starter med lenkeikonet.
-3. Under **Lenkekonfigurasjon** velger du **Lenketype**: **Ekstern URL**, **Chat** eller **Bønn**.
+3. Under **Lenkekonfigurasjon** velger du **Lenketype**: **Ekstern URL** eller **Chat**.
 4. For en fane av typen **Ekstern URL** skriver du inn hele adressen (for eksempel `https://example.com`) i boksen **Ekstern URL** som vises.
 5. Klikk på **Lagre fane**. Knappen viser **Lagrer ...** mens fanen lagres. Deretter lukkes dialogen, og den nye fanen vises nederst i listen.
 
@@ -68,7 +67,7 @@ Fanene vises for seerne i den rekkefølgen de står i listen. Hold musepekeren o
 3. Klikk på **Slett** for å bekrefte (knappen viser **Sletter ...** mens det jobbes), eller på **Avbryt** for å beholde fanen.
 
 :::info
-Når du sletter en fane for Chat eller Bønn, fjernes den bare fra sidepanelet. Chatloggen og innstillingene for chat på gudstjenestene endres ikke. Du kan legge til fanen igjen når som helst.
+Når du sletter en fane for Chat, fjernes den bare fra sidepanelet. Chatloggen og innstillingene for chat på gudstjenestene endres ikke. Du kan legge til fanen igjen når som helst.
 :::
 
 ## Kontrollere resultatet

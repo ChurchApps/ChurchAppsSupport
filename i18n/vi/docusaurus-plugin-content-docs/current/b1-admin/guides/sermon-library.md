@@ -65,7 +65,7 @@ Làm theo hướng dẫn [Phát trực tiếp](../sermons/live-streaming.md) đ�
 
 1. Nhập ID Kênh YouTube của bạn trong cài đặt phát trực tiếp
 2. Cấu hình lịch buổi nhóm định kỳ (ví dụ: Chúa nhật lúc 10:00 sáng)
-3. Tùy chỉnh các tab trang phát trực tiếp (Trò chuyện, Yêu cầu cầu nguyện và các liên kết tùy chỉnh) trên trang **Bài giảng > Cài đặt**
+3. Tùy chỉnh các tab trang phát trực tiếp (Trò chuyện và các liên kết tùy chỉnh) trên trang **Bài giảng > Cài đặt**
 
 :::info
 Khi bạn phát trực tiếp trên YouTube, trang phát trực tiếp B1 sẽ tự động nhận luồng phát. Không cần thêm bước nào vào sáng Chúa nhật.

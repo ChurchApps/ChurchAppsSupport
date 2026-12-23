@@ -72,7 +72,7 @@ Noudata [Suoratoisto](../sermons/live-streaming.md) -opasta:
 
 1. Syötä YouTube-kanavasi tunnus suoratoiston asetuksiin
 2. Määritä toistuva palveluaikataulu (esim. sunnuntaisin klo 10.00)
-3. Mukauta suoratoistosivun välilehdet (Chat, Rukouspyynnöt ja mukautetut linkit) **Sermons > Settings** -sivulla
+3. Mukauta suoratoistosivun välilehdet (Chat ja mukautetut linkit) **Sermons > Settings** -sivulla
 
 :::info
 Kun aloitat lähetyksen YouTubessa, B1:n suoratoistosivu noutaa lähetyksen automaattisesti. Sunnuntaiaamuna ei tarvita lisätoimia.

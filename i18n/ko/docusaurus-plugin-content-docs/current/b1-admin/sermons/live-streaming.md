@@ -64,7 +64,7 @@ description: "B1 Admin에서 매주 또는 일회성 실시간 스트림 예배�
 
 ## 스트리밍 페이지 설정 {#streaming-page-settings}
 
-실시간 스트림 옆에 보이는 탭 -- 기본 제공되는 **Chat**(채팅)과 **Prayer**(기도) 탭, 그리고 직접 추가한 **External URL**(외부 URL) 링크 -- 은 점프 메뉴의 **Sermons** 아래 **Settings**(설정) 페이지에서 관리합니다. 탭을 추가하고, 순서를 바꾸고, 삭제하는 방법은 [스트림 설정](./stream-settings.md)을 참조하세요.
+실시간 스트림 옆에 보이는 탭 -- 기본 제공되는 **Chat**(채팅) 탭, 그리고 직접 추가한 **External URL**(외부 URL) 링크 -- 은 점프 메뉴의 **Sermons** 아래 **Settings**(설정) 페이지에서 관리합니다. 탭을 추가하고, 순서를 바꾸고, 삭제하는 방법은 [스트림 설정](./stream-settings.md)을 참조하세요.
 
 ### 스트림 미리 보기 {#previewing-your-stream}
 

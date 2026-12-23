@@ -68,7 +68,7 @@ Suivez le guide [Diffusion en direct](../sermons/live-streaming.md) pour :
 
 1. Sur la page **Sermons**, cliquer sur **Ajouter un sermon**, choisir **Ajouter une URL de diffusion permanente**, saisir votre **identifiant de chaîne YouTube**, puis cliquer sur **Enregistrer**
 2. Dans le menu Accès rapide, choisir **Sermons > Horaires de diffusion en direct**, cliquer sur **Ajouter un culte**, définir l'**Heure du culte** (par exemple, les dimanches à 10 h 00) avec **Se répète chaque semaine** activé, puis choisir votre URL de diffusion permanente dans la liste déroulante **Sermon**
-3. Personnaliser les onglets de la page de diffusion (Chat, Prière et liens externes) sur la page **Sermons > Paramètres**
+3. Personnaliser les onglets de la page de diffusion (Chat et liens externes) sur la page **Sermons > Paramètres**
 
 :::info
 Lorsque vous lancez une diffusion sur YouTube, la page de diffusion B1 la détecte automatiquement. Aucune étape supplémentaire n'est nécessaire le dimanche matin.

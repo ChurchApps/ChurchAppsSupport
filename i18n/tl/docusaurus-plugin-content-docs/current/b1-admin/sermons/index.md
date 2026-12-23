@@ -38,7 +38,7 @@ I-configure ang iskedyul ng live streaming ng iyong simbahan. Mag-set up ng paul
 
 ### Stream Settings {#stream-settings}
 
-Kinokontrol ng pahinang **Settings** sa ilalim ng **Sermons** ang **Content Tabs** -- ang built-in na mga tab na **Chat** at **Prayer**, at ang sarili mong mga link na **External URL** -- na lumalabas sa tabi ng iyong live stream. Tingnan ang [Stream Settings](./stream-settings.md).
+Kinokontrol ng pahinang **Settings** sa ilalim ng **Sermons** ang **Content Tabs** -- ang built-in na tab na **Chat**, at ang sarili mong mga link na **External URL** -- na lumalabas sa tabi ng iyong live stream. Tingnan ang [Stream Settings](./stream-settings.md).
 
 ### Bulk Import {#bulk-import}
 

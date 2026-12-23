@@ -30,7 +30,7 @@ Atur khotbah Anda ke dalam seri atau kumpulan. Daftar putar memudahkan jemaat An
 
 ### Waktu Siaran Langsung
 
-Konfigurasikan jadwal siaran langsung gereja Anda. Atur layanan mingguan yang berulang atau acara satu kali, kelola pengaturan obrolan dan video, serta kendalikan kapan siaran Anda mulai. Pengunjung akan melihat waktu layanan terjadwal berikutnya di halaman siaran Anda. Halaman **Pengaturan** terpisah di bawah **Khotbah** mengontrol tab (obrolan, doa, dan tautan kustom) yang ditampilkan di samping siaran langsung Anda. Lihat [Siaran Langsung](./live-streaming.md) untuk petunjuk pengaturan.
+Konfigurasikan jadwal siaran langsung gereja Anda. Atur layanan mingguan yang berulang atau acara satu kali, kelola pengaturan obrolan dan video, serta kendalikan kapan siaran Anda mulai. Pengunjung akan melihat waktu layanan terjadwal berikutnya di halaman siaran Anda. Halaman **Pengaturan** terpisah di bawah **Khotbah** mengontrol tab (obrolan dan tautan kustom) yang ditampilkan di samping siaran langsung Anda. Lihat [Siaran Langsung](./live-streaming.md) untuk petunjuk pengaturan.
 
 ### Impor Massal
 

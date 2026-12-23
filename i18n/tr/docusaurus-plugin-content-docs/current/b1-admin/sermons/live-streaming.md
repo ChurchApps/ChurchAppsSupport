@@ -58,7 +58,7 @@ Canlı yayınınızın yanında görünen sekmeleri ve bağlantıları özelleş
 ### Sekme Ekleme
 
 1. Canlı yayın sayfanıza yeni bir sekme eklemek için **Ekle** düğmesine tıklayın.
-2. Bir **Bağlantı Türü** seçin: özel bir bağlantı için **Harici URL**, ya da önceden tasarlanmış **Sohbet** veya **Dua** sekmelerinden birini seçin.
+2. Bir **Bağlantı Türü** seçin: özel bir bağlantı için **Harici URL**, ya da önceden tasarlanmış **Sohbet** sekmesini seçin.
 3. Sohbet sekmesi için **Sekme Metni** kutusuna yalnızca bir ad verin; kurulum tamamlanır.
 4. Bağlantılı bir sekme için sekme adını girin, simge düğmesine tıklayarak bir simge seçin ve URL'yi girin.
 5. Yapılandırdığınız sekmeler, izleyicilerin ek kaynaklara ve etkileşimli özelliklere erişebilmesi için canlı yayın sayfasında görünecektir.

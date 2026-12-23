@@ -65,7 +65,7 @@ Sledite vodiču [Prenos v živo](../sermons/live-streaming.md), da:
 
 1. V nastavitvah prenosa vnesete ID svojega kanala na YouTubu
 2. Nastavite ponavljajoči se urnik bogoslužij (npr. nedelje ob 10.00)
-3. Prilagodite zavihke strani za prenos (Klepet, Prošnje za molitev in lastne povezave) na strani **Pridige > Nastavitve**
+3. Prilagodite zavihke strani za prenos (Klepet in lastne povezave) na strani **Pridige > Nastavitve**
 
 :::info
 Ko začnete prenos v živo na YouTubu, stran za prenos B1 samodejno zajame prenos. Ob nedeljskem jutru ni potrebnih dodatnih korakov.

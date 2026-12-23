@@ -65,7 +65,7 @@ Ikuti panduan [Siaran Langsung](../sermons/live-streaming.md) untuk:
 
 1. Memasukkan ID Kanal YouTube Anda di pengaturan streaming
 2. Mengonfigurasi jadwal layanan berulang Anda (misalnya, Minggu pukul 10.00)
-3. Menyesuaikan tab halaman streaming (Obrolan, Permintaan doa, dan tautan kustom) di halaman **Sermons > Settings**
+3. Menyesuaikan tab halaman streaming (Obrolan dan tautan kustom) di halaman **Sermons > Settings**
 
 :::info
 Saat Anda mulai siaran langsung di YouTube, halaman streaming B1 otomatis menampilkan siaran tersebut. Tidak ada langkah tambahan yang diperlukan pada Minggu pagi.

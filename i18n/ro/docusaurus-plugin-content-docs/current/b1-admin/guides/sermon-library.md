@@ -65,7 +65,7 @@ Urmați ghidul [Transmisiunea live](../sermons/live-streaming.md) pentru a:
 
 1. Introduce ID-ul canalului YouTube în setările de transmisiune
 2. Configura programul recurent al serviciilor (de exemplu, duminica la ora 10:00)
-3. Personaliza filele paginii de transmisiune (Chat, Cereri de rugăciune și linkuri personalizate) din pagina **Predici > Setări**
+3. Personaliza filele paginii de transmisiune (Chat și linkuri personalizate) din pagina **Predici > Setări**
 
 :::info
 Când începeți transmisiunea pe YouTube, pagina de transmisiune B1 preia automat fluxul. Nu sunt necesari pași suplimentari duminica dimineața.

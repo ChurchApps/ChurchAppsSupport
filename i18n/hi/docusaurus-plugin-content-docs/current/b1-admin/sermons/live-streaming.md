@@ -64,7 +64,7 @@ Live Stream Times पेज आपको अपने चर्च का स्
 
 ## स्ट्रीमिंग पेज सेटिंग्स {#streaming-page-settings}
 
-लाइव स्ट्रीम के साथ दिखने वाले टैब -- अंतर्निहित **Chat** और **Prayer** टैब और आपके अपने **External URL** लिंक -- **Sermons** के अंतर्गत **Settings** पेज पर प्रबंधित होते हैं। टैब जोड़ने, क्रम बदलने और हटाने के लिए [Stream Settings](./stream-settings.md) देखें।
+लाइव स्ट्रीम के साथ दिखने वाले टैब -- अंतर्निहित **Chat** टैब और आपके अपने **External URL** लिंक -- **Sermons** के अंतर्गत **Settings** पेज पर प्रबंधित होते हैं। टैब जोड़ने, क्रम बदलने और हटाने के लिए [Stream Settings](./stream-settings.md) देखें।
 
 ### पूर्वावलोकन {#previewing-your-stream}
 

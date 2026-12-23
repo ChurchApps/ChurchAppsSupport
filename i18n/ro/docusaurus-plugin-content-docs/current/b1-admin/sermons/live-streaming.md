@@ -58,7 +58,7 @@ Pentru a personaliza filele și linkurile care apar alături de transmisiunea li
 ### Adăugarea filelor
 
 1. Faceți clic pe butonul **Add** pentru a adăuga o filă nouă pe pagina dvs. de transmisie live.
-2. Alegeți un **Link Type**: **External URL** pentru un link personalizat sau una dintre filele predefinite **Chat** sau **Prayer**.
+2. Alegeți un **Link Type**: **External URL** pentru un link personalizat sau fila predefinită **Chat**.
 3. Pentru fila Chat, pur și simplu dați-i un nume în câmpul **Tab Text**, iar configurarea este completă.
 4. Pentru o filă cu link, introduceți numele filei, alegeți o pictogramă făcând clic pe butonul de pictogramă și introduceți URL-ul.
 5. Filele configurate vor apărea pe pagina de transmisie live, pentru ca spectatorii să acceseze resurse suplimentare și funcții interactive.

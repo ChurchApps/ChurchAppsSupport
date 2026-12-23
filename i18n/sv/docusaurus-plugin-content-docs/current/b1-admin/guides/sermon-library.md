@@ -65,7 +65,7 @@ Följ guiden [Liveströmning](../sermons/live-streaming.md) för att:
 
 1. Ange ditt YouTube-kanal-ID i inställningarna för strömning
 2. Konfigurera ditt återkommande gudstjänstschema (till exempel söndagar kl. 10:00)
-3. Anpassa flikarna på strömningssidan (Chatt, Bönförfrågningar och egna länkar) på sidan **Predikningar > Inställningar**
+3. Anpassa flikarna på strömningssidan (Chatt och egna länkar) på sidan **Predikningar > Inställningar**
 
 :::info
 När du startar en livesändning på YouTube hämtar B1-strömningssidan automatiskt strömmen. Inga extra steg behövs på söndag morgon.

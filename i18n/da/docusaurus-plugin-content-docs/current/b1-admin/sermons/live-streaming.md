@@ -54,7 +54,7 @@ Klik **indstillinger** fane for at tilpasse faner og links som vises sammen med 
 ### Tilføj faner
 
 1. Klik **Tilføj** knap for at tilføje en ny fane til din live stream siden.
-2. Vælg fra foruddesignede faner (**chat** eller **bøn**) eller tilføje en brugerdefineret fane med en ekstern URL.
+2. Vælg den foruddesignede fane **chat**, eller tilføj en brugerdefineret fane med en ekstern URL.
 3. Til foruddesignede faner, bare giv det et navn i **fane tekst** boks og opsætningen er fuldført.
 4. Til en linket fane, anføre fane navn, vælg et ikon ved at klikke ikon knap og anføre URL'en.
 5. Dine konfigurerede faner vil vises på live streaming siden til besøgende for at få adgang til yderligere ressourcer og interaktive funktioner.
@@ -88,7 +88,7 @@ For at ændre disse, gå til **websted** derefter **udseende** og opdater din [f
 
 ## Tilføj streaming værter
 
-For at give holmedlemmer værtsevner (chat moderering, bøn anmodning svar):
+For at give holmedlemmer værtsevner (chat moderering):
 
 1. Gå til **indstillinger** i venstre sidebar og klik **roller**.
 2. Klik plus knappen og vælg **Tilføj brugerdefineret rolle**.
@@ -96,7 +96,7 @@ For at give holmedlemmer værtsevner (chat moderering, bøn anmodning svar):
 4. Klik den nye rolle, derefter klik **Tilføj** i medlemmer sektion for at tilføje folk.
 5. Rul ned til **rediger tilladelser**, udvid **indhold** sektion og kontrollér **vært chat**.
 
-Når værter logger ind på live stream siden, vil de have specielle evner inkluderet chat moderering og bøn anmodning styring.
+Når værter logger ind på live stream siden, vil de have specielle evner inkluderet chat moderering.
 
 :::info
 For mere detaljer om opbygning af roller og administrering af tilladelser, se [roller og tilladelser](../settings/roles-permissions.md).

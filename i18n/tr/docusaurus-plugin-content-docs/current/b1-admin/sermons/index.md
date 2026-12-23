@@ -30,7 +30,7 @@ Vaazlarınızı seriler veya koleksiyonlar halinde düzenleyin. Oynatma listeler
 
 ### Canlı Yayın Saatleri
 
-Kilisenizin canlı yayın programını yapılandırın. Haftalık tekrarlanan ibadetleri veya tek seferlik etkinlikleri ayarlayın, sohbet ve video ayarlarını yönetin ve yayınınızın ne zaman başlayacağını kontrol edin. Ziyaretçiler, yayın sayfanızda bir sonraki planlanmış ibadet saatini görecektir. **Yayınlar** altındaki ayrı bir **Ayarlar** sayfası, canlı yayınınızın yanında gösterilen sekmeleri (sohbet, dua ve özel bağlantılar) denetler. Kurulum talimatları için [Canlı Yayın](./live-streaming.md) sayfasına bakın.
+Kilisenizin canlı yayın programını yapılandırın. Haftalık tekrarlanan ibadetleri veya tek seferlik etkinlikleri ayarlayın, sohbet ve video ayarlarını yönetin ve yayınınızın ne zaman başlayacağını kontrol edin. Ziyaretçiler, yayın sayfanızda bir sonraki planlanmış ibadet saatini görecektir. **Yayınlar** altındaki ayrı bir **Ayarlar** sayfası, canlı yayınınızın yanında gösterilen sekmeleri (sohbet ve özel bağlantılar) denetler. Kurulum talimatları için [Canlı Yayın](./live-streaming.md) sayfasına bakın.
 
 ### Toplu İçe Aktarma
 

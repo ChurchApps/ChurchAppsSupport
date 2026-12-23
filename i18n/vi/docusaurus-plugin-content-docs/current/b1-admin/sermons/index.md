@@ -30,7 +30,7 @@ Sắp xếp bài giảng thành loạt bài hoặc bộ sưu tập. Danh sách p
 
 ### Giờ phát trực tiếp
 
-Cấu hình lịch phát trực tiếp của hội thánh. Thiết lập các buổi nhóm hàng tuần lặp lại hoặc sự kiện một lần, quản lý cài đặt trò chuyện và video, và kiểm soát thời điểm luồng phát trực tiếp bắt đầu. Khách truy cập sẽ thấy thời gian buổi nhóm tiếp theo trên trang phát trực tiếp. Một trang **Cài đặt** riêng trong **Sermons** kiểm soát các tab (trò chuyện, cầu nguyện và liên kết tùy chỉnh) hiển thị bên cạnh luồng phát trực tiếp. Xem [Phát trực tiếp](./live-streaming.md) để biết hướng dẫn thiết lập.
+Cấu hình lịch phát trực tiếp của hội thánh. Thiết lập các buổi nhóm hàng tuần lặp lại hoặc sự kiện một lần, quản lý cài đặt trò chuyện và video, và kiểm soát thời điểm luồng phát trực tiếp bắt đầu. Khách truy cập sẽ thấy thời gian buổi nhóm tiếp theo trên trang phát trực tiếp. Một trang **Cài đặt** riêng trong **Sermons** kiểm soát các tab (trò chuyện và liên kết tùy chỉnh) hiển thị bên cạnh luồng phát trực tiếp. Xem [Phát trực tiếp](./live-streaming.md) để biết hướng dẫn thiết lập.
 
 ### Nhập hàng loạt
 

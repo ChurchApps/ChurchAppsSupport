@@ -64,7 +64,7 @@ Si la prédication précise vers laquelle pointe un service est supprimée plus 
 
 ## Paramètres de la page de diffusion {#streaming-page-settings}
 
-Les onglets affichés à côté de votre diffusion en direct -- les onglets intégrés **Clavardage** et **Prière**, et vos propres liens **URL externe** -- se gèrent sur la page **Paramètres** sous **Prédications**. Voir [Paramètres de diffusion](./stream-settings.md) pour ajouter, réordonner et supprimer des onglets.
+Les onglets affichés à côté de votre diffusion en direct -- l'onglet intégré **Clavardage** et vos propres liens **URL externe** -- se gèrent sur la page **Paramètres** sous **Prédications**. Voir [Paramètres de diffusion](./stream-settings.md) pour ajouter, réordonner et supprimer des onglets.
 
 ### Prévisualiser votre diffusion {#previewing-your-stream}
 

@@ -64,7 +64,7 @@ Se o sermão específico para o qual um culto aponta for excluído depois, o cul
 
 ## Configurações da página de transmissão {#streaming-page-settings}
 
-As abas exibidas ao lado da sua transmissão ao vivo -- as abas integradas **Chat** e **Oração** e os seus próprios links de **URL externa** -- são gerenciadas na página **Configurações**, em **Sermões**. Veja [Configurações da transmissão](./stream-settings.md) para adicionar, reordenar e excluir abas.
+As abas exibidas ao lado da sua transmissão ao vivo -- a aba integrada **Chat** e os seus próprios links de **URL externa** -- são gerenciadas na página **Configurações**, em **Sermões**. Veja [Configurações da transmissão](./stream-settings.md) para adicionar, reordenar e excluir abas.
 
 ### Visualizando sua transmissão {#previewing-your-stream}
 

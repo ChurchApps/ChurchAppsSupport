@@ -1,13 +1,13 @@
 ---
 title: "Paramètres de diffusion"
-description: "Choisissez les onglets de contenu affichés à côté de votre diffusion en direct dans B1 Admin : les onglets intégrés Clavardage et Prière et les onglets URL externe, avec icônes, ordre et suppression."
+description: "Choisissez les onglets de contenu affichés à côté de votre diffusion en direct dans B1 Admin : l'onglet intégré Clavardage et les onglets URL externe, avec icônes, ordre et suppression."
 ---
 
 # Paramètres de diffusion
 
 <div class="article-intro">
 
-La page Paramètres de diffusion contrôle les **onglets de contenu** qui apparaissent à côté de la vidéo sur la page de diffusion en direct de votre église. Utilisez-la pour activer les onglets intégrés **Clavardage** et **Prière**, et pour ajouter des onglets **URL externe** qui renvoient les spectateurs vers un bulletin, des notes de prédication, une page de dons ou tout autre lien. Les onglets apparaissent aux spectateurs dans l'ordre que vous définissez ici.
+La page Paramètres de diffusion contrôle les **onglets de contenu** qui apparaissent à côté de la vidéo sur la page de diffusion en direct de votre église. Utilisez-la pour activer l'onglet intégré **Clavardage** et pour ajouter des onglets **URL externe** qui renvoient les spectateurs vers un bulletin, des notes de prédication, une page de dons ou tout autre lien. Les onglets apparaissent aux spectateurs dans l'ordre que vous définissez ici.
 
 </div>
 
@@ -33,15 +33,14 @@ Chaque onglet possède un **Type de lien** :
 
 - **URL externe** -- Ouvre une adresse web que vous saisissez. La boîte de dialogue indique « L'URL externe s'ouvrira dans un nouvel onglet », de sorte que les spectateurs gardent la diffusion ouverte pendant qu'ils consultent le lien. C'est la valeur par défaut d'un nouvel onglet.
 - **Clavardage** -- Le clavardage en direct intégré. Le clavardage s'ouvre et se ferme autour de chaque service selon les paramètres **Activer le clavardage - minutes avant** et **Activer le clavardage - minutes après** du service, dans [Horaires de diffusion en direct](./live-streaming.md#configuring-chat-and-video-settings). Les animateurs disposant de l'autorisation **Clavardage des animateurs** reçoivent aussi un onglet privé **Clavardage des animateurs** ; voir [Ajouter des animateurs de diffusion](./live-streaming.md#adding-streaming-hosts).
-- **Prière** -- La fonction intégrée de demandes de prière.
 
-Les onglets Clavardage et Prière n'ont pas besoin d'URL ; toute adresse saisie pour l'un d'eux est effacée lors de l'enregistrement.
+Un onglet Clavardage n'a pas besoin d'URL ; toute adresse saisie pour cet onglet est effacée lors de l'enregistrement.
 
 ## Ajouter un onglet
 
 1. Dans la zone **Onglets de contenu**, cliquez sur **Ajouter**. La boîte de dialogue **Créer un nouvel onglet** s'ouvre (« Configurer les paramètres de l'onglet de la barre latérale de diffusion »).
 2. Sous **Affichage de l'onglet**, saisissez l'étiquette que verront les spectateurs dans **Texte de l'onglet** (par exemple « Bulletin » ou « Clavardage »). Cliquez sur la case **Icône** pour ouvrir le sélecteur d'icônes et choisissez-en une ; un nouvel onglet commence avec l'icône de lien.
-3. Sous **Configuration du lien**, choisissez le **Type de lien** : **URL externe**, **Clavardage** ou **Prière**.
+3. Sous **Configuration du lien**, choisissez le **Type de lien** : **URL externe** ou **Clavardage**.
 4. Pour un onglet **URL externe**, saisissez l'adresse complète (par exemple `https://example.com`) dans la case **URL externe** qui apparaît.
 5. Cliquez sur **Enregistrer l'onglet**. Le bouton affiche **Enregistrement...** pendant le stockage de l'onglet, puis la boîte de dialogue se ferme et le nouvel onglet apparaît à la fin de la liste.
 
@@ -68,7 +67,7 @@ Les onglets sont présentés aux spectateurs dans l'ordre de la liste. Survolez 
 3. Cliquez sur **Supprimer** pour confirmer (le bouton affiche **Suppression...** pendant le traitement), ou sur **Annuler** pour conserver l'onglet.
 
 :::info
-Supprimer un onglet Clavardage ou Prière le retire seulement de la barre latérale ; cela ne supprime pas l'historique du clavardage et ne modifie pas les paramètres de clavardage d'un service. Vous pouvez ajouter de nouveau l'onglet à tout moment.
+Supprimer un onglet Clavardage le retire seulement de la barre latérale ; cela ne supprime pas l'historique du clavardage et ne modifie pas les paramètres de clavardage d'un service. Vous pouvez ajouter de nouveau l'onglet à tout moment.
 :::
 
 ## Vérifier le résultat

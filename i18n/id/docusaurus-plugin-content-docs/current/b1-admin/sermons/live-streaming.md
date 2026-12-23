@@ -58,7 +58,7 @@ Untuk menyesuaikan tab dan tautan yang muncul di samping siaran langsung Anda, b
 ### Menambahkan Tab
 
 1. Klik tombol **Tambah** untuk menambahkan tab baru ke halaman siaran langsung Anda.
-2. Pilih **Jenis Tautan**: **URL Eksternal** untuk tautan kustom, atau salah satu tab **Chat** atau **Doa** yang telah dirancang sebelumnya.
+2. Pilih **Jenis Tautan**: **URL Eksternal** untuk tautan kustom, atau tab **Chat** yang telah dirancang sebelumnya.
 3. Untuk tab Chat, cukup beri nama di kotak **Teks Tab**, dan pengaturannya selesai.
 4. Untuk tab tertaut, masukkan nama tab, pilih ikon dengan mengklik tombol ikon, dan masukkan URL.
 5. Tab yang telah Anda konfigurasi akan muncul di halaman siaran langsung agar pemirsa dapat mengakses sumber daya tambahan dan fitur interaktif.

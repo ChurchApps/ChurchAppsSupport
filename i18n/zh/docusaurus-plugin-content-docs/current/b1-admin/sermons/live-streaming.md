@@ -64,7 +64,7 @@ description: "在 B1 Admin 中安排每周或一次性直播礼拜，设置聊�
 
 ## 直播页面设置 {#streaming-page-settings}
 
-直播旁边显示的标签页——内置的 **Chat**（聊天）和 **Prayer**（祷告）标签页，以及你自己的 **External URL**（外部网址）链接——都在 **Sermons** 下的 **Settings**（设置）页面中管理。有关添加、重新排序和删除标签页的说明，请参阅[直播设置](./stream-settings.md)。
+直播旁边显示的标签页——内置的 **Chat**（聊天）标签页，以及你自己的 **External URL**（外部网址）链接——都在 **Sermons** 下的 **Settings**（设置）页面中管理。有关添加、重新排序和删除标签页的说明，请参阅[直播设置](./stream-settings.md)。
 
 ### 预览直播 {#previewing-your-stream}
 

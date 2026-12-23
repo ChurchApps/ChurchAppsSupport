@@ -1,13 +1,13 @@
 ---
 title: "Configurações da transmissão"
-description: "Escolha as abas de conteúdo exibidas ao lado da sua transmissão ao vivo no B1 Admin: as abas integradas Chat e Oração, além de abas de URL externa, com ícones, ordem e exclusão."
+description: "Escolha as abas de conteúdo exibidas ao lado da sua transmissão ao vivo no B1 Admin: a aba integrada Chat, além de abas de URL externa, com ícones, ordem e exclusão."
 ---
 
 # Configurações da transmissão
 
 <div class="article-intro">
 
-A página de Configurações da transmissão controla as **Abas de conteúdo** que aparecem ao lado do vídeo na página de transmissão ao vivo da sua igreja. Use-a para ativar as abas integradas **Chat** e **Oração** e para adicionar abas **URL externa** que levam os espectadores a um boletim, notas do sermão, uma página de doações ou qualquer outro link. As abas aparecem para os espectadores na ordem que você definir aqui.
+A página de Configurações da transmissão controla as **Abas de conteúdo** que aparecem ao lado do vídeo na página de transmissão ao vivo da sua igreja. Use-a para ativar a aba integrada **Chat** e para adicionar abas **URL externa** que levam os espectadores a um boletim, notas do sermão, uma página de doações ou qualquer outro link. As abas aparecem para os espectadores na ordem que você definir aqui.
 
 </div>
 
@@ -33,15 +33,14 @@ Toda aba tem um **Tipo de link**:
 
 - **URL externa** -- Abre um endereço da web que você informa. A caixa de diálogo explica "A URL externa será aberta em uma nova aba", para que os espectadores mantenham a transmissão aberta enquanto olham o link. Este é o padrão de uma nova aba.
 - **Chat** -- O chat ao vivo integrado. O chat abre e fecha em torno de cada culto conforme as configurações **Ativar chat - minutos antes** e **Ativar chat - minutos depois** do culto em [Horários da transmissão ao vivo](./live-streaming.md#configuring-chat-and-video-settings). Anfitriões com a permissão **Chat do anfitrião** também recebem uma aba privada **Chat do anfitrião**; veja [Adicionando anfitriões de transmissão](./live-streaming.md#adding-streaming-hosts).
-- **Oração** -- O recurso integrado de pedidos de oração.
 
-As abas de Chat e Oração não precisam de URL; qualquer endereço digitado para elas é apagado ao salvar.
+Uma aba de Chat não precisa de URL; qualquer endereço digitado para ela é apagado ao salvar.
 
 ## Adicionando uma Aba
 
 1. Na caixa **Abas de conteúdo**, clique em **Adicionar**. A caixa de diálogo **Criar nova aba** abre ("Configure as opções da aba lateral da transmissão").
 2. Em **Exibição da aba**, digite o rótulo que os espectadores verão em **Texto da aba** (por exemplo, "Boletim" ou "Chat"). Clique na caixa **Ícone** para abrir o seletor de ícones e escolha um; uma nova aba começa com o ícone de link.
-3. Em **Configuração do link**, escolha o **Tipo de link**: **URL externa**, **Chat** ou **Oração**.
+3. Em **Configuração do link**, escolha o **Tipo de link**: **URL externa** ou **Chat**.
 4. Para uma aba de **URL externa**, digite o endereço completo (como `https://exemplo.com`) na caixa **URL externa** que aparece.
 5. Clique em **Salvar aba**. O botão mostra **Salvando...** enquanto a aba é armazenada; depois a caixa de diálogo fecha e a nova aba aparece no fim da lista.
 
@@ -68,7 +67,7 @@ As abas são mostradas aos espectadores na ordem em que aparecem na lista. Passe
 3. Clique em **Excluir** para confirmar (o botão mostra **Excluindo...** enquanto trabalha), ou em **Cancelar** para manter a aba.
 
 :::info
-Excluir uma aba de Chat ou de Oração apenas a remove da barra lateral; não apaga o histórico do chat nem altera as configurações de chat de nenhum culto. Você pode adicionar a aba de novo a qualquer momento.
+Excluir uma aba de Chat apenas a remove da barra lateral; não apaga o histórico do chat nem altera as configurações de chat de nenhum culto. Você pode adicionar a aba de novo a qualquer momento.
 :::
 
 ## Conferindo o Resultado

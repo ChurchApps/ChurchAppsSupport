@@ -54,7 +54,7 @@ Klik op het tabblad **Instellingen** om de tabbladen en links aan te passen die 
 ### Tabbladen toevoegen
 
 1. Klik op de knop **Toevoegen** om een nieuw tabblad aan uw live streamingpagina toe te voegen.
-2. Kies uit vooraf ontworpen tabbladen (**Chat** of **Gebed**) of voeg een aangepast tabblad met een externe URL toe.
+2. Kies het vooraf ontworpen tabblad **Chat** of voeg een aangepast tabblad met een externe URL toe.
 3. Voor vooraf ontworpen tabbladen, geef het in het vak **Tabblad tekst** gewoon een naam en de installatie is voltooid.
 4. Voor een gekoppeld tabblad voert u de tabblad naam in, kiest u een pictogram door op de knop pictogram te klikken en voert u de URL in.
 5. Uw geconfigureerde tabbladen verschijnen op de live streamingpagina zodat bezoekers aanvullende resources en interactieve functies kunnen openen.
@@ -88,7 +88,7 @@ Als u deze wilt wijzigen, gaat u naar **Website** en vervolgens **Weergave** en 
 
 ## Streaminghost toevoegen
 
-Om teamleden hostmogelijkheden te geven (chatmoderatie, gebedsvraagresponses):
+Om teamleden hostmogelijkheden te geven (chatmoderatie):
 
 1. Ga naar **Instellingen** in de linkerzijbalk en klik op **Rollen**.
 2. Klik op de plusknop en selecteer **Aangepaste rol toevoegen**.
@@ -96,7 +96,7 @@ Om teamleden hostmogelijkheden te geven (chatmoderatie, gebedsvraagresponses):
 4. Klik op de nieuwe rol en klik vervolgens op **Toevoegen** in de sectie Leden om personen toe te voegen.
 5. Schuif omlaag naar **Machtigingen bewerken**, vouw de sectie **Inhoud** uit en selecteer **Host Chat**.
 
-Wanneer hosts inloggen op de live streamingpagina, hebben zij speciale mogelijkheden, inclusief chatmoderatie en gebedsvraagbeheer.
+Wanneer hosts inloggen op de live streamingpagina, hebben zij speciale mogelijkheden, inclusief chatmoderatie.
 
 :::info
 Voor meer details over het maken van rollen en het beheren van machtigingen, zie [Rollen & Machtigingen](../settings/roles-permissions.md).

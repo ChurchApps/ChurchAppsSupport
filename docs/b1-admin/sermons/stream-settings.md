@@ -1,13 +1,13 @@
 ---
 title: "Stream Settings"
-description: "Choose the Content Tabs shown beside your live stream in B1 Admin: the built-in Chat and Prayer tabs plus External URL tabs, with icons, ordering, and deletion."
+description: "Choose the Content Tabs shown beside your live stream in B1 Admin: the built-in Chat tab plus External URL tabs, with icons, ordering, and deletion."
 ---
 
 # Stream Settings
 
 <div class="article-intro">
 
-The Stream Settings page controls the **Content Tabs** that appear beside the video on your church's live stream page. Use it to turn on the built-in **Chat** and **Prayer** tabs and to add **External URL** tabs that point viewers to a bulletin, sermon notes, a giving page, or any other link. Tabs appear to viewers in the order you set here.
+The Stream Settings page controls the **Content Tabs** that appear beside the video on your church's live stream page. Use it to turn on the built-in **Chat** tab and to add **External URL** tabs that point viewers to a bulletin, sermon notes, a giving page, or any other link. Tabs appear to viewers in the order you set here.
 
 </div>
 
@@ -33,15 +33,14 @@ Every tab has a **Link Type**:
 
 - **External URL** -- Opens a web address you enter. The dialog explains "External URL will open in a new tab", so viewers keep the stream open while they look at the link. This is the default for a new tab.
 - **Chat** -- The built-in live chat. Chat opens and closes around each service according to the **Enable Chat - Minutes Before** and **Enable Chat - Minutes After** settings on the service in [Live Stream Times](./live-streaming.md#configuring-chat-and-video-settings). Hosts with the **Host Chat** permission also get a private **Host Chat** tab; see [Adding Streaming Hosts](./live-streaming.md#adding-streaming-hosts).
-- **Prayer** -- The built-in prayer request feature.
 
-Chat and Prayer tabs do not need a URL; any address typed for one is cleared when you save.
+A Chat tab does not need a URL; any address typed for it is cleared when you save.
 
 ## Adding a Tab
 
 1. In the **Content Tabs** box, click **Add**. The **Create New Tab** dialog opens ("Configure streaming sidebar tab settings").
 2. Under **Tab Display**, type the label viewers will see in **Tab Text** (for example, "Bulletin" or "Chat"). Click the **Icon** box to open the icon picker and choose an icon; a new tab starts with the link icon.
-3. Under **Link Configuration**, choose the **Link Type**: **External URL**, **Chat**, or **Prayer**.
+3. Under **Link Configuration**, choose the **Link Type**: **External URL** or **Chat**.
 4. For an **External URL** tab, enter the full address (such as `https://example.com`) in the **External URL** box that appears.
 5. Click **Save Tab**. The button reads **Saving...** while the tab is stored, then the dialog closes and the new tab appears at the end of the list.
 
@@ -68,7 +67,7 @@ Tabs are shown to viewers in the order listed. Hover over a tab and click **Move
 3. Click **Delete** to confirm (the button reads **Deleting...** while it works), or **Cancel** to keep the tab.
 
 :::info
-Deleting a Chat or Prayer tab only removes it from the sidebar; it does not delete chat history or change any service's chat settings. You can add the tab again at any time.
+Deleting a Chat tab only removes it from the sidebar; it does not delete chat history or change any service's chat settings. You can add the tab again at any time.
 :::
 
 ## Checking the Result

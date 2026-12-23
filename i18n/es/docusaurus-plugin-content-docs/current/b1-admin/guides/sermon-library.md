@@ -68,7 +68,7 @@ Siga la guía [Transmisión en vivo](../sermons/live-streaming.md) para:
 
 1. En la página **Sermons**, haga clic en **Add Sermon**, elija **Add Permanent Live URL**, introduzca su **YouTube Channel ID** y haga clic en **Save**
 2. En el menú Jump, elija **Sermons > Live Stream Times**, haga clic en **Add Service**, configure la **Service Time** (por ejemplo, domingos a las 10:00 a. m.) con **Recurs Weekly** activado, y seleccione su URL de transmisión permanente en el menú desplegable **Sermon**
-3. Personalice las pestañas de la página de transmisión (Chat, Prayer y enlaces externos) en la página **Sermons > Settings**
+3. Personalice las pestañas de la página de transmisión (Chat y enlaces externos) en la página **Sermons > Settings**
 
 :::info
 Cuando inicie la transmisión en YouTube, la página de transmisión de B1 la detectará automáticamente. No necesita hacer nada adicional el domingo por la mañana.

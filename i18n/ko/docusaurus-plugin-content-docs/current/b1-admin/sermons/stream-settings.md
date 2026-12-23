@@ -1,13 +1,13 @@
 ---
 title: "스트림 설정"
-description: "B1 Admin에서 실시간 스트림 옆에 표시되는 콘텐츠 탭을 고르세요. 기본 제공되는 Chat 및 Prayer 탭과 External URL 탭을 아이콘, 순서, 삭제와 함께 설정합니다."
+description: "B1 Admin에서 실시간 스트림 옆에 표시되는 콘텐츠 탭을 고르세요. 기본 제공되는 Chat 탭과 External URL 탭을 아이콘, 순서, 삭제와 함께 설정합니다."
 ---
 
 # 스트림 설정
 
 <div class="article-intro">
 
-스트림 설정 페이지에서는 교회 실시간 스트림 페이지의 영상 옆에 나타나는 **Content Tabs**(콘텐츠 탭)를 관리합니다. 기본 제공되는 **Chat**(채팅)과 **Prayer**(기도) 탭을 켜고, 주보, 설교 노트, 헌금 페이지 또는 다른 링크로 시청자를 안내하는 **External URL**(외부 URL) 탭을 추가하는 데 사용합니다. 탭은 여기에서 정한 순서대로 시청자에게 나타납니다.
+스트림 설정 페이지에서는 교회 실시간 스트림 페이지의 영상 옆에 나타나는 **Content Tabs**(콘텐츠 탭)를 관리합니다. 기본 제공되는 **Chat**(채팅) 탭을 켜고, 주보, 설교 노트, 헌금 페이지 또는 다른 링크로 시청자를 안내하는 **External URL**(외부 URL) 탭을 추가하는 데 사용합니다. 탭은 여기에서 정한 순서대로 시청자에게 나타납니다.
 
 </div>
 
@@ -33,15 +33,14 @@ description: "B1 Admin에서 실시간 스트림 옆에 표시되는 콘텐츠 �
 
 - **External URL**(외부 URL) -- 입력한 웹 주소를 엽니다. 대화 상자에 "External URL will open in a new tab"(외부 URL은 새 탭에서 열립니다)이라고 안내되므로, 시청자는 링크를 보는 동안에도 스트림을 계속 볼 수 있습니다. 새 탭의 기본값입니다.
 - **Chat**(채팅) -- 기본 제공되는 실시간 채팅입니다. 채팅은 [실시간 스트리밍 시간](./live-streaming.md#configuring-chat-and-video-settings)에서 예배별로 설정한 **Enable Chat - Minutes Before**(채팅 활성화 - 시작 전 분)와 **Enable Chat - Minutes After**(채팅 활성화 - 시작 후 분)에 따라 예배 전후로 열리고 닫힙니다. **Host Chat**(호스트 채팅) 권한이 있는 호스트에게는 비공개 **Host Chat** 탭도 표시됩니다. [스트리밍 호스트 추가하기](./live-streaming.md#adding-streaming-hosts)를 참조하세요.
-- **Prayer**(기도) -- 기본 제공되는 기도 요청 기능입니다.
 
-Chat과 Prayer 탭에는 URL이 필요하지 않으며, 입력된 주소가 있다면 저장할 때 지워집니다.
+Chat 탭에는 URL이 필요하지 않으며, 입력된 주소가 있다면 저장할 때 지워집니다.
 
 ## 탭 추가하기 {#adding-a-tab}
 
 1. **Content Tabs** 상자에서 **Add**를 클릭하세요. **Create New Tab**(새 탭 만들기) 대화 상자가 열립니다("Configure streaming sidebar tab settings"(스트리밍 사이드바 탭 설정)).
 2. **Tab Display**(탭 표시)에서 시청자에게 보일 이름을 **Tab Text**에 입력하세요(예: "Bulletin"(주보) 또는 "Chat"(채팅)). **Icon**(아이콘) 상자를 클릭하여 아이콘 선택기를 열고 아이콘을 고르세요. 새 탭은 링크 아이콘으로 시작합니다.
-3. **Link Configuration**(링크 설정)에서 **Link Type**을 고르세요: **External URL**, **Chat**, 또는 **Prayer**.
+3. **Link Configuration**(링크 설정)에서 **Link Type**을 고르세요: **External URL** 또는 **Chat**.
 4. 외부 URL 탭이라면 나타나는 **External URL** 상자에 전체 주소(예: `https://example.com`)를 입력하세요.
 5. **Save Tab**(탭 저장)을 클릭하세요. 탭을 저장하는 동안 버튼에 **Saving...**(저장 중...)이 표시되고, 이후 대화 상자가 닫히며 새 탭이 목록 끝에 나타납니다.
 
@@ -68,7 +67,7 @@ Chat과 Prayer 탭에는 URL이 필요하지 않으며, 입력된 주소가 있�
 3. 확인하려면 **Delete**를 클릭하세요(처리 중에는 버튼에 **Deleting...**(삭제 중...)이 표시됨). 탭을 유지하려면 **Cancel**을 클릭하세요.
 
 :::info
-Chat 또는 Prayer 탭을 삭제하면 사이드바에서만 제거됩니다. 채팅 기록이 삭제되거나 어떤 예배의 채팅 설정이 바뀌지 않습니다. 탭은 언제든지 다시 추가할 수 있습니다.
+Chat 탭을 삭제하면 사이드바에서만 제거됩니다. 채팅 기록이 삭제되거나 어떤 예배의 채팅 설정이 바뀌지 않습니다. 탭은 언제든지 다시 추가할 수 있습니다.
 :::
 
 ## 결과 확인하기 {#checking-the-result}

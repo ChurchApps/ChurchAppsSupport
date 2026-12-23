@@ -68,7 +68,7 @@ description: "在 B1 Admin 中为教会网站导入你的 YouTube 或 Vimeo 讲�
 
 1. 在 **Sermons** 页面，点击 **Add Sermon**，选择 **Add Permanent Live URL**，输入你的 **YouTube Channel ID**，然后点击 **Save**
 2. 在快速菜单中，选择 **Sermons > Live Stream Times**，点击 **Add Service**，设置 **Service Time**（例如每周日上午 10:00），开启 **Recurs Weekly**，并在 **Sermon** 下拉菜单中选择你的永久直播网址
-3. 在 **Sermons > Settings** 页面自定义直播页面的标签（聊天、代祷以及外部链接）
+3. 在 **Sermons > Settings** 页面自定义直播页面的标签（聊天以及外部链接）
 
 :::info
 当你在 YouTube 上开始直播时，B1 直播页面会自动获取该直播内容。主日早上无需任何额外操作。

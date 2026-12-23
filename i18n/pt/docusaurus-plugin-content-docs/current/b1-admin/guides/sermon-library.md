@@ -68,7 +68,7 @@ Siga o guia [Transmissão ao vivo](../sermons/live-streaming.md) para:
 
 1. Na página **Sermões**, clicar em **Adicionar sermão**, escolher **Adicionar URL permanente de transmissão ao vivo**, informar o seu **ID do canal do YouTube** e clicar em **Salvar**
 2. No menu Jump, escolher **Sermões > Horários de transmissão ao vivo**, clicar em **Adicionar culto**, definir o **Horário do culto** (por exemplo, domingos às 10:00) com **Repetir semanalmente** ativado e escolher a sua URL permanente de transmissão no menu suspenso **Sermão**
-3. Personalizar as abas da página de transmissão (Chat, Pedidos de oração e links externos) na página **Sermões > Configurações**
+3. Personalizar as abas da página de transmissão (Chat e links externos) na página **Sermões > Configurações**
 
 :::info
 Quando você entrar ao vivo no YouTube, a página de transmissão do B1 captura a transmissão automaticamente. Nenhuma etapa extra é necessária no domingo de manhã.

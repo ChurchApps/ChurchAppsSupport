@@ -30,7 +30,7 @@ Organizujte kázne do sérií alebo zbierok. Playlisty uľahčujú vašej zbore 
 
 ### Časy živého vysielania
 
-Nastavte plán živého vysielania vašej cirkvi. Naplánujte opakujúce sa týždenné bohoslužby alebo jednorazové udalosti, spravujte nastavenia chatu a videa a určite, kedy sa vaše vysielanie spustí. Návštevníci uvidia na vašej stránke živého vysielania čas najbližšej naplánovanej bohoslužby. Samostatná stránka **Nastavenia** v časti **Kázne** riadi karty (chat, modlitby a vlastné odkazy), ktoré sa zobrazujú vedľa živého vysielania. Pokyny na nastavenie nájdete v časti [Živé vysielanie](./live-streaming.md).
+Nastavte plán živého vysielania vašej cirkvi. Naplánujte opakujúce sa týždenné bohoslužby alebo jednorazové udalosti, spravujte nastavenia chatu a videa a určite, kedy sa vaše vysielanie spustí. Návštevníci uvidia na vašej stránke živého vysielania čas najbližšej naplánovanej bohoslužby. Samostatná stránka **Nastavenia** v časti **Kázne** riadi karty (chat a vlastné odkazy), ktoré sa zobrazujú vedľa živého vysielania. Pokyny na nastavenie nájdete v časti [Živé vysielanie](./live-streaming.md).
 
 ### Hromadný import
 

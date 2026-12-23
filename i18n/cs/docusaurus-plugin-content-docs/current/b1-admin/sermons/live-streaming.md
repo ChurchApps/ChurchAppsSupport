@@ -58,7 +58,7 @@ Chcete-li upravit záložky a odkazy, které se zobrazují vedle vašeho živéh
 ### Přidání záložek
 
 1. Kliknutím na tlačítko **Přidat** přidáte na stránku živého vysílání novou záložku.
-2. Zvolte **Typ odkazu**: **Externí URL** pro vlastní odkaz, nebo jednu z předem připravených záložek **Chat** nebo **Modlitba**.
+2. Zvolte **Typ odkazu**: **Externí URL** pro vlastní odkaz, nebo předem připravenou záložku **Chat**.
 3. U záložky Chat stačí zadat název do pole **Text záložky** a nastavení je hotové.
 4. U záložky s odkazem zadejte název záložky, vyberte ikonu kliknutím na tlačítko ikony a zadejte URL.
 5. Nakonfigurované záložky se zobrazí na stránce živého vysílání, aby k nim diváci mohli získat přístup a využít další zdroje a interaktivní funkce.

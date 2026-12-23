@@ -30,7 +30,7 @@ Organizați predicile în serii sau colecții. Listele de redare facilitează pa
 
 ### Orele transmisiunilor live
 
-Configurați programul de transmisiuni live al bisericii dumneavoastră. Setați servicii săptămânale recurente sau evenimente unice, gestionați setările de chat și video și controlați momentul în care transmisiunea începe. Vizitatorii vor vedea următorul moment programat al serviciului pe pagina de transmisiune. O pagină separată de **Setări**, din cadrul **Predici**, controlează filele (chat, rugăciune și linkuri personalizate) afișate lângă transmisiunea live. Consultați [Transmisiuni live](./live-streaming.md) pentru instrucțiunile de configurare.
+Configurați programul de transmisiuni live al bisericii dumneavoastră. Setați servicii săptămânale recurente sau evenimente unice, gestionați setările de chat și video și controlați momentul în care transmisiunea începe. Vizitatorii vor vedea următorul moment programat al serviciului pe pagina de transmisiune. O pagină separată de **Setări**, din cadrul **Predici**, controlează filele (chat și linkuri personalizate) afișate lângă transmisiunea live. Consultați [Transmisiuni live](./live-streaming.md) pentru instrucțiunile de configurare.
 
 ### Import în bloc
 

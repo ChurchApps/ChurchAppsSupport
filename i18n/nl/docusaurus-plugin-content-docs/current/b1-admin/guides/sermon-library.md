@@ -65,7 +65,7 @@ Volg de gids [Livestreaming](../sermons/live-streaming.md) om:
 
 1. Uw YouTube-kanaal-ID in de streaminginstellingen in te voeren
 2. Uw terugkerende dienstschema te configureren (bijvoorbeeld zondags om 10:00)
-3. De tabbladen van de streamingpagina (Chat, Gebedsverzoeken en aangepaste links) aan te passen op de pagina **Preken > Instellingen**
+3. De tabbladen van de streamingpagina (Chat en aangepaste links) aan te passen op de pagina **Preken > Instellingen**
 
 :::info
 Zodra u op YouTube live gaat, pikt de B1-streamingpagina de stream automatisch op. Op zondagochtend zijn geen extra stappen nodig.

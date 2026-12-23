@@ -58,7 +58,7 @@ Jos haluat mukauttaa live-striimisi vieressä näkyviä välilehtiä ja linkkej�
 ### Välilehtien lisääminen
 
 1. Lisää uusi välilehti live-striimisivullesi napsauttamalla **Add**-painiketta.
-2. Valitse **Link Type**: **External URL** mukautetulle linkille tai jokin valmiiksi suunnitelluista **Chat**- tai **Prayer**-välilehdistä.
+2. Valitse **Link Type**: **External URL** mukautetulle linkille tai valmiiksi suunniteltu **Chat**-välilehti.
 3. Chat-välilehdelle anna sille nimi kenttään **Tab Text**, ja asennus on valmis.
 4. Linkitettyä välilehteä varten anna välilehden nimi, valitse kuvake napsauttamalla kuvakepainiketta ja syötä URL-osoite.
 5. Määrittämäsi välilehdet näkyvät live-striimisivulla, jotta katsojat voivat käyttää lisäresursseja ja vuorovaikutteisia ominaisuuksia.

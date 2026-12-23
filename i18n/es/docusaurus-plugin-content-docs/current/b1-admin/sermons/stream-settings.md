@@ -1,13 +1,13 @@
 ---
 title: "Configuración de transmisión"
-description: "Elija las pestañas de contenido que se muestran junto a su transmisión en vivo en B1 Admin: las pestañas integradas de Chat y Oración, y las pestañas de URL externa, con iconos, orden y eliminación."
+description: "Elija las pestañas de contenido que se muestran junto a su transmisión en vivo en B1 Admin: la pestaña integrada de Chat y las pestañas de URL externa, con iconos, orden y eliminación."
 ---
 
 # Configuración de transmisión
 
 <div class="article-intro">
 
-La página de Configuración de transmisión controla las **Pestañas de contenido** que aparecen junto al video en la página de transmisión en vivo de su iglesia. Úsela para activar las pestañas integradas de **Chat** y **Oración**, y para agregar pestañas de **URL externa** que dirigen a los espectadores a un boletín, notas del sermón, una página de donaciones o cualquier otro enlace. Las pestañas aparecen a los espectadores en el orden que establezca aquí.
+La página de Configuración de transmisión controla las **Pestañas de contenido** que aparecen junto al video en la página de transmisión en vivo de su iglesia. Úsela para activar la pestaña integrada de **Chat** y para agregar pestañas de **URL externa** que dirigen a los espectadores a un boletín, notas del sermón, una página de donaciones o cualquier otro enlace. Las pestañas aparecen a los espectadores en el orden que establezca aquí.
 
 </div>
 
@@ -33,15 +33,14 @@ Cada pestaña tiene un **Tipo de enlace**:
 
 - **URL externa** -- Abre una dirección web que usted escribe. El cuadro de diálogo explica "La URL externa se abrirá en una pestaña nueva", para que los espectadores mantengan la transmisión abierta mientras miran el enlace. Es el valor predeterminado de una pestaña nueva.
 - **Chat** -- El chat en vivo integrado. El chat se abre y se cierra alrededor de cada servicio según la configuración **Habilitar chat - Minutos antes** y **Habilitar chat - Minutos después** del servicio en [Horarios de transmisión en vivo](./live-streaming.md#configuring-chat-and-video-settings). Los anfitriones con el permiso **Chat de anfitriones** también obtienen una pestaña privada de **Chat de anfitriones**; consulte [Agregar anfitriones de transmisión](./live-streaming.md#adding-streaming-hosts).
-- **Oración** -- La función integrada de solicitudes de oración.
 
-Las pestañas de Chat y Oración no necesitan una URL; cualquier dirección escrita para ellas se borra al guardar.
+Una pestaña de Chat no necesita una URL; cualquier dirección escrita para ella se borra al guardar.
 
 ## Agregar una pestaña
 
 1. En el cuadro **Pestañas de contenido**, haga clic en **Agregar**. Se abre el cuadro de diálogo **Crear nueva pestaña** ("Configure los ajustes de la pestaña de la barra lateral de transmisión").
 2. En **Visualización de la pestaña**, escriba la etiqueta que verán los espectadores en **Texto de la pestaña** (por ejemplo, "Boletín" o "Chat"). Haga clic en el cuadro **Icono** para abrir el selector de iconos y elija uno; una pestaña nueva empieza con el icono de enlace.
-3. En **Configuración del enlace**, elija el **Tipo de enlace**: **URL externa**, **Chat** o **Oración**.
+3. En **Configuración del enlace**, elija el **Tipo de enlace**: **URL externa** o **Chat**.
 4. Para una pestaña de **URL externa**, escriba la dirección completa (como `https://example.com`) en el cuadro **URL externa** que aparece.
 5. Haga clic en **Guardar pestaña**. El botón dice **Guardando...** mientras se almacena la pestaña; luego el cuadro de diálogo se cierra y la nueva pestaña aparece al final de la lista.
 
@@ -68,7 +67,7 @@ Las pestañas se muestran a los espectadores en el orden en que aparecen en la l
 3. Haga clic en **Eliminar** para confirmar (el botón dice **Eliminando...** mientras trabaja), o en **Cancelar** para conservar la pestaña.
 
 :::info
-Eliminar una pestaña de Chat u Oración solo la quita de la barra lateral; no borra el historial del chat ni cambia la configuración de chat de ningún servicio. Puede volver a agregar la pestaña en cualquier momento.
+Eliminar una pestaña de Chat solo la quita de la barra lateral; no borra el historial del chat ni cambia la configuración de chat de ningún servicio. Puede volver a agregar la pestaña en cualquier momento.
 :::
 
 ## Comprobar el resultado
